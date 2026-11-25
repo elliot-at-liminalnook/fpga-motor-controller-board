@@ -1,0 +1,30 @@
+(version 1)
+
+# Custom design rules for this board. KiCad reads this file together with
+# the board and applies it in its rule check (DRC).
+#
+# Rule 1 keeps the new filter tracks away from the nets that switch hard.
+#
+# "Quiet" nets carry the small measured signals: the three phase voltage
+# readings (SENS_A/B/C), the three current readings (CURR_A/B/C) and the
+# short nets between each filter capacitor and its switch.
+#
+# "Loud" nets jump by the full battery voltage many thousands of times a
+# second: the motor phases (SH_*, and the P8/P9/P10 output pins), the six
+# gate drive lines (GH_*, GL_*), the gate driver's boost capacitors (BST_*)
+# and the switching node of the voltage regulator (U2-SW).
+#
+# Two tracks side by side act as a small capacitor. The closer they are,
+# the more of a loud net's jump leaks into a quiet one. The board's normal
+# gap is 0.2 mm. This rule asks for 0.5 mm between a quiet TRACK and any
+# loud copper. 0.5 mm is a design decision with no reference.
+#
+# It covers tracks only, not pads: the divider resistors that make the
+# SENS signals are soldered straight onto the phases, so their pads cannot
+# be kept apart.
+#
+# What it does not cover: copper on DIFFERENT layers. A quiet track that
+# runs directly over a loud one on the next layer passes this rule.
+(rule "quiet_from_loud"
+    (condition "A.Type == 'Track' && (A.NetName == '/DRV8301/SENS_?' || A.NetName == '/power/CURR_?' || A.NetName == 'Net-(C6?-Pad2)' || A.NetName == 'Net-(C7?-Pad1)') && (B.NetName == '/DRV8301/SH_?' || B.NetName == '/DRV8301/G?_?' || B.NetName == 'Net-(P*-Pin_1)' || B.NetName == 'Net-(U3-BST_*)' || B.NetName == 'Net-(U2-SW)')")
+    (constraint clearance (min 0.5mm)))

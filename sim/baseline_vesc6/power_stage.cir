@@ -9,6 +9,7 @@
 *   MOSFETs (Q1-Q6)        ideal switches with an on-resistance, plus diodes
 *   gate driver (U3)       ideal on/off commands with a dead time
 *   amplifiers (U5-U7)     ideal gain blocks
+*   filter switches        a resistance when on, a small capacitance when off
 * Lesson 02 covers what one real switching edge looks like.
 
 .include kicad_values.inc
@@ -30,6 +31,13 @@
 .param tdead = 100n    ; dead time, seconds. PLACEHOLDER, set by R13 on the DRV8301, needs its datasheet
 .param gain  = 20      ; AD8418 gain. From Analog Devices' product page: "Initial gain = 20 V/V"
 .param vcc   = 3.3     ; logic supply, volts. The firmware configuration's V_REG
+
+* --- Filter switches (U11-U16, SN74LVC1G66). Datasheet SCES323R, table 5.5 ---
+.param ron_sw  = 7.5   ; on-resistance, ohms. Typical at a 3 V supply
+.param coff_sw = 6p    ; capacitance of an open switch, farads. Typical, given at a 5 V supply
+.param roff_sw = 1G    ; open switch. Stands for "no path"; real leakage is not modelled
+.param phase_filter = 0  ; 1 = PHASE_FILTER line high, phase voltage filter on
+.param curr_filter  = 0  ; 1 = CURR_FILTER line high, current filter on its slow setting
 
 .param tper  = {1/fsw}
 .param tedge = 10n
@@ -85,6 +93,18 @@ C30 curr_b 0 {c_cfilt}
 R37 c_c curr_c {r_cfilt}
 C45 curr_c 0 {c_cfilt}
 
+* Slow setting: a switch connects a second, larger capacitor.
+.subckt switch a b on=0
+Rsw a b {on > 0.5 ? ron_sw : roff_sw}
+Csw a b {coff_sw}
+.ends switch
+XU14 curr_a cf_a switch on={curr_filter}
+C71  cf_a 0 {c_cfilt_slow}
+XU15 curr_b cf_b switch on={curr_filter}
+C72  cf_b 0 {c_cfilt_slow}
+XU16 curr_c cf_c switch on={curr_filter}
+C73  cf_c 0 {c_cfilt_slow}
+
 * --- Phase voltage sense: one divider per switch node ---
 R17 sh_a sens_a {r_div_top}
 R18 sens_a 0 {r_div_bot}
@@ -92,6 +112,14 @@ R19 sh_b sens_b {r_div_top}
 R20 sens_b 0 {r_div_bot}
 R21 sh_c sens_c {r_div_top}
 R22 sens_c 0 {r_div_bot}
+
+* Phase voltage filter: a capacitor whose ground connection is a switch.
+C65  sens_a pf_a {c_pfilt}
+XU11 pf_a 0 switch on={phase_filter}
+C66  sens_b pf_b {c_pfilt}
+XU12 pf_b 0 switch on={phase_filter}
+C67  sens_c pf_c {c_pfilt}
+XU13 pf_c 0 switch on={phase_filter}
 
 * --- Bus voltage sense ---
 R15 supply sens_supply {r_div_top}
@@ -104,8 +132,14 @@ R16 sens_supply 0 {r_div_bot}
 * last 0.5 ms, which is exactly 15 PWM periods.
 .tran 20n 3m 2.5m 20n uic
 
+* Two runs: both filters off, then both on.
 .control
 run
 wrdata out/sim.dat v(sh_a) v(sh_b) i(La) i(Lb) i(Lc) v(curr_a) v(curr_b) v(sens_a) v(sens_b) v(sens_supply) v(supply)
+alterparam phase_filter = 1
+alterparam curr_filter = 1
+reset
+run
+wrdata out/sim_filtered.dat v(sh_a) v(sh_b) i(La) i(Lb) i(Lc) v(curr_a) v(curr_b) v(sens_a) v(sens_b) v(sens_supply) v(supply)
 .endc
 .end

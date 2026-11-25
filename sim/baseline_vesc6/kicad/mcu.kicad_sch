@@ -1880,10 +1880,6 @@
 		(uuid "fb0bf2a0-d317-42f7-b022-b5e05481f6be")
 	)
 	(no_connect
-		(at 121.92 135.89)
-		(uuid "1876c30c-72b2-4a8d-9f32-bf8b213530b4")
-	)
-	(no_connect
 		(at 185.42 34.29)
 		(uuid "199124ca-dd64-45cf-a063-97cc545cbea7")
 	)
@@ -4797,17 +4793,6 @@
 		)
 		(uuid "0554bea0-89b2-4e25-9ea3-4c73921c94cb")
 	)
-	(hierarchical_label "PD2"
-		(shape input)
-		(at 121.92 140.97 180)
-		(effects
-			(font
-				(size 1.27 1.27)
-			)
-			(justify right)
-		)
-		(uuid "099473f1-6598-46ff-a50f-4c520832170d")
-	)
 	(hierarchical_label "SERVO"
 		(shape output)
 		(at 121.92 74.93 180)
@@ -7485,4 +7470,6 @@
 			)
 		)
 	)
+	(global_label "CURR_FILTER" (shape output) (at 121.92 140.97 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "7036ce6b-b06b-5f50-8039-5001ca4d6d1e") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
+	(global_label "PHASE_FILTER" (shape output) (at 121.92 135.89 180) (effects (font (size 1.27 1.27)) (justify right)) (uuid "d93cb9b7-f005-5633-abb8-f8354fd022fd") (property "Intersheetrefs" "${INTERSHEET_REFS}" (at 0 0 0) (effects (font (size 1.27 1.27)) (hide yes))))
 )

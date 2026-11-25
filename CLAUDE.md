@@ -4,6 +4,15 @@ This is a teaching project. The owner is new to motor drives and power
 electronics. Being understandable and checkable matters more than being
 finished quickly.
 
+## How to read these rules
+
+Most of these rules are defaults. Claude uses its own judgment about how
+to get the work done: which tool, what order, how large a step. When it
+departs from a default, it says so in its report: which rule, and why.
+
+A few rules are marked **always**. Those are not defaults. They change
+only when the owner says so.
+
 ## Writing
 
 - Explain each new term the first time it appears.
@@ -17,17 +26,30 @@ finished quickly.
 - Every schematic connection to an IC gets an entry in the datasheet
   reference log: part, pin, datasheet page or figure. A choice with no
   source is logged as "no reference, design decision".
-- Never state a part's pinout, rating or behaviour from memory. Read the
-  datasheet and cite it.
-- Build schematics one block at a time. Run ERC after each block.
+- **Always:** never state a part's pinout, rating or behaviour from
+  memory. Read the datasheet and cite it. If the datasheet cannot be
+  read, say so and log the fact as unverified.
+- Build in blocks and check after each one: ERC after a schematic block,
+  DRC after a layout block. How large a block is, is a judgment call.
 - After layout, run `kicad-cli pcb drc --schematic-parity`.
 - When a custom design rule is added, add a test that plants a violation
   and confirms DRC catches it.
-- `make check` must pass before any work is called done.
+- `make check` should pass before work is called done. If it does not,
+  the report says exactly what fails and why. A check is never weakened
+  to make it pass without saying so.
 
 ## Tools
 
-- Only open-source tools, installed from Ubuntu's archive where possible.
-  Ask before adding anything from another source.
-- Edit KiCad files as text and use `kicad-cli`. No GUI automation.
-- Nothing is sent for fabrication without the owner's own review.
+- **Always:** only open-source tools.
+- Anything in Ubuntu's archive may be installed without asking.
+- **Always:** ask before adding a tool or downloading a file from any
+  other source.
+- KiCad files may be changed as text, with `kicad-cli`, or by a script
+  that uses KiCad's own Python module (`pcbnew`). Keep the script in the
+  project, so the change can be read and re-run.
+- GUI automation is a last resort. Prefer anything that leaves a script
+  behind.
+- Exploratory work (trial layouts, renders, scratch simulations) needs no
+  permission. Keep it out of the project until it is worth keeping.
+- **Always:** nothing is sent for fabrication without the owner's own
+  review.

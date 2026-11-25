@@ -1,0 +1,52 @@
+* Baseline: the two switchable filters on their own, swept across frequency
+*
+* An AC analysis: the simulator applies a 1 V sine wave of each frequency
+* in turn and reports how much of it reaches each output. The cutoff
+* frequency of a filter is where the output has fallen to 71 % (1/sqrt 2)
+* of its low-frequency value.
+*
+* Part values come from the KiCad schematic through kicad_values.inc.
+* The four circuits below are the same filter parts in each switch state.
+
+.include kicad_values.inc
+
+* Filter switches (SN74LVC1G66). Datasheet SCES323R, table 5.5
+.param ron_sw  = 7.5   ; on-resistance, ohms. Typical at a 3 V supply
+.param coff_sw = 6p    ; capacitance of an open switch, farads. Typical, given at a 5 V supply
+.param roff_sw = 1G    ; open switch
+
+Vin in 0 dc 0 ac 1
+
+* --- Current filter, fast setting: switch open ---
+R35f in cfast {r_cfilt}
+C29f cfast 0 {c_cfilt}
+Rswf cfast cfast_x {roff_sw}
+Cswf cfast cfast_x {coff_sw}
+C71f cfast_x 0 {c_cfilt_slow}
+
+* --- Current filter, slow setting: switch closed ---
+R35s in cslow {r_cfilt}
+C29s cslow 0 {c_cfilt}
+Rsws cslow cslow_x {ron_sw}
+C71s cslow_x 0 {c_cfilt_slow}
+
+* --- Phase voltage filter on: switch closed ---
+R17n in pon {r_div_top}
+R18n pon 0 {r_div_bot}
+C65n pon pon_x {c_pfilt}
+Rswn pon_x 0 {ron_sw}
+
+* --- Phase voltage filter off: switch open ---
+R17o in poff {r_div_top}
+R18o poff 0 {r_div_bot}
+C65o poff poff_x {c_pfilt}
+Rswo poff_x 0 {roff_sw}
+Cswo poff_x 0 {coff_sw}
+
+.ac dec 500 10 1G
+
+.control
+run
+wrdata out/filters.dat vm(cfast) vm(cslow) vm(pon) vm(poff)
+.endc
+.end

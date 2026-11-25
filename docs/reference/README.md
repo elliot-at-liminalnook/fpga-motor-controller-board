@@ -9,6 +9,16 @@ own design.
 | [vesc6_open_hardware](vesc6_open_hardware/SOURCE.md) | A community KiCad project following the VESC 6 schematics | MIT |
 | [vesc6_mkvi_manual](vesc6_mkvi_manual/README.md) | A review of Trampa's VESC 6 MkVI user manual, revision 1.0 from 2022. The PDF itself came bundled with the community project. | None: Trampa's document |
 
+## Read online, not stored: the official VESC firmware
+
+The firmware that runs on Trampa's boards is open source (GPL version 3)
+at <https://github.com/vedderb/bldc>. Its file
+`hwconf/trampa/vesc6/hw_60_core.h` states which microcontroller pin does
+what on each VESC 6 revision, including the MkVI. It was read at commit
+`8264240b82ad1b536dfaf3269bc507ac348435bc` and is cited by line number in
+[the MkVI feature list](../../sim/baseline_vesc6/mkvi-features.md). No
+copy is kept here, so those citations are not machine-checked.
+
 ## Not downloaded: Trampa's current MkVI manual and wiring guide
 
 We hold a 2022 copy of the manual (see the table above). The copies on

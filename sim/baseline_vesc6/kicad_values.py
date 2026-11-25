@@ -31,6 +31,8 @@ VALUES = {
     "r_div_bot": (["R18", "R20", "R22", "R16"], "same", "voltage divider, lower resistor, ohms"),
     "r_cfilt": (["R35", "R36", "R37"], "same", "current signal filter resistor, ohms"),
     "c_cfilt": (["C29", "C30", "C45"], "same", "current signal filter capacitor, farads"),
+    "c_cfilt_slow": (["C71", "C72", "C73"], "same", "extra current filter capacitor, switched in for the slow setting, farads"),
+    "c_pfilt": (["C65", "C66", "C67"], "same", "phase voltage filter capacitor, switched, farads"),
     "c_bulk": (["C48", "C49", "C50", "C51"], "sum", "bulk bus capacitors in parallel, farads"),
     "c_ceramic": (["C26", "C27", "C37", "C39", "C40", "C41", "C43", "C44"], "sum", "ceramic bus capacitors in parallel, farads"),
 }
@@ -42,6 +44,17 @@ PHASES = {
     "B": ("Q3", "Q4", "R29", "U6", "P9", "R19", "R20", "R36", "C30"),
     "C": ("Q1", "Q2", "R24", "U5", "P8", "R21", "R22", "R37", "C45"),
 }
+
+# The switchable filters added by changes/01_switchable_filters.py.
+FILTERS = {
+    #     phase filter: switch, capacitor   current filter: switch, capacitor
+    "A": ("U11", "C65", "U14", "C71"),
+    "B": ("U12", "C66", "U15", "C72"),
+    "C": ("U13", "C67", "U16", "C73"),
+}
+SWITCH_DECOUPLING = ["C68", "C69", "C70", "C74", "C75", "C76"]
+# Which microcontroller pin drives each filter control line: (U1 pin number, port name).
+FILTER_CONTROL = {"PHASE_FILTER": ("2", "PC13"), "CURR_FILTER": ("54", "PD2")}
 
 PREFIX = {"p": 1e-12, "n": 1e-9, "u": 1e-6, "m": 1e-3, "": 1.0, "r": 1.0, "k": 1e3, "M": 1e6}
 
@@ -67,14 +80,16 @@ def load_netlist():
     )
     root = ET.parse(xml).getroot()
     values = {c.get("ref"): c.findtext("value") for c in root.find("components")}
-    pins = collections.defaultdict(dict)
+    pins = collections.defaultdict(dict)       # part -> pin number -> net name
+    functions = collections.defaultdict(dict)  # part -> pin number -> the pin's name on its symbol
     for net in root.find("nets"):
         for node in net.findall("node"):
             pins[node.get("ref")][node.get("pin")] = net.get("name")
-    return values, pins
+            functions[node.get("ref")][node.get("pin")] = node.get("pinfunction") or ""
+    return values, pins, functions
 
 
-def wiring_checks(pins):
+def wiring_checks(pins, functions):
     """Yield (description, passed) for each wiring fact the simulation assumes."""
 
     def nets(ref):
@@ -104,10 +119,38 @@ def wiring_checks(pins):
     for ref in VALUES["c_bulk"][0] + VALUES["c_ceramic"][0]:
         yield f"bus: capacitor {ref} is across the supply", between(ref, "SUPPLY", "GND")
 
+    # Switchable filters. Switch pins: 1 and 2 are the two ends of the switch,
+    # 4 is the control input, 5 is supply and 3 is ground (see datasheet-log.md).
+    def supplied(ref):
+        return pins[ref]["5"] == "VCC" and pins[ref]["3"] == "GND"
+
+    for ph, (psw, pcap, csw, ccap) in FILTERS.items():
+        sens, curr = f"/DRV8301/SENS_{ph}", f"/power/CURR_{ph}"
+        mid = pins[psw]["1"]
+        yield f"phase {ph}: filter capacitor {pcap} runs from the divider to switch {psw} pin 1", (
+            between(pcap, sens, mid) and mid not in (sens, "GND", "VCC")
+        )
+        yield f"phase {ph}: switch {psw} pin 2 goes to ground", pins[psw]["2"] == "GND"
+        yield f"phase {ph}: switch {psw} control pin 4 is on PHASE_FILTER", pins[psw]["4"] == "PHASE_FILTER"
+        yield f"phase {ph}: switch {psw} is supplied, pin 5 on the logic supply and pin 3 on ground", supplied(psw)
+        mid = pins[csw]["2"]
+        yield f"phase {ph}: switch {csw} pin 1 is on the filtered current signal", pins[csw]["1"] == curr
+        yield f"phase {ph}: filter capacitor {ccap} runs from switch {csw} pin 2 to ground", (
+            between(ccap, mid, "GND") and mid not in (curr, "GND", "VCC")
+        )
+        yield f"phase {ph}: switch {csw} control pin 4 is on CURR_FILTER", pins[csw]["4"] == "CURR_FILTER"
+        yield f"phase {ph}: switch {csw} is supplied, pin 5 on the logic supply and pin 3 on ground", supplied(csw)
+    for ref in SWITCH_DECOUPLING:
+        yield f"switch supply: decoupling capacitor {ref} is across the logic supply", between(ref, "VCC", "GND")
+    for net, (pin, port) in FILTER_CONTROL.items():
+        yield f"{net} is driven by microcontroller pin {pin}, named {port} on its symbol", (
+            pins["U1"][pin] == net and functions["U1"][pin].startswith(port)
+        )
+
 
 def extract():
     """Return (params, checks). params maps name -> (number, refs, note)."""
-    values, pins = load_netlist()
+    values, pins, functions = load_netlist()
     params = {}
     for name, (refs, how, note) in VALUES.items():
         numbers = [parse_value(values[r]) for r in refs]
@@ -117,7 +160,7 @@ def extract():
             params[name] = (numbers[0], refs, note)
         else:
             params[name] = (sum(numbers), refs, note)
-    return params, list(wiring_checks(pins))
+    return params, list(wiring_checks(pins, functions))
 
 
 def write_inc(params):

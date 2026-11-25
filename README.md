@@ -24,8 +24,12 @@ is signed by the distribution and the source is available.
 | git | system | History and review of every change |
 
 Deliberately left out for now, to keep the set of things you have to trust
-small: KiCad MCP servers, autorouters, and code-to-circuit languages. The
-AI assistant edits KiCad's plain-text files and runs `kicad-cli` directly.
+small: KiCad MCP servers, third-party autorouters, and code-to-circuit
+languages. The AI assistant edits KiCad's plain-text files, runs
+`kicad-cli`, and for board layout uses `pcbnew`, the Python module that
+comes with KiCad. Board changes are scripts kept in the project. One of
+them holds a small track router, about 150 lines, written here so it can
+be read.
 KiCad's 3D model library (about 4.8 GB) is also not installed.
 
 ## How to check everything
@@ -60,6 +64,11 @@ is a complete existing motor driver set up to run here: a community KiCad
 project following the VESC 6, plus a circuit file of its power stage
 driving our motor. Its part values flow from the KiCad schematic into the
 simulation, so it is something to build from and compare against.
+
+We are adding the features of Trampa's current VESC 6, the MkVI, to our
+copy one block at a time. The list, with the evidence for each feature
+and what is done, is in
+[sim/baseline_vesc6/mkvi-features.md](sim/baseline_vesc6/mkvi-features.md).
 
 ## From lessons to our own board
 
