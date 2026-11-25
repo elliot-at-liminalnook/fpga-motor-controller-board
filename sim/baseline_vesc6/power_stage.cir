@@ -1,0 +1,111 @@
+* Baseline: a VESC 6 style power stage and its sensing, driving the D5065
+*
+* A system-level model. Part values and wiring come from the KiCad
+* schematic in kicad/ through kicad_values.inc. Resistors and capacitors
+* below carry the same reference numbers as the schematic (R32, C29, ...)
+* so each line can be traced to a symbol.
+*
+* What stands in for the chips, which have no models here:
+*   MOSFETs (Q1-Q6)        ideal switches with an on-resistance, plus diodes
+*   gate driver (U3)       ideal on/off commands with a dead time
+*   amplifiers (U5-U7)     ideal gain blocks
+* Lesson 02 covers what one real switching edge looks like.
+
+.include kicad_values.inc
+
+* --- Operating point (ours, not from the schematic) ---
+.param vbus  = 24      ; bus voltage, volts
+.param fsw   = 30k     ; PWM frequency, hertz. The firmware's default for this board
+.param d_a   = 0.52    ; duty cycle, phase A
+.param d_b   = 0.49    ; duty cycle, phase B
+.param d_c   = 0.49    ; duty cycle, phase C
+.param rlead = 10m     ; resistance of the leads from the bench supply, ohms (assumed)
+
+* --- The motor: ODrive D5065, rotor held still (see docs/system-map.md) ---
+.param rph   = 39m     ; phase resistance, ohms
+.param lph   = 16u     ; phase inductance, henries
+
+* --- Stand-in values. Each needs a datasheet before it is trusted. ---
+.param ron   = 3m      ; MOSFET on-resistance, ohms. PLACEHOLDER, needs the STL130N6F7 datasheet
+.param tdead = 100n    ; dead time, seconds. PLACEHOLDER, set by R13 on the DRV8301, needs its datasheet
+.param gain  = 20      ; AD8418 gain. From Analog Devices' product page: "Initial gain = 20 V/V"
+.param vcc   = 3.3     ; logic supply, volts. The firmware configuration's V_REG
+
+.param tper  = {1/fsw}
+.param tedge = 10n
+
+* --- Supply and bus capacitors ---
+Vsupply src 0 {vbus}
+Rlead   src supply {rlead}
+Cbulk   supply 0 {c_bulk}    ic={vbus}
+Ccer    supply 0 {c_ceramic} ic={vbus}
+
+* --- One inverter leg: two switches, each with a diode ---
+* The PWM is centre-aligned: every leg's on-time is centred on the middle
+* of the period. The high switch turns on tdead after the low switch turns
+* off, and the low switch turns on tdead after the high switch turns off.
+.subckt leg supply sw d=0.5
+Vgh gh 0 PULSE(0 1 {(1-d)*tper/2 + tdead/2} {tedge} {tedge} {d*tper - tdead - tedge} {tper})
+Vgl gl 0 PULSE(1 0 {(1-d)*tper/2 - tdead/2} {tedge} {tedge} {d*tper + tdead - tedge} {tper})
+S_high supply sw gh 0 SWMOS
+S_low  sw     0  gl 0 SWMOS
+D_high sw supply DBODY
+D_low  0  sw     DBODY
+.ends leg
+.model SWMOS SW(Ron={ron} Roff=1Meg Vt=0.5 Vh=0.1)
+.model DBODY D(Is=1e-9 Rs=5m)
+
+Xleg_a supply sh_a leg d={d_a}
+Xleg_b supply sh_b leg d={d_b}
+Xleg_c supply sh_c leg d={d_c}
+
+* --- Shunts, in line with each motor wire ---
+R32 sh_a ph_a {r_shunt}
+R29 sh_b ph_b {r_shunt}
+R24 sh_c ph_c {r_shunt}
+
+* --- Motor: three windings joined at a neutral point ---
+La ph_a ma {lph} ic=0
+Ra ma neutral {rph}
+Lb ph_b mb {lph} ic=0
+Rb mb neutral {rph}
+Lc ph_c mc {lph} ic=0
+Rc mc neutral {rph}
+
+* --- Current sense: amplifier, then filter ---
+* Output sits at half the logic supply for zero current and moves up for
+* current flowing out to the motor.
+Bamp_a c_a 0 V = {vcc/2} + {gain}*(V(sh_a) - V(ph_a))
+Bamp_b c_b 0 V = {vcc/2} + {gain}*(V(sh_b) - V(ph_b))
+Bamp_c c_c 0 V = {vcc/2} + {gain}*(V(sh_c) - V(ph_c))
+R35 c_a curr_a {r_cfilt}
+C29 curr_a 0 {c_cfilt}
+R36 c_b curr_b {r_cfilt}
+C30 curr_b 0 {c_cfilt}
+R37 c_c curr_c {r_cfilt}
+C45 curr_c 0 {c_cfilt}
+
+* --- Phase voltage sense: one divider per switch node ---
+R17 sh_a sens_a {r_div_top}
+R18 sens_a 0 {r_div_bot}
+R19 sh_b sens_b {r_div_top}
+R20 sens_b 0 {r_div_bot}
+R21 sh_c sens_c {r_div_top}
+R22 sens_c 0 {r_div_bot}
+
+* --- Bus voltage sense ---
+R15 supply sens_supply {r_div_top}
+R16 sens_supply 0 {r_div_bot}
+
+* Solver tolerance suited to amps, not microamps. See lesson 02.
+.options abstol=1n
+
+* Run for 3 ms, long enough for the current to settle, and record the
+* last 0.5 ms, which is exactly 15 PWM periods.
+.tran 20n 3m 2.5m 20n uic
+
+.control
+run
+wrdata out/sim.dat v(sh_a) v(sh_b) i(La) i(Lb) i(Lc) v(curr_a) v(curr_b) v(sens_a) v(sens_b) v(sens_supply) v(supply)
+.endc
+.end

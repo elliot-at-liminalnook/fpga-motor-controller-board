@@ -1,0 +1,46 @@
+* Lesson 01: one half-bridge leg driving one motor phase
+*
+* The motor phase is modelled as a resistor and inductor in series.
+* Its far end is held at half the bus voltage, which stands in for the
+* average voltage of the other two phases.
+*
+* Switches are ideal here on purpose. Real MOSFETs come in lesson 02.
+
+.param vbus  = 24      ; DC bus voltage, volts
+.param fsw   = 20k     ; PWM switching frequency, hertz
+.param duty  = 0.7     ; fraction of each period the high-side switch is commanded on
+.param tdead = 200n    ; dead time: both switches off, seconds
+.param rph   = 0.5     ; phase resistance, ohms
+.param lph   = 500u    ; phase inductance, henries
+.param tper  = {1/fsw}
+
+* --- DC bus and the stand-in for the other phases ---
+Vbus bus 0 {vbus}
+Vmid mid 0 {vbus/2}
+
+* --- Gate commands (1 = on, 0 = off). These are what the FPGA would produce. ---
+* High side: on from tdead until duty*tper
+Vgh gh 0 PULSE(0 1 {tdead} 10n 10n {duty*tper - tdead} {tper})
+* Low side: off from 0 until duty*tper + tdead, on for the rest of the period
+Vgl gl 0 PULSE(1 0 0 10n 10n {duty*tper + tdead} {tper})
+
+* --- The half bridge: two switches, each with a freewheel diode ---
+S_high bus sw gh 0 SWIDEAL
+S_low  sw  0  gl 0 SWIDEAL
+D_high sw  bus DFREE
+D_low  0   sw  DFREE
+.model SWIDEAL SW(Ron=10m Roff=1Meg Vt=0.5 Vh=0.1)
+.model DFREE   D(Is=1e-9 Rs=10m)
+
+* --- One motor phase ---
+Vi  sw sw_l 0          ; zero-volt source used as an ammeter
+L1  sw_l n1 {lph} ic=0
+R1  n1 mid {rph}
+
+.tran 50n 8m 0 50n uic
+
+.control
+run
+wrdata out.dat v(sw) i(Vi) v(gh) v(gl)
+.endc
+.end

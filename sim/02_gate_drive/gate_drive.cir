@@ -1,0 +1,65 @@
+* Lesson 02: the gate is a capacitor, and it needs a driver
+*
+* One MOSFET switches a 10 A load on and off. The simulation runs twice:
+* once with a strong gate drive (5 ohm) and once with a weak one (500 ohm).
+*
+* The MOSFET here is NOT a real part. It is built from visible pieces with
+* round-number values so that every hand calculation can be followed:
+*   - a channel that passes current according to the gate voltage
+*   - a capacitor from gate to source
+*   - a capacitor from gate to drain
+* A real part's datasheet values replace these when parts are chosen.
+
+.param vbus  = 24      ; DC bus voltage, volts
+.param iload = 10      ; load current being switched, amps
+.param vdrv  = 12      ; voltage the gate is driven to, volts
+.param rg    = 5       ; resistance between the drive source and the gate, ohms
+
+.param vth   = 3       ; threshold: gate voltage where the channel starts to conduct, volts
+.param kp    = 50      ; channel strength: current = kp/2 * (Vgs - vth)^2, amps per volt^2
+.param cgs   = 3n      ; gate-to-source capacitance, farads
+.param cgd   = 0.5n    ; gate-to-drain capacitance, farads
+
+.param tau   = {rg*(cgs+cgd)}   ; the gate's RC time constant, seconds
+
+* --- The power circuit ---
+* A motor winding is an inductor, and over the few nanoseconds of one
+* switching edge its current cannot change. So the load is modelled as a
+* constant 10 A. When the MOSFET is off, that current circulates through
+* the freewheel diode back to the bus.
+* The bus supply doubles as the ammeter: whatever leaves it and does not
+* come back through the diode is the current into the MOSFET's drain.
+Vbus  bus 0 {vbus}
+Iload bus d {iload}
+Dfw   d bus DFREE
+.model DFREE D(Is=1e-9 Rs=1m)
+
+* --- The MOSFET, built from pieces ---
+M1  d  g 0 0 CHANNEL
+.model CHANNEL NMOS(level=1 Vto={vth} Kp={kp})
+Cgs g  0  {cgs}
+Cgd g  d  {cgd}
+
+* --- The gate drive ---
+* On at 1 tau, off at 13 tau. Timing scales with tau so both runs show the
+* same shape at different speeds.
+Vdrv drv 0 PULSE(0 {vdrv} {tau} {tau/1000} {tau/1000} {12*tau} {40*tau})
+Rg   drv g {rg}
+
+* Solver setting. By default ngspice insists that currents settle to within
+* 1 picoamp, a tolerance meant for microchip-scale circuits. On a 10 A
+* circuit that is finer than the arithmetic can resolve and the solver
+* stalls. 1 nanoamp is still ten billion times smaller than the load.
+.options abstol=1n
+
+.tran {tau/2000} {24*tau} 0 {tau/2000}
+
+.control
+run
+wrdata out_driver.dat v(g) v(d) i(Vbus)
+alterparam rg = 500
+reset
+run
+wrdata out_weak.dat v(g) v(d) i(Vbus)
+.endc
+.end
