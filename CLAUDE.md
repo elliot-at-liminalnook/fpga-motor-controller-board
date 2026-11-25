@@ -1,8 +1,33 @@
 # Project rules
 
-This is a teaching project. The owner is new to motor drives and power
-electronics. Being understandable and checkable matters more than being
-finished quickly.
+## What this project is
+
+An open-source motor controller with a good feature set, built so that
+anyone can check it.
+
+- **The goal is a design worth using,** not a set of lessons. The feature
+  set of Trampa's VESC 6 MkVI is the inspiration. Its features, and the
+  evidence for each, are listed in `sim/baseline_vesc6/mkvi-features.md`.
+- **Open source throughout:** the tools, and the design itself. Anything
+  borrowed keeps its licence, and where it came from is written down.
+- **Checkable by anyone.** Every claim has a check that can be rerun with
+  `make check`. That is what makes an open design worth trusting.
+- **The owner is new to motor drives and power electronics.** Writing
+  stays plain. A lesson is written when it helps the owner understand or
+  decide something. Lessons are no longer the point.
+- Being correct and checkable matters more than being finished quickly.
+
+Decided by the owner on 2026-11-25: **we are designing a new board**, and
+choosing its feature set ourselves.
+
+- `board/features.md` is the new board's feature list. A feature is in
+  only when the owner has marked it there. Claude proposes, the owner
+  decides.
+- The copy of the community VESC 6 board in `sim/baseline_vesc6` stays as
+  a reference and as the place the tools were proven. Do not extend it
+  further unless asked.
+- The tools made for it (the netlist checks, the board script helpers,
+  the layout checks) are meant to be reused on the new board.
 
 ## How to read these rules
 
@@ -16,8 +41,17 @@ only when the owner says so.
 ## Writing
 
 - Explain each new term the first time it appears.
-- One idea per lesson. State what the reader should take away.
+- One idea per section. State what the reader should take away.
 - Say what a check does not cover as well as what it does.
+
+## Features
+
+- Every feature has a row in a feature list: what it is, the evidence for
+  it, and how far it has got (schematic, simulation, board).
+- A feature is not called done on the strength of one of those. Say which
+  it has reached.
+- Record what a feature costs as well as what it adds: board area, parts
+  on a second side, holes in a plane, anything moved to make room.
 
 ## Verification
 

@@ -184,3 +184,51 @@ def supply_width(board, layer, x_range, y_range, step_y=0.25, step_x=0.05):
         inside = sum(1 for i in range(nx + 1) if any(f.Contains(point(x_range[0] + i * step_x, y)) for f in fills))
         cuts.append((round(y, 2), inside * step_x))
     return cuts
+
+
+# ------------------------------------------------- 5. can a factory make it?
+
+
+def board_minimums(board):
+    """The smallest features on the board: the numbers a factory's limits are compared with.
+
+    track    narrowest track, mm
+    gap      the clearance the board's own rules demand, mm. DRC confirms nothing is closer.
+    drill    smallest drilled hole in a via, mm
+    ring     narrowest ring of copper around a via's hole, mm
+    hole_gap smallest distance between the edges of two drilled holes, mm
+    layers   number of copper layers
+    two_sided  True if parts sit on both faces
+    """
+    vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]
+    holes = [(mm(v.GetPosition().x), mm(v.GetPosition().y), mm(v.GetDrill()) / 2) for v in vias]
+    for f in board.GetFootprints():
+        for p in f.Pads():
+            if p.GetDrillSize().x > 0:
+                holes.append((mm(p.GetPosition().x), mm(p.GetPosition().y), mm(max(p.GetDrillSize().x, p.GetDrillSize().y)) / 2))
+    hole_gap = min(math.hypot(a[0] - b[0], a[1] - b[1]) - a[2] - b[2]
+                   for i, a in enumerate(holes) for b in holes[i + 1:])
+    return {
+        "track": min(mm(t.GetWidth()) for t in board.GetTracks() if t.GetClass() != "PCB_VIA"),
+        "gap": mm(board.GetDesignSettings().m_NetSettings.GetDefaultNetclass().GetClearance()),
+        "drill": min(mm(v.GetDrill()) for v in vias),
+        "ring": min((mm(v.GetWidth(pcbnew.F_Cu)) - mm(v.GetDrill())) / 2 for v in vias),
+        "hole_gap": hole_gap,
+        "layers": board.GetCopperLayerCount(),
+        "two_sided": len({layer_name(board, f) for f in board.GetFootprints()}) > 1,
+    }
+
+
+def cannot_make(minimums, limits):
+    """Compare a board's minimums with one factory's limits. Returns the list of reasons it cannot be made as it is."""
+    reasons = []
+    for ours, theirs, what in (("track", "min_track", "track width"), ("gap", "min_gap", "gap between copper"),
+                               ("drill", "min_drill", "drilled hole"), ("ring", "min_via_ring", "copper ring around a via"),
+                               ("hole_gap", "min_hole_gap", "gap between holes")):
+        if limits[theirs] is not None and minimums[ours] < limits[theirs] - 1e-9:
+            reasons.append(f"{what} {minimums[ours]:.3f} mm is under their {limits[theirs]} mm")
+    if minimums["layers"] > limits["max_layers"]:
+        reasons.append(f"{minimums['layers']} layers is over their {limits['max_layers']}")
+    if minimums["two_sided"] and not limits["two_sided_assembly"]:
+        reasons.append("parts on both sides")
+    return reasons

@@ -8,6 +8,7 @@ own design.
 | [vesc6](vesc6/README.md) | The official VESC 6 MK5 schematic, with a block-by-block review | CC BY-SA 4.0 |
 | [vesc6_open_hardware](vesc6_open_hardware/SOURCE.md) | A community KiCad project following the VESC 6 schematics | MIT |
 | [vesc6_mkvi_manual](vesc6_mkvi_manual/README.md) | A review of Trampa's VESC 6 MkVI user manual, revision 1.0 from 2022. The PDF itself came bundled with the community project. | None: Trampa's document |
+| [fabricators](fabricators/README.md) | What three board assembly companies say they can make, read from their websites | Figures only, in `limits.json` |
 
 ## Read online, not stored: the official VESC firmware
 

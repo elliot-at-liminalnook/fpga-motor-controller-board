@@ -1,0 +1,53 @@
+{
+  "read_on": "2026-11-25",
+  "note": "Figures as shown on each company's public capability page on the date above, read through Firefox. Lengths in mm. null means the page did not say, or it was not read.",
+  "fabricators": {
+    "JLCPCB": {
+      "where": "China",
+      "pages": ["https://jlcpcb.com/capabilities/pcb-capabilities", "https://jlcpcb.com/capabilities/pcb-assembly-capabilities"],
+      "min_track": 0.09,
+      "min_gap": 0.09,
+      "min_drill": 0.15,
+      "min_via_ring": 0.05,
+      "min_hole_gap": 0.2,
+      "max_layers": 32,
+      "two_sided_assembly": true,
+      "remarks": {
+        "min_track": "Multilayer, 1 oz copper: 0.09 / 0.09 mm track and spacing. 0.10 for 1 and 2 layers.",
+        "min_drill": "0.15 mm hole. The page says 0.2 mm is preferred and that smaller holes, and small vias, cost more.",
+        "min_via_ring": "Derived: the page says via diameter should be 0.1 mm larger than the hole (0.15 preferred), which is 0.05 mm of copper each side.",
+        "min_hole_gap": "Via hole-to-hole spacing 0.2 mm. Pad hole-to-hole spacing is 0.45 mm."
+      }
+    },
+    "PCBWay": {
+      "where": "China",
+      "pages": ["https://www.pcbway.com/capabilities.html", "https://www.pcbway.com/assembly-capabilities.html"],
+      "min_track": 0.1,
+      "min_gap": 0.1,
+      "min_drill": 0.15,
+      "min_via_ring": 0.15,
+      "min_hole_gap": null,
+      "max_layers": 14,
+      "two_sided_assembly": true,
+      "remarks": {
+        "min_drill": "0.15 mm. Holes under 0.2 mm cost extra.",
+        "min_via_ring": "Minimum annular ring for pads with vias in the middle: 0.15 mm.",
+        "min_hole_gap": "Not found on the page."
+      }
+    },
+    "MacroFab": {
+      "where": "United States",
+      "pages": ["https://www.macrofab.com/capabilities"],
+      "min_track": 0.0762,
+      "min_gap": 0.0762,
+      "min_drill": 0.1016,
+      "min_via_ring": 0.0762,
+      "min_hole_gap": 0.5,
+      "max_layers": 36,
+      "two_sided_assembly": true,
+      "remarks": {
+        "min_hole_gap": "The page lists 'PTH Drill to Drill' as 0.5 mm. It does not say whether that is edge to edge or centre to centre. Taken here as edge to edge, the stricter reading."
+      }
+    }
+  }
+}

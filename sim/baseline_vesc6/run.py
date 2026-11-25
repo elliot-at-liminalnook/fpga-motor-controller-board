@@ -242,6 +242,29 @@ report(caught_decoupling > MAX_REACH, f"decoupling: with C76's ground via remove
 report(width_worst(board, {**CURRENT, "VCC": 0.3})[0] < MIN_FACTOR, "track width: if the 3.3 V supply track had to carry 0.3 A, the check would fail")
 report(caught_supply < UPSTREAM_NARROWEST["In1.Cu"], f"supply plane: four more vias planted in a row narrow In1.Cu to {caught_supply:.2f} mm")
 
+# --- 1e. Could a factory make it? ------------------------------------------
+# The board's smallest features against what three assembly companies say they
+# can make. Their figures were read from their websites: see
+# docs/reference/fabricators. It does not ask whether they stock our parts,
+# what it costs, or how long it takes.
+print("1e. Could a factory make this board? (limits read from their websites)")
+FABRICATORS = json.loads((HERE / "../../docs/reference/fabricators/limits.json").read_text())
+smallest = quality.board_minimums(board)
+print("        this board: narrowest track %(track).2f mm, copper gap %(gap).2f mm, smallest hole %(drill).2f mm, "
+      "via ring %(ring).2f mm, closest holes %(hole_gap).2f mm apart, %(layers)d layers, " % smallest
+      + ("parts on both sides" if smallest["two_sided"] else "parts on one side"))
+# The recorded answer for each. MacroFab's "no" is upstream's doing: seven pairs of
+# upstream ground vias sit 0.44 to 0.49 mm apart, and MacroFab's page asks for 0.5 mm
+# between drilled holes (taken as edge to edge). None of the holes change 01 added is involved.
+KNOWN_MAKEABLE = {"JLCPCB": True, "PCBWay": True, "MacroFab": False}
+for name, limits in FABRICATORS["fabricators"].items():
+    reasons = quality.cannot_make(smallest, limits)
+    report((not reasons) == KNOWN_MAKEABLE[name], f"{name} ({limits['where']}): "
+           + ("within every limit read" if not reasons else "NOT as it stands: " + "; ".join(reasons)) + " (as recorded)")
+too_small = dict(smallest, drill=0.08)
+report(all(quality.cannot_make(too_small, limits) for limits in FABRICATORS["fabricators"].values()),
+       "planted fault: with one hole shrunk to 0.08 mm, every one of them says no")
+
 # --- 2. Wiring -----------------------------------------------------------
 print("2. Wiring the simulation assumes, read from the KiCad netlist")
 params, checks = kicad_values.extract()

@@ -1,10 +1,18 @@
 # FOC motor controller: the hardware between the FPGA and the motor
 
-A learning project. The FOC algorithm lives on an FPGA; this repository
-models and eventually designs everything between the FPGA's pins and the
-motor's wires.
+An open-source motor controller with a good feature set, built so that
+anyone can check it. The FOC algorithm lives on an FPGA; this repository
+designs everything between the FPGA's pins and the motor's wires.
 
-Start with [docs/system-map.md](docs/system-map.md).
+It began as a set of lessons. On 2026-11-25 the aim changed: we are
+designing our own board, taking the feature set of Trampa's VESC 6 MkVI
+as inspiration and choosing what we want from it. The lessons remain, and
+more are written when they help a decision.
+
+- **What the board will do:** [board/features.md](board/features.md). A
+  proposal so far. Nothing is designed yet.
+- **How the pieces fit together:** [docs/system-map.md](docs/system-map.md).
+- **What to rerun to check everything:** `make check`.
 
 Other people's designs kept for study are indexed in
 [docs/reference](docs/reference/README.md).
