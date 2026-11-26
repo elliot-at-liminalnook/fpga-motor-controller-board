@@ -1,0 +1,19 @@
+# TI ADS7038, 16-pin WQFN (RTE). Source: datasheet SBAS979C (rev. C, September 2024), table 5-1 on page 3.
+# number,name,type
+1,AIN2,in
+2,AIN3,in
+3,AIN4,in
+4,AIN5,in
+5,AIN6,in
+6,AIN7,in
+7,AVDD,pwr
+8,DECAP,pwr
+9,GND,pwr
+10,DVDD,pwr
+11,CS,in
+12,SDO,out
+13,SCLK,in
+14,SDI,in
+15,AIN0,in
+16,AIN1,in
+17,PAD,pwr

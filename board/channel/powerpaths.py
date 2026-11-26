@@ -1,0 +1,303 @@
+#!/usr/bin/env python3
+"""Can the power copper carry the current? Measured on the built board, with a hand calculation beside it.
+
+The owner's figures are 30 A all day and 60 A for a few seconds in each motor phase, as the peak of a sine wave.
+  - A motor that is turning heats the copper like a steady current of peak / sqrt 2 (the "RMS" value: 21 A and 42 A).
+  - A motor that is HELD STILL has the full peak flowing steadily in one phase. thermal.py already counts that
+    case, so this file does too: every pass/fail line below uses the full 30 A and 60 A as steady currents. The
+    turning-motor figures are exactly half the watts and are printed for the worst link only.
+  - The battery side (VBUS and ground return) really carries less than the phase current on average. It is
+    given the full figure anyway: simple, and on the safe side.
+
+What is measured: for each link of the loop, cuts are taken across the direction the current flows, every
+0.1 mm, and the FILLED copper (what KiCad's zone filler actually left, GetFilledPolysList, less any drilled hole)
+on each cut is added up. Resistance is the sum over the cuts of  rho x step / (copper width x thickness).
+That is a lower bound: it lets the current spread sideways for free between one cut and the next, and it leaves
+out the crowding where current leaves a pad or a group of vias. The narrowest cut is reported as well.
+In particular, where an island is made wider on one side to pass a group of vias, the whole extra width is
+counted, although the current has to turn sideways to use it.
+
+Assumed, with NO source read (the fabricators' pages were not read for this):
+  - outer copper 35 um ("1 oz"); inner copper taken as 17.5 um, because inner layers are often thinner;
+  - via wall plating 25 um, as in thermal.py; every via counted over the full 1.6 mm, which is too long for
+    a via that only goes one layer down, so on the safe side;
+  - copper resistivity 1.72e-8 ohm m at 20 C, rising 0.39 % per degree: taken at 100 C, 1.31 times that.
+"""
+import math
+import pathlib
+import sys
+
+import numpy
+import pcbnew
+
+HERE = pathlib.Path(__file__).resolve().parent
+BOARD = HERE / "kicad" / "channel.kicad_pcb"
+mm, MM = pcbnew.ToMM, pcbnew.FromMM
+
+RHO = 1.72e-8 * (1 + 0.0039 * 80)        # ohm m, copper at 100 C                                   [physical constant]
+T_OUTER, T_INNER = 35e-6, 17.5e-6        # m of copper                                              [assumed, see above]
+THICK = {"F.Cu": T_OUTER, "B.Cu": T_OUTER, "In1.Cu": T_INNER, "In2.Cu": T_INNER}
+PLATING, VIA_DRILL, BOARD_THICK = 25e-6, 0.3e-3, 1.6e-3      # m                                    [assumed, as thermal.py]
+R_ON_HOT = 4.9e-3 * 1.75                 # ohm, MOSFET at 125 C: CSD19532Q5B, SLPS414B pages 3 and 6, as thermal.py
+R_SHUNT = 0.5e-3                         # ohm, the value in circuit.py
+# The way heat leaves, as thermal.py has it: the back of the board is pressed on the robot's frame through a
+# soft insulating pad. Copper on the back loses heat through the pad only; copper on the front or inside has
+# the board's glass-epoxy to cross first (counted at the full 1.6 mm for all of it, on the safe side).
+PAD_PATH = 0.5e-3 / 3.0                  # m2 K/W: 0.5 mm of pad at 3 W/m/K                          [assumed, as thermal.py]
+BOARD_PATH = BOARD_THICK / 0.3           # m2 K/W: 1.6 mm of glass-epoxy at 0.3 W/m/K                [assumed, typical]
+K_COPPER = 390.0                         # W/m/K
+LIMIT_30, LIMIT_60 = 20.0, 40.0          # deg C the copper may warm above the frame                 [design decision, no source]
+STEP = 0.1                               # mm between cuts
+# The measured state, recorded so that a change shows (a line passes when the board matches the record).
+# Before 2026-11-25 every island had 2.4 mm (2.2 in places) and warmed about 77 C at 60 A by the estimate below.
+# B was 4.8 until 2026-11-25: the shunts' sense tracks (decision 24) took 0.2 mm of its narrowest cut. Worse, and recorded as such.
+KNOWN_ISLAND_NECK = {"A": 4.8, "B": 4.6, "C": 3.8}     # mm of copper on the narrowest cut of each PH_x island on the back
+KNOWN_ISLAND_FAILS = []                                # phases whose island is over the limits below: none now
+# Of each shunt's ground vias, how many have front copper of their own net on three sides or more. A signal track
+# passing close by cuts the ground fill away from one via in each column; that via carries little or nothing.
+KNOWN_SHUNT_VIAS = {"A": 20, "B": 20, "C": 22}         # Measured with the four-terminal shunt footprint (decision 24): A 20 of 21 drawn, C 22 of 22. Before that footprint: 19, 20, 19. A and B were drawn with 20, C with 21. Which via loses its front copper to a passing track shifts with the routing: C went from 20 to 19 when other changes were merged on 2026-11-25.
+
+ok = True
+
+
+def report(passed, text):
+    global ok
+    ok &= bool(passed)
+    print(f"  {'PASS' if passed else 'FAIL'}  {text}")
+
+
+board = pcbnew.LoadBoard(str(BOARD))
+VIAS = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]
+HOLES = [(mm(v.GetPosition().x), mm(v.GetPosition().y), mm(v.GetDrill()) / 2) for v in VIAS]
+
+
+_edges = {}
+
+
+def edges(net, layer):
+    """Every edge of the filled copper of one net on one layer (outlines and the holes in them), as arrays."""
+    if (net, layer) not in _edges:
+        lid = board.GetLayerID(layer)
+        x0, y0, x1, y1 = [], [], [], []
+        for z in board.Zones():
+            if z.GetNetname() != net or not z.IsOnLayer(lid):
+                continue
+            polys = z.GetFilledPolysList(lid)
+            for i in range(polys.OutlineCount()):
+                for chain in [polys.Outline(i)] + [polys.Hole(i, j) for j in range(polys.HoleCount(i))]:
+                    pts = [(mm(chain.CPoint(k).x), mm(chain.CPoint(k).y)) for k in range(chain.PointCount())]
+                    for (ax, ay), (bx, by) in zip(pts, pts[1:] + pts[:1]):
+                        x0.append(ax); y0.append(ay); x1.append(bx); y1.append(by)
+        _edges[(net, layer)] = tuple(numpy.array(v) for v in (x0, y0, x1, y1))
+    return _edges[(net, layer)]
+
+
+def copper_on_cut(net, layer, along, at, lo, hi):
+    """mm of filled copper of one net on one straight cut. along="x": the cut runs in x at y = at, from lo to hi.
+
+    The cut crosses the copper's edges; between an odd crossing and the next even one there is copper.
+    Drilled holes on the cut are then taken off.
+    """
+    x0, y0, x1, y1 = edges(net, layer)
+    if not len(x0):
+        return 0.0
+    if along != "x":
+        x0, y0, x1, y1 = y0, x0, y1, x1
+    at += 1e-5                                              # never exactly on a corner
+    hit = (y0 > at) != (y1 > at)
+    cross = numpy.sort(x0[hit] + (at - y0[hit]) * (x1[hit] - x0[hit]) / (y1[hit] - y0[hit]))
+    spans = [(max(a, lo), min(b, hi)) for a, b in zip(cross[0::2], cross[1::2]) if min(b, hi) > max(a, lo)]
+    total = sum(b - a for a, b in spans)
+    for hx, hy, r in HOLES:
+        if along != "x":
+            hx, hy = hy, hx
+        if abs(hy - at) < r:
+            half = math.sqrt(r * r - (hy - at) ** 2)
+            total -= sum(max(0.0, min(b, hx + half) - max(a, hx - half)) for a, b in spans)
+    return total
+
+
+def inside(net, layer, x, y):
+    return copper_on_cut(net, layer, "x", y, x - 0.005, x + 0.005) > 0.005
+
+
+def link(net, layers, flow, start, end, lo, hi):
+    """Walk from start to end along the current's direction (flow = "x" or "y"), cutting across it.
+
+    Returns (resistance in ohm, narrowest cross-section in mm2, where, {layer: mm} on that cut, length in mm).
+    """
+    across = "y" if flow == "x" else "x"
+    total, worst = 0.0, None
+    count = max(1, int(round((end - start) / STEP)))
+    step = (end - start) / count
+    for i in range(count):
+        at = start + (i + 0.5) * step
+        widths = {layer: copper_on_cut(net, layer, across, at, lo, hi) for layer in layers}
+        area = sum(w * THICK[layer] * 1e3 for layer, w in widths.items())           # mm2
+        if area <= 0:
+            return float("inf"), 0.0, at, widths, end - start
+        total += RHO * step * 1e-3 / (area * 1e-6)
+        if worst is None or area < worst[0]:
+            worst = (area, at, widths)
+    return total, worst[0], worst[1], worst[2], end - start
+
+
+def rise(amps, area_mm2, layers, length_mm):
+    """Rough temperature rise, deg C, of the narrowest cut above whatever the copper is cooled by.
+
+    Heat made in each square metre of the strip: (current density)^2 x rho x copper thickness. If it all left
+    straight through the board to the frame the rise would be that times the path's resistance per square
+    metre. A short link also loses heat along the copper into the pads at its ends; for a strip of length L
+    cooled both ways the middle reaches  1 - 1/cosh(L / 2 lambda)  of that, lambda = sqrt(k x thickness x path).
+    The narrowest cut's current density is used for the whole length, which overstates it.
+    """
+    thickness = sum(THICK[layer] for layer in layers)
+    path = PAD_PATH if list(layers) == ["B.Cu"] else BOARD_PATH + PAD_PATH
+    density = amps / (area_mm2 * 1e-6)
+    spread = math.sqrt(K_COPPER * thickness * path)
+    return density ** 2 * RHO * thickness * path * (1 - 1 / math.cosh(length_mm * 1e-3 / (2 * spread)))
+
+
+def ipc(width_mm, layer, degrees=10.0):
+    """Amps for a given rise by the formula usually quoted from IPC-2221, FROM MEMORY, UNVERIFIED (the standard
+    was not read; same formula and same warning as current_capacity in board_quality.py). Printed for
+    comparison only: no pass or fail rests on it."""
+    area = (width_mm / 0.0254) * (THICK[layer] * 1e3 / 0.0254)
+    return (0.048 if layer in ("F.Cu", "B.Cu") else 0.024) * degrees ** 0.44 * area ** 0.725
+
+
+def touches(via, layer, extra=()):
+    """True if filled copper of the via's own net meets it on this layer on three sides or more.
+    extra: boxes (pads) that count as copper too."""
+    cx, cy = mm(via.GetPosition().x), mm(via.GetPosition().y)
+    radius = mm(via.GetWidth(board.GetLayerID(layer))) / 2 + 0.08
+    sides = 0
+    for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
+        x, y = cx + dx * radius, cy + dy * radius
+        sides += inside(via.GetNetname(), layer, x, y) or any(b[0] <= x <= b[2] and b[1] <= y <= b[3] for b in extra)
+    return sides >= 3
+
+
+def pad_box(pad):
+    b = pad.GetBoundingBox()
+    return mm(b.GetLeft()), mm(b.GetTop()), mm(b.GetRight()), mm(b.GetBottom())
+
+
+def big_pad(fp, net=None):
+    pads = [p for p in fp.Pads() if net is None or p.GetNetname() == net]
+    return max(pads, key=lambda p: p.GetBoundingBox().GetWidth() * p.GetBoundingBox().GetHeight())
+
+
+WALL = math.pi * ((VIA_DRILL / 2) ** 2 - (VIA_DRILL / 2 - PLATING) ** 2)      # m2 of copper in one via's wall
+R_VIA = RHO * BOARD_THICK / WALL
+by_value = lambda text: next(f for f in board.GetFootprints() if f.GetValue() == text)
+plus, minus = big_pad(by_value("BUS +")), big_pad(by_value("BUS -"))
+rows = []           # (link, ohm, worst cut text, rise at 30, rise at 60) for the summary
+
+
+def copper_link(name, net, layers, flow, start, end, lo, hi):
+    r, area, at, widths, length = link(net, layers, flow, start, end, lo, hi)
+    r30, r60 = (rise(a, area, layers, abs(length)) for a in (30.0, 60.0))
+    cut = ", ".join(f"{w:.1f} mm on {layer}" for layer, w in widths.items())
+    print(f"        {name}: {abs(length):.1f} mm long, narrowest cut at {'x' if flow == 'x' else 'y'} = {at:.1f}: {cut} = {area:.3f} mm2")
+    print(f"            {r * 1e3:.2f} mOhm -> {900 * r:.2f} W at 30 A, {3600 * r:.2f} W at 60 A; warms about {r30:.0f} C at 30 A, {r60:.0f} C at 60 A")
+    rows.append((name, r, area, r30, r60, widths))
+    return r, area, widths, r30, r60
+
+
+def via_link(name, vias, joined):
+    r = R_VIA / max(joined, 1)
+    print(f"        {name}: {len(vias)} vias, {joined} joined to copper at both ends: {30 / max(joined, 1):.1f} A each at 30 A, "
+          f"{60 / max(joined, 1):.1f} A at 60 A; {r * 1e3:.3f} mOhm -> {900 * r:.2f} W, {3600 * r:.2f} W")
+    return r
+
+
+print("Current in the power copper (measured on the board, with a hand calculation)")
+print(f"        copper at 100 C; outer layers 35 um, inner 17.5 um, via walls 25 um: all ASSUMED, no fabricator's page was read")
+print(f"        one via, by hand: {RHO:.3g} ohm m x 1.6 mm / 0.0216 mm2 = {R_VIA * 1e3:.2f} mOhm")
+report(abs(R_VIA * 1e3 - RHO * 1.6e-3 / 0.0216e-6 * 1e3) < 0.02, f"via wall area pi x (0.15^2 - 0.125^2) = 0.0216 mm2; computed {WALL * 1e6:.4f} mm2")
+
+necks, fails, islands = {}, [], {}
+for phase in "ABC":
+    print(f"        Phase {phase}")
+    fets = sorted((f for f in board.GetFootprints() if f.GetValue().startswith("CSD19532") and any(p.GetNetname() == f"PH_{phase}" for p in f.Pads())),
+                  key=lambda f: f.GetPosition().y)
+    high, low = fets
+    shunt = next(f for f in board.GetFootprints() if any(p.GetNetname() == f"SP_{phase}" for p in f.Pads()) and any(p.GetNetname() == "GND" for p in f.Pads())
+                 and "0.5m" in f.GetValue())
+    motor = big_pad(by_value(f"MOTOR {phase}"))
+    x = mm(low.GetPosition().x)
+    hd, ld = pad_box(big_pad(high, "VBUS")), pad_box(big_pad(low, f"PH_{phase}"))
+    total = 0.0
+    # 1. battery pad to this column: the front band and the In2 plane side by side
+    r, *_ = copper_link("battery + to the high-side drain (VBUS, front and In2)", "VBUS", ["F.Cu", "In2.Cu"], "x", pad_box(plus)[2], hd[0], 0.5, 49.5)
+    total += r
+    vias = [v for v in VIAS if v.GetNetname() == "VBUS" and hd[0] <= mm(v.GetPosition().x) <= hd[2] and hd[1] <= mm(v.GetPosition().y) <= hd[3]]
+    total += via_link("In2 up to the drain pad", vias, sum(1 for v in vias if touches(v, "In2.Cu")))
+    print(f"        high-side MOSFET, hot: {R_ON_HOT * 1e3:.1f} mOhm -> {900 * R_ON_HOT:.1f} W at 30 A, {3600 * R_ON_HOT:.1f} W at 60 A (thermal.py deals with this heat)")
+    # 2. phase node on the front: high-side source pads down to the low-side drain pad
+    source_bottom = max(pad_box(p)[3] for p in high.Pads() if p.GetNetname() == f"PH_{phase}")
+    if ld[1] - source_bottom > STEP:
+        r, *_ = copper_link("high-side source to low-side drain (front)", f"PH_{phase}", ["F.Cu"], "y", source_bottom, ld[1], x - 3.6, x + 3.6)
+        total += r
+    # 3. to the motor: through the heat vias, then down the island on the back
+    vias = [v for v in VIAS if v.GetNetname() == f"PH_{phase}" and ld[0] <= mm(v.GetPosition().x) <= ld[2] and ld[1] <= mm(v.GetPosition().y) <= ld[3]]
+    joined = sum(1 for v in vias if touches(v, "B.Cu"))
+    total_motor = via_link("drain pad through to the back island", vias, joined)
+    report(joined >= 25, f"phase {phase}: all the heat vias that carry the motor's current are joined to the back island ({joined} of {len(vias)})")
+    r, area, widths, r30, r60 = copper_link("back island, MOSFET to motor pad", f"PH_{phase}", ["B.Cu"], "y", (ld[1] + ld[3]) / 2, pad_box(motor)[1], x - 6.0, x + 6.0)
+    necks[phase] = widths["B.Cu"]
+    islands[phase] = (r, r30, r60, area)
+    if r30 > LIMIT_30 or r60 > LIMIT_60:
+        fails.append(phase)
+    # 4. low side: source pads to the shunt, the shunt, its ground vias, the ground plane home
+    print(f"        low-side MOSFET, hot: {R_ON_HOT * 1e3:.1f} mOhm, as the high side")
+    sp = [p for p in low.Pads() if p.GetNetname() == f"SP_{phase}"]
+    s1, s2 = big_pad(shunt, f"SP_{phase}"), big_pad(shunt, "GND")
+    gap = pad_box(s1)[1] - max(pad_box(p)[3] for p in sp)
+    if gap > STEP:
+        r, *_ = copper_link("low-side source to shunt (front)", f"SP_{phase}", ["F.Cu"], "y", pad_box(s1)[1] - gap, pad_box(s1)[1], x - 3.6, x + 3.6)
+        total += r
+    else:
+        print(f"        low-side source pads to the shunt's pad: {max(gap, 0):.2f} mm apart, nothing to measure")
+    print(f"        shunt: {R_SHUNT * 1e3:.1f} mOhm -> {900 * R_SHUNT:.2f} W at 30 A, {3600 * R_SHUNT:.2f} W at 60 A (it is a 3 W part by its value in circuit.py; its datasheet was not read)")
+    sb = pad_box(s2)
+    vias = [v for v in VIAS if v.GetNetname() == "GND" and abs(mm(v.GetPosition().x) - (sb[0] + sb[2]) / 2) < 2.5 and sb[1] - 1.5 < mm(v.GetPosition().y) < sb[3] + 4.0]
+    joined = sum(1 for v in vias if touches(v, "F.Cu", extra=[pad_box(s2)]) and touches(v, "In1.Cu"))
+    total += via_link("shunt's ground pad down to the ground layer", vias, joined)
+    report(joined == KNOWN_SHUNT_VIAS[phase], f"phase {phase}: ground vias at the shunt with copper round them on the front and on the ground layer: "
+           f"{joined} of {len(vias)} (recorded: {KNOWN_SHUNT_VIAS[phase]})")
+    # the vias beyond the pad get their current through the front ground fill: how much of it is there?
+    last = max(mm(v.GetPosition().y) for v in vias)
+    xs = [mm(v.GetPosition().x) for v in vias]
+    cuts = [copper_on_cut("GND", "F.Cu", "x", sb[3] + 0.05 + i * 0.1, min(xs) - 0.3, max(xs) + 0.3) for i in range(max(1, int((last - sb[3]) / 0.1)))]
+    print(f"            front ground copper between the pad and the furthest row of vias: never less than {min(cuts):.1f} mm of the {max(xs) - min(xs) + 0.6:.1f} mm the vias span")
+    r, *_ = copper_link("ground layer back to battery - (In1 only)", "GND", ["In1.Cu"], "x", pad_box(minus)[2], sb[0], 0.5, 49.5)
+    total += r
+    print(f"        copper and vias of the battery loop, without MOSFETs and shunt: {total * 1e3:.2f} mOhm -> {900 * total:.2f} W at 30 A, {3600 * total:.2f} W at 60 A")
+
+print("  Verdict")
+# hand calculation for phase A's island: a 7.2 mm strip, with a 3.4 mm stretch beside the ground vias
+r, r30, r60, area = islands["A"]
+length = 39.5 - 19.95
+hand = RHO * ((length - 3.4) * 1e-3 / (7.2e-3 * T_OUTER) + 3.4e-3 / (necks["A"] * 1e-3 * T_OUTER))
+report(abs(r - hand) / hand < 0.15, f"back island A by hand: rho x ({length - 3.4:.1f} mm / 7.2 mm + 3.4 mm / {necks['A']:.1f} mm) / 35 um = {hand * 1e3:.2f} mOhm; "
+       f"measured {r * 1e3:.2f} mOhm (within 15 %: the sloped ends of the wider part and the drilled holes are not in the hand figure)")
+hand_before = RHO * ((length - 3.4) * 1e-3 / (7.2e-3 * T_OUTER) + 3.4e-3 / (2.4e-3 * T_OUTER))
+print(f"        the same by hand with the 2.4 mm it had before: {hand_before * 1e3:.2f} mOhm (measured then: 2.41 to 2.43)")
+report(all(abs(necks[p] - KNOWN_ISLAND_NECK[p]) < 0.15 for p in "ABC"),
+       "narrowest copper in each phase island on the back, mm: " + ", ".join(f"{p} {necks[p]:.1f}" for p in "ABC") + f" (recorded: {KNOWN_ISLAND_NECK})")
+others = [row for row in rows if not row[0].startswith("back island") and (row[3] > LIMIT_30 or row[4] > LIMIT_60)]
+hottest = max((row for row in rows if not row[0].startswith("back island")), key=lambda row: row[4])
+report(not others, f"every other copper link warms less than {LIMIT_30:.0f} C at a steady 30 A and {LIMIT_60:.0f} C at 60 A, by the estimate in rise(); "
+       f"the most is {hottest[3]:.0f} C and {hottest[4]:.0f} C ({hottest[0]})")
+state = ", ".join(f"{p} {islands[p][1]:.0f} C and {islands[p][2]:.0f} C" for p in "ABC")
+report(fails == KNOWN_ISLAND_FAILS, f"back islands at 30 A and 60 A: {state}; over the limits ({LIMIT_30:.0f} C, {LIMIT_60:.0f} C): {fails or 'none'} (recorded: {KNOWN_ISLAND_FAILS or 'none'})")
+neck = min(necks.values())
+print(f"        motor turning (RMS 21 A and 42 A): half the watts and half the rise of every figure above")
+print(f"        For comparison only, FROM MEMORY, UNVERIFIED (IPC-2221 as usually quoted, for a board in still air with no frame):")
+print(f"        {neck:.1f} mm of outer copper carries {ipc(neck, 'B.Cu'):.0f} A for a 10 C rise, 7.2 mm carries {ipc(7.2, 'B.Cu'):.0f} A. No pass or fail rests on this.")
+print("        Not covered: current crowding where it leaves a pad or a group of vias; unequal sharing between vias;")
+print("        the wire pads and the solder joints; the board run WITHOUT the frame and pad behind it (bench tests: far hotter);")
+print("        the real copper and plating thickness, which are the fabricator's and were not read.")
+sys.exit(0 if ok else 1)

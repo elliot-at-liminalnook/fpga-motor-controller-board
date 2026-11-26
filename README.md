@@ -11,6 +11,9 @@ more are written when they help a decision.
 
 - **What the board will do:** [board/features.md](board/features.md). A
   proposal so far. Nothing is designed yet.
+- **The first prototype of one motor channel:** [board/channel/README.md](board/channel/README.md),
+  tracked in [board/STATUS.md](board/STATUS.md). A schematic and a routed
+  board made by script. Not built.
 - **How the pieces fit together:** [docs/system-map.md](docs/system-map.md).
 - **What to rerun to check everything:** `make check`.
 
@@ -58,12 +61,15 @@ the simulation must match.
 |---|---|---|
 | 01 | [One half-bridge leg and one motor phase](sim/01_half_bridge/README.md) | Done |
 | 02 | [The gate is a capacitor, and it needs a driver](sim/02_gate_drive/README.md) | Done |
-| 03 | The high-side problem: bootstrap supply | Planned |
-| 04 | Dead time and shoot-through | Planned |
-| 05 | Three legs and a motor model with back-EMF | Planned |
-| 06 | Current sensing: shunt, amplifier, sample timing | Planned |
-| 07 | Bus capacitors and ripple current | Planned |
-| 08 | Hardware overcurrent protection | Planned |
+| 03 | [A filter trades noise for delay, so make it switchable](sim/03_switchable_filter/README.md) | Done |
+| 04 | [Braking sends energy back: the brake resistor](sim/04_brake_resistor/README.md) | Done |
+| 05 | [The motor as equations: a plant to test a controller on](sim/05_motor_plant/README.md) | In progress |
+| 06 | [The heat path over time: how long 60 A can last](sim/06_heat_path/README.md) | Done |
+| 07 | [The 3.3 V regulator inside the gate driver](sim/07_buck_regulator/README.md) | Done |
+| 08 | [Dead time, and what the driver's overcurrent trip can and cannot do](sim/08_dead_time_and_overcurrent/README.md) | Done |
+| 09 | [Bus capacitors and ripple current](sim/09_bus_capacitors/README.md) | Done |
+| 10 | [Measuring current: when the board can, and when it cannot](sim/10_current_sensing/README.md) | Done |
+| - | The high-side problem: bootstrap supply | Planned, no number yet |
 
 ## Baseline
 

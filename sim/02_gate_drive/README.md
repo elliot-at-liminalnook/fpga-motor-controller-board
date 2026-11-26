@@ -160,7 +160,7 @@ With a weak one it is not: 34 W in a single MOSFET at 100 kHz.
   current problem by giving both cases 12 V. A logic pin also falls short
   on voltage, which is a second reason a driver is needed.
 - **The high-side switch.** Its source pin is not at ground, which makes
-  driving its gate harder. That is lesson 03.
+  driving its gate harder. That is a later lesson, on the bootstrap supply.
 
 ## A note on the simulator
 

@@ -1,0 +1,736 @@
+#!/usr/bin/env python3
+"""Every check on the prototype channel, in one run. `make check` runs this.
+
+It never changes the board: run layout.py to rebuild that. It DOES rewrite
+the schematic: step 1 runs schematic.py, which regenerates
+kicad/channel.kicad_sch from circuit.py and then checks it, so the
+schematic checked is always the one circuit.py describes. It also writes
+report files into out/, each deleted first so that an old one is never read.
+
+  1. Schematic: KiCad's electrical rule check, and the round trip against circuit.py.
+     1b. What each control input rests at when the FPGA side or the power side has no power (failsafe.py).
+  2. Board: KiCad's design rule check, compared with a recorded state.
+  3. Board against the three assembly companies' limits.
+  4. Layout quality: the isolation gap, planes under tracks, decoupling.
+  5. Heat: the vias under each MOSFET and what they touch, then the hand calculation in thermal.py.
+  6. Footprints: the MOSFET's and the gate driver's pads, measured on the board against TI's drawings.
+
+The board is a first pass. "Recorded state" means the check passes when
+the board is exactly as unfinished as we have written down, and fails if
+it gets worse or better without the record being updated.
+"""
+import collections
+import json
+import math
+import os
+import pathlib
+import subprocess
+import sys
+
+HERE = pathlib.Path(__file__).parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE / "../../sim/baseline_vesc6"))
+OUT = HERE / "out"
+PCB = pathlib.Path(os.environ.get("CHANNEL_PCB", HERE / "kicad" / "channel.kicad_pcb"))   # another board only to try a check on it
+ok = True
+
+# ---- recorded state of the board (update when the layout changes, and say why in STATUS.md)
+KNOWN_DRC_ERRORS = {}
+# Warnings are held to the same standard as errors: none, of any type. With a hundred "harmless" warnings on
+# the list nobody reads the list, and on 2026-11-25 150 of them ("via not connected") turned out to be a
+# real fault. A type that cannot be cleared is recorded here with its count, and the reason in STATUS.md.
+KNOWN_DRC_WARNINGS = {}
+# Parts whose name is not printed on the board because layout.py found no free place for it (hiding a name
+# is also the cheap way to silence a silkscreen warning, so the list is recorded and has to match).
+KNOWN_UNPRINTED_NAMES = ["C21", "C25", "C26", "C30", "C31", "R14", "R17", "R20", "U4"]
+KNOWN_UNROUTED = 0
+KNOWN_PARITY = {}
+KNOWN_MAKEABLE = {"JLCPCB": True, "PCBWay": True, "MacroFab": True}
+VIAS_PER_MOSFET = 25
+# Layout quality, as measured on the first complete board. These are findings to work down, not targets.
+KNOWN_FAR_DECOUPLING = 0        # chip supply pins whose capacitor, or its ground via, is further than the limits below
+# The gate driver's own capacitors (drivercaps.py) that are further from their pins than the limits below, by the
+# datasheet's name for each. Measured for the first time on 2026-11-25: all but CVREF were 9 to 17 mm away by copper.
+KNOWN_FAR_DRIVER_CAPS = ["CVM1", "CVCP", "CVGLS", "CSW", "CDVDD", "CIN", "CBST", "CVCC"]
+SENSE_TAKEOFF_MAX = 0.2         # mm: how far from the middle of a shunt pad's inner edge a sense connection may start
+# mm: how much longer one sense track of a shunt's pair may be than the other. No reference, design decision, and set
+# AFTER measuring: the first board with sense pairs gave differences of 4.7, 3.1 and 1.1 mm on pairs 36 to 58 mm long.
+# The difference itself costs nothing electrically (almost no current flows in these tracks); it is watched because a
+# pair that stops running side by side shows up as a difference in length.
+SENSE_PAIR_MISMATCH = 5.0
+KNOWN_BARE_STRETCHES = 0        # stretches of signal track longer than 2 mm with no plane on the next layer
+KNOWN_LONGEST_BARE = 1.74       # mm, the longest of them, followed end to end round bends. Measured piece by piece (the old way) the same
+                                # stretch reads 1.65. (13 and 4.5 mm before the inner planes' clearance went from 0.5 to 0.2 mm.)
+# Smallest copper-to-copper distance across the isolation gap, on any layer, in mm. The copper areas set it.
+KNOWN_GAP_COPPER = 3.0
+# The isolators' own pads, inner edge to inner edge across the part, in mm. This is KiCad's stock SOIC-16W
+# footprint. It is LESS than the part's package gives (more than 8 mm, see ISO_PACKAGE_CREEPAGE below): a
+# recorded finding, not a target. It does not set the board's figure today, because the 3 mm above is smaller.
+KNOWN_ISOLATOR_PAD_GAP = 7.25
+# Bulk capacitors across the battery supply (sim/09_bus_capacitors). The lesson recommends six; five fit on a board of
+# this size, so one is recorded as missing: a finding, not a target. The second figure is the largest distance, in mm,
+# from a can's middle to the middle of the nearest high-side MOSFET. The lesson wants the cans BESIDE the half-bridges
+# (it assumed 10 nH of copper between them); four of the five are not, and that is recorded here too.
+KNOWN_BULK_CAPS = 5
+KNOWN_BULK_CAPS_SHORT = 1
+KNOWN_BULK_FARTHEST = 29.6
+
+
+def report(passed, text):
+    global ok
+    ok &= bool(passed)
+    print(f"  {'PASS' if passed else 'FAIL'}  {text}")
+
+
+def run_tool(command, makes, timeout=600):
+    """Run an outside program that writes report files, and refuse to go on unless it really did.
+
+    Until 2026-11-25 the return code was not looked at and the old report was left in place, so a run that
+    crashed, was killed for memory or timed out was judged on the PREVIOUS run's report. Now every file the
+    program is meant to write is deleted first, and a non-zero return code, a time-out or a missing file stops
+    the whole check: nothing after it could be trusted.
+    """
+    for f in makes:
+        f.unlink(missing_ok=True)
+    try:
+        run = subprocess.run(command, capture_output=True, text=True, timeout=timeout)
+        why = f"exited with code {run.returncode}: {run.stderr.strip()[-300:]}" if run.returncode else ""
+    except subprocess.TimeoutExpired:
+        why = f"did not finish in {timeout} s"
+    except OSError as e:
+        why = f"could not be started: {e}"
+    missing = [f.name for f in makes if not f.exists()]
+    if not why and missing:
+        why = "wrote no " + ", ".join(missing)
+    if why:
+        print(f"  FAIL  {' '.join(command[:3])} {why}")
+        print("        Stopping: no report from this run exists, and an older one must not be read in its place.")
+        sys.exit(1)
+
+
+def section(title, command, *arguments, makes=()):
+    """Run one of this folder's scripts and show its PASS and FAIL lines. `makes`: report files it writes, deleted first."""
+    global ok
+    print(title)
+    for f in makes:
+        f.unlink(missing_ok=True)
+    try:
+        run = subprocess.run([sys.executable, str(HERE / command), *arguments], capture_output=True, text=True, timeout=600)
+    except subprocess.TimeoutExpired:
+        ok = False
+        print("  FAIL ", command, "did not finish in 600 s")
+        return
+    shown = 0
+    for line in run.stdout.splitlines():
+        if "PASS" in line or "FAIL" in line or line.startswith("        "):
+            print(line)
+            shown += "PASS" in line or "FAIL" in line
+    missing = [f.name for f in makes if not f.exists()]
+    if run.returncode or missing or not shown:
+        ok = False
+        print("  FAIL ", command, f"exited with code {run.returncode}" if run.returncode else "wrote no " + ", ".join(missing) if missing else "printed no result at all", run.stderr[-300:])
+
+
+board_saved = PCB.stat().st_mtime_ns      # looked at again at the very end: the board must not change under the check
+section("1. Schematic (schematic.py, which rewrites kicad/channel.kicad_sch from circuit.py first)", "schematic.py",
+        makes=[OUT / "erc.json", OUT / "channel.xml"])
+# What every control input rests at when the FPGA side, or the power side, has no power: worked out from
+# circuit.py's parts (which isolator type drives each net, which resistors pull it). Until 2026-11-25 the three
+# chip selects rested LOW, which selects all three chips at once, and nothing here said so.
+section("1b. Resting levels with one side unpowered (failsafe.py)", "failsafe.py")
+
+print("2. Board: KiCad's rule check, against the recorded state")
+OUT.mkdir(exist_ok=True)
+run_tool(["kicad-cli", "pcb", "drc", "--schematic-parity", "--severity-all", "--format", "json", "-o", str(OUT / "drc.json"), str(PCB)],
+         makes=[OUT / "drc.json"])
+drc = json.loads((OUT / "drc.json").read_text())
+if drc.get("source") != PCB.name or not {"violations", "unconnected_items", "schematic_parity"} <= set(drc):
+    print(f"  FAIL  the rule check's report is not a full report on {PCB.name} (it names {drc.get('source')!r}). Stopping.")
+    sys.exit(1)
+errors = dict(collections.Counter(v["type"] for v in drc["violations"] if v["severity"] == "error"))
+parity = dict(collections.Counter(v["type"] for v in drc.get("schematic_parity", [])))
+report(errors == KNOWN_DRC_ERRORS, f"rule check errors: {errors or 'none'} (recorded: {KNOWN_DRC_ERRORS or 'none'})")
+warnings = dict(collections.Counter(v["type"] for v in drc["violations"] if v["severity"] != "error"))     # same report: no second run of KiCad
+report(warnings == KNOWN_DRC_WARNINGS, f"rule check warnings: {warnings or 'none'} (recorded: {KNOWN_DRC_WARNINGS or 'none'})")
+report(len(drc["unconnected_items"]) == KNOWN_UNROUTED, f"connections not yet routed: {len(drc['unconnected_items'])} (recorded: {KNOWN_UNROUTED})")
+report(parity == KNOWN_PARITY, f"schematic against board: {parity or 'no differences'} (recorded: {KNOWN_PARITY or 'none'})")
+
+_stderr = os.dup(2)
+os.dup2(os.open(os.devnull, os.O_WRONLY), 2)      # silence KiCad's start-up chatter
+import pcbnew  # noqa: E402
+import board_quality as quality  # noqa: E402
+board = pcbnew.LoadBoard(str(PCB))
+# A second copy, in memory only, whose copper areas are poured again, to compare with the fill saved in the file.
+again = pcbnew.LoadBoard(str(PCB))
+again.BuildConnectivity()                    # without this KiCad's filler leaves a moat round vias (found 2026-11-25)
+pcbnew.ZONE_FILLER(again).Fill(again.Zones())
+os.dup2(_stderr, 2)
+unprinted = sorted((f.GetReference() for f in board.GetFootprints() if not f.Reference().IsVisible()), key=lambda r: (r.rstrip("0123456789"), len(r), r))
+report(unprinted == KNOWN_UNPRINTED_NAMES, f"part names printed on the board: {len(board.GetFootprints()) - len(unprinted)} of {len(board.GetFootprints())}; "
+       f"not printed, for want of a free place: {' '.join(unprinted) or 'none'} (recorded: {' '.join(KNOWN_UNPRINTED_NAMES) or 'none'})")
+
+def mm(v):
+    return pcbnew.ToMM(v)
+
+
+# A "zone" is an outline that KiCad pours copper into; the poured copper (the "fill") is saved in the board file.
+# kicad-cli's rule check and every measurement below use the SAVED fill: neither pours it again. So a board saved
+# with no fill, or with a fill from before its last change, would be judged on copper that is not what a factory
+# would get (with no fill at all, "no copper in the isolation gap" is true of an empty board).
+# The file records no time for a fill and no mark that it is out of date, so that cannot simply be read. Instead:
+#  - every zone must have a fill, with copper in it, on each of its layers;
+#  - a copy of the board is poured again in memory (never saved), and every zone's copper area on every layer
+#    must come out the same as what is saved.
+zones = [z for z in board.Zones() if not z.GetIsRuleArea()]
+empty = [f"{z.GetNetname()} on {board.GetLayerName(layer)}" for z in zones for layer in z.GetLayerSet().Seq()
+         if not z.IsFilled() or z.GetFilledPolysList(layer).OutlineCount() == 0 or z.GetFilledPolysList(layer).Area() <= 0]
+zone_layers = sum(len(list(z.GetLayerSet().Seq())) for z in zones)
+report(zones and not empty, f"copper areas: {len(zones)} zones on {zone_layers} zone layers, {len(empty)} with no copper poured" + (": " + ", ".join(empty[:4]) if empty else ""))
+saved_area = {(z.m_Uuid.AsString(), layer): z.GetFilledPolysList(layer).Area() / 1e12 for z in zones for layer in z.GetLayerSet().Seq()}
+fresh_area = {(z.m_Uuid.AsString(), layer): (z.GetNetname(), z.GetFilledPolysList(layer).Area() / 1e12) for z in again.Zones() if not z.GetIsRuleArea() for layer in z.GetLayerSet().Seq()}
+STALE_TOLERANCE = 0.01    # mm2. Pouring the same board twice agrees to a millionth of a mm2; the smallest track piece moved changes more than this.
+stale = [f"{net} on {board.GetLayerName(key[1])}: {saved_area.get(key, 0):.2f} mm2 saved, {area:.2f} poured again"
+         for key, (net, area) in fresh_area.items() if abs(saved_area.get(key, 0) - area) > STALE_TOLERANCE]
+report(len(saved_area) == len(fresh_area) and not stale, f"and the saved copper is up to date: poured again in memory, {len(stale)} of {len(fresh_area)} zone layers change area by more than {STALE_TOLERANCE} mm2"
+       + (": " + "; ".join(stale[:3]) if stale else ""))
+print("        Not covered: a change that moves copper without changing any zone's area by 0.01 mm2. The file itself records neither")
+print("        when a fill was made nor whether it is out of date, so the comparison above is the only evidence.")
+del again
+
+print("3. Could a factory make it? (limits read from their websites, see docs/reference/fabricators)")
+limits = json.loads((HERE / "../../docs/reference/fabricators/limits.json").read_text())["fabricators"]
+# pad_holes: the smallest hole is looked for among the holes in parts' pads as well as among the vias. Until
+# 2026-11-25 only vias were looked at and this line said 0.30 mm, while the gate driver's centre pad carries
+# 0.20 mm holes. "Ring" is the copper left round a hole.
+smallest = quality.board_minimums(board, pad_holes=True)
+via_drill = min(mm(t.GetDrill()) for t in board.GetTracks() if t.GetClass() == "PCB_VIA")
+print("        this board: narrowest track %(track).2f mm, copper gap %(gap).2f mm, smallest hole %(drill).2f mm (vias and pads), "
+      "via ring %(ring).2f mm, ring round a pad's hole %(pad_ring).2f mm, closest holes %(hole_gap).2f mm apart, %(layers)d layers, " % smallest
+      + ("parts on both sides" if smallest["two_sided"] else "parts on one side"))
+print(f"        (smallest via hole {via_drill:.2f} mm; the gap is the board's own rule, which the rule check enforces, not a measurement)")
+for name, limit in limits.items():
+    reasons = quality.cannot_make(smallest, limit)
+    # The ring round a pad's hole is held to the same figure as a via's ring: the limits file has only the one.
+    if limit["min_via_ring"] is not None and smallest["pad_ring"] is not None:
+        if smallest["pad_ring"] < limit["min_via_ring"] - 1e-5:
+            reasons.append(f"copper ring round a pad's hole {smallest['pad_ring']:.3f} mm is under their {limit['min_via_ring']} mm")
+        elif smallest["pad_ring"] < limit["min_via_ring"] + 0.01:
+            print(f"        {name}: the ring round a pad's hole, {smallest['pad_ring']:.2f} mm, meets their {limit['min_via_ring']} mm with nothing to spare")
+    report((not reasons) == KNOWN_MAKEABLE[name], f"{name} ({limit['where']}): " + ("within every limit read" if not reasons else "NOT as it stands: " + "; ".join(reasons)))
+report(not smallest["two_sided"], "all parts are on one side, as decided")
+# Two more of MacroFab's listed minimums, which the limits file does not carry: copper to board edge 0.0762 mm,
+# and pin spacing 0.3 mm for leaded and leadless packages. Read from the same page on the same day.
+box = board.GetBoardEdgesBoundingBox()
+to_edge = min(min(mm(p.x - box.GetLeft()), mm(box.GetRight() - p.x), mm(p.y - box.GetTop()), mm(box.GetBottom() - p.y)) - mm(t.GetWidth()) / 2
+              for t in board.GetTracks() if t.GetClass() != "PCB_VIA" for p in (t.GetStart(), t.GetEnd()))
+pitches = []
+for f in board.GetFootprints():
+    spots = sorted({(round(mm(p.GetPosition().x), 3), round(mm(p.GetPosition().y), 3)) for p in f.Pads() if p.GetNumber() and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD})
+    pitches += [math.hypot(a[0] - b[0], a[1] - b[1]) for i, a in enumerate(spots) for b in spots[i + 1:]]
+report(to_edge >= 0.0762 and min(pitches) >= 0.3, f"MacroFab, two more rules: tracks stay {to_edge:.2f} mm from the board edge (they ask 0.08); "
+       f"closest pins are {min(pitches):.2f} mm apart (they ask 0.3)")
+
+print("4. Layout quality (limits are design decisions, as on the reference board)")
+
+BARRIER = (133.0, 136.0)       # mm: the isolation gap, as in layout.py
+PLANE_NETS = {"GND", "GND_F", "VBUS", "+3V3", "+3V3_F"}
+MAX_BARE, MAX_TO_CAP, MAX_CAP_TO_VIA = 2.0, 4.0, 3.0
+
+
+# a. the isolation gap carries no copper at all
+# A track counts if any of its copper is in the gap: its span from end to end, widened by half its width. Until
+# 2026-11-25 only the two END points were tested, so a track laid right across the gap, with both ends outside
+# it, was not seen (planted.py, fault gap_track_across, found this).
+def reach(t):
+    if t.GetClass() == "PCB_VIA":
+        return mm(t.GetPosition().x) - mm(t.GetWidth(pcbnew.F_Cu)) / 2, mm(t.GetPosition().x) + mm(t.GetWidth(pcbnew.F_Cu)) / 2
+    return min(mm(t.GetStart().x), mm(t.GetEnd().x)) - mm(t.GetWidth()) / 2, max(mm(t.GetStart().x), mm(t.GetEnd().x)) + mm(t.GetWidth()) / 2
+inside = [t for t in board.GetTracks() if reach(t)[0] < BARRIER[1] and reach(t)[1] > BARRIER[0]]
+# Pads, and any copper shape drawn inside a footprint or on the board, are tested the same way (until 2026-11-25
+# they were not looked at). The three isolators are the only parts that may bridge the gap, and they need no
+# exception: their plastic bodies lie over it, but their pins land on pads about 2 mm clear of it on either side.
+# A pad of theirs inside the gap would be counted like anyone else's.
+copper_layers = [layer for layer in board.GetEnabledLayers().Seq() if pcbnew.IsCopperLayer(layer)]
+
+
+def box_of(item):
+    b = item.GetBoundingBox()
+    return mm(b.GetLeft()), mm(b.GetRight()), mm(b.GetTop()), mm(b.GetBottom())
+
+
+# every piece of copper that is not zone fill: (net, layers, left, right, top, bottom, what it is)
+pieces = []
+for t in board.GetTracks():
+    lo, hi = reach(t)
+    pieces.append((t.GetNetname(), copper_layers if t.GetClass() == "PCB_VIA" else [t.GetLayer()], lo, hi,
+                   min(mm(t.GetStart().y), mm(t.GetEnd().y)) - mm(t.GetWidth(pcbnew.F_Cu) if t.GetClass() == "PCB_VIA" else t.GetWidth()) / 2,
+                   max(mm(t.GetStart().y), mm(t.GetEnd().y)) + mm(t.GetWidth(pcbnew.F_Cu) if t.GetClass() == "PCB_VIA" else t.GetWidth()) / 2, "track"))
+for f in board.GetFootprints():
+    for pad in f.Pads():
+        on = [layer for layer in copper_layers if pad.IsOnLayer(layer)]
+        if on:
+            pieces.append((pad.GetNetname(), on, *box_of(pad), f"{f.GetReference()} pad {pad.GetNumber()}"))
+    pieces += [("", [g.GetLayer()], *box_of(g), f"{f.GetReference()} drawn copper") for g in f.GraphicalItems() if pcbnew.IsCopperLayer(g.GetLayer())]
+pieces += [("", [g.GetLayer()], *box_of(g), "drawn copper") for g in board.GetDrawings() if pcbnew.IsCopperLayer(g.GetLayer())]
+pads_inside = [c[6] for c in pieces if c[6] != "track" and c[2] < BARRIER[1] and c[3] > BARRIER[0]]
+
+
+def window(x0, x1, y0, y1):
+    """A rectangle as a KiCad shape, to cut copper fills with."""
+    shape = pcbnew.SHAPE_POLY_SET()
+    shape.NewOutline()
+    for x, y in ((x0, y0), (x1, y0), (x1, y1), (x0, y1)):
+        shape.Append(pcbnew.FromMM(x), pcbnew.FromMM(y))
+    return shape
+
+
+def cut(fill, shape):
+    part = pcbnew.SHAPE_POLY_SET(fill)
+    part.BooleanIntersection(shape)
+    return part
+
+
+# Zone fill: the fill's shape is cut with the gap's whole strip and the area left is measured. Until 2026-11-25
+# it was sampled at points 0.25 by 1 mm apart from y = 1 to 49, which could miss a sliver, or the board's edges.
+edge_box = board.GetBoardEdgesBoundingBox()
+strip = window(BARRIER[0], BARRIER[1], mm(edge_box.GetTop()) - 1, mm(edge_box.GetBottom()) + 1)
+fills = [(z.GetNetname(), layer, z.GetFilledPolysList(layer)) for z in board.Zones() for layer in z.GetLayerSet().Seq()]
+filled = sum(cut(fill, strip).Area() for _, _, fill in fills) / 1e12
+report(not inside and not pads_inside and filled == 0,
+       f"isolation gap, {BARRIER[1] - BARRIER[0]:.0f} mm wide: {len(inside)} tracks or vias in it, {len(pads_inside)} pads or drawn copper shapes"
+       + (f" ({', '.join(pads_inside[:3])})" if pads_inside else "") + f", {filled:.3f} mm2 of poured copper on {len(fills)} zone layers")
+
+# No net may have copper on both sides. Each isolator pin belongs to one side only (its net carries the same
+# signal's name with _F on the FPGA side), so the isolators need no exception here either: the signal crosses
+# inside the part, as light or a field does, not as copper.
+middle = (BARRIER[0] + BARRIER[1]) / 2
+sides = collections.defaultdict(set)
+for net, _, lo, hi, _, _, _ in pieces:
+    sides[net] |= ({"power"} if lo < middle else set()) | ({"FPGA"} if hi > middle else set())
+for net, _, fill in fills:
+    if fill.OutlineCount():
+        b = fill.BBox()
+        sides[net] |= ({"power"} if mm(b.GetLeft()) < middle else set()) | ({"FPGA"} if mm(b.GetRight()) > middle else set())
+sides.pop("", None)
+both = sorted(n for n, where in sides.items() if len(where) == 2)
+report(not both, f"no net has copper on both sides of the gap: {sum(1 for w in sides.values() if w == {'power'})} nets on the power side, "
+       f"{sum(1 for w in sides.values() if w == {'FPGA'})} on the FPGA side, {len(both)} on both" + (": " + ", ".join(both[:5]) if both else ""))
+
+
+# How far apart the two sides' copper really is. "Creepage" is the shortest path along a surface between two
+# conductors; on a bare board surface that is the copper-to-copper distance. Measured on each layer as the
+# distance in x between the right-most copper of the power side and the left-most of the FPGA side (the true
+# distance can only be equal or larger), over the whole board and again in the band under each isolator.
+# From the isolator's datasheet, TI SLLSER1H (ISO776x), not from memory:
+ISO_PACKAGE_CREEPAGE = 8.0     # mm. Page 9, section 5.6, DW-16 column: external creepage and clearance both ">8"
+ISO_LAND_NOMINAL = 7.3         # mm. Page 47, DW0016B land pattern example, "IPC-7351 nominal: 7.3 mm clearance/creepage"
+ISO_LAND_HV = 8.1              # mm. Page 47, the same drawing's "HV / isolation option": pads 9.75 apart instead of 9.3
+def across(y0=None, y1=None):
+    out = {}
+    band = window(BARRIER[0] - 20, BARRIER[1] + 20, y0, y1) if y0 is not None else None
+    for layer in copper_layers:
+        left, right = [], []
+        for net, on, lo, hi, top, bottom, _ in pieces:
+            if layer in on and (y0 is None or (bottom > y0 and top < y1)):
+                (left if lo < middle else right).append(hi if lo < middle else lo)
+        for net, on, fill in fills:
+            part = cut(fill, band) if band else fill
+            if on == layer and part.OutlineCount():
+                b = part.BBox()
+                (left if mm(b.GetLeft()) < middle else right).append(mm(b.GetRight()) if mm(b.GetLeft()) < middle else mm(b.GetLeft()))
+        out[board.GetLayerName(layer)] = (min(right) - max(left)) if left and right else float("inf")
+    return out
+whole = across()
+isolators = sorted((f for f in board.GetFootprints() if f.GetValue().startswith("ISO77")), key=lambda f: f.GetReference())
+under, pad_gap = {}, []
+for f in isolators:
+    boxes = [box_of(pad) for pad in f.Pads()]
+    for name, d in across(min(b[2] for b in boxes), max(b[3] for b in boxes)).items():
+        under[name] = min(d, under.get(name, float("inf")))
+    pad_gap.append(min(b[0] for b in boxes if b[0] > middle) - max(b[1] for b in boxes if b[1] < middle))
+least = min(list(whole.values()) + list(under.values()))
+report(len(isolators) == 3 and abs(least - KNOWN_GAP_COPPER) < 0.005 and abs(min(pad_gap) - KNOWN_ISOLATOR_PAD_GAP) < 0.005,
+       "copper to copper across the gap, by layer: " + ", ".join(f"{k} {v:.2f}" for k, v in whole.items())
+       + " mm; under the isolators: " + ", ".join(f"{k} {v:.2f}" for k, v in under.items())
+       + f" mm (recorded smallest: {KNOWN_GAP_COPPER}); isolator pads {min(pad_gap):.2f} mm apart (recorded: {KNOWN_ISOLATOR_PAD_GAP})")
+print(f"        The isolator's package gives more than {ISO_PACKAGE_CREEPAGE:.0f} mm (TI SLLSER1H page 9, DW-16). The board gives {least:.2f} mm, so the BOARD sets the figure,")
+print(f"        not the part: quote {least:.1f} mm, never the part's 8. The pads alone ({min(pad_gap):.2f} mm) are also under the package's figure; TI's own drawing")
+print(f"        (page 47) gives {ISO_LAND_NOMINAL} mm for the ordinary pad pattern and {ISO_LAND_HV} mm for its wider \"HV / isolation option\". This board uses the ordinary one.")
+print("        Not covered: what distance 50 V needs (no spacing standard has been read); solder mask, dirt and moisture on the surface;")
+print("        the distance through the board between layers; slots or cut-outs. Distances are measured in x only, from bounding boxes.")
+
+# b. a plane on the next layer under every signal track
+# The power nets PH_ and SP_ are left out: their current flows in copper areas, and the 25 heat vias under each
+# MOSFET cut a hole in both planes there by design.
+signals = sorted(n for n in {t.GetNetname() for t in board.GetTracks() if t.GetNetname()} - PLANE_NETS if not n.startswith(("PH_", "SP_")))
+# A track is saved as straight pieces. Until 2026-11-25 each piece was measured by itself, so a bare stretch that
+# ran round a bend counted as two short ones. Now bare stretches that meet end to end are added together.
+total, bare, worst, over = quality.uncovered_end_to_end(board, signals, reference={"F.Cu": "In1.Cu", "B.Cu": "In2.Cu"})
+long_ones = [w for w in worst if w[0] > MAX_BARE]
+longest = worst[0] if worst else (0.0, "", "", 0, 0)
+report(len(long_ones) == KNOWN_BARE_STRETCHES and abs(longest[0] - KNOWN_LONGEST_BARE) < 0.006,
+       f"plane under signal tracks: {len(long_ones)} stretches over {MAX_BARE} mm with no plane on the next layer (recorded: {KNOWN_BARE_STRETCHES}); "
+       f"longest {longest[0]} mm, on {longest[1]} at ({longest[3]}, {longest[4]}); {bare:.0f} of {total:.0f} mm in all")
+# "A plane" above means any plane, and they are not equally good. Ground is the quiet one. The battery plane
+# (VBUS) carries the power stage's switching noise, so a signal whose only neighbour is VBUS is covered in name only.
+ground_under = sum(v for k, v in over.items() if k.startswith("GND"))
+print("        by which plane is underneath: ground " + f"{ground_under:.0f} mm; "
+      + "; ".join(f"{k} {v:.0f} mm" for k, v in sorted(over.items()) if not k.startswith("GND")) + f"; nothing {bare:.0f} mm.")
+print("        Not judged: the length over VBUS (the battery plane, which is noisy) has no limit set; that is the owner's decision.")
+print("        Not covered: tracks on PH_ and SP_ nets (left out by name); a piece that ends part-way along another is not followed into it.")
+# The floor, by hand. A via or a through-hole pin passes through both planes, so each plane has a hole round it
+# (its copper radius plus the plane's clearance). A track that ends on its own via or pin must cross that hole.
+# Nothing else should bare a track: when the planes keep the same clearance as tracks do, a track's centre line
+# is always further from another net's via than the edge of that via's hole.
+inner = [z for z in board.Zones() if z.IsOnLayer(pcbnew.In1_Cu) or z.IsOnLayer(pcbnew.In2_Cu)]
+plane_gap = max(mm(z.GetLocalClearance() or 0) for z in inner)
+barrels = {(t.GetNetname(), t.GetPosition().x, t.GetPosition().y): mm(t.GetWidth(pcbnew.F_Cu)) / 2 for t in board.GetTracks() if t.GetClass() == "PCB_VIA"}
+barrels.update({(p.GetNetname(), p.GetPosition().x, p.GetPosition().y): mm(max(p.GetSize(pcbnew.F_Cu))) / 2
+                for f in board.GetFootprints() for p in f.Pads() if p.GetDrillSize().x > 0})
+ends = [barrels[key] for t in quality.tracks_of(board, signals) for pt in (t.GetStart(), t.GetEnd())
+        if (key := (t.GetNetname(), pt.x, pt.y)) in barrels]
+floor = sum(radius + plane_gap for radius in ends)
+report(floor <= bare <= 1.25 * floor,
+       f"of that, by hand: {len(ends)} track ends on their own via or pin, each crossing (copper radius + {plane_gap:.1f} mm) of hole = {floor:.0f} mm; "
+       f"measured {bare:.0f} mm (must be within 25% above)")
+print("        the measured figure is higher because it samples every 0.1 mm and counts both edges of a hole (up to 0.1 mm per end),")
+print("        and because a few back-layer tracks cross the 0.6 mm slot between the battery plane and the 3.3 V plane.")
+print("        Not covered: how good a return path the 0.44 mm of plane left between two header pins is. Only presence is measured.")
+
+# c. decoupling: every chip supply pin has a capacitor close by, and that capacitor's ground pad has a via close by
+chips = [f for f in board.GetFootprints() if f.GetReference().startswith("U")]
+caps = [f for f in board.GetFootprints() if f.GetReference().startswith("C")]
+ground_vias = [t.GetPosition() for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and t.GetNetname() in ("GND", "GND_F")]
+ground_vias += [p.GetPosition() for f in board.GetFootprints() for p in f.Pads() if p.GetNetname() in ("GND", "GND_F") and p.GetDrillSize().x > 0]
+
+
+def gap(a, b):
+    return math.hypot(mm(a.x - b.x), mm(a.y - b.y))
+
+
+far = []
+count = 0
+for chip in chips:
+    for pin in chip.Pads():
+        if pin.GetNetname() not in ("+3V3", "+3V3_F") or not pin.GetNumber():
+            continue
+        count += 1
+        best = min(((gap(pin.GetPosition(), c.GetPosition()), cap, [q for q in cap.Pads() if q.GetNetname().startswith("GND")])
+                    for cap in caps for c in cap.Pads() if c.GetNetname() == pin.GetNetname()), key=lambda r: r[0])
+        to_via = min(gap(best[2][0].GetPosition(), v) for v in ground_vias) if best[2] else 99.0
+        if best[0] > MAX_TO_CAP or to_via > MAX_CAP_TO_VIA:
+            far.append(f"{chip.GetReference()}.{pin.GetNumber()} ({best[0]:.1f} mm to {best[1].GetReference()}, then {to_via:.1f} mm to a ground via)")
+report(len(far) == KNOWN_FAR_DECOUPLING, f"decoupling: {count} chip supply pins checked, {len(far)} beyond {MAX_TO_CAP} mm to a capacitor or {MAX_CAP_TO_VIA} mm on to a ground via"
+       + (f" (recorded: {KNOWN_FAR_DECOUPLING}): " + "; ".join(far[:4]) if far or KNOWN_FAR_DECOUPLING else ""))
+
+# c2. the gate driver's own capacitors. The check above looks at 3.3 V pins only; these sit on other nets. The
+# datasheet (SLVSDY6A page 78, and page 48 for VCC) asks for them "as near to the pin as possible" and gives no
+# figure, so the limit is a design decision: the same 4 mm as above, here measured along the copper from the
+# capacitor's pad to the chip's pin, and the same 3 mm from a ground pad on to a ground via.
+import drivercaps  # noqa: E402
+driver_rows = drivercaps.measure(board)
+driver_far = [name for name, _, ends in driver_rows
+              if any(d > (MAX_CAP_TO_VIA if how == "to a ground via" else MAX_TO_CAP) for _, _, _, d, how in ends)]
+report(driver_far == KNOWN_FAR_DRIVER_CAPS,
+       f"gate driver capacitors: {len(driver_rows)} named by the datasheet, {len(driver_far)} beyond {MAX_TO_CAP} mm of copper to their pin or {MAX_CAP_TO_VIA} mm on to a ground via"
+       f" (recorded: {len(KNOWN_FAR_DRIVER_CAPS)}): " + "; ".join(f"{name} {ref} " + "/".join(f"{pin} {d:.1f}" for _, pin, _, d, _ in ends) for name, ref, ends in driver_rows))
+print("        each figure is mm from the capacitor's pad: along the copper to the named pin, or for a ground end straight to the nearest ground via.")
+print("        Not covered: the bulk capacitor on VM (no closeness asked), a via's height, track width, copper areas that are not tracks.")
+
+# c3. the ceramic capacitors beside each half-bridge: ground vias within reach of each one's ground pad. One via
+# would carry all of a switching edge's return current; four share it. Four within 3 mm is a design decision.
+bus_caps = [r for g, r, _, _, _, nets, _, note in drivercaps.circuit_parts() if note.startswith("close to half-bridge")]
+few = []
+for r in bus_caps:
+    pad = next(p for p in board.FindFootprintByReference(r).Pads() if p.GetNetname() == "GND")
+    n = sum(1 for v in ground_vias if gap(pad.GetPosition(), v) <= MAX_CAP_TO_VIA)
+    if n < 4:
+        few.append(f"{r} has {n}")
+report(bus_caps and not few, f"bus capacitors: {len(bus_caps)} beside the half-bridges, {len(few)} with fewer than 4 ground vias within {MAX_CAP_TO_VIA} mm of the ground pad" + (": " + ", ".join(few) if few else ""))
+print("        Not covered: that each via is joined to the pad by copper (the rule check's unrouted count covers a via left alone), and the plane's own holes.")
+
+# d. current sensing: each shunt's two measuring tracks start at the inner edges of its solder pads ("Kelvin sensing":
+# explained in footprints_shunt.py), and the two are the same length, which they can only be if they run together.
+print("   d. current sense connections")
+driver = next(f for f in board.GetFootprints() if f.GetValue() == "DRV8353RS")
+pin_of = {row.split(",")[1]: row.split(",")[0] for row in (HERE / "pins" / "DRV8353RS.csv").read_text().splitlines() if row and not row.startswith("#")}
+shunts = [f for f in board.GetFootprints() if f.GetReference().startswith("R") and "0.5m" in f.GetValue()]
+
+
+def box_of(pad):
+    b = pad.GetBoundingBox()
+    return mm(b.GetLeft()), mm(b.GetTop()), mm(b.GetRight()), mm(b.GetBottom())
+
+
+def takeoff(shunt, net):
+    """(distance in mm from the middle of the nearest solder pad's inner edge to where `net` starts, or None; why)."""
+    power = sorted(shunt.Pads(), key=lambda p: -p.GetBoundingBox().GetWidth() * p.GetBoundingBox().GetHeight())[:2]
+    mine = [p for p in shunt.Pads() if p.GetNetname() == net]
+    if not mine:
+        return None, f"no pad of {shunt.GetReference()} is on {net}"
+    if mine[0] in power:
+        return None, f"{net} is the solder pad's own net, so nothing fixes where on that copper the measurement is taken"
+    cx, cy = mm(shunt.GetPosition().x), mm(shunt.GetPosition().y)
+    x0, y0, x1, y1 = box_of(mine[0])
+    best = 99.0
+    for pad in power:
+        a0, b0, a1, b1 = box_of(pad)
+        # the middle of the edge that faces the part's centre
+        px, py = mm(pad.GetPosition().x), mm(pad.GetPosition().y)
+        edge = (px, b1 if py < cy else b0) if abs(py - cy) > abs(px - cx) else (a1 if px < cx else a0, py)
+        best = min(best, math.hypot(max(x0 - edge[0], 0, edge[0] - x1), max(y0 - edge[1], 0, edge[1] - y1)))
+    return best, ""
+
+
+def track_length(net):
+    return sum(mm(t.GetLength()) for t in board.GetTracks() if t.GetClass() != "PCB_VIA" and t.GetNetname() == net)
+
+
+def apart(net, other, limit=1.0, step=0.2):
+    """mm of `net`'s track that is more than `limit` mm (centre to centre, layers ignored) from every track of `other`."""
+    segments = [(mm(t.GetStart().x), mm(t.GetStart().y), mm(t.GetEnd().x), mm(t.GetEnd().y))
+                for t in board.GetTracks() if t.GetClass() != "PCB_VIA" and t.GetNetname() == other]
+
+    def to_segment(x, y, s):
+        dx, dy = s[2] - s[0], s[3] - s[1]
+        k = max(0.0, min(1.0, ((x - s[0]) * dx + (y - s[1]) * dy) / (dx * dx + dy * dy))) if dx or dy else 0.0
+        return math.hypot(x - s[0] - k * dx, y - s[1] - k * dy)
+
+    total = 0.0
+    for t in board.GetTracks():
+        if t.GetClass() == "PCB_VIA" or t.GetNetname() != net:
+            continue
+        x0, y0, x1, y1 = mm(t.GetStart().x), mm(t.GetStart().y), mm(t.GetEnd().x), mm(t.GetEnd().y)
+        n = max(1, round(math.hypot(x1 - x0, y1 - y0) / step))
+        for k in range(n):
+            x, y = x0 + (x1 - x0) * (k + 0.5) / n, y0 + (y1 - y0) * (k + 0.5) / n
+            if min(to_segment(x, y, s) for s in segments) > limit:
+                total += math.hypot(x1 - x0, y1 - y0) / n
+    return total
+
+
+for phase in "ABC":
+    nets = [driver.FindPadByNumber(pin_of[f"S{sign}{phase}"]).GetNetname() for sign in "PN"]
+    shunt = next((f for f in shunts if any(p.GetNetname() == nets[0] for p in f.Pads())), None)
+    found = [takeoff(shunt, n) if shunt else (None, "no shunt on " + n) for n in nets]
+    reasons = "; ".join(why for _, why in found if why)
+    if reasons:
+        report(False, f"phase {phase}: sense tracks leave the inner edge of the shunt's pads: NO. {reasons}")
+        continue
+    lengths = [track_length(n) for n in nets]
+    report(all(d <= SENSE_TAKEOFF_MAX for d, _ in found) and abs(lengths[0] - lengths[1]) <= SENSE_PAIR_MISMATCH,
+           f"phase {phase}, {shunt.GetReference()}: sense connections start {found[0][0]:.2f} and {found[1][0]:.2f} mm from the middle of each pad's inner edge "
+           f"(limit {SENSE_TAKEOFF_MAX}); the pair's tracks are {lengths[0]:.1f} and {lengths[1]:.1f} mm long (may differ by {SENSE_PAIR_MISMATCH})")
+    print(f"        measured, not judged: {apart(nets[0], nets[1]):.1f} mm of the {lengths[0]:.1f} mm run further than 1 mm from the pair's other track")
+print("        Not covered: no limit is set on how far apart a pair may run (the figure above is only reported), nothing")
+print("        works out how much voltage the loop between the two tracks picks up from the switching next to it, and the")
+print("        fingers' width and length are our own choice: the datasheet draws them without dimensions.")
+print("        Also not covered: \"start\" above is where the sense FINGER sits on the pad, read from the footprint. Where the")
+print("        track leaves the finger is not measured: a planted track moved 0.5 mm off the finger still passed this line")
+print("        (planted.py, probe sense_track_moved) and was caught only as an unrouted connection.")
+
+print("5. Heat")
+fets = [f for f in board.GetFootprints() if f.GetValue().startswith("CSD")]
+counts = []
+for f in fets:
+    drain = max(f.Pads(), key=lambda p: p.GetBoundingBox().GetWidth() * p.GetBoundingBox().GetHeight())
+    box = drain.GetBoundingBox()
+    counts.append(sum(1 for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and box.Contains(t.GetPosition())))
+report(len(fets) == 6 and all(c >= VIAS_PER_MOSFET for c in counts), f"each of the 6 MOSFETs has at least {VIAS_PER_MOSFET} vias under its drain pad: {counts}")
+# The vias only carry heat if the copper island on the back actually touches them. Until 2026-11-25 it did not:
+# KiCad's zone filler left a 0.5 mm moat round every heat via, and this check did not exist to say so.
+# For each via, look 0.08 mm outside its copper ring in 16 directions for copper of its own net. All 16 must find
+# copper, except directions that point outside the island's own outline (a via at the island's edge).
+# Until 2026-11-25 four directions were tried (up, down, left, right) and three were enough. KiCad's other way of
+# joining a pad to a zone, "thermal relief", is four thin spokes pointing exactly those four ways, so a via held
+# by spokes alone would have passed. Only the back was looked at; now also the front (the MOSFET's own pad or the
+# front copper area) and, for the high-side MOSFETs, the supply plane on inner layer 2.
+AROUND = [(math.cos(k * math.pi / 8), math.sin(k * math.pi / 8)) for k in range(16)]
+
+
+def joined_on(via, layer, pads=()):
+    """(directions with copper, directions that must have it) for one via on one layer."""
+    centre, radius = via.GetPosition(), via.GetWidth(layer) // 2 + pcbnew.FromMM(0.08)
+    zones = [z for z in board.Zones() if z.GetNetname() == via.GetNetname() and z.IsOnLayer(layer)]
+    shapes = [z.GetFilledPolysList(layer) for z in zones] + [p.GetEffectivePolygon(layer, pcbnew.ERROR_INSIDE) for p in pads]
+    outlines = [z.Outline() for z in zones] + shapes[len(zones):]
+    found = needed = 0
+    for dx, dy in AROUND:
+        at = pcbnew.VECTOR2I(int(centre.x + dx * radius), int(centre.y + dy * radius))
+        if any(o.Contains(at) for o in outlines):
+            needed += 1
+            found += any(sh.Contains(at) for sh in shapes)
+    return found, needed
+
+
+joined = {"back": [], "front": [], "inner": []}
+for f in fets:
+    drain = max(f.Pads(), key=lambda p: p.GetBoundingBox().GetWidth() * p.GetBoundingBox().GetHeight())
+    box = drain.GetBoundingBox()
+    vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and box.Contains(t.GetPosition()) and t.GetNetname() == drain.GetNetname()]
+    own_pads = [p for p in f.Pads() if p.GetNetname() == drain.GetNetname() and p.IsOnLayer(pcbnew.F_Cu)]
+    for name, layer, pads in (("back", pcbnew.B_Cu, ()), ("front", pcbnew.F_Cu, own_pads), ("inner", pcbnew.In2_Cu, ())):
+        if name == "inner" and drain.GetNetname() != "VBUS":
+            continue                      # a low-side MOSFET's drain is the motor wire, which has no plane inside the board
+        results = [joined_on(v, layer, pads) for v in vias]
+        # joined: copper in every direction that lies inside the island, and in at least half of all 16
+        joined[name].append(sum(1 for found, needed in results if found == needed and found >= 8))
+report(len(joined["back"]) == 6 and all(j >= VIAS_PER_MOSFET for j in joined["back"]),
+       f"and at least {VIAS_PER_MOSFET} of them are joined to the copper island on the back, all the way round (16 directions tried): {joined['back']}")
+report(len(joined["front"]) == 6 and all(j >= VIAS_PER_MOSFET for j in joined["front"]),
+       f"and to the MOSFET's own pad or copper area on the front, all the way round: {joined['front']}")
+report(len(joined["inner"]) == 3 and all(j >= VIAS_PER_MOSFET for j in joined["inner"]),
+       f"and, for the 3 high-side MOSFETs, to the supply plane inside the board (In2.Cu, net VBUS), all the way round: {joined['inner']}")
+# The setting that decides solid or spokes, read from the board: each zone's own, and any override on a drain pad.
+fet_nets = {p.GetNetname() for f in fets for p in f.Pads() if p.GetNumber() == "5"}
+spoked = [f"{z.GetNetname()} zone on {board.GetLayerName(z.GetFirstLayer())}" for z in board.Zones() if z.GetNetname() in fet_nets and z.GetPadConnection() != pcbnew.ZONE_CONNECTION_FULL]
+spoked += [f"{f.GetReference()} pad {p.GetNumber()}" for f in fets for p in f.Pads() if p.GetLocalZoneConnection() not in (pcbnew.ZONE_CONNECTION_INHERITED, pcbnew.ZONE_CONNECTION_FULL)]
+report(not spoked, f"every copper area on the MOSFETs' drain nets ({', '.join(sorted(fet_nets))}) joins pads solidly, not by spokes: {len(spoked)} set otherwise"
+       + (": " + ", ".join(spoked[:4]) if spoked else ""))
+print("        Not covered: the plating inside each hole, which is the factory's doing and is assumed to be 25 um.")
+# The heat calculation is given the number just measured: the fewest joined vias under any one MOSFET. Until
+# 2026-11-25 thermal.py had its own "25", which only happened to match the board.
+section("        (hand calculation, thermal.py)", "thermal.py", f"--vias={min(joined["back"] + joined["front"]) if joined["back"] and joined["front"] else 0}")
+
+print("6. Footprints against the makers' drawings")
+# The copper pattern under the two parts that matter most, read off the board and compared with TI's
+# recommended pattern. The numbers are typed here a second time, from the datasheet pages, on purpose:
+# footprints.py holds the first copy, and a slip in one copy shows up as a FAIL here.
+# Positions are in each footprint's own frame (mm, pin 1 at the top left), however the part is turned on the board.
+FP_TOLERANCE = 0.005   # mm; the drawings give three decimals
+# CSD19532Q5B, TI SLPS414B page 9, section 7.2 "Recommended PCB Pattern"
+FET_SMALL = (1.372, 0.710)             # p9: a source or gate pad, along and across
+FET_SMALL_X = -(3.456 - 1.372 / 2)     # p9: the pattern's centre line is 3.456 from either end
+FET_SMALL_Y = (-1.905, -0.635, 0.635, 1.905)   # p9: pitch 1.270, four pads, even about the centre line
+FET_DRAIN = (-0.984, -2.260, 3.456, 2.260)     # p9: inner edge 0.984 from the centre line, finger tips 3.456, 4.520 across
+FET_SMALL_TO_DRAIN = 1.100             # p9: bare board between the small pads and the drain pad
+FET_FINGER = 0.590                     # p9: the drain's four fingers stick out this far, with bare notches 0.560 wide between them
+# DRV8353RS, TI SLVSDY6A page 95 "Example board layout" (RGZ0048L); the offset is also on page 94
+DRV_PIN = (0.6, 0.24)                  # p95: 48X (0.6) by 48X (0.24)
+DRV_ROW, DRV_PITCH = 6.8 / 2, 0.5      # p95: (6.8) between opposite rows; 44X (0.5)
+DRV_CENTRE_PAD = (4.6, 4.975)          # p95: (4.6) by (4.975)
+DRV_CENTRE_AT = (0.0, 0.188)           # p94, p95: (0.188) off centre, towards pins 13 to 24 (the bottom row, so +y)
+
+
+def local(p):
+    q = p.GetFPRelativePosition()
+    return mm(q.x), mm(q.y)
+
+
+def extent(p):
+    (x, y), w, h = local(p), mm(p.GetSize().x), mm(p.GetSize().y)
+    return x - w / 2, y - h / 2, x + w / 2, y + h / 2
+
+
+def near(a, b):
+    return all(abs(u - v) <= FP_TOLERANCE for u, v in zip(a, b))
+
+
+def copper_at(pads, x, y):
+    return any(e[0] <= x <= e[2] and e[1] <= y <= e[3] for e in map(extent, pads))
+
+
+wrong = []
+for fp in sorted(fets, key=lambda f: f.GetReference()):
+    copper = [p for p in fp.Pads() if p.IsOnLayer(pcbnew.F_Cu)]
+    small = sorted((p for p in copper if p.GetNumber() in "1234" and p.GetNumber()), key=lambda p: p.GetNumber())
+    drain = [extent(p) for p in copper if p.GetNumber() == "5"]
+    faults = []
+    for p, y in zip(small, FET_SMALL_Y):
+        if not near((mm(p.GetSize().x), mm(p.GetSize().y)), FET_SMALL):
+            faults.append(f"pad {p.GetNumber()} is {mm(p.GetSize().x):.3f} x {mm(p.GetSize().y):.3f}, TI asks {FET_SMALL[0]} x {FET_SMALL[1]}")
+        if not near(local(p), (FET_SMALL_X, y)):
+            faults.append(f"pad {p.GetNumber()} is at {local(p)[0]:.3f}, {local(p)[1]:.3f}, TI's is at {FET_SMALL_X:.3f}, {y:.3f}")
+    box = (min(e[0] for e in drain), min(e[1] for e in drain), max(e[2] for e in drain), max(e[3] for e in drain))
+    if not near(box, FET_DRAIN):
+        faults.append("drain copper spans " + ", ".join(f"{v:.3f}" for v in box) + ", TI's spans " + ", ".join(f"{v:.3f}" for v in FET_DRAIN))
+    space = box[0] - max(extent(p)[2] for p in small)
+    if abs(space - FET_SMALL_TO_DRAIN) > FP_TOLERANCE:
+        faults.append(f"{space:.3f} between small pads and drain, TI asks {FET_SMALL_TO_DRAIN}")
+    middle = FET_DRAIN[2] - FET_FINGER / 2          # halfway along the fingers: copper on each finger, none in the three notches
+    just_inside = FET_DRAIN[2] - FET_FINGER - 0.05  # and just behind the fingers the pad is solid
+    drain_pads = [p for p in copper if p.GetNumber() == "5"]
+    if not (all(copper_at(drain_pads, middle, y) for y in FET_SMALL_Y) and not any(copper_at(drain_pads, middle, y) for y in (-1.27, 0.0, 1.27))
+            and all(copper_at(drain_pads, just_inside, y) for y in (-1.27, 0.0, 1.27))):
+        faults.append("drain pad does not have TI's four fingers with notches between")
+    if faults:
+        wrong.append(f"{fp.GetReference()}: " + "; ".join(faults[:3]) + (f"; and {len(faults) - 3} more" if len(faults) > 3 else ""))
+report(len(fets) == 6 and not wrong, f"MOSFET footprints follow TI's land pattern (SLPS414B page 9): {len(fets)} read, {len(wrong)} differ"
+       + ("".join("\n          " + w for w in wrong[:2]) if wrong else ""))
+
+wrong = []
+drivers = [f for f in board.GetFootprints() if f.GetValue().startswith("DRV8353")]
+for fp in drivers:
+    pins = {p.GetNumber(): p for p in fp.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and p.GetNumber() and p.GetNumber() != "49"}
+    centre = [p for p in fp.Pads() if p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and p.GetNumber() == "49" and p.IsOnLayer(pcbnew.F_Cu)]
+    faults = [] if len(pins) == 48 and len(centre) == 1 else [f"{len(pins)} pin pads and {len(centre)} centre pads, expected 48 and 1"]
+    for n in range(1, 49):
+        side, along = divmod(n - 1, 12)
+        t = (along - 5.5) * DRV_PITCH
+        want = ((-DRV_ROW, t), (t, DRV_ROW), (DRV_ROW, -t), (-t, -DRV_ROW))[side]     # anticlockwise from the top left
+        size = DRV_PIN if side in (0, 2) else DRV_PIN[::-1]
+        p = pins.get(str(n))
+        if p and not (near(local(p), want) and near((mm(p.GetSize().x), mm(p.GetSize().y)), size)):
+            faults.append(f"pin {n} is {mm(p.GetSize().x):.3f} x {mm(p.GetSize().y):.3f} at {local(p)[0]:.4f}, {local(p)[1]:.4f}; TI's is {size[0]} x {size[1]} at {want[0]:.2f}, {want[1]:.2f}")
+    for p in centre:
+        if not near((mm(p.GetSize().x), mm(p.GetSize().y)), DRV_CENTRE_PAD) or not near(local(p), DRV_CENTRE_AT):
+            faults.insert(0, f"centre pad is {mm(p.GetSize().x):.3f} x {mm(p.GetSize().y):.3f} at {local(p)[0]:.3f}, {local(p)[1]:.3f}; "
+                             f"TI's is {DRV_CENTRE_PAD[0]} x {DRV_CENTRE_PAD[1]} at {DRV_CENTRE_AT[0]:.3f}, {DRV_CENTRE_AT[1]:.3f}")
+    # Nothing may reach past TI's centre pad: not a heat via's copper ring, and not solder paste (paste outside the
+    # part's metal can form loose solder balls beside the 0.5 mm pitch pins). Measured against the datasheet's pad, not the board's.
+    edge = (DRV_CENTRE_AT[0] - DRV_CENTRE_PAD[0] / 2, DRV_CENTRE_AT[1] - DRV_CENTRE_PAD[1] / 2, DRV_CENTRE_AT[0] + DRV_CENTRE_PAD[0] / 2, DRV_CENTRE_AT[1] + DRV_CENTRE_PAD[1] / 2)
+    inner = [p for p in fp.Pads() if p.GetDrillSize().x > 0 or (p.IsOnLayer(pcbnew.F_Paste) and not p.IsOnLayer(pcbnew.F_Cu))]
+    outside = [e for e in map(extent, inner) if e[0] < edge[0] - FP_TOLERANCE or e[1] < edge[1] - FP_TOLERANCE or e[2] > edge[2] + FP_TOLERANCE or e[3] > edge[3] + FP_TOLERANCE]
+    if outside:
+        faults.insert(1, f"{len(outside)} of {len(inner)} heat vias and paste openings reach outside TI's centre pad")
+    if faults:
+        wrong.append(f"{fp.GetReference()}: " + "; ".join(faults[:3]) + (f"; and {len(faults) - 3} more" if len(faults) > 3 else ""))
+report(len(drivers) == 1 and not wrong, f"gate driver footprint follows TI's land pattern (SLVSDY6A page 95): {len(drivers)} read, {len(wrong)} differ"
+       + ("".join("\n          " + w for w in wrong[:2]) if wrong else ""))
+print("        Not covered: the solder mask openings and the exact paste opening sizes (only that the driver's paste stays on its pad);")
+print("        whether TI's pattern suits a given factory's process; and the other footprints, the shunt's above all (no part is chosen yet).")
+
+# ------------------------------------------------- bulk capacitors: how many, how loaded, how far away
+# Both currents are the lesson's, not worked out again here: 13.8 A RMS of ripple (the pulsing part of the bridge's
+# supply current, as a steady current of equal heating) at 30 A of phase current, sim/09_bus_capacitors/README.md
+# section 1; and 2.98 A allowed per can, the maker's 3.5 A times 0.85 for 20 to 40 kHz, section 4. Shared equally,
+# which assumes every can has the same copper to the bridge. They do not: the nearer cans will carry more.
+print("4b. Bulk capacitors across the battery supply (lesson 09)")
+RIPPLE_30A, CAN_LIMIT, CANS_RECOMMENDED = 13.8, 2.98, 6
+cans = [f for f in board.GetFootprints() if "EEHZS1K101UV" in f.GetValue()]
+high_side = [f for f in fets if any(p.GetNetname() == "VBUS" for p in f.Pads())]
+PLANE_OF = {"VBUS": pcbnew.In2_Cu, "GND": pcbnew.In1_Cu}
+front_tracks = [t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK" and t.GetLayer() == pcbnew.F_Cu]
+thin, farthest = [], 0.0
+for f in cans:
+    farthest = max(farthest, min(gap(f.GetPosition(), q.GetPosition()) for q in high_side)) if high_side else 0.0
+    for pad in f.Pads():
+        net, shape = pad.GetNetname(), pad.GetEffectivePolygon(pcbnew.F_Cu, pcbnew.ERROR_INSIDE)
+        good = 0
+        for v in (t for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and t.GetNetname() == net and gap(t.GetPosition(), pad.GetPosition()) <= MAX_CAP_TO_VIA):
+            # joined to the pad: a front track of this net with one end on the via and the other inside the pad
+            to_pad = any((gap(t.GetStart(), v.GetPosition()) < 0.01 and shape.Contains(t.GetEnd())) or (gap(t.GetEnd(), v.GetPosition()) < 0.01 and shape.Contains(t.GetStart()))
+                         for t in front_tracks if t.GetNetname() == net)
+            found, needed = joined_on(v, PLANE_OF[net])      # joined to its plane: copper in all 16 directions round the via
+            good += to_pad and found == 16
+        if net not in PLANE_OF or good < 4:
+            thin.append(f"{f.GetReference()} {net} {good}")
+each = RIPPLE_30A / len(cans) if cans else float("inf")
+short = CANS_RECOMMENDED - len(cans)
+report(len(cans) == KNOWN_BULK_CAPS and short == KNOWN_BULK_CAPS_SHORT and each <= CAN_LIMIT and not thin and abs(farthest - KNOWN_BULK_FARTHEST) < 0.05,
+       f"bulk capacitors: {len(cans)} fitted, {short} fewer than the {CANS_RECOMMENDED} lesson 09 recommends (recorded: {KNOWN_BULK_CAPS}, short by {KNOWN_BULK_CAPS_SHORT}); "
+       f"ripple at 30 A {RIPPLE_30A} A / {len(cans)} = {each:.2f} A each against {CAN_LIMIT} A allowed; {len(thin)} pads with fewer than 4 vias joined to pad and plane"
+       + (": " + ", ".join(thin[:4]) if thin else "") + f"; farthest can {farthest:.1f} mm from its nearest high-side MOSFET (recorded: {KNOWN_BULK_FARTHEST})")
+print(f"        With six the same sum gives {RIPPLE_30A / CANS_RECOMMENDED:.2f} A each: five leaves {100 * (1 - each / CAN_LIMIT):.0f} % in hand where six leaves {100 * (1 - RIPPLE_30A / CANS_RECOMMENDED / CAN_LIMIT):.0f} %.")
+print("        Not covered: the unequal sharing (the nearer cans carry more), the 60 A burst, the ringing with the ceramics that the lesson ties to")
+print("        the copper between cans and half-bridges, the can's height (16.8 mm), how hot the cans run, and the footprint (KiCad's, not compared")
+print("        with Panasonic's land pattern). The 80 V rating against the 75 V braking ceiling awaits the owner: decisions.md entry 23.")
+
+# ------------------------------------------------- 5. current in the power copper
+section("5. Current in the power copper (powerpaths.py: measured from the filled copper, with a hand calculation)", "powerpaths.py")
+
+# The board file must be the same one at the end as at the start: layout.py saving a new board half-way through
+# would mean the rule check and the measurements above looked at two different boards.
+report(PCB.stat().st_mtime_ns == board_saved, "the board file did not change while it was being checked")
+
+sys.exit(0 if ok else 1)

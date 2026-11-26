@@ -70,14 +70,22 @@ def ground_fill(board, layer):
 REFERENCE = {"F.Cu": "In1.Cu", "In1.Cu": "In2.Cu", "B.Cu": "In2.Cu"}
 
 
-def uncovered_stretches(board, nets, step=0.1):
+def plane_fills(board, layer):
+    """Every filled copper area on one layer, whatever its net: for boards whose inner layers are all planes."""
+    lid = board.GetLayerID(layer)
+    return [z.GetFilledPolysList(lid) for z in board.Zones() if z.IsOnLayer(lid)]
+
+
+def uncovered_stretches(board, nets, step=0.1, reference=None, any_plane=False):
     """For every track on `nets`: the longest stretch with no ground on the reference layer.
 
     Returns (total length, uncovered length, list of (longest stretch, net, layer, x, y) worst first).
     Each straight piece of track is measured by itself, so a gap that runs
     across a corner is counted as two shorter gaps.
     """
-    fills = {layer: ground_fill(board, layer) for layer in set(REFERENCE.values())}
+    reference = reference or REFERENCE
+    # any_plane: count a supply plane as cover too. For a fast signal a solid supply plane serves as well as ground.
+    fills = {layer: (plane_fills(board, layer) if any_plane else [ground_fill(board, layer)]) for layer in set(reference.values())}
     total = bare = 0.0
     worst = []
     for t in tracks_of(board, nets):
@@ -85,13 +93,13 @@ def uncovered_stretches(board, nets, step=0.1):
         length = math.hypot(x2 - x1, y2 - y1)
         if length < 1e-6:
             continue
-        fill = fills[REFERENCE[layer_name(board, t)]]
+        cover = fills[reference[layer_name(board, t)]]
         n = max(1, int(round(length / step)))
         run = longest = 0.0
         where = (x1, y1)
         for k in range(n + 1):
             x, y = x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n
-            if fill.Contains(point(x, y)):
+            if any(f.Contains(point(x, y)) for f in cover):
                 run = 0.0
             else:
                 run += length / n
@@ -102,6 +110,80 @@ def uncovered_stretches(board, nets, step=0.1):
         if longest > 0:
             worst.append((round(longest, 2), t.GetNetname(), layer_name(board, t), round(where[0], 2), round(where[1], 2)))
     return total, bare, sorted(worst, reverse=True)
+
+
+def uncovered_end_to_end(board, nets, step=0.1, reference=None):
+    """As uncovered_stretches with any_plane=True, but a bare stretch is followed from one piece of track into the next.
+
+    A track is saved as straight pieces. uncovered_stretches measures each piece by itself, so a bare stretch
+    that runs round a bend is counted as two short ones. Here, bare stretches that meet at a shared end point
+    (same net, same layer) are added together. Where three pieces meet, all the bare lengths meeting there are
+    added, which can only overstate. A piece that ends part-way along another piece is NOT joined to it.
+
+    Returns (total length, bare length, stretches worst first as (length, net, layer, x, y),
+             {plane net: mm of track whose cover on the next layer is that net's copper}).
+    A separate function, so that uncovered_stretches and every board that uses it are unchanged.
+    """
+    reference = reference or REFERENCE
+    fills = {layer: [(z.GetNetname(), z.GetFilledPolysList(board.GetLayerID(layer))) for z in board.Zones() if z.IsOnLayer(board.GetLayerID(layer))]
+             for layer in set(reference.values())}
+    total = bare = 0.0
+    over = {}
+    runs = []          # [length, net, layer, (x, y) where it is, end points at which it may join another run]
+    for t in tracks_of(board, nets):
+        (x1, y1), (x2, y2) = (mm(t.GetStart().x), mm(t.GetStart().y)), (mm(t.GetEnd().x), mm(t.GetEnd().y))
+        length = math.hypot(x2 - x1, y2 - y1)
+        if length < 1e-6:
+            continue
+        layer = layer_name(board, t)
+        cover = fills[reference[layer]]
+        n = max(1, int(round(length / step)))
+        current = None
+        for k in range(n + 1):
+            x, y = x1 + (x2 - x1) * k / n, y1 + (y2 - y1) * k / n
+            under = next((net for net, f in cover if f.Contains(point(x, y))), None)
+            if under is not None:
+                over[under] = over.get(under, 0.0) + length / (n + 1)
+                if current:
+                    current[0] += length / n / 2      # the plane's edge is somewhere between this sample and the last: take the middle
+                current = None
+                continue
+            bare += length / (n + 1)
+            if current is None:
+                # a run that starts at the piece's own end starts exactly there; otherwise half a step back, as above
+                current = [0.0 if k == 0 else length / n / 2, t.GetNetname(), layer, (x, y), []]
+                runs.append(current)
+                if k == 0:
+                    current[4].append((round(x1, 3), round(y1, 3)))
+            else:
+                current[0] += length / n
+            if k == n:
+                current[4].append((round(x2, 3), round(y2, 3)))
+        total += length
+    # join runs that share an end point (same net, same layer)
+    parent = list(range(len(runs)))
+
+    def root(i):
+        while parent[i] != i:
+            parent[i] = parent[parent[i]]
+            i = parent[i]
+        return i
+    seen = {}
+    for i, r in enumerate(runs):
+        for end in r[4]:
+            key = (r[1], r[2], end)
+            if key in seen:
+                parent[root(i)] = root(seen[key])
+            else:
+                seen[key] = i
+    groups = {}
+    for i, r in enumerate(runs):
+        g = groups.setdefault(root(i), [0.0, r[1], r[2], r[3], 0.0])
+        g[0] += r[0]
+        if r[0] > g[4]:
+            g[3], g[4] = r[3], r[0]
+    worst = sorted(((round(g[0], 2), g[1], g[2], round(g[3][0], 2), round(g[3][1], 2)) for g in groups.values()), reverse=True)
+    return total, bare, worst, over
 
 
 # ------------------------------------------------- 2. decoupling
@@ -189,8 +271,12 @@ def supply_width(board, layer, x_range, y_range, step_y=0.25, step_x=0.05):
 # ------------------------------------------------- 5. can a factory make it?
 
 
-def board_minimums(board):
+def board_minimums(board, pad_holes=False):
     """The smallest features on the board: the numbers a factory's limits are compared with.
+
+    pad_holes: also count the holes drilled in parts' pads (a connector's pins, the heat holes in a chip's
+    centre pad) in "drill", and add "pad_ring", the narrowest copper round such a hole. Off unless asked for,
+    so that the reference board's check prints what it always did.
 
     track    narrowest track, mm
     gap      the clearance the board's own rules demand, mm. DRC confirms nothing is closer.
@@ -208,7 +294,7 @@ def board_minimums(board):
                 holes.append((mm(p.GetPosition().x), mm(p.GetPosition().y), mm(max(p.GetDrillSize().x, p.GetDrillSize().y)) / 2))
     hole_gap = min(math.hypot(a[0] - b[0], a[1] - b[1]) - a[2] - b[2]
                    for i, a in enumerate(holes) for b in holes[i + 1:])
-    return {
+    smallest = {
         "track": min(mm(t.GetWidth()) for t in board.GetTracks() if t.GetClass() != "PCB_VIA"),
         "gap": mm(board.GetDesignSettings().m_NetSettings.GetDefaultNetclass().GetClearance()),
         "drill": min(mm(v.GetDrill()) for v in vias),
@@ -217,6 +303,12 @@ def board_minimums(board):
         "layers": board.GetCopperLayerCount(),
         "two_sided": len({layer_name(board, f) for f in board.GetFootprints()}) > 1,
     }
+    if pad_holes:
+        drilled = [p for f in board.GetFootprints() for p in f.Pads() if p.GetDrillSize().x > 0]
+        plated = [p for p in drilled if p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH]
+        smallest["drill"] = min([smallest["drill"]] + [mm(min(p.GetDrillSize().x, p.GetDrillSize().y)) for p in drilled])
+        smallest["pad_ring"] = min((mm(min(p.GetSize().x, p.GetSize().y)) - mm(min(p.GetDrillSize().x, p.GetDrillSize().y))) / 2 for p in plated) if plated else None
+    return smallest
 
 
 def cannot_make(minimums, limits):
@@ -225,7 +317,7 @@ def cannot_make(minimums, limits):
     for ours, theirs, what in (("track", "min_track", "track width"), ("gap", "min_gap", "gap between copper"),
                                ("drill", "min_drill", "drilled hole"), ("ring", "min_via_ring", "copper ring around a via"),
                                ("hole_gap", "min_hole_gap", "gap between holes")):
-        if limits[theirs] is not None and minimums[ours] < limits[theirs] - 1e-9:
+        if limits[theirs] is not None and minimums[ours] < limits[theirs] - 1e-5:      # KiCad works in whole nanometres
             reasons.append(f"{what} {minimums[ours]:.3f} mm is under their {limits[theirs]} mm")
     if minimums["layers"] > limits["max_layers"]:
         reasons.append(f"{minimums['layers']} layers is over their {limits['max_layers']}")

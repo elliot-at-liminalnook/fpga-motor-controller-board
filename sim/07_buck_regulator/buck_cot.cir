@@ -1,0 +1,136 @@
+* Lesson 07: the 3.3 V regulator, a constant on-time buck
+*
+* The regulator inside the DRV8353RS is TI's LM5008A (DRV8353 datasheet
+* SLVSDY6A, page 46). This file is NOT TI's model of it. It is a
+* controller built from four visible pieces, each following one sentence
+* of the DRV8353 datasheet:
+*   - a comparator: "turn on when the feedback pin is below 2.5 V" (page 49)
+*   - an on-timer:  on-time = 1.385e-10 * RT / VIN       (page 49, equation 8)
+*   - an off-timer: stay off for at least 300 ns                  (page 47)
+*   - an overvoltage comparator: stop if feedback exceeds 2.875 V (page 49)
+* It drives the values from board/channel/circuit.py.
+*
+* Left out on purpose (see README.md): the current limit, start-up, the
+* 7 V supply and bootstrap capacitor, part tolerances.
+*
+* run.py reads every .param below, so the two cannot drift apart.
+
+* --- Our values, from board/channel/circuit.py ---
+.param rt    = 237k        ; on-time resistor, ohms
+.param lout  = 330u        ; inductor, henries
+.param r3    = 1           ; ripple resistor, ohms
+.param cout  = 22u         ; output capacitor, farads (the value printed on it)
+.param rfb2  = 3.24k       ; feedback divider, upper, ohms
+.param rfb1  = 10k         ; feedback divider, lower, ohms
+
+* --- From the DRV8353 datasheet SLVSDY6A, typical values ---
+.param kton    = 1.385e-10 ; on-time constant, equation 8, page 49
+.param vref    = 2.5       ; feedback threshold, volts, page 17
+.param vov     = 2.875     ; overvoltage threshold, volts, page 17
+.param toffmin = 300n      ; minimum off-time, seconds, page 17
+.param rsw     = 1.25      ; resistance of the chip's switch, ohms, page 17
+
+* --- Assumed: no part number is chosen yet, so no datasheet ---
+.param dcr   = 1           ; inductor winding resistance, ohms
+.param esr   = 5m          ; output capacitor's internal resistance, ohms
+.param dis   = 1u          ; diode model: saturation current, amps
+.param dn    = 1.05        ; diode model: emission coefficient
+.param drs   = 0.1         ; diode model: series resistance, ohms
+
+* --- The two loads: what the board draws, and a heavy test load ---
+* iboard is added up in run.py from the consumers' datasheets; run.py
+* fails if this line and its sum differ.
+.param iboard = 15.0m
+.param iheavy = 100m
+
+* --- What changes from run to run (the .control block sets these) ---
+.param vin    = 50.4       ; battery voltage, volts
+.param iload  = 15m        ; current drawn from the 3.3 V rail, amps
+.param il0    = 0          ; inductor current at the start, amps
+.param tstop  = 1.5m       ; length of the run, seconds
+.param tkeep  = 1.0m       ; record from here on, seconds
+
+* --- Power parts ---
+Vin   vin 0 {vin}
+* The chip's switch: closed while q is high.
+S1    vin sw q 0 SWON
+.model SWON SW(vt=0.5 vh=0.1 ron={rsw} roff=100meg)
+* The diode carries the inductor current while the switch is open.
+* A generic Schottky, assumed: about 0.3 V at 0.1 A. Its 50 pF stands
+* for all the stray capacitance on the switch node.
+D1    0 sw DSCH
+.model DSCH D(Is={dis} N={dn} Rs={drs} Cjo=50p)
+L1    sw lx {lout} ic={il0}
+Rdcr  lx bl {dcr}
+* Assumed: 100 kilohm across the inductor stands for its core loss. It
+* damps the ringing that follows each pulse at light load.
+Rdamp sw bl 100k
+* bl is the net BUCK_L: the feedback divider reads it. out is +3V3.
+R3    bl out {r3}
+C2    out c2x {cout} ic=3.31
+Resr  c2x 0 {esr}
+Rfb2  bl fb {rfb2}
+Rfb1  fb 0 {rfb1}
+Iload out 0 {iload}
+
+* --- The controller ---
+* On-timer. While q is high a current proportional to VIN charges 1 nF.
+* The voltage reaches 1 V after exactly kton * RT / VIN seconds. While q
+* is low the capacitor is emptied (10 ns time constant).
+Bton  0 ton I = v(q) > 0.5 ? v(vin) / ({kton} * {rt}) * 1n : -v(ton) / 10
+Cton  ton 0 1n ic=0
+
+* Off-timer. While q is low it charges 1 nF to 1 V in 300 ns, and stops
+* at 2 V. While q is high the capacitor is emptied.
+Boff  0 toff I = v(q) < 0.5 ? ( v(toff) < 2 ? 1n / {toffmin} : 0 ) : -v(toff) / 10
+Coff  toff 0 1n ic=2
+
+* The latch that remembers "on" or "off".
+*   set:   q low, feedback below 2.5 V, and the off-timer has finished
+*   reset: the on-timer has finished, or feedback is above 2.875 V
+*   otherwise: stay as you are
+Bq    qt 0 V = ( v(q) < 0.5 && v(fb) < {vref} && v(toff) > 1 ) ? 1 : ( ( v(ton) > 1 || v(fb) > {vov} ) ? 0 : ( v(q) > 0.5 ? 1 : 0 ) )
+Rq    qt q 100
+Cq    q 0 10p ic=0
+
+.options abstol=1n reltol=1e-3 method=gear
+
+* Four runs. Each records only its last part, after the start has
+* settled, on a 10 ns grid. Steps are at most 2 ns: 300 inside the
+* shortest on-time. Files land in the folder ngspice is started from;
+* run.py starts it from a temporary folder.
+.control
+save v(q) v(fb) v(bl) v(out) i(L1)
+set wr_singlescale
+
+* 1: full battery, the board's own load
+alterparam vin = 50.4
+alterparam iload = iboard
+reset
+tran 10n 1.5m 1.0m 2n uic
+linearize
+wrdata out_50v_board.dat v(q) v(fb) v(bl) v(out) i(L1)
+
+* 2: nearly empty battery, the board's own load
+alterparam vin = 36
+reset
+tran 10n 1.5m 1.0m 2n uic
+linearize
+wrdata out_36v_board.dat v(q) v(fb) v(bl) v(out) i(L1)
+
+* 3: nearly empty battery, heavy load
+alterparam iload = iheavy
+alterparam il0 = iheavy
+reset
+tran 10n 0.9m 0.6m 2n uic
+linearize
+wrdata out_36v_heavy.dat v(q) v(fb) v(bl) v(out) i(L1)
+
+* 4: full battery, heavy load
+alterparam vin = 50.4
+reset
+tran 10n 0.9m 0.6m 2n uic
+linearize
+wrdata out_50v_heavy.dat v(q) v(fb) v(bl) v(out) i(L1)
+.endc
+.end

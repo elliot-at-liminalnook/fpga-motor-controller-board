@@ -1,0 +1,206 @@
+# Prototype channel: what is built
+
+The live tracker for the prototype channel. "Checked by" names what
+would fail if the feature were wrong. The decisions behind the list are
+in [features.md](features.md); choices made without asking are in
+[decisions.md](decisions.md); the channel itself is described in
+[channel/README.md](channel/README.md).
+
+Updated 2026-11-25, late evening.
+
+## Where it stands
+
+| | |
+|---|---|
+| Parts | 114, all placed, all on one side |
+| Checks | 64 lines, all pass; every one shown able to fail by a planted fault (`channel/planted.py`, about 3.5 minutes) |
+| Nets | 90 |
+| Board | 154 by 50 mm, four layers |
+| Schematic check (ERC) | no errors |
+| Schematic against `circuit.py` | 401 pins, all as described |
+| Board check (DRC) | no errors |
+| Connections not routed | 0 |
+| Schematic against board | no differences |
+| JLCPCB, PCBWay, MacroFab | within every limit read, for all three |
+| Decoupling capacitors too far from their pin | 0 of 17 |
+| Signal track over 2 mm with no plane under it | 0 stretches |
+| Heat vias joined to the back copper | 25 of 25 under each MOSFET |
+| Time to rebuild and check | about 45 s (`channel/loop.sh`); the full `make check` about 5 minutes |
+
+The reference board (`sim/baseline_vesc6`) shares the router with this
+one. Rebuilt from its original at 21:59 on 2026-11-25 with the router as
+it now stands, it came out byte for byte the same as the copy in the
+project. That is not part of `make check`: it was run by hand.
+
+**Nothing here has been built.** "No errors" means the files are
+consistent and keep their clearances. It does not mean the board works.
+
+## Found and fixed on 2026-11-25
+
+- **The heat vias did not touch their copper.** KiCad's fill left a
+  0.5 mm moat round every via under every MOSFET, on the back and on the
+  supply layer. The heat path in the write-up did not exist on the
+  board, and the motor's current had only a thin track to reach the
+  back. The check only counted vias, so it passed. Fixed by rebuilding
+  the board's connection data before filling. `check.py` now measures
+  that copper of the via's own net touches each via, and that check was
+  shown to fail on the old board. KiCad's 150 "via not connected"
+  warnings were this, and had been explained away. They are gone.
+- **Each shunt's ground pad had one small via to the ground layer** for
+  all of a phase's current. It now has twenty. What they and the copper
+  round them can carry is being calculated; see below.
+- **Decoupling capacitors too far from their pins:** was 11 of 17, now
+  0. The gate driver's reference capacitor sits 1.7 mm from its pin.
+- **Signal track with no plane under it:** was 13 stretches over 2 mm,
+  now 0. The inner planes kept KiCad's default 0.5 mm back from every
+  via and pin, so the holes round the header's pins merged into a slot.
+  They now keep 0.2 mm (decisions.md, 18).
+- **The two inputs from connectors (force, motor temperature) reached
+  the converter with no protection.** Each now has 1 kΩ in series.
+
+- **With the FPGA unplugged, all three chips on the SPI bus were
+  selected at once,** and their outputs would have fought. The isolators'
+  outputs rest low, which is right for the motor signals and wrong for
+  chip selects. The three chip selects now share one isolator of the
+  kind that rests high (decisions.md, 19), and `failsafe.py` works out
+  every control line's resting level from `circuit.py`.
+
+- **Two footprints did not match their parts.** The MOSFETs' small pads
+  were another maker's and too small; the gate driver's centre pad was
+  the wrong size and in the wrong place. Both are now the project's own,
+  generated from TI's drawings, and `check.py` compares them with TI's
+  numbers.
+- **The 3.3 V regulator had two wrong values** (decisions.md, 21), found
+  by [lesson 07](../sim/07_buck_regulator/README.md).
+- **The motor's current squeezed through 2.4 mm of copper** beside each
+  shunt. Now 3.8 to 4.8 mm, and `powerpaths.py` measures every link of
+  the high-current loop on the built board (decisions.md, 22).
+- **The isolation-gap check could not see a track laid right across the
+  gap** (it tested track ends only). Found by planting that fault. Fixed.
+- **Every check now has a planted fault** that shows it can fail:
+  `channel/planted.py`. It is being extended to the checks added since.
+
+- **Each bus capacitor's ground pad had one via.** Now four.
+- **Six checks could pass while the board was wrong** (an independent
+  review found them; [reviews/checks-and-layout-review.md](reviews/checks-and-layout-review.md)).
+  Tightened: a crashed KiCad run no longer leaves the previous report to
+  be read; stale or missing copper fill is detected; the heat vias are
+  tested in 16 directions on the back, the front and the supply layer;
+  the isolation gap is measured as copper area, with no net allowed on
+  both sides; the smallest hole now includes holes in pads (0.20 mm,
+  not 0.30).
+
+- **Current measurement was not a true four-wire connection,** and no
+  shunt part was chosen. The amplifier's negative input joined the
+  ground plane 18 to 47 mm from the shunts. The shunts are now a real
+  part (Bourns CSS2H-2512R-L500F, footprint from its datasheet) with two
+  thin sense fingers at the pads' inner edges on nets of their own, so
+  a sense track can touch the power copper nowhere else (decisions.md,
+  24). Still open: the pairs run more than 1 mm apart for part of their
+  length, and the driver's positive sense pin also carries the low-side
+  gate's return current.
+
+## Found and not fixed
+
+Listed worst first. Sources: the reviews in [reviews/](reviews/), and
+lessons 07 to 09.
+
+- **60 A lasts about 1.3 seconds with the motor turning, and a third of
+  a second or less with it held still.** The owner asked for "a few
+  seconds". [Lesson 06](../sim/06_heat_path/README.md), after a review
+  corrected it twice today (it first said 2 s and left out the held-still
+  case). A balancing robot spends much of its time nearly still, so the
+  held-still figure is the one that matters. `thermal.py` still prints
+  its rougher 3 s, now marked as superseded. All of it is calculated from assumed heat capacities,
+  none of it measured.
+- **Current cannot be measured reliably over the top 30 % of the speed
+  range.** A low-side shunt only carries current while its MOSFET is on,
+  and that window gets too short to settle and read.
+  [Lesson 10](../sim/10_current_sensing/README.md): about 7,100 rpm
+  reading three phases, 9,500 reading two, of 13,400. A different
+  switching pattern or in-line sensing (decision 3) would lift it. The
+  slow filter setting cannot be used for current at all.
+- **Four channels need more FPGA pins than the Tang Primer 25K has**
+  (108 against 75, by Sipeed's page).
+  [appendage/architecture.md](appendage/architecture.md) is a first
+  proposal for the board that carries the channels, with options.
+- **Far too little bulk capacitance.** Two electrolytic capacitors
+  would each carry about 3.3 A of ripple against a rating near 0.45 A.
+  [Lesson 09](../sim/09_bus_capacitors/README.md) proposes six hybrid
+  capacitors beside the half-bridges. Five are now on the board, which
+  is all that fit without growing it, and four of them are not beside
+  a half-bridge (12 to 30 mm away): [decisions.md](decisions.md) entry
+  23, `check.py` section 4b. Their 80 V rating against the 75 V braking
+  ceiling is still the owner's call, and the footprint is unverified.
+- **The driver's shunt overcurrent trip cannot work with a 0.5 mΩ
+  shunt:** its lowest setting is 500 A.
+  [Lesson 08](../sim/08_dead_time_and_overcurrent/README.md). The
+  driver's other trip (voltage across a MOSFET) catches short circuits
+  only. The 60 A limit has to be built in the FPGA.
+- **The driver's power-on settings are wrong for these MOSFETs.**
+  Firmware must write the registers in lesson 08 before enabling.
+- **Eight of the gate driver's nine capacitors are 9 to 17 mm of copper
+  from their pins;** the limit used elsewhere is 4 mm. The check now
+  measures them (`drivercaps.py`) and records the eight. Moving them was
+  tried four ways and each broke the routing: the pins' fan of tracks
+  has to be redesigned round the capacitors.
+- **Battery-voltage copper runs 0.2 mm from 3.3 V signals.** Whether
+  that is enough at 50 V has not been checked against a standard.
+- **High-side gate tracks are 32 to 48 mm long** and run up to 19 mm
+  from their return tracks.
+- **The gate driver, not the MOSFETs, sets the highest battery
+  voltage:** 75 V recommended, 80 V absolute.
+- **Parts that cannot be ordered yet:** see the problem list at the top
+  of [bom.md](bom.md). Stock was not read for any part.
+- **The heat calculation leaves out the solder mask** over the back
+  islands, and uses an on-resistance factor read at 125 °C for a case
+  that reaches 147 °C.
+- **The MOSFETs' solder paste sits over the 25 heat vias.** Solder may
+  run into the holes unless they are filled.
+- **One or two ground vias at each shunt** lose their front copper to a
+  passing track. Recorded in `powerpaths.py`.
+- **Nine part names are not printed** for want of room (recorded in
+  `check.py`). KiCad now gives no warnings of any kind, and a new one
+  fails the check. The 19 "dangling track" warnings were real: four
+  were stubs leading nowhere.
+- **MacroFab's hole spacing is met exactly, with no margin.**
+- **PCBWay's copper-ring limit is also met exactly** (0.15 mm round the
+  gate driver's pad holes).
+- **The isolators' pads are 7.25 mm apart,** under the package's own
+  8 mm. The 3 mm gap in the board's copper is smaller still and is what
+  sets the isolation today. What 50 V needs has not been read.
+- **KiCad's Python module sometimes crashes as a script ends,** after
+  items were removed from a board. Seen twice: once in eight builds
+  while the faster loop was measured, and every time when a planted
+  fault deleted 25 vias (the board was already saved). The planting
+  step now exits without the tidy-up that crashes. `layout.py` does
+  not, so a build can still die this way; `check.py` would then refuse
+  a missing or stale report rather than pass on it.
+
+## Features
+
+| Feature | Schematic | Board | Checked by | Notes |
+|---|---|---|---|---|
+| Three half-bridges, 100 V MOSFETs | yes | yes | ERC, round trip | |
+| Gate driver with built-in protection | yes | yes | ERC, round trip, datasheet log | DRV8353RS |
+| Current sensing, three phases | yes | yes | ERC, round trip | Low-side shunts. In-line is better: decision 3 |
+| Phase voltage sensing, three phases | yes | yes | ERC, round trip | |
+| Bus voltage sensing | yes | yes | ERC, round trip | |
+| Switchable current filter | yes | yes | ERC, round trip | Same values as the reference board |
+| Switchable phase voltage filter | yes | yes | ERC, round trip | |
+| Converters the FPGA reads over SPI | yes | yes | ERC, round trip | Two ADS7038 |
+| Isolation between FPGA and power side | yes | yes | ERC, round trip | Two ISO776xF and one ISO7761 (decision 19) |
+| Every switch off while the FPGA is absent | yes | yes | ERC, round trip, `failsafe.py` | Isolator defaults plus pull-downs |
+| No chip selected while the FPGA is absent | yes | yes | ERC, round trip, `failsafe.py` | Chip selects on the isolator that rests HIGH: decision 19. Not simulated, not built |
+| Stop signal the driver obeys by itself | yes | yes | datasheet log | ENABLE low: all MOSFETs off |
+| Overcurrent trip without the FPGA | yes | yes | datasheet log | Threshold is set over SPI: firmware must set it |
+| 3.3 V supply on the power side | yes | yes | hand calculation | Not simulated |
+| Board temperature beside the MOSFETs | yes | yes | ERC, round trip | |
+| Motor temperature input | yes | yes | ERC, round trip | |
+| Force sensor input | yes | yes | ERC, round trip | A 0 to 3.3 V input through 1 kΩ. No amplifier. |
+| Encoder inputs (motor and joint) | no | no | | Board-level, FPGA side |
+| Limit switch input | no | no | | FPGA side |
+| Holding brake output | no | no | | |
+| Brake resistor | no | no | | Board-level. Lesson 04 |
+| Fuse, reverse polarity | no | no | | Board-level |
+| CAN, FPGA socket, identity chip, power switch | no | no | | Board-level |

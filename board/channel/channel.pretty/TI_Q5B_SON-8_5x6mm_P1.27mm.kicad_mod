@@ -1,0 +1,233 @@
+(footprint "TI_Q5B_SON-8_5x6mm_P1.27mm"
+	(version 20241229)
+	(generator "board/channel/footprints.py")
+	(layer "F.Cu")
+	(descr "TI Q5B, SON 5 x 6 mm, for the CSD19532Q5B. Land and stencil pattern: TI SLPS414B page 9. Written by board/channel/footprints.py")
+	(property "Reference" "REF**"
+		(at 0 -3.75 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TI_Q5B_SON-8_5x6mm_P1.27mm"
+		(at 0 3.75 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -3 -2.5)
+		(end 3 -2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 3 -2.5)
+		(end 3 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 3 2.5)
+		(end -3 2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3 2.5)
+		(end -3 -2.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.706 -2.75)
+		(end 3.706 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 3.706 -2.75)
+		(end 3.706 2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 3.706 2.75)
+		(end -3.706 2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -3.706 2.75)
+		(end -3.706 -2.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -3.706 -2.9)
+		(end -2.706 -2.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(pad "1" smd rect
+		(at -2.77 -1.905)
+		(size 1.372 0.71)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "2" smd rect
+		(at -2.77 -0.635)
+		(size 1.372 0.71)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "3" smd rect
+		(at -2.77 0.635)
+		(size 1.372 0.71)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "4" smd rect
+		(at -2.77 1.905)
+		(size 1.372 0.71)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "5" smd rect
+		(at 0.941 0)
+		(size 3.85 4.52)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "5" smd rect
+		(at 3.061 -1.905)
+		(size 0.79 0.71)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "5" smd rect
+		(at 3.061 -0.635)
+		(size 0.79 0.71)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "5" smd rect
+		(at 3.061 0.635)
+		(size 0.79 0.71)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "5" smd rect
+		(at 3.061 1.905)
+		(size 0.79 0.71)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "" smd rect
+		(at 2.91 -1.905)
+		(size 0.766 0.508)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at 2.91 -0.635)
+		(size 0.766 0.508)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at 2.91 0.635)
+		(size 0.766 0.508)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at 2.91 1.905)
+		(size 0.766 0.508)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at 1.594 -1.569)
+		(size 1.294 0.746)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at 1.594 -0.523)
+		(size 1.294 0.746)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at 1.594 0.523)
+		(size 1.294 0.746)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at 1.594 1.569)
+		(size 1.294 0.746)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at -0.05 -1.569)
+		(size 1.294 0.746)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at -0.05 -0.523)
+		(size 1.294 0.746)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at -0.05 0.523)
+		(size 1.294 0.746)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at -0.05 1.569)
+		(size 1.294 0.746)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at -2.758 -1.905)
+		(size 1.072 0.562)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at -2.758 -0.635)
+		(size 1.072 0.562)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at -2.758 0.635)
+		(size 1.072 0.562)
+		(layers "F.Paste")
+	)
+	(pad "" smd rect
+		(at -2.758 1.905)
+		(size 1.072 0.562)
+		(layers "F.Paste")
+	)
+)

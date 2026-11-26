@@ -1,0 +1,62 @@
+* Lesson 03: a filter trades noise for delay
+*
+* A test signal passes through a resistor into a capacitor. A switch can
+* connect a second, larger capacitor beside the first. The simulation
+* runs twice: switch open (fast setting), then switch closed (slow).
+*
+* Resistor and capacitor values are the ones on the reference board in
+* sim/baseline_vesc6. The two switch figures are from the SN74LVC1G66
+* datasheet as recorded in sim/baseline_vesc6/datasheet-log.md.
+
+.param rf     = 1k     ; filter resistor, ohms
+.param cfast  = 1n     ; capacitor that is always connected, farads
+.param cslow  = 15n    ; extra capacitor the switch adds, farads
+.param rsw    = 1G     ; the switch, as a resistance, ohms. See below
+.param coff   = 6p     ; capacitance of the open switch, farads. Datasheet, typical
+
+.param vstep  = 100m   ; height of the step, volts. Example value
+.param tstep  = 400u   ; when the step happens, seconds
+.param vrip   = 10m    ; ripple amplitude, volts: it swings this far above and below. Example value
+.param frip   = 20k    ; ripple frequency, hertz: the PWM frequency of lesson 01
+
+* --- The test signal: a ripple that runs all the time, plus one step ---
+* Two sources stacked in series add their voltages. The step is timed to
+* land exactly 8 ripple periods after the start.
+* "ac 1" marks the source used for the frequency sweep further down.
+Vrip  rip 0   dc 0 ac 1 SIN(0 {vrip} {frip})
+Vstep in  rip PULSE(0 {vstep} {tstep} 1n 1n 1 2)
+
+* --- The filter ---
+Rf  in  out {rf}
+Cf  out 0   {cfast}
+
+* --- The switch and the capacitor it adds ---
+* The switch is modelled as a plain resistance, as in the baseline:
+*   open:   1 gigaohm. A stand-in for "no connection", not a datasheet
+*           figure. The open switch's own 6 pF sits across it.
+*   closed: 7.5 ohm, the datasheet's typical on-resistance at a 3 V supply.
+Rsw out x {rsw}
+Csw out x {coff}
+Cs  x   0 {cslow}
+
+* Time steps of 20 ns: fifty steps inside the fast setting's 1 us.
+.tran 20n 800u 0 20n
+
+.control
+* Fast setting: switch open
+run
+wrdata out_fast.dat v(in) v(out)
+* A frequency sweep: a 1 V sine wave of each frequency in turn, recording
+* how much of it reaches the output.
+ac dec 200 1k 10meg
+wrdata out_fast_ac.dat vm(out)
+
+* Slow setting: switch closed
+alterparam rsw = 7.5
+reset
+run
+wrdata out_slow.dat v(in) v(out)
+ac dec 200 1k 10meg
+wrdata out_slow_ac.dat vm(out)
+.endc
+.end

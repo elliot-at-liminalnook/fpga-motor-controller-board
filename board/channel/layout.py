@@ -1,0 +1,1154 @@
+#!/usr/bin/env python3
+"""Lay out the prototype channel as a board, by script.
+
+Reads the netlist KiCad exported from the schematic (run schematic.py
+first), then:
+
+  1. makes an empty four-layer board,
+  2. places every part from a floor plan written below,
+  3. draws the large copper areas for power,
+  4. connects everything else with the grid router from the reference
+     board's helpers (sim/baseline_vesc6/changes/boardlib.py),
+  5. fills the copper zones and saves.
+
+Layers: F.Cu carries the parts and most tracks. In1.Cu is ground.
+In2.Cu is supply (battery under the power stage, 3.3 V elsewhere).
+B.Cu is ground, plus islands under the MOSFETs that carry their heat to
+the back face, which is the face that bolts to the robot's frame.
+
+This is a first pass meant to be iterated. The rule check (DRC) run by
+check.py is the judge of what this produced.
+
+Usage: python3 layout.py [--stop-after=place|power|planes]
+"""
+import json
+import math
+import pathlib
+import subprocess
+import sys
+import time
+import xml.etree.ElementTree as ET
+
+HERE = pathlib.Path(__file__).parent
+sys.path.insert(0, str(HERE))
+sys.path.insert(0, str(HERE / "../../sim/baseline_vesc6/changes"))
+import pcbnew  # noqa: E402
+
+import boardlib  # noqa: E402
+import circuit  # noqa: E402
+from boardlib import Router, add_footprint, add_zone, rectangle  # noqa: E402
+
+STOP = next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--stop-after=")), "")
+LIMIT = int(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--limit=")), "0"))    # stop routing after this many connections (for timing)
+# The gate driver's capacitors whose plane vias go in before the signals (see decouple_first), each with the place
+# to try first for the via, in mm from the pad's centre, or None for "the nearest free spot". CVCP's goes below
+# its pad: the nearest free spot was above it, in the 1.2 mm lane between two capacitors that PH_C's track needs.
+EARLY_PLANE_VIAS = {"CVCP": (0.0, 1.1)}
+GREED = float(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--greed=")), "1.0"))
+BOARD = HERE / "kicad" / "channel.kicad_pcb"
+NETLIST = HERE / "out" / "channel.xml"
+MM = pcbnew.FromMM
+
+# ------------------------------------------------------------------ floor plan
+W, H = 154.0, 50.0                 # board size, mm
+BARRIER_X = (133.0, 136.0)         # the isolation gap: no copper on any layer between these
+COLUMN_X = {"A": 27.0, "B": 39.0, "C": 51.0}     # one half-bridge per column
+Y_CAP, Y_HIGH, Y_LOW, Y_SHUNT, Y_MOTOR = 6.0, 12.0, 21.0, 29.0, 41.5
+# Where the bulk capacitors sit (centres, mm). Each can's footprint keeps 13.3 x 11 mm clear, so none fits between
+# half-bridge columns 12 mm apart, nor between the supply band and the board's top edge. Four stack in the strip
+# between the battery pads and column A; one fits right of column C, above the gate driver's capacitors.
+BULK_SPOTS = [(15.5, 6.0), (15.5, 17.1), (15.5, 28.2), (15.5, 39.3), (61.95, 6.0)]      # the last has 0.01 mm to spare each side
+DRIVER = (72.0, 26.0)
+PLANES = ["GND", "GND_F", "VBUS", "+3V3", "+3V3_F"]   # nets carried by a whole layer
+WIDE = 0.4                          # mm, for gate drive and power-ish signals
+# How far the plane copper on the two inner layers stays back from a via or pin of another net, in mm.
+# Every via and through-hole pin passes through both planes, so each one needs a hole in them (an
+# "antipad"), this much wider than its own copper all round. KiCad gives a new zone 0.5 mm unless told.
+# At 0.5 mm the hole round a header pin (1.7 mm pad) is 2.7 mm across, wider than the 2.54 mm between
+# pins, so the holes of J8's twenty pins merged into one slot with no plane under the tracks beside
+# them. At the board's own clearance rule, 0.2 mm, the hole is 2.1 mm and 0.44 mm of plane stays
+# between pins. The same holds round every via: a 1.0 mm hole in place of 1.6 mm.
+# No reference, design decision: none of the three fabricators' pages gives a hole-to-plane distance.
+PLANE_GAP = 0.2
+# Each PH_x island on the back is 7.2 mm wide, but the 20 ground vias at its shunt pass straight through it and,
+# with the 0.5 mm the fill keeps from them, block 4.8 mm of that: 2.4 mm was left for the whole motor current.
+# So the island is wider alongside those vias only (y 30.0 to 34.8, with sloped ends), by (left, right) mm.
+# Tried first: 1.2 mm on both sides of every column. That left VBUS_SENSE with no way to U8.5, because the lane
+# between columns B and C shrank from 4.8 to 2.4 mm. So each island grows to one side only, and never into that lane.
+# Widening the islands all the way down was tried earlier and also left a signal with no way across.
+ISLAND_BULGE = {"A": (2.4, 0.0), "B": (2.4, 0.0), "C": (0.0, 0.0)}
+# Column C has signals on both sides of its island (the lane to B on the left, the gate driver's tracks on the
+# right; a 2.4 mm bulge to the right left PH_A with no way to U1.9). So there the vias themselves are arranged
+# to block less: 3 across in 7 rows (21 vias, 3.2 mm blocked) instead of 5 across in 4 rows (20 vias, 4.8 mm).
+# The cost: its lower rows are further from the shunt's pad and are fed through the front ground fill.
+# Measured by powerpaths.py: islands 4.8, 4.8 and 3.8 mm at the narrowest, where each had 2.4 mm.
+SHUNT_VIAS = {"A": (5, (-1, 0, 1, 2)), "B": (5, (-1, 0, 1, 2)), "C": (3, (-1, 0, 1, 2, 3, 4, 5))}     # vias across, and rows
+SIGNAL = 0.2                        # mm, for everything else
+
+
+def is_wide(net):
+    """Nets where current flows in the track itself. The driver's connections to PH_ and SP_ only sense a voltage."""
+    return net.startswith(("GH_", "GL_", "VGLS", "VCP", "CP", "BUCK_SW", "BUCK_L"))
+
+
+# KiCad's footprint reader, found once and kept. Looking it up afresh for every part sometimes
+# hands back an object Python cannot use.
+READER = pcbnew.PCB_IO_MGR.PluginFind(pcbnew.PCB_IO_MGR.KICAD_SEXP)
+
+
+def load_footprint(library_path, name):
+    return READER.FootprintLoad(library_path, name)
+
+
+def mm(v):
+    return pcbnew.ToMM(v)
+
+
+def read_netlist():
+    root = ET.parse(NETLIST).getroot()
+    parts = {}
+    for c in root.iter("comp"):
+        parts[c.get("ref")] = {"value": c.findtext("value"), "footprint": c.findtext("footprint"), "pads": {},
+                               "path": "/" + c.findtext("tstamps").split()[0]}
+    for n in root.iter("net"):
+        for node in n.iter("node"):
+            if node.get("ref") in parts:
+                parts[node.get("ref")]["pads"][node.get("pin")] = n.get("name").lstrip("/")
+    return parts
+
+
+class Layout:
+    def __init__(self):
+        self.parts = read_netlist()
+        self.notes = {ref: (group, note, value) for group, ref, _, value, _, _, _, note in circuit.PARTS}
+        self.board = pcbnew.NewBoard(str(BOARD))
+        self.board.SetCopperLayerCount(4)
+        settings = self.board.GetDesignSettings()
+        settings.m_TrackMinWidth, settings.m_ViasMinSize, settings.m_MinThroughDrill = MM(0.15), MM(0.4), MM(0.2)
+        settings.m_HoleToHoleMin, settings.m_CopperEdgeClearance = MM(0.5), MM(0.3)
+        default = settings.m_NetSettings.GetDefaultNetclass()
+        default.SetClearance(MM(0.2)); default.SetTrackWidth(MM(SIGNAL)); default.SetViaDiameter(MM(0.6)); default.SetViaDrill(MM(0.3))
+        pcbnew.KIID.SeedGenerator(7)       # every new item gets the same id on every run, so the board file is repeatable
+        edge = pcbnew.PCB_SHAPE(self.board)
+        edge.SetShape(pcbnew.SHAPE_T_RECT); edge.SetStart(boardlib.pt(0, 0)); edge.SetEnd(boardlib.pt(W, H))
+        edge.SetLayer(pcbnew.Edge_Cuts); edge.SetWidth(MM(0.1))
+        self.board.Add(edge)
+        self.placed = {}
+        self.fan = {}          # (ref, pad) -> breakout point of a fine-pitch pad
+        self.off_plane = []    # pads of plane nets that sit where their plane is not
+        self.failed = []       # connections to try again once everything else is in
+        self.joined = set()    # chip pins already joined to the big pad under their chip
+        self.beside = {}       # (chip, pin) -> the capacitor placed right outside that pin by put_beside
+        self.problems = []
+        self.leads = []        # (net, line) of every track laid outward from a pin before routing: fan-outs, and lead-outs in retry
+        self.hidden = []       # parts whose printed name found no free place and is not printed
+
+    # ---------------------------------------------------------- placing
+    def ref_of(self, group, note):
+        found = [r for r, (g, n, _) in self.notes.items() if g == group and n == note]
+        if len(found) != 1:
+            raise KeyError(f"{len(found)} parts in {group} with note {note!r}")
+        return found[0]
+
+    def put(self, ref, x, y, angle=0):
+        p = self.parts[ref]
+        library, name = p["footprint"].split(":")
+        fp = add_footprint(self.board, library, name, ref, p["value"], x, y, angle, nets=p["pads"], path=p["path"],
+                           sheet_name="/", sheet_file="channel.kicad_sch", loader=load_footprint,
+                           **({"library_dir": str(HERE)} if library == "channel" else {}))    # our own footprints: channel.pretty/, from footprints.py
+        fp.SetExcludedFromBOM(False)        # the schematic lists every part, wire pads included
+        self.placed[ref] = fp
+        return fp
+
+    def pad(self, ref, number):
+        return next(p for p in self.placed[ref].Pads() if p.GetNumber() == number)
+
+    def pad_xy(self, ref, number):
+        return boardlib.xy(self.pad(ref, number).GetPosition())
+
+    def put_with(self, ref, x, y, net, where, angles):
+        """Place a part, choosing among `angles` the one that puts its `net` pad on the wanted side ('top', 'left', ...)."""
+        fp = self.put(ref, x, y, angles[0])
+        if not any(p.GetNetname() == net and p.GetNumber() for p in fp.Pads()):
+            return fp                                        # no pad on that net: leave it as first placed
+        best = None
+        for angle in angles:
+            fp.SetOrientationDegrees(angle)
+            px, py = max((boardlib.xy(p.GetPosition()) for p in fp.Pads() if p.GetNetname() == net and p.GetNumber()),
+                         key=lambda q: {"top": -q[1], "bottom": q[1], "left": -q[0], "right": q[0]}[where])
+            score = {"top": -py, "bottom": py, "left": -px, "right": px}[where]
+            if best is None or score > best[0]:
+                best = (score, angle)
+        fp.SetOrientationDegrees(best[1])
+        return fp
+
+    def put_beside(self, cap, chip, pin, margin=0.15):
+        """Place a two-pad capacitor right outside a chip's row of pads, to be that pin's own capacitor.
+
+        The capacitor lies along the chip's edge. Its pad on the pin's net sits directly opposite the pin, as close
+        as the two parts' courtyards allow (a courtyard is the outline a part needs kept free so the assembly
+        machine can place it) plus `margin`. Its other pad points towards the nearer corner of the chip, where
+        fewer tracks have to pass. fan_out then joins pin and pad with one short straight track and leads the
+        neighbouring pins' tracks around the capacitor (see plan_around).
+        """
+        pad = self.pad(chip, pin)
+        net = pad.GetNetname()
+        (px, py), (cx, cy) = boardlib.xy(pad.GetPosition()), boardlib.xy(self.placed[chip].GetPosition())
+        sideways = abs(px - cx) > abs(py - cy)               # True: the pin is on the chip's left or right edge
+        angles = (90, 270) if sideways else (0, 180)
+        fp = self.put(cap, px, py, angles[0])
+        for f in (self.placed[chip], fp):
+            f.BuildCourtyardCaches()
+        chip_box, cap_box = (f.GetCourtyard(pcbnew.F_CrtYd).BBox() for f in (self.placed[chip], fp))
+        if sideways:
+            edge = mm(chip_box.GetRight()) if px > cx else mm(chip_box.GetLeft())
+            target = (edge + math.copysign(mm(cap_box.GetWidth()) / 2 + margin, px - cx), py)
+        else:
+            edge = mm(chip_box.GetBottom()) if py > cy else mm(chip_box.GetTop())
+            target = (px, edge + math.copysign(mm(cap_box.GetHeight()) / 2 + margin, py - cy))
+        best = None
+        for angle in angles:                                 # which way round puts the other pad further from the chip's middle?
+            fp.SetOrientationDegrees(angle)
+            mine = next(p for p in fp.Pads() if p.GetNetname() == net)
+            other = next(p for p in fp.Pads() if p.GetNetname() != net)
+            (mx, my), (qx, qy), (fx, fy) = (boardlib.xy(v.GetPosition()) for v in (mine, other, fp))
+            where = (fx + target[0] - mx, fy + target[1] - my)       # the part's position that puts `mine` on the target
+            score = abs(qy - my + target[1] - cy) if sideways else abs(qx - mx + target[0] - cx)
+            if best is None or score > best[0]:
+                best = (score, angle, where)
+        fp.SetOrientationDegrees(best[1])
+        fp.SetPosition(boardlib.pt(*best[2]))
+        self.beside[(chip, pin)] = cap
+        return fp
+
+    def place_all(self):
+        refs = {(g, n): r for r, (g, n, _) in self.notes.items()}
+        # --- power stage
+        self.put(refs["power", "BUS +"], 6.0, 6.5)
+        self.put(refs["power", "BUS -"], 6.0, 14.0)
+        bulk = [r for r, (g, n, _) in self.notes.items() if n.startswith("bulk capacitor")]
+        for r, (bx, by) in zip(bulk, BULK_SPOTS, strict=True):
+            self.put_with(r, bx, by, "VBUS", "left", (0, 180))
+        for p, x in COLUMN_X.items():
+            caps = [r for r, (g, n, _) in self.notes.items() if n == f"close to half-bridge {p}"]
+            for i, r in enumerate(caps):
+                self.put_with(r, x - 2.6 + 5.2 * i, Y_CAP, "GND", "top", (90, 270))
+            self.put_with(refs["power", f"high side {p}"], x, Y_HIGH, "VBUS", "top", (90, 270))
+            self.put_with(refs["power", f"low side {p}"], x, Y_LOW, f"PH_{p}", "top", (90, 270))
+            self.put_with(refs["power", f"shunt {p}"], x, Y_SHUNT, f"SP_{p}", "top", (90, 270))
+            self.put(refs["power", f"MOTOR {p}"], x, Y_MOTOR)
+        # --- gate driver: pins 1 to 12 (gates, charge pump, supply) face the power stage
+        dx, dy = DRIVER
+        self.put(refs["driver", "gate driver, current amplifiers, regulator"], dx, dy, 0)
+        # CVM1 (the driver's 100n supply capacitor) stood in the column at x = -12.5 with the others until the shunts'
+        # sense tracks were added on 2026-11-25. There, wide gate tracks crossed under its ground pad on the back and
+        # tracks fenced it in on the front, so the pad could get no via. It now stands up and to the right, in room
+        # that is free on both faces. The cost: its copper path to the VM pin grew from 11.8 to 17.7 mm (it was
+        # already over the 4 mm limit and is still on the recorded list); its ground via came in from 2.9 to 0.8 mm.
+        spots = {  # note -> (x, y, angle), relative to the driver. Far enough out to clear the fan of tracks around it.
+            "CVGLS": (-12.5, -7.0, 0), "CSW, charge pump": (-12.5, -4.6, 0), "CVM1": (-8.5, -9.5, 0), "CVCP": (-12.5, 0.2, 0),
+            "CVM2": (-13.5, -11.5, 0), "CDVDD": (-2.5, -13.5, 90), "CVCC": (2.5, -13.5, 90), "CBST": (5.0, -13.5, 90),
+            "sets on-time, about 100 kHz": (7.5, -13.5, 90), "current-limit off-time": (10.0, -13.5, 90),
+            "feedback, lower": (12.5, -13.5, 90), "feedback, upper": (15.0, -13.5, 90),
+            "CIN": (-1.0, -19.5, 0), "DSW": (6.0, -19.5, 0), "LSW": (15.5, -20.5, 0),
+            "ripple resistor: the regulator needs ripple to work, the 3.3 V rail does not want it": (21.5, -15.5, 90),
+            "COUT": (24.4, -19.5, 90), "pull-up, open-drain output": (15.0, 0.0, 0),
+            "pull-up, the driver's data output is open-drain": (15.0, -2.5, 0), "pull-down: off unless told otherwise": (15.0, -5.0, 0),
+        }
+        for note, (ox, oy, angle) in spots.items():
+            if ox == 15.0:        # the column to the right of the driver: 3.3 V pad on the far side, away from the fan of tracks
+                self.put_with(refs["driver", note], dx + ox, dy + oy, "+3V3" if "+3V3" in self.parts[refs["driver", note]]["pads"].values() else "GND", "right", (0, 180))
+            else:
+                self.put(refs["driver", note], dx + ox, dy + oy, angle)
+        # Pin 26 (net +3V3 in circuit.py) has its own capacitor. It sits right outside the pin instead of out in a
+        # corner beyond the fan of tracks, so the path from pin to capacitor is under 2 mm rather than 6 mm and more.
+        self.put_beside(refs["driver", "CVREF"], refs["driver", "gate driver, current amplifiers, regulator"], "26")
+        # --- sensing: one row of ten parts per phase, then the rest in a block below
+        sense = [r for r, (g, n, _) in self.notes.items() if g == "sense"]
+        special = {"beside the MOSFETs": (33.0, 17.0, 90),      # the board thermistor sits between two half-bridges
+                   "bus voltage divider, upper": (45.0, 20.0, 0), "bus voltage divider, lower": (45.0, 22.4, 0),
+                   "bus voltage filter": (45.0, 24.8, 0)}
+        flow = [r for r in sense if self.notes[r][1] not in special]
+        x0, y0 = 102.0, 4.5
+        # Per phase, two rows of five. In each row the switch (U) has its decoupling capacitor right beside it.
+        # The parts that have one pad on ground and stand between two pads of the same signal are upright, ground
+        # pad at the bottom. Lying flat, the signal's track looped round the ground pad and fenced it in.
+        offsets = [(0.0, 2.9, 8.6, 4.8, 12.2), (0.0, 2.9, 6.0, 10.4, 14.0)]
+        upright = {1, 3, 6}        # the 1 nF, the 15 nF and the divider's lower resistor
+        for i, r in enumerate(flow[:30]):
+            phase, j = divmod(i, 10)
+            x, y = x0 + offsets[j // 5][j % 5], y0 + phase * 8.4 + (j // 5) * 4.2
+            if j in upright:
+                self.put_with(r, x, y, "GND", "bottom", (90, 270))
+            else:
+                self.put(r, x, y, 0)
+        rest = flow[30:]
+        own = ("DECAP capacitor", "AVDD capacitor", "DVDD capacitor")
+        small = [r for r in rest if self.parts[r]["footprint"].split(":")[1].startswith(("R_", "C_")) and not self.notes[r][1].startswith(own)]
+        chips = [r for r in rest if self.parts[r]["footprint"].split(":")[1].startswith("QFN")]
+        headers = [r for r in rest if self.parts[r]["footprint"].split(":")[1].startswith("PinHeader")]
+        for i, r in enumerate(small):                       # upright, with the ground or supply pad on top, away from the converters
+            nets = set(self.parts[r]["pads"].values())
+            self.put_with(r, x0 + i * 3.0, 31.0, "GND" if "GND" in nets else "+3V3", "top", (90, 270))
+        for i, r in enumerate(chips):
+            # Each converter's supply pins are at its bottom-right corner. Its three capacitors sit just past the ends
+            # of those pins' fan-out tracks, so the path from capacitor to pin is about 3 mm.
+            cx, cy = 107.0 + i * 13.0, 39.5
+            self.put(r, cx, cy, 0)
+            self.put_with(refs["sense", f"AVDD capacitor, converter {i + 1}"], cx + 0.6, cy + 5.1, "+3V3", "top", (90, 270))
+            self.put_with(refs["sense", f"DECAP capacitor, converter {i + 1}"], cx + 2.5, cy + 5.1, f"ADC{i + 1}_DECAP", "top", (90, 270))
+            self.put_with(refs["sense", f"DVDD capacitor, converter {i + 1}"], cx + 5.1, cy + 0.6, "+3V3", "left", (0, 180))
+        for i, r in enumerate(headers):
+            self.put(r, 94.0, 35.0 + i * 6.6, 0)
+        for note, (sx, sy, angle) in special.items():
+            self.put(refs["sense", note], sx, sy, angle)
+        # --- isolation: three isolators astride the gap, FPGA header at the far edge
+        centre = sum(BARRIER_X) / 2
+        isolators = [r for r, (g, n, v) in self.notes.items() if g == "isolation" and v.startswith("ISO")]
+        for i, r in enumerate(isolators):
+            self.put_with(r, centre, 8.5 + 13.0 * i, "+3V3", "left", (0, 180))
+        fpga_caps = [r for r, (g, n, _) in self.notes.items() if n == "decoupling, FPGA side"]
+        power_caps = [r for r, (g, n, _) in self.notes.items() if n == "decoupling, power side"]
+        for i, (a, b) in enumerate(zip(power_caps, fpga_caps)):
+            self.put_with(a, centre - 4.7, 15.1 + 13.0 * i, "+3V3", "right", (0, 180))      # just below each supply pin
+            self.put_with(b, centre + 4.7, 15.1 + 13.0 * i, "+3V3_F", "left", (0, 180))
+        pulls = [r for r, (g, n, _) in self.notes.items() if n.startswith("pull-down: off while the FPGA")]
+        # six in the open corner above the header, upright with the ground pad towards the board's edge; the enable's beside its isolator
+        for i, r in enumerate(pulls[:6]):
+            self.put_with(r, 144.6 + (i % 3) * 3.2, 3.2 + (i // 3) * 4.6, "GND_F", "top", (90, 270))
+        self.put_with(pulls[6], centre + 9.0, 24.6, "GND_F", "right", (0, 180))
+        self.put(refs["isolation", ""], 149.0, 12.5, 0)
+        missing = set(self.parts) - set(self.placed)
+        if missing:
+            raise RuntimeError(f"not placed: {sorted(missing)}")
+
+    # ---------------------------------------------------------- copper areas
+    def power_copper(self):
+        b = self.board
+        left, right = BARRIER_X
+        # whole-layer planes, split at the isolation gap
+        # The ground fill on the two outer layers keeps KiCad's 0.5 mm from pads and tracks. The inner planes
+        # are separate zones so that they can come closer (see PLANE_GAP): a zone has one clearance for all its layers.
+        add_zone(b, "GND", ["F.Cu", "B.Cu"], rectangle(0.5, 0.5, left, H - 0.5), priority=0)
+        add_zone(b, "GND_F", ["F.Cu", "B.Cu"], rectangle(right, 0.5, W - 0.5, H - 0.5), priority=0)
+        add_zone(b, "GND", ["In1.Cu"], rectangle(0.5, 0.5, left, H - 0.5), priority=0, clearance=PLANE_GAP)
+        add_zone(b, "GND_F", ["In1.Cu"], rectangle(right, 0.5, W - 0.5, H - 0.5), priority=0, clearance=PLANE_GAP)
+        # the battery plane reaches under the gate driver's own supply pins and its regulator's input;
+        # 3.3 V has the rest of the power side. The two outlines are the same staircase, 0.6 mm apart.
+        add_zone(b, "VBUS", ["In2.Cu"], [(0.5, 0.5), (84.0, 0.5), (84.0, 14.5), (77.0, 14.5), (77.0, 21.0), (70.0, 21.0), (70.0, 28.0),
+                                         (58.0, 28.0), (58.0, H - 0.5), (0.5, H - 0.5)], priority=1, clearance=PLANE_GAP)
+        add_zone(b, "+3V3", ["In2.Cu"], [(84.6, 0.5), (left, 0.5), (left, H - 0.5), (58.6, H - 0.5), (58.6, 28.6), (70.6, 28.6),
+                                         (70.6, 21.6), (77.6, 21.6), (77.6, 15.1), (84.6, 15.1)], priority=1, clearance=PLANE_GAP)
+        add_zone(b, "+3V3_F", ["In2.Cu"], rectangle(right, 0.5, W - 0.5, H - 0.5), priority=1, clearance=PLANE_GAP)
+        # battery supply on the front: a band across the top of the half-bridges, and a strip down to the bulk capacitors
+        xs = sorted(COLUMN_X.values())
+        # The strip is 12 mm wide (x 2 to 14) so that it takes in the supply pad of each of the four cans at x = 15.5, and
+        # the link from the battery pad to the band is its full height (y 6.7 to 13.6), because the first can's ground
+        # pad and its vias sit in the upper part of it.
+        add_zone(b, "VBUS", ["F.Cu"], [(2.0, 2.5), (14.0, 2.5), (14.0, 6.7), (xs[-1] + 5.6, 6.7), (xs[-1] + 5.6, 13.6),
+                                       (14.0, 13.6), (14.0, 44.0), (2.0, 44.0)], priority=2)
+        for r in [r for r, (g, n, _) in self.notes.items() if n.startswith("bulk capacitor")]:
+            self.bulk_vias(r)
+        for p, x in COLUMN_X.items():
+            # high-side source to low-side drain, and low-side source to shunt. Each has a corner cut out
+            # where the MOSFET's gate pad sits, so the gate can be reached from the right.
+            add_zone(b, f"PH_{p}", ["F.Cu"], [(x - 3.4, 14.2), (x + 1.25, 14.2), (x + 1.25, 16.0), (x + 3.4, 16.0), (x + 3.4, 22.6), (x - 3.4, 22.6)], priority=2)
+            # The SP_ area ends at y = 27.0, on the shunt's upper solder pad (which reaches 27.3) and short of the sense
+            # finger that starts at that pad's inner edge: the area must not wrap round the finger.
+            add_zone(b, f"SP_{p}", ["F.Cu"], [(x - 3.4, 23.2), (x + 1.25, 23.2), (x + 1.25, 25.0), (x + 3.4, 25.0), (x + 3.4, 27.0), (x - 3.4, 27.0)], priority=2)
+            add_zone(b, "VBUS", ["B.Cu"], rectangle(x - 3.6, 8.2, x + 3.6, 13.8), priority=2)              # heat island under the high-side drain
+            # Heat island, and the ONLY way to the motor pad: all of the motor's current runs down this area on the back.
+            # It is 7.2 mm wide. Widening it below the MOSFET to 9.6 or 10.8 mm was tried (the ground vias at the shunt
+            # each cut a hole in it) and left one signal with no way across the columns on the back, so it was put back.
+            # What the holes leave is now measured by powerpaths.py: 2.4 mm of the 7.2 before the bulge below.
+            # It is wider to one side where the shunt's ground vias pass through it: see ISLAND_BULGE.
+            gl, gr = ISLAND_BULGE[p]
+            add_zone(b, f"PH_{p}", ["B.Cu"], [(x - 3.6, 17.2), (x + 3.6, 17.2), (x + 3.6, 30.0 - gr), (x + 3.6 + gr, 30.0), (x + 3.6 + gr, 34.8),
+                                              (x + 3.6, 34.8 + gr), (x + 3.6, 44.5), (x - 3.6, 44.5), (x - 3.6, 34.8 + gl), (x - 3.6 - gl, 34.8),
+                                              (x - 3.6 - gl, 30.0), (x - 3.6, 30.0 - gl)], priority=2)
+            for kind in ("high", "low"):
+                self.thermal_vias(self.ref_of("power", f"{kind} side {p}"))
+            self.shunt_ground_vias(self.ref_of("power", f"shunt {p}"), across=SHUNT_VIAS[p][0], rows=SHUNT_VIAS[p][1])
+
+    def bulk_vias(self, ref, across=0.8, out=1.95, width=0.6):
+        """Four vias for each pad of a bulk capacitor, down to its plane (supply on In2.Cu, ground on In1.Cu).
+
+        A can carries about 2.8 A of ripple current (check.py). Two vias sit just above the pad and two just below,
+        each joined to the pad by a short 0.6 mm track drawn here, so the joint does not depend on how a zone fills.
+        They are beside the pad, not in it: a hole in a pad draws the solder away from the part.
+        The pairs sit 0.5 mm left of the pad's middle. Centred, the third can's ground vias cut into phase A's copper
+        island on the back, where it bulges towards them, and narrowed the motor current's path from 4.8 to 4.5 mm.
+        """
+        for pad in self.placed[ref].Pads():
+            px, py = boardlib.xy(pad.GetPosition())
+            for dx in (-across - 0.5, across - 0.5):     # half a millimetre left of centre: see the docstring
+                for dy in (-out, out):
+                    v = pcbnew.PCB_VIA(self.board)
+                    v.SetPosition(boardlib.pt(px + dx, py + dy))
+                    v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                    v.SetWidth(pcbnew.F_Cu, MM(0.6)); v.SetDrill(MM(0.3)); v.SetNet(pad.GetNet())
+                    self.board.Add(v)
+                    t = pcbnew.PCB_TRACK(self.board)
+                    t.SetStart(boardlib.pt(px + dx, py + dy)); t.SetEnd(boardlib.pt(px + dx, py))
+                    t.SetWidth(MM(width)); t.SetLayer(pcbnew.F_Cu); t.SetNet(pad.GetNet())
+                    self.board.Add(t)
+
+    def shunt_ground_vias(self, ref, pitch=0.8, across=5, rows=(-1, 0, 1, 2)):
+        """Twenty vias (21 in column C: see SHUNT_VIAS) from a shunt's ground pad down to the ground layer.
+
+        Everything a low-side MOSFET carries comes out of its shunt's ground pad and has to get down to the ground
+        layer (In1.Cu) to return to the battery. One via, which is what the general "a via for every ground pad"
+        step gives, is a 0.3 mm plated hole: far too little copper for 30 A. Two rows sit in
+        the pad, the rest just past its outer edge. None is under the shunt's body: that is where the sense
+        finger leaves the pad's inner edge (see sense_pairs), and it must stay clear of the current's path.
+        The pad is the Bourns one, 1.8 mm long (footprints_shunt.py). `rows` counts in steps of `pitch` and every
+        row is shifted 0.5 mm outwards, so rows -1 and 0 land at -0.3 and +0.5 mm from the pad's centre, both
+        inside it, and the first is 0.25 mm clear of the sense finger's end (at -0.4 mm it was 0.15 mm, and
+        KiCad's rule check said so). Outwards means away from the shunt's other pad, whichever way up the part is.
+        """
+        pad = next(p for p in self.placed[ref].Pads() if p.GetNetname() == "GND")
+        cx, cy = boardlib.xy(pad.GetPosition())
+        rows = [j + 0.625 for j in rows]
+        if cy < boardlib.xy(self.placed[ref].GetPosition())[1]:
+            rows = [-j for j in rows]
+        for j in rows:
+            for i in range(across):
+                v = pcbnew.PCB_VIA(self.board)
+                v.SetPosition(boardlib.pt(cx + (i - (across - 1) / 2) * pitch, cy + j * pitch))
+                v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                v.SetWidth(pcbnew.F_Cu, MM(0.6)); v.SetDrill(MM(0.3)); v.SetNet(pad.GetNet())
+                self.board.Add(v)
+
+    def sense_pairs(self, router, run=2.6, apart=0.5):
+        """Lay the first few millimetres of each shunt's two sense tracks by hand, as a close pair.
+
+        The footprint (footprints_shunt.py) gives each shunt two thin copper fingers at the inner edges of its solder
+        pads, on nets of their own, so the measuring tracks cannot join the power copper anywhere else. What the
+        nets cannot say is that the two tracks should run side by side. They carry a 15 mV signal next to a
+        half-bridge switching tens of volts; a changing magnetic field induces a voltage in the loop the two
+        tracks enclose, and the smaller that loop the less it picks up. So from each finger the track runs
+        towards the middle of the part, and the two then leave sideways, towards the gate driver, `apart` mm
+        from each other (0.2 mm tracks with 0.3 mm between them), ending `run` mm from the part's centre line,
+        clear of its body. The general router carries on from those two ends.
+        """
+        for p in COLUMN_X:
+            fp = self.placed[self.ref_of("power", f"shunt {p}")]
+            cx, cy = boardlib.xy(fp.GetPosition())
+            for pad in fp.Pads():
+                if not pad.GetNetname().startswith("SNS_"):
+                    continue
+                px, py = boardlib.xy(pad.GetPosition())
+                side = -1 if py < cy else 1                 # which side of the part's centre line this finger is on
+                lane = cy + side * apart / 2
+                bend = 0.4                                   # mm, a 45 degree corner
+                router.lay(pad.GetNetname(), [("F.Cu", px, py), ("F.Cu", px, lane + side * bend), ("F.Cu", px + bend, lane),
+                                              ("F.Cu", cx + run, lane)], label=f"{fp.GetReference()} sense pair, {pad.GetNetname()}")
+
+    def thermal_vias(self, ref, pitch=0.8):
+        """A grid of vias under a MOSFET's drain pad, to carry heat (and current) to the back."""
+        drain = max(self.placed[ref].Pads(), key=lambda p: p.GetBoundingBox().GetWidth() * p.GetBoundingBox().GetHeight())
+        box = drain.GetBoundingBox()
+        # The outermost vias' 0.6 mm copper rings stay just inside the pad (centres 0.32 mm in from its edge). The margin was
+        # 0.6 mm when the pad was KiCad's 4.41 mm; the solid part of TI's drain pad is 3.85 mm, and five vias at 0.8 mm need 3.8.
+        x0, y0, x1, y1 = mm(box.GetLeft()) + 0.32, mm(box.GetTop()) + 0.32, mm(box.GetRight()) - 0.32, mm(box.GetBottom()) - 0.32
+        nx, ny = int((x1 - x0) / pitch) + 1, int((y1 - y0) / pitch) + 1
+        for i in range(nx):
+            for j in range(ny):
+                v = pcbnew.PCB_VIA(self.board)
+                v.SetPosition(boardlib.pt(x0 + (x1 - x0 - (nx - 1) * pitch) / 2 + i * pitch, y0 + (y1 - y0 - (ny - 1) * pitch) / 2 + j * pitch))
+                v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                v.SetWidth(pcbnew.F_Cu, MM(0.6)); v.SetDrill(MM(0.3)); v.SetNet(drain.GetNet())
+                self.board.Add(v)
+
+    # ---------------------------------------------------------- routing
+    def router(self):
+        return Router(self.board, window=(0, 0, W, H), layers=("F.Cu", "B.Cu"), width=SIGNAL, via=0.6, drill=0.3,
+                      layer_cost={"F.Cu": 1.0, "B.Cu": 1.3}, via_cost=25.0, window_margin=5.0, remember_copper=True, remember_zones=True, hole_gap=0.5, free_nets=("GND", "GND_F"),
+                      plane_layers=("In1.Cu", "In2.Cu"), blocks=[(BARRIER_X[0] - 0.3, 0, BARRIER_X[1] + 0.3, H),            # the isolation gap
+                              (0, 0, W, 1.2), (0, H - 1.2, W, H), (0, 0, 1.2, H), (W - 1.2, 0, W, H)])  # the rim, where the planes stop
+
+    def fan_out(self, router, ref, spread=2.0, reach=3.8, levels=2, pad_underneath=True):
+        """Fine-pitch chips: lead every pin straight out, then spread the tracks to twice the pin spacing."""
+        fp = self.placed[ref]
+        cx, cy = boardlib.xy(fp.GetPosition())
+        under = max(fp.Pads(), key=lambda p: p.GetBoundingBox().GetWidth() * p.GetBoundingBox().GetHeight())
+        if pad_underneath and not router.has_via(under.GetNetname(), cx, cy) and not any(p.GetAttribute() == pcbnew.PAD_ATTRIB_PTH for p in fp.Pads()):
+            router.via_at(under.GetNetname(), cx, cy)       # one via in the middle of the pad underneath, down to its plane
+        plan = self.plan_around(ref, under if pad_underneath else None, spread)
+        for pad in fp.Pads():
+            if not pad.GetNumber() or pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or pad.GetNetname().startswith("unconnected-"):
+                continue
+            if not pad.GetNetname():
+                continue
+            px, py = boardlib.xy(pad.GetPosition())
+            box = pad.GetBoundingBox()
+            if mm(box.GetWidth()) > 1.5 and mm(box.GetHeight()) > 1.5:
+                continue                                    # the big pad underneath
+            pitch = 0.5 if pad_underneath else 1.27
+            across = abs(py - cy) if abs(px - cx) > abs(py - cy) else abs(px - cx)     # how far along its edge the pin sits
+            reach_here = reach + (round(across / pitch) % levels) * 1.1  # neighbours end at different distances, leaving room for vias
+            if pad_underneath and pad.GetNetname() == under.GetNetname() and across < mm(under.GetBoundingBox().GetWidth()) / 2 - 0.45:
+                # same net as the big pad, and not at a corner: a short track inward joins them
+                length = math.hypot(px - cx, py - cy)
+                inward = (px + (cx - px) * 1.3 / length, py + (cy - py) * 1.3 / length) if abs(px - cx) > abs(py - cy) else None
+                tx, ty = (px - math.copysign(1.3, px - cx), py) if abs(px - cx) > abs(py - cy) else (px, py - math.copysign(1.3, py - cy))
+                router.lay(pad.GetNetname(), [("F.Cu", px, py), ("F.Cu", tx, ty)], label=f"{ref}.{pad.GetNumber()} to the pad underneath")
+                self.joined.add((ref, pad.GetNumber()))
+                continue
+            if abs(px - cx) > abs(py - cy):                 # on the left or right edge
+                ox, oy = math.copysign(1, px - cx), 0.0
+                half, along = mm(box.GetWidth()) / 2, py - cy
+                end = (px + ox * (half + 0.3), py)
+                out = (px + ox * (half + 0.3 + reach_here), cy + along * spread)
+            else:
+                ox, oy = 0.0, math.copysign(1, py - cy)
+                half, along = mm(box.GetHeight()) / 2, px - cx
+                end = (px, py + oy * (half + 0.3))
+                out = (cx + along * spread, py + oy * (half + 0.3 + reach_here))
+            normal, router.width = router.width, SIGNAL
+            points = [(px, py), end, out]
+            how, value = plan.get(pad.GetNumber(), ("", None))
+            if how == "own":
+                # this pin's own capacitor is right outside it: one straight track to the capacitor's pad, no fan-out
+                router.width = min(mm(box.GetWidth()), mm(box.GetHeight()))
+                router.lay(pad.GetNetname(), [("F.Cu", px, py), ("F.Cu", *value)], label=f"{ref}.{pad.GetNumber()} to its capacitor {self.beside[(ref, pad.GetNumber())]}")
+                router.width = normal
+                self.joined.add((ref, pad.GetNumber()))
+                continue
+            if how == "limit":                               # same track, ending further from the capacitor
+                out = (out[0], cy + value) if ox else (cx + value, out[1])
+                points = [(px, py), end, out]
+            elif how == "round":                             # along the pad row, past the capacitor's far end, then out
+                points = [(px, py)] + value + [out]
+                end = value[-1]
+            self.leads.append((pad.GetNetname(), points))
+            if is_wide(pad.GetNetname()):
+                # A wide track will start here. Make the last bit of the thin one wide already, so that
+                # tracks laid before it keep the distance the wide one will need. The thin track stops
+                # where the wide one starts: laid on top of each other, the wide piece had one end in the
+                # middle of the thin track, which KiCad reports as a track end joined to nothing.
+                length = math.hypot(out[0] - end[0], out[1] - end[1])
+                back = (out[0] - (out[0] - end[0]) * 0.3 / length, out[1] - (out[1] - end[1]) * 0.3 / length)
+                router.lay(pad.GetNetname(), [("F.Cu", *q) for q in points[:-1] + [back]], label=f"{ref}.{pad.GetNumber()} fan-out")
+                router.width = WIDE
+                router.lay(pad.GetNetname(), [("F.Cu", *back), ("F.Cu", *out)], label=f"{ref}.{pad.GetNumber()} fan-out end")
+            else:
+                router.lay(pad.GetNetname(), [("F.Cu", *q) for q in points], label=f"{ref}.{pad.GetNumber()} fan-out")
+            router.width = normal
+            self.fan[(ref, pad.GetNumber())] = (out, points)
+
+    def plan_around(self, ref, under, spread, need=0.4, pitch=0.8):
+        """How the fan-out of chip `ref` changes for capacitors placed by put_beside. Returns {pin: (how, value)}.
+
+        "own":   the capacitor's pin. value is the centre of the capacitor's pad: a straight track goes there.
+        "round": a pin that faces the capacitor's body. Its track runs along the row of pads, in the lane between
+                 the pads and the capacitor, to past the capacitor's far end. value is those two corner points.
+        "limit": a pin on the other side, towards the middle of the edge. Its track would have spread into the
+                 capacitor, so it ends at value (mm along the edge from the chip's centre) instead, and the pins
+                 after it move up in turn, keeping `pitch` between track ends, until the usual spread has room.
+        `need` is the distance kept from track centre to the capacitor's pads: 0.2 clearance, 0.1 half a track, 0.1 spare.
+        Not handled, and reported by an exception: more than one pin facing the capacitor's body (the lane takes
+        one track), or a pin with a fan-out track too close to the capacitor's pad on the side towards the middle.
+        """
+        plan = {}
+        fp = self.placed[ref]
+        cx, cy = boardlib.xy(fp.GetPosition())
+
+        def extent(p, axis):                                 # a pad's (low, high) along x (axis 0) or y (axis 1)
+            b = p.GetBoundingBox()
+            return (mm(b.GetLeft()), mm(b.GetRight())) if axis == 0 else (mm(b.GetTop()), mm(b.GetBottom()))
+
+        for (chip, number), cap in self.beside.items():
+            if chip != ref:
+                continue
+            pin = self.pad(ref, number)
+            px, py = boardlib.xy(pin.GetPosition())
+            a = 1 if abs(px - cx) > abs(py - cy) else 0      # the axis along the pin's edge: 1 (y) for the left and right edges
+            centre = (cx, cy)
+            out_sign = math.copysign(1, (px, py)[1 - a] - centre[1 - a])
+            mine = next(p for p in self.placed[cap].Pads() if p.GetNetname() == pin.GetNetname())
+            other = next(p for p in self.placed[cap].Pads() if p.GetNetname() != pin.GetNetname())
+            v0 = (px, py)[a] - centre[a]
+            side = math.copysign(1, boardlib.xy(other.GetPosition())[a] - boardlib.xy(mine.GetPosition())[a])   # which way the capacitor extends
+            near = min(side * (e - centre[a]) for e in extent(mine, a))                        # in mm along the edge, counted in that direction
+            far = max(side * (e - centre[a]) for p in (mine, other) for e in extent(p, a))
+            row = max(out_sign * (e - centre[1 - a]) for e in extent(pin, 1 - a))              # outer edge of the chip's pads
+            inner = min(out_sign * (e - centre[1 - a]) for p in (mine, other) for e in extent(p, 1 - a))
+            lane = (row + inner) / 2
+            plan[number] = ("own", boardlib.xy(mine.GetPosition()))
+
+            def spot(u, v):                                  # (out from the centre, along the edge) -> board coordinates
+                return (cx + out_sign * u, cy + v) if a == 1 else (cx + v, cy + out_sign * u)
+
+            inside, facing = [], []
+            for p in fp.Pads():
+                box = p.GetBoundingBox()
+                if p.GetNumber() == number or not p.GetNumber() or p.GetAttribute() != pcbnew.PAD_ATTRIB_SMD or not p.GetNetname() \
+                        or p.GetNetname().startswith("unconnected-") or (mm(box.GetWidth()) > 1.5 and mm(box.GetHeight()) > 1.5):
+                    continue
+                q = boardlib.xy(p.GetPosition())
+                if (abs(q[0] - cx) > abs(q[1] - cy)) != (a == 1) or math.copysign(1, q[1 - a] - centre[1 - a]) != out_sign:
+                    continue                                 # on another edge
+                v = q[a] - centre[a]
+                if under is not None and p.GetNetname() == under.GetNetname() and abs(v) < mm(under.GetBoundingBox().GetWidth()) / 2 - 0.45:
+                    continue                                 # joined to the pad underneath: no fan-out track
+                if side * v > side * v0:
+                    if side * v < far + need:
+                        facing.append((p.GetNumber(), v))
+                else:
+                    inside.append((side * v, p.GetNumber()))
+            if len(facing) > 1 or (facing and inner - row < 0.2 + 2 * 0.2):
+                raise RuntimeError(f"{ref}: no way round {cap} for pins {[n for n, _ in facing]}")
+            for n, v in facing:
+                plan[n] = ("round", [spot(lane, v), spot(lane, side * (far + need))])
+            limit = near - need
+            for s, n in sorted(inside, reverse=True):
+                if s > near - 0.3:
+                    raise RuntimeError(f"{ref}: pin {n} is too close to {cap} for a track straight out")
+                if s * spread > limit:
+                    plan[n] = ("limit", side * limit)
+                limit = min(s * spread, limit) - pitch
+        return plan
+
+    def terminals(self, net):
+        """Every place `net` must reach: (start point, pad or None, polyline of copper already attached)."""
+        out = []
+        for ref, fp in self.placed.items():
+            for pad in fp.Pads():
+                if pad.GetNetname() != net or not pad.GetNumber() or (ref, pad.GetNumber()) in self.joined:
+                    continue
+                if pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD and (ref, pad.GetNumber()) not in self.fan:
+                    out.append((("F.Cu", *boardlib.xy(pad.GetPosition())), (ref, pad.GetNumber()), []))
+                elif (ref, pad.GetNumber()) in self.fan:
+                    point, line = self.fan[(ref, pad.GetNumber())]
+                    out.append((("F.Cu", *point), (ref, pad.GetNumber()), line))
+                elif not (ref.startswith("Q") and mm(pad.GetBoundingBox().GetWidth()) * mm(pad.GetBoundingBox().GetHeight()) > 12):
+                    out.append((("F.Cu", *boardlib.xy(pad.GetPosition())), (ref, pad.GetNumber()), []))   # (a MOSFET's drain pad sits in a copper area)
+        seen, unique = set(), []
+        for t in out:                                        # a part's stacked pads count once
+            if (round(t[0][1], 2), round(t[0][2], 2)) not in seen:
+                seen.add((round(t[0][1], 2), round(t[0][2], 2)))
+                unique.append(t)
+        return unique
+
+    @staticmethod
+    def plane_reaches(net, x, y):
+        """Is there a plane of this net under this spot? (See power_copper for where each plane lies.)"""
+        left, right = BARRIER_X
+        battery = x < 57.0 or (x < 83.0 and y < 13.5) or (x < 76.0 and y < 20.0) or (x < 69.0 and y < 27.0)
+        logic = x > 85.6 or (x > 78.6 and y > 16.1) or (x > 71.6 and y > 22.6) or (x > 59.6 and y > 29.6)
+        return {"VBUS": battery, "+3V3": x < left - 0.5 and logic, "GND": x < left - 0.5,
+                "GND_F": x > right + 0.5, "+3V3_F": x > right + 0.5}[net]
+
+    def to_planes(self, router):
+        """Every pad on a plane net gets its own via down to the plane, beside it."""
+        for net in PLANES:
+            points, owner = [], {}
+            for start, (ref, number), line in self.terminals(net):
+                pad = self.pad(ref, number)
+                if pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD:
+                    continue                                 # a through-hole pad reaches every layer already
+                if not self.plane_reaches(net, start[1], start[2]):
+                    self.off_plane.append((net, start, (ref, number), line))
+                    continue                                 # no plane here: this one is routed like a signal, below
+                if router.has_via(net, *boardlib.xy(pad.GetPosition())):
+                    continue
+                points.append(start[1:])
+                owner[start[1:]] = (start, (ref, number), line or [boardlib.xy(pad.GetPosition())] * 2)
+            before = router.width
+            router.width = WIDE if net in ("VBUS",) else 0.3
+            tips = [q for q in points if len(owner[q][2]) > 2]             # ends of fan-out tracks: the via may sit right there
+            failed = router.vias_near(net, tips, reach=2.5, keep=0.0) + router.vias_near(net, [q for q in points if q not in tips], reach=3.5, keep=0.85)
+            if failed:
+                failed = router.vias_near(net, failed, reach=6.0, keep=0.85)     # look further before giving up
+            router.width = before
+            print(f"  {net}: {len(points) - len(failed)} of {len(points)} pads given a via to the plane")
+            for point in failed:                             # no room for a via: a track to the net's other copper instead
+                self.off_plane.append((net, *owner[point]))
+
+    def bus_capacitor_ground_vias(self, router, want=4, reach=3.0):
+        """Each ceramic capacitor beside a half-bridge gets more vias from its ground pad down to the ground plane.
+
+        These capacitors supply the current of each switching edge. It comes back through the ground plane and up
+        to the capacitor's ground pad; with one via, that one via is the whole path. to_planes has given each pad
+        one. Here two more points on the pad (a quarter of its length either side of the middle) and the middle
+        again each get a via with a short track, so that `want` are within `reach` mm: check.py counts them.
+        """
+        short = []
+        for ref, (group, note, _) in self.notes.items():
+            if not note.startswith("close to half-bridge"):
+                continue
+            pad = next(p for p in self.placed[ref].Pads() if p.GetNetname() == "GND")
+            (x, y), box = boardlib.xy(pad.GetPosition()), pad.GetBoundingBox()
+            wide = mm(box.GetWidth()) > mm(box.GetHeight())
+            step = max(mm(box.GetWidth()), mm(box.GetHeight())) / 4
+            before, router.width = router.width, 0.3
+            for k in (-1, 1, 0):
+                router.vias_near("GND", [(x + k * step, y) if wide else (x, y + k * step)], reach=reach - step, keep=0.85)
+            router.width = before
+            have = sum(1 for vx, vy in router.vias_of("GND") if math.hypot(vx - x, vy - y) <= reach)
+            if have < want:
+                short.append(f"{ref} has {have}")
+        if short:
+            self.problems.append(f"GND: fewer than {want} ground vias within {reach} mm of a bus capacitor's pad: " + ", ".join(short))
+
+    def decouple_first(self, router):
+        """Before anything else takes the room: each of these supply pins gets a track to its own capacitor,
+        and the capacitor's supply pad gets its via to the plane."""
+        chips = [r for r, (g, n, v) in self.notes.items() if v == "ADS7038"]
+        jobs = [("U1", "26", self.ref_of("driver", "CVREF"))]
+        for i, chip in enumerate(chips):
+            jobs += [(chip, "7", self.ref_of("sense", f"AVDD capacitor, converter {i + 1}")),
+                     (chip, "10", self.ref_of("sense", f"DVDD capacitor, converter {i + 1}"))]
+        for chip, pin, cap in jobs:
+            net = self.pad(chip, pin).GetNetname()
+            cap_pad = next(p for p in self.placed[cap].Pads() if p.GetNetname() == net)
+            cx, cy = boardlib.xy(cap_pad.GetPosition())
+            router.width = 0.3
+            failed = router.vias_near(net, [(cx, cy)], reach=3.5, keep=0.85)
+            ix, iy = router.grid.cell(cx, cy)
+            if (chip, pin) in self.beside:
+                # fan_out has joined this pin to its capacitor already. The capacitor's ground pad gets its via now
+                # too, while there is still room close by: the current the pin draws comes back through it.
+                ground = next(p for p in self.placed[cap].Pads() if p.GetNetname() != net)
+                failed += router.vias_near(ground.GetNetname(), [boardlib.xy(ground.GetPosition())], reach=2.5, keep=0.85)
+                self.joined.add((cap, ground.GetNumber()))
+                router.width = SIGNAL
+                self.joined |= {(chip, pin), (cap, cap_pad.GetNumber())}
+                if failed:
+                    self.problems.append(f"{net}: no via for {cap}")
+                continue
+            try:
+                router.route(net, ("F.Cu", *self.fan[(chip, pin)][0]), {("F.Cu", ix, iy): (cx, cy)}, label=f"{chip}.{pin} to its capacitor {cap}", width=0.3)
+            except RuntimeError:
+                self.problems.append(f"{net}: could not join {chip}.{pin} to {cap}")
+            router.width = SIGNAL
+            self.joined |= {(chip, pin), (cap, cap_pad.GetNumber())}
+            if failed:
+                self.problems.append(f"{net}: no via for {cap}")
+        print(f"  {len(jobs)} supply pins joined to their own capacitors first")
+        # Two of the gate driver's own capacitors sit in the most crowded part of the board, where every gate, sense
+        # and logic track converges on the driver. Left to the general "a via for every plane pad" step, which runs
+        # after the signals, the ground pad of one and the battery pad of the other found no room once the six
+        # shunt sense tracks were added on 2026-11-25. Their plane vias go in now, while there is room right beside
+        # each pad. Only these two: giving every capacitor of the driver its vias first fenced in a PH_C track.
+        early = 0
+        for note in EARLY_PLANE_VIAS:
+            ref = self.ref_of("driver", note)
+            for pad in self.placed[ref].Pads():
+                net = pad.GetNetname()
+                if net not in PLANES or not self.plane_reaches(net, *boardlib.xy(pad.GetPosition())):
+                    continue
+                router.width = WIDE if net == "VBUS" else 0.3
+                x, y = boardlib.xy(pad.GetPosition())
+                first = EARLY_PLANE_VIAS[note] and (x + EARLY_PLANE_VIAS[note][0], y + EARLY_PLANE_VIAS[note][1])
+                if first and router.line_is_clear(net, "F.Cu", (x, y), first) and all(
+                        router.line_is_clear(net, L, first, (first[0] + 0.05, first[1]), width=router.via) for L in boardlib.COPPER):
+                    router.via_at(net, *first)
+                    router.lay(net, [("F.Cu", x, y), ("F.Cu", *first)], label=f"{net} to its plane")
+                    self.joined.add((ref, pad.GetNumber()))
+                    early += 1
+                    print(f"  {ref}.{pad.GetNumber()}: plane via at its chosen place")
+                    continue
+                if not router.vias_near(net, [boardlib.xy(pad.GetPosition())], reach=1.6, keep=0.85):
+                    self.joined.add((ref, pad.GetNumber()))
+                    early += 1
+        router.width = SIGNAL
+        print(f"  {early} pads of the gate driver's capacitors given their plane vias first")
+
+    def route_signals(self, router):
+        nets = sorted({p.GetNetname() for fp in self.placed.values() for p in fp.Pads() if p.GetNetname()} - set(PLANES))
+
+        def span(net):
+            pts = [t[0][1:] for t in self.terminals(net)]
+            return max(math.hypot(a[0] - b[0], a[1] - b[1]) for a in pts for b in pts) if len(pts) > 1 else 0
+
+        done = total = 0
+        for net in sorted(nets, key=span):
+            terms = self.terminals(net)
+            if len(terms) < 2:
+                continue
+            width = WIDE if is_wide(net) else SIGNAL
+            terms.sort(key=lambda t: (t[0][1], t[0][2]))
+            connected = [terms[0]]
+            for t in terms[1:]:
+                if LIMIT and total >= LIMIT:
+                    break
+                total += 1
+                waiting = [u for u in terms if u not in connected]
+                copper = router.anchors(net, skip={u[1] for u in terms})
+                for start, _, line in connected:              # pads already joined count as copper to aim for
+                    ix, iy = router.grid.cell(start[1], start[2])
+                    copper[("F.Cu", ix, iy)] = (start[1], start[2])
+                goals = {k: v for k, v in copper.items() if not any(self.near(v, u[2]) for u in waiting)}
+                try:
+                    router.route(net, t[0], goals, label=f"{net}: {t[1][0]}.{t[1][1]}", width=width)
+                    connected.append(t); done += 1
+                except RuntimeError:
+                    self.failed.append((net, t, width))
+                if total % 20 == 0:
+                    print(f"    ... {done} of {total} so far", flush=True)
+        print(f"  signals: {done} of {total} connections routed")
+
+    def route_off_plane(self, router):
+        """Pads of a plane net that sit where the plane is not: a track back to where it is."""
+        done = 0
+        everything = {(r, p.GetNumber()) for r, fp in self.placed.items() for p in fp.Pads()}
+        for net, start, (ref, number), line in self.off_plane:
+            copper = router.anchors(net, skip=everything)
+            goals = {k: v for k, v in copper.items() if self.plane_reaches(net, v[0], v[1]) and not self.near(v, line, 0.6)}
+            try:
+                router.route(net, start, goals, label=f"{net}: {ref}.{number} to its plane", width=0.3 if net == "VBUS" else SIGNAL)
+                done += 1
+            except RuntimeError:
+                self.problems.append(f"{net}: could not bring {ref}.{number} to its plane")
+        print(f"  pads away from their plane: {done} of {len(self.off_plane)} routed back to it")
+
+    def retry(self, router):
+        """A second go at whatever failed, now that the rest of the net's copper exists to aim for."""
+        everything = {(r, p.GetNumber()) for r, fp in self.placed.items() for p in fp.Pads()}
+        done = 0
+        for net, t, width in self.failed:
+            others = [u for u in self.terminals(net) if u[1] != t[1]]
+            copper = router.anchors(net, skip=everything)
+            for start, _, line in others:
+                ix, iy = router.grid.cell(start[1], start[2])
+                copper[("F.Cu", ix, iy)] = (start[1], start[2])
+            goals = {k: v for k, v in copper.items() if not self.near(v, t[2])}
+            starts = [t[0]]
+            if len(t[2]) >= 2:           # a fan-out track boxed in at its end: try again from further out along its own line
+                (ax, ay), (bx, by) = t[2][-2], t[2][-1]
+                length = math.hypot(bx - ax, by - ay)
+                starts += [("F.Cu", bx + (bx - ax) / length * extra, by + (by - ay) / length * extra) for extra in (1.2, 2.4, 3.6)]
+            for start in starts:
+                try:
+                    if start is not t[0]:
+                        if not router.line_is_clear(net, "F.Cu", t[0][1:], start[1:], SIGNAL):
+                            self.problems.append(f"{net}: could not reach {t[1][0]}.{t[1][1]}")
+                            break                                # something is in the way further out: give up on this one
+                        router.lay(net, [t[0], start], label=f"{net}: {t[1][0]}.{t[1][1]} led further out")
+                        self.leads.append((net, [t[0][1:], start[1:]]))
+                    router.route(net, start, goals, label=f"{net}: {t[1][0]}.{t[1][1]} (second try)", width=width)
+                    done += 1
+                    break
+                except RuntimeError:
+                    continue
+            else:
+                self.problems.append(f"{net}: could not reach {t[1][0]}.{t[1][1]}")
+        print(f"  second tries: {done} of {len(self.failed)} routed")
+
+    def stitch(self, router, pitch=6.0):
+        """Extra ground vias on a coarse grid, so no patch of ground fill on the front or back is left on its own."""
+        left, right = BARRIER_X
+        for net, x0, x1 in (("GND", 60.0, left - 2.0), ("GND_F", right + 2.0, W - 2.0)):
+            points = [(x0 + i * pitch, 2.5 + j * pitch) for i in range(int((x1 - x0) / pitch) + 1) for j in range(int((H - 5.0) / pitch) + 1)]
+            failed = router.vias_near(net, points, reach=2.5, keep=0.0, track=False)
+            print(f"  {net}: {len(points) - len(failed)} stitching vias")
+
+    @staticmethod
+    def near(point, line, limit=0.15):
+        for (ax, ay), (bx, by) in zip(line, line[1:]):
+            vx, vy = bx - ax, by - ay
+            t = max(0, min(1, ((point[0] - ax) * vx + (point[1] - ay) * vy) / (vx * vx + vy * vy or 1)))
+            if math.hypot(point[0] - ax - t * vx, point[1] - ay - t * vy) < limit:
+                return True
+        return False
+
+    # ---------------------------------------------------------- printed names
+    def label_parts(self, sizes=((1.0, 0.15), (0.8, 0.12)), distances=(0.05, 0.3, 0.6, 1.0, 1.5, 2.0, 2.6, 3.2), gap=0.15, rim=0.5):
+        """Put each part's printed name (its "reference", such as R12) where it can be read.
+
+        The names are printed in ink on the front (the "silkscreen"). A name is tried above, below, left
+        and right of its part, level and turned a quarter turn, at each of `distances` (mm from the part's
+        outline) in turn, and takes the first place where its box is at least `gap` clear of every pad and
+        every other printed line or name, outside every part's outline (so no name ends up under a part), and
+        `rim` inside the board edge. If nothing fits at 1.0 mm tall the text is shrunk once, to 0.8 mm tall
+        with 0.12 mm lines. No reference, design decision: none of the three fabricators' pages read for
+        docs/reference/fabricators gives a smallest silkscreen text. A name that still finds no place is
+        not printed, and is listed in self.hidden: the part can still be found from the drawing.
+        Does not move or cover anything else printed, so the pin 1 and polarity marks stay as they are.
+        """
+        def box_of(item):
+            b = item.GetBoundingBox()
+            return (mm(b.GetLeft()), mm(b.GetTop()), mm(b.GetRight()), mm(b.GetBottom()))
+
+        def union(boxes):
+            return (min(b[0] for b in boxes), min(b[1] for b in boxes), max(b[2] for b in boxes), max(b[3] for b in boxes))
+
+        def grown(b):
+            return (b[0] - gap, b[1] - gap, b[2] + gap, b[3] + gap)
+
+        taken, outline = [], {}
+        for ref, fp in self.placed.items():
+            yard = [box_of(g) for g in fp.GraphicalItems() if g.GetLayer() == pcbnew.F_CrtYd]      # the courtyard: the room a part needs
+            pads = [box_of(p) for p in fp.Pads()]
+            outline[ref] = union(yard or pads)
+            # a name may come right up to a part's outline, but keeps `gap` from pads and from other ink
+            taken += [outline[ref]] + [grown(b) for b in pads + [box_of(g) for g in fp.GraphicalItems() if g.GetLayer() == pcbnew.F_SilkS]]
+
+        def free(b):
+            if b[0] < rim or b[1] < rim or b[2] > W - rim or b[3] > H - rim:
+                return False
+            return not any(b[0] < t[2] and t[0] < b[2] and b[1] < t[3] and t[1] < b[3] for t in taken)
+
+        def natural(ref):
+            return (ref.rstrip("0123456789"), int("0" + ref[len(ref.rstrip("0123456789")):]))
+
+        waiting = sorted(self.placed, key=natural)
+        for height, line in sizes:
+            for distance in distances:
+                for ref in list(waiting):
+                    name = self.placed[ref].Reference()
+                    name.SetLayer(pcbnew.F_SilkS); name.SetVisible(True); name.SetKeepUpright(False)
+                    name.SetHorizJustify(pcbnew.GR_TEXT_H_ALIGN_CENTER); name.SetVertJustify(pcbnew.GR_TEXT_V_ALIGN_CENTER)
+                    name.SetTextSize(pcbnew.VECTOR2I(MM(height), MM(height))); name.SetTextThickness(MM(line))
+                    x0, y0, x1, y1 = outline[ref]
+                    for turned in (False, True):
+                        name.SetTextAngle(pcbnew.EDA_ANGLE(90 if turned else 0, pcbnew.DEGREES_T))
+                        name.SetPosition(boardlib.pt((x0 + x1) / 2, (y0 + y1) / 2))
+                        b = box_of(name)                     # KiCad's own measure of the text, at this size and angle
+                        w, h = b[2] - b[0], b[3] - b[1]
+                        slide_x, slide_y = max(0.0, (x1 - x0 - w) / 2), max(0.0, (y1 - y0 - h) / 2)
+                        spots = [((x0 + x1) / 2 + s * slide_x, y0 - distance - h / 2) for s in (0, -1, 1)]       # above
+                        spots += [((x0 + x1) / 2 + s * slide_x, y1 + distance + h / 2) for s in (0, -1, 1)]      # below
+                        spots += [(x0 - distance - w / 2, (y0 + y1) / 2 + s * slide_y) for s in (0, -1, 1)]      # left
+                        spots += [(x1 + distance + w / 2, (y0 + y1) / 2 + s * slide_y) for s in (0, -1, 1)]      # right
+                        spot = next((s for s in spots if free((s[0] - w / 2, s[1] - h / 2, s[0] + w / 2, s[1] + h / 2))), None)
+                        if spot:
+                            name.SetPosition(boardlib.pt(*spot))
+                            taken.append(grown(box_of(name)))
+                            waiting.remove(ref)
+                            break
+        for ref in waiting:                                  # last resort
+            self.placed[ref].Reference().SetVisible(False)
+        self.hidden = waiting
+
+    # ---------------------------------------------------------- loose ends
+    def tidy_tracks(self, close=0.002):
+        """Leave no track end joined to nothing, so that KiCad's "track has unconnected end" warning means something.
+
+        Two things are put right, both left behind by the way the board is routed:
+
+        1. A fan-out or lead-out track is laid before anything is routed, to a point chosen in advance. The
+           router may then join it part-way along, and the rest of it, past the last join, is a stub that
+           leads nowhere. A stub is not wanted: it is copper that does nothing, and on a sensitive net it
+           picks up interference like a short aerial. Each such track is cut back to its last join. Only
+           the tracks recorded in self.leads are cut, and never on a net that has a copper area, where
+           the area itself is the join. Any other loose end is left for KiCad to report, because it would
+           mean a routing step has lost track of what it joined.
+        2. Where a track ends on the middle of another (a T), the other track is cut in two at that point.
+           The copper is the same. KiCad's test looks for something at each end of a track, and with a very
+           short last piece it could not tell the two ends apart unless the T was a real corner point.
+        """
+        zone_nets = {z.GetNetname() for z in self.board.Zones()}
+
+        def along(p, a, b):
+            """(distance of p from the line a to b, how far from a its nearest point is, that line's length), in mm."""
+            vx, vy = b[0] - a[0], b[1] - a[1]
+            length = math.hypot(vx, vy)
+            t = max(0.0, min(1.0, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vy) / (length * length or 1)))
+            return math.hypot(p[0] - a[0] - t * vx, p[1] - a[1] - t * vy), t * length, length
+
+        def on_lead(track):
+            ends = (boardlib.xy(track.GetStart()), boardlib.xy(track.GetEnd()))
+            return any(net == track.GetNetname() and all(any(along(e, p, q)[0] <= close for p, q in zip(line, line[1:])) for e in ends)
+                       for net, line in self.leads)
+
+        def group():
+            tracks, vias = {}, {}
+            for t in self.board.GetTracks():
+                if t.GetClass() == "PCB_VIA":
+                    vias.setdefault(t.GetNetname(), []).append(t)
+                elif t.GetClass() == "PCB_TRACK":
+                    tracks.setdefault((t.GetNetname(), t.GetLayer()), []).append(t)
+            return tracks, vias
+
+        pads = {}
+        for fp in self.placed.values():
+            for p in fp.Pads():
+                pads.setdefault(p.GetNetname(), []).append(p)
+
+        cut = removed = 0
+        changed = True
+        while changed:
+            changed = False
+            tracks, vias = group()
+            for (net, layer), same in tracks.items():
+                if not net or net in zone_nets:
+                    continue
+                for t in [t for t in same if on_lead(t)]:
+                    for a, b, set_end in ((t.GetStart(), t.GetEnd(), t.SetEnd), (t.GetEnd(), t.GetStart(), t.SetStart)):
+                        a_mm, b_mm = boardlib.xy(a), boardlib.xy(b)
+                        length = math.hypot(b_mm[0] - a_mm[0], b_mm[1] - a_mm[1])
+                        joins = []                           # (how far from a, the point) of everything on this net that touches the track
+                        for o in same:
+                            if o.m_Uuid == t.m_Uuid:
+                                continue
+                            o_ends = (o.GetStart(), o.GetEnd())
+                            for q in o_ends:
+                                d, far, _ = along(boardlib.xy(q), a_mm, b_mm)
+                                if d <= close:
+                                    joins.append((far, pcbnew.VECTOR2I(q.x, q.y)))
+                            for far, q in ((length, b), (0.0, a)):       # this track's own end resting on the other
+                                if along(boardlib.xy(q), boardlib.xy(o_ends[0]), boardlib.xy(o_ends[1]))[0] <= close:
+                                    joins.append((far, pcbnew.VECTOR2I(q.x, q.y)))
+                        for v in vias.get(net, []):
+                            d, far, _ = along(boardlib.xy(v.GetPosition()), a_mm, b_mm)
+                            if d <= mm(v.GetWidth(pcbnew.F_Cu)) / 2 - 0.05:
+                                joins.append((far, None))
+                        for p in pads.get(net, []):
+                            if not p.IsOnLayer(layer):
+                                continue
+                            d, far, _ = along(boardlib.xy(p.GetPosition()), a_mm, b_mm)
+                            at = boardlib.pt(a_mm[0] + (b_mm[0] - a_mm[0]) * far / (length or 1), a_mm[1] + (b_mm[1] - a_mm[1]) * far / (length or 1))
+                            joins += [(f, None) for f, q in ((far, at), (0.0, a), (length, b)) if p.HitTest(q, 0)]
+                        furthest = max(joins, key=lambda j: j[0], default=(0.0, None))
+                        if furthest[0] >= length - close:
+                            continue                         # something joins at this end: nothing to cut
+                        if furthest[0] <= close:
+                            self.board.Remove(t); removed += 1
+                        else:
+                            point = furthest[1] or boardlib.pt(a_mm[0] + (b_mm[0] - a_mm[0]) * furthest[0] / length,
+                                                               a_mm[1] + (b_mm[1] - a_mm[1]) * furthest[0] / length)
+                            set_end(point); cut += 1
+                        changed = True
+                        break
+                    if changed:
+                        break
+                if changed:
+                    break
+
+        split = 0
+        tracks, _ = group()
+        for (net, layer), same in tracks.items():
+            if not net:
+                continue
+            points = [pcbnew.VECTOR2I(q.x, q.y) for t in same for q in (t.GetStart(), t.GetEnd())]
+            work = list(same)
+            while work:
+                o = work.pop()
+                a_mm, b_mm = boardlib.xy(o.GetStart()), boardlib.xy(o.GetEnd())
+                for q in points:
+                    d, far, length = along(boardlib.xy(q), a_mm, b_mm)
+                    if d <= close and 0.01 < far < length - 0.01:
+                        rest = pcbnew.PCB_TRACK(self.board)
+                        rest.SetStart(q); rest.SetEnd(o.GetEnd()); rest.SetWidth(o.GetWidth()); rest.SetLayer(layer); rest.SetNet(o.GetNet())
+                        o.SetEnd(q)
+                        self.board.Add(rest)
+                        work += [o, rest]; split += 1
+                        break
+        if cut or removed or split:
+            print(f"  loose ends: {cut} lead-out tracks cut back to their last join, {removed} unused pieces removed, {split} tracks cut in two at a T")
+
+    def save(self):
+        self.tidy_tracks()
+        # KiCad's zone filler asks the board's connection data which vias belong to which copper. On a board made
+        # by script that data is stale until rebuilt, and the filler then cut a 0.5 mm moat round every heat via:
+        # the 25 vias under a MOSFET touched neither the island on the back nor the supply plane, and the motor's
+        # current was left with a 0.2 mm track. Rebuilding first gives solid copper round same-net vias.
+        self.board.BuildConnectivity()
+        boardlib.refill_zones(self.board)
+        pcbnew.SaveBoard(str(BOARD), self.board)
+
+    def repair(self, router, rounds=3):
+        """Ask KiCad what is still unconnected, and route exactly that. Repeat a few times.
+
+        Each step before this one works on its own idea of what is joined to what. KiCad's rule check is the
+        referee, so it is asked directly: every pair of items it reports as unconnected gets a track.
+        """
+        report = HERE / "out" / "repair.json"
+        for attempt in range(rounds):
+            subprocess.run(["kicad-cli", "pcb", "drc", "--severity-error", "--format", "json", "-o", str(report), str(BOARD)],
+                           capture_output=True, timeout=300)
+            pairs = json.loads(report.read_text())["unconnected_items"]
+            pairs = [p for p in pairs if not all("Zone" in i["description"] for i in p["items"])]
+            if not pairs:
+                print(f"  repair: nothing left unconnected after {attempt} round(s)")
+                return
+            done = 0
+            for pair in pairs:
+                a, b = pair["items"][:2]
+                net = a["description"].split("[")[1].split("]")[0]
+                layer_of = lambda item: "B.Cu" if "on B.Cu" in item["description"] else "F.Cu"       # noqa: E731
+                start = (layer_of(a), a["pos"]["x"], a["pos"]["y"])
+                gx, gy = b["pos"]["x"], b["pos"]["y"]
+                ix, iy = router.grid.cell(gx, gy)
+                layers = ["F.Cu", "B.Cu"] if ("PTH" in b["description"] or "Via" in b["description"]) else [layer_of(b)]
+                goals = {(L, ix, iy): (gx, gy) for L in layers}
+                try:
+                    router.route(net, start, goals, label=f"{net}: repair", width=SIGNAL)
+                    done += 1
+                except RuntimeError:
+                    pass
+            print(f"  repair round {attempt + 1}: KiCad listed {len(pairs)} unconnected, {done} routed")
+            self.save()
+        left = json.loads(report.read_text())["unconnected_items"]
+        self.problems.append(f"repair: gave up with {len(left)} still listed")
+
+
+def main():
+    # stages: how long each step took, in order, printed at the end so the slowest step is plain to see
+    stages, mark = [], [time.time()]
+
+    def lap(name):
+        stages.append(f"{name} {time.time() - mark[0]:.1f}")
+        mark[0] = time.time()
+
+    layout = Layout()
+    layout.place_all()
+    layout.label_parts()
+    lap("place")
+    print(f"placed {len(layout.placed)} parts on a {W:.0f} by {H:.0f} mm board")
+    if STOP != "place":
+        layout.power_copper()
+        lap("power copper")
+    if STOP not in ("place", "power"):
+        router = layout.router()
+        router.greed = GREED
+        router.exact_estimate = True
+        router.fast = True
+        layout.sense_pairs(router)       # before anything else can take the room between a shunt's pads
+        for ref, fp in layout.placed.items():
+            name = fp.GetFPID().GetLibItemName().wx_str()
+            if name.startswith("QFN-48"):
+                layout.fan_out(router, ref, spread=2.0, reach=3.8, levels=3)   # long enough that neighbouring tracks keep their gap
+            elif name.startswith("QFN"):
+                layout.fan_out(router, ref, spread=2.4, reach=1.4)
+            elif name.startswith("SOIC-16W"):
+                # The isolators: every pin led straight out a little way, so a neighbour's track cannot fence it in at the pad.
+                layout.fan_out(router, ref, spread=1.0, reach=1.2, levels=2, pad_underneath=False)
+        lap("fan-out")
+        layout.decouple_first(router)
+        lap("decoupling")
+        # Signals first, while there is room. The vias down to the planes then take whatever space is left near each pad.
+        if STOP != "planes":
+            layout.route_signals(router)
+            lap("signals")
+        layout.to_planes(router)
+        layout.bus_capacitor_ground_vias(router)
+        lap("plane vias")
+        layout.route_off_plane(router)
+        layout.retry(router)
+        lap("off-plane and second tries")
+        layout.stitch(router)
+        lap("stitching")
+    began = time.time()
+    layout.save()
+    lap("fill and save")
+    if STOP not in ("place", "power", "planes") and not LIMIT:
+        layout.repair(router)
+        lap("repair")
+    if STOP not in ("place", "power"):
+        c = router.clock
+        print(f"  time: {c['maps']:.0f} s working out clearances, {c['search']:.0f} s searching ({c['searches']} searches, "
+              f"{c['steps'] / max(c['searches'], 1):.0f} steps each), {time.time() - began:.0f} s filling zones and saving")
+    print("  seconds by stage: " + ", ".join(stages))
+    print(f"  printed names: {len(layout.placed) - len(layout.hidden)} placed clear of pads, parts and each other, "
+          f"{len(layout.hidden)} not printed" + (": " + " ".join(layout.hidden) if layout.hidden else ""))
+    for problem in layout.problems:
+        print("  PROBLEM", problem)
+    print(f"{len(layout.problems)} problem(s) left for the next pass")
+
+
+if __name__ == "__main__":
+    main()

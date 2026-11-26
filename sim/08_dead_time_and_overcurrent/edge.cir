@@ -1,0 +1,71 @@
+* Lesson 08: one switching edge of one half-bridge
+*
+* The motor current (30 A) is leaving the phase node. The low-side MOSFET
+* is off and its body diode carries the current. Then the high-side
+* MOSFET is turned on by a gate driver that supplies a fixed current, and
+* the phase node rises from just below ground to the battery voltage.
+*
+* Two things are measured by run.py: how long the phase node takes to
+* rise, and how far that rise lifts the gate of the low-side MOSFET,
+* which is supposed to stay off.
+*
+* The MOSFET is the pieces-you-can-see model of lesson 02, with values
+* worked out from the CSD19532Q5B datasheet (SLPS414B page 3). run.py
+* holds the same values and the arithmetic; keep the two in step.
+* run.py rewrites the three lines marked CASE for each run.
+
+.param idrv  = 0.3     ; CASE gate current the driver sources, amps (IDRIVEP)
+.param rhold = 1m      ; CASE driver's pull-down on the low-side gate pin, ohms
+.param iload = 30      ; CASE motor current leaving the phase node, amps
+
+.param vbus  = 50.4    ; battery, full, volts
+.param vdrv  = 10.5    ; high-side gate drive voltage, typical (SLVSDY6A page 13)
+.param t0    = 20n     ; moment the driver starts sourcing current
+
+.param vth   = 2.6     ; threshold, typical (SLPS414B page 3)
+.param kp    = 38.0    ; channel strength, from Qgs and Qg(th); see README
+.param cgs   = 3686p   ; Ciss - Crss
+.param cgd   = 174p    ; Qgd / 50 V: the constant value that holds the same charge
+.param cds   = 2386p   ; Qoss / 50 V, less cgd
+.param rgi   = 1.2     ; resistance inside the MOSFET's gate, typical
+
+Vbus  bus 0 {vbus}
+Iload ph  0 {iload}
+
+* --- high-side MOSFET: drain = bus, source = ph ---
+M1   bus ghi ph ph CHANNEL
+Cgs1 ghi ph  {cgs}
+Cgd1 ghi bus {cgd}
+Cds1 bus ph  {cds}
+Rg1  gh  ghi {rgi}
+D1   ph  bus BODY
+
+* --- low-side MOSFET: drain = ph, source = ground ---
+M2   ph  gli 0 0 CHANNEL
+Cgs2 gli 0   {cgs}
+Cgd2 gli ph  {cgd}
+Cds2 ph  0   {cds}
+Rg2  gl  gli {rgi}
+D2   0   ph  BODY
+
+.model CHANNEL NMOS(level=1 Vto={vth} Kp={kp})
+* Body diode: 0.8 V at 17 A (SLPS414B page 3). No stored charge.
+.model BODY D(Is=6.2e-13)
+
+* --- high-side driver: a current source that stops at vdrv ---
+Bdrv ph gh I = time > {t0} ? {idrv} * min(1, max(0, ({vdrv} - v(gh,ph)) / 0.2)) : 0
+Roff1 gh ph 150k
+
+* --- low-side driver, holding the gate off ---
+* rhold = 1m is a perfect hold. rhold = 150k is the driver doing nothing
+* but its 150 kohm resistor (ROFF, SLVSDY6A page 14).
+Rhold gl 0 {rhold}
+
+.options abstol=1n
+.tran 0.02n 300n 0 0.02n
+
+.control
+run
+wrdata edge.dat v(ph) v(gli) v(ghi,ph)
+.endc
+.end

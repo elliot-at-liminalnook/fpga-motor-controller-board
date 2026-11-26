@@ -4,6 +4,7 @@ __pycache__/
 *.lck
 fp-info-cache
 sim/*/out/
+board/*/out/
 *.kicad_prl
 docs/reference/trampa_mkvi/
 # Trampa's manual: their document, no open licence. See docs/reference/vesc6_mkvi_manual.

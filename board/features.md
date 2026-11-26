@@ -34,6 +34,14 @@ What that asks of the motor controller:
 - **The controllers have to talk to each other** and to whatever runs
   the balancing.
 
+## Where the build stands
+
+A prototype of one channel exists as a schematic and a board: see
+[STATUS.md](STATUS.md) for what is in it and
+[channel/README.md](channel/README.md) for how it was made. The "Got to"
+columns below have not been filled in from it yet; STATUS.md is the
+tracker until they are.
+
 ## What is fixed already
 
 - **The control algorithm runs on an FPGA.** This board is everything
@@ -86,63 +94,107 @@ evidence for each is recorded.
 | MkVI # | Feature | Proposal | Decided | Got to | Why | Main cost |
 |---|---|---|---|---|---|---|
 | 1 | Voltage sensing on all three phases | yes | | nothing | Lets the board measure the motor by itself, and test itself at power-on | Three dividers |
-| 2 | Switchable current filter | yes | | nothing | Already built and simulated on the VESC copy | A switch and a capacitor per phase |
-| 3 | Switchable phase voltage filter | yes | | nothing | Same | Same |
+| 2 | Switchable current filter | yes | yes, 2026-11-25 | nothing | Already built and simulated on the VESC copy | A switch and a capacitor per phase |
+| 3 | Switchable phase voltage filter | yes | yes, 2026-11-25 | nothing | Same | Same |
 | 4 | Sensor supply of 3.3 V or 5 V, chosen in software | yes | | nothing | Our encoder's supply voltage has not been checked against its datasheet. This covers either answer. | One switch |
-| 5 | Power switch, sleep, spin to start | later | | nothing | Makes the board pleasant to live with. Reaches into the supply design, so decide the supplies first. | A few parts; the hardest of these to get right |
-| 11 | Motor temperature input on the sensor connector | yes | | nothing | Overheating a motor is easy and silent | One pin, one resistor |
-| 12 | 5 V and 3.3 V outputs for outside devices | later | | nothing | Useful for a receiver or display. Sized once the supplies are chosen. | Regulator headroom |
+| 5 | Power switch, sleep, spin to start | later | yes, 2026-11-25: the robot can turn itself off, and there is also a plain switch on the battery | nothing | Makes the board pleasant to live with. Reaches into the supply design, so decide the supplies first. | A few parts; the hardest of these to get right |
+| 11 | Motor temperature input on the sensor connector | yes | yes, 2026-11-25 | nothing | Overheating a motor is easy and silent | One pin, one resistor |
+| 12 | 5 V and 3.3 V outputs for outside devices | later | no, 2026-11-25: other devices are powered separately and join over CAN | nothing | Useful for a receiver or display. Sized once the supplies are chosen. | Regulator headroom |
 | 13 | Status lights: power, running, fault | yes | | nothing | The cheapest debugging tool there is | Three LEDs |
-| 10 | USB | open | | nothing | Depends on who talks to the computer: see question 3 | |
-| 10 | CAN, a two-wire network for linking controllers | yes | | nothing | Was "later". A robot with six or nine motors needs its controllers linked from the start. | A transceiver chip and a connector |
+| 10 | USB | open | no, 2026-11-25: debugging goes through the FPGA, see row X | nothing | Depends on who talks to the computer: see question 3 | |
+| 10 | CAN, a two-wire network for linking controllers | yes | yes, 2026-11-25 | nothing | Was "later". A robot with six or nine motors needs its controllers linked from the start. | A transceiver chip and a connector |
 | 6, 7, 8 | Serial port for a radio module, general connector, radio-control input | open | | nothing | On the VESC these are spare microcontroller pins. On ours they would be spare FPGA pins brought to a header. See question 3. | Connectors, board edge |
 | 9 | Motion sensor (accelerometer and gyroscope) | yes, one per robot | | nothing | Was "no". A motor does not need one. A robot that balances cannot work without one. Where it sits (on a controller board or on the body) follows from question 6. | One small chip. It must sit rigidly on the body. |
-| 14 | 80 A and 60 V | no | | nothing | See question 1. A first board at that level is a serious heat and safety design. | |
+| 14 | Voltage and current | no | 2026-11-25: 48 V and 60 A per channel | nothing | See question 1. A first board at that level is a serious heat and safety design. | |
 
 ## Group 3: our own ideas
 
 | # | Feature | Proposal | Decided | Got to | Where it came from | Main cost |
 |---|---|---|---|---|---|---|
 | A | The board measures all four motor values itself: resistance, inductance, pole pairs, and the constant linking speed to voltage | yes | | nothing | Asked for early in this project. Needs phase voltage sensing (Group 2, MkVI 1). Whether it needs anything more in hardware has not been worked out. | Not known yet |
-| B | Isolation between the FPGA and the power side | open | | nothing | Open in the system map. Trampa's manual warns that ground loops damage controllers. | An isolator chip per group of signals; added delay |
-| C | Fuse and reverse-polarity protection on the board | yes | | nothing | The VESC leaves both to the user. For a board on a bench, on the board is safer. | A fuse holder, one MOSFET or diode |
+| B | Isolation between the FPGA and the power side | open | yes, 2026-11-25 | nothing | Open in the system map. Trampa's manual warns that ground loops damage controllers. | An isolator chip per group of signals; added delay |
+| C | Fuse and reverse-polarity protection on the board | yes | yes, 2026-11-25 | nothing | The VESC leaves both to the user. For a board on a bench, on the board is safer. | A fuse holder, one MOSFET or diode |
 | D | Room around every part: nothing forced onto the back, no via with a 0.02 mm margin | yes | | nothing | What extending the VESC copy cost | A larger board |
 | E | The layout checks from the VESC copy apply from the first track | yes | | nothing | [board_quality.py](../sim/baseline_vesc6/board_quality.py) | None |
 | H | One channel is designed once, as a module, and copied | yes | yes, 2026-11-25 | nothing | The owner: modules will help in the long run. Placement is already a table in a script, so copying a channel is cheap. | The channel must be laid out to tile: its own edges, its own supply entry |
-| I | One channel design drives both wheel motors and joint motors | yes | | nothing | Follows from the purpose above | Its current range must cover the larger of the two. Neither motor is chosen yet. |
+| I | One channel design drives both wheel motors and joint motors | yes | yes, 2026-11-25: one channel size | nothing | Follows from the purpose above | Its current range must cover the larger of the two. Neither motor is chosen yet. |
 | J | Wheel motors that are cheap and easy to get | open | | nothing | Hoverboard wheel motors are the obvious candidate: tyre, bearings and sensors built in. Their prices and electrical figures have not been checked. | Sets the channel's voltage and current |
 | F | Stays within the limits of at least two assembly companies, checked on every run | yes | | nothing | [docs/reference/fabricators](../docs/reference/fabricators/README.md); already checked on the VESC copy | Rules out the very smallest features |
 | G | Every part carries a supplier part number, so stock can be checked | yes | | nothing | The gap the fabricator check cannot cover | A column in the part list |
+
+## Group 4: decided on 2026-11-25
+
+The owner's answers to a list of 27 questions. "Yes" in the Decided
+column of the other groups comes from the same answers.
+
+| # | Decision | What it means for the board | Main cost |
+|---|---|---|---|
+| K | Three appendages for now: two with 3 motors, one with 4. More can be added later. | 10 channels in all. Nothing may assume exactly three appendages. | |
+| L | One board per appendage, carrying 3 or 4 channels | One board design with four channel positions, one left empty where only three are needed. To be confirmed once a channel's size is known. | A large board |
+| M | Each appendage is its own unit in software. Other units, such as a camera, join as equals. | Every board is complete by itself: its own FPGA, its own link to the network, no board is "the master". | An FPGA board per appendage |
+| N | "48 V" supply: a battery of 12 cells in series | 12 × 3.7 V = 44.4 V on the label, 12 × 4.2 V = 50.4 V fully charged. (3.7 and 4.2 V per lithium-ion cell are general figures, not from a battery datasheet.) Every part on the power side must survive 50.4 V plus switching spikes. Claude's proposal, not yet decided: parts rated for 80 V or more, so the full battery is 63% of the rating. | Higher-voltage MOSFETs and capacitors |
+| O | 60 A per channel, one channel size | Matches the D5065: ODrive gives 45 A continuous in free air, 65 A with forced air, 85 A for 3 seconds (see the [system map](../docs/system-map.md)). Decided 2026-11-25: **30 A all day, 60 A peak for a few seconds.** | Heat. The largest design problem on the board. |
+| P | An encoder on the motor and a second one on the joint | Two position sensor inputs per channel. The D5065's rear shaft is meant for an encoder. | A second connector and more FPGA pins per channel |
+| Q | Swappable tips | A standard connector at the end of an appendage. What it carries is not decided. | A connector that survives being a wrist |
+| R | Plug-in FPGA board: the owner's Sipeed "Tang 25K" | Our board has a socket for it. Taken to be Sipeed's Tang Primer 25K. That is Claude's guess from the name and has not been checked against the board or Sipeed's documents. Its pin count and connector have not been read, and they decide how four channels share it. | The socket fixes the board to one FPGA board's shape |
+| S | A small microcontroller as well. Balancing runs on an ESP32 or a Raspberry Pi for now, perhaps on the FPGA later. | The FPGA runs the motors. Something else decides where they should go, and reaches the board over CAN. | |
+| T | A stop signal the motor driver obeys by itself | One input that switches every MOSFET off in hardware, without waiting for the FPGA's logic. Software elsewhere decides when to pull it. This is Claude's reading of "software-only emergency stop, plus a quick signal that shuts the driver off safely". | A few gates per channel |
+| U | Brake resistor on the board | When an appendage stops quickly its motor pushes energy back into the supply. A switch dumps the excess into a resistor as heat. | A power resistor, a MOSFET, and more heat |
+| V | Limit switch input, per channel | A hard stop for a joint | One pin |
+| W | Force or torque sensor input, per channel | Lets an appendage feel what it touches. The kind of sensor is not chosen, and it decides the circuit. | An amplifier and a converter per channel |
+| X | Board status and debugging go to the FPGA over the isolated link | No USB on our board. Claude's proposal: one shared serial bus (SPI) across the isolation barrier carries the measurements, the fault flags, temperatures and the appendage's identity. The FPGA board's own USB serves the laptop. | Isolator channels |
+| Y | Holding brake output, per channel | A holding brake clamps a joint by a spring and is released by powering a coil. With the power off, the appendage stays where it is. The board provides the switched output. The brake is a mechanical part bought separately. | A transistor and a diode per channel, and a supply for the coil |
+| Z | An identity chip on each appendage, readable by the central computer | The robot learns what is plugged in, and where | One small memory chip |
+| AE | Heat leaves through the robot's metal frame: the board bolts to it | The hot parts sit where they can press against the frame, and the board needs mounting holes and a flat face there. With parts on one side (row AA), the other side is free to be that face. How the heat crosses from part to frame is the thing to design. | The frame becomes part of the electrical design: it must be there, and be metal |
+| AA | Factory assembly, parts on one side | Cheapest to have made, and the larger board is accepted | Board area |
+| AB | A plain rectangle that stacks and fits along an appendage | | |
+| AC | Cost is not a limit for now: design the board we want first | | |
+| AD | A very permissive licence: anyone may use it | Which licence is not chosen | |
+
+## Lessons asked for
+
+- **The switchable filters:** what a filter does to a measurement, and
+  why one would want to turn it off.
+- **The brake resistor:** where braking energy goes, and how much of it
+  there is.
 
 ## Questions only the owner can answer
 
 Each one changes several rows above.
 
-1. **How much voltage and current should version 1 handle?** This now
-   depends on the wheel and joint motors, which are not chosen (row J).
-   The system map's placeholder is 24 V and 10 A peak. This sets the MOSFETs, the
-   capacitors, the connectors and how much heat has to leave the board.
-2. **Is the FPGA on this board, or on a board of its own that plugs in?**
-   Plugging in an existing FPGA board is far less work and lets the FPGA
-   be swapped. On-board is tidier. If it plugs in: which FPGA board?
-3. **Who talks to the outside world?** USB, CAN and a radio link need
-   something to run them. Either the FPGA does it, or a small
-   microcontroller sits beside the FPGA for that job alone.
-4. **Isolation: yes or no?** (Row B.)
-5. **How will it be assembled?** By hand, or by a factory? One side or
-   two? This sets the smallest part size worth using.
-6. **Where do the controllers live?** All three answers are built from
-   the same channel (row H), so this can wait until one channel works.
-   - *One board in the body, six or nine channels.* One FPGA runs every
-     motor. But three thick motor wires and a sensor cable per motor run
-     down a leg that bends, all the way to the wheel.
-   - *One small board at each motor.* Only power and the two CAN wires
-     run down the leg. More boards, each needing its own controller.
-   - *One board per leg, three channels, at the hip.* Short wires to the
-     leg motors, one cable run to the wheel, and a third leg is a third
-     identical board. Claude's proposal.
-7. **Which open hardware licence?** Not chosen. The VESC copy's own files
-   stay under the licence they came with.
+Answered on 2026-11-25 and moved to Group 4: voltage and current, the
+plug-in FPGA, who talks to the outside world, isolation, assembly,
+where the controllers live, and the kind of licence.
+
+Still open:
+
+1. **Answered 2026-11-25: bolted to the robot's metal frame** (row AE).
+2. **Answered 2026-11-25: 30 A all day, 60 A peak.** The owner first
+   said 45 A, then settled on 30 A. The table is kept as the reasoning.
+   From the D5065's recorded figures (0.031 Nm/A, 39 mΩ per phase), with
+   motor heat worked out as 1.5 × current² × resistance:
+
+   | Current | Torque | Heat in the motor |
+   |---|---|---|
+   | 20 A | 0.62 Nm | 23 W |
+   | 30 A | 0.93 Nm | 53 W |
+   | 45 A | 1.40 Nm | 118 W |
+   | 60 A (the peak) | 1.86 Nm | 211 W |
+
+   45 A is the most ODrive allows continuously in free air. The board's
+   own heat is not in this table: it depends on MOSFETs not yet chosen.
+3. **Answered 2026-11-25: the "Tang 25K"** (row R). The exact product
+   is still to be checked against the board itself.
+4. **Answered 2026-11-25: 12 cells** (row N).
+5. **What does the tip connector carry?** Power only, power and CAN, or
+   also a motor's three wires?
+6. **Does row T say what you meant** about the stop signal?
+7. **Not yet answered from the first list:** the board measuring the
+   motor by itself (row A), the sensor supply select (MkVI 4), status
+   lights (MkVI 13), where the motion sensor sits (MkVI 9), spare pins
+   on a header (MkVI 6 to 8), and rows F and G.
+8. **Which permissive licence?** To be chosen after reading the
+   candidates.
 
 ## What this list does not cover
 

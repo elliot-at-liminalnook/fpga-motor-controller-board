@@ -1,0 +1,8 @@
+# A two-terminal current shunt drawn with four pins: 1 and 2 carry the current, 3 and 4 are the sense fingers
+# of the footprint channel:Shunt_Bourns_CSS2H-2512_Kelvin (see footprints.py). The part itself has two terminals:
+# Bourns CSS2H-2512 datasheet REV. 01/26, page 2, "Electrical Schematic". Pins 3 and 4 are board copper, not part pins.
+# number,name,type
+1,I+,passive
+3,S+,passive
+2,I-,passive
+4,S-,passive

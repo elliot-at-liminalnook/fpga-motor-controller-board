@@ -1,0 +1,64 @@
+* Lesson 04: where braking energy goes, and the brake resistor
+*
+* A braking motor pushes current back into the bus. Here a current source
+* stands in for the motor, and the bus is one capacitor. There is no
+* battery in the circuit: this is the worst case, where nothing but the
+* capacitor can take the current.
+*
+* The simulation runs twice:
+*   run 1: no brake resistor. The bus voltage climbs without limit. The
+*          simulation lets it; a real board would have failed long before.
+*   run 2: a switch connects a resistor across the bus when the voltage
+*          gets too high, and disconnects it when it has come back down.
+*
+* Only the capacitance comes from a board (the reference board in
+* sim/baseline_vesc6). Every other number is an example or a placeholder.
+* None is a property of a real part.
+
+.param cbus   = 880u   ; bus capacitor, farads. The reference board's value; a placeholder for ours
+.param vstart = 50.4   ; bus voltage when braking starts, volts: a full 12-cell battery
+.param ibrake = 10     ; current the braking motor returns to the bus, amps. Example value
+.param von    = 60     ; switch the resistor on above this bus voltage, volts. Placeholder
+.param voff   = 56     ; switch it off again below this, volts. Placeholder
+.param rbrake = 1G     ; brake resistor, ohms. Run 1: 1 gigaohm, as good as not fitted. Run 2: 4 ohm
+
+* --- The braking motor: a steady current into the bus ---
+* A current source pushes current from its first node, through itself,
+* to its second. So this one takes current from ground and delivers it
+* to the bus.
+Ibrake 0 bus {ibrake}
+
+* --- The bus capacitor, already charged to the battery voltage ---
+Cbus bus 0 {cbus} ic={vstart}
+
+* --- The brake chopper: a switch and a resistor across the bus ---
+* The switch is controlled by the bus voltage itself. It stands in for a
+* comparator (a circuit that compares two voltages) driving a MOSFET.
+* Vt is the middle of the band and Vh is half its width, so the switch
+* closes above Vt + Vh = von and opens below Vt - Vh = voff.
+* It is close to ideal on purpose: 1 milliohm closed, 10 megohm open.
+* Those are not a real part's figures.
+Sbrake bus sw bus 0 CHOPPER
+.model CHOPPER SW(Vt={(von+voff)/2} Vh={(von-voff)/2} Ron=1m Roff=10Meg)
+Vir    sw  rb 0          ; zero-volt source used as an ammeter
+Rbrake rb  0  {rbrake}
+
+* Solver setting for amp-level circuits, explained in lesson 02.
+.options abstol=1n
+
+* 10 ms in steps of 1 us. "uic" tells the simulator to start from the
+* capacitor's stated voltage and not work out its own starting point.
+.tran 1u 10m 0 1u uic
+
+.control
+* Run 1: no brake resistor
+run
+wrdata out_nobrake.dat v(bus) i(Vir)
+
+* Run 2: brake resistor fitted
+alterparam rbrake = 4
+reset
+run
+wrdata out_brake.dat v(bus) i(Vir)
+.endc
+.end
