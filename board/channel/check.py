@@ -39,11 +39,9 @@ KNOWN_DRC_ERRORS = {}
 # Warnings are held to the same standard as errors: none, of any type. With a hundred "harmless" warnings on
 # the list nobody reads the list, and on 2026-11-25 150 of them ("via not connected") turned out to be a
 # real fault. A type that cannot be cleared is recorded here with its count, and the reason in STATUS.md.
-# One "copper sliver" since 2026-11-27: a thin wedge of copper where a 0.4 mm VBUS track from (64.2, 25.5) to
-# (66.1, 25.1) meets two 0.2 mm VBUS tracks from the gate driver's pins at a shallow angle. All three are the same
-# net, so nothing is shorted; the wedge is too thin for the factory to etch cleanly and may flake off. KiCad gives
-# no position for it; it was found by removing tracks one at a time. Left for the router to tidy, not fixed by hand.
-KNOWN_DRC_WARNINGS = {"copper_sliver": 1}
+# None. From 2026-11-27 (in-line sensing) until the negotiating router took over the same day, KiCad reported one
+# "copper sliver": a thin wedge where three VBUS tracks met at a shallow angle by the gate driver.
+KNOWN_DRC_WARNINGS = {}
 # Parts whose name is not printed on the board because layout.py found no free place for it (hiding a name
 # is also the cheap way to silence a silkscreen warning, so the list is recorded and has to match).
 KNOWN_UNPRINTED_NAMES = ["U4", "U6"]      # nine until 2026-11-27, when the phase-voltage dividers left the crowded block
@@ -63,8 +61,9 @@ SENSE_TAKEOFF_MAX = 0.2         # mm: how far from the middle of a shunt pad's i
 # pair that stops running side by side shows up as a difference in length.
 SENSE_PAIR_MISMATCH = 5.0
 KNOWN_BARE_STRETCHES = 0        # stretches of signal track longer than 2 mm with no plane on the next layer
-KNOWN_LONGEST_BARE = 1.74       # mm, the longest of them, followed end to end round bends. Measured piece by piece (the old way) the same
-                                # stretch reads 1.65. (13 and 4.5 mm before the inner planes' clearance went from 0.5 to 0.2 mm.)
+KNOWN_LONGEST_BARE = 1.24       # mm, the longest of them, followed end to end round bends. 1.74 with the greedy router, until
+                                # the negotiating router (tools/router) took over on 2026-11-27. (13 and 4.5 mm before the inner
+                                # planes' clearance went from 0.5 to 0.2 mm.)
 # Smallest copper-to-copper distance across the isolation gap, on any layer, in mm. The copper areas set it.
 KNOWN_GAP_COPPER = 3.0
 # The isolators' own pads, inner edge to inner edge across the part, in mm. This is KiCad's stock SOIC-16W

@@ -51,7 +51,7 @@ STEP = 0.1                               # mm between cuts
 # The measured state, recorded so that a change shows (a line passes when the board matches the record).
 # Before 2026-11-25 every island had 2.4 mm (2.2 in places) and warmed about 77 C at 60 A by the estimate below.
 # B was 4.8 until 2026-11-25: the shunts' sense tracks (decision 24) took 0.2 mm of its narrowest cut. Worse, and recorded as such.
-KNOWN_ISLAND_NECK = {"A": 4.1, "B": 4.1, "C": 3.7}     # mm of copper on the narrowest cut of each PH_x island on the back
+KNOWN_ISLAND_NECK = {"A": 4.1, "B": 4.1, "C": 4.0}     # C was 3.7 with the greedy router: a signal track passed through its bulge     # mm of copper on the narrowest cut of each PH_x island on the back
 # Was 4.8, 4.6 and 3.8 until 2026-11-27. The ground vias now sit under the low-side source pads rather than at the
 # shunt, in 4 rows of 5 (column C: 5 across instead of 3, with a 1.2 mm bulge each side). The island is now 9 mm
 # long instead of 19.5, so its resistance fell from about 2.4 to 1.0 mOhm although the neck is narrower.
@@ -60,7 +60,9 @@ KNOWN_ISLAND_FAILS = []                                # phases whose island is 
 # low-side source down to the ground layer). A signal track passing close by cuts the fill away from a via, which then
 # carries little or nothing. Recorded on 2026-11-27, when the shunt moved into the motor wire; until
 # then the shunt's ground pad had 20, 20 and 22 vias down to the ground layer.
-KNOWN_VIAS = {"A": (14, 17, 19), "B": (14, 16, 18), "C": (14, 16, 20)}     # of 16, 18 and 20 drawn: a passing track cuts the fill from a few
+KNOWN_VIAS = {"A": (14, 17, 20), "B": (14, 17, 20), "C": (14, 17, 20)}     # of 16, 18 and 20 drawn: a passing track cuts the fill from a few
+# (14, 17, 19), (14, 16, 18), (14, 16, 20) with the greedy router; the negotiating router is told to keep off these
+# ground areas (layout.py, no_plane_penalty), and every ground via under a low-side MOSFET is now joined.
 
 ok = True
 

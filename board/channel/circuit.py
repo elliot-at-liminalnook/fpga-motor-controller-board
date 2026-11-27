@@ -215,7 +215,7 @@ C("sense", "100n", "FORCE", "GND", note="filter")
 adc = {"AVDD": "+3V3", "DVDD": "+3V3", "GND": "GND", "PAD": "GND", "SCLK": "SCLK", "SDI": "MOSI", "SDO": "MISO"}
 part("sense", "U", "channel:ADS7038", "ADS7038", FP["adc"], datasheet=DS["ADS7038"], note="converter 1: currents and voltages",
      by_name={**adc, "DECAP": "ADC1_DECAP", "CS": "CS_ADC", "AIN0": "CURR_A", "AIN1": "CURR_B", "AIN2": "CURR_C",
-              "AIN3": "SENS_C", "AIN4": "SENS_B", "AIN5": "SENS_A", "AIN6": "VBUS_SENSE", "AIN7": "TEMP_FET"})
+              "AIN3": "SENS_A", "AIN4": "SENS_B", "AIN5": "SENS_C", "AIN6": "VBUS_SENSE", "AIN7": "TEMP_FET"})
 part("sense", "U", "channel:ADS7038", "ADS7038", FP["adc"], datasheet=DS["ADS7038"], note="converter 2: motor temperature, force, spares",
      by_name={**adc, "DECAP": "ADC2_DECAP", "CS": "CS_ADC2", "AIN0": "TEMP_MOTOR", "AIN1": "FORCE", "AIN2": "GND", "AIN3": "GND",
               "AIN4": "GND", "AIN5": "GND", "AIN6": "GND", "AIN7": "GND"})

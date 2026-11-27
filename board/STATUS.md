@@ -54,13 +54,15 @@ out the numbers, and its checks pass.
 - **What it cost on the board:**
   - six more parts;
   - the back copper beside the low-side ground vias is 4.1, 4.1 and
-    3.7 mm at its narrowest, against 4.8, 4.6 and 3.8, though half as
+    4.0 mm at its narrowest, against 4.8, 4.6 and 3.8, though half as
     long;
-  - one bulk capacitor is 0.4 mm further from a MOSFET;
-  - three hand-laid output lanes, and converter 1's phase-voltage
-    inputs now in the order C, B, A;
-  - one KiCad "copper sliver" warning, recorded in `check.py`: a
-    harmless wedge where two supply tracks meet.
+  - one bulk capacitor is 0.4 mm further from a MOSFET.
+- **The signal tracks are now laid by the negotiating router**
+  (`tools/router`, decisions.md entry 27), the same day. With the old
+  router this change had needed hand-laid lanes, two parts moved and two
+  converter inputs swapped; the new one needs none of that. It also left
+  every ground via under the low-side MOSFETs joined (20 of 20 in each
+  column), and KiCad's one "copper sliver" warning went away.
 - **New thinnest margin:** the amplifier's inputs are rated to 80 V
   working, against the 75 V braking ceiling.
 - **Owner's other choice the same day,** not designed yet: one serial

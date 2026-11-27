@@ -114,7 +114,7 @@ relying on it.
 | Converter | Input | Signal |
 |---|---|---|
 | 1 (CS_ADC) | AIN0, AIN1, AIN2 | Phase currents A, B, C (INA240 outputs, 1 kΩ and 1 nF filter; 1.65 V is zero) |
-| 1 | AIN3, AIN4, AIN5 | Phase voltages **C, B, A** (note the order: swapped on 2026-11-27 so the tracks could be routed), each through 56 kΩ over 3.3 kΩ, taken on the motor's side of the shunt |
+| 1 | AIN3, AIN4, AIN5 | Phase voltages A, B, C, each through 56 kΩ over 3.3 kΩ, taken on the motor's side of the shunt |
 | 1 | AIN6 | Bus (battery) voltage, 56 kΩ over 3.3 kΩ, 100 nF filter |
 | 1 | AIN7 | Board temperature: 10 kΩ thermistor beside the MOSFETs, 10 kΩ to 3.3 V |
 | 2 (CS_ADC2) | AIN0 | Motor temperature (the motor's own thermistor, 10 kΩ to 3.3 V) |

@@ -429,12 +429,11 @@ has a **default**: the level it takes when its input side has no power.
       shunt and 18 out of it.
     - One bulk capacitor moved 0.9 mm left. The farthest one is now
       30.0 mm from a MOSFET, against 29.6 before.
-    - Two amplifier outputs, and the board thermistor's pull-up, could
-      only be routed after hand-laid lanes and moves (`layout.py`,
-      `amplifier_outputs`).
-    - Converter 1's inputs 3 and 5 swapped phases (A ↔ C) for the same
-      reason. The firmware must use the new order (see
-      `channel/firmware-notes.md`).
+    - With the greedy router, two amplifier outputs and the board
+      thermistor's pull-up could only be routed after hand-laid lanes,
+      a part moved, and converter 1's inputs 3 and 5 swapped between
+      phases. All three were undone the same day, once the negotiating
+      router took over (entry 27).
   - **Margins:** the amplifier's inputs are rated to 80 V working and
     90 V absolute. Against the 75 V braking ceiling (item 3 in
     `questions.md`), that is the thinnest margin in the design.
@@ -458,6 +457,32 @@ has a **default**: the level it takes when its input side has no power.
   off), how many isolator channels it saves, and the timing of a
   current reading sent back over the link. The channel board still
   has its 20-pin header.
+
+## 27. Which router lays the signal tracks? (2026-11-27)
+
+- **Chosen:** `tools/router/negotiate.py`, the negotiating router, for
+  every net that is not a plane. Nets may first cross each other at a
+  price, and those in conflict are routed again until none are. It starts
+  from the copper each net already has: pads, fan-out tracks, hand-laid
+  sense pairs and copper areas, grouped into joined "islands"
+  (`layout.py`, `islands`). The plane connections now go in first and
+  the signals after, round them.
+- **It is steered away from two things:**
+  - running where the next layer has no plane (check.py's 2 mm rule);
+  - crossing the ground areas that carry motor current under the
+    low-side MOSFETs.
+  Both are a ten-times cost per cell (`no_plane_penalty`), not a ban.
+- **Also possible:** keep `boardlib.Router` (still there:
+  `python3 layout.py --router=greedy`), or Freerouting (not tried; it
+  needs a download).
+- **Why:** the greedy router laid one net at a time and never moved one.
+  On 2026-11-27 each fix moved the failure to another net, until hand
+  fixes got it through. The negotiating router routed 116 of 119
+  open-source test boards from scratch (tools/router/README.md), and
+  this board with none of those hand fixes.
+- **Costs:** signals take about 45 s instead of about 15 s; the code is
+  newer and has been checked on fewer boards of this kind (planes,
+  copper areas, net ties) than on two-layer test boards.
 
 ## Not done
 

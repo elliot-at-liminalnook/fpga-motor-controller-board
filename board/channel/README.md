@@ -33,7 +33,7 @@ that judge the result:
 |---|---|---|
 | 1 | [circuit.py](circuit.py) | Nothing: it IS the circuit, a list of parts and the net on every pin |
 | 2 | [schematic.py](schematic.py) | `kicad/channel.kicad_sch`, then checks it |
-| 3 | [layout.py](layout.py) | `kicad/channel.kicad_pcb`: places, draws the power copper, routes |
+| 3 | [layout.py](layout.py) | `kicad/channel.kicad_pcb`: places, draws the power copper, routes. The signal tracks are laid by the negotiating router in [tools/router](../../tools/router/README.md); `--router=greedy` brings back the old one |
 | any time | [check.py](check.py) | Nothing: runs every check on what is there. `make check` runs it. |
 | any time | [loop.sh](loop.sh) | Step 3 and then every check, with a short summary. About 45 seconds. |
 | before trusting a check | [planted.py](planted.py) | Nothing: damages a copy of the board once for every check and confirms the check says FAIL. About 3.5 minutes. `make check` runs it. |
@@ -42,8 +42,8 @@ The schematic is a grid of parts with a name label on every pin. It is
 not pleasant to read. It is exactly the circuit in `circuit.py`, KiCad
 opens it, and KiCad's netlist from it is what the board is built from.
 
-`layout.py` takes about 30 seconds and `check.py` about 12 (measured on
-2026-11-25). Its last lines say how many seconds each step took.
+`layout.py` takes about 70 seconds, 45 of them in the negotiating router,
+and `check.py` about 12 (measured on 2026-11-27). Its last lines say how many seconds each step took.
 
 `./loop.sh` runs both and prints a short summary ending in PASS or FAIL.
 It runs `check.py` itself, so nothing is checked more lightly than

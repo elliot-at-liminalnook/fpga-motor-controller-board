@@ -48,7 +48,12 @@ def _load_c():
     try:
         if not lib.exists() or lib.stat().st_mtime < src.stat().st_mtime:
             lib.parent.mkdir(exist_ok=True)
-            subprocess.run(["gcc", "-O2", "-shared", "-fPIC", "-o", str(lib), str(src), "-lm"], check=True, capture_output=True)
+            # built under a name of its own, then renamed into place in one step: several processes may start at once,
+            # and one must never load a library another is half-way through writing
+            import os
+            part = lib.with_name(f"astar.{os.getpid()}.so")
+            subprocess.run(["gcc", "-O2", "-shared", "-fPIC", "-o", str(part), str(src), "-lm"], check=True, capture_output=True)
+            os.replace(part, lib)
         f = ctypes.CDLL(str(lib)).astar
     except (OSError, subprocess.CalledProcessError):
         return None
@@ -80,7 +85,7 @@ class Route:
 class Negotiator:
     def __init__(self, board, layers, width=0.25, clearance=0.2, via=0.6, drill=0.3, pitch=0.1, via_cost=10.0,
                  layer_cost=None, free_nets=(), plane_layers=(), blocks=(), slack=0.03, margin=4.0, edge_clearance=0.3,
-                 net_clearance=None, hole_clearance=0.25, min_width=None, log=None):
+                 net_clearance=None, hole_clearance=0.25, hole_gap=0.0, min_width=None, log=None):
         self.board, self.layers = board, list(layers)
         self.width, self.clearance, self.via, self.drill, self.pitch, self.slack = width, clearance, via, drill, pitch, slack
         # A net that cannot be routed at the normal width is tried again, whole, at min_width: designers "neck down"
@@ -91,6 +96,7 @@ class Negotiator:
         self.net_clearance = dict(net_clearance or {})
         self.layer_cost = [1.0 if layer_cost is None else layer_cost.get(L, 1.0) for L in self.layers]
         self.hole_clearance = hole_clearance
+        self.hole_gap = hole_gap          # bare board between a new via's hole and any other drilled hole, edge to edge
         # The grid covers the board's outline and every pad: a connector may hang over the edge.
         box = board.GetBoardEdgesBoundingBox()
         x0, y0, x1, y1 = bl.mm(box.GetLeft()), bl.mm(box.GetTop()), bl.mm(box.GetRight()), bl.mm(box.GetBottom())
@@ -99,7 +105,8 @@ class Negotiator:
                 b = pad.GetBoundingBox()
                 x0, y0 = min(x0, bl.mm(b.GetLeft()) - 0.5), min(y0, bl.mm(b.GetTop()) - 0.5)
                 x1, y1 = max(x1, bl.mm(b.GetRight()) + 0.5), max(y1, bl.mm(b.GetBottom()) + 0.5)
-        self.g = bl.Grid(board, (x0, y0, x1, y1), pitch, free_nets=free_nets, plane_layers=plane_layers, blocks=blocks)
+        self.g = bl.Grid(board, (x0, y0, x1, y1), pitch, free_nets=free_nets, plane_layers=plane_layers, blocks=blocks,
+                         remember_zones=True)     # copper areas never change during a run: work their distances out once
         self.nx, self.ny = self.g.nx, self.g.ny
         self.shapes = self._fixed_shapes(board)      # (layers, net, shape, kind, value)
         self.groups = {}
@@ -108,6 +115,9 @@ class Negotiator:
         self._edge_map(board)
         nl = len(self.layers)
         self.history = np.zeros((nl, self.ny, self.nx), np.float32)
+        # Extra cost per cell, layer by layer, that the caller may set (multiplies the step's price): for instance
+        # where the layer underneath has no plane, so a track crosses a gap in a plane rather than running along it.
+        self.penalty = np.ones((nl, self.ny, self.nx), np.float32)
         self.occ_track = np.zeros((nl, self.ny, self.nx), np.int16)   # halos a new TRACK cell must stay out of
         self.occ_via = np.zeros((nl, self.ny, self.nx), np.int16)     # halos a new VIA must stay out of
         self.routes, self.stubs, self.fixed, self._others, self._terms = {}, {}, {}, {}, {}
@@ -129,6 +139,7 @@ class Negotiator:
             if t.GetClass() == "PCB_VIA":
                 x, y = bl.xy(t.GetPosition())
                 out.append((set(bl.COPPER), t.GetNetname(), ("circle", x, y, bl.mm(t.GetWidth(pcbnew.F_Cu)) / 2), "net", self.cl(t.GetNetname())))
+                out.append((set(bl.COPPER), t.GetNetname(), ("circle", x, y, bl.mm(t.GetDrill()) / 2), "hole", self.hole_clearance))
         for fp in board.GetFootprints():
             for pad in fp.Pads():
                 box = pad.GetBoundingBox()
@@ -143,7 +154,7 @@ class Negotiator:
                     out.append((layers, net, exact(0.0), "net", max(own, self.clearance)))
                 if pad.GetDrillSize().x > 0:
                     x, y = bl.xy(pad.GetPosition())
-                    out.append((set(bl.COPPER), net, ("circle", x, y, bl.mm(pad.GetDrillSize().x) / 2), "abs", self.hole_clearance))
+                    out.append((set(bl.COPPER), net, ("circle", x, y, bl.mm(pad.GetDrillSize().x) / 2), "hole", self.hole_clearance))
                 for side, L in ((pcbnew.F_Mask, "F.Cu"), (pcbnew.B_Mask, "B.Cu")):
                     if pad.IsOnLayer(side):                          # an opening bares the copper under it, pad or not
                         grow = max(bl.mm(pad.GetSolderMaskExpansion(side)), 0.0)
@@ -176,7 +187,7 @@ class Negotiator:
         return lambda grow: ("rect", rect[1] - grow, rect[2] - grow, rect[3] + grow, rect[4] + grow)
 
     def gap(self, net, kind, value):
-        return max(self.cl(net), value) if kind == "net" else value
+        return max(self.cl(net), value) if kind == "net" else value     # "abs" and "hole": the value itself
 
     def cl(self, net):
         return max(self.net_clearance.get(net, self.clearance), self.clearance)
@@ -186,9 +197,11 @@ class Negotiator:
 
     def radii(self, net):
         """Halo radii in cells, centre to centre: (track to track, track to via, via to via). The other net is taken
-        to be of normal width, which is never narrower than it really is."""
+        to be as wide as the widest track on the board, so two wide nets keep apart too (with the normal width
+        assumed, two 0.4 mm nets came 0.034 mm too close, 2026-11-27)."""
         c, w, v, s, p = self.cl(net), self.w(net), self.via, self.slack, self.pitch
-        return (w / 2 + self.width / 2 + c + s) / p, (w / 2 + c + v / 2 + s) / p, (v + c + s) / p
+        widest = max([self.width] + list(self.net_width.values()))
+        return (w / 2 + widest / 2 + c + s) / p, (w / 2 + c + v / 2 + s) / p, (v + c + s) / p
 
     def _edge_map(self, board):
         """Distance from every grid point to the board's outline (Edge.Cuts), 0 outside it. boardlib.Grid knows only
@@ -219,13 +232,15 @@ class Negotiator:
         for (kind, value), group in self.groups.items():
             gap = self.gap(net, kind, value)
             # how far round each shape the distance must be known: beyond it the map reads "far" (boardlib.Grid)
-            reach = gap + max(w, self.via) / 2 + s + 2 * self.pitch
+            reach = max(gap, self.hole_gap) + max(w, self.via) / 2 + s + 2 * self.pitch
             dist, pads = self.g.distance(net, reach=reach, shapes=group)
             for k, L in enumerate(self.layers):
                 ok_t[k] &= dist[L] >= gap + w / 2 + s
             ok_v &= ~pads
+            # a hole, of any net, keeps a new via's copper its hole clearance away and its hole hole_gap away
+            via_need = max(gap + self.via / 2, self.hole_gap + self.drill / 2) if kind == "hole" else gap + self.via / 2
             for L in bl.COPPER:
-                ok_v &= dist[L] >= gap + self.via / 2 + s
+                ok_v &= dist[L] >= via_need + s
         ok_t &= (self.to_edge >= self.edge_clearance + w / 2 + s + self.pitch)[None]
         ok_v &= self.to_edge >= self.edge_clearance + self.via / 2 + s + self.pitch
         # Keep the maps of a few nets only, about 150 MB in all: on a large board on the fine grid one net's maps are
@@ -421,7 +436,7 @@ class Negotiator:
             return self._search_c(ok_t, ok_v, sources, goals, present, i0, j0, w, h)
         blocked = [(~ok_t[k, j0:j1 + 1, i0:i1 + 1]).ravel().tolist() for k in range(nl)]
         price = [((1.0 + self.history[k, j0:j1 + 1, i0:i1 + 1]) * (1.0 + present * self.occ_track[k, j0:j1 + 1, i0:i1 + 1])
-                  * self.layer_cost[k]).ravel().tolist() for k in range(nl)]
+                  * self.penalty[k, j0:j1 + 1, i0:i1 + 1] * self.layer_cost[k]).ravel().tolist() for k in range(nl)]
         vp = (1.0 + self.history[:, j0:j1 + 1, i0:i1 + 1].mean(0)) * (1.0 + present * self.occ_via[:, j0:j1 + 1, i0:i1 + 1].sum(0))
         via_price = np.where(ok_v[j0:j1 + 1, i0:i1 + 1], vp * self.via_cost, np.inf).ravel().tolist()
 
@@ -518,7 +533,7 @@ class Negotiator:
         nx, nl, size = self.nx, len(self.layers), w * h
         win = (slice(None), slice(j0, j0 + h), slice(i0, i0 + w))
         blocked = np.ascontiguousarray(~ok_t[win], dtype=np.uint8)
-        price = np.ascontiguousarray((1.0 + self.history[win]) * (1.0 + present * self.occ_track[win])
+        price = np.ascontiguousarray((1.0 + self.history[win]) * (1.0 + present * self.occ_track[win]) * self.penalty[win]
                                      * np.array(self.layer_cost)[:, None, None], dtype=np.float64)
         vp = (1.0 + self.history[win].mean(0)) * (1.0 + present * self.occ_via[win].sum(0))
         via_price = np.ascontiguousarray(np.where(ok_v[win[1:]], vp * self.via_cost, np.inf), dtype=np.float64)
@@ -552,17 +567,28 @@ class Negotiator:
 
     # ---------------------------------------------------------------- one net
     def route_net(self, net, pads, present):
-        """Join all of a net's pads, nearest first, each to the copper already joined. Returns (route, failures)."""
+        """Join all of a net's terminals, nearest first, each to the copper already joined. Returns (route, failures).
+
+        A terminal is a pad, or a ready-made set of (layer index, cell): copper the net already has (an "island" of
+        pads, tracks, vias and copper areas already joined), every cell of which counts as reached."""
         route = Route()
         key = (net, self.w(net))
         if key not in self._terms:                                  # a pad's ways in do not change between rounds
-            self._terms[key] = [(pad, self.terminals(net, pad)) for pad in pads]
+            self._terms[key] = [(item, set(item)) if isinstance(item, (set, frozenset)) else (item, self.terminals(net, item))
+                                for item in pads]
         terms = self._terms[key]
         stubs = self.stubs.get(net, {})
         tree = set(terms[0][1])
         left = list(terms[1:])
         failed = 0
-        centres = {id(pad): bl.xy(pad.GetPosition()) for pad, _ in terms}
+
+        def centre(item, cells):
+            if isinstance(item, (set, frozenset)):
+                idx = np.fromiter((c for _, c in cells), np.int64)
+                return float(self.g.xs[idx % self.nx].mean()), float(self.g.ys[idx // self.nx].mean())
+            return bl.xy(item.GetPosition())
+
+        centres = {id(item): centre(item, cells) for item, cells in terms}
         while left:
             cells = np.fromiter((c for _, c in tree), np.int64)
             tx, ty = self.g.xs[cells % self.nx], self.g.ys[cells // self.nx]
@@ -613,7 +639,7 @@ class Negotiator:
             narrow = [n for n in self.routes if (failed.get(n) or n in stuck) and self.w(n) > self.min_width]
             for n in narrow:
                 self.net_width[n] = self.min_width
-                self.stubs.pop(n, None)                            # its escape stubs depend on its width
+                # (its escape stubs stay: one that clears at the wider width clears at the narrower one too)
             self.log(f"round {rnd + 1}: {len(todo)} routed, {len(clashing)} nets in conflict, "
                      f"{sum(failed.values())} connections with no path at all, present {present:.2f}, {time.time() - began:.1f} s")
             if not clashing and not narrow:
@@ -641,7 +667,7 @@ class Negotiator:
         return {"rounds": rnd + 1, "clashing": clashing, "no_path": sum(failed.values()), "seconds": time.time() - began}
 
     def _span(self, pads):
-        pts = [bl.xy(p.GetPosition()) for p in pads]
+        pts = [bl.xy(p.GetPosition()) for p in pads if not isinstance(p, (set, frozenset))]
         return max((math.hypot(a[0] - b[0], a[1] - b[1]) for a in pts for b in pts), default=0.0)
 
     # ---------------------------------------------------------------- copper

@@ -5,10 +5,14 @@ hand-laid fixes `board/channel/layout.py` gathered on 2026-11-27. Why our
 first router could not is in
 [docs/research/routing-and-placement.md](../../docs/research/routing-and-placement.md).
 
-**What to take away:** on 119 open-source boards it has never seen, this
-router finishes 116 completely, and KiCad's own rule check finds nothing
-new wrong with them. Each takes seconds. It is **not yet used on our own
-board.**
+**What to take away:**
+- On 119 open-source boards it had never seen, this router finishes 116
+  completely, and KiCad's own rule check finds nothing new wrong with
+  them. Each takes seconds.
+- **Since 2026-11-27 it lays every signal track on our channel board**
+  (`board/channel/layout.py`, `route_negotiated`; decision 27 in
+  `board/decisions.md`), with none of the hand fixes the old router
+  needed. All 63 of the board's check lines pass.
 
 ## The idea
 
@@ -123,9 +127,10 @@ set side by side.
 
 ## What this does not cover
 
-- **Our own board.** The channel board has planes, copper areas, current
-  that needs wide tracks and hand-made parts (net-tie shunts, sense
-  pairs). None of that is in `bench.py`.
+- **Boards like ours in the benchmark.** The channel board has planes,
+  copper areas, wide gate tracks and net-tie shunts; the benchmark's
+  boards mostly do not. On the channel board, `check.py` is the judge,
+  not `bench.py`.
 - **Copper pours.** They are removed and their nets routed as tracks.
   The original boards fed some nets through pours instead.
 - **Quality beyond complete and clean.** Length, via count, current

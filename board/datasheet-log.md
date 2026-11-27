@@ -276,9 +276,9 @@ Numbers and words from ADC page 3, figure 5-1 and table 5-1.
 | 15 | AIN0 | CURR_A | TEMP_MOTOR (through 1 kΩ) | Channel 0; analog input by default | ADC page 3 |
 | 16 | AIN1 | CURR_B | FORCE (through 1 kΩ) | Channel 1; analog input by default | ADC page 3 |
 | 1 | AIN2 | CURR_C | GND (spare) | Channel 2; analog input by default | ADC page 3 |
-| 2 | AIN3 | SENS_C (was SENS_A until 2026-11-27: swapped so the tracks could be routed) | GND (spare) | Channel 3; analog input by default | ADC page 3 |
+| 2 | AIN3 | SENS_A | GND (spare) | Channel 3; analog input by default | ADC page 3 |
 | 3 | AIN4 | SENS_B | GND (spare) | Channel 4; analog input by default | ADC page 3 |
-| 4 | AIN5 | SENS_A (was SENS_C) | GND (spare) | Channel 5; analog input by default | ADC page 3 |
+| 4 | AIN5 | SENS_C | GND (spare) | Channel 5; analog input by default | ADC page 3 |
 | 5 | AIN6 | VBUS_SENSE | GND (spare) | Channel 6; analog input by default | ADC page 3 |
 | 6 | AIN7 | TEMP_FET | GND (spare) | Channel 7; analog input by default | ADC page 3 |
 | 7 | AVDD | +3V3 | +3V3 | Analog supply, also the reference; 1 µF to GND | ADC page 3 |
