@@ -53,6 +53,9 @@ def xy(v):
 def copper_shapes(board):
     """Every piece of copper as (layers, net name, shape).
 
+    Layers are named by KiCad's standard names (F.Cu, In1.Cu, ...), whatever the board calls them: some boards
+    rename them ("Top", "Bottom"), and every map here is keyed by the standard names (pcbnew.LayerName).
+
     shape is ("seg", x1, y1, x2, y2, radius), ("circle", x, y, radius) or
     ("rect", x1, y1, x2, y2). Pads are taken as their bounding rectangle,
     which is never smaller than the real pad.
@@ -65,7 +68,7 @@ def copper_shapes(board):
             out.append((set(COPPER), net, ("circle", x, y, mm(t.GetWidth(pcbnew.F_Cu)) / 2)))
         else:
             (x1, y1), (x2, y2) = xy(t.GetStart()), xy(t.GetEnd())
-            out.append(({board.GetLayerName(t.GetLayer())}, net, ("seg", x1, y1, x2, y2, mm(t.GetWidth()) / 2)))
+            out.append(({pcbnew.LayerName(t.GetLayer())}, net, ("seg", x1, y1, x2, y2, mm(t.GetWidth()) / 2)))
     for fp in board.GetFootprints():
         for pad in fp.Pads():
             box = pad.GetBoundingBox()
@@ -75,7 +78,7 @@ def copper_shapes(board):
                 out.append((set(COPPER), pad.GetNetname(), rect))
                 out.append((set(COPPER), pad.GetNetname(), ("circle", x, y, mm(pad.GetDrillSize().x) / 2 + 0.05)))
             else:
-                layers = {board.GetLayerName(l) for l in pad.GetLayerSet().CuStack()}
+                layers = {pcbnew.LayerName(l) for l in pad.GetLayerSet().CuStack()}
                 out.append((layers, pad.GetNetname(), rect))
     return out
 
@@ -92,7 +95,7 @@ def reserved_areas(board, free_nets=("GND",), plane_layers=()):
     for z in board.Zones():
         if z.GetNetname() in free_nets and not z.GetIsRuleArea():
             continue
-        layers = ({board.GetLayerName(l) for l in z.GetLayerSet().Seq()} & set(COPPER)) - set(plane_layers)
+        layers = ({pcbnew.LayerName(l) for l in z.GetLayerSet().Seq()} & set(COPPER)) - set(plane_layers)
         o = z.Outline()
         for i in range(o.OutlineCount()):
             line = o.Outline(i)
@@ -325,25 +328,25 @@ class Router:
                 (x1, y1), (x2, y2) = xy(t.GetStart()), xy(t.GetEnd())
                 steps = max(1, int(math.hypot(x2 - x1, y2 - y1) / 0.02))
                 for k in range(steps + 1):
-                    add(self.board.GetLayerName(t.GetLayer()), x1 + (x2 - x1) * k / steps, y1 + (y2 - y1) * k / steps)
+                    add(pcbnew.LayerName(t.GetLayer()), x1 + (x2 - x1) * k / steps, y1 + (y2 - y1) * k / steps)
         for fp in self.board.GetFootprints():
             for pad in fp.Pads():
                 if pad.GetNetname() != net or (fp.GetReference(), pad.GetNumber()) in skip:
                     continue
                 through = pad.GetAttribute() == pcbnew.PAD_ATTRIB_PTH
-                for L in (COPPER if through else [self.board.GetLayerName(l) for l in pad.GetLayerSet().CuStack()]):
+                for L in (COPPER if through else [pcbnew.LayerName(l) for l in pad.GetLayerSet().CuStack()]):
                     add(L, *xy(pad.GetPosition()))
         return out
 
     def pad_point(self, ref, number):
         pad = self.board.FindFootprintByReference(ref).FindPadByNumber(number)
-        layer = self.board.GetLayerName(pad.GetLayerSet().CuStack()[0])
+        layer = pcbnew.LayerName(pad.GetLayerSet().CuStack()[0])
         return (layer, *xy(pad.GetPosition())), pad.GetNetname()
 
     def move_track(self, layer, old_start, old_end, new_points):
         """Replace one existing straight track by a new run of points. Returns its net name."""
         for t in self.board.GetTracks():
-            if t.GetClass() == "PCB_VIA" or self.board.GetLayerName(t.GetLayer()) != layer:
+            if t.GetClass() == "PCB_VIA" or pcbnew.LayerName(t.GetLayer()) != layer:
                 continue
             ends = sorted([xy(t.GetStart()), xy(t.GetEnd())])
             want = sorted([old_start, old_end])
