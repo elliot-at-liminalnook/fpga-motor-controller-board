@@ -11,7 +11,9 @@ run on it. A board counts as COMPLETE when KiCad finds no unconnected pads and n
 stripped board did not already have.
 
 usage: bench.py [--set easy|medium|hard] [--split test|train] [--first N] [--only NAME] [--pitch MM] [--rounds N]
-                [--jobs N] [--out DIR]
+                [--jobs N] [--out DIR] [--results FILE] [--summary] [--retry-errors]
+Each result is appended to a results file as soon as its board is done (default ~/Datasets/routebench/), and a run
+started again skips the boards already in it: stop it at any time and start it again to carry on.
 Prints one line per board and a summary. Not covered: whether the routing is any GOOD beyond complete and
 clean (length, vias, current capacity are printed, not judged); copper pours, which are removed rather than
 re-poured, so nets the original board fed through a pour must be routed as tracks here.
@@ -41,7 +43,10 @@ def drc(path):
 
 def one(name, args):
     """Runs in a fresh process (pcbnew leaks and sometimes crashes on exit)."""
-    cmd = [sys.executable, "-I", __file__, "--worker", name, "--pitch", str(args.pitch), "--rounds", str(args.rounds), "--out", args.out,
+    # Each board in a memory-capped scope of its own: one that needs too much is stopped and listed as an error, and
+    # the others carry on (a cap on the whole run stopped it all on 2026-11-27).
+    cap = ["systemd-run", "--user", "--scope", "-q", "-p", f"MemoryMax={args.board_memory}M", "-p", "MemorySwapMax=0"]
+    cmd = cap + [sys.executable, "-I", __file__, "--worker", name, "--pitch", str(args.pitch), "--rounds", str(args.rounds), "--out", args.out,
            "--reroute", args.reroute, "--timeout", str(args.timeout)] + (["--keep"] if args.keep else [])
     began = time.time()
     try:
@@ -49,6 +54,8 @@ def one(name, args):
         line = next((l for l in r.stdout.splitlines() if l.startswith("RESULT ")), None)
         if line:
             return json.loads(line[7:])
+        if r.returncode in (-9, 137) or "oom" in r.stderr.lower():
+            return {"name": name, "error": f"stopped at its {args.board_memory} MB memory cap", "seconds": time.time() - began}
         tail = [l for l in r.stderr.splitlines() if l.strip() and "Debug:" not in l]
         return {"name": name, "error": (tail or ["no output"])[-1][:300], "seconds": time.time() - began}
     except subprocess.TimeoutExpired:
@@ -172,6 +179,10 @@ def main():
     ap.add_argument("--jobs", type=int, default=2); ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--out", default=str(Path(os.environ.get("TMPDIR", "/tmp")) / "routebench"))
     ap.add_argument("--worker", default=""); ap.add_argument("--reroute", default="clashing")
+    ap.add_argument("--board-memory", type=int, default=900, help="memory cap for each board's own process, MB")
+    ap.add_argument("--results", default="", help="results file (JSON lines); default ~/Datasets/routebench/SET_SPLIT.jsonl")
+    ap.add_argument("--summary", action="store_true", help="only print the totals from the results file")
+    ap.add_argument("--retry-errors", action="store_true", help="run again the boards whose last result was an error")
     ap.add_argument("--keep", action="store_true", help="keep each board's stripped and routed files and rule-check reports")
     args = ap.parse_args()
     if args.worker:
@@ -186,22 +197,77 @@ def main():
     names = [args.only] if args.only else [n[5:] for n in d3[args.set][args.split]]
     if args.first:
         names = names[:args.first]
+    # Every result is appended to this file the moment its board is done, one JSON object per line, so a crash or a
+    # stop loses at most the boards in progress. A second run with the same file skips the boards already in it.
+    results_file = Path(args.results or ROOT / "routebench" / f"{args.set}_{args.split}.jsonl")
+    results_file.parent.mkdir(parents=True, exist_ok=True)
+    if args.summary:
+        return summary(results_file)
+    done = {}
+    if results_file.exists():
+        for line in results_file.read_text().splitlines():
+            try:
+                r = json.loads(line)
+            except json.JSONDecodeError:              # a line cut short by a crash
+                continue
+            done[r["name"]] = r
+    if args.retry_errors:
+        done = {n: r for n, r in done.items() if "error" not in r}
+    todo = [n for n in names if n not in done]
+    version = subprocess.run(["git", "describe", "--always", "--dirty"], capture_output=True, text=True,
+                             cwd=Path(__file__).parent).stdout.strip()
+    print(f"{args.set} {args.split}: {len(names)} boards, {len(names) - len(todo)} already in {results_file}, {len(todo)} to run "
+          f"(router {version}, {args.jobs} at a time, {args.board_memory} MB and {args.timeout} s each)", flush=True)
     began = time.time()
-    results = []
-    with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool:
-        for r in pool.map(lambda n: one(n, args), names):
-            results.append(r)
+    count = 0
+    with concurrent.futures.ThreadPoolExecutor(args.jobs) as pool, results_file.open("a") as log:
+        futures = {pool.submit(one, n, args): n for n in todo}
+        for fut in concurrent.futures.as_completed(futures):
+            try:
+                r = fut.result()
+            except Exception as e:                    # never let one board stop the run
+                r = {"name": futures[fut], "error": f"harness: {e!r}"[:300]}
+            r["router"], r["when"] = version, time.strftime("%Y-%m-%d %H:%M:%S")
+            log.write(json.dumps(r) + "\n")
+            log.flush()
+            os.fsync(log.fileno())
+            count += 1
+            left = (time.time() - began) / count * (len(todo) - count)
+            tag = f"[{count}/{len(todo)}, about {left / 60:.0f} min left]"
             if "error" in r:
-                print(f"  ERROR    {r['name'][:44]:44s} {r['error']}", flush=True)
+                print(f"  ERROR    {r['name'][:44]:44s} {r['error']} {tag}", flush=True)
             else:
                 print(f"  {'COMPLETE' if r['complete'] else 'partial ':8s} {r['name'][:44]:44s} nets {r['nets']:4d} rounds {r['rounds']:3d} "
                       f"clash {r['clashing']:3d} nopath {r['no_path']:3d} unconnected {r['unconnected']:3d} new errors {r['new_errors'] or '-'} "
-                      f"{r['seconds']:6.1f} s", flush=True)
-    done = [r for r in results if "error" not in r]
-    complete = sum(r["complete"] for r in done)
-    print(f"{complete} of {len(results)} boards complete and clean ({complete / max(len(results), 1):.0%}); "
-          f"{len(results) - len(done)} errors; {time.time() - began:.0f} s")
+                      f"{r['seconds']:6.1f} s {tag}", flush=True)
+    summary(results_file, names)
 
+
+def summary(results_file, names=None):
+    """Totals from a results file: complete, partial (and why), errors."""
+    rows = {}
+    for line in results_file.read_text().splitlines():
+        try:
+            r = json.loads(line)
+        except json.JSONDecodeError:
+            continue
+        rows[r["name"]] = r                            # a board run twice counts by its latest result
+    if names is not None:
+        rows = {n: r for n, r in rows.items() if n in set(names)}
+    ok = [r for r in rows.values() if "error" not in r]
+    complete = [r for r in ok if r["complete"]]
+    why = collections.Counter()
+    for r in ok:
+        if not r["complete"]:
+            why["still in conflict" if r["clashing"] else "no path" if r["no_path"] else "unconnected" if r["unconnected"] else "new rule errors"] += 1
+    errors = collections.Counter(r["error"].split(":")[0][:40] for r in rows.values() if "error" in r)
+    nets = sorted(r["nets"] for r in ok)
+    print(f"{results_file.name}: {len(complete)} of {len(rows)} boards complete and clean ({len(complete) / max(len(rows), 1):.0%})"
+          + (f"; {len(names) - len(rows)} not run yet" if names is not None and len(names) > len(rows) else ""))
+    print(f"  not complete: {dict(why) or 'none'}; errors: {dict(errors) or 'none'}")
+    if ok:
+        print(f"  nets per board: median {nets[len(nets) // 2]}, largest {nets[-1]}; time per board: median "
+              f"{sorted(r['seconds'] for r in ok)[len(ok) // 2]:.1f} s, total {sum(r['seconds'] for r in ok) / 60:.0f} min")
 
 if __name__ == "__main__":
     main()

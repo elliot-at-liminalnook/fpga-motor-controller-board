@@ -51,7 +51,9 @@ int astar(int nl, int w, int h, const uint8_t *blocked, const double *price, con
     double *best = malloc(sizeof(double) * total);
     int32_t *came = malloc(sizeof(int32_t) * total);
     int8_t *facing = malloc(total);
-    int cap = 1 << 16, n = 0;
+    /* room for every source from the start: a terminal can be thousands of cells (a copper area), and pushing past
+     * the end of the heap corrupted memory (seen as "realloc(): invalid next size", 2026-11-27) */
+    int cap = (1 << 16) > 2 * nsrc + 16 ? (1 << 16) : 2 * nsrc + 16, n = 0;
     item *heap = malloc(sizeof(item) * cap);
     int end = -1, result = -1;
     if (!best || !came || !facing || !heap) { result = -3; goto done; }
