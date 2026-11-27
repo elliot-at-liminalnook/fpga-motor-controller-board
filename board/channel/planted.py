@@ -116,6 +116,7 @@ LINES = [
     # footprints against TI's drawings
     "MOSFET footprints follow",
     "gate driver footprint follows",
+    "current amplifier footprints follow",
     # section 4b: the bulk capacitor cans across the battery supply
     "bulk capacitors:",
     # powerpaths.py: the copper that carries the motor's current
@@ -123,9 +124,7 @@ LINES = [
     "phase A: all the heat vias that carry the motor's current",
     "phase B: all the heat vias that carry the motor's current",
     "phase C: all the heat vias that carry the motor's current",
-    "phase A: ground vias at the shunt",
-    "phase B: ground vias at the shunt",
-    "phase C: ground vias at the shunt",
+    "vias joined to copper at both ends,",
     "back island A by hand:",
     "narrowest copper in each phase island on the back",
     "every other copper link warms less than",
@@ -169,9 +168,9 @@ TEXT_FAULTS = {
                           "converter 2's value written as 'converter', not 'ADS7038', so failsafe.py's list of control inputs no longer knows its chip select"),
     # ---- powerpaths.py: two numbers changed in one copy. The first is only used for the via's wall, the second only
     # for the hand figure of island A, so neither can hide the other.
-    "powerpaths_numbers": ("powerpaths.py", ("PLATING, VIA_DRILL, BOARD_THICK = 25e-6, ", "length = 39.5 - 19.95\n"),
-                           ("PLATING, VIA_DRILL, BOARD_THICK = 15e-6, ", "length = 59.5 - 19.95\n"),
-                           "powerpaths.py's via plating changed from 25 to 15 um, and the island length in its hand calculation from 19.55 to 39.55 mm"),
+    "powerpaths_numbers": ("powerpaths.py", ("PLATING, VIA_DRILL, BOARD_THICK = 25e-6, ", "length, beside = 29.1 - 20.0, 4.0\n"),
+                           ("PLATING, VIA_DRILL, BOARD_THICK = 15e-6, ", "length, beside = 39.1 - 20.0, 4.0\n"),
+                           "powerpaths.py's via plating changed from 25 to 15 um, and the island length in its hand calculation from 9.1 to 19.1 mm"),
 }
 
 # ------------------------------------------------------------------ faults planted by standing in front of kicad-cli
@@ -224,6 +223,7 @@ EXPECT = {
     "one_input_unknown": ["control inputs found and checked"],
     "fet_pad_resized": ["MOSFET footprints follow"],
     "driver_pad_moved": ["gate driver footprint follows"],
+    "amp_pad_moved": ["current amplifier footprints follow"],
     # ---- added when check.py grew from 37 to 60 lines. Several of these plant more than one fault in ONE copy, to
     # save a run of check.py each; each says in its "planted" sentence what was combined, and they are only combined
     # where one cannot hide another (different parts of the board, or a setting beside a measurement).
@@ -236,7 +236,7 @@ EXPECT = {
     "heat_front_inner_spokes": ["and to the MOSFET's own pad or copper area on the front", "and, for the 3 high-side MOSFETs, to the supply plane inside the board",
                                 "joins pads solidly, not by spokes:"],
     "powerpaths_numbers": ["via wall area pi x", "back island A by hand:"],
-    "power_copper": [f"phase {p}: ground vias at the shunt" for p in "ABC"] + ["narrowest copper in each phase island on the back", "back islands at 30 A and 60 A:",
+    "power_copper": ["vias joined to copper at both ends,"] + ["narrowest copper in each phase island on the back", "back islands at 30 A and 60 A:",
                                                                                "every other copper link warms less than"],
     "sense_pairs": [f"phase {p}, R{i}: sense connections start" for i, p in enumerate("ABC", 1)],
     "board_touched": ["the board file did not change while it was being checked"],
@@ -252,11 +252,11 @@ EXPECT = {
 # line must also carry every piece of text in the first list and none of those in the second.
 MUST_SAY = {
     # still five cans, nothing moved; exactly one pad named, with 3 good vias
-    "bulk_via_tracks": (["5 fitted, 1 fewer", "1 pads with fewer", " 3; farthest can 29.6 mm"], []),
+    "bulk_via_tracks": (["5 fitted, 1 fewer", "1 pads with fewer", " 3; farthest can 30.0 mm"], []),
     # still five cans; the farthest distance no longer the recorded one (the moved can's own pads are listed too: see above)
-    "bulk_can_moved": (["5 fitted, 1 fewer", "(recorded: 29.6)"], ["farthest can 29.6 mm"]),
+    "bulk_can_moved": (["5 fitted, 1 fewer", "(recorded: 30.0)"], ["farthest can 30.0 mm"]),
     # four cans, two short, over the allowed current each; every remaining pad still joined; the farthest can untouched
-    "bulk_can_removed": (["4 fitted, 2 fewer", "/ 4 = 3.45 A each", "0 pads with fewer", "farthest can 29.6 mm"], []),
+    "bulk_can_removed": (["4 fitted, 2 fewer", "/ 4 = 3.45 A each", "0 pads with fewer", "farthest can 30.0 mm"], []),
 }
 CONTROLS = ["control", "control_refill"]
 # Probes: planted to see what a line says. No verdict is required, and they never make this script fail.
@@ -283,7 +283,7 @@ def board_fault(name, pcb_path):
     tracks = [t for t in b.GetTracks() if t.GetClass() != "PCB_VIA"]
     vias = [t for t in b.GetTracks() if t.GetClass() == "PCB_VIA"]
     planes = {"GND", "GND_F", "VBUS", "+3V3", "+3V3_F"}
-    signals = sorted(n for n in {t.GetNetname() for t in tracks if t.GetNetname()} - planes if not n.startswith(("PH_", "SP_")))
+    signals = sorted(n for n in {t.GetNetname() for t in tracks if t.GetNetname()} - planes if not n.startswith(("PH_", "MOT_")))
     fets = [f for f in b.GetFootprints() if f.GetValue().startswith("CSD")]
 
     def point(x, y):
@@ -486,10 +486,15 @@ def board_fault(name, pcb_path):
         pad = next(p for p in part.Pads() if p.GetNumber() == "49" and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and p.IsOnLayer(pcbnew.F_Cu))
         pad.SetPosition(pad.GetPosition() + pcbnew.VECTOR2I(MM(0.1), 0))
         said = f"the centre pad of {part.GetReference()} moved 0.1 mm sideways; its 48 pins, heat vias and paste openings untouched"
+    elif name == "amp_pad_moved":
+        part = next(f for f in b.GetFootprints() if f.GetValue().startswith("INA240"))
+        pad = next(p for p in part.Pads() if p.GetNumber() == "8")
+        pad.SetPosition(pad.GetPosition() + pcbnew.VECTOR2I(MM(0.04), 0))
+        said = f"pad 8 of {part.GetReference()} moved 0.04 mm sideways, to where KiCad's own TSSOP-8 puts it; its other seven pads untouched"
     elif name == "name_shown":
-        part = b.FindFootprintByReference("C21")
+        part = b.FindFootprintByReference("U4")
         part.Reference().SetVisible(True)
-        said = "the name of C21, hidden for want of a free place, printed again where it stands"
+        said = "the name of U4, hidden for want of a free place, printed again where it stands"
     elif name == "name_hidden":
         part = next(f for f in sorted(b.GetFootprints(), key=lambda f: f.GetReference()) if f.Reference().IsVisible())
         part.Reference().SetVisible(False)
@@ -541,28 +546,30 @@ def board_fault(name, pcb_path):
                 f"{low.GetReference()} moved to the very corner of its drain pad, with no front copper beyond the pad; copper poured again; and then the "
                 f"{len(zones)} VBUS copper areas SET to join pads by spokes (thermal relief), without pouring again")
     elif name == "power_copper":
-        shunts = [f for f in b.GetFootprints() if "0.5m" in f.GetValue() and any(p.GetNetname() == "GND" for p in f.Pads())]
+        # the low-side MOSFETs (source pads on ground since 2026-11-27): their ground vias
+        lows = [f for f in fets if any(p.GetNetname() == "GND" for p in f.Pads())]
         gone = 0
-        for f in shunts:
+        for f in lows:
             pad = next(p for p in f.Pads() if p.GetNetname() == "GND")
             for v in sorted((v for v in vias if v.GetNetname() == "GND"), key=lambda v: gap(v.GetPosition(), pad.GetPosition()))[:4]:
                 b.Remove(v)
                 gone += 1
+        shunts = lows
         # island A on the back: a strip 7.2 mm wide round x = 27. Bare board across all but its last 0.6 mm, for 2 mm of its length.
         fet = next(f for f in fets if any(p.GetNetname() == "PH_A" and p.GetNumber() == "5" for p in f.Pads()))
         x = mm(fet.GetPosition().x)
-        y = mm(fet.GetPosition().y) + 8.0
+        y = mm(fet.GetPosition().y) + 5.0
         slot = [(MM(x - 7.0), MM(y)), (MM(x + 3.0), MM(y)), (MM(x + 3.0), MM(y + 2.0)), (MM(x - 7.0), MM(y + 2.0))]
         no_copper([slot])
         # the ground layer: a slit from the top edge to 0.5 mm short of the bottom of the plane, between the battery pads and the half-bridges
         slit = [(MM(20.0), MM(0.0)), (MM(20.4), MM(0.0)), (MM(20.4), MM(48.8)), (MM(20.0), MM(48.8))]
         no_copper([slit], pcbnew.In1_Cu)
         refill()
-        said = (f"THREE faults in one copy, on different layers: the 4 ground vias nearest each of the {len(shunts)} shunts' ground pads deleted ({gone} vias); "
+        said = (f"THREE faults in one copy, on different layers: the 4 ground vias nearest each of the {len(shunts)} low-side MOSFETs' source pads deleted ({gone} vias); "
                 f"island A on the back cut across at y = {y:.1f} to {y + 2:.1f} mm, leaving at most 0.6 mm of its 7.2 mm; and the ground layer slit from the top "
                 f"edge down to y = 48.8 mm at x = 20 mm, between the battery pads and the half-bridges; copper poured again")
     elif name in ("sense_pairs", "sense_track_moved"):
-        shunts = sorted((f for f in b.GetFootprints() if "0.5m" in f.GetValue() and any(p.GetNetname() == "GND" for p in f.Pads())), key=lambda f: f.GetPosition().x)
+        shunts = sorted((f for f in b.GetFootprints() if "0.5m" in f.GetValue() and any(p.GetNetname().startswith("MOT_") for p in f.Pads())), key=lambda f: f.GetPosition().x)
 
         def fingers(f):
             """The shunt's two small sense pads (everything but its two solder pads), positive side first."""

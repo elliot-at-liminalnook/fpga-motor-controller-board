@@ -44,6 +44,7 @@ LIMIT = int(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--limit
 # to try first for the via, in mm from the pad's centre, or None for "the nearest free spot". CVCP's goes below
 # its pad: the nearest free spot was above it, in the 1.2 mm lane between two capacitors that PH_C's track needs.
 EARLY_PLANE_VIAS = {"CVCP": (0.0, 1.1)}
+DIVIDER = next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--divider=")), "both")      # experiment: both, upper, none
 GREED = float(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--greed=")), "1.0"))
 BOARD = HERE / "kicad" / "channel.kicad_pcb"
 NETLIST = HERE / "out" / "channel.xml"
@@ -53,11 +54,14 @@ MM = pcbnew.FromMM
 W, H = 154.0, 50.0                 # board size, mm
 BARRIER_X = (133.0, 136.0)         # the isolation gap: no copper on any layer between these
 COLUMN_X = {"A": 27.0, "B": 39.0, "C": 51.0}     # one half-bridge per column
-Y_CAP, Y_HIGH, Y_LOW, Y_SHUNT, Y_MOTOR = 6.0, 12.0, 21.0, 29.0, 41.5
+# The shunt sits in the motor wire (decisions.md, 25): high-side MOSFET, low-side MOSFET, then the shunt, its amplifier
+# just below it, then the motor pad. The low-side source pads go straight to ground through the vias of SOURCE_VIAS.
+Y_CAP, Y_HIGH, Y_LOW, Y_SHUNT, Y_AMP, Y_MOTOR = 6.0, 12.0, 21.0, 32.3, 38.5, 43.5
 # Where the bulk capacitors sit (centres, mm). Each can's footprint keeps 13.3 x 11 mm clear, so none fits between
 # half-bridge columns 12 mm apart, nor between the supply band and the board's top edge. Four stack in the strip
 # between the battery pads and column A; one fits right of column C, above the gate driver's capacitors.
-BULK_SPOTS = [(15.5, 6.0), (15.5, 17.1), (15.5, 28.2), (15.5, 39.3), (61.95, 6.0)]      # the last has 0.01 mm to spare each side
+# The fourth sits 0.9 mm further left than the others, to clear phase A's amplifier capacitor (decisions.md, 25).
+BULK_SPOTS = [(15.5, 6.0), (15.5, 17.1), (15.5, 28.2), (14.6, 39.3), (61.95, 6.0)]      # the last has 0.01 mm to spare each side
 DRIVER = (72.0, 26.0)
 PLANES = ["GND", "GND_F", "VBUS", "+3V3", "+3V3_F"]   # nets carried by a whole layer
 WIDE = 0.4                          # mm, for gate drive and power-ish signals
@@ -70,24 +74,29 @@ WIDE = 0.4                          # mm, for gate drive and power-ish signals
 # between pins. The same holds round every via: a 1.0 mm hole in place of 1.6 mm.
 # No reference, design decision: none of the three fabricators' pages gives a hole-to-plane distance.
 PLANE_GAP = 0.2
-# Each PH_x island on the back is 7.2 mm wide, but the 20 ground vias at its shunt pass straight through it and,
-# with the 0.5 mm the fill keeps from them, block 4.8 mm of that: 2.4 mm was left for the whole motor current.
-# So the island is wider alongside those vias only (y 30.0 to 34.8, with sloped ends), by (left, right) mm.
+# Each PH_x island on the back is 7.2 mm wide, but the 20 ground vias under the low-side MOSFET's source pads pass
+# straight through it and, with the 0.5 mm the fill keeps from them, block 4.8 mm of that: 2.4 mm would be left for
+# the whole motor current. So the island is wider alongside those vias only (BULGE_Y, with sloped ends), by (left,
+# right) mm. Until the shunts moved into the motor wire (decisions.md, 25) the same vias sat at the shunt, lower down.
 # Tried first: 1.2 mm on both sides of every column. That left VBUS_SENSE with no way to U8.5, because the lane
 # between columns B and C shrank from 4.8 to 2.4 mm. So each island grows to one side only, and never into that lane.
 # Widening the islands all the way down was tried earlier and also left a signal with no way across.
-ISLAND_BULGE = {"A": (2.4, 0.0), "B": (2.4, 0.0), "C": (0.0, 0.0)}
+ISLAND_BULGE = {"A": (2.4, 0.0), "B": (2.4, 0.0), "C": (1.2, 1.2)}
+BULGE_Y = (24.4, 28.4)
 # Column C has signals on both sides of its island (the lane to B on the left, the gate driver's tracks on the
-# right; a 2.4 mm bulge to the right left PH_A with no way to U1.9). So there the vias themselves are arranged
-# to block less: 3 across in 7 rows (21 vias, 3.2 mm blocked) instead of 5 across in 4 rows (20 vias, 4.8 mm).
-# The cost: its lower rows are further from the shunt's pad and are fed through the front ground fill.
-# Measured by powerpaths.py: islands 4.8, 4.8 and 3.8 mm at the narrowest, where each had 2.4 mm.
-SHUNT_VIAS = {"A": (5, (-1, 0, 1, 2)), "B": (5, (-1, 0, 1, 2)), "C": (3, (-1, 0, 1, 2, 3, 4, 5))}     # vias across, and rows
+# right), so it grows 1.2 mm each way rather than 2.4 to one side.
+# The vias, mm from the column's centre line: five across, four rows, between the source pads and the shunt.
+SOURCE_VIAS = ([-1.6, -0.8, 0.0, 0.8, 1.6], [25.2, 26.0, 26.8, 27.6])
+# Where the motor current changes layer at the shunt. Its upper pad (phase node) is fed from the back island by
+# PH_VIAS; its lower pad (motor) passes the current down to the back again by MOT_VIAS. None sits right of the lower
+# pad: the two sense tracks run down there to the amplifier (sense_pairs). (x offsets, y) per row.
+PH_VIAS = [([-3.2, -2.4, -1.2, -0.4, 0.4, 1.2, 2.4, 3.2], y) for y in (29.1, 29.9)]
+MOT_VIAS = [([-3.2, -2.4, -1.2, -0.4, 0.4, 1.2], y) for y in (34.6, 35.4)] + [([-3.2, -2.4, -1.2, -0.4, 0.4, 1.2], 36.2)]
 SIGNAL = 0.2                        # mm, for everything else
 
 
 def is_wide(net):
-    """Nets where current flows in the track itself. The driver's connections to PH_ and SP_ only sense a voltage."""
+    """Nets where current flows in the track itself. The driver's connections to PH_ only sense a voltage."""
     return net.startswith(("GH_", "GL_", "VGLS", "VCP", "CP", "BUCK_SW", "BUCK_L"))
 
 
@@ -235,8 +244,13 @@ class Layout:
                 self.put_with(r, x - 2.6 + 5.2 * i, Y_CAP, "GND", "top", (90, 270))
             self.put_with(refs["power", f"high side {p}"], x, Y_HIGH, "VBUS", "top", (90, 270))
             self.put_with(refs["power", f"low side {p}"], x, Y_LOW, f"PH_{p}", "top", (90, 270))
-            self.put_with(refs["power", f"shunt {p}"], x, Y_SHUNT, f"SP_{p}", "top", (90, 270))
+            self.put_with(refs["power", f"shunt {p}"], x, Y_SHUNT, f"PH_{p}", "top", (90, 270))
             self.put(refs["power", f"MOTOR {p}"], x, Y_MOTOR)
+            # Upside down, so that its two inputs (pins 2 and 3) face right, where the sense pair comes down, with
+            # IN- above IN+: the pair then reaches them without crossing (see sense_pairs).
+            amp = refs["sense", f"current amplifier {p}"]
+            self.put(amp, x, Y_AMP, 180)
+            self.put_beside(refs["sense", f"amplifier decoupling {p}"], amp, "5")
         # --- gate driver: pins 1 to 12 (gates, charge pump, supply) face the power stage
         dx, dy = DRIVER
         self.put(refs["driver", "gate driver, current amplifiers, regulator"], dx, dy, 0)
@@ -267,8 +281,11 @@ class Layout:
         sense = [r for r, (g, n, _) in self.notes.items() if g == "sense"]
         special = {"beside the MOSFETs": (33.0, 17.0, 90),      # the board thermistor sits between two half-bridges
                    "bus voltage divider, upper": (45.0, 20.0, 0), "bus voltage divider, lower": (45.0, 22.4, 0),
-                   "bus voltage filter": (45.0, 24.8, 0)}
-        flow = [r for r in sense if self.notes[r][1] not in special]
+                   "bus voltage filter": (45.0, 24.8, 0),
+                   # The board thermistor's pull-up sits below converter 1, by the thermistor's track as it arrives. In the
+                   # row with the other small parts it could not be reached once the amplifier outputs crossed this area.
+                   "with the thermistor: board temperature": (103.0, 44.6, 0)}
+        flow = [r for r in sense if self.notes[r][1] not in special and not self.notes[r][1].startswith(("current amplifier", "amplifier decoupling"))]
         x0, y0 = 102.0, 4.5
         # Per phase, two rows of five. In each row the switch (U) has its decoupling capacitor right beside it.
         # The parts that have one pad on ground and stand between two pads of the same signal are upright, ground
@@ -278,7 +295,17 @@ class Layout:
         for i, r in enumerate(flow[:30]):
             phase, j = divmod(i, 10)
             x, y = x0 + offsets[j // 5][j % 5], y0 + phase * 8.4 + (j // 5) * 4.2
-            if j in upright:
+            if self.notes[r][1].startswith("phase voltage divider") and (DIVIDER == "both" or self.notes[r][1].endswith(DIVIDER)):
+                # Both resistors of the divider sit beside the motor pad instead, upright, side by side, joined at the
+                # bottom. The motor wire swings between ground and the battery 20,000 times a second; here its track
+                # is a few millimetres long, and only the divided-down voltage (under 5 V) crosses the board. Their
+                # places in the row are left empty so the rest of the row does not move.
+                px, ph = COLUMN_X["ABC"[phase]], "ABC"[phase]
+                if self.notes[r][1].endswith("upper"):
+                    self.put_with(r, px + 5.2, Y_MOTOR, f"MOT_{ph}", "top", (90, 270))
+                else:
+                    self.put_with(r, px + 6.9, Y_MOTOR, f"SENS_{ph}", "bottom", (90, 270))
+            elif j in upright:
                 self.put_with(r, x, y, "GND", "bottom", (90, 270))
             else:
                 self.put(r, x, y, 0)
@@ -287,7 +314,12 @@ class Layout:
         small = [r for r in rest if self.parts[r]["footprint"].split(":")[1].startswith(("R_", "C_")) and not self.notes[r][1].startswith(own)]
         chips = [r for r in rest if self.parts[r]["footprint"].split(":")[1].startswith("QFN")]
         headers = [r for r in rest if self.parts[r]["footprint"].split(":")[1].startswith("PinHeader")]
+        # The board thermistor's pull-up was the first of this row until it moved (see `special`). Its place is kept
+        # empty, so that every other part in the row stays where it was and the routing around them is unchanged.
+        small = [None] + small
         for i, r in enumerate(small):                       # upright, with the ground or supply pad on top, away from the converters
+            if r is None:
+                continue
             nets = set(self.parts[r]["pads"].values())
             self.put_with(r, x0 + i * 3.0, 31.0, "GND" if "GND" in nets else "+3V3", "top", (90, 270))
         for i, r in enumerate(chips):
@@ -350,25 +382,32 @@ class Layout:
         for r in [r for r, (g, n, _) in self.notes.items() if n.startswith("bulk capacitor")]:
             self.bulk_vias(r)
         for p, x in COLUMN_X.items():
-            # high-side source to low-side drain, and low-side source to shunt. Each has a corner cut out
+            # high-side source to low-side drain, and low-side source to ground. Each has a corner cut out
             # where the MOSFET's gate pad sits, so the gate can be reached from the right.
             add_zone(b, f"PH_{p}", ["F.Cu"], [(x - 3.4, 14.2), (x + 1.25, 14.2), (x + 1.25, 16.0), (x + 3.4, 16.0), (x + 3.4, 22.6), (x - 3.4, 22.6)], priority=2)
-            # The SP_ area ends at y = 27.0, on the shunt's upper solder pad (which reaches 27.3) and short of the sense
-            # finger that starts at that pad's inner edge: the area must not wrap round the finger.
-            add_zone(b, f"SP_{p}", ["F.Cu"], [(x - 3.4, 23.2), (x + 1.25, 23.2), (x + 1.25, 25.0), (x + 3.4, 25.0), (x + 3.4, 27.0), (x - 3.4, 27.0)], priority=2)
+            add_zone(b, "GND", ["F.Cu"], [(x - 3.4, 23.2), (x + 1.25, 23.2), (x + 1.25, 25.0), (x + 3.4, 25.0), (x + 3.4, 28.3), (x - 3.4, 28.3)], priority=2)
+            # The shunt's two pads on the front. Each area stops at its pad's inner edge, short of the sense finger
+            # that starts there: an area must not wrap round a finger.
+            add_zone(b, f"PH_{p}", ["F.Cu"], rectangle(x - 3.4, Y_SHUNT - 3.5, x + 3.4, Y_SHUNT - 1.7), priority=2)
+            add_zone(b, f"MOT_{p}", ["F.Cu"], rectangle(x - 3.4, Y_SHUNT + 2.0, x + 1.7, Y_SHUNT + 4.3), priority=2)
             add_zone(b, "VBUS", ["B.Cu"], rectangle(x - 3.6, 8.2, x + 3.6, 13.8), priority=2)              # heat island under the high-side drain
-            # Heat island, and the ONLY way to the motor pad: all of the motor's current runs down this area on the back.
-            # It is 7.2 mm wide. Widening it below the MOSFET to 9.6 or 10.8 mm was tried (the ground vias at the shunt
-            # each cut a hole in it) and left one signal with no way across the columns on the back, so it was put back.
-            # What the holes leave is now measured by powerpaths.py: 2.4 mm of the 7.2 before the bulge below.
-            # It is wider to one side where the shunt's ground vias pass through it: see ISLAND_BULGE.
+            # Heat island, and the ONLY way from the MOSFETs to the shunt: all of the motor's current runs down this
+            # area on the back, then up through PH_VIAS into the shunt's upper pad. It is 7.2 mm wide, and wider to
+            # one side where the low-side MOSFET's ground vias pass through it: see ISLAND_BULGE.
             gl, gr = ISLAND_BULGE[p]
-            add_zone(b, f"PH_{p}", ["B.Cu"], [(x - 3.6, 17.2), (x + 3.6, 17.2), (x + 3.6, 30.0 - gr), (x + 3.6 + gr, 30.0), (x + 3.6 + gr, 34.8),
-                                              (x + 3.6, 34.8 + gr), (x + 3.6, 44.5), (x - 3.6, 44.5), (x - 3.6, 34.8 + gl), (x - 3.6 - gl, 34.8),
-                                              (x - 3.6 - gl, 30.0), (x - 3.6, 30.0 - gl)], priority=2)
+            top, bottom = BULGE_Y
+            add_zone(b, f"PH_{p}", ["B.Cu"], [(x - 3.6, 17.2), (x + 3.6, 17.2), (x + 3.6, top - gr), (x + 3.6 + gr, top), (x + 3.6 + gr, bottom),
+                                              (x + 3.6, bottom + gr), (x + 3.6, Y_SHUNT - 1.8), (x - 3.6, Y_SHUNT - 1.8), (x - 3.6, bottom + gl),
+                                              (x - 3.6 - gl, bottom), (x - 3.6 - gl, top), (x - 3.6, top - gl)], priority=2)
+            # From the shunt's lower pad (down through MOT_VIAS) to the motor pad, on the back. Between it and the island
+            # above, under the shunt's body, the back is left bare for 3.3 mm: the only place a track can cross the
+            # column on the back between the MOSFETs and the motor pads.
+            add_zone(b, f"MOT_{p}", ["B.Cu"], rectangle(x - 3.6, Y_SHUNT + 1.5, x + 3.6, Y_MOTOR + 2.0), priority=2)
             for kind in ("high", "low"):
                 self.thermal_vias(self.ref_of("power", f"{kind} side {p}"))
-            self.shunt_ground_vias(self.ref_of("power", f"shunt {p}"), across=SHUNT_VIAS[p][0], rows=SHUNT_VIAS[p][1])
+            self.via_grid("GND", x, [(SOURCE_VIAS[0], y) for y in SOURCE_VIAS[1]])
+            self.via_grid(f"PH_{p}", x, PH_VIAS)
+            self.via_grid(f"MOT_{p}", x, MOT_VIAS)
 
     def bulk_vias(self, ref, across=0.8, out=1.95, width=0.6):
         """Four vias for each pad of a bulk capacitor, down to its plane (supply on In2.Cu, ground on In1.Cu).
@@ -393,56 +432,64 @@ class Layout:
                     t.SetWidth(MM(width)); t.SetLayer(pcbnew.F_Cu); t.SetNet(pad.GetNet())
                     self.board.Add(t)
 
-    def shunt_ground_vias(self, ref, pitch=0.8, across=5, rows=(-1, 0, 1, 2)):
-        """Twenty vias (21 in column C: see SHUNT_VIAS) from a shunt's ground pad down to the ground layer.
-
-        Everything a low-side MOSFET carries comes out of its shunt's ground pad and has to get down to the ground
-        layer (In1.Cu) to return to the battery. One via, which is what the general "a via for every ground pad"
-        step gives, is a 0.3 mm plated hole: far too little copper for 30 A. Two rows sit in
-        the pad, the rest just past its outer edge. None is under the shunt's body: that is where the sense
-        finger leaves the pad's inner edge (see sense_pairs), and it must stay clear of the current's path.
-        The pad is the Bourns one, 1.8 mm long (footprints_shunt.py). `rows` counts in steps of `pitch` and every
-        row is shifted 0.5 mm outwards, so rows -1 and 0 land at -0.3 and +0.5 mm from the pad's centre, both
-        inside it, and the first is 0.25 mm clear of the sense finger's end (at -0.4 mm it was 0.15 mm, and
-        KiCad's rule check said so). Outwards means away from the shunt's other pad, whichever way up the part is.
-        """
-        pad = next(p for p in self.placed[ref].Pads() if p.GetNetname() == "GND")
-        cx, cy = boardlib.xy(pad.GetPosition())
-        rows = [j + 0.625 for j in rows]
-        if cy < boardlib.xy(self.placed[ref].GetPosition())[1]:
-            rows = [-j for j in rows]
-        for j in rows:
-            for i in range(across):
+    def via_grid(self, net, x, rows):
+        """Vias that carry the motor current from one layer to another: for each (offsets, y) in rows, one via at each
+        x + offset. A 0.3 mm plated hole carries little, so a group of about twenty does the work of one wide link
+        (powerpaths.py counts them and checks each is joined to copper at both ends)."""
+        found = self.board.FindNet(net)
+        for offsets, y in rows:
+            for dx in offsets:
                 v = pcbnew.PCB_VIA(self.board)
-                v.SetPosition(boardlib.pt(cx + (i - (across - 1) / 2) * pitch, cy + j * pitch))
+                v.SetPosition(boardlib.pt(x + dx, y))
                 v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
-                v.SetWidth(pcbnew.F_Cu, MM(0.6)); v.SetDrill(MM(0.3)); v.SetNet(pad.GetNet())
+                v.SetWidth(pcbnew.F_Cu, MM(0.6)); v.SetDrill(MM(0.3)); v.SetNet(found)
                 self.board.Add(v)
 
-    def sense_pairs(self, router, run=2.6, apart=0.5):
-        """Lay the first few millimetres of each shunt's two sense tracks by hand, as a close pair.
+    def sense_pairs(self, router, apart=0.5, outer=4.5):
+        """Lay each shunt's two sense tracks by hand, from the shunt to its amplifier, as a close pair.
 
         The footprint (footprints_shunt.py) gives each shunt two thin copper fingers at the inner edges of its solder
         pads, on nets of their own, so the measuring tracks cannot join the power copper anywhere else. What the
         nets cannot say is that the two tracks should run side by side. They carry a 15 mV signal next to a
         half-bridge switching tens of volts; a changing magnetic field induces a voltage in the loop the two
         tracks enclose, and the smaller that loop the less it picks up. So from each finger the track runs
-        towards the middle of the part, and the two then leave sideways, towards the gate driver, `apart` mm
-        from each other (0.2 mm tracks with 0.3 mm between them), ending `run` mm from the part's centre line,
-        clear of its body. The general router carries on from those two ends.
+        towards the middle of the part, the two leave to the right `apart` mm from each other (0.2 mm tracks with
+        0.3 mm between them), turn down side by side just right of the column, and turn in to the amplifier's two
+        inputs. The amplifier is upside down (place_all), so its IN- is above its IN+: the upper track (S+, the
+        phase node's side) takes the outer path to the lower pin and the two never cross.
         """
         for p in COLUMN_X:
             fp = self.placed[self.ref_of("power", f"shunt {p}")]
+            amp = self.ref_of("sense", f"current amplifier {p}")
             cx, cy = boardlib.xy(fp.GetPosition())
             for pad in fp.Pads():
-                if not pad.GetNetname().startswith("SNS_"):
+                net = pad.GetNetname()
+                if not net.startswith("SNS_"):
                     continue
                 px, py = boardlib.xy(pad.GetPosition())
                 side = -1 if py < cy else 1                 # which side of the part's centre line this finger is on
                 lane = cy + side * apart / 2
+                down = cx + (outer if side < 0 else outer - apart)
+                pin = next(q for q in self.placed[amp].Pads() if q.GetNetname() == net)
+                qx, qy = boardlib.xy(pin.GetPosition())
                 bend = 0.4                                   # mm, a 45 degree corner
-                router.lay(pad.GetNetname(), [("F.Cu", px, py), ("F.Cu", px, lane + side * bend), ("F.Cu", px + bend, lane),
-                                              ("F.Cu", cx + run, lane)], label=f"{fp.GetReference()} sense pair, {pad.GetNetname()}")
+                router.lay(net, [("F.Cu", px, py), ("F.Cu", px, lane + side * bend), ("F.Cu", px + bend, lane),
+                                 ("F.Cu", down - bend, lane), ("F.Cu", down, lane + bend), ("F.Cu", down, qy),
+                                 ("F.Cu", qx, qy)], label=f"{fp.GetReference()} sense pair, {net}")
+
+    def amplifier_outputs(self, router, lanes={"A": (40.9, 59.5), "B": (40.5, 58.5), "C": (40.1, 57.5)}):
+        """Lay the first stretch of each amplifier's output track by hand: down from its OUT pin, then right along a lane
+        of its own under the amplifiers, past column C. The general router found no way out for one of the three
+        when left to itself: the amplifiers, their sense pairs and the motor pads leave only the 2 mm strip between
+        the amplifiers and the motor pads. The lanes are 0.4 mm apart (0.2 mm tracks, 0.2 mm between); the one from
+        column A runs lowest, so no track drops across another's lane, and furthest, so each can turn up past the
+        ends of the others.
+        """
+        for p, (lane, end) in lanes.items():
+            amp = self.placed[self.ref_of("sense", f"current amplifier {p}")]
+            pin = next(q for q in amp.Pads() if q.GetNetname() == f"SO_{p}")
+            qx, qy = boardlib.xy(pin.GetPosition())
+            router.lay(f"SO_{p}", [("F.Cu", qx, qy), ("F.Cu", qx, lane), ("F.Cu", end, lane)], label=f"{amp.GetReference()} output, SO_{p}")
 
     def thermal_vias(self, ref, pitch=0.8):
         """A grid of vias under a MOSFET's drain pad, to carry heat (and current) to the back."""
@@ -1040,8 +1087,48 @@ class Layout:
         if cut or removed or split:
             print(f"  loose ends: {cut} lead-out tracks cut back to their last join, {removed} unused pieces removed, {split} tracks cut in two at a T")
 
+    def prune_dead_ends(self, near=0.01):
+        """Remove track pieces that lead nowhere, until none is left.
+
+        A hand-laid start (amplifier_outputs) can be left partly unused when the router joins the net at a point
+        along it and goes another way: the rest of it then ends in nothing (KiCad calls it "dangling"). A piece goes
+        when one of its ends touches no pad, via or other track of its own net. Copper areas are not counted: no
+        signal track ends on one.
+        """
+        while True:
+            tracks = [t for t in self.board.GetTracks() if t.GetClass() == "PCB_TRACK"]
+            ends = {}
+            for t in tracks:
+                for e in (t.GetStart(), t.GetEnd()):
+                    ends.setdefault(t.GetNetname(), []).append((mm(e.x), mm(e.y), t))
+            vias = {}
+            for v in self.board.GetTracks():
+                if v.GetClass() == "PCB_VIA":
+                    vias.setdefault(v.GetNetname(), []).append((mm(v.GetPosition().x), mm(v.GetPosition().y), mm(v.GetWidth(pcbnew.F_Cu)) / 2))
+            pads = {}
+            for fp in self.board.GetFootprints():
+                for q in fp.Pads():
+                    pads.setdefault(q.GetNetname(), []).append(q)
+
+            def held(net, x, y, me):
+                if any(abs(x - a) < near and abs(y - b) < near and t is not me for a, b, t in ends.get(net, [])):
+                    return True
+                if any(math.hypot(x - a, y - b) <= r for a, b, r in vias.get(net, [])):
+                    return True
+                for t in tracks:                       # the end of one piece resting on the middle of another
+                    if t is not me and t.GetNetname() == net and t.GetLayer() == me.GetLayer() and t.HitTest(boardlib.pt(x, y), MM(near)):
+                        return True
+                return any(q.HitTest(boardlib.pt(x, y)) and q.IsOnLayer(me.GetLayer()) for q in pads.get(net, []))
+
+            dead = [t for t in tracks if not all(held(t.GetNetname(), mm(e.x), mm(e.y), t) for e in (t.GetStart(), t.GetEnd()))]
+            if not dead:
+                return
+            for t in dead:
+                self.board.Remove(t)
+
     def save(self):
         self.tidy_tracks()
+        self.prune_dead_ends()
         # KiCad's zone filler asks the board's connection data which vias belong to which copper. On a board made
         # by script that data is stale until rebuilt, and the filler then cut a 0.5 mm moat round every heat via:
         # the 25 vias under a MOSFET touched neither the island on the back nor the supply plane, and the motor's
@@ -1108,6 +1195,7 @@ def main():
         router.exact_estimate = True
         router.fast = True
         layout.sense_pairs(router)       # before anything else can take the room between a shunt's pads
+        layout.amplifier_outputs(router)
         for ref, fp in layout.placed.items():
             name = fp.GetFPID().GetLibItemName().wx_str()
             if name.startswith("QFN-48"):
@@ -1130,14 +1218,18 @@ def main():
         layout.route_off_plane(router)
         layout.retry(router)
         lap("off-plane and second tries")
-        layout.stitch(router)
-        lap("stitching")
     began = time.time()
     layout.save()
     lap("fill and save")
     if STOP not in ("place", "power", "planes") and not LIMIT:
         layout.repair(router)
         lap("repair")
+    if STOP not in ("place", "power"):
+        # Stitching vias (ground joined between layers every few mm) go in last: put in before the repair, one sat in
+        # the only way left to a converter's pin (2026-11-27).
+        layout.stitch(router)
+        layout.save()
+        lap("stitching")
     if STOP not in ("place", "power"):
         c = router.clock
         print(f"  time: {c['maps']:.0f} s working out clearances, {c['search']:.0f} s searching ({c['searches']} searches, "

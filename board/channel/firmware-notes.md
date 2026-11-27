@@ -23,10 +23,16 @@ into gate voltages for the six MOSFETs.
 2. **The 60 A limit exists only if the logic builds it.** The driver's
    own trips come somewhere between 64 A and 192 A, or at 500 A. They
    catch a short circuit and nothing else (section 4).
-3. **A current reading is true only in a window:** that phase's
-   low-side MOSFET must have been on for about 7.6 µs, and the current
-   filter must be on its fast setting. Above about 76 % duty cycle
-   there is no window for three readings (sections 4 and 5).
+3. **Read each phase's current at whichever centre of the PWM period
+   is further from that phase's own last switching edge.** Since
+   2026-11-27 the current is measured in the motor wire by an INA240
+   per phase (decisions.md, 25), so it is there at every duty cycle.
+   But each edge disturbs the reading for about 6 µs. Read every phase
+   at the middle of the period only, and readings fail above about
+   75 % duty, as badly as the old low-side shunts did
+   ([lesson 11](../../sim/11_inline_current_sensing/README.md),
+   section 4d). The current filter must be on its fast setting
+   (section 5).
 4. **With the FPGA missing the board is safe without help:** every
    MOSFET off, no chip selected. With the power side dead, only nFAULT
    tells the FPGA so. The data line does not (sections 2 and 6).
@@ -107,8 +113,8 @@ relying on it.
 
 | Converter | Input | Signal |
 |---|---|---|
-| 1 (CS_ADC) | AIN0, AIN1, AIN2 | Phase currents A, B, C |
-| 1 | AIN3, AIN4, AIN5 | Phase voltages A, B, C, each through 56 kΩ over 3.3 kΩ |
+| 1 (CS_ADC) | AIN0, AIN1, AIN2 | Phase currents A, B, C (INA240 outputs, 1 kΩ and 1 nF filter; 1.65 V is zero) |
+| 1 | AIN3, AIN4, AIN5 | Phase voltages **C, B, A** (note the order: swapped on 2026-11-27 so the tracks could be routed), each through 56 kΩ over 3.3 kΩ, taken on the motor's side of the shunt |
 | 1 | AIN6 | Bus (battery) voltage, 56 kΩ over 3.3 kΩ, 100 nF filter |
 | 1 | AIN7 | Board temperature: 10 kΩ thermistor beside the MOSFETs, 10 kΩ to 3.3 V |
 | 2 (CS_ADC2) | AIN0 | Motor temperature (the motor's own thermistor, 10 kΩ to 3.3 V) |
@@ -153,7 +159,7 @@ which the owner has not yet approved.
    | 0x03 | Gate Drive HS | 0x343 | LOCK = 011b (unlocked); IDRIVEP_HS = 0100b (300 mA); IDRIVEN_HS = 0011b (300 mA) | 60, table 15 |
    | 0x04 | Gate Drive LS | 0x543 | CBC = 1; TDRIVE = 01b (1000 ns); IDRIVEP_LS = 0100b; IDRIVEN_LS = 0011b | 61, table 16 |
    | 0x05 | OCP Control | 0x12A | TRETRY = 0; DEAD_TIME = 01b (100 ns); OCP_MODE = 00b (latched); OCP_DEG = 10b (4 µs); VDS_LVL = 1010b (0.7 V) | 62, table 17 |
-   | 0x06 | CSA Control | no word given | LS_REF = 0; DIS_SEN = 0; SEN_LVL = 00b (0.25 V, a 500 A backstop). Gain: 20 (lesson 10, section 1). Lesson 08 leaves the gain and reference fields out, so no source gives the whole word | 63, table 18 |
+   | 0x06 | CSA Control | no word given | LS_REF = 0 (the low-side VDS monitor measures from SHx to SPx, and SPx is now grounded beside the low-side source: DRV page 38). The driver's own amplifiers are no longer used (decisions.md, 25), so their gain does not matter. Since 2026-11-27 SPx and SNx are both grounded, so the shunt trip (DIS_SEN, SEN_LVL) sees nothing across them. What to write in the rest of the word has not been worked out from the datasheet | 63, table 18 |
 
    Lesson 08's take-away says "four registers" and its table has these
    five rows. Write all five. See section 7 for the open choice of
@@ -170,13 +176,13 @@ which the owner has not yet approved.
 8. **Set CURR_FILTER_F for the fast filter** and leave it there
    whenever a current reading is used (section 5).
    Source: lesson 10, section 2.
-9. **Measure the offset of each current channel** while no low-side
-   MOSFET is on: the shunts carry nothing, so the reading is the
-   offset. Why: before calibration the offset may be ±6 A at gain 20
-   (±3 mV at the amplifier's input over 0.5 mΩ). Lesson 10 says the
-   firmware "can" do this. It does not say "must". Source: lesson 10,
-   section 1 (DRV page 14; the chip's own calibration, DRV pages 44
-   and 45).
+9. **Measure the offset of each current channel** before any switch
+   command, with every MOSFET off: no current flows, so the reading is
+   the offset. The INA240's own offset is at most ±25 µV, which is
+   50 mA (lesson 11, section 2; INA240 page 5). The 3.3 V supply and
+   the converter add their own. Measuring it is cheap, but nothing
+   says it is needed. (Before 2026-11-27 this step measured the gate
+   driver's amplifiers, whose offset could be ±6 A.)
 10. **Only now send switch commands.**
 
 **After any stop, do steps 4 to 9 again.** The driver has been asleep.
@@ -202,11 +208,10 @@ there).
   scale, a short between two motor leads rises at 1.6 A/µs (lesson
   08, "Deglitch"; no page, it is 50.4 V over 32 µH), and one PWM
   period is 50 µs at the placeholder 20 kHz.
-- **The measurement stops before the driver's trip starts.** At gain
-  20 the chain reads to ±140 A (lesson 10, section 1; DRV page 14).
-  The latest cold trip is 192 A. Between the two the logic sees a
-  reading stuck at its limit. Both figures are from the sources; that
-  they leave a gap is simply the two side by side.
+- **The measurement stops before the driver's trip starts.** The
+  INA240 chain reads from about −160 A to +145 A (lesson 11, section
+  1; INA240 page 5). The latest cold trip is 192 A. Between the two the
+  logic sees a reading stuck at its limit.
 - **The current swings about 12 A inside each PWM period** (lesson 10,
   section 3: 0.88 A/µs at 6 000 RPM and 30 A). A limit set on one
   reading per period does not see the peak. See section 7,
@@ -278,6 +283,12 @@ The bus is the battery's wire on the board. Braking pushes it up.
 
 ### Duty cycle, so that current readings stay valid
 
+**Superseded on 2026-11-27.** With the shunts in the motor wire there is
+no duty-cycle limit for current sensing, provided each phase is read at
+its better centre (take-away 3, and "When to sample" below). Lesson 11,
+section 4. What follows applied to the low-side shunts and is kept for
+the record.
+
 The **duty cycle** d is the share of each PWM period a phase's
 high-side MOSFET is on. The low side is on for the rest, and that is
 the only time the shunt carries the motor's current.
@@ -335,6 +346,16 @@ the only time the shunt carries the motor's current.
 
 ### Scale
 
+- **Since 2026-11-27: INA240A1, gain 20, 0.5 mΩ.** One count is
+  80.6 mA; 1 A is 12.4 counts. Zero current reads at half of 3.3 V;
+  current flowing out to the motor reads above it. The range is about
+  −160 A to +145 A. The largest errors are the shunt's 1 % (0.6 A at
+  60 A) and the INA240's gain error, at most 0.2 % (0.12 A). Source:
+  lesson 11, sections 1 and 2 (INA240 page 5).
+
+The figures below are for the gate driver's amplifiers, used until
+2026-11-27:
+
 - **Gain 20.** One count is 80.6 mA; 1 A is 12.4 counts; the range is
   ±140 A. Zero current reads at half of 3.3 V. Gain 40 stops at ±70 A,
   too close to 60 A once offset and ripple are counted.
@@ -346,6 +367,19 @@ the only time the shunt carries the motor's current.
   page 5).
 
 ### When to sample
+
+**Since 2026-11-27 (in-line sensing):** read each phase at whichever
+centre of the period (its middle, or its start) is further from that
+phase's own last edge. The gap is then at least 7.7 µs at top speed,
+against the 6.1 µs the edge's disturbance needs to die away through
+the filter. That takes two converter frames per period, one at each
+centre. Each reading lags the current by about 1.4 µs (0.8° at top
+speed), and the error from the current's slope (up to 2.5 A at 60 A)
+is predictable. Source: lesson 11, sections 4b to 4d (INA240 figures
+7-21 and 7-22, read by eye; the gain of the part in those figures is
+not stated).
+
+The rest of this subsection is for the old low-side shunts:
 
 - **Sample a phase's current only while its low-side MOSFET is on,
   and no sooner than 7.55 µs after it was told to turn on** (plus the

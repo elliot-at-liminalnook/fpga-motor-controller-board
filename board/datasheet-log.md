@@ -15,6 +15,7 @@ project.
 | ISO | ISO776x isolators | SLLSER1H | H, January 2024 | fc874e117ffefc48 |
 | SW | SN74LVC1G66 switch | SCES323R | R, September 2025 | see [the reference board's log](../sim/baseline_vesc6/datasheet-log.md) |
 | SHUNT | Bourns CSS2H-2512R-L500F current shunt | "CSS2H-2512 Series Current Sense Resistor" | REV. 01/26 | 7e32b223f4b0f086 |
+| AMP | INA240 current amplifier (INA240A1, gain 20) | SBOS662C | C, December 2021 | 0ed9568bacb908c3 |
 | LM | LM5008A regulator (the regulator inside the DRV8353R) | SNVS583H | H, October 2018 (printed: "SNVS583H – MARCH 2009 – REVISED OCTOBER 2018") | e346e257622b0a91 |
 
 ## What was read
@@ -251,11 +252,11 @@ Pin numbers and words are from the pin table, DRV pages 8 to 9.
 | 41 | DGND | GND | Device ground. Connect to system ground | DRV page 8 |
 | 49 | PAD (thermal pad) | GND | Not in the pin table. The package note says it "must be soldered to the printed circuit board for thermal and mechanical performance". No page read says which net to solder it to: tying it to ground is logged as **no reference, design decision** | DRV page 94, note 3 |
 | 8, 17, 18 | GHA, GHB, GHC | GH_A, GH_B, GH_C (gate of each high-side MOSFET) | High-side gate driver output. Connect to the gate of the high-side power MOSFET | DRV page 8 |
-| 9, 16, 19 | SHA, SHB, SHC | PH_A, PH_B, PH_C (the motor wires, which are the high-side MOSFETs' sources) | High-side source sense input. Connect to the high-side power MOSFET source | DRV page 9 |
+| 9, 16, 19 | SHA, SHB, SHC | PH_A, PH_B, PH_C (the phase nodes, which are the high-side MOSFETs' sources; since 2026-11-27 the shunt sits between each phase node and its motor wire) | High-side source sense input. Connect to the high-side power MOSFET source | DRV page 9 |
 | 10, 15, 20 | GLA, GLB, GLC | GL_A, GL_B, GL_C (gate of each low-side MOSFET) | Low-side gate driver output. Connect to the gate of the low-side power MOSFET | DRV page 8 |
-| 11, 14, 21 | SPA, SPB, SPC | SP_A, SP_B, SP_C (low-side MOSFET source and top of the shunt) | Low-side source sense and shunt amplifier input. Connect to the low-side power MOSFET source and high-side of the current shunt resistor | DRV page 9 |
-| 12, 13, 22 | SNA, SNB, SNC | GND (the bottom of each shunt is GND) | Shunt amplifier input. Connect to the low-side of the current shunt resistor. Electrically that is what the circuit does; that the three do not each run to their own shunt is the design decision already listed above | DRV page 9 |
-| 25, 24, 23 | SOA, SOB, SOC | SO_A, SO_B, SO_C (each to a 1 kΩ filter resistor) | Shunt amplifier output | DRV page 9 |
+| 11, 14, 21 | SPA, SPB, SPC | GND (since 2026-11-27; the low-side MOSFET sources are on GND) | "If the current shunt amplifier is unused, tie the SP pins to the common ground point of the external half-bridges." The low-side VDS monitor measures from SHx to SPx | DRV page 38, section 8.3.1.4.4 (pin table: page 9) |
+| 12, 13, 22 | SNA, SNB, SNC | GND (since 2026-11-27) | Shunt amplifier input. Nothing read says what to do with it when the amplifier is unused: **no reference, design decision** | DRV page 9 |
+| 25, 24, 23 | SOA, SOB, SOC | not connected (since 2026-11-27) | Shunt amplifier output. Left open, as an unused output | DRV page 9 |
 | 5 | VM | VBUS | Gate driver power supply input. "Connect to either VDRAIN or separate gate driver supply voltage". The circuit takes the first option | DRV page 9 |
 | 6 | VDRAIN | VBUS | High-side MOSFET drain sense input and charge pump reference. Connect to the common point of the MOSFET drains | DRV page 9 |
 | 43 | VIN | VBUS | Buck regulator power supply input. A VM-rated capacitor "between the VIN and BGND pins". The RS package's pin table has no pin called BGND; the capacitor (CIN) goes to GND, as table 22 says | DRV page 9; table 22, page 68 |
@@ -275,9 +276,9 @@ Numbers and words from ADC page 3, figure 5-1 and table 5-1.
 | 15 | AIN0 | CURR_A | TEMP_MOTOR (through 1 kΩ) | Channel 0; analog input by default | ADC page 3 |
 | 16 | AIN1 | CURR_B | FORCE (through 1 kΩ) | Channel 1; analog input by default | ADC page 3 |
 | 1 | AIN2 | CURR_C | GND (spare) | Channel 2; analog input by default | ADC page 3 |
-| 2 | AIN3 | SENS_A | GND (spare) | Channel 3; analog input by default | ADC page 3 |
+| 2 | AIN3 | SENS_C (was SENS_A until 2026-11-27: swapped so the tracks could be routed) | GND (spare) | Channel 3; analog input by default | ADC page 3 |
 | 3 | AIN4 | SENS_B | GND (spare) | Channel 4; analog input by default | ADC page 3 |
-| 4 | AIN5 | SENS_C | GND (spare) | Channel 5; analog input by default | ADC page 3 |
+| 4 | AIN5 | SENS_A (was SENS_C) | GND (spare) | Channel 5; analog input by default | ADC page 3 |
 | 5 | AIN6 | VBUS_SENSE | GND (spare) | Channel 6; analog input by default | ADC page 3 |
 | 6 | AIN7 | TEMP_FET | GND (spare) | Channel 7; analog input by default | ADC page 3 |
 | 7 | AVDD | +3V3 | +3V3 | Analog supply, also the reference; 1 µF to GND | ADC page 3 |
@@ -334,11 +335,34 @@ fd95264bb45c277a.
   and 14). Pages 1 to 14 and 18 to 19 were searched for "bypass" with
   no result; the rest was not searched.
 
+### INA240A1, all three: all 8 pins (added 2026-11-27)
+
+Numbers and words from AMP page 3, figure 6-1 (PW package, TSSOP) and
+table 6-1. The footprint follows the land pattern on AMP page 37.
+
+| Pin | Name | Net | Datasheet says | Where |
+|---|---|---|---|---|
+| 1 | NC | not connected | Reserved. Connect to ground or leave floating | AMP page 3 |
+| 2 | IN+ | SNS_P_x (the shunt's phase-node side) | Connect to supply side of shunt resistor | AMP page 3 |
+| 3 | IN− | SNS_N_x (the shunt's motor side) | Connect to load side of shunt resistor | AMP page 3 |
+| 4 | GND | GND | Ground | AMP page 3 |
+| 5 | VS | +3V3, 100 nF to GND beside it | Power supply, 2.7 V to 5.5 V. "TI recommends a bypass capacitor value of 0.1 µF" | AMP page 3; page 23, section 10.1 |
+| 6 | REF2 | +3V3 | With REF1 to GND, the output sits at half the supply for no current | AMP page 14, section 8.4.3.2, figure 8-6 |
+| 7 | REF1 | GND | As above | AMP page 14 |
+| 8 | OUT | SO_x (to the 1 kΩ filter resistor) | Output voltage. Largest capacitive load 1 nF | AMP page 3; page 5 |
+
+Ratings used: common-mode input −4 V to 80 V (recommended), −6 V to
+90 V (absolute); supply 2.7 V to 5.5 V; gain 20 for the A1; gain error
+at most 0.20 %; offset at most ±25 µV (AMP pages 4 and 5). The
+electrical table is measured with a 5 V supply. This board runs it from
+3.3 V, inside the allowed range. That its other figures hold at 3.3 V
+is **assumed, not read** ([lesson 11](../sim/11_inline_current_sensing/README.md)).
+
 ### CSD19532Q5B, all six: the drain, pins 5 to 8
 
 | Pin | Name | Net, high side | Net, low side | Datasheet says | Where |
 |---|---|---|---|---|---|
-| 1, 2, 3 | S | PH_x | SP_x | Source | FET page 1, "Top View" |
+| 1, 2, 3 | S | PH_x | GND (SP_x until 2026-11-27) | Source | FET page 1, "Top View" |
 | 4 | G | GH_x | GL_x | Gate | FET page 1, "Top View" |
 | 5, 6, 7, 8 | D | VBUS | PH_x | Drain, all four | FET page 1, "Top View" |
 

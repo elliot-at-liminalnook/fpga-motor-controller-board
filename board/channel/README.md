@@ -14,12 +14,12 @@ appendage will carry three or four of these.
 
 | Block | Parts | What it does |
 |---|---|---|
-| Power stage | 6 × CSD19532Q5B MOSFETs, 3 shunts, capacitors | Switches the battery onto the motor's three wires |
-| Gate driver | DRV8353RS | Drives the MOSFETs, amplifies the three current readings, makes 3.3 V, and shuts everything off on overcurrent |
-| Sensing | 2 × ADS7038 converters, dividers, 6 × SN74LVC1G66 switches | Turns currents, voltages and temperatures into numbers, through the switchable filters of lesson 03 |
+| Power stage | 6 × CSD19532Q5B MOSFETs, 3 shunts (one in each motor wire), capacitors | Switches the battery onto the motor's three wires |
+| Gate driver | DRV8353RS | Drives the MOSFETs, makes 3.3 V, and shuts everything off on overcurrent. Its own current amplifiers are not used (../decisions.md, 25) |
+| Sensing | 3 × INA240A1 current amplifiers, 2 × ADS7038 converters, dividers, 6 × SN74LVC1G66 switches | Reads each motor wire's current with its own amplifier (lesson 11), and turns currents, voltages and temperatures into numbers through the switchable filters of lesson 03 |
 | Isolation | 2 × ISO776xF, 1 × ISO7761 | Carries every signal between the FPGA and the power side with no electrical connection |
 
-114 parts on 90 nets. Why each was chosen is in
+120 parts on 90 nets. Why each was chosen is in
 [../decisions.md](../decisions.md). Where each figure was read is in
 [../datasheet-log.md](../datasheet-log.md). What is and is not built is
 tracked in [../STATUS.md](../STATUS.md).

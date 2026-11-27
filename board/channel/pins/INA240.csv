@@ -1,0 +1,10 @@
+# TI INA240, 8-pin TSSOP (PW). Source: datasheet SBOS662C (rev. C, December 2021), figure 6-1 and table 6-1 on page 3.
+# number,name,type   (type: pwr = power, in = input, out = output, nc = no internal connection)
+1,NC,nc
+2,IN+,in
+3,IN-,in
+4,GND,pwr
+5,VS,pwr
+6,REF2,in
+7,REF1,in
+8,OUT,out

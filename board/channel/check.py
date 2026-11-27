@@ -39,10 +39,14 @@ KNOWN_DRC_ERRORS = {}
 # Warnings are held to the same standard as errors: none, of any type. With a hundred "harmless" warnings on
 # the list nobody reads the list, and on 2026-11-25 150 of them ("via not connected") turned out to be a
 # real fault. A type that cannot be cleared is recorded here with its count, and the reason in STATUS.md.
-KNOWN_DRC_WARNINGS = {}
+# One "copper sliver" since 2026-11-27: a thin wedge of copper where a 0.4 mm VBUS track from (64.2, 25.5) to
+# (66.1, 25.1) meets two 0.2 mm VBUS tracks from the gate driver's pins at a shallow angle. All three are the same
+# net, so nothing is shorted; the wedge is too thin for the factory to etch cleanly and may flake off. KiCad gives
+# no position for it; it was found by removing tracks one at a time. Left for the router to tidy, not fixed by hand.
+KNOWN_DRC_WARNINGS = {"copper_sliver": 1}
 # Parts whose name is not printed on the board because layout.py found no free place for it (hiding a name
 # is also the cheap way to silence a silkscreen warning, so the list is recorded and has to match).
-KNOWN_UNPRINTED_NAMES = ["C21", "C25", "C26", "C30", "C31", "R14", "R17", "R20", "U4"]
+KNOWN_UNPRINTED_NAMES = ["U4", "U6"]      # nine until 2026-11-27, when the phase-voltage dividers left the crowded block
 KNOWN_UNROUTED = 0
 KNOWN_PARITY = {}
 KNOWN_MAKEABLE = {"JLCPCB": True, "PCBWay": True, "MacroFab": True}
@@ -73,7 +77,7 @@ KNOWN_ISOLATOR_PAD_GAP = 7.25
 # (it assumed 10 nH of copper between them); four of the five are not, and that is recorded here too.
 KNOWN_BULK_CAPS = 5
 KNOWN_BULK_CAPS_SHORT = 1
-KNOWN_BULK_FARTHEST = 29.6
+KNOWN_BULK_FARTHEST = 30.0       # was 29.6 until 2026-11-27: the fourth can moved 0.9 mm left to clear an amplifier capacitor (decisions.md, 25)
 
 
 def report(passed, text):
@@ -360,9 +364,9 @@ print("        Not covered: what distance 50 V needs (no spacing standard has be
 print("        the distance through the board between layers; slots or cut-outs. Distances are measured in x only, from bounding boxes.")
 
 # b. a plane on the next layer under every signal track
-# The power nets PH_ and SP_ are left out: their current flows in copper areas, and the 25 heat vias under each
-# MOSFET cut a hole in both planes there by design.
-signals = sorted(n for n in {t.GetNetname() for t in board.GetTracks() if t.GetNetname()} - PLANE_NETS if not n.startswith(("PH_", "SP_")))
+# The power nets PH_ and MOT_ are left out: their current flows in copper areas, and the vias that carry it cut a
+# hole in both planes there by design. (MOT_ replaced SP_ on 2026-11-27, when the shunts moved into the motor wire.)
+signals = sorted(n for n in {t.GetNetname() for t in board.GetTracks() if t.GetNetname()} - PLANE_NETS if not n.startswith(("PH_", "MOT_")))
 # A track is saved as straight pieces. Until 2026-11-25 each piece was measured by itself, so a bare stretch that
 # ran round a bend counted as two short ones. Now bare stretches that meet end to end are added together.
 total, bare, worst, over = quality.uncovered_end_to_end(board, signals, reference={"F.Cu": "In1.Cu", "B.Cu": "In2.Cu"})
@@ -377,7 +381,7 @@ ground_under = sum(v for k, v in over.items() if k.startswith("GND"))
 print("        by which plane is underneath: ground " + f"{ground_under:.0f} mm; "
       + "; ".join(f"{k} {v:.0f} mm" for k, v in sorted(over.items()) if not k.startswith("GND")) + f"; nothing {bare:.0f} mm.")
 print("        Not judged: the length over VBUS (the battery plane, which is noisy) has no limit set; that is the owner's decision.")
-print("        Not covered: tracks on PH_ and SP_ nets (left out by name); a piece that ends part-way along another is not followed into it.")
+print("        Not covered: tracks on PH_ and MOT_ nets (left out by name); a piece that ends part-way along another is not followed into it.")
 # The floor, by hand. A via or a through-hole pin passes through both planes, so each plane has a hole round it
 # (its copper radius plus the plane's clearance). A track that ends on its own via or pin must cross that hole.
 # Nothing else should bare a track: when the planes keep the same clearance as tracks do, a track's centre line
@@ -510,7 +514,10 @@ def apart(net, other, limit=1.0, step=0.2):
 
 
 for phase in "ABC":
-    nets = [driver.FindPadByNumber(pin_of[f"S{sign}{phase}"]).GetNetname() for sign in "PN"]
+    # The amplifier for this phase is the INA240 whose output (pin 8) is SO_<phase>; its inputs are pins 2 (IN+) and
+    # 3 (IN-) (SBOS662C, table 6-1, page 3). Until 2026-11-27 the gate driver's SPx and SNx pins were read here.
+    amp = next((f for f in board.GetFootprints() if f.GetValue().startswith("INA240") and f.FindPadByNumber("8").GetNetname() == f"SO_{phase}"), None)
+    nets = [amp.FindPadByNumber(n).GetNetname() for n in "23"] if amp else [f"(no amplifier for {phase})"] * 2
     shunt = next((f for f in shunts if any(p.GetNetname() == nets[0] for p in f.Pads())), None)
     found = [takeoff(shunt, n) if shunt else (None, "no shunt on " + n) for n in nets]
     reasons = "; ".join(why for _, why in found if why)
@@ -687,8 +694,27 @@ for fp in drivers:
         wrong.append(f"{fp.GetReference()}: " + "; ".join(faults[:3]) + (f"; and {len(faults) - 3} more" if len(faults) > 3 else ""))
 report(len(drivers) == 1 and not wrong, f"gate driver footprint follows TI's land pattern (SLVSDY6A page 95): {len(drivers)} read, {len(wrong)} differ"
        + ("".join("\n          " + w for w in wrong[:2]) if wrong else ""))
+# INA240A1, TI SBOS662C page 37, "Example board layout", package PW0008A
+AMP_PAD = (1.5, 0.45)                  # p37: 8X (1.5) by 8X (0.45)
+AMP_ROW, AMP_PITCH = 5.8 / 2, 0.65     # p37: (5.8) between the rows' centres; 6X (0.65)
+wrong = []
+amps = [f for f in board.GetFootprints() if f.GetValue().startswith("INA240")]
+for fp in amps:
+    pins = {p.GetNumber(): p for p in fp.Pads() if p.GetNumber()}
+    faults = [] if len(pins) == 8 else [f"{len(pins)} pads, expected 8"]
+    for n in range(1, 9):
+        left = n <= 4
+        want = (-AMP_ROW if left else AMP_ROW, ((n - 1) if left else (8 - n)) * AMP_PITCH - 1.5 * AMP_PITCH)   # 1 to 4 down the left, 5 to 8 up the right
+        p = pins.get(str(n))
+        if p and not (near(local(p), want) and near((mm(p.GetSize().x), mm(p.GetSize().y)), AMP_PAD)):
+            faults.append(f"pin {n} is {mm(p.GetSize().x):.3f} x {mm(p.GetSize().y):.3f} at {local(p)[0]:.3f}, {local(p)[1]:.3f}; TI's is {AMP_PAD[0]} x {AMP_PAD[1]} at {want[0]:.3f}, {want[1]:.3f}")
+    if faults:
+        wrong.append(f"{fp.GetReference()}: " + "; ".join(faults[:3]) + (f"; and {len(faults) - 3} more" if len(faults) > 3 else ""))
+report(len(amps) == 3 and not wrong, f"current amplifier footprints follow TI's land pattern (SBOS662C page 37): {len(amps)} read, {len(wrong)} differ"
+       + ("".join("\n          " + w for w in wrong[:2]) if wrong else ""))
 print("        Not covered: the solder mask openings and the exact paste opening sizes (only that the driver's paste stays on its pad);")
-print("        whether TI's pattern suits a given factory's process; and the other footprints, the shunt's above all (no part is chosen yet).")
+print("        whether TI's pattern suits a given factory's process; and the other footprints (the shunt's is checked by eye only).")
+print("        The amplifier's row spacing (5.8 mm) was read off the drawing by eye: the figure is not tied to an edge in the text.")
 
 # ------------------------------------------------- bulk capacitors: how many, how loaded, how far away
 # Both currents are the lesson's, not worked out again here: 13.8 A RMS of ripple (the pulsing part of the bridge's

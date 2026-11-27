@@ -166,6 +166,13 @@ second maker's sheet was read (Murata refused).
 | 1 nF current filter (three) | KEMET C0603C102J5GACTU | Part number says C0G, 50 V, 5 %; the sheet was fetched but not opened: **unverified**. C0G is suggested because this capacitor sets a filter's speed. |
 | 15 nF current filter (three) | KEMET C0603C153K5RACTU (X7R, 50 V) or C0603C153J3GACTU (C0G, 25 V) | Both sheets fetched, not opened: **unverified**. The 50 V C0G version (…J5GACTU) came back empty: not found. |
 
+## 4b. Current amplifiers (added 2026-11-27)
+
+| Position | Proposed | Note |
+|---|---|---|
+| Current amplifier, one per phase (three) | TI INA240A1PWR, gain 20, TSSOP-8, reel of 2000 | Part number and "Active" status from the package table at the end of SBOS662C (read 2026-11-27). Stock and price not checked. Footprint drawn from TI's page 37 (`channel/footprints.py`). |
+| Its supply capacitor (three) | the 100 nF above | SBOS662C page 23 asks for 0.1 µF |
+
 ## 5. Regulator inductor and diode, thermistor, resistors
 
 | Position | Proposed | Facts read | Source | Alternate |

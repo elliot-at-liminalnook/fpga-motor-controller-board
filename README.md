@@ -69,6 +69,7 @@ the simulation must match.
 | 08 | [Dead time, and what the driver's overcurrent trip can and cannot do](sim/08_dead_time_and_overcurrent/README.md) | Done |
 | 09 | [Bus capacitors and ripple current](sim/09_bus_capacitors/README.md) | Done |
 | 10 | [Measuring current: when the board can, and when it cannot](sim/10_current_sensing/README.md) | Done |
+| 11 | [Measuring current in the motor wire: a reading at every speed](sim/11_inline_current_sensing/README.md) | Done |
 | - | The high-side problem: bootstrap supply | Planned, no number yet |
 
 ## Baseline

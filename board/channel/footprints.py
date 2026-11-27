@@ -2,7 +2,7 @@
 """Writes the project's own footprints into channel.pretty/. Run it again after changing a number here.
 
 A footprint is the copper pattern a part is soldered to. KiCad's library has thousands, but two of
-ours did not match the maker's drawing (../reviews/footprint-and-pin-review.md, findings 2 and 4):
+ours did not match the maker's drawing, and a third (the current amplifier's) was close but not TI's (../reviews/footprint-and-pin-review.md, findings 2 and 4):
 the MOSFET's was drawn for Infineon's package and the gate driver's for an Analog Devices one.
 These two follow TI's own "land pattern" (the maker's suggested footprint) instead.
 
@@ -21,6 +21,7 @@ import pathlib
 LIBRARY = pathlib.Path(__file__).parent / "channel.pretty"
 FET_NAME = "TI_Q5B_SON-8_5x6mm_P1.27mm"                       # for the CSD19532Q5B
 DRV_NAME = "QFN-48-1EP_7x7mm_P0.5mm_EP4.6x4.975mm_TI_RGZ0048L"  # for the DRV8353RS; layout.py looks for names starting "QFN-48"
+AMP_NAME = "TI_PW0008A_TSSOP-8_4.4x3mm_P0.65mm"               # for the INA240A1 current amplifiers
 
 # ---- CSD19532Q5B: TI SLPS414B page 9, section 7.2 "Recommended PCB Pattern"
 # The drawing shows the big drain pad on the left and pins 4..1 on the right. Here it is turned half
@@ -67,6 +68,18 @@ DRV_VIA_Y = (0.786, 0.786 + 1.45)   # p95: "(0.786) TYP" from the PAD centre lin
 DRV_PASTE = (1.28, 1.37)   # p96: "9X (1.28)" by "9X (1.37)"
 DRV_PASTE_PITCH = (1.48, 1.57)      # p96: "(1.48) TYP" and "(1.57) TYP", centred on the pad's own centre line
 DRV_BODY = 7.0             # p94: 6.9 to 7.1 both ways
+
+
+# ---- INA240A1PW: TI SBOS662C, package PW0008A. Land pattern page 37, stencil page 38, outline page 36.
+# KiCad's own TSSOP-8 (Package_SO) puts the rows 5.725 mm apart with 1.475 x 0.4 pads; TI's drawing says 5.8 and 1.5 x 0.45.
+AMP_PITCH = 0.65           # p37: "6X (0.65)"
+AMP_PAD_LONG = 1.5         # p37: "8X (1.5)"
+AMP_PAD_WIDE = 0.45        # p37: "8X (0.45)"
+AMP_PAD_RADIUS = 0.05      # p37: "(R0.05) TYP"
+AMP_ROW_TO_ROW = 5.8       # p37: "(5.8)", centre of one row of pads to the centre of the other (read on the drawing, by eye)
+AMP_BODY = (4.4, 3.0)      # p36: body 4.3 to 4.5 across the leads, 2.9 to 3.1 along them; nominal taken
+AMP_SPAN = 6.4             # p36: 6.2 to 6.6, lead tip to lead tip; nominal taken
+# p38: the stencil openings are the same 1.5 x 0.45 as the pads, so paste is printed on the whole pad.
 
 
 def f(v):
@@ -164,8 +177,20 @@ def driver():
                      reach, reach, DRV_BODY, DRV_BODY, pads)
 
 
+def amplifier():
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    round_corners = f"\t\t(roundrect_rratio {f(AMP_PAD_RADIUS / AMP_PAD_WIDE)})\n"
+    pads = ""
+    for i in range(4):          # pin 1 at the top left, 1 to 4 down the left, 5 to 8 up the right (p37)
+        along = (i - 1.5) * AMP_PITCH
+        pads += pad(1 + i, "smd", "roundrect", -AMP_ROW_TO_ROW / 2, along, AMP_PAD_LONG, AMP_PAD_WIDE, cu, round_corners)
+        pads += pad(8 - i, "smd", "roundrect", AMP_ROW_TO_ROW / 2, along, AMP_PAD_LONG, AMP_PAD_WIDE, cu, round_corners)
+    return footprint(AMP_NAME, "TI PW0008A, TSSOP-8, for the INA240A1. Land pattern: TI SBOS662C page 37, stencil page 38. Written by board/channel/footprints.py",
+                     AMP_ROW_TO_ROW / 2 + AMP_PAD_LONG / 2 + 0.25, AMP_BODY[1] / 2 + 0.25, AMP_BODY[0], AMP_BODY[1], pads)
+
+
 if __name__ == "__main__":
     LIBRARY.mkdir(exist_ok=True)
-    for name, body in ((FET_NAME, mosfet()), (DRV_NAME, driver())):
+    for name, body in ((FET_NAME, mosfet()), (DRV_NAME, driver()), (AMP_NAME, amplifier())):
         (LIBRARY / f"{name}.kicad_mod").write_text(body)
         print(f"wrote {LIBRARY.name}/{name}.kicad_mod")

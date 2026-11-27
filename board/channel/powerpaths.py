@@ -51,11 +51,16 @@ STEP = 0.1                               # mm between cuts
 # The measured state, recorded so that a change shows (a line passes when the board matches the record).
 # Before 2026-11-25 every island had 2.4 mm (2.2 in places) and warmed about 77 C at 60 A by the estimate below.
 # B was 4.8 until 2026-11-25: the shunts' sense tracks (decision 24) took 0.2 mm of its narrowest cut. Worse, and recorded as such.
-KNOWN_ISLAND_NECK = {"A": 4.8, "B": 4.6, "C": 3.8}     # mm of copper on the narrowest cut of each PH_x island on the back
+KNOWN_ISLAND_NECK = {"A": 4.1, "B": 4.1, "C": 3.7}     # mm of copper on the narrowest cut of each PH_x island on the back
+# Was 4.8, 4.6 and 3.8 until 2026-11-27. The ground vias now sit under the low-side source pads rather than at the
+# shunt, in 4 rows of 5 (column C: 5 across instead of 3, with a 1.2 mm bulge each side). The island is now 9 mm
+# long instead of 19.5, so its resistance fell from about 2.4 to 1.0 mOhm although the neck is narrower.
 KNOWN_ISLAND_FAILS = []                                # phases whose island is over the limits below: none now
-# Of each shunt's ground vias, how many have front copper of their own net on three sides or more. A signal track
-# passing close by cuts the ground fill away from one via in each column; that via carries little or nothing.
-KNOWN_SHUNT_VIAS = {"A": 20, "B": 20, "C": 22}         # Measured with the four-terminal shunt footprint (decision 24): A 20 of 21 drawn, C 22 of 22. Before that footprint: 19, 20, 19. A and B were drawn with 20, C with 21. Which via loses its front copper to a passing track shifts with the routing: C went from 20 to 19 when other changes were merged on 2026-11-25.
+# Vias joined to copper at both ends, per phase: (back island up into the shunt, shunt down to the motor island,
+# low-side source down to the ground layer). A signal track passing close by cuts the fill away from a via, which then
+# carries little or nothing. Recorded on 2026-11-27, when the shunt moved into the motor wire; until
+# then the shunt's ground pad had 20, 20 and 22 vias down to the ground layer.
+KNOWN_VIAS = {"A": (14, 17, 19), "B": (14, 16, 18), "C": (14, 16, 20)}     # of 16, 18 and 20 drawn: a passing track cuts the fill from a few
 
 ok = True
 
@@ -217,22 +222,30 @@ print(f"        copper at 100 C; outer layers 35 um, inner 17.5 um, via walls 25
 print(f"        one via, by hand: {RHO:.3g} ohm m x 1.6 mm / 0.0216 mm2 = {R_VIA * 1e3:.2f} mOhm")
 report(abs(R_VIA * 1e3 - RHO * 1.6e-3 / 0.0216e-6 * 1e3) < 0.02, f"via wall area pi x (0.15^2 - 0.125^2) = 0.0216 mm2; computed {WALL * 1e6:.4f} mm2")
 
-necks, fails, islands = {}, [], {}
+necks, fails, islands, counts = {}, [], {}, {}
+
+
+def vias_in(net, box, margin=0.0):
+    x0, y0, x1, y1 = box
+    return [v for v in VIAS if v.GetNetname() == net and x0 - margin <= mm(v.GetPosition().x) <= x1 + margin and y0 - margin <= mm(v.GetPosition().y) <= y1 + margin]
+
+
 for phase in "ABC":
     print(f"        Phase {phase}")
     fets = sorted((f for f in board.GetFootprints() if f.GetValue().startswith("CSD19532") and any(p.GetNetname() == f"PH_{phase}" for p in f.Pads())),
                   key=lambda f: f.GetPosition().y)
     high, low = fets
-    shunt = next(f for f in board.GetFootprints() if any(p.GetNetname() == f"SP_{phase}" for p in f.Pads()) and any(p.GetNetname() == "GND" for p in f.Pads())
-                 and "0.5m" in f.GetValue())
+    # Since 2026-11-27 the shunt sits in the motor wire: phase node on one pad, motor on the other (decisions.md, 25).
+    shunt = next(f for f in board.GetFootprints() if "0.5m" in f.GetValue() and any(p.GetNetname() == f"MOT_{phase}" for p in f.Pads()))
     motor = big_pad(by_value(f"MOTOR {phase}"))
     x = mm(low.GetPosition().x)
     hd, ld = pad_box(big_pad(high, "VBUS")), pad_box(big_pad(low, f"PH_{phase}"))
+    sp, sm = pad_box(big_pad(shunt, f"PH_{phase}")), pad_box(big_pad(shunt, f"MOT_{phase}"))
     total = 0.0
     # 1. battery pad to this column: the front band and the In2 plane side by side
     r, *_ = copper_link("battery + to the high-side drain (VBUS, front and In2)", "VBUS", ["F.Cu", "In2.Cu"], "x", pad_box(plus)[2], hd[0], 0.5, 49.5)
     total += r
-    vias = [v for v in VIAS if v.GetNetname() == "VBUS" and hd[0] <= mm(v.GetPosition().x) <= hd[2] and hd[1] <= mm(v.GetPosition().y) <= hd[3]]
+    vias = vias_in("VBUS", hd)
     total += via_link("In2 up to the drain pad", vias, sum(1 for v in vias if touches(v, "In2.Cu")))
     print(f"        high-side MOSFET, hot: {R_ON_HOT * 1e3:.1f} mOhm -> {900 * R_ON_HOT:.1f} W at 30 A, {3600 * R_ON_HOT:.1f} W at 60 A (thermal.py deals with this heat)")
     # 2. phase node on the front: high-side source pads down to the low-side drain pad
@@ -240,51 +253,54 @@ for phase in "ABC":
     if ld[1] - source_bottom > STEP:
         r, *_ = copper_link("high-side source to low-side drain (front)", f"PH_{phase}", ["F.Cu"], "y", source_bottom, ld[1], x - 3.6, x + 3.6)
         total += r
-    # 3. to the motor: through the heat vias, then down the island on the back
-    vias = [v for v in VIAS if v.GetNetname() == f"PH_{phase}" and ld[0] <= mm(v.GetPosition().x) <= ld[2] and ld[1] <= mm(v.GetPosition().y) <= ld[3]]
+    # 3. to the motor: through the heat vias, down the island on the back, up into the shunt, through it, down again
+    # into the motor island, and along that to the motor pad
+    vias = vias_in(f"PH_{phase}", ld)
     joined = sum(1 for v in vias if touches(v, "B.Cu"))
-    total_motor = via_link("drain pad through to the back island", vias, joined)
+    motor_path = via_link("drain pad through to the back island", vias, joined)
     report(joined >= 25, f"phase {phase}: all the heat vias that carry the motor's current are joined to the back island ({joined} of {len(vias)})")
-    r, area, widths, r30, r60 = copper_link("back island, MOSFET to motor pad", f"PH_{phase}", ["B.Cu"], "y", (ld[1] + ld[3]) / 2, pad_box(motor)[1], x - 6.0, x + 6.0)
+    up = vias_in(f"PH_{phase}", (x - 3.6, sp[1], x + 3.6, sp[3]))
+    r, area, widths, r30, r60 = copper_link("back island, MOSFET to the shunt", f"PH_{phase}", ["B.Cu"], "y", (ld[1] + ld[3]) / 2,
+                                           min(mm(v.GetPosition().y) for v in up), x - 6.0, x + 6.0)
     necks[phase] = widths["B.Cu"]
     islands[phase] = (r, r30, r60, area)
     if r30 > LIMIT_30 or r60 > LIMIT_60:
         fails.append(phase)
-    # 4. low side: source pads to the shunt, the shunt, its ground vias, the ground plane home
+    joined_up = sum(1 for v in up if touches(v, "B.Cu") and touches(v, "F.Cu", extra=[sp]))
+    motor_path += r + via_link("back island up into the shunt's phase-node pad", up, joined_up)
+    print(f"        shunt: {R_SHUNT * 1e3:.1f} mOhm -> {900 * R_SHUNT:.2f} W at 30 A, {3600 * R_SHUNT:.2f} W at 60 A (6 W part, ../bom.md)")
+    down = vias_in(f"MOT_{phase}", (x - 3.6, sm[1], x + 3.6, sm[3] + 1.0))
+    joined_down = sum(1 for v in down if touches(v, "F.Cu", extra=[sm]) and touches(v, "B.Cu"))
+    motor_path += via_link("shunt's motor pad down to the motor island", down, joined_down)
+    r, *_ = copper_link("back island, shunt to motor pad", f"MOT_{phase}", ["B.Cu"], "y", max(mm(v.GetPosition().y) for v in down),
+                        pad_box(motor)[1], x - 3.6, x + 3.6)
+    motor_path += r
+    print(f"        phase node to motor pad, copper and vias: {motor_path * 1e3:.2f} mOhm")
+    # 4. low side: source pads straight down to the ground layer, which carries the current home
     print(f"        low-side MOSFET, hot: {R_ON_HOT * 1e3:.1f} mOhm, as the high side")
-    sp = [p for p in low.Pads() if p.GetNetname() == f"SP_{phase}"]
-    s1, s2 = big_pad(shunt, f"SP_{phase}"), big_pad(shunt, "GND")
-    gap = pad_box(s1)[1] - max(pad_box(p)[3] for p in sp)
-    if gap > STEP:
-        r, *_ = copper_link("low-side source to shunt (front)", f"SP_{phase}", ["F.Cu"], "y", pad_box(s1)[1] - gap, pad_box(s1)[1], x - 3.6, x + 3.6)
-        total += r
-    else:
-        print(f"        low-side source pads to the shunt's pad: {max(gap, 0):.2f} mm apart, nothing to measure")
-    print(f"        shunt: {R_SHUNT * 1e3:.1f} mOhm -> {900 * R_SHUNT:.2f} W at 30 A, {3600 * R_SHUNT:.2f} W at 60 A (it is a 3 W part by its value in circuit.py; its datasheet was not read)")
-    sb = pad_box(s2)
-    vias = [v for v in VIAS if v.GetNetname() == "GND" and abs(mm(v.GetPosition().x) - (sb[0] + sb[2]) / 2) < 2.5 and sb[1] - 1.5 < mm(v.GetPosition().y) < sb[3] + 4.0]
-    joined = sum(1 for v in vias if touches(v, "F.Cu", extra=[pad_box(s2)]) and touches(v, "In1.Cu"))
-    total += via_link("shunt's ground pad down to the ground layer", vias, joined)
-    report(joined == KNOWN_SHUNT_VIAS[phase], f"phase {phase}: ground vias at the shunt with copper round them on the front and on the ground layer: "
-           f"{joined} of {len(vias)} (recorded: {KNOWN_SHUNT_VIAS[phase]})")
-    # the vias beyond the pad get their current through the front ground fill: how much of it is there?
-    last = max(mm(v.GetPosition().y) for v in vias)
-    xs = [mm(v.GetPosition().x) for v in vias]
-    cuts = [copper_on_cut("GND", "F.Cu", "x", sb[3] + 0.05 + i * 0.1, min(xs) - 0.3, max(xs) + 0.3) for i in range(max(1, int((last - sb[3]) / 0.1)))]
-    print(f"            front ground copper between the pad and the furthest row of vias: never less than {min(cuts):.1f} mm of the {max(xs) - min(xs) + 0.6:.1f} mm the vias span")
-    r, *_ = copper_link("ground layer back to battery - (In1 only)", "GND", ["In1.Cu"], "x", pad_box(minus)[2], sb[0], 0.5, 49.5)
+    src = [pad_box(p) for p in low.Pads() if p.GetNetname() == "GND"]
+    below = max(b[3] for b in src)
+    ground = vias_in("GND", (x - 3.6, below, x + 3.6, sp[1]))
+    joined_ground = sum(1 for v in ground if touches(v, "F.Cu", extra=src) and touches(v, "In1.Cu"))
+    total += via_link("low-side source down to the ground layer", ground, joined_ground)
+    counts[phase] = (joined_up, joined_down, joined_ground, len(up), len(down), len(ground))
+    r, *_ = copper_link("ground layer back to battery - (In1 only)", "GND", ["In1.Cu"], "x", pad_box(minus)[2], x - 3.6, 0.5, 49.5)
     total += r
-    print(f"        copper and vias of the battery loop, without MOSFETs and shunt: {total * 1e3:.2f} mOhm -> {900 * total:.2f} W at 30 A, {3600 * total:.2f} W at 60 A")
+    print(f"        copper and vias of the battery loop, without MOSFETs: {total * 1e3:.2f} mOhm -> {900 * total:.2f} W at 30 A, {3600 * total:.2f} W at 60 A")
+
+report(all(counts[p][:3] == KNOWN_VIAS[p] for p in "ABC"),
+       "vias joined to copper at both ends, (into the shunt, out of the shunt, low-side source to ground) per phase: "
+       + ", ".join(f"{p} {counts[p][:3]} of {counts[p][3:]}" for p in "ABC") + f" (recorded: {KNOWN_VIAS})")
 
 print("  Verdict")
-# hand calculation for phase A's island: a 7.2 mm strip, with a 3.4 mm stretch beside the ground vias
+# hand calculation for phase A's island: a 7.2 mm strip from the middle of the low-side drain pad (y 20.0) to the
+# first row of vias up into the shunt (y 29.1), with a 4.0 mm stretch (y 24.4 to 28.4: the four rows of ground vias,
+# each with its 0.3 mm hole and the 0.5 mm the fill keeps from it) where only the narrowest width is left.
 r, r30, r60, area = islands["A"]
-length = 39.5 - 19.95
-hand = RHO * ((length - 3.4) * 1e-3 / (7.2e-3 * T_OUTER) + 3.4e-3 / (necks["A"] * 1e-3 * T_OUTER))
-report(abs(r - hand) / hand < 0.15, f"back island A by hand: rho x ({length - 3.4:.1f} mm / 7.2 mm + 3.4 mm / {necks['A']:.1f} mm) / 35 um = {hand * 1e3:.2f} mOhm; "
+length, beside = 29.1 - 20.0, 4.0
+hand = RHO * ((length - beside) * 1e-3 / (7.2e-3 * T_OUTER) + beside * 1e-3 / (necks["A"] * 1e-3 * T_OUTER))
+report(abs(r - hand) / hand < 0.15, f"back island A by hand: rho x ({length - beside:.1f} mm / 7.2 mm + {beside:.1f} mm / {necks['A']:.1f} mm) / 35 um = {hand * 1e3:.2f} mOhm; "
        f"measured {r * 1e3:.2f} mOhm (within 15 %: the sloped ends of the wider part and the drilled holes are not in the hand figure)")
-hand_before = RHO * ((length - 3.4) * 1e-3 / (7.2e-3 * T_OUTER) + 3.4e-3 / (2.4e-3 * T_OUTER))
-print(f"        the same by hand with the 2.4 mm it had before: {hand_before * 1e3:.2f} mOhm (measured then: 2.41 to 2.43)")
 report(all(abs(necks[p] - KNOWN_ISLAND_NECK[p]) < 0.15 for p in "ABC"),
        "narrowest copper in each phase island on the back, mm: " + ", ".join(f"{p} {necks[p]:.1f}" for p in "ABC") + f" (recorded: {KNOWN_ISLAND_NECK})")
 others = [row for row in rows if not row[0].startswith("back island") and (row[3] > LIMIT_30 or row[4] > LIMIT_60)]

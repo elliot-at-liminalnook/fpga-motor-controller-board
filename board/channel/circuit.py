@@ -26,12 +26,14 @@ DS = {  # datasheets, cited by page in ../datasheet-log.md
     "ISO776x": "https://www.ti.com/lit/ds/symlink/iso7760.pdf",
     "SN74LVC1G66": "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf",
     "CSS2H-2512": "https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf",
+    "INA240": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
 }
 FP = {
     "R": "Resistor_SMD:R_0603_1608Metric", "C": "Capacitor_SMD:C_0603_1608Metric", "C0805": "Capacitor_SMD:C_0805_2012Metric",
     "C1210": "Capacitor_SMD:C_1210_3225Metric", "bulk": "Capacitor_SMD:CP_Elec_10x12.5", "shunt": "channel:Shunt_Bourns_CSS2H-2512_Kelvin",
     # These two are the project's own, in channel.pretty/, written by footprints.py from TI's land patterns. KiCad's nearest
     # (TDSON-8-1 and QFN-48-1EP_7x7mm_P0.5mm_EP5.15x5.15mm_ThermalVias) were drawn for other makers' packages and did not fit.
+    "amp": "channel:TI_PW0008A_TSSOP-8_4.4x3mm_P0.65mm",
     "fet": "channel:TI_Q5B_SON-8_5x6mm_P1.27mm", "drv": "channel:QFN-48-1EP_7x7mm_P0.5mm_EP4.6x4.975mm_TI_RGZ0048L",
     "adc": "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.675x1.675mm", "iso": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
     "sw": "Package_TO_SOT_SMD:SOT-23-5", "L": "Inductor_SMD:L_Bourns_SRN8040TA", "D": "Diode_SMD:D_SMA",
@@ -54,6 +56,7 @@ def symbol(lib_id):
                               "BST": "passive", "SW": "passive", "RCL": "passive", "RT/SD": "passive", "FB": "passive"},
                 "ADS7038": {"DECAP": "passive", "SDO": "tri"},   # its data output lets go of the line when not selected
                 "Shunt_Kelvin": {},
+                "INA240": {},
             }[name]
             SYMBOLS[lib_id] = schlib.generated_symbol(lib, name, HERE / "pins" / f"{name}.csv", special)
         else:
@@ -95,22 +98,25 @@ def C(group, value, a, b, footprint=FP["C"], note=""):
 
 # ---------------------------------------------------------------- power stage
 # Three half-bridges. In each, the high-side MOSFET joins the supply to the
-# motor wire, the low-side MOSFET joins the motor wire to ground through a
-# shunt (a very small resistor whose voltage tells us the current).
+# phase node, the low-side MOSFET joins the phase node to ground, and a shunt (a
+# very small resistor whose voltage tells us the current) joins the phase node
+# to the motor wire. The current is measured IN THE MOTOR WIRE ("in-line"), so it
+# can be read whichever MOSFET is on: ../decisions.md, 25, and sim/11.
 # Wires are soldered straight to large pads: one pad per wire, so each can sit where its copper is.
-for name, net in (("BUS +", "VBUS"), ("BUS -", "GND"), ("MOTOR A", "PH_A"), ("MOTOR B", "PH_B"), ("MOTOR C", "PH_C")):
+for name, net in (("BUS +", "VBUS"), ("BUS -", "GND"), ("MOTOR A", "MOT_A"), ("MOTOR B", "MOT_B"), ("MOTOR C", "MOT_C")):
     part("power", "J", "Connector_Generic:Conn_01x01", name, FP["wire"], by_number={"1": net}, note=name)
 for p in PHASES:
     fet = dict(lib_id="Transistor_FET:CSD19532Q5B", value="CSD19532Q5B", footprint=FP["fet"], datasheet=DS["CSD19532Q5B"])
     part("power", "Q", by_name={"D": "VBUS", "G": f"GH_{p}", "S": f"PH_{p}"}, note=f"high side {p}", **fet)
-    part("power", "Q", by_name={"D": f"PH_{p}", "G": f"GL_{p}", "S": f"SP_{p}"}, note=f"low side {p}", **fet)
-    # The shunt: Bourns CSS2H-2512R-L500F, 0.5 milliohm, 1 %, 6 W (proposed in ../bom.md section 1).
+    part("power", "Q", by_name={"D": f"PH_{p}", "G": f"GL_{p}", "S": "GND"}, note=f"low side {p}", **fet)
+    # The shunt: Bourns CSS2H-2512R-L500F, 0.5 milliohm, 1 %, 6 W (proposed in ../bom.md section 1). I+ is the
+    # phase node's side, so current flowing out to the motor reads positive.
     # Its symbol has four pins although the part has two terminals. I+ and I- carry the motor current. S+ and S-
     # are two copper fingers in the footprint that start at the inner edges of the solder pads; they have nets
     # of their own (SNS_P_, SNS_N_) that go only to the amplifier's two inputs. That way the amplifier measures
     # the shunt alone and not the power copper beside it ("Kelvin sensing": explained in footprints_shunt.py).
     part("power", "R", "channel:Shunt_Kelvin", "CSS2H-2512R-L500F 0.5m 1%", FP["shunt"], datasheet=DS["CSS2H-2512"],
-         by_name={"I+": f"SP_{p}", "I-": "GND", "S+": f"SNS_P_{p}", "S-": f"SNS_N_{p}"}, note=f"shunt {p}")
+         by_name={"I+": f"PH_{p}", "I-": f"MOT_{p}", "S+": f"SNS_P_{p}", "S-": f"SNS_N_{p}"}, note=f"shunt {p}")
     C("power", "2.2u 100V X7R", "VBUS", "GND", FP["C1210"], note=f"close to half-bridge {p}")
     C("power", "2.2u 100V X7R", "VBUS", "GND", FP["C1210"], note=f"close to half-bridge {p}")
 # Bulk capacitors: large cans across the battery supply that carry the ripple current (the pulsing part of what the
@@ -134,9 +140,15 @@ drv = {
     "SW": "BUCK_SW", "VCC": "BUCK_VCC", "BST": "BUCK_BST", "RCL": "BUCK_RCL", "RT/SD": "BUCK_RT", "FB": "BUCK_FB",
 }
 for p in PHASES:
-    drv.update({f"GH{p}": f"GH_{p}", f"SH{p}": f"PH_{p}", f"GL{p}": f"GL_{p}", f"SP{p}": f"SNS_P_{p}", f"SN{p}": f"SNS_N_{p}",
-                f"SO{p}": f"SO_{p}", f"INH{p}": f"INH_{p}", f"INL{p}": f"INL_{p}"})
-part("driver", "U", "channel:DRV8353RS", "DRV8353RS", FP["drv"], by_name=drv, datasheet=DS["DRV8353RS"], note="gate driver, current amplifiers, regulator")
+    # The driver's own current amplifiers are not used (the INA240s above replace them). Its datasheet says what to
+    # do then: "If the current shunt amplifier is unused, tie the SP pins to the common ground point of the external
+    # half-bridges" (SLVSDY6A, section 8.3.1.4.4, page 38). SPx is also where the low-side gate's current returns
+    # and the low-side VDS monitor's reference (same section), so ground is where the low-side sources are anyway.
+    # SNx to ground too: no reference, design decision (the datasheet says nothing about SNx when unused; grounded,
+    # the unused amplifier sees zero across its inputs). SOx is left open.
+    drv.update({f"GH{p}": f"GH_{p}", f"SH{p}": f"PH_{p}", f"GL{p}": f"GL_{p}", f"SP{p}": "GND", f"SN{p}": "GND",
+                f"SO{p}": None, f"INH{p}": f"INH_{p}", f"INL{p}": f"INL_{p}"})
+part("driver", "U", "channel:DRV8353RS", "DRV8353RS", FP["drv"], by_name=drv, datasheet=DS["DRV8353RS"], note="gate driver, current amplifiers, regulator")   # note kept: layout.py finds the part by it
 C("driver", "100n 100V", "VBUS", "GND", FP["C0805"], note="CVM1")
 C("driver", "10u 100V", "VBUS", "GND", FP["C1210"], note="CVM2")
 C("driver", "1u 16V", "VCP", "VBUS", note="CVCP")
@@ -175,7 +187,10 @@ for p in PHASES:
     part("sense", "U", by_number={"1": f"CURR_{p}", "2": f"CF_{p}", "4": "CURR_FILTER", "5": "+3V3", "3": "GND"}, note=f"current filter switch {p}", **SWITCH)
     C("sense", "15n", f"CF_{p}", "GND", note="switched in: slow setting")
     C("sense", "100n", "+3V3", "GND", note="decoupling")
-    R("sense", "56k", f"PH_{p}", f"SENS_{p}", note="phase voltage divider, upper")
+    # The motor wire's voltage, taken on the motor's side of the shunt. It differs from the phase node's by the
+    # shunt's drop, at most 30 mV at 60 A: 1.7 mV after the divider, about two converter steps. No reference,
+    # design decision (decisions.md, 25): the motor side is where the board has room for the track.
+    R("sense", "56k", f"MOT_{p}", f"SENS_{p}", note="phase voltage divider, upper")
     R("sense", "3.3k", f"SENS_{p}", "GND", note="phase voltage divider, lower")
     C("sense", "100n", f"SENS_{p}", f"PF_{p}", note="phase filter capacitor, switched")
     part("sense", "U", by_number={"1": f"PF_{p}", "2": "GND", "4": "PHASE_FILTER", "5": "+3V3", "3": "GND"}, note=f"phase filter switch {p}", **SWITCH)
@@ -200,7 +215,7 @@ C("sense", "100n", "FORCE", "GND", note="filter")
 adc = {"AVDD": "+3V3", "DVDD": "+3V3", "GND": "GND", "PAD": "GND", "SCLK": "SCLK", "SDI": "MOSI", "SDO": "MISO"}
 part("sense", "U", "channel:ADS7038", "ADS7038", FP["adc"], datasheet=DS["ADS7038"], note="converter 1: currents and voltages",
      by_name={**adc, "DECAP": "ADC1_DECAP", "CS": "CS_ADC", "AIN0": "CURR_A", "AIN1": "CURR_B", "AIN2": "CURR_C",
-              "AIN3": "SENS_A", "AIN4": "SENS_B", "AIN5": "SENS_C", "AIN6": "VBUS_SENSE", "AIN7": "TEMP_FET"})
+              "AIN3": "SENS_C", "AIN4": "SENS_B", "AIN5": "SENS_A", "AIN6": "VBUS_SENSE", "AIN7": "TEMP_FET"})
 part("sense", "U", "channel:ADS7038", "ADS7038", FP["adc"], datasheet=DS["ADS7038"], note="converter 2: motor temperature, force, spares",
      by_name={**adc, "DECAP": "ADC2_DECAP", "CS": "CS_ADC2", "AIN0": "TEMP_MOTOR", "AIN1": "FORCE", "AIN2": "GND", "AIN3": "GND",
               "AIN4": "GND", "AIN5": "GND", "AIN6": "GND", "AIN7": "GND"})
@@ -260,3 +275,16 @@ for i in range(2, BULK_CAPS):
 
 # Nets ERC cannot see a driver for: they come in through a connector, or out of a pin whose type we left neutral.
 POWER_FLAGS = ["VBUS", "GND", "+3V3", "+3V3_F", "GND_F"]
+
+# ---------------------------------------------------------------- current amplifiers
+# Added last (like the last three bulk capacitors) so that every part drawn before them keeps its name.
+for p in PHASES:
+    # The amplifier: TI INA240A1, gain 20 (SBOS662C, page 1 and table 5-1 on page 3). Its inputs may sit anywhere
+    # from -4 V to 80 V whatever its own supply (page 4, "Recommended Operating Conditions"), which is what lets it
+    # sit on the phase node as it swings between ground and the battery. IN+ goes to the phase node's side
+    # (table 6-1, page 3: "supply side of shunt"). REF1 to ground and REF2 to its supply put the output at half the
+    # supply for no current (section 8.4.3.2 and figure 8-6, page 14), so current either way can be read.
+    # NC is left open (table 6-1: "connect to ground or leave floating"). 100 nF beside VS (section 10.1, page 23).
+    part("sense", "U", "channel:INA240", "INA240A1", FP["amp"], datasheet=DS["INA240"], note=f"current amplifier {p}",
+         by_name={"IN+": f"SNS_P_{p}", "IN-": f"SNS_N_{p}", "GND": "GND", "VS": "+3V3", "REF1": "GND", "REF2": "+3V3", "OUT": f"SO_{p}", "NC": None})
+    C("sense", "100n", "+3V3", "GND", note=f"amplifier decoupling {p}")

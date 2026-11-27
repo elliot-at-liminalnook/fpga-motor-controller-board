@@ -6,23 +6,23 @@ in [features.md](features.md); choices made without asking are in
 [decisions.md](decisions.md); the channel itself is described in
 [channel/README.md](channel/README.md).
 
-Updated 2026-11-25, late evening.
+Updated 2026-11-27: current now measured in the motor wire.
 
 ## Where it stands
 
 | | |
 |---|---|
-| Parts | 114, all placed, all on one side |
-| Checks | 64 lines, all pass; every one shown able to fail by a planted fault (`channel/planted.py`, about 3.5 minutes) |
+| Parts | 120, all placed, all on one side |
+| Checks | 63 lines, all pass; every one shown able to fail by a planted fault (`channel/planted.py`, about 3.5 minutes) |
 | Nets | 90 |
 | Board | 154 by 50 mm, four layers |
 | Schematic check (ERC) | no errors |
-| Schematic against `circuit.py` | 401 pins, all as described |
+| Schematic against `circuit.py` | 425 pins, all as described |
 | Board check (DRC) | no errors |
 | Connections not routed | 0 |
 | Schematic against board | no differences |
 | JLCPCB, PCBWay, MacroFab | within every limit read, for all three |
-| Decoupling capacitors too far from their pin | 0 of 17 |
+| Decoupling capacitors too far from their pin | 0 of 23 |
 | Signal track over 2 mm with no plane under it | 0 stretches |
 | Heat vias joined to the back copper | 25 of 25 under each MOSFET |
 | Time to rebuild and check | about 45 s (`channel/loop.sh`); the full `make check` about 5 minutes |
@@ -34,6 +34,37 @@ project. That is not part of `make check`: it was run by hand.
 
 **Nothing here has been built.** "No errors" means the files are
 consistent and keep their clearances. It does not mean the board works.
+
+## Changed on 2026-11-27: current measured in the motor wire
+
+The owner decided it ([decisions.md](decisions.md), 25). Each shunt now
+sits between its phase node and the motor wire, read by its own TI
+INA240A1. [Lesson 11](../sim/11_inline_current_sensing/README.md) works
+out the numbers, and its checks pass.
+
+- **The top 30 % of the speed range can now be measured.** That was the
+  second item in "Found and not fixed" below. Every phase can be read at
+  every duty cycle, but only if the firmware reads each phase at
+  whichever centre of the PWM period is further from its own last
+  switching edge (`channel/firmware-notes.md`). Read only at the middle,
+  the limit comes back at about 75 % duty.
+- **Also settled:** the low-side gate current no longer returns along a
+  sense track. The driver's SPx pins go to ground, as its datasheet asks
+  when its amplifiers are unused.
+- **What it cost on the board:**
+  - six more parts;
+  - the back copper beside the low-side ground vias is 4.1, 4.1 and
+    3.7 mm at its narrowest, against 4.8, 4.6 and 3.8, though half as
+    long;
+  - one bulk capacitor is 0.4 mm further from a MOSFET;
+  - three hand-laid output lanes, and converter 1's phase-voltage
+    inputs now in the order C, B, A;
+  - one KiCad "copper sliver" warning, recorded in `check.py`: a
+    harmless wedge where two supply tracks meet.
+- **New thinnest margin:** the amplifier's inputs are rated to 80 V
+  working, against the 75 V braking ceiling.
+- **Owner's other choice the same day,** not designed yet: one serial
+  link per channel to a small logic chip that makes the PWM (decisions.md, 26).
 
 ## Found and fixed on 2026-11-25
 
@@ -96,9 +127,10 @@ consistent and keep their clearances. It does not mean the board works.
   part (Bourns CSS2H-2512R-L500F, footprint from its datasheet) with two
   thin sense fingers at the pads' inner edges on nets of their own, so
   a sense track can touch the power copper nowhere else (decisions.md,
-  24). Still open: the pairs run more than 1 mm apart for part of their
-  length, and the driver's positive sense pin also carries the low-side
-  gate's return current.
+  24). Both points left open here were settled on 2026-11-27: each
+  pair is now laid side by side by hand to its amplifier, and the
+  driver's sense pin no longer carries the low-side gate's return
+  current.
 
 ## Found and not fixed
 
@@ -113,17 +145,12 @@ lessons 07 to 09.
   held-still figure is the one that matters. `thermal.py` still prints
   its rougher 3 s, now marked as superseded. All of it is calculated from assumed heat capacities,
   none of it measured.
-- **Current cannot be measured reliably over the top 30 % of the speed
-  range.** A low-side shunt only carries current while its MOSFET is on,
-  and that window gets too short to settle and read.
-  [Lesson 10](../sim/10_current_sensing/README.md): about 7,100 rpm
-  reading three phases, 9,500 reading two, of 13,400. A different
-  switching pattern or in-line sensing (decision 3) would lift it. The
-  slow filter setting cannot be used for current at all.
 - **Four channels need more FPGA pins than the Tang Primer 25K has**
   (108 against 75, by Sipeed's page).
   [appendage/architecture.md](appendage/architecture.md) is a first
   proposal for the board that carries the channels, with options.
+  On 2026-11-27 the owner chose a serial link per channel
+  (decisions.md, 26). It is not designed yet.
 - **Far too little bulk capacitance.** Two electrolytic capacitors
   would each carry about 3.3 A of ripple against a rating near 0.45 A.
   [Lesson 09](../sim/09_bus_capacitors/README.md) proposes six hybrid

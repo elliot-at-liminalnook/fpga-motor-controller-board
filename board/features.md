@@ -78,7 +78,7 @@ optional. The choices inside each one are still open.
 | 1 | Three half-bridges: six MOSFETs that switch the motor's three wires | yes | | nothing | Lesson [01](../sim/01_half_bridge); the VESC copy's power stage, simulated | The largest and hottest part of the board |
 | 2 | Gate drivers: turn the FPGA's small signals into the push a MOSFET needs | yes | | nothing | Lesson [02](../sim/02_gate_drive) | Part choice sets dead time and protection |
 | 3 | Bus capacitors, input connector | yes | | nothing | The VESC copy's capacitor values | Tall parts; they set the board's height |
-| 4 | Current sensing on all three phases | yes | | nothing | The VESC copy's shunt, amplifier and filter, simulated | Three amplifiers; careful layout |
+| 4 | Current sensing on all three phases | yes | Method only: in the motor wire, by the owner on 2026-11-27 (decisions.md, 25) | schematic and board of the prototype channel; simulation in lesson [11](../sim/11_inline_current_sensing). Not built | The VESC copy's shunt, amplifier and filter, simulated; lessons [10](../sim/10_current_sensing) and [11](../sim/11_inline_current_sensing) | Three INA240 amplifiers and their capacitors; the current changes layer twice more at each shunt; the amplifiers' 80 V input rating against the 75 V ceiling |
 | 5 | Bus voltage sensing | yes | | nothing | The VESC copy's divider, checked by hand | Two resistors |
 | 6 | Supplies for the gate drivers and the logic | yes | | nothing | Nothing yet | One or two regulators; a noise source |
 | 7 | Overcurrent trip that works without the FPGA | yes | | nothing | Nothing yet | A comparator per phase, or one in the gate driver |

@@ -15,7 +15,9 @@ changed, and nothing was run to write it.
 
 ## What to take away
 
-- **26 decisions wait on you:** 13 large ones (section 2, in full) and
+- **Two answered on 2026-11-27:** item 1 (a serial link per channel)
+  and item 2 (current measured in the motor wire). 24 remain.
+- **26 decisions waited on you on 2026-11-25:** 13 large ones (section 2, in full) and
   13 small ones (the table at the end of section 2).
 - **The three that block the most other work:** how four channels fit
   on an FPGA board with too few pins (item 1); where the motor current
@@ -40,6 +42,10 @@ Ordered by how much other work each one holds up. Each has the same
 six lines. "Now" is what was done so that work could go on.
 
 ### 1. The FPGA board has too few pins for four channels. What gives?
+
+**The owner chose on 2026-11-27: one serial link per channel, to a small
+logic chip on the channel that makes the PWM locally** ([decisions.md](decisions.md),
+26). Not designed yet. What follows is the question as it was put.
 
 - **Question:** four fully wired channels need 108 FPGA pins and the
   Tang Primer 25K is said to offer 75, so which do we give up: wires,
@@ -74,6 +80,11 @@ six lines. "Now" is what was done so that work could go on.
   pins" and section 8, questions 1 to 3. features.md row R.
 
 ### 2. Where is the motor current measured?
+
+**Decided by the owner on 2026-11-27: in the motor wire, with an INA240
+per phase. Done on the board** ([decisions.md](decisions.md), 25;
+[lesson 11](../sim/11_inline_current_sensing/README.md)). What follows is
+the question as it was put.
 
 - **Question:** do we keep measuring current under the low-side MOSFET,
   or move the measurement into the motor wire?

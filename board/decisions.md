@@ -33,6 +33,9 @@ that day: see [datasheet-log.md](datasheet-log.md).
 
 ## 3. Where is the current measured?
 
+**Replaced on 2026-11-27 by entry 25, the owner's decision: in the motor
+wire.** What follows is the first choice, kept for the record.
+
 - **Chosen:** in the low side of each half-bridge, with a 0.5 mΩ shunt
   and the driver's built-in amplifiers.
 - **Also possible:** in line with each motor wire, with a dedicated
@@ -370,6 +373,91 @@ has a **default**: the level it takes when its input side has no power.
   well (`is_wide` in `layout.py` treats SP_ as carrying no current).
   Whether that track should be wider, shorter, or split from the
   amplifier's input needs the owner's decision and a calculation.
+  **Settled by entry 25:** the driver's amplifiers are no longer used,
+  and SPx now goes to ground, beside the low-side source.
+
+## 25. The motor current is measured in the motor wire (DECIDED BY THE OWNER, 2026-11-27)
+
+- **Chosen by the owner:** each shunt sits between its half-bridge's
+  phase node and the motor wire, read by its own TI INA240A1 amplifier.
+  The gate driver's amplifiers are no longer used.
+- **What was decided for the owner, inside that:**
+  - **Gain 20 (INA240A1) with the same 0.5 mΩ shunt.** 60 A gives
+    0.6 V. With the output centred on half the 3.3 V supply, it can read
+    from about −160 A to +145 A ([lesson 11](../sim/11_inline_current_sensing/README.md)),
+    so an overcurrent is still visible. The gain-50 part would reach
+    only about ±58 A, under the 60 A peak. One converter step is 81 mA.
+    No other shunt value was costed.
+  - **Mid-supply output from REF1 to ground and REF2 to the supply**
+    (SBOS662C section 8.4.3.2, figure 8-6, page 14). The converter
+    runs from the same 3.3 V, so supply drift moves both together. No
+    separate reference chip.
+  - **The driver's unused amplifier pins:** SPx to ground, as its
+    datasheet says (SLVSDY6A section 8.3.1.4.4, page 38). SNx to ground
+    too, with no reference: a design decision. SOx left open.
+  - **The phase voltage is now taken on the motor's side of the shunt,**
+    and both divider resistors sit beside the motor pad. Only the
+    divided-down voltage crosses the board, and the switching node's
+    track is a few millimetres long. The shunt's drop, at most 30 mV at
+    60 A, is about two converter steps after the divider. No reference,
+    design decision.
+  - **The amplifier's footprint is our own,** from TI's land pattern
+    (page 37). KiCad's TSSOP-8 is close but not the same: rows 5.725 mm
+    apart instead of 5.8, with pads 1.475 × 0.4 mm instead of 1.5 × 0.45.
+- **Also possible:** keeping the low-side shunts with "flat-bottom" PWM
+  (lesson 10: readings up to about 76 % of full voltage, no board
+  change); or measuring across the low-side MOSFET itself. Both leave
+  readings missing at the top of the speed range.
+- **Why:** lesson 10 found that a low-side shunt can't be read over the
+  top 30 % of the speed range. In the motor wire the current is there
+  all the time. Lesson 11 shows every phase can be read at every duty
+  cycle, as long as each phase is read at whichever centre of the PWM
+  period is further from its own last edge (see
+  `channel/firmware-notes.md`). It also matters for the board measuring
+  the motor by itself (features.md row A). The driver's shunt-based
+  trip could not be used with this shunt anyway (lesson 08).
+- **Costs:**
+  - **Parts:** three INA240A1 and three 100 nF capacitors per channel,
+    120 parts in all, up from 114.
+  - **Layout:** the shunt moved 3.3 mm down, and the motor pads 2 mm
+    down.
+    - The low-side MOSFETs' 20 ground vias now sit under their source
+      pads. The back copper island beside them narrowed from 4.8, 4.6
+      and 3.8 mm to 4.1, 4.1 and 3.7 mm. It is also half as long, so
+      its resistance fell from about 2.4 to 1.0 mΩ.
+    - The current changes layer twice more, through 16 vias into the
+      shunt and 18 out of it.
+    - One bulk capacitor moved 0.9 mm left. The farthest one is now
+      30.0 mm from a MOSFET, against 29.6 before.
+    - Two amplifier outputs, and the board thermistor's pull-up, could
+      only be routed after hand-laid lanes and moves (`layout.py`,
+      `amplifier_outputs`).
+    - Converter 1's inputs 3 and 5 swapped phases (A ↔ C) for the same
+      reason. The firmware must use the new order (see
+      `channel/firmware-notes.md`).
+  - **Margins:** the amplifier's inputs are rated to 80 V working and
+    90 V absolute. Against the 75 V braking ceiling (item 3 in
+    `questions.md`), that is the thinnest margin in the design.
+    Ringing above the bus is not modelled.
+  - **Heat:** the shunt now carries the phase current all the time:
+    0.9 W at 60 A turning, 1.8 W held still, against its 6 W rating.
+- **Not done:** the amplifier's supply decoupling is the datasheet's
+  100 nF, with no study of the 3.3 V rail's noise. Gain error and
+  offset are calculated but not measured. Nothing is built.
+
+## 26. The FPGA link: one serial link per channel (THE OWNER'S CHOICE, 2026-11-27, NOT DESIGNED YET)
+
+- **Chosen by the owner:** each channel gets a small logic chip of its
+  own. The FPGA talks to it over a serial link of about four wires, and
+  it makes the PWM locally. That replaces the 16 signal wires per
+  channel that `appendage/architecture.md` counted. Four channels would
+  then need about 30 FPGA pins (a rough figure, not worked out) instead
+  of 108.
+- **Not done:** everything. Which chip, which link, how the channel
+  fails safe when the link drops (a watchdog must switch the MOSFETs
+  off), how many isolator channels it saves, and the timing of a
+  current reading sent back over the link. The channel board still
+  has its 20-pin header.
 
 ## Not done
 
