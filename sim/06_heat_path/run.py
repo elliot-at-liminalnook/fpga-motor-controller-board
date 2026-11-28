@@ -5,12 +5,18 @@ One MOSFET's heat path, from its inside (the "junction") to the robot's
 frame, as a chain of thermal resistances with a heat capacity at each
 joint. The chain is integrated over time with scipy.
 
+The MOSFET is TI's CSD19536KTT, a D2PAK, since 2026-11-27. Until then it
+was the CSD19532Q5B, a 5 x 6 mm part; README.md keeps what this lesson
+found for that one.
+
   0. The figures copied from board/channel/thermal.py still give what
      that script prints.
   1. Steady junction temperature, three cases at 30 A.
   2. The time constant, two ways.
-  3. Steady at 30 A, then 60 A for N seconds, then back: the longest N,
-     with the motor turning and with it held still.
+  3. Steady at 30 A, then 60 A: where the junction settles, whether it
+     ever reaches 125 C, and how long it takes to get most of the way.
+     Then one case that does reach 125 C (a frame at 100 C), so the
+     search for the longest burst is still tested on a finite answer.
   4. The MOSFET alone, against its datasheet's transient curve. Not a
      pass or fail: it shows where the model is poor.
   5. A sensitivity table. Not checked.
@@ -36,17 +42,17 @@ THERMAL_PY = ROOT / "board" / "channel" / "thermal.py"
 
 # ---- Copied from board/channel/thermal.py, which prints and exits when
 # ---- imported. Check 0 fails if these stop reproducing what it prints.
-# From the MOSFET's datasheet: TI CSD19532Q5B, SLPS414B, revision B, May 2017.
-R_ON_25 = 4.9e-3  # ohm, maximum at 25 C with 10 V on the gate           [datasheet page 3]
-R_ON_HOT = 1.75  # times that at 125 C, read by eye from figure 8       [datasheet page 6]
-THETA_JC = 0.8  # C/W, junction to case, maximum                        [datasheet page 1]
-T_J_MAX = 150.0  # C, absolute maximum junction temperature             [datasheet page 1]
-Q_GD = 8.7e-9  # coulomb, gate-to-drain charge                          [datasheet page 1]
+# From the MOSFET's datasheet: TI CSD19536KTT, SLPS540C, revision C, May 2025.
+R_ON_25 = 2.4e-3  # ohm, maximum at 25 C with 10 V on the gate           [datasheet page 3, section 4.1]
+R_ON_HOT = 1.7  # times that at 125 C, read by eye from figure 4-8      [datasheet page 5, VGS = 10 V]
+THETA_JC = 0.4  # C/W, junction to case, maximum                        [datasheet page 3, section 4.2]
+T_J_MAX = 175.0  # C, absolute maximum junction temperature             [datasheet page 1]
+Q_GD = 17e-9  # coulomb, gate-to-drain charge, typical                  [datasheet page 3]
 # The board.
 V_BUS = 50.4  # V, 12 cells fully charged                               [owner's decision]
-N_VIAS = 25  # plated holes under each drain pad                        [board/channel/layout.py]
+N_VIAS = 90  # plated holes under each tab, 9 x 10                      [board/channel/layout.py]
 VIA_DRILL, BOARD_THICK = 0.3e-3, 1.6e-3  # m                            [board/channel/layout.py]
-ISLAND = 7.2e-3 * 5.6e-3  # m2, back copper island, high side           [board/channel/layout.py]
+ISLAND = 12e-3 * 13.5e-3  # m2, back copper per high-side MOSFET        [thermal.py ISLAND_HIGH, from layout.py]
 K_COPPER = 390.0  # W/m/K                                               [physical constant]
 T_J_LIMIT = 125.0  # C, our own limit                                   [design decision]
 # Assumed: no datasheet behind any of these.
@@ -55,55 +61,56 @@ PAD_THICK, PAD_K = 0.5e-3, 3.0  # m and W/m/K, the insulating pad       [assumed
 T_FRAME = 50.0  # C, the frame on a warm day                            [assumed]
 F_PWM = 20e3  # Hz, switching frequency                                 [assumed, placeholder]
 I_GATE = 0.3  # A, gate drive current setting                           [assumed setting]
-C_PACKAGE_COPIED = 5e-3 * 6e-3 * 1e-3 * 4.0e6  # J/C: 5 x 6 x 1 mm at 4 MJ/m3/C  [thermal.py's guess]
-C_BOARD = 7e-3 * 6e-3 * 1.6e-3 * 2.0e6  # J/C: the board under it, 2 MJ/m3/C  [assumed]
+# Heat capacities, as thermal.py has them: 2 MJ/m3/C for the package and the board, no measurement behind it.
+# The package is the D2PAK body, 10.16 x 9.15 x 4.55 mm nominal (datasheet page 13); the board is the
+# glass-epoxy under the tab land, 7.48 x 8.55 mm (datasheet page 14), 1.6 mm thick.
+C_PACKAGE = 10.16e-3 * 9.15e-3 * 4.55e-3 * 2.0e6  # J/C                 [assumed heat per volume]
+C_BOARD = 7.48e-3 * 8.55e-3 * 1.6e-3 * 2.0e6  # J/C                     [assumed heat per volume]
 
 # ---- New in this lesson.
 COPPER_HEAT = 3.45e6  # J/m3/C: 385 J/kg/C x 8960 kg/m3                 [physical constant]
 ISLAND_THICK = 35e-6  # m of copper on the back face                    [assumed, typical]
 C_ISLAND = ISLAND * ISLAND_THICK * COPPER_HEAT  # J/C
-# The package's heat capacity, as this lesson uses it. thermal.py's 4 MJ/m3/C
-# (kept above as C_PACKAGE_COPIED, for check 0 and the one-store rows) is more
-# than solid copper holds (3.45), and a package is mostly moulding plastic
-# and silicon around a thin copper frame, all of which hold less than
-# copper. 2 MJ/m3/C is the figure this file already uses for the board,
-# another mix of plastic and copper. No measurement or datasheet behind it.
-PACKAGE_HEAT = 2.0e6  # J/m3/C                                          [assumed]
-C_PACKAGE = 5e-3 * 6e-3 * 1e-3 * PACKAGE_HEAT  # J/C
 # Where the board's heat capacity hangs on the chain: half-way down the
 # holes.                                                [no reference, design decision]
 VIA_SPLIT = 0.5
-# On-resistance against temperature, as (C, times the 25 C value). Read by
-# eye from figure 8, datasheet page 6, and recorded in board/datasheet-log.md.
-# Used only for the one unchecked "follows temperature" line.
-R_ON_CURVE = ((25.0, 1.0), (75.0, 1.35), (125.0, 1.75), (150.0, 2.0))
-# The single-pulse line of figure 1, datasheet page 4, read by eye from the
-# page drawn at 400 dots per inch: (pulse length in s, share of 0.8 C/W).
-Z_CURVE = ((1e-3, 0.17), (10e-3, 0.6), (100e-3, 1.0), (1.0, 1.0))
+# On-resistance against temperature, as (C, times the 25 C value): the red
+# VGS = 10 V line of figure 4-8, datasheet page 5. Read from the page drawn
+# at 400 dots per inch by finding the line's pixels at each temperature;
+# that is reading by eye with a ruler, not data from TI. Used only for the
+# unchecked "follows temperature" lines.
+R_ON_CURVE = ((25.0, 1.0), (75.0, 1.30), (125.0, 1.69), (150.0, 1.89), (175.0, 2.11))
+# The single-pulse line of figure 4-1, datasheet page 4, read the same way:
+# (pulse length in s, share of 0.4 C/W).
+Z_CURVE = ((1e-3, 0.13), (10e-3, 0.33), (100e-3, 0.81), (1.0, 1.0))
 
 I_CONTINUOUS, I_PEAK = 30.0, 60.0  # A, phase current amplitude         [owner's decision]
 SHARE = 1 - math.exp(-1)  # 0.632: how far an exponential gets in one time constant
+MOST = 0.9  # check 3: the time to cover this share of the rise
 SETTLE = 200.0  # s: long enough for any case here to stop changing
+T_FRAME_HOT = 100.0  # C: check 3's case that does reach 125 C. Double the assumed frame, as in the table.
 
 # ---- Tolerances.
 TOL_STEADY = 0.001  # 0.1 %: nothing is approximated, only integrated
 TOL_TAU = 0.005  # 0.5 %: the same
-TOL_PULSE = 0.01  # 1 %: the search for N stops within 5 ms
 TOL_CURVE = 0.05  # 5 %: one side is a point read by eye off a printed curve
-TOL_ROUGH = 0.15  # 15 %: one exponential standing in for three. See README.md.
-TOL_SHORT = 0.03  # 3 %: the hand formula leaves out the island's small store. See README.md.
+TOL_TWO = 0.03  # 3 %: the hand formula leaves out the island's small store. See README.md.
 
 BASE = {"plating": PLATING, "pad_thick": PAD_THICK, "pad_k": PAD_K, "capacity": 1.0, "t_frame": T_FRAME}
 
 ok = True
 
 
-def check(name, sim, hand, tolerance, unit):
+def verdict(passed, text):
     global ok
+    ok &= bool(passed)
+    print(f"  {'PASS' if passed else 'FAIL'}  {text}")
+
+
+def check(name, sim, hand, tolerance, unit):
     err = abs(sim - hand) / abs(hand)
-    passed = err < tolerance
-    ok &= passed
-    print(f"  {'PASS' if passed else 'FAIL'}  {name:46s} sim {sim:8.3f}  hand {hand:8.3f} {unit:3s} diff {err:6.2%}  (tolerance {tolerance:.1%})")
+    verdict(err < tolerance,
+            f"{name:52s} sim {sim:8.3f}  hand {hand:8.3f} {unit:3s} diff {err:6.2%}  (tolerance {tolerance:.1%})")
 
 
 # ---------------------------------------------------------------- heat
@@ -112,7 +119,7 @@ def r_on_fixed(_t_junction):
 
 
 def r_on_follows(t_junction):
-    """Figure 8 as straight lines between the four points read from it."""
+    """Figure 4-8 as straight lines between the points read from it."""
     pts = R_ON_CURVE
     for (t0, f0), (t1, f1) in zip(pts, pts[1:]):
         if t_junction <= t1 or (t1, f1) == pts[-1]:
@@ -127,9 +134,9 @@ def heat_turning(amps, factor=R_ON_HOT):
     return (conduction + switching) / 2
 
 
-def heat_still(amps, share):
+def heat_still(amps, share, factor=R_ON_HOT):
     """Watts in one MOSFET, motor held still: steady current, no sine wave. thermal.py's figure."""
-    return amps**2 * R_ON_25 * R_ON_HOT * share
+    return amps**2 * R_ON_25 * factor * share
 
 
 # ---------------------------------------------------------------- the path
@@ -153,7 +160,7 @@ def spread_chain(p):
 
 def lumped_chain(p):
     """thermal.py's picture: one heat capacity at the junction, the whole path below it."""
-    return [sum(links(p))], [(C_PACKAGE_COPIED + C_BOARD) * p["capacity"]]
+    return [sum(links(p))], [(C_PACKAGE + C_BOARD) * p["capacity"]]
 
 
 def simulate(chain, t_cold, start, segments, step=0.01):
@@ -189,8 +196,11 @@ def settle(chain, t_cold, watts):
     return temp[:, -1]
 
 
-def longest_pulse(chain, t_cold, limit, heat_low, heat_high, resolution=0.005):
-    """Longest N for 'steady at heat_low, heat_high for N seconds, then back' with the junction never over limit."""
+def longest_pulse(chain, t_cold, limit, heat_low, heat_high, resolution=0.0002):
+    """Longest N for 'steady at heat_low, heat_high for N seconds, then back' with the junction never over limit.
+
+    Returns math.inf when even 120 s (many time constants) stays under the limit.
+    """
     start = settle(chain, t_cold, heat_low)
     if start[0] >= limit:
         return 0.0
@@ -208,8 +218,25 @@ def longest_pulse(chain, t_cold, limit, heat_low, heat_high, resolution=0.005):
     return low
 
 
+def time_to(chain, t_cold, target, heat_low, heat_high, length=60.0):
+    """Simulation: steady at heat_low, then heat_high; seconds until the junction reaches target (inf if never)."""
+    start = settle(chain, t_cold, heat_low)
+    t, temp = simulate(chain, t_cold, start, [(length, heat_high)], step=0.002)
+    above = np.nonzero(temp[0] >= target)[0]
+    if len(above) == 0:
+        return math.inf
+    i = above[0]
+    if i == 0:
+        return 0.0
+    return float(np.interp(target, temp[0, i - 1:i + 1], t[i - 1:i + 1]))
+
+
 def turning(amps, r_on=r_on_fixed):
     return lambda t_junction: heat_turning(amps, r_on(t_junction))
+
+
+def still(amps, share, r_on=r_on_fixed):
+    return lambda t_junction: heat_still(amps, share, r_on(t_junction))
 
 
 def constant(watts):
@@ -221,40 +248,35 @@ def seconds_text(n):
 
 
 # ---------------------------------------------------------------- 0. copies
-print("Lesson 06: the heat path as a resistor-capacitor chain")
+print("Lesson 06: the heat path as a resistor-capacitor chain (MOSFET: CSD19536KTT, D2PAK)")
 r_jc, r_via, r_pad = links(BASE)
 r_total = r_jc + r_via + r_pad
-c_lumped = C_PACKAGE_COPIED + C_BOARD
+c_lumped = C_PACKAGE + C_BOARD
 tau_lumped = r_total * c_lumped
 p30, p60 = heat_turning(I_CONTINUOUS), heat_turning(I_PEAK)
 p_shared, p_one = heat_still(I_CONTINUOUS, 0.5), heat_still(I_CONTINUOUS, 1.0)
+p60_shared, p60_one = heat_still(I_PEAK, 0.5), heat_still(I_PEAK, 1.0)
 hand_steady = {
     "30 A, motor turning": (p30, T_FRAME + p30 * r_total),
     "30 A, held still, shared by the pair": (p_shared, T_FRAME + p_shared * r_total),
     "30 A, held still, one MOSFET takes it all": (p_one, T_FRAME + p_one * r_total),
 }
-t_start, t_end = T_FRAME + p30 * r_total, T_FRAME + p60 * r_total
-
-
-def one_exponential(limit, tau):
-    """Seconds for a single RC curve from t_start towards t_end to reach limit."""
-    return -tau * math.log((t_end - limit) / (t_end - t_start))
-
-
-rough = {limit: one_exponential(limit, tau_lumped) for limit in (T_J_LIMIT, T_J_MAX)}
+hand_steady_60 = {
+    "60 A, motor turning": (p60, T_FRAME + p60 * r_total),
+    "60 A, held still, shared by the pair": (p60_shared, T_FRAME + p60_shared * r_total),
+    "60 A, held still, one MOSFET takes it all": (p60_one, T_FRAME + p60_one * r_total),
+}
 
 print("0. Do the copied figures still give what board/channel/thermal.py prints?")
 printed = subprocess.run([sys.executable, str(THERMAL_PY)], capture_output=True, text=True, timeout=30).stdout
-found = re.findall(r"-> (\d+) C \(limit", printed)
-found += re.findall(r"time constant is .* = ([\d.]+) s", printed)
-found += re.findall(r"passes 125 C after about ([\d.]+) s, and 150 C after about (\d+) s", printed)[0:1]
-found = [float(x) for group in found for x in (group if isinstance(group, tuple) else (group,))]
-mine = [t for _, t in hand_steady.values()] + [tau_lumped, rough[T_J_LIMIT], rough[T_J_MAX]]
-places = [0, 0, 0, 1, 1, 0]  # decimal places thermal.py prints each with
+found = [float(x) for x in re.findall(r"-> (\d+) C (?:steady )?\(limit", printed)]
+found += [float(x) for x in re.findall(r"x ([\d.]+) C/W -> \d+ C steady", printed)[:1]]
+mine = [t for _, t in hand_steady.values()] + [t for _, t in hand_steady_60.values()] + [r_total]
+places = [0, 0, 0, 0, 0, 0, 2]  # decimal places thermal.py prints each with
 same = len(found) == len(mine) and all(round(m, d) == f for m, f, d in zip(mine, found, places))
-ok &= same
-print(f"  {'PASS' if same else 'FAIL'}  copies give   " + "  ".join(f"{m:.{d}f}" for m, d in zip(mine, places)))
-print("        thermal.py prints " + "  ".join(f"{f:.{d}f}" for f, d in zip(found, places)) + "   (three C, then three s)")
+verdict(same, "copies give   " + "  ".join(f"{m:.{d}f}" for m, d in zip(mine, places)))
+print("        thermal.py prints " + "  ".join(f"{f:.{d}f}" for f, d in zip(found, places))
+      + "   (30 A: three C; 60 A: three C; then the path in C/W)")
 
 # ---------------------------------------------------------------- 1. steady
 print(f"1. Steady junction temperature, frame at {T_FRAME:.0f} C. Hand: frame + watts x {r_total:.2f} C/W")
@@ -288,25 +310,10 @@ t63_spread, area_spread = step_response(chain)
 check("capacities spread out: area time", area_spread, tau_spread, TOL_TAU, "s")
 print(f"        spread out, the time to 63.2 % is {t63_spread:.2f} s: not a single exponential, so this differs from the area time")
 
-# ---------------------------------------------------------------- 3. the 60 A pulse
-print(f"3. Steady at 30 A ({p30:.2f} W), then 60 A ({p60:.2f} W) for N seconds, then back. Longest N:")
-n_lumped = {lim: longest_pulse(lumped_chain(BASE), T_FRAME, lim, turning(30), turning(60)) for lim in (T_J_LIMIT, T_J_MAX)}
-n_spread = {lim: longest_pulse(chain, T_FRAME, lim, turning(30), turning(60)) for lim in (T_J_LIMIT, T_J_MAX)}
-n_follow = {lim: longest_pulse(chain, T_FRAME, lim, turning(30, r_on_follows), turning(60, r_on_follows)) for lim in (T_J_LIMIT, T_J_MAX)}
-for lim in (T_J_LIMIT, T_J_MAX):
-    check(f"all capacity at the junction, under {lim:.0f} C", n_lumped[lim], rough[lim], TOL_PULSE, "s")
-for lim in (T_J_LIMIT, T_J_MAX):
-    check(f"capacities spread out, under {lim:.0f} C", n_spread[lim], one_exponential(lim, tau_spread), TOL_ROUGH, "s")
-start_follow = settle(chain, T_FRAME, turning(30, r_on_follows))[0]
-print(f"        thermal.py's rough figure:          {rough[T_J_LIMIT]:.1f} s under 125 C, {rough[T_J_MAX]:.1f} s under 150 C")
-print(f"        this lesson, capacities spread out: {n_spread[T_J_LIMIT]:.1f} s under 125 C, {n_spread[T_J_MAX]:.1f} s under 150 C")
-print(f"        not checked: on-resistance following the junction (start {start_follow:.0f} C, not {t_start:.0f}):"
-      f" {seconds_text(n_follow[T_J_LIMIT])} under 125 C, {seconds_text(n_follow[T_J_MAX])} under 150 C")
 
-
-# ---- 3b. the same burst with the motor held still
-def two_store_time(limit, watts_before, watts_during):
-    """Hand figure: seconds for the junction to reach limit, by formula.
+# ---------------------------------------------------------------- 3. 60 A
+def two_store_time(target, watts_before, watts_during, t_frame=T_FRAME):
+    """Hand figure: seconds for the junction to reach target, by formula. math.inf if it never does.
 
     The chain with the island's store left out (it is 2 % of the total):
     two stores, so the junction follows the sum of two exponentials. Their
@@ -324,53 +331,89 @@ def two_store_time(limit, watts_before, watts_during):
     x1, x2 = step_w * (r1 + r_b), step_w * r_b  # how far below their final temperatures the two start
     k2 = (x2 - shape[0] * x1) / (shape[1] - shape[0])
     k1 = x1 - k2
-    final = T_FRAME + watts_during * r_total
+    final = t_frame + watts_during * r_total
+    if final <= target:
+        return math.inf  # the junction only approaches final, so it never gets to target
 
     def junction(t):
         return final + k1 * math.exp(rates[0] * t) + k2 * math.exp(rates[1] * t)
 
-    if junction(0.0) >= limit:
+    if junction(0.0) >= target:
         return 0.0
     low, high = 0.0, 120.0
     while high - low > 1e-6:
         mid = (low + high) / 2
-        low, high = (mid, high) if junction(mid) <= limit else (low, mid)
+        low, high = (mid, high) if junction(mid) <= target else (low, mid)
     return low
 
 
-print("   The same burst with the motor held still: 60 A steady in one winding, no sine wave.")
-print("        Hand: two stores (package, board) solved by formula. Simulation: all three stores, stepped.")
-still = {}
-STILL_CASES = [
-    ("shared by the pair", 0.5, "turning at 30 A", p30),
-    ("shared by the pair", 0.5, "held still at 30 A", p_shared),
-    ("one MOSFET takes it all", 1.0, "turning at 30 A", p30),
-    ("one MOSFET takes it all", 1.0, "held still at 30 A", p_one),
+print(f"3. Steady at 30 A, then 60 A and held there. Frame at {T_FRAME:.0f} C.")
+print("   a. Where the junction settles. Hand: frame + watts x path, as thermal.py.")
+steady_60 = {}
+for name, (watts, hand) in hand_steady_60.items():
+    sim = settle(chain, T_FRAME, constant(watts))[0]
+    steady_60[name] = sim
+    check(f"{name} ({watts:.2f} W)", sim, hand, TOL_STEADY, "C")
+
+print(f"   b. Does it ever pass {T_J_LIMIT:.0f} C? Hand: only if the steady figure above is over it.")
+print("      Simulation: the longest-burst search, which answers 'for ever' when 120 s of 60 A stays under.")
+print("      Both must give the same answer; no time is compared, because there is none.")
+CASES_60 = [
+    ("60 A, motor turning", "turning at 30 A", p30, p60),
+    ("60 A, held still, shared by the pair", "turning at 30 A", p30, p60_shared),
+    ("60 A, held still, shared by the pair", "held still at 30 A", p_shared, p60_shared),
+    ("60 A, held still, one MOSFET takes it all", "turning at 30 A", p30, p60_one),
+    ("60 A, held still, one MOSFET takes it all", "held still at 30 A", p_one, p60_one),
 ]
-for share_name, share, before_name, watts_before in STILL_CASES:
-    watts_during = heat_still(I_PEAK, share)
-    t_before = T_FRAME + watts_before * r_total
-    print(f"        60 A held still, {share_name} ({watts_during:.1f} W), after {before_name} ({t_before:.0f} C):")
+for name, before, w_before, w_during in CASES_60:
     for lim in (T_J_LIMIT, T_J_MAX):
-        hand = two_store_time(lim, watts_before, watts_during)
-        sim = longest_pulse(chain, T_FRAME, lim, constant(watts_before), constant(watts_during), resolution=0.0002)
-        still[(share, before_name, lim)] = sim
-        if hand == 0.0 or sim < 0.02:
-            # Too short to compare as a percentage, and far below where the model means anything (check 4).
-            same = (hand == 0.0 and sim == 0.0) or (hand < 0.02 and sim < 0.02)
-            ok &= same
-            what = "already over before the burst starts" if hand == 0.0 else "under 20 ms: treat as none"
-            print(f"  {'PASS' if same else 'FAIL'}  under {lim:.0f} C: sim {sim:.3f} s, hand {hand:.3f} s. {what}")
+        hand = two_store_time(lim, w_before, w_during)
+        sim = longest_pulse(chain, T_FRAME, lim, constant(w_before), constant(w_during))
+        both_never = math.isinf(hand) and math.isinf(sim)
+        if both_never:
+            verdict(True, f"{name}, after {before}: under {lim:.0f} C for ever (sim and hand agree)")
+        elif math.isinf(hand) or math.isinf(sim):
+            verdict(False, f"{name}, after {before}: under {lim:.0f} C: sim {seconds_text(sim)}, hand {seconds_text(hand)}")
         else:
-            check(f"under {lim:.0f} C", sim, hand, TOL_SHORT, "s")
-print(f"FINDING at 60 A the burst lasts {n_spread[T_J_LIMIT]:.1f} s under 125 C while the motor turns. Held still it lasts"
-      f" {still[(0.5, 'turning at 30 A', T_J_LIMIT)]:.2f} s with the heat shared"
-      f" ({still[(0.5, 'held still at 30 A', T_J_LIMIT)]:.2f} s if it was already holding 30 A still),"
-      f" and {still[(1.0, 'turning at 30 A', T_J_LIMIT)]:.2f} s if one MOSFET takes it all."
-      " Check 4 shows this model runs cool for bursts this short, so the real times are shorter still.")
+            check(f"{name}, after {before}, under {lim:.0f} C", sim, hand, TOL_TWO, "s")
+
+print(f"   c. How long to cover {MOST:.0%} of the way from the 30 A temperature to the 60 A one.")
+print("      The chain is linear (fixed on-resistance), so the share of the way covered at any moment is the same")
+print("      for every size of step: one time serves all five cases above. Checked on the largest step.")
+print("      Hand: two stores (package, board) solved by formula. Simulation: all three stores, stepped.")
+t_before = T_FRAME + p30 * r_total
+target = t_before + MOST * (p60_one - p30) * r_total
+hand = two_store_time(target, p30, p60_one)
+rise_time = time_to(chain, T_FRAME, target, constant(p30), constant(p60_one))
+check(f"one MOSFET held still, after turning ({t_before:.0f} -> {target:.0f} C)", rise_time, hand, TOL_TWO, "s")
+small = time_to(chain, T_FRAME, t_before + MOST * (p60 - p30) * r_total, constant(p30), constant(p60))
+check("the same share, turning at 60 A (smallest step)", small, rise_time, TOL_TAU, "s")
+
+print(f"   d. A case that does pass {T_J_LIMIT:.0f} C: the frame at {T_FRAME_HOT:.0f} C, 60 A held still, one MOSFET takes it all,")
+print("      after turning at 30 A. Here the longest burst is a finite time, so the search is tested on one.")
+hot_hand = two_store_time(T_J_LIMIT, p30, p60_one, t_frame=T_FRAME_HOT)
+hot_sim = longest_pulse(chain, T_FRAME_HOT, T_J_LIMIT, constant(p30), constant(p60_one))
+hot_steady = T_FRAME_HOT + p60_one * r_total
+check(f"under {T_J_LIMIT:.0f} C (steady would be {hot_steady:.0f} C)", hot_sim, hot_hand, TOL_TWO, "s")
+
+print("   Not checked: on-resistance following the junction (figure 4-8) instead of fixed at 1.7 times:")
+follow = {}
+for name, w_fn in (("60 A, motor turning", turning(I_PEAK, r_on_follows)),
+                   ("60 A, held still, one MOSFET takes it all", still(I_PEAK, 1.0, r_on_follows))):
+    follow[name] = settle(chain, T_FRAME, w_fn)[0]
+    print(f"        {name}: settles at {follow[name]:.0f} C (fixed 1.7: {steady_60[name]:.0f} C)")
+
+w = steady_60
+print(f"FINDING with the D2PAK and the frame at {T_FRAME:.0f} C, 60 A never passes {T_J_LIMIT:.0f} C, however long it lasts."
+      f" The junction settles at {w['60 A, motor turning']:.0f} C with the motor turning,"
+      f" {w['60 A, held still, shared by the pair']:.0f} C held still with the heat shared, and"
+      f" {w['60 A, held still, one MOSFET takes it all']:.0f} C if one MOSFET takes it all.")
+print(f"FINDING it gets {MOST:.0%} of the way there in about {rise_time:.1f} s, whichever case."
+      f" With the frame at {T_FRAME_HOT:.0f} C instead, one MOSFET held still at 60 A passes {T_J_LIMIT:.0f} C"
+      f" after {hot_sim:.1f} s.")
 
 # ---------------------------------------------------------------- 4. the datasheet's curve
-print("4. The MOSFET alone, case held at a fixed temperature: one heat capacity against datasheet figure 1")
+print("4. The MOSFET alone, case held at a fixed temperature: one heat capacity against datasheet figure 4-1")
 part = ([THETA_JC], [C_PACKAGE])
 print(f"        model: {C_PACKAGE:.2f} J/C behind {THETA_JC} C/W, time constant {THETA_JC * C_PACKAGE * 1e3:.0f} ms")
 model_z = {}
@@ -378,18 +421,20 @@ for pulse, curve in Z_CURVE:
     _, temp = simulate(part, 0.0, [0.0], [(pulse, constant(1.0))], step=pulse / 100)
     model_z[pulse] = temp[0, -1] / THETA_JC
     gap = abs(model_z[pulse] - curve) / curve
-    verdict = "agrees" if gap < TOL_CURVE else f"model is {curve / model_z[pulse]:.1f} times too low"
-    print(f"  INFO  {pulse * 1e3:6.0f} ms pulse: model reaches {model_z[pulse]:5.3f} of 0.8 C/W, the curve reads about {curve:.2f}: {verdict}")
+    word = "agrees" if gap < TOL_CURVE else f"model is {curve / model_z[pulse]:.1f} times too low"
+    print(f"  INFO  {pulse * 1e3:6.0f} ms pulse: model reaches {model_z[pulse]:5.3f} of {THETA_JC} C/W, the curve reads about {curve:.2f}: {word}")
 n_agree = sum(abs(model_z[p] - c) / c < TOL_CURVE for p, c in Z_CURVE)
-print(f"FINDING {n_agree} of {len(Z_CURVE)} points agree within {TOL_CURVE:.0%}, and the 1 s point cannot disagree: any single store has")
-print("        filled by then. One store is a poor model of the MOSFET for pulses under about a tenth of a")
-print("        second: the real junction heats faster. Not counted as a PASS or a FAIL. The curve was read by eye.")
+print(f"FINDING {n_agree} of {len(Z_CURVE)} points agree within {TOL_CURVE:.0%}. The real junction heats much faster than one store")
+print("        the size of the whole D2PAK: its silicon and the copper just under it fill first. That matters for")
+print("        bursts under about a second; it does not move the steady temperatures in check 3, which set the")
+print("        answer for this part. Not counted as a PASS or a FAIL. The curve was read off the drawn page.")
 
 # ---------------------------------------------------------------- 5. sensitivity
 print("5. Sensitivity: each assumed figure halved and doubled, the rest left alone. NOT checked.")
-print("        held still = 30 A, motor held still, steady junction temperature. 60 A = longest N as in check 3.")
-print(f"        {'':34s} {'path':>6s} {'still,':>7s} {'still,':>7s} {'60 A':>9s} {'60 A':>9s}")
-print(f"        {'':34s} {'C/W':>6s} {'shared':>7s} {'one':>7s} {'<125 C':>9s} {'<150 C':>9s}")
+print(f"        Steady junction temperature at 60 A, and the longest 60 A burst under {T_J_LIMIT:.0f} C held still with")
+print("        one MOSFET taking it all, starting from turning at 30 A.")
+print(f"        {'':34s} {'path':>6s} {'60 A':>8s} {'60 A':>8s} {'60 A':>8s} {'one,':>9s}")
+print(f"        {'':34s} {'C/W':>6s} {'turning':>8s} {'shared':>8s} {'one':>8s} {'<125 C':>9s}")
 ROWS = [
     ("plating", "hole plating", "{:.1f} um", 1e6),
     ("pad_thick", "pad thickness", "{:.2f} mm", 1e3),
@@ -402,51 +447,55 @@ ROWS = [
 def table_row(label, p):
     c = spread_chain(p)
     total = sum(c[0])
-    shared = settle(c, p["t_frame"], constant(p_shared))[0]
-    one = settle(c, p["t_frame"], constant(p_one))[0]
-    n = [longest_pulse(c, p["t_frame"], lim, turning(30), turning(60)) for lim in (T_J_LIMIT, T_J_MAX)]
-    print(f"        {label:34s} {total:6.1f} {shared:5.0f} C {one:5.0f} C {seconds_text(n[0]):>9s} {seconds_text(n[1]):>9s}")
-    return shared, n[0]
+    temps = [settle(c, p["t_frame"], constant(x))[0] for x in (p60, p60_shared, p60_one)]
+    n = longest_pulse(c, p["t_frame"], T_J_LIMIT, constant(p30), constant(p60_one), resolution=0.005)
+    print(f"        {label:34s} {total:6.2f} " + " ".join(f"{x:6.0f} C" for x in temps) + f" {seconds_text(n):>9s}")
+    return temps[2]
 
 
-base_shared, base_n = table_row("as assumed", BASE)
-swings = {}
+table = {"as assumed": table_row("as assumed", BASE)}
 for key, name, fmt, scale in ROWS:
-    results = []
     for factor in (0.5, 2.0):
         p = dict(BASE, **{key: BASE[key] * factor})
-        results.append(table_row(f"{name} {fmt.format(p[key] * scale)}", p))
-    swings[name] = (abs(results[0][0] - results[1][0]), abs(results[0][1] - results[1][1]))
-by_temp = sorted(swings, key=lambda k: -swings[k][0])
-print("        Swing in the held-still (shared) temperature between half and double, largest first:")
-print("        " + "; ".join(f"{k} {swings[k][0]:.0f} C" for k in by_temp))
+        label = f"{name} {fmt.format(p[key] * scale)}"
+        table[label] = table_row(label, p)
+over = [k for k, v in table.items() if v > T_J_LIMIT]
+print(f"FINDING of the assumed figures halved or doubled one at a time, {len(over)} push 60 A held still (one MOSFET)"
+      f" past {T_J_LIMIT:.0f} C: " + ("; ".join(f"{k} ({table[k]:.0f} C)" for k in over) if over else "none") + ".")
 
 # ---------------------------------------------------------------- the plot
-n150, n125 = n_spread[T_J_MAX], n_spread[T_J_LIMIT]
-lead, tail = 2.0, 14.0
-start = settle(chain, T_FRAME, turning(30))
-t, temp = simulate(chain, T_FRAME, start, [(lead, turning(30)), (n150, turning(60)), (tail, turning(30))], step=0.005)
+lead, burst, tail = 2.0, 25.0, 15.0
+start = settle(chain, T_FRAME, constant(p30))
+segments = [(lead, constant(p30)), (burst, constant(p60_one)), (tail, constant(p30))]
+t, temp = simulate(chain, T_FRAME, start, segments, step=0.01)
+start_f = settle(chain, T_FRAME, turning(I_CONTINUOUS, r_on_follows))
+t_f, temp_f = simulate(chain, T_FRAME, start_f, [(lead, turning(I_CONTINUOUS, r_on_follows)),
+                                                 (burst, still(I_PEAK, 1.0, r_on_follows)),
+                                                 (tail, turning(I_CONTINUOUS, r_on_follows))], step=0.01)
 t -= lead
+t_f -= lead
 fig, (top, bottom) = plt.subplots(2, 1, figsize=(10, 7.5), sharex=True, gridspec_kw={"height_ratios": [3, 1]})
 for row, label in zip(temp, ("junction and package", "board under the MOSFET", "back copper island")):
     top.plot(t, row, label=label)
-t_rough = np.linspace(0.0, n150, 200)
-top.plot(t_rough, t_end + (t_start - t_end) * np.exp(-t_rough / tau_lumped), "k--", lw=1, label="thermal.py: one capacity at the junction")
+top.plot(t_f, temp_f[0], c="tab:blue", ls="--", lw=1, label="junction, on-resistance following temperature (not checked)")
+t_rough = np.linspace(0.0, burst, 300)
+t_end = T_FRAME + p60_one * r_total
+top.plot(t_rough, t_end + (start[0] - t_end) * np.exp(-t_rough / tau_lumped), "k:", lw=1.2,
+         label="thermal.py's path with one heat store")
 top.axhline(T_J_MAX, c="tab:red", ls=":")
 top.axhline(T_J_LIMIT, c="tab:orange", ls=":")
 top.axhline(T_FRAME, c="gray", ls=":")
-top.text(n150 + tail, T_J_MAX + 1, "150 C: the datasheet's maximum", ha="right", fontsize=9)
-top.text(n150 + tail, T_J_LIMIT + 1, "125 C: our own limit", ha="right", fontsize=9)
-top.text(n150 + tail, T_FRAME + 1, "frame, held at 50 C", ha="right", fontsize=9)
-top.axvline(n125, c="tab:orange", lw=1)
-top.axvline(n150, c="tab:red", lw=1)
-top.annotate(f"125 C after {n125:.1f} s", (n125, T_J_LIMIT), (n125 + 1.2, 108), arrowprops={"arrowstyle": "->"}, fontsize=9)
-top.annotate(f"150 C after {n150:.1f} s:\nback to 30 A here", (n150, T_J_MAX), (n150 + 1.2, 136), arrowprops={"arrowstyle": "->"}, fontsize=9)
-top.set(ylabel="temperature (C)", title=f"Steady at 30 A, then 60 A for {n150:.1f} s, then back to 30 A (motor turning, high-side MOSFET)")
-top.legend(loc="center right", fontsize=9)
-watts = np.where((t >= 0) & (t < n150), p60, p30)
+right = burst + tail
+top.text(right, T_J_MAX - 6, "175 C: the datasheet's maximum", ha="right", fontsize=9)
+top.text(right, T_J_LIMIT + 2, "125 C: our own limit", ha="right", fontsize=9)
+top.text(right, T_FRAME - 6, "frame, held at 50 C", ha="right", fontsize=9)
+top.annotate(f"settles at {t_end:.0f} C", (burst, t_end), (burst - 9, t_end + 14), arrowprops={"arrowstyle": "->"}, fontsize=9)
+top.set(ylabel="temperature (C)", ylim=(40, 180),
+        title=f"Turning at 30 A, then 60 A held still in one MOSFET for {burst:.0f} s, then back (CSD19536KTT, high side)")
+top.legend(loc="upper left", fontsize=8)
+watts = np.where((t >= 0) & (t < burst), p60_one, p30)
 bottom.plot(t, watts, c="tab:red")
-bottom.set(ylabel="heat in the MOSFET (W)", xlabel="time since the current went to 60 A (s)", ylim=(0, 10))
+bottom.set(ylabel="heat in the MOSFET (W)", xlabel="time since the current went to 60 A (s)", ylim=(0, 20))
 fig.tight_layout()
 fig.savefig(HERE / "heat_path.png", dpi=110)
 

@@ -6,16 +6,16 @@ in [features.md](features.md); choices made without asking are in
 [decisions.md](decisions.md); the channel itself is described in
 [channel/README.md](channel/README.md).
 
-Updated 2026-11-27: current now measured in the motor wire.
+Updated 2026-11-27: the MOSFETs are now D2PAKs; current is measured in the motor wire.
 
 ## Where it stands
 
 | | |
 |---|---|
 | Parts | 120, all placed, all on one side |
-| Checks | 63 lines, all pass; every one shown able to fail by a planted fault (`channel/planted.py`, about 3.5 minutes) |
+| Checks | 76 lines, all pass; every one shown able to fail by a planted fault (`channel/planted.py`, about 6 minutes) |
 | Nets | 90 |
-| Board | 154 by 50 mm, four layers |
+| Board | 154 by 65 mm, four layers (154 by 50 until the D2PAKs) |
 | Schematic check (ERC) | no errors |
 | Schematic against `circuit.py` | 425 pins, all as described |
 | Board check (DRC) | no errors |
@@ -24,8 +24,8 @@ Updated 2026-11-27: current now measured in the motor wire.
 | JLCPCB, PCBWay, MacroFab | within every limit read, for all three |
 | Decoupling capacitors too far from their pin | 0 of 23 |
 | Signal track over 2 mm with no plane under it | 0 stretches |
-| Heat vias joined to the back copper | 25 of 25 under each MOSFET |
-| Time to rebuild and check | about 45 s (`channel/loop.sh`); the full `make check` about 5 minutes |
+| Heat vias joined to the back copper | 90 of 90 under each MOSFET (a D2PAK's tab) |
+| Time to rebuild and check | about 2.5 minutes (`channel/loop.sh`; the larger board takes longer to route); the full `make check` longer |
 
 The reference board (`sim/baseline_vesc6`) shares the router with this
 one. Rebuilt from its original at 21:59 on 2026-11-25 with the router as
@@ -34,6 +34,31 @@ project. That is not part of `make check`: it was run by hand.
 
 **Nothing here has been built.** "No errors" means the files are
 consistent and keep their clearances. It does not mean the board works.
+
+## Changed on 2026-11-27: the MOSFETs are D2PAKs
+
+The owner chose it ([decisions.md](decisions.md), 29), to make 60 A
+last longer. TI's CSD19536KTT replaces the CSD19532Q5B in all six
+places, on our own footprint drawn from TI's package drawing.
+
+- **60 A no longer runs out of time.** With the frame at 50 °C the
+  silicon settles at 67 °C with the motor turning, 76 °C held still,
+  and 102 °C if one MOSFET takes it all, under the 125 °C limit in every
+  case (`channel/thermal.py`, [lesson 06](../sim/06_heat_path/README.md)).
+  Before: about 1.3 s turning, a third of a second or less held still.
+  A frame at 100 °C, or half the assumed via plating, would push the
+  worst case past 125 °C again (lesson 06's sensitivity table).
+- **What it cost:**
+  - **the board is 15 mm taller** (154 × 65 mm, 30 % more area);
+  - **the power stage is upside down:** battery supply along the bottom,
+    motor pads along the top, so each gate pin faces the gate driver;
+  - **the gate driver runs hotter:** about 117 °C at 20 kHz by TI's own
+    method, against 96 °C before, with its thermal warning from 130 °C
+    (`channel/gatedrive.py`). About 27 kHz is the ceiling on those
+    assumptions;
+  - **switching edges are about twice as slow** at the same gate current,
+    so switching losses double (still a third of the conduction losses
+    at 60 A).
 
 ## Changed on 2026-11-27: current measured in the motor wire
 
@@ -139,14 +164,10 @@ out the numbers, and its checks pass.
 Listed worst first. Sources: the reviews in [reviews/](reviews/), and
 lessons 07 to 09.
 
-- **60 A lasts about 1.3 seconds with the motor turning, and a third of
-  a second or less with it held still.** The owner asked for "a few
-  seconds". [Lesson 06](../sim/06_heat_path/README.md), after a review
-  corrected it twice today (it first said 2 s and left out the held-still
-  case). A balancing robot spends much of its time nearly still, so the
-  held-still figure is the one that matters. `thermal.py` still prints
-  its rougher 3 s, now marked as superseded. All of it is calculated from assumed heat capacities,
-  none of it measured.
+- **Fixed on 2026-11-27 by the D2PAKs (decisions.md, 29):** 60 A lasted
+  about 1.3 seconds with the motor turning, and a third of a second or
+  less held still. It now settles under 125 °C in every case, on the
+  same assumed figures (see the section at the top).
 - **Four channels need more FPGA pins than the Tang Primer 25K has**
   (108 against 75, by Sipeed's page).
   [appendage/architecture.md](appendage/architecture.md) is a first
@@ -184,8 +205,9 @@ lessons 07 to 09.
 - **The heat calculation leaves out the solder mask** over the back
   islands, and uses an on-resistance factor read at 125 °C for a case
   that reaches 147 °C.
-- **The MOSFETs' solder paste sits over the 25 heat vias.** Solder may
-  run into the holes unless they are filled.
+- **The MOSFETs' solder paste sits over the 90 heat vias under each
+  tab.** Solder may run into the holes unless they are filled and capped
+  (decisions.md, 28, awaits the owner).
 - **One or two ground vias at each shunt** lose their front copper to a
   passing track. Recorded in `powerpaths.py`.
 - **Nine part names are not printed** for want of room (recorded in

@@ -18,8 +18,8 @@ built. The owner decides; section 8 lists the questions.
 4. **The stop line can reach every gate driver without the FPGA** with
    one logic gate per channel on the FPGA side. The channel itself does
    not change.
-5. **Two layouts are offered:** a column of four (214 by 200 mm, one
-   straight isolation barrier) and two by two (338 by 130 mm, a
+5. **Two layouts are offered:** a column of four (214 by 260 mm, one
+   straight isolation barrier) and two by two (338 by 160 mm, a
    U-shaped barrier). The first is recommended.
 
 The arithmetic is in [budget.py](budget.py). Run it from the project
@@ -458,11 +458,12 @@ All four channels the same way round, stacked on their long edges.
     | spine  | channel 4 ............ |iso|       |
       30 mm          154 mm                30 mm
 
-- **Size: 214 by 200 mm**, 428 cm².
-- **Barrier: one straight line**, 200 mm long, top to bottom.
+- **Size: 214 by 260 mm**, 556 cm² (214 by 200 until the channel grew to 65 mm tall
+  with its D2PAK MOSFETs on 2026-11-27: decisions.md, 29).
+- **Barrier: one straight line**, 260 mm long, top to bottom.
 - Spine down the left edge, battery entering at its middle.
 - Every channel is an exact copy. A three-motor board leaves the
-  bottom position empty or is cut 50 mm shorter.
+  bottom position empty or is cut 65 mm shorter.
 
 ### B. Two by two
 
@@ -470,8 +471,8 @@ Two channels on the left, two on the right turned half a turn, battery
 ends meeting at a spine in the middle. The FPGA strip runs along the
 top and down both outer edges.
 
-- **Size: 338 by 130 mm**, 439 cm².
-- **Barrier: a U**, about 540 mm long, with FPGA signals travelling up
+- **Size: 338 by 160 mm**, 541 cm² (338 by 130 before the D2PAKs).
+- **Barrier: a U**, about 600 mm long (two sides of 130 mm and the 338 mm top; about 540 before), with FPGA signals travelling up
   to 300 mm to reach the far channels.
 - Shortest supply copper: every channel touches the spine.
 - Long and narrow, which may suit an appendage better.
@@ -503,7 +504,7 @@ entry mostly pays for.
 
 **Not recorded.** `docs/reference/fabricators/limits.json` holds
 track, gap, hole and layer limits. It has no largest board size and no
-largest size for assembly. Both must be read before 214 by 200 mm is
+largest size for assembly. Both must be read before 214 by 260 mm is
 relied on.
 
 ---
@@ -740,7 +741,7 @@ Each has my recommended answer, the alternatives, and why.
    Alternative: size from a real stop, once a leg is designed.
    Why: all four channels at once would need 7 kW.
 
-10. **Column of four (214 by 200 mm) or two by two (338 by 130 mm)?**
+10. **Column of four (214 by 260 mm) or two by two (338 by 160 mm)?**
     Recommended: column of four.
     Why: one straight barrier. But only the owner knows the space
     along an appendage.

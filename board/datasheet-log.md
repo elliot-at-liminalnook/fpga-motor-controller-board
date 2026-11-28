@@ -10,7 +10,8 @@ project.
 | Tag | Part | Document | Revision | SHA-256 (first 16) |
 |---|---|---|---|---|
 | DRV | DRV8353RS gate driver | SLVSDY6A | A, June 2019 | 8bb3a1d29ec9ea07 |
-| FET | CSD19532Q5B MOSFET | SLPS414B | B, May 2017 | 353ce937cff0b719 |
+| FET | CSD19532Q5B MOSFET (on the board until 2026-11-27) | SLPS414B | B, May 2017 | 353ce937cff0b719 |
+| KTT | CSD19536KTT MOSFET, D2PAK (on the board since 2026-11-27, decisions.md 29) | SLPS540C | C, May 2025 (printed: "SLPS540C – MARCH 2015 – REVISED MAY 2025") | 19e1a9660fac8577 |
 | ADC | ADS7038 converter | SBAS979C | C, September 2024 | 0197fc134bb87990 |
 | ISO | ISO776x isolators | SLLSER1H | H, January 2024 | fc874e117ffefc48 |
 | SW | SN74LVC1G66 switch | SCES323R | R, September 2025 | see [the reference board's log](../sim/baseline_vesc6/datasheet-log.md) |
@@ -358,7 +359,33 @@ electrical table is measured with a 5 V supply. This board runs it from
 3.3 V, inside the allowed range. That its other figures hold at 3.3 V
 is **assumed, not read** ([lesson 11](../sim/11_inline_current_sensing/README.md)).
 
-### CSD19532Q5B, all six: the drain, pins 5 to 8
+### CSD19536KTT, all six (since 2026-11-27)
+
+| Pin | Name | Net, high side | Net, low side | Datasheet says | Where |
+|---|---|---|---|---|---|
+| 1 | G | GH_x | GL_x | Gate | KTT page 1, "Pin Out" |
+| 2 (the tab) | D | VBUS | PH_x | Drain. Page 1 calls the drain "Pin 2"; the package drawing numbers the tab "4" and says "Pin 2 and Pin 4 connected" | KTT page 1; page 13, note 3 |
+| 3 | S | PH_x | GND | Source | KTT page 1, "Pin Out" |
+
+KiCad has no symbol of its own for this part. `circuit.py` uses its
+generic `Transistor_FET:Q_NMOS_GDS`, whose pins are G 1, D 2, S 3
+(read from KiCad's library file on 2026-11-27). The footprint numbers
+the tab 2 so the two agree; pin 2's own stub has no land (page 14
+draws none).
+
+| Fact | Where |
+|---|---|
+| 100 V; 2.0 mΩ typical, 2.4 mΩ maximum with a 10 V gate at 100 A; gate charge 118 nC typical, 153 maximum (10 V); gate-to-drain 17 nC, gate-to-source 37 nC, to threshold 24 nC; gate resistance 1.4 Ω typical | KTT page 3, section 4.1 |
+| 0.4 °C/W junction to case, maximum | KTT page 3, section 4.2 |
+| Junction from −55 to 175 °C | KTT page 1, absolute maximum ratings |
+| On-resistance at 125 °C about 1.7 times its 25 °C value (10 V gate) | KTT page 5, figure 4-8, read by eye: the red curve lies between 1.6 and 1.8. Lesson 06 read the same curve from the page drawn at 400 dpi: 1.0 at 25 °C, 1.30 at 75, 1.69 at 125, 1.89 at 150, 2.11 at 175 |
+| Transient thermal impedance, single pulse, as a fraction of 0.4 °C/W: 0.13 at 1 ms, 0.33 at 10 ms, 0.81 at 100 ms, 1.0 at 1 s | KTT page 4, figure 4-1, read from the page drawn at 400 dpi (lesson 06, check 4) |
+| Body 9.05 to 9.25 mm along the leads, 10.06 to 10.26 across, 4.4 to 4.7 high; lead tip to body end 14.7 to 15.5 | KTT page 13 |
+| Land pattern: two leads 3.82 × 1.05 mm, 5.08 mm apart, centred 6.9 mm from the package centre line; tab 7.48 × 8.55 mm centred 3.4 mm the other side; corners R0.05 | KTT page 14. Used in [channel/footprints.py](channel/footprints.py), typed again in `check.py` section 6 |
+| Stencil: 42 openings of 0.97 × 0.95 mm on the tab, 6 columns at 1.17 mm and 7 rows at 1.15 mm, 60.5 % coverage; the first column 0.48 mm from the package centre line | KTT page 15 |
+| "Vias are optional depending on application ... It is recommended that vias under paste be filled, plugged or tented" | KTT page 14, note 6 |
+
+### CSD19532Q5B, all six: the drain, pins 5 to 8 (on the board until 2026-11-27)
 
 | Pin | Name | Net, high side | Net, low side | Datasheet says | Where |
 |---|---|---|---|---|---|

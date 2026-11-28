@@ -157,8 +157,12 @@ which the owner has not yet approved.
    |---|---|---|---|---|
    | 0x02 | Driver Control | 0x400 | OCP_ACT = 1 (a trip on one half-bridge shuts down all three); PWM_MODE = 00b (six separate commands) | 59, table 14 |
    | 0x03 | Gate Drive HS | 0x343 | LOCK = 011b (unlocked); IDRIVEP_HS = 0100b (300 mA); IDRIVEN_HS = 0011b (300 mA) | 60, table 15 |
-   | 0x04 | Gate Drive LS | 0x543 | CBC = 1; TDRIVE = 01b (1000 ns); IDRIVEP_LS = 0100b; IDRIVEN_LS = 0011b | 61, table 16 |
-   | 0x05 | OCP Control | 0x12A | TRETRY = 0; DEAD_TIME = 01b (100 ns); OCP_MODE = 00b (latched); OCP_DEG = 10b (4 µs); VDS_LVL = 1010b (0.7 V) | 62, table 17 |
+   | 0x04 | Gate Drive LS | 0x643 | CBC = 1; TDRIVE = 10b (2000 ns); IDRIVEP_LS = 0100b; IDRIVEN_LS = 0011b | 61, table 16 |
+   | 0x05 | OCP Control | 0x327 | TRETRY = 0; DEAD_TIME = 11b (400 ns); OCP_MODE = 00b (latched); OCP_DEG = 10b (4 µs); VDS_LVL = 0111b (0.4 V) | 62, table 17 |
+
+   Words 0x04 and 0x05 changed on 2026-11-27 for the D2PAK MOSFETs (decisions.md, 29; lesson 08 redone):
+   they were 0x543 (TDRIVE 1000 ns) and 0x12A (DEAD_TIME 100 ns, VDS_LVL 0.7 V). The larger gate takes longer
+   to fill and empty, and its lower on-resistance needs a lower short-circuit threshold.
    | 0x06 | CSA Control | no word given | LS_REF = 0 (the low-side VDS monitor measures from SHx to SPx, and SPx is now grounded beside the low-side source: DRV page 38). The driver's own amplifiers are no longer used (decisions.md, 25), so their gain does not matter. Since 2026-11-27 SPx and SNx are both grounded, so the shunt trip (DIS_SEN, SEN_LVL) sees nothing across them. What to write in the rest of the word has not been worked out from the datasheet | 63, table 18 |
 
    Lesson 08's take-away says "four registers" and its table has these
@@ -197,9 +201,10 @@ there).
 - **Limit the phase current to 60 A, from the measured current.**
   Why: nothing in the driver will do it.
   Numbers: 30 A all day, 60 A peak (phase current amplitude). With
-  VDS_LVL at 0.7 V the driver trips somewhere between 64 A (hot,
-  150 °C) and 192 A (cold), depending on temperature and the
-  individual part. The shunt trip's lowest setting is 500 A.
+  VDS_LVL at 0.4 V (since the D2PAKs, 2026-11-27) the driver's trip
+  clears the 66 A peak up to the MOSFET's 175 °C limit, and its latest
+  cold trip is about 220 A (lesson 08). It is a short-circuit trip, not
+  a current limit. The shunt trip's lowest setting is 500 A.
   Source: lesson 08, Part B, "VDS thresholds as currents" (DRV page
   16; table 17 page 62; FET page 3; FET page 6 figure 8, read by eye)
   and "The shunt trip" (DRV pages 16 and 51; table 18 page 63). Also
@@ -314,7 +319,7 @@ the only time the shunt carries the motor's current.
 
 ### Dead time
 
-- The driver adds its own: 100 ns once register 0x05 is written, plus
+- The driver adds its own: 400 ns once register 0x05 is written (100 ns until the D2PAKs, 2026-11-27), plus
   a handshake that waits for the other gate to go low (lesson 08,
   "The driver's handshake and dead time"; DRV pages 13, 36, 37; table
   17 page 62). How that combines with any dead time the logic adds is
@@ -442,9 +447,9 @@ The rest of this subsection is for the old low-side shunts:
 |---|---|---|
 | FPGA board unplugged or unpowered | Six switch commands LOW, ENABLE LOW: every MOSFET off, driver asleep. Three chip selects HIGH: no chip drives the data wire | Decision 19; `failsafe.py`; ISO table 7-2 page 29; DRV pages 30 and 53 |
 | FPGA powered but a pin not driven | An open isolator input gives the same default; pins 3 to 9 also have 10 kΩ to ground | Decision 19; `circuit.py` |
-| Both MOSFETs of a pair commanded on, or too little dead time | The driver waits for the other gate to go low (handshake), then adds 100 ns, once register 0x05 is written | Lesson 08, Part A; DRV pages 13, 36, 37 |
-| Short circuit | The driver sees the voltage across a MOSFET pass 0.7 V for 4 µs and shuts all three half-bridges down, gently, and keeps them off (latched). All of this only **after** registers 0x02 and 0x05 are written | Lesson 08, "Deglitch and what happens on a trip"; DRV pages 50, 51, 52; page 59 table 14 |
-| A gate that does not move within TDRIVE (1000 ns) | Reported as a fault | Lesson 08, "Recommended settings"; DRV page 37 |
+| Both MOSFETs of a pair commanded on, or too little dead time | The driver waits for the other gate to go low (handshake), then adds 400 ns, once register 0x05 is written | Lesson 08, Part A; DRV pages 13, 36, 37 |
+| Short circuit | The driver sees the voltage across a MOSFET pass 0.4 V for 4 µs and shuts all three half-bridges down, gently, and keeps them off (latched). All of this only **after** registers 0x02 and 0x05 are written | Lesson 08, "Deglitch and what happens on a trip"; DRV pages 50, 51, 52; page 59 table 14 |
+| A gate that does not move within TDRIVE (2000 ns) | Reported as a fault | Lesson 08, "Recommended settings"; DRV page 37 |
 | Power side dead | nFAULT_F reads LOW at the FPGA | Decision 19 |
 | RUN (the stop line) low or its cable broken | ENABLE forced low whatever the FPGA does; driver asleep within 1 ms; the motor coasts, it is not braked. **Proposal: the gate is on the appendage board, which does not exist yet** | architecture.md, section 6; DRV page 12 |
 | Bus over 68 V | A comparator pulls the stop line. **Proposal, no part chosen** | architecture.md, section 3 |
@@ -561,7 +566,9 @@ depends on them.
    - **Lesson 10 is the more careful one:** 03 and 05 feed the filter
      a signal that is always present, and with low-side shunts it is
      not (lessons-review.md, finding 6).
-7. **The driver's short-circuit setting, VDS_LVL.**
+7. **The driver's short-circuit setting, VDS_LVL.** Since 2026-11-27 (D2PAKs) lesson 08 recommends 0.4 V
+   (0111b, word 0x327 in section 3), checked against the 66 A peak (ripple included) up to 175 °C; what
+   follows was written for the old MOSFET and stays for the record.
    - Lesson 08: 0.7 V (1010b), which "clears 60 A up to the MOSFET's
      150 °C limit with 7 % to spare". It also notes the owner may
      prefer 0.6 V.

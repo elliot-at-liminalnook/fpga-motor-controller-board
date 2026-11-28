@@ -172,6 +172,11 @@ the question as it was put.
 
 ### 4. How long may 60 A last?
 
+**Answered by the owner's choice on 2026-11-27 of D2PAK MOSFETs** ([decisions.md](decisions.md),
+29): on the same assumed figures, 60 A now settles under 125 °C in every
+case, so it may last as long as the frame stays at 50 °C. What follows is
+the question as it was put.
+
 - **Question:** you decided "60 A peak for a few seconds"; can "a few"
   be 2, and under 1 when the motor is held still?
 - **Now:** the files use 2 seconds. The numbers behind it disagree:
@@ -336,6 +341,8 @@ the question as it was put.
 
 ### 10. The holes under the MOSFETs: filled or open?
 
+Since 2026-11-27 there are 90 holes under each D2PAK's tab, not 25 (decisions.md, 28 and 29).
+
 - **Question:** should the 25 heat holes under each MOSFET be filled,
   and should the back copper be bare where it meets the frame's pad?
 - **Now:** 25 open plated holes under each drain pad, with the
@@ -394,6 +401,9 @@ the question as it was put.
 
 ### 12. Which overcurrent trip setting?
 
+**Since the D2PAKs (2026-11-27) lesson 08 recommends 0.4 V**, which clears the 66 A peak (ripple included)
+up to the MOSFET's 175 °C limit. The figures below were for the old MOSFET; the choice is still yours.
+
 - **Question:** at what voltage across a MOSFET should the gate driver
   shut the bridge down by itself?
 - **Now:** lesson 08 recommends 0.7 V. The driver's power-on value
@@ -420,9 +430,10 @@ the question as it was put.
 - **Question:** what shape of board fits along an appendage?
 - **Now:** two estimates, nothing drawn.
 - **Alternatives:**
-  - A column of four: 214 by 200 mm, one straight isolation barrier
-    200 mm long, every channel an exact copy.
-  - Two by two: 338 by 130 mm, a U-shaped barrier about 540 mm long,
+  - A column of four: 214 by 260 mm, one straight isolation barrier
+    260 mm long, every channel an exact copy. (Both sizes grew on
+    2026-11-27 with the D2PAK MOSFETs: the channel is 65 mm tall, not 50.)
+  - Two by two: 338 by 160 mm, a U-shaped barrier about 600 mm long,
     FPGA signals up to 300 mm long, shortest supply copper.
 - **Recommendation (the file's):** the column. One straight barrier
   is easier to check. Only you know the space along an appendage.

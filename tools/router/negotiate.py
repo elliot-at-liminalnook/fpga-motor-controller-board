@@ -174,7 +174,9 @@ class Negotiator:
         """A function giving the pad's outline grown by `grow` mm, as exactly as boardlib.Grid can draw it: a round
         pad as a circle, an oval as a line with round ends, anything else as its bounding rectangle (never smaller
         than the pad). The rectangle alone made a 10 mm round pad's corners swallow a small pad beside it."""
-        x, y = bl.xy(pad.GetPosition())
+        # the copper's own centre: a pad's copper can be offset from its position (the drill), as on the ESP-12E
+        # module, by 0.7 mm; drawn round the position, the router's pad was 0.7 mm off (2026-11-27)
+        x, y = bl.xy(pad.ShapePos(pad.GetPrincipalLayer()))
         sx, sy = bl.mm(pad.GetSize().x), bl.mm(pad.GetSize().y)
         shape = pad.GetShape()
         if shape == pcbnew.PAD_SHAPE_CIRCLE:
@@ -726,5 +728,5 @@ def route_board(board, nets, layers, pitches=(0.1, 0.05), rounds=30, time_limit=
         if score == 0 or (time_limit is not None and time.time() - began > time_limit):
             break
     _, router, result = best
-    router.lay()
+    router.lay(skip=result["clashing"])     # a net still in conflict is left off: unconnected, not shorted to another
     return router, result

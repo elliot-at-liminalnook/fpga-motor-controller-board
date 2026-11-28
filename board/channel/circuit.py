@@ -22,6 +22,7 @@ PHASES = "ABC"
 DS = {  # datasheets, cited by page in ../datasheet-log.md
     "DRV8353RS": "https://www.ti.com/lit/ds/symlink/drv8353.pdf",
     "CSD19532Q5B": "https://www.ti.com/lit/ds/symlink/csd19532q5b.pdf",
+    "CSD19536KTT": "https://www.ti.com/lit/ds/symlink/csd19536ktt.pdf",
     "ADS7038": "https://www.ti.com/lit/ds/symlink/ads7038.pdf",
     "ISO776x": "https://www.ti.com/lit/ds/symlink/iso7760.pdf",
     "SN74LVC1G66": "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf",
@@ -30,13 +31,14 @@ DS = {  # datasheets, cited by page in ../datasheet-log.md
 }
 FP = {
     "R": "Resistor_SMD:R_0603_1608Metric", "C": "Capacitor_SMD:C_0603_1608Metric", "C0805": "Capacitor_SMD:C_0805_2012Metric",
-    "C1210": "Capacitor_SMD:C_1210_3225Metric", "bulk": "Capacitor_SMD:CP_Elec_10x12.5", "shunt": "channel:Shunt_Bourns_CSS2H-2512_Kelvin",
+    "C1210": "Capacitor_SMD:C_1210_3225Metric", "bulk": "channel:Panasonic_G16_CP_Elec_10x16.5", "shunt": "channel:Shunt_Bourns_CSS2H-2512_Kelvin",
     # These two are the project's own, in channel.pretty/, written by footprints.py from TI's land patterns. KiCad's nearest
     # (TDSON-8-1 and QFN-48-1EP_7x7mm_P0.5mm_EP5.15x5.15mm_ThermalVias) were drawn for other makers' packages and did not fit.
     "amp": "channel:TI_PW0008A_TSSOP-8_4.4x3mm_P0.65mm",
-    "fet": "channel:TI_Q5B_SON-8_5x6mm_P1.27mm", "drv": "channel:QFN-48-1EP_7x7mm_P0.5mm_EP4.6x4.975mm_TI_RGZ0048L",
-    "adc": "Package_DFN_QFN:QFN-16-1EP_3x3mm_P0.5mm_EP1.675x1.675mm", "iso": "Package_SO:SOIC-16W_7.5x10.3mm_P1.27mm",
-    "sw": "Package_TO_SOT_SMD:SOT-23-5", "L": "Inductor_SMD:L_Bourns_SRN8040TA", "D": "Diode_SMD:D_SMA",
+    "fet": "channel:TI_KTT0002A_TO-263-2_D2PAK", "drv": "channel:QFN-48-1EP_7x7mm_P0.5mm_EP4.6x4.975mm_TI_RGZ0048L",
+    # These three too, since 2026-11-27: KiCad's pads were up to 0.28 mm off TI's drawings (footprints.py says where).
+    "adc": "channel:TI_RTE0016C_WQFN-16_3x3mm_P0.5mm_EP1.68mm", "iso": "channel:TI_DW0016B_SOIC-16W_7.5x10.3mm_P1.27mm",
+    "sw": "channel:TI_DBV0005A_SOT-23-5", "L": "Inductor_SMD:L_Bourns_SRN8040TA", "D": "channel:onsemi_403D_SMA",
     "ntc": "Resistor_SMD:R_0603_1608Metric", "wire": "Connector_Wire:SolderWire-2.5sqmm_1x01_D2.4mm_OD3.6mm",
     "hdr20": "Connector_PinHeader_2.54mm:PinHeader_2x10_P2.54mm_Vertical", "hdr2": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
     "hdr3": "Connector_PinHeader_2.54mm:PinHeader_1x03_P2.54mm_Vertical",
@@ -106,7 +108,10 @@ def C(group, value, a, b, footprint=FP["C"], note=""):
 for name, net in (("BUS +", "VBUS"), ("BUS -", "GND"), ("MOTOR A", "MOT_A"), ("MOTOR B", "MOT_B"), ("MOTOR C", "MOT_C")):
     part("power", "J", "Connector_Generic:Conn_01x01", name, FP["wire"], by_number={"1": net}, note=name)
 for p in PHASES:
-    fet = dict(lib_id="Transistor_FET:CSD19532Q5B", value="CSD19532Q5B", footprint=FP["fet"], datasheet=DS["CSD19532Q5B"])
+    # TI CSD19536KTT in a D2PAK (TO-263), chosen 2026-11-27 so that 60 A can last (../decisions.md, 29): 2.4 mohm
+    # at most and 0.4 C/W junction to case (SLPS540C p1, p3), against 4.9 and 0.8 for the CSD19532Q5B it replaces.
+    # KiCad has no symbol of its own for it; its generic one numbers the pins G 1, D 2, S 3, as TI's pin-out (p1).
+    fet = dict(lib_id="Transistor_FET:Q_NMOS_GDS", value="CSD19536KTT", footprint=FP["fet"], datasheet=DS["CSD19536KTT"])
     part("power", "Q", by_name={"D": "VBUS", "G": f"GH_{p}", "S": f"PH_{p}"}, note=f"high side {p}", **fet)
     part("power", "Q", by_name={"D": f"PH_{p}", "G": f"GL_{p}", "S": "GND"}, note=f"low side {p}", **fet)
     # The shunt: Bourns CSS2H-2512R-L500F, 0.5 milliohm, 1 %, 6 W (proposed in ../bom.md section 1). I+ is the
@@ -121,13 +126,14 @@ for p in PHASES:
     C("power", "2.2u 100V X7R", "VBUS", "GND", FP["C1210"], note=f"close to half-bridge {p}")
 # Bulk capacitors: large cans across the battery supply that carry the ripple current (the pulsing part of what the
 # bridge draws, 20,000 times a second). sim/09_bus_capacitors found two ordinary electrolytics far too few and
-# recommends six Panasonic EEHZS1K101UV (100 uF, 80 V, a "hybrid" electrolytic with a conducting plastic inside).
+# recommends six Panasonic EEHZS1K101 (100 uF, 80 V, a "hybrid" electrolytic with a conducting plastic inside).
 # FIVE are drawn: that is how many fit on the 154 x 50 mm board (layout.py, BULK_SPOTS; check.py records the shortfall).
 # 80 V against the 75 V braking ceiling is the owner's open decision: ../decisions.md, entry 23.
-# The footprint is KiCad's for a 10 mm can and has NOT been compared with Panasonic's land pattern (../datasheet-log.md).
+# The UP (standard) version, with the project's own footprint from Panasonic's land drawing (footprints.py). Until
+# 2026-11-27 this was the UV ("vibration-proof", made on request) on KiCad's generic 10 mm footprint.
 BULK_CAPS = 5
 def bulk(note):
-    part("power", "C", "Device:C_Polarized", "100u 80V EEHZS1K101UV", FP["bulk"], by_number={"1": "VBUS", "2": "GND"}, note=note)
+    part("power", "C", "Device:C_Polarized", "100u 80V EEHZS1K101UP", FP["bulk"], by_number={"1": "VBUS", "2": "GND"}, note=note)
 for _ in range(2):
     bulk("bulk capacitor")
 # The other three are added at the end of this file, so that every part drawn before them keeps its name (C9, C10, ...).
@@ -169,8 +175,8 @@ R("driver", "237k", "BUCK_RT", "VBUS", note="sets on-time, about 100 kHz")
 # longest normal off-time (LM5008A, SNVS583H, page 15, "RCL"; off-time formula DRV8353, SLVSDY6A, page 49,
 # equation 9). 100 kOhm gave 2.4 us against the 9.3 us needed: sim/07_buck_regulator works it through.
 R("driver", "1.1M", "BUCK_RCL", "GND", note="current-limit off-time")
-part("driver", "D", "Device:D_Schottky", "100V 1A Schottky", FP["D"], by_number={"1": "BUCK_SW", "2": "GND"}, note="DSW")
-part("driver", "L", "Device:L", "330u 0.75A", FP["L"], by_number={"1": "BUCK_SW", "2": "BUCK_L"}, note="LSW")
+part("driver", "D", "Device:D_Schottky", "MBRA1H100T3G 100V 1A", FP["D"], by_number={"1": "BUCK_SW", "2": "GND"}, note="DSW")
+part("driver", "L", "Device:L", "SRN8040TA-331M 330u 0.75A", FP["L"], by_number={"1": "BUCK_SW", "2": "BUCK_L"}, note="LSW")
 R("driver", "3.24k", "BUCK_L", "BUCK_FB", note="feedback, upper")
 R("driver", "10k", "BUCK_FB", "GND", note="feedback, lower")
 R("driver", "1", "BUCK_L", "+3V3", note="ripple resistor: the regulator needs ripple to work, the 3.3 V rail does not want it")

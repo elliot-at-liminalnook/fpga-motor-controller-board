@@ -19,9 +19,15 @@ and nothing here has been soldered. Both footprints need the owner's eye before 
 import pathlib
 
 LIBRARY = pathlib.Path(__file__).parent / "channel.pretty"
-FET_NAME = "TI_Q5B_SON-8_5x6mm_P1.27mm"                       # for the CSD19532Q5B
+FET_NAME = "TI_Q5B_SON-8_5x6mm_P1.27mm"                       # for the CSD19532Q5B (kept, no longer on the board)
+D2PAK_NAME = "TI_KTT0002A_TO-263-2_D2PAK"                       # for the CSD19536KTT, the MOSFET since 2026-11-27 (decisions.md, 29)
 DRV_NAME = "QFN-48-1EP_7x7mm_P0.5mm_EP4.6x4.975mm_TI_RGZ0048L"  # for the DRV8353RS; layout.py looks for names starting "QFN-48"
 AMP_NAME = "TI_PW0008A_TSSOP-8_4.4x3mm_P0.65mm"               # for the INA240A1 current amplifiers
+ADC_NAME = "TI_RTE0016C_WQFN-16_3x3mm_P0.5mm_EP1.68mm"        # for the ADS7038 converters
+SW_NAME = "TI_DBV0005A_SOT-23-5"                               # for the SN74LVC1G66 switches
+ISO_NAME = "TI_DW0016B_SOIC-16W_7.5x10.3mm_P1.27mm"            # for the ISO7760 / ISO7761 isolators
+CAN_NAME = "Panasonic_G16_CP_Elec_10x16.5"                       # for the EEHZS1K101UP bulk capacitors
+DIODE_NAME = "onsemi_403D_SMA"                                   # for the MBRA1H100T3G regulator diode
 
 # ---- CSD19532Q5B: TI SLPS414B page 9, section 7.2 "Recommended PCB Pattern"
 # The drawing shows the big drain pad on the left and pins 4..1 on the right. Here it is turned half
@@ -50,6 +56,27 @@ FET_PASTE_OVERALL = 6.586           # p9: "(0.259) 6.586", first opening's edge 
 # TI SLPS414B page 8, section 7.1 "Q5B Package Dimensions" (the part itself, for the outline only)
 FET_BODY_E1 = 6.00         # p8: E1 nominal, lead tip to lead tip
 FET_BODY_D1 = 5.00         # p8: D1 nominal, across
+
+# ---- CSD19536KTT: TI SLPS540C, package KTT0002A (drawing 4222117/D 08/2025), PDF pages 13 to 15
+# Coordinates as on page 14's "Land pattern example": the two leads on the left, the tab on the right, x measured
+# from the package centre line "PKG" and y from the symmetry line. Pin 1 (gate) at the top, pin 3 (source) below.
+# The drawing numbers the tab "4". Page 1's pin-out calls the drain "Pin 2" and page 13, note 3 says "Pin 2 and Pin 4
+# connected": pin 2 is the stub of the middle lead, cut short and with no land. The tab is numbered "2" here, so that
+# KiCad's symbol (G 1, D 2, S 3) joins it to the drain.
+D2PAK_LEAD = (3.82, 1.05)      # p14: "2X (3.82)" along the lead, "2X (1.05)" across
+D2PAK_LEAD_X = -6.9            # p14: "(6.9)" from the leads' centre to PKG
+D2PAK_LEAD_PITCH = 5.08        # p14: "(5.08)" between the two leads
+D2PAK_TAB = (7.48, 8.55)       # p14: "(7.48)" by "(8.55)"
+D2PAK_TAB_X = 3.4              # p14: "(3.4)" from PKG to the tab's centre
+D2PAK_RADIUS = 0.05            # p14: "(R0.05) TYP", every land's corners
+D2PAK_PASTE = (0.97, 0.95)     # p15: "42X (0.97)" by "42X (0.95)", the tab's paste openings
+D2PAK_PASTE_PITCH = (1.17, 1.15)  # p15: "(1.17) TYP" across, "(1.15) TYP" down: 6 columns by 7 rows, 60.5 % coverage
+D2PAK_PASTE_FIRST_X = 0.48     # p15: "(0.48) TYP", PKG to the first column's centre (3.4 - 2.5 x 1.17 = 0.475)
+D2PAK_BODY = (9.15, 10.16)     # p13: 9.05 to 9.25 along the leads, 10.06 to 10.26 across; nominal taken
+D2PAK_SPAN = 15.1              # p13: 14.7 to 15.5, lead tip to the body's far end; nominal taken
+# Where the body sits on the land: no reference, design decision. The body's far end is put at the tab land's far end
+# (the exposed pad, p13 "7.48 / 7.08", reaches the body's end). Cross-check: the lead tips then fall 15.1 mm back,
+# at x = -7.96, inside the lead lands (which end at -8.81), leaving 0.85 mm of land for the solder's toe.
 
 # ---- DRV8353RS: TI SLVSDY6A page 95, "Example board layout", package RGZ0048L (drawing 4223465/B)
 DRV_PITCH = 0.5            # p95: "44X (0.5)"
@@ -81,6 +108,59 @@ AMP_BODY = (4.4, 3.0)      # p36: body 4.3 to 4.5 across the leads, 2.9 to 3.1 a
 AMP_SPAN = 6.4             # p36: 6.2 to 6.6, lead tip to lead tip; nominal taken
 # p38: the stencil openings are the same 1.5 x 0.45 as the pads, so paste is printed on the whole pad.
 
+# ---- ADS7038, package RTE0016C: TI SBAS979C (rev. C), outline page 83, land pattern page 84, stencil page 85
+# (drawing 4219117/B). Every land-pattern figure is in parentheses: TI calls them "for reference only". Read from the
+# drawings rendered at 250 dpi and checked against the text (tools: pdftoppm, pdftotext), 2026-11-27.
+ADC_PITCH = 0.5            # p84: "12X (0.5)"
+ADC_PAD_LONG = 0.6         # p84: "16X (0.6)"
+ADC_PAD_WIDE = 0.24        # p84: "16X (0.24)"
+ADC_ROW_TO_ROW = 2.8       # p84: "(2.8)", centre line of one row of pads to the opposite row, both ways
+ADC_EP = 1.68              # p84: exposed pad "(1.68)" square, centred; p83 gives the part's own as 1.68 +/- 0.07
+ADC_RADIUS = 0.05          # p84: "(R0.05)", all pad corners, the exposed pad's included
+ADC_EP_PASTE = 1.55        # p85: one square opening "(1.55)" on the exposed pad, 85 % of its area
+ADC_BODY = 3.0             # p83: 2.9 to 3.1 both ways
+# Not drawn here: the five optional 0.2 mm vias of p84, note 5. A hole in a pad lets solder run away from the joint;
+# the exposed pad reaches ground through layout.py's own via beside it instead.
+
+# ---- SN74LVC1G66, package DBV0005A: TI SCES323R (rev. R), outline page 34, land pattern page 35, stencil page 36
+# (drawing 4214839/K). Same reading as above.
+SW_PITCH = 0.95            # p35: "2X (0.95)"
+SW_PAD_LONG = 1.1          # p35: "5X (1.1)"
+SW_PAD_WIDE = 0.6          # p35: "5X (0.6)"
+SW_COLUMNS = 2.6           # p35: "(2.6)", centre line of the left pads to centre line of the right ones
+SW_RADIUS = 0.05           # p35: "(R0.05) TYP"
+SW_BODY = (1.6, 2.9)       # p34: body 1.45 to 1.75 wide, 2.75 to 3.05 long; nominal taken
+# p36: stencil openings the same as the pads. Pins 1, 2, 3 down the left, 4 bottom right, 5 top right (p34, p35).
+
+# ---- ISO7760 / ISO7761, package DW0016B: TI SLLSER1H (rev. H), outline page 46, land pattern page 47, stencil page 48.
+# Page 47 draws two patterns. This is the "IPC-7351 NOMINAL" one: 7.3 mm between the pad rows. The "HV / ISOLATION
+# OPTION" (8.1 mm) gains nothing here, because the board's own copper gap is 3 mm (layout.py, BARRIER_X), and its
+# shorter pads may not cover the lead's heel (page 46: foot up to 1.27 mm; worked out, not stated by TI).
+ISO_PITCH = 1.27           # p47: "14X (1.27)"
+ISO_PAD_LONG = 2.0         # p47: "16X (2)"
+ISO_PAD_WIDE = 0.6         # p47: "16X (0.6)"
+ISO_ROWS = 9.3             # p47: "(9.3)", pad centre to pad centre across the rows (measured on the drawing: centre to centre)
+ISO_RADIUS = 0.05          # p47: "(R0.05) TYP"
+ISO_BODY = (7.5, 10.3)     # p46: 7.4 to 7.6 across, 10.1 to 10.5 long; nominal taken
+# p48: stencil openings the same as the pads. Pins 1 to 8 down the left, 9 to 16 up the right (p47).
+
+# ---- Panasonic EEHZS1K101UP (ZSU series, 100 uF 80 V, case code G16). Dimensions: ZSU data sheet (ast-ind-156941,
+# 11 May 2026) page 1, G16 row. Land: Panasonic hybrid capacitor catalog (edition 2026.5), printed page 17
+# "Mounting specification - Land / Pad pattern", standard (not vibration-proof) G16. Read 2026-11-27.
+# The UP is the standard part; the UV ("vibration-proof", "available upon request") needs four extra support pads.
+CAN_GAP = 4.6              # p17: "a" 4.6, bare board between the two pads
+CAN_PAD_LONG = 4.1         # p17: "b" 4.1, along the capacitor's axis
+CAN_PAD_WIDE = 2.0         # p17: "c" 2.0
+CAN_PLATE = 10.3           # p1: "A, B" 10.3 +/- 0.2, the square plastic base plate
+CAN_HEIGHT = 16.5          # p1: "L" 16.5 +/- 0.3 for the UP (16.8 for the UV)
+
+# ---- onsemi MBRA1H100T3G, SMA (CASE 403D, issue J): datasheet MBRA1H100/D rev. 4, page 5, "RECOMMENDED MOUNTING FOOTPRINT".
+# Vishay's SS1H10 (doc 88747) asks for a gap of at most 1.88 mm, where onsemi's pads leave 2.00: the two makers'
+# drawings do not agree; this follows onsemi's, the part on the parts list.
+DIODE_PAD = 2.0            # p5: "2.000" by "2.000"
+DIODE_PITCH = 4.0          # p5: "4.000", pad centre to pad centre
+DIODE_BODY = (4.32, 2.6)   # p5: E and D, nominal. Pin 1 is the cathode (style 1).
+
 
 def f(v):
     return f"{v:.4f}".rstrip("0").rstrip(".")
@@ -105,11 +185,14 @@ def text(kind, value, y, layer):
             f'\t\t\t\t(thickness 0.15)\n\t\t\t)\n\t\t)\n\t)\n')
 
 
-def footprint(name, description, half_x, half_y, body_x, body_y, pads):
-    """The wrapper every footprint needs: names, the part's outline, the courtyard, a pin 1 mark."""
+def footprint(name, description, half_x, half_y, body_x, body_y, pads, shapes=None):
+    """The wrapper every footprint needs: names, the part's outline, the courtyard, a pin 1 mark.
+    A part that is not symmetric about its origin passes its own `shapes` (outline, courtyard, mark) instead."""
     out = f'(footprint "{name}"\n\t(version 20241229)\n\t(generator "board/channel/footprints.py")\n\t(layer "F.Cu")\n\t(descr "{description}")\n'
     out += text("Reference", "REF**", -half_y - 1.0, "F.SilkS") + text("Value", name, half_y + 1.0, "F.Fab")
     out += "\t(attr smd)\n"
+    if shapes is not None:
+        return out + shapes + pads + ")\n"
     out += box(-body_x / 2, -body_y / 2, body_x / 2, body_y / 2, "F.Fab", 0.1)             # the part itself
     out += box(-half_x, -half_y, half_x, half_y, "F.CrtYd", 0.05)                          # 0.25 mm outside copper and body
     out += line(-half_x, -half_y - 0.15, -half_x + 1.0, -half_y - 0.15, "F.SilkS", 0.12)   # a printed dash at the pin 1 corner
@@ -189,8 +272,89 @@ def amplifier():
                      AMP_ROW_TO_ROW / 2 + AMP_PAD_LONG / 2 + 0.25, AMP_BODY[1] / 2 + 0.25, AMP_BODY[0], AMP_BODY[1], pads)
 
 
+def converter():
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    corners = lambda wide: f"\t\t(roundrect_rratio {f(ADC_RADIUS / wide)})\n"
+    row, pads = ADC_ROW_TO_ROW / 2, ""
+    for i in range(4):          # pin 1 top left, counter-clockwise seen from the top (p84)
+        along = (i - 1.5) * ADC_PITCH
+        pads += pad(1 + i, "smd", "roundrect", -row, along, ADC_PAD_LONG, ADC_PAD_WIDE, cu, corners(ADC_PAD_WIDE))      # 1..4 down the left
+        pads += pad(5 + i, "smd", "roundrect", along, row, ADC_PAD_WIDE, ADC_PAD_LONG, cu, corners(ADC_PAD_WIDE))       # 5..8 along the bottom
+        pads += pad(9 + i, "smd", "roundrect", row, -along, ADC_PAD_LONG, ADC_PAD_WIDE, cu, corners(ADC_PAD_WIDE))      # 9..12 up the right
+        pads += pad(13 + i, "smd", "roundrect", -along, -row, ADC_PAD_WIDE, ADC_PAD_LONG, cu, corners(ADC_PAD_WIDE))    # 13..16 back along the top
+    pads += pad(17, "smd", "roundrect", 0, 0, ADC_EP, ADC_EP, ("F.Cu", "F.Mask"), corners(ADC_EP))
+    pads += pad("", "smd", "roundrect", 0, 0, ADC_EP_PASTE, ADC_EP_PASTE, ("F.Paste",), corners(ADC_EP_PASTE))
+    reach = row + ADC_PAD_LONG / 2 + 0.25
+    return footprint(ADC_NAME, "TI RTE0016C, 16-pin WQFN 3 x 3 mm, for the ADS7038. Land pattern: TI SBAS979C page 84, stencil page 85. Written by board/channel/footprints.py",
+                     reach, reach, ADC_BODY, ADC_BODY, pads)
+
+
+def switch():
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    corners = f"\t\t(roundrect_rratio {f(SW_RADIUS / SW_PAD_WIDE)})\n"
+    x, pads = SW_COLUMNS / 2, ""
+    for number, px, py in ((1, -x, -SW_PITCH), (2, -x, 0.0), (3, -x, SW_PITCH), (4, x, SW_PITCH), (5, x, -SW_PITCH)):
+        pads += pad(number, "smd", "roundrect", px, py, SW_PAD_LONG, SW_PAD_WIDE, cu, corners)
+    return footprint(SW_NAME, "TI DBV0005A, SOT-23-5, for the SN74LVC1G66. Land pattern: TI SCES323R page 35, stencil page 36. Written by board/channel/footprints.py",
+                     x + SW_PAD_LONG / 2 + 0.25, max(SW_PITCH + SW_PAD_WIDE / 2, SW_BODY[1] / 2) + 0.25, SW_BODY[0], SW_BODY[1], pads)
+
+
+def isolator():
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    corners = f"\t\t(roundrect_rratio {f(ISO_RADIUS / ISO_PAD_WIDE)})\n"
+    x, pads = ISO_ROWS / 2, ""
+    for i in range(8):
+        y = (i - 3.5) * ISO_PITCH
+        pads += pad(1 + i, "smd", "roundrect", -x, y, ISO_PAD_LONG, ISO_PAD_WIDE, cu, corners)      # 1..8 down the left
+        pads += pad(16 - i, "smd", "roundrect", x, y, ISO_PAD_LONG, ISO_PAD_WIDE, cu, corners)      # 9..16 up the right
+    return footprint(ISO_NAME, "TI DW0016B, 16-pin wide SOIC, for the ISO776x. Land pattern (IPC-7351 nominal): TI SLLSER1H page 47, stencil page 48. Written by board/channel/footprints.py",
+                     x + ISO_PAD_LONG / 2 + 0.25, ISO_BODY[1] / 2 + 0.25, ISO_BODY[0], ISO_BODY[1], pads)
+
+
+def can():
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    x = CAN_GAP / 2 + CAN_PAD_LONG / 2
+    pads = pad(1, "smd", "rect", -x, 0, CAN_PAD_LONG, CAN_PAD_WIDE, cu) + pad(2, "smd", "rect", x, 0, CAN_PAD_LONG, CAN_PAD_WIDE, cu)   # 1 is +
+    half = CAN_GAP / 2 + CAN_PAD_LONG + 0.25
+    return footprint(CAN_NAME, "Panasonic hybrid capacitor, case G16 (10 x 16.5 mm), for the EEHZS1K101UP. Land: Panasonic catalog 2026.5 page 17. Written by board/channel/footprints.py",
+                     half, CAN_PLATE / 2 + 0.25, CAN_PLATE, CAN_PLATE, pads)
+
+
+def diode():
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    pads = pad(1, "smd", "rect", -DIODE_PITCH / 2, 0, DIODE_PAD, DIODE_PAD, cu) + pad(2, "smd", "rect", DIODE_PITCH / 2, 0, DIODE_PAD, DIODE_PAD, cu)   # 1 is the cathode
+    return footprint(DIODE_NAME, "onsemi SMA (403D), for the MBRA1H100T3G. Land: onsemi MBRA1H100/D page 5. Written by board/channel/footprints.py",
+                     DIODE_PITCH / 2 + DIODE_PAD / 2 + 0.25, max(DIODE_PAD, DIODE_BODY[1]) / 2 + 0.25, DIODE_BODY[0], DIODE_BODY[1], pads)
+
+
+def d2pak():
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    corners = f"\t\t(roundrect_rratio {f(D2PAK_RADIUS / D2PAK_LEAD[1])})\n"
+    pads = pad(1, "smd", "roundrect", D2PAK_LEAD_X, -D2PAK_LEAD_PITCH / 2, *D2PAK_LEAD, cu, corners)    # gate
+    pads += pad(3, "smd", "roundrect", D2PAK_LEAD_X, D2PAK_LEAD_PITCH / 2, *D2PAK_LEAD, cu, corners)    # source
+    tab_corners = f"\t\t(roundrect_rratio {f(D2PAK_RADIUS / min(D2PAK_TAB))})\n"
+    pads += pad(2, "smd", "roundrect", D2PAK_TAB_X, 0, *D2PAK_TAB, ("F.Cu", "F.Mask"), tab_corners)       # drain (the tab)
+    assert abs(D2PAK_TAB_X - 2.5 * D2PAK_PASTE_PITCH[0] - D2PAK_PASTE_FIRST_X) < 0.01, "p15's paste grid should be centred on the tab"
+    paste_corners = f"\t\t(roundrect_rratio {f(D2PAK_RADIUS / min(D2PAK_PASTE))})\n"
+    for i in range(6):
+        for j in range(7):
+            pads += pad("", "smd", "roundrect", D2PAK_TAB_X + (i - 2.5) * D2PAK_PASTE_PITCH[0], (j - 3) * D2PAK_PASTE_PITCH[1],
+                        *D2PAK_PASTE, ("F.Paste",), paste_corners)
+    far = D2PAK_TAB_X + D2PAK_TAB[0] / 2
+    near = D2PAK_LEAD_X - D2PAK_LEAD[0] / 2
+    assert near < far - D2PAK_SPAN < near + D2PAK_LEAD[0], "the lead tips should land on the lead lands"
+    # This part is not symmetric about its origin, so its outline and courtyard are drawn here.
+    body = (far - D2PAK_BODY[0], -D2PAK_BODY[1] / 2, far, D2PAK_BODY[1] / 2)
+    yard = (near - 0.25, -max(D2PAK_BODY[1], D2PAK_TAB[1]) / 2 - 0.25, far + 0.25, max(D2PAK_BODY[1], D2PAK_TAB[1]) / 2 + 0.25)
+    shapes = box(*body, "F.Fab", 0.1) + box(*yard, "F.CrtYd", 0.05)
+    shapes += line(near, -D2PAK_LEAD_PITCH / 2 - D2PAK_LEAD[1] / 2 - 0.3, near + 1.5, -D2PAK_LEAD_PITCH / 2 - D2PAK_LEAD[1] / 2 - 0.3, "F.SilkS", 0.12)  # pin 1 mark
+    return footprint(D2PAK_NAME, "TI KTT0002A, TO-263 (D2PAK), for the CSD19536KTT. Land pattern: TI SLPS540C page 14, stencil page 15. Written by board/channel/footprints.py",
+                     0, yard[3], 0, 0, pads, shapes)
+
+
 if __name__ == "__main__":
     LIBRARY.mkdir(exist_ok=True)
-    for name, body in ((FET_NAME, mosfet()), (DRV_NAME, driver()), (AMP_NAME, amplifier())):
+    for name, body in ((FET_NAME, mosfet()), (D2PAK_NAME, d2pak()), (DRV_NAME, driver()), (AMP_NAME, amplifier()), (ADC_NAME, converter()), (SW_NAME, switch()),
+                       (ISO_NAME, isolator()), (CAN_NAME, can()), (DIODE_NAME, diode())):
         (LIBRARY / f"{name}.kicad_mod").write_text(body)
         print(f"wrote {LIBRARY.name}/{name}.kicad_mod")

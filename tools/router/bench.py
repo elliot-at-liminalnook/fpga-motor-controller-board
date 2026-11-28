@@ -29,6 +29,9 @@ import time
 from pathlib import Path
 
 ROOT = Path.home() / "Datasets"
+# Freerouting (github.com/freerouting/freerouting, GPL-3.0), release v2.6.0, the Linux command-line build: downloaded on
+# 2026-11-27 with the owner's permission, sha256 dafccebd...c4ca9ab5 checked against the release's checksums file.
+FREEROUTING = ROOT / "tools" / "freerouting" / "freerouting-cli"
 COPPER_ERRORS = {"clearance", "shorting_items", "tracks_crossing", "hole_clearance", "copper_edge_clearance",
                  "via_hole_too_small", "hole_to_hole", "track_width", "annular_width", "solder_mask_bridge"}
 
@@ -47,7 +50,7 @@ def one(name, args):
     # the others carry on (a cap on the whole run stopped it all on 2026-11-27).
     cap = ["systemd-run", "--user", "--scope", "-q", "-p", f"MemoryMax={args.board_memory}M", "-p", "MemorySwapMax=0"]
     cmd = cap + [sys.executable, "-I", __file__, "--worker", name, "--pitch", str(args.pitch), "--rounds", str(args.rounds), "--out", args.out,
-           "--reroute", args.reroute, "--timeout", str(args.timeout)] + (["--keep"] if args.keep else [])
+           "--reroute", args.reroute, "--timeout", str(args.timeout), "--router", args.router] + (["--keep"] if args.keep else [])
     began = time.time()
     try:
         r = subprocess.run(cmd, capture_output=True, text=True, timeout=args.timeout)
@@ -60,6 +63,26 @@ def one(name, args):
         return {"name": name, "error": (tail or ["no output"])[-1][:300], "seconds": time.time() - began}
     except subprocess.TimeoutExpired:
         return {"name": name, "error": f"timed out after {args.timeout} s", "seconds": time.time() - began}
+
+
+def freerouting(board, stem, args):
+    """Route the board with Freerouting instead: KiCad writes it out as a Specctra design (.dsn), Freerouting routes it
+    and writes a session (.ses), KiCad reads the tracks back. One thread for its optimiser, so that each router has
+    one processor core, and the time left of this board's limit. Returns a result in negotiate.route_board's shape;
+    "rounds" is Freerouting's own count of passes, from its log."""
+    import pcbnew
+    import re
+    dsn, ses = Path(f"{stem}.dsn"), Path(f"{stem}.ses")
+    if not pcbnew.ExportSpecctraDSN(board, str(dsn)):
+        raise RuntimeError("KiCad could not write the Specctra design")
+    run = subprocess.run([str(FREEROUTING), "-de", str(dsn), "-do", str(ses), "-mt", "1"], capture_output=True, text=True,
+                         timeout=max(10, args.timeout * 0.8))
+    if not ses.exists():
+        raise RuntimeError("Freerouting wrote no session: " + (run.stdout.strip().splitlines() or ["(nothing)"])[-1][-200:])
+    if not pcbnew.ImportSpecctraSES(board, str(ses)):
+        raise RuntimeError("KiCad could not read Freerouting's session")
+    passes = re.findall(r"pass #?(\d+)", run.stdout, flags=re.I)
+    return {"rounds": int(passes[-1]) if passes else 0, "pitch": 0.0, "clashing": [], "no_path": 0}
 
 
 def strip_copper(text):
@@ -150,8 +173,12 @@ def worker(name, args):
     classes = net_class_clearances(src.read_text())
     net_clearance = {n: max([mm(p.GetOwnClearance(p.GetPrincipalLayer())) for p in ps] + [classes.get(n, 0.0)]) for n, ps in nets.items()}
     began = time.time()
+    if args.router == "freerouting":
+        result = freerouting(board, out / name, args)
+    else:
+        result = None
     pitches = (args.pitch, args.pitch / 2)
-    router, result = negotiate.route_board(board, nets, layers, pitches=pitches, rounds=args.rounds, time_limit=args.timeout * 0.6,
+    router, result = (None, result) if result is not None else negotiate.route_board(board, nets, layers, pitches=pitches, rounds=args.rounds, time_limit=args.timeout * 0.6,
                                            log=lambda m: print(m, file=sys.stderr), width=width, clearance=clearance, via=via,
                                            drill=drill, edge_clearance=edge, net_clearance=net_clearance, hole_clearance=hole,
                                            min_width=min(narrowest, width), reroute=args.reroute)
@@ -179,6 +206,8 @@ def main():
     ap.add_argument("--jobs", type=int, default=2); ap.add_argument("--timeout", type=int, default=300)
     ap.add_argument("--out", default=str(Path(os.environ.get("TMPDIR", "/tmp")) / "routebench"))
     ap.add_argument("--worker", default=""); ap.add_argument("--reroute", default="clashing")
+    ap.add_argument("--router", default="negotiate", choices=["negotiate", "freerouting"],
+                    help="which router to test; freerouting needs the program in ~/Datasets/tools/freerouting")
     ap.add_argument("--board-memory", type=int, default=900, help="memory cap for each board's own process, MB")
     ap.add_argument("--results", default="", help="results file (JSON lines); default ~/Datasets/routebench/SET_SPLIT.jsonl")
     ap.add_argument("--summary", action="store_true", help="only print the totals from the results file")
@@ -199,7 +228,8 @@ def main():
         names = names[:args.first]
     # Every result is appended to this file the moment its board is done, one JSON object per line, so a crash or a
     # stop loses at most the boards in progress. A second run with the same file skips the boards already in it.
-    results_file = Path(args.results or ROOT / "routebench" / f"{args.set}_{args.split}.jsonl")
+    suffix = "" if args.router == "negotiate" else f"_{args.router}"
+    results_file = Path(args.results or ROOT / "routebench" / f"{args.set}_{args.split}{suffix}.jsonl")
     results_file.parent.mkdir(parents=True, exist_ok=True)
     if args.summary:
         return summary(results_file)

@@ -48,7 +48,7 @@ KNOWN_UNPRINTED_NAMES = ["U4", "U6"]      # nine until 2026-11-27, when the phas
 KNOWN_UNROUTED = 0
 KNOWN_PARITY = {}
 KNOWN_MAKEABLE = {"JLCPCB": True, "PCBWay": True, "MacroFab": True}
-VIAS_PER_MOSFET = 25
+VIAS_PER_MOSFET = 90           # a 9 x 10 grid under each D2PAK's tab (25 under the 5 x 6 mm part before 2026-11-27)
 # Layout quality, as measured on the first complete board. These are findings to work down, not targets.
 KNOWN_FAR_DECOUPLING = 0        # chip supply pins whose capacitor, or its ground via, is further than the limits below
 # The gate driver's own capacitors (drivercaps.py) that are further from their pins than the limits below, by the
@@ -61,22 +61,23 @@ SENSE_TAKEOFF_MAX = 0.2         # mm: how far from the middle of a shunt pad's i
 # pair that stops running side by side shows up as a difference in length.
 SENSE_PAIR_MISMATCH = 5.0
 KNOWN_BARE_STRETCHES = 0        # stretches of signal track longer than 2 mm with no plane on the next layer
-KNOWN_LONGEST_BARE = 1.24       # mm, the longest of them, followed end to end round bends. 1.74 with the greedy router, until
+KNOWN_TRACK_GEOMETRY = (0, 0, 0)   # overlaps, tiny pieces, sharp joins: 178, 77 and 24 before tools/router/tidy.py (2026-11-27)
+KNOWN_LONGEST_BARE = 1.12       # mm, the longest of them, followed end to end round bends. 1.74 with the greedy router, until
                                 # the negotiating router (tools/router) took over on 2026-11-27. (13 and 4.5 mm before the inner
                                 # planes' clearance went from 0.5 to 0.2 mm.)
 # Smallest copper-to-copper distance across the isolation gap, on any layer, in mm. The copper areas set it.
 KNOWN_GAP_COPPER = 3.0
-# The isolators' own pads, inner edge to inner edge across the part, in mm. This is KiCad's stock SOIC-16W
+# The isolators' own pads, inner edge to inner edge across the part, in mm, with TI's IPC-7351 nominal land pattern
 # footprint. It is LESS than the part's package gives (more than 8 mm, see ISO_PACKAGE_CREEPAGE below): a
 # recorded finding, not a target. It does not set the board's figure today, because the 3 mm above is smaller.
-KNOWN_ISOLATOR_PAD_GAP = 7.25
+KNOWN_ISOLATOR_PAD_GAP = 7.30   # TI's own 7.3 (SLLSER1H page 47) since the isolators got TI's footprint on 2026-11-27; KiCad's gave 7.25
 # Bulk capacitors across the battery supply (sim/09_bus_capacitors). The lesson recommends six; five fit on a board of
 # this size, so one is recorded as missing: a finding, not a target. The second figure is the largest distance, in mm,
 # from a can's middle to the middle of the nearest high-side MOSFET. The lesson wants the cans BESIDE the half-bridges
 # (it assumed 10 nH of copper between them); four of the five are not, and that is recorded here too.
 KNOWN_BULK_CAPS = 5
 KNOWN_BULK_CAPS_SHORT = 1
-KNOWN_BULK_FARTHEST = 30.0       # was 29.6 until 2026-11-27: the fourth can moved 0.9 mm left to clear an amplifier capacitor (decisions.md, 25)
+KNOWN_BULK_FARTHEST = 27.6       # 30.0 until the D2PAKs (decisions.md, 29) turned the power stage upside down; 29.6 before decisions.md, 25
 
 
 def report(passed, text):
@@ -535,8 +536,17 @@ print("        Also not covered: \"start\" above is where the sense FINGER sits 
 print("        track leaves the finger is not measured: a planted track moved 0.5 mm off the finger still passed this line")
 print("        (planted.py, probe sense_track_moved) and was caught only as an unrouted connection.")
 
+# e. track geometry a factory's design check may flag: overlapping pieces, pieces under 0.05 mm, sharp joins with bare
+# board inside the wedge (tools/router/tidy.py, which layout.py runs on every save, says what each is and why).
+sys.path.insert(0, str(HERE / "../../tools/router"))
+import tidy  # noqa: E402
+geometry = tidy.measure(board)
+report(geometry == KNOWN_TRACK_GEOMETRY, f"track geometry: {geometry[0]} overlapping pairs, {geometry[1]} pieces under {tidy.TINY} mm, "
+       f"{geometry[2]} joins under 90 degrees with bare board in the wedge (recorded: {KNOWN_TRACK_GEOMETRY})")
+print("        Not covered: whether a given factory's own check objects to anything else; a join inside a pad or via is not judged.")
+
 print("5. Heat")
-fets = [f for f in board.GetFootprints() if f.GetValue().startswith("CSD")]
+fets = [f for f in board.GetFootprints() if f.GetValue().startswith("CSD1953")]
 counts = []
 for f in fets:
     drain = max(f.Pads(), key=lambda p: p.GetBoundingBox().GetWidth() * p.GetBoundingBox().GetHeight())
@@ -588,7 +598,7 @@ report(len(joined["front"]) == 6 and all(j >= VIAS_PER_MOSFET for j in joined["f
 report(len(joined["inner"]) == 3 and all(j >= VIAS_PER_MOSFET for j in joined["inner"]),
        f"and, for the 3 high-side MOSFETs, to the supply plane inside the board (In2.Cu, net VBUS), all the way round: {joined['inner']}")
 # The setting that decides solid or spokes, read from the board: each zone's own, and any override on a drain pad.
-fet_nets = {p.GetNetname() for f in fets for p in f.Pads() if p.GetNumber() == "5"}
+fet_nets = {p.GetNetname() for f in fets for p in f.Pads() if p.GetNumber() == "2"}
 spoked = [f"{z.GetNetname()} zone on {board.GetLayerName(z.GetFirstLayer())}" for z in board.Zones() if z.GetNetname() in fet_nets and z.GetPadConnection() != pcbnew.ZONE_CONNECTION_FULL]
 spoked += [f"{f.GetReference()} pad {p.GetNumber()}" for f in fets for p in f.Pads() if p.GetLocalZoneConnection() not in (pcbnew.ZONE_CONNECTION_INHERITED, pcbnew.ZONE_CONNECTION_FULL)]
 report(not spoked, f"every copper area on the MOSFETs' drain nets ({', '.join(sorted(fet_nets))}) joins pads solidly, not by spokes: {len(spoked)} set otherwise"
@@ -597,6 +607,7 @@ print("        Not covered: the plating inside each hole, which is the factory's
 # The heat calculation is given the number just measured: the fewest joined vias under any one MOSFET. Until
 # 2026-11-25 thermal.py had its own "25", which only happened to match the board.
 section("        (hand calculation, thermal.py)", "thermal.py", f"--vias={min(joined["back"] + joined["front"]) if joined["back"] and joined["front"] else 0}")
+section("        (the gate driver feeding the MOSFETs' gates, gatedrive.py)", "gatedrive.py")
 
 print("6. Footprints against the makers' drawings")
 # The copper pattern under the two parts that matter most, read off the board and compared with TI's
@@ -604,13 +615,14 @@ print("6. Footprints against the makers' drawings")
 # footprints.py holds the first copy, and a slip in one copy shows up as a FAIL here.
 # Positions are in each footprint's own frame (mm, pin 1 at the top left), however the part is turned on the board.
 FP_TOLERANCE = 0.005   # mm; the drawings give three decimals
-# CSD19532Q5B, TI SLPS414B page 9, section 7.2 "Recommended PCB Pattern"
-FET_SMALL = (1.372, 0.710)             # p9: a source or gate pad, along and across
-FET_SMALL_X = -(3.456 - 1.372 / 2)     # p9: the pattern's centre line is 3.456 from either end
-FET_SMALL_Y = (-1.905, -0.635, 0.635, 1.905)   # p9: pitch 1.270, four pads, even about the centre line
-FET_DRAIN = (-0.984, -2.260, 3.456, 2.260)     # p9: inner edge 0.984 from the centre line, finger tips 3.456, 4.520 across
-FET_SMALL_TO_DRAIN = 1.100             # p9: bare board between the small pads and the drain pad
-FET_FINGER = 0.590                     # p9: the drain's four fingers stick out this far, with bare notches 0.560 wide between them
+# CSD19536KTT, TI SLPS540C page 14 (land pattern) and page 15 (stencil), package KTT0002A. In the footprint's own frame:
+# x from the package centre line "PKG", leads to the left; y from the symmetry line, pin 1 (gate) at the top.
+FET_LEAD = (3.82, 1.05)                # p14: 2X (3.82) along, 2X (1.05) across
+FET_LEADS_AT = {"1": (-6.9, -2.54), "3": (-6.9, 2.54)}   # p14: (6.9) to PKG; (5.08) between the leads
+FET_TAB = (7.48, 8.55)                 # p14: (7.48) by (8.55)
+FET_TAB_AT = (3.4, 0.0)                # p14: (3.4) from PKG
+FET_PASTE = (0.97, 0.95)               # p15: 42X (0.97) by 42X (0.95)
+FET_PASTE_GRID = (6, 7, 1.17, 1.15)    # p15: six columns at (1.17), seven rows at (1.15), centred on the tab ((0.48) from PKG to the first)
 # DRV8353RS, TI SLVSDY6A page 95 "Example board layout" (RGZ0048L); the offset is also on page 94
 DRV_PIN = (0.6, 0.24)                  # p95: 48X (0.6) by 48X (0.24)
 DRV_ROW, DRV_PITCH = 6.8 / 2, 0.5      # p95: (6.8) between opposite rows; 44X (0.5)
@@ -632,36 +644,25 @@ def near(a, b):
     return all(abs(u - v) <= FP_TOLERANCE for u, v in zip(a, b))
 
 
-def copper_at(pads, x, y):
-    return any(e[0] <= x <= e[2] and e[1] <= y <= e[3] for e in map(extent, pads))
-
-
 wrong = []
 for fp in sorted(fets, key=lambda f: f.GetReference()):
-    copper = [p for p in fp.Pads() if p.IsOnLayer(pcbnew.F_Cu)]
-    small = sorted((p for p in copper if p.GetNumber() in "1234" and p.GetNumber()), key=lambda p: p.GetNumber())
-    drain = [extent(p) for p in copper if p.GetNumber() == "5"]
-    faults = []
-    for p, y in zip(small, FET_SMALL_Y):
-        if not near((mm(p.GetSize().x), mm(p.GetSize().y)), FET_SMALL):
-            faults.append(f"pad {p.GetNumber()} is {mm(p.GetSize().x):.3f} x {mm(p.GetSize().y):.3f}, TI asks {FET_SMALL[0]} x {FET_SMALL[1]}")
-        if not near(local(p), (FET_SMALL_X, y)):
-            faults.append(f"pad {p.GetNumber()} is at {local(p)[0]:.3f}, {local(p)[1]:.3f}, TI's is at {FET_SMALL_X:.3f}, {y:.3f}")
-    box = (min(e[0] for e in drain), min(e[1] for e in drain), max(e[2] for e in drain), max(e[3] for e in drain))
-    if not near(box, FET_DRAIN):
-        faults.append("drain copper spans " + ", ".join(f"{v:.3f}" for v in box) + ", TI's spans " + ", ".join(f"{v:.3f}" for v in FET_DRAIN))
-    space = box[0] - max(extent(p)[2] for p in small)
-    if abs(space - FET_SMALL_TO_DRAIN) > FP_TOLERANCE:
-        faults.append(f"{space:.3f} between small pads and drain, TI asks {FET_SMALL_TO_DRAIN}")
-    middle = FET_DRAIN[2] - FET_FINGER / 2          # halfway along the fingers: copper on each finger, none in the three notches
-    just_inside = FET_DRAIN[2] - FET_FINGER - 0.05  # and just behind the fingers the pad is solid
-    drain_pads = [p for p in copper if p.GetNumber() == "5"]
-    if not (all(copper_at(drain_pads, middle, y) for y in FET_SMALL_Y) and not any(copper_at(drain_pads, middle, y) for y in (-1.27, 0.0, 1.27))
-            and all(copper_at(drain_pads, just_inside, y) for y in (-1.27, 0.0, 1.27))):
-        faults.append("drain pad does not have TI's four fingers with notches between")
+    copper = {p.GetNumber(): p for p in fp.Pads() if p.IsOnLayer(pcbnew.F_Cu)}
+    faults = [] if sorted(copper) == ["1", "2", "3"] else [f"copper pads numbered {sorted(copper)}, TI's are 1, 3 and the tab (here 2)"]
+    for number, at in FET_LEADS_AT.items():
+        q = copper.get(number)
+        if q and not (near(local(q), at) and near((mm(q.GetSize().x), mm(q.GetSize().y)), FET_LEAD)):
+            faults.append(f"pad {number} is {mm(q.GetSize().x):.3f} x {mm(q.GetSize().y):.3f} at {local(q)[0]:.3f}, {local(q)[1]:.3f}; TI's is {FET_LEAD[0]} x {FET_LEAD[1]} at {at[0]}, {at[1]}")
+    q = copper.get("2")
+    if q and not (near(local(q), FET_TAB_AT) and near((mm(q.GetSize().x), mm(q.GetSize().y)), FET_TAB)):
+        faults.append(f"tab is {mm(q.GetSize().x):.3f} x {mm(q.GetSize().y):.3f} at {local(q)[0]:.3f}, {local(q)[1]:.3f}; TI's is {FET_TAB[0]} x {FET_TAB[1]} at {FET_TAB_AT[0]}, {FET_TAB_AT[1]}")
+    paste = sorted(local(p) for p in fp.Pads() if p.IsOnLayer(pcbnew.F_Paste) and not p.IsOnLayer(pcbnew.F_Cu) and near((mm(p.GetSize().x), mm(p.GetSize().y)), FET_PASTE))
+    cols, rows, px, py = FET_PASTE_GRID
+    want = sorted((FET_TAB_AT[0] + (i - (cols - 1) / 2) * px, FET_TAB_AT[1] + (j - (rows - 1) / 2) * py) for i in range(cols) for j in range(rows))
+    if len(paste) != len(want) or not all(near(a, b) for a, b in zip(paste, want)):
+        faults.append(f"{len(paste)} paste openings of {FET_PASTE[0]} x {FET_PASTE[1]} on the tab, not TI's {cols} x {rows} grid")
     if faults:
         wrong.append(f"{fp.GetReference()}: " + "; ".join(faults[:3]) + (f"; and {len(faults) - 3} more" if len(faults) > 3 else ""))
-report(len(fets) == 6 and not wrong, f"MOSFET footprints follow TI's land pattern (SLPS414B page 9): {len(fets)} read, {len(wrong)} differ"
+report(len(fets) == 6 and not wrong, f"MOSFET footprints follow TI's land pattern and stencil (SLPS540C pages 14 and 15): {len(fets)} read, {len(wrong)} differ"
        + ("".join("\n          " + w for w in wrong[:2]) if wrong else ""))
 
 wrong = []
@@ -715,6 +716,49 @@ print("        Not covered: the solder mask openings and the exact paste opening
 print("        whether TI's pattern suits a given factory's process; and the other footprints (the shunt's is checked by eye only).")
 print("        The amplifier's row spacing (5.8 mm) was read off the drawing by eye: the figure is not tied to an edge in the text.")
 
+
+def pads_follow(prefix, expected, source):
+    """Every footprint whose value starts with `prefix`: each numbered pad's centre and size, in the footprint's own frame,
+    against `expected` {number: (x, y, length in x, length in y)}. The numbers are typed here a second time, from the
+    datasheet page named in `source`; footprints.py holds the first copy."""
+    parts = [f for f in board.GetFootprints() if f.GetValue().startswith(prefix)]
+    wrong = []
+    for fp in parts:
+        pads = {p.GetNumber(): p for p in fp.Pads() if p.GetNumber()}
+        faults = [] if set(pads) == set(expected) else [f"pads {sorted(pads)}, expected {sorted(expected)}"]
+        for n, (x, y, w, h) in expected.items():
+            p = pads.get(n)
+            if p and not (near(local(p), (x, y)) and near((mm(p.GetSize().x), mm(p.GetSize().y)), (w, h))):
+                faults.append(f"pad {n} is {mm(p.GetSize().x):.3f} x {mm(p.GetSize().y):.3f} at {local(p)[0]:.3f}, {local(p)[1]:.3f}; "
+                              f"the drawing's is {w} x {h} at {x:.3f}, {y:.3f}")
+        if faults:
+            wrong.append(f"{fp.GetReference()}: " + "; ".join(faults[:2]))
+    report(parts and not wrong, f"{prefix} footprints follow the maker's land pattern ({source}): {len(parts)} read, {len(wrong)} differ"
+           + ("".join("\n          " + w for w in wrong[:2]) if wrong else ""))
+
+
+# ADS7038, TI SBAS979C page 84 (RTE0016C): pads 0.6 x 0.24 at 0.5 pitch, rows 2.8 apart centre to centre, exposed pad 1.68 square
+ADC = {str(1 + i): (-1.4, (i - 1.5) * 0.5, 0.6, 0.24) for i in range(4)}
+ADC.update({str(5 + i): ((i - 1.5) * 0.5, 1.4, 0.24, 0.6) for i in range(4)})
+ADC.update({str(9 + i): (1.4, -(i - 1.5) * 0.5, 0.6, 0.24) for i in range(4)})
+ADC.update({str(13 + i): (-(i - 1.5) * 0.5, -1.4, 0.24, 0.6) for i in range(4)})
+ADC["17"] = (0.0, 0.0, 1.68, 1.68)
+pads_follow("ADS7038", ADC, "TI SBAS979C page 84")
+# SN74LVC1G66, TI SCES323R page 35 (DBV0005A): pads 1.1 x 0.6, columns 2.6 apart centre to centre, pitch 0.95
+pads_follow("SN74LVC1G66", {"1": (-1.3, -0.95, 1.1, 0.6), "2": (-1.3, 0.0, 1.1, 0.6), "3": (-1.3, 0.95, 1.1, 0.6),
+                            "4": (1.3, 0.95, 1.1, 0.6), "5": (1.3, -0.95, 1.1, 0.6)}, "TI SCES323R page 35")
+# ISO7760 / ISO7761, TI SLLSER1H page 47 (DW0016B, IPC-7351 nominal): pads 2.0 x 0.6, rows 9.3 apart centre to centre, pitch 1.27
+ISO = {str(1 + i): (-4.65, (i - 3.5) * 1.27, 2.0, 0.6) for i in range(8)}
+ISO.update({str(16 - i): (4.65, (i - 3.5) * 1.27, 2.0, 0.6) for i in range(8)})
+pads_follow("ISO776", ISO, "TI SLLSER1H page 47")
+# Panasonic EEHZS1K101UP, case G16 standard: catalog 2026.5 page 17: pads 4.1 along the axis x 2.0, 4.6 apart edge to edge
+pads_follow("100u 80V EEHZS1K101UP", {"1": (-4.35, 0.0, 4.1, 2.0), "2": (4.35, 0.0, 4.1, 2.0)}, "Panasonic catalog 2026.5 page 17")
+# onsemi MBRA1H100T3G, SMA: MBRA1H100/D page 5: pads 2.0 x 2.0, 4.0 apart centre to centre; pad 1 the cathode
+pads_follow("MBRA1H100T3G", {"1": (-2.0, 0.0, 2.0, 2.0), "2": (2.0, 0.0, 2.0, 2.0)}, "onsemi MBRA1H100/D page 5")
+# Bourns SRN8040TA: datasheet page 1 "Recommended Layout": pads 6.6 long, 8.5 outside to outside, 2.8 apart, so 2.85 wide
+# at 5.65 centre to centre. KiCad's own footprint matches (it draws each pad turned a quarter turn: size read as 6.6 x 2.85).
+pads_follow("SRN8040TA", {"1": (-2.825, 0.0, 6.6, 2.85), "2": (2.825, 0.0, 6.6, 2.85)}, "Bourns SRN8040TA page 1")
+
 # ------------------------------------------------- bulk capacitors: how many, how loaded, how far away
 # Both currents are the lesson's, not worked out again here: 13.8 A RMS of ripple (the pulsing part of the bridge's
 # supply current, as a steady current of equal heating) at 30 A of phase current, sim/09_bus_capacitors/README.md
@@ -722,7 +766,7 @@ print("        The amplifier's row spacing (5.8 mm) was read off the drawing by 
 # which assumes every can has the same copper to the bridge. They do not: the nearer cans will carry more.
 print("4b. Bulk capacitors across the battery supply (lesson 09)")
 RIPPLE_30A, CAN_LIMIT, CANS_RECOMMENDED = 13.8, 2.98, 6
-cans = [f for f in board.GetFootprints() if "EEHZS1K101UV" in f.GetValue()]
+cans = [f for f in board.GetFootprints() if "EEHZS1K101U" in f.GetValue()]
 high_side = [f for f in fets if any(p.GetNetname() == "VBUS" for p in f.Pads())]
 PLANE_OF = {"VBUS": pcbnew.In2_Cu, "GND": pcbnew.In1_Cu}
 front_tracks = [t for t in board.GetTracks() if t.GetClass() == "PCB_TRACK" and t.GetLayer() == pcbnew.F_Cu]
@@ -748,8 +792,8 @@ report(len(cans) == KNOWN_BULK_CAPS and short == KNOWN_BULK_CAPS_SHORT and each 
        + (": " + ", ".join(thin[:4]) if thin else "") + f"; farthest can {farthest:.1f} mm from its nearest high-side MOSFET (recorded: {KNOWN_BULK_FARTHEST})")
 print(f"        With six the same sum gives {RIPPLE_30A / CANS_RECOMMENDED:.2f} A each: five leaves {100 * (1 - each / CAN_LIMIT):.0f} % in hand where six leaves {100 * (1 - RIPPLE_30A / CANS_RECOMMENDED / CAN_LIMIT):.0f} %.")
 print("        Not covered: the unequal sharing (the nearer cans carry more), the 60 A burst, the ringing with the ceramics that the lesson ties to")
-print("        the copper between cans and half-bridges, the can's height (16.8 mm), how hot the cans run, and the footprint (KiCad's, not compared")
-print("        with Panasonic's land pattern). The 80 V rating against the 75 V braking ceiling awaits the owner: decisions.md entry 23.")
+print("        the copper between cans and half-bridges, the can's height (16.5 mm), and how hot the cans run. The footprint is checked")
+print("        against Panasonic's land drawing in section 6. The 80 V rating against the 75 V braking ceiling awaits the owner: decisions.md entry 23.")
 
 # ------------------------------------------------- 5. current in the power copper
 section("5. Current in the power copper (powerpaths.py: measured from the filled copper, with a hand calculation)", "powerpaths.py")

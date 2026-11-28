@@ -14,7 +14,7 @@ appendage will carry three or four of these.
 
 | Block | Parts | What it does |
 |---|---|---|
-| Power stage | 6 × CSD19532Q5B MOSFETs, 3 shunts (one in each motor wire), capacitors | Switches the battery onto the motor's three wires |
+| Power stage | 6 × CSD19536KTT MOSFETs (D2PAK), 3 shunts (one in each motor wire), capacitors | Switches the battery onto the motor's three wires |
 | Gate driver | DRV8353RS | Drives the MOSFETs, makes 3.3 V, and shuts everything off on overcurrent. Its own current amplifiers are not used (../decisions.md, 25) |
 | Sensing | 3 × INA240A1 current amplifiers, 2 × ADS7038 converters, dividers, 6 × SN74LVC1G66 switches | Reads each motor wire's current with its own amplifier (lesson 11), and turns currents, voltages and temperatures into numbers through the switchable filters of lesson 03 |
 | Isolation | 2 × ISO776xF, 1 × ISO7761 | Carries every signal between the FPGA and the power side with no electrical connection |
@@ -53,7 +53,8 @@ unrouted until the next full run.
 
 ## The board
 
-154 by 50 mm, four copper layers, parts on one side.
+154 by 65 mm, four copper layers, parts on one side. (154 by 50 until the
+MOSFETs became D2PAKs on 2026-11-27: decisions.md, 29.)
 
 | Layer | Use |
 |---|---|
@@ -63,12 +64,16 @@ unrouted until the next full run.
 | Back | Ground, tracks that had to cross, and the heat islands under the MOSFETs. This face bolts to the frame. |
 
 Left to right: battery pads and bulk capacitors; three half-bridges, one
-per column, each with its motor pad below it; the gate driver; the
+per column, each with its motor pad at the top; the gate driver; the
 sensing parts and converters; the three isolators astride a 3 mm gap
 with no copper in it on any layer; the header to the FPGA.
 
-In each half-bridge column the current runs straight down: supply band,
-high-side MOSFET, the motor's node, low-side MOSFET, shunt, ground.
+In each half-bridge column the current runs straight up: supply band
+along the bottom, high-side MOSFET, the motor's node, low-side MOSFET,
+then the shunt in the motor wire and the motor pad at the top edge. The
+low-side MOSFET's source goes down to the ground layer through 20 vias
+just under the shunt. Both MOSFETs lie leads-up, so that each gate pin
+faces the gate driver on the right.
 
 **How the routing was done.** The fine-pitch chips first get every pin
 led straight out and spread apart, by geometry. Then the grid router
@@ -83,11 +88,12 @@ The owner's decisions: 30 A all day, 60 A for a few seconds, heat out
 through the robot's frame. [thermal.py](thermal.py) is the hand
 calculation, and `check.py` runs it.
 
-**How much.** The whole channel makes about 14 W at 30 A and about 51 W
-at 60 A. Nearly all of it is the MOSFETs' on-resistance, which rises
-with temperature: 4.9 mΩ at most when cool, 1.75 times that at 125 °C.
+**How much.** The whole channel makes about 9 W at 30 A and about 30 W
+at 60 A. Most of it is the MOSFETs' on-resistance, which rises with
+temperature: 2.4 mΩ at most when cool, about 1.7 times that at 125 °C
+(TI CSD19536KTT, SLPS540C pages 3 and 5).
 
-**The path.** Each MOSFET's heat leaves through its large pad, down 25
+**The path.** Each MOSFET's heat leaves through its tab, down 90
 copper-plated holes to a copper island on the back, through a soft
 insulating pad, into the frame. The islands are not at ground voltage
 (they are the battery supply or a motor wire), which is why the pad must
@@ -95,38 +101,39 @@ insulate.
 
 | Link | °C per watt | Rests on |
 |---|---|---|
-| Inside the MOSFET to its pad | 0.8 | Datasheet, maximum |
-| The 25 holes through the board | 7.6 | Hand calculation; 25 µm plating is assumed |
-| The insulating pad, high side | 4.1 | Assumed pad: 0.5 mm thick, 3 W/m·K |
-| Total, high side | 12.5 | |
+| Inside the MOSFET to its tab | 0.4 | Datasheet, maximum |
+| The 90 holes through the board | 2.1 | Hand calculation; 25 µm plating is assumed |
+| The insulating pad, high side | 1.0 | Assumed pad: 0.5 mm thick, 3 W/m·K, over 12 × 13.5 mm |
+| Total, high side | 3.5 | |
 
 **The result,** with the frame at 50 °C:
 
 | Case | Heat per MOSFET | Inside temperature |
 |---|---|---|
-| 30 A, motor turning | 2.2 W | 78 °C |
-| 30 A, motor held still, shared by a pair | 3.9 W | 98 °C |
-| 30 A, motor held still, one MOSFET takes it all | 7.7 W | 147 °C, against a 150 °C limit |
-| 60 A, if it lasted for ever | 8.3 W | 154 °C: it must not last |
+| 30 A, motor turning | 1.5 W | 55 °C |
+| 30 A, motor held still, one MOSFET takes it all | 3.7 W | 63 °C |
+| 60 A, motor turning | 4.8 W | 67 °C |
+| 60 A, held still, shared by a pair | 7.3 W | 76 °C |
+| 60 A, held still, one MOSFET takes it all | 14.7 W | 102 °C, against our 125 °C limit |
 
 What that says:
 
-- **Turning, 30 A is comfortable.**
-- **Holding still at 30 A is the hard case,** and a robot holding a pose
-  does exactly that. With the heat shared it is fine. In the worst
-  alignment it is at the limit. The controller should watch the board's
-  temperature sensor, which sits between two half-bridges.
-- **60 A is a matter of about one second, and much less with the motor
-  held still.** The rough estimate in `thermal.py` says three seconds
-  to 125 °C. [Lesson 06](../../sim/06_heat_path/README.md) models the
-  path in more detail and says about 1.3 seconds with the motor turning,
-  and between a tenth and a third of a second held still, where one
-  pair of MOSFETs takes all the heat. Use lesson 06's figures. Every one
-  of them rests on assumed heat capacities; a measurement on a built
-  board should replace them.
-- **The holes and the pad are four fifths of the path.** Those are the
-  places to improve: more or filled holes, a thinner or better pad, a
-  larger island. The MOSFET itself is a small part of it.
+- **60 A may last as long as the frame stays at 50 °C.** None of the
+  cases reaches 125 °C, even if it lasted for ever. Until the D2PAKs it
+  was about 1.3 seconds turning and a third of a second or less held
+  still ([lesson 06](../../sim/06_heat_path/README.md) has both).
+- **The frame's temperature and the via plating are what could undo
+  that.** Lesson 06's sensitivity table: a frame at 100 °C, or half the
+  assumed plating, pushes the one-MOSFET case past 125 °C. The
+  controller should still watch the board's temperature sensor.
+- **The holes are still the largest link** in the path, which is why
+  decisions.md entry 28 (filled holes) matters.
+
+**The gate driver's own heat.** The D2PAK's gates take about 2.5 times
+the charge of the old part's, and the gate driver draws it from the
+battery supply. By TI's own method its silicon reaches about 117 °C at
+20 kHz with 60 °C round it, under its 130 °C warning point
+([gatedrive.py](gatedrive.py), run by `check.py`).
 
 The figures marked "assumed" have no datasheet behind them. They are the
 weakest part of this.

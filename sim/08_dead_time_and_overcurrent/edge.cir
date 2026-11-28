@@ -10,7 +10,8 @@
 * which is supposed to stay off.
 *
 * The MOSFET is the pieces-you-can-see model of lesson 02, with values
-* worked out from the CSD19532Q5B datasheet (SLPS414B page 3). run.py
+* worked out from the CSD19536KTT datasheet (SLPS540C page 3, section
+* 4.1). Until 2026-11-27 it was the CSD19532Q5B (SLPS414B). run.py
 * holds the same values and the arithmetic; keep the two in step.
 * run.py rewrites the three lines marked CASE for each run.
 
@@ -22,12 +23,13 @@
 .param vdrv  = 10.5    ; high-side gate drive voltage, typical (SLVSDY6A page 13)
 .param t0    = 20n     ; moment the driver starts sourcing current
 
-.param vth   = 2.6     ; threshold, typical (SLPS414B page 3)
-.param kp    = 38.0    ; channel strength, from Qgs and Qg(th); see README
-.param cgs   = 3686p   ; Ciss - Crss
-.param cgd   = 174p    ; Qgd / 50 V: the constant value that holds the same charge
-.param cds   = 2386p   ; Qoss / 50 V, less cgd
-.param rgi   = 1.2     ; resistance inside the MOSFET's gate, typical
+.param vth   = 2.5     ; threshold, typical (SLPS540C page 3)
+.param kp    = 101.26  ; channel strength, from Qgs and Qg(th) at 100 A; see README
+.param cgs   = 9203p   ; Ciss - Crss
+.param cgd   = 340p    ; Qgd / 50 V: the constant value that holds the same charge
+.param cds   = 6360p   ; Qoss / 50 V, less cgd
+.param rgi   = 1.4     ; resistance inside the MOSFET's gate, typical
+.param dis   = 7.73e-14 ; body diode saturation current: 0.9 V at 100 A
 
 Vbus  bus 0 {vbus}
 Iload ph  0 {iload}
@@ -49,8 +51,8 @@ Rg2  gl  gli {rgi}
 D2   0   ph  BODY
 
 .model CHANNEL NMOS(level=1 Vto={vth} Kp={kp})
-* Body diode: 0.8 V at 17 A (SLPS414B page 3). No stored charge.
-.model BODY D(Is=6.2e-13)
+* Body diode: 0.9 V at 100 A (SLPS540C page 3). No stored charge.
+.model BODY D(Is={dis})
 
 * --- high-side driver: a current source that stops at vdrv ---
 Bdrv ph gh I = time > {t0} ? {idrv} * min(1, max(0, ({vdrv} - v(gh,ph)) / 0.2)) : 0
@@ -62,7 +64,7 @@ Roff1 gh ph 150k
 Rhold gl 0 {rhold}
 
 .options abstol=1n
-.tran 0.02n 300n 0 0.02n
+.tran 0.02n 600n 0 0.02n
 
 .control
 run

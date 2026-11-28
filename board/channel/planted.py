@@ -99,7 +99,14 @@ LINES = [
     "30 A, motor turning (each MOSFET takes half):",
     "30 A, motor held still, heat shared by the pair:",
     "30 A, motor held still, one MOSFET takes it all:",
-    "by hand: -(",
+    "60 A, motor turning (each MOSFET takes half):",
+    "60 A, motor held still, heat shared by the pair:",
+    "60 A, motor held still, one MOSFET takes it all:",
+    "worst case by hand:",
+    # gatedrive.py: the gate driver feeding the MOSFETs' gates
+    "charge pump:",
+    "by hand: 60 + 24.7",
+    "driver junction at",
     # failsafe.py: what each control input rests at with one side unpowered
     "on CS_DRV rests",
     "on CS_ADC rests",
@@ -117,6 +124,13 @@ LINES = [
     "MOSFET footprints follow",
     "gate driver footprint follows",
     "current amplifier footprints follow",
+    "ADS7038 footprints follow",
+    "SN74LVC1G66 footprints follow",
+    "ISO776 footprints follow",
+    "100u 80V EEHZS1K101UP footprints follow",
+    "MBRA1H100T3G footprints follow",
+    "SRN8040TA footprints follow",
+    "track geometry:",
     # section 4b: the bulk capacitor cans across the battery supply
     "bulk capacitors:",
     # powerpaths.py: the copper that carries the motor's current
@@ -147,10 +161,18 @@ TEXT_FAULTS = {
                    "the drawing code writes the wrong net name on pin 1 of R1"),
     "footprint_slip": ("schlib.py", '("Footprint", footprint, True)', '("Footprint", "Resistor_SMD:R_0201_0603Metric" if ref == "R1" else footprint, True)',
                        "the drawing code gives R1 a footprint other than the one circuit.py describes"),
-    "heat_resistance": ("thermal.py", "R_ON_25 = 4.9e-3 ", "R_ON_25 = 6.9e-3 ", "thermal.py's MOSFET resistance changed from 4.9 to 6.9 milliohm"),
+    "heat_resistance": ("thermal.py", "R_ON_25 = 2.4e-3 ", "R_ON_25 = 4.4e-3 ", "thermal.py's MOSFET resistance changed from 2.4 to 4.4 milliohm"),
     "heat_hot_frame": ("thermal.py", "T_FRAME = 50.0 ", "T_FRAME = 105.0 ", "thermal.py told the robot's frame is at 105 C, not 50 C"),
-    "heat_capacity": ("thermal.py", "PACKAGE = 5e-3 * 6e-3 * 1e-3 * 4.0e6 ", "PACKAGE = 5e-3 * 6e-3 * 1e-3 * 8.0e6 ",
-                      "thermal.py's guess at the MOSFET package's heat capacity doubled"),
+    # With the D2PAKs (2026-11-27) nothing short of a far worse heat path takes the 30 A lines, or 60 A turning, over
+    # their limits: a pad ten times thicker at a tenth of the conductivity does (about 105 C/W in all).
+    "heat_bad_pad": ("thermal.py", "PAD_THICK, PAD_K = 0.5e-3, 3.0 ", "PAD_THICK, PAD_K = 5e-3, 0.3 ",
+                     "thermal.py's insulating pad made 5 mm thick at 0.3 W/m/K, not 0.5 mm at 3"),
+    "heat_island": ("thermal.py", "ISLAND_HIGH, ISLAND_LOW = 12e-3 * 13.5e-3,", "ISLAND_HIGH, ISLAND_LOW = 6e-3 * 13.5e-3,",
+                    "thermal.py's back copper under each high-side MOSFET halved, from 12 x 13.5 to 6 x 13.5 mm"),
+    # ---- gatedrive.py: one number each
+    "gate_pump_small": ("gatedrive.py", "I_PUMP = 25e-3 ", "I_PUMP = 5e-3 ", "gatedrive.py told the driver's charge pump gives 5 mA, not 25"),
+    "gate_theta": ("gatedrive.py", "THETA_JA = 24.7 ", "THETA_JA = 26.6 ", "gatedrive.py's junction-to-ambient figure changed from 24.7 to 26.6 C/W (TI's example's)"),
+    "gate_warn_low": ("gatedrive.py", "T_WARN_MIN = 130.0 ", "T_WARN_MIN = 110.0 ", "gatedrive.py told the driver's thermal warning starts at 110 C, not 130"),
     # ---- circuit.py, for failsafe.py's lines. Where two pieces of text must change together, both are given as a pair.
     "cs_isolator_f": ("circuit.py", 'isolator("ISO7761DW", TO_POWER[11:16]', 'isolator("ISO7761FDW", TO_POWER[11:16]',
                       "the chip selects' isolator changed back to the F part (ISO7761FDW), as it was until this morning"),
@@ -168,9 +190,9 @@ TEXT_FAULTS = {
                           "converter 2's value written as 'converter', not 'ADS7038', so failsafe.py's list of control inputs no longer knows its chip select"),
     # ---- powerpaths.py: two numbers changed in one copy. The first is only used for the via's wall, the second only
     # for the hand figure of island A, so neither can hide the other.
-    "powerpaths_numbers": ("powerpaths.py", ("PLATING, VIA_DRILL, BOARD_THICK = 25e-6, ", "length, beside = 29.1 - 20.0, 4.0\n"),
-                           ("PLATING, VIA_DRILL, BOARD_THICK = 15e-6, ", "length, beside = 39.1 - 20.0, 4.0\n"),
-                           "powerpaths.py's via plating changed from 25 to 15 um, and the island length in its hand calculation from 9.1 to 19.1 mm"),
+    "powerpaths_numbers": ("powerpaths.py", ("PLATING, VIA_DRILL, BOARD_THICK = 25e-6, ", "(1.0, 8.2), (4.4, 9.2)]"),
+                           ("PLATING, VIA_DRILL, BOARD_THICK = 15e-6, ", "(1.0, 8.2), (14.4, 9.2)]"),
+                           "powerpaths.py's via plating changed from 25 to 15 um, and the last piece of island A in its hand calculation from 4.4 to 14.4 mm long"),
 }
 
 # ------------------------------------------------------------------ faults planted by standing in front of kicad-cli
@@ -210,11 +232,16 @@ EXPECT = {
     "island_unfilled": ["joined to the copper island on the back"],
     "heat_via_moat": ["joined to the copper island on the back"] + [f"phase {p}: all the heat vias that carry the motor's current" for p in "ABC"],
     "via_two_sides": ["joined to the copper island on the back"],
-    "heat_resistance": ["conduction at 30 A by hand:"],
-    "five_vias_moated": ["vias by hand:", "30 A, motor held still, one MOSFET takes it all:"],
-    "heat_hot_frame": ["30 A, motor turning (each MOSFET takes half):", "30 A, motor held still, heat shared by the pair:",
-                       "30 A, motor held still, one MOSFET takes it all:"],
-    "heat_capacity": ["by hand: -("],
+    "heat_resistance": ["conduction at 30 A by hand:", "60 A, motor held still, one MOSFET takes it all:", "worst case by hand:"],
+    "five_vias_moated": ["joined to the copper island on the back", "vias by hand:"],
+    "heat_hot_frame": ["60 A, motor held still, heat shared by the pair:", "60 A, motor held still, one MOSFET takes it all:", "worst case by hand:"],
+    "heat_island": ["worst case by hand:"],
+    "heat_bad_pad": ["30 A, motor turning (each MOSFET takes half):", "30 A, motor held still, heat shared by the pair:",
+                     "30 A, motor held still, one MOSFET takes it all:", "60 A, motor turning (each MOSFET takes half):",
+                     "60 A, motor held still, heat shared by the pair:", "60 A, motor held still, one MOSFET takes it all:", "worst case by hand:"],
+    "gate_pump_small": ["charge pump:"],
+    "gate_theta": ["by hand: 60 + 24.7"],
+    "gate_warn_low": ["driver junction at"],
     "cs_isolator_f": ["on CS_DRV rests", "on CS_ADC rests", "on CS_ADC2 rests"],
     "commands_isolator_not_f": ["INHA (active high)", "INLA (active high)", "INHB (active high)", "INLB (active high)", "INHC (active high)", "INLC (active high)"],
     "command_on_cs_isolator": ["INLC (active high)"],
@@ -224,10 +251,16 @@ EXPECT = {
     "fet_pad_resized": ["MOSFET footprints follow"],
     "driver_pad_moved": ["gate driver footprint follows"],
     "amp_pad_moved": ["current amplifier footprints follow"],
+    "maker_pads_moved": ["ADS7038 footprints follow", "SN74LVC1G66 footprints follow", "ISO776 footprints follow",
+                         "100u 80V EEHZS1K101UP footprints follow", "MBRA1H100T3G footprints follow", "SRN8040TA footprints follow"],
+    "track_overlap": ["track geometry:"],
     # ---- added when check.py grew from 37 to 60 lines. Several of these plant more than one fault in ONE copy, to
     # save a run of check.py each; each says in its "planted" sentence what was combined, and they are only combined
     # where one cannot hide another (different parts of the board, or a setting beside a measurement).
-    "name_shown": ["rule check warnings:", "part names printed on the board:"],
+    # Until 2026-11-27 U4's name, printed where it stands, also overlapped other ink and KiCad warned. On the board
+    # since the D2PAKs it overlaps nothing KiCad checks, so only the names line speaks; "rule check warnings:" is
+    # still shown able to fail by stub_left.
+    "name_shown": ["part names printed on the board:"],
     "name_hidden": ["part names printed on the board:"],
     "stub_left": ["rule check warnings:"],
     "zone_unfilled": ["copper areas:"],
@@ -252,11 +285,11 @@ EXPECT = {
 # line must also carry every piece of text in the first list and none of those in the second.
 MUST_SAY = {
     # still five cans, nothing moved; exactly one pad named, with 3 good vias
-    "bulk_via_tracks": (["5 fitted, 1 fewer", "1 pads with fewer", " 3; farthest can 30.0 mm"], []),
+    "bulk_via_tracks": (["5 fitted, 1 fewer", "1 pads with fewer", " 3; farthest can 27.6 mm"], []),
     # still five cans; the farthest distance no longer the recorded one (the moved can's own pads are listed too: see above)
-    "bulk_can_moved": (["5 fitted, 1 fewer", "(recorded: 30.0)"], ["farthest can 30.0 mm"]),
+    "bulk_can_moved": (["5 fitted, 1 fewer", "(recorded: 27.6)"], ["farthest can 27.6 mm"]),
     # four cans, two short, over the allowed current each; every remaining pad still joined; the farthest can untouched
-    "bulk_can_removed": (["4 fitted, 2 fewer", "/ 4 = 3.45 A each", "0 pads with fewer", "farthest can 30.0 mm"], []),
+    "bulk_can_removed": (["4 fitted, 2 fewer", "/ 4 = 3.45 A each", "0 pads with fewer", "farthest can 27.6 mm"], []),
 }
 CONTROLS = ["control", "control_refill"]
 # Probes: planted to see what a line says. No verdict is required, and they never make this script fail.
@@ -268,7 +301,7 @@ PROBES = {
                           "(the check measures where the footprint's sense pad sits, not where the track starts)"),
 }
 # Lines printed beside the untouched board's version, to show that a fault moved the numbers even where the verdict stayed PASS.
-SHOW = {"five_vias_moated": ["joined to the copper island on the back", "30 A, motor turning (each MOSFET takes half):", "30 A, motor held still, heat shared by the pair:"]}
+SHOW = {"five_vias_moated": ["60 A, motor held still, one MOSFET takes it all:", "30 A, motor turning (each MOSFET takes half):"]}
 
 
 # ------------------------------------------------------------------ faults planted in a copy of the board
@@ -336,7 +369,7 @@ def board_fault(name, pcb_path):
         return [(c.x + MM(x0), c.y + MM(y0)), (c.x + MM(x1), c.y + MM(y0)), (c.x + MM(x1), c.y + MM(y1)), (c.x + MM(x0), c.y + MM(y1))]
 
     def grid(fet):
-        """The vias under a MOSFET in a fixed order: column by column. With 25 in a 5 by 5 grid, number 12 is the middle one."""
+        """The vias under a MOSFET in a fixed order: column by column. With 90 in a 9 by 10 grid, number 45 is the middle one (len // 2)."""
         return sorted(under(fet), key=lambda v: (v.GetPosition().x, v.GetPosition().y))
 
     def poured(fet):
@@ -462,9 +495,9 @@ def board_fault(name, pcb_path):
     elif name == "five_vias_moated":
         no_copper([ring(v, 0.5) for v in grid(fets[0])[:5]])
         refill()
-        said = f"the same moat round only one column of 5 vias under {fets[0].GetReference()}, leaving 20 joined; all 25 vias are still there"
+        said = f"the same moat round only the first 5 vias of a column under {fets[0].GetReference()}, leaving {len(under(fets[0])) - 5} joined; all {len(under(fets[0]))} vias are still there"
     elif name in ("via_two_sides", "via_three_sides"):
-        v = grid(fets[0])[12]
+        v = grid(fets[0])[len(grid(fets[0])) // 2]
         cuts = [box(v, 0.3, -0.25, 0.5, 0.25)] + ([box(v, -0.25, 0.3, 0.25, 0.5)] if name == "via_two_sides" else [])
         no_copper(cuts)
         refill()
@@ -474,7 +507,7 @@ def board_fault(name, pcb_path):
         before = poured(fets[0])
         no_copper([box(v, sx * 0.125, sy * 0.125, sx * 0.5, sy * 0.5) for v in under(fets[0]) for sx in (-1, 1) for sy in (-1, 1)])
         refill()
-        said = (f"the copper between the 25 vias under {fets[0].GetReference()} cut down to a lattice of 0.25 mm strips, one strip leaving each via on each "
+        said = (f"the copper between the {len(under(fets[0]))} vias under {fets[0].GetReference()} cut down to a lattice of 0.25 mm strips, one strip leaving each via on each "
                 f"of its four sides; copper poured in that island went from {before:.1f} to {poured(fets[0]):.1f} mm2")
     elif name == "fet_pad_resized":
         pad = next(p for p in fets[0].Pads() if p.GetNumber() == "1")
@@ -486,6 +519,22 @@ def board_fault(name, pcb_path):
         pad = next(p for p in part.Pads() if p.GetNumber() == "49" and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD and p.IsOnLayer(pcbnew.F_Cu))
         pad.SetPosition(pad.GetPosition() + pcbnew.VECTOR2I(MM(0.1), 0))
         said = f"the centre pad of {part.GetReference()} moved 0.1 mm sideways; its 48 pins, heat vias and paste openings untouched"
+    elif name == "maker_pads_moved":
+        moved = []
+        for prefix, number in (("ADS7038", "5"), ("SN74LVC1G66", "2"), ("ISO776", "9"), ("100u 80V EEHZS1K101UP", "1"),
+                               ("MBRA1H100T3G", "2"), ("SRN8040TA", "1")):
+            part = next(f for f in b.GetFootprints() if f.GetValue().startswith(prefix))
+            pad = next(p for p in part.Pads() if p.GetNumber() == number)
+            pad.SetPosition(pad.GetPosition() + pcbnew.VECTOR2I(0, MM(0.03)))
+            moved.append(f"pad {number} of {part.GetReference()}")
+        said = f"{len(moved)} faults in one copy, one for each part's line: " + ", ".join(moved) + " each moved 0.03 mm; every other pad untouched"
+    elif name == "track_overlap":
+        t = max((t for t in tracks if t.GetNetname() in signals and t.GetLayer() == pcbnew.F_Cu), key=lambda t: t.GetLength())
+        twin = pcbnew.PCB_TRACK(b)
+        twin.SetStart(t.GetStart()); twin.SetEnd(t.GetStart() + (t.GetEnd() - t.GetStart()) / 2)
+        twin.SetWidth(t.GetWidth()); twin.SetLayer(t.GetLayer()); twin.SetNet(t.GetNet())
+        b.Add(twin)
+        said = f"a second piece of track laid over the first half of the longest front track ({t.GetNetname()}), same net and width"
     elif name == "amp_pad_moved":
         part = next(f for f in b.GetFootprints() if f.GetValue().startswith("INA240"))
         pad = next(p for p in part.Pads() if p.GetNumber() == "8")
@@ -515,9 +564,29 @@ def board_fault(name, pcb_path):
         z.UnFill()
         said = "the +3V3_F supply plane left as an outline with no copper poured in it"
     elif name == "track_gone_no_pour":
-        t = max((t for t in tracks if t.GetLayer() == pcbnew.F_Cu and t.GetNetname() in signals), key=lambda t: t.GetLength())
+        # The longest front signal track whose removal really changes the poured copper, found by trying each, longest
+        # first, on a fresh copy in memory. Since the D2PAK board (2026-11-27) the longest of all runs in a strip that
+        # new copper could not join to anything, so pouring again changed nothing there and the fault planted nothing.
+        def front_ground(zones):
+            return sum(z.GetFilledPolysList(pcbnew.F_Cu).Area() for z in zones) / 1e12
+        chosen = None
+        for cand in sorted((t for t in tracks if t.GetLayer() == pcbnew.F_Cu and t.GetNetname() in signals), key=lambda t: -t.GetLength())[:8]:
+            trial = pcbnew.LoadBoard(str(pcb_path))
+            every = list(trial.Zones())
+            ground = [z for z in every if z.GetNetname() == "GND" and z.IsOnLayer(pcbnew.F_Cu)]
+            before = front_ground(ground)
+            # moved to a drawing layer rather than removed: the copper is gone just the same, and KiCad 9's Python
+            # module hands back untyped objects once an item has been removed from a board
+            next(u for u in trial.GetTracks() if u.m_Uuid.AsString() == cand.m_Uuid.AsString()).SetLayer(pcbnew.Dwgs_User)
+            trial.BuildConnectivity()
+            pcbnew.ZONE_FILLER(trial).Fill(every)
+            if front_ground(ground) - before > 0.5:
+                chosen = cand
+                break
+        t = chosen
         b.Remove(t)
-        said = f"a {mm(t.GetLength()):.1f} mm front track of {t.GetNetname()} deleted and the copper areas NOT poured again, so the saved copper still has the track's channel in it"
+        said = (f"a {mm(t.GetLength()):.1f} mm front track of {t.GetNetname()} deleted (the longest whose removal changes the poured ground) and the copper "
+                f"areas NOT poured again, so the saved copper still has the track's channel in it")
     elif name == "power_caps":
         cap = b.FindFootprintByReference("C15")
         cap.SetPosition(cap.GetPosition() + pcbnew.VECTOR2I(0, MM(8)))
@@ -529,9 +598,9 @@ def board_fault(name, pcb_path):
         said = (f"TWO faults in one copy, at opposite ends of the board: C15 (a gate driver capacitor) moved 8 mm from its pin without re-routing; "
                 f"and all {len(gone)} ground vias within 3.3 mm of bus capacitor C1's ground pad deleted")
     elif name == "heat_front_inner_spokes":
-        high = next(f for f in fets if any(p.GetNetname() == "VBUS" and p.GetNumber() == "5" for p in f.Pads()))
-        low = next(f for f in fets if f is not high and not any(p.GetNetname() == "VBUS" and p.GetNumber() == "5" for p in f.Pads()))
-        v = grid(high)[12]
+        high = next(f for f in fets if any(p.GetNetname() == "VBUS" and p.GetNumber() == "2" for p in f.Pads()))
+        low = next(f for f in fets if f is not high and not any(p.GetNetname() == "VBUS" and p.GetNumber() == "2" for p in f.Pads()))
+        v = grid(high)[len(grid(high)) // 2]
         no_copper([ring(v, 0.5)], pcbnew.In2_Cu)
         # the front: the pad itself is the copper, so the via is moved to the pad's corner, where most of its ring hangs over the edge
         box_ = max(low.Pads(), key=lambda p: p.GetBoundingBox().GetWidth() * p.GetBoundingBox().GetHeight()).GetBoundingBox()
@@ -556,18 +625,19 @@ def board_fault(name, pcb_path):
                 gone += 1
         shunts = lows
         # island A on the back: a strip 7.2 mm wide round x = 27. Bare board across all but its last 0.6 mm, for 2 mm of its length.
-        fet = next(f for f in fets if any(p.GetNetname() == "PH_A" and p.GetNumber() == "5" for p in f.Pads()))
+        fet = next(f for f in fets if any(p.GetNetname() == "PH_A" and p.GetNumber() == "2" for p in f.Pads()))
         x = mm(fet.GetPosition().x)
-        y = mm(fet.GetPosition().y) + 5.0
+        y = mm(fet.GetPosition().y) - 6.3                # the low-side MOSFET is below the shunt since 2026-11-27: up the island, past the ground vias' bulge
         slot = [(MM(x - 7.0), MM(y)), (MM(x + 3.0), MM(y)), (MM(x + 3.0), MM(y + 2.0)), (MM(x - 7.0), MM(y + 2.0))]
         no_copper([slot])
         # the ground layer: a slit from the top edge to 0.5 mm short of the bottom of the plane, between the battery pads and the half-bridges
-        slit = [(MM(20.0), MM(0.0)), (MM(20.4), MM(0.0)), (MM(20.4), MM(48.8)), (MM(20.0), MM(48.8))]
+        bottom = mm(b.GetBoardEdgesBoundingBox().GetBottom()) - 1.0
+        slit = [(MM(20.0), MM(0.0)), (MM(20.4), MM(0.0)), (MM(20.4), MM(bottom)), (MM(20.0), MM(bottom))]
         no_copper([slit], pcbnew.In1_Cu)
         refill()
         said = (f"THREE faults in one copy, on different layers: the 4 ground vias nearest each of the {len(shunts)} low-side MOSFETs' source pads deleted ({gone} vias); "
                 f"island A on the back cut across at y = {y:.1f} to {y + 2:.1f} mm, leaving at most 0.6 mm of its 7.2 mm; and the ground layer slit from the top "
-                f"edge down to y = 48.8 mm at x = 20 mm, between the battery pads and the half-bridges; copper poured again")
+                f"edge down to y = {bottom:.1f} mm at x = 20 mm, between the battery pads and the half-bridges; copper poured again")
     elif name in ("sense_pairs", "sense_track_moved"):
         shunts = sorted((f for f in b.GetFootprints() if "0.5m" in f.GetValue() and any(p.GetNetname().startswith("MOT_") for p in f.Pads())), key=lambda f: f.GetPosition().x)
 
@@ -598,7 +668,7 @@ def board_fault(name, pcb_path):
                     f"{c.GetReference()}'s sense pad on {pc.GetNetname()} moved 0.5 mm sideways (take-off distance, the other pad of the pair)")
     elif name in ("bulk_via_tracks", "bulk_can_moved", "bulk_can_removed"):
         # the cans and the high-side MOSFETs, found the way check.py section 4b finds them
-        cans = [f for f in b.GetFootprints() if "EEHZS1K101UV" in f.GetValue()]
+        cans = [f for f in b.GetFootprints() if "EEHZS1K101U" in f.GetValue()]
         high = [f for f in fets if any(p.GetNetname() == "VBUS" for p in f.Pads())]
         away = lambda f: min(gap(f.GetPosition(), q.GetPosition()) for q in high)
         cans.sort(key=away)
@@ -652,7 +722,7 @@ def run_case(name, folder):
     """Make one damaged copy and run its check.py. Returns (name, what was planted, check.py's lines, error text)."""
     copy = folder / name / "board" / "channel"
     shutil.copytree(HERE, copy, ignore=shutil.ignore_patterns("out", "__pycache__", "*.pyc"))
-    for shared in ("sim", "docs"):                           # check.py reads these by relative path; they are not changed
+    for shared in ("sim", "docs", "tools"):                  # check.py reads these by relative path; they are not changed
         os.symlink(ROOT / shared, folder / name / shared)
     if (copy / "check.py").read_bytes() != (HERE / "check.py").read_bytes():
         return name, "", [], "the copy of check.py differs from the real one"
@@ -682,7 +752,11 @@ def run_case(name, folder):
                              capture_output=True, text=True, timeout=300)
         if run.returncode:
             return name, "", [], "could not plant: " + run.stderr.strip()[-400:]
-        planted = next(line[9:] for line in run.stdout.splitlines() if line.startswith("PLANTED: "))
+        # KiCad's Python layer may print its own warnings onto the same line first ("swig/python detected a memory
+        # leak", once per via deleted: 90 of them under a D2PAK), so the sentence is looked for anywhere in a line.
+        planted = next((line.split("PLANTED: ", 1)[1] for line in run.stdout.splitlines() if "PLANTED: " in line), None)
+        if planted is None:
+            return name, "", [], "could not plant: no PLANTED line in " + run.stdout.strip()[-300:]
     run = subprocess.run([sys.executable, str(copy / "check.py")], capture_output=True, text=True, timeout=600, env=env)
     lines = [line.strip() for line in run.stdout.splitlines() if line.strip().startswith(("PASS", "FAIL"))]
     return name, planted, lines, "" if lines else "check.py printed nothing: " + run.stderr.strip()[-400:]

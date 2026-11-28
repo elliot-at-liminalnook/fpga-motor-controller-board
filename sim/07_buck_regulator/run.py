@@ -57,9 +57,9 @@ ILIMIT_MIN, ILIMIT_MAX = 0.41, 0.61     # current limit threshold, amps
 TON_MIN = 400e-9                        # shortest allowed on-time, DRV page 49
 FB_RIPPLE_MIN = 25e-3                   # "25 mV to 50 mV" at the pin, DRV page 47
 I_RATED = 0.35                          # "350-mA buck regulator", DRV page 21
-L_RATING = 0.75                         # "330u 0.75A" in circuit.py
+L_RATING = 0.75                         # "SRN8040TA-331M 330u 0.75A" in circuit.py
 RCL = 1.1e6                             # in circuit.py
-D_RATING_A, D_RATING_V = 1.0, 100.0     # "100V 1A Schottky" in circuit.py
+D_RATING_A, D_RATING_V = 1.0, 100.0     # "MBRA1H100T3G 100V 1A" in circuit.py
 
 # ------------------------------------------------------------------
 # The load: every consumer on the +3V3 net in circuit.py, in milliamps.
@@ -198,9 +198,9 @@ TOL = {
 print("0. The values here are the ones on the board")
 text = CIRCUIT_PY.read_text()
 for wanted, what in [
-    ('"237k", "BUCK_RT"', "on-time resistor"), ('"330u 0.75A"', "inductor"), ('"3.24k", "BUCK_L", "BUCK_FB"', "divider, upper"),
+    ('"237k", "BUCK_RT"', "on-time resistor"), ('"SRN8040TA-331M 330u 0.75A"', "inductor"), ('"3.24k", "BUCK_L", "BUCK_FB"', "divider, upper"),
     ('"10k", "BUCK_FB", "GND"', "divider, lower"), ('"1", "BUCK_L", "+3V3"', "ripple resistor"), ('"22u 6.3V", "+3V3"', "output capacitor"),
-    ('"1.1M", "BUCK_RCL"', "off-time resistor"), ('"100V 1A Schottky"', "diode"),
+    ('"1.1M", "BUCK_RCL"', "off-time resistor"), ('"MBRA1H100T3G 100V 1A"', "diode"),
 ]:
     found = wanted in text
     ok &= found

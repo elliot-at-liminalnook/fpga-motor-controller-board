@@ -22,16 +22,17 @@ this calculation and are printed as such.
 import math
 import sys
 
-# ---- from the MOSFET's datasheet (TI CSD19532Q5B, SLPS414B)
-R_ON_25 = 4.9e-3        # ohm, maximum at 25 C with 10 V on the gate            [FET page 3]
-R_ON_HOT = 1.75         # times that at 125 C, read by eye from figure 8         [FET page 6]
-THETA_JC = 0.8          # C/W, junction to case, maximum                        [FET page 1]
-T_J_MAX = 150.0         # C, absolute maximum junction temperature              [FET page 1]
-Q_GD = 8.7e-9           # coulomb, gate-to-drain charge                         [FET page 1]
+# ---- from the MOSFET's datasheet (TI CSD19536KTT, SLPS540C), the D2PAK part since 2026-11-27 (../decisions.md, 29).
+# Until then: CSD19532Q5B, 4.9 mOhm, 1.75 at 125 C, 0.8 C/W, 150 C, 8.7 nC.
+R_ON_25 = 2.4e-3        # ohm, maximum at 25 C with 10 V on the gate            [FET page 3, section 4.1]
+R_ON_HOT = 1.7          # times that at 125 C, read by eye from figure 4-8       [FET page 5; VGS = 10 V curve, between 1.6 and 1.8]
+THETA_JC = 0.4          # C/W, junction to case, maximum                        [FET page 3, section 4.2]
+T_J_MAX = 175.0         # C, absolute maximum junction temperature              [FET page 1, "Operating Junction, -55 to 175"]
+Q_GD = 17e-9            # coulomb, gate-to-drain charge, typical                [FET page 3]
 # ---- the board
 R_SHUNT = 0.5e-3        # ohm
 V_BUS = 50.4            # V, 12 cells fully charged
-N_VIAS = 25             # per MOSFET, under its drain pad (layout.py puts them there)
+N_VIAS = 90             # per MOSFET, under its tab (layout.py puts 9 x 10 there)
 VIA_DRILL, BOARD_THICK = 0.3e-3, 1.6e-3      # m
 # ---- assumed: no datasheet behind these
 PLATING = 25e-6         # m of copper on the wall of each via                   [assumed, typical]
@@ -39,15 +40,18 @@ K_COPPER = 390.0        # W/m/K, a physical constant for copper
 F_PWM = 20e3            # Hz, switching frequency                               [assumed, placeholder]
 I_GATE = 0.3            # A, gate drive current the driver is set to            [assumed setting]
 PAD_THICK, PAD_K = 0.5e-3, 3.0   # m and W/m/K: the soft insulating pad         [assumed, typical]
-ISLAND_HIGH, ISLAND_LOW = 7.2e-3 * 5.6e-3, 7.2e-3 * 12e-3    # m2 of back copper pressing on the pad
+# m2 of back copper pressing on the pad, per MOSFET (layout.py): the supply island is one piece under all three
+# high-side tabs, 12 mm of it per column by 13.5 mm; each low-side island is 9.2 x 8.7 mm under the tab and 7.2 mm
+# wide for 12.5 mm more up to the shunt (its bulge beside the ground vias left out).
+ISLAND_HIGH, ISLAND_LOW = 12e-3 * 13.5e-3, 9.2e-3 * 8.7e-3 + 7.2e-3 * 12.5e-3
 T_FRAME = 50.0          # C, the robot's frame on a warm day                    [assumed]
-T_J_LIMIT = 125.0       # C, our own limit: where the 1.75 factor was read      [design decision]
+T_J_LIMIT = 125.0       # C, our own limit: where the 1.7 factor was read       [design decision]
 
 # N_VIAS above is what layout.py is asked for. check.py measures the board and passes what it found:
 #   python3 thermal.py --vias=20     "the worst MOSFET has 20 vias that really touch the island on the back"
 # so the temperatures below follow the copper that is there, not the number written here. Run with no
 # argument, the number above is used.
-VIAS_BY_HAND = 25       # the count the hand figure "25 side by side = 7.6 C/W" below was worked for
+VIAS_BY_HAND = 90       # the count the hand figure "90 side by side = 2.1 C/W" below was worked for
 for _arg in sys.argv[1:]:
     if _arg.startswith("--vias="):
         N_VIAS = int(_arg[len("--vias="):])
@@ -86,7 +90,7 @@ for label, amps in (("30 A, all day", 30.0), ("60 A, a few seconds", 60.0)):
     c, s, sh = losses(amps)
     print(f"        {label}: per half-bridge {c:.1f} W conduction + {s:.1f} W switching + {sh:.2f} W shunt; whole channel {3 * (c + s + sh):.0f} W")
 c30, s30, _ = losses(30.0)
-report(abs(c30 - 3.86) < 0.05, f"conduction at 30 A by hand: (30/sqrt 2)^2 x 4.9 mOhm x 1.75 = 3.86 W; computed {c30:.2f} W")
+report(abs(c30 - 1.84) < 0.05, f"conduction at 30 A by hand: (30/sqrt 2)^2 x 2.4 mOhm x 1.7 = 1.84 W; computed {c30:.2f} W")
 
 print("2. The path to the frame")
 for name, island in (("high side", ISLAND_HIGH), ("low side", ISLAND_LOW)):
@@ -96,7 +100,7 @@ for name, island in (("high side", ISLAND_HIGH), ("low side", ISLAND_LOW)):
 high = sum(path(ISLAND_HIGH).values())
 if N_VIAS != VIAS_BY_HAND:
     print(f"        measured on the board: {N_VIAS} vias joined under the worst MOSFET, not the {VIAS_BY_HAND} the hand figure below is for")
-report(abs(via_resistance() - 7.6) < 0.3, f"vias by hand: 1.6 mm / (390 x 0.0216 mm2) = 190 C/W each, 25 side by side = 7.6 C/W; computed {via_resistance():.1f}")
+report(abs(via_resistance() - 2.1) < 0.1, f"vias by hand: 1.6 mm / (390 x 0.0216 mm2) = 190 C/W each, 90 side by side = 2.1 C/W; computed {via_resistance():.1f}")
 
 print("3. Junction temperature, frame at %.0f C, worst MOSFET (high side)" % T_FRAME)
 cases = [
@@ -108,38 +112,34 @@ for label, watts, limit in cases:
     t_j = T_FRAME + watts * high
     report(t_j <= limit, f"{label}: {watts:.1f} W x {high:.1f} C/W -> {t_j:.0f} C (limit {limit:.0f})")
 c60, s60, _ = losses(60.0)
-p60 = (c60 + s60) / 2
-steady = T_FRAME + p60 * high
-print(f"        60 A, motor turning: {p60:.1f} W per MOSFET. If it lasted for ever: {steady:.0f} C. It must not last.")
 
-print("4. How long may 60 A last? A rough estimate")
-# Something that heats up needs energy to do it: its "heat capacity", in joules per degree. A hot spot with heat
-# capacity C behind a thermal resistance R warms towards its final temperature with time constant R x C, the same
-# shape as a capacitor charging through a resistor.
-# What warms up with the MOSFET: its own package, and the piece of board directly under it. Sizes are rough.
-PACKAGE = 5e-3 * 6e-3 * 1e-3 * 4.0e6        # m3 x J/m3/K: a 5 x 6 x 1 mm package, taken as mostly copper and moulding  [assumed]
-BOARD = 7e-3 * 6e-3 * 1.6e-3 * 2.0e6        # the board under it: glass-epoxy at about 2 MJ/m3/K                           [assumed]
-capacity = PACKAGE + BOARD
-tau = high * capacity
-start = T_FRAME + (c30 + s30) / 2 * high     # already warm from running at 30 A
-
-
-def seconds_to(limit):
-    if math.isinf(steady):               # no vias at all: there is no finite answer, and nan fails the comparison below
-        return float("nan")
-    return -tau * math.log((steady - limit) / (steady - start)) if steady > limit else float("inf")
-
-
-print(f"        heat capacity about {capacity:.2f} J/C, so the time constant is {high:.1f} C/W x {capacity:.2f} J/C = {tau:.1f} s")
-print(f"        starting from {start:.0f} C (steady at 30 A) and heading for {steady:.0f} C:")
-print(f"        it passes {T_J_LIMIT:.0f} C after about {seconds_to(T_J_LIMIT):.1f} s, and {T_J_MAX:.0f} C after about {seconds_to(T_J_MAX):.0f} s")
-by_hand = -(12.5 * 0.25) * math.log((154 - 125) / (154 - 78))
-report(abs(seconds_to(T_J_LIMIT) - by_hand) < 0.5, f"by hand: -(12.5 x 0.25) x ln((154 - 125) / (154 - 78)) = {by_hand:.1f} s; computed {seconds_to(T_J_LIMIT):.1f} s")
-print("        So 'a few seconds' at 60 A means about three, from a warm start, on this heat path.")
-print("        SUPERSEDED: this is one resistance and one heat store, with the motor turning. sim/06_heat_path splits the")
-print("        path into three stores and adds the motor held still: about 1.3 s turning, a third of a second or less held still.")
-print("        This is the least certain figure here: the heat capacity is a guess at sizes and materials.")
+print("4. How long may 60 A last?")
+# With the 5 x 6 mm MOSFETs (until 2026-11-27) the answer was "about a second turning, a third of a second held
+# still": the steady temperature at 60 A was far over the limit, so only the heat stores bought time. With the D2PAK
+# the steady temperature itself is under the limit in all three cases, and then no heat store is needed for the
+# answer: 60 A may last as long as the frame stays at 50 C. The time it would take is printed only where needed.
+PACKAGE = 10.16e-3 * 9.15e-3 * 4.55e-3 * 2.0e6   # J/C: the D2PAK's body (FET page 13, nominal) at 2 MJ/m3/C    [assumed, as sim/06]
+BOARD = 7.48e-3 * 8.55e-3 * 1.6e-3 * 2.0e6       # J/C: the board under the tab, glass-epoxy at 2 MJ/m3/C          [assumed]
+tau = high * (PACKAGE + BOARD)
+for label, watts, limit in (
+        ("60 A, motor turning (each MOSFET takes half)", (c60 + s60) / 2, T_J_LIMIT),
+        ("60 A, motor held still, heat shared by the pair", 60.0 ** 2 * R_ON_25 * R_ON_HOT / 2, T_J_LIMIT),
+        ("60 A, motor held still, one MOSFET takes it all", 60.0 ** 2 * R_ON_25 * R_ON_HOT, T_J_LIMIT)):
+    steady = T_FRAME + watts * high
+    if steady <= limit:
+        text = "never reaches the limit"
+    elif math.isinf(steady):
+        text = "no path for the heat"
+    else:
+        start = T_FRAME + (c30 + s30) / 2 * high
+        text = f"reaches the limit after about {-tau * math.log((steady - limit) / (steady - start)):.1f} s (time constant {tau:.1f} s)"
+    report(steady <= limit, f"{label}: {watts:.1f} W x {high:.2f} C/W -> {steady:.0f} C steady (limit {limit:.0f}): {text}")
+by_hand = 50 + 60 ** 2 * 2.4e-3 * 1.7 * (0.4 + 190 / 90 + 0.5e-3 / (3 * 12e-3 * 13.5e-3))
+worst = T_FRAME + 60.0 ** 2 * R_ON_25 * R_ON_HOT * high
+report(abs(worst - by_hand) < 1.0, f"worst case by hand: 50 + 60^2 x 2.4 mOhm x 1.7 x (0.4 + 190/90 + 0.5 mm / (3 x 12 x 13.5 mm2)) = {by_hand:.0f} C; computed {worst:.0f} C")
+print("        sim/06_heat_path has the same answer with three heat stores instead of one path (the D2PAK case there).")
 print("5. What this rests on")
 print("        Assumed, with no datasheet: via plating 25 um, pad 0.5 mm at 3 W/m/K, frame 50 C, 20 kHz, 0.3 A gate drive.")
-print("        Ignored: heat spreading sideways in the copper (helps), neighbours heating each other (hurts).")
+print("        Ignored: heat spreading sideways in the copper (helps), neighbours heating each other (hurts), and the frame")
+print("        itself warming: the frame is taken to stay at 50 C whatever flows into it.")
 sys.exit(0 if ok else 1)

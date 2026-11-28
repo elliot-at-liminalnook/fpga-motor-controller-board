@@ -10,6 +10,7 @@ that day: see [datasheet-log.md](datasheet-log.md).
 
 ## 1. Which MOSFET?
 
+- **Replaced on 2026-11-27 by the owner's choice of the CSD19536KTT: see entry 29.** What follows is the first choice.
 - **Chosen:** TI CSD19532Q5B. 100 V, 4.0 mΩ typical, 5 by 6 mm package.
 - **Also possible:** TI CSD19502Q5B (80 V, 3.4 mΩ, same package and
   footprint); TI CSD19536KTT (100 V, about 2 mΩ, a much larger package).
@@ -483,6 +484,60 @@ has a **default**: the level it takes when its input side has no power.
 - **Costs:** signals take about 45 s instead of about 15 s; the code is
   newer and has been checked on fewer boards of this kind (planes,
   copper areas, net ties) than on two-layer test boards.
+
+## 28. The vias under the MOSFETs: filled, or only where no paste is printed? (AWAITS THE OWNER)
+
+- **The problem:** each MOSFET's drain pad has 25 open 0.3 mm vias under its solder paste. In the reflow oven,
+  melted solder runs down open holes and can leave the joint under the MOSFET short of solder.
+- **Now (default, `layout.py --vias=filled`):** the 25 vias stay, and the board must be ordered with them **filled and
+  capped**, which makes the pad solid copper again. MacroFab's capability page lists "Via in pad: epoxy filled and
+  capped" (read 2026-11-27). JLCPCB's own guides say resin filling is free from 6 layers up; this board has 4, so it
+  is an extra-cost option there (price not read).
+- **Also possible (`--vias=gaps`):** open vias only in the bare gaps between the paste openings, tented on the back,
+  as TI's assembly engineers advise for open vias (TI E2E forum, thread 984537). With MacroFab's 0.5 mm between holes
+  only 8 vias of 0.2 mm fit, about a fifth of the copper in the via walls: far less heat reaches the back.
+- **Why filled is the default:** the owner wants 60 A to last longer, and the via walls are the largest single
+  resistance in the heat path (lesson 06).
+- **Also depends on:** entry 29, if the MOSFETs change.
+
+## 29. The MOSFETs: TI CSD19536KTT in a D2PAK (THE OWNER'S CHOICE, 2026-11-27)
+
+- **Chosen by the owner:** the six MOSFETs are now TI CSD19536KTT, in a D2PAK (TO-263) package, replacing the
+  CSD19532Q5B of entry 1. Asked for: "the 60 amps can last longer".
+- **What it changes, from TI's datasheet (SLPS540C):** 2.4 mΩ at most instead of 4.9 (page 3); 0.4 °C/W from the
+  silicon to the tab instead of 0.8 (page 3); 175 °C allowed instead of 150 (page 1). It also needs more gate
+  charge: 118 nC typical, 153 at most, against 48 and 62 (page 3).
+- **How long 60 A may last** (frame held at 50 °C; `channel/thermal.py`, checked in `make check`):
+
+  | 60 A, from steady 30 A | 5 × 6 mm part (before) | D2PAK (now) |
+  |---|---|---|
+  | Motor turning | about 1.3 s (lesson 06) | never reaches 125 °C: 67 °C steady |
+  | Motor held still, the pair sharing | about 0.3 s | never: 76 °C steady |
+  | Motor held still, one MOSFET taking it all | about 0.1 s | never: 102 °C steady |
+
+  The steady figures rest on the same assumptions as lesson 06 (via plating, the insulating pad, a frame that stays
+  at 50 °C). A hotter frame or a poorer pad eats the margin first: see lesson 06's sensitivity table.
+- **The footprint** is our own, from TI's drawing KTT0002A (pages 13 to 15): `channel/footprints.py`, checked pad by
+  pad and paste opening by paste opening in `check.py` section 6. The tab is numbered 2 (the drain); TI's drawing
+  calls it 4 and says pins 2 and 4 are joined. Under each tab, 90 vias of 0.3 mm (9 by 10), filled and capped as
+  entry 28 says.
+- **The cost:**
+  - **Board area.** The board grew from 154 × 50 to 154 × 65 mm (+30 %). Two D2PAKs stacked take 32 mm of a
+    column where two 5 × 6 mm parts took 16.
+  - **The power stage is upside down.** KiCad can only turn the D2PAK so that its gate pin faces the gate driver
+    if its leads point up, so the battery supply moved to the bottom of the board and the motor pads to the top.
+  - **Gate drive heat.** The gate driver feeds the larger gates from the battery supply and turns most of it into
+    heat. By TI's own method (DRV8353 datasheet pages 68 to 71) its silicon reaches about 117 °C at 20 kHz with a
+    60 °C surround, against 96 °C with the old part; its thermal warning starts at 130 °C at the earliest
+    (`channel/gatedrive.py`). So 20 kHz has about 13 °C in hand, and about 27 kHz is the ceiling on these
+    assumptions.
+  - **Slower edges.** At the same gate current each switching edge takes about twice as long (17 nC of
+    gate-to-drain charge against 8.7), so switching losses double: 2.2 W per half-bridge at 60 A, against
+    7.3 W of conduction loss (`thermal.py`). Lesson 08 re-checks dead time and the gate settings.
+  - **Price and stock:** not checked.
+- **Also possible:** two 5 × 6 mm parts side by side per switch (one-takes-all 60 A then lasts about 1.7 s by the
+  scratch study of 2026-11-27, not kept), or the D2PAK with only its tab as the copper island on the back (about 16 s
+  in the worst case, same study). The owner chose the D2PAK.
 
 ## Not done
 
