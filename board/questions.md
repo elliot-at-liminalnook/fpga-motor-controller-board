@@ -131,6 +131,12 @@ the question as it was put.
 
 ### 3. How high may the supply go, and are 80 V capacitors acceptable?
 
+- **ANSWERED by the owner, 2026-11-28:** the ceiling is 75 V and the
+  80 V hybrid capacitors are accepted, with the braking levels of the
+  recommendation below (resistor on at 60 V, off at 56 V, hardware stop
+  at 68 V). Still to do before anything is ordered: re-read the
+  Panasonic datasheet's surge figure.
+
 - **Question:** what is the highest voltage the bus may reach while
   braking, and may the main capacitors be rated only 5 V above it?
 - **Now:** two figures are in use. 75 V: STATUS.md, bom.md and the
@@ -317,6 +323,13 @@ the question as it was put.
 
 ### 9. How far must battery-voltage copper stay from logic signals?
 
+- **ANSWERED by the owner, 2026-11-28:** an interim figure of 0.6 mm,
+  logged as "no reference, design decision". No standard was read.
+  Where a part's own pins are closer (the gate driver's are 0.25 mm
+  apart) the part sets the gap. It becomes a design rule, with a
+  planted-fault test, at the next layout pass, which is the one that
+  adds the FPGA. Not on the board yet.
+
 - **Question:** is 0.2 mm between copper at battery voltage and a
   3.3 V signal enough, and if not, what figure?
 - **Now:** 0.2 mm everywhere except the outer ground fill (0.5 mm).
@@ -442,6 +455,27 @@ up to the MOSFET's 175 °C limit. The figures below were for the old MOSFET; the
 - **Blocks:** the appendage board's layout; where the battery enters.
 - **Detail:** board/appendage/architecture.md, section 5 and section
   8, question 10. features.md rows L and AB.
+
+### 27. The FPGA on the battery side: the open choices (added 2026-11-28)
+
+- **Question:** six choices, set out in
+  [channel/fpga-plan.md](channel/fpga-plan.md) section 5:
+  1. what a safe stop is when the logic side is lost (coast, ramp down,
+     or brake, with the hardware stop after a delay);
+  2. whether the channel may start without the logic side;
+  3. **answered 2026-11-28: CAN only, no USB-C; the FPGA speaks CAN
+     itself, CAN FD if it fits** (a trial shows it does: fpga/can).
+     Still open: how is its flash updated, and is the Tang 25K still
+     wanted;
+  4. a hardware watchdog outside the FPGA: **answered, yes** (2026-11-28);
+  5. who writes the FPGA design;
+  6. iCE40UP5K or ECP5-25, after a trial build.
+- **Now:** the side is chosen (decisions.md, 30); nothing is drawn.
+- **Recommendation:** ramp down (or brake a turning wheel) with the
+  hardware stop as a delayed backstop; the RP2040 loads the FPGA, with a
+  flash footprint left; the watchdog, yes. Choices 3 and 5 are yours alone.
+- **Blocks:** the schematic of the FPGA block (plan step 6). Steps 1 to 3
+  of the plan can start without any of these.
 
 ### Smaller decisions
 

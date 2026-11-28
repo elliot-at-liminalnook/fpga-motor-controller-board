@@ -55,6 +55,16 @@ wire.** What follows is the first choice, kept for the record.
 - **Why:** small, simple, and one serial bus carries everything across
   the barrier. It samples one input after another, not all at once,
   which is a known compromise for a first version.
+- **Changed by the owner on 2026-11-28, not on the board yet:** the two
+  converters sample together. Phase A goes to one and phase B to the
+  other, sharing a chip select, so both are taken at the same instant;
+  C is worked out as −(A + B) and also read one frame later as a
+  cross-check. Why: read in turn, the three currents were up to about
+  4 A apart at speed (`fpga/looptime.py`, a hand estimate). Cost: one
+  current moves to the second converter on the schematic, and each
+  converter needs its own data-out wire to the FPGA. It is in the trial
+  FPGA design (`fpga/trial`); the schematic changes when the FPGA is
+  drawn in (fpga-plan.md, step 6).
 
 ## 5. How is the barrier crossed?
 
@@ -162,6 +172,15 @@ two encoder connectors, the limit switch, the holding brake output.
   ordinary four-layer board any of the three assemblers can make. The
   holes are the weakest link in the heat path, so this is a place to
   come back to.
+
+## 16a. How far is battery-voltage copper kept from logic signals? (THE OWNER, 2026-11-28)
+
+- **Chosen:** 0.6 mm, as an interim figure. Until now 0.2 mm.
+- **Why:** no reference, design decision. At 0.2 mm one solder bridge puts the battery on a 3.3 V pin, and with
+  the FPGA on the battery side that pin can be the FPGA's own. No safety standard was read.
+- **Limits:** a part's own pin spacing wins where it is closer (the gate driver's pins are 0.25 mm apart).
+- **Not done:** the design rule, its planted-fault test, and the rerouting. A trial rule found 503 places closer
+  than 0.6 mm. All of it goes in at the next layout pass.
 
 ## 16. How wide is the isolation gap?
 
@@ -304,7 +323,13 @@ has a **default**: the level it takes when its input side has no power.
   limits it is held to, 20 °C at 30 A and 40 °C at 60 A, are a design
   decision with no source.
 
-## 23. Which bulk capacitors, how many, and where? (AWAITS THE OWNER)
+## 23. Which bulk capacitors, how many, and where? (DECIDED BY THE OWNER, 2026-11-28: SIX)
+
+- **Decided by the owner on 2026-11-28:** six of the 80 V hybrids, not five, and the 80 V rating against the 75 V
+  ceiling is accepted (questions.md, 3). Why: five leave 7 % in hand only if they share the ripple equally, which
+  cans 12 to 30 mm from the half-bridges will not; six leave 23 %. **Not on the board yet:** it is still drawn with
+  five. The sixth goes in at the next layout pass, with the FPGA. The growth figures below predate the D2PAK
+  layout and are to be re-measured then.
 
 - **Chosen, as a recommendation only:** five Panasonic EEHZS1K101UV
   (100 µF, 80 V, a hybrid polymer electrolytic: lesson 09), in place of
@@ -538,6 +563,32 @@ has a **default**: the level it takes when its input side has no power.
 - **Also possible:** two 5 × 6 mm parts side by side per switch (one-takes-all 60 A then lasts about 1.7 s by the
   scratch study of 2026-11-27, not kept), or the D2PAK with only its tab as the copper island on the back (about 16 s
   in the worst case, same study). The owner chose the D2PAK.
+
+## 30. An FPGA on the battery side of each channel (THE OWNER'S CHOICE, 2026-11-28, NOT DESIGNED YET)
+
+- **Chosen by the owner:** each channel carries its own FPGA on the battery side of the isolation barrier, for fast
+  control loops and so the channel can stop its motor safely by itself when the logic side is disconnected. Of the
+  two options in `docs/research/fpga-on-the-channel.md` section 3, this is A. It is how decision 26's "small logic
+  chip per channel" would be built.
+- **What follows from it:** the current loop no longer crosses the barrier; about 6 to 8 slow signals cross instead
+  of 16 fast ones; the FPGA's supply comes from the battery side, so its load joins the gate driver's 3.3 V regulator
+  and its heat (`channel/gatedrive.py` assumes 100 mA today).
+- **Also chosen by the owner, 2026-11-28:** on losing the logic side the FPGA ramps the current down (a safe stop);
+  the channel may start without the logic side, so the FPGA has its own flash chip; Claude writes the FPGA design.
+  A hardware watchdog outside the FPGA turns the driver off if the FPGA stops (no part chosen yet). The two
+  converters sample phases A and B at the same instant (entry 4). No development board: answers come from
+  simulation, with our own tools where none exist. The FPGA checks are run by hand, not by `make check`.
+- **Commands arrive by CAN only** (the owner, 2026-11-28): a CAN bus in and out on the logic side, no USB-C and no
+  RP2040.
+- **The FPGA speaks CAN itself, in CAN FD if that fits, else classic CAN** (the owner, 2026-11-28). A trial
+  controller (`fpga/can`) shows CAN FD fits: 769 logic cells, 64 % of the iCE40UP5K together with the motor logic.
+  Its frame format matches 270 frames recorded from a commercial CAN interface (`fpga/can/reference_check.py`).
+  The reference those came from says CAN is protected by Bosch patents: not looked into, and a question before
+  this project's licence is chosen.
+- **Not decided:** the part (iCE40UP5K or ECP5-25); how the FPGA's flash chip is updated; whether the Tang 25K
+  (features.md, row R) is still wanted; the CAN bus driver chip. The plan, its steps and its checks, and those decisions, are in
+  [channel/fpga-plan.md](channel/fpga-plan.md).
+- **Not done:** everything. The channel board still has its 20-pin header and three isolators.
 
 ## Not done
 

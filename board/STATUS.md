@@ -35,6 +35,30 @@ project. That is not part of `make check`: it was run by hand.
 **Nothing here has been built.** "No errors" means the files are
 consistent and keep their clearances. It does not mean the board works.
 
+## Started on 2026-11-28: an FPGA on the battery side of each channel
+
+The owner's choice (decisions.md, 30). Nothing is on the schematic or the
+board yet: the channel still has its 20-pin header and three isolators.
+
+- **The plan** is [channel/fpga-plan.md](channel/fpga-plan.md).
+- **Done so far,** in [../fpga/](../fpga/README.md): a trial design in
+  Verilog that fits the iCE40UP5K (49 % of its logic cells, at 36 MHz),
+  simulated against a motor model with a safe stop; the timing of one
+  round by hand; the 3.3 V budget by hand.
+- **Found:** reading the three currents one after another put them up
+  to about 4 A apart at speed. The owner chose two converters sampling
+  at once (decisions.md, 4); the schematic has not been changed yet. The FPGA's running current is our own
+  estimate from simulation (about 2 mA, ceiling 23 mA), not a measurement.
+- **CAN FD:** a trial controller fits beside the motor logic (64 % of
+  the chip in all) and works between two simulated nodes. Its frame
+  format matches 270 frames recorded from a commercial CAN interface.
+- **Three layout decisions made on 2026-11-28, none on the board yet:**
+  0.6 mm between battery-voltage copper and logic signals (decisions.md,
+  16a); six bulk capacitors, not five (23); a 75 V ceiling with 80 V
+  capacitors (questions.md, 3). They go in with the FPGA's layout pass.
+- **Not in `make check`,** by the owner's decision of 2026-11-28: it
+  takes about seven minutes. Run `fpga/trial/check.py` by hand.
+
 ## Changed on 2026-11-27: the MOSFETs are D2PAKs
 
 The owner chose it ([decisions.md](decisions.md), 29), to make 60 A
@@ -234,7 +258,7 @@ lessons 07 to 09.
 |---|---|---|---|---|
 | Three half-bridges, 100 V MOSFETs | yes | yes | ERC, round trip | |
 | Gate driver with built-in protection | yes | yes | ERC, round trip, datasheet log | DRV8353RS |
-| Current sensing, three phases | yes | yes | ERC, round trip | Low-side shunts. In-line is better: decision 3 |
+| Current sensing, three phases | yes | yes | ERC, round trip | In the motor wire, an INA240 per phase (decisions.md, 25) |
 | Phase voltage sensing, three phases | yes | yes | ERC, round trip | |
 | Bus voltage sensing | yes | yes | ERC, round trip | |
 | Switchable current filter | yes | yes | ERC, round trip | Same values as the reference board |
