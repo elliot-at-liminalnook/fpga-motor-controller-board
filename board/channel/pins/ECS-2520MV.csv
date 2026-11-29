@@ -1,0 +1,6 @@
+# ECS ECS-2520MV (ECS-2520MV-120-BN-TR, 12.000 MHz), 4-pad 2.5 x 2.0 mm ceramic SMD. Source: datasheet "ECS-2520MV" (no document number; footer "Rev. 2026"), "PAD CONNECTIONS" table on page 1. Names exactly as printed.
+# number,name,type
+1,Tri-state,in
+2,Gnd,pwr
+3,Output,out
+4,Vdd,pwr

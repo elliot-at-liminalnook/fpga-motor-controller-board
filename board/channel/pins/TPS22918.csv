@@ -1,0 +1,8 @@
+# TI TPS22918 (TPS22918DBVR), 6-pin SOT-23 (DBV). Source: datasheet SLVSD76C (rev. C, July 2017), "Pin Functions" table on page 3. Types: VIN/VOUT/GND pwr; CT and QOD are printed as "O" but take only a capacitor / resistor, so passive.
+# number,name,type
+1,VIN,pwr
+2,GND,pwr
+3,ON,in
+4,CT,passive
+5,QOD,passive
+6,VOUT,pwr

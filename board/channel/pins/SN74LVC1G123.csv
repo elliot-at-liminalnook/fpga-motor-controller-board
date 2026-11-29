@@ -1,0 +1,10 @@
+# TI SN74LVC1G123, 8-pin VSSOP (DCU); DCT (SSOP-8) and YZP (DSBGA-8) use the same numbers. Source: datasheet SCES586E (rev. E, March 2024), Table 4-1 "Pin Functions" and Figures 4-1/4-2 on page 3. CLR is printed with an overbar (active low); written here as plain CLR. This board uses the DCT (SSOP-8) package: the same pin numbers.
+# number,name,type
+1,A,in
+2,B,in
+3,CLR,in
+4,GND,pwr
+5,Q,out
+6,Cext,passive
+7,Rext/Cext,passive
+8,VCC,pwr

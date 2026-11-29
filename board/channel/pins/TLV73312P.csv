@@ -1,0 +1,7 @@
+# TI TLV733P (TLV73312PDBVR, 1.2 V), 5-pin SOT-23 (DBV). Source: datasheet SBVS235C (rev. C, July 2019), "Pin Functions" table on page 4.
+# number,name,type
+1,IN,pwr
+2,GND,pwr
+3,EN,in
+4,NC,nc
+5,OUT,pwr

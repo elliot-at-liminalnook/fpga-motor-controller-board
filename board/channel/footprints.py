@@ -27,6 +27,12 @@ ADC_NAME = "TI_RTE0016C_WQFN-16_3x3mm_P0.5mm_EP1.68mm"        # for the ADS7038 
 SW_NAME = "TI_DBV0005A_SOT-23-5"                               # for the SN74LVC1G66 switches
 ISO_NAME = "TI_DW0016B_SOIC-16W_7.5x10.3mm_P1.27mm"            # for the ISO7760 / ISO7761 isolators
 CAN_NAME = "Panasonic_G16_CP_Elec_10x16.5"                       # for the EEHZS1K101UP bulk capacitors
+GATE_NAME = "TI_DCT0008A_SSOP-8_3x3mm_P0.65mm"                    # for the SN74LVC1G123 watchdog and the SN74LVC2G08 gates
+SOT6_NAME = "TI_DBV0006A_SOT-23-6"                                # for the TPS22918 supply switch
+SOIC8_NAME = "TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm"                 # for the TCAN1044AV CAN driver
+FPGA_NAME = "QFN-48-1EP_7x7mm_P0.5mm_EP5.35x5.35mm_Lattice_SG48"  # for the iCE40UP5K; layout.py looks for names starting "QFN-48"
+FLASH_NAME = "Winbond_SOIC-8_208mil_5.28x5.28mm_P1.27mm"          # for the W25Q32JVSSIQ
+OSC_NAME = "ECS_2520MV_2.5x2.0mm"                                 # for the ECS-2520MV oscillator
 DIODE_NAME = "onsemi_403D_SMA"                                   # for the MBRA1H100T3G regulator diode
 
 # ---- CSD19532Q5B: TI SLPS414B page 9, section 7.2 "Recommended PCB Pattern"
@@ -96,6 +102,58 @@ DRV_PASTE = (1.28, 1.37)   # p96: "9X (1.28)" by "9X (1.37)"
 DRV_PASTE_PITCH = (1.48, 1.57)      # p96: "(1.48) TYP" and "(1.57) TYP", centred on the pad's own centre line
 DRV_BODY = 7.0             # p94: 6.9 to 7.1 both ways
 
+
+# ---- The FPGA block's packages (2026-11-28). Each drawing was rendered from the maker's PDF at 250 dpi and read by
+# eye by a helper, every figure cross-checked against the PDF's text; the crops are kept with the helper's notes
+# (not in the project). On every TI drawing here the row spacing is between the centre lines of the two pad columns.
+#
+# SN74LVC1G123DCT and SN74LVC2G08DCT: package DCT0008A, drawing 4220784/D 10/2025. TI SCES586E: outline page 23, land
+# pattern page 24, stencil page 25 (the same drawing is in SCES198N). The DCU package of the same parts (0.5 mm pitch)
+# was tried first: TI's own land pattern for it leaves exactly 0.2 mm between pads, the board's smallest allowed gap.
+GATE_PITCH = 0.65          # p24
+GATE_PAD_LONG = 1.1        # p24: 8X (1.1)
+GATE_PAD_WIDE = 0.4        # p24: 8X (0.4)
+GATE_ROW_TO_ROW = 3.8      # p24: (3.8), centre line to centre line. The lead tips (p23) are 3.95 to 4.25 apart
+GATE_BODY = (3.0, 3.0)     # p23: 2.9 to 3.1 both ways; nominal taken
+TI_PAD_RADIUS = 0.05       # "(R0.05) TYP" on each of these TI land patterns
+# TPS22918DBV: package DBV0006A, drawing 4214840/G 08/2024. TI SLVSD76C: outline page 27, land page 28, stencil page 29.
+SOT6_PAD = (1.1, 0.6)      # p28: 6X (1.1) by 6X (0.6)
+SOT6_PITCH = 0.95          # p28
+SOT6_ROW_TO_ROW = 2.6      # p28: (2.6)
+SOT6_BODY = (1.6, 2.9)     # p27: 1.45 to 1.75 across the leads, 2.75 to 3.05 along them; nominal taken
+# TCAN1044AVD: package D0008A, drawing 4214825/C 02/2019. TI SLLSFJ3D: outline page 35, land page 36, stencil page 37.
+SOIC8_PAD = (1.55, 0.6)    # p36: 8X (1.55) by 8X (0.6)
+SOIC8_PITCH = 1.27         # p36
+SOIC8_ROW_TO_ROW = 5.4     # p36: (5.4)
+SOIC8_BODY = (3.9, 4.9)    # p35: 3.81 to 3.98 across the leads, 4.81 to 5.00 along them
+# iCE40UP5K-SG48: Lattice FPGA-DS-02053 v8.8 page 36 (the package), and FPGA-TN-02160 v1.5 (PCB layout): its figure 9.1
+# on PDF page 15 is a land pattern for "48 QFN" in general, and figure 11.1 on page 17 the detail of one land. Lattice
+# publishes no land pattern for the SG48 by name.
+FPGA_PITCH = 0.5           # DS-02053 p36: e = 0.50 BSC; TN-02160 fig 9.1
+FPGA_LAND = (0.40, 0.24)   # TN-02160 fig 11.1: 0.24 x 0.40 (fig 9.1 draws 0.25; the package's own terminal is 0.225 x 0.40)
+FPGA_LAND_AT = 3.30        # TN-02160 fig 9.1: lands end flush with the 7.00 mm package edge, inner tips 6.20 apart
+FPGA_EP = 5.35             # DS-02053 p36: exposed pad 5.20 / 5.35 / 5.50. NOT fig 9.1's 4.2, which is for another package:
+#                            no reference for the land's size, design decision ("match the package": hardware checklist p8)
+FPGA_PASTE_SHARE = 0.75    # TN-02160 fig 10.1: paste on 75 % of the thermal pad. No window sizes given: nine squares here
+FPGA_BODY = 7.0            # DS-02053 p36: D = E = 7.0 BSC
+# W25Q32JVSSIQ, SOIC-8 208-mil: Winbond W25Q32JV rev. I, PDF page 67. WINBOND GIVES NO LAND PATTERN, only the part's
+# outline. The lands here are worked out from it: no reference, design decision.
+FLASH_PITCH = 1.27         # p67: e = 1.27 BSC
+FLASH_SPAN = (7.70, 8.10)  # p67: H, lead tip to lead tip
+FLASH_FOOT = (0.50, 0.80)  # p67: L, the flat of the foot
+FLASH_LEAD_WIDE = 0.48     # p67: b, at most
+FLASH_BODY = (5.28, 5.28)  # p67: E and D, nominal
+FLASH_BEYOND = 0.35        # design decision: land this far past the foot at toe and heel
+# so: toe at 8.10 / 2 = 4.05 at most, heel at 7.70 / 2 - 0.80 = 3.05 at least; land from 2.70 to 4.40
+FLASH_PAD = (4.05 + FLASH_BEYOND - (3.05 - FLASH_BEYOND), 0.6)     # 1.70 long; 0.6 wide for a 0.48 lead (design decision)
+FLASH_PAD_AT = (4.05 + FLASH_BEYOND + 3.05 - FLASH_BEYOND) / 2     # 3.55 from the centre line
+# ECS-2520MV: its datasheet (footer "Rev. 2026"), page 1, figure 2 "suggested land pattern", and page 2 "Part Orientation".
+OSC_PAD = (0.9, 0.8)       # p1 fig 2: 0.9 along the 2.5 mm side, 0.8 along the 2.0 mm side
+OSC_GAP = (0.95, 0.65)     # p1 fig 2: between facing pad edges, along the 2.5 mm side and along the 2.0 mm side
+OSC_BODY = (2.5, 2.0)      # p1 fig 1
+# Pad numbers, seen from above with the long side lying: 1 bottom left, 2 bottom right, 3 top right, 4 top left
+# (p1 fig 1, the view with hatched terminals, and the p2 inset with the dot: read with some difficulty, and
+# KiCad's own footprint for this part, which is the same pattern a quarter turn round, agrees).
 
 # ---- INA240A1PW: TI SBOS662C, package PW0008A. Land pattern page 37, stencil page 38, outline page 36.
 # KiCad's own TSSOP-8 (Package_SO) puts the rows 5.725 mm apart with 1.475 x 0.4 pads; TI's drawing says 5.8 and 1.5 x 0.45.
@@ -272,6 +330,73 @@ def amplifier():
                      AMP_ROW_TO_ROW / 2 + AMP_PAD_LONG / 2 + 0.25, AMP_BODY[1] / 2 + 0.25, AMP_BODY[0], AMP_BODY[1], pads)
 
 
+def two_rows(name, description, count, pad_long, pad_wide, row_to_row, pitch, body, radius=None):
+    """Two columns of pads, pin 1 at the top left, numbered down the left and back up the right."""
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    shape, extra = ("roundrect", f"\t\t(roundrect_rratio {f(radius / pad_wide)})\n") if radius else ("rect", "")
+    half, pads = count // 2, ""
+    for i in range(half):
+        along = (i - (half - 1) / 2) * pitch
+        pads += pad(1 + i, "smd", shape, -row_to_row / 2, along, pad_long, pad_wide, cu, extra)
+        pads += pad(count - i, "smd", shape, row_to_row / 2, along, pad_long, pad_wide, cu, extra)
+    return footprint(name, description + " Written by board/channel/footprints.py", row_to_row / 2 + pad_long / 2 + 0.25,
+                     max(body[1] / 2, (half - 1) / 2 * pitch + pad_wide / 2) + 0.25, body[0], body[1], pads)
+
+
+def gate():
+    return two_rows(GATE_NAME, "TI DCT0008A, SSOP-8 (SM8), for the SN74LVC1G123 and SN74LVC2G08. Land pattern: TI SCES586E page 24.",
+                    8, GATE_PAD_LONG, GATE_PAD_WIDE, GATE_ROW_TO_ROW, GATE_PITCH, GATE_BODY, TI_PAD_RADIUS)
+
+
+def sot6():
+    return two_rows(SOT6_NAME, "TI DBV0006A, SOT-23-6, for the TPS22918. Land pattern: TI SLVSD76C page 28.",
+                    6, SOT6_PAD[0], SOT6_PAD[1], SOT6_ROW_TO_ROW, SOT6_PITCH, SOT6_BODY, TI_PAD_RADIUS)
+
+
+def soic8():
+    return two_rows(SOIC8_NAME, "TI D0008A, SOIC-8, for the TCAN1044AV. Land pattern: TI SLLSFJ3D page 36.",
+                    8, SOIC8_PAD[0], SOIC8_PAD[1], SOIC8_ROW_TO_ROW, SOIC8_PITCH, SOIC8_BODY, TI_PAD_RADIUS)
+
+
+def flash():
+    return two_rows(FLASH_NAME, "Winbond SOIC-8 208-mil, for the W25Q32JVSSIQ. Winbond gives no land pattern: lands worked out from the outline on page 67 of its datasheet.",
+                    8, FLASH_PAD[0], FLASH_PAD[1], 2 * FLASH_PAD_AT, FLASH_PITCH, FLASH_BODY)
+
+
+def fpga():
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    row, first = FPGA_LAND_AT, -5.5 * FPGA_PITCH
+    long, wide = FPGA_LAND
+    pads = ""
+    for i in range(12):         # pin 1 at the top left, counting anticlockwise seen from above (DS-02053 p36)
+        along = first + i * FPGA_PITCH
+        pads += pad(1 + i, "smd", "rect", -row, along, long, wide, cu)       # 1..12 down the left
+        pads += pad(13 + i, "smd", "rect", along, row, wide, long, cu)       # 13..24 along the bottom
+        pads += pad(25 + i, "smd", "rect", row, -along, long, wide, cu)      # 25..36 up the right
+        pads += pad(37 + i, "smd", "rect", -along, -row, wide, long, cu)     # 37..48 back along the top
+    pads += pad(49, "smd", "rect", 0, 0, FPGA_EP, FPGA_EP, ("F.Cu", "F.Mask"))
+    window = (FPGA_PASTE_SHARE * FPGA_EP ** 2 / 9) ** 0.5                    # nine equal squares making up 75 % of the pad
+    for i in (-1, 0, 1):
+        for j in (-1, 0, 1):
+            pads += pad("", "smd", "rect", i * FPGA_EP / 3, j * FPGA_EP / 3, window, window, ("F.Paste",))
+    reach = row + long / 2 + 0.25
+    return footprint(FPGA_NAME, "Lattice SG48, 48-pin QFN 7 x 7 mm, for the iCE40UP5K. Package: FPGA-DS-02053 page 36. Lands: FPGA-TN-02160 figures 9.1 and 11.1. Written by board/channel/footprints.py",
+                     reach, reach, FPGA_BODY, FPGA_BODY, pads)
+
+
+def oscillator():
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    x, y = (OSC_GAP[0] + OSC_PAD[0]) / 2, (OSC_GAP[1] + OSC_PAD[1]) / 2
+    pads = ""
+    for number, px, py in ((1, -x, y), (2, x, y), (3, x, -y), (4, -x, -y)):     # y grows downward: pad 1 is bottom left
+        pads += pad(number, "smd", "rect", px, py, OSC_PAD[0], OSC_PAD[1], cu)
+    hx, hy = x + OSC_PAD[0] / 2 + 0.25, y + OSC_PAD[1] / 2 + 0.25
+    shapes = box(-OSC_BODY[0] / 2, -OSC_BODY[1] / 2, OSC_BODY[0] / 2, OSC_BODY[1] / 2, "F.Fab", 0.1) + box(-hx, -hy, hx, hy, "F.CrtYd", 0.05) \
+        + line(-hx, hy + 0.15, -hx + 1.0, hy + 0.15, "F.SilkS", 0.12)            # the printed dash is at pad 1: bottom left
+    return footprint(OSC_NAME, "ECS-2520MV oscillator, 2.5 x 2.0 mm. Land pattern: its datasheet, page 1, figure 2. Written by board/channel/footprints.py",
+                     hx, hy, OSC_BODY[0], OSC_BODY[1], pads, shapes=shapes)
+
+
 def converter():
     cu = ("F.Cu", "F.Mask", "F.Paste")
     corners = lambda wide: f"\t\t(roundrect_rratio {f(ADC_RADIUS / wide)})\n"
@@ -354,7 +479,8 @@ def d2pak():
 
 if __name__ == "__main__":
     LIBRARY.mkdir(exist_ok=True)
-    for name, body in ((FET_NAME, mosfet()), (D2PAK_NAME, d2pak()), (DRV_NAME, driver()), (AMP_NAME, amplifier()), (ADC_NAME, converter()), (SW_NAME, switch()),
+    for name, body in ((FET_NAME, mosfet()), (D2PAK_NAME, d2pak()), (DRV_NAME, driver()), (AMP_NAME, amplifier()), (GATE_NAME, gate()), (SOT6_NAME, sot6()), (SOIC8_NAME, soic8()), (FPGA_NAME, fpga()),
+                       (FLASH_NAME, flash()), (OSC_NAME, oscillator()), (ADC_NAME, converter()), (SW_NAME, switch()),
                        (ISO_NAME, isolator()), (CAN_NAME, can()), (DIODE_NAME, diode())):
         (LIBRARY / f"{name}.kicad_mod").write_text(body)
         print(f"wrote {LIBRARY.name}/{name}.kicad_mod")

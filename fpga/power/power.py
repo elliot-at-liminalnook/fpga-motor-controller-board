@@ -107,6 +107,8 @@ def count(work, netlist, nets, bench, top="tb"):
 
 
 work = tempfile.mkdtemp(prefix="fpga_power_")
+import atexit, shutil  # noqa: E401,E402
+atexit.register(shutil.rmtree, work, True)     # /tmp is held in memory on this machine: leave nothing behind
 # ---------------------------------------------------------------------------------------------------------------
 print("FPGA supply current, step 1: counting toggles in a design whose answer is known")
 bench = os.path.join(work, "tb_counter.v")

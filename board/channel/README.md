@@ -17,9 +17,10 @@ appendage will carry three or four of these.
 | Power stage | 6 × CSD19536KTT MOSFETs (D2PAK), 3 shunts (one in each motor wire), capacitors | Switches the battery onto the motor's three wires |
 | Gate driver | DRV8353RS | Drives the MOSFETs, makes 3.3 V, and shuts everything off on overcurrent. Its own current amplifiers are not used (../decisions.md, 25) |
 | Sensing | 3 × INA240A1 current amplifiers, 2 × ADS7038 converters, dividers, 6 × SN74LVC1G66 switches | Reads each motor wire's current with its own amplifier (lesson 11), and turns currents, voltages and temperatures into numbers through the switchable filters of lesson 03 |
-| Isolation | 2 × ISO776xF, 1 × ISO7761 | Carries every signal between the FPGA and the power side with no electrical connection |
+| FPGA block (since 2026-11-28) | iCE40UP5K FPGA, W25Q32JV flash, 12 MHz oscillator, 1.2 V regulator, supply switch, a watchdog timer and three small logic chips | Runs the switch timing, the current loop and the protection on the battery side, and stops the bridge in plain hardware if the FPGA hangs or the logic side goes away (../decisions.md, 30 and 31) |
+| Isolation and CAN | 1 × ISO7763, 1 × TCAN1044AV CAN driver, two 5-pin connectors | Carries CAN and a stop line between the battery side and the cable, with no electrical connection. The cable brings 5 V for its own side |
 
-120 parts on 90 nets. Why each was chosen is in
+181 parts on 123 nets. Why each was chosen is in
 [../decisions.md](../decisions.md). Where each figure was read is in
 [../datasheet-log.md](../datasheet-log.md). What is and is not built is
 tracked in [../STATUS.md](../STATUS.md).
@@ -35,15 +36,15 @@ that judge the result:
 | 2 | [schematic.py](schematic.py) | `kicad/channel.kicad_sch`, then checks it |
 | 3 | [layout.py](layout.py) | `kicad/channel.kicad_pcb`: places, draws the power copper, routes. The signal tracks are laid by the negotiating router in [tools/router](../../tools/router/README.md); `--router=greedy` brings back the old one |
 | any time | [check.py](check.py) | Nothing: runs every check on what is there. `make check` runs it. |
-| any time | [loop.sh](loop.sh) | Step 3 and then every check, with a short summary. About 45 seconds. |
-| before trusting a check | [planted.py](planted.py) | Nothing: damages a copy of the board once for every check and confirms the check says FAIL. About 3.5 minutes. `make check` runs it. |
+| any time | [loop.sh](loop.sh) | Step 3 and then every check, with a short summary. About 8 minutes. |
+| before trusting a check | [planted.py](planted.py) | Nothing: damages a copy of the board once for every check and confirms the check says FAIL. About 7 minutes. `make check` runs it. |
 
 The schematic is a grid of parts with a name label on every pin. It is
 not pleasant to read. It is exactly the circuit in `circuit.py`, KiCad
 opens it, and KiCad's netlist from it is what the board is built from.
 
-`layout.py` takes about 70 seconds, 45 of them in the negotiating router,
-and `check.py` about 12 (measured on 2026-11-27). Its last lines say how many seconds each step took.
+`layout.py` takes about 6 minutes, nearly 3 of them in the negotiating router,
+and `check.py` about 2 (measured on 2026-11-28, with the FPGA block; 70 and 12 seconds before it). Its last lines say how many seconds each step took.
 
 `./loop.sh` runs both and prints a short summary ending in PASS or FAIL.
 It runs `check.py` itself, so nothing is checked more lightly than
@@ -53,20 +54,26 @@ unrouted until the next full run.
 
 ## The board
 
-154 by 65 mm, four copper layers, parts on one side. (154 by 50 until the
-MOSFETs became D2PAKs on 2026-11-27: decisions.md, 29.)
+164 by 65 mm, four copper layers, parts on one side. (154 by 50 until the
+MOSFETs became D2PAKs on 2026-11-27: decisions.md, 29. 154 by 65 until
+the FPGA block came on, on 2026-11-28: decisions.md, 31.)
 
 | Layer | Use |
 |---|---|
 | Front | The parts, the power copper, and most tracks |
-| Inner 1 | Ground, all of it. One piece under the power side, one under the FPGA side. |
-| Inner 2 | Supply. Battery voltage under the power stage, 3.3 V under the rest. |
+| Inner 1 | Ground, all of it. One piece under the battery side, one under the CAN side. |
+| Inner 2 | Supply. Battery voltage under the power stage, 3.3 V under the rest and in a strip under the current amplifiers, 5 V from the cable under the CAN side. |
 | Back | Ground, tracks that had to cross, and the heat islands under the MOSFETs. This face bolts to the frame. |
 
 Left to right: battery pads and bulk capacitors; three half-bridges, one
 per column, each with its motor pad at the top; the gate driver; the
-sensing parts and converters; the three isolators astride a 3 mm gap
-with no copper in it on any layer; the header to the FPGA.
+sensing parts and converters; the FPGA with its flash and supplies; one
+isolator astride a 3 mm gap with no copper in it on any layer; the CAN
+driver chip and the two CAN connectors.
+
+Copper at battery voltage keeps 0.6 mm from every logic signal
+(../decisions.md, 16a). KiCad's rule check knows the rule from
+`kicad/channel.kicad_dru`, which `layout.py` writes.
 
 In each half-bridge column the current runs straight up: supply band
 along the bottom, high-side MOSFET, the motor's node, low-side MOSFET,
@@ -186,10 +193,10 @@ made, rule-check findings, and what each factory would say.
 - **Passive parts and connectors.** [bom.md](../bom.md) proposes part
   numbers for most. Two have none, stock was not read for any, and the
   wire pads are not shown good for 60 A.
-- **Firmware.** None exists. What it must do for this board to be safe
-  is collected in [firmware-notes.md](firmware-notes.md).
+- **Firmware.** A trial exists in [../../fpga](../../fpga/README.md); it is not matched to this board's pins yet. What it must do for this board to be safe
+  is collected in [firmware-notes.md](firmware-notes.md) (section 2 of which describes the old header).
 - **Settings the driver needs.** Its power-on settings are wrong for
   these MOSFETs; see lesson 08.
 - **The schematic's readability.**
 - **Board-level parts:** fuse, reverse-polarity protection, brake
-  resistor, CAN, FPGA socket, encoder connectors, identity chip.
+  resistor, encoder connectors, identity chip. (CAN and the FPGA are on the channel since 2026-11-28.)

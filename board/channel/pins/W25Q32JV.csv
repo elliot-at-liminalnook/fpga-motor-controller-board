@@ -1,0 +1,10 @@
+# Winbond W25Q32JV, 8-pin SOIC 208-mil (SS) and 150-mil (SN), same numbers. Source: datasheet "W25Q32JV" Revision I (May 04, 2021), section 3.3 "Pin Description" on PDF page 6 (printed page 5). Names exactly as printed; the leading "/" marks active low. Types follow the datasheet I/O column (pins 2,3,5,7 are I/O). Names shortened here for the symbol: the datasheet writes /CS, DO (IO1), /WP (IO2), DI (IO0), CLK, /HOLD or /RESET (IO3).
+# number,name,type
+1,CS,in
+2,DO,out
+3,WP,in
+4,GND,pwr
+5,DI,in
+6,CLK,in
+7,HOLD,in
+8,VCC,pwr

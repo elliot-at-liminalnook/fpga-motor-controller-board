@@ -1,0 +1,10 @@
+# TI SN74LVC2G08, 8-pin VSSOP (DCU); DCT (SM8) and YZP (DSBGA-8) use the same numbers. Source: datasheet SCES198N (rev. N, December 2015), "Pin Functions" table on page 3. This board uses the DCT (SSOP-8) package: the same pin numbers.
+# number,name,type
+1,1A,in
+2,1B,in
+3,2Y,out
+4,GND,pwr
+5,2A,in
+6,2B,in
+7,1Y,out
+8,VCC,pwr

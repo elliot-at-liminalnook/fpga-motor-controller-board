@@ -6,26 +6,27 @@ in [features.md](features.md); choices made without asking are in
 [decisions.md](decisions.md); the channel itself is described in
 [channel/README.md](channel/README.md).
 
-Updated 2026-11-27: the MOSFETs are now D2PAKs; current is measured in the motor wire.
+Updated 2026-11-28: the channel has its own FPGA, on the battery side, with CAN FD across one isolator.
 
 ## Where it stands
 
 | | |
 |---|---|
-| Parts | 120, all placed, all on one side |
-| Checks | 76 lines, all pass; every one shown able to fail by a planted fault (`channel/planted.py`, about 6 minutes) |
-| Nets | 90 |
-| Board | 154 by 65 mm, four layers (154 by 50 until the D2PAKs) |
+| Parts | 181, all placed, all on one side (120 before the FPGA block) |
+| Checks | 95 lines, all pass; every one shown able to fail by a planted fault (`channel/planted.py`) |
+| Nets | 123 |
+| Board | 164 by 65 mm, four layers (154 by 65 until the FPGA block; 154 by 50 until the D2PAKs) |
 | Schematic check (ERC) | no errors |
-| Schematic against `circuit.py` | 425 pins, all as described |
+| Schematic against `circuit.py` | 595 pins, all as described |
 | Board check (DRC) | no errors |
 | Connections not routed | 0 |
 | Schematic against board | no differences |
 | JLCPCB, PCBWay, MacroFab | within every limit read, for all three |
-| Decoupling capacitors too far from their pin | 0 of 23 |
-| Signal track over 2 mm with no plane under it | 0 stretches |
+| Decoupling capacitors too far from their pin | 7 of 41, all in the FPGA block (0 of 23 before it) |
+| Battery-voltage copper within 0.6 mm of a logic signal | 0 places |
+| Signal track over 2 mm with no plane under it | 2 stretches, the longest 2.24 mm (none before the 0.6 mm rule) |
 | Heat vias joined to the back copper | 90 of 90 under each MOSFET (a D2PAK's tab) |
-| Time to rebuild and check | about 2.5 minutes (`channel/loop.sh`; the larger board takes longer to route); the full `make check` longer |
+| Time to rebuild and check | about 6 minutes to place and route, 2 to check; the full `make check` longer |
 
 The reference board (`sim/baseline_vesc6`) shares the router with this
 one. Rebuilt from its original at 21:59 on 2026-11-25 with the router as
@@ -35,29 +36,60 @@ project. That is not part of `make check`: it was run by hand.
 **Nothing here has been built.** "No errors" means the files are
 consistent and keep their clearances. It does not mean the board works.
 
-## Started on 2026-11-28: an FPGA on the battery side of each channel
+## Changed on 2026-11-28: an FPGA on the battery side of each channel
 
-The owner's choice (decisions.md, 30). Nothing is on the schematic or the
-board yet: the channel still has its 20-pin header and three isolators.
+The owner's choice ([decisions.md](decisions.md), 30). It is now on the
+schematic and on the board, placed and routed. The 20-pin header and the
+three isolators are gone: one isolator carries CAN and a stop line.
+**Reached: schematic and board. Not built, and the FPGA's code is a
+trial, not the product.**
 
-- **The plan** is [channel/fpga-plan.md](channel/fpga-plan.md).
-- **Done so far,** in [../fpga/](../fpga/README.md): a trial design in
-  Verilog that fits the iCE40UP5K (49 % of its logic cells, at 36 MHz),
-  simulated against a motor model with a safe stop; the timing of one
-  round by hand; the 3.3 V budget by hand.
-- **Found:** reading the three currents one after another put them up
-  to about 4 A apart at speed. The owner chose two converters sampling
-  at once (decisions.md, 4); the schematic has not been changed yet. The FPGA's running current is our own
-  estimate from simulation (about 2 mA, ceiling 23 mA), not a measurement.
-- **CAN FD:** a trial controller fits beside the motor logic (64 % of
-  the chip in all) and works between two simulated nodes. Its frame
-  format matches 270 frames recorded from a commercial CAN interface.
-- **Three layout decisions made on 2026-11-28, none on the board yet:**
-  0.6 mm between battery-voltage copper and logic signals (decisions.md,
-  16a); six bulk capacitors, not five (23); a 75 V ceiling with 80 V
-  capacitors (questions.md, 3). They go in with the FPGA's layout pass.
-- **Not in `make check`,** by the owner's decision of 2026-11-28: it
-  takes about seven minutes. Run `fpga/trial/check.py` by hand.
+- **What is on the board:** the FPGA (Lattice iCE40UP5K), its 1.2 V
+  regulator, a switch that brings its supplies up in Lattice's order, a
+  12 MHz oscillator, a flash memory so the channel starts by itself, a
+  watchdog (a timer the FPGA must keep feeding, or the bridge is turned
+  off), an enable chain in plain logic chips, one isolator, a CAN driver
+  chip, two CAN connectors, three status lights, an expansion header.
+- **Who decided what:** the owner chose the FPGA, the safe stop, two
+  converters sampling at once, CAN only, six bulk capacitors and the
+  0.6 mm spacing. Every other choice in the block is Claude's and is
+  listed for the owner in decisions.md, 31 (rows a to v).
+- **What stops the bridge, without the FPGA's help**
+  (`channel/failsafe.py`, 21 lines): the FPGA not loaded; the FPGA hung
+  (the watchdog, about 1 ms); the stop line low or its cable missing;
+  the logic side dead (after 13 to 18 ms, to let the FPGA ramp the
+  current down first).
+- **The 0.6 mm rule is in** (decisions.md, 16a): KiCad's rule check
+  knows it, and there are no places closer.
+- **Six bulk capacitors are in** (decisions.md, 23): 2.30 A of ripple
+  each at 30 A against 2.98 A allowed, 23 % in hand (7 % with five).
+- **Every new chip's footprint is drawn from its maker's drawing**
+  ([channel/landpatterns.md](channel/landpatterns.md)). Lattice and
+  Winbond give no land pattern for their packages: those two are worked
+  out from the package outline.
+- **What it cost:**
+  - **the board is 10 mm longer** (164 by 65 mm);
+  - **seven supply pins are further from their capacitor than the
+    limit** (4 mm): four on the FPGA, at 5 to 7 mm; two on the supply
+    switch; one on the watchdog. One-sided assembly leaves no nearer
+    place round the FPGA;
+  - **seven more parts have no name printed** beside them (nine in all);
+  - the phase islands on the back are 0.2 to 0.3 mm narrower, and one
+    via fewer out of each shunt is joined (the 0.6 mm rule);
+  - the programming header is at battery potential: an isolated
+    programmer is needed.
+- **Not verified:** see the end of decisions.md, 31. Chiefly: how fast
+  the 1.2 V rail rises, the watchdog's output at power-up, the
+  oscillator's pad 1, and the two footprints with no maker's pattern.
+- **Not designed:** encoders, limit switch, holding brake (eight spare
+  FPGA pins go to the expansion header); protection on the CAN
+  connector; the 75 V ceiling's resistor circuit (questions.md, 3).
+- **The FPGA's code** is in [../fpga/](../fpga/README.md): a trial
+  design that fits (64 % of the chip with CAN FD, at 36 MHz), simulated
+  against a motor model. Its pins have not yet been matched to the
+  board's. Its checks are **not in `make check`,** by the owner's
+  decision of 2026-11-28 (about seven minutes): run
+  `fpga/trial/check.py` and `fpga/can/check.py` by hand.
 
 ## Changed on 2026-11-27: the MOSFETs are D2PAKs
 

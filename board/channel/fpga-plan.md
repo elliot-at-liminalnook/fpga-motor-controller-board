@@ -1,7 +1,9 @@
 # Plan: an FPGA on the battery side of each channel
 
-Started 2026-11-28. **This is a plan. Nothing in it is drawn, built or
-checked yet.**
+Started 2026-11-28. **This is the plan as it was written before the
+work.** Since then the block has been drawn, placed and routed: what was
+actually chosen is in decisions.md, 31, and where it stands is in
+STATUS.md. Where the two differ, those are right and this is history.
 
 The owner chose this on 2026-11-28 (decisions.md, entry 30). Each channel
 gets its own FPGA on the battery side of the isolation barrier, for two

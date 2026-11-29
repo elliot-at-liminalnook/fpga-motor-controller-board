@@ -43,6 +43,13 @@ into gate voltages for the six MOSFETs.
 
 ## 2. The header pins
 
+**Out of date since 2026-11-28.** The 20-pin header and its three
+isolators are gone: the FPGA is on the channel, on the battery side
+(decisions.md, 30 and 31). The signals in this table still exist, as
+FPGA pins; which pin carries which is `FPGA_IO` in `circuit.py`, and
+what each rests at is printed by `failsafe.py`. The table below is kept
+as it was written, for the reasons it gives. It has not been rewritten.
+
 The 20-pin header is the only thing the FPGA sees of the channel. Pin
 numbers follow the `HEADER` list in `circuit.py` (line 235): the first
 name is pin 1.

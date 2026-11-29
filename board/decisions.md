@@ -179,8 +179,25 @@ two encoder connectors, the limit switch, the holding brake output.
 - **Why:** no reference, design decision. At 0.2 mm one solder bridge puts the battery on a 3.3 V pin, and with
   the FPGA on the battery side that pin can be the FPGA's own. No safety standard was read.
 - **Limits:** a part's own pin spacing wins where it is closer (the gate driver's pins are 0.25 mm apart).
-- **Not done:** the design rule, its planted-fault test, and the rerouting. A trial rule found 503 places closer
-  than 0.6 mm. All of it goes in at the next layout pass.
+- **Done on the board (2026-11-28).** A trial rule first found 503 places closer than 0.6 mm; after rerouting there
+  are none. How it is held:
+  - KiCad's own rule check knows the rule: `channel/kicad/channel.kicad_dru`, written by `layout.py`.
+  - `check.py` has a line for it, and `planted.py` plants two faults against that line: a logic track laid 0.4 mm
+    from a battery-voltage pad, and the rule file emptied.
+  - The router lays the battery-voltage nets first, then the logic nets, which keep 0.6 mm from them.
+- **Which nets count as "battery voltage":** VBUS, the phase and motor nets, the high-side gates, the shunt sense
+  nets, the driver's charge pump, and the regulator's switching node. No reference, design decision.
+- **Left out on purpose:** two pads of one part; ground; the gate driver's own low-voltage nets (low-side gates and
+  its small supplies), which have to run beside the battery-voltage ones.
+- **What it cost:**
+  - The copper islands that carry each phase on the back are narrower at their narrowest: 4.6, 4.5 and 3.8 mm
+    (were 4.8, 4.8 and 4.1). They still warm 5 to 7 C at 30 A by the estimate in `powerpaths.py`.
+  - One via fewer out of each shunt is joined to copper at both ends: 16 of 18 (were 17).
+  - Two stretches of signal track longer than 2 mm now have no plane beside them (were none); the longest is
+    2.24 mm, on the regulator's timing pin.
+  - With the FPGA block, it is part of why the board grew from 154 to 164 mm (entry 31, q).
+- **Not covered:** whether 0.6 mm is enough. No safety standard was read; a real figure depends on voltage,
+  coating and how dirty the board may get.
 
 ## 16. How wide is the isolation gap?
 
@@ -589,6 +606,43 @@ has a **default**: the level it takes when its input side has no power.
   (features.md, row R) is still wanted; the CAN bus driver chip. The plan, its steps and its checks, and those decisions, are in
   [channel/fpga-plan.md](channel/fpga-plan.md).
 - **Not done:** everything. The channel board still has its 20-pin header and three isolators.
+
+## 31. The FPGA block: Claude's choices, for the owner to confirm (2026-11-28)
+
+The owner asked for the schematic and the routing to be done and said: "Make any decisions that you need to, just
+record your decisions as you go and we can discuss after." These are those decisions. Each can be reversed. The
+circuit, with the reasons and the pages, is in `channel/circuit.py`; the sources are in `datasheet-log.md`, "The
+FPGA block".
+
+| # | Decision | Chosen | Why | Also possible |
+|---|---|---|---|---|
+| a | The clock | A 12 MHz oscillator (ECS-2520MV) and the FPGA's own multiplier (PLL), giving 36 MHz | 12 MHz parts are common, and the PLL can be set to another speed later without changing the board | A 36 MHz oscillator and no PLL: one part and three capacitors fewer, one speed for ever |
+| b | The FPGA's supply order | A switch (TPS22918) passes 3.3 V to the FPGA's pins only once its 1.2 V core is up | Lattice asks for that order, and here 3.3 V exists first because 1.2 V is made from it | Ignore the order, as some hobby boards do; a second regulator with a power-good pin |
+| c | The watchdog | A retriggerable one-shot (SN74LVC1G123), 1.0 to 1.1 ms, fed every 0.1 ms | Three parts; its timing is a resistor and a capacitor in its datasheet's own table | A supervisor chip with a watchdog input: its shortest times are usually far longer |
+| d | The enable chain | ENABLE needs four things at once: the FPGA asking, the watchdog fed, the stop line saying run, and the logic side present or gone for under about 15 ms. Two AND-gate chips and a Schmitt inverter | Each is a separate way of stopping that does not pass through the FPGA's logic | Fewer conditions; the FPGA alone |
+| e | Losing the logic side | No immediate stop: the FPGA ramps the current down (the owner's choice), and a resistor and capacitor force ENABLE low after 13 to 18 ms if it has not | The plan's "delayed hardware stop". The 15 ms is a placeholder | A longer or shorter delay; a stop at once |
+| f | The isolator | One ISO7763, the kind whose outputs rest HIGH, with every signal arranged so that HIGH is harmless | A dead battery side then leaves the CAN bus alone, and a dead logic side shows as one line going high | An "F" part (rests LOW): it would hold the CAN bus dominant until the driver chip's own time-out |
+| g | The logic side's power | 5 V from the CAN cable | Two chips, about 15 mA; no regulator needed. **Answers questions.md 5 for this board: the owner to confirm** | An isolated converter from the battery; 12 V on the cable and a regulator |
+| h | The CAN connector | Two five-pin headers wired pin to pin (5 V, ground, CAN high, CAN low, stop line), and a jumper for the 120 ohm end resistor | The bus goes in and out, as the owner said; the last channel fits the jumper | A real connector with a latch: not chosen. No ESD part is fitted |
+| i | The CAN driver chip | TCAN1044AV, 5 V, CAN FD to 5 Mbit/s | Lets go of the bus by itself if its input is stuck low | TCAN1042; a 3.3 V part |
+| j | Pull-downs on the switch commands | 4.7 kohm (were 10 kohm, on the other side of the isolators) | 128 uA x 4.7 kohm = 0.60 V, under the 0.8 V the gate driver reads as low, while the FPGA loads | A buffer chip with an enable |
+| k | The flash | W25Q32JV, 32 Mbit, with a programming header on the battery side | The channel starts by itself (the owner's choice). **The header is at battery potential: an isolated programmer is needed** | Loading over CAN: not designed |
+| l | Encoders, limit switch, holding brake | Not drawn. Eight spare FPGA pins go to an expansion header, unprotected | Their parts are not chosen (questions.md, small item 24) | Draw them now with guessed parts |
+| m | Status lights | Three, on the FPGA's pull-low-only pins | Those pins suit little else. Row MkVI 13 was undecided | None |
+| n | Two FPGA pins left unused (2 and 23) | So that supply pins 1 and 24 can each have their capacitor right outside them | The layout's fan-out scheme needs the neighbouring pin free | Use them and put those capacitors further away |
+| o | The other FPGA capacitors | In the corners between the fans of tracks, about 5 mm from their pins | One-sided assembly and the fan-out scheme leave no nearer place. Further than a capacitor should be: recorded in STATUS.md | Parts on the back of the board (rule AA says one side) |
+| p | The watchdog and gate chips' package | DCT (0.65 mm pitch), on our own footprint from TI's land pattern | The smaller DCU package leaves exactly 0.2 mm between pads, the board's limit, with nothing in hand | DCU |
+| q | The board's length | 164 mm (was 154) | At 154 mm the FPGA sat against the isolation gap and its tracks could not all get out. **Cost: 10 mm, 6.5 cm2 a channel; four in a column become 224 by 260 mm** | A six-layer board; parts on the back |
+| r | 3.3 V under the current amplifiers | A strip of the third copper layer under the amplifiers is 3.3 V, not ground, joined to the main 3.3 V area along the top edge | With the 0.6 mm rule, 3.3 V as tracks boxed in one amplifier's output. **Cost: under that strip the tracks on the back have 3.3 V, not ground, as their neighbour** | Tracks, with the amplifiers moved apart |
+| s | Every new chip's footprint | Drawn from its maker's own drawing (the owner: "We need to use the actual makers drawings!"), and checked pad by pad | KiCad's library footprints are somebody else's reading of the drawing | KiCad's, compared by eye |
+| t | Two makers give no land pattern | The FPGA (Lattice gives the package outline and general QFN advice) and the flash (Winbond gives the outline only): lands worked out from the outline, and said so | Nothing better exists from the maker | A flash from a maker who draws one |
+| u | Which FPGA pin carries which signal | Chosen by which side of the chip faces the part it talks to: switch commands left, converters and flash below, isolator right, driver and filters above | Shorter tracks, fewer crossings. No reference, design decision; any pin can be swapped in `circuit.py`'s `FPGA_IO` | Any other order |
+| v | The regulator and the switch | Beside the FPGA, between it and the isolator | They were first placed across the board; their rails then ran the length of it | - |
+
+**Not verified, and worth a look before a board is ordered:** how fast the 1.2 V regulator's output rises (Lattice
+gives a window, the regulator's datasheet no limits); the one-shot's output at power-up; the oscillator's pad 1
+(its land drawing prints no pad numbers); the FPGA's and the flash's lands (row t). All are listed in
+`datasheet-log.md` and `channel/landpatterns.md`.
 
 ## Not done
 

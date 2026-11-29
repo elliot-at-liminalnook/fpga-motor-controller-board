@@ -53,7 +53,9 @@ STEP = 0.1                               # mm between cuts
 # B was 4.8 until 2026-11-25: the shunts' sense tracks (decision 24) took 0.2 mm of its narrowest cut. Worse, and recorded as such.
 # Since the D2PAKs (decisions.md, 29; 2026-11-27): 4.8, 4.8 and 4.1. The ground vias moved 0.4 mm left (layout.py,
 # SOURCE_VIAS), and the island is 16.5 mm long instead of 9.
-KNOWN_ISLAND_NECK = {"A": 4.8, "B": 4.8, "C": 4.1}     # C was 3.7 with the greedy router: a signal track passed through its bulge     # mm of copper on the narrowest cut of each PH_x island on the back
+# 4.8, 4.8 and 4.1 until 2026-11-28: copper at battery voltage now keeps 0.6 mm, not 0.2, from logic tracks
+# (decisions.md, 16a), and the tracks that pass these islands take that much more from them. Worse, and recorded as such.
+KNOWN_ISLAND_NECK = {"A": 4.6, "B": 4.5, "C": 3.8}     # C was 3.7 with the greedy router: a signal track passed through its bulge     # mm of copper on the narrowest cut of each PH_x island on the back
 # Was 4.8, 4.6 and 3.8 until 2026-11-27. The ground vias now sit under the low-side source pads rather than at the
 # shunt, in 4 rows of 5 (column C: 5 across instead of 3, with a 1.2 mm bulge each side). The island is now 9 mm
 # long instead of 19.5, so its resistance fell from about 2.4 to 1.0 mOhm although the neck is narrower.
@@ -62,7 +64,8 @@ KNOWN_ISLAND_FAILS = []                                # phases whose island is 
 # low-side source down to the ground layer). A signal track passing close by cuts the fill away from a via, which then
 # carries little or nothing. Recorded on 2026-11-27, when the shunt moved into the motor wire; until
 # then the shunt's ground pad had 20, 20 and 22 vias down to the ground layer.
-KNOWN_VIAS = {"A": (14, 17, 20), "B": (14, 17, 20), "C": (14, 17, 20)}     # of 16, 18 and 20 drawn: a passing track cuts the fill from a few
+# (14, 17, 20) until 2026-11-28: the 0.6 mm rule (decisions.md, 16a) cuts the fill from one more via out of each shunt.
+KNOWN_VIAS = {"A": (14, 16, 20), "B": (14, 16, 20), "C": (14, 16, 20)}     # of 16, 18 and 20 drawn: a passing track cuts the fill from a few
 # (14, 17, 19), (14, 16, 18), (14, 16, 20) with the greedy router; the negotiating router is told to keep off these
 # ground areas (layout.py, no_plane_penalty), and every ground via under a low-side MOSFET is now joined.
 

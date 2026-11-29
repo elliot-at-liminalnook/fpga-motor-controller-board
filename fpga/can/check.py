@@ -57,6 +57,8 @@ for _ in range(14):
     frames.append((random.randrange(0x7F0), dlc, random.randrange(2), [random.randrange(256) for _ in range(ref.DLC_LEN[dlc])]))
 
 work = tempfile.mkdtemp(prefix="fpga_can_")
+import atexit, shutil  # noqa: E401,E402
+atexit.register(shutil.rmtree, work, True)     # /tmp is held in memory on this machine: leave nothing behind
 with open(os.path.join(work, "frames.hex"), "w") as f:
     for ident, dlc, brs, data in frames:
         f.write(" ".join(f"{x:04x}" for x in [ident, dlc, brs] + data + [0] * (64 - len(data))) + "\n")

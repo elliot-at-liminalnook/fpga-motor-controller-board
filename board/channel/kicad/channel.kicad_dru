@@ -1,0 +1,7 @@
+(version 1)
+# Written by layout.py (HV_NETS, DRIVER_LOCAL). decisions.md, 16a: copper at battery voltage stays 0.6 mm from logic
+# signals. "Logic" is every net that is not at battery voltage, not ground, and not one of the gate driver's own
+# low-voltage nets (which reach no logic chip). Two pads of one part are left out: the part's own pin spacing wins.
+(rule "battery voltage to logic"
+  (condition "(A.NetName == 'VBUS' || A.NetName == 'PH_?' || A.NetName == 'MOT_?' || A.NetName == 'GH_?' || A.NetName == 'SNS_?_?' || A.NetName == 'VCP' || A.NetName == 'CPH' || A.NetName == 'CPL' || A.NetName == 'BUCK_SW' || A.NetName == 'BUCK_BST') && !(B.NetName == 'VBUS' || B.NetName == 'PH_?' || B.NetName == 'MOT_?' || B.NetName == 'GH_?' || B.NetName == 'SNS_?_?' || B.NetName == 'VCP' || B.NetName == 'CPH' || B.NetName == 'CPL' || B.NetName == 'BUCK_SW' || B.NetName == 'BUCK_BST' || B.NetName == 'GND' || B.NetName == 'GND_F' || B.NetName == 'GL_?' || B.NetName == 'VGLS' || B.NetName == 'DVDD' || B.NetName == 'BUCK_VCC' || B.NetName == 'BUCK_RCL' || B.NetName == 'BUCK_RT' || B.NetName == 'unconnected-*') && !(A.Type == 'Pad' && B.Type == 'Pad')")
+  (constraint clearance (min 0.6mm)))

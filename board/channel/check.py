@@ -8,7 +8,7 @@ schematic checked is always the one circuit.py describes. It also writes
 report files into out/, each deleted first so that an old one is never read.
 
   1. Schematic: KiCad's electrical rule check, and the round trip against circuit.py.
-     1b. What each control input rests at when the FPGA side or the power side has no power (failsafe.py).
+     1b. What each control input rests at when the FPGA is blank or hung, or the logic (CAN) side or the battery side has no power (failsafe.py).
   2. Board: KiCad's design rule check, compared with a recorded state.
   3. Board against the three assembly companies' limits.
   4. Layout quality: the isolation gap, planes under tracks, decoupling.
@@ -44,13 +44,22 @@ KNOWN_DRC_ERRORS = {}
 KNOWN_DRC_WARNINGS = {}
 # Parts whose name is not printed on the board because layout.py found no free place for it (hiding a name
 # is also the cheap way to silence a silkscreen warning, so the list is recorded and has to match).
-KNOWN_UNPRINTED_NAMES = ["U4", "U6"]      # nine until 2026-11-27, when the phase-voltage dividers left the crowded block
+# Two (U4, U6) from 2026-11-27, when the phase-voltage dividers left the crowded block, until the FPGA block came on
+# on 2026-11-28: seven of its parts, in the tight places round the FPGA and the enable chain, have no room for a name.
+# Worse, and recorded as such.
+KNOWN_UNPRINTED_NAMES = ["C45", "C69", "R29", "R30", "R31", "R38", "U4", "U6", "U15"]
 KNOWN_UNROUTED = 0
+KNOWN_HV_TOO_CLOSE = 0          # places where battery-voltage copper is within 0.6 mm of a logic signal (decisions.md, 16a)
 KNOWN_PARITY = {}
 KNOWN_MAKEABLE = {"JLCPCB": True, "PCBWay": True, "MacroFab": True}
 VIAS_PER_MOSFET = 90           # a 9 x 10 grid under each D2PAK's tab (25 under the 5 x 6 mm part before 2026-11-27)
 # Layout quality, as measured on the first complete board. These are findings to work down, not targets.
-KNOWN_FAR_DECOUPLING = 0        # chip supply pins whose capacitor, or its ground via, is further than the limits below
+# Chip supply pins whose capacitor, or its ground via, is further than the limits below. None until 2026-11-28. The
+# seven are all in the FPGA block: four of the FPGA's own supply pins (5, 29, 30, 33), whose capacitors sit in the
+# corners between its fans of tracks, 5 to 7 mm away (decisions.md, 31 o); the supply switch's two output pins, whose
+# nearest capacitor on that rail is the flash's, 7 to 8 mm away; and the watchdog's supply pin, 5.4 mm. Worse than
+# before, and recorded as such: a finding to work down, not a target.
+KNOWN_FAR_DECOUPLING = 7
 # The gate driver's own capacitors (drivercaps.py) that are further from their pins than the limits below, by the
 # datasheet's name for each. Measured for the first time on 2026-11-25: all but CVREF were 9 to 17 mm away by copper.
 KNOWN_FAR_DRIVER_CAPS = ["CVM1", "CVCP", "CVGLS", "CSW", "CDVDD", "CIN", "CBST", "CVCC"]
@@ -60,9 +69,12 @@ SENSE_TAKEOFF_MAX = 0.2         # mm: how far from the middle of a shunt pad's i
 # The difference itself costs nothing electrically (almost no current flows in these tracks); it is watched because a
 # pair that stops running side by side shows up as a difference in length.
 SENSE_PAIR_MISMATCH = 5.0
-KNOWN_BARE_STRETCHES = 0        # stretches of signal track longer than 2 mm with no plane on the next layer
+# Stretches of signal track longer than 2 mm with no plane on the next layer. None until 2026-11-28; two since the
+# 0.6 mm rule (decisions.md, 16a) pulled the planes back from battery-voltage vias and pins. Worse, and recorded as such.
+KNOWN_BARE_STRETCHES = 2
 KNOWN_TRACK_GEOMETRY = (0, 0, 0)   # overlaps, tiny pieces, sharp joins: 178, 77 and 24 before tools/router/tidy.py (2026-11-27)
-KNOWN_LONGEST_BARE = 1.12       # mm, the longest of them, followed end to end round bends. 1.74 with the greedy router, until
+KNOWN_LONGEST_BARE = 2.24       # mm, the longest of them (on BUCK_RT), followed end to end round bends. 1.12 until the 0.6 mm
+                                # rule on 2026-11-28. 1.74 with the greedy router, until
                                 # the negotiating router (tools/router) took over on 2026-11-27. (13 and 4.5 mm before the inner
                                 # planes' clearance went from 0.5 to 0.2 mm.)
 # Smallest copper-to-copper distance across the isolation gap, on any layer, in mm. The copper areas set it.
@@ -71,13 +83,13 @@ KNOWN_GAP_COPPER = 3.0
 # footprint. It is LESS than the part's package gives (more than 8 mm, see ISO_PACKAGE_CREEPAGE below): a
 # recorded finding, not a target. It does not set the board's figure today, because the 3 mm above is smaller.
 KNOWN_ISOLATOR_PAD_GAP = 7.30   # TI's own 7.3 (SLLSER1H page 47) since the isolators got TI's footprint on 2026-11-27; KiCad's gave 7.25
-# Bulk capacitors across the battery supply (sim/09_bus_capacitors). The lesson recommends six; five fit on a board of
-# this size, so one is recorded as missing: a finding, not a target. The second figure is the largest distance, in mm,
-# from a can's middle to the middle of the nearest high-side MOSFET. The lesson wants the cans BESIDE the half-bridges
-# (it assumed 10 nH of copper between them); four of the five are not, and that is recorded here too.
-KNOWN_BULK_CAPS = 5
-KNOWN_BULK_CAPS_SHORT = 1
-KNOWN_BULK_FARTHEST = 27.6       # 30.0 until the D2PAKs (decisions.md, 29) turned the power stage upside down; 29.6 before decisions.md, 25
+# Bulk capacitors across the battery supply (sim/09_bus_capacitors). The lesson recommends six. Five were fitted, and
+# one recorded as missing, until the owner chose six on 2026-11-28 (decisions.md, 23). The last figure is the largest
+# distance, in mm, from a can's middle to the middle of the nearest high-side MOSFET. The lesson wants the cans BESIDE
+# the half-bridges (it assumed 10 nH of copper between them); most are not, and that is recorded here too.
+KNOWN_BULK_CAPS = 6
+KNOWN_BULK_CAPS_SHORT = 0
+KNOWN_BULK_FARTHEST = 27.9       # 27.6 with five cans, until 2026-11-28; 30.0 until the D2PAKs (decisions.md, 29) turned the power stage upside down; 29.6 before decisions.md, 25
 
 
 def report(passed, text):
@@ -138,7 +150,7 @@ def section(title, command, *arguments, makes=()):
 board_saved = PCB.stat().st_mtime_ns      # looked at again at the very end: the board must not change under the check
 section("1. Schematic (schematic.py, which rewrites kicad/channel.kicad_sch from circuit.py first)", "schematic.py",
         makes=[OUT / "erc.json", OUT / "channel.xml"])
-# What every control input rests at when the FPGA side, or the power side, has no power: worked out from
+# What every control input rests at when the FPGA is blank or hung, or one side of the barrier has no power: worked out from
 # circuit.py's parts (which isolator type drives each net, which resistors pull it). Until 2026-11-25 the three
 # chip selects rested LOW, which selects all three chips at once, and nothing here said so.
 section("1b. Resting levels with one side unpowered (failsafe.py)", "failsafe.py")
@@ -158,6 +170,18 @@ warnings = dict(collections.Counter(v["type"] for v in drc["violations"] if v["s
 report(warnings == KNOWN_DRC_WARNINGS, f"rule check warnings: {warnings or 'none'} (recorded: {KNOWN_DRC_WARNINGS or 'none'})")
 report(len(drc["unconnected_items"]) == KNOWN_UNROUTED, f"connections not yet routed: {len(drc['unconnected_items'])} (recorded: {KNOWN_UNROUTED})")
 report(parity == KNOWN_PARITY, f"schematic against board: {parity or 'no differences'} (recorded: {KNOWN_PARITY or 'none'})")
+# The owner's rule of 2026-11-28 (decisions.md, 16a): copper at battery voltage stays 0.6 mm from logic signals. It is a
+# rule of its own in kicad/channel.kicad_dru, written by layout.py, and KiCad's check above has already applied it.
+# Counted here by name as well, and the rule file is read to see that the rule is really in it: a deleted rule file
+# would otherwise look the same as a board with nothing to report.
+RULES = PCB.with_suffix(".kicad_dru")
+rule_text = RULES.read_text() if RULES.exists() else ""
+too_close = [v for v in drc["violations"] if "battery voltage to logic" in v["description"]]
+report('(rule "battery voltage to logic"' in rule_text and "(min 0.6mm)" in rule_text and "A.NetName == 'VBUS'" in rule_text and len(too_close) == KNOWN_HV_TOO_CLOSE,
+       f"battery-voltage copper within 0.6 mm of a logic signal: {len(too_close)} places (recorded: {KNOWN_HV_TOO_CLOSE}); the rule is "
+       + ("in" if '(rule "battery voltage to logic"' in rule_text else "NOT in") + f" {RULES.name}")
+print("        Not covered by this rule, on purpose: two pads of one part (the part's own pin spacing wins); ground; the gate driver's own")
+print("        low-voltage nets. The 0.6 mm is an interim figure with no standard behind it.")
 
 _stderr = os.dup(2)
 os.dup2(os.open(os.devnull, os.O_WRONLY), 2)      # silence KiCad's start-up chatter
@@ -236,8 +260,8 @@ report(to_edge >= 0.0762 and min(pitches) >= 0.3, f"MacroFab, two more rules: tr
 
 print("4. Layout quality (limits are design decisions, as on the reference board)")
 
-BARRIER = (133.0, 136.0)       # mm: the isolation gap, as in layout.py
-PLANE_NETS = {"GND", "GND_F", "VBUS", "+3V3", "+3V3_F"}
+BARRIER = (143.0, 146.0)       # mm: the isolation gap, as in layout.py
+PLANE_NETS = {"GND", "GND_F", "VBUS", "+3V3", "+5V_F"}
 MAX_BARE, MAX_TO_CAP, MAX_CAP_TO_VIA = 2.0, 4.0, 3.0
 
 
@@ -317,8 +341,8 @@ for net, _, fill in fills:
         sides[net] |= ({"power"} if mm(b.GetLeft()) < middle else set()) | ({"FPGA"} if mm(b.GetRight()) > middle else set())
 sides.pop("", None)
 both = sorted(n for n, where in sides.items() if len(where) == 2)
-report(not both, f"no net has copper on both sides of the gap: {sum(1 for w in sides.values() if w == {'power'})} nets on the power side, "
-       f"{sum(1 for w in sides.values() if w == {'FPGA'})} on the FPGA side, {len(both)} on both" + (": " + ", ".join(both[:5]) if both else ""))
+report(not both, f"no net has copper on both sides of the gap: {sum(1 for w in sides.values() if w == {'power'})} nets on the battery side (where the FPGA now is), "
+       f"{sum(1 for w in sides.values() if w == {'FPGA'})} on the CAN side, {len(both)} on both" + (": " + ", ".join(both[:5]) if both else ""))
 
 
 # How far apart the two sides' copper really is. "Creepage" is the shortest path along a surface between two
@@ -353,7 +377,7 @@ for f in isolators:
         under[name] = min(d, under.get(name, float("inf")))
     pad_gap.append(min(b[0] for b in boxes if b[0] > middle) - max(b[1] for b in boxes if b[1] < middle))
 least = min(list(whole.values()) + list(under.values()))
-report(len(isolators) == 3 and abs(least - KNOWN_GAP_COPPER) < 0.005 and abs(min(pad_gap) - KNOWN_ISOLATOR_PAD_GAP) < 0.005,
+report(len(isolators) == 1 and abs(least - KNOWN_GAP_COPPER) < 0.005 and abs(min(pad_gap) - KNOWN_ISOLATOR_PAD_GAP) < 0.005,
        "copper to copper across the gap, by layer: " + ", ".join(f"{k} {v:.2f}" for k, v in whole.items())
        + " mm; under the isolators: " + ", ".join(f"{k} {v:.2f}" for k, v in under.items())
        + f" mm (recorded smallest: {KNOWN_GAP_COPPER}); isolator pads {min(pad_gap):.2f} mm apart (recorded: {KNOWN_ISOLATOR_PAD_GAP})")
@@ -386,16 +410,27 @@ print("        Not covered: tracks on PH_ and MOT_ nets (left out by name); a pi
 # (its copper radius plus the plane's clearance). A track that ends on its own via or pin must cross that hole.
 # Nothing else should bare a track: when the planes keep the same clearance as tracks do, a track's centre line
 # is always further from another net's via than the edge of that via's hole.
-inner = [z for z in board.Zones() if z.IsOnLayer(pcbnew.In1_Cu) or z.IsOnLayer(pcbnew.In2_Cu)]
-plane_gap = max(mm(z.GetLocalClearance() or 0) for z in inner)
+# Since 2026-11-28 the planes do not all keep the same clearance: the battery plane keeps 0.6 mm (decisions.md, 16a), the
+# others 0.2 mm. So each track end is counted with the clearance of the plane that is actually next to it there: the
+# layer below a front track is In1.Cu, the layer above a back track is In2.Cu.
+inner = [z for z in board.Zones() if (z.IsOnLayer(pcbnew.In1_Cu) or z.IsOnLayer(pcbnew.In2_Cu)) and not z.GetIsRuleArea()]
+plane_gap = min(mm(z.GetLocalClearance() or 0) for z in inner)
+
+
+def gap_at(layer, point):
+    beside = pcbnew.In1_Cu if layer == pcbnew.F_Cu else pcbnew.In2_Cu
+    here = [mm(z.GetLocalClearance() or 0) for z in inner if z.IsOnLayer(beside) and z.Outline().Contains(point)]
+    return max(here) if here else plane_gap
+
+
 barrels = {(t.GetNetname(), t.GetPosition().x, t.GetPosition().y): mm(t.GetWidth(pcbnew.F_Cu)) / 2 for t in board.GetTracks() if t.GetClass() == "PCB_VIA"}
 barrels.update({(p.GetNetname(), p.GetPosition().x, p.GetPosition().y): mm(max(p.GetSize(pcbnew.F_Cu))) / 2
                 for f in board.GetFootprints() for p in f.Pads() if p.GetDrillSize().x > 0})
-ends = [barrels[key] for t in quality.tracks_of(board, signals) for pt in (t.GetStart(), t.GetEnd())
+ends = [barrels[key] + gap_at(t.GetLayer(), pt) for t in quality.tracks_of(board, signals) for pt in (t.GetStart(), t.GetEnd())
         if (key := (t.GetNetname(), pt.x, pt.y)) in barrels]
-floor = sum(radius + plane_gap for radius in ends)
+floor = sum(ends)
 report(floor <= bare <= 1.25 * floor,
-       f"of that, by hand: {len(ends)} track ends on their own via or pin, each crossing (copper radius + {plane_gap:.1f} mm) of hole = {floor:.0f} mm; "
+       f"of that, by hand: {len(ends)} track ends on their own via or pin, each crossing (copper radius + the plane's clearance there, {plane_gap:.1f} or 0.6 mm) of hole = {floor:.0f} mm; "
        f"measured {bare:.0f} mm (must be within 25% above)")
 print("        the measured figure is higher because it samples every 0.1 mm and counts both edges of a hole (up to 0.1 mm per end),")
 print("        and because a few back-layer tracks cross the 0.6 mm slot between the battery plane and the 3.3 V plane.")
@@ -416,7 +451,7 @@ far = []
 count = 0
 for chip in chips:
     for pin in chip.Pads():
-        if pin.GetNetname() not in ("+3V3", "+3V3_F") or not pin.GetNumber():
+        if pin.GetNetname() not in ("+3V3", "+5V_F", "+3V3_FPGA", "+1V2", "VCCPLL") or not pin.GetNumber():
             continue
         count += 1
         best = min(((gap(pin.GetPosition(), c.GetPosition()), cap, [q for q in cap.Pads() if q.GetNetname().startswith("GND")])
@@ -758,6 +793,51 @@ pads_follow("MBRA1H100T3G", {"1": (-2.0, 0.0, 2.0, 2.0), "2": (2.0, 0.0, 2.0, 2.
 # Bourns SRN8040TA: datasheet page 1 "Recommended Layout": pads 6.6 long, 8.5 outside to outside, 2.8 apart, so 2.85 wide
 # at 5.65 centre to centre. KiCad's own footprint matches (it draws each pad turned a quarter turn: size read as 6.6 x 2.85).
 pads_follow("SRN8040TA", {"1": (-2.825, 0.0, 6.6, 2.85), "2": (2.825, 0.0, 6.6, 2.85)}, "Bourns SRN8040TA page 1")
+# ---- the FPGA block's parts (2026-11-28)
+# SN74LVC1G14 and TLV73312P, the same DBV0005A as the switches (TI SCES218AA and SBVS235C, page 37 of each)
+SOT5 = {"1": (-1.3, -0.95, 1.1, 0.6), "2": (-1.3, 0.0, 1.1, 0.6), "3": (-1.3, 0.95, 1.1, 0.6), "4": (1.3, 0.95, 1.1, 0.6), "5": (1.3, -0.95, 1.1, 0.6)}
+pads_follow("SN74LVC1G14", SOT5, "TI SCES218AA page 37")
+pads_follow("TLV73312P", SOT5, "TI SBVS235C page 37")
+# TPS22918, TI SLVSD76C page 28 (DBV0006A): six pads 1.1 x 0.6, columns 2.6 apart centre to centre, pitch 0.95
+pads_follow("TPS22918", {**SOT5, "5": (1.3, 0.0, 1.1, 0.6), "6": (1.3, -0.95, 1.1, 0.6)}, "TI SLVSD76C page 28")
+# SN74LVC1G123 and SN74LVC2G08, TI SCES586E page 24 (DCT0008A): pads 1.1 x 0.4, columns 3.8 apart, pitch 0.65
+DCT = {str(1 + i): (-1.9, (i - 1.5) * 0.65, 1.1, 0.4) for i in range(4)}
+DCT.update({str(8 - i): (1.9, (i - 1.5) * 0.65, 1.1, 0.4) for i in range(4)})
+pads_follow("SN74LVC1G123", DCT, "TI SCES586E page 24")
+pads_follow("SN74LVC2G08", DCT, "TI SCES586E page 24 (the same drawing as in SCES198N)")
+# TCAN1044AV, TI SLLSFJ3D page 36 (D0008A): pads 1.55 x 0.6, columns 5.4 apart, pitch 1.27
+D8 = {str(1 + i): (-2.7, (i - 1.5) * 1.27, 1.55, 0.6) for i in range(4)}
+D8.update({str(8 - i): (2.7, (i - 1.5) * 1.27, 1.55, 0.6) for i in range(4)})
+pads_follow("TCAN1044AV", D8, "TI SLLSFJ3D page 36")
+# iCE40UP5K-SG48: Lattice FPGA-TN-02160 figures 9.1 and 11.1 (lands 0.24 x 0.40, ending at the 7.00 mm package edge, so
+# centred 3.30 from the middle, pitch 0.50) and FPGA-DS-02053 page 36 for the pad underneath (5.35 nominal)
+SG48 = {}
+for i in range(12):
+    t = (i - 5.5) * 0.5
+    SG48.update({str(1 + i): (-3.3, t, 0.40, 0.24), str(13 + i): (t, 3.3, 0.24, 0.40), str(25 + i): (3.3, -t, 0.40, 0.24), str(37 + i): (-t, -3.3, 0.24, 0.40)})
+SG48["49"] = (0.0, 0.0, 5.35, 5.35)
+pads_follow("ICE40UP5K", SG48, "Lattice FPGA-TN-02160 figures 9.1 and 11.1; FPGA-DS-02053 page 36")
+# ECS-2520MV, its datasheet page 1 figure 2: pads 0.9 x 0.8, 0.95 and 0.65 apart edge to edge, so centred at 0.925 and
+# 0.725; pad 1 bottom left seen from above with the long side lying (page 2, "Part Orientation")
+pads_follow("ECS-2520MV", {"1": (-0.925, 0.725, 0.9, 0.8), "2": (0.925, 0.725, 0.9, 0.8), "3": (0.925, -0.725, 0.9, 0.8), "4": (-0.925, -0.725, 0.9, 0.8)},
+            "ECS-2520MV datasheet page 1, figure 2")
+# W25Q32JVSSIQ: Winbond gives NO land pattern. What can be checked is that each land covers the foot of the lead that
+# the outline on page 67 of its datasheet gives: toe at most 8.10 / 2 = 4.05 from the centre line, heel at least
+# 7.70 / 2 - 0.80 = 3.05, lead at most 0.48 wide, on 1.27 pitch.
+flashes = [f for f in board.GetFootprints() if f.GetValue().startswith("W25Q32JV")]
+wrong = []
+for fp in flashes:
+    pads = {p.GetNumber(): extent(p) for p in fp.Pads() if p.GetNumber()}
+    for n in range(1, 9):
+        y = ((n - 1) - 1.5) * 1.27 if n <= 4 else ((8 - n) - 1.5) * 1.27
+        x0, y0, x1, y1 = pads.get(str(n), (0, 0, 0, 0))
+        inner, outer = (-x1, -x0) if n <= 4 else (x0, x1)
+        if not (inner <= 3.05 - 0.2 and outer >= 4.05 + 0.2 and y0 <= y - 0.24 and y1 >= y + 0.24 and (n <= 4) == (x1 < 0)):
+            wrong.append(f"{fp.GetReference()} pad {n}: {x0:.2f}..{x1:.2f} by {y0:.2f}..{y1:.2f}")
+report(len(flashes) == 1 and not wrong, f"the flash's lands cover its leads' feet with 0.2 mm or more to spare at toe and heel (outline: Winbond W25Q32JV rev. I page 67; "
+       f"Winbond gives no land pattern): {len(flashes)} read, {len(wrong)} pads short" + (": " + "; ".join(wrong[:2]) if wrong else ""))
+print("        Not covered for these: paste and mask openings; the status lights and the headers, which are generic parts on KiCad's")
+print("        footprints; that Lattice's general 48-pin QFN land pattern suits the SG48 (Lattice gives none for it by name).")
 
 # ------------------------------------------------- bulk capacitors: how many, how loaded, how far away
 # Both currents are the lesson's, not worked out again here: 13.8 A RMS of ripple (the pulsing part of the bridge's
@@ -790,7 +870,8 @@ report(len(cans) == KNOWN_BULK_CAPS and short == KNOWN_BULK_CAPS_SHORT and each 
        f"bulk capacitors: {len(cans)} fitted, {short} fewer than the {CANS_RECOMMENDED} lesson 09 recommends (recorded: {KNOWN_BULK_CAPS}, short by {KNOWN_BULK_CAPS_SHORT}); "
        f"ripple at 30 A {RIPPLE_30A} A / {len(cans)} = {each:.2f} A each against {CAN_LIMIT} A allowed; {len(thin)} pads with fewer than 4 vias joined to pad and plane"
        + (": " + ", ".join(thin[:4]) if thin else "") + f"; farthest can {farthest:.1f} mm from its nearest high-side MOSFET (recorded: {KNOWN_BULK_FARTHEST})")
-print(f"        With six the same sum gives {RIPPLE_30A / CANS_RECOMMENDED:.2f} A each: five leaves {100 * (1 - each / CAN_LIMIT):.0f} % in hand where six leaves {100 * (1 - RIPPLE_30A / CANS_RECOMMENDED / CAN_LIMIT):.0f} %.")
+print(f"        That leaves {100 * (1 - each / CAN_LIMIT):.0f} % in hand. With the five cans fitted until 2026-11-28 the same sum gave "
+      f"{RIPPLE_30A / 5:.2f} A each, {100 * (1 - RIPPLE_30A / 5 / CAN_LIMIT):.0f} % in hand.")
 print("        Not covered: the unequal sharing (the nearer cans carry more), the 60 A burst, the ringing with the ceramics that the lesson ties to")
 print("        the copper between cans and half-bridges, the can's height (16.5 mm), and how hot the cans run. The footprint is checked")
 print("        against Panasonic's land drawing in section 6. The 80 V rating against the 75 V braking ceiling awaits the owner: decisions.md entry 23.")

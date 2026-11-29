@@ -28,7 +28,8 @@ import schlib  # noqa: E402
 KICAD = HERE / "kicad"
 OUT = HERE / "out"
 SCH = KICAD / "channel.kicad_sch"
-COLUMNS = {"power": 0, "driver": 1, "sense": 2, "isolation": 3}
+COLUMNS = {"power": 0, "driver": 1, "sense": 2, "fpga": 3, "isolation": 0, "logic": 1}
+LOWER = {"isolation", "logic"}        # these two start half-way down their column, under the power stage and the driver
 ok = True
 
 
@@ -41,11 +42,13 @@ def report(passed, text):
 def draw():
     sheet = schlib.Sheet("channel", paper="A0")
     G = schlib.G
-    cursor = {g: [40 * G + c * 230 * G, 30 * G, 0] for g, c in COLUMNS.items()}   # x of the column, next y, row height
+    top = {g: (360 * G if g in LOWER else 30 * G) for g in COLUMNS}
+    cursor = {g: [40 * G + c * 230 * G, top[g], 0] for g, c in COLUMNS.items()}   # x of the column, next y, row height
     column_x = {g: 40 * G + c * 230 * G for g, c in COLUMNS.items()}
     for g in COLUMNS:
-        sheet.note(column_x[g], 14 * G, {"power": "POWER STAGE", "driver": "GATE DRIVER AND 3.3 V REGULATOR",
-                                         "sense": "SENSING AND FILTERS", "isolation": "ISOLATION AND FPGA CONNECTOR"}[g], 4.0)
+        sheet.note(column_x[g], top[g] - 16 * G, {"power": "POWER STAGE", "driver": "GATE DRIVER AND 3.3 V REGULATOR",
+                                                  "sense": "SENSING AND FILTERS", "fpga": "FPGA, ITS SUPPLIES, WATCHDOG AND ENABLE CHAIN (BATTERY SIDE)",
+                                                  "isolation": "ISOLATOR", "logic": "LOGIC SIDE: CAN BUS"}[g], 4.0)
     for group, ref, lib_id, value, footprint, nets, datasheet, note in circuit.PARTS:
         pins = schlib.symbol_pins(circuit.symbol(lib_id), lib_id.split(":")[1])
         units = len({u for u, *_ in pins if u > 0}) or 1

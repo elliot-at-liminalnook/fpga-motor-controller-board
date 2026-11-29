@@ -1,0 +1,10 @@
+# TI TCAN1044AV-Q1 (TCAN1044AVDRQ1), 8-pin SOIC (D). Source: datasheet SLLSFJ3D (rev. D, October 2024), Table 5-1 "Pin Functions" and Figure 5-2 on page 3. On the plain TCAN1044A-Q1 (no V) pin 5 is NC (not internally connected) instead of VIO.
+# number,name,type
+1,TXD,in
+2,GND,pwr
+3,VCC,pwr
+4,RXD,out
+5,VIO,pwr
+6,CANL,bidi
+7,CANH,bidi
+8,STB,in

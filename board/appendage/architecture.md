@@ -443,7 +443,9 @@ drawn for wires, not for a spine).
 **What it is:** how four channels, the FPGA and the power entry fit one
 flat rectangle that bolts to the frame.
 
-A channel is 154 by 50 mm. Along its length: battery pads and
+A channel is 164 by 65 mm (154 by 50 when this section was first written; 65 tall since
+the D2PAK MOSFETs, 164 long since its own FPGA came onto it on 2026-11-28: decisions.md,
+29 and 31). Along its length: battery pads and
 capacitors, three half-bridges, gate driver, sensing, isolators, then
 the FPGA header (channel README). So the battery is at one short end
 and the barrier near the other.
@@ -456,10 +458,11 @@ All four channels the same way round, stacked on their long edges.
     | entry  | channel 2 ............ |iso| strip |
     | and    | channel 3 ............ |iso|       |
     | spine  | channel 4 ............ |iso|       |
-      30 mm          154 mm                30 mm
+      30 mm          164 mm                30 mm
 
-- **Size: 214 by 260 mm**, 556 cm² (214 by 200 until the channel grew to 65 mm tall
-  with its D2PAK MOSFETs on 2026-11-27: decisions.md, 29).
+- **Size: 224 by 260 mm**, 582 cm² (214 by 200 until the channel grew to 65 mm tall
+  with its D2PAK MOSFETs on 2026-11-27, decisions.md, 29; 214 by 260 until it grew to
+  164 mm long on 2026-11-28, decisions.md, 31). `budget.py` section 5 prints these.
 - **Barrier: one straight line**, 260 mm long, top to bottom.
 - Spine down the left edge, battery entering at its middle.
 - Every channel is an exact copy. A three-motor board leaves the

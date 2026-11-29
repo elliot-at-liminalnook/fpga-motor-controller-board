@@ -5,5 +5,5 @@ check:
 	@for s in board/*/check.py; do echo "== $$s"; python3 $$s || exit 1; done
 	@for s in board/*/budget.py; do echo "== $$s"; python3 $$s || exit 1; done
 	@echo "== tools/router/test_negotiate.py"; python3 tools/router/test_negotiate.py || exit 1
-	@for s in board/*/planted.py; do echo "== $$s (plants a fault for every check; about three minutes)"; python3 $$s || exit 1; done
+	@for s in board/*/planted.py; do echo "== $$s (plants a fault for every check; about seven minutes)"; python3 $$s || exit 1; done
 	@echo "All checks passed."

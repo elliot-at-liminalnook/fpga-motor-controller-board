@@ -60,7 +60,8 @@ import time
 
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
-REAL_FILES = [HERE / "kicad" / "channel.kicad_pcb", HERE / "kicad" / "channel.kicad_sch", HERE / "kicad" / "channel.kicad_pro"]
+REAL_FILES = [HERE / "kicad" / "channel.kicad_pcb", HERE / "kicad" / "channel.kicad_sch", HERE / "kicad" / "channel.kicad_pro",
+              HERE / "kicad" / "channel.kicad_dru"]
 WORKERS = 3                     # damaged copies checked side by side. Each check.py run takes about 0.6 GB of memory, so no more than 3
 
 # Every PASS line check.py prints, named by a piece of text that only that line carries.
@@ -73,6 +74,7 @@ LINES = [
     "rule check warnings:",
     "connections not yet routed:",
     "schematic against board:",
+    "battery-voltage copper within 0.6 mm of a logic signal:",
     "part names printed on the board:",
     "copper areas:",
     "and the saved copper is up to date:",
@@ -107,19 +109,28 @@ LINES = [
     "charge pump:",
     "by hand: 60 + 24.7",
     "driver junction at",
-    # failsafe.py: what each control input rests at with one side unpowered
-    "on CS_DRV rests",
-    "on CS_ADC rests",
-    "on CS_ADC2 rests",
-    "ENABLE (active high)",
-    "INHA (active high)",
-    "INLA (active high)",
-    "INHB (active high)",
-    "INLB (active high)",
-    "INHC (active high)",
-    "INLC (active high)",
+    # failsafe.py: what each control input rests at when something is missing, dead or stuck
+    "DRV8353RS nSCS (active low",
+    "U8 ADS7038 CS (active low",
+    "U9 ADS7038 CS (active low",
+    "ENABLE (active high",
+    "INHA (active high",
+    "INLA (active high",
+    "INHB (active high",
+    "INLB (active high",
+    "INHC (active high",
+    "INLC (active high",
     "control inputs found and checked",
-    "power side unpowered: nFAULT_F",
+    "by hand: 128 uA x 4.7 kohm",
+    "FPGA hung, pins stuck:",
+    "the watchdog's time:",
+    "logic side dead: RUN rests",
+    "logic side dead: LOGIC_LOST rests",
+    "logic side dead: CAN_RX rests",
+    "logic side dead: ENABLE ends",
+    "the delay before that:",
+    "battery side dead: CAN_TX_F rests",
+    "stop line not driven",
     # footprints against TI's drawings
     "MOSFET footprints follow",
     "gate driver footprint follows",
@@ -130,6 +141,15 @@ LINES = [
     "100u 80V EEHZS1K101UP footprints follow",
     "MBRA1H100T3G footprints follow",
     "SRN8040TA footprints follow",
+    "SN74LVC1G14 footprints follow",
+    "TLV73312P footprints follow",
+    "TPS22918 footprints follow",
+    "SN74LVC1G123 footprints follow",
+    "SN74LVC2G08 footprints follow",
+    "TCAN1044AV footprints follow",
+    "ICE40UP5K footprints follow",
+    "ECS-2520MV footprints follow",
+    "the flash's lands cover",
     "track geometry:",
     # section 4b: the bulk capacitor cans across the battery supply
     "bulk capacitors:",
@@ -174,18 +194,27 @@ TEXT_FAULTS = {
     "gate_theta": ("gatedrive.py", "THETA_JA = 24.7 ", "THETA_JA = 26.6 ", "gatedrive.py's junction-to-ambient figure changed from 24.7 to 26.6 C/W (TI's example's)"),
     "gate_warn_low": ("gatedrive.py", "T_WARN_MIN = 130.0 ", "T_WARN_MIN = 110.0 ", "gatedrive.py told the driver's thermal warning starts at 110 C, not 130"),
     # ---- circuit.py, for failsafe.py's lines. Where two pieces of text must change together, both are given as a pair.
-    "cs_isolator_f": ("circuit.py", 'isolator("ISO7761DW", TO_POWER[11:16]', 'isolator("ISO7761FDW", TO_POWER[11:16]',
-                      "the chip selects' isolator changed back to the F part (ISO7761FDW), as it was until this morning"),
-    "commands_isolator_not_f": ("circuit.py", 'isolator("ISO7760FDW", TO_POWER[0:6]', 'isolator("ISO7760DW", TO_POWER[0:6]',
-                                "the six switch commands' isolator changed to the part without the F (ISO7760DW), whose outputs rest HIGH"),
-    "command_on_cs_isolator": ("circuit.py", ('("INL_C", "PWM_CL_F"),', '("CS_ADC", "CS_ADC_F"), ("CS_ADC2", "CS_ADC2_F"),'),
-                               ('("CS_ADC2", "CS_ADC2_F"),', '("CS_ADC", "CS_ADC_F"), ("INL_C", "PWM_CL_F"),'),
-                               "switch command INL_C and chip select CS_ADC2 changed places, so INL_C goes through the isolator that rests HIGH"),
-    "enable_on_cs_isolator": ("circuit.py", ('("EN", "EN_F"), ("CURR_FILTER"', '("CS_DRV", "CS_DRV_F"), ("CS_ADC", "CS_ADC_F")'),
-                              ('("CS_DRV", "CS_DRV_F"), ("CURR_FILTER"', '("EN", "EN_F"), ("CS_ADC", "CS_ADC_F")'),
-                              "enable and chip select CS_DRV changed places, so enable goes through the isolator that rests HIGH"),
-    "nfault_on_cs_isolator": ("circuit.py", ('TO_POWER[6:11], TO_FPGA[1:2]', 'TO_POWER[11:16], TO_FPGA[0:1]'), ('TO_POWER[6:11], TO_FPGA[0:1]', 'TO_POWER[11:16], TO_FPGA[1:2]'),
-                              "the fault line and the data line changed places, so nFAULT crosses through the isolator that rests HIGH"),
+    "pulldown_weak": ("circuit.py", 'R("fpga", "4.7k", net, "GND", note=f"pull-down: {net} off while the FPGA is not driving")',
+                      'R("fpga", "10k", net, "GND", note=f"pull-down: {net} off while the FPGA is not driving")',
+                      "the seven pull-downs on the switch commands and the enable request changed back from 4.7 to 10 kohm, as they were before the FPGA came onto the board"),
+    "cs_pulled_low": ("circuit.py", 'R("fpga", "10k", "+3V3", net, note=f"pull-up: {net} not selected while the FPGA is not driving")',
+                      'R("fpga", "1k", "GND", net, note=f"pull-up: {net} not selected while the FPGA is not driving")',
+                      "the two chip selects' pull-ups to 3.3 V made 1 kohm pull-downs to ground"),
+    "watchdog_bypassed": ("circuit.py", '"2A": "FPGA_EN", "2B": "WDT_OK", "2Y": "FW_OK"', '"2A": "FPGA_EN", "2B": "+3V3", "2Y": "FW_OK"',
+                          "the enable gate's watchdog input tied to 3.3 V, so the watchdog no longer has a say"),
+    "firmware_gate_bypassed": ("circuit.py", '"1A": "RUN_OK", "1B": "FW_OK", "1Y": "EN"', '"1A": "RUN_OK", "1B": "+3V3", "1Y": "EN"',
+                               "the last enable gate's input from the FPGA and its watchdog tied to 3.3 V, so a blank FPGA no longer holds the driver off"),
+    "watchdog_slow": ("circuit.py", 'R("fpga", "10k", "+3V3", "WDT_RC", note="watchdog time, resistor")', 'R("fpga", "100k", "+3V3", "WDT_RC", note="watchdog time, resistor")',
+                      "the watchdog's timing resistor changed from 10 to 100 kohm (ten times the time)"),
+    "isolator_f": ("circuit.py", '"Isolator:ISO7763DW", "ISO7763DW"', '"Isolator:ISO7763FDW", "ISO7763FDW"',
+                   "the isolator changed to the F part (ISO7763FDW), whose outputs rest LOW"),
+    "delay_bypassed": ("circuit.py", '"1A": "RUN", "1B": "LOGIC_OK_D", "1Y": "RUN_OK"', '"1A": "RUN", "1B": "+3V3", "1Y": "RUN_OK"',
+                       "the enable gate's logic-side-present input tied to 3.3 V, so losing the logic side never forces the driver off"),
+    "delay_long": ("circuit.py", 'C("fpga", "2.2u", "LL_RC", "GND", note="logic-lost delay, capacitor")', 'C("fpga", "22u", "LL_RC", "GND", note="logic-lost delay, capacitor")',
+                   "the logic-lost delay's capacitor changed from 2.2 to 22 uF (ten times the delay)"),
+    "stop_pulled_high": ("circuit.py", 'R("logic", "10k", "RUN_F", "GND_F", note="pull-down: stop if the cable is missing")',
+                         'R("logic", "10k", "RUN_F", "+5V_F", note="pull-down: stop if the cable is missing")',
+                         "the stop line's pull-down to ground made a pull-up to 5 V, so a missing cable reads as 'run'"),
     "one_input_unknown": ("circuit.py", '"ADS7038", FP["adc"], datasheet=DS["ADS7038"], note="converter 2:', '"converter", FP["adc"], datasheet=DS["ADS7038"], note="converter 2:',
                           "converter 2's value written as 'converter', not 'ADS7038', so failsafe.py's list of control inputs no longer knows its chip select"),
     # ---- powerpaths.py: two numbers changed in one copy. The first is only used for the via's wall, the second only
@@ -242,17 +271,27 @@ EXPECT = {
     "gate_pump_small": ["charge pump:"],
     "gate_theta": ["by hand: 60 + 24.7"],
     "gate_warn_low": ["driver junction at"],
-    "cs_isolator_f": ["on CS_DRV rests", "on CS_ADC rests", "on CS_ADC2 rests"],
-    "commands_isolator_not_f": ["INHA (active high)", "INLA (active high)", "INHB (active high)", "INLB (active high)", "INHC (active high)", "INLC (active high)"],
-    "command_on_cs_isolator": ["INLC (active high)"],
-    "enable_on_cs_isolator": ["ENABLE (active high)"],
-    "nfault_on_cs_isolator": ["power side unpowered: nFAULT_F"],
+    "pulldown_weak": ["INHA (active high", "INLA (active high", "INHB (active high", "INLB (active high", "INHC (active high", "INLC (active high",
+                      "by hand: 128 uA x 4.7 kohm"],
+    "cs_pulled_low": ["DRV8353RS nSCS (active low", "U8 ADS7038 CS (active low", "U9 ADS7038 CS (active low"],
+    "watchdog_bypassed": ["FPGA hung, pins stuck:"],
+    "firmware_gate_bypassed": ["ENABLE (active high"],
+    "watchdog_slow": ["the watchdog's time:"],
+    "isolator_f": ["logic side dead: RUN rests", "logic side dead: LOGIC_LOST rests", "logic side dead: CAN_RX rests", "battery side dead: CAN_TX_F rests"],
+    "delay_bypassed": ["logic side dead: ENABLE ends"],
+    "delay_long": ["the delay before that:"],
+    "stop_pulled_high": ["stop line not driven"],
     "one_input_unknown": ["control inputs found and checked"],
     "fet_pad_resized": ["MOSFET footprints follow"],
     "driver_pad_moved": ["gate driver footprint follows"],
     "amp_pad_moved": ["current amplifier footprints follow"],
     "maker_pads_moved": ["ADS7038 footprints follow", "SN74LVC1G66 footprints follow", "ISO776 footprints follow",
-                         "100u 80V EEHZS1K101UP footprints follow", "MBRA1H100T3G footprints follow", "SRN8040TA footprints follow"],
+                         "100u 80V EEHZS1K101UP footprints follow", "MBRA1H100T3G footprints follow", "SRN8040TA footprints follow",
+                         "SN74LVC1G14 footprints follow", "TLV73312P footprints follow", "TPS22918 footprints follow", "SN74LVC1G123 footprints follow",
+                         "SN74LVC2G08 footprints follow", "TCAN1044AV footprints follow", "ICE40UP5K footprints follow", "ECS-2520MV footprints follow",
+                         "the flash's lands cover"],
+    "hv_track_close": ["battery-voltage copper within 0.6 mm of a logic signal:", "rule check errors:"],
+    "hv_rule_gone": ["battery-voltage copper within 0.6 mm of a logic signal:"],
     "track_overlap": ["track geometry:"],
     # ---- added when check.py grew from 37 to 60 lines. Several of these plant more than one fault in ONE copy, to
     # save a run of check.py each; each says in its "planted" sentence what was combined, and they are only combined
@@ -284,12 +323,13 @@ EXPECT = {
 # A line with several conditions can say FAIL for a reason other than the one planted. For these faults the FAIL
 # line must also carry every piece of text in the first list and none of those in the second.
 MUST_SAY = {
-    # still five cans, nothing moved; exactly one pad named, with 3 good vias
-    "bulk_via_tracks": (["5 fitted, 1 fewer", "1 pads with fewer", " 3; farthest can 27.6 mm"], []),
-    # still five cans; the farthest distance no longer the recorded one (the moved can's own pads are listed too: see above)
-    "bulk_can_moved": (["5 fitted, 1 fewer", "(recorded: 27.6)"], ["farthest can 27.6 mm"]),
-    # four cans, two short, over the allowed current each; every remaining pad still joined; the farthest can untouched
-    "bulk_can_removed": (["4 fitted, 2 fewer", "/ 4 = 3.45 A each", "0 pads with fewer", "farthest can 27.6 mm"], []),
+    # still six cans, nothing moved; exactly one pad named, with 3 good vias
+    "bulk_via_tracks": (["6 fitted, 0 fewer", "1 pads with fewer", " 3; farthest can 27.9 mm"], []),
+    # still six cans; the farthest distance no longer the recorded one (the moved can's own pads are listed too: see above)
+    "bulk_can_moved": (["6 fitted, 0 fewer", "(recorded: 27.9)"], ["farthest can 27.9 mm"]),
+    # five cans, one short (the current each is still inside the limit with five: the count is what speaks); every
+    # remaining pad still joined
+    "bulk_can_removed": (["5 fitted, 1 fewer", "/ 5 = 2.76 A each", "0 pads with fewer"], []),
 }
 CONTROLS = ["control", "control_refill"]
 # Probes: planted to see what a line says. No verdict is required, and they never make this script fail.
@@ -315,7 +355,7 @@ def board_fault(name, pcb_path):
     MM, mm = pcbnew.FromMM, pcbnew.ToMM
     tracks = [t for t in b.GetTracks() if t.GetClass() != "PCB_VIA"]
     vias = [t for t in b.GetTracks() if t.GetClass() == "PCB_VIA"]
-    planes = {"GND", "GND_F", "VBUS", "+3V3", "+3V3_F"}
+    planes = {"GND", "GND_F", "VBUS", "+3V3", "+5V_F"}
     signals = sorted(n for n in {t.GetNetname() for t in tracks if t.GetNetname()} - planes if not n.startswith(("PH_", "MOT_")))
     fets = [f for f in b.GetFootprints() if f.GetValue().startswith("CSD")]
 
@@ -382,7 +422,7 @@ def board_fault(name, pcb_path):
         rows = []
         for chip in b.GetFootprints():
             for pin in chip.Pads():
-                if chip.GetReference().startswith("U") and pin.GetNumber() and pin.GetNetname() in ("+3V3", "+3V3_F"):
+                if chip.GetReference().startswith("U") and pin.GetNumber() and pin.GetNetname() in ("+3V3", "+5V_F"):
                     near = sorted((gap(pin.GetPosition(), c.GetPosition()), cap.GetReference()) for cap in caps for c in cap.Pads() if c.GetNetname() == pin.GetNetname())
                     rows.append((near[0][0], near[1][0] if len(near) > 1 else 99.0, f"{chip.GetReference()}.{pin.GetNumber()}", b.FindFootprintByReference(near[0][1])))
         return rows
@@ -434,21 +474,21 @@ def board_fault(name, pcb_path):
         second.SetPosition(first.GetPosition() + pcbnew.VECTOR2I(MM(0.25), 0))
         said = "the two pads of R1 moved to 0.25 mm apart, centre to centre"
     elif name == "gap_track_across":
-        add_track(signals[0], 132.0, 25, 137.0, 25)
-        said = "a track laid right across the isolation gap, from x = 132 to 137 mm (both ends outside it)"
+        add_track(signals[0], 142.0, 31.2, 147.0, 31.2)
+        said = "a track laid right across the isolation gap, from x = 142 to 147 mm (both ends outside it)"
     elif name == "gap_track_end":
-        add_track(signals[0], 131.0, 25, 134.5, 25)
-        said = "a track laid from x = 131 mm to the middle of the isolation gap"
+        add_track(signals[0], 141.0, 31.2, 144.5, 31.2)
+        said = "a track laid from x = 141 mm to the middle of the isolation gap"
     elif name == "gap_fill":
         zone = next(z for z in b.Zones() if z.GetNetname() == "GND" and z.IsOnLayer(pcbnew.In1_Cu))
         outline = zone.Outline()
         right = max(outline.CVertex(i).x for i in range(outline.TotalVertices()))
         for i in range(outline.TotalVertices()):
             if outline.CVertex(i).x == right:
-                outline.SetVertex(i, pcbnew.VECTOR2I(MM(134.5), outline.CVertex(i).y))
+                outline.SetVertex(i, pcbnew.VECTOR2I(MM(144.5), outline.CVertex(i).y))
         zone.UnFill()
         refill()
-        said = f"the ground plane's right edge moved from x = {mm(right):.1f} to 134.5 mm, into the gap, and the copper poured again"
+        said = f"the ground plane's right edge moved from x = {mm(right):.1f} to 144.5 mm, into the gap, and the copper poured again"
     elif name == "plane_clearance":
         for z in b.Zones():
             if z.IsOnLayer(pcbnew.In1_Cu) or z.IsOnLayer(pcbnew.In2_Cu):
@@ -456,7 +496,7 @@ def board_fault(name, pcb_path):
         refill()
         said = "the inner planes' clearance raised from 0.2 to 0.5 mm and the copper poured again"
     elif name == "bare_track":
-        add_track(signals[0], 134.5, 10, 134.5, 40)
+        add_track(signals[0], 144.5, 10, 144.5, 40)
         said = "a 30 mm signal track added where there is no plane at all (down the isolation gap)"
     elif name == "cap_moved":
         near, second, pin, cap = max((r for r in supply_pins() if r[0] <= 4.0), key=lambda r: r[1])
@@ -522,12 +562,50 @@ def board_fault(name, pcb_path):
     elif name == "maker_pads_moved":
         moved = []
         for prefix, number in (("ADS7038", "5"), ("SN74LVC1G66", "2"), ("ISO776", "9"), ("100u 80V EEHZS1K101UP", "1"),
-                               ("MBRA1H100T3G", "2"), ("SRN8040TA", "1")):
+                               ("MBRA1H100T3G", "2"), ("SRN8040TA", "1"), ("SN74LVC1G14", "2"), ("TLV73312P", "2"), ("TPS22918", "2"),
+                               ("SN74LVC1G123", "2"), ("SN74LVC2G08", "2"), ("TCAN1044AV", "2"), ("ICE40UP5K", "2"), ("ECS-2520MV", "2")):
             part = next(f for f in b.GetFootprints() if f.GetValue().startswith(prefix))
             pad = next(p for p in part.Pads() if p.GetNumber() == number)
             pad.SetPosition(pad.GetPosition() + pcbnew.VECTOR2I(0, MM(0.03)))
             moved.append(f"pad {number} of {part.GetReference()}")
-        said = f"{len(moved)} faults in one copy, one for each part's line: " + ", ".join(moved) + " each moved 0.03 mm; every other pad untouched"
+        # the flash's check is of a different kind (its land must cover the lead's foot with 0.2 mm to spare), so its pad
+        # is made 0.4 mm shorter at both ends where the others are moved 0.03 mm
+        part = next(f for f in b.GetFootprints() if f.GetValue().startswith("W25Q32JV"))
+        pad = next(p for p in part.Pads() if p.GetNumber() == "2")
+        size = pad.GetSize()
+        pad.SetSize(pcbnew.VECTOR2I(max(size.x, size.y) - MM(0.8), min(size.x, size.y)) if size.x > size.y else pcbnew.VECTOR2I(size.x, size.y - MM(0.8)))
+        moved.append(f"pad 2 of {part.GetReference()} (the flash) made 0.8 mm shorter")
+        said = f"{len(moved)} faults in one copy, one for each part's line: " + ", ".join(moved) + "; the others each moved 0.03 mm; every other pad untouched"
+    elif name == "hv_track_close":
+        # a short track of a logic net laid 0.4 mm (copper to copper) beside a high-side gate track: legal by the
+        # board's ordinary 0.2 mm, too close by the 0.6 mm rule. A gate track, not a battery pad: a track laid beside
+        # a pad inside the battery's copper area came back from KiCad on the battery's own net (seen 2026-11-28).
+        def free(x1, y1, x2, y2):
+            box = pcbnew.BOX2I(pcbnew.VECTOR2I(MM(min(x1, x2) - 0.35), MM(min(y1, y2) - 0.35)), pcbnew.VECTOR2I(MM(abs(x2 - x1) + 0.7), MM(abs(y2 - y1) + 0.7)))
+            others = [t for t in b.GetTracks() if t is not hot and t.IsOnLayer(hot.GetLayer()) or t.GetClass() == "PCB_VIA"]
+            return (not any(t.GetBoundingBox().Intersects(box) for t in others if t.GetStart() != hot.GetStart() or t.GetEnd() != hot.GetEnd())
+                    and not any(p.GetBoundingBox().Intersects(box) for f in b.GetFootprints() for p in f.Pads()))
+        done = None
+        for hot in sorted((t for t in tracks if t.GetNetname().startswith("GH_")), key=lambda t: -t.GetLength()):
+            x1, y1, x2, y2 = mm(hot.GetStart().x), mm(hot.GetStart().y), mm(hot.GetEnd().x), mm(hot.GetEnd().y)
+            if mm(hot.GetLength()) < 1.5 or (abs(x1 - x2) > 0.001 and abs(y1 - y2) > 0.001):
+                continue
+            off = mm(hot.GetWidth()) / 2 + 0.4 + 0.1
+            mx, my = (x1 + x2) / 2, (y1 + y2) / 2
+            for sign in (1, -1):
+                line = (mx - 0.5, my + sign * off, mx + 0.5, my + sign * off) if abs(y1 - y2) < 0.001 else (mx + sign * off, my - 0.5, mx + sign * off, my + 0.5)
+                if free(*line):
+                    done = (hot, line)
+                    break
+            if done:
+                break
+        hot, line = done
+        add_track(signals[0], *line, layer=hot.GetLayer())
+        said = (f"a 1 mm track of {signals[0]}, 0.2 mm wide, laid beside a track of {hot.GetNetname()} at ({line[0]:.1f}, {line[1]:.1f}), 0.4 mm from it, copper to copper "
+                f"(joined to nothing: the unrouted count is another line's business)")
+    elif name == "hv_rule_gone":
+        pathlib.Path(pcb_path).with_suffix(".kicad_dru").write_text("(version 1)\n")
+        said = "the board's custom rule file emptied, so KiCad no longer knows the 0.6 mm rule (the board itself untouched)"
     elif name == "track_overlap":
         t = max((t for t in tracks if t.GetNetname() in signals and t.GetLayer() == pcbnew.F_Cu), key=lambda t: t.GetLength())
         twin = pcbnew.PCB_TRACK(b)
@@ -560,9 +638,9 @@ def board_fault(name, pcb_path):
         said = (f"the last 1.0 mm of a {along:.1f} mm track of {t.GetNetname()} on the back removed, so the rest ends in mid-air "
                 f"(this also leaves the net unconnected, which is another line's business)")
     elif name == "zone_unfilled":
-        z = next(z for z in b.Zones() if z.GetNetname() == "+3V3_F")
+        z = next(z for z in b.Zones() if z.GetNetname() == "+5V_F")
         z.UnFill()
-        said = "the +3V3_F supply plane left as an outline with no copper poured in it"
+        said = "the +5V_F supply plane left as an outline with no copper poured in it"
     elif name == "track_gone_no_pour":
         # The longest front signal track whose removal really changes the poured copper, found by trying each, longest
         # first, on a fresh copy in memory. Since the D2PAK board (2026-11-27) the longest of all runs in a strip that

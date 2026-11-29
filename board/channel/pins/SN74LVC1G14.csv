@@ -1,0 +1,7 @@
+# TI SN74LVC1G14, 5-pin SOT-23 (DBV); DCK (SC70) and DRL use the same numbers. Source: datasheet SCES218AA (rev. AA, October 2025), Table 4-1 "Pin Functions" on page 4 and Figure 4-1 on page 3. Pin 1 is printed "N.C." (no internal connection).
+# number,name,type
+1,N.C.,nc
+2,A,in
+3,GND,pwr
+4,Y,out
+5,VCC,pwr

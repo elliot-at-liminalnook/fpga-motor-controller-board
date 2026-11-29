@@ -97,6 +97,8 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 RTL = sys.argv[sys.argv.index("--rtl") + 1] if "--rtl" in sys.argv else os.path.join(HERE, "can_fd.v")
 print("The controller (can_fd.v) receiving the recorded frames")
 work = tempfile.mkdtemp(prefix="fpga_can_ref_")
+import atexit, shutil  # noqa: E401,E402
+atexit.register(shutil.rmtree, work, True)     # /tmp is held in memory on this machine: leave nothing behind
 with open(os.path.join(work, "runs.txt"), "w") as f:
     f.write(f"{len(played)}\n")
     for runs in played:

@@ -78,6 +78,8 @@ def sat(x):
 # ---------------------------------------------------------------------------------------------------------------
 print("Trial build, part 1: simulation against a motor held still")
 work = tempfile.mkdtemp(prefix="fpga_trial_")
+import atexit, shutil  # noqa: E401,E402
+atexit.register(shutil.rmtree, work, True)     # /tmp is held in memory on this machine: leave nothing behind
 with open(os.path.join(RTL, "sin1024.hex")) as f:
     table = [int(x, 16) for x in f.read().split()]
 report(len(table) == 1024 and all(abs((t - 65536 if t > 32767 else t) - 32767 * math.sin(2 * math.pi * i / 1024)) <= 0.5

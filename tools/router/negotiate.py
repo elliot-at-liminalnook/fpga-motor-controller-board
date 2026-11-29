@@ -21,6 +21,7 @@ Not covered: one track width for every net (the board's default; a wider class w
 buried vias; pads taken as their bounding rectangle (boardlib.copper_shapes), which blocks a little more than a
 round or turned pad; any electrical rule beyond spacing (current, length, impedance).
 """
+import fnmatch
 import heapq
 import math
 import sys
@@ -85,7 +86,7 @@ class Route:
 class Negotiator:
     def __init__(self, board, layers, width=0.25, clearance=0.2, via=0.6, drill=0.3, pitch=0.1, via_cost=10.0,
                  layer_cost=None, free_nets=(), plane_layers=(), blocks=(), slack=0.03, margin=4.0, edge_clearance=0.3,
-                 net_clearance=None, hole_clearance=0.25, hole_gap=0.0, min_width=None, log=None):
+                 net_clearance=None, hole_clearance=0.25, hole_gap=0.0, min_width=None, log=None, pair_rule=None):
         self.board, self.layers = board, list(layers)
         self.width, self.clearance, self.via, self.drill, self.pitch, self.slack = width, clearance, via, drill, pitch, slack
         # A net that cannot be routed at the normal width is tried again, whole, at min_width: designers "neck down"
@@ -94,6 +95,10 @@ class Negotiator:
         self.net_width = {}
         self.via_cost, self.margin, self.edge_clearance = via_cost, margin, edge_clearance
         self.net_clearance = dict(net_clearance or {})
+        # pair_rule = (patterns of "high" nets, patterns of exempt nets, gap): copper of a high net and copper of any
+        # net that is neither high nor exempt keep `gap` apart. Between any other two nets the usual clearance holds.
+        # (A board's battery-voltage nets against its logic signals: a wider gap than the board needs elsewhere.)
+        self.pair_rule = pair_rule
         self.layer_cost = [1.0 if layer_cost is None else layer_cost.get(L, 1.0) for L in self.layers]
         self.hole_clearance = hole_clearance
         self.hole_gap = hole_gap          # bare board between a new via's hole and any other drilled hole, edge to edge
@@ -134,11 +139,12 @@ class Negotiator:
         out = []
         for layers, net, shape in bl.copper_shapes(board):
             if shape[0] == "seg":                                    # tracks already on the board
-                out.append((layers, net, shape, "net", self.cl(net)))
+                out.append((layers, net, shape, self.kind_of(net), self.cl(net) if self.pair_rule is None else self.clearance))
         for t in board.GetTracks():                                  # vias already on the board
             if t.GetClass() == "PCB_VIA":
                 x, y = bl.xy(t.GetPosition())
-                out.append((set(bl.COPPER), t.GetNetname(), ("circle", x, y, bl.mm(t.GetWidth(pcbnew.F_Cu)) / 2), "net", self.cl(t.GetNetname())))
+                out.append((set(bl.COPPER), t.GetNetname(), ("circle", x, y, bl.mm(t.GetWidth(pcbnew.F_Cu)) / 2), self.kind_of(t.GetNetname()),
+                            self.cl(t.GetNetname()) if self.pair_rule is None else self.clearance))
                 out.append((set(bl.COPPER), t.GetNetname(), ("circle", x, y, bl.mm(t.GetDrill()) / 2), "hole", self.hole_clearance))
         for fp in board.GetFootprints():
             for pad in fp.Pads():
@@ -151,7 +157,7 @@ class Negotiator:
                 net = pad.GetNetname()
                 if layers and pad.GetAttribute() != pcbnew.PAD_ATTRIB_NPTH:
                     own = bl.mm(pad.GetOwnClearance(pad.GetPrincipalLayer()))
-                    out.append((layers, net, exact(0.0), "net", max(own, self.clearance)))
+                    out.append((layers, net, exact(0.0), self.kind_of(net), max(own, self.clearance)))
                 if pad.GetDrillSize().x > 0:
                     x, y = bl.xy(pad.GetPosition())
                     out.append((set(bl.COPPER), net, ("circle", x, y, bl.mm(pad.GetDrillSize().x) / 2), "hole", self.hole_clearance))
@@ -188,8 +194,27 @@ class Negotiator:
             return lambda grow: ("seg", x - ux * half, y - uy * half, x + ux * half, y + uy * half, r + grow)
         return lambda grow: ("rect", rect[1] - grow, rect[2] - grow, rect[3] + grow, rect[4] + grow)
 
+    def side(self, net):
+        """'high', 'exempt' or 'other' under pair_rule; 'other' for every net when there is no such rule."""
+        if self.pair_rule is None:
+            return "other"
+        high, exempt, _ = self.pair_rule
+        if any(fnmatch.fnmatchcase(net, p) for p in high):
+            return "high"
+        return "exempt" if (not net or any(fnmatch.fnmatchcase(net, p) for p in exempt)) else "other"
+
     def gap(self, net, kind, value):
-        return max(self.cl(net), value) if kind == "net" else value     # "abs" and "hole": the value itself
+        if kind == "net":                               # under pair_rule: exempt copper (ground and the like), the plain clearance
+            return max(self.cl(net) if self.pair_rule is None else self.clearance, value)
+        if kind in ("net-high", "net-other"):          # fixed copper of a high net, or of an ordinary one, under pair_rule
+            mine = self.side(net)
+            apart = (kind == "net-high" and mine == "other") or (kind == "net-other" and mine == "high")
+            return max(self.pair_rule[2], value) if apart else max(self.clearance, value)
+        return value                                    # "abs" and "hole": the value itself
+
+    def kind_of(self, net):
+        """The kind a piece of fixed copper on `net` is filed under."""
+        return {"high": "net-high", "other": "net-other", "exempt": "net"}[self.side(net)] if self.pair_rule else "net"
 
     def cl(self, net):
         return max(self.net_clearance.get(net, self.clearance), self.clearance)

@@ -148,6 +148,108 @@ table 5-1). This section is kept as history.
   (those two are in the table above). The review in `reviews/` compared
   the others with KiCad's footprints but the footprints are still KiCad's.
 
+## The FPGA block (added 2026-11-28)
+
+The FPGA, its supplies, the watchdog and enable chain, the single
+isolator and the CAN side (decisions.md, 30 and 31). The owner allowed
+the makers' documents to be downloaded on 2026-11-28. They were read into
+a scratch folder by two helpers and are not stored in the project. Page
+numbers are PDF pages. Where a figure below was read by a helper and not
+looked at again, the entry says so.
+
+### Documents
+
+| Tag | Part | Document | Revision | SHA-256 (first 16) |
+|---|---|---|---|---|
+| UP | Lattice iCE40 UltraPlus family | FPGA-DS-02008 | 2.4, February 2025 | 2ef891342e6bc31e |
+| PIN | iCE40UP5K pinout spreadsheet (latticesemi.com document 51971) | "iCE40UP5K Pinout" | 1.1, 19 June 2017 | cee14ad47beaf222 |
+| CHK | iCE40 hardware checklist | FPGA-TN-02006 | 2.4, September 2025 | 1d0b2f0832277bfb |
+| PROG | iCE40 programming and configuration | FPGA-TN-02001 | 3.5, August 2026 | c09f115e41891c04 |
+| PLL | iCE40 PLL guide | FPGA-TN-02052 | 1.4 | 2bab93a6951c67bf |
+| PKG | Lattice package diagrams | FPGA-DS-02053 | 8.8, July 2026 | 9e8224ab72a438ee |
+| OS | SN74LVC1G123 one-shot (the watchdog) | SCES586E | E, March 2024 | 7248ef0ff62af4d2 |
+| AND | SN74LVC2G08 dual AND gate | SCES198N | N, December 2015 | 75dff6a7b9ba9888 |
+| INV | SN74LVC1G14 Schmitt inverter | SCES218AA | AA, October 2025 | 3d59568b16a2b7ab |
+| LDO | TLV733P regulator (TLV73312P, 1.2 V) | SBVS235C | C, July 2019 | 5af1ef361f574c01 |
+| LSW | TPS22918 load switch | SLVSD76C | C, July 2017 | not recorded by the helper |
+| ISO | ISO776x isolators (now the ISO7763) | SLLSER1H | H, January 2024 | fc874e117ffefc48 |
+| CAN | TCAN1044A-Q1 / TCAN1044AV-Q1 CAN driver | SLLSFJ3D | D, October 2024 | 772463ba2db13b7d |
+| FLASH | Winbond W25Q32JV | "W25Q32JV" | I, 4 May 2021 | d4213ea0965d6464 |
+| OSC | ECS-2520MV oscillator | no number; footer "Rev. 2026" | | 386c37290564facd |
+
+### Connections, pin by pin
+
+| Part, pins | Net or value | Where it was read |
+|---|---|---|
+| iCE40UP5K-SG48, all 48 pins and the pad | [channel/pins/ICE40UP5K-SG48.csv](channel/pins/ICE40UP5K-SG48.csv) | PIN, sheet 1, rows 6 to 61. The pad is the only ground: UP page 42, note 1. KiCad's own symbol has the same 48 names (a cross-check, not a source) |
+| VCC (5, 30), VCCPLL (29) | 1.2 V; allowed 1.14 to 1.26 V | UP page 29 |
+| VCCIO_0 (33), VCCIO_2 (1), SPI_VCCIO1 (22), VPP_2V5 (24) | +3V3_FPGA, one rail; VPP_2V5 may be 2.30 to 3.46 V | UP page 29; one rail for all: UP page 30, figure 4.2 |
+| Supply order | 1.2 V first, at 0.5 V or more before the 3.3 V pins get power; each supply rising at 0.6 to 10 V/ms | UP page 30, section 4.5. "Power up sequence must be followed": the ramp table's note |
+| 4.7 uF and 100 nF at each supply pin; 100 ohm from 1.2 V to VCCPLL | as the checklist | CHK pages 8, 9 and 18 |
+| SPI_SO (14) to the flash's data-in; SPI_SI (17) from its data-out; SPI_SCK (15); SPI_SS (16) | FLASH_DI, FLASH_DO, FLASH_SCK, FLASH_CS | UP pages 40 and 41; CHK page 12, figure 3.1 |
+| CRESET_B (8), CDONE (7): 10 kohm pull-ups, to bank 1's rail; 10 kohm on SPI_SCK and SPI_SS | +3V3_FPGA | Values: CHK pages 11 and 12. Rail: UP page 40 |
+| Clock in on pin 35 (IOT_46b_G0), 12 MHz; PLL to 36 MHz | CLK12 | Pin: PLL page 31. Limits (in 10 to 133 MHz, out 16 to 275, VCO 533 to 1066): UP page 37. The divider values are from IceStorm's `icepll`, not from Lattice |
+| RGB0 to 2 (39 to 41): can only pull low | the three status lights | UP page 42 |
+| A pin's own pull-up, 11 to 128 uA at 3.3 V, before and while the FPGA loads | sets the 4.7 kohm pull-downs: 128 uA x 4.7 kohm = 0.60 V | UP page 32; `failsafe.py` |
+| A pin may go 0.2 V above its bank's supply, 3.6 V at the very most | why the oscillator is on the switched rail and three lines have 1 kohm in them | UP page 34 |
+| Design file 104,161 bytes; flash must do fast read 0x0B and be ready 10 us after power-up or CRESET_B held low | W25Q32JV; CRESET_B held about 1 ms by 10 kohm and 100 nF | PROG pages 20 and 21 |
+| TLV73312P: 1 IN, 2 GND, 3 EN, 4 NC, 5 OUT | +3V3, GND, +3V3 (tied to IN), open, +1V2 | LDO page 4 (read by a helper). EN on above 0.9 V, no pull-down inside: tie to IN |
+| TPS22918: 1 VIN, 2 GND, 3 ON, 4 CT, 5 QOD, 6 VOUT | +3V3, GND, +1V2, 470 pF to ground, joined to VOUT, +3V3_FPGA | LSW page 3 (helper). ON is HIGH from 1.0 V, LOW to 0.5 V, for VIN 1 to 5.5 V: page 4. Rise: 0.55 x CT(pF) + 30 us/V, typical: page 14 |
+| SN74LVC1G123: 1 A, 2 B, 3 CLR, 4 GND, 5 Q, 6 Cext, 7 Rext/Cext, 8 VCC | GND, WDT_KICK, +3V3, GND, WDT_OK, capacitor, capacitor and 10 kohm to +3V3, +3V3 | OS page 3 (helper). Triggers: pages 3 and 13. 10 kohm with 100 nF: 1.0 to 1.1 ms at 3.3 V, page 7. Pin 7 never straight to a supply: page 5 |
+| SN74LVC2G08, both: 1 1A, 2 1B, 3 2Y, 4 GND, 5 2A, 6 2B, 7 1Y, 8 VCC | see circuit.py, "THE ENABLE CHAIN" | AND page 3 (helper). Inputs must not float; edges faster than 10 ns/V: page 5 |
+| SN74LVC1G14: 1 N.C., 2 A, 3 GND, 4 Y, 5 VCC | open, LL_RC, GND, LOGIC_OK_D, +3V3 | INV page 4 (helper). Rising threshold 1.5 to 1.87 V at a 3 V supply: page 7. No row at 3.3 V |
+| ISO7763 (no F): 1 VCC1, 2 INA, 3 INB, 4 INC, 5 OUTD, 6 OUTE, 7 OUTF, 8 GND1, 9 GND2, 10 INF, 11 INE, 12 IND, 13 OUTC, 14 OUTB, 15 OUTA, 16 VCC2 | side 1 the logic side at 5 V, side 2 the battery side at 3.3 V: see circuit.py | ISO page 5 (helper). Output HIGH when the input side has no power: table 7-2, page 29. Each side 2.25 to 5.5 V by itself: pages 1 and 7 |
+| TCAN1044AV: 1 TXD, 2 GND, 3 VCC, 4 RXD, 5 VIO, 6 CANL, 7 CANH, 8 STB | CAN_TX_F, GND_F, +5V_F, CAN_RX_F, +5V_F, CANL, CANH, GND_F | CAN page 3 (helper). VCC 4.5 to 5.5 V; STB has a pull-up, low for normal mode; TXD held low lets go after 1.2 to 4.0 ms; 100 nF on VCC and VIO |
+| W25Q32JVSSIQ: 1 /CS, 2 DO, 3 IO2, 4 GND, 5 DI, 6 CLK, 7 IO3, 8 VCC | FLASH_CS, FLASH_DO, pulled up, GND, FLASH_DI, FLASH_SCK, pulled up, +3V3_FPGA | FLASH page 6 (helper). 2.7 to 3.6 V; fast read to 133 MHz; 20 us from supply to chip select |
+| ECS-2520MV-120-BN: 1 Tri-state, 2 Gnd, 3 Output, 4 Vdd | +3V3_FPGA, GND, CLK12, +3V3_FPGA | OSC page 1 (helper). 50 parts per million; pad 1 high or open runs the output. Pad 1's corner: see the footprint table below |
+
+### Footprints of the new parts
+
+Since 2026-11-28 every new chip's footprint is drawn in
+[channel/footprints.py](channel/footprints.py) from its maker's own
+drawing, and `check.py` section 6 compares each pad on the board with the
+numbers typed again there. The full reading of each drawing, with how
+sure each number is, is in
+[channel/landpatterns.md](channel/landpatterns.md). (A "land" is the
+copper pad a pin is soldered to; a "land pattern" is the maker's drawing
+of all of them.)
+
+| Part | Footprint (all in `channel.pretty`) | Maker's drawing |
+|---|---|---|
+| iCE40UP5K-SG48 | `QFN-48-1EP_7x7mm_P0.5mm_EP5.35x5.35mm_Lattice_SG48` | Lattice Package Diagrams FPGA-DS-02053-8.8 page 36 (outline only): body 7.0, pitch 0.50, terminal 0.225 x 0.40, pad underneath 5.20 / 5.35 / 5.50. **Lattice gives no land pattern for SG48**; the lands (0.24 x 0.40, 1:1 with the terminal) follow Lattice's general QFN advice |
+| SN74LVC1G123, SN74LVC2G08 (DCT) | `TI_DCT0008A_SSOP-8_3x3mm_P0.65mm` | TI DCT0008A, 4220784/D, in SCES586E page 24: lands 1.1 x 0.4, pitch 0.65, rows 3.8 centre to centre |
+| SN74LVC1G14, TLV73312P (DBV, 5 pins) | `TI_DBV0005A_SOT-23-5` | TI DBV0005A, 4214839/K, in SCES218AA page 37 and SBVS235C page 37 (the same drawing): lands 1.1 x 0.6, pitch 0.95, rows 2.6 |
+| TPS22918 (DBV, 6 pins) | `TI_DBV0006A_SOT-23-6` | TI DBV0006A, 4214840/G, in SLVSD76C page 28: lands 1.1 x 0.6, pitch 0.95, rows 2.6 |
+| ISO7763 (DW) | the DW0016B footprint already used | ISO page 47 |
+| TCAN1044AV (D) | `TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm` | TI D0008A, 4214825/C, in SLLSFJ3D page 36: lands 1.55 x 0.6, pitch 1.27, rows 5.4 |
+| W25Q32JVSSIQ (208 mil) | `Winbond_SOIC-8_208mil_5.28x5.28mm_P1.27mm` | Winbond W25Q32JV revision I page 67 (outline only). **Winbond gives no land pattern.** The lands are worked out from the outline so that each covers the lead's foot with room to spare: design decision. `check.py` tests the cover, not a maker's number |
+| ECS-2520MV | `ECS_2520MV_2.5x2.0mm` | ECS-2520MV datasheet page 1, figure 2: lands 0.9 x 0.8, gaps 0.95 and 0.65. The figure prints no pad numbers; pad 1's corner comes from figure 1 and a small inset on page 2. **Check pad 1 against a real part before ordering** |
+
+Not covered: courtyards and printed outlines (no maker gives them);
+paste for the FPGA's middle pad (Lattice says 75 %, with no window sizes).
+
+### No reference, design decision (the FPGA block)
+
+- Which FPGA pin carries which signal, apart from the configuration,
+  clock and status-light pins.
+- 1 kohm in the three isolator lines into the FPGA; 1 kohm for the
+  status lights; 10 kohm on the flash's two unused data pins.
+- The logic-lost delay of about 15 ms (10 kohm, 2.2 uF).
+- 5 V on the CAN cable for the logic side; the connector's pin order;
+  the programming header's pin order.
+- Powering the oscillator from the switched rail.
+
+### Not read, or not found
+
+- How fast the TLV733P's output rises into about 10 uF. Lattice wants 1.2 V
+  to rise in 0.12 to 2 ms; the datasheet gives 250 us typical for the 1.0 V
+  part with no load, and no limits.
+- The one-shot's output level at power-up before its first edge.
+- Timing and supply current of the ISO7763 with unequal supplies.
+- The FPGA's running current (our own estimate: fpga/power).
+- Any ESD protection for the CAN connector; a common-mode choke.
+- The TPS22918's document hash.
+
 ## Connections, pin by pin (added 2026-11-25 after review)
 
 What to take away: the sections above list facts that were read. This
@@ -163,7 +265,7 @@ have a row above (the charge pump, DVDD, VGLS, the regulator pins,
 nFAULT, SDO, nSCS, ENABLE, INHx, INLx); whether any value is a good
 choice; anything that needs a drawing read digit by digit.
 
-### ISO7760F (the six switch commands): all 16 pins
+### ISO7760F (the six switch commands): all 16 pins (NOT ON THE BOARD since 2026-11-28: one ISO7763 replaced all three)
 
 Figure 4-1 (ISO page 3) came out as text, so it could be read without
 turning the page into a picture. It was compared with table 4-1 (ISO
@@ -194,7 +296,7 @@ power side.
 
 All six channels run from the FPGA to the power side.
 
-### ISO7761F and ISO7761 (no F): all 16 pins of each
+### ISO7761F and ISO7761 (no F): all 16 pins of each (NOT ON THE BOARD since 2026-11-28)
 
 Figure 4-2 (ISO page 4) and table 4-1 (ISO page 5, column "ISO7761")
 agree with KiCad's symbol `ISO7761DW` (`ISO7761FDW` is derived from

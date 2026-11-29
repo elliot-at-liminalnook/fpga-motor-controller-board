@@ -87,7 +87,7 @@ def symbol_pins(chunk, name):
     return pins
 
 
-KICAD_TYPE = {"nc": "no_connect", "pwr": "power_in", "pwrout": "power_out", "in": "input", "out": "output", "od": "open_collector", "passive": "passive", "tri": "tri_state"}
+KICAD_TYPE = {"nc": "no_connect", "pwr": "power_in", "pwrout": "power_out", "in": "input", "out": "output", "od": "open_collector", "passive": "passive", "tri": "tri_state", "bidi": "bidirectional"}
 
 
 def generated_symbol(lib, name, pin_file, overrides=None):

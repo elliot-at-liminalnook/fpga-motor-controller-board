@@ -131,9 +131,9 @@ print(f"INFO  entry in the middle: {p_mid:.1f} W in both rails, {2 * i1 / (1e6 *
 check("4a. middle entry against end entry, heat ratio by hand (1.5 / 14 parts)", p_mid / p_end, (2 * (0.5 * 4 + 1)) / (9 + 4 + 1), 0.001)
 
 print("== 5. Board size ==")
-# The channel board (board/channel/layout.py, W and H): 154 by 65 mm since its MOSFETs became D2PAKs on 2026-11-27
-# (decisions.md, 29); 154 by 50 before.
-CHANNEL_W, CHANNEL_H = 154, 65
+# The channel board (board/channel/layout.py, W and H): 164 by 65 mm since the FPGA block came onto it on 2026-11-28
+# (decisions.md, 31); 154 by 65 with the D2PAK MOSFETs (decisions.md, 29); 154 by 50 before.
+CHANNEL_W, CHANNEL_H = 164, 65
 for name, w, h in (("A. column of four", 30 + CHANNEL_W + 30, 4 * CHANNEL_H), ("B. two by two", 2 * CHANNEL_W + 30, 2 * CHANNEL_H + 30)):
     print(f"INFO  {name}: {w} by {h} mm, {w * h / 100:.0f} cm2")
 
