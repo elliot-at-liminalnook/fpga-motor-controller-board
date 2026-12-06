@@ -1,0 +1,11 @@
+# TI LM5164 (LM5164DDAR), 8-pin SO PowerPAD (DDA, drawing DDA0008B). Source: datasheet SNVSAU4D (rev. D, February 2026), table 4-1 "Pin Functions" on page 3. The exposed pad has no number in the datasheet table ("—", named EP; "no internal electrical connection, connect to GND"); the land pattern on page 29 labels it 9, so it is numbered 9 here.
+# number,name,type
+1,GND,pwr
+2,VIN,pwr
+3,EN/UVLO,in
+4,RON,in
+5,FB,in
+6,PGOOD,od
+7,BST,pwr
+8,SW,pwrout
+9,EP,passive

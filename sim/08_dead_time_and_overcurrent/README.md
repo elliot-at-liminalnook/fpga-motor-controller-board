@@ -7,9 +7,10 @@
   But its settings at power-up are wrong for this board. **Firmware must
   write four registers before it enables the bridge.**
 - The driver's overcurrent trip is a **short-circuit trip, not a current
-  limit.** The recommended MOSFET-voltage setting (0.4 V) lets a cold
-  MOSFET carry up to about 220 A before it trips. The 60 A limit has to
-  be enforced by the FPGA from the measured current.
+  limit.** The recommended MOSFET-voltage setting (0.5 V since
+  2026-11-30) lets a cold MOSFET carry up to about 230 A before it trips.
+  The 60 A limit has to be enforced by the FPGA from the measured
+  current.
 - **The driver's shunt-based trip is now out of use.** The shunts moved
   into the motor wires (board/decisions.md, entry 25), so the driver's
   shunt inputs are tied to ground and that trip can never fire.
@@ -17,8 +18,46 @@
 Run it with `python3 run.py`. It prints every table below.
 
 Two documents are cited throughout: **DRV** is the gate driver's
-datasheet (DRV8353RS, SLVSDY6A), **FET** is the MOSFET's (CSD19536KTT,
-SLPS540C).
+datasheet (DRV8353RS, SLVSDY6A), **FET** is the MOSFET's. Since
+2026-11-30 the MOSFET is Infineon's IPB027N10N5 (data sheet Rev. 2.4).
+The sections after the next one were written for TI's CSD19536KTT
+(SLPS540C) and give its numbers. `run.py` prints the current ones.
+
+## What changed on 2026-11-30: Infineon's IPB027N10N5
+
+The six bridge MOSFETs changed from TI's CSD19536KTT to Infineon's
+IPB027N10N5, also a D2PAK, for price and stock (board/decisions.md, 34).
+The figures this lesson uses, and where they come from:
+
+| Figure | CSD19536KTT | IPB027N10N5 | Where (IPB027N10N5 data sheet) |
+|---|---|---|---|
+| Gate charge to 10 V, typical / most | 118 / 153 nC | 112 / 139 nC | page 4, table 6 |
+| Gate-to-drain charge, Qgd | 17 nC | 23 nC | page 4, table 6 |
+| Charge to threshold, Qg(th) | 24 nC | 24 nC | **not in a table**: diagram 14 (page 9) is a straight line to the 4.6 V plateau at Qgs = 37 nC, so 37 x 3.0 / 4.6 |
+| Input capacitance, typical / most | 9250 / 12000 pF | 7920 / 10300 pF | page 4, table 5 |
+| Threshold, least / typical | 2.1 / 2.5 V | 2.2 / 3.0 V | page 4, table 4 |
+| Resistance inside the gate, typical / most | 1.4 / 2.8 ohm | 1.2 / 1.8 ohm | page 4, table 4 |
+| On-resistance, typical / most, 25 C | 2.0 / 2.4 mohm | 2.4 / 2.7 mohm | page 4, table 4 |
+| Rise of on-resistance at 125 / 150 / 175 C | 1.7 / 1.9 / 2.1 | 1.65 / 1.87 / 2.11 | page 8, diagram 9, the "max" curve, read off the drawn page |
+| Pulsed drain current | 400 A | 664 A | page 3 |
+
+What it changes in the advice:
+
+| Setting | CSD19536KTT | IPB027N10N5 | Why |
+|---|---|---|---|
+| IDRIVEP, IDRIVEN | 300 mA, 300 mA | **unchanged** | the edge is 77 ns, the worst bump 0.54 V against a 2.2 V threshold |
+| TDRIVE | 2000 ns | **unchanged** | the gate takes up to 498 ns to charge, under half of it |
+| DEAD_TIME | 400 ns | **unchanged** | 123 ns to empty the gate, under half of it |
+| VDS_LVL | 0.4 V | **0.5 V** | at 175 C the new part's most resistance is 2.7 x 2.11 = 5.7 mohm, so 0.4 V could trip at 63 A, under the 66 A it must clear. 0.5 V trips between 79 A (hot) and 229 A (cold) |
+
+And in the conclusions:
+
+- **Edges are a third slower:** 77 ns instead of 57 ns at 300 mA, because
+  Qgd grew from 17 to 23 nC. Switching heat grows with it:
+  `board/channel/thermal.py` counts 3.0 W per half-bridge at 60 A,
+  against 2.2.
+- **The gate supply limit moves up a little:** about 56 kHz.
+- **The trip's gap widens:** 79 to 229 A, against 71 to 220 A.
 
 ## What changed on 2026-11-27: the new MOSFET
 
@@ -438,7 +477,7 @@ before any switching command.
 | 0x02 | Driver Control | 0x400 | OCP_ACT = 1; PWM_MODE = 00b (six separate commands) | 59, table 14 |
 | 0x03 | Gate Drive HS | 0x343 | LOCK = 011b (unlocked); IDRIVEP_HS = 0100b (300 mA); IDRIVEN_HS = 0011b (300 mA) | 60, table 15 |
 | 0x04 | Gate Drive LS | **0x643** (was 0x543) | CBC = 1; TDRIVE = 10b (2000 ns); IDRIVEP_LS = 0100b; IDRIVEN_LS = 0011b | 61, table 16 |
-| 0x05 | OCP Control | **0x327** (was 0x12B) | TRETRY = 0; DEAD_TIME = 11b (400 ns); OCP_MODE = 00b (latched); OCP_DEG = 10b (4 µs); VDS_LVL = 0111b (0.4 V) | 62, table 17 |
+| 0x05 | OCP Control | **0x328** (0x327 from 2026-11-27, 0x12B before) | TRETRY = 0; DEAD_TIME = 11b (400 ns); OCP_MODE = 00b (latched); OCP_DEG = 10b (4 µs); VDS_LVL = 1000b (0.5 V) | 62, table 17 |
 | 0x06 | CSA Control | fields only | LS_REF = 0 (low-side VDS measured from SH to SP, which is now ground); **DIS_SEN = 1** (was 0). The gain and reference fields belong to the unused amplifier, not to this lesson | 63, table 18 |
 
 **Do not rely on the reset values.** Three reasons:

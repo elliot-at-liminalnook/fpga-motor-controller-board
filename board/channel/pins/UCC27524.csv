@@ -1,0 +1,10 @@
+# TI UCC27524 (UCC27524DR), 8-pin SOIC (D); DGN (HVSSOP-8) and DSD (WSON-8) use the same numbers for pins 1-8 but also have an exposed pad, which Table 5-1 does not list. Source: datasheet SLUSFA9 (June 2024, first release), Figure 5-1 and Table 5-1 "Pin Functions" on page 4. INA/INB have 120 kOhm pull-downs (page 6), ENA/ENB 200 kOhm pull-ups (page 7).
+# number,name,type
+1,ENA,in
+2,INA,in
+3,GND,pwr
+4,INB,in
+5,OUTB,out
+6,VDD,pwr
+7,OUTA,out
+8,ENB,in

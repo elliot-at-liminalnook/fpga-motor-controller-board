@@ -1,0 +1,8 @@
+# Microchip 24AA025E48 (24AA025E48T-E/OT or -I/OT), 6-pin SOT-23 (OT). Source: datasheet DS20002124K (rev. K, 08/2023), Table 2-1 "Pin Function Table" on PDF page 6 and "Package Types" drawing on PDF page 1. Names exactly as printed. SDA is open-drain bidirectional (section 2.2, page 6). A0/A1 must be tied to VSS or VCC (section 2.1, page 6); SOT-23-6 has no A2 pin and the A2 address bit must be 0.
+# number,name,type
+1,SCL,in
+2,VSS,pwr
+3,SDA,bidi
+4,A1,in
+5,A0,in
+6,VCC,pwr

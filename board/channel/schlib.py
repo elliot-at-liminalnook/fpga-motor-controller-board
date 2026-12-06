@@ -178,7 +178,7 @@ class Sheet:
                           f'(uuid "{uid("note", x, y)}"))')
 
     def save(self, path):
-        body = [f'(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "{self.root}") (paper "{self.paper}")',
+        body = [f'(kicad_sch (version 20250114) (generator "eeschema") (generator_version "9.0") (uuid "{self.root}") (paper {self.paper if self.paper.startswith("\"") else chr(34) + self.paper + chr(34)})',
                 f'(title_block (title "{self.title}"))', "(lib_symbols", *self.symbols.values(), ")", *self.items,
                 '(sheet_instances (path "/" (page "1")))', "(embedded_fonts no))"]
         pathlib.Path(path).write_text("\n".join(body) + "\n")

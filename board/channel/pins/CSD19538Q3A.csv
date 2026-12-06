@@ -1,0 +1,11 @@
+# TI CSD19538Q3A (CSD19538Q3A or CSD19538Q3AT), 8-pin SON 3.3 x 3.3 mm (package DNH0008A, VSONP). Source: datasheet SLPS583B (rev. B, October 2025), pinout figure (top view) on page 1; exposed pad numbered 9 on the package outline (page 10) and land pattern (page 11). The pinout figure shows the pad as D. All pins passive.
+# number,name,type
+1,S,passive
+2,S,passive
+3,S,passive
+4,G,passive
+5,D,passive
+6,D,passive
+7,D,passive
+8,D,passive
+9,D,passive

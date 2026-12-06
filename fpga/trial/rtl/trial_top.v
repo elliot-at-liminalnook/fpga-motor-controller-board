@@ -6,7 +6,11 @@ module trial_top #(
     parameter DEAD = 15,            // clocks: 417 ns
     parameter BIT  = 36,            // serial port: 1 Mbit/s
     parameter TIMEOUT = 200, parameter RAMP_STEP = 60, parameter RAMP_MAX = 2000,
-    parameter signed [15:0] SENSE_LIMIT = 16'sd993     // 5 A: how far A + B + C may be from zero   PLACEHOLDER
+    parameter signed [15:0] SENSE_LIMIT = 16'sd993,    // 5 A: how far A + B + C may be from zero   PLACEHOLDER
+    // 0: commands over a serial port (regs.v), as the trial was first written. 1: over CAN FD (../../board/can_regs.v),
+    // as the channel board is wired; link_rx and link_tx are then the CAN driver chip's RXD and TXD.
+    parameter USE_CAN = 0,
+    parameter [10:0] CAN_ID = 11'h100                  // PLACEHOLDER
 ) (
     input  wire clk,
     // gate driver
@@ -71,9 +75,16 @@ module trial_top #(
     foc_core #(.HALF(HALF), .W(W)) foc (.clk(clk), .rst(rst), .start(go), .hold(!run), .ia(ia), .ib(ib), .ic(ic),
         .angle(angle), .id_ref(id_ref), .iq_ref(iq_ref), .kp(kp), .ki(ki), .id(id), .iq(iq), .vd(vd), .vq(vq),
         .cmp_a(cmp_a), .cmp_b(cmp_b), .cmp_c(cmp_c), .done(foc_done));
-    regs #(.BIT(BIT)) r (.clk(clk), .rst(rst), .rx(link_rx), .tx(link_tx), .run_req(run_req),
-        .clear_fault(clear_fault), .heartbeat(heartbeat), .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki),
-        .status({9'd0, fault_sense, nf2, fault_link, fault_over, run, state}), .id(id), .iq(iq), .angle(angle));
+    wire [15:0] status = {9'd0, fault_sense, nf2, fault_link, fault_over, run, state};
+    generate if (USE_CAN) begin : link
+        can_regs #(.ID(CAN_ID)) r (.clk(clk), .rst(rst), .can_rx(link_rx), .can_tx(link_tx), .run_req(run_req),
+            .clear_fault(clear_fault), .heartbeat(heartbeat), .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki),
+            .status(status), .id(id), .iq(iq), .angle(angle));
+    end else begin : link
+        regs #(.BIT(BIT)) r (.clk(clk), .rst(rst), .rx(link_rx), .tx(link_tx), .run_req(run_req),
+            .clear_fault(clear_fault), .heartbeat(heartbeat), .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki),
+            .status(status), .id(id), .iq(iq), .angle(angle));
+    end endgenerate
 
     assign drv_enable = run;
     // one change per finished current-loop sum: stops if the clock, the PWM, the converter or the sum stops

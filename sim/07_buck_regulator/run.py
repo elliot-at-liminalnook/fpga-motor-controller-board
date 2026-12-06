@@ -33,7 +33,10 @@ import numpy as np
 
 HERE = pathlib.Path(__file__).resolve().parent
 CIR = HERE / "buck_cot.cir"
-CIRCUIT_PY = HERE.parent.parent / "board" / "channel" / "circuit.py"
+# Since 2026-11-29 the board no longer uses this regulator: the gate driver's buck is shut down and a separate supply chain
+# makes 3.3 V (board/decisions.md, 33). The lesson stands as a study of the circuit as it was, and checks its values against
+# a frozen copy of the board's circuit.py from 2026-11-28 (board_circuit_2026-11-28.py beside this file), not the live one.
+CIRCUIT_PY = HERE / "board_circuit_2026-11-28.py"
 
 # ------------------------------------------------------------------
 # Every value comes from the .param lines of the circuit file.
@@ -195,11 +198,14 @@ TOL = {
 }
 
 # ------------------------------------------------------------------
-print("0. The values here are the ones on the board")
+# Since 2026-11-28 the regulator's output net is called +3V3_BUCK on the board: it reaches the 3.3 V rail through a
+# supply switch-over (TPS2116, about 40 milliohm), which chooses between it and a USB cable's supply (board/decisions.md,
+# 32). The switch is not in this lesson's circuit: 40 milliohm after the 1 ohm ripple resistor. Not simulated.
+print("0. The values here are the ones the board had on 2026-11-28 (frozen copy; the board no longer uses this regulator)")
 text = CIRCUIT_PY.read_text()
 for wanted, what in [
     ('"237k", "BUCK_RT"', "on-time resistor"), ('"SRN8040TA-331M 330u 0.75A"', "inductor"), ('"3.24k", "BUCK_L", "BUCK_FB"', "divider, upper"),
-    ('"10k", "BUCK_FB", "GND"', "divider, lower"), ('"1", "BUCK_L", "+3V3"', "ripple resistor"), ('"22u 6.3V", "+3V3"', "output capacitor"),
+    ('"10k", "BUCK_FB", "GND"', "divider, lower"), ('"1", "BUCK_L", "+3V3_BUCK"', "ripple resistor"), ('"22u 6.3V", "+3V3_BUCK"', "output capacitor"),
     ('"1.1M", "BUCK_RCL"', "off-time resistor"), ('"MBRA1H100T3G 100V 1A"', "diode"),
 ]:
     found = wanted in text

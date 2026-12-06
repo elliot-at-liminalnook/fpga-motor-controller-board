@@ -10,9 +10,10 @@
 * which is supposed to stay off.
 *
 * The MOSFET is the pieces-you-can-see model of lesson 02, with values
-* worked out from the CSD19536KTT datasheet (SLPS540C page 3, section
-* 4.1). Until 2026-11-27 it was the CSD19532Q5B (SLPS414B). run.py
-* holds the same values and the arithmetic; keep the two in step.
+* worked out from the IPB027N10N5 data sheet (Infineon, Rev. 2.4, pages
+* 4 and 5), since 2026-11-30. Before that the CSD19536KTT (SLPS540C), and
+* until 2026-11-27 the CSD19532Q5B (SLPS414B). run.py holds the same
+* values and the arithmetic; keep the two in step.
 * run.py rewrites the three lines marked CASE for each run.
 
 .param idrv  = 0.3     ; CASE gate current the driver sources, amps (IDRIVEP)
@@ -23,13 +24,13 @@
 .param vdrv  = 10.5    ; high-side gate drive voltage, typical (SLVSDY6A page 13)
 .param t0    = 20n     ; moment the driver starts sourcing current
 
-.param vth   = 2.5     ; threshold, typical (SLPS540C page 3)
-.param kp    = 101.26  ; channel strength, from Qgs and Qg(th) at 100 A; see README
-.param cgs   = 9203p   ; Ciss - Crss
-.param cgd   = 340p    ; Qgd / 50 V: the constant value that holds the same charge
-.param cds   = 6360p   ; Qoss / 50 V, less cgd
-.param rgi   = 1.4     ; resistance inside the MOSFET's gate, typical
-.param dis   = 7.73e-14 ; body diode saturation current: 0.9 V at 100 A
+.param vth   = 3.0     ; threshold, typical (IPB027N10N5 page 4)
+.param kp    = 75.74  ; channel strength, from Qgs and Qg(th) at 100 A; see README
+.param cgs   = 7867p   ; Ciss - Crss
+.param cgd   = 460p    ; Qgd / 50 V: the constant value that holds the same charge
+.param cds   = 2380p   ; Qoss / 50 V, less cgd
+.param rgi   = 1.2     ; resistance inside the MOSFET's gate, typical
+.param dis   = 3.568e-14 ; body diode saturation current: 0.92 V at 100 A
 
 Vbus  bus 0 {vbus}
 Iload ph  0 {iload}

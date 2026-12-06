@@ -173,6 +173,24 @@ second maker's sheet was read (Murata refused).
 | Current amplifier, one per phase (three) | TI INA240A1PWR, gain 20, TSSOP-8, reel of 2000 | Part number and "Active" status from the package table at the end of SBOS662C (read 2026-11-27). Stock and price not checked. Footprint drawn from TI's page 37 (`channel/footprints.py`). |
 | Its supply capacitor (three) | the 100 nF above | SBOS662C page 23 asks for 0.1 µF |
 
+## 4c. The USB block (added 2026-11-28)
+
+Part numbers as written in `channel/circuit.py`. Where each was read is
+in `datasheet-log.md`, "The USB block". Stock and price were not checked
+for any of them.
+
+| Position | Proposed | Note |
+|---|---|---|
+| USB-C socket | GCT USB4105-GF-A (gold flash, tape and reel) | Its four shell tabs go through the board (0.95 mm stake), like the pin headers: a second soldering step, and four slots in the planes |
+| USB bridge | FTDI FT232HQ (48-pin QFN) | Datasheet read from a distributor's copy. FTDI gives no land pattern |
+| Protection diodes | TI TPD4E1U06DBVR | |
+| 3.3 V regulator from the cable | TI TLV73333PDBVR | The same family as the 1.2 V regulator |
+| Supply switch-over | TI TPS2116DRLR | 0.5 mm pitch, 1.2 x 2.1 mm: the smallest package on the board |
+| The bridge's oscillator | ECS ECS-2520MV-120-DN-TR, 12 MHz, 20 ppm | The FPGA's is the 50 ppm "BN" grade: two different reels of one part |
+| Lock-out inverter | TI SN74LVC1G14DBVR | The same part as the logic-lost delay's |
+| Ferrite beads (three) | none chosen: "600 ohm at 100 MHz, 0.5 A", 0603 | FTDI's figure gives only that description. **No part, no datasheet** |
+| Resistors (5.1 k, 12 k 1 %, 18 k, 47 k, 2.2 k, and more 1 k and 10 k) and capacitors (10 nF, and more 100 nF, 1 uF, 4.7 uF) | as the others of their kind | Only the 12 kohm needs 1 % |
+
 ## 5. Regulator inductor and diode, thermistor, resistors
 
 | Position | Proposed | Facts read | Source | Alternate |
@@ -261,3 +279,57 @@ could not read.**
   read. The copies were fetched on 2026-11-25; for Bourns, Vishay,
   onsemi and Samtec the address given was checked to answer with a
   PDF, but I did not compare it byte for byte with the copy read.
+
+## 4d. The full-feature blocks (2026-11-29)
+
+The chips, semiconductors, inductors and connectors added on 2026-11-29 (decisions.md, 33), counted from circuit.py.
+Resistors and capacitors are not listed: their values are in circuit.py and they are generic 0402, 0603, 0805 and 1210
+parts. **Stock, price and supplier part numbers were not read for any of them** (row G of features.md still open): a
+person with a browser should check before ordering. Each maker's datasheet is in datasheet-log.md, "The full-feature blocks".
+
+| Part (value in circuit.py) | How many | Footprint |
+|---|---|---|
+| 0456050.DRSDE 50A 80VDC | 1 | Littelfuse_456SDE_NANO2 |
+| 120R@100MHz | 1 | L_0603_1608Metric |
+| 24AA025E48T-E/OT | 1 | Microchip_OT_SOT-23-6 |
+| 600R 0.5A | 1 | L_0603_1608Metric |
+| ADS1220IPWR | 1 | TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm |
+| AM26LV31EIPWR | 1 | TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm |
+| AM26LV32EIPWR | 2 | TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm |
+| BRAKE R + | 1 | SolderWire-2.5sqmm_1x01_D2.4mm_OD3.6mm |
+| BRAKE R - | 1 | SolderWire-2.5sqmm_1x01_D2.4mm_OD3.6mm |
+| IPB020N10N5LF | 1 | Infineon_PG-TO263-3_D2PAK (the battery switch, since 2026-11-30; a CSD19536KTT until then, decisions.md 34) |
+| IPB027N10N5 | 3 | Infineon_PG-TO263-3_D2PAK (the reverse-battery MOSFET and the brake resistor's two, since 2026-11-30; CSD19536KTTs until then; the bridge's six are not counted in this table) |
+| CSD19538Q3A | 1 | TI_DNH0008A_SON-8_3.3x3.3mm_P0.65mm |
+| CSS2H-2512R-L500F 0.5m 1% | 1 | Shunt_Bourns_CSS2H-2512_Kelvin |
+| ENCODER 1 | 1 | JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertica |
+| ENCODER 2 | 1 | JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertica |
+| ESD2CAN24DBZRQ1 | 1 | TI_DBZ0003A_SOT-23-3 |
+| FORCE | 1 | JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertica |
+| HALL | 1 | JST_GH_BM06B-GHS-TBT_1x06-1MP_P1.25mm_Vertica |
+| HOLDING BRAKE | 1 | JST_XH_S3B-XH-SM4-TB_1x03-1MP_P2.50mm_Horizon |
+| ICM-42688-P | 1 | LGA-14_3x2.5mm_P0.5mm_LayoutBorder3x4y |
+| LFE5U-45F-6BG256C | 1 | Lattice_caBGA-256_14x14mm_P0.8mm_Pad0.36mm_NS |
+| LIMITS | 1 | JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertica |
+| LM339LVPWR | 2 | TI_PW0014A_TSSOP-14_4.4x5mm_P0.65mm |
+| LM5164DDAR | 1 | Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm |
+| MBRA1H100T3G 100V 1A | 1 | onsemi_403D_SMA |
+| POWER BUTTON | 1 | JST_XH_S3B-XH-SM4-TB_1x03-1MP_P2.50mm_Horizon |
+| SMBJ58A | 1 | D_SMB |
+| SN74LVC1G08DBVR | 2 | TI_DBV0005A_SOT-23-5 |
+| SN74LVC1G14DBVR | 4 | TI_DBV0005A_SOT-23-5 |
+| SN74LVC1G32DBVR | 1 | TI_DBV0005A_SOT-23-5 |
+| SN74LVC1G74DCTR | 1 | TI_DCT0008A_SSOP-8_3x3mm_P0.65mm |
+| SRN8040TA-680M 68u 1.65A | 1 | L_Bourns_SRN8040TA |
+| SRP4020TA-2R2M 2.2u 4A | 2 | L_Bourns_SRP4020TA_4.45x4.06mm |
+| SRP7028A-6R8M 6.8u 4.5A | 1 | L_Bourns_SRP7028A_7.3x6.6mm |
+| TIP | 1 | JST_GH_BM04B-GHS-TBT_1x04-1MP_P1.25mm_Vertica |
+| TLV62569PDDCR | 2 | TI_DDC0006A_SOT-23-6_Thin |
+| TLV73325PDBVR | 1 | TI_DBV0005A_SOT-23-5 |
+| TPD4E1U06DBVR | 2 | TI_DBV0006A_SOT-23-6 |
+| TPS2116DRLR | 2 | TI_DRL0008A_SOT-5X3-8_1.2x2.1mm_P0.5mm |
+| TPS2553DBVR | 1 | TI_DBV0006A_SOT-23-6 |
+| TPS48111LQDGXRQ1 | 1 | TI_DGX0019A_VSSOP-19_3x5.1mm_P0.5mm |
+| TPS62933DRLR | 1 | TI_DRL0008A_SOT-5X3-8_1.2x2.1mm_P0.5mm |
+| UCC27524DR | 1 | TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm |
+| made: cut for single-ended | 6 | SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm |

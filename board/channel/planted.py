@@ -62,7 +62,15 @@ HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parent.parent
 REAL_FILES = [HERE / "kicad" / "channel.kicad_pcb", HERE / "kicad" / "channel.kicad_sch", HERE / "kicad" / "channel.kicad_pro",
               HERE / "kicad" / "channel.kicad_dru"]
-WORKERS = 3                     # damaged copies checked side by side. Each check.py run takes about 0.6 GB of memory, so no more than 3
+# Damaged copies checked side by side. Each check.py run took about 0.6 GB of memory until the USB block, and three ran
+# at once. With 224 parts on the board, one of three was killed for want of memory under a 3.5 GB cap on 2026-11-28 (its
+# check "printed nothing", and the line it was meant to break was listed as not shown able to fail). So two at a time.
+WORKERS = 2
+# The isolation gap, x in mm, as check.py and layout.py have it (check.py fails if those two differ). The gap faults are
+# planted relative to it; until 2026-11-30 they were typed for the old gap at 143 to 146 mm, and missed the new one.
+GAP = (159.0, 162.0)
+if f"BARRIER = ({GAP[0]}, {GAP[1]})" not in (HERE / "check.py").read_text():
+    sys.exit(f"planted.py: GAP {GAP} is not check.py's BARRIER; the gap faults would be planted in the wrong place")
 
 # Every PASS line check.py prints, named by a piece of text that only that line carries.
 # If check.py gains a line that is not listed here, it is reported as not shown able to fail.
@@ -150,6 +158,14 @@ LINES = [
     "ICE40UP5K footprints follow",
     "ECS-2520MV footprints follow",
     "the flash's lands cover",
+    "the oscillator's pad order:",
+    # the USB block (2026-11-28)
+    "TLV73333P footprints follow", "TPD4E1U06 footprints follow", "TPS2116 footprints follow", "the USB bridge's lands cover",
+    "the USB-C socket follows GCT's drawing", "the USB bridge reaches the flash and the FPGA as iceprog expects",
+    "USB cable plugged in, everything else saying run", "by hand: a weak cable's", "no USB cable (fpga hung)", "no USB cable (cable missing)",
+    "resistors between the bridge and the flash's lines", "flash chip select, pulled low by the bridge", "FPGA reset, pulled low by the bridge",
+    "bridge and FPGA driving one line opposite ways", "the slowest edge:", "the switch-over takes the cable's 3.3 V above",
+    "current from the cable:", "the USB regulator's heat:", "the USB data pair:", "the cable's 3.3 V on its way to the supply switch-over:",
     "track geometry:",
     # section 4b: the bulk capacitor cans across the battery supply
     "bulk capacitors:",
@@ -181,7 +197,7 @@ TEXT_FAULTS = {
                    "the drawing code writes the wrong net name on pin 1 of R1"),
     "footprint_slip": ("schlib.py", '("Footprint", footprint, True)', '("Footprint", "Resistor_SMD:R_0201_0603Metric" if ref == "R1" else footprint, True)',
                        "the drawing code gives R1 a footprint other than the one circuit.py describes"),
-    "heat_resistance": ("thermal.py", "R_ON_25 = 2.4e-3 ", "R_ON_25 = 4.4e-3 ", "thermal.py's MOSFET resistance changed from 2.4 to 4.4 milliohm"),
+    "heat_resistance": ("thermal.py", "R_ON_25 = 2.7e-3 ", "R_ON_25 = 4.4e-3 ", "thermal.py's MOSFET resistance changed from 2.7 to 4.4 milliohm"),
     "heat_hot_frame": ("thermal.py", "T_FRAME = 50.0 ", "T_FRAME = 105.0 ", "thermal.py told the robot's frame is at 105 C, not 50 C"),
     # With the D2PAKs (2026-11-27) nothing short of a far worse heat path takes the 30 A lines, or 60 A turning, over
     # their limits: a pad ten times thicker at a tenth of the conductivity does (about 105 C/W in all).
@@ -195,14 +211,15 @@ TEXT_FAULTS = {
     "gate_warn_low": ("gatedrive.py", "T_WARN_MIN = 130.0 ", "T_WARN_MIN = 110.0 ", "gatedrive.py told the driver's thermal warning starts at 110 C, not 130"),
     # ---- circuit.py, for failsafe.py's lines. Where two pieces of text must change together, both are given as a pair.
     "pulldown_weak": ("circuit.py", 'R("fpga", "4.7k", net, "GND", note=f"pull-down: {net} off while the FPGA is not driving")',
-                      'R("fpga", "10k", net, "GND", note=f"pull-down: {net} off while the FPGA is not driving")',
-                      "the seven pull-downs on the switch commands and the enable request changed back from 4.7 to 10 kohm, as they were before the FPGA came onto the board"),
-    "cs_pulled_low": ("circuit.py", 'R("fpga", "10k", "+3V3", net, note=f"pull-up: {net} not selected while the FPGA is not driving")',
+                      'R("fpga", "4.7k", net, "+3V3", note=f"pull-down: {net} off while the FPGA is not driving")',
+                      "the seven pull-downs on the switch commands and the enable request made pull-ups to 3.3 V (until 2026-11-29 this fault made them 10 kohm; "
+                      "the ECP5 pulls its pins down itself, so a weaker pull-down no longer shows)"),
+    "cs_pulled_low": ("circuit.py", 'R("fpga", "2.2k", "+3V3", net, note=f"pull-up: {net} not selected while the FPGA is not driving")',
                       'R("fpga", "1k", "GND", net, note=f"pull-up: {net} not selected while the FPGA is not driving")',
                       "the two chip selects' pull-ups to 3.3 V made 1 kohm pull-downs to ground"),
     "watchdog_bypassed": ("circuit.py", '"2A": "FPGA_EN", "2B": "WDT_OK", "2Y": "FW_OK"', '"2A": "FPGA_EN", "2B": "+3V3", "2Y": "FW_OK"',
                           "the enable gate's watchdog input tied to 3.3 V, so the watchdog no longer has a say"),
-    "firmware_gate_bypassed": ("circuit.py", '"1A": "RUN_OK", "1B": "FW_OK", "1Y": "EN"', '"1A": "RUN_OK", "1B": "+3V3", "1Y": "EN"',
+    "firmware_gate_bypassed": ("circuit.py", '"1A": "RUN_OK", "1B": "FW_OK", "1Y": "EN_ALLOWED"', '"1A": "RUN_OK", "1B": "+3V3", "1Y": "EN_ALLOWED"',
                                "the last enable gate's input from the FPGA and its watchdog tied to 3.3 V, so a blank FPGA no longer holds the driver off"),
     "watchdog_slow": ("circuit.py", 'R("fpga", "10k", "+3V3", "WDT_RC", note="watchdog time, resistor")', 'R("fpga", "100k", "+3V3", "WDT_RC", note="watchdog time, resistor")',
                       "the watchdog's timing resistor changed from 10 to 100 kohm (ten times the time)"),
@@ -217,6 +234,60 @@ TEXT_FAULTS = {
                          "the stop line's pull-down to ground made a pull-up to 5 V, so a missing cable reads as 'run'"),
     "one_input_unknown": ("circuit.py", '"ADS7038", FP["adc"], datasheet=DS["ADS7038"], note="converter 2:', '"converter", FP["adc"], datasheet=DS["ADS7038"], note="converter 2:',
                           "converter 2's value written as 'converter', not 'ADS7038', so failsafe.py's list of control inputs no longer knows its chip select"),
+    # ---- the USB block (2026-11-28): failsafe.py's lock-out lines, then usbpower.py's sums
+    "usb_lockout_bypassed": ("circuit.py", '"2A": "EN_ALLOWED", "2B": "USB_ABSENT", "2Y": "EN_NO_USB"', '"2A": "EN_ALLOWED", "2B": "+3V3", "2Y": "EN_NO_USB"',
+                             "the last enable gate's no-USB-cable input tied to 3.3 V, so a plugged-in cable no longer holds the driver off"),
+    "usb_sense_weak": ("circuit.py", 'R("usb", "47k", "USB_SENSE", "GND", note="USB present, lower")', 'R("usb", "3.3k", "USB_SENSE", "GND", note="USB present, lower")',
+                       "the lower resistor of the USB-present divider changed from 47 to 3.3 kohm, so a cable's 5 V arrives as about 1.1 V"),
+    "usb_sense_pulled_up": ("circuit.py", 'R("usb", "47k", "USB_SENSE", "GND", note="USB present, lower")', 'R("usb", "47k", "USB_SENSE", "+3V3", note="USB present, lower")',
+                            "the USB-present divider's lower resistor taken to 3.3 V instead of ground, so the board believes a cable is always plugged in"),
+    "usb_resistor_gone": ("circuit.py", '("FT_TDO", "JTAG_TDO", "JTAG data from the FPGA"), ("FT_TMS", "JTAG_TMS", "JTAG mode")):',
+                          '("FT_TDO", "JTAG_TDO", "JTAG data from the FPGA")):',
+                          "the resistor between the bridge and the FPGA's TMS left out (three where four are expected)"),
+    "usb_jtag_resistor_big": ("circuit.py", 'R("usb", "470", ft_net, net, note=f"bridge to FPGA: {why}")', 'R("usb", "4.7k", ft_net, net, note=f"bridge to FPGA: {why}")',
+                              "the four resistors between the bridge and the FPGA's JTAG pins changed from 470 ohm to 4.7 kohm"),
+    "usb_pullup_strong": ("circuit.py", '    R("fpga", "10k", "+3V3", net, note=f"pull-up: {why}")', '    R("fpga", "1k", "+3V3", net, note=f"pull-up: {why}")',
+                          "the JTAG lines' three pull-ups changed from 10 to 1 kohm"),
+    "mux5_threshold": ("circuit.py", 'R("supply", "300k", "+5V_USB", "MUX5_PR1"', 'R("supply", "100k", "+5V_USB", "MUX5_PR1"',
+                       "the 5 V switch-over's upper threshold resistor changed from 300 to 100 kohm, so it takes the cable from 2 V"),
+    "core_load": ("blocks.py", '("ECP5 core, working: allowance", 0.40, "allowance")', '("ECP5 core, working: allowance", 2.40, "allowance")',
+                  "blocks.py told the FPGA's core draws 2.4 A more, not 0.4"),
+    # ---- blocks.py's lines (2026-11-29): several faults to a copy, each on a line of its own, none able to hide another
+    "blocks_entry": ("circuit.py", ('"0456050.DRSDE 50A 80VDC"', 'R("entry", "330k", "REV_GATE", "GND"', '"47n 100V", "SW_SLEW", "GND"',
+                                    'R("entry", "31.6k", "SW_IWRN", "GND"', 'R("entry", "8.87k", "IMON", "GND"', 'R("entry", "47k", "ON_REQ", "GND"'),
+                     ('"0456040.DRSDE 40A 80VDC"', 'R("entry", "1M", "REV_GATE", "GND"', '"4.7n 100V", "SW_SLEW", "GND"',
+                      'R("entry", "63.4k", "SW_IWRN", "GND"', 'R("entry", "12k", "IMON", "GND"', 'R("entry", "10k", "ON_REQ", "GND"'),
+                     "six faults in one copy, one for each battery-entry line: a 40 A fuse; the reverse MOSFET's lower gate resistor 1 Mohm (its gate to half the "
+                     "battery); the gentle start's capacitor 4.7 nF; the timed trip's resistor 63.4 kohm (37 A); the current monitor's 12 kohm; the button "
+                     "divider's lower resistor 10 kohm"),
+    "blocks_supply": ("circuit.py", ('R("entry", "1M", "BATT_F", "REV_GATE"', 'R("entry", "330k", "REV_GATE", "GND"', 'R("supply", "120k", "BK11_FB", "GND"',
+                                     'R("supply", "100k", "BK12_RON", "GND"', '"EN": "PG_3V3", "GND": "GND", "SW": "BK11_SW"', 'R("supply", "47.5k 1%", "SENS_ILIM"'),
+                      ('R("entry", "100k", "BATT_F", "REV_GATE"', 'R("entry", "33k", "REV_GATE", "GND"', 'R("supply", "100k", "BK11_FB", "GND"',
+                       'R("supply", "33k", "BK12_RON", "GND"', '"EN": "+5V", "GND": "GND", "SW": "BK11_SW"', 'R("supply", "100k 1%", "SENS_ILIM"'),
+                      "five faults in one copy: the reverse MOSFET's divider ten times stronger (same ratio, ten times the drain); the 1.1 V divider's lower "
+                      "resistor 100 kohm (1.2 V); the 12 V regulator's on-time resistor 33 kohm; the 1.1 V regulator switched on with 5 V, not after 3.3 V; "
+                      "the sensor supply's limit resistor 100 kohm"),
+    "blocks_trip": ("circuit.py", ('R("chopper", "10k", "OV_SENSE", "GND"', 'R("trip", "18.7k", "OC_HI_REF", "OC_LO_REF"', 'R("trip", "3.3k", "+3V3", "OC_N"',
+                                   'R("sense", "1k", f"SO_{p}", f"CURR_{p}", note="current filter")'),
+                    ('R("chopper", "8.2k", "OV_SENSE", "GND"', 'R("trip", "3.3k", "OC_HI_REF", "OC_LO_REF"', 'R("trip", "1k", "+3V3", "OC_N"',
+                     'R("sense", "10k", f"SO_{p}", f"CURR_{p}", note="current filter")'),
+                    "four faults in one copy: the chopper's divider's lower resistor 8.2 kohm (on near 70 V); the trip thresholds' middle resistor 3.3 kohm "
+                    "(+-23 A); the trip line's pull-up 1 kohm; the current filters' resistors 10 kohm"),
+    "chopper_fet": ("blocks.py", "r_on = 2.7e-3 ", "r_on = 2.7e-2 ", "blocks.py told the chopper MOSFET is 27 milliohm, not 2.7"),
+    "switch_heat_resistance": ("switchheat.py", "r_on=2.0e-3,", "r_on=20e-3,", "switchheat.py told the battery switch is 20 milliohm, not 2.0"),
+    "switch_swapped": ("circuit.py", 'part("entry", "Q", by_name={"D": "BATT_S", "G": "SW_GATE", "S": "VBUS"}, note="battery switch", **fet_sw)',
+                       'part("entry", "Q", by_name={"D": "BATT_S", "G": "SW_GATE", "S": "VBUS"}, note="battery switch", **dict(fet_sw, value="IPB027N10N5"))',
+                       "the battery switch named an IPB027N10N5, whose safe area at 50 V is too small for the gentle start and whose gate charge is not in the table (decisions.md, 34)"),
+    "blocks_inputs": ("circuit.py", ('R("encoder", "120", f"ENC{port}_{sig}T", n_net', 'C("encoder", "1n", f"HALL_{h}", "GND"', 'C("sensors", "10n C0G", "BRIDGE_P", "BRIDGE_N"',
+                                     '"A15": "nFAULT"'),
+                      ('R("encoder", "100", f"ENC{port}_{sig}T", n_net', 'C("encoder", "10n", f"HALL_{h}", "GND"', 'C("sensors", "1u", "BRIDGE_P", "BRIDGE_N"',
+                       '"B2": "nFAULT"'),
+                      "four faults in one copy: the encoders' terminations 100 ohm; the Hall filters 10 nF; the force bridge's filter 1 uF; the gate driver's "
+                      "fault line moved to ball B2, on bank 7"),
+    "cs_pullup_weak": ("circuit.py", 'R("sensors", "2.2k", "+3V3", "CS_LOAD"', 'R("sensors", "22k", "+3V3", "CS_LOAD"',
+                       "the force converter's chip-select pull-up changed from 2.2 to 22 kohm, which the FPGA's pull-down beats while it loads"),
+    "trip_bypassed": ("circuit.py", '"A": "EN_NO_USB", "B": "TRIP_OK", "Y": "EN"', '"A": "EN_NO_USB", "B": "+3V3", "Y": "EN"',
+                      "the sixth enable gate's trip input tied to 3.3 V, so a latched overcurrent no longer holds the driver off"),
     # ---- powerpaths.py: two numbers changed in one copy. The first is only used for the via's wall, the second only
     # for the hand figure of island A, so neither can hide the other.
     "powerpaths_numbers": ("powerpaths.py", ("PLATING, VIA_DRILL, BOARD_THICK = 25e-6, ", "(1.0, 8.2), (4.4, 9.2)]"),
@@ -257,6 +328,8 @@ EXPECT = {
     "cap_moved": ["decoupling:"],
     "cap_via_removed": ["decoupling:"],
     "no_heat_vias": ["vias under its drain pad:"],
+    "switch_no_heat_vias": ["battery switch (IPB020N10N5LF), 30 A, all day:", "battery switch (IPB020N10N5LF), 60 A"],
+    "switch_heat_resistance": ["battery switch (IPB020N10N5LF), 30 A, all day:", "battery switch (IPB020N10N5LF), 60 A", "battery switch at 60 A by hand"],
     "island_removed": ["joined to the copper island on the back"],
     "island_unfilled": ["joined to the copper island on the back"],
     "heat_via_moat": ["joined to the copper island on the back"] + [f"phase {p}: all the heat vias that carry the motor's current" for p in "ABC"],
@@ -271,11 +344,30 @@ EXPECT = {
     "gate_pump_small": ["charge pump:"],
     "gate_theta": ["by hand: 60 + 24.7"],
     "gate_warn_low": ["driver junction at"],
-    "pulldown_weak": ["INHA (active high", "INLA (active high", "INHB (active high", "INLB (active high", "INHC (active high", "INLC (active high",
-                      "by hand: 128 uA x 4.7 kohm"],
+    "pulldown_weak": ["INHA (active high", "INLA (active high", "INHB (active high", "INLB (active high", "INHC (active high", "INLC (active high"],
     "cs_pulled_low": ["DRV8353RS nSCS (active low", "U8 ADS7038 CS (active low", "U9 ADS7038 CS (active low"],
     "watchdog_bypassed": ["FPGA hung, pins stuck:"],
     "firmware_gate_bypassed": ["ENABLE (active high"],
+    "usb_lockout_bypassed": ["USB cable plugged in, everything else saying run"],
+    "usb_sense_weak": ["USB cable plugged in, everything else saying run", "by hand: a weak cable's"],
+    "usb_sense_pulled_up": ["no USB cable (fpga hung)", "no USB cable (cable missing)"],
+    "usb_resistor_gone": ["resistors between the bridge and the FPGA's JTAG pins", "the bridge pulling TMS or TDI low"],
+    "usb_jtag_resistor_big": ["the bridge pulling TMS or TDI low", "the slowest edge:"],
+    "usb_pullup_strong": ["the bridge pulling TMS or TDI low", "a bridge with no supply"],
+    "mux5_threshold": ["5 V switch-over:"],
+    "core_load": ["loads:", "on the USB cable alone"],
+    "blocks_entry": ["fuse:", "reverse-battery MOSFET's gate:", "gentle start:", "battery switch trips:", "battery current monitor:", "power button: by hand"],
+    "blocks_supply": ["drawn from a full battery", "regulator outputs:", "12 V regulator:", "order:", "sensor supply limit:"],
+    "blocks_trip": ["chopper: by hand", "trip levels:", "the joined comparator outputs:", "what the trip sees:"],
+    "chopper_fet": ["chopper MOSFET with a 4 ohm resistor"],
+    "switch_swapped": ["gentle start:", "switch gate drive:"],
+    "blocks_inputs": ["encoder input, jumper cut", "Hall and limit inputs:", "force bridge filter:", "every FPGA ball another chip drives"],
+    "cs_pullup_weak": ["ADS1220 CS_N (active low", "by hand: 3.22 V - 150 uA"],
+    "trip_bypassed": ["overcurrent trip latched"],
+    "usb_socket_moved": ["the USB-C socket follows GCT's drawing"],
+    "usb_lines_crossed": ["the USB bridge reaches the FPGA's JTAG balls as openFPGALoader expects"],
+    "usb_pair_detour": ["the USB data pair:"],
+    "usb_supply_thin": ["the cable's 5 V on its way to the 5 V switch-over:"],
     "watchdog_slow": ["the watchdog's time:"],
     "isolator_f": ["logic side dead: RUN rests", "logic side dead: LOGIC_LOST rests", "logic side dead: CAN_RX rests", "battery side dead: CAN_TX_F rests"],
     "delay_bypassed": ["logic side dead: ENABLE ends"],
@@ -285,11 +377,9 @@ EXPECT = {
     "fet_pad_resized": ["MOSFET footprints follow"],
     "driver_pad_moved": ["gate driver footprint follows"],
     "amp_pad_moved": ["current amplifier footprints follow"],
-    "maker_pads_moved": ["ADS7038 footprints follow", "SN74LVC1G66 footprints follow", "ISO776 footprints follow",
-                         "100u 80V EEHZS1K101UP footprints follow", "MBRA1H100T3G footprints follow", "SRN8040TA footprints follow",
-                         "SN74LVC1G14 footprints follow", "TLV73312P footprints follow", "TPS22918 footprints follow", "SN74LVC1G123 footprints follow",
-                         "SN74LVC2G08 footprints follow", "TCAN1044AV footprints follow", "ICE40UP5K footprints follow", "ECS-2520MV footprints follow",
-                         "the flash's lands cover"],
+    "maker_pads_moved": ["ADS7038 footprints follow", "SN74LVC1G66 footprints follow", "ISO776 footprints follow", "100u 80V EEHZS1K101UP footprints follow", "MBRA1H100T3G footprints follow", "SRN8040TA footprints follow", "SN74LVC1G14 footprints follow", "TLV733 footprints follow", "SN74LVC1G123 footprints follow", "SN74LVC2G08 footprints follow", "TCAN1044AV footprints follow", "LFE5U footprints follow", "ECS-2520MV footprints follow", "TPD4E1U06 footprints follow", "TPS2116 footprints follow", "SN74LVC1G08 footprints follow", "SN74LVC1G32 footprints follow", "SN74LVC1G74 footprints follow", "TPS2553 footprints follow", "TPS62933 footprints follow", "TLV62569 footprints follow", "AM26LV3 footprints follow", "ADS1220 footprints follow", "LM339LV footprints follow", "UCC27524 footprints follow", "24AA025E48 footprints follow", "TPS4811 footprints follow", "LM5164 footprints follow", "CSD19538Q3A footprints follow", "ESD2CAN24 footprints follow", "0456050 footprints follow", "SRP4020TA footprints follow",
+                         "the USB bridge's lands cover", "the flash's lands cover"],
+    "osc_mirrored": ["the oscillator's pad order:", "ECS-2520MV footprints follow"],
     "hv_track_close": ["battery-voltage copper within 0.6 mm of a logic signal:", "rule check errors:"],
     "hv_rule_gone": ["battery-voltage copper within 0.6 mm of a logic signal:"],
     "track_overlap": ["track geometry:"],
@@ -357,7 +447,9 @@ def board_fault(name, pcb_path):
     vias = [t for t in b.GetTracks() if t.GetClass() == "PCB_VIA"]
     planes = {"GND", "GND_F", "VBUS", "+3V3", "+5V_F"}
     signals = sorted(n for n in {t.GetNetname() for t in tracks if t.GetNetname()} - planes if not n.startswith(("PH_", "MOT_")))
-    fets = [f for f in b.GetFootprints() if f.GetValue().startswith("CSD")]
+    # the bridge's six (IPB027N10N5 since 2026-11-30), as check.py picks them: the battery-entry and brake D2PAKs below
+    # y = 65 mm carry no heat vias
+    fets = [f for f in b.GetFootprints() if f.GetValue() == "IPB027N10N5" and mm(f.GetPosition().y) < 65.0]
 
     def point(x, y):
         return pcbnew.VECTOR2I(MM(x), MM(y))
@@ -474,21 +566,23 @@ def board_fault(name, pcb_path):
         second.SetPosition(first.GetPosition() + pcbnew.VECTOR2I(MM(0.25), 0))
         said = "the two pads of R1 moved to 0.25 mm apart, centre to centre"
     elif name == "gap_track_across":
-        add_track(signals[0], 142.0, 31.2, 147.0, 31.2)
-        said = "a track laid right across the isolation gap, from x = 142 to 147 mm (both ends outside it)"
+        add_track(signals[0], GAP[0] - 1.0, 31.2, GAP[1] + 1.0, 31.2)
+        said = f"a track laid right across the isolation gap, from x = {GAP[0] - 1:.0f} to {GAP[1] + 1:.0f} mm (both ends outside it)"
     elif name == "gap_track_end":
-        add_track(signals[0], 141.0, 31.2, 144.5, 31.2)
-        said = "a track laid from x = 141 mm to the middle of the isolation gap"
+        add_track(signals[0], GAP[0] - 2.0, 31.2, sum(GAP) / 2, 31.2)
+        said = f"a track laid from x = {GAP[0] - 2:.0f} mm to the middle of the isolation gap"
     elif name == "gap_fill":
-        zone = next(z for z in b.Zones() if z.GetNetname() == "GND" and z.IsOnLayer(pcbnew.In1_Cu))
+        # the ground area on In1 that reaches nearest the gap from the battery side
+        zone = max((z for z in b.Zones() if z.GetNetname() == "GND" and z.IsOnLayer(pcbnew.In1_Cu)),
+                   key=lambda z: max(z.Outline().CVertex(i).x for i in range(z.Outline().TotalVertices())))
         outline = zone.Outline()
         right = max(outline.CVertex(i).x for i in range(outline.TotalVertices()))
         for i in range(outline.TotalVertices()):
             if outline.CVertex(i).x == right:
-                outline.SetVertex(i, pcbnew.VECTOR2I(MM(144.5), outline.CVertex(i).y))
+                outline.SetVertex(i, pcbnew.VECTOR2I(MM(sum(GAP) / 2), outline.CVertex(i).y))
         zone.UnFill()
         refill()
-        said = f"the ground plane's right edge moved from x = {mm(right):.1f} to 144.5 mm, into the gap, and the copper poured again"
+        said = f"the ground plane's right edge moved from x = {mm(right):.1f} to {sum(GAP) / 2:.1f} mm, into the gap, and the copper poured again"
     elif name == "plane_clearance":
         for z in b.Zones():
             if z.IsOnLayer(pcbnew.In1_Cu) or z.IsOnLayer(pcbnew.In2_Cu):
@@ -496,8 +590,11 @@ def board_fault(name, pcb_path):
         refill()
         said = "the inner planes' clearance raised from 0.2 to 0.5 mm and the copper poured again"
     elif name == "bare_track":
-        add_track(signals[0], 144.5, 10, 144.5, 40)
-        said = "a 30 mm signal track added where there is no plane at all (down the isolation gap)"
+        # Two tracks the length of the gap. One 30 mm track was enough until the FPGA block; with 1,447 track ends the
+        # line's 25 % allowance is now about 190 mm of bare track, so a fault must be larger than that to show it can fail.
+        add_track(signals[0], GAP[0] + 0.8, 2, GAP[0] + 0.8, 148)
+        add_track(signals[0], GAP[1] - 0.8, 2, GAP[1] - 0.8, 148)
+        said = "two 146 mm signal tracks added where there is no plane at all (down the isolation gap)"
     elif name == "cap_moved":
         near, second, pin, cap = max((r for r in supply_pins() if r[0] <= 4.0), key=lambda r: r[1])
         cap.SetPosition(cap.GetPosition() + pcbnew.VECTOR2I(0, MM(8)))
@@ -509,6 +606,12 @@ def board_fault(name, pcb_path):
         for v in gone:
             b.Remove(v)
         said = f"all {len(gone)} ground vias within 3.3 mm of {cap.GetReference()}'s ground pad deleted ({cap.GetReference()} serves supply pin {pin})"
+    elif name == "switch_no_heat_vias":
+        switch = next(f for f in b.GetFootprints() if f.GetValue() == "IPB020N10N5LF")
+        gone = under(switch)
+        for v in gone:
+            b.Remove(v)
+        said = f"the {len(gone)} vias under the battery switch {switch.GetReference()} deleted"
     elif name == "no_heat_vias":
         gone = under(fets[0])
         for v in gone:
@@ -561,9 +664,7 @@ def board_fault(name, pcb_path):
         said = f"the centre pad of {part.GetReference()} moved 0.1 mm sideways; its 48 pins, heat vias and paste openings untouched"
     elif name == "maker_pads_moved":
         moved = []
-        for prefix, number in (("ADS7038", "5"), ("SN74LVC1G66", "2"), ("ISO776", "9"), ("100u 80V EEHZS1K101UP", "1"),
-                               ("MBRA1H100T3G", "2"), ("SRN8040TA", "1"), ("SN74LVC1G14", "2"), ("TLV73312P", "2"), ("TPS22918", "2"),
-                               ("SN74LVC1G123", "2"), ("SN74LVC2G08", "2"), ("TCAN1044AV", "2"), ("ICE40UP5K", "2"), ("ECS-2520MV", "2")):
+        for prefix, number in (("ADS7038", "5"), ("SN74LVC1G66", "2"), ("ISO776", "9"), ("100u 80V EEHZS1K101UP", "1"), ("MBRA1H100T3G", "2"), ("SRN8040TA", "1"), ("SN74LVC1G14", "2"), ("TLV733", "2"), ("SN74LVC1G123", "2"), ("SN74LVC2G08", "2"), ("TCAN1044AV", "2"), ("LFE5U", "A2"), ("ECS-2520MV", "2"), ("TPD4E1U06", "2"), ("TPS2116", "2"), ("SN74LVC1G08", "2"), ("SN74LVC1G32", "2"), ("SN74LVC1G74", "2"), ("TPS2553", "2"), ("TPS62933", "2"), ("TLV62569", "2"), ("AM26LV3", "2"), ("ADS1220", "2"), ("LM339LV", "2"), ("UCC27524", "2"), ("24AA025E48", "2"), ("TPS4811", "2"), ("LM5164", "2"), ("CSD19538Q3A", "2"), ("ESD2CAN24", "2"), ("0456050", "2"), ("SRP4020TA", "2")):
             part = next(f for f in b.GetFootprints() if f.GetValue().startswith(prefix))
             pad = next(p for p in part.Pads() if p.GetNumber() == number)
             pad.SetPosition(pad.GetPosition() + pcbnew.VECTOR2I(0, MM(0.03)))
@@ -575,7 +676,45 @@ def board_fault(name, pcb_path):
         size = pad.GetSize()
         pad.SetSize(pcbnew.VECTOR2I(max(size.x, size.y) - MM(0.8), min(size.x, size.y)) if size.x > size.y else pcbnew.VECTOR2I(size.x, size.y - MM(0.8)))
         moved.append(f"pad 2 of {part.GetReference()} (the flash) made 0.8 mm shorter")
+        # the USB bridge's check is of that kind too (FTDI gives no land pattern): one land made 0.3 mm shorter
+        part = next(f for f in b.GetFootprints() if f.GetValue().startswith("FT232HQ"))
+        pad = next(p for p in part.Pads() if p.GetNumber() == "5")
+        size = pad.GetSize()
+        pad.SetSize(pcbnew.VECTOR2I(size.x - MM(0.3), size.y) if size.x > size.y else pcbnew.VECTOR2I(size.x, size.y - MM(0.3)))
+        moved.append(f"pad 5 of {part.GetReference()} (the USB bridge) made 0.3 mm shorter")
         said = f"{len(moved)} faults in one copy, one for each part's line: " + ", ".join(moved) + "; the others each moved 0.03 mm; every other pad untouched"
+    elif name == "usb_socket_moved":
+        part = next(f for f in b.GetFootprints() if f.GetValue().startswith("USB4105"))
+        part.SetPosition(part.GetPosition() + pcbnew.VECTOR2I(0, MM(-0.5)))
+        said = f"{part.GetReference()} (the USB-C socket) moved 0.5 mm in from the board's edge, tracks left where they were"
+    elif name == "usb_pair_detour":
+        part = next(f for f in b.GetFootprints() if f.GetValue().startswith("FT232HQ"))
+        pad = next(p for p in part.Pads() if p.GetNumber() == "7")
+        x, y = mm(pad.GetPosition().x), mm(pad.GetPosition().y)
+        net = pad.GetNetname()
+        t = pcbnew.PCB_TRACK(b)
+        t.SetStart(point(x, y)), t.SetEnd(point(x, y + 6.0)), t.SetWidth(MM(0.2)), t.SetLayer(pcbnew.B_Cu), t.SetNet(b.FindNet(net))
+        b.Add(t)
+        said = f"6 mm of track added to {net} (D+) on the back, starting under {part.GetReference()} pin 7, so D+ is 6 mm longer than D-"
+    elif name == "usb_supply_thin":
+        thinned = 0
+        for t in tracks:
+            if t.GetNetname().split("/")[-1] == "+5V_USB":
+                t.SetWidth(MM(0.08))
+                thinned += 1
+        said = f"all {thinned} pieces of the cable's 5 V track (+5V_USB) made 0.08 mm wide"
+    elif name == "usb_lines_crossed":
+        part = next(f for f in b.GetFootprints() if f.GetValue().startswith("FT232HQ"))
+        pads = {p.GetNumber(): p for p in part.Pads()}
+        one, other = pads["14"].GetNet(), pads["15"].GetNet()
+        pads["14"].SetNet(other), pads["15"].SetNet(one)
+        said = f"{part.GetReference()}'s pins 14 and 15 (data out and data in) given each other's nets, as if the two data lines had been crossed"
+    elif name == "osc_mirrored":
+        part = next(f for f in b.GetFootprints() if f.GetValue().startswith("ECS-2520MV"))
+        pads = {p.GetNumber(): p for p in part.Pads()}
+        for one, other in (("1", "2"), ("4", "3")):
+            pads[one].SetNumber(other), pads[other].SetNumber(one)
+        said = f"{part.GetReference()}'s pad numbers mirrored left to right (1 with 2, 4 with 3), as if the view from below had been read as the view from above"
     elif name == "hv_track_close":
         # a short track of a logic net laid 0.4 mm (copper to copper) beside a high-side gate track: legal by the
         # board's ordinary 0.2 mm, too close by the 0.6 mm rule. A gate track, not a battery pad: a track laid beside

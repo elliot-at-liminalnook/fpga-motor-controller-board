@@ -1,0 +1,16 @@
+# TI LM339LV (LM339LVPWR), 14-pin TSSOP (PW); D (SOIC-14) and DYY (SOT-23-THIN) use the same numbers, RTE (WQFN-16) does not. Source: datasheet SNOSDA4D (rev. D, November 2023), Figure 4-5 and Table 4-1 "Pin Functions: LM339LV" on page 5. Outputs are open-drain (page 19). Table 4-1 note 1: some makers swap the names of channels 1 and 2.
+# number,name,type
+1,OUT2,od
+2,OUT1,od
+3,V+,pwr
+4,IN1-,in
+5,IN1+,in
+6,IN2-,in
+7,IN2+,in
+8,IN3-,in
+9,IN3+,in
+10,IN4-,in
+11,IN4+,in
+12,GND,pwr
+13,OUT4,od
+14,OUT3,od

@@ -287,13 +287,41 @@ def board_minimums(board, pad_holes=False):
     two_sided  True if parts sit on both faces
     """
     vias = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]
-    holes = [(mm(v.GetPosition().x), mm(v.GetPosition().y), mm(v.GetDrill()) / 2) for v in vias]
+    # Each hole as (x, y, radius, hx, hy). A round hole has hx = hy = 0. A slot (an oval hole, as under a USB-C socket's
+    # shell) is a line from (x - hx, y - hy) to (x + hx, y + hy) made `radius` thick: its true outline. Until
+    # 2026-11-28 a slot was taken as a circle of its LONG size, which put its edge up to half its length too far out
+    # sideways: GCT's own USB4105 footprint then measured 0.34 mm between a locating hole and a shell slot that are
+    # 0.80 mm apart.
+    holes = [(mm(v.GetPosition().x), mm(v.GetPosition().y), mm(v.GetDrill()) / 2, 0.0, 0.0) for v in vias]
     for f in board.GetFootprints():
         for p in f.Pads():
             if p.GetDrillSize().x > 0:
-                holes.append((mm(p.GetPosition().x), mm(p.GetPosition().y), mm(max(p.GetDrillSize().x, p.GetDrillSize().y)) / 2))
-    hole_gap = min(math.hypot(a[0] - b[0], a[1] - b[1]) - a[2] - b[2]
-                   for i, a in enumerate(holes) for b in holes[i + 1:])
+                dx, dy = mm(p.GetDrillSize().x), mm(p.GetDrillSize().y)
+                half, turn = abs(dx - dy) / 2, math.radians(p.GetOrientationDegrees())
+                ux, uy = (math.cos(turn), -math.sin(turn)) if dx >= dy else (math.sin(turn), math.cos(turn))    # the long axis, on a screen where y points down
+                holes.append((mm(p.GetPosition().x), mm(p.GetPosition().y), min(dx, dy) / 2, half * ux, half * uy))
+
+    def point_to_line(px, py, x0, y0, x1, y1):
+        vx, vy = x1 - x0, y1 - y0
+        t = 0.0 if vx == vy == 0 else max(0.0, min(1.0, ((px - x0) * vx + (py - y0) * vy) / (vx * vx + vy * vy)))
+        return math.hypot(px - x0 - t * vx, py - y0 - t * vy)
+
+    def crossing(a, b):
+        (x1, y1, x2, y2), (x3, y3, x4, y4) = a, b
+        def side(ax, ay, bx, by, cx, cy):
+            return (bx - ax) * (cy - ay) - (by - ay) * (cx - ax)
+        return side(x1, y1, x2, y2, x3, y3) * side(x1, y1, x2, y2, x4, y4) < 0 and side(x3, y3, x4, y4, x1, y1) * side(x3, y3, x4, y4, x2, y2) < 0
+
+    def apart(a, b):
+        if not (a[3] or a[4] or b[3] or b[4]):
+            return math.hypot(a[0] - b[0], a[1] - b[1]) - a[2] - b[2]
+        la, lb = (a[0] - a[3], a[1] - a[4], a[0] + a[3], a[1] + a[4]), (b[0] - b[3], b[1] - b[4], b[0] + b[3], b[1] + b[4])
+        if crossing(la, lb):
+            return -a[2] - b[2]
+        return min(point_to_line(la[0], la[1], *lb), point_to_line(la[2], la[3], *lb),
+                   point_to_line(lb[0], lb[1], *la), point_to_line(lb[2], lb[3], *la)) - a[2] - b[2]
+
+    hole_gap = min(apart(a, b) for i, a in enumerate(holes) for b in holes[i + 1:])
     smallest = {
         "track": min(mm(t.GetWidth()) for t in board.GetTracks() if t.GetClass() != "PCB_VIA"),
         "gap": mm(board.GetDesignSettings().m_NetSettings.GetDefaultNetclass().GetClearance()),

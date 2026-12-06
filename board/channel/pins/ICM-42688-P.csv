@@ -1,0 +1,16 @@
+# TDK InvenSense ICM-42688-P, 14-pin LGA 2.5 x 3.0 x 0.91 mm. Source: datasheet DS-000347 (rev. 1.9, 11/12/2024), Table 10 "Signal Descriptions" and Figure 5 on PDF page 20. Names as printed with " / " replaced by "_" (e.g. "AP_SDO / AP_AD0" -> AP_SDO_AP_AD0). Types are for 4-wire SPI use. Pin 7 RESV "Connect to GND" (Table 10), so passive, not nc. Pins 2, 3, 10, 11 RESV "No Connect or Connect to GND"; Figure 6/7 (page 21) shows pin 11 to GND, so pin 11 is passive (wired to GND on this board). INT1 and pin 9 (INT2 by default) reset to open-drain, active low (INT_CONFIG reset 0x00, page 65; INTF_CONFIG5 reset 0x00, page 94).
+# number,name,type
+1,AP_SDO_AP_AD0,tri
+2,RESV,nc
+3,RESV,nc
+4,INT1_INT,out
+5,VDDIO,pwr
+6,GND,pwr
+7,RESV,passive
+8,VDD,pwr
+9,INT2_FSYNC_CLKIN,bidi
+10,RESV,nc
+11,RESV,passive
+12,AP_CS,in
+13,AP_SCL_AP_SCLK,in
+14,AP_SDA_AP_SDIO_AP_SDI,bidi

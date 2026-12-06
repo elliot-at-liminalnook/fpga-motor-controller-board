@@ -1,0 +1,769 @@
+{
+ "_about": "LCSC rows used by docs/research/price_estimate.py: the part each search found, its LCSC number, stock as shown, and its first three price breaks (USD). Read from lcsc.com search pages through Firefox on the date given; not a quote.",
+ "0456050.DRSDE": {
+  "searched": "0456050.DRSDE",
+  "part": "0456050.DRSDE",
+  "lcsc": "C3162008",
+  "stock": "1,453",
+  "prices": [
+   "1+ $3.1376",
+   "10+ $2.686",
+   "500+ $2.0195"
+  ],
+  "url": "https://www.lcsc.com/category/124.html?scene=FULL_MATCH&globalKeyword=0456050.DRSDE&s_z=n_q_0456050.DRSDE",
+  "read": "2026-11-29"
+ },
+ "0603WAF1002T5E": {
+  "searched": "0603WAF1002T5E",
+  "part": "0603WAF1002T5E",
+  "lcsc": "C25804",
+  "stock": "0",
+  "prices": [
+   "100+ $0.0017",
+   "1,000+ $0.0014",
+   "10,000+ $0.0011"
+  ],
+  "url": "https://www.lcsc.com/category/1199.html?scene=FULL_MATCH&globalKeyword=0603WAF1002T5E&s_z=n_q_0603WAF1002T5E",
+  "read": "2026-11-29"
+ },
+ "24AA025E48T-E/OT": {
+  "searched": "24AA025E48T-E/OT",
+  "part": "24AA025E48T-E/OT",
+  "lcsc": "C2066000",
+  "stock": "150",
+  "prices": [
+   "1+ $1.2835",
+   "10+ $1.0704",
+   "500+ $0.7615"
+  ],
+  "url": "https://www.lcsc.com/category/1288.html?scene=FULL_MATCH&globalKeyword=24AA025E48T-E%252FOT&s_z=n_q_24AA025E48T-E%252FOT",
+  "read": "2026-11-29"
+ },
+ "ADS1220IPWR": {
+  "searched": "ADS1220IPWR",
+  "part": "ADS1220IPWR",
+  "lcsc": "C48263",
+  "stock": "16,213",
+  "prices": [
+   "1+ $2.3125",
+   "10+ $1.9982",
+   "500+ $1.4822"
+  ],
+  "url": "https://www.lcsc.com/category/932.html?scene=FULL_MATCH&globalKeyword=ADS1220IPWR&s_z=n_q_ADS1220IPWR",
+  "read": "2026-11-29"
+ },
+ "ADS7038IRTER": {
+  "searched": "ADS7038IRTER",
+  "part": "ADS7038IRTER",
+  "lcsc": "C2871580",
+  "stock": "0",
+  "prices": [
+   "1+ $6.0387",
+   "10+ $5.8838",
+   "30+ $5.7816"
+  ],
+  "url": "https://www.lcsc.com/category/932.html?scene=FULL_MATCH&globalKeyword=ADS7038IRTER&s_z=n_q_ADS7038IRTER",
+  "read": "2026-11-29"
+ },
+ "AM26LV31EIPWR": {
+  "searched": "AM26LV31EIPWR",
+  "part": "AM26LV31EIPWR",
+  "lcsc": "C527447",
+  "stock": "0",
+  "prices": [
+   "1+ $4.3599",
+   "10+ $3.881",
+   "500+ $3.1774"
+  ],
+  "url": "https://www.lcsc.com/category/951.html?scene=FULL_MATCH&globalKeyword=AM26LV31EIPWR&s_z=n_q_AM26LV31EIPWR",
+  "read": "2026-11-29"
+ },
+ "AM26LV32EIPWR": {
+  "searched": "AM26LV32EIPWR",
+  "part": "AM26LV32EIPWR",
+  "lcsc": "C404024",
+  "stock": "1,142",
+  "prices": [
+   "1+ $0.5641",
+   "10+ $0.4682",
+   "500+ $0.3292"
+  ],
+  "url": "https://www.lcsc.com/category/951.html?scene=FULL_MATCH&globalKeyword=AM26LV32EIPWR&s_z=n_q_AM26LV32EIPWR",
+  "read": "2026-11-29"
+ },
+ "BLM18PG601SN1D": {
+  "searched": "BLM18PG601SN1D",
+  "part": "BLM18KG601SN1D",
+  "lcsc": "C85833",
+  "stock": "542,700",
+  "prices": [
+   "50+ $0.016",
+   "500+ $0.0115",
+   "24,000+ $0.0073"
+  ],
+  "url": "https://www.lcsc.com/search?q=BLM18PG601SN1D",
+  "read": "2026-11-29"
+ },
+ "BM04B-GHS-TBT": {
+  "searched": "BM04B-GHS-TBT",
+  "part": "BM04B-GHS-TBT(LF)(SN)",
+  "lcsc": "C161692",
+  "stock": "520",
+  "prices": [
+   "5+ $0.4354",
+   "50+ $0.3773",
+   "2,500+ $0.3168"
+  ],
+  "url": "https://www.lcsc.com/category/792.html?scene=FULL_MATCH&globalKeyword=BM04B-GHS-TBT&s_z=n_q_BM04B-GHS-TBT",
+  "read": "2026-11-29"
+ },
+ "BM06B-GHS-TBT": {
+  "searched": "BM06B-GHS-TBT",
+  "part": "BM06B-GHS-TBT(LF)(SN)",
+  "lcsc": "C189892",
+  "stock": "4,421",
+  "prices": [
+   "1+ $0.9611",
+   "10+ $0.7692",
+   "500+ $0.5194"
+  ],
+  "url": "https://www.lcsc.com/category/792.html?scene=FULL_MATCH&globalKeyword=BM06B-GHS-TBT&s_z=n_q_BM06B-GHS-TBT",
+  "read": "2026-11-29"
+ },
+ "BM10B-GHS-TBT": {
+  "searched": "BM10B-GHS-TBT",
+  "part": "BM10B-GHS-TBT(LF)(SN)",
+  "lcsc": "C495732",
+  "stock": "11,965",
+  "prices": [
+   "5+ $0.3556",
+   "50+ $0.2852",
+   "2,500+ $0.2006"
+  ],
+  "url": "https://www.lcsc.com/search?q=BM10B-GHS-TBT",
+  "read": "2026-11-29"
+ },
+ "C1210C225K1RACTU": {
+  "searched": "C1210C225K1RACTU",
+  "part": "C1210C225K1RACTU",
+  "lcsc": "C2168116",
+  "stock": "234",
+  "prices": [
+   "1+ $0.9416",
+   "10+ $0.7698",
+   "500+ $0.5468"
+  ],
+  "url": "https://www.lcsc.com/category/1142.html?scene=FULL_MATCH&globalKeyword=C1210C225K1RACTU&s_z=n_q_C1210C225K1RACTU",
+  "read": "2026-11-29"
+ },
+ "CL05B104KO5NNNC": {
+  "searched": "CL05B104KO5NNNC",
+  "part": "CL05B104KO5NNNC",
+  "lcsc": "C1525",
+  "stock": "0",
+  "prices": [
+   "100+ $0.0029",
+   "1,000+ $0.0023",
+   "10,000+ $0.0018"
+  ],
+  "url": "https://www.lcsc.com/category/1142.html?scene=FULL_MATCH&globalKeyword=CL05B104KO5NNNC&s_z=n_q_CL05B104KO5NNNC",
+  "read": "2026-11-29"
+ },
+ "CL10A105KB8NNNC": {
+  "searched": "CL10A105KB8NNNC",
+  "part": "CL10A105KB8NNNC",
+  "lcsc": "C15849",
+  "stock": "3,104,350",
+  "prices": [
+   "50+ $0.0137",
+   "500+ $0.0107",
+   "24,000+ $0.008"
+  ],
+  "url": "https://www.lcsc.com/category/1142.html?scene=FULL_MATCH&globalKeyword=CL10A105KB8NNNC&s_z=n_q_CL10A105KB8NNNC",
+  "read": "2026-11-29"
+ },
+ "CL10A106MQ8NNNC": {
+  "searched": "CL10A106MQ8NNNC",
+  "part": "CL10A106MQ8NNNC",
+  "lcsc": "C1691",
+  "stock": "950,740",
+  "prices": [
+   "20+ $0.0104",
+   "200+ $0.0078",
+   "8,000+ $0.0054"
+  ],
+  "url": "https://www.lcsc.com/category/1142.html?scene=FULL_MATCH&globalKeyword=CL10A106MQ8NNNC&s_z=n_q_CL10A106MQ8NNNC",
+  "read": "2026-11-29"
+ },
+ "CL10B104KB8NNNC": {
+  "searched": "CL10B104KB8NNNC",
+  "part": "CL10B104KB8NNNC",
+  "lcsc": "C1591",
+  "stock": "2,256,400",
+  "prices": [
+   "100+ $0.0073",
+   "1,000+ $0.0057",
+   "48,000+ $0.0043"
+  ],
+  "url": "https://www.lcsc.com/category/1142.html?scene=FULL_MATCH&globalKeyword=CL10B104KB8NNNC&s_z=n_q_CL10B104KB8NNNC",
+  "read": "2026-11-29"
+ },
+ "CL10C101JB8NNNC": {
+  "searched": "CL10C101JB8NNNC",
+  "part": "CL10C101JB8NNNC",
+  "lcsc": "C14858",
+  "stock": "1,614,500",
+  "prices": [
+   "100+ $0.0085",
+   "1,000+ $0.0064",
+   "48,000+ $0.0045"
+  ],
+  "url": "https://www.lcsc.com/category/1142.html?scene=FULL_MATCH&globalKeyword=CL10C101JB8NNNC&s_z=n_q_CL10C101JB8NNNC",
+  "read": "2026-11-29"
+ },
+ "CL21A106KAYNNNE": {
+  "searched": "CL21A106KAYNNNE",
+  "part": "CL21A106KAYNNNE",
+  "lcsc": "C15850",
+  "stock": "1,977,180",
+  "prices": [
+   "20+ $0.0306",
+   "200+ $0.0229",
+   "10,000+ $0.0158"
+  ],
+  "url": "https://www.lcsc.com/category/1142.html?scene=FULL_MATCH&globalKeyword=CL21A106KAYNNNE&s_z=n_q_CL21A106KAYNNNE",
+  "read": "2026-11-29"
+ },
+ "CL32A226KOJNNNE": {
+  "searched": "CL32A226KOJNNNE",
+  "part": "CL32A226KOJNNNE",
+  "lcsc": "C19659",
+  "stock": "1,765",
+  "prices": [
+   "5+ $0.1813",
+   "50+ $0.1459",
+   "2,000+ $0.0796"
+  ],
+  "url": "https://www.lcsc.com/category/1142.html?scene=FULL_MATCH&globalKeyword=CL32A226KOJNNNE&s_z=n_q_CL32A226KOJNNNE",
+  "read": "2026-11-29"
+ },
+ "CSD19538Q3A": {
+  "searched": "CSD19538Q3A",
+  "part": "CSD19538Q3A",
+  "lcsc": "C478471",
+  "stock": "2,260",
+  "prices": [
+   "1+ $7.9377",
+   "10+ $7.1226",
+   "30+ $6.6266"
+  ],
+  "url": "https://www.lcsc.com/category/1436.html?scene=FULL_MATCH&globalKeyword=CSD19538Q3A&s_z=n_q_CSD19538Q3A",
+  "read": "2026-11-29"
+ },
+ "CSS2H-2512R-L500F": {
+  "searched": "CSS2H-2512R-L500F",
+  "part": "CSS2H-2512R-L500F",
+  "lcsc": "C2073667",
+  "stock": "0",
+  "prices": [
+   "1+ $0.8725",
+   "10+ $0.851",
+   "30+ $0.8361"
+  ],
+  "url": "https://www.lcsc.com/category/1199.html?scene=FULL_MATCH&globalKeyword=CSS2H-2512R-L500F&s_z=n_q_CSS2H-2512R-L500F",
+  "read": "2026-11-29"
+ },
+ "DRV8353RSRGZR": {
+  "searched": "DRV8353RSRGZR",
+  "part": "DRV8353RSRGZR",
+  "lcsc": "C506246",
+  "stock": "0",
+  "prices": [
+   "1+ $5.7718",
+   "10+ $5.2462",
+   "500+ $4.4742"
+  ],
+  "url": "https://www.lcsc.com/category/1016.html?scene=FULL_MATCH&globalKeyword=DRV8353RSRGZR&s_z=n_q_DRV8353RSRGZR",
+  "read": "2026-11-29"
+ },
+ "ECS-2520MV-120-BN-TR": {
+  "searched": "ECS-2520MV-120-BN-TR",
+  "part": "ECS-2520MV-120-BN-TR",
+  "lcsc": "C405460",
+  "stock": "0",
+  "prices": [
+   "1+ $3.197",
+   "10+ $2.853",
+   "30+ $2.6372"
+  ],
+  "url": "https://www.lcsc.com/category/1157.html?scene=FULL_MATCH&globalKeyword=ECS-2520MV-120-BN-TR&s_z=n_q_ECS-2520MV-120-BN-TR",
+  "read": "2026-11-29"
+ },
+ "ESD2CAN24DBZRQ1": {
+  "searched": "ESD2CAN24DBZRQ1",
+  "part": "ESD2CAN24DBZRQ1",
+  "lcsc": "C5736151",
+  "stock": "0",
+  "prices": [
+   "1+ $0.2994",
+   "10+ $0.2324",
+   "600+ $0.1519"
+  ],
+  "url": "https://www.lcsc.com/category/702.html?scene=FULL_MATCH&globalKeyword=ESD2CAN24DBZRQ1&s_z=n_q_ESD2CAN24DBZRQ1",
+  "read": "2026-11-29"
+ },
+ "FT232HQ-REEL": {
+  "searched": "FT232HQ-REEL",
+  "part": "FT232HQ-REEL",
+  "lcsc": "C82158",
+  "stock": "714",
+  "prices": [
+   "1+ $33.6832",
+   "30+ $28.5637"
+  ],
+  "url": "https://www.lcsc.com/category/1599.html?scene=FULL_MATCH&globalKeyword=FT232HQ-REEL&s_z=n_q_FT232HQ-REEL",
+  "read": "2026-11-29"
+ },
+ "GRM32ER71E226KE15L": {
+  "searched": "GRM32ER71E226KE15L",
+  "part": "GRM32ER71E226KE15L",
+  "lcsc": "C21397",
+  "stock": "59,630",
+  "prices": [
+   "5+ $0.3506",
+   "50+ $0.2596",
+   "2,500+ $0.1637"
+  ],
+  "url": "https://www.lcsc.com/category/1142.html?scene=FULL_MATCH&globalKeyword=GRM32ER71E226KE15L&s_z=n_q_GRM32ER71E226KE15L",
+  "read": "2026-11-29"
+ },
+ "INA240A1PWR": {
+  "searched": "INA240A1PWR",
+  "part": "INA240A1PWR",
+  "lcsc": "C93965",
+  "stock": "6,408",
+  "prices": [
+   "1+ $3.2157",
+   "10+ $2.7641",
+   "500+ $2.0991"
+  ],
+  "url": "https://www.lcsc.com/category/1441.html?scene=FULL_MATCH&globalKeyword=INA240A1PWR&s_z=n_q_INA240A1PWR",
+  "read": "2026-11-29"
+ },
+ "IPB020N10N5LF": {
+  "searched": "IPB020N10N5LF",
+  "part": "IPB020N10N5LF",
+  "lcsc": "C536484",
+  "stock": "548",
+  "prices": [
+   "1+ $7.473",
+   "10+ $6.7044",
+   "30+ $6.2374"
+  ],
+  "url": "https://www.lcsc.com/category/1436.html?scene=FULL_MATCH&globalKeyword=IPB020N10N5LF&s_z=n_q_IPB020N10N5LF",
+  "read": "2026-11-30"
+ },
+ "IPB027N10N5ATMA1": {
+  "searched": "IPB027N10N5ATMA1",
+  "part": "IPB027N10N5ATMA1",
+  "lcsc": "C3289234",
+  "stock": "2,000",
+  "prices": [
+   "1+ $4.7705",
+   "10+ $4.0834",
+   "500+ $3.0741"
+  ],
+  "url": "https://www.lcsc.com/category/1436.html?scene=FULL_MATCH&globalKeyword=IPB027N10N5ATMA1&s_z=n_q_IPB027N10N5ATMA1",
+  "read": "2026-11-30"
+ },
+ "ISO7763DWR": {
+  "searched": "ISO7763DWR",
+  "part": "ISO7763DWR",
+  "lcsc": "C544541",
+  "stock": "128",
+  "prices": [
+   "1+ $4.5715",
+   "10+ $4.0673",
+   "500+ $3.3415"
+  ],
+  "url": "https://www.lcsc.com/category/265.html?scene=FULL_MATCH&globalKeyword=ISO7763DWR&s_z=n_q_ISO7763DWR",
+  "read": "2026-11-29"
+ },
+ "KT-0603R": {
+  "searched": "KT-0603R",
+  "part": "KT-0603R",
+  "lcsc": "C2286",
+  "stock": "5,582,400",
+  "prices": [
+   "100+ $0.0077",
+   "1,000+ $0.0059",
+   "48,000+ $0.0038"
+  ],
+  "url": "https://www.lcsc.com/category/412.html?scene=FULL_MATCH&globalKeyword=KT-0603R&s_z=n_q_KT-0603R",
+  "read": "2026-11-29"
+ },
+ "LFE5U-45F-6BG256C": {
+  "searched": "LFE5U-45F-6BG256C",
+  "part": "LFE5U-45F-6BG256C",
+  "lcsc": "C1550834",
+  "stock": "0",
+  "prices": [
+   "1+ $15.9434",
+   "10+ $14.5892",
+   "30+ $13.3426"
+  ],
+  "url": "https://www.lcsc.com/category/939.html?scene=FULL_MATCH&globalKeyword=LFE5U-45F-6BG256C&s_z=n_q_LFE5U-45F-6BG256C",
+  "read": "2026-11-29"
+ },
+ "LM339LVPWR": {
+  "searched": "LM339LVPWR",
+  "part": "LM339LVPWR",
+  "lcsc": "C3658338",
+  "stock": "1,560",
+  "prices": [
+   "5+ $0.2578",
+   "50+ $0.2046",
+   "2,000+ $0.149"
+  ],
+  "url": "https://www.lcsc.com/category/1604.html?scene=FULL_MATCH&globalKeyword=LM339LVPWR&s_z=n_q_LM339LVPWR",
+  "read": "2026-11-29"
+ },
+ "LM5164DDAR": {
+  "searched": "LM5164DDAR",
+  "part": "LM5164DDAR",
+  "lcsc": "C477928",
+  "stock": "0",
+  "prices": [
+   "1+ $3.3311",
+   "10+ $2.9358",
+   "500+ $2.3205"
+  ],
+  "url": "https://www.lcsc.com/category/1029.html?scene=FULL_MATCH&globalKeyword=LM5164DDAR&s_z=n_q_LM5164DDAR",
+  "read": "2026-11-29"
+ },
+ "MBRA1H100T3G": {
+  "searched": "MBRA1H100T3G",
+  "part": "MBRA1H100T3G",
+  "lcsc": "C480691",
+  "stock": "10,630",
+  "prices": [
+   "5+ $0.2163",
+   "50+ $0.1689",
+   "2,500+ $0.112"
+  ],
+  "url": "https://www.lcsc.com/category/1430.html?scene=FULL_MATCH&globalKeyword=MBRA1H100T3G&s_z=n_q_MBRA1H100T3G",
+  "read": "2026-11-29"
+ },
+ "NCP18XH103F03RB": {
+  "searched": "NCP18XH103F03RB",
+  "part": "NCP18XH103F03RB",
+  "lcsc": "C13564",
+  "stock": "399,720",
+  "prices": [
+   "10+ $0.0354",
+   "100+ $0.0279",
+   "4,000+ $0.0188"
+  ],
+  "url": "https://www.lcsc.com/category/1272.html?scene=FULL_MATCH&globalKeyword=NCP18XH103F03RB&s_z=n_q_NCP18XH103F03RB",
+  "read": "2026-11-29"
+ },
+ "S3B-XH-SM4-TB": {
+  "searched": "S3B-XH-SM4-TB",
+  "part": "S3B-XH-SM4-TB(LF)(SN)",
+  "lcsc": "C5306495",
+  "stock": "12,704",
+  "prices": [
+   "1+ $0.4913",
+   "10+ $0.407",
+   "1,600+ $0.2912"
+  ],
+  "url": "https://www.lcsc.com/search?q=S3B-XH-SM4-TB",
+  "read": "2026-11-29"
+ },
+ "SMBJ58A": {
+  "searched": "SMBJ58A",
+  "part": "SMBJ58A",
+  "lcsc": "C5364240",
+  "stock": "?",
+  "prices": [
+   "750+ $0.0271",
+   "1,500+ $0.0267",
+   "3,000+ $0.026"
+  ],
+  "url": "https://www.lcsc.com/search?q=SMBJ58A",
+  "read": "2026-11-29"
+ },
+ "SN74LVC1G08DBVR": {
+  "searched": "SN74LVC1G08DBVR",
+  "part": "SN74LVC1G08DBVR",
+  "lcsc": "C7666",
+  "stock": "99,910",
+  "prices": [
+   "10+ $0.0469",
+   "100+ $0.037",
+   "6,000+ $0.0264"
+  ],
+  "url": "https://www.lcsc.com/category/975.html?scene=FULL_MATCH&globalKeyword=SN74LVC1G08DBVR&s_z=n_q_SN74LVC1G08DBVR",
+  "read": "2026-11-29"
+ },
+ "SN74LVC1G123DCTR": {
+  "searched": "SN74LVC1G123DCTR",
+  "part": "SN74LVC1G123DCTR",
+  "lcsc": "C123302",
+  "stock": "2,225",
+  "prices": [
+   "1+ $1.122",
+   "10+ $1.008",
+   "500+ $0.8394"
+  ],
+  "url": "https://www.lcsc.com/category/978.html?scene=FULL_MATCH&globalKeyword=SN74LVC1G123DCTR&s_z=n_q_SN74LVC1G123DCTR",
+  "read": "2026-11-29"
+ },
+ "SN74LVC1G14DBVR": {
+  "searched": "SN74LVC1G14DBVR",
+  "part": "SN74LVC1G14DBVR",
+  "lcsc": "C7835",
+  "stock": "?",
+  "prices": [
+   "100+ $0.037",
+   "1,000+ $0.0357",
+   "10,000+ $0.0307"
+  ],
+  "url": "https://www.lcsc.com/search?q=SN74LVC1G14DBVR",
+  "read": "2026-11-29"
+ },
+ "SN74LVC1G32DBVR": {
+  "searched": "SN74LVC1G32DBVR",
+  "part": "SN74LVC1G32DBVR",
+  "lcsc": "C10096",
+  "stock": "136,100",
+  "prices": [
+   "10+ $0.0639",
+   "100+ $0.0507",
+   "6,000+ $0.0315"
+  ],
+  "url": "https://www.lcsc.com/category/975.html?scene=FULL_MATCH&globalKeyword=SN74LVC1G32DBVR&s_z=n_q_SN74LVC1G32DBVR",
+  "read": "2026-11-29"
+ },
+ "SN74LVC1G66DBVR": {
+  "searched": "SN74LVC1G66DBVR",
+  "part": "SN74LVC1G66DBVR",
+  "lcsc": "C133643",
+  "stock": "70,105",
+  "prices": [
+   "5+ $0.1578",
+   "50+ $0.1276",
+   "3,000+ $0.0843"
+  ],
+  "url": "https://www.lcsc.com/category/947.html?scene=FULL_MATCH&globalKeyword=SN74LVC1G66DBVR&s_z=n_q_SN74LVC1G66DBVR",
+  "read": "2026-11-29"
+ },
+ "SN74LVC1G74DCTR": {
+  "searched": "SN74LVC1G74DCTR",
+  "part": "SN74LVC1G74DCTR",
+  "lcsc": "C840104",
+  "stock": "0",
+  "prices": [
+   "1+ $0.8392",
+   "10+ $0.6717",
+   "500+ $0.4566"
+  ],
+  "url": "https://www.lcsc.com/category/974.html?scene=FULL_MATCH&globalKeyword=SN74LVC1G74DCTR&s_z=n_q_SN74LVC1G74DCTR",
+  "read": "2026-11-29"
+ },
+ "SN74LVC2G08DCTR": {
+  "searched": "SN74LVC2G08DCTR",
+  "part": "SN74LVC2G08DCTR",
+  "lcsc": "C352973",
+  "stock": "1,670",
+  "prices": [
+   "5+ $0.3103",
+   "50+ $0.2412",
+   "3,000+ $0.1581"
+  ],
+  "url": "https://www.lcsc.com/category/975.html?scene=FULL_MATCH&globalKeyword=SN74LVC2G08DCTR&s_z=n_q_SN74LVC2G08DCTR",
+  "read": "2026-11-29"
+ },
+ "SRN8040TA-680M": {
+  "searched": "SRN8040TA-680M",
+  "part": "SRN8040TA-680M",
+  "lcsc": "C2047059",
+  "stock": "0",
+  "prices": [
+   "1+ $1.1235",
+   "10+ $0.9335",
+   "500+ $0.689"
+  ],
+  "url": "https://www.lcsc.com/category/1181.html?scene=FULL_MATCH&globalKeyword=SRN8040TA-680M&s_z=n_q_SRN8040TA-680M",
+  "read": "2026-11-29"
+ },
+ "SRP4020TA-2R2M": {
+  "searched": "SRP4020TA-2R2M",
+  "part": "SRP4020TA-2R2M",
+  "lcsc": "C719179",
+  "stock": "1,281",
+  "prices": [
+   "1+ $0.5762 $0.6065",
+   "10+ $0.4585 $0.4826",
+   "500+ $0.3062 $0.3223"
+  ],
+  "url": "https://www.lcsc.com/category/1181.html?scene=FULL_MATCH&globalKeyword=SRP4020TA-2R2M&s_z=n_q_SRP4020TA-2R2M",
+  "read": "2026-11-29"
+ },
+ "SRP7028A-6R8M": {
+  "searched": "SRP7028A-6R8M",
+  "part": "SRP7028A-6R8M",
+  "lcsc": "C1331994",
+  "stock": "0",
+  "prices": [
+   "1+ $0.4293",
+   "10+ $0.3397",
+   "500+ $0.2332"
+  ],
+  "url": "https://www.lcsc.com/category/1181.html?scene=FULL_MATCH&globalKeyword=SRP7028A-6R8M&s_z=n_q_SRP7028A-6R8M",
+  "read": "2026-11-29"
+ },
+ "TCAN1044AVDRQ1": {
+  "searched": "TCAN1044AVDRQ1",
+  "part": "TCAN1044AVDRQ1",
+  "lcsc": "C3234993",
+  "stock": "2,838",
+  "prices": [
+   "1+ $1.019",
+   "10+ $0.8255",
+   "500+ $0.574"
+  ],
+  "url": "https://www.lcsc.com/category/951.html?scene=FULL_MATCH&globalKeyword=TCAN1044AVDRQ1&s_z=n_q_TCAN1044AVDRQ1",
+  "read": "2026-11-29"
+ },
+ "TLV62569PDDCR": {
+  "searched": "TLV62569PDDCR",
+  "part": "TLV62569PDDCR",
+  "lcsc": "C398365",
+  "stock": "9,005",
+  "prices": [
+   "5+ $0.1933",
+   "50+ $0.155",
+   "3,000+ $0.0977"
+  ],
+  "url": "https://www.lcsc.com/category/1029.html?scene=FULL_MATCH&globalKeyword=TLV62569PDDCR&s_z=n_q_TLV62569PDDCR",
+  "read": "2026-11-29"
+ },
+ "TLV73325PDBVR": {
+  "searched": "TLV73325PDBVR",
+  "part": "TLV73325PDBVR",
+  "lcsc": "C882825",
+  "stock": "3,600",
+  "prices": [
+   "5+ $0.1243",
+   "50+ $0.1047",
+   "3,000+ $0.0834"
+  ],
+  "url": "https://www.lcsc.com/category/1032.html?scene=FULL_MATCH&globalKeyword=TLV73325PDBVR&s_z=n_q_TLV73325PDBVR",
+  "read": "2026-11-29"
+ },
+ "TPD4E1U06DBVR": {
+  "searched": "TPD4E1U06DBVR",
+  "part": "TPD4E1U06DBVR",
+  "lcsc": "C124691",
+  "stock": "16,750",
+  "prices": [
+   "5+ $0.3685",
+   "50+ $0.3013",
+   "3,000+ $0.1212"
+  ],
+  "url": "https://www.lcsc.com/category/702.html?scene=FULL_MATCH&globalKeyword=TPD4E1U06DBVR&s_z=n_q_TPD4E1U06DBVR",
+  "read": "2026-11-29"
+ },
+ "TPS2116DRLR": {
+  "searched": "TPS2116DRLR",
+  "part": "TPS2116DRLR",
+  "lcsc": "C3235557",
+  "stock": "52,662",
+  "prices": [
+   "1+ $0.3801",
+   "10+ $0.2909",
+   "500+ $0.1901"
+  ],
+  "url": "https://www.lcsc.com/category/1019.html?scene=FULL_MATCH&globalKeyword=TPS2116DRLR&s_z=n_q_TPS2116DRLR",
+  "read": "2026-11-29"
+ },
+ "TPS2553DBVR": {
+  "searched": "TPS2553DBVR",
+  "part": "TPS2553DBVR",
+  "lcsc": "C55266",
+  "stock": "38,149",
+  "prices": [
+   "1+ $0.5457",
+   "10+ $0.4498",
+   "500+ $0.3076"
+  ],
+  "url": "https://www.lcsc.com/category/1019.html?scene=FULL_MATCH&globalKeyword=TPS2553DBVR&s_z=n_q_TPS2553DBVR",
+  "read": "2026-11-29"
+ },
+ "TPS48111LQDGXRQ1": {
+  "searched": "TPS48111LQDGXRQ1",
+  "part": "TPS48111LQDGXRQ1",
+  "lcsc": "C17558994",
+  "stock": "7,694",
+  "prices": [
+   "1+ $3.4319",
+   "10+ $2.9891",
+   "500+ $2.3364"
+  ],
+  "url": "https://www.lcsc.com/category/1019.html?scene=FULL_MATCH&globalKeyword=TPS48111LQDGXRQ1&s_z=n_q_TPS48111LQDGXRQ1",
+  "read": "2026-11-29"
+ },
+ "TPS62933DRLR": {
+  "searched": "TPS62933DRLR",
+  "part": "TPS62933DRLR",
+  "lcsc": "C3200405",
+  "stock": "33,615",
+  "prices": [
+   "1+ $0.4731",
+   "10+ $0.361",
+   "500+ $0.2456"
+  ],
+  "url": "https://www.lcsc.com/category/1029.html?scene=FULL_MATCH&globalKeyword=TPS62933DRLR&s_z=n_q_TPS62933DRLR",
+  "read": "2026-11-29"
+ },
+ "UCC27524DR": {
+  "searched": "UCC27524DR",
+  "part": "UCC27524DR",
+  "lcsc": "C465729",
+  "stock": "15,405",
+  "prices": [
+   "1+ $0.3651",
+   "10+ $0.2792",
+   "500+ $0.19"
+  ],
+  "url": "https://www.lcsc.com/category/1011.html?scene=FULL_MATCH&globalKeyword=UCC27524DR&s_z=n_q_UCC27524DR",
+  "read": "2026-11-29"
+ },
+ "USB4105-GF-A": {
+  "searched": "USB4105-GF-A",
+  "part": "USB4105-GF-A",
+  "lcsc": "C3020560",
+  "stock": "0",
+  "prices": [
+   "1+ $1.0316",
+   "10+ $0.8366",
+   "500+ $0.5853"
+  ],
+  "url": "https://www.lcsc.com/category/842.html?scene=FULL_MATCH&globalKeyword=USB4105-GF-A&s_z=n_q_USB4105-GF-A",
+  "read": "2026-11-29"
+ },
+ "W25Q32JVSSIQ": {
+  "searched": "W25Q32JVSSIQ",
+  "part": "W25Q32JVSSIQ",
+  "lcsc": "C179173",
+  "stock": "3,953",
+  "prices": [
+   "1+ $1.5169",
+   "10+ $1.312",
+   "500+ $0.9716"
+  ],
+  "url": "https://www.lcsc.com/category/1288.html?scene=FULL_MATCH&globalKeyword=W25Q32JVSSIQ&s_z=n_q_W25Q32JVSSIQ",
+  "read": "2026-11-29"
+ }
+}

@@ -544,6 +544,9 @@ has a **default**: the level it takes when its input side has no power.
 
 ## 29. The MOSFETs: TI CSD19536KTT in a D2PAK (THE OWNER'S CHOICE, 2026-11-27)
 
+- **Replaced on 2026-11-30: see entry 34.** Nine of the ten places now have Infineon's IPB027N10N5, and the battery
+  switch has Infineon's IPB020N10N5LF. What follows is the choice as it was made.
+
 - **Chosen by the owner:** the six MOSFETs are now TI CSD19536KTT, in a D2PAK (TO-263) package, replacing the
   CSD19532Q5B of entry 1. Asked for: "the 60 amps can last longer".
 - **What it changes, from TI's datasheet (SLPS540C):** 2.4 mΩ at most instead of 4.9 (page 3); 0.4 °C/W from the
@@ -626,14 +629,14 @@ FPGA block".
 | h | The CAN connector | Two five-pin headers wired pin to pin (5 V, ground, CAN high, CAN low, stop line), and a jumper for the 120 ohm end resistor | The bus goes in and out, as the owner said; the last channel fits the jumper | A real connector with a latch: not chosen. No ESD part is fitted |
 | i | The CAN driver chip | TCAN1044AV, 5 V, CAN FD to 5 Mbit/s | Lets go of the bus by itself if its input is stuck low | TCAN1042; a 3.3 V part |
 | j | Pull-downs on the switch commands | 4.7 kohm (were 10 kohm, on the other side of the isolators) | 128 uA x 4.7 kohm = 0.60 V, under the 0.8 V the gate driver reads as low, while the FPGA loads | A buffer chip with an enable |
-| k | The flash | W25Q32JV, 32 Mbit, with a programming header on the battery side | The channel starts by itself (the owner's choice). **The header is at battery potential: an isolated programmer is needed** | Loading over CAN: not designed |
+| k | The flash | W25Q32JV, 32 Mbit, with a programming header on the battery side (**replaced by a USB-C socket on 2026-11-28: entry 32**) | The channel starts by itself (the owner's choice). The header was at battery potential and needed an isolated programmer | Loading over CAN: not designed |
 | l | Encoders, limit switch, holding brake | Not drawn. Eight spare FPGA pins go to an expansion header, unprotected | Their parts are not chosen (questions.md, small item 24) | Draw them now with guessed parts |
 | m | Status lights | Three, on the FPGA's pull-low-only pins | Those pins suit little else. Row MkVI 13 was undecided | None |
 | n | Two FPGA pins left unused (2 and 23) | So that supply pins 1 and 24 can each have their capacitor right outside them | The layout's fan-out scheme needs the neighbouring pin free | Use them and put those capacitors further away |
 | o | The other FPGA capacitors | In the corners between the fans of tracks, about 5 mm from their pins | One-sided assembly and the fan-out scheme leave no nearer place. Further than a capacitor should be: recorded in STATUS.md | Parts on the back of the board (rule AA says one side) |
 | p | The watchdog and gate chips' package | DCT (0.65 mm pitch), on our own footprint from TI's land pattern | The smaller DCU package leaves exactly 0.2 mm between pads, the board's limit, with nothing in hand | DCU |
 | q | The board's length | 164 mm (was 154) | At 154 mm the FPGA sat against the isolation gap and its tracks could not all get out. **Cost: 10 mm, 6.5 cm2 a channel; four in a column become 224 by 260 mm** | A six-layer board; parts on the back |
-| r | 3.3 V under the current amplifiers | A strip of the third copper layer under the amplifiers is 3.3 V, not ground, joined to the main 3.3 V area along the top edge | With the 0.6 mm rule, 3.3 V as tracks boxed in one amplifier's output. **Cost: under that strip the tracks on the back have 3.3 V, not ground, as their neighbour** | Tracks, with the amplifiers moved apart |
+| r | 3.3 V under the current amplifiers | The top strip of the third copper layer (the supply layer), under the motor pads and the amplifiers, is 3.3 V where it was battery voltage, joined to the main 3.3 V area along the top edge. The ground layer above it is untouched | With the 0.6 mm rule, 3.3 V as tracks boxed in one amplifier's output. **Cost: 105 mm2 of motor-wire copper on the back now lies over the 3.3 V plane (measured 2026-11-28), so each switching edge pushes a little charge into the 3.3 V rail. Not simulated; the layer spacing is not chosen, so the size is not known** | Tracks, with the amplifiers moved apart; the strip cut back to the amplifiers only |
 | s | Every new chip's footprint | Drawn from its maker's own drawing (the owner: "We need to use the actual makers drawings!"), and checked pad by pad | KiCad's library footprints are somebody else's reading of the drawing | KiCad's, compared by eye |
 | t | Two makers give no land pattern | The FPGA (Lattice gives the package outline and general QFN advice) and the flash (Winbond gives the outline only): lands worked out from the outline, and said so | Nothing better exists from the maker | A flash from a maker who draws one |
 | u | Which FPGA pin carries which signal | Chosen by which side of the chip faces the part it talks to: switch commands left, converters and flash below, isolator right, driver and filters above | Shorter tracks, fewer crossings. No reference, design decision; any pin can be swapped in `circuit.py`'s `FPGA_IO` | Any other order |
@@ -641,8 +644,61 @@ FPGA block".
 
 **Not verified, and worth a look before a board is ordered:** how fast the 1.2 V regulator's output rises (Lattice
 gives a window, the regulator's datasheet no limits); the one-shot's output at power-up; the oscillator's pad 1
-(its land drawing prints no pad numbers); the FPGA's and the flash's lands (row t). All are listed in
+(its land drawing prints no pad numbers; the order was read again on 2026-11-28 from the two other drawings and
+agrees with KiCad's own footprint, which `check.py` now tests, but nobody has held the part); the FPGA's and the
+flash's lands (row t). All are listed in
 `datasheet-log.md` and `channel/landpatterns.md`.
+
+## 32. A USB-C socket for writing the flash and powering the logic (THE OWNER'S CHOICE, 2026-11-28)
+
+**What to take away:** the eight-pin programming header is gone. A USB-C socket on the battery side takes its
+place. One cable, with no battery connected, powers the 3.3 V rail and writes the FPGA's flash. While a cable is
+plugged in, the gate driver is held off in hardware.
+
+The owner asked for it on 2026-11-28: first "could we have a usbc for programming the fpga instead of header
+pins?", then "I sorta want the usb c to provide programming and power for the fpga + flash", and chose the plain,
+non-isolated way with a motor lock-out over an isolated one ("yes, go ahead with A"). This reverses "no USB-C" of
+the same day (decisions.md, 30) for programming only: commands still go over CAN.
+
+**The price of not isolating it.** With a cable and a battery both connected, the battery's negative is joined to
+the computer's ground. The lock-out stops the motor; it does not undo that join. Connect the cable with the battery
+unplugged where possible.
+
+The rows below are Claude's choices within that decision, for the owner to confirm. The circuit, with the reasons
+and the pages, is at the end of `channel/circuit.py`; the sources are in `datasheet-log.md`, "The USB block".
+
+| # | Decision | Chosen | Why | Also possible |
+|---|---|---|---|---|
+| a | The bridge chip (USB to the flash's four-wire link) | FTDI FT232HQ | The open-source tool `iceprog`, already in Ubuntu, drives it with no firmware of ours | FT2232H: a second channel that could be a serial port, in a larger package. A small microcontroller with open firmware: firmware to keep. Loading over CAN: needs a first programming anyway |
+| b | The bridge's supply | From the cable alone, by the chip's own regulator, as FTDI's "bus powered" figure | With no cable it has no power, draws nothing from the battery and makes no noise | From the board's 3.3 V rail: then its pins are never unpowered, but FTDI asks for 3.3 V at least on that input and the rail can be a little under |
+| c | Between the bridge and the flash | A resistor in each of the six lines (1 kohm; 2.2 kohm in the flash's data-out line) | On battery power the bridge is unpowered while the FPGA drives those lines; before `iceprog` takes hold of it, the bridge drives three of them itself. The resistors make both harmless. **What the bridge's pins do with no supply is not stated by FTDI: unverified** | A buffer chip that lets go when the cable is out: three or four more parts |
+| d | What the cable powers | The whole 3.3 V rail, through a second TLV733P regulator and a switch-over chip (TPS2116) that lets no current flow back into whichever supply is not in use | Every chip on 3.3 V then has its supply whenever its pins are driven. The owner asked for "the FPGA + flash"; powering only those two would have them drive unpowered converters and amplifiers | Only the FPGA's own rails |
+| e | Which supply wins when both are there | The cable's | Its threshold (2.8 V, within 2.58 to 3.02 V) sits well under the USB regulator's 3.25 V at least. The other way round, the threshold would have had to sit just under the gate driver's regulator, which is looser | The battery's |
+| f | The lock-out | A fifth condition on the gate driver's ENABLE: no 5 V on the socket. A divider, a Schmitt inverter, and the enable gates' spare AND gate | Plain logic that does not pass through the FPGA, like the other four. `failsafe.py` case 6 | Leave it to the FPGA; a rule in the manual only |
+| g | The programming header | Removed (the owner: "instead of header pins") | | Keep it as a second way in. **Cost of removing it: if the bridge chip does not work, there is no other way to write the flash** short of soldering wires |
+| h | The bridge's clock | Its own 12 MHz oscillator, the ECS part's 20 ppm grade | FTDI asks for 30 ppm; the FPGA's oscillator is a 50 ppm part on a rail that is off when it matters | A crystal and two capacitors; one better oscillator shared by both chips |
+| i | No memory chip for the bridge | The bridge starts as a serial port and `iceprog` switches it over | One part and a programming step fewer | An EEPROM: a name and serial number of our own, and pins that rest quiet from the start |
+| j | Protection | One four-diode part (TPD4E1U06) on D+, D- and the two CC contacts | A socket that hands touch | Nothing, as FTDI's figure for a soldered-in cable; a part that also guards the 5 V contact |
+| k | The socket | GCT USB4105, 16 contacts (USB 2.0 only), on the bottom edge under the FPGA, on KiCad's footprint checked against GCT's drawing | A common, well-drawn part | A 24-contact socket (not needed); a socket with no through-board shell tabs (less robust) |
+| l | The bridge's footprint | Ours, worked out from FTDI's package outline: FTDI gives no land pattern | As for the FPGA and the flash (31, row t) | The LQFP version of the chip: 9 x 9 mm with leads, easier to inspect, larger |
+| m | The status lights | Moved to the top right corner, right of the expansion header, 12 mm from the FPGA pins that drive them | The socket and the bridge took their place on the bottom edge. Moved along that edge to the left first: their tracks were then 80 mm long and one could not be routed | - |
+| n | Where the lock-out's divider stands | Right of the socket | In a row under the six resistors it closed the last way along the bottom strip on the front of the board, and two nets could not be routed | - |
+| o | The two USB data tracks | Laid by hand in `layout.py` (`usb_pair`), not by the router: the bridge is turned so its USB pins face the socket, a lane is kept clear between them, and the two tracks run side by side on the front with no change of layer | They carry 480 million bits a second. Left to the router they came out 37 and 49 mm long with three and six changes of layer; with the bridge turned but no lane kept, 17 and 33 mm, because the cable's 5 V took the lane. **Their impedance is still not controlled** (the board's layer spacing is not chosen) | Leave them to the router; a full-speed-only bridge (12 million bits a second), which would not care |
+| p | Which protection diode guards which line | D+ and D- on the first pair, CC2 on the diode above the data lane and CC1 on the one below | The four diodes are alike, and this way no track has to cross the data pair | Any other order |
+| q | The routers' model of a slot | An oval hole now counts as a circle of its long size, in both routers | The socket's shell has the board's first slots; a via had landed too close to one (0.15 mm by `check.py`'s measure, which takes the long size too) | - |
+| r | Eight signals changed places on the FPGA's right-hand side | The isolator's four signals (CAN in and out, the stop line, logic-lost) are now on the four lowest pins of that side (25 to 28), nearest the isolator; four expansion pins (X4 to X7) are on upper pins (31, 32, 34, 36), nearest the expansion header. The other way round before | The two groups used to pass each other along the whole side of the chip. With the USB block's tracks on the board the router three times ended with nets on that side that it could not place. All eight are plain pins of one bank, and the FPGA's pin file is written from `circuit.py`, so nothing else changes | Leave the pins and find room another way (a third copper layer for signals; parts on the back) |
+
+**What it cost** (features.md, row AG; the counts are in STATUS.md): 43 more parts, where Claude's estimate before
+reading the datasheets was 10 to 12; no more board area; four slots through the board for the socket's shell;
+the buck regulator's output now reaches the rail through a 40 milliohm switch; the bottom strip, which was the
+easy way across the board for slow signals, is full; 23 more parts have no name printed beside them (32 in all); two
+more supply pins are further than 4 mm from a capacitor (the switch-over's outputs).
+
+**Not verified:** the bridge's pins with no supply (row c); the gate driver with 3.3 V on its logic pins and no
+battery; the oscillator's output level against the bridge's stated minimum (0.04 V short, read strictly); the
+instant of switching between the two supplies; USB signal quality (the two data tracks are short but their
+impedance is not controlled); everything about a real cable and computer. None of it has been simulated: the
+checks are sums from datasheet figures (`channel/usbpower.py`, `channel/failsafe.py`).
 
 ## Not done
 
@@ -652,3 +708,154 @@ gives a window, the regulator's datasheet no limits); the one-shot's output at p
   TI's land patterns (MOSFET and gate driver: `channel/footprints.py`).
   The rest are still KiCad's; see `reviews/footprint-and-pin-review.md`.
 - **Part numbers for passives, connectors, the inductor and the diode.**
+
+## 33. Every remaining feature, and a larger FPGA (THE OWNER'S REQUEST, 2026-11-29)
+
+**What to take away:** the channel board now carries every feature still open in features.md, so that one board is a
+complete controller: its own battery fuse, switch and gentle start, a brake resistor's switch that works without the
+FPGA, a holding brake output, a hardware overcurrent trip, two encoder ports, Hall sensors, two limit switches, a
+strain-gauge input, a motion sensor, an identity chip, CAN protection and a tip connector. The FPGA is now a Lattice
+ECP5 with eight times the logic. The board grew from 164 x 65 mm to 180 x 124 mm.
+
+The owner's words, 2026-11-29: "please add all remaining features. It's okay if the board expands, we'll decide what to
+remove later. As you see fit, you can drastically re-arrange parts, choose parts, go online ... to accomplish our goal of
+having a highly precise motor controller with programmable fpga (I'm almost thinking we need more luts so that we can
+program more interesting features)". So every feature row below is marked decided in features.md by that request, and
+the owner means to prune later. **Every choice inside it is Claude's**, listed here to confirm or reverse. The circuit,
+with the pages, is in `channel/circuit.py` (the FPGA block and "THE FULL-FEATURE BLOCKS"); the documents are in
+`datasheet-log.md`, "The full-feature blocks"; the sums in `channel/blocks.py`, `failsafe.py` and `usbpower.py`.
+
+| # | Decision | Chosen | Why | Also possible |
+|---|---|---|---|---|
+| a | The FPGA | Lattice LFE5U-45F-6BG256C: 44k LUTs, 72 multipliers, 108 RAM blocks (iCE40UP5K: 5.3k, 8, 30) | The largest ECP5 in its 256-ball package; yosys, nextpnr-ecp5 and prjtrellis are in Ubuntu's archive. The trial design builds for it in about 6 % of the chip at over 110 MHz (36 MHz needed): a scratch build, not a check | The -25F on the same footprint, cheaper. The -85F is not made in this package. Gowin GW2A-18 in a 144-pin QFP (easier to route, less mature open tools); iCE40HX8K (no multipliers) |
+| b | Its package | 256-ball BGA, 0.8 mm pitch, on our own footprint with Lattice's 0.36 mm lands (KiCad's has 0.32) | The only ECP5 package a four-layer board can escape | Six layers would make the escape easy (row AC: cost is no limit), but every script assumes four |
+| c | How the balls escape | Signals on the outer three rings only; ring 0 straight out, ring 1 between ring-0 balls, ring 2 and in through a via in a diagonal gap and out on the back. 0.1 mm clearance inside the package (a rule area), vias 0.5/0.2 mm | All within the three fabricators' limits. Laid by `layout.py`, bga_fan_out | Via in pad, filled and capped |
+| d | Which ball does what | Inputs from other chips only on banks 0, 1 and 8 (the bottom rows, as turned); outputs on the sides | Lattice's left and right banks may pass up to 33 mA between a pair's pins while the core is not yet up (DS p52) | Series resistors on every input |
+| e | The FPGA's supplies | 3.3 V first, then 1.1 V and 2.5 V switched on by the 3.3 V regulator's power-good | Lattice's order for master SPI (DS p52, HC p13); the iCE40's was the reverse | A sequencer chip |
+| f | The 1.1 V core copper | An island on the back under the package's middle, reaching out to the 1.1 V regulator and the core's capacitors | The supply layer carries 3.3 V there | A split of the supply layer |
+| g | VCCAUX (2.5 V) | Two narrow strips on the supply layer from its two balls to vias outside the package | No room for a plane; 17 mA | - |
+| h | JTAG resistors | 10 kohm pull-ups (Lattice asks 4.7 kohm) and 470 ohm from the USB bridge | So the bridge still pulls a line to 0.15 V, and draws only 0.26 mA a line when unpowered | 4.7 kohm and 220 ohm |
+| i | Writing the flash | Through the FPGA's JTAG port by openFPGALoader (Ubuntu's archive), which replaces iceprog | The ECP5's flash pins are not reachable by the bridge as the iCE40's were | A direct SPI path with a multiplexer |
+| j | Chip-select pull-ups | 2.2 kohm (10 kohm before) | The ECP5 pulls its pins DOWN by up to 150 uA while it loads; 10 kohm would leave a chip select at 1.7 V, "selected" | - |
+| k | The battery entry | Littelfuse 0456050.DRSDE fuse (50 A, 80 V DC), SMBJ58A surge diode, a second 0.5 milliohm shunt, TI TPS48111 driving one CSD19536KTT as the switch (an IPB020N10N5LF since 2026-11-30, entry 34), and a second CSD19536KTT in the negative wire against a reversed battery (an IPB027N10N5 since 2026-11-30) | The TPS4811 cannot survive a reversed battery itself (its input pins only to -1 V, SW p7); 40 A fuses are too small once derated | Two back-to-back MOSFETs; a 60 A fuse (slower to clear a fault) |
+| l | Turning on and off | A push button (JST XH, 250 V, because battery voltage reaches it through 47 kohm) starts the switch; the FPGA holds it on through an AND gate whose output lets go with no supply; the FPGA lets go to turn off. Hold the button until the FPGA has loaded | Draws 43 uA from a full battery when off | A pushbutton controller chip (none found rated for 75 V) |
+| m | Spin to start (MkVI 5) | **Not done** | Needs a way to power the logic from the motor's own voltage | - |
+| n | The 12 V and 5 V supplies | TI LM5164 (100 V in) to 12 V, TPS62933 to 5 V; the gate driver's own regulator shut down | 12 V drives the new MOSFETs' gates; the old regulator gave 3.3 V at 350 mA, too little for an ECP5 | One regulator straight to 5 V, and 5 V gate drive |
+| o | USB power | The cable now feeds the 5 V rail, through a TPS2116, and everything below it | One switch-over for every logic rail | As before, 3.3 V only |
+| p | The brake resistor (row U) | Off the board, on two wire pads; a CSD19536KTT (an IPB027N10N5 since 2026-11-30, entry 34) switches it, a second one's body diode carries its inductance's current; on above 57.4 V, off below 55.4 V by a comparator, without the FPGA; the FPGA can also switch it | The resistor's size depends on the robot's mass and speed, not known | Resistors on the board (lesson 04: about 24 W at most) |
+| q | The holding brake (row Y) | A CSD19538Q3A switching the coil from VBUS, by PWM from the FPGA; the coil's voltage is set by the duty | No 24 V supply needed. **The FPGA's code must limit the duty, or a 24 V coil gets the full battery** | A 24 V regulator |
+| r | The hardware overcurrent trip (row 7) | Six comparators at +-80 A on the three filtered currents, latched until the FPGA re-arms it, a sixth condition on ENABLE | The gate driver's own trip cannot see 60 A on these shunts (lesson 08) | Without the latch: the trip would release as soon as the current fell |
+| s | Encoders (row P) | Two ports, each with three RS-422 receivers (A, B, Z/data) and one driver (clock, for SSI/BiSS absolute encoders); termination by a solder jumper, made at the factory; cut it for single-ended encoders | Covers incremental and absolute encoders, differential or not | A plain single-ended port |
+| t | Sensor supply (MkVI 4) | 5 V or 3.3 V chosen by the FPGA, switched on by it, limited to 0.5 to 0.6 A | - | Fixed 5 V |
+| u | Hall sensors and the motor's thermistor (row 9) | One six-pin connector, as the VESC's; open-collector Halls only (a Hall that drives 5 V would be clamped) | - | A level shifter |
+| v | Limit switches (row V) | Two, wired normally closed (a broken wire reads "at the limit") | Fail-safe | Normally open |
+| w | Force (row W) | TI ADS1220 (24 bits) reading a strain-gauge bridge ratiometrically; the 0 to 3.3 V input kept on the same connector | Precision: the owner's "highly precise" | An instrumentation amplifier into the existing converter |
+| x | Motion sensor (MkVI 9) | TDK ICM-42688-P on every channel board; the robot needs one, fitted where the board is rigid | A common, well-documented part | Bosch BMI088 |
+| y | Identity (row Z) | Microchip 24AA025E48, a factory-written unique 48-bit number, read by the FPGA, reported over CAN | - | A one-wire chip on its own wire |
+| z | CAN protection; the tip connector (row Q) | TI ESD2CAN24 at the connectors; the tip connector carries the logic side's 5 V, ground and the CAN pair: **a tip is one more CAN node** (Claude's reading) | - | Power for a tool from the battery |
+| aa | Connectors | JST GH, top entry, for the 5 V-class ports (1 A, 50 V); JST XH for anything at battery voltage (3 A, 250 V) | GH is rated only 50 V (GH p1) | Molex Micro-Fit |
+| ab | Expansion | Sixteen spare FPGA pins on a 2 x 10 header, each through 1 kohm | The side banks, see row d | - |
+| ac | The board | 180 x 150 mm (124 on the first try, too crowded for the router; 150 since 2026-11-29); the old board unchanged above y = 65 mm except the FPGA's and USB's blocks; the isolation gap moved 16 mm right | The owner allowed it to grow | - |
+
+**What it cost** (STATUS.md has the counts): 238 more parts (462 in all); the board 2.1 times the area; many more
+capacitors further than 4 mm from their pin (the FPGA's, which Lattice draws under the package; one-sided assembly
+forbids that); a 0.1 mm clearance inside the FPGA's package; the fuse wants copper (25 mm, 6 oz) the board does not have,
+or a measurement that it stays under 90 C (FUSE p3).
+
+**Not verified** (as listed in datasheet-log.md): the switch controller with braking current; the 1.1 V regulator's
+on-time; the latch's power-up state; the motion sensor's land pattern; the FPGA's working current; nothing simulated
+in this entry; nothing built.
+
+## 34. The MOSFETs: Infineon IPB027N10N5, for price and stock (THE OWNER'S CHOICE, 2026-11-30)
+
+- **Chosen by the owner:** "Switch the board to the IPB027N10N5", after the study in
+  [docs/research/mosfet-alternatives.md](../docs/research/mosfet-alternatives.md). It is a 100 V Infineon OptiMOS 5
+  part in a D2PAK (PG-TO263-3). LCSC listed it on 2026-11-30 at $4.08 each (10 or more) with 2,000 in stock; the
+  CSD19536KTT was $17.05 with 1 in stock (both prices for 10 or more). Ten on a board would cost about $130 less.
+- **Where:** the six in the bridge, the reverse-battery MOSFET, and the brake resistor's two: nine on a board, so
+  about $117 saved. **The battery switch is a different Infineon part** (see below), about $10 cheaper again.
+- **What it changes, from Infineon's data sheet (Rev. 2.4, 2017-07-11):**
+  - **Resistance:** 2.7 mΩ at most, against 2.4 (page 4). It rises 1.65 times by 125 °C, read from the "max" curve
+    of diagram 9 (page 8); TI's figure was 1.7.
+  - **Path to the case:** 0.6 °C/W at most, against 0.4 (page 3).
+  - **Gate charge:** 112 nC typical and 139 nC at most, against 118 and 153 (page 4).
+  - **Gate-to-drain charge (Qgd):** 23 nC, against 17.
+  - **Highest junction temperature:** 175 °C, the same (page 3).
+- **What the board's sums now say:**
+  - **The hottest case** is one MOSFET carrying 60 A with the motor held still. It settles at **110 °C**, against 102
+    (`channel/thermal.py`, sim/06). Our limit is 125 °C.
+  - **Less margin against the guesses.** Four assumed figures, each halved or doubled, now take that case over
+    125 °C, where two did before. They are the via plating, the insulating pad's thickness and its conductivity
+    (126 °C either way), and the frame's temperature.
+  - **Switching heat:** 3.0 W per half-bridge at 60 A, against 2.2 (Qgd).
+  - **The gate driver chip:** 114 °C at 20 kHz, against 117, because the gate charge is lower
+    (`channel/gatedrive.py`). It could now switch at up to about 30 kHz.
+  - **The driver's short-circuit setting (VDS_LVL)** goes from 0.4 to 0.5 V, register word 0x05 = 0x328 (sim/08,
+    `channel/firmware-notes.md`). The reason is the new part's higher resistance when hot, 5.7 mΩ at 175 °C: at
+    0.4 V the trip could come at 63 A, under the 66 A the motor may draw. At 0.5 V it trips between 79 A and 229 A.
+    TDRIVE, DEAD_TIME and the gate currents stay as they were.
+- **The battery switch could not be an IPB027N10N5.** It is held half on while the bus capacitors charge: about 1 A,
+  with up to 50 V across it, for about 30 ms (`channel/blocks.py`). The two parts' safe operating areas at 50 V, both
+  read by eye:
+
+  | | Held | For 10 ms |
+  |---|---|---|
+  | IPB027N10N5 (page 6, diagram 3) | about 0.3 A | about 0.9 A |
+  | CSD19536KTT (page 6) | about 2.6 A | about 5 A |
+
+  So the IPB027N10N5 cannot do this job as the board stands. The other ways were: slow the start to about 0.2 A, keep
+  the CSD19536KTT ($17, 1 in stock), or choose a part made to be held half on.
+- **The battery switch is Infineon's IPB020N10N5LF** (THE OWNER'S CHOICE, 2026-11-30), an "OptiMOS 5 Linear FET". It
+  was chosen from the parts compared in docs/research/mosfet-alternatives.md, "The battery switch". From its data
+  sheet (Rev. 2.1, 2017-02-16), compared with the CSD19536KTT:
+  - **Safe operating area at 50 V:** about 5.1 A held and 13.4 A for 10 ms (page 6, diagram 3). The CSD19536KTT
+    managed about 2.6 A held and 5 A for 10 ms.
+  - **Resistance:** 2.0 mΩ at most with 10 V on the gate (page 4), against 2.4.
+  - **Gate charge:** 195 nC typical, with no maximum given (page 4), against 153 at most. The bootstrap capacitor
+    must be at least that over 1 V (TPS4811 SLUSEE5E p31 eq. 20); the 1 µF fitted is. `blocks.py` now checks this.
+  - **Hottest allowed:** 150 °C (page 3), against 175.
+  - **Footprint:** the package drawing is the same document as the IPB027N10N5's (Z8B00003324, page 10), so it uses
+    the same footprint.
+  - **Price and stock:** LCSC lists $6.70 each (10 or more), 551 in stock; the CSD19536KTT was $17.05, with 1.
+  - **The check names the part.** `blocks.py` looks the switch up by its value in `circuit.py`, with each part's held
+    safe-area figure, so swapping it is judged again. `planted.py` swaps in an IPB027N10N5 to show the check fails.
+  - **Not checked:** the safe area with a hot case (the graphs are for 25 °C).
+- **A heat check for the battery entry's two MOSFETs** (the owner's request, 2026-11-30): `channel/switchheat.py`,
+  run by `check.py` with the vias and back copper it measures on the board. It covers the battery switch and the
+  reverse-battery MOSFET, which carry the whole battery current when fully on. The method is thermal.py's.
+  - **The current:** 30 A all day and 60 A for a few seconds (taken as steady), the figures the fuse is checked
+    against. The battery current is at most about 0.87 of the phase current's amplitude, so this is on the safe
+    side.
+  - **What it found: the board as it stood failed.** There were no vias under these two tabs: the vias joining the
+    battery entry's copper on the two faces were kept out of the parts' outlines. So the heat had to cross the
+    glass-epoxy under the tab, about 52 °C/W. At 30 A that gives about 200 °C (switch) and 267 °C (reverse MOSFET),
+    leaving out heat spreading to the vias outside the outlines.
+  - **The fix:** `layout.py` now puts the same 10 × 9 grid of filled and capped vias under both tabs (entry 28 covers
+    how they are made), into the copper areas on the back.
+  - **The result:** 60 °C and 88 °C for the switch at 30 A and 60 A, and 65 °C and 109 °C for the reverse MOSFET,
+    against our 125 °C limit. The back copper counted against the pad is capped at the bridge's 162 mm².
+  - **The cost:** 180 more filled vias, and the back copper under the two tabs can no longer carry tracks.
+  - **Also fixed on the way:** two of the vias joining the brake resistor's copper (net CHOP_D) had landed on two
+    resistors, R124 and R125. Those vias now keep clear of every other net's pad.
+  - **Not covered:** the parts beside them warming them; the frame warming; heat stores.
+- **The footprint** is new: `channel/footprints.py`, from Infineon's drawing on page 10. It is checked pad by pad in
+  `check.py` section 6.
+  - **Pads:** the tab pad is 9.4 × 10.8 mm (TI's 7.48 × 8.55), and the lead pads are 4.6 × 1.35 mm.
+  - **Paste (no reference, design decision):** Infineon gives no stencil, so the paste on the tab is a grid of
+    7 × 8 openings, about 61 % of the tab, near TI's 60.5 %.
+  - **Position (no reference, design decision):** the drawing gives no position along the leads. The tab's far edge
+    is put where TI's was, so the parts below the high-side tab did not move.
+- **What it cost on the board:**
+  - **The four battery capacitors** at the left moved 0.4 mm left (x = 14.9 to 14.5). Column A's wider tab
+    courtyard reached 0.29 mm into theirs.
+  - **The high-side row** moved 0.2 mm down: the land is 0.2 mm longer.
+  - **The vias under each bridge MOSFET stay at 90** (10 by 9), as `thermal.py` assumes. A full grid under the
+    larger tab (143) would reach past the copper islands on the back.
+  - **TI's D2PAK footprint is no longer used on the board.** It stays in the library, still written by
+    `footprints.py`.
+- **Not verified:**
+  - Nothing is measured.
+  - The resistance and safe-area curves were read off the drawn pages.
+  - The datasheet is LCSC's copy of Infineon's, not one fetched from infineon.com.
+  - Gate charge, Qgd and Qrr are "defined by design, not subject to production test" (pages 4 and 5).
+  - Charge to threshold is not in a table; lesson 08 reads it from diagram 14.

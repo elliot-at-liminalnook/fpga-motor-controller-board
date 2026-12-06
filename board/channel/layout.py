@@ -38,6 +38,7 @@ sys.path.insert(0, str(HERE / "../../sim/baseline_vesc6/changes"))
 import pcbnew  # noqa: E402
 
 import boardlib  # noqa: E402
+import footprints  # noqa: E402   (the D2PAK's sizes, for the floor plan)
 import circuit  # noqa: E402
 from boardlib import Router, add_footprint, add_zone, rectangle  # noqa: E402
 
@@ -71,8 +72,11 @@ MM = pcbnew.FromMM
 # stacked take 32 mm of a column where two 5 x 6 mm parts took 16.
 # 154 mm wide until 2026-11-28. The FPGA (decisions.md, 30) needs a clear ring about 20 mm square for the fan of tracks
 # that leaves it; the strip that was free was 17 mm tall. So the board is 10 mm wider and the barrier moved with it.
-W, H = 164.0, 65.0                 # board size, mm
-BARRIER_X = (143.0, 146.0)         # the isolation gap: no copper on any layer between these
+# 180 by 150 mm since 2026-11-29 (124 on the first try: too crowded for the router): the full-feature blocks (decisions.md, 33) fill a new band under the old board, which ended
+# at H0, and a 16 mm strip added left of the isolation gap, which moved right with the logic side. Everything placed above H0 is where it was, except the FPGA's block (an ECP5 now) and the USB block.
+W, H = 180.0, 150.0                # board size, mm
+H0 = 65.0                          # the old board's bottom edge
+BARRIER_X = (159.0, 162.0)         # the isolation gap: no copper on any layer between these (143 to 146 until 2026-11-29)
 COLUMN_X = {"A": 27.0, "B": 39.0, "C": 51.0}     # one half-bridge per column
 # Each column, from the top edge down (decisions.md, 25 and 29): the motor pad, the current amplifier, the shunt (in the
 # motor wire), the low-side MOSFET's ground vias, the low-side MOSFET, the high-side MOSFET, the bus capacitors, and the
@@ -82,21 +86,43 @@ COLUMN_X = {"A": 27.0, "B": 39.0, "C": 51.0}     # one half-bridge per column
 #   Both MOSFETs lie with their leads up and their tab (the drain) down. The high-side MOSFET's source lead (PH_x) then
 # sits right under the low-side MOSFET's tab (also PH_x), and front copper joins the two directly.
 Y_MOTOR, Y_AMP, Y_SHUNT = 6.5, 11.5, 17.7
-# The D2PAK footprint's origin is the package centre line of TI's drawing (footprints.py): leads 6.9 mm one way, tab
-# centre 3.4 mm the other. Turned leads-up: leads from y - 8.81 to y - 4.99, tab from y - 0.34 to y + 7.14.
+# The D2PAK footprint (Infineon's PG-TO263-3 since 2026-11-30, decisions.md 34) keeps the frame of TI's KTT0002A before
+# it (footprints.py): the tab's far edge 7.14 mm one way, the lead lands' far ends 16.15 - 7.14 = 9.01 mm the other.
+# Turned leads-up: leads from y - 9.01 to y - 4.41, tab from y - 2.26 to y + 7.14. (TI's: leads to y - 8.81, tab
+# from y - 0.34.)
 # Y_LOW puts the low-side leads just under the shunt's ground vias; Y_HIGH puts the high-side leads 0.6 mm under the
 # low-side tab, where the two parts' courtyards just clear each other.
+TAB_FAR = footprints.IFX_D2PAK_FAR                               # 7.14
+LEAD_FAR = footprints.IFX_D2PAK_SPAN - footprints.IFX_D2PAK_FAR  # 9.01
 Y_LOW = 34.0
-Y_HIGH = Y_LOW + 7.14 + 0.6 + 8.81
+Y_HIGH = Y_LOW + TAB_FAR + 0.6 + LEAD_FAR
 Y_CAP = Y_HIGH + 10.0              # the bus capacitors, just under the high-side tab (which ends at Y_HIGH + 7.14)
 # Where the bulk capacitors sit (centres, mm). Each can's footprint keeps 13.3 x 11 mm clear, so none fits between
 # half-bridge columns 12 mm apart. Four stack in the strip between the battery pads and column A, from the bottom up;
 # two sit right of column C, side by side along the supply band.
-BULK_SPOTS = [(14.9, 59.0), (14.9, 47.9), (14.9, 36.8), (14.9, 25.7), (63.3, 57.6), (78.0, 57.6)]   # the sixth: the owner, 2026-11-28 (decisions.md, 23)
-FPGA = (130.5, 21.0)                # the FPGA, right of the sensing block, where the three isolators used to be
+# The four at the left moved from x = 14.9 to 14.5 on 2026-11-30: Infineon's D2PAK land (decisions.md, 34) is 10.8 mm wide,
+# 2.25 more than TI's, and column A's courtyard then reached 0.29 mm into theirs.
+BULK_SPOTS = [(14.5, 59.0), (14.5, 47.9), (14.5, 36.8), (14.5, 25.7), (63.3, 57.6), (78.0, 57.6)]   # the sixth: the owner, 2026-11-28 (decisions.md, 23)
+# The FPGA (an ECP5 in a 14 mm ball grid since 2026-11-29), turned half way round: row A, its inputs, faces down towards
+# the connectors; column 16, its outputs to the gate driver and converters, faces left; column 1 faces right.
+FPGA = (121.0, 72.0)
+BGA_TURN = 180
+USB_SOCKET = (96.0, H - 3.675)      # the USB-C socket: GCT's drawing puts the board's edge 3.675 mm below the footprint's origin
+USB_BRIDGE = (USB_SOCKET[0] - 17.8, USB_SOCKET[1] - 7.725)   # the bridge, as placed relative to the socket on 2026-11-28
 DRIVER = (72.0, 34.0)               # level with the gap between the low-side gate pins (y 27) and the high-side ones (y 43)
 AMP_STRIP = (57.4, 13.1, 3.0)       # 3.3 V on In2.Cu left of this x and above this y, joined along the top edge above the third figure
-PLANES = ["GND", "GND_F", "VBUS", "+3V3", "+5V_F"]   # nets carried by a whole layer
+PLANES = ["GND", "GND_F", "VBUS", "+3V3", "+5V_F", "+1V1"]   # nets carried by a whole layer (+1V1: an island on the back, bga_copper)
+# THE FPGA'S BALL GRID (2026-11-29). Inside the package the board's 0.2 mm clearance leaves no room between balls (0.44 mm
+# apart), so a rule area there allows 0.1 mm (written into the rules by write_rules: within JLCPCB's 0.09, PCBWay's 0.1 and
+# MacroFab's 0.076 mm, docs/reference/fabricators). Vias there are 0.5 mm with a 0.2 mm hole: PCBWay's 0.15 mm ring.
+BGA_ROWS = "ABCDEFGHJKLMNPRT"      # I, O, Q and S are skipped (Lattice FPGA-DS-02053 p99)
+BGA_VIA, BGA_DRILL, BGA_TRACK = 0.5, 0.2, 0.15
+BGA_REACH = 8.4                    # mm from the package's centre where the escape tracks end (the package is 14 mm across)
+BGA_GAP = 0.1                      # clearance inside the rule area
+# Past BGA_REACH the escapes fan out: over FAN_LEN they bend away from the package's middle until their ends are FAN_SPREAD
+# times as far apart (0.8 mm, from 0.4: the two outer rings' escapes alternate along each edge). At 0.4 mm apart the router,
+# which needs 0.4 mm for one track and its gap, reached almost none of them (2026-11-29, 114 connections left).
+FAN_LEN, FAN_SPREAD = 4.0, 2.0
 WIDE = 0.4                          # mm, for gate drive and power-ish signals
 # How far the plane copper on the two inner layers stays back from a via or pin of another net, in mm.
 # Every via and through-hole pin passes through both planes, so each one needs a hole in them (an
@@ -127,7 +153,7 @@ MOT_VIAS = [([-1.2, -0.4, 0.4, 1.2, 2.4, 3.2], Y_SHUNT - d) for d in (2.3, 3.1, 
 # assumed (10 x 12 mm). Between the low-side island and the supply island below it, under the high-side leads, the
 # back is left bare for tracks crossing the columns (CORRIDOR).
 ISLAND_HALF = 4.6
-CORRIDOR = (Y_LOW + 7.14 + 0.6, Y_HIGH - 4.0)
+CORRIDOR = (Y_LOW + TAB_FAR + 0.6, Y_HIGH - 4.0)
 SIGNAL = 0.2                        # mm, for everything else
 
 
@@ -136,8 +162,13 @@ SIGNAL = 0.2                        # mm, for everything else
 # DRIVER_LOCAL: the gate driver's own low-voltage nets, which reach no logic chip, and ground: the rule does not
 # apply between these and battery voltage. Everything else counts as logic. Names may hold ? (any one character).
 HV_GAP = 0.6
-HV_NETS = ["VBUS", "PH_?", "MOT_?", "GH_?", "SNS_?_?", "VCP", "CPH", "CPL", "BUCK_SW", "BUCK_BST"]
-DRIVER_LOCAL = ["GND", "GND_F", "GL_?", "VGLS", "DVDD", "BUCK_VCC", "BUCK_RCL", "BUCK_RT", "unconnected-*"]
+HV_NETS = ["VBUS", "PH_?", "MOT_?", "GH_?", "SNS_?_?", "VCP", "CPH", "CPL", "BUCK_SW", "BUCK_BST",
+           # since 2026-11-29: the battery entry, the brakes and the 12 V regulator's switching side
+           "BATT_?", "ISNS_?", "SW_VS", "SW_CSP", "SW_ISCP", "SW_GATE", "SW_PU", "SW_BST", "SW_SLEW", "REV_GATE", "BTN_HI", "BTN_LO",
+           "CHOP_D", "BRAKE_LO", "BK12_SW", "BK12_BST", "BK12_RA", "OV_MID"]   # (not SW_EN, SW_INP, SW_IWRN, SW_TMR: under 5 V)
+DRIVER_LOCAL = ["GND", "GND_F", "GL_?", "VGLS", "DVDD", "BUCK_VCC", "BUCK_RCL", "BUCK_RT", "unconnected-*",
+                # since 2026-11-29: 12 V gate drive and the 12 V regulator's own pins, which reach no logic chip
+                "CHOP_G", "CHOP_OUT", "BRAKE_G", "BK12_RON", "BK12_FB"]
 
 
 def is_hv(net):
@@ -155,12 +186,21 @@ def write_rules():
         "# low-voltage nets (which reach no logic chip). Two pads of one part are left out: the part's own pin spacing wins.\n"
         "(rule \"battery voltage to logic\"\n"
         f"  (condition \"{any_of('A', HV_NETS)} && !{any_of('B', HV_NETS + DRIVER_LOCAL)} && !(A.Type == 'Pad' && B.Type == 'Pad')\")\n"
-        f"  (constraint clearance (min {HV_GAP}mm)))\n")
+        f"  (constraint clearance (min {HV_GAP}mm)))\n"
+        "# Inside the FPGA's ball grid (the rule area named BGA, drawn by layout.py), 0.1 mm: decisions.md, 33.\n"
+        "(rule \"FPGA ball grid\"\n"
+        "  (condition \"A.intersectsArea('BGA') && B.intersectsArea('BGA')\")\n"
+        f"  (constraint clearance (min {BGA_GAP}mm)))\n")
 
 
 def is_wide(net):
     """Nets where current flows in the track itself. The driver's connections to PH_ only sense a voltage."""
-    return net.startswith(("GH_", "GL_", "VGLS", "VCP", "CP", "BUCK_SW", "BUCK_L"))
+    return net.startswith(("GH_", "GL_", "VGLS", "VCP", "CP", "BUCK_SW", "BUCK_L")) or net in SUPPLY_TRACKS
+
+
+# Supplies that have no plane and so travel in a track, since the USB block (2026-11-28). 0.4 mm of 35 um copper is
+# about 1.2 milliohm per mm: +3V3_USB's 60 mm from the bottom edge to the switch-over is 0.07 ohm, 7 mV at 100 mA.
+SUPPLY_TRACKS = ("USB_VBUS", "+5V_USB", "+3V3_FT", "+12V", "+5V_BUCK", "+5V", "SENS_RAW", "+V_SENS", "+2V5", "+2V5_AUX", "BRIDGE_EXC")   # since 2026-11-29 the new rails too
 
 
 # KiCad's footprint reader, found once and kept. Looking it up afresh for every part sometimes
@@ -198,6 +238,10 @@ class Layout:
         settings = self.board.GetDesignSettings()
         settings.m_TrackMinWidth, settings.m_ViasMinSize, settings.m_MinThroughDrill = MM(0.15), MM(0.4), MM(0.2)
         settings.m_HoleToHoleMin, settings.m_CopperEdgeClearance = MM(0.5), MM(0.3)
+        # Copper keeps 0.25 mm from every drilled hole, as kicad/channel.kicad_pro says. Not set here until 2026-11-28:
+        # a new board in memory has 0, and the copper areas were poured right up to the USB socket's two locating
+        # holes, the first holes on this board with no copper ring of their own.
+        settings.m_HoleClearance = MM(0.25)
         default = settings.m_NetSettings.GetDefaultNetclass()
         default.SetClearance(MM(0.2)); default.SetTrackWidth(MM(SIGNAL)); default.SetViaDiameter(MM(0.6)); default.SetViaDrill(MM(0.3))
         pcbnew.KIID.SeedGenerator(7)       # every new item gets the same id on every run, so the board file is repeatable
@@ -214,6 +258,7 @@ class Layout:
         self.problems = []
         self.leads = []        # (net, line) of every track laid outward from a pin before routing: fan-outs, and lead-outs in retry
         self.hidden = []       # parts whose printed name found no free place and is not printed
+        self.bga_vias = {}     # net -> [((row, column) of the gap, (x, y))] of the FPGA's supply vias (bga_fan_out)
 
     # ---------------------------------------------------------- placing
     def ref_of(self, group, note):
@@ -296,8 +341,7 @@ class Layout:
     def place_all(self):
         refs = {(g, n): r for r, (g, n, _) in self.notes.items()}
         # --- power stage
-        self.put(refs["power", "BUS +"], 5.4, H - 6.5)
-        self.put(refs["power", "BUS -"], 5.4, H - 14.0)
+        # The battery's two wire pads: since 2026-11-29 at the bottom of the new band, beside the battery entry (place_new).
         bulk = [r for r, (g, n, _) in self.notes.items() if n.startswith("bulk capacitor")]
         for r, (bx, by) in zip(bulk, BULK_SPOTS, strict=True):
             self.put_with(r, bx, by, "VBUS", "left", (0, 180))
@@ -326,12 +370,9 @@ class Layout:
         # already over the 4 mm limit and is still on the recorded list); its ground via came in from 2.9 to 0.8 mm.
         spots = {  # note -> (x, y, angle), relative to the driver. Far enough out to clear the fan of tracks around it.
             "CVGLS": (-12.5, -7.0, 0), "CSW, charge pump": (-12.5, -4.6, 0), "CVM1": (-8.5, -9.5, 0), "CVCP": (-12.5, 0.2, 0),
-            "CVM2": (-13.5, -11.5, 0), "CDVDD": (-2.5, -13.5, 90), "CVCC": (2.5, -13.5, 90), "CBST": (5.0, -13.5, 90),
-            "sets on-time, about 100 kHz": (7.5, -13.5, 90), "current-limit off-time": (10.0, -13.5, 90),
-            "feedback, lower": (12.5, -13.5, 90), "feedback, upper": (15.0, -13.5, 90),
-            "CIN": (-1.0, -19.5, 0), "DSW": (6.0, -19.5, 0), "LSW": (15.5, -20.5, 0),
-            "ripple resistor: the regulator needs ripple to work, the 3.3 V rail does not want it": (21.5, -15.5, 90),
-            "COUT": (24.4, -19.5, 90), "pull-up, open-drain output": (15.0, 0.0, 0),
+            "CVM2": (-13.5, -11.5, 0), "CDVDD": (-2.5, -13.5, 90), "CVCC": (2.5, -13.5, 90),
+            # (the regulator's other parts are gone since 2026-11-29: it is shut down, circuit.py)
+            "CIN": (-1.0, -19.5, 0), "pull-up, open-drain output": (15.0, 0.0, 0),
             "pull-up, the driver's data output is open-drain": (15.0, -2.5, 0), "pull-down: off unless told otherwise": (15.0, -5.0, 0),
         }
         for note, (ox, oy, angle) in spots.items():
@@ -395,60 +436,26 @@ class Layout:
             self.put(r, 94.0, 35.0 + i * 6.6, 0)
         for note, (sx, sy, angle) in special.items():
             self.put(refs["sense", note], sx, sy, angle)
-        # --- the FPGA and what serves it (2026-11-28)
-        fx, fy = FPGA
-        fpga = refs["fpga", "the FPGA"]
-        self.put(fpga, fx, fy, 0)
-        # Capacitors. The tracks leaving the chip fan out and end 7.15 mm from its centre (fan_out), and need room
-        # beyond that to go on or change layer, so nothing else stands within about 8.5 mm. put_beside can put a
-        # capacitor right outside a pin only at the end of a row, which two supply pins are: 1 and 24 (24's also
-        # serves pin 22 beside it, on the same rail). The other 100 nF ones stand in the corners between the fans,
-        # about 5 mm from their pins, and the 4.7 uF ones beyond the ring. Further than a capacitor should be:
-        # recorded in STATUS.md.
-        def cap(pin, size):
-            return next(r for r, (g, n, _) in self.notes.items() if n.startswith(f"FPGA pin {pin} (") and n.endswith(size))
-        for pin in ("1", "24"):
-            self.put_beside(cap(pin, "100n"), fpga, pin)
-        at = {  # note or ref -> (x, y, angle), absolute. 0603 parts are 3.0 x 1.5 mm lying (angle 0), 1.5 x 3.0 standing (90).
-            cap("5", "100n"): (fx - 6.6, fy - 7.0, 0), cap("33", "100n"): (fx + 6.2, fy - 6.4, 0), cap("29", "100n"): (fx + 7.0, fy + 6.7, 0),
-            cap("30", "100n"): (fx + 9.9, fy + 0.3, 90), cap("22", "100n"): (fx - 7.0, fy + 6.9, 0),
-            cap("1", "4.7u"): (fx - 7.5, fy - 9.6, 0), cap("5", "4.7u"): (fx - 10.4, fy - 1.0, 90), cap("22", "4.7u"): (fx - 10.4, fy + 3.0, 90),
-            cap("33", "4.7u"): (fx + 10.6, fy - 3.5, 90), cap("30", "4.7u"): (fx + 10.6, fy + 3.9, 90),
-            cap("29", "4.7u"): (fx + 7.5, fy + 9.6, 0), cap("24", "4.7u"): (fx + 3.5, fy + 9.6, 0),
-            "PLL supply filter": (fx + 10.6, fy + 7.6, 90),
-            "12 MHz oscillator": (fx + 9.9, fy - 8.7, 0), "oscillator decoupling": (fx + 9.9, fy - 12.4, 0),
-            # The flash, below the FPGA, beside the pins that read it. Each pull-up stands beside the flash pin it
-            # serves (1 and 3 on its left, 6 and 7 on its right), and the FPGA's reset and "loaded" pull-ups beside the
-            # FPGA's own pins 7 and 8. In one row under the flash, as first placed, two of these nets found no way through.
-            "configuration flash": (131.5, 35.2, 0), "flash decoupling": (138.0, 33.3, 90),
-            "pull-up: flash chip select": (124.9, 33.4, 90), "pull-up: flash pin 3": (124.9, 36.6, 90),
-            "pull-up: flash clock": (138.0, 36.5, 90), "pull-up: flash pin 7": (139.9, 36.5, 90),
-            "pull-up: FPGA reset": (121.0, 28.6, 90), "pull-up: FPGA loaded": (119.1, 28.6, 90),
-            "holds the FPGA in reset about 1 ms after its supply rises": (121.0, 31.8, 90),
-            # the 1.2 V regulator and the switch that follows it, below the flash, 15 mm from the FPGA's supply pins.
-            # In the strip along the bottom edge, as first placed, 1.2 V had 30 mm to come and found no way (2026-11-28).
-            "1.2 V regulator for the FPGA core": (131.0, 42.0, 0), "1.2 V regulator, input capacitor": (128.0, 42.2, 90),
-            "1.2 V regulator, output capacitor": (133.9, 42.0, 90),
-            "switch: 3.3 V to the FPGA once 1.2 V is up": (139.0, 42.0, 0), "switch, input capacitor": (135.9, 42.0, 90),
-            "switch, sets how fast +3V3_FPGA rises": (139.0, 39.2, 0),
-            # the two enable gates under the row of pull-downs; watchdog and delay in a column below them, between the
-            # sixth bulk capacitor and the regulator
-            # (each gate chip's capacitor lies just above its supply pin, pin 8 at the top right)
+        # --- the FPGA and what serves it: since 2026-11-29 an ECP5 (place_fpga), and the full-feature blocks (place_new)
+        self.place_fpga(refs)
+        # the enable gates under the row of pull-downs; watchdog and delay in a column below them, between the sixth bulk
+        # capacitor and the regulator (each gate chip's capacitor lies just above its supply pin, pin 8 at the top right)
+        at = {
             "enable gates 2": (82.0, 46.1, 0), "enable gates 2 decoupling": (83.0, 43.4, 0),
             "enable gates 1": (88.2, 46.1, 0), "enable gates 1 decoupling": (89.2, 43.4, 0),
             "watchdog": (90.0, 52.2, 0), "watchdog time, resistor": (86.5, 52.2, 90), "watchdog decoupling": (93.5, 52.2, 90),
             "watchdog time, capacitor": (90.0, 55.0, 0),
             "logic-lost delay, Schmitt inverter": (90.0, 58.4, 0), "logic-lost delay, resistor": (86.5, 58.4, 90),
             "Schmitt inverter decoupling": (93.5, 58.4, 90), "logic-lost delay, capacitor": (90.0, 61.4, 0),
-            # status lights and their resistors, along the bottom edge
-            "status light RUN, resistor": (122.0, 61.5, 90), "status light RUN": (123.9, 61.5, 90),
-            "status light FAULT, resistor": (125.8, 61.5, 90), "status light FAULT": (127.7, 61.5, 90),
-            "status light LINK, resistor": (129.6, 61.5, 90), "status light LINK": (131.5, 61.5, 90),
-            # the two headers: expansion along the top edge above the FPGA, programming in the bottom strip
-            "expansion header": (123.5, 6.5, 90), "programming header": (114.0, 50.5, 0),
+            # the expansion header along the top edge, where the old FPGA was; its sixteen series resistors in a row under it
+            "expansion header": (134.0, 6.5, 90),
         }
         for key, (x, y, angle) in at.items():
             self.put(key if key in self.parts else refs["fpga", key], x, y, angle)
+        for i in range(16):
+            self.put(refs["fpga", f"expansion pin {i}, series"], 121.5 + 1.65 * i, 11.6, 90)
+        self.place_usb(refs)
+        self.place_new(refs)
         # pull-downs on the six switch commands and the enable request: a row between the gate driver and the FPGA
         downs = [r for r, (g, n, _) in self.notes.items() if g == "fpga" and n.startswith("pull-down: ")]
         for i, r in enumerate(downs):
@@ -481,6 +488,246 @@ class Layout:
         if missing:
             raise RuntimeError(f"not placed: {sorted(missing)}")
 
+    def courtyard(self, ref):
+        """(width, height) of a placed part's courtyard, mm."""
+        fp = self.placed[ref]
+        fp.BuildCourtyardCaches()
+        box = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+        return mm(box.GetWidth()), mm(box.GetHeight())
+
+    def pack(self, refs, x0, y0, x1, gap=0.8, angle=0, upright=False):
+        """Place parts left to right in rows inside x0..x1 from y0 down, each beside the last by its courtyard, the
+        order kept (circuit.py lists each chip before its own capacitors and resistors, so they land beside it). For the
+        many small parts of the full-feature blocks (2026-11-29), whose exact places matter less than the board's room.
+        Returns the y under the last row."""
+        x, y, row = x0, y0, 0.0
+        for ref in refs:
+            two_pads = len([q for q in self.parts[ref]["pads"] if q]) <= 2
+            fp = self.put(ref, 0, 0, 90 if upright and two_pads else angle)   # upright: two-pad parts stand, so more fit in a row
+            w, h = self.courtyard(ref)
+            if x + w > x1 and x > x0:
+                x, y, row = x0, y + row + gap, 0.0
+            fp.BuildCourtyardCaches()
+            box = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+            ox, oy = mm(box.GetX()), mm(box.GetY())         # the courtyard's corner relative to the part's origin (at 0, 0)
+            fp.SetPosition(boardlib.pt(x - ox, y - oy))
+            x, row = x + w + gap, max(row, h)
+        return y + row
+
+    def chips_first(self, refs):
+        """The same parts, re-ordered for pack(): every part with more than two pads, each with the "decoupling" parts that
+        follow it in circuit.py, then everything else. Rows of chips and rows of small parts then pack tighter."""
+        chips, rest, last = [], [], None
+        for ref in refs:
+            if len([q for q in self.parts[ref]["pads"] if q]) > 2:
+                chips.append(ref)
+                last = ref
+            elif last and "decoupling" in self.notes[ref][1]:
+                chips.append(ref)
+            else:
+                rest.append(ref)
+        return chips + rest
+
+    def group(self, group, exclude=()):
+        """Every part of a circuit group not yet placed, in circuit.py's order, less any whose note is in `exclude`."""
+        return [r for r, (g, n, _) in self.notes.items() if g == group and r not in self.placed and n not in exclude]
+
+    def place_fpga(self, refs):
+        """The ECP5 (2026-11-29). Its decoupling capacitors stand in four groups at the package's corners, where fewest
+        tracks leave it; Lattice draws them under the package, which one-sided assembly does not allow (recorded with the
+        other capacitors further than 4 mm from their pin). The flash and the configuration resistors are above it, by
+        the configuration balls (rows N to T, at the top as turned); the oscillator below it, by its ball A7."""
+        fx, fy = FPGA
+        fpga = refs["fpga", "the FPGA"]
+        self.put(fpga, fx, fy, BGA_TURN)
+        caps = [r for r, (g, n, _) in self.notes.items() if g == "fpga" and n.startswith(("FPGA ball", "FPGA core", "FPGA bank", "FPGA VCCAUX"))]
+        core = [r for r in caps if "(VCC)" in self.notes[r][1] or self.notes[r][1].startswith("FPGA core")]
+        aux = [r for r in caps if "VCCAUX" in self.notes[r][1]] + [refs["fpga", "ferrite bead, FPGA VCCAUX"]]
+        io = [r for r in caps if r not in core and r not in aux]
+        # Clear of the escapes' fans, which end about 12.4 mm out from the middle (bga_fan_out): in the corners beyond them.
+        self.pack(core, fx - 19.5, fy + 13.5, fx - 12.5)          # bottom left: the core, beside the 1.1 V copper (bga_copper)
+        self.pack(aux, fx + 13.5, fy + 13.5, fx + 20.0)           # bottom right
+        self.pack(io[:10], fx - 24.0, fy - 16.0, fx - 13.5)       # top left and top right: the I/O banks
+        self.pack(io[10:], fx + 13.5, fy - 16.0, fx + 20.0)
+        # above: the flash, then its resistors and the configuration and JTAG resistors in rows
+        self.put(refs["fpga", "configuration flash"], fx, fy - 17.0, 0)
+        self.put(refs["fpga", "flash decoupling"], fx + 6.8, fy - 17.0, 90)
+        config = [r for r, (g, n, _) in self.notes.items() if g == "fpga" and (n.startswith(("pull-up: ", "pull-down: JTAG", "series resistor, flash"))
+                  and not n.endswith("while the FPGA is not driving"))]
+        # in two rows left of the flash and one short row right of it: above them are the converters' capacitors, to the
+        # right the isolator's resistors, and below them the ends of the escapes' fans (about 12.4 mm from the middle)
+        self.pack(config[:12], fx - 20.0, fy - 25.0, fx - 3.8, angle=90)
+        self.pack(config[12:], fx + 7.5, fy - 22.0, fx + 12.5, angle=90)
+        # below: the oscillator and its supply filter, under ball A7
+        ox = fx + 1.2
+        self.put(refs["fpga", "12 MHz oscillator"], ox, fy + 14.5, 0)
+        self.pack([refs["fpga", n] for n in ("ferrite bead, FPGA oscillator", "oscillator decoupling", "oscillator decoupling, 1u")], ox + 2.5, fy + 13.5, ox + 9.0, angle=90)
+        # status lights: right of the package, by the balls that drive them (column 1, as turned)
+        for i, name in enumerate(("RUN", "FAULT", "LINK")):
+            self.put_with(refs["fpga", f"status light {name}, resistor"], fx + 15.5 + 1.6 * i, fy - 1.0, "+3V3", "top", (90, 270))
+            self.put_with(refs["fpga", f"status light {name}"], fx + 15.5 + 1.6 * i, fy + 2.2, f"LED_{name}", "bottom", (90, 270))
+
+    def place_new(self, refs):
+        """The full-feature blocks (2026-11-29), in the band under the old board (y from H0 down). From the left: the battery
+        entry; the brake resistor's switch and the holding brake; the 12 V and 5 V regulators; the 3.3, 1.1 and 2.5 V ones
+        beside the FPGA; under the FPGA the sensors' chips; along the bottom the connectors. The trip comparators go where
+        the old FPGA was, near the current readings. The big parts are placed one by one; the small ones are packed."""
+        r = lambda group, note: refs[group, note]
+        # ---- the battery entry: a column at the left, top to bottom the switch MOSFET (its source lead up into the battery
+        # strip of the old board), the shunt, the fuse, then the battery's + pad; the reverse MOSFET and the - pad beside it
+        self.put_with(r("entry", "battery switch"), 9.0, H0 + 14.0, "VBUS", "top", (90, 270))
+        self.put_with(r("entry", "battery current shunt"), 9.0, H0 + 27.0, "BATT_S", "top", (90, 270))
+        self.put_with(r("entry", "battery fuse"), 9.0, H0 + 39.5, "BATT_F", "top", (90, 270))
+        self.put(r("power", "BUS +"), 9.0, H0 + 52.0)
+        self.put_with(r("entry", "reverse-battery MOSFET"), 30.0, H0 + 40.0, "GND", "top", (90, 270))
+        self.put(r("power", "BUS -"), 30.0, H0 + 52.0)
+        self.put(r("entry", "input surge diode"), 19.5, H0 + 27.0, 90)
+        # The switch controller stands on its own, its sense pins (17 to 20, turned to face left) towards the shunt, with
+        # room round it for the short tracks that lead its 0.5 mm pins out (fan_out): packed among its resistors, two of
+        # those tracks ran into a resistor's pad (2026-11-29).
+        self.put(r("entry", "battery switch controller"), 20.0, H0 + 35.0, 180)
+        self.pack(self.group("entry", exclude=("power button connector",)), 16.5, H0 + 3.0, 40.0, upright=True)
+        self.put(r("entry", "power button connector"), 43.0, H - 7.0, 0)
+        # ---- the brake resistor's switch: two MOSFETs, the resistor's two pads, the gate driver; then the holding brake
+        self.put_with(r("chopper", "chopper MOSFET"), 49.0, H0 + 12.5, "GND", "top", (90, 270))
+        self.put_with(r("chopper", "chopper freewheel (body diode)"), 49.0, H0 + 30.5, "CHOP_D", "top", (90, 270))
+        self.put(r("chopper", "brake resistor +"), 60.0, H0 + 32.0)
+        self.put(r("chopper", "brake resistor -"), 60.0, H0 + 24.0)
+        self.put(r("chopper", "holding brake connector"), 58.0, H - 7.0, 0)
+        self.put(r("chopper", "holding brake MOSFET"), 60.0, H - 22.0, 0)
+        self.put(r("chopper", "holding brake flyback diode"), 60.0, H - 17.5, 0)
+        small = self.group("chopper", exclude=("chopper OR gate", "over-voltage, Schmitt inverter", "chopper OR gate decoupling",
+                                              "over-voltage inverter decoupling", "over-voltage reference, upper", "over-voltage reference, lower",
+                                              "over-voltage hysteresis", "pull-up: over-voltage comparator", "bus over-voltage divider, lower",
+                                              "bus over-voltage filter", "pull-down: chopper off unless the FPGA asks"))
+        self.pack(small, 56.5, H0 + 3.0, 75.5, upright=True)
+        # ---- the 12 V and 5 V regulators, then the 5 V switch-over, along the top of the band
+        self.put(r("supply", "12 V regulator"), 82.0, H0 + 5.5, 0)
+        self.put(r("supply", "12 V regulator inductor"), 82.0, H0 + 14.5, 0)
+        below12 = self.pack([x for x in self.group("supply") if self.notes[x][1].startswith("12 V")], 76.0, H0 + 20.0, 90.0, upright=True)
+        self.put(r("supply", "5 V regulator"), 95.0, H0 + 4.0, 0)
+        self.put(r("supply", "5 V regulator inductor"), 95.0, H0 + 12.0, 0)
+        below5 = self.pack([x for x in self.group("supply") if self.notes[x][1].startswith("5 V")], 90.5, H0 + 17.0, 101.0, upright=True)
+        # ---- 3.3, 1.1 and 2.5 V: below and left of the FPGA, by its 1.1 V copper
+        # 3.3 V and 2.5 V feed planes, so they may stand further off: in the strip between the brake resistor's pads and the
+        # 12 V regulator. 1.1 V feeds the FPGA's core alone and stays near it, under the 5 V regulator.
+        one = [x for x in self.group("supply") if self.notes[x][1].startswith("1.1 V")]
+        self.pack(self.chips_first(one), 90.5, below5 + 0.5, 101.0, upright=True)
+        self.pack(self.chips_first([x for x in self.group("supply") if not self.notes[x][1].startswith("sensor")]), 63.5, H0 + 42.0, 79.0, upright=True)
+        # ---- the trip: where the old FPGA was, by the current readings
+        trip = self.group("trip") + [r("chopper", n) for n in ("over-voltage reference, upper", "over-voltage reference, lower", "over-voltage hysteresis",
+                                                                 "pull-up: over-voltage comparator", "bus over-voltage divider, lower", "bus over-voltage filter",
+                                                                 "over-voltage, Schmitt inverter", "over-voltage inverter decoupling", "chopper OR gate",
+                                                                 "chopper OR gate decoupling", "pull-down: chopper off unless the FPGA asks")]
+        self.pack([x for x in trip if x not in self.placed], 133.0, 15.0, 157.5, upright=True)
+        # ---- the sensors' connectors in two rows along the bottom right, their chips between them and the FPGA
+        self.put(r("sensors", "force sensor connector"), 116.5, H - 4.5, 0)
+        self.put(r("encoder", "encoder 1 connector"), 132.5, H - 4.5, 0)
+        self.put(r("encoder", "encoder 2 connector"), 150.0, H - 4.5, 0)
+        self.put(r("encoder", "limit switch connector"), 127.0, H - 13.5, 0)
+        self.put(r("encoder", "Hall sensor connector"), 142.0, H - 13.5, 0)
+        conn = ("encoder 1 connector", "encoder 2 connector", "Hall sensor connector", "limit switch connector")
+        sensors = self.group("sensors") + [x for x in self.group("supply") if self.notes[x][1].startswith("sensor")] + self.group("encoder", exclude=conn)
+        self.pack(self.chips_first(sensors), 109.5, FPGA[1] + 19.5, 158.0, upright=True)
+        # ---- the logic side: CAN protection by the connectors, the tip connector below them
+        self.put(r("logic", "CAN protection diodes"), W - 8.0, 13.5, 0)
+        self.put(r("logic", "tip connector"), W - 8.5, 75.0, 90)
+
+    def place_usb(self, refs):
+        """The USB block (2026-11-28), in the strip along the bottom edge where the programming header was: the socket
+        at the edge, the bridge chip to its left, the bridge's small parts round it. The supply switch-over stands
+        beside the regulator's output capacitor at the top of the board, where the 3.3 V rail begins.
+
+        What decides the arrangement is the pair of USB data tracks (D+ and D-). They carry 480 million bits a second
+        and want to be short, the same length, side by side, and to cross nothing. So the bridge is turned half way
+        round, which puts its USB pins (1 to 12) on the right, facing the socket, and a lane 1.6 mm wide is kept
+        clear on the front of the board from those pins to the socket's contacts (USB_LANE). Every part beside the
+        lane is above it or below it, on the side its own pin is on. As first placed (the bridge a quarter turn
+        further, its USB pins along the top) the two tracks came out 37 and 49 mm long with three and six changes
+        of layer.
+        The bridge's flash pins (13 to 20) are then along the top, and its supply pins (37 to 48) along the bottom,
+        with their capacitors in a row under them."""
+        bx, by = USB_BRIDGE
+        bridge = refs["usb", "USB bridge"]
+        self.put(bridge, bx, by, 180)
+        # The two supply pins that end a row and have no used pin beside them get their capacitor right outside.
+        for pin in ("12", "24"):
+            self.put_beside(refs["usb", f"bridge pin {pin} (VCCIO), 100n"], bridge, pin)
+        sx, sy = USB_SOCKET
+        for note, x, net in (  # the row under the bridge: upright, each with its supply pad at the top, under its pin's track
+                ("bridge VCCA, 100n", -4.9, "FT_VCCA"), ("bridge VCORE, 100n", -3.4, "FT_VCORE"), ("bridge VCCD, 100n", -1.9, "+3V3_FT"),
+                ("bridge VREGIN, 100n", -0.4, "+5V_USB"), ("pull-up: bridge reads an empty memory", 1.1, "FT_EEDATA"),
+                ("bridge pin 46 (VCCIO), 100n", 2.8, "+3V3_FT")):
+            self.put_with(refs["usb", note], bx + x, by + 8.7, net, "top", (90, 270))
+        for note, x, net in (  # the row above the bridge: the four resistors to the FPGA's JTAG pins, bridge side down
+                ("bridge to FPGA: JTAG mode", 0.8, "FT_TMS"), ("bridge to FPGA: JTAG data from the FPGA", 2.7, "FT_TDO"),
+                ("bridge to FPGA: JTAG data to the FPGA", 4.6, "FT_TDI"), ("bridge to FPGA: JTAG clock", 6.5, "FT_TCK")):
+            # 2.6 mm above the ends of the bridge's fan-out tracks. At 1.6 mm, as first placed, the five tracks had one
+            # 0.35 mm strip to sort themselves out in, and one found no way (2026-11-28).
+            self.put_with(refs["usb", note], bx + x, by - 8.6, net, "bottom", (90, 270))
+        at = {  # note -> (x, y, angle), absolute
+            "USB-C socket": (sx, sy, 0),
+            # right of the bridge, above the lane: the VPLL parts. Below it: the reference resistor, the VPHY parts, the
+            # bead and capacitor on the cable's 5 V, and the oscillator.
+            "ferrite bead, bridge VPLL": (bx + 7.4, by - 2.6, 90), "bridge VPLL, 100n": (bx + 9.3, by - 2.6, 90),
+            "bridge current reference": (bx + 7.4, by + 2.6, 90), "bridge VPHY, 100n": (bx + 7.4, by + 5.8, 90),
+            "ferrite bead, bridge VPHY": (bx + 9.3, by + 5.8, 90),
+            "ferrite bead, USB 5 V": (bx + 11.3, by + 2.6, 90), "at the socket, as FTDI's figure": (bx + 11.3, by + 5.9, 90),
+            "12 MHz oscillator, bridge": (bx + 6.4, by + 8.8, 0), "bridge oscillator decoupling": (bx + 9.8, by + 9.0, 0),
+            # left of the bridge: the two larger supply capacitors, the reset pull-up and the sixth resistor to the flash
+            "bridge VCCD, 4.7u": (bx - 6.2, by - 1.0, 90), "bridge VREGIN, 4.7u": (bx - 8.5, by - 1.0, 90),
+            "pull-up: bridge reset": (bx - 7.8, by + 3.0, 0),
+            # above the socket. The protection diodes straddle the lane, turned so that their D+ pad is above it and
+            # their D- pad below, as the two tracks lie. The regulator stands right of where the tracks turn down.
+            # Its two CC pads are at its left: CC1 on the lower one and its resistor below the lane, CC2 on the upper one
+            # and its resistor above, because CC1's contact is left of the data contacts and CC2's right of them.
+            "USB protection diodes": (sx - 2.4, by, 270), "CC1 pull-down: asks the computer for 5 V": (bx + 9.3, by + 2.6, 90),
+            "CC2 pull-down: asks the computer for 5 V": (sx - 1.5, sy - 11.4, 0),
+
+            # the lock-out: inverter and its capacitor at the left, towards the enable gates. Its divider and filter stand
+            # right of the socket, where the cable's 5 V is. (In a row at the left, as first placed, they closed the
+            # last way along the bottom strip on the front, and two nets found no way: 2026-11-28.)
+            "USB lock-out, Schmitt inverter": (sx + 9.0, sy - 9.0, 0), "USB lock-out inverter decoupling": (sx + 9.0, sy - 11.8, 0),
+            "USB present, upper": (sx + 6.6, sy - 0.8, 90), "USB present, lower": (sx + 8.3, sy - 0.8, 90), "USB present, filter": (sx + 10.0, sy - 0.8, 90),
+        }
+        for note, (x, y, angle) in at.items():
+            self.put(refs["usb", note], x, y, angle)
+
+    def usb_pair(self, router):
+        """Lay the two USB data tracks by hand, before anything else can take their lane (see place_usb).
+
+        From the ends of the bridge's fan-out tracks they run side by side, 0.65 mm apart centre to centre, straight
+        to the right between the two rows of the protection part's pads, turn down together and end on the socket's
+        contacts. The socket has each of them twice, interleaved (D-, D+, D-, D+ from the left). D+ reaches its
+        second contact by a link above the row of contacts, D- by a link below it, under the socket's body, so
+        neither crosses the other and neither changes layer. A stub 0.4 mm long joins each to its protection diode.
+        Left to the router, the cable's 5 V took this lane and D+ went round by the back: 33 mm and four vias
+        against 17 mm and two (2026-11-28). The track width and spacing are the board's ordinary ones: the pair's
+        impedance is not controlled."""
+        bx, by = USB_BRIDGE
+        sx, sy = USB_SOCKET
+        bridge = self.ref_of("usb", "USB bridge")
+        row = sy - 3.68                                      # the middle of the socket's row of contacts: 3.68 mm above the footprint's origin
+        diode = sx - 2.4 + 0.95                              # the protection part's two data pads, one above the lane and one below
+        (px, py), (mx, my) = self.fan[(bridge, "7")][0], self.fan[(bridge, "6")][0]
+        # The lane's two lines, 0.325 mm either side of the bridge's middle. The fan-out ends may sit a little off them
+        # (plan_around moves the ends along to make room for pin 12's capacitor): a short slanted piece brings each in.
+        top, bottom = by - 0.325, by + 0.325
+        if abs(py - top) > 0.5 or abs(my - bottom) > 0.5 or py >= my or abs(px - mx) > 0.01:
+            raise RuntimeError(f"the USB bridge's D+ and D- fan-out ends are at {px:.3f}, {py:.3f} and {mx:.3f}, {my:.3f}: not where usb_pair expects them")
+        before, router.width = router.width, SIGNAL
+        f = "F.Cu"
+        router.lay("USB_DP", [(f, px, py), (f, px + 0.2, py), (f, px + 0.2 + abs(py - top), top)], label="USB D+, from its fan-out end into the lane")
+        router.lay("USB_DM", [(f, mx, my), (f, mx + 0.2, my), (f, mx + 0.2 + abs(my - bottom), bottom)], label="USB D-, from its fan-out end into the lane")
+        px, py, mx, my = px + 0.2 + abs(py - top), top, mx + 0.2 + abs(my - bottom), bottom
+        router.lay("USB_DP", [(f, px, py), (f, sx - 0.9, py), (f, sx - 0.25, py + 0.65), (f, sx - 0.25, row)], label="USB D+, bridge to socket contact A6")
+        router.lay("USB_DP", [(f, sx - 0.25, row - 1.075), (f, sx + 0.75, row - 1.075), (f, sx + 0.75, row)], label="USB D+, link above the contacts to B6")
+        router.lay("USB_DP", [(f, diode, py), (f, diode, py - 0.6)], label="USB D+ to its protection diode")
+        router.lay("USB_DM", [(f, mx, my), (f, sx - 1.075, my), (f, sx - 0.75, my + 0.325), (f, sx - 0.75, row)], label="USB D-, bridge to socket contact B7")
+        router.lay("USB_DM", [(f, sx - 0.75, row), (f, sx - 0.75, row + 1.125), (f, sx + 0.25, row + 1.125), (f, sx + 0.25, row)], label="USB D-, link below the contacts to A7")
+        router.lay("USB_DM", [(f, diode, my), (f, diode, my + 0.6)], label="USB D- to its protection diode")
+        router.width = before
+
     # ---------------------------------------------------------- copper areas
     def power_copper(self):
         b = self.board
@@ -503,25 +750,31 @@ class Layout:
         # boxed in an amplifier's output. The strip joins the main 3.3 V plane along the top edge.
         add_zone(b, "VBUS", ["In2.Cu"], [(0.5, AMP_STRIP[1] + 0.6), (AMP_STRIP[0] + 0.6, AMP_STRIP[1] + 0.6), (AMP_STRIP[0] + 0.6, AMP_STRIP[2] + 0.6),
                                          (84.0, AMP_STRIP[2] + 0.6), (84.0, 14.5 + s), (77.0, 14.5 + s), (77.0, 21.0 + s), (70.0, 21.0 + s), (70.0, 28.0 + s),
-                                         (58.0, 28.0 + s), (58.0, 50.0), (85.0, 50.0), (85.0, H - 0.5), (0.5, H - 0.5)], priority=1, clearance=HV_GAP)
-        add_zone(b, "+3V3", ["In2.Cu"], [(0.5, 0.5), (left, 0.5), (left, H - 0.5), (85.6, H - 0.5), (85.6, 49.4), (58.6, 49.4), (58.6, 28.6 + s), (70.6, 28.6 + s),
+                                         (58.0, 28.0 + s), (58.0, 50.0), (85.0, 50.0), (85.0, H0 + 12.0), (63.0, H0 + 12.0), (63.0, H - 5.0), (42.0, H - 5.0),
+                                         (42.0, H0 + 1.0), (16.0, H0 + 1.0), (16.0, H - 0.5), (0.5, H - 0.5)], priority=1, clearance=HV_GAP)
+        # Since 2026-11-29 the battery entry's logic (the switch controller's flags, the power-hold gate, the button's
+        # inverter) stands at x 16 to 42: it has 3.3 V under it, joined to the main 3.3 V by a strip along the bottom edge
+        # under the brake area. Before, those pads were fed by 3.3 V tracks that wound past battery-voltage copper.
+        add_zone(b, "+3V3", ["In2.Cu"], [(16.6, H0 + 1.6), (41.4, H0 + 1.6), (41.4, H - 4.4), (64.0, H - 4.4), (64.0, H - 0.5), (16.6, H - 0.5)],
+                 priority=1, clearance=HV_GAP)
+        add_zone(b, "+3V3", ["In2.Cu"], [(0.5, 0.5), (left, 0.5), (left, H - 0.5), (63.6, H - 0.5), (63.6, H0 + 12.6), (85.6, H0 + 12.6), (85.6, 49.4), (58.6, 49.4), (58.6, 28.6 + s), (70.6, 28.6 + s),
                                          (70.6, 21.6 + s), (77.6, 21.6 + s), (77.6, 15.1 + s), (84.6, 15.1 + s), (84.6, AMP_STRIP[2]),
                                          (AMP_STRIP[0], AMP_STRIP[2]), (AMP_STRIP[0], AMP_STRIP[1]), (0.5, AMP_STRIP[1])], priority=1, clearance=PLANE_GAP)
         add_zone(b, "+5V_F", ["In2.Cu"], rectangle(right, 0.5, W - 0.5, H - 0.5), priority=1, clearance=PLANE_GAP)
         # battery supply on the front: a band along the bottom, over the high-side tabs and the bus capacitors' supply
         # pads, and a strip up the left to the bulk capacitors. The strip is 12 mm wide (x 2 to 14) so that it takes in
-        # the supply pad of each of the four cans at x = 14.9. The band reaches right to take in the fifth can's.
+        # the supply pad of each of the four cans at x = 14.5. The band reaches right to take in the fifth can's.
         xs = sorted(COLUMN_X.values())
         band_top, band_bottom = Y_HIGH - 0.8, Y_CAP - 0.8
         fifth = BULK_SPOTS[-1][0] - 2.4      # (the last can's supply pad: the sixth, since 2026-11-28)
         add_zone(b, "VBUS", ["F.Cu"], [(2.0, 21.0), (14.0, 21.0), (14.0, band_top), (fifth, band_top), (fifth, band_bottom),
-                                       (14.0, band_bottom), (14.0, H - 2.5), (2.0, H - 2.5)], priority=2, clearance=HV_GAP)
+                                       (14.0, band_bottom), (14.0, H0 + 9.0), (2.0, H0 + 9.0)], priority=2, clearance=HV_GAP)   # down to the battery switch's source
         # heat island on the back under all three high-side tabs, one piece; above it the corridor (see CORRIDOR)
         add_zone(b, "VBUS", ["B.Cu"], rectangle(xs[0] - ISLAND_HALF - 0.9, CORRIDOR[1], xs[-1] + ISLAND_HALF + 0.9, band_bottom + 0.4), priority=2, clearance=HV_GAP)
         for r in [r for r, (g, n, _) in self.notes.items() if n.startswith("bulk capacitor")]:
             self.bulk_vias(r)
         for p, x in COLUMN_X.items():
-            lead = Y_LOW - 8.81                  # top of the low-side leads
+            lead = Y_LOW - LEAD_FAR              # top of the low-side leads
             # Low-side source to ground: the source lead (left) and the 20 vias above it. A corner is cut out at the
             # bottom right, where the gate lead is, so the gate can be reached from the right.
             # It starts 0.6 mm below the shunt's phase-node area. At 0.5 mm, exactly the areas' clearance, the two pours
@@ -560,6 +813,118 @@ class Layout:
             self.via_grid("GND", x, [(SOURCE_VIAS[0], y) for y in SOURCE_VIAS[1]])
             self.via_grid(f"PH_{p}", x, PH_VIAS)
             self.via_grid(f"MOT_{p}", x, MOT_VIAS)
+        self.bga_copper()
+        self.entry_copper()
+
+    def bga_copper(self):
+        """Copper for the FPGA's ball grid (2026-11-29). A rule area named BGA, where the clearance is 0.1 mm (write_rules);
+        the two inner planes again inside it with that clearance and 0.09 mm least width, so that they reach between the
+        vias of the grid; and the 1.1 V core supply as an island on the back: under the package's middle, where its
+        supply balls are, and out to the left and down to the 1.1 V regulator and the core's capacitors. Its shape is
+        the one plane_reaches answers for."""
+        b = self.board
+        fx, fy = FPGA
+        area = pcbnew.ZONE(b)
+        area.SetIsRuleArea(True)
+        area.SetZoneName("BGA")
+        area.SetDoNotAllowCopperPour(False); area.SetDoNotAllowTracks(False); area.SetDoNotAllowVias(False)
+        area.SetDoNotAllowPads(False); area.SetDoNotAllowFootprints(False)
+        layers = pcbnew.LSET()
+        for name in ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu"):
+            layers.AddLayer(b.GetLayerID(name))
+        area.SetLayerSet(layers)
+        outline = area.Outline()
+        outline.NewOutline()
+        for px, py in ((fx - 8.7, fy - 8.7), (fx + 8.7, fy - 8.7), (fx + 8.7, fy + 8.7), (fx - 8.7, fy + 8.7)):
+            outline.Append(MM(px), MM(py))
+        b.Add(area)
+        for net, layer in (("GND", "In1.Cu"), ("+3V3", "In2.Cu")):
+            z = add_zone(b, net, [layer], rectangle(fx - 7.6, fy - 7.6, fx + 7.6, fy + 7.6), priority=3, clearance=BGA_GAP)
+            z.SetMinThickness(MM(0.09))
+        z = add_zone(b, "+1V1", ["B.Cu"], rectangle(fx - 2.6, fy - 2.6, fx + 3.4, fy + 2.6), priority=4, clearance=BGA_GAP)
+        z.SetMinThickness(MM(0.09))
+        z = add_zone(b, "+1V1", ["B.Cu"], rectangle(fx - 6.0, fy + 0.6, fx - 2.0, fy + 2.4), priority=5, clearance=BGA_GAP)   # distinct priorities: KiCad
+        z.SetMinThickness(MM(0.09))
+        # outside the package: a strip on along the same line to x = 111, then the area down to the regulator and the capacitors
+        add_zone(b, "+1V1", ["B.Cu"], [(fx - 5.6, fy + 0.6), (fx - 5.6, fy + 2.4), (111.0, fy + 2.4), (111.0, 99.0), (90.5, 99.0), (90.5, fy + 0.6)],
+                 priority=6, clearance=PLANE_GAP)
+
+    def aux_strips(self, router):
+        """The FPGA's 2.5 V auxiliary supply (VCCAUX, balls G11 and L7) has no plane: from each ball's via a strip of copper
+        on the supply layer runs along the line of balls (where the inner layers have no vias) to a via outside the
+        package, which the router then joins to the ferrite bead. The strip narrows to 0.1 mm where it passes between two
+        vias of the grid: VCCAUX draws 17 mA typical (FPGA-DS-02012 p54)."""
+        at = self.bga_at
+        fpga = self.ref_of("fpga", "the FPGA")
+        level = 7                                            # each strip's piece its own priority: KiCad rejects equal ones that overlap
+        for (vr, vc), (vx, vy) in self.bga_vias.get("+2V5_AUX", []):
+            r, c = vr - 0.5, vc - 0.5
+            reach, axis, step = min((r, "r", -1), (15 - r, "r", 1), (c, "c", -1), (15 - c, "c", 1))
+            out = BGA_REACH / 0.8 + 7.5 + 2.0 if step > 0 else 7.5 - BGA_REACH / 0.8 - 2.0
+            line = [(vr, vc), (vr, c) if axis == "r" else (r, vc), (out, c) if axis == "r" else (r, out)]
+            pts = [at(*q) for q in line]
+            for (x0, y0), (x1, y1) in zip(pts, pts[1:]):
+                add_zone(self.board, "+2V5_AUX", ["In2.Cu"], rectangle(min(x0, x1) - 0.3, min(y0, y1) - 0.3, max(x0, x1) + 0.3, max(y0, y1) + 0.3),
+                         priority=level, clearance=BGA_GAP).SetMinThickness(MM(0.09))
+                level += 1
+            ex, ey = pts[-1]
+            router.via_at("+2V5_AUX", ex, ey)
+            ball = f"{BGA_ROWS[int(round(r))]}{int(round(c)) + 1}"
+            self.joined.discard((fpga, ball))
+            self.fan[(fpga, ball)] = ((ex, ey), [(vx, vy), (ex, ey)])
+
+    def entry_copper(self):
+        """The battery entry's and the brake resistor's copper (2026-11-29): each high-current net as an area on the front
+        and the back around the pads it joins, worked out from where those pads are, with vias between the two faces."""
+        b = self.board
+        def pads_of(net, refs):
+            out = []
+            for ref in refs:
+                for pad in self.placed[ref].Pads():
+                    if pad.GetNetname() == net:
+                        bb = pad.GetBoundingBox()
+                        out.append((mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom())))
+            return out
+        def hull(boxes, grow):
+            return rectangle(min(q[0] for q in boxes) - grow, min(q[1] for q in boxes) - grow, max(q[2] for q in boxes) + grow, max(q[3] for q in boxes) + grow)
+        r = lambda g, n: self.ref_of(g, n)
+        for net, refs, grow in (("BATT_P", (r("power", "BUS +"), r("entry", "battery fuse")), 0.3),
+                                ("BATT_F", (r("entry", "battery fuse"), r("entry", "battery current shunt")), 0.3),
+                                ("BATT_S", (r("entry", "battery current shunt"), r("entry", "battery switch")), 0.3),
+                                ("BATT_N", (r("power", "BUS -"), r("entry", "reverse-battery MOSFET")), 0.3),
+                                ("CHOP_D", (r("chopper", "chopper MOSFET"), r("chopper", "chopper freewheel (body diode)"), r("chopper", "brake resistor -")), 0.3)):
+            boxes = pads_of(net, refs)
+            corners = hull(boxes, grow)
+            for layer in ("F.Cu", "B.Cu"):
+                add_zone(b, net, [layer], corners, priority=3, clearance=HV_GAP)
+            # vias between the two faces, on a 1.2 mm grid over the area's middle, where no pad is
+            x0, y0 = corners[0]; x1, y1 = corners[2]
+            found = b.FindNet(net)
+            ys = [y0 + 1.0 + 1.2 * k for k in range(int((y1 - y0 - 2.0) / 1.2) + 1)]
+            xs = [x0 + 1.0 + 1.2 * k for k in range(int((x1 - x0 - 2.0) / 1.2) + 1)]
+            # (2026-11-30: also clear of every other net's pad, by the via's 0.3 mm radius and HV_GAP. Two of CHOP_D's vias had
+            # landed on resistors R124 and R125, packed beside the brake resistor's switch.)
+            others = [(mm(bb.GetLeft()), mm(bb.GetTop()), mm(bb.GetRight()), mm(bb.GetBottom()))
+                      for fp in b.GetFootprints() for pad in fp.Pads() if pad.GetNetname() != net
+                      for bb in [pad.GetBoundingBox()]]
+            keep = 0.3 + HV_GAP
+            for vx in xs:
+                for vy in ys:
+                    if any(q[0] - 0.6 < vx < q[2] + 0.6 and q[1] - 0.6 < vy < q[3] + 0.6 for q in boxes):
+                        continue
+                    if any(fp.HitTest(boardlib.pt(vx, vy)) for fp in (self.placed[x] for x in refs)):
+                        continue
+                    if any(q[0] - keep < vx < q[2] + keep and q[1] - keep < vy < q[3] + keep for q in others):
+                        continue
+                    v = pcbnew.PCB_VIA(b)
+                    v.SetPosition(boardlib.pt(vx, vy)); v.SetViaType(pcbnew.VIATYPE_THROUGH); v.SetLayerPair(pcbnew.F_Cu, pcbnew.B_Cu)
+                    v.SetWidth(pcbnew.F_Cu, MM(0.6)); v.SetDrill(MM(0.3)); v.SetNet(found)
+                    b.Add(v)
+        # Heat vias under the battery entry's two MOSFETs, as under the bridge's (thermal_vias: 10 by 9, filled and capped,
+        # decisions.md 28), into the back copper areas just drawn. Added 2026-11-30 with switchheat.py: with none, all their
+        # heat had to cross the glass-epoxy under the tab, about 52 C/W, and 30 A would have taken them to about 200 C.
+        for group, note in (("entry", "battery switch"), ("entry", "reverse-battery MOSFET")):
+            self.thermal_vias(r(group, note))
 
     def bulk_vias(self, ref, across=0.8, out=1.95, width=0.6):
         """Four vias for each pad of a bulk capacitor, down to its plane (supply on In2.Cu, ground on In1.Cu).
@@ -663,6 +1028,11 @@ class Layout:
         # The outermost vias' 0.6 mm copper rings stay just inside the pad (centres 0.32 mm in from its edge).
         x0, y0, x1, y1 = mm(box.GetLeft()) + 0.32, mm(box.GetTop()) + 0.32, mm(box.GetRight()) - 0.32, mm(box.GetBottom()) - 0.32
         nx, ny = int((x1 - x0) / pitch) + 1, int((y1 - y0) / pitch) + 1
+        # At most 10 by 9 (90), as under TI's smaller tab until 2026-11-30: thermal.py is worked for 90, and a full grid
+        # under Infineon's 10.8 mm tab (13 by 11) would reach past the copper islands on the back (2 x ISLAND_HALF wide).
+        long_side, short_side = (0, 1) if nx >= ny else (1, 0)
+        caps = [0, 0]; caps[long_side], caps[short_side] = 10, 9
+        nx, ny = min(nx, caps[0]), min(ny, caps[1])
         for i in range(nx):
             for j in range(ny):
                 v = pcbnew.PCB_VIA(self.board)
@@ -876,7 +1246,8 @@ class Layout:
                 neg = negotiate.Negotiator(
                     self.board, ["F.Cu", "B.Cu"], width=SIGNAL, clearance=0.2, via=0.6, drill=0.3, pitch=pitch, via_cost=20.0,
                     layer_cost={"F.Cu": 1.0, "B.Cu": 1.3}, free_nets=("GND", "GND_F"), plane_layers=("In1.Cu", "In2.Cu"),
-                    blocks=[(BARRIER_X[0] - 0.3, 0, BARRIER_X[1] + 0.3, H), (0, 0, W, 1.2), (0, H - 1.2, W, H), (0, 0, 1.2, H), (W - 1.2, 0, W, H)],
+                    blocks=[(BARRIER_X[0] - 0.3, 0, BARRIER_X[1] + 0.3, H), (0, 0, W, 1.2), (0, H - 1.2, W, H), (0, 0, 1.2, H), (W - 1.2, 0, W, H),
+                            (FPGA[0] - 7.4, FPGA[1] - 7.4, FPGA[0] + 7.4, FPGA[1] + 7.4)],      # the FPGA's ball grid (bga_fan_out)
                     edge_clearance=0.3, hole_clearance=0.25, hole_gap=0.5, min_width=SIGNAL, pair_rule=(HV_NETS, DRIVER_LOCAL, HV_GAP))
                 neg.net_width = {n: WIDE for n in nets if is_wide(n)}
                 neg.penalty = self.no_plane_penalty(neg)
@@ -885,7 +1256,7 @@ class Layout:
                     pieces = self.islands(neg, net)
                     if len(pieces) > 1:
                         todo[net] = pieces
-                result = neg.run(todo, rounds=80, time_limit=600)   # 40 until 2026-11-28: the FPGA block needed 25 to 40 and once did not settle
+                result = neg.run(todo, rounds=120, time_limit=10800 if name == "logic nets" else 800)   # 3 hours for the logic since 2026-11-29: 237 nets on a board 2.5 times the size, about 130 s a round   # 40 until 2026-11-28: the FPGA block needed 25 to 40 and once did not settle; 80 until the USB block (117 nets where there were 90) four times ended with two nets still in conflict
                 left = len(result["clashing"]) + result["no_path"]
                 print(f"  negotiated routing, {name}, on the {pitch} mm grid: {len(todo)} nets, {result['rounds']} rounds, "
                       f"{len(result['clashing'])} nets still in conflict, {result['no_path']} connections with no path, {time.time() - began:.0f} s"
@@ -936,15 +1307,21 @@ class Layout:
             made += 1
         print(f"  {made} battery-voltage vias and pins pass through or beside the 3.3 V plane: the plane cleared {HV_GAP} mm round each", flush=True)
 
-    @staticmethod
-    def widen_hv(router):
+    def widen_hv(self, router):
         """The helper router (plane vias, repairs, stitching) keeps one clearance, 0.2 mm, from everything. So that it
         too keeps HV_GAP from copper at battery voltage, that copper is made to look HV_GAP - 0.2 mm larger to it."""
         grow, out = HV_GAP - 0.2, []
+        # Pads too, since 2026-11-29, but only those of parts with no logic pin at all (every pad at battery voltage, a
+        # gate driver's own net or ground: the brake resistor's MOSFETs, the 12 V regulator, wire pads). On a part with a
+        # logic pin beside a battery pin (the amplifiers) the helper router must still be able to reach the logic pin.
+        def all_hv(fp):
+            return all(not p.GetNetname() or is_hv(p.GetNetname()) or any(fnmatch.fnmatchcase(p.GetNetname(), q) for q in DRIVER_LOCAL) for p in fp.Pads())
+        wide_pads = {(round(mm(p.GetBoundingBox().GetLeft()), 3), round(mm(p.GetBoundingBox().GetTop()), 3))
+                     for fp in self.placed.values() if all_hv(fp) for p in fp.Pads() if p.GetNetname() and is_hv(p.GetNetname())}
         for layers, net, shape in router._copper:
-            # Tracks and vias only. Pads are left as they are: the helper router has no idea which net is logic, and
-            # a ground pin beside a battery-voltage pin of the same chip (the amplifiers' pin 4) must still get its via.
-            if is_hv(net) and shape[0] != "rect":
+            if shape[0] == "rect" and (round(shape[1], 3), round(shape[2], 3)) in wide_pads:
+                shape = ("rect", shape[1] - grow, shape[2] - grow, shape[3] + grow, shape[4] + grow)
+            elif is_hv(net) and shape[0] != "rect":
                 if shape[0] == "circle":
                     shape = ("circle", shape[1], shape[2], shape[3] + grow)
                 else:
@@ -956,6 +1333,7 @@ class Layout:
         return Router(self.board, window=(0, 0, W, H), layers=("F.Cu", "B.Cu"), width=SIGNAL, via=0.6, drill=0.3,
                       layer_cost={"F.Cu": 1.0, "B.Cu": 1.3}, via_cost=25.0, window_margin=5.0, remember_copper=True, remember_zones=True, hole_gap=0.5, free_nets=("GND", "GND_F"),
                       plane_layers=("In1.Cu", "In2.Cu"), blocks=[(BARRIER_X[0] - 0.3, 0, BARRIER_X[1] + 0.3, H),            # the isolation gap
+                              (FPGA[0] - 7.4, FPGA[1] - 7.4, FPGA[0] + 7.4, FPGA[1] + 7.4),           # the FPGA's ball grid (bga_fan_out)
                               (0, 0, W, 1.2), (0, H - 1.2, W, H), (0, 0, 1.2, H), (W - 1.2, 0, W, H)])  # the rim, where the planes stop
 
     def fan_out(self, router, ref, spread=2.0, reach=3.8, levels=2, pad_underneath=True):
@@ -1027,6 +1405,125 @@ class Layout:
                 router.lay(pad.GetNetname(), [("F.Cu", *q) for q in points], label=f"{ref}.{pad.GetNumber()} fan-out")
             router.width = normal
             self.fan[(ref, pad.GetNumber())] = (out, points)
+
+    def bga_fan_out(self, router, ref):
+        """Lead every used ball of the FPGA's 16 x 16 grid out of the package, by hand (2026-11-29).
+
+        A ball is in ring k if it is k balls in from the nearest edge. Signals use the outer three rings only (circuit.py,
+        FPGA_BALLS), so that each can leave without crossing another:
+          ring 0: a straight track out on the front;
+          ring 1: on the front, half a step diagonally into the gap between two ring-0 balls, then straight out;
+          ring 2 and in: down a via in one of the four gaps diagonal to the ball, then straight out on the back. The
+            gap is the first whose straight way out meets no other via.
+        Supply and ground balls of the inner rings each get a via in a diagonal gap of their own, down to their plane:
+        ground and 3.3 V to the inner layers, 1.1 V to its island on the back (bga_copper), 2.5 V to two narrow strips on
+        the supply layer that lead it out (bga_copper). Supply balls of the outer two rings leave like signals and get
+        their via outside the package (to_planes). Every escape ends BGA_REACH from the centre, where the router takes over.
+        """
+        fp = self.placed[ref]
+        pads = {p.GetNumber(): p for p in fp.Pads() if p.GetNumber()}
+        nets = {n: p.GetNetname() for n, p in pads.items()}
+        used = sorted(n for n in pads if nets[n] and not nets[n].startswith("unconnected-"))
+        a1, a2, b1 = (boardlib.xy(pads[n].GetPosition()) for n in ("A1", "A2", "B1"))
+        col = ((a2[0] - a1[0]) / 0.8, (a2[1] - a1[1]) / 0.8)    # one ball along a row, as a direction on the board
+        row = ((b1[0] - a1[0]) / 0.8, (b1[1] - a1[1]) / 0.8)    # one ball down a column
+
+        def at(r, c):
+            return (a1[0] + 0.8 * (c * col[0] + r * row[0]), a1[1] + 0.8 * (c * col[1] + r * row[1]))
+
+        def rc(n):
+            return BGA_ROWS.index(n[0]), int(n[1:]) - 1
+
+        def edge(r, c):                                      # (ring, axis 'r' or 'c', step towards the edge)
+            return min((r, "r", -1), (15 - r, "r", 1), (c, "c", -1), (15 - c, "c", 1))
+
+        far = BGA_REACH / 0.8 + 7.5                          # BGA_REACH from the centre, in ball steps from ball A1
+
+        def fanned(stop, axis, step):
+            """The fan's far end for an escape that ends at grid point `stop` on the side (axis, step)."""
+            r, c = stop
+            out = FAN_LEN / 0.8 * step
+            return (r + out, 7.5 + (c - 7.5) * FAN_SPREAD) if axis == "r" else (7.5 + (r - 7.5) * FAN_SPREAD, c + out)
+
+        def balls_with_via(pr, pc):
+            return ()                                        # vias stand only in gaps (half steps), never on a ball
+        end = {("r", -1): 7.5 - BGA_REACH / 0.8, ("r", 1): far, ("c", -1): 7.5 - BGA_REACH / 0.8, ("c", 1): far}
+        planes = {"GND", "+3V3", "+1V1", "+2V5_AUX"}
+        taken = {}                                           # (r, c) of a gap -> the net of the via in it
+        inner = [n for n in used if edge(*rc(n))[0] >= 2]
+        outer = [n for n in used if edge(*rc(n))[0] < 2]
+        before = (router.width, router.via, router.drill)
+        router.width, router.via, router.drill = BGA_TRACK, BGA_VIA, BGA_DRILL
+        # Inner signals first, those nearest an edge first, each trying the edges in order of distance and, for each, the
+        # four gaps round its ball; a gap is good if the straight way out from it on the back meets no via. The inner
+        # supplies then take whichever of their own four gaps is left: they need no way out, only their via.
+        def ways(r, c):
+            return sorted(((r, "r", -1), (15 - r, "r", 1), (c, "c", -1), (15 - c, "c", 1)))
+        for n in sorted((n for n in inner if nets[n] not in planes), key=lambda n: edge(*rc(n))[0]):
+            r, c = rc(n)
+            found = None
+            for _, axis, step in ways(r, c):
+                for dr, dc in ((0.5, 0.5), (0.5, -0.5), (-0.5, 0.5), (-0.5, -0.5)):
+                    vr, vc = r + dr, c + dc
+                    if (vr, vc) in taken or not (0 < vr < 15 and 0 < vc < 15):
+                        continue
+                    path = [(vr + step * k, vc) if axis == "r" else (vr, vc + step * k) for k in range(1, 17)]
+                    path = [q for q in path if -1 < q[0] < 16 and -1 < q[1] < 16]
+                    if any(q in taken for q in path) or any((pr, pc) in balls_with_via(pr, pc) for pr, pc in path):
+                        continue
+                    found = (vr, vc, axis, step, path)
+                    break
+                if found:
+                    break
+            if not found:
+                self.problems.append(f"{ref}.{n} ({nets[n]}): no way out of the ball grid")
+                continue
+            vr, vc, axis, step, path = found
+            taken[(vr, vc)] = nets[n]
+            for q in path:
+                taken[q] = nets[n]                           # the way out is this net's now
+            stop = (end[(axis, step)], vc) if axis == "r" else (vr, end[(axis, step)])
+            tip = fanned(stop, axis, step)
+            points = [("F.Cu", *at(r, c)), ("F.Cu", *at(vr, vc)), ("B.Cu", *at(vr, vc)), ("B.Cu", *at(*stop)), ("B.Cu", *at(*tip))]
+            router.lay(nets[n], points, label=f"{ref}.{n} escape")
+            self.fan[(ref, n)] = (at(*tip), [q[1:] for q in points], "B.Cu")
+        for n in inner:
+            if nets[n] not in planes:
+                continue
+            r, c = rc(n)
+            cell = next(((r + dr, c + dc) for dr, dc in ((0.5, 0.5), (-0.5, -0.5), (0.5, -0.5), (-0.5, 0.5)) if (r + dr, c + dc) not in taken), None)
+            if cell is None:
+                self.problems.append(f"{ref}.{n} ({nets[n]}): no free gap for its via")
+                continue
+            taken[cell] = nets[n]
+            router.lay(nets[n], [("F.Cu", *at(r, c)), ("F.Cu", *at(*cell)), ("B.Cu", *at(*cell))], label=f"{ref}.{n} via")
+            self.joined.add((ref, n))
+            self.bga_vias.setdefault(nets[n], []).append((cell, at(*cell)))
+        # the outer two rings, on the front
+        for n in outer:
+            r, c = rc(n)
+            ring, axis, step = edge(r, c)
+            if ring == 0:
+                stop = (end[(axis, step)], c) if axis == "r" else (r, end[(axis, step)])
+                points = [("F.Cu", *at(r, c)), ("F.Cu", *at(*stop))]
+            else:
+                gap = (r + step * 0.5, c + 0.5) if axis == "r" else (r + 0.5, c + step * 0.5)
+                stop = (end[(axis, step)], gap[1]) if axis == "r" else (gap[0], end[(axis, step)])
+                points = [("F.Cu", *at(r, c)), ("F.Cu", *at(*gap)), ("F.Cu", *at(*stop))]
+            tip = fanned(stop, axis, step)
+            points = points + [("F.Cu", *at(*tip))]
+            if nets[n] in planes and nets[n] in ("GND", "+3V3"):
+                # a supply ball of the outer two rings: at the fan's end, a via of its own down to the plane
+                router.width = 0.2
+                router.lay(nets[n], points + [("B.Cu", *at(*tip))], label=f"{ref}.{n} to its plane")
+                self.joined.add((ref, n))
+                continue
+            router.width = BGA_TRACK
+            router.lay(nets[n], points, label=f"{ref}.{n} escape")
+            self.fan[(ref, n)] = (at(*tip), [q[1:] for q in points])
+            self.leads.append((nets[n], [q[1:] for q in points]))
+        router.width, router.via, router.drill = before
+        self.bga_at = at
 
     def plan_around(self, ref, under, spread, need=0.4, pitch=0.8):
         """How the fan-out of chip `ref` changes for capacitors placed by put_beside. Returns {pin: (how, value)}.
@@ -1111,8 +1608,8 @@ class Layout:
                 if pad.GetAttribute() != pcbnew.PAD_ATTRIB_SMD and (ref, pad.GetNumber()) not in self.fan:
                     out.append((("F.Cu", *boardlib.xy(pad.GetPosition())), (ref, pad.GetNumber()), []))
                 elif (ref, pad.GetNumber()) in self.fan:
-                    point, line = self.fan[(ref, pad.GetNumber())]
-                    out.append((("F.Cu", *point), (ref, pad.GetNumber()), line))
+                    point, line, *layer = self.fan[(ref, pad.GetNumber())]
+                    out.append(((layer[0] if layer else "F.Cu", *point), (ref, pad.GetNumber()), line))
                 elif not (ref.startswith("Q") and mm(pad.GetBoundingBox().GetWidth()) * mm(pad.GetBoundingBox().GetHeight()) > 12):
                     out.append((("F.Cu", *boardlib.xy(pad.GetPosition())), (ref, pad.GetNumber()), []))   # (a MOSFET's drain pad sits in a copper area)
         seen, unique = set(), []
@@ -1127,11 +1624,17 @@ class Layout:
         """Is there a plane of this net under this spot? (See power_copper for where each plane lies.)"""
         left, right = BARRIER_X
         strip = (x < AMP_STRIP[0] - 0.4 and y < AMP_STRIP[1] - 0.4) or (x < 86.0 and y < AMP_STRIP[2] - 0.4)      # 3.3 V under the amplifiers
-        battery = (x < 57.0 or (x < 83.0 and y < 13.5) or (x < 76.0 and y < 20.0) or (x < 69.0 and y < 27.0) or (x < 84.0 and y > 51.0)) \
-            and not (x < AMP_STRIP[0] + 1.0 and y < AMP_STRIP[1] + 1.0) and y > AMP_STRIP[2] + 1.0
-        logic = strip or ((x > 85.6 or (x > 78.6 and y > 16.1) or (x > 71.6 and y > 22.6) or (x > 59.6 and y > 29.6)) and not (x < 86.6 and y > 48.4))
-        return {"VBUS": battery, "+3V3": x < left - 0.5 and logic, "GND": x < left - 0.5,
-                "GND_F": x > right + 0.5, "+5V_F": x > right + 0.5}[net]
+        entry = 17.6 < x < 40.4 and y > H0 + 2.6 or 17.6 < x < 63.0 and y > H - 3.4      # the battery entry's 3.3 V island and its strip
+        battery = (x < 57.0 or (x < 83.0 and y < 13.5) or (x < 76.0 and y < 20.0) or (x < 69.0 and y < 27.0) or (x < 84.0 and 51.0 < y < H0 + 11.0)
+                   or (x < 62.0 and y > 51.0)) and not (x < AMP_STRIP[0] + 1.0 and y < AMP_STRIP[1] + 1.0) and y > AMP_STRIP[2] + 1.0 \
+            and not (15.0 < x < 43.0 and y > H0) and not (15.0 < x < 64.0 and y > H - 6.0)
+        logic = strip or ((x > 85.6 or (x > 78.6 and y > 16.1) or (x > 71.6 and y > 22.6) or (x > 59.6 and y > 29.6) or (x > 64.6 and y > H0 + 13.6))
+                          and not (x < 86.6 and 48.4 < y < H0 + 13.6) and not (x < 64.6 and y > 48.4))
+        fx, fy = FPGA
+        core = (fx - 2.6 < x < fx + 3.4 and fy - 2.6 < y < fy + 2.6) or (fx - 6.0 < x < fx - 2.0 and fy + 0.6 < y < fy + 2.4) \
+            or (111.0 <= x < fx - 5.6 and fy + 0.6 < y < fy + 2.4) or (90.5 < x < 111.0 and fy + 0.6 < y < 99.0)
+        return {"VBUS": battery, "+3V3": x < left - 0.5 and (logic or entry), "GND": x < left - 0.5,
+                "GND_F": x > right + 0.5, "+5V_F": x > right + 0.5, "+1V1": core}[net]
 
     def to_planes(self, router):
         """Every pad on a plane net gets its own via down to the plane, beside it."""
@@ -1636,7 +2139,7 @@ class Layout:
             for t in dead:
                 self.board.Remove(t)
 
-    def save(self):
+    def save(self, final=False):
         if not any(z.GetIsRuleArea() for z in self.board.Zones()):
             self.clear_plane_round_hv_vias()
         self.tidy_tracks()
@@ -1659,6 +2162,16 @@ class Layout:
         self.board.BuildConnectivity()
         boardlib.refill_zones(self.board)
         pcbnew.SaveBoard(str(BOARD), self.board)
+        if final:
+            # Poured once more, from the file just saved. A board built in memory by script does not keep copper
+            # 0.25 mm from a hole that has no copper ring of its own (the USB socket's two locating holes are the
+            # first on this board): the pour ran up to the holes' edges, and KiCad's rule check then found eight
+            # places too close. The same board read back from its file knows the rule (2026-11-28). check.py's
+            # "saved copper is up to date" line pours a third time and compares.
+            again = pcbnew.LoadBoard(str(BOARD))
+            again.BuildConnectivity()
+            boardlib.refill_zones(again)
+            pcbnew.SaveBoard(str(BOARD), again)
 
     def repair(self, router, rounds=3):
         """Ask KiCad what is still unconnected, and route exactly that. Repeat a few times.
@@ -1724,17 +2237,34 @@ def main():
             layout.amplifier_outputs(router)    # hand-laid lanes the greedy router needed; the negotiator does without
         for ref, fp in layout.placed.items():
             name = fp.GetFPID().GetLibItemName().wx_str()
-            if name.startswith("QFN-48") and "EP5.3" in name:
+            if name.startswith("Lattice_caBGA"):
+                layout.bga_fan_out(router, ref)
+            elif name.startswith("QFN-48") and "EP5.3" in name:
                 # the FPGA: every track ends at the same distance. The gate driver's are staggered to make room for vias,
                 # but that reaches 2.2 mm further. Spread to 0.8 mm between track ends, the least that lets each have a via.
                 layout.fan_out(router, ref, spread=1.6, reach=3.0, levels=1)
+            elif name.startswith("QFN-48") and "FT232HQ" in name:
+                # The USB bridge: few of its pins are used, so a short fan does. Spread to 0.65 mm between track ends, not the
+                # FPGA's 0.8: over so short a reach the outermost tracks of a wider fan lean far enough to come within
+                # 0.17 mm of each other (seen 2026-11-28; the board's limit is 0.2).
+                layout.fan_out(router, ref, spread=1.3, reach=1.5, levels=1)
             elif name.startswith("QFN-48"):
                 layout.fan_out(router, ref, spread=2.0, reach=3.8, levels=3)   # long enough that neighbouring tracks keep their gap
             elif "QFN-16" in name:
                 layout.fan_out(router, ref, spread=2.4, reach=1.4)
+            elif "DRL0008A" in name:
+                # The supply switch-over: 0.5 mm between pins, so no room for a via beside a pad. Each pin is led
+                # straight out and the ends spread to 1 mm apart; the vias to the 3.3 V plane then go at the ends.
+                layout.fan_out(router, ref, spread=2.0, reach=0.9, levels=1, pad_underneath=False)
+            elif "DGX0019A" in name:
+                # The battery switch controller (2026-11-29): 0.5 mm between pins, and its sense pins at battery voltage, which
+                # keeps 0.6 mm from logic. Every pin led straight out first, so no neighbour's track fences it in at the pad.
+                layout.fan_out(router, ref, spread=1.0, reach=0.8, levels=2, pad_underneath=False)
             elif "SOIC-16W" in name:
                 # The isolators: every pin led straight out a little way, so a neighbour's track cannot fence it in at the pad.
                 layout.fan_out(router, ref, spread=1.0, reach=1.2, levels=2, pad_underneath=False)
+        layout.aux_strips(router)        # the FPGA's 2.5 V: strips on the supply layer out of its ball grid
+        layout.usb_pair(router)          # before anything else can take the lane kept for it
         lap("fan-out")
         layout.decouple_first(router)
         lap("decoupling")
@@ -1769,7 +2299,7 @@ def main():
         # Stitching vias (ground joined between layers every few mm) go in last: put in before the repair, one sat in
         # the only way left to a converter's pin (2026-11-27).
         layout.stitch(router)
-        layout.save()
+        layout.save(final=True)
         lap("stitching")
     if STOP not in ("place", "power"):
         c = router.clock

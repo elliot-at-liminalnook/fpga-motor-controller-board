@@ -16,8 +16,9 @@ centimetres away); the board's real thermal resistance, which TI says "is highly
 """
 import sys
 
-# ---- MOSFET: TI CSD19536KTT, SLPS540C page 3, section 4.1
-QG_TYP, QG_MAX = 118e-9, 153e-9      # C, total gate charge to a 10 V gate
+# ---- MOSFET: Infineon IPB027N10N5, Final Data Sheet Rev. 2.4 page 4, table 5 (since 2026-11-30, decisions.md 34)
+QG_TYP, QG_MAX = 112e-9, 139e-9      # C, total gate charge to a 10 V gate ("defined by design, not subject to production test")
+QG_KTT_MAX = 153e-9                  # C, the CSD19536KTT's maximum (2026-11-27 to 11-30), for comparison (SLPS540C page 3)
 QG_OLD_MAX = 62e-9                   # C, the CSD19532Q5B's maximum, for comparison (sim/08, SLPS414B page 3)
 # ---- gate driver: TI DRV8353RS, SLVSDY6A
 I_PUMP = 25e-3                       # A, what VCP and VGLS can each give with VM at 15 V or more (page 12, the test conditions of VCP/VGLS)
@@ -54,15 +55,16 @@ def driver(qg, f_pwm=F_PWM):
 
 
 print("Gate drive: the driver's charge pump and its temperature (hand calculation, TI's method)")
-for label, qg in (("CSD19536KTT, typical", QG_TYP), ("CSD19536KTT, maximum", QG_MAX), ("CSD19532Q5B (until 2026-11-27), maximum", QG_OLD_MAX)):
+for label, qg in (("IPB027N10N5, typical", QG_TYP), ("IPB027N10N5, maximum", QG_MAX), ("CSD19536KTT (until 2026-11-30), maximum", QG_KTT_MAX),
+                  ("CSD19532Q5B (until 2026-11-27), maximum", QG_OLD_MAX)):
     i, w, tj = driver(qg)
     print(f"        {label}: {qg * 1e9:.0f} nC -> {i * 1e3:.1f} mA from each of VCP and VGLS; "
           + ", ".join(f"{k} {v:.2f}" for k, v in w.items()) + f" = {sum(w.values()):.2f} W; junction {tj:.0f} C")
 i, w, tj = driver(QG_MAX)
-report(abs(i - 3 * 153e-9 * 20e3) < 1e-6 and i < I_PUMP,
-       f"charge pump: 3 x 153 nC x 20 kHz = 9.2 mA by hand, against the {I_PUMP * 1e3:.0f} mA VCP and VGLS can give: computed {i * 1e3:.1f} mA")
-by_hand = 60 + 24.7 * (9.18e-3 * 100.8 + 9.18e-3 * 50.4 + 13e-3 * 50.4 + 4e-3 * 50.4 + 0.054)
-report(abs(tj - by_hand) < 0.5, f"by hand: 60 + 24.7 x (9.18 mA x 100.8 V + 9.18 mA x 50.4 V + 13 mA x 50.4 V + 4 mA x 50.4 V + 0.054 W) = {by_hand:.0f} C; computed {tj:.0f} C")
+report(abs(i - 3 * 139e-9 * 20e3) < 1e-6 and i < I_PUMP,
+       f"charge pump: 3 x 139 nC x 20 kHz = 8.3 mA by hand, against the {I_PUMP * 1e3:.0f} mA VCP and VGLS can give: computed {i * 1e3:.1f} mA")
+by_hand = 60 + 24.7 * (8.34e-3 * 100.8 + 8.34e-3 * 50.4 + 13e-3 * 50.4 + 4e-3 * 50.4 + 0.054)
+report(abs(tj - by_hand) < 0.5, f"by hand: 60 + 24.7 x (8.34 mA x 100.8 V + 8.34 mA x 50.4 V + 13 mA x 50.4 V + 4 mA x 50.4 V + 0.054 W) = {by_hand:.0f} C; computed {tj:.0f} C")
 report(tj < T_WARN_MIN, f"driver junction at {F_PWM / 1e3:.0f} kHz, maximum gate charge: {tj:.0f} C, under the lowest thermal-warning point {T_WARN_MIN:.0f} C by {T_WARN_MIN - tj:.0f} C")
 f = F_PWM
 while driver(QG_MAX, f)[2] < T_WARN_MIN and driver(QG_MAX, f)[0] < I_PUMP:

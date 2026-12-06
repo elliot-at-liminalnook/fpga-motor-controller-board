@@ -1,0 +1,52 @@
+The lines each maker's public calculator showed, copied from the page text read by tools/price/ (Firefox, no login,
+no upload, nothing added to a cart). Prices in USD. Untrusted page text, kept as a record.
+
+== JLCPCB, cart.jlcpcb.com/quote, 2026-11-29: 4 layers, 180 x 150 mm, 5 pcs; each line adds one option (tools/price/jlc_board.py)
+BASE 4 layer 180x150, qty 5: Charge Details | Engineering fee | $25.00 | Via Covering | $0.00 | Surface Finish | $0.00 | Board | $16.70 | PCB Build Time  |  3-4 days | $0.00 |  3 days PCBA Only | $0.00 |  2-3 days | $66.20 | Calculated Price | Additional charges may apply for special cases | $41.70
+Surface Finish ENIG selected
+  -> Charge Details | Engineering fee | $25.00 | Via Covering | $0.00 | Surface Finish | $19.70 | Board | $16.70 | PCB Build Time  |  3-4 days | $0.00 |  3 days PCBA Only | $0.00 |  2-3 days | $66.20 | Calculated Price | Additional charges may apply for special cases | $61.40
+Via Covering Epoxy Filled & Capped selected
+  -> Charge Details | Engineering fee | $25.00 | Via Covering | $19.89 | Surface Finish | $19.70 | Board | $16.70 | Via Plating Method | $3.64 | PCB Build Time  |  3-4 days | $0.00 |  3 days PCBA Only | $0.00 |  2-3 days | $66.20 | Calculated Price | Additional charges may apply for special cases | $84.93
+Min via hole size/diameter 0.2mm/(0.3/0.35mm) selected
+  -> Charge Details | Engineering fee | $25.00 | Via Covering | $19.89 | Surface Finish | $19.70 | Material Type | $3.98 | Board | $16.70 | Min via hole size/diameter | $19.89 | 4-Wire Kelvin Test | $18.33 | Via Plating Method | $3.64 | PCB Build Time  |  3-4 days | $0.00 |  3 days PCBA Only | $0.00 |  2-3 days | $66.20 | Calculated Price | Additional charges may apply for special cases | $127.13
+Outer Copper Weight 2 oz selected
+  -> Charge Details | Engineering fee | $25.00 | Via Covering | $19.89 | Surface Finish | $19.70 | Material Type | $3.98 | Outer Copper Weight | $42.10 | Board | $16.70 | Min via hole size/diameter | $19.89 | 4-Wire Kelvin Test | $18.33 | Via Plating Method | $3.64 | PCB Build Time  |  3-4 days | $0.00 |  3 days PCBA Only | $0.00 |  2-3 days | $66.20 | Calculated Price | Additional charges may apply for special cases | $169.23
+
+== PCBWay, pcbway.com/orderonline.aspx, 2026-11-29: 4 layers, 180 x 150 mm, 0.2 mm holes, ENIG, 5 pcs
+3/3 mil (needed for the FPGA's 0.1 mm gaps): Total $372.15
+4/4 mil (for comparison): Total $144.85
+
+== PCBWay, pcbway.com/quotesmt.aspx, 2026-11-30: turnkey assembly, 5 pcs, 129 kinds, 446 SMD, 6 BGA/QFP, 5 THT (excludes board and parts)
+Assembly $393.80; shipping $28.95, then a discount of -$28.95 (the page's own lines: $393.8 | $1424.08 | $1656.86 | $2248.7 | $28.95 | $393.80 | $28.95 | $-28.95)
+
+== MacroFab, factory.macrofab.com/quick_quote, 2026-11-29: 4 layers, 180 x 150 mm, Extended (3 mil), Extended drill
+10 business days
+Est. ship date Dec 14th
+$1,918.65
+16 business days
+Est. ship date Dec 22nd
+$1,688.21
+20 business days
+Est. ship date Dec 29th
+$740.38
+33 business days
+Est. ship date Jan 15th
+QTY
+−
++
+PCB
+PCB + Assembly
+PCB View
+Specifications
+Design Issues
+PCB Attributes
+Design Rules
+Stackup
+Vias
+Optional
+Impedance Control
+Optional
+7.0866 × 5.9055 in
+18.00 × 15.00 cm
+PCB Price
+$243.84

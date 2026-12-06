@@ -22,13 +22,14 @@ this calculation and are printed as such.
 import math
 import sys
 
-# ---- from the MOSFET's datasheet (TI CSD19536KTT, SLPS540C), the D2PAK part since 2026-11-27 (../decisions.md, 29).
-# Until then: CSD19532Q5B, 4.9 mOhm, 1.75 at 125 C, 0.8 C/W, 150 C, 8.7 nC.
-R_ON_25 = 2.4e-3        # ohm, maximum at 25 C with 10 V on the gate            [FET page 3, section 4.1]
-R_ON_HOT = 1.7          # times that at 125 C, read by eye from figure 4-8       [FET page 5; VGS = 10 V curve, between 1.6 and 1.8]
-THETA_JC = 0.4          # C/W, junction to case, maximum                        [FET page 3, section 4.2]
-T_J_MAX = 175.0         # C, absolute maximum junction temperature              [FET page 1, "Operating Junction, -55 to 175"]
-Q_GD = 17e-9            # coulomb, gate-to-drain charge, typical                [FET page 3]
+# ---- from the MOSFET's datasheet (Infineon IPB027N10N5, Final Data Sheet Rev. 2.4), since 2026-11-30 (../decisions.md, 34).
+# 2026-11-27 to 11-30: TI CSD19536KTT, 2.4 mOhm, 1.7 at 125 C, 0.4 C/W, 175 C, 17 nC (decisions.md, 29).
+# Until 2026-11-27: CSD19532Q5B, 4.9 mOhm, 1.75 at 125 C, 0.8 C/W, 150 C, 8.7 nC.
+R_ON_25 = 2.7e-3        # ohm, maximum at 25 C with 10 V on the gate            [FET page 4, table 4, VGS = 10 V, ID = 100 A]
+R_ON_HOT = 1.65         # times that at 125 C, from diagram 9's max curve        [FET page 8; 2.70 -> 4.45 mOhm, read off the drawn page]
+THETA_JC = 0.6          # C/W, junction to case, maximum                        [FET page 3, table 3 (typical 0.4)]
+T_J_MAX = 175.0         # C, absolute maximum junction temperature              [FET page 3, "Operating and storage temperature"]
+Q_GD = 23e-9            # coulomb, gate-to-drain charge, typical                [FET page 4, table 5]
 # ---- the board
 R_SHUNT = 0.5e-3        # ohm
 V_BUS = 50.4            # V, 12 cells fully charged
@@ -45,7 +46,7 @@ PAD_THICK, PAD_K = 0.5e-3, 3.0   # m and W/m/K: the soft insulating pad         
 # wide for 12.5 mm more up to the shunt (its bulge beside the ground vias left out).
 ISLAND_HIGH, ISLAND_LOW = 12e-3 * 13.5e-3, 9.2e-3 * 8.7e-3 + 7.2e-3 * 12.5e-3
 T_FRAME = 50.0          # C, the robot's frame on a warm day                    [assumed]
-T_J_LIMIT = 125.0       # C, our own limit: where the 1.7 factor was read       [design decision]
+T_J_LIMIT = 125.0       # C, our own limit: where the hot factor was read       [design decision]
 
 # N_VIAS above is what layout.py is asked for. check.py measures the board and passes what it found:
 #   python3 thermal.py --vias=20     "the worst MOSFET has 20 vias that really touch the island on the back"
@@ -90,7 +91,7 @@ for label, amps in (("30 A, all day", 30.0), ("60 A, a few seconds", 60.0)):
     c, s, sh = losses(amps)
     print(f"        {label}: per half-bridge {c:.1f} W conduction + {s:.1f} W switching + {sh:.2f} W shunt; whole channel {3 * (c + s + sh):.0f} W")
 c30, s30, _ = losses(30.0)
-report(abs(c30 - 1.84) < 0.05, f"conduction at 30 A by hand: (30/sqrt 2)^2 x 2.4 mOhm x 1.7 = 1.84 W; computed {c30:.2f} W")
+report(abs(c30 - 2.00) < 0.05, f"conduction at 30 A by hand: (30/sqrt 2)^2 x 2.7 mOhm x 1.65 = 2.00 W; computed {c30:.2f} W")
 
 print("2. The path to the frame")
 for name, island in (("high side", ISLAND_HIGH), ("low side", ISLAND_LOW)):
@@ -118,8 +119,8 @@ print("4. How long may 60 A last?")
 # still": the steady temperature at 60 A was far over the limit, so only the heat stores bought time. With the D2PAK
 # the steady temperature itself is under the limit in all three cases, and then no heat store is needed for the
 # answer: 60 A may last as long as the frame stays at 50 C. The time it would take is printed only where needed.
-PACKAGE = 10.16e-3 * 9.15e-3 * 4.55e-3 * 2.0e6   # J/C: the D2PAK's body (FET page 13, nominal) at 2 MJ/m3/C    [assumed, as sim/06]
-BOARD = 7.48e-3 * 8.55e-3 * 1.6e-3 * 2.0e6       # J/C: the board under the tab, glass-epoxy at 2 MJ/m3/C          [assumed]
+PACKAGE = 10.06e-3 * 8.98e-3 * 4.44e-3 * 2.0e6   # J/C: the D2PAK's body (FET page 10: E, D, A, middle of each range) at 2 MJ/m3/C    [assumed, as sim/06]
+BOARD = 9.40e-3 * 10.80e-3 * 1.6e-3 * 2.0e6      # J/C: the board under the tab land (FET page 10: F2 by F4), glass-epoxy at 2 MJ/m3/C  [assumed]
 tau = high * (PACKAGE + BOARD)
 for label, watts, limit in (
         ("60 A, motor turning (each MOSFET takes half)", (c60 + s60) / 2, T_J_LIMIT),
@@ -134,9 +135,9 @@ for label, watts, limit in (
         start = T_FRAME + (c30 + s30) / 2 * high
         text = f"reaches the limit after about {-tau * math.log((steady - limit) / (steady - start)):.1f} s (time constant {tau:.1f} s)"
     report(steady <= limit, f"{label}: {watts:.1f} W x {high:.2f} C/W -> {steady:.0f} C steady (limit {limit:.0f}): {text}")
-by_hand = 50 + 60 ** 2 * 2.4e-3 * 1.7 * (0.4 + 190 / 90 + 0.5e-3 / (3 * 12e-3 * 13.5e-3))
+by_hand = 50 + 60 ** 2 * 2.7e-3 * 1.65 * (0.6 + 190 / 90 + 0.5e-3 / (3 * 12e-3 * 13.5e-3))
 worst = T_FRAME + 60.0 ** 2 * R_ON_25 * R_ON_HOT * high
-report(abs(worst - by_hand) < 1.0, f"worst case by hand: 50 + 60^2 x 2.4 mOhm x 1.7 x (0.4 + 190/90 + 0.5 mm / (3 x 12 x 13.5 mm2)) = {by_hand:.0f} C; computed {worst:.0f} C")
+report(abs(worst - by_hand) < 1.0, f"worst case by hand: 50 + 60^2 x 2.7 mOhm x 1.65 x (0.6 + 190/90 + 0.5 mm / (3 x 12 x 13.5 mm2)) = {by_hand:.0f} C; computed {worst:.0f} C")
 print("        sim/06_heat_path has the same answer with three heat stores instead of one path (the D2PAK case there).")
 print("5. What this rests on")
 print("        Assumed, with no datasheet: via plating 25 um, pad 0.5 mm at 3 W/m/K, frame 50 C, 20 kHz, 0.3 A gate drive.")

@@ -1,0 +1,7 @@
+# TI SN74LVC1G08 (SN74LVC1G08DBVR), 5-pin SOT-23 (DBV); DCK and DRL use the same numbers. Source: datasheet SCES217AA (rev. AA, August 2026), "Pin Functions" table and DBV pinout figure on page 3.
+# number,name,type
+1,A,in
+2,B,in
+3,GND,pwr
+4,Y,out
+5,VCC,pwr

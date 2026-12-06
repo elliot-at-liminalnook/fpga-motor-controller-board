@@ -11,7 +11,9 @@ project.
 |---|---|---|---|---|
 | DRV | DRV8353RS gate driver | SLVSDY6A | A, June 2019 | 8bb3a1d29ec9ea07 |
 | FET | CSD19532Q5B MOSFET (on the board until 2026-11-27) | SLPS414B | B, May 2017 | 353ce937cff0b719 |
-| KTT | CSD19536KTT MOSFET, D2PAK (on the board since 2026-11-27, decisions.md 29) | SLPS540C | C, May 2025 (printed: "SLPS540C – MARCH 2015 – REVISED MAY 2025") | 19e1a9660fac8577 |
+| KTT | CSD19536KTT MOSFET, D2PAK (on the board 2026-11-27 to 2026-11-30, decisions.md 29 and 34; no longer used) | SLPS540C | C, May 2025 (printed: "SLPS540C – MARCH 2015 – REVISED MAY 2025") | 19e1a9660fac8577 |
+| IFX | Infineon IPB027N10N5 MOSFET, D2PAK (since 2026-11-30, decisions.md 34). LCSC's copy (datasheet.lcsc.com, product C3289234), fetched 2026-11-30, not from infineon.com | "OptiMOS 5 Power-Transistor, 100 V", Final Data Sheet | Rev. 2.4, 2017-07-11 | 404e72ed35b614ee |
+| IFXLF | Infineon IPB020N10N5LF MOSFET, D2PAK, the battery switch (since 2026-11-30, decisions.md 34). LCSC's copy (product C536484), fetched 2026-11-30, not from infineon.com | "OptiMOS 5 Linear FET, 100 V", Final Data Sheet | Rev. 2.1, 2017-02-16 | e381a5f69131702e |
 | ADC | ADS7038 converter | SBAS979C | C, September 2024 | 0197fc134bb87990 |
 | ISO | ISO776x isolators | SLLSER1H | H, January 2024 | fc874e117ffefc48 |
 | SW | SN74LVC1G66 switch | SCES323R | R, September 2025 | see [the reference board's log](../sim/baseline_vesc6/datasheet-log.md) |
@@ -236,7 +238,8 @@ paste for the FPGA's middle pad (Lattice says 75 %, with no window sizes).
   status lights; 10 kohm on the flash's two unused data pins.
 - The logic-lost delay of about 15 ms (10 kohm, 2.2 uF).
 - 5 V on the CAN cable for the logic side; the connector's pin order;
-  the programming header's pin order.
+  the programming header's pin order (the header was replaced by a USB-C
+  socket later the same day: "The USB block" below).
 - Powering the oscillator from the switched rail.
 
 ### Not read, or not found
@@ -249,6 +252,214 @@ paste for the FPGA's middle pad (Lattice says 75 %, with no window sizes).
 - The FPGA's running current (our own estimate: fpga/power).
 - Any ESD protection for the CAN connector; a common-mode choke.
 - The TPS22918's document hash.
+
+## The USB block (added 2026-11-28)
+
+A USB-C socket on the battery side, for writing the FPGA's flash and for
+powering the 3.3 V rail from the cable (decisions.md, 32). The owner
+allowed the makers' datasheets to be downloaded on 2026-11-28. FTDI's
+website refuses automated downloads, and the owner allowed a
+distributor's copy of FTDI's datasheet instead. The files were read in a
+scratch folder and are not stored in the project. Page numbers are PDF
+pages. Every figure below was read by Claude directly, from the text of
+the PDF or from the page rendered as a picture.
+
+### Documents
+
+| Tag | Part | Document | Revision | Fetched from | SHA-256 (first 16) |
+|---|---|---|---|---|---|
+| FT | FTDI FT232H | DS_FT232H, document FT_000288 | 1.9 | Comet Electronics (store.comet.bg, download 19466), **a distributor, not FTDI** | bb449d1651a49c3e |
+| MUX | TI TPS2116 | SLVSFG1A | A, May 2021 | ti.com | 5babd88afb84e2e6 |
+| ESD | TI TPD4E1U06 | SLVSBQ9E | E, October 2026 | ti.com | 660abb5e6cedbf35 |
+| LDO | TI TLV733P (here the 3.3 V TLV73333P) | SBVS235C | C, July 2019 | ti.com | 5af1ef361f574c01 (the file already logged above) |
+| USBC | GCT USB4105 | drawing "USB4105" | B, 4 October 2019 | gct.co | fb331fbabee8392e |
+| CC | TI TUSB320 (read only for the value of the standard's "Rd") | SLLSEN9F | F, March 2022 | ti.com, fetched earlier for the FPGA study | 1306e448c3f3b169 |
+| ICEPROG | IceStorm's iceprog, the tool that writes the flash | source file iceprog/iceprog.c | Ubuntu's package fpga-icestorm 0~20250207git7fbf8c0 | archive.ubuntu.com (the source archive) | d560fd0a5ca6d1f2 (the archive) |
+| INV, OSC, FLASH, UP | as in "The FPGA block" above | | | | |
+
+### Connections, pin by pin
+
+| Part, pins | Net or value | Where it was read |
+|---|---|---|
+| FT232HQ, all 48 pins and the centre pad | [channel/pins/FT232HQ.csv](channel/pins/FT232HQ.csv) | FT pages 9 to 11 (tables 3.1 to 3.4). Centre pad "floating. Connect it to GND": page 49, note 4 |
+| VREGIN (40) | +5V_USB, the cable's 5 V after a ferrite bead | FT page 43, figure 6.1 ("bus powered"); 3.6 to 5.5 V: page 40 |
+| VCCD (39), VCCIO (12, 24, 46) | +3V3_FT. With 5 V on VREGIN, VCCD is the chip's own 3.3 V output and feeds VCCIO, VPHY and VPLL | FT pages 10 and 43 |
+| VPHY (3), VPLL (8) | each from +3V3_FT through a ferrite bead "600R/0.5A", with 100 nF | FT page 43, figure 6.1 (its 4.7 uF there are marked "N.F.", not fitted) |
+| VCORE (38), VCCA (37) | 100 nF to ground each, nothing else | FT page 10: "+1.8V output. Should not be used. Terminate with 0.1uF" |
+| Capacitors on VREGIN and VCCD | 4.7 uF and 100 nF each; 100 nF at each VCCIO pin; 10 nF from the socket's 5 V to ground | FT page 43, figure 6.1 |
+| REF (5) | 12 kohm, 1 %, to ground | FT page 10 |
+| TEST (42), AGND (4, 9, 41), GND | ground | FT page 10 |
+| RESET# (34) | 10 kohm to +3V3_FT | FT page 43, figure 6.1 |
+| OSCI (1), OSCO (2) | a 12 MHz oscillator on OSCI, OSCO open. 12 MHz within 30 parts per million; "CMOS output drive" | FT page 46 and table 6.1 |
+| EEDATA (43), EECLK (44), EECS (45) | no memory chip: EECLK and EECS open, EEDATA pulled up through 10 kohm | Without an EEPROM the chip "defaults to a USB to asynchronous serial UART": FT page 47. The pull-up: no reference, design decision |
+| ADBUS0 (13), ADBUS1 (14), ADBUS2 (15), ADBUS4 (17) | clock, data out, data in, flash chip select | FT page 9, column "MPSSE" (TCK/SK, TDI/DO, TDO/DI, GPIOL0); ICEPROG lines 96 to 106 |
+| ADBUS6 (19), ADBUS7 (20) | read CDONE, pull CRESET_B low | ICEPROG lines 107 to 118 (GPIOL2, GPIOL3) |
+| ADBUS3, ADBUS5, ACBUS0 to 9 | open | They rest as inputs with a pull-up of about 75 kohm inside the chip (ACBUS7 a pull-down): FT page 9, notes |
+| DM (6), DP (7) | straight to the socket's D- and D+ | FT page 43 (0 ohm in the figure) |
+| ECS-2520MV-120-DN (the bridge's oscillator) | as the FPGA's, on +3V3_USB. "D" = 20 parts per million, which includes ageing; 6 mA at most | OSC page 1 |
+| USB4105-GF-A: A1, A12, B1, B12, shell | ground | USBC, pin table |
+| A4, A9, B4, B9 | USB_VBUS | USBC, pin table. 5 A for the four together |
+| A5 (CC1), B5 (CC2) | 5.1 kohm to ground each | The contacts: USBC. The value: CC page 10, "Rd (5.1k ± 10%)". **The USB Type-C standard itself was not read** |
+| A6, B6 (D+); A7, B7 (D-) | USB_DP, USB_DM | USBC, pin table ("Dp1", "Dp2", "Dn1", "Dn2") |
+| A8, B8 (SBU) | open | USBC |
+| TPD4E1U06DBV: 1 D1+, 2 GND, 3 D2+, 4 D2-, 5 NC, 6 D1- | USB_DP, GND, USB_CC2, USB_CC1, open, USB_DM | ESD page 3. The four diodes are alike; which guards which is ours. 0.8 pF a line: page 1. Working voltage 5.5 V: page 5 |
+| TLV73333PDBV: 1 IN, 2 GND, 3 EN, 4 NC, 5 OUT | +5V_USB, GND, +5V_USB, open, +3V3_USB | LDO page 4. 300 mA, input to 5.5 V: pages 1 and 6. Within 1.4 %: page 6. 218.6 C/W: page 5. "Do not force the output voltage to exceed the input voltage": page 14 |
+| TPS2116DRL: 1 GND, 2 and 7 VOUT, 3 VIN1, 4 PR1, 5 MODE, 6 VIN2, 8 ST | GND, +3V3, +3V3_USB, divider, +3V3_USB, +3V3_BUCK, open | MUX page 3. Priority mode (MODE to VIN1, PR1 from VIN1 through a divider): pages 10 and 12. PR1 reference 0.92 to 1.08 V: page 6. With MODE and PR1 low the higher input is passed on: page 12. Blocks current flowing back: page 11. 40 mohm: page 6 |
+| SN74LVC1G14 (the lock-out's inverter) | USB_SENSE in, USB_ABSENT out, on +3V3 | Input to 5.5 V whatever its supply: INV pages 1 and 6. Rising threshold at most 1.87 V at 3 V and 3.33 V at 5.5 V: page 7 |
+| Six resistors between the bridge and the flash's lines | 1 kohm, and 2.2 kohm in the flash's data-out line | No reference, design decision. The limits they are checked against: FLASH page 61 (low below 0.3 x VCC); UP page 34 (low below 0.8 V; 8 mA); FT page 40 (16 mA) |
+
+### Footprints of the new parts
+
+| Part | Footprint | Maker's drawing |
+|---|---|---|
+| FT232HQ | `QFN-48-1EP_8x8mm_P0.5mm_EP6.2x6.2mm_FTDI_FT232HQ` (ours) | FT page 49, figure 8.1 (outline only): body 8.00, pitch 0.50, terminal 0.50 to 0.60 long and 0.20 to 0.30 wide, centre pad 6.15 to 6.25. **FTDI gives no land pattern.** Lands 0.80 x 0.25: the longest terminal plus a 0.2 mm toe, as wide as a middling terminal (design decision) |
+| TPS2116 (DRL) | `TI_DRL0008A_SOT-5X3-8_1.2x2.1mm_P0.5mm` (ours) | TI DRL0008A, 4224486/G, MUX page 23: lands 0.67 x 0.3, pitch 0.5, rows 1.48 centre to centre |
+| TPD4E1U06 (DBV, 6 pins) | `TI_DBV0006A_SOT-23-6`, already in use | The same drawing, 4214840/G, ESD page 19 |
+| TLV73333P (DBV, 5 pins) | `TI_DBV0005A_SOT-23-5`, already in use | LDO page 37 |
+| USB4105-GF-A | KiCad's `USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal` | USBC, "Recommended PCB Layout". KiCad's footprint was compared with the drawing number by number and agrees; `check.py` holds the drawing's numbers and tests them on the board, with the board's edge 2.60 mm behind the rear shell slots |
+| Ferrite beads | KiCad's 0603 inductor footprint | No part number chosen |
+
+### No reference, design decision (the USB block)
+
+- Powering the bridge from the cable alone, and a resistor in each line
+  to the flash instead of a buffer chip.
+- The resistor values (1 kohm, 2.2 kohm); the 20 pF used for their speed.
+- The lock-out's divider (10 kohm over 47 kohm) and its 100 nF.
+- The supply switch-over's threshold (18 kohm over 10 kohm, 2.8 V), its
+  4.7 uF output capacitor, and leaving its ST pin open.
+- The cable's supply taking priority over the battery's regulator.
+- The oscillator on the USB regulator's 3.3 V, not the bridge's own.
+- The socket's shell joined straight to ground (FTDI's figure has 0 ohm).
+- No memory chip (EEPROM) for the bridge.
+
+### Not read, not found, or unverified
+
+- **What the bridge's pins do when the chip has no supply** while the
+  FPGA drives the flash's lines (the normal case on battery power). FTDI
+  says the pins tolerate 5 V (pages 40 and 41) and nothing about no
+  supply. The resistors limit the current to 3.3 mA.
+- **What the gate driver does with 3.3 V on its logic pins and VREF but no
+  battery** (the case on USB power alone). Its absolute maximum for those
+  pins is 5.75 V with no condition on the supply (DRV page 10); nothing
+  more is stated.
+- The USB Type-C standard and the USB 2.0 standard themselves. The 4.4 V
+  "weak cable" figure in `failsafe.py` is from memory of the standard:
+  unverified.
+- The bridge's current as a maximum: FTDI gives 24 mA for the core with no
+  maximum, and 60 mA at most for the transceiver (pages 40 and 41).
+- Whether the oscillator's output, 90 % of its supply at least (2.93 V at
+  the regulator's lowest), meets the bridge's "OSCI Vin 2.97 V" minimum
+  (page 46). By 0.04 V it does not, read strictly.
+- The ferrite beads: no part chosen, so no datasheet.
+- The track impedance of D+ and D-: not controlled, not calculated.
+
+## The full-feature blocks (added 2026-11-29)
+
+Every feature still open on the board, added on the owner's request of 2026-11-29 ("please add all remaining
+features"), with the FPGA changed to a Lattice ECP5 for more logic (decisions.md, 33). The owner allowed going online
+to fetch datasheets that day. TI's and Lattice's files came by plain download; Microchip's, TDK's, Littelfuse's came
+through a headless Firefox (Ubuntu's own, driven by Selenium from Ubuntu's archive), which only opened the makers' pages
+and saved their PDFs: no form was filled, no terms accepted. The files are kept outside the project
+(~/.cache/foc-datasheets) and were read as text (pdftotext) or as rendered pages. Four helpers read most of them and
+wrote the pin tables and notes; the figures that decide a value were then checked by Claude in the PDFs (the lines in
+blocks.py, failsafe.py and usbpower.py, and every entry marked "checked" below). Page numbers are PDF pages; for these
+documents they equal the printed ones.
+
+### Documents
+
+| Tag | Part | Document | Revision | SHA-256 (first 16) |
+|---|---|---|---|---|
+| DS | Lattice ECP5 (LFE5U-25F/-45F) | FPGA-DS-02012 data sheet | 3.4, Sep. 2025 | 26570f8bb2b80012 |
+| HC | Lattice ECP5 | FPGA-TN-02038 hardware checklist | 2.1 | 7b32b411d44a9b58 |
+| CFG | Lattice ECP5 | FPGA-TN-02039 sysCONFIG guide | 2.6 | ec48c3ab291485b2 |
+| CLK | Lattice ECP5 | FPGA-TN-02200 sysCLOCK guide | 1.4 | 382c36a2676c1354 |
+| PWR | Lattice ECP5 | FPGA-TN-02210 power guide | 1.4 | dda61d1f808612a9 |
+| PKG | Lattice caBGA256 | FPGA-DS-02053 package diagrams | 8.8 | 9e8224ab72a438ee |
+| PCB | Lattice BGA lands | FPGA-TN-02024 BGA layout guide | 5.7 | 41db3a8780e5f995 |
+| PIN | Lattice ECP5U-25 pinout (CSV) | FPGA-SC-02033 | 2.0, Sep. 2021 | b7ed83dc233a8c34 |
+| MIG | Lattice caBGA256 migration (CSV) | (no number) | 2.0, Mar. 2018 | a3c45869b3920ac4 |
+| OFL | openFPGALoader, cable list and Lattice notes | src/cable.hpp, src/ftdiJtagMPSSE.cpp, doc/vendors/lattice.rst at tag v0.13.1 (the version Ubuntu packages) | v0.13.1 | 3dab32504431fd16, 2e161250f8d4868d, e8b537f5f27b1833 |
+| SW | TI TPS4811-Q1 | SLUSEE5E | E, Apr. 2026 | 3cfe41fef1407b85 |
+| BK12 | TI LM5164 | its datasheet (SNVSB11-series) | as downloaded 2026-11-29 | cce03619fbe13951 |
+| BK5 | TI TPS62933 | its datasheet | as downloaded | 16ec2eac43c7374e |
+| BK3 | TI TLV62569 | SLVSDG1C | C | 1ba6f55dfe678d06 |
+| LDO | TI TLV733P (here TLV73325P) | SBVS235C | C, July 2019 | 5af1ef361f574c01 |
+| MUX | TI TPS2116 | SLVSFG1A | A, May 2021 | 5babd88afb84e2e6 |
+| LIM | TI TPS2553 | its datasheet | as downloaded | b6a2d18ce02fb21e |
+| RX, TX | TI AM26LV32E, AM26LV31E | SLLS849E and its driver twin | E | 2e3c8f022c192972, d65bbb838129672a |
+| ADC24 | TI ADS1220 | its datasheet | as downloaded | 218e25810febc1d7 |
+| CANESD | TI ESD2CAN24-Q1 | SLVSFW5D | D, Mar. 2026 | 1ea6aa251e2334e2 |
+| CMP | TI LM339LV (in the TL331LV family sheet) | its datasheet | as downloaded | 5c9acdfda744a95c |
+| FF, AND, OR | TI SN74LVC1G74, 1G08, 1G32 | their datasheets | as downloaded | e46a5a867fec7422, ee55a40d4814fbc3, 58f445df950a0143 |
+| GD | TI UCC27524 | its datasheet | as downloaded | c6d6c5d4f20a8272 |
+| QB | TI CSD19538Q3A | SLPS494 | as downloaded | 17deeae3d6d52e19 |
+| Q | TI CSD19536KTT (read again for its safe area) | SLPS540C | C | 19e1a9660fac8577 |
+| ADC | TI ADS7038 (read again for its input-high level) | SBAS979C | C | 0197fc134bb87990 |
+| DRV | TI DRV8353 (read again for its unused regulator) | SLVSDY6A | A | 8bb3a1d29ec9ea07 |
+| ID | Microchip 24AA025E48 | DS20002124K | K, Aug. 2023 | b1affadbc4fc774a |
+| IMU | TDK ICM-42688-P | DS-000347 | 1.9, Nov. 2024 | 9c6b57b0a2e45cf0 |
+| FUSE | Littelfuse 456SDE | 456SDE series datasheet | as downloaded 2026-11-29 | 417b7b0b6e555318 |
+| TVS | Littelfuse SMBJ series | SMBJ datasheet | as downloaded | d7df155be4b1f612 |
+| SRN, SRP70, SRP40 | Bourns SRN8040TA, SRP7028A, SRP4020TA | their datasheets | as downloaded | 77ebfdb7695a8c99, 64bc2dfa9faf2ade, 601b2bd60f01531d |
+| GH, XH | JST GH and XH connectors | eGH.pdf, eXH.pdf | as downloaded | b1dcb317b6b9a4fb, 9426b136902f1190 |
+
+### Connections, part by part
+
+Each part's pins and their nets are in its pin table (channel/pins/) and in circuit.py, where the comment above each
+part says which page each connection rests on. This table gathers them.
+
+| Part | Pins and what they connect to | Where it was read |
+|---|---|---|
+| LFE5U-45F (symbol from the -25F's table) | All 256 balls: [pins/LFE5U-25F-BG256.csv](channel/pins/LFE5U-25F-BG256.csv); banks in its -banks.csv. Supplies: VCC (6 balls) +1V1, VCCAUX (2) +2V5_AUX, VCCIO0 to 8 (13) +3V3, GND (27) | PIN, CABGA256 column; DS p51 table 3.2 (ranges); DS p98 (counts). -25F and -45F the same on every power, configuration and JTAG ball: MIG, compared by script |
+| ECP5 configuration | CFG_2 R10 and CFG_0 N10 to ground, CFG_1 P10 4.7 kohm up (master SPI, 010); PROGRAMN R9, INITN T9, DONE P9 each 4.7 kohm up; MCLK N9 through 22 ohm, 1 kohm up at the flash; CSSPIN N8 4.7 kohm up; MOSI T8, MISO T7 10 kohm up | CFG p15 table 4.6, p14 notes 2 and 4, p17 to p19; HC p15 tables 6.1 to 6.3, p16 to p18 figures 6.1 to 6.3 |
+| ECP5 JTAG | TCK T10 10 kohm down; TMS T11, TDI R11, TDO M10 10 kohm up. HC asks 4.7 kohm: see decisions 33 row h | DS p48 (on VCCIO8); HC p15 table 6.1 |
+| ECP5 clock | 12 MHz into A7 (PCLKT0_0) | DS p93; HC p23; CLK p16 (a PCLK input may feed a PLL); DS p72 table 3.23 (PLL limits) |
+| ECP5 inputs and outputs | as FPGA_BALLS in circuit.py; inputs from other chips only on banks 0, 1, 8 | DS p52 section 3.6 and p53 table 3.5 (hot socketing). Pins pulled down while configuring, 30 to 150 uA: DS p53, p54 table 3.7, p93 (checked) |
+| ECP5 decoupling | 100 nF per supply ball, 3 x 10 uF core, bead + 10 uF VCCAUX, 10 uF per bank | HC p10 table 3.1, p11 figure 3.1, p12 table 3.2 |
+| ECP5 input levels | LVCMOS33 low below 0.8 V, high above 2.0 V | DS p57 (checked) |
+| TPS48111LQDGXRQ1 | VS (20) via 100 ohm and 1 uF; CS+ (18) via RSET 100 ohm and ISCP (19) via 3.4 kohm, both from the shunt's battery side; CS- (17) its other side; SRC (13) VBUS; PU (15)/PD (14) gate with 100 kohm, 10 ohm and 47 nF; BST (12) 1 uF to SRC; EN/UVLO (1) and INP (3) from ON_REQ through 1 kohm; INP_G (2) and DIODE (10) to ground; G (11) open; IWRN (8) 31.6 kohm; TMR (9) 68 nF; IMON (7) 8.87 kohm; FLT_I (5), FLT_T (4) 10 kohm up | SW p5 and p6 (pins); p29 figure 9-1 (wiring, checked as a rendered page); p30, p31 eq. 16, 17, 20; p20 figure 8-6 and eq. 3 (gentle start); p22 eq. 6, 7, 9, 11, 12; p8, p9 (thresholds); p39 table 9-3; p7 (ratings). Reverse battery beyond its ratings: p7 |
+| LM5164DDAR | VIN (2) and EN/UVLO (3) VBUS; RON (4) 100 kohm; FB (5) 453/49.9 kohm with 453 kohm, 3.3 nF and 56 pF ripple injection; BST (7) 2.2 nF to SW (8); PGOOD (6) open; EP (9) ground | BK12 p3 (pins); p4, p5, p6 (ratings, reference, limits); p12 eq. 10 to 12; p14; p16 figure 7-1 and p17 table 7-1 (TI's 12 V design); p18, p19 (ripple, inductor) |
+| TPS62933DRLR | VIN (3) +12V; EN (2) open; RT (1) open (500 kHz); SS (7) 33 nF; FB (8) 53.6/10.2 kohm; BST (6) 100 nF to SW (5) | BK5 p3 (pins); p6, p7; p19 to p21 (eq. 1, 2, 6); p29, p32 table 10-2 |
+| TLV62569PDDCR x 2 | 3.3 V: VIN (4) and EN (1) +5V, FB (6) 453/100 kohm with 6.8 pF, PG (5) 100 kohm up; 1.1 V: EN from PG_3V3, FB 100/120 kohm, PG open | BK3 p3 (pins); p4 (VFB, EN, PG); p9 eq. 2 and table 4; p10 |
+| TLV73325PDBVR | IN +3V3, EN PG_3V3, OUT +2V5 | LDO p4 (pins), p6 (accuracy, dropout, EN), p27 (part exists) |
+| TPS2116DRLR x 2 | the 5 V one: priority mode (MODE to VIN1, PR1 300/100 kohm from VIN1); the sensor one: manual mode (MODE 100 kohm up, PR1 from the FPGA, 100 kohm down) | MUX p3, p6, p10 (truth table), p11, p12 |
+| TPS2553DBVR | IN SENS_RAW, EN SENS_ON (100 kohm down), ILIM 47.5 kohm, FAULT 10 kohm up | LIM p4 (pins), p5 to p7, p15, p16 eq. 1 to 3 |
+| AM26LV32EIPWR x 2 | 1A/1B..3A/3B the encoder pairs, 4A/4B open; G to +3V3, G_N to ground | RX p3 (pins), p5 (levels), p2 and p9 (fail-safe for open inputs only) |
+| AM26LV31EIPWR | 1A, 2A from the FPGA; 1Y/1Z, 2Y/2Z to the connectors; 3A, 4A to ground | TX p3 (pins), p5 |
+| ADS1220IPWR | AIN1/AIN2 the bridge, REFP0 BRIDGE_EXC, REFN0 ground, AIN0, AIN3, CLK to ground, SPI to the sensor bus | ADC24 p3 (pins), p8 (levels), p62 (the bridge example) |
+| ICM-42688-P | pins 1, 12, 13, 14 SPI; 4, 9 interrupts (10 kohm up); 5, 8 +3V3; 7 and 11 ground; 2, 3, 10 open | IMU p20 table 10, p21 figures 6 and 7, p22 (capacitors), p65 (interrupts open drain after reset), p14 (levels) |
+| 24AA025E48T-E/OT | SCL, SDA (4.7 kohm up), A0 and A1 to ground, VCC +3V3 | ID p6 table 2-1 and section 2.1, p9, p14 |
+| ESD2CAN24DBZRQ1 | 1 CANH, 2 CANL, 3 GND_F | CANESD p3 |
+| LM339LVPWR x 2 | as circuit.py (trip and over-voltage); outputs open drain | CMP p5 (pins), p12 (range, offset, VOL), p19 (pull-up 0.1 to 1 mA), p20 (inputs) |
+| SN74LVC1G74DCTR | CLK TRIP_RESET (10 kohm down), D ground, PRE_N OC_N_CLEAN, CLR_N +3V3, Q TRIP, Q_N TRIP_OK | FF p3 (pins), p10 (function table) |
+| SN74LVC1G08DBVR x 2, SN74LVC1G32DBVR | as circuit.py | AND/OR p3 (pins), p5 (input edges), p4 (Ioff, output with no supply) |
+| UCC27524DR | VDD +12V; INA CHOP_IN, INB BRAKE_PWM; ENA, ENB to +3V3; OUTA through 4.7 ohm, OUTB to the brake MOSFET | GD p3 (pins), p6 (input levels), p7 (pull-ups and pull-downs), p16 |
+| CSD19538Q3A | 1 to 3 source, 4 gate, 5 to 9 drain | QB p1, p3, p11 (land) |
+| CSD19536KTT x 4 more | as the bridge's; gate of the reverse one from 1 Mohm over 330 kohm (VGS +-20 V) | Q p1, p3, p6 figure 4-10 (safe area, read by eye). None since 2026-11-30: the battery switch is an IPB020N10N5LF and the other three are IPB027N10N5s (below) |
+| DRV8353RS, its regulator | RT/SD, FB, RCL to ground; SW, BST open; VIN and VCC keep their capacitors | DRV p49 section 8.3.5.2.5 and figure 53; p17; p10; p48. Unused-pin advice: NOT FOUND |
+| 0456050.DRSDE fuse | BATT_P, BATT_F | FUSE p1 (ratings), p2 (curves, read by eye), p3 (lands, copper advice) |
+| SMBJ58A | cathode BATT_F, anode ground | TVS p3 (58 V, 64.4 to 71.2 V, 93.6 V at 6.5 A) |
+| Inductors | SRN8040TA-680M (12 V), SRP7028A-6R8M (5 V), SRP4020TA-2R2M (3.3 and 1.1 V) | SRN p1, SRP70 p1, SRP40 p1 (ratings, lands) |
+| JST GH (BM..B-GHS-TBT), XH (S3B-XH-SM4-TB) | as circuit.py | GH p1: 1 A, 50 V; XH p1: 3 A, 250 V |
+| FT232HQ, since 2026-11-29 | ADBUS0 TCK, ADBUS1 TDI, ADBUS2 TDO, ADBUS3 TMS (through 470 ohm); ADBUS4 to 7 and ACBUS open | OFL cable.hpp line 111, ftdiJtagMPSSE.cpp lines 92 and 93; FT p9 (MPSSE column). The rows for ADBUS4, 6, 7 in "The USB block" above no longer apply |
+
+### No reference, design decision (the full-feature blocks)
+
+All listed for the owner in decisions.md, 33. Chiefly: the reverse MOSFET's gate divider; the button's dividers; the
+chopper's levels (57.4 / 55.4 V); the trip's levels (+-80 A); the 470 ohm and 10 kohm on the JTAG lines (HC asks
+4.7 kohm); every "allowance" in blocks.py's load sum; the 1 kohm in the expansion lines; the encoder inputs' bias; the
+force input's filter; the identity chip's pull-ups (2 kohm in ID p6 for 400 kHz).
+
+### Not read, not found, or unverified
+
+- What the TPS4811 does with braking current (negative across its shunt): not stated.
+- The FT232H's pins with no supply (as before).
+- The TLV62569's minimum on-time at 1.1 V out of 5 V: not given.
+- The SN74LVC1G74's state at power-up: not given.
+- TDK gives no land pattern for the ICM-42688-P; KiCad's LGA-14 is used (its pad centres match IMU p54).
+- The ECP5's working current: only Lattice's Diamond power calculator gives it, and Diamond is not open source.
+- openFPGALoader's JTAG clock for an FT232H: assumed 6 MHz, not read.
+- The USB standard (as before), the TVS's behaviour at plug-in (not simulated), a battery's short-circuit current.
 
 ## Connections, pin by pin (added 2026-11-25 after review)
 
@@ -461,7 +672,57 @@ electrical table is measured with a 5 V supply. This board runs it from
 3.3 V, inside the allowed range. That its other figures hold at 3.3 V
 is **assumed, not read** ([lesson 11](../sim/11_inline_current_sensing/README.md)).
 
-### CSD19536KTT, all six (since 2026-11-27)
+### IPB027N10N5, all nine (since 2026-11-30, decisions.md 34)
+
+The six in the bridge, the reverse-battery MOSFET (Q, "entry") and the
+brake resistor's two (Q, "chopper"). Document IFX above; pages are PDF
+pages.
+
+| Pin | Name | Nets | Datasheet says | Where |
+|---|---|---|---|---|
+| 1 | G | GH_x, GL_x; REV_GATE; CHOP_G; CHOP_D (the freewheel one, gate to source) | Gate, pin 1 | IFX page 1, the pin picture and symbol |
+| 2 (the tab) | D | VBUS, PH_x; BATT_N; CHOP_D; VBUS | Drain, "Pin 2, Tab". Pin 2 is a cut-short centre lead with no land: the outline lists N = 2 leads | IFX page 1; page 10 |
+| 3 | S | PH_x, GND; GND; GND; CHOP_D | Source, pin 3 | IFX page 1 |
+
+The generic KiCad symbol numbers G 1, D 2, S 3, as page 1 does.
+
+| Fact | Where |
+|---|---|
+| 100 V; ±20 V on the gate; junction −55 to 175 °C | IFX page 3, table 2 (page 4 for 100 V) |
+| 2.4 mΩ typical, 2.7 mΩ most, 10 V gate, 100 A; 2.8 / 3.5 mΩ at 6 V, 50 A; threshold 2.2 / 3.0 / 3.8 V at 184 µA; gate resistance 1.2 / 1.8 Ω | IFX page 4, table 4 |
+| Ciss 7920 / 10300 pF, Coss 1210 / 1570, Crss 53 / 93, at 50 V | IFX page 4, table 5 |
+| Qgs 37 nC, Qgd 23 / 34, Qg 112 / 139 (0 to 10 V), plateau 4.6 V, Qoss 142 / 189; all at 50 V, 100 A; "defined by design, not subject to production test" | IFX page 4, table 6 |
+| Body diode 0.92 / 1.2 V at 100 A; Qrr 166 / 332 nC | IFX page 5, table 7 |
+| 0.4 °C/W typical, 0.6 most, junction to case | IFX page 3, table 3 |
+| Pulsed drain current 664 A ("see diagram 3") | IFX page 3, table 2 |
+| Safe area at 50 V, 25 °C case: about 0.3 A held, 0.9 A for 10 ms, 3 A for 1 ms. Too small for the battery switch, which is an IPB020N10N5LF (below) | IFX page 6, diagram 3, read by eye from the page drawn at 400 dpi |
+| On-resistance against temperature, "max" curve: 2.70, 3.47, 4.45, 5.04, 5.69 mΩ at 25, 75, 125, 150, 175 °C (1.65 times at 125 °C); "typ" curve 2.41, 3.00, 3.74, 4.17, 4.62 | IFX page 8, diagram 9, read by finding the lines' pixels on the page drawn at 150 dpi |
+| Threshold against temperature, typical at 184 µA: 3.00, 2.12, 1.81, 1.45 V at 25, 125, 150, 175 °C | IFX page 8, diagram 10, read the same way |
+| Single-pulse thermal impedance, as a share of 0.6 °C/W: 0.26 at 1 ms, 0.52 at 10 ms, 0.95 at 100 ms, 1.0 at 1 s | IFX page 6, diagram 4, read the same way at 300 dpi |
+| Gate voltage rises in a straight line to the plateau, so charge to the 3.0 V threshold is about 37 × 3.0 / 4.6 = 24 nC (no table gives it) | IFX page 9, diagram 14 |
+| Footprint: tab land 9.30 to 9.50 by 10.70 to 10.90 mm (F2, F4), lead lands 4.50 to 4.70 by 1.25 to 1.45 (F3, F6), 3.65 to 3.85 between them (F5), 16.05 to 16.25 overall (F1); body 8.51 to 9.45 by 9.80 to 10.31, 4.30 to 4.57 high; lead tip to body end 14.61 to 15.88. The middle of each range is used. No stencil is given: the paste is a design decision | IFX page 10, figure 1 (drawing Z8B00003324, revision 01). Used in [channel/footprints.py](channel/footprints.py), typed again in `check.py` section 6 |
+
+### IPB020N10N5LF, the battery switch (since 2026-11-30, decisions.md 34)
+
+Document IFXLF above; pages are PDF pages.
+
+| Pin | Name | Net | Datasheet says | Where |
+|---|---|---|---|---|
+| 1 | G | SW_GATE | Gate, pin 1 | IFXLF page 1, the pin picture and symbol |
+| 2 (the tab) | D | BATT_S | Drain, "Pin 2, Tab"; pin 2 is a cut-short lead with no land (N = 2) | IFXLF page 1; page 10 |
+| 3 | S | VBUS | Source, pin 3 | IFXLF page 1 |
+
+| Fact | Where |
+|---|---|
+| 100 V; ±20 V on the gate; junction −55 to 150 °C; 0.25 / 0.4 °C/W junction to case | IFXLF page 3 |
+| 1.8 / 2.0 mΩ at 10 V, 100 A; threshold 2.5 / 3.3 / 4.1 V at 270 µA | IFXLF page 4 |
+| Qg 195 nC and Qgd 141 nC typical, at 50 V and 180 A; no maximum given | IFXLF page 4 |
+| Safe area at 50 V, case 25 °C: about 5.1 A held, 13.4 A for 10 ms, 25.6 A for 1 ms | IFXLF page 6, diagram 3, read by finding the lines' pixels on the page drawn at 300 dpi |
+| On-resistance against temperature, normalised to 25 °C (one typical curve, no max curve): 1.25 at 75 °C, 1.54 at 125 °C, 1.71 at 150 °C. Used by `switchheat.py` | IFXLF page 8, diagram 9, read the same way at 150 dpi |
+| Junction to ambient 62 K/W on a minimal footprint, 40 K/W on 6 cm² of copper (for comparison; not used) | IFXLF page 3 |
+| Package drawing Z8B00003324 revision 01, the same numbers as the IPB027N10N5's (F1 to F6, D, E, H) | IFXLF page 10 |
+
+### CSD19536KTT (the bridge's six and then the battery switch, 2026-11-27 to 2026-11-30)
 
 | Pin | Name | Net, high side | Net, low side | Datasheet says | Where |
 |---|---|---|---|---|---|
@@ -574,3 +835,16 @@ No reference, design decision:
   choosing again.
 - bom.md cites "table 22 page 67" for COUT. Table 22 is on page 68 and
   gives no value. bom.md was not changed.
+
+## MOSFET candidates (added 2026-11-30)
+
+Twenty-four 100 V MOSFETs were read as cheaper candidates for the
+CSD19536KTT. One, the IPB027N10N5, is now on the board (its pins are
+logged above, "IPB027N10N5, all nine"); the others are not in
+`circuit.py`, so they have no connection to log. Their documents (LCSC's copies, with revision and SHA-256)
+are listed in
+[docs/research/mosfet-alternatives.md](../docs/research/mosfet-alternatives.md).
+The page for each figure used is in
+[mosfet_alternatives.py](../docs/research/mosfet_alternatives.py). If
+one is chosen, its pins and the pages they come from go into this log
+like any other part's.

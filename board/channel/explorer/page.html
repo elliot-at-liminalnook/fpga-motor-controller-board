@@ -1,0 +1,269 @@
+<title>Channel Schematic Explorer</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Sans+Condensed:wght@600&display=swap">
+<style>
+/* Layout: a block map on top (the board as thirteen boxes), then the chosen block's story and parts, then reference lists. */
+:root {
+  --bg: #f1f4f1; --panel: #ffffff; --ink: #17211c; --muted: #5a6860; --line: #cdd5cf; --accent: #0f6b4a;
+  --path: #b4481f; --control: #2a5ca6; --sensing: #0c7781; --supply: #8f6200; --link: #74459b;
+  --sans: "IBM Plex Sans", system-ui, sans-serif; --head: "IBM Plex Sans Condensed", "IBM Plex Sans", system-ui, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, Menlo, monospace;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) {
+  --bg: #101613; --panel: #19211d; --ink: #e3eae5; --muted: #98a79e; --line: #2e3a34; --accent: #53c492;
+  --path: #ea875f; --control: #7eaaec; --sensing: #4fc5ce; --supply: #dbad42; --link: #bb95de; color-scheme: dark } }
+:root[data-theme="dark"] {
+  --bg: #101613; --panel: #19211d; --ink: #e3eae5; --muted: #98a79e; --line: #2e3a34; --accent: #53c492;
+  --path: #ea875f; --control: #7eaaec; --sensing: #4fc5ce; --supply: #dbad42; --link: #bb95de; color-scheme: dark }
+* { box-sizing: border-box }
+body { background: var(--bg); color: var(--ink); font: 16px/1.55 var(--sans); }
+.wrap { max-width: 1080px; margin: 0 auto; padding-block: 28px 64px; padding-left: max(16px, env(safe-area-inset-left, 0px)); padding-right: max(16px, env(safe-area-inset-right, 0px)); display: flex; flex-direction: column; gap: 28px }
+h1, h2, h3 { font-family: var(--head); font-weight: 600; line-height: 1.15; margin: 0; text-wrap: balance }
+h1 { font-size: 2rem } h2 { font-size: 1.45rem } h3 { font-size: 1.05rem; letter-spacing: .01em }
+p { margin: 0; max-width: 68ch }
+.lede { color: var(--muted); max-width: 70ch }
+.eyebrow { font: 500 .72rem var(--mono); letter-spacing: .09em; text-transform: uppercase; color: var(--muted) }
+header { display: flex; flex-direction: column; gap: 8px }
+section { display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+.panel { background: var(--panel); border: 1px solid var(--line); border-radius: 6px; padding: 18px; display: flex; flex-direction: column; gap: 14px; min-width: 0 }
+.mapbox { overflow-x: auto; background: var(--panel); border: 1px solid var(--line); border-radius: 6px;
+  background-image: linear-gradient(color-mix(in srgb, var(--line) 40%, transparent) 1px, transparent 1px), linear-gradient(90deg, color-mix(in srgb, var(--line) 40%, transparent) 1px, transparent 1px); background-size: 22px 22px; background-position: -1px -1px }
+.mapbox svg { display: block; width: 100%; min-width: 720px; height: auto }
+.legend { display: flex; flex-wrap: wrap; gap: 6px 16px; font-size: .85rem; color: var(--muted) }
+.legend span::before { content: ""; display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; background: var(--c) }
+.blk { cursor: pointer; outline: none }
+.blk rect { fill: color-mix(in srgb, var(--c) 13%, var(--panel)); stroke: var(--c); stroke-width: 1.5 }
+.blk text { fill: var(--ink); font: 600 15px var(--head) }
+.blk text.sub { fill: var(--muted); font: 400 11.5px var(--mono) }
+.blk.on rect { stroke-width: 3.5; fill: color-mix(in srgb, var(--c) 26%, var(--panel)) }
+.blk:focus-visible rect { stroke-dasharray: 5 3; stroke-width: 3 }
+.blk.dim rect { fill: var(--panel); stroke-opacity: .55 } .blk.dim text { opacity: .6 }
+.ext rect { fill: var(--panel); stroke: var(--muted); stroke-dasharray: 4 3 }
+.ext text { fill: var(--muted); font: 500 13px var(--sans) }
+.wire { stroke: var(--muted); opacity: .22; fill: none }
+.wire.on { stroke: var(--accent); opacity: .95 }
+.wire.off { opacity: .06 }
+.bus { stroke: var(--path); stroke-width: 6; fill: none; stroke-linecap: round }
+.buslabel { fill: var(--path); font: 500 11px var(--mono) }
+.fam { --c: var(--control) } .fam-path { --c: var(--path) } .fam-control { --c: var(--control) } .fam-sensing { --c: var(--sensing) } .fam-supply { --c: var(--supply) } .fam-link { --c: var(--link) }
+.chip { display: inline-block; font: 500 .72rem var(--mono); letter-spacing: .06em; text-transform: uppercase; padding: 2px 8px; border-radius: 3px; color: var(--c); border: 1px solid var(--c) }
+.two { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 22px }
+@media (max-width: 760px) { .two { grid-template-columns: minmax(0, 1fr) } h1 { font-size: 1.6rem } }
+.story { display: flex; flex-direction: column; gap: 10px }
+dl { margin: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px }
+dt { font-weight: 600 } dd { margin: 0; color: var(--muted); font-size: .93rem }
+.joins { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 10px }
+.joins li { display: flex; flex-direction: column; gap: 4px; padding-left: 10px; border-left: 3px solid var(--c) }
+button { font: inherit; color: inherit }
+.linkbtn { background: none; border: 0; padding: 0; text-align: left; cursor: pointer; font-weight: 600; color: var(--accent); text-decoration: underline; text-underline-offset: 3px }
+.net { font: 400 .8rem var(--mono); background: color-mix(in srgb, var(--ink) 7%, var(--panel)); border: 1px solid var(--line); border-radius: 3px; padding: 0 5px; cursor: pointer; color: var(--ink) }
+.net.rail { border-color: var(--supply); color: var(--supply) }
+.nets { display: flex; flex-wrap: wrap; gap: 4px; align-items: center; font-size: .85rem; color: var(--muted) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px }
+.find { display: flex; gap: 8px; flex-wrap: wrap; align-items: center }
+.find input { flex: 1 1 240px; min-width: 0; font: inherit; padding: 8px 10px; border: 1px solid var(--line); border-radius: 4px; background: var(--bg); color: var(--ink) }
+.find button { padding: 8px 12px; border: 1px solid var(--line); border-radius: 4px; background: var(--panel); cursor: pointer }
+.tablebox { overflow-x: auto }
+table { border-collapse: collapse; width: 100%; font-size: .92rem }
+th { text-align: left; font: 500 .72rem var(--mono); letter-spacing: .08em; text-transform: uppercase; color: var(--muted); padding: 6px 10px 6px 0; border-bottom: 1px solid var(--line) }
+td { padding: 7px 10px 7px 0; border-bottom: 1px solid var(--line); vertical-align: top }
+td.ref { font: 500 .88rem var(--mono); white-space: nowrap } td.val { font: 400 .85rem var(--mono); overflow-wrap: anywhere; min-width: 9ch }
+tr.part { cursor: pointer } tr.part:hover td { background: color-mix(in srgb, var(--accent) 6%, var(--panel)) }
+tr.part td.ref::before { content: "▸ "; color: var(--muted) } tr.part.open td.ref::before { content: "▾ " }
+tr.more td { background: color-mix(in srgb, var(--ink) 4%, var(--panel)); padding: 12px }
+.conn { display: flex; flex-direction: column; gap: 8px }
+.conn > div { display: flex; flex-direction: column; gap: 3px }
+.also { color: var(--muted); font-size: .88rem; padding-left: 12px }
+.also b { font: 500 .82rem var(--mono); color: var(--ink) }
+details > summary { cursor: pointer; font-weight: 600; padding: 6px 0 }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 14px 22px }
+.grid > div { display: flex; flex-direction: column; gap: 2px; min-width: 0 }
+.grid .k { font: 500 .8rem var(--mono); color: var(--muted) }
+.small { font-size: .88rem; color: var(--muted) }
+a { color: var(--accent) }
+</style>
+
+<div class="wrap">
+  <header>
+    <span class="eyebrow">FOC motor controller · one motor channel</span>
+    <h1>Channel Schematic Explorer</h1>
+    <p class="lede">The board for one motor, as thirteen blocks. Pick a block to read what it does, see its parts, and follow its wires to the other blocks. Everything here is read from <code>circuit.py</code>, the file that is the circuit.</p>
+  </header>
+
+  <section aria-labelledby="h-map">
+    <h2 id="h-map">The board at a glance</h2>
+    <p class="lede">Power flows along the top, from the battery to the motor. Everything below controls, measures or feeds that path. Thin lines join blocks that share at least one signal wire.</p>
+    <div class="mapbox"><svg id="map" viewBox="0 0 1000 470" role="group" aria-label="Block map of the board"></svg></div>
+    <div class="legend">
+      <span class="fam-path">carries the motor's power</span><span class="fam-control">control and protection</span>
+      <span class="fam-sensing">measuring</span><span class="fam-supply">low-voltage supplies</span><span class="fam-link">links to the outside</span>
+    </div>
+  </section>
+
+  <section id="detail" aria-live="polite"></section>
+
+  <section aria-labelledby="h-find">
+    <h2 id="h-find">Find a part or a wire</h2>
+    <p class="lede">Type a part's name (U24), a value (10k), a word from its job (pull-up), or a wire's name (CAN_TX).</p>
+    <div class="panel">
+      <form class="find" id="findform"><input id="q" type="search" placeholder="e.g. watchdog, Q7, VBUS" aria-label="Search parts and wires" autocomplete="off"><button type="submit">Find</button><button type="button" id="clear">Clear</button></form>
+      <div id="results" class="small">Nothing searched yet.</div>
+    </div>
+  </section>
+
+  <section aria-labelledby="h-rails">
+    <h2 id="h-rails">The supply rails</h2>
+    <p class="lede">A rail is a wire that carries a steady supply voltage to many parts. A name starting with + is a positive supply. Ground is the zero that every voltage is measured against.</p>
+    <div class="panel"><div class="tablebox"><table id="rails"></table></div></div>
+  </section>
+
+  <section aria-labelledby="h-kinds">
+    <h2 id="h-kinds">Kinds of part</h2>
+    <p class="lede">Each part's name starts with a letter that says what kind it is: R1 is a resistor, U10 a chip.</p>
+    <div class="panel"><div class="grid" id="kinds"></div></div>
+  </section>
+
+  <p class="small">A reading aid, not a check. It does not show where parts sit on the board or how the tracks run, and the board itself is unfinished and has never been built. A "wire" here is what engineers call a net: every pin joined together under one name.</p>
+</div>
+
+<script>
+const DATA = /*DATA*/;
+const $ = (s) => document.querySelector(s);
+const esc = (t) => String(t).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const blocks = Object.fromEntries(DATA.blocks.map((b) => [b.id, b]));
+const parts = Object.fromEntries(DATA.parts.map((p) => [p.r, p]));
+const kinds = Object.fromEntries(DATA.kinds.map((k) => [k.k, k]));
+const rails = Object.fromEntries(DATA.rails.map((r) => [r.net, r]));
+const isRail = (n) => n in rails || n.startsWith("+");
+const onNet = {};
+for (const p of DATA.parts) for (const [net] of p.p) (onNet[net] ||= []).push(p.r);
+const inBlock = {};
+for (const p of DATA.parts) (inBlock[p.g] ||= []).push(p);
+let current = "power", openRef = null;
+
+// ---- the map
+const CW = 180, CH = 72, X = (c) => 10 + c * 200, Y = (r) => 22 + r * 112;
+const centre = (b) => [X(b.at[0]) + CW / 2, Y(b.at[1]) + CH / 2];
+function drawMap() {
+  const ext = [["Battery", 0, 0], ["Motor", 4, 0], ["Rest of the robot", 0, 3]];
+  let s = "";
+  for (const l of DATA.links) {
+    const [x1, y1] = centre(blocks[l.a]), [x2, y2] = centre(blocks[l.b]);
+    s += `<line class="wire" data-a="${l.a}" data-b="${l.b}" x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke-width="${Math.min(1 + Math.log2(l.nets.length + 1), 5).toFixed(1)}"/>`;
+  }
+  const by = Y(0) + CH / 2;
+  for (let c = 0; c < 4; c++) s += `<path class="bus" d="M${X(c) + CW - (c ? 0 : 14)} ${by} H${X(c + 1) + (c === 3 ? 14 : 0)}"/>`;
+  s += `<text class="buslabel" x="${X(2) + CW / 2}" y="${Y(0) - 7}" text-anchor="middle">battery supply (VBUS)</text><text class="buslabel" x="${X(4) + CW / 2}" y="${Y(0) - 7}" text-anchor="middle">motor wires A, B, C</text>`;
+  const [lx, ly] = centre(blocks.logic);
+  s += `<line class="wire" style="opacity:.6" x1="${X(0) + CW}" y1="${ly}" x2="${lx}" y2="${ly}" stroke-width="2"/>`;
+  for (const [name, c, r] of ext)
+    s += `<g class="ext"><rect x="${X(c) + 14}" y="${Y(r) + 10}" width="${CW - 28}" height="${CH - 20}" rx="26"/><text x="${X(c) + CW / 2}" y="${Y(r) + CH / 2 + 5}" text-anchor="middle">${name}</text></g>`;
+  for (const b of DATA.blocks)
+    s += `<g class="blk fam-${b.family}" data-id="${b.id}" tabindex="0" role="button" aria-label="${esc(b.name)}"><rect x="${X(b.at[0])}" y="${Y(b.at[1])}" width="${CW}" height="${CH}" rx="5"/>` +
+      `<text x="${X(b.at[0]) + 12}" y="${Y(b.at[1]) + 30}">${esc(b.short)}</text><text class="sub" x="${X(b.at[0]) + 12}" y="${Y(b.at[1]) + 52}">${inBlock[b.id].length} parts</text></g>`;
+  $("#map").innerHTML = s;
+  $("#map").addEventListener("click", (e) => { const g = e.target.closest(".blk"); if (g) select(g.dataset.id, true); });
+  $("#map").addEventListener("keydown", (e) => { const g = e.target.closest(".blk"); if (g && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); select(g.dataset.id, true); } });
+}
+function linksOf(id) { return DATA.links.filter((l) => l.a === id || l.b === id).map((l) => ({ other: l.a === id ? l.b : l.a, nets: l.nets })).sort((p, q) => q.nets.length - p.nets.length); }
+function paintMap() {
+  const near = new Set(linksOf(current).map((l) => l.other));
+  document.querySelectorAll(".blk").forEach((g) => { g.classList.toggle("on", g.dataset.id === current); g.classList.toggle("dim", g.dataset.id !== current && !near.has(g.dataset.id)); g.setAttribute("aria-pressed", g.dataset.id === current); });
+  document.querySelectorAll(".wire[data-a]").forEach((w) => { const on = w.dataset.a === current || w.dataset.b === current; w.classList.toggle("on", on); w.classList.toggle("off", !on); });
+}
+
+// ---- pieces of text
+const netBtn = (n) => `<button type="button" class="net${isRail(n) ? " rail" : ""}" data-net="${esc(n)}" title="Show every part on this wire">${esc(n)}</button>`;
+const famName = { path: "power path", control: "control", sensing: "measuring", supply: "supplies", link: "outside link" };
+function partRow(p, showBlock) {
+  const open = p.r === openRef;
+  let h = `<tr class="part${open ? " open" : ""}" data-ref="${p.r}" tabindex="0"><td class="ref">${p.r}</td><td>${esc(kinds[p.k].name)}</td><td class="val">${esc(p.v)}</td><td>${esc(p.n)}${showBlock ? ` <span class="small">· ${esc(blocks[p.g].name)}</span>` : ""}</td></tr>`;
+  if (open) h += `<tr class="more"><td colspan="4">${partDetail(p)}</td></tr>`;
+  return h;
+}
+function partDetail(p) {
+  let h = `<div class="conn"><div class="small">${esc(kinds[p.k].text)}${p.d ? ` <a href="${esc(p.d)}" target="_blank" rel="noopener">Maker's datasheet</a>` : ""}</div><h3>What each pin joins to</h3>`;
+  if (!p.p.length) h += `<div class="small">No pin of this part is connected.</div>`;
+  for (const [net, pins] of p.p) {
+    const others = onNet[net].filter((r) => r !== p.r);
+    h += `<div><span class="nets">pin${pins.length > 1 ? "s" : ""} ${pins.slice(0, 6).map(esc).join(", ")}${pins.length > 6 ? ` and ${pins.length - 6} more` : ""} → ${netBtn(net)}${rails[net] ? ` ${esc(rails[net].name)}` : ""}</span>`;
+    if (isRail(net)) h += `<span class="also">a supply rail shared by ${others.length + 1} parts</span>`;
+    else if (!others.length) h += `<span class="also">nothing else on this wire</span>`;
+    else h += others.slice(0, 6).map((r) => `<span class="also"><b>${r}</b> ${esc(parts[r].v)}: ${esc(parts[r].n)}${parts[r].g !== p.g ? ` <em>(${esc(blocks[parts[r].g].name)})</em>` : ""}</span>`).join("") + (others.length > 6 ? `<span class="also">and ${others.length - 6} more</span>` : "");
+    h += `</div>`;
+  }
+  return h + `</div>`;
+}
+function table(list, showBlock) { return `<div class="tablebox"><table><thead><tr><th>Name</th><th>Kind</th><th>Value</th><th>What it is for</th></tr></thead><tbody>${list.map((p) => partRow(p, showBlock)).join("")}</tbody></table></div>`; }
+
+// ---- the chosen block
+function drawDetail() {
+  const b = blocks[current], mine = inBlock[current];
+  const main = mine.filter((p) => !["R", "C"].includes(p.k)), rs = mine.filter((p) => p.k === "R"), cs = mine.filter((p) => p.k === "C");
+  const used = [...new Set(mine.flatMap((p) => p.p.map(([n]) => n)).filter(isRail))].sort((x, y) => DATA.rails.findIndex((r) => r.net === x) - DATA.rails.findIndex((r) => r.net === y));
+  const supOpen = openRef && parts[openRef] && parts[openRef].g === current ? parts[openRef].k : "";
+  $("#detail").innerHTML = `
+    <div class="fam-${b.family}" style="display:flex;flex-direction:column;gap:6px"><span><span class="chip">${famName[b.family]}</span></span><h2>${esc(b.name)}</h2><p class="lede">${esc(b.line)}</p></div>
+    <div class="two">
+      <div class="panel"><h3>What it does</h3><div class="story">${b.text.map((t) => `<p>${esc(t)}</p>`).join("")}</div>
+        <h3>Words used here</h3><dl>${b.terms.map(([t, m]) => `<div><dt>${esc(t)}</dt><dd>${esc(m)}</dd></div>`).join("")}</dl></div>
+      <div class="panel"><h3>How it joins the rest</h3>
+        <ul class="joins">${linksOf(current).map((l) => `<li class="fam-${blocks[l.other].family}"><button type="button" class="linkbtn" data-block="${l.other}">${esc(blocks[l.other].name)}</button>
+          <span class="nets">${l.nets.length} wire${l.nets.length > 1 ? "s" : ""}: ${l.nets.slice(0, 8).map(netBtn).join(" ")}${l.nets.length > 8 ? ` and ${l.nets.length - 8} more` : ""}</span></li>`).join("") || `<li class="small">It shares no signal wire with another block.</li>`}</ul>
+        <h3>Supplies it uses</h3><div class="nets">${used.map(netBtn).join(" ")}</div></div>
+    </div>
+    <div class="panel"><h3>Its parts</h3><p class="small">${mine.length} in all. Select a row to see what each pin joins to.</p>
+      ${table(main)}
+      ${rs.length ? `<details${supOpen === "R" ? " open" : ""}><summary>${rs.length} resistors</summary>${table(rs)}</details>` : ""}
+      ${cs.length ? `<details${supOpen === "C" ? " open" : ""}><summary>${cs.length} capacitors</summary>${table(cs)}</details>` : ""}
+    </div>`;
+}
+function select(id, scroll) {
+  if (!blocks[id]) return;
+  current = id; paintMap(); drawDetail();
+  try { history.replaceState(null, "", "#" + id); } catch (e) { location.hash = id; }
+  if (scroll) $("#detail").scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" });
+}
+
+// ---- search
+function search(q) {
+  q = q.trim(); $("#q").value = q;
+  if (!q) { $("#results").innerHTML = "Nothing searched yet."; return; }
+  const low = q.toLowerCase();
+  const exact = Object.keys(onNet).find((n) => n.toLowerCase() === low);
+  let list, head;
+  if (exact) { list = onNet[exact].map((r) => parts[r]); head = `<p>${netBtn(exact)} ${rails[exact] ? `<b>${esc(rails[exact].name)}.</b> ${esc(rails[exact].text)}` : "is a signal wire."} ${list.length} part${list.length > 1 ? "s" : ""} on it:</p>`; }
+  else { list = DATA.parts.filter((p) => (p.r + " " + p.v + " " + p.n + " " + p.p.map(([n]) => n).join(" ")).toLowerCase().includes(low)); head = `<p>${list.length} part${list.length === 1 ? "" : "s"} match “${esc(q)}”.</p>`; }
+  const shown = list.slice(0, 60);
+  $("#results").innerHTML = head + (shown.length ? table(shown, true) : "") + (list.length > 60 ? `<p>Showing the first 60. Add a word to narrow it.</p>` : "");
+}
+
+// ---- reference lists
+function drawLists() {
+  $("#rails").innerHTML = `<thead><tr><th>Wire</th><th>Name</th><th>What it is</th><th>Parts on it</th></tr></thead><tbody>` +
+    DATA.rails.map((r) => `<tr><td>${netBtn(r.net)}</td><td>${esc(r.name)}</td><td>${esc(r.text)}</td><td style="font-variant-numeric:tabular-nums">${onNet[r.net].length}</td></tr>`).join("") + `</tbody>`;
+  $("#kinds").innerHTML = DATA.kinds.map((k) => `<div><span class="k">${k.k}… · ${DATA.parts.filter((p) => p.k === k.k).length} on the board</span><b>${esc(k.name)}</b><span class="small">${esc(k.text)}</span></div>`).join("");
+}
+
+// ---- clicks anywhere
+document.addEventListener("click", (e) => {
+  const net = e.target.closest("[data-net]"), blk = e.target.closest("[data-block]"), row = e.target.closest("tr.part");
+  if (net) { search(net.dataset.net); $("#h-find").scrollIntoView({ block: "start" }); }
+  else if (blk) select(blk.dataset.block, true);
+  else if (row) toggle(row.dataset.ref, row.closest("#results"));
+});
+document.addEventListener("keydown", (e) => { const row = e.target.closest && e.target.closest("tr.part"); if (row && e.key === "Enter") toggle(row.dataset.ref, row.closest("#results")); });
+function toggle(ref, inResults) {
+  openRef = openRef === ref ? null : ref;
+  if (inResults) search($("#q").value); else drawDetail();
+  const again = (inResults ? $("#results") : $("#detail")).querySelector(`tr[data-ref="${ref}"]`);
+  if (again) again.focus({ preventScroll: true });
+}
+$("#findform").addEventListener("submit", (e) => { e.preventDefault(); search($("#q").value); });
+$("#q").addEventListener("input", () => search($("#q").value));
+$("#clear").addEventListener("click", () => search(""));
+window.addEventListener("hashchange", () => { const id = location.hash.slice(1); if (blocks[id] && id !== current) select(id); });
+
+drawMap(); drawLists();
+select(blocks[location.hash.slice(1)] ? location.hash.slice(1) : "power");
+</script>

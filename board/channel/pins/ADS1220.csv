@@ -1,0 +1,18 @@
+# TI ADS1220 (ADS1220IPWR), 16-pin TSSOP (PW); the RVA (VQFN) package uses different numbers. Source: datasheet SBAS501D (rev. D, May 2026), Figure 5-2 and Table 5-1 "Pin Functions" on page 4. Overbarred names: pin 2 CS (written CS_N), pin 14 DRDY (written DRDY_N), and the DRDY part of pin 15 DOUT/DRDY (written DOUT/DRDY_N). PW has no thermal pad. DOUT/DRDY_N goes high-impedance when CS is high (page 36).
+# number,name,type
+1,SCLK,in
+2,CS_N,in
+3,CLK,in
+4,DGND,pwr
+5,AVSS,pwr
+6,AIN3/REFN1,in
+7,AIN2,in
+8,REFN0,in
+9,REFP0,in
+10,AIN1,in
+11,AIN0/REFP1,in
+12,AVDD,pwr
+13,DVDD,pwr
+14,DRDY_N,out
+15,DOUT/DRDY_N,tri
+16,DIN,in

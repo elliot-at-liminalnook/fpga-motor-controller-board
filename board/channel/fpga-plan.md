@@ -146,7 +146,7 @@ So layer 2 must hold ENABLE low firmly, not pulse it.
 | The FPGA never loads (no logic side at power-up) | It is still waiting for its design | 3: the same, for as long as it waits |
 | The battery side loses power | Everything on it stops | 3: the driver has no supply. A matching line in the other direction, also through an "F" channel, tells the RP2040 |
 | The stop line is pulled (row T) | — | Straight to the enable gate, not through the FPGA (study section 3) |
-| Short circuit | The driver | 3: the trip of lesson 08, 0.4 V for 4 µs |
+| Short circuit | The driver | 3: the trip of lesson 08, 0.5 V for 4 µs (0.4 V until 2026-11-30) |
 
 ### The pull-down figure
 

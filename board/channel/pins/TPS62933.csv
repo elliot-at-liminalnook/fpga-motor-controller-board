@@ -1,0 +1,10 @@
+# TI TPS62933 (TPS62933DRLR; soft-start variant, pin 7 = SS), 8-pin SOT-5X3 / SOT583 (DRL, drawing DRL0008A). Source: datasheet SLUSEA4D (rev. D, August 2022), table 7-1 "Pin Functions" on pages 3-4 and figure 7-1 on page 3. The TPS62933P/O variants have PG instead of SS on pin 7. No exposed pad.
+# number,name,type
+1,RT,in
+2,EN,in
+3,VIN,pwr
+4,GND,pwr
+5,SW,pwrout
+6,BST,pwr
+7,SS,in
+8,FB,in

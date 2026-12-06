@@ -81,6 +81,11 @@ halved and still leave margin; that is a choice, not a need.
 
 ## What the board draws
 
+(Since 2026-11-28 the regulator's output reaches the rail through a supply
+switch-over chip, about 40 milliohm, that chooses between it and a USB
+cable: board/decisions.md, 32. That chip is not in this lesson's circuit,
+and the list below is the board as it was when the lesson was written.)
+
 `run.py` adds up everything on the 3.3 V rail in `circuit.py`:
 
 | Consumer | Typical | Most | From |

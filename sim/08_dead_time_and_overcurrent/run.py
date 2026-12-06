@@ -6,9 +6,11 @@ simulates one switching edge and compares. Part B is arithmetic only:
 which overcurrent threshold corresponds to which current.
 
 Every figure marked DRV is from SLVSDY6A (DRV8353RS), every figure marked
-FET from SLPS540C (CSD19536KTT, the D2PAK MOSFET chosen on 2026-11-27).
-Page numbers are in README.md. The part it replaced, CSD19532Q5B
-(SLPS414B), is kept in OLD_FET below so the two can be compared.
+FET from Infineon's IPB027N10N5 data sheet, Rev. 2.4 (the D2PAK MOSFET since
+2026-11-30, board/decisions.md 34). From 2026-11-27 it was TI's CSD19536KTT
+(SLPS540C); README.md keeps what this lesson found for it. Page numbers are
+in README.md and beside each figure. The 5 x 6 mm CSD19532Q5B (SLPS414B)
+before both is kept in OLD_FET below so the two can be compared.
 """
 import math
 import pathlib
@@ -48,30 +50,35 @@ VBUS = 50.4  # battery full, volts
 I_CONT, I_PEAK = 30.0, 60.0  # amps per phase, decided in board/features.md
 R_SHUNT = 0.5e-3  # ohms, board/channel/circuit.py
 
-# --------------------------------- FET, SLPS540C page 3 (section 4.1)
-# The test conditions are 50 V and 100 A. The old part's were 50 V and 17 A,
-# so the "charge to carry the test current" (Qgs) means a different current.
-QG, QGD, QGS, QGTH = 118e-9, 17e-9, 37e-9, 24e-9  # typical, at 50 V and 100 A
-QG_MAX = 153e-9  # the only gate charge with a maximum
-CISS, COSS, CRSS = 9250e-12, 1820e-12, 47e-12  # typical, at 50 V
-CISS_MAX = 12000e-12
-QOSS = 335e-9
-VTH_MIN, VTH_TYP = 2.1, 2.5  # at 250 uA, 25 C
-RG_TYP, RG_MAX = 1.4, 2.8  # resistance inside the gate
-RDS_TYP, RDS_MAX = 2.0e-3, 2.4e-3  # at a 10 V gate and 100 A, 25 C
-# Page 5, figure 4-8, the 10 V curve, read by eye (pixel positions on a
-# 200 dpi render): 1.69 at 125 C, 1.89 at 150 C, 2.10 at 175 C.
-HOT_125, HOT_150, HOT_175 = 1.7, 1.9, 2.1
-TJ_MAX = 175.0  # page 1, "Operating Junction -55 to 175"; the old part's was 150
-# Page 5, figure 4-6, typical threshold against temperature, read by eye:
-# 2.49 V at 25 C (the table's 2.5), 1.78 V at 125 C, 1.55 V at 150 C, about
-# 1.25 V where the curve ends at 175 C. The datasheet has no curve for the
-# minimum; scaling the 2.1 V minimum by the same ratio is this lesson's own
+# ------------------- FET, IPB027N10N5 data sheet Rev. 2.4, pages 3 to 5 and 8 to 9
+# The test conditions are 50 V and 100 A, as the CSD19536KTT's were. The old
+# 5 x 6 mm part's were 50 V and 17 A, so its Qgs means a different current.
+QG, QGD, QGS = 112e-9, 23e-9, 37e-9  # typical, at 50 V and 100 A (page 4, table 6)
+# Infineon gives no charge to threshold, Qg(th). Diagram 14 (page 9) draws
+# the gate voltage rising in a straight line from 0 to the 4.6 V plateau at
+# Qgs, so to the 3.0 V typical threshold: 37 nC x 3.0 / 4.6 = 24 nC. Read
+# from the drawing, not a table.
+QGTH = 37e-9 * 3.0 / 4.6
+QG_MAX = 139e-9  # page 4: "defined by design, not subject to production test"
+CISS, COSS, CRSS = 7920e-12, 1210e-12, 53e-12  # typical, at 50 V (page 4, table 5)
+CISS_MAX = 10300e-12
+QOSS = 142e-9  # page 4, table 6
+VTH_MIN, VTH_TYP = 2.2, 3.0  # at 184 uA, 25 C (page 4, table 4)
+RG_TYP, RG_MAX = 1.2, 1.8  # resistance inside the gate (page 4)
+RDS_TYP, RDS_MAX = 2.4e-3, 2.7e-3  # at a 10 V gate and 100 A, 25 C (page 4)
+# Page 8, diagram 9, the "max" curve, read off the page drawn at 150 dpi by
+# finding the line's pixels: 2.70, 4.45, 5.04, 5.69 mohm at 25, 125, 150, 175 C.
+HOT_125, HOT_150, HOT_175 = 1.65, 1.87, 2.11
+TJ_MAX = 175.0  # page 3; the 5 x 6 mm part's was 150
+# Page 8, diagram 10, typical threshold against temperature (the 184 uA
+# curve), read the same way: 3.00 V at 25 C (the table's 3.0), 2.12 V at
+# 125 C, 1.81 V at 150 C, 1.45 V at 175 C. The data sheet has no curve for the
+# minimum; scaling the 2.2 V minimum by the same ratio is this lesson's own
 # assumption, no reference.
-VTH_TYP_HOT = {125: 1.78, 150: 1.55, 175: 1.25}
-VSD, I_TEST = 0.9, 100.0  # body diode drop at 100 A, and the charge figures' test current
-IDM = 400.0  # pulsed drain current, page 1, pulses up to 100 us
-GFS = 329.0  # transconductance at 100 A, page 3: used only to say what the model leaves out
+VTH_TYP_HOT = {125: 2.12, 150: 1.81, 175: 1.45}
+VSD, I_TEST = 0.92, 100.0  # body diode drop at 100 A (page 5), and the charge figures' test current
+IDM = 664.0  # pulsed drain current, page 3 ("see diagram 3": the 1 us line of the safe area)
+GFS = 204.0  # transconductance at 100 A, typical, page 4: used only to say what the model leaves out
 
 # The part it replaced, CSD19532Q5B (SLPS414B page 3; figure 8 page 6 read by
 # eye), for the comparison printed at the end of Part A. History only.
@@ -102,9 +109,12 @@ CSA_GAIN = [5, 10, 20, 40]
 # -------------------------------------------------- the settings chosen
 # 2026-11-27, for the CSD19536KTT: TDRIVE 1000 -> 2000 ns, DEAD_TIME 100 ->
 # 400 ns, VDS_LVL 0.8 -> 0.4 V. IDRIVEP and IDRIVEN unchanged at 300 mA.
+# 2026-11-30, for the IPB027N10N5: TDRIVE, DEAD_TIME and IDRIVE unchanged; VDS_LVL 0.4 -> 0.5 V (below).
+# 2026-11-30, VDS_LVL 0.4 -> 0.5 V: the IPB027N10N5's resistance at 175 C (2.7 mohm x 2.11) made 0.4 V's
+# earliest trip 63 A, under the 66 A it must clear.
 P_CODE, N_CODE, TDRIVE_CODE, DEAD_CODE = 0b0100, 0b0011, 0b10, 0b11
-VDS_CODE, DEG_CODE, SEN_CODE = 0b0111, 0b10, 0b00
-VDS_CODE_ALT = 0b0110  # 0.3 V: the one below, shown so the owner can see why not
+VDS_CODE, DEG_CODE, SEN_CODE = 0b1000, 0b10, 0b00
+VDS_CODE_ALT = 0b0111  # 0.4 V: the one below, shown so the owner can see why not
 OLD_SETTINGS = dict(TDRIVE_CODE=0b01, DEAD_CODE=0b01)  # what the CSD19532Q5B had
 # The motor's current is not smooth: it ramps up and down inside every PWM
 # period. sim/10_current_sensing/run.py prints "a swing of 12 A inside each
@@ -118,7 +128,7 @@ CGS = CISS - CRSS
 CGD = QGD / 50.0  # the constant capacitance that holds Qgd at 50 V
 CDS = QOSS / 50.0 - CGD
 KP = 2 * I_TEST / ((QGS - QGTH) / CISS) ** 2  # so that 100 A needs Qgs on the gate
-DIODE_IS = I_TEST * math.exp(-VSD / 0.025865)  # gives 0.9 V at 100 A
+DIODE_IS = I_TEST * math.exp(-VSD / 0.025865)  # gives 0.92 V at 100 A
 VT = 0.025865  # thermal voltage at the simulator's 27 C
 
 print("Part A: gate drive, by hand from the datasheets")
@@ -150,7 +160,7 @@ t_full_max = QG_FULL_MAX / I_P
 t_off = (QG_FULL - QGTH) / I_N
 t_tail = QGS / I_N
 vth_min_hot = {T: VTH_MIN * v / VTH_TYP for T, v in VTH_TYP_HOT.items()}
-print("  Lowest threshold when hot (typical curve, figure 4-6, scaled to the 2.1 V minimum; assumption): "
+print(f"  Lowest threshold when hot (typical curve, diagram 10, scaled to the {VTH_MIN} V minimum; assumption): "
       + ", ".join(f"{v:.2f} V at {T} C" for T, v in vth_min_hot.items()))
 print("  Design rules for the chosen settings (hand figures only):")
 design(I_P * RG_MAX <= VTH_MIN / 2, f"bump with worst gate resistance {I_P * RG_MAX:.2f} V <= half the lowest threshold {VTH_MIN / 2:.2f} V")
@@ -225,10 +235,11 @@ CASES = [
     ("Chosen: 300 mA, driver NOT holding (150 kohm only)", I_P, ROFF, I_CONT),
 ]
 TOL_BUMP, TOL_Q = 0.10, 0.05
-# Against the datasheet's Qg the model comes out about 4 % low (the old part:
-# 1 %). The model's Cgd is fixed at Qgd / 50 V = 340 pF; the real one is far
-# larger once the drain is near zero (figure 4-5: about 2 nF), so the real
-# gate takes more charge after the plateau. Same 5 % tolerance as before.
+# Against the datasheet's Qg the model comes out about 5 % low (4 % for the
+# CSD19536KTT, 1 % for the 5 x 6 mm part). The model's Cgd is fixed at
+# Qgd / 50 V = 460 pF; the real one is far larger once the drain is near zero
+# (diagram 11, page 8: Crss rises to about 1.8 nF at 0 V), so the real gate takes
+# more charge after the plateau. Same 5 % tolerance as before.
 # The hand method says every bit of gate current goes into Cgd. That
 # leaves out the current the channel must supply to charge the output
 # capacitance of both MOSFETs, which rounds the corners of the edge. At

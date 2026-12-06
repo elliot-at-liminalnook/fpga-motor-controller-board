@@ -5,9 +5,10 @@ One MOSFET's heat path, from its inside (the "junction") to the robot's
 frame, as a chain of thermal resistances with a heat capacity at each
 joint. The chain is integrated over time with scipy.
 
-The MOSFET is TI's CSD19536KTT, a D2PAK, since 2026-11-27. Until then it
-was the CSD19532Q5B, a 5 x 6 mm part; README.md keeps what this lesson
-found for that one.
+The MOSFET is Infineon's IPB027N10N5, a D2PAK, since 2026-11-30. From
+2026-11-27 it was TI's CSD19536KTT, also a D2PAK, and before that the
+CSD19532Q5B, a 5 x 6 mm part; README.md keeps what this lesson found for
+those.
 
   0. The figures copied from board/channel/thermal.py still give what
      that script prints.
@@ -42,12 +43,12 @@ THERMAL_PY = ROOT / "board" / "channel" / "thermal.py"
 
 # ---- Copied from board/channel/thermal.py, which prints and exits when
 # ---- imported. Check 0 fails if these stop reproducing what it prints.
-# From the MOSFET's datasheet: TI CSD19536KTT, SLPS540C, revision C, May 2025.
-R_ON_25 = 2.4e-3  # ohm, maximum at 25 C with 10 V on the gate           [datasheet page 3, section 4.1]
-R_ON_HOT = 1.7  # times that at 125 C, read by eye from figure 4-8      [datasheet page 5, VGS = 10 V]
-THETA_JC = 0.4  # C/W, junction to case, maximum                        [datasheet page 3, section 4.2]
-T_J_MAX = 175.0  # C, absolute maximum junction temperature             [datasheet page 1]
-Q_GD = 17e-9  # coulomb, gate-to-drain charge, typical                  [datasheet page 3]
+# From the MOSFET's datasheet: Infineon IPB027N10N5, Final Data Sheet Rev. 2.4, 2017-07-11.
+R_ON_25 = 2.7e-3  # ohm, maximum at 25 C with 10 V on the gate           [datasheet page 4, table 4]
+R_ON_HOT = 1.65  # times that at 125 C, diagram 9's max curve           [datasheet page 8: 2.70 -> 4.45 mOhm]
+THETA_JC = 0.6  # C/W, junction to case, maximum                        [datasheet page 3, table 3]
+T_J_MAX = 175.0  # C, absolute maximum junction temperature             [datasheet page 3]
+Q_GD = 23e-9  # coulomb, gate-to-drain charge, typical                  [datasheet page 4, table 5]
 # The board.
 V_BUS = 50.4  # V, 12 cells fully charged                               [owner's decision]
 N_VIAS = 90  # plated holes under each tab, 9 x 10                      [board/channel/layout.py]
@@ -62,10 +63,10 @@ T_FRAME = 50.0  # C, the frame on a warm day                            [assumed
 F_PWM = 20e3  # Hz, switching frequency                                 [assumed, placeholder]
 I_GATE = 0.3  # A, gate drive current setting                           [assumed setting]
 # Heat capacities, as thermal.py has them: 2 MJ/m3/C for the package and the board, no measurement behind it.
-# The package is the D2PAK body, 10.16 x 9.15 x 4.55 mm nominal (datasheet page 13); the board is the
-# glass-epoxy under the tab land, 7.48 x 8.55 mm (datasheet page 14), 1.6 mm thick.
-C_PACKAGE = 10.16e-3 * 9.15e-3 * 4.55e-3 * 2.0e6  # J/C                 [assumed heat per volume]
-C_BOARD = 7.48e-3 * 8.55e-3 * 1.6e-3 * 2.0e6  # J/C                     [assumed heat per volume]
+# The package is the D2PAK body, 10.06 x 8.98 x 4.44 mm, the middle of each range (datasheet page 10: E, D, A);
+# the board is the glass-epoxy under the tab land, 9.40 x 10.80 mm (page 10: F2, F4), 1.6 mm thick.
+C_PACKAGE = 10.06e-3 * 8.98e-3 * 4.44e-3 * 2.0e6  # J/C                 [assumed heat per volume]
+C_BOARD = 9.40e-3 * 10.80e-3 * 1.6e-3 * 2.0e6  # J/C                    [assumed heat per volume]
 
 # ---- New in this lesson.
 COPPER_HEAT = 3.45e6  # J/m3/C: 385 J/kg/C x 8960 kg/m3                 [physical constant]
@@ -74,15 +75,16 @@ C_ISLAND = ISLAND * ISLAND_THICK * COPPER_HEAT  # J/C
 # Where the board's heat capacity hangs on the chain: half-way down the
 # holes.                                                [no reference, design decision]
 VIA_SPLIT = 0.5
-# On-resistance against temperature, as (C, times the 25 C value): the red
-# VGS = 10 V line of figure 4-8, datasheet page 5. Read from the page drawn
-# at 400 dots per inch by finding the line's pixels at each temperature;
-# that is reading by eye with a ruler, not data from TI. Used only for the
-# unchecked "follows temperature" lines.
-R_ON_CURVE = ((25.0, 1.0), (75.0, 1.30), (125.0, 1.69), (150.0, 1.89), (175.0, 2.11))
-# The single-pulse line of figure 4-1, datasheet page 4, read the same way:
-# (pulse length in s, share of 0.4 C/W).
-Z_CURVE = ((1e-3, 0.13), (10e-3, 0.33), (100e-3, 0.81), (1.0, 1.0))
+# On-resistance against temperature, as (C, times the 25 C value): the "max"
+# line of diagram 9, datasheet page 8 (2.70, 3.47, 4.45, 5.04, 5.69 mOhm).
+# Read from the page drawn at 150 dots per inch by finding the line's pixels
+# at each temperature; that is reading with a ruler, not data from Infineon.
+# Used only for the unchecked "follows temperature" lines.
+R_ON_CURVE = ((25.0, 1.0), (75.0, 1.29), (125.0, 1.65), (150.0, 1.87), (175.0, 2.11))
+# The single-pulse line of diagram 4, datasheet page 6, read the same way at
+# 300 dots per inch: (pulse length in s, share of 0.6 C/W). The curve settles at
+# 0.60 C/W, the table's maximum.
+Z_CURVE = ((1e-3, 0.26), (10e-3, 0.52), (100e-3, 0.95), (1.0, 1.0))
 
 I_CONTINUOUS, I_PEAK = 30.0, 60.0  # A, phase current amplitude         [owner's decision]
 SHARE = 1 - math.exp(-1)  # 0.632: how far an exponential gets in one time constant
@@ -248,7 +250,7 @@ def seconds_text(n):
 
 
 # ---------------------------------------------------------------- 0. copies
-print("Lesson 06: the heat path as a resistor-capacitor chain (MOSFET: CSD19536KTT, D2PAK)")
+print("Lesson 06: the heat path as a resistor-capacitor chain (MOSFET: IPB027N10N5, D2PAK)")
 r_jc, r_via, r_pad = links(BASE)
 r_total = r_jc + r_via + r_pad
 c_lumped = C_PACKAGE + C_BOARD
@@ -396,12 +398,12 @@ hot_sim = longest_pulse(chain, T_FRAME_HOT, T_J_LIMIT, constant(p30), constant(p
 hot_steady = T_FRAME_HOT + p60_one * r_total
 check(f"under {T_J_LIMIT:.0f} C (steady would be {hot_steady:.0f} C)", hot_sim, hot_hand, TOL_TWO, "s")
 
-print("   Not checked: on-resistance following the junction (figure 4-8) instead of fixed at 1.7 times:")
+print("   Not checked: on-resistance following the junction (diagram 9) instead of fixed at 1.65 times:")
 follow = {}
 for name, w_fn in (("60 A, motor turning", turning(I_PEAK, r_on_follows)),
                    ("60 A, held still, one MOSFET takes it all", still(I_PEAK, 1.0, r_on_follows))):
     follow[name] = settle(chain, T_FRAME, w_fn)[0]
-    print(f"        {name}: settles at {follow[name]:.0f} C (fixed 1.7: {steady_60[name]:.0f} C)")
+    print(f"        {name}: settles at {follow[name]:.0f} C (fixed 1.65: {steady_60[name]:.0f} C)")
 
 w = steady_60
 print(f"FINDING with the D2PAK and the frame at {T_FRAME:.0f} C, 60 A never passes {T_J_LIMIT:.0f} C, however long it lasts."
@@ -413,7 +415,7 @@ print(f"FINDING it gets {MOST:.0%} of the way there in about {rise_time:.1f} s, 
       f" after {hot_sim:.1f} s.")
 
 # ---------------------------------------------------------------- 4. the datasheet's curve
-print("4. The MOSFET alone, case held at a fixed temperature: one heat capacity against datasheet figure 4-1")
+print("4. The MOSFET alone, case held at a fixed temperature: one heat capacity against datasheet diagram 4")
 part = ([THETA_JC], [C_PACKAGE])
 print(f"        model: {C_PACKAGE:.2f} J/C behind {THETA_JC} C/W, time constant {THETA_JC * C_PACKAGE * 1e3:.0f} ms")
 model_z = {}
@@ -491,7 +493,7 @@ top.text(right, T_J_LIMIT + 2, "125 C: our own limit", ha="right", fontsize=9)
 top.text(right, T_FRAME - 6, "frame, held at 50 C", ha="right", fontsize=9)
 top.annotate(f"settles at {t_end:.0f} C", (burst, t_end), (burst - 9, t_end + 14), arrowprops={"arrowstyle": "->"}, fontsize=9)
 top.set(ylabel="temperature (C)", ylim=(40, 180),
-        title=f"Turning at 30 A, then 60 A held still in one MOSFET for {burst:.0f} s, then back (CSD19536KTT, high side)")
+        title=f"Turning at 30 A, then 60 A held still in one MOSFET for {burst:.0f} s, then back (IPB027N10N5, high side)")
 top.legend(loc="upper left", fontsize=8)
 watts = np.where((t >= 0) & (t < burst), p60_one, p30)
 bottom.plot(t, watts, c="tab:red")

@@ -351,6 +351,65 @@ turned a quarter turn clockwise.
 
 ---
 
+## 8. TI DRL0008A — SOT-5X3, 8 pins (TPS2116), added 2026-11-28
+
+Source: TI SLVSFG1A, drawing 4224486/G 11/2024. Outline p22, land pattern p23 ("LAND PATTERN EXAMPLE,
+EXPOSED METAL SHOWN, SCALE:30X"). Read by Claude from the pages rendered at 170 dpi.
+
+- Lands: `8X (0.67)` long by `8X (0.3)` wide, corners `(R0.05) TYP`.
+- Pitch `6X (0.5)`; the two columns `(1.48)` apart centre line to centre line.
+- Numbering, seen from above: 1 to 4 down the left, 5 to 8 up the right (1 top left, 8 top right).
+- Body (p22): 1.1 to 1.3 across the leads, 2.0 to 2.2 along them; lead tip to lead tip 1.5 to 1.7; 0.6 high at most.
+- Mask: 0.05 max around a land (non-solder-mask-defined) or 0.05 min (solder-mask-defined).
+
+Nothing ambiguous.
+
+## 9. FTDI FT232HQ — 48-pin QFN, 8 x 8 mm, added 2026-11-28
+
+Source: FTDI DS_FT232H version 1.9 (document FT_000288), p49, figure 8.1, "48 pin QFN Package Details"
+(JEDEC MO-220, package code VQFN (Y849)). Read by Claude from the page rendered at 130 dpi. **Outline only:
+FTDI gives no land pattern.**
+
+- D = E = 8.00 BSC. Pitch e = 0.50 BSC.
+- Terminal: length L 0.50 / 0.55 / 0.60; width b 0.20 / 0.25 / 0.30 (note 2: b is measured between 0.15 and
+  0.30 mm from the terminal's tip).
+- Centre pad D2 = E2 = 6.15 / 6.20 / 6.25. Gap from terminal to centre pad K: 0.20 at least.
+- Height A 0.80 / 0.85 / 0.90.
+- Numbering: the drawing's right-hand view is from BELOW (it shows the centre pad). In it 1 to 12 run along
+  the bottom from right to left, 13 to 24 up the left, 25 to 36 along the top from left to right, 37 to 48
+  down the right. Seen from above that is the usual order: 1 at the top left corner of the left side,
+  counting anticlockwise. The view from above beside it shows the dot and "1" at the bottom left with "48"
+  above it, which is the same corner turned a quarter turn.
+- Note 4: "The central soldering pad is floating. Connect it to GND."
+
+The lands in footprints.py: 0.80 long (the longest terminal, 0.60, plus a 0.2 mm toe beyond the package edge),
+0.25 wide, centred 3.80 from the middle; centre pad 6.2 square. A design decision, not FTDI's.
+
+## 10. GCT USB4105 — USB-C socket, 16 contacts, added 2026-11-28
+
+Source: GCT drawing "USB4105", revision B, 4 October 2019, "Recommended PCB Layout, as viewed from component
+side, tolerance ±0.05 mm". Read by Claude from the page rendered at 200 dpi. The footprint used is KiCad's
+(`USB_C_Receptacle_GCT_USB4105-xx-A_16P_TopMnt_Horizontal`); every number below was compared with it and agrees.
+
+- Twelve lands in one row, each `12x 1.15` long. Four are `4x 0.60` wide, eight `8x 0.30`.
+- Across the row, centre to centre: `0.50` between neighbouring inner lands, `3.50` over the eight inner
+  ones, `4.80` between the two inner wide lands, `6.40` between the two outer wide lands. So the centres are at
+  0.25, 0.75, 1.25, 1.75, 2.40 and 3.20 either side of the centre line.
+- From the left, plug side down: A1/B12, A4/B9, B8, A5, B7, A6, A7, B6, A8, B5, B4/A9, B1/A12. The four wide
+  lands each serve two contacts.
+- Two pegs, holes `2x Ø0.65`, `5.78` apart.
+- Four shell slots, `8.64` apart across. Front pair: hole `2x 1.70` long in a `2x 2.10` pad. Rear pair: hole
+  `2x 1.40` in a `2x 1.80` pad. Holes `4x 0.60` wide in `4x 1.00` pads. The two rows are `12x 4.18` apart.
+- The rear slots are `2x 3.68` behind the pegs, and the PCB edge is `2x 2.60` behind the rear slots.
+- Contacts: A1, A12, B1, B12 GND; A4, A9, B4, B9 VBUS; A5 CC1; B5 CC2; A6 Dp1; A7 Dn1; B6 Dp2; B7 Dn2;
+  A8 SBU1; B8 SBU2; shell GND.
+- Ratings on the drawing: 5 A for the VBUS contacts together, 48 V DC.
+
+Not read from the drawing with certainty: how far the lands' centres are in front of the pegs. KiCad's footprint
+has 1.075, and `check.py` holds the footprint to that figure, so it is KiCad's reading, not ours.
+
+---
+
 ## Not given by the maker, or ambiguous (all packages)
 
 1. SG48: no SG48-specific land pattern. Lattice's generic 48-QFN thermal pad (4.2) does not match the SG48 exposed pad (5.20 to 5.50).
@@ -363,3 +422,60 @@ turned a quarter turn clockwise.
 8. ECS-2520MV: Figure 2 has no pad numbers and no paste or mask data; views in Figure 1 are not individually labelled; the dot's corner comes from one small blurred inset on p2; Figure 2 is not to scale.
 9. TI packages: nothing ambiguous. Courtyard, silkscreen and fabrication-layer outlines are not given by TI (body sizes above are for drawing them).
 10. DBV0005A: the optional "support pin" has no land; any keep-clear under it is an inference, not a TI rule.
+11. FT232HQ: no land pattern from FTDI at all; no paste data for the centre pad.
+12. USB4105: the distance from the pegs to the lands' centres was not read with certainty (section 10).
+
+## 11. The full-feature blocks (2026-11-29)
+
+What to take away: every new chip's footprint is the project's own, from its maker's drawing, except where KiCad's own
+matched closely enough; each difference is listed. `check.py` compares the project's own with the makers' numbers typed a
+second time ("footprints follow" lines).
+
+| Part | Footprint | From | Difference from KiCad's nearest, or note |
+|---|---|---|---|
+| LFE5U-45F (ECP5), caBGA256 | ours: `Lattice_caBGA-256_14x14mm_P0.8mm_Pad0.36mm_NSMD` | Lattice FPGA-TN-02024 p13 (0.36 mm NSMD lands), FPGA-DS-02053 p99 (pitch, body, ball names) | KiCad's BGA-256 0.8 mm has 0.32 mm lands and cites a Xilinx drawing |
+| TPS48111 (DGX0019A) | ours | TI SLUSEE5E p48 | KiCad's Texas_DGS0020A matches once its pad 16 is deleted: TI leaves position 16 empty for 0.8 mm between battery-voltage and logic pins |
+| CSD19538Q3A (DNH0008A) | ours | TI SLPS494 p11 (the solder-mask openings, rendered) | KiCad's VSON-8 NexFET has pads 1 to 4 0.5 mm tall (TI 0.3), 0.11 mm nearer the middle, and numbers only 1 to 5 |
+| TLV62569PDDC (DDC0006A) | ours | TI SLVSDG1C p25 | KiCad's TSOT-23-6 pads reach 0.33 mm further in |
+| AM26LV32E, AM26LV31E, ADS1220 (PW0016A); LM339LV (PW0014A) | ours | TI's land drawings (1.5 x 0.45, rows 5.8) | KiCad's TSSOP: pads 0.025 shorter, 0.05 narrower, rows 0.075 closer |
+| ESD2CAN24 (DBZ0003A) | ours | TI SLVSFW5D p24 | neither KiCad SOT-23 matches |
+| 24AA025E48 (OT) | ours | Microchip DS20002124K p26 | - |
+| 0456050.DRSDE fuse | ours | Littelfuse 456SDE p3 (two 5.175 mm lands, 5.886 mm apart; paste 3.70 x 5.175) | no KiCad NANO2 footprint matches the 456SDE |
+| SRP4020TA inductors | ours | Bourns SRP4020TA p1, "Recommended Layout" | - |
+| LM5164 (DDA) | KiCad's `Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm` | TI's DDA0008B, LM5164 p29 | copper matches; its exposed pad's mask and paste openings are 2.6 x 3.1 mm where TI draws 2.71 x 3.4 |
+| TPS62933 (DRL0008A) | the TPS2116's, ours | TI TPS62933 p49 | the same drawing as the TPS2116's |
+| TPS2553, TPD4E1U06 (DBV0006A); SN74LVC1G08, 1G32, 1G14 (DBV0005A); SN74LVC1G74 (DCT0008A); UCC27524 (D0008A) | ours, already on the board | TI's drawings | - |
+| ICM-42688-P | ours: `TDK_LGA-14_3x2.5mm_P0.5mm` | TDK gives NO land pattern. Centres: KiCad's LGA-14, which match TDK's package drawing (DS-000347 p54); lands 0.625 x 0.25, the leads' nominal width | KiCad's lands are 0.35 wide and leave 0.15 mm between them (0.175 at the corners), under the board's 0.2 mm rule. **Not verified against a real part** |
+| SMBJ58A | KiCad's `D_SMB` | Littelfuse SMBJ datasheet | not compared |
+| SRP7028A | KiCad's `L_Bourns_SRP7028A_7.3x6.6mm` | Bourns SRP7028A | not compared |
+| JST GH (BM..B-GHS-TBT), XH (S3B-XH-SM4-TB), solder jumpers | KiCad's | JST eGH.pdf, eXH.pdf | not compared |
+
+Not covered: paste and mask openings except where named; how any of these solders in a given factory.
+
+## 12. Infineon PG-TO263-3 (D2PAK) — the IPB027N10N5, added 2026-11-30
+
+Infineon "OptiMOS 5 Power-Transistor, 100 V" IPB027N10N5, Final Data Sheet Rev. 2.4
+(2017-07-11), page 10, figure 1 "Outline PG-TO 263-3", drawing Z8B00003324 revision 01. It has
+a "FOOTPRINT" drawing with a min/max table. The drawing and its table are a picture with no text
+layer, so they were read by eye from the page drawn at 200 dpi. The middle of each range is used
+(`footprints.py`, `ifx_d2pak`), and `check.py` section 6 has a second copy of the numbers.
+
+| quantity | value (mm) | what it measures | how sure |
+|---|---|---|---|
+| F1 | 16.05 to 16.25 | tab land's far edge to the lead lands' far ends, overall | clear |
+| F2 | 9.30 to 9.50 | tab land, along the leads | clear |
+| F3 | 4.50 to 4.70 | each lead land, along the lead | clear |
+| F4 | 10.70 to 10.90 | tab land, across | clear |
+| F5 | 3.65 to 3.85 | between the two lead lands, edge to edge | difficult: the arrows are small; F5 + F6 = 5.10, against the leads' e1 = 5.08, which supports this reading |
+| F6 | 1.25 to 1.45 | each lead land, across | difficult, as F5 |
+| Body | D 8.51 to 9.45 along, E 9.80 to 10.31 across, A 4.30 to 4.57 high; H 14.61 to 15.88 lead tip to body end | outline drawing | clear |
+| Leads | N = 2; e 2.54, e1 5.08; b 0.65 to 0.85; pin 2 (the drain) is a cut-short centre lead with no land | outline drawing; page 1 pin picture | clear |
+| Paste | **not given** | no stencil drawing | design decision: 7 x 8 openings of 1.05 mm on the tab, about 61 % |
+| Position along the leads | **not given** | the drawing has no datum tying the lands to the body | design decision: the tab land's far edge at x = 7.14, where TI's KTT0002A has it |
+
+The battery switch, Infineon's IPB020N10N5LF, has the same drawing on page 10 of its own data sheet
+(Rev. 2.1): Z8B00003324 revision 01, every number the same. It uses this footprint too.
+
+Compared with TI's KTT0002A for the CSD19536KTT (no longer on the board), Infineon's tab
+land is wider (10.8 against 8.55) and longer (9.4 against 7.48), and the gap from the lead lands to
+the tab is 2.15 mm against 4.65.

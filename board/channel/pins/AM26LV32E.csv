@@ -1,0 +1,18 @@
+# TI AM26LV32E (AM26LV32EIPWR), 16-pin TSSOP (PW); D (SOIC-16) and NS (SO-16) use the same numbers. Source: datasheet SLLS849E (rev. E, August 2023), Figure 5-1 and Table 5-1 "Pin Functions" on page 3. Pin 12 is printed G with an overbar (active-low enable), written G_N here; pin 4 G is the active-high enable. Outputs are 3-state.
+# number,name,type
+1,1B,in
+2,1A,in
+3,1Y,tri
+4,G,in
+5,2Y,tri
+6,2A,in
+7,2B,in
+8,GND,pwr
+9,3B,in
+10,3A,in
+11,3Y,tri
+12,G_N,in
+13,4Y,tri
+14,4A,in
+15,4B,in
+16,VCC,pwr

@@ -1,20 +1,31 @@
 # Lesson 06: the heat path, over time
 
-**What to take away:** with the D2PAK MOSFETs (TI CSD19536KTT, since
-2026-11-27) and the frame at 50 °C, 60 A never takes a MOSFET past
-our 125 °C limit, however long it lasts. The junction settles at:
+**What to take away:** with the D2PAK MOSFETs (Infineon IPB027N10N5,
+since 2026-11-30) and the frame at 50 °C, 60 A never takes a MOSFET
+past our 125 °C limit, however long it lasts. The junction settles at:
 
-- **67 °C** with the motor turning,
-- **76 °C** held still, with the two MOSFETs of a pair sharing the heat,
-- **102 °C** held still, with one MOSFET taking it all.
+- **71 °C** with the motor turning,
+- **80 °C** held still, with the two MOSFETs of a pair sharing the heat,
+- **110 °C** held still, with one MOSFET taking it all.
 
-It gets 90 % of the way there in about 7.5 seconds.
+It gets 90 % of the way there in about 7.8 seconds.
 
-That margin rests on figures nobody has measured yet. Two of them,
+That margin rests on figures nobody has measured yet. Four of them,
 halved or doubled, take the worst case over 125 °C: the copper plating
-in the holes (half the assumed thickness gives 130 °C) and the frame
-(at 100 °C, 152 °C, reached after about 1.8 s). See "What moves the
-answer".
+in the holes (half the assumed thickness gives 141 °C), the pad's
+thickness or its conductivity (126 °C either way), and the frame (at
+100 °C, 160 °C, reached after about 1.4 s). See "What moves the
+answer"; the sections below give the CSD19536KTT's numbers, and
+`run.py` prints the current ones.
+
+### 2026-11-27 to 2026-11-30: TI's CSD19536KTT
+
+The same D2PAK size, with 2.4 mΩ at most (2.7 now), 1.7 times that at
+125 °C (1.65 now, from Infineon's "max" curve), and 0.4 °C/W junction to
+case (0.6 now). It settled at 67, 76 and 102 °C, and only two of the
+figures above took it over 125 °C: the plating (130 °C) and the frame
+(152 °C after about 1.8 s). Changed for price and stock
+(board/decisions.md, 34). The rest of this README was written for it.
 
 Run it with `python3 run.py`. `make check` runs it too (the Makefile
 runs every `sim/*/run.py` from the top of the project and stops at the

@@ -1,0 +1,8 @@
+# TI TLV62569P (TLV62569PDDCR, adjustable, with power good), 6-pin SOT-23-THIN (DDC, drawing DDC0006A). Source: datasheet SLVSDG1C (rev. C, October 2017), "Pin Functions" table, SOT23-6 column, on page 3. Every TLV62569 package is adjustable (FB pin); none is fixed-output.
+# number,name,type
+1,EN,in
+2,GND,pwr
+3,SW,pwrout
+4,VIN,pwr
+5,PG,od
+6,FB,in

@@ -41,13 +41,20 @@ KNOWN_DRC_ERRORS = {}
 # real fault. A type that cannot be cleared is recorded here with its count, and the reason in STATUS.md.
 # None. From 2026-11-27 (in-line sensing) until the negotiating router took over the same day, KiCad reported one
 # "copper sliver": a thin wedge where three VBUS tracks met at a shallow angle by the gate driver.
-KNOWN_DRC_WARNINGS = {}
+# One since 2026-11-28: "footprint J8 does not match the copy in its library". J8 is the USB-C socket, on KiCad's own
+# footprint. Its two locating holes are listed in the library on the front and back copper layers ("F&B.Cu"); KiCad
+# 9.0.8 writes them into a four-layer board as on every copper layer ("*.Cu") and then reports its own change. Shown
+# in a scratch board with nothing else on it. Nothing about the holes differs. Not cleared: recorded.
+KNOWN_DRC_WARNINGS = {"lib_footprint_mismatch": 1}
 # Parts whose name is not printed on the board because layout.py found no free place for it (hiding a name
 # is also the cheap way to silence a silkscreen warning, so the list is recorded and has to match).
 # Two (U4, U6) from 2026-11-27, when the phase-voltage dividers left the crowded block, until the FPGA block came on
 # on 2026-11-28: seven of its parts, in the tight places round the FPGA and the enable chain, have no room for a name.
 # Worse, and recorded as such.
-KNOWN_UNPRINTED_NAMES = ["C45", "C69", "R29", "R30", "R31", "R38", "U4", "U6", "U15"]
+# 32 since the USB block came on the same day: 23 more, most of them the small parts packed round the USB bridge and
+# the socket in the strip along the bottom edge, and the status lights in their corner. Worse again, and recorded.
+KNOWN_UNPRINTED_NAMES = ["C45", "C66", "C69", "C83", "C86", "C87", "C90", "C95", "C101", "D2", "D3", "FB1", "FB2", "FB3", "R29", "R30", "R31", "R38",
+                         "R45", "R46", "R49", "R53", "R57", "R58", "R62", "R64", "R66", "U4", "U6", "U10", "U15", "Y2"]
 KNOWN_UNROUTED = 0
 KNOWN_HV_TOO_CLOSE = 0          # places where battery-voltage copper is within 0.6 mm of a logic signal (decisions.md, 16a)
 KNOWN_PARITY = {}
@@ -59,10 +66,13 @@ VIAS_PER_MOSFET = 90           # a 9 x 10 grid under each D2PAK's tab (25 under 
 # corners between its fans of tracks, 5 to 7 mm away (decisions.md, 31 o); the supply switch's two output pins, whose
 # nearest capacitor on that rail is the flash's, 7 to 8 mm away; and the watchdog's supply pin, 5.4 mm. Worse than
 # before, and recorded as such: a finding to work down, not a target.
-KNOWN_FAR_DECOUPLING = 7
+# Nine since the USB block: the supply switch-over's two output pins (U26.2 and U26.7) are 4.4 and 5.6 mm from its
+# output capacitor. They are outputs onto the 3.3 V rail, like the supply switch's two above. None of the USB bridge's
+# own supply pins is on the list.
+KNOWN_FAR_DECOUPLING = 9
 # The gate driver's own capacitors (drivercaps.py) that are further from their pins than the limits below, by the
 # datasheet's name for each. Measured for the first time on 2026-11-25: all but CVREF were 9 to 17 mm away by copper.
-KNOWN_FAR_DRIVER_CAPS = ["CVM1", "CVCP", "CVGLS", "CSW", "CDVDD", "CIN", "CBST", "CVCC"]
+KNOWN_FAR_DRIVER_CAPS = ["CVM1", "CVCP", "CVGLS", "CSW", "CDVDD", "CIN", "CVCC"]   # CBST left with the driver's regulator, 2026-11-30
 SENSE_TAKEOFF_MAX = 0.2         # mm: how far from the middle of a shunt pad's inner edge a sense connection may start
 # mm: how much longer one sense track of a shunt's pair may be than the other. No reference, design decision, and set
 # AFTER measuring: the first board with sense pairs gave differences of 4.7, 3.1 and 1.1 mm on pairs 36 to 58 mm long.
@@ -89,7 +99,7 @@ KNOWN_ISOLATOR_PAD_GAP = 7.30   # TI's own 7.3 (SLLSER1H page 47) since the isol
 # the half-bridges (it assumed 10 nH of copper between them); most are not, and that is recorded here too.
 KNOWN_BULK_CAPS = 6
 KNOWN_BULK_CAPS_SHORT = 0
-KNOWN_BULK_FARTHEST = 27.9       # 27.6 with five cans, until 2026-11-28; 30.0 until the D2PAKs (decisions.md, 29) turned the power stage upside down; 29.6 before decisions.md, 25
+KNOWN_BULK_FARTHEST = 28.0       # 27.9 until the Infineon D2PAKs moved the left cans 0.4 mm (decisions.md, 34); 27.6 with five cans, until 2026-11-28; 30.0 until the D2PAKs (decisions.md, 29) turned the power stage upside down; 29.6 before decisions.md, 25
 
 
 def report(passed, text):
@@ -154,6 +164,9 @@ section("1. Schematic (schematic.py, which rewrites kicad/channel.kicad_sch from
 # circuit.py's parts (which isolator type drives each net, which resistors pull it). Until 2026-11-25 the three
 # chip selects rested LOW, which selects all three chips at once, and nothing here said so.
 section("1b. Resting levels with one side unpowered (failsafe.py)", "failsafe.py")
+# The USB block (2026-11-28): the levels, currents and thresholds that follow from its parts, each beside a hand calculation.
+section("1c. The USB block's sums (usbpower.py)", "usbpower.py")
+section("1d. The full-feature blocks' sums (blocks.py)", "blocks.py")
 
 print("2. Board: KiCad's rule check, against the recorded state")
 OUT.mkdir(exist_ok=True)
@@ -260,7 +273,12 @@ report(to_edge >= 0.0762 and min(pitches) >= 0.3, f"MacroFab, two more rules: tr
 
 print("4. Layout quality (limits are design decisions, as on the reference board)")
 
-BARRIER = (143.0, 146.0)       # mm: the isolation gap, as in layout.py
+BARRIER = (159.0, 162.0)       # mm: the isolation gap, as in layout.py (143 to 146 until layout.py moved it on 2026-11-29)
+# The gap is typed here a second time on purpose, and compared with layout.py's: on 2026-11-29 layout.py moved it and
+# this copy was not changed, so every isolation figure below measured an empty strip of board until 2026-11-30.
+_laid = next((line for line in (HERE / "layout.py").read_text().splitlines() if line.startswith("BARRIER_X")), "")
+report(_laid.split("#")[0].replace(" ", "") == f"BARRIER_X=({BARRIER[0]},{BARRIER[1]})",
+       f"the isolation gap checked here, x = {BARRIER[0]} to {BARRIER[1]} mm, is the one layout.py lays out: {_laid.split('#')[0].strip() or 'not found'}")
 PLANE_NETS = {"GND", "GND_F", "VBUS", "+3V3", "+5V_F"}
 MAX_BARE, MAX_TO_CAP, MAX_CAP_TO_VIA = 2.0, 4.0, 3.0
 
@@ -375,7 +393,9 @@ for f in isolators:
     boxes = [box_of(pad) for pad in f.Pads()]
     for name, d in across(min(b[2] for b in boxes), max(b[3] for b in boxes)).items():
         under[name] = min(d, under.get(name, float("inf")))
-    pad_gap.append(min(b[0] for b in boxes if b[0] > middle) - max(b[1] for b in boxes if b[1] < middle))
+    # An isolator not straddling the gap has no pads on one side: count that as no gap at all (a fail), not a crash.
+    pad_gap.append(min((b[0] for b in boxes if b[0] > middle), default=float("nan"))
+                   - max((b[1] for b in boxes if b[1] < middle), default=float("nan")))
 least = min(list(whole.values()) + list(under.values()))
 report(len(isolators) == 1 and abs(least - KNOWN_GAP_COPPER) < 0.005 and abs(min(pad_gap) - KNOWN_ISOLATOR_PAD_GAP) < 0.005,
        "copper to copper across the gap, by layer: " + ", ".join(f"{k} {v:.2f}" for k, v in whole.items())
@@ -460,7 +480,7 @@ for chip in chips:
         if best[0] > MAX_TO_CAP or to_via > MAX_CAP_TO_VIA:
             far.append(f"{chip.GetReference()}.{pin.GetNumber()} ({best[0]:.1f} mm to {best[1].GetReference()}, then {to_via:.1f} mm to a ground via)")
 report(len(far) == KNOWN_FAR_DECOUPLING, f"decoupling: {count} chip supply pins checked, {len(far)} beyond {MAX_TO_CAP} mm to a capacitor or {MAX_CAP_TO_VIA} mm on to a ground via"
-       + (f" (recorded: {KNOWN_FAR_DECOUPLING}): " + "; ".join(far[:4]) if far or KNOWN_FAR_DECOUPLING else ""))
+       + (f" (recorded: {KNOWN_FAR_DECOUPLING}): " + "; ".join(far[:12]) if far or KNOWN_FAR_DECOUPLING else ""))
 
 # c2. the gate driver's own capacitors. The check above looks at 3.3 V pins only; these sit on other nets. The
 # datasheet (SLVSDY6A page 78, and page 48 for VCC) asks for them "as near to the pin as possible" and gives no
@@ -581,13 +601,19 @@ report(geometry == KNOWN_TRACK_GEOMETRY, f"track geometry: {geometry[0]} overlap
 print("        Not covered: whether a given factory's own check objects to anything else; a join inside a pad or via is not judged.")
 
 print("5. Heat")
-fets = [f for f in board.GetFootprints() if f.GetValue().startswith("CSD1953")]
+# The bridge's six MOSFETs: the IPB027N10N5s of the power stage (CSD19536KTTs until 2026-11-30, decisions.md 34), above
+# y = 65 mm. Since 2026-11-29 four more D2PAKs stand in the band below (the battery switch, an IPB020N10N5LF since
+# 2026-11-30, the reverse-battery one and the brake resistor's two); they carry no heat vias.
+FET_VALUE, SWITCH_VALUE = "IPB027N10N5", "IPB020N10N5LF"
+d2paks = [f for f in board.GetFootprints() if f.GetValue() == FET_VALUE]
+switches = [f for f in board.GetFootprints() if f.GetValue() == SWITCH_VALUE]
+fets = [f for f in d2paks if mm(f.GetPosition().y) < 65.0]
 counts = []
 for f in fets:
     drain = max(f.Pads(), key=lambda p: p.GetBoundingBox().GetWidth() * p.GetBoundingBox().GetHeight())
     box = drain.GetBoundingBox()
     counts.append(sum(1 for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and box.Contains(t.GetPosition())))
-report(len(fets) == 6 and all(c >= VIAS_PER_MOSFET for c in counts), f"each of the 6 MOSFETs has at least {VIAS_PER_MOSFET} vias under its drain pad: {counts}")
+report(len(fets) == 6 and all(c >= VIAS_PER_MOSFET for c in counts), f"each of the 6 bridge MOSFETs ({FET_VALUE}) has at least {VIAS_PER_MOSFET} vias under its drain pad: {counts}")
 # The vias only carry heat if the copper island on the back actually touches them. Until 2026-11-25 it did not:
 # KiCad's zone filler left a 0.5 mm moat round every heat via, and this check did not exist to say so.
 # For each via, look 0.08 mm outside its copper ring in 16 directions for copper of its own net. All 16 must find
@@ -643,10 +669,30 @@ print("        Not covered: the plating inside each hole, which is the factory's
 # 2026-11-25 thermal.py had its own "25", which only happened to match the board.
 section("        (hand calculation, thermal.py)", "thermal.py", f"--vias={min(joined["back"] + joined["front"]) if joined["back"] and joined["front"] else 0}")
 section("        (the gate driver feeding the MOSFETs' gates, gatedrive.py)", "gatedrive.py")
+# The battery entry's two MOSFETs (2026-11-30): the vias under each tab on its drain's net, and the copper of that net
+# poured on the back round the tab, measured here and passed to switchheat.py, as the bridge's are to thermal.py.
+def entry_heat(fp):
+    drain = max(fp.Pads(), key=lambda p: p.GetBoundingBox().GetWidth() * p.GetBoundingBox().GetHeight())
+    box, net = drain.GetBoundingBox(), drain.GetNetname()
+    under = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA" and box.Contains(t.GetPosition()) and t.GetNetname() == net]
+    centre = drain.GetPosition()
+    back = [z for z in board.Zones() if z.IsOnLayer(pcbnew.B_Cu) and z.GetNetname() == net and z.GetFilledPolysList(pcbnew.B_Cu).Contains(centre)]
+    area = sum(z.GetFilledPolysList(pcbnew.B_Cu).Area() for z in back) / 1e12
+    return len(under), area
+switch_fp = next((f for f in board.GetFootprints() if f.GetValue() == SWITCH_VALUE), None)
+reverse_fp = next((f for f in board.GetFootprints() if f.GetValue() == FET_VALUE and any(p.GetNetname() == "BATT_N" for p in f.Pads())), None)
+if switch_fp is None or reverse_fp is None:
+    report(False, "the battery switch or the reverse-battery MOSFET is not on the board")
+else:
+    (n_sw, a_sw), (n_rev, a_rev) = entry_heat(switch_fp), entry_heat(reverse_fp)
+    print(f"        measured: {n_sw} vias under the battery switch ({switch_fp.GetReference()}), {a_sw:.0f} mm2 of BATT_S on the back round it; "
+          f"{n_rev} under the reverse-battery MOSFET ({reverse_fp.GetReference()}), {a_rev:.0f} mm2 of BATT_N")
+    section("        (the battery entry's two MOSFETs, switchheat.py)", "switchheat.py", f"--vias-switch={n_sw}", f"--vias-reverse={n_rev}",
+            f"--island-switch={a_sw:.1f}", f"--island-reverse={a_rev:.1f}")
 
 print("6. Footprints against the makers' drawings")
-# The copper pattern under the two parts that matter most, read off the board and compared with TI's
-# recommended pattern. The numbers are typed here a second time, from the datasheet pages, on purpose:
+# The copper pattern under the parts that matter most, read off the board and compared with the makers'
+# recommended patterns. The numbers are typed here a second time, from the datasheet pages, on purpose:
 # footprints.py holds the first copy, and a slip in one copy shows up as a FAIL here.
 # Positions are in each footprint's own frame (mm, pin 1 at the top left), however the part is turned on the board.
 FP_TOLERANCE = 0.005   # mm; the drawings give three decimals
@@ -658,6 +704,20 @@ FET_TAB = (7.48, 8.55)                 # p14: (7.48) by (8.55)
 FET_TAB_AT = (3.4, 0.0)                # p14: (3.4) from PKG
 FET_PASTE = (0.97, 0.95)               # p15: 42X (0.97) by 42X (0.95)
 FET_PASTE_GRID = (6, 7, 1.17, 1.15)    # p15: six columns at (1.17), seven rows at (1.15), centred on the tab ((0.48) from PKG to the first)
+# IPB027N10N5, Infineon data sheet Rev. 2.4 page 10, figure 1, "FOOTPRINT" (drawing Z8B00003324), the middle of each range:
+# F1 16.05-16.25, F2 9.30-9.50, F3 4.50-4.70, F4 10.70-10.90, F5 3.65-3.85, F6 1.25-1.45. The drawing has no datum along
+# the leads: the tab's far edge is put at x = 7.14, where TI's is (design decision, footprints.py). No stencil is given:
+# the paste is a design decision (7 x 8 openings of 1.05 mm, spread evenly over the tab), checked here as written.
+IFX_LEAD = (4.60, 1.35)                                     # F3 by F6
+IFX_LEADS_AT = {"1": (7.14 - 16.15 + 4.60 / 2, -(3.75 + 1.35) / 2), "3": (7.14 - 16.15 + 4.60 / 2, (3.75 + 1.35) / 2)}   # F1, F3; F5 + F6
+IFX_TAB = (9.40, 10.80)                                     # F2 by F4
+IFX_TAB_AT = (7.14 - 9.40 / 2, 0.0)
+IFX_PASTE = (1.05, 1.05)
+IFX_PASTE_GRID = (7, 8, 9.40 / 7, 10.80 / 8)
+# The IPB020N10N5LF (the battery switch) has the same drawing, Z8B00003324 revision 01, on page 10 of its own data sheet.
+PATTERNS = {"IPB027N10N5": ("Infineon's (data sheet page 10)", IFX_LEAD, IFX_LEADS_AT, IFX_TAB, IFX_TAB_AT, IFX_PASTE, IFX_PASTE_GRID),
+            "IPB020N10N5LF": ("Infineon's (its data sheet page 10, the same drawing)", IFX_LEAD, IFX_LEADS_AT, IFX_TAB, IFX_TAB_AT, IFX_PASTE, IFX_PASTE_GRID),
+            "CSD19536KTT": ("TI's (SLPS540C pages 14 and 15)", FET_LEAD, FET_LEADS_AT, FET_TAB, FET_TAB_AT, FET_PASTE, FET_PASTE_GRID)}
 # DRV8353RS, TI SLVSDY6A page 95 "Example board layout" (RGZ0048L); the offset is also on page 94
 DRV_PIN = (0.6, 0.24)                  # p95: 48X (0.6) by 48X (0.24)
 DRV_ROW, DRV_PITCH = 6.8 / 2, 0.5      # p95: (6.8) between opposite rows; 44X (0.5)
@@ -680,24 +740,27 @@ def near(a, b):
 
 
 wrong = []
-for fp in sorted(fets, key=lambda f: f.GetReference()):
+for fp in sorted(d2paks + switches, key=lambda f: f.GetReference()):
+    maker, FET_LEAD, FET_LEADS_AT, FET_TAB, FET_TAB_AT, FET_PASTE, FET_PASTE_GRID = PATTERNS[fp.GetValue()]
     copper = {p.GetNumber(): p for p in fp.Pads() if p.IsOnLayer(pcbnew.F_Cu)}
-    faults = [] if sorted(copper) == ["1", "2", "3"] else [f"copper pads numbered {sorted(copper)}, TI's are 1, 3 and the tab (here 2)"]
+    faults = [] if sorted(copper) == ["1", "2", "3"] else [f"copper pads numbered {sorted(copper)}, {maker} are 1, 3 and the tab (here 2)"]
     for number, at in FET_LEADS_AT.items():
         q = copper.get(number)
         if q and not (near(local(q), at) and near((mm(q.GetSize().x), mm(q.GetSize().y)), FET_LEAD)):
-            faults.append(f"pad {number} is {mm(q.GetSize().x):.3f} x {mm(q.GetSize().y):.3f} at {local(q)[0]:.3f}, {local(q)[1]:.3f}; TI's is {FET_LEAD[0]} x {FET_LEAD[1]} at {at[0]}, {at[1]}")
+            faults.append(f"pad {number} is {mm(q.GetSize().x):.3f} x {mm(q.GetSize().y):.3f} at {local(q)[0]:.3f}, {local(q)[1]:.3f}; {maker} is {FET_LEAD[0]} x {FET_LEAD[1]} at {at[0]:.3f}, {at[1]:.3f}")
     q = copper.get("2")
     if q and not (near(local(q), FET_TAB_AT) and near((mm(q.GetSize().x), mm(q.GetSize().y)), FET_TAB)):
-        faults.append(f"tab is {mm(q.GetSize().x):.3f} x {mm(q.GetSize().y):.3f} at {local(q)[0]:.3f}, {local(q)[1]:.3f}; TI's is {FET_TAB[0]} x {FET_TAB[1]} at {FET_TAB_AT[0]}, {FET_TAB_AT[1]}")
+        faults.append(f"tab is {mm(q.GetSize().x):.3f} x {mm(q.GetSize().y):.3f} at {local(q)[0]:.3f}, {local(q)[1]:.3f}; {maker} is {FET_TAB[0]} x {FET_TAB[1]} at {FET_TAB_AT[0]:.3f}, {FET_TAB_AT[1]:.3f}")
     paste = sorted(local(p) for p in fp.Pads() if p.IsOnLayer(pcbnew.F_Paste) and not p.IsOnLayer(pcbnew.F_Cu) and near((mm(p.GetSize().x), mm(p.GetSize().y)), FET_PASTE))
     cols, rows, px, py = FET_PASTE_GRID
     want = sorted((FET_TAB_AT[0] + (i - (cols - 1) / 2) * px, FET_TAB_AT[1] + (j - (rows - 1) / 2) * py) for i in range(cols) for j in range(rows))
     if len(paste) != len(want) or not all(near(a, b) for a, b in zip(paste, want)):
-        faults.append(f"{len(paste)} paste openings of {FET_PASTE[0]} x {FET_PASTE[1]} on the tab, not TI's {cols} x {rows} grid")
+        faults.append(f"{len(paste)} paste openings of {FET_PASTE[0]} x {FET_PASTE[1]} on the tab, not the {cols} x {rows} grid of {maker} pattern")
     if faults:
         wrong.append(f"{fp.GetReference()}: " + "; ".join(faults[:3]) + (f"; and {len(faults) - 3} more" if len(faults) > 3 else ""))
-report(len(fets) == 6 and not wrong, f"MOSFET footprints follow TI's land pattern and stencil (SLPS540C pages 14 and 15): {len(fets)} read, {len(wrong)} differ"
+report(len(d2paks) == 9 and len(switches) == 1 and not wrong,
+       f"MOSFET footprints follow the makers' land patterns: {len(d2paks)} {FET_VALUE} against Infineon's (data sheet page 10; paste a design decision), "
+       f"{len(switches)} {SWITCH_VALUE} (the battery switch) against the same; {len(wrong)} differ"
        + ("".join("\n          " + w for w in wrong[:2]) if wrong else ""))
 
 wrong = []
@@ -797,9 +860,8 @@ pads_follow("SRN8040TA", {"1": (-2.825, 0.0, 6.6, 2.85), "2": (2.825, 0.0, 6.6, 
 # SN74LVC1G14 and TLV73312P, the same DBV0005A as the switches (TI SCES218AA and SBVS235C, page 37 of each)
 SOT5 = {"1": (-1.3, -0.95, 1.1, 0.6), "2": (-1.3, 0.0, 1.1, 0.6), "3": (-1.3, 0.95, 1.1, 0.6), "4": (1.3, 0.95, 1.1, 0.6), "5": (1.3, -0.95, 1.1, 0.6)}
 pads_follow("SN74LVC1G14", SOT5, "TI SCES218AA page 37")
-pads_follow("TLV73312P", SOT5, "TI SBVS235C page 37")
-# TPS22918, TI SLVSD76C page 28 (DBV0006A): six pads 1.1 x 0.6, columns 2.6 apart centre to centre, pitch 0.95
-pads_follow("TPS22918", {**SOT5, "5": (1.3, 0.0, 1.1, 0.6), "6": (1.3, -0.95, 1.1, 0.6)}, "TI SLVSD76C page 28")
+pads_follow("TLV733", SOT5, "TI SBVS235C page 37 (the TLV73325P since 2026-11-29)")
+SOT6 = {**SOT5, "5": (1.3, 0.0, 1.1, 0.6), "6": (1.3, -0.95, 1.1, 0.6)}      # DBV0006A: six pads, the same columns and pitch
 # SN74LVC1G123 and SN74LVC2G08, TI SCES586E page 24 (DCT0008A): pads 1.1 x 0.4, columns 3.8 apart, pitch 0.65
 DCT = {str(1 + i): (-1.9, (i - 1.5) * 0.65, 1.1, 0.4) for i in range(4)}
 DCT.update({str(8 - i): (1.9, (i - 1.5) * 0.65, 1.1, 0.4) for i in range(4)})
@@ -809,18 +871,184 @@ pads_follow("SN74LVC2G08", DCT, "TI SCES586E page 24 (the same drawing as in SCE
 D8 = {str(1 + i): (-2.7, (i - 1.5) * 1.27, 1.55, 0.6) for i in range(4)}
 D8.update({str(8 - i): (2.7, (i - 1.5) * 1.27, 1.55, 0.6) for i in range(4)})
 pads_follow("TCAN1044AV", D8, "TI SLLSFJ3D page 36")
-# iCE40UP5K-SG48: Lattice FPGA-TN-02160 figures 9.1 and 11.1 (lands 0.24 x 0.40, ending at the 7.00 mm package edge, so
-# centred 3.30 from the middle, pitch 0.50) and FPGA-DS-02053 page 36 for the pad underneath (5.35 nominal)
-SG48 = {}
-for i in range(12):
-    t = (i - 5.5) * 0.5
-    SG48.update({str(1 + i): (-3.3, t, 0.40, 0.24), str(13 + i): (t, 3.3, 0.24, 0.40), str(25 + i): (3.3, -t, 0.40, 0.24), str(37 + i): (-t, -3.3, 0.24, 0.40)})
-SG48["49"] = (0.0, 0.0, 5.35, 5.35)
-pads_follow("ICE40UP5K", SG48, "Lattice FPGA-TN-02160 figures 9.1 and 11.1; FPGA-DS-02053 page 36")
+# LFE5U-45F, caBGA256 (since 2026-11-29): 256 round lands 0.36 mm (Lattice FPGA-TN-02024 p13 table 3.2, NSMD) on 0.8 mm
+# pitch (FPGA-DS-02053 p99), ball A1 at the top left, numbers across, letters down, I, O, Q and S skipped.
+BG = {f"{row}{c + 1}": ((c - 7.5) * 0.8, (r - 7.5) * 0.8, 0.36, 0.36) for r, row in enumerate("ABCDEFGHJKLMNPRT") for c in range(16)}
+pads_follow("LFE5U", BG, "Lattice FPGA-TN-02024 page 13, FPGA-DS-02053 page 99")
+# ---- the full-feature blocks' parts (2026-11-29), each against its maker's land drawing typed a second time
+def two_rows(n, long, wide, apart, pitch):
+    half = n // 2
+    out = {str(1 + i): (-apart / 2, (i - (half - 1) / 2) * pitch, long, wide) for i in range(half)}
+    out.update({str(n - i): (apart / 2, (i - (half - 1) / 2) * pitch, long, wide) for i in range(half)})
+    return out
+pads_follow("SN74LVC1G08", SOT5, "TI SN74LVC1G08 page 28 (DBV0005A)")
+pads_follow("SN74LVC1G32", SOT5, "TI SN74LVC1G32 page 29 (DBV0005A)")
+pads_follow("SN74LVC1G74", DCT, "TI SN74LVC1G74 page 20 (DCT0008A)")
+pads_follow("TPS2553", SOT6, "TI TPS2553 page 37 (DBV0006A)")
+pads_follow("TPS62933", two_rows(8, 0.67, 0.3, 1.48, 0.5), "TI TPS62933 page 49 (DRL0008A)")
+pads_follow("TLV62569", two_rows(6, 1.1, 0.6, 2.7, 0.95), "TI SLVSDG1C page 25 (DDC0006A)")
+pads_follow("AM26LV3", two_rows(16, 1.5, 0.45, 5.8, 0.65), "TI SLLS849E page 26 (PW0016A)")
+pads_follow("ADS1220", two_rows(16, 1.5, 0.45, 5.8, 0.65), "TI ADS1220 page 75 (PW0016A)")
+pads_follow("LM339LV", two_rows(14, 1.5, 0.45, 5.8, 0.65), "TI LM339LV page 66 (PW0014A)")
+pads_follow("UCC27524", D8, "TI UCC27524 page 47 (D0008A)")
+pads_follow("24AA025E48", two_rows(6, 1.1, 0.6, 2.8, 0.95), "Microchip DS20002124K page 26")
+# TPS48111, TI SLUSEE5E p48 (DGX0019A): 1.45 x 0.3 on 0.5 pitch, rows 4.4 apart, position 16 left empty
+DGX = {k: v for k, v in two_rows(20, 1.45, 0.3, 4.4, 0.5).items() if k != "16"}
+pads_follow("TPS4811", DGX, "TI SLUSEE5E page 48")
+# LM5164 on KiCad's Texas_HSOP-8: TI's DDA0008B (LM5164 p29): 1.55 x 0.6 on 1.27 pitch, rows 5.4 apart; exposed pad 2.95 x 4.9
+pads_follow("LM5164", {**two_rows(8, 1.55, 0.6, 5.4, 1.27), "9": (0.0, 0.0, 2.95, 4.9)}, "TI LM5164 page 29 (DDA0008B)")
+# CSD19538Q3A, TI SLPS494 p11 (DNH0008A): pins 1 to 4 0.6 x 0.3 at x -1.55; the drain 2.45 tall from x -0.56 to 1.215, its fingers 0.3 tall on to 1.85
+DNH = {str(1 + i): (-1.55, (i - 1.5) * 0.65, 0.6, 0.3) for i in range(4)}
+DNH.update({str(8 - i): ((1.215 + 1.85) / 2, (i - 1.5) * 0.65, 1.85 - 1.215, 0.3) for i in range(4)})
+DNH["9"] = ((1.215 - 0.56) / 2, 0.0, 1.215 + 0.56, 2.45)
+pads_follow("CSD19538Q3A", DNH, "TI SLPS494 page 11")
+# ESD2CAN24, TI SLVSFW5D p24 (DBZ0003A): 1.3 x 0.6; 1 and 2 on the left 1.9 apart, 3 on the right, columns 2.1 apart
+pads_follow("ESD2CAN24", {"1": (-1.05, -0.95, 1.3, 0.6), "2": (-1.05, 0.95, 1.3, 0.6), "3": (1.05, 0.0, 1.3, 0.6)}, "TI SLVSFW5D page 24")
+# Littelfuse 456SDE p3: two square lands 5.175 mm, 5.886 mm apart
+pads_follow("0456050", {"1": (-5.5305, 0.0, 5.175, 5.175), "2": (5.5305, 0.0, 5.175, 5.175)}, "Littelfuse 456SDE page 3")
+# Bourns SRP4020TA p1, "Recommended Layout": two lands 1.5 x 2.4, 5.2 mm overall
+pads_follow("SRP4020TA", {"1": (-1.85, 0.0, 1.5, 2.4), "2": (1.85, 0.0, 1.5, 2.4)}, "Bourns SRP4020TA page 1")
+print("        Not covered for these: the motion sensor (TDK gives no land pattern), the SRP7028A and the connectors (KiCad's footprints).")
 # ECS-2520MV, its datasheet page 1 figure 2: pads 0.9 x 0.8, 0.95 and 0.65 apart edge to edge, so centred at 0.925 and
 # 0.725; pad 1 bottom left seen from above with the long side lying (page 2, "Part Orientation")
 pads_follow("ECS-2520MV", {"1": (-0.925, 0.725, 0.9, 0.8), "2": (0.925, 0.725, 0.9, 0.8), "3": (0.925, -0.725, 0.9, 0.8), "4": (-0.925, -0.725, 0.9, 0.8)},
             "ECS-2520MV datasheet page 1, figure 2")
+# The oscillator's pad order, a second way. The datasheet's land drawing prints no pad numbers, so the order in
+# footprints.py comes from two other drawings (landpatterns.md, 7): the view from below on page 1, where 1, 2, 3, 4 run
+# clockwise with 1 and 2 on one 2.5 mm side, and the view from above on page 2, where they run the other way round.
+# Checked here: (a) on the board, seen from above, pads 1 to 4 run counter-clockwise and 1 and 2 share a long side;
+# (b) the footprint in KiCad's own library, which is somebody else's reading of the same datasheet, is ours turned a
+# quarter turn, pad for pad. Agreement is not proof: nobody here has held the part.
+osc = [f for f in board.GetFootprints() if f.GetValue().startswith("ECS-2520MV")]
+osc_faults = []
+KICAD_OSC = ("/usr/share/kicad/footprints/Oscillator.pretty", "Oscillator_SMD_ECS_2520MV-xxx-xx-4Pin_2.5x2.0mm")
+theirs = pcbnew.FootprintLoad(*KICAD_OSC) if pathlib.Path(KICAD_OSC[0], KICAD_OSC[1] + ".kicad_mod").exists() else None
+if theirs is None:
+    osc_faults.append("KiCad's library footprint was not found")
+for fp in osc:
+    at = {p.GetNumber(): local(p) for p in fp.Pads()}
+    if sorted(at) != ["1", "2", "3", "4"]:
+        osc_faults.append(f"{fp.GetReference()}: pads {sorted(at)}")
+        continue
+    ring = [at[n] for n in "1234"]
+    # twice the area inside 1-2-3-4, with y pointing down the screen: negative when they run counter-clockwise seen from above
+    turn = sum(ring[i][0] * ring[(i + 1) % 4][1] - ring[(i + 1) % 4][0] * ring[i][1] for i in range(4))
+    if turn >= 0:
+        osc_faults.append(f"{fp.GetReference()}: pads 1 to 4 run clockwise seen from above")
+    if not (near((at["1"][1],), (at["2"][1],)) and abs(at["1"][0] - at["2"][0]) > abs(at["1"][1] - at["4"][1])):
+        osc_faults.append(f"{fp.GetReference()}: pads 1 and 2 do not share a long side")
+    if theirs is not None:
+        for q in theirs.Pads():
+            x, y = mm(q.GetPosition().x), mm(q.GetPosition().y)
+            if q.GetNumber() in at and not near(at[q.GetNumber()], (y, -x)):
+                osc_faults.append(f"{fp.GetReference()}: pad {q.GetNumber()} is not where KiCad's footprint has it, turned a quarter turn")
+report(osc and not osc_faults, f"the oscillator's pad order: {len(osc)} read; 1 to 4 counter-clockwise from above, 1 and 2 on a long side, and the same as KiCad's own "
+       f"footprint turned a quarter turn" + (": " + "; ".join(osc_faults[:2]) if osc_faults else ""))
+print("        Not covered: the part itself. Which corner of a real part carries the dot rests on one small picture on page 2 of the datasheet.")
+# ---- the USB block's parts (2026-11-28)
+# TPD4E1U06DBV: TI SLVSBQ9E page 19, the same DBV0006A drawing (4214840/G) as the TPS22918's
+pads_follow("TPD4E1U06", {**SOT5, "5": (1.3, 0.0, 1.1, 0.6), "6": (1.3, -0.95, 1.1, 0.6)}, "TI SLVSBQ9E page 19")
+# TPS2116DRL: TI SLVSFG1A page 23 (DRL0008A): eight pads 0.67 x 0.3, columns 1.48 apart centre to centre, pitch 0.5
+DRL = {str(1 + i): (-0.74, (i - 1.5) * 0.5, 0.67, 0.3) for i in range(4)}
+DRL.update({str(8 - i): (0.74, (i - 1.5) * 0.5, 0.67, 0.3) for i in range(4)})
+pads_follow("TPS2116", DRL, "TI SLVSFG1A page 23")
+# FT232HQ: FTDI gives NO land pattern, only the outline (DS_FT232H v1.9 page 49): body 8.00, pitch 0.50, terminals at most
+# 0.60 long from the package edge inwards and 0.25 wide in the middle of their range, centre pad at most 6.25. Checked:
+# every land covers such a terminal, runs 0.15 mm or more past the package edge, and stays 0.2 mm from the centre pad.
+bridges = [f for f in board.GetFootprints() if f.GetValue().startswith("FT232HQ")]
+wrong = []
+for fp in bridges:
+    pads = {p.GetNumber(): extent(p) for p in fp.Pads() if p.GetNumber()}
+    for n in range(1, 49):
+        side, i = divmod(n - 1, 12)
+        t = (i - 5.5) * 0.5
+        x0, y0, x1, y1 = pads.get(str(n), (0, 0, 0, 0))
+        # (inner, outer, low, high) of this land: along its own row, as distances from the centre and across the row
+        inner, outer, low, high, want = ((-x1, -x0, y0, y1, t), (y0, y1, x0, x1, t), (x0, x1, y0, y1, -t), (-y1, -y0, x0, x1, -t))[side]
+        if not (inner <= 4.0 - 0.60 + 0.001 and outer >= 4.0 + 0.15 and inner >= 6.25 / 2 + 0.2 and low <= want - 0.125 + 0.001 and high >= want + 0.125 - 0.001 and high - low <= 0.30 + 0.001):
+            wrong.append(f"{fp.GetReference()} pad {n}: {x0:.3f}..{x1:.3f} by {y0:.3f}..{y1:.3f}")
+    x0, y0, x1, y1 = pads.get("49", (0, 0, 0, 0))
+    if not all(abs(abs(v) - 3.1) <= 0.03 for v in (x0, y0, x1, y1)):
+        wrong.append(f"{fp.GetReference()} centre pad: {x0:.2f}..{x1:.2f} by {y0:.2f}..{y1:.2f}, the part's is 6.15 to 6.25 square")
+report(len(bridges) == 1 and not wrong, f"the USB bridge's lands cover its terminals, with 0.15 mm or more beyond the package edge (outline: FTDI DS_FT232H v1.9 page 49; "
+       f"FTDI gives no land pattern): {len(bridges)} read, {len(wrong)} pads wrong" + (": " + "; ".join(wrong[:2]) if wrong else ""))
+# The USB-C socket, GCT USB4105, on KiCad's footprint. GCT's drawing (USB4105 revision B, "Recommended PCB Layout") typed
+# here: twelve lands 1.15 long in one row, the four outer ones 0.60 wide at 2.40 and 3.20 from the centre line (each
+# shared by an A and a B contact), the eight inner ones 0.30 wide at 0.25, 0.75, 1.25 and 1.75; two pegs 5.78 apart,
+# 1.075 behind the lands' centres; four shell slots 8.64 apart, two 0.575 in front of the pegs and two 4.18 behind
+# those; the board's edge 2.60 behind the rear slots. Order from the left, seen from above with the plug side down:
+# A1/B12, A4/B9, B8, A5, B7, A6, A7, B6, A8, B5, B4/A9, B1/A12.
+GCT = {"A1": -3.2, "B12": -3.2, "A4": -2.4, "B9": -2.4, "B8": -1.75, "A5": -1.25, "B7": -0.75, "A6": -0.25,
+       "A7": 0.25, "B6": 0.75, "A8": 1.25, "B5": 1.75, "B4": 2.4, "A9": 2.4, "B1": 3.2, "A12": 3.2}
+sockets = [f for f in board.GetFootprints() if f.GetValue().startswith("USB4105")]
+faults = []
+for fp in sockets:
+    lands = {p.GetNumber(): p for p in fp.Pads() if p.GetNumber() in GCT}
+    if set(lands) != set(GCT):
+        faults.append(f"contacts {sorted(lands)}")
+        continue
+    row = local(lands["A6"])[1]
+    for n, x in GCT.items():
+        (px, py), size = local(lands[n]), (mm(lands[n].GetSize().x), mm(lands[n].GetSize().y))
+        if not (near((px, py), (x, row)) and near(size, (0.6 if abs(x) > 2 else 0.3, 1.15))):
+            faults.append(f"land {n} is {size[0]:.2f} x {size[1]:.2f} at {px:.2f}")
+    shell = sorted((round(local(p)[0] , 2), round(local(p)[1] - row, 3)) for p in fp.Pads() if p.GetNumber() == "S1")
+    if shell != [(-4.32, 0.575), (-4.32, 4.755), (4.32, 0.575), (4.32, 4.755)]:
+        faults.append(f"shell slots at {shell}, GCT's are 8.64 apart, 0.575 and 4.755 behind the lands' centres")
+    pegs = sorted((round(local(p)[0], 2), round(local(p)[1] - row, 3)) for p in fp.Pads() if not p.GetNumber())
+    if pegs != [(-2.89, 1.075), (2.89, 1.075)]:
+        faults.append(f"pegs at {pegs}, GCT's are 5.78 apart and 1.075 behind the lands' centres")
+    # the board's edge: 2.60 behind the rear slots, so 7.355 behind the lands' centres; the socket is not turned
+    lands_y = mm(lands["A6"].GetPosition().y)
+    edge = mm(board.GetBoardEdgesBoundingBox().GetBottom())
+    if abs(fp.GetOrientationDegrees()) > 0.01 or abs(edge - 0.05 - lands_y - 7.355) > 0.06:
+        faults.append(f"the board's edge is {edge - 0.05 - lands_y:.2f} mm behind the lands, GCT's drawing says 7.355")
+    nets = {n: lands[n].GetNetname().split("/")[-1] for n in GCT}
+    grounds = {nets[n] for n in ("A1", "A12", "B1", "B12")} | {p.GetNetname().split("/")[-1] for p in fp.Pads() if p.GetNumber() == "S1"}
+    supply = {nets[n] for n in ("A4", "A9", "B4", "B9")}
+    if not (grounds == {"GND"} and len(supply) == 1 and nets["A6"] == nets["B6"] and nets["A7"] == nets["B7"] and nets["A5"] != nets["B5"]
+            and len({nets["A6"], nets["A7"], nets["A5"], nets["B5"], *supply, "GND"}) == 6 and nets["A8"].startswith("unconnected") and nets["B8"].startswith("unconnected")):
+        faults.append(f"contacts' nets {nets}")
+report(len(sockets) == 1 and not faults, f"the USB-C socket follows GCT's drawing (USB4105 rev. B): {len(sockets)} read; 16 contacts, 4 shell slots, 2 pegs, the board's edge "
+       f"7.355 mm behind the lands, D+ and D- each on both of their contacts" + (": " + "; ".join(faults[:2]) if faults else ""))
+# Which bridge pin reaches which ball of the FPGA (since 2026-11-29, JTAG). openFPGALoader's cable "ft232" fixes the
+# bridge's side (its src/cable.hpp line 111 and ftdiJtagMPSSE.cpp lines 92 and 93, tag v0.13.1; the chip's MPSSE column,
+# FTDI page 9): pin 13 (ADBUS0) TCK, 14 TDI, 15 TDO, 16 (ADBUS3) TMS. The other ends: LFE5U balls T10 TCK, R11 TDI,
+# M10 TDO, T11 TMS (Lattice's pinout). Each pair must be joined through exactly one resistor and nothing else.
+def pin_net(prefix, number):
+    return next((p.GetNetname() for f in board.GetFootprints() if f.GetValue().startswith(prefix) for p in f.Pads() if p.GetNumber() == number), None)
+resistor_ends = [tuple(sorted(p.GetNetname() for p in f.Pads())) for f in board.GetFootprints() if f.GetReference().startswith("R")]
+links = [("13", "LFE5U", "T10", "TCK"), ("14", "LFE5U", "R11", "TDI"), ("15", "LFE5U", "M10", "TDO"), ("16", "LFE5U", "T11", "TMS")]
+bad = []
+for pin, chip, chip_pin, what in links:
+    a, b = pin_net("FT232HQ", pin), pin_net(chip, chip_pin)
+    if not a or not b or a == b or resistor_ends.count(tuple(sorted((a, b)))) != 1:
+        bad.append(f"{what}: bridge pin {pin} ({a}) to {chip} ball {chip_pin} ({b})")
+usb = (pin_net("FT232HQ", "7"), pin_net("FT232HQ", "6"), pin_net("USB4105", "A6"), pin_net("USB4105", "A7"))
+if not (usb[0] and usb[0] == usb[2] and usb[1] and usb[1] == usb[3]):
+    bad.append(f"the bridge's DP (pin 7, {usb[0]}) and DM (pin 6, {usb[1]}) against the socket's D+ ({usb[2]}) and D- ({usb[3]})")
+report(not bad, f"the USB bridge reaches the FPGA's JTAG balls as openFPGALoader expects: {len(links) - sum(1 for b in bad if 'bridge pin' in b)} of {len(links)} lines each through one resistor; "
+       f"D+ and D- straight to the socket" + (": " + "; ".join(bad[:3]) if bad else ""))
+# The two USB data tracks, D+ and D-. They carry 480 million bits a second as a pair, so they should be short, alike in
+# length and change layer as little as possible. The limits here are OURS (no reference, design decision: the USB
+# standard was not read): each under 30 mm, the two within 3 mm of each other, at most two changes of layer each.
+# And the cable's 5 V (since 2026-11-29 it feeds the 5 V rail), which has no plane: its track's resistance from the board
+# (35 um copper ASSUMED, 1.72e-8 ohm m), and the voltage lost in it at 0.5 A, the most the bridge asks the computer for
+# (FT232H p47). By hand, for 40 mm of 0.4 mm track: 1.72e-8 x 0.040 / (0.4e-3 x 35e-6) = 0.049 ohm, 25 mV at 0.5 A.
+def net_tracks(net):
+    return [t for t in board.GetTracks() if t.GetNetname().split("/")[-1] == net]
+pair = {}
+for net in ("USB_DP", "USB_DM"):
+    items = net_tracks(net)
+    pair[net] = (sum(mm(t.GetLength()) for t in items if t.GetClass() != "PCB_VIA"), sum(1 for t in items if t.GetClass() == "PCB_VIA"))
+longest_pair, apart_pair, most_vias = max(v[0] for v in pair.values()), abs(pair["USB_DP"][0] - pair["USB_DM"][0]), max(v[1] for v in pair.values())
+report(min(v[0] for v in pair.values()) > 5 and longest_pair < 30 and apart_pair < 3 and most_vias <= 2,
+       f"the USB data pair: D+ {pair['USB_DP'][0]:.1f} mm with {pair['USB_DP'][1]} vias, D- {pair['USB_DM'][0]:.1f} mm with {pair['USB_DM'][1]} vias "
+       f"(our limits: under 30 mm each, within 3 mm of each other, at most 2 vias each; their impedance is not controlled)")
+ohm = sum(1.72e-8 * mm(t.GetLength()) * 1e-3 / (mm(t.GetWidth()) * 1e-3 * 35e-6) for t in net_tracks("+5V_USB") if t.GetClass() != "PCB_VIA")
+length_usb = sum(mm(t.GetLength()) for t in net_tracks("+5V_USB") if t.GetClass() != "PCB_VIA")
+report(0 < ohm * 0.5 < 0.150, f"the cable's 5 V on its way to the 5 V switch-over: {length_usb:.0f} mm of track in all, {ohm * 1e3:.0f} milliohm if it were one line, "
+       f"{ohm * 500:.0f} mV at 0.5 A (limit 150 mV, design decision; by hand 40 mm of 0.4 mm track is 49 milliohm and 25 mV; 35 um copper assumed)")
 # W25Q32JVSSIQ: Winbond gives NO land pattern. What can be checked is that each land covers the foot of the lead that
 # the outline on page 67 of its datasheet gives: toe at most 8.10 / 2 = 4.05 from the centre line, heel at least
 # 7.70 / 2 - 0.80 = 3.05, lead at most 0.48 wide, on 1.27 pitch.
@@ -837,7 +1065,7 @@ for fp in flashes:
 report(len(flashes) == 1 and not wrong, f"the flash's lands cover its leads' feet with 0.2 mm or more to spare at toe and heel (outline: Winbond W25Q32JV rev. I page 67; "
        f"Winbond gives no land pattern): {len(flashes)} read, {len(wrong)} pads short" + (": " + "; ".join(wrong[:2]) if wrong else ""))
 print("        Not covered for these: paste and mask openings; the status lights and the headers, which are generic parts on KiCad's")
-print("        footprints; that Lattice's general 48-pin QFN land pattern suits the SG48 (Lattice gives none for it by name).")
+print("        footprints.")
 
 # ------------------------------------------------- bulk capacitors: how many, how loaded, how far away
 # Both currents are the lesson's, not worked out again here: 13.8 A RMS of ripple (the pulsing part of the bridge's

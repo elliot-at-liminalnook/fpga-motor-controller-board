@@ -1,5 +1,11 @@
 # The FPGA on the channel: trial build, timing and supply
 
+**Since 2026-11-29 the board's FPGA is a Lattice ECP5, the LFE5U-45F** (board/decisions.md, 33): the owner asked for more
+logic. The trial design below was written for the iCE40UP5K and still builds for it in `trial/`; the board's own design,
+`board/`, builds it for the ECP5 on the board's balls (yosys, nextpnr-ecp5, prjtrellis, all in Ubuntu's archive): 6 % of
+its 43,848 LUTs, 115 to 120 MHz on four placements against the 36 MHz it runs at (board/check.py, 2026-11-29). The
+iCE40's figures below are kept as the record of the trial.
+
 Started 2026-11-28. These are steps 1 to 3 of
 [the plan](../board/channel/fpga-plan.md). **This is a trial, not the
 design.** Its job is to answer one question: is the small FPGA, the
@@ -30,6 +36,11 @@ written in Verilog, with comments meant to be read.
 - **The 3.3 V supply has plenty of room.** Lattice does not print the
   FPGA's running current and their calculator is closed source, so we
   wrote our own estimator: about 2 mA, with a ceiling of 23 mA.
+- **The board's version exists** (`board/`, 2026-11-28): the same design
+  on the channel board's pins, with CAN FD for commands. It takes 61 % of
+  the chip and reaches 38 to 40 MHz, so it meets 36 MHz with less in
+  hand than the trial. The motor simulation still uses the serial port;
+  only the command block differs, and that is simulated by itself.
 - **Nothing here has run on a real FPGA or a real motor.**
 
 ## What is here
@@ -44,12 +55,19 @@ written in Verilog, with comments meant to be read.
 | `looptime.py` | Step 2: the timing of one round, by hand, from the datasheets |
 | `supply.py` | Step 3: the 3.3 V budget, by hand, from the datasheets |
 | `can/` | The CAN FD controller trial, with its own README and checks |
+| `board/channel_top.v` | The trial design with the channel board's own pins: clock from the board's 12 MHz oscillator, commands over CAN FD (`board/can_regs.v`) in place of the serial port |
+| `board/pins.py`, `board/channel.pcf` | The pin file, written from the board's circuit (`board/channel/circuit.py`), never typed |
+| `board/check.py`, `board/planted.py` | Pins against the board, the clock sum, commands over CAN in simulation, and a build on the board's pins; ten planted faults |
 | `power/power.py` | Our own estimate of the FPGA's supply current, from simulation and published measurements |
 
 To run them:
 
 ```bash
 python3 fpga/trial/check.py
+```
+
+```bash
+python3 fpga/board/check.py
 ```
 
 ```bash

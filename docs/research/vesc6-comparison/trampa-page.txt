@@ -1,0 +1,32 @@
+Lines read from Trampa's product page for the VESC 6 MkVI, https://trampa.co.uk/product/vesc6-mk6/, on 2026-11-30,
+through Firefox (tools/price/fetch_text.py). Only the lines the comparison uses are kept. Untrusted page text, kept as a record.
+
+== Price
+From: £185.00 +VAT
+1+ £185 per VESC Controller
+2+ £180 per VESC Controller
+6+ £175 per VESC Controller
+10+ £170 per VESC Controller
+
+== New in the MkVI
+New features, setting it apart from the previous MKV edition are: Second UART port, increased current handling, SPI wired IMU, sensor voltage adjustment in software, Spin-To-Sart deactivation option, black anodized housing.
+
+== Technical data
+– Current and voltage measurement on all phases (three phase shunts)
+– Voltage: 11.1V – 48V (Safe for 3S to 12S LiPo).
+– Voltage spikes may not exceed 60V, do not use 13S LiIon!
+– Current: Continuous 80A, peak 120A.  Values depend on the temperature and air circulation around the device!
+– 5V 1A output for external electronics
+– 3.3V 0,5A output for external electronics
+
+== Features (firmware and control)
+– built in, SPI wired  IMU chip (accelerometer, gyro)
+– Spin-To-Start
+– Traction control (single and twin setup)
+– Sensored or sensor less operation + hybrid mode
+– full torque from zero RPM
+– sensor less position control for most salient motors
+– Configurable RPM-, current-, voltage- and power limits
+– Input source: CAN, PPM, Analog, NRF
+– Communication ports: USB, CAN,UAVCAN,  2x UART, SPI, I²C
+– Modes: DC, BLDC, FOC (sinusoidal)

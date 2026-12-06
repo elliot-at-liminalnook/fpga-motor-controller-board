@@ -20,7 +20,7 @@ import pathlib
 
 LIBRARY = pathlib.Path(__file__).parent / "channel.pretty"
 FET_NAME = "TI_Q5B_SON-8_5x6mm_P1.27mm"                       # for the CSD19532Q5B (kept, no longer on the board)
-D2PAK_NAME = "TI_KTT0002A_TO-263-2_D2PAK"                       # for the CSD19536KTT, the MOSFET since 2026-11-27 (decisions.md, 29)
+D2PAK_NAME = "TI_KTT0002A_TO-263-2_D2PAK"                       # for the CSD19536KTT: the bridge MOSFET 2026-11-27 to 11-30 (decisions.md, 29), now the battery switch only (34)
 DRV_NAME = "QFN-48-1EP_7x7mm_P0.5mm_EP4.6x4.975mm_TI_RGZ0048L"  # for the DRV8353RS; layout.py looks for names starting "QFN-48"
 AMP_NAME = "TI_PW0008A_TSSOP-8_4.4x3mm_P0.65mm"               # for the INA240A1 current amplifiers
 ADC_NAME = "TI_RTE0016C_WQFN-16_3x3mm_P0.5mm_EP1.68mm"        # for the ADS7038 converters
@@ -33,6 +33,8 @@ SOIC8_NAME = "TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm"                 # for the TCAN
 FPGA_NAME = "QFN-48-1EP_7x7mm_P0.5mm_EP5.35x5.35mm_Lattice_SG48"  # for the iCE40UP5K; layout.py looks for names starting "QFN-48"
 FLASH_NAME = "Winbond_SOIC-8_208mil_5.28x5.28mm_P1.27mm"          # for the W25Q32JVSSIQ
 OSC_NAME = "ECS_2520MV_2.5x2.0mm"                                 # for the ECS-2520MV oscillator
+FT_NAME = "QFN-48-1EP_8x8mm_P0.5mm_EP6.2x6.2mm_FTDI_FT232HQ"      # for the FT232HQ USB bridge; layout.py looks for names starting "QFN-48"
+MUX_NAME = "TI_DRL0008A_SOT-5X3-8_1.2x2.1mm_P0.5mm"               # for the TPS2116 supply switch-over
 DIODE_NAME = "onsemi_403D_SMA"                                   # for the MBRA1H100T3G regulator diode
 
 # ---- CSD19532Q5B: TI SLPS414B page 9, section 7.2 "Recommended PCB Pattern"
@@ -83,6 +85,26 @@ D2PAK_SPAN = 15.1              # p13: 14.7 to 15.5, lead tip to the body's far e
 # Where the body sits on the land: no reference, design decision. The body's far end is put at the tab land's far end
 # (the exposed pad, p13 "7.48 / 7.08", reaches the body's end). Cross-check: the lead tips then fall 15.1 mm back,
 # at x = -7.96, inside the lead lands (which end at -8.81), leaving 0.85 mm of land for the solder's toe.
+
+# ---- IPB027N10N5: Infineon "OptiMOS 5 Power-Transistor, 100 V", Final Data Sheet Rev. 2.4, 2017-07-11, PDF page 10,
+# figure 1 "Outline PG-TO 263-3" (document Z8B00003324, revision 01), its "FOOTPRINT" drawing. The drawing gives each
+# size as a min and a max; the middle is taken. The drawing has no datum along the leads, so this footprint uses TI's
+# frame above (leads to the left, pin 1 at the top), with the tab's far edge where TI's is (x = 3.4 + 7.48 / 2 = 7.14):
+# no reference, design decision, so that the parts below the high-side tab stay where they were. Pins as page 1:
+# gate 1, drain 2 and the tab, source 3; pin 2 is a cut-short centre lead with no land (N = 2 leads, page 10).
+IFX_D2PAK_SPAN = (16.05 + 16.25) / 2     # p10 F1: tab land's far edge to the lead lands' far ends
+IFX_D2PAK_TAB = ((9.30 + 9.50) / 2, (10.70 + 10.90) / 2)   # p10 F2 (along the leads) by F4 (across)
+IFX_D2PAK_LEAD = ((4.50 + 4.70) / 2, (1.25 + 1.45) / 2)    # p10 F3 (along) by F6 (across)
+IFX_D2PAK_LEAD_GAP = (3.65 + 3.85) / 2   # p10 F5: between the two lead lands; F5 + F6 = 5.10, against e1 = 5.08 for the leads
+IFX_D2PAK_FAR = 7.14                     # the tab land's far edge (see above)
+IFX_D2PAK_BODY = ((8.51 + 9.45) / 2, (9.80 + 10.31) / 2)  # p10 D (along) by E (across)
+IFX_D2PAK_H = (14.61 + 15.88) / 2        # p10 H: lead tip to the body's far end
+# Paste on the tab: Infineon gives no stencil. No reference, design decision: a grid of 7 by 8 square openings of
+# 1.05 mm, centred on the tab, about 61 % of its area, near TI's 60.5 % for its own D2PAK (SLPS540C page 15).
+IFX_D2PAK_PASTE = 1.05
+IFX_D2PAK_PASTE_GRID = (7, 8)
+IFX_D2PAK_RADIUS = 0.05                  # no reference, design decision: TI's corner radius, as for the KTT0002A
+IFX_D2PAK_NAME = "Infineon_PG-TO263-3_D2PAK"
 
 # ---- DRV8353RS: TI SLVSDY6A page 95, "Example board layout", package RGZ0048L (drawing 4223465/B)
 DRV_PITCH = 0.5            # p95: "44X (0.5)"
@@ -154,6 +176,25 @@ OSC_BODY = (2.5, 2.0)      # p1 fig 1
 # Pad numbers, seen from above with the long side lying: 1 bottom left, 2 bottom right, 3 top right, 4 top left
 # (p1 fig 1, the view with hatched terminals, and the p2 inset with the dot: read with some difficulty, and
 # KiCad's own footprint for this part, which is the same pattern a quarter turn round, agrees).
+
+# ---- The USB block's two new packages (2026-11-28). Read from the makers' PDFs rendered as pictures; the drawings
+# are quoted in landpatterns.md.
+# FT232HQ: FTDI DS_FT232H version 1.9, page 49, figure 8.1 (outline only: FTDI GIVES NO LAND PATTERN).
+FT_PITCH = 0.5             # p49: e = 0.50 BSC
+FT_BODY = 8.0              # p49: D = E = 8.00 BSC
+FT_TERMINAL = (0.60, 0.25)  # p49: L 0.50 / 0.55 / 0.60 long (the longest taken), b 0.20 / 0.25 / 0.30 wide (the middle taken)
+FT_EP = 6.2                # p49: D2 = E2 = 6.15 / 6.20 / 6.25; note 4: "The central soldering pad is floating. Connect it to GND"
+FT_TOE = 0.2               # design decision: each land runs this far past the package edge, so the joint can be seen
+# 0.80 x 0.25. As long as the longest terminal plus the toe. Only as wide as a middling terminal (0.25, where the widest is
+# 0.30), as for the FPGA: at 0.5 mm pitch that leaves 0.25 mm between lands (design decision).
+FT_LAND = (FT_TERMINAL[0] + FT_TOE, FT_TERMINAL[1])
+FT_LAND_AT = (FT_BODY / 2 + FT_TOE + FT_BODY / 2 - FT_TERMINAL[0]) / 2  # 3.8: half way from the terminal's inner end to the toe
+FT_PASTE_SHARE = 0.75      # design decision, the share Lattice gives for the FPGA's pad (FTDI gives none): nine squares
+# TPS2116DRL: TI SLVSFG1A, package DRL0008A (drawing 4224486/G): outline page 22, land pattern page 23.
+MUX_PAD = (0.67, 0.3)      # p23: 8X (0.67) by 8X (0.3)
+MUX_PITCH = 0.5            # p23: 6X (0.5)
+MUX_ROW_TO_ROW = 1.48      # p23: (1.48), centre line to centre line
+MUX_BODY = (1.2, 2.1)      # p22: 1.1 to 1.3 across the leads, 2.0 to 2.2 along them; nominal taken
 
 # ---- INA240A1PW: TI SBOS662C, package PW0008A. Land pattern page 37, stencil page 38, outline page 36.
 # KiCad's own TSSOP-8 (Package_SO) puts the rows 5.725 mm apart with 1.475 x 0.4 pads; TI's drawing says 5.8 and 1.5 x 0.45.
@@ -363,25 +404,40 @@ def flash():
                     8, FLASH_PAD[0], FLASH_PAD[1], 2 * FLASH_PAD_AT, FLASH_PITCH, FLASH_BODY)
 
 
-def fpga():
+def qfn48(name, description, land, land_at, ep, body, paste_share):
+    """A 48-pin QFN with a pad underneath: pin 1 at the top left, counting anticlockwise seen from above."""
     cu = ("F.Cu", "F.Mask", "F.Paste")
-    row, first = FPGA_LAND_AT, -5.5 * FPGA_PITCH
-    long, wide = FPGA_LAND
+    row, first = land_at, -5.5 * 0.5
+    long, wide = land
     pads = ""
-    for i in range(12):         # pin 1 at the top left, counting anticlockwise seen from above (DS-02053 p36)
-        along = first + i * FPGA_PITCH
+    for i in range(12):
+        along = first + i * 0.5
         pads += pad(1 + i, "smd", "rect", -row, along, long, wide, cu)       # 1..12 down the left
         pads += pad(13 + i, "smd", "rect", along, row, wide, long, cu)       # 13..24 along the bottom
         pads += pad(25 + i, "smd", "rect", row, -along, long, wide, cu)      # 25..36 up the right
         pads += pad(37 + i, "smd", "rect", -along, -row, wide, long, cu)     # 37..48 back along the top
-    pads += pad(49, "smd", "rect", 0, 0, FPGA_EP, FPGA_EP, ("F.Cu", "F.Mask"))
-    window = (FPGA_PASTE_SHARE * FPGA_EP ** 2 / 9) ** 0.5                    # nine equal squares making up 75 % of the pad
+    pads += pad(49, "smd", "rect", 0, 0, ep, ep, ("F.Cu", "F.Mask"))
+    window = (paste_share * ep ** 2 / 9) ** 0.5                              # nine equal squares making up that share of the pad
     for i in (-1, 0, 1):
         for j in (-1, 0, 1):
-            pads += pad("", "smd", "rect", i * FPGA_EP / 3, j * FPGA_EP / 3, window, window, ("F.Paste",))
+            pads += pad("", "smd", "rect", i * ep / 3, j * ep / 3, window, window, ("F.Paste",))
     reach = row + long / 2 + 0.25
-    return footprint(FPGA_NAME, "Lattice SG48, 48-pin QFN 7 x 7 mm, for the iCE40UP5K. Package: FPGA-DS-02053 page 36. Lands: FPGA-TN-02160 figures 9.1 and 11.1. Written by board/channel/footprints.py",
-                     reach, reach, FPGA_BODY, FPGA_BODY, pads)
+    return footprint(name, description + " Written by board/channel/footprints.py", reach, reach, body, body, pads)
+
+
+def fpga():         # pin order: DS-02053 p36
+    return qfn48(FPGA_NAME, "Lattice SG48, 48-pin QFN 7 x 7 mm, for the iCE40UP5K. Package: FPGA-DS-02053 page 36. Lands: FPGA-TN-02160 figures 9.1 and 11.1.",
+                 FPGA_LAND, FPGA_LAND_AT, FPGA_EP, FPGA_BODY, FPGA_PASTE_SHARE)
+
+
+def bridge():       # pin order: DS_FT232H p49 (a view from below: 1 to 12, 13 to 24, 25 to 36, 37 to 48 along the four sides)
+    return qfn48(FT_NAME, "FTDI FT232HQ, 48-pin QFN 8 x 8 mm. Package: DS_FT232H version 1.9 page 49. FTDI gives no land pattern: lands are the terminal plus a 0.2 mm toe.",
+                 FT_LAND, FT_LAND_AT, FT_EP, FT_BODY, FT_PASTE_SHARE)
+
+
+def mux():
+    return two_rows(MUX_NAME, "TI DRL0008A, SOT-5X3 8 pins, for the TPS2116. Land pattern: TI SLVSFG1A page 23.",
+                    8, MUX_PAD[0], MUX_PAD[1], MUX_ROW_TO_ROW, MUX_PITCH, MUX_BODY, TI_PAD_RADIUS)
 
 
 def oscillator():
@@ -477,10 +533,177 @@ def d2pak():
                      0, yard[3], 0, 0, pads, shapes)
 
 
+def ifx_d2pak():
+    """Infineon PG-TO263-3 (D2PAK), for the IPB027N10N5 (decisions.md, 34). Same frame and pad numbers as d2pak()."""
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    tab_x = IFX_D2PAK_FAR - IFX_D2PAK_TAB[0] / 2
+    lead_x = IFX_D2PAK_FAR - IFX_D2PAK_SPAN + IFX_D2PAK_LEAD[0] / 2
+    lead_y = (IFX_D2PAK_LEAD_GAP + IFX_D2PAK_LEAD[1]) / 2
+    corners = f"\t\t(roundrect_rratio {f(IFX_D2PAK_RADIUS / IFX_D2PAK_LEAD[1])})\n"
+    pads = pad(1, "smd", "roundrect", lead_x, -lead_y, *IFX_D2PAK_LEAD, cu, corners)      # gate
+    pads += pad(3, "smd", "roundrect", lead_x, lead_y, *IFX_D2PAK_LEAD, cu, corners)      # source
+    tab_corners = f"\t\t(roundrect_rratio {f(IFX_D2PAK_RADIUS / min(IFX_D2PAK_TAB))})\n"
+    pads += pad(2, "smd", "roundrect", tab_x, 0, *IFX_D2PAK_TAB, ("F.Cu", "F.Mask"), tab_corners)    # drain (the tab)
+    cols, rows = IFX_D2PAK_PASTE_GRID
+    px, py = IFX_D2PAK_TAB[0] / cols, IFX_D2PAK_TAB[1] / rows
+    paste_corners = f"\t\t(roundrect_rratio {f(IFX_D2PAK_RADIUS / IFX_D2PAK_PASTE)})\n"
+    for i in range(cols):
+        for j in range(rows):
+            pads += pad("", "smd", "roundrect", tab_x + (i - (cols - 1) / 2) * px, (j - (rows - 1) / 2) * py,
+                        IFX_D2PAK_PASTE, IFX_D2PAK_PASTE, ("F.Paste",), paste_corners)
+    assert 0.55 < cols * rows * IFX_D2PAK_PASTE ** 2 / (IFX_D2PAK_TAB[0] * IFX_D2PAK_TAB[1]) < 0.65, "paste should cover about 60 % of the tab"
+    far, near = IFX_D2PAK_FAR, IFX_D2PAK_FAR - IFX_D2PAK_SPAN
+    assert near < far - IFX_D2PAK_H < near + IFX_D2PAK_LEAD[0], "the lead tips should land on the lead lands"
+    body = (far - IFX_D2PAK_BODY[0], -IFX_D2PAK_BODY[1] / 2, far, IFX_D2PAK_BODY[1] / 2)
+    half = max(IFX_D2PAK_BODY[1], IFX_D2PAK_TAB[1]) / 2 + 0.25
+    yard = (near - 0.25, -half, far + 0.25, half)
+    shapes = box(*body, "F.Fab", 0.1) + box(*yard, "F.CrtYd", 0.05)
+    top = -lead_y - IFX_D2PAK_LEAD[1] / 2 - 0.3
+    shapes += line(near, top, near + 1.5, top, "F.SilkS", 0.12)  # pin 1 mark
+    return footprint(IFX_D2PAK_NAME, "Infineon PG-TO263-3 (D2PAK), for the IPB027N10N5. Land pattern: Infineon IPB027N10N5 data sheet Rev. 2.4 page 10 "
+                     "(drawing Z8B00003324); paste: design decision. Written by board/channel/footprints.py", 0, yard[3], 0, 0, pads, shapes)
+
+
+# ---------------------------------------------------------------- the full-feature blocks (2026-11-29)
+# Each from its maker's land drawing; the document, revision and PDF page are in each description and in
+# ../datasheet-log.md, "The full-feature blocks". Where KiCad's own footprint matched closely it is used instead and the
+# difference is recorded in landpatterns.md.
+BGA_NAME = "Lattice_caBGA-256_14x14mm_P0.8mm_Pad0.36mm_NSMD"     # LFE5U-25F / -45F
+BGA_ROWS = "ABCDEFGHJKLMNPRT"   # FPGA-DS-02053 v8.8 p99 and the pinout file: I, O, Q and S are skipped
+BGA_PITCH = 0.8                 # FPGA-DS-02053 p99: e 0.80 BSC
+BGA_LAND = 0.36                 # FPGA-TN-02024 v5.7 p13 table 3.2: optimum NSMD land at 0.80 mm pitch
+BGA_MASK = 0.05                 # no reference, design decision: the mask opening 0.05 mm larger all round (NSMD)
+BGA_BODY = 14.0                 # p99: D/E 14.0 BSC
+DGX_NAME = "TI_DGX0019A_VSSOP-19_3x5.1mm_P0.5mm"                  # TPS48111 battery switch controller
+DGX_PAD = (1.45, 0.3)           # SLUSEE5E p48: 20 positions, 1.45 x 0.3, position 16 empty
+DGX_ROW_TO_ROW, DGX_PITCH, DGX_BODY = 4.4, 0.5, (3.0, 5.1)       # p48 (4.4); p47 body 2.9-3.1 x 5.0-5.2
+DNH_NAME = "TI_DNH0008A_SON-8_3.3x3.3mm_P0.65mm"                  # CSD19538Q3A holding-brake MOSFET
+DDC_NAME = "TI_DDC0006A_SOT-23-6_Thin"                            # TLV62569PDDC regulators
+PW16_NAME = "TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm"                 # AM26LV32E, AM26LV31E, ADS1220
+PW14_NAME = "TI_PW0014A_TSSOP-14_4.4x5mm_P0.65mm"                 # LM339LV
+DBZ_NAME = "TI_DBZ0003A_SOT-23-3"                                  # ESD2CAN24
+OT6_NAME = "Microchip_OT_SOT-23-6"                                 # 24AA025E48
+FUSE_NAME = "Littelfuse_456SDE_NANO2"                              # 0456050.DRSDE battery fuse
+SRP4020_NAME = "L_Bourns_SRP4020TA_4.45x4.06mm"                    # 2.2 uH, TLV62569 regulators
+
+
+def bga():
+    """256 round lands; ball A1 at the top left, numbers along x, letters down y, as KiCad's own BGA-256 and Lattice's
+    drawing (A1 corner index at the top left seen from above)."""
+    pads = ""
+    extra = f"\t\t(solder_mask_margin {f(BGA_MASK)})\n"
+    for r, row in enumerate(BGA_ROWS):
+        for c in range(16):
+            pads += pad(f"{row}{c + 1}", "smd", "circle", (c - 7.5) * BGA_PITCH, (r - 7.5) * BGA_PITCH, BGA_LAND, BGA_LAND, ("F.Cu", "F.Mask", "F.Paste"), extra)
+    half = BGA_BODY / 2 + 1.0
+    return footprint(BGA_NAME, "Lattice caBGA-256, 14 x 14 mm, 0.8 mm pitch, for the LFE5U-25F/-45F (BG256). Package: FPGA-DS-02053 v8.8 page 99. "
+                     "Lands: FPGA-TN-02024 v5.7 page 13, 0.36 mm NSMD. Written by board/channel/footprints.py", half, half, BGA_BODY, BGA_BODY, pads)
+
+
+def dgx():
+    """Two rows of ten positions, pin 1 at the top left; TI leaves position 16 empty for 0.8 mm between its high- and
+    low-voltage pins (SLUSEE5E p1), so no pad is drawn there."""
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    corners = f"\t\t(roundrect_rratio {f(TI_PAD_RADIUS / DGX_PAD[1])})\n"
+    pads = ""
+    for i in range(10):
+        y = (i - 4.5) * DGX_PITCH
+        pads += pad(1 + i, "smd", "roundrect", -DGX_ROW_TO_ROW / 2, y, *DGX_PAD, cu, corners)
+        if 20 - i != 16:
+            pads += pad(20 - i, "smd", "roundrect", DGX_ROW_TO_ROW / 2, y, *DGX_PAD, cu, corners)
+    return footprint(DGX_NAME, "TI DGX0019A, 19-pin VSSOP, for the TPS48111-Q1. Land pattern: TI SLUSEE5E page 48. Written by board/channel/footprints.py",
+                     DGX_ROW_TO_ROW / 2 + DGX_PAD[0] / 2 + 0.25, DGX_BODY[1] / 2 + 0.25, DGX_BODY[0], DGX_BODY[1], pads)
+
+
+def dnh():
+    """TI DNH0008A: source pins 1 to 3 and gate 4 down the left; the drain pad (9) with four fingers (5 to 8, bottom
+    to top) on the right. Lands are TI's solder-mask openings (SLPS494 p11, rendered): 0.6 x 0.3 at x = -1.55; the drain
+    pad 2.45 tall from x = -0.56 to 1.215, fingers 0.3 tall on to x = 1.85."""
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    pads = ""
+    for i in range(4):
+        y = (i - 1.5) * 0.65
+        pads += pad(1 + i, "smd", "rect", -1.55, y, 0.6, 0.3, cu)
+        pads += pad(8 - i, "smd", "rect", (1.215 + 1.85) / 2, y, 1.85 - 1.215, 0.3, cu)
+    pads += pad(9, "smd", "rect", (-0.56 + 1.215) / 2, 0, 1.215 + 0.56, 2.45, cu)
+    return footprint(DNH_NAME, "TI DNH0008A, 8-pin SON 3.3 x 3.3 mm, for the CSD19538Q3A. Land pattern: TI SLPS494 page 11. Written by board/channel/footprints.py",
+                     1.85 + 0.25, 1.65 + 0.25, 3.3, 3.3, pads)
+
+
+def ddc():
+    return two_rows(DDC_NAME, "TI DDC0006A, SOT-23-6 thin, for the TLV62569PDDC. Land pattern: TI SLVSDG1C page 25.", 6, 1.1, 0.6, 2.7, 0.95, (1.6, 2.9), TI_PAD_RADIUS)
+
+
+def pw16():
+    return two_rows(PW16_NAME, "TI PW0016A, TSSOP-16, for the AM26LV32E, AM26LV31E and ADS1220. Land pattern: TI SLLS849E page 26.", 16, 1.5, 0.45, 5.8, 0.65, (4.4, 5.0), TI_PAD_RADIUS)
+
+
+def pw14():
+    return two_rows(PW14_NAME, "TI PW0014A, TSSOP-14, for the LM339LV. Land pattern: TI LM339LV datasheet page 66.", 14, 1.5, 0.45, 5.8, 0.65, (4.4, 5.0), TI_PAD_RADIUS)
+
+
+def ot6():
+    return two_rows(OT6_NAME, "Microchip OT, SOT-23-6, for the 24AA025E48. Land pattern: Microchip DS20002124K page 26 (drawing C04-2028-OT).", 6, 1.1, 0.6, 2.8, 0.95, (1.6, 2.9))
+
+
+def dbz():
+    """Pins 1 and 2 on the left, 1.9 mm apart; pin 3 alone on the right (ESD2CAN24 datasheet page 24)."""
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    corners = f"\t\t(roundrect_rratio {f(TI_PAD_RADIUS / 0.6)})\n"
+    pads = pad(1, "smd", "roundrect", -1.05, -0.95, 1.3, 0.6, cu, corners) + pad(2, "smd", "roundrect", -1.05, 0.95, 1.3, 0.6, cu, corners)
+    pads += pad(3, "smd", "roundrect", 1.05, 0, 1.3, 0.6, cu, corners)
+    return footprint(DBZ_NAME, "TI DBZ0003A, SOT-23-3, for the ESD2CAN24. Land pattern: TI ESD2CAN24-Q1 datasheet page 24. Written by board/channel/footprints.py",
+                     1.05 + 0.65 + 0.25, 1.45 + 0.25, 1.3, 2.9, pads)
+
+
+def fuse():
+    """Two square lands 5.175 mm, 5.886 mm apart; solder paste 3.70 x 5.175 on each (Littelfuse 456SDE datasheet p3)."""
+    x = (5.886 + 5.175) / 2
+    pads = ""
+    for n, sign in ((1, -1), (2, 1)):
+        pads += pad(n, "smd", "rect", sign * x, 0, 5.175, 5.175, ("F.Cu", "F.Mask"))
+        pads += pad("", "smd", "rect", sign * x, 0, 3.70, 5.175, ("F.Paste",))
+    return footprint(FUSE_NAME, "Littelfuse 456SDE NANO2 fuse, 12.2 x 4.5 mm. Land: Littelfuse 456SDE datasheet page 3. Written by board/channel/footprints.py",
+                     x + 5.175 / 2 + 0.25, 5.175 / 2 + 0.25, 12.2, 4.5, pads)
+
+
+def srp4020():
+    """Two lands 1.5 x 2.4 mm, 5.2 mm overall and 2.2 mm between them (Bourns SRP4020TA datasheet, "Recommended Layout")."""
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    pads = pad(1, "smd", "rect", -1.85, 0, 1.5, 2.4, cu) + pad(2, "smd", "rect", 1.85, 0, 1.5, 2.4, cu)
+    return footprint(SRP4020_NAME, "Bourns SRP4020TA power inductor, 4.45 x 4.06 mm. Land: Bourns SRP4020TA datasheet page 1. Written by board/channel/footprints.py",
+                     2.6 + 0.25, 2.03 + 0.25, 4.45, 4.06, pads)
+
+
+LGA14_NAME = "TDK_LGA-14_3x2.5mm_P0.5mm"                           # ICM-42688-P motion sensor
+
+
+def lga14():
+    """TDK gives no land pattern for the ICM-42688-P (DS-000347 v1.9). The land centres are KiCad's own LGA-14 3 x 2.5 mm,
+    which match TDK's package drawing (p54: leads on 0.5 mm pitch, pin 1 at the top left); the lands are made the leads'
+    nominal width, 0.25 mm (p54), not KiCad's 0.35, so that 0.2 mm stays between them as the board's rule asks
+    (KiCad's left 0.15 mm, and 0.175 at the corners). Their length stays KiCad's 0.625 mm. No reference, design decision."""
+    cu = ("F.Cu", "F.Mask", "F.Paste")
+    pads = ""
+    side = [(-1.1625, -0.75), (-1.1625, -0.25), (-1.1625, 0.25), (-1.1625, 0.75)]
+    for i, (x, y) in enumerate(side):
+        pads += pad(1 + i, "smd", "rect", x, y, 0.625, 0.25, cu)              # 1 to 4 down the left
+        pads += pad(11 - i, "smd", "rect", -x, y, 0.625, 0.25, cu)            # 8 to 11 up the right
+    for i, x in enumerate((-0.5, 0.0, 0.5)):
+        pads += pad(5 + i, "smd", "rect", x, 0.9125, 0.25, 0.625, cu)        # 5 to 7 along the bottom
+        pads += pad(14 - i, "smd", "rect", x, -0.9125, 0.25, 0.625, cu)      # 12 to 14 along the top, 14 at the left
+    return footprint(LGA14_NAME, "TDK LGA-14, 3 x 2.5 mm, for the ICM-42688-P. TDK gives no land pattern: centres as KiCad's LGA-14, lands the leads' "
+                     "0.25 mm width (DS-000347 v1.9 p54). Written by board/channel/footprints.py", 1.5 + 0.25, 1.25 + 0.25, 3.0, 2.5, pads)
+
+
 if __name__ == "__main__":
     LIBRARY.mkdir(exist_ok=True)
-    for name, body in ((FET_NAME, mosfet()), (D2PAK_NAME, d2pak()), (DRV_NAME, driver()), (AMP_NAME, amplifier()), (GATE_NAME, gate()), (SOT6_NAME, sot6()), (SOIC8_NAME, soic8()), (FPGA_NAME, fpga()),
-                       (FLASH_NAME, flash()), (OSC_NAME, oscillator()), (ADC_NAME, converter()), (SW_NAME, switch()),
+    for name, body in ((LGA14_NAME, lga14()), (BGA_NAME, bga()), (DGX_NAME, dgx()), (DNH_NAME, dnh()), (DDC_NAME, ddc()), (PW16_NAME, pw16()), (PW14_NAME, pw14()),
+                       (OT6_NAME, ot6()), (DBZ_NAME, dbz()), (FUSE_NAME, fuse()), (SRP4020_NAME, srp4020())):
+        (LIBRARY / f"{name}.kicad_mod").write_text(body)
+        print(f"wrote {LIBRARY.name}/{name}.kicad_mod")
+    for name, body in ((FET_NAME, mosfet()), (D2PAK_NAME, d2pak()), (IFX_D2PAK_NAME, ifx_d2pak()), (DRV_NAME, driver()), (AMP_NAME, amplifier()), (GATE_NAME, gate()), (SOT6_NAME, sot6()), (SOIC8_NAME, soic8()), (FPGA_NAME, fpga()),
+                       (FLASH_NAME, flash()), (OSC_NAME, oscillator()), (FT_NAME, bridge()), (MUX_NAME, mux()), (ADC_NAME, converter()), (SW_NAME, switch()),
                        (ISO_NAME, isolator()), (CAN_NAME, can()), (DIODE_NAME, diode())):
         (LIBRARY / f"{name}.kicad_mod").write_text(body)
         print(f"wrote {LIBRARY.name}/{name}.kicad_mod")

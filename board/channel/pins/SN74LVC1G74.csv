@@ -1,0 +1,10 @@
+# TI SN74LVC1G74 (SN74LVC1G74DCTR), 8-pin SM8 (DCT); DCU (VSSOP-8) uses the same numbers. Source: datasheet SCES794G (rev. G, September 2021), Figure 5-1 and "Pin Functions" table on page 4. Overbarred names: pin 3 Q (inverted output, written Q_N), pin 6 CLR (written CLR_N), pin 7 PRE (written PRE_N); both are active-low.
+# number,name,type
+1,CLK,in
+2,D,in
+3,Q_N,out
+4,GND,pwr
+5,Q,out
+6,CLR_N,in
+7,PRE_N,in
+8,VCC,pwr

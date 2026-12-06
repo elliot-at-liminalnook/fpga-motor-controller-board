@@ -160,7 +160,11 @@ class Negotiator:
                     out.append((layers, net, exact(0.0), self.kind_of(net), max(own, self.clearance)))
                 if pad.GetDrillSize().x > 0:
                     x, y = bl.xy(pad.GetPosition())
-                    out.append((set(bl.COPPER), net, ("circle", x, y, bl.mm(pad.GetDrillSize().x) / 2), "hole", self.hole_clearance))
+                    # A slot (an oval hole, as under a USB-C socket's shell) is taken as a circle of its LONG size: more room
+                    # than it needs across, never less along. Its short size was used until 2026-11-28, and a via landed
+                    # 0.15 mm from a slot's end by check.py's measure, which takes the long size too.
+                    hole = max(bl.mm(pad.GetDrillSize().x), bl.mm(pad.GetDrillSize().y))
+                    out.append((set(bl.COPPER), net, ("circle", x, y, hole / 2), "hole", self.hole_clearance))
                 for side, L in ((pcbnew.F_Mask, "F.Cu"), (pcbnew.B_Mask, "B.Cu")):
                     if pad.IsOnLayer(side):                          # an opening bares the copper under it, pad or not
                         grow = max(bl.mm(pad.GetSolderMaskExpansion(side)), 0.0)

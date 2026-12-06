@@ -38,7 +38,7 @@ RHO = 1.72e-8 * (1 + 0.0039 * 80)        # ohm m, copper at 100 C               
 T_OUTER, T_INNER = 35e-6, 17.5e-6        # m of copper                                              [assumed, see above]
 THICK = {"F.Cu": T_OUTER, "B.Cu": T_OUTER, "In1.Cu": T_INNER, "In2.Cu": T_INNER}
 PLATING, VIA_DRILL, BOARD_THICK = 25e-6, 0.3e-3, 1.6e-3      # m                                    [assumed, as thermal.py]
-R_ON_HOT = 2.4e-3 * 1.7                  # ohm, MOSFET at 125 C: CSD19536KTT, SLPS540C pages 3 and 5, as thermal.py
+R_ON_HOT = 2.7e-3 * 1.65                 # ohm, MOSFET at 125 C: IPB027N10N5, data sheet Rev. 2.4 pages 4 and 8 (max curve), as thermal.py
 R_SHUNT = 0.5e-3                         # ohm, the value in circuit.py
 # The way heat leaves, as thermal.py has it: the back of the board is pressed on the robot's frame through a
 # soft insulating pad. Copper on the back loses heat through the pad only; copper on the front or inside has
@@ -240,7 +240,7 @@ def vias_in(net, box, margin=0.0):
 
 for phase in "ABC":
     print(f"        Phase {phase}")
-    fets = [f for f in board.GetFootprints() if f.GetValue().startswith("CSD1953") and any(p.GetNetname() == f"PH_{phase}" for p in f.Pads())]
+    fets = [f for f in board.GetFootprints() if f.GetValue() == "IPB027N10N5" and any(p.GetNetname() == f"PH_{phase}" for p in f.Pads())]
     high = next(f for f in fets if any(p.GetNetname() == "VBUS" for p in f.Pads()))
     low = next(f for f in fets if f is not high)
     # Since 2026-11-27 the power stage runs from the supply at the bottom of the board up to the motor pads at the top

@@ -1,0 +1,8 @@
+# TI TPS2553 (TPS2553DBVR; active-high EN, auto-retry/constant-current), 6-pin SOT-23 (DBV, drawing DBV0006A). Source: datasheet SLVS841G (rev. G, October 2026), table 5-1 "Pin Functions", TPS2553 SOT-23 column, on page 4. FAULT is printed with an overbar (active-low open drain).
+# number,name,type
+1,IN,pwr
+2,GND,pwr
+3,EN,in
+4,FAULT,od
+5,ILIM,out
+6,OUT,pwrout

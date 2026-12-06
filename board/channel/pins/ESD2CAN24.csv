@@ -1,0 +1,5 @@
+# TI ESD2CAN24-Q1 (ESD2CAN24DBZRQ1), 3-pin SOT-23 (DBZ); DCK (SC-70) and the ESD2CANFD24-Q1 / ESD2CANXL24-Q1 (DBZ) use the same numbers. Source: datasheet SLVSFW5D (rev. D, March 2026), Figure 4-1 and Table 4-1 "Pin Functions" on page 3. Pins 1 and 2 are both printed IO.
+# number,name,type
+1,IO,bidi
+2,IO,bidi
+3,GND,pwr

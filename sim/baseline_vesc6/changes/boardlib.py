@@ -150,7 +150,9 @@ class Grid:
         """Distance from every point to one zone outline, 0 inside it."""
         points = np.column_stack([X.ravel(), Y.ravel()])
         inside = MplPath(outline).contains_points(points).reshape(X.shape)
-        d = np.full(X.shape, 9.0)
+        # 4-byte numbers since 2026-11-29: one such map per copper area on the whole board, and on the channel board's
+        # 180 x 150 mm grid they had grown to over 2 GB in 8-byte numbers. Distances under 9 mm need no more than float32.
+        d = np.full(X.shape, 9.0, np.float32)
         for (ax, ay), (bx, by) in zip(outline, outline[1:] + outline[:1]):
             vx, vy = bx - ax, by - ay
             length2 = vx * vx + vy * vy
@@ -742,7 +744,8 @@ class Router:
         if self.hole_gap:
             holes = self._holes
             if holes is None:
-                holes = [(*xy(pad.GetPosition()), mm(pad.GetDrillSize().x))
+                # a slot (an oval hole) counts as a circle of its long size (its x size alone until 2026-11-28)
+                holes = [(*xy(pad.GetPosition()), max(mm(pad.GetDrillSize().x), mm(pad.GetDrillSize().y)))
                          for fp in self.board.GetFootprints() for pad in fp.Pads() if pad.GetDrillSize().x > 0]
                 if self._copper is not None:
                     self._holes = holes

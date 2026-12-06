@@ -1,0 +1,21 @@
+# TI TPS48111-Q1 (TPS48111LQDGXRQ1), 19-pin VSSOP (DGX, drawing DGX0019A; pin 16 removed, no exposed pad). Source: datasheet SLUSEE5E (rev. E, April 2026), table 5-1 "Pin Functions" on pages 5-6 and figure 5-1 on page 5. FLT_T and FLT_I are printed with an overbar (active low).
+# number,name,type
+1,EN/UVLO,in
+2,INP_G,in
+3,INP,in
+4,FLT_T,od
+5,FLT_I,od
+6,GND,pwr
+7,IMON,out
+8,IWRN,in
+9,TMR,in
+10,DIODE,in
+11,G,out
+12,BST,pwr
+13,SRC,pwr
+14,PD,out
+15,PU,out
+17,CS-,in
+18,CS+,in
+19,ISCP,in
+20,VS,pwr

@@ -34,6 +34,15 @@ What that asks of the motor controller:
 - **The controllers have to talk to each other** and to whatever runs
   the balancing.
 
+## Changed on 2026-11-29: every remaining feature
+
+The owner asked on 2026-11-29 for every feature still open to be added, the board allowed to grow, and more FPGA logic
+("we'll decide what to remove later"). Every row that had no decision is marked decided by that request; the choices
+inside each are Claude's, in decisions.md, 33, for the owner to confirm. **Reached for each: schematic and board (placed;
+routing and checks as STATUS.md says), sums from datasheet figures in channel/blocks.py and failsafe.py, no simulation,
+not built.** Not done: spin to start (MkVI 5); the board measuring the motor (row A) needs only code, which is not written.
+Row J (which wheel motor) is not a board feature and stays open.
+
 ## Where the build stands
 
 A prototype of one channel exists as a schematic and a board: see
@@ -75,15 +84,15 @@ optional. The choices inside each one are still open.
 
 | # | Feature | Proposal | Decided | Got to | What we already have | Main cost |
 |---|---|---|---|---|---|---|
-| 1 | Three half-bridges: six MOSFETs that switch the motor's three wires | yes | | nothing | Lesson [01](../sim/01_half_bridge); the VESC copy's power stage, simulated | The largest and hottest part of the board |
-| 2 | Gate drivers: turn the FPGA's small signals into the push a MOSFET needs | yes | | nothing | Lesson [02](../sim/02_gate_drive) | Part choice sets dead time and protection |
-| 3 | Bus capacitors, input connector | yes | | nothing | The VESC copy's capacitor values | Tall parts; they set the board's height |
+| 1 | Three half-bridges: six MOSFETs that switch the motor's three wires | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | Lesson [01](../sim/01_half_bridge); the VESC copy's power stage, simulated | The largest and hottest part of the board |
+| 2 | Gate drivers: turn the FPGA's small signals into the push a MOSFET needs | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | Lesson [02](../sim/02_gate_drive) | Part choice sets dead time and protection |
+| 3 | Bus capacitors, input connector | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | The VESC copy's capacitor values | Tall parts; they set the board's height |
 | 4 | Current sensing on all three phases | yes | Method only: in the motor wire, by the owner on 2026-11-27 (decisions.md, 25) | schematic and board of the prototype channel; simulation in lesson [11](../sim/11_inline_current_sensing). Not built | The VESC copy's shunt, amplifier and filter, simulated; lessons [10](../sim/10_current_sensing) and [11](../sim/11_inline_current_sensing) | Three INA240 amplifiers and their capacitors; the current changes layer twice more at each shunt; the amplifiers' 80 V input rating against the 75 V ceiling |
-| 5 | Bus voltage sensing | yes | | nothing | The VESC copy's divider, checked by hand | Two resistors |
-| 6 | Supplies for the gate drivers and the logic | yes | | nothing | Nothing yet | One or two regulators; a noise source |
-| 7 | Overcurrent trip that works without the FPGA | yes | | nothing | Nothing yet | A comparator per phase, or one in the gate driver |
-| 8 | Defined state while the FPGA is not ready: every switch off | yes | | nothing | Nothing yet | A resistor per signal |
-| 9 | Position sensor connector, for both Hall sensors and encoders | yes | | nothing | The MkVI's sensor port takes both, read from its manual. Wheel motors and joint motors may bring different sensors. | One connector |
+| 5 | Bus voltage sensing | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | The VESC copy's divider, checked by hand | Two resistors |
+| 6 | Supplies for the gate drivers and the logic | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | Nothing yet | One or two regulators; a noise source |
+| 7 | Overcurrent trip that works without the FPGA | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | Nothing yet | A comparator per phase, or one in the gate driver |
+| 8 | Defined state while the FPGA is not ready: every switch off | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | Nothing yet | A resistor per signal |
+| 9 | Position sensor connector, for both Hall sensors and encoders | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | The MkVI's sensor port takes both, read from its manual. Wheel motors and joint motors may bring different sensors. | One connector |
 
 ## Group 2: from the VESC 6 MkVI
 
@@ -93,35 +102,36 @@ evidence for each is recorded.
 
 | MkVI # | Feature | Proposal | Decided | Got to | Why | Main cost |
 |---|---|---|---|---|---|---|
-| 1 | Voltage sensing on all three phases | yes | | nothing | Lets the board measure the motor by itself, and test itself at power-on | Three dividers |
+| 1 | Voltage sensing on all three phases | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | Lets the board measure the motor by itself, and test itself at power-on | Three dividers |
 | 2 | Switchable current filter | yes | yes, 2026-11-25 | nothing | Already built and simulated on the VESC copy | A switch and a capacitor per phase |
 | 3 | Switchable phase voltage filter | yes | yes, 2026-11-25 | nothing | Same | Same |
-| 4 | Sensor supply of 3.3 V or 5 V, chosen in software | yes | | nothing | Our encoder's supply voltage has not been checked against its datasheet. This covers either answer. | One switch |
+| 4 | Sensor supply of 3.3 V or 5 V, chosen in software | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | Our encoder's supply voltage has not been checked against its datasheet. This covers either answer. | One switch |
 | 5 | Power switch, sleep, spin to start | later | yes, 2026-11-25: the robot can turn itself off, and there is also a plain switch on the battery | nothing | Makes the board pleasant to live with. Reaches into the supply design, so decide the supplies first. | A few parts; the hardest of these to get right |
 | 11 | Motor temperature input on the sensor connector | yes | yes, 2026-11-25 | nothing | Overheating a motor is easy and silent | One pin, one resistor |
 | 12 | 5 V and 3.3 V outputs for outside devices | later | no, 2026-11-25: other devices are powered separately and join over CAN | nothing | Useful for a receiver or display. Sized once the supplies are chosen. | Regulator headroom |
-| 13 | Status lights: power, running, fault | yes | | nothing | The cheapest debugging tool there is | Three LEDs |
-| 10 | USB | open | no, 2026-11-25: debugging goes through the FPGA, see row X | nothing | Depends on who talks to the computer: see question 3 | |
+| 13 | Status lights: power, running, fault | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | The cheapest debugging tool there is | Three LEDs |
+| 10 | USB | yes, for programming and bench power only | no, 2026-11-25: debugging goes through the FPGA, see row X. Changed 2026-11-28: a USB-C socket for writing the flash and powering the logic, row AG | nothing | Depends on who talks to the computer: see question 3 | |
 | 10 | CAN, a two-wire network for linking controllers | yes | yes, 2026-11-25 | nothing | Was "later". A robot with six or nine motors needs its controllers linked from the start. | A transceiver chip and a connector |
-| 6, 7, 8 | Serial port for a radio module, general connector, radio-control input | open | | nothing | On the VESC these are spare microcontroller pins. On ours they would be spare FPGA pins brought to a header. See question 3. | Connectors, board edge |
-| 9 | Motion sensor (accelerometer and gyroscope) | yes, one per robot | | nothing | Was "no". A motor does not need one. A robot that balances cannot work without one. Where it sits (on a controller board or on the body) follows from question 6. | One small chip. It must sit rigidly on the body. |
+| 6, 7, 8 | Serial port for a radio module, general connector, radio-control input | open | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | On the VESC these are spare microcontroller pins. On ours they would be spare FPGA pins brought to a header. See question 3. | Connectors, board edge |
+| 9 | Motion sensor (accelerometer and gyroscope) | yes, one per robot | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | Was "no". A motor does not need one. A robot that balances cannot work without one. Where it sits (on a controller board or on the body) follows from question 6. | One small chip. It must sit rigidly on the body. |
 | 14 | Voltage and current | no | 2026-11-25: 48 V and 60 A per channel | nothing | See question 1. A first board at that level is a serious heat and safety design. | |
 
 ## Group 3: our own ideas
 
 | # | Feature | Proposal | Decided | Got to | Where it came from | Main cost |
 |---|---|---|---|---|---|---|
-| A | The board measures all four motor values itself: resistance, inductance, pole pairs, and the constant linking speed to voltage | yes | | nothing | Asked for early in this project. Needs phase voltage sensing (Group 2, MkVI 1). Whether it needs anything more in hardware has not been worked out. | Not known yet |
+| A | The board measures all four motor values itself: resistance, inductance, pole pairs, and the constant linking speed to voltage | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | Asked for early in this project. Needs phase voltage sensing (Group 2, MkVI 1). Whether it needs anything more in hardware has not been worked out. | Not known yet |
 | B | Isolation between the FPGA and the power side | open | yes, 2026-11-25 | nothing | Open in the system map. Trampa's manual warns that ground loops damage controllers. | An isolator chip per group of signals; added delay |
 | C | Fuse and reverse-polarity protection on the board | yes | yes, 2026-11-25 | nothing | The VESC leaves both to the user. For a board on a bench, on the board is safer. | A fuse holder, one MOSFET or diode |
-| D | Room around every part: nothing forced onto the back, no via with a 0.02 mm margin | yes | | nothing | What extending the VESC copy cost | A larger board |
-| E | The layout checks from the VESC copy apply from the first track | yes | | nothing | [board_quality.py](../sim/baseline_vesc6/board_quality.py) | None |
+| D | Room around every part: nothing forced onto the back, no via with a 0.02 mm margin | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | What extending the VESC copy cost | A larger board |
+| E | The layout checks from the VESC copy apply from the first track | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | [board_quality.py](../sim/baseline_vesc6/board_quality.py) | None |
 | H | One channel is designed once, as a module, and copied | yes | yes, 2026-11-25 | nothing | The owner: modules will help in the long run. Placement is already a table in a script, so copying a channel is cheap. | The channel must be laid out to tile: its own edges, its own supply entry |
 | I | One channel design drives both wheel motors and joint motors | yes | yes, 2026-11-25: one channel size | nothing | Follows from the purpose above | Its current range must cover the larger of the two. Neither motor is chosen yet. |
-| AF | An FPGA on each channel, on the battery side, taking commands over CAN | yes | Battery side: yes, 2026-11-28 (decisions.md, 30). CAN only, no USB-C: 2026-11-28, so MkVI 10 and row X stand | schematic and board (placed and routed, 2026-11-28); simulation only for the trial code in `fpga/`; not built | The owner, 2026-11-27: commands handled "almost instantaneously" on the board, higher-level commands from a Pi. Plan: [channel/fpga-plan.md](channel/fpga-plan.md) | As built on the board: 61 more parts; the board 10 mm longer (650 mm² more); seven supply pins further from their capacitor than the 4 mm limit; a programming header at battery potential. (The study's estimate was about 40 parts and 300 to 500 mm².) Also the FPGA's load on the driver's regulator |
+| AF | An FPGA on each channel, on the battery side, taking commands over CAN | yes | Battery side: yes, 2026-11-28 (decisions.md, 30). CAN only for commands: 2026-11-28, so row X stands. (USB-C came back the same day for programming and bench power only: row AG) | schematic and board (placed and routed, 2026-11-28); simulation only for the trial code in `fpga/`; not built | The owner, 2026-11-27: commands handled "almost instantaneously" on the board, higher-level commands from a Pi. Plan: [channel/fpga-plan.md](channel/fpga-plan.md) | As built on the board: 61 more parts; the board 10 mm longer (650 mm² more); seven supply pins further from their capacitor than the 4 mm limit; a programming header at battery potential (replaced by the USB-C socket of row AG). (The study's estimate was about 40 parts and 300 to 500 mm².) Also the FPGA's load on the driver's regulator |
+| AG | A USB-C socket that powers the logic and writes the FPGA's flash, with no battery connected | yes | yes, 2026-11-28: "I sorta want the usb c to provide programming and power for the fpga + flash", and the plain (not isolated) way with a motor lock-out: "yes, go ahead with A" (decisions.md, 32). For programming only: commands stay on CAN | schematic and board (placed and routed, 2026-11-28); sums from datasheet figures (`channel/usbpower.py`, `channel/failsafe.py`), **no simulation**; not built | Replaces the programming header, which sat at battery potential and needed an isolated programmer. One cable on a desk is enough to load and try a design | 43 more parts (Claude's estimate before reading the datasheets was 10 to 12). No more board area: it fills the strip along the bottom edge. Four slots through the board for the socket's shell. With a cable and a battery both connected, the battery's negative is joined to the computer's ground; a logic gate holds the motor off meanwhile. The programming header is gone, so there is no second way to write the flash. More in STATUS.md |
 | J | Wheel motors that are cheap and easy to get | open | | nothing | Hoverboard wheel motors are the obvious candidate: tyre, bearings and sensors built in. Their prices and electrical figures have not been checked. | Sets the channel's voltage and current |
-| F | Stays within the limits of at least two assembly companies, checked on every run | yes | | nothing | [docs/reference/fabricators](../docs/reference/fabricators/README.md); already checked on the VESC copy | Rules out the very smallest features |
-| G | Every part carries a supplier part number, so stock can be checked | yes | | nothing | The gap the fabricator check cannot cover | A column in the part list |
+| F | Stays within the limits of at least two assembly companies, checked on every run | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | [docs/reference/fabricators](../docs/reference/fabricators/README.md); already checked on the VESC copy | Rules out the very smallest features |
+| G | Every part carries a supplier part number, so stock can be checked | yes | yes, 2026-11-29: "add all remaining features" (decisions.md, 33) | nothing | The gap the fabricator check cannot cover | A column in the part list |
 
 ## Group 4: decided on 2026-11-25
 

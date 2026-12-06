@@ -29,7 +29,9 @@ HERE = pathlib.Path(__file__).parent
 # datasheet name (the start of the part's note in circuit.py) -> (pin 1, pin 2), from tables 21 and 22, page 67.
 # Table 21 writes CVCP's second pin as VM; the pin table (pages 8 to 9) and page 78 say VDRAIN. Both are net VBUS here.
 WANTED = {"CVM1": ("VM", "GND"), "CVCP": ("VCP", "VDRAIN"), "CVGLS": ("VGLS", "GND"), "CSW": ("CPH", "CPL"),
-          "CDVDD": ("DVDD", "DGND"), "CVREF": ("VREF", "AGND"), "CIN": ("VIN", "GND"), "CBST": ("BST", "SW"), "CVCC": ("VCC", "GND")}
+          "CDVDD": ("DVDD", "DGND"), "CVREF": ("VREF", "AGND"), "CIN": ("VIN", "GND"), "CVCC": ("VCC", "GND")}
+# CBST ("BST", "SW") left the list on 2026-11-30: the driver's own regulator has been shut down since 2026-11-29, its
+# BST and SW pins are open and the capacitor between them is gone (circuit.py, the note above the driver's CIN).
 GROUNDS = ("GND", "GND_F")
 
 

@@ -1,0 +1,8 @@
+# TI TPD4E1U06 (TPD4E1U06DBVR), 6-pin SOT-23 (DBV). Source: datasheet SLVSBQ9E (rev. E, October 2026), figure 4-2 and table 4-1 on page 3. Names exactly as printed.
+# number,name,type
+1,D1+,bidi
+2,GND,pwr
+3,D2+,bidi
+4,D2-,bidi
+5,NC,nc
+6,D1-,bidi

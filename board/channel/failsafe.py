@@ -5,12 +5,17 @@ Since 2026-11-28 the FPGA is on the battery side and drives the gate driver dire
 things can then go wrong without any signal being "sent", and for each this script works out, from the parts in
 circuit.py alone, the level every control input ends up at, and fails if it is the wrong one:
 
-  1. THE FPGA IS NOT DRIVING ITS PINS: it is loading its design, or its flash is blank. Each pin is then pulled
-     high inside the chip, by up to 128 uA (Lattice FPGA-DS-02008 v2.4, page 32).
+  1. THE FPGA IS NOT DRIVING ITS PINS: it is loading its design, or its flash is blank. Since 2026-11-29 the FPGA is an
+     ECP5, whose pins are then tri-stated with a pull-DOWN inside the chip, 30 uA at least and 150 uA at most (Lattice
+     FPGA-DS-02012 v3.4, table 3.7 on pages 53 and 54, and page 93). (The iCE40 before it pulled them UP.)
   2. THE FPGA HAS HUNG with its pins stuck: nothing changes any more, so the watchdog is not fed.
   3. THE LOGIC SIDE HAS NO POWER (cable pulled, computer off), the battery side is alive.
   4. THE BATTERY SIDE HAS NO POWER, the logic side and the CAN bus are alive.
   5. THE CABLE IS MISSING but the logic side has power: the stop line is not driven.
+  7. THE HARDWARE OVERCURRENT TRIP HAS FIRED (since 2026-11-29): the gate driver must be held off whatever the FPGA asks.
+  6. A USB CABLE IS PLUGGED IN (since 2026-11-28 the board has a USB-C socket on the battery side, for writing the
+     flash). The gate driver must then be held off, whatever else is true: the cable joins the battery's negative
+     to the computer's ground.
 
 Two terms. An input is "active low" when LOW is the level that makes it act (a chip select: low means "you are
 selected"), and "active high" when HIGH does. The "inactive" level is the other one.
@@ -23,13 +28,18 @@ How a level is derived:
   - An AND gate (SN74LVC2G08) is LOW if either input is LOW and HIGH if both are HIGH. An inverter (SN74LVC1G14)
     turns one into the other.
   - The watchdog's output (SN74LVC1G123) is LOW when no edge reaches it; otherwise it is "running", neither.
-  - A net an FPGA pin is on: when the FPGA is not driving, the pin is a 128 uA pull-up. With a resistor to ground
-    the net sits at 128 uA x R, and counts as LOW only if that is under what the receiving chip reads as low
-    (0.8 V for the gate driver, TI SLVSDY6A page 12, and for the AND gate, SCES198N). With a resistor to a live
-    supply it is HIGH. When the FPGA is driving, the level is the FPGA's business: "driven".
+  - A net an FPGA pin is on: when the FPGA is not driving, the pin is a pull-down of up to 150 uA. With only a resistor
+    to ground, or nothing, the net is LOW. With a resistor R to a live supply it sits at (the supply's least, 3.22 V)
+    - 150 uA x R, and counts as HIGH only if that is above the highest input-high level of the chips that read it:
+    0.7 x 3.39 V = 2.37 V (ADS7038 SBAS979C p5, ADS1220 p8, ICM-42688-P p14; the gate driver needs only 1.5 V,
+    SLVSDY6A p12). When the FPGA is driving, the level is the FPGA's business: "driven".
+  - An OR gate (SN74LVC1G32): HIGH if either input is; the flip-flop of the overcurrent trip (SN74LVC1G74): Q_N is LOW
+    once tripped, otherwise "undetermined" (its power-up state is not stated in its datasheet, SN74LVC1G74 p10).
   - A resistor between two signal nets passes the level along (the 1 kohm into the FPGA, the 10 kohm into the
     delay capacitor: in the end the capacitor reaches whatever feeds it).
   - Anything else with only resistors: to ground LOW, to a live supply HIGH, neither "floating", which fails.
+  - One resistor to a live supply AND one to ground (a divider): the voltage is worked out, for the lowest the supply
+    may be, and counts as HIGH only if it is above the highest threshold of the Schmitt inverter that reads it.
 
 Run with no argument it checks circuit.py beside it. Given the path of another circuit.py it checks that one.
 
@@ -50,24 +60,34 @@ else:
 import circuit  # noqa: E402
 import schlib  # noqa: E402
 
-PULL_UP_MAX = 128e-6          # A, an iCE40UP5K pin's own pull-up at 3.3 V, most (Lattice FPGA-DS-02008 v2.4, page 32)
+PULL_DOWN_MAX = 150e-6        # A, an ECP5 pin's own pull-down while it is configuring, most (FPGA-DS-02012 v3.4, p54, IPD)
+RAIL_MIN = 3.22               # V, the least the 3.3 V regulator gives: 0.588 V reference (TLV62569 p4) x 553 / 100, less 1 % resistors
+READS_HIGH_ABOVE = 0.7 * 3.39 # V: 0.7 x the most the rail gives (0.612 V reference x 5.53 x 1.0); see "How a level is derived"
 READS_LOW_BELOW = 0.8         # V: DRV8353 logic inputs (SLVSDY6A page 12) and the SN74LVC2G08 at 3.3 V (SCES198N)
 GROUNDS = {"GND", "GND_F"}
-SUPPLY_OF = {"+3V3": "battery", "+3V3_FPGA": "battery", "+1V2": "battery", "+5V_F": "logic"}
+SUPPLY_OF = {"+3V3": "battery", "+1V1": "battery", "+2V5": "battery", "+12V": "battery", "+5V": "battery", "+5V_F": "logic", "+5V_USB": "usb", "+3V3_FT": "usb"}
+# The lowest each supply may be, for dividers. 4.4 V: what a long or thin USB cable may leave of the computer's 5 V. That
+# figure is from memory of the USB standard, which was not read: logged as unverified in ../datasheet-log.md.
+SUPPLY_MIN = {"+5V_USB": 4.4}
+# SN74LVC1G14, the highest its rising threshold can be (SCES218AA page 7): 1.87 V at a 3 V supply, 3.33 V at 5.5 V. At
+# this board's 3.3 V (3.46 V at most) a straight line between the two gives 2.14 V.
+SCHMITT_HIGH_ABOVE = 1.87 + (3.46 - 3.0) / (5.5 - 3.0) * (3.33 - 1.87)
 STATES = {  # name: (which sides have power, is the FPGA driving, are edges reaching the watchdog, is the stop line driven high)
     "fpga_not_driving": ({"battery", "logic"}, False, False, True),
     "fpga_hung":        ({"battery", "logic"}, True, False, True),
     "logic_dead":       ({"battery"}, True, True, False),
     "battery_dead":     ({"logic"}, False, False, True),
     "cable_missing":    ({"battery", "logic"}, True, True, False),
+    "usb_plugged":      ({"battery", "logic", "usb"}, True, True, True),
+    "tripped":          ({"battery", "logic"}, True, True, True),
 }
 
 PARTS = [dict(ref=ref, lib=lib_id, value=value, nets=nets, note=note) for _, ref, lib_id, value, _, nets, _, note in circuit.PARTS]
 for p in PARTS:
     p["names"] = {number: name for _, number, name, *_ in schlib.symbol_pins(circuit.symbol(p["lib"]), p["lib"].split(":")[1])}
     p["pin"] = {name: p["nets"].get(number) for number, name in p["names"].items()}
-FPGA = next(p for p in PARTS if p["value"].startswith("ICE40"))
-FPGA_NETS = {n for n in FPGA["nets"].values() if n and n not in SUPPLY_OF and n not in GROUNDS and n != "VCCPLL"}
+FPGA = next(p for p in PARTS if p["value"].startswith("LFE5U"))
+FPGA_NETS = {n for n in FPGA["nets"].values() if n and n not in SUPPLY_OF and n not in GROUNDS and n != "+2V5_AUX"}
 
 
 def ohms(value):
@@ -116,6 +136,25 @@ def resting(net, state, seen=()):
                 if a[0] == b[0] == "high":
                     return "high", f"{p['ref']} AND gate: both inputs HIGH"
                 return "driven", f"{p['ref']} AND gate: depends on {p['pin'][name[0] + 'A']} and {p['pin'][name[0] + 'B']}"
+            if p["value"].startswith("SN74LVC1G08") and name == "Y":
+                a, b = (resting(p["pin"][x], state, seen) for x in "AB")
+                if "low" in (a[0], b[0]):
+                    which = p["pin"]["A" if a[0] == "low" else "B"]
+                    return "low", f"{p['ref']} AND gate: {which} is LOW ({(a if a[0] == 'low' else b)[1]})"
+                if a[0] == b[0] == "high":
+                    return "high", f"{p['ref']} AND gate: both inputs HIGH"
+                return "driven", f"{p['ref']} AND gate: depends on {p['pin']['A']} and {p['pin']['B']}"
+            if p["value"].startswith("SN74LVC1G32") and name == "Y":
+                a, b = (resting(p["pin"][x], state, seen) for x in "AB")
+                if "high" in (a[0], b[0]):
+                    return "high", f"{p['ref']} OR gate: {p['pin']['A' if a[0] == 'high' else 'B']} is HIGH"
+                if a[0] == b[0] == "low":
+                    return "low", f"{p['ref']} OR gate: both inputs LOW ({a[1]}; {b[1]})"
+                return "driven", f"{p['ref']} OR gate: depends on {p['pin']['A']} and {p['pin']['B']}"
+            if p["value"].startswith("SN74LVC1G74") and name == "Q_N":
+                if state == "tripped":
+                    return "low", f"{p['ref']} trip latch: an overcurrent pulled PRE_N low, so Q_N is LOW until the FPGA clocks it"
+                return "undetermined", f"{p['ref']} trip latch: armed or tripped, whichever it was left in (power-up state not stated)"
             if p["value"].startswith("SN74LVC1G14") and name == "Y":
                 level, why = resting(p["pin"]["A"], state, seen)
                 flip = {"low": "high", "high": "low"}.get(level, level)
@@ -144,19 +183,28 @@ def resting(net, state, seen=()):
         downs = [x for x in pulls if x[0] == "low"]
         ups = [x for x in pulls if x[0] == "high"]
         if downs and not ups:
-            volts = PULL_UP_MAX * min(x[1] for x in downs)
-            return ("low" if volts < READS_LOW_BELOW else "high",
-                    f"FPGA pull-up {PULL_UP_MAX * 1e6:.0f} uA x {downs[0][2].split(' to ')[0]} = {volts:.2f} V, {'under' if volts < READS_LOW_BELOW else 'NOT under'} {READS_LOW_BELOW} V")
+            return "low", f"{downs[0][2]}, and the FPGA's own pull-down"
         if ups and not downs:
-            return "high", f"{ups[0][2]}, and the FPGA's own pull-up"
+            volts = RAIL_MIN - PULL_DOWN_MAX * min(x[1] for x in ups)
+            return ("high" if volts > READS_HIGH_ABOVE else "floating",
+                    f"{ups[0][2].split(' to ')[0]} up against the FPGA's pull-down: {RAIL_MIN} V - {PULL_DOWN_MAX * 1e6:.0f} uA x {ups[0][2].split(' ')[1]} = {volts:.2f} V, "
+                    f"{'above' if volts > READS_HIGH_ABOVE else 'NOT above'} {READS_HIGH_ABOVE:.2f} V")
         if not pulls and not through:
-            return "high", "only the FPGA's own pull-up holds it: no resistor"
+            return "low", "only the FPGA's own pull-down holds it: no resistor"
     for other, p in through:
         level, why = resting(other, state, seen)
         if level != "floating":
             return level, f"through {p['ref']} {p['value']} from {other} ({why})"
     if len({level for level, _, _ in pulls}) == 1:
         return pulls[0][0], pulls[0][2]
+    if len(pulls) == 2 and {level for level, _, _ in pulls} == {"low", "high"}:        # a divider
+        up, down = (next(x for x in pulls if x[0] == level) for level in ("high", "low"))
+        supply = up[2].split(" to ")[1]
+        if supply in SUPPLY_MIN:
+            volts = SUPPLY_MIN[supply] * down[1] / (up[1] + down[1])
+            return ("high" if volts > SCHMITT_HIGH_ABOVE else "floating",
+                    f"divider {up[2].split(' to ')[0]} over {down[2].split(' to ')[0]}: {SUPPLY_MIN[supply]} V x {down[1] / 1e3:g} / {(up[1] + down[1]) / 1e3:g} = {volts:.2f} V, "
+                    f"{'above' if volts > SCHMITT_HIGH_ABOVE else 'NOT above'} the {SCHMITT_HIGH_ABOVE:.2f} V the inverter is sure to read as high")
     return "floating", "nothing on the board sets it"
 
 
@@ -176,7 +224,10 @@ def pin_net(value, pin):
 # ---- 1. the FPGA is not driving
 # (part, pin, active level, source for the level)
 INPUTS = [("DRV8353RS", "nSCS", "low", "DRV page 9"), ("ADS7038", "CS", "low", "ADC page 3, table 5-1"), ("DRV8353RS", "ENABLE", "high", "DRV page 53")] \
-       + [("DRV8353RS", f"IN{side}{p}", "high", "DRV page 30, table 1") for p in "ABC" for side in "HL"]
+       + [("DRV8353RS", f"IN{side}{p}", "high", "DRV page 30, table 1") for p in "ABC" for side in "HL"] \
+       + [("ADS1220", "CS_N", "low", "ADS1220 p3"), ("ICM-42688-P", "AP_CS", "low", "ICM-42688-P p20"),
+          ("UCC27524", "INA", "high", "UCC27524 p3: the brake resistor's switch"), ("UCC27524", "INB", "high", "UCC27524 p3: the holding brake's coil"),
+          ("TPS2553", "EN", "high", "TPS2553 p4: the sensor supply")]
 checked = 0
 for value, pin, active, source in INPUTS:
     inactive = "high" if active == "low" else "low"
@@ -185,11 +236,12 @@ for value, pin, active, source in INPUTS:
         checked += 1
         report(level == inactive, f"FPGA loading or blank: {p['ref']} {value} {pin} (active {active}, {source}) on {net} rests {level.upper()}"
                f"{'' if level == inactive else ', must be ' + inactive.upper()} ({why})")
-report(checked == 10, f"{checked} control inputs found and checked (10 expected: 3 chip selects, enable, 6 switch commands)")
-by_hand = 128e-6 * 4.7e3
-net = pin_net("DRV8353RS", "INHA")[0][1]
+report(checked == 15, f"{checked} control inputs found and checked (15 expected: 5 chip selects, enable, 6 switch commands, the two brake drivers, the sensor supply)")
+by_hand = 3.22 - 150e-6 * 2.2e3
+net = pin_net("ADS1220", "CS_N")[0][1]
 level, why = resting(net, "fpga_not_driving")
-report(abs(by_hand - 0.6016) < 1e-4 and f"{by_hand:.2f} V" in why, f"by hand: 128 uA x 4.7 kohm = {by_hand:.2f} V on a switch command, under the {READS_LOW_BELOW} V the gate driver reads as low; worked out here: {why}")
+report(abs(by_hand - 2.89) < 1e-3 and f"{by_hand:.2f} V" in why and level == "high",
+       f"by hand: 3.22 V - 150 uA x 2.2 kohm = {by_hand:.2f} V on a chip select, above the 2.37 V its converter reads as high; worked out here: {why}")
 # ---- 2. the FPGA has hung
 enable = pin_net("DRV8353RS", "ENABLE")[0][1]
 level, why = resting(enable, "fpga_hung")
@@ -223,7 +275,21 @@ report(level == "high", f"battery side dead: {net} rests {level.upper()}" + (", 
 # ---- 5. the cable is missing
 level, why = resting(enable, "cable_missing")
 report(level == "low", f"stop line not driven (cable missing or broken): ENABLE rests {level.upper()}, in hardware, whatever the FPGA does ({why})")
-level, why = resting(enable, "fpga_not_driving")
+# ---- 6. a USB cable is plugged in
+level, why = resting(enable, "usb_plugged")
+report(level == "low", f"USB cable plugged in, everything else saying run: ENABLE rests {level.upper()}, in hardware, whatever the FPGA does ({why})")
+by_hand = 4.4 * 47 / 57
+sense = next((p["nets"] for p in PARTS if p["note"] == "USB present, lower"), None)
+level, why = resting(next(n for n in sense.values() if n not in GROUNDS), "usb_plugged") if sense else ("floating", "no such part")
+report(sense and abs(by_hand - 3.628) < 1e-3 and f"{by_hand:.2f} V" in why and level == "high",
+       f"by hand: a weak cable's 4.4 V x 47 / 57 = {by_hand:.2f} V on the inverter's input; worked out here: {why}")
+gate = next(p for p in PARTS if p["note"] == "enable gates 2")
+for state in ("fpga_hung", "cable_missing"):
+    level, why = resting(gate["pin"]["2B"], state)
+    report(level == "high", f"no USB cable ({state.replace('_', ' ')}): {gate['pin']['2B']} rests {level.upper()}, so the lock-out does not hold the bridge off by itself ({why})")
+# ---- 7. the overcurrent trip has fired
+level, why = resting(enable, "tripped")
+report(level == "low", f"overcurrent trip latched, the FPGA and everything else saying run: ENABLE rests {level.upper()}, in hardware ({why})")
 print("        Not covered: the watchdog's output at power-up before its first edge (not stated in its datasheet); a supply while it")
-print("        rises or falls; an FPGA that is alive and wrong. \"Ends LOW once the delay has run\" is the steady state, not a simulation.")
+print("        rises or falls; a USB cable whose 5 V is under 4.4 V; an FPGA that is alive and wrong. \"Ends LOW once the delay has run\" is the steady state, not a simulation.")
 sys.exit(0 if ok else 1)

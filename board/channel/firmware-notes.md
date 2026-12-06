@@ -15,6 +15,31 @@ SBAS979C). **ISO** is the isolators' (ISO776x, SLLSER1H).
 means the gate driver chip, which turns the FPGA's six switch commands
 into gate voltages for the six MOSFETs.
 
+## 0. Since 2026-11-29: what the FPGA must now also do
+
+The channel board carries every feature since 2026-11-29 (../decisions.md, 33), and its FPGA is an ECP5. Sections 2 and
+on still describe the twenty-pin header the board had before its own FPGA: the pins are now FPGA balls, listed in
+circuit.py (FPGA_BALLS) and written to ../../fpga/board/channel.lpf. What the new blocks ask of the logic:
+
+| Duty | Why | Where it is decided |
+|---|---|---|
+| Drive POWER_HOLD high as soon as it is loaded; drive it low to turn the robot off | The battery switch stays on only while the button is held or POWER_HOLD is high | circuit.py, "ON AND OFF" |
+| Watch BTN_N (low while the button is pressed) | The same button can ask for "off" | circuit.py, the button's Schmitt inverter |
+| Give TRIP_RESET a rising edge to re-arm the overcurrent trip, only with the current back in range and the bridge off | The trip latches; until re-armed, the gate driver's ENABLE is held low in hardware. Its state at power-up is not stated, so re-arm once at start | circuit.py, "the hardware overcurrent trip"; failsafe.py case 7 |
+| Read TRIP | A trip at +-80 A has happened | the same |
+| **Limit BRAKE_PWM's duty to the holding brake's rated voltage** | The coil is fed from the battery: 100 % duty puts 50 V on what may be a 24 V coil | decisions.md 33, row q |
+| CHOP_FPGA may switch the brake resistor; OV_HW says the comparator is doing so | The comparator runs it alone above 57.4 V | blocks.py section 3 |
+| Choose the sensor supply (SENS_5V_SEL, low = 3.3 V) before switching it on (SENS_ON); expect SENS_FAULT_N low for a few ms after changing 5 V to 3.3 V under load | The TPS2553 sees its output above its input and reports it (TPS2553 p15) | circuit.py, "the sensor supply" |
+| Read encoders as differential (jumper made) or single-ended (jumper cut); judge a missing encoder from its signals | The receivers' output is undefined for a terminated, unplugged pair (AM26LV32E p2, p9) | circuit.py, "the position sensors" |
+| Treat LIM1 or LIM2 HIGH as "at the limit" | Switches are wired normally closed, so a broken wire stops the joint | decisions.md 33, row v |
+| Read the force converter (ADS1220), the motion sensor (ICM-42688-P) and the identity memory (24AA025E48) | New sensors | their datasheets, logged in ../datasheet-log.md |
+| Read the battery current (IMON, converter 1 input 5: 2.4 V at 60 A) and PWR_FLT_I, PWR_FLT_T | The battery switch's own warning and over-temperature | TPS4811 p26, p9 |
+| Read USB_ABSENT | Low while a cable is plugged in; the motor is held off in hardware then | decisions.md 32 |
+| Keep the 1 kohm expansion lines as inputs until something is fitted | Unprotected pins, at battery ground | circuit.py, the expansion header |
+
+The trial design in ../../fpga/board does the first three of these (power hold, re-arm while stopped) and leaves the rest
+as placeholders (its channel_top.v lists them).
+
 ## 1. What to take away
 
 1. **The driver starts with the wrong settings.** Five registers must
@@ -165,11 +190,13 @@ which the owner has not yet approved.
    | 0x02 | Driver Control | 0x400 | OCP_ACT = 1 (a trip on one half-bridge shuts down all three); PWM_MODE = 00b (six separate commands) | 59, table 14 |
    | 0x03 | Gate Drive HS | 0x343 | LOCK = 011b (unlocked); IDRIVEP_HS = 0100b (300 mA); IDRIVEN_HS = 0011b (300 mA) | 60, table 15 |
    | 0x04 | Gate Drive LS | 0x643 | CBC = 1; TDRIVE = 10b (2000 ns); IDRIVEP_LS = 0100b; IDRIVEN_LS = 0011b | 61, table 16 |
-   | 0x05 | OCP Control | 0x327 | TRETRY = 0; DEAD_TIME = 11b (400 ns); OCP_MODE = 00b (latched); OCP_DEG = 10b (4 µs); VDS_LVL = 0111b (0.4 V) | 62, table 17 |
+   | 0x05 | OCP Control | 0x328 | TRETRY = 0; DEAD_TIME = 11b (400 ns); OCP_MODE = 00b (latched); OCP_DEG = 10b (4 µs); VDS_LVL = 1000b (0.5 V) | 62, table 17 |
 
    Words 0x04 and 0x05 changed on 2026-11-27 for the D2PAK MOSFETs (decisions.md, 29; lesson 08 redone):
    they were 0x543 (TDRIVE 1000 ns) and 0x12A (DEAD_TIME 100 ns, VDS_LVL 0.7 V). The larger gate takes longer
    to fill and empty, and its lower on-resistance needs a lower short-circuit threshold.
+   Word 0x05 changed again on 2026-11-30, from 0x327 (VDS_LVL 0.4 V) to 0x328 (0.5 V), for Infineon's IPB027N10N5
+   (decisions.md, 34): its higher resistance when hot made 0.4 V's earliest trip 63 A, under the 66 A to clear.
    | 0x06 | CSA Control | no word given | LS_REF = 0 (the low-side VDS monitor measures from SHx to SPx, and SPx is now grounded beside the low-side source: DRV page 38). The driver's own amplifiers are no longer used (decisions.md, 25), so their gain does not matter. Since 2026-11-27 SPx and SNx are both grounded, so the shunt trip (DIS_SEN, SEN_LVL) sees nothing across them. What to write in the rest of the word has not been worked out from the datasheet | 63, table 18 |
 
    Lesson 08's take-away says "four registers" and its table has these
@@ -208,9 +235,9 @@ there).
 - **Limit the phase current to 60 A, from the measured current.**
   Why: nothing in the driver will do it.
   Numbers: 30 A all day, 60 A peak (phase current amplitude). With
-  VDS_LVL at 0.4 V (since the D2PAKs, 2026-11-27) the driver's trip
+  VDS_LVL at 0.5 V (since the IPB027N10N5, 2026-11-30) the driver's trip
   clears the 66 A peak up to the MOSFET's 175 °C limit, and its latest
-  cold trip is about 220 A (lesson 08). It is a short-circuit trip, not
+  cold trip is about 230 A (lesson 08). It is a short-circuit trip, not
   a current limit. The shunt trip's lowest setting is 500 A.
   Source: lesson 08, Part B, "VDS thresholds as currents" (DRV page
   16; table 17 page 62; FET page 3; FET page 6 figure 8, read by eye)
@@ -455,11 +482,12 @@ The rest of this subsection is for the old low-side shunts:
 | FPGA board unplugged or unpowered | Six switch commands LOW, ENABLE LOW: every MOSFET off, driver asleep. Three chip selects HIGH: no chip drives the data wire | Decision 19; `failsafe.py`; ISO table 7-2 page 29; DRV pages 30 and 53 |
 | FPGA powered but a pin not driven | An open isolator input gives the same default; pins 3 to 9 also have 10 kΩ to ground | Decision 19; `circuit.py` |
 | Both MOSFETs of a pair commanded on, or too little dead time | The driver waits for the other gate to go low (handshake), then adds 400 ns, once register 0x05 is written | Lesson 08, Part A; DRV pages 13, 36, 37 |
-| Short circuit | The driver sees the voltage across a MOSFET pass 0.4 V for 4 µs and shuts all three half-bridges down, gently, and keeps them off (latched). All of this only **after** registers 0x02 and 0x05 are written | Lesson 08, "Deglitch and what happens on a trip"; DRV pages 50, 51, 52; page 59 table 14 |
+| Short circuit | The driver sees the voltage across a MOSFET pass 0.5 V (0.4 V until 2026-11-30) for 4 µs and shuts all three half-bridges down, gently, and keeps them off (latched). All of this only **after** registers 0x02 and 0x05 are written | Lesson 08, "Deglitch and what happens on a trip"; DRV pages 50, 51, 52; page 59 table 14 |
 | A gate that does not move within TDRIVE (2000 ns) | Reported as a fault | Lesson 08, "Recommended settings"; DRV page 37 |
 | Power side dead | nFAULT_F reads LOW at the FPGA | Decision 19 |
 | RUN (the stop line) low or its cable broken | ENABLE forced low whatever the FPGA does; driver asleep within 1 ms; the motor coasts, it is not braked. **Proposal: the gate is on the appendage board, which does not exist yet** | architecture.md, section 6; DRV page 12 |
 | Bus over 68 V | A comparator pulls the stop line. **Proposal, no part chosen** | architecture.md, section 3 |
+| A USB cable plugged into the board's socket (since 2026-11-28) | ENABLE forced low whatever the FPGA does, for as long as the cable brings 5 V. **The FPGA has no pin that tells it so:** it sees the driver asleep and cannot tell why. The 3.3 V rail is then fed from the cable, so the FPGA, the converters and the amplifiers run with or without a battery | Decision 32; `failsafe.py`, case 6; `circuit.py`, "THE LOCK-OUT" |
 
 ### What only the logic can do
 
@@ -573,8 +601,9 @@ depends on them.
    - **Lesson 10 is the more careful one:** 03 and 05 feed the filter
      a signal that is always present, and with low-side shunts it is
      not (lessons-review.md, finding 6).
-7. **The driver's short-circuit setting, VDS_LVL.** Since 2026-11-27 (D2PAKs) lesson 08 recommends 0.4 V
-   (0111b, word 0x327 in section 3), checked against the 66 A peak (ripple included) up to 175 °C; what
+7. **The driver's short-circuit setting, VDS_LVL.** Since 2026-11-30 (the IPB027N10N5) lesson 08 recommends 0.5 V
+   (1000b, word 0x328 in section 3); from 2026-11-27 (the CSD19536KTT) it was 0.4 V (0111b, 0x327). Both checked
+   against the 66 A peak (ripple included) up to 175 °C; what
    follows was written for the old MOSFET and stays for the record.
    - Lesson 08: 0.7 V (1010b), which "clears 60 A up to the MOSFET's
      150 °C limit with 7 % to spare". It also notes the owner may

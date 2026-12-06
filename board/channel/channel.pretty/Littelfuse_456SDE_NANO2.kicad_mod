@@ -1,0 +1,128 @@
+(footprint "Littelfuse_456SDE_NANO2"
+	(version 20241229)
+	(generator "board/channel/footprints.py")
+	(layer "F.Cu")
+	(descr "Littelfuse 456SDE NANO2 fuse, 12.2 x 4.5 mm. Land: Littelfuse 456SDE datasheet page 3. Written by board/channel/footprints.py")
+	(property "Reference" "REF**"
+		(at 0 -3.8375 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "Littelfuse_456SDE_NANO2"
+		(at 0 3.8375 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -6.1 -2.25)
+		(end 6.1 -2.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 6.1 -2.25)
+		(end 6.1 2.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 6.1 2.25)
+		(end -6.1 2.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -6.1 2.25)
+		(end -6.1 -2.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -8.368 -2.8375)
+		(end 8.368 -2.8375)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 8.368 -2.8375)
+		(end 8.368 2.8375)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 8.368 2.8375)
+		(end -8.368 2.8375)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -8.368 2.8375)
+		(end -8.368 -2.8375)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -8.368 -2.9875)
+		(end -7.368 -2.9875)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(pad "1" smd rect
+		(at -5.5305 0)
+		(size 5.175 5.175)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "" smd rect
+		(at -5.5305 0)
+		(size 3.7 5.175)
+		(layers "F.Paste")
+	)
+	(pad "2" smd rect
+		(at 5.5305 0)
+		(size 5.175 5.175)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "" smd rect
+		(at 5.5305 0)
+		(size 3.7 5.175)
+		(layers "F.Paste")
+	)
+)

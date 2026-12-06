@@ -6,35 +6,229 @@ in [features.md](features.md); choices made without asking are in
 [decisions.md](decisions.md); the channel itself is described in
 [channel/README.md](channel/README.md).
 
-Updated 2026-11-28: the channel has its own FPGA, on the battery side, with CAN FD across one isolator.
+Updated 2026-11-30: Infineon MOSFETs, and the board figures below from layout run 8. Before that, on 2026-11-29: every remaining feature is on the board, and the FPGA is an ECP5 (decisions.md, 33). Before that, on 2026-11-28: the channel's own FPGA, on the battery side, with CAN FD across one isolator, and a USB-C socket that powers the logic and writes the FPGA's flash.
 
 ## Where it stands
 
+**The board is not finished: 128 connections are not routed, and the
+rule check shows one error.** The figures are from layout run 8 (2026-11-30,
+the first with the Infineon MOSFETs) and `channel/check.py` run on it.
+The table was last filled on 2026-11-28; the rows below replace it.
+
 | | |
 |---|---|
-| Parts | 181, all placed, all on one side (120 before the FPGA block) |
-| Checks | 95 lines, all pass; every one shown able to fail by a planted fault (`channel/planted.py`) |
-| Nets | 123 |
-| Board | 164 by 65 mm, four layers (154 by 65 until the FPGA block; 154 by 50 until the D2PAKs) |
+| Parts | 463, all placed, all on one side |
+| Nets | 300, with 1,508 pins, all as `circuit.py` describes |
+| Board | 180 by 150 mm, four layers |
 | Schematic check (ERC) | no errors |
-| Schematic against `circuit.py` | 595 pins, all as described |
-| Board check (DRC) | no errors |
-| Connections not routed | 0 |
-| Schematic against board | no differences |
-| JLCPCB, PCBWay, MacroFab | within every limit read, for all three |
-| Decoupling capacitors too far from their pin | 7 of 41, all in the FPGA block (0 of 23 before it) |
+| Board check (DRC) | **1 error:** two 3.3 V copper areas on an inner layer (In2.Cu) overlap and have the same priority, so KiCad cannot tell which wins. **Warnings:** 199 pairs of holes closer than 0.5 mm, all in one row of vias the router laid on the FPGA net MUXS_MODE; 2 printed names over other printing; 2 printed names over copper; 1 thin sliver of copper; 1 footprint differing from its library copy (recorded) |
+| Connections not routed | **128** (122 on run 5's board, before the MOSFET change, counted the same way) |
+| Schematic against board | **1 difference:** two parts on the board are both named R33 |
+| JLCPCB, MacroFab | **not as it stands:** two holes overlap (gap −0.10 mm) |
+| PCBWay | within every limit read |
+| Isolation gap (x = 159 to 162 mm) | no copper in it; no net on both sides; 3.00 mm copper to copper on every layer |
+| Decoupling capacitors too far from their pin | **28 of 69** (recorded: 9) |
+| Gate driver's own capacitors too far | 7 of 8, as recorded |
+| Part names not printed, for want of room | 92 of 464 |
+| The two USB data tracks | 20.5 and 20.8 mm, no change of layer; impedance not controlled |
 | Battery-voltage copper within 0.6 mm of a logic signal | 0 places |
-| Signal track over 2 mm with no plane under it | 2 stretches, the longest 2.24 mm (none before the 0.6 mm rule) |
-| Heat vias joined to the back copper | 90 of 90 under each MOSFET (a D2PAK's tab) |
-| Time to rebuild and check | about 6 minutes to place and route, 2 to check; the full `make check` longer |
+| Signal track over 2 mm with no plane under it | **3 stretches** (recorded: 2), the longest 2.68 mm, on the battery switch's gate-drive net SW_BST beside its new heat vias |
+| Heat vias joined to the back copper | 90 of 90 under each bridge MOSFET; 90 under the battery switch and 90 under the reverse-battery MOSFET |
+| Heat, worst case | bridge MOSFET 110 °C, battery switch 88 °C, reverse-battery MOSFET 109 °C, gate driver 114 °C (limit 125 °C) |
+| Time to rebuild | about 3½ hours to place and route, almost all of it the logic nets' routing; about 10 minutes to check |
+
+**Found while checking run 8, and fixed (2026-11-30):**
+- `check.py` still measured the isolation gap at x = 143 to 146 mm, where
+  it was until `layout.py` moved it on 2026-11-29. Every isolation result
+  since then was measuring an empty strip of board, and the last part of
+  that section crashed. It now uses 159 to 162 mm, and a new line fails if
+  `check.py` and `layout.py` ever disagree again.
+- `drivercaps.py` still asked for the gate driver's bootstrap capacitor,
+  which went when the driver's own regulator was switched off on
+  2026-11-29. It stopped the check with an error. The capacitor is now
+  off its list.
+- `powerpaths.py` looked for the bridge MOSFETs by the old TI part
+  number, and stopped. It now looks for the IPB027N10N5.
+- The farthest bus capacitor is 28.0 mm from its MOSFET, not 27.9 mm, since the
+  capacitors moved 0.4 mm for the wider footprint. The recorded figure
+  is updated, with the reason.
+- The battery-switch heat check's hand line multiplied by a typed 2.0 mΩ
+  instead of the part's own figure, so a wrong resistance passed it.
+  `planted.py` caught this. The line now uses the part's figures.
+- `planted.py`'s isolation-gap faults were still planted at the old gap.
+  They now follow the gap's position, and stop if it differs from
+  `check.py`'s. The bare-track fault is now two tracks the length of the
+  gap: the hand line allows 25 % above its estimate, about 190 mm on this
+  board, so the old 30 mm track could not show the line can fail.
+  **That allowance is now loose.**
+
+**`planted.py` is out of date with the blocks added on 2026-11-28 and 29.**
+- Its run on run 8's board (3,506 s, against the 90 s it is meant to take)
+  reports 91 lines not shown able to fail:
+  - 14 lines `check.py` no longer prints (the iCE40 and the USB block's
+    old 3.3 V);
+  - 63 new lines with no fault planted for them (the FPGA block's
+    resting states, the entry block, the supplies, and the new
+    footprints);
+  - 14 lines whose faults were all missed, because the line already fails
+    on the real board (below).
+- 24 faults were not caught, because their line already fails on the real
+  board: unrouted connections, the rule check, decoupling and the printed
+  names. They will show again once the board itself passes.
+- The two controls (copies with no fault) fail for the same reason.
+
+**Not fixed, and not caused by the MOSFET change** (they were on
+this morning's board too, or hidden there by the crash): the unrouted
+connections, the overlapping 3.3 V areas, the row of MUXS_MODE vias,
+the duplicate R33, and the decoupling distances. Fixing them is layout
+work on the FPGA block.
 
 The reference board (`sim/baseline_vesc6`) shares the router with this
 one. Rebuilt from its original at 21:59 on 2026-11-25 with the router as
 it now stands, it came out byte for byte the same as the copy in the
-project. That is not part of `make check`: it was run by hand.
+project. That is not part of `make check`: it was run by hand. **Not run
+again since 2026-11-28**, when both routers began to count an oval hole
+(a slot) as a circle of its long size instead of its short one.
 
 **Nothing here has been built.** "No errors" means the files are
 consistent and keep their clearances. It does not mean the board works.
+
+## Changed on 2026-11-30: Infineon MOSFETs in all ten places
+
+The owner chose it ([decisions.md](decisions.md), 34) after a price study
+([docs/research/mosfet-alternatives.md](../docs/research/mosfet-alternatives.md)):
+$4.08 each against $17.05, with 2,000 in stock at LCSC against 1.
+
+- **Where:** the IPB027N10N5 is in the six bridge places, the
+  reverse-battery MOSFET and the brake resistor's two.
+- **The battery switch is a different Infineon part, the IPB020N10N5LF**
+  (the owner, 2026-11-30). It is a "Linear FET", made to be held half on,
+  as the switch is while the capacitors charge.
+  - At 50 V it can hold about 5.1 A. The IPB027N10N5 manages 0.3 A, and
+    the CSD19536KTT 2.6 A.
+  - It costs $6.70.
+- **A heat check for the battery switch and the reverse-battery MOSFET**
+  (`channel/switchheat.py`, run by `check.py`). Both carry the whole
+  battery current.
+  - **The board as it stood failed it:** there were no vias under their
+    tabs, which would have meant about 200 °C at 30 A.
+  - **Both now have 90 filled vias under the tab.** That gives 88 °C and
+    109 °C at 60 A, against our 125 °C limit.
+- **Hotter, still under the limit:** 110 °C in the worst case (one
+  MOSFET, 60 A, held still), against 102 °C; the limit is 125 °C. Four
+  of lesson 06's guesses, halved or doubled, now pass 125 °C, where two
+  did.
+- **The gate driver runs cooler:** 114 °C against 117 °C, from less gate
+  charge.
+- **One driver setting changes:** VDS_LVL from 0.4 to 0.5 V, register word
+  0x05 = 0x328 (lesson 08).
+- **On the board:**
+  - **A new footprint,** from Infineon's drawing. Its tab pad is wider:
+    10.8 mm against 8.55.
+  - **The four left-hand battery capacitors** moved 0.4 mm left.
+  - **The high-side MOSFETs** moved 0.2 mm down.
+  - **The board was routed again;** its numbers are under "Where it
+    stands".
+
+## Changed on 2026-11-29: every remaining feature, and an ECP5
+
+The owner's request ([decisions.md](decisions.md), 33; features.md, "Changed on 2026-11-29"). **Reached: schematic (ERC
+clean, round trip exact) and board (placed; routing: see "Where it stands"). Checked by sums from datasheet figures
+(`channel/blocks.py`, `failsafe.py`, `usbpower.py`), not by simulation. Not built.**
+
+- **The FPGA is a Lattice ECP5, LFE5U-45F,** in a 256-ball grid (0.8 mm): 44k LUTs and 72 multipliers, against the
+  iCE40's 5.3k and 8. The board's design builds for it on the board's own balls in 6 % of the chip, at 115 to 120 MHz
+  (`fpga/board/check.py`, not in `make check`). Its supplies come up 3.3 V first, as Lattice asks for master SPI.
+  The USB bridge now writes the flash through the FPGA's JTAG port, with openFPGALoader.
+- **New on the board:** battery entry (fuse, surge diode, current shunt, TPS48111 switch with gentle start and
+  overcurrent trip, reverse-battery MOSFET, push button with power hold); 12, 5, 3.3, 1.1 and 2.5 V supplies (the gate
+  driver's own regulator shut down); the brake resistor's switch with a comparator that runs it without the FPGA; a
+  holding brake output; a latched hardware overcurrent trip at +-80 A; two encoder ports (differential or not, with a
+  clock for absolute encoders); a switchable 5 or 3.3 V sensor supply; Hall sensors and the motor thermistor; two limit
+  switches; a 24-bit strain-gauge input; a motion sensor; an identity memory; CAN protection; a tip connector; sixteen
+  expansion pins.
+- **What it cost:** 239 more parts (463); the board 180 x 150 mm, 2.5 times the area of the 164 x 65 mm before; a
+  0.1 mm clearance inside the FPGA's package (within all three fabricators' limits); the FPGA's capacitors further from
+  its balls than Lattice draws them; the fuse's copper short of Littelfuse's advice. Full list: decisions.md, 33.
+- **Changed in the checks** (each said here because a check was changed): lesson 07 now checks a frozen copy of the
+  circuit it studied (the board no longer uses that regulator); `failsafe.py` models the ECP5's pull-downs, the new AND
+  gate, an OR gate and the trip latch, and checks 15 control inputs (10 before); `usbpower.py` checks the JTAG lines
+  instead of the flash lines (the supply sums moved to `blocks.py`); `check.py` checks the new footprints, the JTAG
+  wiring, the cable's 5 V track, and 10 D2PAKs' footprints (the heat-via lines still look at the bridge's 6); the
+  planted faults were rewritten to match (`planted.py`).
+- **Not verified:** see decisions.md, 33, and datasheet-log.md, "The full-feature blocks".
+
+## Changed on 2026-11-28: a USB-C socket for power and programming
+
+The owner's choice ([decisions.md](decisions.md), 32; features.md, row
+AG). **Reached: schematic and board, placed and routed. Checked by sums
+from datasheet figures, not by simulation. Not built.**
+
+- **What it does:** one USB-C cable, with no battery connected, feeds the
+  3.3 V rail and lets the open-source tool `iceprog` write the FPGA's
+  flash. How to use it is in [channel/README.md](channel/README.md),
+  "Writing the flash through USB".
+- **What is on the board:** the socket (GCT USB4105) on the bottom edge
+  under the FPGA; a bridge chip (FTDI FT232HQ) that turns USB into the
+  flash's four-wire link; protection diodes; a 3.3 V regulator fed by the
+  cable; a switch-over chip (TPS2116) that feeds the rail from the cable
+  when it is there and from the gate driver's regulator when it is not,
+  and lets no current flow back into either; an inverter for the
+  lock-out.
+- **The lock-out:** while the cable brings 5 V, the gate driver's ENABLE
+  is held low by a logic gate, whatever the FPGA asks
+  (`channel/failsafe.py`, case 6, 4 new lines).
+- **The price of not isolating it:** with a cable and a battery both
+  connected, the battery's negative is joined to the computer's ground.
+  The lock-out stops the motor; it does not undo that join. Unplug the
+  battery first where possible.
+- **Checked by:** `channel/usbpower.py` (8 lines: logic levels through
+  the resistors to the flash, the switch-over's threshold, current and
+  heat, each beside a hand calculation); `failsafe.py`; and on the board,
+  the new footprints against their makers' drawings, the socket against
+  GCT's drawing and the board's edge, each bridge pin against the pin
+  `iceprog` expects, and the two data tracks' length. 20 new lines in
+  all, each shown able to fail by a planted fault.
+- **What it cost:**
+  - **43 more parts** (224). Claude's estimate before reading the
+    datasheets was 10 to 12;
+  - no more board area: it fills the strip along the bottom edge, which
+    until now was the easy way across the board for slow signals;
+  - **23 more parts have no name printed** (32 in all);
+  - two more supply pins further than 4 mm from a capacitor (the
+    switch-over's outputs, at 4.4 and 5.6 mm);
+  - the programming header is gone: **there is no second way to write
+    the flash**;
+  - the three status lights moved to the top right corner;
+  - eight FPGA pins changed places (decisions.md, 32 r): the isolator's
+    four signals and four expansion pins swapped ends of the FPGA's
+    right-hand side. The FPGA's pin file follows by itself;
+  - four slots through the board for the socket's shell;
+  - the gate driver's regulator now reaches the rail through the
+    switch-over (40 milliohm).
+- **What changed in the tools:** both routers now count an oval hole as a
+  circle of its long size (a via had landed too close to a slot);
+  the hole-gap measure in `board_quality.py` now follows a slot's true
+  outline (it took the long size as a circle, and GCT's own footprint
+  failed MacroFab's rule by that measure though its holes are 0.8 mm
+  apart); `layout.py` pours the copper once more from the saved file,
+  because a board built in memory did not keep copper off the socket's
+  two locating holes.
+- **Not verified:**
+  - what the bridge's pins do while the bridge has no supply and the
+    FPGA drives the flash's lines (the normal case on battery power):
+    FTDI does not say. Resistors limit the current to 3.3 mA;
+  - the gate driver with 3.3 V on its logic pins and no battery;
+  - the oscillator's output level against the bridge's stated minimum
+    (0.04 V short, read strictly);
+  - the instant of switching between the two supplies;
+  - USB signal quality: the data tracks are short and matched, but their
+    impedance is not controlled, since the board's layer spacing is not
+    chosen;
+  - the bridge's footprint: FTDI gives no land pattern;
+  - FTDI's datasheet was read from a distributor's copy.
+- **Not done:** `fpga/board/` does not yet write the `.bin` file that
+  `iceprog` needs; the FPGA has no pin that tells it a cable is in.
 
 ## Changed on 2026-11-28: an FPGA on the battery side of each channel
 
@@ -50,12 +244,14 @@ trial, not the product.**
   watchdog (a timer the FPGA must keep feeding, or the bridge is turned
   off), an enable chain in plain logic chips, one isolator, a CAN driver
   chip, two CAN connectors, three status lights, an expansion header.
+  (A programming header too, until the USB-C socket replaced it later
+  the same day: see above.)
 - **Who decided what:** the owner chose the FPGA, the safe stop, two
   converters sampling at once, CAN only, six bulk capacitors and the
   0.6 mm spacing. Every other choice in the block is Claude's and is
   listed for the owner in decisions.md, 31 (rows a to v).
 - **What stops the bridge, without the FPGA's help**
-  (`channel/failsafe.py`, 21 lines): the FPGA not loaded; the FPGA hung
+  (`channel/failsafe.py`, 21 lines then, 25 with the USB lock-out): the FPGA not loaded; the FPGA hung
   (the watchdog, about 1 ms); the stop line low or its cable missing;
   the logic side dead (after 13 to 18 ms, to let the FPGA ramp the
   current down first).
@@ -77,19 +273,25 @@ trial, not the product.**
   - the phase islands on the back are 0.2 to 0.3 mm narrower, and one
     via fewer out of each shunt is joined (the 0.6 mm rule);
   - the programming header is at battery potential: an isolated
-    programmer is needed.
+    programmer is needed. (Gone since the USB-C socket.)
 - **Not verified:** see the end of decisions.md, 31. Chiefly: how fast
   the 1.2 V rail rises, the watchdog's output at power-up, the
   oscillator's pad 1, and the two footprints with no maker's pattern.
 - **Not designed:** encoders, limit switch, holding brake (eight spare
   FPGA pins go to the expansion header); protection on the CAN
   connector; the 75 V ceiling's resistor circuit (questions.md, 3).
-- **The FPGA's code** is in [../fpga/](../fpga/README.md): a trial
-  design that fits (64 % of the chip with CAN FD, at 36 MHz), simulated
-  against a motor model. Its pins have not yet been matched to the
-  board's. Its checks are **not in `make check`,** by the owner's
-  decision of 2026-11-28 (about seven minutes): run
-  `fpga/trial/check.py` and `fpga/can/check.py` by hand.
+- **The FPGA's code** is in [../fpga/](../fpga/README.md). The trial
+  design is simulated against a motor model. Since 2026-11-28
+  `fpga/board/` holds the same design with the board's pins: its pin
+  file is written from `circuit.py`, its clock comes from the 12 MHz
+  oscillator through the FPGA's multiplier, and it takes commands over
+  CAN FD. It fits (61 % of the chip) and meets 36 MHz on four
+  placements (37.8 to 39.8 MHz since eight pins changed places for the USB block; 38.0 to 39.8 before), with less in hand than the 10 % the
+  trial asks. **Not done in it:** writing the gate driver's settings,
+  the filters, the encoder's real pins. The FPGA checks are **not in
+  `make check`,** by the owner's decision of 2026-11-28: run
+  `fpga/trial/check.py`, `fpga/can/check.py` and `fpga/board/check.py`
+  by hand (all three passed on 2026-11-28).
 
 ## Changed on 2026-11-27: the MOSFETs are D2PAKs
 

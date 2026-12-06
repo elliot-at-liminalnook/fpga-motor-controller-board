@@ -1,0 +1,10 @@
+# TI TPS2116 (TPS2116DRLR), 8-pin SOT-5X3 (DRL). Source: datasheet SLVSFG1A (rev. A, May 2021), table 5-1 "Pin Functions" on page 3. Names exactly as printed.
+# number,name,type
+1,GND,pwr
+2,VOUT,pwr
+3,VIN1,pwr
+4,PR1,in
+5,MODE,in
+6,VIN2,pwr
+7,VOUT,pwr
+8,ST,out
