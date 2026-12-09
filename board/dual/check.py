@@ -28,7 +28,7 @@ def report(passed, text):
 
 def one(n):
     """Channel n's parts with its own net names made neutral: (group, lib, value, footprint, nets by pin)."""
-    return [(g[:-1], lib, value, fp, tuple(sorted((pin, net.replace(f"M{n}_", "M_") if net else None) for pin, net in nets.items())))
+    return [(g[:-1], lib, value.replace(f"MOTOR {n} ", "MOTOR "), fp, tuple(sorted((pin, net.replace(f"M{n}_", "M_") if net else None) for pin, net in nets.items())))
             for g, _, lib, value, fp, nets, _, _ in circuit.PARTS if g.endswith(str(n))]
 
 
