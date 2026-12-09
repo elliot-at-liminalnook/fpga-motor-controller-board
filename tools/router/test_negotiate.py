@@ -130,6 +130,25 @@ for apart in (0.3, 1.0):
     counts.append(len(probe.conflicts("A")))
 report(counts == [2, 0], f"two vias of one net 0.3 mm apart: {counts[0]} reported as in conflict (by hand: 2); 1.0 mm apart: {counts[1]} (by hand: 0)")
 
+# ---- a net's maps of fixed copper are worked out once and kept packed (negotiate.fixed_maps, 2026-12-09)
+# On the first board above, after its run. Hand expectation: 4 nets, each at one width, so 4 maps made, however many
+# rounds it took. Taking a net's maps out of the packed store makes none, and gives the same maps, point for point,
+# as working them out afresh.
+# What it does not show: the time saved (measured on our board: board/channel/README.md).
+print("Router self-test: maps of fixed copper kept between rounds")
+np = negotiate.np
+made = router.clock["maps made"]
+router.fixed.clear()                                   # so that the next call has to unpack
+unpacked = {n: router.fixed_maps(n) for n in nets}
+made_unpacking = router.clock["maps made"] - made
+router.fixed.clear(); router._packed.clear()           # so that the next call has to work them out
+fresh = {n: router.fixed_maps(n) for n in nets}
+same = all(np.array_equal(unpacked[n][0], fresh[n][0]) and np.array_equal(unpacked[n][1], fresh[n][1]) for n in nets)
+open_points = sum(int(fresh[n][0].sum()) for n in nets)
+report(made == 4 and made_unpacking == 0 and same and open_points > 0,
+       f"maps made in {result['rounds']} rounds: {made} (by hand: 4, one a net); made when unpacking: {made_unpacking} (by hand: 0); "
+       f"unpacked maps the same as fresh ones at every point: {same}")
+
 # ---- a pad walled off by fixed copper is searched for once, not every round (negotiate.route_net, 2026-12-06)
 # One layer. Net A's second pad stands inside a closed ring of blocked board, so no track can reach it.
 # Hand expectation: 1 connection with no path. Finding that out takes 2 searches (round the pads, then the whole
