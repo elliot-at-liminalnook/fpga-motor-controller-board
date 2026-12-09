@@ -19,7 +19,7 @@ the back face, which is the face that bolts to the robot's frame.
 This is a first pass meant to be iterated. The rule check (DRC) run by
 check.py is the judge of what this produced.
 
-Usage: python3 layout.py [--stop-after=place|power|planes|safety] [--resume|--resume=tidy]
+Usage: python3 layout.py [--stop-after=place|power|planes|route] [--resume|--resume=tidy]
 """
 import fnmatch
 import json
@@ -31,6 +31,7 @@ import time
 import xml.etree.ElementTree as ET
 
 import numpy as np
+from scipy import ndimage
 
 HERE = pathlib.Path(__file__).parent
 sys.path.insert(0, str(HERE))
@@ -47,19 +48,27 @@ STOP = next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--stop-after
 # For when a run dies after its three hours of routing: on 2026-12-06 the memory cap killed it as the repair began.
 # --resume=tidy: on a finished board, only the small clean-ups written after its run began, and the final pour.
 RESUME = next((a.partition("=")[2] or "all" for a in sys.argv[1:] if a == "--resume" or a.startswith("--resume=")), "")
-# Which router joins the signal nets: "negotiate" (tools/router/negotiate.py: every net may at first cross another,
-# at a price, and the nets in conflict are routed again until none are) or "greedy" (boardlib.Router, one net at a
-# time, as used until 2026-11-27).
 # The vias under each MOSFET's drain pad (thermal_vias). "filled": a grid of 0.3 mm vias (90 under a D2PAK's tab), with solder paste over
 # them, which the factory must fill and cap (MacroFab lists "Via in pad: epoxy filled and capped"; JLCPCB does it free
 # only on 6 layers and up). "gaps": only where no paste is printed, as TI's assembly engineers advise for open vias;
 # on this pad and with MacroFab's 0.5 mm between holes that leaves 8 vias of 0.2 mm, about a fifth of the copper
 # in the via walls, so far less heat reaches the back. Owner's decision, entry 28 in ../decisions.md.
 VIA_STYLE = next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--vias=")), "filled")
-ROUTER = next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--router=")), "negotiate")
 # Routing grids to try, finest last. The 0.05 mm grid takes four times the memory and five times as long as 0.1 mm;
 # on this board (2026-11-28) it finished fewer nets than the coarse one, and the machine ran short of memory during it.
 GRIDS = tuple(float(g) for g in next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--grids=")), "0.1").split(","))
+ROUNDS = int(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--rounds=")), "300"))      # the most rounds of negotiation
+KINDS = "--no-kinds" not in sys.argv[1:]        # netkinds.py's kinds of net, pairs and noisy copper (off: every net plain logic)
+# Which of the hand-written steps the negotiating router does instead (2026-12-09; "hand" keeps the old step):
+#   --planes=router  the vias from plane nets' pads down to their planes (to_planes, route_off_plane, controller_links)
+#   --bga=router     the FPGA's way out of its ball grid (bga_fan_out, all but the 2.5 V balls' vias for aux_strips)
+#   --repair=router  joining what KiCad still lists as unconnected (repair, with the older helper router)
+#   --fan=router     the fine-pitch chips' lead-out tracks (fan_out)
+#   --pairs=router   the USB pair and the shunts' sense pairs (usb_pair, sense_pairs)
+BY = {k: next((a.split("=")[1] for a in sys.argv[1:] if a.startswith(f"--{k}=")), "hand") for k in ("planes", "bga", "repair", "fan", "pairs")}
+if "--all=router" in sys.argv[1:]:
+    BY = {k: "router" for k in BY}
+FAN_VIAS = "--fan-vias" in sys.argv[1:]         # a via at the end of each of the FPGA's front fan-out tracks (bga_fan_out); off by default
 LIMIT = int(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--limit=")), "0"))    # stop routing after this many connections (for timing)
 # The gate driver's capacitors whose plane vias go in before the signals (see decouple_first), each with the place
 # to try first for the via, in mm from the pad's centre, or None for "the nearest free spot". CVCP's goes below
@@ -233,7 +242,7 @@ SAFETY_NETS = ["INH_?", "INL_?", "DRV_INH_?", "DRV_INL_?", "EN", "EN_*", "FPGA_E
 
 # KiCad's footprint reader, found once and kept. Looking it up afresh for every part sometimes
 # hands back an object Python cannot use.
-READER = pcbnew.PCB_IO_MGR.PluginFind(pcbnew.PCB_IO_MGR.KICAD_SEXP)
+READER = pcbnew.PCB_IO_MGR.FindPlugin(pcbnew.PCB_IO_MGR.KICAD_SEXP)
 
 
 def load_footprint(library_path, name):
@@ -823,7 +832,7 @@ class Layout:
             area = pcbnew.ZONE(self.board)
             area.SetIsRuleArea(True)
             area.SetZoneName("mounting hole")
-            area.SetDoNotAllowCopperPour(True); area.SetDoNotAllowTracks(True); area.SetDoNotAllowVias(True)
+            area.SetDoNotAllowZoneFills(True); area.SetDoNotAllowTracks(True); area.SetDoNotAllowVias(True)
             area.SetDoNotAllowPads(False); area.SetDoNotAllowFootprints(False)
             layers = pcbnew.LSET()
             for name in ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu"):
@@ -1038,7 +1047,7 @@ class Layout:
         area = pcbnew.ZONE(b)
         area.SetIsRuleArea(True)
         area.SetZoneName("BGA")
-        area.SetDoNotAllowCopperPour(False); area.SetDoNotAllowTracks(False); area.SetDoNotAllowVias(False)
+        area.SetDoNotAllowZoneFills(False); area.SetDoNotAllowTracks(False); area.SetDoNotAllowVias(False)
         area.SetDoNotAllowPads(False); area.SetDoNotAllowFootprints(False)
         layers = pcbnew.LSET()
         for name in ("F.Cu", "In1.Cu", "In2.Cu", "B.Cu"):
@@ -1313,20 +1322,6 @@ class Layout:
                                  ("F.Cu", down - toward * bend, lane), ("F.Cu", down, lane + v * bend), ("F.Cu", down, qy),
                                  ("F.Cu", qx, qy)], label=f"{fp.GetReference()} sense pair, {net}")
 
-    def amplifier_outputs(self, router, lanes={"A": (40.9, 59.5), "B": (40.5, 58.5), "C": (40.1, 57.5)}):
-        """Lay the first stretch of each amplifier's output track by hand: down from its OUT pin, then right along a lane
-        of its own under the amplifiers, past column C. The general router found no way out for one of the three
-        when left to itself: the amplifiers, their sense pairs and the motor pads leave only the 2 mm strip between
-        the amplifiers and the motor pads. The lanes are 0.4 mm apart (0.2 mm tracks, 0.2 mm between); the one from
-        column A runs lowest, so no track drops across another's lane, and furthest, so each can turn up past the
-        ends of the others.
-        """
-        for p, (lane, end) in lanes.items():
-            amp = self.placed[self.ref_of("sense", f"current amplifier {p}")]
-            pin = next(q for q in amp.Pads() if q.GetNetname() == f"SO_{p}")
-            qx, qy = boardlib.xy(pin.GetPosition())
-            router.lay(f"SO_{p}", [("F.Cu", qx, qy), ("F.Cu", qx, lane), ("F.Cu", end, lane)], label=f"{amp.GetReference()} output, SO_{p}")
-
     def thermal_vias(self, ref):
         """The vias under a MOSFET's drain pad, by VIA_STYLE (see there)."""
         if VIA_STYLE == "gaps":
@@ -1406,108 +1401,9 @@ class Layout:
 
     # ---------------------------------------------------------- routing
     def islands(self, neg, net):
-        """A net's copper as it stands, grouped into pieces that are already joined ("islands"): pads, tracks, vias and
-        copper areas that touch. Each island is one terminal for the negotiating router: a pad on its own as the pad
-        itself (so the router can work out its ways in), anything bigger as the set of grid cells its copper covers.
-
-        This replaces the old step's special cases: a fanned-out pin is reached at the end of its fan-out track, a
-        hand-laid sense pair is already one island, a MOSFET's drain pad is part of its copper area."""
-        items = []
-        for fp in self.placed.values():
-            for pad in fp.Pads():
-                if pad.GetNetname() == net and pad.GetNumber():
-                    items.append(("pad", pad))
-        for t in self.board.GetTracks():
-            if t.GetNetname() == net:
-                items.append(("via" if t.GetClass() == "PCB_VIA" else "seg", t))
-        for z in self.board.Zones():
-            if z.GetNetname() == net and not z.GetIsRuleArea():
-                items.append(("zone", z))
-        parent = list(range(len(items)))
-
-        def find(i):
-            while parent[i] != i:
-                parent[i] = parent[parent[i]]
-                i = parent[i]
-            return i
-
-        def points(kind, item):                        # (x, y, layer name or None for every layer)
-            if kind == "seg":
-                L = pcbnew.LayerName(item.GetLayer())
-                return [(*boardlib.xy(item.GetStart()), L), (*boardlib.xy(item.GetEnd()), L)]
-            if kind == "via":
-                return [(*boardlib.xy(item.GetPosition()), None)]
-            if kind == "pad":
-                return [(*boardlib.xy(item.GetPosition()), None if item.GetAttribute() == pcbnew.PAD_ATTRIB_PTH
-                         else pcbnew.LayerName(item.GetLayerSet().CuStack()[0]))]
-            return []
-
-        def covers(kind, item, x, y, layer):
-            here = boardlib.pt(x, y)
-            if kind == "pad":
-                on = layer is None or item.GetAttribute() == pcbnew.PAD_ATTRIB_PTH or layer in {pcbnew.LayerName(l) for l in item.GetLayerSet().CuStack()}
-                return on and item.HitTest(here)
-            if kind == "via":
-                return math.hypot(*(a - b for a, b in zip(boardlib.xy(item.GetPosition()), (x, y)))) <= mm(item.GetWidth(pcbnew.F_Cu)) / 2 + 1e-3
-            if kind == "seg":
-                if layer is not None and pcbnew.LayerName(item.GetLayer()) != layer:
-                    return False
-                return item.HitTest(here, MM(0.001))
-            if kind == "zone":
-                layers = {pcbnew.LayerName(l) for l in item.GetLayerSet().CuStack()}
-                return (layer is None or layer in layers) and item.Outline().Contains(here)
-            return False
-
-        for i, (ki, a) in enumerate(items):
-            for x, y, layer in points(ki, a):
-                for j, (kj, b) in enumerate(items):
-                    if i != j and find(i) != find(j) and covers(kj, b, x, y, layer):
-                        parent[find(i)] = find(j)
-        groups = {}
-        for i in range(len(items)):
-            groups.setdefault(find(i), []).append(items[i])
-        k_of = {L: k for k, L in enumerate(neg.layers)}
-        out = []
-        for members in groups.values():
-            if len(members) == 1 and members[0][0] == "pad":
-                out.append(members[0][1])
-                continue
-            cells = set()
-            for kind, item in members:
-                if kind == "pad":
-                    cells |= neg.terminals(net, item)
-                elif kind == "via":
-                    i, j = neg.g.cell(*boardlib.xy(item.GetPosition()))
-                    cells |= {(k, j * neg.nx + i) for k in range(len(neg.layers))}
-                elif kind == "seg":
-                    k = k_of.get(pcbnew.LayerName(item.GetLayer()))
-                    if k is not None:
-                        (ax, ay), (bx, by) = boardlib.xy(item.GetStart()), boardlib.xy(item.GetEnd())
-                        snaps = neg.stubs.setdefault(net, {})
-                        for c in neg._stub_cells([(k, ax, ay), (k, bx, by)]):
-                            cells.add((k, c))
-                            # A grid point is up to 0.07 mm off the track's centre line. A route ending there touches
-                            # the track, but later steps (tidy_tracks) look for ends that meet exactly; so the route is
-                            # finished with a tiny piece to the nearest point ON the line, as a pad's stub is.
-                            qx, qy = float(neg.g.xs[c % neg.nx]), float(neg.g.ys[c // neg.nx])
-                            vx, vy = bx - ax, by - ay
-                            t = max(0.0, min(1.0, ((qx - ax) * vx + (qy - ay) * vy) / (vx * vx + vy * vy))) if vx or vy else 0.0
-                            snaps.setdefault((k, c), [(k, ax + t * vx, ay + t * vy), (k, qx, qy)])
-                elif kind == "zone":
-                    box = item.GetBoundingBox()
-                    i0, j0 = neg.g.cell(mm(box.GetLeft()), mm(box.GetTop()))
-                    i1, j1 = neg.g.cell(mm(box.GetRight()), mm(box.GetBottom()))
-                    i0, j0, i1, j1 = max(i0, 0), max(j0, 0), min(i1, neg.nx - 1), min(j1, neg.ny - 1)
-                    outline = item.Outline()
-                    inside = [j * neg.nx + i for j in range(j0, j1 + 1) for i in range(i0, i1 + 1)
-                              if outline.Contains(boardlib.pt(float(neg.g.xs[i]), float(neg.g.ys[j])))]
-                    for l in item.GetLayerSet().CuStack():
-                        k = k_of.get(pcbnew.LayerName(l))
-                        if k is not None:
-                            cells |= {(k, c) for c in inside}
-            if cells:
-                out.append(frozenset(cells))
-        return out
+        """A net's copper as it stands, grouped into pieces that are already joined. Now the router's own
+        (negotiate.Negotiator.islands, 2026-12-09)."""
+        return neg.islands(net)
 
     def no_plane_penalty(self, neg, factor=10.0, margin=0.3):
         """A cost multiplier per layer and grid cell: `factor` where the next layer in has no plane under a track
@@ -1543,56 +1439,143 @@ class Layout:
     def route_negotiated(self, router):
         """Join every signal net with tools/router/negotiate.py, from the copper each already has (see islands).
 
-        In two passes, because of the 0.6 mm rule (HV_GAP). The router keeps a wider gap from copper already on the
-        board pair by pair (its pair_rule), but between two tracks it lays in the same pass it knows one clearance
-        per net. So the nets at battery voltage, and the gate driver's own nets that run beside them, are laid first
-        at the ordinary clearance; then the logic nets, which keep HV_GAP from everything laid in the first pass.
-        Tried in one pass first (2026-11-28): a battery-voltage net then kept 0.6 mm from the gate tracks it has to
-        run beside, and two of them found no way."""
+        In ONE negotiation since 2026-12-09. Before that, in three passes: the nets at battery voltage, then the
+        nets the hardware stops run on, then the rest of the logic, each pass's tracks fixed copper to the next.
+        Two reasons there were, and what became of each:
+          - The 0.6 mm rule (HV_GAP) between battery voltage and logic. The router knew one clearance a net, so
+            the two kinds could not be laid together. It now keeps a gap for each pair of kinds (its pair_rule).
+          - The stops' nets must not be the ones left unconnected when room runs out (audit 2.6, 2026-12-06). They
+            are now the router's protected nets: where one of them and an ordinary net want the same room at the
+            end, the ordinary net is left off (negotiate.settle).
+        Why one: tracks of the first two passes ran across the ends of the FPGA's fan-out, and 29 nets of the third
+        pass were shut in on the front with no room for a via. Inside one negotiation another net's track is only a
+        price, never a wall."""
         sys.path.insert(0, str(HERE / "../../tools/router"))
         import negotiate
-        nets = sorted({p.GetNetname() for fp in self.placed.values() for p in fp.Pads() if p.GetNetname()} - set(PLANES))
-        near_battery = [n for n in nets if is_hv(n) or any(fnmatch.fnmatchcase(n, p) for p in DRIVER_LOCAL)]
+        nets = sorted({p.GetNetname() for fp in self.placed.values() for p in fp.Pads() if p.GetNetname()}
+                      - (set() if BY["planes"] == "router" else set(PLANES)))
         began = time.time()
         rounds_log = open(HERE / "out" / "negotiate-rounds.log", "w")     # every round's count of conflicts, to see whether the last hours help
-        # Three passes since 2026-12-06: the nets the hardware stops run on (SAFETY_NETS) have a pass of their own, before
-        # the rest of the logic. What they lay is fixed copper to the last pass.
-        safety = [n for n in nets if n not in near_battery and any(fnmatch.fnmatchcase(n, q) for q in SAFETY_NETS)]
-        for name, group in (("battery-voltage and gate-driver nets", near_battery), ("safety nets", safety),
-                            ("logic nets", [n for n in nets if n not in near_battery and n not in safety])):
-            best = None
-            for pitch in GRIDS:
-                neg = negotiate.Negotiator(
-                    self.board, ["F.Cu", "B.Cu"], width=SIGNAL, clearance=0.2, via=0.6, drill=0.3, pitch=pitch, via_cost=20.0,
-                    layer_cost={"F.Cu": 1.0, "B.Cu": 1.3}, free_nets=("GND", "GND_F"), plane_layers=("In1.Cu", "In2.Cu"),
-                    blocks=[(BARRIER_X[0] - 0.3, 0, BARRIER_X[1] + 0.3, H), (0, 0, W, 1.2), (0, H - 1.2, W, H), (0, 0, 1.2, H), (W - 1.2, 0, W, H),
-                            (FPGA[0] - 7.4, FPGA[1] - 7.4, FPGA[0] + 7.4, FPGA[1] + 7.4)] + self.hole_blocks(),      # the FPGA's ball grid (bga_fan_out); the mounting holes
-                    edge_clearance=0.3, hole_clearance=0.25, hole_gap=0.5, min_width=SIGNAL, pair_rule=(HV_NETS, DRIVER_LOCAL, HV_GAP),
-                    log=lambda text, name=name: rounds_log.write(f"{name}: {text}\n") and rounds_log.flush())
-                neg.net_width = {n: WIDE for n in nets if is_wide(n)}
-                neg.penalty = self.no_plane_penalty(neg)
-                todo = {}
-                for net in group:
-                    pieces = self.islands(neg, net)
-                    if len(pieces) > 1:
-                        todo[net] = pieces
-                result = neg.run(todo, rounds=120, patience=30, time_limit={"logic nets": 10800, "safety nets": 2400}.get(name, 800))   # 3 hours for the logic since 2026-11-29: 237 nets on a board 2.5 times the size, about 130 s a round   # 40 until 2026-11-28: the FPGA block needed 25 to 40 and once did not settle; 80 until the USB block (117 nets where there were 90) four times ended with two nets still in conflict
-                left = len(result["clashing"]) + result["no_path"]
-                print(f"  negotiated routing, {name}, on the {pitch} mm grid: {len(todo)} nets, {result['rounds']} rounds, "
-                      f"{len(result['in_conflict'])} nets still in conflict, of which {len(result['clashing'])} left off (negotiate.settle), "
-                      f"{result['no_path']} connections with no path, {time.time() - began:.0f} s"
-                      + (": " + " ".join(sorted(result["clashing"])) if result["clashing"] else ""), flush=True)
-                if best is None or left < best[0]:
-                    best = (left, neg, result)
-                if left == 0:
-                    break
-            _, neg, result = best
-            neg.lay(skip=result["clashing"])
-            for net in result["clashing"]:
-                self.problems.append(f"{net}: still in conflict after negotiation, left unrouted")
-            if STOP == "safety" and name == "safety nets":
-                break                                        # to look at the first two passes without the three hours of the third
+        best = None
+        for pitch in GRIDS:
+            neg = self.negotiator(pitch, nets, lambda text: rounds_log.write(text + "\n") and rounds_log.flush(), say=True)
+            todo = {}
+            for net in nets:
+                pieces = self.islands(neg, net)
+                if len(pieces) > 1 or (net in neg.planes and any(q not in neg._grounded for q in pieces)):
+                    todo[net] = pieces
+            result = neg.run(todo, rounds=ROUNDS, patience=30, time_limit=10800)
+            left = len(result["clashing"]) + result["no_path"]
+            print(f"  negotiated routing on the {pitch} mm grid: {len(todo)} nets ({sum(n in neg.protect for n in todo)} of them protected), "
+                  f"{result['rounds']} rounds, {len(result['in_conflict'])} nets still in conflict, of which {len(result['clashing'])} left off "
+                  f"(negotiate.settle), {result['no_path']} connections with no path, {time.time() - began:.0f} s"
+                  + (": " + " ".join(sorted(result["clashing"])) if result["clashing"] else ""), flush=True)
+            if best is None or left < best[0]:
+                best = (left, neg, result)
+            if left == 0:
+                break
+        _, neg, result = best
+        sheet = neg.score(todo, skip=result["clashing"])
+        self.write_score(sheet, result["clashing"])
+        neg.lay(skip=result["clashing"])
+        self.negotiator = neg
+        for net in result["clashing"]:
+            self.problems.append(f"{net}: still in conflict after negotiation, left unrouted" + (" (a PROTECTED net)" if net in neg.protect else ""))
         self.refresh(router)
+
+    def plane_mask(self, neg, net):
+        """Where `net` has its plane, as a map of the router's grid: plane_reaches asked every 0.5 mm, and only
+        where the answer is yes all round a point (so a via stands at least 0.5 mm inside the plane's edge)."""
+        step = 0.5
+        nx, ny = int(W / step) + 1, int(H / step) + 1
+        coarse = np.array([[bool(self.plane_reaches(net, i * step, j * step)) for i in range(nx)] for j in range(ny)])
+        coarse = ndimage.binary_erosion(coarse, structure=np.ones((3, 3), bool))
+        ii = np.clip(np.round(neg.g.xs / step).astype(int), 0, nx - 1)
+        jj = np.clip(np.round(neg.g.ys / step).astype(int), 0, ny - 1)
+        return coarse[np.ix_(jj, ii)]
+
+    def negotiator(self, pitch, nets, log, say=False):
+        """The negotiating router on the board as it stands, with every rule this board has: the gap round battery
+        voltage, the nets the hardware stops run on protected, widths, kinds of net and pairs, the planes, and the
+        finer rules in the FPGA's ball grid. Made afresh for the main routing and for each round of repair."""
+        sys.path.insert(0, str(HERE / "../../tools/router"))
+        import negotiate
+        import netkinds
+        near_battery = [n for n in nets if is_hv(n) or any(fnmatch.fnmatchcase(n, p) for p in DRIVER_LOCAL)]
+        safety = [n for n in nets if n not in near_battery and any(fnmatch.fnmatchcase(n, q) for q in SAFETY_NETS)]
+        blocks = [(BARRIER_X[0] - 0.3, 0, BARRIER_X[1] + 0.3, H), (0, 0, W, 1.2), (0, H - 1.2, W, H), (0, 0, 1.2, H), (W - 1.2, 0, W, H)] + self.hole_blocks()
+        if BY["bga"] != "router":
+            blocks.append((FPGA[0] - 7.4, FPGA[1] - 7.4, FPGA[0] + 7.4, FPGA[1] + 7.4))      # the FPGA's ball grid: bga_fan_out's
+        neg = negotiate.Negotiator(
+            self.board, ["F.Cu", "B.Cu"], width=SIGNAL, clearance=0.2, via=0.6, drill=0.3, pitch=pitch, via_cost=20.0,
+            layer_cost={"F.Cu": 1.0, "B.Cu": 1.3}, free_nets=("GND", "GND_F"), plane_layers=("In1.Cu", "In2.Cu"), blocks=blocks,
+            edge_clearance=0.3, hole_clearance=0.25, hole_gap=0.5, min_width=SIGNAL, pair_rule=(HV_NETS, DRIVER_LOCAL, HV_GAP), log=log)
+        neg.net_width = {n: WIDE for n in nets if is_wide(n)}
+        neg.net_width.update({n: (WIDE if n == "VBUS" else 0.3) for n in nets if n in PLANES})
+        if BY["bga"] == "router":                            # the rule area "BGA" (bga_copper, write_rules), told to the router too
+            neg.set_area([(FPGA[0] - 8.7, FPGA[1] - 8.7, FPGA[0] + 8.7, FPGA[1] + 8.7)], BGA_GAP, BGA_TRACK, BGA_VIA, BGA_DRILL)
+        if not hasattr(self, "_plane_masks"):
+            self._plane_masks = {}
+        for net in PLANES:
+            if net not in self._plane_masks:
+                self._plane_masks[net] = self.plane_mask(neg, net)
+            neg.set_plane(net, self._plane_masks[net])
+        neg.penalty = self.no_plane_penalty(neg)
+        neg.protect = set(safety) | set(near_battery)
+        inductors = []
+        for ref, fp in self.placed.items():
+            if any(fnmatch.fnmatchcase(ref, q) for q in netkinds.NOISY_PARTS):
+                boxes = [q.GetBoundingBox() for q in fp.Pads()]
+                inductors.append((min(mm(b.GetLeft()) for b in boxes), min(mm(b.GetTop()) for b in boxes),
+                                  max(mm(b.GetRight()) for b in boxes), max(mm(b.GetBottom()) for b in boxes)))
+        if KINDS:
+            marked = neg.mark_noise(netkinds.NOISY, inductors)
+            told = netkinds.apply(neg, [n for n in nets if n not in near_battery and n not in PLANES], protected=neg.protect)
+            if say:
+                print("  " + told + f"; {marked} pieces of fixed copper and {len(inductors)} inductors marked noisy", flush=True)
+        return neg
+
+    def repair_negotiated(self):
+        """What KiCad still lists as unconnected, routed by the negotiating router itself (negotiate.repair): each
+        listed net from the copper it has, with the same rules as the main routing. Replaces repair() and the helper
+        router's disguises (widen_hv) when --repair=router."""
+        sys.path.insert(0, str(HERE / "../../tools/router"))
+        import negotiate
+        nets = sorted({p.GetNetname() for fp in self.placed.values() for p in fp.Pads() if p.GetNetname()})
+        log = open(HERE / "out" / "repair-rounds.log", "w")
+        def say(text):
+            log.write(text + "\n"); log.flush()
+            if text.startswith("repair"):
+                print("  " + text, flush=True)
+        used, left = negotiate.repair(self.board, BOARD, lambda board: self.negotiator(GRIDS[0], nets, say), rounds=3, run_rounds=60,
+                                      log=say, before_save=self.save)
+        if left:
+            self.problems.append(f"repair: gave up with {sum(left.values())} pairs still listed, on " + " ".join(sorted(left)))
+
+    def write_score(self, sheet, left_off):
+        """out/score.csv: the router's score sheet, a line a net (negotiate.score says what each figure is), and a
+        summary on the screen. A way to compare two routings and to find the nets worth looking at; it does not
+        show that the board works."""
+        keys = ["length", "direct", "detour", "vias", "no_plane", "beside", "apart", "mismatch", "kind", "protected", "mate"]
+        with open(HERE / "out" / "score.csv", "w") as out:
+            out.write("net," + ",".join(keys) + "\n")
+            for net in sorted(sheet):
+                out.write(net + "," + ",".join(str(sheet[net].get(k, "")) for k in keys) + "\n")
+            for net in sorted(left_off):
+                out.write(net + ",left off" + "," * (len(keys) - 1) + "\n")
+        rows = list(sheet.values())
+        if not rows:
+            return
+        total = sum(r["length"] for r in rows)
+        worst = sorted(sheet, key=lambda n: -sheet[n]["detour"])[:5]
+        quiet = [r for r in rows if r["kind"] == "quiet"]
+        pairs = [r for r in rows if "apart" in r]
+        print(f"  score sheet (out/score.csv): {len(rows)} nets, {total:.0f} mm of track, {sum(r['vias'] for r in rows)} vias "
+              f"({sum(r['vias'] for r in rows) / len(rows):.1f} a net); detour {total / max(sum(r['direct'] for r in rows), 1):.2f} overall, "
+              f"worst " + ", ".join(f"{n} {sheet[n]['detour']:.1f}" for n in worst)
+              + f"; {sum(r['no_plane'] for r in rows):.0f} mm with no plane under; quiet nets {sum(r['beside'] for r in quiet):.0f} mm of "
+              f"{sum(r['length'] for r in quiet):.0f} beside noisy copper; pairs {sum(r['apart'] for r in pairs):.0f} mm of "
+              f"{sum(r['length'] for r in pairs):.0f} apart from their mates", flush=True)
 
     def refresh(self, router, net=""):
         """The helper router keeps its own list of the board's copper: read it again, with battery-voltage tracks widened.
@@ -1619,7 +1602,7 @@ class Layout:
             half = across / 2 + HV_GAP + 0.02
             area = pcbnew.ZONE(self.board)
             area.SetIsRuleArea(True)
-            area.SetDoNotAllowCopperPour(True)
+            area.SetDoNotAllowZoneFills(True)
             area.SetDoNotAllowTracks(False); area.SetDoNotAllowVias(False); area.SetDoNotAllowPads(False); area.SetDoNotAllowFootprints(False)
             area.SetLayer(self.board.GetLayerID("In2.Cu"))
             outline = area.Outline()
@@ -1730,7 +1713,7 @@ class Layout:
             router.width = normal
             self.fan[(ref, pad.GetNumber())] = (out, points)
 
-    def bga_fan_out(self, router, ref):
+    def bga_fan_out(self, router, ref, only=None):
         """Lead every used ball of the FPGA's 16 x 16 grid out of the package, by hand (2026-11-29).
 
         A ball is in ring k if it is k balls in from the nearest edge. Signals use the outer three rings only (circuit.py,
@@ -1776,6 +1759,8 @@ class Layout:
         taken = {}                                           # (r, c) of a gap -> the net of the via in it
         inner = [n for n in used if edge(*rc(n))[0] >= 2]
         outer = [n for n in used if edge(*rc(n))[0] < 2]
+        if only is not None:                                 # --bga=router: only these nets' inner balls get their vias here
+            inner, outer = [n for n in inner if nets[n] in only], []
         before = (router.width, router.via, router.drill)
         router.width, router.via, router.drill = BGA_TRACK, BGA_VIA, BGA_DRILL
         # Inner signals first, those nearest an edge first, each trying the edges in order of distance and, for each, the
@@ -1843,6 +1828,22 @@ class Layout:
                 self.joined.add((ref, n))
                 continue
             router.width = BGA_TRACK
+            if FAN_VIAS:
+                # A via at the track's end, so the net can leave on either layer (2026-12-09, a trial: see README).
+                # A second-ring track goes 1 mm further first: its end is in line with the end of a third-ring
+                # track on the back, and a via there would land on it.
+                if ring == 1:
+                    bx, by = at(*tip)
+                    out = (row[0] * (1.0 if step > 0 else -1.0), row[1] * (1.0 if step > 0 else -1.0)) if axis == "r" else \
+                        (col[0] * (1.0 if step > 0 else -1.0), col[1] * (1.0 if step > 0 else -1.0))
+                    end_xy = (bx + out[0], by + out[1])
+                    points = points + [("F.Cu", *end_xy)]
+                else:
+                    end_xy = at(*tip)
+                router.lay(nets[n], points + [("B.Cu", *end_xy)], label=f"{ref}.{n} escape, to a via")
+                self.fan[(ref, n)] = (end_xy, [q[1:] for q in points])
+                self.leads.append((nets[n], [q[1:] for q in points]))
+                continue
             router.lay(nets[n], points, label=f"{ref}.{n} escape")
             self.fan[(ref, n)] = (at(*tip), [q[1:] for q in points])
             self.leads.append((nets[n], [q[1:] for q in points]))
@@ -2077,40 +2078,6 @@ class Layout:
         router.width = SIGNAL
         print(f"  {early} pads of the gate driver's capacitors given their plane vias first")
 
-    def route_signals(self, router):
-        nets = sorted({p.GetNetname() for fp in self.placed.values() for p in fp.Pads() if p.GetNetname()} - set(PLANES))
-
-        def span(net):
-            pts = [t[0][1:] for t in self.terminals(net)]
-            return max(math.hypot(a[0] - b[0], a[1] - b[1]) for a in pts for b in pts) if len(pts) > 1 else 0
-
-        done = total = 0
-        for net in sorted(nets, key=span):
-            terms = self.terminals(net)
-            if len(terms) < 2:
-                continue
-            width = WIDE if is_wide(net) else SIGNAL
-            terms.sort(key=lambda t: (t[0][1], t[0][2]))
-            connected = [terms[0]]
-            for t in terms[1:]:
-                if LIMIT and total >= LIMIT:
-                    break
-                total += 1
-                waiting = [u for u in terms if u not in connected]
-                copper = router.anchors(net, skip={u[1] for u in terms})
-                for start, _, line in connected:              # pads already joined count as copper to aim for
-                    ix, iy = router.grid.cell(start[1], start[2])
-                    copper[("F.Cu", ix, iy)] = (start[1], start[2])
-                goals = {k: v for k, v in copper.items() if not any(self.near(v, u[2]) for u in waiting)}
-                try:
-                    router.route(net, t[0], goals, label=f"{net}: {t[1][0]}.{t[1][1]}", width=width)
-                    connected.append(t); done += 1
-                except RuntimeError:
-                    self.failed.append((net, t, width))
-                if total % 20 == 0:
-                    print(f"    ... {done} of {total} so far", flush=True)
-        print(f"  signals: {done} of {total} connections routed")
-
     def route_off_plane(self, router):
         """Pads of a plane net that sit where the plane is not: a track back to where it is."""
         done = 0
@@ -2125,39 +2092,6 @@ class Layout:
             except RuntimeError:
                 self.problems.append(f"{net}: could not bring {ref}.{number} to its plane")
         print(f"  pads away from their plane: {done} of {len(self.off_plane)} routed back to it")
-
-    def retry(self, router):
-        """A second go at whatever failed, now that the rest of the net's copper exists to aim for."""
-        everything = {(r, p.GetNumber()) for r, fp in self.placed.items() for p in fp.Pads()}
-        done = 0
-        for net, t, width in self.failed:
-            others = [u for u in self.terminals(net) if u[1] != t[1]]
-            copper = router.anchors(net, skip=everything)
-            for start, _, line in others:
-                ix, iy = router.grid.cell(start[1], start[2])
-                copper[("F.Cu", ix, iy)] = (start[1], start[2])
-            goals = {k: v for k, v in copper.items() if not self.near(v, t[2])}
-            starts = [t[0]]
-            if len(t[2]) >= 2:           # a fan-out track boxed in at its end: try again from further out along its own line
-                (ax, ay), (bx, by) = t[2][-2], t[2][-1]
-                length = math.hypot(bx - ax, by - ay)
-                starts += [("F.Cu", bx + (bx - ax) / length * extra, by + (by - ay) / length * extra) for extra in (1.2, 2.4, 3.6)]
-            for start in starts:
-                try:
-                    if start is not t[0]:
-                        if not router.line_is_clear(net, "F.Cu", t[0][1:], start[1:], SIGNAL):
-                            self.problems.append(f"{net}: could not reach {t[1][0]}.{t[1][1]}")
-                            break                                # something is in the way further out: give up on this one
-                        router.lay(net, [t[0], start], label=f"{net}: {t[1][0]}.{t[1][1]} led further out")
-                        self.leads.append((net, [t[0][1:], start[1:]]))
-                    router.route(net, start, goals, label=f"{net}: {t[1][0]}.{t[1][1]} (second try)", width=width)
-                    done += 1
-                    break
-                except RuntimeError:
-                    continue
-            else:
-                self.problems.append(f"{net}: could not reach {t[1][0]}.{t[1][1]}")
-        print(f"  second tries: {done} of {len(self.failed)} routed")
 
     def stitch(self, router, pitch=6.0):
         """Extra ground vias on a coarse grid, so no patch of ground fill on the front or back is left on its own."""
@@ -2589,13 +2523,14 @@ def main():
         router.greed = GREED
         router.exact_estimate = True
         router.fast = True
-        layout.sense_pairs(router)       # before anything else can take the room between a shunt's pads
-        if ROUTER == "greedy":
-            layout.amplifier_outputs(router)    # hand-laid lanes the greedy router needed; the negotiator does without
+        if BY["pairs"] != "router":
+            layout.sense_pairs(router)   # before anything else can take the room between a shunt's pads
         for ref, fp in layout.placed.items():
             name = fp.GetFPID().GetLibItemName().wx_str()
             if name.startswith("Lattice_caBGA"):
-                layout.bga_fan_out(router, ref)
+                layout.bga_fan_out(router, ref, only={"+2V5_AUX"} if BY["bga"] == "router" else None)
+            elif BY["fan"] == "router":
+                continue                                     # the router leads the fine-pitch chips' pins out itself
             elif name.startswith("QFN-48") and "EP5.3" in name:
                 # the FPGA: every track ends at the same distance. The gate driver's are staggered to make room for vias,
                 # but that reaches 2.2 mm further. Spread to 0.8 mm between track ends, the least that lets each have a via.
@@ -2622,38 +2557,37 @@ def main():
             elif "SOIC-16W" in name:
                 # The isolators: every pin led straight out a little way, so a neighbour's track cannot fence it in at the pad.
                 layout.fan_out(router, ref, spread=1.0, reach=1.2, levels=2, pad_underneath=False)
-        layout.controller_links(router)  # the battery switch controller's supply via and its middle ground pin
+        if BY["planes"] != "router":
+            layout.controller_links(router)  # the battery switch controller's supply via and its middle ground pin
         layout.aux_strips(router)        # the FPGA's 2.5 V: strips on the supply layer out of its ball grid
-        layout.usb_pair(router)          # before anything else can take the lane kept for it
+        if BY["pairs"] != "router":
+            layout.usb_pair(router)      # before anything else can take the lane kept for it
         lap("fan-out")
-        layout.decouple_first(router)
+        if BY["fan"] != "router":
+            layout.decouple_first(router)    # (it joins a pin's fan-out track to its capacitor: nothing to join without one)
         lap("decoupling")
-        if ROUTER == "greedy":
-            # Signals first, while there is room. The vias down to the planes then take whatever space is left near each pad.
-            if STOP != "planes":
-                layout.route_signals(router)
-                lap("signals")
+        # Every pad's way down to its plane first, right beside it, then the signals; or, with --planes=router, both
+        # in the one negotiation. (Until 2026-12-09 there was a second order here for an older, greedy router:
+        # --router=greedy, with amplifier_outputs, route_signals and retry. Unused since the negotiating router
+        # became the default, and taken out.)
+        if BY["planes"] != "router":
             layout.to_planes(router)
-            layout.bus_capacitor_ground_vias(router)
-            lap("plane vias")
+        layout.bus_capacitor_ground_vias(router)
+        if BY["planes"] != "router":
             layout.route_off_plane(router)
-            layout.retry(router)
-            lap("off-plane and second tries")
-        else:
-            # The other way round: every pad's way down to its plane first, right beside it, then the signals. The
-            # negotiating router bends round whatever is there; the greedy one could not, so it had to go first.
-            layout.to_planes(router)
-            layout.bus_capacitor_ground_vias(router)
-            layout.route_off_plane(router)
-            lap("plane vias")
-            if STOP != "planes":
-                layout.route_negotiated(router)
-                lap("signals")
+        lap("plane vias")
+        if STOP != "planes":
+            layout.route_negotiated(router)
+            lap("signals")
     began = time.time()
     layout.save()
     lap("fill and save")
-    if STOP not in ("place", "power", "planes", "safety") and not LIMIT:
-        layout.repair(router)
+    if STOP not in ("place", "power", "planes", "route") and not LIMIT:
+        if BY["repair"] == "router":
+            layout.repair_negotiated()
+            layout.refresh(router)
+        else:
+            layout.repair(router)
         lap("repair")
     if STOP not in ("place", "power"):
         # Stitching vias (ground joined between layers every few mm) go in last: put in before the repair, one sat in

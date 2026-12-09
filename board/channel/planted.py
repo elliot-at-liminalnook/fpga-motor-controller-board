@@ -482,7 +482,7 @@ def board_fault(name, pcb_path):
         """Forbid poured copper on one layer (the back, unless another is named) inside each shape (a list of corner points). KiCad calls this a rule area.
         Vias and tracks are untouched: only the poured copper of the areas is cut back, when they are next poured."""
         z = pcbnew.ZONE(b)
-        z.SetIsRuleArea(True), z.SetLayer(layer), z.SetDoNotAllowCopperPour(True)
+        z.SetIsRuleArea(True), z.SetLayer(layer), z.SetDoNotAllowZoneFills(True)
         z.SetDoNotAllowTracks(False), z.SetDoNotAllowVias(False), z.SetDoNotAllowPads(False), z.SetDoNotAllowFootprints(False)
         for shape in shapes:
             z.Outline().NewOutline()

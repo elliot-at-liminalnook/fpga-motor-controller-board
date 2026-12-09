@@ -68,6 +68,9 @@ only when the owner says so.
 - After layout, run `kicad-cli pcb drc --schematic-parity`.
 - When a custom design rule is added, add a test that plants a violation
   and confirms DRC catches it.
+- Any failure seen becomes a small, reproducible test case with a known
+  answer before it is fixed (the owner, 2026-12-09). For the router these
+  live in `tools/router/cases.py`.
 - `make check` should pass before work is called done. If it does not,
   the report says exactly what fails and why. A check is never weakened
   to make it pass without saying so.
@@ -75,9 +78,13 @@ only when the owner says so.
 ## Tools
 
 - **Always:** only open-source tools.
-- Anything in Ubuntu's archive may be installed without asking.
+- Anything in the distribution's own archive (Arch Linux's since
+  2026-12-09, Ubuntu's before) may be installed without asking.
 - **Always:** ask before adding a tool or downloading a file from any
   other source.
+- Makers' datasheets are the exception (the owner, 2026-12-09): download
+  them without asking. Keep them in `docs/datasheets/`, which is out of
+  git, and log each in `board/datasheet-log.md`.
 - KiCad files may be changed as text, with `kicad-cli`, or by a script
   that uses KiCad's own Python module (`pcbnew`). Keep the script in the
   project, so the change can be read and re-run.

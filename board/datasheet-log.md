@@ -920,3 +920,15 @@ The page for each figure used is in
 [mosfet_alternatives.py](../docs/research/mosfet_alternatives.py). If
 one is chosen, its pins and the pages they come from go into this log
 like any other part's.
+
+## Read again on 2026-12-09, on a new machine
+
+The files read before were kept in `~/.cache/foc-datasheets` on the last machine and did not come with the project.
+They are now kept in `docs/datasheets/` (out of git). The owner, 2026-12-09: datasheets may be downloaded without asking.
+
+| Part | Document | Revision | First 16 of SHA-256 | Read for |
+|---|---|---|---|---|
+| DRV8353 | SLVSDY6A | A (the same file as above: the hash matches) | 8bb3a1d29ec9ea07 | The command modes: page 30, tables 1 and 2; page 59 (PWM_MODE); the driver's own pause between switches, pages 36 to 37 |
+| ADS7038 | SBAS979C | C, September 2024 | 0197fc134bb87990 | Channels as digital inputs or outputs: pages 1, 3; levels, page 6; a register write is one 24-bit frame, page 23; registers, page 30 |
+| SN74LVC595A | as downloaded | not read | 7f1841efc14c80c7 | Fetched as a candidate expander; not needed, since the ADS7038 has the pins. Nothing is cited from it |
+| Sipeed Tang Primer 25K (the FPGA module) | "Tang Primer 25K Specification v1.0", from a distributor's copy (akizukidenshi.com), not Sipeed's own page | v1.0, 2023-09-15, board version 52300 | f0676232cbd32e3e | Pins: section 3, counted by script (75; 8 with a configuration role; 17 fixed at 3.3 V, 58 on VCCIO0/1, 2/3, 6/7). Supply 3.6 to 5.5 V and connector part numbers: sections 1.2, 1.4. Supply current: NOT GIVEN |

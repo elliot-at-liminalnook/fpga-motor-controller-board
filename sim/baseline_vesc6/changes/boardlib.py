@@ -95,6 +95,10 @@ def reserved_areas(board, free_nets=("GND",), plane_layers=()):
     for z in board.Zones():
         if z.GetNetname() in free_nets and not z.GetIsRuleArea():
             continue
+        # A rule area that forbids neither tracks nor vias is not in the way: it only names a region for a rule of
+        # its own (2026-12-09; until then the FPGA's "BGA" area was read as shut, and a block hid the fact).
+        if z.GetIsRuleArea() and not z.GetDoNotAllowTracks() and not z.GetDoNotAllowVias():
+            continue
         layers = ({pcbnew.LayerName(l) for l in z.GetLayerSet().Seq()} & set(COPPER)) - set(plane_layers)
         o = z.Outline()
         for i in range(o.OutlineCount()):
@@ -790,7 +794,7 @@ def add_footprint(board, library, name, ref, value, x, y, angle=0, back=False, n
     fp.SetSheetname(sheet_name); fp.SetSheetfile(sheet_file)
     for key, text in (fields or {}).items():
         if fp.HasField(key):
-            fp.GetFieldByName(key).SetText(text)
+            fp.GetField(key).SetText(text)      # GetFieldByName until KiCad 10
         else:
             field = pcbnew.PCB_FIELD(fp, pcbnew.FIELD_T_USER, key)
             field.SetText(text); field.SetVisible(False); field.SetLayer(pcbnew.F_Fab)

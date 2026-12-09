@@ -43,6 +43,152 @@ routing and checks as STATUS.md says), sums from datasheet figures in channel/bl
 not built.** Not done: spin to start (MkVI 5); the board measuring the motor (row A) needs only code, which is not written.
 Row J (which wheel motor) is not a board feature and stays open.
 
+## Changed on 2026-12-09: the board is cut down
+
+**What to take away:** the owner decided on 2026-12-09 to make the board simpler. Three things must stay: current
+sensing good enough to tell the force a motor exerts, an FPGA running the control, and high current. **Nothing below
+has been drawn yet: the schematic and board in `channel/` still carry everything.**
+
+The owner's words: "I feel like somewhere along the way, we made things too complex", then, of the list below,
+"Yeah, I like your cut list. Let's go with that. We just need to be sure that the amount of control wires coming
+off of the board is relatively small so that the FPGA can handle it."
+
+Why: the board has 520 parts and 318 nets and has never been fully routed. Every net the router leaves off is in the
+logic round the FPGA's 256-ball package. The power stage and the current sensing were never the difficulty.
+
+| Cut | What goes | What it costs | Rows it changes |
+|---|---|---|---|
+| 1. The FPGA on a plug-in module | The ECP5 and its 98 other parts (`fpga`), the USB block (34 parts), the supply rails only they need. The rule area with finer clearances goes with the ball grid | A socket fixes the board to one module's shape. The module's connector is fine-pitch (0.4 mm) but has two rows, not a grid | AF and AG reversed; R comes back |
+| 2. Force from the current measurement | The force sensor input and its converter, the motion sensor, the identity chip (`sensors`, 25 parts) | No direct force reading; the motion sensor has to live elsewhere on the robot (it was always one per robot) | W, Z, MkVI 9 |
+| 3. One position sensor port | The second encoder port, the differential line chips, the limit switch port (most of `encoder`, 57 parts) | No encoder on the joint itself; no hard stop input | P, V |
+| 4. Fuse and a plain switch on the battery lead | The electronic power switch, its two MOSFETs, the power button (most of `entry`, 38 parts) | The robot cannot switch itself off; no protection against a battery connected backwards unless a part is kept for it | MkVI 5, C in part |
+| 5. Brake resistor and holding brake off the board | `chopper`, 25 parts | Hard braking pushes energy back into the supply: a battery takes it, a bench supply does not. The over-voltage trip stays | U, Y |
+
+**Kept, by the owner on 2026-12-09** ("Sort of want to leave these, they sound really cool"): the switchable current
+and phase filters (MkVI 2, 3) and voltage sensing on all three phases (MkVI 1).
+
+**Not decided, and not cut:** the hardware overcurrent trip (row 7; whether the gate driver can do the job by itself
+has not been read from its datasheet), isolation (row B), the Hall port, the sensor supply select (MkVI 4), CAN.
+
+### The wires between this board and the FPGA
+
+Counted from `channel/circuit.py` on 2026-12-09. Today the FPGA has 89 signals. After the cuts:
+
+| For | Signals | Which |
+|---|---|---|
+| The six switch commands | 6 | INH_A to C, INL_A to C |
+| One serial bus to the gate driver and the two converters | 7 | SCLK, MOSI, MISO, MISO2, CS_DRV, CS_ADC, nFAULT |
+| The switchable filters | 2 | CURR_FILTER, PHASE_FILTER |
+| Trips | 3 | TRIP, TRIP_RESET, OV_HW |
+| One encoder | 4 | ENC1_A, B, Z, CLK |
+| Enable and watchdog | 2 | FPGA_EN, WDT_KICK |
+| CAN and the two status lines beside it | 4 | CAN_TX, CAN_RX_R, RUN_R, LOGIC_LOST_R |
+| **Needed** | **28** | |
+| Hall port, if kept | 3 | HALL_A_N to C_N |
+| Sensor supply select, if kept | 3 | SENS_5V_SEL, SENS_ON, SENS_FAULT_N |
+| **With both** | **34** | |
+
+Gone: the 16 spare pins of the expansion header, 10 for the force sensor, motion sensor and identity chip, 6 for the
+second encoder and limit switches, 5 for USB, 4 for the power switch, 2 for the brake resistor, and the FPGA's own
+flash, clock and configuration pins (on the module now).
+
+Against the module: Sipeed's page for the Tang Primer 25K gives 75 general pins on two 60-pin connectors
+(https://wiki.sipeed.com/hardware/en/tang/tang-primer-25k/primer-25k.html, read 2026-12-09 through a web search; the
+connector on the base board's side is named there as DF40C-60DS-0.4V(51)). So one channel needs under half of them,
+and two channels (56 to 68) fit one module. Four channels (112 to 136) do not, unless the channels share the serial
+bus and the trips.
+
+### The module, read from Sipeed's specification (2026-12-09)
+
+"Tang Primer 25K Specification v1.0" (edited 2023-09-15, for board version 52300), read from a distributor's copy:
+https://akizukidenshi.com/goodsaffix/Tang_Primer_25K_Specification_V1.0_en.pdf, kept in `docs/datasheets/`. Sipeed's
+own download page was not used. The counts are from its pin table (section 3), counted by script.
+
+| | What the specification says | What it means for our board |
+|---|---|---|
+| Pins | 75 FPGA pins on the two connectors (the overview says "76 GPIOs", its own table and the hardware list say 75) | |
+| Pins with a second job | 8: the four programming pins (JTAG), RECONFIG, READY, DONE, CLKHOLD_N | 67 with no second job. Whether the 8 can be used after start-up has not been read |
+| Pin voltage | 17 pins fixed at 3.3 V. The other 58 are in three groups whose voltage OUR board supplies (VCCIO0/1: 16 pins, VCCIO2/3: 16, VCCIO6/7: 26) | We feed all three groups 3.3 V, so every signal on our board stays 3.3 V |
+| Supply | Our board gives the module 3.6 to 5.5 V. "Working Current: depends on actual operating conditions" | **The current is not given.** It has to be measured or found elsewhere before the 5 V supply is sized |
+| What the module gives back | 1.8 V, 2.5 V and 3.3 V outputs, no current stated | Not to be relied on for our own parts until a figure is found |
+| Connectors | Two of 60 pins, 0.4 mm between pins; on our board DF40C-60DS-0.4V(51) | Fine pitch, but two rows a connector, not a grid: no finer rules needed between pads than for the driver chip. To be checked against the connector's own datasheet |
+| Start-up | "Reasonably configure READY, DONE, and JTAG_TCK through resistors on the Mainboard" | Three resistors, values not given in the text read |
+| Programming | The module has flash memory but no USB of its own (the USB is on Sipeed's separate "Dock") | **Our board needs a small programming header for the four JTAG pins,** since our USB block is cut |
+| Size | 22.9 by 17.8 mm | |
+
+**Against our count:** one channel needs 25 signals (28 with the Hall port) of the 67. Two channels, 50 to 56, fit.
+Three, 75 to 84, do not.
+
+**Decided by the owner, 2026-12-09: one module serves two channels** ("Two channels"). So the new board carries two
+motor channels and one module socket. What the two channels can share, and so what the real count is, is to be
+worked out when the circuit is drawn: CAN, the enable and the watchdog are one each for the board (6 fewer than twice
+25), and each channel keeps its own switch commands, trips, encoder and current readings.
+
+**Still not known:** the module's supply current; whether it can still be bought (one shop lists it as retired);
+the connector's land pattern and mated height (its own datasheet); whether the open-source tools place and route
+this FPGA well enough for our logic (`docs/research/fpga-on-the-channel.md` records that they name this board as
+supported; nothing of ours has been built for it).
+
+### Fewer wires, with the fast path left alone (decided 2026-12-09)
+
+**What to take away:** the owner wants the FPGA for the quickest possible response to the motor's signals. So
+wires are saved only where nothing fast runs, and the fast path keeps wires of its own. The owner, of the table
+below: "Yeah, okay, make those changes." **Recorded here; not drawn yet.**
+
+The fast path: the switch commands, the trip line, each channel's current readings, the encoder.
+
+| Change | Decided | Effect on response | Wires | Waits on |
+|---|---|---|---|---|
+| The slow settings (the two filter switches, the sensor supply select, enable) through one small chip on the serial bus: an "I/O expander", which turns a serial bus into on/off pins | yes | none | about 5 fewer, 1 more for its select | choosing the part and reading its datasheet |
+| One trip wire and one reset; which fault it was is read over the serial bus afterwards | yes | none | 1 fewer (OV_HW) | the expander above, which would carry the over-voltage comparator's state |
+| Each channel's current converters keep a data path of their own. Only settings share a bus between channels | yes | this is what protects it: two channels can be read at the same instant | none saved | nothing |
+| Three switch commands in place of six (the gate driver works out the second of each pair and the pause between them) | **not yet**: the datasheet first | the driver, not the FPGA, would then set the pause; some fine control is given up | 3 fewer | the driver's datasheet. Our notes record only that register 0x02 has a PWM_MODE field, set to 00b for six commands (firmware-notes.md, citing DRV page 59, table 14). What the other settings do has not been read |
+| A serial encoder (position as a number over two wires) | later, with the encoder | a small delay | 1 or 2 fewer | which encoder is bought |
+| A chip on the motor board that makes the switching itself | **no** | a delay in the middle of the fast loop | | |
+
+Claude's estimate, not a count from a drawn circuit: about 20 signals for one channel with the first three rows
+done, against 28.
+
+### What the datasheets say (read 2026-12-09)
+
+Downloaded with the owner's word into `docs/datasheets/` (out of git). The driver's file is the same one read before
+(SLVSDY6A, the same hash as in datasheet-log.md).
+
+**Three switch commands (DRV8353, SLVSDY6A, page 30, tables 1 and 2; page 59; pages 36 to 37).**
+- In the mode we use now (six commands) each half-bridge can be high, low, or left floating; both commands low
+  means floating (table 1).
+- In the three-command mode INHx sets a half-bridge high or low, and INLx low makes it float (table 2). "If the
+  high-impedance (Hi-Z) state is not required, tie all INLx pins logic high."
+- The pause between the top and bottom switch is put in by the driver in either mode (pages 36 to 37). So the
+  FPGA gives up no control over that pause by changing mode: it does not have it today. My earlier warning that it
+  would was wrong.
+- **What it does give up, and a trap.** With INLx tied high there is no way to float a half-bridge from the pins,
+  and a low command means "low switch ON", not "off". Our hardware trip works by taking the commands low. In the
+  three-command mode that would switch all three low switches on, which brakes the motor hard instead of letting
+  go of it. So the INLx pins must not simply be tied high.
+- **A way that keeps the trip safe:** the three INLx pins joined as ONE "drive" line, which the trip takes low
+  (all three float, table 2). That is 4 wires where there are 6. The FPGA then cannot float one half-bridge on
+  its own, only all three. Whether measuring a motor (row A) needs one phase floating has not been worked out.
+- **Decided by the owner, 2026-12-09: "Keep six."** It was Claude's recommendation: The saving is 2 wires, there are pins to spare, and it
+  keeps every option for the motor measurements the owner wants.
+
+**The expander is already on the board (ADS7038, SBAS979C, pages 1, 3, 6, 23, 30).** Each of the two converters'
+eight channels "can be independently configured as either analog inputs, digital inputs, or digital outputs"
+(page 1; pin table page 3; registers PIN_CFG, GPIO_CFG, GPO_VALUE, GPI_VALUE, page 30). So no new part is needed.
+- Spare channels today: two on U8 (pins 5, 6) and three on U9 (pins 4, 5, 6), all tied to ground now. The cuts free
+  two more (U8 pin 4, the power switch's current reading; U9 pin 3, the force sensor). Seven in all.
+- Wanted: four outputs (the two filter switches, the sensor supply's select and on) and two inputs (the sensor
+  supply's fault, the over-voltage comparator's state). Six.
+- Levels: an output reaches 0.8 x AVDD at 2 mA and can give 5 mA (page 6).
+- **To be designed:** every channel is an analog input when the chip starts (page 3), so each of these outputs
+  needs a resistor that holds it in its safe state until the FPGA has set it up. A setting is written with one
+  24-bit frame on the same bus the current readings come over (page 23), so changing a setting costs that
+  converter one reading. That is fine for settings that change rarely; it would not be for anything fast.
+- **Not put there: the enable.** It stays a wire of its own, so that it never waits behind a bus.
+
+**Signals for one channel, counted again:** 6 switch commands, the bus 7, trips 2 (TRIP, TRIP_RESET), encoder 4,
+enable and watchdog 2, CAN and its two status lines 4: **25**, or 28 with the Hall port. Against 89 today.
+
 ## Changed on 2026-12-06: the audit's fixes
 
 An audit on 2026-12-06 ([reviews/full-audit-2026-12-06.md](reviews/full-audit-2026-12-06.md)) found faults in several

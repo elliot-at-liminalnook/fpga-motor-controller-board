@@ -22,16 +22,21 @@ Other people's designs kept for study are indexed in
 
 ## The stack
 
-Everything is installed from Ubuntu's own package archive, so each package
-is signed by the distribution and the source is available.
+Everything is installed from the distribution's own package archive, so
+each package is signed by the distribution and the source is available.
+Since 2026-12-09 that is Arch Linux's, at the versions below; before, it
+was Ubuntu's, with KiCad 9.0.8 and ngspice 45.2. What the move broke is
+listed in `board/STATUS.md`.
 
 | Tool | Version | Used for |
 |---|---|---|
-| KiCad (`kicad`, `kicad-cli`) | 9.0.8 | Schematics, layout, ERC and DRC from the command line |
-| ngspice | 45.2 | Circuit simulation |
+| KiCad (`kicad`, `kicad-cli`) | 10.0.8 | Schematics, layout, ERC and DRC from the command line |
+| ngspice | 47 | Circuit simulation |
 | Python with numpy, scipy, matplotlib | 3.14 | Running simulations and comparing them with hand calculations |
-| poppler-utils (`pdftotext`, `pdftoppm`) | 26.01 | Reading and rendering reference PDFs |
-| Tesseract (`tesseract-ocr`) | 5.5.0 | Reading text back from PDFs that store it as drawings |
+| poppler (`pdftotext`, `pdftoppm`) | 26.11 | Reading and rendering reference PDFs |
+| Tesseract (`tesseract`) | 5.5.5 | Reading text back from PDFs that store it as drawings |
+| gcc | 16.2 | Compiling the router's grid search (`tools/router/astar.c`) |
+| pyopencl with Mesa's OpenCL (`python-pyopencl`, `opencl-mesa`) | 2026.1.4, 26.3.1 | The router's maps of fixed copper on a graphics card. Optional: without a card numpy does the same |
 | git | system | History and review of every change |
 
 Deliberately left out for now, to keep the set of things you have to trust
