@@ -90,6 +90,10 @@ class Route:
 # more than any path across the board, and the difference between two detours is kept.
 PRESENT_MAX = 1e8
 
+# How many bytes of packed maps of fixed copper a router keeps (see Negotiator.fixed_maps). Our board's maps are 1 MB
+# a net packed, so 600 MB holds every net several times over.
+PACKED_BUDGET = 600e6
+
 
 class Negotiator:
     def __init__(self, board, layers, width=0.25, clearance=0.2, via=0.6, drill=0.3, pitch=0.1, via_cost=10.0,
@@ -135,8 +139,13 @@ class Negotiator:
         self.occ_via = np.zeros((nl, self.ny, self.nx), np.int16)     # halos a new VIA must stay out of
         self.routes, self.stubs, self.fixed, self._others, self._terms = {}, {}, {}, {}, {}
         self._dead = set()          # connections found to have no path at all (see route_net)
+        self._packed = {}           # every net's maps of fixed copper, one bit a grid point (see fixed_maps)
         self.log = log or (lambda *a: None)
-        self.clock = {"fixed": 0.0, "search": 0.0, "searches": 0}
+        # where the time goes, in seconds: fixed = the maps of fixed copper; search = the grid search itself;
+        # halo = marking and unmarking a net's space; conflicts = looking for nets that share space; route = route_net
+        # as a whole (it contains fixed and search)
+        self.clock = {"fixed": 0.0, "search": 0.0, "searches": 0, "halo": 0.0, "conflicts": 0.0, "route": 0.0,
+                      "unpack": 0.0, "maps made": 0}
 
     def _fixed_shapes(self, board):
         """Everything a new track must keep away from, each with the rule that sets how far:
@@ -264,6 +273,18 @@ class Negotiator:
         key = (net, self.w(net))
         if key in self.fixed:
             return self.fixed[key]
+        # Worked out before, and put away one bit a grid point (2026-12-09): unpack it. Fixed copper does not change
+        # while a router lives, so a net's maps are the same every round. They were being worked out again every
+        # round all the same, because only a few nets' maps fit in the 150 MB below, and that was 99 % of a run's
+        # time: 163 of 164 seconds of our board's first pass, against 1 second of searching.
+        if key in self._packed:
+            began = time.time()
+            pt, pv, shape = self._packed[key]
+            ok_t = np.unpackbits(pt, count=shape[0] * shape[1] * shape[2]).reshape(shape).view(bool)
+            ok_v = np.unpackbits(pv, count=shape[1] * shape[2]).reshape(shape[1:]).view(bool)
+            self._keep(key, ok_t, ok_v)
+            self.clock["unpack"] += time.time() - began
+            return ok_t, ok_v
         began = time.time()
         c, w, s = self.cl(net), self.w(net), self.slack
         nl = len(self.layers)
@@ -283,14 +304,25 @@ class Negotiator:
                 ok_v &= dist[L] >= via_need + s
         ok_t &= (self.to_edge >= self.edge_clearance + w / 2 + s + self.pitch)[None]
         ok_v &= self.to_edge >= self.edge_clearance + self.via / 2 + s + self.pitch
-        # Keep the maps of a few nets only, about 150 MB in all: on a large board on the fine grid one net's maps are
-        # tens of megabytes, and keeping 40 of them ran a test out of memory (2026-11-27).
+        self._keep(key, ok_t, ok_v)
+        # ... and every net's maps packed, an eighth of the size, up to PACKED_BUDGET in all. Past that the oldest go,
+        # and are worked out again if asked for.
+        packed = (np.packbits(ok_t), np.packbits(ok_v), ok_t.shape)
+        size = packed[0].nbytes + packed[1].nbytes
+        while self._packed and (len(self._packed) + 1) * size > PACKED_BUDGET:
+            self._packed.pop(next(iter(self._packed)))
+        self._packed[key] = packed
+        self.clock["fixed"] += time.time() - began
+        self.clock["maps made"] += 1
+        return ok_t, ok_v
+
+    def _keep(self, key, ok_t, ok_v):
+        """Keep the maps of a few nets ready to use, about 150 MB in all: on a large board on the fine grid one net's
+        maps are tens of megabytes, and keeping 40 of them ran a test out of memory (2026-11-27)."""
         per_net = ok_t.nbytes + ok_v.nbytes
         while self.fixed and (len(self.fixed) + 1) * per_net > 150e6:
             self.fixed.pop(next(iter(self.fixed)))
         self.fixed[key] = (ok_t, ok_v)
-        self.clock["fixed"] += time.time() - began
-        return ok_t, ok_v
 
     def others(self, net):
         """Fixed copper not on `net`, as arrays for exact distance tests: rects and circles, with layers and gap."""
@@ -696,13 +728,20 @@ class Negotiator:
         fewest, since = None, 0
         for rnd in range(rounds):
             for net in todo:
+                t0 = time.time()
                 if net in self.routes:
                     self._halo(self.routes[net], net, -1)
+                t1 = time.time()
                 route, bad = self.route_net(net, nets[net], present)
+                t2 = time.time()
                 self.routes[net] = route
                 failed[net] = bad
                 self._halo(route, net, +1)
+                self.clock["halo"] += (t1 - t0) + (time.time() - t2)
+                self.clock["route"] += t2 - t1
+            t0 = time.time()
             clashes = {net: self.conflicts(net) for net in self.routes}
+            self.clock["conflicts"] += time.time() - t0
             clashing = [n for n, c in clashes.items() if c]
             # Narrower tracks for a net with no path at all, and, from round 8 on, for a net still in conflict.
             stuck = set(clashing) if rnd >= 7 else set()
@@ -712,6 +751,10 @@ class Negotiator:
                 # (its escape stubs stay: one that clears at the wider width clears at the narrower one too)
             self.log(f"round {rnd + 1}: {len(todo)} routed, {len(clashing)} nets in conflict, "
                      f"{sum(failed.values())} connections with no path at all, present {present:.2f}, {time.time() - began:.1f} s")
+            c = self.clock
+            self.log(f"time so far: routing the nets {c['route']:.1f} s; making {c['maps made']} maps of fixed copper {c['fixed']:.1f} s "
+                     f"(some before round 1), unpacking kept ones {c['unpack']:.1f} s, {c['searches']} searches {c['search']:.1f} s, "
+                     f"marking space {c['halo']:.1f} s, looking for conflicts {c['conflicts']:.1f} s")
             if not clashing and not narrow:
                 break
             if fewest is None or len(clashing) < fewest:
