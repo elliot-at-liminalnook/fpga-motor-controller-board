@@ -82,7 +82,12 @@ Cton  ton 0 1n ic=0
 
 * Off-timer. While q is low it charges 1 nF to 1 V in 300 ns, and stops
 * at 2 V. While q is high the capacitor is emptied.
-Boff  0 toff I = v(q) < 0.5 ? ( v(toff) < 2 ? 1n / {toffmin} : 0 ) : -v(toff) / 10
+* The charging current fades out between 1.9 V and 2 V rather than
+* stopping dead at 2 V. The capacitor starts at 2 V, and a current that
+* jumps there gave ngspice 47 no step it could take in the heavy-load run
+* ("Timestep too small ... boff", 2026-12-09). The timer is read at 1 V,
+* where the current is still whole, so the 300 ns is unchanged.
+Boff  0 toff I = v(q) < 0.5 ? 1n / {toffmin} * min(1, max(0, (2 - v(toff)) * 10)) : -v(toff) / 10
 Coff  toff 0 1n ic=2
 
 * The latch that remembers "on" or "off".

@@ -115,14 +115,22 @@ checks that the two channels are the same circuit and share no net of their own.
 
 | Block | Drawn | Notes |
 |---|---|---|
-| 1. Each channel's half-bridges, gate driver, amplifiers, filters, converters, trip gates | **yes, 2026-12-09: schematic only**, 220 parts, 149 nets | The filter settings now come from the converter's own pins. The pull resistors for a loading module are the old FPGA's values: not verified for this one |
+| 1. Each channel's half-bridges, gate driver, amplifiers, filters, converters, trip gates | **yes, 2026-12-09: schematic and simulation** (`sim/14_closed_loop`). 285 parts and 175 nets with blocks 5 and 6 | The filter settings now come from the converter's own pins. The pull resistors for a loading module are the old FPGA's values: not verified for this one |
 | 2. The module's socket, its supply, its programming header | no | Needs the connector's datasheet and footprint, and the module's current |
 | 3. Supplies (12 V, 5 V, 3.3 V) | no | The old ones were sized for the old FPGA |
 | 4. Battery entry: fuse, switch | no | |
-| 5. Trip comparators (overcurrent, over-voltage) for each channel | no | Kept by the owner, 2026-12-09 |
-| 6. Enable chain and watchdog | no | |
-| 7. CAN | no | Isolation is not decided |
-| 8. Position sensor port | no | Hall port and sensor supply select are not decided |
+| 5. Trip comparators (overcurrent, over-voltage) for each channel | **yes, 2026-12-09: schematic and simulation** | Kept by the owner, 2026-12-09. The overcurrent trip is exercised in simulation; the over-voltage trip is drawn and modelled but no run reaches it |
+| 6. Enable chain and watchdog | **yes, 2026-12-09: schematic and simulation** | One enable per channel, one watchdog and one stop line for the board (`decisions.md`, 36) |
+| 7. CAN | no | Claude's choice, to be confirmed: keep the isolator (`decisions.md`, 36). In simulation the frames go straight to the FPGA's pin |
+| 8. Position sensor port | no | Claude's choice, to be confirmed: one encoder port per channel, no Hall port, fixed 5 V (`decisions.md`, 36). In simulation the encoder goes straight to the FPGA's pins |
+
+**No board layout exists for the two-channel board.** Nothing of it has been placed or routed.
+
+What the simulation of 2026-12-09 cost the board: twelve 100 kΩ resistors, one across each filter switch, so that
+changing a filter setting does not trip the bridge (`sim/14_closed_loop/README.md`, finding 1). 285 parts, were 273.
+
+The FPGA design for this board is `fpga/dual/rtl`. It has been run as logic against the board and two motors. It has
+not been built for the FPGA: whether it fits and meets its clock is not known.
 
 No sums, no simulation and no board for any of it yet.
 

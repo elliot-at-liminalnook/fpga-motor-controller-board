@@ -33,6 +33,7 @@ SCH = KICAD / "channel.kicad_sch"
 NAME, PAPER = "channel", '"User" 3320 1060'
 FP_LIB = "${KIPRJMOD}/../channel.pretty"
 TITLES = {}                      # a heading for a group that has none below
+LOWER_TOP, FLAG_Y = 360, 560       # grid steps: where the lower groups start, and the row of power flags
 EXPECTED = lambda violation: False     # an ERC error that is known and counted apart (none on this board)  # noqa: E731
 COLUMNS = {"power": 0, "driver": 1, "sense": 2, "fpga": 3, "isolation": 0, "logic": 1, "usb": 4, "supply": 4, "entry": 5, "chopper": 5,
            "trip": 6, "encoder": 7, "sensors": 6,
@@ -52,7 +53,7 @@ def report(passed, text):
 def draw():
     sheet = schlib.Sheet(NAME, paper=PAPER)    # eleven columns since 2026-12-06 (eight until then)
     G = schlib.G
-    top = {g: (360 * G if g in LOWER else 30 * G) for g in COLUMNS}
+    top = {g: (LOWER_TOP * G if g in LOWER else 30 * G) for g in COLUMNS}
     cursor = {g: [40 * G + c * 230 * G, top[g], 0] for g, c in COLUMNS.items()}   # x of the column, next y, row height
     column_x = {g: 40 * G + c * 230 * G for g, c in COLUMNS.items()}
     for g in COLUMNS:
@@ -79,9 +80,9 @@ def draw():
         sheet.place(ref, lib_id, circuit.symbol(lib_id), px, py, nets, value, footprint, datasheet, {"Note": note} if note else None)
         cursor[group] = [x + wide, y, max(row, tall)]
     if "--extent" in sys.argv:
-        print({g: round((c[1] + c[2]) / G) for g, c in cursor.items()}, "in grid steps; lower groups start at 360")
+        print({g: round((c[1] + c[2]) / G) for g, c in cursor.items()}, f"in grid steps; lower groups start at {LOWER_TOP}")
     for i, net in enumerate(circuit.POWER_FLAGS):
-        sheet.power_flag(40 * G + i * 20 * G, 560 * G, net)
+        sheet.power_flag(40 * G + i * 20 * G, FLAG_Y * G, net)
     KICAD.mkdir(exist_ok=True)
     # Tell KiCad where the project's own footprints are (channel.pretty/, written by footprints.py), so that
     # opening the project, or the rule check, can find "channel:..." by name.

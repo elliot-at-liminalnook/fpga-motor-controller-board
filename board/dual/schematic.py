@@ -24,7 +24,8 @@ base = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(base)
 assert base.circuit is circuit
 
-base.NAME, base.PAPER = "dual", '"User" 2800 1060'
+base.NAME, base.PAPER = "dual", '"User" 2800 1300'
+base.LOWER_TOP, base.FLAG_Y = 460, 900        # the sensing group is 430 grid steps tall since the filter capacitors got their resistors
 base.KICAD, base.OUT = HERE / "kicad", HERE / "out"
 base.SCH = base.KICAD / "dual.kicad_sch"
 base.FP_LIB = "${KIPRJMOD}/../../channel/channel.pretty"

@@ -1,0 +1,118 @@
+"""Builds the closed-loop simulation and writes what the 'host computer' sends it. Used by run.py.
+
+build()      netlist.py writes the board, Verilator turns the FPGA design into C++, and both are compiled with sim.cpp.
+Scenario     a list of CAN FD frames (made by fpga/can/canfd_ref.py, the encoder that reproduces a commercial
+             interface's frames bit for bit) and of things that happen to the rig: a load, a short, a stop.
+"""
+import os
+import pathlib
+import shutil
+import subprocess
+import sys
+
+HERE = pathlib.Path(__file__).parent
+ROOT = HERE.parent.parent
+BUILD = HERE / "build"
+sys.path.insert(0, str(ROOT / "fpga" / "can"))
+import canfd_ref  # noqa: E402
+
+CLK = 36e6
+HALF = 900
+T_PWM = 2 * HALF / CLK
+FS_I = 165.0                      # A at the converter's full scale: 1.65 V / (gain 20 x 0.5 mohm)
+CPR = 8192
+RTL = [ROOT / "fpga" / "dual" / "rtl" / f for f in ("dual_top.v", "channel_core.v", "ads7038_link.v", "motion.v", "can_regs2.v")] + \
+      [ROOT / "fpga" / "trial" / "rtl" / f for f in ("pwm3.v", "foc_core.v", "quad_enc.v", "safety.v")] + [ROOT / "fpga" / "can" / "can_fd.v"]
+
+
+def verilator():
+    """Verilator, from the PATH or from the copy of Arch's package unpacked under the home folder (README.md says how)."""
+    found = shutil.which("verilator")
+    if found:
+        return [found], {}
+    home = pathlib.Path.home() / ".local" / "opt" / "arch-verilator" / "usr"
+    if (home / "bin" / "verilator").exists():
+        return [str(home / "bin" / "verilator")], {"VERILATOR_ROOT": str(home / "share" / "verilator")}
+    raise SystemExit("Verilator is not installed: `sudo pacman -S verilator`, or see sim/14_closed_loop/README.md")
+
+
+def build(quiet=True):
+    import netlist
+    BUILD.mkdir(exist_ok=True)
+    text, counts, digital = netlist.build()
+    gen = BUILD / "board_gen.hpp"
+    if not gen.exists() or gen.read_text() != text:
+        gen.write_text(text)
+    shutil.copy(ROOT / "fpga" / "trial" / "rtl" / "sin1024.hex", BUILD / "sin1024.hex")
+    cmd, env = verilator()
+    run = subprocess.run(cmd + ["--cc", "--exe", "--build", "-j", "8", "-O3", "--public-flat-rw", "-Wno-fatal", "--top-module", "dual_top",
+                                "-Mdir", str(BUILD / "obj"), "-CFLAGS", f"-O3 -march=native -std=c++17 -I{BUILD}", "-o", str(BUILD / "sim")]
+                         + [str(f) for f in RTL] + [str(HERE / "sim.cpp")], capture_output=True, text=True, env={**os.environ, **env})
+    if run.returncode != 0:
+        raise SystemExit("the build failed:\n" + (run.stdout + run.stderr)[-3000:])
+    return counts
+
+
+class Scenario:
+    FRAME = 4000                  # clocks kept for one frame: a 3-byte frame is about 2500 clocks, then the gap
+
+    def __init__(self, seconds):
+        self.total = int(seconds * CLK)
+        self.frames, self.events, self.next_free = [], [], 400      # the design holds itself in reset for 256 clocks
+
+    def write(self, t, channel, address, value):
+        """A register write to channel 1 or 2 (can_regs2.v), sent at t or as soon after as the bus is free."""
+        start = max(int(t * CLK), self.next_free)
+        value &= 0xFFFF
+        bits, _, _ = canfd_ref.frame_bits(0x100 + 16 * (channel - 1), 3, [0x80 | address, value >> 8, value & 0xFF], brs=0, ack=1)
+        levels = canfd_ref.samples(bits)
+        self.frames.append((start, (len(bits) - 9) * 36 + 20, "".join(map(str, levels))))
+        self.next_free = start + self.FRAME
+        return start / CLK
+
+    def heartbeats(self, until, every=2e-3):
+        """Fill the gaps with heartbeats to both channels, so neither sees the link as lost before `until`."""
+        taken = sorted(f[0] for f in self.frames)
+        t = 2e-4                  # not before the design is out of its own reset
+        while t < until:
+            for ch in (1, 2):
+                start = int(t * CLK) + (ch - 1) * self.FRAME
+                while any(abs(start - s) < self.FRAME for s in taken):
+                    start += self.FRAME
+                bits, _, _ = canfd_ref.frame_bits(0x100 + 16 * (ch - 1), 3, [0x85, 0, 0], brs=0, ack=1)
+                self.frames.append((start, (len(bits) - 9) * 36 + 20, "".join(map(str, canfd_ref.samples(bits)))))
+                taken.append(start)
+            t += every
+
+    def event(self, t, key, value):
+        self.events.append((int(t * CLK), key, value))
+
+    def run(self, name):
+        path = BUILD / f"{name}.scenario"
+        lines = [f"T {self.total}", "LOG 1800"]
+        lines += [f"F {s} {a} {b}" for s, a, b in sorted(self.frames)]
+        lines += [f"P {at} {k} {v!r}" for at, k, v in sorted(self.events)]
+        path.write_text("\n".join(lines) + "\n")
+        done = subprocess.run([str(BUILD / "sim"), str(path), str(BUILD / name)], cwd=BUILD, capture_output=True, text=True)
+        if done.returncode != 0:
+            raise SystemExit(f"the simulation failed: {done.stderr[-2000:]}")
+        return load(name)
+
+
+def load(name):
+    import numpy as np
+    data = np.genfromtxt(BUILD / f"{name}.csv", delimiter=",", names=True)
+    summary = {}
+    for line in (BUILD / f"{name}.summary").read_text().splitlines():
+        parts = line.split()
+        if parts[0] == "adc":
+            summary.setdefault("adc", {})[parts[1]] = dict(zip(parts[2::2], map(int, parts[3::2])))
+        else:
+            summary[parts[0]] = float(parts[1])
+    events = [(float(a), b, float(c)) for a, b, c in (line.split() for line in (BUILD / f"{name}.events").read_text().splitlines())]
+    return data, summary, events
+
+
+def amps(a):
+    """A current in amperes as the FPGA's Q15 number."""
+    return int(round(a / FS_I * 32768))

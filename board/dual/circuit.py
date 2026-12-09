@@ -158,12 +158,19 @@ def channel(n):
         C(sense, "1n", m(f"CURR_{p}"), "GND", note="always in: fast setting")
         part(sense, "U", by_number={"1": m(f"CURR_{p}"), "2": m(f"CF_{p}"), "4": m("CURR_FILTER"), "5": "+3V3", "3": "GND"}, note=f"current filter switch {p}", **switch)
         C(sense, "15n", m(f"CF_{p}"), "GND", note="switched in: slow setting")
+        # KEPT CHARGED. Without this resistor the 15 nF sits at 0 V while the switch is open, and closing the switch
+        # shares the 1 nF's charge with it: the filtered signal drops from 1.65 V to about 0.1 V for some tens of
+        # microseconds, which is below the overcurrent trip's lower threshold, so CHANGING THE FILTER TRIPPED THE
+        # BRIDGE. Found in the closed-loop simulation (sim/14_closed_loop), 2026-12-09. 100 kohm across the switch keeps
+        # the capacitor at the signal's average; against the filter's 1 kohm it changes the fast setting by 1 %.
+        R(sense, "100k", m(f"CURR_{p}"), m(f"CF_{p}"), note="keeps the switched capacitor charged")
         C(sense, "100n", "+3V3", "GND", note="decoupling")
         R(sense, "41.2k", m(f"MOT_{p}"), m(f"SENS_MID_{p}"), note="phase voltage divider, upper 1")
         R(sense, "41.2k", m(f"SENS_MID_{p}"), m(f"SENS_{p}"), note="phase voltage divider, upper 2")
         R(sense, "3.3k", m(f"SENS_{p}"), "GND", note="phase voltage divider, lower")
         C(sense, "100n", m(f"SENS_{p}"), m(f"PF_{p}"), note="phase filter capacitor, switched")
         part(sense, "U", by_number={"1": m(f"PF_{p}"), "2": "GND", "4": m("PHASE_FILTER"), "5": "+3V3", "3": "GND"}, note=f"phase filter switch {p}", **switch)
+        R(sense, "100k", m(f"PF_{p}"), "GND", note="keeps the switched capacitor charged")      # as the current filter's, above
         C(sense, "100n", "+3V3", "GND", note="decoupling")
     # The bus voltage is read by EACH channel, though there is one bus: each channel's converters then still sample the
     # bus at the same instant as its own phase C current, and neither channel's readings wait on the other's bus.

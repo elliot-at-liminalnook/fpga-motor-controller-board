@@ -4,6 +4,7 @@ __pycache__/
 *.lck
 fp-info-cache
 sim/*/out/
+sim/*/build/
 board/*/out/
 *.kicad_prl
 docs/reference/trampa_mkvi/

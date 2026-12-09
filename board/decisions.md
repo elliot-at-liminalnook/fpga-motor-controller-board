@@ -897,3 +897,64 @@ in this entry; nothing built.
 
 What these cost: 57 more parts (520, were 463). No board area. Every mounting hole is a hole in all four layers'
 copper, 7.2 mm across.
+
+## 36. The two-channel board and its closed-loop simulation: Claude's choices, for the owner to confirm (2026-12-09)
+
+- **Asked for by the owner, 2026-12-09:** "make all the decisions you need to in order to get a working board up
+  and validated with validated FPGA code ... without asking me any more questions. Just keep track of your
+  decisions as you go."
+- **What to take away:** every choice below is Claude's, made so the work could go on. None is the owner's yet. The
+  owner's own choices of the same day (six switch commands, two channels to a module, a separate hardware trip) are
+  in `features.md`.
+- **Where it got to:** the FPGA design controls two simulated motors through the simulated board
+  (`sim/14_closed_loop`). The board is not finished: four blocks are not drawn and nothing is laid out. See the end.
+
+### The board (`dual/circuit.py`)
+
+| | Choice | Why this one | What else was possible |
+|---|---|---|---|
+| a | Each channel has its own enable from the FPGA and its own trip latch. The board has one watchdog and one stop line | A fault on one motor should not stop the other. A dead FPGA or a pulled stop line should stop both. | One enable for both: two fewer gates, and one motor's fault stops both. |
+| b | The 15 ms "logic side lost" timer of the old board is dropped | The FPGA is on the battery side now, so there is no logic side to lose. A lost CAN link is seen by the FPGA (10 ms) and it ramps down. | Keep it, fed from the isolator's far side. |
+| c | The over-voltage trip compares each channel's own bus reading with 2.321 V (10 kΩ and 23.7 kΩ from 3.3 V): 60.3 V | It reuses the divider the converter already reads. No reference for 60.3 V beyond lesson 13's ladder, design decision. | A separate divider, as the old board. |
+| d | The gate driver is left at its reset settings, its SPI unused, its chip select held high | Six commands, the default mode, need no setting. Two fewer shared wires to get wrong. | Use SPI to set drive strength and read faults. Its fault pin is still read. |
+| e | The second converter's pins 5 and 6 are left open | The two converters share data-in and chip select, so the write that makes pins 5 and 6 outputs on the first does so on the second. Tied to anything, they would fight it. | Separate chip selects: two more FPGA pins per channel. |
+| f | **100 kΩ across each filter switch** (12 resistors) | Without it, changing the current filter while running tripped the bridge: `sim/14_closed_loop/README.md`, finding 1. | Only change filters while stopped, and clear the trip after. Leaves a trap for whoever writes the host. |
+| g | No reverse-battery protection is drawn | Not decided. The old board's is sized for one channel. | The old board's circuit, with a larger MOSFET. |
+| h | CAN keeps its isolator (not drawn yet) | The robot's wiring joins many boards; a ground shared through CAN at 100 A is a known way to lose a transceiver. | No isolator: three parts fewer, cheaper. |
+| i | One encoder port per channel; no Hall port; the sensor supply fixed at 5 V (not drawn yet) | The simulation uses an encoder. Hall sensors and a 3.3 V option can be added when a motor needs them. | Both, as the old board. |
+
+### The FPGA design (`fpga/dual/rtl`)
+
+| | Choice | Why this one | What else was possible |
+|---|---|---|---|
+| j | One design, two copies of the channel, CAN identifiers 0x100 and 0x110 | The channels are the same circuit. | Two FPGAs' worth of separate code. |
+| k | The loop waits 1.2 ms after enabling the gate driver | Its datasheet allows 1 ms to wake (SLVSDY6A p12). Finding 2. | Read the driver's fault pin as "ready". It does not mean that. |
+| l | Currents are read 58 clocks (1.6 µs) after the middle of the PWM period | Driver 0.2 µs, amplifier 0.4 µs, fast filter 1.0 µs. Finding 4. Right for the fast filter setting only. | A second figure for the slow setting. |
+| m | The sensor-sum check waits 16 PWM periods (0.8 ms) | Phase C is read 5.3 µs after A and B. Finding 3. The hardware trip still acts in 2 µs. | Read C at the same instant: a third converter per channel. |
+| n | Outer loop: once per 20 PWM periods (1 ms). Torque, speed (with a sum) and position (without one) | The simplest three that show end-to-end control. Formats and gains are first choices. | Run every period; add a sum to position; feed-forward. |
+| o | The speed loop's sum stops while the output is at its limit | Finding 5. | Back-calculation. More code, little gain here. |
+| p | New registers: 6 (filters, mode), 7 (target), 12 and 13 (gains); 14 and 15 read speed and position | Added to the existing register block. | A new message type. |
+| q | The trip latch is cleared by the FPGA: once after reset, and on "clear faults" | The latch powers up in an unknown state. | A power-on reset part. |
+
+### The simulation (`sim/14_closed_loop`)
+
+| | Choice | Why this one | What else was possible |
+|---|---|---|---|
+| r | Verilator compiles the Verilog to C++ | Open source, in Arch's archive, and the owner asked for Verilog compiled to C. | Icarus: much slower. |
+| s | Verilator is unpacked from Arch's own package under `~/.local/opt/arch-verilator` | Installing it needs a password. The package's signature was checked. It is the distribution's own, so no permission was asked. | Wait for the owner to install it. |
+| t | The circuit solver is this project's own (`sim.cpp`), with ngspice as its referee | It steps in lock with the FPGA's clock, 36 million steps a second of board time, in constant memory. ngspice in that role keeps every time point. The two agree within 0.03 % on the board's circuit. | ngspice in the loop. |
+| u | Chips are small models from datasheet figures; MOSFETs are a resistance that is on or off, with a diode | Enough for control and protection timing. Not enough for switching loss or ringing: lessons 1, 2 and 8 cover those. | Makers' SPICE models: not open, and too slow. |
+| v | Rotor inertia 1e-4 kg·m², friction 1e-4 N·m·s/rad | Assumed. The maker gives neither. The checks compare against hand sums using the same figures, so a wrong figure does not hide a fault in the loop. | Measure a motor. |
+| w | The sensor is taken as lined up with the magnets at power-up | Finding the rotor is its own piece of work. | Write the alignment step first. |
+| x | The fault is a wire joined through 10 mΩ and 2 µH of cable | With no inductance the current passes any limit before a 2 µs trip. That case is listed as not covered. | |
+| y | The 3.3 V rail is ideal, and CAN and the encoder go straight to the FPGA's pins | Those blocks are not drawn. | |
+
+### Not reached
+
+- **Blocks 2, 3, 4, 7 and 8 of the board are not drawn:** the module's socket and programming header, the
+  supplies, the battery entry, CAN, the sensor port. 36 nets wait for them.
+- **No layout.** Nothing of the two-channel board is placed or routed. The single-channel board's routing run
+  stalled on 2026-12-09 and its cause was not found.
+- **The design has not been built for the FPGA.** yosys and nextpnr are not on this machine, so fit and timing on
+  the Tang Primer 25K are unknown. The module's clock and the step to 36 MHz are not written.
+- **Nothing here has been sent anywhere.** Fabrication waits for the owner's review, as always.

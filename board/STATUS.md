@@ -8,6 +8,23 @@ in [features.md](features.md); choices made without asking are in
 
 Updated 2026-12-09: the audit fixes of 2026-12-06, and where the board file stands. Before that, on 2026-11-30: Infineon MOSFETs, and the board figures below from layout run 8. Before that, on 2026-11-29: every remaining feature is on the board, and the FPGA is an ECP5 (decisions.md, 33). Before that, on 2026-11-28: the channel's own FPGA, on the battery side, with CAN FD across one isolator, and a USB-C socket that powers the logic and writes the FPGA's flash.
 
+## The two-channel board (2026-12-09)
+
+A second, smaller design was started on 2026-12-09: two motor channels and a plug-in FPGA module
+([features.md](features.md), "How far the cut-down board is drawn"). **It is a partial schematic and a simulation.
+It has no layout.**
+
+| | |
+|---|---|
+| Drawn | each channel's bridges, driver, sensing, trip and enable gates; the watchdog. 285 parts, 175 nets |
+| Not drawn | the module's socket, supplies, battery entry, CAN, sensor port. 36 nets wait for them |
+| Checked by | `dual/check.py`: rule check, round trip, both channels alike, no shared nets |
+| Simulated | `sim/14_closed_loop`: the FPGA's own code controls two motors through this circuit. It found five faults, all fixed |
+| FPGA code | `fpga/dual/rtl`. Run as logic only. Not built for the FPGA: fit and timing unknown |
+| Choices made without asking | [decisions.md](decisions.md), 36 |
+
+The rest of this file is about the single-channel board.
+
 ## Where it stands (2026-12-09)
 
 **The board is not finished and not ready to build.** The circuit has
