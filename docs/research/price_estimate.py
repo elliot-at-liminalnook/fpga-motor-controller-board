@@ -29,7 +29,7 @@ import circuit  # noqa: E402
 PRICES = json.loads((HERE / "price-estimate" / "lcsc-prices.json").read_text())
 KICAD_FOOTPRINTS = pathlib.Path("/usr/share/kicad/footprints")
 BOARDS = 5
-RECORDED_PARTS = 230.25          # $ per board, as written in price-estimate.md
+RECORDED_PARTS = 231.96          # $ per board, as written in price-estimate.md (230.25 until the audit fixes of 2026-12-06)
 
 ok = True
 
@@ -58,7 +58,9 @@ CHIP = {"LFE5U-45F-6BG256C": "LFE5U-45F-6BG256C", "DRV8353RS": "DRV8353RSRGZR", 
         "SN74LVC1G32DBVR": "SN74LVC1G32DBVR", "SN74LVC1G74DCTR": "SN74LVC1G74DCTR", "SN74LVC1G123DCTR": "SN74LVC1G123DCTR",
         "SN74LVC2G08DCTR": "SN74LVC2G08DCTR", "24AA025E48T-E/OT": "24AA025E48T-E/OT", "W25Q32JVSSIQ": "W25Q32JVSSIQ",
         "MBRA1H100T3G 100V 1A": "MBRA1H100T3G", "SMBJ58A": "SMBJ58A", "0456050.DRSDE 50A 80VDC": "0456050.DRSDE",
-        "CSS2H-2512R-L500F 0.5m 1%": "CSS2H-2512R-L500F", "USB4105-GF-A": "USB4105-GF-A", "10k NTC": "NCP18XH103F03RB"}
+        "CSS2H-2512R-L500F 0.5m 1%": "CSS2H-2512R-L500F", "USB4105-GF-A": "USB4105-GF-A", "10k NTC": "NCP18XH103F03RB",
+        # added with the audit fixes of 2026-12-06 (prices read that day); ",215" is Nexperia's reel of 3,000
+        "BAS16": "BAS16", "BZX84-C15": "BZX84-C15,215", "BZX84-C5V1": "BZX84-C5V1,215", "SMBJ5.0A": "SMBJ5.0A"}
 GUESS = {"EEHZS1K101UP": (3.00, "Panasonic hybrid 100 uF 80 V: NOT AT LCSC; $3 is a placeholder, not read"),
          "ICM-42688-P": (10.00, "motion sensor: LCSC offers only a 5,000 reel; $10 is a placeholder, not read"),
          "pin header": (0.10, "placeholder $0.10 per header, not read")}
@@ -126,8 +128,9 @@ smt_joints = hand_joints = xray = 0
 kinds = set()
 for _, ref, lib, value, footprint, nets, _, note in circuit.PARTS:
     name = footprint.split(":")[1]
-    if "SolderWire" in name or "SolderJumper" in name:
-        continue                                     # wire pads and solder jumpers: bare copper, nothing to buy or place
+    if any(k in name for k in ("SolderWire", "SolderJumper", "MountingHole", "Fiducial", "TestPoint")):
+        continue                                     # wire pads, solder jumpers and (since 2026-12-06) mounting holes,
+                                                     # alignment marks and test points: bare board, nothing to buy or place
     pads = footprint_pads(footprint)
     leadless = any(k in name for k in LEADLESS)
     smt_joints += sum(1 for number, kind in pads if kind == "smd" and number)
@@ -171,9 +174,10 @@ fees = {
 for k, v in fees.items():
     print(f"        {k:44s} ${v:7.2f}")
 assembly_jlc = sum(fees.values())
-hand = 25.56 + 8.21 + 1644 * 5 * 0.0016 + 36 * 5 * 0.0164 + 3.58 + 125 * 1.53 + 60 * 0.49 + (0.50 + 0.00003 * 270) + 0.45 + 16.42
+# the counts typed here are those of 2026-12-06 (1,644 joints, 36 by hand and 125 kinds before the audit fixes)
+hand = 25.56 + 8.21 + 1738 * 5 * 0.0016 + 26 * 5 * 0.0164 + 3.58 + 133 * 1.53 + 60 * 0.49 + (0.50 + 0.00003 * 270) + 0.45 + 16.42
 report(abs(assembly_jlc - hand) < 0.01 and 51 <= xray * BOARDS <= 200 and area_cm2 <= 650,
-       f"by hand: 25.56 + 8.21 + 1644 x 5 x 0.0016 + 36 x 5 x 0.0164 + 3.58 + 125 x 1.53 + 60 x 0.49 + 0.51 + 0.45 + 16.42 = ${hand:.2f}; "
+       f"by hand: 25.56 + 8.21 + 1738 x 5 x 0.0016 + 26 x 5 x 0.0164 + 3.58 + 133 x 1.53 + 60 x 0.49 + 0.51 + 0.45 + 16.42 = ${hand:.2f}; "
        f"computed ${assembly_jlc:.2f} (the large-board fee starts above 650 cm2; this board is {area_cm2:.0f})")
 
 print("3. Five boards, all told")
@@ -184,6 +188,7 @@ QUOTED = {
                    assembly=assembly_jlc, shipping=35.0),   # shipping: about, for this weight (the page showed $25.51 for a light board)
     "PCBWay": dict(board=372.15,      # pcbway.com/orderonline.aspx, 2026-11-29: 4 layers, 3/3 mil (the FPGA's 0.1 mm), 0.2 mm holes, ENIG, 5 pcs
                    assembly=393.80,   # pcbway.com/quotesmt.aspx, 2026-11-30: turnkey, 5 pcs, 129 kinds, 446 SMD parts, 6 BGA/QFP, 5 THT
+                                      # NOT read again after the audit fixes of 2026-12-06, which added 8 kinds of part
                    shipping=0.0),     # $28.95, shown offset by an assembly discount of the same
     "MacroFab": dict(board=740.38,    # factory.macrofab.com/quick_quote, 2026-11-29: 4 layers, Extended (3 mil), Extended drill, 5 pcs, 33 days
                      assembly=None, shipping=None),   # labour and shipping need the design uploaded: not priced

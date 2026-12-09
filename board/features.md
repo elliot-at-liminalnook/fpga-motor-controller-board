@@ -43,6 +43,25 @@ routing and checks as STATUS.md says), sums from datasheet figures in channel/bl
 not built.** Not done: spin to start (MkVI 5); the board measuring the motor (row A) needs only code, which is not written.
 Row J (which wheel motor) is not a board feature and stays open.
 
+## Changed on 2026-12-06: the audit's fixes
+
+An audit on 2026-12-06 ([reviews/full-audit-2026-12-06.md](reviews/full-audit-2026-12-06.md)) found faults in several
+of these features as drawn, and the owner asked for all of them to be fixed
+([reviews/audit-fixes-2026-12-06.md](reviews/audit-fixes-2026-12-06.md); the choices are Claude's, in decisions.md, 35).
+**No feature was added or taken away.** What changed in how far each has got:
+
+- **Power button (MkVI 5):** now also simulated (lesson [12](../sim/12_power_on)). As drawn before, it could not
+  switch the board on.
+- **Overcurrent trip (row 7), brake resistor:** a hardware over-voltage trip was added to the same latch, and the
+  trip now takes the switch commands low directly. Simulated in lesson [13](../sim/13_overvoltage_ladder).
+- **Bus and phase voltage sensing (row 5):** reads to 85.7 V, was 59.3 V.
+- **Hall sensor input (row 9):** safe with a 5 V sensor. The FPGA's three Hall nets are now inverted.
+- **CAN (row R):** keyed connectors.
+
+What the fixes cost: 57 parts (520, were 463); six mounting holes, each a 7.2 mm hole in the copper of all four
+layers; no board area. Reached: schematic (passes), sums and tests (pass), board placed. Routing and the board's
+checks are as STATUS.md says.
+
 ## Where the build stands
 
 A prototype of one channel exists as a schematic and a board: see

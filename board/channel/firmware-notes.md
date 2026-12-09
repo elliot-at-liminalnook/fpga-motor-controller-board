@@ -15,6 +15,24 @@ SBAS979C). **ISO** is the isolators' (ISO776x, SLLSER1H).
 means the gate driver chip, which turns the FPGA's six switch commands
 into gate voltages for the six MOSFETs.
 
+## 0a. Since 2026-12-06: what the audit's fixes change for the logic
+
+The circuit changed on 2026-12-06 (../decisions.md, 35; ../reviews/audit-fixes-2026-12-06.md). **Where this section
+and a later one disagree, this one is right.** The later sections have not all been rewritten.
+
+| What changed | What the logic must now do | Source |
+|---|---|---|
+| **The Hall lines are inverted.** Each passes a Schmitt inverter; the FPGA's nets are `HALL_A_N`, `HALL_B_N`, `HALL_C_N` | Read a LOW as "the sensor's line is high". An unplugged sensor's line is pulled high, so it reads LOW on all three | circuit.py, "THE HALL SENSORS" |
+| **Bus and phase voltage scale.** The dividers are 82.4 kΩ over 3.3 kΩ, were 56 kΩ over 3.3 kΩ | One count is 20.9 mV on the wire (was 14.5 mV); full scale is 85.7 V (was 59.3 V). Every voltage limit held in counts must be worked out again | blocks.py 7b |
+| **A hardware over-voltage trip at 60.3 V** (58.9 to 62.0 V as the rail moves) sets the same latch as the overcurrent trip | `TRIP` high can now mean over-voltage. Tell them apart by the bus reading at that moment. Clear it the same way: a rising edge on `TRIP_RESET`. The "68 V stop" proposed in section 4 is replaced by this | circuit.py, "THE HARDWARE OVER-VOLTAGE TRIP"; lesson 13 |
+| **A trip takes the six switch commands low in hardware**, through AND gates with `TRIP_OK` | While `TRIP` is high the FPGA's commands reach nothing. After clearing the latch, start from all six low | circuit.py, "THE TRIP GATES" |
+| **ENABLE still falls on a trip, a USB plug-in, a stop and a watchdog time-out**, and that resets every driver register | As before: after ANY fall of ENABLE, write the driver's registers again before switching (section 3) | DRV8353 p53 |
+| **The converters' reference is filtered** through 2.2 Ω | Zero-current readings sit about 0.12 A off. Measure the zero with the bridge off at every start and subtract it (section 5, "Calibration") | blocks.py 7e |
+| **The battery current monitor (IMON) is not to be trusted while braking.** TI does not say what it reads with the current reversed | Use IMON for motoring current only. For braking, sum the phase currents | circuit.py, "BRAKING CURRENT" |
+| **The power button must be held until the FPGA has loaded**, about 4.1 s at the flash clock the ECP5 starts with | Raise `POWER_HOLD` as the first thing the design does. Ask for a faster flash clock in the design file's header if 4 s is too long (not tried) | lesson 12 |
+| **The bridge's 12 MHz oscillator is silent on battery power** | Nothing: the FPGA has its own oscillator | circuit.py, the USB block |
+| **Finer current steps** | The converters can average several samples themselves (ADS7038 p1). One count is still 80.6 mA; gain 20 stays because the trip levels must fit the amplifier's swing | blocks.py 7f |
+
 ## 0. Since 2026-11-29: what the FPGA must now also do
 
 The channel board carries every feature since 2026-11-29 (../decisions.md, 33), and its FPGA is an ECP5. Sections 2 and
@@ -486,7 +504,7 @@ The rest of this subsection is for the old low-side shunts:
 | A gate that does not move within TDRIVE (2000 ns) | Reported as a fault | Lesson 08, "Recommended settings"; DRV page 37 |
 | Power side dead | nFAULT_F reads LOW at the FPGA | Decision 19 |
 | RUN (the stop line) low or its cable broken | ENABLE forced low whatever the FPGA does; driver asleep within 1 ms; the motor coasts, it is not braked. **Proposal: the gate is on the appendage board, which does not exist yet** | architecture.md, section 6; DRV page 12 |
-| Bus over 68 V | A comparator pulls the stop line. **Proposal, no part chosen** | architecture.md, section 3 |
+| Bus over 60.3 V | A comparator sets the trip latch: the six switch commands and ENABLE go low until the logic clears it. On the board since 2026-12-06 (it was a proposal at 68 V with no part) | circuit.py; blocks.py 7a; lesson 13 |
 | A USB cable plugged into the board's socket (since 2026-11-28) | ENABLE forced low whatever the FPGA does, for as long as the cable brings 5 V. **The FPGA has no pin that tells it so:** it sees the driver asleep and cannot tell why. The 3.3 V rail is then fed from the cable, so the FPGA, the converters and the amplifiers run with or without a battery | Decision 32; `failsafe.py`, case 6; `circuit.py`, "THE LOCK-OUT" |
 
 ### What only the logic can do

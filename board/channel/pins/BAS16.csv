@@ -1,0 +1,5 @@
+# Nexperia BAS16, 3-pin SOT23 (TO-236AB). Source: Nexperia "BAS16 series" product data sheet (BAS16_SER), Table 3 "Pinning" on page 2: pin 1 anode, pin 2 not connected, pin 3 cathode.
+# number,name,type
+1,A,passive
+2,NC,nc
+3,K,passive

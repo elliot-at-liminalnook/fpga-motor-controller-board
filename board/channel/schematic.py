@@ -29,9 +29,11 @@ KICAD = HERE / "kicad"
 OUT = HERE / "out"
 SCH = KICAD / "channel.kicad_sch"
 COLUMNS = {"power": 0, "driver": 1, "sense": 2, "fpga": 3, "isolation": 0, "logic": 1, "usb": 4, "supply": 4, "entry": 5, "chopper": 5,
-           "trip": 6, "encoder": 7, "sensors": 6}
+           "trip": 6, "encoder": 7, "sensors": 6,
+           # the audit fixes (2026-12-06): their own columns at the right, so that nothing drawn before them moves
+           "sense2": 8, "tripgate": 8, "hall": 9, "mech": 10, "test": 10}
 # Since 2026-11-29 the sheet is eight columns wide (the full-feature blocks), on a user-sized sheet.
-LOWER = {"isolation", "logic", "supply", "chopper", "sensors"}  # these start half-way down their column, under the power stage, the driver and the FPGA block
+LOWER = {"isolation", "logic", "supply", "chopper", "sensors", "tripgate", "test"}   # (a column holds one upper and one lower group at most: two in the same half would be drawn on top of each other)  # these start half-way down their column, under the power stage, the driver and the FPGA block
 ok = True
 
 
@@ -42,7 +44,7 @@ def report(passed, text):
 
 
 def draw():
-    sheet = schlib.Sheet("channel", paper='"User" 2420 1060')
+    sheet = schlib.Sheet("channel", paper='"User" 3320 1060')    # eleven columns since 2026-12-06 (eight until then)
     G = schlib.G
     top = {g: (360 * G if g in LOWER else 30 * G) for g in COLUMNS}
     cursor = {g: [40 * G + c * 230 * G, top[g], 0] for g, c in COLUMNS.items()}   # x of the column, next y, row height
@@ -54,12 +56,15 @@ def draw():
                                                   "usb": "USB: SOCKET, BRIDGE TO THE FPGA'S JTAG, LOCK-OUT (BATTERY SIDE)", "supply": "SUPPLIES: 12 V, 5 V, 3.3 V, 1.1 V, 2.5 V, SENSOR SUPPLY",
                                                   "entry": "BATTERY ENTRY: FUSE, SWITCH, REVERSE PROTECTION, POWER BUTTON", "chopper": "BRAKE RESISTOR AND HOLDING BRAKE",
                                                   "trip": "HARDWARE OVERCURRENT TRIP", "encoder": "ENCODERS, HALL SENSORS, LIMIT SWITCHES",
-                                                  "sensors": "FORCE, MOTION, IDENTITY"}[g], 4.0)
+                                                  "sensors": "FORCE, MOTION, IDENTITY",
+                                                  "sense2": "AUDIT FIXES: DIVIDERS, CONVERTER REFERENCE FILTER", "tripgate": "AUDIT FIXES: TRIP GATES ON THE SWITCH COMMANDS",
+                                                  "hall": "AUDIT FIXES: HALL LINE INVERTERS", "mech": "MOUNTING HOLES, ALIGNMENT MARKS",
+                                                  "test": "TEST POINTS"}[g], 4.0)
     for group, ref, lib_id, value, footprint, nets, datasheet, note in circuit.PARTS:
         pins = schlib.symbol_pins(circuit.symbol(lib_id), lib_id.split(":")[1])
         units = len({u for u, *_ in pins if u > 0}) or 1
-        tall = max(abs(p[4]) for p in pins) * 2 + 16 * G
-        wide = (max(abs(p[3]) for p in pins) * 2 + 34 * G) + (units - 1) * 40 * G
+        tall = max((abs(p[4]) for p in pins), default=4 * G) * 2 + 16 * G        # (default: a mounting hole or a mark has no pins)
+        wide = (max((abs(p[3]) for p in pins), default=4 * G) * 2 + 34 * G) + (units - 1) * 40 * G
         x, y, row = cursor[group]
         if x + wide > column_x[group] + 220 * G:            # next row of this column
             x, y, row = column_x[group], y + row, 0

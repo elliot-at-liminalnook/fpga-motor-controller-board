@@ -17,6 +17,12 @@ out the crowding where current leaves a pad or a group of vias. The narrowest cu
 In particular, where an island is made wider on one side to pass a group of vias, the whole extra width is
 counted, although the current has to turn sideways to use it.
 
+Since 2026-12-06 (audit 2.2 and 3): the loop is followed all the way round. Until then it began at VBUS and ended at the
+ground layer, as if the battery's pads were still beside the bridge; since 2026-11-29 the fuse, the battery's shunt, its
+switch and the reverse-battery MOSFET stand between, and none of their copper was measured. One link was even measured
+backwards and printed a NEGATIVE resistance under a PASS. Now every link's length, copper and resistance must be
+positive or the line fails, and the battery entry's four copper areas, its vias and the fuse's heat are in the sum.
+
 Assumed, with NO source read (the fabricators' pages were not read for this):
   - outer copper 35 um ("1 oz"); inner copper taken as 17.5 um, because inner layers are often thinner;
   - via wall plating 25 um, as in thermal.py; every via counted over the full 1.6 mm, which is too long for
@@ -40,6 +46,10 @@ THICK = {"F.Cu": T_OUTER, "B.Cu": T_OUTER, "In1.Cu": T_INNER, "In2.Cu": T_INNER}
 PLATING, VIA_DRILL, BOARD_THICK = 25e-6, 0.3e-3, 1.6e-3      # m                                    [assumed, as thermal.py]
 R_ON_HOT = 2.7e-3 * 1.65                 # ohm, MOSFET at 125 C: IPB027N10N5, data sheet Rev. 2.4 pages 4 and 8 (max curve), as thermal.py
 R_SHUNT = 0.5e-3                         # ohm, the value in circuit.py
+R_SWITCH = 2.0e-3                        # ohm, the battery switch: IPB020N10N5LF, most, at 10 V and 25 C (Infineon Rev. 2.1 p4). Its rise with heat was not read: taken cold
+R_FUSE_COLD, FUSE_DROP = 1.05e-3, 0.115  # ohm cold; V across it at its rated 50 A (Littelfuse 456SDE p1)
+FUSE_BODY_LIMIT, FRAME = 90.0, 60.0      # deg C: Littelfuse's limit for the fuse body (p3); the frame's temperature, as blocks.py takes the surround
+ENTRY_LEAST = 20.0                       # mm of copper, both faces together, on the narrowest cut of the battery's own path  [design decision: 10 mm a face]
 # The way heat leaves, as thermal.py has it: the back of the board is pressed on the robot's frame through a
 # soft insulating pad. Copper on the back loses heat through the pad only; copper on the front or inside has
 # the board's glass-epoxy to cross first (counted at the full 1.6 mm for all of it, on the safe side).
@@ -210,6 +220,10 @@ rows = []           # (link, ohm, worst cut text, rise at 30, rise at 60) for th
 
 def copper_link(name, net, layers, flow, start, end, lo, hi):
     r, area, at, widths, length = link(net, layers, flow, start, end, lo, hi)
+    if not (length > 0 and area > 0 and 0 < r < float("inf")):
+        # (2026-12-06: a link measured backwards, or through no copper, used to print a negative or infinite figure and pass)
+        report(False, f"{name}: measured {length:.1f} mm long, {area:.3f} mm2, {r * 1e3:.2f} mOhm: a link must have a positive length, copper and resistance")
+        return r, area, widths, 0.0, 0.0
     r30, r60 = (rise(a, area, layers, abs(length)) for a in (30.0, 60.0))
     cut = ", ".join(f"{w:.1f} mm on {layer}" for layer, w in widths.items())
     print(f"        {name}: {abs(length):.1f} mm long, narrowest cut at {'x' if flow == 'x' else 'y'} = {at:.1f}: {cut} = {area:.3f} mm2")
@@ -233,9 +247,87 @@ report(abs(R_VIA * 1e3 - RHO * 1.6e-3 / 0.0216e-6 * 1e3) < 0.02, f"via wall area
 necks, fails, islands, counts = {}, [], {}, {}
 
 
-def vias_in(net, box, margin=0.0):
+def vias_of(net, box, margin=0.0):
     x0, y0, x1, y1 = box
     return [v for v in VIAS if v.GetNetname() == net and x0 - margin <= mm(v.GetPosition().x) <= x1 + margin and y0 - margin <= mm(v.GetPosition().y) <= y1 + margin]
+
+
+def filled_area(net, layer):
+    """mm2 of filled copper of one net on one layer."""
+    lid = board.GetLayerID(layer)
+    return sum(z.GetFilledPolysList(lid).Area() / 1e12 for z in board.Zones() if z.GetNetname() == net and z.IsOnLayer(lid) and not z.GetIsRuleArea())
+
+
+# ---- the battery entry: + pad, fuse, shunt, switch; and on the way back the reverse-battery MOSFET and the - pad
+print("        The battery entry (the same for every phase)")
+fuse = next(f for f in board.GetFootprints() if f.GetValue().startswith("0456050"))
+entry_shunt = next(f for f in board.GetFootprints() if "0.5m" in f.GetValue() and any(p.GetNetname() == "BATT_F" for p in f.Pads()))
+switch = by_value("IPB020N10N5LF")
+reverse = next(f for f in board.GetFootprints() if f.GetValue() == "IPB027N10N5" and any(p.GetNetname() == "BATT_N" for p in f.Pads()))
+entry_total, entry_necks = 0.0, {}
+spans = {  # net: (the pad the current leaves, the pad it arrives at); every one of these runs up or down the board
+    "BATT_P": (pad_box(plus), pad_box(big_pad(fuse, "BATT_P"))), "BATT_F": (pad_box(big_pad(fuse, "BATT_F")), pad_box(big_pad(entry_shunt, "BATT_F"))),
+    "BATT_S": (pad_box(big_pad(entry_shunt, "BATT_S")), pad_box(big_pad(switch, "BATT_S"))),
+    "BATT_N": (pad_box(big_pad(reverse, "BATT_N")), pad_box(minus))}
+for net, (a, b) in spans.items():
+    first, second = (a, b) if a[1] < b[1] else (b, a)                 # the upper pad, the lower pad
+    x0, x1 = min(a[0], b[0]) - 12.0, max(a[2], b[2]) + 12.0
+    if second[1] - first[3] > STEP:
+        r, area, widths, *_ = copper_link(f"{net}, pad to pad (front and back)", net, ["F.Cu", "B.Cu"], "y", first[3], second[1], x0, x1)
+        entry_total += r
+        entry_necks[net] = sum(widths.values())
+    else:
+        print(f"        {net}: the two pads are less than {STEP} mm apart along the board: no copper between them to measure")
+    between = vias_of(net, (x0, min(a[1], b[1]), x1, max(a[3], b[3])))
+    joined = sum(1 for v in between if touches(v, "F.Cu", extra=[a, b]) and touches(v, "B.Cu"))
+    print(f"        {net}: {len(between)} vias between its two faces, {joined} joined to copper on both")
+    entry_necks[net + " vias"] = joined
+print(f"        fuse: {R_FUSE_COLD * 1e3:.2f} mOhm cold -> {900 * R_FUSE_COLD:.2f} W at 30 A; battery shunt {R_SHUNT * 1e3:.1f} mOhm -> {900 * R_SHUNT:.2f} W; "
+      f"battery switch {R_SWITCH * 1e3:.1f} mOhm (cold) -> {900 * R_SWITCH:.1f} W; reverse-battery MOSFET, hot, {R_ON_HOT * 1e3:.1f} mOhm -> {900 * R_ON_HOT:.1f} W (switchheat.py deals with the two MOSFETs' heat)")
+narrow = {k: v for k, v in entry_necks.items() if not k.endswith("vias") and k != "BATT_N"}
+report(narrow and min(narrow.values()) >= ENTRY_LEAST and all(entry_necks.get(n + " vias", 0) >= 12 for n in ("BATT_P", "BATT_F", "BATT_S")),
+       "the battery's own path (BATT_P, BATT_F, BATT_S): narrowest copper, both faces together, mm: " + ", ".join(f"{k} {v:.1f}" for k, v in narrow.items())
+       + f" (at least {ENTRY_LEAST:.0f} asked for; 5.8 mm a face until 2026-12-06), and at least 12 vias between the faces of each: "
+       + ", ".join(f"{n} {entry_necks.get(n + ' vias', 0)}" for n in ("BATT_P", "BATT_F", "BATT_S")))
+# The fuse's heat. Half leaves at each end cap, into that end's copper: down through the board (glass-epoxy under the
+# front copper, and the vias beside it) to the back copper, and through the pad to the frame. Littelfuse gives the
+# 50 A rating on 25 mm of 6 oz copper, or wherever "the fuse body should not exceed 90 C" (456SDE p3).
+p_fuse = (30.0 / 50.0) ** 2 * 50.0 * FUSE_DROP
+ends = {}
+for net in ("BATT_P", "BATT_F"):
+    front, back = filled_area(net, "F.Cu"), filled_area(net, "B.Cu")
+    n = entry_necks.get(net + " vias", 0)
+    through_board = BOARD_PATH / (front * 1e-6) if front else float("inf")
+    through_vias = (BOARD_THICK / (K_COPPER * WALL)) / n if n else float("inf")
+    down = 1 / (1 / through_board + 1 / through_vias)
+    ends[net] = (front, back, n, down + (PAD_PATH / (back * 1e-6) if back else float("inf")))
+body = FRAME + max(p_fuse / 2 * e[3] for e in ends.values())
+one_via = BOARD_THICK / (K_COPPER * WALL)
+report(abs(one_via - 1.6e-3 / (390 * 0.0216e-6)) / one_via < 0.01 and body < FUSE_BODY_LIMIT,
+       f"fuse body at 30 A all day: (30/50)^2 x 50 A x 115 mV = {p_fuse:.2f} W, half into each end. One via carries heat as 1.6 mm / (390 W/m/K x 0.0216 mm2) = "
+       f"{1.6e-3 / (390 * 0.0216e-6):.0f} C/W. " + "; ".join(f"{net}: {e[0]:.0f} mm2 of front copper, {e[2]} vias, {e[1]:.0f} mm2 on the back: {e[3]:.1f} C/W to the frame"
+                                                             for net, e in ends.items())
+       + f". Body about {body:.0f} C with the frame at {FRAME:.0f} C, against Littelfuse's {FUSE_BODY_LIMIT:.0f} C. An estimate: the fuse's inside, the solder joints and "
+         f"the heat that spreads sideways in the copper are left out; the first two make it hotter, the last cooler")
+bottom_of_bridge = max(pad_box(big_pad(f, "VBUS"))[3] for f in board.GetFootprints() if f.GetValue() == "IPB027N10N5" and any(p.GetNetname() == "VBUS" for p in f.Pads())
+                       and any(p.GetNetname().startswith("PH_") for p in f.Pads()))
+source_top = min(pad_box(p)[1] for p in switch.Pads() if p.GetNetname() == "VBUS")
+if source_top - bottom_of_bridge > STEP:
+    r, *_ = copper_link("battery switch's source up to the bridge's supply band (VBUS, front and In2)", "VBUS", ["F.Cu", "In2.Cu"], "y", bottom_of_bridge, source_top, 0.5, 16.5)
+    entry_total += r
+# the reverse-battery MOSFET's source: from the ground layer up to its lead, through the vias round it (layout.py, source_field)
+rs = [pad_box(p) for p in reverse.Pads() if p.GetNetname() == "GND"]
+rbox = (min(b[0] for b in rs) - 5.0, min(b[1] for b in rs) - 5.0, max(b[2] for b in rs) + 5.0, max(b[3] for b in rs))
+up_vias = vias_of("GND", rbox)
+up_joined = sum(1 for v in up_vias if touches(v, "F.Cu", extra=rs) and touches(v, "In1.Cu"))
+entry_total += via_link("ground layer up to the reverse-battery MOSFET's source", up_vias, up_joined)
+report(up_joined >= 16, f"the reverse-battery MOSFET's source is joined to the ground layer by {up_joined} vias of {len(up_vias)} drawn (16 at least; "
+                        f"until 2026-12-06 it had one or two, the way every ground pad does, for the whole battery current)")
+entry_total += R_FUSE_COLD + R_SHUNT + R_SWITCH + R_ON_HOT
+print(f"        the battery entry, parts and copper together: {entry_total * 1e3:.2f} mOhm -> {900 * entry_total:.1f} W at 30 A, {3600 * entry_total:.1f} W at 60 A")
+
+
+vias_in = vias_of
 
 
 for phase in "ABC":
@@ -253,7 +345,9 @@ for phase in "ABC":
     sp, sm = pad_box(big_pad(shunt, f"PH_{phase}")), pad_box(big_pad(shunt, f"MOT_{phase}"))
     total = 0.0
     # 1. battery pad to this column: the front band and the In2 plane side by side
-    r, *_ = copper_link("battery + to the high-side drain (VBUS, front and In2)", "VBUS", ["F.Cu", "In2.Cu"], "x", pad_box(plus)[2], hd[0], 0.5, H - 0.5)
+    # (2026-12-06: from the right-hand edge of the strip that brings the supply up from the battery switch, x = 14, not from
+    # the battery's + pad, which since 2026-11-29 is at the bottom of the board behind the fuse and the switch)
+    r, *_ = copper_link("supply strip to the high-side drain (VBUS, front and In2)", "VBUS", ["F.Cu", "In2.Cu"], "x", 14.0, hd[0], 0.5, H - 0.5)
     total += r
     vias = vias_in("VBUS", hd)
     total += via_link("In2 up to the drain pad", vias, sum(1 for v in vias if touches(v, "In2.Cu")))
@@ -294,9 +388,14 @@ for phase in "ABC":
     joined_ground = sum(1 for v in ground if touches(v, "F.Cu", extra=src) and touches(v, "In1.Cu"))
     total += via_link("low-side source down to the ground layer", ground, joined_ground)
     counts[phase] = (joined_up, joined_down, joined_ground, len(up), len(down), len(ground))
-    r, *_ = copper_link("ground layer back to battery - (In1 only)", "GND", ["In1.Cu"], "x", pad_box(minus)[2], x - 3.6, 0.5, H - 0.5)
+    # (2026-12-06: down the board to the reverse-battery MOSFET's source, which is where the ground layer hands the current
+    # back to the battery since 2026-11-29. Until then this link ran "from the battery's - pad to this column" in x: the
+    # pad had moved to the right of column A, the length came out negative, and so did the resistance, under a PASS.)
+    rev_source = min(pad_box(p)[1] for p in reverse.Pads() if p.GetNetname() == "GND")
+    r, *_ = copper_link("ground layer down to the reverse-battery MOSFET (In1 only, the left 60 mm of the board)", "GND", ["In1.Cu"], "y", max(b[3] for b in src), rev_source, 0.5, 60.0)
     total += r
-    print(f"        copper and vias of the battery loop, without MOSFETs: {total * 1e3:.2f} mOhm -> {900 * total:.2f} W at 30 A, {3600 * total:.2f} W at 60 A")
+    print(f"        copper and vias of the battery loop, without MOSFETs or the battery entry: {total * 1e3:.2f} mOhm -> {900 * total:.2f} W at 30 A, {3600 * total:.2f} W at 60 A")
+    print(f"        with the battery entry: {(total + entry_total) * 1e3:.2f} mOhm")
 
 report(all(counts[p][:3] == KNOWN_VIAS[p] for p in "ABC"),
        "vias joined to copper at both ends, (into the shunt, out of the shunt, low-side source to ground) per phase: "

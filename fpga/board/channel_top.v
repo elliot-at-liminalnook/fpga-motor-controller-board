@@ -39,7 +39,7 @@ module channel_top (
     output wire CURR_FILTER, PHASE_FILTER,
     input  wire ENC1_A, ENC1_B, ENC1_Z, ENC2_A, ENC2_B, ENC2_Z,
     output wire ENC1_CLK, ENC2_CLK,
-    input  wire HALL_A, HALL_B, HALL_C, LIM1, LIM2,
+    input  wire HALL_A_N, HALL_B_N, HALL_C_N, LIM1, LIM2,   // the Hall lines arrive INVERTED since 2026-12-06 (board/channel/circuit.py)
     input  wire TRIP, OV_HW, PWR_FLT_I, PWR_FLT_T, SENS_FAULT_N, BTN_N, USB_ABSENT,
     output wire CHOP_FPGA, BRAKE_PWM, TRIP_RESET, POWER_HOLD, SENS_5V_SEL, SENS_ON,
     output wire S_SCLK, S_MOSI, CS_LOAD, CS_IMU, ID_SCL,

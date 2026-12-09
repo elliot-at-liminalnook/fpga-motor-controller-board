@@ -1,30 +1,39 @@
 # The prototype channel
 
-**What to take away:** this is a first, complete pass at one motor
-channel: parts chosen from datasheets, a schematic that passes KiCad's
-checks, a board with every part placed and every connection made, a
-heat calculation, and a motor model to test a controller against. It is
-a proof of concept built quickly, on purpose. It has not been built, and
-nobody should build it yet.
+**What to take away:** this is one motor channel with every feature on
+it: parts chosen from datasheets, a schematic that passes KiCad's
+checks, and a board with every part placed. **Not every connection is
+made, and it is not ready to build.** What is and is not done is in
+[../STATUS.md](../STATUS.md); what an audit found on 2026-12-06, and
+what was done about it, is in
+[../reviews/audit-fixes-2026-12-06.md](../reviews/audit-fixes-2026-12-06.md).
 
-A "channel" is everything one motor needs. The robot's board for one
-appendage will carry three or four of these.
+A "channel" is everything one motor needs. Since 2026-11-29 this board
+also carries things a robot needs only once (the battery entry, the
+supplies, USB, a motion sensor). Whether those move to a board of their
+own is an open question for the owner ([../questions.md](../questions.md), 28).
 
 ## What is in it
 
 | Block | Parts | What it does |
 |---|---|---|
-| Power stage | 6 × IPB027N10N5 MOSFETs (Infineon, D2PAK; TI CSD19536KTT until 2026-11-30), 3 shunts (one in each motor wire), capacitors | Switches the battery onto the motor's three wires |
-| Gate driver | DRV8353RS | Drives the MOSFETs, makes 3.3 V, and shuts everything off on overcurrent. Its own current amplifiers are not used (../decisions.md, 25) |
-| Sensing | 3 × INA240A1 current amplifiers, 2 × ADS7038 converters, dividers, 6 × SN74LVC1G66 switches | Reads each motor wire's current with its own amplifier (lesson 11), and turns currents, voltages and temperatures into numbers through the switchable filters of lesson 03 |
-| FPGA block (since 2026-11-28) | iCE40UP5K FPGA, W25Q32JV flash, 12 MHz oscillator, 1.2 V regulator, supply switch, a watchdog timer and three small logic chips | Runs the switch timing, the current loop and the protection on the battery side, and stops the bridge in plain hardware if the FPGA hangs or the logic side goes away (../decisions.md, 30 and 31) |
-| USB (since 2026-11-28) | USB-C socket, FT232HQ bridge chip, a 3.3 V regulator, a supply switch-over (TPS2116), protection diodes, an inverter | One cable, with no battery connected, powers the 3.3 V rail and writes the FPGA's flash. A cable also holds the gate driver off, in hardware (../decisions.md, 32; "Writing the flash" below) |
-| Isolation and CAN | 1 × ISO7763, 1 × TCAN1044AV CAN driver, two 5-pin connectors | Carries CAN and a stop line between the battery side and the cable, with no electrical connection. The cable brings 5 V for its own side |
+| Power stage | 6 × IPB027N10N5 MOSFETs (Infineon, D2PAK), 3 shunts (one in each motor wire), capacitors | Switches the battery onto the motor's three wires |
+| Gate driver | DRV8353RS | Drives the MOSFETs. Its own current amplifiers and its regulator are not used |
+| Trip gates (since 2026-12-06) | 3 × SN74LVC2G08 | Take the six switch commands low when the hardware trip acts, without waiting for the driver's ENABLE pin |
+| Sensing | 3 × INA240A1 current amplifiers, 2 × ADS7038 converters, dividers (to 85 V), 6 × SN74LVC1G66 switches | Reads each motor wire's current and the voltages and temperatures |
+| FPGA block | Lattice ECP5 (LFE5U-45F, 256 balls), W25Q32JV flash, 12 MHz oscillator, a watchdog timer, the enable chain in logic chips | Runs the switch timing, the current loop, the protection and CAN FD |
+| USB | USB-C socket, FT232HQ bridge chip, protection diodes, a lock-out | One cable, with no battery, powers the logic and writes the FPGA's flash. The motor cannot run while it is in |
+| Battery entry (since 2026-11-29) | 50 A fuse, surge diode, shunt, TPS48111 controller and its MOSFET, a reverse-battery MOSFET, the power button's circuit | Switches the board on and off, starts the bus gently, trips at 75 A and 120 A, blocks a battery connected backwards |
+| Supplies (since 2026-11-29) | LM5164 (12 V), TPS62933 (5 V), 2 × TLV62569 (3.3 V, 1.1 V), TLV73325P (2.5 V), two TPS2116, TPS2553 | Every rail from the battery or the USB cable, and a switched 5 V or 3.3 V for the sensors |
+| Brakes (since 2026-11-29) | 2 × IPB027N10N5, UCC27524, a comparator, CSD19538Q3A | Switches a brake resistor across the bus above 57 V, with no help from the FPGA; drives a holding brake |
+| Hardware trip (since 2026-11-29) | 2 × LM339LV, inverters, a latch | Stops the bridge at ±80 A in any phase, and since 2026-12-06 at 60 V on the bus |
+| Position, force, motion, identity (since 2026-11-29) | 2 encoder ports (AM26LV32E, AM26LV31E), Hall and limit inputs, ADS1220, ICM-42688-P, 24AA025E48 | The sensors a joint needs |
+| Isolation and CAN | 1 × ISO7763, 1 × TCAN1044AV, two keyed 5-pin connectors, a tip connector | Carries CAN and a stop line between the battery side and the cable, with no electrical connection |
+| Mechanical (since 2026-12-06) | 6 mounting holes, 3 alignment marks, 23 test points | Bolting it down, placing its parts by machine, probing it |
 
-224 parts on 150 nets. Why each was chosen is in
+520 parts on 317 nets. Why each was chosen is in
 [../decisions.md](../decisions.md). Where each figure was read is in
-[../datasheet-log.md](../datasheet-log.md). What is and is not built is
-tracked in [../STATUS.md](../STATUS.md).
+[../datasheet-log.md](../datasheet-log.md).
 
 ## How it is made
 
@@ -37,41 +46,56 @@ that judge the result:
 | 2 | [schematic.py](schematic.py) | `kicad/channel.kicad_sch`, then checks it |
 | 3 | [layout.py](layout.py) | `kicad/channel.kicad_pcb`: places, draws the power copper, routes. The signal tracks are laid by the negotiating router in [tools/router](../../tools/router/README.md); `--router=greedy` brings back the old one |
 | any time | [check.py](check.py) | Nothing: runs every check on what is there. `make check` runs it. |
-| any time | [loop.sh](loop.sh) | Step 3 and then every check, with a short summary. About 9 minutes. |
-| before trusting a check | [planted.py](planted.py) | Nothing: damages a copy of the board once for every check and confirms the check says FAIL. About 12 minutes (77 faults, two copies at a time). `make check` runs it. |
+| any time | [blocks.py](blocks.py), [powerpaths.py](powerpaths.py), [failsafe.py](failsafe.py) and others | Nothing: the hand sums. `check.py` runs them |
+| any time | [test_audit.py](test_audit.py) | Nothing: tests the fixes of the 2026-12-06 audit, each undone in a copy and shown to fail. `make check` runs it |
+| before trusting a check | [planted.py](planted.py) | Nothing: damages a copy of the board once for every check and confirms the check says FAIL. **Out of date since 2026-11-29** (STATUS.md) |
 
 The schematic is a grid of parts with a name label on every pin. It is
 not pleasant to read. It is exactly the circuit in `circuit.py`, KiCad
 opens it, and KiCad's netlist from it is what the board is built from.
 
-`layout.py` takes about 7 minutes, between 3 and 4 of them in the negotiating router,
-and `check.py` about 2 (measured on 2026-11-28, with the FPGA block; 70 and 12 seconds before it). Its last lines say how many seconds each step took.
+`layout.py` takes about four hours since 2026-11-29, nearly all of it in
+the negotiating router. Its earlier stages take seconds and can be run
+alone: `python3 layout.py --stop-after=place` (11 s), `=power` (13 s),
+`=planes` (2 minutes), `=safety` (15 minutes: the first two routing
+passes). Placement mistakes show up there, without the wait.
 
-`./loop.sh` runs both and prints a short summary ending in PASS or FAIL.
-It runs `check.py` itself, so nothing is checked more lightly than
-usual. `./loop.sh place` only places the parts and asks KiCad whether
-any overlap, which takes about 4 seconds; the board file is then left
-unrouted until the next full run.
+- **While it runs, `kicad/channel.kicad_pcb` is an empty board.** Do not
+  run `check.py` until it has finished.
+- **It needs several gigabytes of memory.** The first run of 2026-12-06
+  used 2.3 GB and was killed under a 2.4 GB cap when its repair step
+  started KiCad on top of that. The second reached 4 GB in its last
+  routing pass and was killed there; the router was changed for that
+  (`tools/router/README.md`), and no full run has been made since.
+  `python3 layout.py --resume` picks up from a board the script had
+  saved: repair, stitching and the final pour, 15 minutes.
+- `out/negotiate-rounds.log` has one line per routing round, and at the
+  end of each pass says where any nets still clash.
 
 ## The board
 
-164 by 65 mm, four copper layers, parts on one side. (154 by 50 until the
-MOSFETs became D2PAKs on 2026-11-27: decisions.md, 29. 154 by 65 until
-the FPGA block came on, on 2026-11-28: decisions.md, 31.)
+180 by 150 mm, four copper layers, parts on one side. (164 by 65 mm
+until the full-feature blocks came on, on 2026-11-29: decisions.md, 33.)
 
 | Layer | Use |
 |---|---|
 | Front | The parts, the power copper, and most tracks |
 | Inner 1 | Ground, all of it. One piece under the battery side, one under the CAN side. |
-| Inner 2 | Supply. Battery voltage under the power stage, 3.3 V under the rest and in a strip under the current amplifiers, 5 V from the cable under the CAN side. The USB block's own supplies (the cable's 5 V and the two 3.3 V nets before the switch-over) have no plane: they run in 0.4 mm tracks. |
-| Back | Ground, tracks that had to cross, and the heat islands under the MOSFETs. This face bolts to the frame. |
+| Inner 2 | Supply. Battery voltage under the power stage and the battery entry, 3.3 V under the rest, 5 V from the cable under the CAN side. |
+| Back | Ground, tracks that had to cross, the heat islands under the MOSFETs, and the FPGA's 1.1 V. This face bolts to the frame. |
 
-Left to right: battery pads and bulk capacitors; three half-bridges, one
-per column, each with its motor pad at the top; the gate driver; the
-sensing parts and converters; the FPGA with its flash and supplies, and
-under them, along the bottom edge, the USB bridge chip and the USB-C
-socket; one isolator astride a 3 mm gap with no copper in it on any layer; the CAN
-driver chip and the two CAN connectors.
+The top 65 mm is the board as it was before 2026-11-29. Left to right:
+bulk capacitors; three half-bridges, one per column, each with its
+motor pad at the top; the gate driver; the trip gates; the sensing
+parts and converters; the trip comparators; one isolator astride a 3 mm
+gap with no copper in it on any layer; the CAN side. Under it, left to
+right: the battery entry in a column at the left edge (pads at the
+bottom, then fuse, shunt and switch going up); the brake resistor's
+switch; the regulators; the FPGA; the sensors' chips and connectors
+along the bottom; the USB bridge and socket on the bottom edge.
+
+Six mounting holes: four near the corners and two beside the power
+stage. No copper on any layer comes within 3.6 mm of a hole's centre.
 
 Copper at battery voltage keeps 0.6 mm from every logic signal
 (../decisions.md, 16a). KiCad's rule check knows the rule from
@@ -84,12 +108,13 @@ low-side MOSFET's source goes down to the ground layer through 20 vias
 just under the shunt. Both MOSFETs lie leads-up, so that each gate pin
 faces the gate driver on the right.
 
-**How the routing was done.** The fine-pitch chips first get every pin
-led straight out and spread apart, by geometry. Then the grid router
-from the reference board's helpers connects the signals, shortest nets
-first. Then every pad on a ground or supply net gets a via down to its
-plane, in whatever room is left beside it. Whatever the router cannot
-connect is listed, not hidden.
+**How the routing is done.** The fine-pitch chips first get every pin
+led straight out and spread apart, by geometry. Then every pad on a
+ground or supply net gets a via down to its plane. Then the negotiating
+router ([tools/router](../../tools/router/README.md)) joins the signals
+in three passes: the nets at battery voltage, then the nets every
+hardware stop runs on, then the rest. Whatever it cannot connect is
+listed, not hidden.
 
 ## Writing the flash through USB
 
@@ -225,21 +250,24 @@ made, rule-check findings, and what each factory would say.
   copper has nothing to cool it and the estimate does not apply. One
   ground via of the 20 or 21 at each shunt has its front copper cut
   away by a passing track; this is recorded, not fixed.
-- **Footprints.** The MOSFET's and the gate driver's are the project's own,
-  written by `footprints.py` into `channel.pretty/` from TI's drawings, and
-  `check.py` section 6 measures them on the board. The rest are KiCad's;
-  the shunt's is known to be wrong for any real 0.5 mΩ part (none is chosen).
-- **The 3.3 V regulator.** Simulated in
-  [lesson 07](../../sim/07_buck_regulator/README.md) with a model
-  written for that lesson, not the maker's. Overload and start-up are
-  not simulated.
+- **Footprints.** Most are the project's own, written by
+  `footprints.py` into `channel.pretty/` from the makers' drawings
+  ([landpatterns.md](landpatterns.md)); `check.py` section 6 measures
+  them on the board. The connectors, the small passives, the mounting
+  holes and the test points are KiCad's.
+- **The regulators.** Their values are checked as sums in `blocks.py`.
+  None is simulated. (Lesson 07 studies the gate driver's own
+  regulator, which is switched off since 2026-11-29.)
 - **Passive parts and connectors.** [bom.md](../bom.md) proposes part
-  numbers for most. Two have none, stock was not read for any, and the
-  wire pads are not shown good for 60 A.
+  numbers for most. Stock was not read for any, and the wire pads are
+  not shown good for 60 A.
 - **Firmware.** A trial exists in [../../fpga](../../fpga/README.md); since 2026-11-28 `fpga/board/` holds it on this board's pins. What it must do for this board to be safe
   is collected in [firmware-notes.md](firmware-notes.md) (section 2 of which describes the old header).
 - **Settings the driver needs.** Its power-on settings are wrong for
   these MOSFETs; see lesson 08.
 - **The schematic's readability.**
-- **Board-level parts:** fuse, reverse-polarity protection, brake
-  resistor, encoder connectors, identity chip. (CAN and the FPGA are on the channel since 2026-11-28.)
+- **The copper's thickness.** Assumed: 35 µm outside, 17.5 µm inside.
+  No fabricator's stack-up has been chosen ([../questions.md](../questions.md), 28 c).
+- **The FPGA's supply capacitors** stand about 20 mm from its balls,
+  because nothing may go on the back. That is too far to work as
+  intended (STATUS.md; questions.md, 28 b).

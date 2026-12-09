@@ -6,9 +6,62 @@ in [features.md](features.md); choices made without asking are in
 [decisions.md](decisions.md); the channel itself is described in
 [channel/README.md](channel/README.md).
 
-Updated 2026-11-30: Infineon MOSFETs, and the board figures below from layout run 8. Before that, on 2026-11-29: every remaining feature is on the board, and the FPGA is an ECP5 (decisions.md, 33). Before that, on 2026-11-28: the channel's own FPGA, on the battery side, with CAN FD across one isolator, and a USB-C socket that powers the logic and writes the FPGA's flash.
+Updated 2026-12-09: the audit fixes of 2026-12-06, and where the board file stands. Before that, on 2026-11-30: Infineon MOSFETs, and the board figures below from layout run 8. Before that, on 2026-11-29: every remaining feature is on the board, and the FPGA is an ECP5 (decisions.md, 33). Before that, on 2026-11-28: the channel's own FPGA, on the battery side, with CAN FD across one isolator, and a USB-C socket that powers the logic and writes the FPGA's flash.
 
-## Where it stands
+## Where it stands (2026-12-09)
+
+**The board is not finished and not ready to build.** The circuit has
+the fixes of the 2026-12-06 audit
+([reviews/audit-fixes-2026-12-06.md](reviews/audit-fixes-2026-12-06.md)).
+**The board file is behind `layout.py`:** it was routed on 2026-12-06
+before four later changes to the layout script, and the full routing run
+with those changes has not finished (below).
+
+A **net** is one electrical connection. "Recorded" is the figure
+`check.py` expects; a line fails when the board differs from it.
+
+| | |
+|---|---|
+| Parts | 520, all placed, all on one side |
+| Nets | 317, with 1,608 pins |
+| Board | 180 by 150 mm, four layers |
+| `check.py` on this board file (2026-12-09) | **170 lines pass, 10 fail** |
+| Board check (DRC) | no errors. **Warnings:** 27 pairs of holes too close, all on the net ENC1_CLK_N; 2 loose track ends; 1 thin sliver of copper; 1 footprint differing from its library copy (recorded) |
+| Connections not routed | **105, on 82 nets. Two of them, `nFAULT` and `USB_ABSENT`, are nets a hardware stop runs on.** Most of the rest are single connections at the FPGA's balls |
+| Schematic against board | no differences |
+| JLCPCB, MacroFab | **not as it stands:** two holes overlap (gap −0.10 mm) |
+| Decoupling capacitors too far from their pin | **28 of 72** (recorded: 9): the FPGA's core capacitors (`questions.md`, 28 b) |
+| Part names not printed, for want of room | 107 of 520 |
+| Signal track over 2 mm with no plane under it | **7 stretches** (recorded: 2), the longest 4.43 mm |
+| The battery's own copper | **18.6 mm** at its narrowest, both faces together; 20 mm asked for |
+| Phase copper, vias and narrowest width | better than recorded (18 vias where 16 were recorded; 4.1 mm where 3.8). The line fails because the recorded figure has not been changed yet |
+| `test_audit.py` (2026-12-06) | 40 lines pass, 2 fail: the two safety nets above, and a test point within 18 mm of the FPGA |
+
+**What `layout.py` now does that this board file does not show:**
+- **No test point within 18 mm of the FPGA.** A ground test point at the
+  FPGA's corner left room for one track where `nFAULT` and `USB_ABSENT`
+  both leave. With it moved, the safety pass routed all 58 safety nets
+  in 10 rounds, twice, on 2026-12-06.
+- **The battery path's vias stand further apart,** which gives 20.4 mm
+  of copper. Measured on a board built as far as the power copper.
+- **The router no longer lets a net put two holes too close,** and
+  leaves off as few clashing nets as it can.
+- **Loose track ends at the battery switch controller are removed.**
+
+**Why there is no newer board.** A full run takes about 3½ hours.
+- The second run was killed for memory, two hours into its last pass.
+  The router has three changes for that (`decisions.md`, 35 v to x),
+  each with a test.
+- The third run stopped when the session it ran in ended, before its
+  last pass. **So those three router changes have never been through a
+  full run on this board.**
+
+**Not covered by any of this:** nothing has been built. `planted.py`
+(a planted fault for every check line) is out of date and was not run.
+`make check` stops at `board/channel/check.py` for the reasons above;
+everything before it in the Makefile passes.
+
+## Where it stood on 2026-11-30 (layout run 8)
 
 **The board is not finished: 128 connections are not routed, and the
 rule check shows one error.** The figures are from layout run 8 (2026-11-30,

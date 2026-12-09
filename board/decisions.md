@@ -859,3 +859,41 @@ in this entry; nothing built.
   - The datasheet is LCSC's copy of Infineon's, not one fetched from infineon.com.
   - Gate charge, Qgd and Qrr are "defined by design, not subject to production test" (pages 4 and 5).
   - Charge to threshold is not in a table; lesson 08 reads it from diagram 14.
+
+## 35. The audit's fixes: Claude's choices, for the owner to confirm (2026-12-06)
+
+- **Asked for by the owner:** "Fix every single one of those issues", after the audit of 2026-12-06
+  ([reviews/full-audit-2026-12-06.md](reviews/full-audit-2026-12-06.md)). What was done about each finding, and what
+  could not be done, is in [reviews/audit-fixes-2026-12-06.md](reviews/audit-fixes-2026-12-06.md).
+- **What to take away:** every choice below is Claude's, made so the work could go on. None is the owner's yet. Each
+  can be reversed in `channel/circuit.py`; the checks then follow by themselves.
+
+| | Choice | Why this one | What else was possible |
+|---|---|---|---|
+| a | A BAS16 diode between the hold gate and `ON_REQ` (audit 1.1) | The gate can then only raise the line. One part. | A gate with an open-drain output cannot raise a line at all, so it does not fit. |
+| b | The button's dividers: 300 kΩ and 560 kΩ, were 620 kΩ each | `ON_REQ` is 4.0 V at the lowest battery, twice what the controller needs. The controller's input has a pull-down whose strength TI does not give. | Leave 620 kΩ: 2.2 V against a 2.0 V threshold. |
+| c | A 15 V Zener diode (BZX84-C15) on the reverse-battery MOSFET's gate (audit 1.2) | Holds the gate under its 20 V limit whatever the battery wire does. | A lower divider ratio: then too little gate voltage at 36 V. |
+| d | **The surge diode stays an SMBJ58A** (audit 1.2) | The audit said to pick one that clamps under 80 V. None can be used: the one that does (SMBJ48A) starts to conduct at 53.3 V, below the level the brake resistor switches on at. | See row e. |
+| e | A hardware over-voltage trip at 60.3 V, on the spare comparator (audit 1.2, 1.6) | With the brake resistor (57.4 V) and the surge diode (from 64.4 V) it makes a ladder that keeps the bus under 80 V for a motor of up to about 145 µH per phase (lesson 13). firmware-notes.md had proposed 68 V; that is above where the surge diode may start. | Feed the gate driver's VM pin from the 12 V rail (TI allows a separate supply, SLVSDY6A page 4): that pin would then never see the bus. Not done: it lowers the gate voltage. A question for the owner. |
+| f | The trip joins the overcurrent latch | One latch, one reset, and the bridge stops the same way. The FPGA cannot tell the two apart from the latch alone; it reads the bus voltage. | A second latch and a second FPGA pin. |
+| g | Three Schmitt inverters on the Hall lines (audit 1.3) | Their inputs take 5.5 V. The FPGA's Hall nets are now inverted (`HALL_x_N`). | A divider: no ratio serves both a 5 V and a 3.3 V sensor. |
+| h | The bridge oscillator's output is switched off on battery (audit 1.4) | Uses the 5 V switch-over's status pin, which is low unless the cable powers the board. Needs no FTDI figure, and FTDI's datasheet could not be fetched. | Power the oscillator from the bridge's own 3.3 V: rests on a regulator whose rating could not be read. |
+| i | Six AND gates take the switch commands low on a trip (audit 1.5) | The driver then turns the MOSFETs off through its ordinary gate drive, 200 ns typical, and keeps its registers. ENABLE still falls too. | Trip on ENABLE alone, as before: up to 1 ms, and every register reset. |
+| j | The watchdog, the stop line and the USB lock-out still act on ENABLE only | None of them races a fault current. | Gate the commands with all of them: three more gates. |
+| k | The voltage dividers: two 41.2 kΩ over 3.3 kΩ, full scale 85.7 V (audit 1.6) | Above the 80 V the bus parts are rated for. Two resistors, because an 0603 may carry 75 V. | One 0805 or 1206 resistor: its rating was not read. |
+| l | 2.2 Ω between the 3.3 V rail and the converters' reference pins (audit 1.7) | Ripple from the regulator arrives about 40 times smaller. A resistor does not ring with the capacitors; a ferrite bead would. | A separate reference chip: more accurate, more parts. |
+| m | **The current reading stays at gain 20 on 0.5 mΩ** (audit 1.7) | The ±80 A trip levels must lie inside the amplifier's output swing. With the next gain made (50) they would not. So the range is set by the trip, not copied. | A 1 mΩ shunt: twice the heat, and the trip would have to come down to about 65 A. |
+| n | The CAN connectors are JST GH (keyed); 4.7 kΩ and a 5.1 V Zener in the stop line; an SMBJ5.0A on the 5 V (audit 1.7) | A plain header turned round put 5 V on the stop line, which reads "run". | An over-voltage switch on the 5 V input: a new part, not chosen. The 5 V is still not safe against a steady wrong voltage. |
+| o | Six unplated 3.2 mm mounting holes, 3.6 mm kept clear round each | Unplated, so a screw joins the frame to nothing. | Plated holes on ground: join the frame to the battery's negative. |
+| p | 23 test points, none at battery voltage; three alignment marks | A probe slips. | Test points on the bus as well. |
+| q | The safety nets are routed before the other logic | If the router runs out of time, what is left is not a hardware stop. | One pass: 128 left over on 2026-11-30, the stops among them. |
+| r | No test point within 18 mm of the FPGA's middle | On the first routed board the ground test point stood at the FPGA's corner and left room for one track where `nFAULT` and `USB_ABSENT` both leave it. Neither was routed. The router's log named the spot. | Keep 14 mm and move that one test point by hand. |
+| s | When routing ends with nets still in conflict, the router takes off as few as it can (`tools/router/README.md`) | A conflict takes two nets. Leaving both off, as before, left 73 off where fewer would do. | Leave every net in conflict off, as before. |
+| t | Two vias of one net closer than two holes may be count as a conflict | One net ended with 27 pairs of holes too close, some overlapping. No factory drills that. The net is routed again; if it still cannot be done cleanly it is left off, and shows as unconnected. | Lay it anyway: connected in the file, not makeable. |
+| u | The battery path's vias stand 2.0 mm apart across the current, were 1.2 | Each via in a row takes 0.3 mm from the copper's width. Nine in a row left 9.3 mm of 12 a face; six leave 10.2. | More width: the column of parts beside it would have to move. |
+| v | The router's price for sharing a cell stops rising at 1e8 (`PRESENT_MAX`) | It grew 1.6 times a round without limit and passed 1e18 after 90 rounds. Sums that large cannot tell a long detour from a short one, so each search flooded the board; the second full routing run was killed for memory (4 GB) two hours into its last pass. At 1e8 sharing still costs more than any path across the board. No reference for the value, design decision. | No ceiling, as before. |
+| w | A connection the fixed copper walls off is searched for once | Other nets are a price, never a wall, so "no path at all" cannot change from round to round. It was searched for again, across the whole board, twice a round. The log now names each such connection. | Search every round, as before. |
+| x | A routing pass stops when 30 rounds bring no fewer nets in conflict (`patience`) | The rounds after that cost hours and did not help. What is left goes to row s. No reference for 30, design decision. | Run to the time limit, as before. |
+
+What these cost: 57 more parts (520, were 463). No board area. Every mounting hole is a hole in all four layers'
+copper, 7.2 mm across.

@@ -12,7 +12,8 @@ first router could not is in
 - **Since 2026-11-27 it lays every signal track on our channel board**
   (`board/channel/layout.py`, `route_negotiated`; decision 27 in
   `board/decisions.md`), with none of the hand fixes the old router
-  needed. All 63 of the board's check lines pass.
+  needed. All 63 of the board's check lines passed that day; the board
+  has grown since, and `board/STATUS.md` says where it stands now.
 
 ## The idea
 
@@ -36,6 +37,44 @@ A net that still finds no path, or is still in conflict after eight
 rounds, is tried at the board's minimum track width. Designers "neck
 down" between fine-pitch pins the same way. A board that still fails on
 the 0.1 mm grid is tried again on a 0.05 mm grid.
+
+**When a run ends with nets still in conflict** (added 2026-12-06). A
+conflict takes two nets: with one of them gone, the other is clear. So
+the router does not leave every such net off the board, as it did before.
+
+1. It takes off the net with the most cells in conflict, looks again, and
+   repeats until no net is in conflict.
+2. Each net taken off gets one more try, shortest first, with every other
+   net's copper priced out of reach. It stays only if every connection
+   was found and no net is then in conflict.
+
+**Two vias of one net too close together** (added 2026-12-06) count as a
+conflict too, so the net is routed again. Late in a crowded run a net
+changed layer every few cells to dodge the others; one net ended with 27
+pairs of holes closer than the board allows, some overlapping. The
+distance asked for is the drill size plus the board's hole-to-hole gap,
+centre to centre.
+
+**Three limits on a run that does not settle** (added 2026-12-06, after
+a three-hour pass on our board was killed for using 4 GB of memory):
+
+- **The price of sharing stops rising at 1e8.** It grows 1.6 times a
+  round. Past about 1e16 a computer's sums can no longer tell a long
+  detour from a short one beside one shared cell, and every search
+  floods the whole board to choose. At 1e8 one shared cell still costs
+  more than any path across the board.
+- **A connection that fixed copper walls off is searched for once.**
+  Other nets are only a price, never a wall, so "no path at all" is the
+  same answer every round. The log names each one. This assumes that the
+  rule against a track doubling back never decides whether a path
+  exists.
+- **`patience`**: a run may be told to stop when so many rounds have
+  brought no fewer nets in conflict.
+
+What is left off is unconnected, never shorted to another net. "Worst
+first" is a rule of thumb. It does not prove the fewest possible nets
+were left off. `test_negotiate.py` checks it on two nets that must cross
+on one layer: by hand, one can be made and one cannot.
 
 ## What it keeps away from
 

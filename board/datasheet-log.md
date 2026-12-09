@@ -296,7 +296,7 @@ the PDF or from the page rendered as a picture.
 | ADBUS6 (19), ADBUS7 (20) | read CDONE, pull CRESET_B low | ICEPROG lines 107 to 118 (GPIOL2, GPIOL3) |
 | ADBUS3, ADBUS5, ACBUS0 to 9 | open | They rest as inputs with a pull-up of about 75 kohm inside the chip (ACBUS7 a pull-down): FT page 9, notes |
 | DM (6), DP (7) | straight to the socket's D- and D+ | FT page 43 (0 ohm in the figure) |
-| ECS-2520MV-120-DN (the bridge's oscillator) | as the FPGA's, on +3V3_USB. "D" = 20 parts per million, which includes ageing; 6 mA at most | OSC page 1 |
+| ECS-2520MV-120-DN (the bridge's oscillator) | (SUPERSEDED 2026-12-06: see "The audit fixes". It is on +3V3, with its output-enable pad on USB_POWERED.) as the FPGA's, on +3V3_USB. "D" = 20 parts per million, which includes ageing; 6 mA at most | OSC page 1 |
 | USB4105-GF-A: A1, A12, B1, B12, shell | ground | USBC, pin table |
 | A4, A9, B4, B9 | USB_VBUS | USBC, pin table. 5 A for the four together |
 | A5 (CC1), B5 (CC2) | 5.1 kohm to ground each | The contacts: USBC. The value: CC page 10, "Rd (5.1k ± 10%)". **The USB Type-C standard itself was not read** |
@@ -460,6 +460,78 @@ force input's filter; the identity chip's pull-ups (2 kohm in ID p6 for 400 kHz)
 - The ECP5's working current: only Lattice's Diamond power calculator gives it, and Diamond is not open source.
 - openFPGALoader's JTAG clock for an FT232H: assumed 6 MHz, not read.
 - The USB standard (as before), the TVS's behaviour at plug-in (not simulated), a battery's short-circuit current.
+
+## The audit fixes (added 2026-12-06)
+
+The audit of 2026-12-06 (reviews/full-audit-2026-12-06.md) found faults in the circuit; the owner asked for every one
+to be fixed. This section logs the parts those fixes add and the connections they change. What each fix is, and why,
+is in reviews/audit-fixes-2026-12-06.md and beside each part in channel/circuit.py.
+
+How the documents were fetched: TI's by plain download. Nexperia's site refused that, so its two came through headless
+Firefox (the owner's go-ahead of 2026-11-29): the pages were only opened and the PDFs saved; no form, no terms.
+**FTDI's datasheet could not be fetched:** its site answered with a robot check ("Just a moment..."), which is not
+bypassed. Nothing about the FT232H is newly verified here. The files are in `~/.cache/foc-datasheets/audit-2026-12-06`
+and were read as text (pdftotext). Page numbers are PDF pages.
+
+### Documents
+
+| Tag | Part | Document | Revision | SHA-256 (first 16) |
+|---|---|---|---|---|
+| SW1 | Nexperia BAS16 (switching diode, SOT23) | "BAS16 series" product data sheet | Rev. 6, 24 September 2014 | 07b89f7a98208f4c |
+| ZD | Nexperia BZX84-C15, BZX84-C5V1 (Zener diodes, SOT23) | "BZX84 series" product data sheet | Rev. 7, 1 January 2023 | e6278027e055c1b0 |
+| ISO | TI ISO7763 | SLLSER1H | H, January 2024 | fc874e117ffefc48 |
+| AND2 | TI SN74LVC2G08 | SCES198N | N, December 2015 | 75dff6a7b9ba9888 |
+| INV | TI SN74LVC1G14 | SCES218AA | AA, October 2025 | 744dfc4231654ba6 |
+| AMP | TI INA240 | SBOS662C | C, December 2021 | 0ed9568bacb908c3 |
+| CAN | TI TCAN1044A-Q1 | SLLSFJ3D | D, October 2024 | 772463ba2db13b7d |
+| OSC | ECS-2520MV | no number; footer "Rev. 2026" | the same file as in "The FPGA block" | 386c37290564facd |
+
+The others cited below (TPS2116, TPS4811-Q1, DRV8353, LM339LV, ADS7038, SN74LVC1G08, SN74LVC1G74, the SMBJ series, the
+456SDE fuse, the Infineon MOSFETs, Lattice's documents) are the files already listed in "The full-feature blocks".
+
+### Connections, part by part
+
+| Part | Pins and what they connect to | Where it was read |
+|---|---|---|
+| BAS16, "power hold diode" | 1 anode: HOLD_OUT (the hold gate's output). 3 cathode: ON_REQ. 2: not connected | SW1 p2 table 3 (pins). 100 V reverse (p2); forward 0.715 V at most at 1 mA, 0.855 V at 10 mA (p6); leakage 30 nA at 25 V, 30 uA at 25 V and 150 C (p6). **checked** |
+| SN74LVC1G08, "power hold gate" | output Y now HOLD_OUT, not ON_REQ | Its output drives both ways ("balanced CMOS push-pull outputs", AND p10 section 7.3.1): that was the fault. With no supply the output may be at up to 6.5 V (p4) and leaks 10 uA at most (Ioff, p6). **checked** |
+| BZX84-C15, "reverse MOSFET gate clamp" | 3 cathode: REV_GATE. 1 anode: GND (the MOSFET's source) | ZD p2 table 2 (pins); p6: 13.8 to 15.6 V at 5 mA, leakage 0.05 uA at 10.5 V; p4: 250 mW. The MOSFET's gate limit is +-20 V (IFX p3). **checked** |
+| LM339LV, comparator 4 of "trip comparators 2" | IN4- OV_SENSE (the bus x 10 / 334), IN4+ OV_TRIP_REF (3.3 V x 12.1 / 22.1), OUT4 joined to OC_N | CMP p6: inputs from -0.1 V to 5.6 V; p8: common-mode range ground to supply; open-drain outputs may be joined (as the other six). Until 2026-12-06 this comparator was spare (IN4+ ground, IN4- 3.3 V, its own pull-up) |
+| SN74LVC2G08 x 3, "trip gates A, B, C" | 1A INH_x and 2A INL_x (from the FPGA), 1B and 2B TRIP_OK, 1Y DRV_INH_x and 2Y DRV_INL_x (to the gate driver), VCC +3V3, GND | AND2 p1: 4.7 ns at most at 3.3 V, Ioff; p5: inputs want edges faster than 10 ns/V (both are logic outputs); p6: Ioff 10 uA. Pin numbers as the two "enable gates" (logged in "The FPGA block") |
+| DRV8353RS, INHx and INLx | now DRV_INH_x and DRV_INL_x (from the trip gates) | DRV p12: 100 kohm pull-down inside each; tPD 200 ns typical from a command to the gate output; tSLEEP 1 ms. p10: VM 80 V and VDRAIN 102 V absolute maximum. **checked** |
+| SN74LVC1G14 x 3, "Hall A, B, C Schmitt inverter" | A HALL_x_F (after 1 kohm and 1 nF), Y HALL_x_N (to the FPGA, balls B12, B11, B10), VCC +3V3, GND | INV p6: input 0 to 5.5 V whatever the supply; p5: 6.5 V absolute maximum; p1: 4.6 ns at most at 3.3 V. Pins as the other six of this part on the board |
+| TPS2116, "5 V switch-over" | ST (pin 8) now USB_POWERED, with 10 kohm to +3V3 | MUX p3: "Open drain status pin. Pulled low when VIN1 is not being used"; p11: high (let go) while VIN1 powers the output, low for VIN2, for both off and in thermal shutdown; p6: 0.1 V at 1 mA. **checked** |
+| ECS-2520MV-120-DN, the bridge's oscillator | pad 1 (tri-state) now USB_POWERED, not +3V3. Vdd still +3V3 | OSC p1: pad 1 at 0.7 x Vdd or more, or open: output active; at 0.3 x Vdd or less: high impedance. 6 mA at most at 3.3 V below 19 MHz. **checked** (This replaces the entry in "The USB block" that says the oscillator is on +3V3_USB: that rail went on 2026-11-29.) |
+| ADS7038 x 2 | AVDD now +3V3_ADC: +3V3 through 2.2 ohm, with the two 1 uF AVDD capacitors | ADC p3: AVDD is "also used as the reference voltage"; p6: 455 uA typical, 550 uA at most, at full rate. **checked** |
+| 41.2 kohm x 8 and 3.3 kohm x 4 | each voltage divider (bus, three phases): two 41.2 kohm in series over 3.3 kohm | Vishay doc 20035 p2: 75 V across an 0603 (as bom.md, problem 5). The values: design decision |
+| JST GH 5-pin x 2 (BM05B-GHS-TBT), "CAN connector 1, 2" | 1 +5V_F, 2 GND_F, 3 CANH, 4 CANL, 5 RUN_F_IN, shell GND_F | GH p1 (keyed, locking, 50 V class): the same family as the tip, Hall, limit, encoder and force connectors |
+| BZX84-C5V1, "stop line clamp" | 3 cathode: RUN_F (the isolator's INB). 1 anode: GND_F | ZD p5: 4.8 to 5.4 V at 5 mA; leakage 2 uA at 2 V. ISO p6: an input may be at -0.5 V to its supply + 0.5 V; supply 6 V at most. ISO p7: reads high from 0.7 x its supply |
+| SMBJ5.0A, "logic supply surge diode" | 1 cathode: +5V_F. 2 anode: GND_F | TVS p3: stands off 5.0 V (800 uA leakage), starts at 6.40 to 7.00 V (10 mA), 9.2 V at 65.3 A |
+| INA240A1 x 3 | unchanged | AMP p5: output swings to within 0.2 V of its supply and 10 mV of ground, worst case; p1: gains made are 20, 50, 100, 200. Used by blocks.py 7f to show why gain 20 stays |
+| TPS48111 | unchanged; the button's dividers are 300 kohm and 560 kohm (were 620 kohm each) | SW p9: INP high from 2.0 V at most, low to 0.8 V at least; p8: EN falling 0.3 to 0.9 V; p7: EN/UVLO 15 V recommended, 20 V absolute, CS+ to CS- +-0.3 V; p5: "INP has an internal pull-down to GND", strength not given. **checked** |
+
+### No reference, design decision (the audit fixes)
+
+All listed for the owner in decisions.md, 35. Chiefly: the over-voltage trip's level (60.3 V); the button's new
+divider values; the 2.2 ohm of the converters' reference filter; the 4.7 kohm in the stop line; six mounting holes of
+3.2 mm and the 3.6 mm kept clear round each; which nets have test points; three alignment marks; the hand-laid links
+at the battery switch controller; the distances asked for in test_audit.py.
+
+### Not read, not found, or unverified (the audit fixes)
+
+- **FTDI's FT232H datasheet could not be fetched** (robot check). What its OSCI pin tolerates with no supply is still
+  not verified; the oscillator's output is now off on battery power so that the answer does not matter.
+- The BZX84-C15's current between 10.5 V (where its leakage is given) and 13.8 V (where it may start): not given. A
+  full battery puts 12.5 V on the gate.
+- The BZX84-C5V1's current at 3.5 to 4.8 V: only 2 uA at 2 V is given. The stop line needs it under 0.3 mA at 3.5 V.
+- The strength of the pull-down inside the TPS4811's INP pin: not given.
+- What the TPS4811's current monitor reads with the current reversed (braking): not given. Its pins are within their
+  limits either way.
+- The SN74LVC1G74's delay from PRE to Q on its own: only one general figure (5.9 ns) is given.
+- The DRV8353's delay from a command to its gate output has a typical figure only (200 ns), no maximum.
+- Nexperia's own land pattern for SOT23 was not compared with the footprint used (TI's DBZ, drawn for the same
+  JEDEC outline).
+- No fabricator's stack-up or copper weight has been read. Every copper figure in powerpaths.py is still assumed.
 
 ## Connections, pin by pin (added 2026-11-25 after review)
 

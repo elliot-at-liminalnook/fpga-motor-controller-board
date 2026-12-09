@@ -290,6 +290,17 @@ for state in ("fpga_hung", "cable_missing"):
 # ---- 7. the overcurrent trip has fired
 level, why = resting(enable, "tripped")
 report(level == "low", f"overcurrent trip latched, the FPGA and everything else saying run: ENABLE rests {level.upper()}, in hardware ({why})")
+# (2026-12-06, audit 1.5: the trip now also holds the six switch commands low at the gate driver, through the trip gates,
+# whatever the FPGA puts on its side of them)
+held = []
+for ph in "ABC":
+    for side in "HL":
+        part_, net = pin_net("DRV8353RS", f"IN{side}{ph}")[0]
+        level, why = resting(net, "tripped")
+        held.append((net, level, why))
+report(all(level == "low" for _, level, _ in held),
+       "trip latched, the FPGA driving its switch commands: all six of the gate driver's command pins rest LOW, in hardware ("
+       + "; ".join(f"{net} {level.upper()}" for net, level, _ in held) + f"; e.g. {held[0][2]})")
 print("        Not covered: the watchdog's output at power-up before its first edge (not stated in its datasheet); a supply while it")
 print("        rises or falls; a USB cable whose 5 V is under 4.4 V; an FPGA that is alive and wrong. \"Ends LOW once the delay has run\" is the steady state, not a simulation.")
 sys.exit(0 if ok else 1)

@@ -1,8 +1,10 @@
 # What five boards would cost to have made
 
-A study, 2026-11-29 and 2026-11-30. It estimates what three makers would
-charge for five assembled boards, as the circuit stood on 2026-11-30 (with
-the Infineon MOSFETs of board/decisions.md, 34). The makers are the three
+A study, 2026-11-29 and 2026-11-30, with the parts and JLCPCB's assembly
+worked again on 2026-12-06. It estimates what three makers would charge
+for five assembled boards, as the circuit stood on 2026-12-06 (with the
+Infineon MOSFETs of board/decisions.md, 34, and the audit fixes of
+board/decisions.md, 35). The makers are the three
 in [docs/reference/fabricators](../reference/fabricators/README.md):
 JLCPCB, PCBWay and MacroFab.
 
@@ -23,14 +25,20 @@ used are kept in
 | Five boards | JLCPCB | PCBWay | MacroFab |
 |---|---|---|---|
 | Bare boards | $127.13 | $372.15 | $740.38 (33 working days) |
-| Assembly | $291.48 (worked out from their fee table) | $393.80 (their calculator) | not priced: needs the design uploaded |
-| Parts (5 × $230.25) | $1,151.27 | $1,151.27 (LCSC's prices as a stand-in) | $1,151.27 (the same stand-in) |
+| Assembly | $303.65 (worked out from their fee table) | $393.80 (their calculator, **read on 2026-11-30 and not since**) | not priced: needs the design uploaded |
+| Parts (5 × $231.96) | $1,159.79 | $1,159.79 (LCSC's prices as a stand-in) | $1,159.79 (the same stand-in) |
 | Shipping | about $35 | $28.95, offset by an assembly discount | not priced |
-| **Total** | **about $1,605 ($321 a board)** | **about $1,917 ($383 a board)** | **$1,892 + assembly and shipping** |
+| **Total** | **about $1,626 ($325 a board)** | **about $1,926 ($385 a board)** | **$1,900 + assembly and shipping** |
 
 - **JLCPCB is the cheapest** by about $300.
-- **The parts are most of the cost:** $230 a board, of which $28.40 are
+- **The parts are most of the cost:** $232 a board, of which $28.20 are
   placeholders for parts whose price was not read.
+- **The audit fixes of 2026-12-06 added about $4 a board:** $1.71 of
+  parts, and eight more kinds of part for JLCPCB to load ($12.17 an
+  order). The new parts are a diode, two Zener diodes, a surge diode,
+  gates and resistors, and two keyed CAN connectors in place of pin
+  headers. Mounting holes, test points and alignment marks are bare
+  board: nothing to buy or place.
 - **Each board costs this much partly because five is so few.** Most
   fees are the same for 5 boards or 100.
 
@@ -42,12 +50,12 @@ Infineon parts (board/decisions.md, 34):
 - nine IPB027N10N5s at $4.77 each;
 - one IPB020N10N5LF, the battery switch, at $7.47.
 
-| Five boards | 2026-11-29 (TI) | 2026-11-30 (Infineon) |
-|---|---|---|
-| Parts per board | $356.91 | $230.25 |
-| JLCPCB | about $2,237 | about $1,605 |
-| PCBWay | about $2,551 | about $1,917 |
-| MacroFab | about $2,525 + labour | about $1,892 + labour |
+| Five boards | 2026-11-29 (TI) | 2026-11-30 (Infineon) | 2026-12-06 (audit fixes) |
+|---|---|---|---|
+| Parts per board | $356.91 | $230.25 | $231.96 |
+| JLCPCB | about $2,237 | about $1,605 | about $1,626 |
+| PCBWay | about $2,551 | about $1,917 | about $1,926 (assembly not read again) |
+| MacroFab | about $2,525 + labour | about $1,892 + labour | about $1,900 + labour |
 
 ## How each figure was found
 
@@ -68,20 +76,23 @@ Infineon parts (board/decisions.md, 34):
 (jlcpcb.com/help/article/pcb-assembly-price, Standard PCBA, read
 2026-11-29), not quoted. `price_estimate.py` prints each line. The counts
 come from `circuit.py` and the footprint files:
-- **Kinds of part:** 125, at $1.53 each. This is most of the charge.
-- **Machine-placed joints:** 1,644 per board.
-- **Hand-soldered joints:** 36 per board, the pin headers and the USB
+- **Kinds of part:** 133, at $1.53 each. This is most of the charge.
+- **Machine-placed joints:** 1,738 per board.
+- **Hand-soldered joints:** 26 per board, the pin headers and the USB
   socket's shell.
 - **X-ray:** 12 leadless parts per board (the FPGA's ball grid and the
   QFNs).
 
 **Assembly at PCBWay: its calculator.** It was given turnkey, 5 boards,
 129 kinds, 446 surface-mount parts, 6 ball-grid or QFP parts and 5
-through-hole parts. The figure excludes the board and the parts.
+through-hole parts. The figure excludes the board and the parts. **Those
+are the counts of 2026-11-30.** The calculator was not asked again after
+the audit fixes, which added eight kinds of part; expect a little more.
 
 **Parts: LCSC's prices**, the shop JLCPCB assembles from. They were read
-from LCSC's search pages on 2026-11-29, and for the two Infineon MOSFETs
-on 2026-11-30.
+from LCSC's search pages on 2026-11-29, for the two Infineon MOSFETs
+on 2026-11-30, and for the five parts the audit fixes added on
+2026-12-06.
 - **Price used:** the first price break, which for resistors and
   capacitors is often 100 or more.
 - **Resistors and capacitors:** one typical part of each kind stands in

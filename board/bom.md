@@ -333,3 +333,24 @@ person with a browser should check before ordering. Each maker's datasheet is in
 | TPS62933DRLR | 1 | TI_DRL0008A_SOT-5X3-8_1.2x2.1mm_P0.5mm |
 | UCC27524DR | 1 | TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm |
 | made: cut for single-ended | 6 | SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm |
+
+## 4e. The audit fixes (2026-12-06)
+
+**What to take away:** 57 parts more (520, were 463), nearly all of kinds already on the board. Two part numbers are
+new. Prices and stock were not read for any of them.
+
+| Part | How many | What for | Source |
+|---|---|---|---|
+| Nexperia BAS16 (SOT23 switching diode) | 1 | The hold gate reaches the "on" line through it (audit 1.1) | "BAS16 series" data sheet, Rev. 6 |
+| Nexperia BZX84-C15 (15 V Zener, SOT23) | 1 | Clamps the reverse-battery MOSFET's gate (audit 1.2) | "BZX84 series" data sheet, Rev. 7 |
+| Nexperia BZX84-C5V1 (5.1 V Zener, SOT23) | 1 | Clamps the stop line (audit 1.7) | the same |
+| Littelfuse SMBJ5.0A | 1 | Surge diode on the logic side's 5 V (audit 1.7) | the SMBJ series data sheet already used |
+| TI SN74LVC2G08DCTR | 3 more (5) | The trip gates on the six switch commands (audit 1.5) | SCES198N |
+| TI SN74LVC1G14DBVR | 3 more (9) | The Hall lines' inverters (audit 1.3) | SCES218AA |
+| JST BM05B-GHS-TBT | 2 | The CAN connectors, in place of two 5-pin headers (audit 1.7) | JST's GH data sheet |
+| 41.2 kΩ 1 % 0603 | 8 | The voltage dividers' upper resistors, two in series each, in place of four 56 kΩ (audit 1.6). Problem 5 above is settled by this for the dividers | Vishay doc 20035 |
+| 12.1 kΩ 1 %, 2.2 Ω, 4.7 kΩ, 10 kΩ, 300 kΩ, 560 kΩ 0603; 100 nF | a few | The over-voltage trip's level, the converters' reference filter, the stop line, a pull-up, the button's dividers | as the other 0603 parts |
+| Test points, alignment marks, mounting holes | 23, 3, 6 | Nothing to buy: copper and holes | |
+
+Not covered: an assembler's own list of the parts it stocks; whether 1 % is tight enough for the over-voltage trip
+(blocks.py 7a works it out for 1 %).

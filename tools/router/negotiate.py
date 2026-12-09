@@ -83,6 +83,14 @@ class Route:
         self.halo = None       # its halos, worked out once: [(grid name, layer, y0, x0, mask)]
 
 
+# The ceiling on "present", the price of sharing a cell with another net (2026-12-06). It grows by a fixed factor each
+# round; left alone it passed 1e18 after 90 rounds. A path's cost is kept as a 64-bit number, good to 16 digits, so
+# beside one shared cell at 1e18 every unshared cell counted as nothing: all detours cost "the same", the search
+# flooded the whole board to choose among them, and a run was killed for memory. At 1e8 one shared cell still costs
+# more than any path across the board, and the difference between two detours is kept.
+PRESENT_MAX = 1e8
+
+
 class Negotiator:
     def __init__(self, board, layers, width=0.25, clearance=0.2, via=0.6, drill=0.3, pitch=0.1, via_cost=10.0,
                  layer_cost=None, free_nets=(), plane_layers=(), blocks=(), slack=0.03, margin=4.0, edge_clearance=0.3,
@@ -126,6 +134,7 @@ class Negotiator:
         self.occ_track = np.zeros((nl, self.ny, self.nx), np.int16)   # halos a new TRACK cell must stay out of
         self.occ_via = np.zeros((nl, self.ny, self.nx), np.int16)     # halos a new VIA must stay out of
         self.routes, self.stubs, self.fixed, self._others, self._terms = {}, {}, {}, {}, {}
+        self._dead = set()          # connections found to have no path at all (see route_net)
         self.log = log or (lambda *a: None)
         self.clock = {"fixed": 0.0, "search": 0.0, "searches": 0}
 
@@ -447,6 +456,15 @@ class Negotiator:
                 idx, count = self._others_at(route, net, "via", k, route.vias)
                 hit |= count > 0
             bad += [(-1, int(c)) for c in idx[hit]]
+            # Two vias of this net itself closer than the board allows two drilled holes (2026-12-06). Late in a crowded
+            # run a net hopped from layer to layer every few cells to dodge others: 27 pairs of holes on one net, some
+            # overlapping, which no factory drills. They count as a conflict, so the net is routed again.
+            if self.hole_gap > 0 and len(route.vias) > 1:
+                ys, xs = idx // self.nx, idx % self.nx
+                need = (self.drill + self.hole_gap) / self.pitch       # centre to centre, in cells
+                d2 = (xs[:, None] - xs[None, :]) ** 2 + (ys[:, None] - ys[None, :]) ** 2
+                np.fill_diagonal(d2, np.iinfo(np.int64).max)
+                bad += [(-1, int(c)) for c in idx[(d2 < need * need - 1e-6).any(1)]]
         return bad
 
     # ---------------------------------------------------------------- search
@@ -610,7 +628,8 @@ class Negotiator:
         terms = self._terms[key]
         stubs = self.stubs.get(net, {})
         tree = set(terms[0][1])
-        left = list(terms[1:])
+        left = list(enumerate(terms))[1:]
+        joined = {0}                                               # which terminals the tree holds so far
         failed = 0
 
         def centre(item, cells):
@@ -623,11 +642,26 @@ class Negotiator:
         while left:
             cells = np.fromiter((c for _, c in tree), np.int64)
             tx, ty = self.g.xs[cells % self.nx], self.g.ys[cells // self.nx]
-            near = [float(np.hypot(tx - centres[id(t[0])][0], ty - centres[id(t[0])][1]).min()) for t in left]
-            pad, sources = left.pop(int(np.argmin(near)))
-            path = self.search(net, sources, tree, present)
-            if path is None:                                       # then the whole board
-                path = self.search(net, sources, tree, present, window=(0, 0, self.nx - 1, self.ny - 1))
+            near = [float(np.hypot(tx - centres[id(t[1][0])][0], ty - centres[id(t[1][0])][1]).min()) for t in left]
+            index, (pad, sources) = left.pop(int(np.argmin(near)))
+            # No path at all means the fixed copper walls this terminal off from the ones joined so far. Other nets
+            # are only a price, never a wall, so the answer is the same every round: it is remembered, and the
+            # search (which has to flood the whole board to be sure) is not repeated. Until 2026-12-06 it was, twice
+            # for every such connection in every round. What this takes for granted: that a track may not turn back
+            # on itself does not decide whether a path exists.
+            dead = (key, index, frozenset(joined))
+            joined.add(index)
+            path = None
+            if dead not in self._dead:
+                path = self.search(net, sources, tree, present)
+                if path is None:                                   # then the whole board
+                    path = self.search(net, sources, tree, present, window=(0, 0, self.nx - 1, self.ny - 1))
+                if path is None:
+                    self._dead.add(dead)
+                    x, y = centres[id(pad)]
+                    what = "copper already joined" if isinstance(pad, (set, frozenset)) else \
+                        f"{pad.GetParentFootprint().GetReference()}.{pad.GetNumber()}"
+                    self.log(f"no path at all: {net}, at {self.w(net):.2f} mm wide, {what} at ({x:.1f}, {y:.1f})")
             if path is None:
                 failed += 1
                 tree |= sources                                    # carry on: later pads may still join each other
@@ -645,8 +679,12 @@ class Negotiator:
         return route, failed
 
     # ---------------------------------------------------------------- all nets, negotiated
-    def run(self, nets, rounds=30, present=0.5, present_growth=1.6, history_step=1.0, time_limit=None, reroute="clashing"):
+    def run(self, nets, rounds=30, present=0.5, present_growth=1.6, history_step=1.0, time_limit=None, reroute="clashing",
+            patience=None):
         """nets: {name: [pads]}. Returns a dict of results.
+
+        patience: stop when the number of nets in conflict has not fallen below its lowest so far for this many
+        rounds (None: never stop for that). What is then still in conflict goes to settle().
 
         reroute: which nets are torn up after a round with conflicts. "clashing": only those in conflict.
         "near": those, and every net whose copper comes within a few millimetres of a conflict, so that a net that
@@ -655,6 +693,7 @@ class Negotiator:
         order = sorted(nets, key=lambda n: self._span(nets[n]))
         todo = list(order)
         failed = {}
+        fewest, since = None, 0
         for rnd in range(rounds):
             for net in todo:
                 if net in self.routes:
@@ -675,11 +714,18 @@ class Negotiator:
                      f"{sum(failed.values())} connections with no path at all, present {present:.2f}, {time.time() - began:.1f} s")
             if not clashing and not narrow:
                 break
+            if fewest is None or len(clashing) < fewest:
+                fewest, since = len(clashing), 0
+            else:
+                since += 1
+            if patience and since >= patience and not narrow:
+                self.log(f"stopping: no fewer than {fewest} nets in conflict for {since} rounds")
+                break
             for net in clashing:
                 for k, c in clashes[net]:
                     for kk in (range(len(self.layers)) if k < 0 else [k]):
                         self.history[kk].ravel()[c] += history_step
-            present *= present_growth
+            present = min(present * present_growth, PRESENT_MAX)
             movers = clashing
             if reroute == "all":
                 movers = list(order)
@@ -694,8 +740,54 @@ class Negotiator:
             todo = list(dict.fromkeys(narrow + movers))
             if time_limit and time.time() - began > time_limit:
                 break
-        clashing = [n for n in self.routes if self.conflicts(n)]
-        return {"rounds": rnd + 1, "clashing": clashing, "no_path": sum(failed.values()), "seconds": time.time() - began}
+        in_conflict = [n for n in self.routes if self.conflicts(n)]
+        for net in in_conflict:                              # where, for whoever reads the log: one line per net and layer
+            spots = {}
+            for k, c in self.conflicts(net):
+                spots.setdefault(k, []).append(c)
+            for k, cells in sorted(spots.items()):
+                idx = np.fromiter(cells, np.int64)
+                xs, ys = self.g.xs[idx % self.nx], self.g.ys[idx // self.nx]
+                self.log(f"in conflict at the end: {net}, {'a via' if k < 0 else self.layers[k]}, {len(cells)} cells, "
+                         f"x {xs.min():.1f} to {xs.max():.1f}, y {ys.min():.1f} to {ys.max():.1f}")
+        dropped = self.settle(nets, in_conflict, failed)
+        return {"rounds": rnd + 1, "clashing": dropped, "in_conflict": in_conflict, "no_path": sum(failed.values()),
+                "seconds": time.time() - began}
+
+    def settle(self, nets, in_conflict, failed):
+        """Decide which nets are left off the board when a run ends with conflicts. Returns that list.
+
+        Until 2026-12-06 every net with a conflict was left off. But a conflict takes two: with one of the pair
+        gone, the other is clear. So:
+        1. Take off the net with the most cells in conflict, look again, and repeat until none is left in conflict.
+        2. Give each net taken off one more try, shortest first, with every other net's copper priced out of reach.
+           It stays only if it found every connection and neither it nor any other net is then in conflict.
+        What is left off is unconnected, never shorted: the test is the same `conflicts` as before.
+        """
+        dropped = []
+        live = {n: len(self.conflicts(n)) for n in in_conflict}
+        while any(live.values()):
+            worst = max(live, key=lambda n: (live[n], n))
+            self._halo(self.routes[worst], worst, -1)
+            dropped.append(worst)
+            del live[worst]
+            live = {n: len(self.conflicts(n)) for n in live}
+        self.log(f"settling: {len(in_conflict)} nets in conflict, {len(dropped)} taken off to clear them")
+        kept = [n for n in self.routes if n not in dropped]
+        for net in sorted(dropped, key=lambda n: self._span(nets[n])):
+            old = self.routes[net]
+            route, bad = self.route_net(net, nets[net], 1e9)
+            self.routes[net] = route
+            self._halo(route, net, +1)
+            if bad or self.conflicts(net) or any(self.conflicts(n) for n in kept):
+                self._halo(route, net, -1)
+                self.routes[net] = old
+                continue
+            failed[net] = 0
+            kept.append(net)
+            dropped.remove(net)
+        self.log(f"settling: {len(dropped)} nets left off after one more try each")
+        return dropped
 
     def _span(self, pads):
         pts = [bl.xy(p.GetPosition()) for p in pads if not isinstance(p, (set, frozenset))]

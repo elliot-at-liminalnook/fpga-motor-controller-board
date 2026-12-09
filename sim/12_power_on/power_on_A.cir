@@ -1,0 +1,43 @@
+* lesson 12, run A: written by run.py
+Vbat bat 0 50.4
+Rsrc bat btnhi 47000.0
+Vbtn btnctl 0 PWL(0 0 0.001 0 0.001001 1 1.5 1 1.500001 0)
+Sbtn btnhi btnlo btnctl 0 sbtn
+.model sbtn SW(VT=0.5 VH=0.1 RON=0.1 ROFF=1e12)
+Ron1 btnlo onreq 300000.0
+Ron2 onreq 0 47000.0
+Conreq onreq 0 100p
+Rs1 btnlo btndiv 560000.0
+Rs2 btndiv 0 47000.0
+* the battery switch's controller: on above 2.0 V, off below 0.8 V
+Vone one 0 1
+Sctl one on onreq 0 sctl
+.model sctl SW(VT=1.4 VH=0.6 RON=1 ROFF=1e12)
+Ron on 0 1k
+* the gentle start: a steady current into the bus capacitors while the switch is on
+Bsw bat vbus I = u(V(on) - 0.5) * min(1.0132008510638297, (V(bat) - V(vbus)) / 0.005)
+Cbus vbus 0 0.0006299 ic=0
+Rload vbus 0 500.0
+* the 3.3 V rail: up 6 ms after the bus passes 10.0 V (half-way point of an RC)
+Brail railraw 0 V = 3.3 * u(V(vbus) - 10.0)
+Rrail railraw rail 1k
+Crail rail 0 8.65617024533378e-06 ic=0
+* the FPGA: loaded 4.058 s after the rail is up, if the rail stays up; it lets go of POWER_HOLD at 9.0 s
+Bprog 0 prog I = u(V(rail) - 1.65) - 1000 * V(prog) * u(1.65 - V(rail))
+Cprog prog 0 1 ic=0
+Rprog prog 0 1e9
+Bhold hold 0 V = u(V(prog) - 4.058333333333334) * u(9.0 - time) * V(rail)
+* the hold gate: follows POWER_HOLD while it has a supply, lets go without one
+Bg gint 0 V = u(V(hold) - 1.65) * V(rail)
+Sg gint gout rail 0 sgate
+.model sgate SW(VT=1.65 VH=0.05 RON=30 ROFF=1e12)
+Rgout gout 0 1e12
+Rstraight gout onreq 1m
+.model bas16 D(IS=7.813707376518093e-09 N=2.3520784319711896)
+.options reltol=1e-3 abstol=1e-9 vntol=1e-5 method=gear
+.control
+set wr_singlescale
+tran 100u 1.0 uic
+wrdata out_A.dat v(onreq) v(vbus) v(rail) v(hold) v(on) v(btndiv)
+.endc
+.end

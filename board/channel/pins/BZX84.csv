@@ -1,0 +1,5 @@
+# Nexperia BZX84 series (BZX84-C15, BZX84-C5V1), 3-pin SOT23 (TO-236AB). Source: Nexperia "BZX84 series" product data sheet (BZX84_SER), Table 2 "Pinning" on page 2: pin 1 anode, pin 3 cathode; pin 2 is not listed (not connected).
+# number,name,type
+1,A,passive
+2,NC,nc
+3,K,passive

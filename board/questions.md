@@ -477,6 +477,51 @@ up to the MOSFET's 175 °C limit. The figures below were for the old MOSFET; the
 - **Blocks:** the schematic of the FPGA block (plan step 6). Steps 1 to 3
   of the plan can start without any of these.
 
+### 28. After the audit: four decisions only the owner can make (added 2026-12-06)
+
+**What to take away:** the audit's fixes are in, but four of its findings rest on choices that are yours. Until they
+are made, the layout cannot be finished properly. They are in the order they should be decided.
+
+**a. One board, or a base board and channel boards?**
+
+- features.md wants a channel copied three or four times. The "channel" now carries things a robot needs once: the
+  fuse, the battery switch, the power button, the USB socket, five supplies, the motion sensor. At 180 x 150 mm it
+  cannot be tiled.
+- **Recommendation:** split it. A base board with the battery entry, the supplies, USB and the motion sensor; channel
+  boards with the bridge, the driver, the sensing and (if you keep one per channel) the FPGA.
+- **If it stays one board:** nothing changes, but three motors need three fuses, three buttons and three USB sockets.
+
+**b. The FPGA's package.**
+
+- The ECP5 is in a 256-ball grid. Its supply capacitors belong under it, on the back. The back is the face that
+  bolts to the frame, so they stand 20 mm away instead, which is too far to do their job (audit 2.5). This could not
+  be fixed in the layout.
+- **Option 1:** the same chip family in a 144-pin package with leads (Lattice lists the 12F and 25F so: data sheet
+  page 100). Capacitors can then stand at the pins. The 25F has 24,000 logic cells; the design uses about 2,600.
+- **Option 2:** allow a few small capacitors on the back, in a pocket cut in the insulating pad.
+- **Recommendation:** option 1, decided together with (a).
+
+**c. The board's copper: which fabricator, which stack-up, how thick.**
+
+- Every current figure in `powerpaths.py` assumes 35 µm copper outside and 17.5 µm inside. No fabricator's page has
+  been read for it. 60 A in 35 µm is 373 A per mm² in the phase copper (audit 2.3).
+- Thicker copper (70 µm) halves that. But thick copper needs wider gaps between tracks, and the FPGA's ball grid
+  needs 0.1 mm gaps. On one board the two pull against each other; on two boards (a) they do not.
+- **Recommendation:** decide after (a). Then one of us reads that fabricator's figures into one file the checks use.
+
+**d. Should the gate driver's supply pin come from the 12 V rail?**
+
+- Its VM pin is rated 80 V and is on the bus today. TI allows a separate supply for it (SLVSDY6A page 4). On 12 V it
+  would never see a bus surge, and only the capacitors would still be 80 V parts.
+- **What it costs:** the MOSFETs' gate voltage falls from about 10.5 V to about 8 V (page 12), so they run a little
+  warmer; lesson 08 and `gatedrive.py` would be redone.
+- **Recommendation:** not now. The new over-voltage trip covers the case (lesson 13). Worth doing if a motor above
+  about 145 µH per phase is chosen.
+
+Smaller, also yours: whether four seconds on the power button is acceptable (lesson 12; a design file can ask for
+a faster flash clock); whether the logic side's 5 V needs protection against a steady wrong voltage (decisions.md,
+35 n); whether the over-voltage trip should have its own latch and FPGA pin (35 f).
+
 ### Smaller decisions
 
 Each changes one part or one line. The recommendation is the source

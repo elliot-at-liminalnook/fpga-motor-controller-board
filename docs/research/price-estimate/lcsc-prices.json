@@ -765,5 +765,70 @@
   ],
   "url": "https://www.lcsc.com/category/1288.html?scene=FULL_MATCH&globalKeyword=W25Q32JVSSIQ&s_z=n_q_W25Q32JVSSIQ",
   "read": "2026-11-29"
+ },
+ "BM05B-GHS-TBT": {
+  "searched": "BM05B-GHS-TBT",
+  "part": "BM05B-GHS-TBT(LF)(SN)(N)",
+  "lcsc": "C189891",
+  "stock": "47,095",
+  "prices": [
+   "5+ $0.2988",
+   "50+ $0.2407",
+   "2,500+ $0.1646"
+  ],
+  "url": "https://www.lcsc.com/search?q=BM05B-GHS-TBT",
+  "read": "2026-12-06"
+ },
+ "BAS16": {
+  "searched": "BAS16",
+  "part": "BAS16 (Nexperia)",
+  "lcsc": "C549197",
+  "stock": "95,245",
+  "prices": [
+   "500+ $0.0059",
+   "2,000+ $0.0055",
+   "10,000+ $0.0049"
+  ],
+  "url": "https://www.lcsc.com/search?q=BAS16",
+  "read": "2026-12-06"
+ },
+ "BZX84-C15,215": {
+  "searched": "BZX84-C15",
+  "part": "BZX84-C15,215",
+  "lcsc": "C143972",
+  "stock": "42,990",
+  "prices": [
+   "10+ $0.0333",
+   "100+ $0.0257",
+   "6,000+ $0.0167"
+  ],
+  "url": "https://www.lcsc.com/search?q=BZX84-C15",
+  "read": "2026-12-06"
+ },
+ "BZX84-C5V1,215": {
+  "searched": "BZX84-C5V1",
+  "part": "BZX84-C5V1,215",
+  "lcsc": "C294621",
+  "stock": "30,000",
+  "prices": [
+   "10+ $0.0553",
+   "100+ $0.0414",
+   "6,000+ $0.0244"
+  ],
+  "url": "https://www.lcsc.com/search?q=BZX84-C5V1",
+  "read": "2026-12-06"
+ },
+ "SMBJ5.0A": {
+  "searched": "SMBJ5.0A",
+  "part": "SMBJ5.0A (Littelfuse)",
+  "lcsc": "C83333",
+  "stock": "41,230",
+  "prices": [
+   "5+ $0.1055",
+   "50+ $0.0845",
+   "3,000+ $0.0523"
+  ],
+  "url": "https://www.lcsc.com/search?q=SMBJ5.0A",
+  "read": "2026-12-06"
  }
 }

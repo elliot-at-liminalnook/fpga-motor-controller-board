@@ -479,3 +479,18 @@ The battery switch, Infineon's IPB020N10N5LF, has the same drawing on page 10 of
 Compared with TI's KTT0002A for the CSD19536KTT (no longer on the board), Infineon's tab
 land is wider (10.8 against 8.55) and longer (9.4 against 7.48), and the gap from the lead lands to
 the tab is 2.15 mm against 4.65.
+
+## 13. The audit fixes (2026-12-06)
+
+**What to take away:** the fixes add three small diodes, two connectors
+and three kinds of mechanical footprint. None has a footprint drawn
+from its own maker's land pattern. That is recorded here, not fixed.
+
+| Part | Footprint used | What it rests on | Not checked |
+|---|---|---|---|
+| Nexperia BAS16, BZX84-C15, BZX84-C5V1 (SOT23, JEDEC TO-236AB) | `channel:TI_DBZ0003A_SOT-23-3`, drawn in section 11 for TI's ESD2CAN24 | The same JEDEC outline: three leads, 0.95 mm between the two on one side. Nexperia's data sheets give the outline (BAS16 series page 3) | **Nexperia's own soldering footprint was not read or compared.** Pin 1 anode, pin 3 cathode on both parts (BAS16 series page 2; BZX84 series page 2) |
+| JST GH 5-pin, BM05B-GHS-TBT (the two CAN connectors) | KiCad's `Connector_JST:JST_GH_BM05B-GHS-TBT_1x05-1MP_P1.25mm_Vertical` | The same family and KiCad library as the 4-, 6- and 10-pin GH connectors of section 11 | Not compared with JST's drawing pad by pad |
+| SMBJ5.0A (logic supply surge diode) | KiCad's `Diode_SMD:D_SMB`, as the SMBJ58A | Section 11 | As there |
+| Mounting hole, M3 | KiCad's `MountingHole:MountingHole_3.2mm_M3` | 3.2 mm, not plated, no copper. No standard was read for the hole size | The screw's head: `layout.py` keeps copper 3.6 mm from the centre, a design decision |
+| Alignment mark | KiCad's `Fiducial:Fiducial_1mm_Mask2mm` | A 1 mm copper dot in a 2 mm opening | What the assembler asks for: none is chosen |
+| Test point | KiCad's `TestPoint:TestPoint_Pad_D1.0mm` | A 1 mm bare pad | |
