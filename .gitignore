@@ -9,4 +9,6 @@ board/*/out/
 docs/reference/trampa_mkvi/
 # Trampa's manual: their document, no open licence. See docs/reference/vesc6_mkvi_manual.
 docs/reference/vesc6_open_hardware/Published Schematics/V6mk6.pdf
+# An MK4 schematic that came with the community project: licence not confirmed (removed from git 2026-12-09).
+docs/reference/vesc6_open_hardware/Published Schematics/VESC_6_mk4.pdf
 tools/router/_build/

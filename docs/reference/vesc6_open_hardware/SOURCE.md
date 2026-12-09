@@ -19,6 +19,7 @@ by craigg96. Our working copy, which may be changed, is in
 - The author's README, parts list and placement file.
 - The firmware hardware-configuration files in `Software/hwconf`.
 - The three PDFs in `Published Schematics`: two schematics and a manual.
+  Only one, `VESC_6_mk5.pdf`, is kept in git (see the note below).
 
 ## What was left out
 
@@ -32,7 +33,10 @@ These came with the repository and are not covered by its MIT licence.
 
 - `VESC_6_mk5.pdf` is the same file as the one reviewed in
   [../vesc6](../vesc6/README.md).
-- `VESC_6_mk4.pdf` has not been reviewed.
+- `VESC_6_mk4.pdf` has not been reviewed, and where its licence is
+  stated has not been found. **It is not kept in git** (removed on
+  2026-12-09; `.gitignore` lists it). It is in the repository above.
+  The commits before that date still hold it.
 - `V6mk6.pdf` is **not a schematic**, despite the folder name. It is
   Trampa's user manual for the VESC 6 MkVI, revision 1.0, dated
   2022-07-04. It is reviewed in

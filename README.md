@@ -104,7 +104,6 @@ cover it:
 |---|---|---|
 | The community VESC 6 KiCad project, by craigg96 | `docs/reference/vesc6_open_hardware`, and our changed copy in `sim/baseline_vesc6/kicad` | MIT, craigg96's own: the `LICENSE` file in each folder |
 | The official VESC 6 MK5 schematic, by Benjamin Vedder | `docs/reference/vesc6/VESC_6_mk5.pdf`, and the same file in `docs/reference/vesc6_open_hardware/Published Schematics` | Creative Commons Attribution-ShareAlike 4.0, as its source page states |
-| A VESC 6 MK4 schematic that came with the community project | `docs/reference/vesc6_open_hardware/Published Schematics/VESC_6_mk4.pdf` | **Not confirmed.** It is not covered by the community project's MIT licence, and we have not reviewed it |
 | Trampa's VESC 6 MkVI manual | not stored; only our review of it, in `docs/reference/vesc6_mkvi_manual` | none: Trampa's document |
 
 [docs/reference/README.md](docs/reference/README.md) says where each came
