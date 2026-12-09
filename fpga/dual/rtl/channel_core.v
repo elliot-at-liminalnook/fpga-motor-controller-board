@@ -31,6 +31,9 @@ module channel_core #(
     parameter HALF = 900, parameter DEAD = 15,
     parameter TIMEOUT = 200, parameter RAMP_STEP = 60, parameter RAMP_MAX = 2000,
     parameter signed [15:0] SENSE_LIMIT = 16'sd993,      // 5 A                              PLACEHOLDER
+    parameter signed [15:0] I_SLEW = 16'sd1589,           // Q15 per period: 8 A
+    parameter signed [7:0] C_LATE = 8'sd27,               // 5.3 us of the 50 us period, in 256ths
+    parameter ZERO_SKIP = 8,                              // periods driven alike before the zero readings are taken
     parameter SAMPLE_LAG = 58,                            // clocks: 1.6 us
     parameter SENSE_N = 16,                               // PWM periods in a row: 0.8 ms         PLACEHOLDER
     parameter EVERY = 20,
@@ -48,6 +51,22 @@ module channel_core #(
     input  wire run_req, clear_fault, heartbeat,
     input  wire signed [15:0] iq_cmd, id_cmd, kp, ki, target, g1, g2,
     input  wire        [15:0] aux,
+    // the motor's own figures, and finding them out (identify.v)
+    input  wire        [5:0]  pairs,          // pole pairs
+    input  wire        [12:0] offset,         // the sensor's count when the rotor is lined up with phase A
+    input  wire               dir,            // 1: the sensor counts down when the windings turn the rotor forwards
+    input  wire               ident_start,
+    input  wire signed [15:0] i_test,
+    output wire               ident_load, ident_load_m, ident_load_f,
+    output wire signed [15:0] ident_kff,
+    input  wire signed [15:0] kff,            // the motor's back-EMF constant, as foc_core2's feed-forward wants it (identify.v)
+    output wire        [5:0]  ident_pairs,
+    output wire        [12:0] ident_offset,
+    output wire               ident_dir,
+    output wire signed [15:0] ident_kp, ident_ki, ident_dv, ident_di, ident_dvq, ident_ds,
+    output wire        [15:0] ident_tau,
+    output wire signed [31:0] ident_moved,
+    output wire        [7:0]  ident_flags,
     output wire        [15:0] status,
     output wire signed [15:0] id, iq,
     output reg         [15:0] angle,
@@ -63,10 +82,41 @@ module channel_core #(
     wire [W-1:0] cmp_a, cmp_b, cmp_c;
     wire [12:0] count;
     wire signed [15:0] id_ref, iq_ref, vd, vq, iq_want;
-    // converter code 0..4095 with zero current at 2048 -> Q15 (as the trial)
-    wire signed [15:0] ia = {d0 ^ 12'h800, 4'b0}, ib = {d1 ^ 12'h800, 4'b0}, ic_read = {d2 ^ 12'h800, 4'b0};
+    // Converter code 0..4095 -> Q15. WHERE ZERO CURRENT READS IS MEASURED, not taken as 2048, and it is measured
+    // WITH THE BRIDGE SWITCHING: each time the bridge starts, the three legs are first driven alike (half the bus
+    // each, so no current flows) for ZERO_SKIP + 32 periods, and the last 32 readings of each phase are averaged.
+    // That is zero until the next start. In the simulation of 2026-12-09 zero read 2 to 3 codes away from where it
+    // reads with the bridge off (0.2 A, which was 7 % of a small motor's test current), so measuring it with the
+    // bridge off, tried first, did not help. Legs driven alike are a short across a motor that is turning, so if the
+    // sensor moves by one count the measurement is given up at once and the zeros from the last start are kept.
+    reg [16:0] zsum_a, zsum_b, zsum_c;
+    reg [15:0] zero_a, zero_b, zero_c;                       // code x 16
+    reg [5:0]  zn;
+    reg        zeroed;
+    reg [12:0] zcount;
+    function signed [15:0] centred(input [11:0] code, input [15:0] zero);
+        reg signed [17:0] x;
+        begin
+            x = $signed({2'b0, code, 4'b0}) - $signed({2'b0, zero});
+            centred = (x > 18'sd32767) ? 16'sd32767 : (x < -18'sd32768) ? -16'sd32768 : x[15:0];
+        end
+    endfunction
+    wire signed [15:0] ia = centred(d0, zero_a), ib = centred(d1, zero_b), ic_read = centred(d2, zero_c);
     wire signed [16:0] nsum = -(ia + ib);
-    wire signed [17:0] left_over = ia + ib + ic_read;
+    // PHASE C, READ C_LATE / 256 OF A PERIOD AFTER A AND B, IS PUT BACK TO THEIR MOMENT before the three are added:
+    // what it changed by since the period before, times that fraction, is taken off. At 12,000 rpm with 7 pole
+    // pairs the current turns through 26 degrees a period, and at 60 A the 5.3 us were worth 2.8 A of the 5 A
+    // allowed: braking hard from top speed stopped itself with a sensor fault (simulation, 2026-12-09).
+    reg  signed [15:0] c_last, c_then;
+    reg  [2:0] done_d;
+    wire signed [16:0] c_step = c_last - c_then;
+    wire signed [24:0] c_back = c_step * C_LATE;
+    wire signed [17:0] left_over = ia + ib + c_last - (c_back >>> 8);
+    always @(posedge clk) begin
+        done_d <= {done_d[1:0], adc_done};
+        if (rst) begin c_last <= 0; c_then <= 0; end
+        else if (adc_done) begin c_last <= ic_read; c_then <= c_last; end
+    end
     reg  signed [15:0] ic;
     reg  sense_bad, sum_off, sample_late;
     reg  [7:0] lag;
@@ -77,11 +127,39 @@ module channel_core #(
         sample_late <= (lag == SAMPLE_LAG);
         if (rst) lag <= 0; else if (sample) lag <= 8'd1; else if (lag != 0) lag <= (lag == SAMPLE_LAG) ? 8'd0 : lag + 1'b1;
         if (rst) off_run <= 0;
-        else if (adc_done) off_run <= !sum_off ? 8'd0 : (off_run == SENSE_N) ? off_run : off_run + 1'b1;
+        else if (done_d[2]) off_run <= !sum_off ? 8'd0 : (off_run == SENSE_N) ? off_run : off_run + 1'b1;
         sense_bad <= (off_run == SENSE_N);
     end
-    // electrical angle = count x pole pairs x 65536 / 8192. PLACEHOLDER: 7 pole pairs, 8192 counts per turn
-    always @(posedge clk) angle <= {count, 6'b0} - {count, 3'b0};      // x 56
+    // electrical angle = (count - offset) x pole pairs x 65536 / 8192, the other way round if the sensor counts
+    // backwards. 8192 counts per turn is still a PLACEHOLDER. While identify.v is finding the motor out it sets the
+    // angle itself.
+    wire ident_active, ident_open, ident_force;
+    wire [15:0] ident_angle;
+    wire signed [15:0] ident_vd, ident_id, ident_iq;
+    wire [12:0] rel = count - offset;
+    reg  [18:0] turned;
+    wire [15:0] electrical = {turned[12:0], 3'b0};
+    always @(posedge clk) begin
+        turned <= rel * pairs;
+        angle <= ident_force ? ident_angle : dir ? -electrical : electrical;
+    end
+    // How far the angle moves in one PWM period: for the angle a period ahead, and for the back-EMF feed-forward.
+    reg  [15:0] angle_then;
+    reg  signed [15:0] turn, ff;
+    wire signed [31:0] ff_w = (turn * kff) >>> 8;
+    always @(posedge clk) begin
+        if (adc_done) begin turn <= angle - angle_then; angle_then <= angle; end
+        ff <= (ff_w > 32'sd32767) ? 16'sd32767 : (ff_w < -32'sd32768) ? -16'sd32768 : ff_w[15:0];
+    end
+    // THE CURRENT TARGET MOVES BY AT MOST I_SLEW A PERIOD (8 A, so 0 to 60 A takes 0.4 ms). Asked to go from +60 A
+    // to -60 A in one step at top speed, the loop overshot to 81 A and tripped (simulation, 2026-12-09).
+    wire signed [15:0] iq_asked = ident_active ? ident_iq : iq_want;
+    reg  signed [15:0] iq_paced;
+    wire signed [16:0] gap = iq_asked - iq_paced;
+    always @(posedge clk) begin
+        if (rst || !run || !awake || !zeroed) iq_paced <= 0;
+        else if (adc_done) iq_paced <= (gap > I_SLEW) ? iq_paced + I_SLEW : (gap < -I_SLEW) ? iq_paced - I_SLEW : iq_asked;
+    end
     reg nf1, nf2, t1, t2, tripped, booted, awake;
     reg [5:0] waking;
     reg [3:0] pulse;
@@ -97,6 +175,20 @@ module channel_core #(
             if (clear_fault && state == 2'd0) begin tripped <= 1'b0; pulse <= 4'd8; end
         end
     end
+    wire going = run && awake && zeroed;                     // the loop may work
+    always @(posedge clk) begin
+        if (rst) begin zero_a <= 16'h8000; zero_b <= 16'h8000; zero_c <= 16'h8000; zeroed <= 1'b0; zn <= 0; zsum_a <= 0; zsum_b <= 0; zsum_c <= 0; zcount <= 0; end
+        else if (!run || !awake) begin zeroed <= 1'b0; zn <= 0; zsum_a <= 0; zsum_b <= 0; zsum_c <= 0; zcount <= count; end
+        else if (!zeroed && adc_done) begin
+            if (count != zcount) zeroed <= 1'b1;
+            else if (zn == ZERO_SKIP + 31) begin
+                zero_a <= (zsum_a + {5'd0, d0}) >> 1; zero_b <= (zsum_b + {5'd0, d1}) >> 1; zero_c <= (zsum_c + {5'd0, d2}) >> 1; zeroed <= 1'b1;
+            end else begin
+                zn <= zn + 1'b1;
+                if (zn >= ZERO_SKIP) begin zsum_a <= zsum_a + {5'd0, d0}; zsum_b <= zsum_b + {5'd0, d1}; zsum_c <= zsum_c + {5'd0, d2}; end
+            end
+        end
+    end
     assign trip_reset = (pulse != 0);
 
     pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD)) pwm (.clk(clk), .rst(rst), .run(run && awake), .cmp_a(cmp_a), .cmp_b(cmp_b),
@@ -104,15 +196,20 @@ module channel_core #(
     ads7038_link adc (.clk(clk), .rst(rst), .sample(sample_late), .filt(aux[1:0]), .sclk(adc_sclk), .cs_n(adc_cs_n), .mosi(adc_mosi),
         .miso_a(adc_miso_a), .miso_b(adc_miso_b), .da(d0), .db(d1), .dc(d2), .vbus(vbus), .done(adc_done), .ready(adc_ready));
     quad_enc enc (.clk(clk), .rst(rst), .a(enc_a), .b(enc_b), .z(enc_z), .count(count));
-    motion #(.EVERY(EVERY)) move (.clk(clk), .rst(rst), .tick(adc_done), .hold(!run || !awake), .mode(aux[3:2]), .count(count),
+    motion #(.EVERY(EVERY)) move (.clk(clk), .rst(rst), .tick(adc_done), .hold(!going), .mode(aux[3:2]), .count(count),
         .target(target), .limit(iq_cmd), .g1(g1), .g2(g2), .iq_out(iq_want), .position(position), .speed(speed));
     safety #(.TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) safe (.clk(clk), .rst(rst),
         .tick(adc_done), .heartbeat(heartbeat), .logic_present(1'b1), .run_req(run_req && nf2 && !t2 && !tripped && adc_ready),
-        .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(id_cmd), .iq_cmd(iq_want), .id_ref(id_ref),
+        .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(ident_active ? ident_id : id_cmd), .iq_cmd(iq_paced), .id_ref(id_ref),
         .iq_ref(iq_ref), .state(state), .run(run), .fault_over(fault_over), .fault_link(fault_link), .fault_sense(fault_sense));
     reg go;
     always @(posedge clk) go <= adc_done;
-    foc_core #(.HALF(HALF), .W(W)) foc (.clk(clk), .rst(rst), .start(go), .hold(!run || t2 || !awake), .ia(ia), .ib(ib), .ic(ic),
+    identify ident (.clk(clk), .rst(rst), .tick(adc_done), .start(ident_start), .enabled(going && state == 2'd1), .i_test(i_test),
+        .id(id), .vq(vq), .position(position), .count(count), .speed(speed), .active(ident_active), .open(ident_open),
+        .steer(ident_force), .angle_f(ident_angle), .vd_set(ident_vd), .id_ref(ident_id), .iq_ref(ident_iq), .load(ident_load), .load_m(ident_load_m), .load_f(ident_load_f), .kff(ident_kff),
+        .pairs(ident_pairs), .offset(ident_offset), .dir(ident_dir), .kp(ident_kp), .ki(ident_ki), .r_dv(ident_dv),
+        .r_di(ident_di), .r_tau(ident_tau), .r_moved(ident_moved), .r_dvq(ident_dvq), .r_ds(ident_ds), .flags(ident_flags));
+    foc_core2 #(.HALF(HALF), .W(W)) foc (.open(ident_open || !zeroed), .vd_set(zeroed ? ident_vd : 16'sd0), .ff(ff), .angle_out(angle + turn), .clk(clk), .rst(rst), .start(go), .hold(!run || t2 || !awake), .ia(ia), .ib(ib), .ic(ic),
         .angle(angle), .id_ref(id_ref), .iq_ref(iq_ref), .kp(kp), .ki(ki), .id(id), .iq(iq), .vd(vd), .vq(vq),
         .cmp_a(cmp_a), .cmp_b(cmp_b), .cmp_c(cmp_c), .done(foc_done));
     assign status = {6'd0, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};

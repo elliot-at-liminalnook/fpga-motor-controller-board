@@ -319,6 +319,7 @@ struct Board {
     struct Motor {
         std::array<std::string, 3> wire; std::array<int, 3> coil, emf; int fault = -1, ground = -1;
         double flux = 0.031 / (1.5 * 7), pairs = 7, J = 1e-4, B = 1e-4, load = 0, theta = 0, omega = 0, torque = 0; bool locked = false;
+        double R = MOTOR_R, L = MOTOR_L, sensor = 1, drag = 0;      // sensor -1: it counts the other way; drag: friction that does not grow with speed, N m
         double i[3] = {0, 0, 0};
     };
     std::array<Motor, 2> motor;
@@ -328,7 +329,7 @@ struct Board {
             Motor& m = motor[ch]; std::string p = "motor" + std::to_string(ch + 1);
             for (int k = 0; k < 3; k++) {
                 std::string a = p + "#r" + std::to_string(k), b = p + "#l" + std::to_string(k);
-                R(a, m.wire[k], a, MOTOR_R); m.coil[k] = L(b, a, b, MOTOR_L); m.emf[k] = V(b, b, p + "#star", 0);
+                R(a, m.wire[k], a, m.R); m.coil[k] = L(b, a, b, m.L); m.emf[k] = V(b, b, p + "#star", 0);
             }
             // the fault: wires A and B joined through a length of cable (the rig, netlist.py)
             m.fault = SW(m.wire[0], p + "#short", SHORT_R); L(p + "#short", p + "#short", m.wire[1], SHORT_L);
@@ -346,7 +347,12 @@ struct Board {
             for (int k = 0; k < 3; k++) { m.i[k] = s.ind[m.coil[k]].i; t -= m.pairs * m.flux * m.i[k] * std::sin(m.pairs * m.theta - k * 2 * PI / 3); }
             m.torque = t;
             if (m.locked) { m.omega = 0; continue; }
-            m.omega += H * (t - m.B * m.omega - m.load) / m.J;
+            double push = t - m.B * m.omega - m.load;
+            if (m.drag > 0) {                                  // dry friction: holds a still rotor against less than itself, else opposes the motion
+                if (std::fabs(m.omega) < 1e-3 && std::fabs(push) <= m.drag) { m.omega = 0; continue; }
+                push -= m.drag * (m.omega > 0 ? 1 : m.omega < 0 ? -1 : (push > 0 ? 1 : -1));
+            }
+            m.omega += H * push / m.J;
             m.theta += H * m.omega;
         }
     }
@@ -363,8 +369,27 @@ int main(int argc, char** argv) {
     Verilated::commandArgs(argc, argv);
     Board b;
     build_board(b);
+    {   // the motors and the battery of this run: lines "M <channel> <what> <value>" and "G <what> <value>", before anything is built
+        std::ifstream in(argv[1]); std::string line;
+        while (std::getline(in, line)) {
+            std::istringstream ls(line); std::string kind, key; ls >> kind;
+            if (kind == "M") {
+                int ch; double v; ls >> ch >> key >> v; Board::Motor& m = b.motor[ch - 1];
+                if (key == "R") m.R = v; else if (key == "L") m.L = v; else if (key == "flux") m.flux = v; else if (key == "pairs") m.pairs = v;
+                else if (key == "J") m.J = v; else if (key == "B") m.B = v; else if (key == "theta") m.theta = v; else if (key == "sensor") m.sensor = v;
+                else if (key == "drag") m.drag = v; else { fprintf(stderr, "unknown motor figure %s\n", key.c_str()); return 2; }
+            } else if (kind == "G") {
+                double v; ls >> key >> v; bool done = false;
+                if (key == "battery") { for (auto& s : b.s.src) if (s.a == b.s.node("BATT")) { s.v = v; done = true; } }
+                else if (key == "supply_r") { for (auto& r : b.s.res) if ((r.a == b.s.node("BATT") && r.b == b.s.node("LEAD")) || (r.b == b.s.node("BATT") && r.a == b.s.node("LEAD"))) { r.g = 1 / v; done = true; } }
+                if (!done) { fprintf(stderr, "unknown rig figure %s\n", key.c_str()); return 2; }
+            }
+        }
+    }
     b.add_motors();
     b.s.finish();
+    int lead = -1;
+    for (size_t k = 0; k < b.s.ind.size(); k++) if (b.s.ind[k].a == b.s.node("LEAD") || b.s.ind[k].b == b.s.node("LEAD")) lead = (int)k;
     std::vector<Frame> frames; std::vector<Event> events; long total = 0; int every = 1800;
     {
         std::ifstream in(argv[1]); std::string line;
@@ -392,11 +417,11 @@ int main(int argc, char** argv) {
     int vbus = b.s.node("VBUS");
     FILE* log = fopen((std::string(argv[2]) + ".csv").c_str(), "w");
     FILE* ev = fopen((std::string(argv[2]) + ".events").c_str(), "w");
-    fprintf(log, "t,vbus");
-    for (int ch = 1; ch <= 2; ch++) fprintf(log, ",ia%d,ib%d,ic%d,theta%d,omega%d,torque%d,id_true%d,iq_true%d,id_fpga%d,iq_fpga%d,iq_ref%d,state%d,en%d,trip%d,pos%d,speed%d,vbus_code%d,curr_a%d,status%d", ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch);
+    fprintf(log, "t,vbus,ibatt");
+    for (int ch = 1; ch <= 2; ch++) fprintf(log, ",ia%d,ib%d,ic%d,theta%d,omega%d,torque%d,id_true%d,iq_true%d,id_fpga%d,iq_fpga%d,iq_ref%d,state%d,en%d,trip%d,pos%d,speed%d,vbus_code%d,curr_a%d,status%d,vd%d,vq%d", ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch);
     fprintf(log, ",wdt_ok\n");
     size_t fi = 0, ei = 0; long acks = 0, shoot = 0, frames_played = 0, kicks = 0;
-    double peak[2] = {0, 0}, idsum[2] = {0, 0}, iqsum[2] = {0, 0}; bool can_tx_was = true, kick_was = false, frozen = false, armed = false; long since = 0;
+    double peak[2] = {0, 0}, idsum[2] = {0, 0}, iqsum[2] = {0, 0}, ibsum = 0; bool can_tx_was = true, kick_was = false, frozen = false, armed = false; long since = 0;
     std::vector<char> watch_was(b.d.size(), 0);
     std::vector<std::pair<std::string, int>> watch;
     for (auto& kv : b.dindex) if (kv.first.find("TRIP") != std::string::npos || kv.first.find("_EN") != std::string::npos || kv.first == "WDT_OK" || kv.first == "SYS_OK" || kv.first.find("OC_N_CLEAN") != std::string::npos) watch.push_back({kv.first, kv.second});
@@ -466,7 +491,7 @@ int main(int argc, char** argv) {
         int ma = 0, mb = 0, tr = 0, nf = 0, ea = 0, eb = 0;
         for (int ch = 0; ch < 2; ch++) {
             ma |= b.d[miso[ch]] << ch; mb |= b.d[miso2[ch]] << ch; tr |= b.d[trip[ch]] << ch; nf |= b.d[nfault[ch]] << ch;
-            long c = (long)std::floor(b.motor[ch].theta / (2 * PI) * 8192.0); int qd = (int)(((c % 4) + 4) % 4);
+            long c = (long)std::floor(b.motor[ch].sensor * b.motor[ch].theta / (2 * PI) * 8192.0); int qd = (int)(((c % 4) + 4) % 4);
             ea |= ((qd == 1 || qd == 2) ? 1 : 0) << ch; eb |= ((qd == 2 || qd == 3) ? 1 : 0) << ch;
         }
         top->adc_miso_a = ma; top->adc_miso_b = mb; top->trip = tr; top->nfault = nf; top->enc_a = ea; top->enc_b = eb; top->enc_z = 0;
@@ -477,13 +502,13 @@ int main(int argc, char** argv) {
             if (whole && (a != bb || bb != c)) { armed = false; frozen = true; fprintf(ev, "%.9f FROZEN 1\n", t); }
         }
         if (!frozen) { top->clk = 0; top->eval(); top->clk = 1; top->eval(); }
-        since++;
+        since++; ibsum += b.s.ind[lead].i * (b.s.ind[lead].a == b.s.node("LEAD") ? 1 : -1);
         for (int ch = 0; ch < 2; ch++) {                                 // the true currents along and across the magnets, averaged over a PWM period
             const Board::Motor& m = b.motor[ch]; double te = m.pairs * m.theta, al = (2 * m.i[0] - m.i[1] - m.i[2]) / 3, be = (m.i[1] - m.i[2]) / std::sqrt(3.0);
             idsum[ch] += al * std::cos(te) + be * std::sin(te); iqsum[ch] += be * std::cos(te) - al * std::sin(te);
         }
         if (n % every == every / 2) {
-            fprintf(log, "%.9f,%.4f", t, b.s.v(vbus));
+            fprintf(log, "%.9f,%.4f,%.4f", t, b.s.v(vbus), ibsum / since); ibsum = 0;
             for (int ch = 0; ch < 2; ch++) {
                 const Board::Motor& m = b.motor[ch];
                 double idt = idsum[ch] / since, iqt = iqsum[ch] / since;
@@ -492,8 +517,8 @@ int main(int argc, char** argv) {
                 int iqr = ch ? (int16_t)CORE(1, iq_ref) : (int16_t)CORE(0, iq_ref), st = ch ? CORE(1, state) : CORE(0, state);
                 int pos = ch ? (int32_t)CORE(1, position) : (int32_t)CORE(0, position), sp = ch ? (int16_t)CORE(1, speed) : (int16_t)CORE(0, speed);
                 int vb = ch ? CORE(1, vbus) : CORE(0, vbus);
-                fprintf(log, ",%.4f,%.4f,%.4f,%.6f,%.4f,%.5f,%.4f,%.4f,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.5f,%d", m.i[0], m.i[1], m.i[2], m.theta, m.omega, m.torque, idt, iqt, idf, iqf, iqr, st,
-                        (int)b.d[enable[ch]], (int)b.d[trip[ch]], pos, sp, vb, b.s.v(b.s.node("M" + std::to_string(ch + 1) + "_CURR_A")), (int)(ch ? CORE(1, status) : CORE(0, status)));
+                fprintf(log, ",%.4f,%.4f,%.4f,%.6f,%.4f,%.5f,%.4f,%.4f,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.5f,%d,%d,%d", m.i[0], m.i[1], m.i[2], m.theta, m.omega, m.torque, idt, iqt, idf, iqf, iqr, st,
+                        (int)b.d[enable[ch]], (int)b.d[trip[ch]], pos, sp, vb, b.s.v(b.s.node("M" + std::to_string(ch + 1) + "_CURR_A")), (int)(ch ? CORE(1, status) : CORE(0, status)), (int)(int16_t)(ch ? CORE(1, vd) : CORE(0, vd)), (int)(int16_t)(ch ? CORE(1, vq) : CORE(0, vq)));
             }
             fprintf(log, ",%d\n", (int)b.d[wdt_ok]);
             since = 0;
@@ -503,6 +528,10 @@ int main(int argc, char** argv) {
     fprintf(sum, "clocks %ld\nunknowns %d\nswitches %zu\ndiodes %zu\npatterns %zu\nfactorings %ld\ndiode_resolves %ld\ndiode_stuck %ld\n", total, b.s.N, b.s.sw.size(), b.s.dio.size(), b.s.cache.size(), b.s.factorings, b.s.resolves, b.s.stuck);
     fprintf(sum, "frames %ld\nacks %ld\nshoot_through_clocks %ld\nkicks %ld\npeak1 %.3f\npeak2 %.3f\n", frames_played, acks, shoot, kicks, peak[0], peak[1]);
     for (auto& a : b.adcs) fprintf(sum, "adc %s samples %ld writes %ld pin_cfg %d gpio_cfg %d drive %d gpo %d seq %d bad_outputs %ld\n", a.ref.c_str(), a.samples, a.writes, a.reg[5], a.reg[7], a.reg[9], a.reg[0xB], a.reg[0x10], a.bad_outputs);
+#define IDENT(n) fprintf(sum, "ident %d dv %d di %d tau %d moved %d dvq %d ds %d flags %d pairs %d offset %d dir %d kp %d ki %d kff %d vbus_code %d theta %.6f\n", n + 1, \
+        (int)(int16_t)CORE(n, ident_dv), (int)(int16_t)CORE(n, ident_di), (int)CORE(n, ident_tau), (int)(int32_t)CORE(n, ident_moved), (int)(int16_t)CORE(n, ident_dvq), (int)(int16_t)CORE(n, ident_ds), \
+        (int)CORE(n, ident_flags), (int)CORE(n, pairs), (int)CORE(n, offset), (int)CORE(n, dir), (int)(int16_t)CORE(n, kp), (int)(int16_t)CORE(n, ki), (int)(int16_t)CORE(n, kff), (int)CORE(n, vbus), b.motor[n].theta)
+    IDENT(0); IDENT(1);
     { int k = 0; for (auto& w : b.sw66s) fprintf(sum, "sw66_%d %d\n", k++, (int)b.s.sw[w.sw].on); }
     fclose(sum); fclose(log); fclose(ev);
     top->final(); delete top;

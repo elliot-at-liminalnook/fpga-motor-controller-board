@@ -36,16 +36,33 @@ module dual_top #(
         wire signed [31:0] position;
         wire [15:0] aux, status, angle;
         wire [11:0] vbus;
+        wire [5:0]  pairs, ident_pairs;
+        wire [12:0] offset, ident_offset;
+        wire        dir, ident_start, ident_load, ident_load_m, ident_dir;
+        wire        ident_load_f;
+        wire signed [15:0] kff, ident_kff;
+        wire signed [15:0] i_test, ident_kp, ident_ki, ident_dv, ident_di, ident_dvq, ident_ds;
+        wire [15:0] ident_tau;
+        wire signed [31:0] ident_moved;
+        wire [7:0]  ident_flags;
         can_regs2 #(.ID(CAN_ID + 16 * n)) regs (.clk(clk), .rst(rst), .can_rx(can_rx), .can_tx(tx[n]), .run_req(run_req),
             .clear_fault(clear_fault), .heartbeat(heartbeat), .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki),
             .target(target), .g1(g1), .g2(g2), .aux(aux), .speed(speed), .position(position[15:0]),
-            .status(status), .id(id), .iq(iq), .angle(angle));
+            .status(status), .id(id), .iq(iq), .angle(angle), .pairs(pairs), .offset(offset), .dir(dir),
+            .ident_start(ident_start), .i_test(i_test), .ident_load(ident_load), .ident_load_m(ident_load_m), .ident_load_f(ident_load_f), .ident_kff(ident_kff), .kff(kff), .ident_pairs(ident_pairs),
+            .ident_offset(ident_offset), .ident_dir(ident_dir), .ident_kp(ident_kp), .ident_ki(ident_ki), .ident_dv(ident_dv),
+            .ident_di(ident_di), .ident_dvq(ident_dvq), .ident_ds(ident_ds), .ident_tau(ident_tau), .ident_moved(ident_moved),
+            .ident_flags(ident_flags), .vbus(vbus));
         channel_core #(.HALF(HALF), .DEAD(DEAD), .TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) core (
             .clk(clk), .rst(rst), .inh(inh[3 * n +: 3]), .inl(inl[3 * n +: 3]), .fpga_en(fpga_en[n]), .nfault(nfault[n]),
             .adc_sclk(adc_sclk[n]), .adc_cs_n(adc_cs_n[n]), .adc_mosi(adc_mosi[n]), .adc_miso_a(adc_miso_a[n]),
             .adc_miso_b(adc_miso_b[n]), .enc_a(enc_a[n]), .enc_b(enc_b[n]), .enc_z(enc_z[n]), .trip(trip[n]),
             .trip_reset(trip_reset[n]), .run_req(run_req), .clear_fault(clear_fault), .heartbeat(heartbeat),
             .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki), .target(target), .g1(g1), .g2(g2), .aux(aux),
+            .pairs(pairs), .offset(offset), .dir(dir), .ident_start(ident_start), .i_test(i_test), .ident_load(ident_load), .ident_load_m(ident_load_m), .ident_load_f(ident_load_f), .ident_kff(ident_kff), .kff(kff),
+            .ident_pairs(ident_pairs), .ident_offset(ident_offset), .ident_dir(ident_dir), .ident_kp(ident_kp), .ident_ki(ident_ki),
+            .ident_dv(ident_dv), .ident_di(ident_di), .ident_dvq(ident_dvq), .ident_ds(ident_ds), .ident_tau(ident_tau),
+            .ident_moved(ident_moved), .ident_flags(ident_flags),
             .status(status), .id(id), .iq(iq), .angle(angle), .speed(speed), .position(position), .vbus(vbus), .foc_done(done[n]));
     end endgenerate
     // The watchdog line changes when channel 1's sum has finished, then when channel 2's has, in turn: if either

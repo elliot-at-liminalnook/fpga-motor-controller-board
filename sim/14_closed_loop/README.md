@@ -55,7 +55,7 @@ The chips' models are this folder's own. ngspice cannot referee them.
 | | Result | Hand figure |
 |---|---|---|
 | CAN FD | 297 frames sent, all acknowledged | |
-| Current step, rotor held | 30.07 A for 30 A asked; 63 % in 0.36 ms | loop's 0.16 ms plus up to 6 PWM periods |
+| Current step, rotor held | 30.00 A for 30 A asked; 63 % in 0.51 ms | loop's 0.16 ms plus up to 9 PWM periods |
 | Wire-to-wire short | no trip: the loop holds 30 A | see below |
 | Wire to battery negative | every gate off 2.08 µs after 80 A; peak 130 A | 2.20 µs; under 156 A |
 | Restart after the fault | back at 30 A | |
@@ -95,6 +95,13 @@ Each of these was a failed run first.
 5. **The speed loop overshot by 10 % (code).** Its running sum filled up
    during a long acceleration. Fix: stop adding while the output is at
    its limit.
+
+Lessons 15 and 16 use this simulation and found sixteen more, all in
+the code; their READMEs list them. Three change what is said above:
+finding 3's check now also moves phase C's reading back by 5.3 µs;
+the loop's voltage scale is bus / √3, so the gains here are 2335 and
+2277; and the current target now rises at 8 A a period, so the 30 A
+step reaches 63 % in 0.51 ms.
 
 Two things it showed that are not faults:
 

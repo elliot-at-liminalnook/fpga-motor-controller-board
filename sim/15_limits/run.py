@@ -1,0 +1,208 @@
+#!/usr/bin/env python3
+"""Lesson 15: how much the board can do. Torque, speed, power, and the battery it takes.
+
+Three runs in the simulation of lesson 14 (sim/14_closed_loop): the real Verilog, the board as drawn, two motors.
+
+  1. LADDER. Both rotors clamped. The current asked for goes up in steps until the board's own trip stops it.
+     That finds the largest current, and so the largest torque, the board will hold.
+  2. FULL BATTERY (50.4 V, 0.05 ohm with its lead). Rotors free. Channel 1 is asked for 30 A and channel 2 for 60 A
+     until neither can go faster; then channel 2 is asked to brake at 60 A. That finds the speed at which the voltage
+     runs out, the top speed, the power, the battery current, and what braking does to the battery.
+  3. LOW BATTERY (36 V, 0.10 ohm). The same.
+
+THE MOTOR is the ODrive D5065 figures of the earlier lessons (docs/system-map.md), on both channels. Speeds and
+torques below are this motor's. The currents, the voltages and the battery figures are the board's.
+
+Each figure is checked against one worked out by hand here, within a stated tolerance.
+
+usage: run.py
+"""
+import math
+import pathlib
+import sys
+from concurrent.futures import ThreadPoolExecutor
+
+import numpy as np
+
+HERE = pathlib.Path(__file__).parent
+sys.path.insert(0, str(HERE.parent / "14_closed_loop"))
+import rig  # noqa: E402
+from rig import FS_I, T_PWM, amps  # noqa: E402
+
+ok = True
+
+
+def report(passed, text):
+    global ok
+    ok &= bool(passed)
+    print(f"  {'PASS' if passed else 'FAIL'}  {text}")
+
+
+# the motor
+R_MOTOR, L_MOTOR, PAIRS, KT, J, B = 0.039, 16e-6, 7, 8.27 / 270, 1e-4, 1e-4
+FLUX = KT / (1.5 * PAIRS)               # V s per electrical rad/s
+# the board
+R_BOARD = 0.0027 + 0.0005               # ohm in series with each winding: one MOSFET and the shunt
+R = R_MOTOR + R_BOARD
+I_TRIP = 80.0                           # A: the comparators' level (board/dual/circuit.py: 2.447 V and 0.853 V)
+V_OV = 3.3 * 23.7 / 33.7 * (41.2 + 41.2 + 3.3) / 3.3      # V: the over-voltage comparator's level, from its two dividers
+DEAD = 15 / 1800                        # of the bus voltage, lost by each leg to dead time at full current
+# The current loop's gains for 1 kHz with this motor (as lesson 14), and the back-EMF constant as the loop's
+# feed-forward wants it: Q15 of (bus / sqrt 3) x 256, per 65536th of an electrical turn per PWM period. Lesson 16
+# has the board measure all three for itself; here they are written by the host.
+KP, KI = 2335, 2277
+KFF = round(FLUX * (2 * math.pi / 65536 / T_PWM) / (50.4 / math.sqrt(3)) * 32768 * 256)
+LADDER = (20, 40, 60, 70, 76, 86)       # A
+# Clamped where ONE winding carries the whole current: electrical angle 90 degrees. (At 0 degrees two windings carry
+# 87 % each, and the trip, which watches each winding, lets 15 % more through. Nothing can count on stopping there.)
+# The sensor's zero is set so that the FPGA's angle is 90 degrees where the rotor is clamped: 293 counts x 7 pairs.
+OFFSET = 8192 - 293
+THETA = 293 * 2 * math.pi / 8192
+T_STEP = 8e-3
+T_GO, T_BRAKE, T_END = 20e-3, 0.200, 0.260
+T_LADDER = T_GO + T_STEP * len(LADDER) + 5e-3
+
+
+def start(s, theta=0.0, offset=0):
+    for ch in (1, 2):
+        s.motor(ch, R=R_MOTOR, L=L_MOTOR, flux=FLUX, pairs=PAIRS, J=J, B=B, theta=theta)
+        s.write(1e-3, ch, 19, offset)
+        s.write(1e-3, ch, 3, KP); s.write(1e-3, ch, 4, KI); s.write(1e-3, ch, 29, KFF)
+        s.write(1e-3, ch, 1, 0); s.write(1e-3, ch, 5, 0); s.write(15e-3, ch, 0, 2); s.write(16e-3, ch, 0, 1)
+
+
+def ladder():
+    s = rig.Scenario(T_LADDER)
+    s.log_every = 257           # seven points a PWM period, and not in step with it: an average of them is a true average
+    start(s, THETA, OFFSET)
+    s.event(0, "locked1", 1); s.event(0, "locked2", 1)
+    for k, i in enumerate(LADDER):
+        for ch in (1, 2):
+            s.write(T_GO + T_STEP * k, ch, 1, amps(i))
+    s.heartbeats(T_LADDER)
+    return s.run("limits_ladder")
+
+
+def speed(name, battery, supply_r):
+    s = rig.Scenario(T_END)
+    s.rig(battery=battery, supply_r=supply_r)
+    start(s)
+    s.write(T_GO, 1, 1, amps(30)); s.write(T_GO, 2, 1, amps(60)); s.write(T_BRAKE, 2, 1, amps(-60))
+    s.heartbeats(T_END)
+    return s.run(name)
+
+
+def mean(data, name, t0, t1):
+    keep = (data["t"] >= t0) & (data["t"] < t1)
+    return float(np.mean(data[name][keep]))
+
+
+def corner_by_hand(i, vbus):
+    """The speed (rad/s) at which holding i amps takes all the voltage there is: bus / sqrt 3, less the dead time."""
+    v = vbus / math.sqrt(3) * (1 - 2 * DEAD)
+    lo, hi = 0.0, 5000.0
+    for _ in range(60):
+        w = (lo + hi) / 2 * PAIRS
+        if math.hypot(FLUX * w + R * i, w * L_MOTOR * i) < v: lo = (lo + hi) / 2
+        else: hi = (lo + hi) / 2
+    return lo
+
+
+print("Lesson 15: how much the board can do")
+print("1. Build, and run the three cases (at once; about two and a half minutes)")
+rig.build()
+with ThreadPoolExecutor(3) as pool:
+    jobs = [pool.submit(ladder), pool.submit(speed, "limits_full", 50.4, 0.05), pool.submit(speed, "limits_low", 36.0, 0.10)]
+    (lad, lad_sum, lad_ev), full, low = [j.result() for j in jobs]
+report(all(r[1]["acks"] == r[1]["frames"] for r in ((lad, lad_sum, lad_ev), full, low)), "every CAN FD frame of the three runs was acknowledged")
+
+print("2. Rotors clamped: the current, and so the torque, the board will hold")
+held = 0
+for k, i in enumerate(LADDER):
+    t0 = T_GO + T_STEP * k
+    trips = [(t, key) for t, key, v in lad_ev if key.endswith("_TRIP") and v == 1 and t0 <= t < t0 + T_STEP]
+    if trips:
+        report(i > I_TRIP, f"{i} A asked: the board's trip stopped both bridges, channel 1 {(min(t for t, key in trips if key.startswith('M1')) - t0) * 1e3:.2f} ms after the step"
+               f" (its comparators are set for {I_TRIP:.0f} A). Peaks: {lad_sum['peak1']:.1f} and {lad_sum['peak2']:.1f} A")
+        break
+    iq = [mean(lad, f"iq_true{ch}", t0 + 4e-3, t0 + T_STEP) for ch in (1, 2)]
+    power = mean(lad, "ibatt", t0 + 4e-3, t0 + T_STEP) * mean(lad, "vbus", t0 + 4e-3, t0 + T_STEP)
+    by_hand = 2 * 1.5 * i * i * R
+    report(all(abs(x / i - 1) < 0.01 for x in iq) and abs(power / by_hand - 1) < 0.06,
+           f"{i} A asked: {iq[0]:.2f} and {iq[1]:.2f} A (within 1 %), {KT * iq[0]:.2f} N m each. From the battery {power:.0f} W; "
+           f"by hand 2 x 1.5 x I2 x {R * 1e3:.1f} mohm = {by_hand:.0f} W, all of it heat (within 6 %)")
+    held = i
+report(held == 76, f"the largest current held was {held} A: {KT * held:.2f} N m from this motor. That is 95 % of the trip level; the PWM ripple and the loop's overshoot need the rest")
+after = mean(lad, "iq_true1", lad["t"][-1] - 2e-3, lad["t"][-1])
+report(abs(after) < 0.5 and lad_sum["shoot_through_clocks"] == 0, f"after the trip the current is {after:.2f} A, and at no time were both MOSFETs of a leg on")
+
+for title, (data, summary, events), battery, supply_r in (("3. Full battery: 50.4 V, 0.05 ohm", full, 50.4, 0.05), ("4. Low battery: 36 V, 0.10 ohm", low, 36.0, 0.10)):
+    print(title)
+    trips = [key for t, key, v in events if key.endswith("_TRIP") and v == 1 and t > T_GO]
+    stops = [key for t, key, v in events if key.endswith("GATES_OFF") and v == 1 and t > T_GO]
+    report(not trips and not stops, "no trip and no fault in the whole run, braking included" if not trips and not stops else f"STOPPED: {trips + stops}")
+    # where the voltage runs out
+    for ch, i in ((1, 30), (2, 60)):
+        iq = data[f"iq_true{ch}"]
+        smooth = np.convolve(iq, np.ones(20) / 20, mode="same")
+        late = np.nonzero((data["t"] > T_GO + 5e-3) & (data["t"] < T_BRAKE) & (smooth < 0.95 * i))[0]
+        if not len(late):
+            report(False, f"channel {ch}, {i} A: the current never fell away"); continue
+        k = int(late[0]); t = float(data["t"][k])
+        w, vbus = mean(data, f"omega{ch}", t - 1e-3, t), mean(data, "vbus", t - 1e-3, t)
+        hand = corner_by_hand(0.95 * i, vbus)
+        report(abs(w / hand - 1) < 0.05,
+               f"channel {ch}, {i} A ({KT * i:.2f} N m): held up to {w:.0f} rad/s ({w * 30 / math.pi:.0f} rpm), where the bus is {vbus:.1f} V. "
+               f"By hand, where back-EMF plus the windings' drops reach bus / sqrt 3: {hand:.0f} rad/s (within 5 %). Power at the shaft there: {KT * 0.95 * i * w:.0f} W")
+        if ch == 2:
+            t0 = t - 3e-3
+            got = mean(data, "ibatt", t0, t0 + 2e-3) * mean(data, "vbus", t0, t0 + 2e-3)
+            hand_p = sum(KT * mean(data, f"iq_true{c}", t0, t0 + 2e-3) * mean(data, f"omega{c}", t0, t0 + 2e-3)
+                         + 1.5 * mean(data, f"iq_true{c}", t0, t0 + 2e-3) ** 2 * R for c in (1, 2))
+            report(abs(got / hand_p - 1) < 0.05,
+                   f"just before that the board takes {mean(data, 'ibatt', t0, t0 + 2e-3):.1f} A at {mean(data, 'vbus', t0, t0 + 2e-3):.1f} V = {got:.0f} W. "
+                   f"By hand, torque x speed + 1.5 x I2 x R for the two channels: {hand_p:.0f} W (within 5 %). The battery's own {battery} V has sagged by {battery - mean(data, 'vbus', t0, t0 + 2e-3):.1f} V")
+    # top speed
+    w = mean(data, "omega1", T_BRAKE - 4e-3, T_BRAKE)
+    iq = mean(data, "iq_true1", T_BRAKE - 4e-3, T_BRAKE)
+    vbus = mean(data, "vbus", T_BRAKE - 4e-3, T_BRAKE)
+    hand = corner_by_hand(iq, vbus)
+    report(abs(w / hand - 1) < 0.05, f"top speed, channel 1 just before the braking: {w:.0f} rad/s ({w * 30 / math.pi:.0f} rpm), still creeping up, with {iq:.1f} A flowing. By hand for that current: {hand:.0f} rad/s (within 5 %)")
+    # braking
+    t0 = T_BRAKE + 4e-3
+    iq, ib, vb = mean(data, "iq_true2", t0, t0 + 6e-3), mean(data, "ibatt", t0, t0 + 6e-3), mean(data, "vbus", t0, t0 + 6e-3)
+    vmax = float(np.max(data["vbus"][data["t"] > T_BRAKE]))
+    report(abs(iq / -60 - 1) < 0.06 and ib < 0 and vmax < V_OV - 2,
+           f"braking from there at 60 A: {iq:.1f} A (within 6 %), and {-ib:.1f} A flows back INTO the battery. The bus rises to {vmax:.1f} V at most; "
+           f"the over-voltage trip is at {V_OV:.1f} V. Largest phase current in the run: {max(summary['peak1'], summary['peak2']):.1f} A")
+    hand_v = battery - ib * supply_r
+    report(abs(vb - hand_v) < 0.5, f"by hand the bus while braking is the battery's {battery} V plus {-ib:.1f} A x {supply_r} ohm = {hand_v:.1f} V; the simulation {vb:.1f} V (within 0.5 V)")
+
+# the picture: torque against speed, as run and by hand
+import matplotlib  # noqa: E402
+matplotlib.use("Agg")
+import matplotlib.pyplot as plt  # noqa: E402
+fig, axes = plt.subplots(1, 2, figsize=(11, 4.2), sharey=True)
+for ax, (data, summary, events), battery, name in ((axes[0], full, 50.4, "full battery: 50.4 V, 0.05 ohm"), (axes[1], low, 36.0, "low battery: 36 V, 0.10 ohm")):
+    keep = (data["t"] > T_GO + 2e-3) & (data["t"] < T_BRAKE)
+    for ch, i, colour in ((1, 30, "tab:blue"), (2, 60, "tab:red")):
+        smooth = np.convolve(data[f"iq_true{ch}"], np.ones(20) / 20, mode="same")
+        ax.plot(data[f"omega{ch}"][keep] * 30 / math.pi, KT * smooth[keep], color=colour, label=f"channel {ch}, {i} A asked (simulation)")
+    speeds = np.linspace(0, 1500, 300)
+    limit = []
+    for w in speeds:            # by hand: the largest current the voltage left over can push, with the bus as the battery less what one channel draws
+        lo, hi = 0.0, 76.0
+        for _ in range(40):
+            i = (lo + hi) / 2
+            vbus = battery - (KT * i * w + 1.5 * i * i * R) / battery * (0.05 if battery > 40 else 0.10)
+            if math.hypot(FLUX * w * PAIRS + R * i, w * PAIRS * L_MOTOR * i) < vbus / math.sqrt(3) * (1 - 2 * DEAD): lo = i
+            else: hi = i
+        limit.append(KT * lo)
+    ax.plot(speeds * 30 / math.pi, limit, "k--", linewidth=1, label="by hand: one channel alone, up to the 76 A held")
+    ax.set_title(name); ax.set_xlabel("speed, rpm"); ax.grid(alpha=0.3)
+axes[0].set_ylabel("torque, N m (D5065, 0.0306 N m/A)"); axes[0].legend(fontsize=8)
+fig.tight_layout(); fig.savefig(HERE / "limits.png", dpi=110)
+
+print("NOT covered: see README.md. In short: heat (lesson 6 has it: 60 A for as long as wanted, more only briefly), a battery that")
+print("refuses charge, going faster than the voltage allows by weakening the field, and any motor but this one.")
+sys.exit(0 if ok else 1)

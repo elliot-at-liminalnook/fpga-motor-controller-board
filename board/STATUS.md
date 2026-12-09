@@ -19,9 +19,9 @@ It has no layout.**
 | Drawn | each channel's bridges, driver, sensing, trip and enable gates; the watchdog. 285 parts, 175 nets |
 | Not drawn | the module's socket, supplies, battery entry, CAN, sensor port. 36 nets wait for them |
 | Checked by | `dual/check.py`: rule check, round trip, both channels alike, no shared nets |
-| Simulated | `sim/14_closed_loop`: the FPGA's own code controls two motors through this circuit. It found five faults, all fixed |
+| Simulated | `sim/14_closed_loop`: the FPGA's own code controls two motors through this circuit. It found five faults, all fixed. `sim/15_limits`: 76 A held, 2.0 kW a channel at 50.4 V. `sim/16_identify`: it measures five made-up motors and then controls them. Those two found sixteen more faults, all in the FPGA's code, all fixed |
 | FPGA code | `fpga/dual/rtl`. Run as logic only. Not built for the FPGA: fit and timing unknown |
-| Choices made without asking | [decisions.md](decisions.md), 36 |
+| Choices made without asking | [decisions.md](decisions.md), 36 and 37 |
 
 The rest of this file is about the single-channel board.
 

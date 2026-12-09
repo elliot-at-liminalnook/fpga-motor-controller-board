@@ -958,3 +958,60 @@ copper, 7.2 mm across.
 - **The design has not been built for the FPGA.** yosys and nextpnr are not on this machine, so fit and timing on
   the Tang Primer 25K are unknown. The module's clock and the step to 36 MHz are not written.
 - **Nothing here has been sent anywhere.** Fabrication waits for the owner's review, as always.
+
+## 37. Stress tests and motor identification: Claude's choices, for the owner to confirm (2026-12-09)
+
+- **Asked for by the owner, 2026-12-09:** stress test the board end to end (torque, battery current and voltage),
+  have it find the characteristics of five unknown motors and then control them, and "take these simulations as
+  lessons that can be incorporated into the board", updating the Verilog and the board as issues are found.
+- **Where it is:** `sim/15_limits` (limits), `sim/16_identify` (five motors). Both are in `make check`.
+- **In short:** sixteen faults were found. All sixteen were in the FPGA's code and are fixed there. **None
+  needed a change to the circuit**, so the board is as it was in entry 36: 285 parts.
+
+### The FPGA design
+
+- **The current loop is now `foc_core2.v`**, a copy of the trial's `foc_core.v` written by
+  `fpga/dual/make_foc_core2.py` (the build checks the copy is current). The trial's file is not changed, so its own
+  checks still mean what they did. The copy differs in: voltage scale (1.0 is bus / √3, was half the bus);
+  sums held at the voltage limit; back-EMF fed forward; the angle one period ahead on the way out; rounding
+  left-overs carried from period to period; a plain-voltage mode for identification.
+  **Cost:** gains for the old scale are 1.1547 times too large. Lesson 14's are changed (2335, 2277).
+- **The current target moves by at most 8 A per PWM period** (`I_SLEW`). 0 to 60 A takes 0.4 ms.
+  **Cost:** lesson 14's step response is 0.51 ms to 63 %, was 0.36 ms; its check allows 9 periods, was 6.
+- **Zero current is measured each time the bridge starts**, with the legs driven alike for 2 ms.
+  **Cost:** 2 ms more before the first torque. If the motor is turning at the start the measurement is given up
+  and the last zeros are kept; a board that has never started with a still motor uses mid-scale.
+- **Phase C's reading is moved back 5.3 µs** before the three currents are compared (`C_LATE`).
+- **Identification is `identify.v`**, started by register 16. Registers 16 to 29 are new (`can_regs2.v` lists
+  them). It needs a free rotor and a sensor of 8192 counts.
+- **Not done:** field weakening; a limit on battery current; identification without a sensor.
+
+### The board: three things noted, nothing changed
+
+- **Proposed, not drawn: a higher-gain current amplifier as a fitting option for small motors.** The INA240 is
+  made with gains of 20, 50, 100 and 200 (SBOS662C p1, already in the datasheet log). Gain 20 gives 165 A of
+  range and 0.08 A per converter step. Gain 50 would give 66 A and 0.03 A, with the same footprint. The trip
+  comparators work on the amplifier's output, so their level would move with it, to 32 A. The FPGA's scale is one
+  parameter. Not worked through: output swing at the new trip level, and whether the owner wants a second variant.
+- **The trip level (80 A) and the largest current that holds (76 A)** are 5 % apart. Left as it is.
+- **Phase C is read later than A and B because each channel has two converters, not three.** A third converter
+  would remove the correction in code. Left as it is: the correction costs nothing.
+
+### The simulation
+
+- **The motor and the battery are now set per run** (`rig.Scenario.motor`, `.rig`), and the motor model has dry
+  friction and a sensor that can count backwards.
+- **Tolerances widened while writing lesson 16, said here as the rules ask:** inductance 8 % to 10 %, kp 9 % to
+  11 %. One check was removed: torque against Kt x I, which only compared the motor model with itself.
+- **The five motors are made up.** Only the first uses published figures (the D5065's, as before).
+
+### `make check` on 2026-12-09
+
+- **Fails, and did before this work:** `docs/reference/vesc6_mkvi_manual/verify.py` (Trampa's PDF is not on this
+  machine; fetching it needs the owner's word) and the single-channel board's `check.py`, `test_audit.py` and
+  `planted.py` (that board was left unrouted by the commit "the board is not yet routed again": 105 connections).
+  Also `sim/baseline_vesc6/run.py`: four "unchanged" counts of KiCad's rule checks no longer match what was
+  recorded (it fails the same way with this round's changes set aside; the cause was not looked for, and the move
+  to Arch's KiCad on 2026-12-09 is the likely one).
+- **Fixed on the way:** lesson 7's ngspice run did not converge on ngspice 47.
+

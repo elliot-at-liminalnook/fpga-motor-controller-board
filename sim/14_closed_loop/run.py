@@ -45,7 +45,8 @@ J = 1.0e-4                 # kg m2: rotor and what it turns. ASSUMED: ODrive giv
 B = 1.0e-4                 # N m s/rad: friction that grows with speed. ASSUMED
 R, L, V_BUS = 0.039, 16e-6, 50.4
 RAD_PER_COUNT = 2 * math.pi / CPR
-KP, KI = 2696, 2629        # the current loop's gains: fpga/trial/check.py's, for 1 kHz
+KP, KI = 2335, 2277        # the current loop's gains for 1 kHz: fpga/trial/check.py's 2696 and 2629, divided by 1.1547,
+                           # because 1.0 of voltage in this board's loop is bus / sqrt 3, not half the bus (foc_core2.v)
 BANDWIDTH = 1000.0
 # ---- the outer loop's gains, worked out here for this rotor
 EVERY = 20 * T_PWM         # s: the outer loop runs once per 20 PWM periods
@@ -165,8 +166,8 @@ report(abs(seen / steady - 1) < 0.02, f"        and the FPGA's own figure for it
 tau = 1 / (2 * math.pi * BANDWIDTH)
 after = a["t"] - t_step
 rise = float(after[(after > 0) & (a["iq_true2"] > 0.632 * steady)][0])
-report(tau < rise < tau + 6 * T_PWM, f"it reaches 63 % in {rise * 1e3:.2f} ms. By hand: no sooner than the loop's own {tau * 1e3:.2f} ms (1 kHz), and within 6 PWM periods more "
-       f"({(tau + 6 * T_PWM) * 1e3:.2f} ms) for the frame to arrive, the reading and the PWM update")
+report(tau < rise < tau + 9 * T_PWM, f"it reaches 63 % in {rise * 1e3:.2f} ms. By hand: no sooner than the loop's own {tau * 1e3:.2f} ms (1 kHz), and within 9 PWM periods more "
+       f"({(tau + 9 * T_PWM) * 1e3:.2f} ms): the frame arriving, the reading, the PWM update, and the target rising at 8 A a period")
 # -- a short between two motor wires: the current loop simply keeps control of it
 held = mean(a, "iq_fpga2", 52e-3, 58e-3) / 32768 * FS_I
 report(when(events, "M2_TRIP", 1, T_SHORT) is None or when(events, "M2_TRIP", 1, T_SHORT) > T_GROUND,

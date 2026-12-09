@@ -10,7 +10,7 @@ import shutil
 import subprocess
 import sys
 
-HERE = pathlib.Path(__file__).parent
+HERE = pathlib.Path(__file__).resolve().parent     # resolved: reached as ../14_closed_loop, the parents below were wrong
 ROOT = HERE.parent.parent
 BUILD = HERE / "build"
 sys.path.insert(0, str(ROOT / "fpga" / "can"))
@@ -21,8 +21,8 @@ HALF = 900
 T_PWM = 2 * HALF / CLK
 FS_I = 165.0                      # A at the converter's full scale: 1.65 V / (gain 20 x 0.5 mohm)
 CPR = 8192
-RTL = [ROOT / "fpga" / "dual" / "rtl" / f for f in ("dual_top.v", "channel_core.v", "ads7038_link.v", "motion.v", "can_regs2.v")] + \
-      [ROOT / "fpga" / "trial" / "rtl" / f for f in ("pwm3.v", "foc_core.v", "quad_enc.v", "safety.v")] + [ROOT / "fpga" / "can" / "can_fd.v"]
+RTL = [ROOT / "fpga" / "dual" / "rtl" / f for f in ("dual_top.v", "channel_core.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v")] + \
+      [ROOT / "fpga" / "trial" / "rtl" / f for f in ("pwm3.v", "quad_enc.v", "safety.v")] + [ROOT / "fpga" / "can" / "can_fd.v"]
 
 
 def verilator():
@@ -44,6 +44,9 @@ def build(quiet=True):
     if not gen.exists() or gen.read_text() != text:
         gen.write_text(text)
     shutil.copy(ROOT / "fpga" / "trial" / "rtl" / "sin1024.hex", BUILD / "sin1024.hex")
+    made = subprocess.run([sys.executable, str(ROOT / 'fpga' / 'dual' / 'make_foc_core2.py'), '--check'], capture_output=True, text=True)
+    if made.returncode != 0:
+        raise SystemExit(made.stderr)
     cmd, env = verilator()
     run = subprocess.run(cmd + ["--cc", "--exe", "--build", "-j", "8", "-O3", "--public-flat-rw", "-Wno-fatal", "--top-module", "dual_top",
                                 "-Mdir", str(BUILD / "obj"), "-CFLAGS", f"-O3 -march=native -std=c++17 -I{BUILD}", "-o", str(BUILD / "sim")]
@@ -59,6 +62,7 @@ class Scenario:
     def __init__(self, seconds):
         self.total = int(seconds * CLK)
         self.frames, self.events, self.next_free = [], [], 400      # the design holds itself in reset for 256 clocks
+        self.setup = []                                              # the motors and the battery of this run
 
     def write(self, t, channel, address, value):
         """A register write to channel 1 or 2 (can_regs2.v), sent at t or as soon after as the bus is free."""
@@ -84,12 +88,20 @@ class Scenario:
                 taken.append(start)
             t += every
 
+    def motor(self, channel, **figures):
+        """This channel's motor: R (ohm), L (H), flux (V s), pairs, J, B, theta (rad at the start), sensor (+1 or -1), drag (N m)."""
+        self.setup += [f"M {channel} {k} {v!r}" for k, v in figures.items()]
+
+    def rig(self, **figures):
+        """battery (V), supply_r (ohm)."""
+        self.setup += [f"G {k} {v!r}" for k, v in figures.items()]
+
     def event(self, t, key, value):
         self.events.append((int(t * CLK), key, value))
 
     def run(self, name):
         path = BUILD / f"{name}.scenario"
-        lines = [f"T {self.total}", "LOG 1800"]
+        lines = self.setup + [f"T {self.total}", f"LOG {getattr(self, 'log_every', 1800)}"]
         lines += [f"F {s} {a} {b}" for s, a, b in sorted(self.frames)]
         lines += [f"P {at} {k} {v!r}" for at, k, v in sorted(self.events)]
         path.write_text("\n".join(lines) + "\n")
@@ -105,7 +117,9 @@ def load(name):
     summary = {}
     for line in (BUILD / f"{name}.summary").read_text().splitlines():
         parts = line.split()
-        if parts[0] == "adc":
+        if parts[0] == "ident":
+            summary.setdefault("ident", {})[int(parts[1])] = dict(zip(parts[2::2], map(float, parts[3::2])))
+        elif parts[0] == "adc":
             summary.setdefault("adc", {})[parts[1]] = dict(zip(parts[2::2], map(int, parts[3::2])))
         else:
             summary[parts[0]] = float(parts[1])

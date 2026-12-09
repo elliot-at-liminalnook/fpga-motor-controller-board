@@ -129,6 +129,18 @@ checks that the two channels are the same circuit and share no net of their own.
 What the simulation of 2026-12-09 cost the board: twelve 100 kΩ resistors, one across each filter switch, so that
 changing a filter setting does not trip the bridge (`sim/14_closed_loop/README.md`, finding 1). 285 parts, were 273.
 
+What the stress tests and the five-motor identification of 2026-12-09 cost the board: nothing. Sixteen faults,
+all in the FPGA's code (`sim/15_limits/README.md`, `sim/16_identify/README.md`, `decisions.md` 37). One board change
+is proposed there and not drawn: a higher-gain current amplifier as a fitting option for small motors.
+
+| Shown in simulation only, 2026-12-09 | Figure | Where |
+|---|---|---|
+| Largest phase current held | 76 A (trip at 80 A) | `sim/15_limits` |
+| Shaft power per channel, D5065, 50.4 V | 2.0 kW at 11,000 rpm | `sim/15_limits` |
+| Battery for both channels at 60 A | 12 cells, 100 A, 0.05 ohm or less with the lead | `sim/15_limits` |
+| Regenerative braking at 60 A | 26 A returned, bus +1.8 V | `sim/15_limits` |
+| Motor identification (R, L, pole pairs, direction, offset, back-EMF constant, own gains) | five made-up motors, 25 to 350 mΩ | `sim/16_identify` |
+
 The FPGA design for this board is `fpga/dual/rtl`. It has been run as logic against the board and two motors. It has
 not been built for the FPGA: whether it fits and meets its clock is not known.
 
