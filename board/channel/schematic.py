@@ -28,6 +28,12 @@ import schlib  # noqa: E402
 KICAD = HERE / "kicad"
 OUT = HERE / "out"
 SCH = KICAD / "channel.kicad_sch"
+# What ../dual/schematic.py changes to draw the two-channel board with this same script (2026-12-09). For this board
+# they stay as they are here.
+NAME, PAPER = "channel", '"User" 3320 1060'
+FP_LIB = "${KIPRJMOD}/../channel.pretty"
+TITLES = {}                      # a heading for a group that has none below
+EXPECTED = lambda violation: False     # an ERC error that is known and counted apart (none on this board)  # noqa: E731
 COLUMNS = {"power": 0, "driver": 1, "sense": 2, "fpga": 3, "isolation": 0, "logic": 1, "usb": 4, "supply": 4, "entry": 5, "chopper": 5,
            "trip": 6, "encoder": 7, "sensors": 6,
            # the audit fixes (2026-12-06): their own columns at the right, so that nothing drawn before them moves
@@ -44,7 +50,7 @@ def report(passed, text):
 
 
 def draw():
-    sheet = schlib.Sheet("channel", paper='"User" 3320 1060')    # eleven columns since 2026-12-06 (eight until then)
+    sheet = schlib.Sheet(NAME, paper=PAPER)    # eleven columns since 2026-12-06 (eight until then)
     G = schlib.G
     top = {g: (360 * G if g in LOWER else 30 * G) for g in COLUMNS}
     cursor = {g: [40 * G + c * 230 * G, top[g], 0] for g, c in COLUMNS.items()}   # x of the column, next y, row height
@@ -59,7 +65,7 @@ def draw():
                                                   "sensors": "FORCE, MOTION, IDENTITY",
                                                   "sense2": "AUDIT FIXES: DIVIDERS, CONVERTER REFERENCE FILTER", "tripgate": "AUDIT FIXES: TRIP GATES ON THE SWITCH COMMANDS",
                                                   "hall": "AUDIT FIXES: HALL LINE INVERTERS", "mech": "MOUNTING HOLES, ALIGNMENT MARKS",
-                                                  "test": "TEST POINTS"}[g], 4.0)
+                                                  "test": "TEST POINTS"}.get(g) or TITLES[g], 4.0)
     for group, ref, lib_id, value, footprint, nets, datasheet, note in circuit.PARTS:
         pins = schlib.symbol_pins(circuit.symbol(lib_id), lib_id.split(":")[1])
         units = len({u for u, *_ in pins if u > 0}) or 1
@@ -79,7 +85,7 @@ def draw():
     KICAD.mkdir(exist_ok=True)
     # Tell KiCad where the project's own footprints are (channel.pretty/, written by footprints.py), so that
     # opening the project, or the rule check, can find "channel:..." by name.
-    (KICAD / "fp-lib-table").write_text('(fp_lib_table\n  (version 7)\n  (lib (name "channel")(type "KiCad")(uri "${KIPRJMOD}/../channel.pretty")'
+    (KICAD / "fp-lib-table").write_text('(fp_lib_table\n  (version 7)\n  (lib (name "channel")(type "KiCad")(uri "' + FP_LIB + '")'
                                         '(options "")(descr "written by board/channel/footprints.py"))\n)\n')
     sheet.save(SCH)
 
@@ -97,6 +103,10 @@ def check():
         return
     erc = json.loads((OUT / "erc.json").read_text())
     found = [v for s in erc["sheets"] for v in s["violations"]]
+    expected = [v for v in found if EXPECTED(v)]
+    found = [v for v in found if not EXPECTED(v)]
+    if expected:
+        print(f"        {len(expected)} ERC errors are expected and not counted: {EXPECTED.__doc__}")
     counts = collections.Counter((v["severity"], v["type"]) for v in found)
     errors = {t: n for (sev, t), n in counts.items() if sev == "error"}
     warnings = {t: n for (sev, t), n in counts.items() if sev == "warning"}
@@ -107,8 +117,8 @@ def check():
             print("        ", v["type"], "|", v["description"][:70], "|", "; ".join(i["description"][:50] for i in v["items"][:2]))
 
     print("2. Round trip: KiCad's netlist against circuit.py")
-    kicad("sch", "export", "netlist", "--format", "kicadxml", "-o", str(OUT / "channel.xml"), str(SCH))
-    root = ET.parse(OUT / "channel.xml").getroot()
+    kicad("sch", "export", "netlist", "--format", "kicadxml", "-o", str(OUT / f"{NAME}.xml"), str(SCH))
+    root = ET.parse(OUT / f"{NAME}.xml").getroot()
     drawn = {}
     for net in root.iter("net"):
         for node in net.iter("node"):
@@ -125,7 +135,7 @@ def check():
     parts = {c.get("ref"): (c.findtext("value"), c.findtext("footprint")) for c in root.iter("comp")}
     report(len(parts) == len(circuit.PARTS) and all(parts[r][1] == fp for _, r, _, _, fp, *_ in circuit.PARTS),
            f"{len(parts)} parts, each with the footprint described")
-    kicad("sch", "export", "pdf", "-o", str(OUT / "channel.pdf"), str(SCH))
+    kicad("sch", "export", "pdf", "-o", str(OUT / f"{NAME}.pdf"), str(SCH))
     by_kind = collections.Counter(v for _, _, _, v, *_ in circuit.PARTS)
     print("        parts list:", ", ".join(f"{n}× {v}" for v, n in sorted(by_kind.items(), key=lambda kv: -kv[1])[:12]), "...")
 

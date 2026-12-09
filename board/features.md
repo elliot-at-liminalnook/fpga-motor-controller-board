@@ -76,7 +76,8 @@ longer than a set time (1, 2, 4 or 8 microseconds, OCP_DEG), it acts by itself: 
 shutdown". So an overcurrent trip that needs no FPGA is already in the driver. What it is not: precise. It measures
 through the switch's own resistance, which is not a calibrated part; how far that resistance moves with heat has to
 be read from the switch's datasheet before a level is chosen. The separate trip circuit (28 parts, groups trip and
-tripgate) measures through the current sensors instead. Not decided: whether the driver's own trip is enough.
+tripgate) measures through the current sensors instead. **Decided by the owner, 2026-12-09: "Keep separate trip."**
+The driver's own trip is to be switched on as well, as a second net behind it; its level is not chosen yet.
 
 ### The wires between this board and the FPGA
 
@@ -105,6 +106,25 @@ Against the module: Sipeed's page for the Tang Primer 25K gives 75 general pins 
 connector on the base board's side is named there as DF40C-60DS-0.4V(51)). So one channel needs under half of them,
 and two channels (56 to 68) fit one module. Four channels (112 to 136) do not, unless the channels share the serial
 bus and the trips.
+
+### How far the cut-down board is drawn
+
+It is a new description, `board/dual/circuit.py`, built one block at a time; `board/channel/` is left as the full
+single-channel board. `board/dual/check.py` (in `make check`) runs ERC, the round trip against KiCad's netlist, and
+checks that the two channels are the same circuit and share no net of their own.
+
+| Block | Drawn | Notes |
+|---|---|---|
+| 1. Each channel's half-bridges, gate driver, amplifiers, filters, converters, trip gates | **yes, 2026-12-09: schematic only**, 220 parts, 149 nets | The filter settings now come from the converter's own pins. The pull resistors for a loading module are the old FPGA's values: not verified for this one |
+| 2. The module's socket, its supply, its programming header | no | Needs the connector's datasheet and footprint, and the module's current |
+| 3. Supplies (12 V, 5 V, 3.3 V) | no | The old ones were sized for the old FPGA |
+| 4. Battery entry: fuse, switch | no | |
+| 5. Trip comparators (overcurrent, over-voltage) for each channel | no | Kept by the owner, 2026-12-09 |
+| 6. Enable chain and watchdog | no | |
+| 7. CAN | no | Isolation is not decided |
+| 8. Position sensor port | no | Hall port and sensor supply select are not decided |
+
+No sums, no simulation and no board for any of it yet.
 
 ### The module, read from Sipeed's specification (2026-12-09)
 

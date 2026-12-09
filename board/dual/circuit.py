@@ -1,0 +1,225 @@
+"""The cut-down board: TWO motor channels and one socket for an FPGA module.
+
+Decided by the owner on 2026-12-09 (../features.md, "the board is cut down"). This file is being written one
+block at a time; ../channel/circuit.py stays as it was, as the full single-channel board the parts were proven on.
+
+DRAWN SO FAR (block 1): what each channel keeps unchanged from ../channel/circuit.py: the three half-bridges, the
+gate driver, the current amplifiers, the filters and the two converters, and the gates that take the six switch
+commands low on a trip. Every sentence of reasoning and every datasheet page for these is in ../channel/circuit.py
+and ../datasheet-log.md and is not repeated here; only what DIFFERS is explained.
+
+NOT DRAWN YET, so this is not a circuit that can work: the module's socket, the supplies, the battery entry (fuse
+and switch), the trip comparators, the enable chain and watchdog, CAN, the position sensor port. The nets that
+wait for them are listed in WAITING at the end.
+
+Naming: a net that belongs to one channel starts with M1_ or M2_. VBUS, GND, +3V3 and EN-less rails are the board's.
+"""
+import pathlib
+import sys
+
+HERE = pathlib.Path(__file__).parent
+CHANNEL = HERE.parent / "channel"          # the symbols' pin tables, the footprints and schlib.py are shared with it
+sys.path.append(str(CHANNEL))
+import schlib  # noqa: E402
+
+PHASES = "ABC"
+CHANNELS = (1, 2)
+DS = {
+    "DRV8353RS": "https://www.ti.com/lit/ds/symlink/drv8353.pdf", "IPB027N10N5": "https://datasheet.lcsc.com/datasheet/pdf/c508b8502cc256d8f6933b47a876bc88.pdf",
+    "ADS7038": "https://www.ti.com/lit/ds/symlink/ads7038.pdf", "SN74LVC1G66": "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf",
+    "CSS2H-2512": "https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf", "INA240": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
+    "SN74LVC2G08": "https://www.ti.com/lit/ds/symlink/sn74lvc2g08.pdf",
+}
+FP = {
+    "R": "Resistor_SMD:R_0603_1608Metric", "C": "Capacitor_SMD:C_0603_1608Metric", "C0805": "Capacitor_SMD:C_0805_2012Metric",
+    "C1210": "Capacitor_SMD:C_1210_3225Metric", "bulk": "channel:Panasonic_G16_CP_Elec_10x16.5", "shunt": "channel:Shunt_Bourns_CSS2H-2512_Kelvin",
+    "amp": "channel:TI_PW0008A_TSSOP-8_4.4x3mm_P0.65mm", "fet": "channel:Infineon_PG-TO263-3_D2PAK",
+    "drv": "channel:QFN-48-1EP_7x7mm_P0.5mm_EP4.6x4.975mm_TI_RGZ0048L", "adc": "channel:TI_RTE0016C_WQFN-16_3x3mm_P0.5mm_EP1.68mm",
+    "sw": "channel:TI_DBV0005A_SOT-23-5", "ntc": "Resistor_SMD:R_0603_1608Metric", "wire": "Connector_Wire:SolderWire-2.5sqmm_1x01_D2.4mm_OD3.6mm",
+    "gate8": "channel:TI_DCT0008A_SSOP-8_3x3mm_P0.65mm",
+}
+# Pin types ERC should assume where the pin table's are not enough (as ../channel/circuit.py; one difference).
+SPECIAL = {
+    "DRV8353RS": {"VGLS": "pwrout", "VCP": "pwrout", "DVDD": "pwrout", "VCC": "pwrout", "CPL": "passive", "CPH": "passive",
+                  "BST": "passive", "SW": "passive", "RCL": "passive", "RT/SD": "passive", "FB": "passive"},
+    # THE DIFFERENCE: the converter's eight channels are neutral pins here, because two of them are now used as digital
+    # OUTPUTS (see "the slow settings" below). In the pin table they are inputs.
+    "ADS7038": {"DECAP": "passive", "SDO": "tri", **{f"AIN{i}": "passive" for i in range(8)}},
+    "Shunt_Kelvin": {}, "INA240": {}, "SN74LVC2G08": {},
+}
+SYMBOLS = {}
+
+
+def symbol(lib_id):
+    """The definition for a symbol, from KiCad's library or generated from the pin tables in ../channel/pins."""
+    if lib_id not in SYMBOLS:
+        lib, name = lib_id.split(":")
+        SYMBOLS[lib_id] = (schlib.generated_symbol(lib, name, CHANNEL / "pins" / f"{name}.csv", SPECIAL[name]) if lib == "channel"
+                           else schlib.library_symbol(lib, name))
+    return SYMBOLS[lib_id]
+
+
+PARTS = []      # (group, ref, lib_id, value, footprint, {pin number: net}, datasheet, note)
+_counter = {}
+
+
+def part(group, prefix, lib_id, value, footprint, by_name=None, by_number=None, datasheet="", note=""):
+    """Add a part. Nets are given by pin name (looked up in the symbol) or by pin number."""
+    pins = schlib.symbol_pins(symbol(lib_id), lib_id.split(":")[1])
+    nets = dict(by_number or {})
+    for _, number, name, *_ in pins:
+        if by_name and name in by_name:
+            nets[number] = by_name[name]
+    unknown = set(by_name or {}) - {name for _, _, name, *_ in pins}
+    if unknown:
+        raise ValueError(f"{lib_id} has no pin named {sorted(unknown)}")
+    _counter[prefix] = _counter.get(prefix, 0) + 1
+    r = f"{prefix}{_counter[prefix]}"
+    PARTS.append((group, r, lib_id, value, footprint, nets, datasheet, note))
+    return r
+
+
+def R(group, value, a, b, footprint=FP["R"], note=""):
+    return part(group, "R", "Device:R", value, footprint, by_number={"1": a, "2": b}, note=note)
+
+
+def C(group, value, a, b, footprint=FP["C"], note=""):
+    return part(group, "C", "Device:C", value, footprint, by_number={"1": a, "2": b}, note=note)
+
+
+BULK_CAPS = 6       # for EACH channel, as sim/09_bus_capacitors recommends for one bridge. Not re-worked for two bridges on one bus.
+
+
+def channel(n):
+    """Everything one motor's channel keeps as it was. m("X") is the channel's own net M<n>_X."""
+    def m(net):
+        return f"M{n}_{net}"
+    power, driver, sense, gates = f"power{n}", f"driver{n}", f"sense{n}", f"tripgate{n}"
+
+    # ------------------------------------------------------------ power stage (as ../channel/circuit.py)
+    for p in PHASES:
+        part(power, "J", "Connector_Generic:Conn_01x01", f"MOTOR {n} {p}", FP["wire"], by_number={"1": m(f"MOT_{p}")}, note=f"motor {n} wire {p}")
+        fet = dict(lib_id="Transistor_FET:Q_NMOS_GDS", value="IPB027N10N5", footprint=FP["fet"], datasheet=DS["IPB027N10N5"])
+        part(power, "Q", by_name={"D": "VBUS", "G": m(f"GH_{p}"), "S": m(f"PH_{p}")}, note=f"high side {p}, motor {n}", **fet)
+        part(power, "Q", by_name={"D": m(f"PH_{p}"), "G": m(f"GL_{p}"), "S": "GND"}, note=f"low side {p}, motor {n}", **fet)
+        part(power, "R", "channel:Shunt_Kelvin", "CSS2H-2512R-L500F 0.5m 1%", FP["shunt"], datasheet=DS["CSS2H-2512"], note=f"shunt {p}, motor {n}",
+             by_name={"I+": m(f"PH_{p}"), "I-": m(f"MOT_{p}"), "S+": m(f"SNS_P_{p}"), "S-": m(f"SNS_N_{p}")})
+        for _ in range(2):
+            C(power, "2.2u 100V X7R", "VBUS", "GND", FP["C1210"], note=f"close to half-bridge {p}, motor {n}")
+    for i in range(BULK_CAPS):
+        part(power, "C", "Device:C_Polarized", "100u 80V EEHZS1K101UP", FP["bulk"], by_number={"1": "VBUS", "2": "GND"}, note=f"bulk capacitor {i + 1}, motor {n}")
+
+    # ------------------------------------------------------------ gate driver (as ../channel/circuit.py)
+    # Six switch commands, the owner's decision of 2026-12-09 ("Keep six"): ../features.md.
+    # ITS ENABLE is the channel's own net, M<n>_EN, with its own pull-down. What drives it (the board's one enable, this
+    # channel's trip, the watchdog) is the enable chain's block, not drawn yet.
+    drv = {
+        "GND": "GND", "AGND": "GND", "DGND": "GND", "PAD": "GND", "VM": "VBUS", "VDRAIN": "VBUS", "VIN": "VBUS",
+        "VGLS": m("VGLS"), "CPL": m("CPL"), "CPH": m("CPH"), "VCP": m("VCP"), "DVDD": m("DVDD"), "VREF": "+3V3",
+        "nFAULT": m("nFAULT"), "SDO": m("MISO"), "SDI": m("MOSI"), "SCLK": m("SCLK"), "nSCS": m("CS_DRV"), "ENABLE": m("EN"),
+        "SW": None, "VCC": m("BUCK_VCC"), "BST": None, "RCL": "GND", "RT/SD": "GND", "FB": "GND",
+    }
+    for p in PHASES:
+        drv.update({f"GH{p}": m(f"GH_{p}"), f"SH{p}": m(f"PH_{p}"), f"GL{p}": m(f"GL_{p}"), f"SP{p}": "GND", f"SN{p}": "GND",
+                    f"SO{p}": None, f"INH{p}": m(f"DRV_INH_{p}"), f"INL{p}": m(f"DRV_INL_{p}")})
+    part(driver, "U", "channel:DRV8353RS", "DRV8353RS", FP["drv"], by_name=drv, datasheet=DS["DRV8353RS"], note=f"gate driver, motor {n}")
+    C(driver, "100n 100V", "VBUS", "GND", FP["C0805"], note="CVM1")
+    C(driver, "10u 100V", "VBUS", "GND", FP["C1210"], note="CVM2")
+    C(driver, "1u 16V", m("VCP"), "VBUS", note="CVCP")
+    C(driver, "1u 16V", m("VGLS"), "GND", note="CVGLS")
+    C(driver, "47n 100V", m("CPH"), m("CPL"), FP["C0805"], note="CSW, charge pump")
+    C(driver, "1u 6.3V", m("DVDD"), "GND", note="CDVDD")
+    C(driver, "100n", "+3V3", "GND", note="CVREF")
+    R(driver, "10k", "+3V3", m("nFAULT"), note="pull-up, open-drain output")
+    R(driver, "4.7k", "+3V3", m("MISO"), note="pull-up, the driver's data output is open-drain")
+    R(driver, "10k", m("EN"), "GND", note="pull-down: off unless told otherwise")
+    C(driver, "2.2u 100V X7R", "VBUS", "GND", FP["C1210"], note="CIN")
+    C(driver, "470n 16V", m("BUCK_VCC"), "GND", note="CVCC")
+    # WHILE THE MODULE IS LOADING, BLANK OR UNPLUGGED: the commands low, the chip selects high (not selected).
+    # NOT VERIFIED for this module: the values are the ones worked out against the ECP5's own pull-downs (150 uA at most).
+    # What the GW5A's pins do while it loads has not been read; ../channel/failsafe.py's sums do not cover it.
+    for p in PHASES:
+        for line in ("INH", "INL"):
+            R(driver, "4.7k", m(f"{line}_{p}"), "GND", note=f"pull-down: {line}_{p} off while the module is not driving")
+    for net in ("CS_ADC", "CS_DRV"):
+        R(driver, "2.2k", "+3V3", m(net), note=f"pull-up: {net} not selected while the module is not driving")
+
+    # ------------------------------------------------------------ sensing (as ../channel/circuit.py, with two changes)
+    switch = dict(lib_id="74xGxx:74LVC1G66", value="SN74LVC1G66", footprint=FP["sw"], datasheet=DS["SN74LVC1G66"])
+    for p in PHASES:
+        part(sense, "U", "channel:INA240", "INA240A1", FP["amp"], datasheet=DS["INA240"], note=f"current amplifier {p}, motor {n}",
+             by_name={"IN+": m(f"SNS_P_{p}"), "IN-": m(f"SNS_N_{p}"), "GND": "GND", "VS": "+3V3", "REF1": "GND", "REF2": "+3V3", "OUT": m(f"SO_{p}"), "NC": None})
+        C(sense, "100n", "+3V3", "GND", note=f"amplifier decoupling {p}")
+        R(sense, "1k", m(f"SO_{p}"), m(f"CURR_{p}"), note="current filter")
+        C(sense, "1n", m(f"CURR_{p}"), "GND", note="always in: fast setting")
+        part(sense, "U", by_number={"1": m(f"CURR_{p}"), "2": m(f"CF_{p}"), "4": m("CURR_FILTER"), "5": "+3V3", "3": "GND"}, note=f"current filter switch {p}", **switch)
+        C(sense, "15n", m(f"CF_{p}"), "GND", note="switched in: slow setting")
+        C(sense, "100n", "+3V3", "GND", note="decoupling")
+        R(sense, "41.2k", m(f"MOT_{p}"), m(f"SENS_MID_{p}"), note="phase voltage divider, upper 1")
+        R(sense, "41.2k", m(f"SENS_MID_{p}"), m(f"SENS_{p}"), note="phase voltage divider, upper 2")
+        R(sense, "3.3k", m(f"SENS_{p}"), "GND", note="phase voltage divider, lower")
+        C(sense, "100n", m(f"SENS_{p}"), m(f"PF_{p}"), note="phase filter capacitor, switched")
+        part(sense, "U", by_number={"1": m(f"PF_{p}"), "2": "GND", "4": m("PHASE_FILTER"), "5": "+3V3", "3": "GND"}, note=f"phase filter switch {p}", **switch)
+        C(sense, "100n", "+3V3", "GND", note="decoupling")
+    # The bus voltage is read by EACH channel, though there is one bus: each channel's converters then still sample the
+    # bus at the same instant as its own phase C current, and neither channel's readings wait on the other's bus.
+    R(sense, "41.2k", "VBUS", m("VBUS_SENSE_MID"), note="bus voltage divider, upper 1")
+    R(sense, "41.2k", m("VBUS_SENSE_MID"), m("VBUS_SENSE"), note="bus voltage divider, upper 2")
+    R(sense, "3.3k", m("VBUS_SENSE"), "GND", note="bus voltage divider, lower")
+    C(sense, "100n", m("VBUS_SENSE"), "GND", note="bus voltage filter")
+    R(sense, "10k", "+3V3", m("TEMP_FET"), note="with the thermistor: board temperature")
+    part(sense, "TH", "Device:Thermistor_NTC", "10k NTC", FP["ntc"], by_number={"1": m("TEMP_FET"), "2": "GND"}, note=f"beside motor {n}'s MOSFETs")
+    R(sense, "10k", "+3V3", m("TEMP_MOTOR_IN"), note="with the motor's own thermistor")       # its connector: the sensor port, not drawn yet
+    R(sense, "1k", m("TEMP_MOTOR_IN"), m("TEMP_MOTOR"), note="input protection, motor temperature")
+    C(sense, "100n", m("TEMP_MOTOR"), "GND", note="filter")
+    # CHANGE 1, THE CUTS: no battery current reading (IMON: the electronic power switch is gone) and no force input.
+    # CHANGE 2, THE SLOW SETTINGS (the owner, 2026-12-09: ../features.md, "Fewer wires"). The two filter settings no longer
+    # take a module pin each. Converter 1's channels 5 and 6 are set up as digital OUTPUTS and drive them: any channel
+    # "can be independently configured as either analog inputs, digital inputs, or digital outputs" (SBAS979C p1; the pin
+    # table p3; registers PIN_CFG, GPIO_CFG, GPO_VALUE, p30).
+    #   LEVELS: as a push-pull output a channel gives 0.8 x AVDD or more at 2 mA (SBAS979C p6). The switch's control input
+    #   wants 0.7 x VCC or more (SN74LVC1G66, SCES323R p6). AVDD is the 3.3 V rail less 2.4 mV, VCC is the rail: 2.64 V
+    #   against 2.31 V. Three control inputs hang on each line and draw microamps (SCES323R p7), far under 2 mA.
+    #   AT POWER-UP every channel is an analog input (SBAS979C p3) and drives nothing, so each line has a 10 kohm pull-down:
+    #   switch open, which is the FAST setting, until the FPGA has set the converter up. Value: design decision.
+    #   WHAT IT COSTS: a setting is written with a 24-bit frame on the bus the readings come over (p23), so changing one
+    #   takes the place of one reading on this channel.
+    # Converter 2's channels 4 to 7 are spare, tied to ground as before, for the settings of blocks not drawn yet.
+    adc = {"AVDD": m("+3V3_ADC"), "DVDD": "+3V3", "GND": "GND", "PAD": "GND", "SCLK": m("SCLK"), "SDI": m("MOSI"), "CS": m("CS_ADC")}
+    part(sense, "U", "channel:ADS7038", "ADS7038", FP["adc"], datasheet=DS["ADS7038"], note=f"converter 1, motor {n}: currents, voltages, filter settings",
+         by_name={**adc, "DECAP": m("ADC1_DECAP"), "SDO": m("MISO"), "AIN0": m("CURR_A"), "AIN1": m("CURR_C"), "AIN2": m("SENS_A"), "AIN3": m("SENS_C"),
+                  "AIN4": m("TEMP_FET"), "AIN5": m("CURR_FILTER"), "AIN6": m("PHASE_FILTER"), "AIN7": "GND"})
+    part(sense, "U", "channel:ADS7038", "ADS7038", FP["adc"], datasheet=DS["ADS7038"], note=f"converter 2, motor {n}: current B, bus voltage, motor temperature",
+         by_name={**adc, "DECAP": m("ADC2_DECAP"), "SDO": m("MISO2"), "AIN0": m("CURR_B"), "AIN1": m("VBUS_SENSE"), "AIN2": m("SENS_B"), "AIN3": m("TEMP_MOTOR"),
+                  "AIN4": "GND", "AIN5": "GND", "AIN6": "GND", "AIN7": "GND"})
+    for net in ("CURR_FILTER", "PHASE_FILTER"):
+        R(sense, "10k", m(net), "GND", note=f"pull-down: {net} at the fast setting until the converter is set up")
+    for i in (1, 2):
+        C(sense, "1u", m(f"ADC{i}_DECAP"), "GND", note=f"DECAP capacitor, converter {i}")
+        C(sense, "1u", m("+3V3_ADC"), "GND", note=f"AVDD capacitor, converter {i}")
+        C(sense, "1u", "+3V3", "GND", note=f"DVDD capacitor, converter {i}")
+    R(sense, "2.2", "+3V3", m("+3V3_ADC"), note="converter reference filter")
+
+    # ------------------------------------------------------------ the trip gates (as ../channel/circuit.py, audit fix 1.5)
+    # Kept by the owner on 2026-12-09 ("Keep separate trip"). M<n>_TRIP_OK comes from this channel's trip block, not drawn yet.
+    for p in PHASES:
+        part(gates, "U", "channel:SN74LVC2G08", "SN74LVC2G08DCTR", FP["gate8"], datasheet=DS["SN74LVC2G08"], note=f"trip gates {p}, motor {n}",
+             by_name={"1A": m(f"INH_{p}"), "1B": m("TRIP_OK"), "1Y": m(f"DRV_INH_{p}"), "2A": m(f"INL_{p}"), "2B": m("TRIP_OK"), "2Y": m(f"DRV_INL_{p}"),
+                      "VCC": "+3V3", "GND": "GND"})
+        C(gates, "100n", "+3V3", "GND", note=f"trip gates {p} decoupling")
+
+
+for _n in CHANNELS:
+    channel(_n)
+
+# Nets ERC cannot see a driver for. VBUS, GND and +3V3 will come from the entry and supply blocks.
+POWER_FLAGS = ["VBUS", "GND", "+3V3"] + [f"M{n}_+3V3_ADC" for n in CHANNELS]
+
+# THE NETS THAT WAIT FOR A BLOCK NOT DRAWN YET, for each channel. Until they are joined, ERC reports each input among them
+# as not driven: schematic.py counts exactly these and fails on any other.
+WAITING = {
+    "the module's socket": [f"INH_{p}" for p in PHASES] + [f"INL_{p}" for p in PHASES] + ["SCLK", "MOSI", "MISO", "MISO2", "CS_DRV", "CS_ADC", "nFAULT"],
+    "the trip block": ["TRIP_OK"],
+    "the enable chain": ["EN"],
+    "the sensor port": ["TEMP_MOTOR_IN"],
+}
