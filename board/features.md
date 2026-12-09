@@ -70,6 +70,14 @@ and phase filters (MkVI 2, 3) and voltage sensing on all three phases (MkVI 1).
 **Not decided, and not cut:** the hardware overcurrent trip (row 7; whether the gate driver can do the job by itself
 has not been read from its datasheet), isolation (row B), the Hall port, the sensor supply select (MkVI 4), CAN.
 
+**Read for the overcurrent trip, 2026-12-09 (DRV8353, SLVSDY6A, page 50; limits page 16).** The gate driver watches
+the voltage across each switch while it is on. If it stays above a set level (0.06 V to 2 V, register VDS_LVL) for
+longer than a set time (1, 2, 4 or 8 microseconds, OCP_DEG), it acts by itself: one of its modes is "latched
+shutdown". So an overcurrent trip that needs no FPGA is already in the driver. What it is not: precise. It measures
+through the switch's own resistance, which is not a calibrated part; how far that resistance moves with heat has to
+be read from the switch's datasheet before a level is chosen. The separate trip circuit (28 parts, groups trip and
+tripgate) measures through the current sensors instead. Not decided: whether the driver's own trip is enough.
+
 ### The wires between this board and the FPGA
 
 Counted from `channel/circuit.py` on 2026-12-09. Today the FPGA has 89 signals. After the cuts:
