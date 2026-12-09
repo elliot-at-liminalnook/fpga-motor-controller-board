@@ -89,3 +89,23 @@ and what is done, is in
 
 After the lessons, each block is drawn in KiCad one at a time, with a
 datasheet reference recorded for every connection.
+
+## Licence
+
+Our own work here (the board design, the scripts, the simulations and the
+writing) is under the MIT licence: see [LICENSE](LICENSE). You may use,
+change and sell it, provided the copyright notice stays with it. It comes
+with no warranty. **Nothing here has been built or tested as hardware.**
+
+Other people's work keeps its own licence. The MIT licence above does not
+cover it:
+
+| What | Where | Licence |
+|---|---|---|
+| The community VESC 6 KiCad project, by craigg96 | `docs/reference/vesc6_open_hardware`, and our changed copy in `sim/baseline_vesc6/kicad` | MIT, craigg96's own: the `LICENSE` file in each folder |
+| The official VESC 6 MK5 schematic, by Benjamin Vedder | `docs/reference/vesc6/VESC_6_mk5.pdf`, and the same file in `docs/reference/vesc6_open_hardware/Published Schematics` | Creative Commons Attribution-ShareAlike 4.0, as its source page states |
+| A VESC 6 MK4 schematic that came with the community project | `docs/reference/vesc6_open_hardware/Published Schematics/VESC_6_mk4.pdf` | **Not confirmed.** It is not covered by the community project's MIT licence, and we have not reviewed it |
+| Trampa's VESC 6 MkVI manual | not stored; only our review of it, in `docs/reference/vesc6_mkvi_manual` | none: Trampa's document |
+
+[docs/reference/README.md](docs/reference/README.md) says where each came
+from.
