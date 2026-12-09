@@ -29,7 +29,7 @@ def report(passed, text):
 def one(n):
     """Channel n's parts with its own net names made neutral: (group, lib, value, footprint, nets by pin)."""
     return [(g[:-1], lib, value.replace(f"MOTOR {n} ", "MOTOR "), fp, tuple(sorted((pin, net.replace(f"M{n}_", "M_") if net else None) for pin, net in nets.items())))
-            for g, _, lib, value, fp, nets, _, _ in circuit.PARTS if g.endswith(str(n))]
+            for g, _, lib, value, fp, nets, _, _ in circuit.PARTS if g.endswith(str(n))]       # ("system", the board's own, ends in neither)
 
 
 run = subprocess.run([sys.executable, str(HERE / "schematic.py")], capture_output=True, text=True)
@@ -40,6 +40,6 @@ a, b = one(1), one(2)
 report(a == b and len(a) > 0, f"{len(a)} parts in channel 1, {len(b)} in channel 2, the same part for part and pin for pin")
 print("4. No net of one channel reaches the other")
 crossed = [(ref, net) for g, ref, _, _, _, nets, _, _ in circuit.PARTS for net in nets.values()
-           if net and net.startswith("M") and net[1:2].isdigit() and net[2:3] == "_" and net[1] != g[-1]]
+           if net and net.startswith("M") and net[1:2].isdigit() and net[2:3] == "_" and net[1] != g[-1]]      # (a board part on a channel's net fails too)
 report(not crossed, f"none ({crossed[:4]})" if crossed else "none")
 sys.exit(0 if ok else 1)

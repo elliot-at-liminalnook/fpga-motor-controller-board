@@ -24,17 +24,19 @@ base = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(base)
 assert base.circuit is circuit
 
-base.NAME, base.PAPER = "dual", '"User" 2400 1060'
+base.NAME, base.PAPER = "dual", '"User" 2800 1060'
 base.KICAD, base.OUT = HERE / "kicad", HERE / "out"
 base.SCH = base.KICAD / "dual.kicad_sch"
 base.FP_LIB = "${KIPRJMOD}/../../channel/channel.pretty"
 # Channel 1 in the upper half of the sheet, channel 2 in the lower.
-base.COLUMNS = {f"{g}{n}": c for n in circuit.CHANNELS for g, c in (("power", 0), ("driver", 1), ("sense", 2), ("tripgate", 4))}
+base.COLUMNS = {f"{g}{n}": c for n in circuit.CHANNELS for g, c in (("power", 0), ("driver", 1), ("sense", 2), ("tripgate", 4), ("trip", 5))}
 base.LOWER = {g for g in base.COLUMNS if g.endswith("2")}
+base.COLUMNS["system"] = 6
 base.TITLES = {f"{g}{n}": f"MOTOR {n}: {t}" for n in circuit.CHANNELS for g, t in (
-    ("power", "POWER STAGE"), ("driver", "GATE DRIVER"), ("sense", "CURRENT AMPLIFIERS, FILTERS, CONVERTERS"), ("tripgate", "TRIP GATES"))}
+    ("power", "POWER STAGE"), ("driver", "GATE DRIVER"), ("sense", "CURRENT AMPLIFIERS, FILTERS, CONVERTERS"), ("tripgate", "TRIP GATES"), ("trip", "HARDWARE TRIP AND ENABLE GATES"))}
+base.TITLES["system"] = "THE BOARD'S OWN: WATCHDOG, MAY-RUN GATE"
 
-WAITING = {f"M{n}_{net}" for n in circuit.CHANNELS for nets in circuit.WAITING.values() for net in nets}
+WAITING = {f"M{n}_{net}" for n in circuit.CHANNELS for nets in circuit.WAITING.values() for net in nets} | {net for nets in circuit.WAITING_BOARD.values() for net in nets}
 NET_OF = {(ref, pin): net for _, ref, _, _, _, nets, _, _ in circuit.PARTS for pin, net in nets.items()}
 
 
@@ -51,5 +53,5 @@ base.EXPECTED = expected
 if __name__ == "__main__":
     base.draw()
     base.check()
-    print(f"        NOT A WORKING CIRCUIT YET: {len(WAITING)} nets wait for " + ", ".join(circuit.WAITING))
+    print(f"        NOT A WORKING CIRCUIT YET: {len(WAITING)} nets wait for " + ", ".join(sorted(set(circuit.WAITING) | set(circuit.WAITING_BOARD))))
     sys.exit(0 if base.ok else 1)

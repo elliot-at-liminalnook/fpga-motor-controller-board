@@ -3,13 +3,13 @@
 Decided by the owner on 2026-12-09 (../features.md, "the board is cut down"). This file is being written one
 block at a time; ../channel/circuit.py stays as it was, as the full single-channel board the parts were proven on.
 
-DRAWN SO FAR (block 1): what each channel keeps unchanged from ../channel/circuit.py: the three half-bridges, the
+DRAWN SO FAR (blocks 1, 5 and 6): what each channel keeps unchanged from ../channel/circuit.py: the three half-bridges, the
 gate driver, the current amplifiers, the filters and the two converters, and the gates that take the six switch
 commands low on a trip. Every sentence of reasoning and every datasheet page for these is in ../channel/circuit.py
 and ../datasheet-log.md and is not repeated here; only what DIFFERS is explained.
 
 NOT DRAWN YET, so this is not a circuit that can work: the module's socket, the supplies, the battery entry (fuse
-and switch), the trip comparators, the enable chain and watchdog, CAN, the position sensor port. The nets that
+and switch), CAN, the position sensor port. The nets that
 wait for them are listed in WAITING at the end.
 
 Naming: a net that belongs to one channel starts with M1_ or M2_. VBUS, GND, +3V3 and EN-less rails are the board's.
@@ -29,6 +29,9 @@ DS = {
     "ADS7038": "https://www.ti.com/lit/ds/symlink/ads7038.pdf", "SN74LVC1G66": "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf",
     "CSS2H-2512": "https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf", "INA240": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
     "SN74LVC2G08": "https://www.ti.com/lit/ds/symlink/sn74lvc2g08.pdf",
+    "LM339LV": "https://www.ti.com/lit/ds/symlink/lm339lv.pdf", "SN74LVC1G14": "https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf",
+    "SN74LVC1G74": "https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf", "SN74LVC1G08": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
+    "SN74LVC1G123": "https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf",
 }
 FP = {
     "R": "Resistor_SMD:R_0603_1608Metric", "C": "Capacitor_SMD:C_0603_1608Metric", "C0805": "Capacitor_SMD:C_0805_2012Metric",
@@ -36,7 +39,7 @@ FP = {
     "amp": "channel:TI_PW0008A_TSSOP-8_4.4x3mm_P0.65mm", "fet": "channel:Infineon_PG-TO263-3_D2PAK",
     "drv": "channel:QFN-48-1EP_7x7mm_P0.5mm_EP4.6x4.975mm_TI_RGZ0048L", "adc": "channel:TI_RTE0016C_WQFN-16_3x3mm_P0.5mm_EP1.68mm",
     "sw": "channel:TI_DBV0005A_SOT-23-5", "ntc": "Resistor_SMD:R_0603_1608Metric", "wire": "Connector_Wire:SolderWire-2.5sqmm_1x01_D2.4mm_OD3.6mm",
-    "gate8": "channel:TI_DCT0008A_SSOP-8_3x3mm_P0.65mm",
+    "gate8": "channel:TI_DCT0008A_SSOP-8_3x3mm_P0.65mm", "pw14": "channel:TI_PW0014A_TSSOP-14_4.4x5mm_P0.65mm", "sot5": "channel:TI_DBV0005A_SOT-23-5",
 }
 # Pin types ERC should assume where the pin table's are not enough (as ../channel/circuit.py; one difference).
 SPECIAL = {
@@ -45,7 +48,8 @@ SPECIAL = {
     # THE DIFFERENCE: the converter's eight channels are neutral pins here, because two of them are now used as digital
     # OUTPUTS (see "the slow settings" below). In the pin table they are inputs.
     "ADS7038": {"DECAP": "passive", "SDO": "tri", **{f"AIN{i}": "passive" for i in range(8)}},
-    "Shunt_Kelvin": {}, "INA240": {}, "SN74LVC2G08": {},
+    "Shunt_Kelvin": {}, "INA240": {}, "SN74LVC2G08": {}, "LM339LV": {f"OUT{i}": "od" for i in range(1, 5)},
+    "SN74LVC1G14": {}, "SN74LVC1G74": {}, "SN74LVC1G08": {}, "SN74LVC1G123": {},
 }
 SYMBOLS = {}
 
@@ -94,7 +98,7 @@ def channel(n):
     """Everything one motor's channel keeps as it was. m("X") is the channel's own net M<n>_X."""
     def m(net):
         return f"M{n}_{net}"
-    power, driver, sense, gates = f"power{n}", f"driver{n}", f"sense{n}", f"tripgate{n}"
+    power, driver, sense, gates, trip = f"power{n}", f"driver{n}", f"sense{n}", f"tripgate{n}", f"trip{n}"
 
     # ------------------------------------------------------------ power stage (as ../channel/circuit.py)
     for p in PHASES:
@@ -184,14 +188,17 @@ def channel(n):
     #   switch open, which is the FAST setting, until the FPGA has set the converter up. Value: design decision.
     #   WHAT IT COSTS: a setting is written with a 24-bit frame on the bus the readings come over (p23), so changing one
     #   takes the place of one reading on this channel.
-    # Converter 2's channels 4 to 7 are spare, tied to ground as before, for the settings of blocks not drawn yet.
+    # CONVERTER 2'S CHANNELS 5 AND 6 ARE LEFT OPEN, not grounded as its other spares are. The two converters share one
+    # data-in wire and one chip select (that is what makes them sample together), so converter 2 receives every
+    # setting written to converter 1 and its channels 5 and 6 become outputs too. Grounded, they would short an output
+    # that is driven high. Found on 2026-12-09 while writing the FPGA's side; ../decisions.md, 36.
     adc = {"AVDD": m("+3V3_ADC"), "DVDD": "+3V3", "GND": "GND", "PAD": "GND", "SCLK": m("SCLK"), "SDI": m("MOSI"), "CS": m("CS_ADC")}
     part(sense, "U", "channel:ADS7038", "ADS7038", FP["adc"], datasheet=DS["ADS7038"], note=f"converter 1, motor {n}: currents, voltages, filter settings",
          by_name={**adc, "DECAP": m("ADC1_DECAP"), "SDO": m("MISO"), "AIN0": m("CURR_A"), "AIN1": m("CURR_C"), "AIN2": m("SENS_A"), "AIN3": m("SENS_C"),
                   "AIN4": m("TEMP_FET"), "AIN5": m("CURR_FILTER"), "AIN6": m("PHASE_FILTER"), "AIN7": "GND"})
     part(sense, "U", "channel:ADS7038", "ADS7038", FP["adc"], datasheet=DS["ADS7038"], note=f"converter 2, motor {n}: current B, bus voltage, motor temperature",
          by_name={**adc, "DECAP": m("ADC2_DECAP"), "SDO": m("MISO2"), "AIN0": m("CURR_B"), "AIN1": m("VBUS_SENSE"), "AIN2": m("SENS_B"), "AIN3": m("TEMP_MOTOR"),
-                  "AIN4": "GND", "AIN5": "GND", "AIN6": "GND", "AIN7": "GND"})
+                  "AIN4": "GND", "AIN5": None, "AIN6": None, "AIN7": "GND"})
     for net in ("CURR_FILTER", "PHASE_FILTER"):
         R(sense, "10k", m(net), "GND", note=f"pull-down: {net} at the fast setting until the converter is set up")
     for i in (1, 2):
@@ -201,16 +208,76 @@ def channel(n):
     R(sense, "2.2", "+3V3", m("+3V3_ADC"), note="converter reference filter")
 
     # ------------------------------------------------------------ the trip gates (as ../channel/circuit.py, audit fix 1.5)
-    # Kept by the owner on 2026-12-09 ("Keep separate trip"). M<n>_TRIP_OK comes from this channel's trip block, not drawn yet.
+    # Kept by the owner on 2026-12-09 ("Keep separate trip"). M<n>_TRIP_OK comes from this channel's trip block, below.
     for p in PHASES:
         part(gates, "U", "channel:SN74LVC2G08", "SN74LVC2G08DCTR", FP["gate8"], datasheet=DS["SN74LVC2G08"], note=f"trip gates {p}, motor {n}",
              by_name={"1A": m(f"INH_{p}"), "1B": m("TRIP_OK"), "1Y": m(f"DRV_INH_{p}"), "2A": m(f"INL_{p}"), "2B": m("TRIP_OK"), "2Y": m(f"DRV_INL_{p}"),
                       "VCC": "+3V3", "GND": "GND"})
         C(gates, "100n", "+3V3", "GND", note=f"trip gates {p} decoupling")
 
+    # ------------------------------------------------------------ the hardware trip (as ../channel/circuit.py, two changes)
+    # Six comparators on the three filtered current readings: above 2.447 V or below 0.853 V, which is +-80 A. Any one
+    # pulls OC_N low; two Schmitt inverters clean the edge; that presets a flip-flop: TRIP high (to the FPGA) and TRIP_OK
+    # low (the trip gates take the six commands low, and the enable gate below takes ENABLE low). It stays tripped until
+    # the FPGA clocks the flip-flop (TRIP_RESET rising). The reasoning and the pages are in ../channel/circuit.py.
+    # CHANGE 1, OVER-VOLTAGE: the old board's comparator watched a divider that belonged to the brake resistor's circuit,
+    # which is cut. This one watches the channel's own bus reading, VBUS_SENSE (VBUS x 3.3 / 85.7), against 3.3 V x 23.7 /
+    # (10 + 23.7) = 2.321 V: 60.3 V on the bus, the old level. Values: design decision (../decisions.md, 36).
+    # CHANGE 2: the eighth comparator has no job. Its inputs are held (+ on the high level, - on ground) so that its
+    # output, which shares the overcurrent line, never pulls.
+    R(trip, "10k", "+3V3", m("OC_HI_REF"), note="trip thresholds, top")
+    R(trip, "18.7k", m("OC_HI_REF"), m("OC_LO_REF"), note="trip thresholds, middle")
+    R(trip, "10k", m("OC_LO_REF"), "GND", note="trip thresholds, bottom")
+    C(trip, "100n", m("OC_HI_REF"), "GND", note="trip threshold filter, high")
+    C(trip, "100n", m("OC_LO_REF"), "GND", note="trip threshold filter, low")
+    R(trip, "10k", "+3V3", m("OV_TRIP_REF"), note="over-voltage trip level, upper")
+    R(trip, "23.7k", m("OV_TRIP_REF"), "GND", note="over-voltage trip level, lower")
+    C(trip, "100n", m("OV_TRIP_REF"), "GND", note="over-voltage trip level filter")
+    hi, lo, oc = m("OC_HI_REF"), m("OC_LO_REF"), m("OC_N")
+    cmp = {"V+": "+3V3", "GND": "GND", "OUT1": oc, "OUT2": oc, "OUT3": oc, "OUT4": oc}
+    part(trip, "U", "channel:LM339LV", "LM339LVPWR", FP["pw14"], datasheet=DS["LM339LV"], note=f"trip comparators 1, motor {n}",
+         by_name={**cmp, "IN1+": hi, "IN1-": m("CURR_A"), "IN2+": m("CURR_A"), "IN2-": lo, "IN3+": hi, "IN3-": m("CURR_B"), "IN4+": m("CURR_B"), "IN4-": lo})
+    C(trip, "100n", "+3V3", "GND", note="trip comparators 1 decoupling")
+    part(trip, "U", "channel:LM339LV", "LM339LVPWR", FP["pw14"], datasheet=DS["LM339LV"], note=f"trip comparators 2 and over-voltage, motor {n}",
+         by_name={**cmp, "IN1+": hi, "IN1-": m("CURR_C"), "IN2+": m("CURR_C"), "IN2-": lo, "IN3+": m("OV_TRIP_REF"), "IN3-": m("VBUS_SENSE"), "IN4+": hi, "IN4-": "GND"})
+    C(trip, "100n", "+3V3", "GND", note="trip comparators 2 decoupling")
+    R(trip, "3.3k", "+3V3", oc, note="pull-up: trip line")
+    for i, (a, y) in enumerate(((oc, m("OC")), (m("OC"), m("OC_N_CLEAN"))), 1):
+        part(trip, "U", "channel:SN74LVC1G14", "SN74LVC1G14DBVR", FP["sot5"], datasheet=DS["SN74LVC1G14"], note=f"trip, Schmitt inverter {i}",
+             by_name={"A": a, "Y": y, "VCC": "+3V3", "GND": "GND", "N.C.": None})
+        C(trip, "100n", "+3V3", "GND", note=f"trip inverter {i} decoupling")
+    part(trip, "U", "channel:SN74LVC1G74", "SN74LVC1G74DCTR", FP["gate8"], datasheet=DS["SN74LVC1G74"], note=f"trip latch, motor {n}",
+         by_name={"CLK": m("TRIP_RESET"), "D": "GND", "PRE_N": m("OC_N_CLEAN"), "CLR_N": "+3V3", "Q": m("TRIP"), "Q_N": m("TRIP_OK"), "VCC": "+3V3", "GND": "GND"})
+    C(trip, "100n", "+3V3", "GND", note="trip latch decoupling")
+    R(trip, "10k", m("TRIP_RESET"), "GND", note="pull-down: trip reset")
+    # THE CHANNEL'S ENABLE: M<n>_EN is high only while the FPGA asks for THIS channel (M<n>_FPGA_EN), this channel has not
+    # tripped, and the board as a whole may run (SYS_OK, below). Each channel has its own request so that a fault on one
+    # motor does not stop the other: design decision (../decisions.md, 36).
+    part(trip, "U", "channel:SN74LVC2G08", "SN74LVC2G08DCTR", FP["gate8"], datasheet=DS["SN74LVC2G08"], note=f"enable gates, motor {n}",
+         by_name={"1A": m("FPGA_EN"), "1B": m("TRIP_OK"), "1Y": m("EN_REQ"), "2A": m("EN_REQ"), "2B": "SYS_OK", "2Y": m("EN"), "VCC": "+3V3", "GND": "GND"})
+    C(trip, "100n", "+3V3", "GND", note="enable gates decoupling")
+    R(trip, "4.7k", m("FPGA_EN"), "GND", note="pull-down: no request while the module is not driving")
+
 
 for _n in CHANNELS:
     channel(_n)
+
+# ---------------------------------------------------------------- the board's own: watchdog and "may run"
+# ONE WATCHDOG for the board (as ../channel/circuit.py: SN74LVC1G123, 10 kohm and 100 nF, 1.0 to 1.1 ms). The FPGA
+# changes WDT_KICK when a current-loop sum of channel 1 has finished and again when one of channel 2 has, in turn
+# (fpga/dual/rtl/dual_top.v), so the kicks stop if either loop stops.
+# SYS_OK = the watchdog is fed AND the stop line says run. RUN comes across the isolator (the CAN block, not drawn yet).
+# CUT against the old board: the "logic side lost for 15 ms" timer. The FPGA's own time-out on the command link (10 ms
+# without a heartbeat: fpga/trial/rtl/safety.v) and the stop line cover it. Design decision (../decisions.md, 36).
+part("system", "U", "channel:SN74LVC1G123", "SN74LVC1G123DCTR", FP["gate8"], datasheet=DS["SN74LVC1G123"], note="watchdog",
+     by_name={"A": "GND", "B": "WDT_KICK", "CLR": "+3V3", "Q": "WDT_OK", "Cext": "WDT_C", "Rext/Cext": "WDT_RC", "VCC": "+3V3", "GND": "GND"})
+R("system", "10k", "+3V3", "WDT_RC", note="watchdog time, resistor")
+C("system", "100n", "WDT_C", "WDT_RC", note="watchdog time, capacitor")
+C("system", "100n", "+3V3", "GND", note="watchdog decoupling")
+R("system", "10k", "WDT_KICK", "GND", note="pull-down: no kick while the module is not driving")
+part("system", "U", "channel:SN74LVC1G08", "SN74LVC1G08DBVR", FP["sot5"], datasheet=DS["SN74LVC1G08"], note="may-run gate",
+     by_name={"A": "WDT_OK", "B": "RUN", "Y": "SYS_OK", "VCC": "+3V3", "GND": "GND"})
+C("system", "100n", "+3V3", "GND", note="may-run gate decoupling")
 
 # Nets ERC cannot see a driver for. VBUS, GND and +3V3 will come from the entry and supply blocks.
 POWER_FLAGS = ["VBUS", "GND", "+3V3"] + [f"M{n}_+3V3_ADC" for n in CHANNELS]
@@ -218,8 +285,8 @@ POWER_FLAGS = ["VBUS", "GND", "+3V3"] + [f"M{n}_+3V3_ADC" for n in CHANNELS]
 # THE NETS THAT WAIT FOR A BLOCK NOT DRAWN YET, for each channel. Until they are joined, ERC reports each input among them
 # as not driven: schematic.py counts exactly these and fails on any other.
 WAITING = {
-    "the module's socket": [f"INH_{p}" for p in PHASES] + [f"INL_{p}" for p in PHASES] + ["SCLK", "MOSI", "MISO", "MISO2", "CS_DRV", "CS_ADC", "nFAULT"],
-    "the trip block": ["TRIP_OK"],
-    "the enable chain": ["EN"],
+    "the module's socket": [f"INH_{p}" for p in PHASES] + [f"INL_{p}" for p in PHASES] + ["SCLK", "MOSI", "MISO", "MISO2", "CS_DRV", "CS_ADC", "nFAULT",
+                                                                                         "TRIP", "TRIP_RESET", "FPGA_EN"],
     "the sensor port": ["TEMP_MOTOR_IN"],
 }
+WAITING_BOARD = {"the module's socket": ["WDT_KICK"], "the CAN block": ["RUN"]}       # the board's own nets, not a channel's
