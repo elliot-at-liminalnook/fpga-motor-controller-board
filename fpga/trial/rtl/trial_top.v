@@ -66,7 +66,7 @@ module trial_top #(
         .miso_a(adc_miso_a), .miso_b(adc_miso_b), .da(d0), .db(d1), .dc(d2), .done(adc_done));
     quad_enc enc (.clk(clk), .rst(rst), .a(enc_a), .b(enc_b), .z(enc_z), .count(count));
     safety #(.TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) safe (.clk(clk), .rst(rst),
-        .tick(adc_done), .heartbeat(heartbeat), .logic_present(logic_present), .run_req(run_req && nf2),
+        .tick(adc_done), .heartbeat(heartbeat), .fast(1'b0), .logic_present(logic_present), .run_req(run_req && nf2),
         .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(id_cmd), .iq_cmd(iq_cmd), .id_ref(id_ref),
         .iq_ref(iq_ref), .state(state), .run(run), .fault_over(fault_over), .fault_link(fault_link), .fault_sense(fault_sense));
     // the current loop starts one clock after the safety block has seen the same currents

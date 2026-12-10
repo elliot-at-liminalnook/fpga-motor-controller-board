@@ -37,7 +37,8 @@ module channel_core #(
     parameter SAMPLE_LAG = 58,                            // clocks: 1.6 us
     parameter SENSE_N = 16,                               // PWM periods in a row: 0.8 ms         PLACEHOLDER
     parameter EVERY = 20,
-    parameter WAKE = 24                                   // PWM periods: 1.2 ms
+    parameter WAKE = 24,                                  // PWM periods: 1.2 ms
+    parameter signed [15:0] I_BRAKE = 16'sd1986           // 10 A: the braking current when a stop is asked for above base speed
 ) (
     input  wire clk, rst,
     output wire [2:0] inh, inl,
@@ -51,6 +52,7 @@ module channel_core #(
     input  wire run_req, clear_fault, heartbeat,
     input  wire signed [15:0] iq_cmd, id_cmd, kp, ki, target, g1, g2,
     input  wire signed [15:0] batt_max, regen_max,  // battery current limits, Q15 of 165 A; 0 = none
+    input  wire signed [15:0] i_max,                // the most current in the windings (register 32)
     input  wire        [15:0] aux,
     // the motor's own figures, and finding them out (identify.v)
     input  wire        [5:0]  pairs,          // pole pairs
@@ -193,8 +195,29 @@ module channel_core #(
         if (rst || !run) cut <= 16'd32768;
         else if (adc_done) cut <= (cut_n > 18'sd32768) ? 16'd32768 : (cut_n < 18'sd0) ? 16'd0 : cut_n[15:0];
     end
-    wire signed [15:0] iq_want_raw = ident_active ? ident_iq : iq_want;
-    wire signed [15:0] iq_asked = ident_active ? ident_iq : iq_cut[30:15];
+    // A STOP ABOVE BASE SPEED BRAKES FIRST (2026-12-10). While field weakening is at work ("fast") the motor's own
+    // voltage is above what the battery can hold. If the bridge simply switched off there, current would flow back
+    // through the MOSFETs' diodes, unasked (lesson 15 measured 12.5 A). So when a stop is asked for, or the link is
+    // lost, the safety block stays in its ramp, field weakening goes on, and the torque asked for here is I_BRAKE
+    // against the way the motor turns. The battery charging limit above still applies to it. When the speed has
+    // fallen so far that field weakening has let go, the ordinary ramp to zero follows and the bridge switches off.
+    // NOT COVERED, and it cannot be from here: a hardware trip or a gate-driver fault switches the bridge off at
+    // once, at any speed. A motor driven from outside is braked for as long as it is driven.
+    wire stopping = (state == 2'd2);
+    wire signed [15:0] brake = (turn > 16'sd0) ? -I_BRAKE : (turn < 16'sd0) ? I_BRAKE : 16'sd0;
+    wire signed [15:0] iq_want_raw = ident_active ? ident_iq : stopping ? brake : iq_want;
+    // THE WINDINGS' WHOLE CURRENT IS HELD TO i_max, REGISTER 32 (2026-12-10; 70 A after reset). Field weakening's current and the torque current are
+    // at right angles, and the winding carries the square root of their squares. Without this, 60 A of torque and
+    // 40 A of field weakening were 72 A, and more of either would have reached the 80 A hardware trip. The size is
+    // estimated as elsewhere here (the larger plus 3/8 of the smaller: never more than 3 % under), and turned round
+    // to give the most torque current that fits beside the current along the magnets.
+    wire signed [17:0] aid = id_total[15] ? -{{2{id_total[15]}}, id_total} : {2'b0, id_total};
+    wire signed [17:0] room_i = i_max - aid;
+    wire signed [17:0] lim1 = i_max - (aid >>> 2) - (aid >>> 3);                     // while the torque current is the larger
+    wire signed [19:0] lim2 = (room_i <<< 1) + (room_i >>> 1) + (room_i >>> 3);      // x 2.625 = 1 / (3/8), while it is the smaller
+    wire signed [15:0] iq_lim = (room_i <= 0) ? 16'sd0 : (lim1 >= aid) ? lim1[15:0] : lim2[15:0];
+    wire signed [15:0] iq_cut16 = iq_cut[30:15];
+    wire signed [15:0] iq_asked = ident_active ? ident_iq : (iq_cut16 > iq_lim) ? iq_lim : (iq_cut16 < -iq_lim) ? -iq_lim : iq_cut16;
     // FIELD WEAKENING (aux bits 15:8, the most current spent on it, in amps; 0 = none). When the voltage the loop asks
     // for nears what the PWM can make, current is put AGAINST the magnets (negative id): that lowers the motor's
     // own voltage by speed x L x id, so it can go faster. The voltage's size is estimated as 15/16 of the larger of
@@ -218,6 +241,7 @@ module channel_core #(
         if (rst || !run || aux[15:8] == 0) id_fw <= 0;
         else if (adc_done) id_fw <= (fw_n > 18'sd0) ? 16'sd0 : (fw_n < -fw_max) ? -fw_max : fw_n[15:0];
     end
+    wire fast = (id_fw != 16'sd0);
     wire signed [16:0] id_sum = id_cmd + id_fw;
     wire signed [15:0] id_total = (id_sum < -17'sd32768) ? -16'sd32768 : (id_sum > 17'sd32767) ? 16'sd32767 : id_sum[15:0];
     reg  signed [15:0] iq_paced;
@@ -265,17 +289,23 @@ module channel_core #(
     motion #(.EVERY(EVERY)) move (.clk(clk), .rst(rst), .tick(adc_done), .hold(!going), .mode(aux[3:2]), .count(count),
         .target(target), .limit(iq_cmd), .g1(g1), .g2(g2), .iq_out(iq_want), .position(position), .speed(speed));
     safety #(.TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) safe (.clk(clk), .rst(rst),
-        .tick(adc_done), .heartbeat(heartbeat), .logic_present(1'b1), .run_req(run_req && nf2 && !t2 && !tripped && adc_ready),
+        .tick(adc_done), .heartbeat(heartbeat), .fast(fast), .logic_present(1'b1), .run_req(run_req && nf2 && !t2 && !tripped && adc_ready),
         .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(ident_active ? ident_id : id_total), .iq_cmd(iq_paced), .id_ref(id_ref),
         .iq_ref(iq_ref), .state(state), .run(run), .fault_over(fault_over), .fault_link(fault_link), .fault_sense(fault_sense));
     reg go;
     always @(posedge clk) go <= adc_done;
+    // THE ANGLE THE CURRENTS ARE TURNED BY IS THE ANGLE WHEN THEY WERE READ (2026-12-10), kept at that moment. The sum
+    // starts when the converter's frames are in, about 11 us later, and used the angle of that later moment: at
+    // 15,500 rpm with 7 pole pairs the rotor has turned 7 degrees by then, and the FPGA's figures for the two currents
+    // were 1.5 to 2 A away from the true ones at 30 A (lesson 15, part 6, first run).
+    reg [15:0] angle_s;
+    always @(posedge clk) if (sample_late) angle_s <= angle;
     assign ident_tick = adc_done;
     assign ident_enabled = going && state == 2'd1;
     assign ident_vq = vq;
     assign ident_count = count;
     foc_core2 #(.HALF(HALF), .W(W)) foc (.open(ident_open || !zeroed), .vd_set(zeroed ? ident_vd : 16'sd0), .ff(ff), .angle_out(angle + turn), .clk(clk), .rst(rst), .start(go), .hold(!run || t2 || !awake), .ia(ia), .ib(ib), .ic(ic),
-        .angle(angle), .id_ref(id_ref), .iq_ref(iq_ref), .kp(kp), .ki(ki), .id(id), .iq(iq), .vd(vd), .vq(vq),
+        .angle(angle_s), .id_ref(id_ref), .iq_ref(iq_ref), .kp(kp), .ki(ki), .id(id), .iq(iq), .vd(vd), .vq(vq),
         .cmp_a(cmp_a), .cmp_b(cmp_b), .cmp_c(cmp_c), .done(foc_done));
     assign status = {6'd0, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};
     assign fpga_en = run;

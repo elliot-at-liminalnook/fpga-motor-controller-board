@@ -78,6 +78,10 @@ def ladder():
     s.log_every = 257           # seven points a PWM period, and not in step with it: an average of them is a true average
     start(s, THETA, OFFSET)
     s.event(0, "locked1", 1); s.event(0, "locked2", 1)
+    # Register 32 is the FPGA's own limit on winding current, 70 A unless told otherwise (2026-12-10). It is lifted
+    # here, above the board's trip, so that the last step still reaches the trip: this run is about the hardware.
+    for ch in (1, 2):
+        s.write(2e-3, ch, 32, amps(120))
     for k, i in enumerate(LADDER):
         for ch in (1, 2):
             s.write(T_GO + T_STEP * k, ch, 1, amps(i))
@@ -107,6 +111,22 @@ def features():
     return s.run("limits_features")
 
 
+I_MAX, I_BRAKE, FW_BIG = 70.0, 10.0, 60     # A: part 6. The first two are channel_core.v's (register 32 after reset; I_BRAKE)
+T_STOP, T_FIN = T_END, T_END + 0.14
+
+
+def stops():
+    """Channel 1: 70 A asked and up to 60 A of field weakening: the two together must stay within 70 A.
+    Channel 2: as in features(), 30 A and up to 30 A of field weakening, to its top speed; then the HOST asks for a stop."""
+    s = rig.Scenario(T_FIN)
+    start(s)
+    s.write(1e-3, 1, 6, FW_BIG << 8); s.write(1e-3, 2, 6, FW_MAX << 8)
+    s.write(T_GO, 1, 1, amps(70)); s.write(T_GO, 2, 1, amps(30))
+    s.write(T_STOP, 2, 0, 0)       # "run" taken away over CAN, with the motor above the speed the battery holds by itself
+    s.heartbeats(T_FIN)
+    return s.run("limits_stops")
+
+
 def mean(data, name, t0, t1):
     keep = (data["t"] >= t0) & (data["t"] < t1)
     return float(np.mean(data[name][keep]))
@@ -126,9 +146,9 @@ def corner_by_hand(i, vbus):
 print("Lesson 15: how much the board can do")
 print("1. Build, and run the four cases (at once; about three minutes)")
 rig.build()
-with ThreadPoolExecutor(4) as pool:
-    jobs = [pool.submit(ladder), pool.submit(speed, "limits_full", 50.4, 0.05), pool.submit(speed, "limits_low", 36.0, 0.10), pool.submit(features)]
-    (lad, lad_sum, lad_ev), full, low, feat = [j.result() for j in jobs]
+with ThreadPoolExecutor(5) as pool:
+    jobs = [pool.submit(ladder), pool.submit(speed, "limits_full", 50.4, 0.05), pool.submit(speed, "limits_low", 36.0, 0.10), pool.submit(features), pool.submit(stops)]
+    (lad, lad_sum, lad_ev), full, low, feat, stp = [j.result() for j in jobs]
 report(all(r[1]["acks"] == r[1]["frames"] for r in ((lad, lad_sum, lad_ev), full, low, feat)), "every CAN FD frame of the four runs was acknowledged")
 
 print("2. Rotors clamped: the current, and so the torque, the board will hold")
@@ -276,6 +296,48 @@ hand = max(0.0, (e_peak - v1) / z)
 report(peak < max(3 * hand, 10), f"stopped there by the stop line: the motor's own voltage, {e_peak:.1f} V peak a winding, is above the {v1:.1f} V the bus can oppose through the MOSFETs' diodes "
        f"(2 / pi x bus), so current flows unasked: at most {peak:.1f} A. By hand, ({e_peak:.1f} - {v1:.1f}) V / {z * 1e3:.0f} mohm = {hand:.1f} A (allowed 3 times that, or 10 A: a rough figure). "
        f"Each further 1 % of speed adds about {0.01 * e_peak / z:.1f} A")
+
+print("6. Torque and field weakening together, and a stop asked for above the speed the battery holds (2026-12-10)")
+data, summary, events = stp
+trips = [key for t, key, v in events if (key.endswith("_TRIP") and v == 1 or key.endswith("GATES_OFF") and v == 1) and T_GO < t < T_FIN
+         and not (key == "M2_GATES_OFF" and t > T_STOP)]          # channel 2's bridge going off after the stop is what was asked
+report(not trips, "no trip and no fault" if not trips else f"STOPPED: {trips}")
+# channel 1: the winding's whole current, averaged over 1 ms so the PWM's ripple is out of it
+box = np.ones(20) / 20
+whole = np.hypot(np.convolve(data["id_true1"], box, mode="same"), np.convolve(data["iq_true1"], box, mode="same"))
+run1 = (data["t"] > T_GO + 5e-3) & (data["t"] < T_FIN - 2e-3)
+id1, iq1 = mean(data, "id_true1", T_FIN - 6e-3, T_FIN - 2e-3), mean(data, "iq_true1", T_FIN - 6e-3, T_FIN - 2e-3)
+ref1 = mean(data, "iq_ref1", T_FIN - 6e-3, T_FIN - 2e-3) * FS_I / 32768
+a = FW_BIG * 198 / (32768 / FS_I)      # what the FPGA asks for along the magnets: its amps scale is x 198, a true amp is 198.6
+lim_hand = max(0.0, I_MAX - 0.375 * a if I_MAX - 0.375 * a >= a else (I_MAX - a) * 2.625)     # channel_core.v's rule, by hand
+report(float(whole[run1].max()) < 1.05 * I_MAX and a > 0.5 * FW_BIG,
+       f"channel 1, 70 A asked and up to {FW_BIG} A of field weakening: the winding's whole current was never above {float(whole[run1].max()):.1f} A "
+       f"(limit {I_MAX:.0f} A, within +5 %). At the end {-id1:.1f} A against the magnets and {iq1:.1f} A of torque: {math.hypot(id1, iq1):.1f} A. "
+       f"Unlimited, 70 A with {-id1:.1f} A would be {math.hypot(70, id1):.1f} A")
+report(abs(ref1 / lim_hand - 1) < 0.03, f"the torque current the FPGA then allows is {ref1:.1f} A; by hand from its rule with the {a:.1f} A it asks for along the magnets, {lim_hand:.1f} A (within 3 %)")
+# channel 2: the stop
+w_top = mean(data, "omega2", T_STOP - 4e-3, T_STOP)
+vbus = mean(data, "vbus", T_STOP - 4e-3, T_STOP)
+on = data["en2"] > 0.5
+off_at = float(data["t"][(data["t"] > T_STOP) & ~on][0]) if np.any((data["t"] > T_STOP) & ~on) else float("nan")
+report(off_at == off_at, f"channel 2 at {w_top:.0f} rad/s ({w_top * 30 / math.pi:.0f} rpm) when the host takes 'run' away: the bridge "
+       + (f"stays on for {(off_at - T_STOP) * 1e3:.1f} ms more" if off_at == off_at else "NEVER SWITCHED OFF in the time run"))
+if off_at == off_at:
+    braking = (data["t"] > T_STOP + 3e-3) & (data["t"] < off_at - 4e-3)
+    iqb = float(np.mean(data["iq_true2"][braking])) if braking.any() else float("nan")
+    w_off = mean(data, "omega2", off_at - 1e-3, off_at)
+    corner = corner_by_hand(0.0, mean(data, "vbus", off_at - 2e-3, off_at))
+    report(abs(iqb / -I_BRAKE - 1) < 0.10, f"meanwhile it brakes with {iqb:.1f} A ({-I_BRAKE:.0f} A intended, within 10 %), field weakening still at work")
+    # by hand: J dw/dt = -Kt I - B w, from the top speed to the speed it let go at
+    t_hand = J / B * math.log((KT * I_BRAKE + B * w_top) / (KT * I_BRAKE + B * w_off))
+    report(abs((off_at - T_STOP) / t_hand - 1) < 0.25, f"it lets go at {w_off:.0f} rad/s. By hand the braking from {w_top:.0f} to {w_off:.0f} rad/s takes J / B x ln(...) = {t_hand * 1e3:.1f} ms "
+           f"(within 25 %: the current's ramps at each end are not in the hand figure)")
+    report(w_off < 1.03 * corner, f"that is {'below' if w_off < corner else 'at'} the {corner:.0f} rad/s at which this motor's own voltage is all the bridge can make with no current (within +3 %)")
+    after = data["t"] > off_at + 0.5e-3
+    peak = float(np.max(np.abs(np.stack([data[f"i{p}2"][after] for p in "abc"]))))
+    e_peak, v1 = FLUX * w_off * PAIRS, 2 / math.pi * vbus
+    report(peak < 1.0 and e_peak < v1, f"after the bridge is off: at most {peak:.2f} A in any winding (under 1 A). By hand none: the motor's {e_peak:.1f} V peak is below the "
+           f"{v1:.1f} V the bus opposes through the diodes. (Part 5's stop by the stop line, at full speed: several amps unasked)")
 
 print("NOT covered: see README.md. In short: heat (lesson 6 has it: 60 A for as long as wanted, more only briefly), the battery's")
 print("own behaviour when full, field weakening on a motor whose two axes differ, and any motor but this one.")

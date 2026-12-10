@@ -117,7 +117,39 @@ Run 4 (full battery) checks three features added to the FPGA's code after the fi
   at light load. All three are fixed (`channel_core.v`). Since then the 30 A is reached, and the check "holds the
   voltage at its target" also passes when all the current allowed is in use and the voltage stays above it.
 
+## Added on 2026-12-10: the whole winding current, and stopping above base speed
+
+Run 5 checks two protections added after the evening's review said they were missing, and one fault it found.
+
+| Protection | Setting | Result | Hand figure |
+|---|---|---|---|
+| The winding's whole current (torque and field weakening together) | register 32; 70 A after reset | 70 A asked with up to 60 A of field weakening: never above 73.0 A, no trip. Unlimited it would have been 91 A | the FPGA's rule gives 26.7 A of torque beside 59.8 A along the magnets: 26.7 A |
+| A stop asked for above the speed the battery can hold | none: `I_BRAKE`, 10 A, in `channel_core.v` | 'run' taken away at 15,300 rpm: the bridge stays on 71 ms, braking at 10.4 A with field weakening still working, lets go at 12,250 rpm, and then no current flows at all | braking time J / B × ln(...) = 70.0 ms; the motor's 26.2 V is under the 31.4 V the diodes oppose |
+
+- **Why the first.** The two currents are at right angles, so the winding carries the square root of the sum of
+  their squares. Nothing limited that: 60 A of torque with 40 A of field weakening is 72 A, and a little more of
+  either reached the 80 A hardware trip.
+- **Why 70 A and not 76.** Part 1 holds 76 A with the rotor clamped. The first run of this part set the limit at
+  76 A, and with the motor turning fast the ripple on top reached the trip. At 70 A the worst peak in a winding was
+  76 A. The ladder in part 1 lifts register 32 above the trip, so it still shows where the hardware stops.
+- **Why the second.** Part 5 measured what happens when the bridge is simply switched off at that speed: 12 A flows
+  back through the MOSFETs' diodes, unasked, and more with every 1 % of speed. Now a stop that the FPGA can see
+  coming (the host takes 'run' away, or the heartbeat is lost) brakes first and switches off after.
+- **What it cannot help:** a hardware trip, the stop line, or a gate-driver fault switches the bridge off at once, at
+  any speed. Part 5's 12 A is still what happens then. And a motor driven from outside is braked for as long as it
+  is driven: the bridge does not switch off while field weakening is at work.
+- **The fault found: the angle was read too late.** The FPGA turned the currents by the rotor angle of the moment
+  its sum started, about 11 µs after the currents were read. At 15,500 rpm the rotor turns 7° in that time, and the
+  FPGA's figures for the two currents were 1.5 to 2 A from the true ones at 30 A. It now keeps the angle from the
+  moment of the reading. The torque current is right within 0.6 A since; the current along the magnets still reads
+  about 2 A high in size at top speed, and why is not found.
+- The braking current returns energy to the battery. Register 31 (the charging limit) applies to it.
+
 ## What this does not cover
+
+- **The braking stop on any motor but this one,** on a battery that cannot take the 10 A, or with a load driving
+  the motor. `I_BRAKE` is a fixed figure in the code, not a register.
+- **The 2 A the FPGA still misreads along the magnets at top speed** (above).
 
 - **Heat.** Lesson 6 has it: 60 A for as long as wanted with the frame at 50 °C. 76 A is a short-term figure and
   how long it may last is not worked out.

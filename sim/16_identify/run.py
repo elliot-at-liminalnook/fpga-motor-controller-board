@@ -48,7 +48,7 @@ MOTORS = [
     ("flat robot-joint motor, 42 pole, 100 rpm/V", 0.10, 60e-6, 21, KT_PER_KV / 100, 2.0e-4, 2e-4, 0.005, 8, 2.9, +1),
     ("small servo motor, 8 pole", 0.35, 0.90e-3, 4, 0.060, 3.0e-5, 5e-5, 0.003, 5, 5.5, -1),
 ]
-T_IDENT, T_TORQUE, T_END = 20e-3, 0.74, 0.78     # the board measures its zero-current readings in its first 13 ms
+T_IDENT, T_TORQUE, T_END = 20e-3, 1.24, 1.28     # the board measures its zero-current readings in its first 13 ms
 
 
 def scenario(pair):

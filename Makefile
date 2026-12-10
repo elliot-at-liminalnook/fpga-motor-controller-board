@@ -2,6 +2,7 @@
 check:
 	@for s in sim/*/run.py; do echo "== $$s"; python3 $$s || exit 1; done
 	@echo "== fpga/dual/test_motion.py"; python3 fpga/dual/test_motion.py || exit 1
+	@echo "== fpga/dual/test_cst.py (the module's top, its PLL and its pin file; about 20 seconds)"; python3 fpga/dual/test_cst.py || exit 1
 	@echo "== sim/16_identify/quantization.py"; python3 sim/16_identify/quantization.py || exit 1
 	@for s in docs/reference/*/verify.py; do echo "== $$s"; python3 -I $$s || exit 1; done
 	@for s in board/*/check.py; do echo "== $$s"; python3 $$s || exit 1; done

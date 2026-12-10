@@ -14,6 +14,9 @@ that only for the GW1N and GW2A families), so every multiplier is built from LUT
 Needs yosys and abc. It uses them from PATH, or from ~/.local/opt/arch-yosys and ~/.local/opt/arch-abc (Arch's
 own packages, unpacked there because installing needs a password).
 
+THE MODULES ARE KEPT APART (-noflatten) since 2026-12-10. Merged into one (yosys's default) the same design counts
+about 2,400 places more: 23,587 against 21,162 on that day. Both are valid netlists; this is the smaller.
+
 usage: fit.py [--limit N]     exits 1 if LUT4 + ALU is over N (default 23040)
 """
 import os
@@ -43,14 +46,14 @@ with tempfile.TemporaryDirectory() as tmp:
     shutil.copy(FPGA / "trial" / "rtl" / "sin1024.hex", tmp)
     script = pathlib.Path(tmp) / "fit.ys"
     script.write_text(f"read_verilog -sv {' '.join(map(str, FILES))}\n"
-                      "synth_gowin -top dual_top -family gw5a -run begin:map_luts\n"
+                      "synth_gowin -top dual_top -family gw5a -noflatten -run begin:map_luts\n"
                       f"abc -exe {abc} -lut 4 -dress\n"
-                      "synth_gowin -top dual_top -family gw5a -run map_cells:\nstat\n")
+                      "synth_gowin -top dual_top -family gw5a -noflatten -run map_cells:\nstat\n")
     done = subprocess.run([yosys, "-q", "-l", "fit.log", "fit.ys"], cwd=tmp, env=env, capture_output=True, text=True)
     log = (pathlib.Path(tmp) / "fit.log").read_text() if (pathlib.Path(tmp) / "fit.log").exists() else ""
 if done.returncode != 0:
     sys.exit(f"yosys failed: {done.stderr[-1500:]}{log[-1500:]}")
-body = log[log.rindex("=== dual_top ==="):]
+body = log[log.rindex("=== design hierarchy ==="):]
 
 
 def count(name):

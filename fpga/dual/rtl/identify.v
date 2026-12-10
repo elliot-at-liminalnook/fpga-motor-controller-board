@@ -64,7 +64,7 @@ module identify #(
     output reg         [7:0]  flags           // 0 done, 1 no current, 2 did not turn, 3 never reached speed, 4 abandoned, 7:5 slower
 );
     localparam IDLE = 0, RAMP1 = 1, RAMP2 = 2, SET2 = 3, STEP = 4, DIV1 = 5, DIV2 = 6, GAIN = 7, FIT = 8, ROT0 = 9,
-               ROT = 10, ROT1 = 11, DIV3 = 12, LOAD = 13, SPIN = 14, DONE = 15, DIV4 = 16;
+               ROT = 10, ROT1 = 11, DIV3 = 12, LOAD = 13, SPIN = 14, DONE = 15, DIV4 = 16, DIVS = 17, ACC = 18;
     reg [4:0] st;
     // settling: the current averaged over 32 ticks, against the 32 before
     reg signed [21:0] acc;
@@ -132,6 +132,18 @@ module identify #(
     wire signed [31:0] moved = position - p0;
     wire [31:0] moved_abs = moved[31] ? -moved : moved;
     wire signed [15:0] di = i2 - i1;
+    // THE STEP IS MADE EIGHT TIMES, each a little higher than the last, and the eight are added up (2026-12-10).
+    // Why: the converter reads current in steps of 16 counts (80 mA), and the final current of the step enters the
+    // sum hundreds of times. Where it falls within one converter step moved the inductance by more than 10 %
+    // (sim/16_identify/quantization.py). Raising both voltages of the step by an eighth of a converter step's worth
+    // each time puts the final current at eight places across one step, and the rounding averages out.
+    // "sh_q" is that rise in voltage, with 8 more bits: 2 counts of current x (vb - va) / (a quarter of the test current).
+    reg [2:0]  rep;
+    reg [23:0] sh_q, sh_acc;
+    wire [23:0] sh_next = sh_acc + sh_q;
+    wire signed [15:0] sh = sh_acc[23:8];
+    reg signed [43:0] area_acc;
+    reg signed [19:0] di_acc;
 
     // Speed for step 6: how far the sensor has moved in the last 128 ticks (6.4 ms). The loop's own speed figure is
     // counts per millisecond, and a slow motor with many poles reaches the second voltage at ten of those: too
@@ -176,6 +188,7 @@ module identify #(
                     active <= 1'b1; open <= 1'b1; steer <= 1'b1; angle_f <= 0; vd_set <= 0; id_ref <= 0; iq_ref <= 0; flags <= 0; st <= RAMP1;
                     // last run's figures are cleared, so a channel never shows the other motor's (identify is shared)
                     r_dv <= 0; r_di <= 0; r_tau <= 0; r_moved <= 0; r_dvq <= 0; r_ds <= 0;
+                    rep <= 0; sh_acc <= 0; sh_q <= 0; area_acc <= 0; di_acc <= 0;
                   end
             RAMP1: if (tick) begin                        // up, slowly, until the whole test current flows
                     if (id >= i_test) begin vb <= vd_set; restart_settle; st <= RAMP2; end
@@ -192,13 +205,19 @@ module identify #(
                    end
             SET2: if (tick) begin                         // settle at vb; then down, slowly, to three quarters of it. The rotor does not move: the direction is the same
                     if (!waiting) begin if (settled) waiting <= 1'b1; end
-                    else if (id <= i_test - (i_test >>> 2) || vd_set <= SLEW) begin va <= vd_set; restart_settle; st <= STEP; waiting <= 1'b0; end
+                    else if (id <= i_test - (i_test >>> 2) || vd_set <= SLEW) begin va <= vd_set; restart_settle; st <= DIVS; waiting <= 1'b0; end
                     else vd_set <= vd_set - SLEW;
+                  end
+            DIVS: if (!waiting) begin                     // the rise per repeat (above). None for a test current too small to divide by
+                    if (vb <= va || i_test < 16'sd64) st <= STEP;
+                    else begin num_in <= {23'd0, vb - va, 9'd0}; den <= {18'd0, i_test[15:2]}; div_go <= 1'b1; waiting <= 1'b1; end
+                  end else if (!div_go && !div_busy) begin
+                    sh_q <= (quo > 48'd4095) ? 24'd4095 : quo[23:0]; waiting <= 1'b0; restart_settle; st <= STEP;   // at most 16 units a repeat
                   end
             STEP: if (tick) begin
                     if (!waiting) begin                   // settled at va: note the current, step up to vb, and add up
-                        if (settled) begin i1 <= avg; vd_set <= vb; sum <= 0; n <= 0; late <= 1'b0; restart_settle; waiting <= 1'b1; end
-                    end else if (late && n >= n_stop) begin i2 <= avg; st <= DIV1; waiting <= 1'b0; end
+                        if (settled) begin i1 <= avg; vd_set <= vb + sh; sum <= 0; n <= 0; late <= 1'b0; restart_settle; waiting <= 1'b1; end
+                    end else if (late && n >= n_stop) begin i2 <= avg; st <= ACC; waiting <= 1'b0; end
                     else begin
                         // Once it looks settled, go on for as long again. The area is small against n x i2, so
                         // a final current read 1 % early made the inductance of a slow motor (L / R of 51 periods)
@@ -207,14 +226,19 @@ module identify #(
                         if (!late && settled) begin late <= 1'b1; n_stop <= {n[14:0], 1'b0}; end
                     end
                   end
-            DIV1: if (!waiting) begin                     // resistance, Q12: (vb - va) x 4096 / (i2 - i1)
-                    if (di <= 0 || vb <= va) begin flags[1] <= 1'b1; st <= DONE; end
-                    else begin num_in <= {20'd0, vb - va, 12'd0}; den <= {16'd0, di}; div_go <= 1'b1; waiting <= 1'b1; end
+            ACC: begin                                    // add this repeat to the others; then down again, a little higher
+                    area_acc <= area_acc + area; di_acc <= di_acc + di; rep <= rep + 1'b1;
+                    if (rep == 3'd7) begin vd_set <= vb; st <= DIV1; end
+                    else begin sh_acc <= sh_next; vd_set <= va + $signed(sh_next[23:8]); restart_settle; st <= STEP; end
+                 end
+            DIV1: if (!waiting) begin                     // resistance, Q12: (vb - va) x 4096 / (the eight rises in current / 8)
+                    if (di_acc <= 0 || vb <= va) begin flags[1] <= 1'b1; st <= DONE; end
+                    else begin num_in <= {17'd0, vb - va, 15'd0}; den <= {12'd0, di_acc}; div_go <= 1'b1; waiting <= 1'b1; end
                   end else if (!div_go && !div_busy) begin
-                    r_dv <= vb - va; r_di <= di; ki_w <= quo; waiting <= 1'b0; gstep <= 0; st <= DIV2;       // ki_w holds R for a moment
+                    r_dv <= vb - va; r_di <= di_acc[18:3]; ki_w <= quo; waiting <= 1'b0; gstep <= 0; st <= DIV2;       // ki_w holds R for a moment
                   end
-            DIV2: if (!waiting) begin                     // L / R in sixteenths of a period: area x 16 / (i2 - i1)
-                    num_in <= area[39] ? 48'd0 : {4'd0, area, 4'd0}; den <= {16'd0, di}; div_go <= 1'b1; waiting <= 1'b1;
+            DIV2: if (!waiting) begin                     // L / R in sixteenths of a period: the eight areas x 16 / the eight rises
+                    num_in <= area_acc[43] ? 48'd0 : {area_acc, 4'd0}; den <= {12'd0, di_acc}; div_go <= 1'b1; waiting <= 1'b1;
                   end else if (!div_go && !div_busy) begin
                     // less one period: each reading the sum took had been made one period earlier than it was added
                     r_tau <= (quo > 48'd65535) ? 16'hffff : (quo < 48'd32) ? 16'd16 : quo[15:0] - 16'd16; waiting <= 1'b0; st <= GAIN;

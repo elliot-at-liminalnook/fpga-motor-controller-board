@@ -5,12 +5,12 @@
 //
 // Each channel answers to its own CAN identifier (CAN_ID, CAN_ID + 16), with the registers of can_regs2.v.
 // NOT HERE YET: the gate driver's own serial settings (its reset values are used; chip select is held high), the
-// phase voltage and temperature readings, the clock generator for the module (clk is taken as 36 MHz).
+// phase voltage and temperature readings, (clk is taken as 36 MHz: tang25k_top.v makes it from the module's 50 MHz).
 module dual_top #(
     parameter HALF = 900, parameter DEAD = 15, parameter TIMEOUT = 200, parameter RAMP_STEP = 60, parameter RAMP_MAX = 2000,
     parameter [10:0] CAN_ID = 11'h100                  // PLACEHOLDER
 ) (
-    input  wire clk,
+    input  wire clk, hold,               // hold high: stay in reset (tang25k_top.v holds it until the clock generator has locked; it is built with DUAL_TOP_HOLD defined). 0 in the simulations
     output wire [5:0] inh, inl,
     output wire [1:0] fpga_en, cs_drv_n,
     input  wire [1:0] nfault,
@@ -25,7 +25,7 @@ module dual_top #(
 );
     reg [8:0] por = 0;                       // reset for the first 256 clocks after the design loads
     wire rst = !por[8];
-    always @(posedge clk) if (rst) por <= por + 1'b1;
+    always @(posedge clk) if (hold) por <= 9'd0; else if (rst) por <= por + 1'b1;
     wire [1:0] tx, done;
     assign can_tx = &tx;                     // either may pull the bus low; they never answer the same frame
     assign cs_drv_n = 2'b11;
@@ -64,7 +64,7 @@ module dual_top #(
         wire        dir, ident_start, ident_load, ident_load_m, ident_dir;
         wire        ident_load_f;
         wire signed [15:0] kff, ident_kff;
-        wire signed [15:0] batt_max, regen_max;
+        wire signed [15:0] batt_max, regen_max, i_max;
         wire signed [15:0] i_test, ident_kp, ident_ki;
         // what the shared identify.v measured for THIS channel: kept from when it last worked on this channel
         reg  signed [15:0] ident_dv, ident_di, ident_dvq, ident_ds;
@@ -89,7 +89,7 @@ module dual_top #(
             .clear_fault(clear_fault), .heartbeat(heartbeat), .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki),
             .target(target), .g1(g1), .g2(g2), .aux(aux), .speed(speed), .position(position[15:0]),
             .status(status), .id(id), .iq(iq), .angle(angle), .pairs(pairs), .offset(offset), .dir(dir),
-            .ident_start(ident_start), .i_test(i_test), .ident_load(ident_load), .ident_load_m(ident_load_m), .ident_load_f(ident_load_f), .ident_kff(ident_kff), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .ident_pairs(ident_pairs),
+            .ident_start(ident_start), .i_test(i_test), .ident_load(ident_load), .ident_load_m(ident_load_m), .ident_load_f(ident_load_f), .ident_kff(ident_kff), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max), .ident_pairs(ident_pairs),
             .ident_offset(ident_offset), .ident_dir(ident_dir), .ident_kp(ident_kp), .ident_ki(ident_ki), .ident_dv(ident_dv),
             .ident_di(ident_di), .ident_dvq(ident_dvq), .ident_ds(ident_ds), .ident_tau(ident_tau), .ident_moved(ident_moved),
             .ident_flags(ident_flags), .vbus(vbus));
@@ -99,7 +99,7 @@ module dual_top #(
             .adc_miso_b(adc_miso_b[n]), .enc_a(enc_a[n]), .enc_b(enc_b[n]), .enc_z(enc_z[n]), .trip(trip[n]),
             .trip_reset(trip_reset[n]), .run_req(run_req), .clear_fault(clear_fault), .heartbeat(heartbeat),
             .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki), .target(target), .g1(g1), .g2(g2), .aux(aux),
-            .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(batt_max), .regen_max(regen_max),
+            .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max),
             .ident_tick(ident_tick), .ident_enabled(ident_enabled), .ident_vq(ident_vq), .ident_count(ident_count),
             .ident_active(s_active && sel == n), .ident_open(s_open && sel == n), .ident_force(s_steer && sel == n),
             .ident_angle(s_angle), .ident_vd(s_vd), .ident_id(s_id), .ident_iq(s_iq),
