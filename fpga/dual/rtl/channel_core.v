@@ -56,18 +56,14 @@ module channel_core #(
     input  wire        [5:0]  pairs,          // pole pairs
     input  wire        [12:0] offset,         // the sensor's count when the rotor is lined up with phase A
     input  wire               dir,            // 1: the sensor counts down when the windings turn the rotor forwards
-    input  wire               ident_start,
-    input  wire signed [15:0] i_test,
-    output wire               ident_load, ident_load_m, ident_load_f,
-    output wire signed [15:0] ident_kff,
     input  wire signed [15:0] kff,            // the motor's back-EMF constant, as foc_core2's feed-forward wants it (identify.v)
-    output wire        [5:0]  ident_pairs,
-    output wire        [12:0] ident_offset,
-    output wire               ident_dir,
-    output wire signed [15:0] ident_kp, ident_ki, ident_dv, ident_di, ident_dvq, ident_ds,
-    output wire        [15:0] ident_tau,
-    output wire signed [31:0] ident_moved,
-    output wire        [7:0]  ident_flags,
+    // finding the motor out: ONE identify.v on the board, shared by the two channels (dual_top.v)
+    output wire               ident_tick, ident_enabled,
+    output wire signed [15:0] ident_vq,
+    output wire        [12:0] ident_count,
+    input  wire               ident_active, ident_open, ident_force,
+    input  wire        [15:0] ident_angle,
+    input  wire signed [15:0] ident_vd, ident_id, ident_iq,
     output wire        [15:0] status,
     output wire signed [15:0] id, iq,
     output reg         [15:0] angle,
@@ -134,9 +130,6 @@ module channel_core #(
     // electrical angle = (count - offset) x pole pairs x 65536 / 8192, the other way round if the sensor counts
     // backwards. 8192 counts per turn is still a PLACEHOLDER. While identify.v is finding the motor out it sets the
     // angle itself.
-    wire ident_active, ident_open, ident_force;
-    wire [15:0] ident_angle;
-    wire signed [15:0] ident_vd, ident_id, ident_iq;
     wire [12:0] rel = count - offset;
     reg  [18:0] turned;
     wire [15:0] electrical = {turned[12:0], 3'b0};
@@ -207,8 +200,14 @@ module channel_core #(
     // MOSFETs' diodes, unasked. How much is NOT worked out yet (lesson 15 says so).
     wire [15:0] avd = vd[15] ? -vd : vd, avq = vq[15] ? -vq : vq;
     wire [15:0] vbig = (avd > avq) ? avd : avq, vsmall = (avd > avq) ? avq : avd;
-    wire [16:0] vmag = vbig - (vbig >> 4) + (vsmall >> 1) - (vsmall >> 5);
-    wire signed [15:0] fw_max = $signed({1'b0, aux[15:8], 7'd0}) + $signed({3'b0, aux[15:8], 5'd0}) + $signed({8'b0, aux[15:8]}) * 16'sd6; // x 198.6
+    // The size is the larger plus 3/8 of the smaller: from 3 % under to 7 % over, and never under when one of the two
+    // is zero. (15/16 of the larger, tried first, read a saturated q voltage alone as 94 %, under the 95 % target, so
+    // at light load field weakening never began: found by review, 2026-12-09.)
+    wire [16:0] vmag = vbig + (vsmall >> 2) + (vsmall >> 3);
+    // amps -> Q15 of 165 A is x 198.6; x 198 (128 + 64 + 4 + 2) here, and held at 32767 (165 A). Review, 2026-12-09:
+    // the first version multiplied by 166 and wrapped negative above 197 A, which would have STRENGTHENED the field.
+    wire [16:0] fw_w = {1'b0, aux[15:8], 8'd0} - {3'b0, aux[15:8], 6'd0} + {6'b0, aux[15:8], 2'b0} + {8'b0, aux[15:8], 1'b0};
+    wire signed [15:0] fw_max = (fw_w > 17'd32767) ? 16'sd32767 : $signed(fw_w[15:0]);
     reg  signed [15:0] id_fw;
     wire signed [17:0] fw_n = id_fw + ($signed({1'b0, 17'd31130} - {1'b0, vmag}) >>> 5);
     always @(posedge clk) begin
@@ -267,11 +266,10 @@ module channel_core #(
         .iq_ref(iq_ref), .state(state), .run(run), .fault_over(fault_over), .fault_link(fault_link), .fault_sense(fault_sense));
     reg go;
     always @(posedge clk) go <= adc_done;
-    identify ident (.clk(clk), .rst(rst), .tick(adc_done), .start(ident_start), .enabled(going && state == 2'd1), .i_test(i_test),
-        .id(id), .vq(vq), .position(position), .count(count), .speed(speed), .active(ident_active), .open(ident_open),
-        .steer(ident_force), .angle_f(ident_angle), .vd_set(ident_vd), .id_ref(ident_id), .iq_ref(ident_iq), .load(ident_load), .load_m(ident_load_m), .load_f(ident_load_f), .kff(ident_kff),
-        .pairs(ident_pairs), .offset(ident_offset), .dir(ident_dir), .kp(ident_kp), .ki(ident_ki), .r_dv(ident_dv),
-        .r_di(ident_di), .r_tau(ident_tau), .r_moved(ident_moved), .r_dvq(ident_dvq), .r_ds(ident_ds), .flags(ident_flags));
+    assign ident_tick = adc_done;
+    assign ident_enabled = going && state == 2'd1;
+    assign ident_vq = vq;
+    assign ident_count = count;
     foc_core2 #(.HALF(HALF), .W(W)) foc (.open(ident_open || !zeroed), .vd_set(zeroed ? ident_vd : 16'sd0), .ff(ff), .angle_out(angle + turn), .clk(clk), .rst(rst), .start(go), .hold(!run || t2 || !awake), .ia(ia), .ib(ib), .ic(ic),
         .angle(angle), .id_ref(id_ref), .iq_ref(iq_ref), .kp(kp), .ki(ki), .id(id), .iq(iq), .vd(vd), .vq(vq),
         .cmp_a(cmp_a), .cmp_b(cmp_b), .cmp_c(cmp_c), .done(foc_done));

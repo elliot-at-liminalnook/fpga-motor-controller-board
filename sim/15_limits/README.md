@@ -98,7 +98,7 @@ Run 4 (full battery) checks three features added to the FPGA's code after the fi
 |---|---|---|---|
 | Battery current limit, drawing | 30 | 15.0 and 14.7 A drawn with 15 A set, 60 A asked | 15 A x bus / speed / Kt |
 | Battery current limit, charging | 31 | 8.0 A returned with 8 A set, braking at 60 A asked | the limit |
-| Field weakening | 6, bits 15:8 | 15,200 rpm, 14 % above the 13,300 rpm without; 23.5 A of the 30 A allowed spent on it | speed where the applied voltage holds that current: within 0.4 % |
+| Field weakening | 6, bits 15:8 | 15,600 rpm, 18 % above the 13,300 rpm without; 28.4 A of the 30 A allowed spent on it | speed where the applied voltage holds that current: within 0.5 % |
 
 - **Words.** Field weakening: current put against the magnets (negative id) so the motor's own voltage is lower and
   it can turn faster than the battery voltage alone allows. It makes no torque and heats the motor.
@@ -106,9 +106,16 @@ Run 4 (full battery) checks three features added to the FPGA's code after the fi
   √3/2 x (vd id + vq iq). The bus voltage cancels out, so no division is needed. Switching losses are not counted.
 - **The danger field weakening brings, measured.** If the bridge stops while the motor is above the speed the
   battery can hold by itself, the motor's voltage is above the bus and current flows through the MOSFETs' diodes
-  unasked. Stopped at 15,200 rpm by the stop line: 7.7 A at most. The rough hand figure is 1.6 A; the check
+  unasked. Stopped at 15,600 rpm by the stop line: 12.5 A at most (7.7 A at 15,200 rpm before the review's fixes below). The
+  rough hand figure is 6.9 A; the check
   allows three times it or 10 A. Each further 1 % of speed adds about 1.8 A. **So the field-weakening register
   is also a safety setting:** with this motor, 30 A is safe; much more is not, and nothing in the FPGA stops it.
+
+- **Changed after an independent review the same evening.** The amps scale for the field-weakening limit
+  multiplied by 166 instead of 198.6, so 30 A set gave 25 A; above 197 A set it wrapped negative and would have
+  strengthened the field. The voltage estimate read a fully used q voltage as 94 %, so field weakening never began
+  at light load. All three are fixed (`channel_core.v`). Since then the 30 A is reached, and the check "holds the
+  voltage at its target" also passes when all the current allowed is in use and the voltage stays above it.
 
 ## What this does not cover
 

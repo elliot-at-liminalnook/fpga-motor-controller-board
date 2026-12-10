@@ -79,7 +79,28 @@ All in the FPGA's code. Each was seen as a failed check first.
 For the board: the current range (165 A) and the converter's 0.08 A step are coarse for the two small motors.
 It worked, after finding 10. A higher-gain amplifier as a fitting option is in `board/decisions.md`, entry 37.
 
+## Changed on the same evening: one identification block for both channels
+
+To save logic (about 3,700 places; `board/decisions.md` 38), `identify.v` is now one block shared by the two
+channels instead of one each. A board measures one motor at a time. So the five motors are now run on five boards,
+one motor each, two of them on channel 2. A start for one channel while the other is being measured is refused with
+flag 4 (bit 4 of register 27, the same flag as a start with the bridge off), and each start clears the last run's figures.
+
+**What one motor to a board showed: the inductance of the two quickest motors is measured 12 to 13 % high**
+(18.0 µH for 16, 68.0 for 60), outside the 10 % allowed, and their kp with it. **`run.py` fails on this, and it
+is left failing.** The same happens with the logic as it was before the sharing (run in a scratch copy on
+2026-12-09: motor 1 alone 18.0 µH, the same motor paired 15.1). So the sharing did not cause it: until now each of
+these motors was measured while the other channel ran its own test, and that disturbance happened to bring the
+figure inside the tolerance. Motors 2, 3 and 5 (L / R of 16 to 51 periods) are unchanged or within it. **Not yet
+known:** where the error comes from. The correction of one period (`identify.v`, DIV2) was set on the disturbed
+runs; changing it to fit these runs would fail the slowest motor instead, so it was not changed tonight. A second
+start while the first motor is measured was also run, in a scratch script on the shared logic: refused, flag 4,
+as intended.
+
 ## What this does not cover
+
+- **Two starts on one board at once, in `run.py`.** The refusal was run once in a scratch script (above), and is not
+  part of the check.
 
 - **A motor that cannot turn freely.** Steps 4 to 6 need the rotor free. A geared or loaded motor will be refused
   (flag 2 or 3) or measured wrongly. There is no test for this.

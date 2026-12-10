@@ -125,7 +125,7 @@ module identify #(
         if (st == GAIN) case (gstep)
             3'd0: begin mu_a = {1'b0, ki_w[23:0]}; mu_b = {1'b0, r_tau}; end      // R x tau
             3'd1: begin mu_a = {1'b0, ki_w[23:0]}; mu_b = 17'sd643; end          // R x 643
-            default: begin mu_a = {1'b0, kpt[28:5]}; mu_b = 17'sd161; end        // (R x tau / 32) x 161
+            default: begin mu_a = {1'b0, (kpt[47:29] != 0) ? 24'hffffff : kpt[28:5]}; mu_b = 17'sd161; end   // (R x tau / 32) x 161, held at its largest (review, 2026-12-09)
         endcase
     end
     wire signed [39:0] area = mu - sum;                             // between the rising current and where it ends
@@ -174,6 +174,8 @@ module identify #(
             IDLE: if (start && !enabled) flags <= 8'b0001_0000;
                   else if (start) begin
                     active <= 1'b1; open <= 1'b1; steer <= 1'b1; angle_f <= 0; vd_set <= 0; id_ref <= 0; iq_ref <= 0; flags <= 0; st <= RAMP1;
+                    // last run's figures are cleared, so a channel never shows the other motor's (identify is shared)
+                    r_dv <= 0; r_di <= 0; r_tau <= 0; r_moved <= 0; r_dvq <= 0; r_ds <= 0;
                   end
             RAMP1: if (tick) begin                        // up, slowly, until the whole test current flows
                     if (id >= i_test) begin vb <= vd_set; restart_settle; st <= RAMP2; end

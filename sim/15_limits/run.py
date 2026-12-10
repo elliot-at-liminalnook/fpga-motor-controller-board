@@ -245,10 +245,17 @@ vbus = mean(data, "vbus", T_END - 4e-3, T_END)
 keep = (data["t"] > T_END - 4e-3) & (data["t"] < T_END)
 vd2, vq2 = np.abs(data["vd2"][keep]), np.abs(data["vq2"][keep])
 big, small = np.maximum(vd2, vq2), np.minimum(vd2, vq2)
-estimate = float(np.mean(big - big / 16 + small / 2 - small / 32))
+estimate = float(np.mean(big + small / 4 + small / 8))     # as channel_core.v works it out
 size = float(np.mean(np.hypot(data["vd2"][keep], data["vq2"][keep])))
-report(abs(estimate / 31130 - 1) < 0.03 and -1.05 * FW_MAX < id2 < 0,
-       f"field weakening holds the FPGA's estimate of the voltage at {estimate:.0f}, its target 31130 (95 %; within 3 %), spending {-id2:.1f} A against the magnets (most allowed {FW_MAX})")
+# Either it holds the voltage at its target, or it has used all the current it is allowed and the voltage stays above
+# (changed 2026-12-09 evening: with the amps scale corrected the 30 A really is reached, and the first form of this
+# check, "holds at target", assumed it never would be).
+held = abs(estimate / 31130 - 1) < 0.03
+at_limit = -1.05 * FW_MAX < id2 < -0.90 * FW_MAX and estimate > 31130
+report((held or at_limit) and -1.05 * FW_MAX < id2 < 0,
+       f"field weakening: the FPGA's estimate of the voltage is {estimate:.0f} against its target 31130 (95 %), "
+       + ("held there (within 3 %)" if held else "above it because all the current allowed is in use" if at_limit else "NEITHER held nor at the limit")
+       + f"; {-id2:.1f} A against the magnets (most allowed {FW_MAX}, within -10 % and +5 %). The true size of the voltage: {size:.0f}")
 v = size / 32768 * vbus / math.sqrt(3) * (1 - 2 * DEAD)
 lo, hi = 0.0, 5000.0
 for _ in range(60):

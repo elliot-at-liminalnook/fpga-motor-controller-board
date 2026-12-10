@@ -52,33 +52,36 @@ T_IDENT, T_TORQUE, T_END = 20e-3, 0.74, 0.78     # the board measures its zero-c
 
 
 def scenario(pair):
+    """pair: (channel, motor) for each motor on this board. The board has one identify.v for both channels."""
     s = rig.Scenario(T_END)
-    for ch, m in enumerate(pair, 1):
+    for ch, m in pair:
         name, R, L, pairs, kt, J, B, drag, i_test, theta, sensor = m
         s.motor(ch, R=R, L=L, flux=kt / (1.5 * pairs), pairs=pairs, J=J, B=B, drag=drag, theta=theta, sensor=sensor)
         s.write(1e-3, ch, 17, amps(i_test)); s.write(1e-3, ch, 5, 0); s.write(15e-3, ch, 0, 2); s.write(16e-3, ch, 0, 1)
-    for ch, m in enumerate(pair, 1):
+    for ch, m in pair:
         s.write(T_IDENT, ch, 16, 1)                 # "find out the motor": nothing else is said about it
-    for ch, m in enumerate(pair, 1):
+    for ch, m in pair:
         s.write(T_TORQUE, ch, 1, amps(m[8] / 2))    # afterwards: half the test current as torque, with whatever the board set up
-    if len(pair) == 1:
-        s.event(0, "locked2", 1)
+    for ch in (1, 2):
+        if ch not in [c for c, m in pair]:
+            s.event(0, f"locked{ch}", 1)
     s.heartbeats(T_END)
     return s
 
 
 print("Lesson 16: the board finds out what motor is connected, then controls it")
-print("1. Build, and run the five motors (two to a board, three boards at once; about five minutes)")
+print("1. Build, and run the five motors (one to a board, five boards at once; about six minutes)")
 rig.build()
-groups = [MOTORS[0:2], MOTORS[2:4], MOTORS[4:5]]
-with ThreadPoolExecutor(3) as pool:
+# One motor to a board: the board finds out one motor at a time. Two of the five are on channel 2.
+groups = [[(1, MOTORS[0])], [(2, MOTORS[1])], [(1, MOTORS[2])], [(2, MOTORS[3])], [(1, MOTORS[4])]]
+with ThreadPoolExecutor(5) as pool:
     results = list(pool.map(lambda g: scenario(g[1]).run(f"identify{g[0]}"), enumerate(groups)))
 
 n = 1
 for group, (data, summary, events) in zip(groups, results):
     report(summary["acks"] == summary["frames"], f"board {groups.index(group) + 1}: {summary['frames']:.0f} CAN FD frames, all acknowledged; no trip" if not any(k.endswith("_TRIP") and v == 1 and t > 5e-3 for t, k, v in events)
            else f"board {groups.index(group) + 1}: A TRIP during the run")
-    for ch, m in enumerate(group, 1):
+    for ch, m in group:
         name, R, L, pairs, kt, J, B, drag, i_test, theta0, sensor = m
         r = summary["ident"][ch]
         flux = kt / (1.5 * pairs)

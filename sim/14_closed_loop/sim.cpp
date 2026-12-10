@@ -363,6 +363,7 @@ struct Board {
 struct Frame { long start, ack; std::string bits; };
 struct Event { long at; std::string key; double value; };
 #define CORE(n, x) top->rootp->dual_top__DOT__ch__BRA__##n##__KET____DOT__core__DOT__##x
+#define CH(n, x) top->rootp->dual_top__DOT__ch__BRA__##n##__KET____DOT__##x
 
 int main(int argc, char** argv) {
     if (argc < 3) { fprintf(stderr, "usage: sim SCENARIO OUT_PREFIX\n"); return 2; }
@@ -529,8 +530,8 @@ int main(int argc, char** argv) {
     fprintf(sum, "frames %ld\nacks %ld\nshoot_through_clocks %ld\nkicks %ld\npeak1 %.3f\npeak2 %.3f\n", frames_played, acks, shoot, kicks, peak[0], peak[1]);
     for (auto& a : b.adcs) fprintf(sum, "adc %s samples %ld writes %ld pin_cfg %d gpio_cfg %d drive %d gpo %d seq %d bad_outputs %ld\n", a.ref.c_str(), a.samples, a.writes, a.reg[5], a.reg[7], a.reg[9], a.reg[0xB], a.reg[0x10], a.bad_outputs);
 #define IDENT(n) fprintf(sum, "ident %d dv %d di %d tau %d moved %d dvq %d ds %d flags %d pairs %d offset %d dir %d kp %d ki %d kff %d vbus_code %d theta %.6f\n", n + 1, \
-        (int)(int16_t)CORE(n, ident_dv), (int)(int16_t)CORE(n, ident_di), (int)CORE(n, ident_tau), (int)(int32_t)CORE(n, ident_moved), (int)(int16_t)CORE(n, ident_dvq), (int)(int16_t)CORE(n, ident_ds), \
-        (int)CORE(n, ident_flags), (int)CORE(n, pairs), (int)CORE(n, offset), (int)CORE(n, dir), (int)(int16_t)CORE(n, kp), (int)(int16_t)CORE(n, ki), (int)(int16_t)CORE(n, kff), (int)CORE(n, vbus), b.motor[n].theta)
+        (int)(int16_t)CH(n, ident_dv), (int)(int16_t)CH(n, ident_di), (int)CH(n, ident_tau), (int)(int32_t)CH(n, ident_moved), (int)(int16_t)CH(n, ident_dvq), (int)(int16_t)CH(n, ident_ds), \
+        (int)CH(n, ident_flags), (int)CORE(n, pairs), (int)CORE(n, offset), (int)CORE(n, dir), (int)(int16_t)CORE(n, kp), (int)(int16_t)CORE(n, ki), (int)(int16_t)CORE(n, kff), (int)CORE(n, vbus), b.motor[n].theta)
     IDENT(0); IDENT(1);
     { int k = 0; for (auto& w : b.sw66s) fprintf(sum, "sw66_%d %d\n", k++, (int)b.s.sw[w.sw].on); }
     fclose(sum); fclose(log); fclose(ev);
