@@ -972,7 +972,7 @@ whole group out and says so.
 | 1 | VCC1 | +5V_F | Power supply, side 1. 2.25 to 5.5 V; 6 V at most | p5; p7; p6 |
 | 2 | INA | CAN_RX_F (from the CAN driver's RXD) | Input, channel A. High from 0.7 x its side's supply, low to 0.3 x | p5; p7 |
 | 3 | INB | RUN_F (the stop line, after 4.7 kohm) | Input, channel B. Not below -0.5 V or above its supply + 0.5 V | p5; p6 |
-| 4 | INC | GND_F | Input, channel C. Unused: tied low. No reference, design decision | p5 |
+| 4 | INC | GND_F | Input, channel C. Tied low on purpose since 2026-12-09: with the far side powered its output is low | p5; p29 |
 | 5 | OUTD | CAN_TX_F (to the CAN driver's TXD) | Output, channel D | p5 |
 | 6 | OUTE | open | Output, channel E. Unused | p5 |
 | 7 | OUTF | open | Output, channel F. Unused | p5 |
@@ -981,8 +981,8 @@ whole group out and says so.
 | 10 | INF | GND | Input, channel F. Unused: tied low. No reference, design decision | p5 |
 | 11 | INE | GND | Input, channel E. Unused: tied low. No reference, design decision | p5 |
 | 12 | IND | CAN_TX (from the module; waits for the socket) | Input, channel D. Open, the output goes to its default, HIGH for the part without F | p5; p29, table 7-2 |
-| 13 | OUTC | open | Output, channel C. Unused (the old board's "far side lost") | p5 |
-| 14 | OUTB | RUN (to the may-run gate) | Output, channel B. HIGH when the input side has no power: table 7-2. Undetermined while a supply is between 1.7 and 2.25 V: note 1 | p5; p29 |
+| 13 | OUTC | FAR_LOST (to the inverter below) | Output, channel C. LOW while the far side is powered (it follows INC); HIGH, the default, "when VCCI is unpowered": table 7-2. Undetermined while a supply is between 1.7 and 2.25 V: note 1 | p5; p29 |
+| 14 | OUTB | RUN_ISO (to the AND gate below) | Output, channel B. HIGH when the input side has no power: table 7-2, which is why it is gated | p5; p29 |
 | 15 | OUTA | CAN_RX (then 1 kohm to CAN_RX_R, the socket's net) | Output, channel A. 2 mA at a 3.3 V supply | p5; p7 |
 | 16 | VCC2 | +3V3 | Power supply, side 2 | p5 |
 | | | 100 nF from VCC1 to GND1 and from VCC2 to GND2 | "Decoupling capacitor ... 0.1 µF"; a 0.1 µF bypass capacitor is recommended at each supply | p31; p34 |
@@ -1017,6 +1017,22 @@ at most 0.3 V (ISO p15); what the module's pin needs has not been read (the sock
 | 2 | IO | CANL | ESD protected IO | p3 |
 | 3 | GND | GND_F | Connect to ground. 24 V working voltage | p3; p1 |
 
+**The stop line's far-side gate (added 2026-12-09): RUN = RUN_ISO AND NOT FAR_LOST.** Both parts were already on the
+board; their datasheets were downloaded from ti.com on 2026-12-09 (hashes in block 3's table).
+
+| Part | Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|---|
+| SN74LVC1G14DBVR, "far side lost, inverter" | 1 | N.C. | open | No internal connection | SCES218AA p3 |
+| | 2 | A | FAR_LOST | Schmitt input. At 3 V: switches high between 1.5 and 1.87 V, low between 0.84 and 1.16 V. The isolator gives 3.0 V or more, 0.3 V or less (ISO p15) | p3; p7 |
+| | 3 | GND | GND | | p3 |
+| | 4 | Y | FAR_OK | Output: VCC - 0.1 V at 100 µA; 2.4 V at 16 mA on 3 V | p3; p7 |
+| | 5 | VCC | +3V3 | | p3 |
+| SN74LVC1G08DBVR, "stop line AND far side has power" | 1 | A | RUN_ISO | Input: high from 2 V, low to 0.8 V, at 3 to 3.6 V | SCES217AA p3; p5 |
+| | 2 | B | FAR_OK | Input, as A | p3; p5 |
+| | 3 | GND | GND | | p3 |
+| | 4 | Y | RUN (to the may-run gate) | Output | p3 |
+| | 5 | VCC | +3V3 | | p3 |
+
 **JST GH 5-pin x 2 (BM05B-GHS-TBT), "CAN connector 1, 2"**: 1 +5V_F, 2 GND_F, 3 CANH, 4 CANL, 5 RUN_F_IN, shell GND_F.
 GH page 1: 1.0 A, 50 V, "secure locking function", "housings are designed to prevent incorrect mating". The order of
 the pins is ours: no reference, design decision (the channel board's order).
@@ -1027,7 +1043,9 @@ the pins is ours: no reference, design decision (the channel board's order).
   is **unverified**: its pins' behaviour before their supply is up has not been read.
 - 10 kohm pull-down and 4.7 kohm series resistor on the stop line; 120 ohm end-of-bus resistor on a jumper; 4.7 µF on
   the far side's 5 V: the channel board's values.
-- The isolator's channel C is unused (the "far side lost" timer is cut: `decisions.md`, 36 b).
+- Since 2026-12-09 the isolator's channel C says "far side lost" and gates the stop line. Losing the cable then
+  turns both gate drivers off at once, with no ramp down and no 15 ms wait. `decisions.md` 36 b cut the old
+  board's timer for this; the gate goes against that entry in part, and is for the owner to confirm.
 - RUN does not go to the module (`fpga/dual/rtl/dual_top.v` has no pin for it).
 
 ### Not drawn, not read, or unverified (block 7)
@@ -1037,8 +1055,10 @@ the pins is ours: no reference, design decision (the channel board's order).
   channel board's rows for them ("The audit fixes") stand for that board only. Without them a wrong voltage on the
   stop wire or a surge on the cable's 5 V has nothing to stop it but the 4.7 kohm.
 - **Unverified:** the module's input levels for CAN_RX_R (the socket's block, not drawn).
-- **Unverified:** that the stop line does what the owner expects with the cable unplugged. By ISO table 7-2 an
-  unpowered far side makes RUN HIGH, which is "run"; the hardware timer that caught this on the channel board is cut.
+- **Fixed 2026-12-09:** as first drawn, an unpowered far side made RUN high, which is "run" (ISO table 7-2). RUN is
+  now gated with the isolator's channel C; `dual/check.py` part 7 works the four cases through the parts drawn.
+  **Still not covered:** a far-side supply between 1.7 and 2.25 V (outputs undetermined, table 7-2 note 1); the stop
+  wire held high with the 5 V wire broken (note 2: an input can weakly power the unpowered side); timing.
 - The footprints: not compared again.
 - Not simulated: the whole block.
 
@@ -1205,7 +1225,8 @@ dimension; it was read from the row by eye).
 |---|---|---|
 | INA240 | 2.6 mA at most over temperature (2.4 mA at 25 °C) | INA240 p5 |
 | ADS7038 | analog 0.60 mA at most at full rate (the 5 V row); digital 0.56 mA (the 5 V row, a typical figure: no most is given) | ADS7038 p6 |
-| LM339LV | 50 µA a comparator at most over temperature | LM339LV p8 |
+| LM339LV | 50 µA a comparator at most over temperature (35 µA at 25 °C) | LM339LV p12, section 5.11, the LM339LV's own table. (Until a review on 2026-12-09 this row cited p8, which is the TL3x1LV's table, section 5.7; the figures happen to be the same) |
+| DRV8353, the VREF pin | 2.5 mA at most, 1.5 mA typical, given with VREF at 5 V; ours is at 3.3 V | DRV8353 p15, "IVREF, VREF input current" |
 | AM26LV32E | 17 mA at most, no load | RX p5 |
 | ISO7763, one side at 3.3 V | 8.4 mA at most with its inputs low and steady; 6.6 mA at 1 Mbit/s | ISO p16 |
 | SN74LVC1G123 | 20 µA resting, 280 µA while timing, at 3 V | SN74LVC1G123 p5 |
@@ -1217,8 +1238,16 @@ dimension; it was read from the row by eye).
 - **Assumed: the module's current.** Sipeed's specification says only "Working Current: Depends on actual operating
   conditions" (section 1.2). 200 mA at 5 V and 50 mA at 3.3 V for its I/O banks are the channel board's allowances
   for a different FPGA. If the module draws more, the 12 V rail is the one that runs out.
-- **Allowance, not read:** 1 mA for each gate driver's VREF pin (the DRV8353 datasheet gives the pin's voltage range,
-  pages 10 and 11, and no current that was found).
+- Corrected on 2026-12-09 after a review: the gate driver's VREF pin was an allowance of 1 mA, "not read". The
+  datasheet does give it (p15: 2.5 mA at most); the sum now uses that. 3.3 V went from 140 to 143 mA.
+- Corrected on 2026-12-09 after the same review: the 3.3 V regulator's output capacitor is now "10 µF 10 V X7R" and
+  its input capacitor "4.7 µF 10 V X7R", TI's own example parts (BK3 p8). The output one was "10u 6.3V" with no kind
+  named. BK3 p9 (table 4, note 2) counts on the working capacitance being as little as half the printed figure, and
+  p10 asks for X7R or X5R. No capacitor maker's own curve has been read.
+- **The same wrong pages may be cited elsewhere.** "Read again on 2026-12-09, on a new machine" above cites LM339LV
+  page 8 (output low) and page 9 (delay) for the trip comparators' model. Those pages are the TL3x1LV's tables. The
+  LM339LV's own are sections 5.11 and 5.12, pages 12 and 13; page 13 gives the same 600 ns typical. The output-low
+  figure was not read again here, and that row is left as it was.
 - **Allowance:** 85 % efficiency for each regulator. No efficiency curve was read at these loads.
 - The input and output capacitors of the 12 V and 5 V regulators are the channel board's values.
 - 12 V as a step on the way, used by nothing else.
@@ -1232,3 +1261,68 @@ dimension; it was read from the row by eye).
 - The footprints: not compared again.
 - Not simulated: the whole block. The simulated bus also lacks the 12 V regulator's two input capacitors and the
   regulators' draw (`sim/14_closed_loop/netlist.py` says so).
+
+## The two-channel board: the module's socket (block 2, added 2026-12-09)
+
+`dual/circuit.py`, group "socket": the two connectors the FPGA module plugs into, its supplies, a programming
+header, and the module pin chosen for each of the board's 41 signals.
+
+What this section does not cover: whether the module starts (three resistors are not drawn); the footprint (none
+exists); which pad is pin 1; the FPGA's clock; Gowin's own rules for the FPGA's pins.
+
+### Documents
+
+| Short name | What | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| SPEC | Sipeed Tang Primer 25K (the module) | "Tang Primer 25K Specification v1.0" | v1.0, 2023-09-15 | f0676232cbd32e3e | **A distributor's copy** (akizukidenshi.com), the file already in `docs/datasheets/`. Not compared with Sipeed's own |
+| WIKI | Sipeed's own page for the module | wiki.sipeed.com/hardware/en/tang/tang-primer-25k/primer-25k.html | as fetched 2026-12-09 | not kept | Sipeed. Says "2x60P BTB" and 75 general pins. No pin table |
+| not fetched | Sipeed's own files: specification, schematic, "PCB Lib", "Designator drawing" | dl.sipeed.com/shareURL/TANG/Primer_25K | | | The site serves an empty page that loads its file list with a script; a plain download gets no file. Not scripted around, and no other source was tried |
+| HRS | Hirose DF40 connectors | "[DF40] Series Catalog", 25 pages | as downloaded 2026-12-09 | 07c0175a0133f222 | hirose.com (the DF40 series page's own catalogue link), kept as `hirose_df40.pdf` |
+
+### What was read, and where
+
+| Fact | Used for | Page |
+|---|---|---|
+| The module carries DF40C-60DP-0.4V(51); the base board carries DF40C-60DS-0.4V(51); "BTB female connector has several heights for users to choose" | the two sockets | SPEC section 1.2 |
+| DF40C-60DS-0.4V: receptacle, 60 positions, stacking height 1.5 mm, with its "Recommended PCB Pattern". DF40C-60DP-0.4V: listed with 60 positions (which kind of part page 14 calls it was not read) | the part is what SPEC says it is | HRS p8; p14 |
+| Rated current 0.3 A a contact, 50 V | five 5 V contacts carry the module's supply; 200 mA is assumed | HRS p5 |
+| **"This connector has no polarity"** | nothing on the part says which end is pin 1 | HRS p8 note 4; p14 note 5 |
+| The board gives the module 3.6 to 5.5 V on VCC_5V; "Working Current: Depends on actual operating conditions" | +5V to J2 pins 52, 54, 56, 58, 60 ("VDD_5V0 Input") | SPEC section 1.4; section 3 |
+| "Mainboard provides VCCIO0/1, VCCIO2/3, VCCIO6/7 for Coreboard" | +3V3 to J1 24, 26; J2 2, 4; J1 29, 31 | SPEC section 1.4; section 3 |
+| "Reasonably configure READY, DONE, and JTAG_TCK through resistors on the Mainboard" | **not drawn**: no values, no direction | SPEC section 1.4 |
+| For each of the 120 pins: ground, supply, camera link, or an FPGA ball with its bank, bank voltage and second job. 75 FPGA pins | `MODULE_IO`, `MODULE_OTHER` in `dual/circuit.py`, taken from the PDF's text by script; 17 grounds | SPEC section 3 (four pages) |
+| Bank 4, 5 and 10 pins are fixed at 3.3 V; the others follow their VCCIO input | all three VCCIO inputs get 3.3 V, so every pin is at 3.3 V | SPEC section 3, "Bank Voltage" |
+| Second jobs: JTAG_TCK, TMS, TDO, TDI on J2 21, 23, 25, 27; RECONFIG J2 13; CLKHOLD_N J2 17; READY J1 17; DONE J1 25 | none of these carries a signal of ours; the four JTAG pins go to the programming header | SPEC section 3 |
+
+### The signals' pins
+
+The table of port, net, socket pin and FPGA ball is in `dual/circuit.py` between TABLE-BEGIN and TABLE-END, and
+`dual/check.py` part 6 fails if it stops matching the data. In short: motor 1 on J2 (banks 2, 3 and three pins of
+bank 5), motor 2 on J1 (banks 7 and 6), CAN and the watchdog on J1 (bank 1). Which pin carries which signal is
+**ours: no reference, design decision.**
+
+### No reference, design decision (block 2)
+
+- The choice of pin for each signal, and its rules (one connector for each channel; no pin with a start-up or
+  programming job; the clock-capable pins of banks 0 and 1 left free).
+- 100 nF at each bank supply, 10 µF and 100 nF at the 5 V pins. The specification asks for none.
+- The module's 1.8 V, 2.5 V and 3.3 V outputs left open. No current is stated for them.
+- The programming header: six pins, 3.3 V, ground and the four JTAG pins, in our own order.
+
+### Not drawn, not read, or unverified (block 2)
+
+- **Unverified: the pinout itself against Sipeed's own site.** It is Sipeed's document in a distributor's copy.
+- **Unverified: which pad of each socket is pin 1,** and where J1 and J2 sit against each other. Hirose's part has
+  no polarity; the answer is in Sipeed's drawings, not fetched. Nothing may be laid out before this is known.
+- **Not drawn: the socket's footprint.** KiCad's library has none for the 60-position DF40. The name in
+  `dual/circuit.py` is a placeholder. Hirose's land pattern (HRS p8) has not been turned into one.
+- **Not drawn: the resistors on READY, DONE and JTAG_TCK.** Until they are, the module may not start.
+- **Unverified:** whether a pin's second job (clock and PLL inputs) or Gowin's rules for the GW5A-25 restrict any
+  chosen pin. Gowin's pin list was not read. Nothing has been built for this FPGA with the open-source tools.
+- **Not read:** the module's own oscillator and which ball it is on; the FPGA design's clock is not written.
+- **Not read:** what the "(51)" at the end of the Hirose part number stands for; the mated height Sipeed's own
+  base board uses.
+- **Unverified:** the order the module's 5 V and its bank supplies must come up in. On this board the 3.3 V
+  follows the 5 V.
+- The module's current: assumed, as in block 3.
+- Not simulated: the socket. The FPGA design is joined to the board's nets directly.

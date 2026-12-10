@@ -3,15 +3,14 @@
 Decided by the owner on 2026-12-09 (../features.md, "the board is cut down"). This file is being written one
 block at a time; ../channel/circuit.py stays as it was, as the full single-channel board the parts were proven on.
 
-DRAWN SO FAR (blocks 1, 3, 5, 6, 7 and 8): CAN and the stop line with their isolator (block 7), each channel's
-encoder port (block 8) and the supplies (block 3), all three at the end; and what each channel keeps unchanged from ../channel/circuit.py: the three half-bridges, the
+DRAWN SO FAR (blocks 1, 2, 3, 5, 6, 7 and 8): CAN and the stop line with their isolator (block 7), each channel's
+encoder port (block 8), the supplies (block 3) and the module's socket (block 2), all four at the end; and what each channel keeps unchanged from ../channel/circuit.py: the three half-bridges, the
 gate driver, the current amplifiers, the filters and the two converters, and the gates that take the six switch
 commands low on a trip. Every sentence of reasoning and every datasheet page for these is in ../channel/circuit.py
 and ../datasheet-log.md and is not repeated here; only what DIFFERS is explained.
 
-NOT DRAWN YET, so this is not a circuit that can work: the module's socket and the battery entry (fuse
-and switch). The nets that
-wait for them are listed in WAITING at the end.
+NOT DRAWN YET, so this is not a circuit that can work: the battery entry (fuse and switch), the module's start-up
+resistors, and the two CAN protection diodes. They are listed in NOT_DRAWN at the end. No net waits for a block now.
 
 Naming: a net that belongs to one channel starts with M1_ or M2_. VBUS, GND, +3V3 and EN-less rails are the board's.
 Nets on the far side of the isolator (the CAN cable's side) end in _F or are the cable's own: +5V_F, GND_F, CANH, CANL.
@@ -43,6 +42,8 @@ DS = {
     "LM5164": "https://www.ti.com/lit/ds/symlink/lm5164.pdf", "TPS62933": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
     "TLV62569": "https://www.ti.com/lit/ds/symlink/tlv62569.pdf", "SRN8040TA": "https://www.bourns.com/docs/product-datasheets/srn8040ta.pdf",
     "SRP7028A": "https://www.bourns.com/docs/product-datasheets/srp7028a.pdf", "SRP4020TA": "https://www.bourns.com/docs/product-datasheets/srp4020ta.pdf",
+    # block 2 (the module's socket): ../datasheet-log.md, "The two-channel board: the module's socket".
+    "DF40": "https://www.hirose.com/en/product/series/DF40",
 }
 FP = {
     "R": "Resistor_SMD:R_0603_1608Metric", "C": "Capacitor_SMD:C_0603_1608Metric", "C0805": "Capacitor_SMD:C_0805_2012Metric",
@@ -60,6 +61,9 @@ FP = {
     # block 3 (the supplies): likewise
     "dda": "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm", "drl": "channel:TI_DRL0008A_SOT-5X3-8_1.2x2.1mm_P0.5mm", "ddc": "channel:TI_DDC0006A_SOT-23-6_Thin",
     "L": "Inductor_SMD:L_Bourns_SRN8040TA", "srp7028": "Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm", "srp4020": "channel:L_Bourns_SRP4020TA_4.45x4.06mm",
+    # block 2 (the module's socket). THE SOCKET'S FOOTPRINT DOES NOT EXIST: KiCad's library has none for the 60-pin DF40 and
+    # none has been drawn from Hirose's drawing. The name below is a placeholder that says so; nothing can be laid out on it.
+    "df40": "dual:Hirose_DF40C-60DS-0.4V_51_NOT_DRAWN_YET", "hdr6": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
 }
 # Pin types ERC should assume where the pin table's are not enough (as ../channel/circuit.py; one difference).
 SPECIAL = {
@@ -296,7 +300,8 @@ for _n in CHANNELS:
 # ONE WATCHDOG for the board (as ../channel/circuit.py: SN74LVC1G123, 10 kohm and 100 nF, 1.0 to 1.1 ms). The FPGA
 # changes WDT_KICK when a current-loop sum of channel 1 has finished and again when one of channel 2 has, in turn
 # (fpga/dual/rtl/dual_top.v), so the kicks stop if either loop stops.
-# SYS_OK = the watchdog is fed AND the stop line says run. RUN comes across the isolator (the CAN block, below).
+# SYS_OK = the watchdog is fed AND the stop line says run. RUN comes across the isolator (the CAN block, below), and is
+# high only while the cable's side of the isolator has power as well.
 # CUT against the old board: the "logic side lost for 15 ms" timer. The FPGA's own time-out on the command link (10 ms
 # without a heartbeat: fpga/trial/rtl/safety.v) and the stop line cover it. Design decision (../decisions.md, 36).
 part("system", "U", "channel:SN74LVC1G123", "SN74LVC1G123DCTR", FP["gate8"], datasheet=DS["SN74LVC1G123"], note="watchdog",
@@ -323,15 +328,29 @@ C("system", "100n", "+3V3", "GND", note="may-run gate decoupling")
 #   CAN_TX   high is "recessive" (the bus left alone). So a module that is loading, blank or unplugged, whose pin is
 #            open, leaves the bus alone without a pull resistor of ours.
 #   CAN_RX   high is recessive: with the far side dead the FPGA sees a quiet bus.
-#   RUN      high is "run". It goes straight to the may-run gate above, not through the FPGA.
-# WHAT THAT MEANS FOR THE STOP LINE, and it is the old board's behaviour too: a cable that is unplugged takes the far
-# side's 5 V away with it, and the isolator's output then goes HIGH, which reads as "run". The stop line stops the
-# bridge only while the far side has power. The old board had a second isolator channel and a 15 ms timer to catch
-# "far side lost" in hardware; that is cut here (../decisions.md, 36 b), and what is left is the FPGA's own time-out on
-# the command link (10 ms without a heartbeat), which is not hardware. NOT CHECKED by anything in this folder.
-# THREE DIFFERENCES from the old board, all because of that cut and of what the FPGA design has pins for:
-#   - channel C carried "far side lost". Its input is now tied to the far side's ground like the other unused inputs
-#     and its output is left open. No reference, design decision.
+#   RUN_ISO  high is "run". It goes to the may-run gate above through the far-side gate (below), not through the FPGA.
+# THE STOP LINE WHEN THE FAR SIDE HAS NO POWER (fixed on 2026-12-09, after a review). A cable that is unplugged, or whose
+# 5 V wire is broken, leaves the far side without power, and every output of this isolator then goes HIGH (ISO p29,
+# table 7-2, "Default mode: when VCCI is unpowered"). For the stop line HIGH is "run": as first drawn here, pulling
+# the cable out READ AS "RUN". The fix uses the isolator's third channel towards the battery side, C:
+#   - its input (INC) is tied to the far side's ground. While the far side has power the output follows it: LOW.
+#     When the far side has none the output goes to its default: HIGH. So OUTC is "far side lost": FAR_LOST.
+#   - a Schmitt inverter (SN74LVC1G14) makes FAR_OK from it, and an AND gate (SN74LVC1G08) makes
+#     RUN = RUN_ISO AND FAR_OK, where RUN_ISO is the stop line as it leaves the isolator.
+#   RUN, the net the may-run gate above reads, is now high only if the far side has power AND the stop line is high.
+#   The two gates are at the end of this file ("the stop line's far-side gate") so that no other part is renamed.
+# The isolator is NOT changed for its F version, whose outputs default LOW: that would also make the CAN driver's
+# TXD low, which is "dominant", whenever the battery side is off, and hold the whole bus (the chip gives up only
+# after 1.2 to 4.0 ms each time: CAN p8).
+# WHAT THIS COSTS IN BEHAVIOUR: losing the cable now turns BOTH gate drivers off at once, through SYS_OK. The motors
+# coast; there is no ramp down. The old board waited 15 ms first so that its FPGA could ramp down; that timer stays
+# cut (../decisions.md, 36 b, which this fix goes against in part: for the owner to confirm).
+# NOT COVERED: while the far side's supply is between 1.7 and 2.25 V the outputs are "undetermined" (ISO p29, note 1),
+# so a cable's 5 V that sags to there, and no lower, may read as either. And "a strongly driven input signal can weakly
+# power the floating VCC" (note 2): the stop wire held high with the 5 V wire broken feeds the input only through
+# 4.7 kohm, which is not strong, but what the far side's supply then sits at has not been worked out.
+# NOT CHECKED BY SIMULATION: the rig drives RUN itself. check.py, part 7, works the four cases through the parts drawn.
+# TWO DIFFERENCES from the old board, because of what the FPGA design has pins for:
 #   - RUN is not also taken to the FPGA (fpga/dual/rtl/dual_top.v has no pin for it), so its 1 kohm is gone.
 #   - CAN_RX keeps its 1 kohm into the module (CAN_RX_R is the socket's net). On the old board it limited the current
 #     into an FPGA pin whose supply came up later than the isolator's. NOT VERIFIED for this module: whether its pins
@@ -339,7 +358,7 @@ C("system", "100n", "+3V3", "GND", note="may-run gate decoupling")
 # 100 nF on each supply pin (ISO p31, p34).
 part("can", "U", "Isolator:ISO7763DW", "ISO7763DW", FP["iso"], datasheet=DS["ISO776x"], note="the isolator",
      by_name={"Vcc1": "+5V_F", "GND1": "GND_F", "INA": "CAN_RX_F", "INB": "RUN_F", "INC": "GND_F", "OUTD": "CAN_TX_F", "OUTE": None, "OUTF": None,
-              "Vcc2": "+3V3", "GND2": "GND", "OUTA": "CAN_RX", "OUTB": "RUN", "OUTC": None, "IND": "CAN_TX", "INE": "GND", "INF": "GND"})
+              "Vcc2": "+3V3", "GND2": "GND", "OUTA": "CAN_RX", "OUTB": "RUN_ISO", "OUTC": "FAR_LOST", "IND": "CAN_TX", "INE": "GND", "INF": "GND"})
 C("can", "100n", "+5V_F", "GND_F", note="isolator decoupling, far side")
 C("can", "100n", "+3V3", "GND", note="isolator decoupling, battery side")
 R("can", "1k", "CAN_RX", "CAN_RX_R", note="into the module: CAN_RX")
@@ -459,26 +478,26 @@ for _n in CHANNELS:
 #   3.3 V, for EACH channel:                                                        mA
 #     3 current amplifiers, 2.6 each (INA240 p5)                                    7.8
 #     2 converters, 0.60 analog + 0.56 digital each (ADS7038 p6)                    2.3
-#     2 comparator packages, 4 x 0.05 each (LM339LV p8)                             0.4
+#     2 comparator packages, 4 x 0.05 each (LM339LV p12, its own table 5.11)        0.4
 #     the encoder receiver (AM26LV32E p5)                                          17.0
 #     13 logic packages at 0.01, and 6 filter switches whose control input is
 #       not at a rail, 0.5 more each (the logic datasheets' ICC and delta-ICC)      3.1
 #     pull resistors and dividers, each at its worst, by Ohm's law                  8.9
-#     the gate driver's VREF pin: allowance, NOT READ (DRV8353 gives no figure)     1.0
-#                                                                         a channel 40.6,  two: 81.1
+#     the gate driver's VREF pin, at most; given at 5 V, ours is 3.3 V (DRV8353 p15) 2.5
+#                                                                         a channel 42.1,  two: 84.1
 #   3.3 V, the board's own:
 #     the isolator's battery side, inputs low (ISO p16)                             8.4
 #     watchdog (SN74LVC1G123 p5: 0.28 working) and its 10 kohm, may-run gate        0.6
 #     the module's I/O banks: ASSUMED, the old board's allowance for its FPGA      50.0
-#                                                                3.3 V in all:    140 mA.  Regulator: 2 A (BK3 p1, p8)
+#                                                                3.3 V in all:    143 mA.  Regulator: 2 A (BK3 p1, p8)
 #   5 V:
 #     2 encoder ports, each at its switch's limit, 610 mA at most (block 8)      1220
 #     the module: ASSUMED. Sipeed's specification gives no current ("depends on
 #       actual operating conditions", section 1.2). The old board's figure for
 #       its own FPGA's core and auxiliary rails, 0.69 W, at 85 %: 163 mA; taken as 200
-#     the 3.3 V regulator: 140 mA x 3.3 V / 85 % / 5 V                            109
-#                                                                  5 V in all:   1529 mA.  Regulator: 3 A (BK5 p3)
-#   12 V:  the 5 V regulator: 1.529 A x 5 V / 85 % / 12 V                         750 mA.  Regulator: 1 A (BK12 p1)
+#     the 3.3 V regulator: 143 mA x 3.3 V / 85 % / 5 V                            111
+#                                                                  5 V in all:   1531 mA.  Regulator: 3 A (BK5 p3)
+#   12 V:  the 5 V regulator: 1.531 A x 5 V / 85 % / 12 V                         751 mA.  Regulator: 1 A (BK12 p1)
 #   From the bus at 50.4 V: 0.75 A x 12 V / 85 % = 10.6 W, 0.21 A. All of this is with BOTH encoder cables shorted.
 #   With two encoders drawing 50 mA each (a guess: none is chosen) the 5 V rail carries 0.41 A and the 12 V rail 0.2 A.
 #   85 % for each regulator is an ALLOWANCE: no efficiency curve was read at these loads.
@@ -497,9 +516,9 @@ for _n in CHANNELS:
 # NOT CHECKED: how hot the 12 V regulator runs at 0.75 A from 50 V; the rails' order at power-up and whether the module
 # minds; the regulators' behaviour into the encoder switches' limit.
 LOADS = {       # (what, how many, mA each, where the figure comes from). check.py part 5 counts the parts and adds these up.
-    "+3V3": [("INA240", 6, 2.6, "INA240 p5"), ("ADS7038", 4, 1.16, "ADS7038 p6"), ("LM339LV", 4, 0.2, "LM339LV p8"), ("AM26LV32E", 2, 17.0, "AM26LV32E p5"),
+    "+3V3": [("INA240", 6, 2.6, "INA240 p5"), ("ADS7038", 4, 1.16, "ADS7038 p6"), ("LM339LV", 4, 0.2, "LM339LV p12"), ("AM26LV32E", 2, 17.0, "AM26LV32E p5"),
              ("logic packages, a channel's", 2, 3.13, "ICC 10 uA x 13, delta-ICC 500 uA x 6"), ("pull resistors and dividers, a channel's", 2, 8.9, "by hand"),
-             ("DRV8353RS", 2, 1.0, "allowance, not read"), ("ISO7763DW", 1, 8.4, "ISO7763 p16"), ("watchdog and may-run gate", 1, 0.6, "SN74LVC1G123 p5, by hand"),
+             ("DRV8353RS", 2, 2.5, "DRV8353 p15, IVREF at most, at 5 V"), ("ISO7763DW", 1, 8.4, "ISO7763 p16"), ("watchdog and may-run gate", 1, 0.6, "SN74LVC1G123 p5, by hand"),
              ("the module's I/O banks", 1, 50.0, "ASSUMED")],
     "+5V": [("TPS2553", 2, 610.0, "TPS2553 p16 eq. 1"), ("the module", 1, 200.0, "ASSUMED")],
 }
@@ -543,30 +562,239 @@ for _i in range(2):
     C("supply", "22u 10V", "+5V", "GND", FP["C1210"], note=f"5 V output, {_i + 1} of 2")
 # 3.3 V: TI TLV62569PDDCR, 2.5 to 5.5 V in, 2 A, 1.5 MHz (BK3 p1, p4; pins p3). Feedback 453 kohm over 100 kohm on its
 # 0.6 V reference: 3.318 V (p4; p9 eq. 2), with 6.8 pF across the upper resistor (p9). 2.2 uH and 10 uF (p8; p9 table
-# 4) on a Bourns SRP4020TA-2R2M; 4.7 uF in (p10). EN to the 5 V rail (it may not be left open: p3; rated 6 V): the
+# 4) on a Bourns SRP4020TA-2R2M; 4.7 uF in (p10).
+# THE TWO CAPACITORS ARE TI'S OWN, BY KIND: 10 uF and 4.7 uF, both 10 V, X7R, 0805 (p8, the example's parts list). Until
+# a review on 2026-12-09 the output one was "10u 6.3V" with no kind named, as on the old board. It matters: a ceramic
+# capacitor loses capacitance with voltage across it, more so a lower-voltage or poorer kind, and table 4 already
+# counts on the real figure being as little as half the printed one (p9, note 2; "X7R or X5R" is asked for, p10).
+# NOT READ: any capacitor maker's own curve for the part that will be bought. EN to the 5 V rail (it may not be left open: p3; rated 6 V): the
 # 3.3 V starts when the 5 V does.
 part("supply", "U", "channel:TLV62569", "TLV62569PDDCR", FP["ddc"], datasheet=DS["TLV62569"], note="3.3 V regulator",
      by_name={"VIN": "+5V", "EN": "+5V", "GND": "GND", "SW": "BK33_SW", "FB": "BK33_FB", "PG": None})
-C("supply", "4.7u 10V", "+5V", "GND", FP["C0805"], note="3.3 V regulator input")
+C("supply", "4.7u 10V X7R", "+5V", "GND", FP["C0805"], note="3.3 V regulator input")
 part("supply", "L", "Device:L", "SRP4020TA-2R2M 2.2u 4A", FP["srp4020"], by_number={"1": "BK33_SW", "2": "+3V3"}, datasheet=DS["SRP4020TA"], note="3.3 V regulator inductor")
 R("supply", "453k", "+3V3", "BK33_FB", note="3.3 V feedback, upper")
 R("supply", "100k", "BK33_FB", "GND", note="3.3 V feedback, lower")
 C("supply", "6.8p C0G", "+3V3", "BK33_FB", note="3.3 V feedback, feed-forward")
-C("supply", "10u 6.3V", "+3V3", "GND", FP["C0805"], note="3.3 V regulator output")
+C("supply", "10u 10V X7R", "+3V3", "GND", FP["C0805"], note="3.3 V regulator output")
+
+# ---------------------------------------------------------------- block 2: the module's socket
+# The FPGA is on a bought module, Sipeed's Tang Primer 25K, which plugs into two 60-pin board-to-board connectors on
+# this board. This block is those two connectors (J1 and J2 in Sipeed's naming), the module's supplies, a header for
+# programming it, and the choice of which module pin each of the board's 41 signals goes to.
+#
+# WHERE THE PINOUT COMES FROM, and how far it can be trusted:
+#   - "Sipeed Tang Primer 25K Specification v1.0", section 3 "Description of pinout": for every pin of J1 and J2, the
+#     FPGA ball, its bank, the bank's voltage and any second job. It is Sipeed's document, but THE COPY READ IS A
+#     DISTRIBUTOR'S (akizukidenshi.com; ../features.md says so). Sipeed's own download site (dl.sipeed.com) serves
+#     its files through a page that needs a browser, and was not scripted around. So the table below has NOT been
+#     compared with a file from Sipeed's own site. MODULE_IO and MODULE_OTHER are that table, taken from the PDF's
+#     text by script (120 pins, 75 of them FPGA pins, as the specification counts them).
+#   - Sipeed's own page (wiki.sipeed.com, the Tang Primer 25K page), fetched 2026-12-09, agrees as far as it goes:
+#     "2x60P BTB" and 75 general pins. It has no pin table.
+#   - The connectors: the specification's section 1.2 names DF40C-60DP-0.4V(51) on the module and
+#     DF40C-60DS-0.4V(51) on the base board. Hirose's DF40 catalogue (from hirose.com, 2026-12-09): the
+#     DF40C-60DS-0.4V is a 60-position receptacle for a 1.5 mm stacking height (p8); 0.3 A a contact, 50 V (p5).
+# NOT VERIFIED, AND IT MATTERS BEFORE ANY LAYOUT: WHICH PAD IS PIN 1. Hirose's catalogue says of these connectors
+# "This connector has no polarity" (p8, p14, notes): the part itself does not say which end is pin 1 and will mate
+# either way round. Which pad of each socket is Sipeed's pin 1, and how far apart and which way round J1 and J2 sit,
+# is in Sipeed's drawings (their "PCB Lib" and "Designator drawing" folders), which were not fetched. The pin NUMBERS
+# below are the specification's; where each number is on the board is not known yet.
+#
+# THE MODULE'S SUPPLIES, as the specification's section 1.4 asks ("Minimum System Requirements"):
+#   1. the main supply: J2 pins 52 to 60 (even), "VDD_5V0 Input", 3.6 to 5.5 V: the board's +5V. Five contacts at
+#      0.3 A each (Hirose p5) against the 200 mA ASSUMED for the module in the load sum above.
+#   2. the three bank supplies, which set the voltage of 58 of the pins: VCCIO0/1 (J1 24, 26), VCCIO2/3 (J2 2, 4) and
+#      VCCIO6/7 (J1 29, 31). All three to +3V3, so every signal on this board is at 3.3 V.
+#   3. "Reasonably configure READY, DONE, and JTAG_TCK through resistors on the Mainboard": NOT DRAWN. The text gives
+#      no values and no direction (up or down); they are in the schematic of Sipeed's own base board, which was not
+#      fetched. READY (J1 17), DONE (J1 25), RECONFIG (J2 13) and CLKHOLD_N (J2 17) are left open and no signal of ours
+#      uses them. UNTIL THIS IS DRAWN THE MODULE MAY NOT START.
+#   The module's own outputs (1.8 V, 2.5 V, 3.3 V: J2 38 to 50, even) are left open: no current is stated for them, and
+#   its 3.3 V must not be joined to ours (two regulators on one rail). The camera-link pins (MIPI, J2) are left open.
+#   Every ground pin, 17 in all, goes to GND.
+#   Capacitors at the socket: 100 nF at each bank supply's pins, 10 uF and 100 nF at the 5 V pins. No reference,
+#   design decision: the specification asks for none.
+#
+# WHICH PIN CARRIES WHAT. The rules: no pin with a start-up or programming job; each channel on one connector and
+# one group of banks, so that its tracks can leave the socket together; the board's three signals apart from both.
+#   motor 1: J2, banks 2 and 3 (sixteen pins, J2 6 to 36 even) and three pins of bank 5, which is fixed at 3.3 V
+#   motor 2: J1, banks 7 and 6
+#   the board's own (CAN, the watchdog): J1, bank 1, on three pins with no clock job
+#   the pins of banks 0 and 1 that can take a clock in (J1 4 to 13) are left free.
+# NOT VERIFIED: whether any of these pins is restricted in use by its second job (clock or PLL inputs: many of bank
+# 2, 3 and 7's pins have one) or by Gowin's rules for the GW5A-25; Gowin's own pin list has not been read. Whether
+# the open-source tools accept these balls has not been tried: nothing has been built for this FPGA yet.
+# NOT HERE: the FPGA's clock. dual_top.v takes "clk" as 36 MHz and says its generator is not written. The
+# specification's table shows no clock on the connectors; what oscillator the module carries, and on which ball, has
+# not been read.
+#
+# THE TABLE FOR THE FPGA'S CONSTRAINT FILE: dual_top.v's port, this board's net, the socket pin, the FPGA's ball.
+# check.py, part 6, makes this table again from PORT_OF and the socket's nets and fails if it differs from these lines.
+# (bit 0 of a two-bit port is motor 1; inh and inl hold motor 1 in bits 2:0, phase A in the lowest: fpga/dual/rtl/dual_top.v)
+#   port           net             socket      ball      bank
+# TABLE-BEGIN
+#   inh[0]         M1_INH_A        J2 pin 6   ball L2   bank 2
+#   inl[0]         M1_INL_A        J2 pin 8   ball L1   bank 2
+#   inh[1]         M1_INH_B        J2 pin 10  ball K1   bank 2
+#   inl[1]         M1_INL_B        J2 pin 12  ball K2   bank 2
+#   inh[2]         M1_INH_C        J2 pin 14  ball J4   bank 2
+#   inl[2]         M1_INL_C        J2 pin 16  ball K4   bank 2
+#   fpga_en[0]     M1_FPGA_EN      J2 pin 18  ball G2   bank 2
+#   trip[0]        M1_TRIP         J2 pin 20  ball G1   bank 2
+#   trip_reset[0]  M1_TRIP_RESET   J2 pin 22  ball L4   bank 2
+#   nfault[0]      M1_nFAULT       J2 pin 24  ball L3   bank 2
+#   adc_sclk[0]    M1_SCLK         J2 pin 26  ball J1   bank 2
+#   adc_mosi[0]    M1_MOSI         J2 pin 28  ball J2   bank 2
+#   adc_miso_a[0]  M1_MISO         J2 pin 30  ball G4   bank 3
+#   adc_miso_b[0]  M1_MISO2        J2 pin 32  ball H4   bank 3
+#   adc_cs_n[0]    M1_CS_ADC       J2 pin 34  ball H1   bank 3
+#   cs_drv_n[0]    M1_CS_DRV       J2 pin 36  ball H2   bank 3
+#   enc_a[0]       M1_ENC_A        J2 pin 5   ball C2   bank 5
+#   enc_b[0]       M1_ENC_B        J2 pin 11  ball A1   bank 5
+#   enc_z[0]       M1_ENC_Z        J2 pin 3   ball B2   bank 5
+#   inh[3]         M2_INH_A        J1 pin 30  ball L6   bank 7
+#   inl[3]         M2_INL_A        J1 pin 32  ball K6   bank 7
+#   inh[4]         M2_INH_B        J1 pin 34  ball K7   bank 7
+#   inl[4]         M2_INL_B        J1 pin 36  ball J7   bank 7
+#   inh[5]         M2_INH_C        J1 pin 38  ball L7   bank 7
+#   inl[5]         M2_INL_C        J1 pin 40  ball L8   bank 7
+#   fpga_en[1]     M2_FPGA_EN      J1 pin 42  ball L10  bank 7
+#   trip[1]        M2_TRIP         J1 pin 44  ball K10  bank 7
+#   trip_reset[1]  M2_TRIP_RESET   J1 pin 46  ball K11  bank 7
+#   nfault[1]      M2_nFAULT       J1 pin 48  ball L11  bank 7
+#   adc_sclk[1]    M2_SCLK         J1 pin 33  ball J11  bank 7
+#   adc_mosi[1]    M2_MOSI         J1 pin 35  ball J10  bank 7
+#   adc_miso_a[1]  M2_MISO         J1 pin 37  ball H11  bank 7
+#   adc_miso_b[1]  M2_MISO2        J1 pin 39  ball H10  bank 7
+#   adc_cs_n[1]    M2_CS_ADC       J1 pin 41  ball G11  bank 7
+#   cs_drv_n[1]    M2_CS_DRV       J1 pin 43  ball G10  bank 7
+#   enc_a[1]       M2_ENC_A        J1 pin 47  ball D11  bank 6
+#   enc_b[1]       M2_ENC_B        J1 pin 49  ball D10  bank 6
+#   enc_z[1]       M2_ENC_Z        J1 pin 55  ball B11  bank 6
+#   can_tx         CAN_TX          J1 pin 12  ball H8   bank 1
+#   can_rx         CAN_RX_R        J1 pin 14  ball H7   bank 1
+#   wdt_kick       WDT_KICK        J1 pin 16  ball G7   bank 1
+# TABLE-END
+MODULE_IO = {       # (connector, pin): (FPGA ball, bank, second job). Specification v1.0, section 3.
+    ("J1", 3): ("L9", 0, ""), ("J1", 4): ("H5", 1, "GCLKT_2/TPLL_T_IN0"), ("J1", 5): ("K9", 0, ""), ("J1", 6): ("J5", 1, "GCLKC_2"), ("J1", 7): ("J8", 0, "GCLKT_0/TPLL_T_IN1"),
+    ("J1", 8): ("L5", 1, "GCLKT_3/RPLL0_T_IN0"), ("J1", 9): ("K8", 0, "GCLKC_0/TPLL_C_FB1"), ("J1", 10): ("K5", 1, "GCLKC_3"), ("J1", 11): ("F7", 0, "GCLKT_1/TPLL_T_IN2"), ("J1", 12): ("H8", 1, ""),
+    ("J1", 13): ("F6", 0, "GCLKC_1/TPLL_C_FB0"), ("J1", 14): ("H7", 1, ""), ("J1", 16): ("G7", 1, ""), ("J1", 17): ("E8", 4, "READY"), ("J1", 18): ("G8", 1, ""),
+    ("J1", 19): ("B3", 4, ""), ("J1", 20): ("F5", 1, ""), ("J1", 21): ("C3", 4, ""), ("J1", 22): ("G5", 1, ""), ("J1", 23): ("E3", 4, ""),
+    ("J1", 25): ("D7", 4, "DONE"), ("J1", 30): ("L6", 7, ""), ("J1", 32): ("K6", 7, ""), ("J1", 33): ("J11", 7, "GCLKT_15/LPLL0_T_IN0"), ("J1", 34): ("K7", 7, ""),
+    ("J1", 35): ("J10", 7, "GCLKC_15"), ("J1", 36): ("J7", 7, ""), ("J1", 37): ("H11", 7, "GCLKT_16"), ("J1", 38): ("L7", 7, ""), ("J1", 39): ("H10", 7, "GCLKC_16"),
+    ("J1", 40): ("L8", 7, ""), ("J1", 41): ("G11", 7, ""), ("J1", 42): ("L10", 7, ""), ("J1", 43): ("G10", 7, ""), ("J1", 44): ("K10", 7, ""),
+    ("J1", 46): ("K11", 7, ""), ("J1", 47): ("D11", 6, ""), ("J1", 48): ("L11", 7, ""), ("J1", 49): ("D10", 6, ""), ("J1", 51): ("C11", 6, "GCLKT_13/LPLL0_T_IN1"),
+    ("J1", 52): ("E11", 6, "GCLKT_14A/LPLL0_T_IN2/LPLL1B_T_IN0"), ("J1", 53): ("C10", 6, "GCLKC_13/LPLL0_C_FB1"), ("J1", 54): ("E10", 6, "GCLKC_14/LPLL0_C_FB0"), ("J1", 55): ("B11", 6, ""), ("J1", 56): ("A11", 6, "LPLL1A_T_IN0"),
+    ("J1", 57): ("B10", 6, ""), ("J1", 58): ("A10", 6, ""),
+    ("J2", 3): ("B2", 5, "LPLL1_T_FB0"), ("J2", 5): ("C2", 5, ""), ("J2", 6): ("L2", 2, ""), ("J2", 7): ("F2", 5, "GCLKT_12"), ("J2", 8): ("L1", 2, ""),
+    ("J2", 9): ("F1", 5, "GCLKC_12"), ("J2", 10): ("K1", 2, ""), ("J2", 11): ("A1", 5, ""), ("J2", 12): ("K2", 2, ""), ("J2", 13): ("D8", 5, "RECONFIG"),
+    ("J2", 14): ("J4", 2, ""), ("J2", 15): ("E1", 5, "GCLKC_10B/LPLL1_C_IN1"), ("J2", 16): ("K4", 2, ""), ("J2", 17): ("D1", 5, "CLKHOLD_N"), ("J2", 18): ("G2", 2, "RPLL1B_T_IN0"),
+    ("J2", 20): ("G1", 2, ""), ("J2", 21): ("C1", 10, "JTAG_TCK"), ("J2", 22): ("L4", 2, "GCLKT_4/RPLL1A_T_IN0"), ("J2", 23): ("B1", 10, "JTAG_TMS"), ("J2", 24): ("L3", 2, "GCLKC_4/RPLL1_C_FB1"),
+    ("J2", 25): ("A2", 10, "JTAG_TDO"), ("J2", 26): ("J1", 2, "GCLKT_5/RPLL1_T_IN1"), ("J2", 27): ("A3", 10, "JTAG_TDI"), ("J2", 28): ("J2", 2, "GCLKC_5/RPLL1_C_FB0"), ("J2", 30): ("G4", 3, "GCLKT_7/BPLL_T_IN0"),
+    ("J2", 32): ("H4", 3, "GCLKC_7"), ("J2", 34): ("H1", 3, "GCLKT_6A"), ("J2", 36): ("H2", 3, "GCLKC_6A"),
+}
+MODULE_OTHER = {    # (connector, what the specification calls it): pins
+    ("J1", "GND"): (1, 2, 15, 27, 28, 45, 50, 59, 60),
+    ("J1", "VCCIO0/1 Input"): (24, 26),
+    ("J1", "VCCIO6/7 Input"): (29, 31),
+    ("J2", "GND"): (1, 19, 29, 35, 41, 47, 53, 59),
+    ("J2", "MIPI_CK_N"): (45,),
+    ("J2", "MIPI_CK_P"): (43,),
+    ("J2", "MIPI_D0_N"): (57,),
+    ("J2", "MIPI_D0_P"): (55,),
+    ("J2", "MIPI_D1_N"): (51,),
+    ("J2", "MIPI_D1_P"): (49,),
+    ("J2", "MIPI_D2_N"): (39,),
+    ("J2", "MIPI_D2_P"): (37,),
+    ("J2", "MIPI_D3_N"): (33,),
+    ("J2", "MIPI_D3_P"): (31,),
+    ("J2", "VCCIO2/3 Input"): (2, 4),
+    ("J2", "VDD_1V8 Output"): (38, 40),
+    ("J2", "VDD_2V5 Output"): (42, 44),
+    ("J2", "VDD_3V3 Output"): (46, 48, 50),
+    ("J2", "VDD_5V0 Input"): (52, 54, 56, 58, 60),
+}
+SECOND_JOBS_KEPT_CLEAR = ("JTAG", "READY", "DONE", "RECONFIG", "CLKHOLD")
+CHANNEL_SIGNALS = ["INH_A", "INL_A", "INH_B", "INL_B", "INH_C", "INL_C", "FPGA_EN", "TRIP", "TRIP_RESET", "nFAULT", "SCLK", "MOSI", "MISO", "MISO2", "CS_ADC", "CS_DRV", "ENC_A", "ENC_B", "ENC_Z"]
+CHANNEL_PINS = {1: [("J2", p) for p in range(6, 38, 2)] + [("J2", 5), ("J2", 11), ("J2", 3)],
+                2: [("J1", p) for p in range(30, 50, 2)] + [("J1", p) for p in range(33, 45, 2)] + [("J1", 47), ("J1", 49), ("J1", 55)]}
+BOARD_PINS = {("J1", 12): "CAN_TX", ("J1", 14): "CAN_RX_R", ("J1", 16): "WDT_KICK"}
+JTAG_PINS = {("J2", 21): "JTAG_TCK", ("J2", 23): "JTAG_TMS", ("J2", 25): "JTAG_TDO", ("J2", 27): "JTAG_TDI"}
+# dual_top.v's port for each signal: {n} is the channel's bit (0 or 1), {a} {b} {c} the three phases' bits in a six-bit bus.
+PORT_OF = {"INH_A": "inh[{a}]", "INH_B": "inh[{b}]", "INH_C": "inh[{c}]", "INL_A": "inl[{a}]", "INL_B": "inl[{b}]", "INL_C": "inl[{c}]", "FPGA_EN": "fpga_en[{n}]",
+           "TRIP": "trip[{n}]", "TRIP_RESET": "trip_reset[{n}]", "nFAULT": "nfault[{n}]", "SCLK": "adc_sclk[{n}]", "MOSI": "adc_mosi[{n}]", "MISO": "adc_miso_a[{n}]",
+           "MISO2": "adc_miso_b[{n}]", "CS_ADC": "adc_cs_n[{n}]", "CS_DRV": "cs_drv_n[{n}]", "ENC_A": "enc_a[{n}]", "ENC_B": "enc_b[{n}]", "ENC_Z": "enc_z[{n}]",
+           "CAN_TX": "can_tx", "CAN_RX_R": "can_rx", "WDT_KICK": "wdt_kick"}
+
+
+def socket_nets():
+    """(connector, pin) -> net, for all 120 pins; None is a pin left open."""
+    nets = {(c, p): None for c in ("J1", "J2") for p in range(1, 61)}
+    for (c, what), pins in MODULE_OTHER.items():
+        net = "GND" if what == "GND" else "+5V" if what == "VDD_5V0 Input" else "+3V3" if what.startswith("VCCIO") else None
+        for p in pins:
+            nets[(c, p)] = net
+    for n in CHANNELS:
+        for at, sig in zip(CHANNEL_PINS[n], CHANNEL_SIGNALS):
+            nets[at] = f"M{n}_{sig}"
+    nets.update(BOARD_PINS)
+    nets.update(JTAG_PINS)
+    return nets
+
+
+def constraint_table():
+    """The lines between TABLE-BEGIN and TABLE-END above, made from the data."""
+    rows = []
+    for n in CHANNELS:
+        for (c, pin), sig in zip(CHANNEL_PINS[n], CHANNEL_SIGNALS):
+            port = PORT_OF[sig].format(n=n - 1, a=3 * (n - 1), b=3 * (n - 1) + 1, c=3 * (n - 1) + 2)
+            rows.append((port, f"M{n}_{sig}", c, pin) + MODULE_IO[(c, pin)][:2])
+    for (c, pin), net in BOARD_PINS.items():
+        rows.append((PORT_OF[net], net, c, pin) + MODULE_IO[(c, pin)][:2])
+    return [f"#   {port:<14} {net:<15} {c} pin {pin:<3} ball {ball:<4} bank {bank}" for port, net, c, pin, ball, bank in rows]
+
+
+_nets = socket_nets()
+for _c in ("J1", "J2"):
+    part("socket", "J", "Connector_Generic:Conn_02x30_Odd_Even", f"MODULE {_c} DF40C-60DS-0.4V(51)", FP["df40"], datasheet=DS["DF40"], note=f"the module's socket, {_c}",
+         by_number={str(p): _nets[(_c, p)] for p in range(1, 61)})
+for _what in ("VCCIO0/1", "VCCIO2/3", "VCCIO6/7"):
+    C("socket", "100n", "+3V3", "GND", note=f"module bank supply {_what}")
+C("socket", "10u 10V", "+5V", "GND", FP["C0805"], note="module 5 V supply, 10u")
+C("socket", "100n", "+5V", "GND", note="module 5 V supply, 100n")
+# THE PROGRAMMING HEADER: the module has no USB of its own (that is on Sipeed's separate base board), so its four
+# programming pins (JTAG: J2 21 to 27, odd) come out on a six-pin header with 3.3 V and ground for the programmer to
+# sense. The order of the header's pins is ours: no reference, design decision. No resistor on TCK yet (see 3. above).
+part("socket", "J", "Connector_Generic:Conn_01x06", "JTAG", FP["hdr6"], note="programming header",
+     by_number={"1": "+3V3", "2": "GND", "3": "JTAG_TCK", "4": "JTAG_TDO", "5": "JTAG_TDI", "6": "JTAG_TMS"})
+
+# ---------------------------------------------------------------- the stop line's far-side gate (2026-12-09; see block 7)
+# RUN = RUN_ISO AND NOT FAR_LOST. Both parts are already used on this board, on the battery side's 3.3 V.
+#   SN74LVC1G14DBVR (SCES218AA p3): 1 N.C., 2 A, 3 GND, 4 Y, 5 VCC. A Schmitt input: at 3 V it switches high between
+#     1.5 and 1.87 V and low between 0.84 and 1.16 V (p7). The isolator's output is 3.0 V or more high and 0.3 V or less
+#     low at 2 mA, on 3.3 V (ISO p15). Its own output is VCC - 0.1 V at 100 uA (p7).
+#   SN74LVC1G08DBVR (SCES217AA p3): 1 A, 2 B, 3 GND, 4 Y, 5 VCC. High from 2 V, low to 0.8 V, at 3 to 3.6 V (p5).
+# 100 nF at each: as every other gate here. Their supply current, 10 uA each (the load sum's logic row), is within
+# the rounding of the 3.3 V sum and is not added to it.
+part("can", "U", "channel:SN74LVC1G14", "SN74LVC1G14DBVR", FP["sot5"], datasheet=DS["SN74LVC1G14"], note="far side lost, inverter",
+     by_name={"A": "FAR_LOST", "Y": "FAR_OK", "VCC": "+3V3", "GND": "GND", "N.C.": None})
+C("can", "100n", "+3V3", "GND", note="far-side inverter decoupling")
+part("can", "U", "channel:SN74LVC1G08", "SN74LVC1G08DBVR", FP["sot5"], datasheet=DS["SN74LVC1G08"], note="stop line AND far side has power",
+     by_name={"A": "RUN_ISO", "B": "FAR_OK", "Y": "RUN", "VCC": "+3V3", "GND": "GND"})
+C("can", "100n", "+3V3", "GND", note="far-side gate decoupling")
 
 # Nets ERC cannot see a driver for. VBUS and GND will come from the entry block. The far side's 5 V and ground come in
 # on the CAN cable. +12V, +5V and +3V3 each leave their regulator through a coil, which ERC does not see through.
 POWER_FLAGS = ["VBUS", "GND", "+3V3", "+5V", "+12V", "+5V_F", "GND_F"] + [f"M{n}_+3V3_ADC" for n in CHANNELS]
 
-# THE NETS THAT WAIT FOR A BLOCK NOT DRAWN YET, for each channel. Until they are joined, ERC reports each input among them
-# as not driven: schematic.py counts exactly these and fails on any other.
-WAITING = {
-    "the module's socket": [f"INH_{p}" for p in PHASES] + [f"INL_{p}" for p in PHASES] + ["SCLK", "MOSI", "MISO", "MISO2", "CS_DRV", "CS_ADC", "nFAULT",
-                                                                                         "TRIP", "TRIP_RESET", "FPGA_EN",
-                                                                                         "ENC_A", "ENC_B", "ENC_Z"],       # the receivers' outputs (block 8)
-}
-# The board's own nets, not a channel's. RUN no longer waits: the isolator drives it. CAN_TX and CAN_RX_R are the CAN
-# block's two wires to the module.
-# VBUS and GND wait for the battery entry and are NOT counted: they never were. (+5V waited for the supplies until
-# block 3 was drawn.)
-WAITING_BOARD = {"the module's socket": ["WDT_KICK", "CAN_TX", "CAN_RX_R"]}
+# NO NET WAITS FOR A BLOCK ANY MORE (41 did, until the module's socket was drawn on 2026-12-09): schematic.py allows no
+# "input not driven" error now. The two names are kept, empty, because schematic.py reads them.
+WAITING = {}
+WAITING_BOARD = {}
+# WHAT IS STILL NOT DRAWN, so that nobody takes "no net waits" for "finished". schematic.py prints this list.
+NOT_DRAWN = ["the battery entry, block 4 (VBUS and GND come from nowhere)",
+             "the module's start-up resistors on READY, DONE and JTAG_TCK (values not found)",
+             "the socket's footprint (the name is a placeholder), and which pad of it is pin 1",
+             "CAN's two protection diodes against a wrong plug",
+             "the FPGA's clock"]

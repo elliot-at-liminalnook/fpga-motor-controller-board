@@ -116,12 +116,12 @@ checks that the two channels are the same circuit and share no net of their own.
 | Block | Drawn | Notes |
 |---|---|---|
 | 1. Each channel's half-bridges, gate driver, amplifiers, filters, converters, trip gates | **yes, 2026-12-09: schematic and simulation** (`sim/14_closed_loop`). 285 parts and 175 nets with blocks 5 and 6 | The filter settings now come from the converter's own pins. The pull resistors for a loading module are the old FPGA's values: not verified for this one |
-| 2. The module's socket, its supply, its programming header | no | Needs the connector's datasheet and footprint, and the module's current |
-| 3. Supplies (12 V, 5 V, 3.3 V) | **yes, 2026-12-09: schematic only**. 30 parts and 12 nets: 374 parts and 228 nets with it | A copy of the channel board's three regulators, each IC pin read again (`datasheet-log.md`, "The two-channel board: the supplies"); its 1.1 V, 2.5 V and USB switch-over are not copied. Loads, added up by hand in `dual/circuit.py` and again by `dual/check.py` part 5, with both encoder cables shorted: 3.3 V 140 mA of 2 A, 5 V 1.53 A of 3 A, 12 V 0.75 A of 1 A. **The module's current is assumed** (200 mA at 5 V, 50 mA at 3.3 V: the old board's figures for a different FPGA), because Sipeed's specification gives none. 85 % efficiency is an allowance. **Not simulated** |
+| 2. The module's socket, its supply, its programming header | **partly, 2026-12-09: schematic only**. 8 parts and 4 nets: 382 parts and 232 nets with it | Drawn: the two 60-pin sockets with every supply and ground pin joined as Sipeed's specification asks, the board's 41 signals each on a module pin, a six-pin programming header (`datasheet-log.md`, "The two-channel board: the module's socket"). The port-to-pin table for the FPGA's constraint file is in `dual/circuit.py`. **The pinout is from a distributor's copy of Sipeed's specification**; Sipeed's own download site needs a browser and was not read. **Not drawn:** the socket's footprint (KiCad has none); the start-up resistors on READY, DONE and JTAG_TCK (no values found), without which the module may not start. **Not known:** which pad is pin 1 (Hirose: "this connector has no polarity"); the module's current; its clock. **Not simulated** |
+| 3. Supplies (12 V, 5 V, 3.3 V) | **yes, 2026-12-09: schematic only**. 30 parts and 12 nets: 374 parts and 228 nets with it | A copy of the channel board's three regulators, each IC pin read again (`datasheet-log.md`, "The two-channel board: the supplies"); its 1.1 V, 2.5 V and USB switch-over are not copied. Loads, added up by hand in `dual/circuit.py` and again by `dual/check.py` part 5, with both encoder cables shorted: 3.3 V 143 mA of 2 A, 5 V 1.53 A of 3 A, 12 V 0.75 A of 1 A. **The module's current is assumed** (200 mA at 5 V, 50 mA at 3.3 V: the old board's figures for a different FPGA), because Sipeed's specification gives none. 85 % efficiency is an allowance. **Not simulated** |
 | 4. Battery entry: fuse, switch | no | |
 | 5. Trip comparators (overcurrent, over-voltage) for each channel | **yes, 2026-12-09: schematic and simulation** | Kept by the owner, 2026-12-09. The overcurrent trip is exercised in simulation; the over-voltage trip is drawn and modelled but no run reaches it |
 | 6. Enable chain and watchdog | **yes, 2026-12-09: schematic and simulation** | One enable per channel, one watchdog and one stop line for the board (`decisions.md`, 36) |
-| 7. CAN | **yes, 2026-12-09: schematic only**, less two protection diodes. 15 parts and 12 nets: 300 parts and 187 nets with it | A copy of the channel board's circuit, each IC pin read again (`datasheet-log.md`, "The two-channel board: CAN"). Claude's choice, to be confirmed: keep the isolator (`decisions.md`, 36). **Not drawn:** the stop line's Zener and the 5 V surge diode, because Nexperia's and Littelfuse's sites refused the datasheets; until they are, a wrong plug is not protected against. **Not simulated:** the frames still go straight to the FPGA's pin and the rig drives the stop line. With the cable unplugged the stop line reads "run" (the isolator's default), as on the old board; the hardware timer that caught it there is cut |
+| 7. CAN | **yes, 2026-12-09: schematic only**, less two protection diodes. 15 parts and 12 nets: 300 parts and 187 nets with it | A copy of the channel board's circuit, each IC pin read again (`datasheet-log.md`, "The two-channel board: CAN"). Claude's choice, to be confirmed: keep the isolator (`decisions.md`, 36). **Not drawn:** the stop line's Zener and the 5 V surge diode, because Nexperia's and Littelfuse's sites refused the datasheets; until they are, a wrong plug is not protected against. **Not simulated:** the frames still go straight to the FPGA's pin and the rig drives the stop line. **Fixed 2026-12-09:** with the cable unplugged the stop line read "run" (the isolator's outputs go high when their input side has no power). The isolator's spare channel now says "far side lost" and two gates hold RUN low then (`dual/check.py` part 7) |
 | 8. Position sensor port | **yes, 2026-12-09: schematic only**. 22 parts and 14 nets for each channel, and the board's 5 V net: 344 parts and 216 nets with it | A copy of one of the channel board's encoder ports for each motor, each IC pin read again (`datasheet-log.md`, "The two-channel board: the encoder ports"). Claude's choices, to be confirmed: one encoder port per channel, no Hall port, fixed 5 V (`decisions.md`, 36); **and, new on 2026-12-09, the motor's thermistor on pins 9 and 10 of the encoder connector**, since there is no Hall port to carry it. The 5 V is always on and its fault output goes nowhere: the FPGA design has no pins for them. **Not simulated:** the encoder still goes straight to the FPGA's pins |
 
 **No board layout exists for the two-channel board.** Nothing of it has been placed or routed.
@@ -131,6 +131,12 @@ diode pair, two 5-pin cable connectors, a 2-pin jumper header, four resistors, f
 with its own ground, kept apart from everything else by the isolator's gap. It needs two module pins, CAN_TX and
 CAN_RX_R. Those are two new nets that wait for the module's socket, and RUN no longer waits: 37 nets wait, were 36.
 That count going up is expected: the wires to the module exist only once a block that uses them is drawn.
+
+What the stop-line fix of 2026-12-09 costs the board: 4 parts (an inverter, an AND gate, two capacitors) and 3 nets,
+and the isolator's last spare channel towards the battery side. 386 parts and 235 nets with it. It also changes what
+the board does: pulling the CAN cable out, or losing its 5 V, now turns both motors' drivers off at once, and the
+motors coast. There is no ramp down first. That goes against part of `decisions.md` 36 b, which had cut the old
+board's hardware for a lost cable; for the owner to confirm.
 
 What block 8 (the encoder ports) costs the board: 44 parts, 22 for each motor (a 10-pin cable connector, a 16-pin
 receiver, a current-limited supply switch, three solder jumpers, thirteen resistors, three capacitors). It needs
@@ -145,6 +151,17 @@ when both encoder cables are shorted (about 3 W with two encoders at a guessed 5
 tight one: its coil current peaks at 1.00 A against a limit that may be as low as 1.25 A, so there is 0.25 A to
 spare and no more. The 3.3 V regulator is fourteen times larger than its load; it is kept because it is the part
 already drawn and read. 41 nets wait, were 42: the 5 V no longer waits.
+
+What block 2 (the module's socket) costs the board: 8 parts (two 60-pin sockets with pins 0.4 mm apart, the finest
+soldering on the board; a six-pin header; five capacitors), and the room under and around a 22.9 by 17.8 mm module.
+It uses 41 of the module's 75 pins for signals and 4 for programming; 4 more have start-up jobs and are left alone,
+so 26 are spare. No net waits any more, were 41. That is not "finished": `dual/circuit.py` lists what is still not
+drawn (the battery entry, the start-up resistors, the socket's footprint, CAN's two diodes, the FPGA's clock), and
+`dual/schematic.py` prints the list on every run.
+
+One check was changed for this block, and it is a loosening: `dual/check.py` part 4 ("no net of one channel reaches
+the other") now leaves the module's socket out, because the socket is the one part both channels must reach. Part 6
+is new and checks instead that each channel keeps to its own connector of the socket.
 
 What the simulation of 2026-12-09 cost the board: twelve 100 kΩ resistors, one across each filter switch, so that
 changing a filter setting does not trip the bridge (`sim/14_closed_loop/README.md`, finding 1). 285 parts, were 273.
