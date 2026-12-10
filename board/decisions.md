@@ -1115,5 +1115,10 @@ only; none of it is simulated, and there is still no layout. 386 parts and 235 n
 - **Test cases first, as the rules ask:** `packing_keeps_its_word_10_of_7` and `_5_of_4` in `tools/router/cases.py`.
   Both failed before the fix. **183 of 184 cases pass**, and the one left is the open fault already known.
   `test_negotiate.py` passes.
-- **Not shown:** that this was THE cause of the stall on the channel board. The full routing run was not repeated
-  tonight (it takes hours), so the single-channel board is still unrouted and its checks still fail.
+- **Measured on the channel board** (one trial, packing at round 35): before the fix, 10 of the 13 nets reported
+  clear were in conflict again at once, and the next rounds rose to 86 nets in conflict; after it, none, and the
+  next rounds stayed at 59 to 64. Every packing in the old logs was followed by 12 to 19 more nets in conflict.
+- **The stall itself is not found.** Runs with no packing stall too (27 to 42 nets in conflict after 120 rounds).
+  Ruled out: pad stubs in another net's space, space marked and never freed, the search window. Most nets left
+  in conflict are walled in by the others where those stand. `tools/router/README.md` has the measurements. So
+  the single-channel board is still unrouted and its checks still fail.
