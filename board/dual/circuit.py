@@ -3,13 +3,14 @@
 Decided by the owner on 2026-12-09 (../features.md, "the board is cut down"). This file is being written one
 block at a time; ../channel/circuit.py stays as it was, as the full single-channel board the parts were proven on.
 
-DRAWN SO FAR (blocks 1, 5, 6 and 7): CAN and the stop line with their isolator (block 7, at the end), and what each channel keeps unchanged from ../channel/circuit.py: the three half-bridges, the
+DRAWN SO FAR (blocks 1, 5, 6, 7 and 8): CAN and the stop line with their isolator (block 7) and each channel's
+encoder port (block 8), both at the end; and what each channel keeps unchanged from ../channel/circuit.py: the three half-bridges, the
 gate driver, the current amplifiers, the filters and the two converters, and the gates that take the six switch
 commands low on a trip. Every sentence of reasoning and every datasheet page for these is in ../channel/circuit.py
 and ../datasheet-log.md and is not repeated here; only what DIFFERS is explained.
 
 NOT DRAWN YET, so this is not a circuit that can work: the module's socket, the supplies, the battery entry (fuse
-and switch), the position sensor port. The nets that
+and switch). The nets that
 wait for them are listed in WAITING at the end.
 
 Naming: a net that belongs to one channel starts with M1_ or M2_. VBUS, GND, +3V3 and EN-less rails are the board's.
@@ -36,6 +37,8 @@ DS = {
     # block 7 (CAN). Each was downloaded again on 2026-12-09 and read: ../datasheet-log.md, "The two-channel board: CAN".
     "ISO776x": "https://www.ti.com/lit/ds/symlink/iso7760.pdf", "TCAN1044A": "https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf",
     "ESD2CAN24": "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf", "JST-GH": "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf",
+    # block 8 (the encoder ports): ../datasheet-log.md, "The two-channel board: the encoder ports".
+    "AM26LV32E": "https://www.ti.com/lit/ds/symlink/am26lv32e.pdf", "TPS2553": "https://www.ti.com/lit/ds/symlink/tps2553.pdf",
 }
 FP = {
     "R": "Resistor_SMD:R_0603_1608Metric", "C": "Capacitor_SMD:C_0603_1608Metric", "C0805": "Capacitor_SMD:C_0805_2012Metric",
@@ -47,6 +50,9 @@ FP = {
     # block 7 (CAN): the footprints ../channel/circuit.py uses for the same parts
     "iso": "channel:TI_DW0016B_SOIC-16W_7.5x10.3mm_P1.27mm", "soic8": "channel:TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm", "dbz": "channel:TI_DBZ0003A_SOT-23-3",
     "gh5": "Connector_JST:JST_GH_BM05B-GHS-TBT_1x05-1MP_P1.25mm_Vertical", "hdr2": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
+    # block 8 (the encoder ports): likewise
+    "gh10": "Connector_JST:JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertical", "pw16": "channel:TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm",
+    "sot6": "channel:TI_DBV0006A_SOT-23-6", "jumper": "Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm",
 }
 # Pin types ERC should assume where the pin table's are not enough (as ../channel/circuit.py; one difference).
 SPECIAL = {
@@ -57,6 +63,7 @@ SPECIAL = {
     "ADS7038": {"DECAP": "passive", "SDO": "tri", **{f"AIN{i}": "passive" for i in range(8)}},
     "Shunt_Kelvin": {}, "INA240": {}, "SN74LVC2G08": {}, "LM339LV": {f"OUT{i}": "od" for i in range(1, 5)},
     "SN74LVC1G14": {}, "SN74LVC1G74": {}, "SN74LVC1G08": {}, "SN74LVC1G123": {}, "TCAN1044AV": {}, "ESD2CAN24": {},
+    "AM26LV32E": {}, "TPS2553": {},
 }
 SYMBOLS = {}
 
@@ -187,7 +194,7 @@ def channel(n):
     C(sense, "100n", m("VBUS_SENSE"), "GND", note="bus voltage filter")
     R(sense, "10k", "+3V3", m("TEMP_FET"), note="with the thermistor: board temperature")
     part(sense, "TH", "Device:Thermistor_NTC", "10k NTC", FP["ntc"], by_number={"1": m("TEMP_FET"), "2": "GND"}, note=f"beside motor {n}'s MOSFETs")
-    R(sense, "10k", "+3V3", m("TEMP_MOTOR_IN"), note="with the motor's own thermistor")       # its connector: the sensor port, not drawn yet
+    R(sense, "10k", "+3V3", m("TEMP_MOTOR_IN"), note="with the motor's own thermistor")       # it comes in on the encoder connector, pin 9 (block 8)
     R(sense, "1k", m("TEMP_MOTOR_IN"), m("TEMP_MOTOR"), note="input protection, motor temperature")
     C(sense, "100n", m("TEMP_MOTOR"), "GND", note="filter")
     # CHANGE 1, THE CUTS: no battery current reading (IMON: the electronic power switch is gone) and no force input.
@@ -361,17 +368,82 @@ part("can", "D", "channel:ESD2CAN24", "ESD2CAN24DBZRQ1", FP["dbz"], datasheet=DS
 # the stop wire puts the isolator's input above its limit of its supply + 0.5 V (ISO p6), held back only by the
 # 4.7 kohm; and nothing takes a surge on the 5 V. The resistor is already where the Zener needs it.
 
+# ---------------------------------------------------------------- block 8: one encoder port for each channel
+# An encoder tells the FPGA where the rotor is: two square waves a quarter step apart (A and B) and one pulse a turn (Z).
+# A COPY of one of ../channel/circuit.py's two encoder ports, with the same parts and values, for each motor. Claude's
+# choices, to be confirmed by the owner (../decisions.md, 36 i): one port per channel, no Hall port, the supply fixed
+# at 5 V. Every IC pin was read again from the maker's PDF on 2026-12-09: ../datasheet-log.md, "The two-channel board:
+# the encoder ports (block 8)". Pages are of:   RX = TI AM26LV32E, SLLS849E     LIM = TI TPS2553, SLVS841G     GH = JST eGH.pdf
+# Added after everything else, so that every part drawn before keeps its name.
+#
+# THE RECEIVER: TI AM26LV32EIPWR, four differential receivers on 3.3 V (RX p3, table 5-1). An input pair may sit anywhere
+# from -7 to +7 V and is read as high or low once the two wires differ by 0.2 V (RX p4, p5), so a 5 V encoder is
+# within its range. Enabled for good: G high, G_N low (RX p9, table 8-1). The fourth receiver is unused, its inputs
+# left open, for which the output is defined (high: RX p9). 100 nF at its supply (RX p11).
+# Each pair has 120 ohm across it through a solder jumper that is made at the factory (for a differential encoder),
+# and a bias: + pulled up by 4.7 kohm, - held at 1.65 V by 4.7 kohm each way. Cut the jumper and a single-ended encoder
+# (A, B, Z against ground; open collector, or driving up to 5 V) works on the + pins alone.
+# NOT COVERED: with the jumper made and the cable unplugged, the two inputs are within 0.2 V of each other and the
+# output is not defined (RX p9: "?"; the part is fail-safe for OPEN inputs only, p1 and p8). The FPGA must judge a
+# missing encoder from the signals. ../channel/blocks.py's sum for the bias is of these values but reads the other board.
+#
+# THE ENCODER'S SUPPLY: the board's 5 V (a net that waits for the supplies, block 3) through a TI TPS2553DBVR for each
+# port, so that a short on one motor's cable does not take the other's encoder, or the 5 V rail, with it. Limited to
+# 499 / 551 / 610 mA (least / typical / most) by 47.5 kohm on ILIM (LIM p16 and p17, equations 1 to 3), under the
+# connector's 1 A (GH p1). 100 nF at IN (LIM p4, p21); 10 uF at OUT as the old board (no reference, design decision).
+# TWO DIFFERENCES from the old board, because the FPGA design has no pins for them:
+#   - EN is tied to the 5 V: the port is on whenever the board is (EN is high from 1.1 V and may be at up to 6.5 V:
+#     LIM p5). The old board switched it from the FPGA.
+#   - FAULT is left open: nothing tells the FPGA that the supply is in its limit. It sees the encoder's signals stop.
+#   Both are design decisions with no reference. The old board's choice between 5 V and 3.3 V is cut (36 i).
+#
+# THE CONNECTOR: JST GH 10-pin, locking and keyed (GH p1: 1 A, 50 V). 1 the 5 V, 2 ground, 3/4 A+/A-, 5/6 B+/B-,
+# 7/8 Z+/Z-: the old board's first eight pins. Pins 9 and 10 carried an absolute encoder's clock there; that is cut,
+# and they now carry THE MOTOR'S THERMISTOR and its ground return (to the sensing block's 10 kohm pull-up and 1 kohm).
+# On the old board the thermistor came in on the Hall port, which is gone. CLAUDE'S CHOICE, not the owner's, and it
+# has a cost: a motor whose thermistor and encoder are on separate cables needs them joined into one plug.
+def encoder_port(n):
+    def m(net):
+        return f"M{n}_{net}"
+    enc = f"encoder{n}"
+    part(enc, "U", "channel:TPS2553", "TPS2553DBVR", FP["sot6"], datasheet=DS["TPS2553"], note=f"encoder supply switch, motor {n}",
+         by_name={"IN": "+5V", "GND": "GND", "EN": "+5V", "FAULT": None, "ILIM": m("ENC_ILIM"), "OUT": m("+5V_ENC")})
+    R(enc, "47.5k 1%", m("ENC_ILIM"), "GND", note="encoder supply current limit")
+    C(enc, "100n", "+5V", "GND", note="encoder supply switch input")
+    C(enc, "10u 10V", m("+5V_ENC"), "GND", FP["C0805"], note="encoder supply output")
+    part(enc, "J", "Connector_Generic_MountingPin:Conn_01x10_MountingPin", f"MOTOR {n} ENCODER", FP["gh10"], datasheet=DS["JST-GH"], note=f"encoder connector, motor {n}",
+         by_number={"1": m("+5V_ENC"), "2": "GND", "3": m("ENC_AP"), "4": m("ENC_AN"), "5": m("ENC_BP"), "6": m("ENC_BN"),
+                    "7": m("ENC_ZP"), "8": m("ENC_ZN"), "9": m("TEMP_MOTOR_IN"), "10": "GND", "MP": "GND"})
+    rx = {"G": "+3V3", "G_N": "GND", "VCC": "+3V3", "GND": "GND", "4A": None, "4B": None, "4Y": None}
+    for ch, sig in ((1, "A"), (2, "B"), (3, "Z")):
+        p_net, n_net = m(f"ENC_{sig}P"), m(f"ENC_{sig}N")
+        rx.update({f"{ch}A": p_net, f"{ch}B": n_net, f"{ch}Y": m(f"ENC_{sig}")})
+        part(enc, "JP", "Jumper:SolderJumper_2_Bridged", "made: cut for single-ended", FP["jumper"], by_number={"1": p_net, "2": m(f"ENC_{sig}T")},
+             note=f"encoder {sig} termination jumper")
+        R(enc, "120", m(f"ENC_{sig}T"), n_net, note=f"encoder {sig} termination")
+        R(enc, "4.7k", "+3V3", p_net, note=f"encoder {sig} bias, +")
+        R(enc, "4.7k", "+3V3", n_net, note=f"encoder {sig} bias, - upper")
+        R(enc, "4.7k", n_net, "GND", note=f"encoder {sig} bias, - lower")
+    part(enc, "U", "channel:AM26LV32E", "AM26LV32EIPWR", FP["pw16"], datasheet=DS["AM26LV32E"], note=f"encoder receivers, motor {n}", by_name=rx)
+    C(enc, "100n", "+3V3", "GND", note="encoder receivers decoupling")
+
+
+for _n in CHANNELS:
+    encoder_port(_n)
+
 # Nets ERC cannot see a driver for. VBUS, GND and +3V3 will come from the entry and supply blocks. The far side's 5 V and
-# ground come in on the CAN cable.
-POWER_FLAGS = ["VBUS", "GND", "+3V3", "+5V_F", "GND_F"] + [f"M{n}_+3V3_ADC" for n in CHANNELS]
+# ground come in on the CAN cable. +5V is the board's own 5 V, for the encoders: it will come from the supply block.
+POWER_FLAGS = ["VBUS", "GND", "+3V3", "+5V", "+5V_F", "GND_F"] + [f"M{n}_+3V3_ADC" for n in CHANNELS]
 
 # THE NETS THAT WAIT FOR A BLOCK NOT DRAWN YET, for each channel. Until they are joined, ERC reports each input among them
 # as not driven: schematic.py counts exactly these and fails on any other.
 WAITING = {
     "the module's socket": [f"INH_{p}" for p in PHASES] + [f"INL_{p}" for p in PHASES] + ["SCLK", "MOSI", "MISO", "MISO2", "CS_DRV", "CS_ADC", "nFAULT",
-                                                                                         "TRIP", "TRIP_RESET", "FPGA_EN"],
-    "the sensor port": ["TEMP_MOTOR_IN"],
+                                                                                         "TRIP", "TRIP_RESET", "FPGA_EN",
+                                                                                         "ENC_A", "ENC_B", "ENC_Z"],       # the receivers' outputs (block 8)
 }
 # The board's own nets, not a channel's. RUN no longer waits: the isolator drives it. CAN_TX and CAN_RX_R are the CAN
 # block's two wires to the module.
-WAITING_BOARD = {"the module's socket": ["WDT_KICK", "CAN_TX", "CAN_RX_R"]}
+# +5V is counted here because the encoder ports are its only user so far. VBUS, GND and +3V3 wait for the entry and
+# the supplies too and are NOT counted: they never were.
+WAITING_BOARD = {"the module's socket": ["WDT_KICK", "CAN_TX", "CAN_RX_R"], "the supplies": ["+5V"]}

@@ -11,8 +11,9 @@ WHAT IS LEFT OUT, each counted and printed by run.py:
   - decoupling capacitors between an ideal rail and ground (the 3.3 V rail is an ideal source here);
   - the gate driver's own supply pins and their capacitors (the driver is a behavioural model, not transistors);
   - pull resistors on a logic net that always has a driver in this simulation (the FPGA never lets go of a pin here);
-  - whole blocks of the board that the rig stands in for (OUTSIDE, below): CAN and the stop line with their isolator.
-    The rig puts CAN frames straight on the FPGA's pin and drives RUN itself, so nothing of that block is exercised.
+  - whole blocks of the board that the rig stands in for (OUTSIDE, below): CAN and the stop line with their isolator,
+    and each channel's encoder port. The rig puts CAN frames and the encoders' signals straight on the FPGA's pins and
+    drives RUN itself, so nothing of those blocks is exercised.
 WHAT IS ADDED, because it is not on the board: the battery and its lead, the motors, and a fault switch across two
 motor wires (the test rig). Their figures are in RIG below, each with where it comes from.
 """
@@ -64,7 +65,8 @@ RIG = {
 }
 # Groups of circuit.PARTS that are left out whole, and what stands in for each. A part in one of these groups is NOT
 # simulated, whatever it is: say so wherever a result of this simulation is quoted for one of them.
-OUTSIDE = {"can": "CAN and the stop line, with their isolator (the rig drives RUN and the FPGA's CAN pin)"}
+OUTSIDE = {"can": "CAN and the stop line, with their isolator (the rig drives RUN and the FPGA's CAN pin)",
+           **{f"encoder{n}": "the encoder ports and their supply (the rig drives the FPGA's encoder pins)" for n in circuit.CHANNELS}}
 DRIVER_OWN = {"VGLS", "CPL", "CPH", "VCP", "DVDD", "BUCK_VCC"}        # the gate driver's own supply pins
 
 
@@ -106,7 +108,7 @@ def build():
             digital |= {pins[p] for p in ("SCLK", "SDI", "CS", "SDO")}
     digital -= {None, "GND", "+3V3"}
     out, left_out = [], {"decoupling on an ideal rail": 0, "the gate driver's own supplies": 0, "a pull resistor on a driven logic net": 0,
-                         **{f"a block the rig stands in for: {what}": 0 for what in OUTSIDE.values()}}
+                         **{f"a block the rig stands in for: {what}": 0 for what in sorted(set(OUTSIDE.values()))}}
     ceramics, bulk, watchdog_rc = [], 0, {}
     rail = {"+3V3"}
 

@@ -1041,3 +1041,85 @@ the pins is ours: no reference, design decision (the channel board's order).
   unpowered far side makes RUN HIGH, which is "run"; the hardware timer that caught this on the channel board is cut.
 - The footprints: not compared again.
 - Not simulated: the whole block.
+
+## The two-channel board: the encoder ports (block 8, added 2026-12-09)
+
+`dual/circuit.py`, groups "encoder1" and "encoder2": one of the channel board's two encoder ports, copied for each
+motor, with the supply fixed at 5 V. As for block 7, each file was downloaded again from its maker's site on
+2026-12-09 and every IC pin below was read from it again.
+
+What this section does not cover: the footprints (the channel board's, not compared again); the encoder itself (none
+is chosen, so its current and its output levels are not known); and how the block behaves. Nothing of it is simulated.
+
+### Documents
+
+| Short name | Part | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| RX | TI AM26LV32E | SLLS849E | E, August 2023 | 2e3c8f022c192972 (the same file as above: the hash matches) | ti.com/lit/ds/symlink/am26lv32e.pdf |
+| LIM | TI TPS2553 | SLVS841G | G, October 2026 | b6a2d18ce02fb21e (matches) | ti.com/lit/ds/symlink/tps2553.pdf |
+| GH | JST GH connectors | eGH.pdf | as downloaded | b1dcb317b6b9a4fb (matches) | jst-mfg.com/product/pdf/eng/eGH.pdf |
+
+### Connections, pin by pin (each channel the same; nets are M1_... or M2_...)
+
+**AM26LV32EIPWR, "encoder receivers"** (RX page 3: figure 5-1 for the PW package, table 5-1)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | 1B | ENC_AN | Differential input (inverting). An input may be at -7 to +7 V in use, +-14 V at most | p3; p4 |
+| 2 | 1A | ENC_AP | Differential input (noninverting). Read as high from +0.2 V across the pair, low from -0.2 V | p3; p5 |
+| 3 | 1Y | ENC_A (to the module; waits for the socket) | Logic level output. High at least 2.4 V at 5 mA, VCC - 0.1 V at 100 µA; low at most 0.5 V at 5 mA | p3; p5 |
+| 4 | G | +3V3 | Active-high select. G high: the outputs are on | p3; p9, table 8-1 |
+| 5 | 2Y | ENC_B (to the module) | Logic level output | p3 |
+| 6 | 2A | ENC_BP | Differential input (noninverting) | p3 |
+| 7 | 2B | ENC_BN | Differential input (inverting) | p3 |
+| 8 | GND | GND | Ground | p3 |
+| 9 | 3B | ENC_ZN | Differential input (inverting) | p3 |
+| 10 | 3A | ENC_ZP | Differential input (noninverting) | p3 |
+| 11 | 3Y | ENC_Z (to the module) | Logic level output | p3 |
+| 12 | G (overbar; G_N here) | GND | Active-low select. With G high its level does not matter (X in table 8-1); tied low | p3; p9 |
+| 13 | 4Y | open | Logic level output. Unused | p3 |
+| 14 | 4A | open | Unused. Inputs open: the output is high (table 8-1, "Open"); "open circuit fail-safe" | p3; p9; p1, p8 |
+| 15 | 4B | open | Unused, as 4A | p3; p9 |
+| 16 | VCC | +3V3 | Power supply. 3 to 3.6 V | p3; p4 |
+| | | 100 nF from VCC to ground | "Place 0.1-µF bypass capacitors close to the power-supply pins" | p11 |
+
+**TPS2553DBVR, "encoder supply switch"** (LIM page 4: figure 5-1 for the DBV package, table 5-1, column TPS2553 SOT-23)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | IN | +5V (the board's 5 V; waits for the supplies, block 3) | Input voltage, 2.5 to 6.5 V; "connect a 0.1µF or greater ceramic capacitor from IN to GND" | p4; p5; p21 |
+| 2 | GND | GND | Ground connection | p4 |
+| 3 | EN | +5V (always on) | "Enable input, logic high turns on power switch" (the TPS2553; the TPS2552 is the other way). High from 1.1 V; 0 to 6.5 V allowed | p4; p5 |
+| 4 | FAULT (overbar) | open | Active-low open-drain output, asserted during overcurrent, overtemperature or reverse voltage. Not used: no reference, design decision | p4 |
+| 5 | ILIM | ENC_ILIM, 47.5 kΩ 1 % to ground | Resistor sets the current limit; 15 to 232 kΩ. Least 25230 / R^1.016, typical 23950 / R^0.977, most 22980 / R^0.94 (R in kΩ, mA): 499 / 551 / 610 mA, worked again by hand | p4; p5; p16 eq. 1, p17 eq. 2 and 3 |
+| 6 | OUT | +5V_ENC (the connector's pin 1) | Power-switch output. Continuous current to 1.2 A | p4; p5 |
+
+**JST GH 10-pin (BM10B-GHS-TBT), "encoder connector"**: 1 +5V_ENC, 2 GND, 3 ENC_AP, 4 ENC_AN, 5 ENC_BP, 6 ENC_BN, 7 ENC_ZP,
+8 ENC_ZN, 9 TEMP_MOTOR_IN (the motor's thermistor), 10 GND, shell GND. GH page 1: 1.0 A, 50 V; the supply's limit of
+610 mA at most is under it. The order of the pins is ours: no reference, design decision.
+
+### No reference, design decision (block 8)
+
+- **The motor's thermistor on pins 9 and 10 of the encoder connector.** Claude's choice on 2026-12-09, not the
+  owner's. The channel board had it on the Hall port, which this board does not have; pins 9 and 10 were an absolute
+  encoder's clock pair there, which is cut.
+- One supply switch for each port, not one for both: a short on one cable leaves the other encoder alone.
+- EN tied to the 5 V and FAULT open: the FPGA design has no pins for them.
+- 120 Ω across each pair through a solder jumper, and 4.7 kΩ bias resistors: the channel board's values.
+  `channel/blocks.py` works the bias out (1.65 V on the - input; 0.2 V needed, RX p5), but it reads the channel
+  board's parts, not these.
+- 10 µF on the encoder's 5 V: the channel board's value.
+
+### Not read, or unverified (block 8)
+
+- **Unverified:** the bias with the receiver's own input resistance counted. RX p5 gives 4 kΩ at least, 17 kΩ
+  typical, for each input; the sum in `channel/blocks.py` leaves it out. By hand with 4 kΩ from each input to
+  ground the + input sits near 1.5 V and the - input near 1.0 V: about 0.5 V apart, more than the 0.2 V needed. But
+  where that resistance really goes to inside the part was not found in the datasheet, so this is not a result.
+- **Unverified:** the module's input levels for ENC_A, ENC_B, ENC_Z (the socket's block, not drawn).
+- With the jumper made and the cable unplugged the output is not defined (RX p9, the "?" rows): open-circuit
+  fail-safe only (RX p1, p8).
+- What the supply switch does in its limit beyond holding the current (heating, switching off and on): LIM pages 14
+  to 16 were not read through.
+- The footprints: not compared again.
+- Not simulated: the whole block. In `sim/14_closed_loop` the encoder goes straight to the FPGA's pins.
