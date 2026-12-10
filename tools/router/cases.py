@@ -123,6 +123,7 @@ def wall(x, y0, y1, gaps, thick=0.4):
 # Each returns a dict: size, nets, layers, and optionally blocks, fixed (copper there beforehand), pair_rule, protect;
 # then what must come out, each figure worked out by hand:
 #   off: how many nets are left off;  no_path: connections with no way at all;  rounds: the most rounds it may take;
+#   pack_word: True to look at every packing in the middle of the run as it returns (see packing_keeps_its_word);
 #   vias: (fewest possible, most allowed);  length: the least track possible, in mm (3 % and 0.3 mm over is allowed,
 #   less than it shows the hand figure wrong; where the least is hard to work out, `length` is a good answer and
 #   `least` a figure it certainly cannot beat);  kept: nets that must not be left off;  seconds: the most it may take.
@@ -982,6 +983,15 @@ CASES = {
                                               open_fault="after one packing during the run and none after, the packing at the end does not find the fit (seen 2026-12-09 when the time allowance was added)"),
     "gap_6_of_6_packed_at_end": lambda: with_(one_gap(6, 6), pack=False, why="six through an opening for six, with packing only at the end of the run"), "gap_5_of_4": lambda: one_gap(5, 4), "gap_7_of_5": lambda: one_gap(7, 5),
     "gap_8_of_6": lambda: one_gap(8, 6), "gap_10_of_7": lambda: one_gap(10, 7),
+    # PACKING KEEPS ITS WORD (2026-12-09). Packing in the middle of a run (Negotiator._pack_round) reports the nets it
+    # "put in clear". By hand: when it returns, with every net back on the board, none of those may be in conflict,
+    # and no net that was clear before it may be in conflict: 0 and 0. Seen on the channel board, where each packing
+    # was followed by 12 to 27 more nets in conflict in the next round. The answers below (nets left off) are those
+    # of gap_10_of_7 and gap_5_of_4; what is new is the look at each packing as it returns (pack_word, in run).
+    "packing_keeps_its_word_10_of_7": lambda: with_(one_gap(10, 7), pack_word=True,
+                                                    why="ten nets, an opening for seven: no net that a packing in mid-run reports as put in clear is in conflict when the rest go back"),
+    "packing_keeps_its_word_5_of_4": lambda: with_(one_gap(5, 4), pack_word=True,
+                                                   why="five nets, an opening for four: no net that was clear before a packing in mid-run is in conflict after it"),
     "gap_2_of_1": lambda: with_(one_gap(2, 1), says="left off: "), "gap_4_of_3": lambda: one_gap(4, 3), "gap_6_of_4": lambda: one_gap(6, 4),
     "gap_8_of_2": lambda: one_gap(8, 2),
     "gap_5_of_1_protected": lambda: with_(one_gap(5, 1), protect={"N4"}, left_off=["N0", "N1", "N2", "N3"],
@@ -1225,6 +1235,16 @@ def run(name, work):
         return neg
 
     neg = make(board)
+    packings = []                                            # pack_word: what each packing in mid-run left worse
+    if case.get("pack_word"):
+        pack_round = neg._pack_round
+        def watched(nets, clashing, failed):
+            before = set(clashing)
+            put = pack_round(nets, clashing, failed)
+            after = {n for n in neg.routes if neg.conflicts(n)}
+            packings.append((sorted(set(put) & after), sorted(after - before)))
+            return put
+        neg._pack_round = watched
     began = time.time()
     tuned = {k: getattr(negotiate, k) for k in case.get("tune", {})}      # the router's own constants, for this case only
     for k, v in case.get("tune", {}).items():
@@ -1305,6 +1325,13 @@ def run(name, work):
             got = sheet.get(net, {}).get(key)
             if got is None or not low - 1e-9 <= got <= high + 1e-9:
                 faults.append(f"score sheet, {net}: {key} {got}, by hand {low}" + (f" to {high}" if high != low else ""))
+    if case.get("pack_word"):
+        again, fresh = sum(len(a) for a, _ in packings), sum(len(f) for _, f in packings)
+        if not packings:
+            faults.append("there was no packing in the middle of the run: the case does not test what it is for")
+        if again or fresh:
+            faults.append(f"over {len(packings)} packings in mid-run, {again} nets reported as put in clear were in conflict when it returned, "
+                          f"and {fresh} nets clear before it were in conflict after it; by hand 0 and 0")
     if "says" in case and not any(case["says"] in line for line in said):
         faults.append(f"the log does not say why: no line with '{case['says']}'")
     if "seconds" in case and seconds > case["seconds"]:
