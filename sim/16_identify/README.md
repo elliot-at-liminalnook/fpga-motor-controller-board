@@ -91,9 +91,17 @@ flag 4 (bit 4 of register 27, the same flag as a start with the bridge off), and
 is left failing.** The same happens with the logic as it was before the sharing (run in a scratch copy on
 2026-12-09: motor 1 alone 18.0 µH, the same motor paired 15.1). So the sharing did not cause it: until now each of
 these motors was measured while the other channel ran its own test, and that disturbance happened to bring the
-figure inside the tolerance. Motors 2, 3 and 5 (L / R of 16 to 51 periods) are unchanged or within it. **Not yet
-known:** where the error comes from. The correction of one period (`identify.v`, DIV2) was set on the disturbed
-runs; changing it to fit these runs would fail the slowest motor instead, so it was not changed tonight. A second
+figure inside the tolerance. Motors 2, 3 and 5 (L / R of 16 to 51 periods) are unchanged or within it. **The cause,
+found the same evening: the converter's steps.** A current reading moves in steps of 16 counts (about 80 mA: 12
+bits, scaled by 16), and the simulated converter has no noise to blur them. The final current enters the sum about
+n = 300 to 600 times, so where it falls within one step moves the figure by up to several periods. Worked on a pure
+exponential (`quantization.py`, in `make check`): with no rounding the method is right within 0.1 % for all five
+motors, and the "less one period" correction is right; with rounding the error reaches 14 to 95 % for some
+placing of the currents, for every motor. Motors 3 and 5 pass by where their currents happen to fall, not by
+margin. **Not fixed tonight.** Ways that would be justified: repeat the step a few times with the final current
+moved by part of a step each time, and average; or model the real converter's noise (from the ADS7038 datasheet,
+not yet read), which blurs the steps as dither does, and average the final current over longer. The old
+correction was not changed, and no tolerance was widened. A second
 start while the first motor is measured was also run, in a scratch script on the shared logic: refused, flag 4,
 as intended.
 

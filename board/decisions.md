@@ -1070,8 +1070,13 @@ copper, 7.2 mm across.
 - **Lesson 16** now measures each motor on a board of its own, one channel each, because identification is
   shared. **It now fails, and is left failing:** measured alone, the two quickest motors' inductance comes out 12
   and 13 % high (10 % allowed), and their kp with it. The logic as it was before the sharing gives the same
-  figures for a motor alone; the earlier pass came from two tests running at once on one board. The cause is
-  not known yet (`sim/16_identify/README.md`). A second start while one motor is measured was run once in a
+  figures for a motor alone; the earlier pass came from two tests running at once on one board. The cause, found
+  by a helper agent: the converter's 80 mA steps, with no noise in the simulation to blur them. The final
+  current enters the sum hundreds of times, so where it falls in its step moves the figure by up to several
+  periods. `sim/16_identify/quantization.py` (in `make check`) shows it on a pure exponential with known
+  answers. Not fixed: it needs repeated steps, or the real converter's noise modelled. **A lesson for the board:**
+  the higher-gain amplifier proposed in entry 37 would make each step a smaller share of a small motor's test
+  current, and help here too. A second start while one motor is measured was run once in a
   scratch script: refused with flag 4.
 - **Lesson 15** gains a fifth part: battery limits, field weakening, and the stop at speed. **One of its checks
   was changed after the review's fixes, said here as the rules ask:** "field weakening holds the voltage at its
