@@ -13,17 +13,18 @@
      inside Gowin's limits; and a search over every divider that confirms 900 MHz is the only VCO frequency that gives
      exactly 36 MHz. Tolerance: none, the sums are exact.
   3. yosys SYNTHESISES IT for the GW5A family, to one flat netlist of the kind nextpnr takes: LUT4 + ALU against the
-     23,040 the part has (as fit.py counts), exactly one PLLA, no cell that is not a Gowin primitive, and input and
-     output buffers on the 42 pins and nowhere else.
+     23,040 the part has (as fit.py counts), exactly one PLLA, five multiplier blocks (mul_dsp.v, built with
+     MUL_DSP_GOWIN defined), no cell that is not a Gowin primitive, and input and output buffers on the 42 pins and
+     nowhere else.
      The same again with a copy of dual_top.v that has the two-line "hold" change tang25k_top.v asks for.
   5. THE LOCK LOGIC, SIMULATED (Verilator): with a stand-in PLL whose LOCK comes up, drops for half a clock, and later
      drops for longer, and a stand-in dual_top that drives every output high, the pins stay low or undriven until
      LOCK has been high without a break for at least 2 ms, and again the moment LOCK falls. (The simulator shows
      "undriven" as 0: that five pins are undriven and not low is part 3's count of TBUF cells.)
 
-NOT COVERED: placing, routing, timing at 36 MHz, the bitstream, the real PLL (does it lock, what it gives before lock,
-what the open tools write for the loop-filter settings), whether nextpnr reads the .cst and .sdc as written.
-nextpnr and apicula are not on this machine.
+NOT COVERED HERE: placing, routing, timing at 36 MHz, the bitstream, what the open tools write for the PLL's
+loop-filter settings, whether nextpnr reads the .cst and .sdc as written. Those are build.py's (since 2026-12-10).
+NOT COVERED ANYWHERE: the real PLL (does it lock, what it gives before lock). Nothing has been loaded into a module.
 
 Needs yosys and abc (as fit.py: from PATH or ~/.local/opt/arch-yosys, arch-abc) and Verilator (as test_motion.py).
 About 25 seconds.
@@ -47,7 +48,7 @@ circuit = make_cst.circuit
 
 TOP = HERE / "rtl" / "tang25k_top.v"
 DUAL = HERE / "rtl" / "dual_top.v"
-OTHERS = [HERE / "rtl" / f for f in ("channel_core.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v")] \
+OTHERS = [HERE / "rtl" / f for f in ("channel_core.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v", "mul_dsp.v")] \
     + [FPGA / "trial" / "rtl" / f for f in ("pwm3.v", "quad_enc.v", "safety.v")] + [FPGA / "can" / "can_fd.v"]
 LUTS = 23040
 # Gowin DS1103-1.1.1E, table 3-37 (GW5A-25), p71 and p72 of 87, MHz. Lock time in ms.
@@ -57,7 +58,12 @@ RANGE = {"IDIV_SEL": (1, 64), "FBDIV_SEL": (1, 64), "MDIV_SEL": (2, 128), "ODIV0
 LOCK_WATCH_MS = 2.0
 # what a synthesised GW5A design may be made of here: yosys's own names for Gowin's primitives
 ALLOWED = {"LUT1", "LUT2", "LUT3", "LUT4", "ALU", "DFF", "DFFE", "DFFR", "DFFRE", "DFFS", "DFFSE", "DFFC", "DFFCE", "DFFP", "DFFPE",
-           "MUX2_LUT5", "MUX2_LUT6", "MUX2_LUT7", "MUX2_LUT8", "RAM16SDP4", "SPX9", "SDPX9B", "IBUF", "OBUF", "TBUF", "GND", "VCC", "PLLA"}
+           "MUX2_LUT5", "MUX2_LUT6", "MUX2_LUT7", "MUX2_LUT8", "RAM16SDP4", "SPX9", "SDPX9B", "IBUF", "OBUF", "TBUF", "GND", "VCC", "PLLA",
+           "MULTALU27X18", "DPX9B"}
+# DPX9B (a block RAM with two ports that can each read and write) was added to the list on 2026-12-10: the CAN
+# controller's two message memories map to it (yosys's gowin/brams_map_gw5a.v) now that the design is built with
+# -nolutram, and nextpnr places it (build.py: 6 block RAMs of 56).
+MULTIPLIERS = 5              # mul_dsp.v: one in each channel_core.v, one in each foc_core2.v, one in identify.v
 HOLD_CHANGE = [("    input  wire clk,\n", "    input  wire clk, hold,\n"),
                ("    always @(posedge clk) if (rst) por <= por + 1'b1;\n",
                 "    always @(posedge clk) if (hold) por <= 9'd0; else if (rst) por <= por + 1'b1;\n")]
@@ -204,8 +210,8 @@ def script(files, define):
     """The yosys script. The modules are kept apart while the logic is made (-noflatten: fit.py explains why), and with
     -noflatten yosys would put a pin buffer on every module's ports, so the buffers are asked for by hand, for the top
     only (the iopadmap line is synth_gowin's own, from "yosys -h synth_gowin"). The netlist is made flat at the end."""
-    opts = "-top tang25k_top -family gw5a -noflatten -noiopads"
-    return (f"read_verilog -sv {define} {' '.join(map(str, files))}\n"
+    opts = "-top tang25k_top -family gw5a -noflatten -noiopads -nolutram"
+    return (f"read_verilog -sv -DMUL_DSP_GOWIN {define} {' '.join(map(str, files))}\n"
             f"synth_gowin {opts} -run begin:map_ffs\n"
             "iopadmap -bits -inpad IBUF O:I -outpad OBUF I:O -toutpad TBUF ~OEN:I:O -tinoutpad IOBUF ~OEN:O:I:IO tang25k_top\n"
             f"synth_gowin {opts} -run map_ffs:map_luts\n"
@@ -246,6 +252,7 @@ def judge(result, label):
     print(f"        {label}: LUT4 {used - cells['ALU']}, ALU {cells['ALU']}: {used} of {LUTS} ({100 * used / LUTS:.0f} %); registers {regs}")
     report(used <= LUTS, f"{label}: the logic is within {LUTS} LUT4 places")
     report(cells["PLLA"] == 1, f"{label}: exactly one PLLA ({cells['PLLA']})")
+    report(cells["MULTALU27X18"] == MULTIPLIERS, f"{label}: {cells['MULTALU27X18']} multiplier blocks (MULTALU27X18), one for each of the {MULTIPLIERS} mul_dsp.v")
     odd = sorted(set(cells) - ALLOWED)
     report(not odd, f"{label}: every cell is a Gowin primitive, no black box left over" + (f" (not so: {odd})" if odd else ""))
     want = dict(ports, **{make_cst.CLOCK_PORT: "input"})
@@ -304,7 +311,8 @@ else:
     frac = num("MDIV_FRAC_SEL", 0), num("ODIV0_FRAC_SEL", 0)
     rest = {k: v for k, v in pll.items() if k not in ("FCLKIN", "IDIV_SEL", "FBDIV_SEL", "MDIV_SEL", "ODIV0_SEL", "MDIV_FRAC_SEL", "ODIV0_FRAC_SEL")}
     report(frac == (0, 0) and rest == {"CLKOUT0_EN": "TRUE", "CLKFB_SEL": "INTERNAL"},
-           "no fraction in use, feedback inside, output 0 on, and nothing else moved from its default (so ICP_SEL, LPF_RES, LPF_CAP are Gowin's defaults: NOT VERIFIED)")
+           "no fraction in use, feedback inside, output 0 on, and nothing else moved from its default (ICP_SEL, LPF_RES, LPF_CAP are left alone: "
+           "gowin_pack works out its own, build.py part 6)")
     vcos = {50.0 / i * k for i in range(1, 65) if PFD[0] <= 50.0 / i <= PFD[1] for k in range(2, 64 * 128 + 1)
             if VCO[0] <= 50.0 / i * k <= VCO[1] for o in range(1, 129) if 50.0 / i * k == 36.0 * o}
     report(vcos == {900.0}, f"searched every whole divider: the only VCO frequency that gives exactly 36 MHz is {sorted(vcos)} MHz")
@@ -384,7 +392,7 @@ else:
             report(0 <= second - (BACK + 2 ** 17) <= 4, f"and come back at clock {second}; by hand {BACK + 2 ** 17} and up to 4 more")
             report(early == 0, "at no clock are some pins on and others off: all 26 output bits switch together")
 
-print("NOT checked: place and route, timing at 36 MHz, the bitstream, the PLL itself on the part, its loop-filter settings,")
-print("             whether nextpnr reads tang25k.cst and tang25k.sdc as written (nextpnr and apicula are not on this machine)")
+print("NOT checked here: place and route, timing at 36 MHz, the bitstream, whether nextpnr reads tang25k.cst and tang25k.sdc as written:")
+print("             those are build.py's. NOT checked anywhere: the PLL itself on the part. Nothing has been loaded into a module.")
 print("PASS" if not fails else f"FAIL: {fails}")
 sys.exit(1 if fails else 0)

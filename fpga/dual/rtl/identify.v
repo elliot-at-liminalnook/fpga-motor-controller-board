@@ -61,10 +61,11 @@ module identify #(
     output reg         [15:0] r_tau,          // step 2: L / R in sixteenths of a period
     output reg  signed [31:0] r_moved,        // step 4: counts moved
     output reg  signed [15:0] r_dvq, r_ds,    // step 6: voltage difference, speed difference (counts per 128 ticks)
-    output reg         [7:0]  flags           // 0 done, 1 no current, 2 did not turn, 3 never reached speed, 4 abandoned, 7:5 slower
+    output reg         [7:0]  flags,          // 0 done, 1 no current, 2 did not turn, 3 never reached speed, 4 abandoned, 7:5 slower
+    output wire               mul_checked, mul_bad   // the multiplier block's self-check (mul_dsp.v)
 );
     localparam IDLE = 0, RAMP1 = 1, RAMP2 = 2, SET2 = 3, STEP = 4, DIV1 = 5, DIV2 = 6, GAIN = 7, FIT = 8, ROT0 = 9,
-               ROT = 10, ROT1 = 11, DIV3 = 12, LOAD = 13, SPIN = 14, DONE = 15, DIV4 = 16, DIVS = 17, ACC = 18;
+               ROT = 10, ROT1 = 11, DIV3 = 12, LOAD = 13, SPIN = 14, DONE = 15, DIV4 = 16, DIVS = 17, ACC = 18, ACCW1 = 19, ACCW2 = 20;
     reg [4:0] st;
     // settling: the current averaged over 32 ticks, against the 32 before
     reg signed [21:0] acc;
@@ -115,13 +116,18 @@ module identify #(
     wire [7:0]  step = (wait_n < 16'd2048) ? 8'd1 + wait_n[10:4] : (wait_n < 16'd3056) ? 8'd128 : 8'd128 - back[10:4];
     // ONE MULTIPLIER for the four products this module needs, each in a state of its own (2026-12-09: written as
     // plain "*" they made the two-channel design too large for the FPGA).
+    // SINCE 2026-12-10 IT IS ONE OF THE FPGA'S OWN MULTIPLIER BLOCKS (mul_dsp.v): "mu" is the product of what mu_a and
+    // mu_b were TWO CLOCKS BEFORE. So the step before ACC waits two clocks (ACCW1, ACCW2), and GAIN takes six clocks
+    // instead of three. The same numbers are multiplied; nothing here is timed in clocks, only in PWM periods.
     reg  signed [24:0] mu_a;
     reg  signed [16:0] mu_b;
-    wire signed [41:0] mu = mu_a * mu_b;
+    wire signed [44:0] mu_w;
+    mul_dsp mul (.clk(clk), .rst(rst), .a({{2{mu_a[24]}}, mu_a}), .b({mu_b[16], mu_b}), .p(mu_w), .checked(mul_checked), .bad(mul_bad));
+    wire signed [41:0] mu = mu_w[41:0];
     reg  [2:0]  gstep;
     reg  [47:0] kpt;
     always @(*) begin
-        mu_a = {9'd0, n}; mu_b = {i2[15], i2};                                   // DIV2: n x i2
+        mu_a = {9'd0, n}; mu_b = {i2[15], i2};                                   // ACC: n x i2
         if (st == GAIN) case (gstep)
             3'd0: begin mu_a = {1'b0, ki_w[23:0]}; mu_b = {1'b0, r_tau}; end      // R x tau
             3'd1: begin mu_a = {1'b0, ki_w[23:0]}; mu_b = 17'sd643; end          // R x 643
@@ -217,7 +223,7 @@ module identify #(
             STEP: if (tick) begin
                     if (!waiting) begin                   // settled at va: note the current, step up to vb, and add up
                         if (settled) begin i1 <= avg; vd_set <= vb + sh; sum <= 0; n <= 0; late <= 1'b0; restart_settle; waiting <= 1'b1; end
-                    end else if (late && n >= n_stop) begin i2 <= avg; st <= ACC; waiting <= 1'b0; end
+                    end else if (late && n >= n_stop) begin i2 <= avg; st <= ACCW1; waiting <= 1'b0; end
                     else begin
                         // Once it looks settled, go on for as long again. The area is small against n x i2, so
                         // a final current read 1 % early made the inductance of a slow motor (L / R of 51 periods)
@@ -226,6 +232,8 @@ module identify #(
                         if (!late && settled) begin late <= 1'b1; n_stop <= {n[14:0], 1'b0}; end
                     end
                   end
+            ACCW1: st <= ACCW2;                           // n x i2 is on its way through the multiplier
+            ACCW2: st <= ACC;
             ACC: begin                                    // add this repeat to the others; then down again, a little higher
                     area_acc <= area_acc + area; di_acc <= di_acc + di; rep <= rep + 1'b1;
                     if (rep == 3'd7) begin vd_set <= vb; st <= DIV1; end
@@ -244,12 +252,15 @@ module identify #(
                     r_tau <= (quo > 48'd65535) ? 16'hffff : (quo < 48'd32) ? 16'd16 : quo[15:0] - 16'd16; waiting <= 1'b0; st <= GAIN;
                   end
             // ki, Q15 = R x 0.3142 x 32768 = R(Q12) x 643 / 256.     kp, Q12 = R x tau x 0.3142 x 4096 = R(Q12) x tau(Q4) x 161 / 8192
+            // The multiplier answers two clocks after it is asked (mul_dsp.v). Asked at step 0: R x tau. At step 1:
+            // R x 643, while ki_w still holds R. From step 3, when kpt is in: (R x tau / 32) x 161.
             GAIN: begin
                     gstep <= gstep + 1'b1;
                     case (gstep)
-                        3'd0: kpt <= mu;
-                        3'd1: ki_w <= mu >>> 8;
-                        default: begin kp_w <= mu >>> 8; slower <= 0; st <= FIT; end
+                        3'd2: kpt <= mu;                                             // asked at step 0
+                        3'd3: ki_w <= mu >>> 8;                                      // asked at step 1
+                        3'd5: begin kp_w <= mu >>> 8; slower <= 0; st <= FIT; end    // asked at step 3
+                        default: ;
                     endcase
                   end
             FIT: if (kp_w > 48'd32767 || ki_w > 48'd32767) begin kp_w <= kp_w >> 1; ki_w <= ki_w >> 1; slower <= slower + 1'b1; end
