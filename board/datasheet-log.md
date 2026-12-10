@@ -972,7 +972,7 @@ whole group out and says so.
 | 1 | VCC1 | +5V_F | Power supply, side 1. 2.25 to 5.5 V; 6 V at most | p5; p7; p6 |
 | 2 | INA | CAN_RX_F (from the CAN driver's RXD) | Input, channel A. High from 0.7 x its side's supply, low to 0.3 x | p5; p7 |
 | 3 | INB | RUN_F (the stop line, after 4.7 kohm) | Input, channel B. Not below -0.5 V or above its supply + 0.5 V | p5; p6 |
-| 4 | INC | GND_F | Input, channel C. Unused: tied low. No reference, design decision | p5 |
+| 4 | INC | GND_F | Input, channel C. Tied low on purpose since 2026-12-09: with the far side powered its output is low | p5; p29 |
 | 5 | OUTD | CAN_TX_F (to the CAN driver's TXD) | Output, channel D | p5 |
 | 6 | OUTE | open | Output, channel E. Unused | p5 |
 | 7 | OUTF | open | Output, channel F. Unused | p5 |
@@ -981,8 +981,8 @@ whole group out and says so.
 | 10 | INF | GND | Input, channel F. Unused: tied low. No reference, design decision | p5 |
 | 11 | INE | GND | Input, channel E. Unused: tied low. No reference, design decision | p5 |
 | 12 | IND | CAN_TX (from the module; waits for the socket) | Input, channel D. Open, the output goes to its default, HIGH for the part without F | p5; p29, table 7-2 |
-| 13 | OUTC | open | Output, channel C. Unused (the old board's "far side lost") | p5 |
-| 14 | OUTB | RUN (to the may-run gate) | Output, channel B. HIGH when the input side has no power: table 7-2. Undetermined while a supply is between 1.7 and 2.25 V: note 1 | p5; p29 |
+| 13 | OUTC | FAR_LOST (to the inverter below) | Output, channel C. LOW while the far side is powered (it follows INC); HIGH, the default, "when VCCI is unpowered": table 7-2. Undetermined while a supply is between 1.7 and 2.25 V: note 1 | p5; p29 |
+| 14 | OUTB | RUN_ISO (to the AND gate below) | Output, channel B. HIGH when the input side has no power: table 7-2, which is why it is gated | p5; p29 |
 | 15 | OUTA | CAN_RX (then 1 kohm to CAN_RX_R, the socket's net) | Output, channel A. 2 mA at a 3.3 V supply | p5; p7 |
 | 16 | VCC2 | +3V3 | Power supply, side 2 | p5 |
 | | | 100 nF from VCC1 to GND1 and from VCC2 to GND2 | "Decoupling capacitor ... 0.1 µF"; a 0.1 µF bypass capacitor is recommended at each supply | p31; p34 |
@@ -1017,6 +1017,22 @@ at most 0.3 V (ISO p15); what the module's pin needs has not been read (the sock
 | 2 | IO | CANL | ESD protected IO | p3 |
 | 3 | GND | GND_F | Connect to ground. 24 V working voltage | p3; p1 |
 
+**The stop line's far-side gate (added 2026-12-09): RUN = RUN_ISO AND NOT FAR_LOST.** Both parts were already on the
+board; their datasheets were downloaded from ti.com on 2026-12-09 (hashes in block 3's table).
+
+| Part | Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|---|
+| SN74LVC1G14DBVR, "far side lost, inverter" | 1 | N.C. | open | No internal connection | SCES218AA p3 |
+| | 2 | A | FAR_LOST | Schmitt input. At 3 V: switches high between 1.5 and 1.87 V, low between 0.84 and 1.16 V. The isolator gives 3.0 V or more, 0.3 V or less (ISO p15) | p3; p7 |
+| | 3 | GND | GND | | p3 |
+| | 4 | Y | FAR_OK | Output: VCC - 0.1 V at 100 µA; 2.4 V at 16 mA on 3 V | p3; p7 |
+| | 5 | VCC | +3V3 | | p3 |
+| SN74LVC1G08DBVR, "stop line AND far side has power" | 1 | A | RUN_ISO | Input: high from 2 V, low to 0.8 V, at 3 to 3.6 V | SCES217AA p3; p5 |
+| | 2 | B | FAR_OK | Input, as A | p3; p5 |
+| | 3 | GND | GND | | p3 |
+| | 4 | Y | RUN (to the may-run gate) | Output | p3 |
+| | 5 | VCC | +3V3 | | p3 |
+
 **JST GH 5-pin x 2 (BM05B-GHS-TBT), "CAN connector 1, 2"**: 1 +5V_F, 2 GND_F, 3 CANH, 4 CANL, 5 RUN_F_IN, shell GND_F.
 GH page 1: 1.0 A, 50 V, "secure locking function", "housings are designed to prevent incorrect mating". The order of
 the pins is ours: no reference, design decision (the channel board's order).
@@ -1027,7 +1043,9 @@ the pins is ours: no reference, design decision (the channel board's order).
   is **unverified**: its pins' behaviour before their supply is up has not been read.
 - 10 kohm pull-down and 4.7 kohm series resistor on the stop line; 120 ohm end-of-bus resistor on a jumper; 4.7 µF on
   the far side's 5 V: the channel board's values.
-- The isolator's channel C is unused (the "far side lost" timer is cut: `decisions.md`, 36 b).
+- Since 2026-12-09 the isolator's channel C says "far side lost" and gates the stop line. Losing the cable then
+  turns both gate drivers off at once, with no ramp down and no 15 ms wait. `decisions.md` 36 b cut the old
+  board's timer for this; the gate goes against that entry in part, and is for the owner to confirm.
 - RUN does not go to the module (`fpga/dual/rtl/dual_top.v` has no pin for it).
 
 ### Not drawn, not read, or unverified (block 7)
@@ -1037,8 +1055,10 @@ the pins is ours: no reference, design decision (the channel board's order).
   channel board's rows for them ("The audit fixes") stand for that board only. Without them a wrong voltage on the
   stop wire or a surge on the cable's 5 V has nothing to stop it but the 4.7 kohm.
 - **Unverified:** the module's input levels for CAN_RX_R (the socket's block, not drawn).
-- **Unverified:** that the stop line does what the owner expects with the cable unplugged. By ISO table 7-2 an
-  unpowered far side makes RUN HIGH, which is "run"; the hardware timer that caught this on the channel board is cut.
+- **Fixed 2026-12-09:** as first drawn, an unpowered far side made RUN high, which is "run" (ISO table 7-2). RUN is
+  now gated with the isolator's channel C; `dual/check.py` part 7 works the four cases through the parts drawn.
+  **Still not covered:** a far-side supply between 1.7 and 2.25 V (outputs undetermined, table 7-2 note 1); the stop
+  wire held high with the 5 V wire broken (note 2: an input can weakly power the unpowered side); timing.
 - The footprints: not compared again.
 - Not simulated: the whole block.
 

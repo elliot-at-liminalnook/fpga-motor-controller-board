@@ -15,6 +15,12 @@
         or a supply input is joined to GND, +5V or +3V3; and the port-to-pin table in circuit.py's comment is the one
         the data gives. NOT covered: whether circuit.MODULE_IO is the module's real pinout (it is taken from a
         distributor's copy of Sipeed's specification), and which pad of a socket is pin 1.
+  7.    The stop line with the cable's side unpowered. The case that failed on 2026-12-09: the isolator's outputs
+        go HIGH when its input side has no power, and HIGH on the stop line meant "run". The four cases (far side
+        powered or not, stop line high or low) are worked through the parts as drawn, with the isolator's table
+        (SLLSER1H p29, table 7-2): RUN must be high in exactly one of them. As first drawn, two were high.
+        NOT covered: a far-side supply between 1.7 and 2.25 V, where the datasheet calls the outputs undetermined;
+        timing; and the isolator's table is typed here, not measured.
 
 What this does NOT check: that the circuit works, or is complete. It is not complete: the nets in circuit.WAITING
 have nothing driving them yet, and nothing here has been compared with ../channel/blocks.py's sums.
@@ -89,4 +95,32 @@ report(not power and len(circuit.MODULE_IO) == 75 and len(circuit.MODULE_IO) + s
 source = (HERE / "circuit.py").read_text()
 written = source[source.index("# TABLE-BEGIN\n") + len("# TABLE-BEGIN\n"):source.index("# TABLE-END")].splitlines()
 report(written == circuit.constraint_table(), f"the port-to-pin table in circuit.py's comment is the one the data gives ({len(written)} lines)")
+print("7. The stop line with the cable's side unpowered")
+by_ref = {ref: (lib.split(":")[1], pins_of) for _, ref, lib, _, _, pins_of, _, _ in circuit.PARTS}
+names = {ref: {name: by_ref[ref][1].get(number) for _, number, name, *_ in circuit.schlib.symbol_pins(circuit.symbol(lib), lib.split(":")[1])}
+         for _, ref, lib, *_ in circuit.PARTS}
+
+
+def run_level(far_powered, stop_wire_high):
+    """The level of the net RUN, worked from the parts: the isolator by its table, then whatever gates drive RUN."""
+    level = {"GND": 0, "+3V3": 1, "GND_F": 0}
+    iso = next(n for ref, n in names.items() if by_ref[ref][0] == "ISO7763DW")
+    level[iso["INB"]] = int(stop_wire_high)
+    for ch in "ABC":                                         # table 7-2: powered, the output follows the input; unpowered, HIGH
+        if iso["OUT" + ch]:
+            level[iso["OUT" + ch]] = level.get(iso["IN" + ch], 1) if far_powered else 1
+    for _ in range(4):                                       # the gates between the isolator and RUN, in any order
+        for ref, n in names.items():
+            kind = by_ref[ref][0]
+            if kind == "SN74LVC1G14" and n["A"] in level:
+                level[n["Y"]] = 1 - level[n["A"]]
+            elif kind == "SN74LVC1G08" and n["A"] in level and n["B"] in level:
+                level[n["Y"]] = level[n["A"]] & level[n["B"]]
+    return level.get("RUN")
+
+
+cases = {(far, stop): run_level(far, stop) for far in (True, False) for stop in (True, False)}
+report(cases == {(True, True): 1, (True, False): 0, (False, True): 0, (False, False): 0},
+       "RUN is high only with the far side powered AND the stop line high: " + ", ".join(
+           f"far side {'powered' if far else 'UNPOWERED'}, stop line {'high' if stop else 'low'}: RUN {'high' if v else 'low' if v == 0 else v}" for (far, stop), v in cases.items()))
 sys.exit(0 if ok else 1)

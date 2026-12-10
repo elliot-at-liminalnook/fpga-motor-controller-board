@@ -300,7 +300,8 @@ for _n in CHANNELS:
 # ONE WATCHDOG for the board (as ../channel/circuit.py: SN74LVC1G123, 10 kohm and 100 nF, 1.0 to 1.1 ms). The FPGA
 # changes WDT_KICK when a current-loop sum of channel 1 has finished and again when one of channel 2 has, in turn
 # (fpga/dual/rtl/dual_top.v), so the kicks stop if either loop stops.
-# SYS_OK = the watchdog is fed AND the stop line says run. RUN comes across the isolator (the CAN block, below).
+# SYS_OK = the watchdog is fed AND the stop line says run. RUN comes across the isolator (the CAN block, below), and is
+# high only while the cable's side of the isolator has power as well.
 # CUT against the old board: the "logic side lost for 15 ms" timer. The FPGA's own time-out on the command link (10 ms
 # without a heartbeat: fpga/trial/rtl/safety.v) and the stop line cover it. Design decision (../decisions.md, 36).
 part("system", "U", "channel:SN74LVC1G123", "SN74LVC1G123DCTR", FP["gate8"], datasheet=DS["SN74LVC1G123"], note="watchdog",
@@ -327,15 +328,29 @@ C("system", "100n", "+3V3", "GND", note="may-run gate decoupling")
 #   CAN_TX   high is "recessive" (the bus left alone). So a module that is loading, blank or unplugged, whose pin is
 #            open, leaves the bus alone without a pull resistor of ours.
 #   CAN_RX   high is recessive: with the far side dead the FPGA sees a quiet bus.
-#   RUN      high is "run". It goes straight to the may-run gate above, not through the FPGA.
-# WHAT THAT MEANS FOR THE STOP LINE, and it is the old board's behaviour too: a cable that is unplugged takes the far
-# side's 5 V away with it, and the isolator's output then goes HIGH, which reads as "run". The stop line stops the
-# bridge only while the far side has power. The old board had a second isolator channel and a 15 ms timer to catch
-# "far side lost" in hardware; that is cut here (../decisions.md, 36 b), and what is left is the FPGA's own time-out on
-# the command link (10 ms without a heartbeat), which is not hardware. NOT CHECKED by anything in this folder.
-# THREE DIFFERENCES from the old board, all because of that cut and of what the FPGA design has pins for:
-#   - channel C carried "far side lost". Its input is now tied to the far side's ground like the other unused inputs
-#     and its output is left open. No reference, design decision.
+#   RUN_ISO  high is "run". It goes to the may-run gate above through the far-side gate (below), not through the FPGA.
+# THE STOP LINE WHEN THE FAR SIDE HAS NO POWER (fixed on 2026-12-09, after a review). A cable that is unplugged, or whose
+# 5 V wire is broken, leaves the far side without power, and every output of this isolator then goes HIGH (ISO p29,
+# table 7-2, "Default mode: when VCCI is unpowered"). For the stop line HIGH is "run": as first drawn here, pulling
+# the cable out READ AS "RUN". The fix uses the isolator's third channel towards the battery side, C:
+#   - its input (INC) is tied to the far side's ground. While the far side has power the output follows it: LOW.
+#     When the far side has none the output goes to its default: HIGH. So OUTC is "far side lost": FAR_LOST.
+#   - a Schmitt inverter (SN74LVC1G14) makes FAR_OK from it, and an AND gate (SN74LVC1G08) makes
+#     RUN = RUN_ISO AND FAR_OK, where RUN_ISO is the stop line as it leaves the isolator.
+#   RUN, the net the may-run gate above reads, is now high only if the far side has power AND the stop line is high.
+#   The two gates are at the end of this file ("the stop line's far-side gate") so that no other part is renamed.
+# The isolator is NOT changed for its F version, whose outputs default LOW: that would also make the CAN driver's
+# TXD low, which is "dominant", whenever the battery side is off, and hold the whole bus (the chip gives up only
+# after 1.2 to 4.0 ms each time: CAN p8).
+# WHAT THIS COSTS IN BEHAVIOUR: losing the cable now turns BOTH gate drivers off at once, through SYS_OK. The motors
+# coast; there is no ramp down. The old board waited 15 ms first so that its FPGA could ramp down; that timer stays
+# cut (../decisions.md, 36 b, which this fix goes against in part: for the owner to confirm).
+# NOT COVERED: while the far side's supply is between 1.7 and 2.25 V the outputs are "undetermined" (ISO p29, note 1),
+# so a cable's 5 V that sags to there, and no lower, may read as either. And "a strongly driven input signal can weakly
+# power the floating VCC" (note 2): the stop wire held high with the 5 V wire broken feeds the input only through
+# 4.7 kohm, which is not strong, but what the far side's supply then sits at has not been worked out.
+# NOT CHECKED BY SIMULATION: the rig drives RUN itself. check.py, part 7, works the four cases through the parts drawn.
+# TWO DIFFERENCES from the old board, because of what the FPGA design has pins for:
 #   - RUN is not also taken to the FPGA (fpga/dual/rtl/dual_top.v has no pin for it), so its 1 kohm is gone.
 #   - CAN_RX keeps its 1 kohm into the module (CAN_RX_R is the socket's net). On the old board it limited the current
 #     into an FPGA pin whose supply came up later than the isolator's. NOT VERIFIED for this module: whether its pins
@@ -343,7 +358,7 @@ C("system", "100n", "+3V3", "GND", note="may-run gate decoupling")
 # 100 nF on each supply pin (ISO p31, p34).
 part("can", "U", "Isolator:ISO7763DW", "ISO7763DW", FP["iso"], datasheet=DS["ISO776x"], note="the isolator",
      by_name={"Vcc1": "+5V_F", "GND1": "GND_F", "INA": "CAN_RX_F", "INB": "RUN_F", "INC": "GND_F", "OUTD": "CAN_TX_F", "OUTE": None, "OUTF": None,
-              "Vcc2": "+3V3", "GND2": "GND", "OUTA": "CAN_RX", "OUTB": "RUN", "OUTC": None, "IND": "CAN_TX", "INE": "GND", "INF": "GND"})
+              "Vcc2": "+3V3", "GND2": "GND", "OUTA": "CAN_RX", "OUTB": "RUN_ISO", "OUTC": "FAR_LOST", "IND": "CAN_TX", "INE": "GND", "INF": "GND"})
 C("can", "100n", "+5V_F", "GND_F", note="isolator decoupling, far side")
 C("can", "100n", "+3V3", "GND", note="isolator decoupling, battery side")
 R("can", "1k", "CAN_RX", "CAN_RX_R", note="into the module: CAN_RX")
@@ -748,6 +763,21 @@ C("socket", "100n", "+5V", "GND", note="module 5 V supply, 100n")
 # sense. The order of the header's pins is ours: no reference, design decision. No resistor on TCK yet (see 3. above).
 part("socket", "J", "Connector_Generic:Conn_01x06", "JTAG", FP["hdr6"], note="programming header",
      by_number={"1": "+3V3", "2": "GND", "3": "JTAG_TCK", "4": "JTAG_TDO", "5": "JTAG_TDI", "6": "JTAG_TMS"})
+
+# ---------------------------------------------------------------- the stop line's far-side gate (2026-12-09; see block 7)
+# RUN = RUN_ISO AND NOT FAR_LOST. Both parts are already used on this board, on the battery side's 3.3 V.
+#   SN74LVC1G14DBVR (SCES218AA p3): 1 N.C., 2 A, 3 GND, 4 Y, 5 VCC. A Schmitt input: at 3 V it switches high between
+#     1.5 and 1.87 V and low between 0.84 and 1.16 V (p7). The isolator's output is 3.0 V or more high and 0.3 V or less
+#     low at 2 mA, on 3.3 V (ISO p15). Its own output is VCC - 0.1 V at 100 uA (p7).
+#   SN74LVC1G08DBVR (SCES217AA p3): 1 A, 2 B, 3 GND, 4 Y, 5 VCC. High from 2 V, low to 0.8 V, at 3 to 3.6 V (p5).
+# 100 nF at each: as every other gate here. Their supply current, 10 uA each (the load sum's logic row), is within
+# the rounding of the 3.3 V sum and is not added to it.
+part("can", "U", "channel:SN74LVC1G14", "SN74LVC1G14DBVR", FP["sot5"], datasheet=DS["SN74LVC1G14"], note="far side lost, inverter",
+     by_name={"A": "FAR_LOST", "Y": "FAR_OK", "VCC": "+3V3", "GND": "GND", "N.C.": None})
+C("can", "100n", "+3V3", "GND", note="far-side inverter decoupling")
+part("can", "U", "channel:SN74LVC1G08", "SN74LVC1G08DBVR", FP["sot5"], datasheet=DS["SN74LVC1G08"], note="stop line AND far side has power",
+     by_name={"A": "RUN_ISO", "B": "FAR_OK", "Y": "RUN", "VCC": "+3V3", "GND": "GND"})
+C("can", "100n", "+3V3", "GND", note="far-side gate decoupling")
 
 # Nets ERC cannot see a driver for. VBUS and GND will come from the entry block. The far side's 5 V and ground come in
 # on the CAN cable. +12V, +5V and +3V3 each leave their regulator through a coil, which ERC does not see through.
