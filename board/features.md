@@ -117,7 +117,7 @@ checks that the two channels are the same circuit and share no net of their own.
 |---|---|---|
 | 1. Each channel's half-bridges, gate driver, amplifiers, filters, converters, trip gates | **yes, 2026-12-09: schematic and simulation** (`sim/14_closed_loop`). 285 parts and 175 nets with blocks 5 and 6 | The filter settings now come from the converter's own pins. The pull resistors for a loading module are the old FPGA's values: not verified for this one |
 | 2. The module's socket, its supply, its programming header | no | Needs the connector's datasheet and footprint, and the module's current |
-| 3. Supplies (12 V, 5 V, 3.3 V) | no | The old ones were sized for the old FPGA |
+| 3. Supplies (12 V, 5 V, 3.3 V) | **yes, 2026-12-09: schematic only**. 30 parts and 12 nets: 374 parts and 228 nets with it | A copy of the channel board's three regulators, each IC pin read again (`datasheet-log.md`, "The two-channel board: the supplies"); its 1.1 V, 2.5 V and USB switch-over are not copied. Loads, added up by hand in `dual/circuit.py` and again by `dual/check.py` part 5, with both encoder cables shorted: 3.3 V 140 mA of 2 A, 5 V 1.53 A of 3 A, 12 V 0.75 A of 1 A. **The module's current is assumed** (200 mA at 5 V, 50 mA at 3.3 V: the old board's figures for a different FPGA), because Sipeed's specification gives none. 85 % efficiency is an allowance. **Not simulated** |
 | 4. Battery entry: fuse, switch | no | |
 | 5. Trip comparators (overcurrent, over-voltage) for each channel | **yes, 2026-12-09: schematic and simulation** | Kept by the owner, 2026-12-09. The overcurrent trip is exercised in simulation; the over-voltage trip is drawn and modelled but no run reaches it |
 | 6. Enable chain and watchdog | **yes, 2026-12-09: schematic and simulation** | One enable per channel, one watchdog and one stop line for the board (`decisions.md`, 36) |
@@ -138,6 +138,13 @@ three module pins for each motor (A, B, Z), six in all, and a 5 V supply that bl
 for each port if an encoder shorts, and whatever the chosen encoders draw, which is not known. A motor whose
 thermistor is not in its encoder's cable needs the two joined into one plug. 42 nets wait, were 37: the six encoder
 wires to the module and the 5 V are new, and the two thermistor inputs no longer wait.
+
+What block 3 (the supplies) costs the board: 30 parts (three regulator chips, three coils, the largest parts of the block,
+eight resistors, sixteen capacitors, six of them in the large 1210 size), and up to 10.6 W taken from the battery
+when both encoder cables are shorted (about 3 W with two encoders at a guessed 50 mA each). The 12 V rail is the
+tight one: its coil current peaks at 1.00 A against a limit that may be as low as 1.25 A, so there is 0.25 A to
+spare and no more. The 3.3 V regulator is fourteen times larger than its load; it is kept because it is the part
+already drawn and read. 41 nets wait, were 42: the 5 V no longer waits.
 
 What the simulation of 2026-12-09 cost the board: twelve 100 kΩ resistors, one across each filter switch, so that
 changing a filter setting does not trip the bridge (`sim/14_closed_loop/README.md`, finding 1). 285 parts, were 273.

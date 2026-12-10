@@ -3,13 +3,13 @@
 Decided by the owner on 2026-12-09 (../features.md, "the board is cut down"). This file is being written one
 block at a time; ../channel/circuit.py stays as it was, as the full single-channel board the parts were proven on.
 
-DRAWN SO FAR (blocks 1, 5, 6, 7 and 8): CAN and the stop line with their isolator (block 7) and each channel's
-encoder port (block 8), both at the end; and what each channel keeps unchanged from ../channel/circuit.py: the three half-bridges, the
+DRAWN SO FAR (blocks 1, 3, 5, 6, 7 and 8): CAN and the stop line with their isolator (block 7), each channel's
+encoder port (block 8) and the supplies (block 3), all three at the end; and what each channel keeps unchanged from ../channel/circuit.py: the three half-bridges, the
 gate driver, the current amplifiers, the filters and the two converters, and the gates that take the six switch
 commands low on a trip. Every sentence of reasoning and every datasheet page for these is in ../channel/circuit.py
 and ../datasheet-log.md and is not repeated here; only what DIFFERS is explained.
 
-NOT DRAWN YET, so this is not a circuit that can work: the module's socket, the supplies, the battery entry (fuse
+NOT DRAWN YET, so this is not a circuit that can work: the module's socket and the battery entry (fuse
 and switch). The nets that
 wait for them are listed in WAITING at the end.
 
@@ -39,6 +39,10 @@ DS = {
     "ESD2CAN24": "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf", "JST-GH": "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf",
     # block 8 (the encoder ports): ../datasheet-log.md, "The two-channel board: the encoder ports".
     "AM26LV32E": "https://www.ti.com/lit/ds/symlink/am26lv32e.pdf", "TPS2553": "https://www.ti.com/lit/ds/symlink/tps2553.pdf",
+    # block 3 (the supplies): ../datasheet-log.md, "The two-channel board: the supplies".
+    "LM5164": "https://www.ti.com/lit/ds/symlink/lm5164.pdf", "TPS62933": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
+    "TLV62569": "https://www.ti.com/lit/ds/symlink/tlv62569.pdf", "SRN8040TA": "https://www.bourns.com/docs/product-datasheets/srn8040ta.pdf",
+    "SRP7028A": "https://www.bourns.com/docs/product-datasheets/srp7028a.pdf", "SRP4020TA": "https://www.bourns.com/docs/product-datasheets/srp4020ta.pdf",
 }
 FP = {
     "R": "Resistor_SMD:R_0603_1608Metric", "C": "Capacitor_SMD:C_0603_1608Metric", "C0805": "Capacitor_SMD:C_0805_2012Metric",
@@ -53,6 +57,9 @@ FP = {
     # block 8 (the encoder ports): likewise
     "gh10": "Connector_JST:JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertical", "pw16": "channel:TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm",
     "sot6": "channel:TI_DBV0006A_SOT-23-6", "jumper": "Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm",
+    # block 3 (the supplies): likewise
+    "dda": "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm", "drl": "channel:TI_DRL0008A_SOT-5X3-8_1.2x2.1mm_P0.5mm", "ddc": "channel:TI_DDC0006A_SOT-23-6_Thin",
+    "L": "Inductor_SMD:L_Bourns_SRN8040TA", "srp7028": "Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm", "srp4020": "channel:L_Bourns_SRP4020TA_4.45x4.06mm",
 }
 # Pin types ERC should assume where the pin table's are not enough (as ../channel/circuit.py; one difference).
 SPECIAL = {
@@ -64,6 +71,8 @@ SPECIAL = {
     "Shunt_Kelvin": {}, "INA240": {}, "SN74LVC2G08": {}, "LM339LV": {f"OUT{i}": "od" for i in range(1, 5)},
     "SN74LVC1G14": {}, "SN74LVC1G74": {}, "SN74LVC1G08": {}, "SN74LVC1G123": {}, "TCAN1044AV": {}, "ESD2CAN24": {},
     "AM26LV32E": {}, "TPS2553": {},
+    "LM5164": {"SW": "passive", "BST": "passive", "RON": "passive", "PGOOD": "od"}, "TPS62933": {"SW": "passive", "BST": "passive", "SS": "passive", "RT": "passive"},
+    "TLV62569": {"SW": "passive", "PG": "od"},
 }
 SYMBOLS = {}
 
@@ -431,9 +440,123 @@ def encoder_port(n):
 for _n in CHANNELS:
     encoder_port(_n)
 
-# Nets ERC cannot see a driver for. VBUS, GND and +3V3 will come from the entry and supply blocks. The far side's 5 V and
-# ground come in on the CAN cable. +5V is the board's own 5 V, for the encoders: it will come from the supply block.
-POWER_FLAGS = ["VBUS", "GND", "+3V3", "+5V", "+5V_F", "GND_F"] + [f"M{n}_+3V3_ADC" for n in CHANNELS]
+# ---------------------------------------------------------------- block 3: the supplies
+# From the battery's bus to the two rails the board uses, in three steps, each a "buck" regulator (a switch and a coil
+# that turn a higher voltage into a lower one with little loss):   VBUS -> 12 V -> 5 V -> 3.3 V.
+# A COPY of ../channel/circuit.py's "the supplies": the same three regulators, coils and values. Every IC pin was read
+# again from the maker's PDF on 2026-12-09: ../datasheet-log.md, "The two-channel board: the supplies (block 3)".
+#   BK12 = TI LM5164, SNVSAU4D     BK5 = TI TPS62933, SLUSEA4D     BK3 = TI TLV62569, SLVSDG1C
+#   SRN, SRP70, SRP40 = Bourns SRN8040TA, SRP7028A, SRP4020TA
+# CUT against the old board: the 1.1 V and 2.5 V regulators (the old FPGA's own rails: the module makes its own from
+# 5 V), and the switch-over to a USB cable's 5 V (this board has no USB socket). So the 5 V regulator's coil feeds the
+# 5 V rail directly, and the 3.3 V regulator's "power good" output, which used to start the other two, is left open
+# (allowed: BK3 p3).
+# 12 V IS ONLY A STEP ON THE WAY: nothing on this board uses it. It is there because the 5 V regulator takes 30 V at
+# most (BK5 p6) and the one that takes the bus gives 1 A at most (BK12 p1), too little at 5 V for the load below.
+#
+# THE LOADS, BY HAND (check.py, part 5, adds the same rows up again from LOADS below and fails if a rail is over).
+# Every figure is the datasheet's MOST where it gives one. "Allowance" and "ASSUMED" rows have no datasheet behind them.
+#   3.3 V, for EACH channel:                                                        mA
+#     3 current amplifiers, 2.6 each (INA240 p5)                                    7.8
+#     2 converters, 0.60 analog + 0.56 digital each (ADS7038 p6)                    2.3
+#     2 comparator packages, 4 x 0.05 each (LM339LV p8)                             0.4
+#     the encoder receiver (AM26LV32E p5)                                          17.0
+#     13 logic packages at 0.01, and 6 filter switches whose control input is
+#       not at a rail, 0.5 more each (the logic datasheets' ICC and delta-ICC)      3.1
+#     pull resistors and dividers, each at its worst, by Ohm's law                  8.9
+#     the gate driver's VREF pin: allowance, NOT READ (DRV8353 gives no figure)     1.0
+#                                                                         a channel 40.6,  two: 81.1
+#   3.3 V, the board's own:
+#     the isolator's battery side, inputs low (ISO p16)                             8.4
+#     watchdog (SN74LVC1G123 p5: 0.28 working) and its 10 kohm, may-run gate        0.6
+#     the module's I/O banks: ASSUMED, the old board's allowance for its FPGA      50.0
+#                                                                3.3 V in all:    140 mA.  Regulator: 2 A (BK3 p1, p8)
+#   5 V:
+#     2 encoder ports, each at its switch's limit, 610 mA at most (block 8)      1220
+#     the module: ASSUMED. Sipeed's specification gives no current ("depends on
+#       actual operating conditions", section 1.2). The old board's figure for
+#       its own FPGA's core and auxiliary rails, 0.69 W, at 85 %: 163 mA; taken as 200
+#     the 3.3 V regulator: 140 mA x 3.3 V / 85 % / 5 V                            109
+#                                                                  5 V in all:   1529 mA.  Regulator: 3 A (BK5 p3)
+#   12 V:  the 5 V regulator: 1.529 A x 5 V / 85 % / 12 V                         750 mA.  Regulator: 1 A (BK12 p1)
+#   From the bus at 50.4 V: 0.75 A x 12 V / 85 % = 10.6 W, 0.21 A. All of this is with BOTH encoder cables shorted.
+#   With two encoders drawing 50 mA each (a guess: none is chosen) the 5 V rail carries 0.41 A and the 12 V rail 0.2 A.
+#   85 % for each regulator is an ALLOWANCE: no efficiency curve was read at these loads.
+# THE PEAKS, which are what a regulator's limit and a coil's rating are about. A buck's coil current rises and falls
+# around the load current by half its "ripple" each way: ripple = Vout x (1 - Vout / Vin) / (frequency x inductance).
+#   12 V: 12 x (1 - 12/75) / (300 kHz x 68 uH) = 0.49 A at 75 V in (more than this board's bus reaches: it trips at
+#         60.3 V). Peak 0.75 + 0.25 = 1.00 A. The regulator's limit is 1.25 A at least (BK12 p6); the coil carries
+#         1.65 A and saturates at 1.75 A (SRN p1). So 0.75 A fits, with 0.25 A to spare. THIS IS THE TIGHT RAIL: at
+#         the regulator's headline 1 A the peak would touch its lowest limit, so 1 A is not to be planned on.
+#         Its shortest on-time, at 75 V: 100 kohm / (75 V x 2.5) = 0.53 us (BK12 p12 eq. 11), over the 50 ns least (p4).
+#   5 V:  5 x (1 - 5/12) / (500 kHz x 6.8 uH) = 0.86 A. Peak 1.53 + 0.43 = 1.96 A. Limit 4.2 A at least (BK5 p6);
+#         coil 4.5 A, saturates at 8 A (SRP70 p1).
+#   3.3 V: 3.3 x (1 - 3.3/5) / (1.5 MHz x 2.2 uH) = 0.34 A. Peak 0.14 + 0.17 = 0.31 A. Limit 3 A at least (BK3 p5);
+#         coil 4.0 A, saturates at 6.0 A (SRP40 p1). This regulator is far larger than the
+#         load: kept because it is the part already proven, not because the load needs it.
+# NOT CHECKED: how hot the 12 V regulator runs at 0.75 A from 50 V; the rails' order at power-up and whether the module
+# minds; the regulators' behaviour into the encoder switches' limit.
+LOADS = {       # (what, how many, mA each, where the figure comes from). check.py part 5 counts the parts and adds these up.
+    "+3V3": [("INA240", 6, 2.6, "INA240 p5"), ("ADS7038", 4, 1.16, "ADS7038 p6"), ("LM339LV", 4, 0.2, "LM339LV p8"), ("AM26LV32E", 2, 17.0, "AM26LV32E p5"),
+             ("logic packages, a channel's", 2, 3.13, "ICC 10 uA x 13, delta-ICC 500 uA x 6"), ("pull resistors and dividers, a channel's", 2, 8.9, "by hand"),
+             ("DRV8353RS", 2, 1.0, "allowance, not read"), ("ISO7763DW", 1, 8.4, "ISO7763 p16"), ("watchdog and may-run gate", 1, 0.6, "SN74LVC1G123 p5, by hand"),
+             ("the module's I/O banks", 1, 50.0, "ASSUMED")],
+    "+5V": [("TPS2553", 2, 610.0, "TPS2553 p16 eq. 1"), ("the module", 1, 200.0, "ASSUMED")],
+}
+EFFICIENCY = 0.85       # allowance
+RATED = {"+3V3": 2000.0, "+5V": 3000.0, "+12V": 1000.0}       # mA: BK3 p1, BK5 p3, BK12 p1
+PEAK_LIMIT_12V = 1250.0       # mA, the 12 V regulator's peak limit at least (BK12 p6)
+
+# 12 V: TI LM5164DDAR, 6 to 100 V in, 1 A (BK12 p1, p4; pins p3). The values are TI's own 12 V design (BK12 p16 figure
+# 7-1, p17 table 7-1) at 300 kHz: RON 100 kohm (p12 eq. 12, p17), feedback 453 kohm over 49.9 kohm on its 1.2 V
+# reference (p5: 12.09 V), ripple injection 453 kohm and 3.3 nF with 56 pF to FB (p19), 2.2 nF from BST to SW (p3).
+# Coil 68 uH, TI's value, on a Bourns SRN8040TA-680M. EN/UVLO joined to VIN (allowed: p14; rated 100 V, p4): on
+# whenever the bus is. PGOOD open. Input and output capacitors: the old board's values.
+part("supply", "U", "channel:LM5164", "LM5164DDAR", FP["dda"], datasheet=DS["LM5164"], note="12 V regulator",
+     by_name={"VIN": "VBUS", "EN/UVLO": "VBUS", "GND": "GND", "EP": "GND", "RON": "BK12_RON", "FB": "BK12_FB", "BST": "BK12_BST", "SW": "BK12_SW", "PGOOD": None})
+for _i in range(2):
+    C("supply", "2.2u 100V X7R", "VBUS", "GND", FP["C1210"], note=f"12 V regulator input, {_i + 1} of 2")
+R("supply", "100k", "BK12_RON", "GND", note="12 V regulator on-time")
+C("supply", "2.2n 50V", "BK12_BST", "BK12_SW", note="12 V regulator boot capacitor")
+part("supply", "L", "Device:L", "SRN8040TA-680M 68u 1.65A", FP["L"], by_number={"1": "BK12_SW", "2": "+12V"}, datasheet=DS["SRN8040TA"], note="12 V regulator inductor")
+R("supply", "453k", "+12V", "BK12_FB", note="12 V feedback, upper")
+R("supply", "49.9k", "BK12_FB", "GND", note="12 V feedback, lower")
+R("supply", "453k", "BK12_SW", "BK12_RA", note="12 V ripple injection, resistor")
+C("supply", "3.3n", "BK12_RA", "+12V", note="12 V ripple injection, capacitor")
+C("supply", "56p C0G", "BK12_RA", "BK12_FB", note="12 V ripple injection, coupling")
+for _i in range(2):
+    C("supply", "22u 25V X7R", "+12V", "GND", FP["C1210"], note=f"12 V output, {_i + 1} of 2")
+# 5 V: TI TPS62933DRLR, 3.8 to 30 V in, 3 A (BK5 p1, p3, p6; pins p3 and p4). 500 kHz with RT open (p3); EN open: enabled
+# (p3). Feedback 53.6 kohm over 10.2 kohm on its 0.8 V reference: 5.004 V (TI's own 5 V example, p28, p29). 6.8 uH (p31)
+# on a Bourns SRP7028A-6R8M. 10 uF and 100 nF in (p32), 100 nF from BST to SW (p29), 33 nF soft start, about 5 ms (p29).
+# 2 x 22 uF out: the old board's value.
+part("supply", "U", "channel:TPS62933", "TPS62933DRLR", FP["drl"], datasheet=DS["TPS62933"], note="5 V regulator",
+     by_name={"VIN": "+12V", "EN": None, "RT": None, "GND": "GND", "SW": "BK5_SW", "BST": "BK5_BST", "SS": "BK5_SS", "FB": "BK5_FB"})
+C("supply", "10u 25V", "+12V", "GND", FP["C0805"], note="5 V regulator input, 10u")
+C("supply", "100n 25V", "+12V", "GND", note="5 V regulator input, 100n")
+C("supply", "100n", "BK5_BST", "BK5_SW", note="5 V regulator boot capacitor")
+C("supply", "33n", "BK5_SS", "GND", note="5 V regulator soft start")
+part("supply", "L", "Device:L", "SRP7028A-6R8M 6.8u 4.5A", FP["srp7028"], by_number={"1": "BK5_SW", "2": "+5V"}, datasheet=DS["SRP7028A"], note="5 V regulator inductor")
+R("supply", "53.6k", "+5V", "BK5_FB", note="5 V feedback, upper")
+R("supply", "10.2k", "BK5_FB", "GND", note="5 V feedback, lower")
+for _i in range(2):
+    C("supply", "22u 10V", "+5V", "GND", FP["C1210"], note=f"5 V output, {_i + 1} of 2")
+# 3.3 V: TI TLV62569PDDCR, 2.5 to 5.5 V in, 2 A, 1.5 MHz (BK3 p1, p4; pins p3). Feedback 453 kohm over 100 kohm on its
+# 0.6 V reference: 3.318 V (p4; p9 eq. 2), with 6.8 pF across the upper resistor (p9). 2.2 uH and 10 uF (p8; p9 table
+# 4) on a Bourns SRP4020TA-2R2M; 4.7 uF in (p10). EN to the 5 V rail (it may not be left open: p3; rated 6 V): the
+# 3.3 V starts when the 5 V does.
+part("supply", "U", "channel:TLV62569", "TLV62569PDDCR", FP["ddc"], datasheet=DS["TLV62569"], note="3.3 V regulator",
+     by_name={"VIN": "+5V", "EN": "+5V", "GND": "GND", "SW": "BK33_SW", "FB": "BK33_FB", "PG": None})
+C("supply", "4.7u 10V", "+5V", "GND", FP["C0805"], note="3.3 V regulator input")
+part("supply", "L", "Device:L", "SRP4020TA-2R2M 2.2u 4A", FP["srp4020"], by_number={"1": "BK33_SW", "2": "+3V3"}, datasheet=DS["SRP4020TA"], note="3.3 V regulator inductor")
+R("supply", "453k", "+3V3", "BK33_FB", note="3.3 V feedback, upper")
+R("supply", "100k", "BK33_FB", "GND", note="3.3 V feedback, lower")
+C("supply", "6.8p C0G", "+3V3", "BK33_FB", note="3.3 V feedback, feed-forward")
+C("supply", "10u 6.3V", "+3V3", "GND", FP["C0805"], note="3.3 V regulator output")
+
+# Nets ERC cannot see a driver for. VBUS and GND will come from the entry block. The far side's 5 V and ground come in
+# on the CAN cable. +12V, +5V and +3V3 each leave their regulator through a coil, which ERC does not see through.
+POWER_FLAGS = ["VBUS", "GND", "+3V3", "+5V", "+12V", "+5V_F", "GND_F"] + [f"M{n}_+3V3_ADC" for n in CHANNELS]
 
 # THE NETS THAT WAIT FOR A BLOCK NOT DRAWN YET, for each channel. Until they are joined, ERC reports each input among them
 # as not driven: schematic.py counts exactly these and fails on any other.
@@ -444,6 +567,6 @@ WAITING = {
 }
 # The board's own nets, not a channel's. RUN no longer waits: the isolator drives it. CAN_TX and CAN_RX_R are the CAN
 # block's two wires to the module.
-# +5V is counted here because the encoder ports are its only user so far. VBUS, GND and +3V3 wait for the entry and
-# the supplies too and are NOT counted: they never were.
-WAITING_BOARD = {"the module's socket": ["WDT_KICK", "CAN_TX", "CAN_RX_R"], "the supplies": ["+5V"]}
+# VBUS and GND wait for the battery entry and are NOT counted: they never were. (+5V waited for the supplies until
+# block 3 was drawn.)
+WAITING_BOARD = {"the module's socket": ["WDT_KICK", "CAN_TX", "CAN_RX_R"]}

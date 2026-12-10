@@ -1123,3 +1123,112 @@ is chosen, so its current and its output levels are not known); and how the bloc
   to 16 were not read through.
 - The footprints: not compared again.
 - Not simulated: the whole block. In `sim/14_closed_loop` the encoder goes straight to the FPGA's pins.
+
+## The two-channel board: the supplies (block 3, added 2026-12-09)
+
+`dual/circuit.py`, group "supply": the channel board's 12 V, 5 V and 3.3 V regulators, copied with their values. Its
+1.1 V and 2.5 V regulators and its switch-over to USB power are not copied (the module makes its own rails; there is
+no USB socket). Each file was downloaded again from its maker's site on 2026-12-09 and every IC pin below was read
+from it again. The load on each rail is added up by hand in `dual/circuit.py` and again by `dual/check.py`, part 5.
+
+What this section does not cover: the footprints (the channel board's, not compared again); heat; the order the rails
+come up in; and how the regulators behave. Nothing of this block is simulated.
+
+### Documents
+
+| Short name | Part | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| BK12 | TI LM5164 | SNVSAU4D | D, February 2026 | cce03619fbe13951 (the same file as above: the hash matches) | ti.com/lit/ds/symlink/lm5164.pdf |
+| BK5 | TI TPS62933 | SLUSEA4D | D, August 2022 | 16ec2eac43c7374e (matches) | ti.com/lit/ds/symlink/tps62933.pdf |
+| BK3 | TI TLV62569 | SLVSDG1C | C, October 2017 | 1ba6f55dfe678d06 (matches) | ti.com/lit/ds/symlink/tlv62569.pdf |
+| SRN | Bourns SRN8040TA | its datasheet | as downloaded | 77ebfdb7695a8c99 (matches) | bourns.com/docs/product-datasheets/srn8040ta.pdf |
+| SRP70 | Bourns SRP7028A | its datasheet | as downloaded | 64bc2dfa9faf2ade (matches) | bourns.com/docs/product-datasheets/srp7028a.pdf |
+| SRP40 | Bourns SRP4020TA | its datasheet | as downloaded | 601b2bd60f01531d (matches) | bourns.com/docs/product-datasheets/srp4020ta.pdf |
+| | TI SN74LVC2G08, SN74LVC1G14, SN74LVC1G74, SN74LVC1G08 | their datasheets | as downloaded | 75dff6a7b9ba9888, 744dfc4231654ba6, e46a5a867fec7422, 627e4419b28215e0 | ti.com/lit/ds/symlink/. Read for one row each: ICC 10 µA, and 500 µA more for an input that is not at a rail (pages 6, 7, 7, 6) |
+
+### Connections, pin by pin
+
+**LM5164DDAR, "12 V regulator"** (BK12 page 3: figure 4-1, table 4-1)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | GND | GND | Ground connection for internal circuits | p3 |
+| 2 | VIN | VBUS | Regulator supply input. 6 to 100 V. 2 x 2.2 µF 100 V beside it (the channel board's value; TI's figure shows 2.2 µF) | p3; p4; p1 |
+| 3 | EN/UVLO | VBUS | Starts above 1.5 V. May be joined to VIN ("or connect directly to VIN"); rated 100 V | p3; p14; p4 |
+| 4 | RON | BK12_RON, 100 kΩ to ground | Sets the on-time. RON (kΩ) = VOUT x 2500 / frequency (kHz): 300 kHz. On-time (µs) = RON / (VIN x 2.5): 0.53 µs at 75 V; 50 ns at least | p3; p12 eq. 11, 12; p17; p4 |
+| 5 | FB | BK12_FB: 453 kΩ from +12V, 49.9 kΩ to ground | Feedback input; regulates at 1.181 / 1.2 / 1.218 V: 12.09 V | p3; p5; p16, p17 |
+| 6 | PGOOD | open | Open-drain power good. Not used | p3 |
+| 7 | BST | BK12_BST, 2.2 nF to SW | "Required to connect a high-quality 2.2nF 50V X7R ceramic capacitor between BST and SW" | p3 |
+| 8 | SW | BK12_SW, to the 68 µH coil | Switching node | p3 |
+| pad | EP | GND | No internal connection; connect to the GND pin | p3 |
+| | | 453 kΩ from SW, 3.3 nF to +12V, 56 pF to FB | TI's 12 V, 1 A, 300 kHz design: RA 453 kΩ, CA 3.3 nF, CB 56 pF, LO 68 µH | p16 figure 7-1; p17 table 7-1; p19 |
+
+Ratings read: 1 A out (p1). Peak current limit 1.25 / 1.5 / 1.75 A; valley limit 0.95 A at least (p6).
+
+**TPS62933DRLR, "5 V regulator"** (BK5 page 3: figure 7-1; table 7-1 on pages 3 and 4)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | RT | open | "Float for 500 kHz" | p3 |
+| 2 | EN | open | "Driving EN high or leaving this pin floating enables the converter". 6 V at most, so it is not joined to the 12 V | p3; p5 |
+| 3 | VIN | +12V | 3.8 to 30 V. 10 µF and 0.1 µF beside it | p3; p6; p32 |
+| 4 | GND | GND | | p3 |
+| 5 | SW | BK5_SW, to the 6.8 µH coil | | p3 |
+| 6 | BST | BK5_BST, 100 nF to SW | "A 0.1-µF ceramic capacitor must be connected between the BST to SW pins" | p3; p29 |
+| 7 | SS | BK5_SS, 33 nF to ground | Soft start. "Do not float"; 6.8 nF at least. 33 nF: about 5 ms | p4; p28, p29 |
+| 8 | FB | BK5_FB: 53.6 kΩ from +5V, 10.2 kΩ to ground | 0.8 V reference (788 to 812 mV): 5.004 V. TI's own example values | p4; p6; p28, p29 |
+
+Ratings read: the TPS62933 (no letter) is the 3 A part with the SS pin (p3, the comparison table). High-side current
+limit 4.2 A at least; low-side 2.9 A at least (p6, p7). TI's example coil is 6.8 µH (p31).
+
+**TLV62569PDDCR, "3.3 V regulator"** (BK3 page 3: the DDC drawing and the pin table, column SOT23-6)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | EN | +5V | "Logic high enables the device ... Do not leave floating". High from 1.2 V; 6 V at most | p3; p4 |
+| 2 | GND | GND | | p3 |
+| 3 | SW | BK33_SW, to the 2.2 µH coil | | p3 |
+| 4 | VIN | +5V | 2.5 to 5.5 V; 6 V at most. 4.7 µF beside it | p3; p4; p10 |
+| 5 | PG | open | Open-drain power good, the P version. "If it's not used, leave the pin floating" | p3 |
+| 6 | FB | BK33_FB: 453 kΩ from +3V3 with 6.8 pF across it, 100 kΩ to ground | 0.588 / 0.6 / 0.612 V: 3.318 V. 6.8 pF is recommended with a 100 kΩ lower resistor | p3; p4; p9 |
+
+Ratings read: 2 A out, 1.5 MHz typical (p1, p8). High-side current limit 3 A at least for this package (p5).
+2.2 µH with 10 µF is one of the combinations of table 4 (p9); TI's example uses the same pair (p8).
+
+**The coils** (page 1 of each): SRN8040TA-680M 68 µH, 1.65 A (heating), 1.75 A (saturation). SRP7028A-6R8M 6.8 µH,
+4.5 A, 8 A. SRP4020TA-2R2M 2.2 µH, 4.0 A, 6.0 A (in the text taken from that PDF the 6.0 runs into a drawing's
+dimension; it was read from the row by eye).
+
+### The loads' figures, and where each was read (the sum itself is in `dual/circuit.py`)
+
+| Load | Figure used | Page |
+|---|---|---|
+| INA240 | 2.6 mA at most over temperature (2.4 mA at 25 °C) | INA240 p5 |
+| ADS7038 | analog 0.60 mA at most at full rate (the 5 V row); digital 0.56 mA (the 5 V row, a typical figure: no most is given) | ADS7038 p6 |
+| LM339LV | 50 µA a comparator at most over temperature | LM339LV p8 |
+| AM26LV32E | 17 mA at most, no load | RX p5 |
+| ISO7763, one side at 3.3 V | 8.4 mA at most with its inputs low and steady; 6.6 mA at 1 Mbit/s | ISO p16 |
+| SN74LVC1G123 | 20 µA resting, 280 µA while timing, at 3 V | SN74LVC1G123 p5 |
+| Logic gates and switches | 10 µA each; 500 µA more for an input not at a rail | their pages 6 or 7 |
+| TPS2553 (the encoders) | 610 mA at most with 47.5 kΩ | LIM p16 eq. 1 |
+
+### No reference, design decision, allowance or assumption (block 3)
+
+- **Assumed: the module's current.** Sipeed's specification says only "Working Current: Depends on actual operating
+  conditions" (section 1.2). 200 mA at 5 V and 50 mA at 3.3 V for its I/O banks are the channel board's allowances
+  for a different FPGA. If the module draws more, the 12 V rail is the one that runs out.
+- **Allowance, not read:** 1 mA for each gate driver's VREF pin (the DRV8353 datasheet gives the pin's voltage range,
+  pages 10 and 11, and no current that was found).
+- **Allowance:** 85 % efficiency for each regulator. No efficiency curve was read at these loads.
+- The input and output capacitors of the 12 V and 5 V regulators are the channel board's values.
+- 12 V as a step on the way, used by nothing else.
+
+### Not read, or unverified (block 3)
+
+- **Unverified:** the 12 V regulator's temperature at 0.75 A from 50 V.
+- **Unverified:** the order the rails come up in, and whether the module or the isolator minds.
+- **Unverified:** what an encoder draws. The 5 V sum uses each port's limit (610 mA), which is the most it can be.
+- The pull resistors' 8.9 mA for a channel is a sum by Ohm's law with each at its worst; no script repeats it.
+- The footprints: not compared again.
+- Not simulated: the whole block. The simulated bus also lacks the 12 V regulator's two input capacitors and the
+  regulators' draw (`sim/14_closed_loop/netlist.py` says so).

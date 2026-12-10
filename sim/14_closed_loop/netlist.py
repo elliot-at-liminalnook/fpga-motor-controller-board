@@ -12,8 +12,10 @@ WHAT IS LEFT OUT, each counted and printed by run.py:
   - the gate driver's own supply pins and their capacitors (the driver is a behavioural model, not transistors);
   - pull resistors on a logic net that always has a driver in this simulation (the FPGA never lets go of a pin here);
   - whole blocks of the board that the rig stands in for (OUTSIDE, below): CAN and the stop line with their isolator,
-    and each channel's encoder port. The rig puts CAN frames and the encoders' signals straight on the FPGA's pins and
-    drives RUN itself, so nothing of those blocks is exercised.
+    each channel's encoder port, and the supplies. The rig puts CAN frames and the encoders' signals straight on the
+    FPGA's pins, drives RUN itself and has an ideal 3.3 V source, so nothing of those blocks is exercised. For the
+    supplies that also leaves out of the simulated bus the 12 V regulator's two 2.2 uF input capacitors (4.4 uF beside
+    39.6 uF of ceramics and 1.2 mF of bulk) and the regulators' own draw from the bus (about 0.2 A at most).
 WHAT IS ADDED, because it is not on the board: the battery and its lead, the motors, and a fault switch across two
 motor wires (the test rig). Their figures are in RIG below, each with where it comes from.
 """
@@ -66,7 +68,8 @@ RIG = {
 # Groups of circuit.PARTS that are left out whole, and what stands in for each. A part in one of these groups is NOT
 # simulated, whatever it is: say so wherever a result of this simulation is quoted for one of them.
 OUTSIDE = {"can": "CAN and the stop line, with their isolator (the rig drives RUN and the FPGA's CAN pin)",
-           **{f"encoder{n}": "the encoder ports and their supply (the rig drives the FPGA's encoder pins)" for n in circuit.CHANNELS}}
+           **{f"encoder{n}": "the encoder ports and their supply (the rig drives the FPGA's encoder pins)" for n in circuit.CHANNELS},
+           "supply": "the supplies (the rig has an ideal 3.3 V source)"}
 DRIVER_OWN = {"VGLS", "CPL", "CPH", "VCP", "DVDD", "BUCK_VCC"}        # the gate driver's own supply pins
 
 
