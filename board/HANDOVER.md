@@ -15,8 +15,91 @@ row numbers ("section 4, B4"; "S1-01") point inside this document.
 
 **In one paragraph.** The two-channel board is fully drawn and heavily checked on paper. Nothing of it has met
 hardware. The layout is about half done, the FPGA design still leaves two safety duties undone, and most of
-today's work is not committed to git. A first power-up is at least one finished layout, one owner's review, one
+today's work was not committed to git at 15:15. (Since 15:30 it is, in `f89fa19`, but not verified.) A first power-up is at least one finished layout, one owner's review, one
 board order and one parts order away. A motor turning is further still (section 1.3; section 5).
+
+**Added at about 15:50: what changed after this handover was assembled.** The rest of this summary describes the
+project at about 15:15 to 15:30. The points below come from files written between 15:25 and 15:45, with a few
+notes from files committed up to 16:06 (`f504dd4`; checked about 16:20). Nothing was run for them either.
+Section 1.4 lists each new file and what it recommends; Appendix B lists what the 16:20 pass corrected.
+
+- **Today's work is now committed, but not verified.** Commit `f89fa19` (15:30) saved the main checkout:
+  - the layout, the parts list, the bring-up plan and today's reviews;
+  - the host library and the FPGA tests;
+  - this handover;
+  - `fpga/dual/INTEGRATION-TODO.md`, the integration list, so it is no longer only in scratch.
+
+  Its message says it is "NOT a verified state".
+  - **The newer files are committed too** (checked about 16:17). Commits `4a33dfe` to `f504dd4` (15:53 to 16:06)
+    added `board/GUIDE.md`, `board/reviews/fmea-responses-2026-12-10.md`, the studies and wiring plans
+    (`board/studies/`), the drafted lesson corrections (`board/reviews/lesson-corrections/`) and the bring-up dry
+    run (`board/reviews/bringup-dryrun/`). The project copies of the studies, plans, dry run and correction notes
+    are byte-for-byte the same as their scratch copies (`cmp`). `git status` now shows only this file modified and
+    `.claude/` untracked.
+  - **Still only in the scratch folder:** Gowin's UG714 PDF
+    (`/tmp/claude-1000/s/375823816851/scratchpad/dl_ug714/UG714E.pdf`), and a few working files the new material
+    points to (5.0 lists them).
+  - **Maybe not pushed:** git's local copy of the remote branch (`origin/mkvi-features-9xjqow`, `db853d3`) is
+    39 commits behind `f504dd4` (it was 34 behind `f89fa19`). Nobody checked the server itself.
+- **Proposed answers to the failure-mode review: 51 changes, none applied**
+  (`board/reviews/fmea-responses-2026-12-10.md`). Between them they cover hazards H0 to H39. The file gives each
+  one a priority:
+  - 18 before first power;
+  - 20 before a motor turns;
+  - 11 before full power;
+  - 2 later.
+
+  Examples of the "before first power" changes:
+  - bus capacitors of a kind that fail open, not shorted;
+  - an amplifier across the fuse, so that the board can see a partial short;
+  - a resistor from each MOSFET's gate to its source;
+  - two resistors that let the FPGA find a shorted MOSFET before switching anything.
+
+  The file records 16 verdicts from a second reviewer. Seven say a proposal was not sound as drafted. Read those
+  before applying anything.
+
+  **Since then, a sceptical re-check of all 51** (`board/reviews/fix-recheck/`, one file per proposal and a
+  README; commit `f504dd4`, 16:06; read-only). Its README judges 49 of the 51 to need changes, H17's crowbar
+  "wrong as written" (it does not latch, so it holds +5V near 5.3 V and never shuts the board down), and only
+  H21 sound, with small corrections. One example that changes a figure used below: the open-mode bus ceramics
+  (FR H0/H37) are a net +4 parts, not +10. None of its corrections is folded into the rows of this document.
+- **A reviewer re-worked the hand figures of 21 lessons and judged the lesson wrong in 55 places**
+  (`board/reviews/hand-calcs-2026-12-10.md`: 478 figures re-worked, 405 agree). Most of the 55 change only the
+  wording. These change a result or a choice:
+  - **Lesson 05:** "76 A held, parts at their worst" goes from PASS to FAIL, with no room left under the trip.
+    70 A held still keeps about 6 A of room.
+  - **Lesson 01:** at a 60.3 V bus, 70 A has about −0.34 A of room under the trip with 1 % parts at their worst,
+    not +0.9 A (HC-01 in 2.9; draft correction 00 puts it at −0.02 A).
+  - **Lesson 08:** at the proposed 300 mA gate drive, the FPGA's 417 ns dead time no longer covers the gate twice.
+    The rule fails, so safety then rests on the driver's own handshake.
+  - **Lesson 11:** a short pulse pulls the trip input down by about 11 A, not 8.3 A. The current that can safely
+    flow into the bridge falls from about 71 A to about 68 A.
+  - **Lesson 23:** 30 A all day needs a heatsink of about 2.0 °C/W, not 2.2 °C/W. Separately, OPEN entry 6 (the
+    shunts' heat) can mostly be closed.
+
+  Corrections are drafted for all 55. None is applied (section 1.4).
+- **A guide for newcomers** explains each block of the board in plain words, with its sources (`board/GUIDE.md`:
+  12 sections and a glossary; in git since `4a33dfe`).
+- **Twelve owner-decision studies (d01 to d12) and eight FPGA wiring plans (w01 to w08)** each end in a
+  recommendation and a second reader's "Reviewed" section. They are in `board/studies/` (commit `ecd08a1`), with
+  a README that gives each one's summary and its review notes. Section 1.4 gives each one's recommendation in one
+  line. Read together, they show three things:
+  - **The remaining FPGA work is larger than the room left for it.** Each plan estimates its own size, and the
+    merge (w08) adds more. Together that is well over the room `fit.py` allows, so room must be made first, or a
+    larger FPGA chosen (w04, w08, d08).
+  - **Two studies give different power-up values for register 32** (the limit on each motor's winding current):
+    66 A in d05; 60 A or less, perhaps 54 A, in d06.
+  - **Two proposals use the same register number:** the speed bound (w03) and the FMEA's build identity (H36)
+    both put a new setting at register 33 (2.8 lists the other clashes).
+- **A dry run of all eight bring-up stages, and a check on parts stock** (the stock check was still running at
+  15:45; `board/reviews/bringup-dryrun/`).
+  - **The bring-up stages:** none is yet a procedure a newcomer can follow safely as written. Some expected
+    readings are wrong, some probe points are unnamed, and several stages give no point at which to stop.
+  - **The parts:**
+    - no seller that could be read had the gate driver in stock;
+    - every reseller read has dropped the FPGA module;
+    - the converter chip now costs nearly twice what the parts list says;
+    - the parts list prices the surge diode from the wrong part.
 
 **What works on paper**
 
@@ -31,6 +114,7 @@ board order and one parts order away. A motor turning is further still (section 
   clock could run at 65.7 MHz (`board/STATUS.md`, row "FPGA code").
 - **Around it:** a host library tested in simulation against the real CAN Verilog (`host/README.md`), and an
   eight-stage bring-up plan (`board/dual/BRINGUP.md`).
+- **Added after:** a plain-words guide to the whole board (`board/GUIDE.md`).
 
 **What is not proven**
 
@@ -42,28 +126,48 @@ board order and one parts order away. A motor turning is further still (section 
 - Whether the FPGA's clock multiplier (the PLL) locks, whether its multiplier blocks multiply correctly, and every
   timing figure rest on open tools only (`fpga/dual/README.md`, "Not checked"; section 6.1).
 - The three FPGA fix branches were saved half-way when the machine crashed. Their commits say "unverified" (section 3).
+- **Added after:** some lesson results stand only because of an error in the hand figure. With the corrected
+  figures, 76 A held with parts at their worst has no room under the trip, and neither has 70 A at a 60.3 V bus
+  (`board/reviews/hand-calcs-2026-12-10.md`, lessons 05 and 01).
 
 **The five most important open items**
 
-1. **Most of today's work is not committed.** That is 141 paths, 93 of them never added to git: the layout, the parts
-   list, the bring-up plan, all of today's reviews, the host library and the FPGA tests (`git status`;
-   section 3.10). The FPGA integration list and one Gowin PDF exist only in a scratch folder that a reboot can
-   clear (Appendix A; section 3.6).
+1. **Most of today's work was not committed at 15:15.** That was 141 paths, 93 of them never added to git: the
+   layout, the parts list, the bring-up plan, all of today's reviews, the host library and the FPGA tests
+   (`git status`; section 3.10). The FPGA integration list and one Gowin PDF existed only in a scratch folder that
+   a reboot can clear (Appendix A; section 3.6).
+   - **Added after:** commit `f89fa19` (15:30) has since saved all of it, as a state it calls not verified. The
+     integration list is now also in `fpga/dual/INTEGRATION-TODO.md`.
+   - **What is still at risk:** the Gowin PDF and a few scratch working files (5.0). The studies, `board/GUIDE.md`
+     and `board/reviews/fmea-responses-2026-12-10.md` were committed after 15:50 (`4a33dfe`, `ecd08a1`).
 2. **The gate drivers are never set up.** `fpga/dual/rtl/dual_top.v` line 31 holds their chip select high, so they
    run at reset strength. That gives a simulated 197 V spike on 100 V MOSFETs if the power loop has the assumed
    10 nH (`fpga/dual/DRV8353.md` lines 3 to 8; `sim/02_gate_drive/DUAL.md`). The module that sets them up exists but
    is not wired in. How hard to drive the gates is the owner's choice between voltage spike and heat (section 4,
    B4; section 6.1 g).
+   - **Added after, the recommendation:** study d06 says wire the module in as it is, at 300 mA both ways, and
+     lower register 32 at the same time.
+   - **Added after, the plan:** w01 gives the change. It is about 126 logic places, and about a dozen files must
+     change in the same commit (section 1.4).
 3. **The FPGA does not read `sys_ok`, the stop line's signal.** Releasing a stop while a run command is still
    standing restarts the bridge at full voltage (`board/reviews/audit-2026-12-10.md` finding 0; lesson 21
    finding 2). The pin must also get a pull-down, not a pull-up (`board/reviews/fmea-2026-12-10.md` H23). Section 2,
    rows S1-01 and S1-02.
+   - **Added after, the plan:** w02 adds a latch that only a clear-faults command resets. It is about 15 places.
+   - **Added after, the recommendation:** study d10 recommends the same latch, plus SYS_OK into the trip gates
+     (section 1.4).
 4. **Nothing enforces the limits that sit below the FPGA's 70 A.**
    - There is no brake resistor, so a speed ceiling must keep the motor's back-EMF under 58 V. That ceiling is not
      written yet.
    - The bulk capacitors allow about 35 A held in both motors, the wire pads 54 A, and the fuse 83 A when warm.
    - A bare board in still air holds only about 23 A per channel, and no heatsink is chosen.
    - Sources: `board/dual/circuit.py` `FPGA_MUST`; `sim/23_thermal_dual/README.md`; section 6.4.
+   - **Added after:** the studies recommend an answer for each limit (section 1.4):
+     - a speed limit of 15,660 rpm and no brake resistor (d01);
+     - a held-current fold-back in the FPGA: d04 folds to 66 A summed (33 A each); its wiring plan w04 folds to
+       30 A each instead, once 60 A in both has lasted 2 s, because at 33 A d04's budget would never empty (B1);
+     - one Class T fuse at the battery and none on the board (d02);
+     - a heatsink target of 1.0 °C/W, with a named insulating pad (d09).
 5. **Single faults that nothing notices.** None of the failure-mode review's 40 hazards has a change made for it
    yet (`board/reviews/fmea-2026-12-10.md`). Examples:
    - a partial short across the bus that burns with nothing to see or clear it;
@@ -72,6 +176,9 @@ board order and one parts order away. A motor turning is further still (section 
 
    Section 2, rows S1-12 to S1-20.
 
+   **Added after:** `board/reviews/fmea-responses-2026-12-10.md` now proposes a change for every hazard. None is
+   applied, so the statement above still holds.
+
 **The next three steps**
 
 1. **Make today's work safe** (section 5, stage 0; section 3.10).
@@ -79,9 +186,31 @@ board order and one parts order away. A motor turning is further still (section 
    - Then commit in the groups of 3.10, each commit saying "unverified".
    - Copy the Gowin UG714 PDF into `docs/datasheets/` (section 3.6).
    - Ask the owner about adding `.claude/` to `.gitignore`.
+
+   **Added after: what is done, and what is left.** `f89fa19` did the commit in one piece, not in 3.10's groups.
+   Reading the half-edited circuit and layout diffs is still worth doing before building on them.
+
+   Done since: `board/GUIDE.md`, the FMEA responses, the studies, the corrections and the dry run are committed
+   (`4a33dfe`, `ecd08a1`; 1.4 gives their folders).
+
+   Still to do:
+   - copy the UG714 PDF from `/tmp/claude-1000/s/375823816851/scratchpad/dl_ug714/UG714E.pdf`;
+   - decide whether the scratch working files listed in 5.0 are worth keeping;
+   - ask about `.claude/`;
+   - check whether `f89fa19` and the commits after it have been pushed.
 2. **Bring the five side branches in, then rerun the checks one job at a time** (sections 3.8 and 3.9; the rule on
    heavy jobs is in 7.5). First decide what `make check` does with the checks lessons 21 and 22 fail on purpose
    (section 3.2).
+
+   **Added after:** w08 tried every merge in a throw-away copy of the repository.
+   - **The order:** lesson 21, lesson 22, identify, protection, top.
+   - **Conflicts in the text are few.** Eight places merge cleanly but give wrong code or wrong tests, and three of
+     those break `make check` by themselves.
+   - **The merged design sits right at `fit.py`'s 18,000-place line.** About 18,200 places counted with the
+     module's top, but about 18,070 (17,900 to 18,250) as `fit.py` counts it, so it may pass or fail. Only
+     `build.py` can say whether it places (w08 sections 1 and 9, as corrected by its review).
+
+   (`board/studies/w08-merge-order.md`)
 3. **The owner's decisions** (section 4). Start with the four that block a first power-up:
    - the speed ceiling;
    - the battery fuse, lead and pre-charge;
@@ -89,6 +218,10 @@ board order and one parts order away. A motor turning is further still (section 
    - the gate driver's settings.
 
    Then the FPGA integration list (Appendix A) can be written in.
+
+   **Added after:** studies d01 to d12 give a recommendation for each of these four. They also cover held current,
+   the trip, the encoder supply, the module, heat, the bulk capacitors, protection against static, and the
+   fabrication spec (section 1.4). The w-plans give the FPGA changes as diffs, none of them applied.
 
 ---
 
@@ -103,7 +236,7 @@ board order and one parts order away. A motor turning is further still (section 
 | 5. The road to a first powered board | Twelve stages from today to full power on a battery, with the check that ends each one |
 | 6. Risks and unknowns | What is assumed, where the first board will show it, and what to do if it goes wrong |
 | 7. Working notes for whoever continues | How `make check` works, the local tools, heavy jobs, the review method, commit habits |
-| Appendix A | The FPGA integration list, copied out of the scratch folder |
+| Appendix A | The FPGA integration list, copied out of the scratch folder (also in `fpga/dual/INTEGRATION-TODO.md`) |
 | Appendix B | Where the sections disagreed, and what the source files say |
 
 The sections were written to stand alone. Where two cover the same ground, the later one points back to the earlier
@@ -144,7 +277,8 @@ Each section explains its own further terms the first time it uses them.
   fails (`board/reviews/fmea-2026-12-10.md`; its hazards are numbered H0 to H39).
 - **Integration list:** the helpers' list of FPGA changes still to make. It is kept in the scratch file
   `/tmp/claude-1000/s/375823816851/scratchpad/integration_todo.md` (written "`integration_todo.md`" in the sections)
-  and copied whole into Appendix A, because a reboot can clear that folder.
+  and copied whole into Appendix A, because a reboot can clear that folder. Since `f89fa19` it is also in the
+  project as `fpga/dual/INTEGRATION-TODO.md`.
 
 ---
 
@@ -156,11 +290,30 @@ timing with the open tools, a host library, and a written bring-up plan. **None 
 board has been made, no part has been bought, and no FPGA module has been loaded. The layout is started but
 not finished, and `make check` does not pass today (1.2 says where it stops).
 
+**Added after (about 15:50).** Most of this section was written at about 15:15. Lines marked **Added after** come
+from files written between 15:25 and 15:45:
+- the FMEA responses;
+- the independent hand calculations;
+- the newcomer's guide;
+- the studies and wiring plans, the lesson corrections and the bring-up dry run (written in scratch, committed
+  into the project after 15:50).
+
+Section 1.4 lists them all. None of them changes what has met hardware, which is still nothing.
+
 The terms used here are explained under "Words used throughout" at the top of this document.
 
 ### 1.0 Before reading the table: much of today's work is not committed
 
-`git status` shows these as untracked (never committed): `host/`, `board/dual/layout.py`, `layoutcheck.py`,
+**Added after: this is now out of date.** The list below was true at 15:15.
+- **What `f89fa19` saved:** commit `f89fa19` (15:30) added all of these files and the tracked files' edits, in
+  one commit whose message says it is "NOT a verified state". The files written after it (`board/GUIDE.md`, the
+  FMEA responses and the scratch material of 1.4) followed in `4a33dfe` to `f504dd4`. At about 16:17,
+  `git status` showed only this file modified and `.claude/` untracked.
+- **Maybe not pushed:** git's local copy of the remote branch is at `db853d3`, 39 commits behind `f504dd4`.
+  Whether any of them is on the server was not checked.
+- **What still holds:** the paragraph about the five side branches.
+
+At 15:15, `git status` showed these as untracked (never committed): `host/`, `board/dual/layout.py`, `layoutcheck.py`,
 `layoutplanted.py`, `kicad/dual.kicad_pcb`, `BOM.md`, `bom.py`, `BRINGUP.md`, `bringup_check.py`,
 `board/dual/pinlog/`, all seven `board/reviews/*-2026-12-10.md` (six at 15:15, then `ship-readiness`), every `sim/01..13/DUAL.md` and `dual.py`,
 `sim/23_thermal_dual/`, `fpga/dual/tests/`, `fpga/dual/formal/`. The Makefile already calls several of them
@@ -181,20 +334,41 @@ in all three.
 
 - **Exists:** drawn in `board/dual/circuit.py` (block 1); placed on the board with its power copper
   (`board/dual/LAYOUT.md`, "The power copper").
-- **Evidence:** lessons 01 to 13 redone on this board (`sim/NN/dual.py`, `DUAL.md`, untracked, run by
+- **Evidence:** lessons 01 to 13 redone on this board (`sim/NN/dual.py`, `DUAL.md`, untracked at 15:15, run by
   `make check`); `sim/15_limits`: 76 A held with typical parts and a cool motor, 70 A with tolerances counted
   (`board/features.md`, table "Shown in simulation only"; `sim/05_motor_plant/DUAL.md`); 2.0 kW a channel at
   50.4 V. Lesson 21 (branch): no fault tried takes a part past its rating at up to 30 A of field weakening.
 - **Limits that override the 76 A:** the bulk capacitors allow about 35 A held in both motors (`decisions.md`
   41 k; `sim/09_bus_capacitors/DUAL.md`); the motor wire pads now take 6 mm² wire, rated 54 A (`decisions.md`
   42 g); the shunts at 76 A hold the project's half-power rule only up to a 73.7 °C terminal (`decisions.md`
-  42 n; `board/reviews/pins-2026-12-10.md`, P0). Lesson 23 (`sim/23_thermal_dual/README.md`, untracked): **bare,
+  42 n; `board/reviews/pins-2026-12-10.md`, P0). Lesson 23 (`sim/23_thermal_dual/README.md`, untracked at 15:15): **bare,
   in still air at 40 °C, the board holds only about 23 A per channel**; 30 A all day needs a heatsink of
   2.2 °C/W or better, and no heatsink is chosen anywhere.
 - **Not proven:** nothing limits the bus when a bridge is off and the battery's path is open; the FPGA must
   keep back-EMF under 58 V line to line (`circuit.py` OPEN 8; `decisions.md` 41 d). A resistive short across the
   bus is neither cleared nor seen (`board/reviews/fmea-2026-12-10.md`, H0 and H37). A shorted MOSFET with the
   motor turning cannot be stopped (FMEA H1). Phase B's back copper narrows to 2.8 mm, 32 °C rise (`LAYOUT.md`).
+- **Added after, the hand-figure review** (`board/reviews/hand-calcs-2026-12-10.md`):
+  - **Lesson 05, part 5:** "76 A held, parts at their worst" should be FAIL, with no room under the trip, not
+    0.20 A. 70 A keeps about 6 A.
+  - **Heatsink:** 30 A all day needs about 2.0 °C/W (1.75 to 2.1), not 2.2 °C/W (lesson 23).
+  - **Bare board:** the 23 A per channel is itself a middle figure, with a range of 14 to 30 A (d09).
+  - **Shunts:** the hand figures show OPEN entry 6 (the shunts' heat) can mostly be closed (lesson 23).
+- **Added after, proposed, none applied:**
+  - **Against a soft short** (`board/reviews/fmea-responses-2026-12-10.md`, H0 to H3 and H37):
+    - bus ceramics of a kind that fail open (net +10 parts by the response; +4 by its re-check,
+      `board/reviews/fix-recheck/`);
+    - a battery-current amplifier across the fuse (6 parts);
+    - a 10 kΩ resistor from gate to source on each MOSFET (12 parts);
+    - two pull-up resistors per channel, so that a shorted MOSFET shows with everything off (4 parts);
+    - a bridge self-test in the FPGA at each start.
+    - The re-check judges each of these to need changes before use (summary, "Since then").
+  - **The bus limits** (studies in `board/studies/`, section 1.4):
+    - d01: keep no brake resistor and hold the speed limit;
+    - d02: one Class T fuse at the battery;
+    - d03: pre-charge through a resistor and a button;
+    - d04: fold-back at 66 A summed (w04 plans 30 A each instead; B1);
+    - d09: a 1.0 °C/W sink target and a named insulating pad.
 
 #### Gate drive (TI DRV8353RS, one per motor)
 
@@ -208,6 +382,21 @@ in all three.
   they must be written after every stop and trip. Audit findings 9 and 10 (`board/reviews/audit-2026-12-10.md`);
   `board/reviews/lessons-dual-2026-12-10.md`, fpga-1 to fpga-3. Seven of each driver's eight capacitors are 8 to
   28 mm from their pins on the layout (`LAYOUT.md`, "Gate driver capacitors: OPEN").
+- **Added after, the hand-figure review** (`board/reviews/hand-calcs-2026-12-10.md`):
+  - **Lesson 02's bump:** the bump on the gate held off is about 1.43 V, not 1.80 V. The lesson was too pessimistic
+    there. Its FAIL still stands, because of the 197 V spike.
+  - **Lesson 08's dead-time rule:** with the proposed 300 mA words, the rule turns from PASS to FAIL. The 417 ns
+    covers the off-going gate once, not twice.
+- **Added after, the recommendation:** study d06 says:
+  - wire `drv8353_cfg.v` in as it is (300/300 mA), with register 32 at 60 A or less;
+  - raise the turn-off strength to 600 mA only once the loop inductance is measured at about 5 nH or less;
+  - set VDS_LVL to 0.6 V and CBC to 0.
+- **Added after, the plan:** w01 gives the diff. It also lists the lessons that fail on purpose once the module
+  is wired in (02, 06 and 08). FMEA response H35 would add a check that re-reads the driver's settings while it
+  runs.
+- **Added after, stock** (`board/reviews/bringup-dryrun/stock-drv8353.md`): no seller that
+  could be read had the DRV8353RSRGZR. The nearest swap is the DRV8350RSRGZR, which uses the same package and the
+  same pins for everything this board connects. It comes with three small changes, one of them in the FPGA.
 
 #### Sensing and trips (INA240A1 amplifiers, ADS7038 converters, LM339LV comparators, trip latch)
 
@@ -218,8 +407,20 @@ in all three.
 - **Not proven:** **no run of this work reaches the over-voltage trip** (`features.md`, block 5 and the "After
   the audit" row). `sim/14_closed_loop` was **not re-run** after the audit's 22 parts (same row). On a corner
   board the hardware trip can act below the 70 A the FPGA may ask for (lesson 22, branch; proposed fixes in
-  `/tmp/.../scratchpad/integration_todo.md`). The FPGA answers TRIP with a ramp, not a stop (FMEA H13). The
+  `integration_todo.md`, Appendix A item 11). The FPGA answers TRIP with a ramp, not a stop (FMEA H13). The
   ADS7038's offset figure assumes a calibration `ads7038_link.v` never asks for (lesson 22 README, error-model table).
+- **Added after, the hand-figure review** (`board/reviews/hand-calcs-2026-12-10.md`):
+  - **Lesson 01:** with 1 % divider parts at their worst, 70 A at a 60.3 V bus has about −0.34 A of room under the
+    trip, not +0.9 A (HC-01; 6.7, M1).
+  - **Lesson 11:** a short pulse dips the trip input by about 11 A, not 8.3 A. The current that can safely flow
+    into the bridge falls from about 71 A to about 68 A.
+  - **Lesson 10:** the 3.3 V rail is really about 3.318 V, which moves every scale the FPGA uses to turn counts into
+    amps.
+- **Added after, the recommendation:** study d05 says set register 32's power-up value to 66 A, leave the trip
+  resistors as drawn, and revisit once the real switching spike is measured. d06 says 60 A or less. The owner
+  must reconcile the two.
+- **Added after, the plan:** w07 sets the converter's CAL bit, raises SENSE_LIMIT to 6.4 A and adds a second
+  sample delay for the slow filter (about 70 to 90 places for its six items).
 
 #### Supplies (12 V, 5 V, 3.3 V from the battery)
 
@@ -231,6 +432,13 @@ in all three.
   rail or 12 V on the 5 V rail with nothing noticing (FMEA H16, H17). A 3.3 V rail that runs high is not
   detected, and every scale on the board moves with it (FMEA H18; lesson 22 README). With half the printed
   capacitance the 5 V rail dips to 3.1 V in an encoder short (`circuit.py` OPEN 13).
+- **Added after, proposed, none applied** (`board/reviews/fmea-responses-2026-12-10.md`):
+  - **H16 to H19:** an over-voltage watch on the 12 V rail, a crowbar on the 5 V rail, a window supervisor on
+    3.3 V, and the 3.3 V regulator's power-good taken off `RUN`.
+  - **A regulator's own switch stuck on** would be accepted and written down, not fixed.
+  - The second reviewer judged the H16 proposal not sound as drafted.
+- **Added after, stock** (`board/reviews/bringup-dryrun/stock-analog.md`): the LM5164 (the
+  12 V regulator) is short at the easy sellers. Sellers listed on LCSC's own pages have it, 1 to 3 weeks later.
 
 #### Stop line and watchdog (`RUN`, `WDT_OK`, `SYS_OK`)
 
@@ -245,6 +453,15 @@ in all three.
   pin rule would give `sys_ok` a pull-up, which would hide a broken contact (FMEA H23). `RUN`'s slow edge into
   the may-run gate breaks the gate's 10 ns/V input rule (`decisions.md` 42 r, OPEN). A 24 V wrong plug with the
   cable's 5 V absent reads "run" (`STATUS.md`, Open row). Nothing tests the stop in service after bring-up (FMEA H25).
+- **Added after, the plan:** w02 gives the `sys_ok` change: a pull-down and a per-channel latch, about 15 places.
+  It must land in one commit with `sim/14_closed_loop/sim.cpp`, the pin file and three test benches.
+- **Added after, the recommendation:** study d10 says:
+  - on a pulled cable, coast at once;
+  - the FPGA brakes only for a host that has gone silent;
+  - latch to OFF after any stop;
+  - add one AND gate per channel taking SYS_OK into the trip gates.
+- **Added after, proposed:** FMEA responses H20, H22, H27 and H28 propose resistors and pin changes so that an
+  open or shorted stop wire cannot read "run" (`board/reviews/fmea-responses-2026-12-10.md`).
 
 #### CAN (TCAN1044A behind an ISO7763 isolator)
 
@@ -255,6 +472,15 @@ in all three.
   "The protocol, in short"). The cable's 5 V and ground swapped is not survived (`decisions.md` 42 p). Nothing
   limits the cable's 5 V across boards (FMEA H29). The programming header's ground is the battery's negative
   (`decisions.md` 42 j).
+- **Added after, the hand-figure review:** seven of lesson 18's figures were judged wrong. For example, the spare
+  time when sending at 2 Mbit/s is about 19 ns, not 47 ns. No PASS or FAIL changes
+  (`board/reviews/hand-calcs-2026-12-10.md`, 18_can).
+- **Added after, the recommendation:** study d11 says:
+  - keep the ESD2CAN24 on the CAN pair;
+  - add a second ESD2CAN24 on the stop wire, and a TPD4E1U06 with 100 nF at the programming header;
+  - program through an isolator off the board.
+- **Added after, proposed:** FMEA response H36 would add a build identity at registers 33 and 34. The host would
+  check it before releasing the stop wire. That clashes with w03, which also uses register 33.
 
 #### Encoder ports (one per motor, AM26LV32E receiver, current-limited 5 V)
 
@@ -266,6 +492,12 @@ in all three.
   encoder is not detected**, and a slow position error can reverse the torque unnoticed (`circuit.py` OPEN 11;
   lesson 21 findings 5 and 6). The motor thermistor shares the encoder plug and can be faked by an encoder
   signal (FMEA H33).
+- **Added after, the hand-figure review:** lesson 19's README headline ("2 FAIL, exit 1") and its idle levels do
+  not fit the board as drawn. With today's 2.2 kΩ pull-ups, the worst-case limit for an open-collector encoder is
+  about 415 kHz, not 314 or 648 kHz (`board/reviews/hand-calcs-2026-12-10.md`, 19_encoder_ports; correction 44).
+- **Added after, the recommendation:** study d07 says limit the encoder supply with 100 kΩ, use 0.1 % feedback
+  resistors and keep the 0.27 Ω. The 4.75 V check would then start from the regulator's lowest output. Revisit
+  this once an encoder is chosen.
 
 #### FPGA module and its socket (Sipeed Tang Primer 25K, Gowin GW5A-25)
 
@@ -275,6 +507,16 @@ in all three.
 - **Not proven:** the module's current (above). **It can be plugged in half a turn round** (`circuit.py` OPEN 15).
   It is listed as retired by two shops (`board/dual/BOM.md`, "What to take away" 5 and the dearest-lines table).
   5 V sits on the pin beside the module's 3.3 V (FMEA H34).
+- **Added after, stock** (`board/reviews/bringup-dryrun/stock-tang25k.md`):
+  - **The socket is easy to get:** about 9,900 at Newark, figures from an aggregator site.
+  - **The module is the risk:** every reseller read has dropped it, and Sipeed's own shop could not be read.
+- **Added after, the recommendation:** study d08 says:
+  - **for the first board:** if Sipeed still sells the module, buy spares now (five suggested) and keep the
+    socket;
+  - **for boards others build:** plan the GW5A-25 on the board itself.
+- **Added after, the dry run of bring-up stage 4:** nothing checks for a module plugged in half a turn round.
+  Read from the pin tables, that fit shorts the 5 V and 3.3 V rails to ground, which an ohmmeter would find
+  before power (`board/reviews/bringup-dryrun/stage4.md`).
 
 #### FPGA design (`fpga/dual/rtl`)
 
@@ -284,7 +526,7 @@ in all three.
 - **Evidence:** `fpga/dual/build.py` report of 13:48: 18,028 of 23,040 logic cells (78 %), the 36 MHz clock good
   to 65.7 MHz on seed 1 (68.7 and 71.3 MHz on seeds 2 and 3); `test_cst.py`, `test_mul_dsp.py`, `test_motion.py`;
   the closed-loop lessons 14 to 16, which found 21 faults in the FPGA code, all fixed (`STATUS.md`, Simulated
-  row); unit tests in `fpga/dual/tests/` (untracked). Lesson 21 (branch) records a re-run of lessons 14 to 16.
+  row); unit tests in `fpga/dual/tests/` (untracked at 15:15). Lesson 21 (branch) records a re-run of lessons 14 to 16.
 - **Room left:** at most about 1,300 more places; a trial 1,300 larger did not place (`fpga/dual/README.md`, "How
   full it can get").
 - **Not proven:** **nothing has been loaded into a module**; no loader tool is chosen (README section 4). Every
@@ -294,15 +536,34 @@ in all three.
   `integration_todo.md`): reading `sys_ok`; writing the gate drivers' registers; reading the two thermistors per
   motor; a speed bound that keeps back-EMF under 58 V; a held-current limit near 35 A. The audit's FPGA findings
   (3 to 6, 8, 11 to 13, 21 to 27, 29) are being fixed on the three WIP branches, none verified.
+- **Added after, the plans** (`board/studies/`, none applied; section 1.4): w01 to w07 give the missing pieces as
+  diffs, with tests whose answers are known.
+- **Added after, the room left in the FPGA:**
+  - **The studies count it differently from the 1,300 above.** They measure against `fit.py`'s 18,000-place
+    limit and find about 560 to 640 places left. The 1,300 runs from 17,436 up to the 18,759 that was seen to
+    fail.
+  - **The plans' own estimates, as corrected by their reviews:** drv8353_cfg about 126, sys_ok about 15, the
+    speed bound about 170 to 190, the fold-back and temperature reading 810 to 1,200 (750 to 1,150 before its
+    review), the restart fixes 20 to 90, the encoder check (w06) about 200 a channel for its d half, and w07's
+    items 70 to 100. 5.1 sums them.
+  - **The merge (w08) alone** brings the design to about 18,200 counted with the module's top, or about 18,070
+    as `fit.py` counts it: right at its 18,000 line (w08 section 9).
+  - **So the work does not fit as it stands.** Room must be made first, or a larger FPGA chosen (w04 section 7;
+    d08).
+- **Added after, the hand-figure review:** in lesson 16, the servo motor's gains would need a third halving if the
+  hand figure did not borrow the simulation's own count. The check would then fail
+  (`board/reviews/hand-calcs-2026-12-10.md`, 16_identify).
 
-#### Host software (`host/motorctl`, untracked)
+#### Host software (`host/motorctl`; untracked at 15:15, in `f89fa19` since)
 
 - **Evidence:** tested against the real Verilog of `can_regs2.v` in Verilator and the project's CAN FD reference
   (`host/README.md`, "What to take away"); a simulated board in Python.
 - **Not proven:** `PythonCanTransport` has never talked to a real adapter ("UNTESTED", `host/motorctl/transport.py`;
   `BRINGUP.md` blocked table). It follows a protocol its own Verilog calls a placeholder.
+- **Added after, the dry run of stage 5:** stage 5 leaves out the whole CAN and host setup, and its command does
+  not run as written (`board/reviews/bringup-dryrun/stage5.md`).
 
-#### Layout (`board/dual/kicad/dual.kicad_pcb`, untracked)
+#### Layout (`board/dual/kicad/dual.kicad_pcb`; untracked at 15:15, in `f89fa19` since)
 
 - **Exists:** 191 by 121 mm, four layers, 2 oz outside; every part placed with no overlap; power copper drawn
   and measured; signals partly routed by the project's router (`board/dual/LAYOUT.md`).
@@ -318,8 +579,16 @@ in all three.
   15:04, after `LAYOUT.md` (14:10). By then `layout.py` and `layoutcheck.py` (also 15:04) had gained the
   battery + / − marks, the open encoder jumpers with "BRIDGE FOR DIFFERENTIAL" printed, and vias under the 12 V
   regulator's pad, each with a check in `layoutcheck.py` part 4b. Nothing has run them (2.7).
+- **Added after, the recommendation:** study d12 proposes the fabrication spec:
+  - 2 oz outer and 1 oz inner copper, with JLCPCB as the reference maker;
+  - ENIG finish, filled and capped vias in pads, and a 0.12 mm stencil;
+  - two questions to the maker about vias, answered before the layout is finished.
+- **Added after, proposed:** FMEA responses add layout rules, for example bus ceramics at least 5 mm from holes,
+  edges and wire pads, and a bulk can within 10 mm of each driver.
+- **Added after, the dry run of stage 1:** every point stage 1 needs can be reached, but all 429 parts are on the
+  top side and there are no test points (`board/reviews/bringup-dryrun/stage1.md`).
 
-#### Bill of materials (`board/dual/BOM.md`, `bom.py`, untracked)
+#### Bill of materials (`board/dual/BOM.md`, `bom.py`; untracked at 15:15, in `f89fa19` since)
 
 - **Evidence:** `bom.py` **passes since 2026-12-10** (every part's rating against its net's worst voltage or
   power, `decisions.md` 42 a to e, m); 99 lines; about $224 for one board, $194 each at a hundred (`BOM.md`, Cost).
@@ -327,8 +596,18 @@ in all three.
   from search summaries; LCSC prices are dated 2026-11-29 to 12-06 and cannot be refreshed on this machine
   (`BOM.md`, "How far to trust the prices"). **Zero stock at LCSC** for the gate drivers, the converters, the
   shunts and the fuse when read (`BOM.md`, dearest-lines table).
+- **Added after, stock and price** (`board/reviews/bringup-dryrun/`, the `stock-*.md` files; read on 2026-12-10):
+  - **The converter:** the ADS7038 now costs $11.53 at LCSC against $6.04 in the parts list. That is $21.96 more
+    per board. ADS7038HIRTER is a drop-in with the same pins (`stock-analog.md`).
+  - **The surge diode:** the parts list prices the SMBJ58A from an LCSC number that is now a 78L12 regulator
+    (`stock-power.md`).
+  - **The fuse:** 988 Bel 0ACH-K100 at DigiKey, and none at any other seller read (`stock-power.md`).
+  - **The gate driver and the module:** see their rows above.
+- **Added after, the recommendation:** study d11 says keep the EEHZS1K101UP bulk capacitors but get a real quote.
+  The fallback is EEHZS1K820P (82 µF), which allows about 33 to 34 A held in both motors. The stock check
+  (`stock-bulkcap.md`) found no seller for either part, and names TDK's B40910A0117M000 instead (4.E, E2).
 
-#### Bring-up plan (`board/dual/BRINGUP.md`, untracked)
+#### Bring-up plan (`board/dual/BRINGUP.md`; untracked at 15:15, in `f89fa19` since)
 
 - **Exists:** eight stages from "look and measure with no power" to "the limits", each with a table of expected
   readings written by `bringup_check.py` from the circuit and the FPGA source.
@@ -338,6 +617,21 @@ in all three.
   loader, no programmer), stages 5 to 8 (no `sys_ok`), stage 8 (driver registers not written, so no more than
   30 A), stages 4 to 8 (host never on a real adapter), every stage (no test points) (`BRINGUP.md`, "What stands in
   the way today").
+- **Added after, a dry run of all eight stages** (read-only, one file per stage,
+  `board/reviews/bringup-dryrun/stage1.md` to `stage8.md`):
+  - **No stage is yet a procedure a newcomer can follow safely as written.**
+  - **Stage 1:** four of its fourteen expected readings are wrong or misleading on a good board. In two of them
+    (rows 1.6 and 1.7) the MOSFETs' own diodes pull the reading down, because `bringup_check.py` counts resistors
+    only. Two safety faults are missed: an open fuse, and a gate whose driver trace is open.
+  - **Stage 2:** nothing guards against a 5 V rail that runs high.
+  - **Stage 3:** 22 gaps.
+  - **Stage 6:** rows 6.5 to 6.8 fail before they start, because after reset the current loop's gains are 0.
+  - **Stage 7:** it never says to plug in and check the encoder.
+  - **Stage 8:** it is limits, not steps. Its 30 A ceiling is never put into the board, and its over-voltage test
+    cannot be done on the stated battery.
+  - **Two-channel scope:** several stages ask for more traces than the two-channel scope in the equipment list can
+    show.
+  - **Where to fix the tables:** in `bringup_check.py`, not in `BRINGUP.md` (stage1.md).
 
 ### 1.2 The checks as a whole
 
@@ -365,6 +659,28 @@ register. A seventh review, `ship-readiness-2026-12-10.md` (47 gaps, written at 
 which were fixed; the FMEA hazards are mostly not yet answered (a workflow, "fmea-responses", was writing answers
 at 15:12; `STATE.md`).
 
+**Added after: two more review files.**
+
+1. **The FMEA responses** (`board/reviews/fmea-responses-2026-12-10.md`; 15:34; in git since `4a33dfe`) now
+   answer the 40 hazards with 51 proposed changes. So the "mostly not yet answered" above now means "answered in
+   proposals, none applied".
+   - **Kind:** 12 circuit, 12 FPGA, 12 both, 1 layout, 7 bring-up or service tests, and 7 accepted and written
+     down.
+   - **Priority:** as in the summary.
+   - **Second reviewer:** 7 of the 16 verdicts it recorded say a proposal was not sound as drafted. A later
+     re-check of all 51 (`board/reviews/fix-recheck/`, 16:06) finds 49 need changes (summary, "Since then").
+   - **Unchecked figures:** several FPGA costs are estimates marked "NOT built".
+   - **Nothing is applied,** so every hazard is still open in the files.
+2. **The independent hand calculations** (`board/reviews/hand-calcs-2026-12-10.md`; 15:25; in `f89fa19`).
+   - **What was checked:** a reviewer who saw only each check's claim re-worked 478 hand figures from 21 lessons.
+     Where the result disagreed with the lesson, a third reviewer judged which was right.
+   - **The result:** 405 agree, and the lesson was judged wrong in 55 places.
+   - **What changes:** the summary at the top lists the ones that change a result or a choice. The rest change
+     wording, or a figure that no check uses.
+   - **What the file does not cover:** its totals do not add up (405 + 55 = 460 of 478), and two rows of its table
+     (lessons 03 and 10) count more figures than were re-worked. The file does not say why.
+   - **The lesson files are unchanged.** No simulation was run for it, and its corrections are only drafts (1.4).
+
 Two entries of `circuit.py`'s OPEN list are stale: entry 18 still says a PLL is needed (it exists, `tang25k_top.v`), and
 entry 19 says there is no layout (`STATUS.md`, Open row, notes the first; section 2, S4-04).
 
@@ -385,6 +701,104 @@ anything above about 23 A held, a heatsink nobody has chosen yet (`sim/23_therma
 the design work is broad and heavily checked on paper, but a first power-up is at least one finished layout,
 one fabrication run and one parts order away, and a first motor turning is further still.
 
+**Added after.** The newer files add to that distance in four places:
+
+- **The bring-up plan needs rewriting before anyone uses it.** The dry run finds every stage short of a
+  procedure a newcomer could follow safely.
+- **The FMEA responses add 18 changes marked "before first power"**, most of them new parts. They would have to
+  go into the schematic and the layout before the layout is finished.
+- **Some parts may be hard to get.** No stock was seen for the gate driver, and the FPGA module may no longer be
+  sold.
+- **The fabrication spec (d12) is still to be settled.** It needs answers from the maker.
+
+(Section 1.4 gives the sources for all four.)
+
+### 1.4 Written after this handover was assembled (15:25 to 15:45)
+
+**What to take away.** None of these files changes the design, and none was checked by running anything. Most
+were first written in the session's scratch folder, `/tmp/claude-1000/s/375823816851/scratchpad/`, which a reboot
+can clear. **All of them are now in the project** (commits `4a33dfe` and `ecd08a1`, 15:53 to 15:59), and the
+links below point at the project copies. `cmp` found the studies, plans, dry-run files and correction notes
+byte-for-byte the same as their scratch copies at about 16:17. Each study's recommendation is still given here in
+one line. Each study cites its own datasheet pages. **All twelve d-studies and all eight w-plans end with a
+"Reviewed" section** from a second reader, and `board/studies/README.md` lists each review's corrections. (When
+this subsection was first written, w04 and w08 had no review yet and w06 did not exist; the lines below follow the
+reviewed text.) A recommendation is Claude's proposal. The owner decides.
+
+**In the project**
+
+| File | What it is |
+|---|---|
+| `board/reviews/fmea-responses-2026-12-10.md` (in `4a33dfe`) | 51 proposed changes for the 40 FMEA hazards, each with its cost, its priority and the check that would prove it (1.2) |
+| `board/reviews/hand-calcs-2026-12-10.md` (in `f89fa19`) | 478 hand figures re-worked independently; the lesson judged wrong in 55 places (1.2) |
+| `board/GUIDE.md` (in `4a33dfe`) | A guide for newcomers: what each block does and why, in 12 sections and a glossary, each figure with its source. Nothing was run for it |
+| `fpga/dual/INTEGRATION-TODO.md` (in `f89fa19`) | The FPGA integration list, the same as Appendix A |
+
+**Committed later still, not folded into this document** (named so they are not missed; read-only reviews, by
+their commit messages):
+- `board/FAQ.md`, `sim/LESSONS.md` and `board/reviews/rtl-read-2026-12-10.md` (a read-through of the FPGA sources,
+  "29 new bugs confirmed by a second reader, none fixed"; `927fb46`);
+- `board/reviews/proofread/` (suggested edits for GUIDE, HANDOVER, FAQ and the lesson index, not applied;
+  `aade213`);
+- `board/reviews/pin-recheck/` (the pin logs re-checked against datasheets, 24 parts) and
+  `board/reviews/fix-recheck/` (a second review of each of the 51 FMEA fixes; see the summary) (`f504dd4`).
+
+**Owner-decision studies** (`board/studies/`)
+
+| Study | Recommends |
+|---|---|
+| `d01-brake.md` | No brake resistor. The FPGA holds the D5065 under 15,660 rpm, so the bus stays under 56.6 V, and this becomes a check before fabrication. Add a chopper only if more than about 35 A of field weakening is wanted |
+| `d02-fuse.md` | One Class T fuse (Eaton JJN-100) at the battery's + terminal and none on the board. First read the JJN's clearing I²t, and settle the 54 A lead against the fuse rating (JJN-50 if the battery limit stays at 54 A or less) |
+| `d03-precharge.md` | Pre-charge through a 4.7 to 10 Ω pulse-rated resistor and a button around the isolator, with the plug mated only while the isolator is open. Add a UVLO divider on the 12 V regulator as a safety net |
+| `d04-held-current.md` | No more bulk capacitors. The FPGA folds back at 66 A summed across both motors (33 A each), with a budget that allows 60 A in both for 2 s. Its wiring plan, w04, folds to 30 A each instead (B1) |
+| `d05-trip-vs-limit.md` | Register 32 powers up at 66 A (67 A at most). Leave the trip resistors as drawn, and revisit once the real switching spike is measured |
+| `d06-gate-drive.md` | Wire in `drv8353_cfg.v` as it is (300/300 mA), with register 32 at 60 A or less. Go to 600 mA turn-off only once the loop inductance is known to be about 5 nH or less. VDS_LVL 0.6 V; CBC = 0 |
+| `d07-encoder5v.md` | Limit the encoder supply with 100 kΩ, use 0.1 % feedback resistors and keep the 0.27 Ω. The 4.75 V check starts from the regulator's lowest output. Revisit once an encoder is chosen |
+| `d08-module.md` | Buy spare Tang Primer 25K modules now if Sipeed still sells them, and keep the socket for the first board. For boards others build, put the GW5A-25 on the board itself |
+| `d09-thermal.md` | Aim for 1.0 °C/W from sink to air at 40 °C. Name an insulating pad rated well over 100 V, and use a 5 mm aluminium plate as the board's own sink. Before any bare-board test above about 14 A per channel, the FPGA must read the thermistors and fold back |
+| `d10-can-loss-estop.md` | On a pulled cable, coast at once; the FPGA brakes only for a host that has gone silent. Latch to OFF in the FPGA after any stop, with no restart by itself. Add one AND gate per channel taking SYS_OK into the trip gates |
+| `d11-bulkcap-esd-misc.md` | Keep EEHZS1K101UP and get a quote (fallback EEHZS1K820P). Add an ESD2CAN24 on the stop wire and a TPD4E1U06 at the programming header. Program through an isolator off the board. Keep the 6 mm² pads with silicone wire, held still to 54 A |
+| `d12-fab-spec.md` | 2 oz outer and 1 oz inner copper, with JLCPCB as the reference maker. ENIG finish, filled and capped vias in pads, a 0.12 mm stencil and three fiducials. Ask the maker two questions about vias first |
+
+**FPGA wiring plans** (same folder; each a diff with known-answer tests; none applied, nothing built)
+
+| Plan | Recommends |
+|---|---|
+| `w01-drv-cfg.md` | Wire in `drv8353_cfg.v`: about 35 lines and about 126 places. About a dozen files must change in the same commit, including a serial-port driver model in `sim/14_closed_loop/sim.cpp`. It does not close the `sys_ok` hole |
+| `w02-sysok-latch.md` | A `sys_ok` input with a pull-down, and a per-channel latch that only clear-faults resets: about 15 places. One commit with `sim.cpp`, the pin file and three test benches |
+| `w03-speed-bound.md` | Compare the feed-forward back-EMF figure with a new register 33, and above it allow no torque that would speed the motor up: about 170 to 190 places. Lesson 21's `trip_open_deep` should then pass. Register 33 is also claimed by FMEA response H36 |
+| `w04-foldback-temp.md` | A shared current budget that folds both channels to 30 A each once 60 A in both has lasted 2 s (it departs from d04's 33 A), plus a thermistor reading in a third converter frame. At 810 to 1,200 places (750 to 1,150 before its review) it probably does not fit as it stands. Owner choices are in its section 10 |
+| `w05-restart-fixes.md` | Three restart fixes: no zero-current measurement into a turning motor; TRIP goes straight to OFF (FMEA H13); clear-faults is obeyed after a trip. About 20 to 90 places. Lesson 21 must settle a restart above base speed |
+| `w06-detect.md` | A check that the position sensor is still right: compare the voltage the loop applies with what the motor should need, in volts, and set `fault_sense` and a new status bit 11 when they part. Replayed over lesson 21's saved logs (nothing run), it caught a pulled cable and the slow drift with no false faults. About 200 places a channel for the d half, about 350 with the q half. Its limits fit the D5065 only. Written at 15:58 |
+| `w07-timing-misc.md` | Six small items: a slow-filter sample delay, the shortest pulse, the dead-time counter width, the converter's CAL bit, SENSE_LIMIT at 6.4 A, and inductance noise. About 70 to 100 places (70 to 90 before its review). The shortest pulse and the CAL bit need owner choices |
+| `w08-merge-order.md` | Merge lesson 21, lesson 22, identify, protection, top, in that order (tried in a scratch clone, `refs/trial/d3`). Eight merges are clean but wrong, and three of them break `make check`. After the merge, about 18,200 places counted with the module's top, about 18,070 as `fit.py` counts it: right at its 18,000 line. The re-runs take about an hour, one at a time |
+
+**Drafted lesson corrections** (`board/reviews/lesson-corrections/`)
+
+- **What they are:** one file for each of the 55 places in `hand-calcs-2026-12-10.md`, in the same order
+  (`00.md` is lesson 01, `54.md` is the last of lesson 23).
+- **Progress:** all 55 files existed at about 15:50, and all 55 are in the project, with a README giving each
+  draft's one-line result.
+- **What each holds:** what is affected, and a proposed change to the lesson's text or script. Two come with a
+  `.patch` file in the project (`00.patch`, `39.patch`). The `26.diff` and `46.diff` files and the drafters'
+  working folders stayed in the scratch folder only.
+- **Where they disagree with the review:** some differ from it in the detail. For example, correction 06 puts
+  the lesson 05 shortfall at about 0.16 A, where the review gives 0.02 to 0.12 A.
+- **None is applied.** The project rule still holds: each needs its lesson re-run against its hand figure,
+  one job at a time.
+
+**Bring-up dry run and parts stock** (`board/reviews/bringup-dryrun/`, with a README; still being written at
+15:45, finished by 15:53)
+
+| File | Finds |
+|---|---|
+| `stage1.md` to `stage8.md` | Each stage walked through against the circuit, the board file and the datasheets, with a corrected version. The findings are under "Bring-up plan" in 1.1. Fix the tables in `bringup_check.py`, not in `BRINGUP.md` |
+| `stock-tang25k.md` | The socket is easy to get; the module is the risk |
+| `stock-drv8353.md` | The gate driver is still made, but no stock was seen. DRV8350RSRGZR is the nearest swap |
+| `stock-analog.md` | All seven TI chips are still made. The ADS7038 is $21.96 dearer per board than the parts list says. The LM5164 is short |
+| `stock-power.md` | The SMBJ58A price comes from the wrong part. The Bel fuse is in stock only at DigiKey |
+| `stock-bulkcap.md` | No seller for EEHZS1K101UP or its 82 µF sister. TDK's B40910A0117M000 fits the same pads (4.E, E2) |
+
 ---
 
 ## 2. Today's findings in one register (2026-12-10)
@@ -392,8 +806,9 @@ one fabrication run and one parts order away, and a first motor turning is furth
 **What to take away.** Six reviews and two new lessons were written on 2026-12-10. Between them they found
 256 faults. Once the same fault found by several reviews is counted once, there are **104 rows** below. Of those:
 
-- **18 are fixed in the main checkout.** None of these is committed yet. `git status` shows `board/decisions.md`,
-  `board/dual/circuit.py`, the lessons' files and the Makefile as modified.
+- **18 are fixed in the main checkout.** At 15:15 none of these was committed: `git status` showed
+  `board/decisions.md`, `board/dual/circuit.py`, the lessons' files and the Makefile as modified. Commit
+  `f89fa19` (15:30) has since saved them, as a state it calls not verified.
 - **19 are fixed on one of three unmerged branches.** All three are commits marked "WIP: stopped by a machine
   crash at 15:08; unverified". None of these fixes has been run since.
 - **12 are assigned but not finished.** Most are listed in the session's integration notes (`integration_todo.md`).
@@ -407,6 +822,19 @@ when **one** part, solder joint or wire fails. On this board a single such fault
 or the hardware over-current trip, or leave a short across the battery that nothing switches off (rows S1-12 to
 S1-20). None of the FMEA's 40 hazards has had a change made yet. A workflow that answers them (`fmea-responses`)
 was still running when this was written (`STATE.md`, 15:12 update).
+
+**Added after the register was assembled (about 16:00).** Three things changed in this section. Nothing was run
+for them.
+
+- **The FMEA responses are finished.** `board/reviews/fmea-responses-2026-12-10.md` holds 51 proposed fixes for
+  the 40 hazards. None is applied. Each S1 and S2 row that cites an F hazard now ends with a note naming its
+  response, and 2.8 lists the places where responses clash with each other.
+- **The lesson hand-figure review is added.** 2.9 holds 23 new rows (HC-01 to HC-23). They come from the places in
+  `board/reviews/hand-calcs-2026-12-10.md` where a lesson's figure was judged wrong and the error matters. They are
+  counted apart from the 104 rows, so the totals in 2.1 do not change.
+- **The owner studies are linked.** 2.10 says which study (now in `board/studies/`) answers which row.
+- **Later still (16:06):** a re-check of all 51 FMEA fixes (`board/reviews/fix-recheck/`) judges 49 to need
+  changes. The FR notes in the rows below give each response as first written, not as re-checked.
 
 ### 2.1 Severity, and the totals
 
@@ -467,12 +895,17 @@ How many faults each source raised:
   `rig.py`.
 - **integration_todo** = the integration list, copied in Appendix A. **OPEN list**: see "Words used throughout".
 - **D41x / D42x** = `board/decisions.md` entry 41 or 42, row x.
-- **Status words.** FIXED-MAIN: done in the main checkout (uncommitted). FIXED-BR: done on an unmerged branch,
+- **Status words.** FIXED-MAIN: done in the main checkout (uncommitted at 15:15; in `f89fa19` since, unverified). FIXED-BR: done on an unmerged branch,
   unverified. ASSIGNED: someone was given it and did not finish. OWNER: written down as OPEN or as a limit, and
   waiting for the owner to decide. OPEN: nothing done yet.
 - **Proposed fixes are the reviewers' proposals.** No new datasheet was read for this register. Where a fix
   names a part (for example a BZX84C5V1 or an SN74LVC1G11), that part's own datasheet still has to be read
   before the fix is accepted.
+- **FR Hn (line N)** = the response to FMEA hazard n in `board/reviews/fmea-responses-2026-12-10.md`, starting at
+  that line. Each note gives the response's kind (circuit, fpga, both, layout, a bring-up or service test, or
+  accept and document) and its priority. The priorities are: before first power, before first motor, before full
+  power, later. A second agent reviewed each response. Figures the file marks "NOT built" or "NOT simulated" are
+  estimates. Where a response gives a different fix from the row's own "Proposed fix", the note says so.
 
 ---
 
@@ -480,56 +913,56 @@ How many faults each source raised:
 
 | ID | Subsystem | Finding | Found by | Status | Proposed fix |
 |---|---|---|---|---|---|
-| S1-01 | Stop line / FPGA | The stop line or the watchdog can cut the bridge without the FPGA knowing. The loop keeps winding up, and when the stop is released the motor gets full voltage and the bridge starts again by itself | A0, A7, L21 #2 (B) | Circuit side FIXED-MAIN: `SYS_OK_R` goes to J1 pin 18 through 1 kΩ (D41a). FPGA side ASSIGNED: integration_todo "sys_ok input". BR-TOP's `make_cst.PENDING` prints `sys_ok` as OPEN, and BR-PROT's test says "findings 0/7 ... not done" | Latch `sys_ok` low in the same way as `tripped`, so only clear-faults plus a new run command restarts. Optionally AND `SYS_OK` into the trip gates' B inputs, for a 0.2 µs cut (L21 B) |
-| S1-02 | Stop line / FPGA pins | `sys_ok` will be given the FPGA's internal pull-UP by the constraint generator's rule. A broken R158 or a bad socket contact then reads "run" and hides every stop | F H23 | ASSIGNED: integration_todo ("H23: sys_ok must get a pull-DOWN") | `PULL_MODE=DOWN` for `sys_ok` in `make_cst.py`, plus a `test_cst.py` case that fails if it is pulled up |
-| S1-03 | Module socket | An open or intermittent FPGA_EN contact cuts a channel's ENABLE without the FPGA knowing. This brings back audit finding 7 through the socket, and the SYS_OK fix does not see it | F H35 | OPEN | Read each channel's real enable back: `M1_EN` and `M2_EN` to J12 pins 20 and 22 through 1 kΩ. If the FPGA is running and awake but reads EN low, go to OFF and latch the fault |
+| S1-01 | Stop line / FPGA | The stop line or the watchdog can cut the bridge without the FPGA knowing. The loop keeps winding up, and when the stop is released the motor gets full voltage and the bridge starts again by itself | A0, A7, L21 #2 (B) | Circuit side FIXED-MAIN: `SYS_OK_R` goes to J1 pin 18 through 1 kΩ (D41a). FPGA side ASSIGNED: integration_todo "sys_ok input". BR-TOP's `make_cst.PENDING` prints `sys_ok` as OPEN, and BR-PROT's test says "findings 0/7 ... not done" | Latch `sys_ok` low in the same way as `tripped`, so only clear-faults plus a new run command restarts. Optionally AND `SYS_OK` into the trip gates' B inputs, for a 0.2 µs cut (L21 B). **FMEA (related; this row cites no F hazard):** FR H26 (line 1038) and FR H25 (line 991) add the `sys_ok` input and a check of the stop chain at each power-up. See S1-02 and S1-19 |
+| S1-02 | Stop line / FPGA pins | `sys_ok` will be given the FPGA's internal pull-UP by the constraint generator's rule. A broken R158 or a bad socket contact then reads "run" and hides every stop | F H23 | ASSIGNED: integration_todo ("H23: sys_ok must get a pull-DOWN") | `PULL_MODE=DOWN` for `sys_ok` in `make_cst.py`, plus a `test_cst.py` case that fails if it is pulled up. **FMEA:** FR H23 (line 942; fpga; before first motor), the same fix with `PULL_STRENGTH=WEAK`. Not verified: whether the open tools honour `PULL_STRENGTH`. The response says H25's start-up test (S1-19) is what really closes it |
+| S1-03 | Module socket | An open or intermittent FPGA_EN contact cuts a channel's ENABLE without the FPGA knowing. This brings back audit finding 7 through the socket, and the SYS_OK fix does not see it | F H35 | OPEN | Read each channel's real enable back: `M1_EN` and `M2_EN` to J12 pins 20 and 22 through 1 kΩ. If the FPGA is running and awake but reads EN low, go to OFF and latch the fault. **FMEA, a different route:** FR H35 (line 1342; fpga; before first motor) needs no new pins. Wire in `drv8353_cfg.v` (S2-01) and read the driver's register 3 every few periods. A sleeping driver reads 0x7FF and a reset one 0x3FF, not the 0x343 written, so the channel goes to OFF and latches. J1 pins 20 and 22 stay in reserve for the read-back drawn here |
 | S1-04 | FPGA protection | A stop never switches the bridge off while the loop's voltage is saturated for a reason other than speed (for example, no motor connected). `fast` latches, and clear-faults and loss of the link do nothing | A3 | FIXED-BR (BR-PROT: cases F3a to F3c; a 2 s backstop sets status bit 12; `sim/15_limits/README.md` part 7) | As done on the branch: a braking stop needs the rotor to be turning, and lasts 2 s at most |
-| S1-05 | FPGA protection | The FPGA answers the board's hardware TRIP with a ramp or the brake-first path, not a stop. If the latch's output side fails, the bridge keeps switching. After a trip above base speed, clear-faults is refused until the motor has coasted down. A TRIP_OK track bridged to FPGA_EN shows nothing until a trip | F H13, F H12, L21 #4 (D), L owner-decision-16 | ASSIGNED: integration_todo ("H13" and lesson 21's `.fast(fast && !t2 && nf2)`). BR-PROT adds a `halt` input to `safety.v`, but uses it only for nFAULT and the time-outs, not for TRIP | When `t2` is set, go straight to OFF using `halt`. Set `fpga_en = run && !t2` and gate pwm3 with `!t2`. Add a 100 kΩ pull-down at the far end of TRIP_OK |
+| S1-05 | FPGA protection | The FPGA answers the board's hardware TRIP with a ramp or the brake-first path, not a stop. If the latch's output side fails, the bridge keeps switching. After a trip above base speed, clear-faults is refused until the motor has coasted down. A TRIP_OK track bridged to FPGA_EN shows nothing until a trip | F H13, F H12, L21 #4 (D), L owner-decision-16 | ASSIGNED: integration_todo ("H13" and lesson 21's `.fast(fast && !t2 && nf2)`). BR-PROT adds a `halt` input to `safety.v`, but uses it only for nFAULT and the time-outs, not for TRIP | When `t2` is set, go straight to OFF using `halt`. Set `fpga_en = run && !t2` and gate pwm3 with `!t2`. Add a 100 kΩ pull-down at the far end of TRIP_OK. **FMEA:** FR H13 (line 431; both; before first motor): `hw_trip = t2 || tripped` takes `fpga_en` and pwm3 low, and a new `hard_stop` input puts `safety.v` straight to OFF. TRIP_OK is read back through 10 kΩ on converter 2's AIN4, with 100 kΩ to ground at U21 pin 2, and a wrong level refuses run. After a trip, the "brake first" path no longer runs. FR H12 (line 406; both; before first power): 150 Ω in series with FPGA_EN, and the 1.5 kΩ pull-down moved to the gate side, so the latch wins over a U21/U42 pin 1-2 bridge |
 | S1-06 | FPGA current limit | The winding current limit (register 32) holds only iq. The d current, field weakening's own maximum and the identification test current can all go past `i_max` | A4, A22 | FIXED-BR (BR-PROT cases F4a to F4d; BR-ID finding 22) | As done on the branches: clip d to ±`i_max` first, then q to what is left |
 | S1-07 | FPGA position and speed loops | Speed and position modes run away when the sensor counts backwards (`dir = 1`): `motion.v` ignored `dir` | A5 | FIXED-BR (BR-PROT, `motion.v`, cases F5a to F5c) | As done on the branch |
 | S1-08 | FPGA encoder | The encoder's Z (index) pulse zeroes the count in the middle of a run, so the commutation angle and the position jump | A6 | FIXED-BR (BR-PROT, case F6; status bit 14) | Z no longer zeroes the count; it only sets a status bit |
 | S1-09 | FPGA gate-driver faults | The driver's nFAULT signal is not latched (the board restarts into the fault). With field weakening the stop's ramp never ends. The board may never start during the driver's wake-up | A8 | FIXED-BR (BR-PROT cases F8a to F8c; status bit 11. Ignoring nFAULT during tWAKE is UNVERIFIED: the datasheet is silent on it) | As done on the branch |
 | S1-10 | FPGA sensors | A dead or unplugged encoder is not detected, so the motor is held at full current standing still. A sensor that fails at low speed, or drifts slowly (400 counts over 20 ms), reverses the torque without being noticed | A27 (encoder part), L21 #5, L21 #6, OPEN list | Partly FIXED-BR: BR-PROT's status bit 13 trips on 20.6 A or more with no count for 2 s (its figures are marked PLACEHOLDERS). Failure at low speed and slow drift are OPEN | Compare `vq − ff` and `vd` with a limit over several periods, and set `fault_sense` (L21 E) |
-| S1-11 | Battery entry | No battery can meet both the board's own battery requirement and the fuse's 1000 A breaking limit. The 100 A fuse is sure of only 83 A on a warm board, under the 95 A the two channels take at their corner. That 95 A is 2 × 47 A worked by hand, not simulated | A2, C9 | OWNER: D41b (a fuse at the battery is REQUIRED, off the board); OPEN list; correction in `decisions.md` line 1172 | A fuse at the battery terminals; the owner sets the battery's figures. See also S1-12 |
-| S1-12 | Bus capacitors | A resistive short across the bus (a cracked 2.2 µF 1210 capacitor, or a leaking bulk can) is never cleared and never seen: a fire on the board | F H0, F H6, F H37 | OPEN | Bus ceramics that fail open (two in series, or soft-termination parts). A layout rule keeping them away from edges, holes and wire pads. A battery-current reading compared with the loop's own estimate (H37 a) |
-| S1-13 | Power stage | A shorted MOSFET with the motor turning: nothing on the board can stop the motor's short-circuit current | F H1 | OPEN | Write it down for the builder (`features.md`, BRINGUP). Add a bridge test before each start in the FPGA. Consider switching on all three FETs on the shorted side |
-| S1-14 | Gate driver | The gate driver is a single point of failure for every stop path, and its short-circuit (VDS) monitor is never shown working or even set up | F H8, L21 G | OPEN (depends on S2-01) | Record it in the OPEN list. Add an FPGA fault for current seen while enable is off. Configure the VDS monitor once S2-01 is done |
-| S1-15 | Over-current trip | One open resistor (R43/R92, 18.7 kΩ) stops all six of a channel's comparators from ever switching. A pin bridge on U19/U40 holds the latch untripped. Both are silent | F H9, F H10 | OPEN | Read OC_HI_REF and OC_LO_REF back on spare converter inputs and refuse to run if either is wrong. Inject a test trip at start-up |
-| S1-16 | Stop line | A single fault can defeat the stop line: 5 V bridged to U53's PG pin holds RUN high | F H19 | OPEN | Take PG off RUN and give it its own input on the may-run gate (a three-input AND such as SN74LVC1G11). Ties in with S3-06 |
-| S1-17 | Stop line | One open resistor at the stop wire's input (R103, R102 or U54 pin 2) leaves the input floating, and the diode's leakage pulls it toward "run" | F H20, F H27 | OPEN | A second pull-down from RUN_F to GND_F (22 to 47 kΩ, worked in H20 and H27) |
-| S1-18 | Stop line | A clamp that fails short (D2 or the BAS16) reads "run" on every board on the cable. Battery-side nets (RUN, WDT_OK, SYS_OK, the gates' 2B inputs) have no defined level when their driver opens. CANL sits next to the stop wire (GH pins 4 and 5) | F H21, F H26, F H22, F H28 | OPEN | Clamp toward GND_F. Pull-downs wherever low means stop. Re-order the CAN connector so the stop wire's only neighbour is GND_F |
-| S1-19 | Stop line / watchdog | The watchdog can fail silently (R99 open, U43 stuck), and a stop chain stuck at "run" is found at most once, by bring-up stage 3 | F H24, F H25 | OPEN | An FPGA self-test at each start (withhold the kicks for 2 ms). Arming: accept run only after the FPGA has seen `sys_ok` go low and then high |
-| S1-20 | Module | A module carrying any design but ours can drive every pin in the gate chain. The only safeguard is a bring-up step for the first board | F H36 | OPEN | The first time a module is powered, keep the cable side unpowered. The host refuses to send run unless the design's identity register matches |
+| S1-11 | Battery entry | No battery can meet both the board's own battery requirement and the fuse's 1000 A breaking limit. The 100 A fuse is sure of only 83 A on a warm board, under the 95 A the two channels take at their corner. That 95 A is 2 × 47 A worked by hand, not simulated | A2, C9 | OWNER: D41b (a fuse at the battery is REQUIRED, off the board); OPEN list; correction in `decisions.md` line 1172 | A fuse at the battery terminals; the owner sets the battery's figures. See also S1-12. Related: FR H39 (line 682, see S2-09). HC-10 and HC-11 add a braking limit to the battery's figures |
+| S1-12 | Bus capacitors | A resistive short across the bus (a cracked 2.2 µF 1210 capacitor, or a leaking bulk can) is never cleared and never seen: a fire on the board | F H0, F H6, F H37 | OPEN | Bus ceramics that fail open (two in series, or soft-termination parts). A layout rule keeping them away from edges, holes and wire pads. A battery-current reading compared with the loop's own estimate (H37 a). **FMEA:** to prevent it, FR H0/H37 (line 7; circuit; before first power) and FR H6 (line 244): every bus ceramic becomes a KEMET open-mode, flexible-termination part. That means three 1.5 µF per half-bridge with CVM2 deleted, net +10 parts. The capacitance left at 50 V is unknown. FR H6/H4 (line 257; layout) adds a 5 mm keep-out from holes, edges and wire pads. To detect it, FR H0/H37 (line 26; both; before first power): an INA240 across the fuse F1 reads battery current. A "bus leak" bit is set when both bridges are off, and the host must open an isolator off the board. Service steps are at line 155; what is left is written down at line 296 |
+| S1-13 | Power stage | A shorted MOSFET with the motor turning: nothing on the board can stop the motor's short-circuit current | F H1 | OPEN | Write it down for the builder (`features.md`, BRINGUP). Add a bridge test before each start in the FPGA. Consider switching on all three FETs on the shorted side. **FMEA:** FR H1 (line 132; accept and document; before first motor): write it down. FR H1/H3/H2 (line 66; circuit; before first power): two 100 kΩ from VBUS to phase A per channel, so a shorted FET shows at rest. FR H1/H3/H2 (line 87; fpga; before first motor): `bridge_test.v` pulses each pair of FETs before every start. That is 300 to 450 LUT4, not built, and may not fit with the other FPGA items |
+| S1-14 | Gate driver | The gate driver is a single point of failure for every stop path, and its short-circuit (VDS) monitor is never shown working or even set up | F H8, L21 G | OPEN (depends on S2-01) | Record it in the OPEN list. Add an FPGA fault for current seen while enable is off. Configure the VDS monitor once S2-01 is done. **FMEA:** FR H7/H8 (line 179; fpga; before first motor): hold ENABLE about 35 µs after a fault to read the driver's fault registers. This builds on `drv8353_cfg`. FR H8 (line 205; fpga; before full power): a report-only bit for "current while the bridge is off" (5 A for 0.8 ms). FR H8/H7/H4 (line 192; bring-up and service): a bridge self-test that shows the VDS monitor and nFAULT working on all twelve FETs. FR H8 (line 218): accept the single point and write it down |
+| S1-15 | Over-current trip | One open resistor (R43/R92, 18.7 kΩ) stops all six of a channel's comparators from ever switching. A pin bridge on U19/U40 holds the latch untripped. Both are silent | F H9, F H10 | OPEN | Read OC_HI_REF and OC_LO_REF back on spare converter inputs and refuse to run if either is wrong. Inject a test trip at start-up. **FMEA:** FR H9 (line 313; both; before first power): converter 2's AIN7 reads OC_HI_REF through 2.2 kΩ. Reading that one node is enough, because any single fault in the divider moves it. The second reviewer asks for a band of about ±3 % and the CAL bit set. FR H10 (line 346; both; before full power): the same pin, driven low as an output, injects a test trip through both comparator packages and the latch. It runs in OFF after each reset and adds up to 10 ms at start |
+| S1-16 | Stop line | A single fault can defeat the stop line: 5 V bridged to U53's PG pin holds RUN high | F H19 | OPEN | Take PG off RUN and give it its own input on the may-run gate (a three-input AND such as SN74LVC1G11). Ties in with S3-06. **FMEA:** FR H19 (line 793; circuit; before first motor), as proposed here. U44 becomes an SN74LVC1G11 whose inputs are RAIL_OK (from H18's supervisor, S2-15), WDT_OK and RUN. R159 is deleted and RUN is driven push-pull |
+| S1-17 | Stop line | One open resistor at the stop wire's input (R103, R102 or U54 pin 2) leaves the input floating, and the diode's leakage pulls it toward "run" | F H20, F H27 | OPEN | A second pull-down from RUN_F to GND_F (22 to 47 kΩ, worked in H20 and H27). **FMEA:** FR H20 (line 858; both; before first power) gives 22 kΩ at U54 pin 2. FR H27 (line 1084; circuit; before first power) gives 24 kΩ in the same place. Both reject 47 kΩ. **It is one resistor with two values.** H21's shared-wire sum (S1-18) was worked at 22 kΩ, so redo it if 24 kΩ is chosen |
+| S1-18 | Stop line | A clamp that fails short (D2 or the BAS16) reads "run" on every board on the cable. Battery-side nets (RUN, WDT_OK, SYS_OK, the gates' 2B inputs) have no defined level when their driver opens. CANL sits next to the stop wire (GH pins 4 and 5) | F H21, F H26, F H22, F H28 | OPEN | Clamp toward GND_F. Pull-downs wherever low means stop. Re-order the CAN connector so the stop wire's only neighbour is GND_F. **FMEA, partly a different fix:** FR H21 (line 884; both; before first motor) says do **not** move the clamp to GND_F, because that brings back the old Zener's fault. Keep the BAS16 and rely on H20's 22 kΩ plus the start-up stop test. FR H26 (line 1038; fpga; before first motor) proves the stop chain at each power-up and also keeps the BAS16. FR H22 (line 903; both; before first power) adds six pull resistors: RUN 33 kΩ, WDT_OK 33 kΩ, SYS_OK 15 kΩ at each enable gate, and 100 kΩ pull-ups on STOP_ISO and FAR_LOST. The reviewer's 100 kΩ on RUN fails. FR H28 (line 1124; circuit; before first power) makes the GH pin order RUN_F_IN, GND_F, CANH, CANL, +5V_F. Old cables no longer fit |
+| S1-19 | Stop line / watchdog | The watchdog can fail silently (R99 open, U43 stuck), and a stop chain stuck at "run" is found at most once, by bring-up stage 3 | F H24, F H25 | OPEN | An FPGA self-test at each start (withhold the kicks for 2 ms). Arming: accept run only after the FPGA has seen `sys_ok` go low and then high. **FMEA:** FR H24 (line 964) and FR H25 (line 991), both fpga, before first motor, as one module, `stop_check.v`. It is a scratch draft that synthesised to 57 LUT4, 44 ALU and 36 FF. At each start it freezes the kick and expects `sys_ok` to fall within 0.5 to 2.0 ms. It accepts run only after a stop press seen while CAN traffic runs. The owner must accept pressing and releasing the stop at every start. FR H26 (line 1038) proposes a similar power-up check of its own; the two should become one |
+| S1-20 | Module | A module carrying any design but ours can drive every pin in the gate chain. The only safeguard is a bring-up step for the first board | F H36 | OPEN | The first time a module is powered, keep the cable side unpowered. The host refuses to send run unless the design's identity register matches. **FMEA:** FR H36 (line 1375; fpga; before first motor): a 32-bit build identity (SHA-256 of the sources and pin map) in read-only registers 33 and 34. The host keeps the stop wire at "stop" until every node reports an identity on its list. Registers 33 and 34 are also claimed by other proposals (2.8) |
 
 ### 2.3 S2: Damage or will not work (26)
 
 | ID | Subsystem | Finding | Found by | Status | Proposed fix |
 |---|---|---|---|---|---|
-| S2-01 | Gate driver setup | The FPGA never writes the DRV8353's registers, so the driver runs on its reset values. IDRIVE (gate current) is 1 A on and 2 A off: 197 V simulated at turn-off on a 100 V MOSFET, assuming 10 nH of loop inductance, and a possible gate bump. The power-up VDS level is reset too. The registers are wiped again whenever ENABLE is low for 1 ms, which happens on every stop | A9, A10, L fpga-1, fpga-2, fpga-3, fpga-4, fpga-6, fpga-7, fpga-10 | ASSIGNED: `drv8353_cfg.v` is in commit 396fdb4 but not wired in. The pieces still to add are listed in `fpga/dual/DRV8353.md` section 6 and in integration_todo item 1 | Wire `drv8353_cfg` in, and rewrite the registers after every time ENABLE goes low. The owner picks IDRIVE. It is a trade. At 76 A, 0.3 A raises the switching heat per MOSFET from 1.85 to 8.2 W by lesson 02's sum, or from 3.2 to 12.5 W by lesson 06's. The two sums are not reconciled (L owner-decision-4, owner-decision-8; section 4, B4) |
-| S2-02 | Back-EMF over the bus | Field weakening has no speed limit. With the bridge off and the battery's path open, the MOSFETs' diodes charge the bus to the motor's own voltage: 60 to 80 V above about 16,300 rpm (the audit's back-EMF figure; on the bus, after two diode drops, 60.3 V comes at 16,650 rpm: section 4, A1), on 80 V parts, with only a 5 W surge diode to hold it. Past about 17,800 rpm that diode cannot hold it | A12, A20, L21 #1 (A) | Circuit side OWNER: D41d, "back-EMF under 58 V", OPEN list. FPGA side ASSIGNED: integration_todo "speed bound" | A speed ceiling in `channel_core.v`: compare `ff` (speed × flux) with a new register limit. A motor driven from outside is not covered except by a brake resistor or clamp |
+| S2-01 | Gate driver setup | The FPGA never writes the DRV8353's registers, so the driver runs on its reset values. IDRIVE (gate current) is 1 A on and 2 A off: 197 V simulated at turn-off on a 100 V MOSFET, assuming 10 nH of loop inductance, and a possible gate bump. The power-up VDS level is reset too. The registers are wiped again whenever ENABLE is low for 1 ms, which happens on every stop | A9, A10, L fpga-1, fpga-2, fpga-3, fpga-4, fpga-6, fpga-7, fpga-10 | ASSIGNED: `drv8353_cfg.v` is in commit 396fdb4 but not wired in. The pieces still to add are listed in `fpga/dual/DRV8353.md` section 6 and in integration_todo item 1 | Wire `drv8353_cfg` in, and rewrite the registers after every time ENABLE goes low. The owner picks IDRIVE. It is a trade. At 76 A, 0.3 A raises the switching heat per MOSFET from 1.85 to 8.2 W by lesson 02's sum, or from 3.2 to 12.5 W by lesson 06's. The two sums are not reconciled (L owner-decision-4, owner-decision-8; section 4, B4). Related FMEA responses that need `drv8353_cfg` first: FR H35 (line 1342) and FR H7/H8 (line 179). HC-05 to HC-08 correct figures used in this choice |
+| S2-02 | Back-EMF over the bus | Field weakening has no speed limit. With the bridge off and the battery's path open, the MOSFETs' diodes charge the bus to the motor's own voltage: 60 to 80 V above about 16,300 rpm (the audit's back-EMF figure; on the bus, after two diode drops, 60.3 V comes at 16,650 rpm: section 4, A1), on 80 V parts, with only a 5 W surge diode to hold it. Past about 17,800 rpm that diode cannot hold it | A12, A20, L21 #1 (A) | Circuit side OWNER: D41d, "back-EMF under 58 V", OPEN list. FPGA side ASSIGNED: integration_todo "speed bound" | A speed ceiling in `channel_core.v`: compare `ff` (speed × flux) with a new register limit. A motor driven from outside is not covered except by a brake resistor or clamp. HC-09: current through the diodes starts at about 14,000 rpm, not 15,040 |
 | S2-03 | FPGA identify | RAMP2 raises the open-loop voltage with no V_MAX limit, until it wraps to full negative | A11 | FIXED-BR (BR-ID) | As done on the branch |
 | S2-04 | FPGA identify | RAMP2, SET2, STEP and ROT1 have no timeout. The test current is held for ever, and identification locks up for both channels | A13 | FIXED-BR (BR-ID: flag 8, TIMEOUT) | As done on the branch |
-| S2-05 | Battery plug-in | The driver's VDRAIN pin allows at most 2 V/µs. Plugging in with no pre-charge can exceed that and ring the bus past 80 V. The pre-charge requirement can be met on paper and still give a plug-in with no pre-charge | A15, F H38, C8 | OWNER: D41e (pre-charge REQUIRED, off the board); correction under D41 "Corrections, row e". H38 OPEN | Rewrite the requirement: pre-charge through 1 to about 15 Ω, hold at least 5 RC, at every contact that closes (H38) |
+| S2-05 | Battery plug-in | The driver's VDRAIN pin allows at most 2 V/µs. Plugging in with no pre-charge can exceed that and ring the bus past 80 V. The pre-charge requirement can be met on paper and still give a plug-in with no pre-charge | A15, F H38, C8 | OWNER: D41e (pre-charge REQUIRED, off the board); correction under D41 "Corrections, row e". H38 OPEN | Rewrite the requirement: pre-charge through 1 to about 15 Ω, hold at least 5 RC, at every contact that closes (H38). **FMEA:** FR H38 (line 619; bring-up or service test; before full power) narrows it to 1 to 10 Ω, held at least 0.1 s, at every contact that can close the battery path. Above about 16.7 Ω the logic's 10.8 W can stall the charge. The text changes in four places; no board parts change |
 | S2-06 | Over-voltage trip | The trip level was a typed constant, not worked from the resistors. The comparator read the bus through a 317 µs filter, 8 to 14 V late on a rising bus | A28, A31 (lessons 04 and 13, per D42) | FIXED-MAIN: D41j gives it its own 3.2 µs divider with 0.1 % parts, 58.2 to 63.1 V | Done |
-| S2-07 | Over-voltage trip | One open or short in the over-voltage path silently removes that channel's trip. An open R151/R157 drives the LM339LV's input far past its 6 V rating, and the same package holds phase C's current comparators | F H14, F H15 | OPEN | A second over-voltage trip in the FPGA, from its own bus reading. A clamp on OV_SENSE (the FMEA proposes a BZX84C5V1, which costs about 0.27 % of the level) |
+| S2-07 | Over-voltage trip | One open or short in the over-voltage path silently removes that channel's trip. An open R151/R157 drives the LM339LV's input far past its 6 V rating, and the same package holds phase C's current comparators | F H14, F H15 | OPEN | A second over-voltage trip in the FPGA, from its own bus reading. A clamp on OV_SENSE (the FMEA proposes a BZX84C5V1, which costs about 0.27 % of the level). **FMEA:** FR H14 part 1 (line 458; fpga; before first motor) adds a second over-voltage stop from the FPGA's own bus reading, with no parts. Charging stops at 54.0 V and the bridge stops at 56.5 V. FR H14 part 2 (line 497; both; before first motor): 1 kΩ links put OV_SENSE and OV_TRIP_REF on converter 2's AIN4 and AIN7, so the FPGA watches the hardware path. FR H15 (line 577; circuit; before first power): that same 1 kΩ link limits the LM339LV's input when R151/R157 opens, **so no BZX84C5V1 is needed**. The diode drop it relies on is not in TI's sheet (unverified) |
 | S2-08 | Bus reading | The FPGA's bus reading (`M<n>_VBUS_SENSE`, 100 nF) is slow. With both channels braking at 60 A and the battery lost, the bus reaches 74.2 V; with 10 nF it would stop at 66.7 V | L21 F | ASSIGNED as a proposal (integration_todo "VBUS_SENSE cap 100n->10n") | Change to 10 nF, after checking what the ADS7038's input needs from its source |
-| S2-09 | Wire pads | The motor pads took 2.5 mm² wire, rated 32 A, against 60 A continuous. The battery pads now take 6 mm² (54 A), against the 61.7 to 95 A the board draws | FP1, F H39 | Partly FIXED-MAIN: D42g moves all eight pads to 6 mm² (54 A). The layout still has the old footprints. H39 is OPEN | Size the battery lead for the current the owner allows all day (10 mm² or 16 mm²) and give it a lug or bolt, or hold register 30 under the lead's rating |
+| S2-09 | Wire pads | The motor pads took 2.5 mm² wire, rated 32 A, against 60 A continuous. The battery pads now take 6 mm² (54 A), against the 61.7 to 95 A the board draws | FP1, F H39 | Partly FIXED-MAIN: D42g moves all eight pads to 6 mm² (54 A). The layout still has the old footprints. H39 is OPEN | Size the battery lead for the current the owner allows all day (10 mm² or 16 mm²) and give it a lug or bolt, or hold register 30 under the lead's rating. **FMEA:** FR H39 (line 682; fpga; before full power): a board-total battery limit, `BATT_TOTAL` = 50 A, set as an FPGA build parameter and shared by both channels. It costs about 40 to 80 LUT4, an estimate. Registers 30 and 31 stay as they are |
 | S2-10 | Fuse copper | The fuse's copper is below the maker's minimum (Bel asks for 6 oz, 33 mm wide) | FP26 | OPEN (`board/dual/LAYOUT.md` line 86) | Wider or heavier copper at the fuse, in the layout |
 | S2-11 | Battery entry | A reversed battery destroys the board, and there is no + / − marking at the battery pads | FP24, OPEN list | OPEN (the marking was added to `layout.py` by 15:04, not yet run: 2.7) | Silkscreen marking. The owner decides on reverse protection (the battery switch and plug are off the board) |
 | S2-12 | Programming port | The programming header's ground is the battery's negative, so a programmer joins the computer's ground to the battery. There is no ESD array and no capacitor at its reference pin (both are in Gowin's reference circuit) | FP20, P43 | OWNER: D42j, OPEN list. P43 OPEN | A USB isolator off the board, or programme only with nothing else earthed. Add Gowin's ESD array |
 | S2-13 | FPGA start | A motor that is still turning cannot be started again: the zero-current measurement drives all three legs alike, which shorts the turning motor, and the run trips within about 60 µs (63 µs in the README's table) | L21 #3 (C) | ASSIGNED: integration_todo ("run into turning motor") | If the encoder moved during wake-up, skip the measurement and keep the last zeros (the `moved` change in L21 C, around `channel_core.v` line 270; not tried) |
 | S2-14 | FPGA sensing | A current amplifier that goes blind reaches 145 A at 60 A before the other comparators act. The three-currents check waits 16 periods (`SENSE_N`, a PLACEHOLDER). A step in the bus voltage ends in an over-current trip, because there is no bus feed-forward | L21 G, L22 (SENSE_LIMIT) | OPEN | Feed forward the bus reading (register 28). Set `SENSE_LIMIT` to 6.4 A (1271 in FPGA units) and keep 16 periods (L22). Set up the VDS monitor (S2-01) |
-| S2-15 | Supplies | If a regulator loses its feedback: 34 to 56 V appears on the 12 V rail (U51), or about 12 V on the 5 V rail (U52). A 3.3 V rail that runs high is not detected, so the trips move up and the module's I/O gets 5 V | F H16, F H17, F H18 | OPEN | A supervisor or crowbar with a fuse or PTC on each rail. Add an over-voltage term to the rail-good signal |
-| S2-16 | MOSFETs | No gate-source resistor at any MOSFET: an open gate floats, is turned on by the other FET's edges, and causes shoot-through | F H2 | OPEN | 12 resistors, 10 to 100 kΩ, at the FETs' own pins. The value is a design decision with no reference |
-| S2-17 | MOSFETs | An open source or drain on one FET drives the phase to −50 V or +105 V by avalanche every period, past SHx's and the INA240's ratings. The VDS monitor cannot see it | F H3 | OPEN | First a small ngspice case with a hand figure. Then a bridge test before start, and a check of phase voltage against command while running |
-| S2-18 | Gate driver | One open joint on SHx or GLx leaves a gate with no path to turn it off. Neighbouring-pin bridges put the bus on low-voltage parts: VIN-VCC (pins 43 and 44), and possibly VGLS-CPL | F H4, F H5 | OPEN | Rate CVCC (C21, C80) at 100 V. First driver wake-up at the lowest allowed bus voltage. Inspect the QFN joints |
-| S2-19 | Gate driver | An open nFAULT joint, or nFAULT stuck at the rail, hides every driver fault from the FPGA | F H7 | OPEN (needs S2-01) | Read register 0 over SPI every few ms and compare its FAULT bit with the pin |
-| S2-20 | Comparators | Neighbouring comparator pins carry two different phases' trip nodes (U16 and U17, pins 7 and 8) | F H11 | OPEN | Reorder the comparator inputs so pins 7 and 8 carry the same node. No parts change |
-| S2-21 | CAN cable | Nothing limits the cable's 5 V: one shorted part shorts every node. The CAN ESD diode (24 V working) and the chip (58 V) are below the 60.3 V battery, so a CAN wire touching battery+ conducts battery current | F H29, F H30, P28, P29 | OPEN | A fuse or PTC on the board's +5V_F, and REQUIRED_OFF_BOARD wording for the cable source. Either decide CAN wiring is kept apart from battery wiring, or use protection above 60 V |
-| S2-22 | Encoder ports | Phase or bus voltage on the encoder supply pin reaches +5V and takes out both channels' logic. On a signal pin it destroys the receiver, whose outputs reach the FPGA with no series resistor | F H31, F H32, OPEN list ("six encoder wires have no protection diode") | OPEN | A protection switch rated for the bus on pin 1. Series resistors and clamps sized for 60 V, or an off-board requirement to keep the cables apart |
-| S2-23 | Thermistor | An encoder signal can fake the motor-temperature reading silently, with a plausible value | F H33 | OPEN | Swap pins 9 and 10, so that the thermistor's only neighbour is ground |
-| S2-24 | Module socket | MOD_3V3 (J13 pin 50) is next to +5V (pin 52). One bridge puts 5 V on the module's 3.3 V rail, and no bring-up step looks for it | F H34 | OPEN | Bring-up stage 1 and 2 rows that measure MOD_3V3 against +5V |
-| S2-25 | Trip margin | The hardware trip can act below the FPGA's own current limit. On the lowest-tolerance board, 70 A plus field weakening reaches 78.5 A against a trip at 77.6 A, and that board tripped. At 76 A the margin is 0.2 A at worst, and the edge disturbance alone can trip it | L22 #1, L owner-decision-2, owner-decision-9, owner-decision-10 | ASSIGNED: integration_todo (lesson 22) | Middle trip resistor 18.7 k → 20.5 k (83.5 A nominal; worked by hand only, not simulated), or a default `i_max` of 66 A |
+| S2-15 | Supplies | If a regulator loses its feedback: 34 to 56 V appears on the 12 V rail (U51), or about 12 V on the 5 V rail (U52). A 3.3 V rail that runs high is not detected, so the trips move up and the module's I/O gets 5 V | F H16, F H17, F H18 | OPEN | A supervisor or crowbar with a fuse or PTC on each rail. Add an over-voltage term to the rail-good signal. **FMEA:** FR H16 (line 728; both; before full power) and FR H17 (line 748; circuit; before first power) share one TLV1702 and a TL431B on +12V. Comparator 1 holds U51 off while +12V is above about 14.7 V, and a divider on U51's EN pin adds an under-voltage start at about 18 V. Comparator 2 fires a crowbar MOSFET (DMN3404L) on +5V. No fuse or PTC is proposed: only U51's current limit holds the crowbar. FR H18 (line 771; both; before first motor): a TPS3700 window on +3V3 makes RAIL_OK, an input of S1-16's gate. A regulator's own FET stuck on is accepted (line 818). The new monitors get bring-up rows (line 835) |
+| S2-16 | MOSFETs | No gate-source resistor at any MOSFET: an open gate floats, is turned on by the other FET's edges, and causes shoot-through | F H2 | OPEN | 12 resistors, 10 to 100 kΩ, at the FETs' own pins. The value is a design decision with no reference. **FMEA, two values:** FR H2 (line 47; circuit; before first power) gives 10 kΩ at each FET's own pads. It cannot stop the gate lift on each edge, and it does not help a cracked gate lead. FR H4 (line 270) offers 47 kΩ, as an owner option, for the same twelve places. Pick one. Bring-up row 1.8's expected reading follows it (9.4 kΩ or 35.8 kΩ). HC-04 adds a reason to fit them |
+| S2-17 | MOSFETs | An open source or drain on one FET drives the phase to −50 V or +105 V by avalanche every period, past SHx's and the INA240's ratings. The VDS monitor cannot see it | F H3 | OPEN | First a small ngspice case with a hand figure. Then a bridge test before start, and a check of phase voltage against command while running. **FMEA:** FR H1/H3/H2 (line 66) and `bridge_test.v` (line 87) find an open FET before a start (see S1-13). FR H3 (line 110; fpga; before full power) checks each phase voltage against its command while running, with the phase filter kept on. That is 200 to 300 LUT4, not built |
+| S2-18 | Gate driver | One open joint on SHx or GLx leaves a gate with no path to turn it off. Neighbouring-pin bridges put the bus on low-voltage parts: VIN-VCC (pins 43 and 44), and possibly VGLS-CPL | F H4, F H5 | OPEN | Rate CVCC (C21, C80) at 100 V. First driver wake-up at the lowest allowed bus voltage. Inspect the QFN joints. **FMEA, a different fix:** FR H5 (line 231; circuit; before first power): tie the driver's unused buck input VIN (pin 43) to GND instead of VBUS, so no bus voltage sits next to VCC. CVCC stays at 16 V. The response marks this unverified until it is logged in `datasheet-log.md`. Its second reviewer refuted the VGLS-CPL half. FR H4 (line 270; 47 kΩ option), FR H4/H7 (line 283; bring-up rows and an X-ray of U1/U22), FR H6/H4 (line 257; flex keep-out) |
+| S2-19 | Gate driver | An open nFAULT joint, or nFAULT stuck at the rail, hides every driver fault from the FPGA | F H7 | OPEN (needs S2-01) | Read register 0 over SPI every few ms and compare its FAULT bit with the pin. **FMEA:** FR H7/H8 (line 179) reads the fault registers before ENABLE drops. FR H8/H7/H4 (line 192) and FR H4/H7 (line 283) add bring-up rows that show nFAULT going low. All need S2-01 |
+| S2-20 | Comparators | Neighbouring comparator pins carry two different phases' trip nodes (U16 and U17, pins 7 and 8) | F H11 | OPEN | Reorder the comparator inputs so pins 7 and 8 carry the same node. No parts change. **FMEA: refuted.** FR H11 (line 380; accept and document; before full power): pins 7 and 8 sit on opposite sides of the package, 4.3 mm apart, so **do not reorder**. The real close pair is U17/U38 pins 8-9, the over-voltage comparator's own two inputs. The response covers it with an FPGA over-voltage stop at 63.5 V, and with 0.1 % parts in the converter's bus divider |
+| S2-21 | CAN cable | Nothing limits the cable's 5 V: one shorted part shorts every node. The CAN ESD diode (24 V working) and the chip (58 V) are below the 60.3 V battery, so a CAN wire touching battery+ conducts battery current | F H29, F H30, P28, P29 | OPEN | A fuse or PTC on the board's +5V_F, and REQUIRED_OFF_BOARD wording for the cable source. Either decide CAN wiring is kept apart from battery wiring, or use protection above 60 V. **FMEA:** FR H29 (line 1159; bring-up or service; before first motor) adds no board part. REQUIRED_OFF_BOARD gets "the cable's 5 V is limited to 1.0 A and switches off within about 10 ms" (example: a TPS2553-1 at the host). FR H30 (line 1190; accept and document): the GH connector itself is rated only 50 V, so keep CAN wiring apart from battery wiring |
+| S2-22 | Encoder ports | Phase or bus voltage on the encoder supply pin reaches +5V and takes out both channels' logic. On a signal pin it destroys the receiver, whose outputs reach the FPGA with no series resistor | F H31, F H32, OPEN list ("six encoder wires have no protection diode") | OPEN | A protection switch rated for the bus on pin 1. Series resistors and clamps sized for 60 V, or an off-board requirement to keep the cables apart. **FMEA:** FR H31 (line 1222; circuit; before first motor): one MBR1H100SFT3G Schottky in series with each encoder port's 5 V. FR H32 (line 1252; accept and document): contain it off the board. Encoder cables run apart from the phase leads, and hub motors whose sensor wires share the phase harness are not supported. H31 and H32 are one owner decision |
+| S2-23 | Thermistor | An encoder signal can fake the motor-temperature reading silently, with a plausible value | F H33 | OPEN | Swap pins 9 and 10, so that the thermistor's only neighbour is ground. **FMEA:** FR H33 (line 1283; both; before full power), the same swap. It adds an I²t winding-heat fold-back in the FPGA, using registers 35 and 36 with placeholder values |
+| S2-24 | Module socket | MOD_3V3 (J13 pin 50) is next to +5V (pin 52). One bridge puts 5 V on the module's 3.3 V rail, and no bring-up step looks for it | F H34 | OPEN | Bring-up stage 1 and 2 rows that measure MOD_3V3 against +5V. **FMEA:** FR H34 (line 1316; bring-up; before first power), as proposed: rows 1.15 and 2.15 and a stage 4 step, written through `bringup_check.py`. A contact bent while the module is being fitted is still not caught |
+| S2-25 | Trip margin | The hardware trip can act below the FPGA's own current limit. On the lowest-tolerance board, 70 A plus field weakening reaches 78.5 A against a trip at 77.6 A, and that board tripped. At 76 A the margin is 0.2 A at worst, and the edge disturbance alone can trip it | L22 #1, L owner-decision-2, owner-decision-9, owner-decision-10 | ASSIGNED: integration_todo (lesson 22) | Middle trip resistor 18.7 k → 20.5 k (83.5 A nominal; worked by hand only, not simulated), or a default `i_max` of 66 A. HC-01 to HC-03 make the margin smaller still |
 | S2-26 | Encoder jumpers | The six end-resistor jumpers were made as delivered. With the 4.7 nF of D40, a single-ended encoder then read edges 4.8 to 13.8 µs late and lost counts at speed | A1 | FIXED-MAIN (D41c: open as delivered). The layout still differs (S5-06) | Done |
 
 ### 2.4 S3: Marginal (30)
@@ -636,19 +1069,153 @@ This subsection was added when the sections were put together. It changes no cou
 
   Read the review's own "effort" lines before acting on any of them.
 
-### 2.8 What this register does not cover
+### 2.8 The FMEA responses, and where they clash (added about 16:00)
+
+**What to take away.** Every FMEA hazard now has a proposed fix, written down in
+`board/reviews/fmea-responses-2026-12-10.md`. Each S1 and S2 row above names its fix. The fixes were written one
+hazard at a time, and several of them claim the same converter input, register number or status bit. Those
+clashes must be settled before any of the fixes is coded. Nothing in this subsection was run.
+
+- **What the file holds:** 51 proposals for the 40 hazards (H0 to H39). Each has its kind, priority, cost, the
+  check that would prove it, and its sources. The file says a second agent reviewed each one, but it records only
+  16 verdicts (7 not sound as drafted).
+- **A later re-check** (`board/reviews/fix-recheck/`, 16:06, read-only) gave each of the 51 a sceptical second
+  review. It judges 49 to need changes, H17's crowbar wrong as written, and H21 sound with small corrections.
+  Several of its points touch the clashes below: for example, it finds H6's ceramics conflict with H0/H37's on the
+  same 20 parts, and puts H0/H37's net cost at +4 parts, not +10. Read a fix's re-check file before using it.
+- **By priority:** 18 before first power, 20 before first motor, 11 before full power, 2 later. (Counted from the
+  file's "Priority" lines.)
+- **By kind:** 12 circuit, 12 FPGA, 12 both, 7 bring-up or service test, 7 accept and document, 1 layout.
+- **Where a response replaces the fix written in a row:**
+  - S1-03: the driver's own SPI is used, not new pins;
+  - S1-18: the BAS16 clamp stays, and is not moved to GND_F;
+  - S2-07: no BZX84C5V1;
+  - S2-15: no fuse or PTC on the rails;
+  - S2-18: VIN goes to GND, rather than a 100 V CVCC;
+  - S2-20: refuted, so the pins are not reordered.
+- **Converter inputs claimed twice.** Converter 2's spare inputs are each claimed by more than one response:
+  - AIN4 by FR H0/H37 (battery current, motor 1's converter only), FR H12/H13 (TRIP_OK read-back) and FR H14 part
+    2 / H15 (OV_SENSE read-back);
+  - AIN7 by FR H9/H10 (OC_HI_REF read-back and test trip) and FR H14 part 2 (OV_TRIP_REF read-back).
+- **Register numbers claimed twice:**
+  - registers 33 and 34 by FR H14 part 2 (the two over-voltage readings) and FR H36 (the build identity);
+  - register 33 also by plan `w03-speed-bound.md` (the speed bound).
+  - FR H33 claims registers 35 and 36.
+- **Status bits.** The responses read the main checkout, where status bits 11 to 13 are spare. They claim bit 11
+  (H14, H15, H24, H33, H35), bit 12 (H14 part 1, H24) and bit 13 (H24, H38). But the unmerged BR-PROT branch
+  already uses bits 11 to 14 (S1-04, S1-08, S1-09, S1-10). The wiring plans add more claims: bit 11 by w01
+  (`drv_bad`) and w06 (`fault_sense`), bits 12 and 13 by w02, bit 14 by w03 (5.1, "Two cautions").
+- **Proposals that overlap:**
+  - two FPGA over-voltage stops built on the same bus reading: H14 part 1 (54.0 V and 56.5 V) and H11 (63.5 V);
+  - two start-up proofs of the stop chain: H24/H25 (`stop_check.v`) and H26;
+  - two values for one resistor: H20 and H27 (22 kΩ or 24 kΩ);
+  - two values for the gate-source resistors: H2 and H4 (10 kΩ or 47 kΩ).
+- **FPGA room.** The FPGA responses quote different figures for what is used or left: about 1,300 places left in
+  H0/H37, 18,028 used in H26, and 22,503 of 23,040 used in H35. Nobody has fitted all the proposals together. H1's
+  bridge test (line 87) says itself that the FPGA items may not all fit.
+- **Scratch work it cites:** several responses point to `/tmp/claude-1000/s/375823816851/scratchpad/fmeafix/`.
+  The draft `stop_check.v` and the `sums.py` checks for H20 to H25 are there, and a reboot can clear them. The
+  response text in the project file states each result, so the scratch files are back-up, not the only record.
+
+### 2.9 Lesson hand figures judged wrong, where it matters (HC-01 to HC-23; added about 16:00)
+
+**What to take away.** An independent review re-worked 478 of the lessons' hand figures and judged the lesson
+wrong in 55 places (`board/reviews/hand-calcs-2026-12-10.md`). Thirty of those 55 were judged here to matter: they
+change a design choice, an owner decision or a check's real verdict, or they leave text a reader would act on.
+They make up the 23 rows below. The most serious: on
+a board with its worst parts, neither 70 A at the over-voltage edge nor 76 A held has any room under the hardware
+trip (HC-01, HC-02). The 300 mA gate drive that study d06 recommends breaks the counted dead-time rule (HC-05), and
+it heats a held-still MOSFET past 125 °C (HC-06).
+
+- **Status of every HC row:** OPEN. A draft correction exists for each in
+  `board/reviews/lesson-corrections/NN.md`. NN is the place's number in the review: `00.md`
+  is lesson 01, and `54.md` is the last place in lesson 23. The drafts are in git since `4a33dfe`. Each
+  proposes changing the lesson's text or script to the corrected figure given in the row. Where a draft and the
+  review disagree, the row says so. None is applied. Each lesson must be re-run against its hand figure, one job at
+  a time.
+- **Columns.** "Review line" is the line in `hand-calcs-2026-12-10.md` where that place's section starts. The class
+  (S2 to S4) is this register's own judgement, on the scale in 2.1. The rows are not part of the 104 or the totals
+  in 2.1.
+- **The other 25 places** were judged not to change a decision: wording, stale figures, or small gaps inside a
+  check's tolerance. They are in the review, and each has a draft.
+
+| ID | Class | Lesson: what | Lesson said → corrected figure | Why it matters; rows it touches | Review line; draft |
+|---|---|---|---|---|---|
+| HC-01 | S2 | 01: room between 70 A and the trip at a 60.3 V bus | "About 0.9 A, ENOUGH". The divider's share was put at "about 1 %" and left out. → With 1 % parts the divider alone moves the trip down by up to 1.59 %. The lowest trip is 77.50 A against a 77.85 A peak: **−0.34 A, NOT ENOUGH** (+0.95 A at 50.4 V). Draft 00 also finds no room. It says the review mixed two frames: the shunt and gain errors also scale register 32 | A printed note; no check flips. New evidence for S2-25 and B2: plain 70 A at the over-voltage edge reaches the trip on a worst-case board. It supports 20.5 kΩ or 66 A. Draft 00: 0.1 % divider parts alone are not enough | 33; `00.md` |
+| HC-02 | S2 | 05 part 5: 76 A held, parts at their worst | 0.20 A of room, PASS → −0.02 A (−0.12 A counting the converter's non-linearity): **FAIL**. Draft 06: about 0.16 A short, because the amplifier's zero error was left out. 70 A keeps about 5.9 to 6.0 A | A check that should fail passes. 76 A is not a safe default (S2-25, B2) | 221; `06.md` |
+| HC-03 | S2 | 11: deepest dip at the trip input from a short pulse | 8.3 A → about 10.9 A. The lesson's duty sweep stopped at 96 %, so it missed shorter pulses. The current into the bridge that can trip falls from about 71 A to 68.5 A. The "lower FPGA limit" option falls from about 65 A to 62 A while turning. The 24.3 kΩ trip option still clears (87.2 A against 90.5 A) | No check flips; the two disturbance checks already fail. It changes the figures in S2-25 and B2 | 550; `18.md` |
+| HC-04 | S2 | 12: plugging the battery in, worst MOSFET on a hot board | How far the threshold falls when hot: 0.55 → 0.61 V, so 1.59 V hot. Current through one leg: 7.1 → about 9.5 A. Worst-case Crss scale: 1.48 → about 1.75. Draft 24: neither is a datasheet bound. What the MOSFET stands at 25 V (SOA): 19 → about 26.6 A, an error on the safe side. With 1.75 at 100 °C, about 25 A flows at the lesson's 1.65 V threshold, and more at 1.59 V. All of these are read from graphs | Little or no margin at plug-in. That supports a pre-charge (S2-05, FR H38) or gate-source resistors (S2-16, FR H2). The difference between hand and simulation is past the row's 30 % tolerance | 662, 697, 728; `22.md`, `23.md`, `24.md` |
+| HC-05 | S3 | 08: dead-time rule at the proposed 300 mA turn-off | PASS at 123 ns (Qgs / IDRIVEN, the wrong quantity) → the off-going gate takes 257 to 418 ns. Twice that is 514 to 835 ns, over the FPGA's 417 ns: **FAIL**. At today's 2 A: 63 ns, PASS. Draft 11: right for `dual.py`, but not for the single-channel `run.py` | Study d06 recommends 300/300 mA. Shoot-through would then be prevented only by the driver's own VGS handshake and dead time, which DUAL.md calls unverified (S2-01, S3-21, B4, B5) | 357; `11.md` |
+| HC-06 | S3 | 06: 60 A held still, 0.3 A gate drive, 50 °C frame | "One FET takes it all": 110 °C → about 127 °C, over 125 °C. Shared by the pair: 80 → 97 °C. The held-still formula left out switching heat | The two-channel `dual.py` counts it, and passes at today's 1 A / 2 A drive (120 °C). DUAL.md part 5 gives 120 °C at 60 A and 150 °C at 76 A with 0.3 A. It weighs on d06's 300 mA, and on S3-21 | 304, 324; `09.md`, `10.md` |
+| HC-07 | S3 | 02: avalanche energy per turn-off at the reset setting (10 nH, 80 A, 60.3 V) | 32 µJ, 0.64 W → about 81 µJ, 1.6 W at 20 kHz. The MOSFET takes more than the energy stored in the inductance | A note. It strengthens S2-01: the reset setting must not be used. Compare the avalanche rating with the larger figure | 84; `02.md` |
+| HC-08 | S4 | 02: bump on the gate held off, reset 1000 mA, worst gate resistance | 1.80 V, FAIL, "850 mA largest" → about 1.44 V at 50.4 V and 1.54 V at 60.3 V (draft 01), under the 1.55 V hot limit. A cautious FAIL can still be defended, since Cgd near 0 V is larger | The "850 mA" limit used in the IDRIVE choice (B4) is not what the model gives | 57; `01.md` |
+| HC-09 | S2 | 15: current through the MOSFET diodes after a stop at speed | Starts at about 15,040 rpm; 6.9 A at 15,600 rpm → starts at about 14,000 rpm (50.5 V bus); about 14.2 A peak at 15,600 rpm (simulated 12.5 A). The check allows three times the hand figure | An input to S2-02's speed ceiling (studies d01, w03): the pumping starts about 7 % lower in speed than the lesson says | 900; `30.md` |
+| HC-10 | S3 | 15: what braking sends back to the battery | "Up to 26 A" → one channel braking at 60 A from top speed sends about 35 to 43 A (draft 29: 39 to 43 A). Both channels together send about 83 A. The 60.3 V trip is reached at about 0.13 to 0.15 Ω of battery and lead | The battery requirement needs a braking limit (S1-11, A1, A2). S4-14 already lists the "26 A" text | 870; `29.md` |
+| HC-11 | S3 | 04: battery-and-lead resistance at which the worst braking reaches the trip (both channels 76 A from 12,900 rpm) | 0.107 Ω → 0.082 Ω if every board must be safe (lowest trip 58.2 V); 0.111 Ω at the nominal 60.6 V | The same battery requirement as HC-10 | 198; `05.md` |
+| HC-12 | S3 | 10: the 3.3 V rail is 3.318 V | Trip ±80.16 A, and one count is 81.01 mA, not 80.57 mA (0.55 %). With the regulator's ±2 % feedback tolerance, the trip spans about 78.6 to 81.8 A | An FPGA scale fixed at 80.57 mA carries a 0.55 % gain error (S3-29). Draft 00 adds that the trip in true amperes moves with the rail | 504; `16.md` |
+| HC-13 | S3 | 17: 3.3 V regulator ripple at light load | About 11 to 12 mV → about 27 to 36 mV. Draft 34: about 31 mV, up to 41 mV. The review: up to 50 mV once the capacitors lose capacitance under DC voltage | This rail is the converters' reference, so about 0.8 % goes into the current-reading error budget (S3-29) | 1023; `34.md` |
+| HC-14 | S4 | 10 and 11: what the trip comparators see | "Trip 16 µs slower in the slow setting"; "80.5 A"; "the same filtered signal" → since D41f the comparators have their own 1 kΩ / 1 nF. The delay is the same in both settings (about 0.7 µs), and the trip is at about 79.7 A | Stale text that would mislead the choice of filter setting (S3-02) | 526, 607; `17.md`, `20.md` |
+| HC-15 | S3 | 19: open-collector encoder speed limit (2 m, 200 pF, 2.2 kΩ) | 648 kHz → about 415 kHz. The D5065 with a 2048-line encoder (464 kHz) is out; the 6374 (292 kHz) is in | Choosing an encoder (C1, C2; d07 says revisit once one is chosen) | 1307; `44.md` |
+| HC-16 | S3 | 19: dead short at the encoder connector, 0.27 Ω resistor | About 14 A, 53 W, 0.1 mJ → about 17 to 18 A and 74 to 86 W at the start, and 0.12 to 0.19 mJ over 2 µs. The review and draft 47 differ inside these ranges | The resistor's pulse rating is still unverified. The figure changes in the 0.27 or 0.22 Ω choice (S3-27, D42s) | 1396; `47.md` |
+| HC-17 | S4 | 19: README headline and idle levels | "20 PASS, 2 FAIL, exit 1" → with the 2.2 kΩ pull-up, all four idle cases read HIGH. The script already uses 2.2 kΩ; the README is stale | The README is what a reader trusts | 1272; `43.md` |
+| HC-18 | S3 | 23: sink-to-air needed for 30 A in both channels all day | 2.18 °C/W, which is only an upper bound → about 2.0 (1.75 to 2.1). In the 2.0 °C/W column, 32 A at 40 °C becomes about 28 to 30 A | Layout requirement e, and B3. Study d09 aims for 1.0 °C/W, well inside either figure | 1460; `50.md` |
+| HC-19 | S3 | 23: shunt rating above a 70 °C terminal | OPEN item 6 → the rating falls as 6 W × (170 − T)/100. At 60 to 70 A while turning, the shunts are inside it wherever the MOSFETs and drivers are inside theirs. Held still at 70 A, the terminal limit is 129 °C (88 °C under the half-rating rule) | Mostly closes the shunt half of S3-22. Here the lesson was on the safe side | 1476; `51.md` |
+| HC-20 | S3 | 23: bus capacitor ripple, motor held still at 70 A | "No ripple to speak of" → about 3.4 A in each of the six capacitors, over their 2.98 A all-day rating (5.8 A when turning) | Adds to S3-01 and B1: held still is also over the rating | 1507; `52.md` |
+| HC-21 | S4 | 16: servo motor loop gains, and how many times they are halved | The hand figure borrows the board's own count (two halvings, 250 Hz). The rule applied to the model gives three (125 Hz). A 900 µH motor sits on the edge between the two | The same finding as S4-01's claims item 25 | 975; `32.md` |
+| HC-22 | S4 | 18: CAN margins at 2 Mbit/s | Sending: 47 → about 19 ns. Receiving: 45 → 129 ns. The planted "DSP 15 → FAIL" would really pass | A planted case that does not fail. Sending is the tight side, which matters only if fast sending is switched on | 1083, 1109; `36.md`, `37.md` |
+| HC-23 | S4 | 14 and 15: tolerances and gap explanations | Time from a stopped clock to the trip: 30.6 → about 34 µs, inside a ±14.3 µs tolerance loose enough to pass much worse. Watchdog: "up to one period" → two. Clamped-rotor heat: the stated cause of the 2.6 % gap is wrong; it is mostly the capacitors' ESR | Tolerances that hide errors, and the rule "explain any remaining gap" (S4-01, S4-02) | 809, 843, 920; `27.md`, `28.md`, `31.md` |
+
+### 2.10 Which study answers which row (added about 16:00)
+
+**What to take away.** Most owner decisions behind the open rows now have a study with a recommendation. The
+studies are in `board/studies/`, and the parts-stock notes are in `board/reviews/bringup-dryrun/` (both
+committed after 15:50; they were first written in the scratch folder). Each study's recommendation is given once,
+in one line, in 1.4; this table does not repeat it. It says only which rows each study answers, and what bears on
+it from this section. Each is Claude's proposal. The owner decides. Nothing was run for them.
+
+| Rows | Study | For these rows |
+|---|---|---|
+| S1-01, S1-02 | `w02-sysok-latch.md` | The `sys_ok` input with a pull-down (S1-02) and the latch (S1-01). Its status bits clash (2.8) |
+| S1-01, S1-18 | `d10-can-loss-estop.md` | The same latch, plus the AND gate into the trip gates that S1-01 lists as optional |
+| S1-10 | `w06-detect.md` | Covers the slow drift and a lost encoder above about 470 rpm; not a rotor held still. Its limits fit the D5065 only |
+| S1-05, S2-13 | `w05-restart-fixes.md` | Carries the FPGA half of FR H13 (S1-05) and the turning-motor start (S2-13) |
+| S1-11, S2-10 | `d02-fuse.md` | Removing the on-board fuse would also remove S2-10. It clashes with FR H0/H37's reading across F1 (4.A, A2) |
+| S1-14, S2-01, S2-19 | `d06-gate-drive.md` | HC-05 and HC-06 bear on its 300 mA. It differs from d05 on register 32 (S2-25) |
+| S1-14, S2-01, S2-19 | `w01-drv-cfg.md` | The wiring for S2-01. It does not close S1-01 |
+| S2-02 | `d01-brake.md` | HC-09 bears on it |
+| S2-02 | `w03-speed-bound.md` | Register 33 is contested (2.8) |
+| S2-05 | `d03-precharge.md` | Its 4.7 to 10 Ω sits inside both wordings on file, d03's 1 to 15 Ω and FR H38's 1 to 10 Ω (4.A, A3). HC-04 supports it |
+| S2-09, S2-12, S4-17 | `d11-bulkcap-esd-misc.md` | The 54 A held-still lead (S2-09), the programming isolator and ESD array (S2-12), the bulk capacitor part (S4-17) |
+| S2-14, S3-15, S3-16, S3-29 | `w07-timing-misc.md` | SENSE_LIMIT (S2-14), the slow-filter delay (S3-15), the shortest pulse and counter width (S3-16), the CAL bit (S3-29) |
+| S2-25 | `d05-trip-vs-limit.md` | HC-01 to HC-03 bear on it. d06 says 60 A or less, so the two differ (4.B, B2) |
+| S3-01 | `d04-held-current.md` | HC-20 bears on it. w04 folds to 30 A each, not d04's 33 A |
+| S3-01, S3-21 | `w04-foldback-temp.md` | 810 to 1,200 places: probably does not fit as it stands |
+| S3-21, S3-22 | `d09-thermal.md` | HC-18 and HC-19 bear on it |
+| S3-27 | `d07-encoder5v.md` | HC-15 and HC-16 bear on it |
+| S3-30 | `d08-module.md` | The module's supply |
+| S3-30, S4-17 | `board/reviews/bringup-dryrun/stock-*.md` | Read on 2026-12-10; summarised in 1.4 and 4.E. EEHZS1K101UP is listed by no seller, which bears on S4-17 |
+| 2.7 (no fabrication spec) | `d12-fab-spec.md` | Answers the ship-readiness gap "no fabrication spec" |
+| Every FIXED-BR row | `w08-merge-order.md` | The order to bring the branches in, and the re-runs that would turn FIXED-BR into checked (3.8, 5.1) |
+
+### 2.11 What this register does not cover
 
 - **No fix was checked here.** Every FIXED-BR row is unverified. All three branches were stopped by the crash
   before their tests were run again, and their own commit messages say so. Every FIXED-MAIN row rests on the
   decisions entry or file named. `dual/check.py`, `bom.py` and the lessons were not run for this register.
 - **The FMEA's own tables by block** (`board/reviews/fmea-2026-12-10.md` lines 1936 to 2482) list failure modes
   judged safe. They are not repeated here. Only the 40 confirmed hazards are.
-- **The FMEA responses** (workflow `fmea-responses`, still running at 15:12) may change the status of any row
-  whose "Found by" cites F. Check `board/reviews/` for a newer file before acting on them.
+- **The FMEA responses** (`board/reviews/fmea-responses-2026-12-10.md`) are linked from the rows and summarised
+  in 2.8, but no row's status was changed for them, because none is applied. Their later re-check
+  (`board/reviews/fix-recheck/`) was not folded into the rows either.
+- **The hand-figure rows (2.9) were not re-derived here.** Each one rests on the review and its draft correction.
+  Where those two disagree, both figures are given. The 25 places left out were judged against the review's own
+  "Does it matter" line.
+- **The newcomer's guide** (`board/GUIDE.md`) was not checked against this register.
 - **The severity classes are this register's own** (S1 to S5). Each review's own label is in that review.
   Grouping sometimes put a reviewer's "minor" next to a "medium". Where faults were merged, the row takes the
   most severe of them.
-- **"FIXED-MAIN" means uncommitted.** If the main checkout is reset before the commit, those fixes are lost.
+- **"FIXED-MAIN" meant uncommitted** when the register was written. Commit `f89fa19` has since saved those
+  fixes, as a state it calls not verified.
 
 ---
 
@@ -854,6 +1421,11 @@ folders, so ask the owner first. Three worktrees (ad96, aa80, a673) were *locked
 
 Found by comparing the changed line ranges (`git diff -U0`). Git was not asked to try the merges.
 
+**Since then, w08 tried them** (`board/studies/w08-merge-order.md`, written after this section, with
+`git merge-tree` in a throw-away clone; nothing compiled or run). It confirms the forecast below: the only text
+conflicts are seven hunks in `sim.cpp` and one each in `dual_top.v` and `channel_core.v`. It also finds eight merges
+that go in cleanly but come out wrong, which a line-range comparison cannot see (its section 5; 5.1 here).
+
 | File | Branches | What happens | How to resolve |
 |---|---|---|---|
 | `sim/14_closed_loop/sim.cpp` | lesson 21, lesson 22 | **Certain conflicts.** Both edit the `Amp` struct (line 180), the `Drv` struct (230; 21 adds `low_for`, 22 turns `g` into `int`), `drvs.push_back` (233) and the encoder-count line in `main` (495; 21 adds slip and stuck-wire faults, 22 adds eccentricity and edge error) | Keep both by hand: each field and each fault together. Then compile and rerun lessons 14 to 16 |
@@ -876,9 +1448,11 @@ Both test benches have to pass on the combined code.
 0. **Commit the main folder's own work first**, in the groups of 3.10, after a sanity check of the half-edited
    circuit and layout files (`scratchpad/STATE.md`, 15:12 update). Above all, commit `fpga/dual/tests/` and
    `fpga/dual/formal/`: the WIP commits edit `tests/motion_harness.cpp` and `tests/test_motion.py`, which only
-   exist untracked in the main folder today. The main folder's copies of those two match the baseline's, so the
-   WIP changes will apply cleanly. Add `.claude/` to `.gitignore` (a configuration change: ask the owner) so the
+   existed untracked in the main folder at 15:15. The main folder's copies of those two match the baseline's, so
+   the WIP changes will apply cleanly. Add `.claude/` to `.gitignore` (a configuration change: ask the owner) so the
    worktrees are never committed by mistake.
+   **Since then:** `f89fa19` (15:30) committed all of it in one piece, not in 3.10's groups, so this step is done
+   apart from the sanity check of the diffs and the `.gitignore` question.
 1. **Lesson 21**: `git merge worktree-agent-a5f06cdf5fdd45424`. It starts from 8d0393e, an ancestor of HEAD, so a
    real merge is fine. No conflicts are expected.
 2. **Lesson 22**: `git merge worktree-agent-aaabf56e3ba05300d`. Resolve `sim.cpp` as in 3.7. Its `rig.py` change
@@ -966,11 +1540,13 @@ From `git status` at about 15:15 (48 files modified, 141 lines of status in all)
 | K. Host software | `host/` (new: `motorctl/`, `tests/`, `README.md`) | A CAN FD library and command-line tool. Tested against the Verilog in simulation, never on hardware (`host/README.md`) |
 | L. Not to commit | `.claude/` (the worktrees) | Add to `.gitignore` with the owner's agreement |
 
-`board/HANDOVER.md` (this document) is a further untracked file.
+`board/HANDOVER.md` (this document) was a further untracked file. All of the above, this document included, went
+into `f89fa19` at 15:30 (5.0).
 
 ### 3.11 What this section does not cover
 
-- No merge was tried, so the conflict list in 3.7 is a forecast from line ranges. Git may find more, or fewer.
+- No merge was tried for this section, so the conflict list in 3.7 is a forecast from line ranges. The later
+  trial in w08 (3.7) agrees with it on the text conflicts and adds eight clean-but-wrong merges.
 - What each WIP change does was read from diffs and the helpers' notes, not checked line by line against the audit
   findings.
 - No log of lesson 14 to 16 was found for the protection branch. Its lesson 15 README is unfinished, and the reason
@@ -997,6 +1573,20 @@ limits, and the shunts. The rest are smaller circuit choices, supply questions a
 This file was put together by reading only. No check, simulation or build was run for it. Every figure
 below is copied from the file cited beside it. Where two files disagree, both figures are given.
 
+**The studies (added about 16:05).** Most decisions below now have a study written for the owner, and some
+have an FPGA wiring plan. Each decision has a **Study** line: the file, and its recommendation in one line.
+Where newer material bears on a decision, a **Since then** line names it: the FMEA responses, the hand-figure
+rows HC-01 to HC-23 (2.9), or the bring-up dry run and parts-stock notes. Things to keep in mind:
+- **The studies are in the project**, in `board/studies/` (commit `ecd08a1`), with identical copies in the
+  scratch folder. When these lines were first written they were only in scratch, which is why each
+  recommendation is written out here.
+- **A recommendation is Claude's proposal.** The owner decides. Nothing was run for any study except small
+  arithmetic, and none is applied.
+- **All twelve studies (d01 to d12) and all eight plans (w01 to w08) now end with a "Reviewed" section** from a
+  second reader. w04 and w08 had none when 1.4 was written, and w06 did not exist yet; all three have one now
+  (seen about 16:00). The one-line summaries here follow the reviewed text.
+- **Where two studies disagree,** both are given (for example d05 and d06 on register 32, under B2).
+
 **Words used here** (besides those at the top of this document).
 - **Register 32** is the FPGA's limit on winding current. It resets to 70 A (`fpga/dual/rtl/can_regs2.v`
   line 88, quoted in `board/reviews/lessons-dual-2026-12-10.md`, owner-decision-2).
@@ -1007,6 +1597,13 @@ below is copied from the file cited beside it. Where two files disagree, both fi
 - **OPEN entry N** counts the list `OPEN` in `board/dual/circuit.py` from 0 ("Words used throughout").
   `dual/check.py` prints it.
 - **"Blocks"** says what cannot be finished until the question is answered.
+- **`studies/`** is short for `board/studies/`. **d01 to d12** there
+  are owner-decision studies. **w01 to w08** are FPGA wiring plans: each is a proposed change with tests that have
+  known answers. None is applied.
+- **`dryrun/`** is short for `board/reviews/bringup-dryrun/`: the bring-up dry run
+  (`stage1.md` to `stage8.md`) and the parts-stock notes (`stock-*.md`).
+- **"FR H*n*, line *m*"** is the FMEA response to hazard H*n*, at line *m* of
+  `board/reviews/fmea-responses-2026-12-10.md` (in the project). Each gives a priority, such as "before first power".
 
 ---
 
@@ -1055,6 +1652,19 @@ below is copied from the file cited beside it. Where two files disagree, both fi
   cure for a motor turned from outside.
 - **Blocks.** Any run with field weakening above 30 A. The FPGA item "speed bound" in `integration_todo.md`.
   Closing OPEN entry 8 (`circuit.py`).
+- **Study** (`studies/d01-brake.md`). Option 1: "keep the FPGA speed limit at 15,660 rpm for the D5065. Make it
+  a check before fabrication. Leave the chopper off." The bus then stays under 56.6 V. Choose the limit **and** a
+  chopper only if more than about 35 A of field weakening, or hard braking on a bench supply, is wanted.
+- **Wiring plan** (`studies/w03-speed-bound.md`). Compare the FPGA's feed-forward back-EMF figure with a new
+  register 33. Above it, allow no torque that would speed the motor up. About 170 to 190 places. **Its default is
+  itself an owner choice** (w03, "The register's default: an owner decision"):
+  - 31,676: 58 V whatever bus `kff` was found on. It also binds without field weakening, at about 13,154 rpm on
+    50.4 V.
+  - 37,709: 58 V on a full 50.4 V battery. It allows 69 V if `kff` was found on a 60 V bus.
+  - 0: no driving torque until the host sets it.
+  - Register 33 is also claimed by FR H14 part 2 and FR H36 (2.8).
+- **Since then.** HC-09 (2.9): the diode current starts at about 14,000 rpm (a 50.5 V bus). That is about 7 %
+  lower than lesson 15 says, and it is an input to the ceiling.
 
 #### A2. Battery fuse: breaking capacity, rating when warm, its copper, the lead
 
@@ -1091,6 +1701,24 @@ below is copied from the file cited beside it. Where two files disagree, both fi
   allows".
 - **Blocks.** The battery-entry copper in the layout. Any claim above 54 A from the battery. Closing OPEN
   entry 7.
+- **Study** (`studies/d02-fuse.md`). "One fuse, a JJN-100 (Class T) at the battery's + terminal, and no fuse on
+  the board." That also removes the fuse-copper problem.
+  - First read the JJN-100's clearing I²t. It must be well under about 61,600 A²s.
+  - Use a JJN-50 if the battery limit stays at 54 A or less. It needs a clip-type fuse block.
+  - If the owner keeps the 0ACH as a backup, the JJN's I²t must also be under the 0ACH's, and the copper still
+    needs a fix.
+- **Study for the lead** (`studies/d11-bulkcap-esd-misc.md`, section 4). Keep the 6 mm² pads and name
+  silicone-insulated 6 mm² wire (for example Stäubli SILI-S 6,0). The held-still limit is 54 A, so the FPGA needs
+  a fold-back or a time limit.
+- **FMEA response** (FR H39, line 682, before full power). A board-total battery limit of 50 A, fixed when the
+  FPGA is built (`BATT_TOTAL`) and shared by both channels. A 10 or 16 mm² lead later is the owner's choice.
+- **Since then.**
+  - HC-10, HC-11 (2.9): one channel braking at 60 A from top speed sends about 35 to 43 A back to the battery,
+    about 83 A for both. On a worst-case board the trip is reached at 0.082 Ω of battery and lead. So the battery
+    requirement needs a braking limit too.
+  - `dryrun/stock-power.md`: the Bel 0ACH-K100-TE was seen only at DigiKey (988).
+  - **A clash:** FR H0/H37 (line 26) reads battery current across the on-board fuse F1. d02 removes F1. If d02 is
+    chosen, that reading (A8 a) needs a shunt of its own.
 
 #### A3. Pre-charge: required, but in what form?
 
@@ -1112,6 +1740,17 @@ below is copied from the file cited beside it. Where two files disagree, both fi
 - **The reviews recommend** option 1 with H38's wording, and option 2 as the owner's alternative. Do not
   filter VDRAIN: it is the charge pump's reference (`audit` 15).
 - **Blocks.** The builder's instructions (`BRINGUP.md` 116, 448). Closing OPEN entry 10.
+- **Study** (`studies/d03-precharge.md`). Option 1 plus option 2: "a 4.7 to 10 Ω pulse-rated resistor through a
+  pre-charge button around the isolator, with the plug mated only while the isolator is open", and the UVLO
+  divider as a safety net.
+  - Not the anti-spark plug alone: its resistor and current rating are unverified.
+  - Option 3 (active pre-charge on the board) is the better engineering. But it reopens cut 4 and needs a 95 A
+    switch.
+- **Two wordings on file.** d03 uses the FMEA's corrected H38 wording: 1 to 15 Ω, at least 5 RC. The FMEA
+  response (FR H38, line 619, before full power) says 1 to 10 Ω, held at least 0.1 s, at every contact that can
+  close the battery path. The owner picks one.
+- **Since then.** HC-04 (2.9): on a hot board with the worst MOSFET there is little or no margin at plug-in. That
+  supports a pre-charge.
 
 #### A4. Battery entry: switch, plug, reversed battery
 
@@ -1127,6 +1766,11 @@ below is copied from the file cited beside it. Where two files disagree, both fi
   - A contactor or BMS output the host can open (H37 b).
   - Reverse protection on the board: the old board's circuit with a larger MOSFET (36 g). Not sized.
 - **Blocks.** The builder's list. OPEN entry 14.
+- **Study.** None of its own. Two studies touch it:
+  - `studies/d03-precharge.md`, option 3, is the only one that brings back a battery switch and reverse
+    protection on the board. It is not recommended for now (A3).
+  - `studies/d02-fuse.md`: the fuse at the battery's terminals also protects the lead when the battery is
+    reversed.
 
 #### A5. What does releasing a stop do?
 
@@ -1149,6 +1793,18 @@ below is copied from the file cited beside it. Where two files disagree, both fi
 - **The reviews recommend** (a), the latch (lesson 21 B; FMEA H13 and H23: give `sys_ok` a pull-down,
   not a pull-up).
 - **Blocks.** BRINGUP stages 5 to 8. The FPGA item "sys_ok input" in `integration_todo.md`.
+- **Study** (`studies/d10-can-loss-estop.md`). "1C + 2B + 3B". For this question that means: latch to OFF in the
+  FPGA after any stop, with no restart by itself (option a), and one AND gate per channel taking SYS_OK into the
+  trip gates.
+- **Wiring plan** (`studies/w02-sysok-latch.md`). A `sys_ok` input with a pull-down, and a per-channel latch that
+  only "clear faults" resets. About 15 places, in one commit with `sim.cpp`, the pin file and three test benches.
+  The pull-down is 10 to 47 kΩ (d10's review, from FR H22, line 903).
+- **Since then.**
+  - Two proposals to prove the stop at power-up overlap (2.8): FR H24/H25 (`stop_check.v`, lines 964 and 991) and
+    FR H26 (line 1038). The owner picks one.
+  - `studies/w05-restart-fixes.md`: TRIP goes straight to OFF (FR H13, line 431). It also records that a channel
+    still starts again by itself when the driver's nFAULT clears with "run" still asked, and leaves that to the
+    owner (w05 section 5.4).
 
 #### A6. Losing the CAN cable: coast both motors at once?
 
@@ -1166,6 +1822,10 @@ below is copied from the file cited beside it. Where two files disagree, both fi
 - **The recommendation on file** (`questions.md` 8) is to coast when stopped, with holding brakes on the
   same line.
 - **Blocks.** Nothing in the drawing. It sets how the robot behaves on a cable fault.
+- **Study** (`studies/d10-can-loss-estop.md`, option 1C). "Coast at once on a pulled cable; the FPGA brakes only
+  for a silent host." That keeps today's hardware cut. Reword `decisions.md` 36 b to say what the board does.
+  The one case where coasting harms the board is a cut above about 16,650 rpm with the battery's lead open. A1's
+  speed ceiling closes it.
 
 #### A7. A shorted MOSFET while the motor turns
 
@@ -1179,6 +1839,12 @@ below is copied from the file cited beside it. Where two files disagree, both fi
   - The FPGA cannot switch on all three FETs of the shorted side on this board as drawn.
   - Source: FMEA H1, corrected fix 3 and 4.
 - **Blocks.** Wording in `features.md`, BRINGUP and the OPEN list.
+- **Study.** No d-study. The FMEA response (FR H1, line 132, accept and document, before first motor) proposes:
+  - accept it, and write it down with lesson 15's motor figures (251 A peak in the shorted phase at 10,000 rpm);
+  - refuse to start a bridge that has a shorted MOSFET;
+  - report "FET short" over CAN once `drv8353_cfg.v` is wired in;
+  - require the machine to stand an unasked brake from top speed, or to fit phase disconnects off the board;
+  - not fit phase disconnects on the board: they would be 12 more MOSFETs of this size, with their gate drive.
 
 #### A8. A "soft short" across the bus
 
@@ -1195,6 +1861,14 @@ below is copied from the file cited beside it. Where two files disagree, both fi
   - **(d)** A layout rule keeping bus ceramics away from holes, edges and wire pads.
   - **(e)** A bring-up idle-current test after any reversed connection.
 - **Blocks.** Layout rule (d). An OPEN line still to be written.
+- **Study.** No d-study. The FMEA responses propose (all before first power):
+  - for (c): open-mode, flexible-termination ceramics for all 20 bus ceramics (FR H0/H37, line 7). FR H6 (line 244)
+    names KEMET C1210J155K1RAC, 1.5 µF, in place of the 2.2 µF 1210s;
+  - for (a): a battery-current reading across the fuse F1, with one more INA240A1 (FR H0/H37, line 26);
+  - for (d): a flex keep-out rule, 5 mm from holes, edges and wire pads (FR H6/H4, line 257);
+  - for (e): a bring-up check (FR H0/H37, line 155).
+- **Clashes.** The reading in (a) needs converter 2's AIN4, which three responses claim (2.8;
+  `studies/w04-foldback-temp.md` section 10, W6). It also needs F1, which `studies/d02-fuse.md` removes (A2).
 
 ---
 
@@ -1221,6 +1895,21 @@ below is copied from the file cited beside it. Where two files disagree, both fi
 - **The reviews recommend** that the owner choose. Option 1 or 4 costs nothing on the board.
 - **Blocks.** Any claim of 60 A "all day". `features.md` still quotes 60 to 76 A with conditions. OPEN
   entry 9. The "held-current fold-back" item in `integration_todo.md`.
+- **Study** (`studies/d04-held-current.md`). Option 1: "fold-back in the FPGA, at a summed 66 A (33 A each), with
+  a budget that allows row O's 60 A in both for 2 s. Do not add capacitors now." The quarter-period shift is a
+  later follow-up, not a replacement.
+- **Wiring plan** (`studies/w04-foldback-temp.md`). A shared current budget that folds both channels to 30 A,
+  plus a thermistor reading (B3). Its review puts it at 810 to 1,200 places (750 to 1,150 before), over `fit.py`'s
+  line, so it probably does not fit as it stands. Its section 10 lists six owner choices:
+  - W1, the fold level: 66 A summed folding to 30 A each, or 70 A summed;
+  - W2, the burst length: 2.0 s at 60 A in both. No reference;
+  - W3, the MOSFET thermistor line (B3);
+  - W4, room in the FPGA: trim, or share one CAN block between the channels first;
+  - W5, one register map for this plan, `drv8353_cfg` and the FMEA responses;
+  - W6, who gets converter 2's AIN4 (2.8).
+- **Since then.**
+  - HC-20 (2.9): held still at 70 A is also over the capacitors' rating, about 3.4 A each against 2.98 A.
+  - If E2 falls back to the 82 µF part, the held limit falls to about 33 to 34 A (d11's review).
 
 #### B2. Register 32's default against the trip resistor
 
@@ -1247,6 +1936,16 @@ below is copied from the file cited beside it. Where two files disagree, both fi
   - or only document it.
 - **Blocks.** The trip divider's values in `circuit.py`. Register 32's default. `integration_todo.md`
   ("register 32 cap vs measured inductance: owner decision").
+- **Study** (`studies/d05-trip-vs-limit.md`). Option (b): "register 32's reset value becomes 66 A (or 67 A at
+  most)". Write the inductance rule beside register 32. Leave the trip divider as drawn until the turn-off spike is
+  measured. Then reconsider 20.5 kΩ if 70 A is wanted back.
+- **The studies disagree.** `studies/d06-gate-drive.md` says 60 A or less, and 54 A to match the wire (B4).
+- **Since then** (2.9):
+  - HC-01, HC-02: on a worst-case board, 70 A at the over-voltage edge (−0.34 A) and 76 A held (−0.02 A) have no
+    room under the trip. 0.1 % divider parts alone are not enough (draft `00.md`).
+  - HC-03: the deepest dip is about 10.9 A, not 8.3 A. The "lower FPGA limit" option falls from about 65 A to
+    62 A while turning. The 24.3 kΩ option still clears.
+  - HC-12: with the 3.3 V regulator's tolerance, the trip spans about 78.6 to 81.8 A.
 
 #### B3. Frame temperature, thermistor limits, shunt heat
 
@@ -1272,6 +1971,23 @@ below is copied from the file cited beside it. Where two files disagree, both fi
   - **Shunt:** widen phase B's copper (2.8 mm against 4.6 mm on A and C, `LAYOUT.md`). Or fit the 10 W
     CSS4J-4026R-L500F (its derating not read). Or a lower held current.
 - **Blocks.** `features.md`'s 76 A row. The FPGA over-temperature item (`integration_todo.md`). BRINGUP 8.9.
+- **Study** (`studies/d09-thermal.md`). Keep the frame (row AE) as the robot's answer, but:
+  - aim for 1.0 °C/W from sink to air at 40 °C air;
+  - name an insulating pad rated well over 100 V, and add it to `REQUIRED_OFF_BOARD`;
+  - use a board-sized 5 mm aluminium plate as the board's own sink;
+  - before any bare-board test above about 14 A on each channel with both running (8 A at the 0.3 A gate
+    drive), the FPGA must read both thermistors and fold back register 32.
+- **Wiring plan** (`studies/w04-foldback-temp.md`, W3). Register 32 falls in a straight line from 70 A at 80 °C
+  to a stop at 100 °C on the board, with a 10 A floor. Its review notes that the floor does not ensure a 10 A
+  brake above base speed.
+- **Since then.**
+  - HC-18 (2.9): sink to air for 30 A in both all day is about 2.0 °C/W (1.75 to 2.1), not 2.18. d09's 1.0 °C/W
+    is well inside it.
+  - HC-19: the shunt's rating falls as 6 W × (170 − T)/100. While turning at 60 to 70 A the shunts are inside it.
+    Held still at 70 A the terminal limit is 129 °C (88 °C under the half-rating rule). This mostly closes the
+    shunt question.
+  - FR H33 part 2 (line 1283, before full power): a winding-heat (I²t) fold-back that does not need the
+    thermistor, on registers 35 and 36. Its values are placeholders until the motor's rating is read.
 
 #### B4. Gate-drive strength words (IDRIVE)
 
@@ -1297,6 +2013,21 @@ below is copied from the file cited beside it. Where two files disagree, both fi
   and lesson 06 heat estimates into agreement first (owner-decision-8).
 - **Blocks.** Wiring `drv8353_cfg.v` into `dual_top.v`. BRINGUP stage 8 ("no more than 30 A on the battery,
   and a cool board").
+- **Study** (`studies/d06-gate-drive.md`). "Wire in `drv8353_cfg.v` now with IDRIVE 300 / 300 mA", and lower
+  register 32's power-up value to 60 A or less (54 A to match the wire) at the same time. Go to 600 mA turn-off
+  only once the loop inductance is known to be about 5 nH or less. Do not keep the reset values.
+- **Wiring plan** (`studies/w01-drv-cfg.md`). About 35 lines and about 126 places, with about a dozen files in one
+  commit. It does not close the `sys_ok` hole (A5).
+- **Since then, against the 300 mA** (2.9):
+  - HC-05: at 300 mA turn-off the gate takes 257 to 418 ns to empty. Twice that is over the FPGA's 417 ns dead
+    time, so the lesson's PASS is a FAIL. Shoot-through is then stopped only by the driver's own handshake, which
+    is unverified.
+  - HC-06: 60 A held still at 0.3 A heats one MOSFET to about 127 °C, over 125 °C.
+  - HC-07: at the reset setting each turn-off puts about 81 µJ (1.6 W) into avalanche, more than the lesson said.
+  - HC-08: the "850 mA largest" limit is not what the model gives.
+  - d09 adds that a middle setting avoids its 3 to 4 s held-still case.
+  - `dryrun/stage8.md` (G25): whether to count on the MOSFET's avalanche rating (502 mJ, one pulse) is the
+    owner's call. The project's rule treats 100 V as a hard line.
 
 #### B5. The driver's dead time, VDS level and CBC bit
 
@@ -1313,6 +2044,11 @@ below is copied from the file cited beside it. Where two files disagree, both fi
 - **CBC = 0.** A new PWM edge does not clear a short-circuit trip. No reference; a design decision.
 - **Blocks.** The same as B4: words W4 and W5 in `drv8353_cfg.v` and the test's `WANT` (`DRV8353.md`,
   last section).
+- **Study** (`studies/d06-gate-drive.md`). "VDS_LVL = 0.6 V" and "CBC = 0", paired with the FPGA's fault latch.
+  Dead time is left to this decision: W5 = 0x329 (400 ns) or 0x129 (100 ns). Record the choice as a new
+  `decisions.md` entry that replaces 36 d.
+- **Since then.** HC-05 (B4) bears on the dead time. `studies/w07-timing-misc.md` item C sizes the FPGA's
+  dead-time counter. It needs no owner choice.
 
 ---
 
@@ -1328,6 +2064,12 @@ below is copied from the file cited beside it. Where two files disagree, both fi
   - A higher 5 V set point.
   - A lower current limit for the encoder.
 - **Blocks.** OPEN entry 5. The encoder port's values.
+- **Study** (`studies/d07-encoder5v.md`). "Choose F: limit 100 kΩ, 0.1 % feedback resistors, keep 0.27 Ω."
+  Start the 4.75 V check from the regulator's lowest output, which makes it stricter. The least current limit is
+  then 234 mA. Revisit once an encoder is chosen. If the owner would rather wait, keep things as they are and write
+  the encoder's current ceiling (about 135 mA) into `features.md`.
+- **Since then.** HC-16 (2.9): a dead short at the connector draws about 17 to 18 A and 74 to 86 W at the start.
+  The 0.27 Ω resistor's pulse rating is still unverified.
 
 #### C2. Encoder port choices to confirm
 
@@ -1342,6 +2084,18 @@ below is copied from the file cited beside it. Where two files disagree, both fi
 - **The encoder supply's FAULT pin to the FPGA** (audit 27 item 4). Channel 1 has no free pin (41 l).
 - **Motor 1's receiver feeds FPGA bank 5**, which the module powers itself. Move the pins to banks 2 and 3,
   or put 1 kΩ in series; the owner checks the delay this adds (`pins` review P33).
+- **Studies and responses since then.**
+  - `studies/d07-encoder5v.md` records the pull-ups as already changed from 4.7 kΩ to 2.2 kΩ (decision 42 q).
+  - HC-15 (2.9): an open-collector encoder on 2 m of cable manages about 415 kHz, not 648 kHz. A 2048-line
+    encoder on the D5065 (464 kHz) is then out.
+  - The thermistor pin swap: FR H33 part 1 (line 1283, before full power) proposes the same swap. It is free only
+    before layout.
+  - Protection on the encoder wires: FR H31 (line 1222, before first motor) adds a reverse-blocking Schottky in
+    each port's 5 V. FR H32 (line 1252) accepts phase voltage on a signal pin for this board, with a cabling rule
+    off the board. It asks for one owner decision covering both.
+  - A check that the position sensor is still right: `studies/w06-detect.md` compares the voltage the FPGA applies
+    with what the motor should need, in volts. It recommends the d half only, about 200 places a channel. Its
+    limits fit the D5065 only, and must become per-motor settings. Whether to add it is the owner's call.
 
 #### C3. CAN protection and its cable
 
@@ -1360,6 +2114,14 @@ below is copied from the file cited beside it. Where two files disagree, both fi
   answer it: a series Schottky or a P-MOSFET. The connector is keyed.
 - **Blocks.** Wording in `features.md` row 7 and `decisions.md` 36 z. No drawing change unless a part is
   chosen.
+- **Study** (`studies/d11-bulkcap-esd-misc.md`, section 2). Keep the ESD2CAN24 on the CAN pair. Write down its
+  24 V steady limit and a rule that the CAN harness never meets battery wires. Add a second ESD2CAN24 on the stop
+  wire (pin 5), and a TPD4E1U06 at the programming header. Cost: two new parts and one capacitor.
+- **FMEA responses.**
+  - FR H30 (line 1190, accept and document): accept on the board. The GH connector is itself rated only 50 V.
+  - FR H29 (line 1159, before first motor): limit the cable's 5 V at its source, as a `REQUIRED_OFF_BOARD` entry.
+  - FR H28 (line 1124, before first power): change the GH connectors' pin order, so that CANL no longer sits
+    beside the stop wire. A new circuit choice.
 
 #### C4. Programming: the ground and the loader
 
@@ -1370,7 +2132,17 @@ below is copied from the file cited beside it. Where two files disagree, both fi
   - Sipeed's base board does not help: it shares the same ground.
 - **Which loader and programmer** (`BRINGUP.md`, stage 4; `fpga/dual/README.md` section 4). It must be
   open source, and the project rule says ask before installing it.
+  - That rule applies to tools from outside Arch's own archive. The dry run (`dryrun/stage4.md`) found
+    `openfpgaloader` 1.2.0 (Apache-2.0) in Arch's `extra` archive. `pacman -Si openfpgaloader` confirmed it at
+    about 16:00. CLAUDE.md lets it be installed without asking; the blocked table in `BRINGUP.md` asks the owner,
+    which is stricter.
+  - Whether it supports the GW5A-25, and with which cable, was not checked.
 - **Blocks.** BRINGUP stage 4 and everything after it.
+- **Study** (`studies/d11-bulkcap-esd-misc.md`, section 3). Program through a USB isolator off the board. The
+  fallback rule: the charger unplugged and nothing else earthed. Choose the isolator together with the programmer
+  and the loader.
+- **Since then.** `dryrun/stage4.md`: if the CAN adapter for row 4.7 sits on the same computer and is not
+  isolated, the board's isolator is bridged through the computer.
 
 ---
 
@@ -1387,6 +2159,15 @@ below is copied from the file cited beside it. Where two files disagree, both fi
 | D7 | `VBUS_SENSE` capacitor 100 nF → 10 nF | Bus after a double brake with the battery lost: 74.2 V → 66.7 V. First check what the ADS7038's input needs from its source | lesson 21 proposal F |
 | D8 | A field-weakening bit that toggles every tick ends a stop as a switch-off at about 10 A | Hysteresis. Or step-limited targets. Or accept and document | owner-decision-16 |
 | D9 | Test points | None are drawn; every probe point in BRINGUP is a part's pad | `BRINGUP.md`, blocked table |
+| D10 | A resistor from each MOSFET's gate to its source (12 per board) | 10 kΩ (FR H2, line 47, before first power) or 47 kΩ as an owner option (FR H4, line 270). Twelve 0603 parts either way. Bring-up row 1.8's expected reading changes with the value | 2.8 |
+| D11 | A second pull-down on the stop line, RUN_F to GND_F at the inverter | 22 kΩ (FR H20, line 858) or 24 kΩ (FR H27, line 1084). One 0603 part. H27 prefers 24 kΩ for a little more margin when the wire says "run" (3.12 V against 3.04 V with 22 kΩ, both over the 3.01 V needed at 4.5 V). Both say 47 kΩ fails | 2.8 |
+
+**Studies for 4.D.** No study covers D1 to D11.
+- For D9, the dry run (`dryrun/stage1.md`, `stage2.md`, `stage6.md`) adds detail. All 429 parts sit on the top
+  side, and none is a test point. Several stage 2 rows name a net, not a part, so a newcomer cannot find the probe
+  point.
+- It also raises one more layout choice (`dryrun/stage2.md`, section 4): print the hidden reference labels (R35,
+  R45/R46, R94/R95, C112, R151) on the board, or accept an assembly drawing as part of the bring-up kit.
 
 ---
 
@@ -1404,6 +2185,15 @@ below is copied from the file cited beside it. Where two files disagree, both fi
   - Choose another module. That means a new socket, pin table, constraint file and fit; none of it has
     been estimated.
 - **Blocks.** Ordering. A second module would redo blocks 2 and the FPGA's pin work.
+- **Study** (`studies/d08-module.md`). "Now: option A": the owner reads Sipeed's own shop and, if it still sells
+  the module, buys spares (five is a reasonable start). Keep the socket for the first board.
+  - For boards others build, plan the same GW5A-25 chip on the board itself ("chip-down"). Choose its package
+    once two facts are known: can the chip be bought, and can the board maker do a 0.5 mm ball grid.
+  - Do not change module or FPGA family for supply alone. Whether the logic still fits (4.G) is a separate
+    decision, but take the two together.
+- **Since then.** `dryrun/stock-tang25k.md`: every reseller read on 2026-12-10 had dropped the module. Sipeed's
+  own shop could not be read, and no other Sipeed module with the same socket was found. The socket is easy to
+  get.
 
 #### E2. The bulk capacitors: Panasonic EEHZS1K101UP
 
@@ -1416,6 +2206,14 @@ below is copied from the file cited beside it. Where two files disagree, both fi
 - **Options.** Find a seller. Or choose a new part, which sends lesson 09 back for its ripple current, and
   changes B1.
 - **Blocks.** The bulk capacitors' footprint in the layout. The B1 sums.
+- **Study** (`studies/d11-bulkcap-esd-misc.md`, section 1). "A, with B named as the drop-in fallback": keep
+  EEHZS1K101UP and get a real quote. The fallback is Panasonic's 82 µF EEHZS1K820P on the same pads. Its review
+  found the fallback's rating is 2.80 A a can, so the held limit falls to about 33 to 34 A (B1).
+- **Since then** (`dryrun/stock-bulkcap.md`), and it differs from d11 on the fallback:
+  - no seller lists EEHZS1K101UP, and none lists EEHZS1K820P either;
+  - TDK's B40910A0117M000 (80 V, 110 µF) fits the same pads, with 1,450 seen at DigiKey UK;
+  - but it stands less over-voltage (92 V against 100 V), and its ripple rating at 40 kHz was not read. Lessons
+    04, 09 and 12 would need redoing for it.
 
 #### E3. Other single-source parts with no stock seen
 
@@ -1424,6 +2222,22 @@ DRV8353RSRGZR, ADS7038IRTER, CSS2H-2512R-L500F, LM5164DDAR and 0ACH-K100-TE show
 for new designs" (unconfirmed). The owner decides whether to record second sources before ordering
 (owner-decision-15; `BOM.md`). Cheaper choices are listed, none made, in `BOM.md`, "Cheaper choices for the
 owner to decide".
+
+**Since then: the stock checks of 2026-12-10** (`dryrun/stock-*.md`; read without signing in, and several sellers'
+pages could not be read):
+- **Gate driver** (`stock-drv8353.md`): DRV8353RSRGZR is still made, but no seller read had stock. The nearest
+  swap is DRV8350RSRGZR, on the same footprint. Small changes come with it. Its VREF pin (26) must be left open
+  or tied to ground, which removes one capacitor per channel. `drv8353_cfg.v` must stop writing its register 6,
+  which is reserved on that part. The pin log and the datasheet log need entries for it.
+- **Analog chips** (`stock-analog.md`): all seven TI chips are still made. ADS7038IRTER and LM5164DDAR are short
+  at the easy sellers, with 1 to 3 weeks' extra wait. The ADS7038 now costs $21.96 more per board than `BOM.md`
+  says. ADS7038HIRTER is a drop-in with the same pins.
+- **Power parts** (`stock-power.md`):
+  - the SMBJ58A line in the parts list is priced from the wrong LCSC part, a 78L12 regulator. Vishay
+    SMBJ58A-E3/52 had 9,936 at DigiKey;
+  - the 0ACH-K100-TE fuse was seen only at DigiKey (988), and CSS2H-2512R-L500F only at DigiKey (1,319);
+  - the "not recommended for new designs" note on Hirose's page belongs to the plug DF40C-60DP-0.4V(61), not to
+    the (51) socket. The socket is active.
 
 ---
 
@@ -1461,6 +2275,49 @@ Still open from the first list (`features.md`, "Questions only the owner can ans
 The single-channel board's pending items (`decisions.md` 28, filled vias; `questions.md` 28, "four
 decisions only the owner can make") are not repeated here.
 
+#### F3. The fabrication spec (new; no question was written for it before)
+
+- **Question.** What does the board maker get told: copper weight, finish, how holes under pads are treated,
+  stencil, fiducials (the marks a placing machine lines up on)? Nothing is written today (2.7).
+- **Study** (`studies/d12-fab-spec.md`). 2 oz outer and 1 oz inner copper, written into the order and the board
+  file. JLCPCB as the reference maker for 2 oz. ENIG finish. Filled and capped vias in every pad. One laser-cut
+  0.12 mm stencil. Three fiducials. Before ordering, ask the maker two questions about vias: does its 2 oz ring
+  rule apply to 0.6/0.3 mm vias, and is its fill range the hole or the copper?
+- **Costs and gaps.** The "two makers" in feature F is not met at 2 oz until a second maker's page is read. No
+  price or lead time was read. If 25 µm hole plating cannot be ordered, lesson 06 must be rerun at 18 µm first.
+- **Blocks.** Stage 5 of section 5 (the maker's files), and ordering.
+
+---
+
+### 4.G Choices the FPGA wiring plans add (new)
+
+**What to take away.** The wiring plans in `studies/` turn several FPGA items into code. On the way, they
+found choices only the owner can make. The ones tied to a decision above are listed there: w03's register 33
+default (A1), w04's W1 to W6 (B1, B3), w02 (A5), w01 (B4). These are the rest.
+
+- **Restarting into a turning motor** (`studies/w05-restart-fixes.md`, sections 5.2 to 5.4).
+  - Either tell the host to set `kff` before starting into a turning motor, or refuse "run" when the motor is
+    moving and `kff` is 0 (about 5 places).
+  - Accept the zero-current figures the board starts with after a reset, or refuse "run" into a turning motor
+    until one zero measurement has been made (one flip-flop).
+  - Whether a channel restarts by itself when the driver's nFAULT clears (A5).
+  - w05 says lesson 21 must also settle a restart above base speed.
+- **Two small FPGA items** (`studies/w07-timing-misc.md`): the shortest pulse to allow (item B), which the
+  DRV8353 datasheet does not give, and the converter's calibration (item D). The ADS7038 datasheet gives no
+  calibration time, so the plan polls the CAL bit. Items A, C, E and F need no choice.
+- **A check on the position sensor** (`studies/w06-detect.md`; C2): whether to add it. Its limits must be set
+  per motor.
+- **Room in the FPGA.** The plans together ask for more logic than is left: w04 alone is 810 to 1,200 places, and
+  `studies/w08-merge-order.md` puts the merged branches at about 18,200 places with the module's top, or about
+  18,070 as `fit.py` counts it, right at its 18,000 line.
+  The owner decides which items come first. A larger chip ties in with E1.
+- **One register and status-bit map.** Registers 33 to 36, converter 2's AIN4 and status bits 11 to 14 are each
+  claimed more than once, and bit 15, the last free one, is kept for the stop line after the merge (2.8; 5.1;
+  w04 section 10, W5). One map has to be chosen before any of these is coded.
+- **For reference, not a decision:** `studies/w08-merge-order.md` recommends merging lesson 21, lesson 22,
+  identify, protection, top, in that order. In eight places the merged code would merge cleanly but behave or
+  test wrongly, and three of those would break `make check` (section 3).
+
 ---
 
 ### What this section does not cover
@@ -1472,6 +2329,16 @@ decisions only the owner can make") are not repeated here.
   assumed 10 nH, an assumed 50 °C frame, or an assumed 82 °C shunt terminal.
 - **The order of importance is this file's judgment.** No review ranks the owner's decisions against one
   another.
+- **The study lines (added about 16:05) were copied, not re-derived.** Each one-line recommendation was read from
+  the study's "Recommendation" section and its review. No study's figures were recomputed here. Where a study
+  and a later file disagree, both are given (A2, A3, B2, B4, E2). Other clashes between studies may remain
+  unseen: the studies were not read side by side in full.
+- **The studies' reasons and checks are in their files** in `board/studies/`, not here. These lines give only
+  the recommendations.
+- **The stock notes are one day's reading** (2026-12-10). Several sellers' pages could not be read, and
+  "no seller found" means none of those read.
+- **The lesson corrections** (`board/reviews/lesson-corrections/`) and the newcomer's guide
+  (`board/GUIDE.md`) are not linked from the decisions, except where a hand-figure row (2.9) names a draft.
 
 ---
 
@@ -1486,6 +2353,24 @@ branches that all touch the same FPGA files, and supply: the FPGA module may be 
 showed no stock. Nothing below is a promise. The effort figures are rough guesses, and so are the reasons given
 for them.
 
+**Added about 16:10: two new inputs change the stages.** Neither was run or built; both are proposals.
+
+- **The FMEA fixes now have priorities.** `board/reviews/fmea-responses-2026-12-10.md` gives each of its 51
+  proposed fixes a priority: 18 before first power, 20 before first motor, 11 before full power, 2 later (2.8).
+  The priority says by which bench stage a fix must be working. It does **not** say when a part can be added.
+  Parts cannot be added once the boards are made. So every fix that changes the circuit or the layout goes into
+  stages 3 and 4, whatever its priority, unless the owner chooses to leave it for a second board. That is 25 of
+  the 51: the 12 marked circuit, the 1 marked layout and the 12 marked both. Two of the "both" fixes (H10, H21)
+  reuse parts that H9 and H20 add rather than adding their own (5.3, 5.4). The FPGA halves go into stage 1.
+  The bring-up edits and the "accept and write it down" items go into stages 2 and 3. 5.14 lists them all by
+  stage.
+- **The FPGA wiring plans give stage 1 its order, and show it does not all fit.** Eight plans,
+  `board/studies/w01-drv-cfg.md` to `w08-merge-order.md` (committed in `ecd08a1`), turn the integration list into
+  unapplied diffs with known-answer tests. By their own hand counts the seven plans after the merge want about
+  1,500 to 2,300 logic places. The merged design is expected to sit right at `fit.py`'s 18,000 line before any
+  of them (`w08-merge-order.md` section 9). Something has to give: trims, a shared CAN block, or a larger chip
+  (5.1, "Room in the FPGA").
+
 Words used here (merge and branch are explained in section 3 and at the top):
 
 - **Exit check:** the script that must pass before the next stage starts. "Pass" means exit code 0. A line marked
@@ -1495,6 +2380,15 @@ Words used here (merge and branch are explained in section 3 and at the top):
 - **Gerbers:** the files a board maker builds from: one picture of each copper, mask and print layer, plus a drill
   file.
 - **Bring-up:** powering a new board for the first time, a step at a time, measuring as you go.
+- **Priority (of an FMEA fix):** the latest bench stage by which the fix must be working. The responses file
+  uses four words and does not define them. This section reads them as follows. *Before first power* means
+  before stage 9, when 24 V first goes on. *Before first motor* means before stage 10, when a motor is first
+  connected and current flows (BRINGUP stage 6). *Before full power* means before stage 12. *Later* means after
+  the first board works. The reading is this file's, not the responses'.
+- **FR line N:** the FMEA response that starts at line N of `board/reviews/fmea-responses-2026-12-10.md`. Two
+  responses can share a hazard number, so the line is the exact pointer.
+- **Place:** one LUT4 (a 4-input logic cell) or one ALU cell (one bit of an adder) in the FPGA. `fit.py` counts
+  the two together.
 
 ---
 
@@ -1518,6 +2412,28 @@ Words used here (merge and branch are explained in section 3 and at the top):
      reboot or cleanup can wipe that folder. Copy what is still needed into the project, for example as a decisions
      entry or a note in `board/STATUS.md`.
 - **Exit check:** none can be run safely yet. `git status` should show nothing that matters left uncommitted.
+- **Update (about 16:10): task 1 is done.** The main checkout's work was committed in `f89fa19`. The later
+  reviews followed in `4a33dfe`, `927fb46`, `ecd08a1`, `aade213` and `f504dd4`. After `f504dd4` (checked about
+  16:17), `git status --short` showed only this file modified and `.claude/` (the worktrees) untracked. The
+  studies and wiring plans are now in the project, in `board/studies/`. `cmp` found each of its 20 files
+  byte-for-byte the same as its scratch copy. The bring-up dry run and the lesson corrections are in
+  `board/reviews/bringup-dryrun/` and `board/reviews/lesson-corrections/`. A second `cmp` at about 16:17 found
+  their 13 dry-run files and 55 correction notes the same as the scratch copies too; only the corrections'
+  `26.diff`, `46.diff` and working folders were not brought across. **Still only in the scratch folder**, and lost
+  if it is cleared:
+  - `/tmp/claude-1000/s/375823816851/scratchpad/dl_ug714/UG714E.pdf` (2.0 MB, Gowin UG714). `w08-merge-order.md`
+    section 6, step 0, says to copy it to `docs/datasheets/gowin_ug714e.pdf` before anything else. It is a
+    maker's datasheet, so no permission is needed. At about 16:05 it was not in `docs/datasheets/`.
+  - The draft `stop_check.v` and `sums.py` for FMEA H20 to H25
+    (`/tmp/claude-1000/s/375823816851/scratchpad/fmeafix/h20-25/`). The responses file states their results
+    (2.8), so these are back-up.
+  - w08's trial merge: the scratch clone `/tmp/claude-1000/s/375823816851/scratchpad/w08/repo.git` (refs
+    `trial/m1` to `trial/d3`), the resolved `simcpp_resolved.cpp` and the filtered `top.patch`. Without them the
+    merge must be redone by hand from `w08-merge-order.md` sections 4 and 6.
+  - `STATE.md` and `integration_todo.md` (task 3 above).
+- **A trap for the commit, from w08 section 3.** `.claude/` is untracked and not in `.gitignore`. A `git add -A`
+  would add the nine worktrees as embedded repositories. Add paths by name, or ask the owner to add `.claude/`
+  to `.gitignore` (a configuration change).
 - **Effort:** under an hour.
 - **Risks.** Committing build outputs by mistake. Branch `worktree-agent-a67312b2bbf4fd166` already did this: its
   WIP commit adds 74 files (772,337 lines) under `fpga/dual/build/` and `sim/14_closed_loop/build/`, two of them
@@ -1539,39 +2455,120 @@ safety findings are FPGA findings: `board/reviews/audit-2026-12-10.md` findings 
   **They overlap.** Lessons 21 and 22 both change `sim/14_closed_loop/sim.cpp`. The three WIP branches all change
   `fpga/dual/rtl/dual_top.v`. Two of them change `channel_core.v`, and two change `can_regs2.v`. Merge them one at a
   time and run the FPGA tests after each.
-- **Then the integration list** (Appendix A, 13 items). Grouped:
+
+  **The merge plan** is `board/studies/w08-merge-order.md` (reviewed). It recommends merging lesson 21, lesson
+  22, identify, protection, top, in that order, and was tried in a scratch clone. The text conflicts are small:
+  seven hunks in `sim.cpp`, and one each in `dual_top.v` and `channel_core.v` (its section 4). The danger is
+  eight merges that are clean but wrong (its section 5). Three of those break `make check` by themselves: a test
+  that still checks the old current-limit rules, `test_build_pins.py` running before there is a build, and
+  lessons 21 and 22 failing on purpose. Its section 7 lists the fixes. Its section 8 lists 20 re-runs, one at a
+  time, each with a known answer: about an hour on an idle machine, plus `make check`, which takes well over
+  an hour. **Measure `fit.py` and `build.py` after the merge, before starting any wiring item** (its section 9).
+  The protection branch already does part of the list. It gates `fast` the way lesson 21's finding 4 asks. It
+  stops a rotor that holds current without turning after 2 s, and bounds the braking hold at 2 s; both
+  figures are marked PLACEHOLDER. It leaves `line_ok` and `drv_ok` tied to 1 as hooks for items 2 and 1 below
+  (its section 10).
+- **Then the integration list** (Appendix A, 13 items). Each group now has a wiring plan in `board/studies/`.
+  Each plan is an unapplied diff with known-answer tests, reviewed by a second reader, and nothing was built.
+  The table after the list gives the order. Grouped:
   1. **Gate-driver setup.** Wire `rtl/drv8353_cfg.v` in, using the hunks in `fpga/dual/DRV8353.md` section 6,
      which have never been applied, built or simulated. Add the driver's serial model to `sim.cpp`, and
      `fit.py`/`build.py`/`rig.py`/Makefile lines. Until this is done the drivers run at their reset settings.
      BRINGUP's hazards table works that out as a ceiling of 30 A on 50.4 V (`BRINGUP.md`, "Gate drivers at their
-     reset settings").
+     reset settings"). **Plan:** `w01-drv-cfg.md`.
   2. **`sys_ok`.** A low on `sys_ok` is a stop. It latches like a trip, needs a new run command, and makes the
      driver setup run again (`DRV8353.md` section 7, first item). The pin gets a pull-**down**, not a pull-up
      (FMEA H23, `board/reviews/fmea-2026-12-10.md`). Also FMEA H13: the FPGA answers TRIP with a ramp, not a stop.
+     **Plans:** `w02-sysok-latch.md` (`sys_ok`, H23) and `w05-restart-fixes.md` (H13).
   3. **The limits in `circuit.py`'s FPGA_MUST** (`board/dual/circuit.py` lines 1288-1295): back-EMF under 58 V line
      to line (a speed bound taken from the measured flux); about 35 A held across both motors, or a time limit
-     (bulk capacitors); act on the two thermistors.
+     (bulk capacitors); act on the two thermistors. **Plans:** `w03-speed-bound.md` (back-EMF) and
+     `w04-foldback-temp.md` (held current and thermistors).
   4. **Lesson 21's FPGA findings:** restart after a stop must be latched; starting into a turning motor; 'clear'
-     refused above base speed; detect a dead encoder or a slow encoder error.
+     refused above base speed; detect a dead encoder or a slow encoder error. **Plans:** `w02` (the latch),
+     `w05` (starting into a turning motor; clear after a trip) and `w06-detect.md` (the encoder check).
   5. **Smaller items:** the slow filter's SAMPLE_LAG; a minimum pulse width; a check on the dead-time counter's
-     width; lesson 22's ADS7038 CAL bit and more `identify.v` steps.
+     width; lesson 22's ADS7038 CAL bit and more `identify.v` steps. **Plan:** `w07-timing-misc.md`.
   6. **Lessons 14 to 16's weak checks:** `board/reviews/claims-2026-12-10.md` findings 11 to 26 (for example 13,
      "stop check has no lower bound"; 17, "a check that can never fail").
   7. **Owner choices that block code:** register 32 against inductance (lessons-dual owner-decision 1); dead time
      W5 (owner-decision 3); gate current W3/W4, which is a trade of heat against switching spike (owner-decisions 4
      and 8).
+- **The wiring plans in order.** All are in `board/studies/`, with identical copies in the scratch folder
+  `board/studies/`. The "after" column gives only what the plans themselves
+  require. Where a plan fixes nothing, the order is this file's suggestion. Places are the plans' own hand
+  estimates; only `fit.py` gives real counts.
+
+  | # | Plan | What it does | Places | Must come after, or with | FMEA fixes it carries |
+  |---|---|---|---|---|---|
+  | 1 | `w08-merge-order.md` | The merge above | lands at about 18,070 by `fit.py`'s count (17,900 to 18,250), against its 18,000 line | stage 0 | none |
+  | 2 | `w01-drv-cfg.md` | Writes the gate drivers' settings over their serial port. About 35 lines of Verilog, but about a dozen files in one commit, including a driver serial model in `sim.cpp`. Lessons 02, 06 and 08 are written to fail on purpose when it lands and must change in the same commit. It does not close the `sys_ok` hole | about 126 (`DRV8353.md` gives 106 for the module alone) | the merge (w01 section 2). Its `run_req` and status hunks must be rewritten against the merged code (w08 section 5.7) | the base for FR line 179 (read why the driver stopped) and FR line 1342 (H35) |
+  | 3 | `w02-sysok-latch.md` | `sys_ok` input with a pull-down; a per-channel latch that only clear-faults resets; no restart by itself | about 15 | straight after w01 (w01 section 2, step 6; its risk 1). One commit with `sim.cpp`, the pin file and three test benches | FR line 942 (H23) |
+  | 4 | `w05-restart-fixes.md` | TRIP goes straight to OFF; no zero-current measurement into a turning motor; clear-faults obeyed after a trip | about 20 to 90 | after w02 (w05 section 5.6). With w01 it needs a companion change: wait for two fresh readings before the bridge wakes (w05 section 5.5) | FPGA half of FR line 431 (H13) |
+  | 5 | `w07-timing-misc.md` | Six small items, in its own order C, B, A, E, D, F. B (shortest pulse) and D (converter calibration) need owner choices (4.G) | about 70 to 100 | E and F after the lesson 22 merge; D changes three converter stand-ins in the same commit | none |
+  | 6 | `w03-speed-bound.md` | No driving torque above a back-EMF limit in a new register 33. The default is an owner choice: 31,676 binds about 150 rpm under the motor's top speed on 50.4 V, even without field weakening | about 170 to 190 | the register and status-bit map (below) | none; it answers FPGA_MUST's 58 V |
+  | 7 | `w06-detect.md` | Compares the voltage the loop applies with what the motor should need, in volts, to catch a lost or slipping encoder above about 470 rpm. Its limits fit the D5065 only, and must become per-motor settings | about 205 a channel for the d half (150 to 270); about 350 with the q half | after w02 (w06 section 8); it can share scaling with w03 | none |
+  | 8 | `w04-foldback-temp.md` | A shared current budget that folds both channels to 30 A once the summed held current has been over 66 A too long; the thermistors read in a third converter frame. Owner choices W1 to W6 (its section 10) | about 810 to 1,200 | after w01 (w04 section 8); only once room is made | shares the third frame with FR lines 26, 313, 497 and 771; FR line 1283 (H33) is meant to be built on its `cap_fold` |
+
+  Two cautions for the table:
+  - **w01 wires in `drv8353_cfg.v` as it is, whose gate-current words W3/W4 are 300 mA / 300 mA (w01 section
+    3.6; d06's recommendation).** Two hand-figure rows find problems with that.
+    HC-05: the counted dead-time rule fails at 300 mA turn-off. HC-06: a MOSFET held still at 60 A passes
+    125 °C (2.9). The gate-current value is owner decision B4, so settle it before w01 lands.
+  - **The status word is full after the merge.** Protection uses bits 11 to 14 and keeps bit 15 for the stop
+    line. w02 (bits 12 and 13) and w03 (bit 14) were written before that was known, so their bits must move
+    (w08 section 5.7). Registers 33 to 36 and converter 2's AIN4 are also claimed more than once (2.8). Choose
+    one map before coding any of them (4.G).
+- **The FMEA fixes that need FPGA code**, by priority. Each must be in the build that is loaded before its stage
+  (5.14).
+  - **Before first power** (the build loaded at BRINGUP row 4.0): the FPGA halves of FR lines 26 (battery
+    current and a "bus leak" flag), 313 (H9, reading the trip reference), 406 (H12), 858 (H20) and 903 (H22).
+    The last two lean on `stop_check.v`, the start-up test of FR lines 964 and 991.
+  - **Before first motor:** FR lines 87 (`bridge_test.v`, a check for a shorted or open MOSFET at each start),
+    179 (read why the driver stopped; needs w01), 431 (H13; w05), 458 (H14 part 1, a second over-voltage stop
+    from the bus reading), 497 (H14 part 2), 771 (H18), 884 (H21), 942 (H23; w02), 964 and 991 (H24, H25:
+    `stop_check.v`), 1038 (H26, a second proof of the stop chain that overlaps H24 and H25; 2.8), 1342 (H35;
+    needs w01), 1375 (H36: the build carries an identity in registers 33 and 34, and the host releases the stop
+    wire only when every node reports a known identity).
+  - **Before full power:** FR lines 110 (H3 in service), 205 (H8: current while the bridge is off), 346 (H10: a
+    test trip through H9's part), 682 (H39: a board-wide battery-current limit), 728 (H16), 1283 (H33). FR
+    line 380 (H11) is marked "accept and document", but it too proposes an FPGA over-voltage stop, at 63.5 V
+    (the pair in 5.2).
+  - **Nobody has added these to the plans' counts.** FR line 26 alone estimates 150 to 250 LUT4, and 2.8 notes
+    the responses quote three different figures for the room left.
 - **Exit check:** each `fpga/dual/tests/test_*.py`, then `fpga/dual/test_motion.py`, `test_cst.py` (it fails
   today: the `sys_ok` port is in `circuit.py` but not in the code, claims finding 40), `test_mul_dsp.py`,
   `fpga/dual/build.py` (it must still fit and meet 36 MHz), `sim/14_closed_loop`, `15_limits` and `16_identify`'s
   `run.py`, then `sim/21_faults/run.py` and `sim/22_tolerances/run.py` with each finding either fixed or written down
   as accepted by the owner. All of these are in the `Makefile` (lines 3 to 14). Lessons 21 and 22 need no new line: the `sim/*/run.py` loop
   picks them up once merged, and their deliberate failures will then stop `make check` (3.2).
+  **Added from the plans:** after the merge, the 20 re-runs in `w08-merge-order.md` section 8, each with its
+  known answer. Then, for each wiring plan, the known-answer tests in its own "tests" section, and the planted
+  cases it adds. Some plans change an existing test in the same commit. Each says so, and the commit message
+  must say so too: a check is never weakened without saying so (CLAUDE.md). w08 section 7 item 4 offers two ways
+  to keep the lesson loop running while lessons 21 and 22 fail on purpose. One of them weakens a check, so it is
+  the owner's choice.
 - **Effort:** guessed at several working sessions. The merges alone are one. Each integration group above is
-  probably one session, with its tests.
+  probably one session, with its tests. w08 estimates the merge's re-runs at 50 to 60 minutes on an
+  idle machine, run one at a time, and perhaps twice that on a busy one, plus `make check`.
 - **Risks.**
   - **Room in the FPGA.** It is 78 % full (18,028 of 23,040 LUT4). The most it was seen to place leaves about 1,300
     places at most (`board/STATUS.md`, "FPGA code"). The driver setup, `sys_ok`, temperature, speed bound, current
     fold-back and encoder-loss logic all add to that. If it no longer fits, something has to be cut or moved.
+    **Since then, from the wiring plans:**
+    - The merge alone takes the design to about 18,070 places as `fit.py` counts them (17,900 to 18,250). That
+      is at its 18,000 line, and it may pass or fail. Before the 18,759 that was seen not to place, it leaves
+      400 to 750 places (`w08-merge-order.md` section 9).
+    - Plans w01 to w07 want about 1,500 to 2,300 more by their own counts (the table above; w06's d half only),
+      before any FMEA FPGA item.
+    - **So the whole list cannot go in as it stands.** The ways out in the plans: trims (`w04-foldback-temp.md`
+      section 7); one CAN block shared by both channels, about 500 places (w04 owner choice W4); or a larger
+      chip or the GW5A-25 on the board (4.E, E1; `board/studies/d08-module.md`, which recommends buying spare
+      modules now and putting the chip on the board for boards others build). The owner decides which items
+      come first (4.G).
+    - The merge's timing is also expected to get closer. Protection adds logic to the slowest path. w08 still
+      expects it to pass with as little as 4 ns to spare, and offers a one-clock fix if it does not (section
+      9).
   - **Machine load.** Simulation, nextpnr and the router crashed the machine today. Run them one at a time.
   - **What simulation cannot prove.** The PLL locking with apicula's loop-filter numbers, and the multiplier blocks
     as configured, are known only on a real module (`fpga/dual/README.md`, "The PLL" and "Not checked").
@@ -1599,6 +2596,29 @@ safety findings are FPGA findings: `board/reviews/audit-2026-12-10.md` findings 
   - the FMEA's 40 hazards (H0 to H39, `board/reviews/fmea-2026-12-10.md`): which ones get a part, which a check,
     and which are accepted. H0 (a partial short across the bus burns with nothing to see or clear it) and H1 (a
     shorted MOSFET with the motor turning) are the hardest. Neither has a cheap answer on this board.
+    **Now answered in proposals** (`board/reviews/fmea-responses-2026-12-10.md`; 2.8). For the owner this
+    leaves four kinds of choice:
+    - **Which fixes go on the first board.** All 25 circuit, layout and "both" fixes must be drawn before
+      ordering (5.3), including those marked before first motor or before full power. Leaving any of them for a
+      second board is the owner's call.
+    - **Pairs that answer the same thing two ways** (2.8). Gate-source resistors of 10 kΩ (FR line 47) or 47 kΩ
+      (FR line 270, offered as an owner option). One resistor from RUN_F to GND_F, 22 kΩ (FR line 858) or 24 kΩ
+      (FR line 1084). Open-mode bus ceramics, two ways: FR line 7 fits three 1.5 µF per half-bridge and deletes
+      C14/C73; FR line 244 keeps two (32 % less capacitance) and makes C14/C73 a non-ceramic. 2.8 does not list
+      this third pair. Two FPGA over-voltage stops (FR line 458 at 54.0 and 56.5 V, FR line 380 at 63.5 V), and two
+      start-up proofs of the stop chain (FR lines 964/991 and 1038).
+    - **Seven "accept and write it down" items.** Each needs the owner's yes before its text goes into
+      `features.md`, `circuit.py`'s OPEN list and `decisions.md`. They are FR lines 132 (H1, shorted MOSFET while
+      turning), 1252 (H32, encoder pins), 218 (H8, the gate driver as the one point every stop ends at), 380 (H11,
+      refuted: do not reorder the pins), 1190 (H30, CAN wires touching battery +), 296 and 818 (what is left of H6,
+      H4 and H16 to H18 after the fixes).
+    - **One map of converter inputs, registers and status bits.** Converter 2's AIN4 is wanted by FR lines 26,
+      431 and 497/577, and by `w04-foldback-temp.md` (owner choice W6). Registers 33 to 36 and status bits 11 to
+      15 are claimed more than once (2.8; 5.1). This blocks stage 1 as well as stage 3.
+  - the choices the wiring plans add (4.G): restarting into a turning motor (`w05-restart-fixes.md` sections 5.2
+    to 5.4), the shortest pulse and the converter calibration (`w07-timing-misc.md` B and D), whether to add the
+    encoder check (`w06-detect.md`), register 33's default (`w03-speed-bound.md`, "The register's default"),
+    w04's W1 to W6, and which items get the FPGA's room (5.1).
 - **Exit check:** each choice written in `board/decisions.md` as confirmed, and the feature rows marked in
   `board/features.md`. No script tests this. Then the OPEN lines in `board/dual/check.py` match the accepted list.
 - **Effort:** guessed at two or three sittings for the owner, with plain-language notes prepared beforehand.
@@ -1615,6 +2635,30 @@ safety findings are FPGA findings: `board/reviews/audit-2026-12-10.md` findings 
      `SYS_OK` into the trip gates' B inputs, and VBUS_SENSE 100 nF to 10 nF; lesson 22's 20.5 kΩ middle trip
      resistor (or a 66 A default limit) and 0.1 % rail feedback resistors (`integration_todo.md`); whatever the
      FMEA answers become.
+     **The FMEA's circuit fixes, as proposed** (none applied; the stage 2 choices pick among them). The priority
+     says when each must work. All of them must be drawn here, before ordering:
+     - *Before first power:* open-mode bus ceramics (FR lines 7 or 244); a battery-current reading across the
+       fuse F1, one more INA240 and five small parts (26); gate-source resistors at the 12 MOSFETs (47 or 270);
+       two 100 kΩ per channel from VBUS to phase A, so a shorted MOSFET shows with the gates off (66); the
+       driver's unused buck input VIN to GND, not VBUS (231, H5); a 2.2 kΩ path from converter 2's AIN7 to the
+       trip reference (313, H9); FPGA_EN split with a 150 Ω resistor (406, H12); a 1 kΩ link from OV_SENSE to
+       converter 2 (577, H15); a crowbar on +5 V from a TLV1702 comparator (748, H17); one resistor from RUN_F
+       to GND_F (858 or 1084); six resistors that give battery-side nets a defined level (903, H22); a new pin
+       order for both GH connectors, so CANL is not next to the stop wire (1124, H28).
+     - *Before first motor:* TRIP_OK read back through 10 kΩ, with 100 kΩ to GND (431, H13); the over-voltage
+       path read back (497, H14 part 2); a window supervisor on +3V3 feeding a new RAIL_OK net (771, H18); the
+       3.3 V regulator's PG taken off RUN and given its own gate input (793, H19); a 100 V Schottky diode in
+       each encoder port's 5 V (1222, H31).
+     - *Before full power:* an over-voltage monitor on +12 V, a TL431B and the other half of H17's TLV1702
+       (728, H16); swap encoder plug pins 9 and 10 (1283, H33). H10 (346) reuses H9's part.
+     - Some responses read a maker's part table with `pdftotext` and ask for the code to be confirmed on the
+       PDF before ordering (for example FR line 244). Each response also names the planted case that proves
+       it; those go into `board/dual/check.py`.
+     - **Bring-up edits** from the FMEA go into `board/dual/bringup_check.py`, which generates the BRINGUP
+       tables. FR lines 155 and 1316 (H34) are needed before first power, 283 and 835 before first motor, and
+       192 (a bridge self-test) before full power. FR line 619 (H38) rewrites the pre-charge requirement in four
+       places, and FR line 1159 (H29) adds a limit on the cable's 5 V to REQUIRED_OFF_BOARD. Both are about parts
+       off the board, which are bought in stage 7.
   2. **Test points.** BRINGUP lists their absence as blocking every stage ("no test points are drawn: each probe
      point in this document is a part's pad", `BRINGUP.md`, "What stands in the way today").
   3. The stale OPEN item "a PLL is needed" (`circuit.py` OPEN, second-last entry) is answered: the PLL exists
@@ -1631,8 +2675,12 @@ safety findings are FPGA findings: `board/reviews/audit-2026-12-10.md` findings 
   answered in the circuit, and two are part 12, the layout. Also `python3 board/dual/bom.py`; every
   `sim/*/dual.py` (Makefile line 4); lessons 17 to 20's `run.py`; and `python3 board/dual/bringup_check.py`, which
   fails if a figure in BRINGUP no longer matches the design.
-- **Effort:** guessed at one or two sessions, plus a re-run of the block simulations.
-- **Risks.** Each circuit change moves figures in BRINGUP, the lessons and the layout. Fixes made in a hurry have
+- **Effort:** guessed at one or two sessions, plus a re-run of the block simulations. The FMEA fixes add about
+  twenty circuit changes, each with its planted check (the list above). That may well double this guess, which
+  is still only a guess.
+- **Risks.** The FMEA fixes add parts to a board whose layout is already tight (5.4). FR line 7 alone is a net
+  10 more parts (+4 by its re-check, `board/reviews/fix-recheck/`) and taller bridge ceramics. The responses file gives each fix's cost but no total area for all
+  25. Each circuit change moves figures in BRINGUP, the lessons and the layout. Fixes made in a hurry have
   already created new findings once (decisions.md 41 and 42 each found faults the checks had passed). Parts with
   no stock may force a redesign of a block: the gate driver and the converter have no drop-in second source listed.
 
@@ -1659,6 +2707,15 @@ safety findings are FPGA findings: `board/reviews/audit-2026-12-10.md` findings 
   7. Ground stitching vias, hand-laid socket fan-out, decoupling distances for each small chip ("Not done" in
      `LAYOUT.md`, "Signals").
   8. Fill in `LAYOUT.md`'s results: the file still ends in `RESULTS_PLACEHOLDER`.
+  9. **Layout rules from the FMEA** (proposed, not applied). FR line 257 (H6 and H4: board flex cracks
+     ceramics and joints): no bus capacitor, gate driver or MOSFET gate pad within 5 mm of a mounting hole, the
+     board edge or a wire pad, and each bus ceramic's long axis parallel to the nearest edge. FR line 7 adds a
+     bulk can within 10 mm of each driver's VM pin, and Panasonic's "no copper under the can". FR line 47 puts
+     each gate-source resistor within 3 mm of its gate pad. FR line 26 needs two Kelvin traces from F1's pads
+     (a Kelvin trace is a separate thin track that measures voltage right at the pad, carrying no load current).
+     Several of these are "no reference, design decision". Each new `layoutcheck.py` rule needs a planted
+     violation that DRC catches (CLAUDE.md, "Verification"). The responses name one for FR lines 7 and 257.
+     And every part stage 3 adds must be placed and routed, so the FMEA's circuit fixes make this stage larger.
 - **Exit check:** `python3 board/dual/layoutcheck.py` (power copper, fuse, sockets, isolation gap, driver
   capacitors, KiCad's rule check with schematic parity, unrouted nets) and `layoutplanted.py`, both through
   `board/dual/check.py` part 12. Then `kicad-cli pcb drc --schematic-parity` with no errors (CLAUDE.md,
@@ -1748,13 +2805,19 @@ safety findings are FPGA findings: `board/reviews/audit-2026-12-10.md` findings 
 - **Effort:** a day or two at the bench, guessed.
 - **Risks.** Solder bridges at fine-pitch pins, which the FMEA singles out (H5, H10 to H12, H19, H34). A module
   plugged in half a turn round (OPEN).
+- **FMEA rows to have in BRINGUP before this stage** (proposed): FR line 155 (find a soft short or a lifted gate
+  lead), FR line 1316 (H34: a bridge from the module's 3.3 V pin to +5 V destroys the module the moment it is
+  powered, so look before fitting it), and FR line 283's change to row 1.8 (an open driver pin reads high, not
+  only a short reading low) with an X-ray of the two drivers.
 
 ---
 
 ### 5.9 Stage 9: First power, no motor (BRINGUP stages 2 to 5)
 
 - **Entry:** stage 8 passes. Stage 1's FPGA work is merged and `fpga/dual/build.py` has produced the file to load
-  (row 4.0).
+  (row 4.0). **Every FMEA fix marked before first power is in force**: its parts on the board (5.3), its FPGA
+  half in that build (5.1), its rows in BRINGUP (5.14). If the owner left any out, that is written in
+  `decisions.md` first.
 - **Tasks:**
   - Stage 2: 24 V, 300 mA limit, no module. Check the rails (rows 2.1 to 2.14).
   - Stage 3: the stop line and watchdog, with a meter, cable side from its own floating 5 V supply (rows 3.1 to
@@ -1775,7 +2838,9 @@ safety findings are FPGA findings: `board/reviews/audit-2026-12-10.md` findings 
 
 ### 5.10 Stage 10: First current, with the hardware trip proven first (BRINGUP stage 6)
 
-- **Entry:** stage 9 passes.
+- **Entry:** stage 9 passes. **Every FMEA fix marked before first motor is in force** (5.14): in the FPGA
+  these include `w02`'s `sys_ok` latch (H23), `w05`'s straight stop on TRIP (H13), the stop-chain start test
+  (H24, H25) and the bridge test for a shorted MOSFET (FR line 87).
 - **Tasks.** Fit 1.5 kΩ across R43 and R92 to bring the trip down from 80.2 A to 10.8 A. Prove the trip statically
   (rows 6.1 to 6.4). Then 4 A into the motor, then 17 A to make it trip (6.5, 6.6). Show that the FPGA's own limits
   did not act (6.7). Measure overshoot at the switching edge (6.8). That is the first measurement of stray
@@ -1794,14 +2859,21 @@ safety findings are FPGA findings: `board/reviews/audit-2026-12-10.md` findings 
 - **Exit check:** BRINGUP's stage 7 table. Identified resistance, inductance and flux close to the motor's figures.
   Lesson 22 warns that inductance noise put one board in twelve outside 10 %.
 - **Risks.** Encoder direction and zero (audit findings 5 and 6, which the WIP motion fixes address). A slow encoder
-  fault is not detected until stage 1's item 4 is done.
+  fault is not detected until stage 1's item 4 is done (its plan, `w06-detect.md`, catches it only above about
+  470 rpm on the D5065, and only with per-motor limits).
 
 ---
 
 ### 5.12 Stage 12: Full power, on a battery (BRINGUP stage 8)
 
 - **Entry:** stage 11 passes. **The gate-driver setup is merged and has been measured.** Without it, the ceiling
-  is 30 A on 50.4 V (row 8.3). Battery fuse, pre-charge and isolator switch fitted.
+  is 30 A on 50.4 V (row 8.3). Battery fuse, pre-charge and isolator switch fitted. **Every FMEA fix marked
+  before full power is in force** (5.14). Among them: the bridge self-test that proves each driver's fault
+  monitor trips (FR line 192, with the stage 6 test resistors removed first), a board-wide battery-current
+  limit for the 54 A lead (FR line 682, H39), and the reworded pre-charge requirement (FR line 619, H38).
+  `w04-foldback-temp.md`'s held-current fold-back and thermistor reading belong here too, if the FPGA has room
+  for them (5.1). `d09-thermal.md` wants the thermistor reading sooner, before any bare-board test above
+  about 14 A per channel (1.4).
 - **Tasks.** Remove the test resistors and measure the thresholds again (8.1). Raise the current in steps and stop
   at the first row that binds: register 32 at 70 A; about 35 A across both motors (8.4); battery draw under 83 A;
   set the charge limit, which is **no limit** after reset (8.6); over-voltage 58.2 to 63.1 V; heat. Watch the
@@ -1833,9 +2905,63 @@ safety findings are FPGA findings: `board/reviews/audit-2026-12-10.md` findings 
 | 11 | First motor; BRINGUP 7 | 10 | stage 7 table |
 | 12 | Full power; BRINGUP 8 | 11; gate-driver setup merged | rows 8.x |
 
-**What this section does not cover.** No script was run to write it. Every count is quoted from the files named,
+Added about 16:10, using the FMEA priorities (5.14) and the wiring plans (5.1). The table above is unchanged.
+These are the extra gates:
+
+| # | Stage | Now also blocked by |
+|---|---|---|
+| 1 | FPGA work | `w08`'s merge and its re-runs first; one map of registers, status bits and converter inputs; room in the FPGA for the plans and the FMEA's FPGA halves |
+| 2 | Owner's decisions | which of the 25 board-changing FMEA fixes go on the first board; the pairs and the 7 "accept" items |
+| 3, 4 | Circuit and layout | every board-changing FMEA fix the owner keeps, whatever its priority |
+| 9 | First power | FMEA "before first power" fixes in force |
+| 10 | First current into a motor | FMEA "before first motor" fixes in force |
+| 12 | Full power | FMEA "before full power" fixes in force |
+
+---
+
+### 5.14 The FMEA fixes, sorted by stage (added about 16:10)
+
+**What to take away.** Read a fix's priority as "working by this bench stage", and its kind as "where the work
+is done". Every fix that touches the board is drawn in stages 3 and 4, before ordering. The FPGA work goes into
+stage 1. Nothing here is applied. The numbers are the line where each response starts in
+`board/reviews/fmea-responses-2026-12-10.md`. The kind and priority are as that file gives them. The stage is
+this file's reading (5, "Priority").
+
+| Priority (count) | Board: circuit, layout, or both (drawn in stages 3 and 4) | FPGA only (stage 1) | Bring-up or service test (into `bringup_check.py`) | Accept and write it down (stage 2) |
+|---|---|---|---|---|
+| Before first power, by stage 9 (18) | 7, 26, 47, 66, 231, 244, 257 (layout), 270, 313, 406, 577, 748, 858, 903, 1084, 1124 | none | 155, 1316 | none |
+| Before first motor, by stage 10 (20) | 431, 497, 771, 793, 884, 1222 | 87, 179, 458, 942, 964, 991, 1038, 1342, 1375 | 283, 835, 1159 | 132, 1252 |
+| Before full power, by stage 12 (11) | 346, 728, 1283 | 110, 205, 682 | 192, 619 | 218, 380, 1190 |
+| Later (2) | none | none | none | 296, 818 |
+
+- **Counts.** The lines add up to 51: 18, 20, 11 and 2, as in 2.8. In the board column, "both" items (26, 313,
+  406, 431, 497, 771, 858, 884, 903, 346, 728, 1283) also have an FPGA half, listed in 5.1.
+- **Where each is summarised:** the circuit parts in 5.3, the layout rules in 5.4, the FPGA halves in 5.1, the
+  bring-up rows in 5.3 and 5.8, the accept items and the clashing pairs in 5.2 and 2.8.
+- **Which wiring plan carries which fix:** `w02-sysok-latch.md` carries 942 (H23); `w05-restart-fixes.md` carries
+  the FPGA half of 431 (H13); `w01-drv-cfg.md` must land before 179 and 1342; `w04-foldback-temp.md`'s third
+  converter frame is the one 26, 313, 497 and 771 also want, and 1283 is meant to be built on its `cap_fold`.
+
+---
+
+**What section 5 does not cover.** No script was run to write it. Every count is quoted from the files named,
 and those files say when their own figures were taken. The effort figures are guesses, not measurements. Delivery
 times and the makers' rules were not read.
+
+- **Additions of about 16:10** (the FMEA priorities and the wiring plans). They were read from
+  `board/reviews/fmea-responses-2026-12-10.md` and `board/studies/w01` to `w08`, using each plan's take-away,
+  cost, order, risks and "Reviewed" sections. Not every line of every diff was read. No figure was recomputed,
+  except one sum: 1,500 to 2,300 places for w01 to w07. That sum adds the plans' own ranges, with w06 as its d
+  half in both channels (300 to 540) and w03 as 170 to 190.
+- **The mapping from priority words to stages is this file's own.** The responses file does not define them.
+- **The one-line summaries of the FMEA fixes are shortened.** Each response has its own cost, its check and the
+  residual it leaves. Read the response before acting on it.
+- **The FPGA halves of the FMEA fixes were not costed together**, and neither was the area of the 25 board
+  fixes.
+- The hand-figure corrections (2.9), the bring-up dry run (`board/reviews/bringup-dryrun/`) and the parts-stock
+  notes were not folded into this section, except where a wiring plan depends on them (HC-05 and HC-06 in 5.1).
+- Neither was the re-check of the 51 FMEA fixes (`board/reviews/fix-recheck/`, 16:06), which judges 49 of them to
+  need changes. The lists above give each fix as first proposed.
 
 ---
 
@@ -1858,6 +2984,12 @@ show it (`board/dual/BRINGUP.md` stages 1 to 8), and what to do if it goes wrong
    the FPGA enforces any of them yet.
 5. **Supply:** no seller was found for the twelve bulk capacitors, and the FPGA module is listed as retired by two
    shops.
+
+**Added about 16:20: several margins here are thinner than first written.** An independent review re-worked the
+lessons' hand figures (`board/reviews/hand-calcs-2026-12-10.md`). Where it changes a margin this section relies on,
+the change is listed in 6.7, and a short "Since then" note sits at the place it touches. The most important: on a
+board whose parts all sit at the wrong end of their tolerances, **70 A at the 60.3 V over-voltage edge has no room
+under the over-current trip.** The review puts the lowest trip at 77.50 A against a 77.85 A peak (6.7, M1).
 
 Sources are cited as file paths. Branch names are given where a source exists only on a work branch. Line numbers
 were read on 2026-12-10 and will move.
@@ -2000,6 +3132,11 @@ branches that stopped in the machine crash at 15:08 (`worktree-agent-ad96181e54e
   bring-up step.
 - **If it goes wrong.** Make room (share multipliers, shrink registers), or move features to the host. The
   module's larger siblings were not looked at.
+- *Since then (5.1, "Risks"):* the wiring plans put sizes on most of the list. The merge alone lands at about
+  18,070 places as `fit.py` counts it, right at its 18,000 line, and plans w01 to w07 want about 1,500 to 2,300
+  more by their own hand counts, before any FMEA item. w01's 126 places for the gate-driver writer include its
+  wiring; the 106 above is the module alone. Study d08 adds the GW5A-25 on the board as an option for boards
+  others build.
 
 #### f. Loading the module, and the host's CAN link
 
@@ -2021,7 +3158,9 @@ branches that stopped in the machine crash at 15:08 (`worktree-agent-ad96181e54e
   turning off, a 100 ns dead time of its own (SLVSDY6A p60 to p62, cited in
   `board/reviews/lessons-dual-2026-12-10.md` fpga-1, fpga-2). Two consequences:
   - The gate of the MOSFET that should stay off is lifted by up to 1.80 V at each edge. A hot worst-case part
-    starts to conduct at about 1.55 V.
+    starts to conduct at about 1.55 V. *Since then (6.7, M5):* 1.80 V is the most the bump could reach. The
+    lesson's own model gives 1.44 V at 50.4 V and 1.54 V at 60.3 V, only about 0.01 to 0.02 V under 1.55 V. The
+    real part may be worse than the model.
   - Cutting 80 A off on an **assumed** 10 nH puts 197 V across a 100 V MOSFET (`sim/02_gate_drive/DUAL.md`).
 - **The writer exists but is not connected.** `fpga/dual/rtl/drv8353_cfg.v` exists and passes its test. It is not
   joined to the design ("the design must not be run on a powered bridge", `fpga/dual/DRV8353.md`). The driver
@@ -2031,6 +3170,10 @@ branches that stopped in the machine crash at 15:08 (`worktree-agent-ad96181e54e
   02's hand figure) and 12.5 W (lesson 06's). 76 A held still then reaches about 150 °C, not 115 °C, against the
   125 °C limit (lessons-dual owner-decision-4 and -8; `sim/06_heat_path/DUAL.md` finding 6). The two estimates
   disagree and have not been reconciled.
+- **Since then, against the 300 mA (6.7, M6 to M8).** At 300 mA turn-off the counted dead-time rule fails: twice
+  the gate's emptying time is 514 to 835 ns, against the FPGA's 417 ns. 60 A held still heats one MOSFET to about
+  127 °C. At the reset setting each turn-off puts about 81 µJ into avalanche, not 32 µJ. Study d06 still
+  recommends 300/300 mA, with register 32 at 60 A or less (6.7, "Studies").
 - **Also open:** whether the driver's own dead time (100 ns at reset, 400 ns proposed) adds to the FPGA's 417 ns. The datasheet does not say
   (owner-decision-3).
 - **How it will be found out.**
@@ -2053,6 +3196,9 @@ k, l). None is in the committed RTL:
 | Read the thermistors | Nothing stops a MOSFET or a motor overheating | `sim/06_heat_path/DUAL.md` finding 1; audit 27 |
 | Detect a dead or wrong encoder | A sensor failing at low speed, or drifting slowly, goes unnoticed. The second reverses the torque | lesson 21 findings 5 and 6; audit 27 |
 | A latch on a DRV8353 fault | The board restarts automatically into the fault | audit 8 |
+
+*Since then (6.7, M12):* after a stop at speed, current starts to flow through the MOSFETs' diodes at about
+14,000 rpm, not 15,040 rpm. The speed bound must allow for that.
 
 Fixes for several of these are on the three crashed work branches, unverified. **How it will be found out:** in
 simulation first (lessons 14, 21). BRINGUP warns: "Always `clear` before releasing a stop" (stages 5 to 8,
@@ -2083,6 +3229,9 @@ Each is logged as unverified. None can be settled from paper. Each needs a part 
 | Who made the 3 mm CAN isolation gap good for which voltage: no standard read | — | `board/dual/LAYOUT.md`, "CAN isolation" |
 | 2 oz copper: no board maker's rules read | Makers often ask for wider tracks and gaps than the 0.2 mm used | `board/dual/LAYOUT.md` |
 
+*Since then (6.7, M17, M18):* the dead short that the 0.27 Ω resistor must survive is larger than lesson 19
+said: about 17 to 18 A at the start, not 14 A.
+
 **What to do.** Measure the module's current at stage 4 (rows 4.1, 4.2). For the rest, read the datasheets the
 day the makers' sites allow it. For the capacitors, choose named parts with published curves before ordering.
 
@@ -2101,8 +3250,15 @@ dated.
 | DF40C-60DS-0.4V(51) socket | One summary says "not recommended for new designs"; not confirmed |
 | IPB027N10N5 | Infineon only (2,000 at LCSC); the ATMA1 suffix is a seller's code, not the maker's |
 
+*Since then* (the stock checks of 2026-12-10, `board/reviews/bringup-dryrun/stock-*.md`; 4.E, E3): no seller read
+had the DRV8353RSRGZR (the DRV8350RSRGZR is the nearest swap); the fuse showed 988 at DigiKey and none elsewhere;
+the shunt only at DigiKey (1,319); every reseller read had dropped the module; no seller lists the bulk capacitor
+or its 82 µF sister (TDK's B40910A0117M000 fits the pads). The "not recommended for new designs" note belongs to
+the DF40C plug, not the (51) socket, which is active.
+
 The price is also weak: $36 of the $224 is a guess, and $40 comes from search summaries (`BOM.md`, "What to take
-away"). **What to do:** before ordering, read stock again at DigiKey, Mouser and the makers, and record a second
+away"). The stock check adds that the ADS7038 now costs $21.96 more per board than `BOM.md` says, and that the
+SMBJ58A line is priced from the wrong part. **What to do:** before ordering, read stock again at DigiKey, Mouser and the makers, and record a second
 source for each line (owner-decision-15). If the module is retired, buy spares or choose another module. Another
 module means new pins, a new bank check and a new build.
 
@@ -2151,6 +3307,9 @@ module means new pins, a new bank check and a new build.
 - **The shunt.** 2.888 W at 76 A against a rating that falls from 6 W at a 70 °C terminal. The terminal's
   temperature is an assumed 82 °C. The half rule holds only to 73.7 °C (`board/decisions.md` 42 n; `circuit.py`
   OPEN).
+- **Since then (6.7, M14, M15).** The sink needed for 30 A in both channels all day is about 2.0 °C/W, not
+  2.18. The shunt's rating above 70 °C is now read (6 W × (170 − T)/100). While turning at 60 to 70 A the shunts
+  stay inside it wherever the MOSFETs and drivers stay inside theirs. That margin is wider than feared.
 - **Nothing acts if the margin is used up.** The FPGA does not read the thermistors (6.1 h).
 - **How it will be found out.** BRINGUP row 8.9 and stage 8's note: "Watch the MOSFETs' temperature: nothing in
   the FPGA reads the thermistors yet". There is no row with a figure for a thermocouple or thermal camera. It would
@@ -2189,6 +3348,9 @@ module means new pins, a new bank check and a new build.
   - If the figure is of the gain-200 part, both are ten times smaller and nothing trips.
   - Lesson 22, modelling the pulse from the 93 dB typical figure, finds 0.02 A at 80 % duty, 0.24 A at 90 % and
     0.82 A at 95 % (branch `worktree-agent-aaabf56e3ba05300d`, `sim/22_tolerances/README.md`).
+  - *Since then (6.7, M4):* taken as drawn, the deepest dip is about 11 A, not 8.3 A. Lesson 11 stopped its
+    sweep at 96 % duty and missed the shortest pulses. The "lower register 32" option below then becomes about
+    62 A, not 65 A.
 - **How it will be found out.** "It has to be measured on the first board" (`sim/11.../DUAL.md`). Scope the trip
   input (TRIP_x) and the amplifier output at a switching edge (owner-decision-9). BRINGUP has no row for this yet;
   it belongs in stage 6.
@@ -2208,6 +3370,8 @@ module means new pins, a new bank check and a new build.
   two bridges' PWM counters run together, so their ripple adds in full: 2.47 A per can at 30 A in both motors,
   4.94 A at 60 A, 6.25 A at 76 A. That allows about 35 A held in both (`sim/09_bus_capacitors/DUAL.md`;
   `board/decisions.md` 41 k).
+- **Since then (6.7, M13).** Held still at 70 A, each can carries about 3.4 A, also over its rating. Lesson 23
+  had said there is no ripple to speak of.
 - **The gap.** Register 32 resets to 70 A with no time limit (owner-decision-6). Overstressed cans can end in a
   short or "ignition", and a soft short on the bus is neither cleared nor seen (FMEA H0).
 - **How it will be found out.** BRINGUP row 8.4 sets 35 A as a limit to obey. No step measures ripple or can
@@ -2244,12 +3408,19 @@ module means new pins, a new bank check and a new build.
   `sim/22_tolerances/README.md`, finding 1).
 - In braking at 60.3 V, the room is about 0.9 A (owner-decision-2). At 76 A it is 0.2 A at worst
   (owner-decision-10).
+- **Since then, both figures were judged wrong (6.7, M1 to M3).** With every part at its worst there is no room
+  in either case. 70 A at 60.3 V is short by between 0.02 and about 0.4 A, depending on how the errors are
+  counted. 76 A held is short by 0.02 to 0.16 A. 70 A held still keeps about 6 A. The trip's own level also moves
+  with the 3.3 V rail: about 78.6 to 81.8 A over the regulator's tolerance.
 - The trip errs early: a nuisance stop, not damage.
 - **How it will be found out.**
   - Row 2.9: the trip level read as two voltages with a meter.
   - Row 8.1: read again after the test resistors come off. Expect ±80.2 A, between 74.6 and 86.0 A.
 - **If it goes wrong.** The 18.7 kΩ middle resistor to 20.5 kΩ (about 83.5 A nominal, by hand only), or register 32
   to 66 A (lesson 22).
+- **The worst corner cannot be seen at bring-up.** Rows 2.9 and 8.1 measure one board's trip, not the worst one
+  that could be built. So the choice has to be made on paper, before ordering. Study d05 recommends register 32 at
+  66 A (67 A at most); study d06 says 60 A or less (6.7, "Studies").
 
 #### d. Requirements placed off the board
 
@@ -2259,7 +3430,13 @@ None of these is checked by anything. Each is an OPEN line in `board/dual/circui
   1,206 A or more, over the on-board fuse's 1,000 A breaking limit (41 b).
 - **Pre-charge is required.** Without it, plugging in can pass the driver's 2 V/µs VDRAIN slew limit and ring the
   bus past 80 V (41 e and its correction). FMEA H38: the requirement "can be met on paper and still give an
-  un-precharged plug-in".
+  un-precharged plug-in". *Since then (6.7, M9):* with the worst MOSFET on a hot board there is little or no
+  margin at plug-in, which strengthens this requirement.
+- **The battery needs a braking limit as well (new; 6.7, M10, M11).** One channel braking at 60 A from top speed
+  sends about 35 to 43 A back into the battery, not 26 A. Both channels send about 83 A. For no nuisance
+  over-voltage trip on every board, the battery and its lead need under about 0.08 Ω, not 0.107 Ω. The FMEA
+  response FR H39 proposes a 50 A board-total battery limit in the FPGA, applied both when drawing and when
+  charging (`board/reviews/fmea-responses-2026-12-10.md` lines 682 to 690; 4.A A2). It is not applied.
 - **Reversed battery is not protected against.** It destroys the board. The battery pads carry no + / − marking
   (footprints review #24).
 - **The battery switch and plug are not chosen** (39 b, c).
@@ -2272,7 +3449,7 @@ None of these is checked by anything. Each is an OPEN line in `board/dual/circui
 ### 6.5 Failures nothing on the board would notice
 
 `board/reviews/fmea-2026-12-10.md` lists 40 confirmed hazards (H0 to H39). Those most likely to matter on a first
-board, none answered yet:
+board, none answered yet in the design (each now has a proposed fix, none applied; 2.8):
 
 - **H0 and H37: a soft short on the bus.** A cracked ceramic or a worn-out can at a few to tens of ohms takes 2 to
   25 A. Neither fuse opens, and nothing measures battery current. The part burns until the battery is unplugged.
@@ -2308,8 +3485,77 @@ first board. **What to do:** each FMEA entry carries a proposed fix. Choosing am
 | Bulk capacitor ripple (35 A) | Row 8.4 (a limit, not a measurement) | Time limit; quarter-period offset; more cans |
 | Wire, pad and fuse ratings | Rows 8.2 to 8.5 | Larger wire and pads; limit register 30 |
 | Trip close to the FPGA limit | Rows 2.9, 8.1 | 20.5 kΩ middle resistor, or 66 A |
+| No trip room at all on a worst-corner board (6.7, M1, M2; added) | On paper only: rows 2.9 and 8.1 measure one board | Register 32 at 66 A (d05) or 60 A or less (d06); or 20.5 kΩ |
+| Dead time too short at 300 mA turn-off (6.7, M6; added) | Stage 5, rows 5.6 to 5.8 (both gates under threshold) | Rely on the driver's handshake only once measured; a longer FPGA dead time or a stronger turn-off |
+| Braking current into the battery (6.7, M10, M11; added) | Never on purpose | Battery and lead under about 0.08 Ω; a charging limit in the FPGA (FR H39) |
 | Bulk capacitors and module not buyable | Before ordering | Second sources; new capacitor choice (lesson 09); module spares |
 | Off-board fuse, pre-charge, reversed battery | Never on purpose | Builder's rules |
+
+### 6.7 Margins the hand-calculation review changed (added about 16:20)
+
+**What to take away.** An independent review re-worked 478 of the lessons' hand figures and judged the lesson
+wrong in 55 places (`board/reviews/hand-calcs-2026-12-10.md`). The table below keeps only those that change a
+margin this section relies on. Most margins get thinner. One gets wider (M15). The biggest change is M1: on a
+board with its worst parts, 70 A while braking hard has no room under the over-current trip. 2.9 lists the same
+places as rows HC-01 to HC-23, judged by what they change in a decision. This table is judged by margin.
+
+**Words used here.**
+- **Worst corner:** every part at the edge of its tolerance, each in the direction that hurts.
+- **True amperes, and the FPGA's amperes:** the current really in the wire, and the current as the FPGA reads it.
+  The FPGA reads through the same shunt and amplifier that the trip watches. So errors that both share (the
+  shunt, the amplifier's gain, the 3.3 V rail) partly cancel when the trip is compared with register 32.
+- **Avalanche:** a MOSFET pushed past its voltage rating conducts anyway and absorbs the energy as heat.
+
+**Status.** None of these figures was worked again for this section. Each rests on the review line given and, where
+named, a draft correction in `board/reviews/lesson-corrections/NN.md` (in git since `4a33dfe`). No correction is
+applied, and no lesson has been re-run with a corrected
+figure. Where the review and its draft disagree, both are given.
+
+| # | Margin (where in 6) | The lesson said | Judged now | Review line; draft |
+|---|---|---|---|---|
+| M1 | Over-current trip against 70 A at the 60.3 V over-voltage edge, worst corner (6.4 c) | 0.9 A of room, "ENOUGH" | **None.** Review: the 1 % divider moves the trip by up to 1.59 %, not about 1 %, so the lowest trip is 77.50 A against a 77.85 A peak: −0.34 A (+0.95 A at 50.4 V). Draft 00 works in the FPGA's amperes, where the shunt and gain cancel, but adds the comparator's 3 mV and the amplifier's zero: 77.94 A against 77.96 A, −0.02 A (+1.3 A at 50.4 V). Lesson 22 (unmerged) counts more sources: about −0.4 A. Draft 00: 0.1 % divider parts alone are not enough. It also finds an arithmetic slip in the review: its "68 A" rule really gives 69.85 A, which restores only about 0.15 A | 33; `00.md` |
+| M2 | 76 A held, worst corner (6.4 c) | 0.20 A, PASS | **None:** −0.02 A (review; −0.12 A with the converter's non-linearity), −0.16 A (draft 06, which counts the amplifier's zero). 70 A keeps about 5.9 to 6.0 A. 0.1 % divider parts give about 1.0 A at 76 A | 221; `06.md` |
+| M3 | Where the trip sits (6.4 c) | ±79.73 A, at a rail of exactly 3.3 V | ±80.16 A at the rail's real 3.318 V. Over the regulator's ±2 % feedback tolerance (TLV62569 p4), about 78.6 to 81.8 A in true amperes. An FPGA scale fixed at 80.57 mA per count is 0.55 % off (81.01 mA) | 504; `16.md` |
+| M4 | Edge disturbance at the trip input, shortest pulse (6.3 d) | 8.3 A; about 71 A into the bridge can trip; "about 65 A turning" as the lower-limit option | About 10.9 A (review) or 11.9 A (draft 18). About 68.5 A into the bridge can trip. The lower-limit option becomes about 62 A (review) or 61 A (draft 18). The 24.3 kΩ option still clears (87.2 A against 90.5 A), by about 2 A before that resistor's own tolerance, which nobody has worked out | 550; `18.md` |
+| M5 | Bump on the gate held off, reset setting, worst part (6.1 g) | 1.80 V, over 1.55 V; "850 mA largest" | 1.80 V is a ceiling. The lesson's model gives 1.44 V at 50.4 V and 1.54 V at 60.3 V: about 0.01 to 0.02 V under the hot threshold. The real part's gate-drain capacitance near 0 V is larger than the model's, so a cautious FAIL is still defensible. "850 mA" does not follow from the model | 57; `01.md` |
+| M6 | Dead time at the proposed 300 mA turn-off (6.1 g) | PASS, 123 ns | **FAIL:** the off-going gate takes 257 to 418 ns to empty. Twice that is 514 to 835 ns, over the FPGA's 417 ns. Shoot-through is then stopped only by the driver's own gate handshake (DRV p36), unverified. At today's 2 A: 63 ns, PASS. Draft 11: the single-channel `run.py` is right for what it checks | 357; `11.md` |
+| M7 | 60 A held still, 0.3 A gate drive, 50 °C frame (6.1 g, 6.3 b) | One MOSFET 110 °C; shared 80 °C | About 127 °C, over 125 °C; shared about 97 °C. The single-channel lesson left out switching heat. The two-channel `dual.py` counts it | 304, 324; `09.md`, `10.md` |
+| M8 | Avalanche energy per turn-off, reset setting, 10 nH, 80 A, 60.3 V (6.1 g) | 32 µJ, 0.64 W | About 81 µJ, 1.6 W at 20 kHz | 84; `02.md` |
+| M9 | Plugging the battery in, worst MOSFET, hot board (6.4 d) | "A factor of three to spare" | Threshold 1.59 V hot, not 1.65 V. Leg current about 9.5 A, not 7.1 A. With the worst-case drain-gate capacitance (×1.75, not ×1.48) about 25 A flows at 100 °C, against the 19 A the lesson reads the MOSFET to stand (about 26.6 A read again). Little or no margin, and every figure is read from a graph | 662, 697, 728; `22.md`, `23.md`, `24.md` |
+| M10 | Braking current back into the battery (6.4 d) | "Up to 26 A" | One channel at 60 A from top speed: about 35 to 43 A. Both: about 83 A. The 60.3 V trip is reached at about 0.13 to 0.15 Ω of battery and lead | 870; `29.md` |
+| M11 | Battery and lead resistance before hard braking trips the bus (6.4 d) | 0.107 Ω | About 0.082 Ω if every board must be safe (lowest trip 58.2 V); 0.111 Ω at the nominal 60.6 V | 198; `05.md` |
+| M12 | Diode current after a stop at speed (6.1 h) | Starts at about 15,040 rpm; 6.9 A at 15,600 rpm | Starts at about 14,000 rpm (50.5 V bus); about 14.2 A peak at 15,600 rpm (simulated 12.5 A). The band above base speed where a hard stop is harmless is about 3 to 5 %, not about 13 % (draft 30) | 900; `30.md` |
+| M13 | Bulk capacitor ripple, held still at 70 A (6.4 a) | "No ripple to speak of" | About 3.4 A in each can, over the 2.98 A all-day rating (5.8 A when turning) | 1507; `52.md` |
+| M14 | Sink to air for 30 A in both channels all day (6.3 b) | 2.18 °C/W | About 2.0 °C/W (1.75 to 2.1). At 2.0 °C/W the 32 A at 40 °C cell falls to about 28 to 30 A | 1460; `50.md` |
+| M15 | Shunt rating above a 70 °C terminal (6.3 b) | Open | **Wider than feared.** 6 W × (170 − T)/100. While turning at 60 to 70 A the shunts are inside it wherever the MOSFETs and drivers are inside theirs. Held still at 70 A the terminal limit is 129 °C (88 °C under the half-rating rule) | 1476; `51.md` |
+| M16 | 3.3 V rail ripple, which is the converters' reference (new) | 11 to 12 mV | About 27 to 36 mV (draft 34: about 31, up to 41 mV), up to 50 mV if the capacitors lose capacitance under voltage. About 0.8 % goes into the current-reading error budget | 1023; `34.md` |
+| M17 | Open-collector encoder speed, 2 m cable (new; 4.C C1, C2) | 648 kHz | About 415 kHz. The D5065 with a 2048-line encoder (464 kHz) is out; the 6374 (292 kHz) is in | 1307; `44.md` |
+| M18 | Dead short at the encoder connector, 0.27 Ω resistor (6.2 a) | About 14 A, 53 W, 0.1 mJ | About 17 to 18 A and 74 to 86 W at the start; 0.12 to 0.19 mJ over 2 µs. The resistor's pulse rating is still unread | 1396; `47.md` |
+| M19 | Bus after both channels trip at about 80 A from 63.9 V (new) | 65.77 V | 66.39 V (about 67.0 V with the electrolytics 20 % low). Room to the INA240's recommended 80 V is about 13 V, not 14 V | 627; no row in 2.9 |
+
+**Studies these bear on.** The studies are in `board/studies/`; each is given here in one line. Each is Claude's
+proposal; the owner decides.
+
+- `d05-trip-vs-limit.md` (M1 to M4): register 32 powers up at 66 A (67 A at most). Leave the trip divider as drawn
+  until the turn-off spike is measured.
+- `d06-gate-drive.md` (M5 to M8): wire in `drv8353_cfg.v` at 300/300 mA, with register 32 at 60 A or less. It
+  already uses the corrected dead-time rule and relies on the driver's handshake. It differs from d05 on
+  register 32.
+- `d03-precharge.md` (M9): pre-charge through a 4.7 to 10 Ω pulse-rated resistor and a button, and add a UVLO
+  divider on the 12 V regulator.
+- `d02-fuse.md` (M10, M11): one Class T fuse at the battery's + terminal and none on the board.
+- `d01-brake.md` (M12): no brake resistor; the FPGA holds the D5065 under 15,660 rpm so the bus stays under 56.6 V.
+- `d04-held-current.md` (M13): no more bulk capacitors; fold back at 66 A summed over both motors (its wiring
+  plan, w04, folds to 30 A each instead; 4.B, B1).
+- `d09-thermal.md` (M14, M15): aim for 1.0 °C/W from sink to air, well inside either figure in M14.
+- `d07-encoder5v.md` (M17, M18): keep the 0.27 Ω and revisit once an encoder is chosen.
+
+**What this does not cover.**
+- The review's other places were judged not to change a margin. They are in the review, each with a draft.
+- No figure here was measured. M1 to M3 can never be seen on one board at bring-up, because they are about the
+  worst board that could be built. M5 and M6 can be watched at stage 5 (rows 5.6 to 5.8), and M9 when the battery
+  first goes on at stage 8, but only on the board in hand.
+- The correction drafts were read here only for their headline figures, not checked line by line.
 
 ---
 
@@ -2319,7 +3565,8 @@ first board. **What to do:** each FMEA entry carries a proposed fix. Choosing am
 also stops at the first script that fails, so one early failure hides whether the later scripts pass. The tools
 live in `~/.local/opt`, not in the system. The datasheets are not in git. Several of the checks are heavy, and
 **the machine crashed at about 15:08 on 2026-12-10 with many of them running at once. Run heavy jobs one at a time.**
-A great deal of today's work has not been committed, and three helper branches stop half-way through their work.
+A great deal of today's work was not committed at 15:15 (it is now, in `f89fa19` and the commits after it), and
+three helper branches stop half-way through their work.
 
 Everything below was gathered by reading files only. No check, simulation or build was run to write it. Figures
 are as the cited files give them, with the date where the file has one.
@@ -2516,7 +3763,8 @@ What each heavy job costs, as far as the files say:
 
 ### 7.6 Work in flight: uncommitted files and helper branches
 
-**What is not committed** is listed in 1.0 and grouped by purpose in 3.10. **The helper branches** are described in 3.1
+**What was not committed at 15:15** is listed in 1.0 and grouped by purpose in 3.10 (all of it is committed
+now). **The helper branches** are described in 3.1
 to 3.6, and 3.8 gives the merge commands. In short, diff each WIP branch from its own baseline commit, not from
 `396fdb4`:
 
@@ -2557,6 +3805,11 @@ acting on a finding.**
 | `pins-2026-12-10.md` + `board/dual/pinlog/` | every pin of every IC type; per-part reference logs | confirmed defects only |
 | `lessons-dual-2026-12-10.md` | lessons 01-13 redone on the two-channel board ("second wave") | confirmed and still present |
 
+Reviews written after this table: `ship-readiness-2026-12-10.md` (2.7), `fmea-responses-2026-12-10.md` and
+`hand-calcs-2026-12-10.md` (1.2), the dry run in `bringup-dryrun/`, and the later read-only passes named at the end
+of 1.4 (`rtl-read-2026-12-10.md`, `fix-recheck/`, `pin-recheck/`, `proofread/`). Their method is stated in each
+file's own header.
+
 - **What was done with them.** Entries 41 and 42 of `board/decisions.md` list the fixes. Each was first written as
   a check that failed, then fixed or moved to `circuit.OPEN`.
 - **Still open:** `claims-2026-12-10.md` findings 11-26, about the checks of lessons 14-16 (`STATE.md`;
@@ -2591,7 +3844,7 @@ From `CLAUDE.md`:
 - **Nothing goes to fabrication without the owner's own review.**
 - Changes to KiCad files are made by a script kept in the project.
 
-From `git log` (49 commits):
+From `git log` (49 commits at 15:15):
 
 - **The subject line names the area first**, then the result in plain words:
   - "FPGA: the two-channel design places, routes and meets 36 MHz …" (`396fdb4`);
@@ -2609,7 +3862,8 @@ From `git log` (49 commits):
   Opus 5.5.
 - **Mind KiCad's rewrites.** Running a check can make KiCad rewrite a schematic's format, and one such rewrite was
   committed by mistake. It was undone in `bcf7022`. Look at `git diff` on `*.kicad_sch` and `*.kicad_pcb` before
-  committing. `board/dual/kicad/dual.kicad_sch` shows as modified right now.
+  committing. `board/dual/kicad/dual.kicad_sch` showed as modified at 15:15, and that state went into `f89fa19`.
+  Read its diff against `396fdb4` before building on it (the summary's next step 1).
 - Commit and push only when the owner asks, on the feature branch. Leave helper branches' build outputs out
   (7.4).
 
@@ -2620,7 +3874,8 @@ From `git log` (49 commits):
 This is the helpers' list of FPGA changes to make after the three WIP branches are merged. It is copied here from
 `/tmp/claude-1000/s/375823816851/scratchpad/integration_todo.md` (as it stood at about 15:20) because a reboot can
 clear that folder. The wording has been made plain, and the facts are unchanged. Sections 2, 3.9, 4 and 5 (stage 1)
-refer to it.
+refer to it. Since `f89fa19` the list is also in the project as `fpga/dual/INTEGRATION-TODO.md`, and the wiring
+plans `board/studies/w01` to `w07` turn its items into proposed diffs (5.1 maps item to plan).
 
 1. **Gate-driver setup.** Wire in `fpga/dual/rtl/drv8353_cfg.v` using the changes in `fpga/dual/DRV8353.md`
    section 6. Add a model of the driver's serial port to `sim/14_closed_loop/sim.cpp`. Add lines for it in
@@ -2688,3 +3943,11 @@ corrected to match. Nothing was run to check them.
 | Layout marks and jumpers | No + / − at the battery pads; no "BRIDGE FOR DIFFERENTIAL"; jumpers drawn bridged; no vias under the 12 V regulator's pad (sections 2 and 5, from reviews written before 15:04) | `board/dual/layout.py` and `layoutcheck.py` (both last written at 15:04) now draw all four and check them in `layoutcheck.py` part 4b. They have never been run. See 2.7 |
 | A seventh review | Not mentioned | `board/reviews/ship-readiness-2026-12-10.md` (15:15, 47 gaps). It is summarised in 2.7 |
 | Fact-check at 15:28 (read-only, about 60 claims) | Line counts in 3.2 to 3.5 were whole-commit or changed-line totals; `before.txt` "20 FAIL"; `test_cst_after.txt` "PASS apart from the bank check"; worktrees "locked"; "all six reviews" | Corrected in place: `git show --numstat` gives `sim.cpp` +72/−11 (lesson 21) and +151/−22 (lesson 22), `identify.v` +62/−24, `channel_core.v` +133/−30. `identify_audit/before.txt` has 18 FAIL and 1 PASS. `test_cst_after.txt` passes the bank check; the NOT RUN line is in `f42_after_nopdf.txt`. No worktree is locked now. Seven reviews are untracked. 3.9's fit comparison now says nextpnr's LUT4 and `fit.py`'s places are different counts |
+| Pass of about 16:20 (read-only, against the files committed up to `f504dd4`) | The summary, 1.0, 1.4, 2.10, 4, 6.7 and Appendix A said the studies, corrections, dry run, `board/GUIDE.md` and the FMEA responses were untracked or scratch-only; 1.4 said seven wiring plans, "no w06", and that w04 and w08 had no review | All of them were committed in `4a33dfe` and `ecd08a1`, and the project copies match the scratch copies byte for byte. All eight plans (w06 included) and all twelve studies end with a "Reviewed" section. Links now point at `board/studies/`, `board/reviews/lesson-corrections/` and `board/reviews/bringup-dryrun/`. Only UG714 and a few working files are still scratch-only (5.0) |
+| The merged design's size | "about 18,200 places, over `fit.py`'s 18,000 limit" (summary, 1.1, 1.4, 4.G) against "about 18,070 by `fit.py`'s count" (5.1) | `w08-merge-order.md` sections 1 and 9, as corrected by its review: about 18,200 with the module's top, about 18,070 (17,900 to 18,250) as `fit.py` counts it, so at the line, either side. Both now say so |
+| The held-current fold-back | "a fold-back to 66 A summed (d04, planned in w04)" (summary) against "w04 folds both channels to 30 A" (1.4, B1) | w04 folds to 30 A each once 60 A in both has lasted 2 s; it departs from d04's 33 A on purpose (`board/studies/README.md`, w04). The summary, 1.1, 1.4, 2.10 and 6.7 now say so |
+| Lesson 01's room under the trip | −0.35 A (summary, 1.1) against −0.34 A (2.9 HC-01, 6.7 M1) | `hand-calcs-2026-12-10.md`: the first reviewer wrote −0.35 A, the judged correct figure is −0.34 A (line 55). Draft 00 gives −0.02 A. All now say −0.34 A |
+| Plan sizes after review | w04 750 to 1,150 and w07 70 to 90 (1.1, 1.4, 2.10) against 810 to 1,200 and 70 to 100 (4.B, 5.1) | The reviews in `board/studies/README.md` give 810 to 1,200 for w04 and 70 to 100 for w07. All now use the reviewed figures |
+| The FMEA fixes' second review | "16 verdicts, 7 not sound" (summary, 1.2) | The file records 16 verdicts. A later re-check of all 51 (`board/reviews/fix-recheck/`, `f504dd4`) judges 49 to need changes; it is now named in the summary, 1.2, 2.8 and 5. Its corrections are not folded into the rows |
+| Bring-up stage 1 | "four readings wrong because the meter also turns on the MOSFETs" (1.1) | `bringup-dryrun/README.md`: two of the four (rows 1.6 and 1.7) are pulled down by the MOSFETs' own diodes; the other two are a settling time and an impossible "well over". 1.1 now says so |
+| Section 2.10 | Repeated each study's one-line recommendation from 1.4 | Now gives only which rows each study answers and what bears on it, and points to 1.4 |
