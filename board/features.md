@@ -121,10 +121,16 @@ checks that the two channels are the same circuit and share no net of their own.
 | 4. Battery entry: fuse, switch | no | |
 | 5. Trip comparators (overcurrent, over-voltage) for each channel | **yes, 2026-12-09: schematic and simulation** | Kept by the owner, 2026-12-09. The overcurrent trip is exercised in simulation; the over-voltage trip is drawn and modelled but no run reaches it |
 | 6. Enable chain and watchdog | **yes, 2026-12-09: schematic and simulation** | One enable per channel, one watchdog and one stop line for the board (`decisions.md`, 36) |
-| 7. CAN | no | Claude's choice, to be confirmed: keep the isolator (`decisions.md`, 36). In simulation the frames go straight to the FPGA's pin |
+| 7. CAN | **yes, 2026-12-09: schematic only**, less two protection diodes. 15 parts and 12 nets: 300 parts and 187 nets with it | A copy of the channel board's circuit, each IC pin read again (`datasheet-log.md`, "The two-channel board: CAN"). Claude's choice, to be confirmed: keep the isolator (`decisions.md`, 36). **Not drawn:** the stop line's Zener and the 5 V surge diode, because Nexperia's and Littelfuse's sites refused the datasheets; until they are, a wrong plug is not protected against. **Not simulated:** the frames still go straight to the FPGA's pin and the rig drives the stop line. With the cable unplugged the stop line reads "run" (the isolator's default), as on the old board; the hardware timer that caught it there is cut |
 | 8. Position sensor port | no | Claude's choice, to be confirmed: one encoder port per channel, no Hall port, fixed 5 V (`decisions.md`, 36). In simulation the encoder goes straight to the FPGA's pins |
 
 **No board layout exists for the two-channel board.** Nothing of it has been placed or routed.
+
+What block 7 (CAN) costs the board: 15 parts (the isolator in a wide 16-pin package, the CAN driver, a protection
+diode pair, two 5-pin cable connectors, a 2-pin jumper header, four resistors, five capacitors), and a strip of board
+with its own ground, kept apart from everything else by the isolator's gap. It needs two module pins, CAN_TX and
+CAN_RX_R. Those are two new nets that wait for the module's socket, and RUN no longer waits: 37 nets wait, were 36.
+That count going up is expected: the wires to the module exist only once a block that uses them is drawn.
 
 What the simulation of 2026-12-09 cost the board: twelve 100 kΩ resistors, one across each filter switch, so that
 changing a filter setting does not trip the bridge (`sim/14_closed_loop/README.md`, finding 1). 285 parts, were 273.

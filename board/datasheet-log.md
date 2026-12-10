@@ -939,3 +939,105 @@ They are now kept in `docs/datasheets/` (out of git). The owner, 2026-12-09: dat
 | SN74LVC1G123 | SCES586E | E | 7248ef0ff62af4d2 | Pulse length for 10 kΩ and 100 nF: 1.0 to 1.1 ms. The watchdog's time |
 | DRV8353 (again) | SLVSDY6A | A | 8bb3a1d29ec9ea07 | Delay from command to gate 200 ns, wake time after ENABLE 1 ms at most: page 12. The driver's model, the FPGA's wait after enabling, and the reading's delay |
 | ADS7038 (again) | SBAS979C | C | 0197fc134bb87990 | On-the-fly mode, pages 25 to 26 and 37; conversion 600 ns at most, CS high 200 ns at least; output high 0.8 x AVDD at 2 mA, page 6. The converter's model and `fpga/dual/rtl/ads7038_link.v` |
+
+## The two-channel board: CAN (block 7, added 2026-12-09)
+
+`dual/circuit.py`, group "can", is a copy of the channel board's CAN circuit ("The FPGA block" and "The audit fixes"
+above). This section is the evidence for the copy. Each file was downloaded again from its maker's own site on
+2026-12-09 into `docs/datasheets/`, and every IC pin below was read from it again, not taken from the rows above.
+
+What this section does not cover: the footprints (the channel board's are reused and were not compared again), and
+anything about how the block behaves. Nothing of this block is simulated: `sim/14_closed_loop/netlist.py` leaves the
+whole group out and says so.
+
+### Documents
+
+| Short name | Part | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| ISO | TI ISO7763 | SLLSER1H | H, January 2024 | fc874e117ffefc48 (the same file as above: the hash matches) | ti.com/lit/ds/symlink/iso7760.pdf |
+| CAN | TI TCAN1044A-Q1 | SLLSFJ3D | D, October 2024 | 772463ba2db13b7d (matches) | ti.com/lit/ds/symlink/tcan1044a-q1.pdf |
+| CANESD | TI ESD2CAN24-Q1 | SLVSFW5D | D, March 2026 | 1ea6aa251e2334e2 (matches) | ti.com/lit/ds/symlink/esd2can24-q1.pdf |
+| GH | JST GH connectors | eGH.pdf | as downloaded | b1dcb317b6b9a4fb (matches) | jst-mfg.com/product/pdf/eng/eGH.pdf |
+| not fetched | Nexperia BZX84 series (the stop line's Zener) | | | | assets.nexperia.com answered 403 to a scripted download. No other source was tried |
+| not fetched | Littelfuse SMBJ series (the 5 V surge diode) | | | | littelfuse.com answered 403 to a scripted download. No other source was tried |
+
+### Connections, pin by pin
+
+"Far side" is the CAN cable's side of the isolator (`+5V_F`, `GND_F`); the battery side is the board's 3.3 V and ground.
+
+**ISO7763DW, "the isolator"** (ISO page 5: figure 4-4 for the DW package, table 4-1, column ISO7763)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | VCC1 | +5V_F | Power supply, side 1. 2.25 to 5.5 V; 6 V at most | p5; p7; p6 |
+| 2 | INA | CAN_RX_F (from the CAN driver's RXD) | Input, channel A. High from 0.7 x its side's supply, low to 0.3 x | p5; p7 |
+| 3 | INB | RUN_F (the stop line, after 4.7 kohm) | Input, channel B. Not below -0.5 V or above its supply + 0.5 V | p5; p6 |
+| 4 | INC | GND_F | Input, channel C. Unused: tied low. No reference, design decision | p5 |
+| 5 | OUTD | CAN_TX_F (to the CAN driver's TXD) | Output, channel D | p5 |
+| 6 | OUTE | open | Output, channel E. Unused | p5 |
+| 7 | OUTF | open | Output, channel F. Unused | p5 |
+| 8 | GND1 | GND_F | Ground connection for VCC1 | p5 |
+| 9 | GND2 | GND | Ground connection for VCC2 | p5 |
+| 10 | INF | GND | Input, channel F. Unused: tied low. No reference, design decision | p5 |
+| 11 | INE | GND | Input, channel E. Unused: tied low. No reference, design decision | p5 |
+| 12 | IND | CAN_TX (from the module; waits for the socket) | Input, channel D. Open, the output goes to its default, HIGH for the part without F | p5; p29, table 7-2 |
+| 13 | OUTC | open | Output, channel C. Unused (the old board's "far side lost") | p5 |
+| 14 | OUTB | RUN (to the may-run gate) | Output, channel B. HIGH when the input side has no power: table 7-2. Undetermined while a supply is between 1.7 and 2.25 V: note 1 | p5; p29 |
+| 15 | OUTA | CAN_RX (then 1 kohm to CAN_RX_R, the socket's net) | Output, channel A. 2 mA at a 3.3 V supply | p5; p7 |
+| 16 | VCC2 | +3V3 | Power supply, side 2 | p5 |
+| | | 100 nF from VCC1 to GND1 and from VCC2 to GND2 | "Decoupling capacitor ... 0.1 µF"; a 0.1 µF bypass capacitor is recommended at each supply | p31; p34 |
+
+KiCad's own symbol `Isolator:ISO7763DW` is used. Its sixteen pin numbers and names were printed by script and are
+the table's.
+
+**TCAN1044AVDRQ1, "CAN driver"** (CAN page 3: figure 5-2 for the D package, table 5-1)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | TXD | CAN_TX_F | CAN transmit data input; integrated pull-up. Held low, the driver is turned off after 1.2 to 4.0 ms | p3; p8, p17 |
+| 2 | GND | GND_F | Ground connection | p3 |
+| 3 | VCC | +5V_F | 5 V supply voltage. 4.5 to 5.5 V; 6 V at most | p3; p4 |
+| 4 | RXD | CAN_RX_F | CAN receive data output. High at least 0.8 x VIO, low at most 0.2 x VIO: with VIO at 5 V that is 4.0 V and 1.0 V, against the isolator's 3.5 V and 1.5 V | p3; p8; ISO p7 |
+| 5 | VIO | +5V_F | I/O supply voltage for devices with suffix V. 1.7 to 5.5 V | p3; p4 |
+| 6 | CANL | CANL | Low-level CAN bus line | p3 |
+| 7 | CANH | CANH | High-level CAN bus line | p3 |
+| 8 | STB | GND_F | Standby input; integrated pull-up. "If normal mode is the only intended mode of operation, the STB pin can be tied directly to GND" | p3; p16 |
+| | | 100 nF at VCC and at VIO | "typically 100nF, should be placed near the CAN transceiver's main VCC and VIO supply pins" | p24 |
+
+The other way, the isolator's output into TXD: TXD reads high from 0.7 x VIO = 3.5 V and low to 0.3 x VIO = 1.5 V
+(CAN p8). The isolator's output at a 5 V supply is at least its supply less 0.4 V, 4.6 V, at 4 mA, and at most 0.4 V
+low (ISO p13, "Electrical Characteristics, 5-V Supply"). On the battery side at 3.3 V it is at least 3.0 V at 2 mA and
+at most 0.3 V (ISO p15); what the module's pin needs has not been read (the socket's block).
+
+**ESD2CAN24DBZRQ1, "CAN protection diodes"** (CANESD page 3: figure 4-1, table 4-1)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | IO | CANH | ESD protected IO | p3 |
+| 2 | IO | CANL | ESD protected IO | p3 |
+| 3 | GND | GND_F | Connect to ground. 24 V working voltage | p3; p1 |
+
+**JST GH 5-pin x 2 (BM05B-GHS-TBT), "CAN connector 1, 2"**: 1 +5V_F, 2 GND_F, 3 CANH, 4 CANL, 5 RUN_F_IN, shell GND_F.
+GH page 1: 1.0 A, 50 V, "secure locking function", "housings are designed to prevent incorrect mating". The order of
+the pins is ours: no reference, design decision (the channel board's order).
+
+### No reference, design decision (block 7)
+
+- 1 kohm between the isolator's CAN_RX output and the module: the channel board's value. Whether this module needs it
+  is **unverified**: its pins' behaviour before their supply is up has not been read.
+- 10 kohm pull-down and 4.7 kohm series resistor on the stop line; 120 ohm end-of-bus resistor on a jumper; 4.7 µF on
+  the far side's 5 V: the channel board's values.
+- The isolator's channel C is unused (the "far side lost" timer is cut: `decisions.md`, 36 b).
+- RUN does not go to the module (`fpga/dual/rtl/dual_top.v` has no pin for it).
+
+### Not drawn, not read, or unverified (block 7)
+
+- **Not drawn:** the stop line's 5.1 V Zener (BZX84-C5V1) and the far side's surge diode (SMBJ5.0A). Their datasheets
+  could not be fetched from the makers' sites (403), so they were not read again and the parts are left out. The
+  channel board's rows for them ("The audit fixes") stand for that board only. Without them a wrong voltage on the
+  stop wire or a surge on the cable's 5 V has nothing to stop it but the 4.7 kohm.
+- **Unverified:** the module's input levels for CAN_RX_R (the socket's block, not drawn).
+- **Unverified:** that the stop line does what the owner expects with the cable unplugged. By ISO table 7-2 an
+  unpowered far side makes RUN HIGH, which is "run"; the hardware timer that caught this on the channel board is cut.
+- The footprints: not compared again.
+- Not simulated: the whole block.

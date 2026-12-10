@@ -3,16 +3,17 @@
 Decided by the owner on 2026-12-09 (../features.md, "the board is cut down"). This file is being written one
 block at a time; ../channel/circuit.py stays as it was, as the full single-channel board the parts were proven on.
 
-DRAWN SO FAR (blocks 1, 5 and 6): what each channel keeps unchanged from ../channel/circuit.py: the three half-bridges, the
+DRAWN SO FAR (blocks 1, 5, 6 and 7): CAN and the stop line with their isolator (block 7, at the end), and what each channel keeps unchanged from ../channel/circuit.py: the three half-bridges, the
 gate driver, the current amplifiers, the filters and the two converters, and the gates that take the six switch
 commands low on a trip. Every sentence of reasoning and every datasheet page for these is in ../channel/circuit.py
 and ../datasheet-log.md and is not repeated here; only what DIFFERS is explained.
 
 NOT DRAWN YET, so this is not a circuit that can work: the module's socket, the supplies, the battery entry (fuse
-and switch), CAN, the position sensor port. The nets that
+and switch), the position sensor port. The nets that
 wait for them are listed in WAITING at the end.
 
 Naming: a net that belongs to one channel starts with M1_ or M2_. VBUS, GND, +3V3 and EN-less rails are the board's.
+Nets on the far side of the isolator (the CAN cable's side) end in _F or are the cable's own: +5V_F, GND_F, CANH, CANL.
 """
 import pathlib
 import sys
@@ -32,6 +33,9 @@ DS = {
     "LM339LV": "https://www.ti.com/lit/ds/symlink/lm339lv.pdf", "SN74LVC1G14": "https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf",
     "SN74LVC1G74": "https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf", "SN74LVC1G08": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
     "SN74LVC1G123": "https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf",
+    # block 7 (CAN). Each was downloaded again on 2026-12-09 and read: ../datasheet-log.md, "The two-channel board: CAN".
+    "ISO776x": "https://www.ti.com/lit/ds/symlink/iso7760.pdf", "TCAN1044A": "https://www.ti.com/lit/ds/symlink/tcan1044a-q1.pdf",
+    "ESD2CAN24": "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf", "JST-GH": "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf",
 }
 FP = {
     "R": "Resistor_SMD:R_0603_1608Metric", "C": "Capacitor_SMD:C_0603_1608Metric", "C0805": "Capacitor_SMD:C_0805_2012Metric",
@@ -40,6 +44,9 @@ FP = {
     "drv": "channel:QFN-48-1EP_7x7mm_P0.5mm_EP4.6x4.975mm_TI_RGZ0048L", "adc": "channel:TI_RTE0016C_WQFN-16_3x3mm_P0.5mm_EP1.68mm",
     "sw": "channel:TI_DBV0005A_SOT-23-5", "ntc": "Resistor_SMD:R_0603_1608Metric", "wire": "Connector_Wire:SolderWire-2.5sqmm_1x01_D2.4mm_OD3.6mm",
     "gate8": "channel:TI_DCT0008A_SSOP-8_3x3mm_P0.65mm", "pw14": "channel:TI_PW0014A_TSSOP-14_4.4x5mm_P0.65mm", "sot5": "channel:TI_DBV0005A_SOT-23-5",
+    # block 7 (CAN): the footprints ../channel/circuit.py uses for the same parts
+    "iso": "channel:TI_DW0016B_SOIC-16W_7.5x10.3mm_P1.27mm", "soic8": "channel:TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm", "dbz": "channel:TI_DBZ0003A_SOT-23-3",
+    "gh5": "Connector_JST:JST_GH_BM05B-GHS-TBT_1x05-1MP_P1.25mm_Vertical", "hdr2": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
 }
 # Pin types ERC should assume where the pin table's are not enough (as ../channel/circuit.py; one difference).
 SPECIAL = {
@@ -49,7 +56,7 @@ SPECIAL = {
     # OUTPUTS (see "the slow settings" below). In the pin table they are inputs.
     "ADS7038": {"DECAP": "passive", "SDO": "tri", **{f"AIN{i}": "passive" for i in range(8)}},
     "Shunt_Kelvin": {}, "INA240": {}, "SN74LVC2G08": {}, "LM339LV": {f"OUT{i}": "od" for i in range(1, 5)},
-    "SN74LVC1G14": {}, "SN74LVC1G74": {}, "SN74LVC1G08": {}, "SN74LVC1G123": {},
+    "SN74LVC1G14": {}, "SN74LVC1G74": {}, "SN74LVC1G08": {}, "SN74LVC1G123": {}, "TCAN1044AV": {}, "ESD2CAN24": {},
 }
 SYMBOLS = {}
 
@@ -273,7 +280,7 @@ for _n in CHANNELS:
 # ONE WATCHDOG for the board (as ../channel/circuit.py: SN74LVC1G123, 10 kohm and 100 nF, 1.0 to 1.1 ms). The FPGA
 # changes WDT_KICK when a current-loop sum of channel 1 has finished and again when one of channel 2 has, in turn
 # (fpga/dual/rtl/dual_top.v), so the kicks stop if either loop stops.
-# SYS_OK = the watchdog is fed AND the stop line says run. RUN comes across the isolator (the CAN block, not drawn yet).
+# SYS_OK = the watchdog is fed AND the stop line says run. RUN comes across the isolator (the CAN block, below).
 # CUT against the old board: the "logic side lost for 15 ms" timer. The FPGA's own time-out on the command link (10 ms
 # without a heartbeat: fpga/trial/rtl/safety.v) and the stop line cover it. Design decision (../decisions.md, 36).
 part("system", "U", "channel:SN74LVC1G123", "SN74LVC1G123DCTR", FP["gate8"], datasheet=DS["SN74LVC1G123"], note="watchdog",
@@ -286,8 +293,77 @@ part("system", "U", "channel:SN74LVC1G08", "SN74LVC1G08DBVR", FP["sot5"], datash
      by_name={"A": "WDT_OK", "B": "RUN", "Y": "SYS_OK", "VCC": "+3V3", "GND": "GND"})
 C("system", "100n", "+3V3", "GND", note="may-run gate decoupling")
 
-# Nets ERC cannot see a driver for. VBUS, GND and +3V3 will come from the entry and supply blocks.
-POWER_FLAGS = ["VBUS", "GND", "+3V3"] + [f"M{n}_+3V3_ADC" for n in CHANNELS]
+# ---------------------------------------------------------------- block 7: CAN and the stop line, across the isolator
+# A COPY of ../channel/circuit.py's "isolation, and the logic side", with the same parts and values. Kept isolated by
+# Claude's choice, to be confirmed by the owner (../decisions.md, 36 h). Every IC pin below was read again from the
+# maker's PDF on 2026-12-09: ../datasheet-log.md, "The two-channel board: CAN (block 7)". Pages are of these documents:
+#   ISO = TI ISO776x, SLLSER1H     CAN = TI TCAN1044A-Q1, SLLSFJ3D     CANESD = TI ESD2CAN24-Q1, SLVSFW5D     GH = JST eGH.pdf
+# "The far side" is the CAN cable's side of the isolator: its own 5 V and ground (+5V_F, GND_F) come in on the cable.
+#
+# THE ISOLATOR: TI ISO7763DW, three channels each way (ISO p5, figure 4-4 and table 4-1). Side 1 (pins 1 to 8) is the
+# far side at the cable's 5 V, side 2 the battery side at 3.3 V: each side may be at 2.25 to 5.5 V (ISO p7). It is the
+# version WITHOUT an F: an output goes HIGH when its input is open or its input side has no power (ISO p29, table 7-2).
+# Every signal is arranged so that HIGH is the harmless level:
+#   CAN_TX   high is "recessive" (the bus left alone). So a module that is loading, blank or unplugged, whose pin is
+#            open, leaves the bus alone without a pull resistor of ours.
+#   CAN_RX   high is recessive: with the far side dead the FPGA sees a quiet bus.
+#   RUN      high is "run". It goes straight to the may-run gate above, not through the FPGA.
+# WHAT THAT MEANS FOR THE STOP LINE, and it is the old board's behaviour too: a cable that is unplugged takes the far
+# side's 5 V away with it, and the isolator's output then goes HIGH, which reads as "run". The stop line stops the
+# bridge only while the far side has power. The old board had a second isolator channel and a 15 ms timer to catch
+# "far side lost" in hardware; that is cut here (../decisions.md, 36 b), and what is left is the FPGA's own time-out on
+# the command link (10 ms without a heartbeat), which is not hardware. NOT CHECKED by anything in this folder.
+# THREE DIFFERENCES from the old board, all because of that cut and of what the FPGA design has pins for:
+#   - channel C carried "far side lost". Its input is now tied to the far side's ground like the other unused inputs
+#     and its output is left open. No reference, design decision.
+#   - RUN is not also taken to the FPGA (fpga/dual/rtl/dual_top.v has no pin for it), so its 1 kohm is gone.
+#   - CAN_RX keeps its 1 kohm into the module (CAN_RX_R is the socket's net). On the old board it limited the current
+#     into an FPGA pin whose supply came up later than the isolator's. NOT VERIFIED for this module: whether its pins
+#     need it has not been read. Value: no reference, design decision.
+# 100 nF on each supply pin (ISO p31, p34).
+part("can", "U", "Isolator:ISO7763DW", "ISO7763DW", FP["iso"], datasheet=DS["ISO776x"], note="the isolator",
+     by_name={"Vcc1": "+5V_F", "GND1": "GND_F", "INA": "CAN_RX_F", "INB": "RUN_F", "INC": "GND_F", "OUTD": "CAN_TX_F", "OUTE": None, "OUTF": None,
+              "Vcc2": "+3V3", "GND2": "GND", "OUTA": "CAN_RX", "OUTB": "RUN", "OUTC": None, "IND": "CAN_TX", "INE": "GND", "INF": "GND"})
+C("can", "100n", "+5V_F", "GND_F", note="isolator decoupling, far side")
+C("can", "100n", "+3V3", "GND", note="isolator decoupling, battery side")
+R("can", "1k", "CAN_RX", "CAN_RX_R", note="into the module: CAN_RX")
+# THE CAN DRIVER CHIP: TI TCAN1044AV (CAN p3, table 5-1): CAN FD to 5 Mbit/s (p1). VCC 4.5 to 5.5 V; VIO, which sets
+# its logic levels, is tied to the same 5 V (1.7 to 5.5 V allowed: p4). STB to ground for normal mode: it has a pull-up
+# inside, so left open the chip would sleep (p3, p16). If TXD is held low for 1.2 to 4.0 ms the chip lets go of the bus
+# by itself (p8, p17). 100 nF at VCC and at VIO (p24). 4.7 uF for the far side as a whole: no reference, design decision.
+part("can", "U", "channel:TCAN1044AV", "TCAN1044AVDRQ1", FP["soic8"], datasheet=DS["TCAN1044A"], note="CAN driver",
+     by_name={"TXD": "CAN_TX_F", "RXD": "CAN_RX_F", "VCC": "+5V_F", "VIO": "+5V_F", "GND": "GND_F", "STB": "GND_F", "CANH": "CANH", "CANL": "CANL"})
+C("can", "100n", "+5V_F", "GND_F", note="CAN driver decoupling, VCC")
+C("can", "100n", "+5V_F", "GND_F", note="CAN driver decoupling, VIO")
+C("can", "4.7u 10V", "+5V_F", "GND_F", FP["C0805"], note="far side bulk capacitor")
+# TWO IDENTICAL CONNECTORS, wired pin to pin, so the cable can go on to the next board: JST GH 5-pin, which lock and go
+# in one way only (GH p1: 1 A, 50 V). Each carries the far side's 5 V and ground, the two bus wires and the stop line.
+# The pin order is the old board's: no reference, design decision. ONE CONNECTOR PAIR FOR BOTH MOTORS: the two channels
+# are two CAN identifiers on one bus (../decisions.md, 36 j).
+# The stop line is high to run. 10 kohm pulls it low at the connector, so a cable that is plugged in with its stop
+# wire broken stops the bridge. 4.7 kohm then leads to the isolator.
+# The 120 ohm end-of-bus resistor is fitted with a jumper, only on the last board of a cable.
+# Protection diodes for the two bus wires at the connectors: TI ESD2CAN24 (CANESD p3: pins 1 and 2 the wires, 3 ground;
+# 24 V working, p1).
+for _i in (1, 2):
+    part("can", "J", "Connector_Generic_MountingPin:Conn_01x05_MountingPin", f"CAN {_i}", FP["gh5"], datasheet=DS["JST-GH"], note=f"CAN connector {_i}",
+         by_number={"1": "+5V_F", "2": "GND_F", "3": "CANH", "4": "CANL", "5": "RUN_F_IN", "MP": "GND_F"})
+R("can", "10k", "RUN_F_IN", "GND_F", note="pull-down: stop if the stop wire is open")
+R("can", "4.7k", "RUN_F_IN", "RUN_F", note="stop line series resistor")
+R("can", "120", "CANH", "CAN_TERM", note="end-of-bus resistor")
+part("can", "J", "Connector_Generic:Conn_01x02", "CAN END", FP["hdr2"], by_number={"1": "CAN_TERM", "2": "CANL"}, note="jumper: fit on the last board only")
+part("can", "D", "channel:ESD2CAN24", "ESD2CAN24DBZRQ1", FP["dbz"], datasheet=DS["ESD2CAN24"], note="CAN protection diodes",
+     by_number={"1": "CANH", "2": "CANL", "3": "GND_F"})
+# NOT DRAWN, AND THE BOARD IS LESS PROTECTED WITHOUT THEM: the old board's two diodes against a wrong plug (its audit fix
+# 1.7): a 5.1 V Zener (Nexperia BZX84-C5V1) from the stop line to the far side's ground after the 4.7 kohm, and a surge
+# diode (Littelfuse SMBJ5.0A) across the far side's 5 V. Both makers' sites refused the download on 2026-12-09, so
+# neither datasheet could be read again, and a part is not drawn here unread. Until they are drawn: more than 5.5 V on
+# the stop wire puts the isolator's input above its limit of its supply + 0.5 V (ISO p6), held back only by the
+# 4.7 kohm; and nothing takes a surge on the 5 V. The resistor is already where the Zener needs it.
+
+# Nets ERC cannot see a driver for. VBUS, GND and +3V3 will come from the entry and supply blocks. The far side's 5 V and
+# ground come in on the CAN cable.
+POWER_FLAGS = ["VBUS", "GND", "+3V3", "+5V_F", "GND_F"] + [f"M{n}_+3V3_ADC" for n in CHANNELS]
 
 # THE NETS THAT WAIT FOR A BLOCK NOT DRAWN YET, for each channel. Until they are joined, ERC reports each input among them
 # as not driven: schematic.py counts exactly these and fails on any other.
@@ -296,4 +372,6 @@ WAITING = {
                                                                                          "TRIP", "TRIP_RESET", "FPGA_EN"],
     "the sensor port": ["TEMP_MOTOR_IN"],
 }
-WAITING_BOARD = {"the module's socket": ["WDT_KICK"], "the CAN block": ["RUN"]}       # the board's own nets, not a channel's
+# The board's own nets, not a channel's. RUN no longer waits: the isolator drives it. CAN_TX and CAN_RX_R are the CAN
+# block's two wires to the module.
+WAITING_BOARD = {"the module's socket": ["WDT_KICK", "CAN_TX", "CAN_RX_R"]}
