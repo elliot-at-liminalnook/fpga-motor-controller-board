@@ -260,6 +260,7 @@ class Negotiator:
         # two_gaps). Now the window of a net still in conflict doubles each round, up to REACH_MAX.
         self.reach = {}
         self._pull = None
+        self.pack_undone = 0        # nets a packing in mid-run put in and had to take out again (see _pack_round)
         self._settling = False
         self._exact = False                                  # bends priced exactly (astar.c): on while tidying
         self.gates, self._barred, self._probing = {}, {}, False   # see GATES
@@ -1669,7 +1670,9 @@ class Negotiator:
                     and pack_time <= max(PACK_SHARE * (time.time() - began), PACK_FREE):
                 packed = rnd
                 t0 = time.time()
+                undone = self.pack_undone
                 put = self._pack_round(nets, clashing, failed)
+                undone = self.pack_undone - undone
                 pack_time += time.time() - t0
                 if put:
                     clashes = {net: self.conflicts(net) for net in self.routes}
@@ -1677,7 +1680,8 @@ class Negotiator:
                     if len(clashing) < fewest:
                         fewest, since = len(clashing), 0
                 self.log(f"packing in round {rnd + 1}: {len(put)} nets put in clear ({', '.join(put) or 'none'}), "
-                         f"{len(clashing)} still in conflict, {time.time() - t0:.1f} s")
+                         f"{len(clashing)} still in conflict, {time.time() - t0:.1f} s"
+                         + (f"; {undone} more were put in and taken out again: not clear once the rest went back" if undone else ""))
             if not clashing and not narrow and not over:
                 break
             if patience and since >= patience and not narrow:
@@ -1733,6 +1737,8 @@ class Negotiator:
         clear. The nets in conflict are taken up, worst first, until nothing is in conflict (as settle does);
         each is then offered its place back by _push_in and, failing that, by _pack. One that cannot be placed
         goes back exactly as it was, still in conflict, and the negotiation carries on with it.
+        A net put in is kept only if, with every net back in place, it is clear and has put no other net in
+        conflict (see KEEPING ITS WORD below).
         Why here and not only at the end: a tight place that packing can solve otherwise costs every round until
         patience runs out, and the nets round it keep being pushed elsewhere to no purpose."""
         self._settling = True
@@ -1746,17 +1752,40 @@ class Negotiator:
                 del live[worst]
                 live = {n: len(self.conflicts(n)) for n in live}
             kept = [n for n in self.routes if n not in off]
-            put, back = [], []
+            put, back, changes = [], [], []
             for net in sorted(off, key=lambda n: (n not in self.protect, self._span(nets[n]))):
                 if failed.get(net):
                     back.append(net)                         # (a net with no path is not this step's business)
-                elif self._push_in(nets, net, kept, failed) or self._pack(nets, net, kept, failed):
+                    continue
+                was = dict(self.routes)
+                if self._push_in(nets, net, kept, failed) or self._pack(nets, net, kept, failed):
                     kept.append(net)
                     put.append(net)
+                    changes.append({n: old for n, old in was.items() if self.routes[n] is not old})
                 else:
                     back.append(net)
             for net in back:
                 self._halo(self.routes[net], net, +1)
+            # KEEPING ITS WORD (2026-12-09). A net was put in while the nets still to be tried, and those that then
+            # went back, were off the board: nothing kept it, or the neighbours moved for it, out of the room they go
+            # back to. So a net "put in clear" could be in conflict again the moment the rest went back, and a net
+            # that had been clear could be in conflict for the first time (cases.py, packing_keeps_its_word_10_of_7
+            # and _5_of_4; on the channel board each packing was followed by 12 to 27 MORE nets in conflict in the
+            # next round, seven times out of seven). Now the result is checked with every net back in place, and
+            # while it is worse anywhere, the last net put in is taken out again, with all it moved, last first.
+            # After this no net is in conflict that was not before, and none of those reported as put in is.
+            # What it costs: a net put in rightly is taken out too if one put in after it was not.
+            before = set(clashing)
+            while put:
+                now = {n for n in self.routes if self.conflicts(n)}
+                if not (now - before) and not (now & set(put)):
+                    break
+                put.pop()
+                for n, old in changes.pop().items():
+                    self._halo(self.routes[n], n, -1)
+                    self.routes[n] = old
+                    self._halo(old, n, +1)
+                self.pack_undone += 1
             return put
         finally:
             self._settling = False
