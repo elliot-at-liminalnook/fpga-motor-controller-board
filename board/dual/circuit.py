@@ -478,26 +478,26 @@ for _n in CHANNELS:
 #   3.3 V, for EACH channel:                                                        mA
 #     3 current amplifiers, 2.6 each (INA240 p5)                                    7.8
 #     2 converters, 0.60 analog + 0.56 digital each (ADS7038 p6)                    2.3
-#     2 comparator packages, 4 x 0.05 each (LM339LV p8)                             0.4
+#     2 comparator packages, 4 x 0.05 each (LM339LV p12, its own table 5.11)        0.4
 #     the encoder receiver (AM26LV32E p5)                                          17.0
 #     13 logic packages at 0.01, and 6 filter switches whose control input is
 #       not at a rail, 0.5 more each (the logic datasheets' ICC and delta-ICC)      3.1
 #     pull resistors and dividers, each at its worst, by Ohm's law                  8.9
-#     the gate driver's VREF pin: allowance, NOT READ (DRV8353 gives no figure)     1.0
-#                                                                         a channel 40.6,  two: 81.1
+#     the gate driver's VREF pin, at most; given at 5 V, ours is 3.3 V (DRV8353 p15) 2.5
+#                                                                         a channel 42.1,  two: 84.1
 #   3.3 V, the board's own:
 #     the isolator's battery side, inputs low (ISO p16)                             8.4
 #     watchdog (SN74LVC1G123 p5: 0.28 working) and its 10 kohm, may-run gate        0.6
 #     the module's I/O banks: ASSUMED, the old board's allowance for its FPGA      50.0
-#                                                                3.3 V in all:    140 mA.  Regulator: 2 A (BK3 p1, p8)
+#                                                                3.3 V in all:    143 mA.  Regulator: 2 A (BK3 p1, p8)
 #   5 V:
 #     2 encoder ports, each at its switch's limit, 610 mA at most (block 8)      1220
 #     the module: ASSUMED. Sipeed's specification gives no current ("depends on
 #       actual operating conditions", section 1.2). The old board's figure for
 #       its own FPGA's core and auxiliary rails, 0.69 W, at 85 %: 163 mA; taken as 200
-#     the 3.3 V regulator: 140 mA x 3.3 V / 85 % / 5 V                            109
-#                                                                  5 V in all:   1529 mA.  Regulator: 3 A (BK5 p3)
-#   12 V:  the 5 V regulator: 1.529 A x 5 V / 85 % / 12 V                         750 mA.  Regulator: 1 A (BK12 p1)
+#     the 3.3 V regulator: 143 mA x 3.3 V / 85 % / 5 V                            111
+#                                                                  5 V in all:   1531 mA.  Regulator: 3 A (BK5 p3)
+#   12 V:  the 5 V regulator: 1.531 A x 5 V / 85 % / 12 V                         751 mA.  Regulator: 1 A (BK12 p1)
 #   From the bus at 50.4 V: 0.75 A x 12 V / 85 % = 10.6 W, 0.21 A. All of this is with BOTH encoder cables shorted.
 #   With two encoders drawing 50 mA each (a guess: none is chosen) the 5 V rail carries 0.41 A and the 12 V rail 0.2 A.
 #   85 % for each regulator is an ALLOWANCE: no efficiency curve was read at these loads.
@@ -516,9 +516,9 @@ for _n in CHANNELS:
 # NOT CHECKED: how hot the 12 V regulator runs at 0.75 A from 50 V; the rails' order at power-up and whether the module
 # minds; the regulators' behaviour into the encoder switches' limit.
 LOADS = {       # (what, how many, mA each, where the figure comes from). check.py part 5 counts the parts and adds these up.
-    "+3V3": [("INA240", 6, 2.6, "INA240 p5"), ("ADS7038", 4, 1.16, "ADS7038 p6"), ("LM339LV", 4, 0.2, "LM339LV p8"), ("AM26LV32E", 2, 17.0, "AM26LV32E p5"),
+    "+3V3": [("INA240", 6, 2.6, "INA240 p5"), ("ADS7038", 4, 1.16, "ADS7038 p6"), ("LM339LV", 4, 0.2, "LM339LV p12"), ("AM26LV32E", 2, 17.0, "AM26LV32E p5"),
              ("logic packages, a channel's", 2, 3.13, "ICC 10 uA x 13, delta-ICC 500 uA x 6"), ("pull resistors and dividers, a channel's", 2, 8.9, "by hand"),
-             ("DRV8353RS", 2, 1.0, "allowance, not read"), ("ISO7763DW", 1, 8.4, "ISO7763 p16"), ("watchdog and may-run gate", 1, 0.6, "SN74LVC1G123 p5, by hand"),
+             ("DRV8353RS", 2, 2.5, "DRV8353 p15, IVREF at most, at 5 V"), ("ISO7763DW", 1, 8.4, "ISO7763 p16"), ("watchdog and may-run gate", 1, 0.6, "SN74LVC1G123 p5, by hand"),
              ("the module's I/O banks", 1, 50.0, "ASSUMED")],
     "+5V": [("TPS2553", 2, 610.0, "TPS2553 p16 eq. 1"), ("the module", 1, 200.0, "ASSUMED")],
 }
@@ -562,16 +562,21 @@ for _i in range(2):
     C("supply", "22u 10V", "+5V", "GND", FP["C1210"], note=f"5 V output, {_i + 1} of 2")
 # 3.3 V: TI TLV62569PDDCR, 2.5 to 5.5 V in, 2 A, 1.5 MHz (BK3 p1, p4; pins p3). Feedback 453 kohm over 100 kohm on its
 # 0.6 V reference: 3.318 V (p4; p9 eq. 2), with 6.8 pF across the upper resistor (p9). 2.2 uH and 10 uF (p8; p9 table
-# 4) on a Bourns SRP4020TA-2R2M; 4.7 uF in (p10). EN to the 5 V rail (it may not be left open: p3; rated 6 V): the
+# 4) on a Bourns SRP4020TA-2R2M; 4.7 uF in (p10).
+# THE TWO CAPACITORS ARE TI'S OWN, BY KIND: 10 uF and 4.7 uF, both 10 V, X7R, 0805 (p8, the example's parts list). Until
+# a review on 2026-12-09 the output one was "10u 6.3V" with no kind named, as on the old board. It matters: a ceramic
+# capacitor loses capacitance with voltage across it, more so a lower-voltage or poorer kind, and table 4 already
+# counts on the real figure being as little as half the printed one (p9, note 2; "X7R or X5R" is asked for, p10).
+# NOT READ: any capacitor maker's own curve for the part that will be bought. EN to the 5 V rail (it may not be left open: p3; rated 6 V): the
 # 3.3 V starts when the 5 V does.
 part("supply", "U", "channel:TLV62569", "TLV62569PDDCR", FP["ddc"], datasheet=DS["TLV62569"], note="3.3 V regulator",
      by_name={"VIN": "+5V", "EN": "+5V", "GND": "GND", "SW": "BK33_SW", "FB": "BK33_FB", "PG": None})
-C("supply", "4.7u 10V", "+5V", "GND", FP["C0805"], note="3.3 V regulator input")
+C("supply", "4.7u 10V X7R", "+5V", "GND", FP["C0805"], note="3.3 V regulator input")
 part("supply", "L", "Device:L", "SRP4020TA-2R2M 2.2u 4A", FP["srp4020"], by_number={"1": "BK33_SW", "2": "+3V3"}, datasheet=DS["SRP4020TA"], note="3.3 V regulator inductor")
 R("supply", "453k", "+3V3", "BK33_FB", note="3.3 V feedback, upper")
 R("supply", "100k", "BK33_FB", "GND", note="3.3 V feedback, lower")
 C("supply", "6.8p C0G", "+3V3", "BK33_FB", note="3.3 V feedback, feed-forward")
-C("supply", "10u 6.3V", "+3V3", "GND", FP["C0805"], note="3.3 V regulator output")
+C("supply", "10u 10V X7R", "+3V3", "GND", FP["C0805"], note="3.3 V regulator output")
 
 # ---------------------------------------------------------------- block 2: the module's socket
 # The FPGA is on a bought module, Sipeed's Tang Primer 25K, which plugs into two 60-pin board-to-board connectors on

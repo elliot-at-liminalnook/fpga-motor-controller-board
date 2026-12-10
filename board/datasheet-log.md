@@ -1225,7 +1225,8 @@ dimension; it was read from the row by eye).
 |---|---|---|
 | INA240 | 2.6 mA at most over temperature (2.4 mA at 25 °C) | INA240 p5 |
 | ADS7038 | analog 0.60 mA at most at full rate (the 5 V row); digital 0.56 mA (the 5 V row, a typical figure: no most is given) | ADS7038 p6 |
-| LM339LV | 50 µA a comparator at most over temperature | LM339LV p8 |
+| LM339LV | 50 µA a comparator at most over temperature (35 µA at 25 °C) | LM339LV p12, section 5.11, the LM339LV's own table. (Until a review on 2026-12-09 this row cited p8, which is the TL3x1LV's table, section 5.7; the figures happen to be the same) |
+| DRV8353, the VREF pin | 2.5 mA at most, 1.5 mA typical, given with VREF at 5 V; ours is at 3.3 V | DRV8353 p15, "IVREF, VREF input current" |
 | AM26LV32E | 17 mA at most, no load | RX p5 |
 | ISO7763, one side at 3.3 V | 8.4 mA at most with its inputs low and steady; 6.6 mA at 1 Mbit/s | ISO p16 |
 | SN74LVC1G123 | 20 µA resting, 280 µA while timing, at 3 V | SN74LVC1G123 p5 |
@@ -1237,8 +1238,16 @@ dimension; it was read from the row by eye).
 - **Assumed: the module's current.** Sipeed's specification says only "Working Current: Depends on actual operating
   conditions" (section 1.2). 200 mA at 5 V and 50 mA at 3.3 V for its I/O banks are the channel board's allowances
   for a different FPGA. If the module draws more, the 12 V rail is the one that runs out.
-- **Allowance, not read:** 1 mA for each gate driver's VREF pin (the DRV8353 datasheet gives the pin's voltage range,
-  pages 10 and 11, and no current that was found).
+- Corrected on 2026-12-09 after a review: the gate driver's VREF pin was an allowance of 1 mA, "not read". The
+  datasheet does give it (p15: 2.5 mA at most); the sum now uses that. 3.3 V went from 140 to 143 mA.
+- Corrected on 2026-12-09 after the same review: the 3.3 V regulator's output capacitor is now "10 µF 10 V X7R" and
+  its input capacitor "4.7 µF 10 V X7R", TI's own example parts (BK3 p8). The output one was "10u 6.3V" with no kind
+  named. BK3 p9 (table 4, note 2) counts on the working capacitance being as little as half the printed figure, and
+  p10 asks for X7R or X5R. No capacitor maker's own curve has been read.
+- **The same wrong pages may be cited elsewhere.** "Read again on 2026-12-09, on a new machine" above cites LM339LV
+  page 8 (output low) and page 9 (delay) for the trip comparators' model. Those pages are the TL3x1LV's tables. The
+  LM339LV's own are sections 5.11 and 5.12, pages 12 and 13; page 13 gives the same 600 ns typical. The output-low
+  figure was not read again here, and that row is left as it was.
 - **Allowance:** 85 % efficiency for each regulator. No efficiency curve was read at these loads.
 - The input and output capacitors of the 12 V and 5 V regulators are the channel board's values.
 - 12 V as a step on the way, used by nothing else.

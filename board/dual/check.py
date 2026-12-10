@@ -69,7 +69,7 @@ ma33 = sum(n * each for _, n, each, _ in circuit.LOADS["+3V3"])
 ma5 = sum(n * each for _, n, each, _ in circuit.LOADS["+5V"]) + ma33 * 3.3 / circuit.EFFICIENCY / 5
 ma12 = ma5 * 5 / circuit.EFFICIENCY / 12
 ripple12 = 12 * (1 - 12 / 75) / (300e3 * 68e-6) * 1e3
-report(abs(ma33 - 140) < 1 and abs(ma5 - 1529) < 2 and abs(ma12 - 750) < 2, f"by hand 140, 1529 and 750 mA (circuit.py); added up again {ma33:.0f}, {ma5:.0f} and {ma12:.0f} mA (within 1, 2 and 2)")
+report(abs(ma33 - 143) < 1 and abs(ma5 - 1531) < 2 and abs(ma12 - 751) < 2, f"by hand 143, 1531 and 751 mA (circuit.py); added up again {ma33:.0f}, {ma5:.0f} and {ma12:.0f} mA (within 1, 2 and 2)")
 report(ma33 < circuit.RATED["+3V3"] and ma5 < circuit.RATED["+5V"] and ma12 < circuit.RATED["+12V"],
        f"3.3 V {ma33:.0f} of {circuit.RATED['+3V3']:.0f} mA, 5 V {ma5:.0f} of {circuit.RATED['+5V']:.0f} mA, 12 V {ma12:.0f} of {circuit.RATED['+12V']:.0f} mA, "
        f"with both encoder cables shorted, the module ASSUMED and {circuit.EFFICIENCY:.0%} efficiency an allowance")
