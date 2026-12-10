@@ -10,7 +10,7 @@
 //
 // Units. Position: encoder counts, 8192 to a turn, counted across turns in 32 bits. Speed: counts per EVERY
 // periods (20 PWM periods = 1 ms at 20 kHz). Current: Q15 of the converter's full scale, as everywhere else.
-// The loop runs once per EVERY periods. The two multiplications are written as plain "*": they have a millisecond.
+// The loop runs once per EVERY periods. Its three multiplications share one multiplier, one after another.
 module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
     input  wire               clk, rst,
     input  wire               tick,           // one clock per PWM period
@@ -33,27 +33,43 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
         clamp = (x > l) ? l : (x < -l) ? -l : x[15:0];
     endfunction
     wire signed [31:0] moved = position - pos_then;
-    wire signed [31:0] err = (mode == 2'd2) ? {{16{target[15]}}, target} - position : {{16{target[15]}}, target} - moved;
-    wire signed [47:0] p_term = (g1 * err) >>> 4;
-    wire signed [47:0] d_term = (g2 * moved) >>> 4;
-    wire signed [47:0] i_next = integ + ((g2 * err) >>> 8);
+    wire signed [31:0] err_now = (mode == 2'd2) ? {{16{target[15]}}, target} - position : {{16{target[15]}}, target} - moved;
+    // ONE MULTIPLIER, USED THREE TIMES IN A ROW (2026-12-09). Written as three "*" this module took 3,250 of the
+    // FPGA's logic cells per channel, and the two-channel design did not fit the GW5A-25 (23,040). The update
+    // happens once a millisecond; three more clocks (83 ns) do not matter.
+    reg  signed [31:0] err, mv;
+    reg  signed [15:0] ma;
+    reg  signed [31:0] mb;
+    wire signed [47:0] prod = ma * mb;
+    reg  signed [47:0] p_term, d_term, i_inc;
+    reg  [2:0] phase;                         // 0 idle; 1, 2, 3 the three products; 4 the update
+    wire signed [47:0] i_next = integ + (i_inc >>> 8);
     wire signed [15:0] i_lim = clamp(i_next, lim);
     // No wind-up: while the answer is already at the limit and the error would push it further, the sum is not
     // added to. (Clamping the sum alone was not enough: it filled to the limit during a long acceleration and the
     // speed overshot by 10 %, in the closed-loop simulation of 2026-12-09.)
     wire signed [47:0] sum_now = p_term + integ;
     wire stuck = (sum_now > lim && err > 0) || (sum_now < -lim && err < 0);
+    always @(*) begin
+        case (phase)
+            3'd1: begin ma = g1; mb = err; end
+            3'd2: begin ma = g2; mb = mv; end
+            default: begin ma = g2; mb = err; end
+        endcase
+    end
     always @(posedge clk) begin
         if (rst) begin
-            last <= 0; n <= 0; position <= 0; pos_then <= 0; speed <= 0; integ <= 0; iq_out <= 0;
+            last <= 0; n <= 0; position <= 0; pos_then <= 0; speed <= 0; integ <= 0; iq_out <= 0; phase <= 0;
+            err <= 0; mv <= 0; p_term <= 0; d_term <= 0; i_inc <= 0;
         end else begin
             last <= count;
             position <= position + step;
-            if (tick) begin
-                n <= (n == EVERY - 1) ? 8'd0 : n + 1'b1;
-                if (n == EVERY - 1) begin
-                    speed <= moved[15:0];
-                    pos_then <= position;
+            case (phase)
+                3'd1: begin p_term <= prod >>> 4; phase <= 3'd2; end
+                3'd2: begin d_term <= prod >>> 4; phase <= 3'd3; end
+                3'd3: begin i_inc <= prod; phase <= 3'd4; end
+                3'd4: begin
+                    phase <= 3'd0;
                     case (mode)
                         2'd1: begin
                             integ <= hold ? 32'sd0 : stuck ? integ : {{16{i_lim[15]}}, i_lim};
@@ -62,6 +78,15 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
                         2'd2: begin integ <= 0; iq_out <= clamp(p_term - d_term, lim); end
                         default: begin integ <= 0; iq_out <= limit; end
                     endcase
+                end
+                default: ;
+            endcase
+            if (tick) begin
+                n <= (n == EVERY - 1) ? 8'd0 : n + 1'b1;
+                if (n == EVERY - 1) begin
+                    speed <= moved[15:0];
+                    pos_then <= position;
+                    err <= err_now; mv <= moved; phase <= 3'd1;
                 end
                 if (mode == 2'd0) iq_out <= limit;
             end

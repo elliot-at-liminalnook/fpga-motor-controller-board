@@ -7,6 +7,8 @@
 //   21..27 read: what 16 measured (voltage and current difference, L / R, counts moved, voltage and speed
 //          difference, flags)                                   28 read: the bus voltage's converter code
 //   29 back-EMF constant for the loop's feed-forward (set by 16, or written by the host; 0 = none)
+//   30 battery current limit, drawing    31 battery current limit, charging (both as currents; 0 = none)
+//   6, bits 15:8: the most current field weakening may spend, in amps (0 = none)
 // In modes 1 and 2 register 1, the current target, is the current LIMIT. The rest of this text is the original's.
 // Commands over CAN FD, for the channel board. It offers the same registers as ../trial/rtl/regs.v (the serial-port
 // version), so the rest of the design does not know which of the two it has.
@@ -33,6 +35,7 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
     input  wire               ident_load, ident_load_m, ident_load_f,
     input  wire signed [15:0] ident_kff,
     output reg  signed [15:0] kff,
+    output reg  signed [15:0] batt_max, regen_max,
     input  wire        [5:0]  ident_pairs,
     input  wire        [12:0] ident_offset,
     input  wire               ident_dir,
@@ -69,7 +72,7 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
         5'd6: rd = aux;     5'd7: rd = target; 5'd12: rd = g1; 5'd13: rd = g2; 5'd14: rd = speed; 5'd15: rd = position;
         5'd17: rd = i_test; 5'd18: rd = {10'd0, pairs}; 5'd19: rd = {3'd0, offset}; 5'd20: rd = {15'd0, dir};
         5'd21: rd = ident_dv; 5'd22: rd = ident_di; 5'd23: rd = ident_tau; 5'd24: rd = ident_moved[15:0];
-        5'd25: rd = ident_dvq; 5'd26: rd = ident_ds; 5'd27: rd = {8'd0, ident_flags}; 5'd28: rd = {4'd0, vbus}; 5'd29: rd = kff;
+        5'd25: rd = ident_dvq; 5'd26: rd = ident_ds; 5'd27: rd = {8'd0, ident_flags}; 5'd28: rd = {4'd0, vbus}; 5'd29: rd = kff; 5'd30: rd = batt_max; 5'd31: rd = regen_max;
         default: rd = 16'd0;
     endcase
     always @(posedge clk) begin
@@ -78,7 +81,7 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
         if (ident_load_f && !rst) kff <= ident_kff;
         if (ident_load_m && !rst) begin pairs <= ident_pairs; offset <= ident_offset; dir <= ident_dir; end
         if (rst) begin
-            step <= 0; run_req <= 1'b0; iq_cmd <= 0; id_cmd <= 0; kp <= 0; ki <= 0; target <= 0; g1 <= 0; g2 <= 0; aux <= 0; pairs <= 6'd7; offset <= 0; dir <= 1'b0; i_test <= 0; kff <= 0; addr <= 0; hi <= 0; rx_raddr <= 0;
+            step <= 0; run_req <= 1'b0; iq_cmd <= 0; id_cmd <= 0; kp <= 0; ki <= 0; target <= 0; g1 <= 0; g2 <= 0; aux <= 0; pairs <= 6'd7; offset <= 0; dir <= 1'b0; i_test <= 0; kff <= 0; batt_max <= 0; regen_max <= 0; addr <= 0; hi <= 0; rx_raddr <= 0;
         end else case (step)
             // The controller's store answers one clock after the address is given: each byte gets two clocks.
             4'd0: if (rx_valid && rx_id == ID && rx_dlc == 4'd3) begin rx_raddr <= 6'd0; step <= 4'd1; end
@@ -106,6 +109,8 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
                         5'd19: offset <= value[12:0];
                         5'd20: dir <= value[0];
                         5'd29: kff <= value;
+                        5'd30: batt_max <= value;
+                        5'd31: regen_max <= value;
                         default: ;
                     endcase
                   end else begin

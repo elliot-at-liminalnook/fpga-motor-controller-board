@@ -90,11 +90,31 @@ For the board, three things are written down but nothing is changed:
 - 165 A of range on a 12-bit converter is 0.08 A a step. For motors run at a few amps a higher-gain amplifier of
   the same family is a fitting option: see `board/decisions.md`, entry 37.
 
+## Added the same evening: battery limits and field weakening
+
+Run 4 (full battery) checks three features added to the FPGA's code after the findings above:
+
+| Feature | Register | Result | Hand figure |
+|---|---|---|---|
+| Battery current limit, drawing | 30 | 15.0 and 14.7 A drawn with 15 A set, 60 A asked | 15 A x bus / speed / Kt |
+| Battery current limit, charging | 31 | 8.0 A returned with 8 A set, braking at 60 A asked | the limit |
+| Field weakening | 6, bits 15:8 | 15,200 rpm, 14 % above the 13,300 rpm without; 23.5 A of the 30 A allowed spent on it | speed where the applied voltage holds that current: within 0.4 % |
+
+- **Words.** Field weakening: current put against the magnets (negative id) so the motor's own voltage is lower and
+  it can turn faster than the battery voltage alone allows. It makes no torque and heats the motor.
+- **How the battery current is known:** the FPGA works it out from its own voltages and currents,
+  √3/2 x (vd id + vq iq). The bus voltage cancels out, so no division is needed. Switching losses are not counted.
+- **The danger field weakening brings, measured.** If the bridge stops while the motor is above the speed the
+  battery can hold by itself, the motor's voltage is above the bus and current flows through the MOSFETs' diodes
+  unasked. Stopped at 15,200 rpm by the stop line: 7.7 A at most. The rough hand figure is 1.6 A; the check
+  allows three times it or 10 A. Each further 1 % of speed adds about 1.8 A. **So the field-weakening register
+  is also a safety setting:** with this motor, 30 A is safe; much more is not, and nothing in the FPGA stops it.
+
 ## What this does not cover
 
 - **Heat.** Lesson 6 has it: 60 A for as long as wanted with the frame at 50 °C. 76 A is a short-term figure and
   how long it may last is not worked out.
-- **Field weakening** (going faster than the voltage allows by spending current against the magnets). Not built.
+- **Field weakening on motors whose two axes differ** (the model's do not), and its limit as a function of speed.
 - **Any motor but this one.** Speeds and torques are the D5065's. Lesson 16 runs five others at small currents.
 - **A battery that refuses charge**, a battery whose voltage sags with time, cable inductance beyond lesson 9's.
 - **Iron losses, saturation, cogging** in the motor. The model has none, so real top speed is a little lower.

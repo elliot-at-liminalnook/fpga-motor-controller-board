@@ -113,7 +113,22 @@ module identify #(
     reg        got_a, waiting;
     wire [15:0] back = wait_n - 16'd3056;
     wire [7:0]  step = (wait_n < 16'd2048) ? 8'd1 + wait_n[10:4] : (wait_n < 16'd3056) ? 8'd128 : 8'd128 - back[10:4];
-    wire signed [39:0] area = $signed({1'b0, n}) * i2 - sum;       // between the rising current and where it ends
+    // ONE MULTIPLIER for the four products this module needs, each in a state of its own (2026-12-09: written as
+    // plain "*" they made the two-channel design too large for the FPGA).
+    reg  signed [24:0] mu_a;
+    reg  signed [16:0] mu_b;
+    wire signed [41:0] mu = mu_a * mu_b;
+    reg  [2:0]  gstep;
+    reg  [47:0] kpt;
+    always @(*) begin
+        mu_a = {9'd0, n}; mu_b = {i2[15], i2};                                   // DIV2: n x i2
+        if (st == GAIN) case (gstep)
+            3'd0: begin mu_a = {1'b0, ki_w[23:0]}; mu_b = {1'b0, r_tau}; end      // R x tau
+            3'd1: begin mu_a = {1'b0, ki_w[23:0]}; mu_b = 17'sd643; end          // R x 643
+            default: begin mu_a = {1'b0, kpt[28:5]}; mu_b = 17'sd161; end        // (R x tau / 32) x 161
+        endcase
+    end
+    wire signed [39:0] area = mu - sum;                             // between the rising current and where it ends
     wire signed [31:0] moved = position - p0;
     wire [31:0] moved_abs = moved[31] ? -moved : moved;
     wire signed [15:0] di = i2 - i1;
@@ -122,11 +137,16 @@ module identify #(
     // counts per millisecond, and a slow motor with many poles reaches the second voltage at ten of those: too
     // coarse. This figure is late by half its window, but by the same amount at both points while the motor speeds
     // up steadily, so the difference is not.
-    reg [15:0] past [0:127];
+    // The travel over the last 128 ticks, worked out once every 128 ticks (2026-12-09; it was kept for every tick
+    // from a store of the last 128 positions, which cost the FPGA about a thousand logic cells per channel). The
+    // spin step below only looks at it in the tick after it is new (slot 0).
     reg [6:0]  slot;
     reg [15:0] old;
-    wire signed [15:0] travel = position[15:0] - old;
-    always @(posedge clk) if (tick) begin past[slot] <= position[15:0]; old <= past[slot + 7'd1]; slot <= slot + 1'b1; end
+    reg signed [15:0] travel;
+    always @(posedge clk) if (tick) begin
+        slot <= slot + 1'b1;
+        if (slot == 7'd127) begin travel <= position[15:0] - old; old <= position[15:0]; end
+    end
 
     task restart_settle; begin acc <= 0; blk <= 0; blocks <= 0; settled <= 1'b0; calm <= 0; end endtask
 
@@ -189,7 +209,7 @@ module identify #(
                     if (di <= 0 || vb <= va) begin flags[1] <= 1'b1; st <= DONE; end
                     else begin num_in <= {20'd0, vb - va, 12'd0}; den <= {16'd0, di}; div_go <= 1'b1; waiting <= 1'b1; end
                   end else if (!div_go && !div_busy) begin
-                    r_dv <= vb - va; r_di <= di; ki_w <= quo; waiting <= 1'b0; st <= DIV2;       // ki_w holds R for a moment
+                    r_dv <= vb - va; r_di <= di; ki_w <= quo; waiting <= 1'b0; gstep <= 0; st <= DIV2;       // ki_w holds R for a moment
                   end
             DIV2: if (!waiting) begin                     // L / R in sixteenths of a period: area x 16 / (i2 - i1)
                     num_in <= area[39] ? 48'd0 : {4'd0, area, 4'd0}; den <= {16'd0, di}; div_go <= 1'b1; waiting <= 1'b1;
@@ -199,7 +219,12 @@ module identify #(
                   end
             // ki, Q15 = R x 0.3142 x 32768 = R(Q12) x 643 / 256.     kp, Q12 = R x tau x 0.3142 x 4096 = R(Q12) x tau(Q4) x 161 / 8192
             GAIN: begin
-                    kp_w <= (ki_w[23:0] * r_tau * 24'd161) >> 13; ki_w <= (ki_w[23:0] * 24'd643) >> 8; slower <= 0; st <= FIT;
+                    gstep <= gstep + 1'b1;
+                    case (gstep)
+                        3'd0: kpt <= mu;
+                        3'd1: ki_w <= mu >>> 8;
+                        default: begin kp_w <= mu >>> 8; slower <= 0; st <= FIT; end
+                    endcase
                   end
             FIT: if (kp_w > 48'd32767 || ki_w > 48'd32767) begin kp_w <= kp_w >> 1; ki_w <= ki_w >> 1; slower <= slower + 1'b1; end
                  else begin
@@ -243,8 +268,8 @@ module identify #(
                     vq_f <= vq_f + ((vq - vq_f) >>> 6);
                     wait_n <= wait_n + 1'b1;
                     // the first point: not before 400 ticks, so both smoothings have forgotten the start of the spin
-                    if (!got_a && wait_n >= 16'd400 && vq_f >= vb + 16'sd1638) begin got_a <= 1'b1; vqa <= vq_f; sa <= travel; end
-                    if (got_a && vq_f >= vqa + 16'sd3277) begin r_dvq <= vq_f - vqa; r_ds <= travel - sa; waiting <= 1'b0; iq_ref <= 0; st <= DIV4; end
+                    if (slot == 7'd0 && !got_a && wait_n >= 16'd400 && vq_f >= vb + 16'sd1638) begin got_a <= 1'b1; vqa <= vq_f; sa <= travel; end
+                    if (slot == 7'd0 && got_a && vq_f >= vqa + 16'sd3277) begin r_dvq <= vq_f - vqa; r_ds <= travel - sa; waiting <= 1'b0; iq_ref <= 0; st <= DIV4; end
                     else if (wait_n == 16'd12000) begin flags[3] <= 1'b1; st <= DONE; end
                   end
             // kff = voltage difference x 256 / (difference in angle per tick) = dvq x 4096 / (counts per 128 ticks x pairs)

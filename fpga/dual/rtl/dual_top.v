@@ -41,6 +41,7 @@ module dual_top #(
         wire        dir, ident_start, ident_load, ident_load_m, ident_dir;
         wire        ident_load_f;
         wire signed [15:0] kff, ident_kff;
+        wire signed [15:0] batt_max, regen_max;
         wire signed [15:0] i_test, ident_kp, ident_ki, ident_dv, ident_di, ident_dvq, ident_ds;
         wire [15:0] ident_tau;
         wire signed [31:0] ident_moved;
@@ -49,7 +50,7 @@ module dual_top #(
             .clear_fault(clear_fault), .heartbeat(heartbeat), .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki),
             .target(target), .g1(g1), .g2(g2), .aux(aux), .speed(speed), .position(position[15:0]),
             .status(status), .id(id), .iq(iq), .angle(angle), .pairs(pairs), .offset(offset), .dir(dir),
-            .ident_start(ident_start), .i_test(i_test), .ident_load(ident_load), .ident_load_m(ident_load_m), .ident_load_f(ident_load_f), .ident_kff(ident_kff), .kff(kff), .ident_pairs(ident_pairs),
+            .ident_start(ident_start), .i_test(i_test), .ident_load(ident_load), .ident_load_m(ident_load_m), .ident_load_f(ident_load_f), .ident_kff(ident_kff), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .ident_pairs(ident_pairs),
             .ident_offset(ident_offset), .ident_dir(ident_dir), .ident_kp(ident_kp), .ident_ki(ident_ki), .ident_dv(ident_dv),
             .ident_di(ident_di), .ident_dvq(ident_dvq), .ident_ds(ident_ds), .ident_tau(ident_tau), .ident_moved(ident_moved),
             .ident_flags(ident_flags), .vbus(vbus));
@@ -59,7 +60,7 @@ module dual_top #(
             .adc_miso_b(adc_miso_b[n]), .enc_a(enc_a[n]), .enc_b(enc_b[n]), .enc_z(enc_z[n]), .trip(trip[n]),
             .trip_reset(trip_reset[n]), .run_req(run_req), .clear_fault(clear_fault), .heartbeat(heartbeat),
             .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki), .target(target), .g1(g1), .g2(g2), .aux(aux),
-            .pairs(pairs), .offset(offset), .dir(dir), .ident_start(ident_start), .i_test(i_test), .ident_load(ident_load), .ident_load_m(ident_load_m), .ident_load_f(ident_load_f), .ident_kff(ident_kff), .kff(kff),
+            .pairs(pairs), .offset(offset), .dir(dir), .ident_start(ident_start), .i_test(i_test), .ident_load(ident_load), .ident_load_m(ident_load_m), .ident_load_f(ident_load_f), .ident_kff(ident_kff), .kff(kff), .batt_max(batt_max), .regen_max(regen_max),
             .ident_pairs(ident_pairs), .ident_offset(ident_offset), .ident_dir(ident_dir), .ident_kp(ident_kp), .ident_ki(ident_ki),
             .ident_dv(ident_dv), .ident_di(ident_di), .ident_dvq(ident_dvq), .ident_ds(ident_ds), .ident_tau(ident_tau),
             .ident_moved(ident_moved), .ident_flags(ident_flags),

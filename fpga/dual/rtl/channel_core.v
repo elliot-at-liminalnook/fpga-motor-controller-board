@@ -50,6 +50,7 @@ module channel_core #(
     output wire trip_reset,
     input  wire run_req, clear_fault, heartbeat,
     input  wire signed [15:0] iq_cmd, id_cmd, kp, ki, target, g1, g2,
+    input  wire signed [15:0] batt_max, regen_max,  // battery current limits, Q15 of 165 A; 0 = none
     input  wire        [15:0] aux,
     // the motor's own figures, and finding them out (identify.v)
     input  wire        [5:0]  pairs,          // pole pairs
@@ -146,14 +147,76 @@ module channel_core #(
     // How far the angle moves in one PWM period: for the angle a period ahead, and for the back-EMF feed-forward.
     reg  [15:0] angle_then;
     reg  signed [15:0] turn, ff;
-    wire signed [31:0] ff_w = (turn * kff) >>> 8;
+    // ONE MULTIPLIER FOR THE FOUR PRODUCTS BELOW, one after another in the four clocks after each reading. Written as
+    // four "*" they took about a thousand of the FPGA's logic cells per channel, and the design did not fit
+    // (2026-12-09). Each is wanted once a PWM period; the loop uses the first, ff, 20 clocks later.
+    reg  [2:0] mstep;
+    reg  signed [16:0] m_a, m_b;
+    wire signed [33:0] m_p = m_a * m_b;
+    reg  signed [31:0] vdid, vqiq, iq_cut;
+    wire signed [33:0] ff_w = m_p >>> 8;
+    always @(*) begin
+        case (mstep)
+            3'd1: begin m_a = turn; m_b = kff; end
+            3'd2: begin m_a = vd;   m_b = id;  end
+            3'd3: begin m_a = vq;   m_b = iq;  end
+            default: begin m_a = iq_want_raw; m_b = $signed({1'b0, cut}); end
+        endcase
+    end
     always @(posedge clk) begin
         if (adc_done) begin turn <= angle - angle_then; angle_then <= angle; end
-        ff <= (ff_w > 32'sd32767) ? 16'sd32767 : (ff_w < -32'sd32768) ? -16'sd32768 : ff_w[15:0];
+        if (rst) begin mstep <= 0; ff <= 0; vdid <= 0; vqiq <= 0; iq_cut <= 0; end
+        else if (adc_done) mstep <= 3'd1;
+        else case (mstep)
+            3'd1: begin ff <= (ff_w > 34'sd32767) ? 16'sd32767 : (ff_w < -34'sd32768) ? -16'sd32768 : ff_w[15:0]; mstep <= 3'd2; end
+            3'd2: begin vdid <= m_p; mstep <= 3'd3; end
+            3'd3: begin vqiq <= m_p; mstep <= 3'd4; end
+            3'd4: begin iq_cut <= m_p; mstep <= 3'd0; end
+            default: ;
+        endcase
     end
     // THE CURRENT TARGET MOVES BY AT MOST I_SLEW A PERIOD (8 A, so 0 to 60 A takes 0.4 ms). Asked to go from +60 A
     // to -60 A in one step at top speed, the loop overshot to 81 A and tripped (simulation, 2026-12-09).
-    wire signed [15:0] iq_asked = ident_active ? ident_iq : iq_want;
+    // BATTERY CURRENT LIMITS (registers 30 and 31; 0 = none). The battery current is worked out from the loop's own
+    // figures: power = 1.5 (vd id + vq iq), and with 1.0 of voltage = bus / sqrt 3 the bus voltage cancels:
+    //     battery current = sqrt 3 / 2 x (vd id + vq iq), in the currents' own scale (Q15 of 165 A).
+    // Not counted: switching and dead-time losses, a few per cent. A sum ("cut", 0 to 1.0) scales the torque current
+    // down while the figure is over the limit for drawing (30) or for charging (31), and lets it back up after.
+    // Why: a battery has a rated current, and one that is full, or a supply that cannot take current back, must not
+    // be charged by braking (lesson 15 found 26 A going back into the battery).
+    wire signed [31:0] p_loop = vdid + vqiq;                                          // Q30, last period's
+    wire signed [31:0] ib_w   = (p_loop >>> 15) * 32'sd28378;                       // x sqrt 3 / 2, Q30
+    reg  signed [15:0] i_batt;                                                       // Q15 of 165 A
+    wire signed [16:0] room   = (i_batt >= 0) ? ((batt_max == 0) ? 17'sd32767 : batt_max - i_batt)
+                                              : ((regen_max == 0) ? 17'sd32767 : regen_max + i_batt);
+    reg  [15:0] cut;                                                                 // Q15, 32768 = 1.0
+    wire signed [17:0] cut_n  = $signed({2'b0, cut}) + (room >>> 3);
+    always @(posedge clk) begin
+        i_batt <= ib_w >>> 15;
+        if (rst || !run) cut <= 16'd32768;
+        else if (adc_done) cut <= (cut_n > 18'sd32768) ? 16'd32768 : (cut_n < 18'sd0) ? 16'd0 : cut_n[15:0];
+    end
+    wire signed [15:0] iq_want_raw = ident_active ? ident_iq : iq_want;
+    wire signed [15:0] iq_asked = ident_active ? ident_iq : iq_cut[30:15];
+    // FIELD WEAKENING (aux bits 15:8, the most current spent on it, in amps; 0 = none). When the voltage the loop asks
+    // for nears what the PWM can make, current is put AGAINST the magnets (negative id): that lowers the motor's
+    // own voltage by speed x L x id, so it can go faster. The voltage's size is estimated as 15/16 of the larger of
+    // vd, vq plus 15/32 of the smaller (within 6 %), and a sum holds it at 95 % of the most.
+    // Costs: the extra current heats the motor and the bridge and makes no torque; and if the bridge stops above the
+    // speed the battery can hold by itself, the motor's voltage is above the bus and current flows back through the
+    // MOSFETs' diodes, unasked. How much is NOT worked out yet (lesson 15 says so).
+    wire [15:0] avd = vd[15] ? -vd : vd, avq = vq[15] ? -vq : vq;
+    wire [15:0] vbig = (avd > avq) ? avd : avq, vsmall = (avd > avq) ? avq : avd;
+    wire [16:0] vmag = vbig - (vbig >> 4) + (vsmall >> 1) - (vsmall >> 5);
+    wire signed [15:0] fw_max = $signed({1'b0, aux[15:8], 7'd0}) + $signed({3'b0, aux[15:8], 5'd0}) + $signed({8'b0, aux[15:8]}) * 16'sd6; // x 198.6
+    reg  signed [15:0] id_fw;
+    wire signed [17:0] fw_n = id_fw + ($signed({1'b0, 17'd31130} - {1'b0, vmag}) >>> 5);
+    always @(posedge clk) begin
+        if (rst || !run || aux[15:8] == 0) id_fw <= 0;
+        else if (adc_done) id_fw <= (fw_n > 18'sd0) ? 16'sd0 : (fw_n < -fw_max) ? -fw_max : fw_n[15:0];
+    end
+    wire signed [16:0] id_sum = id_cmd + id_fw;
+    wire signed [15:0] id_total = (id_sum < -17'sd32768) ? -16'sd32768 : (id_sum > 17'sd32767) ? 16'sd32767 : id_sum[15:0];
     reg  signed [15:0] iq_paced;
     wire signed [16:0] gap = iq_asked - iq_paced;
     always @(posedge clk) begin
@@ -200,7 +263,7 @@ module channel_core #(
         .target(target), .limit(iq_cmd), .g1(g1), .g2(g2), .iq_out(iq_want), .position(position), .speed(speed));
     safety #(.TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) safe (.clk(clk), .rst(rst),
         .tick(adc_done), .heartbeat(heartbeat), .logic_present(1'b1), .run_req(run_req && nf2 && !t2 && !tripped && adc_ready),
-        .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(ident_active ? ident_id : id_cmd), .iq_cmd(iq_paced), .id_ref(id_ref),
+        .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(ident_active ? ident_id : id_total), .iq_cmd(iq_paced), .id_ref(id_ref),
         .iq_ref(iq_ref), .state(state), .run(run), .fault_over(fault_over), .fault_link(fault_link), .fault_sense(fault_sense));
     reg go;
     always @(posedge clk) go <= adc_done;

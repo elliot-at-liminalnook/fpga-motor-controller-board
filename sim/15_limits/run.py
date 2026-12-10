@@ -61,6 +61,8 @@ THETA = 293 * 2 * math.pi / 8192
 T_STEP = 8e-3
 T_GO, T_BRAKE, T_END = 20e-3, 0.200, 0.260
 T_LADDER = T_GO + T_STEP * len(LADDER) + 5e-3
+BATT_MAX, REGEN_MAX, FW_MAX = 15.0, 8.0, 30     # A: lesson part 5
+T_FEAT = T_END + 0.02
 
 
 def start(s, theta=0.0, offset=0):
@@ -92,6 +94,19 @@ def speed(name, battery, supply_r):
     return s.run(name)
 
 
+def features():
+    """Channel 1: 60 A asked, battery draw limited to 15 A, and later braking with charge limited to 8 A.
+    Channel 2: 30 A asked with up to 30 A of field weakening; runs on to its top speed."""
+    s = rig.Scenario(T_FEAT)
+    start(s)
+    s.event(T_END, "run", 0)       # then the stop line: both bridges off, channel 2 above the speed the battery holds by itself
+    s.write(1e-3, 1, 30, amps(BATT_MAX)); s.write(1e-3, 1, 31, amps(REGEN_MAX))
+    s.write(1e-3, 2, 6, FW_MAX << 8)
+    s.write(T_GO, 1, 1, amps(60)); s.write(T_GO, 2, 1, amps(30)); s.write(T_BRAKE, 1, 1, amps(-60))
+    s.heartbeats(T_FEAT)
+    return s.run("limits_features")
+
+
 def mean(data, name, t0, t1):
     keep = (data["t"] >= t0) & (data["t"] < t1)
     return float(np.mean(data[name][keep]))
@@ -109,12 +124,12 @@ def corner_by_hand(i, vbus):
 
 
 print("Lesson 15: how much the board can do")
-print("1. Build, and run the three cases (at once; about two and a half minutes)")
+print("1. Build, and run the four cases (at once; about three minutes)")
 rig.build()
-with ThreadPoolExecutor(3) as pool:
-    jobs = [pool.submit(ladder), pool.submit(speed, "limits_full", 50.4, 0.05), pool.submit(speed, "limits_low", 36.0, 0.10)]
-    (lad, lad_sum, lad_ev), full, low = [j.result() for j in jobs]
-report(all(r[1]["acks"] == r[1]["frames"] for r in ((lad, lad_sum, lad_ev), full, low)), "every CAN FD frame of the three runs was acknowledged")
+with ThreadPoolExecutor(4) as pool:
+    jobs = [pool.submit(ladder), pool.submit(speed, "limits_full", 50.4, 0.05), pool.submit(speed, "limits_low", 36.0, 0.10), pool.submit(features)]
+    (lad, lad_sum, lad_ev), full, low, feat = [j.result() for j in jobs]
+report(all(r[1]["acks"] == r[1]["frames"] for r in ((lad, lad_sum, lad_ev), full, low, feat)), "every CAN FD frame of the four runs was acknowledged")
 
 print("2. Rotors clamped: the current, and so the torque, the board will hold")
 held = 0
@@ -203,6 +218,58 @@ for ax, (data, summary, events), battery, name in ((axes[0], full, 50.4, "full b
 axes[0].set_ylabel("torque, N m (D5065, 0.0306 N m/A)"); axes[0].legend(fontsize=8)
 fig.tight_layout(); fig.savefig(HERE / "limits.png", dpi=110)
 
-print("NOT covered: see README.md. In short: heat (lesson 6 has it: 60 A for as long as wanted, more only briefly), a battery that")
-print("refuses charge, going faster than the voltage allows by weakening the field, and any motor but this one.")
+print("5. The battery limits and field weakening (full battery)")
+data, summary, events = feat
+trips = [key for t, key, v in events if (key.endswith("_TRIP") and v == 1 or key.endswith("GATES_OFF") and v == 1) and T_GO < t < T_END]
+report(not trips, "no trip and no fault" if not trips else f"STOPPED: {trips}")
+# channel 1 alone draws from the battery while channel 2 is still slow; take the battery current, less channel 2's
+# share worked out by hand (its torque x speed + its heat, over the bus)
+for t0 in (0.06, 0.12):            # (by 0.18 s channel 1 is at the speed where the voltage runs out, and draws less by itself)
+    vb = mean(data, "vbus", t0, t0 + 4e-3)
+    ch2 = (KT * mean(data, "iq_true2", t0, t0 + 4e-3) * mean(data, "omega2", t0, t0 + 4e-3) + 1.5 * (mean(data, "iq_true2", t0, t0 + 4e-3) ** 2 + mean(data, "id_true2", t0, t0 + 4e-3) ** 2) * R) / vb
+    ch1 = mean(data, "ibatt", t0, t0 + 4e-3) - ch2
+    report(0.85 * BATT_MAX < ch1 < 1.10 * BATT_MAX,
+           f"at {t0 * 1e3:.0f} ms channel 1 draws {ch1:.1f} A from the battery (limit {BATT_MAX:.0f} A; within -15 % and +10 %: the FPGA's figure leaves out switching losses), "
+           f"with {mean(data, 'iq_true1', t0, t0 + 4e-3):.1f} A in the motor at {mean(data, 'omega1', t0, t0 + 4e-3):.0f} rad/s. By hand, {BATT_MAX:.0f} A x {vb:.1f} V / speed / Kt = "
+           f"{BATT_MAX * vb / max(mean(data, 'omega1', t0, t0 + 4e-3), 1) / KT:.1f} A, less what heats the windings")
+t0 = T_BRAKE + 10e-3
+vb = mean(data, "vbus", t0, t0 + 4e-3)
+ch2 = (KT * mean(data, "iq_true2", t0, t0 + 4e-3) * mean(data, "omega2", t0, t0 + 4e-3) + 1.5 * (mean(data, "iq_true2", t0, t0 + 4e-3) ** 2 + mean(data, "id_true2", t0, t0 + 4e-3) ** 2) * R) / vb
+ch1 = mean(data, "ibatt", t0, t0 + 4e-3) - ch2
+report(-1.15 * REGEN_MAX < ch1 < -0.8 * REGEN_MAX, f"braking, channel 1 returns {-ch1:.1f} A to the battery (limit {REGEN_MAX:.0f} A, within -20 % and +15 %), "
+       f"braking with {mean(data, 'iq_true1', t0, t0 + 4e-3):.1f} A of the 60 asked")
+w2 = mean(data, "omega2", T_END - 4e-3, T_END)
+id2 = mean(data, "id_true2", T_END - 4e-3, T_END)
+iq2 = mean(data, "iq_true2", T_END - 4e-3, T_END)
+vbus = mean(data, "vbus", T_END - 4e-3, T_END)
+keep = (data["t"] > T_END - 4e-3) & (data["t"] < T_END)
+vd2, vq2 = np.abs(data["vd2"][keep]), np.abs(data["vq2"][keep])
+big, small = np.maximum(vd2, vq2), np.minimum(vd2, vq2)
+estimate = float(np.mean(big - big / 16 + small / 2 - small / 32))
+size = float(np.mean(np.hypot(data["vd2"][keep], data["vq2"][keep])))
+report(abs(estimate / 31130 - 1) < 0.03 and -1.05 * FW_MAX < id2 < 0,
+       f"field weakening holds the FPGA's estimate of the voltage at {estimate:.0f}, its target 31130 (95 %; within 3 %), spending {-id2:.1f} A against the magnets (most allowed {FW_MAX})")
+v = size / 32768 * vbus / math.sqrt(3) * (1 - 2 * DEAD)
+lo, hi = 0.0, 5000.0
+for _ in range(60):
+    w = (lo + hi) / 2 * PAIRS
+    if math.hypot(R * id2 - w * L_MOTOR * iq2, R * iq2 + w * (FLUX + L_MOTOR * id2)) < v: lo = (lo + hi) / 2
+    else: hi = (lo + hi) / 2
+no_fw = corner_by_hand(iq2, vbus)
+report(abs(w2 / lo - 1) < 0.05,
+       f"channel 2 with field weakening reaches {w2:.0f} rad/s ({w2 * 30 / math.pi:.0f} rpm), {100 * (w2 / no_fw - 1):.0f} % above the {no_fw:.0f} rad/s it could reach without. "
+       f"By hand, with {iq2:.1f} A and {id2:.1f} A and the voltage the loop applied ({size / 32768 * 100:.0f} % of bus / sqrt 3): {lo:.0f} rad/s (within 5 %)")
+# then both bridges are stopped with channel 2 turning above the speed its back-EMF matches the battery
+after = data["t"] > T_END + 0.5e-3
+peak = float(np.max(np.abs(np.stack([data[f"i{p}2"][after] for p in "abc"]))))
+e_peak = FLUX * w2 * PAIRS
+v1 = 2 / math.pi * vbus
+z = math.hypot(R, w2 * PAIRS * L_MOTOR)
+hand = max(0.0, (e_peak - v1) / z)
+report(peak < max(3 * hand, 10), f"stopped there by the stop line: the motor's own voltage, {e_peak:.1f} V peak a winding, is above the {v1:.1f} V the bus can oppose through the MOSFETs' diodes "
+       f"(2 / pi x bus), so current flows unasked: at most {peak:.1f} A. By hand, ({e_peak:.1f} - {v1:.1f}) V / {z * 1e3:.0f} mohm = {hand:.1f} A (allowed 3 times that, or 10 A: a rough figure). "
+       f"Each further 1 % of speed adds about {0.01 * e_peak / z:.1f} A")
+
+print("NOT covered: see README.md. In short: heat (lesson 6 has it: 60 A for as long as wanted, more only briefly), the battery's")
+print("own behaviour when full, field weakening on a motor whose two axes differ, and any motor but this one.")
 sys.exit(0 if ok else 1)
