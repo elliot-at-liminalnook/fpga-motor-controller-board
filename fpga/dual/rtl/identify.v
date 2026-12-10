@@ -29,9 +29,20 @@
 // Units, as everywhere: currents Q15 of the converter's full scale, voltages Q15 of half the bus, one PWM period
 // per "tick". The host turns the results into ohms, henries and volt-seconds (sim/16_identify/run.py shows how).
 //
+// LIMITS (the 2026-12-10 audit, findings 11, 13, 21, 22, 29; fpga/dual/tests/test_identify_audit.py):
+//   - the test current used is i_test held to i_max (register 32), and a start is refused (flag 4) unless that is
+//     64 to 16383 (0.3 to 82 A at 165 A full scale). So a negative, zero or tiny register 17, or one above i_max,
+//     never drives the motor at it. Below 64 the 1/32 and 3/4 comparisons mean nothing; 16383 is above the 80 A trip.
+//   - every wait for the rotor and current to settle (RAMP2, SET2, STEP, ROT1) gives up after 16383 ticks with
+//     flag 8, "did not settle", and the bridge is given back. That is 0.82 s (a choice, no reference). The five
+//     motors of sim/16_identify finish without reaching it: its run.py fails on flag 8.
+//     Kept under 16384 so that STEP's n and its n_stop = 2n cannot wrap.
+//   - RAMP2 raises the voltage no further than twice RAMP1's, nor than V_MAX: past that, flag 1.
+//   - the sensor may flicker by one count while "still"; a rotor that moves on by two counts is not still.
 // NOT COVERED: a motor that cannot turn freely (steps 4 to 6 need it to); a motor whose inductance differs along
 // and across the magnets (one figure is measured, along); friction that holds the rotor away from where it should
-// rest; a sensor with other than 8192 counts.
+// rest; a sensor with other than 8192 counts; noise in the current larger than the settling tolerance, which now
+// ends the run with flag 8 rather than hanging, but is not measured, so how often that happens is not known.
 module identify #(
     parameter TURNS = 6,                  // electrical turns in step 4. NOT free to change: the profile in ROT adds up to 6
     parameter SLEW = 4,                   // Q15 of half the bus per tick: about 3 mV per period on 50 V
@@ -42,6 +53,7 @@ module identify #(
     input  wire               start,          // one clock: begin
     input  wire               enabled,        // the bridge is running; if this falls the run is abandoned
     input  wire signed [15:0] i_test,
+    input  wire signed [15:0] i_max,          // the winding current limit (register 32): the test current is held to it
     input  wire signed [15:0] id, vq,         // from the current loop
     input  wire signed [31:0] position,
     input  wire        [12:0] count,
@@ -61,12 +73,15 @@ module identify #(
     output reg         [15:0] r_tau,          // step 2: L / R in sixteenths of a period
     output reg  signed [31:0] r_moved,        // step 4: counts moved
     output reg  signed [15:0] r_dvq, r_ds,    // step 6: voltage difference, speed difference (counts per 128 ticks)
-    output reg         [7:0]  flags,          // 0 done, 1 no current, 2 did not turn, 3 never reached speed, 4 abandoned, 7:5 slower
+    output reg         [8:0]  flags,          // 0 done, 1 no current, 2 did not turn, 3 never reached speed, 4 abandoned or refused, 7:5 slower, 8 did not settle
     output wire               mul_checked, mul_bad   // the multiplier block's self-check (mul_dsp.v)
 );
     localparam IDLE = 0, RAMP1 = 1, RAMP2 = 2, SET2 = 3, STEP = 4, DIV1 = 5, DIV2 = 6, GAIN = 7, FIT = 8, ROT0 = 9,
                ROT = 10, ROT1 = 11, DIV3 = 12, LOAD = 13, SPIN = 14, DONE = 15, DIV4 = 16, DIVS = 17, ACC = 18, ACCW1 = 19, ACCW2 = 20;
     reg [4:0] st;
+    // the test current used: i_test, held to i_max (finding 22). Combinational, so lowering i_max in mid-run counts.
+    wire signed [15:0] it = (i_test > i_max) ? i_max : i_test;
+    wire        it_bad = it[15] || it[14] || it[13:6] == 8'd0;      // not 64 to 16383: a start is refused
     // settling: the current averaged over 32 ticks, against the 32 before
     reg signed [21:0] acc;
     reg signed [15:0] avg, prev;
@@ -78,15 +93,20 @@ module identify #(
     // offset read then was 10 degrees out.) The rotor creeps to its resting place slowly (the
     // windings brake it), and while it creeps it makes a voltage of its own that spoils both measurements: with a
     // looser test the resistance came out 21 % high in the simulation of 2026-12-09.
-    wire signed [15:0] tol = (i_test >>> 9) + 16'sd6;
+    wire signed [15:0] tol = (it >>> 9) + 16'sd6;
     reg [1:0] calm;
     reg        late;
     // the size of r_ds, at its own width. Written in line, the minus was worked out at the divider's 32 bits on an
     // unsigned copy, and a sensor counting backwards got a feed-forward constant of 0 (simulation, 2026-12-09).
     wire [15:0] ds_size = r_ds[15] ? (~r_ds + 16'd1) : r_ds;
     reg [15:0] n_stop;
-    reg [15:0] where;                      // the sensor at the end of the last block
-    reg        still;                      // it has not moved a count since
+    // "Still" allows the sensor one count of flicker (finding 13: a quadrature sensor resting on an edge flickers,
+    // and with an exact comparison the run never settled). "where" is kept until the sensor is two counts away from
+    // it, so a rotor that creeps on is still caught: one count is 0.04 degrees of the shaft.
+    reg [15:0] where;                      // where the sensor was when it last moved
+    reg        still;                      // it is within one count of that
+    wire [15:0] dpos = position[15:0] - where;
+    wire        near = dpos == 16'd0 || dpos == 16'd1 || dpos == 16'hffff;
     wire signed [16:0] drift = avg - prev;
     // one divider: 48 bits by 32, a bit a clock
     reg [47:0] num, num_in, quo;
@@ -106,6 +126,10 @@ module identify #(
         end
     end
     reg signed [15:0] va, vb, i1, i2, vq_f, vqa, sa;
+    // RAMP2's limit: twice RAMP1's vb (vb is never negative). No added margin: vb already holds the bridge's loss in
+    // its pauses, about half a volt (above), so twice it is at least that much above the voltage the current needs.
+    wire signed [16:0] v_lim = {vb, 1'b0};
+    wire signed [16:0] vd_wide = {vd_set[15], vd_set};
     reg signed [39:0] sum;
     reg [15:0] n, wait_n;
     reg signed [31:0] p0;
@@ -166,14 +190,19 @@ module identify #(
         if (slot == 7'd127) begin travel <= position[15:0] - old; old <= position[15:0]; end
     end
 
-    task restart_settle; begin acc <= 0; blk <= 0; blocks <= 0; settled <= 1'b0; calm <= 0; end endtask
+    task restart_settle; begin acc <= 0; blk <= 0; blocks <= 0; settled <= 1'b0; calm <= 0; wait_n <= 0; end endtask
+    // TIMEOUT (finding 13): a settling wait has gone on for 16383 ticks. wait_n counts the ticks: it is free in these
+    // four states, and restart_settle zeroes it. STEP's second wait counts only until it has settled ("late"); after
+    // that it is bounded by n_stop.
+    wire timed_out = &wait_n[13:0] && (st == RAMP2 || st == SET2 || st == ROT1 || (st == STEP && !(waiting && late)));
 
     always @(posedge clk) begin
         load <= 1'b0; load_m <= 1'b0; load_f <= 1'b0; div_go <= 1'b0; fresh <= 1'b0;
         if (tick) begin                                   // the settling detector runs all the time
+            wait_n <= wait_n + 1'b1;                      // every tick, in every state (ROT0, ROT and SPIN count with it)
             if (blk == 6'd31) begin
                 avg <= (acc + id) >>> 5; prev <= avg; acc <= 0; blk <= 0; fresh <= 1'b1;
-                where <= position[15:0]; still <= (where == position[15:0]);
+                still <= near; if (!near) where <= position[15:0];
                 if (blocks != 8'hff) blocks <= blocks + 1'b1;
             end else begin acc <= acc + id; blk <= blk + 1'b1; end
         end
@@ -187,36 +216,46 @@ module identify #(
             waiting <= 1'b0;
         end else if (active && !enabled) begin            // a trip, a stop, a lost link: give the bridge back at once
             st <= IDLE; active <= 1'b0; open <= 1'b0; steer <= 1'b0; vd_set <= 0; id_ref <= 0; iq_ref <= 0; flags[4] <= 1'b1;
+            waiting <= 1'b0;                              // or the next run skips RAMP2's wait for the rotor (finding 21)
         end else case (st)
-            // A start while the bridge is not running is refused, and says so: it is not remembered for later.
-            IDLE: if (start && !enabled) flags <= 8'b0001_0000;
-                  else if (start) begin
-                    active <= 1'b1; open <= 1'b1; steer <= 1'b1; angle_f <= 0; vd_set <= 0; id_ref <= 0; iq_ref <= 0; flags <= 0; st <= RAMP1;
-                    // last run's figures are cleared, so a channel never shows the other motor's (identify is shared)
+            // A start while the bridge is not running, or with a test current out of range, is refused, and says so:
+            // it is not remembered for later.
+            // Last run's figures are cleared at any start, refused or not, so a channel never shows the other motor's
+            // (identify is shared; finding 29).
+            IDLE: if (start) begin
                     r_dv <= 0; r_di <= 0; r_tau <= 0; r_moved <= 0; r_dvq <= 0; r_ds <= 0;
-                    rep <= 0; sh_acc <= 0; sh_q <= 0; area_acc <= 0; di_acc <= 0;
+                    if (!enabled || it_bad) flags <= 9'b0_0001_0000;
+                    else begin
+                        active <= 1'b1; open <= 1'b1; steer <= 1'b1; angle_f <= 0; vd_set <= 0; id_ref <= 0; iq_ref <= 0; flags <= 0; st <= RAMP1;
+                        rep <= 0; sh_acc <= 0; sh_q <= 0; area_acc <= 0; di_acc <= 0; waiting <= 1'b0;
+                    end
                   end
             RAMP1: if (tick) begin                        // up, slowly, until the whole test current flows
-                    if (id >= i_test) begin vb <= vd_set; restart_settle; st <= RAMP2; end
+                    if (id >= it) begin vb <= vd_set; restart_settle; st <= RAMP2; end
                     else if (vd_set > V_MAX) begin flags[1] <= 1'b1; st <= DONE; end
                     else vd_set <= vd_set + SLEW;
                    end
             // The rotor swings into line, and while it swings it holds the current down, so the voltage has usually gone
             // too far: once it is still, the voltage is walked back until the current is the test current again.
+            // It is raised no further than twice what RAMP1 needed, nor than V_MAX: a phase come loose reads no
+            // current, and without the limit the voltage climbed to full scale and wrapped to full negative (finding 11).
             RAMP2: if (tick) begin
                     if (!waiting) begin if (settled) waiting <= 1'b1; end
-                    else if (id > i_test + (i_test >>> 5)) vd_set <= vd_set - SLEW;
-                    else if (id < i_test - (i_test >>> 5)) vd_set <= vd_set + SLEW;
+                    else if (id > it + (it >>> 5)) vd_set <= vd_set - SLEW;
+                    else if (id < it - (it >>> 5)) begin
+                        if (vd_set > V_MAX || vd_wide > v_lim) begin flags[1] <= 1'b1; waiting <= 1'b0; st <= DONE; end
+                        else vd_set <= vd_set + SLEW;
+                    end
                     else begin vb <= vd_set; restart_settle; waiting <= 1'b0; st <= SET2; end
                    end
             SET2: if (tick) begin                         // settle at vb; then down, slowly, to three quarters of it. The rotor does not move: the direction is the same
                     if (!waiting) begin if (settled) waiting <= 1'b1; end
-                    else if (id <= i_test - (i_test >>> 2) || vd_set <= SLEW) begin va <= vd_set; restart_settle; st <= DIVS; waiting <= 1'b0; end
+                    else if (id <= it - (it >>> 2) || vd_set <= SLEW) begin va <= vd_set; restart_settle; st <= DIVS; waiting <= 1'b0; end
                     else vd_set <= vd_set - SLEW;
                   end
             DIVS: if (!waiting) begin                     // the rise per repeat (above). None for a test current too small to divide by
-                    if (vb <= va || i_test < 16'sd64) st <= STEP;
-                    else begin num_in <= {23'd0, vb - va, 9'd0}; den <= {18'd0, i_test[15:2]}; div_go <= 1'b1; waiting <= 1'b1; end
+                    if (vb <= va || it < 16'sd64) st <= STEP;
+                    else begin num_in <= {23'd0, vb - va, 9'd0}; den <= {18'd0, it[15:2]}; div_go <= 1'b1; waiting <= 1'b1; end
                   end else if (!div_go && !div_busy) begin
                     sh_q <= (quo > 48'd4095) ? 24'd4095 : quo[23:0]; waiting <= 1'b0; restart_settle; st <= STEP;   // at most 16 units a repeat
                   end
@@ -269,10 +308,9 @@ module identify #(
                     // From here the real current loop holds the test current, with the gains just found, still along a
                     // direction set here. Plain voltage could not do the next step: once the rotor turns it makes a voltage
                     // of its own, larger than the one applied, and it fell out of step (simulation, 2026-12-09).
-                    load <= 1'b1; open <= 1'b0; vd_set <= 0; id_ref <= i_test; wait_n <= 0; st <= ROT0;
+                    load <= 1'b1; open <= 1'b0; vd_set <= 0; id_ref <= it; wait_n <= 0; st <= ROT0;
                  end
             ROT0: if (tick) begin                         // let it settle
-                    wait_n <= wait_n + 1'b1;
                     if (wait_n == 16'd400) begin p0 <= position; wait_n <= 0; st <= ROT; end
                   end
             // The turning starts gently and ends gently: the step grows by one every 16 ticks up to 128 (0.1 s), holds
@@ -280,7 +318,6 @@ module identify #(
             // nothing slows a swinging rotor, so it must not be set swinging: with a start and stop five times as
             // sudden, a heavy rotor fell out of step (simulation, 2026-12-09).
             ROT: if (tick) begin
-                    wait_n <= wait_n + 1'b1;
                     angle_f <= angle_f + {8'd0, step};
                     if (wait_n == 16'd5103) begin
                         // Whole turns done. To read the offset the rotor must be still, and under the current loop nothing
@@ -296,14 +333,13 @@ module identify #(
                     pairs <= (quo > 48'd63) ? 6'd63 : quo[5:0]; waiting <= 1'b0; st <= LOAD;
                   end
             LOAD: begin                                   // hand over to the real loop, and spin
-                    load_m <= 1'b1; open <= 1'b0; steer <= 1'b0; vd_set <= 0; id_ref <= 0; iq_ref <= i_test; vq_f <= vb; got_a <= 1'b0; wait_n <= 0; st <= SPIN;
+                    load_m <= 1'b1; open <= 1'b0; steer <= 1'b0; vd_set <= 0; id_ref <= 0; iq_ref <= it; vq_f <= vb; got_a <= 1'b0; wait_n <= 0; st <= SPIN;
                   end
             SPIN: if (tick) begin
                     // The voltage is smoothed over 64 ticks, because the speed figure is the travel over 128: on a
                     // motor that is speeding up both then lag by the same 64 ticks. With 16 here the voltage ran
                     // ahead of the speed, and a light servo motor's constant came out 11 % high (simulation, 2026-12-09).
                     vq_f <= vq_f + ((vq - vq_f) >>> 6);
-                    wait_n <= wait_n + 1'b1;
                     // the first point: not before 400 ticks, so both smoothings have forgotten the start of the spin
                     if (slot == 7'd0 && !got_a && wait_n >= 16'd400 && vq_f >= vb + 16'sd1638) begin got_a <= 1'b1; vqa <= vq_f; sa <= travel; end
                     if (slot == 7'd0 && got_a && vq_f >= vqa + 16'sd3277) begin r_dvq <= vq_f - vqa; r_ds <= travel - sa; waiting <= 1'b0; iq_ref <= 0; st <= DIV4; end
@@ -319,5 +355,7 @@ module identify #(
             DONE: begin active <= 1'b0; open <= 1'b0; steer <= 1'b0; vd_set <= 0; id_ref <= 0; iq_ref <= 0; flags[0] <= 1'b1; st <= IDLE; end
             default: st <= IDLE;
         endcase
+        // after the case, so only these three are overridden: it never settled, give up (DONE gives the bridge back)
+        if (!rst && enabled && timed_out) begin flags[8] <= 1'b1; waiting <= 1'b0; st <= DONE; end
     end
 endmodule
