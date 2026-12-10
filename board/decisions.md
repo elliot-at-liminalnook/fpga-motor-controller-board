@@ -1080,6 +1080,10 @@ copper, 7.2 mm across.
   not brake or drive backwards.** Lesson 14 never asked for it, so nothing failed.
 - **Test first:** `fpga/dual/test_motion.py` (in `make check`), five cases worked by hand; three failed before the
   fix and all five pass after it. **Not covered** by it: the integral term, and a moving motor.
+- **And one more, found by a second review the same evening:** a limit of -32768 (0x8000 written by the host) has
+  no positive in 16 bits, so its "size" wrapped back to -32768 and the speed and position modes asked for full
+  reverse current whatever the error. Its size is now taken as 32767. Two cases added to `test_motion.py`; both
+  failed before the fix. Lesson 14 passes after it. The second review found nothing else in the logic cuts.
 
 ### Checks that changed
 

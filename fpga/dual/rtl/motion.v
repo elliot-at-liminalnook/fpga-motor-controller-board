@@ -28,7 +28,9 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
     wire signed [W:0] raw = {1'b0, count} - {1'b0, last};
     // the shortest way round: a step of more than half a turn is the wrap from CPR-1 to 0 or back
     wire signed [W:0] step = (raw > CPR / 2) ? raw - CPR : (raw < -(CPR / 2)) ? raw + CPR : raw;
-    wire signed [15:0] lim = (limit < 0) ? -limit : limit;
+    // the limit's size; -32768 has none in 16 bits (its negative wraps back to -32768 and held the answer at full
+    // reverse current whatever was asked: review, 2026-12-09), so it is taken as 32767
+    wire signed [15:0] lim = (limit == -16'sd32768) ? 16'sd32767 : (limit < 0) ? -limit : limit;
     function signed [15:0] clamp(input signed [37:0] x, input signed [15:0] l);
         clamp = (x > l) ? l : (x < -l) ? -l : x[15:0];
     endfunction

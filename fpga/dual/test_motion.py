@@ -6,6 +6,8 @@ clamped to +limit. The controller could not brake or drive backwards in speed mo
 
 Each case holds the motor still (count fixed), sets speed mode with g1 = 16 and g2 = 0 (no integral), and waits
 40 updates. By hand: iq_out = clamp(g1 x (target - 0) / 16, limit) = clamp(target, limit).
+A limit of -32768 (0x8000 from the host) once wrapped to -32768 and held iq_out at full reverse current
+whatever was asked (review, 2026-12-09); its size is now taken as 32767.
 Not covered: the integral term (g2), modes 0 and 2, a moving motor; lessons 14 and 15 run those through the board.
 """
 import os
@@ -16,7 +18,8 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 V = pathlib.Path.home() / ".local/opt/arch-verilator/usr"
-CASES = [(-100, 1000, -100), (100, 1000, 100), (-5000, 1000, -1000), (5000, 1000, 1000), (-1, 1000, -1)]
+CASES = [(-100, 1000, -100), (100, 1000, 100), (-5000, 1000, -1000), (5000, 1000, 1000), (-1, 1000, -1),
+         (100, -32768, 100), (-100, -32768, -100)]   # a limit of 0x8000 is taken as 32767 (review, 2026-12-09)
 
 MAIN = r"""
 #include "Vmotion.h"
