@@ -1,0 +1,113 @@
+`default_nettype none
+// The two-channel board's FPGA design: two channel_core.v, one CAN connection, one watchdog line.
+// Signal n of a pair belongs to channel n+1 (bit 0 = motor 1); the six-bit buses hold motor 1 in bits 2:0.
+// The pins are the nets of board/dual/circuit.py: M<n>_INH_A.., M<n>_FPGA_EN, M<n>_SCLK.., M<n>_TRIP, WDT_KICK.
+//
+// Each channel answers to its own CAN identifier (CAN_ID, CAN_ID + 16), with the registers of can_regs2.v.
+// NOT HERE YET: the gate driver's own serial settings (its reset values are used; chip select is held high), the
+// phase voltage and temperature readings, (clk is taken as 36 MHz: tang25k_top.v makes it from the module's 50 MHz).
+module dual_top #(
+    parameter HALF = 900, parameter DEAD = 15, parameter TIMEOUT = 200, parameter RAMP_STEP = 60, parameter RAMP_MAX = 2000,
+    parameter [10:0] CAN_ID = 11'h100                  // PLACEHOLDER
+) (
+    input  wire clk, hold,               // hold high: stay in reset (tang25k_top.v holds it until the clock generator has locked; it is built with DUAL_TOP_HOLD defined). 0 in the simulations
+    output wire [5:0] inh, inl,
+    output wire [1:0] fpga_en, cs_drv_n,
+    input  wire [1:0] nfault,
+    output wire [1:0] adc_sclk, adc_cs_n, adc_mosi,
+    input  wire [1:0] adc_miso_a, adc_miso_b,
+    input  wire [1:0] enc_a, enc_b, enc_z,
+    input  wire [1:0] trip,
+    output wire [1:0] trip_reset,
+    input  wire can_rx,
+    output wire can_tx,
+    output reg  wdt_kick
+);
+    reg [8:0] por = 0;                       // reset for the first 256 clocks after the design loads
+    wire rst = !por[8];
+    always @(posedge clk) if (hold) por <= 9'd0; else if (rst) por <= por + 1'b1;
+    wire [1:0] tx, done;
+    assign can_tx = &tx;                     // either may pull the bus low; they never answer the same frame
+    assign cs_drv_n = 2'b11;
+    // ONE identify.v FOR BOTH CHANNELS (2026-12-09). One for each did not fit the FPGA (fpga/dual/fit.py). It works
+    // on one motor at a time: a start for the other channel while it is busy is ignored (the host waits for the
+    // first to finish). "sel" is the channel it works for; results are copied to that channel's registers.
+    wire [1:0]  start_v, tick_v, en_v;
+    wire [31:0] itest_v, id_v, vq_v, speed_v;
+    wire [63:0] pos_v;
+    wire [25:0] count_v;
+    wire        s_active, s_open, s_steer, s_load, s_load_m, s_load_f, s_dir, s_mul_checked, s_mul_bad;
+    wire [15:0] s_angle, s_tau;
+    wire signed [15:0] s_vd, s_id, s_iq, s_kff, s_kp, s_ki, s_dv, s_di, s_dvq, s_ds;
+    wire [5:0]  s_pairs;
+    wire [12:0] s_offset;
+    wire signed [31:0] s_moved;
+    wire [7:0]  s_flags;
+    reg         sel;
+    wire        pick = s_active ? sel : (start_v[1] && !start_v[0]);
+    always @(posedge clk) if (rst) sel <= 1'b0; else if (!s_active && |start_v) sel <= pick;
+    identify ident (.clk(clk), .rst(rst), .tick(tick_v[pick]), .start(start_v[pick]), .enabled(en_v[pick]), .i_test(itest_v[16 * pick +: 16]),
+        .id(id_v[16 * pick +: 16]), .vq(vq_v[16 * pick +: 16]), .position(pos_v[32 * pick +: 32]), .count(count_v[13 * pick +: 13]),
+        .speed(speed_v[16 * pick +: 16]), .active(s_active), .open(s_open), .steer(s_steer), .angle_f(s_angle), .vd_set(s_vd),
+        .id_ref(s_id), .iq_ref(s_iq), .load(s_load), .load_m(s_load_m), .load_f(s_load_f), .kff(s_kff), .pairs(s_pairs),
+        .offset(s_offset), .dir(s_dir), .kp(s_kp), .ki(s_ki), .r_dv(s_dv), .r_di(s_di), .r_tau(s_tau), .r_moved(s_moved),
+        .r_dvq(s_dvq), .r_ds(s_ds), .flags(s_flags), .mul_checked(s_mul_checked), .mul_bad(s_mul_bad));
+    genvar n;
+    generate for (n = 0; n < 2; n = n + 1) begin : ch
+        wire run_req, clear_fault, heartbeat;
+        wire signed [15:0] iq_cmd, id_cmd, kp, ki, target, g1, g2, id, iq, speed;
+        wire signed [31:0] position;
+        wire [15:0] aux, status, angle;
+        wire [11:0] vbus;
+        wire [5:0]  pairs, ident_pairs;
+        wire [12:0] offset, ident_offset;
+        wire        dir, ident_start, ident_load, ident_load_m, ident_dir;
+        wire        ident_load_f;
+        wire signed [15:0] kff, ident_kff;
+        wire signed [15:0] batt_max, regen_max, i_max;
+        wire signed [15:0] i_test, ident_kp, ident_ki;
+        // what the shared identify.v measured for THIS channel: kept from when it last worked on this channel
+        reg  signed [15:0] ident_dv, ident_di, ident_dvq, ident_ds;
+        reg  [15:0] ident_tau;
+        reg  signed [31:0] ident_moved;
+        reg  [7:0]  ident_flags;
+        always @(posedge clk)
+            if (rst) begin ident_dv <= 0; ident_di <= 0; ident_dvq <= 0; ident_ds <= 0; ident_tau <= 0; ident_moved <= 0; ident_flags <= 0; end
+            // a start for this channel while identify works for the other is refused with flag 4, not dropped silently
+            else if (ident_start && s_active && sel != n) ident_flags <= 8'b0001_0000;
+            else if (sel == n) begin ident_dv <= s_dv; ident_di <= s_di; ident_dvq <= s_dvq; ident_ds <= s_ds; ident_tau <= s_tau; ident_moved <= s_moved; ident_flags <= s_flags; end
+        assign ident_load = s_load && sel == n; assign ident_load_m = s_load_m && sel == n; assign ident_load_f = s_load_f && sel == n;
+        assign ident_kff = s_kff; assign ident_pairs = s_pairs; assign ident_offset = s_offset; assign ident_dir = s_dir;
+        assign ident_kp = s_kp; assign ident_ki = s_ki;
+        wire ident_tick, ident_enabled;
+        wire signed [15:0] ident_vq;
+        wire [12:0] ident_count;
+        assign start_v[n] = ident_start; assign tick_v[n] = ident_tick; assign en_v[n] = ident_enabled;
+        assign itest_v[16 * n +: 16] = i_test; assign id_v[16 * n +: 16] = id; assign vq_v[16 * n +: 16] = ident_vq;
+        assign speed_v[16 * n +: 16] = speed; assign pos_v[32 * n +: 32] = position; assign count_v[13 * n +: 13] = ident_count;
+        can_regs2 #(.ID(CAN_ID + 16 * n)) regs (.clk(clk), .rst(rst), .can_rx(can_rx), .can_tx(tx[n]), .run_req(run_req),
+            .clear_fault(clear_fault), .heartbeat(heartbeat), .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki),
+            .target(target), .g1(g1), .g2(g2), .aux(aux), .speed(speed), .position(position[15:0]),
+            .status(status), .id(id), .iq(iq), .angle(angle), .pairs(pairs), .offset(offset), .dir(dir),
+            .ident_start(ident_start), .i_test(i_test), .ident_load(ident_load), .ident_load_m(ident_load_m), .ident_load_f(ident_load_f), .ident_kff(ident_kff), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max), .ident_pairs(ident_pairs),
+            .ident_offset(ident_offset), .ident_dir(ident_dir), .ident_kp(ident_kp), .ident_ki(ident_ki), .ident_dv(ident_dv),
+            .ident_di(ident_di), .ident_dvq(ident_dvq), .ident_ds(ident_ds), .ident_tau(ident_tau), .ident_moved(ident_moved),
+            .ident_flags(ident_flags), .vbus(vbus));
+        channel_core #(.HALF(HALF), .DEAD(DEAD), .TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) core (
+            .clk(clk), .rst(rst), .inh(inh[3 * n +: 3]), .inl(inl[3 * n +: 3]), .fpga_en(fpga_en[n]), .nfault(nfault[n]),
+            .adc_sclk(adc_sclk[n]), .adc_cs_n(adc_cs_n[n]), .adc_mosi(adc_mosi[n]), .adc_miso_a(adc_miso_a[n]),
+            .adc_miso_b(adc_miso_b[n]), .enc_a(enc_a[n]), .enc_b(enc_b[n]), .enc_z(enc_z[n]), .trip(trip[n]),
+            .trip_reset(trip_reset[n]), .run_req(run_req), .clear_fault(clear_fault), .heartbeat(heartbeat),
+            .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki), .target(target), .g1(g1), .g2(g2), .aux(aux),
+            .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max),
+            .ident_tick(ident_tick), .ident_enabled(ident_enabled), .ident_vq(ident_vq), .ident_count(ident_count),
+            .ident_active(s_active && sel == n), .ident_open(s_open && sel == n), .ident_force(s_steer && sel == n),
+            .ident_angle(s_angle), .ident_mul_ok(s_mul_checked && !s_mul_bad), .ident_vd(s_vd), .ident_id(s_id), .ident_iq(s_iq),
+            .status(status), .id(id), .iq(iq), .angle(angle), .speed(speed), .position(position), .vbus(vbus), .foc_done(done[n]));
+    end endgenerate
+    // The watchdog line changes when channel 1's sum has finished, then when channel 2's has, in turn: if either
+    // channel's clock, PWM, converter link or sum stops, the line stops and the board's watchdog turns both off.
+    reg turn;
+    always @(posedge clk) if (rst) begin wdt_kick <= 1'b0; turn <= 1'b0; end
+        else if (done[turn]) begin wdt_kick <= !wdt_kick; turn <= !turn; end
+endmodule

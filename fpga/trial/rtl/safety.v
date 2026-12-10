@@ -5,6 +5,10 @@
 //   RUN   the current targets are the ones asked for.
 //   RAMP  the link is lost: both targets step towards zero, RAMP_STEP each PWM period. At zero -> OFF.
 //         If that has not happened within RAMP_MAX periods -> OFF anyway.
+//         EXCEPT while "fast" is high (2026-12-10): the motor is turning faster than the battery can hold by itself
+//         (field weakening is at work). Switching off then lets the motor's voltage push current back through the
+//         MOSFETs' diodes, unasked. So the targets asked for are still followed (the caller asks for braking), the
+//         ramp's clock does not run, and the ramp to zero starts when "fast" has gone.
 //
 // The link counts as lost when logic_present is low (the logic side has no power: seen at once), or when no
 // heartbeat has arrived for TIMEOUT periods (something has crashed but still has power).
@@ -23,6 +27,7 @@ module safety #(
     input  wire               heartbeat,       // one clock: a heartbeat message arrived
     input  wire               logic_present,
     input  wire               run_req, clear_fault,
+    input  wire               fast,            // too fast to switch off safely (above)
     input  wire               sense_bad,       // A + B + C is far from zero (worked out in the top level)
     input  wire signed [15:0] ia, ib, ic,
     input  wire signed [15:0] id_cmd, iq_cmd,
@@ -85,9 +90,12 @@ module safety #(
                         else if (!run_req) state <= RAMP;
                     end
                     RAMP: begin
-                        id_ref <= id_next; iq_ref <= iq_next;
-                        if (!ramp_end) ramping <= ramping + 1'b1;
-                        if (at_zero || ramp_end) state <= OFF;
+                        if (fast) begin id_ref <= id_cmd; iq_ref <= iq_cmd; end
+                        else begin
+                            id_ref <= id_next; iq_ref <= iq_next;
+                            if (!ramp_end) ramping <= ramping + 1'b1;
+                            if (at_zero || ramp_end) state <= OFF;
+                        end
                     end
                     default: state <= OFF;
                 endcase
