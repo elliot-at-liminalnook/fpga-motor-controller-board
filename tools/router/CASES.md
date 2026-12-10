@@ -3,7 +3,7 @@
 Written by `python3 tools/router/cases.py` on every full run; do not edit by hand.
 
 184 small boards, each with an answer worked out by hand and checked twice: by the router's own count and by
-KiCad's rule check on the board it laid. The whole list runs in about 150 seconds.
+KiCad's rule check on the board it laid. The whole list runs in about 140 seconds.
 
 **183 pass, 0 fail, 1 open fault.** An open fault is a case the
 router is known to get wrong and that is not yet fixed; it stays in the list so that it is not forgotten.

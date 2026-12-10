@@ -1753,29 +1753,49 @@ class Negotiator:
                 live = {n: len(self.conflicts(n)) for n in live}
             kept = [n for n in self.routes if n not in off]
             put, back, changes = [], [], []
-            for net in sorted(off, key=lambda n: (n not in self.protect, self._span(nets[n]))):
-                if failed.get(net):
-                    back.append(net)                         # (a net with no path is not this step's business)
-                    continue
-                was = dict(self.routes)
-                if self._push_in(nets, net, kept, failed) or self._pack(nets, net, kept, failed):
-                    kept.append(net)
-                    put.append(net)
-                    changes.append({n: old for n, old in was.items() if self.routes[n] is not old})
-                else:
-                    back.append(net)
-            for net in back:
-                self._halo(self.routes[net], net, +1)
             # KEEPING ITS WORD (2026-12-09). A net was put in while the nets still to be tried, and those that then
             # went back, were off the board: nothing kept it, or the neighbours moved for it, out of the room they go
             # back to. So a net "put in clear" could be in conflict again the moment the rest went back, and a net
             # that had been clear could be in conflict for the first time (cases.py, packing_keeps_its_word_10_of_7
-            # and _5_of_4; on the channel board each packing was followed by 12 to 27 MORE nets in conflict in the
-            # next round, seven times out of seven). Now the result is checked with every net back in place, and
-            # while it is worse anywhere, the last net put in is taken out again, with all it moved, last first.
-            # After this no net is in conflict that was not before, and none of those reported as put in is.
-            # What it costs: a net put in rightly is taken out too if one put in after it was not.
+            # and _5_of_4; on the channel board 10 of 13 nets put in were in conflict again and 6 clear nets were
+            # put in conflict, and each packing was followed by 12 to 27 MORE nets in conflict in the next round).
+            # Now each net put in is looked at with every net that is still off laid back where it was. If the
+            # newcomer, or a net put in before it, is then in conflict, or any net that was clear before the packing,
+            # the newcomer is taken out again with all it moved, and goes back as it was.
+            # What it costs: a net is refused for crossing the old place of one that is itself put in later.
             before = set(clashing)
+            order = sorted(off, key=lambda n: (n not in self.protect, self._span(nets[n])))
+            for net in order:
+                if failed.get(net):
+                    back.append(net)                         # (a net with no path is not this step's business)
+                    continue
+                was = dict(self.routes)
+                if not (self._push_in(nets, net, kept, failed) or self._pack(nets, net, kept, failed)):
+                    back.append(net)
+                    continue
+                rest = [n for n in off if n != net and n not in put]
+                for n in rest:
+                    self._halo(self.routes[n], n, +1)
+                now = {n for n in self.routes if self.conflicts(n)}
+                for n in rest:
+                    self._halo(self.routes[n], n, -1)
+                if (now - before) or (now & (set(put) | {net})):
+                    for n, old in was.items():               # as it was: the newcomer off, what it moved back
+                        if self.routes[n] is not old:
+                            self._halo(self.routes[n], n, -1)
+                            self.routes[n] = old
+                            if n != net:
+                                self._halo(old, n, +1)
+                    back.append(net)
+                    self.pack_undone += 1
+                else:
+                    kept.append(net)
+                    put.append(net)
+                    changes.append({n: old for n, old in was.items() if self.routes[n] is not old})
+            for net in back:
+                self._halo(self.routes[net], net, +1)
+            # ... and once more with every net back, in case the above let something through: then the last put in
+            # is taken out, last first, until nothing is worse than before the packing.
             while put:
                 now = {n for n in self.routes if self.conflicts(n)}
                 if not (now - before) and not (now & set(put)):
