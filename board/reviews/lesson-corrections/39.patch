@@ -1,0 +1,128 @@
+--- a/sim/18_can/run.py
++++ b/sim/18_can/run.py
+@@ -17,8 +17,8 @@
+ voltage. "The far side" is the cable's side of the isolator; it is powered by the cable's own 5 V.
+ 
+ WHAT IS SIMULATED (ngspice):
+-  bus    the driver as the WEAKEST chip the datasheet allows (below), 5 m of cable as a 120 ohm delay line, a second
+-         node at the far end, and two, one or no end-of-bus resistors: levels, and how fast the bus lets go.
++  bus    the driver as ONE chip the datasheet allows (below; not the weakest), 5 m of cable as a 120 ohm delay line, a
++         second node at the far end, and two, one or no end-of-bus resistors: levels, and how fast the bus lets go.
+   stop   the stop line: the resistors and the diode drawn, the far-side Schmitt inverter, the isolator as its
+          datasheet's truth table with its power-loss rule, and the NOR gate, each with its thresholds. Cases: the
+          truth table; the cable pulled out while running; the cable's 5 V rising slowly with the stop wire low; the
+@@ -32,9 +32,15 @@
+   BK3 = TI TLV62569, SLVSDG1C (its PG pin is on RUN)    for the circuit as it was:  ZEN = onsemi BZX84C
+ 
+ THE MODELS:
+-  The CAN driver. TI gives no open model. The datasheet promises (CAN p6) at least 1.5 V between the wires into
+-    50 ohm and at least 1.4 V into 45 ohm. One voltage behind one resistance meets exactly those two rows: 4.2 V behind
+-    90 ohm (45 ohm in each wire). That is "the weakest chip". Each node also loads the bus: 45 kohm from each wire to
++  The CAN driver. TI gives no open model. The datasheet promises (CAN p6) at least 1.5 V between the wires for ANY
++    load from 50 to 65 ohm, at least 1.4 V from 45 to 70 ohm, and at least 1.5 V into 2240 ohm. Each row is a RANGE
++    of loads, not one point. The simulated driver is 4.2 V behind 90 ohm (45 ohm in each wire), which gives exactly
++    1.5 V into 50 ohm and 1.4 V into 45 ohm: it meets every row, so it is a chip the datasheet allows, but NOT the
++    weakest. It gives 1.68 V into the bus's 60 ohm, where the datasheet promises only 1.5 V. The weakest chip is the
++    datasheet's floor, VOD_FLOOR = 1.5 V, at 60 ohm and (if the level does not fall as the load gets lighter, which
++    no row says outright) at 120 ohm and with no resistor too. It is checked by hand, not simulated: a source with
++    no resistance behind it would ring on the one-resistor bus, which no real chip does.
++    Each node also loads the bus: 45 kohm from each wire to
+     2.5 V and 90 kohm between them at most (p7), 20 pF each wire, 10 pF between (p7), 5 pF for the diodes (ESD p6).
+   A receiver reads dominant above 0.9 V and recessive below 0.5 V between the wires (CAN p7).
+   The isolator (ISO p29 table 7-2): an output follows its input while the input's side has power; when that side has
+@@ -126,6 +132,7 @@
+ 
+ # ---------------------------------------------------------------- datasheet figures
+ VOD_50, VOD_45 = 1.5, 1.4                                 # V at least, into 50 and 45 ohm: CAN p6
++VOD_FLOOR = 1.5                                           # V: the least promised anywhere from 50 to 65 ohm, and at 2240 ohm: CAN p6
+ CANH_DOM, CANL_DOM = (2.75, 4.5), (0.5, 2.25)             # V: CAN p6
+ V_DOM, V_REC = 0.9, 0.5                                   # V: receiver, CAN p7
+ RIN, RID, CI, CID = 45e3, 90e3, 20e-12, 10e-12            # at most: CAN p7
+@@ -204,8 +211,9 @@
+                     ["v(txd)", "v(h1)", "v(l1)", "v(d1)", "v(d2)"], tend, 0.5e-9)
+ 
+ 
+-print("1. Bus levels and edges: the weakest driver the datasheet allows, 5 m of cable, a second node at the far end")
+-note(f"the weakest driver: {VOD_50} V into 50 ohm and {VOD_45} V into 45 ohm (CAN p6) are met exactly by {VOC:.1f} V behind {RS:.0f} ohm")
++print("1. Bus levels and edges: one driver the datasheet allows, 5 m of cable, a second node at the far end; the weakest by hand")
++note(f"the simulated driver: {VOD_50} V into 50 ohm and {VOD_45} V into 45 ohm (CAN p6) are met exactly by {VOC:.1f} V behind {RS:.0f} ohm. "
++     f"It is one allowed chip, not the weakest: the datasheet promises only {VOD_FLOOR} V for every load from 50 to 65 ohm")
+ both, one, none = bus("bus_both", True, True, 4e-6), bus("bus_one", True, False, 4e-6), bus("bus_none", False, False, 40e-6)
+ node_r = 1 / (1 / RID + 1 / (2 * RIN))                                    # ohm between the wires, one node
+ for name, run, rterm in (("both end-of-bus resistors (60 ohm)", both, R_TERM / 2), ("one (120 ohm)", one, R_TERM), ("none", none, None)):
+@@ -213,27 +221,30 @@
+     hand = VOC * load / (load + RS)
+     sim = at(run, "d2", T_REC - 20e-9)
+     h, l = at(run, "h1", T_REC - 20e-9), at(run, "l1", T_REC - 20e-9)
+-    good = close(sim, hand, 0.02) and sim >= V_DOM
++    good = close(sim, hand, 0.02) and sim >= V_DOM and VOD_FLOOR >= V_DOM
+     if rterm == R_TERM / 2:
+         good &= CANH_DOM[0] <= h <= CANH_DOM[1] and CANL_DOM[0] <= l <= CANL_DOM[1] and sim >= 1.5
+     report(good, f"dominant, {name}: by hand {VOC:.1f} V x {load:.0f} / ({load:.0f} + {RS:.0f}) = {hand:.2f} V between the wires; simulated {sim:.2f} V (within 2 %), CANH {h:.2f} V, CANL {l:.2f} V. "
+-           f"A receiver needs {V_DOM} V" + ("; the standard's 1.5 V and the datasheet's ranges for each wire are met" if rterm == R_TERM / 2 else ""))
++           f"The WEAKEST chip the datasheet allows gives {VOD_FLOOR} V here (CAN p6" + ("" if rterm == R_TERM / 2 else "; no row covers this load, so this assumes the level does not fall as the load gets lighter")
++           + f"). A receiver needs {V_DOM} V" + ("; the standard's 1.5 V and the datasheet's ranges for each wire are met" if rterm == R_TERM / 2 else ""))
+ rec = at(both, "d2", 3.9e-6)
+ report(abs(rec) < 0.012, f"recessive, both resistors: {rec * 1e3:.1f} mV between the wires (a receiver needs under {V_REC * 1e3:.0f} mV; the chip itself is allowed -120 to 12 mV, CAN p6)")
+ c_all = TD / CABLE_Z + 2 * ((CI + C_ESD) / 2 + CID)
+ tau = c_all * node_r / 2
+ v0 = at(none, "d2", T_REC - 20e-9)
+ t_none_hand = tau * math.log(v0 / V_REC)
++t_none_floor = tau * math.log(VOD_FLOOR / V_REC)                          # s: the weakest chip starts lower, so lets go sooner
+ t_let_go = {k: first(r, "d2", V_REC, after=T_REC, falling=True) - T_REC for k, r in (("both", both), ("one", one), ("none", none))}
+ report(close(t_let_go["both"], TD, 0.3) and t_let_go["both"] < 0.1 * par["NBT"] * TQ,
+        f"letting go, both resistors: the far end is under {V_REC} V {t_let_go['both'] * 1e9:.0f} ns after the driver lets go; by hand that is the cable's own delay, {TD * 1e9:.0f} ns (within 30 %)")
+ report(t_let_go["one"] < 0.1 * par["NBT"] * TQ,
+        f"letting go, ONE resistor (the jumper fitted on this board only, the far end open): {t_let_go['one'] * 1e9:.0f} ns; the edge bounces off the open end once. Under a tenth of a "
+        f"{par['NBT'] * TQ * 1e9:.0f} ns bit on this 5 m cable: works, but the levels are {at(one, 'd2', T_REC - 20e-9):.1f} V, not the standard's")
+-report(close(t_let_go["none"], t_none_hand, 0.15) and t_let_go["none"] > par["NBT"] * TQ,
++report(close(t_let_go["none"], t_none_hand, 0.15) and t_let_go["none"] > par["NBT"] * TQ and t_none_floor > par["NBT"] * TQ,
+        f"letting go, NO resistor: only the nodes' own {node_r / 2e3:.1f} kohm pulls the wires together, against {c_all * 1e12:.0f} pF of cable and pins: by hand {tau * 1e6:.1f} us x ln({v0:.1f} / {V_REC}) = "
+        f"{t_none_hand * 1e6:.1f} us; simulated {t_let_go['none'] * 1e6:.1f} us (within 15 %). That is {t_let_go['none'] / (par['NBT'] * TQ):.0f} bit times: A BUS WITH NO END RESISTOR DOES NOT WORK, "
+-       f"as expected. This line passes when the simulation shows that; the jumper must be fitted on the last board")
++       f"as expected. The weakest chip starts from {VOD_FLOOR} V: by hand {tau * 1e6:.1f} us x ln({VOD_FLOOR} / {V_REC}) = {t_none_floor * 1e6:.1f} us, "
++       f"{t_none_floor / (par['NBT'] * TQ):.0f} bit times, the same verdict. This line passes when the simulation and that hand figure show it; the jumper must be fitted on the last board")
+ t_rise = first(both, "d2", V_DOM, after=T_DOM) - T_DOM
+ note(f"going dominant, both resistors: the far end passes {V_DOM} V {t_rise * 1e9:.0f} ns after the driver starts (cable {TD * 1e9:.0f} ns and the 5 ns edge)")
+ 
+@@ -489,7 +500,7 @@
+     k = r["t"] < 4e-6
+     ax.plot(r["t"][k] * 1e6, r["d2"][k], label=lab)
+ ax.axhline(V_DOM, color="grey", linestyle=":"); ax.axhline(V_REC, color="grey", linestyle=":")
+-ax.set_title("Voltage between the bus wires at the far end, weakest driver", fontsize=9); ax.set_xlabel("time, us"); ax.set_ylabel("V"); ax.legend(fontsize=7); ax.grid(alpha=0.3)
++ax.set_title("Voltage between the bus wires at the far end, one allowed driver (4.2 V behind 90 ohm)", fontsize=9); ax.set_xlabel("time, us"); ax.set_ylabel("V"); ax.legend(fontsize=7); ax.grid(alpha=0.3)
+ ax = axes[0][1]
+ ax.plot(none["t"] * 1e6, none["d2"]); ax.axhline(V_REC, color="grey", linestyle=":")
+ ax.set_title("No end resistor: the bus takes many bit times to let go", fontsize=9); ax.set_xlabel("time, us"); ax.set_ylabel("V"); ax.grid(alpha=0.3)
+--- a/sim/18_can/README.md
++++ b/sim/18_can/README.md
+@@ -41,14 +41,23 @@
+ Hand figure against simulated figure, with the tolerance, is in each
+ line the script prints.
+ 
+-- **Bus levels**, with the weakest driver the datasheet allows (4.2 V
+-  behind 90 Ω, worked out from two datasheet rows): 1.68 V between the
+-  wires with both end resistors, 2.39 V with one, 4.18 V with none. A
+-  receiver needs 0.9 V.
++- **Bus levels.** The simulated driver is 4.2 V behind 90 Ω, worked
++  out so that it gives exactly the datasheet's least into 50 Ω (1.5 V)
++  and into 45 Ω (1.4 V). It gives 1.68 V between the wires with both
++  end resistors, 2.39 V with one, 4.18 V with none. That is one chip
++  the datasheet allows, **not the weakest**: the datasheet's rows each
++  cover a range of loads, and for any load from 50 to 65 Ω it promises
++  only 1.5 V. So the weakest allowed chip gives 1.5 V on a bus with
++  both resistors. With one resistor or none no row covers the load;
++  taking the level as not falling when the load gets lighter, the
++  weakest is 1.5 V there too. A receiver needs 0.9 V, so the bus works
++  either way, with 0.6 V to spare at the weakest, not 0.78 V.
+ - **Letting go.** With both resistors the bus is recessive 32 ns after
+   the driver lets go. With one resistor, 35 ns. With none it takes
+-  12 µs, twelve bit times: a bus with no end resistor does not work,
+-  and the jumper must be fitted on the last board.
++  12 µs from the simulated driver's 4.18 V, twelve bit times, and about
++  6.3 µs from the weakest chip's 1.5 V, six bit times: either way a bus
++  with no end resistor does not work, and the jumper must be fitted on
++  the last board.
+ - **Timing at 1 Mbit/s.** One board's loop, from FPGA pin out and back
+   to FPGA logic, is 314 ns at the most. That counts the slower edge at
+   the FPGA's pin: 1 kΩ into 8 pF falling to 0.8 V takes 11.3 ns, rising
