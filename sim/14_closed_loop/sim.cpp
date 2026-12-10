@@ -52,7 +52,10 @@ struct Solver {
     std::vector<Res> res; std::vector<Cap> cap; std::vector<Ind> ind; std::vector<Src> src; std::vector<Sw> sw; std::vector<Dio> dio;
     int nn = 0, N = 0;
     std::vector<double> x, rhs;
-    struct LU { std::vector<double> a; std::vector<int> p; };
+    // ls/lr/lv and us/uc/uv/ud: where the factors are not zero, column by column below the diagonal and row by row
+    // above it (2026-12-10, for lesson 22's many runs). Most of the matrix is zero, and a term that is exactly zero
+    // changes no sum, so leaving those out gives the same numbers about three times as fast.
+    struct LU { std::vector<double> a; std::vector<int> p; std::vector<int> ls, lr, us, uc; std::vector<double> lv, uv, ud; };
     std::unordered_map<uint64_t, LU> cache;
     long factorings = 0, resolves = 0, stuck = 0;
 
@@ -107,6 +110,15 @@ struct Solver {
                 for (int k = c + 1; k < N; k++) rr[k] -= m2 * cc[k];
             }
         }
+        f.ls.assign(N + 1, 0); f.us.assign(N + 1, 0); f.ud.resize(N);
+        for (int c = 0; c < N; c++) {
+            for (int r = c + 1; r < N; r++) if (f.a[(size_t)r * N + c] != 0) { f.lr.push_back(r); f.lv.push_back(f.a[(size_t)r * N + c]); }
+            f.ls[c + 1] = (int)f.lr.size();
+        }
+        for (int r = 0; r < N; r++) {
+            for (int k = r + 1; k < N; k++) if (f.a[(size_t)r * N + k] != 0) { f.uc.push_back(k); f.uv.push_back(f.a[(size_t)r * N + k]); }
+            f.us[r + 1] = (int)f.uc.size(); f.ud[r] = f.a[(size_t)r * N + r];
+        }
         factorings++;
         return f;
     }
@@ -119,14 +131,15 @@ struct Solver {
         const LU& f = factors(mask());
         x = rhs;
         for (int c = 0; c < N; c++) if (f.p[c] != c) std::swap(x[c], x[f.p[c]]);      // every row exchange first: whole rows were exchanged
+        const int* lr = f.lr.data(); const double* lv = f.lv.data(); const int* uc = f.uc.data(); const double* uv = f.uv.data();
         for (int c = 0; c < N; c++) {
             double xc = x[c];
-            if (xc != 0) for (int r = c + 1; r < N; r++) x[r] -= f.a[(size_t)r * N + c] * xc;
+            if (xc != 0) for (int j = f.ls[c], e = f.ls[c + 1]; j < e; j++) x[lr[j]] -= lv[j] * xc;
         }
         for (int r = N - 1; r >= 0; r--) {
-            const double* rr = &f.a[(size_t)r * N]; double s = x[r];
-            for (int k = r + 1; k < N; k++) s -= rr[k] * x[k];
-            x[r] = s / rr[r];
+            double s = x[r];
+            for (int j = f.us[r], e = f.us[r + 1]; j < e; j++) s -= uv[j] * x[uc[j]];
+            x[r] = s / f.ud[r];
         }
     }
     void step() {
@@ -159,8 +172,37 @@ struct Board {
     Sig ana(const std::string& n) { return {3, s.node(n)}; }
     bool read(Sig g) const { return g.kind == 0 ? false : g.kind == 1 ? true : g.kind == 2 ? d[g.idx] != 0 : s.v(g.idx) > RAIL / 2; }
 
+    // ---- PARTS THAT ARE NOT PERFECT (lesson 22, sim/22_tolerances; its README has each figure's datasheet page).
+    // A scenario with no "X" line leaves all of this off, and every sum below is then the one it was before.
+    struct Tol {
+        bool on = false;                       // this run's parts have errors
+        double amp_sigma = 0;                  // V at an amplifier's inputs, a new value every clock: its noise density x sqrt(18 MHz)
+        double adc_sigma = 0;                  // converter steps, rms, a new value every reading
+        double ecc[2] = {0, 0}, ecc_at[2] = {0, 0}, edge[2] = {0, 0};   // encoders: once-a-turn error (rad) and where it is zero (rad); each edge out of place by up to this many counts
+        uint64_t seed = 1, st[4] = {0, 0, 0, 0}; bool spare_ok = false; double spare = 0;
+        void start() { uint64_t z = seed; for (auto& w : st) { z += 0x9e3779b97f4a7c15ull; uint64_t y = z; y = (y ^ (y >> 30)) * 0xbf58476d1ce4e5b9ull; y = (y ^ (y >> 27)) * 0x94d049bb133111ebull; w = y ^ (y >> 31); } }
+        uint64_t next() {                      // xoshiro256**: the same numbers for the same seed, on any machine
+            auto rotl = [](uint64_t v, int k) { return (v << k) | (v >> (64 - k)); };
+            uint64_t r = rotl(st[1] * 5, 7) * 9, u = st[1] << 17;
+            st[2] ^= st[0]; st[3] ^= st[1]; st[1] ^= st[2]; st[0] ^= st[3]; st[2] ^= u; st[3] = rotl(st[3], 45);
+            return r;
+        }
+        double uniform() { return ((next() >> 11) + 0.5) / 9007199254740992.0; }
+        double gauss() {                       // Box and Muller's two at a time
+            if (spare_ok) { spare_ok = false; return spare; }
+            double r = std::sqrt(-2 * std::log(uniform())), a = 2 * PI * uniform();
+            spare = r * std::sin(a); spare_ok = true;
+            return r * std::cos(a);
+        }
+        static double place(uint64_t edge, uint64_t which) {       // -1 .. 1, always the same for the same edge of the same encoder
+            uint64_t y = edge * 0x9e3779b97f4a7c15ull + which * 0xd1b54a32d192ed03ull + 0x94d049bb133111ebull;
+            y = (y ^ (y >> 30)) * 0xbf58476d1ce4e5b9ull; y = (y ^ (y >> 27)) * 0x94d049bb133111ebull; y ^= y >> 31;
+            return (double)(y >> 11) / 4503599627370496.0 - 1.0;
+        }
+    } tol;
     // ---- plain parts
-    void R(const std::string&, const std::string& a, const std::string& b, double ohm) { s.res.push_back({s.node(a), s.node(b), 1 / ohm}); }
+    std::map<std::string, int> rindex;                            // a resistor's reference -> where it is in the solver (lesson 22 gives each its own error)
+    void R(const std::string& ref, const std::string& a, const std::string& b, double ohm) { rindex[ref] = (int)s.res.size(); s.res.push_back({s.node(a), s.node(b), 1 / ohm}); }
     void C(const std::string&, const std::string& a, const std::string& b, double f) { s.cap.push_back({s.node(a), s.node(b), f / H, 0}); }
     void Cesr(const std::string& n, const std::string& a, const std::string& b, double f, double esr) { R(n, a, n + "#", esr); C(n, n + "#", b, f); }
     int L(const std::string&, const std::string& a, const std::string& b, double h) { s.ind.push_back({s.node(a), s.node(b), H / h, 0}); return (int)s.ind.size() - 1; }
@@ -168,16 +210,22 @@ struct Board {
     int SW(const std::string& a, const std::string& b, double ohm) { s.sw.push_back({s.node(a), s.node(b), 1 / ohm, false}); return (int)s.sw.size() - 1; }
 
     // ---- MOSFETs: a switch from drain to source, and the diode every MOSFET has from source to drain
-    struct Fet { std::string ref, gate; int sw, drain, source; };
+    // A gate net's state (on or off, set by the gate driver) is kept by number: looking each up by name every clock
+    // took a third of the run's time (2026-12-10). The logic is the same.
+    struct Fet { std::string ref, gate; int sw, drain, source, g; };
     std::vector<Fet> fets;
-    std::map<std::string, char> gate;                             // gate net -> on or off, set by the gate driver
+    std::map<std::string, int> gindex; std::vector<char> gate;    // gate net -> its number; number -> on or off
+    int gnet(const std::string& n) { auto it = gindex.find(n); if (it != gindex.end()) return it->second; gindex[n] = (int)gate.size(); gate.push_back(0); return (int)gate.size() - 1; }
     void fet(const std::string& ref, const std::string& g, const std::string& dr, const std::string& so) {
-        fets.push_back({ref, g, SW(dr, so, FET_RON), s.node(dr), s.node(so)});
+        fets.push_back({ref, g, SW(dr, so, FET_RON), s.node(dr), s.node(so), gnet(g)});
         s.dio.push_back({s.node(so), s.node(dr), FET_DIODE_V, 1 / FET_DIODE_R, false});
-        gate[g] = 0;
     }
     // ---- current amplifier (INA240): output = middle of its two reference pins + gain x (IN+ - IN-), one pole, slew limit, rails
-    struct Amp { int out, inp, inn, r1, r2, vs; };
+    // Its errors (lesson 22; all zero unless the scenario says): vos, V at its inputs; gain, a fraction; div, a fraction: its
+    // two reference resistors not alike; cm_dc, V at the inputs per V of both inputs together away from 12 V; cm_ac, the
+    // same per V/s of change (s). y and cm are the output's two parts, kept apart so that the slew limit, which is for
+    // the wanted signal, does not clip the short pulse a switching edge leaves.
+    struct Amp { int out, inp, inn, r1, r2, vs; double vos = 0, gain = 0, div = 0, cm_dc = 0, cm_ac = 0, y = 0, cm = 0, vcm_was = 0; bool begun = false; };
     std::vector<Amp> amps;
     void amp(const std::string& ref, const std::string& out, const std::string& inp, const std::string& inn, const std::string& r1, const std::string& r2, const std::string& vs) {
         amps.push_back({V(ref, out, "GND", RAIL / 2), s.node(inp), s.node(inn), s.node(r1), s.node(r2), s.node(vs)});
@@ -187,9 +235,11 @@ struct Board {
     std::vector<Sw66> sw66s;
     void sw66(const std::string&, const std::string& a, const std::string& b, const std::string& ctrl) { sw66s.push_back({SW(a, b, SW_RON), s.node(ctrl)}); }
     // ---- comparator (LM339LV): its output pulls low while IN+ is below IN-, after its delay
-    struct Cmp { int sw, inp, inn; std::deque<char> line; };
+    struct Cmp { int sw, inp, inn; std::deque<char> line; double vos = 0; };          // vos: V added to IN+ (lesson 22)
     std::vector<Cmp> cmps;
-    void cmp(const std::string&, const std::string& out, const std::string& inp, const std::string& inn) {
+    std::map<std::string, int> cindex;
+    void cmp(const std::string& ref, const std::string& out, const std::string& inp, const std::string& inn) {
+        cindex[ref] = (int)cmps.size();
         cmps.push_back({SW(out, "GND", CMP_RON), s.node(inp), s.node(inn), std::deque<char>((size_t)std::lround(CMP_DELAY / H), 0)});
     }
     // ---- logic
@@ -227,10 +277,11 @@ struct Board {
         combinational();
     }
     // ---- gate driver (DRV8353, six-command mode, its reset state). SLVSDY6A p30 table 1.
-    struct Drv { Sig en; int nfault; std::array<Sig, 6> in; std::array<std::string, 6> g; double awake; std::deque<std::array<char, 6>> line; std::array<int, 6> off_for; };
+    struct Drv { Sig en; int nfault; std::array<Sig, 6> in; std::array<int, 6> g; double awake; std::deque<std::array<char, 6>> line; std::array<int, 6> off_for; };
     std::vector<Drv> drvs;
     void drv(const std::string&, Sig en, const std::string& nfault, std::array<Sig, 6> in, std::array<std::string, 6> g) {
-        drvs.push_back({en, dnet(nfault), in, g, 0, std::deque<std::array<char, 6>>((size_t)std::lround(DRV_TPD / H), std::array<char, 6>{}), {}});
+        std::array<int, 6> gi; for (int k = 0; k < 6; k++) gi[k] = gnet(g[k]);
+        drvs.push_back({en, dnet(nfault), in, gi, 0, std::deque<std::array<char, 6>>((size_t)std::lround(DRV_TPD / H), std::array<char, 6>{}), {}});
         drvs.back().off_for.fill(1000);
     }
     void drivers() {
@@ -255,7 +306,7 @@ struct Board {
             }
             for (int k = 0; k < 6; k++) v.off_for[k] = gate[v.g[k]] ? 0 : v.off_for[k] + 1;
         }
-        for (auto& f : fets) s.sw[f.sw].on = gate[f.gate];
+        for (auto& f : fets) s.sw[f.sw].on = gate[f.g];
     }
     // ---- converter (ADS7038). SBAS979C: frames p23 and p26, registers p30 to p37. What is modelled is what the
     // FPGA's link uses: register writes, on-the-fly input selection, sampling on the rising chip select, a 12-bit
@@ -264,6 +315,7 @@ struct Board {
         std::string ref; Sig sclk, cs, sdi; int sdo, avdd; std::array<int, 8> ain; std::array<bool, 8> wired; std::array<int, 8> gsw, gsrc;
         uint8_t reg[256] = {0}; bool cs_was = true, sclk_was = false, bit = false; uint32_t in = 0; int nbits = 0, pos = 0, mux = 0, result = 0;
         long samples = 0, writes = 0, bad_outputs = 0;
+        double off = 0, gain = 0, inl1 = 0, inl2 = 0;                 // lesson 22: steps; a fraction; steps of a bow over the whole range, and of an S
     };
     std::vector<Adc> adcs;
     void adc(const std::string& ref, Sig sclk, Sig cs, Sig sdi, const std::string& sdo, const std::string& avdd, std::array<std::string, 8> ain) {
@@ -290,6 +342,10 @@ struct Board {
                 else if ((a.reg[0x10] & 3) == 2 && a.nbits >= 5) { uint32_t first = a.in >> (a.nbits - 5); if (first & 0x10) a.mux = first & 7; }
                 double full = s.v(a.avdd), vin = (a.reg[0x05] >> a.mux) & 1 ? 0.0 : s.v(a.ain[a.mux]);
                 long code = full > 0 ? (long)std::floor(vin / full * 4096.0) : 0;
+                if (tol.on && full > 0) {                              // the same, with this converter's errors: all in steps of its output
+                    double u = vin / full;
+                    code = (long)std::floor(u * 4096.0 * (1 + a.gain) + a.off + a.inl1 * std::sin(PI * u) + a.inl2 * std::sin(2 * PI * u) + (tol.adc_sigma > 0 ? tol.adc_sigma * tol.gauss() : 0.0));
+                }
                 a.result = (int)(code < 0 ? 0 : code > 4095 ? 4095 : code);
                 a.samples++;
             }
@@ -306,14 +362,27 @@ struct Board {
     // ---- the analog chips, from the node voltages of the step before
     void analog_chips() {
         double tau = 1 / (2 * PI * AMP_BW), k = 1 - std::exp(-H / tau), slew = AMP_SLEW * H;
-        for (auto& a : amps) {
+        if (!tol.on) for (auto& a : amps) {
             double vs = s.v(a.vs), want = (s.v(a.r1) + s.v(a.r2)) / 2 + AMP_GAIN * (s.v(a.inp) - s.v(a.inn));
             want = want > vs - AMP_TOP ? vs - AMP_TOP : want < 0.001 ? 0.001 : want;
             double& out = s.src[a.out].v; double step = (want - out) * k;
             out += step > slew ? slew : step < -slew ? -slew : step;
         }
+        else for (auto& a : amps) {                                   // the same amplifier with its errors (lesson 22)
+            double vs = s.v(a.vs), vcm = s.v(a.inp);
+            if (!a.begun) { a.begun = true; a.y = s.src[a.out].v; a.vcm_was = vcm; }
+            double vin = s.v(a.inp) - s.v(a.inn) + a.vos + a.cm_dc * (vcm - 12.0) + (tol.amp_sigma > 0 ? tol.amp_sigma * tol.gauss() : 0.0);
+            double want = (s.v(a.r1) + s.v(a.r2)) / 2 * (1 + a.div) + AMP_GAIN * (1 + a.gain) * vin;
+            want = want > vs - AMP_TOP ? vs - AMP_TOP : want < 0.001 ? 0.001 : want;
+            double step = (want - a.y) * k;
+            a.y += step > slew ? slew : step < -slew ? -slew : step;
+            // a switching edge: both inputs jump together, and a little of that comes through as a pulse of fixed area
+            a.cm += (AMP_GAIN * a.cm_ac * (vcm - a.vcm_was) / H - a.cm) * k; a.vcm_was = vcm;
+            double out = a.y + a.cm;
+            s.src[a.out].v = out > vs - AMP_TOP ? vs - AMP_TOP : out < 0.001 ? 0.001 : out;
+        }
         for (auto& w : sw66s) { double c = s.v(w.ctrl); if (c > SW_ON * RAIL) s.sw[w.sw].on = true; else if (c < SW_OFF * RAIL) s.sw[w.sw].on = false; }
-        for (auto& c : cmps) { c.line.push_back(s.v(c.inp) < s.v(c.inn)); s.sw[c.sw].on = c.line.front(); c.line.pop_front(); }
+        for (auto& c : cmps) { c.line.push_back(tol.on ? s.v(c.inp) + c.vos < s.v(c.inn) : s.v(c.inp) < s.v(c.inn)); s.sw[c.sw].on = c.line.front(); c.line.pop_front(); }
     }
     // ---- the motors (the rig)
     struct Motor {
@@ -383,21 +452,47 @@ int main(int argc, char** argv) {
                 double v; ls >> key >> v; bool done = false;
                 if (key == "battery") { for (auto& s : b.s.src) if (s.a == b.s.node("BATT")) { s.v = v; done = true; } }
                 else if (key == "supply_r") { for (auto& r : b.s.res) if ((r.a == b.s.node("BATT") && r.b == b.s.node("LEAD")) || (r.b == b.s.node("BATT") && r.a == b.s.node("LEAD"))) { r.g = 1 / v; done = true; } }
+                else if (key == "rail") { for (auto& s : b.s.src) if (s.a == b.s.node("+3V3")) { s.v = v; done = true; } }      // the 3.3 V rail's real voltage (lesson 22)
                 if (!done) { fprintf(stderr, "unknown rig figure %s\n", key.c_str()); return 2; }
+            } else if (kind == "X") {
+                // a part's error (lesson 22): "X r REF factor", "X amp N what value", "X adc REF what value", "X cmp REF.N value",
+                // "X enc CHANNEL what value", "X amp_noise V", "X adc_noise steps", "X seed N", "X on 1" (errors on, all zero)
+                std::string what, name; double v = 0; ls >> key; bool done = true;
+                b.tol.on = true;
+                if (key == "r") { ls >> name >> v; auto it = b.rindex.find(name); if (it == b.rindex.end()) done = false; else b.s.res[it->second].g /= v; }
+                else if (key == "amp") {
+                    size_t k; ls >> k >> what >> v; if (k >= b.amps.size()) done = false; else { Board::Amp& a = b.amps[k];
+                    if (what == "vos") a.vos = v; else if (what == "gain") a.gain = v; else if (what == "div") a.div = v; else if (what == "cm_dc") a.cm_dc = v; else if (what == "cm_ac") a.cm_ac = v; else done = false; }
+                } else if (key == "adc") {
+                    ls >> name >> what >> v; done = false;
+                    for (auto& a : b.adcs) if (a.ref == name) { done = true; if (what == "off") a.off = v; else if (what == "gain") a.gain = v; else if (what == "inl1") a.inl1 = v; else if (what == "inl2") a.inl2 = v; else done = false; }
+                } else if (key == "cmp") { ls >> name >> v; auto it = b.cindex.find(name); if (it == b.cindex.end()) done = false; else b.cmps[it->second].vos = v; }
+                else if (key == "enc") {
+                    int ch; ls >> ch >> what >> v; if (ch < 1 || ch > 2) done = false;
+                    else if (what == "ecc") b.tol.ecc[ch - 1] = v; else if (what == "ecc_at") b.tol.ecc_at[ch - 1] = v; else if (what == "edge") b.tol.edge[ch - 1] = v; else done = false;
+                } else if (key == "amp_noise") { ls >> v; b.tol.amp_sigma = v * std::sqrt(CLK / 2); }
+                else if (key == "adc_noise") { ls >> v; b.tol.adc_sigma = v; }
+                else if (key == "seed") { ls >> v; b.tol.seed = (uint64_t)v; }
+                else if (key == "on") ls >> v;
+                else done = false;
+                if (!done) { fprintf(stderr, "unknown part error: %s\n", line.c_str()); return 2; }
             }
         }
     }
+    b.tol.start();
     b.add_motors();
     b.s.finish();
     int lead = -1;
     for (size_t k = 0; k < b.s.ind.size(); k++) if (b.s.ind[k].a == b.s.node("LEAD") || b.s.ind[k].b == b.s.node("LEAD")) lead = (int)k;
-    std::vector<Frame> frames; std::vector<Event> events; long total = 0; int every = 1800;
+    const double lead_sign = b.s.ind[lead].a == b.s.node("LEAD") ? 1 : -1;     // found once: looked up by name every clock, it cost time
+    std::vector<Frame> frames; std::vector<Event> events; long total = 0, log_from = 0; int every = 1800;
     {
         std::ifstream in(argv[1]); std::string line;
         while (std::getline(in, line)) {
             std::istringstream ls(line); std::string kind; ls >> kind;
             if (kind == "T") ls >> total;
             else if (kind == "LOG") ls >> every;
+            else if (kind == "LOGFROM") ls >> log_from;                  // nothing goes into the .csv before this clock (lesson 22: every clock of a short stretch)
             else if (kind == "F") { Frame f; ls >> f.start >> f.ack >> f.bits; frames.push_back(f); }
             else if (kind == "P") { Event e; ls >> e.at >> e.key >> e.value; events.push_back(e); }
         }
@@ -421,6 +516,8 @@ int main(int argc, char** argv) {
     fprintf(log, "t,vbus,ibatt");
     for (int ch = 1; ch <= 2; ch++) fprintf(log, ",ia%d,ib%d,ic%d,theta%d,omega%d,torque%d,id_true%d,iq_true%d,id_fpga%d,iq_fpga%d,iq_ref%d,state%d,en%d,trip%d,pos%d,speed%d,vbus_code%d,curr_a%d,status%d,vd%d,vq%d", ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch);
     fprintf(log, ",wdt_ok\n");
+    FILE* sense = b.tol.on ? fopen((std::string(argv[2]) + ".sense").c_str(), "w") : nullptr;     // once a PWM period: what the three-currents check saw
+    double true_peak[2] = {0, 0}; long trip_at[2] = {-1, -1}; double trip_i[2] = {0, 0}; int trip_side[2] = {0, 0}; bool trip_clear[2] = {false, false};
     size_t fi = 0, ei = 0; long acks = 0, shoot = 0, frames_played = 0, kicks = 0;
     double peak[2] = {0, 0}, idsum[2] = {0, 0}, iqsum[2] = {0, 0}, ibsum = 0; bool can_tx_was = true, kick_was = false, frozen = false, armed = false; long since = 0;
     std::vector<char> watch_was(b.d.size(), 0);
@@ -432,6 +529,7 @@ int main(int argc, char** argv) {
         while (ei < events.size() && events[ei].at <= n) {
             const Event& e = events[ei++]; int ch = e.key.back() - '1'; std::string k = e.key.substr(0, e.key.size() - 1);
             if (e.key == "run") b.d[run_net] = e.value != 0;
+            else if (e.key == "battery") { for (auto& s : b.s.src) if (s.a == b.s.node("BATT")) s.v = e.value; }       // the battery's voltage changes (lesson 22 raises it to find the over-voltage trip)
             else if (e.key == "freeze") { frozen = e.value == 1; armed = e.value == 2; }   // 2: stop at the next clock on which channel 1's three high switches are not all alike                 // the FPGA's clock stops: its pins stay as they are
             else if (k == "load") b.motor[ch].load = e.value; else if (k == "short") b.s.sw[b.motor[ch].fault].on = e.value != 0;
             else if (k == "ground") b.s.sw[b.motor[ch].ground].on = e.value != 0;
@@ -458,6 +556,15 @@ int main(int argc, char** argv) {
         b.s.step();
         b.motors_after();
         for (size_t f = 0; f + 1 < b.fets.size(); f += 2) if (b.s.sw[b.fets[f].sw].on && b.s.sw[b.fets[f + 1].sw].on) shoot++;
+        if (b.tol.on) for (int ch = 0; ch < 2; ch++) {                   // the largest true current in a winding, and what it was when the trip first acted
+            for (int k = 0; k < 3; k++) if (std::fabs(b.motor[ch].i[k]) > true_peak[ch]) true_peak[ch] = std::fabs(b.motor[ch].i[k]);
+            if (!b.d[trip[ch]]) trip_clear[ch] = true;                 // the latch wakes set, and stays so until the host clears it
+            if (trip_at[ch] < 0 && trip_clear[ch] && b.d[trip[ch]]) {   // the latch has just set: the winding with the most current, and which way its amplifier saw it
+                int k = 0; for (int j = 1; j < 3; j++) if (std::fabs(b.motor[ch].i[j]) > std::fabs(b.motor[ch].i[k])) k = j;
+                const Board::Amp& a = b.amps[3 * ch + k];
+                trip_at[ch] = n; trip_i[ch] = std::fabs(b.motor[ch].i[k]); trip_side[ch] = b.s.v(a.inp) > b.s.v(a.inn) ? 1 : -1;
+            }
+        }
         for (int ch = 0; ch < 2; ch++) {                                 // the current in each shunt (the amplifiers' own inputs): what the board can see
             bool over = false;
             for (int k = 0; k < 3; k++) {
@@ -492,7 +599,18 @@ int main(int argc, char** argv) {
         int ma = 0, mb = 0, tr = 0, nf = 0, ea = 0, eb = 0;
         for (int ch = 0; ch < 2; ch++) {
             ma |= b.d[miso[ch]] << ch; mb |= b.d[miso2[ch]] << ch; tr |= b.d[trip[ch]] << ch; nf |= b.d[nfault[ch]] << ch;
-            long c = (long)std::floor(b.motor[ch].sensor * b.motor[ch].theta / (2 * PI) * 8192.0); int qd = (int)(((c % 4) + 4) % 4);
+            long c = (long)std::floor(b.motor[ch].sensor * b.motor[ch].theta / (2 * PI) * 8192.0);
+            if (b.tol.on) {
+                // An encoder that is not perfect (lesson 22). Its disc or magnet sits off centre: what it reads is out by
+                // ecc x sin(angle - ecc_at), once a turn. And each of its 8192 edges is out of place by a fixed amount of up
+                // to "edge" counts (under half a count), the same every turn. A count c lies between edge c and edge c + 1.
+                const Board::Motor& m = b.motor[ch];
+                double x = m.sensor * (m.theta + b.tol.ecc[ch] * std::sin(m.theta - b.tol.ecc_at[ch])) / (2 * PI) * 8192.0, e = b.tol.edge[ch];
+                c = (long)std::floor(x);
+                auto at = [&](long j) { return (double)j + e * Board::Tol::place((uint64_t)(((j % 8192) + 8192) % 8192), (uint64_t)ch + 1 + 16 * b.tol.seed); };
+                if (x < at(c)) c--; else if (x >= at(c + 1)) c++;
+            }
+            int qd = (int)(((c % 4) + 4) % 4);
             ea |= ((qd == 1 || qd == 2) ? 1 : 0) << ch; eb |= ((qd == 2 || qd == 3) ? 1 : 0) << ch;
         }
         top->adc_miso_a = ma; top->adc_miso_b = mb; top->trip = tr; top->nfault = nf; top->enc_a = ea; top->enc_b = eb; top->enc_z = 0;
@@ -503,12 +621,17 @@ int main(int argc, char** argv) {
             if (whole && (a != bb || bb != c)) { armed = false; frozen = true; fprintf(ev, "%.9f FROZEN 1\n", t); }
         }
         if (!frozen) { top->clk = 0; top->eval(); top->clk = 1; top->eval(); }
-        since++; ibsum += b.s.ind[lead].i * (b.s.ind[lead].a == b.s.node("LEAD") ? 1 : -1);
+        if (sense) {
+#define SENSE(n) if (CORE(n, done_d) & 4) { int lo = (int)CORE(n, left_over); if (lo & 0x20000) lo -= 0x40000; \
+            fprintf(sense, "%.7f %d %d %d %d %d %d\n", t, n + 1, lo, (int)CORE(n, off_run), (int)(int16_t)CORE(n, ia), (int)(int16_t)CORE(n, ib), (int)(int16_t)CORE(n, c_last)); }
+            SENSE(0) SENSE(1)
+        }
+        since++; ibsum += b.s.ind[lead].i * lead_sign;
         for (int ch = 0; ch < 2; ch++) {                                 // the true currents along and across the magnets, averaged over a PWM period
             const Board::Motor& m = b.motor[ch]; double te = m.pairs * m.theta, al = (2 * m.i[0] - m.i[1] - m.i[2]) / 3, be = (m.i[1] - m.i[2]) / std::sqrt(3.0);
             idsum[ch] += al * std::cos(te) + be * std::sin(te); iqsum[ch] += be * std::cos(te) - al * std::sin(te);
         }
-        if (n % every == every / 2) {
+        if (n % every == every / 2 && n >= log_from) {
             fprintf(log, "%.9f,%.4f,%.4f", t, b.s.v(vbus), ibsum / since); ibsum = 0;
             for (int ch = 0; ch < 2; ch++) {
                 const Board::Motor& m = b.motor[ch];
@@ -533,6 +656,12 @@ int main(int argc, char** argv) {
         (int)(int16_t)CH(n, ident_dv), (int)(int16_t)CH(n, ident_di), (int)CH(n, ident_tau), (int)(int32_t)CH(n, ident_moved), (int)(int16_t)CH(n, ident_dvq), (int)(int16_t)CH(n, ident_ds), \
         (int)CH(n, ident_flags), (int)CORE(n, pairs), (int)CORE(n, offset), (int)CORE(n, dir), (int)(int16_t)CORE(n, kp), (int)(int16_t)CORE(n, ki), (int)(int16_t)CORE(n, kff), (int)CORE(n, vbus), b.motor[n].theta)
     IDENT(0); IDENT(1);
+    if (b.tol.on) {
+        for (int ch = 0; ch < 2; ch++) fprintf(sum, "true_peak%d %.3f\ntrip_at%d %.9f\ntrip_i%d %.3f\ntrip_side%d %d\n", ch + 1, true_peak[ch], ch + 1, trip_at[ch] < 0 ? -1.0 : trip_at[ch] * H, ch + 1, trip_i[ch], ch + 1, trip_side[ch]);
+        fprintf(sum, "zero_a1 %d\nzero_b1 %d\nzero_c1 %d\nzero_a2 %d\nzero_b2 %d\nzero_c2 %d\n", (int)CORE(0, zero_a), (int)CORE(0, zero_b), (int)CORE(0, zero_c), (int)CORE(1, zero_a), (int)CORE(1, zero_b), (int)CORE(1, zero_c));
+        fprintf(sum, "ident_n %d\nident_n_stop %d\n", (int)top->rootp->dual_top__DOT__ident__DOT__n, (int)top->rootp->dual_top__DOT__ident__DOT__n_stop);
+        fclose(sense);
+    }
     { int k = 0; for (auto& w : b.sw66s) fprintf(sum, "sw66_%d %d\n", k++, (int)b.s.sw[w.sw].on); }
     fclose(sum); fclose(log); fclose(ev);
     top->final(); delete top;
