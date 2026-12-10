@@ -10,7 +10,7 @@
 // power-up is not known, so it is clocked once after reset too.
 //
 // THE THREE CURRENTS NOT ADDING UP TO ZERO is a check on the sensors, and it has to be patient. Phase C is read
-// one frame (5.3 us) after A and B. When the loop asks for a large change the duty goes to its limit, the quiet
+// one frame (2.0 us: 71 clocks) after A and B. When the loop asks for a large change the duty goes to its limit, the quiet
 // part of the PWM period is shorter than that, and C is read while the bridge is switching: the three then
 // differ by more than SENSE_LIMIT for a few periods though nothing is wrong. So the check counts SENSE_N periods
 // in a row before it tells the safety block. The loop itself uses only A and B, read together. Found in the
@@ -27,18 +27,49 @@
 // then it ignores the six commands. So after asking for enable the PWM and the loop's sums are held for WAKE
 // periods (1.2 ms). Without this the sums ran up against a bridge that was not answering, and the first real
 // pulses were full voltage: found in the closed-loop simulation, 2026-12-09.
+//
+// THE FAULTS THIS BLOCK LATCHES ITSELF (2026-12-10, the audit of that day, board/reviews/audit-2026-12-10.md). Each
+// takes the safety block to OFF at the next period with no ramp ("halt"), holds the run request low, shows in a
+// status bit, and is cleared only by a clear-faults command in OFF; then a fresh start runs the wake hold and the
+// zero measurement again.
+//   bit 11  the gate driver's nFAULT went low while the bridge was awake (finding 8). The driver has switched the
+//           MOSFETs off itself, so a ramp would act on nothing. OFF drops ENABLE; after tSLEEP (1 ms, DRV8353
+//           SLVSDY6A p12) the driver's own latched faults clear with it. nFAULT is NOT watched during the 1.2 ms
+//           wake hold: a precaution, since the datasheet does not say whether nFAULT stays high during tWAKE
+//           (UNVERIFIED; the PWM is held then anyway). Before the start, nFAULT low still refuses the start.
+//   bit 12  a stop above base speed held its brake (RAMP with "fast") for N_LONG periods, 2 s (finding 3). RAMP
+//           must always end: a motor driven from outside, or currents that cannot follow while the sensor turns,
+//           would hold it for ever. The cost when it fires above base speed: the bridge goes off with the motor's
+//           voltage above the bus, and current flows back through the MOSFETs' diodes (lesson 15, part 5).
+//   bit 13  the current asked for was 20.6 A or more with the sensor not moving a count, for N_LONG periods
+//           (findings 27 and 3). A dead or unplugged encoder freezes the angle: the loop then holds DC in the
+//           windings, and in speed or position mode asks for the whole limit. It cannot be told from a jammed rotor
+//           or a hard hold in position mode, and it does not need to be: each is the windings heating with nothing
+//           turning. Below 20.6 A nothing is flagged: 1.5 x 20.6^2 x 0.039 ohm = 25 W in lesson 15's motor, without
+//           end. At 70 A (i_max after reset) the 2 s put 1.5 x 70^2 x 0.039 x 2 = 573 J into the windings: 15 K in
+//           100 g of copper (0.385 J/g/K) with no cooling. Both numbers are PLACEHOLDERS for the owner: a motor is
+//           not chosen. Not caught: an encoder that loses counts but still moves, or chatters on one edge.
+//   bit 14  (not a fault) the encoder's Z pulse has been seen since reset or the last clear-faults (finding 6). Z no
+//           longer zeroes the count: the count is relative to power-up for the whole power cycle, which is what
+//           identify.v's offset is measured against. Zeroing it in mid-run made the angle jump by up to half a turn.
+//   bit 15  free: kept for the stop line read back (findings 0 and 7, not done here; see "line_ok" below).
+// A clear-faults also clears bit 14.
 module channel_core #(
     parameter HALF = 900, parameter DEAD = 15,
     parameter TIMEOUT = 200, parameter RAMP_STEP = 60, parameter RAMP_MAX = 2000,
     parameter signed [15:0] SENSE_LIMIT = 16'sd993,      // 5 A                              PLACEHOLDER
     parameter signed [15:0] I_SLEW = 16'sd1589,           // Q15 per period: 8 A
-    parameter signed [7:0] C_LATE = 8'sd27,               // 5.3 us of the 50 us period, in 256ths
+    parameter signed [7:0] C_LATE = 8'sd10,               // 1.97 us (71 clocks: the link's GAP 22 + 12 x DIV 4 + 1) of the 50 us period, in 256ths
     parameter ZERO_SKIP = 8,                              // periods driven alike before the zero readings are taken
     parameter SAMPLE_LAG = 58,                            // clocks: 1.6 us
     parameter SENSE_N = 16,                               // PWM periods in a row: 0.8 ms         PLACEHOLDER
     parameter EVERY = 20,
     parameter WAKE = 24,                                  // PWM periods: 1.2 ms
-    parameter signed [15:0] I_BRAKE = 16'sd1986           // 10 A: the braking current when a stop is asked for above base speed
+    parameter signed [15:0] I_BRAKE = 16'sd1986,          // 10 A: the braking current when a stop is asked for above base speed
+    parameter [15:0] N_LONG = 16'd40000                   // PWM periods: 2 s                                         PLACEHOLDER
+    // Two more numbers are set by which bits are looked at, because a comparison with a number cost the FPGA a carry
+    // chain per channel (2026-12-10): "turning" is an angle step of 256 or more a period (bits 15:8 of turn not all
+    // alike), and "a large current" for status bit 13 is 4,096 or more (20.6 A; bits 15:12 of iq_ref not all alike).
 ) (
     input  wire clk, rst,
     output wire [2:0] inh, inl,
@@ -53,6 +84,8 @@ module channel_core #(
     input  wire signed [15:0] iq_cmd, id_cmd, kp, ki, target, g1, g2,
     input  wire signed [15:0] batt_max, regen_max,  // battery current limits, Q15 of 165 A; 0 = none
     input  wire signed [15:0] i_max,                // the most current in the windings (register 32)
+    input  wire signed [15:0] i_test,               // identification's test current as the host wrote it (register 21)
+    output wire signed [15:0] ident_i_test,         // ... and as identify.v is given it: within 0 .. i_max
     input  wire        [15:0] aux,
     // the motor's own figures, and finding them out (identify.v)
     input  wire        [5:0]  pairs,          // pole pairs
@@ -78,6 +111,9 @@ module channel_core #(
     localparam W = 11;
     wire sample, valley, adc_done, adc_ready, run, fault_over, fault_link, fault_sense;
     wire [1:0] state;
+    reg  nf1, nf2, t1, t2, tripped, booted, awake;          // below; declared here because they are used before
+    reg  fault_drv, fault_brake, fault_still, z_seen;
+    wire halt, going;
     wire [11:0] d0, d1, d2;
     wire [W-1:0] cmp_a, cmp_b, cmp_c;
     wire [12:0] count;
@@ -105,8 +141,9 @@ module channel_core #(
     wire signed [16:0] nsum = -(ia + ib);
     // PHASE C, READ C_LATE / 256 OF A PERIOD AFTER A AND B, IS PUT BACK TO THEIR MOMENT before the three are added:
     // what it changed by since the period before, times that fraction, is taken off. At 12,000 rpm with 7 pole
-    // pairs the current turns through 26 degrees a period, and at 60 A the 5.3 us were worth 2.8 A of the 5 A
-    // allowed: braking hard from top speed stopped itself with a sensor fault (simulation, 2026-12-09).
+    // pairs the current turns through 26 degrees a period; braking hard from top speed stopped itself with a sensor
+    // fault (simulation, 2026-12-09). C_LATE was 27 (5.3 us) until 2026-12-10, but the link reads C 71 clocks
+    // (1.97 us) after A and B: 10 / 256 (sim/10_current_sensing/dual.py). The 27 used 4.3 of the 5 A at 60 A.
     reg  signed [15:0] c_last, c_then;
     reg  [2:0] done_d;
     wire signed [16:0] c_step = c_last - c_then;
@@ -219,18 +256,24 @@ module channel_core #(
     wire stopping = (state == 2'd2);
     wire signed [15:0] brake = (turn > 16'sd0) ? -I_BRAKE : (turn < 16'sd0) ? I_BRAKE : 16'sd0;
     wire signed [15:0] iq_want_raw = ident_active ? ident_iq : stopping ? brake : iq_want;
-    // THE WINDINGS' WHOLE CURRENT IS HELD TO i_max, REGISTER 32 (2026-12-10; 70 A after reset). Field weakening's current and the torque current are
+    // THE WINDINGS' WHOLE CURRENT IS HELD TO i_max, REGISTER 32 (2026-12-10; 70 A after reset). Since the audit of
+    // 2026-12-10 (finding 4) that is true of every source: the d current (register 2 plus field weakening, or
+    // identification's) is clipped to +-i_max first, and the torque current (the loops', or identification's) to what
+    // is left. i_max of 0 or less allows nothing. A negative d current is held to -i_max - 1 (one step, 5 mA, over:
+    // the exact negative took a carry chain a channel). Field weakening's own floor is held 1,024 (5.2 A) under i_max,
+    // so a stop at that floor still has torque current for its brake (3/8 rule below: 2.625 x 5.2 A = 13.6 A >= 10 A).
+    // identify.v's test current is held within 0 .. i_max here too (ident_i_test), so its open-voltage steps, which
+    // raise the voltage until the current reaches it, stop at i_max. NOT COVERED: register 2 and field weakening
+    // together can still leave the brake no room (register 2 is the host's own d current). A lower i_max written at
+    // speed acts at once, field weakening's floor included: it is a limit.
+    // Field weakening's current and the torque current are
     // at right angles, and the winding carries the square root of their squares. Without this, 60 A of torque and
     // 40 A of field weakening were 72 A, and more of either would have reached the 80 A hardware trip. The size is
     // estimated as elsewhere here (the larger plus 3/8 of the smaller: never more than 3 % under), and turned round
     // to give the most torque current that fits beside the current along the magnets.
-    wire signed [17:0] aid = id_total[15] ? -{{2{id_total[15]}}, id_total} : {2'b0, id_total};
-    wire signed [17:0] room_i = i_max - aid;
-    wire signed [17:0] lim1 = i_max - (aid >>> 2) - (aid >>> 3);                     // while the torque current is the larger
-    wire signed [19:0] lim2 = (room_i <<< 1) + (room_i >>> 1) + (room_i >>> 3);      // x 2.625 = 1 / (3/8), while it is the smaller
-    wire signed [15:0] iq_lim = (room_i <= 0) ? 16'sd0 : (lim1 >= aid) ? lim1[15:0] : lim2[15:0];
-    wire signed [15:0] iq_cut16 = iq_cut[30:15];
-    wire signed [15:0] iq_asked = ident_active ? ident_iq : (iq_cut16 > iq_lim) ? iq_lim : (iq_cut16 < -iq_lim) ? -iq_lim : iq_cut16;
+    // The d current and its size, aid, are worked out after field weakening, below.
+    wire signed [15:0] i_cap = i_max[15] ? 16'sd0 : i_max;
+    assign ident_i_test = i_test[15] ? 16'sd0 : (i_test > i_cap) ? i_cap : i_test;
     // FIELD WEAKENING (aux bits 15:8, the most current spent on it, in amps; 0 = none). When the voltage the loop asks
     // for nears what the PWM can make, current is put AGAINST the magnets (negative id): that lowers the motor's
     // own voltage by speed x L x id, so it can go faster. The voltage's size is estimated as 15/16 of the larger of
@@ -238,6 +281,11 @@ module channel_core #(
     // Costs: the extra current heats the motor and the bridge and makes no torque; and if the bridge stops above the
     // speed the battery can hold by itself, the motor's voltage is above the bus and current flows back through the
     // MOSFETs' diodes, unasked. How much is NOT worked out yet (lesson 15 says so).
+    // THE MAXIMUM CANNOT FALL WHILE IT IS IN USE (2026-12-10, audit finding 23). fw_amps follows aux[15:8] while the
+    // bridge is off, while field weakening is not at work (id_fw = 0), or when the new value is larger; otherwise the
+    // old value is kept, and a reduction waits until the motor is below base speed. Before, a host write with a zero
+    // high byte (any mode or filter change) took field weakening away in one period, at any speed, and a stop then
+    // switched off above base speed. Clearing it is no way to stop field weakening at speed: slowing down is.
     wire [15:0] avd = vd[15] ? -vd : vd, avq = vq[15] ? -vq : vq;
     wire [15:0] vbig = (avd > avq) ? avd : avq, vsmall = (avd > avq) ? avq : avd;
     // The size is the larger plus 3/8 of the smaller: from 3 % under to 7 % over, and never under when one of the two
@@ -246,30 +294,82 @@ module channel_core #(
     wire [16:0] vmag = vbig + (vsmall >> 2) + (vsmall >> 3);
     // amps -> Q15 of 165 A is x 198.6; x 198 (128 + 64 + 4 + 2) here, and held at 32767 (165 A). Review, 2026-12-09:
     // the first version multiplied by 166 and wrapped negative above 197 A, which would have STRENGTHENED the field.
-    wire [16:0] fw_w = {1'b0, aux[15:8], 8'd0} - {3'b0, aux[15:8], 6'd0} + {6'b0, aux[15:8], 2'b0} + {8'b0, aux[15:8], 1'b0};
-    wire signed [15:0] fw_max = (fw_w > 17'd32767) ? 16'sd32767 : $signed(fw_w[15:0]);
+    reg  [7:0] fw_amps;
+    wire [16:0] fw_w = {1'b0, fw_amps, 8'd0} - {3'b0, fw_amps, 6'd0} + {6'b0, fw_amps, 2'b0} + {8'b0, fw_amps, 1'b0};
+    // i_max - 1,024, at most 32767; 1,024 so that only the top six bits are subtracted from (I_BRAKE is 1,986)
+    wire        [5:0]  fw_cap_hi = i_cap[15:10] - 6'd1;
+    wire        [15:0] fw_cap = (i_cap[15:10] == 6'd0) ? 16'd0 : {fw_cap_hi, i_cap[9:0]};
+    wire signed [15:0] fw_max = (fw_w > {1'b0, fw_cap}) ? $signed(fw_cap) : $signed(fw_w[15:0]);
     reg  signed [15:0] id_fw;
     wire signed [17:0] fw_n = id_fw + ($signed({1'b0, 17'd31130} - {1'b0, vmag}) >>> 5);
     always @(posedge clk) begin
-        if (rst || !run || aux[15:8] == 0) id_fw <= 0;
+        if (rst) fw_amps <= 8'd0;
+        else if (!run || id_fw == 16'sd0 || aux[15:8] >= fw_amps) fw_amps <= aux[15:8];
+        if (rst || !run || fw_amps == 0 || !nf2) id_fw <= 0;
         else if (adc_done) id_fw <= (fw_n > 18'sd0) ? 16'sd0 : (fw_n < -fw_max) ? -fw_max : fw_n[15:0];
     end
-    wire fast = (id_fw != 16'sd0);
-    wire signed [16:0] id_sum = id_cmd + id_fw;
-    wire signed [15:0] id_total = (id_sum < -17'sd32768) ? -16'sd32768 : (id_sum > 17'sd32767) ? 16'sd32767 : id_sum[15:0];
+    // "FAST" MEANS THE ROTOR IS TURNING, NOT ONLY THAT THE VOLTAGE IS SATURATED (2026-12-10, audit finding 3). With no
+    // motor connected, or currents that cannot follow, the voltage saturates with the rotor still, id_fw went to its
+    // floor, and "fast" held the stop's RAMP for ever with the bridge switching. Now it also needs the angle to move
+    // by 256 or more a period (78 Hz electrical: 670 rpm with 7 pole pairs, 5 % of lesson 15's motor's 13,400 rpm
+    // base speed with no current; a still rotor reads 0, and one count of jitter 56), and the bridge able to act
+    // and the readings valid. The time bound on the brake is N_LONG (status bit 12, above).
+    wire turning = (turn[15:8] != {8{turn[15]}});
+    wire fast = (id_fw != 16'sd0) && turning && nf2 && !t2 && !tripped && adc_ready && mul_ok && !halt;
+    // (all signed: a {...} here made the whole choice unsigned and a negative d current came out positive)
+    wire signed [16:0] id_pick = ident_active ? ident_id : id_cmd + id_fw;
+    wire        [16:0] aid_raw = id_pick[16] ? -id_pick : id_pick;               // up to 65,536: fits 17 bits
+    wire               id_over = aid_raw > {1'b0, i_cap};
+    wire signed [15:0] id_total = id_over ? (id_pick[16] ? ~i_cap : i_cap) : id_pick[15:0];       // ~i_cap = -i_cap - 1
+    wire signed [17:0] aid = id_over ? {2'b0, i_cap} : {1'b0, aid_raw};
+    wire signed [17:0] room_i = i_max - aid;
+    wire signed [17:0] lim1 = i_max - (aid >>> 2) - (aid >>> 3);                     // while the torque current is the larger
+    wire signed [19:0] lim2 = (room_i <<< 1) + (room_i >>> 1) + (room_i >>> 3);      // x 2.625 = 1 / (3/8), while it is the smaller
+    wire signed [15:0] iq_lim = (room_i <= 0) ? 16'sd0 : (lim1 >= aid) ? lim1[15:0] : lim2[15:0];
+    wire signed [15:0] iq_cut16 = iq_cut[30:15];
+    wire signed [15:0] iq_src = ident_active ? ident_iq : iq_cut16;
+    wire signed [15:0] iq_asked = (iq_src > iq_lim) ? iq_lim : (iq_src < -iq_lim) ? -iq_lim : iq_src;
     reg  signed [15:0] iq_paced;
     wire signed [16:0] gap = iq_asked - iq_paced;
     always @(posedge clk) begin
         if (rst || !run || !awake || !zeroed) iq_paced <= 0;
         else if (adc_done) iq_paced <= (gap > I_SLEW) ? iq_paced + I_SLEW : (gap < -I_SLEW) ? iq_paced - I_SLEW : iq_asked;
     end
-    reg nf1, nf2, t1, t2, tripped, booted, awake;
+    reg [2:0] zs;
+    reg [15:0] held;
     reg [5:0] waking;
     reg [3:0] pulse;
+    // FINDINGS 0 AND 7 (not done here): the stop line read back, sys_ok in board/dual/circuit.py (J1 pin 18, not yet
+    // a port of tang25k_top.v), through a synchroniser, goes in line_ok. Low while running should latch a fault like
+    // fault_drv (status bit 15) and halt.
+    // FINDINGS 9 AND 10 (drv8353_cfg.v, another piece of work): its "the driver's registers are written and read
+    // back" goes in drv_ok, which a start waits for; the driver loses its registers in every sleep (SLVSDY6A p53),
+    // that is after every OFF, so it must be redone before each start. Status bits are all in use (0 to 14, and 15
+    // kept for the stop line), so a failed read-back (fpga/dual/DRV8353.md's drv_bad) is meant to share bit 11 with
+    // nFAULT: both say "the gate driver". OR it into fault_drv's set line, and replace this drv_ok with that block's.
+    wire line_ok = 1'b1;
+    wire drv_ok = 1'b1;
+    assign halt = fault_drv || fault_brake || fault_still || !line_ok;
+    // A stop's brake held, or the current asked for with the sensor still: either may last N_LONG periods (above)
+    wire brake_hold = stopping && fast;
+    wire stall = going && !ident_active && turn == 16'sd0 && (iq_ref[15:12] != {4{iq_ref[15]}});
     always @(posedge clk) begin
-        nf1 <= nfault; nf2 <= nf1; t1 <= trip; t2 <= t1;
-        if (rst) begin tripped <= 1'b0; booted <= 1'b0; pulse <= 0; awake <= 1'b0; waking <= 0; end
-        else begin
+        nf1 <= nfault; nf2 <= nf1; t1 <= trip; t2 <= t1; zs <= {zs[1:0], enc_z};
+        if (rst) begin
+            tripped <= 1'b0; booted <= 1'b0; pulse <= 0; awake <= 1'b0; waking <= 0;
+            fault_drv <= 1'b0; fault_brake <= 1'b0; fault_still <= 1'b0; z_seen <= 1'b0; held <= 0;
+        end else begin
+            if (run && awake && !nf2) fault_drv <= 1'b1;
+            if (zs[1] && !zs[2]) z_seen <= 1'b1;
+            if (!run) held <= 0;
+            else if (adc_done) begin
+                if (!(brake_hold || stall)) held <= 0;
+                else begin
+                    held <= held + 1'b1;
+                    if (held == N_LONG - 1) begin if (brake_hold) fault_brake <= 1'b1; else fault_still <= 1'b1; end
+                end
+            end
+            if (clear_fault && state == 2'd0) begin fault_drv <= 1'b0; fault_brake <= 1'b0; fault_still <= 1'b0; z_seen <= 1'b0; end
             if (!run) begin awake <= 1'b0; waking <= 0; end
             else if (adc_done && !awake) begin waking <= waking + 1'b1; if (waking == WAKE - 1) awake <= 1'b1; end
             if (pulse != 0) pulse <= pulse - 1'b1;
@@ -278,7 +378,7 @@ module channel_core #(
             if (clear_fault && state == 2'd0) begin tripped <= 1'b0; pulse <= 4'd8; end
         end
     end
-    wire going = run && awake && zeroed;                     // the loop may work
+    assign going = run && awake && zeroed;                     // the loop may work
     always @(posedge clk) begin
         if (rst) begin zero_a <= 16'h8000; zero_b <= 16'h8000; zero_c <= 16'h8000; zeroed <= 1'b0; zn <= 0; zsum_a <= 0; zsum_b <= 0; zsum_c <= 0; zcount <= 0; end
         else if (!run || !awake) begin zeroed <= 1'b0; zn <= 0; zsum_a <= 0; zsum_b <= 0; zsum_c <= 0; zcount <= count; end
@@ -298,12 +398,14 @@ module channel_core #(
         .cmp_c(cmp_c), .inh(inh), .inl(inl), .sample(sample), .valley(valley));
     ads7038_link adc (.clk(clk), .rst(rst), .sample(sample_late), .filt(aux[1:0]), .sclk(adc_sclk), .cs_n(adc_cs_n), .mosi(adc_mosi),
         .miso_a(adc_miso_a), .miso_b(adc_miso_b), .da(d0), .db(d1), .dc(d2), .vbus(vbus), .done(adc_done), .ready(adc_ready));
-    quad_enc enc (.clk(clk), .rst(rst), .a(enc_a), .b(enc_b), .z(enc_z), .count(count));
-    motion #(.EVERY(EVERY)) move (.clk(clk), .rst(rst), .tick(adc_done), .hold(!going), .mode(aux[3:2]), .count(count),
+    quad_enc enc (.clk(clk), .rst(rst), .a(enc_a), .b(enc_b), .z(1'b0), .count(count));      // Z: status bit 14 only
+    // motion counts the way the windings turn (dir), except while identify.v runs: it measures dir from the raw count
+    motion #(.EVERY(EVERY)) move (.clk(clk), .rst(rst), .tick(adc_done), .hold(!going), .dir(dir && !ident_active), .mode(aux[3:2]), .count(count),
         .target(target), .limit(iq_cmd), .g1(g1), .g2(g2), .iq_out(iq_want), .position(position), .speed(speed));
     safety #(.TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) safe (.clk(clk), .rst(rst),
-        .tick(adc_done), .heartbeat(heartbeat), .fast(fast), .logic_present(1'b1), .run_req(run_req && nf2 && !t2 && !tripped && adc_ready && mul_ok),
-        .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(ident_active ? ident_id : id_total), .iq_cmd(iq_paced), .id_ref(id_ref),
+        .tick(adc_done), .heartbeat(heartbeat), .fast(fast), .halt(halt), .logic_present(1'b1),
+        .run_req(run_req && (nf2 || run) && !t2 && !tripped && adc_ready && mul_ok && !halt && drv_ok),
+        .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(id_total), .iq_cmd(iq_paced), .id_ref(id_ref),
         .iq_ref(iq_ref), .state(state), .run(run), .fault_over(fault_over), .fault_link(fault_link), .fault_sense(fault_sense));
     reg go;
     always @(posedge clk) go <= adc_done;
@@ -317,10 +419,11 @@ module channel_core #(
     assign ident_enabled = going && state == 2'd1;
     assign ident_vq = vq;
     assign ident_count = count;
-    foc_core2 #(.HALF(HALF), .W(W)) foc (.open(ident_open || !zeroed), .vd_set(zeroed ? ident_vd : 16'sd0), .ff(ff), .angle_out(angle + turn), .clk(clk), .rst(rst), .start(go), .hold(!run || t2 || !awake), .ia(ia), .ib(ib), .ic(ic),
+    foc_core2 #(.HALF(HALF), .W(W)) foc (.open(ident_open || !zeroed), .vd_set(zeroed ? ident_vd : 16'sd0), .ff(ff), .angle_out(angle + turn), .clk(clk), .rst(rst), .start(go), .hold(!run || t2 || !awake || !nf2), .ia(ia), .ib(ib), .ic(ic),
         .angle(angle_s), .id_ref(id_ref), .iq_ref(iq_ref), .kp(kp), .ki(ki), .id(id), .iq(iq), .vd(vd), .vq(vq),
         .cmp_a(cmp_a), .cmp_b(cmp_b), .cmp_c(cmp_c), .done(foc_done), .mul_checked(foc_checked), .mul_bad(foc_bad));
     // bit 10 (2026-12-10): a multiplier block did not pass its self-check (mul_dsp.v); this channel will not run
-    assign status = {5'd0, !mul_ok, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};
+    // bits 11 to 14 (2026-12-10): the faults latched here and Z seen (the header); bit 15 is kept for the stop line
+    assign status = {1'b0, z_seen, fault_still, fault_brake, fault_drv, !mul_ok, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};
     assign fpga_en = run;
 endmodule

@@ -66,6 +66,7 @@ module dual_top #(
         wire signed [15:0] kff, ident_kff;
         wire signed [15:0] batt_max, regen_max, i_max;
         wire signed [15:0] i_test, ident_kp, ident_ki;
+        wire signed [15:0] ident_i_test;          // i_test held within 0 .. i_max by channel_core.v (audit 2026-12-10, finding 4)
         // what the shared identify.v measured for THIS channel: kept from when it last worked on this channel
         reg  signed [15:0] ident_dv, ident_di, ident_dvq, ident_ds;
         reg  [15:0] ident_tau;
@@ -83,7 +84,7 @@ module dual_top #(
         wire signed [15:0] ident_vq;
         wire [12:0] ident_count;
         assign start_v[n] = ident_start; assign tick_v[n] = ident_tick; assign en_v[n] = ident_enabled;
-        assign itest_v[16 * n +: 16] = i_test; assign id_v[16 * n +: 16] = id; assign vq_v[16 * n +: 16] = ident_vq;
+        assign itest_v[16 * n +: 16] = ident_i_test; assign id_v[16 * n +: 16] = id; assign vq_v[16 * n +: 16] = ident_vq;
         assign speed_v[16 * n +: 16] = speed; assign pos_v[32 * n +: 32] = position; assign count_v[13 * n +: 13] = ident_count;
         can_regs2 #(.ID(CAN_ID + 16 * n)) regs (.clk(clk), .rst(rst), .can_rx(can_rx), .can_tx(tx[n]), .run_req(run_req),
             .clear_fault(clear_fault), .heartbeat(heartbeat), .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki),
@@ -99,7 +100,7 @@ module dual_top #(
             .adc_miso_b(adc_miso_b[n]), .enc_a(enc_a[n]), .enc_b(enc_b[n]), .enc_z(enc_z[n]), .trip(trip[n]),
             .trip_reset(trip_reset[n]), .run_req(run_req), .clear_fault(clear_fault), .heartbeat(heartbeat),
             .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki), .target(target), .g1(g1), .g2(g2), .aux(aux),
-            .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max),
+            .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max), .i_test(i_test), .ident_i_test(ident_i_test),
             .ident_tick(ident_tick), .ident_enabled(ident_enabled), .ident_vq(ident_vq), .ident_count(ident_count),
             .ident_active(s_active && sel == n), .ident_open(s_open && sel == n), .ident_force(s_steer && sel == n),
             .ident_angle(s_angle), .ident_mul_ok(s_mul_checked && !s_mul_bad), .ident_vd(s_vd), .ident_id(s_id), .ident_iq(s_iq),
