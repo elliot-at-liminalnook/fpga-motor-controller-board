@@ -20,7 +20,7 @@ It has no layout.**
 | Not drawn | the battery entry; the module's start-up resistors; the socket's footprint and which pad is pin 1; CAN's two protection diodes; the FPGA's clock (`dual/circuit.py`, NOT_DRAWN) |
 | Checked by | `dual/check.py`: rule check, round trip, both channels alike, no shared nets, the supplies' load sum, the socket's pins, the stop line's four cases |
 | Simulated | `sim/14_closed_loop`: the FPGA's own code controls two motors through this circuit. It found five faults, all fixed. `sim/15_limits`: 76 A held, 2.0 kW a channel at 50.4 V. `sim/16_identify`: it measures five made-up motors and then controls them. Those two found sixteen more faults, all in the FPGA's code, all fixed |
-| FPGA code | `fpga/dual/rtl`. Run as logic only. **Fits by yosys's count**: 97 % of the GW5A-25's logic by `fpga/dual/fit.py`, was about 130 %. Not placed or routed; timing unknown. New: battery current limits, field weakening |
+| FPGA code | `fpga/dual/rtl`. Run as logic only. **Fits by yosys's count**: 98 % of the GW5A-25's logic by `fpga/dual/fit.py`, was about 130 %. Not placed or routed; timing unknown. New: battery current limits, field weakening |
 | Choices made without asking | [decisions.md](decisions.md), 36, 37 and 38 |
 
 The rest of this file is about the single-channel board.

@@ -1021,7 +1021,7 @@ copper, 7.2 mm across.
 - **Asked for by the owner, 2026-12-09:** "make as many improvements to the verilog, router and board as possible"
   by 22:00, for performance, cost and features.
 - **In short:** two new features in the FPGA (battery current limits, field weakening); the FPGA design measured
-  for size for the first time, found not to fit, and cut until it does (97 %); four more blocks of the
+  for size for the first time, found not to fit, and cut until it does (98 %); four more blocks of the
   two-channel schematic, with a safety fault in the stop line fixed; a fault in the router found and turned into
   test cases; a sign fault in speed mode fixed. An independent review of the evening's work found six real
   faults; all six are fixed and listed below. **Lesson 16 now fails** for two motors, for a reason found and
@@ -1062,10 +1062,10 @@ copper, 7.2 mm across.
     multiplier works one bit a clock (66 clocks for its three products, 1.8 µs of each millisecond). A side-by-side
     test of the old and new motion loop, 2,000,000 random cases, found no difference in its outputs (run in a
     scratch folder, not kept in the project).
-  - **Result: 22,429 places of 23,040, 97 %. It fits by yosys's count, with 611 places to spare.** It was about
+  - **Result: 22,503 places of 23,040, 98 %. It fits by yosys's count, with 537 places to spare.** It was about
     30,000 before tonight. `fit.py` passes; it is not in `make check` (it needs yosys from `~/.local/opt`).
   - **Not covered:** place and route, and timing at 36 MHz. nextpnr for the GW5A is not on this machine.
-    3 % to spare is thin: placing and routing may need more, and any new feature must pay for itself.
+    2 % to spare is thin: placing and routing may need more, and any new feature must pay for itself.
   - **Ways left, not taken tonight:** use the multiplier blocks (needs Gowin's own primitives written by hand;
     whether the open tools place them for the GW5A was not confirmed); share the current loop's multiplier
     between the two channels (they run at the same moments, so it would need the second channel delayed by half a
