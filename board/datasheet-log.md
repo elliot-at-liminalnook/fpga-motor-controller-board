@@ -920,3 +920,793 @@ The page for each figure used is in
 [mosfet_alternatives.py](../docs/research/mosfet_alternatives.py). If
 one is chosen, its pins and the pages they come from go into this log
 like any other part's.
+
+## Read again on 2026-12-09, on a new machine
+
+The files read before were kept in `~/.cache/foc-datasheets` on the last machine and did not come with the project.
+They are now kept in `docs/datasheets/` (out of git). The owner, 2026-12-09: datasheets may be downloaded without asking.
+
+| Part | Document | Revision | First 16 of SHA-256 | Read for |
+|---|---|---|---|---|
+| DRV8353 | SLVSDY6A | A (the same file as above: the hash matches) | 8bb3a1d29ec9ea07 | The command modes: page 30, tables 1 and 2; page 59 (PWM_MODE); the driver's own pause between switches, pages 36 to 37 |
+| ADS7038 | SBAS979C | C, September 2024 | 0197fc134bb87990 | Channels as digital inputs or outputs: pages 1, 3; levels, page 6; a register write is one 24-bit frame, page 23; registers, page 30 |
+| SN74LVC595A | as downloaded | not read | 7f1841efc14c80c7 | Fetched as a candidate expander; not needed, since the ADS7038 has the pins. Nothing is cited from it |
+| Sipeed Tang Primer 25K (the FPGA module) | "Tang Primer 25K Specification v1.0", from a distributor's copy (akizukidenshi.com), not Sipeed's own page | v1.0, 2023-09-15, board version 52300 | f0676232cbd32e3e | Pins: section 3, counted by script (75; 8 with a configuration role; 17 fixed at 3.3 V, 58 on VCCIO0/1, 2/3, 6/7). Supply 3.6 to 5.5 V and connector part numbers: sections 1.2, 1.4. Supply current: NOT GIVEN |
+| SN74LVC1G66 | SCES323R | R, September 2025 | fd95264bb45c277a | The control input's high level, 0.7 x VCC (page 6) and its current (page 7), for driving it from an ADS7038 channel: `dual/circuit.py`, "the slow settings" |
+| INA240 | SBOS662C | C | a9f6c81d224a1a2d | Gain 20 (A1), 400 kHz, 2 V/µs, output swing to within 0.05 V of the supply: page 5. Used as the amplifier's model in `sim/14_closed_loop/netlist.py` and for the reading's delay in `fpga/dual/rtl/channel_core.v` |
+| LM339LV | SNOSDA4D | D | 5c9acdfda744a95c | Output low 150 mV at 4 mA, page 8; delay 600 ns typical, page 9. The trip comparators' model and the trip time's hand sum |
+| IPB027N10N5 | Infineon data sheet, Rev. 2.4 | 2.4 | 404e72ed35b614ee | On resistance 2.4 mΩ typical, 2.7 at most, page 4; built-in diode 0.92 V at 100 A, page 5. The diode's 0.70 V knee in the model is assumed, not read |
+| SN74LVC1G123 | SCES586E | E | 7248ef0ff62af4d2 | Pulse length for 10 kΩ and 100 nF: 1.0 to 1.1 ms. The watchdog's time |
+| DRV8353 (again) | SLVSDY6A | A | 8bb3a1d29ec9ea07 | Delay from command to gate 200 ns, wake time after ENABLE 1 ms at most: page 12. The driver's model, the FPGA's wait after enabling, and the reading's delay |
+| ADS7038 (again) | SBAS979C | C | 0197fc134bb87990 | On-the-fly mode, pages 25 to 26 and 37; conversion 600 ns at most, CS high 200 ns at least; output high 0.8 x AVDD at 2 mA, page 6. The converter's model and `fpga/dual/rtl/ads7038_link.v` |
+
+## The two-channel board: CAN (block 7, added 2026-12-09)
+
+`dual/circuit.py`, group "can", is a copy of the channel board's CAN circuit ("The FPGA block" and "The audit fixes"
+above). This section is the evidence for the copy. Each file was downloaded again from its maker's own site on
+2026-12-09 into `docs/datasheets/`, and every IC pin below was read from it again, not taken from the rows above.
+
+What this section does not cover: the footprints (the channel board's are reused and were not compared again), and
+anything about how the block behaves. Nothing of this block is simulated: `sim/14_closed_loop/netlist.py` leaves the
+whole group out and says so.
+
+### Documents
+
+| Short name | Part | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| ISO | TI ISO7763 | SLLSER1H | H, January 2024 | fc874e117ffefc48 (the same file as above: the hash matches) | ti.com/lit/ds/symlink/iso7760.pdf |
+| CAN | TI TCAN1044A-Q1 | SLLSFJ3D | D, October 2024 | 772463ba2db13b7d (matches) | ti.com/lit/ds/symlink/tcan1044a-q1.pdf |
+| CANESD | TI ESD2CAN24-Q1 | SLVSFW5D | D, March 2026 | 1ea6aa251e2334e2 (matches) | ti.com/lit/ds/symlink/esd2can24-q1.pdf |
+| GH | JST GH connectors | eGH.pdf | as downloaded | b1dcb317b6b9a4fb (matches) | jst-mfg.com/product/pdf/eng/eGH.pdf |
+| not fetched | Nexperia BZX84 series (the stop line's Zener) | | | | assets.nexperia.com answered 403 to a scripted download. **Since 2026-12-10 the part drawn is onsemi's, read: see "the last five" at the end of this file** |
+| not fetched | Littelfuse SMBJ series (the 5 V surge diode) | | | | littelfuse.com answered 403 to a scripted download. **Since 2026-12-10 the part drawn is Vishay's, read: see "the last five"** |
+
+### Connections, pin by pin
+
+"Far side" is the CAN cable's side of the isolator (`+5V_F`, `GND_F`); the battery side is the board's 3.3 V and ground.
+
+**ISO7763DW, "the isolator"** (ISO page 5: figure 4-4 for the DW package, table 4-1, column ISO7763)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | VCC1 | +5V_F | Power supply, side 1. 2.25 to 5.5 V; 6 V at most | p5; p7; p6 |
+| 2 | INA | CAN_RX_F (from the CAN driver's RXD) | Input, channel A. High from 0.7 x its side's supply, low to 0.3 x | p5; p7 |
+| 3 | INB | RUN_F (the stop line, after 4.7 kohm) | Input, channel B. Not below -0.5 V or above its supply + 0.5 V | p5; p6 |
+| 4 | INC | GND_F | Input, channel C. Tied low on purpose since 2026-12-09: with the far side powered its output is low | p5; p29 |
+| 5 | OUTD | CAN_TX_F (to the CAN driver's TXD) | Output, channel D | p5 |
+| 6 | OUTE | open | Output, channel E. Unused | p5 |
+| 7 | OUTF | open | Output, channel F. Unused | p5 |
+| 8 | GND1 | GND_F | Ground connection for VCC1 | p5 |
+| 9 | GND2 | GND | Ground connection for VCC2 | p5 |
+| 10 | INF | GND | Input, channel F. Unused: tied low. No reference, design decision | p5 |
+| 11 | INE | GND | Input, channel E. Unused: tied low. No reference, design decision | p5 |
+| 12 | IND | CAN_TX (from the module; waits for the socket) | Input, channel D. Open, the output goes to its default, HIGH for the part without F | p5; p29, table 7-2 |
+| 13 | OUTC | FAR_LOST (to the inverter below) | Output, channel C. LOW while the far side is powered (it follows INC); HIGH, the default, "when VCCI is unpowered": table 7-2. Undetermined while a supply is between 1.7 and 2.25 V: note 1 | p5; p29 |
+| 14 | OUTB | RUN_ISO (to the AND gate below) | Output, channel B. HIGH when the input side has no power: table 7-2, which is why it is gated | p5; p29 |
+| 15 | OUTA | CAN_RX (then 1 kohm to CAN_RX_R, the socket's net) | Output, channel A. 2 mA at a 3.3 V supply | p5; p7 |
+| 16 | VCC2 | +3V3 | Power supply, side 2 | p5 |
+| | | 100 nF from VCC1 to GND1 and from VCC2 to GND2 | "Decoupling capacitor ... 0.1 µF"; a 0.1 µF bypass capacitor is recommended at each supply | p31; p34 |
+
+KiCad's own symbol `Isolator:ISO7763DW` is used. Its sixteen pin numbers and names were printed by script and are
+the table's.
+
+**TCAN1044AVDRQ1, "CAN driver"** (CAN page 3: figure 5-2 for the D package, table 5-1)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | TXD | CAN_TX_F | CAN transmit data input; integrated pull-up. Held low, the driver is turned off after 1.2 to 4.0 ms | p3; p8, p17 |
+| 2 | GND | GND_F | Ground connection | p3 |
+| 3 | VCC | +5V_F | 5 V supply voltage. 4.5 to 5.5 V; 6 V at most | p3; p4 |
+| 4 | RXD | CAN_RX_F | CAN receive data output. High at least 0.8 x VIO, low at most 0.2 x VIO: with VIO at 5 V that is 4.0 V and 1.0 V, against the isolator's 3.5 V and 1.5 V | p3; p8; ISO p7 |
+| 5 | VIO | +5V_F | I/O supply voltage for devices with suffix V. 1.7 to 5.5 V | p3; p4 |
+| 6 | CANL | CANL | Low-level CAN bus line | p3 |
+| 7 | CANH | CANH | High-level CAN bus line | p3 |
+| 8 | STB | GND_F | Standby input; integrated pull-up. "If normal mode is the only intended mode of operation, the STB pin can be tied directly to GND" | p3; p16 |
+| | | 100 nF at VCC and at VIO | "typically 100nF, should be placed near the CAN transceiver's main VCC and VIO supply pins" | p24 |
+
+The other way, the isolator's output into TXD: TXD reads high from 0.7 x VIO = 3.5 V and low to 0.3 x VIO = 1.5 V
+(CAN p8). The isolator's output at a 5 V supply is at least its supply less 0.4 V, 4.6 V, at 4 mA, and at most 0.4 V
+low (ISO p13, "Electrical Characteristics, 5-V Supply"). On the battery side at 3.3 V it is at least 3.0 V at 2 mA and
+at most 0.3 V (ISO p15); what the module's pin needs has not been read (the socket's block).
+
+**ESD2CAN24DBZRQ1, "CAN protection diodes"** (CANESD page 3: figure 4-1, table 4-1)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | IO | CANH | ESD protected IO | p3 |
+| 2 | IO | CANL | ESD protected IO | p3 |
+| 3 | GND | GND_F | Connect to ground. 24 V working voltage | p3; p1 |
+
+**Superseded on 2026-12-10:** the gates below, the nets RUN_ISO and FAR_OK, and the isolator's INB on RUN_F are as
+drawn until then. What is drawn now is in "The two-channel board: the fixes after lessons 17 to 20" at the end of
+this file.
+
+**The stop line's far-side gate (added 2026-12-09): RUN = RUN_ISO AND NOT FAR_LOST.** Both parts were already on the
+board; their datasheets were downloaded from ti.com on 2026-12-09 (hashes in block 3's table).
+
+| Part | Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|---|
+| SN74LVC1G14DBVR, "far side lost, inverter" | 1 | N.C. | open | No internal connection | SCES218AA p3 |
+| | 2 | A | FAR_LOST | Schmitt input. At 3 V: switches high between 1.5 and 1.87 V, low between 0.84 and 1.16 V. The isolator gives 3.0 V or more, 0.3 V or less (ISO p15) | p3; p7 |
+| | 3 | GND | GND | | p3 |
+| | 4 | Y | FAR_OK | Output: VCC - 0.1 V at 100 µA; 2.4 V at 16 mA on 3 V | p3; p7 |
+| | 5 | VCC | +3V3 | | p3 |
+| SN74LVC1G08DBVR, "stop line AND far side has power" | 1 | A | RUN_ISO | Input: high from 2 V, low to 0.8 V, at 3 to 3.6 V | SCES217AA p3; p5 |
+| | 2 | B | FAR_OK | Input, as A | p3; p5 |
+| | 3 | GND | GND | | p3 |
+| | 4 | Y | RUN (to the may-run gate) | Output | p3 |
+| | 5 | VCC | +3V3 | | p3 |
+
+**JST GH 5-pin x 2 (BM05B-GHS-TBT), "CAN connector 1, 2"**: 1 +5V_F, 2 GND_F, 3 CANH, 4 CANL, 5 RUN_F_IN, shell GND_F.
+GH page 1: 1.0 A, 50 V, "secure locking function", "housings are designed to prevent incorrect mating". The order of
+the pins is ours: no reference, design decision (the channel board's order).
+
+### No reference, design decision (block 7)
+
+- 1 kohm between the isolator's CAN_RX output and the module: the channel board's value. Whether this module needs it
+  is **unverified**: its pins' behaviour before their supply is up has not been read.
+- 10 kohm pull-down and 4.7 kohm series resistor on the stop line; 120 ohm end-of-bus resistor on a jumper; 4.7 µF on
+  the far side's 5 V: the channel board's values.
+- Since 2026-12-09 the isolator's channel C says "far side lost" and gates the stop line. Losing the cable then
+  turns both gate drivers off at once, with no ramp down and no 15 ms wait. `decisions.md` 36 b cut the old
+  board's timer for this; the gate goes against that entry in part, and is for the owner to confirm.
+- RUN does not go to the module (`fpga/dual/rtl/dual_top.v` has no pin for it).
+
+### Not drawn, not read, or unverified (block 7)
+
+- **Not drawn:** the stop line's 5.1 V Zener (BZX84-C5V1) and the far side's surge diode (SMBJ5.0A). Their datasheets
+  could not be fetched from the makers' sites (403), so they were not read again and the parts are left out. The
+  channel board's rows for them ("The audit fixes") stand for that board only. Without them a wrong voltage on the
+  stop wire or a surge on the cable's 5 V has nothing to stop it but the 4.7 kohm.
+- **Unverified:** the module's input levels for CAN_RX_R (the socket's block, not drawn).
+- **Fixed 2026-12-09:** as first drawn, an unpowered far side made RUN high, which is "run" (ISO table 7-2). RUN is
+  now gated with the isolator's channel C; `dual/check.py` part 7 works the four cases through the parts drawn.
+  **Still not covered:** a far-side supply between 1.7 and 2.25 V (outputs undetermined, table 7-2 note 1); the stop
+  wire held high with the 5 V wire broken (note 2: an input can weakly power the unpowered side); timing.
+- The footprints: not compared again.
+- Not simulated: the whole block.
+
+## The two-channel board: the encoder ports (block 8, added 2026-12-09)
+
+`dual/circuit.py`, groups "encoder1" and "encoder2": one of the channel board's two encoder ports, copied for each
+motor, with the supply fixed at 5 V. As for block 7, each file was downloaded again from its maker's site on
+2026-12-09 and every IC pin below was read from it again.
+
+What this section does not cover: the footprints (the channel board's, not compared again); the encoder itself (none
+is chosen, so its current and its output levels are not known); and how the block behaves. Nothing of it is simulated.
+
+### Documents
+
+| Short name | Part | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| RX | TI AM26LV32E | SLLS849E | E, August 2023 | 2e3c8f022c192972 (the same file as above: the hash matches) | ti.com/lit/ds/symlink/am26lv32e.pdf |
+| LIM | TI TPS2553 | SLVS841G | G, October 2026 | b6a2d18ce02fb21e (matches) | ti.com/lit/ds/symlink/tps2553.pdf |
+| GH | JST GH connectors | eGH.pdf | as downloaded | b1dcb317b6b9a4fb (matches) | jst-mfg.com/product/pdf/eng/eGH.pdf |
+
+### Connections, pin by pin (each channel the same; nets are M1_... or M2_...)
+
+**AM26LV32EIPWR, "encoder receivers"** (RX page 3: figure 5-1 for the PW package, table 5-1)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | 1B | ENC_AN | Differential input (inverting). An input may be at -7 to +7 V in use, +-14 V at most | p3; p4 |
+| 2 | 1A | ENC_AP | Differential input (noninverting). Read as high from +0.2 V across the pair, low from -0.2 V | p3; p5 |
+| 3 | 1Y | ENC_A (to the module; waits for the socket) | Logic level output. High at least 2.4 V at 5 mA, VCC - 0.1 V at 100 µA; low at most 0.5 V at 5 mA | p3; p5 |
+| 4 | G | +3V3 | Active-high select. G high: the outputs are on | p3; p9, table 8-1 |
+| 5 | 2Y | ENC_B (to the module) | Logic level output | p3 |
+| 6 | 2A | ENC_BP | Differential input (noninverting) | p3 |
+| 7 | 2B | ENC_BN | Differential input (inverting) | p3 |
+| 8 | GND | GND | Ground | p3 |
+| 9 | 3B | ENC_ZN | Differential input (inverting) | p3 |
+| 10 | 3A | ENC_ZP | Differential input (noninverting) | p3 |
+| 11 | 3Y | ENC_Z (to the module) | Logic level output | p3 |
+| 12 | G (overbar; G_N here) | GND | Active-low select. With G high its level does not matter (X in table 8-1); tied low | p3; p9 |
+| 13 | 4Y | open | Logic level output. Unused | p3 |
+| 14 | 4A | open | Unused. Inputs open: the output is high (table 8-1, "Open"); "open circuit fail-safe" | p3; p9; p1, p8 |
+| 15 | 4B | open | Unused, as 4A | p3; p9 |
+| 16 | VCC | +3V3 | Power supply. 3 to 3.6 V | p3; p4 |
+| | | 100 nF from VCC to ground | "Place 0.1-µF bypass capacitors close to the power-supply pins" | p11 |
+
+**TPS2553DBVR, "encoder supply switch"** (LIM page 4: figure 5-1 for the DBV package, table 5-1, column TPS2553 SOT-23)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | IN | +5V (the board's 5 V; waits for the supplies, block 3) | Input voltage, 2.5 to 6.5 V; "connect a 0.1µF or greater ceramic capacitor from IN to GND" | p4; p5; p21 |
+| 2 | GND | GND | Ground connection | p4 |
+| 3 | EN | +5V (always on) | "Enable input, logic high turns on power switch" (the TPS2553; the TPS2552 is the other way). High from 1.1 V; 0 to 6.5 V allowed | p4; p5 |
+| 4 | FAULT (overbar) | open | Active-low open-drain output, asserted during overcurrent, overtemperature or reverse voltage. Not used: no reference, design decision | p4 |
+| 5 | ILIM | ENC_ILIM, 47.5 kΩ 1 % to ground | Resistor sets the current limit; 15 to 232 kΩ. Least 25230 / R^1.016, typical 23950 / R^0.977, most 22980 / R^0.94 (R in kΩ, mA): 499 / 551 / 610 mA, worked again by hand | p4; p5; p16 eq. 1, p17 eq. 2 and 3 |
+| 6 | OUT | +5V_ENC (the connector's pin 1) | Power-switch output. Continuous current to 1.2 A | p4; p5 |
+
+**JST GH 10-pin (BM10B-GHS-TBT), "encoder connector"**: 1 +5V_ENC, 2 GND, 3 ENC_AP, 4 ENC_AN, 5 ENC_BP, 6 ENC_BN, 7 ENC_ZP,
+8 ENC_ZN, 9 TEMP_MOTOR_IN (the motor's thermistor), 10 GND, shell GND. GH page 1: 1.0 A, 50 V; the supply's limit of
+610 mA at most is under it. The order of the pins is ours: no reference, design decision.
+
+### No reference, design decision (block 8)
+
+- **The motor's thermistor on pins 9 and 10 of the encoder connector.** Claude's choice on 2026-12-09, not the
+  owner's. The channel board had it on the Hall port, which this board does not have; pins 9 and 10 were an absolute
+  encoder's clock pair there, which is cut.
+- One supply switch for each port, not one for both: a short on one cable leaves the other encoder alone.
+- EN tied to the 5 V and FAULT open: the FPGA design has no pins for them.
+- 120 Ω across each pair through a solder jumper, and 4.7 kΩ bias resistors: the channel board's values.
+  `channel/blocks.py` works the bias out (1.65 V on the - input; 0.2 V needed, RX p5), but it reads the channel
+  board's parts, not these.
+- 10 µF on the encoder's 5 V: the channel board's value.
+
+### Not read, or unverified (block 8)
+
+- **Unverified:** the bias with the receiver's own input resistance counted. RX p5 gives 4 kΩ at least, 17 kΩ
+  typical, for each input; the sum in `channel/blocks.py` leaves it out. By hand with 4 kΩ from each input to
+  ground the + input sits near 1.5 V and the - input near 1.0 V: about 0.5 V apart, more than the 0.2 V needed. But
+  where that resistance really goes to inside the part was not found in the datasheet, so this is not a result.
+- **Unverified:** the module's input levels for ENC_A, ENC_B, ENC_Z (the socket's block, not drawn).
+- With the jumper made and the cable unplugged the output is not defined (RX p9, the "?" rows): open-circuit
+  fail-safe only (RX p1, p8).
+- What the supply switch does in its limit beyond holding the current (heating, switching off and on): LIM pages 14
+  to 16 were not read through.
+- The footprints: not compared again.
+- Not simulated: the whole block. In `sim/14_closed_loop` the encoder goes straight to the FPGA's pins.
+
+## The two-channel board: the supplies (block 3, added 2026-12-09)
+
+`dual/circuit.py`, group "supply": the channel board's 12 V, 5 V and 3.3 V regulators, copied with their values. Its
+1.1 V and 2.5 V regulators and its switch-over to USB power are not copied (the module makes its own rails; there is
+no USB socket). Each file was downloaded again from its maker's site on 2026-12-09 and every IC pin below was read
+from it again. The load on each rail is added up by hand in `dual/circuit.py` and again by `dual/check.py`, part 5.
+
+What this section does not cover: the footprints (the channel board's, not compared again); heat; the order the rails
+come up in; and how the regulators behave. Nothing of this block is simulated.
+
+### Documents
+
+| Short name | Part | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| BK12 | TI LM5164 | SNVSAU4D | D, February 2026 | cce03619fbe13951 (the same file as above: the hash matches) | ti.com/lit/ds/symlink/lm5164.pdf |
+| BK5 | TI TPS62933 | SLUSEA4D | D, August 2022 | 16ec2eac43c7374e (matches) | ti.com/lit/ds/symlink/tps62933.pdf |
+| BK3 | TI TLV62569 | SLVSDG1C | C, October 2017 | 1ba6f55dfe678d06 (matches) | ti.com/lit/ds/symlink/tlv62569.pdf |
+| SRN | Bourns SRN8040TA | its datasheet | as downloaded | 77ebfdb7695a8c99 (matches) | bourns.com/docs/product-datasheets/srn8040ta.pdf |
+| SRP70 | Bourns SRP7028A | its datasheet | as downloaded | 64bc2dfa9faf2ade (matches) | bourns.com/docs/product-datasheets/srp7028a.pdf |
+| SRP40 | Bourns SRP4020TA | its datasheet | as downloaded | 601b2bd60f01531d (matches) | bourns.com/docs/product-datasheets/srp4020ta.pdf |
+| | TI SN74LVC2G08, SN74LVC1G14, SN74LVC1G74, SN74LVC1G08 | their datasheets | as downloaded | 75dff6a7b9ba9888, 744dfc4231654ba6, e46a5a867fec7422, 627e4419b28215e0 | ti.com/lit/ds/symlink/. Read for one row each: ICC 10 µA, and 500 µA more for an input that is not at a rail (pages 6, 7, 7, 6) |
+
+### Connections, pin by pin
+
+**LM5164DDAR, "12 V regulator"** (BK12 page 3: figure 4-1, table 4-1)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | GND | GND | Ground connection for internal circuits | p3 |
+| 2 | VIN | VBUS | Regulator supply input. 6 to 100 V. 2 x 2.2 µF 100 V beside it (the channel board's value; TI's figure shows 2.2 µF) | p3; p4; p1 |
+| 3 | EN/UVLO | VBUS | Starts above 1.5 V. May be joined to VIN ("or connect directly to VIN"); rated 100 V | p3; p14; p4 |
+| 4 | RON | BK12_RON, 100 kΩ to ground | Sets the on-time. RON (kΩ) = VOUT x 2500 / frequency (kHz): 300 kHz. On-time (µs) = RON / (VIN x 2.5): 0.53 µs at 75 V; 50 ns at least | p3; p12 eq. 11, 12; p17; p4 |
+| 5 | FB | BK12_FB: 453 kΩ from +12V, 49.9 kΩ to ground | Feedback input; regulates at 1.181 / 1.2 / 1.218 V: 12.09 V | p3; p5; p16, p17 |
+| 6 | PGOOD | open | Open-drain power good. Not used | p3 |
+| 7 | BST | BK12_BST, 2.2 nF to SW | "Required to connect a high-quality 2.2nF 50V X7R ceramic capacitor between BST and SW" | p3 |
+| 8 | SW | BK12_SW, to the 68 µH coil | Switching node | p3 |
+| pad | EP | GND | No internal connection; connect to the GND pin | p3 |
+| | | 453 kΩ from SW, 3.3 nF to +12V, 56 pF to FB | TI's 12 V, 1 A, 300 kHz design: RA 453 kΩ, CA 3.3 nF, CB 56 pF, LO 68 µH | p16 figure 7-1; p17 table 7-1; p19 |
+
+Ratings read: 1 A out (p1). Peak current limit 1.25 / 1.5 / 1.75 A; valley limit 0.95 A at least (p6).
+
+**TPS62933DRLR, "5 V regulator"** (BK5 page 3: figure 7-1; table 7-1 on pages 3 and 4)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | RT | open | "Float for 500 kHz" | p3 |
+| 2 | EN | open | "Driving EN high or leaving this pin floating enables the converter". 6 V at most, so it is not joined to the 12 V | p3; p5 |
+| 3 | VIN | +12V | 3.8 to 30 V. 10 µF and 0.1 µF beside it | p3; p6; p32 |
+| 4 | GND | GND | | p3 |
+| 5 | SW | BK5_SW, to the 6.8 µH coil | | p3 |
+| 6 | BST | BK5_BST, 100 nF to SW | "A 0.1-µF ceramic capacitor must be connected between the BST to SW pins" | p3; p29 |
+| 7 | SS | BK5_SS, 33 nF to ground | Soft start. "Do not float"; 6.8 nF at least. 33 nF: about 5 ms | p4; p28, p29 |
+| 8 | FB | BK5_FB: 53.6 kΩ from +5V, 10.2 kΩ to ground | 0.8 V reference (788 to 812 mV): 5.004 V. TI's own example values | p4; p6; p28, p29 |
+
+Ratings read: the TPS62933 (no letter) is the 3 A part with the SS pin (p3, the comparison table). High-side current
+limit 4.2 A at least; low-side 2.9 A at least (p6, p7). TI's example coil is 6.8 µH (p31).
+
+**TLV62569PDDCR, "3.3 V regulator"** (BK3 page 3: the DDC drawing and the pin table, column SOT23-6)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | EN | +5V | "Logic high enables the device ... Do not leave floating". High from 1.2 V; 6 V at most | p3; p4 |
+| 2 | GND | GND | | p3 |
+| 3 | SW | BK33_SW, to the 2.2 µH coil | | p3 |
+| 4 | VIN | +5V | 2.5 to 5.5 V; 6 V at most. 4.7 µF beside it | p3; p4; p10 |
+| 5 | PG | open | Open-drain power good, the P version. "If it's not used, leave the pin floating" | p3 |
+| 6 | FB | BK33_FB: 453 kΩ from +3V3 with 6.8 pF across it, 100 kΩ to ground | 0.588 / 0.6 / 0.612 V: 3.318 V. 6.8 pF is recommended with a 100 kΩ lower resistor | p3; p4; p9 |
+
+Ratings read: 2 A out, 1.5 MHz typical (p1, p8). High-side current limit 3 A at least for this package (p5).
+2.2 µH with 10 µF is one of the combinations of table 4 (p9); TI's example uses the same pair (p8).
+
+**The coils** (page 1 of each): SRN8040TA-680M 68 µH, 1.65 A (heating), 1.75 A (saturation). SRP7028A-6R8M 6.8 µH,
+4.5 A, 8 A. SRP4020TA-2R2M 2.2 µH, 4.0 A, 6.0 A (in the text taken from that PDF the 6.0 runs into a drawing's
+dimension; it was read from the row by eye).
+
+### The loads' figures, and where each was read (the sum itself is in `dual/circuit.py`)
+
+| Load | Figure used | Page |
+|---|---|---|
+| INA240 | 2.6 mA at most over temperature (2.4 mA at 25 °C) | INA240 p5 |
+| ADS7038 | analog 0.60 mA at most at full rate (the 5 V row); digital 0.56 mA (the 5 V row, a typical figure: no most is given) | ADS7038 p6 |
+| LM339LV | 50 µA a comparator at most over temperature (35 µA at 25 °C) | LM339LV p12, section 5.11, the LM339LV's own table. (Until a review on 2026-12-09 this row cited p8, which is the TL3x1LV's table, section 5.7; the figures happen to be the same) |
+| DRV8353, the VREF pin | 2.5 mA at most, 1.5 mA typical, given with VREF at 5 V; ours is at 3.3 V | DRV8353 p15, "IVREF, VREF input current" |
+| AM26LV32E | 17 mA at most, no load | RX p5 |
+| ISO7763, one side at 3.3 V | 8.4 mA at most with its inputs low and steady; 6.6 mA at 1 Mbit/s | ISO p16 |
+| SN74LVC1G123 | 20 µA resting, 280 µA while timing, at 3 V | SN74LVC1G123 p5 |
+| Logic gates and switches | 10 µA each; 500 µA more for an input not at a rail | their pages 6 or 7 |
+| TPS2553 (the encoders) | 610 mA at most with 47.5 kΩ | LIM p16 eq. 1 |
+
+### No reference, design decision, allowance or assumption (block 3)
+
+- **Assumed: the module's current.** Sipeed's specification says only "Working Current: Depends on actual operating
+  conditions" (section 1.2). 200 mA at 5 V and 50 mA at 3.3 V for its I/O banks are the channel board's allowances
+  for a different FPGA. If the module draws more, the 12 V rail is the one that runs out.
+- Corrected on 2026-12-09 after a review: the gate driver's VREF pin was an allowance of 1 mA, "not read". The
+  datasheet does give it (p15: 2.5 mA at most); the sum now uses that. 3.3 V went from 140 to 143 mA.
+- Corrected on 2026-12-09 after the same review: the 3.3 V regulator's output capacitor is now "10 µF 10 V X7R" and
+  its input capacitor "4.7 µF 10 V X7R", TI's own example parts (BK3 p8). The output one was "10u 6.3V" with no kind
+  named. BK3 p9 (table 4, note 2) counts on the working capacitance being as little as half the printed figure, and
+  p10 asks for X7R or X5R. No capacitor maker's own curve has been read.
+- **The same wrong pages may be cited elsewhere.** "Read again on 2026-12-09, on a new machine" above cites LM339LV
+  page 8 (output low) and page 9 (delay) for the trip comparators' model. Those pages are the TL3x1LV's tables. The
+  LM339LV's own are sections 5.11 and 5.12, pages 12 and 13; page 13 gives the same 600 ns typical. The output-low
+  figure was not read again here, and that row is left as it was.
+- **Allowance:** 85 % efficiency for each regulator. No efficiency curve was read at these loads.
+- The input and output capacitors of the 12 V and 5 V regulators are the channel board's values.
+- 12 V as a step on the way, used by nothing else.
+
+### Not read, or unverified (block 3)
+
+- **Unverified:** the 12 V regulator's temperature at 0.75 A from 50 V.
+- **Unverified:** the order the rails come up in, and whether the module or the isolator minds.
+- **Unverified:** what an encoder draws. The 5 V sum uses each port's limit (610 mA), which is the most it can be.
+- The pull resistors' 8.9 mA for a channel is a sum by Ohm's law with each at its worst; no script repeats it.
+- The footprints: not compared again.
+- Not simulated: the whole block. The simulated bus also lacks the 12 V regulator's two input capacitors and the
+  regulators' draw (`sim/14_closed_loop/netlist.py` says so).
+
+## The two-channel board: the module's socket (block 2, added 2026-12-09)
+
+`dual/circuit.py`, group "socket": the two connectors the FPGA module plugs into, its supplies, a programming
+header, and the module pin chosen for each of the board's 41 signals.
+
+What this section does not cover: whether the module starts (three resistors are not drawn); the footprint (none
+exists); which pad is pin 1; the FPGA's clock; Gowin's own rules for the FPGA's pins.
+
+**All five of those were closed on 2026-12-10: see "The two-channel board: the last five" at the end of this file.
+The "Not drawn, not read, or unverified" list below is kept as it stood on 2026-12-09.**
+
+### Documents
+
+| Short name | What | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| SPEC | Sipeed Tang Primer 25K (the module) | "Tang Primer 25K Specification v1.0" | v1.0, 2023-09-15 | f0676232cbd32e3e | **A distributor's copy** (akizukidenshi.com), the file already in `docs/datasheets/`. Not compared with Sipeed's own |
+| WIKI | Sipeed's own page for the module | wiki.sipeed.com/hardware/en/tang/tang-primer-25k/primer-25k.html | as fetched 2026-12-09 | not kept | Sipeed. Says "2x60P BTB" and 75 general pins. No pin table |
+| not fetched | Sipeed's own files: specification, schematic, "PCB Lib", "Designator drawing" | dl.sipeed.com/shareURL/TANG/Primer_25K | | | The site serves an empty page that loads its file list with a script; a plain download gets no file. Not scripted around, and no other source was tried |
+| HRS | Hirose DF40 connectors | "[DF40] Series Catalog", 25 pages | as downloaded 2026-12-09 | 07c0175a0133f222 | hirose.com (the DF40 series page's own catalogue link), kept as `hirose_df40.pdf` |
+
+### What was read, and where
+
+| Fact | Used for | Page |
+|---|---|---|
+| The module carries DF40C-60DP-0.4V(51); the base board carries DF40C-60DS-0.4V(51); "BTB female connector has several heights for users to choose" | the two sockets | SPEC section 1.2 |
+| DF40C-60DS-0.4V: receptacle, 60 positions, stacking height 1.5 mm, with its "Recommended PCB Pattern". DF40C-60DP-0.4V: listed with 60 positions (which kind of part page 14 calls it was not read) | the part is what SPEC says it is | HRS p8; p14 |
+| Rated current 0.3 A a contact, 50 V | five 5 V contacts carry the module's supply; 200 mA is assumed | HRS p5 |
+| **"This connector has no polarity"** | nothing on the part says which end is pin 1 | HRS p8 note 4; p14 note 5 |
+| The board gives the module 3.6 to 5.5 V on VCC_5V; "Working Current: Depends on actual operating conditions" | +5V to J2 pins 52, 54, 56, 58, 60 ("VDD_5V0 Input") | SPEC section 1.4; section 3 |
+| "Mainboard provides VCCIO0/1, VCCIO2/3, VCCIO6/7 for Coreboard" | +3V3 to J1 24, 26; J2 2, 4; J1 29, 31 | SPEC section 1.4; section 3 |
+| "Reasonably configure READY, DONE, and JTAG_TCK through resistors on the Mainboard" | **not drawn**: no values, no direction | SPEC section 1.4 |
+| For each of the 120 pins: ground, supply, camera link, or an FPGA ball with its bank, bank voltage and second job. 75 FPGA pins | `MODULE_IO`, `MODULE_OTHER` in `dual/circuit.py`, taken from the PDF's text by script; 17 grounds | SPEC section 3 (four pages) |
+| Bank 4, 5 and 10 pins are fixed at 3.3 V; the others follow their VCCIO input | all three VCCIO inputs get 3.3 V, so every pin is at 3.3 V | SPEC section 3, "Bank Voltage" |
+| Second jobs: JTAG_TCK, TMS, TDO, TDI on J2 21, 23, 25, 27; RECONFIG J2 13; CLKHOLD_N J2 17; READY J1 17; DONE J1 25 | none of these carries a signal of ours; the four JTAG pins go to the programming header | SPEC section 3 |
+
+### The signals' pins
+
+The table of port, net, socket pin and FPGA ball is in `dual/circuit.py` between TABLE-BEGIN and TABLE-END, and
+`dual/check.py` part 6 fails if it stops matching the data. In short: motor 1 on J2 (banks 2, 3 and three pins of
+bank 5), motor 2 on J1 (banks 7 and 6), CAN and the watchdog on J1 (bank 1). Which pin carries which signal is
+**ours: no reference, design decision.**
+
+### No reference, design decision (block 2)
+
+- The choice of pin for each signal, and its rules (one connector for each channel; no pin with a start-up or
+  programming job; the clock-capable pins of banks 0 and 1 left free).
+- 100 nF at each bank supply, 10 µF and 100 nF at the 5 V pins. The specification asks for none.
+- The module's 1.8 V, 2.5 V and 3.3 V outputs left open. No current is stated for them.
+- The programming header: six pins, 3.3 V, ground and the four JTAG pins, in our own order.
+
+### Not drawn, not read, or unverified (block 2)
+
+- **Unverified: the pinout itself against Sipeed's own site.** It is Sipeed's document in a distributor's copy.
+- **Unverified: which pad of each socket is pin 1,** and where J1 and J2 sit against each other. Hirose's part has
+  no polarity; the answer is in Sipeed's drawings, not fetched. Nothing may be laid out before this is known.
+- **Not drawn: the socket's footprint.** KiCad's library has none for the 60-position DF40. The name in
+  `dual/circuit.py` is a placeholder. Hirose's land pattern (HRS p8) has not been turned into one.
+- **Not drawn: the resistors on READY, DONE and JTAG_TCK.** Until they are, the module may not start.
+- **Unverified:** whether a pin's second job (clock and PLL inputs) or Gowin's rules for the GW5A-25 restrict any
+  chosen pin. Gowin's pin list was not read. Nothing has been built for this FPGA with the open-source tools.
+- **Not read:** the module's own oscillator and which ball it is on; the FPGA design's clock is not written.
+- **Not read:** what the "(51)" at the end of the Hirose part number stands for; the mated height Sipeed's own
+  base board uses.
+- **Unverified:** the order the module's 5 V and its bank supplies must come up in. On this board the 3.3 V
+  follows the 5 V.
+- The module's current: assumed, as in block 3.
+- Not simulated: the socket. The FPGA design is joined to the board's nets directly.
+
+## The two-channel board: the last five (added 2026-12-10)
+
+`dual/circuit.py`: the module verified from Sipeed's own files, the socket's footprint, the start-up resistors, the
+battery entry (block 4), and CAN's two wrong-plug diodes. `dual/check.py` parts 6 and 8 to 11.
+
+What this section does not cover: the module's running current (no maker publishes one); anything measured; any
+board layout. Each "not covered" is repeated where it applies below.
+
+### Documents
+
+All in `docs/datasheets/` (out of git). "Plain request" means one HTTP GET with no login, script or browser.
+
+| Short name | What | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| SOM | Sipeed Tang Primer 25K, the module's schematic | Tang_Primer_25K_52300_Schematic.pdf, 5 pages | board 52300 | ec85697c31ace14a | dl.sipeed.com/fileList/TANG/Primer_25K/02_Schematic, plain request. Kept as `sipeed_tang_primer_25k/som_52300_schematic.pdf` |
+| DOCK | Sipeed's own base board, schematic | Tang_Primer_25K_Dock_60033_Schematic.pdf | board 60033 | 3242b0708a21e7be | same folder. `.../dock_60033_schematic.pdf` (and Tang_25K_60033.pdf, f53c328ddb2e71cf) |
+| SIPFP | Sipeed's KiCad footprint of the two sockets for a base board | Tang_Primer_25K_Footprint.kicad_pcb (and .kicad_sch, 3b349c97dd7611a9) | none printed | 9c671592607feb27 | .../06_PCB_Lib/KICAD. `.../footprint.kicad_pcb` |
+| DIM | The module's outline drawing | Tang_Primer_25K_52300_Dimension.pdf and .dxf | board 52300 | f655786aa0ab58cb, 4659cad82f6726ca | .../04_Mechanical_drawing |
+| SPEC | Sipeed's specification v1.0 | | | f0676232cbd32e3e | **Still the distributor's copy.** Sipeed's site answered the plain request for this one file with `{"code":-1,"msg":"Is file"}`; its own download button goes through a check that a browser must solve, which was not scripted around |
+| DS1103 | Gowin GW5A series data sheet | DS1103-1.1.1E | 1.1.1E, 2026-12-07 | 109265254224924a | cdn.gowinsemi.com.cn, plain request. `gowin_ds1103e.pdf`. An older copy, DS1103-1.0E (preliminary, 50 pages), is on Sipeed's site: cbd39531d1f8d9a1 |
+| UG985 | Gowin GW5A-25 pinout | UG985-1.9.5E | 1.9.5E | b4a868383b3785ef | cdn.gowinsemi.com.cn. `gowin_ug985e.pdf`. Sipeed's older copy, 1.2.1E: b4ac3930a2f6b2d6 |
+| UG987 | Gowin GW5A-25 schematic manual | UG987-1.3.3E | 1.3.3E, 08/21/2026 | 68e729c821c35720 | cdn.gowinsemi.com.cn. `gowin_ug987e.pdf`. Sipeed's older copy, 1.0.5E: fb7961c319eff180 |
+| UG304 | Gowin power supply guide | UG304-1.3.8E | 1.3.8E | 1a4bf88f43bf8130 | cdn.gowinsemi.com.cn. `gowin_ug304e.pdf` |
+| HRS | Hirose DF40 catalogue | as block 2 | | 07c0175a0133f222 | as block 2 |
+| FUSE | Bel Fuse 0ACH brick fuses | "Type 0ACH", 3 pages | Rev. 0ACH Apr2023 | 29f48256b5ea3339 | belfuse.com/media/datasheets/products/circuit-protection/ds-CP-0ACH-series.pdf. `belfuse_0ach.pdf` |
+| TVS | Vishay SMBJ5.0A thru SMBJ188A | document 88392 | 09-Jan-2024 | 1b65b57a43111280 | vishay.com/docs/88392/smbj.pdf. `vishay_smbj.pdf` |
+| ZEN | onsemi BZX84CxxxLT1G Zener diodes | BZX84C2V4LT1/D | Rev. 24, November 2026 | 4149918755a4369c | onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf. `onsemi_bzx84c.pdf` |
+| XT | Amass XT90PW-M (looked at, NOT used) | "Product Specification XT90PW-M", 1 page | Ver. 2026V0E | ac857806db8cdaf5 | china-amass.net/uploads/XT90PW-M-SPEC.pdf. `amass_xt90pw-m.pdf` |
+| refused | Littelfuse (fuses, SMBJ), Nexperia (BZX84), Schurter (UHP fuse), Würth (REDCUBE terminals), a Bourns fuse | | | | 403 or "not found" to a plain request. None read, none used |
+
+### The module: what was read, and where
+
+| Fact | Used for | Page |
+|---|---|---|
+| Every pad of J1 and J2 with its net; each FPGA net is named after its ball | **the pin table: all 120 pins agree with `MODULE_IO` and `MODULE_OTHER`.** `dual/compare_module.py` (check part 11) repeats it whenever the file is present | SIPFP. Also SOM p5 (the connectors) against p3 (the balls), compared once by a script that read the PDF's text by position: no difference |
+| The module's plugs are DF40C-60DP-0.4V(51), with four shield tabs S1 to S4 on ground | the socket part; nothing to draw for the tabs | SOM p5 |
+| Both sockets at the same angle, same x, centres 13.97 mm apart, J2 above J1 seen from the base board's top; in each, pin 1 at the left end of the upper row, pin 2 under it | which pad is pin 1; the placement constraint in `dual/circuit.py` | SIPFP, read with KiCad's Python module (J1 at 150.4188, 103.8606; J2 at 150.4188, 89.8906). DIM prints 14.0 |
+| Module 22.86 × 17.78 mm; four 1.7 mm holes on 19.05 × 13.97 mm, each socket midway between two holes; 3.1 mm thick over all, board 1.1 mm | the outline and holes for the layout; "keep the area under the module free" | DIM (PDF: "22.9", "17.8", "3.1", "1.1"; the DXF for the exact figures, read by script and by eye). **By eye:** that each socket's centre is on the line through a hole pair |
+| The module carries no pull-up on READY, DONE, RECONFIG or the JTAG pins (only 4.7 kΩ on its flash memory's CS, WP and HOLD) | the board must supply them | SOM, all pages |
+| 50 MHz oscillator Y1100, through C1101 10 nF, to net CLK on ball E2 | the clock: nothing on our board. **The FPGA design expects 36 MHz** | SOM p3. E2 is IOB12A/GCLKT_10B/D07/SSPI_WPN: UG985 MG121N list |
+| VCC_5V feeds a TMI7003C (1.8, 3.3, 2.5 V) and two SY8089AAC (1.2 V, 0.9 V) | where the module's current goes. **Those two parts' datasheets were not read** | SOM p4 |
+| Banks 4, 5 and 10 are on the module's own 3.3 V | the start-up pull-ups go to MOD_3V3, the module's 3.3 V output | SOM p3 |
+| Sipeed's base board: READY and DONE each 49.9 kΩ to the module's 3.3 V (and an LED), TCK 5.1 kΩ to ground, nothing on RECONFIG; the three bank supplies from the module's 3.3 V through ferrite beads | compared with Gowin's values; ours feeds the banks from the board's +3V3 | DOCK p1 |
+| "READY/DONE is open-drain output, external pull-up resistance is required" (drawn with 1 kΩ to 3.3 V); RECONFIG_N an input with a weak pull-up, to stay high while power comes up | 4.7 kΩ pull-ups on READY and DONE; RECONFIG left open | UG987 figure 3-1 and its notes (1.0.5E p7; the same in 1.3.3E) |
+| 4.7 kΩ from TCK to ground; TMS and TDI have weak pull-ups inside | 4.7 kΩ pull-down on TCK | UG987 figure 4-1 |
+| After loading a GW5A turns to SSPI mode; "If SSPI mode is not used, make sure that SSPI_HOLDN has a pull-down resistor or SSPI_CSN has a pull-up" | 4.7 kΩ pull-up on TMS, whose ball B1 is also SSPI_CSN | UG987 4.1.1; UG985 MG121N list (B1: IOB10A/D03/SSPI_CS_N and IOR3A/TMS) |
+| MG121N: MODE1 grounded inside, MODE0 on the bank supply inside; IOT29A/PUDC_B grounded inside ("PUDC_B low: all GPIOs except PUDC_B weak pull-up") | loads from its own flash, nothing to draw; **every pin is pulled up while loading** | UG985-1.9.5E MG121N list and pin definitions |
+| "Before and during configuration, all GPIOs of the device have weak pull-up by default" | the same | DS1103-1.0E p10 of 50. The sentence was not found again in 1.1.1E |
+| I/O pull-up current 400 µA at most (150 and 50 µA for the weaker settings). **Which setting applies while loading is not stated** | the pull-downs: 1.5 kΩ gives 0.60 V; 4.7 kΩ gave 1.88 V | DS1103-1.1.1E table 3-16, p53 of 87 |
+| LVC gates read low at 0.8 V or less (3 to 3.6 V) | the level the pull-downs must reach | SN74LVC2G08 p5, SN74LVC1G74 p6, SN74LVC1G123 p4 |
+| Second jobs of every ball used. J2 3 (B2) is also D08 and J2 5 (C2) D09; J2 15 (E1) RDWR_B; J2 17 (D1) CLKHOLD_N/SSI3; the JTAG balls are also the SSPI pins. Every other ball used: clock, PLL or DQ roles only | **M1_ENC_Z moved from J2 3 to J2 9, M1_ENC_A from J2 5 to J2 7** | UG985-1.9.5E MG121N list, by script over the PDF's text and by eye. UG985 numbers some clock inputs differently from SPEC (F2: GCLKT_9B against GCLKT_12): not followed up |
+| Standing current, typical, 25 °C: core 30 mA, auxiliary 2 mA, 1 mA a bank (at 2.5 V), 4 mA the regulator inside | about 45 mW: the only sourced figure for the module's current. **No running current is published**; Gowin points to its own power tool (UG987 2.3), not open source, not used | DS1103-1.1.1E table 3-19, p55 of 87 |
+| The pins of one bank together: no more than 8 mA times the number of pins | 2.2 mA a pull-down is inside it | DS1103-1.1.1E p59 to p63, the notes under the tables |
+| No order asked between core and pin supplies; the auxiliary supply recommended before the core (inside the module) | the rails' order | UG304-1.3.8E 3.3; UG987-1.3.3E 2.3 |
+
+### The socket's footprint
+
+| Fact | Used for | Page |
+|---|---|---|
+| DF40C (no retention tab), 60 positions: pitch 0.4 ±0.02; pad 0.2 ±0.02 wide; B = 11.6 from first to last pad; 3.78 (+0.05/0) over the pads' outer ends, 2.38 (0/−0.05) between their inner ends; A = 14.6 long; housing 2.88 ±0.2 across | `dual:Hirose_DF40C-60DS-0.4V_51`: 60 pads of 0.2 × 0.70 mm, rows 3.08 mm apart | HRS p8, "Recommended PCB Pattern" and the table |
+| "1.5 Max." across the middle; note 3: the hatched part "is insulation area" | drawn as two boxes on the comments layer. **Not resolved what exactly it asks of the board** | HRS p8 |
+| Stencil 0.12 mm, openings 80 % | paste openings 0.18 × 0.62 mm. The split between the two directions: no reference, design decision | HRS p21 |
+| "Avoid supporting the PCB only with the connectors" | the four holes are for spacers | HRS p21 |
+| Sipeed's own pads: 0.2007 × 0.7010 mm, pitch 0.3988, rows 3.0785 apart | agrees with Hirose within Sipeed's rounding to thousandths of an inch | SIPFP |
+
+### The battery entry and CAN's two diodes
+
+| Part: pins | Our nets | Page |
+|---|---|---|
+| Bel Fuse 0ACH-K100: two end caps | BATT_P, VBUS | FUSE p1: 60 to 100 A parts 72 V DC, 1000 A DC interrupting; 100 % for 4 hours at least, 350 % within 10 s. p2: 100 A part 0.29 mΩ cold, 55 mV, pre-arcing I²t 5000 A²s; the temperature re-rating curve (**0.83 at 60 °C read by eye**). p3: body 12.3 × 4.5 × 4.5 mm; pad layout 13.8 over all, pads 4.7 × 5.8, 4.4 between; "80A-100A: Recommend trace thickness is 6oz; the minimum trace width is 33mm" |
+| Vishay SMBJ58A: 1 cathode (band), 2 anode | VBUS, GND | TVS p1 (600 W, band is the cathode, 100 A forward for 8.3 ms); p2 the row SMBJ58A: 58 V stand-off, 64.4 to 71.2 V at 1 mA, 93.6 V at 6.4 A, 1 µA |
+| Vishay SMBJ5.0A: 1 cathode, 2 anode | +5V_F, GND_F | TVS p2 the row SMBJ5.0A: 5.0 V stand-off, 6.40 to 7.07 V at 10 mA, 9.2 V at 65.2 A, 800 µA at 5 V. p5: pad layout (at least 1.52 × 2.18 mm, at most 2.159 between) against KiCad's D_SMB (2.5 × 2.3, 1.8 between) |
+| onsemi BZX84C5V1LT1G: 1 anode, 2 not connected, 3 cathode. **Taken off the board the same day: see "the fixes after lessons 17 to 20"** | GND_F, open, RUN_F | ZEN p1 and the case drawing (case 318, style 8); p3 the row BZX84C5V1LT1: 4.8 to 5.4 V at 5 mA, 4.2 to 5.3 V at 1 mA, 2 µA at 2 V; p2: 250 mW |
+| The isolator's input: no higher than its supply + 0.5 V; supply 6 V at most; reads high from 0.7 × its supply at most | what the Zener is for, and what it must not spoil | ISO p6; p13 |
+| Amass XT90PW-M: "Rated Current 45A (ΔT ≤ 85 K)", 150 V DC, 1.2 mΩ, 100 cycles; "do not" plug or unplug live | **why no connector is on the board** | XT |
+| Battery current: 47 A a channel at 60 A at the corner, "about 95 A" for two, 61.7 A for 30 A + 60 A; 26 A returned braking; 50.4 V, 0.05 Ω | the fuse's size; `dual/check.py` part 9 | `sim/15_limits/README.md` |
+
+### No reference, design decision, or allowance (the last five)
+
+- 4.7 kΩ for the READY and DONE pull-ups (Gowin draws 1 kΩ, Sipeed uses 49.9 kΩ) and for the TMS pull-up.
+- The pull-ups and the programming header's reference pin on the module's own 3.3 V output rather than the board's.
+- 1.5 kΩ for the 17 pull-downs: the largest common value that stays under 0.8 V against 400 µA.
+- The two encoder signals' new pins (J2 7 and J2 9).
+- The battery's leads soldered to two pads (KiCad's 6 mm² wire pad) instead of a connector; the switch and the
+  plug on the lead. `decisions.md`, 39.
+- One 100 A fuse for both channels, and that maker's series.
+- The zener's SOT-23 footprint is the TI DBZ land pattern already used for the CAN diode pair, and its symbol is
+  the channel board's `BZX84` pin table, whose heading cites Nexperia; onsemi's pins are the same (ZEN p1).
+  **onsemi's own recommended footprint was not compared.**
+- **Allowance, still:** the module's 200 mA at 5 V and 50 mA for its banks.
+
+### Not read, or unverified (the last five)
+
+- **Unverified: the module's running current.** Not published by Sipeed or Gowin. To be measured.
+- **Not read:** the module's regulators (TMI7003C, SY8089AAC); what the module's 1.8, 2.5 and 3.3 V outputs can give.
+- **Unverified:** which pull-up strength the FPGA uses while loading (the largest was taken).
+- **Unverified:** that a 5 V stop signal, through 4.7 kΩ into the Zener, stays above the isolator's 3.5 V. The
+  datasheet gives no Zener voltage below 1 mA.
+- **Not read:** the 0603 resistors' power rating; any wire's or solder pad's current rating; the fuse's behaviour
+  between 100 % and 350 %; the fuse at temperatures other than by eye from the curve.
+- **Not covered:** a reversed battery; a battery short above 1000 A; plugging in with the capacitors empty; the
+  module plugged in half a turn round.
+- **By eye, not by script:** the 45 supply, ground and camera pins on SOM p5 (the script in check part 11 now
+  covers them from SIPFP instead); the module's hole positions against the sockets.
+- Not simulated: any of the five. `sim/14_closed_loop/netlist.py` leaves the battery entry out with the supplies.
+
+## The FPGA's clock and constraint files (added 2026-12-10)
+
+`fpga/dual/rtl/tang25k_top.v` (the 50 MHz clock in, the PLL that makes 36 MHz, the hold until it has locked),
+`fpga/dual/make_cst.py` (the pin and clock constraint files) and `fpga/dual/test_cst.py`, which checks them.
+
+What this section does not cover: anything placed, routed, timed or loaded. The design has been through yosys only.
+nextpnr and apicula are not on this machine.
+
+### Documents
+
+All in `docs/datasheets/` (out of git). Each came by one plain HTTP GET from `cdn.gowinsemi.com.cn/<name>.pdf`.
+Pages below are the printed ones ("n of total").
+
+| Short name | What | Document | Revision | First 16 of SHA-256 | File |
+|---|---|---|---|---|---|
+| UG306 | Gowin Arora V Clock User Guide | UG306-1.0.9E | 1.0.9E, 08/12/2026 | ee8ed3e6545b287b | `gowin_ug306e.pdf` (UG306E.pdf) |
+| SUG1018 | Gowin Arora V Design Physical Constraints User Guide | SUG1018-1.7E | 1.7E, 08/29/2025 | 0821d945cd443c1b | `gowin_sug1018e.pdf` (SUG1018E.pdf). The one for the GW5A family |
+| SUG935 | Gowin Design Physical Constraints User Guide | SUG935-1.6.1E | 1.6.1E, 06/17/2026 | cb17050c5b3aaa60 | `gowin_sug935e.pdf` (SUG935E.pdf). The general one; the same IO_LOC and IO_PORT syntax. Not cited: SUG1018 is |
+| SUG940 | Gowin Design Timing Constraints User Guide | SUG940-2.0.5E | 2.0.5E, 09/22/2026 | acdc93ed3dae7eb2 | `gowin_sug940e.pdf` (SUG940E.pdf) |
+| UG304 | Gowin Arora V Programmable IO (GPIO) User Guide | UG304-1.3.8E | 1.3.8E, 08/12/2026 | 1a4bf88f43bf8130 | `gowin_ug304e.pdf`, already here. **The table above calls it the "power supply guide": its title page says GPIO User Guide** |
+| DS1103, UG985 | as in the table above | | | | already here |
+
+Also fetched and not kept: UG286E ("Gowin Clock User Guide", UG286-2.1E), the clock guide for Gowin's other
+families. Not used: the GW5A's is UG306.
+
+### What was read, and where
+
+| What | Used for | Where |
+|---|---|---|
+| The PLL primitive for the GW5A-25 is PLLA | which primitive | UG306 table 5-11, p70 of 124 |
+| Fpfd = Fclkin / IDIV; Fclkfb = Fpfd × FBDIV; with internal feedback Fvco = Fclkfb × MDIV; Fclkoutx = Fvco / ODIVx | the PLL's sums: 50 / 1 = 50 MHz, × 1 × 18 = 900 MHz, / 25 = 36 MHz | UG306 p71 |
+| IDIV_SEL 1 to 64, FBDIV_SEL 1 to 64, MDIV_SEL 2 to 128, ODIV0_SEL 1 to 128, FCLKIN "19" to "800"; the value written is the divider itself | the parameters | UG306 table 5-13, p74; tables 5-14 to 5-18, p81 to p83 |
+| GW5A-25: clock in 19 to 800 MHz, phase detector 19 to 87.5 MHz, VCO 700 to 1400 MHz, clock out 5.469 to 1400 MHz, lock time 6 ms at most; the same in both speed grades | the limits the sums are held to | DS1103 table 3-37, p71 and p72 of 87 |
+| "the recommended SSC MDIV actual value range is 16~24 (corresponding Fpfd of 50M)" | the only hint for sharing 18 between FBDIV and MDIV: FBDIV 1, MDIV 18 | UG306 table 5-12, port SSCMDSEL, p73 |
+| DE0_EN = "FALSE": "50% duty cycle" | an odd divider (25) still gives a half-and-half clock | UG306 table 5-13, p79 |
+| ICP_SEL default 6'bXXXXXX and LPF_RES default 3'bXXX: "Gowin Software will automatically calculate and set this parameter"; LPF_CAP 2'b00 to 2'b10, default 2'b00, "static setting". No table of values | the loop filter: left at the defaults, **unverified** | UG306 table 5-13, p81 |
+| "The output LOCK signal may generate glitches during the locking process, so it must be continuously monitored for at least 2ms" | the 2.62 ms watch on LOCK | UG306 table 5-12, note 1, p74 |
+| RESET, PLLPWD active high; RESET_I and RESET_O "generally used for internal test" | all tied low | UG306 table 5-12, p73 |
+| Ball E2 is IOB12A, bank 5: GCLKT_10B / D07 / SSPI_WPN / SSI2 / LPLL1_T_IN1; "LPLL_T_IN: Left/Right/Top/Bottom PLL clock input pin, T(True)" | the clock's pin is a PLL's own clock input | UG985 pin list MG121N and pin definitions |
+| `IO_LOC "name" ball;` and `IO_PORT "name" attribute = value;`, several attributes in one statement | the .cst syntax | SUG1018 2.1 and 2.2, p4 and p5 of 77; UG304 3.5, p8 of 130 |
+| IO_TYPE, DRIVE, PULL_MODE = UP, DOWN, KEEPER or "NONE (high impedance)" | the pin settings | UG304 3.5.2 to 3.5.4, p8 |
+| LVCMOS33 output drive on the GW5A-25: 8/2/4/6/12/16 mA; LVCMOS33 inputs have hysteresis | DRIVE=8 | DS1103 tables 2-5 and 2-6, p22 and p24 |
+| "After the configuration is complete, the I/O state is None, which can be configured via software" | no pull on a pin after loading unless the .cst asks | UG304 3.3, p5 |
+| create_clock -name -period (ns) -waveform, on get_ports or get_nets | the .sdc | SUG940 5.2.1, p55 and p56 of 84 |
+| MG121N has 82 user I/O | the count test_cst.py expects when it reads UG985 | DS1103 table 1-2, p3 |
+
+### No reference, design decision
+
+- FBDIV 1 and MDIV 18 (not 2 × 9, 3 × 6 and so on): UG306 gives no rule, only the hint above.
+- DRIVE=8 on every output (the heaviest load is 2.2 mA into a 1.5 kΩ pull-down).
+- PULL_MODE=UP on every input; PULL_MODE=NONE on the clock, which comes through a 10 nF capacitor.
+- 27.777 ns for the 36 MHz clock (27.7778 rounded down, so a little stricter than needed).
+- The outputs before lock: the 17 pulled-down lines and the converters' clock and data lines driven low; the chip
+  selects and CAN_TX undriven.
+
+### Not read, or unverified
+
+- **Unverified: the PLL's loop-filter settings** (ICP_SEL, LPF_RES, LPF_CAP). Gowin's own software works them out;
+  it is not open source and was not used. What the open tools write for them is not known here.
+- **Unverified: everything after yosys.** Not placed, not routed, not timed at 36 MHz, no bitstream, nothing loaded.
+- **Unverified: what the PLL's output does before lock.** Neither document says.
+- **Unverified: the .cst and .sdc as nextpnr reads them.** Gowin's guides show neither the name of one bit of a bus
+  nor a comment line; the files use `"inh[0]"` and have no comments.
+- **Unverified: how the clock pin sets its level** behind the module's 10 nF capacitor.
+- Not read: whether the second converter drives its data line between readings (the reason given for the pull-up
+  on `adc_miso_b` does not depend on it).
+- Not fetched: Sipeed's own example constraint file for this module, and apicula's source, either of which would
+  settle several of these. They are other people's repositories: that needs the owner's permission.
+
+## The two-channel board: the fixes after lessons 17 to 20 (added 2026-12-10)
+
+`dual/circuit.py` after `sim/17_supplies`, `sim/18_can` and `sim/19_encoder_ports` each left a check failing and
+`sim/20_module_socket` found a wrong comment. `dual/check.py` parts 5, 7, 8, 9 and 12. The choices are in
+`decisions.md`, 40.
+
+What this section does not cover: anything measured; any board layout; static discharge as a test. Each "not
+covered" is repeated where it applies below.
+
+### Documents
+
+All in `docs/datasheets/` (out of git), each fetched with one plain request from its maker's site on 2026-12-10.
+
+| Short name | What | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| SRR | Bourns SRR1208 series shielded power inductors | "SRR1208 Series", 3 pages | REV. 01/17 | 2a20c9991e569844 | bourns.com/docs/product-datasheets/srr1208.pdf. `bourns_srr1208.pdf` |
+| NOR | TI SN74LVC1G02, one 2-input NOR gate | SCES213Y | Y, August 2026 | 38895735614b7fee | ti.com/lit/ds/symlink/sn74lvc1g02.pdf. `sn74lvc1g02.pdf` |
+| G14 | TI SN74LVC1G14, one Schmitt inverter | SCES218AA | AA | 744dfc4231654ba6 (matches the copy already here) | as before. Read again for its use on 5 V |
+| BAS | onsemi BAS16L switching diode | BAS16LT1/D | Rev. 16, September 2026 | faebdcfe17a54e52 | onsemi.com/pdf/datasheet/bas16lt1-d.pdf. `onsemi_bas16.pdf` |
+| CRL | Bourns CRL series current-sense chip resistors | "CRL Series", 4 pages | REV. 03/05/25 | a4a17b190d53c9a8 | bourns.com/docs/product-datasheets/crl.pdf. `bourns_crl.pdf` |
+| ESD | TI TPD4E1U06, four protection diodes | SLVSBQ9E | E, October 2026 | 660abb5e6cedbf35 (matches the copy logged for the old board) | ti.com/lit/ds/symlink/tpd4e1u06.pdf. `tpd4e1u06.pdf` |
+| RES | Vishay D/CRCW e3 thick-film chip resistors | document 20035 | 14-Apr-2026 | 6767451c252ce1d9 | vishay.com/docs/20035/dcrcwe3.pdf. `vishay_dcrcwe3.pdf`. Read for one row: the power each size may take |
+| TPD2 | TI TPD2E007, two protection diodes for ±13 V lines (looked at, NOT used) | SLVS796I | I | 4d8f9fe9889e6fba | ti.com/lit/ds/symlink/tpd2e007.pdf. `tpd2e007.pdf` |
+| ISO, CAN, RX, LIM, UG987 | as in the sections above | | | | read again for the rows cited below |
+| read, not used, deleted | Bourns SRN1060 and SRR1260 (coils; the SRR1260-680M saturates at 2.10 A, the SRR1208 at 2.60 A), onsemi BAT54 (Schottky diode), Bourns SM712 (surge diode), Bourns CRM (2512 size only), Bourns CRA and Vishay WSL (other low-ohm resistors) | | | | makers' sites, plain requests |
+| refused | Renesas ISL32173E (a receiver with a fuller fail-safe), Vishay RCWE and RCWL (low-ohm resistors), one more Bourns resistor page | | | | a web page came back in place of the PDF. None read, none used |
+
+### The 12 V coil: Bourns SRR1208-680YL, L1
+
+| Pins | Our nets | What the datasheet says | Page |
+|---|---|---|---|
+| 1, 2 (no polarity) | BK12_SW, +12V | The row SRR1208-680YL: 68 µH ±15 %, 0.135 Ω at most, 1.80 A for a 40 °C rise ("Irms"), 2.60 A typical for a 10 % fall in inductance ("Isat"). Shielded. Body 12.7 × 12.7 mm, 8.5 mm tall at most. Recommended layout: two pads 4.0 × 7.0 mm with 6.0 mm between them | SRR p1 |
+| The chip's side of it | | LM5164: peak current limit 1.25 to 1.75 A; "the saturation current of the inductor" is to be "well above the current limit setting" | BK12 p6; p18 |
+
+### The stop line as drawn now: U54, U55, D2, R103, R145
+
+| Part | Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|---|
+| SN74LVC1G14DBVR, U54, "stop line, far-side Schmitt inverter" | 1 | N.C. | open | No internal connection | G14 p4 |
+| | 2 | A | RUN_F | Input. May be at 0 to 5.5 V whatever the supply; never above 6.5 V; ±5 µA; 4.5 pF. Switches high at 2.16 to 2.74 V on 4.5 V and 2.61 to 3.33 V on 5.5 V; low at 1.41 to 1.79 V and 1.87 to 2.29 V | p6; p5; p7 |
+| | 3 | GND | GND_F | Ground | p4 |
+| | 4 | Y | STOP_F (the isolator's INB) | Output. 4.4 ns at most on 5 V into 15 pF | p4; p8 |
+| | 5 | VCC | +5V_F | 1.65 to 5.5 V | p6 |
+| ISO7763, U of the CAN block | 3 | INB | STOP_F (was RUN_F) | Input: high from 0.7 × its supply, low to 0.3 ×; 10 µA; 2 pF | ISO p13 |
+| | 14 | OUTB | STOP_ISO (was RUN_ISO) | Follows INB with both sides powered; HIGH, the default, when the input side has no power (table 7-2). Outputs "undetermined" with a supply between 1.7 and 2.25 V (note 1). A strongly driven input can power the chip through its protection diode (note 2) | p29 |
+| | 13 | OUTC | FAR_LOST | Unchanged: INC is tied to GND_F | p29 |
+| SN74LVC1G02DBVR, U55, "run only if the stop line and the far side both say so (NOR)" | 1 | A | STOP_ISO | Input: high from 2 V, low to 0.8 V, at 3 to 3.6 V | NOR p3; p4 |
+| | 2 | B | FAR_LOST | Input, as A | p3; p4 |
+| | 3 | GND | GND | Ground | p3 |
+| | 4 | Y | RUN | Output: Y = NOT (A OR B). 3.6 ns at most on 3.3 V | p3; p1; p6 |
+| | 5 | VCC | +3V3 | Supply; 10 µA at most | p3; p1 |
+| onsemi BAS16LT1G, D2, "stop line clamp to the far side's 5 V" | 1 | anode | RUN_F | 100 V reverse. Forward 0.715 V at most at 1 mA, 0.855 V at 10 mA. Leakage 30 µA at most at 25 V and 150 °C. 2 pF at most | BAS p1 (case 318, style 8); p2 |
+| | 2 | not connected | open | | p1 |
+| | 3 | cathode | +5V_F | | p1 |
+| The far side's chips | | | +5V_F | The isolator's and the CAN chip's supplies survive 6 V; the isolator works on 4.5 to 5.5 V | ISO p6, p7; CAN p4 |
+| R103 10 kΩ, R145 2.7 kΩ (0603) | | | RUN_F_IN to RUN_F; +5V_F to GND_F | A 0603 thick-film resistor may take 0.10 W. The most here: 34 mW in R103 with 24 V on the wire, 11 mW in R145 at 5.5 V | RES p1 |
+
+The package pins of U55 are the same as the AND gate's it replaces (NOR p3 against AND p3: A, B, GND, Y, VCC), so
+the footprint and the reference stay. Its symbol is a new pin table, `board/channel/pins/SN74LVC1G02.csv`.
+
+### The encoder ports as drawn now
+
+| Part | Pins | Our nets | What the datasheet says | Page |
+|---|---|---|---|---|
+| TPS2553DBVR, U47 and U49 | 6 OUT | M<n>_ENC_SW (was the connector's pin directly), with its 10 µF | Unchanged otherwise. Answers a short in 2 µs typical; no figure for the current in that time | LIM p4; p5 |
+| Bourns CRL1206-FW-R270ELF, R143 and R144, "encoder supply series resistor" | 1, 2 | M<n>_ENC_SW, M<n>_+5V_ENC (the connector's pin 1) | The 1206 size: 0.50 W at 70 °C; 0.10 to 0.91 Ω in the E24 values; 1 %. **No pulse curve** | CRL p1 |
+| AM26LV32E, the receivers | A and B inputs | unchanged | Reads high from +0.2 V between the inputs, low from −0.2 V; input resistance 4 kΩ at least. Fail-safe "open" only. Inputs survive ±14 V. Static discharge on the bus pins: ±15 kV human-body model, ±8 kV contact and ±15 kV air to IEC 61000-4-2 | RX p5; p1, p8, p9; p4 |
+| TPD4E1U06DBVR, U56 and U57, "encoder connector protection diodes" | 1 D1+ | M<n>_+5V_ENC | Four alike diodes to pin 2. Working voltage 5.5 V at most; breaks down at 6.5 to 8.5 V at 1 mA; 10 nA at most at 2.5 V; 1 pF at most; clamps at 11 V at 1 A and 15 V at 3 A; ±15 kV contact and air to IEC 61000-4-2 | ESD p3; p5; p4 |
+| | 6 D1− | M<n>_TEMP_MOTOR_IN | as above | p3 |
+| | 3 D2+, 4 D2− | GND (not used) | as above | p3 |
+| | 2 GND | GND | | p3 |
+| | 5 NC | open | | p3 |
+
+The pull-up while the FPGA loads: "The weak pull-up strength of the 25K/60K devices is Medium" (UG987-1.3.3E,
+section 3.3.1, the note; page 15 of the PDF). Medium is 150 µA at most (DS1103-1.1.1E table 3-16). The earlier line
+in this file, "Unverified: which pull-up strength the FPGA uses while loading", is answered by this. The sum in
+`circuit.py` still takes 400 µA.
+
+### No reference, design decision, or allowance (the fixes)
+
+- 4.7 nF in series with each 120 Ω, and its 50 V X7R kind: large enough that an edge sees the 120 Ω (120 Ω × 4.7 nF
+  is 0.56 µs, far longer than an edge), small enough that the bias takes the pair high 31 µs after an encoder is
+  unplugged. No maker's part is chosen and no capacitor datasheet was read.
+- 10 kΩ and 2.7 kΩ on the stop line: chosen so that the bleed resistor takes more than a 24 V wrong plug can bring,
+  and so that a stop wire at 5.5 V cannot hold the far side above 1.7 V.
+- 0.27 Ω after each encoder supply switch: the dip against the voltage it costs the encoder.
+- 24 V as the wrong plug to survive: an allowance, the old board's.
+- A silicon diode, not a Schottky diode, on the stop line: for its stated leakage when hot.
+- The diode pack's two unused diodes tied to ground.
+- No diode on the six encoder wires of a port: `decisions.md`, 40 f.
+- The NOR gate and the far-side inverter rather than one inverter on the battery side.
+- KiCad's own `R_1206_3216Metric` footprint for the 0.27 Ω. **Bourns's recommended pads were not compared.**
+- The BAS16's symbol is the channel board's `BAS16` pin table, whose heading cites Nexperia; onsemi's pins are the
+  same (BAS p1). Its footprint is the TI DBZ land pattern the Zener had. **onsemi's own was not compared.**
+- The coil's footprint is written by `dual/footprints.py` from the pad sizes on SRR p1.
+
+### Not read, or unverified (the fixes)
+
+- **Unverified:** the coil's 2.60 A is a typical figure; the datasheet gives no minimum, and no curve of inductance
+  against current was read.
+- **Unverified:** that the 0.27 Ω resistor survives a dead short's first 2 µs (about 14 A, 53 W, 0.1 mJ). CRL gives
+  no pulse rating.
+- **Unverified:** the isolator between 1.7 and 2.25 V. The circuit is safe if each output there either follows its
+  input or gives its default. An output that goes low by itself is not covered by any circuit outside the chip.
+- **Not covered:** a stop wire driven from 3.3 V logic (the inverter may want 3.33 V); more than 24 V on the stop
+  wire; 24 V on the stop wire with the cable's 5 V absent reads "run" (survived, not detected).
+- **Not covered:** static discharge on the encoder's A, B and Z wires beyond the receiver's own rating; two wires of
+  a pair shorted together.
+- **Not read:** any capacitor maker's datasheet; a resistor maker's for R103 and R145 beyond the power row of RES
+  (no maker is chosen for them).
+- **Not read: the receiver with a fuller fail-safe** (its maker's site refused). The capacitor was used instead.
+
+## The FPGA's multiplier blocks, and what the open tools were found to do (2026-12-10)
+
+For `fpga/dual/rtl/mul_dsp.v` (one multiplier in one of the GW5A-25's own multiplier blocks, used five times),
+`fpga/dual/build.py` (place, route, timing, pins, the file to load) and `fpga/dual/pnr_facts.py`.
+
+A "DSP block" is a block of the FPGA made for multiplying: it does in one place what would otherwise take several
+hundred of the ordinary logic cells.
+
+### Document
+
+In `docs/datasheets/` (out of git). One plain HTTP GET from `cdn.gowinsemi.com.cn/UG305E.pdf`.
+Pages below are the printed ones ("n of 88").
+
+| Short name | What | Document | Revision | First 16 of SHA-256 | File |
+|---|---|---|---|---|---|
+| UG305 | Gowin Arora V Digital Signal Processing (DSP) User Guide | UG305-1.0.1E | 1.0.1E, 07/04/2025 | d433b3fccd89ef2f | `gowin_ug305e.pdf` (UG305E.pdf) |
+| DS1103 | as in the tables above | | | | already here |
+
+### What was read, and where
+
+| What | Used for | Where |
+|---|---|---|
+| "All operands for arithmetic operation are signed numbers" | A and B are taken as signed; no sign setting exists to get wrong | UG305 p4 |
+| Each DSP has a 27 × 18 multiplier, a 26-bit pre-adder and a 48-bit adder ("ALU"); a 27 × 36 multiplier needs two blocks | one block per multiplier: MULTALU27X18, not MULT27X36 | UG305 p4, p12; DS1103 2.5, p29 |
+| MULTALU27X18 works out "DOUT = ±(A * B)", optionally ± C, + the last DOUT, + CASI (the block before) | the mode wanted is the first: A × B alone | UG305 4.2.1, p29 |
+| Ports: A[26:0], B[17:0], D[25:0], C[47:0], CASI[47:0], SIA[26:0], CLK[1:0], CE[1:0] ("active-high"), RESET[1:0] ("active-high"), ADDSUB[1:0], CSEL, CASISEL, ACCSEL, ASEL, PSEL, PADDSUB; outputs DOUT[47:0], CASO[47:0], SOA[26:0] | the instance's port list; the product of 27 × 18 signed bits is DOUT[44:0] | UG305 table 4-5, p31 |
+| AREG_CLK, BREG_CLK, DREG_CLK, C_IREG_CLK, C_PREG_CLK, PREG_CLK, OREG_CLK and every control input's IREG and PREG: "BYPASS: bypass mode", the default of each | every register inside the block switched off: the two register stages are ordinary flip-flops outside it | UG305 table 4-6, p32 to p41 |
+| FB_PREG_EN, SOA_PREG_EN: "FALSE: Bypass mode" | the same | UG305 table 4-6, p40, p41 |
+| C_SEL 1'b0 "select 0", 1'b1 "select C"; CASI_SEL 1'b0 "select 0", 1'b1 "select CASI"; ACC_SEL 1'b0 "select PRE_LOAD", 1'b1 "select output feedback"; PRE_LOAD default 48'h0; ADD_SUB_0 and ADD_SUB_1 1'b0 "addition" | nothing is added to the product: C_SEL = 0, CASI_SEL = 0, ACC_SEL = 0 with PRE_LOAD = 0, both ADD_SUB = 0 | UG305 table 4-6, p41 to p43; figure 4-5, p30 |
+| DYN_A_SEL, DYN_P_SEL, DYN_P_ADDSUB, DYN_ADD_SUB_0, DYN_ADD_SUB_1, DYN_CASI_SEL, DYN_ACC_SEL, DYN_C_SEL: "FALSE": the static parameter decides, not the pin | all "FALSE": no pin can change the mode while running | UG305 table 4-6, p41 to p43 |
+| A_SEL 1'b0 "select A" (not SIA); P_SEL 1'b0 "select INA" (not INA ± D) | A goes to the multiplier as it is | UG305 table 4-6, p41, p42 |
+| MULT12X12_EN "FALSE: 27X18 mode" | the full-width multiplier | UG305 table 4-6, p43 |
+| Gowin's own example ties SIA, ACCSEL, CASISEL, ASEL, PSEL, CSEL, ADDSUB, PADDSUB and the second CLK, CE and RESET to ground, and writes CLK as {gnd, clk}, CE as {gnd, ce}, RESET as {gnd, reset} | the unused inputs are tied to 0; CLK = {0, clk}, CE = {0, 1}, RESET = {0, 0} | UG305 p44 |
+| DSP timing: clock to output from the input register 0.25 ns, pipeline register 0.08 ns, output register 0.04 ns at most (C1/I0). **Nothing else**: no figure for the multiplying itself, none for set-up | why the multiplier's own delay is taken from apicula's table, and said to be unverified | DS1103 table 3-30, p66 of 87 |
+
+### What the open tools were read to do (their installed source, not a datasheet)
+
+nextpnr 0.11.1 (`~/.local/opt/fpga-tools/nextpnr`) and apicula 0.36 (`~/.local/opt/fpga-tools/venv`), both installed
+with the owner's permission on 2026-12-10.
+
+| What | Used for | Where |
+|---|---|---|
+| yosys's copy of MULTALU27X18 has `C_SEL = 1'b1` as its default; Gowin's table says 1'b0 | every mode parameter is written out in `mul_dsp.v`, none left to a default | yosys `gowin/cells_xtra_gw5a.v`; UG305 table 4-6, p43 |
+| gowin_pack reads each of those parameters from the netlist, with Gowin's defaults where one is missing | the parameters in `mul_dsp.v` are what reaches the file | apycula `gowin_pack.py`, `set_multalu27x18_attrvals`, `multalu27x18_defaults` |
+| gowin_pack also sets fuses its authors have not identified ("UNK_192", "UNK_CLK_191: find out whose clock this is") | **unverified**: the mapping of this block is not fully understood by its own authors | the same function |
+| nextpnr has cell delays for LUT, ALU, flip-flop and block RAM only; a cell with none is left out of timing | paths through a multiplier block are **not timed by nextpnr**; `build.py` adds them up itself | nextpnr `himbaechel/uarch/gowin/gowin_arch_gen.py`, `create_timing_info`; `himbaechel/arch.cc`, `get_port_timing_class_default` |
+| apicula's delay table has multiplier figures ("mult", "mult36x36", "multadd": input to output 3.63 to 3.78 ns at C1/I0) that nextpnr does not use | `build.py` uses the largest, 3.78 ns | apycula chipdb `GW5A-25A`, `timing` |
+| gowin_pack does not read ICP_SEL, LPF_RES or LPF_CAP from the PLLA. It works out a charge-pump current and a resistor from the phase detector's and the oscillator's frequencies, by a formula its source credits to Gowin's guide for the older families (UG286), with its own table of resistors for the GW5A-25. LPF_CAP is always 0 | what is in the file for 50 MHz and 900 MHz: ICP_SEL 130, resistor number 4, KVCO 2, FLDCOUNT 32. **Unverified against Gowin's software** | apycula `gowin_pack.py`, `get_pll_pump`, `get_pll_attrvals` (GW5A), `get_pll_freq_R` (GW5A_25A) |
+| nextpnr takes `create_clock ... [get_nets {name}]`; with `[get_ports {clk50}]` it constrained the wire before the pin buffer and timed the real clock at its default 12 MHz | `tang25k.sdc` now names the net after the buffer, `clk50_IBUF_I_O` | found by building, 2026-12-10; `build.py` part 3 checks it |
+| apicula's pin table for the MG121N package: 82 balls with a pin buffer; E2 is IOB12A | `build.py` part 4 | apycula chipdb `pinout`; agrees with UG985 |
+
+### Unverified
+
+- **That the multiplier block multiplies as set up.** No open simulation model of Gowin's primitive exists. The
+  simulations run plain Verilog in its place. `mul_dsp.v` checks eight known products on the part after every reset
+  and the channel does not run if one is wrong.
+- **The multiplier's delay.** apicula's table, largest figure; which row is this block's is not known.
+- **The PLL's loop filter**, as above. The earlier entry "what the open tools write for them is not known here" is
+  now answered (the row above), but whether the PLL locks with it is not.
+- **Nothing has been loaded into a module.**
+
+## The two-channel board: the fixes after the audit of 2026-12-10 (`decisions.md` 41)
+
+No new datasheet. Each figure below was read again on 2026-12-10 from the PDF already in `docs/datasheets/`.
+
+| What the datasheet says | What the board does with it | Where |
+|---|---|---|
+| TLV62569P, PG: open drain; high impedance above 95 % of the output, low below 90 % (typical), in shut-down, in thermal shut-down and for 1.4 V < VIN < UVLO; high impedance again for VIN ≤ 1.4 V | PG is on `RUN`; the NOR gate reaches `RUN` through 10 kΩ (R159) | SLVSDG1C p7, 7.4.2 and table 1 |
+| TLV62569P, PG: sinks 1 mA; 0.4 V at most at 1 mA (given at VIN = 5 V); leakage 0.01 µA; delay 40 µs | 3.6 V / 10 kΩ = 0.36 mA | SLVSDG1C p4 |
+| TLV62569: feedback voltage 0.588 / 0.6 / 0.612 V; UVLO 2.3 typical, 2.45 V at most, falling | the over-voltage level's corners (`check.py` part 13) | SLVSDG1C p4 |
+| SN74LVC1G08: supply 1.65 to 5.5 V; low input 0.35 × VCC at 1.65 to 1.95 V, 0.8 V at 3 to 3.6 V | the may-run gate reads PG's 0.4 V as low even at 1.65 V | SCES217 p5 |
+| DRV8353: "MOSFET drain sense pin voltage slew rate (VDRAIN)" 2 V/µs, absolute maximum; VM 80 V; VDRAIN 102 V | pre-charge is required off the board; no part on VDRAIN | SLVSDY6A p10 |
+| DRV8353: logic inputs (ENABLE) high from 1.5 V | below 1.4 V of rail nothing can enable | SLVSDY6A p12 |
+| DRV8353: VCP and VGLS "X5R or X7R, 1-µF, 16-V"; DVDD "X5R or X7R, 1-µF, 6.3-V"; VM "0.1-µF ... and greater than or equal to 10-µF local capacitance" | the value strings of CVCP, CVGLS, CDVDD; CVM2 left without a kind | SLVSDY6A, the pin table (page not noted) |
+| SN74LVC1G66: switch I/O voltage −0.5 V to VCC + 0.5 V; diode current ±50 mA; the negative rating may be exceeded if the clamp current is observed | the phase filter is rewired so no pin leaves the rails | SCES323 p5 |
+| LM339LV: input offset ±3 mV over temperature; common-mode range ground to V+ | the trip level's corners; the new nets `TRIP_x` and `OV_SENSE` are inside the range | SNOSDA4D p8 |
+| Vishay SMBJ: 600 W for a 10/1000 µs pulse; 5.0 W on an infinite heat sink at 50 °C. SMBJ58A: stands off 58 V, 64.4 to 71.2 V at 1 mA, 93.6 V at 6.4 A | the 58 V back-EMF limit for the FPGA | doc. 88392 p1, p2 |
+| TPS62933: boot capacitor "X5R or better ... 16-V or higher"; output capacitance in table 10-2 is effective: 10 µF least, 20 µF typical at 5 V, 500 kHz | value strings of the 5 V regulator's capacitors | SLUSEA4D p29, p32 |
+| Gowin GW5A-25 MG121N: ball G8 is IOT68B, bank 1, DQ0 group, no start-up or programming job | `SYS_OK_R` on J1 pin 18 | UG985-1.9.5E, "Pin List MG121N" |
+| 1 kΩ into the module on `SYS_OK_R`; 10 kΩ from the NOR gate to `RUN`; 1 kΩ and 1 nF trip filters; 1 nF on the over-voltage divider; 0.1 % for five resistors; "1u 10V X7R" at the converters | | no reference, design decision |
+
+### Unverified
+
+- **No capacitor maker's voltage (DC-bias) curve.** Tried on 2026-12-10 and refused or not found: TDK (403), Würth
+  (403), Murata (404), KEMET (certificate error). Half the printed value is used as an allowance.
+- **Panasonic's catalogue for the bulk capacitors** (404): the 2.98 A ripple figure is lesson 09's record.
+- **"A surge diode fails short when overheated":** not in Vishay's datasheet.
+- **PG's low level below VIN = 5 V**, and TI's largest allowed output capacitance for the TPS62933 (not read).
+- **Whether 41.2 kΩ, 3.3 kΩ, 10 kΩ and 23.7 kΩ are sold at 0.1 %** by a chosen maker: no maker is chosen.
