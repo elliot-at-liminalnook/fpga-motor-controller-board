@@ -14,6 +14,8 @@
 //     of phase voltage on a 50 V bus. A 40 milliohm motor at 5 A is 200 mV, seven steps: too coarse to measure it
 //     by, and coarse for the loop too. Carrying what the rounding leaves over makes the AVERAGE voltage as fine as
 //     the sum itself, 32768 steps to half the bus. Found by identify.v in simulation, 2026-12-09.
+//   - THE MULTIPLIER IS ONE OF THE FPGA'S OWN MULTIPLIER BLOCKS (mul_dsp.v, 2026-12-10), not built from logic cells.
+//     Same products at the same steps. The block checks itself after reset; "mul_checked" and "mul_bad" say how it went.
 // Made by fpga/dual/make_foc_core2.py from the original, so the two cannot drift apart unseen: that script fails
 // if the original no longer has the lines it changes.
 // The current loop, once per PWM period. From three phase currents and the rotor's electrical angle it works out
@@ -47,7 +49,8 @@ module foc_core2 #(parameter HALF = 900, parameter W = 11) (
     input  wire        [15:0] angle_out,      // DUAL
     output reg  signed [15:0] id, iq, vd, vq,
     output reg         [W-1:0] cmp_a, cmp_b, cmp_c,
-    output reg                done
+    output reg                done,
+    output wire               mul_checked, mul_bad      // DUAL: the multiplier block's self-check
 );
     localparam signed [15:0] INV_SQRT3 = 16'sd18919;   // 1/sqrt(3) in Q15
     localparam signed [15:0] SQRT3_2   = 16'sd28378;   // sqrt(3)/2 in Q15
@@ -63,14 +66,20 @@ module foc_core2 #(parameter HALF = 900, parameter W = 11) (
 
     // The one multiplier. A product asked for at step n (by loading ma and mb) is ready at step n+3:
     // mpr is the whole product, p15 is it as Q15 x Q15 -> Q15, p12 as Q15 x Q12 gain -> Q15, both limited to 16 bits.
-    reg signed [15:0] ma, mb, p15, p12;
-    reg signed [31:0] mp, mpr;
+    reg signed [15:0] p15, p12;
+    reg signed [31:0] mpr;
     // limit to 16 bits: x fits when its top five bits are all the same (all sign)
     function signed [15:0] sat16(input signed [19:0] x);
         sat16 = (x[19:15] == 5'b00000 || x[19:15] == 5'b11111) ? x[15:0] : x[19] ? -16'sd32768 : 16'sd32767;
     endfunction
+    // DUAL: THE MULTIPLIER IS ONE OF THE FPGA'S OWN MULTIPLIER BLOCKS (mul_dsp.v). It keeps what the original keeps
+    // in ma and mb, and what it keeps in mp, in registers of its own, so every product is ready at the same step
+    // as before. Its self-check goes out to channel_core.v.
+    wire signed [44:0] mpw;
+    reg  signed [15:0] ma_n, mb_n;
+    mul_dsp mul (.clk(clk), .rst(rst), .a({{11{ma_n[15]}}, ma_n}), .b({{2{mb_n[15]}}, mb_n}), .p(mpw), .checked(mul_checked), .bad(mul_bad));
+    wire signed [31:0] mp = mpw[31:0];
     always @(posedge clk) begin
-        mp <= ma * mb;
         p15 <= sat16(mp >>> 15); p12 <= sat16(mp >>> 12); mpr <= mp;
     end
 
@@ -111,7 +120,6 @@ module foc_core2 #(parameter HALF = 900, parameter W = 11) (
     endfunction
 
     // What goes into the multiplier and the adder at each step. At a step that asks for nothing they get zeros.
-    reg signed [15:0] ma_n, mb_n;
     reg signed [16:0] xa_n, xb_n;
     reg               xsub_n;
     always @* begin
@@ -163,7 +171,7 @@ module foc_core2 #(parameter HALF = 900, parameter W = 11) (
             default: ;
         endcase
     end
-    always @(posedge clk) begin ma <= ma_n; mb <= mb_n; xa <= xa_n; xb <= xb_n; xsub <= xsub_n; end
+    always @(posedge clk) begin xa <= xa_n; xb <= xb_n; xsub <= xsub_n; end      // DUAL: ma, mb are in mul_dsp.v
 
     // What is kept at each step.
     always @(posedge clk) begin

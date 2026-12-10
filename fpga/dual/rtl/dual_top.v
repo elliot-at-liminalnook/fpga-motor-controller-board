@@ -36,7 +36,7 @@ module dual_top #(
     wire [31:0] itest_v, id_v, vq_v, speed_v;
     wire [63:0] pos_v;
     wire [25:0] count_v;
-    wire        s_active, s_open, s_steer, s_load, s_load_m, s_load_f, s_dir;
+    wire        s_active, s_open, s_steer, s_load, s_load_m, s_load_f, s_dir, s_mul_checked, s_mul_bad;
     wire [15:0] s_angle, s_tau;
     wire signed [15:0] s_vd, s_id, s_iq, s_kff, s_kp, s_ki, s_dv, s_di, s_dvq, s_ds;
     wire [5:0]  s_pairs;
@@ -51,7 +51,7 @@ module dual_top #(
         .speed(speed_v[16 * pick +: 16]), .active(s_active), .open(s_open), .steer(s_steer), .angle_f(s_angle), .vd_set(s_vd),
         .id_ref(s_id), .iq_ref(s_iq), .load(s_load), .load_m(s_load_m), .load_f(s_load_f), .kff(s_kff), .pairs(s_pairs),
         .offset(s_offset), .dir(s_dir), .kp(s_kp), .ki(s_ki), .r_dv(s_dv), .r_di(s_di), .r_tau(s_tau), .r_moved(s_moved),
-        .r_dvq(s_dvq), .r_ds(s_ds), .flags(s_flags));
+        .r_dvq(s_dvq), .r_ds(s_ds), .flags(s_flags), .mul_checked(s_mul_checked), .mul_bad(s_mul_bad));
     genvar n;
     generate for (n = 0; n < 2; n = n + 1) begin : ch
         wire run_req, clear_fault, heartbeat;
@@ -102,7 +102,7 @@ module dual_top #(
             .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max),
             .ident_tick(ident_tick), .ident_enabled(ident_enabled), .ident_vq(ident_vq), .ident_count(ident_count),
             .ident_active(s_active && sel == n), .ident_open(s_open && sel == n), .ident_force(s_steer && sel == n),
-            .ident_angle(s_angle), .ident_vd(s_vd), .ident_id(s_id), .ident_iq(s_iq),
+            .ident_angle(s_angle), .ident_mul_ok(s_mul_checked && !s_mul_bad), .ident_vd(s_vd), .ident_id(s_id), .ident_iq(s_iq),
             .status(status), .id(id), .iq(iq), .angle(angle), .speed(speed), .position(position), .vbus(vbus), .foc_done(done[n]));
     end endgenerate
     // The watchdog line changes when channel 1's sum has finished, then when channel 2's has, in turn: if either
