@@ -1758,7 +1758,8 @@ class Negotiator:
             # back to. So a net "put in clear" could be in conflict again the moment the rest went back, and a net
             # that had been clear could be in conflict for the first time (cases.py, packing_keeps_its_word_10_of_7
             # and _5_of_4; on the channel board 10 of 13 nets put in were in conflict again and 6 clear nets were
-            # put in conflict, and each packing was followed by 12 to 27 MORE nets in conflict in the next round).
+            # put in conflict, and each packing was followed by 12 to 27 MORE nets in conflict in the next round;
+            # README.md, "A packing during the run keeps its word").
             # Now each net put in is looked at with every net that is still off laid back where it was. If the
             # newcomer, or a net put in before it, is then in conflict, or any net that was clear before the packing,
             # the newcomer is taken out again with all it moved, and goes back as it was.

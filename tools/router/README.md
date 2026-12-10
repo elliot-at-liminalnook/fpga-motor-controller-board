@@ -177,6 +177,25 @@ has not fallen for 3 rounds, and then every 6 rounds at most, the nets in confli
 offered its place back by packing. One that cannot be placed goes back as it was and the negotiation carries on.
 The exact-fit cases then finish in 6 to 9 rounds where they took 18 to 27.
 
+**A packing during the run keeps its word** (2026-12-09). It reports the nets it "put in clear". Until now it put
+each one in while the other nets it had taken up were still off the board, so nothing kept the newcomer, or the
+neighbours moved for it, out of the room those nets went back to. Now each net put in is looked at with every
+net still off laid back where it was. It stays only if it is clear, every net put in before it is clear, and no
+net that was clear before the packing is in conflict. Otherwise it is taken out again with all it moved.
+
+- The small cases: `packing_keeps_its_word_10_of_7` and `packing_keeps_its_word_5_of_4`. Before the change, 6 and
+  2 nets reported as put in clear were in conflict when the packing returned, and 1 clear net was put in conflict.
+- The channel board, one trial, the packing at round 35 (59 nets in conflict). Before: 13 nets reported as put in
+  clear, 10 of them in conflict again as it returned, 6 clear nets put in conflict, 185 s; the next five rounds
+  had 86, 86, 74, 69 and 68 nets in conflict. After: 27 nets tried and none kept, 28 s; the next five rounds had
+  64, 64, 61, 59 and 61.
+- In two older logs of the board every packing during a run was followed by 12 to 19 more nets in conflict
+  in the next round, six times out of six.
+
+What this does not show: that packing during the run now helps on the board. In that trial it kept nothing.
+It no longer sets the run back, and it costs less time. What it costs: a net is refused for crossing the old
+place of a net that is itself put in a moment later.
+
 What it does not cover: nets whose pads disagree about the order (they must cross, and need a via or a way
 round); and neighbourhoods of more than 40 nets.
 
@@ -307,7 +326,23 @@ pad and no via is invisible to repair.
 - Not a case, because I have no hand answer: a 6 x 6 ball grid on ONE layer with the outside pads in an order
   nobody chose leaves 2 off. With the hand answer's own order it routes in one round.
 - On the whole board, packing during the run cost more than it gained (see `PACK_SHARE`). It is capped at a fifth
-  of a run's time. No small case shows why yet.
+  of a run's time. Why it set the run back is found and has two small cases (see "A packing during the run keeps
+  its word" above). It still gains nothing there.
+- **The channel board's negotiation still stalls, and the cause is not found** (2026-12-09). Runs without any
+  packing stall too: three of that day's trials ended 120 rounds with 27, 33 and 42 nets in conflict. What was
+  looked at in one trial, and ruled out:
+  - A pad's stub (the short track from a pad's middle to the grid) lying in another net's space, which no
+    re-routing could mend: no net in conflict had a cell in conflict off its searched path, in rounds 25 to 36.
+  - A net in conflict with nothing (space marked and never unmarked): every net in conflict had a partner
+    that was also in conflict.
+  - The search's window: at the end, 81 of 86 nets in conflict, each routed again alone at the highest price of
+    sharing with all the others standing, still had cells in conflict, and for 79 of the 86 the whole board as
+    window gave the same count. So nearly every such net is walled in by the others where they stand. That trial
+    was stopped at round 36 by its time limit, just after a packing of the old kind, and before the stall
+    proper, so this says little about round 100.
+  - Not looked at: whether the conflicts move from place to place among the same few nets (the lists of nets
+    left in conflict differ from one run to the next, which suggests it), and whether the board has room at all
+    where they are.
 
 Tried and left off, so that the trial can be repeated: a price for open board (`HUG`), which made 7 cases fail
 instead of 3; and history that grows faster each round (`HISTORY_GROWTH`), which on the whole board left 74 nets in
