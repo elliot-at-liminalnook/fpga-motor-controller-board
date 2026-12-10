@@ -2,10 +2,10 @@
 
 Written by `python3 tools/router/cases.py` on every full run; do not edit by hand.
 
-182 small boards, each with an answer worked out by hand and checked twice: by the router's own count and by
-KiCad's rule check on the board it laid. The whole list runs in about 140 seconds.
+184 small boards, each with an answer worked out by hand and checked twice: by the router's own count and by
+KiCad's rule check on the board it laid. The whole list runs in about 150 seconds.
 
-**181 pass, 0 fail, 1 open fault.** An open fault is a case the
+**183 pass, 0 fail, 1 open fault.** An open fault is a case the
 router is known to get wrong and that is not yet fixed; it stays in the list so that it is not forgotten.
 
 What this list does not show: that a real board routes. These are the quick loop; the board is the proof.
@@ -93,6 +93,8 @@ What this list does not show: that a real board routes. These are the quick loop
 | `gap_7_of_5` | 7 | the opening takes 5 tracks and 7 nets want through | passes |
 | `gap_8_of_6` | 8 | the opening takes 6 tracks and 8 nets want through | passes |
 | `gap_10_of_7` | 10 | the opening takes 7 tracks and 10 nets want through | passes |
+| `packing_keeps_its_word_10_of_7` | 10 | ten nets, an opening for seven: no net that a packing in mid-run reports as put in clear is in conflict when the rest go back | passes |
+| `packing_keeps_its_word_5_of_4` | 5 | five nets, an opening for four: no net that was clear before a packing in mid-run is in conflict after it | passes |
 | `gap_2_of_1` | 2 | the opening takes 1 tracks and 2 nets want through | passes |
 | `gap_4_of_3` | 4 | the opening takes 3 tracks and 4 nets want through | passes |
 | `gap_6_of_4` | 6 | the opening takes 4 tracks and 6 nets want through | passes |
