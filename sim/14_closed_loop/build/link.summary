@@ -1,0 +1,32 @@
+clocks 2160000
+unknowns 133
+switches 48
+diodes 12
+patterns 177
+factorings 177
+diode_resolves 12115
+diode_stuck 0
+frames 52
+acks 52
+shoot_through_clocks 0
+kicks 600
+peak1 18.066
+peak2 18.049
+adc U11 samples 2406 writes 5 pin_cfg 96 gpio_cfg 96 drive 96 gpo 0 seq 2 bad_outputs 0
+adc U12 samples 2406 writes 5 pin_cfg 96 gpio_cfg 96 drive 96 gpo 0 seq 2 bad_outputs 0
+adc U32 samples 2406 writes 5 pin_cfg 96 gpio_cfg 96 drive 96 gpo 0 seq 2 bad_outputs 0
+adc U33 samples 2406 writes 5 pin_cfg 96 gpio_cfg 96 drive 96 gpo 0 seq 2 bad_outputs 0
+ident 1 dv 0 di 0 tau 0 moved 0 dvq 0 ds 0 flags 0 pairs 7 offset 0 dir 0 kp 2335 ki 2277 kff 0 vbus_code 2408 theta 0.000000
+ident 2 dv 0 di 0 tau 0 moved 0 dvq 0 ds 0 flags 0 pairs 7 offset 0 dir 0 kp 2335 ki 2277 kff 0 vbus_code 2408 theta 0.000000
+sw66_0 0
+sw66_1 0
+sw66_2 0
+sw66_3 0
+sw66_4 0
+sw66_5 0
+sw66_6 0
+sw66_7 0
+sw66_8 0
+sw66_9 0
+sw66_10 0
+sw66_11 0

@@ -1,0 +1,105 @@
+Info: Using uarch 'gowin' for device 'GW5A-LV25MG121NC1/I0'
+Info: constraining clock net 'clk50_IBUF_I_O' to 50.00 MHz
+Info: constraining clock net 'clk36' to 36.00 MHz
+
+Info: Reading constraints...
+Info: Create constant nets...
+Info: Modify LUTs...
+Info: Pack IOBs...
+Info: Pack I3C IOs...
+Info: Pack MIPI IOs...
+Info: Pack diff IOBs...
+Info: Pack FFs into IO cells...
+Info: Pack IODELAY...
+Info: Pack Input Edge Monitors...
+Info: Pack IO logic...
+Info: Pack DESER16 logic...
+Info: Pack GSR...
+Info: Pack PINCFG...
+Info: Pack HCLK cells...
+Info: Pack DLLDLYs...
+Info: Pack wide LUTs...
+Info: Packed MUX2_LUT8:0, MUX2_LU7:0, MUX2_LUT6:0, MUX2_LUT5:0
+Info: Pack ALUs...
+Info: Pack SSRAMs...
+Info: Constrained 2827 LUTFF pairs.
+Info: Pack PLL...
+Info: Pack ADC...
+Info: Pack BSRAMs...
+Info: Pack DSP...
+Info: Pack INV...
+Info: Pack buffered nets...
+Info: Pack EMCU and UserFlash cells...
+Info: Pack UserFlash cells...
+Info: Pack DQCE cells...
+Info: Pack DCS cells...
+Info: Checksum: 0x4e127be6
+
+Info: Device utilisation:
+Info: 	                 VCC:       1/      1   100%
+Info: 	                 IOB:      37/    240    15%
+Info: 	                LUT4:   18108/  23040    78%
+Info: 	            IOLOGICI:       0/    230     0%
+Info: 	            IOLOGICO:       0/    230     0%
+Info: 	           MUX2_LUT5:       0/  11520     0%
+Info: 	           MUX2_LUT6:       0/   5760     0%
+Info: 	           MUX2_LUT7:       0/   2880     0%
+Info: 	           MUX2_LUT8:       0/   2880     0%
+Info: 	                 ALU:    7198/  17280    41%
+Info: 	                 GND:       1/      1   100%
+Info: 	                 DFF:    6949/  23040    30%
+Info: 	               BSRAM:       6/     56    10%
+Info: 	           MULT12X12:       0/     56     0%
+Info: 	        MULTALU27X18:       5/     28    17%
+Info: 	     MULTADDALU12X12:       0/     28     0%
+Info: 	                 GSR:       1/      1   100%
+Info: 	              PINCFG:       1/      1   100%
+Info: 	                OSCA:       0/      1     0%
+Info: 	                PLLA:       1/      6    16%
+Info: 	                 ADC:       0/      1     0%
+Info: 	                BUFG:       0/      5     0%
+Info: 	                 DCS:       0/      8     0%
+Info: 	              CLKDIV:       0/     16     0%
+Info: 	             CLKDIV2:       0/     16     0%
+
+Info: Running custom HCLK placer...
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 15545 cells, random placement wirelen = 1119379.
+Info:     at initial placer iter 0, wirelen = 10929
+Info:     at initial placer iter 1, wirelen = 9137
+Info:     at initial placer iter 2, wirelen = 8962
+Info:     at initial placer iter 3, wirelen = 8672
+Info: Running main analytical placer, max placement attempts per cell = 130597041.
+Info:     at iteration #1, type ALL: wirelen solved = 8933, spread = 294224, legal = 906571; time = 225.54s
+Info:     at iteration #2, type ALL: wirelen solved = 18810, spread = 265149, legal = 696538; time = 49.18s
+Info:     at iteration #3, type ALL: wirelen solved = 39253, spread = 197096, legal = 689993; time = 111.14s
+Info:     at iteration #4, type ALL: wirelen solved = 48670, spread = 185753, legal = 634491; time = 64.95s
+Info:     at iteration #5, type ALL: wirelen solved = 59331, spread = 171365, legal = 559248; time = 40.25s
+Info:     at iteration #6, type ALL: wirelen solved = 70522, spread = 159776, legal = 501228; time = 29.53s
+Info:     at iteration #7, type ALL: wirelen solved = 78901, spread = 165308, legal = 486598; time = 30.37s
+Info:     at iteration #8, type ALL: wirelen solved = 86418, spread = 160284, legal = 486141; time = 39.60s
+Info:     at iteration #9, type ALL: wirelen solved = 95908, spread = 165925, legal = 465937; time = 57.97s
+Info:     at iteration #10, type ALL: wirelen solved = 103347, spread = 170511, legal = 455793; time = 57.34s
+Info:     at iteration #11, type ALL: wirelen solved = 111897, spread = 179638, legal = 350120; time = 28.25s
+Info:     at iteration #12, type ALL: wirelen solved = 113665, spread = 170690, legal = 290751; time = 28.85s
+Info:     at iteration #13, type ALL: wirelen solved = 113353, spread = 169807, legal = 247067; time = 10.07s
+Info:     at iteration #14, type ALL: wirelen solved = 113694, spread = 162579, legal = 238235; time = 12.59s
+Info:     at iteration #15, type ALL: wirelen solved = 116609, spread = 171470, legal = 330340; time = 42.41s
+Info:     at iteration #16, type ALL: wirelen solved = 134367, spread = 182796, legal = 227343; time = 9.17s
+Info:     at iteration #17, type ALL: wirelen solved = 123099, spread = 171804, legal = 216527; time = 8.86s
+Info:     at iteration #18, type ALL: wirelen solved = 124011, spread = 168349, legal = 223481; time = 9.19s
+Info:     at iteration #19, type ALL: wirelen solved = 126797, spread = 175146, legal = 217651; time = 7.28s
+Info:     at iteration #20, type ALL: wirelen solved = 130034, spread = 181656, legal = 233917; time = 14.51s
+Info:     at iteration #21, type ALL: wirelen solved = 136842, spread = 182671, legal = 224362; time = 12.86s
+Info:     at iteration #22, type ALL: wirelen solved = 137871, spread = 177399, legal = 223401; time = 6.17s
+Info: HeAP Placer Time: 906.63s
+Info:   of which solving equations: 20.38s
+Info:   of which spreading cells: 3.00s
+Info:   of which strict legalisation: 877.97s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 146, wirelen = 216527
+Info:   at iteration #5: temp = 0.000000, timing cost = 197, wirelen = 169412
+Info:   at iteration #10: temp = 0.000000, timing cost = 204, wirelen = 156923
+Info:   at iteration #15: temp = 0.000000, timing cost = 190, wirelen = 151638
+Info:   at iteration #20: temp = 0.000000, timing cost = 191, wirelen = 147538

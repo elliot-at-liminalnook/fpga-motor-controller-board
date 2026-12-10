@@ -1,0 +1,308 @@
+the two-channel board's circuit, from board/dual/circuit.py through netlist.py
+.model fet sw(vt=0.5 vh=0 ron=0.0027 roff=1e7)
+.model body d(is=1e-6 n=0.05 rs=0.0022)
+V0 n__3V3 0 3.3
+R1 n_VBUS n_ceramics_ 0.0025
+C2 n_ceramics_ 0 5.1e-05 ic=0
+Ln_trace n_VBUS n_VBUS_BULK 1e-08 ic=0
+R3 n_VBUS_BULK n_bulk_ 0.00125
+C4 n_bulk_ 0 0.0012 ic=0
+V5 n_BATT 0 50.4
+R6 n_BATT n_LEAD 0.05
+Ln_lead n_LEAD n_VBUS 2.59e-07 ic=0
+S0 n_VBUS n_M1_PH_A g0 0 fet
+Vd0 n_M1_PH_A dm0 0.68
+D0 dm0 n_VBUS body
+Vg0 g0 0 PULSE(0 1 4.16666666667e-07 1n 1n 2.55823333333e-05 5e-05)
+S1 n_M1_PH_A 0 g1 0 fet
+Vd1 0 dm1 0.68
+D1 dm1 n_M1_PH_A body
+Vg1 g1 0 PULSE(0 1 2.64166666667e-05 1n 1n 2.35823333333e-05 5e-05)
+R7 n_M1_PH_A n_M1_MOT_A 0.0005
+S2 n_VBUS n_M1_PH_B g2 0 fet
+Vd2 n_M1_PH_B dm2 0.68
+D2 dm2 n_VBUS body
+Vg2 g2 0 PULSE(0 1 4.16666666667e-07 1n 1n 2.30823333333e-05 5e-05)
+S3 n_M1_PH_B 0 g3 0 fet
+Vd3 0 dm3 0.68
+D3 dm3 n_M1_PH_B body
+Vg3 g3 0 PULSE(0 1 2.39166666667e-05 1n 1n 2.60823333333e-05 5e-05)
+R8 n_M1_PH_B n_M1_MOT_B 0.0005
+S4 n_VBUS n_M1_PH_C g4 0 fet
+Vd4 n_M1_PH_C dm4 0.68
+D4 dm4 n_VBUS body
+Vg4 g4 0 PULSE(0 1 4.16666666667e-07 1n 1n 2.30823333333e-05 5e-05)
+S5 n_M1_PH_C 0 g5 0 fet
+Vd5 0 dm5 0.68
+D5 dm5 n_M1_PH_C body
+Vg5 g5 0 PULSE(0 1 2.39166666667e-05 1n 1n 2.60823333333e-05 5e-05)
+R9 n_M1_PH_C n_M1_MOT_C 0.0005
+R10 n_M1_SO_A n_M1_CURR_A 1000
+C11 n_M1_CURR_A 0 1e-09 ic=0
+C12 n_M1_CF_A 0 1.5e-08 ic=0
+R13 n_M1_CURR_A n_M1_CF_A 100000
+R14 n_M1_MOT_A n_M1_SENS_MID_A 41200
+R15 n_M1_SENS_MID_A n_M1_SENS_A 41200
+R16 n_M1_SENS_A 0 3300
+C17 n_M1_PF_A 0 1e-07 ic=0
+R18 n_M1_SENS_A n_M1_PF_A 100000
+R19 n_M1_SO_B n_M1_CURR_B 1000
+C20 n_M1_CURR_B 0 1e-09 ic=0
+C21 n_M1_CF_B 0 1.5e-08 ic=0
+R22 n_M1_CURR_B n_M1_CF_B 100000
+R23 n_M1_MOT_B n_M1_SENS_MID_B 41200
+R24 n_M1_SENS_MID_B n_M1_SENS_B 41200
+R25 n_M1_SENS_B 0 3300
+C26 n_M1_PF_B 0 1e-07 ic=0
+R27 n_M1_SENS_B n_M1_PF_B 100000
+R28 n_M1_SO_C n_M1_CURR_C 1000
+C29 n_M1_CURR_C 0 1e-09 ic=0
+C30 n_M1_CF_C 0 1.5e-08 ic=0
+R31 n_M1_CURR_C n_M1_CF_C 100000
+R32 n_M1_MOT_C n_M1_SENS_MID_C 41200
+R33 n_M1_SENS_MID_C n_M1_SENS_C 41200
+R34 n_M1_SENS_C 0 3300
+C35 n_M1_PF_C 0 1e-07 ic=0
+R36 n_M1_SENS_C n_M1_PF_C 100000
+R37 n_VBUS n_M1_VBUS_SENSE_MID 41200
+R38 n_M1_VBUS_SENSE_MID n_M1_VBUS_SENSE 41200
+R39 n_M1_VBUS_SENSE 0 3300
+C40 n_M1_VBUS_SENSE 0 1e-07 ic=0
+R41 n__3V3 n_M1_TEMP_FET 10000
+R42 n_M1_TEMP_FET 0 10000
+R43 n__3V3 n_M1_TEMP_MOTOR_IN 10000
+R44 n_M1_TEMP_MOTOR_IN n_M1_TEMP_MOTOR 1000
+C45 n_M1_TEMP_MOTOR 0 1e-07 ic=0
+R46 n_M1_CURR_FILTER 0 10000
+R47 n_M1_PHASE_FILTER 0 10000
+C48 n_M1_ADC1_DECAP 0 1e-06 ic=0
+C49 n_M1__3V3_ADC 0 1e-06 ic=0
+C50 n_M1_ADC2_DECAP 0 1e-06 ic=0
+C51 n_M1__3V3_ADC 0 1e-06 ic=0
+R52 n__3V3 n_M1__3V3_ADC 2.2
+R53 n__3V3 n_M1_OC_HI_REF 10000
+R54 n_M1_OC_HI_REF n_M1_OC_LO_REF 18700
+R55 n_M1_OC_LO_REF 0 10000
+C56 n_M1_OC_HI_REF 0 1e-07 ic=0
+C57 n_M1_OC_LO_REF 0 1e-07 ic=0
+R58 n__3V3 n_M1_OV_TRIP_REF 10000
+R59 n_M1_OV_TRIP_REF 0 23700
+C60 n_M1_OV_TRIP_REF 0 1e-07 ic=0
+R61 n__3V3 n_M1_OC_N 3300
+S6 n_VBUS n_M2_PH_A g6 0 fet
+Vd6 n_M2_PH_A dm6 0.68
+D6 dm6 n_VBUS body
+Vg6 g6 0 0
+S7 n_M2_PH_A 0 g7 0 fet
+Vd7 0 dm7 0.68
+D7 dm7 n_M2_PH_A body
+Vg7 g7 0 0
+R62 n_M2_PH_A n_M2_MOT_A 0.0005
+S8 n_VBUS n_M2_PH_B g8 0 fet
+Vd8 n_M2_PH_B dm8 0.68
+D8 dm8 n_VBUS body
+Vg8 g8 0 0
+S9 n_M2_PH_B 0 g9 0 fet
+Vd9 0 dm9 0.68
+D9 dm9 n_M2_PH_B body
+Vg9 g9 0 0
+R63 n_M2_PH_B n_M2_MOT_B 0.0005
+S10 n_VBUS n_M2_PH_C g10 0 fet
+Vd10 n_M2_PH_C dm10 0.68
+D10 dm10 n_VBUS body
+Vg10 g10 0 0
+S11 n_M2_PH_C 0 g11 0 fet
+Vd11 0 dm11 0.68
+D11 dm11 n_M2_PH_C body
+Vg11 g11 0 0
+R64 n_M2_PH_C n_M2_MOT_C 0.0005
+R65 n_M2_SO_A n_M2_CURR_A 1000
+C66 n_M2_CURR_A 0 1e-09 ic=0
+C67 n_M2_CF_A 0 1.5e-08 ic=0
+R68 n_M2_CURR_A n_M2_CF_A 100000
+R69 n_M2_MOT_A n_M2_SENS_MID_A 41200
+R70 n_M2_SENS_MID_A n_M2_SENS_A 41200
+R71 n_M2_SENS_A 0 3300
+C72 n_M2_PF_A 0 1e-07 ic=0
+R73 n_M2_SENS_A n_M2_PF_A 100000
+R74 n_M2_SO_B n_M2_CURR_B 1000
+C75 n_M2_CURR_B 0 1e-09 ic=0
+C76 n_M2_CF_B 0 1.5e-08 ic=0
+R77 n_M2_CURR_B n_M2_CF_B 100000
+R78 n_M2_MOT_B n_M2_SENS_MID_B 41200
+R79 n_M2_SENS_MID_B n_M2_SENS_B 41200
+R80 n_M2_SENS_B 0 3300
+C81 n_M2_PF_B 0 1e-07 ic=0
+R82 n_M2_SENS_B n_M2_PF_B 100000
+R83 n_M2_SO_C n_M2_CURR_C 1000
+C84 n_M2_CURR_C 0 1e-09 ic=0
+C85 n_M2_CF_C 0 1.5e-08 ic=0
+R86 n_M2_CURR_C n_M2_CF_C 100000
+R87 n_M2_MOT_C n_M2_SENS_MID_C 41200
+R88 n_M2_SENS_MID_C n_M2_SENS_C 41200
+R89 n_M2_SENS_C 0 3300
+C90 n_M2_PF_C 0 1e-07 ic=0
+R91 n_M2_SENS_C n_M2_PF_C 100000
+R92 n_VBUS n_M2_VBUS_SENSE_MID 41200
+R93 n_M2_VBUS_SENSE_MID n_M2_VBUS_SENSE 41200
+R94 n_M2_VBUS_SENSE 0 3300
+C95 n_M2_VBUS_SENSE 0 1e-07 ic=0
+R96 n__3V3 n_M2_TEMP_FET 10000
+R97 n_M2_TEMP_FET 0 10000
+R98 n__3V3 n_M2_TEMP_MOTOR_IN 10000
+R99 n_M2_TEMP_MOTOR_IN n_M2_TEMP_MOTOR 1000
+C100 n_M2_TEMP_MOTOR 0 1e-07 ic=0
+R101 n_M2_CURR_FILTER 0 10000
+R102 n_M2_PHASE_FILTER 0 10000
+C103 n_M2_ADC1_DECAP 0 1e-06 ic=0
+C104 n_M2__3V3_ADC 0 1e-06 ic=0
+C105 n_M2_ADC2_DECAP 0 1e-06 ic=0
+C106 n_M2__3V3_ADC 0 1e-06 ic=0
+R107 n__3V3 n_M2__3V3_ADC 2.2
+R108 n__3V3 n_M2_OC_HI_REF 10000
+R109 n_M2_OC_HI_REF n_M2_OC_LO_REF 18700
+R110 n_M2_OC_LO_REF 0 10000
+C111 n_M2_OC_HI_REF 0 1e-07 ic=0
+C112 n_M2_OC_LO_REF 0 1e-07 ic=0
+R113 n__3V3 n_M2_OV_TRIP_REF 10000
+R114 n_M2_OV_TRIP_REF 0 23700
+C115 n_M2_OV_TRIP_REF 0 1e-07 ic=0
+R116 n__3V3 n_M2_OC_N 3300
+R117 n_M1_SO_A n_M1_TRIP_A 1000
+C118 n_M1_TRIP_A 0 1e-09 ic=0
+R119 n_M1_SO_B n_M1_TRIP_B 1000
+C120 n_M1_TRIP_B 0 1e-09 ic=0
+R121 n_M1_SO_C n_M1_TRIP_C 1000
+C122 n_M1_TRIP_C 0 1e-09 ic=0
+R123 n_VBUS n_M1_OV_SENSE_MID 41200
+R124 n_M1_OV_SENSE_MID n_M1_OV_SENSE 41200
+R125 n_M1_OV_SENSE 0 3300
+C126 n_M1_OV_SENSE 0 1e-09 ic=0
+R127 n_M2_SO_A n_M2_TRIP_A 1000
+C128 n_M2_TRIP_A 0 1e-09 ic=0
+R129 n_M2_SO_B n_M2_TRIP_B 1000
+C130 n_M2_TRIP_B 0 1e-09 ic=0
+R131 n_M2_SO_C n_M2_TRIP_C 1000
+C132 n_M2_TRIP_C 0 1e-09 ic=0
+R133 n_VBUS n_M2_OV_SENSE_MID 41200
+R134 n_M2_OV_SENSE_MID n_M2_OV_SENSE 41200
+R135 n_M2_OV_SENSE 0 3300
+C136 n_M2_OV_SENSE 0 1e-09 ic=0
+R137 n_M1_MOT_A n_motor1_r0 0.039
+Ln_motor1_l0 n_motor1_r0 n_motor1_star 1.6e-05 ic=0
+R138 n_M1_MOT_B n_motor1_r1 0.039
+Ln_motor1_l1 n_motor1_r1 n_motor1_star 1.6e-05 ic=0
+R139 n_M1_MOT_C n_motor1_r2 0.039
+Ln_motor1_l2 n_motor1_r2 n_motor1_star 1.6e-05 ic=0
+R140 n_M2_MOT_A n_motor2_r0 0.039
+Ln_motor2_l0 n_motor2_r0 n_motor2_star 1.6e-05 ic=0
+R141 n_M2_MOT_B n_motor2_r1 0.039
+Ln_motor2_l1 n_motor2_r1 n_motor2_star 1.6e-05 ic=0
+R142 n_M2_MOT_C n_motor2_r2 0.039
+Ln_motor2_l2 n_motor2_r2 n_motor2_star 1.6e-05 ic=0
+.options method=gear reltol=1e-4 abstol=1e-8 vntol=1e-5 gmin=1e-9
+.control
+tran 10n 0.001 0 10n uic
+meas tran i0_1 find i(Ln_motor1_l0) at=4.99444444444e-05
+meas tran i1_1 find i(Ln_motor1_l1) at=4.99444444444e-05
+meas tran i2_1 find i(Ln_motor1_l2) at=4.99444444444e-05
+meas tran vb_1 find v(n_VBUS) at=4.99444444444e-05
+meas tran vs_1 find v(n_M1_VBUS_SENSE) at=4.99444444444e-05
+meas tran i0_2 find i(Ln_motor1_l0) at=9.99444444444e-05
+meas tran i1_2 find i(Ln_motor1_l1) at=9.99444444444e-05
+meas tran i2_2 find i(Ln_motor1_l2) at=9.99444444444e-05
+meas tran vb_2 find v(n_VBUS) at=9.99444444444e-05
+meas tran vs_2 find v(n_M1_VBUS_SENSE) at=9.99444444444e-05
+meas tran i0_3 find i(Ln_motor1_l0) at=0.000149944444444
+meas tran i1_3 find i(Ln_motor1_l1) at=0.000149944444444
+meas tran i2_3 find i(Ln_motor1_l2) at=0.000149944444444
+meas tran vb_3 find v(n_VBUS) at=0.000149944444444
+meas tran vs_3 find v(n_M1_VBUS_SENSE) at=0.000149944444444
+meas tran i0_4 find i(Ln_motor1_l0) at=0.000199944444444
+meas tran i1_4 find i(Ln_motor1_l1) at=0.000199944444444
+meas tran i2_4 find i(Ln_motor1_l2) at=0.000199944444444
+meas tran vb_4 find v(n_VBUS) at=0.000199944444444
+meas tran vs_4 find v(n_M1_VBUS_SENSE) at=0.000199944444444
+meas tran i0_5 find i(Ln_motor1_l0) at=0.000249944444444
+meas tran i1_5 find i(Ln_motor1_l1) at=0.000249944444444
+meas tran i2_5 find i(Ln_motor1_l2) at=0.000249944444444
+meas tran vb_5 find v(n_VBUS) at=0.000249944444444
+meas tran vs_5 find v(n_M1_VBUS_SENSE) at=0.000249944444444
+meas tran i0_6 find i(Ln_motor1_l0) at=0.000299944444444
+meas tran i1_6 find i(Ln_motor1_l1) at=0.000299944444444
+meas tran i2_6 find i(Ln_motor1_l2) at=0.000299944444444
+meas tran vb_6 find v(n_VBUS) at=0.000299944444444
+meas tran vs_6 find v(n_M1_VBUS_SENSE) at=0.000299944444444
+meas tran i0_7 find i(Ln_motor1_l0) at=0.000349944444444
+meas tran i1_7 find i(Ln_motor1_l1) at=0.000349944444444
+meas tran i2_7 find i(Ln_motor1_l2) at=0.000349944444444
+meas tran vb_7 find v(n_VBUS) at=0.000349944444444
+meas tran vs_7 find v(n_M1_VBUS_SENSE) at=0.000349944444444
+meas tran i0_8 find i(Ln_motor1_l0) at=0.000399944444444
+meas tran i1_8 find i(Ln_motor1_l1) at=0.000399944444444
+meas tran i2_8 find i(Ln_motor1_l2) at=0.000399944444444
+meas tran vb_8 find v(n_VBUS) at=0.000399944444444
+meas tran vs_8 find v(n_M1_VBUS_SENSE) at=0.000399944444444
+meas tran i0_9 find i(Ln_motor1_l0) at=0.000449944444444
+meas tran i1_9 find i(Ln_motor1_l1) at=0.000449944444444
+meas tran i2_9 find i(Ln_motor1_l2) at=0.000449944444444
+meas tran vb_9 find v(n_VBUS) at=0.000449944444444
+meas tran vs_9 find v(n_M1_VBUS_SENSE) at=0.000449944444444
+meas tran i0_10 find i(Ln_motor1_l0) at=0.000499944444444
+meas tran i1_10 find i(Ln_motor1_l1) at=0.000499944444444
+meas tran i2_10 find i(Ln_motor1_l2) at=0.000499944444444
+meas tran vb_10 find v(n_VBUS) at=0.000499944444444
+meas tran vs_10 find v(n_M1_VBUS_SENSE) at=0.000499944444444
+meas tran i0_11 find i(Ln_motor1_l0) at=0.000549944444444
+meas tran i1_11 find i(Ln_motor1_l1) at=0.000549944444444
+meas tran i2_11 find i(Ln_motor1_l2) at=0.000549944444444
+meas tran vb_11 find v(n_VBUS) at=0.000549944444444
+meas tran vs_11 find v(n_M1_VBUS_SENSE) at=0.000549944444444
+meas tran i0_12 find i(Ln_motor1_l0) at=0.000599944444444
+meas tran i1_12 find i(Ln_motor1_l1) at=0.000599944444444
+meas tran i2_12 find i(Ln_motor1_l2) at=0.000599944444444
+meas tran vb_12 find v(n_VBUS) at=0.000599944444444
+meas tran vs_12 find v(n_M1_VBUS_SENSE) at=0.000599944444444
+meas tran i0_13 find i(Ln_motor1_l0) at=0.000649944444444
+meas tran i1_13 find i(Ln_motor1_l1) at=0.000649944444444
+meas tran i2_13 find i(Ln_motor1_l2) at=0.000649944444444
+meas tran vb_13 find v(n_VBUS) at=0.000649944444444
+meas tran vs_13 find v(n_M1_VBUS_SENSE) at=0.000649944444444
+meas tran i0_14 find i(Ln_motor1_l0) at=0.000699944444444
+meas tran i1_14 find i(Ln_motor1_l1) at=0.000699944444444
+meas tran i2_14 find i(Ln_motor1_l2) at=0.000699944444444
+meas tran vb_14 find v(n_VBUS) at=0.000699944444444
+meas tran vs_14 find v(n_M1_VBUS_SENSE) at=0.000699944444444
+meas tran i0_15 find i(Ln_motor1_l0) at=0.000749944444444
+meas tran i1_15 find i(Ln_motor1_l1) at=0.000749944444444
+meas tran i2_15 find i(Ln_motor1_l2) at=0.000749944444444
+meas tran vb_15 find v(n_VBUS) at=0.000749944444444
+meas tran vs_15 find v(n_M1_VBUS_SENSE) at=0.000749944444444
+meas tran i0_16 find i(Ln_motor1_l0) at=0.000799944444444
+meas tran i1_16 find i(Ln_motor1_l1) at=0.000799944444444
+meas tran i2_16 find i(Ln_motor1_l2) at=0.000799944444444
+meas tran vb_16 find v(n_VBUS) at=0.000799944444444
+meas tran vs_16 find v(n_M1_VBUS_SENSE) at=0.000799944444444
+meas tran i0_17 find i(Ln_motor1_l0) at=0.000849944444444
+meas tran i1_17 find i(Ln_motor1_l1) at=0.000849944444444
+meas tran i2_17 find i(Ln_motor1_l2) at=0.000849944444444
+meas tran vb_17 find v(n_VBUS) at=0.000849944444444
+meas tran vs_17 find v(n_M1_VBUS_SENSE) at=0.000849944444444
+meas tran i0_18 find i(Ln_motor1_l0) at=0.000899944444444
+meas tran i1_18 find i(Ln_motor1_l1) at=0.000899944444444
+meas tran i2_18 find i(Ln_motor1_l2) at=0.000899944444444
+meas tran vb_18 find v(n_VBUS) at=0.000899944444444
+meas tran vs_18 find v(n_M1_VBUS_SENSE) at=0.000899944444444
+meas tran i0_19 find i(Ln_motor1_l0) at=0.000949944444444
+meas tran i1_19 find i(Ln_motor1_l1) at=0.000949944444444
+meas tran i2_19 find i(Ln_motor1_l2) at=0.000949944444444
+meas tran vb_19 find v(n_VBUS) at=0.000949944444444
+meas tran vs_19 find v(n_M1_VBUS_SENSE) at=0.000949944444444
+meas tran i0_20 find i(Ln_motor1_l0) at=0.000999944444444
+meas tran i1_20 find i(Ln_motor1_l1) at=0.000999944444444
+meas tran i2_20 find i(Ln_motor1_l2) at=0.000999944444444
+meas tran vb_20 find v(n_VBUS) at=0.000999944444444
+meas tran vs_20 find v(n_M1_VBUS_SENSE) at=0.000999944444444
+quit
+.endc
+.end

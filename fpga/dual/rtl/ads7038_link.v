@@ -22,8 +22,13 @@
 //       frame 1                  results A and B come out; input 1 is asked for; chip select rises: C and bus sampled
 //       frame 2                  results C and bus come out; input 0 is asked for; chip select STAYS LOW
 //       done
-//   when the filter setting has changed, one period's two frames are replaced by a GPO_VALUE write: that period
-//   gives no readings and no "done" (the loop keeps its last outputs for one period).
+//   when the filter setting has changed, one period's two frames are replaced by a GPO_VALUE write, then one frame
+//   that asks for input 0 (so the next period starts as every other). That frame's data is input 0 again (A and
+//   B), so it is NOT stored: "skip" marks it. The period gives no new readings: da, db, dc and vbus keep the
+//   previous period's values, a matched set. "done" is still given, once, so that every period has exactly one:
+//   channel_core.v's speed (turn <= angle - angle_then, on each done) takes one done to be one period. Until
+//   2026-12-10 that frame's input-0 data went into dc and vbus (audit 2026-12-10, finding 24;
+//   tests/test_ads7038_filter_change.py).
 //
 // Timing, in clocks of 27.8 ns: a bit is DIV = 4 clocks (9 MHz; the part allows 60 MHz [p6], the slack is for the
 // FPGA's own pin delays, which are not known for the module). Chip select stays high GAP = 22 clocks (611 ns)
@@ -37,7 +42,8 @@ module ads7038_link #(parameter DIV = 4, parameter GAP = 22) (
     output reg         sclk, cs_n, mosi,
     input  wire        miso_a, miso_b,      // converter 1, converter 2
     output reg  [11:0] da, db, dc, vbus,
-    output reg         done,                // one clock: da, db, dc and vbus are all new
+    output reg         done,                // one clock, once per PWM period: da, db, dc and vbus are all new, except in
+                                            // a period that rewrote the filter setting, where all four are unchanged
     output reg         ready                // the converters are set up
 );
     localparam S_GAP = 3'd0, S_SHIFT = 3'd1, S_HOLD = 3'd2, S_LATCH = 3'd3;
@@ -46,6 +52,7 @@ module ads7038_link #(parameter DIV = 4, parameter GAP = 22) (
     reg [1:0]  phase;                       // 0: frame 1, 1: frame 2, 2: a register write
     reg [1:0]  filt_set;                    // what the converters were last told
     reg        rewrite;                     // the write in hand is a change of filter, not set-up
+    reg        skip;                        // the frame in hand follows a filter write: its data is input 0, not stored
     reg [5:0]  bits;
     reg [7:0]  div;
     reg [23:0] out;
@@ -62,7 +69,7 @@ module ads7038_link #(parameter DIV = 4, parameter GAP = 22) (
     always @(posedge clk) begin
         done <= 1'b0;
         if (rst) begin
-            state <= S_GAP; init <= 0; phase <= 2'd2; filt_set <= 0; rewrite <= 1'b0; bits <= 0; div <= 0; out <= 0;
+            state <= S_GAP; init <= 0; phase <= 2'd2; filt_set <= 0; rewrite <= 1'b0; skip <= 1'b0; bits <= 0; div <= 0; out <= 0;
             sclk <= 1'b0; cs_n <= 1'b1; mosi <= 1'b0; da <= 0; db <= 0; dc <= 0; vbus <= 0; ready <= 1'b0; sha <= 0; shb <= 0;
         end else case (state)
             // chip select is high. After GAP clocks start the next frame.
@@ -98,12 +105,13 @@ module ads7038_link #(parameter DIV = 4, parameter GAP = 22) (
                     if (init != 3'd5) begin
                         init <= init + 1'b1;
                         if (init == 3'd4) phase <= 2'd1;                 // next: a frame that asks for input 0, then hold
-                    end else begin rewrite <= 1'b0; phase <= 2'd1; end
+                    end else begin rewrite <= 1'b0; skip <= 1'b1; phase <= 2'd1; end
                 end else if (phase == 2'd0) begin                        // frame 1 is finished: A and B
                     da <= sha; db <= shb; cs_n <= 1'b1; state <= S_GAP; div <= 0; phase <= 2'd1;
                 end else begin                                           // frame 2 is finished: C and the bus
-                    if (ready) begin dc <= sha; vbus <= shb; done <= 1'b1; end
-                    ready <= 1'b1; state <= S_HOLD;                      // chip select stays low
+                    if (ready && !skip) begin dc <= sha; vbus <= shb; end
+                    done <= ready;                                       // not for the very first frame after set-up
+                    skip <= 1'b0; ready <= 1'b1; state <= S_HOLD;       // chip select stays low
                 end
             end
             // chip select low, input 0 selected, waiting for the top of the PWM counter

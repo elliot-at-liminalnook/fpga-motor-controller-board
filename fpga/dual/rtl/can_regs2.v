@@ -19,6 +19,13 @@
 // PLACEHOLDER PROTOCOL. One frame to the channel, identifier ID, three data bytes:
 //     address (top bit set = write), high byte, low byte.
 // A read is answered with one frame, identifier ID + 1, three bytes: the address, high byte, low byte.
+//   ONE READ MAY WAIT (2026-12-10). The reply store holds one reply. A read that arrives while a reply is still
+//   waiting or on the wire ("busy", until can_fd says it was acknowledged) is remembered (q, q_addr) and answered
+//   after it; its value is taken when its reply is built, not when it arrived. A THIRD read in that time replaces the
+//   remembered one, so only the first and the last are answered. Until then a second read overwrote the waiting
+//   reply and the first was never answered (tests/test_can_regs2.py, "two reads of one channel sent back to back").
+//   "busy" stays set if a reply is never acknowledged (no other node on the bus); can_fd keeps trying to send it
+//   anyway, so no read is answered then, as before.
 // Frames with any other identifier or length are ignored. The registers:
 //   0 control: bit 0 run, bit 1 clear faults (acts once)     8  status: state, run, faults
 //      (status bit 10, 2026-12-10: a multiplier block failed its self-check, the channel will not run: mul_dsp.v)
@@ -69,6 +76,8 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
     reg [3:0]  step;                // 0 = waiting for a frame
     reg [7:0]  addr, hi;
     reg [15:0] rd, held;
+    reg        busy, q;             // busy: a reply is waiting or on the wire. q: one more read waits for it to go
+    reg [7:0]  q_addr;
     wire [15:0] value = {hi, rx_rdata};
     always @* case (addr[5:0])
         5'd1: rd = iq_cmd;  5'd2: rd = id_cmd; 5'd3: rd = kp; 5'd4: rd = ki;
@@ -81,14 +90,16 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
     endcase
     always @(posedge clk) begin
         clear_fault <= 1'b0; heartbeat <= 1'b0; tx_req <= 1'b0; tx_we <= 1'b0; ident_start <= 1'b0;
+        if (tx_done) busy <= 1'b0;
         if (ident_load && !rst) begin kp <= ident_kp; ki <= ident_ki; end
         if (ident_load_f && !rst) kff <= ident_kff;
         if (ident_load_m && !rst) begin pairs <= ident_pairs; offset <= ident_offset; dir <= ident_dir; end
         if (rst) begin
-            step <= 0; run_req <= 1'b0; iq_cmd <= 0; id_cmd <= 0; kp <= 0; ki <= 0; target <= 0; g1 <= 0; g2 <= 0; aux <= 0; pairs <= 6'd7; offset <= 0; dir <= 1'b0; i_test <= 0; kff <= 0; batt_max <= 0; regen_max <= 0; i_max <= 16'sd13902; addr <= 0; hi <= 0; rx_raddr <= 0;
+            step <= 0; run_req <= 1'b0; iq_cmd <= 0; id_cmd <= 0; kp <= 0; ki <= 0; target <= 0; g1 <= 0; g2 <= 0; aux <= 0; pairs <= 6'd7; offset <= 0; dir <= 1'b0; i_test <= 0; kff <= 0; batt_max <= 0; regen_max <= 0; i_max <= 16'sd13902; addr <= 0; hi <= 0; rx_raddr <= 0; busy <= 1'b0; q <= 1'b0;
         end else case (step)
             // The controller's store answers one clock after the address is given: each byte gets two clocks.
             4'd0: if (rx_valid && rx_id == ID && rx_dlc == 4'd3) begin rx_raddr <= 6'd0; step <= 4'd1; end
+                  else if (q && !busy) begin addr <= q_addr; q <= 1'b0; step <= 4'd10; end     // the read that waited
             4'd1: step <= 4'd2;
             4'd2: begin addr <= rx_rdata; rx_raddr <= 6'd1; step <= 4'd3; end
             4'd3: step <= 4'd4;
@@ -118,12 +129,15 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
                         6'd32: i_max <= value;
                         default: ;
                     endcase
+                  end else if (busy) begin
+                    q <= 1'b1; q_addr <= addr; step <= 4'd0;                 // the store is in use: wait
                   end else begin
                     held <= rd; tx_we <= 1'b1; tx_waddr <= 6'd0; tx_wdata <= addr; step <= 4'd7;
                   end
             4'd7: begin tx_we <= 1'b1; tx_waddr <= 6'd1; tx_wdata <= held[15:8]; step <= 4'd8; end
             4'd8: begin tx_we <= 1'b1; tx_waddr <= 6'd2; tx_wdata <= held[7:0];  step <= 4'd9; end
-            4'd9: begin tx_req <= 1'b1; step <= 4'd0; end
+            4'd9: begin tx_req <= 1'b1; busy <= 1'b1; step <= 4'd0; end
+            4'd10: begin held <= rd; tx_we <= 1'b1; tx_waddr <= 6'd0; tx_wdata <= addr; step <= 4'd7; end
             default: step <= 4'd0;
         endcase
     end

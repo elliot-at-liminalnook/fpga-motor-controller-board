@@ -56,7 +56,7 @@
 //    guide for the older families, UG286), and always writes LPF_CAP as 0. ../build.py part 6 reads the result back
 //    from the packed file. NOT VERIFIED: that Gowin's software would choose the same, or that the PLL locks with it.
 //    Everything else is left at its default (table 5-13): the other six outputs off, no phase shift, no spread
-//    spectrum, no reset or power-down input in use. Unused inputs are tied low.
+//    spectrum, no power-down. RESET is driven: see 3a. Unused inputs are tied low.
 //
 // 3. WHEN THE PLL COUNTS AS LOCKED. "The output LOCK signal may generate glitches during the locking process, so it
 //    must be continuously monitored for at least 2ms to confirm that the PLL has been locked" (UG306 p74, note 1).
@@ -65,6 +65,25 @@
 //    directly, not through the clock, so a low pulse shorter than a clock period is not missed and a stopped clock
 //    does not hide it. "go" is "ok" brought into the 36 MHz clock by two registers, cleared directly in the same way.
 //    From the end of loading to "go": the lock time, 6 ms at most (DS1103 p72), and 2.62 ms.
+//
+// 3a. RESETTING A PLL THAT DOES NOT LOCK. Gowin, under the PLLA port table: "If the PLL is already operating while
+//    the input clock is still unstable, it must be reset after the input clock has stabilized" (UG306 p74). The PLL
+//    runs from the end of loading, and nothing read here says the module's oscillator (through its 10 nF) has
+//    settled by then; nor can the design tell when it has. What it can tell is that "ok" has not come. So: a counter
+//    on the 50 MHz counts while "ok" is low; when it reaches 2^20 clocks (20.97 ms) RESET ("all reset signal of PLL;
+//    reset digital circuit, active-high", UG306 table 5-12, p72) is held high for 16 clocks (320 ns), and the count
+//    starts again. Added 2026-12-10 (audit 2026-12-10, finding 25; tests/test_pll_reset.py); until then RESET was
+//    tied low and a PLL that never locked left the board dead until the power was cycled.
+//      why 2^20: a start that is merely slow is never reset. The worst normal start is the lock time, 6 ms
+//        (TLOCKMAX, DS1103 table 3-37, p72), and 2.62 ms of watching: 8.6 ms, well inside 21 ms.
+//      why 16 clocks: RSTMINPULSE, the shortest reset pulse, is 10 ns (DS1103 table 3-37, p72). One clock would do;
+//        16 is margin. No reference for 16: design decision.
+//      the pulse comes from a register on the 50 MHz, which is running whatever the PLL does, so it has no glitch.
+//      The same counter also restarts a PLL that locked and later lost its lock for good.
+//    "ok" is cleared at once by LOCK, not by the 50 MHz clock, so the counter's reading of it can be caught
+//    changing; the worst that does is one count more or less.
+//    NOT KNOWN: whether a reset makes a real PLLA lock that did not; how the PLL's output behaves during the pulse
+//    (dual_top.v is held then anyway, hold = !go).
 //
 // 4. WHAT EVERY OUTPUT PIN DOES, FROM POWER-UP ON.
 //    a. While the FPGA is loading its design: every pin is an input with a weak pull-up (DS1103 and UG985, quoted in
@@ -84,8 +103,10 @@
 //       while its clock is not yet right. The pins have no pull of their own after loading (PULL_MODE=NONE in
 //       tang25k.cst; "After the configuration is complete, the I/O state is None", UG304 p5).
 //    c. After "go": whatever dual_top.v drives.
-//    NOT COVERED: the instant between a. and b. Gowin's documents read here do not say whether a pin can pulse as
-//    the loaded design takes over.
+//    BETWEEN a. AND b. (read 2026-12-10, Gowin UG714-1.0.6E, 4.2.4 "Wake-up", p54): the outputs are enabled while the
+//    global set/reset still holds every flip-flop at its initial value, then it is released. Every flip-flop here
+//    starts at 0, so "go" is 0 and the gates above give b. from the first instant. NOT STATED by Gowin: whether a
+//    combinational output can pulse at that instant. ../POWERUP.md has the whole sequence, power-on to first PWM.
 //
 // 5. HOLDING dual_top.v IN RESET. dual_top.v has no reset input. It resets itself for the first 256 clocks after
 //    loading, and those clocks come from a PLL that has not locked. AS IT STANDS, its logic then runs for up to about
@@ -117,12 +138,13 @@ module tang25k_top (
     output wire wdt_kick
 );
     wire clk36, lock;
+    reg  pll_reset = 1'b0;                   // 3a
     PLLA #(
         .FCLKIN("50"), .IDIV_SEL(1), .FBDIV_SEL(1), .MDIV_SEL(18), .MDIV_FRAC_SEL(0),
         .ODIV0_SEL(25), .ODIV0_FRAC_SEL(0), .CLKOUT0_EN("TRUE"), .CLKFB_SEL("INTERNAL")
         // ICP_SEL, LPF_RES, LPF_CAP: left at their defaults, see 2 above. NOT VERIFIED.
     ) pll (
-        .CLKIN(clk50), .CLKFB(1'b0), .RESET(1'b0), .PLLPWD(1'b0), .RESET_I(1'b0), .RESET_O(1'b0),
+        .CLKIN(clk50), .CLKFB(1'b0), .RESET(pll_reset), .PLLPWD(1'b0), .RESET_I(1'b0), .RESET_O(1'b0),
         .PSSEL(3'b000), .PSDIR(1'b0), .PSPULSE(1'b0), .SSCPOL(1'b0), .SSCON(1'b0), .SSCMDSEL(7'd0), .SSCMDSEL_FRAC(3'd0),
         .MDCLK(1'b0), .MDOPC(2'b00), .MDAINC(1'b0), .MDWDI(8'd0),
         .LOCK(lock), .CLKOUT0(clk36)
@@ -140,6 +162,14 @@ module tang25k_top (
         if (!ok) ok36 <= 2'b00;
         else ok36 <= {ok36[0], 1'b1};
     wire go = ok36[1];
+
+    // 3a: "ok" low for 2^20 clocks of 50 MHz -> RESET high for 16 clocks, then count again
+    localparam [20:0] WAIT = 21'd1048576, PULSE = 21'd16;
+    reg [20:0] waited = 21'd0;
+    always @(posedge clk50)
+        if (ok) begin waited <= 21'd0; pll_reset <= 1'b0; end
+        else if (waited == WAIT + PULSE - 1'b1) begin waited <= 21'd0; pll_reset <= 1'b0; end
+        else begin waited <= waited + 1'b1; pll_reset <= (waited >= WAIT - 1'b1); end
 
     wire [5:0] d_inh, d_inl;
     wire [1:0] d_fpga_en, d_cs_drv_n, d_adc_sclk, d_adc_cs_n, d_adc_mosi, d_trip_reset;
