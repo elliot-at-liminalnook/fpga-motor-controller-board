@@ -939,3 +939,296 @@ They are now kept in `docs/datasheets/` (out of git). The owner, 2026-12-09: dat
 | SN74LVC1G123 | SCES586E | E | 7248ef0ff62af4d2 | Pulse length for 10 kΩ and 100 nF: 1.0 to 1.1 ms. The watchdog's time |
 | DRV8353 (again) | SLVSDY6A | A | 8bb3a1d29ec9ea07 | Delay from command to gate 200 ns, wake time after ENABLE 1 ms at most: page 12. The driver's model, the FPGA's wait after enabling, and the reading's delay |
 | ADS7038 (again) | SBAS979C | C | 0197fc134bb87990 | On-the-fly mode, pages 25 to 26 and 37; conversion 600 ns at most, CS high 200 ns at least; output high 0.8 x AVDD at 2 mA, page 6. The converter's model and `fpga/dual/rtl/ads7038_link.v` |
+
+## The two-channel board: CAN (block 7, added 2026-12-09)
+
+`dual/circuit.py`, group "can", is a copy of the channel board's CAN circuit ("The FPGA block" and "The audit fixes"
+above). This section is the evidence for the copy. Each file was downloaded again from its maker's own site on
+2026-12-09 into `docs/datasheets/`, and every IC pin below was read from it again, not taken from the rows above.
+
+What this section does not cover: the footprints (the channel board's are reused and were not compared again), and
+anything about how the block behaves. Nothing of this block is simulated: `sim/14_closed_loop/netlist.py` leaves the
+whole group out and says so.
+
+### Documents
+
+| Short name | Part | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| ISO | TI ISO7763 | SLLSER1H | H, January 2024 | fc874e117ffefc48 (the same file as above: the hash matches) | ti.com/lit/ds/symlink/iso7760.pdf |
+| CAN | TI TCAN1044A-Q1 | SLLSFJ3D | D, October 2024 | 772463ba2db13b7d (matches) | ti.com/lit/ds/symlink/tcan1044a-q1.pdf |
+| CANESD | TI ESD2CAN24-Q1 | SLVSFW5D | D, March 2026 | 1ea6aa251e2334e2 (matches) | ti.com/lit/ds/symlink/esd2can24-q1.pdf |
+| GH | JST GH connectors | eGH.pdf | as downloaded | b1dcb317b6b9a4fb (matches) | jst-mfg.com/product/pdf/eng/eGH.pdf |
+| not fetched | Nexperia BZX84 series (the stop line's Zener) | | | | assets.nexperia.com answered 403 to a scripted download. No other source was tried |
+| not fetched | Littelfuse SMBJ series (the 5 V surge diode) | | | | littelfuse.com answered 403 to a scripted download. No other source was tried |
+
+### Connections, pin by pin
+
+"Far side" is the CAN cable's side of the isolator (`+5V_F`, `GND_F`); the battery side is the board's 3.3 V and ground.
+
+**ISO7763DW, "the isolator"** (ISO page 5: figure 4-4 for the DW package, table 4-1, column ISO7763)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | VCC1 | +5V_F | Power supply, side 1. 2.25 to 5.5 V; 6 V at most | p5; p7; p6 |
+| 2 | INA | CAN_RX_F (from the CAN driver's RXD) | Input, channel A. High from 0.7 x its side's supply, low to 0.3 x | p5; p7 |
+| 3 | INB | RUN_F (the stop line, after 4.7 kohm) | Input, channel B. Not below -0.5 V or above its supply + 0.5 V | p5; p6 |
+| 4 | INC | GND_F | Input, channel C. Unused: tied low. No reference, design decision | p5 |
+| 5 | OUTD | CAN_TX_F (to the CAN driver's TXD) | Output, channel D | p5 |
+| 6 | OUTE | open | Output, channel E. Unused | p5 |
+| 7 | OUTF | open | Output, channel F. Unused | p5 |
+| 8 | GND1 | GND_F | Ground connection for VCC1 | p5 |
+| 9 | GND2 | GND | Ground connection for VCC2 | p5 |
+| 10 | INF | GND | Input, channel F. Unused: tied low. No reference, design decision | p5 |
+| 11 | INE | GND | Input, channel E. Unused: tied low. No reference, design decision | p5 |
+| 12 | IND | CAN_TX (from the module; waits for the socket) | Input, channel D. Open, the output goes to its default, HIGH for the part without F | p5; p29, table 7-2 |
+| 13 | OUTC | open | Output, channel C. Unused (the old board's "far side lost") | p5 |
+| 14 | OUTB | RUN (to the may-run gate) | Output, channel B. HIGH when the input side has no power: table 7-2. Undetermined while a supply is between 1.7 and 2.25 V: note 1 | p5; p29 |
+| 15 | OUTA | CAN_RX (then 1 kohm to CAN_RX_R, the socket's net) | Output, channel A. 2 mA at a 3.3 V supply | p5; p7 |
+| 16 | VCC2 | +3V3 | Power supply, side 2 | p5 |
+| | | 100 nF from VCC1 to GND1 and from VCC2 to GND2 | "Decoupling capacitor ... 0.1 µF"; a 0.1 µF bypass capacitor is recommended at each supply | p31; p34 |
+
+KiCad's own symbol `Isolator:ISO7763DW` is used. Its sixteen pin numbers and names were printed by script and are
+the table's.
+
+**TCAN1044AVDRQ1, "CAN driver"** (CAN page 3: figure 5-2 for the D package, table 5-1)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | TXD | CAN_TX_F | CAN transmit data input; integrated pull-up. Held low, the driver is turned off after 1.2 to 4.0 ms | p3; p8, p17 |
+| 2 | GND | GND_F | Ground connection | p3 |
+| 3 | VCC | +5V_F | 5 V supply voltage. 4.5 to 5.5 V; 6 V at most | p3; p4 |
+| 4 | RXD | CAN_RX_F | CAN receive data output. High at least 0.8 x VIO, low at most 0.2 x VIO: with VIO at 5 V that is 4.0 V and 1.0 V, against the isolator's 3.5 V and 1.5 V | p3; p8; ISO p7 |
+| 5 | VIO | +5V_F | I/O supply voltage for devices with suffix V. 1.7 to 5.5 V | p3; p4 |
+| 6 | CANL | CANL | Low-level CAN bus line | p3 |
+| 7 | CANH | CANH | High-level CAN bus line | p3 |
+| 8 | STB | GND_F | Standby input; integrated pull-up. "If normal mode is the only intended mode of operation, the STB pin can be tied directly to GND" | p3; p16 |
+| | | 100 nF at VCC and at VIO | "typically 100nF, should be placed near the CAN transceiver's main VCC and VIO supply pins" | p24 |
+
+The other way, the isolator's output into TXD: TXD reads high from 0.7 x VIO = 3.5 V and low to 0.3 x VIO = 1.5 V
+(CAN p8). The isolator's output at a 5 V supply is at least its supply less 0.4 V, 4.6 V, at 4 mA, and at most 0.4 V
+low (ISO p13, "Electrical Characteristics, 5-V Supply"). On the battery side at 3.3 V it is at least 3.0 V at 2 mA and
+at most 0.3 V (ISO p15); what the module's pin needs has not been read (the socket's block).
+
+**ESD2CAN24DBZRQ1, "CAN protection diodes"** (CANESD page 3: figure 4-1, table 4-1)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | IO | CANH | ESD protected IO | p3 |
+| 2 | IO | CANL | ESD protected IO | p3 |
+| 3 | GND | GND_F | Connect to ground. 24 V working voltage | p3; p1 |
+
+**JST GH 5-pin x 2 (BM05B-GHS-TBT), "CAN connector 1, 2"**: 1 +5V_F, 2 GND_F, 3 CANH, 4 CANL, 5 RUN_F_IN, shell GND_F.
+GH page 1: 1.0 A, 50 V, "secure locking function", "housings are designed to prevent incorrect mating". The order of
+the pins is ours: no reference, design decision (the channel board's order).
+
+### No reference, design decision (block 7)
+
+- 1 kohm between the isolator's CAN_RX output and the module: the channel board's value. Whether this module needs it
+  is **unverified**: its pins' behaviour before their supply is up has not been read.
+- 10 kohm pull-down and 4.7 kohm series resistor on the stop line; 120 ohm end-of-bus resistor on a jumper; 4.7 µF on
+  the far side's 5 V: the channel board's values.
+- The isolator's channel C is unused (the "far side lost" timer is cut: `decisions.md`, 36 b).
+- RUN does not go to the module (`fpga/dual/rtl/dual_top.v` has no pin for it).
+
+### Not drawn, not read, or unverified (block 7)
+
+- **Not drawn:** the stop line's 5.1 V Zener (BZX84-C5V1) and the far side's surge diode (SMBJ5.0A). Their datasheets
+  could not be fetched from the makers' sites (403), so they were not read again and the parts are left out. The
+  channel board's rows for them ("The audit fixes") stand for that board only. Without them a wrong voltage on the
+  stop wire or a surge on the cable's 5 V has nothing to stop it but the 4.7 kohm.
+- **Unverified:** the module's input levels for CAN_RX_R (the socket's block, not drawn).
+- **Unverified:** that the stop line does what the owner expects with the cable unplugged. By ISO table 7-2 an
+  unpowered far side makes RUN HIGH, which is "run"; the hardware timer that caught this on the channel board is cut.
+- The footprints: not compared again.
+- Not simulated: the whole block.
+
+## The two-channel board: the encoder ports (block 8, added 2026-12-09)
+
+`dual/circuit.py`, groups "encoder1" and "encoder2": one of the channel board's two encoder ports, copied for each
+motor, with the supply fixed at 5 V. As for block 7, each file was downloaded again from its maker's site on
+2026-12-09 and every IC pin below was read from it again.
+
+What this section does not cover: the footprints (the channel board's, not compared again); the encoder itself (none
+is chosen, so its current and its output levels are not known); and how the block behaves. Nothing of it is simulated.
+
+### Documents
+
+| Short name | Part | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| RX | TI AM26LV32E | SLLS849E | E, August 2023 | 2e3c8f022c192972 (the same file as above: the hash matches) | ti.com/lit/ds/symlink/am26lv32e.pdf |
+| LIM | TI TPS2553 | SLVS841G | G, October 2026 | b6a2d18ce02fb21e (matches) | ti.com/lit/ds/symlink/tps2553.pdf |
+| GH | JST GH connectors | eGH.pdf | as downloaded | b1dcb317b6b9a4fb (matches) | jst-mfg.com/product/pdf/eng/eGH.pdf |
+
+### Connections, pin by pin (each channel the same; nets are M1_... or M2_...)
+
+**AM26LV32EIPWR, "encoder receivers"** (RX page 3: figure 5-1 for the PW package, table 5-1)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | 1B | ENC_AN | Differential input (inverting). An input may be at -7 to +7 V in use, +-14 V at most | p3; p4 |
+| 2 | 1A | ENC_AP | Differential input (noninverting). Read as high from +0.2 V across the pair, low from -0.2 V | p3; p5 |
+| 3 | 1Y | ENC_A (to the module; waits for the socket) | Logic level output. High at least 2.4 V at 5 mA, VCC - 0.1 V at 100 µA; low at most 0.5 V at 5 mA | p3; p5 |
+| 4 | G | +3V3 | Active-high select. G high: the outputs are on | p3; p9, table 8-1 |
+| 5 | 2Y | ENC_B (to the module) | Logic level output | p3 |
+| 6 | 2A | ENC_BP | Differential input (noninverting) | p3 |
+| 7 | 2B | ENC_BN | Differential input (inverting) | p3 |
+| 8 | GND | GND | Ground | p3 |
+| 9 | 3B | ENC_ZN | Differential input (inverting) | p3 |
+| 10 | 3A | ENC_ZP | Differential input (noninverting) | p3 |
+| 11 | 3Y | ENC_Z (to the module) | Logic level output | p3 |
+| 12 | G (overbar; G_N here) | GND | Active-low select. With G high its level does not matter (X in table 8-1); tied low | p3; p9 |
+| 13 | 4Y | open | Logic level output. Unused | p3 |
+| 14 | 4A | open | Unused. Inputs open: the output is high (table 8-1, "Open"); "open circuit fail-safe" | p3; p9; p1, p8 |
+| 15 | 4B | open | Unused, as 4A | p3; p9 |
+| 16 | VCC | +3V3 | Power supply. 3 to 3.6 V | p3; p4 |
+| | | 100 nF from VCC to ground | "Place 0.1-µF bypass capacitors close to the power-supply pins" | p11 |
+
+**TPS2553DBVR, "encoder supply switch"** (LIM page 4: figure 5-1 for the DBV package, table 5-1, column TPS2553 SOT-23)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | IN | +5V (the board's 5 V; waits for the supplies, block 3) | Input voltage, 2.5 to 6.5 V; "connect a 0.1µF or greater ceramic capacitor from IN to GND" | p4; p5; p21 |
+| 2 | GND | GND | Ground connection | p4 |
+| 3 | EN | +5V (always on) | "Enable input, logic high turns on power switch" (the TPS2553; the TPS2552 is the other way). High from 1.1 V; 0 to 6.5 V allowed | p4; p5 |
+| 4 | FAULT (overbar) | open | Active-low open-drain output, asserted during overcurrent, overtemperature or reverse voltage. Not used: no reference, design decision | p4 |
+| 5 | ILIM | ENC_ILIM, 47.5 kΩ 1 % to ground | Resistor sets the current limit; 15 to 232 kΩ. Least 25230 / R^1.016, typical 23950 / R^0.977, most 22980 / R^0.94 (R in kΩ, mA): 499 / 551 / 610 mA, worked again by hand | p4; p5; p16 eq. 1, p17 eq. 2 and 3 |
+| 6 | OUT | +5V_ENC (the connector's pin 1) | Power-switch output. Continuous current to 1.2 A | p4; p5 |
+
+**JST GH 10-pin (BM10B-GHS-TBT), "encoder connector"**: 1 +5V_ENC, 2 GND, 3 ENC_AP, 4 ENC_AN, 5 ENC_BP, 6 ENC_BN, 7 ENC_ZP,
+8 ENC_ZN, 9 TEMP_MOTOR_IN (the motor's thermistor), 10 GND, shell GND. GH page 1: 1.0 A, 50 V; the supply's limit of
+610 mA at most is under it. The order of the pins is ours: no reference, design decision.
+
+### No reference, design decision (block 8)
+
+- **The motor's thermistor on pins 9 and 10 of the encoder connector.** Claude's choice on 2026-12-09, not the
+  owner's. The channel board had it on the Hall port, which this board does not have; pins 9 and 10 were an absolute
+  encoder's clock pair there, which is cut.
+- One supply switch for each port, not one for both: a short on one cable leaves the other encoder alone.
+- EN tied to the 5 V and FAULT open: the FPGA design has no pins for them.
+- 120 Ω across each pair through a solder jumper, and 4.7 kΩ bias resistors: the channel board's values.
+  `channel/blocks.py` works the bias out (1.65 V on the - input; 0.2 V needed, RX p5), but it reads the channel
+  board's parts, not these.
+- 10 µF on the encoder's 5 V: the channel board's value.
+
+### Not read, or unverified (block 8)
+
+- **Unverified:** the bias with the receiver's own input resistance counted. RX p5 gives 4 kΩ at least, 17 kΩ
+  typical, for each input; the sum in `channel/blocks.py` leaves it out. By hand with 4 kΩ from each input to
+  ground the + input sits near 1.5 V and the - input near 1.0 V: about 0.5 V apart, more than the 0.2 V needed. But
+  where that resistance really goes to inside the part was not found in the datasheet, so this is not a result.
+- **Unverified:** the module's input levels for ENC_A, ENC_B, ENC_Z (the socket's block, not drawn).
+- With the jumper made and the cable unplugged the output is not defined (RX p9, the "?" rows): open-circuit
+  fail-safe only (RX p1, p8).
+- What the supply switch does in its limit beyond holding the current (heating, switching off and on): LIM pages 14
+  to 16 were not read through.
+- The footprints: not compared again.
+- Not simulated: the whole block. In `sim/14_closed_loop` the encoder goes straight to the FPGA's pins.
+
+## The two-channel board: the supplies (block 3, added 2026-12-09)
+
+`dual/circuit.py`, group "supply": the channel board's 12 V, 5 V and 3.3 V regulators, copied with their values. Its
+1.1 V and 2.5 V regulators and its switch-over to USB power are not copied (the module makes its own rails; there is
+no USB socket). Each file was downloaded again from its maker's site on 2026-12-09 and every IC pin below was read
+from it again. The load on each rail is added up by hand in `dual/circuit.py` and again by `dual/check.py`, part 5.
+
+What this section does not cover: the footprints (the channel board's, not compared again); heat; the order the rails
+come up in; and how the regulators behave. Nothing of this block is simulated.
+
+### Documents
+
+| Short name | Part | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| BK12 | TI LM5164 | SNVSAU4D | D, February 2026 | cce03619fbe13951 (the same file as above: the hash matches) | ti.com/lit/ds/symlink/lm5164.pdf |
+| BK5 | TI TPS62933 | SLUSEA4D | D, August 2022 | 16ec2eac43c7374e (matches) | ti.com/lit/ds/symlink/tps62933.pdf |
+| BK3 | TI TLV62569 | SLVSDG1C | C, October 2017 | 1ba6f55dfe678d06 (matches) | ti.com/lit/ds/symlink/tlv62569.pdf |
+| SRN | Bourns SRN8040TA | its datasheet | as downloaded | 77ebfdb7695a8c99 (matches) | bourns.com/docs/product-datasheets/srn8040ta.pdf |
+| SRP70 | Bourns SRP7028A | its datasheet | as downloaded | 64bc2dfa9faf2ade (matches) | bourns.com/docs/product-datasheets/srp7028a.pdf |
+| SRP40 | Bourns SRP4020TA | its datasheet | as downloaded | 601b2bd60f01531d (matches) | bourns.com/docs/product-datasheets/srp4020ta.pdf |
+| | TI SN74LVC2G08, SN74LVC1G14, SN74LVC1G74, SN74LVC1G08 | their datasheets | as downloaded | 75dff6a7b9ba9888, 744dfc4231654ba6, e46a5a867fec7422, 627e4419b28215e0 | ti.com/lit/ds/symlink/. Read for one row each: ICC 10 µA, and 500 µA more for an input that is not at a rail (pages 6, 7, 7, 6) |
+
+### Connections, pin by pin
+
+**LM5164DDAR, "12 V regulator"** (BK12 page 3: figure 4-1, table 4-1)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | GND | GND | Ground connection for internal circuits | p3 |
+| 2 | VIN | VBUS | Regulator supply input. 6 to 100 V. 2 x 2.2 µF 100 V beside it (the channel board's value; TI's figure shows 2.2 µF) | p3; p4; p1 |
+| 3 | EN/UVLO | VBUS | Starts above 1.5 V. May be joined to VIN ("or connect directly to VIN"); rated 100 V | p3; p14; p4 |
+| 4 | RON | BK12_RON, 100 kΩ to ground | Sets the on-time. RON (kΩ) = VOUT x 2500 / frequency (kHz): 300 kHz. On-time (µs) = RON / (VIN x 2.5): 0.53 µs at 75 V; 50 ns at least | p3; p12 eq. 11, 12; p17; p4 |
+| 5 | FB | BK12_FB: 453 kΩ from +12V, 49.9 kΩ to ground | Feedback input; regulates at 1.181 / 1.2 / 1.218 V: 12.09 V | p3; p5; p16, p17 |
+| 6 | PGOOD | open | Open-drain power good. Not used | p3 |
+| 7 | BST | BK12_BST, 2.2 nF to SW | "Required to connect a high-quality 2.2nF 50V X7R ceramic capacitor between BST and SW" | p3 |
+| 8 | SW | BK12_SW, to the 68 µH coil | Switching node | p3 |
+| pad | EP | GND | No internal connection; connect to the GND pin | p3 |
+| | | 453 kΩ from SW, 3.3 nF to +12V, 56 pF to FB | TI's 12 V, 1 A, 300 kHz design: RA 453 kΩ, CA 3.3 nF, CB 56 pF, LO 68 µH | p16 figure 7-1; p17 table 7-1; p19 |
+
+Ratings read: 1 A out (p1). Peak current limit 1.25 / 1.5 / 1.75 A; valley limit 0.95 A at least (p6).
+
+**TPS62933DRLR, "5 V regulator"** (BK5 page 3: figure 7-1; table 7-1 on pages 3 and 4)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | RT | open | "Float for 500 kHz" | p3 |
+| 2 | EN | open | "Driving EN high or leaving this pin floating enables the converter". 6 V at most, so it is not joined to the 12 V | p3; p5 |
+| 3 | VIN | +12V | 3.8 to 30 V. 10 µF and 0.1 µF beside it | p3; p6; p32 |
+| 4 | GND | GND | | p3 |
+| 5 | SW | BK5_SW, to the 6.8 µH coil | | p3 |
+| 6 | BST | BK5_BST, 100 nF to SW | "A 0.1-µF ceramic capacitor must be connected between the BST to SW pins" | p3; p29 |
+| 7 | SS | BK5_SS, 33 nF to ground | Soft start. "Do not float"; 6.8 nF at least. 33 nF: about 5 ms | p4; p28, p29 |
+| 8 | FB | BK5_FB: 53.6 kΩ from +5V, 10.2 kΩ to ground | 0.8 V reference (788 to 812 mV): 5.004 V. TI's own example values | p4; p6; p28, p29 |
+
+Ratings read: the TPS62933 (no letter) is the 3 A part with the SS pin (p3, the comparison table). High-side current
+limit 4.2 A at least; low-side 2.9 A at least (p6, p7). TI's example coil is 6.8 µH (p31).
+
+**TLV62569PDDCR, "3.3 V regulator"** (BK3 page 3: the DDC drawing and the pin table, column SOT23-6)
+
+| Pin | Name | Net | What the datasheet says | Page |
+|---|---|---|---|---|
+| 1 | EN | +5V | "Logic high enables the device ... Do not leave floating". High from 1.2 V; 6 V at most | p3; p4 |
+| 2 | GND | GND | | p3 |
+| 3 | SW | BK33_SW, to the 2.2 µH coil | | p3 |
+| 4 | VIN | +5V | 2.5 to 5.5 V; 6 V at most. 4.7 µF beside it | p3; p4; p10 |
+| 5 | PG | open | Open-drain power good, the P version. "If it's not used, leave the pin floating" | p3 |
+| 6 | FB | BK33_FB: 453 kΩ from +3V3 with 6.8 pF across it, 100 kΩ to ground | 0.588 / 0.6 / 0.612 V: 3.318 V. 6.8 pF is recommended with a 100 kΩ lower resistor | p3; p4; p9 |
+
+Ratings read: 2 A out, 1.5 MHz typical (p1, p8). High-side current limit 3 A at least for this package (p5).
+2.2 µH with 10 µF is one of the combinations of table 4 (p9); TI's example uses the same pair (p8).
+
+**The coils** (page 1 of each): SRN8040TA-680M 68 µH, 1.65 A (heating), 1.75 A (saturation). SRP7028A-6R8M 6.8 µH,
+4.5 A, 8 A. SRP4020TA-2R2M 2.2 µH, 4.0 A, 6.0 A (in the text taken from that PDF the 6.0 runs into a drawing's
+dimension; it was read from the row by eye).
+
+### The loads' figures, and where each was read (the sum itself is in `dual/circuit.py`)
+
+| Load | Figure used | Page |
+|---|---|---|
+| INA240 | 2.6 mA at most over temperature (2.4 mA at 25 °C) | INA240 p5 |
+| ADS7038 | analog 0.60 mA at most at full rate (the 5 V row); digital 0.56 mA (the 5 V row, a typical figure: no most is given) | ADS7038 p6 |
+| LM339LV | 50 µA a comparator at most over temperature | LM339LV p8 |
+| AM26LV32E | 17 mA at most, no load | RX p5 |
+| ISO7763, one side at 3.3 V | 8.4 mA at most with its inputs low and steady; 6.6 mA at 1 Mbit/s | ISO p16 |
+| SN74LVC1G123 | 20 µA resting, 280 µA while timing, at 3 V | SN74LVC1G123 p5 |
+| Logic gates and switches | 10 µA each; 500 µA more for an input not at a rail | their pages 6 or 7 |
+| TPS2553 (the encoders) | 610 mA at most with 47.5 kΩ | LIM p16 eq. 1 |
+
+### No reference, design decision, allowance or assumption (block 3)
+
+- **Assumed: the module's current.** Sipeed's specification says only "Working Current: Depends on actual operating
+  conditions" (section 1.2). 200 mA at 5 V and 50 mA at 3.3 V for its I/O banks are the channel board's allowances
+  for a different FPGA. If the module draws more, the 12 V rail is the one that runs out.
+- **Allowance, not read:** 1 mA for each gate driver's VREF pin (the DRV8353 datasheet gives the pin's voltage range,
+  pages 10 and 11, and no current that was found).
+- **Allowance:** 85 % efficiency for each regulator. No efficiency curve was read at these loads.
+- The input and output capacitors of the 12 V and 5 V regulators are the channel board's values.
+- 12 V as a step on the way, used by nothing else.
+
+### Not read, or unverified (block 3)
+
+- **Unverified:** the 12 V regulator's temperature at 0.75 A from 50 V.
+- **Unverified:** the order the rails come up in, and whether the module or the isolator minds.
+- **Unverified:** what an encoder draws. The 5 V sum uses each port's limit (610 mA), which is the most it can be.
+- The pull resistors' 8.9 mA for a channel is a sum by Ohm's law with each at its worst; no script repeats it.
+- The footprints: not compared again.
+- Not simulated: the whole block. The simulated bus also lacks the 12 V regulator's two input capacitors and the
+  regulators' draw (`sim/14_closed_loop/netlist.py` says so).
