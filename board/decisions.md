@@ -1015,3 +1015,105 @@ copper, 7.2 mm across.
   to Arch's KiCad on 2026-12-09 is the likely one).
 - **Fixed on the way:** lesson 7's ngspice run did not converge on ngspice 47.
 
+
+## 38. One evening of improvements: Claude's choices, for the owner to confirm (2026-12-09)
+
+- **Asked for by the owner, 2026-12-09:** "make as many improvements to the verilog, router and board as possible"
+  by 22:00, for performance, cost and features.
+- **In short:** two new features in the FPGA (battery current limits, field weakening), the FPGA design measured
+  for size for the first time and cut by about a third, four more blocks of the two-channel schematic, and a fault
+  in the router found and turned into test cases. An independent review of the evening's work found six real
+  faults; all six are fixed or handed on, and are listed below.
+
+### The FPGA design
+
+- **Battery current limits** (registers 30 and 31, in units of the current scale; 0 means no limit). The battery
+  current is worked out from the loop's own figures, √3/2 · (vd·id + vq·iq), so it needs no extra sensor; the bus
+  voltage cancels. When the estimate passes the limit, the torque current is scaled down by a factor that
+  recovers slowly. **Checked:** lesson 15, 15.0 A drawn with 15 A set and 8.0 A returned with 8 A set.
+  **Not covered:** losses in the bridge itself (the estimate is a little low), and d current over the limit (the
+  scaling only acts on q current; review finding, left as it is because d current is small unless field weakening
+  is asked for).
+- **Field weakening** (register 6, bits 15:8: the most negative d current in amps, 0 = off). It holds the voltage
+  near 95 % of what the bus allows by pushing current along the magnets. **Checked:** lesson 15, 18 % more top
+  speed with 30 A allowed. **The danger it brings, measured:** with the bridge stopped above the speed the battery
+  can hold by itself, the motor drives current back through the MOSFETs' diodes; lesson 15 measures 12.5 A at 15,600 rpm. A stop
+  at high speed should brake first. **Not covered:** the total current, √(id² + iq²), is not limited, so field
+  weakening and a large torque current together can reach the 80 A trip (review finding; the trip still acts).
+- **Faults the review found in these two features, fixed before they were committed:**
+  - the amps-to-current scale for field weakening multiplied by 166 instead of 198.6, so it gave 16 % less than set;
+  - above 197 A the limit wrapped round to a negative number, which would have **strengthened** the field by up to
+    117 A. Now held at 165 A;
+  - the voltage estimate read a fully used q voltage as 94 %, under its own 95 % target, so field weakening never
+    began at light load. Now the larger part plus 3/8 of the smaller, which is never low when one part is zero.
+- **Size, measured for the first time:** `fpga/dual/fit.py` synthesises the design with yosys for the GW5A (the
+  Tang Primer 25K's FPGA family). yosys does not use that family's multiplier blocks, so every multiply is built
+  from logic cells. Before this evening the design took about 30,000 logic places against 23,040. **It did not
+  fit.** Cuts made:
+  - each channel does its multiplies one after another on one multiplier, in the current loop (four products),
+    the motion loop (three) and identification (four). The products are all needed once per PWM period, so
+    there is time;
+  - identification is one block shared by both channels, not one each: one motor at a time is measured. A
+    start for the other channel meanwhile is refused with flag 4 (as a start with the bridge off is), and its results are cleared at each start;
+  - the motion loop's sums are 37 bits, were 48.
+  - **Result:** 24,581 places, 107 %. **Still does not fit, and `fit.py` fails and says so.** Not in `make check`.
+  - **Not covered:** place and route, and timing at 36 MHz. nextpnr for the GW5A is not on this machine.
+  - **Ways left, not taken tonight:** use the multiplier blocks (needs Gowin's own primitives written by hand;
+    whether the open tools place them for the GW5A was not confirmed); share the current loop's multiplier
+    between the two channels (they run at the same moments, so it would need the second channel delayed by half a
+    period); or a larger module (the Tang Primer 25K is the largest Sipeed sells in this form, not checked).
+- **Tools used for this, from Arch Linux's archive, unpacked into `~/.local/opt` (not installed system-wide):**
+  yosys and its abc. Both open source.
+
+### Checks that changed
+
+- **Lesson 16** now measures each motor on a board of its own, one channel each, because identification is
+  shared. **It now fails, and is left failing:** measured alone, the two quickest motors' inductance comes out 12
+  and 13 % high (10 % allowed), and their kp with it. The logic as it was before the sharing gives the same
+  figures for a motor alone; the earlier pass came from two tests running at once on one board. The cause is
+  not known yet (`sim/16_identify/README.md`). A second start while one motor is measured was run once in a
+  scratch script: refused with flag 4.
+- **Lesson 15** gains a fifth part: battery limits, field weakening, and the stop at speed. **One of its checks
+  was changed after the review's fixes, said here as the rules ask:** "field weakening holds the voltage at its
+  target" now also passes when all the current allowed is in use and the voltage stays above the target. With the
+  amps scale corrected, the 30 A really is reached (28.4 A measured), and the first form of the check assumed it
+  never would be. Top speed with field weakening is now 18 % above without (1636 rad/s, hand figure 1643).
+
+### The board: four more blocks of the two-channel schematic
+
+Drawn by a helper agent, each IC pin read from the maker's datasheet and logged in `datasheet-log.md`. Schematic
+only; none of it is simulated, and there is still no layout. 386 parts and 235 nets, were 285 and 175.
+`dual/check.py` passes, sixteen of sixteen. Each block's cost is in `features.md`.
+
+- **Block 7, CAN and the stop line** across the isolator, copied from the channel board. **Not drawn:** the stop
+  line's Zener and the 5 V surge diode (Nexperia's and Littelfuse's sites refused the datasheets).
+- **Block 8, an encoder port per channel.** Claude's choice, to be confirmed: **the motor's thermistor on pins 9
+  and 10 of the encoder connector**, since this board has no Hall port to carry it.
+- **Block 3, supplies:** battery to 12 V, to 5 V, to 3.3 V, the channel board's three regulators. The 12 V rail is
+  the tight one: 0.75 A of 1 A with both encoder cables shorted, 0.25 A to spare. **The module's current is
+  assumed** (Sipeed gives none).
+- **Block 2, the module's socket:** two Hirose DF40 60-pin sockets, every supply and ground pin joined, all 41
+  signals on module pins in 3.3 V banks, each channel on its own connector. **The pinout is from a distributor's
+  copy of Sipeed's specification** (Sipeed's own site needs a browser). **Not drawn or not known:** the socket's
+  footprint, which pad is pin 1, the start-up resistors, the FPGA's clock.
+- **A safety fault found and fixed: with the CAN cable unplugged, the stop line read "run".** The isolator's
+  outputs go high when their input side has no power (TI SLLSER1H p29, table 7-2), and RUN is active high. The
+  isolator's spare channel now reports "far side lost", and two gates already on the board hold RUN low then
+  (`dual/check.py` part 7 works the four cases). **Cost:** 4 parts, and the isolator's last spare channel. **It
+  goes against part of entry 36 b**, which cut the old board's far-side-lost hardware: losing the cable now stops
+  both motors at once, coasting. For the owner to confirm.
+- **Review corrections:** the 3.3 V regulator's capacitors named X7R 10 V as TI's example; two datasheet pages
+  corrected; the gate driver's VREF current read (2.5 mA, was a 1 mA guess). An older log row cites the LM339LV's
+  wrong page too (p8 and p9 for p12 and p13); noted beside it, not re-read.
+
+### The router
+
+- **A fault found and fixed** by a helper agent, looking into why routing the channel board stalls. In the middle of
+  a run the router "packs" nets into an opening one at a time. It did so while the nets not yet tried were off the
+  board, so a net it reported as put in clear could be in conflict at once when the rest went back. Now the result
+  is checked with every net back, and the last net put in is taken out again while anything is worse.
+- **Test cases first, as the rules ask:** `packing_keeps_its_word_10_of_7` and `_5_of_4` in `tools/router/cases.py`.
+  Both failed before the fix. **183 of 184 cases pass**, and the one left is the open fault already known.
+  `test_negotiate.py` passes.
+- **Not shown:** that this was THE cause of the stall on the channel board. The full routing run was not repeated
+  tonight (it takes hours), so the single-channel board is still unrouted and its checks still fail.

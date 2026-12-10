@@ -177,9 +177,13 @@ is proposed there and not drawn: a higher-gain current amplifier as a fitting op
 | Battery for both channels at 60 A | 12 cells, 100 A, 0.05 ohm or less with the lead | `sim/15_limits` |
 | Regenerative braking at 60 A | 26 A returned, bus +1.8 V | `sim/15_limits` |
 | Motor identification (R, L, pole pairs, direction, offset, back-EMF constant, own gains) | five made-up motors, 25 to 350 mΩ | `sim/16_identify` |
+| Battery current limit, drawing and charging (registers 30, 31), added 2026-12-09 evening | 15.0 A drawn with 15 A set; 8.0 A returned with 8 A set | `sim/15_limits` part 5 |
+| Field weakening (register 6, bits 15:8), added 2026-12-09 evening | 18 % more top speed with 30 A allowed; 12.5 A flows back if the bridge is stopped at that speed | `sim/15_limits` part 5 |
 
 The FPGA design for this board is `fpga/dual/rtl`. It has been run as logic against the board and two motors. It has
-not been built for the FPGA: whether it fits and meets its clock is not known.
+not been built for the FPGA. **Measured on 2026-12-09 by `fpga/dual/fit.py` (yosys): it does not fit the module's
+GW5A-25**, 24,581 logic places against 23,040 (107 %), after cuts of about a third (`decisions.md` 38). Timing is
+not known.
 
 No sums, no simulation and no board for any of it yet.
 

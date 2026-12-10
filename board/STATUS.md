@@ -16,12 +16,12 @@ It has no layout.**
 
 | | |
 |---|---|
-| Drawn | each channel's bridges, driver, sensing, trip and enable gates; the watchdog. 285 parts, 175 nets |
-| Not drawn | the module's socket, supplies, battery entry, CAN, sensor port. 36 nets wait for them |
-| Checked by | `dual/check.py`: rule check, round trip, both channels alike, no shared nets |
+| Drawn | each channel's bridges, driver, sensing, trip and enable gates; the watchdog; CAN and the stop line; an encoder port per channel; the 12, 5 and 3.3 V supplies; the module's socket. 386 parts, 235 nets |
+| Not drawn | the battery entry; the module's start-up resistors; the socket's footprint and which pad is pin 1; CAN's two protection diodes; the FPGA's clock (`dual/circuit.py`, NOT_DRAWN) |
+| Checked by | `dual/check.py`: rule check, round trip, both channels alike, no shared nets, the supplies' load sum, the socket's pins, the stop line's four cases |
 | Simulated | `sim/14_closed_loop`: the FPGA's own code controls two motors through this circuit. It found five faults, all fixed. `sim/15_limits`: 76 A held, 2.0 kW a channel at 50.4 V. `sim/16_identify`: it measures five made-up motors and then controls them. Those two found sixteen more faults, all in the FPGA's code, all fixed |
-| FPGA code | `fpga/dual/rtl`. Run as logic only. Not built for the FPGA: fit and timing unknown |
-| Choices made without asking | [decisions.md](decisions.md), 36 and 37 |
+| FPGA code | `fpga/dual/rtl`. Run as logic only. **Does not fit yet**: 107 % of the GW5A-25's logic by `fpga/dual/fit.py` (yosys), was about 130 %. Timing unknown. New: battery current limits, field weakening |
+| Choices made without asking | [decisions.md](decisions.md), 36, 37 and 38 |
 
 The rest of this file is about the single-channel board.
 
