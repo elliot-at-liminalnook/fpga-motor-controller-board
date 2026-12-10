@@ -36,11 +36,14 @@ base.COLUMNS["system"] = 6
 base.COLUMNS["can"] = 6            # under the board's own group, in the lower half
 base.LOWER.add("can")
 base.COLUMNS["supply"] = 8
+base.COLUMNS["socket"] = 8         # under the supplies
+base.LOWER.add("socket")
 base.TITLES = {f"{g}{n}": f"MOTOR {n}: {t}" for n in circuit.CHANNELS for g, t in (
     ("power", "POWER STAGE"), ("driver", "GATE DRIVER"), ("sense", "CURRENT AMPLIFIERS, FILTERS, CONVERTERS"), ("tripgate", "TRIP GATES"), ("trip", "HARDWARE TRIP AND ENABLE GATES"), ("encoder", "ENCODER PORT AND ITS SUPPLY"))}
 base.TITLES["system"] = "THE BOARD'S OWN: WATCHDOG, MAY-RUN GATE"
 base.TITLES["can"] = "CAN AND THE STOP LINE, ACROSS THE ISOLATOR"
 base.TITLES["supply"] = "SUPPLIES: 12 V, 5 V, 3.3 V"
+base.TITLES["socket"] = "THE FPGA MODULE'S SOCKET AND PROGRAMMING HEADER"
 
 WAITING = {f"M{n}_{net}" for n in circuit.CHANNELS for nets in circuit.WAITING.values() for net in nets} | {net for nets in circuit.WAITING_BOARD.values() for net in nets}
 NET_OF = {(ref, pin): net for _, ref, _, _, _, nets, _, _ in circuit.PARTS for pin, net in nets.items()}
@@ -59,5 +62,7 @@ base.EXPECTED = expected
 if __name__ == "__main__":
     base.draw()
     base.check()
-    print(f"        NOT A WORKING CIRCUIT YET: {len(WAITING)} nets wait for " + ", ".join(sorted(set(circuit.WAITING) | set(circuit.WAITING_BOARD))))
+    if WAITING:
+        print(f"        NOT A WORKING CIRCUIT YET: {len(WAITING)} nets wait for " + ", ".join(sorted(set(circuit.WAITING) | set(circuit.WAITING_BOARD))))
+    print("        NOT A WORKING CIRCUIT YET. Still not drawn: " + "; ".join(circuit.NOT_DRAWN))
     sys.exit(0 if base.ok else 1)

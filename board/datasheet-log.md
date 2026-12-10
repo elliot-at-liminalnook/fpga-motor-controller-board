@@ -1232,3 +1232,68 @@ dimension; it was read from the row by eye).
 - The footprints: not compared again.
 - Not simulated: the whole block. The simulated bus also lacks the 12 V regulator's two input capacitors and the
   regulators' draw (`sim/14_closed_loop/netlist.py` says so).
+
+## The two-channel board: the module's socket (block 2, added 2026-12-09)
+
+`dual/circuit.py`, group "socket": the two connectors the FPGA module plugs into, its supplies, a programming
+header, and the module pin chosen for each of the board's 41 signals.
+
+What this section does not cover: whether the module starts (three resistors are not drawn); the footprint (none
+exists); which pad is pin 1; the FPGA's clock; Gowin's own rules for the FPGA's pins.
+
+### Documents
+
+| Short name | What | Document | Revision | First 16 of SHA-256 | From |
+|---|---|---|---|---|---|
+| SPEC | Sipeed Tang Primer 25K (the module) | "Tang Primer 25K Specification v1.0" | v1.0, 2023-09-15 | f0676232cbd32e3e | **A distributor's copy** (akizukidenshi.com), the file already in `docs/datasheets/`. Not compared with Sipeed's own |
+| WIKI | Sipeed's own page for the module | wiki.sipeed.com/hardware/en/tang/tang-primer-25k/primer-25k.html | as fetched 2026-12-09 | not kept | Sipeed. Says "2x60P BTB" and 75 general pins. No pin table |
+| not fetched | Sipeed's own files: specification, schematic, "PCB Lib", "Designator drawing" | dl.sipeed.com/shareURL/TANG/Primer_25K | | | The site serves an empty page that loads its file list with a script; a plain download gets no file. Not scripted around, and no other source was tried |
+| HRS | Hirose DF40 connectors | "[DF40] Series Catalog", 25 pages | as downloaded 2026-12-09 | 07c0175a0133f222 | hirose.com (the DF40 series page's own catalogue link), kept as `hirose_df40.pdf` |
+
+### What was read, and where
+
+| Fact | Used for | Page |
+|---|---|---|
+| The module carries DF40C-60DP-0.4V(51); the base board carries DF40C-60DS-0.4V(51); "BTB female connector has several heights for users to choose" | the two sockets | SPEC section 1.2 |
+| DF40C-60DS-0.4V: receptacle, 60 positions, stacking height 1.5 mm, with its "Recommended PCB Pattern". DF40C-60DP-0.4V: listed with 60 positions (which kind of part page 14 calls it was not read) | the part is what SPEC says it is | HRS p8; p14 |
+| Rated current 0.3 A a contact, 50 V | five 5 V contacts carry the module's supply; 200 mA is assumed | HRS p5 |
+| **"This connector has no polarity"** | nothing on the part says which end is pin 1 | HRS p8 note 4; p14 note 5 |
+| The board gives the module 3.6 to 5.5 V on VCC_5V; "Working Current: Depends on actual operating conditions" | +5V to J2 pins 52, 54, 56, 58, 60 ("VDD_5V0 Input") | SPEC section 1.4; section 3 |
+| "Mainboard provides VCCIO0/1, VCCIO2/3, VCCIO6/7 for Coreboard" | +3V3 to J1 24, 26; J2 2, 4; J1 29, 31 | SPEC section 1.4; section 3 |
+| "Reasonably configure READY, DONE, and JTAG_TCK through resistors on the Mainboard" | **not drawn**: no values, no direction | SPEC section 1.4 |
+| For each of the 120 pins: ground, supply, camera link, or an FPGA ball with its bank, bank voltage and second job. 75 FPGA pins | `MODULE_IO`, `MODULE_OTHER` in `dual/circuit.py`, taken from the PDF's text by script; 17 grounds | SPEC section 3 (four pages) |
+| Bank 4, 5 and 10 pins are fixed at 3.3 V; the others follow their VCCIO input | all three VCCIO inputs get 3.3 V, so every pin is at 3.3 V | SPEC section 3, "Bank Voltage" |
+| Second jobs: JTAG_TCK, TMS, TDO, TDI on J2 21, 23, 25, 27; RECONFIG J2 13; CLKHOLD_N J2 17; READY J1 17; DONE J1 25 | none of these carries a signal of ours; the four JTAG pins go to the programming header | SPEC section 3 |
+
+### The signals' pins
+
+The table of port, net, socket pin and FPGA ball is in `dual/circuit.py` between TABLE-BEGIN and TABLE-END, and
+`dual/check.py` part 6 fails if it stops matching the data. In short: motor 1 on J2 (banks 2, 3 and three pins of
+bank 5), motor 2 on J1 (banks 7 and 6), CAN and the watchdog on J1 (bank 1). Which pin carries which signal is
+**ours: no reference, design decision.**
+
+### No reference, design decision (block 2)
+
+- The choice of pin for each signal, and its rules (one connector for each channel; no pin with a start-up or
+  programming job; the clock-capable pins of banks 0 and 1 left free).
+- 100 nF at each bank supply, 10 µF and 100 nF at the 5 V pins. The specification asks for none.
+- The module's 1.8 V, 2.5 V and 3.3 V outputs left open. No current is stated for them.
+- The programming header: six pins, 3.3 V, ground and the four JTAG pins, in our own order.
+
+### Not drawn, not read, or unverified (block 2)
+
+- **Unverified: the pinout itself against Sipeed's own site.** It is Sipeed's document in a distributor's copy.
+- **Unverified: which pad of each socket is pin 1,** and where J1 and J2 sit against each other. Hirose's part has
+  no polarity; the answer is in Sipeed's drawings, not fetched. Nothing may be laid out before this is known.
+- **Not drawn: the socket's footprint.** KiCad's library has none for the 60-position DF40. The name in
+  `dual/circuit.py` is a placeholder. Hirose's land pattern (HRS p8) has not been turned into one.
+- **Not drawn: the resistors on READY, DONE and JTAG_TCK.** Until they are, the module may not start.
+- **Unverified:** whether a pin's second job (clock and PLL inputs) or Gowin's rules for the GW5A-25 restrict any
+  chosen pin. Gowin's pin list was not read. Nothing has been built for this FPGA with the open-source tools.
+- **Not read:** the module's own oscillator and which ball it is on; the FPGA design's clock is not written.
+- **Not read:** what the "(51)" at the end of the Hirose part number stands for; the mated height Sipeed's own
+  base board uses.
+- **Unverified:** the order the module's 5 V and its bank supplies must come up in. On this board the 3.3 V
+  follows the 5 V.
+- The module's current: assumed, as in block 3.
+- Not simulated: the socket. The FPGA design is joined to the board's nets directly.
