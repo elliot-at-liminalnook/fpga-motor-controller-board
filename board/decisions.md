@@ -1020,10 +1020,12 @@ copper, 7.2 mm across.
 
 - **Asked for by the owner, 2026-12-09:** "make as many improvements to the verilog, router and board as possible"
   by 22:00, for performance, cost and features.
-- **In short:** two new features in the FPGA (battery current limits, field weakening), the FPGA design measured
-  for size for the first time and cut by about a third, four more blocks of the two-channel schematic, and a fault
-  in the router found and turned into test cases. An independent review of the evening's work found six real
-  faults; all six are fixed or handed on, and are listed below.
+- **In short:** two new features in the FPGA (battery current limits, field weakening); the FPGA design measured
+  for size for the first time, found not to fit, and cut until it does (97 %); four more blocks of the
+  two-channel schematic, with a safety fault in the stop line fixed; a fault in the router found and turned into
+  test cases; a sign fault in speed mode fixed. An independent review of the evening's work found six real
+  faults; all six are fixed and listed below. **Lesson 16 now fails** for two motors, for a reason found and
+  explained but not fixed (the converter's steps).
 
 ### The FPGA design
 
@@ -1056,14 +1058,28 @@ copper, 7.2 mm across.
   - identification is one block shared by both channels, not one each: one motor at a time is measured. A
     start for the other channel meanwhile is refused with flag 4 (as a start with the bridge off is), and its results are cleared at each start;
   - the motion loop's sums are 37 bits, were 48.
-  - **Result:** 24,581 places, 107 %. **Still does not fit, and `fit.py` fails and says so.** Not in `make check`.
+  - the battery-current multiply uses the channel's shared multiplier as a fifth step; the motion loop's
+    multiplier works one bit a clock (66 clocks for its three products, 1.8 µs of each millisecond). A side-by-side
+    test of the old and new motion loop, 2,000,000 random cases, found no difference in its outputs (run in a
+    scratch folder, not kept in the project).
+  - **Result: 22,429 places of 23,040, 97 %. It fits by yosys's count, with 611 places to spare.** It was about
+    30,000 before tonight. `fit.py` passes; it is not in `make check` (it needs yosys from `~/.local/opt`).
   - **Not covered:** place and route, and timing at 36 MHz. nextpnr for the GW5A is not on this machine.
+    3 % to spare is thin: placing and routing may need more, and any new feature must pay for itself.
   - **Ways left, not taken tonight:** use the multiplier blocks (needs Gowin's own primitives written by hand;
     whether the open tools place them for the GW5A was not confirmed); share the current loop's multiplier
     between the two channels (they run at the same moments, so it would need the second channel delayed by half a
     period); or a larger module (the Tang Primer 25K is the largest Sipeed sells in this form, not checked).
 - **Tools used for this, from Arch Linux's archive, unpacked into `~/.local/opt` (not installed system-wide):**
   yosys and its abc. Both open source.
+
+### A fault from before tonight: speed mode could not ask for negative current
+
+- Found by the helper cutting logic. In `motion.v` the speed loop's sum was built from a `{...}` concatenation,
+  which Verilog treats as unsigned, so every negative answer came out as +limit: **in speed mode the motor could
+  not brake or drive backwards.** Lesson 14 never asked for it, so nothing failed.
+- **Test first:** `fpga/dual/test_motion.py` (in `make check`), five cases worked by hand; three failed before the
+  fix and all five pass after it. **Not covered** by it: the integral term, and a moving motor.
 
 ### Checks that changed
 

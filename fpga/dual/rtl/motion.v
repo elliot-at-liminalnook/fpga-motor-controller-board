@@ -92,8 +92,11 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
                     phase <= 3'd0;
                     case (mode)
                         2'd1: begin
-                            integ <= hold ? 32'sd0 : stuck ? integ : {{16{i_lim[15]}}, i_lim};
-                            iq_out <= clamp(p_term + (stuck ? integ : {{16{i_lim[15]}}, i_lim}), lim);
+                            // i_lim is signed and widens with its sign by itself. (It was {..., i_lim}, a concatenation,
+                            // which Verilog treats as UNSIGNED: the whole sum went unsigned and every negative answer
+                            // came out as +limit, so speed mode could not brake or reverse. fpga/dual/test_motion.py.)
+                            integ <= hold ? 32'sd0 : stuck ? integ : i_lim;
+                            iq_out <= clamp(p_term + (stuck ? integ : i_lim), lim);
                         end
                         2'd2: begin integ <= 0; iq_out <= clamp(p_term - d_term, lim); end
                         default: begin integ <= 0; iq_out <= limit; end

@@ -181,9 +181,9 @@ is proposed there and not drawn: a higher-gain current amplifier as a fitting op
 | Field weakening (register 6, bits 15:8), added 2026-12-09 evening | 18 % more top speed with 30 A allowed; 12.5 A flows back if the bridge is stopped at that speed | `sim/15_limits` part 5 |
 
 The FPGA design for this board is `fpga/dual/rtl`. It has been run as logic against the board and two motors. It has
-not been built for the FPGA. **Measured on 2026-12-09 by `fpga/dual/fit.py` (yosys): it does not fit the module's
-GW5A-25**, 24,581 logic places against 23,040 (107 %), after cuts of about a third (`decisions.md` 38). Timing is
-not known.
+not been built for the FPGA. **Measured on 2026-12-09 by `fpga/dual/fit.py` (yosys): it fits the module's GW5A-25 with
+3 % to spare**, 22,429 logic places of 23,040, after cuts of about a quarter (`decisions.md` 38). It has not been
+placed or routed, and timing is not known.
 
 No sums, no simulation and no board for any of it yet.
 
