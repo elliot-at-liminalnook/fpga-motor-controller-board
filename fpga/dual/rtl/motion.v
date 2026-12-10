@@ -36,19 +36,27 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
     wire signed [31:0] err_now = (mode == 2'd2) ? {{16{target[15]}}, target} - position : {{16{target[15]}}, target} - moved;
     // ONE MULTIPLIER, USED THREE TIMES IN A ROW (2026-12-09). Written as three "*" this module took 3,250 of the
     // FPGA's logic cells per channel, and the two-channel design did not fit the GW5A-25 (23,040). The update
-    // happens once a millisecond; three more clocks (83 ns) do not matter.
-    reg  signed [31:0] err, mv;
+    // happens once a millisecond; a few more clocks do not matter.
+    reg  signed [19:0] err, mv;               // kept already held within 20 bits (sat20, below)
     reg  signed [15:0] ma;
     reg  signed [19:0] mb;
-    wire signed [35:0] prod = ma * mb;
+    // AND THAT MULTIPLIER IS SERIAL, one bit of mb a clock (2026-12-09): 22 clocks a product, 66 for the three,
+    // 1.8 us of the millisecond. Built as one "*" it took about 850 of this module's logic cells, and the two-channel
+    // design was still over the GW5A-25. Shift and add: acc gets ma x 2^k for each bit k of mb that is 1, and the top
+    // bit, whose weight is -2^19, is taken off instead. 36 bits hold every product exactly, so prod is the same number
+    // that ma * mb gave.
+    reg  [4:0] k;                             // 0 start; 1 .. 20 bit k-1 of mb; 21 the product is ready
+    reg  signed [35:0] acc, mc;
+    wire signed [35:0] prod = acc;
     // The errors are kept within +-2^19 counts (64 turns) before multiplying. Beyond that the answer is at its limit
     // anyway for any gain of 2 or more (2 x 2^19 / 16 = 65536, over the largest limit, 32767).
     function signed [19:0] sat20(input signed [31:0] x);
         sat20 = (x > 32'sd524287) ? 20'sd524287 : (x < -32'sd524288) ? -20'sd524288 : x[19:0];
     endfunction
-    reg  signed [35:0] p_term, d_term, i_inc;   // the product is 36 bits; nothing wider is needed
+    reg  signed [35:0] p_term, d_term;       // the product is 36 bits; nothing wider is needed
+    reg  signed [27:0] i_inc;                // the product / 256
     reg  [2:0] phase;                         // 0 idle; 1, 2, 3 the three products; 4 the update
-    wire signed [36:0] i_next = integ + (i_inc >>> 8);
+    wire signed [36:0] i_next = integ + i_inc;
     wire signed [15:0] i_lim = clamp(i_next, lim);
     // No wind-up: while the answer is already at the limit and the error would push it further, the sum is not
     // added to. (Clamping the sum alone was not enough: it filled to the limit during a long acceleration and the
@@ -57,22 +65,29 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
     wire stuck = (sum_now > lim && err > 0) || (sum_now < -lim && err < 0);
     always @(*) begin
         case (phase)
-            3'd1: begin ma = g1; mb = sat20(err); end
-            3'd2: begin ma = g2; mb = sat20(mv); end
-            default: begin ma = g2; mb = sat20(err); end
+            3'd1: begin ma = g1; mb = err; end
+            3'd2: begin ma = g2; mb = mv; end
+            default: begin ma = g2; mb = err; end
         endcase
     end
     always @(posedge clk) begin
         if (rst) begin
             last <= 0; n <= 0; position <= 0; pos_then <= 0; speed <= 0; integ <= 0; iq_out <= 0; phase <= 0;
-            err <= 0; mv <= 0; p_term <= 0; d_term <= 0; i_inc <= 0;
+            err <= 0; mv <= 0; k <= 0; acc <= 0; mc <= 0; p_term <= 0; d_term <= 0; i_inc <= 0;
         end else begin
             last <= count;
             position <= position + step;
-            case (phase)
-                3'd1: begin p_term <= prod >>> 4; phase <= 3'd2; end
-                3'd2: begin d_term <= prod >>> 4; phase <= 3'd3; end
-                3'd3: begin i_inc <= prod; phase <= 3'd4; end
+            if (phase >= 3'd1 && phase <= 3'd3 && k != 5'd21) begin
+                if (k == 5'd0) begin acc <= 0; mc <= ma; end
+                else begin
+                    if (mb[k - 5'd1]) acc <= (k == 5'd20) ? acc - mc : acc + mc;
+                    mc <= mc <<< 1;
+                end
+                k <= k + 5'd1;
+            end else case (phase)
+                3'd1: begin p_term <= prod >>> 4; phase <= 3'd2; k <= 5'd0; end
+                3'd2: begin d_term <= prod >>> 4; phase <= 3'd3; k <= 5'd0; end
+                3'd3: begin i_inc <= prod >>> 8; phase <= 3'd4; k <= 5'd0; end
                 3'd4: begin
                     phase <= 3'd0;
                     case (mode)
@@ -91,7 +106,7 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
                 if (n == EVERY - 1) begin
                     speed <= moved[15:0];
                     pos_then <= position;
-                    err <= err_now; mv <= moved; phase <= 3'd1;
+                    err <= sat20(err_now); mv <= sat20(moved); phase <= 3'd1; k <= 5'd0;
                 end
                 if (mode == 2'd0) iq_out <= limit;
             end

@@ -147,24 +147,28 @@ module channel_core #(
     reg  signed [16:0] m_a, m_b;
     wire signed [33:0] m_p = m_a * m_b;
     reg  signed [31:0] vdid, vqiq, iq_cut;
+    wire signed [31:0] p_loop = vdid + vqiq;                                          // Q30, last period's
+    reg  signed [15:0] i_batt;                                                       // Q15 of 165 A
     wire signed [33:0] ff_w = m_p >>> 8;
     always @(*) begin
         case (mstep)
             3'd1: begin m_a = turn; m_b = kff; end
             3'd2: begin m_a = vd;   m_b = id;  end
             3'd3: begin m_a = vq;   m_b = iq;  end
+            3'd5: begin m_a = p_loop >>> 15; m_b = 17'sd28378; end   // x sqrt 3 / 2, for the battery current
             default: begin m_a = iq_want_raw; m_b = $signed({1'b0, cut}); end
         endcase
     end
     always @(posedge clk) begin
         if (adc_done) begin turn <= angle - angle_then; angle_then <= angle; end
-        if (rst) begin mstep <= 0; ff <= 0; vdid <= 0; vqiq <= 0; iq_cut <= 0; end
+        if (rst) begin mstep <= 0; ff <= 0; vdid <= 0; vqiq <= 0; iq_cut <= 0; i_batt <= 0; end   // i_batt: as (0 + 0) x 28378 was
         else if (adc_done) mstep <= 3'd1;
         else case (mstep)
             3'd1: begin ff <= (ff_w > 34'sd32767) ? 16'sd32767 : (ff_w < -34'sd32768) ? -16'sd32768 : ff_w[15:0]; mstep <= 3'd2; end
             3'd2: begin vdid <= m_p; mstep <= 3'd3; end
             3'd3: begin vqiq <= m_p; mstep <= 3'd4; end
-            3'd4: begin iq_cut <= m_p; mstep <= 3'd0; end
+            3'd4: begin iq_cut <= m_p; mstep <= 3'd5; end
+            3'd5: begin i_batt <= m_p[30:15]; mstep <= 3'd0; end
             default: ;
         endcase
     end
@@ -177,15 +181,15 @@ module channel_core #(
     // down while the figure is over the limit for drawing (30) or for charging (31), and lets it back up after.
     // Why: a battery has a rated current, and one that is full, or a supply that cannot take current back, must not
     // be charged by braking (lesson 15 found 26 A going back into the battery).
-    wire signed [31:0] p_loop = vdid + vqiq;                                          // Q30, last period's
-    wire signed [31:0] ib_w   = (p_loop >>> 15) * 32'sd28378;                       // x sqrt 3 / 2, Q30
-    reg  signed [15:0] i_batt;                                                       // Q15 of 165 A
+    // x sqrt 3 / 2 (28378 / 32768) is the shared multiplier's fifth product, a clock after the fourth (2026-12-09:
+    // written as its own "*" it took about 350 logic cells a channel). p_loop >>> 15 fits 17 bits, and the product,
+    // under 2^31, is the same 32 bits the separate multiply gave. i_batt now changes 5 clocks after a reading
+    // instead of 4; it is read only at the next reading, 1,800 clocks on, so cut is the same.
     wire signed [16:0] room   = (i_batt >= 0) ? ((batt_max == 0) ? 17'sd32767 : batt_max - i_batt)
                                               : ((regen_max == 0) ? 17'sd32767 : regen_max + i_batt);
     reg  [15:0] cut;                                                                 // Q15, 32768 = 1.0
     wire signed [17:0] cut_n  = $signed({2'b0, cut}) + (room >>> 3);
     always @(posedge clk) begin
-        i_batt <= ib_w >>> 15;
         if (rst || !run) cut <= 16'd32768;
         else if (adc_done) cut <= (cut_n > 18'sd32768) ? 16'd32768 : (cut_n < 18'sd0) ? 16'd0 : cut_n[15:0];
     end
