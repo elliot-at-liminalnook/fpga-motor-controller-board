@@ -89,8 +89,9 @@ for group, (data, summary, events) in zip(groups, results):
         print(f"{n}. {name}")
         print(f"        told: test current {i_test} A.   The model: {R * 1e3:.0f} mohm, {L * 1e6:.0f} uH, {pairs} pole pairs, {kt:.4f} N m/A")
         flags = int(r["flags"])
-        report(flags & 1 and not flags & 0b11110, f"the run finished with no complaint (flags {flags & 31:05b}); the loop was made slower {flags >> 5} times to fit its gain register"
-               f" ({1000 / 2 ** (flags >> 5):.0f} Hz)")
+        slower = (flags >> 5) & 7                    # bits 7:5; bit 8 is "did not settle" (identify.v, 2026-12-10)
+        report(flags & 1 and not flags & 0b1_0001_1110, f"the run finished with no complaint (flags {flags & 31:05b}, did not settle {flags >> 8}); the loop was made slower {slower} times to fit its gain register"
+               f" ({1000 / 2 ** slower:.0f} Hz)")
         # what the host works out from the board's raw figures
         v_half = r["vbus_code"] / 4096 * 3.3 * (41.2 + 41.2 + 3.3) / 3.3 / math.sqrt(3)   # volts in 1.0 of the loop's voltage: bus / sqrt 3, from the bus divider backwards
         r_seen = r["dv"] / r["di"] * v_half / FS_I if r["di"] else float("nan")
@@ -110,8 +111,8 @@ for group, (data, summary, events) in zip(groups, results):
         report(abs(flux_seen / flux - 1) < 0.06, f"back-EMF constant: {flux_seen * 1e3:.3f} mV s measured, {flux * 1e3:.3f} in the model (within 6 %). "
                f"As torque: {1.5 * r['pairs'] * flux_seen:.4f} N m/A against {kt:.4f}")
         # the gains it set for itself, against the rule they come from
-        ki_hand = r_true * FS_I / v_half * 2 * math.pi * 1000 * T_PWM * 32768 / 2 ** (flags >> 5)
-        kp_hand = l_true * FS_I / v_half * 2 * math.pi * 1000 * 4096 / 2 ** (flags >> 5)
+        ki_hand = r_true * FS_I / v_half * 2 * math.pi * 1000 * T_PWM * 32768 / 2 ** slower
+        kp_hand = l_true * FS_I / v_half * 2 * math.pi * 1000 * 4096 / 2 ** slower
         report(abs(r["ki"] / ki_hand - 1) < 0.06 and abs(r["kp"] / kp_hand - 1) < 0.11, f"its own gains: kp {r['kp']:.0f}, ki {r['ki']:.0f}. By hand from the model's figures: {kp_hand:.0f}, {ki_hand:.0f} (within 11 % and 6 %)")
         # then control: half the test current as torque
         keep = (data["t"] > T_TORQUE + 15e-3) & (data["t"] < T_END - 1e-3)

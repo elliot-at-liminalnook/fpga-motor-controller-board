@@ -33,7 +33,7 @@ module dual_top #(
     // on one motor at a time: a start for the other channel while it is busy is ignored (the host waits for the
     // first to finish). "sel" is the channel it works for; results are copied to that channel's registers.
     wire [1:0]  start_v, tick_v, en_v;
-    wire [31:0] itest_v, id_v, vq_v, speed_v;
+    wire [31:0] itest_v, imax_v, id_v, vq_v, speed_v;
     wire [63:0] pos_v;
     wire [25:0] count_v;
     wire        s_active, s_open, s_steer, s_load, s_load_m, s_load_f, s_dir, s_mul_checked, s_mul_bad;
@@ -42,11 +42,11 @@ module dual_top #(
     wire [5:0]  s_pairs;
     wire [12:0] s_offset;
     wire signed [31:0] s_moved;
-    wire [7:0]  s_flags;
+    wire [8:0]  s_flags;
     reg         sel;
     wire        pick = s_active ? sel : (start_v[1] && !start_v[0]);
     always @(posedge clk) if (rst) sel <= 1'b0; else if (!s_active && |start_v) sel <= pick;
-    identify ident (.clk(clk), .rst(rst), .tick(tick_v[pick]), .start(start_v[pick]), .enabled(en_v[pick]), .i_test(itest_v[16 * pick +: 16]),
+    identify ident (.clk(clk), .rst(rst), .tick(tick_v[pick]), .start(start_v[pick]), .enabled(en_v[pick]), .i_test(itest_v[16 * pick +: 16]), .i_max(imax_v[16 * pick +: 16]),
         .id(id_v[16 * pick +: 16]), .vq(vq_v[16 * pick +: 16]), .position(pos_v[32 * pick +: 32]), .count(count_v[13 * pick +: 13]),
         .speed(speed_v[16 * pick +: 16]), .active(s_active), .open(s_open), .steer(s_steer), .angle_f(s_angle), .vd_set(s_vd),
         .id_ref(s_id), .iq_ref(s_iq), .load(s_load), .load_m(s_load_m), .load_f(s_load_f), .kff(s_kff), .pairs(s_pairs),
@@ -70,11 +70,11 @@ module dual_top #(
         reg  signed [15:0] ident_dv, ident_di, ident_dvq, ident_ds;
         reg  [15:0] ident_tau;
         reg  signed [31:0] ident_moved;
-        reg  [7:0]  ident_flags;
+        reg  [8:0]  ident_flags;
         always @(posedge clk)
             if (rst) begin ident_dv <= 0; ident_di <= 0; ident_dvq <= 0; ident_ds <= 0; ident_tau <= 0; ident_moved <= 0; ident_flags <= 0; end
             // a start for this channel while identify works for the other is refused with flag 4, not dropped silently
-            else if (ident_start && s_active && sel != n) ident_flags <= 8'b0001_0000;
+            else if (ident_start && s_active && sel != n) ident_flags <= 9'b0_0001_0000;
             else if (sel == n) begin ident_dv <= s_dv; ident_di <= s_di; ident_dvq <= s_dvq; ident_ds <= s_ds; ident_tau <= s_tau; ident_moved <= s_moved; ident_flags <= s_flags; end
         assign ident_load = s_load && sel == n; assign ident_load_m = s_load_m && sel == n; assign ident_load_f = s_load_f && sel == n;
         assign ident_kff = s_kff; assign ident_pairs = s_pairs; assign ident_offset = s_offset; assign ident_dir = s_dir;
@@ -83,7 +83,7 @@ module dual_top #(
         wire signed [15:0] ident_vq;
         wire [12:0] ident_count;
         assign start_v[n] = ident_start; assign tick_v[n] = ident_tick; assign en_v[n] = ident_enabled;
-        assign itest_v[16 * n +: 16] = i_test; assign id_v[16 * n +: 16] = id; assign vq_v[16 * n +: 16] = ident_vq;
+        assign itest_v[16 * n +: 16] = i_test; assign imax_v[16 * n +: 16] = i_max; assign id_v[16 * n +: 16] = id; assign vq_v[16 * n +: 16] = ident_vq;
         assign speed_v[16 * n +: 16] = speed; assign pos_v[32 * n +: 32] = position; assign count_v[13 * n +: 13] = ident_count;
         can_regs2 #(.ID(CAN_ID + 16 * n)) regs (.clk(clk), .rst(rst), .can_rx(can_rx), .can_tx(tx[n]), .run_req(run_req),
             .clear_fault(clear_fault), .heartbeat(heartbeat), .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki),

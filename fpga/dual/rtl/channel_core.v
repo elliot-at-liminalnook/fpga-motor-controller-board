@@ -219,6 +219,8 @@ module channel_core #(
     wire stopping = (state == 2'd2);
     wire signed [15:0] brake = (turn > 16'sd0) ? -I_BRAKE : (turn < 16'sd0) ? I_BRAKE : 16'sd0;
     wire signed [15:0] iq_want_raw = ident_active ? ident_iq : stopping ? brake : iq_want;
+    // While identify.v works on this channel its currents bypass the clamp below, but identify.v holds its own test
+    // current to the same i_max (audit 2026-12-10, finding 22). The battery limits (iq_cut) are NOT applied to it.
     // THE WINDINGS' WHOLE CURRENT IS HELD TO i_max, REGISTER 32 (2026-12-10; 70 A after reset). Field weakening's current and the torque current are
     // at right angles, and the winding carries the square root of their squares. Without this, 60 A of torque and
     // 40 A of field weakening were 72 A, and more of either would have reached the 80 A hardware trip. The size is
