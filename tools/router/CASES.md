@@ -2,10 +2,10 @@
 
 Written by `python3 tools/router/cases.py` on every full run; do not edit by hand.
 
-184 small boards, each with an answer worked out by hand and checked twice: by the router's own count and by
+185 small boards, each with an answer worked out by hand and checked twice: by the router's own count and by
 KiCad's rule check on the board it laid. The whole list runs in about 140 seconds.
 
-**183 pass, 0 fail, 1 open fault.** An open fault is a case the
+**184 pass, 0 fail, 1 open fault.** An open fault is a case the
 router is known to get wrong and that is not yet fixed; it stays in the list so that it is not forgotten.
 
 What this list does not show: that a real board routes. These are the quick loop; the board is the proof.
@@ -21,6 +21,7 @@ What this list does not show: that a real board routes. These are the quick loop
 | `repair_plane_pad_without_via` | 1 | two pads of a plane's net with no vias: KiCad lists the pair, and each gets its via to the plane, with no track between | passes |
 | `repair_plane_one_pad_has_its_via` | 1 | two pads of a plane's net, one with its via already: only the other gets one | passes |
 | `repair_joined_through_plane` | 1 | two drilled pins joined through their plane and no track between: nothing is listed, nothing is added | passes |
+| `repair_plane_via_beside_pad` | 1 | a via of the plane's own net overlaps a pad's edge with its centre outside the pad: the pad is joined already, and gets no second via | passes |
 | `repair_through_an_area` | 1 | the missing 4 mm lies through a gap only an area's finer rules open: the repair knows the area too, and goes straight through | passes |
 | `direct_left_to_prices` | 2 | a pin and its capacitor with a signal's straight line between them, nothing declared: the signal runs straight and the pin's track goes round its end | passes |
 | `direct_declared` | 2 | the same, with pin to capacitor declared direct: that track is straight (1.1 mm between the pads) and the signal takes the long way | passes |

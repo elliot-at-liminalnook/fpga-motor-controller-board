@@ -1,0 +1,501 @@
+#!/usr/bin/env python3
+"""Checks on the two-channel board's layout (kicad/dual.kicad_pcb, written by layout.py). Run by check.py's side:
+`python3 board/dual/layoutcheck.py`; it exits 0 only if no line says FAIL.
+
+What it does, in order:
+  1. The stack-up, and the sums everything below rests on, each against a hand calculation.
+  2. The power copper: each link of the battery's loop measured on the board as built (the method of
+     ../channel/powerpaths.py: cuts across the current every 0.1 mm, the FILLED copper on each cut added up), with
+     the hand figure for the same link beside it, and how warm it gets at the currents sim/15_limits found.
+  3. The fuse's copper against what its maker asks.
+  4. The module's two sockets as placed on the board, against Sipeed's constraint; nothing under the module.
+  5. The CAN isolation gap: no copper in it, and each side's copper on its own side.
+  6. The gate drivers' capacitors: distance along the copper to their pins (../channel/drivercaps.py's measure).
+  7. KiCad's own rule check with schematic parity, and every connection still unrouted, by net, the stops' nets first.
+
+A line is PASS, FAIL or OPEN. OPEN is a shortfall that is known, measured and written down, which this script
+cannot settle: it does not fail the run, and it is never printed as a pass. Each is in LAYOUT.md.
+
+NOT COVERED (also said where it applies): how current crowds where it leaves a pad or a group of vias; heat from
+one link warming the next; the copper's real thickness after plating and etching; whether a fabricator can make
+0.2 mm gaps in 70 um copper (no fabricator's page for 2 oz was read: OPEN); creepage along the board's surface
+under conformal coating or dirt; signal quality of any track; the module's own heat.
+"""
+import csv
+import json
+import math
+import pathlib
+import re
+import subprocess
+import sys
+import tempfile
+
+HERE = pathlib.Path(__file__).resolve().parent
+sys.argv, _argv = sys.argv[:1], sys.argv
+sys.path.insert(0, str(HERE))
+import layout as L  # noqa: E402     (this board's layout script: its constants, and through it circuit.py)
+sys.argv = _argv
+import numpy  # noqa: E402
+import pcbnew  # noqa: E402
+import drivercaps  # noqa: E402      (../channel's, on the path through layout.py)
+
+circuit = L.circuit
+mm = pcbnew.ToMM
+BOARD = pathlib.Path(_argv[1]) if len(_argv) > 1 else HERE / "kicad" / "dual.kicad_pcb"      # (another copy of the board, for trying things: its .kicad_pro and .kicad_dru beside it)
+THICK = L.STACK                                   # m of copper a layer: 70 um outside, 35 um inside (layout.py)
+RHO = 1.72e-8 * (1 + 0.0039 * 80)                 # ohm m, copper at 100 C                                 [physical constant, as powerpaths.py]
+PLATING, VIA_DRILL, BOARD_THICK = 25e-6, 0.3e-3, 1.6e-3      # m                                          [assumed, as ../channel/powerpaths.py]
+PAD_PATH = 0.5e-3 / 3.0                           # m2 K/W: the soft pad between the board's back and the frame [assumed, as ../channel/thermal.py]
+BOARD_PATH = BOARD_THICK / 0.3                    # m2 K/W: 1.6 mm of glass-epoxy                           [assumed, typical]
+K_COPPER = 390.0
+STEP = 0.1
+# The currents: sim/15_limits/README.md. 76 A is the most one phase holds with the rotor clamped; about 47 A comes
+# from the battery for one channel at its corner, about 95 A for two.
+I_PHASE, I_CHANNEL, I_BOTH = 76.0, 47.0, 95.0
+RISE_LIMIT = 40.0                                 # deg C a link may warm above the frame at those currents [design decision: the channel board's LIMIT_60]
+HAND_TOLERANCE = 0.30                             # a measured link may differ from its hand figure by this fraction: holes, clearances
+                                                  # round other nets' vias and the corners of the real copper are not in the hand figure
+R_FUSE_COLD = 0.29e-3                             # ohm: Bel 0ACH-K100 (circuit.py, "FUSE p2")
+FUSE_ASK_OZ, FUSE_ASK_MM = 6.0, 33.0              # Bel: 6 oz copper at least 33 mm wide at 80 to 100 A (circuit.py, "FUSE p3")
+OZ = 35e-6                                        # m of copper per "ounce"                                 [the usual figure, no standard read]
+GAP_LEAST = 3.0                                   # mm of bare board across the isolation gap: the channel board's figure (its check.py, KNOWN_GAP_COPPER)
+KNOWN_FAR_DRIVER_CAPS = ["CVM1", "CVCP", "CVGLS", "CSW", "CDVDD", "CIN", "CVCC"]    # the channel board's recorded list (../channel/check.py): a worse list fails
+MAX_TO_CAP, MAX_CAP_TO_VIA = 4.0, 3.0             # mm: the channel board's limits (its check.py; a design decision, the datasheet gives no figure)
+
+ok, opened = True, []
+
+
+def report(passed, text):
+    global ok
+    ok &= bool(passed)
+    print(f"  {'PASS' if passed else 'FAIL'}  {text}")
+
+
+def still_open(text):
+    opened.append(text)
+    print(f"  OPEN  {text}")
+
+
+board = pcbnew.LoadBoard(str(BOARD))
+VIAS = [t for t in board.GetTracks() if t.GetClass() == "PCB_VIA"]
+HOLES = [(mm(v.GetPosition().x), mm(v.GetPosition().y), mm(v.GetDrill()) / 2) for v in VIAS]
+HOLES += [(mm(p.GetPosition().x), mm(p.GetPosition().y), mm(p.GetDrillSize().x) / 2) for f in board.GetFootprints() for p in f.Pads() if p.GetDrillSize().x > 0]
+NOTE = {ref: (group, note) for group, ref, _, _, _, _, _, note in circuit.PARTS}
+REF = {v: k for k, v in NOTE.items()}
+fp_of = board.FindFootprintByReference
+_edges = {}
+
+
+def edges(net, layer):
+    """Every edge of the filled copper of one net on one layer, as arrays (../channel/powerpaths.py)."""
+    if (net, layer) not in _edges:
+        lid = board.GetLayerID(layer)
+        x0, y0, x1, y1 = [], [], [], []
+        for z in board.Zones():
+            if z.GetNetname() != net or not z.IsOnLayer(lid) or z.GetIsRuleArea():
+                continue
+            polys = z.GetFilledPolysList(lid)
+            for i in range(polys.OutlineCount()):
+                for chain in [polys.Outline(i)] + [polys.Hole(i, j) for j in range(polys.HoleCount(i))]:
+                    pts = [(mm(chain.CPoint(k).x), mm(chain.CPoint(k).y)) for k in range(chain.PointCount())]
+                    for (ax, ay), (bx, by) in zip(pts, pts[1:] + pts[:1]):
+                        x0.append(ax); y0.append(ay); x1.append(bx); y1.append(by)
+        _edges[(net, layer)] = tuple(numpy.array(v) for v in (x0, y0, x1, y1))
+    return _edges[(net, layer)]
+
+
+def copper_on_cut(net, layer, along, at, lo, hi):
+    """mm of filled copper of one net on one straight cut, drilled holes taken off. along="x": the cut runs in x at y = at."""
+    x0, y0, x1, y1 = edges(net, layer)
+    if not len(x0):
+        return 0.0
+    if along != "x":
+        x0, y0, x1, y1 = y0, x0, y1, x1
+    at += 1e-5
+    hit = (y0 > at) != (y1 > at)
+    cross = numpy.sort(x0[hit] + (at - y0[hit]) * (x1[hit] - x0[hit]) / (y1[hit] - y0[hit]))
+    spans = [(max(a, lo), min(b, hi)) for a, b in zip(cross[0::2], cross[1::2]) if min(b, hi) > max(a, lo)]
+    total = sum(b - a for a, b in spans)
+    for hx, hy, r in HOLES:
+        if along != "x":
+            hx, hy = hy, hx
+        if abs(hy - at) < r:
+            half = math.sqrt(r * r - (hy - at) ** 2)
+            total -= sum(max(0.0, min(b, hx + half) - max(a, hx - half)) for a, b in spans)
+    return total
+
+
+def link(net, layers, flow, start, end, lo, hi):
+    """(ohm, narrowest cross-section mm2, where, {layer: mm} there, length mm) walking from start to end along `flow`."""
+    across = "y" if flow == "x" else "x"
+    total, worst = 0.0, None
+    count = max(1, int(round((end - start) / STEP)))
+    step = (end - start) / count
+    for i in range(count):
+        at = start + (i + 0.5) * step
+        widths = {layer: copper_on_cut(net, layer, across, at, lo, hi) for layer in layers}
+        area = sum(w * THICK[layer] * 1e3 for layer, w in widths.items())
+        if area <= 0:
+            return float("inf"), 0.0, at, widths, end - start
+        total += RHO * step * 1e-3 / (area * 1e-6)
+        if worst is None or area < worst[0]:
+            worst = (area, at, widths)
+    return total, worst[0], worst[1], worst[2], end - start
+
+
+def rise(amps, area_mm2, layers, length_mm):
+    """Rough rise, deg C, of the narrowest cut above the frame (../channel/powerpaths.py, rise: the heat made in the
+    strip leaves through the board and the pad to the frame, and along the copper into the ends of a short link)."""
+    thickness = sum(THICK[layer] for layer in layers)
+    path = PAD_PATH if list(layers) == ["B.Cu"] else BOARD_PATH + PAD_PATH
+    density = amps / (area_mm2 * 1e-6)
+    spread = math.sqrt(K_COPPER * thickness * path)
+    return density ** 2 * RHO * thickness * path * (1 - 1 / math.cosh(length_mm * 1e-3 / (2 * spread)))
+
+
+def ipc(width_mm, layer, degrees=20.0):
+    """Amps for a given rise by the formula usually quoted from IPC-2221: I = k dT^0.44 A^0.725, A in square mils,
+    k = 0.048 outside and 0.024 inside. FROM MEMORY, UNVERIFIED: the standard was not read (the same warning as
+    ../channel/powerpaths.py). Printed for comparison only; no pass or fail rests on it."""
+    area = (width_mm / 0.0254) * (THICK[layer] * 1e3 / 0.0254)
+    return (0.048 if layer in ("F.Cu", "B.Cu") else 0.024) * degrees ** 0.44 * area ** 0.725
+
+
+def pad_box(pad):
+    b = pad.GetBoundingBox()
+    return mm(b.GetLeft()), mm(b.GetTop()), mm(b.GetRight()), mm(b.GetBottom())
+
+
+def big_pad(fp, net):
+    return max((p for p in fp.Pads() if p.GetNetname() == net), key=lambda p: p.GetBoundingBox().GetWidth() * p.GetBoundingBox().GetHeight())
+
+
+def measured(name, amps, net, layers, flow, start, end, lo, hi, hand_width=None):
+    """One link: measure, print, compare with the hand figure (a plain strip hand_width mm wide on each layer), judge the rise."""
+    r, area, at, widths, length = link(net, layers, flow, start, end, lo, hi)
+    if not (length > 0 and area > 0 and 0 < r < float("inf")):
+        report(False, f"{name}: measured {length:.1f} mm long, {area:.3f} mm2: a link must have a positive length, copper all the way and a resistance")
+        return None
+    warm = rise(amps, area, layers, length)
+    cut = ", ".join(f"{w:.1f} mm on {layer}" for layer, w in widths.items())
+    by_ipc = sum(ipc(w, layer) for layer, w in widths.items() if w > 0)
+    text = (f"{name}: {length:.1f} mm long, {r * 1e3:.3f} mOhm, {amps * amps * r:.2f} W at {amps:.0f} A; narrowest cut at {flow} = {at:.1f}: {cut} = {area:.2f} mm2, "
+            f"{amps / area:.0f} A/mm2, warms about {warm:.0f} C (limit {RISE_LIMIT:.0f}). The IPC-2221 formula (unverified) gives {by_ipc:.0f} A for 20 C on that cut")
+    passed = warm <= RISE_LIMIT
+    if hand_width is not None:
+        hand = RHO * length * 1e-3 / sum(hand_width * 1e-3 * THICK[layer] for layer in layers)
+        off = r / hand - 1
+        text += f". By hand, a plain strip {hand_width:.1f} mm wide on each layer: {hand * 1e3:.3f} mOhm ({off:+.0%}; allowed {HAND_TOLERANCE:.0%})"
+        passed = passed and abs(off) <= HAND_TOLERANCE
+    report(passed, text)
+    return r, area, warm
+
+
+# ------------------------------------------------------------------------------------------------ 1. stack-up
+print("1. The stack-up, and the sums")
+print(f"        four layers: front and back {THICK['F.Cu'] * 1e6:.0f} um ('2 oz'), the two inner {THICK['In1.Cu'] * 1e6:.0f} um ('1 oz'). In1 is ground, In2 is 3.3 V and the battery's plane.")
+print("        WHY: the phase copper is on the outer layers (MOSFET tabs, shunts, wire pads), so doubling them halves its heat; inner 1 oz is what board makers")
+print("        offer with 2 oz outside without a special order (believed; NO fabricator's page for 2 oz was read, see the OPEN line below).")
+sheet = RHO / THICK["F.Cu"]
+report(abs(sheet * 1e3 - 0.3225) < 0.005, f"sheet resistance of 70 um copper at 100 C: 1.72e-8 x 1.312 / 70e-6 = 0.322 mOhm per square by hand; computed {sheet * 1e3:.4f}")
+wall = math.pi * ((VIA_DRILL / 2) ** 2 - (VIA_DRILL / 2 - PLATING) ** 2)
+r_via = RHO * BOARD_THICK / wall
+report(abs(wall * 1e6 - 0.0216) < 0.0002 and abs(r_via * 1e3 - 1.672) < 0.02,
+       f"one via (0.3 mm hole, 25 um wall ASSUMED, 1.6 mm long): wall pi x (0.15^2 - 0.125^2) = 0.0216 mm2, 2.257e-8 x 1.6e-3 / 0.0216e-6 = 1.67 mOhm by hand; computed {wall * 1e6:.4f} mm2, {r_via * 1e3:.3f} mOhm")
+report(abs(ipc(10.0, "F.Cu") - 0.048 * 20 ** 0.44 * (393.7 * 2.756) ** 0.725) < 0.01,
+       f"the IPC-2221 formula as coded, 10 mm of 70 um outer copper, 20 C: 0.048 x 20^0.44 x (393.7 x 2.756 mil)^0.725 = {ipc(10.0, 'F.Cu'):.1f} A (FORMULA FROM MEMORY, UNVERIFIED: for comparison only)")
+still_open("no board maker's design rules for 2 oz outer copper were read (docs/reference/fabricators has 1 oz figures only). This board uses 0.2 mm tracks and gaps and "
+           "0.15 mm tracks at the module's sockets on 2 oz copper; makers often ask more than that for 2 oz. To settle before any order")
+
+# ------------------------------------------------------------------------------------------------ 2. power copper
+print("2. The power copper, link by link (cuts every 0.1 mm across the current; copper at 100 C; lower bounds: current spreads for free between cuts)")
+sx = L.SEAM_X
+fuse = fp_of(REF[("supply", "battery fuse")])
+plus = fp_of(REF[("supply", "battery lead, +")])
+f1, f2 = big_pad(fuse, "BATT_P"), big_pad(fuse, "VBUS")
+total = {1: 0.0, 2: 0.0}
+entry = measured("battery + pad to the fuse (BATT_P)", I_BOTH, "BATT_P", ["F.Cu", "B.Cu", "In2.Cu"], "y", pad_box(plus.Pads()[0])[3], pad_box(f1)[1], sx + 1.0, sx + 11.0, hand_width=9.6)
+seam = measured("fuse to the band, down the seam (VBUS)", I_BOTH, "VBUS", ["F.Cu", "B.Cu", "In2.Cu"], "y", pad_box(f2)[3] + 4.3, L.BAND[0], sx + 0.5, sx + 21.5)
+print("        (the seam widens from 9.8 to 20 mm below the - pad's ground, and In2 joins at y 19.9: no single width to work by hand. Its neck is beside the fuse's lower pad.)")
+half = chan_half = L.chan.ISLAND_HALF
+band1 = measured("the band, seam to channel 1's nearest column (VBUS)", I_CHANNEL, "VBUS", ["F.Cu", "In2.Cu"], "x",
+                 L.TILE_X[1] + L.COLUMN_U["C"] + half, sx + 1.0, L.BAND[0], L.VBUS_PLANE_BOTTOM, hand_width=None)
+hand_band = RHO * (sx + 1.0 - L.TILE_X[1] - L.COLUMN_U["C"] - half) * 1e-3 / ((L.BAND[1] - L.BAND[0]) * 1e-3 * THICK["F.Cu"] + (L.VBUS_PLANE_BOTTOM - 47.0) * 1e-3 * THICK["In2.Cu"])
+if band1:
+    off = band1[0] / hand_band - 1
+    report(abs(off) <= HAND_TOLERANCE, f"the same by hand: {L.BAND[1] - L.BAND[0]:.2f} mm of 70 um on the front and {L.VBUS_PLANE_BOTTOM - 47.0:.1f} mm of 35 um on In2 give {hand_band * 1e3:.3f} mOhm; "
+           f"measured {band1[0] * 1e3:.3f} ({off:+.0%}; allowed {HAND_TOLERANCE:.0%}: the cans' pads, the capacitors' vias and the heat vias under the tabs are holes in it)")
+band2 = measured("the band, seam to channel 2's nearest column (VBUS)", I_CHANNEL, "VBUS", ["F.Cu", "B.Cu", "In2.Cu"], "x",
+                 sx + 21.0, L.TILE_X[2] + L.COLUMN_U["A"] - half, L.BAND[0], L.VBUS_PLANE_BOTTOM)
+minus = fp_of(REF[("supply", "battery lead, -")])
+mx, my = mm(minus.GetPosition().x), mm(minus.GetPosition().y)
+ground1 = measured("ground back from channel 1 to the - pad's ground (GND)", I_CHANNEL, "GND", ["F.Cu", "In1.Cu", "B.Cu"], "x",
+                   L.TILE_X[1] + L.COLUMN_U["C"] + half, sx + 11.6, 1.0, L.BAND[0] - 1.0)
+ground2 = measured("ground back from channel 2 to the - pad's ground (GND)", I_CHANNEL, "GND", ["F.Cu", "In1.Cu", "B.Cu"], "x",
+                   sx + 21.4, L.TILE_X[2] + L.COLUMN_U["A"] - half, 1.0, L.BAND[0] - 1.0)
+# round the - pad the whole current converges on one drilled pad: rings of copper, by hand
+pad_r = max(pad_box(minus.Pads()[0])[2] - pad_box(minus.Pads()[0])[0], 1.0) / 2
+t_all = THICK["F.Cu"] + THICK["B.Cu"] + THICK["In1.Cu"]
+ring = RHO / (2 * math.pi * t_all) * math.log(2.0)        # from the pad's edge out to twice its radius
+print(f"        round the - pad (radius {pad_r:.2f} mm, drilled, so it meets all three ground layers): the last ring, from the pad's edge to twice its radius, is "
+      f"rho / (2 pi x {t_all * 1e6:.0f} um) x ln 2 = {ring * 1e3:.3f} mOhm, {I_BOTH ** 2 * ring:.2f} W at {I_BOTH:.0f} A; at the pad's edge {I_BOTH / (2 * math.pi * pad_r * t_all * 1e3):.0f} A/mm2.")
+print("        By hand only: the pad's copper spokes and the vias round it are not measured. NOT a pass or a fail.")
+for n in circuit.CHANNELS:
+    for p, u in L.COLUMN_U.items():
+        x = L.TILE_X[n] + u
+        a = measured(f"motor {n} phase {p}: MOSFETs to the shunt, on the back (M{n}_PH_{p})", I_PHASE, f"M{n}_PH_{p}", ["B.Cu"], "y", L.Y_SHUNT + 3.6, L.Y_LOW - 2.0, x - 7.5, x + 7.5)
+        b = measured(f"motor {n} phase {p}: shunt to the wire pad, on the back (M{n}_MOT_{p})", I_PHASE, f"M{n}_MOT_{p}", ["B.Cu"], "y", L.Y_MOTOR + 3.6, L.Y_SHUNT - 4.4, x - 4.0, x + 4.0)
+        for net, y0, y1 in ((f"M{n}_PH_{p}", L.Y_SHUNT + 1.0, L.Y_SHUNT + 4.0), (f"M{n}_MOT_{p}", L.Y_SHUNT - 4.5, L.Y_SHUNT - 1.0), ("GND", L.Y_SHUNT + 4.0, L.Y_SHUNT + 8.0)):
+            there = [v for v in VIAS if v.GetNetname() == net and abs(mm(v.GetPosition().x) - x) < 5.0 and y0 <= mm(v.GetPosition().y) <= y1]
+            report(len(there) >= 14, f"motor {n} phase {p}: {len(there)} vias carry {net} between front and back there, {I_PHASE / max(len(there), 1):.1f} A each at {I_PHASE:.0f} A "
+                   f"({I_PHASE ** 2 * r_via / max(len(there), 1):.2f} W in all); 14 at least asked (the channel board's count; a design decision)")
+print("        Not covered here: the heat vias under each MOSFET's tab (counted by the channel board's own check for the same footprint and pattern), the MOSFETs' and")
+print("        shunts' own heat (sim/15_limits and ../channel/thermal.py), and that the back of the board really is pressed on a frame through a pad: every rise above assumes it.")
+if entry and seam and band1 and band2 and ground1 and ground2:
+    for n, band, ground in ((1, band1, ground1), (2, band2, ground2)):
+        r = entry[0] + R_FUSE_COLD + seam[0] + band[0] + ground[0]
+        print(f"        battery pads to channel {n}'s bridge and back, copper and fuse: {entry[0] * 1e3:.2f} + {R_FUSE_COLD * 1e3:.2f} (fuse, cold) + {seam[0] * 1e3:.2f} + {band[0] * 1e3:.2f} + {ground[0] * 1e3:.2f} "
+              f"= {r * 1e3:.2f} mOhm: {I_CHANNEL * r * 1e3:.0f} mV and {I_CHANNEL ** 2 * r:.1f} W at {I_CHANNEL:.0f} A (entry and seam counted at one channel's current here)")
+
+# ------------------------------------------------------------------------------------------------ 3. the fuse
+print("3. The fuse's copper")
+ask = FUSE_ASK_OZ * OZ * 1e3 * FUSE_ASK_MM
+have = {}
+for name, net, pad, y in (("battery side", "BATT_P", f1, pad_box(f1)[1] - 0.3), ("bus side", "VBUS", f2, pad_box(f2)[3] + 0.3)):
+    widths = {layer: copper_on_cut(net, layer, "x", y, sx + 0.5, sx + 11.5) for layer in ("F.Cu", "B.Cu", "In2.Cu")}
+    have[name] = sum(w * THICK[layer] * 1e3 for layer, w in widths.items())
+    print(f"        {name}, the cut just beyond the pad: " + ", ".join(f"{w:.1f} mm on {layer}" for layer, w in widths.items()) + f" = {have[name]:.2f} mm2")
+print(f"        Bel asks for {FUSE_ASK_OZ:.0f} oz copper at least {FUSE_ASK_MM:.0f} mm wide at 80 to 100 A (circuit.py, FUSE p3): {FUSE_ASK_OZ:.0f} x 35 um x {FUSE_ASK_MM:.0f} mm = {ask:.2f} mm2.")
+print(f"        The fuse itself makes {I_BOTH ** 2 * R_FUSE_COLD:.1f} W at {I_BOTH:.0f} A cold ({R_FUSE_COLD * 1e3:.2f} mOhm), {I_CHANNEL ** 2 * R_FUSE_COLD:.1f} W at {I_CHANNEL:.0f} A; the copper is what carries that heat away.")
+if min(have.values()) >= ask:
+    report(True, f"the copper at the fuse is at least what Bel asks: {min(have.values()):.2f} mm2 against {ask:.2f}")
+else:
+    still_open(f"the copper at the fuse is {min(have.values()):.2f} mm2 at its least, {min(have.values()) / ask:.0%} of the {ask:.2f} mm2 Bel asks for its 100 A rating. "
+               "With less copper the fuse runs hotter and carries less than its curves say; by how much, Bel does not say. See LAYOUT.md for the choices")
+
+# ------------------------------------------------------------------------------------------------ 4. the module
+print("4. The module's sockets as placed")
+j1, j2 = fp_of(REF[("socket", "the module's socket, J1")]), fp_of(REF[("socket", "the module's socket, J2")])
+
+
+def at(fp, number):
+    p = next(q for q in fp.Pads() if q.GetNumber() == number).GetPosition()
+    return numpy.array([mm(p.x), mm(p.y)])
+
+
+c1, c2 = ((at(j, "1") + at(j, "2") + at(j, "59") + at(j, "60")) / 4 for j in (j1, j2))
+along = (at(j1, "59") - at(j1, "1")) / numpy.linalg.norm(at(j1, "59") - at(j1, "1"))
+odd = at(j1, "1") - at(j1, "2")
+odd = odd / numpy.linalg.norm(odd)
+d = c2 - c1
+same_way = float(numpy.dot((at(j2, "59") - at(j2, "1")) / numpy.linalg.norm(at(j2, "59") - at(j2, "1")), along))
+report(abs(float(numpy.dot(d, along))) < 0.01 and abs(float(numpy.dot(d, odd)) - L.SOCKET_APART) < 0.01 and same_way > 0.99999,
+       f"J2's centre is {float(numpy.dot(d, along)):+.3f} mm along and {float(numpy.dot(d, odd)):+.3f} mm across from J1's, on the side of J1's odd row, and turned the same way "
+       f"(asked: 0 and +{L.SOCKET_APART}, within 0.01 mm; circuit.py's constraint, which check.py part 11 holds against Sipeed's own file)")
+circles = [(mm(s.GetCenter().x), mm(s.GetCenter().y), mm(s.GetRadius())) for s in board.GetDrawings()
+           if s.GetClass() == "PCB_SHAPE" and s.GetShape() == pcbnew.SHAPE_T_CIRCLE and s.GetLayer() == pcbnew.Edge_Cuts]
+wanted = [tuple(c + sign * L.MODULE_HOLE_ALONG * along) for c in (c1, c2) for sign in (-1, 1)]
+found = [w for w in wanted if any(math.hypot(w[0] - x, w[1] - y) < 0.01 and abs(2 * r - L.MODULE_HOLE) < 0.01 for x, y, r in circles)]
+report(len(found) == 4, f"{len(found)} of 4 spacer holes, {L.MODULE_HOLE} mm, {L.MODULE_HOLE_ALONG} mm either side of each socket's centre along its length (within 0.01 mm)")
+cx, cy = (c1 + c2) / 2
+hw, hh = L.MODULE_SIZE[0] / 2, L.MODULE_SIZE[1] / 2
+under = []
+for fp in board.GetFootprints():
+    if fp in (j1, j2):
+        continue
+    fp.BuildCourtyardCaches()
+    b = fp.GetCourtyard(pcbnew.F_CrtYd).BBox()
+    if mm(b.GetRight()) > cx - hw and mm(b.GetLeft()) < cx + hw and mm(b.GetBottom()) > cy - hh and mm(b.GetTop()) < cy + hh:
+        under.append(fp.GetReference())
+report(not under, f"no part's courtyard under the module's outline ({L.MODULE_SIZE[0]} by {L.MODULE_SIZE[1]} mm centred between the sockets) but the two sockets: {under or 'none'}")
+silk = [s for s in board.GetDrawings() if s.GetLayer() == pcbnew.F_SilkS]
+marks = [s for s in silk if s.GetClass() == "PCB_TEXT" and "PIN 1" in s.GetText()] + [s for s in silk if s.GetClass() == "PCB_SHAPE" and s.GetShape() == pcbnew.SHAPE_T_CIRCLE]
+p1 = at(j2, "1")
+corner = min(((cx + a * hw, cy + b * hh) for a in (-1, 1) for b in (-1, 1)), key=lambda c: math.hypot(c[0] - p1[0], c[1] - p1[1]))
+dots = [s for s in silk if s.GetClass() == "PCB_SHAPE" and s.GetShape() == pcbnew.SHAPE_T_CIRCLE and math.hypot(mm(s.GetCenter().x) - corner[0], mm(s.GetCenter().y) - corner[1]) < 2.0]
+report(len(marks) >= 2 and len(dots) == 1, f"the module's outline is printed with a dot and the words 'J2 PIN 1' at the corner nearest J2's pin 1 ({corner[0]:.1f}, {corner[1]:.1f})")
+print("        Not covered: the module's height, and that the printed outline is read the right way round by whoever plugs it in (the two sockets are alike: only the print tells).")
+
+# ------------------------------------------------------------------------------------------------ 4b. marks and the regulator's pad
+print("4b. Polarity marks, the encoder jumpers, the 12 V regulator's pad (the footprint review of 2026-12-10, ../reviews/footprints-2026-12-10.md)")
+texts = [(t.GetText(), mm(t.GetPosition().x), mm(t.GetPosition().y), mm(t.GetTextSize().y)) for t in silk if t.GetClass() == "PCB_TEXT"]
+
+
+def mark(word, x, y, reach, least):
+    return any(w == word and math.hypot(tx - x, ty - y) <= reach and size >= least for w, tx, ty, size in texts)
+
+
+px_, py_ = mm(plus.GetPosition().x), mm(plus.GetPosition().y)
+report(mark("+", px_, py_, 6.0, 2.5) and mark("-", mx, my, 6.0, 2.5) and not mark("-", px_, py_, 4.99, 0) and not mark("+", mx, my, 4.99, 0),
+       "a '+' at least 2.5 mm tall within 6 mm of the battery's + pad and a '-' by its - pad, and neither by the other (the board has no reverse-battery protection)")
+cans = [ref for ref, (g, note) in NOTE.items() if note.startswith("bulk capacitor")]
+bare_cans = []
+for ref in cans:
+    p = next(q for q in fp_of(ref).Pads() if q.GetNetname() == "VBUS").GetPosition()
+    g = next(q for q in fp_of(ref).Pads() if q.GetNetname() == "GND").GetPosition()
+    near_plus = [(tx, ty) for w, tx, ty, size in texts if w == "+" and size >= 1.2 and math.hypot(tx - mm(p.x), ty - mm(p.y)) <= 7.0]
+    if not near_plus or any(math.hypot(tx - mm(g.x), ty - mm(g.y)) < math.hypot(tx - mm(p.x), ty - mm(p.y)) for tx, ty in near_plus):
+        bare_cans.append(ref)
+report(cans and not bare_cans, f"{len(cans)} bulk cans, each with a '+' at least 1.2 mm tall nearer its + pad than its - pad, outside the can's body: {len(bare_cans)} without {bare_cans or ''}")
+jumpers = [ref for ref, (g, note) in NOTE.items() if "termination jumper" in note]
+bad_j = [ref for ref in jumpers if "Open" not in fp_of(ref).GetFPID().GetLibItemName().wx_str()
+         or not any(w == "BRIDGE FOR DIFFERENTIAL" and math.hypot(tx - mm(fp_of(ref).GetPosition().x), ty - mm(fp_of(ref).GetPosition().y)) <= 3.0 for w, tx, ty, _ in texts)]
+report(jumpers and not bad_j, f"{len(jumpers)} encoder termination jumpers, each the open-as-made footprint with 'BRIDGE FOR DIFFERENTIAL' printed within 3 mm: {len(bad_j)} not {bad_j or ''}")
+reg = fp_of(REF[("supply", "12 V regulator")])
+ep_box = pad_box(big_pad(reg, "GND"))
+under_reg = [v for v in VIAS if v.GetNetname() == "GND" and ep_box[0] <= mm(v.GetPosition().x) <= ep_box[2] and ep_box[1] <= mm(v.GetPosition().y) <= ep_box[3]]
+report(len(under_reg) >= 4, f"{len(under_reg)} ground vias under the 12 V regulator's exposed pad (4 asked: a design decision; the LM5164's datasheet was not read for a count)")
+print("        Not covered: that the print is legible once parts are on (KiCad's silk warnings in part 7 count overlaps), and solder drawn into the regulator's open vias.")
+
+# ------------------------------------------------------------------------------------------------ 5. isolation
+print("5. The CAN isolation gap")
+gx0, gx1 = L.GAP_X
+gy0, gy1 = L.GAP_Y
+
+
+def in_far(x, y):
+    return x < gx0 and y > gy1
+
+
+def boxes_of_copper():
+    """(net, what, [(x0, y0, x1, y1), ...]) for every piece of copper: a pad's or track's box, and for a copper area one
+    small box per corner of its FILLED outline (an area's own box would cover the gap it bends round)."""
+    for fp in board.GetFootprints():
+        for p in fp.Pads():
+            if p.GetLayerSet().Contains(pcbnew.F_Cu) or p.GetLayerSet().Contains(pcbnew.B_Cu):
+                yield p.GetNetname(), f"{fp.GetReference()} pad {p.GetNumber()}", [pad_box(p)]
+    for t in board.GetTracks():
+        b = t.GetBoundingBox()
+        yield t.GetNetname(), "a via" if t.GetClass() == "PCB_VIA" else "a track", [(mm(b.GetLeft()), mm(b.GetTop()), mm(b.GetRight()), mm(b.GetBottom()))]
+    for z in board.Zones():
+        if z.GetIsRuleArea():
+            continue
+        for lid in z.GetLayerSet().CuStack():
+            polys = z.GetFilledPolysList(lid)
+            for i in range(polys.OutlineCount()):
+                chain = polys.Outline(i)
+                pts = [(mm(chain.CPoint(k).x), mm(chain.CPoint(k).y)) for k in range(chain.PointCount())]
+                yield z.GetNetname(), f"copper area on {board.GetLayerName(lid)}", [(x, y, x, y) for x, y in pts]
+
+
+wrong, pieces = [], 0
+for net, what, boxes in boxes_of_copper():
+    # a pin joined to nothing (its net is "unconnected-...") belongs to the side its part stands on
+    far = L.is_far(net) or ((not net or net.startswith("unconnected-")) and in_far(boxes[0][0], boxes[0][1]))
+    pieces += 1
+    for x0, y0, x1, y1 in boxes:
+        if (far and (x1 > gx0 + 0.001 or y0 < gy1 - 0.001)) or (not far and x0 < gx1 - 0.001 and y1 > gy0 + 0.001):
+            wrong.append(f"{net or 'no net'} {what} at ({x0:.1f}, {y0:.1f})")
+            break
+gap = min(gx1 - gx0, gy1 - gy0)
+report(not wrong and gap >= GAP_LEAST, f"{pieces} pieces of copper looked at (pads, tracks, vias, and every corner of every filled area): {len(wrong)} in the gap or on the wrong side of it {wrong[:6] if wrong else ''}; the gap is {gap:.1f} mm of bare board on every layer "
+       f"(asked: {GAP_LEAST}, the channel board's figure)")
+iso = fp_of(REF[("can", "the isolator")])
+far_pads = [pad_box(p) for p in iso.Pads() if L.is_far(p.GetNetname()) or p.GetNumber() in [str(i) for i in range(1, 9)]]
+near_pads = [pad_box(p) for p in iso.Pads() if p.GetNumber() in [str(i) for i in range(9, 17)]]
+pad_gap = min(f[1] for f in far_pads) - max(q[3] for q in near_pads) if far_pads[0][1] > near_pads[0][1] else min(q[1] for q in near_pads) - max(f[3] for f in far_pads)
+report(abs(pad_gap - 7.3) < 0.06, f"the isolator's own pads are {pad_gap:.2f} mm apart across the part (TI's land pattern: 7.3, SLLSER1H p47; the package itself gives more than 8 mm, p9)")
+print("        So the board's figure is the 3 mm gap, not the part's 8 mm: the same as the channel board, and a recorded finding there. Not covered: what voltage 3 mm")
+print("        of board surface is good for (no standard was read), and the connectors' shells and the cable.")
+
+# ------------------------------------------------------------------------------------------------ 6. driver capacitors
+print("6. The gate drivers' capacitors (TI SLVSDY6A p67 tables 21 and 22 name them; p78 asks 'as near to the pin as possible' and gives no figure)")
+names = {}
+for row in csv.reader(line for line in open(L.CHANNEL / "pins" / "DRV8353RS.csv") if not line.startswith("#")):
+    names.setdefault(row[1], []).append(row[0])
+ground_vias = [v.GetPosition() for v in VIAS if v.GetNetname() == "GND"]
+for n in circuit.CHANNELS:
+    chip_ref = REF[(f"driver{n}", f"gate driver, motor {n}")]
+    chip = fp_of(chip_ref)
+    chip_nets = next(nets for _, r, _, _, _, nets, _, _ in circuit.PARTS if r == chip_ref)
+    far, lines = [], []
+    for name, pins in drivercaps.WANTED.items():
+        found = [(r, nets) for g, r, _, _, _, nets, _, note in circuit.PARTS if g == f"driver{n}" and r.startswith("C") and note.split(",")[0] == name]
+        pin_nets = [chip_nets[names[p][0]] for p in pins]
+        if len(found) != 1 or sorted(found[0][1].values()) != sorted(pin_nets):
+            report(False, f"motor {n}, {name}: circuit.py should have one capacitor with this note across {pins} = {pin_nets}; found {found}")
+            continue
+        cap = fp_of(found[0][0])
+        ends = []
+        for pin, net in zip(pins, pin_nets):
+            pad = next(p for p in cap.Pads() if p.GetNetname() == net)
+            if net == "GND":
+                dist = min((math.hypot(mm(pad.GetPosition().x - v.x), mm(pad.GetPosition().y - v.y)) for v in ground_vias), default=999.0)
+                ends.append((pin, dist, MAX_CAP_TO_VIA))
+            else:
+                reach = drivercaps.copper_distances(board, net, (mm(pad.GetPosition().x), mm(pad.GetPosition().y)))
+                targets = [(mm(p.GetPosition().x), mm(p.GetPosition().y)) for p in chip.Pads() if p.GetNumber() in names[pin]]
+                ends.append((pin, min((reach.get(("F.Cu", t), 999.0) for t in targets), default=999.0), MAX_TO_CAP))
+        if any(dist > limit for _, dist, limit in ends):
+            far.append(name)
+        lines.append(f"{name} {found[0][0]} " + "/".join(f"{pin} {dist:.1f}" for pin, dist, _ in ends))
+    text = (f"motor {n}: {len(lines)} capacitors, {len(far)} beyond {MAX_TO_CAP} mm of copper to their pin or {MAX_CAP_TO_VIA} mm on to a ground via ({' '.join(far) or 'none'}): " + "; ".join(lines))
+    if far and far == KNOWN_FAR_DRIVER_CAPS:
+        still_open(text + ". THE SAME SEVEN AS ON THE CHANNEL BOARD (its check.py, KNOWN_FAR_DRIVER_CAPS): the driver and its capacitors stand here as they do there")
+        continue
+    report(not far, f"motor {n}: {len(lines)} capacitors, {len(far)} beyond {MAX_TO_CAP} mm of copper to their pin or {MAX_CAP_TO_VIA} mm on to a ground via ({' '.join(far) or 'none'}): " + "; ".join(lines))
+print("        mm from the capacitor's pad along the copper to the named pin, or for a ground end straight to the nearest ground via. 999: no copper joins them yet.")
+print("6b. Every other chip's own capacitors: distance from the capacitor's supply pad to the chip's supply pin")
+# UNTIL 2026-12-10 THIS FILE SAID these were "placed against the pin" AND MEASURED NOTHING. That was wrong: the pin review
+# (../reviews/pins-2026-12-10.md) found capacitors 5 to 40 mm from their chips. Which capacitor is which chip's:
+# layout.py's decoupling() (the rule is written there). The limit is a design decision: no datasheet was read for a figure.
+MAX_DECOUPLING = 3.0        # mm, pad centre to pad centre, in a straight line
+pairs = L.decoupling()
+MAX_SECOND = 7.0            # mm: a further capacitor on a pin that already has one within MAX_DECOUPLING stands behind it (design decision)
+far_caps, by_pin = [], {}
+for cap, chip, pin, rail in pairs:
+    a = next(p for p in fp_of(cap).Pads() if p.GetNetname() == rail).GetPosition()
+    b = next(p for p in fp_of(chip).Pads() if p.GetNumber() == pin).GetPosition()
+    by_pin.setdefault((chip, pin), []).append((math.hypot(mm(a.x - b.x), mm(a.y - b.y)), cap))
+for (chip, pin), found in sorted(by_pin.items()):
+    for k, (dist, cap) in enumerate(sorted(found)):
+        if dist > (MAX_DECOUPLING if k == 0 else MAX_SECOND):
+            far_caps.append(f"{cap} {dist:.1f} mm from {chip} pin {pin} ({NOTE[chip][1][:28]})")
+report(pairs and not far_caps, f"{len(pairs)} capacitors paired with {len(by_pin)} supply pins by layout.py's rule: {len(far_caps)} too far (the nearest on each pin within {MAX_DECOUPLING} mm, "
+       f"any further one on the same pin within {MAX_SECOND} mm)" + (": " + "; ".join(far_caps) if far_caps else ""))
+with_cap = {(chip, pin) for _, chip, pin, _ in pairs}
+marked = L.supply_pins()
+bare = sorted(f"{ref} pin {p} on {n}" for g, ref, _, value, _, nets, _, _ in circuit.PARTS if ref.startswith("U") and not value.startswith("DRV8353")
+              for p, n in nets.items() if n in L.RAILS and p in marked.get(ref, ()) and (ref, p) not in with_cap)
+print(f"        supply pins (as KiCad's symbols mark them) with no capacitor paired by that rule: {len(bare)}" + (": " + "; ".join(bare) if bare else ""))
+print("        Not covered: a straight line is not the copper's length, and the ground end's way back; that the rule pairs as the designer meant (it reads")
+print("        circuit.py's order); the regulators' other parts (boot capacitor, feedback divider, timing resistor), which have no check at all.")
+
+# ------------------------------------------------------------------------------------------------ 7. KiCad's rule check
+print("7. KiCad's rule check, with schematic parity")
+with tempfile.TemporaryDirectory() as work:
+    out = pathlib.Path(work) / "drc.json"
+    run = subprocess.run(["kicad-cli", "pcb", "drc", "--schematic-parity", "--severity-all", "--format", "json", "-o", str(out), str(BOARD)], capture_output=True, text=True, timeout=900)
+    drc = json.loads(out.read_text())
+
+
+def by_kind(rows, severity):
+    count = {}
+    for v in rows:
+        if v["severity"] == severity:
+            count[v["type"]] = count.get(v["type"], 0) + 1
+    return dict(sorted(count.items()))
+
+
+errors, warnings = by_kind(drc["violations"], "error"), by_kind(drc["violations"], "warning")
+report(not errors, f"rule check errors: {sum(errors.values())} {errors or ''}")
+print(f"        warnings (not failures): {sum(warnings.values())} {warnings}")
+parity = drc.get("schematic_parity", [])
+report(not parity, f"schematic parity: {len(parity)} differences between the board and kicad/dual.kicad_sch" + (": " + "; ".join(v["description"][:60] for v in parity[:5]) if parity else ""))
+left = {}
+for v in drc["unconnected_items"]:
+    for net in set(re.findall(r"\[(.+?)\]", " ".join(i["description"] for i in v["items"]))):
+        left[net] = left.get(net, 0) + 1
+safety = sorted(n for n in left if L.matches(n, L.SAFETY_NETS) or L.is_hv(n))
+report(not drc["unconnected_items"], f"unrouted connections: {len(drc['unconnected_items'])} on {len(left)} nets")
+if left:
+    print(f"        of them on nets a stop or battery voltage runs on ({len(safety)}): " + (", ".join(f"{n} ({left[n]})" for n in safety) or "none"))
+    print("        the others: " + ", ".join(f"{n} ({left[n]})" for n in sorted(left) if n not in safety))
+print("        Not covered by KiCad's check: anything electrical (current, heat, timing), and whether a board maker can build it.")
+
+print()
+print(f"{len(opened)} OPEN item(s):")
+for text in opened:
+    print("  - " + text[:160] + ("..." if len(text) > 160 else ""))
+print("LAYOUT: " + ("every check passes" if ok else "AT LEAST ONE CHECK FAILS") + (f", {len(opened)} open" if opened else ""))
+sys.exit(0 if ok else 1)

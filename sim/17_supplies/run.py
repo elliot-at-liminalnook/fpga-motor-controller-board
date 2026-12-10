@@ -415,7 +415,7 @@ worst = {"12 V": (VOUT12 * (A_VREF - 0.019) / A_VREF * 0.98, v12_hand * (A_VREF 
          "3.3 V": (VOUT33 * 0.588 / 0.6 * 0.98, VOUT33 * 0.612 / 0.6 * 1.02)}
 note("with each chip's reference at its limits (BK12 p5, BK5 p6, BK3 p4) and two 1 % resistors: " + "; ".join(f"{k} {lo:.2f} to {hi:.2f} V" for k, (lo, hi) in worst.items()))
 report(worst["5 V"][0] >= 4.5 and worst["5 V"][1] <= 5.5 and worst["3.3 V"][0] >= 3.0 and worst["3.3 V"][1] <= 3.6 and worst["12 V"][1] < 30,
-       "those ranges are inside what each rail's loads accept: 4.5 to 5.5 V on the 5 V rail (the module wants 3.6 to 5.5 V, Sipeed's specification 1.2; the encoder switch 2.5 to 6.5 V, "
+       "those ranges are inside what each rail's loads accept: 4.5 to 5.5 V on the 5 V rail (the module wants 3.6 to 5.5 V, Sipeed's specification 1.4, Working Conditions; the encoder switch 2.5 to 6.5 V, "
        "TPS2553 p5; the 3.3 V regulator 2.5 to 5.5 V, BK3 p4), 3.0 to 3.6 V on the 3.3 V rail (the logic gates and the receivers), under 30 V into the 5 V regulator (BK5 p6)")
 
 # ================================================================ 3. coil currents
@@ -614,10 +614,17 @@ vin_50ns = RON / 1e3 / (A_TON_MIN * 1e6 * 2.5)
 report(ton_top > 5 * A_TON_MIN and FSW12 < 1e6 and VBAT[-1] < 100,
        f"shortest on-time: at {VBAT[-1]} V (the over-voltage trip at its latest) it is {RON / 1e3:.0f} / (2.5 x {VBAT[-1]}) = {ton_top * 1e9:.0f} ns, {ton_top / A_TON_MIN:.0f} times the chip's {A_TON_MIN * 1e9:.0f} ns "
        f"least (BK12 p4, p12 eq. 11); it would reach 50 ns only at {vin_50ns:.0f} V, far over the chip's own 100 V. {FSW12 / 1e3:.0f} kHz is under its 1 MHz (p12)")
-low = v12_hand / (1 - 250e-9 * FSW12) + I12_WORST * (A_RHS + DCR12)
-report(low < VBAT[0] / 2, f"low end, by hand only: the chip must be off 250 ns in each cycle once on-times get long (BK12 p13), so it holds {v12_hand:.1f} V down to about "
-       f"{v12_hand:.1f} / (1 - 250 ns x {FSW12 / 1e3:.0f} kHz) + {I12_WORST:.2f} A x {A_RHS + DCR12:.2f} ohm = {low:.1f} V on the bus; the 5 V rail then holds further, to a 12 V rail of about 5.5 V. "
-       f"{VBAT[0]:.0f} V, the battery taken as empty, is far above both. (36 V is this project's assumption for \"empty\": features.md gives no lowest voltage.)")
+# BK12 p13: the minimum off-time is 50 ns TYPICAL, forced to 250 ns only while the on-time is under 300 ns. Near
+# dropout the on-time is microseconds, so 50 ns applies; no maximum is given (pp. 4 to 6 have no off-time row), so the
+# check takes five times it, 250 ns, as an ALLOWANCE.
+TOFF_ALLOW = 250e-9
+low_typ = v12_hand / (1 - A_TOFF * FSW12) + I12_WORST * (A_RHS + DCR12)
+low = v12_hand / (1 - TOFF_ALLOW * FSW12) + I12_WORST * (A_RHS + DCR12)
+ton_low = RON / 1e3 / (low * 2.5) * 1e-6
+report(low < VBAT[0] / 2 and ton_low > 300e-9, f"low end, by hand only: each cycle the chip must be off at least {A_TOFF * 1e9:.0f} ns, typical (BK12 p13; 250 ns only while the on-time is "
+       f"under 300 ns, and here it is {ton_low * 1e6:.1f} us). That holds {v12_hand:.1f} V down to {v12_hand:.1f} / (1 - {A_TOFF * 1e9:.0f} ns x {FSW12 / 1e3:.0f} kHz) + {I12_WORST:.2f} A x "
+       f"{A_RHS + DCR12:.2f} ohm = {low_typ:.1f} V on the bus. No maximum off-time is given, so the check takes {TOFF_ALLOW * 1e9:.0f} ns (ALLOWANCE): {low:.1f} V. The 5 V rail then holds further, "
+       f"to a 12 V rail of about 5.5 V. {VBAT[0]:.0f} V, the battery taken as empty, is far above both. (36 V is this project's assumption for \"empty\": features.md gives no lowest voltage.)")
 
 # ================================================================ 9. heat, by hand
 print(f"9. Heat in each regulator at the worst load, by hand (ambient taken as {T_AMBIENT:.0f} C: an allowance)")

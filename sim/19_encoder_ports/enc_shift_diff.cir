@@ -1,7 +1,7 @@
 * Lesson 19, shift_diff: written by run.py, do not edit
 .options method=gear reltol=1e-3
 V33 v33 0 3.3
-Rap v33 ap 4700.0
+Rap v33 ap 2200.0
 Rau v33 an 4700.0
 Ral an 0 4700.0
 Rat ap atc 120.0

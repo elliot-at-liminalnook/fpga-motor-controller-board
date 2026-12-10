@@ -1,28 +1,28 @@
 * Lesson 19, oc_slow: written by run.py, do not edit
 .options method=gear reltol=1e-3
 V33 v33 0 3.3
-Rap v33 ap 4700.0
+Rap v33 ap 2200.0
 Rau v33 an 4700.0
 Ral an 0 4700.0
 Bay ayt 0 V = (v(ap) - v(an)) > 0.2 ? 1 : ((v(ap) - v(an)) < -0.2 ? 0 : (v(ay) > 0.5 ? 1 : 0))
 Ray ayt ay 100
 Cay ay 0 5p ic=1
 Ca ap 0 2e-10
-Vad ad 0 PULSE(1 0 1.992881404794194e-06 1n 1n 1.992881404794194e-06 3.985762809588388e-06)
+Vad ad 0 PULSE(1 0 9.649387824462607e-07 1n 1n 9.649387824462607e-07 1.9298775648925214e-06)
 Sa ap 0 ad 0 OC
-Rbp v33 bp 4700.0
+Rbp v33 bp 2200.0
 Rbu v33 bn 4700.0
 Rbl bn 0 4700.0
 Bby byt 0 V = (v(bp) - v(bn)) > 0.2 ? 1 : ((v(bp) - v(bn)) < -0.2 ? 0 : (v(by) > 0.5 ? 1 : 0))
 Rby byt by 100
 Cby by 0 5p ic=1
 Cb bp 0 2e-10
-Vbd bd 0 PULSE(1 0 2.989322107191291e-06 1n 1n 1.992881404794194e-06 3.985762809588388e-06)
+Vbd bd 0 PULSE(1 0 1.447408173669391e-06 1n 1n 9.649387824462607e-07 1.9298775648925214e-06)
 Sb bp 0 bd 0 OC
 .model OC SW(vt=0.5 vh=0.1 ron=10.0 roff=1g)
 .ic v(ap)=0 v(bp)=0
 .control
-tran 1.992881404794194e-09 1.5943051238353553e-05 0 1.992881404794194e-09 uic
+tran 9.649387824462606e-10 7.719510259570086e-06 0 9.649387824462606e-10 uic
 set filetype=binary
 write oc_slow.raw v(ap) v(ay) v(by)
 .endc

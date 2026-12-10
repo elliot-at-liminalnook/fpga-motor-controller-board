@@ -1066,6 +1066,13 @@ copper, 7.2 mm across.
     30,000 before tonight. `fit.py` passes; it is not in `make check` (it needs yosys from `~/.local/opt`).
   - **Not covered:** place and route, and timing at 36 MHz. nextpnr for the GW5A is not on this machine.
     2 % to spare is thin: placing and routing may need more, and any new feature must pay for itself.
+  - **Correction, 2026-12-10 (the claims audit, `reviews/claims-2026-12-10.md` 7):** the 98 % did not place. With
+    nextpnr 0.11.1 the design with its multipliers built from logic (21,200 places by `fit.py`'s later count) gave
+    "Unable to find legal placement". The five multipliers then moved into the part's multiplier blocks
+    (`fpga/dual/rtl/mul_dsp.v`), `fit.py` now counts with -noflatten against a limit of 18,000 (a design decision),
+    and `build.py` places, routes and times the design: 18,028 of 23,040 LUT4 (78 %), 65.7 MHz possible against the
+    36 MHz needed (its report of 13:48). The room left is at most some 1,300 places (`fpga/dual/fit.py`). The text
+    above is kept as the record of that evening.
   - **Ways left, not taken tonight:** use the multiplier blocks (needs Gowin's own primitives written by hand;
     whether the open tools place them for the GW5A was not confirmed); share the current loop's multiplier
     between the two channels (they run at the same moments, so it would need the second channel delayed by half a
@@ -1162,6 +1169,10 @@ a. **The battery fuse is 100 A, not the old board's 50 A.** Bel Fuse 0ACH-K100, 
    battery-current limit in the FPGA would have to be set under that, or the fuse question reopened (one fuse per
    channel needs the bus split in two). And a dead short at a 0.05 Ω battery is 1008 A against the 1000 A it can
    break.
+   **Correction, 2026-12-10 (the claims audit, 9):** "two take about 95 A" is 2 × 47 A by hand, not simulated.
+   Lesson 15 ran two channels only at 30 A + 60 A (61.7 A from the battery). A real 60 A + 60 A run would also see
+   about 4.75 V more drop in the 0.05 Ω battery, which lowers the corner. `dual/check.py` part 9 still calls the
+   95 A "simulated"; that wording is for its owner to change.
 
 b. **No switch on the board.** The owner's row says "fuse and a plain switch on the battery lead". No switch that
    solders to a board breaks 100 A at 50 V DC, so "on the lead" is taken literally: a battery isolator on the
@@ -1253,6 +1264,9 @@ c. **The stop wire's Zener is replaced by a diode up to the far side's 5 V (onse
    end must drive the stop wire to the cable's 5 V, not to 3.3 V; and 24 V on the stop wire with the cable's 5 V
    absent powers the far side and reads "run". **Alternative:** a 3.3 V regulator and Zener on the far side;
    more parts.
+   **Correction, 2026-12-10 (the claims audit, 10):** "1.17 V at most" is the figure with nominal resistors. With
+   each resistor 1 % the wrong way it is 1.19 V (`dual/check.py`, and the comment in `dual/circuit.py`); for the
+   24 V wrong plug, 5.18 V rather than 5.10 V. Both stay well under their limits (1.7 V and 6 V); nothing changes.
 
 d. **Each encoder pair's 120 Ω has a 4.7 nF capacitor in series.** **Why:** with nothing plugged in and the
    jumpers made, the plain 120 Ω left 28 mV between the receiver's inputs, where it needs 200 mV: three signals
@@ -1268,6 +1282,9 @@ e. **0.27 Ω between each encoder supply switch and its connector** (Bourns CRL1
    at the limit (4.78 V left of an exact 5 V). **Not proven:** that the resistor survives that 2 µs pulse; its
    datasheet gives no pulse curve. **Alternative:** more capacitance on the 5 V rail (about 300 µF for the same
    dip), or a ferrite bead, whose behaviour at 14 A is not in any datasheet read.
+   **Correction, 2026-12-10 (lesson 19 re-checked; entry 42 s):** "4.78 V" used the switch's and the resistor's
+   figures at 25 °C. From −40 to 125 °C (switch 135 mΩ, LIM p6; resistor 0.278 Ω, CRL p1) it is 4.748 V at the
+   610 mA limit, 2 mV under the 4.75 V asked, before the 5 V regulator's own tolerance. Left OPEN for the owner.
 
 f. **Protection diodes on the encoder connector's thermistor and 5 V pins; none on its six signal wires.** One
    TI TPD4E1U06 a port (the old board's part), two of its four diodes used, two tied to ground. **Why none on
@@ -1301,3 +1318,123 @@ errors.
 isolator's band read to the letter; a 24 V wrong plug with no 5 V reads "run"; the stop wire needs 5 V drive;
 no diode on the encoder's signal wires (f).
 
+
+## 41. The two-channel schematic after the independent audit: Claude's choices, for the owner to confirm (2026-12-10)
+
+**What to take away:** the audit (`reviews/audit-2026-12-10.md`) found faults in the circuit that the checks had
+passed. Each one was first written as a check that failed, then fixed or written down as open. Two things the
+board cannot do for itself are now stated as limits the FPGA must keep, and two as parts the builder must add.
+The numbers in [ ] are the audit's.
+
+| | Choice | Why | Alternative | Cost |
+|---|---|---|---|---|
+| a | [0, 7] `SYS_OK` goes to the FPGA through 1 kΩ: net `SYS_OK_R`, socket J1 pin 18, ball G8, port `sys_ok` (high = the board lets the bridges run) | The FPGA kept driving a bridge the stop line or watchdog had cut; its sums ran to full voltage and the motor was hit with that when the stop was released | Each channel's own ENABLE (the audit's preference): channel 1's connector has no free pin without a start-up job. `RUN` and `WDT_OK` on a pin each: one more pin | One resistor (R158), one module pin. The FPGA's side is not done here |
+| b | [2] A fuse at the battery's terminals is REQUIRED, off the board. The on-board fuse stays, as a backup | A battery that meets `features.md` (0.05 Ω or less) gives 1206 A or more at 60.3 V; the fuse breaks 1000 A | A fuse with a higher breaking rating on the board (none read); a least loop resistance (conflicts with the battery row) | No part. Not checked by anything: an OPEN line |
+| c | [1] The six encoder end-resistor jumpers are OPEN as delivered (JP1 to JP6: symbol and footprint changed) | With the 4.7 nF of decision 40, a single-ended encoder on a made jumper read by hand and lost counts at speed: edges 4.8 and 13.8 µs late (the audit said the plain 120 Ω gave +0.24 V before; it was +0.16 V) | Keep them made and detect it in the FPGA | A differential encoder's builder must bridge three jumpers; the board should print "BRIDGE FOR DIFFERENTIAL" (layout) |
+| d | [12, 20] Nothing is added to hold the bus. Written as a limit for the FPGA: back-EMF under 58 V line to line at the peak (√3 × flux × electrical speed; 15,660 rpm for lesson 15's motor) | With a bridge off and the battery's path open the MOSFETs' diodes charge the bus to the motor's voltage. The only part that would hold it is a brake resistor, which the owner cut. 58 V is the surge diode's stand-off: 64.4 V (it may conduct steadily; a 5 W part) is 17,390 rpm, 80 V is 21,600 rpm | A brake resistor and its switch (the old board's); dropping the surge diode (the next limit is then the 80 V parts) | None on the board. Speed above 1.18 × base is given up unless a clamp is added. A motor driven from outside is not covered. "A surge diode fails short" is not in Vishay's datasheet: unverified |
+| e | [15] Pre-charge is REQUIRED, off the board: 1 Ω or more before the main contact closes | The gate driver's VDRAIN pin allows 2 V/µs (DRV8353 p10). The project's own battery and lead give 0.67 V/µs; 5 to 10 mΩ on a short lead gives up to 3.6 V/µs and rings the bus to 103 V | A least source resistance; a pre-charge circuit on the board (`questions.md` 25) | No part. Not checked by anything: an OPEN line. No filter was put on VDRAIN (the audit's verifier: it is the charge pump's reference) |
+| f | [16] Each current comparator has its own fixed 1 kΩ and 1 nF from the amplifier's output (`M<n>_TRIP_x`) | The trip read the converter's filter, which the FPGA can switch to 16 nF: 11 µs late instead of 0.7 µs | Forbid the slow setting while running (depends on the FPGA) | 12 parts (R146 to R148, C162 to C164; R152 to R154, C166 to C168) |
+| g | [17] Phase filter rewired with the same three parts: switch between signal and capacitor, capacitor to ground, 100 kΩ across the switch | The switch's pin was taken to −2.1 V each cycle; its diode conducted and bent the fast reading | Leave it and document | None. The 100 kΩ still loads the fast reading by about 3 % |
+| h | [18] The 3.3 V regulator's power-good pin holds `RUN` low: NOR gate → `RUN_NOR` → 10 kΩ (R159) → `RUN`, PG on `RUN` | With 3.3 V between 1.7 and 2.25 V the isolator's outputs are undetermined and every gate after it works | The audit's own fix, PG on the watchdog's CLR pin: `sim/14_closed_loop/netlist.py` stops unless CLR is on 3.3 V, and CLR rising can start one 1 ms pulse | One resistor. PG's low level is given at 5 V input only |
+| i | [19] Every capacitor of 1 µF or more, and both boot capacitors, name voltage and kind; the 5 V output is 2 × 22 µF 25 V X7R (C150, C151) | TI's figures are effective ones; a boot capacitor "must" be 16 V or more | — | Value strings only. OPEN: no maker's curve could be downloaded; with half the printed value a short that the switch answers in 5 µs takes the rail to 3.1 V. Two more 22 µF were tried and taken out: lesson 17 then disagreed with its hand figure. CVM2 (10 µF 100 V) has no kind: none was found |
+| j | [28, 31] The over-voltage comparator has its own divider, 41.2 k + 41.2 k over 3.3 k with 1 nF (`M<n>_OV_SENSE`, 3.2 µs); those and the 10 k / 23.7 k are 0.1 % parts. The level is worked from the parts, no longer typed | It watched the converter's reading (317 µs): 8 to 14 V late on a rising bus. With 1 % parts the level's top, 64.5 V, was over the surge diode's 64.4 V. Now 58.2 to 63.1 V | 23.2 kΩ at 1 % (top 64.1 V: 0.3 V of room); a smaller capacitor on the converter's divider | 8 parts (R149 to R151, C165; R155 to R157, C169), 0.7 mA more from the bus, five 0.1 % values a channel |
+| k | [14] No capacitor added. Written as a limit for the FPGA: about 35 A held in both motors | The cans carry 2.47 A each at 30 A and are rated 2.98 A (`sim/09_bus_capacitors/DUAL.md`) | More cans; half a period between the channels' PWM | None on the board. Panasonic's catalogue could not be downloaded: the rating is lesson 09's record |
+| l | [27] No change: both thermistors reach a converter (motor: converter 2 channel 3; MOSFETs: converter 1 channel 4) | The audit asked whether anything reads the motor's. The board does; the FPGA does not yet | The encoder supply's FAULT pin to the FPGA: channel 1 has no free pin | — |
+
+**The checks as they failed first** (`dual/check.py` part 13, run on the circuit as committed):
+
+    FAIL  [0, 7] SYS_OK (the watchdog is fed AND the stop line says run AND the 3.3 V rail is good) reaches one FPGA pin through a series resistor, as the port sys_ok: IT REACHES NONE: the FPGA cannot tell that the bridges are cut. NOT covered: what the FPGA does  ...
+    FAIL  [1] the six end-resistor jumpers are OPEN as delivered (a differential encoder's builder bridges them): [('Jumper:SolderJumper_2_Bridged', 'Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm')]. With a jumper MADE and a single-ended 0 to 5 V encoder, the  ...
+    FAIL  [2] a short on the board, fed by a battery that meets features.md (0.05 ohm or less) at 60.3 V, is 1206 A OR MORE; the on-board fuse can break 1000 A (Bel p1). It is OVER the fuse's breaking limit for every such battery, so a fuse at the battery is neede ...
+    FAIL  [12, 20] with the bridge off and the battery's path open (its own protection, the fuse, the plug) the MOSFETs' diodes charge the bus to the motor's own line-to-line peak voltage, sqrt(3) x flux x electrical speed. NO PART ON THIS BOARD LIMITS THAT (no br ...
+    FAIL  [14] the twelve bulk capacitors carry 2.47 A rms each with both motors at 30 A and are rated 2.98 A (sim/09_bus_capacitors/DUAL.md): by that sum they allow 36 A held in both motors, NOT the 60 A that MOSFET heat allows or the 70 A the FPGA's limit resets ...
+    FAIL  [15] the same at 60.3 V for batteries and leads of 5 to 50 milliohm and 0.1 to 1 uH (features.md allows any resistance under 0.05 ohm): up to 3.56 V/us and a bus peak of 103 V (before the surge diode), against 2.0 V/us and the 80 V parts. PLUGGING IN WIT ...
+    FAIL  [16] no trip comparator input is on a net that a filter switch (SN74LVC1G66) touches: each has its own fixed filter from the amplifier's output. IT IS NOT SO: ['M1_CURR_A', 'M1_CURR_B', 'M1_CURR_C', 'M2_CURR_A', 'M2_CURR_B', 'M2_CURR_C'] are behind the s ...
+    FAIL  [17] no capacitor stands IN SERIES between a signal and a filter switch's pin (each switched capacitor has its far end on ground), so every switch pin stays between 0 V and the signal: the rating is -0.5 V to VCC + 0.5 V (SN74LVC1G66 p5). NOT SO: 6 capac ...
+    FAIL  [18] with the battery side's 3.3 V between 1.7 and 2.25 V the isolator's two outputs may be anything, and the gates after it work from 1.65 V: RUN is held LOW all the same, by the 3.3 V regulator's power-good output: IT IS NOT. PG is open and RUN can be  ...
+    FAIL  [19] every capacitor of 1 uF or more, and each regulator's boot capacitor, names its voltage and its kind of ceramic in its value. NOT SO, 18 kinds of part: [('100n', '5 V regulator boot capacitor'), ('10u 100V', 'CVM2'), ('10u 10V', 'encoder supply outp ...
+    FAIL  [19] the 5 V rail with HALF its printed capacitance (an allowance for what voltage takes away): 29.5 uF of 59; TI asks for 10 uF at the least and 20 uF typical, effective (TPS62933 p32). A dead short at an encoder plug then takes 0.87 V in 2 us and 1.90  ...
+    FAIL  [27] each motor's thermistor wire (encoder plug, pin 9) reaches a converter input through its pull-up and 1 kohm: ('U12', 'AIN3'); the MOSFETs' thermistor: ('U11', 'AIN4'). An unplugged cable reads the rail (full scale), a shorted one 0 V. ON THE BOARD I ...
+    FAIL  [28] the over-voltage trip, from the parts drawn (41.2k + 41.2k over 3.3k; 10k over 23.7k; the rail's own 453k over 100k on 0.6 V): 60.6 V, and between 59.3 and 61.9 V with each resistor at its stated tolerance, the regulator's reference 0.588 to 0.612 V ...
+    FAIL  [28] the same sum refuses a changed divider (27 kohm in place of 23.7k): 64.4 V at the highest ...
+    FAIL  [31] the over-voltage comparator watches M1_VBUS_SENSE, a divider of its own: (82.4k and 3.3k in parallel) x 100 nF = 317.3 us. With no battery to take it the bus can rise at 84 V/ms (lesson 13 on this board, case C), which that filter turns into at most ...
+
+**Not done:** lesson 13's own two-channel run (`sim/13_overvoltage_ladder/dual.py`) is another's and was not re-run
+here; lesson 18 does not simulate the power-good path (worked by hand in `check.py`); no simulation of the plug-in
+edge beyond the time-step sum in `check.py`.
+
+**Corrections, 2026-12-10 (the claims audit, `reviews/claims-2026-12-10.md`; the rows above are kept as written):**
+
+- **Row e.** Two different cases were joined. On a short lead (0.1 µH) 5 mΩ gives the fastest rise, 3.56 V/µs, and
+  peaks at 80 V. On the project's own 0.37 µH lead, 5 mΩ gives 2.23 V/µs and 95 V. The 103 V peak is a 1 µH lead,
+  which rises more slowly (1.49 V/µs). The decision stands: 0.1 µH already passes the 2 V/µs. `dual/check.py`'s
+  summary line and the pre-charge text in `dual/circuit.py` join the cases the same way; for their owners to change.
+- **Row i.** The reason given for taking the two extra 22 µF out is not sound. Lesson 17's hand figure for the 5 V
+  dip holds the loop's crossover at TI's 49.4 kHz, but the crossover falls as 44 µF / C5 (the model's gain is set
+  from TI's 44 µF, `sim/17_supplies/run.py`). With the crossover following the capacitance, the hand figure is
+  about 82 mV whatever C5 is, and both 59 µF (62 mV simulated) and 103 µF (54 mV) are inside the 40 % tolerance.
+  The audit's verifier estimates that the two capacitors would have closed the OPEN item (the rail about 3.8 V,
+  not 3.1 V, in the 5 µs short); not run. Putting them back changes the parts: the owner's call. The hand figure
+  in `sim/17_supplies/run.py` is another's file and is not changed here.
+- **Row k.** Panasonic's catalogue and the ZSU sheet have since been read (`datasheet-log.md`, "The bulk
+  capacitors: Panasonic's two files"): 3,500 mA at 100 kHz and 125 °C, × 0.85 at the PWM frequency, is 2.98 A,
+  as lesson 09 had it.
+
+## 42. The two-channel schematic after the re-checks of 2026-12-10: Claude's choices, for the owner to confirm (2026-12-10)
+
+**What to take away:** five reviews of 2026-12-10 (the lessons re-run on the two-channel board; the bill of
+materials; `reviews/footprints-2026-12-10.md`; `reviews/claims-2026-12-10.md` findings 35 to 39;
+`reviews/pins-2026-12-10.md`; and lesson 19 re-run) found faults the checks had passed. Each was first written as a
+check in `dual/check.py` or `dual/bom.py` that failed on the board as it was, then fixed, or written into
+`circuit.OPEN` with its numbers for the owner. A check that prints **OPEN** passes only while that entry exists;
+take the entry out and it fails. Reference designators are unchanged.
+
+**Skipped, because entry 41 already did them:** lesson 03's two faults with the phase filter (41 g; the switch pin
+leaving the rails) and the late over-voltage trip of lessons 04 and 13 (41 j).
+
+| | Choice | Why | Alternative | Cost |
+|---|---|---|---|---|
+| a | VGLS capacitors C16, C75 `1u 25V X7R` (were 16 V); DVDD capacitors C18, C77 `1u 10V X7R` (were 6.3 V) | VGLS reaches 16 V (DRV8353 p12): × 1.2 = 19.2 V. DVDD reaches 5.25 V: × 1.2 = 6.3 V, which a 6.3 V part only equals | TI's own "16-V" and "6.3-V" (p12's notes) | None in area: 0603 kept. Whether 1 µF 25 V X7R is made in 0603 was NOT read |
+| b | R104, the 120 Ω CAN end resistor, from 0603 to 1206 | 3 V across it 5/6 of the time is 62.5 mW: over half the 0603's 100 mW (Vishay p2). The 1206's 0.25 W (p1): 25 % | Accept 62.5 % (inside the rating) | About 3 mm² of board. Footprint changed |
+| c | Every capacitor's value names its voltage and its kind: `100n 50V X7R` (71), `1n 50V C0G` (14), `100n 100V X7R`, `47n 100V X7R`, `470n 16V X7R`, `15n`, `33n`, `3.3n 50V X7R`, `56p`, `6.8p 50V C0G` | `bom.py` could not fail a capacitor whose voltage was not stated: 95 of 169 stated none. Each is now checked against its net's worst voltage. C0G at 1 nF and under, and for the regulator's feed-forward | State only what the check needs | Value strings only. CVM2 (10 µF 100 V) still names no kind: none was found |
+| d | The voltage margin is strict: the rating must be MORE than 1.2 × the worst voltage | "At least" let DVDD's 6.3 V pass at exactly 6.3 V | — | — |
+| e | Full maker's order codes: DRV8353RSRGZR, INA240A1PWR, SN74LVC1G66DBVR, ADS7038IRTER, ISO7763DWR, `0ACH-K100-TE 100A 72VDC`; the thermistor is TDK B57330V2103F260 | A family name cannot be bought or priced. Each code was read in the maker's packaging table (`datasheet-log.md`). IPB027N10N5 has no reel suffix in its datasheet: the sellers' ATMA1 is priced and marked unverified | — | The thermistor is priced by another maker's part (a stand-in) |
+| f | Lesson 03's keep-charged resistor across each phase-filter switch: 100 kΩ to 1 MΩ (six parts) | With the filter OUT the 100 kΩ took 3.08 % off the fast phase reading (asked under 1 %). With 1 MΩ and the switch's 1 µA hot leakage (SN74LVC1G66 p7) it is inside | Smaller filter capacitor | Value only |
+| g | The six motor pads and two battery pads take 6 mm² wire (`SolderWire-6sqmm_1x01_D3.5mm_OD7mm`; were 2.5 mm²) | 2.5 mm² is rated 32 A by Stäubli (p9), under the 35 A the board may hold. 6 mm² is 54 A (p11). `features.md` corrected | 4 mm², 42 A (p11) | Footprints of J1 to J6, J15, J16 changed: 7 mm pads, 3.5 mm holes. The pad plus the 0.6 mm gaps is under the 12 mm column pitch; the layout is another's and must follow |
+| h | The CAN END header's shorting link is a BOM line: Sullins SPC02SYAN (`circuit.LOOSE_PARTS`) | It is bought but not drawn, so nothing counted it (Sullins printed p129) | A solder jumper (not removable) | $0.10, a guess |
+| i | D3 (SMBJ5.0A) and D4 (SMBJ58A) drawn one-directional (`Device:D_Zener`), cathode on +5V_F and VBUS | They are one-directional parts (no CA suffix, Vishay p1). KiCad's `D_SMB` draws pad 1 as the cathode; `check.py` reads that from the footprint's drawing | — | Symbol only; footprint and pins unchanged |
+| j | No change to the programming header's ground: it is the battery's negative. Written OPEN | A programmer on a mains-earthed computer joins the battery's negative to earth | Isolate the programming port | An OPEN line |
+| k | Five checks that could not fail now can (claims 35 to 39): footprints compared against a fresh write in a temporary folder (35); the trip level reads the shunt and the amplifier's gain from the parts (36); the fuse, surge diode and bulk capacitance in `circuit.ENTRY` are compared with the parts drawn (37); the label rows of the load table are compared with the parts (38); no stray resistor on the module's start-up pins (39) | Each was shown to miss a planted fault before, and to catch it after | — | `footprints.py` takes an output folder |
+| l | Lessons 01 to 13's `dual.py` and lesson 20 match the new value strings (by prefix) | They looked parts up by the old names | — | No circuit change |
+| m | `bom.py`'s part and line counts are read from KiCad's netlist (429, 97) | The typed counts (407, 92) were stale | — | — |
+| n | The shunts at 76 A: OPEN for the owner. `bom.py` now derates the shunt with its terminal temperature | 6 W is at a 70 °C TERMINAL, falling to 0 at 170 °C (CSS2H p1 note 1, p3). At an ASSUMED 82 °C terminal (50 °C frame + 32 °C copper on phase B) it is 5.28 W, and 2.888 W is 54.7 %: over half. The half rule holds to 73.7 °C, the rating to 121.9 °C. 70 A holds the half rule to 88.3 °C | Wider copper at phase B's shunt; a 10 W shunt; a lower held current (35 A is already the bulk capacitors' limit) | An OPEN line |
+| o | The converter inputs while +3V3 starts: accepted, OPEN | 2.32 V behind 3.17 kΩ, one diode above an AVDD near 0 V: 0.54 mA, inside ADS7038's 10 mA a pin (p4 note 2), but over its AVDD + 0.3 V (p4) for a few ms. The 0.6 V diode drop is assumed: none is given | A low-leakage Schottky to +3V3_ADC | An OPEN line |
+| p | The CAN cable's 5 V and ground swapped: not survived, OPEN | The far side's rail sits one surge-diode drop below its ground. Vishay gives that drop only at 50 A (p2 note 6), so nothing keeps it above ISO7763's −0.5 V (p6) or TCAN1044A's −0.3 V (p4). The comment in `circuit.py` said the diode handled it | Reverse blocking on +5V_F | An OPEN line. The connector is keyed |
+| q | The six encoder + wire pull-ups 4.7 kΩ → 2.2 kΩ (lesson 19) | With unequal receiver inputs (4 k and 17 k or open, RX p5) 4.7 kΩ left the idle pair at +68 mV and −133 mV: undefined under 200 mV. With 2.2 kΩ the worst is +479 mV; lesson 19 passes all 22 lines | Keep 4.7 kΩ and state that matched inputs are assumed | 1.5 mA, not 0.7, into each wire an encoder pulls low |
+| r | RUN's slow edge into the may-run gate (U44): OPEN for the owner, not fixed | R159 (10 kΩ) into U44's 4 pF alone is 12.1 ns/V at the steepest, 22 to 31 ns/V with the track (the review), against SN74LVC1G08's 10 ns/V (p5). A Schmitt buffer (SN74LVC1G17) answers the edge, but its low threshold at 1.65 V can be 0.35 V (p6), under PG's 0.4 V (TLV62569 p4), which breaks audit 18's sum. A smaller resistor: PG's 1 mA needs 3.6 kΩ at least, still 12 ns/V over the 10 to 90 % swing | Accept the edge; the buffer with 18's sum redone; a may-run gate with Schmitt inputs and PG on its own input | An OPEN line. SYS_OK may chatter on a stop or run edge |
+| s | The encoder's 5 V at 610 mA: OPEN, no value picked | 4.748 V over −40 to 125 °C against 4.75 V, and with the 5 V regulator's tolerance no series resistor reaches 4.75 V (lesson 19) | 0.22 Ω with 4.75 V as typical only; a higher 5 V set point; a lower encoder current limit | An OPEN line. Decision 40 e corrected |
+
+**The checks as they failed first.** Kept in full in the run notes; the first line of each:
+
+    FAIL  1u 16V X7R  x2  16.0 V across (VGLS to GND); x 1.2 = 19.2 V; rated 16 V   <-- e.g. C16: needs 25 V           (a)
+    FAIL  1u 6.3V X7R x2   5.2 V across (DVDD to GND); x 1.2 =  6.3 V; rated 6.3 V  <-- e.g. C18: needs 10 V           (a, d)
+    FAIL  120  end-of-bus resistor  62.50 mW of 100 (62.5 %), 3.00 V                                                   (b)
+    FAIL  74 of 169 capacitors state their voltage in circuit.py                                                       (c)
+    FAIL  DRV8353RS x2 IS NOT A CODE READ FROM THE MAKER'S ORDERING TABLE (and six more)                               (e)
+    FAIL  [42 f] with the phase filter OUT, its keep-charged resistor (100k) takes 3.08 % off every phase voltage ...   (f)
+    FAIL  [42 g] the six motor pads (...SolderWire-2.5sqmm...) take a 2.5 mm2 wire, rated 32 A ... against the 35 A    (g)
+    FAIL  [42 i] the two surge diodes (D3 SMBJ5.0A, D4 SMBJ58A) are one-directional parts ...                           (i)
+    FAIL  [42 j] the programming header's ground is GND, the battery's negative ...                                     (j)
+    FAIL  CSS2H-2512R-L500F 0.5m 1% shunt A, motor 1 at 76 A  2888.00 mW of 5280 (54.7 %)                              (n)
+    FAIL  [42 o] bus up, +3V3 not yet: ... 0.54 mA into the pin ...                                                     (o)
+    FAIL  [42 p] the CAN cable's 5 V and ground swapped ...                                                             (p)
+    FAIL  motor 1: each of the three pairs ... (+ wire 2.2k up, - wire 4.7k up and down ...)                            (q)
+    FAIL  [42 r] RUN is driven through 10k ... 12.1 ns/V at its steepest, against the 10 ns/V ...                       (r)
+    FAIL  [42 s] an encoder drawing the switch's 610 mA at most gets 4.748 V ...                                        (s)
+
+For row k each planted fault (a fuse pad edited to 9.9 mm, a 1 mΩ shunt, an INA240A2, a 0ACH-K050, an SMBJ40A,
+47 µF bulk capacitors, an extra logic package, a 1.0 kΩ pull-down, a resistor from +3V3 to MOD_READY) was shown
+uncaught before and caught after, each in a copy of the project.
+
+**Not covered:** the shunt's real terminal temperature; the PG low level at 0.36 mA; whether the new footprints
+fit the layout (the layout is another's and now differs from the schematic on these parts).

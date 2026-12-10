@@ -142,3 +142,14 @@ resistance; each is still inside the tolerance it had.
 - Whether the FPGA module minds the order or speed its rails rise in.
 - 36 V as "battery empty" is an assumption: `board/features.md` gives no
   lowest voltage.
+
+## Changed on 2026-12-10, after the claims audit (findings 29 and 34)
+
+- **[29]** The low-end line said the 12 V regulator "must be off 250 ns in each cycle once on-times get long",
+  citing BK12 p13. The page says the reverse: the least off-time is 50 ns, typical, and is forced to 250 ns only
+  while the on-time is under 300 ns. Near the low end the on-time is 2.9 µs, so 50 ns applies, and the 12 V rail
+  holds down to about 13.0 V on the bus. The datasheet gives no maximum off-time, so the check now takes 250 ns
+  as a stated **allowance** (13.8 V, as before) and also asks that the on-time there is over 300 ns, which is the
+  condition the 50 ns needs. Still far under 18 V, half of 36 V. Still 32 PASS.
+- **[34]** The module's 3.6 V is cited to Sipeed's specification section 1.4, Working Conditions (it said 1.2,
+  Hardware Overview).

@@ -1,0 +1,15 @@
+* Lesson 13, two-channel board, stage 1: 5558 W of braking into the bus, no battery
+Bregen 0 bus I = 5558.078 / max(V(bus), 1)
+Cbulk bus nb 0.0012 ic=55.41496
+Resr nb 0 0.00125
+Rup bus sns 82400
+Rlo sns 0 3300
+Cf sns 0 1e-09 ic=2.133832
+Btvs bus 0 I = (V(bus) > 71.2) ? (V(bus) - 71.2) / 3.50000 : 0
+.tran 0.1u 0.000273343 0 0.1u uic
+.control
+set wr_singlescale
+run
+wrdata dual_C_drawn_stage1.dat v(bus) v(bus)-v(nb) v(sns)
+.endc
+.end

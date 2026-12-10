@@ -9,7 +9,7 @@ could hold a good "run" signal too low to be read. Both were changed in
 and the old circuit is kept in the script as a planted case that must
 still show its faults.
 
-Run it with `python3 run.py`. It takes about fifteen seconds and ends with
+Run it with `python3 run.py`. It takes about a minute and ends with
 exit code 0.
 
 ## The idea
@@ -50,18 +50,37 @@ line the script prints.
   12 µs, twelve bit times: a bus with no end resistor does not work,
   and the jumper must be fitted on the last board.
 - **Timing at 1 Mbit/s.** One board's loop, from FPGA pin out and back
-  to FPGA logic, is 310 ns at the most. Two worst-case boards can share
-  16 m of cable; typical ones 35 m.
-- **Timing at 2 Mbit/s** (the fast part of a CAN FD frame). 51 ns to
-  spare when sending, 15 ns when receiving. Both are thin. The FPGA
-  does not send the fast part today.
-- **Stop line, steady.** Only "far side powered and wire high" runs.
-- **Stop line, wire driven low:** RUN is low 0.11 µs later.
-- **Stop line, cable pulled out:** RUN is low 0.19 µs later, and stays
-  low at every corner of the isolator's undetermined band.
+  to FPGA logic, is 314 ns at the most. That counts the slower edge at
+  the FPGA's pin: 1 kΩ into 8 pF falling to 0.8 V takes 11.3 ns, rising
+  to 2.0 V 7.5 ns. Two worst-case boards can share 15 m of cable;
+  typical ones 35 m.
+- **Timing at 2 Mbit/s** (the fast part of a CAN FD frame). 47 ns to
+  spare when sending. The FPGA does not send the fast part today.
+- **Receiving at 2 Mbit/s,** from another of these boards: 45 ns to
+  spare. The datasheet's bit-time rows are for the single recessive bit
+  after five dominant ones (CAN p12, Figure 7-4). The sending node's
+  driver puts a 500 ns bit on the bus as 450 to 525 ns, tBIT(BUS); this
+  board's driver chip may then add −50 to +20 ns, ΔtREC (both CAN p9).
+  Each isolator may move an edge 5.9 ns, and the pin's RC −3.4 to
+  +9.1 ns. The receiver keeps time from the recessive-to-dominant edges
+  only, so all of that moves the start of the recessive bit. A short one
+  (385 ns) starts late, and is still read with 218 ns to spare. A long
+  one (566 ns) starts early and cuts the dominant bit before it: that
+  leaves 45 ns before its sample point, the figure that counts.
+  (Until 2026-12-10 this line used tBIT(RXD), 410 ns, which is one
+  chip's own loop-back, and printed 15 ns.)
+- **Stop line, steady.** Only "far side powered and wire high" runs,
+  with RUN read at the may-run AND gate's levels (2.0 V and 0.8 V).
+- **Stop line, wire driven low:** RUN is under 0.8 V 0.24 µs later
+  (0.23 µs by hand). 0.13 µs of that is the 10 kΩ from the NOR gate's
+  output, `RUN_NOR`, into RUN's 9 pF. The rest is the gates; the NOR
+  gate's own output is half way down at 0.11 µs.
+- **Stop line, cable pulled out:** RUN is under 0.8 V 0.32 µs later
+  (0.31 µs by hand), and stays low at every corner of the isolator's
+  undetermined band.
 - **Cable's 5 V rising slowly, stop wire low:** RUN is never high.
 - **Cable's 5 V wire broken, stop wire still held high:** the stop wire
-  cannot keep the far side alive (1.17 V at most, by hand). RUN goes low
+  cannot keep the far side alive (1.17 V by hand with nominal resistors; 1.19 V at most with each 1 % the wrong way, as `board/dual/check.py` works it). RUN goes low
   within 21 ms by hand, 19 ms simulated, if the far side's chips draw
   nothing; about 2 ms if they draw their typical current. Until then
   the board runs on the stop wire's word alone.
@@ -140,4 +159,35 @@ and the 24 V wrong plug.
 - More than 24 V on the stop wire.
 - The diode's leakage, and the tracks' capacitance on the stop wire, are
   in the hand sums only.
+- RUN's capacitance is the AND gate's 4 pF (SN74LVC1G08 p6, a typical
+  figure: no maximum is given) and an **allowance** of 5 pF for the
+  TLV62569's PG pin and the track. TI gives PG no capacitance. More than that makes RUN slower: each 1 pF
+  adds 14 ns.
+- The power-good path itself: PG holding RUN low while the 3.3 V rail
+  is not good. `board/dual/check.py` part 13 works it by hand.
+- The pin RC's single switching level: the FPGA switches somewhere
+  between 0.8 V and 2.0 V, and each 2 Mbit/s case takes the level that
+  is worse for it.
+- A partner with another driver chip: its tBIT(BUS) is its own.
 - What happens at the other end of the cable.
+
+## Changed on 2026-12-10, after the audit
+
+The NOR gate's output is now the net `RUN_NOR`, and reaches `RUN` through 10 kΩ so that the 3.3 V regulator's
+power-good pin can hold `RUN` low.
+
+The second audit (`board/reviews/claims-2026-12-10.md`, findings 27, 28 and 34) changed the lesson:
+
+- **[28]** The model now has the 10 kΩ (read from `circuit.py`) and RUN's 9 pF, and the stop-line lines measure
+  `RUN` itself against the AND gate's 0.8 V and 2.0 V. Before, they measured the NOR gate's output and called it
+  RUN. The hand figures gain 10 kΩ × 9 pF × ln(3.3 / 0.8) = 128 ns; the tolerances are unchanged (10 % and 15 %).
+  Simulated figures sit 5 % and 4 % above the hand ones: the hand sum takes each gate's output as a step, the model
+  as a small RC, and two RCs in a row are a little slower than their sum. The script stops if RUN ever carries a
+  part other than the gate, the regulator and the resistor. Planted in a scratch copy (the 10 kΩ taken out of the
+  netlist): both timing lines FAIL, at 116 ns against 229 ns and 191 ns against 305 ns. The old-circuit planted
+  line still reads its RUN at 1.65 V: at 0.8 V the old model's start-up state shows a 5 ns blip at t = 0.
+- **[27]** The 2 Mbit/s receive margin, described above: 45 ns, not 15 ns. The pin's RC is worked for both edges,
+  which makes the loop 314 ns, not 310, and the sending margin 47 ns, not 51. Planted in a scratch copy (the fast
+  sample point moved from 13 to 15 of 18 clocks): the 2 Mbit/s line FAILS, −10 ns to spare.
+- **[34]** The FPGA's input capacitance is cited to GW p64 (the GW5A-25's table 3-16), its levels to p71-72
+  (table 3-23). Both had pointed at the GW5A-60's tables; the figures are the same.

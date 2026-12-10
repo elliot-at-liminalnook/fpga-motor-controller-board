@@ -1,0 +1,481 @@
+# Bringing up the first two-channel board on the bench
+
+**What to take away:** the first board is powered in eight stages. Each
+stage adds one thing, and each has a table of what to read and how far
+off it may be. Do not go on to a stage until the one before it reads
+right. The hardware trip is proven at a small current, with nothing
+relying on the FPGA's code, before any large current flows.
+
+**No board exists yet.** Every "expect" below is what the design says,
+not what a board did. Where the design has no figure, the row says so.
+
+**Where the numbers come from.** Every table is written by
+`board/dual/bringup_check.py`, which reads `board/dual/circuit.py`, the
+FPGA's source and the lessons each time it runs. Run it before using
+this document:
+
+    python3 board/dual/bringup_check.py            # fails if a table, or a figure in a sentence, no longer matches the design
+    python3 board/dual/bringup_check.py --write    # writes the tables again
+
+The sentences between the tables are written by hand. The script fails
+if a sentence holds a figure that is in no table.
+
+## Words used
+
+- **Bus:** the battery's voltage as it arrives on the board. Twelve bulk
+  capacitors sit across it.
+- **Rail:** a supply voltage the board makes for itself from the bus.
+- **Current limit:** a bench supply's setting for the most current it
+  will give. When the load asks for more, the supply lowers its voltage.
+  On the bench this is what protects a board with a fault on it.
+- **Floating:** a supply whose output is not joined to mains earth.
+- **Gate driver:** the chip between the FPGA and the MOSFETs' gates.
+  There is one for each motor. **Asleep** means its ENABLE pin is low
+  and it holds every MOSFET off.
+- **Dead time:** the wait, with both MOSFETs of a pair off, between one
+  switching off and the other switching on.
+- **Hardware trip:** comparators on the board that switch a bridge off
+  when a winding's current or the bus voltage is too high. They work
+  without the FPGA. A **latch** keeps the bridge off until the FPGA
+  clears it.
+- **Stop line:** one wire in the CAN cable. High means "run".
+- **Watchdog:** a timer the FPGA must keep restarting. If the FPGA
+  stops, the timer runs out and both bridges are switched off.
+- **Cable side:** the part of the board on the CAN cable's side of the
+  isolator. It has its own ground and is powered from the cable.
+- **Module:** the bought FPGA board that plugs into the two sockets.
+
+## What stands in the way today
+
+Read this first. Some stages cannot be done as the project stands.
+
+<!-- BEGIN blocked -->
+| Stage | What stands in the way today | Source |
+|---|---|---|
+| Stage 4 | no open-source tool has been chosen to load the FPGA, and no programmer | `fpga/dual/README.md`, "Loading. NOT DONE". Ask the owner before installing one |
+| Stage 8 | the FPGA does not write the gate drivers' registers: no more than 30 A on the battery, and a cool board | lessons 02 and 08 on this board |
+| Stages 5 to 8 | the FPGA does not look at SYS_OK: releasing the stop wire with a run command still standing restarts the bridge at full effort. Always `clear` before releasing a stop | `board/reviews/audit-2026-12-10.md`, finding 0; `circuit.py` FPGA_MUST |
+| Stages 4 to 8 | the host tool has never talked to a real adapter, and the README its help text points to is not written | `host/motorctl/transport.py`: "UNTESTED" |
+| Every stage | no test points are drawn: each probe point in this document is a part's pad | `circuit.py` has none; proposed in this work's report |
+<!-- END blocked -->
+
+## Safety
+
+Each row is a number from the project, with where it is written.
+
+<!-- BEGIN hazards -->
+| Hazard | The number | Source |
+|---|---|---|
+| The bus capacitors hold charge after the supply is off. Nothing on the board is drawn to discharge them: the only sure path is the voltage dividers | 0.36 J at 24 V, 1.59 J at 50.4 V, 2.50 J at 63.1 V. Dividers: 21.42 kΩ; with 1.26 mF the voltage falls to 37 % every 27 s. To under 1 V by the dividers alone: 85 s from 24 V, 105 s from 50.4 V, 111 s from 63.1 V. The supplies help only down to about 6 V (about 0.6 s from 24 V at the bare board's heaviest load, longer in practice); from there it is 48 s more | `circuit.py`: R33, R34, R35, R149, R150, R151, R82, R83, R84, R155, R156, R157; the bulk and ceramic capacitors on VBUS. LM5164 p1 for the 6 V. Lesson 12 on this board still says 51 s: it counts two dividers and the bulk capacitors only, and `circuit.py` now draws 4 dividers |
+| A supply the wrong way round destroys the board. Nothing on it stops that | no number: there is no part. The current runs through the twelve MOSFETs' own diodes and the surge diode, and the bulk capacitors see reverse voltage | `circuit.py`, block 4, "A BATTERY THE WRONG WAY ROUND DESTROYS THE BOARD" |
+| Connecting a live, stiff supply rings the bus above its parts' rating. A bench supply with a large output capacitor is such a source | 86 V on the bus with half a metre of lead and no source resistance, against the 80 V of the gate drivers and bulk capacitors; about 790 A even with the assumed battery. Required: charge the bus through 1 Ω or more first | lesson 12 on this board (`sim/12_power_on/DUAL.md`); `circuit.py` REQUIRED_OFF_BOARD |
+| There is no brake resistor. A bench supply cannot take current back, so everything a slowing motor returns goes into the bus capacitors | from 24 V the capacitors take 1.76 J before the over-voltage trip's lowest level, 58.2 V. A rotor of 1e-4 kg m² (lesson 14's assumption) holds that much at 1,700 rpm; the same motor can reach about 6,100 rpm on 24 V. The trip then switches the bridge off at 58.2 to 63.1 V and the bus STAYS there (see the first row). With a bridge off, a motor turned fast enough charges the bus by itself: the FPGA must keep the motor's own voltage, wire to wire, under 58 V | lessons 04 and 13 on this board; lesson 15 (top speed, scaled by the voltage); `circuit.py` FPGA_MUST and its over-voltage divider |
+| The fuse does not protect at bench currents, and cannot break a strong battery's short | 100 A; sure of 83 A on a warm board; opens within 10 s only at 350 %; breaks 1000 A. On the bench the supply's current limit is the protection. On a battery a second fuse at the battery's terminals is required, able to break 1206 A | `circuit.py` ENTRY and block 4 (Bel Fuse 0ACH p1, p2); REQUIRED_OFF_BOARD |
+| Gate drivers at their reset settings | **The FPGA does not write the gate drivers' settings** (`dual_top.v`: `assign cs_drv_n = 2'b11;`). Each driver runs at its reset values. Two consequences: (a) the gate that should stay off is lifted by up to 1.80 V at each edge, which is over a worst-case MOSFET's lowest threshold from about 87 °C; (b) by hand, switching off makes 1.67 V of spike for each ampere on the assumed 10 nH, on a 100 V MOSFET. That puts the ceiling at 46 A on 24 V, 30 A on 50.4 V and 22 A at the over-voltage trip's highest, 63.1 V. Keep the board cool and under these until the FPGA writes the registers | lessons 02 and 08 on this board (`DUAL.md` in each); IPB027N10N5 p4 |
+| The bulk capacitors' ripple rating | checked for about 35 A held in both motors at once, not the 70 A the FPGA allows after reset | `circuit.py` FPGA_MUST (lesson 09 on this board) |
+| The module can be plugged in turned half a turn | 5 V lands on other pins. Nothing electrical stops it | `circuit.py`, block 2, NOT COVERED (a); OPEN |
+| The power-up state of the two trip latches is not defined | TRIP may read high or low until the FPGA has clocked TRIP_RESET once | `circuit.py`: U20, U41 have no power-on reset drawn. No reference: read from the circuit, not from a lesson |
+| The oscilloscope's ground clip is earth | clip it to the board's ground only. On a phase node it shorts up to 63.1 V through the scope; on the cable side it joins the two sides the isolator keeps apart | `circuit.py`, block 7 (the isolator) |
+<!-- END hazards -->
+
+The rules that follow from the table:
+
+1. **Measure the bus with the meter before touching the board, every
+   time.** Switching the supply off does not empty the capacitors. Use
+   the discharge resistor across the two battery pads, then measure
+   again.
+2. **Check the polarity with the meter before the supply's leads touch
+   the pads.** Connect with the supply's output switched off, then
+   switch it on. The current limit then charges the bus gently. Never
+   plug a supply in live.
+3. **Keep the current limit at the stage's setting.** It is the only
+   thing that limits a fault on the bench.
+4. **On a bench supply, do not let a motor spin fast.** Keep it under
+   the speed in the hazards table, or use the battery for that stage.
+5. **One ground clip, on the board's ground.** Never on a motor pad,
+   never on the cable side.
+6. **Take "run" away (`clear`) before releasing the stop wire.**
+7. **Fit the module the right way round.** Check its marked corner
+   against the board's printed outline before pressing it in.
+
+## Equipment
+
+<!-- BEGIN equipment -->
+| What | It must do | Why (the design's figure) |
+|---|---|---|
+| Bench supply 1, floating, with an adjustable current limit and an output switch | 24 V at 1.5 A for stages 2 to 7; a limit that can be set to 300 mA | the settings table |
+| Bench supply 2, floating | 5 V at 40 mA for the cable side; in stage 6, 14 A at a volt or two for the static trip test | the cable side is powered from the cable (`circuit.py`, block 7); the scaled trip is at 8.3 to 13.4 A |
+| Multimeter | volts to 3 digits after the point on the 3.3 V rail; ohms up to 150.0 kΩ | the 3.3 V rail's band is 3.199 to 3.440 V |
+| Oscilloscope, two channels, two ×10 probes | edges of 12.1 ns and a gap of 417 ns; probes rated over 100 V | lesson 02 on this board (the edge as the board is); `dual_top.v` (the dead time) |
+| Current probe or clamp, DC | 14 A for stage 6; 100 A for stage 8 | the trip levels |
+| CAN FD adapter that Linux shows as a network device, with the cable's 5 V and stop wire brought out | identifier 0x100 (motor 1) and 0x110 (motor 2) | `dual_top.v` (CAN_ID, a placeholder); `host/motorctl` (python-can, untested on hardware) |
+| A programmer for the module's four programming pins | NOT CHOSEN | `fpga/dual/README.md`, "Loading" |
+| Two resistors of 1.5 kΩ, 1 % | soldered across R43 and R92 for stage 6 | brings the hardware trip from 80.2 A to 10.8 A |
+| A discharge resistor on insulated leads | about 100 Ω: the bus then falls to 37 % every 0.13 s | takes 2.50 J at the very most. Its power rating: no reference, a bench tool |
+| The motor, free to turn, and a way to clamp its rotor | for stages 6 to 8 | lessons 15 and 16 |
+| For stage 8 only: the battery, a pre-charge resistor or anti-spark plug, a fuse at the battery, an isolator switch | 1 Ω or more; a fuse that breaks 1206 A | `circuit.py` REQUIRED_OFF_BOARD |
+<!-- END equipment -->
+
+## Settings used in the stages
+
+<!-- BEGIN settings -->
+| Setting | Value | Where it comes from |
+|---|---|---|
+| Bench voltage, stages 2 to 7 | 24 V | this procedure's choice: over the 15 V that TI's 12 V design asks (LM5164 p16) and the 15 V the gate driver's full gate voltage is given at (DRV8353 p12), under the flat battery's 36 V |
+| Energy in the bus capacitors at that voltage | 0.36 J | ½ C V², C = 1.26 mF (1.2 mF of bulk capacitors and 55 µF of ceramic ones at their printed value, counted from `circuit.py`) |
+| Current limit, stage 2 (no module) | 300 mA | three times what the board's 0.6 W at most takes at 6 V, the 12 V regulator's least input (LM5164 p1), rounded up to 50 mA. Lower and the supply may stick in its limit while the rails start |
+| Current limit, stages 4 and 5 (module fitted) | 1250 mA | the same rule with the module's allowances added (`circuit.py`, LOADS) |
+| Current limit, stages 6 and 7 (current in a motor) | 1.5 A | twice (the board with both drivers awake, and 1.5 × I² × 42.2 mΩ at the scaled trip's highest 13.4 A), rounded up to 0.5 A. 42.2 mΩ is lesson 15's motor and board; another motor changes it |
+| Cable-side supply | 5 V, limit 40 mA | twice the most the cable side draws, 19.3 mA (see stage 3) |
+| "Discharged" | under 1 V | this procedure's choice: 0.6 mJ left |
+<!-- END settings -->
+
+There are no test points on the board. Each probe point is named by the
+part whose pad to touch. A net name such as `M1_INL_A` is the name in
+`circuit.py` and on the schematic; `M1_` is motor 1 and `M2_` motor 2.
+
+## Stage 1: look, then measure with no power
+
+Nothing is connected. The module is not fitted.
+
+**Look first.** Under a magnifier: every polarised part the right way
+round (the twelve bulk capacitors, the diodes, each chip's pin 1); no
+solder bridge between the pins of the gate drivers, the converters or
+the two module sockets; the fuse fitted; nothing metal loose on the
+board.
+
+**Then the meter, on ohms.** The "expect" column counts the resistors
+drawn and nothing else. The chips are in parallel with them, so a real
+reading is the same or lower. A reading that climbs is a capacitor
+charging from the meter: wait for it to settle. If a reading looks low,
+swap the meter's leads and take the higher of the two.
+
+<!-- BEGIN stage1 -->
+| # | Between | Expect (resistors only) | A fault looks like | What it proves |
+|---|---|---|---|---|
+| 1.1 | battery + pad and battery − pad (through F1) | climbs for some seconds, then 21.42 kΩ or less | stays near 0 Ω | no short on the bus; the fuse is fitted |
+| 1.2 | 12 V rail and ground | 502.9 kΩ or less | under 15.9 Ω, which is the rail's heaviest load seen as a resistor | no short on the 12 V rail |
+| 1.3 | 5 V rail and ground | 63.80 kΩ or less | under 3.2 Ω | no short on the 5 V rail |
+| 1.4 | 3.3 V rail and ground | 1.17 kΩ or less | under 18.4 Ω | no short on the 3.3 V rail |
+| 1.5 | 3.3 V rail and 5 V rail; 5 V and 12 V; 12 V and the bus | each well over the two rails' own readings added | near 0 Ω | no rail bridged to its neighbour |
+| 1.6 | each of the six motor pads and ground | 85.70 kΩ | near 0 Ω: a low-side MOSFET shorted | the phase dividers; no shorted low-side MOSFET |
+| 1.7 | each of the six motor pads and the bus | 107.1 kΩ, red lead on the bus. The other way round the MOSFET's own diode conducts | near 0 Ω both ways: a high-side MOSFET shorted | no shorted high-side MOSFET |
+| 1.8 | gate and source of each of the twelve MOSFETs | about 150.0 kΩ, the sleeping driver's own resistor (DRV8353 p36); no resistor is drawn | near 0 Ω | no shorted gate |
+| 1.9 | each of the 17 lines the module drives, and ground | 1.50 kΩ | open, or near 0 Ω | the pull-downs that keep the bridges off while the FPGA loads |
+| 1.10 | ENABLE of each driver (R6, R55) and ground | 9.09 kΩ: the 10.00 kΩ drawn beside the driver's own 100 kΩ (DRV8353 p12) | open | the drivers stay asleep by default |
+| 1.11 | the board's ground and the cable side's ground (CAN connector pin 2) | no path (over the meter's range) | any reading | the isolation gap is not bridged |
+| 1.12 | CAN connector pins 1 and 2 (cable's 5 V and ground) | 2.70 kΩ, the bleed resistor R145 | near 0 Ω | no short on the cable side |
+| 1.13 | CAN connector pins 3 and 4 (CANH, CANL) | no path with the jumper off; 120 Ω with it on |  | the end-of-bus resistor R104 |
+| 1.14 | CAN connector pins 5 and 2 (stop wire and cable ground) | 10.00 kΩ; down to 5.59 kΩ if the meter turns the clamp diode on | open: a board that would run with the stop wire broken | R102, which stops the board when the stop wire is open |
+<!-- END stage1 -->
+
+*Not covered:* a short between two signal lines; a part of the wrong
+value; a chip fitted turned round. The powered stages find most of
+those. A wrong meter reading here is a reason to look, not a proof.
+
+## Stage 2: first power, at low voltage, behind a current limit, no module
+
+The module is not fitted. No motor, no CAN cable.
+
+1. Set supply 1 to the bench voltage and the stage 2 current limit, with
+   its output off. Check polarity. Connect. Put the meter's leads on the
+   3.3 V rail.
+2. Switch the output on and watch the supply's own display. The current
+   shows the limit for a moment while the capacitors charge, then falls.
+   If it stays in the limit, or the voltage does not come up, switch off
+   and go back to stage 1.
+3. Read each row.
+
+<!-- BEGIN stage2 -->
+| # | Measure | Expect | Band | Source |
+|---|---|---|---|---|
+| 2.1 | supply current once the rails are up | about 23 mA or less | over 46 mA: switch off. That is twice the sum: the sum takes 85 % for each regulator, which is an allowance, and a lightly loaded regulator does worse. Near 0 mA: no rail is running | `circuit.py` LOADS without the module's rows, each a datasheet's most, through three regulators; the dividers; the 12 V regulator's own 0.88 mA (LM5164 p5); the drivers asleep (40 µA each, DRV8353 p12) |
+| 2.2 | 12 V rail | 12.20 V | 11.69 to 12.60 V | R132 over R133 on 1.181 to 1.218 V (LM5164 p5); lesson 17's 12.20 V |
+| 2.3 | 5 V rail | 5.004 V | 4.85 to 5.17 V | R135 over R136 on 0.788 to 0.812 V (TPS62933 p6) |
+| 2.4 | 3.3 V rail | 3.318 V | 3.199 to 3.440 V | R137 over R138 on 0.588 to 0.612 V (TLV62569 p4) |
+| 2.5 | ripple on the 12 V rail (scope, AC coupling) | under 50 mV |  | lesson 17 |
+| 2.6 | ripple on the 3.3 V rail | about 27 mV, in bursts | the lesson's model gives 12 mV; TI's own picture, scaled, 27 mV | lesson 17, "Things to know" |
+| 2.7 | start order (scope: bus, 12 V, 5 V, 3.3 V) | 12 V first; the 5 V regulator starts when the 12 V rail passes 3.6 V; the 3.3 V when the 5 V rail passes 2.4 V, and it is up before the 5 V rail. Nothing starts twice | with a bus that rises in a fraction of a millisecond: 12 V up in 2.9 ms, 5 V in 4.8 ms. Behind a current limit the bus rises far slower and the times stretch; the order must not change | lesson 17, which does not cover a slowly rising bus |
+| 2.8 | bus reading at the converters (R35, R84) | 0.924 V | the bus × 0.03851, within 1.9 % | the bus divider; 1 % resistors assumed |
+| 2.9 | trip thresholds (R42/R43/R44 and R91/R92/R93) | 2.461 V and 0.857 V | 0.7416 and 0.2584 of the measured 3.3 V rail, within 0.5 % and 1.5 % | which is ±80.2 A (74.6 to 86.0 A over every tolerance: the rail, the resistors, the shunt, the amplifier, the comparator). From your own readings: (upper − lower) / 2 × 100 A for each volt |
+| 2.10 | the six current amplifiers' outputs, no current | 1.659 V | half the measured rail, within 2.2 mV | INA240 p5: reference divider accuracy and offset |
+| 2.11 | over-voltage reference (OV_TRIP_REF) on each channel | 2.333 V | which trips at 60.6 V on the bus (58.2 to 63.1 V) | the over-voltage divider and reference in `circuit.py` |
+| 2.12 | MOSFET temperature reading (TEMP_FET) | 1.66 V at 25 °C | lower when warm. No band: `circuit.py` names no thermistor part, so its curve is not known | R36 with the thermistor |
+| 2.13 | each driver's DVDD and VGLS pins | about 0 V | the driver is asleep: both supplies are off | DRV8353 p53, sleep mode |
+| 2.14 | the six motor pads | about 0 V |  | both MOSFETs of each pair off; the phase dividers pull the pads down |
+<!-- END stage2 -->
+
+A rail outside its band is a fault in that regulator's feedback
+resistors or the chip. Do not fit the module on a rail that is out of
+band: the 3.3 V rail feeds its pins directly.
+
+*Not covered:* the rails under load (lesson 17 simulates it; the bench
+has no load to hand until the module and encoders are there); the heat
+in the 12 V regulator; the ripple's effect on a current reading.
+
+## Stage 3: the stop line and the watchdog, with a meter
+
+Still no module. Supply 1 stays on. Supply 2 becomes the cable: its
+5 V goes to pins 1 (+) and 2 (−) of either CAN connector. Keep supply 2
+floating, and do not join its ground to the board's ground: that is the
+gap the isolator is there to keep.
+
+The stop wire is pin 5. "High" on the battery side is within a few
+tenths of a volt of the 3.3 V rail; "low" is near 0 V. STOP_ISO and
+FAR_LOST are the isolator's two outputs; RUN is after the gate that
+joins them; SYS_OK is RUN and the watchdog together.
+
+<!-- BEGIN stage3 -->
+| # | Cable side | Stop wire (pin 5) | STOP_ISO | FAR_LOST | RUN | SYS_OK |
+|---|---|---|---|---|---|---|
+| 3.1 | no power | any | high | high | low | low |
+| 3.2 | 5 V | open | high | low | low | low |
+| 3.3 | 5 V | to cable ground | high | low | low | low |
+| 3.4 | 5 V | to the cable's 5 V | low | low | **high** | low (the watchdog is not fed without the module) |
+<!-- END stage3 -->
+
+Only one row may read "run". If RUN is high in any other row, stop: the
+board would run with its stop line broken.
+
+<!-- BEGIN stage3b -->
+| # | Measure (no module, cable side unpowered unless said) | Expect | Source |
+|---|---|---|---|
+| 3.5 | current from the 5 V cable-side supply | about 12 mA; at most 19.3 mA | ISO7763 p14 (5.7 typical, 8.6 mA at most), TCAN1044A p5 (4.5, 7.5 mA), the bleed resistor R145, the surge diode's leakage and the stop wire's pull-down |
+| 3.6 | the stop wire's level that reads "run" | at or above 3.33 V: use the cable's 5 V, not 3.3 V logic | `circuit.py`, block 7 (SN74LVC1G14 p7) |
+| 3.7 | the stop wire's level that reads "stop" | at or below 1.41 V; RUN is low 0.11 µs after the wire is driven low | the same; lesson 18 |
+| 3.8 | the watchdog's output WDT_OK, and SYS_OK | low, always, without the module | U43: no kick arrives (WDT_KICK is pulled down); its outputs reset at power-up (SN74LVC1G123 p1) |
+| 3.9 | ENABLE of each gate driver | low in every row above | ENABLE needs the FPGA's request as well |
+| 3.10 | the 17 pulled-down lines; the four chip selects | 0 V; the 3.3 V rail | the pull resistors |
+| 3.11 | TRIP and TRIP_OK of each channel | one high and one low; which is not defined | U20, U41: see the hazards table |
+| 3.12 | encoder outputs to the module (A, B, Z of each port), nothing plugged in | high | lesson 19: an absent encoder reads high, high, high |
+| 3.13 | encoder connector, nothing plugged in: pin 1 and pin 9 | pin 1: the 5 V rail. Pin 9: the 3.3 V rail | pin 1 through the supply switch and R143; pin 9 is the motor thermistor's pull-up R37 with no thermistor |
+<!-- END stage3b -->
+
+The watchdog cannot be shown working without the module: nothing else
+makes the kicks. It is tested in stage 4. The 3.3 V regulator's own
+"power good" output also holds RUN low while that rail is not yet up;
+that is seen only on a scope during power-on and has no row here.
+
+*Not covered:* the cable side's supply between "off" and "on" (lesson 18
+simulates it); a second board on the cable; CAN traffic.
+
+## Stage 4: the module fitted, both bridges asleep
+
+**The bridges cannot be left unpowered while the logic is powered.**
+The board has one supply input: the rails are made from the bus, and the
+bus is on the MOSFETs. What keeps this stage safe is that both gate
+drivers are asleep (their ENABLE pins are low until a run command), no
+motor is connected, and the supply is behind its current limit.
+
+1. Supply off. Discharge and measure the bus. Fit the module, marked
+   corner to marked corner, on its four spacers.
+2. **Leave the cable side unpowered** (supply 2 off, no CAN cable)
+   until this project's own design is loaded. The module loads whatever
+   its own memory holds, and what a new module's memory holds is not
+   known here. A design that is not ours may drive any pin. The
+   pull-downs only win against pins that are not driven. What still
+   keeps both bridges off is the stop line: with the cable side
+   unpowered RUN is low (row 3.1), so SYS_OK and both ENABLE pins stay
+   low whatever the module does.
+   Raise the current limit to the stage 4 setting and power up.
+3. Build the design (`python3 fpga/dual/build.py`) and load the file it
+   writes. **How to load it is not settled:** see "What stands in the
+   way today". The programming header carries the module's own 3.3 V,
+   ground and the four programming pins, in the order `circuit.py`
+   gives.
+
+What every pin does:
+
+<!-- BEGIN stage4pins -->
+| Pins | While the FPGA loads (and with the module blank) | After loading, until the clock generator has locked (2.62 ms and its lock time) | Running |
+|---|---|---|---|
+| the 17 lines the board pulls down: six INH, six INL, two FPGA_EN, two TRIP_RESET, WDT_KICK | inputs with a weak pull-up. Each line sits at 0.22 V (the pull-up the manual says applies) and no higher than 0.60 V (the strongest in the data sheet); a gate reads low up to 0.8 V | driven low | PWM on INH/INL only after a run command; WDT_KICK a 20 kHz square wave |
+| SCLK, MOSI of each channel | pulled up weakly; nothing listens (chip selects high) | driven low | the converters' link |
+| CS_ADC, CS_DRV of each channel | high: the board's pull-ups and the FPGA's agree | not driven: the pull-ups hold them high | CS_ADC pulses; CS_DRV stays high (nothing is written to the drivers) |
+| CAN_TX | open: the isolator reads it as high, "bus left alone" | not driven: the same | CAN frames |
+| DONE (at its pull-up, R140) | low | high (Gowin UG987, pin table: high once the FPGA is configured) | high |
+| RUN, SYS_OK, ENABLE | SYS_OK low: no kicks, so the watchdog's output is low | low | SYS_OK follows RUN once the kicks arrive; ENABLE only on a run command |
+<!-- END stage4pins -->
+
+Then read:
+
+<!-- BEGIN stage4 -->
+| # | Measure | Expect | Source |
+|---|---|---|---|
+| 4.0 | the file to load | `fpga/dual/build/tang25k.fs`, 6,269,796 bytes, written by `python3 fpga/dual/build.py` | `fpga/dual/README.md` |
+| 4.0b | the programming header J14 | pin 1: MOD_3V3, pin 2: GND, pin 3: TCK, pin 4: TDO, pin 5: TDI, pin 6: TMS | `circuit.py`: the order is the board's own choice. MOD_3V3 is the module's own 3.3 V output, for the programmer to sense: never join it to the board's 3.3 V rail |
+| 4.1 | supply current, module fitted and loaded, nothing running | about 100 mA or less | `circuit.py` LOADS with the module's ALLOWANCES. This is the figure the design is least sure of: write down what you read |
+| 4.2 | the rise in supply current from stage 2 | about 77 mA or less. Roughly, the module's own current at 5 V is the rise × 24 V × 0.72 / 5 V | allowance 200 mA at 5 V; lesson 17's answer changes above about 0.7 A |
+| 4.3 | a pulled-down line during loading (scope on an INL line, trigger on the 5 V rail) | never above 0.8 V; about 0.22 V | lesson 20; `board/dual/check.py`, part 10 |
+| 4.4 | WDT_KICK once the design runs | 20 kHz square wave, 0 to 3.3 V: a meter reads about 1.66 V | `dual_top.v`: one edge for each channel's finished current sum |
+| 4.5 | WDT_OK | high while the kicks arrive; low 1.0 to 1.1 ms after they stop (lesson 14 simulated 0.94 ms) | U43, SN74LVC1G123 p7 |
+| 4.6 | SYS_OK with the stop wire high, then low | high, then low | stage 3's table, now with the watchdog fed |
+| 4.7 | `python3 -m motorctl --channel 1 status` (from `host/`), and channel 2 | converters ready: yes; multiplier bad: no; gate driver ok: yes; tripped: no after a `clear`; state OFF | `host/motorctl/registers.py`, the status word (bits 8, 10, 5, 7) |
+| 4.8 | bus voltage as the FPGA reads it (register 28) | code 1147 at 24 V; one code is 20.9 mV | `registers.py`, VBUS_PER_CODE |
+<!-- END stage4 -->
+
+To see the watchdog act (row 4.5): load the design again while watching
+SYS_OK on the scope. While the FPGA loads it sends no kicks, so SYS_OK
+must fall, and both ENABLE pins with it.
+
+*Not covered:* whether a pin can pulse at the instant the loaded design
+takes over (Gowin's documents do not say; row 4.3 is the place to look);
+the clock generator's settings, which have never run on a real part;
+the multiplier blocks, which check themselves at each start and show a
+failure in the status word.
+
+## Stage 5: gate drive, no motor
+
+No motor is connected. The CAN adapter is connected, with the stop wire
+high. Current target zero. Ask one channel to run (`torque 0` for a few
+seconds, from `host/`), and probe while it runs.
+
+Probe the gates at the MOSFETs' own gate leads. For a high-side gate use
+two probes and let the scope subtract: both ground clips stay on the
+board's ground.
+
+<!-- BEGIN stage5 -->
+| # | Probe | Expect | Band | Source |
+|---|---|---|---|---|
+| 5.1 | ENABLE of the driver, after `run` | high | PWM starts 1.2 ms later (24 PWM periods; the driver needs 1 ms) | `channel_core.v` WAKE; DRV8353 p12 |
+| 5.2 | DVDD | 5 V | 4.75 to 5.25 V | DRV8353 p12 |
+| 5.3 | VGLS | 14.5 V | 13 to 16 V | DRV8353 p12, VM at 15 V or more |
+| 5.4 | INH and INL of one phase at their pull-down resistors (two probes) | 20 kHz, each high about half the time, never both high | period 50 µs | `dual_top.v`: HALF |
+| 5.5 | the gap between INL falling and INH rising, and the other way | 417 ns | 15 clocks of 27.8 ns; allow one clock either way for the two pins' own delays (an allowance) | `dual_top.v`: DEAD |
+| 5.6 | low-side gate (the MOSFET's gate lead) against ground | 0 V and 11 V | 9.5 to 12.5 V; never over 20 V | DRV8353 p13; IPB027N10N5 p3 |
+| 5.7 | high-side gate minus the motor pad (two probes, both clips on ground, the scope subtracting) | 0 V and 10.5 V | 9 to 12 V | DRV8353 p13 |
+| 5.8 | the two gates of one pair: time with both under the threshold | about 409 ns | from 409 ns (lesson 08's simulation, 408 ns by hand) to 517 ns if the driver's own 100 ns adds, which its datasheet does not settle. Never both above 2.2 V | lesson 08 on this board, finding 5; IPB027N10N5 p4 |
+| 5.9 | the motor pad | a square wave, 0 V to the bus, 20 kHz |  |  |
+| 5.10 | the rise in supply current when both channels run with no motor | about 69 mA or less | several times that, or the supply in its limit: both MOSFETs of a pair are on together. Stop | two drivers awake (17 mA each at most, DRV8353 p12), their gate charge (9.9 mA each, lesson 02) and six phase nodes of 5.22 nF charged 20,000 times a second (0.36 W) |
+| 5.11 | nFAULT of each driver | high |  | a low means the driver reports a fault: read status |
+<!-- END stage5 -->
+
+If row 5.10 reads high, stop at once and look at row 5.8 on a single
+shot. Do the same for the second channel.
+
+*Not covered:* the gate waveforms under load current (lesson 08
+simulates one hand-over); the driver's own fault thresholds, which are
+at their reset values.
+
+## Stage 6: first current, and the hardware trip proven before the code is trusted
+
+**Why scaled.** The real trip level is in the hazards and stage 2
+tables. Reaching it on purpose means that current in a MOSFET that is
+then switched off hard, on a board whose stray inductance has not been
+measured and whose gate drivers are at their strongest setting. That is
+the event most likely to destroy the first board. So the trip is tested
+in two parts that together cover the whole chain:
+
+- **Its level** is read with a meter as two voltages (row 2.9). That
+  proves the resistors.
+- **Its action** (comparator, latch, gates, driver, MOSFETs off) is
+  proven at a current a bench supply and a motor take without harm, by
+  soldering one resistor across the middle resistor of each channel's
+  threshold divider. That moves both thresholds towards the middle.
+
+Then the test resistors come off, and row 2.9 is read again.
+
+<!-- BEGIN stage6 -->
+| # | Step | Expect | Band | Source |
+|---|---|---|---|---|
+| 6.1 | fit 1.5 kΩ across R43 (motor 1) and R92 (motor 2); power up; measure the two thresholds | 1.767 V and 1.551 V | the trip is now at ±10.8 A (8.3 to 13.4 A: the band is wide because the two thresholds are now close together). From your own readings: (upper − lower) / 2 × 100 A for each volt | the solver and the hand sum in this script |
+| 6.2 | static test, negative side: supply 2 with + on a motor pad and − on the bus, current raised slowly from 0 | TRIP goes high between 8.3 and 13.4 A and STAYS high when the current is taken away | up to 16 W in the MOSFET's diode while it flows: seconds, not minutes | current runs motor pad → shunt → high-side diode → bus; 1.2 V at most (IPB027N10N5 p5) |
+| 6.3 | static test, positive side: supply 2 with + on the board's ground and − on a motor pad | the same, through the upper threshold | the motor pad sits up to 1.2 V below ground, inside what the amplifier (-4 V) allows | INA240 p4; ADS7038 p4 |
+| 6.4 | `clear` from the host | TRIP low again |  | the latch is clocked by TRIP_RESET |
+| 6.5 | motor connected, rotor free: `torque 4 --seconds 1` | 4 A in the clamp and in register 10; the rotor swings to one place and holds | under half the scaled trip's lowest; reading within 1.7 % and one converter step | shunt 1 %, INA240 p5, and the rail being 3.318 V where the FPGA's scale takes 3.3 V |
+| 6.6 | `torque 17 --seconds 1`: more than the scaled trip's highest | status: tripped. Every gate off about 2.08 µs after the level is passed; the current peaks about 1.6 A above it | 24 V over two windings of 16 µH for 2.08 µs; another motor: bus / (2 L) × 2.08 µs | lesson 14 (2.08 µs); the trip's own filter is 1.0 µs (TRIP_A), fixed |
+| 6.7 | the FPGA's own limits during 6.6 | did NOT act: its over-current fault is at 80 A for 3 periods and register 32 at 70 A | so what stopped the bridge was the board | `safety.v` I_TRIP, TRIP_N; `registers.py` |
+| 6.8 | scope on a low-side MOSFET's drain (the motor pad) at the moment of 6.6, and at the edges in 6.5 | overshoot above the bus: by hand 1.67 V for each ampere, so about 7 V at 4 A | WRITE IT DOWN. Volts per ampere × 86 A + 63.1 V must stay under 100 V before stage 8 | lessons 02 and 08: the 10 nH is assumed, this measures it |
+<!-- END stage6 -->
+
+Rows 6.2 and 6.3 need no switching at all: the bridge is asleep and the
+current runs through a MOSFET's own diode. Do them on each of the six
+motor pads. Rows 6.5 to 6.8 use the motor as the load: its windings are
+the inductance that keeps the current from jumping. Leave the current
+filter at its fast setting (register 6, bit 0 clear).
+
+**What this does not prove, and the risk that is left:**
+
+- that the trip acts in time at the real level, with the real rate of
+  rise. Lesson 14 simulates it. It is first met for real in stage 8.
+- that a MOSFET survives being switched off at the real level. Row 6.8
+  measures the spike at a small current so that it can be scaled up
+  before anyone tries.
+- that the amplifier and shunt read true at the top of their range.
+- a short at the board's own pads, with no cable inductance in the way:
+  lesson 14 says no trip is fast enough for that.
+
+There is no way to test those at full scale without the risk itself.
+
+## Stage 7: find out the motor, at a safe current
+
+The test resistors stay fitted for the first identification: the
+hardware trip is then close above the test current. The command is
+under the table, with the test current the script worked out.
+
+**The motor turns.** Its rotor must be free. Compare what it reports
+with the motor's own data sheet:
+
+<!-- BEGIN stage7 -->
+| Figure | Tolerance against the motor's data sheet | Source |
+|---|---|---|
+| resistance (with the board's own) | 5 % | lesson 16 |
+| inductance | 10 % | lesson 16: the weakest figure |
+| pole pairs, sensor direction | exact | lesson 16 |
+| sensor offset | 8 electrical degrees | lesson 16 |
+| back-EMF constant | 6 % | lesson 16 |
+| current afterwards | 5 % | lesson 16 |
+| time taken | about 1.1 s | lesson 16 |
+| test current | 4 A while the test resistors are fitted (lesson 16 used 10 A for its first motor) | under half the scaled trip's lowest |
+
+    cd host
+    python3 -m motorctl --interface socketcan --bus can0 --channel 1 identify --current 4 --save motor1.json
+<!-- END stage7 -->
+
+The last step of identification spins the motor. On the bench supply the
+speed in the hazards table applies. The project has no figure for how
+fast identification spins a motor on the bench voltage, so watch the
+supply's voltage display: if it rises above its setting, the motor is
+charging the bus. Stop (`clear`) and do this stage on the battery.
+
+*Not covered:* a motor that cannot turn freely; a sensor other than the
+one lesson 16 assumes; noise, which the simulated converter does not
+have.
+
+## Stage 8: the limits
+
+Take the test resistors off. Read row 2.9 again. From here the supply is
+the battery, through its own fuse, its pre-charge and an isolator
+switch. Clamp the rotor for the current steps, as lesson 15 does.
+
+<!-- BEGIN stage8 -->
+| # | Limit | Figure | Source |
+|---|---|---|---|
+| 8.1 | hardware trip, test resistors removed, thresholds measured again | ±80.2 A (74.6 to 86.0 A) | row 2.9 |
+| 8.2 | winding current (register 32) | 70 A after reset; the most that held in simulation was 76 A with the rotor clamped | lesson 15; `registers.py` |
+| 8.3 | current until the gate drivers' registers are written | 30 A on 50.4 V, by hand on an assumed 10 nH. Replace it with stage 6.8's measurement | the hazards table |
+| 8.4 | current held in both motors at once | about 35 A | `circuit.py` FPGA_MUST: the bulk capacitors' ripple rating |
+| 8.5 | battery current, drawing (register 30) | under the fuse's 83 A warm; one channel at 60 A at its corner takes 47 A, two take 95 A | `circuit.py` ENTRY (lesson 15) |
+| 8.6 | battery current, charging (register 31) | 0 after reset, which is NO limit. Braking at 60 A from top speed returns up to 26 A | lesson 15; `registers.py` |
+| 8.7 | over-voltage trip | 60.6 V (58.2 to 63.1 V). To test it the supply must reach 63.1 V; the bus is then left charged | row 2.11 |
+| 8.8 | at a standstill | 60 A in the motor takes under 5 A from the battery | lesson 15 |
+| 8.9 | heat | 60 A for as long as wanted only with the frame at 50 °C; 76 A is a short-term figure with no time worked out | lesson 15, quoting lesson 06 |
+<!-- END stage8 -->
+
+Go up in steps and stop at the first row that binds. Set registers 30
+and 31 before the motor is allowed to spin (`limits --draw ...
+--charge ...`). Watch the MOSFETs' temperature: nothing in the FPGA
+reads the thermistors yet.
+
+*Not covered:* how long any current above the continuous figure may
+last; a battery that refuses charge; field weakening.
+
+## What this whole document does not cover
+
+- It has never been used. The order of the stages is this document's
+  judgment, and so are the settings marked as choices.
+- The encoder ports with an encoder plugged in, and CAN with a second
+  board on the cable.
+- Radio noise, heat over hours, vibration.
+- Anything the layout adds. The board's stray inductance is the largest
+  unknown, and stage 6 is where it is first measured.

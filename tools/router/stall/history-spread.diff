@@ -1,0 +1,42 @@
+--- /home/elliot/Projects/fpga-motor-controller-board/tools/router/negotiate.py	2026-12-10 13:35:13.685469978 -0500
++++ negotiate.py	2026-12-10 14:52:22.329200134 -0500
+@@ -110,6 +110,18 @@
+ # be repeated; no small case shows the difference, which is a gap in cases.py.
+ HISTORY_GROWTH = 1.0
+ HISTORY_MAX = 1e4
++# History is laid on every cell within this many times (clearance + track width) of a cell in conflict, not on that
++# cell alone (2026-12-10; tools/router/stall/README.md). What two nets fight over is space as wide as a track and its
++# gap: 0.4 mm, 4 grid steps either way. History on the one cell of the centre line is a line one cell wide: the next
++# round's track steps across it for the price of 0.1 mm of track for each round of history, and crosses the other
++# net on fresh cells beside it. On small boards run for 120 rounds a net in conflict two rounds running was on the
++# same cells 0 times in 269 and 2 times in 419, and the most history any cell held was 5 and 8. So history did not
++# make a fought-over place dear, which is what PathFinder has it for (McMurchie and Ebeling 1995, section 3.1,
++# "second order congestion"). At 1.0 a track crossing a fought-over place meets 9 cells of history instead of 1.
++# On 38 random small boards (stall/cases_stall.py) 19 came clear within 120 rounds at 0 and 29 at 1.0.
++# LEFT OFF (0: the cell alone, as before) because at 1.0 three of cases.py's cases fail: gap_10_of_10_packed_at_end,
++# cap_B and fpga_whole_in_its_area. The whole board has not been run with it. No reference for the value.
++HISTORY_SPREAD = 0.0
+ 
+ # A cell with open board on every side can be made to cost this much more than one beside copper's keep-out or
+ # another net's space (astar.c, track_price), so that tracks run along what is there. Tried on 2026-12-09 at 0.03 and
+@@ -1695,11 +1707,19 @@
+             if patience and since >= patience and not narrow:
+                 self.log(f"stopping: no fewer than {fewest} nets in conflict for {since} rounds")
+                 break
++            fought = {}                                      # layer -> cells in conflict this round
+             for net in clashing:
+                 for k, c in clashes[net]:
+                     for kk in (range(len(self.layers)) if k < 0 else [k]):
+-                        self.history[kk].ravel()[c] += step
++                        if HISTORY_SPREAD:
++                            fought.setdefault(kk, set()).add(c)
++                        else:
++                            self.history[kk].ravel()[c] += step
+                 self.reach[net] = min(2 * self.reach.get(net, self.margin), max(REACH_MAX, self.margin))
++            for kk, cells in fought.items():                 # (each cell once a round, however many conflicts are near it)
++                y0, x0, mask = self._dilate(cells, HISTORY_SPREAD * (self.clearance + self.width) / self.pitch)
++                target = self.history[kk, y0:y0 + mask.shape[0], x0:x0 + mask.shape[1]]
++                np.add(target, step, out=target, where=mask)
+             np.minimum(self.history, HISTORY_MAX, out=self.history)
+             step *= history_growth
+             present = min(present * present_growth, PRESENT_MAX)

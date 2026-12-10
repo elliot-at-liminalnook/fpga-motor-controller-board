@@ -1,0 +1,12 @@
+* lesson 11, two-channel board: the bus after both channels trip at 79.7 A (written by dual.py)
+L1 0 a1 2.4e-05 ic=79.72868217054265
+L2 0 a2 2.4e-05 ic=79.72868217054265
+D1 a1 bus DI
+D2 a2 bus DI
+.model DI D(is=1e-9 n=0.05 rs=1m)
+Cbus bus 0 0.0012553999999999998 ic=63.9
+.control
+tran 0.2u 400u uic
+wrdata out.txt v(bus)
+.endc
+.end

@@ -1,0 +1,53 @@
+* Lesson 03 for the two-channel board, part1. Written by dual.py from board/dual/circuit.py; do not edit.
+Vrip rip 0 dc 1.65 ac 1 SIN(1.65 0.01 20000.0)
+Vstep in rip PULSE(0 0.1 0.0004 1n 1n 1 2)
+* f, s: the filter alone, fast and slow. af, as: the same behind the amplifier's own lag
+Vf fso in 0
+Vs sso in 0
+Rff fso fadc 1000.0
+Cff fadc 0 1e-09
+Cwf fadc fcf 6e-12
+Csf fcf 0 1.5000000000000002e-08
+Rkf fadc fcf 100000.0
+Rwf fadc fcf 1000000000.0
+Rtf fso ftrip 1000.0
+Ctf ftrip 0 1e-09
+Rfs sso sadc 1000.0
+Cfs sadc 0 1e-09
+Cws sadc scf 6e-12
+Css scf 0 1.5000000000000002e-08
+Rks sadc scf 100000.0
+Rws sadc scf 7.5
+Rts sso strip 1000.0
+Cts strip 0 1e-09
+Raaf in afal 1k
+Caaf afal 0 3.97887e-10
+Baf afso 0 V = min(max(v(afal), 0.01), 3.0999999999999996)
+Rfaf afso afadc 1000.0
+Cfaf afadc 0 1e-09
+Cwaf afadc afcf 6e-12
+Csaf afcf 0 1.5000000000000002e-08
+Rkaf afadc afcf 100000.0
+Rwaf afadc afcf 1000000000.0
+Rtaf afso aftrip 1000.0
+Ctaf aftrip 0 1e-09
+Raas in asal 1k
+Caas asal 0 3.97887e-10
+Bas asso 0 V = min(max(v(asal), 0.01), 3.0999999999999996)
+Rfas asso asadc 1000.0
+Cfas asadc 0 1e-09
+Cwas asadc ascf 6e-12
+Csas ascf 0 1.5000000000000002e-08
+Rkas asadc ascf 100000.0
+Rwas asadc ascf 7.5
+Rtas asso astrip 1000.0
+Ctas astrip 0 1e-09
+.tran 20n 800u 0 20n
+.control
+set wr_singlescale
+run
+wrdata part1__tran.dat v(in) v(fadc) v(sadc)
+ac dec 200 1 10meg
+wrdata part1__ac.dat vm(fadc) vm(sadc) vp(afadc) vp(asadc)
+.endc
+.end

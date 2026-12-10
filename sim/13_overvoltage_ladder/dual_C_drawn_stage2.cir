@@ -1,0 +1,51 @@
+* Lesson 13, two-channel board, stage 2: the bridges are off; 2 motor(s) at 12900 rpm run down into the bus
+.model DB D(IS=1.736e-10 N=1 RS=0.0022)
+Cbulk bus nb 0.0012 ic=63.25953
+Resr nb 0 0.00125
+Rdiv bus 0 21425
+Btvs bus 0 I = (V(bus) > 71.2) ? (V(bus) - 71.2) / 3.50000 : 0
+Rn1 n1 0 1meg
+Dh10 ph10 bus DB
+Dl10 0 ph10 DB
+Rs10 ph10 0 85700
+L10 ph10 a10 1.6e-05 ic=-0.00000
+R10 a10 c10 0.0395
+Ve10 c10 n1 SIN(0 27.58473 1505.00000 0 0 0.0000)
+Dh11 ph11 bus DB
+Dl11 0 ph11 DB
+Rs11 ph11 0 85700
+L11 ph11 a11 1.6e-05 ic=65.81793
+R11 a11 c11 0.0395
+Ve11 c11 n1 SIN(0 27.58473 1505.00000 0 0 -120.0000)
+Dh12 ph12 bus DB
+Dl12 0 ph12 DB
+Rs12 ph12 0 85700
+L12 ph12 a12 1.6e-05 ic=-65.81793
+R12 a12 c12 0.0395
+Ve12 c12 n1 SIN(0 27.58473 1505.00000 0 0 -240.0000)
+Rn2 n2 0 1meg
+Dh20 ph20 bus DB
+Dl20 0 ph20 DB
+Rs20 ph20 0 85700
+L20 ph20 a20 1.6e-05 ic=-0.00000
+R20 a20 c20 0.0395
+Ve20 c20 n2 SIN(0 27.58473 1505.00000 0 0 0.0000)
+Dh21 ph21 bus DB
+Dl21 0 ph21 DB
+Rs21 ph21 0 85700
+L21 ph21 a21 1.6e-05 ic=65.81793
+R21 a21 c21 0.0395
+Ve21 c21 n2 SIN(0 27.58473 1505.00000 0 0 -120.0000)
+Dh22 ph22 bus DB
+Dl22 0 ph22 DB
+Rs22 ph22 0 85700
+L22 ph22 a22 1.6e-05 ic=-65.81793
+R22 a22 c22 0.0395
+Ve22 c22 n2 SIN(0 27.58473 1505.00000 0 0 -240.0000)
+.tran 5e-08 0.000527115 0 5e-08 uic
+.control
+set wr_singlescale
+run
+wrdata dual_C_drawn_stage2.dat v(bus) i(L10) i(L11) i(L12) i(L20) i(L21) i(L22)
+.endc
+.end

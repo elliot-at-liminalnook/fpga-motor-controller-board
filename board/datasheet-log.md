@@ -131,15 +131,13 @@ table 5-1). This section is kept as history.
 
 ## Not read
 
-- **Panasonic EEHZS1K101UV (bulk capacitors): land pattern UNVERIFIED.**
-  The board uses KiCad's `Capacitor_SMD:CP_Elec_10x12.5` (two pads of
-  4.4 × 2.5 mm, centres 8.4 mm apart, read from the footprint file). The
-  maker's land pattern was not read: the only Panasonic file at hand is
-  a four-page brochure with no drawing, and lesson 09 read the
-  catalogue's ratings (pages 41 to 42) but not its drawing (pages 16 to
-  17). The part's ratings are cited in `sim/09_bus_capacitors/README.md`
-  section 4, not here. Compare the footprint with the drawing before any
-  board is ordered.
+- ~~Panasonic EEHZS1K101UV (bulk capacitors): land pattern UNVERIFIED.~~
+  **Read since; closed 2026-12-10.** Both boards now use
+  `channel:Panasonic_G16_CP_Elec_10x16.5`, built from the maker's land
+  pattern (`channel/footprints.py`), and the part drawn is the
+  EEHZS1K101UP. Its ratings and land pattern are logged with their pages
+  under "The bulk capacitors: Panasonic's two files" at the end of this
+  log.
 
 - The LM5008A's own datasheet, which the DRV8353 datasheet points to for
   the regulator's full design procedure. **Changed 2026-11-25:** one
@@ -1620,3 +1618,176 @@ in this file, "Unverified: which pull-up strength the FPGA uses while loading", 
 - **Not read:** any capacitor maker's datasheet; a resistor maker's for R103 and R145 beyond the power row of RES
   (no maker is chosen for them).
 - **Not read: the receiver with a fuller fail-safe** (its maker's site refused). The capacitor was used instead.
+
+## The FPGA's multiplier blocks, and what the open tools were found to do (2026-12-10)
+
+For `fpga/dual/rtl/mul_dsp.v` (one multiplier in one of the GW5A-25's own multiplier blocks, used five times),
+`fpga/dual/build.py` (place, route, timing, pins, the file to load) and `fpga/dual/pnr_facts.py`.
+
+A "DSP block" is a block of the FPGA made for multiplying: it does in one place what would otherwise take several
+hundred of the ordinary logic cells.
+
+### Document
+
+In `docs/datasheets/` (out of git). One plain HTTP GET from `cdn.gowinsemi.com.cn/UG305E.pdf`.
+Pages below are the printed ones ("n of 88").
+
+| Short name | What | Document | Revision | First 16 of SHA-256 | File |
+|---|---|---|---|---|---|
+| UG305 | Gowin Arora V Digital Signal Processing (DSP) User Guide | UG305-1.0.1E | 1.0.1E, 07/04/2025 | d433b3fccd89ef2f | `gowin_ug305e.pdf` (UG305E.pdf) |
+| DS1103 | as in the tables above | | | | already here |
+
+### What was read, and where
+
+| What | Used for | Where |
+|---|---|---|
+| "All operands for arithmetic operation are signed numbers" | A and B are taken as signed; no sign setting exists to get wrong | UG305 p4 |
+| Each DSP has a 27 × 18 multiplier, a 26-bit pre-adder and a 48-bit adder ("ALU"); a 27 × 36 multiplier needs two blocks | one block per multiplier: MULTALU27X18, not MULT27X36 | UG305 p4, p12; DS1103 2.5, p29 |
+| MULTALU27X18 works out "DOUT = ±(A * B)", optionally ± C, + the last DOUT, + CASI (the block before) | the mode wanted is the first: A × B alone | UG305 4.2.1, p29 |
+| Ports: A[26:0], B[17:0], D[25:0], C[47:0], CASI[47:0], SIA[26:0], CLK[1:0], CE[1:0] ("active-high"), RESET[1:0] ("active-high"), ADDSUB[1:0], CSEL, CASISEL, ACCSEL, ASEL, PSEL, PADDSUB; outputs DOUT[47:0], CASO[47:0], SOA[26:0] | the instance's port list; the product of 27 × 18 signed bits is DOUT[44:0] | UG305 table 4-5, p31 |
+| AREG_CLK, BREG_CLK, DREG_CLK, C_IREG_CLK, C_PREG_CLK, PREG_CLK, OREG_CLK and every control input's IREG and PREG: "BYPASS: bypass mode", the default of each | every register inside the block switched off: the two register stages are ordinary flip-flops outside it | UG305 table 4-6, p32 to p41 |
+| FB_PREG_EN, SOA_PREG_EN: "FALSE: Bypass mode" | the same | UG305 table 4-6, p40, p41 |
+| C_SEL 1'b0 "select 0", 1'b1 "select C"; CASI_SEL 1'b0 "select 0", 1'b1 "select CASI"; ACC_SEL 1'b0 "select PRE_LOAD", 1'b1 "select output feedback"; PRE_LOAD default 48'h0; ADD_SUB_0 and ADD_SUB_1 1'b0 "addition" | nothing is added to the product: C_SEL = 0, CASI_SEL = 0, ACC_SEL = 0 with PRE_LOAD = 0, both ADD_SUB = 0 | UG305 table 4-6, p41 to p43; figure 4-5, p30 |
+| DYN_A_SEL, DYN_P_SEL, DYN_P_ADDSUB, DYN_ADD_SUB_0, DYN_ADD_SUB_1, DYN_CASI_SEL, DYN_ACC_SEL, DYN_C_SEL: "FALSE": the static parameter decides, not the pin | all "FALSE": no pin can change the mode while running | UG305 table 4-6, p41 to p43 |
+| A_SEL 1'b0 "select A" (not SIA); P_SEL 1'b0 "select INA" (not INA ± D) | A goes to the multiplier as it is | UG305 table 4-6, p41, p42 |
+| MULT12X12_EN "FALSE: 27X18 mode" | the full-width multiplier | UG305 table 4-6, p43 |
+| Gowin's own example ties SIA, ACCSEL, CASISEL, ASEL, PSEL, CSEL, ADDSUB, PADDSUB and the second CLK, CE and RESET to ground, and writes CLK as {gnd, clk}, CE as {gnd, ce}, RESET as {gnd, reset} | the unused inputs are tied to 0; CLK = {0, clk}, CE = {0, 1}, RESET = {0, 0} | UG305 p44 |
+| DSP timing: clock to output from the input register 0.25 ns, pipeline register 0.08 ns, output register 0.04 ns at most (C1/I0). **Nothing else**: no figure for the multiplying itself, none for set-up | why the multiplier's own delay is taken from apicula's table, and said to be unverified | DS1103 table 3-30, p66 of 87 |
+
+### What the open tools were read to do (their installed source, not a datasheet)
+
+nextpnr 0.11.1 (`~/.local/opt/fpga-tools/nextpnr`) and apicula 0.36 (`~/.local/opt/fpga-tools/venv`), both installed
+with the owner's permission on 2026-12-10.
+
+| What | Used for | Where |
+|---|---|---|
+| yosys's copy of MULTALU27X18 has `C_SEL = 1'b1` as its default; Gowin's table says 1'b0 | every mode parameter is written out in `mul_dsp.v`, none left to a default | yosys `gowin/cells_xtra_gw5a.v`; UG305 table 4-6, p43 |
+| gowin_pack reads each of those parameters from the netlist, with Gowin's defaults where one is missing | the parameters in `mul_dsp.v` are what reaches the file | apycula `gowin_pack.py`, `set_multalu27x18_attrvals`, `multalu27x18_defaults` |
+| gowin_pack also sets fuses its authors have not identified ("UNK_192", "UNK_CLK_191: find out whose clock this is") | **unverified**: the mapping of this block is not fully understood by its own authors | the same function |
+| nextpnr has cell delays for LUT, ALU, flip-flop and block RAM only; a cell with none is left out of timing | paths through a multiplier block are **not timed by nextpnr**; `build.py` adds them up itself | nextpnr `himbaechel/uarch/gowin/gowin_arch_gen.py`, `create_timing_info`; `himbaechel/arch.cc`, `get_port_timing_class_default` |
+| apicula's delay table has multiplier figures ("mult", "mult36x36", "multadd": input to output 3.63 to 3.78 ns at C1/I0) that nextpnr does not use | `build.py` uses the largest, 3.78 ns | apycula chipdb `GW5A-25A`, `timing` |
+| gowin_pack does not read ICP_SEL, LPF_RES or LPF_CAP from the PLLA. It works out a charge-pump current and a resistor from the phase detector's and the oscillator's frequencies, by a formula its source credits to Gowin's guide for the older families (UG286), with its own table of resistors for the GW5A-25. LPF_CAP is always 0 | what is in the file for 50 MHz and 900 MHz: ICP_SEL 130, resistor number 4, KVCO 2, FLDCOUNT 32. **Unverified against Gowin's software** | apycula `gowin_pack.py`, `get_pll_pump`, `get_pll_attrvals` (GW5A), `get_pll_freq_R` (GW5A_25A) |
+| nextpnr takes `create_clock ... [get_nets {name}]`; with `[get_ports {clk50}]` it constrained the wire before the pin buffer and timed the real clock at its default 12 MHz | `tang25k.sdc` now names the net after the buffer, `clk50_IBUF_I_O` | found by building, 2026-12-10; `build.py` part 3 checks it |
+| apicula's pin table for the MG121N package: 82 balls with a pin buffer; E2 is IOB12A | `build.py` part 4 | apycula chipdb `pinout`; agrees with UG985 |
+
+### Unverified
+
+- **That the multiplier block multiplies as set up.** No open simulation model of Gowin's primitive exists. The
+  simulations run plain Verilog in its place. `mul_dsp.v` checks eight known products on the part after every reset
+  and the channel does not run if one is wrong.
+- **The multiplier's delay.** apicula's table, largest figure; which row is this block's is not known.
+- **The PLL's loop filter**, as above. The earlier entry "what the open tools write for them is not known here" is
+  now answered (the row above), but whether the PLL locks with it is not.
+- **Nothing has been loaded into a module.**
+
+## The two-channel board: the fixes after the audit of 2026-12-10 (`decisions.md` 41)
+
+No new datasheet. Each figure below was read again on 2026-12-10 from the PDF already in `docs/datasheets/`.
+
+| What the datasheet says | What the board does with it | Where |
+|---|---|---|
+| TLV62569P, PG: open drain; high impedance above 95 % of the output, low below 90 % (typical), in shut-down, in thermal shut-down and for 1.4 V < VIN < UVLO; high impedance again for VIN ≤ 1.4 V | PG is on `RUN`; the NOR gate reaches `RUN` through 10 kΩ (R159) | SLVSDG1C p7, 7.4.2 and table 1 |
+| TLV62569P, PG: sinks 1 mA; 0.4 V at most at 1 mA (given at VIN = 5 V); leakage 0.01 µA; delay 40 µs | 3.6 V / 10 kΩ = 0.36 mA | SLVSDG1C p4 |
+| TLV62569: feedback voltage 0.588 / 0.6 / 0.612 V; UVLO 2.3 typical, 2.45 V at most, falling | the over-voltage level's corners (`check.py` part 13) | SLVSDG1C p4 |
+| SN74LVC1G08: supply 1.65 to 5.5 V; low input 0.35 × VCC at 1.65 to 1.95 V, 0.8 V at 3 to 3.6 V | the may-run gate reads PG's 0.4 V as low even at 1.65 V | SCES217 p5 |
+| DRV8353: "MOSFET drain sense pin voltage slew rate (VDRAIN)" 2 V/µs, absolute maximum; VM 80 V; VDRAIN 102 V | pre-charge is required off the board; no part on VDRAIN | SLVSDY6A p10 |
+| DRV8353: logic inputs (ENABLE) high from 1.5 V | below 1.4 V of rail nothing can enable | SLVSDY6A p12 |
+| DRV8353: VCP and VGLS "X5R or X7R, 1-µF, 16-V"; DVDD "X5R or X7R, 1-µF, 6.3-V"; VM "0.1-µF ... and greater than or equal to 10-µF local capacitance" | the value strings of CVCP, CVGLS, CDVDD; CVM2 left without a kind | SLVSDY6A, the pin table (page not noted) |
+| SN74LVC1G66: switch I/O voltage −0.5 V to VCC + 0.5 V; diode current ±50 mA; the negative rating may be exceeded if the clamp current is observed | the phase filter is rewired so no pin leaves the rails | SCES323 p5 |
+| LM339LV: input offset ±3 mV over temperature; common-mode range ground to V+ | the trip level's corners; the new nets `TRIP_x` and `OV_SENSE` are inside the range | SNOSDA4D p8 |
+| Vishay SMBJ: 600 W for a 10/1000 µs pulse; 5.0 W on an infinite heat sink at 50 °C. SMBJ58A: stands off 58 V, 64.4 to 71.2 V at 1 mA, 93.6 V at 6.4 A | the 58 V back-EMF limit for the FPGA | doc. 88392 p1, p2 |
+| TPS62933: boot capacitor "X5R or better ... 16-V or higher"; output capacitance in table 10-2 is effective: 10 µF least, 20 µF typical at 5 V, 500 kHz | value strings of the 5 V regulator's capacitors | SLUSEA4D p29, p32 |
+| Gowin GW5A-25 MG121N: ball G8 is IOT68B, bank 1, DQ0 group, no start-up or programming job | `SYS_OK_R` on J1 pin 18 | UG985-1.9.5E, "Pin List MG121N" |
+| 1 kΩ into the module on `SYS_OK_R`; 10 kΩ from the NOR gate to `RUN`; 1 kΩ and 1 nF trip filters; 1 nF on the over-voltage divider; 0.1 % for five resistors; "1u 10V X7R" at the converters | | no reference, design decision |
+
+### Unverified
+
+- **No capacitor maker's voltage (DC-bias) curve.** Tried on 2026-12-10 and refused or not found: TDK (403), Würth
+  (403), Murata (404), KEMET (certificate error). Half the printed value is used as an allowance.
+- ~~Panasonic's catalogue for the bulk capacitors (404)~~. **Read since; closed 2026-12-10:** the 2.98 A ripple figure
+  is 3,500 mA × 0.85, both read in `panasonic_zsu.pdf` p2. See "The bulk capacitors: Panasonic's two files" below.
+- **"A surge diode fails short when overheated":** not in Vishay's datasheet.
+- **PG's low level below VIN = 5 V**, and TI's largest allowed output capacitance for the TPS62933 (not read).
+- **Whether 41.2 kΩ, 3.3 kΩ, 10 kΩ and 23.7 kΩ are sold at 0.1 %** by a chosen maker: no maker is chosen.
+
+## The bulk capacitors: Panasonic's two files (added 2026-12-10)
+
+The twelve bulk capacitors (`dual/circuit.py`, "100u 80V EEHZS1K101UP", footprint
+`channel:Panasonic_G16_CP_Elec_10x16.5`). Lessons 04, 09 and 12 had cited these figures from an earlier reading and
+marked some of them unverified, because the files were not in the project. Both files are now in
+`docs/datasheets/` (saved 2026-12-10 14:27; where they were fetched from was not recorded). Every figure below was
+read again from them on 2026-12-10.
+
+What this does not cover: any measurement; the surge rating outside 15 to 35 °C (the sheet gives none); whether a
+seller stocks the part (the row is marked "NEW"; no distributor listing was found, see `dual/BOM.md`).
+
+### Documents
+
+| Short name | What | Document | Revision | First 16 of SHA-256 | File |
+|---|---|---|---|---|---|
+| ZSU | Panasonic ZSU series, conductive polymer hybrid aluminium electrolytic capacitors, 9 pages | "ZSU series catalog" | page footer dated 11-May-26 | 43a8f1bd88e62eac | `panasonic_zsu.pdf` |
+| PCAT | Panasonic hybrid capacitor catalogue, 72 pages (the reviewer of 2026-12-10 matched it to Panasonic's DMD0000COL92) | "Hybrid products catalog", edition 2026.5 | page footers dated 30-Jan-26 | f66c78f5de8ae437 | `panasonic_hybrid_catalog_2026.5.pdf` |
+
+The catalogue's printed page numbers are two less than the PDF's (printed 17 is PDF page 19; printed 4 is PDF 6).
+
+### What was read, and where
+
+| Fact | Used for | Where |
+|---|---|---|
+| One row for 80 V, 100 µF, size code G16 (10.0 × 16.5 mm), with two part numbers: EEHZS1K101UP (standard) and EEHZS1K101UV (vibration-proof). Ripple current 3,500 mA rms at 100 kHz and 125 °C (2,400 mA at 135 °C); ESR 15 mΩ at 100 kHz, 20 °C; tan δ 0.08; the row is marked "NEW" | the part value; lessons 09 and 12's ESR and ripple rating. UP and UV have the same ratings, so lesson 09's reading of the UV row holds for the UP drawn | ZSU p2, characteristics list; also PCAT PDF p44 (printed 42) |
+| Frequency correction for ripple current, 100 µF and up: 0.85 for 20 to 30 kHz and for 30 to 50 kHz | 3,500 mA × 0.85 = 2.98 A allowed at the PWM frequency (lesson 09) | ZSU p2, "Frequency correction factor for ripple current" |
+| Surge voltage = rated voltage × 1.25, at 15 to 35 °C: 100 V for this part | lessons 04 and 12: peaks over 80 V are covered only by this, and only in that temperature range; margins are still counted against 80 V | ZSU p1, "Specifications" |
+| Size G16: diameter 10.0, length 16.5 ± 0.3 (16.8 vibration-proof), base plate A, B 10.3 ± 0.2 | the footprint's body | ZSU p1, "Dimensions" |
+| Land pattern, standard G16: a (land space) 4.6, b 4.1, c 2.0 mm | the footprint's pads (`channel/footprints.py`, CAN_GAP, CAN_PAD_LONG, CAN_PAD_WIDE) | PCAT printed p17 (PDF p19), "Land / Pad pattern" |
+| "Ensure that a rush current does not exceed 100 A" | lesson 12: 66 A per can at plug-in is under it | PCAT printed p4 (PDF p6), cautions, "Charge/discharge" |
+
+
+## The two-channel board: the fixes after the re-checks of 2026-12-10 (`decisions.md` 42)
+
+Each figure below was read on 2026-12-10 from the PDF in `docs/datasheets/` (pdftotext, and the rendered page where a
+curve or drawing was needed). Four documents are new.
+
+### Documents
+
+| Tag | Part | Document | Revision | SHA-256 (first 16) |
+|---|---|---|---|---|
+| NTC | TDK (EPCOS) B57330V2103F260 thermistor, 0603 | "NTC thermistors, SMD, 0603, standard series" (TDK's file) | as downloaded 2026-12-10 | 0dc6d39e03655b49 |
+| SUL | Sullins SPC02SYAN shorting link | Sullins 2019 catalogue | 2019 | 44e4b4485b961a87 |
+| STB | Stäubli FLEXI-E wire (the motor and battery pads) | CAB-Main-11014119-en | as downloaded 2026-12-10 | 5892cfa74f04a10b |
+| G17 | TI SN74LVC1G17 Schmitt buffer (read for P4/P9; NOT on the board) | SCES351Y | Y, October 2025 | b1c2be84689e790f |
+
+### What was read, and where
+
+| What the datasheet says | What the board does with it | Where |
+|---|---|---|
+| B57330V2103F260: 10 kΩ at 25 °C, ±1 %; B25/50 3380 K; B25/85 3435 K ±1 %; "260" the 180 mm reel | TH1, TH2's value string; priced in `bom.py` by NCP18XH103F03RB as a stand-in | NTC p2, p3 |
+| SPC02SYAN: closed-top 2.54 mm shorting link; the code read with the page's key | the CAN END link as a BOM line (`circuit.LOOSE_PARTS`) | SUL printed p129 (PDF p131) |
+| FLEXI-E 2.5 mm²: 32 A; 4 mm²: 42 A; 6 mm²: 54 A | motor and battery pads now take 6 mm² wire (`check.py` [42 g]) | STB p9, p11 |
+| D/CRCW1206 e3: 0.25 W at 70 °C, 200 V | R104 in 1206; `bom.py`'s 1206 rating | `vishay_dcrcwe3.pdf` p1 |
+| Packaging tables: DRV8353RSRGZR, INA240A1PWR, SN74LVC1G66DBVR, ADS7038IRTER, ISO7763DWR; 0ACH-K100 and code TE | the full order codes in `circuit.py` (`bom.py` ORDER_SOURCE) | drv8353 PDF p83; ina240 p27; sn74lvc1g66 p21; ads7038 p78; iso7763 p39; belfuse_0ach p1, p3 |
+| IPB027N10N5: "Type/Ordering Code" IPB027N10N5, no reel suffix | the suffix ATMA1 is a seller's code, NOT read in a maker's table | ipb027n10n5.pdf p1 |
+| KiCad's `D_SMB` footprint: the triangle on F.Fab points to pad 1 (apex at x = −0.649 mm) | pad 1 is the cathode; D3, D4 drawn one-directional, K on the positive net | `/usr/share/kicad/footprints/Diode_SMD.pretty/D_SMB.kicad_mod`; Vishay 88392 p1 (band = cathode; CA = two-directional) |
+| SN74LVC1G66: switch leakage 1 µA at most over temperature | the 1 MΩ keep resistor's loading (`check.py` [42 f]) | SCES323R p7 |
+| INA240A1/A2/A3/A4: 20, 50, 100, 200 V/V | `check.py` [28] reads the gain from the part drawn | SBOS662C p1 |
+| CSS2H-2512: power rated at a 70 °C TERMINAL; straight-line derating to 0 at 170 °C | `bom.py`: the shunt's rating at an assumed 82 °C terminal (42 n) | `bourns_css2h-2512.pdf` p1 note 1, p3 (rendered curve) |
+| ADS7038: AINx −0.3 V to AVDD + 0.3 V; "Current through any pin" ±10 mA, "Limit pin current to 10mA or less" | 42 o: 0.54 mA while +3V3 starts, inside; the voltage is OPEN | SBAS979C p4, 6.1 and note 2 |
+| ISO7763: VCC1, VCC2 −0.5 V at least | 42 p: swapped CAN cable OPEN | SLLSER1H p6 |
+| TCAN1044A: VCC, VIO −0.3 V at least | 42 p | tcan1044a-q1.pdf p4 |
+| SMBJ: forward voltage given only as 3.5 V at most at 50 A, one-directional only | 42 p: no low-current forward drop to work with | Vishay 88392 p2 note 6 |
+| SN74LVC1G08: input transition rate 10 ns/V at VCC 3.3 ± 0.3 V; Ci 4 pF typical | 42 r: RUN's edge through 10 kΩ | SCES217AA p5, p6 |
+| SN74LVC1G17: DBV pins 1 NC, 2 A, 3 GND, 4 Y, 5 VCC; VCC 1.65 to 5.5 V; at 1.65 V VT+ 0.76 to 1.13 V, VT− 0.35 to 0.59 V; at 3 V hysteresis 0.51 to 0.83 V. The recommended-conditions table (p5) has no transition-rate row; 8.1 says it suits slow or noisy inputs | 42 r: why a Schmitt buffer at PG was not drawn (VT− 0.35 V against PG's 0.4 V) | SCES351Y p3, p5, p6, p11 (8.1) |
+| SN74LVC1G14: no transition-rate row in the document | `check.py` [42 r] counts it as a Schmitt input | SCES218AA |
+| TLV62569: PG sinks 1 mA, 0.4 V at most at 1 mA | 42 r: R159 cannot go below 3.6 kΩ | SLVSDG1C p4 |
+
+### No reference, design decision, or allowance
+
+- The 20 % voltage margin on every capacitor, and the C0G-at-1-nF-and-under rule: design decisions (`bom.py`).
+- The shunt's 82 °C terminal: an ALLOWANCE (50 °C frame + 32 °C copper rise, LAYOUT.md), not a figure from a datasheet.
+- The 0.6 V protection-diode drop at the ADS7038's input: the datasheet (p14) says the diode is there but gives no drop.
+- SPC02SYAN's $0.10: a guess; no seller's price was read.
+
+### Unverified
+
+- Whether a 1 µF 25 V X7R is made in 0603 (C16, C75): no maker's table read.
+- The TDK thermistor is priced by another maker's part (NCP18XH103F03RB).
+- The suffix ATMA1 on IPB027N10N5 (sellers only).

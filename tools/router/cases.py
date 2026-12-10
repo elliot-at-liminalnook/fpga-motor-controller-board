@@ -803,6 +803,17 @@ def mend(what):
         return dict(base, nets={"VCC": [(3, 6), (17, 6)]}, planes={"VCC": ("In2.Cu", [(0, 0, 20, 12)])}, fixed=[("VCC", "F.Cu", (3, 6), (3, 7))],
                     fixed_vias=[("VCC", (3, 7))], length_range=(0.3, 0.7), vias=(1, 1),
                     why="two pads of a plane's net, one with its via already: only the other gets one")
+    if what == "plane_via_beside":
+        # SEEN ON THE TWO-CHANNEL BOARD, 2026-12-10 (board/dual/layout.py): a MOSFET's ground lead with a field of
+        # ground vias at its end. One via's copper overlapped the pad's edge by 0.11 mm with its centre outside the
+        # pad. The router did not count the two as joined (it asked only whether the via's CENTRE was in the pad),
+        # gave the pad a via of its own, and stood it 0.15 mm, centre to centre, from the one there: two holes
+        # drilled into each other (KiCad: hole_to_hole, 18 times), since only other nets' holes were kept away from.
+        # Here: a via of the plane's net overlaps the left pad's lower edge by 0.1 mm, its centre 0.2 mm outside.
+        # By hand: that pad is joined already; only the right pad gets a via, and nothing is laid at the left.
+        return dict(base, nets={"VCC": [(3, 6), (17, 6)]}, planes={"VCC": ("In2.Cu", [(0, 0, 20, 12)])}, fixed_vias=[("VCC", (3, 6.45))],
+                    length_range=(0.3, 0.7), vias=(1, 1),
+                    why="a via of the plane's own net overlaps a pad's edge with its centre outside the pad: the pad is joined already, and gets no second via")
     if what == "plane_done":
         return dict(base, rounds=0, nets={"A": [(3, 6, "T"), (17, 6, "T")]}, planes={"A": ("In2.Cu", [(0, 0, 20, 12)])}, length_range=(0, 0), vias=(0, 0),
                     why="two drilled pins joined through their plane and no track between: nothing is listed, nothing is added")
@@ -920,6 +931,7 @@ CASES = {
     "repair_plane_pad_without_via": lambda: mend("plane_pad"),
     "repair_plane_one_pad_has_its_via": lambda: mend("plane_one_has_via"),
     "repair_joined_through_plane": lambda: mend("plane_done"),
+    "repair_plane_via_beside_pad": lambda: mend("plane_via_beside"),
     "repair_through_an_area": lambda: mend("in_area"),
     "direct_left_to_prices": lambda: direct("left_to_prices"),
     "direct_declared": lambda: direct("declared"),

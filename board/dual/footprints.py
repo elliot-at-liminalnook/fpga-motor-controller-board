@@ -133,7 +133,11 @@ def coil():
 
 
 if __name__ == "__main__":
-    LIBRARY.mkdir(exist_ok=True)
+    # A folder given on the command line is written instead of dual.pretty/ (since 2026-12-10, decisions.md 42 k):
+    # check.py writes into a temporary folder and compares, so that running the check never changes the project's files.
+    import sys
+    out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else LIBRARY
+    out.mkdir(exist_ok=True)
     for name, body in ((DF40_NAME, socket()), (FUSE_NAME, fuse()), (COIL_NAME, coil())):
-        (LIBRARY / f"{name}.kicad_mod").write_text(body)
-        print(f"wrote {LIBRARY.name}/{name}.kicad_mod")
+        (out / f"{name}.kicad_mod").write_text(body)
+        print(f"wrote {out.name}/{name}.kicad_mod")

@@ -1,0 +1,25 @@
+# The model for the tang25k-gating proof. run.sh replaces @TOP@ with the tang25k_top.v to check and
+# @INIT@ with either nothing (power-up values from the RTL's own initialisers, all zero) or a line
+# that starts the 2^17 lock counter near its top, so the bounded half of the proof reaches "go" high.
+read_verilog -sv -noblackbox -DDUAL_TOP_HOLD stubs.v @TOP@
+hierarchy -top tang25k_top
+proc
+flatten
+# lock, go and dual_top's hold input are inside tang25k_top: make them ports so the wrapper sees them
+expose w:lock w:go w:dual.hold
+# every output of the PLLA and dual_top stubs (LOCK, the 36 MHz clock, all of dual_top's outputs)
+# becomes a free input: any value at any step
+setundef -undriven -expose
+rename tang25k_top dut
+read_verilog -sv wrapper.v
+hierarchy -top wrapper
+proc
+flatten
+setundef -undriven -expose
+@INIT@
+# Each clock (clk50 and the PLL's output) becomes an ordinary free input sampled on a fast global
+# step. A register updates on a step where its clock is seen to rise; an asynchronous clear acts on
+# the step it is asserted. So the two clocks are independent: either may stop, run at any rate, or
+# rise together with the other.
+clk2fflogic
+opt_clean

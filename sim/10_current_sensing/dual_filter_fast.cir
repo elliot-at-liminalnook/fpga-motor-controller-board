@@ -1,0 +1,14 @@
+* Lesson 10 for the two-channel board: the current filter, fast setting. Written by dual.py, do not edit
+VIN in 0 AC 1
+RA in amp 1k
+CA amp 0 3.97887e-10
+EA so 0 amp 0 1
+RF so curr 1000
+CF curr 0 1e-09
+RK curr cf 100000
+CS cf 0 1.5e-08
+.control
+ac lin 1 1283.33 1283.33
+print vr(curr) vi(curr)
+.endc
+.end

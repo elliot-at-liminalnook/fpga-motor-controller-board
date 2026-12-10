@@ -97,7 +97,7 @@ RES = [(value_of(value), nets, note_) for _, _, lib, value, _, nets, _, note_ in
 PULL_DOWNS = {next(n for n in nets.values() if n != "GND"): r for r, nets, _ in RES if "GND" in nets.values() and SOCKET & set(nets.values()) and "JTAG" not in "".join(nets.values())}
 PULL_UPS = {next(n for n in nets.values() if n != "+3V3"): r for r, nets, _ in RES if "+3V3" in nets.values() and SOCKET & set(nets.values())}
 VALUES = {value for _, _, _, value, *_ in circuit.PARTS}
-for chip in ("DRV8353RS", "ADS7038", "ISO7763DW", "AM26LV32EIPWR", "SN74LVC2G08DCTR", "SN74LVC1G74DCTR", "SN74LVC1G123DCTR"):
+for chip in ("DRV8353RSRGZR", "ADS7038IRTER", "ISO7763DWR", "AM26LV32EIPWR", "SN74LVC2G08DCTR", "SN74LVC1G74DCTR", "SN74LVC1G123DCTR"):     # order codes since decisions.md 42 e
     assert chip in VALUES, f"{chip} is no longer in circuit.py: this lesson's tables need another look"
 R_RX = next(r for r, _, n in RES if n == "into the module: CAN_RX")
 NOTES = {note_: value for _, _, _, value, _, _, _, note_ in circuit.PARTS}
@@ -105,8 +105,8 @@ R_EN = value_of(NOTES["pull-down: off unless told otherwise"])
 
 # ---------------------------------------------------------------- datasheet figures
 VCC = 3.3
-FPGA = {"voh": VCC - 0.4, "vol": 0.4, "vih": 2.0, "vil": 0.8}            # LVCMOS33: GW p70
-I_LEAK_FPGA, C_FPGA = 10e-6, 8e-12                                       # GW p63
+FPGA = {"voh": VCC - 0.4, "vol": 0.4, "vih": 2.0, "vil": 0.8}            # LVCMOS33: GW p71-72 (table 3-23, GW5A-25)
+I_LEAK_FPGA, C_FPGA = 10e-6, 8e-12                                       # GW p63 (leakage), p64 (C1): table 3-16, GW5A-25
 IPU = {"Medium (what Gowin's manual says this FPGA uses)": 150e-6, "Strong (the largest in the table; circuit.py's figure)": 400e-6}   # GW p63 table 3-16
 LVC_VIH, LVC_VIL, LVC_II = 2.0, 0.8, 5e-6                                # LVC p5 (2G08, 1G08), p6 (1G74), p4 (1G123): 3 to 3.6 V
 LVC_VOH, LVC_VOL = VCC - 0.1, 0.1                                        # at 100 uA: LVC p6
@@ -116,7 +116,7 @@ ISO_VIH, ISO_VIL, ISO_VOH, ISO_VOL = 0.7 * VCC, 0.3 * VCC, VCC - 0.3, 0.3    # I
 RX_VOH, RX_VOL = 2.4, 0.5                                                # at 5 mA: RX p5
 ADC = {"fclk": 60e6, "su_csck": 3.5e-9, "su_ckdi": 1.5e-9, "ht_ckdi": 2e-9, "d_ckcs": 6e-9, "wh_csz": 200e-9, "conv": 600e-9, "d_ckdo": 16e-9}   # ADC p6, p7
 CONTACT_A = 0.3                                                          # A a contact: DF40 p5
-MODULE_MIN = 3.6                                                         # V: Sipeed's specification, 1.2
+MODULE_MIN = 3.6                                                         # V: Sipeed's specification, 1.4 (Working Conditions)
 
 print("Lesson 20: the module's socket")
 
@@ -124,16 +124,16 @@ print("Lesson 20: the module's socket")
 print("1. Levels, by hand: the sender's worst high and low against what the receiver needs (all on the one 3.3 V rail)")
 r_od = max(PULL_UPS.get("M1_nFAULT", 0), PULL_UPS.get("M1_MISO", 0))
 links = [
-    ("FPGA -> the logic gates, latch and watchdog (switch commands, enable request, trip reset, watchdog kick)", FPGA["voh"], LVC_VIH, FPGA["vol"], LVC_VIL, "GW p70; LVC"),
-    ("FPGA -> converters (clock, data in, chip select)", FPGA["voh"], ADC_VIH, FPGA["vol"], ADC_VIL, "GW p70; ADC p5"),
-    ("FPGA -> gate driver (clock, data in, chip select)", FPGA["voh"], DRV_VIH, FPGA["vol"], DRV_VIL, "GW p70; DRV p12"),
-    ("FPGA -> isolator (CAN_TX)", FPGA["voh"], ISO_VIH, FPGA["vol"], ISO_VIL, "GW p70; ISO p7"),
+    ("FPGA -> the logic gates, latch and watchdog (switch commands, enable request, trip reset, watchdog kick)", FPGA["voh"], LVC_VIH, FPGA["vol"], LVC_VIL, "GW p71-72; LVC"),
+    ("FPGA -> converters (clock, data in, chip select)", FPGA["voh"], ADC_VIH, FPGA["vol"], ADC_VIL, "GW p71-72; ADC p5"),
+    ("FPGA -> gate driver (clock, data in, chip select)", FPGA["voh"], DRV_VIH, FPGA["vol"], DRV_VIL, "GW p71-72; DRV p12"),
+    ("FPGA -> isolator (CAN_TX)", FPGA["voh"], ISO_VIH, FPGA["vol"], ISO_VIL, "GW p71-72; ISO p7"),
     ("logic gates -> gate driver (INHx, INLx, ENABLE)", LVC_VOH, DRV_VIH, LVC_VOL, DRV_VIL, "LVC p6; DRV p12"),
-    ("converters' data out -> FPGA", ADC_VOH, FPGA["vih"], ADC_VOL, FPGA["vil"], "ADC p5; GW p70"),
-    (f"gate driver's open-drain outputs with their pull-ups ({r_od / 1e3:.0f}k at most) -> FPGA", VCC - I_LEAK_FPGA * r_od, FPGA["vih"], DRV_OD, FPGA["vil"], "DRV p12; GW p63, p70"),
-    ("trip latch -> FPGA", LVC_VOH, FPGA["vih"], LVC_VOL, FPGA["vil"], "LVC p7; GW p70"),
-    ("encoder receivers -> FPGA", RX_VOH, FPGA["vih"], RX_VOL, FPGA["vil"], "RX p5, at 5 mA; GW p70"),
-    (f"isolator -> FPGA (CAN_RX, through {R_RX / 1e3:.0f}k)", ISO_VOH - I_LEAK_FPGA * R_RX, FPGA["vih"], ISO_VOL + I_LEAK_FPGA * R_RX, FPGA["vil"], "ISO p15; GW p70"),
+    ("converters' data out -> FPGA", ADC_VOH, FPGA["vih"], ADC_VOL, FPGA["vil"], "ADC p5; GW p71-72"),
+    (f"gate driver's open-drain outputs with their pull-ups ({r_od / 1e3:.0f}k at most) -> FPGA", VCC - I_LEAK_FPGA * r_od, FPGA["vih"], DRV_OD, FPGA["vil"], "DRV p12; GW p63, p71-72"),
+    ("trip latch -> FPGA", LVC_VOH, FPGA["vih"], LVC_VOL, FPGA["vil"], "LVC p7; GW p71-72"),
+    ("encoder receivers -> FPGA", RX_VOH, FPGA["vih"], RX_VOL, FPGA["vil"], "RX p5, at 5 mA; GW p71-72"),
+    (f"isolator -> FPGA (CAN_RX, through {R_RX / 1e3:.0f}k)", ISO_VOH - I_LEAK_FPGA * R_RX, FPGA["vih"], ISO_VOL + I_LEAK_FPGA * R_RX, FPGA["vil"], "ISO p15; GW p71-72"),
 ]
 worst = None
 for name, voh, vih, vol, vil, src in links:
@@ -240,8 +240,8 @@ mod33 = sum(n * each for what, n, each, _ in circuit.LOADS["+3V3"] if "module" i
 report(mod5 < pins5 * CONTACT_A and mod33 < pins33 * CONTACT_A / 3 and mod5 + mod33 < pinsg * CONTACT_A,
        f"contacts at {CONTACT_A} A each (DF40 p5): {pins5} carry the 5 V, good for {pins5 * CONTACT_A:.1f} A against the {mod5 * 1e3:.0f} mA circuit.py assumes (lesson 17: the 12 V rail gives out near "
        f"0.7 to 1.2 A, before the contacts do); {pins33} carry the banks' 3.3 V, two a bank, {2 * CONTACT_A:.1f} A a bank against {mod33 * 1e3:.0f} mA for all three; {pinsg} ground contacts")
-note(f"the 5 V at the module: lesson 17 gives 4.81 V at the lowest in steady running and 63 mV more of dip when both encoder cables short, against the module's {MODULE_MIN} V. "
-     f"Lesson 19's dead short at an encoder connector is the one case that may go under it, for microseconds")
+note(f"the 5 V at the module, against the module's {MODULE_MIN} V: not worked here. sim/17_supplies checks the rail's tolerance and its steps, and sim/19_encoder_ports "
+     f"a dead short at an encoder connector; each of those checks fails before the module could see under {MODULE_MIN} V")
 
 # ================================================================ the plot
 fig, axes = plt.subplots(1, 3, figsize=(15, 4.5))

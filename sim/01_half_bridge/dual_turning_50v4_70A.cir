@@ -1,0 +1,47 @@
+* Written by dual.py: do not edit, run dual.py. one channel: three legs, three windings, rotor held
+.model DFET D(Is=1.6773e-12 N=1.0 Rs=0.001)
+Vbus bus 0 50.4
+Vgha gha 0 PULSE(0 1 6.444444e-06 5e-09 5e-09 3.752278e-05 5.000000e-05)
+Vgla gla 0 PULSE(1 0 6.027778e-06 5e-09 5e-09 3.835611e-05 5.000000e-05)
+BHa bus swa I = V(bus, swa) * (V(gha) / 0.0027 + 1e-6)
+BLa swa 0 I = V(swa) * (V(gla) / 0.0027 + 1e-6)
+DHa swa bus DFET
+DLa 0 swa DFET
+Cna swa cna 1n
+Rna cna 0 2
+Via swa a1 0
+La a1 a2 1.6e-05 ic=70.510
+Ra a2 a3 0.0395
+Vea a3 star 13.8460
+Vghb ghb 0 PULSE(0 1 1.938889e-05 5e-09 5e-09 1.163389e-05 5.000000e-05)
+Vglb glb 0 PULSE(1 0 1.897222e-05 5e-09 5e-09 1.246722e-05 5.000000e-05)
+BHb bus swb I = V(bus, swb) * (V(ghb) / 0.0027 + 1e-6)
+BLb swb 0 I = V(swb) * (V(glb) / 0.0027 + 1e-6)
+DHb swb bus DFET
+DLb 0 swb DFET
+Cnb swb cnb 1n
+Rnb cnb 0 2
+Vib swb b1 0
+Lb b1 b2 1.6e-05 ic=-35.255
+Rb b2 b3 0.0395
+Veb b3 star -6.9230
+Vghc ghc 0 PULSE(0 1 1.938889e-05 5e-09 5e-09 1.163389e-05 5.000000e-05)
+Vglc glc 0 PULSE(1 0 1.897222e-05 5e-09 5e-09 1.246722e-05 5.000000e-05)
+BHc bus swc I = V(bus, swc) * (V(ghc) / 0.0027 + 1e-6)
+BLc swc 0 I = V(swc) * (V(glc) / 0.0027 + 1e-6)
+DHc swc bus DFET
+DLc 0 swc DFET
+Cnc swc cnc 1n
+Rnc cnc 0 2
+Vic swc c1 0
+Lc c1 c2 1.6e-05 ic=-35.255
+Rc c2 c3 0.0395
+Vec c3 star -6.9230
+Rstar star 0 1Meg
+.options reltol=1e-3 trtol=1 itl4=100
+.tran 10n 3.500000e-03 3.000000e-03 10n uic
+.control
+run
+wrdata out.dat i(Via) i(Vib) i(Vic) v(swa) v(swb)
+.endc
+.end

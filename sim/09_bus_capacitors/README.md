@@ -254,7 +254,9 @@ the owner accepts the bus capacitors as local.
   lesson. The edges here are perfectly sharp, which overstates the
   ringing somewhat.
 - **Several channels on one battery.** Three or four channels share a
-  lead; their ripples partly add.
+  lead. Separate controllers with unsynchronised PWM add partly; on the
+  two-channel board the PWM counters are shared and the two ripples add
+  in full (see [DUAL.md](DUAL.md)).
 - **Braking energy** raising the bus: lesson 04.
 - **The motor-ripple line and the ceramics' current** have no hand
   figure.

@@ -1,0 +1,52 @@
+* Lesson 07 on the two-channel board: the 12 V regulator (LM5164), battery full, quiet board. Written by dual.py; do not edit.
+* NOT TI's model. Each piece follows one sentence of the LM5164 datasheet (SNVSAU4D); the pages are in dual.py.
+* battery 50.4 V, load 40.8 mA, hand figure for the pulse rate 56.2 kHz
+.model DBODY D(is=1n n=1.5 rs=0.05)
+Vbus vbus 0 50.4
+* the upper switch follows its command about 5 ns late; the lower one closes only once the upper is open,
+* and opens again when the coil current reaches zero ("diode emulation")
+Bqh qht 0 V = v(q) > 0.5 ? 1 : 0
+Rqh qht qh 100
+Cqh qh 0 60p ic=0
+Shs vbus sw qh 0 SWH
+.model SWH SW(vt=0.5 vh=0.1 ron=0.725 roff=10meg)
+Sls sw 0 ql 0 SWL
+.model SWL SW(vt=0.5 vh=0.1 ron=0.33 roff=10meg)
+Dls 0 sw DBODY
+Csw sw 0 1e-10 ic=12.1110
+Bzc zct 0 V = (v(q) < 0.5 && i(Vi) < 0) ? 1 : ((v(q) > 0.5) ? 0 : (v(zc) > 0.5 ? 1 : 0))
+Rzc zct zc 100
+Czc zc 0 10p ic=1
+Bql qlt 0 V = (v(q) < 0.5 && v(qh) < 0.2 && v(zc) < 0.5) ? 1 : 0
+Rql qlt ql 100
+Cql ql 0 30p ic=0
+Vi sw sw2 0
+L1 sw2 lx 6.8e-05 ic=0
+Rdcr lx v12 0.135
+Rdamp sw v12 100k
+Cout v12 cx 5.41e-05 ic=12.1110
+Resr cx 0 0.003
+* the feedback divider and the ripple network, as circuit.py draws them
+Rtop v12 fb 453000.0
+Rbot fb 0 49900.0
+Rra sw ra 453000.0
+Cra ra v12 3.3e-09 ic=0.0055
+Crb ra fb 5.6e-11
+* on-timer: 1 V after RON / (2.5 x VIN) microseconds. Off-timer: 1 V after 50 ns.
+Bton 0 ton I = v(q) > 0.5 ? v(vbus) * 2.5 / 100.0 * 1m : -v(ton) / 10
+Cton ton 0 1n ic=0
+Btoff 0 toff I = v(q) < 0.5 ? 0.02 * min(1, max(0, (2 - v(toff)) * 10)) : -v(toff) / 10
+Ctoff toff 0 1n ic=2
+Bq qt 0 V = (v(q) < 0.5 && v(fb) < 1.2 && v(toff) > 1) ? 1 : ((v(ton) > 1) ? 0 : (v(q) > 0.5 ? 1 : 0))
+Rq qt q 100
+Cq q 0 10p ic=0
+Iload v12 0 0.040828143021914655
+.options reltol=2e-3 abstol=1u vntol=10u method=gear
+* steps of 2 ns at most, 397 inside the on-time; only the last 1 ms is kept, on a 2 ns grid
+.control
+set wr_singlescale
+tran 2n 0.0015 0.0005 2n uic
+linearize
+wrdata out.dat v(q) v(fb) v(v12) i(Vi) v(vbus)
+.endc
+.end

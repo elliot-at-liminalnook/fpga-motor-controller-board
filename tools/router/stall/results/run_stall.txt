@@ -1,0 +1,26 @@
+== router as it stood on 2026-12-10 (python3 run_stall.py <copy of tools/router> <case>)
+  FAIL  scatter_44_2         44 nets, 120 rounds,  23.9 s, 70 vias,  543.5 mm, 1 off: 44 two-pad nets scattered at random on 20 x 20 mm, two layers
+          WRONG: 1 nets left off, by hand 0
+          WRONG: KiCad finds 1 unconnected, by hand 0
+  FAIL  scatter_48_1         48 nets, 120 rounds,  35.8 s, 84 vias,  574.8 mm, 1 off: 48 two-pad nets scattered at random on 20 x 20 mm, two layers
+          WRONG: 1 nets left off, by hand 0
+          WRONG: KiCad finds 1 unconnected, by hand 0
+  FAIL  scatter_48_2         48 nets, 120 rounds,  37.9 s, 80 vias,  542.7 mm, 2 off: 48 two-pad nets scattered at random on 20 x 20 mm, two layers
+          WRONG: 2 nets left off, by hand 0
+          WRONG: KiCad finds 2 unconnected, by hand 0
+  FAIL  scatter_48_3         48 nets, 120 rounds,  28.7 s, 76 vias,  606.3 mm, 1 off: 48 two-pad nets scattered at random on 20 x 20 mm, two layers
+          WRONG: 1 nets left off, by hand 0
+          WRONG: KiCad finds 1 unconnected, by hand 0
+  FAIL  scatter_48_5         48 nets, 120 rounds,  43.3 s, 76 vias,  505.6 mm, 2 off: 48 two-pad nets scattered at random on 20 x 20 mm, two layers
+          WRONG: 2 nets left off, by hand 0
+          WRONG: KiCad finds 2 unconnected, by hand 0
+  FAIL  scatter_52_4         52 nets, 120 rounds,  41.3 s, 86 vias,  567.2 mm, 2 off: 52 two-pad nets scattered at random on 20 x 20 mm, two layers
+          WRONG: 2 nets left off, by hand 0
+          WRONG: KiCad finds 2 unconnected, by hand 0
+== the same router with history-spread.diff and HISTORY_SPREAD = 1.0
+  PASS  scatter_44_2         44 nets,  61 rounds,  18.7 s, 66 vias,  569.5 mm, 0 off: 44 two-pad nets scattered at random on 20 x 20 mm, two layers
+  PASS  scatter_48_1         48 nets,  76 rounds,  24.6 s, 86 vias,  636.4 mm, 0 off: 48 two-pad nets scattered at random on 20 x 20 mm, two layers
+  PASS  scatter_48_2         48 nets,  88 rounds,  24.1 s, 88 vias,  612.3 mm, 0 off: 48 two-pad nets scattered at random on 20 x 20 mm, two layers
+  PASS  scatter_48_3         48 nets,  91 rounds,  22.6 s, 84 vias,  600.2 mm, 0 off: 48 two-pad nets scattered at random on 20 x 20 mm, two layers
+  PASS  scatter_48_5         48 nets,  76 rounds,  29.7 s, 86 vias,  547.5 mm, 0 off: 48 two-pad nets scattered at random on 20 x 20 mm, two layers
+  PASS  scatter_52_4         52 nets,  29 rounds,  17.1 s, 78 vias,  567.0 mm, 0 off: 52 two-pad nets scattered at random on 20 x 20 mm, two layers

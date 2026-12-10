@@ -1,0 +1,32 @@
+* Lesson 13, two-channel board, stage 2: the bridges are off; 1 motor(s) at 15600 rpm run down into the bus
+.model DB D(IS=1.736e-10 N=1 RS=0.0022)
+Cbulk bus nb 0.0012 ic=50.40000
+Resr nb 0 0.00125
+Rdiv bus 0 21425
+Btvs bus 0 I = (V(bus) > 71.2) ? (V(bus) - 71.2) / 3.50000 : 0
+Rn1 n1 0 1meg
+Dh10 ph10 bus DB
+Dl10 0 ph10 DB
+Rs10 ph10 0 85700
+L10 ph10 a10 1.6e-05 ic=-0.00000
+R10 a10 c10 0.0395
+Ve10 c10 n1 SIN(0 33.35828 1820.00000 0 0 0.0000)
+Dh11 ph11 bus DB
+Dl11 0 ph11 DB
+Rs11 ph11 0 85700
+L11 ph11 a11 1.6e-05 ic=0.00000
+R11 a11 c11 0.0395
+Ve11 c11 n1 SIN(0 33.35828 1820.00000 0 0 -120.0000)
+Dh12 ph12 bus DB
+Dl12 0 ph12 DB
+Rs12 ph12 0 85700
+L12 ph12 a12 1.6e-05 ic=-0.00000
+R12 a12 c12 0.0395
+Ve12 c12 n1 SIN(0 33.35828 1820.00000 0 0 -240.0000)
+.tran 1e-06 0.03 0 1e-06 uic
+.control
+set wr_singlescale
+run
+wrdata dual_E_rectified.dat v(bus) i(L10) i(L11) i(L12)
+.endc
+.end

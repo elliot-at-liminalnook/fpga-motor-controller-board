@@ -62,14 +62,18 @@ FP = {
     "C1210": "Capacitor_SMD:C_1210_3225Metric", "bulk": "channel:Panasonic_G16_CP_Elec_10x16.5", "shunt": "channel:Shunt_Bourns_CSS2H-2512_Kelvin",
     "amp": "channel:TI_PW0008A_TSSOP-8_4.4x3mm_P0.65mm", "fet": "channel:Infineon_PG-TO263-3_D2PAK",
     "drv": "channel:QFN-48-1EP_7x7mm_P0.5mm_EP4.6x4.975mm_TI_RGZ0048L", "adc": "channel:TI_RTE0016C_WQFN-16_3x3mm_P0.5mm_EP1.68mm",
-    "sw": "channel:TI_DBV0005A_SOT-23-5", "ntc": "Resistor_SMD:R_0603_1608Metric", "wire": "Connector_Wire:SolderWire-2.5sqmm_1x01_D2.4mm_OD3.6mm",
+    "sw": "channel:TI_DBV0005A_SOT-23-5", "ntc": "Resistor_SMD:R_0603_1608Metric",
+    # THE MOTOR WIRES' PADS take a 6 mm2 wire since 2026-12-10 (../decisions.md, 42 g): the 2.5 mm2 pad's wire is rated
+    # 32 A (Staubli FLEXI-E 2,5, catalogue p9), under the 35 A the board may hold; 6 mm2 is rated 54 A (FLEXI-2V 6,0,
+    # p11). The same pad as the battery leads'. KiCad has no pad for 10 mm2.
+    "wire": "Connector_Wire:SolderWire-6sqmm_1x01_D3.5mm_OD7mm",
     "gate8": "channel:TI_DCT0008A_SSOP-8_3x3mm_P0.65mm", "pw14": "channel:TI_PW0014A_TSSOP-14_4.4x5mm_P0.65mm", "sot5": "channel:TI_DBV0005A_SOT-23-5",
     # block 7 (CAN): the footprints ../channel/circuit.py uses for the same parts
     "iso": "channel:TI_DW0016B_SOIC-16W_7.5x10.3mm_P1.27mm", "soic8": "channel:TI_D0008A_SOIC-8_3.9x4.9mm_P1.27mm", "dbz": "channel:TI_DBZ0003A_SOT-23-3",
     "gh5": "Connector_JST:JST_GH_BM05B-GHS-TBT_1x05-1MP_P1.25mm_Vertical", "hdr2": "Connector_PinHeader_2.54mm:PinHeader_1x02_P2.54mm_Vertical",
     # block 8 (the encoder ports): likewise
     "gh10": "Connector_JST:JST_GH_BM10B-GHS-TBT_1x10-1MP_P1.25mm_Vertical", "pw16": "channel:TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm",
-    "sot6": "channel:TI_DBV0006A_SOT-23-6", "jumper": "Jumper:SolderJumper-2_P1.3mm_Bridged_Pad1.0x1.5mm",
+    "sot6": "channel:TI_DBV0006A_SOT-23-6", "jumper": "Jumper:SolderJumper-2_P1.3mm_Open_Pad1.0x1.5mm",       # open as delivered since 2026-12-10 (it was _Bridged_)
     # block 3 (the supplies): likewise
     "dda": "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm", "drl": "channel:TI_DRL0008A_SOT-5X3-8_1.2x2.1mm_P0.5mm", "ddc": "channel:TI_DDC0006A_SOT-23-6_Thin",
     "L": "Inductor_SMD:L_Bourns_SRN8040TA", "srp7028": "Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm", "srp4020": "channel:L_Bourns_SRP4020TA_4.45x4.06mm",
@@ -140,7 +144,8 @@ MODULE_PULL_UP_UA = 400.0     # uA at most, a GW5A-25 pin's own pull-up at its s
 #                               the 25K uses Medium, 150 uA at most (Gowin UG987-1.3.3E, 3.3.1): the sum keeps the worst case
 LOGIC_LOW_AT_MOST = 0.8       # V, the LVC gates' input low level at 3 to 3.6 V (SN74LVC2G08 p5, SN74LVC1G74 p6, SN74LVC1G123 p4)
 PULLED_DOWN = ["INH_A", "INL_A", "INH_B", "INL_B", "INH_C", "INL_C", "FPGA_EN", "TRIP_RESET"]     # a channel's; and WDT_KICK, the board's
-BULK_CAPS = 6       # for EACH channel, as sim/09_bus_capacitors recommends for one bridge. Not re-worked for two bridges on one bus.
+BULK_CAPS = 6       # for EACH channel, as sim/09_bus_capacitors recommends for one bridge. Re-worked for two bridges by sim/09_bus_capacitors/dual.py: about 35 A held
+#                     in both motors is what their ripple rating allows, NOT the 60 to 70 A the FPGA can hold (the audit's finding 14: FPGA_MUST and OPEN, at the end)
 
 
 def channel(n):
@@ -175,19 +180,22 @@ def channel(n):
     for p in PHASES:
         drv.update({f"GH{p}": m(f"GH_{p}"), f"SH{p}": m(f"PH_{p}"), f"GL{p}": m(f"GL_{p}"), f"SP{p}": "GND", f"SN{p}": "GND",
                     f"SO{p}": None, f"INH{p}": m(f"DRV_INH_{p}"), f"INL{p}": m(f"DRV_INL_{p}")})
-    part(driver, "U", "channel:DRV8353RS", "DRV8353RS", FP["drv"], by_name=drv, datasheet=DS["DRV8353RS"], note=f"gate driver, motor {n}")
-    C(driver, "100n 100V", "VBUS", "GND", FP["C0805"], note="CVM1")
-    C(driver, "10u 100V", "VBUS", "GND", FP["C1210"], note="CVM2")
-    C(driver, "1u 16V", m("VCP"), "VBUS", note="CVCP")
-    C(driver, "1u 16V", m("VGLS"), "GND", note="CVGLS")
-    C(driver, "47n 100V", m("CPH"), m("CPL"), FP["C0805"], note="CSW, charge pump")
-    C(driver, "1u 6.3V", m("DVDD"), "GND", note="CDVDD")
-    C(driver, "100n", "+3V3", "GND", note="CVREF")
+    part(driver, "U", "channel:DRV8353RS", "DRV8353RSRGZR", FP["drv"], by_name=drv, datasheet=DS["DRV8353RS"], note=f"gate driver, motor {n}")
+    C(driver, "100n 100V X7R", "VBUS", "GND", FP["C0805"], note="CVM1")
+    C(driver, "10u 100V", "VBUS", "GND", FP["C1210"], note="CVM2")        # its kind is NOT SETTLED: KIND_NOT_SETTLED, at the end
+    C(driver, "1u 16V X7R", m("VCP"), "VBUS", note="CVCP")       # "X5R or X7R, 1-uF, 16-V" (DRV8353 SLVSDY6A, the pin table)
+    # CVGLS AND CDVDD ARE ABOVE THE PIN TABLE'S "16-V" AND "6.3-V" since 2026-12-10 (../decisions.md, 42 a): VGLS reaches
+    # 16 V and DVDD 5.25 V at most (DRV8353 SLVSDY6A p12, "VGLS" 13 / 14.5 / 16 V; "DVDD" 4.75 / 5 / 5.25 V), and a
+    # capacitor here is rated at MORE than 1.2 times its worst voltage (bom.py): 19.2 V and 6.3 V, so 25 V and 10 V.
+    C(driver, "1u 25V X7R", m("VGLS"), "GND", note="CVGLS")
+    C(driver, "47n 100V X7R", m("CPH"), m("CPL"), FP["C0805"], note="CSW, charge pump")
+    C(driver, "1u 10V X7R", m("DVDD"), "GND", note="CDVDD")
+    C(driver, "100n 50V X7R", "+3V3", "GND", note="CVREF")
     R(driver, "10k", "+3V3", m("nFAULT"), note="pull-up, open-drain output")
     R(driver, "4.7k", "+3V3", m("MISO"), note="pull-up, the driver's data output is open-drain")
     R(driver, "10k", m("EN"), "GND", note="pull-down: off unless told otherwise")
     C(driver, "2.2u 100V X7R", "VBUS", "GND", FP["C1210"], note="CIN")
-    C(driver, "470n 16V", m("BUCK_VCC"), "GND", note="CVCC")
+    C(driver, "470n 16V X7R", m("BUCK_VCC"), "GND", note="CVCC")
     # WHILE THE MODULE IS LOADING, BLANK OR UNPLUGGED: the commands low, the chip selects high (not selected).
     # THE PULL-DOWNS ARE 1.5 kohm SINCE 2026-12-10 (they were 4.7 kohm, and 10 kohm on the trip reset and the watchdog's
     # kick: values worked out against the old board's FPGA). This module's FPGA PULLS ITS PINS UP while it loads:
@@ -215,40 +223,55 @@ def channel(n):
         R(driver, "2.2k", "+3V3", m(net), note=f"pull-up: {net} not selected while the module is not driving")
 
     # ------------------------------------------------------------ sensing (as ../channel/circuit.py, with two changes)
-    switch = dict(lib_id="74xGxx:74LVC1G66", value="SN74LVC1G66", footprint=FP["sw"], datasheet=DS["SN74LVC1G66"])
+    switch = dict(lib_id="74xGxx:74LVC1G66", value="SN74LVC1G66DBVR", footprint=FP["sw"], datasheet=DS["SN74LVC1G66"])
     for p in PHASES:
-        part(sense, "U", "channel:INA240", "INA240A1", FP["amp"], datasheet=DS["INA240"], note=f"current amplifier {p}, motor {n}",
+        part(sense, "U", "channel:INA240", "INA240A1PWR", FP["amp"], datasheet=DS["INA240"], note=f"current amplifier {p}, motor {n}",
              by_name={"IN+": m(f"SNS_P_{p}"), "IN-": m(f"SNS_N_{p}"), "GND": "GND", "VS": "+3V3", "REF1": "GND", "REF2": "+3V3", "OUT": m(f"SO_{p}"), "NC": None})
-        C(sense, "100n", "+3V3", "GND", note=f"amplifier decoupling {p}")
+        C(sense, "100n 50V X7R", "+3V3", "GND", note=f"amplifier decoupling {p}")
         R(sense, "1k", m(f"SO_{p}"), m(f"CURR_{p}"), note="current filter")
-        C(sense, "1n", m(f"CURR_{p}"), "GND", note="always in: fast setting")
+        C(sense, "1n 50V C0G", m(f"CURR_{p}"), "GND", note="always in: fast setting")
         part(sense, "U", by_number={"1": m(f"CURR_{p}"), "2": m(f"CF_{p}"), "4": m("CURR_FILTER"), "5": "+3V3", "3": "GND"}, note=f"current filter switch {p}", **switch)
-        C(sense, "15n", m(f"CF_{p}"), "GND", note="switched in: slow setting")
+        C(sense, "15n 50V X7R", m(f"CF_{p}"), "GND", note="switched in: slow setting")
         # KEPT CHARGED. Without this resistor the 15 nF sits at 0 V while the switch is open, and closing the switch
         # shares the 1 nF's charge with it: the filtered signal drops from 1.65 V to about 0.1 V for some tens of
         # microseconds, which is below the overcurrent trip's lower threshold, so CHANGING THE FILTER TRIPPED THE
         # BRIDGE. Found in the closed-loop simulation (sim/14_closed_loop), 2026-12-09. 100 kohm across the switch keeps
         # the capacitor at the signal's average; against the filter's 1 kohm it changes the fast setting by 1 %.
         R(sense, "100k", m(f"CURR_{p}"), m(f"CF_{p}"), note="keeps the switched capacitor charged")
-        C(sense, "100n", "+3V3", "GND", note="decoupling")
+        C(sense, "100n 50V X7R", "+3V3", "GND", note="decoupling")
         R(sense, "41.2k", m(f"MOT_{p}"), m(f"SENS_MID_{p}"), note="phase voltage divider, upper 1")
         R(sense, "41.2k", m(f"SENS_MID_{p}"), m(f"SENS_{p}"), note="phase voltage divider, upper 2")
         R(sense, "3.3k", m(f"SENS_{p}"), "GND", note="phase voltage divider, lower")
-        C(sense, "100n", m(f"SENS_{p}"), m(f"PF_{p}"), note="phase filter capacitor, switched")
-        part(sense, "U", by_number={"1": m(f"PF_{p}"), "2": "GND", "4": m("PHASE_FILTER"), "5": "+3V3", "3": "GND"}, note=f"phase filter switch {p}", **switch)
-        R(sense, "100k", m(f"PF_{p}"), "GND", note="keeps the switched capacitor charged")      # as the current filter's, above
-        C(sense, "100n", "+3V3", "GND", note="decoupling")
+        # REWIRED AFTER THE AUDIT OF 2026-12-10 (finding 17; ../decisions.md, 41 g), the same three parts: the switch is now
+        # between the signal and the capacitor, the capacitor's far end is on ground and the 100 kohm is across the
+        # switch, as in the current filter above. Before, the capacitor stood between the signal and the switch, so
+        # with the switch open its far end carried the signal's AC part around 0 V: down to -2.1 V at 90 % duty, under
+        # the switch's -0.5 V (SN74LVC1G66, SCES323 p5), and the switch's own diode conducted each cycle and bent the
+        # "fast" reading. Now every pin stays between 0 V and the signal.
+        # 1 MOHM, NOT 100 KOHM, since 2026-12-10 (lesson 03 re-checked; ../decisions.md, 42 f): with the switch open the
+        # keep resistor and the 100 nF sit beside the divider's 3.3 kohm for anything quicker than 1/(2 pi R C), so
+        # 100 kohm took 3.1 % off the fast reading; 1 Mohm takes 0.3 % (check.py part 14). COST: the capacitor follows
+        # the average 100 ms behind (10 before), and the open switch's leakage, 1 uA at most hot (SN74LVC1G66 p7),
+        # can hold it up to 1 V off; switching the filter in then starts the reading that far out for about 300 us.
+        C(sense, "100n 50V X7R", m(f"PF_{p}"), "GND", note="phase filter capacitor, switched")
+        part(sense, "U", by_number={"1": m(f"SENS_{p}"), "2": m(f"PF_{p}"), "4": m("PHASE_FILTER"), "5": "+3V3", "3": "GND"}, note=f"phase filter switch {p}", **switch)
+        R(sense, "1M", m(f"SENS_{p}"), m(f"PF_{p}"), note="keeps the switched capacitor charged")      # as the current filter's, above (but 1 Mohm: 42 f)
+        C(sense, "100n 50V X7R", "+3V3", "GND", note="decoupling")
     # The bus voltage is read by EACH channel, though there is one bus: each channel's converters then still sample the
     # bus at the same instant as its own phase C current, and neither channel's readings wait on the other's bus.
     R(sense, "41.2k", "VBUS", m("VBUS_SENSE_MID"), note="bus voltage divider, upper 1")
     R(sense, "41.2k", m("VBUS_SENSE_MID"), m("VBUS_SENSE"), note="bus voltage divider, upper 2")
     R(sense, "3.3k", m("VBUS_SENSE"), "GND", note="bus voltage divider, lower")
-    C(sense, "100n", m("VBUS_SENSE"), "GND", note="bus voltage filter")
+    C(sense, "100n 50V X7R", m("VBUS_SENSE"), "GND", note="bus voltage filter")
     R(sense, "10k", "+3V3", m("TEMP_FET"), note="with the thermistor: board temperature")
-    part(sense, "TH", "Device:Thermistor_NTC", "10k NTC", FP["ntc"], by_number={"1": m("TEMP_FET"), "2": "GND"}, note=f"beside motor {n}'s MOSFETs")
+    # THE THERMISTOR is TDK (EPCOS) B57330V2103F260 since 2026-12-10 (../decisions.md, 42 e): 10 kohm at 25 C, 1 %;
+    # B25/50 3380 K, B25/85 3435 K, 1 %; 0603; 180 mm reel (tdk_ntc_smd_0603_standard.pdf p2, p3). The divider and
+    # sim/14 assume only its 10 kohm at 25 C; the FPGA's conversion to degrees must use 3380 K (or the maker's table).
+    # KiCad's R_0603 pads (0.8 x 0.95 mm, 2.45 mm over all) are inside TDK's largest (p17: A 1.0, B 1.0, C 3.0 mm).
+    part(sense, "TH", "Device:Thermistor_NTC", "10k NTC B57330V2103F260", FP["ntc"], by_number={"1": m("TEMP_FET"), "2": "GND"}, note=f"beside motor {n}'s MOSFETs")
     R(sense, "10k", "+3V3", m("TEMP_MOTOR_IN"), note="with the motor's own thermistor")       # it comes in on the encoder connector, pin 9 (block 8)
     R(sense, "1k", m("TEMP_MOTOR_IN"), m("TEMP_MOTOR"), note="input protection, motor temperature")
-    C(sense, "100n", m("TEMP_MOTOR"), "GND", note="filter")
+    C(sense, "100n 50V X7R", m("TEMP_MOTOR"), "GND", note="filter")
     # CHANGE 1, THE CUTS: no battery current reading (IMON: the electronic power switch is gone) and no force input.
     # CHANGE 2, THE SLOW SETTINGS (the owner, 2026-12-09: ../features.md, "Fewer wires"). The two filter settings no longer
     # take a module pin each. Converter 1's channels 5 and 6 are set up as digital OUTPUTS and drive them: any channel
@@ -266,18 +289,18 @@ def channel(n):
     # setting written to converter 1 and its channels 5 and 6 become outputs too. Grounded, they would short an output
     # that is driven high. Found on 2026-12-09 while writing the FPGA's side; ../decisions.md, 36.
     adc = {"AVDD": m("+3V3_ADC"), "DVDD": "+3V3", "GND": "GND", "PAD": "GND", "SCLK": m("SCLK"), "SDI": m("MOSI"), "CS": m("CS_ADC")}
-    part(sense, "U", "channel:ADS7038", "ADS7038", FP["adc"], datasheet=DS["ADS7038"], note=f"converter 1, motor {n}: currents, voltages, filter settings",
+    part(sense, "U", "channel:ADS7038", "ADS7038IRTER", FP["adc"], datasheet=DS["ADS7038"], note=f"converter 1, motor {n}: currents, voltages, filter settings",
          by_name={**adc, "DECAP": m("ADC1_DECAP"), "SDO": m("MISO"), "AIN0": m("CURR_A"), "AIN1": m("CURR_C"), "AIN2": m("SENS_A"), "AIN3": m("SENS_C"),
                   "AIN4": m("TEMP_FET"), "AIN5": m("CURR_FILTER"), "AIN6": m("PHASE_FILTER"), "AIN7": "GND"})
-    part(sense, "U", "channel:ADS7038", "ADS7038", FP["adc"], datasheet=DS["ADS7038"], note=f"converter 2, motor {n}: current B, bus voltage, motor temperature",
+    part(sense, "U", "channel:ADS7038", "ADS7038IRTER", FP["adc"], datasheet=DS["ADS7038"], note=f"converter 2, motor {n}: current B, bus voltage, motor temperature",
          by_name={**adc, "DECAP": m("ADC2_DECAP"), "SDO": m("MISO2"), "AIN0": m("CURR_B"), "AIN1": m("VBUS_SENSE"), "AIN2": m("SENS_B"), "AIN3": m("TEMP_MOTOR"),
                   "AIN4": "GND", "AIN5": None, "AIN6": None, "AIN7": "GND"})
     for net in ("CURR_FILTER", "PHASE_FILTER"):
         R(sense, "10k", m(net), "GND", note=f"pull-down: {net} at the fast setting until the converter is set up")
     for i in (1, 2):
-        C(sense, "1u", m(f"ADC{i}_DECAP"), "GND", note=f"DECAP capacitor, converter {i}")
-        C(sense, "1u", m("+3V3_ADC"), "GND", note=f"AVDD capacitor, converter {i}")
-        C(sense, "1u", "+3V3", "GND", note=f"DVDD capacitor, converter {i}")
+        C(sense, "1u 10V X7R", m(f"ADC{i}_DECAP"), "GND", note=f"DECAP capacitor, converter {i}")     # kind and voltage: no reference, design decision
+        C(sense, "1u 10V X7R", m("+3V3_ADC"), "GND", note=f"AVDD capacitor, converter {i}")
+        C(sense, "1u 10V X7R", "+3V3", "GND", note=f"DVDD capacitor, converter {i}")
     R(sense, "2.2", "+3V3", m("+3V3_ADC"), note="converter reference filter")
 
     # ------------------------------------------------------------ the trip gates (as ../channel/circuit.py, audit fix 1.5)
@@ -286,7 +309,7 @@ def channel(n):
         part(gates, "U", "channel:SN74LVC2G08", "SN74LVC2G08DCTR", FP["gate8"], datasheet=DS["SN74LVC2G08"], note=f"trip gates {p}, motor {n}",
              by_name={"1A": m(f"INH_{p}"), "1B": m("TRIP_OK"), "1Y": m(f"DRV_INH_{p}"), "2A": m(f"INL_{p}"), "2B": m("TRIP_OK"), "2Y": m(f"DRV_INL_{p}"),
                       "VCC": "+3V3", "GND": "GND"})
-        C(gates, "100n", "+3V3", "GND", note=f"trip gates {p} decoupling")
+        C(gates, "100n 50V X7R", "+3V3", "GND", note=f"trip gates {p} decoupling")
 
     # ------------------------------------------------------------ the hardware trip (as ../channel/circuit.py, two changes)
     # Six comparators on the three filtered current readings: above 2.447 V or below 0.853 V, which is +-80 A. Any one
@@ -301,34 +324,47 @@ def channel(n):
     R(trip, "10k", "+3V3", m("OC_HI_REF"), note="trip thresholds, top")
     R(trip, "18.7k", m("OC_HI_REF"), m("OC_LO_REF"), note="trip thresholds, middle")
     R(trip, "10k", m("OC_LO_REF"), "GND", note="trip thresholds, bottom")
-    C(trip, "100n", m("OC_HI_REF"), "GND", note="trip threshold filter, high")
-    C(trip, "100n", m("OC_LO_REF"), "GND", note="trip threshold filter, low")
-    R(trip, "10k", "+3V3", m("OV_TRIP_REF"), note="over-voltage trip level, upper")
-    R(trip, "23.7k", m("OV_TRIP_REF"), "GND", note="over-voltage trip level, lower")
-    C(trip, "100n", m("OV_TRIP_REF"), "GND", note="over-voltage trip level filter")
+    C(trip, "100n 50V X7R", m("OC_HI_REF"), "GND", note="trip threshold filter, high")
+    C(trip, "100n 50V X7R", m("OC_LO_REF"), "GND", note="trip threshold filter, low")
+    # AFTER THE AUDIT OF 2026-12-10 (findings 16, 28, 31; ../decisions.md, 41; the parts are at the end of this file):
+    #   - the six current comparators read M<n>_TRIP_x, a FIXED 1 kohm and 1 nF of their own from each amplifier's
+    #     output, not CURR_x, whose filter the FPGA can switch to 16 nF: the trip was 11 us late on that setting.
+    #     THE TRIP'S SPEED MUST NOT DEPEND ON ANY SETTING OF THE FPGA. check.py part 13 refuses a comparator input on
+    #     a net that a filter switch touches.
+    #   - the over-voltage comparator reads M<n>_OV_SENSE, a divider of its own with 1 nF (3.2 us), not the
+    #     converter's VBUS_SENSE with its 100 nF (317 us): on a bus rising with no battery the trip came 8 to 14 V late
+    #     (../../sim/13_overvoltage_ladder/DUAL.md).
+    #   - the level's five resistors are 0.1 % parts. From the parts and the rail's real 3.318 V the level is 60.6 V,
+    #     and 58.2 to 63.1 V over every tolerance (check.py part 13 does the sum): with 1 % parts the top was 64.5 V,
+    #     over the surge diode's earliest 64.4 V. "60.3 V" in this file is the same sum at a rail of exactly 3.3 V.
+    #     IT IS THE LEVEL AT WHICH THE BRIDGE IS SWITCHED OFF, AT REST. It is not the bus's highest: after a trip the
+    #     windings' energy still arrives, and a motor turning fast enough charges the bus by itself (block 4).
+    R(trip, "10k 0.1%", "+3V3", m("OV_TRIP_REF"), note="over-voltage trip level, upper")
+    R(trip, "23.7k 0.1%", m("OV_TRIP_REF"), "GND", note="over-voltage trip level, lower")
+    C(trip, "100n 50V X7R", m("OV_TRIP_REF"), "GND", note="over-voltage trip level filter")
     hi, lo, oc = m("OC_HI_REF"), m("OC_LO_REF"), m("OC_N")
     cmp = {"V+": "+3V3", "GND": "GND", "OUT1": oc, "OUT2": oc, "OUT3": oc, "OUT4": oc}
     part(trip, "U", "channel:LM339LV", "LM339LVPWR", FP["pw14"], datasheet=DS["LM339LV"], note=f"trip comparators 1, motor {n}",
-         by_name={**cmp, "IN1+": hi, "IN1-": m("CURR_A"), "IN2+": m("CURR_A"), "IN2-": lo, "IN3+": hi, "IN3-": m("CURR_B"), "IN4+": m("CURR_B"), "IN4-": lo})
-    C(trip, "100n", "+3V3", "GND", note="trip comparators 1 decoupling")
+         by_name={**cmp, "IN1+": hi, "IN1-": m("TRIP_A"), "IN2+": m("TRIP_A"), "IN2-": lo, "IN3+": hi, "IN3-": m("TRIP_B"), "IN4+": m("TRIP_B"), "IN4-": lo})
+    C(trip, "100n 50V X7R", "+3V3", "GND", note="trip comparators 1 decoupling")
     part(trip, "U", "channel:LM339LV", "LM339LVPWR", FP["pw14"], datasheet=DS["LM339LV"], note=f"trip comparators 2 and over-voltage, motor {n}",
-         by_name={**cmp, "IN1+": hi, "IN1-": m("CURR_C"), "IN2+": m("CURR_C"), "IN2-": lo, "IN3+": m("OV_TRIP_REF"), "IN3-": m("VBUS_SENSE"), "IN4+": hi, "IN4-": "GND"})
-    C(trip, "100n", "+3V3", "GND", note="trip comparators 2 decoupling")
+         by_name={**cmp, "IN1+": hi, "IN1-": m("TRIP_C"), "IN2+": m("TRIP_C"), "IN2-": lo, "IN3+": m("OV_TRIP_REF"), "IN3-": m("OV_SENSE"), "IN4+": hi, "IN4-": "GND"})
+    C(trip, "100n 50V X7R", "+3V3", "GND", note="trip comparators 2 decoupling")
     R(trip, "3.3k", "+3V3", oc, note="pull-up: trip line")
     for i, (a, y) in enumerate(((oc, m("OC")), (m("OC"), m("OC_N_CLEAN"))), 1):
         part(trip, "U", "channel:SN74LVC1G14", "SN74LVC1G14DBVR", FP["sot5"], datasheet=DS["SN74LVC1G14"], note=f"trip, Schmitt inverter {i}",
              by_name={"A": a, "Y": y, "VCC": "+3V3", "GND": "GND", "N.C.": None})
-        C(trip, "100n", "+3V3", "GND", note=f"trip inverter {i} decoupling")
+        C(trip, "100n 50V X7R", "+3V3", "GND", note=f"trip inverter {i} decoupling")
     part(trip, "U", "channel:SN74LVC1G74", "SN74LVC1G74DCTR", FP["gate8"], datasheet=DS["SN74LVC1G74"], note=f"trip latch, motor {n}",
          by_name={"CLK": m("TRIP_RESET"), "D": "GND", "PRE_N": m("OC_N_CLEAN"), "CLR_N": "+3V3", "Q": m("TRIP"), "Q_N": m("TRIP_OK"), "VCC": "+3V3", "GND": "GND"})
-    C(trip, "100n", "+3V3", "GND", note="trip latch decoupling")
+    C(trip, "100n 50V X7R", "+3V3", "GND", note="trip latch decoupling")
     R(trip, PULL_DOWN, m("TRIP_RESET"), "GND", note="pull-down: trip reset")
     # THE CHANNEL'S ENABLE: M<n>_EN is high only while the FPGA asks for THIS channel (M<n>_FPGA_EN), this channel has not
     # tripped, and the board as a whole may run (SYS_OK, below). Each channel has its own request so that a fault on one
     # motor does not stop the other: design decision (../decisions.md, 36).
     part(trip, "U", "channel:SN74LVC2G08", "SN74LVC2G08DCTR", FP["gate8"], datasheet=DS["SN74LVC2G08"], note=f"enable gates, motor {n}",
          by_name={"1A": m("FPGA_EN"), "1B": m("TRIP_OK"), "1Y": m("EN_REQ"), "2A": m("EN_REQ"), "2B": "SYS_OK", "2Y": m("EN"), "VCC": "+3V3", "GND": "GND"})
-    C(trip, "100n", "+3V3", "GND", note="enable gates decoupling")
+    C(trip, "100n 50V X7R", "+3V3", "GND", note="enable gates decoupling")
     R(trip, PULL_DOWN, m("FPGA_EN"), "GND", note="pull-down: no request while the module is not driving")
 
 
@@ -347,12 +383,12 @@ for _n in CHANNELS:
 part("system", "U", "channel:SN74LVC1G123", "SN74LVC1G123DCTR", FP["gate8"], datasheet=DS["SN74LVC1G123"], note="watchdog",
      by_name={"A": "GND", "B": "WDT_KICK", "CLR": "+3V3", "Q": "WDT_OK", "Cext": "WDT_C", "Rext/Cext": "WDT_RC", "VCC": "+3V3", "GND": "GND"})
 R("system", "10k", "+3V3", "WDT_RC", note="watchdog time, resistor")
-C("system", "100n", "WDT_C", "WDT_RC", note="watchdog time, capacitor")
-C("system", "100n", "+3V3", "GND", note="watchdog decoupling")
+C("system", "100n 50V X7R", "WDT_C", "WDT_RC", note="watchdog time, capacitor")
+C("system", "100n 50V X7R", "+3V3", "GND", note="watchdog decoupling")
 R("system", PULL_DOWN, "WDT_KICK", "GND", note="pull-down: no kick while the module is not driving")
 part("system", "U", "channel:SN74LVC1G08", "SN74LVC1G08DBVR", FP["sot5"], datasheet=DS["SN74LVC1G08"], note="may-run gate",
      by_name={"A": "WDT_OK", "B": "RUN", "Y": "SYS_OK", "VCC": "+3V3", "GND": "GND"})
-C("system", "100n", "+3V3", "GND", note="may-run gate decoupling")
+C("system", "100n 50V X7R", "+3V3", "GND", note="may-run gate decoupling")
 
 # ---------------------------------------------------------------- block 7: CAN and the stop line, across the isolator
 # A COPY of ../channel/circuit.py's "isolation, and the logic side", with the same parts and values. Kept isolated by
@@ -399,9 +435,13 @@ C("system", "100n", "+3V3", "GND", note="may-run gate decoupling")
 #                                       inverter works at this voltage), so STOP_ISO is high either way: RUN low.
 #                                       Wire high: RUN may be high or low. It was asked to run.
 #         battery side unpowered        the NOR gate and the may-run gate have no supply: nothing runs.
+#         battery side at 1.7 to 2.25 V  (added after the audit of 2026-12-10, finding 18) the isolator's outputs are
+#                                       "undetermined" for THIS supply too (ISO p29, note 1) and the gates work from
+#                                       1.65 V. The 3.3 V regulator's power-good output holds RUN low: at the end of
+#                                       this file, "THE 3.3 V RAIL MUST BE GOOD". check.py part 13.
 #         STOP_ISO or FAR_LOST broken open at the NOR gate: NOT COVERED, an open CMOS input is not defined.
-#   WHAT THE FPGA SIDE SEES: nothing new. RUN has the same name and the same sense (high = run), goes to the same
-#   may-run gate, and is still not taken to the FPGA. sim/14_closed_loop leaves this whole block out and drives RUN.
+#   WHAT THE FPGA SIDE SEES: RUN has the same name and the same sense (high = run) and goes to the same may-run gate.
+#   Since the audit of 2026-12-10 the gate's output, SYS_OK, is also an input of the FPGA (sys_ok: "TWO DIFFERENCES"). sim/14_closed_loop leaves this whole block out and drives RUN.
 #   WHAT IT COSTS: no part more (one gate fewer on the battery side, one more on the far side, each with its 100 nF);
 #   one new kind of part, the NOR gate; the inverter's 10 uA is drawn from the cable's 5 V; about 4.4 ns more delay
 #   on the far side (G14 p8, at 5 V), nothing against the 0.2 us the wire itself takes (below).
@@ -445,16 +485,19 @@ C("system", "100n", "+3V3", "GND", note="may-run gate decoupling")
 #   above 5.5 V in normal use; the diode's capacitance and the tracks' are 2 pF and a guess.
 # NOT CHECKED BY sim/14_closed_loop: its rig drives RUN itself. ../../sim/18_can simulates this block.
 # TWO DIFFERENCES from the old board, because of what the FPGA design has pins for:
-#   - RUN is not also taken to the FPGA (fpga/dual/rtl/dual_top.v has no pin for it), so its 1 kohm is gone.
+#   - RUN was not taken to the FPGA. CHANGED 2026-12-10 (the audit's findings 0 and 7): SYS_OK, which is RUN and the
+#     watchdog together, now goes to the FPGA through 1 kohm as the port sys_ok (J1 18). Without it the FPGA kept
+#     driving a bridge the stop line had cut, its sums ran to full voltage, and the motor was hit with that when the
+#     stop was released. The hardware path is unchanged: SYS_OK still gates each driver's ENABLE directly.
 #   - CAN_RX keeps its 1 kohm into the module (CAN_RX_R is the socket's net). On the old board it limited the current
 #     into an FPGA pin whose supply came up later than the isolator's. NOT VERIFIED for this module: whether its pins
 #     need it has not been read. Value: no reference, design decision.
 # 100 nF on each supply pin (ISO p31, p34).
-part("can", "U", "Isolator:ISO7763DW", "ISO7763DW", FP["iso"], datasheet=DS["ISO776x"], note="the isolator",
+part("can", "U", "Isolator:ISO7763DW", "ISO7763DWR", FP["iso"], datasheet=DS["ISO776x"], note="the isolator",
      by_name={"Vcc1": "+5V_F", "GND1": "GND_F", "INA": "CAN_RX_F", "INB": "STOP_F", "INC": "GND_F", "OUTD": "CAN_TX_F", "OUTE": None, "OUTF": None,
               "Vcc2": "+3V3", "GND2": "GND", "OUTA": "CAN_RX", "OUTB": "STOP_ISO", "OUTC": "FAR_LOST", "IND": "CAN_TX", "INE": "GND", "INF": "GND"})
-C("can", "100n", "+5V_F", "GND_F", note="isolator decoupling, far side")
-C("can", "100n", "+3V3", "GND", note="isolator decoupling, battery side")
+C("can", "100n 50V X7R", "+5V_F", "GND_F", note="isolator decoupling, far side")
+C("can", "100n 50V X7R", "+3V3", "GND", note="isolator decoupling, battery side")
 R("can", "1k", "CAN_RX", "CAN_RX_R", note="into the module: CAN_RX")
 # THE CAN DRIVER CHIP: TI TCAN1044AV (CAN p3, table 5-1): CAN FD to 5 Mbit/s (p1). VCC 4.5 to 5.5 V; VIO, which sets
 # its logic levels, is tied to the same 5 V (1.7 to 5.5 V allowed: p4). STB to ground for normal mode: it has a pull-up
@@ -462,9 +505,9 @@ R("can", "1k", "CAN_RX", "CAN_RX_R", note="into the module: CAN_RX")
 # by itself (p8, p17). 100 nF at VCC and at VIO (p24). 4.7 uF for the far side as a whole: no reference, design decision.
 part("can", "U", "channel:TCAN1044AV", "TCAN1044AVDRQ1", FP["soic8"], datasheet=DS["TCAN1044A"], note="CAN driver",
      by_name={"TXD": "CAN_TX_F", "RXD": "CAN_RX_F", "VCC": "+5V_F", "VIO": "+5V_F", "GND": "GND_F", "STB": "GND_F", "CANH": "CANH", "CANL": "CANL"})
-C("can", "100n", "+5V_F", "GND_F", note="CAN driver decoupling, VCC")
-C("can", "100n", "+5V_F", "GND_F", note="CAN driver decoupling, VIO")
-C("can", "4.7u 10V", "+5V_F", "GND_F", FP["C0805"], note="far side bulk capacitor")
+C("can", "100n 50V X7R", "+5V_F", "GND_F", note="CAN driver decoupling, VCC")
+C("can", "100n 50V X7R", "+5V_F", "GND_F", note="CAN driver decoupling, VIO")
+C("can", "4.7u 10V X7R", "+5V_F", "GND_F", FP["C0805"], note="far side bulk capacitor")
 # TWO IDENTICAL CONNECTORS, wired pin to pin, so the cable can go on to the next board: JST GH 5-pin, which lock and go
 # in one way only (GH p1: 1 A, 50 V). Each carries the far side's 5 V and ground, the two bus wires and the stop line.
 # The pin order is the old board's: no reference, design decision. ONE CONNECTOR PAIR FOR BOTH MOTORS: the two channels
@@ -480,7 +523,10 @@ for _i in (1, 2):
          by_number={"1": "+5V_F", "2": "GND_F", "3": "CANH", "4": "CANL", "5": "RUN_F_IN", "MP": "GND_F"})
 R("can", "10k", "RUN_F_IN", "GND_F", note="pull-down: stop if the stop wire is open")
 R("can", "10k", "RUN_F_IN", "RUN_F", note="stop line series resistor")
-R("can", "120", "CANH", "CAN_TERM", note="end-of-bus resistor")
+# In a 1206 case since 2026-12-10 (../decisions.md, 42 b): 3 V across it (TCAN1044A p6, the driven bus at most) is
+# 75 mW, 62.5 mW averaged, 62 % of an 0603's 100 mW, over bom.py's half. A thick-film 1206 is rated 0.25 W, 200 V
+# (Vishay D/CRCW e3, vishay_dcrcwe3.pdf p1): 25 %.
+R("can", "120", "CANH", "CAN_TERM", FP["R1206"], note="end-of-bus resistor")
 part("can", "J", "Connector_Generic:Conn_01x02", "CAN END", FP["hdr2"], by_number={"1": "CAN_TERM", "2": "CANL"}, note="jumper: fit on the last board only")
 part("can", "D", "channel:ESD2CAN24", "ESD2CAN24DBZRQ1", FP["dbz"], datasheet=DS["ESD2CAN24"], note="CAN protection diodes",
      by_number={"1": "CANH", "2": "CANL", "3": "GND_F"})
@@ -500,8 +546,11 @@ part("can", "D", "channel:ESD2CAN24", "ESD2CAN24DBZRQ1", FP["dbz"], datasheet=DS
 #    It stands off 5.0 V, breaks down between 6.40 and 7.07 V at 10 mA, and holds 9.2 V at 65.2 A for a 1 ms surge
 #    (TVS p2, the row SMBJ5.0A; 600 W peak, p1). It leaks up to 0.8 mA at 5 V (same row): a load on the cable's 5 V.
 #    NOT COVERED: it does not keep the 5 V under the chips' own limit. The isolator's supply may not exceed 6 V (ISO
-#    p6) and the diode starts above that. It takes a short surge and it conducts forwards if the 5 V and ground wires
-#    are swapped (100 A for 8.3 ms: TVS p1); it does not make a steady 12 V or 24 V on the 5 V pin survivable.
+#    p6) and the diode starts above that. It takes a short surge; it does not make a steady 12 V or 24 V on the 5 V
+#    pin survivable. CABLE 5 V AND GROUND SWAPPED (corrected 2026-12-10, pin review P5; ../decisions.md, 42 p): the
+#    far side's rail sits one forward drop below its ground. Vishay gives no forward drop under 50 A (TVS p2 note 6),
+#    so nothing keeps it above the isolator's -0.5 V (ISO p6) or the CAN chip's -0.3 V (CAN p4). NOT SURVIVED BY
+#    DESIGN; the diode itself is rated 100 A for 8.3 ms only (TVS p1). The connector is keyed: a cable made wrong.
 #    Its footprint is KiCad's Diode_SMD:D_SMB: pads 2.5 long by 2.3 mm wide, 1.8 mm between them. Vishay asks for pads
 #    at least 1.52 long by 2.18 mm wide and at most 2.159 mm between them (TVS p5, "Mounting Pad Layout"): it fits.
 #    Pad 1 is the cathode: KiCad's convention for its diode footprints, not read from a document.
@@ -544,6 +593,15 @@ part("can", "D", "channel:ESD2CAN24", "ESD2CAN24DBZRQ1", FP["dbz"], datasheet=DS
 #   NOT COVERED: two wires SHORTED together still read as anything; an encoder plugged in but without power; a
 #   cable much longer than 10 m; the capacitor's own tolerance and voltage (50 V X7R; a pair is within 7 V).
 #   The FPGA still cannot tell an absent encoder (high, high, high) from one standing still.
+#
+# THE JUMPERS ARE OPEN AS DELIVERED SINCE THE AUDIT OF 2026-12-10 (finding 1; ../decisions.md, 41 c; FOR THE OWNER TO
+# CONFIRM). They were made, to be cut for a single-ended encoder. With the 4.7 nF added that day, a single-ended
+# encoder on a jumper left made READ CORRECTLY BY HAND AND LOST COUNTS AT SPEED: the capacitor carries each edge of the
+# + wire onto the - wire (held only by 2.35 kohm), and the receiver sees a rising edge 4.8 us and a falling edge
+# 13.8 us late ((120 + 2350) ohm x 4.7 nF = 11.6 us; ../../sim/19_encoder_ports simulates it). Open, the forgotten case
+# is a differential encoder with no end resistor, which still reads correctly on a short cable. Everything above
+# about "nothing plugged in" holds either way. THE BOARD SHOULD PRINT "BRIDGE FOR DIFFERENTIAL" beside each: layout's.
+# NOT COVERED: a single-ended encoder on a BRIDGED jumper is still wrong at speed, and nothing detects it.
 #
 # THE ENCODER'S SUPPLY: the board's 5 V through a TI TPS2553DBVR for each port, so that a short on one motor's cable
 # does not take the other's encoder, or the 5 V rail, with it. Limited to
@@ -596,8 +654,8 @@ def encoder_port(n):
     part(enc, "U", "channel:TPS2553", "TPS2553DBVR", FP["sot6"], datasheet=DS["TPS2553"], note=f"encoder supply switch, motor {n}",
          by_name={"IN": "+5V", "GND": "GND", "EN": "+5V", "FAULT": None, "ILIM": m("ENC_ILIM"), "OUT": m("ENC_SW")})
     R(enc, "47.5k 1%", m("ENC_ILIM"), "GND", note="encoder supply current limit")
-    C(enc, "100n", "+5V", "GND", note="encoder supply switch input")
-    C(enc, "10u 10V", m("ENC_SW"), "GND", FP["C0805"], note="encoder supply output")
+    C(enc, "100n 50V X7R", "+5V", "GND", note="encoder supply switch input")
+    C(enc, "10u 10V X7R", m("ENC_SW"), "GND", FP["C0805"], note="encoder supply output")
     part(enc, "J", "Connector_Generic_MountingPin:Conn_01x10_MountingPin", f"MOTOR {n} ENCODER", FP["gh10"], datasheet=DS["JST-GH"], note=f"encoder connector, motor {n}",
          by_number={"1": m("+5V_ENC"), "2": "GND", "3": m("ENC_AP"), "4": m("ENC_AN"), "5": m("ENC_BP"), "6": m("ENC_BN"),
                     "7": m("ENC_ZP"), "8": m("ENC_ZN"), "9": m("TEMP_MOTOR_IN"), "10": "GND", "MP": "GND"})
@@ -605,14 +663,17 @@ def encoder_port(n):
     for ch, sig in ((1, "A"), (2, "B"), (3, "Z")):
         p_net, n_net = m(f"ENC_{sig}P"), m(f"ENC_{sig}N")
         rx.update({f"{ch}A": p_net, f"{ch}B": n_net, f"{ch}Y": m(f"ENC_{sig}")})
-        part(enc, "JP", "Jumper:SolderJumper_2_Bridged", "made: cut for single-ended", FP["jumper"], by_number={"1": p_net, "2": m(f"ENC_{sig}T")},
+        part(enc, "JP", "Jumper:SolderJumper_2_Open", "open: bridge for differential", FP["jumper"], by_number={"1": p_net, "2": m(f"ENC_{sig}T")},
              note=f"encoder {sig} termination jumper")
         R(enc, "120", m(f"ENC_{sig}T"), m(f"ENC_{sig}C"), note=f"encoder {sig} termination")       # its capacitor is at the end of this file
-        R(enc, "4.7k", "+3V3", p_net, note=f"encoder {sig} bias, +")
+        # 2.2 KOHM since 2026-12-10 (lesson 19 re-checked; ../decisions.md, 42 q): with 4.7 kohm the idle pair read only
+        # +68 mV with the receiver's inputs unequal (4k and 17k, RX p5: no maximum, no matching), UNDEFINED under its
+        # 200 mV. With 2.2 kohm: +479 mV (sim/19_encoder_ports). COST: 1.5 mA into each + wire an encoder pulls low.
+        R(enc, "2.2k", "+3V3", p_net, note=f"encoder {sig} bias, +")
         R(enc, "4.7k", "+3V3", n_net, note=f"encoder {sig} bias, - upper")
         R(enc, "4.7k", n_net, "GND", note=f"encoder {sig} bias, - lower")
     part(enc, "U", "channel:AM26LV32E", "AM26LV32EIPWR", FP["pw16"], datasheet=DS["AM26LV32E"], note=f"encoder receivers, motor {n}", by_name=rx)
-    C(enc, "100n", "+3V3", "GND", note="encoder receivers decoupling")
+    C(enc, "100n 50V X7R", "+3V3", "GND", note="encoder receivers decoupling")
 
 
 for _n in CHANNELS:
@@ -697,7 +758,7 @@ LOADS = {       # (what, how many, mA each, where the figure comes from). check.
     "+3V3": [("INA240", 6, 2.6, "INA240 p5"), ("ADS7038", 4, 1.16, "ADS7038 p6"), ("LM339LV", 4, 0.2, "LM339LV p12"), ("AM26LV32E", 2, 17.0, "AM26LV32E p5"),
              ("logic packages, a channel's", 2, 3.13, "ICC 10 uA x 13, delta-ICC 500 uA x 6"), ("pull resistors and dividers, a channel's", 2, 8.9, "by hand"),
              ("DRV8353RS", 2, 2.5, "DRV8353 p15, IVREF at most, at 5 V"), ("ISO7763DW", 1, 8.4, "ISO7763 p16"), ("watchdog and may-run gate", 1, 0.6, "SN74LVC1G123 p5, by hand"),
-             ("pull-downs held high by the FPGA's pins", 17, 2.2, "Ohm's law, 3.3 V / 1.5 kohm"), ("the module's I/O banks besides", 1, 50.0, "ALLOWANCE")],
+             ("pull-downs held high by the FPGA's pins", 17, round(3.3 / float(PULL_DOWN.rstrip("k")), 2), f"Ohm's law, 3.3 V / {PULL_DOWN}ohm"), ("the module's I/O banks besides", 1, 50.0, "ALLOWANCE")],
     "+5V": [("TPS2553", 2, 610.0, "TPS2553 p16 eq. 1"), ("the module", 1, 200.0, "ALLOWANCE")],
 }
 BY_HAND = {"+3V3": 180, "+5V": 1560, "+12V": 765}       # mA, the sums in the comment above; check.py part 5 adds LOADS up again
@@ -729,13 +790,13 @@ part("supply", "U", "channel:LM5164", "LM5164DDAR", FP["dda"], datasheet=DS["LM5
 for _i in range(2):
     C("supply", "2.2u 100V X7R", "VBUS", "GND", FP["C1210"], note=f"12 V regulator input, {_i + 1} of 2")
 R("supply", "100k", "BK12_RON", "GND", note="12 V regulator on-time")
-C("supply", "2.2n 50V", "BK12_BST", "BK12_SW", note="12 V regulator boot capacitor")
+C("supply", "2.2n 50V X7R", "BK12_BST", "BK12_SW", note="12 V regulator boot capacitor")
 part("supply", "L", "Device:L", "SRR1208-680YL 68u 1.8A", FP["srr1208"], by_number={"1": "BK12_SW", "2": "+12V"}, datasheet=DS["SRR1208"], note="12 V regulator inductor")
 R("supply", "453k", "+12V", "BK12_FB", note="12 V feedback, upper")
 R("supply", "49.9k", "BK12_FB", "GND", note="12 V feedback, lower")
 R("supply", "453k", "BK12_SW", "BK12_RA", note="12 V ripple injection, resistor")
-C("supply", "3.3n", "BK12_RA", "+12V", note="12 V ripple injection, capacitor")
-C("supply", "56p C0G", "BK12_RA", "BK12_FB", note="12 V ripple injection, coupling")
+C("supply", "3.3n 50V X7R", "BK12_RA", "+12V", note="12 V ripple injection, capacitor")
+C("supply", "56p 50V C0G", "BK12_RA", "BK12_FB", note="12 V ripple injection, coupling")
 for _i in range(2):
     C("supply", "22u 25V X7R", "+12V", "GND", FP["C1210"], note=f"12 V output, {_i + 1} of 2")
 # 5 V: TI TPS62933DRLR, 3.8 to 30 V in, 3 A (BK5 p1, p3, p6; pins p3 and p4). 500 kHz with RT open (p3); EN open: enabled
@@ -744,15 +805,25 @@ for _i in range(2):
 # 2 x 22 uF out: the old board's value.
 part("supply", "U", "channel:TPS62933", "TPS62933DRLR", FP["drl"], datasheet=DS["TPS62933"], note="5 V regulator",
      by_name={"VIN": "+12V", "EN": None, "RT": None, "GND": "GND", "SW": "BK5_SW", "BST": "BK5_BST", "SS": "BK5_SS", "FB": "BK5_FB"})
-C("supply", "10u 25V", "+12V", "GND", FP["C0805"], note="5 V regulator input, 10u")
-C("supply", "100n 25V", "+12V", "GND", note="5 V regulator input, 100n")
-C("supply", "100n", "BK5_BST", "BK5_SW", note="5 V regulator boot capacitor")
-C("supply", "33n", "BK5_SS", "GND", note="5 V regulator soft start")
+# THE KINDS AND VOLTAGES ARE NAMED SINCE THE AUDIT OF 2026-12-10 (finding 19; ../decisions.md, 41 i), as the 3.3 V
+# regulator's were: the boot capacitor "X5R or better ... a 16-V or higher voltage rating" (BK5 p29); the output
+# 2 x 22 uF now 25 V X7R, the 12 V rail's own part, because TI's figures are EFFECTIVE ones, 10 uF at least and 20 uF
+# typical at 5 V and 500 kHz (BK5 p32, table 10-2), and a 10 V part at 5 V keeps less of its value.
+# OPEN, NOT FIXED: with HALF the printed value left (an allowance) a dead short at an encoder plug takes the rail to
+# 4.1 V if the switch answers in its typical 2 us, and to 3.1 V, under the module's 3.6 V, if it takes 5 us (check.py
+# part 13 prints it). Two more 22 uF at the module were tried on 2026-12-10 and TAKEN OUT AGAIN: lesson 17's load step
+# then no longer agreed with its hand figure (54 mV against 35), and TI's largest allowed capacitance is not read.
+# NOT VERIFIED: no capacitor maker's own curve could be downloaded (TDK, Wurth, Murata, KEMET, Panasonic: refused or
+# not found, 2026-12-10); TI's LARGEST allowed output capacitance (BK5 p32 points to another report) was not read.
+C("supply", "10u 25V X7R", "+12V", "GND", FP["C0805"], note="5 V regulator input, 10u")
+C("supply", "100n 25V X7R", "+12V", "GND", note="5 V regulator input, 100n")
+C("supply", "100n 16V X7R", "BK5_BST", "BK5_SW", note="5 V regulator boot capacitor")
+C("supply", "33n 50V X7R", "BK5_SS", "GND", note="5 V regulator soft start")
 part("supply", "L", "Device:L", "SRP7028A-6R8M 6.8u 4.5A", FP["srp7028"], by_number={"1": "BK5_SW", "2": "+5V"}, datasheet=DS["SRP7028A"], note="5 V regulator inductor")
 R("supply", "53.6k", "+5V", "BK5_FB", note="5 V feedback, upper")
 R("supply", "10.2k", "BK5_FB", "GND", note="5 V feedback, lower")
 for _i in range(2):
-    C("supply", "22u 10V", "+5V", "GND", FP["C1210"], note=f"5 V output, {_i + 1} of 2")
+    C("supply", "22u 25V X7R", "+5V", "GND", FP["C1210"], note=f"5 V output, {_i + 1} of 2")
 # 3.3 V: TI TLV62569PDDCR, 2.5 to 5.5 V in, 2 A, 1.5 MHz (BK3 p1, p4; pins p3). Feedback 453 kohm over 100 kohm on its
 # 0.6 V reference: 3.318 V (p4; p9 eq. 2), with 6.8 pF across the upper resistor (p9). 2.2 uH and 10 uF (p8; p9 table
 # 4) on a Bourns SRP4020TA-2R2M; 4.7 uF in (p10).
@@ -763,12 +834,12 @@ for _i in range(2):
 # NOT READ: any capacitor maker's own curve for the part that will be bought. EN to the 5 V rail (it may not be left open: p3; rated 6 V): the
 # 3.3 V starts when the 5 V does.
 part("supply", "U", "channel:TLV62569", "TLV62569PDDCR", FP["ddc"], datasheet=DS["TLV62569"], note="3.3 V regulator",
-     by_name={"VIN": "+5V", "EN": "+5V", "GND": "GND", "SW": "BK33_SW", "FB": "BK33_FB", "PG": None})
+     by_name={"VIN": "+5V", "EN": "+5V", "GND": "GND", "SW": "BK33_SW", "FB": "BK33_FB", "PG": "RUN"})        # PG holds RUN low while the rail is not good: at the end
 C("supply", "4.7u 10V X7R", "+5V", "GND", FP["C0805"], note="3.3 V regulator input")
 part("supply", "L", "Device:L", "SRP4020TA-2R2M 2.2u 4A", FP["srp4020"], by_number={"1": "BK33_SW", "2": "+3V3"}, datasheet=DS["SRP4020TA"], note="3.3 V regulator inductor")
-R("supply", "453k", "+3V3", "BK33_FB", note="3.3 V feedback, upper")
-R("supply", "100k", "BK33_FB", "GND", note="3.3 V feedback, lower")
-C("supply", "6.8p C0G", "+3V3", "BK33_FB", note="3.3 V feedback, feed-forward")
+R("supply", "453k 1%", "+3V3", "BK33_FB", note="3.3 V feedback, upper")       # the tolerance is stated since 2026-12-10: the over-voltage level follows this rail
+R("supply", "100k 1%", "BK33_FB", "GND", note="3.3 V feedback, lower")
+C("supply", "6.8p 50V C0G", "+3V3", "BK33_FB", note="3.3 V feedback, feed-forward")
 C("supply", "10u 10V X7R", "+3V3", "GND", FP["C0805"], note="3.3 V regulator output")
 
 # ---------------------------------------------------------------- block 2: the module's socket
@@ -917,6 +988,7 @@ C("supply", "10u 10V X7R", "+3V3", "GND", FP["C0805"], note="3.3 V regulator out
 #   can_tx         CAN_TX          J1 pin 12  ball H8   bank 1
 #   can_rx         CAN_RX_R        J1 pin 14  ball H7   bank 1
 #   wdt_kick       WDT_KICK        J1 pin 16  ball G7   bank 1
+#   sys_ok         SYS_OK_R        J1 pin 18  ball G8   bank 1
 # TABLE-END
 MODULE_IO = {       # (connector, pin): (FPGA ball, bank, second job). Specification v1.0, section 3; ball and bank agree with Sipeed's
     # schematic. Five second jobs the specification leaves out were added from Gowin UG985-1.9.5E on 2026-12-10: D08, D09, RDWR_B, SSI3
@@ -963,14 +1035,17 @@ SECOND_JOBS_KEPT_CLEAR = ("JTAG", "READY", "DONE", "RECONFIG", "CLKHOLD", "D08",
 CHANNEL_SIGNALS = ["INH_A", "INL_A", "INH_B", "INL_B", "INH_C", "INL_C", "FPGA_EN", "TRIP", "TRIP_RESET", "nFAULT", "SCLK", "MOSI", "MISO", "MISO2", "CS_ADC", "CS_DRV", "ENC_A", "ENC_B", "ENC_Z"]
 CHANNEL_PINS = {1: [("J2", p) for p in range(6, 38, 2)] + [("J2", 7), ("J2", 11), ("J2", 9)],
                 2: [("J1", p) for p in range(30, 50, 2)] + [("J1", p) for p in range(33, 45, 2)] + [("J1", 47), ("J1", 49), ("J1", 55)]}
-BOARD_PINS = {("J1", 12): "CAN_TX", ("J1", 14): "CAN_RX_R", ("J1", 16): "WDT_KICK"}
+# SYS_OK_R (2026-12-10, the audit's findings 0 and 7): the FPGA's INPUT sys_ok, HIGH = "the board lets the bridges run"
+# (the watchdog is fed AND the stop line says run AND the 3.3 V rail is good). It is SYS_OK through 1 kohm. J1 18 is
+# ball G8, IOT68B, bank 1: its only other role is DQ0, a memory-strobe group (Gowin UG985-1.9.5E, "Pin List MG121N").
+BOARD_PINS = {("J1", 12): "CAN_TX", ("J1", 14): "CAN_RX_R", ("J1", 16): "WDT_KICK", ("J1", 18): "SYS_OK_R"}
 JTAG_PINS = {("J2", 21): "JTAG_TCK", ("J2", 23): "JTAG_TMS", ("J2", 25): "JTAG_TDO", ("J2", 27): "JTAG_TDI"}
 STARTUP_PINS = {("J1", 17): "MOD_READY", ("J1", 25): "MOD_DONE"}      # each with a pull-up to MOD_3V3, the module's own 3.3 V
 # dual_top.v's port for each signal: {n} is the channel's bit (0 or 1), {a} {b} {c} the three phases' bits in a six-bit bus.
 PORT_OF = {"INH_A": "inh[{a}]", "INH_B": "inh[{b}]", "INH_C": "inh[{c}]", "INL_A": "inl[{a}]", "INL_B": "inl[{b}]", "INL_C": "inl[{c}]", "FPGA_EN": "fpga_en[{n}]",
            "TRIP": "trip[{n}]", "TRIP_RESET": "trip_reset[{n}]", "nFAULT": "nfault[{n}]", "SCLK": "adc_sclk[{n}]", "MOSI": "adc_mosi[{n}]", "MISO": "adc_miso_a[{n}]",
            "MISO2": "adc_miso_b[{n}]", "CS_ADC": "adc_cs_n[{n}]", "CS_DRV": "cs_drv_n[{n}]", "ENC_A": "enc_a[{n}]", "ENC_B": "enc_b[{n}]", "ENC_Z": "enc_z[{n}]",
-           "CAN_TX": "can_tx", "CAN_RX_R": "can_rx", "WDT_KICK": "wdt_kick"}
+           "CAN_TX": "can_tx", "CAN_RX_R": "can_rx", "WDT_KICK": "wdt_kick", "SYS_OK_R": "sys_ok"}
 
 
 def socket_nets():
@@ -1006,12 +1081,15 @@ for _c in ("J1", "J2"):
     part("socket", "J", "Connector_Generic:Conn_02x30_Odd_Even", f"MODULE {_c} DF40C-60DS-0.4V(51)", FP["df40"], datasheet=DS["DF40"], note=f"the module's socket, {_c}",
          by_number={str(p): _nets[(_c, p)] for p in range(1, 61)})
 for _what in ("VCCIO0/1", "VCCIO2/3", "VCCIO6/7"):
-    C("socket", "100n", "+3V3", "GND", note=f"module bank supply {_what}")
-C("socket", "10u 10V", "+5V", "GND", FP["C0805"], note="module 5 V supply, 10u")
-C("socket", "100n", "+5V", "GND", note="module 5 V supply, 100n")
+    C("socket", "100n 50V X7R", "+3V3", "GND", note=f"module bank supply {_what}")
+C("socket", "10u 10V X7R", "+5V", "GND", FP["C0805"], note="module 5 V supply, 10u")
+C("socket", "100n 50V X7R", "+5V", "GND", note="module 5 V supply, 100n")
 # THE PROGRAMMING HEADER: the module has no USB of its own (that is on Sipeed's separate base board), so its four
 # programming pins (JTAG: J2 21 to 27, odd) come out on a six-pin header with the module's 3.3 V and ground for the
 # programmer to sense. The order of the header's pins is ours: no reference, design decision.
+# ITS GROUND IS GND, THE BATTERY'S NEGATIVE (the footprint review of 2026-12-10; ../decisions.md, 42 j): the module is
+# on the battery side and only CAN is isolated. A programmer on a computer's USB joins the computer's ground to the
+# battery's. OPEN for the owner (OPEN, below): no change drawn.
 part("socket", "J", "Connector_Generic:Conn_01x06", "JTAG", FP["hdr6"], note="programming header",
      by_number={"1": "MOD_3V3", "2": "GND", "3": "JTAG_TCK", "4": "JTAG_TDO", "5": "JTAG_TDI", "6": "JTAG_TMS"})
 # The start-up resistors ("THE MODULE'S SUPPLIES", 3, above).
@@ -1036,16 +1114,20 @@ R("socket", "4.7k", "MOD_3V3", "JTAG_TMS", note="pull-up: TMS, which is SSPI_CSN
 # added to it, as the two gates before it were not; the inverter's is the cable's.
 part("can", "U", "channel:SN74LVC1G14", "SN74LVC1G14DBVR", FP["sot5"], datasheet=DS["SN74LVC1G14"], note="stop line, far-side Schmitt inverter",
      by_name={"A": "RUN_F", "Y": "STOP_F", "VCC": "+5V_F", "GND": "GND_F", "N.C.": None})
-C("can", "100n", "+5V_F", "GND_F", note="far-side inverter decoupling")
+C("can", "100n 50V X7R", "+5V_F", "GND_F", note="far-side inverter decoupling")
 part("can", "U", "channel:SN74LVC1G02", "SN74LVC1G02DBVR", FP["sot5"], datasheet=DS["SN74LVC1G02"], note="run only if the stop line and the far side both say so (NOR)",
-     by_name={"A": "STOP_ISO", "B": "FAR_LOST", "Y": "RUN", "VCC": "+3V3", "GND": "GND"})
-C("can", "100n", "+3V3", "GND", note="stop line NOR gate decoupling")
+     by_name={"A": "STOP_ISO", "B": "FAR_LOST", "Y": "RUN_NOR", "VCC": "+3V3", "GND": "GND"})        # RUN_NOR -- 10 kohm -- RUN since 2026-12-10: "THE 3.3 V RAIL MUST BE GOOD", at the end
+C("can", "100n 50V X7R", "+3V3", "GND", note="stop line NOR gate decoupling")
 
 # ---------------------------------------------------------------- CAN's two diodes against a wrong plug (2026-12-10; see block 7)
 # The first was a 5.1 V Zener from RUN_F to GND_F until the fix after ../../sim/18_can; the diode has its reference.
 part("can", "D", "channel:BAS16", "BAS16LT1G", FP["dbz"], datasheet=DS["BAS16L"], note="stop line clamp to the far side's 5 V",
      by_name={"A": "RUN_F", "K": "+5V_F", "NC": None})
-part("can", "D", "Device:D_TVS", "SMBJ5.0A", FP["smb"], by_number={"1": "+5V_F", "2": "GND_F"}, datasheet=DS["SMBJ"], note="far side 5 V surge diode")
+# ONE-DIRECTIONAL SYMBOL since 2026-12-10 (../decisions.md, 42 i): SMBJ5.0A and SMBJ58A are one-directional (Vishay
+# 88392 p1: "For bidirectional devices use CA suffix"). Device:D_Zener has pins K (1) and A (2), so the drawing shows
+# which end is the cathode; KiCad has no one-directional TVS symbol with K and A. Pad 1 of D_SMB is the cathode (its
+# F.Fab diode points to pad 1); the nets are unchanged.
+part("can", "D", "Device:D_Zener", "SMBJ5.0A", FP["smb"], by_number={"1": "+5V_F", "2": "GND_F"}, datasheet=DS["SMBJ"], note="far side 5 V surge diode")
 
 # ---------------------------------------------------------------- block 4: the battery entry
 # The owner's decision (../features.md, "the board is cut down", row 4): "Fuse and a plain switch on the battery
@@ -1062,7 +1144,8 @@ part("can", "D", "Device:D_TVS", "SMBJ5.0A", FP["smb"], by_number={"1": "+5V_F",
 #      Amass XT90PW-M, is rated 45 A by its maker (Amass "Product Specification XT90PW-M": "Rated Current 45A"),
 #      under half of the 95 A above. The plug goes ON THE LEAD instead (see "not on the board").
 #   2. THE FUSE, in the + lead: Bel Fuse 0ACH-K100, 100 A, a soldered brick 12.3 x 4.5 x 4.5 mm.
-#        - 72 V DC, and it can break 1000 A DC (FUSE p1). The bus trips at 60.3 V.
+#        - 72 V DC, and it can break 1000 A DC (FUSE p1). The bridges are switched off at 60.3 V (at rest; the
+#          bus can go higher afterwards: ../../sim/13_overvoltage_ladder/DUAL.md).
 #        - it carries its rating for 4 hours at least, and opens within 10 s at 350 % (FUSE p1); 0.29 mohm cold,
 #          and it melts after 5000 A2s (FUSE p2: "pre-arcing I2t").
 #        - THE OLD BOARD'S 50 A FUSE WOULD NOT DO: one channel alone takes 47 A at its corner.
@@ -1072,9 +1155,12 @@ part("can", "D", "Device:D_TVS", "SMBJ5.0A", FP["smb"], by_number={"1": "+5V_F",
 #          (FUSE p2, the re-rating curve, read by eye): 83 A. So two channels held at the 95 A corner on a warm
 #          board are OVER what this fuse is sure to carry; 61.7 A is inside it. 100 A is the largest of this series.
 #          check.py, part 9, prints this as OPEN; it is not hidden in a pass.
-#        - NOT COVERED: a dead short at the battery's 0.05 ohm is 50.4 / 0.05 = 1008 A, at the edge of the 1000 A the
-#          fuse can break; a battery with less resistance gives more. The battery needs its own fuse at its
-#          terminals in any case: this one is at the far end of the lead and does nothing for a chafed lead.
+#        - IT CANNOT BREAK A BATTERY SHORT (corrected after the audit of 2026-12-10, finding 2). ../features.md asks
+#          for a battery of "0.05 ohm or less with the lead": at 60.3 V that is 1206 A OR MORE, OVER the 1000 A this
+#          fuse can break, for EVERY battery that meets the row. So A FUSE AT THE BATTERY'S TERMINALS, able to break
+#          the pack's own short-circuit current at 60 V DC, IS REQUIRED (REQUIRED_OFF_BOARD below; check.py part 13
+#          prints it). This fuse is a backup behind that one, and does nothing for a chafed lead in any case.
+#          NOT READ: how a 0ACH behaves above 1000 A (Bel gives nothing).
 #        - THE COPPER: Bel asks for 6 oz copper at least 33 mm wide at 80 to 100 A (FUSE p3). A layout cost.
 #        - plugging in charges the bus capacitors (1.2 mF: the twelve 100 uF bulk capacitors) through
 #          the lead: at 0.05 ohm, 1/2 C V2 / R = 30 A2s, far under the fuse's 5000. The fuse does not mind; THE
@@ -1082,7 +1168,17 @@ part("can", "D", "Device:D_TVS", "SMBJ5.0A", FP["smb"], by_number={"1": "+5V_F",
 #   3. A SURGE DIODE across the bus after the fuse: Vishay SMBJ58A, as the old board's. It stands off 58 V, breaks
 #      down between 64.4 and 71.2 V at 1 mA and holds 93.6 V at 6.4 A for a 1 ms surge (TVS p2, the row SMBJ58A).
 #      NOT COVERED: 93.6 V is over the bulk capacitors' 80 V; against the 1.2 mF beside it, it can only take the
-#      sharp edge off a spike. It is no over-voltage protection: that is the trip at 60.3 V and the braking limits.
+#      sharp edge off a spike. It is no over-voltage protection.
+#   NOTHING ON THIS BOARD LIMITS THE BUS ONCE THE BRIDGE IS OFF (corrected after the audit of 2026-12-10, findings 12
+#   and 20; this said "that is the trip at 60.3 V and the braking limits", and both only work into a battery that
+#   takes the current). The trip switches the bridge off; it does not hold the bus. With the battery's path open (its
+#   own protection, this fuse, the plug) and the bridge off, the MOSFETs' diodes charge the bus to the motor's own
+#   voltage: sqrt(3) x flux x electrical speed, line to line, at the peak. Lesson 15's motor gives 58 V at 15,660 rpm,
+#   64.4 V (the diode may conduct steadily: it is NOT a 5 W part on this board, as this said until 2026-12-10: Vishay gives 5 W only on an infinite heatsink (TVS p1) and 100 C/W from junction to air on the smallest pads (p3); 600 W for 1 ms only, p1) at 17,390 rpm and the
+#   80 V of the capacitors and gate drivers at 21,600 rpm. The owner cut the brake resistor (../features.md, row 5),
+#   and that is the one part that would hold the bus. SO THE FPGA MUST KEEP THE MOTOR'S BACK-EMF UNDER 58 V
+#   (FPGA_MUST below; check.py part 13 prints it as OPEN). NOT COVERED: a motor driven faster from outside; a wrong
+#   motor constant. "A surge diode fails short when overheated" is general knowledge, NOT in Vishay's datasheet.
 # NOT ON THE BOARD, and the owner should know each:
 #   - THE SWITCH. No switch that can be soldered to a board breaks 100 A at 50 V DC. "On the battery lead" is taken
 #     as: a battery isolator on the lead, off the board, the builder's part. None is chosen or checked here.
@@ -1100,11 +1196,12 @@ part("can", "D", "Device:D_TVS", "SMBJ5.0A", FP["smb"], by_number={"1": "+5V_F",
 # this work's to change. The fuse's 0.29 mohm is not in that simulation.
 part("supply", "J", "Connector_Generic:Conn_01x01", "BATTERY +", FP["wire6"], by_number={"1": "BATT_P"}, note="battery lead, +")
 part("supply", "J", "Connector_Generic:Conn_01x01", "BATTERY -", FP["wire6"], by_number={"1": "GND"}, note="battery lead, -")
-part("supply", "F", "Device:Fuse", "0ACH-K100 100A 72VDC", FP["fuse"], by_number={"1": "BATT_P", "2": "VBUS"}, datasheet=DS["0ACH"], note="battery fuse")
-part("supply", "D", "Device:D_TVS", "SMBJ58A", FP["smb"], by_number={"1": "VBUS", "2": "GND"}, datasheet=DS["SMBJ"], note="bus surge diode")
+part("supply", "F", "Device:Fuse", "0ACH-K100-TE 100A 72VDC", FP["fuse"], by_number={"1": "BATT_P", "2": "VBUS"}, datasheet=DS["0ACH"], note="battery fuse")
+part("supply", "D", "Device:D_Zener", "SMBJ58A", FP["smb"], by_number={"1": "VBUS", "2": "GND"}, datasheet=DS["SMBJ"], note="bus surge diode")
 ENTRY = {       # the figures check.py, part 9, works with; each is in the comment above with its page
     "fuse_A": 100.0, "fuse_V": 72.0, "fuse_breaks_A": 1000.0, "fuse_melt_A2s": 5000.0, "fuse_hot_factor": 0.83,      # FUSE p1, p2; the last by eye at 60 C
-    "bus_trip_V": 60.3, "battery_V": 50.4, "battery_ohm": 0.05, "bus_F": 12 * 100e-6,                                # LIM; 12 bulk capacitors of 100 uF
+    "bus_trip_V": None, "battery_V": 50.4,      # the trip level is worked out from the parts at the end of this file (trip_level), no longer typed
+    "battery_ohm": 0.05, "bus_F": 12 * 100e-6,                                # LIM; 12 bulk capacitors of 100 uF
     "corner_both_A": 95.0, "corner_30_60_A": 61.7, "corner_one_A": 47.0,                                             # LIM
     "tvs_standoff_V": 58.0, "tvs_breakdown_V": 64.4,                                                                 # TVS p2
 }
@@ -1127,6 +1224,85 @@ for _n in CHANNELS:
     encoder_port_fixes(_n)
 R("can", "2.7k", "+5V_F", "GND_F", note="far side bleed resistor")
 
+# ---------------------------------------------------------------- the fixes after the audit of 2026-12-10: parts added
+# ../reviews/audit-2026-12-10.md; ../decisions.md, 41. Added after everything else, so every part before keeps its reference.
+def audit_fixes(n):
+    def m(net):
+        return f"M{n}_{net}"
+    trip = f"trip{n}"
+    # [16] the current comparators' own fixed filter, from each amplifier's output: 1 kohm and 1 nF, the fast setting's values.
+    for p in PHASES:
+        R(trip, "1k", m(f"SO_{p}"), m(f"TRIP_{p}"), note=f"trip filter {p}, fixed")
+        C(trip, "1n 50V C0G", m(f"TRIP_{p}"), "GND", note=f"trip filter {p}, fixed")
+    # [31], [28] the over-voltage comparator's own divider: the converter's ratio (41.2k + 41.2k over 3.3k), 0.1 %, with
+    # 1 nF: (82.4k and 3.3k in parallel) x 1 nF = 3.2 us. Each 41.2 kohm has 29 V across it at 60 V, 20 mW. It draws
+    # 0.7 mA from the bus. The comparator's input range reaches both rails (LM339LV SNOSDA4D p8).
+    R(trip, "41.2k 0.1%", "VBUS", m("OV_SENSE_MID"), note="over-voltage divider, upper 1")
+    R(trip, "41.2k 0.1%", m("OV_SENSE_MID"), m("OV_SENSE"), note="over-voltage divider, upper 2")
+    R(trip, "3.3k 0.1%", m("OV_SENSE"), "GND", note="over-voltage divider, lower")
+    C(trip, "1n 50V C0G", m("OV_SENSE"), "GND", note="over-voltage divider filter")
+
+
+for _n in CHANNELS:
+    audit_fixes(_n)
+# [0], [7] SYS_OK to the FPGA (BOARD_PINS, above). 1 kohm: no reference, design decision, as CAN_RX's.
+R("system", "1k", "SYS_OK", "SYS_OK_R", note="into the module: SYS_OK")
+# [18] THE 3.3 V RAIL MUST BE GOOD. The 3.3 V regulator's power-good pin, PG (TLV62569P, BK3 = SLVSDG1C), is on RUN, and
+# the NOR gate now reaches RUN through 10 kohm. PG is an open drain: it lets go once the rail is above 95 % and pulls
+# low below 90 % (typical), in shut-down, and while its own input is between 1.4 V and its 2.45 V lock-out (BK3 p7,
+# table 1); it sinks 1 mA at 0.4 V at most (p4), and here 3.6 V / 10 kohm = 0.36 mA. So below about 3.0 V of rail
+# RUN, SYS_OK and both ENABLEs are low whatever the isolator's outputs do. Below 1.4 V of input PG lets go again:
+# the rail, which a buck cannot lift above its input, is then under the gates' 1.65 V and the driver's 1.5 V.
+# NOT THE AUDIT'S OWN FIX, which put PG on the watchdog's CLR pin: (a) sim/14_closed_loop/netlist.py stops unless
+# CLR is on +3V3, and that file is not this work's; (b) CLR rising with the kick high starts one 1 ms pulse
+# (SN74LVC1G123 table 7-1). The effect on SYS_OK is the same. COST: two connections and one resistor; RUN's source is
+# 10 kohm now (a short net; a few pF, tens of ns). NOT COVERED: PG's low level is given at VIN = 5 V only.
+# CORRECTED 2026-12-10 (pin review P4, P9; ../decisions.md, 42 r): "tens of ns" is too slow for the may-run gate.
+# The SN74LVC1G08 asks for input edges of 10 ns/V or faster (SCES217AA p5); 10 kohm into its own 4 pF alone is
+# 12.1 ns/V at the steepest, and the track adds more. NOT FIXED: a Schmitt buffer would answer the edge but its low
+# threshold at 1.65 V (0.35 V at least, SN74LVC1G17 p6) is under PG's 0.4 V (TLV62569 p4), which breaks the sum
+# above. OPEN for the owner (OPEN, below).
+R("can", "10k", "RUN_NOR", "RUN", note="NOR gate to RUN: lets the 3.3 V regulator's PG hold RUN low")
+
+
+def trip_level(channel_=1, rail=3.3):
+    """The bus voltage at which channel_'s over-voltage comparator switches, from the resistors drawn, at a given rail."""
+    def ohms(a, b):
+        return next(float(v.split()[0].rstrip("k")) * 1e3 for _, _, lib, v, _, nets, _, _ in PARTS if lib == "Device:R" and set(nets.values()) == {a, b})
+    m = f"M{channel_}_"
+    upper = ohms("VBUS", m + "OV_SENSE_MID") + ohms(m + "OV_SENSE_MID", m + "OV_SENSE")
+    lower, ref_up, ref_low = ohms(m + "OV_SENSE", "GND"), ohms("+3V3", m + "OV_TRIP_REF"), ohms(m + "OV_TRIP_REF", "GND")
+    return rail * ref_low / (ref_up + ref_low) * (upper + lower) / lower
+
+
+ENTRY["bus_trip_V"] = round(trip_level(), 1)       # 60.3 V: at rest, at a rail of exactly 3.3 V. The corners are check.py's, part 13
+
+# WHAT THE BUILDER MUST ADD OFF THE BOARD, and WHAT THE FPGA MUST KEEP, because no part on the board does.
+# {key: (figure, sentence)}. check.py part 13 fails if one is missing and prints each as OPEN: none is checked by anything.
+REQUIRED_OFF_BOARD = {
+    "battery fuse": (1206.0, "a fuse at the battery's terminals that can break the pack's own short-circuit current at 60 V DC (1206 A or more for a pack that meets features.md); "
+                             "the on-board 100 A fuse breaks 1000 A and is only a backup behind it"),
+    "pre-charge": (1.0, "the bus is charged through 1 ohm or more (an anti-spark plug or a pre-charge resistor) before the main contact closes; "
+                        "plugged in directly, a strong battery on a short lead passes the gate drivers' 2 V/us on VDRAIN (DRV8353 p10) and rings the bus past 80 V."),
+}
+FPGA_MUST = {
+    "back_emf_line_peak_V": (58.0, "keep each motor's back-EMF under 58 V line to line at the peak (sqrt(3) x flux x electrical speed; 15,660 rpm for lesson 15's motor), whatever "
+                                   "the bus reads and however much field weakening is asked: above it a bridge cut with the battery's path open charges the bus past the surge diode"),
+    "held_current_bulk_caps_A": (35.0, "fold the current held in both motors back to about 35 A (or limit how long more may last): the bulk capacitors' ripple rating allows no more "
+                                       "(sim/09_bus_capacitors/DUAL.md); or the owner fits more capacitors or shifts one channel's PWM by half a period"),
+    "sys_ok": (None, "treat sys_ok low (J1 18) as a stop, and ask for a new run command after it returns"),
+    "temperature": (None, "read and act on the thermistors: converter 2 channel 3 is the motor's (full scale = cable out), converter 1 channel 4 the MOSFETs'. Nothing does yet"),
+}
+# PARTS BOUGHT BUT NOT DRAWN (since 2026-12-10, ../decisions.md, 42 h): bom.py adds a line for each. "fits" is the note
+# of the drawn part it goes on.
+LOOSE_PARTS = [
+    dict(fits="jumper: fit on the last board only", part="SPC02SYAN", maker="Sullins", what="shorting link for 2.54 mm pins, 1 position, closed top",
+         source="Sullins 2019 catalogue (sullins_2019_catalog.pdf), printed p129 (PDF p131), '.100\" [2.54 mm] Contact Centers, Jumpers': "
+                "SPC02SYAN drawn as the closed-top single circuit; its code read with the page's key: S PBT/phosphor bronze, P gold flash, C 2.54 mm, "
+                "02 positions, S 1 circuit, YA profile, N no mounting", n=1),
+]
+KIND_NOT_SETTLED = {"CVM2": "10 uF 100 V in a 1210 case: no such ceramic was found (../questions.md, 20), so no kind is named; the driver asks for '10-uF local capacitance', not a ceramic"}
+
 # Nets ERC cannot see a driver for. VBUS comes through the fuse and GND from a solder pad, neither of which ERC takes
 # for a source. The far side's 5 V and ground come in
 # on the CAN cable. +12V, +5V and +3V3 each leave their regulator through a coil, which ERC does not see through.
@@ -1140,10 +1316,37 @@ WAITING_BOARD = {}
 NOT_DRAWN = []
 # DRAWN IS NOT FINISHED. What is open, for the owner or for a measurement. schematic.py prints this list.
 OPEN = ["the module's current is an allowance, not a sourced worst case: to be measured",
-        "the battery fuse (100 A) is sure of 83 A on a warm board, under the 95 A two channels take at their corner, and a battery short is at its breaking limit",
+        "the shunts at 76 A held: 2.888 W; the rating falls from 6 W at a 70 C terminal to 0 at 170 C (CSS2H p3), so the half rule holds only up to a 73.7 C terminal and the "
+        "rating itself up to 121.9 C. The terminal's temperature is not worked out: assumed 82 C (50 C frame + 32 C of phase B's copper, LAYOUT.md), the drain tab's heat not counted. "
+        "At 70 A (the FPGA's limit after reset) the half rule holds to 88.3 C. Options: widen phase B's copper at the shunt; the 10 W CSS4J-4026R-L500F (its own derating to be read); "
+        "a lower held current (the wire, 54 A, and the bulk capacitors, about 35 A, already limit it)",
+        "the converters' inputs while the 3.3 V starts: the bus (and a turning motor's phases) is up first, so each divider holds its converter input one diode above an AVDD near 0 V "
+        "for a few ms: about 0.54 mA a pin (2.32 V behind 3.17 kohm, a 0.6 V diode assumed), inside the 10 mA of ADS7038 p4, but OVER its AVDD + 0.3 V rating. Accepted, not "
+        "survived by design; a low-leakage Schottky to +3V3_ADC (under 0.3 V at 0.6 mA, from its datasheet) would meet it",
+        "the CAN cable's 5 V and ground swapped (a cable made wrong): the far side's rail sits one surge-diode drop below its ground; nothing keeps it above the isolator's "
+        "-0.5 V (ISO7763 p6) or the CAN chip's -0.3 V (TCAN1044A p4). Not survived by design; reverse blocking on +5V_F (a series Schottky or a P-MOSFET) would answer it",
+        "RUN is driven through 10 kohm (so the 3.3 V regulator's PG can hold it low) into the may-run gate, which has no hysteresis: 12.1 ns/V at the steepest with its 4 pF alone, "
+        "against the 10 ns/V it allows (SN74LVC1G08 p5); SYS_OK may chatter on a stop or run edge. A Schmitt buffer (SN74LVC1G17) fixes the edge but its 0.35 V low threshold at "
+        "1.65 V (p6) is under PG's 0.4 V (TLV62569 p4), so audit 18's sum no longer holds at the bottom of the band. For the owner: accept the edge, or the buffer with 18's "
+        "sum redone (PG's low level at 0.36 mA, not given), or a may-run gate with Schmitt inputs and PG on its own input. A smaller resistor does not answer it: PG's 1 mA "
+        "(p4) needs 3.6 kohm at least, which is 4.4 ns/V at the steepest with 4 pF but 12 ns/V over the 10 to 90 % swing, before the track",
+        "the encoder's 5 V at the switch's 610 mA limit is 4.748 V from an exact 5 V over -40 to 125 C (0.27 ohm at its most, the switch's 0.135 ohm hot), against the 4.75 V "
+        "asked (an allowance); with the 5 V regulator's own tolerance no series resistor reaches 4.75 V. For the owner: 0.22 ohm and 4.75 V as typical only, a higher 5 V set "
+        "point, or a lower encoder current limit",
+        "the programming header's ground is GND, the battery's negative: a programmer plugged into a computer joins the computer's ground to the battery's. If the board's "
+        "ground is not the computer's (a charger on the pack, the motor's frame earthed elsewhere, a scope), current flows in the USB cable's ground and can damage the "
+        "computer, the programmer or the module. Options for the owner: a USB isolator between computer and programmer (off the board, nothing to draw); or Sipeed's own "
+        "base board's USB-JTAG, which shares the same ground and so does NOT answer this; or programme only with the battery's charger unplugged and nothing else earthed",
+        "the battery fuse (100 A) is sure of 83 A on a warm board, under the 95 A two channels take at their corner; a battery short is OVER its 1000 A breaking limit for any battery that meets features.md: a fuse at the battery is REQUIRED",
+        "nothing on the board limits the bus once a bridge is off and the battery's path is open: the FPGA must keep the motor's back-EMF under 58 V line to line (no brake resistor: the owner's decision)",
+        "the bulk capacitors are checked for about 35 A held in both motors, not the 60 to 70 A the FPGA can hold",
+        "plugging the battery in with no pre-charge can pass the gate drivers' 2 V/us on VDRAIN and ring the bus past 80 V: pre-charge is REQUIRED, off the board, and not chosen",
+        "nothing in the FPGA reads the motor's thermistor or the MOSFETs' yet, and a dead encoder is not detected",
+        "the encoder end-resistor jumpers are open as delivered (bridge for a differential encoder): for the owner to confirm",
+        "no capacitor maker's voltage curve was read; with half its printed capacitance the 5 V rail falls to 3.1 V in an encoder short if the switch takes 5 us, not its typical 2 us (the module wants 3.6 V)",
         "the battery switch and plug are on the lead, off the board, and not chosen; nothing protects against a reversed battery",
         "the module can be plugged in half a turn round: the layout needs a marked outline",
-        "the isolator's outputs between 1.7 and 2.25 V of far-side supply are read as 'following or default'; the datasheet says only 'undetermined'",
+        "the isolator's outputs between 1.7 and 2.25 V of far-side supply are read as 'following or default'; the datasheet says only 'undetermined' (the battery side's own band is covered by the 3.3 V regulator's power-good)",
         "the six encoder wires have no protection diode of ours: the receiver's own rating is relied on (decisions.md, 40 f)",
         "the FPGA design expects 36 MHz and the module's oscillator is 50 MHz (a PLL is needed, in fpga/)",
         "no board layout: the socket pair's placement and the fuse's copper are constraints written in circuit.py, checked by nothing yet"]

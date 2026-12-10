@@ -48,7 +48,7 @@ R_ON_25 = 2.7e-3  # ohm, maximum at 25 C with 10 V on the gate           [datash
 R_ON_HOT = 1.65  # times that at 125 C, diagram 9's max curve           [datasheet page 8: 2.70 -> 4.45 mOhm]
 THETA_JC = 0.6  # C/W, junction to case, maximum                        [datasheet page 3, table 3]
 T_J_MAX = 175.0  # C, absolute maximum junction temperature             [datasheet page 3]
-Q_GD = 23e-9  # coulomb, gate-to-drain charge, typical                  [datasheet page 4, table 5]
+Q_GD = 23e-9  # coulomb, gate-to-drain charge, typical                  [datasheet page 4, table 6]
 # The board.
 V_BUS = 50.4  # V, 12 cells fully charged                               [owner's decision]
 N_VIAS = 90  # plated holes under each tab, 9 x 10                      [board/channel/layout.py]

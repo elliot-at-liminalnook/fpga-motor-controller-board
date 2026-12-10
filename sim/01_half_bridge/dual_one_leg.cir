@@ -1,0 +1,22 @@
+* Written by dual.py: do not edit, run dual.py. the lesson's circuit: one leg, the winding's far end at half the bus
+.model DFET D(Is=1.6773e-12 N=1.0 Rs=0.001)
+Vbus bus 0 50.4
+Vgha gha 0 PULSE(0 1 1.111111e-05 5e-09 5e-09 2.818944e-05 5.000000e-05)
+Vgla gla 0 PULSE(1 0 1.069444e-05 5e-09 5e-09 2.902278e-05 5.000000e-05)
+BHa bus swa I = V(bus, swa) * (V(gha) / 0.0027 + 1e-6)
+BLa swa 0 I = V(swa) * (V(gla) / 0.0027 + 1e-6)
+DHa swa bus DFET
+DLa 0 swa DFET
+Cna swa cna 1n
+Rna cna 0 2
+Vmid mid 0 25.2
+Via swa a1 0
+La a1 a2 1.6e-05 ic=76.033
+Ra a2 mid 0.0395
+.options reltol=1e-3 trtol=1 itl4=100
+.tran 10n 3.500000e-03 3.000000e-03 10n uic
+.control
+run
+wrdata out.dat i(Via) v(swa)
+.endc
+.end

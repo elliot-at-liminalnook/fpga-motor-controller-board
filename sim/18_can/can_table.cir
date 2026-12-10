@@ -38,12 +38,15 @@ Cga ga 0 1p ic=0
 Bgb gbt 0 V = v(farlost) > 2.0 ? 1 : (v(farlost) < 0.8 ? 0 : (v(gb) > 0.5 ? 1 : 0))
 Rgb gbt gb 100
 Cgb gb 0 1p ic=0
-Brun runt 0 V = (v(ga) < 0.5 && v(gb) < 0.5) ? 3.3 : 0
-Rrun runt run 1k
-Crun run 0 5.193702147200268e-12 ic=0
+Bnor nort 0 V = (v(ga) < 0.5 && v(gb) < 0.5) ? 3.3 : 0
+Rnor nort runnor 1k
+Cnor runnor 0 5.193702147200268e-12 ic=0
+Bnorout norout 0 V = v(runnor)
+Rrun norout run 10000.0
+Crun run 0 9e-12 ic=0
 .control
 tran 2e-07 0.008 0 2e-07 uic
 set filetype=binary
-write table.raw v(v5f) v(runf) v(outb) v(farlost) v(run)
+write table.raw v(v5f) v(runf) v(outb) v(farlost) v(run) v(runnor)
 .endc
 .end

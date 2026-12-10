@@ -1,0 +1,149 @@
+--- /tmp/claude-1000/s/375823816851/scratchpad/router-stall/repo/tools/router/negotiate.py	2026-12-10 13:58:22.509493577 -0500
++++ /tmp/claude-1000/s/375823816851/scratchpad/router-stall/var/fix2/tools/router/negotiate.py	2026-12-10 14:26:03.686944428 -0500
+@@ -84,7 +84,8 @@
+     """One net's copper as laid by the negotiator."""
+ 
+     def __init__(self):
+-        self.weight = 1        # how many times over its halos are marked (more than 1: a reservation, see reserve)
++        self.weight = 1        # how many times over its halos are marked (a reservation, see reserve; a net long in conflict, see STRIKE)
++        self.held = False      # a reservation: the stand-in for a net not yet routed (see reserve)
+         self.cells = {}        # layer index -> set of flat cells on the centre line (stubs included)
+         self.vias = set()      # flat cells
+         self.paths = []        # lists of (layer index, flat cell), one per connection
+@@ -102,6 +103,22 @@
+ PRESENT_MAX = 1e8
+ STALL_HOOK = None
+ 
++# STRIKES (2026-12-10; tools/router/stall/README.md). History is kept cell by cell, and on a fine grid two nets that
++# must cross meet on fresh cells every round: on the small boards of stall/cases_stall.py no net was in conflict on
++# the same cells two rounds running, and after 120 rounds the largest history anywhere was 5 to 8. So history never
++# made the fought-over thing dearer, and the same pair crossed for 40 rounds and more. A strike is history that
++# travels with the net: each STRIKE_EVERY rounds a net is in conflict, its space is marked once more over (to
++# STRIKE_MAX times), so every other net pays that many times the price to be in it, wherever the net now lies. A net
++# that cannot get clear of it then takes its conflict to a net with fewer strikes, which is one that has had room to
++# move. STRIKE_EVERY = 0: off, as before. No reference, design decision.
++STRIKE_EVERY, STRIKE_MAX = 0, 30
++# History laid this far (mm) round every cell in conflict, instead of on the cell alone. 0: the cell alone, as before.
++HISTORY_SPREAD = 0.0
++# PAIR HISTORY (2026-12-10; tools/router/stall/README.md): history kept for each PAIR of nets instead of each cell.
++# Every round two nets are in conflict with each other, each is made to see the other's space PAIR_HISTORY times
++# more over from then on (to PAIR_MAX times), wherever the two then lie. 0: off, as before.
++PAIR_HISTORY, PAIR_MAX = 0, 60
++
+ # "History" is what a cell has cost in past rounds: every round a cell is fought over, its price goes up, and stays up.
+ # It goes up by 1 a round (HISTORY_GROWTH = 1). On 2026-12-09 a rise that itself grew 1.12 times a round was tried,
+ # with the order of the nets changed every round, because our board's last pass had sat at 51 to 58 nets in conflict
+@@ -821,7 +838,7 @@
+     def _band(self, route, net, sign):
+         """Open (sign +1) or close (-1) the band along this net's track in its mate's map."""
+         mate = self.pairs.get(net)
+-        if mate is None or route.weight != 1:
++        if mate is None or route.held:
+             return
+         if route.band is None:
+             reach = self.radii(net, (self.side(mate), round(self.w(mate), 6)))[0] + PAIR_BAND
+@@ -906,7 +923,7 @@
+                             made.append(("via", k, *v))
+                     pieces += [(viewer, *piece) for viewer in viewers for piece in made]
+             kind = self.net_kind.get(net)
+-            if kind is not None and route.weight == 1:      # (a reservation marks no band)
++            if kind is not None and not route.held:      # (a reservation marks no band)
+                 self._fields()
+                 band = NOISE_REACH / self.pitch
+                 which = 0 if kind == "noisy" else 1
+@@ -970,6 +987,34 @@
+             count[inside] -= mask[ys[inside] - y0, xs[inside] - x0] * route.weight
+         return idx, count
+ 
++    def _weigh(self, net, times):
++        """Mark a net's space `times` more (or, negative, fewer) times over, for every reader: see PAIR_HISTORY."""
++        route = self.routes[net]
++        for v, grid, k, y0, x0, mask in self._pieces(route, net):
++            if grid == "field":
++                continue
++            target = (self.occ_track if grid == "track" else self.occ_via)[v, k, y0:y0 + mask.shape[0], x0:x0 + mask.shape[1]]
++            np.add(target, times, out=target, where=mask)
++
++    def _in_space_of(self, net, bad, other):
++        """Is any of this net's cells in conflict (bad: [(layer or -1, cell)]) inside the space of `other`?"""
++        mine = self.side_no(net)
++        idx = np.array([c for _, c in bad], np.int64)
++        lay = np.array([k for k, _ in bad], np.int64)
++        ys, xs = idx // self.nx, idx % self.nx
++        for v, grid, k, y0, x0, mask in self._pieces(self.routes[other], other):
++            if v != mine or grid == "field":
++                continue
++            pick = (lay == k) if grid == "track" else (lay < 0)
++            if not pick.any():
++                continue
++            h, w = mask.shape
++            y, x = ys[pick], xs[pick]
++            inside = (y >= y0) & (y < y0 + h) & (x >= x0) & (x < x0 + w)
++            if inside.any() and mask[y[inside] - y0, x[inside] - x0].any():
++                return True
++        return False
++
+     def conflicts(self, net):
+         """Cells of this net's centre line or vias that another net's halo covers."""
+         route = self.routes[net]
+@@ -1597,6 +1642,7 @@
+         RESERVE_CELLS cells (a copper area) is left out: its edge is long, and room along it is not scarce."""
+         route = Route()
+         route.weight = RESERVE
++        route.held = True
+         for item, cells in self._terminals(net, pads):
+             if len(cells) <= RESERVE_CELLS:
+                 for k, c in cells:
+@@ -1636,15 +1682,24 @@
+         failed = {}
+         fewest, since, packed, pack_time = None, 0, -PACK_EVERY, 0.0
+         capped = {}
++        strikes = {}                                         # rounds each net has been in conflict (see STRIKE)
++        pair_h = {}                                          # net -> {other net: rounds the two were in conflict with each other} (see PAIR_HISTORY)
+         step = history_step
+         for rnd in range(rounds):
+             for net in todo:
+                 t0 = time.time()
+                 if net in self.routes:
+                     self._halo(self.routes[net], net, -1)
++                heavy = [(o, min(h * PAIR_HISTORY, PAIR_MAX)) for o, h in pair_h.get(net, {}).items() if o in self.routes] if PAIR_HISTORY else []
++                for o, h in heavy:                           # the nets this one has fought with before weigh more, to it alone
++                    self._weigh(o, +h)
+                 t1 = time.time()
+                 route, bad = self.route_net(net, nets[net], present)
+                 t2 = time.time()
++                for o, h in heavy:
++                    self._weigh(o, -h)
++                if STRIKE_EVERY:
++                    route.weight = 1 + min(strikes.get(net, 0) // STRIKE_EVERY, STRIKE_MAX)
+                 self.routes[net] = route
+                 failed[net] = bad
+                 self._halo(route, net, +1)
+@@ -1698,11 +1753,26 @@
+             if patience and since >= patience and not narrow:
+                 self.log(f"stopping: no fewer than {fewest} nets in conflict for {since} rounds")
+                 break
++            spread = {}
++            if PAIR_HISTORY:
++                for i, a in enumerate(clashing):
++                    for b in clashing[i + 1:]:
++                        if self._in_space_of(a, clashes[a], b) or self._in_space_of(b, clashes[b], a):
++                            pair_h.setdefault(a, {})[b] = pair_h.setdefault(b, {}).setdefault(a, 0) + 1
++                            pair_h[b][a] = pair_h[a][b]
+             for net in clashing:
++                strikes[net] = strikes.get(net, 0) + 1
+                 for k, c in clashes[net]:
+                     for kk in (range(len(self.layers)) if k < 0 else [k]):
+-                        self.history[kk].ravel()[c] += step
++                        if HISTORY_SPREAD:
++                            spread.setdefault(kk, set()).add(c)
++                        else:
++                            self.history[kk].ravel()[c] += step
+                 self.reach[net] = min(2 * self.reach.get(net, self.margin), max(REACH_MAX, self.margin))
++            for kk, cells in spread.items():                 # (each cell once a round, however many conflicts are near it)
++                y0, x0, mask = self._dilate(cells, HISTORY_SPREAD / self.pitch)
++                target = self.history[kk, y0:y0 + mask.shape[0], x0:x0 + mask.shape[1]]
++                np.add(target, step, out=target, where=mask)
+             np.minimum(self.history, HISTORY_MAX, out=self.history)
+             step *= history_growth
+             present = min(present * present_growth, PRESENT_MAX)

@@ -1,0 +1,51 @@
+* Lesson 08, two-channel board: one hand-over of one half-bridge. WRITTEN BY dual.py: change it there.
+* as built (1000 / 2000 mA), full battery
+* The motor current leaves the phase node. The low-side MOSFET is on and carries it (backwards). At t0 the FPGA tells
+* it off; the driver pulls its gate down with a fixed current. After the FPGA's dead time (t1) the high side is told
+* on and its gate is charged with a fixed current, while the driver's 2 A pull-down holds the low-side gate.
+* The MOSFET is the lesson's three-capacitor model (IPB027N10N5, Rev. 2.4, p4 and p5). NOT in here: the driver's own
+* handshake and dead time, the diode's stored charge, any stray inductance.
+.param vbus = 50.4
+.param iload = 76.0
+.param idrvp = 1.0
+.param idrvn = 2.0
+.param ihold = 2.0
+.param t0 = 2e-08
+.param t1 = 4.366666666666667e-07
+.param vdrv = 10.5
+.param vgls = 11.0
+.param rhold = 0.025
+Vbus  bus 0 {vbus}
+Iload ph  0 {iload}
+* --- high side: drain = bus, source = ph
+M1   bus ghi ph ph CHANNEL
+Cgs1 ghi ph  7.867e-09
+Cgd1 ghi bus 4.6e-10
+Cds1 bus ph  2.38e-09
+Rg1  gh  ghi 1.2
+D1   ph  bus BODY
+* --- low side: drain = ph, source = ground. Vch and Vdi are ammeters (0 V): channel and body diode apart
+M2   ph  gli sch sch CHANNEL
+Vch  sch 0   0
+Cgs2 gli 0   7.867e-09
+Cgd2 gli ph  4.6e-10
+Cds2 ph  0   2.38e-09
+Rg2  gl  gli 1.2
+Vdi  0   dan 0
+D2   dan ph  BODY
+* Is: the simulator's MOSFET has a diode of its own from body to drain; it is made negligible so that BODY is the only one
+.model CHANNEL NMOS(level=1 Vto=3.0 Kp=75.74476260043829 Is=1e-30)
+.model BODY D(Is=3.568193131897605e-14)
+* --- high-side driver: holds the gate at the phase node until t1, then sources idrvp up to vdrv
+Bhs ph gh I = time > {t1} ? {idrvp} * tanh(({vdrv} - v(gh,ph)) / 0.1) : -v(gh,ph) / {rhold}
+Roff1 gh ph 150k
+* --- low-side driver: on (vgls) until t0; then sinks idrvn until the gate is empty; from t1 the strong pull-down
+Bls gl 0 I = time < {t0} ? (v(gl) - {vgls}) / 0.01 : (time < {t1} ? {idrvn} * tanh(v(gl) / 0.1) : {ihold} * tanh(v(gl) / ({ihold} * {rhold} + 1n)))
+Roff2 gl 0 150k
+.options abstol=1n
+.tran 0.02n 1.1366666666666667e-06 0 0.02n
+.control
+run
+wrdata edge.dat v(ph) v(gli) v(ghi,ph) i(Vch) i(Vdi)
+.endc
+.end

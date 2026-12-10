@@ -7,12 +7,17 @@ not right as first drawn. With no encoder plugged in and the jumpers as
 the factory leaves them, the receiver's inputs were undefined. And a
 dead short right at the connector could pull the 5 V rail under the
 module's minimum for a few microseconds. Both were changed in
-`board/dual/circuit.py` on 2026-12-10. Every check now passes (20 PASS),
-and the old circuit is kept in the script as two planted cases that must
-still show their faults.
+`board/dual/circuit.py` on 2026-12-10, and the old circuit is kept in
+the script as two planted cases that must still show their faults.
+
+**Two lines FAIL on the board as drawn (20 PASS, 2 FAIL), since the
+claims audit of 2026-12-10** (findings 30 and 32, at the end of this
+file): with nothing plugged in, a pair whose two receiver inputs differ
+reads undefined; and over temperature the encoder's supply can be 2 mV
+under the 4.75 V asked. A circuit change for each is proposed there.
 
 Run it with `python3 run.py`. It takes a few seconds and ends with
-exit code 0.
+exit code 1 until those two are settled.
 
 ## The idea
 
@@ -64,11 +69,14 @@ This is a limit to know when the encoder is chosen, not a fault. The
 
 - **Levels, jumper cut.** TTL low (0.4 V) reads low, TTL high (2.4 V)
   and a 5 V output read high, an absent encoder reads high. All with
-  the receiver's inputs at their lowest resistance.
+  both of the receiver's inputs at their lowest resistance.
 - **Nothing plugged in, jumper made or cut:** 1.65 V between the wires,
-  0.48 V with the receiver's inputs at their lowest resistance. HIGH on
+  0.48 V with both receiver inputs at their lowest resistance. HIGH on
   A, B and Z. Steady, but the FPGA cannot tell it from an encoder
-  standing still.
+  standing still. **This holds only if the two inputs of a pair
+  match**, and the datasheet does not say they do: see finding 30
+  below. With the + input at 4 kΩ and the − input at 17 kΩ the pair
+  sits at +68 mV; with the − input open, −133 mV. Both are UNDEFINED.
 - **An encoder unplugged while it holds a pair low:** the capacitor lets
   go through the bias resistors and the pair reads high 31 µs later, in
   one step.
@@ -95,8 +103,10 @@ change: 14 PASS, 2 FAIL).
    running a motor without an encoder, jumpers untouched, gave the FPGA
    three signals that could be anything. **Changed:** a 4.7 nF capacitor
    in series with each 120 Ω. No steady current runs in the 120 Ω any
-   more, so the bias resistors, unchanged, hold the pair 0.48 V apart at
-   the worst. **Cost:** three 0603 capacitors a port, six in all; no
+   more, so the bias resistors, unchanged, hold the pair 0.48 V apart
+   with both receiver inputs at 4 kΩ. (That was called "the worst"
+   here; it is not. Unequal inputs are worse: finding 30 below.)
+   **Cost:** three 0603 capacitors a port, six in all; no
    current. A slow differential signal is no longer loaded by the 120 Ω
    between edges, which is in its favour. **Not taken:** the stronger
    bias proposed here (330 Ω, 680 Ω over 680 Ω) gives 251 mV, only just
@@ -111,13 +121,14 @@ change: 14 PASS, 2 FAIL).
    CRL1206, 0.5 W) between each switch's output, with its 10 µF, and
    pin 1 of its connector. The dip is now 0.33 V simulated (0.30 V by
    hand). **Cost:** two 1206 resistors; the encoder's supply is lower by
-   18 mV at 50 mA and by 223 mV at the most the limit lets through, which
-   leaves 4.78 V of an exact 5 V; 100 mW in the resistor during a long
-   short. **Not proven:** that the resistor survives the 2 µs pulse
+   18 mV at 50 mA and by 223 mV at the most the limit lets through, with
+   the switch's 25 °C figure, which leaves 4.78 V of an exact 5 V. Over
+   temperature it is 252 mV and 4.748 V: finding 32 below. 100 mW in the
+   resistor during a long short. **Not proven:** that the resistor survives the 2 µs pulse
    (about 14 A, 53 W for 2 µs, 0.1 mJ): its datasheet gives no pulse
    curve.
 
-After the change: 20 PASS, 0 FAIL. **The script was changed with the
+After the change: 20 PASS, 0 FAIL (22 after the audit's finding 1, below). **The script was changed with the
 circuit, and no tolerance was loosened.** Three things to know:
 
 - The levels run is now long enough for the capacitors to settle, and
@@ -147,9 +158,70 @@ lines pass only while the old circuit still fails.
   undefined, as before.
 - Radio noise, the encoder's own rise times, the Z pulse's width.
 - A real cable's ringing: the cable is a capacitor here.
-- The differential speed limit is by hand only.
+- The differential speed limit is by hand only, and printed as a note,
+  not a check. The receiver's 32 MHz is a typical figure (RX p6); no
+  guaranteed one is given.
+- The receiver's inputs as resistors to ground. The real input has an
+  internal network (RX p8) whose bias may help the idle pair; the
+  datasheet gives no figures that would let it be counted.
+- The 5 V regulator's own tolerance in the encoder's supply: the 4.75 V
+  line starts from an exact 5 V.
 - The encoder itself: none is chosen, so its output levels, the cable
   and the driver are allowances, named in `run.py`.
 - Heat in the supply switch during a long short.
 - The FPGA is not told when a port is in its limit (the switch's FAULT
   pin is left open).
+
+## Changed on 2026-12-10, after the audit
+
+One case added: a single-ended 0 to 5 V encoder with the end-resistor jumper made. The receiver sees a rising
+edge 4.8 µs late and a falling edge 13.8 µs late (hand and simulation agree within 10 %), so it reads when
+turned by hand and loses counts at speed. The jumpers are therefore open as the board is delivered, and a line
+fails if they are not. The planted dead-short case keeps the 59 µF the rail then had. No tolerance was changed.
+**Not covered:** a single-ended encoder on a jumper someone has bridged is still wrong, and nothing detects it.
+
+## Changed on 2026-12-10, after the claims audit (findings 30 to 32, 34)
+
+`board/reviews/claims-2026-12-10.md` found four weak points. Each is now a check that can fail, a note, or a
+corrected citation. Two of the new checks FAIL on the board as drawn. They are left failing, and `circuit.py` is
+not changed here: that file is someone else's to change.
+
+- **[30] Unequal receiver inputs, nothing plugged in. FAILS.** The datasheet gives each input's resistance as
+  4 kΩ at least and 17 kΩ typical (RX p5). It gives no maximum, and nothing about how well A and B match (p8
+  draws them differently). Six cases are new: jumper made and cut, each with the inputs at (4k, 17k), (17k, 4k)
+  and (4k, open). Hand and simulation agree within 1 %. (17k, 4k) reads +1.55 V, HIGH. (4k, 17k) reads +68 mV
+  and (4k, open) −133 mV: both UNDEFINED, the fault the series capacitor was added to remove. Loading both wires
+  equally, as before, pulled the − wire down too and hid it.
+  **Proposed change:** the + wire's pull-up from 4.7 kΩ to **2.2 kΩ** (R "encoder A/B/Z bias, +", both ports;
+  six resistors, same size). The worst case, + at 4 kΩ and − open, becomes 3.3 × 4 / 6.2 − 1.65 = +479 mV:
+  the same 0.48 V the lesson used to claim. Tried in a scratch copy with 2.2 kΩ: all 22 lines pass. Costs: an
+  open-collector or TTL encoder sinks 1.5 mA, not 0.7 mA; up to 1.5 mA a wire from the 3.3 V rail while a wire
+  is held low (9 mA for all six); a 5 V output pushes 0.8 mA back into the 3.3 V rail, not 0.4 mA. In its
+  favour: an open-collector edge is late 0.36 µs, not 0.77 µs, so its limit rises from 314 kHz to 648 kHz.
+  The − wire's level is unchanged, so the single-ended ground-shift margin (0.44 V) is too.
+  The other way out, if the owner prefers it: keep 4.7 kΩ and state that the fail-safe with nothing plugged
+  in assumes matched inputs, which the datasheet does not promise.
+  **Applied 2026-12-10** (`board/decisions.md`, 42 q): the six + wire pull-ups are 2.2 kΩ. This script now
+  passes the six cases; the worst, + at 4 kΩ and − open, reads +479 mV. The open-collector figures above
+  (4.7 kΩ, 0.77 µs, 314 kHz) are the old ones until this README's speed section is redone.
+- **[31] The differential-speed line** could not fail (it compared a figure made of two constants with 32 MHz)
+  and called 32 MHz a guarantee. It is now a note, and says 32 MHz is typical (RX p6, table 6.6). The motors'
+  line, which compares each encoder's rate with that limit, is the check.
+- **[32] What the 0.27 Ω costs, over temperature. FAILS by 2 mV.** The 95 mΩ used was the switch's most at
+  25 °C. From −40 to 125 °C it is 135 mΩ (LIM p6, DBV). Taken at the same 125 °C, the resistor is
+  0.27 Ω + 1 % + 200 ppm/°C × 100 °C = 0.278 Ω (CRL p1). At the most the limit lets through, 610 mA, the drop is
+  252 mV: 4.748 V from an exact 5 V, against the 4.75 V asked (an allowance: no encoder is chosen). With the
+  25 °C figures it is 4.777 V, the figure the lesson used to give as the least.
+  **Proposed change:** the series resistor from 0.27 Ω to **0.22 Ω** (CRL1206-FW-R220ELF, the same series; E24,
+  inside its 0.10 to 0.91 Ω range, CRL p1). Tried in a scratch copy: 4.779 V over temperature, and the dead
+  short at the connector dips the rail 0.38 V, to 4.62 V (0.33 V now), 1.02 V above the module's 3.6 V. The
+  short's first 2 µs then carry 16 A, not 14 A, in the resistor, whose pulse rating is still not known. Lesson 17's
+  encoder-short step and `board/dual/check.py` read this resistor too and would need rerunning.
+  Whichever is chosen, note that the 5 V regulator's own tolerance comes on top (lesson 17 gives the rail
+  4.81 V at its lowest): with it no choice of resistor gets the encoder 4.75 V at 610 mA.
+  **Not chosen, 2026-12-10** (`board/decisions.md`, 42 s): the owner decides. The 0.27 Ω stays, and
+  `circuit.OPEN` carries the numbers and three options (0.22 Ω with 4.75 V as typical only, a higher 5 V
+  set point, a lower encoder current limit). The line above now prints OPEN while that entry is there, and
+  fails without it; the resistor's watts must still pass.
+- **[34]** The module's 3.6 V is cited to Sipeed's specification section 1.4, Working Conditions (it said 1.2,
+  Hardware Overview).

@@ -1361,17 +1361,20 @@ class Negotiator:
                 L = pcbnew.LayerName(item.GetLayer())
                 return [(*bl.xy(item.GetStart()), L), (*bl.xy(item.GetEnd()), L)]
             if kind == "via":
-                return [(*bl.xy(item.GetPosition()), None)]
+                return [(*bl.xy(item.GetPosition()), None, bl.mm(item.GetWidth(pcbnew.F_Cu)) / 2)]
             if kind == "pad":
                 return [(*bl.xy(item.GetPosition()), None if item.GetAttribute() == pcbnew.PAD_ATTRIB_PTH
                          else pcbnew.LayerName(item.GetLayerSet().CuStack()[0]))]
             return []
 
-        def covers(kind, item, x, y, layer):
+        def covers(kind, item, x, y, layer, reach=0.0):
             here = bl.pt(x, y)
             if kind == "pad":
                 on = layer is None or item.GetAttribute() == pcbnew.PAD_ATTRIB_PTH or layer in {pcbnew.LayerName(l) for l in item.GetLayerSet().CuStack()}
-                return on and item.HitTest(here)
+                # reach: the asking via's radius. A via whose copper overlaps the pad's by 0.05 mm or more is joined to it
+                # though its centre stands outside (2026-12-10, case repair_plane_via_beside_pad: it was not counted, and
+                # the pad was given a second via, its hole drilled into the first's).
+                return on and (item.HitTest(here) or (reach > 0.05 and item.HitTest(here, bl.MM(reach - 0.05))))
             if kind == "via":
                 return math.hypot(*(a - b for a, b in zip(bl.xy(item.GetPosition()), (x, y)))) <= bl.mm(item.GetWidth(pcbnew.F_Cu)) / 2 + 1e-3
             if kind == "seg":
@@ -1384,9 +1387,9 @@ class Negotiator:
             return False
 
         for i, (ki, a) in enumerate(items):
-            for x, y, layer in points(ki, a):
+            for x, y, layer, *reach in points(ki, a):
                 for j, (kj, b) in enumerate(items):
-                    if i != j and find(i) != find(j) and covers(kj, b, x, y, layer):
+                    if i != j and find(i) != find(j) and covers(kj, b, x, y, layer, *reach):
                         parent[find(i)] = find(j)
         groups = {}
         for i in range(len(items)):
@@ -1432,7 +1435,7 @@ class Negotiator:
                             cells |= {(k, c) for c in inside}
             if cells:
                 out.append(frozenset(cells))
-                plane = self.planes.get(net)                # a via or drilled pin of it that stands in the net's plane: joined already
+                plane = getattr(self, "_plane_whole", {}).get(net, self.planes.get(net))    # a via or drilled pin of it that stands in the net's plane: joined already
                 for kind, item in members:
                     if plane is not None and (kind == "via" or (kind == "pad" and item.GetAttribute() == pcbnew.PAD_ATTRIB_PTH)):
                         i, j = self.g.cell(*bl.xy(item.GetPosition()))
@@ -1453,6 +1456,11 @@ class Negotiator:
         # Not in a pad that is soldered: an open via there draws the solder down its hole and leaves the joint short
         # of it. So a plane via stands clear of every surface pad of its own net by the via's own radius (the two
         # coppers then just touch). A person does the same ("via beside the pad"). Not applied to drilled pins.
+        # (the plane itself, before that cut: islands asks it whether a via that is ALREADY there stands in the plane.
+        # 2026-12-10, case repair_plane_via_beside_pad: a via at a pad's edge read as "not in its plane".)
+        if not hasattr(self, "_plane_whole"):
+            self._plane_whole = {}
+        self._plane_whole[net] = mask.copy()
         if VIA_OFF_PAD:
             r = self.via / 2
             for fp in self.board.GetFootprints():

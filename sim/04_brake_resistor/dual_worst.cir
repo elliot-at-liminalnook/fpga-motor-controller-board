@@ -1,0 +1,86 @@
+* lesson 04 on the two-channel board, case worst. Written by dual.py: change that, not this.
+Cbus bus busc 0.0012 ic=50.4
+Resr busc 0 0.00125
+Vtvs bus tv 0
+Btvs tv 0 I = V(bus) > 71.2 ? (V(bus) - 71.2) / 3.5 : 0
+Vone one 0 1
+.model gate SW(vt=0.5 vh=0 ron=1u roff=1e7)
+.model lat SW(vt=0.5 vh=0 ron=1 roff=1e12)
+.model body D(is=1e-13 n=1 rs=0.000271726)
+Vbat bat 0 0
+Rbat bat bus 1e12
+* ---- channel 1: divider, filter, comparator, 2 us of delay, latch
+Rup0 bus sense0 82400
+Rlow0 sense0 0 3300
+Cfilt0 sense0 0 1e-09 ic=1.94072
+Bcmp0 cmp0 0 V = V(sense0) > 2.42859 ? 1 : 0
+Slat0 one dl0 cmp0 0 lat
+Rdl0 dl0 lat0 2885.39
+Clat0 lat0 0 1n ic=0
+Rn0 n0 0 1e6
+Blega0 sa0 0 V = V(bus) / 2 + (-27.5847 * sin(9456.19 * time + 0)) + 0.0422 * (76 * sin(9456.19 * time + 0)) + 1.6e-05 * (718671 * cos(9456.19 * time + 0)) + 0.1 * ((76 * sin(9456.19 * time + 0)) - i(Vma0))
+Vma0 sa0 ga0 0
+Sga0 ga0 pa0 one lat0 gate
+Dha0 pa0 bus body
+Dla0 0 pa0 body
+Rwa0 pa0 wa0 0.0422
+Lwa0 wa0 ma0 1.6e-05 ic=0
+Bemfa0 ma0 n0 V = (-27.5847 * sin(9456.19 * time + 0))
+Blegb0 sb0 0 V = V(bus) / 2 + (-27.5847 * sin(9456.19 * time + -2.0944)) + 0.0422 * (76 * sin(9456.19 * time + -2.0944)) + 1.6e-05 * (718671 * cos(9456.19 * time + -2.0944)) + 0.1 * ((76 * sin(9456.19 * time + -2.0944)) - i(Vmb0))
+Vmb0 sb0 gb0 0
+Sgb0 gb0 pb0 one lat0 gate
+Dhb0 pb0 bus body
+Dlb0 0 pb0 body
+Rwb0 pb0 wb0 0.0422
+Lwb0 wb0 mb0 1.6e-05 ic=-65.8179
+Bemfb0 mb0 n0 V = (-27.5847 * sin(9456.19 * time + -2.0944))
+Blegc0 sc0 0 V = V(bus) / 2 + (-27.5847 * sin(9456.19 * time + 2.0944)) + 0.0422 * (76 * sin(9456.19 * time + 2.0944)) + 1.6e-05 * (718671 * cos(9456.19 * time + 2.0944)) + 0.1 * ((76 * sin(9456.19 * time + 2.0944)) - i(Vmc0))
+Vmc0 sc0 gc0 0
+Sgc0 gc0 pc0 one lat0 gate
+Dhc0 pc0 bus body
+Dlc0 0 pc0 body
+Rwc0 pc0 wc0 0.0422
+Lwc0 wc0 mc0 1.6e-05 ic=65.8179
+Bemfc0 mc0 n0 V = (-27.5847 * sin(9456.19 * time + 2.0944))
+Vret0 bus r0 0
+Bbus0 r0 0 I = (V(sa0) * i(Vma0) + V(sb0) * i(Vmb0) + V(sc0) * i(Vmc0)) / V(bus)
+* ---- channel 2: divider, filter, comparator, 2 us of delay, latch
+Rup1 bus sense1 82400
+Rlow1 sense1 0 3300
+Cfilt1 sense1 0 1e-09 ic=1.94072
+Bcmp1 cmp1 0 V = V(sense1) > 2.42859 ? 1 : 0
+Slat1 one dl1 cmp1 0 lat
+Rdl1 dl1 lat1 2885.39
+Clat1 lat1 0 1n ic=0
+Rn1 n1 0 1e6
+Blega1 sa1 0 V = V(bus) / 2 + (-27.5847 * sin(9456.19 * time + 0.7)) + 0.0422 * (76 * sin(9456.19 * time + 0.7)) + 1.6e-05 * (718671 * cos(9456.19 * time + 0.7)) + 0.1 * ((76 * sin(9456.19 * time + 0.7)) - i(Vma1))
+Vma1 sa1 ga1 0
+Sga1 ga1 pa1 one lat1 gate
+Dha1 pa1 bus body
+Dla1 0 pa1 body
+Rwa1 pa1 wa1 0.0422
+Lwa1 wa1 ma1 1.6e-05 ic=48.9605
+Bemfa1 ma1 n1 V = (-27.5847 * sin(9456.19 * time + 0.7))
+Blegb1 sb1 0 V = V(bus) / 2 + (-27.5847 * sin(9456.19 * time + -1.3944)) + 0.0422 * (76 * sin(9456.19 * time + -1.3944)) + 1.6e-05 * (718671 * cos(9456.19 * time + -1.3944)) + 0.1 * ((76 * sin(9456.19 * time + -1.3944)) - i(Vmb1))
+Vmb1 sb1 gb1 0
+Sgb1 gb1 pb1 one lat1 gate
+Dhb1 pb1 bus body
+Dlb1 0 pb1 body
+Rwb1 pb1 wb1 0.0422
+Lwb1 wb1 mb1 1.6e-05 ic=-74.8206
+Bemfb1 mb1 n1 V = (-27.5847 * sin(9456.19 * time + -1.3944))
+Blegc1 sc1 0 V = V(bus) / 2 + (-27.5847 * sin(9456.19 * time + 2.7944)) + 0.0422 * (76 * sin(9456.19 * time + 2.7944)) + 1.6e-05 * (718671 * cos(9456.19 * time + 2.7944)) + 0.1 * ((76 * sin(9456.19 * time + 2.7944)) - i(Vmc1))
+Vmc1 sc1 gc1 0
+Sgc1 gc1 pc1 one lat1 gate
+Dhc1 pc1 bus body
+Dlc1 0 pc1 body
+Rwc1 pc1 wc1 0.0422
+Lwc1 wc1 mc1 1.6e-05 ic=25.8601
+Bemfc1 mc1 n1 V = (-27.5847 * sin(9456.19 * time + 2.7944))
+Vret1 bus r1 0
+Bbus1 r1 0 I = (V(sa1) * i(Vma1) + V(sb1) * i(Vmb1) + V(sc1) * i(Vmc1)) / V(bus)
+.control
+tran 0.5u 0.003 0 0.5u uic
+wrdata worst.dat v(bus) i(Vbat) i(Vtvs) i(Vret0) v(lat0) v(sense0) i(Vret1) v(lat1) v(sense1)
+.endc
+.end

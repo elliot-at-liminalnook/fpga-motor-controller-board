@@ -1,0 +1,134 @@
+--- a/fpga/can/can_fd.v
++++ b/fpga/can/can_fd.v
+@@ -135,6 +135,12 @@
+     reg e, e_ack;                           // an error found in this clock; e_ack: it is a missing acknowledge
+     reg start;                              // begin a frame in this clock (as sender or receiver)
+     reg sof;                                // a start bit was sampled in this clock
++    reg pflag;                              // the flag being sent is a passive one (six recessive bits)
++    reg [3:0] susp;                         // bit times an error-passive sender must still wait before sending again
++    reg       sent;                         // this node was the sender of the frame (or the broken frame) just ended
++    reg [3:0] quiet;                        // bus-off: recessive bits in a row so far
++    reg [6:0] quiet11;                      // bus-off: runs of 11 recessive bits so far
++    reg ecount;                             // the flag being sent is an error flag (an overload flag counts nothing at its first bit)
+     reg e_r, e_tx, e_ack_r;                 // the error, kept for one clock: acted on in the next, to keep paths short
+     always @(posedge clk) begin
+         rs <= {rs[0], can_rx};
+@@ -175,15 +181,16 @@
+             case (st)
+                 HDR, DATA, CRCF: can_tx <= txing ? wb_r : 1'b1;
+                 ACK:             can_tx <= (txing || crc_err) ? 1'b1 : 1'b0;
+-                EFLAG:           can_tx <= passive;
+-                IDLE: if (pending && !busoff) begin can_tx <= 1'b0; start = 1'b1; txing <= 1'b1; end
++                EFLAG:           can_tx <= pflag;
++                IDLE: if (pending && !busoff && susp == 0) begin can_tx <= 1'b0; start = 1'b1; txing <= 1'b1; end
+                       else can_tx <= 1'b1;
+                 default:         can_tx <= 1'b1;
+             endcase
+         end
+         // an idle bus goes dominant: somebody's start bit. Line the bit clock up on that edge.
+         if (edge_ && st == IDLE && !start) begin
+-            start = 1'b1; tq <= SYNC + 1; txing <= pending && !busoff;
++            start = 1'b1; tq <= SYNC + 1; txing <= pending && !busoff && susp == 0;
++            smp_r <= 1'b0; after_smp <= 1'b0;       // a sample point of the idle bit clock in this same clock is not the start bit's
+         end
+         if (start) begin st <= SOF; fast <= 1'b0; end
+ 
+@@ -249,29 +256,47 @@
+                     end
+                 end
+                 CDEL: begin fast <= 1'b0; if (!b) e = 1'b1; else st <= ACK; end
+-                ACK:  begin if (txing && b) begin e = 1'b1; e_ack = 1'b1; end else st <= ADEL; end
++                ACK:  begin
++                    if (txing && b) begin e = 1'b1; e_ack = 1'b1; end
++                    else if (!txing && !crc_err && b) e = 1'b1;                 // this node's own ACK read back recessive: a bit error
++                    else st <= ADEL;
++                end
+                 ADEL: begin
+                     if (!b) begin if (ack_ext) e = 1'b1; else ack_ext <= 1'b1; end   // an ACK may last two bits
+                     else if (!txing && crc_err) e = 1'b1;
+                     else begin st <= EOF; n <= 0; end
+                 end
+                 EOF: begin
+-                    if (!b) e = 1'b1;
++                    if (!b && (txing || n != 6'd6)) e = 1'b1;
+                     else if (n == 6'd6) begin
+-                        st <= IFS; n <= 0;
+-                        if (txing) begin tx_done <= 1'b1; pending <= 1'b0; txing <= 1'b0; if (tec != 0) tec <= tec - 1'b1; end
+-                        else begin rx_valid <= 1'b1; if (rec != 0) rec <= rec - 1'b1; end
++                        // a receiver's frame is good once the sixth bit is: a dominant seventh is an "overload
++                        // condition", answered with six dominant bits that count as nothing
++                        if (b) st <= IFS; else begin st <= EFLAG; pflag <= 1'b0; ecount <= 1'b0; end
++                        n <= 0;
++                        if (txing) begin tx_done <= 1'b1; pending <= 1'b0; txing <= 1'b0; sent <= 1'b1; if (tec != 0) tec <= tec - 1'b1; end
++                        else begin rx_valid <= 1'b1; if (rec > 8'd127) rec <= 8'd127; else if (rec != 0) rec <= rec - 1'b1; end
+                     end else n <= n + 1'b1;
+                 end
+                 IFS: begin                                                  // a dominant bit in the gap is the next frame's start bit
+-                    if (!b) begin sof = 1'b1; txing <= pending && !busoff; end
+-                    else if (n == 6'd2) st <= IDLE;
++                    if (!b && n != 6'd2) begin st <= EFLAG; n <= 0; pflag <= 1'b0; ecount <= 1'b0; end      // overload condition
++                    else if (!b) begin sof = 1'b1; txing <= pending && !busoff; end
++                    else if (n == 6'd2) begin st <= IDLE; susp <= (sent && passive) ? 4'd8 : 4'd0; sent <= 1'b0; end
+                     else n <= n + 1'b1;
+                 end
+-                EFLAG:  begin if (n == 6'd5) st <= EWAIT; else n <= n + 1'b1; end
++                EFLAG:  begin if (n == 6'd5) begin st <= EWAIT; n <= 0; end else n <= n + 1'b1; end
+                 EWAIT:  if (b) begin st <= EDELIM; n <= 6'd1; end
++                        else begin
++                            // still dominant after this node's flag. In the first bit: a receiver that sent an active
++                            // flag saw the error first, + 8. After every 8 such bits: + 8 for sender and receiver.
++                            n <= n + 1'b1;
++                            if (!busoff && ((n == 0 && ecount && !e_tx && !pflag) || n[2:0] == 3'd7)) begin
++                                if (e_tx && ecount) tec <= tec + 9'd8;
++                                else rec <= (rec > 8'd247) ? 8'hff : rec + 8'd8;
++                            end
++                        end
+                 EDELIM: begin if (!b) st <= EWAIT; else if (n == 6'd7) begin st <= IFS; n <= 0; end else n <= n + 1'b1; end
+                 SKIP:   begin if (!b) n <= 0; else if (n == 6'd10) st <= IDLE; else n <= n + 1'b1; end
++                IDLE:   if (susp != 0) susp <= susp - 1'b1;
+                 default: ;
+             endcase
+             if (sof) begin                                                  // the start bit is in: set up for a new frame
+@@ -282,18 +307,39 @@
+             end
+             e_r <= e; e_tx <= txing; e_ack_r <= e_ack;
+         end
++        // ---- waiting for 11 quiet bits (after reset, or after a frame this trial does not read): every edge is traffic.
++        //      Start the count again and line the bit clock up on the edge. Without this the fast part of a frame, read
++        //      at the slow rate (one sample every two fast bits), can look like 11 recessive bits in a row.
++        if (edge_ && st == SKIP) begin
++            st <= SKIP; n <= 0; tq <= SYNC + 1; smp_r <= 1'b0; after_smp <= 1'b0;
++        end
+         // ---- an error found in the last clock: stop, and send an error frame (six dominant bits, or six recessive
+         //      ones if this node is "error passive"). A sender adds 8 to its counter, a receiver 1.
+         if (e_r) begin
+-            st <= EFLAG; n <= 0; fast <= 1'b0; stuff_now <= 1'b0; txing <= 1'b0; error <= 1'b1;
++            st <= EFLAG; n <= 0; fast <= 1'b0; stuff_now <= 1'b0; txing <= 1'b0; error <= 1'b1; ecount <= 1'b1;
++            pflag <= passive;                       // as the node was BEFORE this error: the error that makes it passive gets an active flag
++            tq <= NSP + 2;                          // carry on as a slow bit two clocks past its sample point (as at the CRC delimiter):
++                                                    // a fast bit would otherwise reach the slow sample point again and count as flag bit 1
++            if (e_tx) sent <= 1'b1;
+             if (e_tx) begin if (!(passive && e_ack_r) && !busoff) tec <= tec + 9'd8; end
+             else if (rec != 8'hff) rec <= rec + 1'b1;
+         end
+-        if (busoff) begin st <= IDLE; txing <= 1'b0; can_tx <= 1'b1; end
++        if (busoff) begin
++            st <= IDLE; txing <= 1'b0; can_tx <= 1'b1;
++            // back after 128 runs of 11 recessive bits, with both counters at 0
++            if (smp_r) begin
++                if (!b) quiet <= 0;
++                else if (quiet == 4'd10) begin
++                    quiet <= 0; quiet11 <= quiet11 + 1'b1;
++                    if (quiet11 == 7'd127) begin tec <= 0; rec <= 0; end
++                end else quiet <= quiet + 1'b1;
++            end
++            if (edge_) quiet <= 0;                  // any edge is traffic: the fast part of a frame, read at the slow rate, can look recessive throughout
++        end else begin quiet <= 0; quiet11 <= 0; end
+         if (rst) begin
+             rs <= 2'b11; rs_was <= 1'b1; fast <= 1'b0; bit_was <= 1'b1; tq <= 0; st <= SKIP; n <= 0; can_tx <= 1'b1; smp_r <= 1'b0; b <= 1'b1; bd_r <= 1'b0; e_r <= 1'b0; passive <= 1'b0; busoff <= 1'b0; after_smp <= 1'b0;
+             bt_last <= NBT - 1; sp_last <= NSP - 1; sjw <= SJW; late_lim <= SYNC + SJW; early_lim <= NBT - 1 - SJW;
+-            txing <= 1'b0; pending <= 1'b0; tec <= 0; rec <= 0; stuff_now <= 1'b0; crc_err <= 1'b0; ack_ext <= 1'b0;
++            txing <= 1'b0; pending <= 1'b0; tec <= 0; rec <= 0; susp <= 0; sent <= 1'b0; stuff_now <= 1'b0; crc_err <= 1'b0; ack_ext <= 1'b0;
+         end
+     end
+ endmodule

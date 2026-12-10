@@ -1,0 +1,39 @@
+* Lesson 02 for the two-channel board: one half-bridge, the high-side MOSFET turns on and then off.
+* Written by dual.py (reset); change dual.py, not this file.
+* The motor's current (76 A) leaves the phase node "ph". While the high side is off the low side's diode carries it.
+.param ip=1.0 in=2.0 vbus=50.4 iload=76.0 vdrv=10.5
+.param ton=5e-09 toff=2.49e-07
+Vbus  bus  0 {vbus}
+Lstr  bus  d1 1e-15
+Rstr  bus  d1 1k
+Iload ph   0 {iload}
+* high side: drain d1, source ph
+M1   d1  ghi ph ph CHANNEL
+Cgs1 ghi ph  7.867e-09
+Cgd1 ghi d1  4.6e-10
+Cds1 d1  ph  2.38e-09
+Rg1  gh  ghi 1.2
+D1   ph  d1  BODY
+* low side: drain ph, source ground. Told to stay off.
+M2   ph  gli 0 0 CHANNEL
+Cgs2 gli 0   7.867e-09
+Cgd2 gli ph  4.6e-10
+Cds2 ph  0   2.38e-09
+Rg2  gl  gli 1.2
+D2   0   ph  BODY
+.model CHANNEL NMOS(level=1 Vto=3.0 Kp=78.12500000000004)
+.model BODY D(Is=3.5049381559370676e-14)
+* the high side's driver: a current INTO the gate up to vdrv while on, OUT of it down to 0 V otherwise (DRV p36)
+Bdrv ph gh I = (time > {ton} && time < {toff}) ? {ip} * min(1, max(0, ({vdrv} - v(gh,ph)) / 0.2)) : -{in} * min(1, max(0, v(gh,ph) / 0.2))
+Roff1 gh ph 150k
+* the low side's driver holding its gate off: it can take 2.0 A (ISTRONG, DRV p14 and p37)
+Bhold gl 0 I = 2.0 * max(-1, min(1, v(gl) / 0.05))
+Roff2 gl 0 150k
+.options abstol=1n
+.save v(ph) v(d1) v(ghi) v(gli) @m1[id] i(Lstr)
+.tran 1.4e-11 4.01e-07 0 1.4e-11
+.control
+run
+wrdata reset.dat v(ph) v(d1) v(ghi) v(gli) @m1[id]
+.endc
+.end

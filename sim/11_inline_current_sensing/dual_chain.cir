@@ -1,0 +1,16 @@
+* lesson 11, two-channel board: one phase's current chain as drawn (written by dual.py; values from board/dual/circuit.py)
+Vi i 0 dc 0 ac 1
+Bamp so 0 V = min(max(1.65 + 0.01 * v(i), 0.05), 3.0999999999999996)
+Rf so curr 1000.0
+Cf curr 0 1e-09
+Rk curr cf 100000.0
+Cs cf 0 1.5000000000000002e-08
+Vs vs 0 3.3
+Rt vs hi 10000.0
+Rm hi lo 18700.0
+Rb lo 0 10000.0
+.control
+dc Vi -100 100 0.01
+wrdata out.txt v(curr) v(hi) v(lo)
+.endc
+.end

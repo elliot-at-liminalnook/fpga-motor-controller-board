@@ -83,3 +83,16 @@ room. No part, no cost.
 - The 150 and 400 µA are datasheet figures, not measurements of this
   module.
 - Parts 1 and 4 are datasheet sums by hand, with no simulation.
+
+## Changed on 2026-12-10, after the claims audit (findings 33 and 34)
+
+- **[33]** A printed note quoted lesson 17 (4.81 V, 63 mV) and said lesson 19's dead short "may go under" the
+  module's 3.6 V. The figures were typed in, so they went stale without any line failing, and the second part
+  is now false: lesson 19 shows that short leaves the rail at 4.67 V. The note now names the two lessons that
+  check the module's supply and quotes no figure from them.
+- **[34]** Three citations pointed at the wrong place; the figures were right. The FPGA's LVCMOS33 levels are
+  GW p71-72 (table 3-23, GW5A-25), not p70 (the GW5A-60's table). Its pin capacitance is GW p64 (table 3-16's
+  C1 row), not p63 (the GW5A-60's). The module's 3.6 V is Sipeed's specification section 1.4, Working
+  Conditions, not 1.2.
+
+Still 18 PASS, 0 FAIL: neither change touches a check.

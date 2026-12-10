@@ -15,8 +15,7 @@ halved or doubled, take the worst case over 125 °C: the copper plating
 in the holes (half the assumed thickness gives 141 °C), the pad's
 thickness or its conductivity (126 °C either way), and the frame (at
 100 °C, 160 °C, reached after about 1.4 s). See "What moves the
-answer"; the sections below give the CSD19536KTT's numbers, and
-`run.py` prints the current ones.
+answer"; the sections below give the same figures in more detail.
 
 ### 2026-11-27 to 2026-11-30: TI's CSD19536KTT
 
@@ -25,7 +24,8 @@ The same D2PAK size, with 2.4 mΩ at most (2.7 now), 1.7 times that at
 case (0.6 now). It settled at 67, 76 and 102 °C, and only two of the
 figures above took it over 125 °C: the plating (130 °C) and the frame
 (152 °C after about 1.8 s). Changed for price and stock
-(board/decisions.md, 34). The rest of this README was written for it.
+(board/decisions.md, 34). Until 2026-12-10 the rest of this README gave
+its figures; it now gives the IPB027N10N5's, as `run.py` prints them.
 
 Run it with `python3 run.py`. `make check` runs it too (the Makefile
 runs every `sim/*/run.py` from the top of the project and stops at the
@@ -70,18 +70,18 @@ resistance and one store. This lesson splits it into a chain of three:
 
 | Store | Holds | Then through |
 |---|---|---|
-| The MOSFET (junction and the D2PAK package) | 0.85 J/°C | 1.46 °C/W (junction to case, and half the holes) |
-| The board under its tab | 0.20 J/°C | 1.06 °C/W (the other half of the holes) |
-| The copper island on the back | 0.02 J/°C | 1.03 °C/W, the insulating pad, to the frame |
+| The MOSFET (junction and the D2PAK package) | 0.802 J/°C | 1.66 °C/W (junction to case, and half the holes) |
+| The board under its tab | 0.325 J/°C | 1.06 °C/W (the other half of the holes) |
+| The copper island on the back | 0.0196 J/°C | 1.03 °C/W, the insulating pad, to the frame |
 
-The resistances add up to the same 3.54 °C/W as `thermal.py`. The
+The resistances add up to the same 3.74 °C/W as `thermal.py`. The
 script steps the chain through time with scipy.
 
 The package and board stores use the same assumed 2 MJ per cubic metre
-per degree as `thermal.py`, on the D2PAK's nominal body
-(10.16 × 9.15 × 4.55 mm, datasheet page 13) and on the board under its
-tab land (7.48 × 8.55 mm, page 14). No measurement is behind that
-figure.
+per degree as `thermal.py`, on the D2PAK's body (10.06 × 8.98 ×
+4.44 mm, the middle of each range, datasheet page 10: E, D, A) and on
+the board under its tab land (9.40 × 10.80 mm, page 10: F2, F4). No
+measurement is behind that figure.
 
 ## What is checked
 
@@ -90,20 +90,20 @@ if they differ by more than the tolerance printed on the line.
 
 | Check | Result |
 |---|---|
-| 0. The figures copied from `thermal.py` still give what it prints | 55, 56, 63, 67, 76, 102 °C and 3.54 °C/W, all equal |
-| 1. Steady temperature at 30 A, three cases | 55, 56 and 63 °C, within 0.1 % |
-| 2. Time constant (how long to get 63 % of the way) | 3.7 s as one store; 3.3 s (area time) as a chain, within 0.5 % |
-| 3a. Steady temperature at 60 A, three cases | 67, 76 and 102 °C, within 0.1 % |
+| 0. The figures copied from `thermal.py` still give what it prints | 57, 57, 65, 71, 80, 110 °C and 3.74 °C/W, all equal |
+| 1. Steady temperature at 30 A, three cases | 57, 57 and 65 °C, within 0.1 % |
+| 2. Time constant (how long to get 63 % of the way) | 4.2 s as one store; 3.4 s (area time) as a chain, within 0.5 % |
+| 3a. Steady temperature at 60 A, three cases | 71, 80 and 110 °C, within 0.1 % |
 | 3b. Does 60 A ever pass 125 °C or 175 °C? | never, in all five starting cases; simulation and hand agree |
-| 3c. Time to cover 90 % of the rise | 7.5 s, within 0.2 % of the hand formula (tolerance 3 %) |
-| 3d. A case that does pass 125 °C: frame at 100 °C | 1.78 s, within 0.2 % of the hand formula (tolerance 3 %) |
+| 3c. Time to cover 90 % of the rise | 7.8 s, within 0.2 % of the hand formula (tolerance 3 %) |
+| 3d. A case that does pass 125 °C: frame at 100 °C | 1.41 s, within 0.1 % of the hand formula (tolerance 3 %) |
 | 4. The MOSFET alone against its datasheet's pulse curve | not a pass or fail: 0 points of 4 agree |
 
 What each check is worth:
 
 - **Checks 0, 1 and 3a are wiring tests.** Check 0 shows the copied
   figures are copied correctly. Checks 1 and 3a compare a long
-  simulation with "frame + watts × 3.54". A chain's steady temperature
+  simulation with "frame + watts × 3.74". A chain's steady temperature
   is set by the sum of its resistances whatever the stores hold, so the
   two cannot disagree unless the chain is joined up wrongly. With this
   part, though, the steady temperature *is* the answer, so 3a is the
@@ -132,14 +132,14 @@ are right, not that the parts are.
 ## The result that matters
 
 Starting steady at 30 A with the frame at 50 °C, then 60 A and held
-there. Heat in one MOSFET: 4.8 W turning, 7.3 W held still and shared,
-14.7 W held still with one MOSFET taking it all.
+there. Heat in one MOSFET: 5.5 W turning, 8.0 W held still and shared,
+16.0 W held still with one MOSFET taking it all.
 
 | 60 A | Settles at | Passes 125 °C |
 |---|---|---|
-| Motor turning | 67 °C | never |
-| Held still, shared by the pair | 76 °C | never |
-| Held still, one MOSFET takes it all | 102 °C | never |
+| Motor turning | 71 °C | never |
+| Held still, shared by the pair | 80 °C | never |
+| Held still, one MOSFET takes it all | 110 °C | never |
 
 A turning motor's current is a sine wave, shared in turn by all the
 MOSFETs. Held still, the current stops at one point of the wave and
@@ -149,7 +149,7 @@ on how the controller switches.
 
 **When deciding how long the controller may hold 60 A:** as long as the
 frame stays near 50 °C, the MOSFETs do not limit it. The worst case
-keeps 23 °C below our limit. That margin is not large against the
+keeps 15 °C below our limit. That margin is not large against the
 unmeasured figures below.
 
 The plot, `heat_path.png`, shows the worst case: turning at 30 A, then
@@ -164,19 +164,19 @@ It is not checked against anything: it shows which guess matters most.
 
 | Assumed figure | Halved: one MOSFET, 60 A held still | Doubled |
 |---|---|---|
-| Hole plating, 25 µm | **130 °C**, past 125 °C after 13 s | 88 °C |
-| Pad thickness, 0.5 mm | 94 °C | 117 °C |
-| Pad conductivity, 3 W/m/K | 117 °C | 94 °C |
-| Every heat capacity | 102 °C (no change) | 102 °C (no change) |
-| Frame temperature, 50 °C | 77 °C | **152 °C**, past 125 °C after 1.8 s |
+| Hole plating, 25 µm | **141 °C**, past 125 °C after 8.3 s | 95 °C |
+| Pad thickness, 0.5 mm | 102 °C | **126 °C**, past 125 °C after 17.4 s |
+| Pad conductivity, 3 W/m/K | **126 °C**, past 125 °C after 17.4 s | 102 °C |
+| Every heat capacity | 110 °C (no change) | 110 °C (no change) |
+| Frame temperature, 50 °C | 85 °C | **160 °C**, past 125 °C after 1.4 s |
 
 - **Frame temperature** matters most. At 100 °C even the shared
-  held-still case reaches 126 °C. How hot the frame gets, with all six
+  held-still case reaches 130 °C. How hot the frame gets, with all six
   MOSFETs and the motor heating it, is not worked out anywhere yet.
 - **Hole plating** is next. A board house's thin plating would take the
   worst case over the limit. Worth asking for, or measuring.
 - **The pad:** a worse pad (thicker, or half as conductive) reaches
-  117 °C, close to the limit but under it.
+  126 °C, just over the limit, after 17 s of 60 A held still.
 - **Heat capacity** changes how fast the junction gets there, not where
   it ends up. With the steady figure under the limit, it does not change
   the answer at 50 °C.
@@ -187,21 +187,21 @@ It is not checked against anything: it shows which guess matters most.
   temperature are assumed. A built board with a thermocouple would
   replace all of it.
 - **The MOSFET's own model is far too slow for short pulses.** Check 4
-  puts the whole D2PAK's store (0.85 J/°C) behind 0.4 °C/W, a 0.34 s
-  time constant. The datasheet's curve (figure 4-1) says the junction
-  gets 33 % of the way in 10 ms and 81 % in 100 ms; the model gets 3 %
-  and 26 %. The silicon and the copper just under it fill first. This
-  does not move the steady temperatures, which are the answer at 50 °C.
-  It does mean the 1.8 s in a 100 °C frame, and the 13 s with thin
-  plating, are longer than the real times. The curve was read off the
-  page drawn at 400 dots per inch, by measuring where the line's pixels
-  fall: reading by eye with a ruler, not data from TI.
-- **Resistance changing with temperature.** The 1.7 factor is the value
-  at 125 °C. The junction never gets that hot here, so the fixed factor
-  overstates the heat. The script prints one unchecked line with the
-  resistance following figure 4-8: 63 °C turning (not 67) and 94 °C
-  with one MOSFET held still (not 102). That curve was read the same
-  way as figure 4-1.
+  puts the whole D2PAK's store (0.80 J/°C) behind 0.6 °C/W, a 0.48 s
+  time constant. The datasheet's curve (diagram 4, page 6) says the
+  junction gets 52 % of the way in 10 ms and 95 % in 100 ms; the model
+  gets 2 % and 19 %. The silicon and the copper just under it fill
+  first. This does not move the steady temperatures, which are the
+  answer at 50 °C. It does mean the 1.4 s in a 100 °C frame, and the
+  8.3 s with thin plating, are longer than the real times. The curve was
+  read off the page drawn at 300 dots per inch, by measuring where the
+  line's pixels fall: reading with a ruler, not data from Infineon.
+- **Resistance changing with temperature.** The 1.65 factor is the
+  value at 125 °C. The junction never gets that hot here, so the fixed
+  factor overstates the heat. The script prints one unchecked line with
+  the resistance following diagram 9: 67 °C turning (not 71) and 105 °C
+  with one MOSFET held still (not 110). That curve was read the same
+  way as diagram 4, at 150 dots per inch.
 - **Solder and contact resistance** either side of the pad.
 - **Part of the switching heat.** It counts the gate-to-drain charge
   time only, with a gate current that is a placeholder. Lesson 08
@@ -216,13 +216,15 @@ It is not checked against anything: it shows which guess matters most.
 
 ## Where the figures come from
 
-From the CSD19536KTT datasheet (TI SLPS540C, revision C, May 2025):
-on-resistance 2.4 mΩ maximum at 25 °C and 10 V on the gate (page 3,
-section 4.1); junction to case 0.4 °C/W maximum (page 3, section 4.2);
-175 °C maximum junction (page 1); gate-to-drain charge 17 nC (page 3);
-on-resistance against temperature (figure 4-8, page 5, VGS = 10 V line,
-read from the drawn page); transient thermal impedance (figure 4-1,
-page 4, single-pulse line, read from the drawn page); package size
-(pages 13 and 14). The board figures (90 holes of 0.3 mm under each
+From the IPB027N10N5 datasheet (Infineon, Final Data Sheet Rev. 2.4,
+2017-07-11, `docs/datasheets/ipb027n10n5.pdf`, logged in
+`board/datasheet-log.md`): on-resistance 2.7 mΩ maximum at 25 °C and
+10 V on the gate (page 4, table 4); junction to case 0.6 °C/W maximum
+(page 3, table 3); 175 °C maximum junction (page 3); gate-to-drain
+charge 23 nC typical (page 4, table 6); on-resistance against
+temperature (diagram 9, page 8, "max" line, read from the drawn page:
+1.65 times at 125 °C); transient thermal impedance (diagram 4, page 6,
+single-pulse line, read from the drawn page); package size (page 10).
+The CSD19536KTT's sources are in this file's git history. The board figures (90 holes of 0.3 mm under each
 tab, a 12 × 13.5 mm back island per high-side MOSFET) come from
 `board/channel/layout.py` by way of `thermal.py`.

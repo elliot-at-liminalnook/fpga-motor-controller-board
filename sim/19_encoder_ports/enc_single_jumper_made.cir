@@ -1,0 +1,18 @@
+* Lesson 19, single_jumper_made: written by run.py, do not edit
+.options method=gear reltol=1e-3
+Vsup v33 0 3.3
+Rsp v33 sp 2200.0
+Rsu v33 sn 4700.0
+Rsl sn 0 4700.0
+Rst sp stc 120.0
+Cst stc sn 4.700000000000001e-09 ic=-1.65
+Bsy syt 0 V = (v(sp) - v(sn)) > 0.2 ? 1 : ((v(sp) - v(sn)) < -0.2 ? 0 : (v(sy) > 0.5 ? 1 : 0))
+Rsy syt sy 100
+Csy sy 0 5p ic=1
+Vs sp 0 PULSE(0 5 100u 10n 10n 500u 1m)
+.control
+tran 5e-08 0.0012 0 5e-08 uic
+set filetype=binary
+write single_jumper_made.raw v(sp) v(sn) v(sy)
+.endc
+.end
