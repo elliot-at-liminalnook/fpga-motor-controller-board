@@ -136,20 +136,43 @@ Run 5 checks two protections added after the evening's review said they were mis
   back through the MOSFETs' diodes, unasked, and more with every 1 % of speed. Now a stop that the FPGA can see
   coming (the host takes 'run' away, or the heartbeat is lost) brakes first and switches off after.
 - **What it cannot help:** a hardware trip, the stop line, or a gate-driver fault switches the bridge off at once, at
-  any speed. Part 5's 12 A is still what happens then. And a motor driven from outside is braked for as long as it
-  is driven: the bridge does not switch off while field weakening is at work.
+  any speed. Part 5's 12 A is still what happens then. And a motor driven from outside is braked while it is
+  driven, for up to 2 s (since the audit; before, for as long as it was driven).
 - **The fault found: the angle was read too late.** The FPGA turned the currents by the rotor angle of the moment
   its sum started, about 11 µs after the currents were read. At 15,500 rpm the rotor turns 7° in that time, and the
   FPGA's figures for the two currents were 1.5 to 2 A from the true ones at 30 A. It now keeps the angle from the
   moment of the reading. The torque current is right within 0.6 A since; the current along the magnets still reads
   about 2 A high in size at top speed, and why is not found.
 - The braking current returns energy to the battery. Register 31 (the charging limit) applies to it.
+- **Changed by the audit of 2026-12-10:** the braking stop now needs the rotor to be turning (an angle step of 256
+  or more a PWM period), and it is bounded in time. If it is still braking after 2 s, the FPGA switches the bridge
+  off and sets status bit 12. A gate-driver fault (nFAULT) now also switches the bridge off at once, latched in
+  status bit 11.
+
+## Added on 2026-12-10, after the audit: no motor, and a sensor that counts backwards
+
+Part 7 runs two faults the audit found (`board/reviews/audit-2026-12-10.md`, findings 3 and 5). Both are also
+checked clock by clock in `fpga/dual/tests/test_protection_audit.py`. That file shows them failing before the fix.
+
+| Case | Before the fix | Now | Hand figure |
+|---|---|---|---|
+| Channel 1 with **no motor** (1 kohm windings), 15 A and up to 40 A of field weakening asked, then the host stops | the voltage runs out at once, so field weakening counts as "at work". The braking stop held the bridge on for ever | the bridge switches off PART7A PWM periods after the stop | the field-weakening current, 40 × 198 = 7,920, ramped to zero at 60 a period, plus 2: 134 periods (within 6) |
+| Channel 2's **sensor counts backwards** (register 20 = 1). Position mode to 3,072 counts, then speed mode | the position and speed loops took the count the wrong way, pushed the wrong way and ran away | PART7B | 3,072 counts forwards = 2.356 rad (within 1 %); 261 counts an update = 200.2 rad/s (within 2 %) |
+
+- **Why the first matters.** With nothing connected, or a motor whose currents cannot follow, the voltage the loop
+  asks for is always at its most. Field weakening read that as "above base speed", and the stop waited for a
+  slowing-down that could never come.
+- **Why the second matters.** Register 20 is the direction identification measures (lesson 16). The current loop
+  used it, but the position and speed loops did not, so any motor whose sensor was fitted the other way round ran
+  away as soon as either loop was used.
 
 ## What this does not cover
 
 - **The braking stop on any motor but this one,** on a battery that cannot take the 10 A, or with a load driving
   the motor. `I_BRAKE` is a fixed figure in the code, not a register.
 - **The 2 A the FPGA still misreads along the magnets at top speed** (above).
+- **The 2 s limits** (status bits 12 and 13) are not run here: 2 s of this simulation takes too long. The FPGA's
+  own test runs them (`fpga/dual/tests/test_protection_audit.py`, F3c and F27a).
 
 - **Heat.** Lesson 6 has it: 60 A for as long as wanted with the frame at 50 °C. 76 A is a short-term figure and
   how long it may last is not worked out.

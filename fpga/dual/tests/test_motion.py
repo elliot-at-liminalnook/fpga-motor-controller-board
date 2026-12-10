@@ -5,7 +5,8 @@ Run:  python3 fpga/dual/tests/test_motion.py                 (about two minutes;
       python3 fpga/dual/tests/test_motion.py --seed 7        other random runs (the default seed is 1)
       python3 fpga/dual/tests/test_motion.py --rtl /path/to/motion.v      another copy of the module
       python3 fpga/dual/tests/test_motion.py --no-planted    skip the planted faults
-      python3 fpga/dual/tests/test_motion.py --mode-latched  for a motion.v that keeps the mode at the update (below)
+      python3 fpga/dual/tests/test_motion.py --mode-unlatched  for a motion.v from before 2026-12-10 that read the
+                                                             mode again at the end of the update
 
 This extends fpga/dual/test_motion.py, which has seven cases worked by hand with the motor still.
 
@@ -15,20 +16,24 @@ fast it should be, it works out the torque-making current to ask for, iq_out. A 
 in the code) is the running sum that speed mode adds to, so that a small lasting error still gets corrected.
 "Wind-up" is that sum growing while the answer is already at the limit: it then takes as long again to empty, and
 the speed overshoots. "Hold" is the input that says the bridge is off; the sum must be zero then.
+"dir" (since 2026-12-10, audit finding 5): 1 means the sensor counts backwards; each step of the count is then taken
+the other way. The sum keeps its 256ths since the same day (audit finding 26): g2 x error / 256 is no longer rounded
+down at every update; what is left over (0 to 255 256ths, inside the module) goes into the next update's product.
 
 What is checked, on the real motion.v:
   model     A model of the module written here in Python, one step per clock, must give the same iq_out, position,
             speed and integrator after EVERY clock, for random targets, limits (0, negative and -32768 among
             them), gains, modes changed mid-run, hold going on and off, resets, and an encoder that turns both
-            ways, reverses and wraps at 8192.
-  position  position = the true travel of the shaft, modulo 2^32. The encoder count is made from a "true" position
+            ways, reverses and wraps at 8192. One random run has dir = 1 throughout, the stress run changes it.
+  position  position = the true travel of the shaft (taken the other way when dir = 1), modulo 2^32. The encoder count is made from a "true" position
             kept here as a plain integer, so this does not lean on the model. One run turns the shaft through more
             than 2^32 counts (524,288 turns) and goes back and forth across the place where 32 bits wrap.
   speed     at each update, speed = position now - position at the last update (low 16 bits).
   limit     in speed and position mode iq_out is never larger than the limit's size, once the limit and the mode
             have been steady for one update. In torque mode (and mode 3) iq_out is the limit register itself.
   formula   at each update whose inputs are steady, iq_out and the integrator are what the formulas in motion.v's
-            header give, worked here once per update from the inputs and the position (not clock by clock).
+            header give, worked here once per update from the inputs and the position (not clock by clock). The
+            sum's step may be g2 x error / 256 rounded down or up: which one depends on the 256ths kept inside.
   wind-up   at an update where the answer is past the limit and the error pushes it further, the integrator
             does not change.
   hold      at an update with hold on, the integrator is zero afterwards.
@@ -101,31 +106,35 @@ def clamp(x, lim):
 # ---------------------------------------------------------------------------------------------------------------
 # The model: motion.v, one step per clock. Plain Python integers, so nothing overflows unless it is told to.
 # ---------------------------------------------------------------------------------------------------------------
-def model(st, latched=False):
+def model(st, latched=True):
     """What motion.v shows after each clock for the inputs in st. latched: the mode is kept at the update's tick
-    (the change this test proposes) instead of being read again 67 clocks later (motion.v as it is)."""
+    (motion.v since 2026-12-10); False: read again 67 clocks later (motion.v before)."""
     N = len(st)
     flags, count = st["flags"].tolist(), st["count"].tolist()
     target, limit, g1, g2 = st["target"].tolist(), st["limit"].tolist(), st["g1"].tolist(), st["g2"].tolist()
     o_iq, o_sp, o_pos, o_int = [0] * N, [0] * N, [0] * N, [0] * N
     last = n = position = pos_then = speed = integ = iq = phase = 0
     err = mv = k = acc = mc = p_term = d_term = i_inc = mode_u = 0
+    rem = frac = 0
     half = CPR // 2
     for c in range(N):
         f = flags[c]
         if f & 4:                                           # rst
             last = n = position = pos_then = speed = integ = iq = phase = 0
             err = mv = k = acc = mc = p_term = d_term = i_inc = mode_u = 0
+            rem = frac = 0
             continue                                        # the outputs are already 0 in the lists
         mode = (f >> 3) & 3
         cnt = count[c]
         raw = cnt - last
         step = raw - CPR if raw > half else raw + CPR if raw < -half else raw
+        if f & 32:                                          # dir: the count runs backwards
+            step = -step
         if phase:
             if phase <= 3:
                 if k != 21:                                 # the serial multiplier: one bit of mb a clock
                     if k == 0:
-                        acc = 0
+                        acc = rem if phase == 3 else 0      # the sum's 256ths go into the third product
                         mc = g1[c] if phase == 1 else g2[c]
                     else:
                         mb = mv if phase == 2 else err
@@ -138,7 +147,7 @@ def model(st, latched=False):
                 elif phase == 2:
                     d_term = acc >> 4; phase = 3; k = 0
                 else:
-                    i_inc = acc >> 8; phase = 4; k = 0
+                    i_inc = acc >> 8; frac = acc & 255; phase = 4; k = 0
             else:                                           # phase 4: the update
                 phase = 0
                 m = mode_u if latched else mode
@@ -147,15 +156,18 @@ def model(st, latched=False):
                     s = p_term + integ
                     if (s > lim and err > 0) or (s < -lim and err < 0):
                         part = integ                        # "stuck": the sum is left alone
+                        keep = rem
                     else:
                         part = clamp(integ + i_inc, lim)
+                        keep = frac
                     iq = clamp(p_term + part, lim)
                     integ = 0 if f & 2 else part            # hold
+                    rem = 0 if f & 2 else keep
                 elif m == 2:
-                    integ = 0
+                    integ = rem = 0
                     iq = clamp(p_term - d_term, lim)
                 else:
-                    integ = 0
+                    integ = rem = 0
                     iq = limit[c]
         if f & 1:                                           # tick
             if n == EVERY - 1:
@@ -181,10 +193,11 @@ def model(st, latched=False):
 # ---------------------------------------------------------------------------------------------------------------
 # Inputs
 # ---------------------------------------------------------------------------------------------------------------
-def pack(tick, hold, rst, mode, count, target, limit, g1, g2):
+def pack(tick, hold, rst, mode, count, target, limit, g1, g2, dirn=None):
     st = np.zeros(len(tick), ST)
+    dirn = np.zeros(len(tick), bool) if dirn is None else dirn
     st["flags"] = (tick.astype(np.uint8) | (hold.astype(np.uint8) << 1) | (rst.astype(np.uint8) << 2)
-                   | (mode.astype(np.uint8) << 3))
+                   | (mode.astype(np.uint8) << 3) | (dirn.astype(np.uint8) << 5))
     st["count"], st["target"], st["limit"], st["g1"], st["g2"] = count, target, limit, g1, g2
     return st
 
@@ -236,7 +249,7 @@ def travel(rng, N, v):
     return np.cumsum(dx)
 
 
-def run_random(seed, N=400_000):
+def run_random(seed, N=400_000, backwards=False):
     rng = np.random.default_rng(seed)
     def speeds(n):
         kind = rng.choice(5, n, p=[0.25, 0.15, 0.35, 0.15, 0.10])
@@ -244,7 +257,8 @@ def run_random(seed, N=400_000):
         return rng.uniform(-1, 1, n) * top
     x = travel(rng, N, piecewise(rng, N, 3000, speeds))
     target, limit, g1, g2, mode, hold, rst = controls(rng, N, 700)
-    return dict(st=pack(ticks(rng, N, 4, 9), hold, rst, mode, x & (CPR - 1), target, limit, g1, g2), x=x, gmax=9)
+    return dict(st=pack(ticks(rng, N, 4, 9), hold, rst, mode, x & (CPR - 1), target, limit, g1, g2, np.full(N, backwards)),
+                x=x, gmax=9, sign=-1 if backwards else 1)
 
 
 def run_wrap(seed):
@@ -285,7 +299,8 @@ def run_stress(seed, N=200_000):
     halfturn = piecewise(rng, N, 5000, lambda n: rng.random(n) < 0.1)   # steps of exactly half a turn, both ways
     count = np.where(halfturn, (np.arange(N) % 2) * 4096 + 17, count)
     target, limit, g1, g2, mode, hold, rst = controls(rng, N, 40)
-    return dict(st=pack(ticks(rng, N, 1, 6), hold, rst, mode, count, target, limit, g1, g2), x=None, gmax=None)
+    dirn = piecewise(rng, N, 5000, lambda n: rng.random(n) < 0.5)
+    return dict(st=pack(ticks(rng, N, 1, 6), hold, rst, mode, count, target, limit, g1, g2, dirn), x=None, gmax=None)
 
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -297,7 +312,7 @@ def U(j):
 
 
 def block(N, mode, target, limit, g1, g2):
-    b = dict(tick=np.zeros(N, bool), hold=np.zeros(N, bool), rst=np.zeros(N, bool), mode=np.full(N, mode),
+    b = dict(tick=np.zeros(N, bool), hold=np.zeros(N, bool), rst=np.zeros(N, bool), dir=np.zeros(N, bool), mode=np.full(N, mode),
              count=np.zeros(N, int), target=np.full(N, target), limit=np.full(N, limit), g1=np.full(N, g1),
              g2=np.full(N, g2))
     b["rst"][:2] = True
@@ -360,6 +375,20 @@ def hand_cases():
                        (U(4) + DONE, "integ", 0, "speed mode, still, target 0: nothing to add"),
                        (U(6) + DONE, "integ", 0, "and still 0 three updates on"),
                        (U(6) + DONE, "iq", 0, "no error, no current")], "one mode" if name == "during" else "hand"))
+    # The sum keeps its 256ths (audit finding 26). Speed mode, still, g1 = 0, g2 = 32, limit 30000, target +1 (and
+    # -1) for 1000 updates: by hand the sum is 32 x 1000 / 256 = +125 (and -125). Before: 0 and -1000.
+    for target, want in ((1, 125), (-1, -125)):
+        b = block(U(1000) + 80, 1, target, 30000, 0, 32)
+        cases.append((f"the sum keeps its 256ths: speed mode, still, g2 32, target {target} for 1000 updates", b,
+                      [(U(999) + DONE, "integ", want, f"32 x {target} x 1000 / 256")], "hand"))
+    # dir = 1 (audit finding 5). Position mode, g1 = 16, target 0; the count falls to 8192 - 500 (500 backwards): by
+    # hand position = +500 and iq_out = 16 x (0 - 500) / 16 = -500.
+    b = block(U(2) + 80, 2, 0, 1000, 16, 0)
+    b["count"][2:102] = (8192 - 5 * np.arange(1, 101)) % 8192
+    b["count"][102:] = 8192 - 500
+    b["dir"] = np.ones(len(b["tick"]), bool)
+    cases.append(("dir = 1: position mode, the count falls by 500", b,
+                  [(U(1) + DONE, "iq", -500, "16 x (0 - 500) / 16: back towards 0")], "hand"))
     return cases
 
 
@@ -371,7 +400,7 @@ def run_hand():
         at += len(b["tick"])
     cat = {k: np.concatenate([b[k] for _, b, _, _ in cases]) for k in cases[0][1]}
     st = pack(cat["tick"], cat["hold"], cat["rst"], cat["mode"], cat["count"], cat["target"], cat["limit"],
-              cat["g1"], cat["g2"])
+              cat["g1"], cat["g2"], cat["dir"])
     points = [(name, off + c, sig, want, why, group) for (name, _, pts, group), off in zip(cases, offs)
               for c, sig, want, why in pts]
     return dict(st=st, x=None, gmax=None, points=points)
@@ -399,7 +428,7 @@ def check_model(st, out, ref):
     return [n, len(st), first]
 
 
-def check_position(st, out, x):
+def check_position(st, out, x, sign=1):
     """position = true travel since the reset, modulo 2^32. After a reset the module believes the count was 0, so
     its first step is the shortest way from 0 to the count it sees."""
     N = len(st)
@@ -409,7 +438,7 @@ def check_position(st, out, x):
     first = np.minimum(r + 1, N - 1)                                    # the first clock after it
     c0 = st["count"][first].astype(np.int64)
     start = np.where(c0 > CPR // 2, c0 - CPR, c0)
-    want = np.where(rst, 0, start + x - x[first])
+    want = np.where(rst, 0, sign * (start + x - x[first]))
     want32 = ((want + 2**31) % 2**32 - 2**31).astype(np.int64)
     bad = out["pos"].astype(np.int64) != want32
     crossings = int(np.count_nonzero(np.diff((want + 2**31) // 2**32)))  # times the true position passed the wrap
@@ -493,8 +522,11 @@ def check_updates(st, out):
             e = sat20(s32(tg[c] - moved))
             p, inc = (g1[c] * e) >> 4, (g2[c] * e) >> 8
             pushing = (p + old > lim and e > 0) or (p + old < -lim and e < 0)
-            part = old if pushing else clamp(old + inc, lim)
-            want_iq = clamp(p + part, lim)
+            # the kept 256ths may round this update's step up by one: either answer is the formula's
+            parts = [old] if pushing else [clamp(old + inc, lim), clamp(old + inc + 1, lim)]
+            part = parts[0]
+            want_iqs = [clamp(p + x, lim) for x in parts]
+            want_iq = want_iqs[0]
             work = f"error {e}, g1 x error / 16 = {p}, g2 x error / 256 = {inc}, the sum before {old}"
             if hold:
                 res["hold"][1] += 1
@@ -506,8 +538,8 @@ def check_updates(st, out):
                     fail("wind-up", c, f"the sum went from {old} to {integ[d]} with the answer past the limit ({work})")
             else:
                 res["formula"][1] += 1
-                if integ[d] != part:
-                    fail("formula", c, f"the sum is {integ[d]}, by the formula {part} ({work})")
+                if integ[d] not in parts:
+                    fail("formula", c, f"the sum is {integ[d]}, by the formula {' or '.join(map(str, parts))} ({work})")
         elif mode == 2:
             e = sat20(s32(tg[c] - before))
             p, dd = (g1[c] * e) >> 4, (g2[c] * sat20(moved)) >> 4
@@ -516,9 +548,11 @@ def check_updates(st, out):
         else:
             want_iq = lm[c]
             work = "torque mode: the limit register itself"
+        if mode != 1:
+            want_iqs = [want_iq]
         res["formula"][1] += 1
-        if iq[d] != want_iq:
-            fail("formula", c, f"iq_out {iq[d]}, by the formula {want_iq} ({work})")
+        if iq[d] not in want_iqs:
+            fail("formula", c, f"iq_out {iq[d]}, by the formula {' or '.join(map(str, want_iqs))} ({work})")
         if mode != 1 and integ[d] != 0:
             fail("formula", c, f"the sum is {integ[d]} outside speed mode")
     return res
@@ -529,7 +563,8 @@ def check_updates(st, out):
 # ---------------------------------------------------------------------------------------------------------------
 def make_run(spec):
     kind, seed = spec
-    return {"random": run_random, "wrap": run_wrap, "stress": run_stress, "hand": lambda s: run_hand()}[kind](seed)
+    return {"random": run_random, "backwards": lambda s: run_random(s, backwards=True), "wrap": run_wrap, "stress": run_stress,
+            "hand": lambda s: run_hand()}[kind](seed)
 
 
 def prepare(args):
@@ -558,7 +593,7 @@ def judge(args):
     where = f"run {spec[0]}, seed {spec[1]}, "
     res, notes = {"model": check_model(st, out, ref)}, {}
     if run["x"] is not None:
-        res["position"], notes["crossings"], notes["span"] = check_position(st, out, run["x"])
+        res["position"], notes["crossings"], notes["span"] = check_position(st, out, run["x"], run.get("sign", 1))
         res["limit"], notes["at_limit"], notes["lag"] = check_limit(st, out, run["gmax"])
         res.update(check_updates(st, out))
     for v in res.values():
@@ -595,6 +630,12 @@ PLANTED = [
      "iq_out <= clamp(p_term + (stuck ? integ : {16'd0, i_lim}), lim);"),
     ("model", "the integral gain is divided by 128, not 256",
      "i_inc <= prod >>> 8;", "i_inc <= prod >>> 7;"),
+    ("position", "dir is ignored (audit finding 5, put back)",
+     "wire signed [W:0] step = dir ? -step0 : step0;", "wire signed [W:0] step = step0;"),
+    ("model", "the sum's 256ths are dropped (audit finding 26, put back)",
+     "rem <= hold ? 8'd0 : stuck ? rem : frac;", "rem <= 8'd0;"),
+    ("model", "the mode is read again at the end of the update (the fault of 2026-12-10, put back)",
+     "case (mode_u)", "case (mode)"),
 ]
 
 
@@ -613,8 +654,8 @@ def main():
     ap.add_argument("--rtl", default=str(RTL))
     ap.add_argument("--seed", type=int, default=1)
     ap.add_argument("--no-planted", action="store_true")
-    ap.add_argument("--mode-latched", action="store_true",
-                    help="the model keeps the mode at the update's tick, for a motion.v changed to do the same")
+    ap.add_argument("--mode-unlatched", action="store_true",
+                    help="the model reads the mode again at the end of the update, as motion.v did before 2026-12-10")
     ap.add_argument("--work", help="a directory to build in and keep (default: a temporary one, removed)")
     a = ap.parse_args()
     verilator = V / "bin/verilator" if (V / "bin/verilator").exists() else shutil.which("verilator")
@@ -640,12 +681,12 @@ def main():
         (work / f"p{i}/motion.v").write_text(text.replace(old, new))
         sources.append((f"p{i}", work / f"p{i}/motion.v"))
     s = a.seed
-    specs = [("random", s), ("random", s + 1), ("random", s + 2), ("wrap", s), ("stress", s), ("hand", 0)]
+    specs = [("random", s), ("random", s + 1), ("backwards", s + 2), ("wrap", s), ("stress", s), ("hand", 0)]
     fails = 0
     with concurrent.futures.ProcessPoolExecutor(max_workers=min(8, os.cpu_count() or 2)) as pool, \
             concurrent.futures.ThreadPoolExecutor(max_workers=min(8, os.cpu_count() or 2)) as threads:
         builds = {tag: threads.submit(build, src, work / f"obj_{tag}", verilator) for tag, src in sources}
-        list(pool.map(prepare, [(sp, str(work), a.mode_latched) for sp in specs]))
+        list(pool.map(prepare, [(sp, str(work), not a.mode_unlatched) for sp in specs]))
         exes = {tag: f.result() for tag, f in builds.items()}
         jobs = [(sp, str(work), exes[tag], tag) for tag, _ in sources for sp in specs]
         results = list(pool.map(judge, jobs))
@@ -671,7 +712,7 @@ def main():
     tot, notes, points = gather("real")
     clocks = tot["model"][1]
     print(f"motion.v ({a.rtl}), seed {a.seed}, {clocks:,} clocks: three random runs, one through the 32-bit wrap, "
-          f"one with ticks too close, and the cases by hand" + (" [model: mode kept at the update]" if a.mode_latched else ""))
+          f"one with ticks too close, and the cases by hand" + (" [model: mode read again at the end of the update]" if a.mode_unlatched else ""))
     what = {
         "model": "iq_out, position, speed and the sum equal the model's after every clock",
         "position": "position = the true travel of the shaft, modulo 2^32",

@@ -9,6 +9,8 @@ Three runs in the simulation of lesson 14 (sim/14_closed_loop): the real Verilog
      until neither can go faster; then channel 2 is asked to brake at 60 A. That finds the speed at which the voltage
      runs out, the top speed, the power, the battery current, and what braking does to the battery.
   3. LOW BATTERY (36 V, 0.10 ohm). The same.
+  (Parts 5 and 6 add the battery limits, field weakening, the winding limit and the braking stop; part 7 two faults
+  found by the audit of 2026-12-10.)
 
 THE MOTOR is the ODrive D5065 figures of the earlier lessons (docs/system-map.md), on both channels. Speeds and
 torques below are this motor's. The currents, the voltages and the battery figures are the board's.
@@ -127,6 +129,39 @@ def stops():
     return s.run("limits_stops")
 
 
+# Part 7 (the audit of 2026-12-10). Channel 1 has NO MOTOR (1 kohm windings: no current can flow) and field weakening
+# allowed: the voltage runs out at once, field weakening goes to its floor with the rotor still, and a stop must still
+# switch the bridge off (finding 3). Channel 2's sensor counts BACKWARDS (sensor -1, register 20 = 1): the position and
+# speed loops must still pull the right way (finding 5). Gains as lesson 14 works them out, for this rotor.
+CPR, EVERY = 8192, 20 * T_PWM
+RAD_PER_COUNT = 2 * math.pi / CPR
+FW_NONE, I_NONE = 40, 15.0                  # A: channel 1's field weakening and torque current
+G1_POS = round(J * (2 * math.pi * 40) ** 2 / KT * RAD_PER_COUNT / FS_I * 32768 * 16)
+G2_POS = round(2 * 2 * math.pi * 40 * J / KT * (RAD_PER_COUNT / EVERY) / FS_I * 32768 * 16)
+KP_SPD = J * 2 * math.pi * 50 / KT
+G1_SPD = round(KP_SPD * (RAD_PER_COUNT / EVERY) / FS_I * 32768 * 16)
+G2_SPD = round(KP_SPD * (RAD_PER_COUNT / EVERY) / FS_I * 32768 / 20 * 256)
+MOVE_TO, SPEED_TARGET = 3072, 261           # counts; counts per update (200.2 rad/s)
+T_AUD_STOP, T_AUD_SPEED, T_AUD = 0.060, 0.120, 0.260
+
+
+def audit():
+    s = rig.Scenario(T_AUD)
+    start(s)
+    s.motor(1, R=1000.0)                    # after start(): the later line wins
+    s.motor(2, sensor=-1)
+    s.write(1e-3, 1, 6, FW_NONE << 8)
+    s.write(1e-3, 2, 20, 1)
+    s.write(T_GO, 1, 1, amps(I_NONE))
+    for address, value in ((12, G1_POS), (13, G2_POS), (7, MOVE_TO), (6, 8), (1, amps(30))):
+        s.write(T_GO, 2, address, value)
+    s.write(T_AUD_STOP, 1, 0, 0)
+    for address, value in ((12, G1_SPD), (13, G2_SPD), (7, SPEED_TARGET), (6, 4)):
+        s.write(T_AUD_SPEED, 2, address, value)
+    s.heartbeats(T_AUD)
+    return s.run("limits_audit")
+
+
 def mean(data, name, t0, t1):
     keep = (data["t"] >= t0) & (data["t"] < t1)
     return float(np.mean(data[name][keep]))
@@ -144,11 +179,12 @@ def corner_by_hand(i, vbus):
 
 
 print("Lesson 15: how much the board can do")
-print("1. Build, and run the four cases (at once; about three minutes)")
+print("1. Build, and run the six cases (at once; about three minutes)")
 rig.build()
-with ThreadPoolExecutor(5) as pool:
-    jobs = [pool.submit(ladder), pool.submit(speed, "limits_full", 50.4, 0.05), pool.submit(speed, "limits_low", 36.0, 0.10), pool.submit(features), pool.submit(stops)]
-    (lad, lad_sum, lad_ev), full, low, feat, stp = [j.result() for j in jobs]
+with ThreadPoolExecutor(6) as pool:
+    jobs = [pool.submit(ladder), pool.submit(speed, "limits_full", 50.4, 0.05), pool.submit(speed, "limits_low", 36.0, 0.10), pool.submit(features), pool.submit(stops),
+            pool.submit(audit)]
+    (lad, lad_sum, lad_ev), full, low, feat, stp, aud = [j.result() for j in jobs]
 report(all(r[1]["acks"] == r[1]["frames"] for r in ((lad, lad_sum, lad_ev), full, low, feat)), "every CAN FD frame of the four runs was acknowledged")
 
 print("2. Rotors clamped: the current, and so the torque, the board will hold")
@@ -338,6 +374,37 @@ if off_at == off_at:
     e_peak, v1 = FLUX * w_off * PAIRS, 2 / math.pi * vbus
     report(peak < 1.0 and e_peak < v1, f"after the bridge is off: at most {peak:.2f} A in any winding (under 1 A). By hand none: the motor's {e_peak:.1f} V peak is below the "
            f"{v1:.1f} V the bus opposes through the diodes. (Part 5's stop by the stop line, at full speed: several amps unasked)")
+
+print("7. Two faults found by the audit of 2026-12-10: a stop with no motor connected, and a sensor that counts backwards")
+data, summary, events = aud
+report(summary["acks"] == summary["frames"], "every CAN FD frame of the run was acknowledged")
+# 7a. Channel 1, no motor: by hand the field-weakening sum sits at its floor, -40 A x 198 = -7,920, with the rotor
+# still. The stop's ramp takes that to zero at 60 a period (safety.v's RAMP_STEP): 132 periods, plus about two for the
+# frame to arrive and the state to be seen: 134 (the FPGA's own test, F3a, gives the same). Before the fix the
+# bridge never switched off: "fast" (field weakening at work) held the brake-first stop for ever.
+running = mean(data, "state1", T_AUD_STOP - 2e-3, T_AUD_STOP)
+moved = float(np.max(np.abs(data["omega1"])))
+off = (data["t"] > T_AUD_STOP) & (data["en1"] < 0.5)
+n_off = (float(data["t"][off][0]) - T_AUD_STOP) / T_PWM if off.any() else float("nan")
+hand = FW_NONE * 198 / 60 + 2
+report(running == 1 and moved < 0.1 and abs(n_off - hand) <= 6,
+       f"channel 1, no motor, {I_NONE:.0f} A and up to {FW_NONE} A of field weakening asked, in RUN until the stop (state {running:.0f}), rotor still (at most {moved:.3f} rad/s): "
+       + (f"the bridge switched off {n_off:.0f} PWM periods after the host's stop" if n_off == n_off else "the bridge NEVER switched off")
+       + f". By hand {FW_NONE} x 198 / 60 + 2 = {hand:.0f} (within 6 periods)")
+# 7b. Channel 2, sensor backwards, register 20 = 1. Position mode to 3,072 counts: by hand the rotor ends 3,072 / 8,192
+# of a turn FORWARDS (the way the windings turn it), 2.356 rad. Then speed mode at 261 counts an update: by hand
+# 261 x 2 pi / 8,192 / 1 ms = 200.2 rad/s, forwards. Before the fix both loops pushed the wrong way and ran away.
+want_th = MOVE_TO * RAD_PER_COUNT
+th = mean(data, "theta2", T_AUD_SPEED - 10e-3, T_AUD_SPEED)
+w_still = mean(data, "omega2", T_AUD_SPEED - 10e-3, T_AUD_SPEED)
+report(abs(th / want_th - 1) < 0.01 and abs(w_still) < 1.0,
+       f"channel 2, sensor counting backwards, position mode to {MOVE_TO} counts: the rotor is at {th:.4f} rad, moving {w_still:+.2f} rad/s. By hand {want_th:.4f} rad forwards (within 1 %), still (within 1 rad/s)")
+want_w = SPEED_TARGET * RAD_PER_COUNT / EVERY
+w = mean(data, "omega2", T_AUD - 30e-3, T_AUD)
+report(abs(w / want_w - 1) < 0.02, f"then speed mode at {SPEED_TARGET} counts an update: {w:.1f} rad/s. By hand {SPEED_TARGET} x 2 pi / {CPR} / {EVERY * 1e3:.0f} ms = {want_w:.1f} rad/s forwards (within 2 %)")
+trips = [key for t, key, v in events if (key.endswith("_TRIP") and v == 1 or key.endswith("GATES_OFF") and v == 1) and T_GO < t < T_AUD
+         and not (key == "M1_GATES_OFF" and t > T_AUD_STOP)]
+report(not trips, "no trip and no fault on either channel (channel 1's bridge going off after its stop is what was asked)" if not trips else f"STOPPED: {trips}")
 
 print("NOT covered: see README.md. In short: heat (lesson 6 has it: 60 A for as long as wanted, more only briefly), the battery's")
 print("own behaviour when full, field weakening on a motor whose two axes differ, and any motor but this one.")

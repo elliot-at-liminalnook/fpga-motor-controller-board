@@ -4,11 +4,16 @@
 //   OFF   every switch off. Left only by a "run" request with no fault and the link alive.
 //   RUN   the current targets are the ones asked for.
 //   RAMP  the link is lost: both targets step towards zero, RAMP_STEP each PWM period. At zero -> OFF.
-//         If that has not happened within RAMP_MAX periods -> OFF anyway.
+//         If that has not happened by the (RAMP_MAX + 1)-th period -> OFF anyway. (The count runs 0 .. RAMP_MAX and
+//         its comparison is used a period later: 2,001 periods, not 2,000. fpga/dual/tests/test_safety.py, 2026-12-10.)
 //         EXCEPT while "fast" is high (2026-12-10): the motor is turning faster than the battery can hold by itself
 //         (field weakening is at work). Switching off then lets the motor's voltage push current back through the
 //         MOSFETs' diodes, unasked. So the targets asked for are still followed (the caller asks for braking), the
-//         ramp's clock does not run, and the ramp to zero starts when "fast" has gone.
+//         ramp's clock does not run, and the ramp to zero starts when "fast" has gone. The caller must bound how long
+//         "fast" may hold RAMP (channel_core.v does: 2 s, then "halt").
+//   "halt" (2026-12-10): the bridge cannot act or must not: OFF at the next period, from any state, targets zero, with
+//         no ramp. The caller keeps the reason latched (a gate-driver fault, a hold that ran out of time) and keeps
+//         run_req low until it is cleared. Tied low in trial_top.v.
 //
 // The link counts as lost when logic_present is low (the logic side has no power: seen at once), or when no
 // heartbeat has arrived for TIMEOUT periods (something has crashed but still has power).
@@ -28,6 +33,7 @@ module safety #(
     input  wire               logic_present,
     input  wire               run_req, clear_fault,
     input  wire               fast,            // too fast to switch off safely (above)
+    input  wire               halt,            // OFF now, no ramp (above)
     input  wire               sense_bad,       // A + B + C is far from zero (worked out in the top level)
     input  wire signed [15:0] ia, ib, ic,
     input  wire signed [15:0] id_cmd, iq_cmd,
@@ -77,7 +83,9 @@ module safety #(
             else if (tick && alive) quiet <= quiet + 1'b1;
             if (clear_fault && state == OFF) begin fault_over <= 1'b0; fault_link <= 1'b0; fault_sense <= 1'b0; end
             if (tick) begin
-                hits <= ov ? hits + 1'b1 : 4'd0;
+                // the count stops at 15 (2026-12-10): it runs in OFF too, and wrapping 15 -> 0 let a start with the
+                // current already over the level run 2 or 3 periods before the trip instead of 1 (test_safety.py, D6)
+                hits <= ov ? ((&hits) ? hits : hits + 1'b1) : 4'd0;
                 bad  <= (sense_bad && state != OFF) ? bad + 1'b1 : 4'd0;
                 case (state)
                     OFF: begin
@@ -105,6 +113,7 @@ module safety #(
                 if (state != OFF && bad_long && sense_bad) begin
                     state <= OFF; fault_sense <= 1'b1; id_ref <= 0; iq_ref <= 0;
                 end
+                if (state != OFF && halt) begin state <= OFF; id_ref <= 0; iq_ref <= 0; end
             end
         end
     end
