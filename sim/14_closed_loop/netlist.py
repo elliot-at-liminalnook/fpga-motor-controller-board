@@ -64,6 +64,11 @@ RIG = {
     "short_r": 0.010,         # ohm } the fault: motor wires A and B joined at the far end of about a metre of cable.
     "short_l": 2e-6,          # H   } Both are choices. A short with no inductance at the board's own pads is NOT modelled:
                               #       the current would pass any trip level before a 2 us trip could act.
+    "tvs_v": 71.2,            # V   } the bus surge diode, Vishay SMBJ58A (doc. 88392, 09-Jan-2024, p2, the row SMBJ58A), as the
+    "tvs_r": 3.5,             # ohm } LEAST helpful diode that row allows: nothing until its highest breakdown voltage, 71.2 V,
+                              #       then a straight line to its clamping point, 93.6 V at 6.4 A: (93.6 - 71.2) / 6.4. The earliest
+                              #       it may conduct is 64.4 V. It is drawn in the "supply" group, left out below, so sim.cpp adds it
+                              #       from these two figures. No run of lessons 14 to 16 reaches it (sim/21_faults is where it matters).
 }
 # Groups of circuit.PARTS that are left out whole, and what stands in for each. A part in one of these groups is NOT
 # simulated, whatever it is: say so wherever a result of this simulation is quoted for one of them.

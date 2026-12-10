@@ -64,6 +64,7 @@ struct Solver {
         return nn++;
     }
     double v(int i) const { return i < 0 ? 0.0 : x[i]; }
+    void changed() { cache.clear(); }          // a resistor's value was changed mid-run (the rig's battery lead): the kept factors are stale
     void finish() { N = nn + (int)src.size(); x.assign(N, 0.0); rhs.assign(N, 0.0); if (sw.size() + dio.size() > 64) { fprintf(stderr, "more than 64 switches and diodes\n"); exit(2); } }
     uint64_t mask() const {
         uint64_t m = 0; int k = 0;
@@ -177,10 +178,10 @@ struct Board {
         gate[g] = 0;
     }
     // ---- current amplifier (INA240): output = middle of its two reference pins + gain x (IN+ - IN-), one pole, slew limit, rails
-    struct Amp { int out, inp, inn, r1, r2, vs; };
+    struct Amp { int out, inp, inn, r1, r2, vs; bool stuck; };   // stuck: a fault of lesson 21, the output sits at mid-supply (reads 0 A)
     std::vector<Amp> amps;
     void amp(const std::string& ref, const std::string& out, const std::string& inp, const std::string& inn, const std::string& r1, const std::string& r2, const std::string& vs) {
-        amps.push_back({V(ref, out, "GND", RAIL / 2), s.node(inp), s.node(inn), s.node(r1), s.node(r2), s.node(vs)});
+        amps.push_back({V(ref, out, "GND", RAIL / 2), s.node(inp), s.node(inn), s.node(r1), s.node(r2), s.node(vs), false});
     }
     // ---- analog switch (SN74LVC1G66)
     struct Sw66 { int sw, ctrl; };
@@ -227,17 +228,25 @@ struct Board {
         combinational();
     }
     // ---- gate driver (DRV8353, six-command mode, its reset state). SLVSDY6A p30 table 1.
-    struct Drv { Sig en; int nfault; std::array<Sig, 6> in; std::array<std::string, 6> g; double awake; std::deque<std::array<char, 6>> line; std::array<int, 6> off_for; };
+    struct Drv { Sig en; int nfault; std::array<Sig, 6> in; std::array<std::string, 6> g; double awake; std::deque<std::array<char, 6>> line; std::array<int, 6> off_for; double low_for; };
     std::vector<Drv> drvs;
+    // HOW LONG AFTER ENABLE GOES LOW THE GATES GO OFF. The datasheet gives one figure: "turnoff time, ENABLE = 0 V to device
+    // sleep mode", 1 ms AT MOST (SLVSDY6A p12, tSLEEP), and a low pulse of 5 to 40 us is a fault reset, not a stop (p12,
+    // p54). Lessons 14 to 16 take it as at once (0, the default here). Lesson 21 also runs the full millisecond: the
+    // rig's figure "drv_sleep". While it lasts the driver is taken to go on obeying its six commands (an ASSUMPTION:
+    // the datasheet does not say what the gates do in that time).
+    double drv_sleep = 0;
     void drv(const std::string&, Sig en, const std::string& nfault, std::array<Sig, 6> in, std::array<std::string, 6> g) {
-        drvs.push_back({en, dnet(nfault), in, g, 0, std::deque<std::array<char, 6>>((size_t)std::lround(DRV_TPD / H), std::array<char, 6>{}), {}});
+        drvs.push_back({en, dnet(nfault), in, g, 0, std::deque<std::array<char, 6>>((size_t)std::lround(DRV_TPD / H), std::array<char, 6>{}), {}, 1.0});
         drvs.back().off_for.fill(1000);
     }
     void drivers() {
         int dead = (int)std::lround(DRV_DEAD / H);
         for (auto& v : drvs) {
             d[v.nfault] = 1;
-            bool en = read(v.en);
+            bool pin = read(v.en);
+            v.low_for = pin ? 0 : v.low_for + H;
+            bool en = pin || v.low_for <= drv_sleep;
             v.awake = en ? v.awake + H : 0;
             std::array<char, 6> want{};
             for (int p = 0; p < 3; p++) {
@@ -309,7 +318,9 @@ struct Board {
         for (auto& a : amps) {
             double vs = s.v(a.vs), want = (s.v(a.r1) + s.v(a.r2)) / 2 + AMP_GAIN * (s.v(a.inp) - s.v(a.inn));
             want = want > vs - AMP_TOP ? vs - AMP_TOP : want < 0.001 ? 0.001 : want;
-            double& out = s.src[a.out].v; double step = (want - out) * k;
+            double& out = s.src[a.out].v;
+            if (a.stuck) { out = vs / 2; continue; }
+            double step = (want - out) * k;
             out += step > slew ? slew : step < -slew ? -slew : step;
         }
         for (auto& w : sw66s) { double c = s.v(w.ctrl); if (c > SW_ON * RAIL) s.sw[w.sw].on = true; else if (c < SW_OFF * RAIL) s.sw[w.sw].on = false; }
@@ -370,6 +381,7 @@ int main(int argc, char** argv) {
     Verilated::commandArgs(argc, argv);
     Board b;
     build_board(b);
+    double tvs_v = TVS_V, tvs_r = TVS_R;
     {   // the motors and the battery of this run: lines "M <channel> <what> <value>" and "G <what> <value>", before anything is built
         std::ifstream in(argv[1]); std::string line;
         while (std::getline(in, line)) {
@@ -383,12 +395,25 @@ int main(int argc, char** argv) {
                 double v; ls >> key >> v; bool done = false;
                 if (key == "battery") { for (auto& s : b.s.src) if (s.a == b.s.node("BATT")) { s.v = v; done = true; } }
                 else if (key == "supply_r") { for (auto& r : b.s.res) if ((r.a == b.s.node("BATT") && r.b == b.s.node("LEAD")) || (r.b == b.s.node("BATT") && r.a == b.s.node("LEAD"))) { r.g = 1 / v; done = true; } }
+                if (key == "drv_sleep") { b.drv_sleep = v; done = true; }
+                if (key == "vbus_sense_c") {                 // the bus reading's filter capacitor (100 nF on the board): lesson 21 tries a smaller one
+                    for (int c2 = 1; c2 <= 2; c2++) { int nd = b.s.node("M" + std::to_string(c2) + "_VBUS_SENSE"); for (auto& c : b.s.cap) if (c.a == nd || c.b == nd) { c.g = v / H; done = true; } }
+                }
+                if (key == "tvs_v") { tvs_v = v; done = true; }
+                if (key == "tvs_r") { tvs_r = v; done = true; }
                 if (!done) { fprintf(stderr, "unknown rig figure %s\n", key.c_str()); return 2; }
             }
         }
     }
     b.add_motors();
+    // THE BUS SURGE DIODE (board/dual/circuit.py, block 4: Vishay SMBJ58A, VBUS to GND). The "supply" group it is drawn in
+    // is one netlist.py leaves out whole, so it is put in here from the two figures netlist.py gives (RIG: tvs_v, tvs_r):
+    // nothing below tvs_v, then a straight line. No run of lessons 14 to 16 brings the bus anywhere near it.
+    int tvs = (int)b.s.dio.size();
+    b.s.dio.push_back({b.s.node("VBUS"), -1, tvs_v, 1 / tvs_r, false});
     b.s.finish();
+    int supply_r = -1;
+    for (size_t k = 0; k < b.s.res.size(); k++) if ((b.s.res[k].a == b.s.node("BATT") && b.s.res[k].b == b.s.node("LEAD")) || (b.s.res[k].b == b.s.node("BATT") && b.s.res[k].a == b.s.node("LEAD"))) supply_r = (int)k;
     int lead = -1;
     for (size_t k = 0; k < b.s.ind.size(); k++) if (b.s.ind[k].a == b.s.node("LEAD") || b.s.ind[k].b == b.s.node("LEAD")) lead = (int)k;
     std::vector<Frame> frames; std::vector<Event> events; long total = 0; int every = 1800;
@@ -420,9 +445,14 @@ int main(int argc, char** argv) {
     FILE* ev = fopen((std::string(argv[2]) + ".events").c_str(), "w");
     fprintf(log, "t,vbus,ibatt");
     for (int ch = 1; ch <= 2; ch++) fprintf(log, ",ia%d,ib%d,ic%d,theta%d,omega%d,torque%d,id_true%d,iq_true%d,id_fpga%d,iq_fpga%d,iq_ref%d,state%d,en%d,trip%d,pos%d,speed%d,vbus_code%d,curr_a%d,status%d,vd%d,vq%d", ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch);
-    fprintf(log, ",wdt_ok\n");
+    fprintf(log, ",wdt_ok,count1,count2,itvs\n");
     size_t fi = 0, ei = 0; long acks = 0, shoot = 0, frames_played = 0, kicks = 0;
     double peak[2] = {0, 0}, idsum[2] = {0, 0}, iqsum[2] = {0, 0}, ibsum = 0; bool can_tx_was = true, kick_was = false, frozen = false, armed = false; long since = 0;
+    // lesson 21's faults: the watchdog's line stuck, a sensor's wires frozen or one stuck, counts the sensor never made,
+    // a converter's data wire stuck (-1: not), and the figures kept since the last "mark"
+    bool kick_stuck = false; std::array<bool, 2> enc_frozen{false, false}; std::array<int, 2> a_stuck{-1, -1}, miso_a_stuck{-1, -1}, miso_b_stuck{-1, -1};
+    std::array<long, 2> slip{0, 0}, slip_want{0, 0}, slip_every{4, 4}; int ea_was = 0, eb_was = 0;
+    double vmax = -1e9, vmin = 1e9, tvs_j = 0, tvs_peak = 0, tvs_j_all = 0;
     std::vector<char> watch_was(b.d.size(), 0);
     std::vector<std::pair<std::string, int>> watch;
     for (auto& kv : b.dindex) if (kv.first.find("TRIP") != std::string::npos || kv.first.find("_EN") != std::string::npos || kv.first == "WDT_OK" || kv.first == "SYS_OK" || kv.first.find("OC_N_CLEAN") != std::string::npos) watch.push_back({kv.first, kv.second});
@@ -436,6 +466,22 @@ int main(int argc, char** argv) {
             else if (k == "load") b.motor[ch].load = e.value; else if (k == "short") b.s.sw[b.motor[ch].fault].on = e.value != 0;
             else if (k == "ground") b.s.sw[b.motor[ch].ground].on = e.value != 0;
             else if (k == "locked") b.motor[ch].locked = e.value != 0; else if (k == "J") b.motor[ch].J = e.value; else if (k == "B") b.motor[ch].B = e.value;
+            // ---- lesson 21 (sim/21_faults)
+            else if (e.key == "supply_r") { b.s.res[supply_r].g = 1 / e.value; b.s.changed(); }          // the battery's and its lead's resistance; 1e6 = the lead open
+            else if (e.key == "battery") { for (auto& s : b.s.src) if (s.a == b.s.node("BATT")) s.v = e.value; }
+            else if (e.key == "kick_stuck") kick_stuck = e.value != 0;                                  // the watchdog's line stays as it is; the FPGA carries on
+            else if (e.key == "mark") {                                                                 // write out, and start again, the largest figures since the last mark
+                fprintf(ev, "%.9f PEAK1 %.3f\n%.9f PEAK2 %.3f\n%.9f VBUS_MAX %.4f\n%.9f VBUS_MIN %.4f\n%.9f TVS_J %.6f\n%.9f TVS_PEAK %.4f\n", t, peak[0], t, peak[1], t, vmax, t, vmin, t, tvs_j, t, tvs_peak);
+                peak[0] = peak[1] = 0; vmax = -1e9; vmin = 1e9; tvs_j = tvs_peak = 0;
+            }
+            else if (k == "trip") { for (auto& g : b.gates) if (g.kind == 2 && g.out == trip[ch]) g.q = true; }   // the board's trip latch set, as a comparator would set it
+            else if (k == "enc_freeze") enc_frozen[ch] = e.value != 0;                                  // the sensor's cable out: A and B stay as they were
+            else if (k == "enc_a_stuck") a_stuck[ch] = (int)e.value;                                    // wire A held at 0 or 1; -1: free again
+            else if (k == "enc_slip") slip_want[ch] = (long)e.value;                                    // counts the rotor did not make, added one every 4 clocks (noise that looks like steps)
+            else if (k == "enc_slip_every") slip_every[ch] = (long)e.value < 2 ? 2 : (long)e.value;     // ... or one every so many clocks
+            else if (k == "miso_a") miso_a_stuck[ch] = (int)e.value;                                    // converter 1's data wire (phases A and C) held at 0 or 1; -1: free
+            else if (k == "miso_b") miso_b_stuck[ch] = (int)e.value;                                    // converter 2's (phase B and the bus voltage)
+            else if (k == "amp_stuck") { for (int p = 0; p < 3; p++) b.amps[3 * ch + p].stuck = (int)e.value == p + 1; }   // 1, 2, 3: that phase's amplifier output sits at mid-supply; 0: none
             else { fprintf(stderr, "unknown event %s\n", e.key.c_str()); return 2; }
             fprintf(ev, "%.9f %s %g\n", t, e.key.c_str(), e.value);
         }
@@ -446,7 +492,7 @@ int main(int argc, char** argv) {
             b.d[mosi[ch]] = (top->adc_mosi >> ch) & 1; b.d[csdrv[ch]] = (top->cs_drv_n >> ch) & 1; b.d[treset[ch]] = (top->trip_reset >> ch) & 1;
             b.d[miso[ch]] = 1; b.d[miso2[ch]] = 1;                       // pulled up unless a converter is driving
         }
-        b.d[kick] = top->wdt_kick;
+        if (!kick_stuck) b.d[kick] = top->wdt_kick;
         if (top->wdt_kick && !kick_was) kicks++;
         kick_was = top->wdt_kick;
         // 2. the board
@@ -458,6 +504,13 @@ int main(int argc, char** argv) {
         b.s.step();
         b.motors_after();
         for (size_t f = 0; f + 1 < b.fets.size(); f += 2) if (b.s.sw[b.fets[f].sw].on && b.s.sw[b.fets[f + 1].sw].on) shoot++;
+        {
+            double vb = b.s.v(vbus), it = b.s.dio[tvs].on ? (vb - tvs_v) / tvs_r : 0.0;
+            if (vb > vmax) vmax = vb;
+            if (vb < vmin && n > 36000) vmin = vb;                       // not the first millisecond, in which the bus charges from nothing
+            if (it > tvs_peak) tvs_peak = it;
+            tvs_j += vb * it * H; tvs_j_all += vb * it * H;
+        }
         for (int ch = 0; ch < 2; ch++) {                                 // the current in each shunt (the amplifiers' own inputs): what the board can see
             bool over = false;
             for (int k = 0; k < 3; k++) {
@@ -492,9 +545,16 @@ int main(int argc, char** argv) {
         int ma = 0, mb = 0, tr = 0, nf = 0, ea = 0, eb = 0;
         for (int ch = 0; ch < 2; ch++) {
             ma |= b.d[miso[ch]] << ch; mb |= b.d[miso2[ch]] << ch; tr |= b.d[trip[ch]] << ch; nf |= b.d[nfault[ch]] << ch;
-            long c = (long)std::floor(b.motor[ch].sensor * b.motor[ch].theta / (2 * PI) * 8192.0); int qd = (int)(((c % 4) + 4) % 4);
-            ea |= ((qd == 1 || qd == 2) ? 1 : 0) << ch; eb |= ((qd == 2 || qd == 3) ? 1 : 0) << ch;
+            if (n % slip_every[ch] == 0 && slip[ch] != slip_want[ch]) slip[ch] += slip[ch] < slip_want[ch] ? 1 : -1;
+            long c = (long)std::floor(b.motor[ch].sensor * b.motor[ch].theta / (2 * PI) * 8192.0) + slip[ch]; int qd = (int)(((c % 4) + 4) % 4);
+            int qa = (qd == 1 || qd == 2) ? 1 : 0, qb = (qd == 2 || qd == 3) ? 1 : 0;
+            if (enc_frozen[ch]) { qa = (ea_was >> ch) & 1; qb = (eb_was >> ch) & 1; }
+            if (a_stuck[ch] >= 0) qa = a_stuck[ch];
+            ea |= qa << ch; eb |= qb << ch;
+            if (miso_a_stuck[ch] >= 0) ma = (ma & ~(1 << ch)) | (miso_a_stuck[ch] << ch);
+            if (miso_b_stuck[ch] >= 0) mb = (mb & ~(1 << ch)) | (miso_b_stuck[ch] << ch);
         }
+        ea_was = ea; eb_was = eb;
         top->adc_miso_a = ma; top->adc_miso_b = mb; top->trip = tr; top->nfault = nf; top->enc_a = ea; top->enc_b = eb; top->enc_z = 0;
         if (armed) {
             bool a = b.s.sw[b.fets[0].sw].on, bb = b.s.sw[b.fets[2].sw].on, c = b.s.sw[b.fets[4].sw].on;
@@ -521,13 +581,14 @@ int main(int argc, char** argv) {
                 fprintf(log, ",%.4f,%.4f,%.4f,%.6f,%.4f,%.5f,%.4f,%.4f,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.5f,%d,%d,%d", m.i[0], m.i[1], m.i[2], m.theta, m.omega, m.torque, idt, iqt, idf, iqf, iqr, st,
                         (int)b.d[enable[ch]], (int)b.d[trip[ch]], pos, sp, vb, b.s.v(b.s.node("M" + std::to_string(ch + 1) + "_CURR_A")), (int)(ch ? CORE(1, status) : CORE(0, status)), (int)(int16_t)(ch ? CORE(1, vd) : CORE(0, vd)), (int)(int16_t)(ch ? CORE(1, vq) : CORE(0, vq)));
             }
-            fprintf(log, ",%d\n", (int)b.d[wdt_ok]);
+            fprintf(log, ",%d,%d,%d,%.4f\n", (int)b.d[wdt_ok], (int)CORE(0, count), (int)CORE(1, count), b.s.dio[tvs].on ? (b.s.v(vbus) - tvs_v) / tvs_r : 0.0);
             since = 0;
         }
     }
     FILE* sum = fopen((std::string(argv[2]) + ".summary").c_str(), "w");
     fprintf(sum, "clocks %ld\nunknowns %d\nswitches %zu\ndiodes %zu\npatterns %zu\nfactorings %ld\ndiode_resolves %ld\ndiode_stuck %ld\n", total, b.s.N, b.s.sw.size(), b.s.dio.size(), b.s.cache.size(), b.s.factorings, b.s.resolves, b.s.stuck);
     fprintf(sum, "frames %ld\nacks %ld\nshoot_through_clocks %ld\nkicks %ld\npeak1 %.3f\npeak2 %.3f\n", frames_played, acks, shoot, kicks, peak[0], peak[1]);
+    fprintf(sum, "vbus_max %.4f\nvbus_min %.4f\ntvs_joules %.6f\ntvs_peak %.4f\ntvs_joules_all %.6f\n", vmax, vmin, tvs_j, tvs_peak, tvs_j_all);     // the first four: since the last "mark"
     for (auto& a : b.adcs) fprintf(sum, "adc %s samples %ld writes %ld pin_cfg %d gpio_cfg %d drive %d gpo %d seq %d bad_outputs %ld\n", a.ref.c_str(), a.samples, a.writes, a.reg[5], a.reg[7], a.reg[9], a.reg[0xB], a.reg[0x10], a.bad_outputs);
 #define IDENT(n) fprintf(sum, "ident %d dv %d di %d tau %d moved %d dvq %d ds %d flags %d pairs %d offset %d dir %d kp %d ki %d kff %d vbus_code %d theta %.6f\n", n + 1, \
         (int)(int16_t)CH(n, ident_dv), (int)(int16_t)CH(n, ident_di), (int)CH(n, ident_tau), (int)(int32_t)CH(n, ident_moved), (int)(int16_t)CH(n, ident_dvq), (int)(int16_t)CH(n, ident_ds), \
