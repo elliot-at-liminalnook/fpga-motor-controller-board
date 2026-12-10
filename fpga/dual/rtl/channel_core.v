@@ -65,6 +65,7 @@ module channel_core #(
     output wire        [12:0] ident_count,
     input  wire               ident_active, ident_open, ident_force,
     input  wire        [15:0] ident_angle,
+    input  wire               ident_mul_ok,   // the shared identify.v's multiplier passed its self-check (mul_dsp.v)
     input  wire signed [15:0] ident_vd, ident_id, ident_iq,
     output wire        [15:0] status,
     output wire signed [15:0] id, iq,
@@ -142,36 +143,48 @@ module channel_core #(
     // How far the angle moves in one PWM period: for the angle a period ahead, and for the back-EMF feed-forward.
     reg  [15:0] angle_then;
     reg  signed [15:0] turn, ff;
-    // ONE MULTIPLIER FOR THE FOUR PRODUCTS BELOW, one after another in the four clocks after each reading. Written as
+    // ONE MULTIPLIER FOR THE FIVE PRODUCTS BELOW, one after another in the clocks after each reading. Written as
     // four "*" they took about a thousand of the FPGA's logic cells per channel, and the design did not fit
     // (2026-12-09). Each is wanted once a PWM period; the loop uses the first, ff, 20 clocks later.
-    reg  [2:0] mstep;
+    // SINCE 2026-12-10 IT IS ONE OF THE FPGA'S OWN MULTIPLIER BLOCKS (mul_dsp.v), and its answer comes two clocks
+    // after the question. Each pair of numbers goes in at the same clock after a reading as it did before (clocks 1
+    // to 4), so the same values are multiplied; each product is kept two clocks later than it was. The fifth is
+    // made from the second and third, so it now goes in at clock 6 and is kept at clock 8. Nothing reads any of them
+    // before clock 20, so nothing downstream changes.
+    reg  [3:0] mstep;
     reg  signed [16:0] m_a, m_b;
-    wire signed [33:0] m_p = m_a * m_b;
+    wire signed [44:0] m_pw;
+    wire        mul_checked, mul_bad, foc_checked, foc_bad;
+    mul_dsp mul (.clk(clk), .rst(rst), .a({{10{m_a[16]}}, m_a}), .b({m_b[16], m_b}), .p(m_pw), .checked(mul_checked), .bad(mul_bad));
+    wire signed [33:0] m_p = m_pw[33:0];
+    // EVERY MULTIPLIER BLOCK THIS CHANNEL USES HAS PASSED ITS SELF-CHECK: its own, the current loop's, and the one in
+    // identify.v, which both channels share. If not, the bridge is never allowed to run, and status bit 10 says so.
+    wire        mul_ok = mul_checked && !mul_bad && foc_checked && !foc_bad && ident_mul_ok;
     reg  signed [31:0] vdid, vqiq, iq_cut;
     wire signed [31:0] p_loop = vdid + vqiq;                                          // Q30, last period's
     reg  signed [15:0] i_batt;                                                       // Q15 of 165 A
     wire signed [33:0] ff_w = m_p >>> 8;
     always @(*) begin
         case (mstep)
-            3'd1: begin m_a = turn; m_b = kff; end
-            3'd2: begin m_a = vd;   m_b = id;  end
-            3'd3: begin m_a = vq;   m_b = iq;  end
-            3'd5: begin m_a = p_loop >>> 15; m_b = 17'sd28378; end   // x sqrt 3 / 2, for the battery current
+            4'd1: begin m_a = turn; m_b = kff; end
+            4'd2: begin m_a = vd;   m_b = id;  end
+            4'd3: begin m_a = vq;   m_b = iq;  end
+            4'd6: begin m_a = p_loop >>> 15; m_b = 17'sd28378; end   // x sqrt 3 / 2, for the battery current
             default: begin m_a = iq_want_raw; m_b = $signed({1'b0, cut}); end
         endcase
     end
     always @(posedge clk) begin
         if (adc_done) begin turn <= angle - angle_then; angle_then <= angle; end
         if (rst) begin mstep <= 0; ff <= 0; vdid <= 0; vqiq <= 0; iq_cut <= 0; i_batt <= 0; end   // i_batt: as (0 + 0) x 28378 was
-        else if (adc_done) mstep <= 3'd1;
-        else case (mstep)
-            3'd1: begin ff <= (ff_w > 34'sd32767) ? 16'sd32767 : (ff_w < -34'sd32768) ? -16'sd32768 : ff_w[15:0]; mstep <= 3'd2; end
-            3'd2: begin vdid <= m_p; mstep <= 3'd3; end
-            3'd3: begin vqiq <= m_p; mstep <= 3'd4; end
-            3'd4: begin iq_cut <= m_p; mstep <= 3'd5; end
-            3'd5: begin i_batt <= m_p[30:15]; mstep <= 3'd0; end
-            default: ;
+        else if (adc_done) mstep <= 4'd1;
+        else case (mstep)                      // the product kept at step n went in at step n - 2
+            4'd0: ;
+            4'd3: begin ff <= (ff_w > 34'sd32767) ? 16'sd32767 : (ff_w < -34'sd32768) ? -16'sd32768 : ff_w[15:0]; mstep <= 4'd4; end
+            4'd4: begin vdid <= m_p; mstep <= 4'd5; end
+            4'd5: begin vqiq <= m_p; mstep <= 4'd6; end
+            4'd6: begin iq_cut <= m_p; mstep <= 4'd7; end      // of step 4: the torque current x cut
+            4'd8: begin i_batt <= m_p[30:15]; mstep <= 4'd0; end      // of step 6
+            default: mstep <= mstep + 1'b1;    // 1, 2, 7: nothing to keep yet
         endcase
     end
     // THE CURRENT TARGET MOVES BY AT MOST I_SLEW A PERIOD (8 A, so 0 to 60 A takes 0.4 ms). Asked to go from +60 A
@@ -183,10 +196,10 @@ module channel_core #(
     // down while the figure is over the limit for drawing (30) or for charging (31), and lets it back up after.
     // Why: a battery has a rated current, and one that is full, or a supply that cannot take current back, must not
     // be charged by braking (lesson 15 found 26 A going back into the battery).
-    // x sqrt 3 / 2 (28378 / 32768) is the shared multiplier's fifth product, a clock after the fourth (2026-12-09:
+    // x sqrt 3 / 2 (28378 / 32768) is the shared multiplier's fifth product (2026-12-09:
     // written as its own "*" it took about 350 logic cells a channel). p_loop >>> 15 fits 17 bits, and the product,
-    // under 2^31, is the same 32 bits the separate multiply gave. i_batt now changes 5 clocks after a reading
-    // instead of 4; it is read only at the next reading, 1,800 clocks on, so cut is the same.
+    // under 2^31, is the same 32 bits the separate multiply gave. i_batt now changes 8 clocks after a reading
+    // (4 at first, then 5); it is read only at the next reading, 1,800 clocks on, so cut is the same.
     wire signed [16:0] room   = (i_batt >= 0) ? ((batt_max == 0) ? 17'sd32767 : batt_max - i_batt)
                                               : ((regen_max == 0) ? 17'sd32767 : regen_max + i_batt);
     reg  [15:0] cut;                                                                 // Q15, 32768 = 1.0
@@ -289,7 +302,7 @@ module channel_core #(
     motion #(.EVERY(EVERY)) move (.clk(clk), .rst(rst), .tick(adc_done), .hold(!going), .mode(aux[3:2]), .count(count),
         .target(target), .limit(iq_cmd), .g1(g1), .g2(g2), .iq_out(iq_want), .position(position), .speed(speed));
     safety #(.TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) safe (.clk(clk), .rst(rst),
-        .tick(adc_done), .heartbeat(heartbeat), .fast(fast), .logic_present(1'b1), .run_req(run_req && nf2 && !t2 && !tripped && adc_ready),
+        .tick(adc_done), .heartbeat(heartbeat), .fast(fast), .logic_present(1'b1), .run_req(run_req && nf2 && !t2 && !tripped && adc_ready && mul_ok),
         .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(ident_active ? ident_id : id_total), .iq_cmd(iq_paced), .id_ref(id_ref),
         .iq_ref(iq_ref), .state(state), .run(run), .fault_over(fault_over), .fault_link(fault_link), .fault_sense(fault_sense));
     reg go;
@@ -306,7 +319,8 @@ module channel_core #(
     assign ident_count = count;
     foc_core2 #(.HALF(HALF), .W(W)) foc (.open(ident_open || !zeroed), .vd_set(zeroed ? ident_vd : 16'sd0), .ff(ff), .angle_out(angle + turn), .clk(clk), .rst(rst), .start(go), .hold(!run || t2 || !awake), .ia(ia), .ib(ib), .ic(ic),
         .angle(angle_s), .id_ref(id_ref), .iq_ref(iq_ref), .kp(kp), .ki(ki), .id(id), .iq(iq), .vd(vd), .vq(vq),
-        .cmp_a(cmp_a), .cmp_b(cmp_b), .cmp_c(cmp_c), .done(foc_done));
-    assign status = {6'd0, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};
+        .cmp_a(cmp_a), .cmp_b(cmp_b), .cmp_c(cmp_c), .done(foc_done), .mul_checked(foc_checked), .mul_bad(foc_bad));
+    // bit 10 (2026-12-10): a multiplier block did not pass its self-check (mul_dsp.v); this channel will not run
+    assign status = {5'd0, !mul_ok, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};
     assign fpga_en = run;
 endmodule

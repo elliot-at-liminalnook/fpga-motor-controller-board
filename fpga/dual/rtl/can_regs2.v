@@ -21,6 +21,7 @@
 // A read is answered with one frame, identifier ID + 1, three bytes: the address, high byte, low byte.
 // Frames with any other identifier or length are ignored. The registers:
 //   0 control: bit 0 run, bit 1 clear faults (acts once)     8  status: state, run, faults
+//      (status bit 10, 2026-12-10: a multiplier block failed its self-check, the channel will not run: mul_dsp.v)
 //   1 iq target    2 id target    3 kp    4 ki               9  id   10 iq   11 angle
 //   5 heartbeat (write anything)
 // NOT YET: a second copy of each command, a sequence number, or any check beyond CAN's own checksum; the node's

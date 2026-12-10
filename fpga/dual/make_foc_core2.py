@@ -29,6 +29,8 @@ CHANGES = [
 //     of phase voltage on a 50 V bus. A 40 milliohm motor at 5 A is 200 mV, seven steps: too coarse to measure it
 //     by, and coarse for the loop too. Carrying what the rounding leaves over makes the AVERAGE voltage as fine as
 //     the sum itself, 32768 steps to half the bus. Found by identify.v in simulation, 2026-12-09.
+//   - THE MULTIPLIER IS ONE OF THE FPGA'S OWN MULTIPLIER BLOCKS (mul_dsp.v, 2026-12-10), not built from logic cells.
+//     Same products at the same steps. The block checks itself after reset; "mul_checked" and "mul_bad" say how it went.
 // Made by fpga/dual/make_foc_core2.py from the original, so the two cannot drift apart unseen: that script fails
 // if the original no longer has the lines it changes.
 """),
@@ -71,6 +73,22 @@ CHANGES = [
      "                oh[62]: {cc, fc} <= fc + mpr[14:0];           // DUAL\n"
      "                oh[63]: cmp_a <= lim(s16 + {15'd0, ca});      // DUAL\n                oh[64]: cmp_b <= lim(s16 + {15'd0, cb});      // DUAL\n"
      "                oh[65]: begin cmp_c <= lim(s16 + {15'd0, cc}); done <= 1'b1; end      // DUAL\n"),
+    # the multiplier is one of the FPGA's own multiplier blocks (2026-12-10)
+    ("    reg signed [15:0] ma, mb, p15, p12;\n    reg signed [31:0] mp, mpr;\n",
+     "    reg signed [15:0] p15, p12;\n    reg signed [31:0] mpr;\n"),
+    ("    always @(posedge clk) begin\n        mp <= ma * mb;\n        p15 <= sat16(mp >>> 15); p12 <= sat16(mp >>> 12); mpr <= mp;\n    end\n",
+     "    // DUAL: THE MULTIPLIER IS ONE OF THE FPGA'S OWN MULTIPLIER BLOCKS (mul_dsp.v). It keeps what the original keeps\n"
+     "    // in ma and mb, and what it keeps in mp, in registers of its own, so every product is ready at the same step\n"
+     "    // as before. Its self-check goes out to channel_core.v.\n"
+     "    wire signed [44:0] mpw;\n"
+     "    reg  signed [15:0] ma_n, mb_n;\n"
+     "    mul_dsp mul (.clk(clk), .rst(rst), .a({{11{ma_n[15]}}, ma_n}), .b({{2{mb_n[15]}}, mb_n}), .p(mpw), .checked(mul_checked), .bad(mul_bad));\n"
+     "    wire signed [31:0] mp = mpw[31:0];\n"
+     "    always @(posedge clk) begin\n        p15 <= sat16(mp >>> 15); p12 <= sat16(mp >>> 12); mpr <= mp;\n    end\n"),
+    ("    reg signed [15:0] ma_n, mb_n;\n    reg signed [16:0] xa_n, xb_n;\n", "    reg signed [16:0] xa_n, xb_n;\n"),
+    ("    always @(posedge clk) begin ma <= ma_n; mb <= mb_n; xa <= xa_n; xb <= xb_n; xsub <= xsub_n; end\n",
+     "    always @(posedge clk) begin xa <= xa_n; xb <= xb_n; xsub <= xsub_n; end      // DUAL: ma, mb are in mul_dsp.v\n"),
+    ("    output reg                done\n);", "    output reg                done,\n    output wire               mul_checked, mul_bad      // DUAL: the multiplier block's self-check\n);"),
 ]
 for old, new in CHANGES:
     if text.count(old) != 1:

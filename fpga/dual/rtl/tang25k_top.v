@@ -3,8 +3,9 @@
 // clock in, a PLL (the FPGA's own clock multiplier) making the 36 MHz that dual_top.v counts in, and dual_top.v itself.
 // Its pins are in tang25k.cst, which make_cst.py writes from board/dual/circuit.py. test_cst.py checks both.
 //
-// NOT DONE, AND SAID AGAIN IN README.md: this file has been through yosys only. It has not been placed, routed, timed
-// or loaded, and the PLL settings below have never run on the part. nextpnr and apicula are not on this machine.
+// SINCE 2026-12-10 the whole design is placed, routed, timed and packed with the open tools (../build.py).
+// NOT DONE, AND SAID AGAIN IN README.md: nothing has been loaded into a module, and the PLL settings below have never
+// run on the part.
 //
 // THE DOCUMENTS (board/datasheet-log.md, "The FPGA's clock and constraint files"):
 //   UG306   Gowin UG306-1.0.9E, "Arora V Clock User Guide". Pages are the printed ones, "n(124)".
@@ -15,7 +16,9 @@
 // 1. THE CLOCK IN. 50 MHz from the module's oscillator Y1100, through 10 nF, to ball E2 (SOM p3). E2 is IOB12A in
 //    bank 5, with the roles "GCLKT_10B" and "LPLL1_T_IN1" (Gowin UG985-1.9.5E, pin list MG121N): a clock input, and
 //    the clock input of one of the PLLs on the left side ("Left/Right/Top/Bottom PLL clock input pin, T(True)", UG985,
-//    pin definitions). NOT VERIFIED: that the open tools put this PLLA at that PLL and wire E2 to it directly.
+//    pin definitions). FOUND BY ../build.py, 2026-12-10: nextpnr places the PLLA at one of the six PLLs (which one is
+//    printed) and brings the 50 MHz to it over the ordinary clock network, not over a pin-to-PLL wire; apicula's own
+//    table of such wires has no entry for this ball. It works on paper; what it costs in jitter is NOT KNOWN.
 //    (E2 also has loading roles, D07 and SSPI_WPN. Sipeed wired the oscillator to it on the module, so it is not
 //    ours to move. The board keeps the SSPI loading mode off with its pull-up on SSPI_CSN: circuit.py, "THE START-UP
 //    RESISTORS".)
@@ -46,9 +49,12 @@
 //    NOT VERIFIED, THE LOOP FILTER: ICP_SEL, LPF_RES and LPF_CAP set the loop's charge pump and filter. UG306 gives
 //    no table for them. For ICP_SEL and LPF_RES its default is "X", which "indicates that Gowin Software will
 //    automatically calculate and set this parameter" (UG306 p81); for LPF_CAP it says only "static setting", default
-//    2'b00. Gowin's software is not open source and is not used here. All three are left at those defaults. What the
-//    open tools put in the bitstream for an "X" is not known here: to be read from apicula when it is installed, and
-//    then tried on the part.
+//    2'b00. Gowin's software is not open source and is not used here. All three are left at those defaults.
+//    WHAT THE OPEN TOOLS DO WITH THEM (read from apicula 0.36, gowin_pack.py, 2026-12-10): gowin_pack does not look at
+//    these three parameters at all. From the phase detector's 50 MHz and the oscillator's 900 MHz it works out a
+//    charge-pump current and picks a filter resistor by a formula of its authors' own (its source credits Gowin's
+//    guide for the older families, UG286), and always writes LPF_CAP as 0. ../build.py part 6 reads the result back
+//    from the packed file. NOT VERIFIED: that Gowin's software would choose the same, or that the PLL locks with it.
 //    Everything else is left at its default (table 5-13): the other six outputs off, no phase shift, no spread
 //    spectrum, no reset or power-down input in use. Unused inputs are tied low.
 //

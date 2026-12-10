@@ -16,9 +16,10 @@ THE SYNTAX, from Gowin's own guides (board/datasheet-log.md, "The FPGA's clock a
   DRIVE=8                                  UG304 3.5.3. LVCMOS33 on the GW5A-25 offers 8/2/4/6/12/16 mA (DS1103-1.1.1E,
                                            table 2-5, p22 of 87)
   PULL_MODE=UP|DOWN|KEEPER|NONE            UG304 3.5.4: "NONE (high impedance)"
-  create_clock -name -period -waveform     SUG940-2.0.5E, 5.2.1, p55 and p56 of 84: nanoseconds; get_ports, get_nets
-NOT IN THOSE GUIDES, so written the usual way and NOT VERIFIED: the name of one bit of a bus ("inh[0]"); how a
-comment line is written in either file (so neither file has any: this docstring is their explanation).
+  (no -waveform: nextpnr 0.11.1 refuses it, found on the first build, 2026-12-10; the default is the same half and half)
+  create_clock -name -period               SUG940-2.0.5E, 5.2.1, p55 and p56 of 84: nanoseconds; get_ports, get_nets
+NOT IN THOSE GUIDES, so written the usual way: the name of one bit of a bus ("inh[0]"; nextpnr takes it, build.py
+part 4); how a comment line is written in either file (so neither file has any: this docstring is their explanation).
 
 THE PIN SETTINGS, and why:
   every output   DRIVE=8 PULL_MODE=NONE. No pull of the pin's own: 17 of them have a 1.5 kohm pull-down on the board,
@@ -34,9 +35,16 @@ THE PIN SETTINGS, and why:
                  pull would shift the level it swings about. NOT VERIFIED: how the pin sets that level by itself.
 
 THE CLOCKS: 50 MHz is 20 ns. 36 MHz is 27.7778 ns, written as 27.777, rounded DOWN so that the tool is asked for a
-little more than is needed, never less. Both are plain create_clock statements, one on the port and one on the net the
-PLL drives, so that nothing rests on a tool working the second out from the PLL's settings.
-NOT VERIFIED: that nextpnr reads either file as written. It is not on this machine.
+little more than is needed, never less. Both are plain create_clock statements on nets, so that nothing rests on a
+tool working the second out from the PLL's settings.
+  clk36            the net the PLL drives, by its name in tang25k_top.v.
+  clk50_IBUF_I_O   the 50 MHz clock AFTER its pin buffer. Found on the first build that routed, 2026-12-10: with
+                   "[get_ports {clk50}]" nextpnr 0.11.1 put the 50 MHz on the wire between the ball and the buffer,
+                   where no flip-flop is, and timed the real clock (the buffer's output) at its default of 12 MHz.
+                   The buffer's output has no name in the Verilog; "clk50_IBUF_I_O" is the name yosys's iopadmap
+                   gives it. If that name ever changes, build.py part 3 fails: it checks what each clock was asked for.
+VERIFIED BY build.py SINCE 2026-12-10: nextpnr reads both files; every pin lands on its ball; both clocks are timed at
+the frequency written here.
 
 usage: make_cst.py        writes both files next to this script. test_cst.py fails if they differ from what this gives.
 """
@@ -51,6 +59,7 @@ import circuit  # noqa: E402
 TOP = HERE / "rtl" / "tang25k_top.v"
 CLOCK_PORT, CLOCK_BALL, CLOCK_BANK = "clk50", "E2", 5
 CLOCK_NET = "clk36"
+CLOCK_IN_NET = CLOCK_PORT + "_IBUF_I_O"     # the 50 MHz clock after its pin buffer, as yosys names it (above)
 PERIOD_IN, PERIOD_PLL = "20", "27.777"          # ns
 DRIVE = 8
 # the nets the board pulls down: the pin must not pull them up
@@ -98,9 +107,8 @@ def cst_text():
 
 
 def sdc_text():
-    half_in, half_pll = float(PERIOD_IN) / 2, int(float(PERIOD_PLL) * 500) / 1000
-    return (f"create_clock -name {CLOCK_PORT} -period {PERIOD_IN} -waveform {{0 {half_in:g}}} [get_ports {{{CLOCK_PORT}}}]\n"
-            f"create_clock -name {CLOCK_NET} -period {PERIOD_PLL} -waveform {{0 {half_pll:g}}} [get_nets {{{CLOCK_NET}}}]\n")
+    return (f"create_clock -name {CLOCK_PORT} -period {PERIOD_IN} [get_nets {{{CLOCK_IN_NET}}}]\n"
+            f"create_clock -name {CLOCK_NET} -period {PERIOD_PLL} [get_nets {{{CLOCK_NET}}}]\n")
 
 
 if __name__ == "__main__":
