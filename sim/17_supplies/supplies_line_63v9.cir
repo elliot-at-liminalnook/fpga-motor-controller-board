@@ -1,0 +1,50 @@
+* lesson 17, run line_63v9: written by run.py. Behavioural models: see run.py's first lines.
+.model DBODY D(is=1n n=1.5 rs=0.05)
+Vbus vbus 0 63.9
+* ---- 12 V: LM5164, constant on-time
+Baqh aqht 0 V = v(aq) > 0.5 ? 1 : 0
+Raqh aqht aqh 100
+Caqh aqh 0 60p ic=0
+Sahs vbus asw aqh 0 SaH
+.model SaH SW(vt=0.5 vh=0.1 ron=0.725 roff=10meg)
+Sals asw 0 aql 0 SaL
+.model SaL SW(vt=0.5 vh=0.1 ron=0.33 roff=10meg)
+Da 0 asw DBODY
+Casw asw 0 100p
+Bazc azct 0 V = (v(aq) < 0.5 && i(Vai) < 0) ? 1 : ((v(aq) > 0.5) ? 0 : (v(azc) > 0.5 ? 1 : 0))
+Razc azct azc 100
+Cazc azc 0 10p ic=0
+Baql aqlt 0 V = (v(aq) < 0.5 && v(aqh) < 0.2 && v(azc) < 0.5) ? 1 : 0
+Raql aqlt aql 100
+Caql aql 0 30p ic=0
+Vai asw asw2 0
+La asw2 al 6.8e-05 ic=0.6733329714145743
+Radcr al v12 0.135
+Radamp asw v12 100k
+Caout v12 ac 5.41e-05 ic=12.093787575150301
+Raesr ac 0 0.003
+Ra1 v12 afb 453000.0
+Ra2 afb 0 49900.0
+Rra asw ara 453000.0
+Cra ara v12 3.3e-09 ic=0.01
+Crb ara afb 5.6e-11
+Bass 0 ass I = v(vbus) > 6.0 ? 0.00039999999999999996 * min(1, max(0, (1.2 - v(ass)) * 200)) : -v(ass) * 1m
+Cass ass 0 1u ic=1.2
+Baton 0 aton I = v(aq) > 0.5 ? v(vbus) * 2.5 / 100.0 * 1m : -v(aton) / 10
+Caton aton 0 1n ic=0
+Batoff 0 atoff I = v(aq) < 0.5 ? 0.02 * min(1, max(0, (2 - v(atoff)) * 10)) : -v(atoff) / 10
+Catoff atoff 0 1n ic=2
+Balim alimt 0 V = (v(aq) > 0.5 && i(Vai) > 1.5) ? 1 : ((i(Vai) < 1.2) ? 0 : (v(alim) > 0.5 ? 1 : 0))
+Ralim alimt alim 100
+Calim alim 0 10p ic=0
+Baq aqt 0 V = (v(aq) < 0.5 && v(afb) < v(ass) && v(atoff) > 1 && v(alim) < 0.5 && v(vbus) > 6.0) ? 1 : ((v(aton) > 1 || v(alim) > 0.5) ? 0 : (v(aq) > 0.5 ? 1 : 0))
+Raq aqt aq 100
+Caq aq 0 10p ic=0
+Il v12 0 0.6733329714145743
+.options reltol=2e-3 abstol=1u vntol=10u method=gear interp
+.control
+set filetype=binary
+tran 2e-08 0.0015 0 1e-08 uic
+write line_63v9.raw v(vbus) v(v12) i(Vai) v(aq) v(afb)
+.endc
+.end

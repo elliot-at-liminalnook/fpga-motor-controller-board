@@ -1,0 +1,83 @@
+* Lesson 19, levels: written by run.py, do not edit
+.options method=gear reltol=1e-3
+V33 v33 0 3.3
+Rc0p v33 c0p 4700.0
+Rc0u v33 c0n 4700.0
+Rc0l c0n 0 4700.0
+Rc0t c0p c0tc 120.0
+Cc0t c0tc c0n 4.700000000000001e-09 ic=0
+Bc0y c0yt 0 V = (v(c0p) - v(c0n)) > 0.2 ? 1 : ((v(c0p) - v(c0n)) < -0.2 ? 0 : (v(c0y) > 0.5 ? 1 : 0))
+Rc0y c0yt c0y 100
+Cc0y c0y 0 5p ic=1
+Bd0 d0 0 V = v(c0p) - v(c0n)
+Rc1p v33 c1p 4700.0
+Rc1u v33 c1n 4700.0
+Rc1l c1n 0 4700.0
+Rc1t c1p c1tc 120.0
+Cc1t c1tc c1n 4.700000000000001e-09 ic=0
+Rc1ip c1p 0 4000.0
+Rc1in c1n 0 4000.0
+Bc1y c1yt 0 V = (v(c1p) - v(c1n)) > 0.2 ? 1 : ((v(c1p) - v(c1n)) < -0.2 ? 0 : (v(c1y) > 0.5 ? 1 : 0))
+Rc1y c1yt c1y 100
+Cc1y c1y 0 5p ic=1
+Bd1 d1 0 V = v(c1p) - v(c1n)
+Rc2p v33 c2p 4700.0
+Rc2u v33 c2n 4700.0
+Rc2l c2n 0 4700.0
+Bc2y c2yt 0 V = (v(c2p) - v(c2n)) > 0.2 ? 1 : ((v(c2p) - v(c2n)) < -0.2 ? 0 : (v(c2y) > 0.5 ? 1 : 0))
+Rc2y c2yt c2y 100
+Cc2y c2y 0 5p ic=1
+Bd2 d2 0 V = v(c2p) - v(c2n)
+Rc3p v33 c3p 4700.0
+Rc3u v33 c3n 4700.0
+Rc3l c3n 0 4700.0
+Rc3ip c3p 0 4000.0
+Rc3in c3n 0 4000.0
+Bc3y c3yt 0 V = (v(c3p) - v(c3n)) > 0.2 ? 1 : ((v(c3p) - v(c3n)) < -0.2 ? 0 : (v(c3y) > 0.5 ? 1 : 0))
+Rc3y c3yt c3y 100
+Cc3y c3y 0 5p ic=1
+Bd3 d3 0 V = v(c3p) - v(c3n)
+Rc4p v33 c4p 4700.0
+Rc4u v33 c4n 4700.0
+Rc4l c4n 0 4700.0
+Rc4ip c4p 0 4000.0
+Rc4in c4n 0 4000.0
+Bc4y c4yt 0 V = (v(c4p) - v(c4n)) > 0.2 ? 1 : ((v(c4p) - v(c4n)) < -0.2 ? 0 : (v(c4y) > 0.5 ? 1 : 0))
+Rc4y c4yt c4y 100
+Cc4y c4y 0 5p ic=1
+Vd4 c4p 0 0.4
+Bd4 d4 0 V = v(c4p) - v(c4n)
+Rc5p v33 c5p 4700.0
+Rc5u v33 c5n 4700.0
+Rc5l c5n 0 4700.0
+Rc5ip c5p 0 4000.0
+Rc5in c5n 0 4000.0
+Bc5y c5yt 0 V = (v(c5p) - v(c5n)) > 0.2 ? 1 : ((v(c5p) - v(c5n)) < -0.2 ? 0 : (v(c5y) > 0.5 ? 1 : 0))
+Rc5y c5yt c5y 100
+Cc5y c5y 0 5p ic=1
+Vd5 c5p 0 2.4
+Bd5 d5 0 V = v(c5p) - v(c5n)
+Rc6p v33 c6p 4700.0
+Rc6u v33 c6n 4700.0
+Rc6l c6n 0 4700.0
+Rc6ip c6p 0 4000.0
+Rc6in c6n 0 4000.0
+Bc6y c6yt 0 V = (v(c6p) - v(c6n)) > 0.2 ? 1 : ((v(c6p) - v(c6n)) < -0.2 ? 0 : (v(c6y) > 0.5 ? 1 : 0))
+Rc6y c6yt c6y 100
+Cc6y c6y 0 5p ic=1
+Vd6 c6p 0 5.0
+Bd6 d6 0 V = v(c6p) - v(c6n)
+Roldp v33 oldp 4700.0
+Roldu v33 oldn 4700.0
+Roldl oldn 0 4700.0
+Roldt oldp oldn 120.0
+Boldy oldyt 0 V = (v(oldp) - v(oldn)) > 0.2 ? 1 : ((v(oldp) - v(oldn)) < -0.2 ? 0 : (v(oldy) > 0.5 ? 1 : 0))
+Roldy oldyt oldy 100
+Coldy oldy 0 5p ic=1
+Bdold dold 0 V = v(oldp) - v(oldn)
+.control
+tran 1.6849500000000003e-07 0.00067398 0 1.6849500000000003e-07 uic
+set filetype=binary
+write levels.raw v(d0) v(d1) v(d2) v(d3) v(d4) v(d5) v(d6) v(dold)
+.endc
+.end

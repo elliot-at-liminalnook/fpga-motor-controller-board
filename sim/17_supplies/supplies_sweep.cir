@@ -1,0 +1,109 @@
+* lesson 17, run sweep: written by run.py. Behavioural models: see run.py's first lines.
+.model DBODY D(is=1n n=1.5 rs=0.05)
+Vbus vbus 0 50.4
+* ---- 12 V: LM5164, constant on-time
+Baqh aqht 0 V = v(aq) > 0.5 ? 1 : 0
+Raqh aqht aqh 100
+Caqh aqh 0 60p ic=0
+Sahs vbus asw aqh 0 SaH
+.model SaH SW(vt=0.5 vh=0.1 ron=0.725 roff=10meg)
+Sals asw 0 aql 0 SaL
+.model SaL SW(vt=0.5 vh=0.1 ron=0.33 roff=10meg)
+Da 0 asw DBODY
+Casw asw 0 100p
+Bazc azct 0 V = (v(aq) < 0.5 && i(Vai) < 0) ? 1 : ((v(aq) > 0.5) ? 0 : (v(azc) > 0.5 ? 1 : 0))
+Razc azct azc 100
+Cazc azc 0 10p ic=0
+Baql aqlt 0 V = (v(aq) < 0.5 && v(aqh) < 0.2 && v(azc) < 0.5) ? 1 : 0
+Raql aqlt aql 100
+Caql aql 0 30p ic=0
+Vai asw asw2 0
+La asw2 al 6.8e-05 ic=0.6733329714145743
+Radcr al v12 0.135
+Radamp asw v12 100k
+Caout v12 ac 5.41e-05 ic=12.093787575150301
+Raesr ac 0 0.003
+Ra1 v12 afb 453000.0
+Ra2 afb 0 49900.0
+Rra asw ara 453000.0
+Cra ara v12 3.3e-09 ic=0.01
+Crb ara afb 5.6e-11
+Bass 0 ass I = v(vbus) > 6.0 ? 0.00039999999999999996 * min(1, max(0, (1.2 - v(ass)) * 200)) : -v(ass) * 1m
+Cass ass 0 1u ic=1.2
+Baton 0 aton I = v(aq) > 0.5 ? v(vbus) * 2.5 / 100.0 * 1m : -v(aton) / 10
+Caton aton 0 1n ic=0
+Batoff 0 atoff I = v(aq) < 0.5 ? 0.02 * min(1, max(0, (2 - v(atoff)) * 10)) : -v(atoff) / 10
+Catoff atoff 0 1n ic=2
+Balim alimt 0 V = (v(aq) > 0.5 && i(Vai) > 1.25) ? 1 : ((i(Vai) < 0.95) ? 0 : (v(alim) > 0.5 ? 1 : 0))
+Ralim alimt alim 100
+Calim alim 0 10p ic=0
+Baq aqt 0 V = (v(aq) < 0.5 && v(afb) < v(ass) && v(atoff) > 1 && v(alim) < 0.5 && v(vbus) > 6.0) ? 1 : ((v(aton) > 1 || v(alim) > 0.5) ? 0 : (v(aq) > 0.5 ? 1 : 0))
+Raq aqt aq 100
+Caq aq 0 10p ic=0
+* ---- 5 V: TPS62933, 500 kHz, peak current mode
+Bbqh bqht 0 V = v(bq) > 0.5 ? 1 : 0
+Rbqh bqht bqh 100
+Cbqh bqh 0 60p ic=0
+Sbhs v12 bsw bqh 0 SbH
+.model SbH SW(vt=0.5 vh=0.1 ron=0.076 roff=10meg)
+Sbls bsw 0 bql 0 SbL
+.model SbL SW(vt=0.5 vh=0.1 ron=0.032 roff=10meg)
+Db 0 bsw DBODY
+Cbsw bsw 0 100p
+Bbzc bzct 0 V = (v(bq) < 0.5 && i(Vbi) < 0) ? 1 : ((v(bq) > 0.5) ? 0 : (v(bzc) > 0.5 ? 1 : 0))
+Rbzc bzct bzc 100
+Cbzc bzc 0 10p ic=0
+Bbql bqlt 0 V = (v(bq) < 0.5 && v(bqh) < 0.2 && v(bzc) < 0.5) ? 1 : 0
+Rbql bqlt bql 100
+Cbql bql 0 30p ic=0
+Vbi bsw bsw2 0
+Lb bsw2 bl 6.799999999999999e-06 ic=1.5459851880877742
+Rbdcr bl v5 0.054
+Rbdamp bsw v5 100k
+Cbout v5 bc 5.9e-05 ic=5.003921568627451
+Rbesr bc 0 0.003
+Rb1 v5 bfb 53600.0
+Rb2 bfb 0 10200.0
+Bben bent 0 V = (v(v12) > 3.6) ? 1 : ((v(v12) < 3.3) ? 0 : (v(ben) > 0.5 ? 1 : 0))
+Rben bent ben 100
+Cben ben 0 10p ic=1
+Bbss 0 bss I = v(ben) > 0.5 ? 5.5e-06 * min(1, max(0, (1.0 - v(bss)) * 50)) : -v(bss) * 1m
+Cbss bss 0 3.3000000000000004e-08 ic=1.0
+Bbref bref 0 V = min(v(bss), 0.8)
+Bbraw braw 0 V = 85.35707239803469 * (v(bref) - v(bfb)) + v(bint)
+Bbint 0 bint I = v(ben) < 0.5 ? -v(bint) * 1k : (((v(braw) > 4.2 && v(bref) > v(bfb)) || (v(braw) < -0.2 && v(bref) < v(bfb))) ? 0 : 5298785.3151733335 * (v(bref) - v(bfb)))
+Cbint bint 0 1 ic=1.5459851880877742
+Bbctl bctl 0 V = min(max(v(braw), 0.75), 4.2)
+Vbclk bclk 0 pulse(0 1 0 2n 2n 30n 2e-06)
+Bbq bqt 0 V = (v(bclk) > 0.5 && v(ben) > 0.5 && v(braw) > 0 && v(bq) < 0.5 && i(Vbi) < v(bctl)) ? 1 : ((i(Vbi) > v(bctl) || v(ben) < 0.5) ? 0 : (v(bq) > 0.5 ? 1 : 0))
+Rbq bqt bq 100
+Cbq bq 0 10p ic=0
+* ---- 3.3 V: TLV62569, AVERAGED (no switching): a current source that the error amplifier sets
+Rc1 v33 cfb 453000.0
+Rc2 cfb 0 100000.0
+Ccff v33 cfb 6.799999999999999e-12
+Ccout v33 cc 1.87e-05 ic=3.318
+Rcesr cc 0 0.003
+Bcen cent 0 V = (v(v5) > 2.4) ? 1 : ((v(v5) < 2.3) ? 0 : (v(cen) > 0.5 ? 1 : 0))
+Rcen cent cen 100
+Ccen cen 0 10p ic=1
+Bcss 0 css I = v(cen) > 0.5 ? 0.0006666666666666666 * min(1, max(0, (0.6 - v(css)) * 200)) : -v(css) * 10m
+Ccss css 0 1u ic=0.6
+Bcraw craw 0 V = 45.0 * (v(css) - v(cfb)) + v(cint)
+Bcint 0 cint I = v(cen) < 0.5 ? -v(cint) * 1k : (((v(craw) > 3.0 && v(css) > v(cfb)) || (v(craw) < -0.2 && v(css) < v(cfb))) ? 0 : 8482300.164692441 * (v(css) - v(cfb)))
+Ccint cint 0 1 ic=0.1805
+Bci ci 0 V = v(cen) > 0.5 ? min(min(max(v(craw), 0), 3.0), max(0, (v(v5) - v(v33)) / 0.151)) : 0
+Bcil 0 v33 I = v(ci)
+Bcin v5 0 I = v(ci) * min(1, (v(v33) + v(ci) * 0.151) / max(v(v5), 0.5))
+Vi33 ki33 0 PWL(0 0.1805)
+Bl33 v33 0 I = v(ki33) * min(1, max(0, v(v33)) / 3.0)
+Vienc kienc 0 PWL(0 1.22)
+Vimod kimod 0 PWL(0 0.2 0.0005 0.2 0.0055 1.4)
+Bl5 v5 0 I = (v(kienc) + v(kimod)) * min(1, max(0, v(v5)) / 4.5)
+.options reltol=2e-3 abstol=1u vntol=10u method=gear interp
+.control
+set filetype=binary
+tran 2e-08 0.0055 0 2e-08 uic
+write sweep.raw v(vbus) v(v12) v(v5) v(v33) i(Vai) i(Vbi) v(ci) v(aq) v(bq) v(afb) v(ben) v(cen) v(kimod) v(alim)
+.endc
+.end

@@ -1,0 +1,48 @@
+* Lesson 18, old_slow_3: written by run.py, do not edit
+.options method=gear reltol=1e-3
+Vsrc src0 0 PWL(0 0 0.02 5)
+Rsrc src0 src 1m
+Vplug plug 0 PWL(0 1)
+Vv5w v5w 0 PWL(0 1)
+Vwire wire 0 PWL(0 0)
+Bdrv drv 0 V = v(src0) * v(wire)
+S1 src v5f v5w 0 PLUG
+S2 drv runin plug 0 PLUG
+.model PLUG SW(vt=0.5 vh=0.1 ron=1 roff=1g)
+Cfar v5f 0 5.1e-06 ic=0
+Rfar v5f 0 584.795321637427
+Rpd runin 0 10000.0
+Rser runin runf 4700.0
+Dz 0 runf ZEN
+.model ZEN D(bv=5.1 ibv=5m rs=10)
+Cz runf 0 2.27e-10
+Binb inbt 0 V = v(runf) > 0.7*v(v5f) ? 1 : (v(runf) < 0.3*v(v5f) ? 0 : (v(inb) > 0.5 ? 1 : 0))
+Rinb inbt inb 100
+Cinb inb 0 1p ic=0
+Bob obt 0 V = v(v5f) < 2.25 ? 3.3 : (v(inb) > 0.5 ? 3.3 : 0)
+Rob obt outb 1k
+Cob outb 0 2.6689858256445825e-11 ic=0
+Boc oct 0 V = v(v5f) < 2.25 ? 3.3 : 0
+Roc oct farlost 1k
+Coc farlost 0 2.6689858256445825e-11 ic=0
+Bfl flt 0 V = v(farlost) > 1.87 ? 1 : (v(farlost) < 0.84 ? 0 : (v(fl) > 0.5 ? 1 : 0))
+Rfl flt fl 100
+Cfl fl 0 1p ic=0
+Bfo fot 0 V = v(fl) > 0.5 ? 0 : 3.3
+Rfo fot farok 1k
+Cfo farok 0 6.636397188089232e-12 ic=0
+Bga gat 0 V = v(outb) > 2.0 ? 1 : (v(outb) < 0.8 ? 0 : (v(ga) > 0.5 ? 1 : 0))
+Rga gat ga 100
+Cga ga 0 1p ic=0
+Bgb gbt 0 V = v(farok) > 2.0 ? 1 : (v(farok) < 0.8 ? 0 : (v(gb) > 0.5 ? 1 : 0))
+Rgb gbt gb 100
+Cgb gb 0 1p ic=0
+Brun runt 0 V = (v(ga) > 0.5 && v(gb) > 0.5) ? 3.3 : 0
+Rrun runt run 1k
+Crun run 0 5.193702147200268e-12 ic=0
+.control
+tran 2e-07 0.02 0 2e-07 uic
+set filetype=binary
+write old_slow_3.raw v(v5f) v(runf) v(outb) v(farlost) v(run)
+.endc
+.end

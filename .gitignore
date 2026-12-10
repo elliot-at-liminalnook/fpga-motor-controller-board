@@ -14,3 +14,4 @@ docs/reference/vesc6_open_hardware/Published Schematics/V6mk6.pdf
 docs/reference/vesc6_open_hardware/Published Schematics/VESC_6_mk4.pdf
 tools/router/_build/
 docs/datasheets/
+fpga/dual/build/

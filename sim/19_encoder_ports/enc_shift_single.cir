@@ -1,0 +1,21 @@
+* Lesson 19, shift_single: written by run.py, do not edit
+.options method=gear reltol=1e-3
+V33 v33 0 3.3
+Rap v33 ap 4700.0
+Rau v33 an 4700.0
+Ral an 0 4700.0
+Raip ap 0 4000.0
+Rain an 0 4000.0
+Bay ayt 0 V = (v(ap) - v(an)) > 0.2 ? 1 : ((v(ap) - v(an)) < -0.2 ? 0 : (v(ay) > 0.5 ? 1 : 0))
+Ray ayt ay 100
+Cay ay 0 5p ic=0
+Vcm cm 0 PWL(0 0 2e-05 0 2.1000000000000002e-05 0.3734645669291338 4e-05 0.3734645669291338 4.1e-05 0.505275590551181)
+Vlo lo cm 0.4
+Rdp lo ap 1
+Bd d 0 V = v(ap) - v(an)
+.control
+tran 2e-08 6.000000000000001e-05 0 2e-08 uic
+set filetype=binary
+write shift_single.raw v(cm) v(ap) v(an) v(d) v(ay)
+.endc
+.end

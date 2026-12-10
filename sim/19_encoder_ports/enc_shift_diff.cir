@@ -1,0 +1,25 @@
+* Lesson 19, shift_diff: written by run.py, do not edit
+.options method=gear reltol=1e-3
+V33 v33 0 3.3
+Rap v33 ap 4700.0
+Rau v33 an 4700.0
+Ral an 0 4700.0
+Rat ap atc 120.0
+Cat atc an 4.700000000000001e-09 ic=0
+Raip ap 0 17000.0
+Rain an 0 17000.0
+Bay ayt 0 V = (v(ap) - v(an)) > 0.2 ? 1 : ((v(ap) - v(an)) < -0.2 ? 0 : (v(ay) > 0.5 ? 1 : 0))
+Ray ayt ay 100
+Cay ay 0 5p ic=1
+Vcm cm 0 PWL(0 0 2e-05 0 2.1000000000000002e-05 3.5 4e-05 3.5 4.1e-05 -8.5)
+Vhi hi cm 3.5
+Vlo lo cm 1.5
+Rdp hi ap 20.0
+Rdn lo an 20.0
+Bd d 0 V = v(ap) - v(an)
+.control
+tran 2e-08 6.000000000000001e-05 0 2e-08 uic
+set filetype=binary
+write shift_diff.raw v(cm) v(ap) v(an) v(d) v(ay)
+.endc
+.end

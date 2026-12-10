@@ -4,9 +4,13 @@
 The drawing and the two checks are ../channel/schematic.py's own (ERC, and the round trip of KiCad's netlist against
 circuit.py); this file only points them at this board. Read that file for what the checks do and do not cover.
 
-ONE DIFFERENCE, WHILE THE CIRCUIT IS UNFINISHED: circuit.py lists the nets that wait for a block not drawn yet
-(WAITING). An input on one of those has nothing driving it, and ERC says so. Those errors are counted apart and
-printed; any other error fails. When the last block is drawn WAITING is empty and this allowance does nothing.
+ONE DIFFERENCE, FROM WHEN THE CIRCUIT WAS UNFINISHED: circuit.py listed the nets that waited for a block not drawn
+yet (WAITING). An input on one of those had nothing driving it, and ERC said so. Those errors were counted apart and
+printed; any other error failed. Every block is drawn since 2026-12-10: WAITING is empty and this allowance does nothing.
+
+ANOTHER, since 2026-12-10: this board has footprints of its own (dual.pretty/, written by footprints.py), so KiCad's
+table of footprint libraries is written here with both libraries, the channel board's and this one's, and with
+KiCad's own libraries that circuit.py names (the board's rule check compares each part with its library).
 
 Usage: python3 schematic.py        (writes kicad/dual.kicad_sch and out/)
 """
@@ -42,8 +46,8 @@ base.TITLES = {f"{g}{n}": f"MOTOR {n}: {t}" for n in circuit.CHANNELS for g, t i
     ("power", "POWER STAGE"), ("driver", "GATE DRIVER"), ("sense", "CURRENT AMPLIFIERS, FILTERS, CONVERTERS"), ("tripgate", "TRIP GATES"), ("trip", "HARDWARE TRIP AND ENABLE GATES"), ("encoder", "ENCODER PORT AND ITS SUPPLY"))}
 base.TITLES["system"] = "THE BOARD'S OWN: WATCHDOG, MAY-RUN GATE"
 base.TITLES["can"] = "CAN AND THE STOP LINE, ACROSS THE ISOLATOR"
-base.TITLES["supply"] = "SUPPLIES: 12 V, 5 V, 3.3 V"
-base.TITLES["socket"] = "THE FPGA MODULE'S SOCKET AND PROGRAMMING HEADER"
+base.TITLES["supply"] = "SUPPLIES: 12 V, 5 V, 3.3 V. AT THE END: BATTERY ENTRY (LEAD PADS, FUSE, SURGE DIODE; SWITCH AND PLUG ARE ON THE LEAD)"
+base.TITLES["socket"] = "THE FPGA MODULE'S SOCKET, START-UP RESISTORS AND PROGRAMMING HEADER"
 
 WAITING = {f"M{n}_{net}" for n in circuit.CHANNELS for nets in circuit.WAITING.values() for net in nets} | {net for nets in circuit.WAITING_BOARD.values() for net in nets}
 NET_OF = {(ref, pin): net for _, ref, _, _, _, nets, _, _ in circuit.PARTS for pin, net in nets.items()}
@@ -59,10 +63,28 @@ def expected(violation):
 
 base.EXPECTED = expected
 
-if __name__ == "__main__":
+def draw():
     base.draw()
+    (base.KICAD / "fp-lib-table").write_text(
+        '(fp_lib_table\n  (version 7)\n'
+        '  (lib (name "channel")(type "KiCad")(uri "' + base.FP_LIB + '")(options "")(descr "written by board/channel/footprints.py"))\n'
+        '  (lib (name "dual")(type "KiCad")(uri "${KIPRJMOD}/../dual.pretty")(options "")(descr "written by board/dual/footprints.py"))\n'
+        # KiCad's own libraries that circuit.py names (2026-12-10, for the board's rule check: with no table of its
+        # own on this machine, kicad-cli said of 199 parts that their library "is not in the current configuration",
+        # and so compared none of them with its library).
+        + "".join(f'  (lib (name "{lib}")(type "KiCad")(uri "/usr/share/kicad/footprints/{lib}.pretty")(options "")(descr "KiCad\'s own"))\n'
+                  for lib in sorted({fp.split(":")[0] for *_, fp, _, _, _ in circuit.PARTS} - {"channel", "dual"}))
+        + ')\n')
+
+
+if __name__ == "__main__":
+    draw()
     base.check()
     if WAITING:
         print(f"        NOT A WORKING CIRCUIT YET: {len(WAITING)} nets wait for " + ", ".join(sorted(set(circuit.WAITING) | set(circuit.WAITING_BOARD))))
-    print("        NOT A WORKING CIRCUIT YET. Still not drawn: " + "; ".join(circuit.NOT_DRAWN))
+    if circuit.NOT_DRAWN:
+        print("        NOT A WORKING CIRCUIT YET. Still not drawn: " + "; ".join(circuit.NOT_DRAWN))
+    print("        EVERY BLOCK IS DRAWN. NOT A FINISHED DESIGN. Open:")
+    for line in circuit.OPEN:
+        print("          - " + line)
     sys.exit(0 if base.ok else 1)

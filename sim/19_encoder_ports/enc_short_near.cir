@@ -1,0 +1,19 @@
+* Lesson 19, short_near: written by run.py, do not edit
+.options method=gear reltol=1e-3
+C5 v5 c5 5.9e-05 ic=5
+R5 c5 0 3m
+Co out co 9.999999999999999e-06 ic=5
+Ro co 0 3m
+Rs out pin 0.270001
+Vlim lim 0 PWL(0 0 3e-06 0 3.01e-06 1)
+Bsw v5 out I = v(lim) > 0.5 ? min(0.6098991545097415, (v(v5) - v(out)) / 0.085) : (v(v5) - v(out)) / 0.085
+Vsh sh 0 PWL(0 0 1e-6 0 1.0099999999999999e-06 1)
+Ssh pin x sh 0 SH
+.model SH SW(vt=0.5 vh=0.1 ron=0.01 roff=1g)
+Lsh x 0 2e-08 ic=0
+.control
+tran 2e-09 8e-06 0 2e-09 uic
+set filetype=binary
+write short_near.raw v(v5) v(out) i(Lsh)
+.endc
+.end

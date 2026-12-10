@@ -1,0 +1,34 @@
+* Lesson 20, loading_1: written by run.py, do not edit
+.options method=gear reltol=1e-3
+V33 v33 0 PWL(0 0 1m 3.3)
+Binhpu 0 inh I = min(0.00040500000000000003 * v(v33) / 3.3, (v(v33) - v(inh)) / 100)
+Rinh inh 0 1500.0
+Cinh inh 0 1.8e-11 ic=0
+Bfpga_enpu 0 fpga_en I = min(0.00040500000000000003 * v(v33) / 3.3, (v(v33) - v(fpga_en)) / 100)
+Rfpga_en fpga_en 0 1500.0
+Cfpga_en fpga_en 0 1.8e-11 ic=0
+Bkickpu 0 kick I = min(0.00040500000000000003 * v(v33) / 3.3, (v(v33) - v(kick)) / 100)
+Rkick kick 0 1500.0
+Ckick kick 0 1.8e-11 ic=0
+Bdrv_inh drv_inht 0 V = (v(inh) > 0.8) ? v(v33) : 0
+Rdrv_inh drv_inht drv_inh 100
+Cdrv_inh drv_inh 0 10p ic=0
+Bwdt_ok wdt_okt 0 V = (v(kick) > 0.8) ? v(v33) : 0
+Rwdt_ok wdt_okt wdt_ok 100
+Cwdt_ok wdt_ok 0 10p ic=0
+Ben_req en_reqt 0 V = (v(fpga_en) > 0.8) ? v(v33) : 0
+Ren_req en_reqt en_req 100
+Cen_req en_req 0 10p ic=0
+Bsys_ok sys_okt 0 V = (v(wdt_ok) > 0.8) ? v(v33) : 0
+Rsys_ok sys_okt sys_ok 100
+Csys_ok sys_ok 0 10p ic=0
+Ben ent 0 V = (v(en_req) > 0.8 && v(sys_ok) > 0.8) ? v(v33) : 0
+Ren ent en 100
+Cen en 0 10p ic=0
+Rpden en 0 10000.0
+.control
+tran 2e-06 0.004 0 2e-06 uic
+set filetype=binary
+write loading_1.raw v(v33) v(inh) v(fpga_en) v(kick) v(drv_inh) v(en) v(wdt_ok)
+.endc
+.end

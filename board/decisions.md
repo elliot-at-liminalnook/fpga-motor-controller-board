@@ -1147,3 +1147,157 @@ only; none of it is simulated, and there is still no layout. 386 parts and 235 n
   Ruled out: pad stubs in another net's space, space marked and never freed, the search window. Most nets left
   in conflict are walled in by the others where those stand. `tools/router/README.md` has the measurements. So
   the single-channel board is still unrouted and its checks still fail.
+
+## 39. The two-channel schematic's last five items: Claude's choices, for the owner to confirm (2026-12-10)
+
+Every block of `dual/circuit.py` is now drawn: 396 parts, 239 nets. Schematic only. There is no layout, nothing is
+built, and **drawn is not finished**: the open points are listed at the end. The sources for everything below are in
+`datasheet-log.md`, "The two-channel board: the last five". None of these was asked for in so many words; each is
+here so that it can be undone.
+
+a. **The battery fuse is 100 A, not the old board's 50 A.** Bel Fuse 0ACH-K100, 72 V DC, soldered. One channel
+   alone takes 47 A at its corner (`sim/15_limits`), two take about 95 A. **Cost:** a part 12.3 mm long, and Bel
+   asks for 6 oz copper 33 mm wide at this current, which is a layout and a price question. **What it does not
+   do:** warm (60 °C) it is sure of only about 83 A, so two channels held at their 95 A corner are over it; the
+   battery-current limit in the FPGA would have to be set under that, or the fuse question reopened (one fuse per
+   channel needs the bus split in two). And a dead short at a 0.05 Ω battery is 1008 A against the 1000 A it can
+   break.
+
+b. **No switch on the board.** The owner's row says "fuse and a plain switch on the battery lead". No switch that
+   solders to a board breaks 100 A at 50 V DC, so "on the lead" is taken literally: a battery isolator on the
+   cable, the builder's part, not chosen here. **Cost:** the board is live whenever the battery is joined.
+
+c. **No connector on the board either: the leads are soldered to two pads.** The connector looked at, Amass's
+   XT90PW-M, is rated 45 A by its maker, under half of the 95 A. The plug goes on the lead, with the switch.
+   **Cost:** the board cannot be unplugged at its own edge; and plugging a battery into empty capacitors sparks
+   (up to about 1000 A for an instant), which wears any plug. An anti-spark plug or a pre-charge resistor answers
+   that: not chosen, an owner's decision.
+
+d. **Still no protection against a reversed battery** (36 g). It would destroy the board. A keyed plug on the lead
+   is the only protection. Kept: a surge diode across the bus (Vishay SMBJ58A), as the old board's.
+
+e. **The 17 pull-downs on lines the module drives went from 4.7 kΩ and 10 kΩ to 1.5 kΩ.** This FPGA pulls every pin
+   up while it loads, by up to 400 µA (Gowin). Against that the old values did not hold a line low: the switch
+   commands would have sat at 1.9 V, neither high nor low, until the FPGA had loaded. The watchdog and the enable gates
+   hold the gate driver off through that time, except that a floating kick line can give one pulse of about 1 ms;
+   so this was a second line of defence that was not there. **Cost:**
+   2.2 mA from the module for each line it drives high; the 3.3 V sum went from 143 to 180 mA, the 12 V rail from
+   751 to 765 mA of 1 A.
+
+f. **Two encoder signals of motor 1 moved to other module pins** (M1_ENC_A to J2 7, M1_ENC_Z to J2 9). Gowin's pin
+   list gives their old pins a second job in a loading mode this module does not use; the board's own rule is to
+   keep off such pins. **Cost:** two rows of the table for the FPGA's constraint file changed. Could be undone.
+
+g. **Start-up resistors: 4.7 kΩ each.** READY and DONE pulled up (Gowin says a pull-up is required; it draws 1 kΩ,
+   Sipeed's own base board uses 49.9 kΩ), TCK pulled down (Gowin's value), TMS pulled up (so that the FPGA's second
+   programming mode stays quiet). They go to the module's own 3.3 V output, as does the programming header's
+   reference pin. RECONFIG is left open: no reload button.
+
+h. **CAN's two wrong-plug diodes come from other makers** than the old board's, because those makers' sites refuse
+   downloads: onsemi BZX84C5V1LT1G and Vishay SMBJ5.0A. Same values. **Not proven:** that the Zener leaves a 5 V
+   stop signal high enough (its datasheet gives nothing below 1 mA). If it did not, the board would read "stop":
+   safe, but it would not run.
+
+i. **The module's current stays an allowance** (200 mA at 5 V). The task was to replace it with a sourced worst
+   case. That cannot be done from published documents: Sipeed gives none and Gowin gives only the standing current
+   (about 45 mW). The check now shows the room instead: 680 mA, 3.4 times the allowance, before the 12 V regulator
+   is at its rating. It needs a measurement.
+
+j. **The battery entry's parts are in the group "supply"** in `circuit.py`, not a group of their own, because
+   `sim/14_closed_loop/netlist.py` stops at any part it has no model for outside the groups it leaves out, and
+   `sim/` was not this work's to change. One line there ("entry" in its list) would let them have their own group.
+
+k. **A new file, `dual/compare_module.py`,** repeats the comparison of the pin table and the socket placement with
+   Sipeed's own KiCad file. That file is out of git; without it the check prints SKIPPED, not a pass.
+
+**For the FPGA side, not done here:** the module's oscillator is 50 MHz on ball E2; `dual_top.v` expects 36 MHz.
+**For the simulations, not re-run here:** `sim/17_supplies` reads the load sum from `circuit.py`, which changed.
+
+**Open, in one place:** the module's current (measure); the fuse against 95 A warm; switch, plug and pre-charge on
+the lead; reversed battery; the module can be plugged in half a turn round (the layout needs a marked outline);
+the Zener's high level; 36 against 50 MHz.
+
+## 40. The two-channel schematic after its first four block simulations: Claude's choices, for the owner to confirm (2026-12-10)
+
+Lessons 17 to 20 (`sim/17_supplies`, `sim/18_can`, `sim/19_encoder_ports`, `sim/20_module_socket`) simulated the
+blocks that had only been drawn. Three of them left checks failing on purpose: six in all. The circuit was then
+changed, not the checks. `dual/circuit.py` is now 407 parts and 247 nets (was 396 and 239). Schematic only: no
+layout, nothing built. The sources are in `datasheet-log.md`, "The two-channel board: the fixes after lessons 17 to
+20". Each row: the choice, why, and the alternative. Each is here so that it can be undone.
+
+a. **The 12 V regulator's coil is a Bourns SRR1208-680YL** (68 µH, saturates at 2.6 A; was an SRN8040TA-680M,
+   1.75 A). **Why:** the regulator's own current limit may be as high as 1.75 A and TI asks for a coil "well above"
+   it; the old one was exactly at it. The new one is 1.49 times above. **Cost:** 12.7 mm square and 8.5 mm tall
+   against 8 mm square and 4 mm: about 97 mm² more board, the tallest part of the supplies, and a footprint of
+   the board's own. **Not proven:** 2.6 A is the maker's typical figure. **Alternative:** Bourns SRR1260-680M
+   (2.10 A, 1.2 times) is the same size and gives less room; a regulator with a lower limit would be a new block.
+
+b. **The stop line crosses the isolator upside down.** A Schmitt inverter on the cable's side (the SN74LVC1G14
+   that was on the battery side, same reference) and a NOR gate on the battery side (SN74LVC1G02 in place of the
+   AND gate, same reference and footprint). **Why:** with the cable's 5 V between 1.7 and 2.25 V the isolator's
+   outputs are "undetermined", and the old gates could read "run" for 0.8 ms after the cable was pulled and for
+   2.2 ms of a slow rise. Now "run" needs the isolator to hold two outputs low, which it does only with power.
+   **Cost:** no part more; the net RUN and its sense are unchanged, so nothing changes for the FPGA or for
+   `sim/14_closed_loop`. **Not covered:** an isolator output that goes low by itself in that band. **Alternative:**
+   a supply supervisor chip on the far side that holds everything off below 4 V: one more part, not read.
+
+c. **The stop wire's Zener is replaced by a diode up to the far side's 5 V (onsemi BAS16L), the series resistor
+   goes from 4.7 to 10 kΩ, and a 2.7 kΩ bleed resistor loads the far side's 5 V.** **Why:** the Zener could hold a
+   good "run" signal at the very level the isolator needed, so a board might not start. The diode carries a wrong
+   plug's current into the rail, and the bleed resistor takes more than 24 V can bring through 10 kΩ (2.0 against
+   1.9 mA), so the rail stays under the chips' 6 V. The bleed resistor is also why a stop wire held high cannot
+   keep the far side alive when the cable's 5 V wire breaks (1.17 V at most, under 1.7 V): the board stops within
+   about 20 ms at the worst. **Cost:** one 0603 resistor more, and 1.9 mA from the cable's 5 V all the time.
+   **This departs from lesson 18's proposal** (a Schottky diode, 4.7 kΩ kept): a silicon diode's leakage when hot
+   is stated and small, and with 4.7 kΩ the bleed resistor would have had to take 4 mA. **To know:** the other
+   end must drive the stop wire to the cable's 5 V, not to 3.3 V; and 24 V on the stop wire with the cable's 5 V
+   absent powers the far side and reads "run". **Alternative:** a 3.3 V regulator and Zener on the far side;
+   more parts.
+
+d. **Each encoder pair's 120 Ω has a 4.7 nF capacitor in series.** **Why:** with nothing plugged in and the
+   jumpers made, the plain 120 Ω left 28 mV between the receiver's inputs, where it needs 200 mV: three signals
+   that could be anything. With the capacitor no steady current runs in the 120 Ω and the same bias resistors
+   give 478 mV at the worst. **Cost:** six 0603 capacitors, no current. **This departs from lesson 19's
+   proposal** (a stiffer bias, 330 Ω and 680 Ω over 680 Ω): that gives 251 mV, only just enough, for 4.5 mA a pair,
+   and an open-collector encoder would have to sink 10 mA. **Alternative:** a receiver whose fail-safe covers
+   joined wires; its maker's site refused the datasheet, so it could not be read.
+
+e. **0.27 Ω between each encoder supply switch and its connector** (Bourns CRL1206, 0.5 W). **Why:** a dead short
+   at the connector's pins could take the board's 5 V rail to 3.5 V for the 2 µs the switch needs, under the
+   module's 3.6 V. Now 4.67 V. **Cost:** two 1206 resistors; the encoder gets 18 mV less at 50 mA and 223 mV less
+   at the limit (4.78 V left of an exact 5 V). **Not proven:** that the resistor survives that 2 µs pulse; its
+   datasheet gives no pulse curve. **Alternative:** more capacitance on the 5 V rail (about 300 µF for the same
+   dip), or a ferrite bead, whose behaviour at 14 A is not in any datasheet read.
+
+f. **Protection diodes on the encoder connector's thermistor and 5 V pins; none on its six signal wires.** One
+   TI TPD4E1U06 a port (the old board's part), two of its four diodes used, two tied to ground. **Why none on
+   A, B, Z:** the receiver's own pins are rated by its maker for static discharge (±8 kV contact, ±15 kV air, to
+   the usual test), and its inputs must swing ±7 V with a shifted ground; a diode that allows that (TI TPD2E007
+   was read) conducts only from 14 V, which is the receiver's own limit, so it adds little, and it would add
+   15 pF a wire and three parts a port. **Cost of what was added:** two SOT-23-6 parts. **For the owner:** if
+   the encoder cable is long or leaves an enclosure, say so and this row is reopened.
+
+g. **A comment corrected, nothing else:** Gowin does state which pull-up strength this FPGA uses while loading
+   ("Medium", 150 µA at most; UG987 section 3.3.1). `circuit.py` had said it did not. The sum keeps 400 µA and the
+   pull-downs stay 1.5 kΩ.
+
+h. **`circuit.LOADS` is unchanged.** Nothing new draws from the board's 12, 5 or 3.3 V beyond rounding: the NOR
+   gate replaces the AND gate (10 µA each), the inverter and the bleed resistor are on the cable's 5 V, the
+   capacitors and diodes draw nothing steady, and the 0.27 Ω is in series with a load already counted at its
+   limit.
+
+i. **Reference designators.** No existing part was renamed. New parts are at the end of their groups' numbering:
+   C156 to C161, R143 to R145, U56, U57. Six existing references kept their place and changed their part or
+   value: L1, U54 (same chip, now on the far side), U55 (now the NOR gate), D2 (now the diode), R103 (now 10 kΩ),
+   and the two decoupling capacitors C154 (now on the far side's 5 V) and C155.
+
+**The checks.** Lessons 17 to 20 pass: 32, 21, 20 and 18 lines. Lessons 18 and 19 were changed to model the new
+circuit; no tolerance was loosened, and each keeps the old circuit as a planted case that must still fail (their
+READMEs say exactly what changed). `dual/check.py` gained the stop line's nine cases (far side powered, in the
+band, unpowered; wire high, low, open), the wrong-plug sums and a part 12 for the encoder ports. KiCad's ERC: no
+errors.
+
+**Open, in one place:** the coil's saturation is a typical figure; the 0.27 Ω resistor's pulse rating; the
+isolator's band read to the letter; a 24 V wrong plug with no 5 V reads "run"; the stop wire needs 5 V drive;
+no diode on the encoder's signal wires (f).
+

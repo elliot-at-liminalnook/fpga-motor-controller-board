@@ -1,0 +1,34 @@
+* Lesson 18, bus_none: written by run.py, do not edit
+.options method=gear reltol=1e-3
+Vtxd txd 0 PWL(0 1 2e-07 1 2.05e-07 0 2.2e-06 0 2.205e-06 1)
+Bdom domt 0 V = v(txd) < 0.5 ? 1 : 0
+Rdom domt dom 100
+Cdom dom 0 10p ic=0
+Vmid mid 0 2.5
+Vh vh 0 4.599999999999998
+Vl vl 0 0.4000000000000017
+Sh vh h1 dom 0 DRV
+Sl vl l1 dom 0 DRV
+.model DRV SW(vt=0.5 vh=0.1 ron=44.99999999999994 roff=1g)
+Rh1i h1 mid 45000.0
+Rl1i l1 mid 45000.0
+Rh1d h1 l1 90000.0
+Ch1 h1 0 2.4999999999999998e-11
+Cl1 l1 0 2.4999999999999998e-11
+Ch1d h1 l1 1e-11
+Rh2i h2 mid 45000.0
+Rl2i l2 mid 45000.0
+Rh2d h2 l2 90000.0
+Ch2 h2 0 2.4999999999999998e-11
+Cl2 l2 0 2.4999999999999998e-11
+Ch2d h2 l2 1e-11
+T1 h1 l1 h2 l2 Z0=120.0 TD=2.5e-08
+Bd1 d1 0 V = v(h1) - v(l1)
+Bd2 d2 0 V = v(h2) - v(l2)
+.ic v(h1)=2.5 v(l1)=2.5 v(h2)=2.5 v(l2)=2.5
+.control
+tran 5e-10 4e-05 0 5e-10 uic
+set filetype=binary
+write bus_none.raw v(txd) v(h1) v(l1) v(d1) v(d2)
+.endc
+.end

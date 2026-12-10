@@ -8,20 +8,22 @@ in [features.md](features.md); choices made without asking are in
 
 Updated 2026-12-09: the audit fixes of 2026-12-06, and where the board file stands. Before that, on 2026-11-30: Infineon MOSFETs, and the board figures below from layout run 8. Before that, on 2026-11-29: every remaining feature is on the board, and the FPGA is an ECP5 (decisions.md, 33). Before that, on 2026-11-28: the channel's own FPGA, on the battery side, with CAN FD across one isolator, and a USB-C socket that powers the logic and writes the FPGA's flash.
 
-## The two-channel board (2026-12-09)
+## The two-channel board (2026-12-10)
 
 A second, smaller design was started on 2026-12-09: two motor channels and a plug-in FPGA module
-([features.md](features.md), "How far the cut-down board is drawn"). **It is a partial schematic and a simulation.
-It has no layout.**
+([features.md](features.md), "How far the cut-down board is drawn"). **Every block of its schematic is drawn
+since 2026-12-10, and most of it is simulated. It has no layout, and drawn is not finished: see "Open".**
 
 | | |
 |---|---|
-| Drawn | each channel's bridges, driver, sensing, trip and enable gates; the watchdog; CAN and the stop line; an encoder port per channel; the 12, 5 and 3.3 V supplies; the module's socket. 386 parts, 235 nets |
-| Not drawn | the battery entry; the module's start-up resistors; the socket's footprint and which pad is pin 1; CAN's two protection diodes; the FPGA's clock (`dual/circuit.py`, NOT_DRAWN) |
-| Checked by | `dual/check.py`: rule check, round trip, both channels alike, no shared nets, the supplies' load sum, the socket's pins, the stop line's four cases |
-| Simulated | `sim/14_closed_loop`: the FPGA's own code controls two motors through this circuit. It found five faults, all fixed. `sim/15_limits`: 76 A held, 2.0 kW a channel at 50.4 V. `sim/16_identify`: it measures five made-up motors and then controls them. Those two found sixteen more faults, all in the FPGA's code, all fixed |
+| Drawn | each channel's bridges, driver, sensing, trip and enable gates; the watchdog; CAN and the stop line (sent across the isolator upside down since 2026-12-10, with a clamp diode, a bleed resistor and a surge diode against a wrong plug); an encoder port per channel, with a series resistor and protection diodes on its supply; the 12, 5 and 3.3 V supplies; the module's socket with its start-up resistors; the battery entry (lead pads, 100 A fuse, surge diode). 407 parts, 247 nets (396 and 239 before the fixes of [decisions.md](decisions.md), 40) |
+| Not drawn | nothing (`dual/circuit.py`, NOT_DRAWN is empty). The battery switch and plug are on the lead, off the board |
+| Open | the module's current is an allowance, to be measured; the fuse is sure of 83 A warm, under the 95 A two channels take at their corner; nothing protects against a reversed battery; the module can be plugged in half a turn round; the 12 V coil's saturation current is a typical figure; the encoder supply's 0.27 Ω resistor has no pulse rating; the isolator between 1.7 and 2.25 V is safe only if "undetermined" means "follows or gives its default"; a 24 V wrong plug on the stop wire with no 5 V reads "run"; no protection diode on the encoder's six signal wires; the FPGA design expects 36 MHz and the module gives 50 MHz (`dual/circuit.py`, OPEN) |
+| Checked by | `dual/check.py`: rule check, round trip, both channels alike, no shared nets, the supplies' load sum, the socket's pins and start-up resistors, the stop line's nine cases (far side powered, in the isolator's undetermined band, unpowered; wire high, low, open) and its wrong-plug sums, the encoder ports' idle level and short-circuit dip, the board's own footprints against the makers' figures, the battery entry's sums, the pull-downs against the FPGA's own pull-up, the pin table and socket placement against Sipeed's own KiCad file (skipped, and said so, when that file is absent: it is out of git). 55 lines pass; 3 more are printed as OPEN |
+| Module | pin table compared with Sipeed's own schematic, all 120 pins agree. Two encoder signals moved to J2 7 and J2 9 (the constraint table in `dual/circuit.py` changed in two rows). Socket placement is written there as a constraint for the layout; no check covers it yet |
+| Simulated | `sim/14_closed_loop`: the FPGA's own code controls two motors through this circuit. It found five faults, all fixed. `sim/15_limits`: 76 A held, 2.0 kW a channel at 50.4 V. `sim/16_identify`: it measures five made-up motors and then controls them. Those two found sixteen more faults, all in the FPGA's code, all fixed. **The blocks, since 2026-12-10:** `sim/17_supplies` (the three rails: start-up, ripple, load step, how much the module may draw), `sim/18_can` (bus levels and timing, the stop line), `sim/19_encoder_ports` (levels, speed, ground shift, a short on the 5 V), `sim/20_module_socket` (every signal's level at its chip, the lines while the FPGA loads, the converters' link timing). They found six failing checks in the circuit and one wrong comment; the circuit was changed and all four pass (32, 21, 20 and 18 lines). Lessons 17 to 20 are block simulations beside lesson 14, not part of it: lesson 14's netlist still leaves these blocks out |
 | FPGA code | `fpga/dual/rtl`. Run as logic only. **Fits by yosys's count**: 98 % of the GW5A-25's logic by `fpga/dual/fit.py`, was about 130 %. Not placed or routed; timing unknown. New: battery current limits, field weakening |
-| Choices made without asking | [decisions.md](decisions.md), 36, 37 and 38 |
+| Choices made without asking | [decisions.md](decisions.md), 36, 37, 38, 39 and 40 |
 
 The rest of this file is about the single-channel board.
 

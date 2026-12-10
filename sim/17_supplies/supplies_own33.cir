@@ -1,0 +1,51 @@
+* lesson 17, run own33: written by run.py. Behavioural models: see run.py's first lines.
+.model DBODY D(is=1n n=1.5 rs=0.05)
+Vin v5 0 5
+* ---- 3.3 V: TLV62569, peak current with an adaptive off-time
+Bcqh cqht 0 V = v(cq) > 0.5 ? 1 : 0
+Rcqh cqht cqh 100
+Ccqh cqh 0 60p ic=0
+Schs v5 csw cqh 0 ScH
+.model ScH SW(vt=0.5 vh=0.1 ron=0.1 roff=10meg)
+Scls csw 0 cql 0 ScL
+.model ScL SW(vt=0.5 vh=0.1 ron=0.06 roff=10meg)
+Dc 0 csw DBODY
+Ccsw csw 0 100p
+Bczc czct 0 V = (v(cq) < 0.5 && i(Vci) < 0) ? 1 : ((v(cq) > 0.5) ? 0 : (v(czc) > 0.5 ? 1 : 0))
+Rczc czct czc 100
+Cczc czc 0 10p ic=0
+Bcql cqlt 0 V = (v(cq) < 0.5 && v(cqh) < 0.2 && v(czc) < 0.5) ? 1 : 0
+Rcql cqlt cql 100
+Ccql cql 0 30p ic=0
+Vci csw csw2 0
+Lc csw2 cl 2.2e-06 ic=0.1305
+Rcdcr cl v33 0.051
+Rcdamp csw v33 100k
+Ccout v33 cc 1.87e-05 ic=3.318
+Rcesr cc 0 0.003
+Rc1 v33 cfb 453000.0
+Rc2 cfb 0 100000.0
+Ccff v33 cfb 6.799999999999999e-12
+Bcen cent 0 V = (v(v5) > 2.4) ? 1 : ((v(v5) < 2.3) ? 0 : (v(cen) > 0.5 ? 1 : 0))
+Rcen cent cen 100
+Ccen cen 0 10p ic=1
+Bcss 0 css I = v(cen) > 0.5 ? 0.0006666666666666666 * min(1, max(0, (0.6 - v(css)) * 200)) : -v(css) * 10m
+Ccss css 0 1u ic=0.6
+Bcraw craw 0 V = 45.0 * (v(css) - v(cfb)) + v(cint)
+Bcint 0 cint I = v(cen) < 0.5 ? -v(cint) * 1k : (((v(craw) > 3.0 && v(css) > v(cfb)) || (v(craw) < -0.2 && v(css) < v(cfb))) ? 0 : 8482300.164692441 * (v(css) - v(cfb)))
+Ccint cint 0 1 ic=0.1305
+Bcctl cctl 0 V = min(max(v(craw), 0.6), 3.0)
+Bctoff 0 ctoff I = v(cq) < 0.5 ? 1n * 1500000.0 / max(0.02, 1 - v(v33) / max(v(v5), 0.1)) * min(1, max(0, (2 - v(ctoff)) * 10)) : -v(ctoff) / 10
+Cctoff ctoff 0 1n ic=2
+Bcq cqt 0 V = (v(cen) > 0.5 && v(ctoff) > 1 && v(craw) > 0 && v(cq) < 0.5 && i(Vci) < v(cctl)) ? 1 : ((i(Vci) > v(cctl) || v(cen) < 0.5) ? 0 : (v(cq) > 0.5 ? 1 : 0))
+Rcq cqt cq 100
+Ccq cq 0 10p ic=0
+Vk k 0 PWL(0 0.1305 0.0004 0.1305 0.0004012 0.1805)
+Bl v33 0 I = v(k)
+.options reltol=2e-3 abstol=1u vntol=10u method=gear interp
+.control
+set filetype=binary
+tran 5e-09 0.0008 0 5e-09 uic
+write own33.raw v(v33) i(Vci) v(cq)
+.endc
+.end

@@ -1,0 +1,155 @@
+# Lesson 19: the encoder ports
+
+**What to take away:** the encoder ports read differential and
+single-ended encoders correctly, and a differential encoder of 2048
+lines is fast enough for all five motors of lesson 16. Two things were
+not right as first drawn. With no encoder plugged in and the jumpers as
+the factory leaves them, the receiver's inputs were undefined. And a
+dead short right at the connector could pull the 5 V rail under the
+module's minimum for a few microseconds. Both were changed in
+`board/dual/circuit.py` on 2026-12-10. Every check now passes (20 PASS),
+and the old circuit is kept in the script as two planted cases that must
+still show their faults.
+
+Run it with `python3 run.py`. It takes a few seconds and ends with
+exit code 0.
+
+## The idea
+
+An **encoder** reports the rotor's position with two square waves a
+quarter step apart (A and B) and one pulse a turn (Z).
+
+- A **differential** encoder drives two wires for each signal, one up
+  while the other goes down. The receiver looks only at the difference,
+  so noise that lands on both wires cancels. A 120 Ω resistor across
+  the pair (through a solder jumper) stops the edges bouncing. It has a
+  4.7 nF capacitor in series: an edge sees the 120 Ω, a steady level
+  sees nothing (this is called **AC termination**).
+- A **single-ended** encoder drives one wire. A **TTL** output drives
+  it both ways. An **open-collector** output only pulls it down, and a
+  **pull-up** resistor on the board brings it back. For these the
+  jumper is cut, and the other input sits at half the supply.
+
+The receiver (AM26LV32E) reads "high" when the + wire is 0.2 V above
+the − wire, "low" when it is 0.2 V below, and promises nothing between.
+
+## There is no RC filter
+
+The task for this lesson asked for the corner frequency of the input
+filter. circuit.py draws no capacitor from any encoder wire to ground,
+so there is none. (The 4.7 nF sits across the pair in series with the
+120 Ω, behind the jumper; with the jumper cut it is out of circuit.)
+What limits speed is:
+
+- **differential:** the FPGA's 36 MHz clock (each quarter step must
+  last one clock) and the receiver's 6 ns skew: about 6 MHz, by hand;
+- **open-collector:** the 4.7 kΩ pull-up against the cable's
+  capacitance. With 200 pF (2 m, an allowance) each rising edge is
+  0.77 µs late, by hand and simulated. That gives 314 kHz.
+
+For a 2048-line encoder at each motor's no-load speed on 50.4 V:
+
+| motor | rpm | signal | differential | open-collector, 2 m |
+|---|---|---|---|---|
+| 5065 outrunner | 13 608 | 464 kHz | yes | **no** (1382 lines at most) |
+| 6374 outrunner | 8 568 | 292 kHz | yes | yes, just |
+| wheel hub motor | 834 | 28 kHz | yes | yes |
+| flat robot-joint motor | 5 040 | 172 kHz | yes | yes |
+| small servo motor | 6 947 | 237 kHz | yes | yes |
+
+This is a limit to know when the encoder is chosen, not a fault. The
+2048 lines are the FPGA's placeholder; no encoder is chosen.
+
+## What else it shows
+
+- **Levels, jumper cut.** TTL low (0.4 V) reads low, TTL high (2.4 V)
+  and a 5 V output read high, an absent encoder reads high. All with
+  the receiver's inputs at their lowest resistance.
+- **Nothing plugged in, jumper made or cut:** 1.65 V between the wires,
+  0.48 V with the receiver's inputs at their lowest resistance. HIGH on
+  A, B and Z. Steady, but the FPGA cannot tell it from an encoder
+  standing still.
+- **An encoder unplugged while it holds a pair low:** the capacitor lets
+  go through the bias resistors and the pair reads high 31 µs later, in
+  one step.
+- **Ground shift.** A differential encoder's ground may move from
+  −8.5 V to +3.5 V against the board's with no effect (for the driver
+  assumed). Just after an edge 1.5 V is left between the wires; once the
+  capacitor has charged, 1.96 V. A single-ended TTL encoder is only surely read right up to
+  0.44 V of shift: it needs a short cable and a good ground.
+- **Supply limit.** 47.5 kΩ gives 499 to 610 mA, as circuit.py counts.
+- **A short at the encoder**, 2 m of cable away: the 5 V rail dips
+  about 0.11 V. It holds.
+- **A dead short at the connector's pins:** the 5 V rail dips 0.33 V,
+  to 4.67 V. The module wants 3.6 V.
+
+## What it found, and what was changed
+
+Each was seen as a failed check first (run of 2026-12-10, before the
+change: 14 PASS, 2 FAIL).
+
+1. **Nothing plugged in, jumpers made: the inputs were undefined.** The
+   bias resistors put only 28 mV across the plain 120 Ω (15 mV at
+   worst). The receiver needs 200 mV. Its "fail-safe" is promised for
+   open inputs only, and inputs joined by 120 Ω are not open. A board
+   running a motor without an encoder, jumpers untouched, gave the FPGA
+   three signals that could be anything. **Changed:** a 4.7 nF capacitor
+   in series with each 120 Ω. No steady current runs in the 120 Ω any
+   more, so the bias resistors, unchanged, hold the pair 0.48 V apart at
+   the worst. **Cost:** three 0603 capacitors a port, six in all; no
+   current. A slow differential signal is no longer loaded by the 120 Ω
+   between edges, which is in its favour. **Not taken:** the stronger
+   bias proposed here (330 Ω, 680 Ω over 680 Ω) gives 251 mV, only just
+   enough, for 4.5 mA a pair, and an open-collector encoder would have
+   to sink 10 mA. A receiver whose fail-safe covers joined wires could
+   not be read: its maker's site refuses downloads.
+2. **A dead short at the connector's pins.** The supply switch (TPS2553)
+   takes 2 µs, typical, to answer a short, and its datasheet gives no
+   figure for the current in that time. Read pessimistically, only its
+   85 mΩ stood between the 5 V rail and the short: the rail fell 1.5 V,
+   to 3.5 V, under the module's 3.6 V. **Changed:** 0.27 Ω (Bourns
+   CRL1206, 0.5 W) between each switch's output, with its 10 µF, and
+   pin 1 of its connector. The dip is now 0.33 V simulated (0.30 V by
+   hand). **Cost:** two 1206 resistors; the encoder's supply is lower by
+   18 mV at 50 mA and by 223 mV at the most the limit lets through, which
+   leaves 4.78 V of an exact 5 V; 100 mW in the resistor during a long
+   short. **Not proven:** that the resistor survives the 2 µs pulse
+   (about 14 A, 53 W for 2 µs, 0.1 mJ): its datasheet gives no pulse
+   curve.
+
+After the change: 20 PASS, 0 FAIL. **The script was changed with the
+circuit, and no tolerance was loosened.** Three things to know:
+
+- The levels run is now long enough for the capacitors to settle, and
+  the hand sum for a steady level leaves the 120 Ω out (it carries
+  nothing). Still within 1 %.
+- The ground-shift line compares the settled voltage with a hand sum
+  for the settled state, within the same 8 %, and also asks that the
+  voltage never falls under the old figure, 1.5 V.
+- The dead-short hand sum is new. The port's 10 µF now sits between the
+  two resistances and gives its charge first, so the plain one-capacitor
+  sum (0.46 V) is a ceiling, not an estimate. The hand figure is the
+  exact answer for two capacitors and two resistors, 0.30 V, and the
+  simulation must agree within the same 25 % as before and stay under
+  the ceiling.
+
+The old pair and the old port are run beside the new ones; those two
+lines pass only while the old circuit still fails.
+
+## What this does not cover
+
+- Static discharge. Nothing of it is simulated. By decision
+  (`board/decisions.md`, 40 f) the six encoder wires of a port rely on
+  the receiver's own rating; the thermistor pin and the 5 V pin have a
+  diode pack since 2026-12-10.
+- The 0.27 Ω resistor in the 2 µs pulse of a dead short (see above).
+- Two wires of one pair shorted together: the receiver's output is then
+  undefined, as before.
+- Radio noise, the encoder's own rise times, the Z pulse's width.
+- A real cable's ringing: the cable is a capacitor here.
+- The differential speed limit is by hand only.
+- The encoder itself: none is chosen, so its output levels, the cable
+  and the driver are allowances, named in `run.py`.
+- Heat in the supply switch during a long short.
+- The FPGA is not told when a port is in its limit (the switch's FAULT
+  pin is left open).

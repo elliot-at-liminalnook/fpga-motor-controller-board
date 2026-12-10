@@ -1,0 +1,48 @@
+* Lesson 18, plug24_with5: written by run.py, do not edit
+.options method=gear reltol=1e-3
+Vsrc src0 0 PWL(0 5.5)
+Dsrc src0 src ONEWAY
+.model ONEWAY D(n=0.01)
+Vplug plug 0 PWL(0 1)
+Vv5w v5w 0 PWL(0 1)
+Vdrv drv 0 PWL(0 5.5 0.001 5.5 0.001001 24.0)
+S1 src v5f v5w 0 PLUG
+S2 drv runin plug 0 PLUG
+.model PLUG SW(vt=0.5 vh=0.1 ron=1 roff=1g)
+Cfar v5f 0 5.1e-06 ic=5.5
+Rpd runin 0 10000.0
+Rser runin runf 10000.0
+Dc runf v5f BAS
+.model BAS D(is=7.813707376518093e-09 n=2.3507143810730815)
+Cin runf 0 6.5e-12
+Rbleed v5f 0 2700.0
+Binv invt 0 V = v(runf) > 0.6088888888888889*v(v5f) ? 1 : (v(runf) < 0.3133333333333333*v(v5f) ? 0 : (v(inv) > 0.5 ? 1 : 0))
+Rinv invt inv 100
+Cinv inv 0 1p ic=0
+Bsf sft 0 V = (v(v5f) > 1.65 && v(inv) < 0.5) ? v(v5f) : 0
+Rsf sft stopf 1k
+Csf stopf 0 6.347858179911439e-12 ic=0
+Binb inbt 0 V = v(stopf) > 0.7*v(v5f) ? 1 : (v(stopf) < 0.3*v(v5f) ? 0 : (v(inb) > 0.5 ? 1 : 0))
+Rinb inbt inb 100
+Cinb inb 0 1p ic=0
+Bob obt 0 V = v(v5f) < 2.0 ? 3.3 : (v(inb) > 0.5 ? 3.3 : 0)
+Rob obt outb 1k
+Cob outb 0 2.6689858256445825e-11 ic=3.3
+Boc oct 0 V = v(v5f) < 2.0 ? 3.3 : 0
+Roc oct farlost 1k
+Coc farlost 0 2.6689858256445825e-11 ic=0
+Bga gat 0 V = v(outb) > 2.0 ? 1 : (v(outb) < 0.8 ? 0 : (v(ga) > 0.5 ? 1 : 0))
+Rga gat ga 100
+Cga ga 0 1p ic=0
+Bgb gbt 0 V = v(farlost) > 2.0 ? 1 : (v(farlost) < 0.8 ? 0 : (v(gb) > 0.5 ? 1 : 0))
+Rgb gbt gb 100
+Cgb gb 0 1p ic=0
+Brun runt 0 V = (v(ga) < 0.5 && v(gb) < 0.5) ? 3.3 : 0
+Rrun runt run 1k
+Crun run 0 5.193702147200268e-12 ic=0
+.control
+tran 2e-07 0.004 0 2e-07 uic
+set filetype=binary
+write plug24_with5.raw v(v5f) v(runf) v(outb) v(farlost) v(run)
+.endc
+.end

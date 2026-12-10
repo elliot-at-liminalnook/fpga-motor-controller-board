@@ -1,0 +1,109 @@
+(footprint "BelFuse_0ACH_12.3x4.5mm"
+	(version 20241229)
+	(generator "board/dual/footprints.py")
+	(layer "F.Cu")
+	(descr "Bel Fuse 0ACH brick fuse, 12.3 x 4.5 x 4.5 mm. Land: Bel Fuse Type 0ACH datasheet (Rev. Apr2023) page 3, recommended pad layout. Written by board/dual/footprints.py")
+	(property "Reference" "REF**"
+		(at 0 -4.15 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "BelFuse_0ACH_12.3x4.5mm"
+		(at 0 4.15 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -6.15 -2.25)
+		(end 6.15 -2.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 6.15 -2.25)
+		(end 6.15 2.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 6.15 2.25)
+		(end -6.15 2.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -6.15 2.25)
+		(end -6.15 -2.25)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -7.15 -3.15)
+		(end 7.15 -3.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 7.15 -3.15)
+		(end 7.15 3.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 7.15 3.15)
+		(end -7.15 3.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -7.15 3.15)
+		(end -7.15 -3.15)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(pad "1" smd rect
+		(at -4.55 0)
+		(size 4.7 5.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2" smd rect
+		(at 4.55 0)
+		(size 4.7 5.8)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+)
