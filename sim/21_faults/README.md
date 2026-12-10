@@ -25,7 +25,8 @@ checks (of fifty) are left failing on purpose, one or more for each:
 figure against one worked out by hand. `scenarios.py` says what is done in
 each case. `faults.png` is the picture.
 
-    python3 sim/21_faults/run.py        # about five minutes on 16 cores
+    python3 sim/21_faults/run.py        # five to eight minutes on 16 free cores; 11 were measured with the machine busy
+    FAULTS_REUSE=1 python3 sim/21_faults/run.py     # the checks again on the last run's results: 12 s
 
 It is **not** in the Makefile, and it exits with an error while the six
 findings above stand.
@@ -360,4 +361,6 @@ ENABLE delay (`drv_sleep`, nothing by default), and events for each fault
 here (battery lead, trip latch, sensor wires and false counts, a
 converter's data wire, an amplifier stuck, the watchdog's line). The log
 has three more columns at its end. Lessons 14, 15 and 16 use none of
-these, and no run of theirs reaches the surge diode's voltage.
+these, and no run of theirs reaches the surge diode's voltage. All three
+were run again with the changed rig on 2026-12-10 and pass (41, 38 and 50
+checks).
