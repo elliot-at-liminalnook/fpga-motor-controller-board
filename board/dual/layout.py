@@ -20,18 +20,18 @@ copper on one net. A "via" is a plated hole that joins layers. A "courtyard" is 
 
 THE FLOOR PLAN (all in mm; x to the right, y down, as KiCad counts):
 
-      x: 0        22                    92        114                   184  191
+      x: 0        26                    96        132                   202  209
          +---------+---------------------+---------+---------------------+---+
    y 0   | supplies| motor pads  A B C   | BATT+ - | motor pads  A B C   |   |
          | 12, 5,  | amplifiers          | fuse    | amplifiers          |   |
          | 3.3 V   | shunts      gate    |         | shunts      gate    |   |
          |         | MOSFETs     driver  | surge   | MOSFETs     driver  |   |
    y 50  |=========|=====================|= diode =|=====================|   |  <- the battery's + ("VBUS") band
-   y 64  |         | six bulk capacitors | watchdog| six bulk capacitors |   |
-   y 79  | isolator|---------------------| MODULE  |---------------------|   |
+   y 70  |         | six bulk capacitors | watchdog| six bulk capacitors |   |
+   y 88  | isolator|---------------------| MODULE  |---------------------|   |
          |.........| filters, converters,| (two    | filters, converters,|   |
          | CAN     | trip, encoder port  | sockets)| trip, encoder port  |   |
-   y 121 +---------+---------------------+---------+---------------------+---+
+   y 146 +---------+---------------------+---------+---------------------+---+
             left         tile 1              seam         tile 2
 
 WHY THIS SHAPE
@@ -109,14 +109,14 @@ MM, mm = pcbnew.FromMM, pcbnew.ToMM
 STACK = {"F.Cu": 70e-6, "In1.Cu": 35e-6, "In2.Cu": 35e-6, "B.Cu": 70e-6}      # m of copper
 
 # ------------------------------------------------------------------ the floor plan
-LEFT = 22.0                         # the left strip: supplies above the band, CAN below it
+LEFT = 26.0                         # the left strip: supplies above the band, CAN below it
 TILE_W = 70.0                       # one channel's tile
-SEAM = 22.0                         # between the tiles: battery entry, module
+SEAM = 36.0                         # between the tiles: battery entry, module
 RIGHT = 7.0                         # the right strip: mounting holes only
 TILE_X = {1: LEFT, 2: LEFT + TILE_W + SEAM}
 TILE_PITCH = TILE_W + SEAM
 SEAM_X = LEFT + TILE_W              # the seam's left edge
-W, H = LEFT + 2 * TILE_W + SEAM + RIGHT, 121.0
+W, H = LEFT + 2 * TILE_W + SEAM + RIGHT, 146.0
 COLUMN_U = {"A": 6.5, "B": 18.5, "C": 30.5}          # one half-bridge per column, as on the channel board (12 mm apart)
 # Down each column (see ../channel/layout.py for the reasoning; the figures are that board's):
 Y_MOTOR, Y_AMP, Y_SHUNT, Y_LOW = chan.Y_MOTOR, chan.Y_AMP, chan.Y_SHUNT, chan.Y_LOW
@@ -130,18 +130,18 @@ Y_BULK = 70.3                       # the six bulk capacitors of a tile, in one 
 BULK_U = [6.45 + 10.9 * i for i in range(6)]
 VBUS_PLANE_BOTTOM = 78.5            # the battery plane (In2) reaches this far down: under the bulk capacitors
 DRIVER_U, DRIVER_V = 51.5, 34.0     # the gate driver: 21 mm right of column C, level with the gate leads, as on the channel board
-LOGIC_TOP = 79.0                    # a tile's logic starts here
+LOGIC_TOP = 88.0                    # a tile's logic starts here
 # The seam. s is a place across it, from its left edge.
 BATT_P, BATT_N = (6.0, 6.5), (16.0, 6.5)             # the battery's two solder pads, at the top edge (s, y)
 FUSE = (6.0, 17.8)                                   # the fuse, upright under the + pad
-MODULE = (SEAM_X + 11.0, 93.0)                       # the module's middle
+MODULE = (SEAM_X + SEAM / 2, 105.0)                       # the module's middle
 MODULE_SIZE = (17.78, 22.86)                         # across, along, as turned (Sipeed's dimension drawing: 22.86 x 17.78)
 SOCKET_APART = 13.97                                 # J1's centre to J2's (Sipeed's own footprint file; circuit.py, "WHERE THE TWO SOCKETS GO")
 MODULE_HOLE_ALONG = 9.525                            # each of the module's four holes, from a socket's centre along its length
 MODULE_HOLE = 1.7                                    # mm, the module's own hole size (Sipeed's dimension drawing), used here too
 # The isolation gap (see power_copper): an L round the bottom left corner, where the CAN cable's side is.
 GAP_Y = (80.0, 83.0)                # no copper on any layer between these, for x up to GAP_X[1]
-GAP_X = (19.0, 22.0)                # nor between these, for y from GAP_Y[0] down
+GAP_X = (21.0, 24.0)                # nor between these, for y from GAP_Y[0] down
 # MOUNTING HOLES: M3, 3.2 mm, not plated, copper kept HOLE_KEEP from the centre (the channel board's figures: design
 # decision, no standard read). None in the bottom left corner: that is the CAN cable's side of the isolation gap, and a
 # screw there would join the frame to it. COST: that corner is held by the holes 60 mm away.
@@ -467,21 +467,23 @@ class Dual(chan.Layout):
             self.put_with(ups[2 * k], px + 5.2, Y_MOTOR - 1.6, m(f"MOT_{p}"), "bottom", (90, 270))
             self.put_with(ups[2 * k + 1], px + 6.9, Y_MOTOR - 1.6, m(f"SENS_{p}"), "bottom", (90, 270))
         self.put(r(sense, f"beside motor {n}'s MOSFETs"), x0 + 12.5, Y_LOW - 11.0, 90)
-        # the bus divider's two upper resistors in the lane between columns B and C (battery voltage stays in the power stage)
-        self.put(r(sense, "bus voltage divider, upper 1"), x0 + 24.5, 19.0, 0)
-        self.put(r(sense, "bus voltage divider, upper 2"), x0 + 24.5, 20.55, 0)
-        # the over-voltage trip's own divider (since 2026-12-10): its two upper resistors under those, for the same reason
-        if (trip, "over-voltage divider, upper 1") in self.refs:
-            self.put(r(trip, "over-voltage divider, upper 1"), x0 + 24.5, 22.1, 0)
-            self.put(r(trip, "over-voltage divider, upper 2"), x0 + 24.5, 23.65, 0)
-        # --- the gate driver and its own capacitors: the channel board's places, relative to the chip
+        # Two independent taps on the edge of the inner bus plane. R34.2 used to be
+        # boxed between the B and C shunts. Now both low sides exit toward logic.
+        for g, name, u in [(sense, "bus voltage", 26.0), (trip, "over-voltage", 46.0)]:
+            self.put(r(g, name + " divider, upper 1"), x0 + u, 79.4, 270)
+            self.put(r(g, name + " divider, upper 2"), x0 + u, 83.1, 270)
+        # Place and wire these together. The check measures actual track length.
         dx, dy = x0 + DRIVER_U, DRIVER_V
         drv = r(driver, f"gate driver, motor {n}")
         self.put(drv, dx, dy, 0)
-        for note, (ox, oy, angle) in {"CVGLS": (-12.5, -7.0, 0), "CSW, charge pump": (-12.5, -4.6, 0), "CVM1": (-8.5, -9.5, 0), "CVCP": (-12.5, 0.2, 0),
-                                      "CVM2": (-13.5, -11.5, 0), "CDVDD": (-2.5, -13.5, 90), "CVCC": (2.5, -13.5, 90), "CIN": (-1.0, -19.5, 0)}.items():
-            self.put(r(driver, note), dx + ox, dy + oy, angle)
-        self.put_beside(r(driver, "CVREF"), drv, "26")
+        for name, (ox, oy, angle) in {
+            "CVGLS": (-5.655, -5.25, 180), "CSW, charge pump": (-5.30, -2.38, 90),
+            "CVM1": (-7.35, -1.55, 90), "CVCP": (-5.12, 1.2, 90),
+            "CVM2": (-11.8, -3.5, 0), "CDVDD": (2.65, -5.7, 90),
+            "CVCC": (-2.35, -5.7, 90), "CIN": (0.15, -8.0, 90),
+            "CVREF": (5.0, 3.025, 270),
+        }.items():
+            self.put(r(driver, name), dx + ox, dy + oy, angle)
         # the trip gates, between the module's lines (which come up the tile's right side) and the driver's inputs
         # (its right and top sides); each with its capacitor above its supply pin
         for i, p in enumerate("ABC"):
@@ -563,8 +565,8 @@ class Dual(chan.Layout):
         system = self.chips_first(self.group("system"))
         self.pack_in(system[:len(system) // 2 + 1], sx + 0.6, BAND[1] + 1.2, sx + 7.0, 81.0, "the watchdog and may-run gate, left of the hole", gap=0.3)
         self.pack_in(system[len(system) // 2 + 1:], sx + 15.0, BAND[1] + 1.2, sx + 21.4, 81.0, "the watchdog and may-run gate, right of the hole", gap=0.3)
-        self.put(self.r("socket", "programming header"), sx + 4.65, H - 3.0, 90)
-        self.pack_in(self.group("socket"), sx + 0.6, MODULE[1] + MODULE_SIZE[1] / 2 + 2.6, sx + 21.4, H - 5.3, "the socket's small parts", gap=0.3)
+        self.put(self.r("socket", "programming header"), sx + SEAM / 2, H - 3.0, 90)
+        self.pack_in(self.group("socket"), sx + 6.6, MODULE[1] + MODULE_SIZE[1] / 2 + 2.6, sx + SEAM - 6.6, H - 5.3, "the socket's small parts", gap=0.3)
 
     def module_marks(self, j1, j2):
         """What the board shows and keeps free for the module: its outline and a marked corner in ink, four holes for
@@ -658,7 +660,7 @@ class Dual(chan.Layout):
             self.put(r(f"CAN connector {i}"), 4.3, 95.5 + 12.0 * (i - 1), 270)
         self.put(r("jumper: fit on the last board only"), 12.5, H - 3.2, 90)
         self.put(r("far side 5 V surge diode"), 17.4, 87.3, 90)                      # upright, right of the isolator's far pins
-        self.pack_in(self.chips_first(self.group("can")), 8.6, 91.0, 18.6, H - 5.4, "CAN, the cable's side's parts", gap=0.2)
+        self.pack_in(self.chips_first(self.group("can")), 8.6, 91.0, 20.6, H - 5.4, "CAN, the cable's side's parts", gap=0.2)
 
     # ---------------------------------------------------------- copper
     def keep_out(self, corners, name, layers=("F.Cu", "In1.Cu", "In2.Cu", "B.Cu")):
@@ -698,6 +700,7 @@ class Dual(chan.Layout):
         add_zone(b, "VBUS", ["F.Cu"], rectangle(9.0, BAND[0], TILE_X[2] + 67.0, BAND[1]), priority=2, clearance=HV_GAP)
         for n in circuit.CHANNELS:
             self.tile_copper(n)
+            self.driver_copper(n)
         self.entry_copper()
         for hx, hy in MOUNT_HOLES:
             k = HOLE_KEEP / math.cos(math.pi / 8)
@@ -824,6 +827,48 @@ class Dual(chan.Layout):
 
 
     # ---------------------------------------------------------- routing
+    def driver_copper(self, n):
+        """The short connections determined by the pin order of the QFN.
+        Positions below are in mm relative to the driver's centre. Use the
+        actual pad coordinates for both ends so a moved part is checked."""
+        drv = f"driver{n}"
+        x0, y0 = TILE_X[n] + DRIVER_U, DRIVER_V
+        at = lambda x, y: (x0 + x, y0 + y)
+        chip = self.r(drv, f"gate driver, motor {n}")
+
+        def link(pin, cap, pad, *corners):
+            ref = self.r(drv, cap)
+            net = self.parts[ref]["pads"][str(pad)]
+            assert self.parts[chip]["pads"][str(pin)] == net
+            self.track(net, [self.pad_xy(chip, str(pin)), *[at(*xy) for xy in corners], self.pad_xy(ref, str(pad))], 0.2)
+
+        def connect(ref, pad, x, y):
+            net = self.parts[ref]["pads"][str(pad)]
+            self.track(net, [self.pad_xy(ref, str(pad)), at(x, y)], 0.3)
+            self.via(net, *at(x, y))
+
+        link(2, "CVGLS", 1, (-3.8, -2.25), (-4.03, -2.48), (-4.03, -4.4))
+        link(3, "CSW, charge pump", 2, (-3.985, -1.75), (-4.48, -2.245), (-4.48, -2.51))
+        link(4, "CSW, charge pump", 1, (-4.12, -1.25), (-4.37, -1.5))
+        link(5, "CVM1", 1, (-4.23, -0.6))
+        link(6, "CVCP", 2, (-4.0, -0.25), (-4.675, 0.425))
+        link(7, "CVCP", 1, (-3.85, 0.25), (-4.1, 0.5), (-4.1, 0.955))
+        link(26, "CVREF", 1)
+        link(40, "CDVDD", 1, (1.25, -3.75))
+        link(43, "CIN", 1, (-0.25, -4.45), (0.15, -4.85))
+        link(44, "CVCC", 1, (-0.75, -3.85))
+        for cap, x, y in [("CVGLS", -7.65, -5.25), ("CVM1", -8.75, -2.5),
+                          ("CDVDD", 2.65, -7.62), ("CVCC", -2.35, -7.62),
+                          ("CIN", 0.15, -10.65), ("CVREF", 6.15, 3.8)]:
+            connect(self.r(drv, cap), 2, x, y)
+        connect(self.r(drv, "CVM1"), 1, -8.75, -0.6)
+        connect(self.r(drv, "CIN"), 1, 0.15, -7.95)
+        for g, name, u in [(f"sense{n}", "bus voltage", 26.0), (f"trip{n}", "over-voltage", 46.0)]:
+            a = self.r(g, name + " divider, upper 1")
+            b = self.r(g, name + " divider, upper 2")
+            connect(a, 1, u - DRIVER_U, 77.25 - DRIVER_V)
+            self.track(self.parts[a]["pads"]["2"], [self.pad_xy(a, "2"), self.pad_xy(b, "1")])
+
     def sense_pairs(self):
         """Each shunt's two measuring tracks, laid by hand as a close pair from the shunt's sense fingers to its
         amplifier (the channel board's pattern, ../channel/layout.py sense_pairs: the two run 0.5 mm apart centre to
