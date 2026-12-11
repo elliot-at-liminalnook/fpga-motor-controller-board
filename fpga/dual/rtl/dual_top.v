@@ -19,14 +19,15 @@ module dual_top #(
     input  wire [1:0] enc_a, enc_b, enc_z,
     input  wire [1:0] trip,
     output wire [1:0] trip_reset,
-    input  wire can_rx,
+    input  wire can_rx, sys_ok,
     output wire can_tx,
     output reg  wdt_kick
 );
     reg [8:0] por = 0;                       // reset for the first 256 clocks after the design loads
     wire rst = !por[8];
     always @(posedge clk) if (hold) por <= 9'd0; else if (rst) por <= por + 1'b1;
-    wire [1:0] tx, done;
+    wire [1:0] tx, done, clear_idle, blocked;
+    stop_guard guard (.clk(clk), .rst(rst), .sys_ok(sys_ok), .clear_idle(clear_idle), .blocked(blocked));
     assign can_tx = &tx;                     // either may pull the bus low; they never answer the same frame
     assign cs_drv_n = 2'b11;
     // ONE identify.v FOR BOTH CHANNELS (2026-12-09). One for each did not fit the FPGA (fpga/dual/fit.py). It works
@@ -94,11 +95,13 @@ module dual_top #(
             .ident_offset(ident_offset), .ident_dir(ident_dir), .ident_kp(ident_kp), .ident_ki(ident_ki), .ident_dv(ident_dv),
             .ident_di(ident_di), .ident_dvq(ident_dvq), .ident_ds(ident_ds), .ident_tau(ident_tau), .ident_moved(ident_moved),
             .ident_flags(ident_flags), .vbus(vbus));
+        // A combined clear+run must never release an interlock.
+        assign clear_idle[n] = clear_fault && !run_req && status[1:0] == 0;
         channel_core #(.HALF(HALF), .DEAD(DEAD), .TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) core (
             .clk(clk), .rst(rst), .inh(inh[3 * n +: 3]), .inl(inl[3 * n +: 3]), .fpga_en(fpga_en[n]), .nfault(nfault[n]),
             .adc_sclk(adc_sclk[n]), .adc_cs_n(adc_cs_n[n]), .adc_mosi(adc_mosi[n]), .adc_miso_a(adc_miso_a[n]),
             .adc_miso_b(adc_miso_b[n]), .enc_a(enc_a[n]), .enc_b(enc_b[n]), .enc_z(enc_z[n]), .trip(trip[n]),
-            .trip_reset(trip_reset[n]), .run_req(run_req), .clear_fault(clear_fault), .heartbeat(heartbeat),
+            .trip_reset(trip_reset[n]), .stop_fault(blocked[n]), .run_req(run_req), .clear_fault(clear_idle[n]), .heartbeat(heartbeat),
             .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki), .target(target), .g1(g1), .g2(g2), .aux(aux),
             .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max), .i_test(i_test), .ident_i_test(ident_i_test),
             .ident_tick(ident_tick), .ident_enabled(ident_enabled), .ident_vq(ident_vq), .ident_count(ident_count),
@@ -111,4 +114,37 @@ module dual_top #(
     reg turn;
     always @(posedge clk) if (rst) begin wdt_kick <= 1'b0; turn <= 1'b0; end
         else if (done[turn]) begin wdt_kick <= !wdt_kick; turn <= !turn; end
+endmodule
+
+// SYS_OK is shared by the two channels. Qualify high, then low, then high
+// after reset. In particular the watchdog's initial low is NOT a test.
+// Each level must last 2048 clocks (~57 us). This tests the combined
+// signal, not the cause of a low. The host must exercise the physical stop.
+// No debounce on shutdown. Each channel needs a separate clear in OFF.
+// The board also cuts the driver enables independently of the FPGA clock.
+module stop_guard (
+    input wire clk, rst, sys_ok,
+    input wire [1:0] clear_idle,
+    output wire [1:0] blocked
+);
+    reg [1:0] sync_ok, phase, latched;
+    reg [10:0] stable;
+    localparam FIRST_HIGH=2'd0, TEST_LOW=2'd1, RELEASE=2'd2, READY=2'd3;
+    assign blocked = latched | {2{!sync_ok[1] || phase != READY}};
+    always @(posedge clk) begin
+        if (rst) begin
+            sync_ok <= 0; phase <= FIRST_HIGH; stable <= 0; latched <= 2'b11;
+        end else begin
+            sync_ok <= {sync_ok[0], sys_ok};
+            if (phase == READY) begin
+                if (!sync_ok[1]) begin
+                    phase <= RELEASE;
+                    latched <= 2'b11;
+                end else latched <= latched & ~clear_idle;
+            end else if (sync_ok[1] == (phase != TEST_LOW)) begin
+                stable <= stable + 1'b1;
+                if (&stable) phase <= phase + 1'b1;
+            end else stable <= 0;
+        end
+    end
 endmodule

@@ -381,6 +381,7 @@ struct Board {
         }
         else for (auto& a : amps) {                                   // the same amplifier with its errors (lesson 22)
             double vs = s.v(a.vs), vcm = s.v(a.inp);
+            if (a.stuck) { s.src[a.out].v = vs / 2; a.begun = false; continue; }
             if (!a.begun) { a.begun = true; a.y = s.src[a.out].v; a.vcm_was = vcm; }
             double vin = s.v(a.inp) - s.v(a.inn) + a.vos + a.cm_dc * (vcm - 12.0) + (tol.amp_sigma > 0 ? tol.amp_sigma * tol.gauss() : 0.0);
             double want = (s.v(a.r1) + s.v(a.r2)) / 2 * (1 + a.div) + AMP_GAIN * (1 + a.gain) * vin;
@@ -523,7 +524,8 @@ int main(int argc, char** argv) {
         }
     }
     Vdual_top* top = new Vdual_top;
-    int run_net = b.dnet("RUN");
+    int run_net = b.dnet("RUN"), sys_ok = b.dnet("SYS_OK");
+    top->hold = 0;
     b.d[run_net] = 1;
     const char* ph = "ABC";
     std::array<std::array<int, 6>, 2> in_net; std::array<int, 2> en_net, sclk, csadc, mosi, csdrv, treset, miso, miso2, trip, nfault, tripok, enable;
@@ -648,6 +650,7 @@ int main(int argc, char** argv) {
             if (k == frames[fi].ack && !can_tx_was) acks++;
         }
         can_tx_was = top->can_tx;
+        top->sys_ok = b.d[sys_ok];
         top->can_rx = rx && top->can_tx;                                 // the bus is low if either end pulls it low
         int ma = 0, mb = 0, tr = 0, nf = 0, ea = 0, eb = 0;
         for (int ch = 0; ch < 2; ch++) {

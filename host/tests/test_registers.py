@@ -8,8 +8,8 @@ The sums (can_regs2.v's header; sim/14_closed_loop/rig.py for the units):
   a frame's three bytes      address (+ 0x80 for a write), value high byte, value low byte
   current                    raw = amperes / 165 x 32768, rounded      10 A -> 1985.94 -> 1986 = 0x07C2
                                                                        -5 A -> -992.97 -> -993 = 0xFC1F (two's complement)
-                                                                       70 A -> 13901.58 -> 13902 = 0x364E (the reset value
-                                                                       can_regs2.v itself gives register 32: "16'sd13902")
+                                                                       60 A -> 11915.64 -> 11916 = 0x2E8C (the reset value
+                                                                       can_regs2.v itself gives register 32: "16'sd11916")
                                                                        30 A -> 5957.82 -> 5958 = 0x1746
   speed                      counts per ms = rpm / 60 x 8192 x 0.001   3000 rpm -> 409.6 -> 410 = 0x019A
   position                   counts = turns x 8192                     -1.5 turns -> -12288 = 0xD000
@@ -60,7 +60,7 @@ WRITES = [
     (29, 1612, "9D 06 4C", "feed-forward 1612 = 0x064C"),
     (30, R.amps_to_q15(30), "9E 17 46", "battery draw limit 30 A"),
     (31, R.amps_to_q15(10), "9F 07 C2", "battery charge limit 10 A"),
-    (32, R.amps_to_q15(70), "A0 36 4E", "winding limit 70 A (address 32 = 0x20, + 0x80)"),
+    (32, R.amps_to_q15(60), "A0 2E 8C", "winding limit 60 A (address 32 = 0x20, + 0x80)"),
 ]
 bad = []
 for address, raw, by_hand, what in WRITES:
@@ -110,7 +110,7 @@ READS = [
     (29, "1D 06 4C", P.signed16, 1612, 0, "feed-forward"),
     (30, "1E 17 46", R.q15_to_amps, 30.0, 0.003, "battery draw limit: 5958 -> 30.0009 A"),
     (31, "1F 07 C2", R.q15_to_amps, 10.0, 0.003, "battery charge limit"),
-    (32, "20 36 4E", R.q15_to_amps, 70.0, 0.003, "winding limit: 13902 -> 70.002 A"),
+    (32, "20 2E 8C", R.q15_to_amps, 60.0, 0.003, "winding limit: 11916 -> 60.002 A"),
 ]
 bad = []
 for address, reply, convert, figure, tol, what in READS:
@@ -133,7 +133,7 @@ report(P.parse_reply(P.Frame(0x100, H("08 03 25"))) is None and P.parse_reply(P.
 
 # ---------------------------------------------------------------------------------------------------------------
 print("3. Units: the edges")
-report(R.amps_to_q15(70) == R.I_MAX_RESET_RAW == 13902, "70 A is 13902, the figure can_regs2.v resets register 32 to")
+report(R.amps_to_q15(60) == R.I_MAX_RESET_RAW == 11916, "60 A is 11916, the figure can_regs2.v resets register 32 to")
 report(R.amps_to_q15(0.005) == 1 and R.amps_to_q15(-164.99) == -32766, "one step is 5 mA; -164.99 A is -32766")
 report.raises(ValueError, lambda: R.amps_to_q15(165.0), "165 A does not fit (32768)")
 report.raises(ValueError, lambda: R.turns_to_counts(4.0), "4 turns does not fit the position target (32768 counts)")
@@ -148,20 +148,24 @@ report.raises(ValueError, lambda: P.write_frame(1, 1, 65536), "65536 does not fi
 report(P.raw16(-1) == 0xFFFF and P.signed16(0x8000) == -32768 and P.signed16(0x7FFF) == 32767, "two's complement at the ends")
 
 # ---------------------------------------------------------------------------------------------------------------
-print("4. The status word, bit by bit (channel_core.v: assign status = {5'd0, !mul_ok, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state})")
+print("4. The status word, bit by bit (channel_core.v)")
 BITS = [(2, "run"), (3, "fault_over"), (4, "fault_link"), (5, "driver_ok"), (6, "fault_sense"), (7, "tripped"), (8, "adc_ready"),
-        (9, "awake"), (10, "multiplier_bad")]
+        (9, "awake"), (10, "multiplier_bad"), (11, "fault_drv"), (12, "fault_brake"), (13, "fault_still"),
+        (14, "z_seen"), (15, "stop_fault")]
 bad = []
 for bit, name in BITS:
     s = R.decode_status(1 << bit)
     for other_bit, other in BITS:
         if getattr(s, other) != (other == name):
             bad.append(f"bit {bit} alone: {other} reads {getattr(s, other)}")
-    if s.state != 0 or s.unused:
-        bad.append(f"bit {bit} alone: state {s.state}, unused {s.unused}")
-report(not bad, "each of bits 2 to 10 alone sets its own field and no other" + "".join("\n        " + b for b in bad))
+    if s.state != 0:
+        bad.append(f"bit {bit} alone: state {s.state}")
+report(not bad, "each of bits 2 to 15 alone sets its own field and no other" + "".join("\n        " + b for b in bad))
 report([R.decode_status(v).state_name for v in (0, 1, 2)] == ["OFF", "RUN", "RAMP"], "bits 1:0: 0 OFF, 1 RUN, 2 RAMP (safety.v)")
-report(R.decode_status(0xF800).unused == 0x1F and R.decode_status(0x07FF).unused == 0, "bits 15:11 are reported as unused")
+report(R.decode_status(0x4120).can_run and not R.decode_status(0x8120).can_run,
+       "index seen is informational, stop latched blocks run")
+report(R.encode_status(fault_drv=True, fault_brake=True, fault_still=True, z_seen=True, stop_fault=True) == 0xF920,
+       "status bits 11 to 15 encode above ready and driver OK")
 # three whole words by hand
 s = R.decode_status(0x0120)       # 0x100 converters ready + 0x20 driver's fault line high
 report(s.state_name == "OFF" and not s.run and s.adc_ready and s.driver_ok and not s.awake and s.faults == [] and s.can_run,
@@ -176,7 +180,7 @@ report(all(R.decode_status(R.encode_status(state=st, fault_over=a, fault_link=b,
            for st in (0, 1, 2) for a in (0, 1) for b in (0, 1) for c in (0, 1) for d in (0, 1) for e in (0, 1) for f in (0, 1) for g in (0, 1) for h in (0, 1))
        and R.encode_status(state=1, awake=True) == 0x0325 and R.encode_status() == 0x0120,
        "the simulated board's status word (encode_status) gives 0x0120 and 0x0325 for those two, and decodes back for all 768 combinations")
-report(len(R.decode_status(0x0325).lines()) == 11, "the printed form has a line for the word, the state and each of the nine bits")
+report(len(R.decode_status(0x0325).lines()) == 16, "the printed form has a line for the word, the state and each of the fourteen bits")
 
 # ---------------------------------------------------------------------------------------------------------------
 print("5. The library's commands put the hand-worked frames on the bus (simulated board; every frame sent is recorded)")
@@ -215,13 +219,13 @@ got = sent_by(lambda: ch.set_battery_limits(30, 10))
 report(got == ["9E 17 46", "9F 07 C2"], f"set_battery_limits(30, 10): {got}")
 got = sent_by(lambda: ch.set_battery_limits(charge_amps=0))
 report(got == ["9F 00 00"], f"set_battery_limits(charge 0 = none) leaves the draw limit alone: {got}")
-got = sent_by(lambda: ch.set_winding_limit(70))
-report(got == ["A0 36 4E"], f"set_winding_limit(70): A0 36 4E: {got}")
+got = sent_by(lambda: ch.set_winding_limit(60))
+report(got == ["A0 2E 8C"], f"set_winding_limit(60): A0 2E 8C: {got}")
 got = sent_by(lambda: ch.set_field_weakening(20))
 report(got == ["86 14 00"], f"set_field_weakening(20) keeps the mode and filter bits (all 0 here): 86 14 00: {got}")
 got = sent_by(lambda: ch.set_filters(phase_filter_in=True))
 report(got == ["86 14 02"], f"set_filters(phase filter in) keeps the 20 A: 86 14 02: {got}")
-report(ch.limits() == {"battery_draw_a": R.q15_to_amps(5958), "battery_charge_a": 0.0, "winding_a": R.q15_to_amps(13902), "field_weakening_a": 20},
+report(ch.limits() == {"battery_draw_a": R.q15_to_amps(5958), "battery_charge_a": 0.0, "winding_a": R.q15_to_amps(11916), "field_weakening_a": 20},
        f"limits() reads them back: {ch.limits()}")
 
 # ---------------------------------------------------------------------------------------------------------------
@@ -235,11 +239,11 @@ mine_r = {a for a, r in R.REGISTERS.items() if "r" in r.access}
 mine_w = {a for a, r in R.REGISTERS.items() if "w" in r.access}
 report(readable == mine_r, f"readable registers: the Verilog's read case has {len(readable)}, the library {len(mine_r)}" + ("" if readable == mine_r else f"; differ in {sorted(readable ^ mine_r)}"))
 report(writable == mine_w, f"writable registers: the Verilog's write case has {len(writable)}, the library {len(mine_w)}" + ("" if writable == mine_w else f"; differ in {sorted(writable ^ mine_w)}"))
-report("i_max <= 16'sd13902" in text and "pairs <= 6'd7" in text, "reset values: i_max 13902 and pairs 7, as the library's RESET table")
+report("i_max <= 16'sd11916" in text and "pairs <= 6'd7" in text, "reset values: i_max 11916 and pairs 7, as the library's RESET table")
 report("pairs <= value[5:0]" in text and "offset <= value[12:0]" in text and "dir <= value[0]" in text
        and (R.REGISTERS[18].mask, R.REGISTERS[19].mask, R.REGISTERS[20].mask) == (0x3F, 0x1FFF, 1), "the bits a write keeps: 6 of pole pairs, 13 of the offset, 1 of the direction")
 core = (ROOT / "fpga/dual/rtl/channel_core.v").read_text()
-report("assign status = {5'd0, !mul_ok, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};" in core,
+report("assign status = {stop_fault, z_seen, fault_still, fault_brake, fault_drv, !mul_ok, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};" in core,
        "channel_core.v's status line is still the one the library decodes")
 report("parameter TIMEOUT = 200" in core and "parameter WAKE = 24" in core and R.HEARTBEAT_PERIODS == 200, "heartbeat timeout 200 PWM periods (10 ms), gate driver wake 24 (1.2 ms)")
 top = (ROOT / "fpga/dual/rtl/dual_top.v").read_text()

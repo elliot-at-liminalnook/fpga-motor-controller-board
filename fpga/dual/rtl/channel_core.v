@@ -52,7 +52,7 @@
 //   bit 14  (not a fault) the encoder's Z pulse has been seen since reset or the last clear-faults (finding 6). Z no
 //           longer zeroes the count: the count is relative to power-up for the whole power cycle, which is what
 //           identify.v's offset is measured against. Zeroing it in mid-run made the angle jump by up to half a turn.
-//   bit 15  free: kept for the stop line read back (findings 0 and 7, not done here; see "line_ok" below).
+//   bit 15  the common stop path has not passed its startup test or needs a fresh clear.
 // A clear-faults also clears bit 14.
 module channel_core #(
     parameter HALF = 900, parameter DEAD = 15,
@@ -78,7 +78,7 @@ module channel_core #(
     output wire adc_sclk, adc_cs_n, adc_mosi,
     input  wire adc_miso_a, adc_miso_b,
     input  wire enc_a, enc_b, enc_z,
-    input  wire trip,
+    input  wire trip, stop_fault,
     output wire trip_reset,
     input  wire run_req, clear_fault, heartbeat,
     input  wire signed [15:0] iq_cmd, id_cmd, kp, ki, target, g1, g2,
@@ -109,7 +109,7 @@ module channel_core #(
     output wire        foc_done
 );
     localparam W = 11;
-    wire sample, valley, adc_done, adc_ready, run, fault_over, fault_link, fault_sense;
+    wire sample, valley, adc_done, adc_fresh, adc_ready, run, fault_over, fault_link, fault_sense;
     wire [1:0] state;
     reg  nf1, nf2, t1, t2, tripped, booted, awake;          // below; declared here because they are used before
     reg  fault_drv, fault_brake, fault_still, z_seen;
@@ -258,7 +258,7 @@ module channel_core #(
     wire signed [15:0] iq_want_raw = ident_active ? ident_iq : stopping ? brake : iq_want;
     // While identify.v works on this channel its currents are clamped below (id_pick, iq_src), but identify.v holds its own test
     // current to the same i_max (audit 2026-12-10, finding 22). The battery limits (iq_cut) are NOT applied to it.
-    // THE WINDINGS' WHOLE CURRENT IS HELD TO i_max, REGISTER 32 (2026-12-10; 70 A after reset). Since the audit of
+    // THE WINDINGS' WHOLE CURRENT IS HELD TO i_max, REGISTER 32 (2026-12-10; 60 A after reset). Since the audit of
     // 2026-12-10 (finding 4) that is true of every source: the d current (register 2 plus field weakening, or
     // identification's) is clipped to +-i_max first, and the torque current (the loops', or identification's) to what
     // is left. i_max of 0 or less allows nothing. A negative d current is held to -i_max - 1 (one step, 5 mA, over:
@@ -341,17 +341,15 @@ module channel_core #(
     reg [15:0] held;
     reg [5:0] waking;
     reg [3:0] pulse;
-    // FINDINGS 0 AND 7 (not done here): the stop line read back, sys_ok in board/dual/circuit.py (J1 pin 18, not yet
-    // a port of tang25k_top.v), through a synchroniser, goes in line_ok. Low while running should latch a fault like
-    // fault_drv (status bit 15) and halt.
+    // The shared stop_guard checks the physical stop input and blocks stale requests.
     // FINDINGS 9 AND 10 (drv8353_cfg.v, another piece of work): its "the driver's registers are written and read
     // back" goes in drv_ok, which a start waits for; the driver loses its registers in every sleep (SLVSDY6A p53),
     // that is after every OFF, so it must be redone before each start. Status bits are all in use (0 to 14, and 15
     // kept for the stop line), so a failed read-back (fpga/dual/DRV8353.md's drv_bad) is meant to share bit 11 with
     // nFAULT: both say "the gate driver". OR it into fault_drv's set line, and replace this drv_ok with that block's.
-    wire line_ok = 1'b1;
+    wire line_ok = !stop_fault;
     wire drv_ok = 1'b1;
-    assign halt = fault_drv || fault_brake || fault_still || !line_ok;
+    assign halt = fault_drv || fault_brake || fault_still || !line_ok || t2 || tripped;
     // A stop's brake held, or the current asked for with the sensor still: either may last N_LONG periods (above)
     wire brake_hold = stopping && fast;
     wire stall = going && !ident_active && turn == 16'sd0 && (iq_ref[15:12] != {4{iq_ref[15]}});
@@ -380,11 +378,11 @@ module channel_core #(
             if (clear_fault && state == 2'd0) begin tripped <= 1'b0; pulse <= 4'd8; end
         end
     end
-    assign going = run && awake && zeroed;                     // the loop may work
+    assign going = run && awake && zeroed && !halt;                     // the loop may work
     always @(posedge clk) begin
         if (rst) begin zero_a <= 16'h8000; zero_b <= 16'h8000; zero_c <= 16'h8000; zeroed <= 1'b0; zn <= 0; zsum_a <= 0; zsum_b <= 0; zsum_c <= 0; zcount <= 0; end
         else if (!run || !awake) begin zeroed <= 1'b0; zn <= 0; zsum_a <= 0; zsum_b <= 0; zsum_c <= 0; zcount <= count; end
-        else if (!zeroed && adc_done) begin
+        else if (!zeroed && adc_fresh) begin
             if (count != zcount) zeroed <= 1'b1;
             else if (zn == ZERO_SKIP + 31) begin
                 zero_a <= (zsum_a + {5'd0, d0}) >> 1; zero_b <= (zsum_b + {5'd0, d1}) >> 1; zero_c <= (zsum_c + {5'd0, d2}) >> 1; zeroed <= 1'b1;
@@ -396,10 +394,10 @@ module channel_core #(
     end
     assign trip_reset = (pulse != 0);
 
-    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD)) pwm (.clk(clk), .rst(rst), .run(run && awake), .cmp_a(cmp_a), .cmp_b(cmp_b),
+    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD)) pwm (.clk(clk), .rst(rst), .run(run && awake && !halt), .cmp_a(cmp_a), .cmp_b(cmp_b),
         .cmp_c(cmp_c), .inh(inh), .inl(inl), .sample(sample), .valley(valley));
     ads7038_link adc (.clk(clk), .rst(rst), .sample(sample_late), .filt(aux[1:0]), .sclk(adc_sclk), .cs_n(adc_cs_n), .mosi(adc_mosi),
-        .miso_a(adc_miso_a), .miso_b(adc_miso_b), .da(d0), .db(d1), .dc(d2), .vbus(vbus), .done(adc_done), .ready(adc_ready));
+        .miso_a(adc_miso_a), .miso_b(adc_miso_b), .da(d0), .db(d1), .dc(d2), .vbus(vbus), .done(adc_fresh), .period(adc_done), .ready(adc_ready));
     quad_enc enc (.clk(clk), .rst(rst), .a(enc_a), .b(enc_b), .z(1'b0), .count(count));      // Z: status bit 14 only
     // motion counts the way the windings turn (dir), except while identify.v runs: it measures dir from the raw count
     motion #(.EVERY(EVERY)) move (.clk(clk), .rst(rst), .tick(adc_done), .hold(!going), .dir(dir && !ident_active), .mode(aux[3:2]), .count(count),
@@ -410,7 +408,10 @@ module channel_core #(
         .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(id_total), .iq_cmd(iq_paced), .id_ref(id_ref),
         .iq_ref(iq_ref), .state(state), .run(run), .fault_over(fault_over), .fault_link(fault_link), .fault_sense(fault_sense));
     reg go;
-    always @(posedge clk) go <= adc_done;
+    // A filter rewrite advances elapsed time but must not run another
+    // PI integration on the preceding samples. The watchdog independently
+    // stops both drives if either stops producing fresh control results.
+    always @(posedge clk) go <= adc_fresh;
     // THE ANGLE THE CURRENTS ARE TURNED BY IS THE ANGLE WHEN THEY WERE READ (2026-12-10), kept at that moment. The sum
     // starts when the converter's frames are in, about 11 us later, and used the angle of that later moment: at
     // 15,500 rpm with 7 pole pairs the rotor has turned 7 degrees by then, and the FPGA's figures for the two currents
@@ -421,11 +422,11 @@ module channel_core #(
     assign ident_enabled = going && state == 2'd1;
     assign ident_vq = vq;
     assign ident_count = count;
-    foc_core2 #(.HALF(HALF), .W(W)) foc (.open(ident_open || !zeroed), .vd_set(zeroed ? ident_vd : 16'sd0), .ff(ff), .angle_out(angle + turn), .clk(clk), .rst(rst), .start(go), .hold(!run || t2 || !awake || !nf2), .ia(ia), .ib(ib), .ic(ic),
+    foc_core2 #(.HALF(HALF), .W(W)) foc (.open(ident_open || !zeroed), .vd_set(zeroed ? ident_vd : 16'sd0), .ff(ff), .angle_out(angle + turn), .clk(clk), .rst(rst), .start(go), .hold(!run || halt || !awake || !nf2), .ia(ia), .ib(ib), .ic(ic),
         .angle(angle_s), .id_ref(id_ref), .iq_ref(iq_ref), .kp(kp), .ki(ki), .id(id), .iq(iq), .vd(vd), .vq(vq),
         .cmp_a(cmp_a), .cmp_b(cmp_b), .cmp_c(cmp_c), .done(foc_done), .mul_checked(foc_checked), .mul_bad(foc_bad));
     // bit 10 (2026-12-10): a multiplier block did not pass its self-check (mul_dsp.v); this channel will not run
     // bits 11 to 14 (2026-12-10): the faults latched here and Z seen (the header); bit 15 is kept for the stop line
-    assign status = {1'b0, z_seen, fault_still, fault_brake, fault_drv, !mul_ok, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};
-    assign fpga_en = run;
+    assign status = {stop_fault, z_seen, fault_still, fault_brake, fault_drv, !mul_ok, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};
+    assign fpga_en = run && !halt;
 endmodule

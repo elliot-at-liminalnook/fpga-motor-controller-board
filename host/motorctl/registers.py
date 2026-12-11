@@ -23,8 +23,8 @@ T_SPEED = SPEED_PERIODS * T_PWM
 HEARTBEAT_PERIODS = 200      # PWM periods without a heartbeat before the link counts as lost: 10 ms
 T_HEARTBEAT_LOST = HEARTBEAT_PERIODS * T_PWM         # channel_core.v TIMEOUT, fpga/trial/rtl/safety.v
 VBUS_PER_CODE = 3.3 / 4096 * (41.2 + 41.2 + 3.3) / 3.3   # volts per converter code     sim/16_identify/run.py
-I_MAX_RESET_RAW = 13902      # register 32 after reset, 70 A                         can_regs2.v
-I_MAX_ADVISED_A = 70.0       # can_regs2.v: at 76 A the ripple reached the board's 80 A trip (lesson 15, part 6)
+I_MAX_RESET_RAW = 11916      # register 32 after reset, 60 A                         can_regs2.v
+I_MAX_ADVISED_A = 60.0       # can_regs2.v: at 76 A the ripple reached the board's 80 A trip (lesson 15, part 6)
 
 
 @dataclass(frozen=True)
@@ -67,12 +67,12 @@ REGISTERS = {r.address: r for r in [
     _R(24, "ident_moved", "r", True, "counts", "identification: counts moved in 6 electrical turns, LOW 16 BITS ONLY"),
     _R(25, "ident_dvq", "r", True, "Q15 of half the bus", "identification: voltage difference between two speeds"),
     _R(26, "ident_ds", "r", True, "counts per 128 periods", "identification: speed difference"),
-    _R(27, "ident_flags", "r", False, "bits", "identification: bit 0 done, 1 no current, 2 did not turn, 3 never reached speed, 4 abandoned, 7:5 slower"),
+    _R(27, "ident_flags", "r", False, "bits", "identification: bit 0 done, 1 no current, 2 did not turn, 3 never reached speed, 4 abandoned, 7:5 slower, 8 did not settle"),
     _R(28, "vbus_code", "r", False, "converter code", "bus voltage, 12 bits"),
     _R(29, "kff", "rw", True, "raw", "back-EMF constant for the loop's feed-forward (set by identification; 0 = none)"),
     _R(30, "batt_max", "rw", True, "Q15 of 165 A", "battery current limit, drawing (0 = none)"),
     _R(31, "regen_max", "rw", True, "Q15 of 165 A", "battery current limit, charging (0 = none)"),
-    _R(32, "i_max", "rw", True, "Q15 of 165 A", "the most current in the windings (70 A after reset)"),
+    _R(32, "i_max", "rw", True, "Q15 of 165 A", "the most current in the windings (60 A after reset)"),
 ]}
 BY_NAME = {r.name: r for r in REGISTERS.values()}
 # what each writable register holds after reset (can_regs2.v, "if (rst)")
@@ -170,7 +170,11 @@ class Status:
     adc_ready: bool          # bit 8      the current converters are set up and answering
     awake: bool              # bit 9      the gate driver has had its wake-up time since the bridge was enabled
     multiplier_bad: bool     # bit 10     a multiplier block failed its self-check; the channel will not run
-    unused: int              # bits 15:11 always 0 in the FPGA
+    fault_drv: bool          # bit 11, latched gate driver fault
+    fault_brake: bool        # bit 12, braking hold timed out
+    fault_still: bool        # bit 13, sustained current without motion
+    z_seen: bool             # bit 14, index pulse observed
+    stop_fault: bool         # bit 15, stop test or explicit clear required
 
     @property
     def state_name(self):
@@ -179,7 +183,8 @@ class Status:
     @property
     def faults(self):
         """The names of everything that stops the channel from running."""
-        out = [n for n in ("fault_over", "fault_link", "fault_sense", "tripped", "multiplier_bad") if getattr(self, n)]
+        out = [n for n in ("fault_over", "fault_link", "fault_sense", "tripped", "multiplier_bad",
+                            "fault_drv", "fault_brake", "fault_still", "stop_fault") if getattr(self, n)]
         if not self.driver_ok:
             out.append("driver_fault")
         return out
@@ -202,19 +207,27 @@ class Status:
                 f"  link-lost fault    {yes(self.fault_link)}",
                 f"  sensor-sum fault   {yes(self.fault_sense)}",
                 f"  hardware trip      {yes(self.tripped)}",
-                f"  multiplier failed  {yes(self.multiplier_bad)}"]
+                f"  multiplier failed  {yes(self.multiplier_bad)}",
+                f"  driver latched     {yes(self.fault_drv)}",
+                f"  brake timeout      {yes(self.fault_brake)}",
+                f"  stalled            {yes(self.fault_still)}",
+                f"  index seen         {yes(self.z_seen)}",
+                f"  stop inhibited     {yes(self.stop_fault)}"]
 
 
 def decode_status(raw):
     raw &= 0xFFFF
     b = lambda n: bool((raw >> n) & 1)                                        # noqa: E731
     return Status(raw=raw, state=raw & 3, run=b(2), fault_over=b(3), fault_link=b(4), driver_ok=b(5), fault_sense=b(6),
-                  tripped=b(7), adc_ready=b(8), awake=b(9), multiplier_bad=b(10), unused=raw >> 11)
+                  tripped=b(7), adc_ready=b(8), awake=b(9), multiplier_bad=b(10), fault_drv=b(11),
+                  fault_brake=b(12), fault_still=b(13), z_seen=b(14), stop_fault=b(15))
 
 
 def encode_status(state=0, run=None, fault_over=False, fault_link=False, driver_ok=True, fault_sense=False,
-                  tripped=False, adc_ready=True, awake=False, multiplier_bad=False):
+                  tripped=False, adc_ready=True, awake=False, multiplier_bad=False, fault_drv=False,
+                  fault_brake=False, fault_still=False, z_seen=False, stop_fault=False):
     """The status word from its parts (for the simulated board and the tests)."""
     run = (state != 0) if run is None else run
-    bits = [run, fault_over, fault_link, driver_ok, fault_sense, tripped, adc_ready, awake, multiplier_bad]
+    bits = [run, fault_over, fault_link, driver_ok, fault_sense, tripped, adc_ready, awake, multiplier_bad,
+            fault_drv, fault_brake, fault_still, z_seen, stop_fault]
     return (state & 3) | sum(int(bool(v)) << (i + 2) for i, v in enumerate(bits))

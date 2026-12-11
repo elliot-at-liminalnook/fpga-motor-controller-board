@@ -59,9 +59,13 @@ def build(quiet=True):
 class Scenario:
     FRAME = 4000                  # clocks kept for one frame: a 3-byte frame is about 2500 clocks, then the gap
 
-    def __init__(self, seconds):
+    def __init__(self, seconds, *, test_stop=True):
         self.total = int(seconds * CLK)
         self.frames, self.events, self.next_free = [], [], 400      # the design holds itself in reset for 256 clocks
+        if test_stop:
+            # Host exercises the actual RUN net after watchdog startup, before either clear.
+            self.event(0.5e-3, "run", 0)
+            self.event(1.0e-3, "run", 1)
         self.setup = []                                              # the motors and the battery of this run
 
     def write(self, t, channel, address, value):

@@ -313,9 +313,9 @@ class Channel:
             self.write_checked(address, raw)
 
     def set_winding_limit(self, amps, above_advised=False):
-        """Register 32: the most current in the windings, torque and field weakening together. The board sets 70 A
+        """Register 32: the most current in the windings, torque and field weakening together. The board sets 60 A
         at reset; can_regs2.v records that at 76 A the ripple reached the board's 80 A hardware trip, so more than
-        70 A is refused unless above_advised=True."""
+        60 A is refused unless above_advised=True."""
         if amps <= 0:
             raise ValueError("the winding limit must be above 0 (0 would allow no current at all)")
         if amps > R.I_MAX_ADVISED_A and not above_advised:
@@ -365,7 +365,7 @@ class Channel:
         """Registers 21 to 29 and the figures identification loaded, turned into physical units."""
         g = self.read_signed
         return ident.convert(dv=g(21), di=g(22), tau=self.read(23), moved_low16=g(24), dvq=g(25), ds=g(26),
-                             flags=self.read(27) & 0xFF, vbus_code=self.read(28) & 0xFFF, pole_pairs=self.read(18),
+                             flags=self.read(27) & 0x1FF, vbus_code=self.read(28) & 0xFFF, pole_pairs=self.read(18),
                              sensor_offset=self.read(19), sensor_reversed=bool(self.read(20)), kp=g(3), ki=g(4), kff=g(29))
 
     def identify(self, test_current_a, timeout=5.0, settle=0.01):
@@ -395,7 +395,7 @@ class Channel:
             deadline = self._clock() + timeout
             while True:
                 self._check_beat()
-                flags = self.read(27) & 0xFF
+                flags = self.read(27) & 0x1FF
                 if flags & (ident.FLAG_DONE | ident.FLAG_ABANDONED):
                     break
                 if self._clock() >= deadline:
@@ -454,7 +454,7 @@ class Channel:
         volts = R.vbus_code_to_volts(self.read(28))
         step(f"the bus voltage reads between {bus_volts[0]:.0f} and {bus_volts[1]:.0f} V", bus_volts[0] <= volts <= bus_volts[1], f"{volts:.1f} V")
         lim = R.q15_to_amps(self.read(32))
-        step("the winding current limit is above 0 and no more than 70 A", 0 < lim <= R.I_MAX_ADVISED_A + 0.01, f"{lim:.1f} A")
+        step("the winding current limit is above 0 and no more than 60 A", 0 < lim <= R.I_MAX_ADVISED_A + 0.01, f"{lim:.1f} A")
         id_a, iq_a = R.q15_to_amps(self.read(9)), R.q15_to_amps(self.read(10))
         step("with the bridge off both currents read within 2 A of zero", abs(id_a) < 2 and abs(iq_a) < 2, f"{id_a:+.2f} A, {iq_a:+.2f} A")
         if not powered:

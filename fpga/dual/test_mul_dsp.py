@@ -112,7 +112,9 @@ int main(int argc, char **argv) {
             cs_was[n] = cs;
         }
         t.adc_miso_a = (first[0] ? 1 : 0) | (first[1] ? 2 : 0); t.adc_miso_b = t.adc_miso_a;
-        if (c > 300) {                      // after the design's own reset (256 clocks): ask both channels to run
+        t.sys_ok = (c < 3000 || c >= 6000);
+        if (c == 9000) { CH(0, regs__DOT__clear_fault) = 1; CH(1, regs__DOT__clear_fault) = 1; }
+        if (c > 9010) {                      // after the design's own reset (256 clocks): ask both channels to run
             CH(0, regs__DOT__run_req) = 1; CH(1, regs__DOT__run_req) = 1;
             CH(0, regs__DOT__heartbeat) = 1; CH(1, regs__DOT__heartbeat) = 1;
         }

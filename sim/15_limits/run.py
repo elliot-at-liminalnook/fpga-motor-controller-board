@@ -80,7 +80,7 @@ def ladder():
     s.log_every = 257           # seven points a PWM period, and not in step with it: an average of them is a true average
     start(s, THETA, OFFSET)
     s.event(0, "locked1", 1); s.event(0, "locked2", 1)
-    # Register 32 is the FPGA's own limit on winding current, 70 A unless told otherwise (2026-12-10). It is lifted
+    # Register 32 is the FPGA's own limit on winding current, 60 A unless told otherwise (2026-12-10). It is lifted
     # here, above the board's trip, so that the last step still reaches the trip: this run is about the hardware.
     for ch in (1, 2):
         s.write(2e-3, ch, 32, amps(120))
@@ -113,12 +113,12 @@ def features():
     return s.run("limits_features")
 
 
-I_MAX, I_BRAKE, FW_BIG = 70.0, 10.0, 60     # A: part 6. The first two are channel_core.v's (register 32 after reset; I_BRAKE)
+I_MAX, I_BRAKE, FW_BIG = 60.0, 10.0, 60     # A: part 6. The first two are channel_core.v's (register 32 after reset; I_BRAKE)
 T_STOP, T_FIN = T_END, T_END + 0.14
 
 
 def stops():
-    """Channel 1: 70 A asked and up to 60 A of field weakening: the two together must stay within 70 A.
+    """Channel 1: 70 A asked and up to 60 A of field weakening: the two together must stay within 60 A.
     Channel 2: as in features(), 30 A and up to 30 A of field weakening, to its top speed; then the HOST asks for a stop."""
     s = rig.Scenario(T_FIN)
     start(s)
@@ -344,7 +344,7 @@ whole = np.hypot(np.convolve(data["id_true1"], box, mode="same"), np.convolve(da
 run1 = (data["t"] > T_GO + 5e-3) & (data["t"] < T_FIN - 2e-3)
 id1, iq1 = mean(data, "id_true1", T_FIN - 6e-3, T_FIN - 2e-3), mean(data, "iq_true1", T_FIN - 6e-3, T_FIN - 2e-3)
 ref1 = mean(data, "iq_ref1", T_FIN - 6e-3, T_FIN - 2e-3) * FS_I / 32768
-a = FW_BIG * 198 / (32768 / FS_I)      # what the FPGA asks for along the magnets: its amps scale is x 198, a true amp is 198.6
+a = min(FW_BIG * 198, amps(I_MAX) - 1024) / (32768 / FS_I)      # what the FPGA asks for along the magnets: its amps scale is x 198, a true amp is 198.6
 lim_hand = max(0.0, I_MAX - 0.375 * a if I_MAX - 0.375 * a >= a else (I_MAX - a) * 2.625)     # channel_core.v's rule, by hand
 report(float(whole[run1].max()) < 1.05 * I_MAX and a > 0.5 * FW_BIG,
        f"channel 1, 70 A asked and up to {FW_BIG} A of field weakening: the winding's whole current was never above {float(whole[run1].max()):.1f} A "

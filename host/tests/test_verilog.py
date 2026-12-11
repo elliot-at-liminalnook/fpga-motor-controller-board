@@ -120,10 +120,10 @@ ch = Channel(bus, 1)
 print("2. After reset")
 pins = outputs(bus)
 report(all(pins[name] == R.RESET[reg] for name, reg in OUTPUT_OF.items()) and pins["run_req"] == 0,
-       f"the output pins: everything 0 except pole pairs {pins['pairs']} and the winding limit {pins['i_max']} (70 A)")
+       f"the output pins: everything 0 except pole pairs {pins['pairs']} and the winding limit {pins['i_max']} (60 A)")
 got = {a: ch.read(a) for a in range(33)}
 report(all(got[a] == R.RESET.get(a, 0) for a in range(33)), f"read through the library, registers 0 to 32: the same ({bus.replies} answers decoded, {bus.acked} frames acknowledged by the module)")
-report(abs(R.q15_to_amps(got[32]) - 70.0) < 0.003, f"register 32 as amperes: {R.q15_to_amps(got[32]):.3f} A")
+report(abs(R.q15_to_amps(got[32]) - 60.0) < 0.003, f"register 32 as amperes: {R.q15_to_amps(got[32]):.3f} A")
 
 # ---------------------------------------------------------------------------------------------------------------
 print("3. Every address, written and read back: the Verilog against the library's model of it")
@@ -156,8 +156,8 @@ report(res.ok and res.loop_slower == 2 and res.moved_low16 == -7021 and abs(res.
        f"(test_identify.py's hand calculation: 42.3134, 15.9998, 2.91765; within 0.1 %)")
 bus.set("ident_moved", 0x12348000)
 report(ch.read(24) == 0x8000, "register 24 is the LOW 16 bits of the 32-bit count: 0x12348000 reads 0x8000")
-bus.set("vbus", 0xFFF); bus.set("ident_flags", 0xFF)
-report(ch.read(28) == 0x0FFF and ch.read(27) == 0x00FF, "the 12-bit bus voltage and the 8-bit flags fill the low bits only")
+bus.set("vbus", 0xFFF); bus.set("ident_flags", 0x1FF)
+report(ch.read(28) == 0x0FFF and ch.read(27) == 0x01FF, "the 12-bit bus voltage and the 9-bit flags fill the low bits only")
 
 # ---------------------------------------------------------------------------------------------------------------
 print("5. The library's commands, seen on the module's output pins")

@@ -25,8 +25,8 @@
 //   when the filter setting has changed, one period's two frames are replaced by a GPO_VALUE write, then one frame
 //   that asks for input 0 (so the next period starts as every other). That frame's data is input 0 again (A and
 //   B), so it is NOT stored: "skip" marks it. The period gives no new readings: da, db, dc and vbus keep the
-//   previous period's values, a matched set. "done" is still given, once, so that every period has exactly one:
-//   channel_core.v's speed (turn <= angle - angle_then, on each done) takes one done to be one period. Until
+//   previous period's values, a matched set. "period" is still given, once, so that every period has exactly one:
+//   channel_core.v's speed (turn <= angle - angle_then, on each period) requires this cadence. Only fresh data raises done. Until
 //   2026-12-10 that frame's input-0 data went into dc and vbus (audit 2026-12-10, finding 24;
 //   tests/test_ads7038_filter_change.py).
 //
@@ -42,8 +42,8 @@ module ads7038_link #(parameter DIV = 4, parameter GAP = 22) (
     output reg         sclk, cs_n, mosi,
     input  wire        miso_a, miso_b,      // converter 1, converter 2
     output reg  [11:0] da, db, dc, vbus,
-    output reg         done,                // one clock, once per PWM period: da, db, dc and vbus are all new, except in
-                                            // a period that rewrote the filter setting, where all four are unchanged
+    output reg         done,        // one clock only for a complete NEW set
+    output reg         period,      // timebase including a held set during a filter write
     output reg         ready                // the converters are set up
 );
     localparam S_GAP = 3'd0, S_SHIFT = 3'd1, S_HOLD = 3'd2, S_LATCH = 3'd3;
@@ -67,6 +67,7 @@ module ads7038_link #(parameter DIV = 4, parameter GAP = 22) (
         endcase
     endfunction
     always @(posedge clk) begin
+        period <= 1'b0;
         done <= 1'b0;
         if (rst) begin
             state <= S_GAP; init <= 0; phase <= 2'd2; filt_set <= 0; rewrite <= 1'b0; skip <= 1'b0; bits <= 0; div <= 0; out <= 0;
@@ -110,7 +111,8 @@ module ads7038_link #(parameter DIV = 4, parameter GAP = 22) (
                     da <= sha; db <= shb; cs_n <= 1'b1; state <= S_GAP; div <= 0; phase <= 2'd1;
                 end else begin                                           // frame 2 is finished: C and the bus
                     if (ready && !skip) begin dc <= sha; vbus <= shb; end
-                    done <= ready;                                       // not for the very first frame after set-up
+                    done <= ready && !skip;
+                    period <= ready;                                       // not for the very first frame after set-up
                     skip <= 1'b0; ready <= 1'b1; state <= S_HOLD;       // chip select stays low
                 end
             end

@@ -167,6 +167,8 @@ def check_cst(text, ports, gowin):
         for a in attr[port]:
             if a.get("IO_TYPE") != "LVCMOS33":
                 bad.append(f"{port} is not LVCMOS33")
+            if port == "sys_ok" and a.get("PULL_MODE") != "DOWN":
+                bad.append("sys_ok must pull down")
             if way == "output" and a.get("PULL_MODE") != "NONE":
                 bad.append(f"{port} is an output with a pull of the pin's own ({a.get('PULL_MODE')})")
             if way == "output" and a.get("DRIVE") not in ("2", "4", "6", "8", "12", "16"):      # DS1103 table 2-5, p22
@@ -205,6 +207,8 @@ PLANTED = [("two ports on one ball", lambda t: t.replace('IO_LOC "can_rx" H7;', 
            ("a port left out", lambda t: "\n".join(l for l in t.split("\n") if '"wdt_kick"' not in l), "wdt_kick has 0 balls"),
            ("a pull-up on an output the board pulls down", lambda t: t.replace(f'IO_PORT "{first_out}" IO_TYPE=LVCMOS33 DRIVE=8 PULL_MODE=NONE;',
                                                                            f'IO_PORT "{first_out}" IO_TYPE=LVCMOS33 DRIVE=8 PULL_MODE=UP;'), "pull of the pin's own")]
+PLANTED.append(("a floating stop input biased to run", lambda t: t.replace(
+    'IO_PORT "sys_ok" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;', 'IO_PORT "sys_ok" IO_TYPE=LVCMOS33 PULL_MODE=UP;'), "sys_ok must pull down"))
 for what, change, expect in PLANTED:
     changed = change(on_disk)
     caught = check_cst(changed, ports, gowin)
@@ -368,7 +372,7 @@ module PLLA #(parameter FCLKIN = "", IDIV_SEL = 1, FBDIV_SEL = 1, MDIV_SEL = 8, 
 endmodule
 module dual_top (input clk, hold, output [5:0] inh, inl, output [1:0] fpga_en, cs_drv_n, input [1:0] nfault,
     output [1:0] adc_sclk, adc_cs_n, adc_mosi, input [1:0] adc_miso_a, adc_miso_b, enc_a, enc_b, enc_z, trip,
-    output [1:0] trip_reset, input can_rx, output can_tx, output wdt_kick);
+    output [1:0] trip_reset, input can_rx, sys_ok, output can_tx, output wdt_kick);
     assign {{inh, inl, fpga_en, cs_drv_n, adc_sclk, adc_cs_n, adc_mosi, trip_reset, can_tx, wdt_kick}} = {{26{{1'b1}}}};
 endmodule
 // the shell: the same pins, and the two internal lines part 5 compares, "go" and dual_top's "hold"
@@ -376,7 +380,7 @@ module tb (input clk50, output [5:0] inh, inl, output [1:0] fpga_en, cs_drv_n, a
            output can_tx, wdt_kick, go, hold);
     tang25k_top dut (.clk50(clk50), .inh(inh), .inl(inl), .fpga_en(fpga_en), .cs_drv_n(cs_drv_n), .nfault(2'b11),
         .adc_sclk(adc_sclk), .adc_cs_n(adc_cs_n), .adc_mosi(adc_mosi), .adc_miso_a(2'b0), .adc_miso_b(2'b0),
-        .enc_a(2'b0), .enc_b(2'b0), .enc_z(2'b0), .trip(2'b0), .trip_reset(trip_reset), .can_rx(1'b1), .can_tx(can_tx), .wdt_kick(wdt_kick));
+        .enc_a(2'b0), .enc_b(2'b0), .enc_z(2'b0), .trip(2'b0), .trip_reset(trip_reset), .can_rx(1'b1), .sys_ok(1'b1), .can_tx(can_tx), .wdt_kick(wdt_kick));
     assign go = dut.go;
     assign hold = dut.dual.hold;
 endmodule

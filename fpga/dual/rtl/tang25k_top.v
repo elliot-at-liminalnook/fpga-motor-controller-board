@@ -133,7 +133,7 @@ module tang25k_top (
     input  wire [1:0] enc_a, enc_b, enc_z,
     input  wire [1:0] trip,
     output wire [1:0] trip_reset,
-    input  wire can_rx,
+    input  wire can_rx, sys_ok,
     output wire can_tx,
     output wire wdt_kick
 );
@@ -182,7 +182,7 @@ module tang25k_top (
         .inh(d_inh), .inl(d_inl), .fpga_en(d_fpga_en), .cs_drv_n(d_cs_drv_n), .nfault(nfault),
         .adc_sclk(d_adc_sclk), .adc_cs_n(d_adc_cs_n), .adc_mosi(d_adc_mosi), .adc_miso_a(adc_miso_a), .adc_miso_b(adc_miso_b),
         .enc_a(enc_a), .enc_b(enc_b), .enc_z(enc_z), .trip(trip), .trip_reset(d_trip_reset),
-        .can_rx(can_rx), .can_tx(d_can_tx), .wdt_kick(d_wdt_kick)
+        .can_rx(can_rx), .sys_ok(sys_ok), .can_tx(d_can_tx), .wdt_kick(d_wdt_kick)
     );
 
     // 4b: low until "go"

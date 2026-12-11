@@ -109,7 +109,7 @@ static void converters() {                    // after every look: what the conv
     }
 }
 struct Frame { int ch, addr, value; std::string bits; };
-static std::vector<Frame> setup_f, hb_f, run_f;
+static std::vector<Frame> setup_f, hb_f, run_f, clear_f;
 static std::deque<const std::string *> queue;
 static const std::string *playing = nullptr;
 static size_t play_at = 0;
@@ -126,7 +126,7 @@ static void tester() {                        // at each falling edge of clk36: 
     top->can_rx = level && tx;
 }
 static void bus_quiet() { queue.clear(); playing = nullptr; gap = 500; hb_auto = false; }
-static void benign() { top->nfault = 3; top->trip = 0; top->enc_a = 0; top->enc_b = 0; top->enc_z = 0; top->can_rx = 1; }
+static void benign() { top->sys_ok = 1; top->nfault = 3; top->trip = 0; top->enc_a = 0; top->enc_b = 0; top->enc_z = 0; top->can_rx = 1; }
 static void random_inputs() {
     unsigned long long r = rng();
     top->nfault = r & 3; top->trip = (r >> 2) & 3; top->enc_a = (r >> 4) & 3; top->enc_b = (r >> 6) & 3; top->enc_z = (r >> 8) & 3;
@@ -250,7 +250,7 @@ static void wrong_clock(i64 when) {           // the clock before lock: stopped,
     stat["clock_kind_" + std::to_string(k)] += 1;
 }
 
-static int REG_RESET(int addr) { return addr == 18 ? 7 : addr == 32 ? 13902 : 0; }      // can_regs2.v, the "if (rst)" line
+static int REG_RESET(int addr) { return addr == 18 ? 7 : addr == 32 ? 11916 : 0; }      // can_regs2.v, the "if (rst)" line
 static int reg_now(int n, int addr) {
     switch (addr) {
         case 0: return CHSIG(n, regs__DOT__run_req);
@@ -308,11 +308,13 @@ static void quiet_window(long periods, bool heartbeats) {       // no run comman
 
 // Write every register, start the channels in "which" (bit 0 = motor 1), and wait until they are in RUN.
 static bool start_running(int which) {
+    top->sys_ok = 1; clocks(2100); top->sys_ok = 0; clocks(2100); top->sys_ok = 1; clocks(2100);
     phase = "writing the registers"; hb_auto = false;
     for (auto &f : setup_f) queue.push_back(&f.bits);
     if (!until([] { return queue.empty() && !playing && gap == 0; }, 20 * MS, "the register writes to go out")) return false;
     for (auto &f : setup_f) if (reg_now(f.ch, f.addr) != f.value)
         fail(RIG, "channel %d register %d reads %d after %d was written over CAN", f.ch + 1, f.addr, reg_now(f.ch, f.addr), f.value);
+    for (auto &f : clear_f) queue.push_back(&f.bits);
     queue.push_back(&hb_f[0].bits); queue.push_back(&hb_f[1].bits); since_hb = 0; hb_auto = true;
     expect_off = false;
     for (int n = 0; n < 2; n++) if ((which >> n) & 1) queue.push_back(&run_f[n].bits);
@@ -358,7 +360,7 @@ int main(int argc, char **argv) {
     std::ifstream in(argv[2]);
     for (std::string line; std::getline(in, line);) {
         std::istringstream ls(line); std::string k; Frame f; ls >> k >> f.ch >> f.addr >> f.value >> f.bits;
-        (k == "S" ? setup_f : k == "H" ? hb_f : run_f).push_back(f);
+        (k == "S" ? setup_f : k == "H" ? hb_f : k == "C" ? clear_f : run_f).push_back(f);
     }
     Verilated::commandArgs(argc, argv);
     top = new Vtang25k_top_tb;

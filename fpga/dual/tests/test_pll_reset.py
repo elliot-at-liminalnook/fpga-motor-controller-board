@@ -89,14 +89,14 @@ module PLLA #(parameter FCLKIN = "", IDIV_SEL = 1, FBDIV_SEL = 1, MDIV_SEL = 8, 
 endmodule
 module dual_top (input wire clk, hold, output wire [5:0] inh, inl, output wire [1:0] fpga_en, cs_drv_n, input wire [1:0] nfault,
     output wire [1:0] adc_sclk, adc_cs_n, adc_mosi, input wire [1:0] adc_miso_a, adc_miso_b, enc_a, enc_b, enc_z, trip,
-    output wire [1:0] trip_reset, input wire can_rx, output wire can_tx, output wire wdt_kick);
+    output wire [1:0] trip_reset, input wire can_rx, sys_ok, output wire can_tx, output wire wdt_kick);
     assign {{inh, inl, fpga_en, cs_drv_n, adc_sclk, adc_cs_n, adc_mosi, trip_reset, can_tx, wdt_kick}} = {{26{{1'b1}}}};
 endmodule
 module tb (input wire clk50, output wire on, output wire driven, output wire go, output wire pll_reset);
     wire [5:0] inh, inl; wire [1:0] fpga_en, cs_drv_n, adc_sclk, adc_cs_n, adc_mosi, trip_reset; wire can_tx, wdt_kick;
     tang25k_top dut (.clk50(clk50), .inh(inh), .inl(inl), .fpga_en(fpga_en), .cs_drv_n(cs_drv_n), .nfault(2'b11),
         .adc_sclk(adc_sclk), .adc_cs_n(adc_cs_n), .adc_mosi(adc_mosi), .adc_miso_a(2'b0), .adc_miso_b(2'b0),
-        .enc_a(2'b0), .enc_b(2'b0), .enc_z(2'b0), .trip(2'b0), .trip_reset(trip_reset), .can_rx(1'b1), .can_tx(can_tx), .wdt_kick(wdt_kick));
+        .enc_a(2'b0), .enc_b(2'b0), .enc_z(2'b0), .trip(2'b0), .trip_reset(trip_reset), .can_rx(1'b1), .sys_ok(1'b1), .can_tx(can_tx), .wdt_kick(wdt_kick));
     // an undriven pin reads as 0 in this simulator; "!== 1'bz" asks whether it is driven
     assign on = |{{inh, inl, fpga_en, trip_reset, wdt_kick, adc_sclk, adc_mosi}} || (cs_drv_n[0] === 1'b1) || (adc_cs_n[0] === 1'b1) || (can_tx === 1'b1);
     assign driven = (cs_drv_n[0] !== 1'bz) || (cs_drv_n[1] !== 1'bz) || (adc_cs_n[0] !== 1'bz) || (adc_cs_n[1] !== 1'bz) || (can_tx !== 1'bz);

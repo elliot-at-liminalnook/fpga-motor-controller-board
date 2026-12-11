@@ -24,10 +24,8 @@ What this does NOT cover:
   - the test looks inside for two things only: each channel's state-machine step (to time an input change to
     the exact clock) and its controller's error flag.
 
-FAILS ON PURPOSE, 2026-12-10: "two reads of one channel sent back to back". can_regs2.v has room for one reply. A
-second read that arrives before the first reply has gone out (the host's identifier is lower, so it wins the
-wire) overwrites it: the host gets one reply, the second's. The check is left failing until the Verilog is
-changed or the owner decides the host must wait; it was tried against a changed copy and passes there.
+Two reads of one channel sent back to back must both get replies. The second
+read waits in the one-entry queue. A third simultaneous request is outside this test.
 
 Run: python3 fpga/dual/tests/test_can_regs2.py        (exit 0 pass, 1 fail, 2 not run)
 """
@@ -58,7 +56,7 @@ NBT = 36                                # clocks per bit at the slow rate (can_f
 INPUTS = [("rst", 1), ("ident_load", 1), ("ident_load_m", 1), ("ident_load_f", 1), ("ident_kff", 16),
           ("ident_pairs", 6), ("ident_offset", 13), ("ident_dir", 1), ("ident_kp", 16), ("ident_ki", 16),
           ("ident_dv", 16), ("ident_di", 16), ("ident_dvq", 16), ("ident_ds", 16), ("ident_tau", 16),
-          ("ident_moved", 32), ("ident_flags", 8), ("vbus", 12), ("speed", 16), ("position", 16), ("status", 16),
+          ("ident_moved", 32), ("ident_flags", 9), ("vbus", 12), ("speed", 16), ("position", 16), ("status", 16),
           ("id", 16), ("iq", 16), ("angle", 16)]
 OUTPUTS = [("run_req", 1), ("clear_fault", 1), ("heartbeat", 1), ("iq_cmd", 16), ("id_cmd", 16), ("kp", 16),
            ("ki", 16), ("target", 16), ("g1", 16), ("g2", 16), ("aux", 16), ("pairs", 6), ("offset", 13), ("dir", 1),
@@ -69,7 +67,7 @@ PULSES = ("clear_fault", "heartbeat", "ident_start")        # outputs that last 
 # ---------------------------------------------------------------------------------------------------------------
 # THE MODEL: the registers, from the comment at the top of can_regs2.v.
 RESET = {n: 0 for n, _ in OUTPUTS}
-RESET.update(pairs=7, i_max=13902)      # "70 A after reset": 13902 is the value can_regs2.v gives; the scale is not checked here
+RESET.update(pairs=7, i_max=11916)      # "60 A after reset": 11916 is the value can_regs2.v gives; the scale is not checked here
 WRITE = {1: ("iq_cmd", 0xFFFF), 2: ("id_cmd", 0xFFFF), 3: ("kp", 0xFFFF), 4: ("ki", 0xFFFF), 6: ("aux", 0xFFFF),
          7: ("target", 0xFFFF), 12: ("g1", 0xFFFF), 13: ("g2", 0xFFFF), 17: ("i_test", 0xFFFF), 18: ("pairs", 0x3F),
          19: ("offset", 0x1FFF), 20: ("dir", 1), 29: ("kff", 0xFFFF), 30: ("batt_max", 0xFFFF),
@@ -77,7 +75,7 @@ WRITE = {1: ("iq_cmd", 0xFFFF), 2: ("id_cmd", 0xFFFF), 3: ("kp", 0xFFFF), 4: ("k
 READ_IN = {8: ("status", 0xFFFF), 9: ("id", 0xFFFF), 10: ("iq", 0xFFFF), 11: ("angle", 0xFFFF), 14: ("speed", 0xFFFF),
            15: ("position", 0xFFFF), 21: ("ident_dv", 0xFFFF), 22: ("ident_di", 0xFFFF), 23: ("ident_tau", 0xFFFF),
            24: ("ident_moved", 0xFFFF), 25: ("ident_dvq", 0xFFFF), 26: ("ident_ds", 0xFFFF),
-           27: ("ident_flags", 0xFF), 28: ("vbus", 0xFFF)}
+           27: ("ident_flags", 0x1FF), 28: ("vbus", 0xFFF)}
 WRITABLE = sorted(WRITE)
 LOADS = {"ident_load": [("kp", "ident_kp"), ("ki", "ident_ki")],                    # what each "load" input copies in
          "ident_load_f": [("kff", "ident_kff")],
@@ -110,7 +108,7 @@ def model_write(addr, value, out):
 
 
 SECTIONS = [    # (name, what it shows, errors on the wire expected)
-    ("reset_values", "reset from a random starting state: every register 0, pole pairs 7, winding limit 13902", False),
+    ("reset_values", "reset from a random starting state: every register 0, pole pairs 7, winding limit 11916", False),
     ("registers", "every address 0-63 written and read back on both channels; bit 6 of the address byte ignored; "
                   "writes to read-only and unused addresses change nothing", False),
     ("inputs", "the read-only registers (8-11, 14, 15, 21-28) return the inputs, cut to their width", False),
@@ -713,7 +711,7 @@ FAULTS = [
      "clear-faults taken from bit 0"),
     ("ident_start_any", "regs", "5'd16: ident_start <= value[0];", "5'd16: ident_start <= 1'b1;", ["pulses"],
      "identify started by any write to 16, whatever the value"),
-    ("reset_value", "regs", "i_max <= 16'sd13902;", "i_max <= 16'sd15093;", ["reset_values"],
+    ("reset_value", "regs", "i_max <= 16'sd11916;", "i_max <= 16'sd15093;", ["reset_values"],
      "the winding limit's reset value changed"),
     ("reset_pairs", "regs", "pairs <= 6'd7; offset", "pairs <= 6'd0; offset", ["reset_values"], "pole pairs 0 after reset"),
     ("not_reset", "regs", "i_test <= 0; kff <= 0;", "kff <= 0;", ["reset_values", "reset_mid"],

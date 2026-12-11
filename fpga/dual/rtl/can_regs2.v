@@ -11,7 +11,7 @@
 //   29 back-EMF constant for the loop's feed-forward (set by 16, or written by the host; 0 = none)
 //   30 battery current limit, drawing    31 battery current limit, charging (both as currents; 0 = none)
 //   6, bits 15:8: the most current field weakening may spend, in amps (0 = none)
-//   32 the most current in the windings, torque and field weakening together (2026-12-10). 70 A after reset:
+//   32 the most current in the windings, torque and field weakening together (2026-12-10). 60 A after reset:
 //      at 76 A, with the motor turning fast, the ripple on top reached the board's 80 A trip (lesson 15, part 6).
 //      The address is now six bits (it was five, and 32 would have been read as 0).
 // In modes 1 and 2 register 1, the current target, is the current LIMIT. The rest of this text is the original's.
@@ -97,7 +97,7 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
         if (ident_load_f && !rst) kff <= ident_kff;
         if (ident_load_m && !rst) begin pairs <= ident_pairs; offset <= ident_offset; dir <= ident_dir; end
         if (rst) begin
-            step <= 0; run_req <= 1'b0; iq_cmd <= 0; id_cmd <= 0; kp <= 0; ki <= 0; target <= 0; g1 <= 0; g2 <= 0; aux <= 0; pairs <= 6'd7; offset <= 0; dir <= 1'b0; i_test <= 0; kff <= 0; batt_max <= 0; regen_max <= 0; i_max <= 16'sd13902; addr <= 0; hi <= 0; rx_raddr <= 0; busy <= 1'b0; q <= 1'b0;
+            step <= 0; run_req <= 1'b0; iq_cmd <= 0; id_cmd <= 0; kp <= 0; ki <= 0; target <= 0; g1 <= 0; g2 <= 0; aux <= 0; pairs <= 6'd7; offset <= 0; dir <= 1'b0; i_test <= 0; kff <= 0; batt_max <= 0; regen_max <= 0; i_max <= 16'sd11916; addr <= 0; hi <= 0; rx_raddr <= 0; busy <= 1'b0; q <= 1'b0;
         end else case (step)
             // The controller's store answers one clock after the address is given: each byte gets two clocks.
             4'd0: if (rx_valid && rx_id == ID && rx_dlc == 4'd3) begin rx_raddr <= 6'd0; step <= 4'd1; end

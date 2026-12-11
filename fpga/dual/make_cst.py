@@ -26,7 +26,8 @@ THE PIN SETTINGS, and why:
                  which a pull-up in the pin would work against; the chip selects have 2.2 kohm pull-ups on the board.
                  The heaviest load on a pin is such a pull-down held high: 3.3 V / 1.5 kohm = 2.2 mA, well inside 8 mA.
                  8 mA is the first value in Gowin's list. No reference for choosing it over 4: design decision.
-  every input    PULL_MODE=UP. The lines with a resistor on the board have pull-ups there (nFAULT, MISO), so the
+  sys_ok         PULL_MODE=DOWN. A disconnected stop signal must inhibit both motors.
+  other inputs   PULL_MODE=UP. The lines with a resistor on the board have pull-ups there (nFAULT, MISO), so the
                  pin's own agrees with them; the others are driven by a part. adc_miso_b, the second converter's data
                  line, has no resistor on the board, and whether the converter drives it between readings was not
                  looked up: the pin's pull-up (400 uA at most: DS1103 table 3-16, as read in circuit.py) gives it
@@ -71,8 +72,7 @@ PULLED_DOWN = {f"M{n}_{s}" for n in circuit.CHANNELS for s in circuit.PULLED_DOW
 # tang25k_top.v it is left out of tang25k.cst, and test_cst.py and build.py print it as OPEN instead of failing.
 # Once the port is in the RTL it is handled like any other, and test_cst.py FAILS until its line here is removed.
 # Any OTHER port of circuit.py's table missing from the RTL stops this script.
-PENDING = {"sys_ok": "circuit.py added SYS_OK (J1 pin 18, ball G8) on 2026-12-10 for the audit's findings 0 and 7; "
-                     "the RTL port is another change's work"}
+PENDING = {}
 
 
 def table():
@@ -116,6 +116,8 @@ def cst_text():
         lines.append(f'IO_LOC "{port}" {ball};')
         if way[port] == "output":
             lines.append(f'IO_PORT "{port}" IO_TYPE=LVCMOS33 DRIVE={DRIVE} PULL_MODE=NONE;')
+        elif port == "sys_ok":
+            lines.append(f'IO_PORT "{port}" IO_TYPE=LVCMOS33 PULL_MODE=DOWN;')
         else:
             if net in PULLED_DOWN:
                 sys.exit(f"make_cst.py: {port} ({net}) is an input and the board pulls it down: not thought of")

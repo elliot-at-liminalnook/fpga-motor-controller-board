@@ -21,7 +21,7 @@
 //   S n                     "sample" given (one per PWM period)
 //   F n nclk sdi ch label   chip select rose after nclk clocks carrying sdi (hex); input ch sampled; label number
 //   W n addr data           a register write decoded
-//   D n da db dc vbus       "done" high (the four words as they are at that clock)
+//   D n da db dc vbus       "period" high (the four words as they are at that clock)
 //   R n                     "ready" rose
 //   X n da db dc vbus       one of the four output words changed
 #include "Vads7038_link.h"
@@ -78,7 +78,7 @@ int main(int argc, char **argv) {
         last_cs = cs; last_sclk = sclk;
         if (t.ready && !last_ready) printf("R %ld\n", n);
         last_ready = t.ready;
-        if (t.done) printf("D %ld %x %x %x %x\n", n, t.da, t.db, t.dc, t.vbus);
+        if (t.period) printf("D %ld %x %x %x %x\n", n, t.da, t.db, t.dc, t.vbus);
         unsigned now[4] = {t.da, t.db, t.dc, t.vbus};
         bool moved = false;
         for (int i = 0; i < 4; i++) { moved |= now[i] != was[i]; was[i] = now[i]; }

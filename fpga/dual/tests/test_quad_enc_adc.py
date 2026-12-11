@@ -785,6 +785,7 @@ ADC_PROPS = [
 ]
 SHIFT_UP = "if (div == DIV / 2 - 1) begin sclk <= 1'b1; sha <= {sha[10:0], miso_a}; shb <= {shb[10:0], miso_b}; end"
 ADC_MUTANTS = [
+    ("stale", "stale data marked done during a filter write", "rewrite", [("done <= ready && !skip;", "done <= ready;")]),
     ("gap", "chip select high for 21 clocks (583 ns) instead of 22", "tconv", [("parameter GAP = 22", "parameter GAP = 21")]),
     ("gap7", "chip select high for 7 clocks and frame 1 cut to 6 bits: a cycle of 32 clocks, 889 ns", "cycle",
      [("parameter GAP = 22", "parameter GAP = 7"), ("bits <= 6'd12; out <= {5'b10001, 19'b0}", "bits <= 6'd6; out <= {5'b10001, 19'b0}")]),
@@ -814,21 +815,9 @@ ADC_MUTANTS = [
      [("sha <= {sha[10:0], miso_a};", "sha <= {miso_a, sha[11:1]};")]),
     ("sticky", "\"done\" is never taken down again", "done", [("        done <= 1'b0;\n        if (rst) begin", "        if (rst) begin done <= 1'b0;")]),
     ("early", "\"done\" given for the first frame after set-up, which carries no readings", "done",
-     [("if (ready) begin dc <= sha;", "if (1'b1) begin dc <= sha;")]),
+     [("done <= ready && !skip;", "done <= 1'b1;")]),
     ("ready", "\"ready\" is high from reset", "ready", [("vbus <= 0; ready <= 1'b0;", "vbus <= 0; ready <= 1'b1;")]),
 ]
-# The change proposed for the fault this test finds (see "rewrite"): the frame after any write is marked as carrying
-# no result, with the spare value of "phase", so no new flip-flop is needed.
-ADC_FIX = [
-    ("if (init == 3'd4) phase <= 2'd1;", "if (init == 3'd4) phase <= 2'd3;"),
-    ("end else begin rewrite <= 1'b0; phase <= 2'd1; end", "end else begin rewrite <= 1'b0; phase <= 2'd3; end"),
-    ("if (ready) begin dc <= sha; vbus <= shb; done <= 1'b1; end", "if (phase == 2'd1) begin dc <= sha; vbus <= shb; done <= 1'b1; end"),
-]
-
-
-ADC_UNFIX = [(new, old) for old, new in ADC_FIX[2:]]
-
-
 def adc_results(exe, d, tag, stims, margin_stim, delays=(0, 20, 39, 40, 45)):
     """property -> (ok, text); and the measured figures of the first run."""
     allbad = {k: [] for k, _ in ADC_PROPS}
@@ -892,8 +881,7 @@ def main():
             jobs.append((f"me_{name}", "quad_enc", d / f"me_{name}/quad_enc.v", HERE / "quad_enc_adc_enc.cpp", [], *tail))
             if prop == "wrap":
                 jobs.append((f"me_{name}_1000", "quad_enc", d / f"me_{name}/quad_enc.v", HERE / "quad_enc_adc_enc.cpp", ["-GCPR=1000"], *tail))
-        fixed_already = mutate(adc_src, ADC_FIX) is None and mutate(adc_src, ADC_UNFIX) is not None
-        for name, what, prop, edits in ADC_MUTANTS + [("FIX", "", "", ADC_UNFIX if fixed_already else ADC_FIX)]:
+        for name, what, prop, edits in ADC_MUTANTS:
             text = mutate(adc_src, edits)
             if text is None:
                 unmade.append(f"converter link '{what or 'the proposed fix'}'")
@@ -975,19 +963,6 @@ def main():
             r, _ = adc_results(built[f"ma_{name}"][0], d, f"ma_{name}", short_stims, margin_stim, delays=(39, 40))
             caught = [k for k, _ in ADC_PROPS if not r[k][0]]
             line(prop in caught, f"{what}: must fail '{prop}'; failed {', '.join(caught) or 'nothing'}")
-        # 'rewrite' has no planted fault of its own if the module as it stands already fails it; then the copy
-        # with the proposed change shows the property can also pass.
-        if "ma_FIX" in built and built["ma_FIX"][0] is not None:
-            r, _ = adc_results(built["ma_FIX"][0], d, "ma_FIX", stims, margin_stim)
-            still = [k for k, _ in ADC_PROPS if not r[k][0]]
-            if fixed_already:                               # the module has the change: the planted fault is the old code
-                line("rewrite" in still, f"a period spent writing the filter setting ends in \"done\" (the module before the change of ADC_FIX): "
-                                         f"must fail 'rewrite'; failed {', '.join(still) or 'nothing'}")
-            else:                                           # the module as it stands IS the fault; show the property can pass
-                line(not still, "a copy of the module with the change proposed for 'rewrite' (ADC_FIX in this script): "
-                                + ("every property holds" if not still else "still fails " + ", ".join(still)))
-        else:
-            line(False, "no planted fault for 'rewrite': neither ADC_FIX nor its reverse fits the module's text any more")
         for u in unmade:
             line(False, f"planted fault could not be made, the module's text has changed: {u}")
     print("PASS" if not fails else f"FAIL: {fails} check(s)")

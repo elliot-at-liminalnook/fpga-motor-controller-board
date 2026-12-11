@@ -149,6 +149,7 @@ def frames(path):
                 30: r.randint(1000, 30000), 31: r.randint(1000, 30000), 32: r.randint(5000, 13000)}
         out += [f"S {ch} {a} {v} {fr(ch, a, v)}" for a, v in vals.items()]
     out += [f"H {ch} 5 0 {fr(ch, 5, 0)}" for ch in (0, 1)]
+    out += [f"C {ch} 0 2 {fr(ch, 0, 2)}" for ch in (0, 1)]
     out += [f"R {ch} 0 1 {fr(ch, 0, 1)}" for ch in (0, 1)]
     path.write_text("\n".join(out) + "\n")
 

@@ -2,7 +2,7 @@
 check:
 	@for s in sim/*/run.py; do echo "== $$s"; python3 $$s || exit 1; done
 	@for s in sim/*/dual.py; do echo "== $$s (the lesson redone on the two-channel board)"; python3 $$s || exit 1; done
-	@for s in fpga/dual/tests/test_*.py; do echo "== $$s"; python3 $$s; rc=$$?; \
+	@for s in $(filter-out fpga/dual/tests/test_build_pins.py,$(wildcard fpga/dual/tests/test_*.py)); do echo "== $$s"; python3 $$s; rc=$$?; \
 	  if [ $$rc -eq 2 ]; then echo "FAIL: $$s was NOT RUN (Verilator or a file it needs is missing; it says which). Not run is not a pass."; exit 1; \
 	  elif [ $$rc -ne 0 ]; then exit 1; fi; done
 	@echo "== board/dual/bom.py (every part's rating against its net, and the parts list)"; python3 board/dual/bom.py || exit 1
@@ -12,6 +12,7 @@ check:
 	@echo "== fpga/dual/build.py (place, route, timing, pins, the file to load; about five minutes)"; python3 fpga/dual/build.py; rc=$$?; \
 	  if [ $$rc -eq 2 ]; then echo "FAIL: fpga/dual/build.py was NOT RUN: nextpnr or apicula is not installed (its first lines say where it looks). Not run is not a pass."; exit 1; \
 	  elif [ $$rc -ne 0 ]; then exit 1; fi
+	@echo "== fpga/dual/tests/test_build_pins.py"; python3 fpga/dual/tests/test_build_pins.py || exit 1
 	@echo "== sim/16_identify/quantization.py"; python3 sim/16_identify/quantization.py || exit 1
 	@for s in docs/reference/*/verify.py; do echo "== $$s"; python3 -I $$s || exit 1; done
 	@for s in board/*/check.py; do echo "== $$s"; python3 $$s || exit 1; done

@@ -38,7 +38,7 @@ WHAT IS CHECKED (each line of the output is one of these; "by hand" lines compar
   cut       cut is within 0 .. 32768 at every clock, and follows cut + room / 8 held to 0 .. 32768 each period,
             where room = limit - battery current; it is 32768 when the bridge is off.
   cut=batt  The battery current figure is sqrt 3 / 2 x (vd id + vq iq), from the numbers the loop itself used.
-  id_fw     id_fw is within [-fw_max, 0] after every change, fw_max = min(amps x 198, 32767); and it follows
+  id_fw     id_fw is within [-fw_max, 0] after every change, fw_max = min(held amps x 198, max(0, i_max - 1024)); and it follows
             id_fw + (31130 - voltage) / 32 each period.
   brake     While the safety block is stopping (its state 2), the torque asked for is I_BRAKE with the sign
             OPPOSITE to the true electrical speed: the encoder's direction as the stand-in turns it, turned round
@@ -130,8 +130,8 @@ PLANTED = [
      "(lim1 >= aid) ? lim1[15:0] : lim2[15:0];",
      "(lim1 >= aid || plant == 8'd2) ? lim1[15:0] : lim2[15:0];"),
     (3, "limit", "negative torque current is not limited",
-     "(iq_cut16 < -iq_lim) ? -iq_lim : iq_cut16;",
-     "(iq_cut16 < -iq_lim && plant != 8'd3) ? -iq_lim : iq_cut16;"),
+     "(iq_src < -iq_lim) ? -iq_lim : iq_src;",
+     "(iq_src < -iq_lim && plant != 8'd3) ? -iq_lim : iq_src;"),
     (4, "cut", "cut is not held at 1.0",
      "(cut_n > 18'sd32768) ? 16'd32768 :",
      "(cut_n > 18'sd32768 && plant != 8'd4) ? 16'd32768 :"),
@@ -148,9 +148,9 @@ PLANTED = [
     (8, "id_fw", "id_fw is not held at -fw_max",
      "(fw_n < -fw_max) ? -fw_max : fw_n[15:0];",
      "(fw_n < -fw_max && plant != 8'd8) ? -fw_max : fw_n[15:0];"),
-    (9, "id_fw", "fw_max wraps negative above 165 A",
-     "(fw_w > 17'd32767) ? 16'sd32767 :",
-     "(fw_w > 17'd32767 && plant != 8'd9) ? 16'sd32767 :"),
+    (9, "id_fw", "field weakening ignores the winding current headroom",
+     "(fw_w > {1'b0, fw_cap}) ? $signed(fw_cap) :",
+     "(fw_w > {1'b0, fw_cap} && plant != 8'd9) ? $signed(fw_cap) :"),
     (10, "brake", "the brake pushes the way the motor turns",
      "wire signed [15:0] brake = (turn > 16'sd0) ? -I_BRAKE : (turn < 16'sd0) ? I_BRAKE : 16'sd0;",
      "wire signed [15:0] brake0 = (turn > 16'sd0) ? -I_BRAKE : (turn < 16'sd0) ? I_BRAKE : 16'sd0;\n"
@@ -159,8 +159,8 @@ PLANTED = [
      "angle <= ident_force ? ident_angle : dir ? -electrical : electrical;",
      "angle <= ident_force ? ident_angle : (dir && plant != 8'd11) ? -electrical : electrical;"),
     (12, "trip-go", "the trip does not hold the PWM off before the zero measurement is over  [on the proposed change]",
-     ".run(run && awake), .cmp_a(cmp_a)",
-     ".run(run && awake && !(fixon && gate_p && !(plant == 8'd12 && !zeroed))), .cmp_a(cmp_a)"),
+     ".run(run && awake && !halt), .cmp_a(cmp_a)",
+     ".run(run && awake && !fault_drv && !fault_brake && !fault_still && line_ok && !(gate_p && !(plant == 8'd12 && !zeroed))), .cmp_a(cmp_a)"),
     (13, "reset-pls", "a trip clocks the board's latch by itself",
      "if (t2 && run) tripped <= 1'b1;",
      "if (t2 && run && plant != 8'd16) tripped <= 1'b1;\n"
@@ -191,7 +191,7 @@ PLANTED = [
 DECL_OLD = "    localparam W = 11;\n"
 DECL_NEW = "    localparam W = 11;\n    reg [7:0] plant; reg fixon;\n"
 ON_FIX = {12, 16, 18}
-PROPOSED = (".run(run && awake), .cmp_a(cmp_a)", ".run(run && awake && !t2 && !tripped), .cmp_a(cmp_a)")
+PROPOSED = (".run(run && awake && !halt), .cmp_a(cmp_a)", ".run(run && awake && !t2 && !tripped), .cmp_a(cmp_a)")
 
 
 def s16(x):
@@ -571,8 +571,9 @@ def limit_model(idt, imax, cut16, ia, iiq):
     lim1 = imax - (aid >> 2) - (aid >> 3)
     lim2 = (room << 1) + (room >> 1) + (room >> 3)
     lim = np.where(room <= 0, 0, np.where(lim1 >= aid, s16(lim1), s16(lim2)))
+    cut16 = np.where(ia == 1, iiq, cut16)
     want = np.where(cut16 > lim, lim, np.where(cut16 < s16(-lim), s16(-lim), cut16))
-    return np.where(ia == 1, iiq, want), room, lim1 >= aid
+    return want, room, lim1 >= aid
 
 
 def check_limit(log):
@@ -591,7 +592,8 @@ def check_limit(log):
                  f"iq_asked {asked[i]}, the model {model[i]}")
     res["limit=m"] = (len(bad), len(L), first)
     # the rule itself, in ordinary arithmetic
-    n = ia == 0
+    n = np.ones_like(ia, dtype=bool)
+    cut16 = np.where(ia == 1, iiq, cut16)
     a, d = np.abs(asked).astype(float), np.abs(idt).astype(float)
     est = np.maximum(a, d) + 0.375 * np.minimum(a, d)
     none = room <= 0
@@ -656,8 +658,8 @@ def check_cut(log):
     return res, dict(cut_low=int((cut < 32768).sum()), cut_zero=int((cut == 0).sum()))
 
 
-def fw_max(a8):
-    return np.minimum(np.asarray(a8) * 198, 32767)
+def fw_max(a8, imax):
+    return np.minimum(np.asarray(a8) * 198, np.maximum(0, imax - 1024))
 
 
 def check_fw(log):
@@ -665,28 +667,28 @@ def check_fw(log):
     P = log.P
     wrong, checked, first = 0, 0, None
     recent = []                                      # (clock, fw_max) of the settings in force lately
-    for c, idfw, a8 in F:
+    for c, idfw, a8, imax in F:
         if c <= 8:
             continue
-        recent.append((c, int(fw_max(a8))))
+        recent.append((c, int(fw_max(a8, imax))))
         recent = [x for i, x in enumerate(recent) if i == len(recent) - 1 or recent[i + 1][0] > c - 2 * PERIOD - 300]
         allowed = max(m for _, m in recent)
         checked += 1
         if idfw > 0 or idfw < -allowed:
             wrong += 1
-            first = first or f"clock {c}: id_fw {idfw} with the limit {a8} A (fw_max {int(fw_max(a8))}; allowed {-allowed} to 0)"
+            first = first or f"clock {c}: id_fw {idfw} with the limit {a8} A (fw_max {int(fw_max(a8, imax))}; allowed {-allowed} to 0)"
     notes = dict(fw_changes=checked)
     if len(P) >= 3:
         cyc, idfw, aux, vd, vq, run = (log.p(n) for n in ("cyc", "idfw", "aux", "vd", "vq", "run"))
         seg = log.seg()
-        a8 = aux >> 8
+        a8, imax = log.p("fw_amps"), log.p("imax")
         avd, avq = np.abs(vd), np.abs(vq)
         vmag = np.maximum(avd, avq) + (np.minimum(avd, avq) >> 2) + (np.minimum(avd, avq) >> 3)
-        nxt = np.clip(idfw + ((31130 - vmag) >> 5), -fw_max(a8), 0)
+        nxt = np.clip(idfw + ((31130 - vmag) >> 5), -fw_max(a8, imax), 0)
         want = np.where((run[:-1] == 1) & (run[1:] == 1) & (a8[:-1] != 0), nxt[:-1], 0)
-        fc = np.array([c for c, _, _ in F], dtype=np.int64)
+        fc = np.array([c for c, _, _, _ in F], dtype=np.int64)
         # leave out a period in which the setting changed between two readings (the scripts change it at a reading)
-        a8f = np.array([a for _, _, a in F], dtype=np.int64)
+        a8f = np.array([a for _, _, a, _ in F], dtype=np.int64)
         chg = fc[1:][a8f[1:] != a8f[:-1]]
         inside = np.zeros(len(P) - 1, bool)
         for c in chg:
@@ -702,7 +704,7 @@ def check_fw(log):
         wrong += int(bad.sum())
         checked += int(same.sum())
         notes["fw_low"] = int((idfw < 0).sum())
-        notes["fw_floor"] = int(((idfw == -fw_max(a8)) & (idfw < 0)).sum())
+        notes["fw_floor"] = int(((idfw == -fw_max(a8, imax)) & (idfw < 0)).sum())
     return {"id_fw": (wrong, checked, first)}, notes
 
 
@@ -899,7 +901,7 @@ def pts_fw(log):
         return int(idfw[i]) if i is not None else None
     return [("id_fw with 40 A allowed and the voltage at its limit", v("deep"), -7920, 0, "40 x 198: 39.9 A"),
             ("id_fw once the voltage is small again", v("back"), 0, 0, "31130 / 32 = 972 a period back up, held at 0"),
-            ("id_fw with 200 A allowed", v("wide"), -32767, 0, "200 x 198 = 39600, held at 32767: 165 A"),
+            ("id_fw with 200 A allowed", v("wide"), -12879, 0, "200 x 198 = 39600, held at 13903 - 1024 = 12879"),
             ("id_fw when the limit is lowered back to 40 A", v("narrow"), 0, 0, "back up at 972 a period"),
             ]
 

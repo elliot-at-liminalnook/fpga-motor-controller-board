@@ -17,7 +17,8 @@ from .registers import FS_I, CPR, T_PWM, VBUS_PER_CODE
 
 BOARD_R = 0.0027 + 0.0005        # ohm: sim/16_identify/run.py, BOARD_R
 FLAG_DONE, FLAG_NO_CURRENT, FLAG_DID_NOT_TURN, FLAG_NO_SPEED, FLAG_ABANDONED = 1, 2, 4, 8, 16   # identify.v, "flags"
-FLAG_TEXT = {FLAG_NO_CURRENT: "no current flowed (is a motor connected?)",
+FLAG_TEXT = {0x100: "motor did not settle",
+             FLAG_NO_CURRENT: "no current flowed (is a motor connected?)",
              FLAG_DID_NOT_TURN: "the rotor did not turn (is it free to?)",
              FLAG_NO_SPEED: "the motor never reached the speed the back-EMF measurement needs",
              FLAG_ABANDONED: "abandoned: the bridge was not running, stopped during the run, or the other channel was being identified"}
@@ -60,7 +61,7 @@ class IdentifyResult:
 
     @property
     def ok(self):
-        return bool(self.flags & FLAG_DONE) and not self.flags & 0b11110
+        return bool(self.flags & FLAG_DONE) and not self.flags & 0x11E
 
     def as_dict(self):
         return asdict(self)
@@ -68,7 +69,7 @@ class IdentifyResult:
     def lines(self):
         nan = lambda x, scale, unit, digits=2: "not measured" if math.isnan(x) else f"{x * scale:.{digits}f} {unit}"   # noqa: E731
         return [f"finished {'with no complaint' if self.ok else 'WITH COMPLAINTS: ' + '; '.join(self.complaints) if self.flags & 1 else 'NOT FINISHED: ' + '; '.join(self.complaints)}"
-                f" (flags {self.flags & 31:05b})",
+                f" (flags {self.flags & 511:09b})",
                 f"  bus voltage        {self.bus_volts:.1f} V",
                 f"  resistance         {nan(self.resistance_ohm, 1e3, 'mohm', 1)} measured, {nan(self.winding_resistance_ohm, 1e3, 'mohm', 1)} without the board's own {BOARD_R * 1e3:.1f}",
                 f"  inductance         {nan(self.inductance_h, 1e6, 'uH', 1)}",

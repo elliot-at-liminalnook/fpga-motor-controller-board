@@ -83,7 +83,7 @@ static void adc_react() {
 
 // ---- what is watched
 static int p_first = 1;
-static int l_prev[6], f_prev[2] = {99999, -1}, g_prev = -1, tr_prev = -1, r_prev = -1, s_prev = -1, e_prev = -1, rst_prev = -1;
+static int l_prev[6], f_prev[3] = {99999, -1, -1}, g_prev = -1, tr_prev = -1, r_prev = -1, s_prev = -1, e_prev = -1, rst_prev = -1;
 static int cutmin = 1 << 20, cutmax = -1, fwmin = 1 << 20, fwmax = -(1 << 20), runlow = 0, auxz = 0;
 static int m2vd = 0, m2id = 0, m3vq = 0, m3iq = 0, m4want = 0, m4cut = 0, m4state = 0, m4turn = 0;
 static bool quiet_l = false;
@@ -91,7 +91,7 @@ static bool quiet_l = false;
 static void monitors() {
     int rst = t.rst;
     if (rst != rst_prev) { if (rst_prev != -1) printf("%c %lld\n", rst ? 'A' : 'Z', cyc); rst_prev = rst; }
-    int state = R(state), cut = R(cut), idfw = s16(R(id_fw)), aux8 = (t.aux >> 8) & 255;
+    int state = R(state), cut = R(cut), idfw = s16(R(id_fw)), aux8 = R(fw_amps);
     if (cut < cutmin) cutmin = cut;
     if (cut > cutmax) cutmax = cut;
     if (idfw < fwmin) fwmin = idfw;
@@ -106,7 +106,7 @@ static void monitors() {
     if (!quiet_l && memcmp(l, l_prev, sizeof l)) {
         printf("L %lld %d %d %d %d %d %d\n", cyc, l[0], l[1], l[2], l[3], l[4], l[5]); memcpy(l_prev, l, sizeof l);
     }
-    if (idfw != f_prev[0] || aux8 != f_prev[1]) { printf("F %lld %d %d\n", cyc, idfw, aux8); f_prev[0] = idfw; f_prev[1] = aux8; }
+    if (idfw != f_prev[0] || aux8 != f_prev[1] || t.i_max != f_prev[2]) { printf("F %lld %d %d %d\n", cyc, idfw, aux8, s16(t.i_max)); f_prev[2] = t.i_max; f_prev[0] = idfw; f_prev[1] = aux8; }
     int g = (t.inh | t.inl) != 0;
     if (g != g_prev) { printf("G %lld %d\n", cyc, g); g_prev = g; }
     if ((int)t.trip != tr_prev) { printf("T %lld %d\n", cyc, (int)t.trip); tr_prev = t.trip; }
@@ -123,18 +123,18 @@ static void monitors() {
         if (p_first) {
             printf("H cyc state run awake zeroed zn count zcount pos cut cutmin cutmax ibatt bmax rmax idfw fwmin fwmax aux vd vq id iq "
                    "turn want iqcut16 asked paced iqref idref idtot imax idcmd iqcmd dir pairs rate rateage m2vd m2id m3vq m3iq m4want "
-                   "m4cut m4state m4turn runlow auxz d0 d1 d2 za zb zc cmpa cmpb cmpc fast tripped t2 open identvd status mok angle\n");
+                   "m4cut m4state m4turn runlow auxz d0 d1 d2 za zb zc cmpa cmpb cmpc fast tripped t2 open identvd status mok angle fw_amps\n");
             p_first = 0;
         }
         printf("P %lld %d %d %d %d %d %d %d %lld %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d "
-               "%d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d\n",
+               "%d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d\n",
                cyc, state, (int)R(run), (int)R(awake), (int)R(zeroed), (int)R(zn), (int)R(count), (int)R(zcount), pos, cut, cutmin,
                cutmax, s16(R(i_batt)), s16(t.batt_max), s16(t.regen_max), idfw, fwmin, fwmax, (int)t.aux, s16(R(vd)), s16(R(vq)),
                s16(t.id), s16(t.iq), s16(R(turn)), s16(R(iq_want_raw)), s16(R(iq_cut16)), s16(R(iq_asked)), s16(R(iq_paced)),
                s16(R(iq_ref)), s16(R(id_ref)), s16(R(id_total)), s16(t.i_max), s16(t.id_cmd), s16(t.iq_cmd), (int)t.dir, (int)t.pairs,
                rate, rate_age, m2vd, m2id, m3vq, m3iq, m4want, m4cut, m4state, m4turn, runlow, auxz, (int)R(d0), (int)R(d1), (int)R(d2),
                (int)R(zero_a), (int)R(zero_b), (int)R(zero_c), (int)R(cmp_a), (int)R(cmp_b), (int)R(cmp_c), (int)R(fast),
-               (int)R(tripped), (int)R(t2), (int)t.ident_open, s16(t.ident_vd), (int)t.status, (int)R(mul_ok), (int)t.angle);
+               (int)R(tripped), (int)R(t2), (int)t.ident_open, s16(t.ident_vd), (int)t.status, (int)R(mul_ok), (int)t.angle, aux8);
         cutmin = 1 << 20; cutmax = -1; fwmin = 1 << 20; fwmax = -(1 << 20); runlow = 0; auxz = 0;
         if (rate_age < 1000000) rate_age++;
     }
@@ -213,7 +213,7 @@ int main(int argc, char **argv) {
     if (!f) { perror(argv[1]); return 3; }
     static char buf[1 << 16];
     setvbuf(stdout, buf, _IOFBF, sizeof buf);
-    t.nfault = 1; t.ident_mul_ok = 1; t.rst = 1; t.pairs = 7; t.i_max = 13903;
+    t.stop_fault = 0; t.nfault = 1; t.ident_mul_ok = 1; t.rst = 1; t.pairs = 7; t.i_max = 13903;
     char line[512];
     while (fgets(line, sizeof line, f)) {
         char cmd[64] = "", a1[256] = "";

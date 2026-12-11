@@ -307,7 +307,7 @@ KP15, KI15 = 2335, 2277
 KFF15 = round(FLUX15 * (2 * math.pi / 65536 / T_PWM) / (50.4 / math.sqrt(3)) * 32768 * 256)
 OFFSET15, THETA15 = 8192 - 293, 293 * 2 * math.pi / 8192
 T_GO = 20e-3
-I_MAX = 70.0                   # A: register 32 after reset (can_regs2.v: 13902)
+I_MAX = 60.0                   # A: register 32 after reset (can_regs2.v: 11916)
 
 
 def start15(s, theta=0.0, offset=0, channels=(1, 2)):
@@ -363,7 +363,7 @@ T_LIMIT = 0.26
 
 
 def limit_scenario(d):
-    """Lesson 15's hardest case for the winding current, on channel 1: 70 A asked (the FPGA's own limit) with up to 60 A
+    """Lesson 15's hardest case for the winding current, on channel 1: 60 A asked (the FPGA's own limit) with up to 60 A
     of field weakening, run up to top speed."""
     s = rig.Scenario(T_LIMIT)
     s.log_every = 257
@@ -429,7 +429,7 @@ def figures(m, ch, d, result):
     r = summary["ident"][ch]
     flux = kt / (1.5 * pairs)
     flags = int(r["flags"])
-    out = {"finished": bool(flags & 1) and not flags & 0b11110, "flags": flags, "pairs": r["pairs"] == pairs, "dir": r["dir"] == (sensor < 0),
+    out = {"finished": bool(flags & 1) and not flags & 0x11E, "flags": flags, "pairs": r["pairs"] == pairs, "dir": r["dir"] == (sensor < 0),
            "trip": any(k.endswith("_TRIP") and v == 1 and t > 5e-3 for t, k, v in events), "acks": summary["acks"] == summary["frames"]}
     v_half = v_host(r["vbus_code"]) / math.sqrt(3)
     r_seen = r["dv"] / r["di"] * v_half / FS_I if r["di"] else float("nan")
@@ -617,7 +617,7 @@ for mi, m in enumerate(MOTORS):
           f"angle {b['angle']:+.1f} deg, back-EMF {(b['flux'] - 1) * 100:+.1f} %, current after {(b['iq'] - 1) * 100:+.1f} %)")
     good = [r for r in runs if r["finished"]]
     report(len(good) == DRAWS and all(r["acks"] and not r["trip"] for r in runs), f"all {DRAWS} runs finished with no complaint and no trip" if len(good) == DRAWS else
-           f"{DRAWS - len(good)} of {DRAWS} runs did not finish: flags {[format(r['flags'] & 31, '05b') for r in runs if not r['finished']]}")
+           f"{DRAWS - len(good)} of {DRAWS} runs did not finish: flags {[format(r['flags'] & 511, '09b') for r in runs if not r['finished']]}")
     report(all(r["pairs"] for r in good) and all(r["dir"] for r in good), f"pole pairs {pairs} and sensor direction: right on every board")
     if not good:
         continue

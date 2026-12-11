@@ -21,14 +21,11 @@ THE CHECKS.
   C1  dc and vbus NEVER hold a result of input 0, at any clock (the finding; the verifier's wording). Likewise
       da and db never hold a result of input 1.
   C2  every word is from the right converter: da and dc from converter 1, db and vbus from converter 2.
-  C3  at every "done" the four words are a matched, fresh set: da and db from the sample taken at that period's
-      "sample" (chip select rising at the top of the PWM counter), dc and vbus from the very next sample.
-      EXCEPT in a period whose frames were replaced by a filter write: there the four words must be exactly the
-      ones of the "done" before (not refreshed; ads7038_link.v's header says so).
-  C4  exactly one "done" per PWM period after the first, filter-change periods included. Why a "done" is kept in
-      that period: motion.v's speed (channel_core.v, "turn <= angle - angle_then" on every done) takes one done to
-      be one period; a missing done would double one speed sample. The safety block's link watchdog would accept
-      a missing one (it counts periods without a heartbeat), so that was not the reason.
+  C3  at each period tick the four words match their expected sample numbers. A filter write
+      preserves the previous four words. test_quad_enc_adc.py separately requires "done" to
+      signal only fresh samples and plants a false completion.
+  C4  exactly one "period" tick per PWM period after the first, including filter changes.
+      The speed calculation takes the change in angle once per period.
   C5  each change of filt reaches the converters: a GPO_VALUE (register 0x0B) write with bit 5 = filt[0] and
       bit 6 = filt[1], in the period the change is seen.
   RIG the test's own plumbing: "ready" rose, every period got its "sample", frames were seen.
@@ -58,6 +55,7 @@ PERIODS = 40
 CHANGES = {10: 1, 17: 3, 18: 2, 30: 0}
 # (name, file text as it is, text planted, checks that must catch it)
 MUTANTS = [
+    ("lost_tick", "period <= ready;", "period <= ready && !skip;", ("C4",)),
     ("no_skip", "if (ready && !skip) begin dc <= sha; vbus <= shb; end", "if (ready) begin dc <= sha; vbus <= shb; end",
      ("C1", "C3")),
 ]
@@ -83,6 +81,7 @@ def build(exe, env, d, text):
 
 
 def judge(log):
+    # D records the period tick. test_quad_enc_adc checks fresh data separately.
     """{check: [failure texts]} and some counts, from the harness's log."""
     bad = {k: [] for k in ("C1", "C2", "C3", "C4", "C5", "RIG")}
     S, F, W, D, X, ready = [], [], [], [], [], False
@@ -129,7 +128,7 @@ def judge(log):
         lo, hi = starts[k], starts[k + 1]
         dones = [d for d in D if lo <= d[0] < hi]
         if k >= 1 and len(dones) != 1:
-            bad["C4"].append(f"period {k}{' (filter changed)' if k in changed else ''}: {len(dones)} dones")
+            bad["C4"].append(f"period {k}{' (filter changed)' if k in changed else ''}: {len(dones)} ticks")
         # the sample taken at this period's "sample": chip select rises on the clock edge that sees it
         here = rise_at.get(lo)
         if here is None:
@@ -139,13 +138,13 @@ def judge(log):
             words = d[1:]
             if k in changed:
                 if prev is not None and words != prev:
-                    bad["C3"].append(f"period {k} (filter changed): done with " + " ".join(f"{n}={v:03x}" for n, v in zip(names, words))
-                                     + "; wanted the previous done's words unchanged: " + " ".join(f"{n}={v:03x}" for n, v in zip(names, prev)))
+                    bad["C3"].append(f"period {k} (filter changed): tick with " + " ".join(f"{n}={v:03x}" for n, v in zip(names, words))
+                                     + "; wanted the previous tick's words unchanged: " + " ".join(f"{n}={v:03x}" for n, v in zip(names, prev)))
             else:
                 want_ab, want_c = here[4] & 127, (here[4] + 1) & 127
                 got = [lab(v) for v in words]
                 if got != [want_ab, want_ab, want_c, want_c]:
-                    bad["C3"].append(f"period {k}: done with samples {got}; wanted [{want_ab}, {want_ab}, {want_c}, {want_c}]")
+                    bad["C3"].append(f"period {k}: tick with samples {got}; wanted [{want_ab}, {want_ab}, {want_c}, {want_c}]")
             prev = words
     # C5
     for p in sorted(changed):
@@ -176,11 +175,11 @@ def main():
         real = build(exe, env, tmp / "real", text)
         log = subprocess.run([str(real)] + args, capture_output=True, text=True, timeout=120).stdout
         bad, nd, nw, nc = judge(log)
-        print(f"1. ads7038_link.v as it is: {PERIODS} periods, filt changed {nc} times, {nd} dones, {nw} register writes")
+        print(f"1. ads7038_link.v as it is: {PERIODS} periods, filt changed {nc} times, {nd} ticks, {nw} register writes")
         what = {"C1": "dc and vbus never hold a result of input 0; da and db never one of input 1",
                 "C2": "da and dc from converter 1, db and vbus from converter 2",
-                "C3": "each done: a matched fresh set (A, B from this period's sample, C and bus from the next); after a filter write, the set before, unchanged",
-                "C4": "exactly one done per PWM period, filter-change periods included",
+                "C3": "each timebase tick: a matched fresh set (A, B from this period's sample, C and bus from the next); after a filter write, the set before, unchanged",
+                "C4": "exactly one timebase tick per PWM period, filter-change periods included",
                 "C5": "each change of filt reaches the converters as a GPO_VALUE write in that period",
                 "RIG": "the test's own plumbing: ready, one sample per period, frames seen"}
         for k, t in what.items():

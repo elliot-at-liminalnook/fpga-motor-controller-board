@@ -33,7 +33,7 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 ROOT = HERE.parents[2]
 V = pathlib.Path.home() / ".local/opt/arch-verilator/usr"
-BUILD = pathlib.Path("/tmp/claude-1000/s/375823816851/scratchpad/protection_audit")
+BUILD = ROOT / "fpga" / "dual" / "build" / "protection_audit"
 
 FS = 165.0
 PERIOD = 1800

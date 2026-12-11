@@ -144,7 +144,7 @@ int main(int argc, char **argv) {
     if (argc < 2) { fprintf(stderr, "usage: harness script\n"); return 3; }
     FILE *f = fopen(argv[1], "r");
     if (!f) { perror(argv[1]); return 3; }
-    t.nfault = 1; t.ident_mul_ok = 1; t.rst = 1; t.pairs = 7; t.i_max = 13903; t.trip = 0;
+    t.stop_fault = 0; t.nfault = 1; t.ident_mul_ok = 1; t.rst = 1; t.pairs = 7; t.i_max = 13903; t.trip = 0;
     char line[512];
     while (fgets(line, sizeof line, f)) {
         char cmd[64] = "", a1[256] = "", a2[64] = "", a3[64] = "";
