@@ -1,9 +1,27 @@
 # The new board: feature list
 
-**What to take away:** this is the list of what our own board will do. It
-is a proposal. Nothing in it is decided until the owner marks it, and
-nothing in it has been designed. It is the specification the schematic
-will later be checked against.
+## Current requirements for the two-channel board (2026-12-11)
+
+Maximise useful motor speed and capability. Keep the controller robust,
+inexpensive to manufacture and easy to source. Board size is flexible.
+These owner decisions override conflicting earlier rows, including cut 5.
+See [decision 43](decisions.md#owner-43) for the trade-offs and
+[current checks](STATUS.md#checks-2026-12-11) for the evidence.
+
+| Feature | Owner's choice | Status and remaining work |
+|---|---|---|
+| Speed and electrical braking (U) | Enforce a motor-specific speed limit **and** add a switched brake resistor to absorb excess energy. Aim for the highest verified speed. | [Braking study](studies/d01-brake.md). Absent from the dual schematic. Size for both motors, including loss of the battery. No new speed approved. |
+| Emergency stop (T) | Test the stop at each startup. Releasing it must leave the motors off. Require an explicit reset and a fresh run command. | [Stop study](studies/d10-can-loss-estop.md). Hardware signal drawn. Integration and restart tests outstanding. |
+| Lost communication | Choose the response in software by fault and motor role wherever control is still possible. | Hardware disables both drives when cable power disappears. Test a silent computer separately from a pulled cable. |
+| Load-bearing joints (Y) | Hold position even without power. | Mechanical holding, interface and load tests outstanding. A brake resistor cannot hold a stationary joint. |
+| Winding current (O) | 30 A continuous target per motor, 60 A peak for a few seconds. Allow automatic reduction after heavy use. | Register 32 still starts at 70 A. Verify the new limit across FPGA and host, heat, standstill and simultaneous loads. |
+| Sustained output | Stagger switching first, then consider more capacitors. | [Capacitor simulation](../sim/09_bus_capacitors/DUAL.md) only. Validate timing and current control on both motors. |
+| Battery protection | Include a fuse at the battery in the system. Simulate and verify the complete path. | [Fuse study](studies/d02-fuse.md). Pack, cable, fuse selection, coordination with the board fuse and pre-charge method remain open. |
+| Position sensing (P) | Differential encoder per motor. Emulate the signal path. | [Port tests](../sim/19_encoder_ports/README.md) and digital counting tests exist separately. Choose a sensor and test both together. |
+| FPGA (R) | Optimise the current module first. Move to a larger one if needed. | Measure capacity and timing after integration before committing to a socket. |
+| Cooling and production (AE) | Prefer components on one face where economical. Compare frame cooling with a dedicated heatsink. | [Heat model](studies/d09-thermal.md). Compare total assembled cost and measure cooling before assigning a continuous rating. |
+
+The sections below record how the requirements and drawings evolved.
 
 ## What it is for
 
@@ -137,7 +155,7 @@ What the stop-line fix of 2026-12-09 costs the board: 4 parts (an inverter, an A
 and the isolator's last spare channel towards the battery side. 386 parts and 235 nets with it. It also changes what
 the board does: pulling the CAN cable out, or losing its 5 V, now turns both motors' drivers off at once, and the
 motors coast. There is no ramp down first. That goes against part of `decisions.md` 36 b, which had cut the old
-board's hardware for a lost cable; for the owner to confirm.
+board's hardware for a lost cable. See decision 43 for the new fault policy.
 
 What block 8 (the encoder ports) costs the board: 44 parts, 22 for each motor (a 10-pin cable connector, a 16-pin
 receiver, a current-limited supply switch, three solder jumpers, thirteen resistors, three capacitors). It needs

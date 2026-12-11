@@ -1,4 +1,42 @@
-# Prototype channel: what is built
+# Motor controller status
+
+<a id="checks-2026-12-11"></a>
+## Active two-channel board · 2026-12-11
+
+**Blocked for fabrication.** [Requirements](features.md) · [Owner decisions](decisions.md#owner-43) · [Proposed 24-hour plan](dual/REV-A-PLAN.md)
+
+Targeted reruns from revision `5ddfad7`, using temporary copies for generated
+outputs. The full `make check` was not run. No hardware tested.
+
+- `python3 board/dual/check.py` failed at layout. Regenerating the schematic
+  passed electrical rules and matched all 429 parts and 1,382 pins on 259
+  nets. The PCB also has 429 parts. The December 10 note about 22 missing
+  parts is stale.
+- The saved PCB and saved schematic agree with each other. **Both are stale.**
+  Generation from `circuit.py` reveals six encoder pull-ups at 2.2 kΩ where
+  the saved files say 4.7 kΩ (R107, R111, R115, R120, R124, R128).
+  The layout check had 51 passes, five failures and two open items. Failures
+  were the isolation gap at C125, driver capacitor paths on each motor,
+  the six value mismatches and 499 missing connections across 92 nets.
+  Still open are the on-board fuse copper and manufacturer rules.
+  All three planted layout checks passed.
+- `python3 fpga/dual/test_cst.py` failed. The schematic assigns the stop
+  input `sys_ok`, but the FPGA top module lacks the port.
+- `python3 sim/09_bus_capacitors/dual.py` passed. In the equal-load comparison,
+  staggering by a quarter period reduced worst combined ripple from 0.919 to
+  0.196 A per amp of phase current. A half period gave 0.914. The older
+  half-period suggestion in `circuit.py` is misleading. This model does
+  not establish a higher continuous current or implement the timing change.
+- `python3 sim/12_power_on/dual.py` passed its startup cases. Battery fuse
+  selection, short-circuit clearing and cable protection still need proof.
+- `python3 sim/19_encoder_ports/run.py` gave 22 passes with the encoder
+  supply margin open. `python3 fpga/dual/tests/test_quad_enc_adc.py` passed
+  the encoder checks but failed on a false conversion completion during
+  filter configuration. A proposed fix passed in a test copy only. A glitch
+  coincident with a real encoder edge also produced a two-count error in
+  the diagnostic. Test the complete differential path under noise.
+
+## Earlier prototype notes
 
 The live tracker for the prototype channel. "Checked by" names what
 would fail if the feature were wrong. The decisions behind the list are

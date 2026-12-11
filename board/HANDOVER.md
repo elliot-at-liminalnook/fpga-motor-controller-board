@@ -1,5 +1,9 @@
 # Handover: the two-channel motor controller
 
+**Update, 2026-12-11.** See the [owner's answers](decisions.md#owner-43),
+[rerun results](STATUS.md#checks-2026-12-11) and [proposed work plan](dual/REV-A-PLAN.md).
+The sections below are the December 10 snapshot.
+
 **Date:** 2026-12-10. Written between about 15:15 and 15:45, after the machine crashed at 15:08.
 
 **How it was made.** Seven read-only passes over the project's files each wrote one section (sections 1 to 7). A

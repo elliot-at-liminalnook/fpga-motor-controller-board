@@ -1,4 +1,7 @@
-# Decisions made without asking
+# Design decisions
+
+[Decision 43](#owner-43) records the owner’s 2026-12-11 answers for the dual board.
+The introduction below describes the original prototype log.
 
 The owner asked for a prototype channel built without stopping for
 questions, with each question written down: what was chosen, what else
@@ -1438,3 +1441,28 @@ uncaught before and caught after, each in a copy of the project.
 
 **Not covered:** the shunt's real terminal temperature; the PG low level at 0.36 mA; whether the new footprints
 fit the layout (the layout is another's and now differs from the schematic on these parts).
+
+<a id="owner-43"></a>
+## 43. Owner's decisions for the two-channel controller (2026-12-11)
+
+**Design priority.** Compete on capability, especially speed, and make the board robust.
+Minimise total manufacturing cost and favour available parts. More board area
+and a more expensive FPGA are acceptable. Small size and the number of possible
+factories are secondary. The [feature list](features.md) records the requirements.
+The checks below are how we propose to verify those choices.
+
+| Decision | Consequences and evidence needed |
+|---|---|
+| Speed limit plus a switched brake resistor, reopening cut 5 | Budget board space, heat removal and fault protection. Test simultaneous braking, external drive, loss of the battery and a failed brake circuit. The speed-only calculation and single-channel resistor example cannot set the new limits. |
+| Startup stop test and manual restart | Test the stop path on every power-up. Prove a stuck signal, an old run request or a restored link cannot start a motor. Clearing the fault and starting are separate actions. |
+| Software response by fault and motor role | Specify defaults and test timeouts, cable loss and recovery. Controlled slowing needs power and a working controller. Independent hardware stops take priority. No particular timeout or braking current selected. |
+| Load-bearing joints hold on power loss | Select a power-independent means of holding the actual load. Account for engagement delay, wear and release sequencing. Which hardware belongs on the PCB is open. |
+| 60 A peak winding current per channel, 30 A sustained goal, automatic reduction allowed | Replaces the proposed 66 A default. Keep independent trips. Determine burst and recovery times from tests. A winding limit is distinct from a battery or fuse rating. |
+| Stagger switching first, consider extra capacitors second | Test a quarter-period offset against aligned counters, including unequal speeds, braking, sampling timing and a stopped channel. Extra capacitors add cost, area and charge at startup. No quantity approved. |
+| Evaluate a dedicated heatsink alongside frame cooling | Compare bare board, assembly, mounting hardware and cooling at the same production quantity. Putting components on one side still allows copper on both faces and internal layers. [JLCPCB's assembly fee table](https://jlcpcb.com/help/article/pcb-assembly-price) lists higher standard setup and stencil charges for two-sided assembly. Actual board quotes remain open. |
+| Include battery-side protection in the system and parts list | Verify the pack's fault current, cables, connectors, temperature, charging, pre-charge and fuse clearing data. Decide separately whether the board fuse stays. No new switch, pre-charge method or fuse part selected. |
+| Optimise before changing FPGA modules | Use a larger module if necessary to keep the capabilities and protections. Recheck timing and availability. A module change may require new connections, placement and programming support. |
+| Differential position feedback with emulation | Exercise complementary A/B and index signals through the receiver and FPGA, including reversal, noise and disconnection. Model, resolution, cable length and power budget remain open. |
+
+These answers do not approve all proposed hazard fixes, change the existing
+hardware ratings or authorise fabrication.
