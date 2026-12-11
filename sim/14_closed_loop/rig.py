@@ -130,3 +130,53 @@ def load(name):
 def amps(a):
     """A current in amperes as the FPGA's Q15 number."""
     return int(round(a / FS_I * 32768))
+
+
+# ---------------------------------------------------------------------------------------------------------------------
+# PARTS THAT ARE NOT PERFECT (lesson 22, sim/22_tolerances). Nothing above uses any of this: a scenario with no error
+# given runs exactly as it did before.
+def board_parts():
+    """Where the parts whose errors matter are, read from board/dual/circuit.py: for each channel (1, 2) the shunts, the
+    amplifiers' numbers in sim.cpp, the two converters, the dividers' resistors and the comparators, by reference."""
+    import netlist
+    found = {}
+    for group, ref, lib_id, val, fp, nets, ds, note in netlist.circuit.PARTS:
+        tail = group[-1]
+        if not tail.isdigit() or group[:-1] not in ("power", "sense", "trip"):
+            continue
+        ch = found.setdefault(int(tail), {"shunt": {}, "amp": {}, "filter": {}, "adc": {}, "bus": {}, "oc": {}, "ov": {}, "cmp": {}})
+        nets_here = {n for n in nets.values() if n}
+        if note.startswith("shunt "):
+            ch["shunt"][note[6]] = ref
+            ch["shunt_text"] = val
+        elif note.startswith("current amplifier "):
+            ch["amp"][note[18]] = 3 * (int(tail) - 1) + "ABC".index(note[18])      # sim.cpp keeps them in this order
+        elif note == "current filter":
+            ch["filter"][[n for n in nets_here if "_CURR_" in n][0][-1]] = ref
+        elif note.startswith("converter 1,") or note.startswith("converter 2,"):
+            ch["adc"][int(note[10])] = ref
+        elif note.startswith("bus voltage divider, "):
+            ch["bus"][note.split(", ")[1]] = ref
+        elif note.startswith("trip thresholds, "):
+            ch["oc"][note.split(", ")[1]] = ref
+        elif note.startswith("over-voltage trip level, "):
+            ch["ov"][note.split(", ")[1]] = ref
+        elif note.startswith("trip comparators 1") and lib_id.endswith("LM339LV"):
+            ch["cmp"].update({"A_hi": ref + ".1", "A_lo": ref + ".2", "B_hi": ref + ".3", "B_lo": ref + ".4"})
+        elif note.startswith("trip comparators 2") and lib_id.endswith("LM339LV"):
+            ch["cmp"].update({"C_hi": ref + ".1", "C_lo": ref + ".2", "ov": ref + ".3"})
+    for n, ch in found.items():
+        assert len(ch["shunt"]) == 3 and len(ch["amp"]) == 3 and len(ch["adc"]) == 2 and len(ch["bus"]) == 3 and len(ch["oc"]) == 3 and len(ch["ov"]) == 2 and len(ch["cmp"]) == 7, (n, ch)
+    return found
+
+
+def imperfect(scenario, lines):
+    """Give this run's parts their errors: each line is one "X" line of sim.cpp without the X (see its main())."""
+    scenario.setup += [f"X {line}" for line in lines]
+
+
+def sense(name):
+    """What the three-currents check saw, once a PWM period: time, channel, what was left over (Q15 of 165 A), how many
+    periods in a row it has been over the limit, and the FPGA's three currents. Only written when parts have errors."""
+    import numpy as np
+    return np.loadtxt(BUILD / f"{name}.sense", ndmin=2)
