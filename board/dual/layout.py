@@ -104,8 +104,7 @@ MM, mm = pcbnew.FromMM, pcbnew.ToMM
 # CHOSEN: 2 oz on the two outer layers, 1 oz on the two inner ones. Why, and what it really carries, is worked out
 # in layoutcheck.py ("the stack-up"). In short: the fuse's maker asks for 6 oz, 33 mm wide; a board like that is a
 # special order and its thick copper cannot hold the 0.2 mm gaps of the module's sockets. 2 oz outside is the most
-# that is an ordinary order. NOT READ: any fabricator's page for 2 oz copper (docs/reference/fabricators has their
-# 1 oz figures only): whether 0.2 mm gaps and 0.15 mm tracks can be made in 2 oz is OPEN.
+# considered here. See MANUFACTURING.md for process limits and shop confirmations.
 STACK = {"F.Cu": 70e-6, "In1.Cu": 35e-6, "In2.Cu": 35e-6, "B.Cu": 70e-6}      # m of copper
 
 # ------------------------------------------------------------------ the floor plan
@@ -297,6 +296,8 @@ class Dual(chan.Layout):
         s.m_TrackMinWidth, s.m_ViasMinSize, s.m_MinThroughDrill = MM(0.15), MM(0.4), MM(0.2)
         s.m_HoleToHoleMin, s.m_CopperEdgeClearance, s.m_HoleClearance = MM(0.5), MM(0.3), MM(0.25)
         s.SetBoardThickness(MM(1.6))
+        s.m_FillVias = True
+        s.m_CapVias = True
         default = s.m_NetSettings.GetDefaultNetclass()
         default.SetClearance(MM(0.2)); default.SetTrackWidth(MM(SIGNAL)); default.SetViaDiameter(MM(0.6)); default.SetViaDrill(MM(0.3))
         pcbnew.KIID.SeedGenerator(7)       # every new item gets the same id on every run, so the board file is repeatable
@@ -432,6 +433,18 @@ class Dual(chan.Layout):
         self.place_seam()
         self.place_supplies()
         self.place_can()
+        # Bare copper alignment marks. No paste or placement entry. Keep a
+        # clear field around the dots, including where the router can pass.
+        cx, cy = MODULE
+        self.marks = [(LEFT + 3, H - 6), (W - 5, 11), (W - 5, H - 12),
+                      (cx - 13, cy - 12), (cx + 13, cy + 12)]
+        for k, (x, y) in enumerate(self.marks, 1):
+            mark = boardlib.add_footprint(self.board, "Fiducial", "Fiducial_1mm_Mask2mm", f"FID{k}",
+                                          "Fiducial", x, y, loader=chan.load_footprint)
+            mark.SetAttributes(mark.GetAttributes() | pcbnew.FP_BOARD_ONLY | pcbnew.FP_EXCLUDE_FROM_BOM
+                               | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
+            mark.Reference().SetVisible(False)
+            mark.Value().SetVisible(False)
         missing = set(self.parts) - set(self.placed)
         if missing:
             raise RuntimeError(f"not placed: {sorted(missing)}")
@@ -897,6 +910,7 @@ class Dual(chan.Layout):
         blocks = [(0, GAP_Y[0] - 0.3, GAP_X[1] + 0.3, GAP_Y[1] + 0.3), (GAP_X[0] - 0.3, GAP_Y[0] - 0.3, GAP_X[1] + 0.3, H),
                   (0, 0, W, 1.2), (0, H - 1.2, W, H), (0, 0, 1.2, H), (W - 1.2, 0, W, H)] + chan.Layout.hole_blocks()
         reach = MODULE_HOLE / 2 + 0.9
+        blocks += [(x - 1.15, y - 1.15, x + 1.15, y + 1.15) for x, y in self.marks]
         return blocks + [(x - reach, y - reach, x + reach, y + reach) for x, y in self.module_holes]
 
     def make_negotiator(self, log, extra_blocks=()):
@@ -1003,6 +1017,11 @@ class Dual(chan.Layout):
         boardlib.refill_zones(self.board)
         pcbnew.SaveBoard(str(BOARD), self.board)
         if final:                                           # poured once more from the file (../channel/layout.py, save)
+            # The KiCad 10 Python binding exposes a raw pointer for the
+            # stack description. Write it once, then read it through KiCad
+            # and save it again. manufacturing.py checks the resulting file.
+            from manufacturing import add_stack
+            add_stack(BOARD, STACK)
             again = pcbnew.LoadBoard(str(BOARD))
             again.BuildConnectivity()
             boardlib.refill_zones(again)

@@ -364,7 +364,7 @@ MANUAL = {      # parts lcsc-prices.json does not have. kind "snippet" or "guess
                          source="placeholder $3, as docs/research/price_estimate.py; a 63 V sister (EEHZS1J101P) was S$3.37 for one, S$1.46 for 400 at element14 Singapore"),
     "pin header": dict(kind="guess", ladder=[(1, 0.10)], stock="not read", source="placeholder $0.10, as docs/research/price_estimate.py"),
     "SPC02SYAN": dict(kind="guess", ladder=[(1, 0.10)], stock="not read", source="placeholder $0.10, the pin header's: no price was read for it"),
-    "Tang Primer 25K": dict(kind="snippet", ladder=[(1, 25.53)], stock="SparkFun and Core Electronics list it as retired; Sipeed's own shop not read",
+    "Tang Primer 25K": dict(kind="snippet", ladder=[(1, 25.53)], stock="Akizuki 129610 kit: 28 shown online at JPY 6,280 each (2026-12-11). SparkFun retired. Core-only price below unconfirmed.",
                             source=f"a marketplace listing for the core board alone, {SNIPPET}; $19 at its launch in 2024 (cnx-software.com, hackster.io)"),
 }
 # circuit.py's value -> (what to order, where its price is). "family" means circuit.py gives the chip without its

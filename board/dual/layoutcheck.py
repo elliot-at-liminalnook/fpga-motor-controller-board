@@ -194,8 +194,7 @@ def measured(name, amps, net, layers, flow, start, end, lo, hi, hand_width=None)
 # ------------------------------------------------------------------------------------------------ 1. stack-up
 print("1. The stack-up, and the sums")
 print(f"        four layers: front and back {THICK['F.Cu'] * 1e6:.0f} um ('2 oz'), the two inner {THICK['In1.Cu'] * 1e6:.0f} um ('1 oz'). In1 is ground, In2 is 3.3 V and the battery's plane.")
-print("        WHY: the phase copper is on the outer layers (MOSFET tabs, shunts, wire pads), so doubling them halves its heat; inner 1 oz is what board makers")
-print("        offer with 2 oz outside without a special order (believed; NO fabricator's page for 2 oz was read, see the OPEN line below).")
+print("        Stack in the drawing is checked against the build notes below. The assumed plating still needs shop confirmation.")
 sheet = RHO / THICK["F.Cu"]
 report(abs(sheet * 1e3 - 0.3225) < 0.005, f"sheet resistance of 70 um copper at 100 C: 1.72e-8 x 1.312 / 70e-6 = 0.322 mOhm per square by hand; computed {sheet * 1e3:.4f}")
 wall = math.pi * ((VIA_DRILL / 2) ** 2 - (VIA_DRILL / 2 - PLATING) ** 2)
@@ -204,8 +203,12 @@ report(abs(wall * 1e6 - 0.0216) < 0.0002 and abs(r_via * 1e3 - 1.672) < 0.02,
        f"one via (0.3 mm hole, 25 um wall ASSUMED, 1.6 mm long): wall pi x (0.15^2 - 0.125^2) = 0.0216 mm2, 2.257e-8 x 1.6e-3 / 0.0216e-6 = 1.67 mOhm by hand; computed {wall * 1e6:.4f} mm2, {r_via * 1e3:.3f} mOhm")
 report(abs(ipc(10.0, "F.Cu") - 0.048 * 20 ** 0.44 * (393.7 * 2.756) ** 0.725) < 0.01,
        f"the IPC-2221 formula as coded, 10 mm of 70 um outer copper, 20 C: 0.048 x 20^0.44 x (393.7 x 2.756 mil)^0.725 = {ipc(10.0, 'F.Cu'):.1f} A (FORMULA FROM MEMORY, UNVERIFIED: for comparison only)")
-still_open("no board maker's design rules for 2 oz outer copper were read (docs/reference/fabricators has 1 oz figures only). This board uses 0.2 mm tracks and gaps and "
-           "0.15 mm tracks at the module's sockets on 2 oz copper; makers often ask more than that for 2 oz. To settle before any order")
+import manufacturing
+screen = manufacturing.check(BOARD)
+for name, row in screen["checks"].items():
+    report(row["pass_check"], name + " " + row["detail"])
+for question in screen["shop_review"]:
+    still_open(question)
 
 # ------------------------------------------------------------------------------------------------ 2. power copper
 print("2. The power copper, link by link (cuts every 0.1 mm across the current; copper at 100 C; lower bounds: current spreads for free between cuts)")
@@ -345,7 +348,7 @@ reg = fp_of(REF[("supply", "12 V regulator")])
 ep_box = pad_box(big_pad(reg, "GND"))
 under_reg = [v for v in VIAS if v.GetNetname() == "GND" and ep_box[0] <= mm(v.GetPosition().x) <= ep_box[2] and ep_box[1] <= mm(v.GetPosition().y) <= ep_box[3]]
 report(len(under_reg) >= 4, f"{len(under_reg)} ground vias under the 12 V regulator's exposed pad (4 asked: a design decision; the LM5164's datasheet was not read for a count)")
-print("        Not covered: that the print is legible once parts are on (KiCad's silk warnings in part 7 count overlaps), and solder drawn into the regulator's open vias.")
+print("        Not covered: that the print is legible once parts are on (KiCad's silk warnings in part 7 count overlaps), and the actual quality of the filled vias.")
 
 # ------------------------------------------------------------------------------------------------ 5. isolation
 print("5. The CAN isolation gap")

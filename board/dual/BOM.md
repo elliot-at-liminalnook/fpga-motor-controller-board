@@ -1,5 +1,7 @@
 # The two-channel board's bill of materials
 
+**Rev A update, 2026-12-11.** See the [current module listing and build requirements](MANUFACTURING.md#fpga-availability). Historical USD estimates below have no guaranteed availability.
+
 A **bill of materials** (BOM) is the shopping list: each different part
 once, with how many and where. This page says what the list costs, which
 parts are hard to get, and which resistors and capacitors are not rated

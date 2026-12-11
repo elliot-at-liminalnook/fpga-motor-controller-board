@@ -73,7 +73,7 @@ def draw():
         # own on this machine, kicad-cli said of 199 parts that their library "is not in the current configuration",
         # and so compared none of them with its library).
         + "".join(f'  (lib (name "{lib}")(type "KiCad")(uri "/usr/share/kicad/footprints/{lib}.pretty")(options "")(descr "KiCad\'s own"))\n'
-                  for lib in sorted({fp.split(":")[0] for *_, fp, _, _, _ in circuit.PARTS} - {"channel", "dual"}))
+                  for lib in sorted(({fp.split(":")[0] for *_, fp, _, _, _ in circuit.PARTS} | {"Fiducial"}) - {"channel", "dual"}))
         + ')\n')
 
 

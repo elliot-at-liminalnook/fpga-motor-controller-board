@@ -69,7 +69,7 @@ with tempfile.TemporaryDirectory() as work:
     report(not hv0 and not under0, f"the board as it stands reports neither rule ({len(hv0)} and {len(under0)})")
 
     board = pcbnew.LoadBoard(str(BOARD))
-    x, y = 150.0, 119.0                                      # along the bottom edge; what else is there does not matter to the test
+    x, y = 150.0, 139.0                                      # along the bottom edge; what else is there does not matter to the test
     track(board, "VBUS", (x, y), (x + 2, y)); track(board, "+3V3", (x, y + 0.6), (x + 2, y + 0.6))          # 0.4 mm apart
     track(board, "VBUS", (x + 10, y), (x + 12, y)); track(board, "+3V3", (x + 10, y + 0.9), (x + 12, y + 0.9))   # 0.7 mm apart
     found = named(check(board, work, "close"), "battery voltage to logic")
@@ -88,5 +88,21 @@ with tempfile.TemporaryDirectory() as work:
            and any(part.GetReference() in i["description"] for i in v["items"])]
     report(len(sockets) == 2 and hit, f"{part.GetReference()} moved under the module is reported ({len(hit)} time(s): "
            + "; ".join(sorted({v['type'] + ': ' + v['description'][:70] for v in hit})) + ")")
-print("PLANTED: " + ("both rules catch their violation" if ok else "A RULE DOES NOT CATCH ITS VIOLATION"))
+
+    # Source-file checks also need to reject plausible errors. One copy
+    # removes a global alignment mark, thins one layer and leaves vias open.
+    import manufacturing
+    before = manufacturing.check(BOARD)["checks"]
+    sample = work / "defects.kicad_pcb"
+    board = pcbnew.LoadBoard(str(BOARD))
+    mark = board.FindFootprintByReference("FID2")
+    if mark:
+        board.Remove(mark)
+    board.GetDesignSettings().m_FillVias = False
+    pcbnew.SaveBoard(str(sample), board)
+    sample.write_text(sample.read_text().replace("(thickness 0.07)", "(thickness 0.035)", 1))
+    after = manufacturing.check(sample)["checks"]
+    for which in ("alignment", "copper", "fill"):
+        report(before[which]["pass_check"] and not after[which]["pass_check"], f"build note {which} passes on source, fails on damaged copy")
+print("PLANTED: " + ("custom rules and build notes catch planted violations" if ok else "A RULE DOES NOT CATCH ITS VIOLATION"))
 sys.exit(0 if ok else 1)
