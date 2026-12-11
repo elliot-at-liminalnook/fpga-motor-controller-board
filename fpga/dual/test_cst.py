@@ -1,12 +1,16 @@
 #!/usr/bin/env python3
 """Checks the FPGA's top for the module (rtl/tang25k_top.v) and its constraint files (tang25k.cst, tang25k.sdc).
 
-  1. THE FILES ON DISK are the ones make_cst.py gives from board/dual/circuit.py today.
+  1. THE FILES ON DISK are the ones make_cst.py gives from board/dual/circuit.py today. A port that circuit.py has and
+     the RTL does not have yet is printed OPEN if make_cst.PENDING names it (and the check FAILS once the RTL has
+     it and PENDING still names it); any other such port fails.
   2. THE .cst, READ BACK WITHOUT make_cst.py: every port bit of dual_top.v but its clock has exactly one ball, and the
      50 MHz clock has E2; no ball twice; every ball is the one circuit.py's table gives, on the bank it gives; no ball
      has a loading or programming job (circuit.SECOND_JOBS_KEPT_CLEAR, the rule of board/dual/check.py part 5, which
      cannot be imported without running it); every port is LVCMOS33; no output has a pull of the pin's own.
-     The banks are also read again from Gowin's own pin list (UG985, with pdftotext) when that PDF is here.
+     The set of ports is circuit.py's table less the PENDING ones, not a typed count.
+     The banks are also read again from Gowin's own pin list (UG985, with pdftotext). If the PDF (out of git:
+     board/datasheet-log.md says where it came from) or pdftotext is not here, that is a FAIL, "not run", not a pass.
      Then four faults are planted in a copy of the text, and each must be caught.
   4. THE PLL's NUMBERS, taken from the netlist yosys made (not from the comment in the Verilog), against the hand
      sums: 50 / 1 = 50 MHz at the phase detector, 50 x 1 x 18 = 900 MHz in the VCO, 900 / 25 = 36 MHz out; each
@@ -14,13 +18,15 @@
      exactly 36 MHz. Tolerance: none, the sums are exact.
   3. yosys SYNTHESISES IT for the GW5A family, to one flat netlist of the kind nextpnr takes: LUT4 + ALU against the
      23,040 the part has (as fit.py counts), exactly one PLLA, five multiplier blocks (mul_dsp.v, built with
-     MUL_DSP_GOWIN defined), no cell that is not a Gowin primitive, and input and output buffers on the 42 pins and
-     nowhere else.
+     MUL_DSP_GOWIN defined), no cell that is not a Gowin primitive, and input and output buffers on the pins and
+     nowhere else; the buffers that can leave a pin undriven (TBUF) are on exactly the five pins tang25k_top.v
+     section 4b names (the chip selects and CAN_TX), read from the netlist, not counted.
      The same again with a copy of dual_top.v that has the two-line "hold" change tang25k_top.v asks for.
-  5. THE LOCK LOGIC, SIMULATED (Verilator): with a stand-in PLL whose LOCK comes up, drops for half a clock, and later
-     drops for longer, and a stand-in dual_top that drives every output high, the pins stay low or undriven until
-     LOCK has been high without a break for at least 2 ms, and again the moment LOCK falls. (The simulator shows
-     "undriven" as 0: that five pins are undriven and not low is part 3's count of TBUF cells.)
+  5. THE LOCK LOGIC, SIMULATED (Verilator, built with DUAL_TOP_HOLD): with a stand-in PLL whose LOCK comes up, drops
+     for half a clock, and later drops for longer, and a stand-in dual_top that drives every output high, the pins
+     stay low or undriven until LOCK has been high without a break for at least 2 ms, and again the moment LOCK
+     falls; and dual_top's "hold" input is high at every clock edge where "go" is low and low where it is high.
+     (The simulator shows "undriven" as 0: that five pins are undriven and not low is part 3's TBUF check.)
 
 NOT COVERED HERE: placing, routing, timing at 36 MHz, the bitstream, what the open tools write for the PLL's
 loop-filter settings, whether nextpnr reads the .cst and .sdc as written. Those are build.py's (since 2026-12-10).
@@ -83,6 +89,11 @@ print("1. the constraint files on disk against make_cst.py")
 for name, want in (("tang25k.cst", make_cst.cst_text()), ("tang25k.sdc", make_cst.sdc_text())):
     path = HERE / name
     report(path.exists() and path.read_text() == want, f"{name} is what make_cst.py gives from circuit.py (run make_cst.py if not)")
+for port in make_cst.missing():
+    print(f"  OPEN  {port} is in circuit.py's table and not yet a port of tang25k_top.v, so it is not in tang25k.cst and not checked: "
+          f"{make_cst.PENDING[port]}")
+stale = [p for p in make_cst.PENDING if p in make_cst.directions()]
+report(not stale, "make_cst.PENDING names no port that the RTL already has" + (f"  NOT SO: {stale}: take it out of PENDING" if stale else ""))
 
 
 # ---------------------------------------------------------------- 2. the .cst read back
@@ -175,11 +186,16 @@ problems = check_cst(on_disk, ports, gowin)
 for p in problems[:12]:
     print(f"        {p}")
 n_out = sum(v == "output" for v in ports.values())
-report(len(ports) == 41 and not problems,
+expected = {port for port, *_ in make_cst.table()} - set(make_cst.missing())
+if set(ports) != expected:
+    print(f"        dual_top.v's ports against circuit.py's table (less PENDING): only in dual_top.v {sorted(set(ports) - expected)}, "
+          f"only in the table {sorted(expected - set(ports))}")
+report(set(ports) == expected and not problems,
        f"{len(ports)} port bits of dual_top.v ({n_out} out, {len(ports) - n_out} in) and the clock: one ball each, none twice, "
        "each the table's ball on the table's bank, none with a loading job, all LVCMOS33, no output with its own pull")
 if gowin is None:
-    print("        NOT CHECKED: the banks against Gowin's own pin list (docs/datasheets/gowin_ug985e.pdf or pdftotext is not here)")
+    report(False, "the banks against Gowin's own pin list: NOT RUN, docs/datasheets/gowin_ug985e.pdf or pdftotext is not here "
+                  "(the PDF is out of git: board/datasheet-log.md says where it came from). Not run is not a pass")
 else:
     report(len(gowin) == 82, f"the banks agree with Gowin's pin list too (UG985, MG121N: {len(gowin)} I/O balls read, 82 expected: DS1103 table 1-2)")
 print("        the clock's ball, E2, is not held to the loading-job rule: Sipeed wired it on the module (UG985 gives it D07/SSPI_WPN)")
@@ -239,14 +255,16 @@ def finish(d, proc):
     top = mods["tang25k_top"]
     cells = collections.Counter(c["type"] for c in top["cells"].values())
     plls = [c["parameters"] for c in top["cells"].values() if c["type"] == "PLLA"]
-    return cells, plls, {f"{k}[{i}]" if len(v["bits"]) > 1 else k: v["direction"] for k, v in top["ports"].items() for i in range(len(v["bits"]))}
+    bit_port = {b: f"{k}[{i}]" if len(v["bits"]) > 1 else k for k, v in top["ports"].items() for i, b in enumerate(v["bits"])}
+    tbuf = sorted(bit_port.get(b, "?") for c in top["cells"].values() if c["type"] == "TBUF" for b in c["connections"].get("O", []))
+    return cells, plls, {f"{k}[{i}]" if len(v["bits"]) > 1 else k: v["direction"] for k, v in top["ports"].items() for i in range(len(v["bits"]))}, tbuf
 
 
 def judge(result, label):
     if isinstance(result, str):
         report(False, f"{label}: {result}")
         return None
-    cells, plls, top_ports = result
+    cells, plls, top_ports, tbuf = result
     used = sum(cells[f"LUT{i}"] for i in range(1, 5)) + cells["ALU"]
     regs = sum(n for k, n in cells.items() if k.startswith("DFF"))
     print(f"        {label}: LUT4 {used - cells['ALU']}, ALU {cells['ALU']}: {used} of {LUTS} ({100 * used / LUTS:.0f} %); registers {regs}")
@@ -261,7 +279,18 @@ def judge(result, label):
     report(cells["IBUF"] == n_in and cells["OBUF"] + cells["TBUF"] == n_o and cells["TBUF"] == 5,
            f"{label}: pin buffers on the pins and nowhere else: {cells['IBUF']} in, {cells['OBUF']} out, {cells['TBUF']} that can be undriven "
            f"(want {n_in}, {n_o - 5}, 5)")
+    report(tbuf == sorted(UNDRIVEN) == sorted(undriven_in_rtl()),
+           f"{label}: the buffers that can leave a pin undriven are on {tbuf}; tang25k_top.v section 4b names {sorted(UNDRIVEN)}; "
+           f"its 'go ? ... : 1'bz' lines are on {sorted(undriven_in_rtl())}")
     return plls[0] if len(plls) == 1 else None
+
+
+# tang25k_top.v section 4b: left undriven until "go", so the board's pull-ups and the isolator set them
+UNDRIVEN = {"adc_cs_n[0]", "adc_cs_n[1]", "cs_drv_n[0]", "cs_drv_n[1]", "can_tx"}
+
+
+def undriven_in_rtl():
+    return set(re.findall(r"assign\s+(\w+(?:\[\d\])?)\s*=\s*go\s*\?\s*d_\w+(?:\[\d\])?\s*:\s*1'bz\s*;", TOP.read_text()))
 
 
 print("3. yosys, synth_gowin -family gw5a -noflatten, to one flat JSON netlist (about 10 s)")
@@ -322,7 +351,7 @@ else:
                                    f"With the lock time, {TLOCK_MS} ms at most: {TLOCK_MS + watch:.1f} ms to \"go\"")
 
 # ---------------------------------------------------------------- 5. the lock logic, simulated
-print("5. the lock logic, simulated with a stand-in PLL and a stand-in dual_top that drives every output high")
+print("5. the lock logic, simulated with a stand-in PLL and a stand-in dual_top that drives every output high (DUAL_TOP_HOLD)")
 UP, GLITCH, DROP, BACK, END = 1000, 60000, 400000, 400010, 560000      # in clocks of 50 MHz: what the stand-in LOCK does
 STUBS = f"""
 module PLLA #(parameter FCLKIN = "", IDIV_SEL = 1, FBDIV_SEL = 1, MDIV_SEL = 8, MDIV_FRAC_SEL = 0, ODIV0_SEL = 8, ODIV0_FRAC_SEL = 0,
@@ -337,20 +366,30 @@ module PLLA #(parameter FCLKIN = "", IDIV_SEL = 1, FBDIV_SEL = 1, MDIV_SEL = 8, 
     assign LOCK = n >= {UP} && !dip && !(n >= {DROP} && n < {BACK});
     assign CLKOUT0 = CLKIN;      // the frequency does not matter to this logic
 endmodule
-module dual_top (input clk, output [5:0] inh, inl, output [1:0] fpga_en, cs_drv_n, input [1:0] nfault,
+module dual_top (input clk, hold, output [5:0] inh, inl, output [1:0] fpga_en, cs_drv_n, input [1:0] nfault,
     output [1:0] adc_sclk, adc_cs_n, adc_mosi, input [1:0] adc_miso_a, adc_miso_b, enc_a, enc_b, enc_z, trip,
     output [1:0] trip_reset, input can_rx, output can_tx, output wdt_kick);
     assign {{inh, inl, fpga_en, cs_drv_n, adc_sclk, adc_cs_n, adc_mosi, trip_reset, can_tx, wdt_kick}} = {{26{{1'b1}}}};
 endmodule
+// the shell: the same pins, and the two internal lines part 5 compares, "go" and dual_top's "hold"
+module tb (input clk50, output [5:0] inh, inl, output [1:0] fpga_en, cs_drv_n, adc_sclk, adc_cs_n, adc_mosi, trip_reset,
+           output can_tx, wdt_kick, go, hold);
+    tang25k_top dut (.clk50(clk50), .inh(inh), .inl(inl), .fpga_en(fpga_en), .cs_drv_n(cs_drv_n), .nfault(2'b11),
+        .adc_sclk(adc_sclk), .adc_cs_n(adc_cs_n), .adc_mosi(adc_mosi), .adc_miso_a(2'b0), .adc_miso_b(2'b0),
+        .enc_a(2'b0), .enc_b(2'b0), .enc_z(2'b0), .trip(2'b0), .trip_reset(trip_reset), .can_rx(1'b1), .can_tx(can_tx), .wdt_kick(wdt_kick));
+    assign go = dut.go;
+    assign hold = dut.dual.hold;
+endmodule
 """
 MAIN = f"""
-#include "Vtang25k_top.h"
+#include "Vtb.h"
 #include <cstdio>
 int main() {{
-    Vtang25k_top t;
-    long first = -1, second = -1, fell = -1, early = 0; bool was = false;
+    Vtb t;
+    long first = -1, second = -1, fell = -1, early = 0, hold_wrong = 0; bool was = false;
     for (long c = 0; c < {END}; c++) {{
         t.clk50 = 1; t.eval();
+        if (t.hold != !t.go) hold_wrong++;
         // Verilator shows an undriven output as 0, so for the five pins that can be undriven "0" here means "low or
         // undriven". That they are undriven and not low is part 3's count of five TBUF cells, not this simulation.
         bool on = t.inh || t.inl || t.fpga_en || t.trip_reset || t.wdt_kick || t.adc_sclk || t.adc_mosi
@@ -363,7 +402,7 @@ int main() {{
         was = on;
         t.clk50 = 0; t.eval();
     }}
-    printf("%ld %ld %ld %ld\\n", first, fell, second, early);
+    printf("%ld %ld %ld %ld %ld\\n", first, fell, second, early, hold_wrong);
 }}
 """
 V = home / "arch-verilator" / "usr"
@@ -376,12 +415,12 @@ else:
         (d / "stubs.v").write_text(STUBS)
         (d / "main.cpp").write_text(MAIN)
         venv = dict(os.environ, VERILATOR_ROOT=str(V / "share" / "verilator")) if (V / "bin" / "verilator").exists() else dict(os.environ)
-        b = subprocess.run([str(exe), "--cc", "--exe", "--build", "-Wno-fatal", "--top-module", "tang25k_top", "-Mdir", str(d / "obj"),
+        b = subprocess.run([str(exe), "--cc", "--exe", "--build", "-Wno-fatal", "-DDUAL_TOP_HOLD", "--top-module", "tb", "-Mdir", str(d / "obj"),
                             str(TOP), str(d / "stubs.v"), str(d / "main.cpp"), "-o", "t"], env=venv, capture_output=True, text=True)
         if b.returncode:
             report(False, "Verilator could not build the simulation: " + (b.stdout + b.stderr)[-1500:])
         else:
-            first, fell, second, early = map(int, subprocess.run([str(d / "obj" / "t")], capture_output=True, text=True).stdout.split())
+            first, fell, second, early, hold_wrong = map(int, subprocess.run([str(d / "obj" / "t")], capture_output=True, text=True).stdout.split())
             # by hand: the count starts again on the clock after the dip (GLITCH + 1), runs 2^17 clocks, and two more
             # 36 MHz clocks (here the same clock) carry "ok" to "go": within a few clocks of GLITCH + 2^17
             by_hand = GLITCH + 2 ** 17
@@ -391,6 +430,17 @@ else:
             report(fell == DROP, f"they go off at clock {fell}, the clock LOCK falls ({DROP}), not later")
             report(0 <= second - (BACK + 2 ** 17) <= 4, f"and come back at clock {second}; by hand {BACK + 2 ** 17} and up to 4 more")
             report(early == 0, "at no clock are some pins on and others off: all 26 output bits switch together")
+            report(hold_wrong == 0, f"dual_top's hold is the opposite of go at every one of {END:,} clock edges (it is wrong at {hold_wrong})")
+        # planted: hold tied low (dual_top never held). The hold check must see it
+        text = TOP.read_text()
+        if text.count(".hold(!go),") != 1:
+            report(False, "planted: the line '.hold(!go),' is not in tang25k_top.v exactly once")
+        else:
+            (d / "planted.v").write_text(text.replace(".hold(!go),", ".hold(1'b0),"))
+            b = subprocess.run([str(exe), "--cc", "--exe", "--build", "-Wno-fatal", "-DDUAL_TOP_HOLD", "--top-module", "tb", "-Mdir", str(d / "obj2"),
+                                str(d / "planted.v"), str(d / "stubs.v"), str(d / "main.cpp"), "-o", "t"], env=venv, capture_output=True, text=True)
+            wrong = int(subprocess.run([str(d / "obj2" / "t")], capture_output=True, text=True).stdout.split()[4]) if not b.returncode else 0
+            report(wrong > 0, f"planted: hold tied low: caught at {wrong} clock edges")
 
 print("NOT checked here: place and route, timing at 36 MHz, the bitstream, whether nextpnr reads tang25k.cst and tang25k.sdc as written:")
 print("             those are build.py's. NOT checked anywhere: the PLL itself on the part. Nothing has been loaded into a module.")

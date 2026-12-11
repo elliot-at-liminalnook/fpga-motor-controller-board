@@ -25,6 +25,8 @@ two-channel board (`board/dual`).
 | `test_cst.py` | checks all of the above; part of `make check`; about 20 seconds |
 | `rtl/mul_dsp.v` | one multiplier in one of the part's multiplier blocks, with a check of itself at start-up. Used five times |
 | `build.py` | **the real test that it fits**: yosys, nextpnr, timing, pins, gowin_pack, and the file read back. Part of `make check`; about five minutes |
+| `pin_check.py` | `build.py` part 4: every placed pin against `board/dual/circuit.py` and the .cst; `tests/test_build_pins.py` plants faults in it |
+| `POWERUP.md` | from power-on to the first PWM pulse on the real module: each interval, its source, and whether a gate can be driven |
 | `pnr_facts.py` | what `build.py` needs from apicula's tables: which ball is where, wire delays, the PLL's filter |
 | `test_mul_dsp.py` | the multiplier's self-check: a wrong product planted, and the channel seen to refuse to run |
 | `fit.py` | a quick count of `dual_top.v` alone, in seconds, against what nextpnr was seen to place |
@@ -43,9 +45,11 @@ netlist and searches every other choice of dividers.
 **The loop-filter settings** (ICP_SEL, LPF_RES, LPF_CAP). Gowin's guide gives no table for them; it says Gowin's own
 software works them out. That software is not open source. The Verilog leaves them at the documented defaults ("X").
 Read from apicula's source on 2026-12-10: gowin_pack does not look at those parameters. It works out its own from
-the two frequencies (50 MHz and 900 MHz) and writes ICP_SEL 130, the fifth of its resistors, LPF_CAP 0, KVCO 2.
-`build.py` part 6 reads these back out of the packed file. **Not verified: that Gowin's software would choose the
-same, or that the PLL locks with them.**
+the two frequencies (50 MHz and 900 MHz) and writes ICP_SEL 130, the fifth of its resistors, LPF_CAP "0", KVCO 2
+(gowin_pack.py, the GW5A PLLA part). `build.py` part 6 reads ICP_SEL, the resistor (since 2026-12-10), KVCO and
+FLDCOUNT back out of the packed file and fails if any differs from what gowin_pack's own formula gives. **LPF_CAP is
+not checked:** gowin_unpack does not show it (probably because its code leaves the fuses at their default; not
+looked into). **Not verified: that Gowin's software would choose the same, or that the PLL locks with them.**
 
 Also found: nextpnr brings the 50 MHz from its ball to the PLL over the chip's ordinary clock network. apicula's
 table of direct pin-to-PLL wires has no entry for ball E2. What that costs in jitter is not known.
@@ -56,6 +60,9 @@ table of direct pin-to-PLL wires has no entry for ball E2. What that costs in ji
 at least 2 ms). Until then, and again the moment LOCK falls, it holds the 17 lines the board pulls down low (bridges
 off), the converters' clock and data lines low, and leaves the chip selects and CAN_TX undriven, where the board's
 own resistors and the isolator give them their harmless level. This is done between `dual_top.v` and the pins.
+
+If LOCK has not been believed for 2^20 clocks of 50 MHz (21 ms), the PLL's RESET is pulsed for 320 ns and the wait
+starts again (since 2026-12-10; Gowin asks for a reset after an unsteady input clock, UG306 p74). `tests/test_pll_reset.py`.
 
 `dual_top.v` has a `hold` input for this (when built with `DUAL_TOP_HOLD` defined, as `build.py` and `test_cst.py`
 do): while it is high the design's own start-up counter stays at zero, so the logic starts clean once the PLL has
@@ -129,6 +136,9 @@ equally valid, placement):
 | multiplier blocks | 5 | 28 | |
 | PLLs | 1 | 6 | |
 
+Seeds 2 and 3 were built once, by hand (`build.py --seed 2`); `make check` builds seed 1 only and does not rerun
+this table. The exact figures in it, and in the table above, are what was seen; `build.py` fails only on the margin.
+
 | seed | 36 MHz clock can run at | slowest path | 50 MHz clock can run at |
 |---|---|---|---|
 | 1 (the one that counts) | 65.7 MHz | 15.2 ns of 27.8 ns | 372.9 MHz |
@@ -158,13 +168,16 @@ and timed like any other net.
 - With `create_clock ... [get_ports {clk50}]` in the `.sdc`, nextpnr put the 50 MHz on the wire before the pin's
   buffer and timed the real clock at its default 12 MHz. `make_cst.py` now names the net after the buffer.
   `build.py` fails unless each clock was held to the frequency it needs.
-- The pins: `build.py` looks up where each pin buffer was placed in apicula's own table of the package's 82 balls.
-  All 42 are on the ball `tang25k.cst` gives, LVCMOS33, 15 with the pull-up.
+- The pins: `build.py` looks up where each pin buffer was placed in apicula's own table of the package's 82 balls,
+  and since 2026-12-10 (pin_check.py) compares it with the ball `board/dual/circuit.py` gives as well as the one
+  `tang25k.cst` gives, and checks each was held there by the .cst. Until then it compared only counts (the
+  2026-12-10 audit, finding 30). Every pin LVCMOS33, the inputs with the pull-up.
 
 ### How full it can get
 
 By yosys's count (LUT4 + ALU, what `fit.py` prints) the design is 17,436 places with the module's top. nextpnr's
-18,028 is larger because it adds cells of its own. Seen on 2026-12-10, seed 1:
+18,028 is larger because it adds cells of its own. Seen on 2026-12-10, seed 1, ONCE: no script rebuilds the two
+trials below, so `fit.py`'s limit of 18,000 rests on observations nobody can rerun with `make check`:
 
 | yosys's count | what happened |
 |---|---|
@@ -180,9 +193,11 @@ there has not been looked into. `fit.py` fails above 18,000, a line drawn betwee
 
     gowin_pack -d GW5A-25A -o tang25k.fs tang25k_pnr.json
 
-Writes `build/tang25k.fs`, 6,269,796 bytes. `build.py` then reads it back with apicula's `gowin_unpack` and checks
-the PLL in it: dividers 1, 1, 18 and 25, no fraction, and the loop-filter figures above. `gowin_unpack` does not show
-the multiplier blocks, so their settings are checked in the placed netlist only, not in the file.
+Writes `build/tang25k.fs` (6,269,796 bytes on 2026-12-10; `build.py` only asks for more than 100 kB). `build.py`
+then reads it back with apicula's `gowin_unpack` and checks the PLL in it: dividers 1, 1, 18 and 25, no fraction,
+the loop-filter figures above except LPF_CAP, and (in the placed netlist) that the PLL's RESET input is driven by
+a flip-flop, not tied off. `gowin_unpack` does not show the multiplier blocks, so their settings are checked in
+the placed netlist only, not in the file.
 
 ### 4. Loading. NOT DONE, and no tool has been chosen
 
@@ -193,14 +208,27 @@ have to be open source and is not in this project yet.
 
 Checked, by `test_cst.py` (rerun with `make check`):
 
-- the constraint files are the ones `board/dual/circuit.py` gives; every port has one ball, none twice, each on the
-  bank the table says and Gowin's pin list says, none with a loading job; four planted faults are caught;
-- yosys synthesises the top to one flat netlist: one PLLA, five multiplier blocks, 42 pin buffers and no others;
+- the constraint files are the ones `board/dual/circuit.py` gives; the ports are circuit.py's table, less any port
+  `make_cst.PENDING` names as on the board and not yet in the RTL (today: `sys_ok`, printed OPEN); every port has
+  one ball, none twice, each on the bank the table says and Gowin's pin list says, none with a loading job; four
+  planted faults are caught. Gowin's pin list is read from `docs/datasheets/gowin_ug985e.pdf`, which is out of git:
+  without it that check FAILS as not run;
+- yosys synthesises the top to one flat netlist: one PLLA, five multiplier blocks, a pin buffer on each port and no
+  others, and the five buffers that can leave a pin undriven on exactly the chip selects and CAN_TX;
 - the PLL's numbers in that netlist against the hand sums and Gowin's limits;
 - the lock logic in simulation, with a stand-in PLL: on after 2.62 ms of unbroken LOCK, off the clock LOCK falls, a
-  half-clock dip in LOCK seen.
+  half-clock dip in LOCK seen; dual_top's `hold` the opposite of `go` at every clock edge (and a planted `hold` tied
+  low caught).
 
-Checked, by `build.py` (also in `make check`): everything under "How it is built".
+Checked, by `build.py` (also in `make check`), and failed on: one flat netlist with five multiplier blocks; placed
+and routed with no error; both clocks held to 36 and 50 MHz, each with at least 10 % to spare; no nextpnr warning but
+the three known ones (below); the multiplier paths; every pin on circuit.py's ball and the .cst's, held there;
+the file written; the PLL's dividers, loop filter (not LPF_CAP) and RESET in the file. NOT rerun by `make check`, and
+recorded as seen on 2026-12-10, seed 1: the seed table, the fill trials, the exact cell, MHz and byte figures.
+
+Not in `make check` yet (the Makefile is not this change's): `tests/test_tang25k_top.py` (the real `dual_top.v`
+under `tang25k_top.v`, many minutes), `tests/test_pll_reset.py`, `tests/test_ads7038_filter_change.py`,
+`tests/test_can_regs2.py`, `tests/test_build_pins.py`.
 
 Checked, by `test_mul_dsp.py` and simulations 14 to 16: the design with `mul_dsp.v`'s plain-Verilog multiplier
 behaves as before, and refuses to run on a wrong one.
@@ -217,5 +245,6 @@ Not checked:
   bringing its input over the ordinary clock network;
 - paths between the 50 MHz and 36 MHz clocks (only the lock logic crosses, through two flip-flops);
 - that the clock reaches every flip-flop at the same moment (taken as so; nextpnr does the same);
-- whether a pin can pulse as the loaded design takes over;
+- whether a pin can pulse as the loaded design takes over (Gowin does not say; `POWERUP.md` has what the documents
+  do say, interval by interval);
 - the gate driver's serial settings, the phase voltage and temperature readings: not in `dual_top.v` yet.

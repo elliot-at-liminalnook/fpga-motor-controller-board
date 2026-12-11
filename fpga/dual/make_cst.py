@@ -42,9 +42,12 @@ tool working the second out from the PLL's settings.
                    "[get_ports {clk50}]" nextpnr 0.11.1 put the 50 MHz on the wire between the ball and the buffer,
                    where no flip-flop is, and timed the real clock (the buffer's output) at its default of 12 MHz.
                    The buffer's output has no name in the Verilog; "clk50_IBUF_I_O" is the name yosys's iopadmap
-                   gives it. If that name ever changes, build.py part 3 fails: it checks what each clock was asked for.
-VERIFIED BY build.py SINCE 2026-12-10: nextpnr reads both files; every pin lands on its ball; both clocks are timed at
-the frequency written here.
+                   gives it. If that name ever changes, build.py part 3 fails: it checks the frequency nextpnr held each
+                   clock to (timing.json "constraint") against 36 and 50 MHz, within 1 %.
+CHECKED BY build.py (pin_check.py, since 2026-12-10): every port of the placed design is on the ball this file gives
+it AND on the ball circuit.py gives it (so a wrong line here is caught, not just a line nextpnr ignored), each held
+there by the .cst (BEL_STRENGTH 5); tests/test_build_pins.py plants a swapped pair of balls and sees it fail. Both
+clocks timed at the frequency written here. Only as good as the last run of build.py: it is not run by test_cst.py.
 
 usage: make_cst.py        writes both files next to this script. test_cst.py fails if they differ from what this gives.
 """
@@ -64,6 +67,12 @@ PERIOD_IN, PERIOD_PLL = "20", "27.777"          # ns
 DRIVE = 8
 # the nets the board pulls down: the pin must not pull them up
 PULLED_DOWN = {f"M{n}_{s}" for n in circuit.CHANNELS for s in circuit.PULLED_DOWN} | {"WDT_KICK"}
+# PORTS THE BOARD HAS AND THE RTL DOES NOT HAVE YET, each with why. While a port named here is missing from
+# tang25k_top.v it is left out of tang25k.cst, and test_cst.py and build.py print it as OPEN instead of failing.
+# Once the port is in the RTL it is handled like any other, and test_cst.py FAILS until its line here is removed.
+# Any OTHER port of circuit.py's table missing from the RTL stops this script.
+PENDING = {"sys_ok": "circuit.py added SYS_OK (J1 pin 18, ball G8) on 2026-12-10 for the audit's findings 0 and 7; "
+                     "the RTL port is another change's work"}
 
 
 def table():
@@ -90,10 +99,18 @@ def directions(text=None):
     return out
 
 
+def missing():
+    """The ports of circuit.py's table that tang25k_top.v does not have and PENDING excuses."""
+    way = directions()
+    return [port for port, *_ in table() if port not in way and port in PENDING]
+
+
 def cst_text():
     way = directions()
     lines = [f'IO_LOC "{CLOCK_PORT}" {CLOCK_BALL};', f'IO_PORT "{CLOCK_PORT}" IO_TYPE=LVCMOS33 PULL_MODE=NONE;']
     for port, net, _, _, ball, _ in table():
+        if port not in way and port in PENDING:
+            continue
         if port not in way:
             sys.exit(f"make_cst.py: {port} is in circuit.py's table and not a port of tang25k_top.v")
         lines.append(f'IO_LOC "{port}" {ball};')
@@ -114,4 +131,6 @@ def sdc_text():
 if __name__ == "__main__":
     (HERE / "tang25k.cst").write_text(cst_text())
     (HERE / "tang25k.sdc").write_text(sdc_text())
-    print(f"wrote tang25k.cst ({len(table()) + 1} ports) and tang25k.sdc")
+    print(f"wrote tang25k.cst ({len(table()) + 1 - len(missing())} ports) and tang25k.sdc")
+    for port in missing():
+        print(f"OPEN: {port} is in circuit.py's table and not yet a port of tang25k_top.v, so not in tang25k.cst: {PENDING[port]}")

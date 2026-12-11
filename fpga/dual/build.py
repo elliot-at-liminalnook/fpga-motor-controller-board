@@ -7,7 +7,8 @@ timing and the pins, pack the file to load, and read that file back.
 THIS IS THE REAL TEST OF "DOES IT FIT". fit.py only counts. What this checks, and fails on:
   1. yosys makes one flat netlist (the recipe is test_cst.py's), with the five multipliers in the part's own
      multiplier blocks and none built from logic cells.
-  2. nextpnr places and routes it with tang25k.cst, with no error.
+  2. nextpnr places and routes it with tang25k.cst, with no error, and no warning but the three known ones (an input
+     pin's dedicated wire to a flip-flop not used, for enc.a and the two adc.miso_a; README "Three warnings").
   3. Timing after routing, as nextpnr works it out: both clocks are known to it under their own names, each was held
      to the frequency it needs (so tang25k.sdc was applied to the right nets), and each can run at least MARGIN
      faster than needed. The slowest path is printed.
@@ -16,12 +17,19 @@ THIS IS THE REAL TEST OF "DOES IT FIT". fit.py only counts. What this checks, an
      path is flip-flop, wire, block, wire, flip-flop. This script checks that this is so in the placed netlist, adds
      up the routed wire delays itself (pnr_facts.py says how), and adds the largest delay apicula's table has for
      any multiplier. Its wire sum is first tried on nextpnr's own critical paths: every piece must match to 1 ps.
-  4. Every pin buffer nextpnr placed is on the ball tang25k.cst gives its port. The ball of a place is looked up in
-     apicula's own pin table for the MG121N package (pnr_facts.py), not taken from nextpnr's log.
+  4. Every port of the placed design is on the ball board/dual/circuit.py gives it, and on the ball the .cst gives it;
+     every pin buffer was held there by the .cst, not chosen by the placer; circuit.py's pins and the design's are
+     the same set. The ball of a place is looked up in apicula's own pin table for the MG121N package
+     (pnr_facts.py), not taken from nextpnr's log. pin_check.py does it and says how; tests/test_build_pins.py
+     plants faults in it (a .cst with two balls swapped among them) and must see each fail.
+     Until 2026-12-10 this part counted buffers and compared nothing (audit 2026-12-10, finding 30).
   5. gowin_pack writes the file.
-  6. The file is read back with apicula's gowin_unpack: the PLL's four dividers in it are the ones in the Verilog, and
-     the loop-filter settings in it are the ones gowin_pack's own formula gives for 50 MHz and 900 MHz.
-The figures are kept in build/report.txt.
+  6. The file is read back with apicula's gowin_unpack: the PLL's four dividers in it are the ones in the Verilog;
+     the loop-filter settings in it (ICP_SEL, the resistor A_LPF_RES_SEL, KVCO, FLDCOUNT) are the ones gowin_pack's
+     own formula gives for 50 MHz and 900 MHz; the PLL's RESET is driven by a flip-flop in the placed netlist, not tied
+     off (tang25k_top.v section 3a). LPF_CAP is NOT checked: gowin_unpack does not show it.
+The figures are kept in build/report.txt. They are what this build gave; only the limits above are checked, not
+the exact figures the README quotes.
 
 NOT CHECKED, and it cannot be here:
   - The file has never been loaded into a module. Nothing here has run on the part.
@@ -38,8 +46,11 @@ The tools: yosys and abc as fit.py finds them; nextpnr 0.11.1 built from source 
 permission, 2026-12-10), under ~/.local/opt/fpga-tools. EXITS 2, HAVING CHECKED NOTHING, if they are not there: that is
 "not run", not a pass, and the Makefile says so.
 
-usage: build.py [--seed N]       about five minutes. Seed 1 is the build that counts and goes to build/;
+usage: build.py [--seed N] [--cst FILE] [--stop-after-pins]
+                                 about five minutes. Seed 1 is the build that counts and goes to build/;
                                  any other seed goes to build/seed_N/ and is for seeing how much the result moves.
+                                 --cst builds with another pin file (into build/cst_NAME/): tests/test_build_pins.py
+                                 uses it to plant a fault. --stop-after-pins ends after part 4.
 """
 import collections
 import json
@@ -62,8 +73,14 @@ MARGIN = 1.10                                           # each clock must manage
 PLL = {"A_IDIV_SEL": 1, "A_FBDIV_SEL": 1, "A_MDIV_SEL": 18, "A_ODIV0_SEL": 25}      # tang25k_top.v; test_cst.py part 4 does the sums
 FREF, FVCO = 50.0, 900.0
 MULTIPLIERS = 5
+sys.path.insert(0, str(HERE))
+import make_cst  # noqa: E402  (board/dual/circuit.py's pin table)
+import pin_check  # noqa: E402
 seed = sys.argv[sys.argv.index("--seed") + 1] if "--seed" in sys.argv else "1"
+CST = pathlib.Path(sys.argv[sys.argv.index("--cst") + 1]).resolve() if "--cst" in sys.argv else HERE / "tang25k.cst"
 BUILD = HERE / "build" if seed == "1" else HERE / "build" / f"seed_{seed}"
+if CST != HERE / "tang25k.cst":
+    BUILD = HERE / "build" / f"cst_{CST.stem}"
 
 env = dict(os.environ)
 yosys = shutil.which("yosys") or str(home / "arch-yosys" / "usr" / "bin" / "yosys")
@@ -97,7 +114,7 @@ def stop():
 
 
 BUILD.mkdir(parents=True, exist_ok=True)
-for old in ("tang25k_pnr.json", "tang25k.fs", "timing.json", "nextpnr.log", "unpacked.v"):
+for old in ("tang25k_pnr.json", "tang25k.fs", "timing.json", "nextpnr.log", "unpacked.v", "balls.json"):
     (BUILD / old).unlink(missing_ok=True)               # so that nothing below can be read from an earlier build
 shutil.copy(FPGA / "trial" / "rtl" / "sin1024.hex", BUILD)
 print("The two-channel design, built for the Tang Primer 25K (GW5A-LV25MG121N)")
@@ -118,9 +135,9 @@ if not ok:
 kinds = collections.Counter(c["type"] for c in json.load(open(BUILD / "tang25k.json"))["modules"]["tang25k_top"]["cells"].values())
 report(kinds["MULTALU27X18"] == MULTIPLIERS, f"{kinds['MULTALU27X18']} multiplier blocks (MULTALU27X18) in it; the design has {MULTIPLIERS} mul_dsp.v")
 
-print(f"2. nextpnr-himbaechel, device {DEVICE}, seed {seed} (a few minutes)")
+print(f"2. nextpnr-himbaechel, device {DEVICE}, seed {seed}, pins from {CST.name} (a few minutes)")
 done = subprocess.run([nextpnr, "--json", "tang25k.json", "--write", "tang25k_pnr.json", "--device", DEVICE, "--vopt", f"family={FAMILY}",
-                       "--vopt", f"cst={HERE / 'tang25k.cst'}", "--sdc", str(HERE / "tang25k.sdc"), "--seed", seed,
+                       "--vopt", f"cst={CST}", "--sdc", str(HERE / "tang25k.sdc"), "--seed", seed,
                        "--report", "timing.json", "--log", "nextpnr.log", "-q"], cwd=BUILD, env=env, capture_output=True, text=True)
 log = (BUILD / "nextpnr.log").read_text() if (BUILD / "nextpnr.log").exists() else ""
 errors = [line for line in log.splitlines() if line.startswith("ERROR")]
@@ -131,8 +148,15 @@ if used:
     print("        what it used: " + "; ".join(f"{name} {n} of {of} ({100 * n / of:.0f} %)" for name, (n, of) in used.items() if n and of > 1))
     lines.append("used: " + "; ".join(f"{name} {n} of {of}" for name, (n, of) in used.items() if n and of > 1))
 warnings = [line for line in log.splitlines() if line.startswith("Warning")]
-if warnings:
-    print(f"        nextpnr's warnings ({len(warnings)}), the first: {warnings[0][:160]}")
+# the three seen on every build so far (README, "Three warnings"): an input pin's buffer could not use its short
+# dedicated wire to a flip-flop, so ordinary wires were used. Routed and timed like any other net. Any other warning
+# fails, so a new one is read before it is accepted (the 2026-12-10 claims review, finding 44)
+KNOWN_WARNING = re.compile(r"Warning: Failed to route net 'dual\.ch\[\d\]\.core\.(enc\.a|adc\.miso_a)' from \S+ to \S+ using dedicated routing\.")
+known = [w for w in warnings if KNOWN_WARNING.fullmatch(w.strip())]
+unknown = [w for w in warnings if w not in known]
+if done.returncode == 0:
+    report(not unknown, f"nextpnr's warnings: {len(known)} of the known kind (a pin's dedicated wire to a flip-flop not used)"
+           + (f"; NOT KNOWN ({len(unknown)}): {[w[:160] for w in unknown[:3]]}" if unknown else ", no other"))
 if not ok:
     lines.extend(errors)
     stop()
@@ -186,32 +210,31 @@ for name, d in sorted(facts["dsp"].items()):
 lines.append(f"multiplier paths: worst {worst_sum:.2f} ns of {period:.2f} ns, with {tab['mult_ps'] / 1000:.2f} ns for the block (apicula's {tab['mult_arc']}, the largest it has; speed grade {tab['speed']})")
 print(f"        the block's {tab['mult_ps'] / 1000:.2f} ns is apicula's largest figure for any multiplier ({tab['mult_arc']}); Gowin publishes none")
 
-print("4. the pins, as placed, against tang25k.cst, through apicula's pin table for the package")
-want = dict(re.findall(r'IO_LOC\s+"([^"]+)"\s+(\w+);', (HERE / "tang25k.cst").read_text()))
-top = json.load(open(BUILD / "tang25k_pnr.json"))["modules"]["top"]
+print(f"4. the pins, as placed, against board/dual/circuit.py and {CST.name}, through apicula's pin table for the package")
+cst_text = CST.read_text()
+want = pin_check.cst_balls(cst_text)
+modules = json.load(open(BUILD / "tang25k_pnr.json"))["modules"]
 ball_at = {v["bel"]: ball for ball, v in facts["balls"].items()}
+(BUILD / "balls.json").write_text(json.dumps(ball_at))           # for tests/test_build_pins.py
 report(len(ball_at) == 82, f"apicula's table for the {PACKAGE} package has {len(ball_at)} balls with a pin buffer; Gowin's data sheet says 82 (DS1103 table 1-2)")
-bit_port = {bit: (f"{port}[{i}]" if len(p["bits"]) > 1 else port) for port, p in top["ports"].items() for i, bit in enumerate(p["bits"])}
-placed, pin_cells = {}, 0
-for name, cell in top["cells"].items():
-    if cell["type"] in ("IBUF", "OBUF", "TBUF", "IOBUF"):
-        pin_cells += 1
-        pad = "I" if cell["type"] == "IBUF" else "IO" if cell["type"] == "IOBUF" else "O"
-        for bit in cell["connections"].get(pad, []):
-            if bit in bit_port:
-                placed[bit_port[bit]] = cell["attributes"].get("NEXTPNR_BEL", "nowhere")
-report(pin_cells == len(want) and set(placed) == set(want), f"{pin_cells} pin buffers placed, {len(placed)} of them on a port; {len(want)} ports in tang25k.cst")
-off = [f"{port}: placed at {bel} = ball {ball_at.get(bel, '?')}, tang25k.cst says {want.get(port)}" for port, bel in sorted(placed.items())
-       if ball_at.get(bel) != want.get(port)]
-report(not off, f"every one of the {len(placed)} ports is on the ball tang25k.cst gives it" + (f"  NOT SO: {off[:4]}" if off else ""))
+for key, passed, text in pin_check.check(modules, cst_text, make_cst.table(), (make_cst.CLOCK_PORT, make_cst.CLOCK_BALL), ball_at, make_cst.PENDING):
+    report(passed, text)
+if len(modules) != 1:
+    stop()
+top = next(iter(modules.values()))
 settings = collections.Counter()
 for name, cell in top["cells"].items():
     if cell["type"] in ("IBUF", "OBUF", "TBUF", "IOBUF"):
         settings[" ".join(sorted(k[1:] for k in cell["attributes"] if k.startswith("&")))] += 1
 print("        the pin settings nextpnr carried over: " + "; ".join(f"{n} x {s}" for s, n in sorted(settings.items())))
-ins = sum(1 for line in (HERE / "tang25k.cst").read_text().split("\n") if "PULL_MODE=UP" in line)
+ins = sum(1 for line in cst_text.split("\n") if "PULL_MODE=UP" in line)
 report(settings.get("IO_TYPE=LVCMOS33 PULL_MODE=UP", 0) == ins and sum(settings.values()) == len(want) and all("IO_TYPE=LVCMOS33" in s for s in settings),
-       f"every pin is LVCMOS33, and {ins} have the pin's own pull-up, as in tang25k.cst")
+       f"every pin is LVCMOS33, and {ins} have the pin's own pull-up, as in {CST.name}")
+if "--stop-after-pins" in sys.argv:
+    (BUILD / "report.txt").write_text("\n".join(lines) + "\n")
+    print("stopped after part 4, as asked")
+    print("PASS" if ok else "FAIL")
+    sys.exit(0 if ok else 1)
 
 print("5. gowin_pack")
 done = subprocess.run([pack, "-d", FAMILY, "-o", "tang25k.fs", "tang25k_pnr.json"], cwd=BUILD, env=env, capture_output=True, text=True)
@@ -234,10 +257,23 @@ else:
            "the dividers in the file: " + ", ".join(f"{k[2:-4]} {back.get(k)}" for k in PLL) + f"; the Verilog asks for {', '.join(str(v) for v in PLL.values())}: 50 / 1 x 1 x 18 / 25 = 36 MHz")
     report(all(back.get(f"A_ODIV{i}_FRAC_SEL", 0) == 0 for i in range(1)) and back.get("A_MDIV_FRAC_SEL") == 0, "no fraction in either divider")
     p = facts["pll"]
-    report(back.get("A_ICP_SEL") == p["icp"] and back.get("KVCO") == p["kvco"] and back.get("FLDCOUNT") == p["fldcount"],
+    report(back.get("A_ICP_SEL") == p["icp"] and back.get("KVCO") == p["kvco"] and back.get("FLDCOUNT") == p["fldcount"]
+           and back.get("A_LPF_RES_SEL") == p["res_code"],
            f"the loop filter in the file is what gowin_pack's formula gives for {FREF:g} MHz at the phase detector and {FVCO:g} MHz in the oscillator: "
-           f"ICP_SEL {back.get('A_ICP_SEL')}, resistor number {p['r_idx']} (stored as {back.get('A_LPF_RES_SEL')}), KVCO {back.get('KVCO')}, FLDCOUNT {back.get('FLDCOUNT')}. "
-           "apicula's formula, NOT Gowin's software's answer")
+           f"ICP_SEL {back.get('A_ICP_SEL')}, resistor number {p['r_idx']} (stored as {back.get('A_LPF_RES_SEL')}, wanted {p['res_code']}), KVCO {back.get('KVCO')}, "
+           f"FLDCOUNT {back.get('FLDCOUNT')}. apicula's formula, NOT Gowin's software's answer")
+    if "A_LPF_CAP_SEL" in back:
+        report(back["A_LPF_CAP_SEL"] == p["cap_code"], f"the loop filter's capacitor in the file: {back['A_LPF_CAP_SEL']}, gowin_pack writes {p['cap_code']} (\"0\")")
+    else:
+        print(f"        NOT CHECKED: the loop filter's capacitor. gowin_pack writes A_LPF_CAP_SEL \"0\" (code {p['cap_code']}), and gowin_unpack does not show it")
+    # the PLL's RESET (tang25k_top.v section 3a) must reach the PLL from a register, not be tied to a constant
+    rst_bits = [b for b in pll_cell[0]["connections"].get("RESET", []) if isinstance(b, int)]
+    drivers = [c["type"] for c in top["cells"].values() for port, bits in c["connections"].items()
+               if c.get("port_directions", {}).get(port) == "output" and set(bits) & set(rst_bits)]
+    report(len(rst_bits) == 1 and len(drivers) == 1 and drivers[0].startswith("DFF") and back.get("A_RESET_EN") == 50,
+           f"the PLL's RESET is driven by {drivers or pll_cell[0]['connections'].get('RESET')} (a flip-flop wanted: tang25k_top.v section 3a), "
+           f"and A_RESET_EN in the file is {back.get('A_RESET_EN')} (50 = TRUE, apicula's attrids; gowin_pack writes TRUE whatever the design, so that half only "
+           "confirms the file was read)")
     print(f"        the PLL is at {pll_cell[0]['attributes'].get('NEXTPNR_BEL')}; the Verilog leaves ICP_SEL and LPF_RES at \"X\" and gowin_pack does not read them")
     lines.append(f"PLL in the file: {back}")
 

@@ -1459,6 +1459,7 @@ Pages below are the printed ones ("n of total").
 | SUG940 | Gowin Design Timing Constraints User Guide | SUG940-2.0.5E | 2.0.5E, 09/22/2026 | acdc93ed3dae7eb2 | `gowin_sug940e.pdf` (SUG940E.pdf) |
 | UG304 | Gowin Arora V Programmable IO (GPIO) User Guide | UG304-1.3.8E | 1.3.8E, 08/12/2026 | 1a4bf88f43bf8130 | `gowin_ug304e.pdf`, already here. **The table above calls it the "power supply guide": its title page says GPIO User Guide** |
 | DS1103, UG985 | as in the table above | | | | already here |
+| UG714 | Gowin Arora V 25K FPGA Products Programming and Configuration Guide | UG714-1.0.6E | 1.0.6E, 08/27/2026 | f398e179b98ef6af | `gowin_ug714e.pdf` (UG714E.pdf), fetched 2026-12-10 for `fpga/dual/POWERUP.md`. Copied to `docs/datasheets/` on 2026-12-11 and verified by SHA-256. |
 
 Also fetched and not kept: UG286E ("Gowin Clock User Guide", UG286-2.1E), the clock guide for Gowin's other
 families. Not used: the GW5A's is UG306.
@@ -1475,7 +1476,9 @@ families. Not used: the GW5A's is UG306.
 | DE0_EN = "FALSE": "50% duty cycle" | an odd divider (25) still gives a half-and-half clock | UG306 table 5-13, p79 |
 | ICP_SEL default 6'bXXXXXX and LPF_RES default 3'bXXX: "Gowin Software will automatically calculate and set this parameter"; LPF_CAP 2'b00 to 2'b10, default 2'b00, "static setting". No table of values | the loop filter: left at the defaults, **unverified** | UG306 table 5-13, p81 |
 | "The output LOCK signal may generate glitches during the locking process, so it must be continuously monitored for at least 2ms" | the 2.62 ms watch on LOCK | UG306 table 5-12, note 1, p74 |
-| RESET, PLLPWD active high; RESET_I and RESET_O "generally used for internal test" | all tied low | UG306 table 5-12, p73 |
+| RESET, PLLPWD active high; RESET_I and RESET_O "generally used for internal test" | PLLPWD, RESET_I, RESET_O tied low; RESET driven (next rows, since 2026-12-10) | UG306 table 5-12, p72 and p73 |
+| "If the PLL is already operating while the input clock is still unstable, it must be reset after the input clock has stabilized" | tang25k_top.v section 3a: RESET pulsed when "ok" has not come in 2^20 clocks of 50 MHz (audit 2026-12-10, finding 25) | UG306, note under table 5-12, p74 |
+| GW5A-25: RSTMINPULSE, minimum reset pulse width, 10 ns; TLOCKMAX 6 ms | the reset pulse, 16 clocks = 320 ns; the 21 ms wait clear of 6 ms + 2.62 ms | DS1103 table 3-37, p72 of 87 (read 2026-12-10 page by page with pdftotext: the GW5A-25 table starts on p71, these two rows are on p72) |
 | Ball E2 is IOB12A, bank 5: GCLKT_10B / D07 / SSPI_WPN / SSI2 / LPLL1_T_IN1; "LPLL_T_IN: Left/Right/Top/Bottom PLL clock input pin, T(True)" | the clock's pin is a PLL's own clock input | UG985 pin list MG121N and pin definitions |
 | `IO_LOC "name" ball;` and `IO_PORT "name" attribute = value;`, several attributes in one statement | the .cst syntax | SUG1018 2.1 and 2.2, p4 and p5 of 77; UG304 3.5, p8 of 130 |
 | IO_TYPE, DRIVE, PULL_MODE = UP, DOWN, KEEPER or "NONE (high impedance)" | the pin settings | UG304 3.5.2 to 3.5.4, p8 |
@@ -1483,12 +1486,16 @@ families. Not used: the GW5A's is UG306.
 | "After the configuration is complete, the I/O state is None, which can be configured via software" | no pull on a pin after loading unless the .cst asks | UG304 3.3, p5 |
 | create_clock -name -period (ns) -waveform, on get_ports or get_nets | the .sdc | SUG940 5.2.1, p55 and p56 of 84 |
 | MG121N has 82 user I/O | the count test_cst.py expects when it reads UG985 | DS1103 table 1-2, p3 |
+| "All GPIOs output high resistance state before FPGA is waken up"; POR "ensures that the external I/O pins are in a high-resistance state"; wake-up: GOE enabled while GSR holds the flip-flops, then GSR released; Tportready 5 ms typical, 23 ms at most; MSPI x1 2.5 to 105 MHz, x1 the default; "Edit Mode ... All GPIO outputs are high-impedance" | `fpga/dual/POWERUP.md`, the sequence from power-on to first PWM | UG714 4.1 p50, 4.2.1 p53, 4.2.4 p54, table 4-1 p51, figure 3-33 notes p40, glossary p5 |
+| PUDC_B low: "all GPIOs except PUDC_B weak pull-up"; IOT29A/PUDC_B is GND on the MG121N; "Medium" on the 25K | the pins during loading (POWERUP.md interval 2) | UG985 pin definitions p6, MG121N list p15; UG714 configuration pin table p11 |
+| Hot socket: input or I/O leakage 150 uA at most | the pins before power-on reset (POWERUP.md interval 0) | DS1103 table 3-8, p49 |
 
 ### No reference, design decision
 
 - FBDIV 1 and MDIV 18 (not 2 × 9, 3 × 6 and so on): UG306 gives no rule, only the hint above.
 - DRIVE=8 on every output (the heaviest load is 2.2 mA into a 1.5 kΩ pull-down).
 - PULL_MODE=UP on every input; PULL_MODE=NONE on the clock, which comes through a 10 nF capacitor.
+- The PLL reset's wait (2^20 clocks, 21 ms) and width (16 clocks): only bounded by the two figures above, not given.
 - 27.777 ns for the 36 MHz clock (27.7778 rounded down, so a little stricter than needed).
 - The outputs before lock: the 17 pulled-down lines and the converters' clock and data lines driven low; the chip
   selects and CAN_TX undriven.

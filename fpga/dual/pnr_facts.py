@@ -35,7 +35,7 @@ import pathlib
 import re
 import sys
 
-from apycula import chipdb, gowin_pack
+from apycula import attrids, chipdb, gowin_pack
 
 build, family, package, speed = pathlib.Path(sys.argv[1]), sys.argv[2], sys.argv[3], sys.argv[4]
 fref, fvco = float(sys.argv[5]), float(sys.argv[6])
@@ -57,7 +57,10 @@ out["balls"] = balls
 device = getattr(gowin_pack, family.replace("-", "_"))
 shell = object.__new__(device)          # the three functions used need nothing from a loaded design
 idx, icp, r_idx = shell.get_pll_pump(fref, fvco)
+# the codes gowin_pack writes for the filter resistor and capacitor (gowin_pack.py, GW5A PLLA: A_LPF_RES_SEL "R<r_idx>",
+# A_LPF_CAP_SEL "0"; attrids.pll_attrvals turns those names into the numbers in the file)
 out["pll"] = {"fldcount": idx, "kvco": idx // 16, "icp": icp, "r_idx": r_idx, "limits": list(shell.get_permitted_pll_freqs()),
+              "res_code": attrids.pll_attrvals[f"R{r_idx}"] if r_idx is not None else None, "cap_code": attrids.pll_attrvals["0"],
               "pad_pll": {k: list(v) for k, v in db.pad_pll.items()}}
 
 # ------------------------------------------------------------------ the wire-delay sum
