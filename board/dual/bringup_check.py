@@ -246,7 +246,7 @@ SOFT_TRIP_N = int(re.search(r"parameter TRIP_N\s*=\s*(\d+)", safety).group(1))
 CAN_ID = int(re.search(r"CAN_ID = 11'h([0-9a-fA-F]+)", top).group(1), 16)
 fpga_readme = text_of(FREADME)
 LOADER_CHOSEN = "no tool has been chosen" not in fpga_readme
-FS_BYTES = lesson(FREADME, r"tang25k\.fs`, ([\d,]+) bytes")
+FS_BYTES = lesson(FREADME, r"tang25k\.fs` \(([\d,]+) bytes")
 LOCK_MS = lesson(FREADME, r"high without a break for ([\d.]+) ms")
 
 # ================================================================== the sums
@@ -503,7 +503,7 @@ TOL16 = lesson(L16, r"Tolerances: R (\d+) %, L (\d+) %, pole pairs exact, direct
 TOL16_I = lesson(L16, r"current afterwards (\d+) %")
 STIFF_V = lesson(L12, r"(\d+) V on the bus with half a metre of lead")
 INRUSH_A = lesson(L12, r"about (\d+) A flows for a tenth")
-STOP_US = lesson(L18, r"wire driven low:\*\* RUN is low ([\d.]+) µs later")
+STOP_US = lesson(L18, r"wire driven low:\*\* RUN is under 0\.8 V ([\d.]+) µs later")
 BLEED_F = r_on("+5V_F", "GND_F")
 STOP_PD, STOP_SER = r_on("RUN_F_IN", "GND_F"), r_on("RUN_F_IN", "RUN_F")
 I_FAR_TYP = ISO_FAR_MA[0] + CAN_REC_MA[0] + 5.0 / value_of(BLEED_F["value"]) * 1e3
@@ -535,7 +535,7 @@ def table(head, rows):
     return "\n".join(["| " + " | ".join(head) + " |", "|" + "---|" * len(head)] + ["| " + " | ".join(str(c) for c in r) + " |" for r in rows])
 
 
-FUSE, JTAG, WDT = find(lib="Device:Fuse"), find("programming header"), find("watchdog", lib="channel:SN74LVC1G123")
+JTAG, WDT = find("programming header"), find("watchdog", lib="channel:SN74LVC1G123")
 LATCH = {n: find("trip latch, motor", f"trip{n}") for n in CH}
 B = {}
 
@@ -576,10 +576,9 @@ B["hazards"] = table(["Hazard", "The number", "Source"], [
      f"the same motor can reach about {round(RPM_BENCH_TOP, -2):,.0f} rpm on {V_BENCH:.0f} V. The trip then switches the bridge off at {OV_LO:.1f} to {OV_HI:.1f} V and the bus STAYS there (see the first row). "
      f"With a bridge off, a motor turned fast enough charges the bus by itself: the FPGA must keep the motor's own voltage, wire to wire, under {BEMF_MOST:.0f} V",
      "lessons 04 and 13 on this board; lesson 15 (top speed, scaled by the voltage); `circuit.py` FPGA_MUST and its over-voltage divider"],
-    ["The fuse does not protect at bench currents, and cannot break a strong battery's short",
-     f"{E['fuse_A']:.0f} A; sure of {E['fuse_A'] * E['fuse_hot_factor']:.0f} A on a warm board; opens within 10 s only at 350 %; breaks {E['fuse_breaks_A']:.0f} A. On the bench the supply's current limit is the protection. "
-     f"On a battery a second fuse at the battery's terminals is required, able to break {BATT_FUSE:.0f} A",
-     "`circuit.py` ENTRY and block 4 (Bel Fuse 0ACH p1, p2); REQUIRED_OFF_BOARD"],
+    ["No board fuse. A battery requires the qualified harness",
+     f"Use current limiting on the bench. The candidate external {E['fuse_part']} is rated {E['fuse_A']:.0f} A. Require verified clearing for prospective faults up to {BATT_FUSE:.0f} A.",
+     "BATTERY.md, Mersen battery fuse data p2, lesson 24"],
     ["Gate drivers at their reset settings", drv_line, "lessons 02 and 08 on this board (`DUAL.md` in each); IPB027N10N5 p4"],
     ["The bulk capacitors' ripple rating", f"checked for about {HELD_CAPS:.0f} A held in both motors at once, not the {IMAX_RESET:.0f} A the FPGA allows after reset", "`circuit.py` FPGA_MUST (lesson 09 on this board)"],
     ["The module can be plugged in turned half a turn", "5 V lands on other pins. Nothing electrical stops it", "`circuit.py`, block 2, NOT COVERED (a); OPEN"],
@@ -619,7 +618,7 @@ term = find("end-of-bus resistor")
 r_stop_diode = 1 / (1 / value_of(STOP_PD["value"]) + 1 / (value_of(STOP_SER["value"]) + value_of(BLEED_F["value"])))
 en_r = value_of(r_on("M1_EN", "GND")["value"])
 B["stage1"] = table(["#", "Between", "Expect (resistors only)", "A fault looks like", "What it proves"], [
-    ["1.1", f"battery + pad and battery − pad (through {ref(FUSE)})", f"climbs for some seconds, then {rr('BATT_P', 'GND')} or less", "stays near 0 Ω", "no short on the bus; the fuse is fitted"],
+    ["1.1", "battery + and − terminals, harness removed", f"climbs for some seconds, then {rr('VBUS', 'GND')} or less", "stays near 0 Ω", "no short on the bus. Inspect the external fuse separately"],
     ["1.2", "12 V rail and ground", f"{rr('+12V', 'GND')} or less", f"under {floor_ohm(V12, circuit.BY_HAND['+12V'])}, which is the rail's heaviest load seen as a resistor", "no short on the 12 V rail"],
     ["1.3", "5 V rail and ground", f"{rr('+5V', 'GND')} or less", f"under {floor_ohm(V5, circuit.BY_HAND['+5V'])}", "no short on the 5 V rail"],
     ["1.4", "3.3 V rail and ground", f"{rr('+3V3', 'GND')} or less", f"under {floor_ohm(V33, circuit.BY_HAND['+3V3'])}", "no short on the 3.3 V rail"],
@@ -684,7 +683,7 @@ B["stage4pins"] = table(["Pins", "While the FPGA loads (and with the module blan
     ["RUN, SYS_OK, ENABLE", "SYS_OK low: no kicks, so the watchdog's output is low", "low", f"SYS_OK follows RUN once the kicks arrive; ENABLE only on a run command"],
 ])
 B["stage4"] = table(["#", "Measure", "Expect", "Source"], [
-    ["4.0", "the file to load", f"`fpga/dual/build/tang25k.fs`, {FS_BYTES:,.0f} bytes, written by `python3 fpga/dual/build.py`", "`fpga/dual/README.md`"],
+    ["4.0", "the file to load", f"Run `python3 fpga/dual/build.py`, check the resulting file and hash. The earlier build in the README was {FS_BYTES:,.0f} bytes. Size changes with RTL and routing.", "`fpga/dual/README.md`"],
     ["4.0b", f"the programming header {ref(JTAG)}", ", ".join(f"pin {k}: {jt[k].replace('JTAG_', '')}" for k in sorted(jt)), "`circuit.py`: the order is the board's own choice. MOD_3V3 is the module's own 3.3 V output, for the programmer to sense: never join it to the board's 3.3 V rail"],
     ["4.1", "supply current, module fitted and loaded, nothing running", f"about {I_MOD:.0f} mA or less", "`circuit.py` LOADS with the module's ALLOWANCES. This is the figure the design is least sure of: write down what you read"],
     ["4.2", "the rise in supply current from stage 2", f"about {I_MOD - I_BARE:.0f} mA or less. Roughly, the module's own current at 5 V is the rise × {V_BENCH:.0f} V × {EFF ** 2:.2f} / {V5:.0f} V", f"allowance {I5_MODULE:.0f} mA at 5 V; lesson 17's answer changes above about {MODULE_A_LIMIT} A"],
@@ -736,7 +735,7 @@ B["stage8"] = table(["#", "Limit", "Figure", "Source"], [
     ["8.2", "winding current (register 32)", f"{IMAX_RESET:.0f} A after reset; the most that held in simulation was {HELD_A:.0f} A with the rotor clamped", "lesson 15; `registers.py`"],
     ["8.3", "current until the gate drivers' registers are written", "no limit from this row" if DRV_WRITTEN else f"{ceiling_a(E['battery_V']):.0f} A on {E['battery_V']} V, by hand on an assumed {STRAY_NH:.0f} nH. Replace it with stage 6.8's measurement", "the hazards table"],
     ["8.4", "current held in both motors at once", f"about {HELD_CAPS:.0f} A", "`circuit.py` FPGA_MUST: the bulk capacitors' ripple rating"],
-    ["8.5", "battery current, drawing (register 30)", f"under the fuse's {E['fuse_A'] * E['fuse_hot_factor']:.0f} A warm; one channel at 60 A at its corner takes {E['corner_one_A']:.0f} A, two take {E['corner_both_A']:.0f} A", "`circuit.py` ENTRY (lesson 15)"],
+    ["8.5", "battery current, drawing (register 30)", f"combined under {E['bus_cont_A']:.0f} A sustained and {E['bus_peak_A']:.0f} A transient; one channel at 60 A at its corner takes {E['corner_one_A']:.0f} A, two take {E['corner_both_A']:.0f} A", "`circuit.py` ENTRY (lesson 15)"],
     ["8.6", "battery current, charging (register 31)", f"0 after reset, which is NO limit. Braking at 60 A from top speed returns up to {REGEN_A:.0f} A", "lesson 15; `registers.py`"],
     ["8.7", "over-voltage trip", f"{OV_NOM:.1f} V ({OV_LO:.1f} to {OV_HI:.1f} V). To test it the supply must reach {OV_HI:.1f} V; the bus is then left charged", "row 2.11"],
     ["8.8", "at a standstill", f"60 A in the motor takes under {STANDSTILL_A:.0f} A from the battery", "lesson 15"],

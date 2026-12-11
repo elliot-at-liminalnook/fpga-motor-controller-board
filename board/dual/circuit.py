@@ -65,7 +65,7 @@ FP = {
     "sw": "channel:TI_DBV0005A_SOT-23-5", "ntc": "Resistor_SMD:R_0603_1608Metric",
     # THE MOTOR WIRES' PADS take a 6 mm2 wire since 2026-12-10 (../decisions.md, 42 g): the 2.5 mm2 pad's wire is rated
     # 32 A (Staubli FLEXI-E 2,5, catalogue p9), under the 35 A the board may hold; 6 mm2 is rated 54 A (FLEXI-2V 6,0,
-    # p11). The same pad as the battery leads'. KiCad has no pad for 10 mm2.
+    # p11). Battery connections are separate M5 terminals.
     "wire": "Connector_Wire:SolderWire-6sqmm_1x01_D3.5mm_OD7mm",
     "gate8": "channel:TI_DCT0008A_SSOP-8_3x3mm_P0.65mm", "pw14": "channel:TI_PW0014A_TSSOP-14_4.4x5mm_P0.65mm", "sot5": "channel:TI_DBV0005A_SOT-23-5",
     # block 7 (CAN): the footprints ../channel/circuit.py uses for the same parts
@@ -81,7 +81,7 @@ FP = {
     # drawing (it was a placeholder name until 2026-12-10).
     "df40": "dual:Hirose_DF40C-60DS-0.4V_51", "hdr6": "Connector_PinHeader_2.54mm:PinHeader_1x06_P2.54mm_Vertical",
     # block 4 (the battery entry) and CAN's two diodes
-    "fuse": "dual:BelFuse_0ACH_12.3x4.5mm", "wire6": "Connector_Wire:SolderWire-6sqmm_1x01_D3.5mm_OD7mm", "smb": "Diode_SMD:D_SMB",
+    "fuse": "dual:BelFuse_0ACH_12.3x4.5mm", "battery": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650195_THR", "smb": "Diode_SMD:D_SMB",
     # the fixes after lessons 17 to 20: the 12 V coil's footprint is this board's own (footprints.py, from Bourns's drawing)
     "srr1208": "dual:L_Bourns_SRR1208_12.7x12.7mm", "R1206": "Resistor_SMD:R_1206_3216Metric",
 }
@@ -1130,41 +1130,20 @@ part("can", "D", "channel:BAS16", "BAS16LT1G", FP["dbz"], datasheet=DS["BAS16L"]
 part("can", "D", "Device:D_Zener", "SMBJ5.0A", FP["smb"], by_number={"1": "+5V_F", "2": "GND_F"}, datasheet=DS["SMBJ"], note="far side 5 V surge diode")
 
 # ---------------------------------------------------------------- block 4: the battery entry
-# The owner's decision (../features.md, "the board is cut down", row 4): "Fuse and a plain switch on the battery
-# lead". What that became here is Claude's, for the owner to confirm: ../decisions.md, 39. Documents:
-#   FUSE = Bel Fuse "Type 0ACH", Rev. 0ACH Apr2023      TVS = Vishay SMBJ5.0A thru SMBJ188A, doc. 88392
-#   LIM = ../../sim/15_limits/README.md, the simulated battery currents
-# WHAT THE BATTERY LEAD CARRIES (LIM): about 47 A for a channel at 60 A at its corner, so "two channels at 60 A at the
-# corner would take about 95 A"; 61.7 A with one channel at 30 A and one at 60 A. Braking returns up to 26 A. The
-# battery there is 50.4 V with 0.05 ohm. What the board carries ALL DAY is a question of heat and is not settled.
-#
-# ON THE BOARD, in this order from the battery:
-#   1. TWO SOLDER PADS FOR THE LEADS, + and -, each a 3.5 mm plated hole for a 6 mm2 wire (KiCad's own footprint; no
-#      reference, design decision), as the motor wires are soldered. NO CONNECTOR ON THE BOARD: the one looked at, an
-#      Amass XT90PW-M, is rated 45 A by its maker (Amass "Product Specification XT90PW-M": "Rated Current 45A"),
-#      under half of the 95 A above. The plug goes ON THE LEAD instead (see "not on the board").
-#   2. THE FUSE, in the + lead: Bel Fuse 0ACH-K100, 100 A, a soldered brick 12.3 x 4.5 x 4.5 mm.
-#        - 72 V DC, and it can break 1000 A DC (FUSE p1). The bridges are switched off at 60.3 V (at rest; the
-#          bus can go higher afterwards: ../../sim/13_overvoltage_ladder/DUAL.md).
-#        - it carries its rating for 4 hours at least, and opens within 10 s at 350 % (FUSE p1); 0.29 mohm cold,
-#          and it melts after 5000 A2s (FUSE p2: "pre-arcing I2t").
-#        - THE OLD BOARD'S 50 A FUSE WOULD NOT DO: one channel alone takes 47 A at its corner.
-#        - WHAT IT IS FOR: a short on the board. It does NOT guard against overload: between 100 % and 350 % the
-#          datasheet promises nothing quick. Keeping the current down is the FPGA's battery-current limit (LIM).
-#        - WHAT IT ALLOWS ALL DAY IS LESS THAN 100 A. Hot, a fuse carries less: about 0.83 of its rating at 60 C
-#          (FUSE p2, the re-rating curve, read by eye): 83 A. So two channels held at the 95 A corner on a warm
-#          board are OVER what this fuse is sure to carry; 61.7 A is inside it. 100 A is the largest of this series.
-#          check.py, part 9, prints this as OPEN; it is not hidden in a pass.
-#        - IT CANNOT BREAK A BATTERY SHORT (corrected after the audit of 2026-12-10, finding 2). ../features.md asks
-#          for a battery of "0.05 ohm or less with the lead": at 60.3 V that is 1206 A OR MORE, OVER the 1000 A this
-#          fuse can break, for EVERY battery that meets the row. So A FUSE AT THE BATTERY'S TERMINALS, able to break
-#          the pack's own short-circuit current at 60 V DC, IS REQUIRED (REQUIRED_OFF_BOARD below; check.py part 13
-#          prints it). This fuse is a backup behind that one, and does nothing for a chafed lead in any case.
-#          NOT READ: how a 0ACH behaves above 1000 A (Bel gives nothing).
-#        - THE COPPER: Bel asks for 6 oz copper at least 33 mm wide at 80 to 100 A (FUSE p3). A layout cost.
-#        - plugging in charges the bus capacitors (1.2 mF: the twelve 100 uF bulk capacitors) through
-#          the lead: at 0.05 ohm, 1/2 C V2 / R = 30 A2s, far under the fuse's 5000. The fuse does not mind; THE
-#          PLUG'S CONTACTS DO: the first touch is a spark of up to 1000 A. See "not on the board".
+# Rev A, 2026-12-11. System BOM and evidence in BATTERY.md, sim/24_battery_path
+# and ../datasheet-log.md. External pack fuse comes first, then monitored
+# precharge/main disconnect, then these terminals. No parallel unfused path.
+# Remove the old 0ACH. It could not interrupt even a 50.4 V / 0.05 ohm
+# short, and the first board had only 24% of the copper the maker required.
+# A series fuse alone would not establish safe coordination. The board
+# MUST NEVER be connected without the external system.
+# 1. External direct-mount Mersen 10NH1GBAT80B (DS-NHGBATF-15-1026_EN pp1-2).
+#    Cold and hot clearing at our actual voltage are open. Referenced integrals
+#    are screening inputs only, measured total at 1000 V and L/R = 2 ms.
+# 2. Two M5 REDCUBE 74650195 (Würth p1). Current and duration require tests.
+#    Shared 40 A sustained and 70 A transient input budgets are design targets.
+#    The original 95 A corner is a stress case outside this envelope.
+# TVS = Vishay SMBJ5.0A thru SMBJ188A, doc. 88392.
 #   3. A SURGE DIODE across the bus after the fuse: Vishay SMBJ58A, as the old board's. It stands off 58 V, breaks
 #      down between 64.4 and 71.2 V at 1 mA and holds 93.6 V at 6.4 A for a 1 ms surge (TVS p2, the row SMBJ58A).
 #      NOT COVERED: 93.6 V is over the bulk capacitors' 80 V; against the 1.2 mF beside it, it can only take the
@@ -1190,16 +1169,17 @@ part("can", "D", "Device:D_Zener", "SMBJ5.0A", FP["smb"], by_number={"1": "+5V_F
 #     runs backwards through the twelve MOSFETs' own diodes and the surge diode until the fuse opens, and the bulk
 #     capacitors see reverse voltage meanwhile. A keyed plug on the lead is the only protection.
 #   - the board cannot switch itself off, and draws its supplies' current whenever the battery is joined.
-# THE GROUP IS "supply", NOT ONE OF ITS OWN: sim/14_closed_loop/netlist.py turns every part into a model and stops at
-# a part it has none for, unless the part's group is one it leaves out whole. "supply" is such a group (its rig has
-# an ideal battery and rails); a new group would stop that simulation until its list is changed, and sim/ is not
-# this work's to change. The fuse's 0.29 mohm is not in that simulation.
-part("supply", "J", "Connector_Generic:Conn_01x01", "BATTERY +", FP["wire6"], by_number={"1": "BATT_P"}, note="battery lead, +")
-part("supply", "J", "Connector_Generic:Conn_01x01", "BATTERY -", FP["wire6"], by_number={"1": "GND"}, note="battery lead, -")
-part("supply", "F", "Device:Fuse", "0ACH-K100-TE 100A 72VDC", FP["fuse"], by_number={"1": "BATT_P", "2": "VBUS"}, datasheet=DS["0ACH"], note="battery fuse")
+for polarity, net in (("+", "VBUS"), ("-", "GND")):
+    part("supply", "J", "Connector_Generic:Conn_01x01", f"BATTERY {polarity}", FP["battery"],
+         by_number={"1": net}, datasheet="https://www.we-online.com/components/products/datasheet/74650195.pdf",
+         note=f"battery lead, {polarity}")
 part("supply", "D", "Device:D_Zener", "SMBJ58A", FP["smb"], by_number={"1": "VBUS", "2": "GND"}, datasheet=DS["SMBJ"], note="bus surge diode")
 ENTRY = {       # the figures check.py, part 9, works with; each is in the comment above with its page
-    "fuse_A": 100.0, "fuse_V": 72.0, "fuse_breaks_A": 1000.0, "fuse_melt_A2s": 5000.0, "fuse_hot_factor": 0.83,      # FUSE p1, p2; the last by eye at 60 C
+    "fuse_part": "10NH1GBAT80B", "fuse_A": 80.0, "fuse_V": 1000.0, "fuse_breaks_A": 100000.0,
+    "fuse_melt_A2s": 2600.0, "fuse_clear_ref_A2s": 9500.0, "fuse_model_ohm": 15/80**2,
+    "terminal_20C_A": 85.0, "lead_mm2": 16.0, "lead_A": 100.0,
+    "battery_min_ohm": .005, "battery_min_V": 36.0, "precharge_ohm": 4.7,
+    "bus_peak_A": 70.0, "bus_cont_A": 40.0,
     "bus_trip_V": None, "battery_V": 50.4,      # the trip level is worked out from the parts at the end of this file (trip_level), no longer typed
     "battery_ohm": 0.05, "bus_F": 12 * 100e-6,                                # LIM; 12 bulk capacitors of 100 uF
     "corner_both_A": 95.0, "corner_30_60_A": 61.7, "corner_one_A": 47.0,                                             # LIM
@@ -1280,10 +1260,8 @@ ENTRY["bus_trip_V"] = round(trip_level(), 1)       # 60.3 V: at rest, at a rail 
 # WHAT THE BUILDER MUST ADD OFF THE BOARD, and WHAT THE FPGA MUST KEEP, because no part on the board does.
 # {key: (figure, sentence)}. check.py part 13 fails if one is missing and prints each as OPEN: none is checked by anything.
 REQUIRED_OFF_BOARD = {
-    "battery fuse": (1206.0, "a fuse at the battery's terminals that can break the pack's own short-circuit current at 60 V DC (1206 A or more for a pack that meets features.md); "
-                             "the on-board 100 A fuse breaks 1000 A and is only a backup behind it"),
-    "pre-charge": (1.0, "the bus is charged through 1 ohm or more (an anti-spark plug or a pre-charge resistor) before the main contact closes; "
-                        "plugged in directly, a strong battery on a short lead passes the gate drivers' 2 V/us on VDRAIN (DRV8353 p10) and rings the bus past 80 V."),
+    "battery fuse": (10080.0, "fuse at the battery, Mersen 10NH1GBAT80B. Require a qualified harness and BMS. Verify measured prospective fault current, time constant and clearing."),
+    "pre-charge": (4.7*.95, "monitored pre-charge through 4.7 ohm ±5% before main closure. Require a measured difference of at most 0.5 V and a 100 ms independent timeout."),
 }
 FPGA_MUST = {
     "back_emf_line_peak_V": (58.0, "keep each motor's back-EMF under 58 V line to line at the peak (sqrt(3) x flux x electrical speed; 15,660 rpm for lesson 15's motor), whatever "
@@ -1303,7 +1281,7 @@ LOOSE_PARTS = [
 ]
 KIND_NOT_SETTLED = {"CVM2": "10 uF 100 V in a 1210 case: no such ceramic was found (../questions.md, 20), so no kind is named; the driver asks for '10-uF local capacitance', not a ceramic"}
 
-# Nets ERC cannot see a driver for. VBUS comes through the fuse and GND from a solder pad, neither of which ERC takes
+# Nets ERC cannot see a driver for. VBUS comes from the externally fused lead and GND from a terminal, neither of which ERC takes
 # for a source. The far side's 5 V and ground come in
 # on the CAN cable. +12V, +5V and +3V3 each leave their regulator through a coil, which ERC does not see through.
 POWER_FLAGS = ["VBUS", "GND", "+3V3", "+5V", "+12V", "+5V_F", "GND_F"] + [f"M{n}_+3V3_ADC" for n in CHANNELS]
@@ -1337,7 +1315,7 @@ OPEN = ["the module's current is an allowance, not a sourced worst case: to be m
         "ground is not the computer's (a charger on the pack, the motor's frame earthed elsewhere, a scope), current flows in the USB cable's ground and can damage the "
         "computer, the programmer or the module. Options for the owner: a USB isolator between computer and programmer (off the board, nothing to draw); or Sipeed's own "
         "base board's USB-JTAG, which shares the same ground and so does NOT answer this; or programme only with the battery's charger unplugged and nothing else earthed",
-        "the battery fuse (100 A) is sure of 83 A on a warm board, under the 95 A two channels take at their corner; a battery short is OVER its 1000 A breaking limit for any battery that meets features.md: a fuse at the battery is REQUIRED",
+        "the external harness must be qualified with its 80 A pack fuse and battery current limits before a battery test",
         "nothing on the board limits the bus once a bridge is off and the battery's path is open: the FPGA must keep the motor's back-EMF under 58 V line to line (no brake resistor: the owner's decision)",
         "the bulk capacitors are checked for about 35 A held in both motors, not the 60 to 70 A the FPGA can hold",
         "plugging the battery in with no pre-charge can pass the gate drivers' 2 V/us on VDRAIN and ring the bus past 80 V: pre-charge is REQUIRED, off the board, and not chosen",
@@ -1348,5 +1326,5 @@ OPEN = ["the module's current is an allowance, not a sourced worst case: to be m
         "the module can be plugged in half a turn round: the layout needs a marked outline",
         "the isolator's outputs between 1.7 and 2.25 V of far-side supply are read as 'following or default'; the datasheet says only 'undetermined' (the battery side's own band is covered by the 3.3 V regulator's power-good)",
         "the six encoder wires have no protection diode of ours: the receiver's own rating is relied on (decisions.md, 40 f)",
-        "the FPGA design expects 36 MHz and the module's oscillator is 50 MHz (a PLL is needed, in fpga/)",
-        "no board layout: the socket pair's placement and the fuse's copper are constraints written in circuit.py, checked by nothing yet"]
+        "verify PLL lock and timing on the module after programming",
+        "check socket fit, assembly and terminal temperatures on hardware"]

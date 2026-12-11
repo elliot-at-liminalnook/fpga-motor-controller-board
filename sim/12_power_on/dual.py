@@ -4,7 +4,7 @@
 run.py (the lesson as written) is about a push button, an electronic battery switch (TPS4811) with a gentle start, and
 a gate through which the FPGA holds the board on. NONE OF THAT IS ON THE TWO-CHANNEL BOARD: the owner cut it on
 2026-12-09 (board/features.md, "the board is cut down", row 4: "Fuse and a plain switch on the battery lead"). What
-board/dual/circuit.py draws instead is: two solder pads, a 100 A fuse, a surge diode, and then the bus with its twelve
+board/dual/circuit.py draws instead is: two terminals after an external 80 A fuse, a surge diode, and then the bus with its twelve
 100 uF capacitors and two gate drivers. So this script asks what the cut circuit does at the moment the old one was
 there to manage: the instant the battery touches. Three questions, each with a hand figure and a simulation:
 
@@ -36,7 +36,7 @@ Documents (PDF pages; the files are in docs/datasheets):
          checked against Qoss). p8 diagram 10: the threshold falls with heat, about 0.55 V from 25 to 100 C, by eye.
          p6 diagram 3: safe operating area with the case at 25 C: at 25 V about 70 A for 100 us and 7.5 A for 1 ms, by
          eye. p6 diagram 1: the allowed power falls in a straight line from 25 C to nothing at 175 C.
-  FUSE = Bel Fuse 0ACH, Rev. Apr2023, p2: 0ACH-K100 0.29 mohm cold, 5000 A2s to melt.
+  FUSE = external Mersen 10NH1GBAT80B. Rated-loss equivalent, lesson 24 and board/datasheet-log.md.
   TVS  = Vishay SMBJ, doc. 88392, p2, row SMBJ58A: breaks down 64.4 to 71.2 V at 1 mA, 93.6 V at 6.4 A.
   BK12 = TI LM5164, SNVSAU4D, p4: VIN 100 V at most.
   the figures circuit.py already holds in ENTRY (battery 50.4 V and 0.05 ohm, bus 1.2 mF, fuse) are used from there.
@@ -123,7 +123,7 @@ R_PH = sum(value_of(p[3]) for p in PARTS if p[7].startswith("phase voltage divid
 # ---------------------------------------------------------------- figures that are not in circuit.py
 VM_MOST, SLEW_MOST, R_OFF = 80.0, 2.0, 150e3                 # V, V/us, ohm (DRV p10, p10, p14)
 FET_VOLTS, BK12_VOLTS = 100.0, 100.0                          # V (FET p4 breakdown, least; BK12 p4)
-R_FUSE = 0.29e-3                                              # ohm, cold (FUSE p2)
+R_FUSE = E["fuse_model_ohm"]  # external loss equivalent at rating, Mersen p2. See lesson 24.
 TVS_BV, TVS_R = 67.8, (93.6 - 67.8) / 6.4                     # V (the middle of 64.4 to 71.2), ohm (TVS p2)
 ESR_BULK = float(re.search(r"^ESR_HYB = ([\d.]+)", (HERE / "../09_bus_capacitors/run.py").read_text(), re.M).group(1))    # UNVERIFIED here
 ESL_BULK, ESR_CER, ESL_CER, CER_KEEPS = 5e-9, 0.035, 1e-9, 1.0 / 2.2       # ALLOWANCES (lesson 09's)
@@ -251,8 +251,9 @@ def measure(cols):
 print("Part 0: what is on the two-channel board (read from board/dual/circuit.py)")
 gone = [p for p in PARTS if re.search(r"button|battery switch|power hold|gentle start", p[7])]
 report(not gone, f"the lesson's subject is gone: no button, battery switch, gentle start or hold gate among the {len(PARTS)} parts (features.md, the cuts, row 4)")
-report(len(fuse) == 1 and set(nets_of(fuse[0])) == {"BATT_P", "VBUS"} and len(tvs) == 1,
-       f"between the battery pad and the bus there is only the fuse ({fuse[0][3]}); the surge diode {tvs[0][3]} is across the bus")
+report(not fuse and E["fuse_part"] == "10NH1GBAT80B" and len(tvs) == 1 and
+       any(p[7] == "battery lead, +" and p[5] == {"1": "VBUS"} for p in PARTS),
+       "qualified external pack fuse required upstream of VBUS, one surge diode across the bus")
 report(abs(C_BULK - E["bus_F"]) < 1e-9, f"{len(bulk)} bulk capacitors, {C_BULK * 1e6:.0f} uF, rated {BULK_VOLTS:.0f} V; {len(cer)} ceramics across the bus, printed {sum(value_of(p[3]) for p in cer) * 1e6:.1f} uF, rated {CER_VOLTS:.0f} V")
 vm_on_bus = all(p[5].get("5") == "VBUS" and p[5].get("6") == "VBUS" for p in drivers)       # pins 5 VM, 6 VDRAIN (DRV p6-7, the RGZ package with the regulator)
 report(len(drivers) == 2 and vm_on_bus, f"both gate drivers take VM and VDRAIN straight from the bus: the bus may not pass {VM_MOST:.0f} V (DRV p10), under the MOSFETs' {FET_VOLTS:.0f} V")
@@ -272,7 +273,7 @@ note(f"by hand: {hand['r'] * 1e3:.2f} mohm in the loop (battery and lead {R_SRC 
 note(f"damping ratio {hand['zeta']:.2f} (above 1: the bus creeps up to the battery's voltage and does not swing past it)")
 report(close(sim["i_peak"], hand["i_peak"], 0.05), f"peak current: {hand['i_peak']:.0f} A by hand, {sim['i_peak']:.0f} A simulated (tolerance 5 %); a dead short would be {VBAT / R_SRC:.0f} A")
 report(close(sim["i2t"], hand["i2t"], 0.05), f"what the fuse feels (current squared x time): 1/2 C V2 / R = {hand['i2t']:.1f} A2s by hand, {sim['i2t']:.1f} simulated (5 %)")
-report(hand["i2t"] < E["fuse_melt_A2s"] / 10, f"that is {hand['i2t'] / E['fuse_melt_A2s'] * 100:.1f} % of the {E['fuse_melt_A2s']:.0f} A2s that melts the fuse (wanted: under a tenth, so that thousands of plug-ins do not age it)")
+report(hand["i2t"] < E["fuse_melt_A2s"] / 10, f"that is {hand['i2t'] / E['fuse_melt_A2s'] * 100:.1f} % of the {E['fuse_melt_A2s']:.0f} A2s that melts the fuse (wanted: under a tenth, screening only, not a fuse cycling qualification)")
 report(close(sim["v_peak"], hand["v_peak"], 0.02), f"highest bus voltage: {hand['v_peak']:.1f} V by hand, {sim['v_peak']:.1f} V simulated (2 %)")
 LIMIT = min(VM_MOST, BULK_VOLTS, CER_VOLTS, FET_VOLTS, BK12_VOLTS)
 report(sim["v_peak"] < LIMIT, f"under the lowest rating on the bus, {LIMIT:.0f} V (the gate drivers' VM, and the bulk capacitors)")

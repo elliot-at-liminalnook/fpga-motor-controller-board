@@ -197,7 +197,7 @@ R_PH = R_MOTOR + R_FET + R_SHUNT                       # ohm in each winding's p
 RPM_CORNER, RPM_TOP = 11080.0, 12900.0                 # L15, full battery: where 60 A is still held; top speed
 I_HELD, I_ORD = 76.0, 60.0                             # A: the largest current that holds (L15); lesson 15's braking current
 V_FULL, R_BATT = circuit.ENTRY["battery_V"], circuit.ENTRY["battery_ohm"]
-FUSE_HOT = circuit.ENTRY["fuse_A"] * circuit.ENTRY["fuse_hot_factor"]
+PACK_LIMIT = circuit.ENTRY["bus_cont_A"]
 
 TOL_I, TOL_V, TOL_T, TOL_PEAK = 0.02, 0.2, 0.05, 0.015
 
@@ -401,7 +401,7 @@ r_one = (TRIP - V_FULL) / (returned_watts(I_HELD, RPM_TOP) / TRIP)
 note(f"by hand only: the trip is reached when the battery and lead have more than ({TRIP:.1f} - {V_FULL}) V / {W_WORST / TRIP:.0f} A = {r_trip:.3f} ohm "
      f"(one channel alone: {r_one:.3f} ohm). Lesson 15's low battery had 0.10 ohm, but 24 V of room")
 t_stop = J_ROTOR * omega(RPM_TOP) / (KT * I_HELD)
-note(f"OPEN, not a failure of this lesson: {i_hand:.0f} A INTO the battery is over the {FUSE_HOT:.0f} A the fuse is sure to carry warm, and no battery is chosen that is known to")
+note(f"OPEN, not a failure of this lesson: {i_hand:.0f} A INTO the battery is over the {PACK_LIMIT:.0f} A continuous design target, and no battery is chosen that is known to")
 note(f"take it. With the assumed rotor the stop lasts {t_stop * 1e3:.0f} ms and the fuse sees about {i_hand ** 2 * t_stop / 3:.0f} A2s of its {circuit.ENTRY['fuse_melt_A2s']:.0f}; a load with real inertia lasts longer.")
 note("The FPGA's charging limit (register 31) is what holds this down, and it is 0 = no limit after reset")
 

@@ -23,7 +23,7 @@ THE FLOOR PLAN (all in mm; x to the right, y down, as KiCad counts):
       x: 0        26                    96        132                   202  209
          +---------+---------------------+---------+---------------------+---+
    y 0   | supplies| motor pads  A B C   | BATT+ - | motor pads  A B C   |   |
-         | 12, 5,  | amplifiers          | fuse    | amplifiers          |   |
+         | 12, 5,  | amplifiers          | M5 lugs | amplifiers          |   |
          | 3.3 V   | shunts      gate    |         | shunts      gate    |   |
          |         | MOSFETs     driver  | surge   | MOSFETs     driver  |   |
    y 50  |=========|=====================|= diode =|=====================|   |  <- the battery's + ("VBUS") band
@@ -102,9 +102,7 @@ MM, mm = pcbnew.FromMM, pcbnew.ToMM
 # ------------------------------------------------------------------ the stack-up
 # Four layers. Copper thickness is given in ounces: "1 oz" is 35 um, "2 oz" 70 um.
 # CHOSEN: 2 oz on the two outer layers, 1 oz on the two inner ones. Why, and what it really carries, is worked out
-# in layoutcheck.py ("the stack-up"). In short: the fuse's maker asks for 6 oz, 33 mm wide; a board like that is a
-# special order and its thick copper cannot hold the 0.2 mm gaps of the module's sockets. 2 oz outside is the most
-# considered here. See MANUFACTURING.md for process limits and shop confirmations.
+# in layoutcheck.py. See MANUFACTURING.md for process limits and shop confirmations.
 STACK = {"F.Cu": 70e-6, "In1.Cu": 35e-6, "In2.Cu": 35e-6, "B.Cu": 70e-6}      # m of copper
 
 # ------------------------------------------------------------------ the floor plan
@@ -131,8 +129,7 @@ VBUS_PLANE_BOTTOM = 78.5            # the battery plane (In2) reaches this far d
 DRIVER_U, DRIVER_V = 51.5, 34.0     # the gate driver: 21 mm right of column C, level with the gate leads, as on the channel board
 LOGIC_TOP = 88.0                    # a tile's logic starts here
 # The seam. s is a place across it, from its left edge.
-BATT_P, BATT_N = (6.0, 6.5), (16.0, 6.5)             # the battery's two solder pads, at the top edge (s, y)
-FUSE = (6.0, 17.8)                                   # the fuse, upright under the + pad
+BATT_P, BATT_N = (9.0, 9.0), (27.0, 9.0)       # M5 terminals, relative to SEAM_X
 MODULE = (SEAM_X + SEAM / 2, 105.0)                       # the module's middle
 MODULE_SIZE = (17.78, 22.86)                         # across, along, as turned (Sipeed's dimension drawing: 22.86 x 17.78)
 SOCKET_APART = 13.97                                 # J1's centre to J2's (Sipeed's own footprint file; circuit.py, "WHERE THE TWO SOCKETS GO")
@@ -151,7 +148,7 @@ PLANE_GAP, HV_GAP = chan.PLANE_GAP, chan.HV_GAP
 PLANES = ["GND", "GND_F", "VBUS", "+3V3", "+5V_F"]
 # Battery voltage and what rides on it keeps HV_GAP (0.6 mm) from logic: ../decisions.md, 16a. The lists are the
 # channel board's, read with each channel's prefix (M1_, M2_) taken off.
-HV_NETS = ["VBUS", "BATT_P", "PH_?", "MOT_?", "GH_?", "SNS_?_?", "VCP", "CPH", "CPL", "VBUS_SENSE_MID", "OV_SENSE_MID", "SENS_MID_?", "BK12_SW", "BK12_BST", "BK12_RA"]
+HV_NETS = ["VBUS", "PH_?", "MOT_?", "GH_?", "SNS_?_?", "VCP", "CPH", "CPL", "VBUS_SENSE_MID", "OV_SENSE_MID", "SENS_MID_?", "BK12_SW", "BK12_BST", "BK12_RA"]
 DRIVER_LOCAL = ["GND", "GND_F", "GL_?", "VGLS", "DVDD", "BUCK_VCC", "unconnected-*", "BK12_RON", "BK12_FB"]
 SAFETY_NETS = ["INH_?", "INL_?", "DRV_INH_?", "DRV_INL_?", "EN", "EN_REQ", "FPGA_EN", "RUN", "RUN_*", "FAR_*", "SYS_OK", "WDT_*", "TRIP", "TRIP_*",
                "OC", "OC_*", "OV_*", "nFAULT", "CURR_?"]
@@ -162,7 +159,7 @@ def is_wide(net):
     """Nets whose track carries current itself: gate drive, the charge pump, and the supplies that have no plane."""
     b = bare(net)
     return b.startswith(("GH_", "GL_", "VGLS", "VCP", "CP", "BK")) and not b.endswith(("_FB", "_SS", "_RON", "_RA")) \
-        or b in ("+12V", "+5V", "MOD_3V3", "BATT_P", "DVDD", "+5V_ENC", "ENC_SW")
+        or b in ("+12V", "+5V", "MOD_3V3", "DVDD", "+5V_ENC", "ENC_SW")
 
 
 def bare(net):
@@ -548,13 +545,11 @@ class Dual(chan.Layout):
         self.pack_in(leftover, x0 + 0.8, top + 26.5, x0 + 9.5, H - 8.5, f"parts of channel {n} with no place written for them", gap=0.3)
 
     def place_seam(self):
-        """Between the tiles: the battery's pads, the fuse and the surge diode at the top; the board's own logic; the module."""
+        """Between the tiles: the externally fused terminals and TVS at the top; the board's own logic; the module."""
         sx = SEAM_X
         self.put(self.r("supply", "battery lead, +"), sx + BATT_P[0], BATT_P[1])
         self.put(self.r("supply", "battery lead, -"), sx + BATT_N[0], BATT_N[1])
-        self.put_with(self.r("supply", "battery fuse"), sx + FUSE[0], FUSE[1], "BATT_P", "top", (90, 270))
-        # the surge diode astride the line where the - pad's ground ends and the battery's + begins (entry_copper)
-        self.put_with(self.r("supply", "bus surge diode"), sx + 16.5, 25.2, "GND", "top", (90, 270))
+        self.put_with(self.r("supply", "bus surge diode"), sx + BATT_N[0], 22.0, "GND", "top", (90, 270))
         # --- the module's two sockets. Sipeed's constraint (circuit.py): the same angle, 13.97 mm apart, J2 on the side
         # of J1's ODD row. The module is turned so that J2 (channel 1's pins) faces tile 1. Which angle that is, is
         # worked out from the pads, not assumed.
@@ -722,7 +717,7 @@ class Dual(chan.Layout):
     def vbus_plane(self):
         """The battery plane's outline on In2.Cu: one piece. Under each power stage and round the top left of each
         gate driver (the channel board's staircase, which follows the driver's own supply pins), under the seam from
-        the fuse down, and a strip 31.5 mm tall under the band and the bulk capacitors, from the left strip to
+        the positive terminal down, and a strip 31.5 mm tall under the band and the bulk capacitors, from the left strip to
         tile 2's right edge."""
         def upper(x0):                                      # a tile's part above the strip, left to right
             du, dv = DRIVER_U - 72.0, DRIVER_V - 34.0       # the staircase was drawn for a driver at (72, 34)
@@ -791,38 +786,23 @@ class Dual(chan.Layout):
                     self.track(pad.GetNetname(), [(px + dx, py + dy), (px, py + dy)], width=0.6)
 
     def entry_copper(self):
-        """The battery entry in the seam. From the + pad through the fuse down to the band, on the front, the back and
-        the battery plane; and ground round the - pad on the front and back, tied to the ground plane by a field of vias.
-        layoutcheck.py measures all of it. THE FUSE'S MAKER ASKS FOR MORE COPPER THAN THIS (6 oz, 33 mm wide): see there."""
+        """Battery input downstream of the pack fuse and disconnect.
+        Three copper paths in parallel, all tied by the terminal's nine
+        holes and additional vias. The return surrounds the negative lug."""
         b, sx = self.board, SEAM_X
-        fuse = self.placed[self.r("supply", "battery fuse")]
-        p1, p2 = (next(p for p in fuse.Pads() if p.GetNetname() == net) for net in ("BATT_P", "VBUS"))
-        (x1, y1), (x2, y2) = boardlib.xy(p1.GetPosition()), boardlib.xy(p2.GetPosition())
-        split = (y1 + y2) / 2
-        # battery +, before the fuse: front, back and In2, 9.6 mm wide, from the top edge to the fuse's upper pad
-        add_zone(b, "BATT_P", ["F.Cu", "B.Cu"], rectangle(sx + 1.2, 1.0, sx + 10.8, y1 + 2.45), priority=3, clearance=HV_GAP)
-        add_zone(b, "BATT_P", ["In2.Cu"], rectangle(sx + 1.2, 1.0, sx + 10.8, y1 + 2.45), priority=3, clearance=HV_GAP)
-        # battery +, after the fuse: under and beside the lower pad on the front and back, widening to the seam's whole width
-        # below the - pad's ground, and on down to the band
-        shape = [(sx + 1.0, y2 - 2.45), (sx + 10.8, y2 - 2.45), (sx + 10.8, 26.0), (sx + 21.0, 26.0), (sx + 21.0, BAND[0] + 0.5), (sx + 1.0, BAND[0] + 0.5)]
-        add_zone(b, "VBUS", ["F.Cu"], shape, priority=3, clearance=HV_GAP)
-        add_zone(b, "VBUS", ["B.Cu"], shape[:4] + [(sx + 21.0, CORRIDOR[1] + 0.5), (TILE_X[2] + 2.0, CORRIDOR[1] + 0.5), (TILE_X[2] + 2.0, BAND[1]), (sx + 1.0, BAND[1])],
-                 priority=3, clearance=HV_GAP)
-        # ground round the - pad, front and back, and across to tile 2's first low-side source (18 mm away)
-        ground = [(sx + 11.6, 1.0), (sx + 21.4, 1.0), (sx + 21.4, 21.5), (TILE_X[2] + 3.1, 21.5), (TILE_X[2] + 3.1, 25.2), (sx + 11.6, 25.2)]
-        add_zone(b, "GND", ["F.Cu"], ground, priority=3)
-        add_zone(b, "GND", ["B.Cu"], rectangle(sx + 11.6, 1.0, sx + 21.4, 25.2), priority=3)
-        # via fields. Beside the fuse's pads (never in them: an open hole in a pad draws the solder away), 0.8 mm apart.
-        for net, y, rows in (("BATT_P", y1, [-1.6, -0.8, 0.0, 0.8, 1.6]), ("VBUS", y2, [-1.6, -0.8, 0.0, 0.8, 1.6, 2.4, 3.2])):
-            for dy in rows:
-                for dx in (-4.2, -3.4, 3.4, 4.2):
-                    self.via(net, x1 + dx, y + dy)
-        for dx in (-2.4, -1.6, -0.8, 0.0, 0.8, 1.6, 2.4):   # and below the lower pad, two rows
-            for dy in (3.0, 3.8):
-                self.via("VBUS", x2 + dx, y2 + dy)
-        for i in range(11):                                 # down the seam to the band, a row every 2 mm: front, back and plane share the current
-            for dx in (-8.0, -4.0, 0.0, 4.0, 8.0):
-                self.field_via("VBUS", sx + 11.0 + dx, 30.0 + 2.0 * i)
+        def rect(x0, y0, x1, y1):
+            return rectangle(sx+x0, y0, sx+x1, y1)
+        shape = [(sx+1, 1), (sx+17, 1), (sx+17, 22.4), (sx+34, 22.4),
+                 (sx+34, BAND[0]+.5), (sx+1, BAND[0]+.5)]
+        add_zone(b, "VBUS", ["F.Cu", "B.Cu", "In2.Cu"], shape, priority=3, clearance=HV_GAP)
+        add_zone(b, "GND", ["F.Cu", "B.Cu"], rect(18,1,35,21.6), priority=3)
+        for net, x0 in (("VBUS", 2.0), ("GND", 20.0)):
+            for i in range(15):
+                for y in (16.6,17.6,18.6):
+                    self.field_via(net, sx+x0+i, y)
+        for y in range(26, 50, 3):
+            for dx in range(3, 34, 5):
+                self.field_via("VBUS", sx + dx, float(y))
         # the 12 V regulator's exposed pad: four vias under it to the ground plane, its way to lose heat (footprint
         # review, 2026-12-10). COST: open vias in a soldered pad draw solder down; a maker's "filled" or "tented" vias cure it.
         ep = max((p for p in self.placed[self.r("supply", "12 V regulator")].Pads() if p.GetNetname() == "GND"),
@@ -831,13 +811,6 @@ class Dual(chan.Layout):
         for dx in (-0.6, 0.6):
             for dy in (-0.6, 0.6):
                 self.via("GND", ex + dx, ey + dy)
-        nx, ny = sx + BATT_N[0], BATT_N[1]
-        for i in range(-5, 6):                              # ground: a field round the - pad
-            for j in range(-6, 20):
-                x, y = nx + 0.85 * i, ny + 0.9 * j
-                if math.hypot(x - nx, y - ny) > 4.6 and sx + 12.1 < x < sx + 20.9 and 1.6 < y < 24.6:
-                    self.field_via("GND", x, y)
-
 
     # ---------------------------------------------------------- routing
     def driver_copper(self, n):
@@ -1059,8 +1032,8 @@ def main():
             layout.text("BRIDGE FOR DIFFERENTIAL", x, y + 1.9, 0.5)
     # POLARITY, large (footprint review, 2026-12-10): this board has no reverse-battery protection, and a bulk can
     # fitted backwards fails. A + and a - beside the battery pads, a + above each bulk can's + pad, outside its body.
-    layout.text("+", SEAM_X + BATT_P[0] - 4.9, BATT_P[1], 2.6)
-    layout.text("-", SEAM_X + BATT_N[0] + 4.9, BATT_N[1], 2.6)
+    layout.text("+", SEAM_X + BATT_P[0] - 7.9, BATT_P[1], 2.6)
+    layout.text("-", SEAM_X + BATT_N[0] + 7.9, BATT_N[1], 2.6)
     for ref, (_, note, _) in layout.notes.items():
         if note.startswith("bulk capacitor"):
             px, py = boardlib.xy(next(p for p in layout.placed[ref].Pads() if p.GetNetname() == "VBUS").GetPosition())

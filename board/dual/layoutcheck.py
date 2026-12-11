@@ -7,7 +7,7 @@ What it does, in order:
   2. The power copper: each link of the battery's loop measured on the board as built (the method of
      ../channel/powerpaths.py: cuts across the current every 0.1 mm, the FILLED copper on each cut added up), with
      the hand figure for the same link beside it, and how warm it gets at the currents sim/15_limits found.
-  3. The fuse's copper against what its maker asks.
+  3. The connection from the externally fused terminal to both channels.
   4. The module's two sockets as placed on the board, against Sipeed's constraint; nothing under the module.
   5. The CAN isolation gap: no copper in it, and each side's copper on its own side.
   6. The gate drivers' capacitors: distance along the copper to their pins (../channel/drivercaps.py's measure).
@@ -55,8 +55,6 @@ I_PHASE, I_CHANNEL, I_BOTH = 76.0, 47.0, 95.0
 RISE_LIMIT = 40.0                                 # deg C a link may warm above the frame at those currents [design decision: the channel board's LIMIT_60]
 HAND_TOLERANCE = 0.30                             # a measured link may differ from its hand figure by this fraction: holes, clearances
                                                   # round other nets' vias and the corners of the real copper are not in the hand figure
-R_FUSE_COLD = 0.29e-3                             # ohm: Bel 0ACH-K100 (circuit.py, "FUSE p2")
-FUSE_ASK_OZ, FUSE_ASK_MM = 6.0, 33.0              # Bel: 6 oz copper at least 33 mm wide at 80 to 100 A (circuit.py, "FUSE p3")
 OZ = 35e-6                                        # m of copper per "ounce"                                 [the usual figure, no standard read]
 GAP_LEAST = 3.0                                   # mm of bare board across the isolation gap: the channel board's figure (its check.py, KNOWN_GAP_COPPER)
 KNOWN_FAR_DRIVER_CAPS = ["CVM1", "CVCP", "CVGLS", "CSW", "CDVDD", "CIN", "CVCC"]    # the channel board's recorded list (../channel/check.py): a worse list fails
@@ -213,13 +211,12 @@ for question in screen["shop_review"]:
 # ------------------------------------------------------------------------------------------------ 2. power copper
 print("2. The power copper, link by link (cuts every 0.1 mm across the current; copper at 100 C; lower bounds: current spreads for free between cuts)")
 sx = L.SEAM_X
-fuse = fp_of(REF[("supply", "battery fuse")])
 plus = fp_of(REF[("supply", "battery lead, +")])
-f1, f2 = big_pad(fuse, "BATT_P"), big_pad(fuse, "VBUS")
-total = {1: 0.0, 2: 0.0}
-entry = measured("battery + pad to the fuse (BATT_P)", I_BOTH, "BATT_P", ["F.Cu", "B.Cu", "In2.Cu"], "y", pad_box(plus.Pads()[0])[3], pad_box(f1)[1], sx + 1.0, sx + 11.0, hand_width=9.6)
-seam = measured("fuse to the band, down the seam (VBUS)", I_BOTH, "VBUS", ["F.Cu", "B.Cu", "In2.Cu"], "y", pad_box(f2)[3] + 4.3, L.BAND[0], sx + 0.5, sx + 21.5)
-print("        (the seam widens from 9.8 to 20 mm below the - pad's ground, and In2 joins at y 19.9: no single width to work by hand. Its neck is beside the fuse's lower pad.)")
+# Keep the previous 95 A copper stress even though the harness is limited
+# to less. Begin at the lower edge of the bottom row of pins.
+edge = max(pad_box(p)[3] for p in plus.Pads() if p.GetNumber() == "1")
+entry = measured("externally fused +, 16 mm neck", I_BOTH, "VBUS", ["F.Cu", "B.Cu", "In2.Cu"], "y", edge, 22.4, sx+.5, sx+17.5, hand_width=16.)
+seam = measured("input to both bridges", I_BOTH, "VBUS", ["F.Cu", "B.Cu", "In2.Cu"], "y", 22.5, L.BAND[0], sx+.5, sx+34.5, hand_width=33.)
 half = chan_half = L.chan.ISLAND_HALF
 band1 = measured("the band, seam to channel 1's nearest column (VBUS)", I_CHANNEL, "VBUS", ["F.Cu", "In2.Cu"], "x",
                  L.TILE_X[1] + L.COLUMN_U["C"] + half, sx + 1.0, L.BAND[0], L.VBUS_PLANE_BOTTOM, hand_width=None)
@@ -229,20 +226,24 @@ if band1:
     report(abs(off) <= HAND_TOLERANCE, f"the same by hand: {L.BAND[1] - L.BAND[0]:.2f} mm of 70 um on the front and {L.VBUS_PLANE_BOTTOM - 47.0:.1f} mm of 35 um on In2 give {hand_band * 1e3:.3f} mOhm; "
            f"measured {band1[0] * 1e3:.3f} ({off:+.0%}; allowed {HAND_TOLERANCE:.0%}: the cans' pads, the capacitors' vias and the heat vias under the tabs are holes in it)")
 band2 = measured("the band, seam to channel 2's nearest column (VBUS)", I_CHANNEL, "VBUS", ["F.Cu", "B.Cu", "In2.Cu"], "x",
-                 sx + 21.0, L.TILE_X[2] + L.COLUMN_U["A"] - half, L.BAND[0], L.VBUS_PLANE_BOTTOM)
+                 sx + 34.0, L.TILE_X[2] + L.COLUMN_U["A"] - half, L.BAND[0], L.VBUS_PLANE_BOTTOM)
 minus = fp_of(REF[("supply", "battery lead, -")])
 mx, my = mm(minus.GetPosition().x), mm(minus.GetPosition().y)
 ground1 = measured("ground back from channel 1 to the - pad's ground (GND)", I_CHANNEL, "GND", ["F.Cu", "In1.Cu", "B.Cu"], "x",
-                   L.TILE_X[1] + L.COLUMN_U["C"] + half, sx + 11.6, 1.0, L.BAND[0] - 1.0)
+                   L.TILE_X[1] + L.COLUMN_U["C"] + half, sx + 18.0, 1.0, L.BAND[0] - 1.0)
 ground2 = measured("ground back from channel 2 to the - pad's ground (GND)", I_CHANNEL, "GND", ["F.Cu", "In1.Cu", "B.Cu"], "x",
-                   sx + 21.4, L.TILE_X[2] + L.COLUMN_U["A"] - half, 1.0, L.BAND[0] - 1.0)
-# round the - pad the whole current converges on one drilled pad: rings of copper, by hand
-pad_r = max(pad_box(minus.Pads()[0])[2] - pad_box(minus.Pads()[0])[0], 1.0) / 2
-t_all = THICK["F.Cu"] + THICK["B.Cu"] + THICK["In1.Cu"]
-ring = RHO / (2 * math.pi * t_all) * math.log(2.0)        # from the pad's edge out to twice its radius
-print(f"        round the - pad (radius {pad_r:.2f} mm, drilled, so it meets all three ground layers): the last ring, from the pad's edge to twice its radius, is "
-      f"rho / (2 pi x {t_all * 1e6:.0f} um) x ln 2 = {ring * 1e3:.3f} mOhm, {I_BOTH ** 2 * ring:.2f} W at {I_BOTH:.0f} A; at the pad's edge {I_BOTH / (2 * math.pi * pad_r * t_all * 1e3):.0f} A/mm2.")
-print("        By hand only: the pad's copper spokes and the vias round it are not measured. NOT a pass or a fail.")
+                   sx + 35.0, L.TILE_X[2] + L.COLUMN_U["A"] - half, 1.0, L.BAND[0] - 1.0)
+# Check the plated holes and recommended paste precisely. The nominal
+# current split is a calculation point, not a guaranteed equal split.
+for lug, net in ((plus, "VBUS"), (minus, "GND")):
+    pads = [p for p in lug.Pads() if p.GetNumber() == "1"]
+    stencil = [p for p in lug.Pads() if p.IsOnLayer(pcbnew.F_Paste)]
+    loc = lambda p: tuple(round(mm(v), 3) for v in (p.GetPosition()-lug.GetPosition()))
+    expected = {(x,y) for x in (-4.435,0,4.435) for y in (-4.435,0,4.435)}
+    report(len(pads)==9 and {loc(p) for p in pads}==expected and
+           all(p.GetNetname()==net and p.GetDrillSize().x==pcbnew.FromMM(1.85) and p.GetSize().x==pcbnew.FromMM(3.2) for p in pads)
+           and len(stencil)==9 and {loc(p) for p in stencil}==expected and all(p.GetSize().x==pcbnew.FromMM(3.1) for p in stencil),
+           f"{net} 74650195, 3x3 holes at 4.435 mm pitch, 1.85 drill, 3.2 land, 3.1 paste (Würth p1)")
 for n in circuit.CHANNELS:
     for p, u in L.COLUMN_U.items():
         x = L.TILE_X[n] + u
@@ -256,26 +257,13 @@ print("        Not covered here: the heat vias under each MOSFET's tab (counted 
 print("        shunts' own heat (sim/15_limits and ../channel/thermal.py), and that the back of the board really is pressed on a frame through a pad: every rise above assumes it.")
 if entry and seam and band1 and band2 and ground1 and ground2:
     for n, band, ground in ((1, band1, ground1), (2, band2, ground2)):
-        r = entry[0] + R_FUSE_COLD + seam[0] + band[0] + ground[0]
-        print(f"        battery pads to channel {n}'s bridge and back, copper and fuse: {entry[0] * 1e3:.2f} + {R_FUSE_COLD * 1e3:.2f} (fuse, cold) + {seam[0] * 1e3:.2f} + {band[0] * 1e3:.2f} + {ground[0] * 1e3:.2f} "
-              f"= {r * 1e3:.2f} mOhm: {I_CHANNEL * r * 1e3:.0f} mV and {I_CHANNEL ** 2 * r:.1f} W at {I_CHANNEL:.0f} A (entry and seam counted at one channel's current here)")
+        r = entry[0] + seam[0] + band[0] + ground[0]
+        print(f"        terminal to channel {n} copper loop estimate {r*1e3:.3f} mOhm, {I_CHANNEL*r*1e3:.1f} mV at {I_CHANNEL} A. Excludes lug, fuse and lead.")
 
-# ------------------------------------------------------------------------------------------------ 3. the fuse
-print("3. The fuse's copper")
-ask = FUSE_ASK_OZ * OZ * 1e3 * FUSE_ASK_MM
-have = {}
-for name, net, pad, y in (("battery side", "BATT_P", f1, pad_box(f1)[1] - 0.3), ("bus side", "VBUS", f2, pad_box(f2)[3] + 0.3)):
-    widths = {layer: copper_on_cut(net, layer, "x", y, sx + 0.5, sx + 11.5) for layer in ("F.Cu", "B.Cu", "In2.Cu")}
-    have[name] = sum(w * THICK[layer] * 1e3 for layer, w in widths.items())
-    print(f"        {name}, the cut just beyond the pad: " + ", ".join(f"{w:.1f} mm on {layer}" for layer, w in widths.items()) + f" = {have[name]:.2f} mm2")
-print(f"        Bel asks for {FUSE_ASK_OZ:.0f} oz copper at least {FUSE_ASK_MM:.0f} mm wide at 80 to 100 A (circuit.py, FUSE p3): {FUSE_ASK_OZ:.0f} x 35 um x {FUSE_ASK_MM:.0f} mm = {ask:.2f} mm2.")
-print(f"        The fuse itself makes {I_BOTH ** 2 * R_FUSE_COLD:.1f} W at {I_BOTH:.0f} A cold ({R_FUSE_COLD * 1e3:.2f} mOhm), {I_CHANNEL ** 2 * R_FUSE_COLD:.1f} W at {I_CHANNEL:.0f} A; the copper is what carries that heat away.")
-if min(have.values()) >= ask:
-    report(True, f"the copper at the fuse is at least what Bel asks: {min(have.values()):.2f} mm2 against {ask:.2f}")
-else:
-    still_open(f"the copper at the fuse is {min(have.values()):.2f} mm2 at its least, {min(have.values()) / ask:.0%} of the {ask:.2f} mm2 Bel asks for its 100 A rating. "
-               "With less copper the fuse runs hotter and carries less than its curves say; by how much, Bel does not say. See LAYOUT.md for the choices")
-
+print("3. External protection")
+report(not any(p[2] == 'Device:Fuse' for p in circuit.PARTS) and not board.FindNet("BATT_P"),
+       "no low breaking capacity series fuse or unfused net. Check external fuse in sim/24_battery_path")
+still_open("measure installed temperatures, contact resistance and current distribution across all nine terminal pins per polarity")
 # ------------------------------------------------------------------------------------------------ 4. the module
 print("4. The module's sockets as placed")
 j1, j2 = fp_of(REF[("socket", "the module's socket, J1")]), fp_of(REF[("socket", "the module's socket, J2")])
@@ -329,8 +317,8 @@ def mark(word, x, y, reach, least):
 
 
 px_, py_ = mm(plus.GetPosition().x), mm(plus.GetPosition().y)
-report(mark("+", px_, py_, 6.0, 2.5) and mark("-", mx, my, 6.0, 2.5) and not mark("-", px_, py_, 4.99, 0) and not mark("+", mx, my, 4.99, 0),
-       "a '+' at least 2.5 mm tall within 6 mm of the battery's + pad and a '-' by its - pad, and neither by the other (the board has no reverse-battery protection)")
+report(mark("+", px_, py_, 8.2, 2.5) and mark("-", mx, my, 8.2, 2.5) and not mark("-", px_, py_, 4.99, 0) and not mark("+", mx, my, 4.99, 0),
+       "a '+' at least 2.5 mm tall within 8.2 mm of the battery's + pad and a '-' by its - pad, and neither by the other (the board has no reverse-battery protection)")
 cans = [ref for ref, (g, note) in NOTE.items() if note.startswith("bulk capacitor")]
 bare_cans = []
 for ref in cans:

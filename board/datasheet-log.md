@@ -1798,3 +1798,26 @@ curve or drawing was needed). Four documents are new.
 - Whether a 1 µF 25 V X7R is made in 0603 (C16, C75): no maker's table read.
 - The TDK thermistor is priced by another maker's part (NCP18XH103F03RB).
 - The suffix ATMA1 on IPB027N10N5 (sellers only).
+
+## Rev A system entry · 2026-12-11
+
+- [Mersen DS-NHGBATF-15-1026_EN](https://us.mersen.com/sites/default/files/medias/PIM/files/DS-NH-fuse-links-gBAT-1000V-1500V-DC-EN.pdf),
+  p1 NH1, 1,000 V DC group, 100 kA maximum interruption, L/R ≤ 3 ms.
+  Page 2, [M1068614, 10NH1GBAT80B](https://www.mersen.com/en/products/nh-fuse-links-gbat-1000v-1500v-dc/m1068614-10nh1gbat80b),
+  direct connection, 80 A, loss 15 W rated and 6.1 W at 0.7 In. Pre-arcing
+  and total I²t entries 2.6 and 9.5 in thousands of A²s. The total refers
+  to the table test at 1,000 V and 2 ms. Obtain the 12S clearing envelope
+  and repeated load derating from Mersen before release.
+- [Würth 74650195](https://www.we-online.com/components/products/datasheet/74650195.pdf),
+  p1 M5, 2.2 N·m, 85 A at 20 °C. Nine pins on an 8.87 mm span, 3.2 mm
+  lands, 1.85 mm holes and 3.1 mm stencil openings in 150 µm foil. Board
+  thickness 1.6–2 mm including tolerance. P4 reflow only. Verify actual
+  substrate, joint profile, temperature, lug and torque procedure with
+  assembler. [Mouser listing](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D)
+  showed 409 units and USD 4.65 for one at this check.
+- Stäubli FLEXI-CAB, docs/datasheets/staubli_flexi_cab-main-11014119.pdf
+  p20, SILI-S16 61.7614-*, 16 mm², 6.1 mm conductor, 10.5 mm OD, 100 A.
+  Hot, enclosed and bundled cable limits still require qualification.
+- The pack impedance, cable and contact models, precharge, closing threshold
+  and shared current limits in [BATTERY.md](dual/BATTERY.md) are engineering
+  assumptions. Do not identify them as pack, BMS or component ratings.

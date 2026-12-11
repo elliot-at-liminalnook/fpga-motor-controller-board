@@ -350,8 +350,8 @@ def ladder_lcsc(key):
 
 SNIPPET = "web search summary, 2026-12-10; the seller's page was not read"
 MANUAL = {      # parts lcsc-prices.json does not have. kind "snippet" or "guess" (see the top of this file).
-    "0ACH-K100-TE": dict(kind="snippet", ladder=[(1, 8.9493), (1000, 3.28)], stock="0 at LCSC; DigiKey shown out of stock in one summary, 39 and 923 in others",
-                         source=f"LCSC C3165223, {SNIPPET} (lcsc.com/product-detail/C3165223.html; DigiKey showed $10.93 for one)"),
+    "74650195": dict(kind="distributor", ladder=[(1,4.65),(10,3.88),(50,3.42),(100,3.10),(250,2.79),(600,2.78),(3000,2.77)],
+                     stock="409 listed 2026-12-11, Mouser US", source="https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D"),
     "DF40C-60DS-0.4V(51)": dict(kind="snippet", ladder=[(1, 0.61)], stock="7,200 to 8,000 in one summary, 484 and 'not recommended for new designs' in another",
                                 source=f"LCSC C597938, {SNIPPET} (lcsc.com/product-detail/C597938.html)"),
     "SRR1208-680YL": dict(kind="snippet", ladder=[(1, 1.35), (400, 0.52)], stock="0 at LCSC; 774 at element14, 800 at Master Electronics (400 at least)",
@@ -386,7 +386,7 @@ ORDER = {
     "SRP4020TA-2R2M 2.2u 4A": ("SRP4020TA-2R2M", "lcsc", "SRP4020TA-2R2M"), "SRP7028A-6R8M 6.8u 4.5A": ("SRP7028A-6R8M", "lcsc", "SRP7028A-6R8M"),
     "SRR1208-680YL 68u 1.8A": ("SRR1208-680YL", "manual", "SRR1208-680YL"),
     "0.27 1% CRL1206-FW-R270ELF": ("CRL1206-FW-R270ELF", "manual", "CRL1206-FW-R270ELF"),
-    "0ACH-K100-TE 100A 72VDC": ("0ACH-K100-TE", "manual", "0ACH-K100-TE"),
+    "BATTERY +": ("74650195", "manual", "74650195"), "BATTERY -": ("74650195", "manual", "74650195"),
     "100u 80V EEHZS1K101UP": ("EEHZS1K101UP", "manual", "EEHZS1K101UP"),
     "10k NTC B57330V2103F260": ("B57330V2103F260", "stand-in", "NCP18XH103F03RB"),     # priced by Murata's 10 kohm 1 % 0603: TDK's not read
 }
@@ -406,7 +406,7 @@ ORDER_SOURCE = {
     "SN74LVC1G66DBVR": "TI sn74lvc1g66.pdf (SCES323R), Packaging Information (p21): SOT-23 (DBV) 5, 3000, large tape and reel",
     "ADS7038IRTER": "TI ads7038.pdf, Packaging Information (p78): WQFN (RTE) 16, 3000, large tape and reel",
     "ISO7763DWR": "TI iso7763.pdf, Packaging Information (p39): SOIC (DW) 16, 2000, large tape and reel",
-    "0ACH-K100-TE 100A 72VDC": "Bel Fuse belfuse_0ach.pdf p1 '0ACH-K100-XX', 100 A; p3 'Packaging Code' TE: 24 mm tape, 13 inch reel, 1000",
+
     "10k NTC B57330V2103F260": "TDK tdk_ntc_smd_0603_standard.pdf p3, ordering codes: B57330V2103F260, 10 kohm +-1 %, B25/50 3380 K; "
                                "p2: B25/85 3435 K, +-1 %; '260' is the standard 180 mm reel",
 }
@@ -696,8 +696,8 @@ def main():
 
 
 BY_HAND = {
-    "parts": 429,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-10, after decisions.md 42
-    "lines": 97,            # the same netlist's different (symbol, value, footprint); 407 and 92 until entries 41 and 42 added and split lines
+    "parts": 428,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
+    "lines": 96,            # the same netlist's different (symbol, value, footprint); 407 and 92 until entries 41 and 42 added and split lines
     "divider_mW": 20.40,    # 60.3 / 85 700 = 0.7036 mA; squared x 41 200 = 20.40 mW
     "shunt_W": 2.888,       # 76 x 76 = 5776; x 0.0005 = 2.888 W
     "can_mW": 62.5,         # 9 / 120 = 75 mW; x 5/6 = 62.5 mW
@@ -707,7 +707,7 @@ BY_HAND = {
     "gate_mW": 233.5,       # 139e-9 x 20e3 = 2.78 mA; x 3 x 28 V = 233.5 mW
     "series_mW": 100.5,     # 0.61 x 0.61 x 0.27 = 100.5 mW
 }
-RECORDED = {1: 224.26, 10: 216.02, 100: 193.79}       # $ of parts for one board, as written in BOM.md
+RECORDED = {1: 224.61, 10: 214.83, 100: 191.04}       # $ of parts for one board, as written in BOM.md
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -360,41 +360,33 @@ for _, ref, lib, value, fp, pins, _, _ in circuit.PARTS:
 fuse = next((pins for v, (lib, fp, pins) in on.items() if lib == "Device:Fuse"), {})
 leads = {v: pins for v, (lib, fp, pins) in on.items() if v.startswith("BATTERY")}
 vbus_sources = [ref for _, ref, lib, _, _, pins, _, _ in circuit.PARTS if lib in ("Device:Fuse", "Connector_Generic:Conn_01x01") and "VBUS" in pins.values()]
-report(set(fuse.values()) == {"BATT_P", "VBUS"} and leads.get("BATTERY +") == {"1": "BATT_P"} and leads.get("BATTERY -") == {"1": "GND"} and len(vbus_sources) == 1,
-       "the battery's + reaches VBUS through the fuse and no other way; its - is GND")
-# circuit.ENTRY's figures belong to the parts DRAWN (since 2026-12-10, claims review, finding 37: they were typed and
-# never compared with the drawn values, so a 50 A fuse, an SMBJ40A or 47 uF capacitors still passed every sum below).
-ENTRY_FOR = {   # the part each group of ENTRY figures was read for: the value drawn must be this one
-    "fuse": "0ACH-K100",        # Bel Fuse 0ACH p1: 0ACH-K100, 100 A, 72 V DC, breaks 1000 A; p2: melting I2t (fuse_melt_A2s)
-    "tvs": "SMBJ58A",           # Vishay 88392 p2: SMBJ58A, VWM 58 V, VBR 64.4 V at least
-}
-fuse_value = next((v for v, (lib, fp, pins) in on.items() if lib == "Device:Fuse"), "")
-fuse_nums = re.match(r"(\S+)\s+([\d.]+)A\s+([\d.]+)VDC", fuse_value)
+report(not fuse and leads == {"BATTERY +":{"1":"VBUS"}, "BATTERY -":{"1":"GND"}} and len(vbus_sources) == 1,
+       "externally fused input connects to VBUS. No second fuse or alternate feed")
+# Independent check of harness against the Mersen operating point and terminal footprint.
+fuse_value = E["fuse_part"]
 tvs_values = sorted(v for _, ref, lib, v, _, pins, _, _ in circuit.PARTS if v.startswith("SMBJ") and set(pins.values()) == {"VBUS", "GND"})
 bulk_drawn = [number(v) for _, ref, lib, v, _, pins, _, _ in circuit.PARTS if lib == "Device:C_Polarized" and set(pins.values()) == {"VBUS", "GND"}]
 
 
 def entry_agrees(fuse_v, tvs_vs, bulk_f):
-    m_ = re.match(r"(\S+)\s+([\d.]+)A\s+([\d.]+)VDC", fuse_v)
-    return (m_ is not None and m_.group(1).startswith(ENTRY_FOR["fuse"]) and float(m_.group(2)) == E["fuse_A"] and float(m_.group(3)) == E["fuse_V"]
-            and tvs_vs == [ENTRY_FOR["tvs"]] and abs(sum(bulk_f) - E["bus_F"]) < 1e-9)
+    return (fuse_v == "10NH1GBAT80B" and (E["fuse_A"], E["fuse_V"], E["fuse_breaks_A"]) == (80,1000,100000)
+            and (E["fuse_melt_A2s"],E["fuse_clear_ref_A2s"]) == (2600,9500)
+            and tvs_vs == ["SMBJ58A"] and abs(sum(bulk_f)-E["bus_F"]) < 1e-9)
 
 
 report(entry_agrees(fuse_value, tvs_values, bulk_drawn),
-       f"circuit.ENTRY's figures are those of the parts drawn: the fuse '{fuse_value}' is a {ENTRY_FOR['fuse']}, {E['fuse_A']:.0f} A and {E['fuse_V']:.0f} V DC; the bus surge diode {tvs_values} "
-       f"is the {ENTRY_FOR['tvs']} whose {E['tvs_standoff_V']:g} and {E['tvs_breakdown_V']:g} V are typed; the {len(bulk_drawn)} bulk capacitors drawn on VBUS add up to {sum(bulk_drawn) * 1e3:.2f} mF, "
-       f"ENTRY's bus_F {E['bus_F'] * 1e3:.2f} mF")
-report(not entry_agrees("0ACH-K050 50A 32VDC", tvs_values, bulk_drawn) and not entry_agrees(fuse_value, ["SMBJ40A"], bulk_drawn)
-       and not entry_agrees(fuse_value, tvs_values, [47e-6] * len(bulk_drawn)),
-       "the same comparison refuses a 0ACH-K050 50 A 32 V fuse, an SMBJ40A and 47 uF bulk capacitors (claims review, 37)")
-report(E["fuse_V"] > E["bus_trip_V"], f"the fuse's {E['fuse_V']:.0f} V DC is over the {E['bus_trip_V']} V at which the bridges are switched off (at rest: part 13, [28]). NOT checked here: the bus AFTER a trip, which goes higher (sim/13_overvoltage_ladder/dual.py) (Bel p1)")
-report(E["fuse_A"] > E["corner_both_A"] and E["fuse_A"] * E["fuse_hot_factor"] > E["corner_30_60_A"],
-       f"the fuse carries the largest simulated battery current when cool ({E['corner_both_A']:.0f} A of {E['fuse_A']:.0f} A), and the 30 A + 60 A case when warm "
-       f"({E['corner_30_60_A']} A of {E['fuse_A'] * E['fuse_hot_factor']:.0f} A at 60 C)")
-old_fuse = 50.0     # the old board's, and what this board would have copied
-report(not old_fuse * E["fuse_hot_factor"] > E["corner_one_A"], f"the same sum refuses the old board's {old_fuse:.0f} A fuse: one channel alone takes {E['corner_one_A']:.0f} A")
-surge = 0.5 * E["bus_F"] * E["battery_V"] ** 2 / E["battery_ohm"]
-report(surge < E["fuse_melt_A2s"] / 10, f"charging the bus capacitors is {surge:.0f} A2s (1/2 C V2 / R), under a tenth of the {E['fuse_melt_A2s']:.0f} A2s that melts the fuse (Bel p2)")
+       f"external pack fuse {fuse_value} matches Mersen pp1–2, TVS {tvs_values}, {sum(bulk_drawn)*1e3:.2f} mF")
+report(not entry_agrees("0ACH-K050", tvs_values, bulk_drawn) and not entry_agrees(fuse_value, ["SMBJ40A"], bulk_drawn)
+       and not entry_agrees(fuse_value, tvs_values, [47e-6]*len(bulk_drawn)),
+       "refuses 50 A board fuse, SMBJ40A or 47 µF bulk capacitors")
+report(E["fuse_V"] > E["bus_trip_V"] and E["bus_cont_A"] < .7*E["fuse_A"] and
+       E["bus_peak_A"] < min(E["terminal_20C_A"],E["lead_A"],E["fuse_A"]) and
+       all("74650195" in on[n][1] for n in leads) and len(leads)==2,
+       "40 A continuous target below 0.7 x 80 A and 70 A transient below fuse, terminal and wire nameplates. Heat, allowable peaks and trip response remain open.")
+report(E["bus_peak_A"] < E["corner_both_A"] and E["bus_peak_A"] > 50,
+       "old 95 A simultaneous corner requires limiting, and the old 50 A fuse is too small for the 70 A peak target")
+surge = 0.5 * E["bus_F"] * E["battery_V"] ** 2 / (E["precharge_ohm"]*.95)
+report(surge < E["fuse_melt_A2s"] / 10, f"charging through the minimum precharge resistor uses {surge:.3f} A²s against {E['fuse_melt_A2s']:.0f} reference pre-arc. See lesson 24 for limitations.")
 report(E["tvs_standoff_V"] > E["battery_V"] and E["tvs_breakdown_V"] > E["bus_trip_V"],
        f"the bus surge diode stands off {E['tvs_standoff_V']:.0f} V, over the battery's {E['battery_V']} V, and does not conduct below {E['tvs_breakdown_V']} V, over the {E['bus_trip_V']} V trip level at rest (Vishay p2). The trip switches the bridge off; it does NOT bound the bus: part 13, [12, 20]")
 clamp = next((pins for v, (lib, fp, pins) in on.items() if v.startswith("BAS16")), {})
@@ -449,11 +441,7 @@ w_pull, w_series = WRONG_PLUG ** 2 / R_PULL, (WRONG_PLUG - alone) ** 2 / R_SERIE
 report(max(w_pull, w_series, RAIL_MOST ** 2 / R_BLEED) < R_WATTS, f"the resistors with {WRONG_PLUG:.0f} V on the wire: {w_pull * 1e3:.0f} mW in the pull-down, {w_series * 1e3:.0f} mW in the series resistor, "
        f"{RAIL_MOST ** 2 / R_BLEED * 1e3:.0f} mW in the bleed resistor at {RAIL_MOST} V; a standard 0603 is rated {R_WATTS:.2f} W (Vishay D/CRCW e3 p1). No resistor maker is chosen")
 report(not survives(1e9), f"the same sum refuses the diode WITHOUT its bleed resistor (taken as 1000 Mohm): the rail could follow the wire to {wrong_plug(1e9)[2]:.0f} V")
-short = E["battery_V"] / E["battery_ohm"]
-for line in (f"warm (60 C) the fuse is sure of {E['fuse_A'] * E['fuse_hot_factor']:.0f} A, UNDER the {E['corner_both_A']:.0f} A two channels take at their corner. Set the battery-current limit under it, or decide otherwise",
-             f"a dead short at the battery's {E['battery_ohm']} ohm is {short:.0f} A at {E['battery_V']} V and {60.3 / E['battery_ohm']:.0f} A at 60.3 V: OVER the {E['fuse_breaks_A']:.0f} A the fuse can break, for every battery that meets features.md. A fuse at the battery is REQUIRED (part 13, [2])",
-             "the switch and the plug are on the lead, not on the board, and neither is chosen; a reversed battery destroys the board"):
-    print("  OPEN  " + line)
+print("  OPEN  require measured pack fault current, actual fuse clearing limits, independent overload protection, precharge control and hot current qualification. A reversed battery destroys the board.")
 
 print("10. A line the module drives stays low while the module loads")
 
@@ -577,15 +565,12 @@ report(len(jp) == 6 and all(lib == "Jumper:SolderJumper_2_Open" and "Open" in fp
        f"encoder, the capacitor carries each edge onto the - wire ({kick:.2f} V) and the receiver sees it late: {late_up * 1e6:.1f} us rising, {late_down * 1e6:.1f} us falling "
        f"(by hand: ({r_t:.0f} + {r_bias:.0f}) ohm x 4.7 nF = {tau_se * 1e6:.1f} us; sim/19_encoder_ports simulates it). It read correctly by hand and lost counts at speed")
 
-# ---- [2]: the fuse cannot break what a battery that meets the board's own requirement can deliver
-V_MOST = 60.3                                           # V: the highest battery the board is for (60 V), at the static trip level
-short_most = V_MOST / E["battery_ohm"]                  # features.md asks for "0.05 ohm or less": this is the SMALLEST short such a battery gives
+# ---- [2]: a battery fuse covering the full prospective range
+V_MOST = 60.3             # off-nominal stress for the inrush sweep below
+short_most = E["battery_V"] / E["battery_min_ohm"]
 fuse_req = REQ.get("battery fuse")
-report(short_most <= E["fuse_breaks_A"] or (fuse_req is not None and "fuse at the battery" in features_text),
-       f"[2] a short on the board, fed by a battery that meets features.md ({E['battery_ohm']} ohm or less) at {V_MOST} V, is {short_most:.0f} A OR MORE; the on-board fuse can break "
-       f"{E['fuse_breaks_A']:.0f} A (Bel p1). It is OVER the fuse's breaking limit for every such battery, so "
-       + ("a fuse at the battery's terminals is REQUIRED and written down (circuit.REQUIRED_OFF_BOARD, features.md): " + fuse_req[1] if fuse_req else "a fuse at the battery is needed, AND NOTHING REQUIRES ONE"))
-
+report(fuse_req and short_most <= fuse_req[0] <= E["fuse_breaks_A"] and "fuse at the battery" in features_text,
+       f"[2] {short_most:.0f} A prospective within the external fuse's interrupt rating at the specified L/R. Old 1 kA device fails even at 50 mΩ. Actual pack and harness still open.")
 # ---- [12], [20]: the bus when the bridge is cut at speed and the battery's path is open
 KT, PAIRS, L_MOTOR = 8.27 / 270, 7, 16e-6               # lesson 15's motor (sim/15_limits/run.py): ODrive D5065
 FLUX = KT / (1.5 * PAIRS)                               # V s per electrical rad/s
@@ -659,7 +644,7 @@ precharge = REQ.get("pre-charge")
 if precharge:
     pre_slew, pre_peak = plug_in(V_MOST, precharge[0], 1e-6, tend=8 * precharge[0] * E["bus_F"], dt=1e-7)
 report((worst_slew < VDRAIN_SLEW_MOST and worst_peak < BULK_V) or (precharge is not None and pre_slew < VDRAIN_SLEW_MOST / 4 and pre_peak < V_MOST + 0.5 and "pre-charge" in features_text),
-       f"[15] the same at {V_MOST} V for batteries and leads of 5 to 50 milliohm and 0.1 to 1 uH (features.md allows any resistance under 0.05 ohm): up to {worst_slew:.2f} V/us and a bus peak of "
+       f"[15] the same at {V_MOST} V for batteries and leads of 5 to 50 milliohm and 0.1 to 1 uH (qualification envelope 0.005 to 0.05 ohm, overvoltage stress): up to {worst_slew:.2f} V/us and a bus peak of "
        f"{worst_peak:.0f} V (before the surge diode), against {VDRAIN_SLEW_MOST} V/us and the {BULK_V:.0f} V parts. "
        + (f"So charging the bus first is REQUIRED and written down (circuit.REQUIRED_OFF_BOARD, features.md): {precharge[1]} Through {precharge[0]:g} ohm the bus rises at {pre_slew:.3f} V/us "
           f"and peaks at {pre_peak:.1f} V" if precharge else "PLUGGING IN WITH NO PRE-CHARGE IS OUTSIDE THE DRIVER'S RATING FOR A STRONG BATTERY ON A SHORT LEAD, AND NOTHING REQUIRES ONE")

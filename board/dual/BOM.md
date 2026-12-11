@@ -7,7 +7,7 @@ once, with how many and where. This page says what the list costs, which
 parts are hard to get, and which resistors and capacitors are not rated
 for the place they sit in.
 
-- The list itself: [out/bom.csv](out/bom.csv), 99 lines (97 from
+- The list itself: [out/bom.csv](out/bom.csv), 98 lines (96 from
   `circuit.py`, then the FPGA module and one loose part: the CAN END
   jumper's shorting link).
 - The script that makes and checks it: [bom.py](bom.py). Run
@@ -19,10 +19,10 @@ for the place they sit in.
 
 ## What to take away
 
-1. **Parts for one board cost about $224** at one board, $216 at ten,
-   $194 at a hundred. The FPGA module is $25.53 of each.
+1. **Parts for one board cost about $225** at one board, $215 at ten,
+   $191 at a hundred. The FPGA module is $25.53 of each.
 2. **A third of that figure is weak.** $36 is a guess (the twelve bulk
-   capacitors: no seller found) and $40 comes from search summaries, not
+   capacitors: no seller found) and $31 comes from search summaries, not
    from a seller's page.
 3. **No rating failures since 42.** The two 1 µF 16 V capacitors on the
    gate driver's VGLS pin are 25 V, the DVDD ones 10 V, and the CAN end
@@ -37,9 +37,9 @@ for the place they sit in.
 
 | Boards | Parts without the module | The module | All parts, one board | The whole run |
 |---:|---:|---:|---:|---:|
-| 1 | $198.73 | $25.53 | **$224.26** | $224.26 |
-| 10 | $190.49 | $25.53 | **$216.02** | $2,160.22 |
-| 100 | $168.26 | $25.53 | **$193.79** | $19,378.62 |
+| 1 | $199.08 | $25.53 | **$224.61** | $224.61 |
+| 10 | $189.30 | $25.53 | **$214.83** | $2,148.33 |
+| 100 | $165.51 | $25.53 | **$191.04** | $19,103.57 |
 
 How the price at each quantity is taken: the seller's price break for
 (parts per board × boards). For one board the sellers' smallest orders
@@ -51,7 +51,8 @@ add $52.82 of left-over parts (60 lines). That is not in the totals.
 |---|---:|---|
 | lcsc | $132.96 | Read from LCSC's own pages by `tools/price` on 2026-11-29, 11-30 and 12-06. **Dated: not read again.** The scripts need Selenium and geckodriver, which this machine does not have since the move to Arch. |
 | stand-in | $15.49 | The same file, but one typical part priced for every value of its kind (one 0603 resistor for all resistors, and so on). |
-| snippet | $39.51 | A web search's summary of a seller's page, 2026-12-10. The page itself could not be read. Check by eye before ordering. |
+| distributor | $9.30 | Two [Würth 74650195 terminals](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D), 409 listed on 2026-12-11. |
+| snippet | $30.56 | A web search's summary of a seller's page, 2026-12-10. The page itself could not be read. Check by eye before ordering. |
 | guess | $36.30 | No price found. A placeholder (the bulk capacitors, the pin headers and the shorting link). |
 
 ### The ten dearest lines (one board)
@@ -65,7 +66,7 @@ add $52.82 of left-over parts (60 lines). That is not in the totals.
 | 19.29 | 6 | 3.2157 | INA240A1PWR (current amplifiers) | lcsc | 6,408 |
 | 12.32 | 16 | 0.7698 | 2.2 µF 100 V X7R 1210 | stand-in (KEMET C1210C225K1RACTU) | 234 |
 | 11.54 | 2 | 5.7718 | DRV8353RSRGZR (gate drivers) | lcsc | 0 |
-| 8.95 | 1 | 8.9493 | 0ACH-K100-TE (the fuse) | snippet | 0 at LCSC |
+| 9.30 | 2 | 4.65 | 74650195 M5 battery terminals | distributor | Mouser, 409 |
 | 5.24 | 6 | 0.8725 | CSS2H-2512R-L500F (the shunts) | lcsc | 0 |
 | 4.57 | 1 | 4.5715 | ISO7763DWR (the isolator) | lcsc | 128 |
 
@@ -165,7 +166,7 @@ must convert with that curve. Priced by Murata's 10 kΩ 0603 (stand-in).
 | DRV8353RSRGZR | TI only. 0 at LCSC on 2026-11-29. Other sellers not read. |
 | ADS7038IRTER | TI only. 0 at LCSC; a summary of DigiKey UK's page gave about 5,230. |
 | CSS2H-2512R-L500F | Bourns only. 0 at LCSC. |
-| 0ACH-K100-TE | Bel Fuse only. 0 at LCSC; DigiKey summaries disagree (0, 39, 923). |
+| 10NH1GBAT80B | External pack fuse. No stock or price confirmed. Excluded from board-only total. |
 | LM5164DDAR, SRP7028A-6R8M, SN74LVC1G74DCTR, ESD2CAN24DBZRQ1, SRR1208-680YL | 0 at LCSC when read. Ordinary parts; other sellers likely, not read. |
 | DF40C-60DS-0.4V(51) | One summary says "not recommended for new designs". Not confirmed. |
 | IPB027N10N5 | Infineon only. 2,000 at LCSC. |
@@ -173,7 +174,7 @@ must convert with that curve. Priced by Murata's 10 kΩ 0603 (stand-in).
 
 Since 42 e `circuit.py` carries the maker's full order code for the
 seven lines that gave a family (DRV8353RSRGZR, ADS7038IRTER,
-INA240A1PWR, SN74LVC1G66DBVR, ISO7763DWR, 0ACH-K100-TE), each read from
+INA240A1PWR, SN74LVC1G66DBVR, ISO7763DWR), each read from
 the maker's ordering table. IPB027N10N5 stays as it is: it is the
 datasheet's own "Ordering Code" (p1). Sellers list IPB027N10N5ATMA1, the
 code priced; that suffix is in no maker's table read.
