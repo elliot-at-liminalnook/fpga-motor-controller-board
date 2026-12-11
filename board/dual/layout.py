@@ -491,8 +491,8 @@ class Dual(chan.Layout):
         self.put(drv, dx, dy, 0)
         for name, (ox, oy, angle) in {
             "CVGLS": (-5.655, -5.25, 180), "CSW, charge pump": (-5.30, -2.38, 90),
-            "CVM1": (-7.35, -1.55, 90), "CVCP": (-5.12, 1.2, 90),
-            "CVM2": (-11.8, -3.5, 0), "CDVDD": (2.65, -5.7, 90),
+            "CVM1": (-7.35, -1.55, 90), "CVCP": (-5.55, 1.48, 90),
+            "CVM2": (-11.8, -3.5, 0), "CDVDD": (2.65, -7.3, 90),
             "CVCC": (-2.35, -5.7, 90), "CIN": (0.15, -8.0, 90),
             "CVREF": (5.0, 3.025, 270),
         }.items():
@@ -860,18 +860,26 @@ class Dual(chan.Layout):
             self.track(net, [self.pad_xy(ref, str(pad)), at(x, y)], 0.3)
             self.via(net, *at(x, y))
 
+        # The two pins trapped in the first trial get their own short
+        # escape on the front. The rest of each net starts from the via.
+        for pin, corners in ((8, [(-4.08, 0.75), (-4.08, 3.4)]),
+                             (39, [(1.75, -4.02), (2.25, -4.52)])):
+            net = self.parts[chip]["pads"][str(pin)]
+            pts = [at(*c) for c in corners]
+            self.track(net, [self.pad_xy(chip, str(pin)), *pts], 0.2)
+            self.via(net, *pts[-1])
         link(2, "CVGLS", 1, (-3.8, -2.25), (-4.03, -2.48), (-4.03, -4.4))
         link(3, "CSW, charge pump", 2, (-3.985, -1.75), (-4.48, -2.245), (-4.48, -2.51))
         link(4, "CSW, charge pump", 1, (-4.12, -1.25), (-4.37, -1.5))
         link(5, "CVM1", 1, (-4.23, -0.6))
-        link(6, "CVCP", 2, (-4.0, -0.25), (-4.675, 0.425))
-        link(7, "CVCP", 1, (-3.85, 0.25), (-4.1, 0.5), (-4.1, 0.955))
+        link(6, "CVCP", 2, (-5.55, -0.25))
+        link(7, "CVCP", 1, (-4.4, 0.25), (-4.58, 0.43), (-4.58, 1.285))
         link(26, "CVREF", 1)
-        link(40, "CDVDD", 1, (1.25, -3.75))
+        link(40, "CDVDD", 1, (1.25, -5.125))
         link(43, "CIN", 1, (-0.25, -4.45), (0.15, -4.85))
         link(44, "CVCC", 1, (-0.75, -3.85))
         for cap, x, y in [("CVGLS", -7.65, -5.25), ("CVM1", -8.75, -2.5),
-                          ("CDVDD", 2.65, -7.62), ("CVCC", -2.35, -7.62),
+                          ("CDVDD", 2.65, -9.22), ("CVCC", -2.35, -7.62),
                           ("CIN", 0.15, -10.65), ("CVREF", 6.15, 3.8)]:
             connect(self.r(drv, cap), 2, x, y)
         connect(self.r(drv, "CVM1"), 1, -8.75, -0.6)

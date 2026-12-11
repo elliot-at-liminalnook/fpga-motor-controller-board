@@ -921,7 +921,23 @@ def plane(what):
     raise KeyError(what)
 
 
+def bypass_escape(gap):
+    """Rev A, Dec 11. The driver bypass trace and its pad boxed in GH_A
+    and INL_C. Reduce to a 0.25 mm QFN end pad in a 0.5 mm pitch row.
+    The pad on the inside represents the exposed pad, the one outside
+    represents bypass copper. The diagonal opening between their corners
+    is only sqrt(2)*.25 = .354 mm. A trace needs .60 and a via 1.0.
+    Move the outer copper one pitch aside and a straight way out opens."""
+    neighbours = [(5, 4.5), (5, 5.5), (5.5, 5), (4.5, 4 if gap else 5)]
+    return dict(size=(10, 10), layers=["F.Cu", "B.Cu"], pad=.25,
+                nets={"GH": [(2, 5), (5, 5)], "_driver": neighbours},
+                off=0, no_path=0 if gap else 1, rounds=3,
+                why="a 0.5 mm driver pin row with bypass copper " + ("clear of the exit" if gap else "closing its only exit"))
+
+
 CASES = {
+    "driver_blocked": lambda: bypass_escape(False),
+    "driver_open": lambda: bypass_escape(True),
     "repair_gap_in_a_track": lambda: mend("gap"),
     "repair_short_of_its_pad": lambda: mend("short_of_pad"),
     "repair_nothing_to_do": lambda: mend("whole"),
