@@ -254,7 +254,7 @@ wrdata {name}.dat v(ph) v(d1) v(ghi) v(gli) @m1[id]
 """
 
 
-def simulate(name, i_p, i_n, v_bus, i_load, spike=False, l_stray=L_STRAY, r_stray=0., step_scale=1., save=None, snubber=None):
+def simulate(name, i_p, i_n, v_bus, i_load, spike=False, l_stray=L_STRAY, r_stray=0., step_scale=1., save=None, snubber=None, *, trial="", settle=1.):
     h = hand(i_p, i_n, v_bus, i_load)
     t_on_edge = h["on"]["t_delay"] + h["on"]["t_current"] + h["on"]["t_voltage"]
     ton = 5e-9
@@ -262,6 +262,13 @@ def simulate(name, i_p, i_n, v_bus, i_load, spike=False, l_stray=L_STRAY, r_stra
     if spike:                                                   # the spike runs start with the MOSFET already on: with
         ton, toff = -1.0, 5e-9                                  # nothing in the model to damp it, a turn-on would leave the
     tstop = toff + 2.0 * (QG / i_n) + 40e-9                     # stray inductance ringing into the turn-off being measured
+    if trial:
+        # Offline design comparisons only. Preserve the production deck
+        # including both intrinsic and discrete gate bleed paths.
+        assert settle >= 1 and not snubber
+        if not spike:
+            toff = ton + (toff-ton)*settle
+        tstop = toff + (2*QG/i_n+40e-9)*settle
     step = min(t_on_edge, QG / i_n) * step_scale / 4000
     text = NETLIST.format(name=name, ip=i_p, in_=i_n, vbus=v_bus, iload=i_load, vdrv=VGSH_TYP, ton=ton, toff=toff,
                           lstray=l_stray if spike else 1e-15, cgs=M_CGS, cgd=HI_CGD if spike else M_CGD,
@@ -275,6 +282,8 @@ def simulate(name, i_p, i_n, v_bus, i_load, spike=False, l_stray=L_STRAY, r_stra
     if r_stray:
         assert r_stray>0 and spike
         text=text.replace('Lstr  bus  d1', f'Rcu bus via {r_stray}\nLstr  via  d1')
+    if trial:
+        text=text.replace(".options", trial+"\n.options")
     if snubber:
         resistance,capacitance,lead=snubber
         assert min(snubber)>0

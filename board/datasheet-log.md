@@ -2060,3 +2060,13 @@ in circuit.py for the subset used. Each file is named after its code.
   read online only. Pages 1–2 give the temperature coefficients,
   overload summary and ranges. Check the page 4 overload condition
   with TE. No pulse guarantee inferred. Page 5 gives dimensions.
+
+### December 12 · unfitted protection study
+
+Reused the existing [Vishay SMBJ family sheet](https://www.vishay.com/docs/88392/smbj.pdf#page=2)
+in `docs/datasheets/vishay_smbj.pdf`. Document 88392, p. 2, SMBJ64A
+row for the bidirectional option. Stand-off 64 V, breakdown 71.1–78.6 V
+at 1 mA, clamp 103 V at 5.8 A, maximum breakdown temperature coefficient
+0.105 %/°C. Used in `sim/02_gate_drive/mitigation.py` to screen a
+hypothetical drain-to-gate clamp only. No BOM or pin change. Other
+assumptions and model limitations accompany the script in MITIGATION.md.
