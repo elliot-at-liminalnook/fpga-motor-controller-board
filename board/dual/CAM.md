@@ -62,3 +62,25 @@ sets. It exercises a removed spacer, additional routing cut, swapped
 copper, rotated socket and missing socket on disposable copies. It does
 not certify the footprint library, solder wetting or process yield.
 An independent CAM readback and manufacturing review are still required.
+
+## Routing record for review candidate Q
+
+The candidate used the generator at 72680ef. It left optional group
+packing and track shortening off. Rebuild in a scratch checkout after
+following the schematic and local footprint generation steps. From
+`board/dual` use
+
+```sh
+python3 layout.py --trial --left-seconds=1200 --rest-seconds=1900
+python3 trim.py
+python3 layoutcheck.py
+python3 layoutplanted.py
+```
+
+The route converged in 25 and 29 rounds. No repair pass was needed.
+The first KiCad check found four dangling 0.1 mm tracks and three
+dangling vias. Removing these exposed two 1.425 mm 12 V stubs. The
+cleanup script edits an isolated copy, refills it in KiCad and rejects
+any residual violation, open or schematic difference before replacement.
+Do not reuse measurements after regeneration without checking the board
+hash. Generated UUIDs and routing can vary.
