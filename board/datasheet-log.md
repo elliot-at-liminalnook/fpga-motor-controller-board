@@ -2078,7 +2078,14 @@ assumptions and model limitations accompany the script in MITIGATION.md.
 revision 2.0, April 16 2024. Tables 1–7, pp. 3–5 for ratings, the 75 V
 capacitance test, gate resistance and threshold, plateau and diode point.
 Read from the web copy. A direct download returned HTTP 202 and zero
-bytes. No local PDF or checksum claimed. Used only by
+bytes. No local PDF or checksum claimed. Used by
 `sim/02_gate_drive/alternative_fet.py`. PG-TO263-3 package family.
 Land overlap, orderability, dynamic drive and thermal performance
 require separate review before considering a substitution.
+
+For the second screen in rail_damping.py use 2,300 pF output and
+25 pF reverse transfer at 75 V, with typical 310 nC output charge
+and 23 nC gate-drain charge (Tables 5 and 6). The fitted knee and
+the allocation of gate charge to transfer capacitance are assumptions.
+The voltage-dependent curve and dynamic reverse recovery were not
+verified. Do not use this proxy to qualify the part.
