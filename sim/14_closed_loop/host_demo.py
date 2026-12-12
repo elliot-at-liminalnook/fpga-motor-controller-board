@@ -18,10 +18,10 @@ from motorctl import Channel, MotorParameters, TransportError
 
 
 class PlantBus(VerilogBus):
-    def __init__(self, scenario):
+    def __init__(self, scenario, name="live"):
         scenario.setup.append("HOST")
-        path=scenario.scenario_file("live")
-        self.p=subprocess.Popen([str(rig.BUILD/"sim"),str(path),str(rig.BUILD/"live")],
+        path=scenario.scenario_file(name)
+        self.p=subprocess.Popen([str(rig.BUILD/"sim"),str(path),str(rig.BUILD/name)],
                                 stdin=subprocess.PIPE,stdout=subprocess.PIPE,text=True,
                                 bufsize=1,cwd=rig.BUILD)
         self.clocks=self.replies=self.acked=0
@@ -125,6 +125,99 @@ def demo():
           f"load displacement {counts:.2f} counts, M2 {speed:.1f} to {end:.1f} rad/s, both off")
 
 
+def sensor_demo():
+    """Step one physical divider on each channel. Do not inject ADC values."""
+    s=rig.Scenario(.110)
+    s.rig(block_return=1,with_dump=1)
+    for ch,key in [(1,'board_ntc1'),(2,'motor_ntc2')]:
+        s.event(0,f'locked{ch}',1)
+        for when,ohms in [(.028,1800),(.037,1400),(.048,10000)]:
+            s.event(when,key,ohms)
+    bus=PlantBus(s,"thermal_live")
+    axes=[Channel(bus,ch,sleep=bus.sleep,clock=bus.now,timeout=.003) for ch in (1,2)]
+
+    def maintain(until):
+        assert bus.now()<until,bus.now()
+        while bus.now()<until:
+            for axis in axes:
+                axis.heartbeat()
+            bus.sleep(min(.0018,max(0,until-bus.now())))
+
+    def inputs(ohms,state):
+        for axis,which in zip(axes,("board","motor")):
+            sensed=axis.thermistors()
+            print("M",axis.channel,round(bus.now()*1e3,3),"ms",sensed,flush=True)
+            for sensor,reading in sensed.items():
+                r=ohms if sensor==which else 10000
+                assert abs(reading["code"]-4096*r/(10000+r))<5,reading
+                assert reading["state"]==(state if sensor==which else "below warm threshold")
+
+    try:
+        bus.sleep(.003)
+        for axis in axes:
+            axis.apply_motor_parameters(MotorParameters(7,0,False,2335,2277,0))
+            axis.clear_faults()
+        for axis in axes:
+            for a in axes:
+                a.heartbeat()
+            axis.enable()
+            axis.set_torque(3)
+        maintain(.031)
+        inputs(1800,"near shutdown")
+        for axis in axes:
+            heat=axis.thermal()
+            assert heat["warm"] and not heat["shutdown"] and axis.status().state==1,heat
+        maintain(.040)
+        inputs(1400,"shutdown range or shorted input")
+        for axis in axes:
+            heat=axis.thermal()
+            assert heat["critical"] and heat["shutdown"] and heat["applied_a"]==0,heat
+            assert axis.status().state==0
+            axis.stop()
+            axis.write_checked(1,0)
+        maintain(.055)
+        inputs(10000,"below warm threshold")
+        for axis in axes:
+            heat=axis.thermal()
+            assert not heat["critical"] and heat["shutdown"] and heat["applied_a"]==0,heat
+            # The held RUN request outlasted the thermal shutdown. The
+            # first operator action may request a proof, never motion.
+            proof=axis.startup()
+            assert proof.stage==6 and (proof.raw>>12)==11,proof
+            try:
+                axis.clear_faults()
+            except TransportError as error:
+                assert "Retest requested" in str(error),error
+                print("Inhibited after thermal shutdown",error)
+            else:
+                raise AssertionError("expected mandatory retest")
+            assert axis.status().state==0
+        bus.sleep(.026)
+        for axis in axes:
+            proof=axis.startup()
+            assert proof.stage==5 and not proof.passed and not proof.ready_at_rest,proof
+            # Separate simulated operator action after inspecting proof.
+            axis.clear_faults()
+            heat=axis.thermal()
+            assert not heat["shutdown"] and abs(heat["applied_a"]-30)<.1,heat
+            assert axis.status().state==0
+        bus.sleep(.002)
+    finally:
+        bus.close()
+    assert bus.p.returncode==0
+    data,summary,events=rig.load("thermal_live")
+    assert bus.clocks==summary["clocks"] and not summary["shoot_through_clocks"] and not summary["diode_stuck"]
+    for ch in (1,2):
+        enabled=data[f'en{ch}']
+        assert np.all(enabled[(data["t"]>.030)&(data["t"]<.037)])
+        assert not np.any(enabled[data["t"]>.039])
+        off=min(t for t,k,v in events if k==f'M{ch}_GATES_OFF' and v and t>=.037)
+        assert off<.039,off
+        print(f'M{ch} gates off {(off-.037)*1e6:.1f} us after resistance change')
+    print('PASS actual sensor paths through host, cooling alone did not restart motion')
+
+
 if __name__=="__main__":
     rig.build()
     demo()
+    sensor_demo()

@@ -726,6 +726,12 @@ int main(int argc, char** argv) {
             else if (e.key == "run") b.d[run_net] = e.value != 0;
             else if (e.key == "battery") { for (auto& s : b.s.src) if (s.a == b.s.node("BATT")) s.v = e.value; }       // the battery's voltage changes (lesson 22 raises it to find the over-voltage trip)
             else if (e.key == "freeze") { frozen = e.value == 1; armed = e.value == 2; }   // 2: stop at the next clock on which channel 1's three high switches are not all alike                 // the FPGA's clock stops: its pins stay as they are
+            else if (k == "board_ntc" || k == "motor_ntc") {
+                if (ch<0 || ch>1 || !std::isfinite(e.value) || e.value<=0) return 2;
+                const auto ref=(k=="board_ntc" ? "TH" : "motor_ntc")+std::to_string(ch+1);
+                b.s.res.at(b.rindex.at(ref)).g=1/e.value;
+                b.s.changed();
+            }
             else if (k == "load") b.motor[ch].load = e.value; else if (k == "short") b.s.sw[b.motor[ch].fault].on = e.value != 0;
             else if (k == "ground") b.s.sw[b.motor[ch].ground].on = e.value != 0;
             else if (k == "locked") b.motor[ch].locked = e.value != 0; else if (k == "J") b.motor[ch].J = e.value; else if (k == "B") b.motor[ch].B = e.value;

@@ -180,3 +180,26 @@ must slow down, and a restart without clearing the fault must be rejected.
 The test compares host data against independent mechanical outputs after
 closing the connection. An ideal pack reverse blocker and lumped dump
 branches are included. Neither substitutes for hardware qualification.
+
+### Thermal shutdown and retest over CAN
+
+The second scenario holds both model rotors fixed. It substitutes
+resistances in the actual circuit equations for TH1 and the second motor
+input. Both start at 10 kΩ and go to 1.8 kΩ, 1.4 kΩ, then back to
+10 kΩ. With the nominal 10 kΩ pull-up, independent divider predictions
+are 2048, 625, 503 and 2048 counts. Allow fewer than five counts of
+difference after settling. Check the other channel inputs at each point.
+
+In the pilot the host saw 624, then 503, with the two unchanged inputs
+at 2047. After the second change the modeled gates were off in 192.4 µs
+on M1 and 279.9 µs on M2. These are particular scan phases. They
+exclude physical heating and sensor lag. Both gates must be off within
+2 ms in this scenario. No command may be restored on cooling.
+
+A RUN request still present at shutdown also drops the startup proof
+with code 11. An initial test expecting a single manual clear failed.
+Keep the interlock intact. Require the first clear to request a new
+diagnostic and report inhibition. The simulated operator checks the new
+proof and issues a separate clear while idle. The winding cap returns
+to 30 A and both drives must stay off. Never automate that second clear
+on actual hardware.
