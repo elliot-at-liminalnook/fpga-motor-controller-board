@@ -217,3 +217,28 @@ checked clock by clock in `fpga/dual/tests/test_protection_audit.py`. That file 
 - **Iron losses, saturation, cogging** in the motor. The model has none, so real top speed is a little lower.
 - **Noise.** The converter in the simulation has no noise, so averages are cleaner than they will be.
 - The trial at 89.6 A is not a check in `run.py`.
+
+## Field weakening at the voltage ceiling
+
+The reserve on its own at 935b499 moved the maximum to 88.125 ms.
+The 1 ms average reached 63.84 A, including 61.62 A on the torque axis
+despite a 52.44 A request. Compare five settings on the original
+accelerating two-motor stops case, shortened to 160 ms with the second
+motor asked to stop at 122 ms. Each uses 785c771 as a base. Maximum
+below uses a 20-point centered average of each true axis before taking
+the vector length. Speed is the first motor at 120 ms, before the stop.
+
+| Torque reserve | Target in Q15 | Error divisor | Peak A | Speed rad/s |
+|---|---:|---:|---:|---:|
+| 1/16 | 28672 | 32 | 60.78 | 1513 |
+| 1/8 | 31130 | 32 | 62.34 | 1494 |
+| 1/16 | 29491 | 64 | 61.62 | 1530 |
+| 1/8 | 29491 | 32 | 61.58 | 1484 |
+| 1/16 | 31130 | 64 | 62.59 | 1542 |
+
+Select the first trial. It starts weakening at 87.5% of the estimated
+voltage range. It gave the lowest observed peak at a 1.9% speed cost
+relative to the fastest trial. All five peaks exceed 60 A. The original
+5% tracking test still applies. This open speed fixture does not prove
+operation at any given current or rpm. Test actual load inertia, voltage,
+demagnetization limits and a failed stop before setting any speed limit.
