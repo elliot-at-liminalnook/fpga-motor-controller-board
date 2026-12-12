@@ -404,12 +404,18 @@ def main():
     parser.add_argument('--start',type=float,help='uniform initial temperature for boost only (C)')
     parser.add_argument('--bus',type=float,default=50.4)
     parser.add_argument('--quick',action='store_true')
+    parser.add_argument('--relieved',type=Path,metavar='MANUFACTURING')
     parser.add_argument('--plots',action='store_true')
     args=parser.parse_args()
     np.random.seed(101)
     args.out.mkdir(exist_ok=True,parents=True)
     geometry=json.load(gzip.open(args.geometry))
     board=Assembly(Grid(args.pitch),geometry,args.fields,args.sub)
+    if args.relieved:
+        from contact import patch_map
+        audit=json.loads((args.relieved/'audit.json').read_text())
+        assert audit['source_sha256']['dual.kicad_pcb']==board.digest
+        board.patches=patch_map(board.grid,geometry['nets'],args.relieved)
     print('Foil cover',board.foil.mean(axis=(1,2)),flush=True)
     with (args.out/'results.csv').open('w') as f:
         writer=None
@@ -417,6 +423,8 @@ def main():
             nonlocal writer
             row.update(source_A=args.source,off_A=args.off,dead_clocks=args.clocks,
                        initial_C=args.start,duty_s=args.duration,sector=args.sector,bus=args.bus)
+            if args.relieved:
+                row.update(contact='relieved',contact_mm2=board.patches.sum())
             if writer is None:
                 writer=csv.DictWriter(f,fieldnames=row)
                 writer.writeheader()

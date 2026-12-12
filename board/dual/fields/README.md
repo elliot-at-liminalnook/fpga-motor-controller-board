@@ -500,3 +500,33 @@ frequency dependent loss, repeated cycles and receiver hysteresis.
 Neither a threshold count nor a damping resistor trial qualifies the
 interface. Use installed source and load models and measure each pin
 before specifying routing or termination changes.
+
+## Cooling contacts on R
+
+Run from this folder with the R geometry archive as S, matching CAM
+folder as CAM, and regenerated field arrays including revision.txt as F.
+
+```sh
+python3 test_contact.py
+python3 contact.py "$S/filled.json.gz" "$CAM" "$S"
+python3 spatial.py "$S/filled.json.gz" "$F" "$S/relieved" --relieved "$CAM" --pitch 1 --sector 3 --step .125 --plots
+python3 spatial.py "$S/filled.json.gz" "$F" "$S/relieved-fine" --relieved "$CAM" --pitch .5 --sub 5 --sector 3 --sink .1 --step .125 --quick
+python3 guard.py "$S/filled.json.gz" "$F" "$S/relieved-high.csv" --relieved "$CAM" --bus 60.3 --off .08 --cutoffs 48 --step .125
+python3 guard.py "$S/filled.json.gz" "$F" "$S/relieved-thin.csv" --relieved "$CAM" --bus 60.3 --off .08 --cutoffs 48 --interface .0968
+```
+
+The original interface covers a 12 × 13.5 mm rectangle centered on each
+top tab. Check back copper against it with 0.1 and 0.05 mm raster pitches.
+Count filled hole caps as continuous area. Find the shortest gap to
+each other proposed land, 68 rear mask flashes and ten unplated holes,
+using bounding rectangles for the openings. This reader is limited to
+the exported R mask and drill syntax. Check CAM integrity first.
+
+With `--relieved`, restrict the heat-transfer area to drain-net back
+copper, inset 0.5 mm on every edge and exclude a 2 mm margin around
+each opening box. Apply only the retained fraction of each thermal
+cell to interface conductance. Keep the plate itself continuous. Ignore
+transfer through adjacent dielectric at that interface. This tests
+sensitivity to contact size. It cannot establish an insulation distance,
+flatness, pressure distribution, solder height or manufacturable plate
+geometry. See [cooling](../COOLING.md) for the release hold.

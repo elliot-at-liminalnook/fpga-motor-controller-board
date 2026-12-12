@@ -106,14 +106,23 @@ if __name__=="__main__":
     parser.add_argument("--cutoffs",type=float,nargs="+",default=[48.,50.,53.,57.],
                         help="ceiling rounded up in sensor degrees C, old and candidate thresholds")
     parser.add_argument("--sector",type=int,default=3)
+    parser.add_argument('--relieved',type=Path,metavar='MANUFACTURING')
     args=parser.parse_args()
     np.random.seed(101)
     with gzip.open(args.geometry) as f:
-        board=Assembly(Grid(args.pitch),json.load(f),args.fields,round(10*args.pitch))
+        geometry=json.load(f)
+        board=Assembly(Grid(args.pitch),geometry,args.fields,round(10*args.pitch))
+    if args.relieved:
+        from contact import patch_map
+        audit=json.loads((args.relieved/'audit.json').read_text())
+        assert audit['source_sha256']['dual.kicad_pcb']==board.digest
+        board.patches=patch_map(board.grid,geometry['nets'],args.relieved)
     board.setup(args.sink,args.interface)
     with args.out.open("w") as f:
         writer=None
         for row in sweep(board,args):
+            if args.relieved:
+                row.update(contact='relieved',contact_mm2=board.patches.sum())
             if writer is None:
                 writer=csv.DictWriter(f,fieldnames=row)
                 writer.writeheader()
