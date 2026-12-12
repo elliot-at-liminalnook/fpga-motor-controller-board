@@ -157,3 +157,8 @@ installing anything. Prefer isolated installs and skip unverified sources.
   parts and manufacturing remain open. No approval for production,
   flashing, energized tests or purchase. Use [handover](../HANDOVER.md)
   for the next work and [Revision B](../REV-B-BACKLOG.md) for cost work.
+
+The [mounting sensitivity](../../sim/02_gate_drive/MITIGATION.md#mounting-sensitivity--32-additional-rows)
+completed at 19:35 UTC. Three of 32 cases exceeded switch rating.
+The on-board and alternative networks remain on hold. Preserve this
+evidence with the reviewed source and manufacturing outputs.

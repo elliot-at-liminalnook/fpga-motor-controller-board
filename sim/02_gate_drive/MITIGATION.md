@@ -379,3 +379,30 @@ and 53.002 V. Positive channel energy was 20.182 µJ and branch loss
 Gear at 0.02 ns gave 53.294 and 53.002 V. Four of eight attempts
 aborted, including both 0.01 ns runs. Numerical sensitivity remains.
 All 20 still unresolved rows concern the alternative transistor.
+
+### Mounting sensitivity · 32 additional rows
+
+Run mount.py from the review evidence with the same R geometry argument
+as retry5.py. Keep the 0.22 Ω resistor and fitted transistor model.
+Treat 235 and 470 nF as hypothetical effective values. Half capacitance
+is a sensitivity test, not a claim about a component. The elevated case
+uses 660/120 mA drive. Every row found a paired solution. Entries are
+the larger peak VDS in V for either transistor.
+
+| Effective nF | Connection nH | Normal | Peak | Elevated | Short |
+|---:|---:|---:|---:|---:|---:|
+| 235 | 2 | 58.70 | 66.01 | 76.12 | **101.86** |
+| 235 | 4 | 58.12 | 64.99 | 74.90 | 99.56 |
+| 235 | 8 | 68.65 | 69.77 | 95.73 | 95.64 |
+| 235 | 12 | 84.66 | 88.40 | **114.22** | 92.72 |
+| 470 | 2 | 57.21 | 62.81 | 73.05 | 93.09 |
+| 470 | 4 | 56.96 | 62.17 | 72.44 | 91.30 |
+| 470 | 8 | 70.33 | 73.33 | 98.62 | 88.69 |
+| 470 | 12 | 86.14 | 91.51 | **116.72** | 87.44 |
+
+Three rows exceeded rating. Lower inductance helped elevated turn-on
+but increased the fault peak in this model. The 470 nF, 2 nH short
+also reached 87.40 A in the added branch. Do not freeze a component
+value from one nominal result. Resolve the achievable biased capacitance,
+package and mounting loop, pulse rating and the separate driver pin
+limits on the proposed layout before selecting the switch voltage class.
