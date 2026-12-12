@@ -37,8 +37,10 @@ def sweep(board, args):
     g = board.grid
     sample = probe(board)
     dt = args.step
-    n = round(2/dt)
-    assert abs(n*dt-2)<1e-9
+    durations = args.durations
+    assert durations and min(durations)>0 and min(args.cutoffs)>TA
+    n = round(max(durations)/dt)
+    assert abs(n*dt-max(durations))<1e-9
     params = dict(bus=args.bus, sink=args.off, sector=args.sector)
     p, _ = board.load(30,"stall",**params)
     hi, parts = board.load(60,"stall",**params)
@@ -66,7 +68,7 @@ def sweep(board, args):
         assert np.all(np.diff(base,axis=0)>=-1e-6)
         for threshold in args.cutoffs:
             for offset in (0,-3):
-                for duration in (.5,1.,1.5,2.):
+                for duration in durations:
                     length = round(duration/dt)
                     assert length*dt==duration
                     # Assume both channels continue at full current through
@@ -100,6 +102,7 @@ if __name__=="__main__":
     parser.add_argument("--off",type=float,default=.1)
     parser.add_argument("--pitch",type=float,default=1.)
     parser.add_argument("--step",type=float,default=.25)
+    parser.add_argument("--durations",type=float,nargs="+",default=[.5,1.,1.5,2.])
     parser.add_argument("--preheat",type=float,default=80.)
     parser.add_argument("--interface",type=float,default=.5/3)
     parser.add_argument("--sink",type=float,default=.1)
