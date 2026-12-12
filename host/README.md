@@ -262,7 +262,9 @@ register bits. Use the closed-loop Verilator test for motion.
   pack, brake and load energy before enabling this mode.
 - **Hold** continues a settled position command. It requires 20 ms in
   position mode within ±64 counts and ±4 counts/ms. A moving joint
-  outside that window falls back to the default. The hold ends on STOP,
+  outside that window falls back to the default. Once holding after
+  loss, allow up to ±8 counts/ms for load pickup within the same
+  position window. A loss of hold requires a new start. The hold ends on STOP,
   loss of eligibility, temperature shutdown or hardware fault. Normal
   thermal caps still apply. Verify deflection and allowable torque for
   the joint and provide independent mechanical support for loss of power.

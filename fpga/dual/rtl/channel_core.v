@@ -550,7 +550,13 @@ module link_response (
     reg brake_ready;
     wire slow = speed >= -16'sd4 && speed <= 16'sd4;
     wire moving = speed <= -16'sd16 || speed >= 16'sd16;
-    wire eligible = healthy && request && policy==POSITION && at_target && slow;
+    // Load pickup can briefly move a settled joint through the
+    // acquisition speed (measured 5 counts/ms in the coupled test).
+    // Retain the original position window and require requalification
+    // from RUN after any excursion outside the retention window.
+    wire retaining = settled==400 && state==RAMP && lost &&
+                     speed >= -16'sd8 && speed <= 16'sd8;
+    wire eligible = healthy && request && policy==POSITION && at_target && (slow || retaining);
     wire autonomous = state==RAMP && lost && request && healthy;
     assign joint = eligible && settled==400;
     assign hold = autonomous && joint;

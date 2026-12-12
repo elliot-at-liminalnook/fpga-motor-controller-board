@@ -30,6 +30,10 @@ int main() {
             run(p,dir*5);wait(450);lose();check(!t.hold && !t.braking);
             run(p,dir*4);wait(400);lose();wait(44000);check(t.hold==(p==2) && !t.braking);
             t.at_target=0;wait(1);t.at_target=1;wait(1);check(!t.hold);
+            run(p,0);wait(400);lose();
+            for(int v: {5,8,4}) {t.speed=dir*v;wait(20);check(t.hold==(p==2));}
+            t.speed=dir*9;wait(1);check(!t.hold);
+            t.speed=0;wait(500);check(!t.hold);
             run(p,dir*16);wait(5);lose();check(t.braking==(p==1) && !t.hold);
             t.speed=dir*15;wait(1);t.speed=dir*20;wait(1);check(!t.braking);
             for(int speed: {0,32}) for(int k=0;k<3;k++) {

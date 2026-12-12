@@ -96,7 +96,7 @@ where = pathlib.Path(os.environ.get("MOTORCTL_BUILD") or tempfile.mkdtemp(prefix
 where.mkdir(parents=True, exist_ok=True)
 source = vb.RTL[0].read_text()
 PLANTS = [
-    ("five address bits, as before 2026-12-10 (register 32 lands on register 0)", "addr[5:0]", "addr[4:0]", 2),
+    ("five address bits, as before 2026-12-10 (register 32 lands on register 0)", "addr[5:0]", "addr[4:0]", 3),
     ("the reply's two value bytes the wrong way round", "tx_wdata <= held[15:8]; step <= 4'd8; end\n            4'd8: begin tx_we <= 1'b1; tx_waddr <= 6'd2; tx_wdata <= held[7:0];",
      "tx_wdata <= held[7:0]; step <= 4'd8; end\n            4'd8: begin tx_we <= 1'b1; tx_waddr <= 6'd2; tx_wdata <= held[15:8];", 1),
     ("the sensor offset keeps 12 bits, not 13", "offset <= value[12:0];", "offset <= {1'b0, value[11:0]};", 1),
