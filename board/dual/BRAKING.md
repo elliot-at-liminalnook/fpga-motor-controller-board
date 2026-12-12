@@ -48,12 +48,12 @@ assumed delay. The 19,040 rpm row is a stress case.
 
 | Both D5065 models | Both working | One open | Both open or no bias |
 |---|---:|---:|---:|
-| 15,660 rpm | 57.02 V | 58.08 V | 63.28 V |
-| 19,040 rpm | 58.08 V | 63.77 V | 73.15 V |
+| 15,660 rpm | 56.95 V | 57.64 V | 62.10 V |
+| 19,040 rpm | 57.82 V | 63.03 V | 72.69 V |
 
-At the high speed a 1 Ω branch with its partner open reached 64.48 V,
+At the high speed a 1.2 Ω branch with its partner open reached 64.92 V,
 above the earliest 64.4 V surge-diode threshold. Lower resistance improves
-margin but increases current. Even 63.77 V leaves only 0.63 V. Neither
+margin but increases current. Even 63.03 V leaves only 1.37 V. Neither
 row establishes a rated speed. Retain a line-to-line back-EMF ceiling
 of 58 V or less, with further allowance for speed and flux error and
 acceleration. Also enforce the motor, sensor, shaft, bearing and gear
@@ -62,10 +62,10 @@ winding limit with all gate commands off.
 
 Two unloaded reference rotors initially hold 397.55 J at 19,040 rpm.
 The 1.25 s coast simulation gives **65.5 J per resistor** with equal
-branches. At 130 ms, speed is still 15,697 rpm. It approaches 15,340 rpm,
+branches. At 130 ms, speed is still 15,709 rpm. It approaches 15,340 rpm,
 where the diodes can no longer recharge the bus to turn the brake back
 on. The initial estimate of coasting below 15,660 rpm by 130 ms failed.
-Halving the numerical step to 50 ns changed 130 ms energy by 0.004 J
+Halving the numerical step to 50 ns changed 130 ms energy by 0.005 J
 per resistor. The total energy balance error at 100 ns was 0.023 J.
 
 A shaft driven continuously at 19,040 rpm requires about **2.18 kW per

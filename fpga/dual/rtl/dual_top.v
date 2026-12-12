@@ -97,7 +97,8 @@ module dual_top #(
             .ident_flags(ident_flags), .vbus(vbus));
         // A combined clear+run must never release an interlock.
         assign clear_idle[n] = clear_fault && !run_req && status[1:0] == 0;
-        channel_core #(.HALF(HALF), .DEAD(DEAD), .TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) core (
+        // Advance motor 2 by one quarter carrier. Keep sampling local to each peak.
+        channel_core #(.PWM_START(n * (HALF / 2)), .HALF(HALF), .DEAD(DEAD), .TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) core (
             .clk(clk), .rst(rst), .inh(inh[3 * n +: 3]), .inl(inl[3 * n +: 3]), .fpga_en(fpga_en[n]), .nfault(nfault[n]),
             .adc_sclk(adc_sclk[n]), .adc_cs_n(adc_cs_n[n]), .adc_mosi(adc_mosi[n]), .adc_miso_a(adc_miso_a[n]),
             .adc_miso_b(adc_miso_b[n]), .enc_a(enc_a[n]), .enc_b(enc_b[n]), .enc_z(enc_z[n]), .trip(trip[n]),

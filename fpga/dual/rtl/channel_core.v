@@ -56,7 +56,7 @@
 //   bit 15  the common stop path has not passed its startup test or needs a fresh clear.
 // A clear-faults also clears bit 14.
 module channel_core #(
-    parameter HALF = 900, parameter DEAD = 15,
+    parameter HALF = 900, parameter DEAD = 15, parameter PWM_START = 0,
     parameter TIMEOUT = 200, parameter RAMP_STEP = 60, parameter RAMP_MAX = 2000,
     parameter signed [15:0] SENSE_LIMIT = 16'sd993,      // 5 A                              PLACEHOLDER
     parameter signed [15:0] I_SLEW = 16'sd1589,           // Q15 per period: 8 A
@@ -395,7 +395,7 @@ module channel_core #(
     end
     assign trip_reset = (pulse != 0);
 
-    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD)) pwm (.clk(clk), .rst(rst), .run(run && awake && !halt), .cmp_a(cmp_a), .cmp_b(cmp_b),
+    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START)) pwm (.clk(clk), .rst(rst), .run(run && awake && !halt), .cmp_a(cmp_a), .cmp_b(cmp_b),
         .cmp_c(cmp_c), .inh(inh), .inl(inl), .sample(sample), .valley(valley));
     ads7038_link adc (.clk(clk), .rst(rst), .sample(sample_late), .filt(aux[1:0]), .sclk(adc_sclk), .cs_n(adc_cs_n), .mosi(adc_mosi),
         .miso_a(adc_miso_a), .miso_b(adc_miso_b), .da(d0), .db(d1), .dc(d2), .vbus(vbus), .done(adc_fresh), .period(adc_done), .ready(adc_ready));

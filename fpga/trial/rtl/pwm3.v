@@ -4,7 +4,7 @@
 //   sample : one clock long, when the counter reaches the top (the middle of the low switches' on-time)
 //   valley : one clock long, when the counter is back at 0; new compare values are taken only here
 // run = 0 turns all six switches off (the motor coasts).
-module pwm3 #(parameter HALF = 900, parameter W = 11, parameter DEAD = 15) (
+module pwm3 #(parameter HALF = 900, parameter W = 11, parameter DEAD = 15, parameter START = 0) (
     input  wire         clk, rst, run,
     input  wire [W-1:0] cmp_a, cmp_b, cmp_c,
     output wire [2:0]   inh, inl,
@@ -16,7 +16,7 @@ module pwm3 #(parameter HALF = 900, parameter W = 11, parameter DEAD = 15) (
         sample <= 1'b0;
         valley <= 1'b0;
         if (rst) begin
-            cnt <= 0; up <= 1'b1; ca <= 0; cb <= 0; cc <= 0;
+            cnt <= START; up <= 1'b1; ca <= 0; cb <= 0; cc <= 0;
         end else if (up) begin
             cnt <= cnt + 1'b1;
             if (cnt == HALF - 1) begin up <= 1'b0; sample <= 1'b1; end

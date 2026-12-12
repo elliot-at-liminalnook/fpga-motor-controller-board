@@ -5,8 +5,8 @@ Lesson 09 (run.py, README.md) worked out six Panasonic 100 uF hybrid capacitors 
 and 60 A for 2 seconds. board/dual/circuit.py copied that as "six for each channel" and says of it: "Not re-worked
 for two bridges on one bus". This script re-works it. What is new on this board:
 
-  - two bridges on one bus, and the FPGA switches both from counters that start together (fpga/dual/rtl/dual_top.v
-    gives both channel_core the same clk, rst and HALF; fpga/trial/rtl/pwm3.v), so their pulses line up;
+  - two bridges on one bus with the second carrier advanced by HALF/2 clocks (a quarter period). Compare
+    aligned and half-period offsets too. Test the actual counters with fpga/dual/tests/test_interleave.py.
   - the FPGA centres the three voltages ("min-max injection", fpga/dual/rtl/foc_core2.v), which lesson 09 left out;
   - dead time, 15 clocks of 36 MHz = 417 ns, which lesson 09 left out;
   - more current: lesson 15 holds 76 A in each channel (trip at 80 A);
@@ -236,7 +236,7 @@ print("   two bridges on one bus, both at worst depth, 1 A each. The angle betwe
 ANGLES = np.radians(np.arange(0, 360, 15))
 wave1 = bus_current(M_WORST, 0.0, 1.0)
 table = {}
-for label, shift in (("as the FPGA is (counters together)", 0.0), ("counters half a period apart", 0.5), ("counters a quarter period apart", 0.25)):
+for label, shift in (("aligned comparison (counters together)", 0.0), ("counters half a period apart", 0.5), ("counters a quarter period apart", 0.25)):
     sim = np.array([(wave1 + bus_current(M_WORST, 0.0, 1.0, angle=a, shift=shift)).std() for a in ANGLES])
     hand = np.array([hand_ms(TH, [one(M_WORST, 0.0), one(M_WORST, 0.0, angle=a)], apart=shift)[0] for a in ANGLES])
     table[label] = (sim, hand)
@@ -249,7 +249,7 @@ print(f"INFO  averaged over every angle between the motors: {rms(together):.3f}.
 print(f"INFO     not to the motors. Two ripples that had nothing to do with each other would give {K_WORST * np.sqrt(2):.3f}.")
 print(f"INFO  counters half a period apart: worst {halfp.max():.3f}. No help: most of the ripple is at twice the switching frequency,")
 print(f"INFO     and half a period is one whole turn of that.")
-print(f"INFO  counters a QUARTER period apart (an FPGA change, NOT made): worst {quarter.max():.3f}, {1 - quarter.max() / together.max():.0%} less; "
+print(f"INFO  counters a QUARTER period apart (dual_top.v): worst {quarter.max():.3f}, {1 - quarter.max() / together.max():.0%} less; "
       f"{quarter.max() / K_WORST:.2f} times one bridge alone")
 wave = {i: bus_current(M_WORST, 0.0, i) for i in (I_CONT, I_BURST, I_HELD)}
 harsh = {i: bus_current(M_WORST, 0.0, i, dead=True, l_motor=L_MOTOR) for i in (I_CONT, I_BURST, I_HELD)}
@@ -417,7 +417,7 @@ for name, i1, i2 in ((f"bridge 1 at {I_CONT:.0f} A, bridge 2 at {I_BURST:.0f} A 
 # Hand figure for the heat: the can's share of the ripple squared, times its resistance.
 hand_a = split_hand(wave[I_HELD].std(), wave[I_HELD].std(), F_TONE, True)[1] / N_BULK
 check(f"4a. heat in one can, both at {I_HELD:.0f} A (harmonics to 200 kHz)", heat(per_can(wave[I_HELD], wave[I_HELD], fmax=F_SLOW)), heat(hand_a), 0.30, "W")
-# With the counters a quarter period apart (NOT how the FPGA is). The part of the ripple the two bridges then have
+# With the counters a quarter period apart (dual_top.v). The part of the ripple the two bridges then have
 # against each other runs from one to the other through the bus copper, and through neither's cans.
 def apart_per_can(fmax):
     return max(max(rms(o["bulk1"]), rms(o["bulk2"])) / N_BULK
@@ -463,8 +463,8 @@ ax1.set(xlabel="angle between the two motors (degrees)", ylabel="ripple into the
         title="Two bridges on one bus (dots: simulated)", ylim=(0, 1.0))
 ax1.legend(fontsize=8)
 amps = np.linspace(0, I_TRIP, 50)
-ax2.plot(amps, amps * p30 / I_CONT, label="counters together, motors at the same angle (as the FPGA is)")
-ax2.plot(amps, amps * worst_apart, label="counters a quarter period apart, worst angle (not made)")
+ax2.plot(amps, amps * p30 / I_CONT, label="counters together, motors at the same angle (aligned comparison)")
+ax2.plot(amps, amps * worst_apart, label="counters a quarter period apart, worst angle (dual_top.v)")
 ax2.axhline(LIMIT, color="red", ls="--", lw=1, label=f"provisional budget, {LIMIT:.2f} A")
 for i in (I_CONT, I_BURST, I_HELD):
     ax2.axvline(i, color="gray", lw=0.5, ls=":")
