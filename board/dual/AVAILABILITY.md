@@ -1,0 +1,53 @@
+# Sourcing risks for Rev A
+
+**Hold procurement.** This is a spot check on December 12, 2026 of
+indexed distributor listings, some months old. Quantities are historical
+snapshots. There is no inventory reservation, quoted lead time or guarantee
+of authorized stock at build time. The table covers selected at-risk items.
+Use [the full BOM](BOM.md) for pricing and [external hardware](EXTERNAL.md)
+for the brake and precharge parts.
+
+## First decisions
+
+1. Obtain confirmed stock of fourteen TDK B40910A0107M100 per assembly.
+   An alternative must match the land pattern and vibration support. Recheck
+   ESR, allowable ripple including interleaving, temperature, lifetime,
+   surge and worst-case effective bus capacitance.
+2. Qualify the six INA240A1PWR amplifiers and single TI SN74LVC1G02DBVR.
+   The suffix, gain, package, switching behavior and manufacturer matter.
+   A similar listing from a different maker cannot prove TI availability.
+3. For 100 boards, six shunts per board require 600 before attrition.
+   The listing below covers 46 complete sets. Obtain a second confirmed
+   supply or verify an alternative's power, drift, Kelvin geometry, pulse
+   behavior and current calibration before changing the BOM.
+4. Confirm all remaining lines, the module and both mating heights,
+   assembly spares, handling and delivered cost before release. No
+   substitute is pre-approved.
+
+## Selected exact order codes
+
+The quantity link identifies the listing. Age is the search index's reported
+crawl age. Sets use a single listing and exclude attrition and order multiples.
+Zero indicates the named listing had no stock in that snapshot.
+
+| BOM line | Order code | Each board | Listed stock | Index age | Whole sets |
+|---:|---|---:|---:|---|---:|
+| 2 | IPB027N10N5ATMA1 | 16 | [4,087](https://www.digikey.com/en/products/detail/infineon-technologies/IPB027N10N5ATMA1/IPB027N10N5ATMA1CT-ND/5213949) | 3 months | 255 |
+| 3 | CSS2H-2512R-L500F | 6 | [278](https://www.digikey.com/en/products/detail/bourns-inc/CSS2H-2512R-L500F/6023753) | 3 months | 46 |
+| 7 | B40910A0107M100 | 14 | [0](https://www.mouser.com/en/ProductDetail/TDK/B40910A0107M100) | last month | 0 |
+| 8 | DRV8353RSRGZR | 2 | [2,267](https://www.digikey.com/en/products/detail/texas-instruments/DRV8353RSRGZR/9692628) | 3 months | 1133 |
+| 21 | INA240A1PWR | 6 | [0](https://www.mouser.com/en/ProductDetail/Texas-Instruments/INA240A1PWR) | 2 months | 0 |
+| 30 | B57330V2103F260 | 2 | [30,076](https://www.digikey.com/en/products/detail/tdk/B57330V2103F260/4360615) | 2 months | 15038 |
+| 31 | ADS7038IRTER | 4 | [1,776](https://www.digikey.com/en/products/detail/texas-instruments/ADS7038IRTER/11502258) | 2 months | 444 |
+| 34 | RC0603FR-0718K7L | 2 | [2,389](https://www.newark.com/yageo/rc0603fr-0718k7l/chip-res-smd-18k7-1-100mw/dp/49AK1899) | 2 months | 1194 |
+| 39 | SN74LVC1G74DCTR | 2 | [15,525](https://www.mouser.com/en/ProductDetail/Texas-Instruments/SN74LVC1G74DCTR) | 2 months | 7762 |
+| 52 | ESD2CAN24DBZRQ1 | 1 | [207,100](https://www.digikey.com/en/products/detail/texas-instruments/ESD2CAN24DBZRQ1/16982061) | 2 months | 207100 |
+| 54 | RC0603FR-0747K5L | 2 | [10,848](https://www.newark.com/yageo/rc0603fr-0747k5l/res-47k5-1-0-1w-0603-thick-film/dp/82AH8167) | last month | 5424 |
+| 59 | LM5164DDAR | 1 | [678](https://www.mouser.com/en/ProductDetail/Texas-Instruments/LM5164DDAR) | 2 months | 678 |
+| 61 | SRR1208-680YL | 1 | [4,980](https://www.digikey.com/en/products/detail/bourns-inc/SRR1208-680YL/2352896) | 5 months | 4980 |
+| 72 | SRP7028A-6R8M | 1 | [8,537](https://www.digikey.com/en/products/detail/bourns-inc/SRP7028A-6R8M/4876650) | 2 months | 8537 |
+| 83 | SN74LVC1G02DBVR | 1 | [0](https://www.mouser.com/en/ProductDetail/Texas-Instruments/SN74LVC1G02DBVR) | 2 months | 0 |
+| 84 | BAS16LT1G | 1 | [947,161](https://www.digikey.com/en/products/detail/onsemi/BAS16LT1G/918302) | 3 weeks | 947161 |
+| 95 | RT0603BRD0711KL | 4 | [4,780](https://www.newark.com/yageo/rt0603brd0711kl/chip-res-smd-11k-0-1-100mw/dp/59AK4428) | 2 weeks | 1195 |
+| 119 | RC0603FR-0733KL | 1 | [107,740](https://www.newark.com/yageo/rc0603fr-0733kl/res-thick-film-33k-1-0-1w-0603/dp/98K7395) | last month | 107740 |
+| 124 | RC0603FR-0722KL | 2 | [1,981](https://www.newark.com/yageo/rc0603fr-0722kl/res-22k-0-1w-75v-thick-film-0603/dp/51AM7194) | 2 weeks | 990 |
