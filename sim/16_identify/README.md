@@ -131,3 +131,16 @@ as intended.
 - **One awkward start is covered by luck, not design:** the servo happened to start within a degree of the one
   angle where a rotor can balance against the field. It was measured correctly, but no check plants that case.
 - The five motors are run once each, from one starting angle each.
+
+## Rev A speed ceiling regression
+
+The table above predates the Rev A carrier, interlock and governor.
+The 8-pole servo crossed the default 409 counts/ms speed ceiling
+during the 15–39 ms torque window. It averaged 2.30 A under a 2.50 A
+command because the governor cut the reference to zero. The unmodified
+test failed. Keep the default as an explicit intervention test. A sixth
+run with the same motor uses register 38 while OFF to request 545
+counts/ms (about 3992 rpm). The governor retains its commissioning
+limit until calibration. Require the full original window and 5% torque
+current tolerance at the higher setting. The mechanical limit and
+rotor containment of any actual servo remain unknown.

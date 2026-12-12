@@ -51,12 +51,14 @@ MOTORS = [
 T_IDENT, T_TORQUE, T_END = 20e-3, 1.24, 1.28     # the board measures its zero-current readings in its first 13 ms
 
 
-def scenario(pair):
+def scenario(pair, ceiling=None):
     """pair: (channel, motor) for each motor on this board. The board has one identify.v for both channels."""
     s = rig.Scenario(T_END)
     for ch, m in pair:
         name, R, L, pairs, kt, J, B, drag, i_test, theta, sensor = m
         s.motor(ch, R=R, L=L, flux=kt / (1.5 * pairs), pairs=pairs, J=J, B=B, drag=drag, theta=theta, sensor=sensor)
+        if ceiling is not None:
+            s.write(2e-3, ch, 38, ceiling)  # set while OFF, takes effect after flux calibration
         s.write(1e-3, ch, 17, amps(i_test)); s.write(1e-3, ch, 5, 0); s.write(15e-3, ch, 0, 2); s.write(16e-3, ch, 0, 1)
     for ch, m in pair:
         s.write(T_IDENT, ch, 16, 1)                 # "find out the motor": nothing else is said about it
@@ -74,13 +76,18 @@ print("1. Build, and run the five motors (one motor per simulated board)")
 rig.build()
 # One motor to a board: the board finds out one motor at a time. Two of the five are on channel 2.
 groups = [[(1, MOTORS[0])], [(2, MOTORS[1])], [(1, MOTORS[2])], [(2, MOTORS[3])], [(1, MOTORS[4])]]
-with ThreadPoolExecutor(rig.workers(5)) as pool:
-    results = list(pool.map(lambda g: scenario(g[1]).run(f"identify{g[0]}"), enumerate(groups)))
+# This low-inertia servo reaches the default 409 counts/ms during
+# the torque window. Run it both with the default and a commissioned
+# limit of 545 counts/ms (~3992 rpm). Never change the RTL default.
+groups.append([(1, MOTORS[4])])
+with ThreadPoolExecutor(rig.workers(6)) as pool:
+    results = list(pool.map(lambda g: scenario(g[1], 545 if g[0]==4 else None).run(f"identify{g[0]}"), enumerate(groups)))
 
 n = 1
-for group, (data, summary, events) in zip(groups, results):
-    report(summary["acks"] == summary["frames"], f"board {groups.index(group) + 1}: {summary['frames']:.0f} CAN FD frames, all acknowledged; no trip" if not any(k.endswith("_TRIP") and v == 1 and t > 5e-3 for t, k, v in events)
-           else f"board {groups.index(group) + 1}: A TRIP during the run")
+for index, (group, (data, summary, events)) in enumerate(zip(groups, results)):
+    trip = any(k.endswith("_TRIP") and v == 1 and t > 5e-3 for t, k, v in events)
+    report(summary["acks"] == summary["frames"] and not trip,
+           f"board {index+1}: {summary['acks']:.0f}/{summary['frames']:.0f} CAN FD frames acknowledged, trip {trip}")
     for ch, m in group:
         name, R, L, pairs, kt, J, B, drag, i_test, theta0, sensor = m
         r = summary["ident"][ch]
@@ -118,6 +125,17 @@ for group, (data, summary, events) in zip(groups, results):
         keep = (data["t"] > T_TORQUE + 15e-3) & (data["t"] < T_END - 1e-3)
         iq, idd = float(np.mean(data[f"iq_true{ch}"][keep])), float(np.mean(data[f"id_true{ch}"][keep]))
         want = i_test / 2
+        if index==5:
+            late = data["t"]>T_END-1e-3
+            cross = keep & (data["speed1"]>=409)
+            report(np.any(cross) and np.all(data["iq_ref1"][late]==0)
+                   and np.all(data["state1"][late]==1) and np.max(data["speed1"][keep])<450,
+                   f"default servo ceiling reached, demand cut in RUN, peak {max(data['speed1'][keep]):.0f} counts/ms, "
+                   f"mean {iq:.2f} A over the same window")
+            continue
+        if index==4:
+            report(409<max(data["speed1"][keep])<545 and np.all(data["iq_ref1"][keep]>0),
+                   "servo at commissioned ceiling setting passes the default threshold under torque")
         report(abs(iq / want - 1) < 0.05 and abs(idd) < 0.08 * want,
                f"then asked for {want:.1f} A of torque: {iq:.2f} A across the magnets, {idd:+.2f} A along them (within 5 % and 8 % of it): {kt * iq:.3f} N m, {kt * want:.3f} asked")
 print("NOT covered: see README.md. In short: a motor that cannot turn freely, noise, a sensor other than 8192 counts, reading the results back over CAN (they are read from inside the simulation).")
