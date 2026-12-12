@@ -1,0 +1,10 @@
+# TI LM2903BIDR SOIC-8, SLCS005AH, pin configuration and functions p3
+# number,name,type
+1,OUT1,out
+2,IN1-,in
+3,IN1+,in
+4,GND,pwr
+5,IN2+,in
+6,IN2-,in
+7,OUT2,out
+8,VCC,pwr

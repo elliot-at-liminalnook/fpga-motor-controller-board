@@ -1,0 +1,106 @@
+# Rev A braking and the operating envelope
+
+**Release hold.** The drive needs separate protection for a spinning motor,
+a full pack and a stationary load. A working resistor does not replace a
+wheel stop or a spring-applied holding brake.
+
+## Electrical interface
+
+Use two independent external resistor assemblies, each **0.90 Ω ±5% installed**
+including leads and hot drift. Pair A connects only between BRAKE A + and
+BRAKE A −. Pair B connects only between BRAKE B + and BRAKE B −. The
+positive terminals are at battery voltage. The negative terminals switch
+between ground and above bus voltage. **Neither negative terminal is a
+return for anything else.** Never connect them together, to ground, a
+shield or a grounded scope. Insulate both sides and keep the two paired
+loops short. Confirm inductance of each complete loop including the
+element at ≤1 µH. Check the four crimps, terminal temperatures and torque.
+
+Both branches run automatically when the bus rises, even if the FPGA has
+stopped. Each has a separate comparator and feedback divider, switch,
+recirculation diode and external load. They share a 12 V supply, reference,
+comparator package and driver package. There is no redundancy claim.
+The [schematic source](circuit.py) and [source log](../datasheet-log.md#dual-dc-link-brake--2026-12-11)
+give the individual parts. The driver budget includes 25 kHz × 200 nC
+per gate. Both gates together require an estimated 10 mA average plus
+the circuits around them. The 12 V regulator budget gains 26 mA in all.
+
+The input to each comparator sees a bus divider with feedback. At switching,
+the bus equals the reference times (1 + 210/10 + 210/1210), less the
+comparator output times 210/1210. Resistor values here are in kΩ.
+Across 128 tolerance combinations, turn-on falls between **54.16 and
+56.62 V**, turn-off between **52.04 and 54.77 V**. This includes a 5 mV
+sensing error allowance. Verify ground bounce, divider error over temperature,
+delay and thresholds at the board. The short pulse paths require low loop
+inductance. Check reverse recovery, gate ringing, switching loss, case heat
+and voltage spikes separately.
+
+## Speed and energy
+
+Run `python3 sim/25_brake_clamp/run.py`. This first checks the actual
+component values, polarity and terminals. It then builds a three-phase
+diode and winding model. The initial bus is 50.4 V. The battery is absent
+or blocked from receiving current. No energy absorption by the surge
+diode is assumed. The table shows worst modeled bus peaks under imposed
+shaft speed and up to 6% higher flux, 60 A starting current, two rotor
+alignments, ±20% capacitance, elevated series resistance and a 3 µs
+assumed delay. The 19,040 rpm row is a stress case.
+
+| Both D5065 models | Both working | One open | Both open or no bias |
+|---|---:|---:|---:|
+| 15,660 rpm | 57.02 V | 58.08 V | 63.28 V |
+| 19,040 rpm | 58.08 V | 63.77 V | 73.15 V |
+
+At the high speed a 1 Ω branch with its partner open reached 64.48 V,
+above the earliest 64.4 V surge-diode threshold. Lower resistance improves
+margin but increases current. Even 63.77 V leaves only 0.63 V. Neither
+row establishes a rated speed. Retain a line-to-line back-EMF ceiling
+of 58 V or less, with further allowance for speed and flux error and
+acceleration. Also enforce the motor, sensor, shaft, bearing and gear
+limits. Holding the shaft at speed can force current past the electronic
+winding limit with all gate commands off.
+
+Two unloaded reference rotors initially hold 397.55 J at 19,040 rpm.
+The 1.25 s coast simulation gives **65.5 J per resistor** with equal
+branches. At 130 ms, speed is still 15,697 rpm. It approaches 15,340 rpm,
+where the diodes can no longer recharge the bus to turn the brake back
+on. The initial estimate of coasting below 15,660 rpm by 130 ms failed.
+Halving the numerical step to 50 ns changed 130 ms energy by 0.004 J
+per resistor. The total energy balance error at 100 ns was 0.023 J.
+
+A shaft driven continuously at 19,040 rpm requires about **2.18 kW per
+resistor** in the nominal short run. A forced 21,980 rpm stress case
+reached 3.61 kW per resistor. These are overload cases. At 64.4 V a cold
+0.855 Ω branch could dissipate 4.85 kW and draw 75.3 A. Budget for unequal
+sharing and the entire event falling to one branch. A candidate bank of
+three parallel 2.7 Ω elements per branch requires pulse curves, failure
+and thermal checks, hot resistance, inductance and mounting verification.
+No external resistor part is approved. Use the actual joint inertia and
+maximum falling load to set energy and repetition limits. Include reflected
+inertia, stop duration, duty cycle and allowable surface temperature.
+Continuous external driving has no finite energy bound.
+
+## Faults requiring system controls
+
+- A full battery connected directly to VBUS sees reverse current before
+  the brake threshold. Require independent reverse blocking whenever
+  charge acceptance is unavailable. Commanded regeneration also needs a
+  live BMS allowance. Validate disconnect under regeneration at the highest
+  accepted current. See [the battery interface](BATTERY.md).
+- A shorted switch with an intact cold resistor could draw 58.9 A at
+  50.4 V and dissipate 2.97 kW indefinitely. The 80 A fuse may remain
+  closed. Require independent branch current and temperature supervision,
+  a latched external disconnect and a mechanical stopping strategy. Also
+  cover a shorted resistor, failed recirculation diode, broken wire,
+  circuit common-mode failures and the case where isolation leaves a
+  motor spinning. Validate shutdown time against the resistor pulse curve.
+- The 73 A and 110 A injection checks represent active braking with an
+  early 58.2 V trip and 6 µs cutoff. They omit post-trip winding energy,
+  PWM and FPGA behavior. The [existing ngspice test](../../sim/04_brake_resistor/dual.py)
+  checks residual current with the chopper unavailable. Delayed trip,
+  asymmetric loading, switching spikes and actual battery behavior still
+  need verification before increasing limits. In the sensitivity sweep,
+  20 µH instead of 1 µH tripped during 110 A injection.
+- On loss of supply, the resistor circuit cannot hold the shaft. Require
+  an independent spring-applied holding brake and verify static torque,
+  worst stopping load and release interlock on each load-bearing joint.

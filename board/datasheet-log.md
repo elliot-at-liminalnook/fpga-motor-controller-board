@@ -1821,3 +1821,22 @@ curve or drawing was needed). Four documents are new.
 - The pack impedance, cable and contact models, precharge, closing threshold
   and shared current limits in [BATTERY.md](dual/BATTERY.md) are engineering
   assumptions. Do not identify them as pack, BMS or component ratings.
+
+## Dual DC link brake · 2026-12-11
+
+Downloaded to docs/datasheets from TI. Net names and levels are design
+decisions. See [the numerical check](../sim/25_brake_clamp/run.py).
+
+| Part | Drawing connections and limits | Source |
+|---|---|---|
+| LM2903BIDR, D | Pin 1 OUT1 DUMP_A, 2 IN1− DUMP_REF, 3 IN1+ DUMP_IN_A, 4 GND, 5 IN2+ DUMP_IN_B, 6 IN2− DUMP_REF, 7 OUT2 DUMP_B, 8 VCC +12V. SOIC-8 ±4 mV offset, 50 nA input bias, input range 0 to VCC − 2 V over temperature, 550 mV low at 4 mA and −1 V differential, 800 µA supply limit at 36 V. The 1 µs small-signal delay is typical under the specified conditions. | [lm2903b.pdf](https://www.ti.com/lit/ds/symlink/lm2903b.pdf) SLCS005AH pp3,7 and package addendum |
+| LM4040C25QDBZR, DBZ | Pin 1 cathode DUMP_REF, 2 anode GND, 3 star GND as recommended for noise. 2.5 V ±38 mV at 100 µA over −40 to 125 °C, 80 µA minimum current worst case. Allow 1 mV more up to 1 mA. | [lm4040.pdf](https://www.ti.com/lit/ds/symlink/lm4040.pdf) SLOS456Q pp3–4,10 §6.10 and package addendum |
+| UCC27524DR, D | 1 ENA and 8 ENB DUMP_EN, 2 INA DUMP_A, 3 GND, 4 INB DUMP_B, 5 OUTB DUMP_DRV_B, 6 VDD +12V, 7 OUTA DUMP_DRV_A. Supply 4.5–18 V. D package inputs low ≤0.8 V, high ≥2.3 V. Typical internal 120 kΩ input pull-down, 200 kΩ enable pull-up. UVLO rising 3.8–4.4 V. Allowance 4 mA before gate charge, based on 3.8 mA at 1 MHz under test conditions. | [ucc27524.pdf](https://www.ti.com/lit/ds/symlink/ucc27524.pdf) SLUSFA9 pp4–7 and package addendum |
+| IPB027N10N5 | Same package and pin map as the bridges. Each switch has gate DUMP_G, drain DUMP_SW and source GND in its branch. Its companion uses the intrinsic diode, drain VBUS and both gate and source DUMP_SW. Total gate charge ≤139 nC at 10 V, 100 A and 50 V. Allow 200 nC at 12 V pending test. | ipb027n10n5.pdf pp1,3–5,8 |
+| 74650195 | Two insulated resistor pairs. Positive VBUS and return DUMP_SW for each branch. Same process and limits as the battery input. | See Rev A system entry above |
+| TLV1702AIDGKR | Comparison only. 900 mV output swing figure at 4 mA leaves inadequate margin to the driver's 0.8 V low threshold. | [tlv1702.pdf](https://www.ti.com/lit/ds/symlink/tlv1702.pdf) §7.6 |
+
+Gate resistance, filter, feedback, electronic delay, sensing noise and cable
+bounds are design choices. The output low at tiny comparator overdrive, hot
+switching, gate-drive rail during a brownout and turn-off spikes require bench
+verification. No manufacturer specifies a worst-case trip time for this network.

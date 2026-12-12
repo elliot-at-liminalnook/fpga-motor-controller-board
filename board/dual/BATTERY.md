@@ -43,7 +43,7 @@ the board. Confirm a discharged bus by measurement before service.
    regeneration to the pack's **present** charge allowance, zero when unknown.
    A link loss, isolation event or full pack must leave a local energy sink.
 4. An 80 A fuse cannot protect a terminal from every prolonged overload.
-   Require independent timed overload cutoff and thermal protection. Verify
+   Require independent timed overload cutoff, reverse-current blocking when charging is disallowed, and thermal protection on each brake branch. Verify
    partial shorts and cable and lug withstand against maximum and minimum
    clearing curves, current limiting and arc energy. Verify disconnect on
    control-power loss without defeating joint holding or bus protection.

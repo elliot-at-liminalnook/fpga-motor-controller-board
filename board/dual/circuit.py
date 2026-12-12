@@ -31,6 +31,7 @@ import schlib  # noqa: E402
 PHASES = "ABC"
 CHANNELS = (1, 2)
 DS = {
+    **{k: "https://www.ti.com/lit/ds/symlink/"+k.lower()+".pdf" for k in ("LM4040","LM2903B","UCC27524")},
     "DRV8353RS": "https://www.ti.com/lit/ds/symlink/drv8353.pdf", "IPB027N10N5": "https://datasheet.lcsc.com/datasheet/pdf/c508b8502cc256d8f6933b47a876bc88.pdf",
     "ADS7038": "https://www.ti.com/lit/ds/symlink/ads7038.pdf", "SN74LVC1G66": "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf",
     "CSS2H-2512": "https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf", "INA240": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
@@ -87,6 +88,7 @@ FP = {
 }
 # Pin types ERC should assume where the pin table's are not enough (as ../channel/circuit.py; one difference).
 SPECIAL = {
+    "LM2903B": {"OUT1":"od", "OUT2":"od"}, "LM4040C25Q": {}, "UCC27524": {},
     "DRV8353RS": {"VGLS": "pwrout", "VCP": "pwrout", "DVDD": "pwrout", "VCC": "pwrout", "CPL": "passive", "CPH": "passive",
                   "BST": "passive", "SW": "passive", "RCL": "passive", "RT/SD": "passive", "FB": "passive"},
     # THE DIFFERENCE: the converter's eight channels are neutral pins here, because two of them are now used as digital
@@ -759,9 +761,12 @@ LOADS = {       # (what, how many, mA each, where the figure comes from). check.
              ("logic packages, a channel's", 2, 3.13, "ICC 10 uA x 13, delta-ICC 500 uA x 6"), ("pull resistors and dividers, a channel's", 2, 8.9, "by hand"),
              ("DRV8353RS", 2, 2.5, "DRV8353 p15, IVREF at most, at 5 V"), ("ISO7763DW", 1, 8.4, "ISO7763 p16"), ("watchdog and may-run gate", 1, 0.6, "SN74LVC1G123 p5, by hand"),
              ("pull-downs held high by the FPGA's pins", 17, round(3.3 / float(PULL_DOWN.rstrip("k")), 2), f"Ohm's law, 3.3 V / {PULL_DOWN}ohm"), ("the module's I/O banks besides", 1, 50.0, "ALLOWANCE")],
+    # 4 mA for the driver and 0.8 mA comparator. 2 x 12.6/4.65k = 5.42 mA, bias plus enable <2 mA,
+    # both gates' 10k pull-downs <2.6 mA. Two gates at 200 nC each, 25 kHz = 10 mA. Round up to 26.
+    "+12V": [("brake control and gate charge", 1, 26., "BRAKING.md, including 25 kHz allowance")],
     "+5V": [("TPS2553", 2, 610.0, "TPS2553 p16 eq. 1"), ("the module", 1, 200.0, "ALLOWANCE")],
 }
-BY_HAND = {"+3V3": 180, "+5V": 1560, "+12V": 765}       # mA, the sums in the comment above; check.py part 5 adds LOADS up again
+BY_HAND = {"+3V3": 180, "+5V": 1560, "+12V": 791}       # mA, the sums in the comment above; check.py part 5 adds LOADS up again
 EFFICIENCY = 0.85       # allowance
 RATED = {"+3V3": 2000.0, "+5V": 3000.0, "+12V": 1000.0}       # mA: BK3 p1, BK5 p3, BK12 p1
 PEAK_LIMIT_12V = 1250.0       # mA, the 12 V regulator's peak limit at least (BK12 p6)
@@ -1154,10 +1159,8 @@ part("can", "D", "Device:D_Zener", "SMBJ5.0A", FP["smb"], by_number={"1": "+5V_F
 #   own protection, this fuse, the plug) and the bridge off, the MOSFETs' diodes charge the bus to the motor's own
 #   voltage: sqrt(3) x flux x electrical speed, line to line, at the peak. Lesson 15's motor gives 58 V at 15,660 rpm,
 #   64.4 V (the diode may conduct steadily: it is NOT a 5 W part on this board, as this said until 2026-12-10: Vishay gives 5 W only on an infinite heatsink (TVS p1) and 100 C/W from junction to air on the smallest pads (p3); 600 W for 1 ms only, p1) at 17,390 rpm and the
-#   80 V of the capacitors and gate drivers at 21,600 rpm. The owner cut the brake resistor (../features.md, row 5),
-#   and that is the one part that would hold the bus. SO THE FPGA MUST KEEP THE MOTOR'S BACK-EMF UNDER 58 V
-#   (FPGA_MUST below; check.py part 13 prints it as OPEN). NOT COVERED: a motor driven faster from outside; a wrong
-#   motor constant. "A surge diode fails short when overheated" is general knowledge, NOT in Vishay's datasheet.
+#   80 V of the capacitors and gate drivers at 21,600 rpm. Decision 43 adds two brake branches.
+#   Loss of the 12 V supply or both resistors still exposes this case. See BRAKING.md.
 # NOT ON THE BOARD, and the owner should know each:
 #   - THE SWITCH. No switch that can be soldered to a board breaks 100 A at 50 V DC. "On the battery lead" is taken
 #     as: a battery isolator on the lead, off the board, the builder's part. None is chosen or checked here.
@@ -1245,6 +1248,43 @@ R("system", "1k", "SYS_OK", "SYS_OK_R", note="into the module: SYS_OK")
 R("can", "10k", "RUN_NOR", "RUN", note="NOR gate to RUN: lets the 3.3 V regulator's PG hold RUN low")
 
 
+
+# Shared DC-link protection, independent of FPGA and motor drivers. See BRAKING.md.
+# Two separate switched resistors. The reference, comparator package, driver package
+# and supply are common dependencies. Failure of either rail or reference is hazardous.
+BRAKE = dict(external_ohm=.9, tolerance=.05, lead_H=1.e-6, delay_s=3.e-6)
+part("brake","U","channel:LM4040C25Q","LM4040C25QDBZR",FP["dbz"],datasheet=DS["LM4040"],
+     by_name={"CATHODE":"DUMP_REF","ANODE":"GND","STAR":"GND"}, note="brake 2.5 V reference")
+R("brake","12k","+12V","DUMP_REF",note="brake reference bias")
+part("brake","U","channel:LM2903B","LM2903BIDR",FP["soic8"],datasheet=DS["LM2903B"],
+     by_name={"VCC":"+12V","GND":"GND","IN1+":"DUMP_IN_A","IN2+":"DUMP_IN_B","IN1-":"DUMP_REF",
+              "IN2-":"DUMP_REF","OUT1":"DUMP_A","OUT2":"DUMP_B"},note="brake comparators")
+C("brake","100n 25V X7R","+12V","GND",note="brake comparator bypass")
+part("brake","U","channel:UCC27524","UCC27524DR",FP["soic8"],datasheet=DS["UCC27524"],
+     by_name={"VDD":"+12V","GND":"GND","INA":"DUMP_A","INB":"DUMP_B","ENA":"DUMP_EN","ENB":"DUMP_EN",
+              "OUTA":"DUMP_DRV_A","OUTB":"DUMP_DRV_B"},note="brake gate driver")
+C("brake","100n 25V X7R","+12V","GND",note="brake gate driver bypass")
+C("brake","1u 25V X7R","+12V","GND",FP["C0805"],note="brake driver reservoir")
+R("brake","10k","+12V","DUMP_EN",note="brake enable upper")
+R("brake","3.3k","DUMP_EN","GND",note="brake enable lower")
+for _b in "AB":
+    _sw, _gate, _out, _sense, _mid, _drv = ["DUMP_"+s+_b for s in ("SW_","G_","","IN_","MID_","DRV_")]
+    for _p, _net in [("+","VBUS"),("-",_sw)]:
+        part("brake","J","Connector_Generic:Conn_01x01",f"BRAKE {_b} {_p}",FP["battery"],by_number={"1":_net},
+             datasheet="https://www.we-online.com/components/products/datasheet/74650195.pdf",note=f"brake resistor {_b} {_p}")
+    for _d,_g,_s,_name in [(_sw,_gate,"GND","switch"),("VBUS",_sw,_sw,"recirculation diode")]:
+        part("brake","Q","Transistor_FET:Q_NMOS_GDS","IPB027N10N5",FP["fet"],datasheet=DS["IPB027N10N5"],
+             by_name={"D":_d,"G":_g,"S":_s},note=f"brake {_b} {_name}")
+    C("brake","2.2u 100V X7R","VBUS","GND",FP["C1210"],note=f"brake {_b} local bypass")
+    R("brake","105k 0.1%","VBUS",_mid,note=f"brake {_b} divider 1")
+    R("brake","105k 0.1%",_mid,_sense,note=f"brake {_b} divider 2")
+    R("brake","10k 0.1%",_sense,"GND",note=f"brake {_b} divider 3")
+    C("brake","100p 50V C0G",_sense,"GND",note=f"brake {_b} filter")
+    R("brake","1.21M",_out,_sense,note=f"brake {_b} hysteresis")
+    R("brake","4.7k","+12V",_out,note=f"brake {_b} pull up")
+    R("brake","4.7",_drv,_gate,FP["R1206"],note=f"brake {_b} gate series")
+    R("brake","10k",_gate,"GND",note=f"brake {_b} gate pull down")
+
 def trip_level(channel_=1, rail=3.3):
     """The bus voltage at which channel_'s over-voltage comparator switches, from the resistors drawn, at a given rail."""
     def ohms(a, b):
@@ -1316,7 +1356,7 @@ OPEN = ["the module's current is an allowance, not a sourced worst case: to be m
         "computer, the programmer or the module. Options for the owner: a USB isolator between computer and programmer (off the board, nothing to draw); or Sipeed's own "
         "base board's USB-JTAG, which shares the same ground and so does NOT answer this; or programme only with the battery's charger unplugged and nothing else earthed",
         "the external harness must be qualified with its 80 A pack fuse and battery current limits before a battery test",
-        "nothing on the board limits the bus once a bridge is off and the battery's path is open: the FPGA must keep the motor's back-EMF under 58 V line to line (no brake resistor: the owner's decision)",
+        "keep back-EMF under 58 V line to line even with the brake resistors. Validate both branches, the 12 V supply, resistor energy and speed limit before an open-battery test",
         "the bulk capacitors are checked for about 35 A held in both motors, not the 60 to 70 A the FPGA can hold",
         "plugging the battery in with no pre-charge can pass the gate drivers' 2 V/us on VDRAIN and ring the bus past 80 V: pre-charge is REQUIRED, off the board, and not chosen",
         "nothing in the FPGA reads the motor's thermistor or the MOSFETs' yet, and a dead encoder is not detected",

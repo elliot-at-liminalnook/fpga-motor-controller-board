@@ -1,0 +1,5 @@
+# TI LM4040C25QDBZR SOT-23 (DBZ), SLOS456Q p4, Fig 5-1, Table 5-1.
+# number,name,type
+1,CATHODE,passive
+2,ANODE,passive
+3,STAR,passive

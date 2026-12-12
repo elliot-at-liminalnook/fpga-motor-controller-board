@@ -7,7 +7,7 @@ once, with how many and where. This page says what the list costs, which
 parts are hard to get, and which resistors and capacitors are not rated
 for the place they sit in.
 
-- The list itself: [out/bom.csv](out/bom.csv), 98 lines (96 from
+- The list itself: [out/bom.csv](out/bom.csv), 111 lines (109 from
   `circuit.py`, then the FPGA module and one loose part: the CAN END
   jumper's shorting link).
 - The script that makes and checks it: [bom.py](bom.py). Run
@@ -19,9 +19,9 @@ for the place they sit in.
 
 ## What to take away
 
-1. **Parts for one board cost about $225** at one board, $215 at ten,
-   $191 at a hundred. The FPGA module is $25.53 of each.
-2. **A third of that figure is weak.** $36 is a guess (the twelve bulk
+1. **Parts for one board cost about $264** at one board, $251 at ten,
+   $219 at a hundred. The FPGA module is $25.53 of each.
+2. **Important prices are uncertain.** $36 is a guess (the twelve bulk
    capacitors: no seller found) and $31 comes from search summaries, not
    from a seller's page.
 3. **No rating failures since 42.** The two 1 µF 16 V capacitors on the
@@ -35,23 +35,30 @@ for the place they sit in.
 
 ## Cost
 
+Board components only. Add PCB, assembly, stencil, harness, pack fuse,
+switchgear, mounting, cooling, encoder, holding brake and both external
+[resistor assemblies](BRAKING.md). The two switched branches add $39.69
+to the single-board estimate, including four M5 terminals. See the CSV for
+each listing, stock snapshot and quantity price. The [battery assembly](BATTERY.md)
+is separate. No vendor has quoted or approved the assembly.
+
 | Boards | Parts without the module | The module | All parts, one board | The whole run |
 |---:|---:|---:|---:|---:|
-| 1 | $199.08 | $25.53 | **$224.61** | $224.61 |
-| 10 | $189.30 | $25.53 | **$214.83** | $2,148.33 |
-| 100 | $165.51 | $25.53 | **$191.04** | $19,103.57 |
+| 1 | $238.77 | $25.53 | **$264.30** | $264.30 |
+| 10 | $225.06 | $25.53 | **$250.59** | $2,505.91 |
+| 100 | $193.21 | $25.53 | **$218.74** | $21,873.51 |
 
 How the price at each quantity is taken: the seller's price break for
 (parts per board × boards). For one board the sellers' smallest orders
-add $52.82 of left-over parts (60 lines). That is not in the totals.
+add $54.87 of left-over parts (66 lines). That is not in the totals.
 
 ### How far to trust the prices
 
 | Kind | Share of one board | What it is |
 |---|---:|---|
-| lcsc | $132.96 | Read from LCSC's own pages by `tools/price` on 2026-11-29, 11-30 and 12-06. **Dated: not read again.** The scripts need Selenium and geckodriver, which this machine does not have since the move to Arch. |
-| stand-in | $15.49 | The same file, but one typical part priced for every value of its kind (one 0603 resistor for all resistors, and so on). |
-| distributor | $9.30 | Two [Würth 74650195 terminals](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D), 409 listed on 2026-12-11. |
+| lcsc | $149.29 | Read from LCSC's own pages by `tools/price` on 2026-11-29, 11-30 and 12-06. **Dated: not read again.** The scripts need Selenium and geckodriver, which this machine does not have since the move to Arch. |
+| stand-in | $17.12 | The same file, but one typical part priced for every value of its kind (one 0603 resistor for all resistors, and so on). |
+| distributor | $31.03 | Three brake ICs (DigiKey index) and six [Würth 74650195 terminals](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D), 409 listed on 2026-12-11. |
 | snippet | $30.56 | A web search's summary of a seller's page, 2026-12-10. The page itself could not be read. Check by eye before ordering. |
 | guess | $36.30 | No price found. A placeholder (the bulk capacitors, the pin headers and the shorting link). |
 
@@ -59,14 +66,14 @@ add $52.82 of left-over parts (60 lines). That is not in the totals.
 
 | Line $ | Quantity | Each | Part | Price kind | Stock as read |
 |---:|---:|---:|---|---|---|
-| 49.00 | 12 | 4.0834 | IPB027N10N5ATMA1 (the MOSFETs) | lcsc | 2,000 |
+| 65.33 | 16 | 4.0834 | IPB027N10N5ATMA1 (the MOSFETs) | lcsc | 2,000 |
 | 36.00 | 12 | 3.00 | EEHZS1K101UP (bulk capacitors) | **guess** | no seller found |
+| 27.90 | 6 | 4.65 | 74650195 M5 battery and brake terminals | distributor | Mouser, 409 |
 | 25.53 | 1 | 25.53 | Sipeed Tang Primer 25K | snippet | retired at SparkFun and Core Electronics |
 | 24.15 | 4 | 6.0387 | ADS7038IRTER (the ADCs) | lcsc | 0 at LCSC; about 5,230 at DigiKey UK (summary) |
 | 19.29 | 6 | 3.2157 | INA240A1PWR (current amplifiers) | lcsc | 6,408 |
-| 12.32 | 16 | 0.7698 | 2.2 µF 100 V X7R 1210 | stand-in (KEMET C1210C225K1RACTU) | 234 |
+| 13.86 | 18 | 0.7698 | 2.2 µF 100 V X7R 1210 | stand-in (KEMET C1210C225K1RACTU) | 234 |
 | 11.54 | 2 | 5.7718 | DRV8353RSRGZR (gate drivers) | lcsc | 0 |
-| 9.30 | 2 | 4.65 | 74650195 M5 battery terminals | distributor | Mouser, 409 |
 | 5.24 | 6 | 0.8725 | CSS2H-2512R-L500F (the shunts) | lcsc | 0 |
 | 4.57 | 1 | 4.5715 | ISO7763DWR (the isolator) | lcsc | 128 |
 

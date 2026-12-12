@@ -121,6 +121,10 @@ WRONG_PLUG_V = 24.0                     # V on the stop wire by mistake: the fau
 # ====================================================================================================================
 V33, V5, V12 = 3.3 * RAIL_TOL, 5.0 * RAIL_TOL, 12.09 * RAIL_TOL
 NET_RULES = [   # (pattern on the net's name with M1_/M2_ removed, kind, lo, hi, why)
+    (r"DUMP_REF", "fixed", 2.46, 2.54, "LM4040C25Q full temperature and current range in use"),
+    (r"DUMP_(?:DRV_|G_)?[AB]", "driven", 0, V12, "comparator pull-up and gate supply"),
+    (r"DUMP_(?:IN_|MID_)[AB]|DUMP_EN", "solved", None, None, "brake sensing and enable dividers"),
+    (r"DUMP_SW_[AB]", "driven", 0, BUS_V+1., "drain clamped by recirculation path, overshoot open"),
     (r"GND|GND_F", "fixed", 0, 0, "ground"),
     (r"VBUS|BATT_P", "fixed", BUS_V, BUS_V, "the bus at its over-voltage trip, 60.3 V"),
     (r"\+3V3|\+3V3_ADC|MOD_3V3", "fixed", V33, V33, "3.3 V + 5 % (allowance)"),
@@ -221,6 +225,11 @@ def across(a, b):
 # ====================================================================================================================
 def special_resistor(note, value):
     """(watts, volts, how) for the positions the general rule cannot do; None otherwise."""
+    if note.startswith("brake ") and note.endswith("gate series"):
+        # All charging and discharging loss assigned to the series resistor.
+        return 200e-9 * V12 * 25000, V12, "200 nC at full supply and 25 kHz. Check pulse rating separately"
+    if note.startswith("brake ") and note.endswith("hysteresis"):
+        return V12**2 / ohms(value), V12, "worst voltage at the comparator output"
     if "encoder" in note and "termination" in note:
         # a capacitor in series: the resistor carries current only at an edge. Each edge moves the capacitor by twice
         # the voltage between the wires; energy lost per edge 1/2 C (2V)^2, two edges a cycle: P = C (2V)^2 f.
@@ -350,8 +359,14 @@ def ladder_lcsc(key):
 
 SNIPPET = "web search summary, 2026-12-10; the seller's page was not read"
 MANUAL = {      # parts lcsc-prices.json does not have. kind "snippet" or "guess" (see the top of this file).
+    **{k:dict(kind="distributor", ladder=list(zip((1,10,25,100,250,500,1000),steps)),
+        date="2026-12-11", stock=f"{qty} listed 2026-12-11, DigiKey US index, reconfirm",source=f"https://www.digikey.com/en/products/detail/texas-instruments/{k}/{listing}")
+       for k,qty,listing,steps in [
+         ("LM2903BIDR",46760,11502336,[.27,.187,.166,.142,.13064,.12378,.11814]),
+         ("LM4040C25QDBZR",6895,765349,[1.28,.931,.8428,.7456,.69932,.67138,.65943]),
+         ("UCC27524DR",4040,2804711,[1.58,1.156,1.0496,.9325,.87656,.84286,.83538])]},
     "74650195": dict(kind="distributor", ladder=[(1,4.65),(10,3.88),(50,3.42),(100,3.10),(250,2.79),(600,2.78),(3000,2.77)],
-                     stock="409 listed 2026-12-11, Mouser US", source="https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D"),
+                     date="2026-12-11", stock="409 listed 2026-12-11, Mouser US", source="https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D"),
     "DF40C-60DS-0.4V(51)": dict(kind="snippet", ladder=[(1, 0.61)], stock="7,200 to 8,000 in one summary, 484 and 'not recommended for new designs' in another",
                                 source=f"LCSC C597938, {SNIPPET} (lcsc.com/product-detail/C597938.html)"),
     "SRR1208-680YL": dict(kind="snippet", ladder=[(1, 1.35), (400, 0.52)], stock="0 at LCSC; 774 at element14, 800 at Master Electronics (400 at least)",
@@ -386,6 +401,8 @@ ORDER = {
     "SRP4020TA-2R2M 2.2u 4A": ("SRP4020TA-2R2M", "lcsc", "SRP4020TA-2R2M"), "SRP7028A-6R8M 6.8u 4.5A": ("SRP7028A-6R8M", "lcsc", "SRP7028A-6R8M"),
     "SRR1208-680YL 68u 1.8A": ("SRR1208-680YL", "manual", "SRR1208-680YL"),
     "0.27 1% CRL1206-FW-R270ELF": ("CRL1206-FW-R270ELF", "manual", "CRL1206-FW-R270ELF"),
+    **{f"BRAKE {b} {p}": ("74650195", "manual", "74650195") for b in "AB" for p in "+-"},
+    **{k:(k,"manual",k) for k in ("UCC27524DR","LM2903BIDR","LM4040C25QDBZR")},
     "BATTERY +": ("74650195", "manual", "74650195"), "BATTERY -": ("74650195", "manual", "74650195"),
     "100u 80V EEHZS1K101UP": ("EEHZS1K101UP", "manual", "EEHZS1K101UP"),
     "10k NTC B57330V2103F260": ("B57330V2103F260", "stand-in", "NCP18XH103F03RB"),     # priced by Murata's 10 kohm 1 % 0603: TDK's not read
@@ -696,8 +713,8 @@ def main():
 
 
 BY_HAND = {
-    "parts": 428,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
-    "lines": 96,            # the same netlist's different (symbol, value, footprint); 407 and 92 until entries 41 and 42 added and split lines
+    "parts": 463,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
+    "lines": 109,            # the same netlist's different (symbol, value, footprint); 407 and 92 until entries 41 and 42 added and split lines
     "divider_mW": 20.40,    # 60.3 / 85 700 = 0.7036 mA; squared x 41 200 = 20.40 mW
     "shunt_W": 2.888,       # 76 x 76 = 5776; x 0.0005 = 2.888 W
     "can_mW": 62.5,         # 9 / 120 = 75 mW; x 5/6 = 62.5 mW
@@ -707,7 +724,7 @@ BY_HAND = {
     "gate_mW": 233.5,       # 139e-9 x 20e3 = 2.78 mA; x 3 x 28 V = 233.5 mW
     "series_mW": 100.5,     # 0.61 x 0.61 x 0.27 = 100.5 mW
 }
-RECORDED = {1: 224.61, 10: 214.83, 100: 191.04}       # $ of parts for one board, as written in BOM.md
+RECORDED = {1: 264.30, 10: 250.59, 100: 218.74}       # $ of parts for one board, as written in BOM.md
 
 if __name__ == "__main__":
     sys.exit(main())

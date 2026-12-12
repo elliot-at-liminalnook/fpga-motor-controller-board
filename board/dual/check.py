@@ -150,7 +150,7 @@ report(labels_wrong(circuit.PARTS + _extra, circuit.PULL_DOWN) and labels_wrong(
        "the same comparison refuses one more logic package in each channel, and PULL_DOWN = 1.0k against the row's current (claims review, 38)")
 ma33 = sum(n * each for _, n, each, _ in circuit.LOADS["+3V3"])
 ma5 = sum(n * each for _, n, each, _ in circuit.LOADS["+5V"]) + ma33 * 3.3 / circuit.EFFICIENCY / 5
-ma12 = ma5 * 5 / circuit.EFFICIENCY / 12
+ma12 = ma5 * 5 / circuit.EFFICIENCY / 12 + sum(n * each for _, n, each, _ in circuit.LOADS["+12V"])
 ripple12 = 12 * (1 - 12 / 75) / (300e3 * 68e-6) * 1e3
 hand = circuit.BY_HAND
 report(abs(ma33 - hand["+3V3"]) < 1 and abs(ma5 - hand["+5V"]) < 2 and abs(ma12 - hand["+12V"]) < 2,
@@ -359,9 +359,9 @@ for _, ref, lib, value, fp, pins, _, _ in circuit.PARTS:
     on[value] = (lib, fp, pins)
 fuse = next((pins for v, (lib, fp, pins) in on.items() if lib == "Device:Fuse"), {})
 leads = {v: pins for v, (lib, fp, pins) in on.items() if v.startswith("BATTERY")}
-vbus_sources = [ref for _, ref, lib, _, _, pins, _, _ in circuit.PARTS if lib in ("Device:Fuse", "Connector_Generic:Conn_01x01") and "VBUS" in pins.values()]
-report(not fuse and leads == {"BATTERY +":{"1":"VBUS"}, "BATTERY -":{"1":"GND"}} and len(vbus_sources) == 1,
-       "externally fused input connects to VBUS. No second fuse or alternate feed")
+vbus_sources = [v for _, ref, lib, v, _, pins, _, _ in circuit.PARTS if lib in ("Device:Fuse", "Connector_Generic:Conn_01x01") and "VBUS" in pins.values()]
+report(not fuse and leads == {"BATTERY +":{"1":"VBUS"}, "BATTERY -":{"1":"GND"}} and sorted(vbus_sources) == ["BATTERY +", "BRAKE A +", "BRAKE B +"],
+       "only the externally fused input and two labeled brake outputs connect directly to VBUS")
 # Independent check of harness against the Mersen operating point and terminal footprint.
 fuse_value = E["fuse_part"]
 tvs_values = sorted(v for _, ref, lib, v, _, pins, _, _ in circuit.PARTS if v.startswith("SMBJ") and set(pins.values()) == {"VBUS", "GND"})
@@ -957,7 +957,7 @@ else:
     for passed, text in compared:
         report(passed, text)
 
-print("12. The board's layout (layoutcheck.py: power copper, the fuse, the sockets, the isolation gap, KiCad's rule check; layoutplanted.py: the custom rules)")
+print("12. The board's layout (layoutcheck.py: power copper, the input terminals, the sockets, the isolation gap, KiCad's rule check; layoutplanted.py: the custom rules)")
 if not (HERE / "kicad" / "dual.kicad_pcb").exists():
     report(False, "kicad/dual.kicad_pcb is not there: run layout.py")
 else:
