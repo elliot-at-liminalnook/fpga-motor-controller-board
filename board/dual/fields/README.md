@@ -331,3 +331,18 @@ constant, die-to-land response, contact pressure, fan faults, starts
 after arbitrary motion and cooling, and actuation delays need tests.
 If search_ends_hot is false, the preheat interval ends before both
 readings cross the threshold. Extend the horizon for that case.
+
+### Magnetic pickup with a conducting return
+
+Use coupling.py with `--grid .2 --mhz .02 .2 2 10 --window 20`.
+Add `--margin 0 --loops M1B M2A` to keep the full return for those
+two forcing loops, while still limiting the eddy modes to a 20 mm
+margin. For each receiver, evaluate the flux through each elementary
+ground loop by reciprocity. Multiply by its complex current per amp
+of source current. Add the signed sum to the original transfer. Test
+orientation, window origin and units by summing all elementary fluxes
+inside a rectangle and comparing with a separate boundary-only solution.
+The scaled voltage uses the magnitude at the specified frequency.
+Do not interpret it as the filtered peak or add magnitudes across
+frequency. The differential inputs and filters, trace capacitance,
+common-mode paths, and leads beyond their pad closures are omitted.

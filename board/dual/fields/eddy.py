@@ -97,7 +97,7 @@ class Loops:
         return dz,len(hist),err,x
 
 
-def analyze(data,choice,h,split,margin,window,frequencies):
+def analyze(data,choice,h,split,margin,window,frequencies,receivers=None):
     inside={}
     def monitor(net,mesh):
         if net=='GND':
@@ -112,22 +112,36 @@ def analyze(data,choice,h,split,margin,window,frequencies):
     r=np.hypot(h/2.9732,FOIL[1]/3)
     m=mutual(field,Z[1],r)
     # Keep a window around the loop for whole-board forcing.
+    origin=field.origin
     if window:
         from loops import pad,paths
         coords=np.array([pad(data[net],key) for net,pins in paths(choice,split)[0] for key in pins])
         lo=np.maximum(np.floor((coords.min(0)-window-field.origin)/h).astype(int),0)
         hi=np.ceil((coords.max(0)+window-field.origin)/h).astype(int)
         box=np.s_[lo[1]:hi[1],lo[0]:hi[0]]
+        origin=field.origin+lo*h
         active=active[box]
         m=m[box]
+    if receivers:
+        from coupling import mutual as transfer, pickups
+        signals = {name:(transfer(field,target),
+                         pickups(target,active.shape,origin,Z[1],r)[active])
+                   for name,target in receivers.items()}
     modes=Loops(active,h,r,RHO/FOIL[1])
     for f in frequencies:
         dz,n,err,x=modes.solve(m,f)
         result=baseline+dz.imag/(2*np.pi*f)
         assert 0<result<=baseline
-        yield dict(loop=choice[0],split=int(split),h_mm=h,margin_mm=margin,window_mm=window,
+        row=dict(loop=choice[0],split=int(split),h_mm=h,margin_mm=margin,window_mm=window,
                    f_MHz=f,modes=modes.size,DC_mOhm=sum(resist),DC_nH=baseline,
                    R_mOhm=sum(resist)+dz.real,L_nH=result,iterations=n,residual=err)
+        if receivers:
+            for name,(dc,flux) in signals.items():
+                value=dc+np.dot(flux,x)
+                yield dict(row,target=name,dc_transfer_nH=dc,real_nH=value.real,
+                           imag_nH=value.imag,mV_at_100_A_us=100*abs(value))
+        else:
+            yield row
 
 
 def main():

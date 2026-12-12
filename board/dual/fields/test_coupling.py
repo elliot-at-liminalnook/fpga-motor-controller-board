@@ -1,7 +1,7 @@
 """Analytical and reciprocity checks on signed magnetic transfer."""
 import numpy as np
 from test_magnetic import rectangle
-from coupling import Current, mutual, project
+from coupling import Current, mutual, project, pickups
 
 
 def loop(h,z,sign=1.,side=False):
@@ -22,6 +22,20 @@ def test():
     for h in (.4,.2,.1):
         a=loop(h,0,side=True)
         b=project(loop(.05,1.5),h)
+        # Sum the flux in every elementary loop tiling the source.
+        # Interior edges cancel. Compare explicitly represented boundary.
+        origin=np.array([.03,-.11])
+        shape=(round(6/h),round(10/h))
+        linkage=pickups(b,shape,origin,0,.12)
+        source=Current(h,(shape[0]+1,shape[1]+1),origin)
+        arr=source.plane(0,.12)
+        arr[0,0,:-1]+=h/2
+        arr[0,0,1:]+=h/2
+        arr[0,-1,:]=-arr[0,0,:]
+        arr[1,:-1,-1]+=h/2
+        arr[1,1:,-1]+=h/2
+        arr[1,:,0]=-arr[1,:,-1]
+        assert abs(linkage.sum()-mutual(source,b))<1e-9
         m=mutual(a,b)
         errors.append(abs(m/exact-1))
         assert abs(m-mutual(b,a))<1e-9

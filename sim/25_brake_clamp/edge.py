@@ -75,11 +75,18 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('loops',type=Path)
     parser.add_argument('out',type=Path)
+    parser.add_argument('--whole',type=Path)
     args=parser.parse_args()
     args.out.mkdir(exist_ok=True,parents=True)
     digest=hashlib.sha256((d.ROOT/'board/dual/kicad/dual.kicad_pcb').read_bytes()).hexdigest()
     with args.loops.open() as f:
         cases=[x for x in csv.DictReader(f) if x['loop'].startswith('brake')]
+    if args.whole:
+        with args.whole.open() as f:
+            extra=[x for x in csv.DictReader(f) if x['loop'].startswith('brake')]
+        assert {x['loop'] for x in extra}=={'brakeA','brakeB'}
+        assert all(float(x['margin_mm'])==0 for x in extra)
+        cases.extend(extra)
     assert {x['loop'] for x in cases}=={'brakeA','brakeB'}
     assert all(x['sha256']==digest for x in cases)
     actual={float(p[3]) for p in d.circuit.PARTS if p[7].startswith('brake ') and p[7].endswith('gate series')}
@@ -106,9 +113,12 @@ def main():
         for gate in actual:
             x=worst
             r,l=float(x['R_mOhm']),float(x['L_nH'])
-            row=edge(64.4,76.,r,l,gate*.88,output=.15)
-            rows.append(dict(branch=branch,case='stress',R_mOhm=r,L_nH=l,**row,sha256=digest))
-            print(branch,'64.4 V at 76 A, low gate R',round(row['peak_V'],2),'V')
+            # Include -5% initial tolerance and another -4% for a
+            # 100 K change with the TE series. See EXTERNAL.md.
+            for current in (76.,79.):
+                row=edge(64.4,current,r,l,gate*.88,output=.15)
+                rows.append(dict(branch=branch,case='stress',R_mOhm=r,L_nH=l,**row,sha256=digest))
+                print(branch,'64.4 V at',current,'A, low gate R',round(row['peak_V'],2),'V')
     assert max(x['peak_V'] for x in rows if x['gate_ohm']==4.7)>d.V_RATED
     with (args.out/'brake-edge.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=rows[0])

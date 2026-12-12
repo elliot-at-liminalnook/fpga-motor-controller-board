@@ -95,6 +95,19 @@ def mutual(a,b):
     return float(total*.1)
 
 
+def pickups(target,shape,origin,z,r):
+    """Flux in an arbitrary window of source mesh loops, by reciprocity."""
+    from eddy import curl
+    x,y=[origin[k]-target.origin[k]+target.h*np.arange(1-target.shape[1-k],shape[1-k]+1)
+         for k in (0,1)]
+    rho=y[:,None]**2+x**2
+    potential=0
+    for (w,s),grid in target.xy.items():
+        kernel=.1/np.sqrt(rho+(z-w)**2+(r*r+s*s)/2)
+        potential+=fftconvolve(kernel[None,:,:],grid,mode="valid",axes=(-2,-1))
+    return curl(potential,target.h)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('geometry',type=Path)
@@ -105,6 +118,8 @@ def main():
     parser.add_argument('--margin',type=float,default=12.)
     parser.add_argument('--loops',nargs='+')
     parser.add_argument('--split',action='store_true')
+    parser.add_argument('--mhz',type=float,nargs='+')
+    parser.add_argument('--window',type=float,default=20.)
     np.random.seed(147)
     args=parser.parse_args()
     doc=json.load(gzip.open(args.geometry))
@@ -120,6 +135,19 @@ def main():
                 del v
             for choice in choices():
                 if args.loops and choice[0] not in args.loops:
+                    continue
+                if args.mhz:
+                    from eddy import analyze
+                    receivers={k:v for k,(v,err) in targets.items()}
+                    assert max(err for _,err in targets.values())<1e-6
+                    for row in analyze(data,choice,h,args.split,args.margin,args.window,args.mhz,receivers):
+                        row.update(sha256=doc["sha256"],sense_mm=args.sense,receiver_z_mm=-args.height)
+                        if writer is None:
+                            writer=csv.DictWriter(f,fieldnames=row)
+                            writer.writeheader()
+                        writer.writerow(row)
+                    print(h,choice[0],"frequency sweep",args.mhz,flush=True)
+                    f.flush()
                     continue
                 src,_,_,err=source(data,choice,h,args.split,args.margin,1.,.6)
                 worst={}
