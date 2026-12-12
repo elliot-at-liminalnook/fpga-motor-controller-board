@@ -191,3 +191,29 @@ and independent support if torque disappears. Rate each path for
 unequal duty. Check external energy, shaft alignment and the allowed
 motion of each joint independently. The 12 ms window excludes most
 of the rotor's energy and any continued external drive.
+
+### One remaining late bank with reduced requests
+
+Run `python3 sim/21_faults/brake_corners.py --reserve`. Repeat the
+abrupt reversal with the late 0.945 Ω bank alone. Command both axes
+from +30 A to the negative current below, then open the lead 3 ms
+later. Preserve the 60 A winding setting and charge permissions. The
+two trials per row use nominal and mixed thresholds as above.
+
+| Requested magnitude | Peak bus nominal / mixed | Braking 12 ms after opening |
+|---:|---:|---|
+| 10 A | 57.228 / 57.179 V | Both in both trials |
+| 20 A | 57.493 / 57.562 V | Both in both trials |
+| 30 A | 57.954 / 57.770 V | Both in both trials |
+| 40 A | 58.302 / 58.104 V | Both in both trials |
+| 50 A | 61.094 / 59.577 V | Neither at nominal, only M2 at mixed |
+| 60 A | 61.950 / 60.404 V | Neither at nominal, only M2 at mixed |
+
+At 40 A the largest phase peak was 54.18 A. The surviving resistor
+absorbed up to 37.58 J. The shafts were still above 12,000 rpm. At
+50 A the mixed case reached 64.56 A phase peak and lost M1 gate drive
+226.5 µs after opening. Changing the command reduces demand on the
+remaining bank in this specific trajectory. Neither the request nor
+the winding setting bounds instantaneous current. Do not adopt 40 A
+as a fallback rating. There is no demonstrated advance warning of
+bank loss and no full stop or loaded joint validation in this sweep.
