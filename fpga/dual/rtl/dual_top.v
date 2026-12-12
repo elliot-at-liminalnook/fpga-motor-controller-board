@@ -61,6 +61,25 @@ module dual_top #(
         .offset(s_offset), .dir(s_dir), .kp(s_kp), .ki(s_ki), .r_dv(s_dv), .r_di(s_di), .r_tau(s_tau), .r_moved(s_moved),
         .r_dvq(s_dvq), .r_ds(s_ds), .flags(s_flags), .mul_checked(s_mul_checked), .mul_bad(s_mul_bad));
     wire [1:0] pack_tick, pack_active;
+
+    // The ripple budget assumes staggered carriers. Compare both actual
+    // peak pulses against a free-running phase counter, including missing
+    // or extra pulses. A CAN clear cannot restart a misphased bridge.
+    localparam PHASE_BITS = $clog2(2 * HALF);
+    reg [PHASE_BITS-1:0] carrier_phase;
+    reg carrier_fault;
+    always @(posedge clk) begin
+        if (rst) begin
+            carrier_phase <= 0;
+            carrier_fault <= 0;
+        end else begin
+            carrier_phase <= carrier_phase == 2*HALF-1 ? 0 : carrier_phase + 1'b1;
+            if (pack_tick[0] != (carrier_phase == HALF) ||
+                pack_tick[1] != (carrier_phase == HALF - HALF/2))
+                carrier_fault <= 1;
+        end
+    end
+
     wire [15:0] pack_share, pack_word;
     wire [31:0] pack_current;
     pack_budget pack (.clk(clk),.rst(rst),.tick(pack_tick[0]),.active(pack_active),
@@ -147,7 +166,7 @@ module dual_top #(
             .cs_drv_n(cs_drv_n[n]), .adc_miso_b(adc_miso_b[n]), .enc_a(enc_a[n]), .enc_b(enc_b[n]), .enc_z(enc_z[n]), .trip(trip[n]),
             .trip_reset(), .stimulate(stimulate), .stimulating(stimulating),
             .diag_pair(diag_pair), .diag_valid(diag_valid), .diag_a(diag_a), .diag_b(diag_b),
-            .proof_tick(proof_tick), .trip_sync(trip_sync), .heavy(heavy), .max_step(speed_ceiling), .speed_guard_word(speed_guard_word), .stop_fault(blocked[n] || !permitted || thermal_stop), .run_req(run_req), .clear_fault(clear_idle[n]), .heartbeat(heartbeat),
+            .proof_tick(proof_tick), .trip_sync(trip_sync), .heavy(heavy), .max_step(speed_ceiling), .speed_guard_word(speed_guard_word), .stop_fault(blocked[n] || !permitted || thermal_stop || carrier_fault), .run_req(run_req), .clear_fault(clear_idle[n]), .heartbeat(heartbeat),
             .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki), .target(target), .g1(g1), .g2(g2), .aux(aux),
             .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(draw_limit), .regen_max(return_limit),
             .pack_limited(1'b1),.measured_bus(measured_bus), .i_max(i_max), .i_test(i_test), .ident_i_test(ident_i_test),
@@ -159,7 +178,7 @@ module dual_top #(
     // The watchdog line changes when channel 1's sum has finished, then when channel 2's has, in turn: if either
     // channel's clock, PWM, converter link or sum stops, the line stops and the board's watchdog turns both off.
     reg turn;
-    always @(posedge clk) if (rst) begin wdt_kick <= 1'b0; turn <= 1'b0; end
+    always @(posedge clk) if (rst || carrier_fault) begin wdt_kick <= 1'b0; turn <= 1'b0; end
         else if (done[turn]) begin wdt_kick <= !wdt_kick; turn <= !turn; end
 endmodule
 

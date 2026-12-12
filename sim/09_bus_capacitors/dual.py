@@ -141,16 +141,16 @@ def duties(th, m):
     return 0.5 + 0.5 * (u - (u.max(axis=0) + u.min(axis=0)) / 2)
 
 
-def bus_current(m, phi, ipk, angle=0.0, shift=0.0, dead=False, l_motor=None):
+def bus_current(m, phi, ipk, angle=0.0, shift=0.0, dead=False, l_motor=None, speed=1):
     """Simulated: one bridge's bus current, sample by sample, as pwm3.v makes it. The counter runs 0 -> HALF -> 0,
     a top switch is on while the counter is below its compare value, and a new value is taken only at counter 0.
     angle: where this motor is in its turn. shift: this bridge's counter, moved by a part of a period."""
     x = T * FSW + shift
     counter = 1 - np.abs(2 * (x % 1.0) - 1)                        # 0 at the start of a period, 1 in the middle
-    th = 2 * PI * F_FUND * T + angle
+    th = 2 * PI * F_FUND * speed * T + angle
     # the angle the compare value was worked out for: the middle of the period it is held for. (The FPGA works a
     # period ahead for this reason, sim/15_limits finding 5; without it the voltage trails by 3.6 degrees here.)
-    th_held = 2 * PI * F_FUND * (np.floor(x) + 0.5 - shift) / FSW + angle
+    th_held = 2 * PI * F_FUND * speed * (np.floor(x) + 0.5 - shift) / FSW + angle
     d = duties(th_held, m)
     if dead:
         # Estimate correction from the held fundamental current. The
@@ -413,6 +413,55 @@ p30 = per_can(wave[I_CONT], wave[I_CONT])
 verdict(f"both at {I_CONT:.0f} A all day, motors at the same angle, per can", p30, LIMIT, "A rms")
 p30h = per_can(harsh[I_CONT], harsh[I_CONT], lead=False)
 verdict("the same, dead time and motor ripple added, no help from the lead", p30h, LIMIT, "A rms")
+
+def spectrum_sweep():
+    """Use symmetry of the lead-open network and Parseval to check both banks."""
+    freq = np.fft.rfftfreq(N, T[1])
+    keep = (freq > 0) & (freq < 5e6)
+    zc, zb, zh, _ = branches(freq[keep], lead=False)
+    # Common mode sees only the local capacitors. Opposite excitation
+    # puts the centre of the symmetric link at virtual ground.
+    same = 1 / (1 + zb / zc)
+    diff = 1 / (1 + zb / zc + zb / zh)
+    near, far = (same + diff) / 2, (same - diff) / 2
+
+    def spec(m, phi, amps, angle, shift, speed=1):
+        cur = bus_current(m, phi, amps, angle, shift, True, L_MOTOR, speed)
+        return np.fft.rfft(cur)[keep] * np.sqrt(2) / (N * N_BULK)
+
+    def mag(z):
+        return np.sqrt(np.sum(np.abs(z)**2, axis=-1))
+
+    depths = [.2, .4, M_WORST, .6, .8, 1., M_MAX]
+    modes = [(m, phi, I_CONT) for m in depths for phi in (0., PI, PI/2, -PI/2)]
+    modes += [(M_WORST, 0., I_CONT / 2), (0., 0., 0.)]
+    a = np.stack([spec(*point, 0., 0.) for point in modes])
+    check("4c. aligned, independent modal solve vs three-node solve",
+          mag(same * a[modes.index((M_WORST, 0., I_CONT))]), p30h, 1e-6, "A rms")
+    worst = 0
+    count = 0
+    for point in modes:
+        for angle in ANGLES if point[2] else [0.]:
+            for speed in (1, 2) if point[2] else (1,):
+                b = spec(*point, angle, .25, speed)
+                banks = np.array([mag(near*a + far*b), mag(far*a + near*b)])
+                count += len(a)
+                if banks.max() > worst:
+                    bank, j = np.unravel_index(banks.argmax(), banks.shape)
+                    worst = banks.max()
+                    case = modes[j], point, angle, speed, bank
+    first, second, angle, speed, bank = case
+    ref = per_can(bus_current(*first, dead=True, l_motor=L_MOTOR),
+                  bus_current(*second, angle, .25, True, L_MOTOR, speed), lead=False)
+    check("4d. worst sampled stagger, modal vs three-node solve", worst, ref, 1e-6, "A rms")
+    print(f"INFO  {count} pairs, depth / current lag (rad) / A peak: {first}, {second}, "
+          f"400 and {speed*400} Hz, offset {np.degrees(angle):.0f} deg, bank {bank+1}")
+    return worst
+
+
+p_stagger = spectrum_sweep()
+verdict("quarter-period stagger with dead time and ripple, open lead", p_stagger, LIMIT, "A rms")
+
 p_one = per_can(zero, wave[I_CONT])
 print(f"INFO  one bridge alone at {I_CONT:.0f} A: {p_one:.2f} A in each of its own cans. Lesson 09 had 2.47 A: the other bridge's cans now help.")
 # The largest current both bridges may hold all day, as far as the cans go: scale the 30 A case (the network is linear).
