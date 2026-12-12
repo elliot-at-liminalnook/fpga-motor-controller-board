@@ -2111,7 +2111,7 @@ class Layout:
         return False
 
     # ---------------------------------------------------------- printed names
-    def label_parts(self, sizes=((1.0, 0.15), (0.8, 0.12)), distances=(0.05, 0.3, 0.6, 1.0, 1.5, 2.0, 2.6, 3.2), gap=0.15, rim=0.5):
+    def label_parts(self, sizes=((1.0, 0.15), (0.8, 0.12)), distances=(0.05, 0.3, 0.6, 1.0, 1.5, 2.0, 2.6, 3.2), gap=0.15, rim=0.5, obstacles=()):
         """Put each part's printed name (its "reference", such as R12) where it can be read.
 
         The names are printed in ink on the front (the "silkscreen"). A name is tried above, below, left
@@ -2134,7 +2134,7 @@ class Layout:
         def grown(b):
             return (b[0] - gap, b[1] - gap, b[2] + gap, b[3] + gap)
 
-        taken, outline = [], {}
+        taken, outline = [grown(box_of(g)) for g in obstacles], {}
         for ref, fp in self.placed.items():
             yard = [box_of(g) for g in fp.GraphicalItems() if g.GetLayer() == pcbnew.F_CrtYd]      # the courtyard: the room a part needs
             pads = [box_of(p) for p in fp.Pads()]

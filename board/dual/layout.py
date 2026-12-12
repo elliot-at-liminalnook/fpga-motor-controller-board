@@ -124,7 +124,12 @@ Y_MOTOR, Y_AMP, Y_SHUNT, Y_LOW = chan.Y_MOTOR, chan.Y_AMP, chan.Y_SHUNT, chan.Y_
 Y_HIGH, Y_CAP = chan.Y_HIGH + 2.1, chan.Y_CAP + 2.1   # 100k at the high-side leads
 TAB_FAR, LEAD_FAR = chan.TAB_FAR, chan.LEAD_FAR
 ISLAND_HALF, CORRIDOR, BULGE_Y, ISLAND_BULGE = chan.ISLAND_HALF, chan.CORRIDOR, chan.BULGE_Y, chan.ISLAND_BULGE
-SOURCE_VIAS, PH_VIAS, MOT_VIAS = chan.SOURCE_VIAS, chan.PH_VIAS, chan.MOT_VIAS
+PH_VIAS, MOT_VIAS = chan.PH_VIAS, chan.MOT_VIAS
+# Extend down the inside edge of the source land. A rectangle above
+# the land concentrated nearly one fifth of 60 A in one corner via.
+SOURCE_ROWS = [((-2.75, -1.95, -1.15, -.35) if i < 3 else (-1.15, -.35), 22.85 + .8*i)
+               for i in range(8)]
+HIGH_ROWS = [((-1.2, -.4, .4), y) for y in (46.9, 47.7)]
 BAND = (chan.Y_HIGH - 0.8, 67.3)         # the battery band on the front, y from, to: over the high-side tabs, the small bus
 #                                     capacitors and the bulk capacitors' + pads
 Y_BULK = 72.2                       # the six bulk capacitors of a tile, in one row under the band, + pad up
@@ -650,7 +655,7 @@ class Dual(chan.Layout):
         for sx_ in (-1, 1):
             self.line((cx - hw, cy + sx_ * hh), (cx + hw, cy + sx_ * hh))
             for sy_ in (-1, 1):
-                self.line((cx + sx_ * hw, cy + sy_ * hh), (cx + sx_ * hw, cy + sy_ * clear))
+                self.line((cx + sx_ * hw, cy + sy_ * hh), (cx + sx_ * hw, cy + sy_ * (clear + 1.55)))
         p1 = self.pad_xy(j2, "1")
         mark = min(corners, key=lambda c: math.dist(c, p1))
         ox, oy = (-1 if mark[0] < cx else 1), (-1 if mark[1] < cy else 1)          # outward from the marked corner
@@ -826,8 +831,16 @@ class Dual(chan.Layout):
             Dual._vbus_path = MplPath(Dual.vbus_plane(None))
         in_vbus = bool(Dual._vbus_path.contains_point((x, y), radius=-1.0)) and bool(Dual._vbus_path.contains_point((x, y), radius=1.0))
         near_vbus = any(Dual._vbus_path.contains_point((x + dx, y + dy)) for dx in (-1.6, 0, 1.6) for dy in (-1.6, 0, 1.6))
+        if net == "VBUS" and 18.45 <= y <= 49.25:
+            if any(abs(x-x0-u) <= 5.4 for x0 in TILE_X.values() for u in COLUMN_U.values()):
+                return False
         inside = 1.0 < x < W - 1.0 and 1.0 < y < H - 1.0
         return {"VBUS": in_vbus, "+3V3": inside and near and not near_vbus, "GND": inside and near, "GND_F": inside and far, "+5V_F": inside and far}[net]
+
+    @staticmethod
+    def phase_inner(x):
+        return [(x-4.4, 19.45), (x+4.4, 19.45), (x+4.4, 41.4), (x+1.25, 41.4),
+                (x+1.25, 48.25), (x-3.45, 48.25), (x-3.45, 41.4), (x-4.4, 41.4)]
 
     def tile_copper(self, n):
         """One channel's power copper: ../channel/layout.py's power_copper, column for column, moved to this tile."""
@@ -877,7 +890,14 @@ class Dual(chan.Layout):
                     x2,y2=self.pad_xy(q,bpin)
                     path=[(x1,y1),(x2,y1),(x2,y2)] if a=="2" else [(x1,y1),(x2,y1+abs(x1-x2)),(x2,y2)]
                     self.track(self.parts[r]["pads"][a],path,.25)
-            self.via_grid("GND", x, [(SOURCE_VIAS[0], y) for y in SOURCE_VIAS[1]])
+            # Run in parallel with the back island. Continue through
+            # the crossing under the high-side source on In2 only.
+            net = m(f"PH_{p}")
+            add_zone(b, net, ["In2.Cu"], self.phase_inner(x), priority=3, clearance=HV_GAP)
+            add_zone(b, net, ["B.Cu"], rectangle(x-1.65, 46.45, x+.95, 48.25),
+                     priority=3, clearance=HV_GAP)
+            self.via_grid(net, x, HIGH_ROWS)
+            self.via_grid("GND", x, SOURCE_ROWS)
             self.via_grid(m(f"PH_{p}"), x, PH_VIAS)
             self.via_grid(m(f"MOT_{p}"), x, MOT_VIAS)
 
@@ -1209,10 +1229,6 @@ def main():
         setattr(chan, name, globals()[name])
     layout = Dual()
     layout.place_all()
-    layout.label_parts()
-    for ref, (_, note, _) in layout.notes.items():          # the sockets' names are printed inside the module's outline (module_marks)
-        if note.startswith("the module's socket"):
-            layout.placed[ref].Reference().SetVisible(False)
     # POLARITY, large (footprint review, 2026-12-10): this board has no reverse-battery protection, and a bulk can
     # fitted backwards fails. A + and a - beside the battery pads, a + above each bulk can's + pad, outside its body.
     layout.text("+", SEAM_X + BATT_P[0] - 7.9, BATT_P[1], 2.6)
@@ -1223,7 +1239,14 @@ def main():
             layout.text("+",px-3.6,py+2.7,1.3)
         if note.startswith("bulk capacitor"):
             px, py = boardlib.xy(next(p for p in layout.placed[ref].Pads() if p.GetNetname() == "VBUS").GetPosition())
-            layout.text("+", px + 2.6, Y_BULK - 6.0, 1.3)
+            layout.text("+", px + 3.9, Y_BULK - 5.8, 1.2)
+    # Reserve the module orientation, holes and polarity markings before references.
+    layout.label_parts(obstacles=[g for g in layout.board.GetDrawings()
+                                  if g.GetLayer() == pcbnew.F_SilkS or
+                                  (g.GetLayer() == pcbnew.Edge_Cuts and g.GetShape() == pcbnew.SHAPE_T_CIRCLE)])
+    for ref, (_, note, _) in layout.notes.items():          # the sockets' names are printed inside the module's outline (module_marks)
+        if note.startswith("the module's socket"):
+            layout.placed[ref].Reference().SetVisible(False)
     lap("place")
     print(f"placed {len(layout.placed)} parts on a {W:.0f} by {H:.0f} mm board")
     if STOP != "place":

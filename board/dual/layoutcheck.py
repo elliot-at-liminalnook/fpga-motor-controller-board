@@ -310,9 +310,21 @@ for n in circuit.CHANNELS:
         x = L.TILE_X[n] + u
         a = measured(f"motor {n} phase {p}: MOSFETs to the shunt, on the back (M{n}_PH_{p})", I_PHASE, f"M{n}_PH_{p}", ["B.Cu"], "y", L.Y_SHUNT + 3.6, L.Y_LOW - 2.0, x - 7.5, x + 7.5)
         b = measured(f"motor {n} phase {p}: shunt to the wire pad, on the back (M{n}_MOT_{p})", I_PHASE, f"M{n}_MOT_{p}", ["B.Cu"], "y", L.Y_MOTOR + 3.6, L.Y_SHUNT - 4.4, x - 4.0, x + 4.0)
-        for net, y0, y1 in ((f"M{n}_PH_{p}", L.Y_SHUNT + 1.0, L.Y_SHUNT + 4.0), (f"M{n}_MOT_{p}", L.Y_SHUNT - 4.5, L.Y_SHUNT - 1.0), ("GND", L.Y_SHUNT + 4.0, L.Y_SHUNT + 8.0)):
+        # The rear-only number above is retained to compare with prior cuts.
+        # Credit the new parallel conductor separately. Check its continuous
+        # central span and inspect the actual via locations at both sources.
+        ph = f"M{n}_PH_{p}"
+        inner = link(ph, ["In2.Cu"], "y", 20.1, 47.7, x-4.4, x+4.4)
+        width = inner[3].get("In2.Cu", 0.)
+        report(width >= 1., f"{ph}: parallel In2 strip at least 1 mm across, found {width:.2f} mm")
+        for target, rows in (("GND", L.SOURCE_ROWS), (ph, L.HIGH_ROWS)):
+            actual = {(round(mm(v.GetPosition().x), 3), round(mm(v.GetPosition().y), 3))
+                      for v in VIAS if v.GetNetname() == target and v.GetDrillValue() == pcbnew.FromMM(.3)}
+            want = {(round(x+dx, 3), round(y, 3)) for offsets,y in rows for dx in offsets}
+            report(not want - actual, f"{ph}: {len(want)} {target} source vias, missing {sorted(want-actual)}")
+        for net, y0, y1 in ((f"M{n}_PH_{p}", L.Y_SHUNT + 1.0, L.Y_SHUNT + 4.0), (f"M{n}_MOT_{p}", L.Y_SHUNT - 4.5, L.Y_SHUNT - 1.0), ("GND", L.Y_SHUNT + 4.0, L.Y_SHUNT + 11.2)):
             there = [v for v in VIAS if v.GetNetname() == net and abs(mm(v.GetPosition().x) - x) < 5.0 and y0 <= mm(v.GetPosition().y) <= y1]
-            report(len(there) >= 14, f"motor {n} phase {p}: {len(there)} vias carry {net} between front and back there, {I_PHASE / max(len(there), 1):.1f} A each at {I_PHASE:.0f} A "
+            report(len(there) >= 14, f"motor {n} phase {p}: {len(there)} vias carry {net} in this group, {I_PHASE / max(len(there), 1):.1f} A mean assuming equal sharing at {I_PHASE:.0f} A "
                    f"({I_PHASE ** 2 * r_via / max(len(there), 1):.2f} W in all); 14 at least asked (the channel board's count; a design decision)")
 print("        Not covered here: the heat vias under each MOSFET's tab (counted by the channel board's own check for the same footprint and pattern), the MOSFETs' and")
 print("        shunts' own heat (sim/15_limits and ../channel/thermal.py), and that the back of the board really is pressed on a frame through a pad: every rise above assumes it.")
