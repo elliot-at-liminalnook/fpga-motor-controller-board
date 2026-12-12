@@ -10,7 +10,7 @@ Written before the fixes (the project's rule: a failure seen becomes a case that
 FAIL on the RTL of the baseline commit; the output of that run is quoted in the commit message.
 
 Terms. A "period" is one PWM period, 50 us (1,800 clocks at 36 MHz); channel_core acts once a period. Currents are
-Q15 of 165 A (amps(a) below): 70 A = 13,903. The state is 0 OFF, 1 RUN, 2 RAMP (stopping). "No motor": every
+Q15 of 165 A (amps(a) below): 70 A = 13,902. The state is 0 OFF, 1 RUN, 2 RAMP (stopping). "No motor": every
 phase reads zero current whatever the bridge does (a motor unplugged, phase leads open, a dead bridge). "Perfect
 motor": the currents read are exactly the loop's own targets. The encoder is a stand-in moved at a set rate.
 
@@ -44,13 +44,13 @@ def amps(a):
 
 
 KP, KI = 2335, 2277                 # the current loop's gains of lessons 14 and 15
-I_MAX = amps(70)                    # register 32 after reset: 13,903
+I_MAX = amps(70)                    # standalone fixture writes 13,902, above the Rev A ceiling
 WAKE, ZERO = 24, 40                 # channel_core.v: periods of wake hold, then of zero measurement (ZERO_SKIP 8 + 32)
 RAMP_STEP, TIMEOUT = 60, 200
 N_LONG = 40000                      # channel_core.v (new): 2 s of periods, the most a brake-first hold or a stall may last
 I_STILL = 4096                      # channel_core.v (new): bits 15:12 of iq_ref not all alike, 20.6 A
 FW_ROOM = 1024                      # channel_core.v (new): field weakening's floor is i_max - 1,024 (5.2 A), room to brake
-NEG_MAX = -I_MAX - 1                # a negative d current is held to ~i_max = -i_max - 1 (one step, 5 mA, over)
+NEG_MAX = -I_MAX                    # symmetric two's complement limit, no extra negative step
 
 START = f"""reset
 set kp {KP}
@@ -156,7 +156,7 @@ C_LATE_NOW = [None]
 @case("F4a", 4, "d-axis current asked (register 2) over the winding limit: held to i_max")
 def f4a():
     s = START + f"set amps 1\nset id_cmd {amps(-82.5)}\nset iq_cmd {amps(10)}\n" + go() + "per 100\nshow end\n"
-    # By hand: the d current is clipped to ~i_max = -13,903 (i_max is 13,902 here: amps(70)); then no torque
+    # By hand: the d current is clipped to -i_max = -13,902 (i_max is 13,902 here: amps(70)); then no torque
     # current is left (iq_lim = 0).
     def judge(out):
         e = sh(out, "end")
@@ -182,7 +182,7 @@ def f4b():
 def f4c():
     s = (START + f"set amps 1\nset ident_active 1\nset ident_id {amps(-100)}\nset ident_iq {amps(100)}\n" + go() + "per 100\nshow both\n"
          + f"set ident_id 0\nper 100\nshow q\n")
-    # By hand: ident_id = -100 A is clipped to -13,903, which leaves no torque current; with ident_id = 0 the torque
+    # By hand: ident_id = -100 A is clipped to -13,902, which leaves no torque current; with ident_id = 0 the torque
     # current is clipped to i_max, 13,902.
     def judge(out):
         b, q = sh(out, "both"), sh(out, "q")
