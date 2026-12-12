@@ -31,7 +31,7 @@ import tempfile
 HERE = pathlib.Path(__file__).resolve().parent
 FPGA = HERE.parent
 V = pathlib.Path.home() / ".local/opt/arch-verilator/usr"
-RTL = [HERE / "rtl" / f for f in ("dual_top.v", "channel_core.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v", "mul_dsp.v")] \
+RTL = [HERE / "rtl" / f for f in ("dual_top.v", "channel_core.v", "drv8353_cfg.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v", "mul_dsp.v")] \
     + [FPGA / "trial" / "rtl" / f for f in ("pwm3.v", "quad_enc.v", "safety.v")] + [FPGA / "can" / "can_fd.v"]
 FAULTS = {1: "one bit of the answer wrong", 2: "operands taken as unsigned", 3: "answers one clock late", 4: "the last answer added in"}
 PLACES = ["channel 1's own", "channel 1's current loop's", "channel 2's own", "channel 2's current loop's", "identify.v's (shared)"]
@@ -85,6 +85,7 @@ int main(int argc, char **argv) {
 }
 """
 WHOLE = r"""
+#include "driver_spi.hpp"
 #include "Vdual_top.h"
 #include "Vdual_top___024root.h"
 #include <cstdio>
@@ -112,6 +113,13 @@ int main(int argc, char **argv) {
             cs_was[n] = cs;
         }
         t.adc_miso_a = (first[0] ? 1 : 0) | (first[1] ? 2 : 0); t.adc_miso_b = t.adc_miso_a;
+        static DriverSpi drv[2];
+        t.adc_miso_a=0;
+        for (int n=0;n<2;n++) {
+            int k=1<<n;
+            t.adc_miso_a |= drv[n].tick(t.fpga_en & k, t.cs_drv_n & k, t.adc_sclk & k,
+                                        t.adc_mosi & k, t.adc_cs_n & k, first[n]) << n;
+        }
         t.sys_ok = (c < 3000 || c >= 6000);
         if (c == 9000) { CH(0, regs__DOT__clear_fault) = 1; CH(1, regs__DOT__clear_fault) = 1; }
         if (c > 9010) {                      // after the design's own reset (256 clocks): ask both channels to run
@@ -143,6 +151,7 @@ def verilate(d, name, top, files, main):
 
 with tempfile.TemporaryDirectory() as d:
     d = pathlib.Path(d)
+    (d / "driver_spi.hpp").write_bytes((HERE / "tests/driver_spi.hpp").read_bytes())
     (d / "sin1024.hex").write_bytes((FPGA / "trial" / "rtl" / "sin1024.hex").read_bytes())
 
     # -------------------------------------------------------------- 2. the wrapper alone

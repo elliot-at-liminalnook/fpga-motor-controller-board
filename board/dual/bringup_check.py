@@ -236,7 +236,11 @@ sys.path.insert(0, str(ROOT / "host"))
 from motorctl import registers as REG  # noqa: E402
 CLK = REG.CLK_HZ
 F_PWM, T_DEAD = CLK / (2 * HALF), DEAD / CLK
-DRV_WRITTEN = not re.search(r"assign\s+cs_drv_n\s*=\s*2'b11", top)
+sys.path.insert(0, str(ROOT / "fpga/dual"))
+from driver_settings import read_words
+driver_words = read_words()
+DRV_WRITTEN = driver_words == (0x400, 0x343, 0x243, 0x329, 0x2a3)
+
 SYS_OK_IN_FPGA = bool(re.search(r"\bsys_ok\b", top))
 core = (ROOT / "fpga/dual/rtl/channel_core.v").read_text()
 WAKE = int(re.search(r"parameter WAKE = (\d+)", core).group(1))
@@ -561,13 +565,10 @@ B["settings"] = table(["Setting", "Value", "Where it comes from"], [
 ])
 
 # ---- hazards
-drv_line = ("The FPGA writes the gate drivers' settings (`dual_top.v` no longer holds `cs_drv_n` high). THIS TABLE ROW WAS WRITTEN FOR THE OTHER CASE: read lesson 08 again before trusting it."
-            if DRV_WRITTEN else
-            f"**The FPGA does not write the gate drivers' settings** (`dual_top.v`: `assign cs_drv_n = 2'b11;`). Each driver runs at its reset values. Two consequences: "
-            f"(a) the gate that should stay off is lifted by up to {BUMP_V:.2f} V at each edge, which is over a worst-case MOSFET's lowest threshold from about {BUMP_HOT_C:.0f} °C; "
-            f"(b) by hand, switching off makes {V_PER_A:.2f} V of spike for each ampere on the assumed {STRAY_NH:.0f} nH, on a {FET_VDS:.0f} V MOSFET. "
-            f"That puts the ceiling at {ceiling_a(V_BENCH):.0f} A on {V_BENCH:.0f} V, {ceiling_a(E['battery_V']):.0f} A on {E['battery_V']} V and {ceiling_a(OV_HI):.0f} A at the over-voltage trip's highest, {OV_HI:.1f} V. "
-            f"Keep the board cool and under these until the FPGA writes the registers")
+drv_line = ("On every start, check registers 2 to 6 against 400, 343, 243, 329, 2A3 (hex). "
+            "Require readback before PWM. Bit 11 flags a mismatch or nFAULT. "
+            "Verify 300 mA source and sink settings, actual gate edges and no simultaneous conduction. "
+            "See fpga/dual/DRV8353.md. The gate driver cannot limit winding current on its own.")
 B["hazards"] = table(["Hazard", "The number", "Source"], [
     ["The bus capacitors hold charge after the supply is off. Nothing on the board is drawn to discharge them: the only sure path is the voltage dividers",
      f"{joules(V_BENCH):.2f} J at {V_BENCH:.0f} V, {joules(E['battery_V']):.2f} J at {E['battery_V']} V, {joules(OV_HI):.2f} J at {OV_HI:.1f} V. Dividers: {kohm(R_BLEED)}; with {C_BUS * 1e3:.2f} mF the voltage falls to 37 % every {TAU:.0f} s. "
@@ -589,7 +590,7 @@ B["hazards"] = table(["Hazard", "The number", "Source"], [
     ["No board fuse. A battery requires the qualified harness",
      f"Use current limiting on the bench. The candidate external {E['fuse_part']} is rated {E['fuse_A']:.0f} A. Require verified clearing for prospective faults up to {BATT_FUSE:.0f} A.",
      "BATTERY.md, Mersen battery fuse data p2, lesson 24"],
-    ["Gate drivers at their reset settings", drv_line, "lessons 02 and 08 on this board (`DUAL.md` in each); IPB027N10N5 p4"],
+    ["Loss of gate driver configuration", drv_line, "lessons 02 and 08 on this board (`DUAL.md` in each); IPB027N10N5 p4"],
     ["The bulk capacitors' ripple rating", f"checked for about {HELD_CAPS:.0f} A held in both motors at once, not the {IMAX_RESET:.0f} A the FPGA allows after reset", "`circuit.py` FPGA_MUST (lesson 09 on this board)"],
     ["The module can be plugged in turned half a turn", "5 V lands on other pins. Nothing electrical stops it", "`circuit.py`, block 2, NOT COVERED (a); OPEN"],
     ["The power-up state of the two trip latches is not defined", "TRIP may read high or low until the FPGA has clocked TRIP_RESET once", f"`circuit.py`: {ref(LATCH[1])}, {ref(LATCH[2])} have no power-on reset drawn. No reference: read from the circuit, not from a lesson"],
@@ -717,14 +718,14 @@ B["stage4"] = table(["#", "Measure", "Expect", "Source"], [
 
 # ---- stage 5: gate drive, no motor
 B["stage5"] = table(["#", "Probe", "Expect", "Band", "Source"], [
-    ["5.1", f"ENABLE of the driver, after `run`", "high", f"PWM starts {WAKE / F_PWM * 1e3:.1f} ms later ({WAKE} PWM periods; the driver needs {DRV_WAKE_MS:.0f} ms)", "`channel_core.v` WAKE; DRV8353 p12"],
+    ["5.1", "ENABLE on a valid start", "high", f"Hold PWM off for {WAKE} periods (about {WAKE/F_PWM*1e3:.1f} ms), 11 driver words and ADC initialization. Verify readback", "`channel_core.v`, `drv8353_cfg.v`, DRV8353 p18"],
     ["5.2", "DVDD", f"{DRV_DVDD[1]:.0f} V", f"{DRV_DVDD[0]} to {DRV_DVDD[2]} V", "DRV8353 p12"],
     ["5.3", "VGLS", f"{DRV_VGLS[1]} V", f"{DRV_VGLS[0]:.0f} to {DRV_VGLS[2]:.0f} V", "DRV8353 p12, VM at 15 V or more"],
     ["5.4", "INH and INL of one phase at their pull-down resistors (two probes)", f"{F_PWM / 1e3:.0f} kHz, each high about half the time, never both high", f"period {1 / F_PWM * 1e6:.0f} µs", "`dual_top.v`: HALF"],
     ["5.5", "the gap between INL falling and INH rising, and the other way", f"{T_DEAD * 1e9:.0f} ns", f"{DEAD} clocks of {1 / CLK * 1e9:.1f} ns; allow one clock either way for the two pins' own delays (an allowance)", "`dual_top.v`: DEAD"],
     ["5.6", "low-side gate (the MOSFET's gate lead) against ground", f"0 V and {DRV_VGSL[1]:.0f} V", f"{DRV_VGSL[0]} to {DRV_VGSL[2]} V; never over {FET_VGS:.0f} V", "DRV8353 p13; IPB027N10N5 p3"],
     ["5.7", "high-side gate minus the motor pad (two probes, both clips on ground, the scope subtracting)", f"0 V and {DRV_VGSH[1]} V", f"{DRV_VGSH[0]:.0f} to {DRV_VGSH[2]:.0f} V", "DRV8353 p13"],
-    ["5.8", "the two gates of one pair: time with both under the threshold", f"about {GAP_SIM:.0f} ns", f"from {GAP_SIM:.0f} ns (lesson 08's simulation, {GAP_HAND:.0f} ns by hand) to {T_DEAD * 1e9 + DRV_DEAD_RESET:.0f} ns if the driver's own {DRV_DEAD_RESET:.0f} ns adds, which its datasheet does not settle. Never both above {FET_VTH[0]} V", "lesson 08 on this board, finding 5; IPB027N10N5 p4"],
+    ["5.8", "both gates below threshold", "positive gap on every edge", "At 50.4 V and 76 A the reference simulation gives 279 ns (278 ns by hand). Check at the actual operating point. Reject overlap", "sim/08 dual.py, 300 mA gate setting"],
     ["5.9", "the motor pad", f"a square wave, 0 V to the bus, {F_PWM / 1e3:.0f} kHz", "", ""],
     ["5.10", "the rise in supply current when both channels run with no motor", f"about {I_PWM_RISE:.0f} mA or less", "several times that, or the supply in its limit: both MOSFETs of a pair are on together. Stop", f"two drivers awake ({DRV_AWAKE_MA[1]:.0f} mA each at most, DRV8353 p12), their gate charge ({QG_MA} mA each, lesson 02) and six phase nodes of {C_NODE_NF} nF charged {F_PWM / 1e3:.0f},000 times a second ({P_COSS:.2f} W)"],
     ["5.11", "nFAULT of each driver", "high", "", "a low means the driver reports a fault: read status"],
@@ -753,7 +754,7 @@ B["stage7"] = table(["Figure", "Tolerance against the motor's data sheet", "Sour
 B["stage8"] = table(["#", "Limit", "Figure", "Source"], [
     ["8.1", "hardware trip, test resistors removed, thresholds measured again", f"±{TRIP_NOM:.1f} A ({TRIP_LO:.1f} to {TRIP_HI:.1f} A)", "row 2.9"],
     ["8.2", "winding current (register 32)", f"{IMAX_RESET:.0f} A after reset; the most that held in simulation was {HELD_A:.0f} A with the rotor clamped", "lesson 15; `registers.py`"],
-    ["8.3", "current until the gate drivers' registers are written", "no limit from this row" if DRV_WRITTEN else f"{ceiling_a(E['battery_V']):.0f} A on {E['battery_V']} V, by hand on an assumed {STRAY_NH:.0f} nH. Replace it with stage 6.8's measurement", "the hazards table"],
+    ["8.3", "PWM before driver readback", "prohibited, including after a trip", "Stage 5 and DRV8353.md"],
     ["8.4", "current held in both motors at once", f"about {HELD_CAPS:.0f} A", "`circuit.py` FPGA_MUST: the bulk capacitors' ripple rating"],
     ["8.5", "battery current, drawing (register 30)", f"combined under {E['bus_cont_A']:.0f} A sustained and {E['bus_peak_A']:.0f} A transient; one channel at 60 A at its corner takes {E['corner_one_A']:.0f} A, two take {E['corner_both_A']:.0f} A", "`circuit.py` ENTRY (lesson 15)"],
     ["8.6", "battery current, charging (register 31)", f"0 after reset, which is NO limit. Braking at 60 A from top speed returns up to {REGEN_A:.0f} A", "lesson 15; `registers.py`"],

@@ -1,3 +1,4 @@
+#include "driver_spi.hpp"
 // The main loop of test_tang25k_top.py: tang25k_top.v with the REAL dual_top.v under it, a stand-in PLL whose two
 // outputs this file writes (tang25k_top_plla.v), and stand-ins for what the board answers with:
 //   the converters   every reading is code 0x800, "zero current" (the first bit of each 12-bit frame is 1, the rest 0)
@@ -105,7 +106,14 @@ static void converters() {                    // after every look: what the conv
     if (!noise) {
         int m = 0;
         for (int n = 0; n < 2; n++) { bool cs = !((top->adc_cs_n_driven >> n) & 1) || ((top->adc_cs_n >> n) & 1); if (!cs && adc_edges[n] == 0) m |= 1 << n; }
-        top->adc_miso_a = m; top->adc_miso_b = m;
+        static DriverSpi drv[2];
+        top->adc_miso_a = 0; top->adc_miso_b = m;
+        for (int n=0;n<2;n++) {
+            int k=1<<n;
+            bool cs = !(top->cs_drv_n_driven & k) || (top->cs_drv_n & k);
+            bool bit = drv[n].tick(top->fpga_en & k, cs, top->adc_sclk & k, top->adc_mosi & k, top->adc_cs_n & k, m & k);
+            top->adc_miso_a |= bit<<n;
+        }
     }
 }
 struct Frame { int ch, addr, value; std::string bits; };

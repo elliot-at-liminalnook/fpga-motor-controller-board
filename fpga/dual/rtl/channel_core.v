@@ -76,7 +76,7 @@ module channel_core #(
     output wire [2:0] inh, inl,
     output wire       fpga_en,
     input  wire       nfault,
-    output wire adc_sclk, adc_cs_n, adc_mosi,
+    output wire adc_sclk, adc_cs_n, adc_mosi, cs_drv_n,
     input  wire adc_miso_a, adc_miso_b,
     input  wire enc_a, enc_b, enc_z,
     input  wire trip, stop_fault,
@@ -344,13 +344,16 @@ module channel_core #(
     reg [5:0] waking;
     reg [3:0] pulse;
     // The shared stop_guard checks the physical stop input and blocks stale requests.
-    // FINDINGS 9 AND 10 (drv8353_cfg.v, another piece of work): its "the driver's registers are written and read
-    // back" goes in drv_ok, which a start waits for; the driver loses its registers in every sleep (SLVSDY6A p53),
-    // that is after every OFF, so it must be redone before each start. Status bits are all in use (0 to 14, and 15
-    // kept for the stop line), so a failed read-back (fpga/dual/DRV8353.md's drv_bad) is meant to share bit 11 with
-    // nFAULT: both say "the gate driver". OR it into fault_drv's set line, and replace this drv_ok with that block's.
+    // Wake with all six PWM pins low. Transfer SPI ownership only at the end of an
+    // ADC burst. Register contents are lost on sleep, so repeat after every stop.
     wire line_ok = !stop_fault;
-    wire drv_ok = 1'b1;
+    reg drv_go;
+    wire drv_ok, drv_busy, drv_bad, drv_clk, drv_data, link_clk, link_data;
+    drv8353_cfg cfg (.clk(clk), .rst(rst), .go(drv_go), .miso(adc_miso_a),
+        .sclk(drv_clk), .cs_n(cs_drv_n), .mosi(drv_data), .busy(drv_busy),
+        .ok(drv_ok), .fail(drv_bad), .rd_data(), .rd_addr(), .rd_valid());
+    assign adc_sclk = drv_clk | link_clk;
+    assign adc_mosi = drv_data | link_data;
     assign halt = fault_drv || fault_brake || fault_still || encoder_bad || !line_ok || t2 || tripped;
     // A stop's brake held, or the current asked for with the sensor still: either may last N_LONG periods (above)
     wire brake_hold = stopping && fast;
@@ -358,10 +361,10 @@ module channel_core #(
     always @(posedge clk) begin
         nf1 <= nfault; nf2 <= nf1; t1 <= trip; t2 <= t1;
         if (rst) begin
-            tripped <= 1'b0; booted <= 1'b0; pulse <= 0; awake <= 1'b0; waking <= 0;
+            tripped <= 1'b0; booted <= 1'b0; drv_go <= 1'b0; pulse <= 0; awake <= 1'b0; waking <= 0;
             fault_drv <= 1'b0; fault_brake <= 1'b0; fault_still <= 1'b0; held <= 0;
         end else begin
-            if (run && awake && !nf2) fault_drv <= 1'b1;
+            if (run && (drv_bad || ((drv_go || awake) && !nf2))) fault_drv <= 1'b1;
             if (!run) held <= 0;
             else if (adc_done) begin
                 if (!(brake_hold || stall)) held <= 0;
@@ -371,8 +374,13 @@ module channel_core #(
                 end
             end
             if (clear_fault && state == 2'd0) begin fault_drv <= 1'b0; fault_brake <= 1'b0; fault_still <= 1'b0; end
-            if (!run) begin awake <= 1'b0; waking <= 0; end
-            else if (adc_done && !awake) begin waking <= waking + 1'b1; if (waking == WAKE - 1) awake <= 1'b1; end
+            if (!run || halt) begin awake <= 1'b0; waking <= 0; drv_go <= 1'b0; end
+            else if (drv_go) begin
+                if (drv_ok && adc_ready && nf2) awake <= 1'b1;
+            end else if (adc_done) begin
+                waking <= waking + 1'b1;
+                if (waking == WAKE - 1) drv_go <= 1'b1;
+            end
             if (pulse != 0) pulse <= pulse - 1'b1;
             if (!booted) begin booted <= 1'b1; pulse <= 4'd8; end            // clock the board's latch once after reset
             if (t2 && run) tripped <= 1'b1;
@@ -397,7 +405,7 @@ module channel_core #(
 
     pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START)) pwm (.clk(clk), .rst(rst), .run(run && awake && !halt), .cmp_a(cmp_a), .cmp_b(cmp_b),
         .cmp_c(cmp_c), .inh(inh), .inl(inl), .sample(sample), .valley(valley));
-    ads7038_link adc (.clk(clk), .rst(rst), .sample(sample_late), .filt(aux[1:0]), .sclk(adc_sclk), .cs_n(adc_cs_n), .mosi(adc_mosi),
+    ads7038_link adc (.clk(clk), .rst(rst || drv_busy), .sample(sample_late), .filt(aux[1:0]), .sclk(link_clk), .cs_n(adc_cs_n), .mosi(link_data),
         .miso_a(adc_miso_a), .miso_b(adc_miso_b), .da(d0), .db(d1), .dc(d2), .vbus(vbus), .done(adc_fresh), .period(adc_done), .ready(adc_ready));
     encoder_guard enc (.clk(clk), .rst(rst), .clear(clear_fault && state == 2'd0),
         .a(enc_a), .b(enc_b), .z(enc_z), .count(count), .index_seen(z_seen), .fault(encoder_bad));
@@ -406,7 +414,7 @@ module channel_core #(
         .target(target), .limit(iq_cmd), .g1(g1), .g2(g2), .iq_out(iq_want), .position(position), .speed(speed));
     safety #(.TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) safe (.clk(clk), .rst(rst),
         .tick(adc_done), .heartbeat(heartbeat), .fast(fast), .halt(halt), .logic_present(1'b1),
-        .run_req(run_req && (nf2 || run) && !t2 && !tripped && adc_ready && mul_ok && !halt && drv_ok),
+        .run_req(run_req && (nf2 || run) && !t2 && !tripped && (adc_ready || (run && !awake)) && mul_ok && !halt),
         .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(id_total), .iq_cmd(iq_paced), .id_ref(id_ref),
         .iq_ref(iq_ref), .state(state), .run(run), .fault_over(fault_over), .fault_link(fault_link), .fault_sense(fault_sense));
     reg go;

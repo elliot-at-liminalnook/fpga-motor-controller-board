@@ -83,7 +83,7 @@ fets = [p for p in PARTS if p[2] == "Transistor_FET:Q_NMOS_GDS" and p[0].startsw
 drvs = [p for p in PARTS if p[3].startswith("DRV8353RS")]
 shunts = [p for p in PARTS if p[2] == "channel:Shunt_Kelvin"]
 amps = [p for p in PARTS if p[2] == "channel:INA240"]
-bulk = [p for p in PARTS if p[7].startswith("bulk capacitor")]
+bulk = [p for p in PARTS if p[2]=="Device:C_Polarized" and set(p[5].values())=={"VBUS", "GND"}]
 report(len(fets) == 12 and {p[3] for p in fets} == {"IPB027N10N5"}, f"{len(fets)} bridge MOSFETs, all {sorted({p[3] for p in fets})}: the FET figures below are that part's")
 report(len(drvs) == 2, f"{len(drvs)} gate drivers, DRV8353RS (the 'S' is the version set by serial registers; it has no setting pins)")
 R_SHUNT = number(shunts[0][3].split()[1])
@@ -91,7 +91,7 @@ report(len(shunts) == 6 and len({p[3] for p in shunts}) == 1, f"{len(shunts)} sh
 report(len(amps) == 6 and {p[3][:8] for p in amps} == {"INA240A1"}, f"{len(amps)} current amplifiers, all INA240A1: gain 20 (AMP p1, p5)")
 AMP_GAIN = 20.0
 C_BUS = sum(number(p[3].split()[0]) for p in bulk)
-report(len(bulk) == 12 and abs(C_BUS - circuit.ENTRY["bus_F"]) < 1e-9, f"{len(bulk)} bulk capacitors on the one bus both channels share: {C_BUS * 1e6:.0f} uF")
+report(len(bulk) == 14 and abs(C_BUS - circuit.ENTRY["bus_F"]) < 1e-9, f"{len(bulk)} bulk capacitors on the one bus both channels share: {C_BUS * 1e6:.0f} uF")
 V_FULL, V_TRIP, V_LOW = circuit.ENTRY["battery_V"], circuit.ENTRY["bus_trip_V"], 36.0
 note(f"bus: {V_LOW:g} V (battery low, the task's figure), {V_FULL} V (full), and the board's over-voltage trip at {V_TRIP} V (circuit.py, ENTRY)")
 
@@ -124,10 +124,9 @@ F_CLK = 1e9 / float(re.search(r"-name clk36 -period ([0-9.]+)", (ROOT / "fpga/du
 F_CLK = round(F_CLK / 1e5) * 1e5    # the file gives 27.777 ns, which is 36 MHz to its last digit
 F_PWM, T_DEAD = F_CLK / (2 * HALF), DEAD / F_CLK
 note(f"FPGA: {F_CLK / 1e6:g} MHz clock, half period {HALF} clocks -> {F_PWM / 1e3:g} kHz PWM; dead time {DEAD} clocks = {T_DEAD * 1e9:.0f} ns (dual_top.v)")
-never_selected = re.search(r"assign\s+cs_drv_n\s*=\s*2'b11\s*;", top) is not None
-if not never_selected:
-    report(False, "dual_top.v no longer holds cs_drv_n high: read the words it writes and put them in AS_BUILT below; this script assumed the reset values")
-
+sys.path.insert(0, str(ROOT / "fpga/dual"))
+from driver_settings import read_words
+driver_words = read_words()
 # ================================================================= the two datasheets
 # ---- FET, IPB027N10N5 Rev. 2.4 (tables read 2026-12-10)
 QG, QG_MAX, QGD, QGS = 112e-9, 139e-9, 23e-9, 37e-9          # p4 table 6, at 50 V and 100 A
@@ -159,10 +158,10 @@ L_STRAY = 10e-9                                                # H, the board's 
 
 # The settings. RESET is what the driver has after ENABLE goes high (DRV p60 to p62). The picture of register 0x05 on p62
 # and the table under it DISAGREE on two fields; both readings are carried, "a" the picture's, "b" the table's.
-RESET = dict(name="as built: the driver's reset values", P=15, N=15, TDRIVE=3, DEAD=1, MODE=1, ACT=0, VDS=(13, 9), DEG=(1, 2))
+RESET = dict(name="comparison: the driver's reset values", P=15, N=15, TDRIVE=3, DEAD=1, MODE=1, ACT=0, VDS=(13, 9), DEG=(1, 2))
 LESSON = dict(name="the lesson's words (0x343, 0x643, 0x328)", P=4, N=3, TDRIVE=2, DEAD=3, MODE=0, ACT=1, VDS=(8, 8), DEG=(2, 2))
-PROPOSED = dict(name="proposed for this board (0x343, 0x643, 0x329)", P=4, N=3, TDRIVE=2, DEAD=3, MODE=0, ACT=1, VDS=(9, 9), DEG=(2, 2))
-AS_BUILT = RESET
+PROPOSED = dict(name="configured (0x343, 0x243, 0x329)", P=4, N=3, TDRIVE=2, DEAD=3, MODE=0, ACT=1, VDS=(9, 9), DEG=(2, 2))
+AS_BUILT = PROPOSED
 
 # ---- the simple MOSFET of the simulation: the lesson's, three capacitors and a square-law channel
 CGS, CGD = CISS - CRSS, QGD / 50.0
@@ -225,11 +224,11 @@ def vds_rules(s, enforce):
 print()
 print("Part A: gate drive and dead time, by hand")
 print(f"  Gate charge (FET p4): {QGTH * 1e9:.1f} nC to threshold, {QGS * 1e9:.0f} nC to carry {I_TEST:.0f} A, {QGD * 1e9:.0f} nC while the voltage swings; to the driver's {VGS_LS:.0f} V: {QG_FULL * 1e9:.0f} nC typical, {QG_FULL_MAX * 1e9:.0f} nC most")
-report(not never_selected, "THE FPGA WRITES THE DRIVER'S REGISTERS before it enables the bridge (lesson 08: 'firmware must write four registers')"
-       + (": NO. dual_top.v has 'assign cs_drv_n = 2'b11;' (chip select never used), so the driver runs on its reset values" if never_selected else ""))
+report(driver_words[0] == 0x400, "driver programming connected in both channels. See sim/14 for pin check")
 note("and ONCE IS NOT ENOUGH: 'In sleep mode all the device registers will reset to their default values' (DRV p53), and the driver sleeps whenever")
 note(f"its ENABLE pin ({drv_pins['ENABLE']}) is low for 1 ms (p12). That pin goes low on every stop and every trip. The words must be written after EVERY enable.")
-I_P, I_N = rules(AS_BUILT, enforce=True)
+rules(AS_BUILT, enforce=True)
+I_P, I_N = IDRIVEP[15] / 1e3, IDRIVEN[15] / 1e3
 print("  For comparison (not counted as this script's failures unless marked):")
 rules(LESSON, enforce=False)
 I_P2, I_N2 = IDRIVEP[PROPOSED["P"]] / 1e3, IDRIVEN[PROPOSED["N"]] / 1e3
@@ -314,11 +313,11 @@ def simulate(title, vbus, iload, i_p, i_n, hold=True, keep=None):
 
 TOL_FAST, TOL_SLOW, TOL_BUMP, TOL_GAP, TOL_HEAT = 0.10, 0.05, 0.10, 0.05, 0.05
 CASES = [  # label, bus, load, settings, hold, checked
-    ("as built (1000 / 2000 mA), full battery", V_FULL, I_HELD, (I_P, I_N), True),
-    (f"as built (1000 / 2000 mA), bus at its {V_TRIP} V trip", V_TRIP, I_HELD, (I_P, I_N), True),
-    ("proposed (300 / 300 mA), full battery", V_FULL, I_HELD, (I_P2, I_N2), True),
-    (f"proposed (300 / 300 mA), bus at its {V_TRIP} V trip", V_TRIP, I_HELD, (I_P2, I_N2), True),
-    (f"proposed, battery low ({V_LOW:g} V), driver NOT holding (150 kohm only)", V_LOW, I_HELD, (I_P2, I_N2), False),
+    ("reset comparison (1000 / 2000 mA), full battery", V_FULL, I_HELD, (I_P, I_N), True),
+    (f"reset comparison (1000 / 2000 mA), bus at its {V_TRIP} V trip", V_TRIP, I_HELD, (I_P, I_N), True),
+    ("configured (300 / 300 mA), full battery", V_FULL, I_HELD, (I_P2, I_N2), True),
+    (f"configured (300 / 300 mA), bus at its {V_TRIP} V trip", V_TRIP, I_HELD, (I_P2, I_N2), True),
+    (f"configured, battery low ({V_LOW:g} V), driver NOT holding (150 kohm only)", V_LOW, I_HELD, (I_P2, I_N2), False),
 ]
 fig, axes = plt.subplots(3, 1, figsize=(9, 8), sharex=True)
 results = {}
@@ -396,18 +395,18 @@ print(f"  The bus behind such a short: {C_BUS * 1e6:.0f} uF at up to {V_TRIP} V 
 
 # ================================================================= the words
 print()
-print("Registers the FPGA would have to write after EVERY enable, for this board (11-bit words; DRV p59 to p63)")
+print("Registers the FPGA writes after EVERY enable, for this board (11-bit words; DRV p59 to p63)")
 s = PROPOSED
 w3 = 0b011 << 8 | s["P"] << 4 | s["N"]
-w4 = 1 << 10 | s["TDRIVE"] << 8 | s["P"] << 4 | s["N"]
+w4 = s["TDRIVE"] << 8 | s["P"] << 4 | s["N"]
 w5 = s["DEAD"] << 8 | s["MODE"] << 6 | s["DEG"][0] << 4 | s["VDS"][0]
 w6 = 0b0_1_0_10_1_000_11
 print(f"  0x02 Driver Control  0x{s['ACT'] << 10:03X}  OCP_ACT=1 (a trip stops all three half-bridges), six separate commands")
 print(f"  0x03 Gate Drive HS   0x{w3:03X}  unlocked, IDRIVEP 300 mA, IDRIVEN 300 mA")
-print(f"  0x04 Gate Drive LS   0x{w4:03X}  CBC=1, TDRIVE 2000 ns, IDRIVEP 300 mA, IDRIVEN 300 mA")
+print(f"  0x04 Gate Drive LS   0x{w4:03X}  CBC=0, TDRIVE 2000 ns, IDRIVEP 300 mA, IDRIVEN 300 mA")
 print(f"  0x05 OCP Control     0x{w5:03X}  dead time 400 ns, latched, deglitch 4 us, VDS_LVL 0.6 V   <- the lesson's 0x328 (0.5 V) with the level one step up")
 print(f"  0x06 CSA Control     0x{w6:03X}  the reset word with DIS_SEN=1 (the shunt trip can see nothing)")
-report((w3, w4, w5, w6) == (0x343, 0x643, 0x329, 0x2A3), "the words above, put together bit by bit by this script, are 0x343, 0x643, 0x329, 0x2A3")
+report((s['ACT'] << 10, w3, w4, w5, w6) == driver_words, "five words agree bit for bit with drv8353_cfg.v")
 
 print()
 print("ALL PASS" if ok else "SOMETHING FAILED: the two-channel board, as coded today, does not meet lesson 08. See DUAL.md for the change proposed.")

@@ -54,7 +54,7 @@ circuit = make_cst.circuit
 
 TOP = HERE / "rtl" / "tang25k_top.v"
 DUAL = HERE / "rtl" / "dual_top.v"
-OTHERS = [HERE / "rtl" / f for f in ("channel_core.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v", "mul_dsp.v")] \
+OTHERS = [HERE / "rtl" / f for f in ("channel_core.v", "drv8353_cfg.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v", "mul_dsp.v")] \
     + [FPGA / "trial" / "rtl" / f for f in ("pwm3.v", "quad_enc.v", "safety.v")] + [FPGA / "can" / "can_fd.v"]
 LUTS = 23040
 # Gowin DS1103-1.1.1E, table 3-37 (GW5A-25), p71 and p72 of 87, MHz. Lock time in ms.

@@ -21,7 +21,7 @@ HALF = 900
 T_PWM = 2 * HALF / CLK
 FS_I = 165.0                      # A at the converter's full scale: 1.65 V / (gain 20 x 0.5 mohm)
 CPR = 8192
-RTL = [ROOT / "fpga" / "dual" / "rtl" / f for f in ("dual_top.v", "channel_core.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v", "mul_dsp.v")] + \
+RTL = [ROOT / "fpga" / "dual" / "rtl" / f for f in ("dual_top.v", "channel_core.v", "drv8353_cfg.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v", "mul_dsp.v")] + \
       [ROOT / "fpga" / "trial" / "rtl" / f for f in ("pwm3.v", "quad_enc.v", "safety.v")] + [ROOT / "fpga" / "can" / "can_fd.v"]
 
 
@@ -48,7 +48,7 @@ def build(quiet=True):
     if made.returncode != 0:
         raise SystemExit(made.stderr)
     cmd, env = verilator()
-    run = subprocess.run(cmd + ["--cc", "--exe", "--build", "-j", "8", "-O3", "--public-flat-rw", "-Wno-fatal", "--top-module", "dual_top",
+    run = subprocess.run(cmd + ["--cc", "--exe", "--build", "-j", os.environ.get("PYTHON_CPU_COUNT", "8"), "-O3", "--public-flat-rw", "-Wno-fatal", "--top-module", "dual_top",
                                 "-Mdir", str(BUILD / "obj"), "-CFLAGS", f"-O3 -march=native -std=c++17 -I{BUILD}", "-o", str(BUILD / "sim")]
                          + [str(f) for f in RTL] + [str(HERE / "sim.cpp")], capture_output=True, text=True, env={**os.environ, **env})
     if run.returncode != 0:

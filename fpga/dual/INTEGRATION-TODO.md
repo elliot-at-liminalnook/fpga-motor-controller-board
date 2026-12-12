@@ -1,8 +1,9 @@
-# FPGA integration items (final helper, after merging the three audit-fix worktrees)
-- drv8353_cfg.v: hunks in fpga/dual/DRV8353.md section 6; sim.cpp driver SPI model; fit.py, build.py, rig.py, Makefile test
-- sys_ok input (J1 pin 18, ball G8, SYS_OK_R): low = stop, needs new run command; also makes drv8353_cfg redo (ENABLE may have been low)
+# Remaining FPGA integration
+
+See [driver settings](DRV8353.md) for per-start programming and the stop guard.
+
 - speed bound: back-EMF line-line peak <= 58 V (sqrt3 * flux * w_e); lesson 15 motor 15,660 rpm; derive from identified flux
-- held-current fold-back: ~35 A in both motors (bulk capacitor ripple, sim/09_bus_capacitors/DUAL.md) or time limit
+- held-current fold-back: 30 A in both motors (bulk capacitor ripple, sim/09_bus_capacitors/DUAL.md) or time limit
 - over-temperature: read M<n>_TEMP_FET (converter 1 AIN4) and motor thermistor (converter 2 AIN3); full scale = cable out
 - SAMPLE_LAG second value for the slow filter (aux[0]), ~292 clocks (lesson 03)
 - minimum pulse width: one-clock pulses reach the pins (rtl-pwm3_deadtime); clamp compare away from 0/HALF edges

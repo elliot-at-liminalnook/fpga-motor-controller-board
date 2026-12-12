@@ -444,7 +444,7 @@ def main():
     work = pathlib.Path(a.work)
     work.mkdir(parents=True, exist_ok=True)
     dual, trial = fpga / "dual" / "rtl", fpga / "trial" / "rtl"
-    files = [dual / f for f in ("channel_core.v", "ads7038_link.v", "motion.v", "foc_core2.v", "mul_dsp.v")] + [trial / f for f in ("pwm3.v", "quad_enc.v", "safety.v")]
+    files = [dual / f for f in ("channel_core.v", "drv8353_cfg.v", "ads7038_link.v", "motion.v", "foc_core2.v", "mul_dsp.v")] + [trial / f for f in ("pwm3.v", "quad_enc.v", "safety.v")]
     shutil.copy(trial / "sin1024.hex", work / "sin1024.hex")
     core_text, motion_text = (dual / "channel_core.v").read_text(), (dual / "motion.v").read_text()
     defines = (["HAS_ITEST"] if re.search(r"\bident_i_test\b", core_text) else [])

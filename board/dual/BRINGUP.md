@@ -53,7 +53,6 @@ Read this first. Some stages cannot be done as the project stands.
 | Stage | What stands in the way today | Source |
 |---|---|---|
 | Stage 4 | no open-source tool has been chosen to load the FPGA, and no programmer | `fpga/dual/README.md`, "Loading. NOT DONE". Ask the owner before installing one |
-| Stage 8 | the FPGA does not write the gate drivers' registers: no more than 30 A on the battery, and a cool board | lessons 02 and 08 on this board |
 | All | Verify fixture clearance and measurement loading before use | See TEST-POINTS.md |
 <!-- END blocked -->
 
@@ -69,7 +68,7 @@ Each row is a number from the project, with where it is written.
 | Connecting a live, stiff supply rings the bus above its parts' rating. A bench supply with a large output capacitor is such a source | 82 V on the bus with half a metre of lead and a 2 mΩ source, against the 80 V of the gate drivers and bulk capacitors; about 764 A even with the assumed battery. Charge through 4.7 Ω ±5% with verified voltage match and timeout per BATTERY.md | lesson 12 on this board (`sim/12_power_on/DUAL.md`); `circuit.py` REQUIRED_OFF_BOARD |
 | Treat the supply as unable to receive charge. Calculate the worst case with both brake loads open. Require qualified external loads and cutoffs before rotation. | from 24 V the capacitors take 2.09 J before the over-voltage trip's lowest level, 59.1 V. A rotor of 1e-4 kg m² (lesson 14's assumption) holds that much at 1,900 rpm; the same motor can reach about 6,100 rpm on 24 V. The trip then switches the bridge off at 59.1 to 62.1 V and the bus STAYS there (see the first row). With a bridge off, a motor turned fast enough charges the bus by itself: the FPGA must keep the motor's own voltage, wire to wire, under 58 V | lessons 04 and 13 on this board; lesson 15 (top speed, scaled by the voltage); `circuit.py` FPGA_MUST and its over-voltage divider |
 | No board fuse. A battery requires the qualified harness | Use current limiting on the bench. The candidate external 10NH1GBAT80B is rated 80 A. Require verified clearing for prospective faults up to 10080 A. | BATTERY.md, Mersen battery fuse data p2, lesson 24 |
-| Gate drivers at their reset settings | **The FPGA does not write the gate drivers' settings** (`dual_top.v`: `assign cs_drv_n = 2'b11;`). Each driver runs at its reset values. Two consequences: (a) the gate that should stay off is lifted by up to 1.80 V at each edge, which is over a worst-case MOSFET's lowest threshold from about 87 °C; (b) by hand, switching off makes 1.67 V of spike for each ampere on the assumed 10 nH, on a 100 V MOSFET. That puts the ceiling at 46 A on 24 V, 30 A on 50.4 V and 23 A at the over-voltage trip's highest, 62.1 V. Keep the board cool and under these until the FPGA writes the registers | lessons 02 and 08 on this board (`DUAL.md` in each); IPB027N10N5 p4 |
+| Loss of gate driver configuration | On every start, check registers 2 to 6 against 400, 343, 243, 329, 2A3 (hex). Require readback before PWM. Bit 11 flags a mismatch or nFAULT. Verify 300 mA source and sink settings, actual gate edges and no simultaneous conduction. See fpga/dual/DRV8353.md. The gate driver cannot limit winding current on its own. | lessons 02 and 08 on this board (`DUAL.md` in each); IPB027N10N5 p4 |
 | The bulk capacitors' ripple rating | checked for about 30 A held in both motors at once, not the 60 A the FPGA allows after reset | `circuit.py` FPGA_MUST (lesson 09 on this board) |
 | The module can be plugged in turned half a turn | 5 V lands on other pins. Nothing electrical stops it | `circuit.py`, block 2, NOT COVERED (a); OPEN |
 | The power-up state of the two trip latches is not defined | TRIP may read high or low until the FPGA has clocked TRIP_RESET once | `circuit.py`: U20, U41 have no power-on reset drawn. No reference: read from the circuit, not from a lesson |
@@ -303,7 +302,7 @@ What every pin does:
 |---|---|---|---|
 | the 17 lines the board pulls down: six INH, six INL, two FPGA_EN, two TRIP_RESET, WDT_KICK | inputs with a weak pull-up. Each line sits at 0.22 V (the pull-up the manual says applies) and no higher than 0.60 V (the strongest in the data sheet); a gate reads low up to 0.8 V | driven low | PWM on INH/INL only after a run command; WDT_KICK a 20 kHz square wave |
 | SCLK, MOSI of each channel | pulled up weakly; nothing listens (chip selects high) | driven low | the converters' link |
-| CS_ADC, CS_DRV of each channel | high: the board's pull-ups and the FPGA's agree | not driven: the pull-ups hold them high | CS_ADC pulses; CS_DRV stays high (nothing is written to the drivers) |
+| CS_ADC, CS_DRV of each channel | high: the board's pull-ups and the FPGA's agree | not driven: the pull-ups hold them high | CS_ADC pulses; CS_DRV pulses after each enable |
 | CAN_TX | open: the isolator reads it as high, "bus left alone" | not driven: the same | CAN frames |
 | DONE (at its pull-up, R140) | low | high (Gowin UG987, pin table: high once the FPGA is configured) | high |
 | RUN, SYS_OK, ENABLE | SYS_OK low: no kicks, so the watchdog's output is low | low | With RAIL_OK high and kicks present, SYS_OK follows RUN. ENABLE requires a run command |
@@ -349,14 +348,14 @@ board's ground.
 <!-- BEGIN stage5 -->
 | # | Probe | Expect | Band | Source |
 |---|---|---|---|---|
-| 5.1 | ENABLE of the driver, after `run` | high | PWM starts 1.2 ms later (24 PWM periods; the driver needs 1 ms) | `channel_core.v` WAKE; DRV8353 p12 |
+| 5.1 | ENABLE on a valid start | high | Hold PWM off for 24 periods (about 1.2 ms), 11 driver words and ADC initialization. Verify readback | `channel_core.v`, `drv8353_cfg.v`, DRV8353 p18 |
 | 5.2 | DVDD | 5 V | 4.75 to 5.25 V | DRV8353 p12 |
 | 5.3 | VGLS | 14.5 V | 13 to 16 V | DRV8353 p12, VM at 15 V or more |
 | 5.4 | INH and INL of one phase at their pull-down resistors (two probes) | 20 kHz, each high about half the time, never both high | period 50 µs | `dual_top.v`: HALF |
 | 5.5 | the gap between INL falling and INH rising, and the other way | 417 ns | 15 clocks of 27.8 ns; allow one clock either way for the two pins' own delays (an allowance) | `dual_top.v`: DEAD |
 | 5.6 | low-side gate (the MOSFET's gate lead) against ground | 0 V and 11 V | 9.5 to 12.5 V; never over 20 V | DRV8353 p13; IPB027N10N5 p3 |
 | 5.7 | high-side gate minus the motor pad (two probes, both clips on ground, the scope subtracting) | 0 V and 10.5 V | 9 to 12 V | DRV8353 p13 |
-| 5.8 | the two gates of one pair: time with both under the threshold | about 409 ns | from 409 ns (lesson 08's simulation, 408 ns by hand) to 517 ns if the driver's own 100 ns adds, which its datasheet does not settle. Never both above 2.2 V | lesson 08 on this board, finding 5; IPB027N10N5 p4 |
+| 5.8 | both gates below threshold | positive gap on every edge | At 50.4 V and 76 A the reference simulation gives 279 ns (278 ns by hand). Check at the actual operating point. Reject overlap | sim/08 dual.py, 300 mA gate setting |
 | 5.9 | the motor pad | a square wave, 0 V to the bus, 20 kHz |  |  |
 | 5.10 | the rise in supply current when both channels run with no motor | about 69 mA or less | several times that, or the supply in its limit: both MOSFETs of a pair are on together. Stop | two drivers awake (17 mA each at most, DRV8353 p12), their gate charge (9.9 mA each, lesson 02) and six phase nodes of 5.22 nF charged 20,000 times a second (0.36 W) |
 | 5.11 | nFAULT of each driver | high |  | a low means the driver reports a fault: read status |
@@ -465,7 +464,7 @@ switch. Clamp the rotor for the current steps, as lesson 15 does.
 |---|---|---|---|
 | 8.1 | hardware trip, test resistors removed, thresholds measured again | ±80.2 A (75.7 to 84.7 A) | row 2.9 |
 | 8.2 | winding current (register 32) | 60 A after reset; the most that held in simulation was 76 A with the rotor clamped | lesson 15; `registers.py` |
-| 8.3 | current until the gate drivers' registers are written | 30 A on 50.4 V, by hand on an assumed 10 nH. Replace it with stage 6.8's measurement | the hazards table |
+| 8.3 | PWM before driver readback | prohibited, including after a trip | Stage 5 and DRV8353.md |
 | 8.4 | current held in both motors at once | about 30 A | `circuit.py` FPGA_MUST: the bulk capacitors' ripple rating |
 | 8.5 | battery current, drawing (register 30) | combined under 40 A sustained and 70 A transient; one channel at 60 A at its corner takes 47 A, two take 95 A | `circuit.py` ENTRY (lesson 15) |
 | 8.6 | battery current, charging (register 31) | 0 after reset, which is NO limit. Braking at 60 A from top speed returns up to 26 A | lesson 15; `registers.py` |

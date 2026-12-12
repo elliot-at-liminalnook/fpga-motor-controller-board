@@ -1,3 +1,4 @@
+#include "driver_spi.hpp"
 // The main loop for test_channel_core_props.py: channel_core.v, whole, with two things standing in for the board.
 //
 //   THE CONVERTERS. Two ADS7038 as ads7038_link.v talks to them: a frame is 12 clocks (a 24-clock frame is a
@@ -77,7 +78,8 @@ static void adc_react() {
         else if (a_bits == 24) writes++;
         adc_sample();
     }
-    t.adc_miso_a = (out_a >> 11) & 1; t.adc_miso_b = (out_b >> 11) & 1;
+    static DriverSpi drv;
+    t.adc_miso_a = drv.tick(t.fpga_en, t.cs_drv_n, t.adc_sclk, t.adc_mosi, t.adc_cs_n, (out_a >> 11) & 1); t.adc_miso_b = (out_b >> 11) & 1;
     a_prev_cs = cs; a_prev_sclk = sc;
 }
 

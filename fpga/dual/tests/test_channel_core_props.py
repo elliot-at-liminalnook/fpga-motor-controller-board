@@ -109,7 +109,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 REPO = HERE.parents[2]
 HARNESS = HERE / "channel_core_props_harness.cpp"
 V = pathlib.Path.home() / ".local/opt/arch-verilator/usr"
-DUAL = ["channel_core.v", "mul_dsp.v", "foc_core2.v", "motion.v", "ads7038_link.v"]
+DUAL = ["channel_core.v", "drv8353_cfg.v", "mul_dsp.v", "foc_core2.v", "motion.v", "ads7038_link.v"]
 TRIAL = ["pwm3.v", "quad_enc.v", "safety.v", "sin1024.hex"]
 
 PERIOD = 1800            # clocks in a PWM period (HALF = 900)

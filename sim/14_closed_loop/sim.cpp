@@ -37,6 +37,7 @@
 #endif
 #include "board_gen.hpp"
 #include <bitset>
+#include "../../fpga/dual/tests/driver_spi.hpp"
 
 static const double CLK = 36e6, H = 1.0 / CLK, PI = 3.14159265358979323846;
 
@@ -284,7 +285,7 @@ struct Board {
         combinational();
     }
     // ---- gate driver (DRV8353, six-command mode, its reset state). SLVSDY6A p30 table 1.
-    struct Drv { Sig en; int nfault; std::array<Sig, 6> in; std::array<int, 6> g; double awake; std::deque<std::array<char, 6>> line; std::array<int, 6> off_for; double low_for; };
+    struct Drv { Sig en; int nfault; std::array<Sig, 6> in; std::array<int, 6> g; double awake; std::deque<std::array<char, 6>> line; std::array<int, 6> off_for; double low_for; DriverSpi spi; int cs, sc, sdi, sdo, adc_cs; long early; };
     std::vector<Drv> drvs;
     // HOW LONG AFTER ENABLE GOES LOW THE GATES GO OFF. The datasheet gives one figure: "turnoff time, ENABLE = 0 V to device
     // sleep mode", 1 ms AT MOST (SLVSDY6A p12, tSLEEP), and a low pulse of 5 to 40 us is a fault reset, not a stop (p12,
@@ -292,10 +293,13 @@ struct Board {
     // rig's figure "drv_sleep". While it lasts the driver is taken to go on obeying its six commands (an ASSUMPTION:
     // the datasheet does not say what the gates do in that time).
     double drv_sleep = 0;
-    void drv(const std::string&, Sig en, const std::string& nfault, std::array<Sig, 6> in, std::array<std::string, 6> g) {
+    void drv(const std::string&, Sig en, const std::string& nfault, std::array<Sig, 6> in, std::array<std::string, 6> g, std::array<std::string,5> serial) {
         std::array<int, 6> gi; for (int k = 0; k < 6; k++) gi[k] = gnet(g[k]);
         drvs.push_back({en, dnet(nfault), in, gi, 0, std::deque<std::array<char, 6>>((size_t)std::lround(DRV_TPD / H), std::array<char, 6>{}), {}, 1.0});
         drvs.back().off_for.fill(1000);
+        auto& v=drvs.back();
+        v.cs=dnet(serial[0]); v.sc=dnet(serial[1]); v.sdi=dnet(serial[2]);
+        v.sdo=dnet(serial[3]); v.adc_cs=dnet(serial[4]);
     }
     void drivers() {
         int dead = (int)std::lround(DRV_DEAD / H);
@@ -305,9 +309,12 @@ struct Board {
             v.low_for = pin ? 0 : v.low_for + H;
             bool en = pin || v.low_for <= drv_sleep;
             v.awake = en ? v.awake + H : 0;
+            bool ready = en && v.awake >= DRV_WAKE;
+            d[v.sdo] = v.spi.tick(ready,d[v.cs],d[v.sc],d[v.sdi],d[v.adc_cs],d[v.sdo]);
             std::array<char, 6> want{};
             for (int p = 0; p < 3; p++) {
                 bool h = read(v.in[2 * p]), l = read(v.in[2 * p + 1]);
+                if (ready && !v.spi.checked && (h || l)) v.early++;
                 want[2 * p] = en && v.awake >= DRV_WAKE && h && !l;
                 want[2 * p + 1] = en && v.awake >= DRV_WAKE && l && !h;
             }
@@ -531,6 +538,11 @@ int main(int argc, char** argv) {
     }
     Vdual_top* top = new Vdual_top;
     int run_net = b.dnet("RUN"), sys_ok = b.dnet("SYS_OK");
+    // Module wrapper tri-states both chip selects through startup. Give the
+    // synchronous reset two clocks before exposing pins to the board.
+    top->hold = 1;
+    for (int edge=0;edge<4;edge++) { top->clk = edge&1; top->eval(); }
+    top->clk = 0; top->eval();
     top->hold = 0;
     int rail_ok = b.dnet("RAIL_OK");
     b.d[rail_ok] = 1;
@@ -578,6 +590,7 @@ int main(int argc, char** argv) {
             // ---- lesson 21 (sim/21_faults)
             else if (e.key == "supply_r") { b.s.res[supply_r].g = 1 / e.value; b.s.changed(); }          // the battery's and its lead's resistance; 1e6 = the lead open
             else if (e.key == "battery") { for (auto& s : b.s.src) if (s.a == b.s.node("BATT")) s.v = e.value; }
+            else if (e.key == "corrupt_drv1") b.drvs.at(0).spi.corrupt = (unsigned)e.value;
             else if (e.key == "kick_stuck") kick_stuck = e.value != 0;                                  // the watchdog's line stays as it is; the FPGA carries on
             else if (e.key == "mark") {                                                                 // write out, and start again, the largest figures since the last mark
                 fprintf(ev, "%.9f PEAK1 %.3f\n%.9f PEAK2 %.3f\n%.9f VBUS_MAX %.4f\n%.9f VBUS_MIN %.4f\n%.9f TVS_J %.6f\n%.9f TVS_PEAK %.4f\n", t, peak[0], t, peak[1], t, vmax, t, vmin, t, tvs_j, t, tvs_peak);
@@ -608,8 +621,8 @@ int main(int argc, char** argv) {
         b.logic();
         for (auto [src, pin] : b.logic_sources)
             b.s.src[src].v = b.d[pin] ? b.s.v(b.s.index.at("+3V3")) : 0;
-        b.drivers();
         b.converters();
+        b.drivers();
         b.analog_chips();
         b.motors_before();
         b.s.step();
@@ -730,6 +743,11 @@ int main(int argc, char** argv) {
     fprintf(sum, "clocks %ld\nunknowns %d\nswitches %zu\ndiodes %zu\npatterns %zu\nfactorings %ld\ndiode_resolves %ld\ndiode_stuck %ld\n", total, b.s.N, b.s.sw.size(), b.s.dio.size(), b.s.cache.size(), b.s.factorings, b.s.resolves, b.s.stuck);
     fprintf(sum, "frames %ld\nacks %ld\nshoot_through_clocks %ld\nkicks %ld\npeak1 %.3f\npeak2 %.3f\n", frames_played, acks, shoot, kicks, peak[0], peak[1]);
     fprintf(sum, "vbus_max %.4f\nvbus_min %.4f\ntvs_joules %.6f\ntvs_peak %.4f\ntvs_joules_all %.6f\n", vmax, vmin, tvs_j, tvs_peak, tvs_j_all);     // the first four: since the last "mark"
+    int ndrv=0;
+    for (auto& v : b.drvs) {
+        ++ndrv;
+        fprintf(sum,"drv_pass%d %u\ndrv_early%d %ld\ndrv_overlap%d %u\n", ndrv,v.spi.passes, ndrv,v.early, ndrv,v.spi.overlap);
+    }
     for (auto& a : b.adcs) fprintf(sum, "adc %s samples %ld writes %ld pin_cfg %d gpio_cfg %d drive %d gpo %d seq %d bad_outputs %ld\n", a.ref.c_str(), a.samples, a.writes, a.reg[5], a.reg[7], a.reg[9], a.reg[0xB], a.reg[0x10], a.bad_outputs);
 #define IDENT(n) fprintf(sum, "ident %d dv %d di %d tau %d moved %d dvq %d ds %d flags %d pairs %d offset %d dir %d kp %d ki %d kff %d vbus_code %d theta %.6f\n", n + 1, \
         (int)(int16_t)CH(n, ident_dv), (int)(int16_t)CH(n, ident_di), (int)CH(n, ident_tau), (int)(int32_t)CH(n, ident_moved), (int)(int16_t)CH(n, ident_dvq), (int)(int16_t)CH(n, ident_ds), \

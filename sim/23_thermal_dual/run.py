@@ -182,7 +182,10 @@ if m_half and m_dead and m_clk:
 else:
     F_PWM, T_DEAD = 20e3, 15 / 36e6
     report(False, "dual_top.v no longer gives HALF, DEAD and the clock where this script looks; 20 kHz and 417 ns are taken")
-writes_driver = "drv8353_cfg" in re.sub(r"//.*", "", top) and not re.search(r"assign cs_drv_n = 2'b11;", top)
+sys.path.insert(0, str(ROOT / "fpga/dual"))
+from driver_settings import read_words
+driver_words = read_words()
+writes_driver = driver_words[1:3] == (0x343, 0x243)
 I_GATE = I_GATE_CFG if writes_driver else I_GATE_RESET
 I_GATE_OTHER = I_GATE_RESET if writes_driver else I_GATE_CFG
 if writes_driver:
@@ -675,6 +678,75 @@ def still_others(amps):
     return sum(o.values())  # no battery current to speak of at a standstill, and no ripple to speak of in the capacitors
 
 
+class Modes:
+    """Independent closed form. Split the 12 paths into a four-node mean
+    (1/12 of the sink) and three nodes for each difference from the mean.
+    Differences sum to zero so they drive no heat into the common node."""
+    def __init__(self, r_sa):
+        g,h = 2/R_VIAS,1/R_PAD
+        k = np.array([[g,-g,0,0],[-g,2*g,-g,0],[0,-g,g+h,-h],[0,0,-h,h+1/(12*r_sa)]])
+        root = np.sqrt([C_PACKAGE,C_BOARD_TAB,C_ISLAND,C_SINK/12])
+        self.blocks = []
+        for n in (4,3):
+            r = root[:n]
+            a,v = np.linalg.eigh(k[:n,:n]/np.outer(r,r))
+            self.blocks.append((a,v/r[:,None],v*r[:,None]))
+
+    def step(self, w, other, t, initial):
+        # Temperatures relative to air. A scalar initial temperature means uniform soak.
+        m = np.mean(w)
+        avg, dev = ((np.full(4,initial-T_AIR), np.zeros((3,12))) if np.isscalar(initial) else initial)
+        def evolve(i,x,p):
+            a,u,v = self.blocks[i]
+            e = np.exp(-a*t)[:,None]
+            return u @ (e*(v.T@x) + (1-e)/a[:,None]*(u.T@p))
+        avg = evolve(0, avg[:,None], np.array([m,0,0,other/12])[:,None])[:,0]
+        dev = evolve(1, dev, np.array([w-m, np.zeros(12), np.zeros(12)]))
+        return float(max(T_AIR+avg[0]+dev[0]+w*THETA_JC)), (avg,dev)
+
+
+def local_step_time(w, other, r_sa):
+    model = Modes(r_sa)
+    def temp(t):
+        return model.step(w,other,t,T_SOAK)[0]
+    lo, hi = 0., 30.
+    if temp(lo)>=T_J_LIMIT:
+        return lo
+    assert temp(hi)>T_J_LIMIT
+    for _ in range(40):
+        mid=(lo+hi)/2
+        if temp(mid)<T_J_LIMIT: lo=mid
+        else: hi=mid
+    return hi
+
+
+print("Repeated stalled operation, 2 s at 60 A then 58 s at 30 A, 40 C ambient, 125 C on-resistance")
+for r_sa in SINK_RANGE:
+    model=Modes(r_sa)
+    base=still_watts(30.,I_GATE)
+    high=still_watts(60.,I_GATE)
+    so,ho=still_others(30.),still_others(60.)
+    start,initial=model.step(base,so,1e7,T_AIR)
+    hand=T_AIR+r_sa*(sum(base)+so)+max(base)*R_LOCAL
+    check(f"{r_sa} C/W, steady 30 A stall, mean plus differences vs sum",start,hand,TOL_STEADY,"C")
+    first,after=model.step(high,ho,2.,initial)
+    net=Network(R_PAD,r_sa,C_SINK)
+    t0=T_AIR+r_sa*(sum(base)+so)
+    nodes=np.r_[(t0+np.outer(base,[R_PAD+R_VIAS,R_PAD+R_VIAS/2,R_PAD])).ravel(),t0]
+    _,hot,_=net.run(lambda tj: high,ho,2.,t_start=nodes,dt=.005)
+    check(f"{r_sa} C/W, 2 s at 60 A from soaked 30 A stall, full network vs modes",hot[-1],first,TOL_TIME,"C")
+    peak=first
+    for _ in range(199):
+        low,initial=model.step(base,so,58.,after)
+        high_t,after=model.step(high,ho,2.,initial)
+        peak=max(peak,high_t,low)
+    note(f"{r_sa} C/W, stall, 30 A steady {start:.2f} C, first boost {first:.2f} C, 200-cycle worst endpoint {peak:.2f} C, final sink {T_AIR+after[0][3]:.2f} C")
+    if r_sa<=.25:
+        report(peak<125., "proposed sink meets modeled repeated boost junction limit")
+    elif peak>=125.:
+        still_open(f"{r_sa} C/W fails repeated stall test. Do not support this combination.")
+
+
 BURST = {}
 for tag, gate in (("as is", I_GATE), ("other", I_GATE_OTHER)):
     for case in ("turning", "held still"):
@@ -688,6 +760,11 @@ for tag, gate in (("as is", I_GATE), ("other", I_GATE_OTHER)):
             times, hot, _ = net.run(lambda t_j, w=watts: w, p_other, 30 * r_sa * C_SINK, t_start=T_SOAK, stop_at=T_J_LIMIT)
             sim = math.inf if hot[-1] < T_J_LIMIT else float(np.interp(T_J_LIMIT, hot[-2:], times[-2:])) if len(hot) > 1 else 0.0
             hand = burst_hand(watts.max(), watts.sum(), watts.sum() + p_other, R_LOCAL, r_sa, C_SINK)
+            if hand == 0. and sim > 0.:
+                # The long-time approximation omits tab heat storage. It incorrectly
+                # predicts an instantaneous trip at the configured gate currents.
+                hand = local_step_time(watts, p_other, r_sa)
+                check(f"70 A {case}, {tag}, {r_sa} C/W: first seconds vs modal solution", sim, hand, TOL_TIME, "s")
             BURST[tag, case, r_sa] = (sim, hand, watts.max(), watts.sum() + p_other)
             cells.append((r_sa, sim, hand))
         note(f"{case}, gate drive {gate[0]:g} A and {gate[1]:g} A ({tag}): hottest MOSFET {watts.max():.1f} W, board {watts.sum() + p_other:.0f} W: " + "; ".join(
@@ -789,7 +866,7 @@ for line in (
         f"b. On the back under each MOSFET: at least {ISLAND * 1e6:.0f} mm2 of copper on its tab's net, flat, with NO part, hole or silkscreen on it, for the pad to press on ({R_PAD:.2f} C/W through 0.5 mm of 3 W/m/K).",
         f"c. The pad and whatever presses on it: at most {PAD_THICK / PAD_K * 1e4:.2f} C cm2/W (thickness / conductivity), and it must insulate {V_TRIP:.0f} V and more: the islands are at battery and phase voltage.",
         "d. The twelve islands must lie in one plane with nothing taller on the back inside the sink's outline, and there must be screws near the two MOSFET blocks to press the board flat on it.",
-        f"e. The sink itself, to the air: {NEED['as is', 30.0]:.2f} C/W for 30 A on both channels all day, {NEED['as is', 60.0]:.2f} for 60 A, {NEED['as is', 70.0]:.2f} for 70 A (air {T_AIR:.0f} C, gate drive as it is). At 0.3 A gate drive: {NEED['other', 30.0]:.2f}, {NEED['other', 60.0]:.2f}, {NEED['other', 70.0]:.2f}.",
+        f"e. The sink itself, to the air: {NEED['as is', 30.0]:.2f} C/W for 30 A on both channels all day, {NEED['as is', 60.0]:.2f} for 60 A, {NEED['as is', 70.0]:.2f} for 70 A (air {T_AIR:.0f} C, gate drive as it is). At alternate gate drive: {NEED['other', 30.0]:.2f}, {NEED['other', 60.0]:.2f}, {NEED['other', 70.0]:.2f}.",
         f"f. Bare, the copper matters: each layer at least 70 % unbroken across the board is the middle case here. Bare, both channels hold about {BARE_LIMIT['as is', T_AIR][10.0, 0.7]:.0f} A ({BARE_LIMIT['as is', T_AIR][H_AIR[0], COVER[0]]:.0f} to {BARE_LIMIT['as is', T_AIR][H_AIR[-1], COVER[-1]]:.0f} A) in {T_AIR:.0f} C air.",
         f"g. The board under each gate driver under {drv_board_warn:.0f} C, under the 12 V regulator under {reg_board_limit:.0f} C: keep both off the MOSFETs' islands. The driver's centre pad needs its own holes to the ground layers (its {P_DRV:.1f} W leaves that way).",
 ):

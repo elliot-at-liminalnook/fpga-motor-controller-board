@@ -4,7 +4,7 @@
 // The pins are the nets of board/dual/circuit.py: M<n>_INH_A.., M<n>_FPGA_EN, M<n>_SCLK.., M<n>_TRIP, WDT_KICK.
 //
 // Each channel answers to its own CAN identifier (CAN_ID, CAN_ID + 16), with the registers of can_regs2.v.
-// NOT HERE YET: the gate driver's own serial settings (its reset values are used; chip select is held high), the
+// Each start reprograms the driver before enabling PWM. Still to integrate:
 // phase voltage and temperature readings, (clk is taken as 36 MHz: tang25k_top.v makes it from the module's 50 MHz).
 module dual_top #(
     parameter HALF = 900, parameter DEAD = 15, parameter TIMEOUT = 200, parameter RAMP_STEP = 60, parameter RAMP_MAX = 2000,
@@ -29,7 +29,6 @@ module dual_top #(
     wire [1:0] tx, done, clear_idle, blocked;
     stop_guard guard (.clk(clk), .rst(rst), .sys_ok(sys_ok), .clear_idle(clear_idle), .blocked(blocked));
     assign can_tx = &tx;                     // either may pull the bus low; they never answer the same frame
-    assign cs_drv_n = 2'b11;
     // ONE identify.v FOR BOTH CHANNELS (2026-12-09). One for each did not fit the FPGA (fpga/dual/fit.py). It works
     // on one motor at a time: a start for the other channel while it is busy is ignored (the host waits for the
     // first to finish). "sel" is the channel it works for; results are copied to that channel's registers.
@@ -101,7 +100,7 @@ module dual_top #(
         channel_core #(.PWM_START(n * (HALF / 2)), .HALF(HALF), .DEAD(DEAD), .TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) core (
             .clk(clk), .rst(rst), .inh(inh[3 * n +: 3]), .inl(inl[3 * n +: 3]), .fpga_en(fpga_en[n]), .nfault(nfault[n]),
             .adc_sclk(adc_sclk[n]), .adc_cs_n(adc_cs_n[n]), .adc_mosi(adc_mosi[n]), .adc_miso_a(adc_miso_a[n]),
-            .adc_miso_b(adc_miso_b[n]), .enc_a(enc_a[n]), .enc_b(enc_b[n]), .enc_z(enc_z[n]), .trip(trip[n]),
+            .cs_drv_n(cs_drv_n[n]), .adc_miso_b(adc_miso_b[n]), .enc_a(enc_a[n]), .enc_b(enc_b[n]), .enc_z(enc_z[n]), .trip(trip[n]),
             .trip_reset(trip_reset[n]), .stop_fault(blocked[n]), .run_req(run_req), .clear_fault(clear_idle[n]), .heartbeat(heartbeat),
             .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki), .target(target), .g1(g1), .g2(g2), .aux(aux),
             .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max), .i_test(i_test), .ident_i_test(ident_i_test),

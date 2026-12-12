@@ -1,3 +1,4 @@
+#include "driver_spi.hpp"
 // The main loop for test_protection_audit.py: channel_core.v, whole, with stand-ins for the board around it.
 //
 //   THE CONVERTERS. Two ADS7038 as ads7038_link.v talks to them (a 12-clock frame selects an input and reads the
@@ -60,7 +61,8 @@ static void adc_react() {
         if (a_sel == 0) t_ab = cyc; else if (t_ab >= 0) { cdelay = cyc - t_ab; t_ab = -1; }
         adc_sample();
     }
-    t.adc_miso_a = (out_a >> 11) & 1; t.adc_miso_b = (out_b >> 11) & 1;
+    static DriverSpi drv;
+    t.adc_miso_a = drv.tick(t.fpga_en, t.cs_drv_n, t.adc_sclk, t.adc_mosi, t.adc_cs_n, (out_a >> 11) & 1); t.adc_miso_b = (out_b >> 11) & 1;
     a_prev_cs = cs; a_prev_sclk = sc;
 }
 

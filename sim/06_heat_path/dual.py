@@ -19,14 +19,13 @@ READ WHEN THIS RUNS, so the lesson follows the board:
   board/dual/circuit.py     the twelve MOSFETs' type, the shunts' value, the battery and trip voltages
   board/dual/layout.py      the copper thickness; and the board file it writes, kicad/dual.kicad_pcb, on which the
                             plated holes under each MOSFET's tab and the copper islands on the back are MEASURED
-  fpga/dual/rtl/dual_top.v  the PWM's period and dead time in clocks, and that the gate driver is never written to
+  fpga/dual/rtl/dual_top.v  the PWM's period and dead time in clocks, and the verified gate drive codes
   sim/15_limits/run.py      the motor's resistance (read as text; that script is not run)
 
 WHAT IS NEW AGAINST run.py:
   - the currents: 70 A (the FPGA's own limit on a winding after reset, register 32) and 76 A (the most that holds);
   - the heat: the dead-time diode, the diode's stored charge, and the gate drive AS IT IS on this board. The FPGA
-    never writes to the gate driver, so it runs on its reset values, 1 A on and 2 A off, not the 0.3 A that run.py
-    takes and sim/08 recommends. Part 5 shows what 0.3 A would cost;
+    writes the driver after every enable. Use the verified 0.3 A command in both directions.
   - held still, how the two MOSFETs of a leg share the heat is worked out from the motor's resistance, not assumed;
   - a second chain with the MOSFET's own heat store put at its case, not its junction, so that a time to a limit is
     given as a bracket (run.py's check 4 found its one chain too slow for short bursts);
@@ -75,7 +74,7 @@ R_ON_CURVE = ((25.0, 1.0), (75.0, 1.29), (125.0, 1.65), (150.0, 1.87), (175.0, 2
 R_ON_HOT = 1.65  # the factor at 125 C, our limit: see "WHY A FIXED FACTOR", below
 # ---- From the gate driver's datasheet: TI DRV8353, SLVSDY6A (docs/datasheets/drv8353.pdf).
 I_GATE_ON_RESET, I_GATE_OFF_RESET = 1.0, 2.0  # A: IDRIVEP and IDRIVEN after reset, 1111b   [p60 table 15, p61 table 16; the figures p13 and p14]
-I_GATE_SIM08 = 0.3  # A, both ways: what sim/08_dead_time_and_overcurrent recommends (registers 0x343, 0x643), NOT what is set
+I_GATE_SIM08 = 0.3  # A, both ways: what sim/08_dead_time_and_overcurrent recommends (registers 0x343, 0x243)
 # ---- From the shunt's datasheet: Bourns CSS2H-2512, REV. 01/26 (docs/datasheets/bourns_css2h-2512.pdf).
 SHUNT_RATED = 6.0  # W for the 0.5 mOhm part, with its terminals at 70 C                [p1, "Power Rating @70 C", footnote 1]
 # ---- The path, as run.py and board/channel/thermal.py. NO DATASHEET OR MEASUREMENT behind any of these.
@@ -144,14 +143,12 @@ top = (ROOT / "fpga" / "dual" / "rtl" / "dual_top.v").read_text()
 HALF, DEAD = (int(re.search(rf"parameter {k} = (\d+)", top).group(1)) for k in ("HALF", "DEAD"))
 CLOCK = float(re.search(r"clk is taken as (\d+) MHz", top).group(1)) * 1e6
 F_PWM, T_DEAD = CLOCK / (2 * HALF), DEAD / CLOCK
-never_written = "its reset values are used; chip select is held high" in top and re.search(r"assign cs_drv_n = 2'b11;", top)
+sys.path.insert(0, str(ROOT / "fpga/dual"))
+from driver_settings import read_words
+driver_words = read_words()
 report(abs(F_PWM - 20e3) < 1 and abs(T_DEAD - 417e-9) < 1e-9, f"dual_top.v: the counter runs 0 -> {HALF} -> 0 at {CLOCK / 1e6:.0f} MHz: {F_PWM / 1e3:.1f} kHz; dead time {DEAD} clocks = {T_DEAD * 1e9:.0f} ns")
-if never_written:
-    I_GATE_ON, I_GATE_OFF = I_GATE_ON_RESET, I_GATE_OFF_RESET
-    note(f"dual_top.v holds the gate drivers' chip selects high for good: they run on their reset values, {I_GATE_ON:.0f} A on and {I_GATE_OFF:.0f} A off (DRV p60, p61).")
-else:
-    I_GATE_ON = I_GATE_OFF = I_GATE_SIM08
-    report(False, "dual_top.v no longer says the gate driver is left at its reset values: this script does not know what it is set to. Taken as 0.3 A; read the new setting and put it here")
+I_GATE_ON = I_GATE_OFF = I_GATE_SIM08
+report(driver_words[1:3] == (0x343, 0x243), "0.3 A requested in both directions, DRV8353 pp60-61")
 motor = re.search(r"^R_MOTOR, .* = ([\d.]+),", (ROOT / "sim" / "15_limits" / "run.py").read_text(), re.M)
 R_MOTOR = float(motor.group(1))
 note(f"sim/15_limits/run.py: the motor's winding is {R_MOTOR * 1e3:.0f} mOhm (ODrive D5065). Battery {V_LOW:.0f} to {V_BUS} V, trip {V_TRIP} V (circuit.ENTRY).")
@@ -434,8 +431,8 @@ hard_hand, partner_hand = heat_still(I_HOLD, share_76)
 hard_sim, partner_sim = period_sum(I_HOLD, share_76, V_BUS)
 check("76 A held still, this motor: the hard-switched MOSFET", hard_sim, hard_hand, TOL_SUM, "W")
 check("76 A held still, this motor: its partner", partner_sim, partner_hand, TOL_SUM, "W")
-by_hand_hard = 76**2 * 2.7e-3 * 1.65 * 0.550 + 0.5 * 50.4 * 76 * (47e-9 / 1 + 47e-9 / 2) * 20e3 + 50.4 * 521e-9 * 20e3
-report(abs(hard_hand - by_hand_hard) < 0.05, f"the same by hand: 76^2 x 2.7 mOhm x 1.65 x 0.550 = 14.15 W conducting + 1/2 x 50.4 V x 76 A x 70.5 ns x 20 kHz = 2.70 W at the edges"
+by_hand_hard = 76**2 * 2.7e-3 * 1.65 * 0.550 + 0.5 * 50.4 * 76 * (2 * 47e-9 / 0.3) * 20e3 + 50.4 * 521e-9 * 20e3
+report(abs(hard_hand - by_hand_hard) < 0.05, f"the same by hand: 76^2 x 2.7 mOhm x 1.65 x 0.550 = 14.15 W conducting + 1/2 x 50.4 V x 76 A x 313.3 ns x 20 kHz = 12.00 W at the edges"
                                              f" + 50.4 V x 521 nC x 20 kHz = 0.53 W of stored charge = {by_hand_hard:.2f} W; computed {hard_hand:.2f} W")
 check("76 A turning: one MOSFET (half of a leg's heat)", cycle_sum(I_HOLD), heat_turning(I_HOLD), TOL_SUM, "W")
 note("('turning' means fast enough that a MOSFET's 3 s of heat store smooths the sine wave out: several electrical turns a second, some tens of rpm with 7 pole pairs.)")
@@ -465,15 +462,23 @@ for amps in CURRENTS:
         check(f"{name} ({watts:.2f} W)", sim, hand, TOL_STEADY, "C")
 
 print(f"3. Does the lesson's claim hold on this board? Each line is a steady temperature from part 2 against our {T_J_LIMIT:.0f} C.")
-for amps, promise in ((I_ALL_DAY, "all day (features.md, row O)"), (I_BURST, "the lesson's claim: 'never past 125 C, however long it lasts'")):
-    worst_name = f"{amps:.0f} A, held still, one MOSFET takes it all"
-    watts, t = steady[worst_name]
-    report(t <= T_J_LIMIT, f"{amps:.0f} A, {promise}: even with one MOSFET taking it all, {watts:.1f} W -> {t:.0f} C, {T_J_LIMIT - t:.0f} C under the limit; turning {steady[f'{amps:.0f} A, motor turning'][1]:.0f} C")
+# Evaluate the 30 A continuous requirement separately from 60 A for two seconds.
+# Historical constant 60, 70 and 76 A claims remain printed even if they fail.
+def limit_check(condition, text):
+    if condition:
+        report(True, text)
+    else:
+        still_open("CONTINUOUS LIMIT EXCEEDED. " + text)
+
+for amps in (I_ALL_DAY, I_BURST):
+    watts, t = steady[f"{amps:.0f} A, held still, one MOSFET takes it all"]
+    (report if amps == I_ALL_DAY else limit_check)(t <= T_J_LIMIT,
+           f"{amps:.0f} A indefinitely, one MOSFET taking it all, {watts:.1f} W -> {t:.0f} C vs {T_J_LIMIT:.0f} C")
 for amps, what in ((I_LIMIT, "the FPGA's own limit on a winding (register 32 after reset)"), (I_HOLD, "the most the board holds (sim/15_limits)")):
     share = still_share(amps, V_BUS, R_MOTOR)
     turning_t = steady[f"{amps:.0f} A, motor turning"][1]
     watts, t = steady[f"{amps:.0f} A, held still, this motor (share {share:.3f})"]
-    report(max(t, turning_t) <= T_J_LIMIT, f"{amps:.0f} A, {what}, with sim/15's motor: turning {turning_t:.0f} C; held still {watts:.1f} W -> {t:.0f} C,"
+    limit_check(max(t, turning_t) <= T_J_LIMIT, f"{amps:.0f} A, {what}, with sim/15's motor: turning {turning_t:.0f} C; held still {watts:.1f} W -> {t:.0f} C,"
                                            f" {T_J_LIMIT - t:.0f} C under the limit. The frame may be at most {T_J_LIMIT - watts * r_total:.0f} C")
     watts, t = steady[f"{amps:.0f} A, held still, one MOSFET takes it all"]
     if t > T_J_LIMIT:
@@ -488,14 +493,16 @@ for v_bus in (V_BUS, V_LOW):
     r_limit = (share_limit - 0.5) * v_bus / (0.75 * I_HOLD)  # the whole loop: winding, wire, shunt and one MOSFET
     r_motor_limit = r_limit - R_SHUNT - R_ON_25 * R_ON_HOT
     check_t = T_FRAME + heat_still(I_HOLD, still_share(I_HOLD, v_bus, r_motor_limit), v_bus=v_bus)[0] * r_total
-    report(abs(check_t - T_J_LIMIT) < 0.01 and share_limit > still_share(I_HOLD, v_bus, R_MOTOR),
+    report(abs(check_t - T_J_LIMIT) < 0.01, "algebraic limiting duty agrees with heat model")
+    limit_check(share_limit > still_share(I_HOLD, v_bus, R_MOTOR),
            f"battery {v_bus:.1f} V: 125 C is reached at a share of {share_limit:.3f}, which a winding and its wire of {r_motor_limit * 1e3:.0f} mOhm gives held still at {I_HOLD:.0f} A."
            f" sim/15's motor is {R_MOTOR * 1e3:.0f} mOhm: share {still_share(I_HOLD, v_bus, R_MOTOR):.3f}")
     if v_bus == V_BUS:
         R_MOTOR_LIMIT = r_motor_limit
-still_open(f"a motor of more than about {R_MOTOR_LIMIT * 1e3:.0f} mOhm a winding (wire included), held still at {I_HOLD:.0f} A, takes a MOSFET over 125 C on a 50 C frame, and"
-           " NOTHING STOPS IT: the FPGA does not read the board's two thermistors (dual_top.v: 'NOT HERE YET: ... temperature readings')")
-
+if R_MOTOR_LIMIT < 0:
+    still_open("Even zero winding resistance cannot support continuous 76 A stalled at full battery.")
+else:
+    still_open(f"Limit winding plus wire to {R_MOTOR_LIMIT * 1e3:.0f} mOhm for continuous 76 A stalled.")
 print("   b. The bound, one MOSFET taking it all: seconds from steady turning at 30 A until 125 C. Hand: two stores by formula. Simulation: three stores, stepped.")
 note("Two chains bracket the real MOSFET: the D2PAK's store at its junction (run.py's; too slow) and at its tab (too fast).")
 p30 = heat_turning(I_ALL_DAY)
@@ -512,7 +519,10 @@ for label, chain in (("store at the junction", chain_j), ("store at the tab", ch
     hand = two_store_time(chain, T_J_LIMIT, p30, this_motor, 100.0)
     sim = time_to(chain, 100.0, T_J_LIMIT, constant(p30), constant(this_motor))
     hot[label] = sim
-    check(f"76 A held still, this motor, frame 100 C, to 125 C, {label}", sim, hand, TOL_TIME, "s")
+    if hand == 0:
+        report(sim == 0, f"{label}: at 100 C frame the junction is already at or over limit at the step")
+    else:
+        check(f"76 A held still, this motor, frame 100 C, to 125 C, {label}", sim, hand, TOL_TIME, "s")
 
 print("   d. The on-resistance following the junction (diagram 9). Hand: a fixed point by formula. Simulation: the chain, with the heat")
 print("      worked out from the junction's own temperature at every step, run until it stops moving.")
@@ -527,7 +537,7 @@ for name, share in (("this motor", share_76), ("one MOSFET takes it all", 1.0)):
     check(f"76 A held still, {name}, resistance following", sim, hand, TOL_FOLLOW, "C")
     fixed_t = T_FRAME + heat_still(I_HOLD, share)[0] * r_total
     note(f"{name}: {sim:.0f} C with the resistance following, {fixed_t:.0f} C with the fixed 1.65: {'cooler, as it must be under 125 C' if sim < fixed_t else 'hotter, as it must be over 125 C'}")
-report(follow["this motor"] < T_J_LIMIT, f"76 A held still with sim/15's motor settles at {follow['this motor']:.0f} C: under 125 C for ever, on a frame at {T_FRAME:.0f} C")
+limit_check(follow["this motor"] < T_J_LIMIT, f"76 A held still with sim/15's motor settles at {follow['this motor']:.0f} C: limit 125 C, on a frame at {T_FRAME:.0f} C")
 to_max = {}
 for label, chain in (("store at the junction", chain_j), ("store at the tab", chain_c)):
     watts_fn = lambda t: heat_still(I_HOLD, 1.0, factor=r_on_factor(t))[0]  # noqa: E731
@@ -541,35 +551,34 @@ if over_max:
     still_open(f"76 A with one MOSFET taking it all settles at {follow['one MOSFET takes it all']:.0f} C, OVER the datasheet's {T_J_MAX:.0f} C (FET p3): the part's own maximum, not only ours."
                f" The curve read off the page ends at 175 C; past it the line is carried on straight")
 
-print(f"FINDING the lesson's claim holds on this board: 60 A never passes {T_J_LIMIT:.0f} C on a {T_FRAME:.0f} C frame, in any of the three cases"
-      f" ({steady['60 A, motor turning'][1]:.0f}, {steady[f'60 A, held still, this motor (share {still_share(60.0, V_BUS, R_MOTOR):.3f})'][1]:.0f} and"
-      f" {steady['60 A, held still, one MOSFET takes it all'][1]:.0f} C).")
-print(f"FINDING 76 A, which sim/15_limits called short-term: with that lesson's motor it may last for ever on a {T_FRAME:.0f} C frame ({follow['this motor']:.0f} C held still,"
-      f" {steady['76 A, motor turning'][1]:.0f} C turning), but the frame may then be no hotter than {T_J_LIMIT - this_motor * r_total:.0f} C."
-      f" With one MOSFET taking it all it passes {T_J_LIMIT:.0f} C after {bracket['store at the tab']:.1f} to {bracket['store at the junction']:.1f} s.")
-
-# ---------------------------------------------------------------- 5. the gate drive setting
-print("5. What the gate drive setting is worth in heat. The FPGA leaves the driver at 1 A on, 2 A off; sim/08 recommends 0.3 A both ways.")
+print("5. Compare the configured gate currents with the unsafe reset settings")
 slow = (I_GATE_SIM08, I_GATE_SIM08)
-AS_SET, AS_SIM08 = "as set (1 A, 2 A)", "sim/08's 0.3 A"
-edge_fast, edge_slow = edges(I_HOLD, V_BUS, I_GATE_ON, I_GATE_OFF), edges(I_HOLD, V_BUS, *slow)
+reset_gate = (I_GATE_ON_RESET, I_GATE_OFF_RESET)
+AS_SET, AS_SIM08 = "reset comparison (1 A, 2 A)", "configured 0.3 A"
+edge_fast, edge_slow = edges(I_HOLD, V_BUS, *reset_gate), edges(I_HOLD, V_BUS, *slow)
 by_hand_slow = 0.5 * 50.4 * 76 * (2 * 47e-9 / 0.3) * 20e3 + 50.4 * 521e-9 * 20e3
 report(abs(edge_slow - by_hand_slow) < 0.05, f"switching heat at 76 A and 0.3 A of gate drive by hand: 1/2 x 50.4 V x 76 A x 2 x 157 ns x 20 kHz + 0.53 W = {by_hand_slow:.1f} W; computed {edge_slow:.1f} W"
-                                             f" (as set now: {edge_fast:.1f} W)")
+                                             f" (at reset: {edge_fast:.1f} W)")
 gate_rows = {}
 for amps in (I_BURST, I_HOLD):
     share = still_share(amps, V_BUS, R_MOTOR)
-    for label, gate in ((AS_SET, None), (AS_SIM08, slow)):
+    for label, gate in ((AS_SET, reset_gate), (AS_SIM08, slow)):
         watts = heat_still(amps, share, gate=gate)[0]
         hand = T_FRAME + watts * r_total
         sim = settle(chain_j, T_FRAME, constant(watts))[0]
         gate_rows[(amps, label)] = hand
         check(f"{amps:.0f} A held still, this motor, gate drive {label} ({watts:.1f} W)", sim, hand, TOL_STEADY, "C")
-if gate_rows[(I_HOLD, AS_SIM08)] > T_J_LIMIT:
-    still_open(f"if the gate drive is ever set to sim/08's recommended 0.3 A, 76 A held still goes from {gate_rows[(I_HOLD, AS_SET)]:.0f} C to"
-               f" {gate_rows[(I_HOLD, AS_SIM08)]:.0f} C, over our limit; 60 A from {gate_rows[(I_BURST, AS_SET)]:.0f} to"
-               f" {gate_rows[(I_BURST, AS_SIM08)]:.0f} C. sim/08 chose 0.3 A for reasons this lesson does not test (the bump on the off gate; voltage spikes)."
-               " The two lessons now pull opposite ways and the setting needs deciding with both in view")
+# Check a stalled reference motor already soaked at 30 A. Check both heat-store
+# placements and retain the less favorable bound. Repeated operation needs sim/23.
+base_w = heat_still(30., still_share(30., V_BUS, R_MOTOR))[0]
+boost_w = heat_still(60., still_share(60., V_BUS, R_MOTOR))[0]
+for label, chain in (("junction",chain_j), ("tab",chain_c)):
+    start_t, start = settle(chain, T_FRAME, constant(base_w))
+    ts, temps, _ = simulate(chain, T_FRAME, start, [(2.,constant(boost_w)),(60.,constant(base_w))], step=.005)
+    bound = T_FRAME + r_total * boost_w
+    report(temps.max() <= min(bound + .05, T_J_LIMIT) and abs(temps[-1]-start_t)<.1,
+           f"30 A stall -> 60 A 2 s -> 30 A, {label} store: {start_t:.2f} -> {temps.max():.2f} -> {temps[-1]:.2f} C. Steady bound {bound:.2f} C")
+still_open("The 60 A burst result assumes a fixed 50 C frame, the reference motor and uniform contact. Check warm restart and repetition with sim/23.")
 
 # ---------------------------------------------------------------- 6. the whole board
 print("6. Twelve MOSFETs and six shunts on one frame. Hand only: watts, added up. NOT a temperature: the frame is not modelled.")

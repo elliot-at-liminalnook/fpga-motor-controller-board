@@ -45,7 +45,7 @@ PART = {
     "cmp_ron": 37.5,          # ohm: its output low, 150 mV at 4 mA typical (p8)
     "drv_tpd": 200e-9,        # s, DRV8353 input to gate, typical (SLVSDY6A p12)
     "drv_wake": 1e-3,         # s, ENABLE high to outputs ready (p12)
-    "drv_dead": 100e-9,       # s the driver waits after one gate is off before the other goes on. ASSUMED: its reset setting was not read.
+    "drv_dead": 400e-9,       # configured dead time, DRV8353 p62. See drv8353_cfg.v W5.
                               # It does not matter here: the FPGA leaves 417 ns itself.
     "schmitt_up": 1.87, "schmitt_down": 1.0,   # V: SN74LVC1G14's rising threshold at 3 V, the most (SCES218 p7, as board/channel/circuit.py); falling ASSUMED
     "wdt_time": 1.0e-3,       # s, SN74LVC1G123 with 10 kohm and 100 nF: 1.0 to 1.1 ms (SCES586E p7). The shorter is used.
@@ -58,8 +58,8 @@ RIG = {
     "lead_l": 2.59e-7,        # H: two 2.5 mm2 wires 0.3 m long, 6 mm apart: sim/09's hand formula
     "trace_l": 10e-9,         # H between the bulk capacitors and the bridges: assumed, as sim/09
     "esr_bulk": 0.022,        # ohm per can, TDK B40910 p9 at 100 kHz (sim/09)
-    "esr_cer": 0.035,         # ohm per 2.2 uF ceramic near 20 kHz (sim/09)
-    "rail": 3.3,              # V: the 3.3 V rail, ideal. The supply block is not drawn yet.
+    "esr_cer": 0.035,         # assumed ohm per 1.5 uF ceramic near 20 kHz (sim/09)
+    "rail": 3.3,              # V: the 3.3 V rail, ideal. Supply dynamics checked separately.
     "motor_r": 0.039, "motor_l": 16e-6,      # ohm, H, phase to neutral: ODrive D5065 (docs/system-map.md)
     "short_r": 0.010,         # ohm } the fault: motor wires A and B joined at the far end of about a metre of cable.
     "short_l": 2e-6,          # H   } Both are choices. A short with no inductance at the board's own pads is NOT modelled:
@@ -197,7 +197,8 @@ def build():
         elif k == "DRV8353RS":
             ins = ", ".join(sig(pins[f"IN{s}{p}"]) for p in "ABC" for s in "HL")
             gates = ", ".join(q(pins[f"G{s}{p}"]) for p in "ABC" for s in "HL")
-            out.append(f'b.drv({q(ref)}, {sig(pins["ENABLE"])}, {q(pins["nFAULT"])}, {{{ins}}}, {{{gates}}});')
+            serial = ", ".join(q(x) for x in (pins["nSCS"], pins["SCLK"], pins["SDI"], pins["SDO"], pins["nSCS"].replace("CS_DRV","CS_ADC")))
+            out.append(f'b.drv({q(ref)}, {sig(pins["ENABLE"])}, {q(pins["nFAULT"])}, {{{ins}}}, {{{gates}}}, {{{serial}}});')
         elif k == "LM339LV":
             for i in range(1, 5):
                 out.append(f'b.cmp({q(ref + "." + str(i))}, {node(pins[f"OUT{i}"])}, {node(pins[f"IN{i}+"])}, {node(pins[f"IN{i}-"])});')

@@ -65,7 +65,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 FPGA = HERE.parent
 home = pathlib.Path.home() / ".local" / "opt"
 TOOLS = home / "fpga-tools"
-FILES = [HERE / "rtl" / f for f in ("tang25k_top.v", "dual_top.v", "channel_core.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v", "mul_dsp.v")] \
+FILES = [HERE / "rtl" / f for f in ("tang25k_top.v", "dual_top.v", "channel_core.v", "drv8353_cfg.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v", "mul_dsp.v")] \
     + [FPGA / "trial" / "rtl" / f for f in ("pwm3.v", "quad_enc.v", "safety.v")] + [FPGA / "can" / "can_fd.v"]
 DEVICE, FAMILY, PACKAGE, SPEED = "GW5A-LV25MG121NC1/I0", "GW5A-25A", "MBGA121N", "C1/I0"
 NEED = {"clk36": 36.0, "clk50_IBUF_I_O": 50.0}          # MHz. The names are tang25k.sdc's (make_cst.py explains the second)

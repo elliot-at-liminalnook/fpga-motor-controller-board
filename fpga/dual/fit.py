@@ -43,7 +43,7 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 FPGA = HERE.parent
-FILES = [HERE / "rtl" / f for f in ("dual_top.v", "channel_core.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v", "mul_dsp.v")] \
+FILES = [HERE / "rtl" / f for f in ("dual_top.v", "channel_core.v", "drv8353_cfg.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v", "mul_dsp.v")] \
     + [FPGA / "trial" / "rtl" / f for f in ("pwm3.v", "quad_enc.v", "safety.v")] + [FPGA / "can" / "can_fd.v"]
 LUTS, REGS = 23040, 23040
 LIMIT = 18000                # see the docstring: between what was seen to place and what was seen not to

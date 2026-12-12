@@ -247,4 +247,4 @@ Not checked:
 - that the clock reaches every flip-flop at the same moment (taken as so; nextpnr does the same);
 - whether a pin can pulse as the loaded design takes over (Gowin does not say; `POWERUP.md` has what the documents
   do say, interval by interval);
-- the gate driver's serial settings, the phase voltage and temperature readings: not in `dual_top.v` yet.
+- See [driver programming](DRV8353.md) for gate settings. Phase and temperature acquisition require separate checks.

@@ -131,6 +131,24 @@ print(f"        the board has {counts['parts on the board']} parts. In the simul
       f"{counts[chr(116) + 'he gate driver' + chr(39) + 's own supplies']} parts on the gate drivers' own supply pins, {counts['a pull resistor on a driven logic net']} pull resistors on logic nets the FPGA always drives here")
 report(counts["calls made"] > 150, "every part in the signal path has a model (a part with none stops the build)")
 
+# Readback bit flipped in one channel, missing fault clear and a deliberate restart.
+s = rig.Scenario(21e-3)
+start(s, both_locked=True)
+s.event(0, "corrupt_drv1", 4)
+s.event(7e-3, "corrupt_drv1", 0)
+s.write(8e-3, 1, 0, 1)
+s.write(12e-3, 1, 0, 2)
+s.write(13e-3, 1, 0, 1)
+s.heartbeats(21e-3)
+fault, stats, _ = s.run("readback")
+bad = (fault["t"] > 6.5e-3) & (fault["t"] < 12e-3)
+report(bad.any() and np.all(fault["status1"][bad].astype(int) & 0x800)
+       and not fault["en1"][bad].any() and np.all(fault["en2"][bad]),
+       "bad register 4 readback disables only motor 1, latches bit 11 and rejects run without clear")
+report(stats["drv_pass1"] == 1 and stats["drv_early1"] == 0 and stats["drv_overlap1"] == 0
+       and int(fault["status1"][-1]) & 0xa00 == 0x200,
+       "manual restart reprograms the driver, reads all five settings and allows PWM")
+
 # ------------------------------------------------------------------------------------------------ run A
 print("2. Run A, motor 2 held still: a current step, a short across two motor wires, a restart, a filter change")
 T_TORQUE, T_POS, T_LOAD, T_SPEED, T_STOP, T_END = 10e-3, 30e-3, 110e-3, 150e-3, 230e-3, 0.27
@@ -157,6 +175,10 @@ a, summary, events = s.run("motion")
 report(summary["acks"] == summary["frames"] and summary["frames"] > 200, f"{summary['frames']:.0f} CAN FD frames sent to the design; it acknowledged {summary['acks']:.0f} on the bus")
 report(summary["shoot_through_clocks"] == 0, f"both MOSFETs of a half-bridge on together: {summary['shoot_through_clocks']:.0f} clocks of {summary['clocks']:.0f}")
 report(summary["diode_stuck"] == 0, f"the solver settled every step ({summary['patterns']:.0f} patterns of switches met, {summary['diode_resolves']:.0f} steps needed a second look at a diode)")
+for motor in (1,2):
+    starts = summary[f"drv_pass{motor}"]
+    report(starts >= 1 and not summary[f"drv_early{motor}"] and not summary[f"drv_overlap{motor}"],
+           f"driver {motor} verified {starts:.0f} times, no PWM before settings checked and no SPI collisions")
 conv = summary["adc"]
 report(all(c["pin_cfg"] == 0x60 and c["gpio_cfg"] == 0x60 and c["drive"] == 0x60 and c["seq"] == 2 and c["bad_outputs"] == 0 for c in conv.values()),
        f"the four converters were set up as the link intends (inputs 5 and 6 as outputs, on-the-fly mode), and none drove an output into ground")
