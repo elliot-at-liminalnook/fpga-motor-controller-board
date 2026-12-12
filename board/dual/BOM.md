@@ -1,6 +1,6 @@
 # The two-channel board's bill of materials
 
-**Rev A update, 2026-12-11.** See the [current module listing and build requirements](MANUFACTURING.md#fpga-availability). Historical USD estimates below have no guaranteed availability.
+**Rev A update, 2026-12-12.** See the [current module listing and build requirements](MANUFACTURING.md#fpga-availability). Historical USD estimates below have no guaranteed availability.
 
 A **bill of materials** (BOM) is the shopping list: each different part
 once, with how many and where. This page says what the list costs, which
@@ -43,23 +43,21 @@ is separate. No vendor has quoted or approved the assembly.
 
 | Boards | Parts without the module | The module | All parts, one board | The whole run |
 |---:|---:|---:|---:|---:|
-| 1 | $279.60 | $25.53 | **$305.13** | $305.13 |
-| 10 | $232.49 | $25.53 | **$258.02** | $2,580.24 |
-| 100 | $191.11 | $25.53 | **$216.64** | $21,663.92 |
+| 1 | $280.38 | $25.53 | **$305.91** | $305.91 |
+| 10 | $232.97 | $25.53 | **$258.50** | $2,584.99 |
+| 100 | $191.44 | $25.53 | **$216.97** | $21,697.20 |
 
 How the price at each quantity is taken: the seller's price break for
 (parts per board × boards). For one board the sellers' smallest orders
-add $35.54 of left-over parts (14 lines). That is not in the totals.
+add $31.89 of left-over parts (11 lines). That is not in the totals.
 
 ### How far to trust the prices
 
 | Kind | Share of one board | What it is |
 |---|---:|---|
 | lcsc | $149.43 | Read from LCSC's own pages by `tools/price` on 2026-11-29, 11-30 and 12-06. **Dated: not read again.** The scripts need Selenium and geckodriver, which this machine does not have since the move to Arch. |
-| stand-in | $0.12 | Estimated from a similar part. Confirm the exact order code and price. |
-| distributor | $40.83 | Three brake ICs (DigiKey index) and six [Würth 74650195 terminals](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D), 409 listed on 2026-12-11. |
+| distributor | $42.04 | Six exact order codes updated December 12, three brake ICs (DigiKey index) and six [Würth 74650195 terminals](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D), 409 listed on 2026-12-11. |
 | snippet | $114.44 | A web search's summary of a seller's page, 2026-12-10 to 12. The page itself could not be read. Check by eye before ordering. |
-| guess | $0.30 | No price found. A placeholder (the pin headers and the shorting link). |
 
 ### The ten dearest lines (one board)
 
@@ -193,7 +191,7 @@ assembly and bench holds.
 
 The NTC thermistors are TDK B57330V2103F260 since 42 e: 10 kΩ ±1 % at
 25 °C, B25/50 3380 K (`tdk_ntc_smd_0603_standard.pdf` p2, p3). The FPGA
-must convert with that curve. Priced by Murata's 10 kΩ 0603 (stand-in).
+must convert with that curve. Priced from the indexed TDK listing.
 
 ## Hard to get, or one source only
 
@@ -218,20 +216,18 @@ datasheet's own "Ordering Code" (p1). Sellers list IPB027N10N5ATMA1, the
 code priced; that suffix is in no maker's table read.
 
 The CAN END header's shorting link is a line of its own since 42 h:
-Sullins SPC02SYAN (2019 catalogue, printed p129). Its price is a
-placeholder.
+Sullins SPC02SYAN (2019 catalogue, printed p129). See the [header drawing and fit requirements](CAM.md).
 
 ## Cheaper choices for the owner to decide
 
 None of these is made. None has been checked against a datasheet here
 beyond what is said.
 
-1. **Bulk capacitors ($36 guessed, 16 % of the board).** The first job
-   is to find any seller. If none, the choice of part goes back to
-   lesson 09, which needs the ripple current rating.
+1. **Bulk capacitors ($29.47).** Verify volume supply and the ripple
+   rating of any substitute as described in [sourcing risks](AVAILABILITY.md).
 2. **The module.** Buying from Sipeed's own shop at the launch price
    would save about $6.50 a board. Not read; check it is still sold.
-3. **The MOSFETs ($49, 22 %).**
+3. **The MOSFETs ($65.33, 21 %).**
    `docs/research/mosfet-alternatives.md` looked for cheaper D2PAK parts
    for the other board. It has not been redone for this board's 76 A and
    60.3 V. Worth redoing before a run of 100.

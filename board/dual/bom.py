@@ -402,8 +402,18 @@ MANUAL = {      # parts lcsc-prices.json does not have. kind "snippet" or "guess
                          date="2026-12-12", stock="10,331 cached", source="DigiKey US 26735351, accessed 2026-12-12"),
     "B40910A0107M100": dict(kind="snippet", ladder=[(1,3.16),(10,2.105),(50,1.667),(100,1.5288),(400,1.24378),(800,1.16893),(1200,1.13117)],
                          date="2026-12-12", stock="16, cached US listing, verify before sourcing", source="DigiKey US 26860487, accessed 2026-12-12. Use vibration version only."),
-    "pin header": dict(kind="guess", ladder=[(1, 0.10)], stock="not read", source="placeholder $0.10, as docs/research/price_estimate.py"),
-    "SPC02SYAN": dict(kind="guess", ladder=[(1, 0.10)], stock="not read", source="placeholder $0.10, the pin header's: no price was read for it"),
+    "M20-9990245": dict(kind="distributor", ladder=[(1, 0.12), (10, 0.104), (100, 0.088)], date="2026-12-12",
+        stock="64,815 indexed", source="https://www.digikey.com/en/products/detail/harwin-inc/M20-9990245/3728225"),
+    "M20-9990645": dict(kind="distributor", ladder=[(1, 0.31), (10, 0.26), (100, 0.221)], date="2026-12-12",
+        stock="9,182 indexed", source="https://www.digikey.com/en/products/detail/harwin-inc/M20-9990645/3728233"),
+    "SPC02SYAN": dict(kind="distributor", ladder=[(1, 0.1), (10, 0.029), (100, 0.0247)], date="2026-12-12",
+        stock="1,089,822 indexed", source="https://www.digikey.com/en/products/detail/sullins-connector-solutions/SPC02SYAN/76375"),
+    "SN74LVC1G02DBVR": dict(kind="distributor", ladder=[(1, 0.11), (10, 0.072), (100, 0.0528)], date="2026-12-12",
+        stock="0 indexed", source="https://www.digikey.com/en/products/detail/texas-instruments/SN74LVC1G02DBVR/385714"),
+    "BAS16LT1G": dict(kind="distributor", ladder=[(1, 0.11), (10, 0.067), (100, 0.0412)], date="2026-12-12",
+        stock="947,161 indexed", source="https://www.digikey.com/en/products/detail/onsemi/BAS16LT1G/918302"),
+    "B57330V2103F260": dict(kind="distributor", ladder=[(1, 0.23), (10, 0.183), (100, 0.1519)], date="2026-12-12",
+        stock="30,076 indexed", source="https://www.digikey.com/en/products/detail/tdk/B57330V2103F260/4360615"),
     "Tang Primer 25K": dict(kind="snippet", ladder=[(1, 25.53)], stock="Akizuki 129610 kit: 28 shown online at JPY 6,280 each (2026-12-11). SparkFun retired. Core-only price below unconfirmed.",
                             source=f"a marketplace listing for the core board alone, {SNIPPET}; $19 at its launch in 2024 (cnx-software.com, hackster.io)"),
 }
@@ -421,7 +431,7 @@ ORDER = {
     "ESD2CAN24DBZRQ1": ("ESD2CAN24DBZRQ1", "lcsc", "ESD2CAN24DBZRQ1"), "SN74LVC1G08DBVR": ("SN74LVC1G08DBVR", "lcsc", "SN74LVC1G08DBVR"),
     "SN74LVC1G14DBVR": ("SN74LVC1G14DBVR", "lcsc", "SN74LVC1G14DBVR"), "SN74LVC1G74DCTR": ("SN74LVC1G74DCTR", "lcsc", "SN74LVC1G74DCTR"),
     "SN74LVC1G123DCTR": ("SN74LVC1G123DCTR", "lcsc", "SN74LVC1G123DCTR"), "SN74LVC2G08DCTR": ("SN74LVC2G08DCTR", "lcsc", "SN74LVC2G08DCTR"),
-    "SN74LVC1G02DBVR": ("SN74LVC1G02DBVR", "stand-in", "SN74LVC1G08DBVR"), "BAS16LT1G": ("BAS16LT1G", "stand-in", "BAS16"),
+    "SN74LVC1G02DBVR": ("SN74LVC1G02DBVR", "manual", "SN74LVC1G02DBVR"), "BAS16LT1G": ("BAS16LT1G", "manual", "BAS16LT1G"),
     "SMBJ58A": ("SMBJ58A", "lcsc", "SMBJ58A"), "SMBJ5.0A": ("SMBJ5.0A", "lcsc", "SMBJ5.0A"),
     "SRP4020TA-2R2M 2.2u 4A": ("SRP4020TA-2R2M", "lcsc", "SRP4020TA-2R2M"), "SRP7028A-6R8M 6.8u 4.5A": ("SRP7028A-6R8M", "lcsc", "SRP7028A-6R8M"),
     "SRR1208-680YL 68u 1.8A": ("SRR1208-680YL", "manual", "SRR1208-680YL"),
@@ -432,7 +442,7 @@ ORDER = {
     "1.5u 100V X7R C1210J155K1RACAUTO": ("C1210J155K1RACAUTO","manual","C1210J155K1RACAUTO"),
     "100n 100V X7R C0805J104K1RACAUTO": ("C0805J104K1RACAUTO","manual","C0805J104K1RACAUTO"),
     "100u 80V B40910A0107M100": ("B40910A0107M100", "manual", "B40910A0107M100"),
-    "10k NTC B57330V2103F260": ("B57330V2103F260", "stand-in", "NCP18XH103F03RB"),     # priced by Murata's 10 kohm 1 % 0603: TDK's not read
+    "10k NTC B57330V2103F260": ("B57330V2103F260", "manual", "B57330V2103F260"),
 }
 ELSEWHERE = {   # stock seen at another seller, where a search summary gave one (2026-12-10; the page itself not read)
     "ADS7038IRTER": "DigiKey's UK page summarised as about 5,230 in stock, 5.31 pounds for one, 3.12 at 1,000 (digikey.co.uk, item 11502454)",
@@ -480,7 +490,8 @@ def order_for(lib, value, fp):
         mp = re.search(r"BM\d+B-GHS-TBT", name).group(0)
         return mp, "lcsc", ladder_lcsc(mp), "by its footprint"
     if "PinHeader" in name:
-        return "2.54 mm pin header (no maker's part named)", "manual", MANUAL["pin header"], "no"
+        mp = {"CAN END": "M20-9990245", "JTAG": "M20-9990645"}[value]
+        return mp, "manual", MANUAL[mp], "BOM spec"
     k = kind_of(lib)
     if k == "R":
         assert "0603" in name, name
@@ -759,7 +770,7 @@ BY_HAND = {
     "gate_mW": 233.5,       # 139e-9 x 20e3 = 2.78 mA; x 3 x 28 V = 233.5 mW
     "series_mW": 100.5,     # 0.61 x 0.61 x 0.27 = 100.5 mW
 }
-RECORDED = {1: 305.13, 10: 258.02, 100: 216.64}       # $ of parts for one board, as written in BOM.md
+RECORDED = {1: 305.91, 10: 258.50, 100: 216.97}       # $ of parts for one board, as written in BOM.md
 
 if __name__ == "__main__":
     sys.exit(main())

@@ -3,7 +3,7 @@
 **Engineering review only. No fabrication or assembly release.** Read
 [the construction requirements](MANUFACTURING.md) before comparing
 processes. Several dimensions, the hole treatment and the stencil need
-written process confirmation. The parts list includes pricing substitutes
+written process confirmation. The parts list includes historical estimates
 and unverified stock. Do not purchase from this list.
 
 Run `python3 board/dual/cam.py board/dual/out/review-01` from a cleanly
@@ -50,7 +50,14 @@ polarities and the plug-in module on a first article. A 180° module
 error can put 5 V on unintended pins. Keep the module off for initial
 rail checks. Leave the jumper open unless this board terminates the bus.
 
-J9 and J14 are through-hole headers without stencil openings. Review
+J9 and J14 are through-hole headers without stencil openings. Specify
+Harwin M20-9990245 and M20-9990645 respectively. The [manufacturer drawing](https://content.harwin.com/asset/640f59f4-1860-40fe-82ef-f2a104ffa7d8/DRG-00479-Technical-Drawing-Datasheet-M20-999-pdf.pdf)
+(issue 23, note 1) recommends 1.02 ±0.05 mm. For these eight nominal
+1.00 mm holes require **0.97–1.07 mm finished after plating**. Require
+confirmation of this tolerance, mating clearance and pin length before
+release. The JTAG signal order is specific to this board.
+
+Review
 the six power terminals separately for paste volume, board thickness,
 insertion and thermal profile. The six motor wire positions, fiducials
 and 38 probe pads have no placement operations. The FPGA module and
@@ -63,7 +70,10 @@ copper, rotated socket and missing socket on disposable copies. It does
 not certify the footprint library, solder wetting or process yield.
 An independent CAM readback and manufacturing review are still required.
 
-## Routing record for review candidate Q
+## Routing record for review candidate R
+
+R retains the copper of Q. R168 and R175 are 39 Ω in 1206 on R.
+The following routing history describes Q.
 
 The candidate used the generator at 72680ef. It left optional group
 packing and track shortening off. Rebuild in a scratch checkout after
@@ -85,7 +95,7 @@ any residual violation, open or schematic difference before replacement.
 Do not reuse measurements after regeneration without checking the board
 hash. Generated UUIDs and routing can vary.
 
-## Electrical warnings on Q
+## Electrical warnings carried from Q
 
 The export requires clean PCB DRC including warnings, clean schematic
 parity and no ERC errors. Read the full `erc.json`. Only the following
