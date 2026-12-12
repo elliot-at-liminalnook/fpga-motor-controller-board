@@ -545,6 +545,17 @@ class Script:
         self.quiet()   # drain both independently buffered replies before the next section
 
         self.add("sec", "pulses")
+        # A prior randomized read can leave BOTH status inputs in
+        # autonomous mode. Explicitly exercise each pulse in live mode
+        # and again when only a stop is accepted. Keep the randomized
+        # traffic that follows in live mode.
+        for ch in (0, 1):
+            for status in (0, 0x14, 0):
+                self.set(ch, "status", status)
+                for address, word in [(5,0), (0,1), (16,0), (16,1), (0,2)]:
+                    self.write(ch,address,word)
+                    self.done()
+            self.quiet()
         for i in range(60):
             ch = r.randrange(2)
             kind = r.randrange(6)
@@ -752,6 +763,8 @@ FAULTS = [
      "bit 4 of the identifier not compared: each channel obeys the other's frames"),
     ("same_reply_id", "regs", ".tx_id(id)", ".tx_id(11'h101)", ["two_nodes"],
      "both channels reply with identifier 0x101"),
+    ("autonomous_reconnect", "regs", "if (status[4] && status[2]) begin", "if (1'b0) begin",
+     ["pulses"], "autonomous control accepts live commands before stop"),
     ("heartbeat_value", "regs", "5'd5: heartbeat <= 1'b1;", "5'd5: heartbeat <= value[0];", ["pulses"],
      "the heartbeat depends on the value written"),
     ("heartbeat_sticks", "regs", "clear_fault <= 1'b0; heartbeat <= 1'b0; tx_req", "clear_fault <= 1'b0; tx_req", ["pulses"],

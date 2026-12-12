@@ -473,7 +473,7 @@ def spectrum_sweep(c_cer):
     ref = per_can(bus_current(*first, dead=True, l_motor=L_MOTOR),
                   bus_current(*second, angle, .25, True, L_MOTOR, speed), lead=False, c_cer=c_cer)
     check("4d. worst sampled stagger, modal vs three-node solve", worst, ref, 1e-6, "A rms")
-    print(f"INFO  {count} pairs, depth / current lag (rad) / A peak: {first}, {second}, "
+    print(f"INFO  {count} pairs, depth / current lag (rad) / A peak: {tuple(map(float,first))}, {tuple(map(float,second))}, "
           f"400 and {speed*400} Hz, offset {np.degrees(angle):.0f} deg, bank {bank+1}")
     return worst
 
@@ -558,7 +558,7 @@ ax2.axhline(LIMIT, color="red", ls="--", lw=1, label=f"provisional budget, {LIMI
 for i in (I_CONT, I_BURST, I_HELD):
     ax2.axvline(i, color="gray", lw=0.5, ls=":")
 ax2.set(xlabel="phase current in BOTH bridges, A peak (dotted: 30, 60, 76 A)", ylabel="current in each can, A rms",
-        title="Each of the fourteen cans against its rating")
+        title="Each of the twelve main cans against its rating")
 ax2.legend(fontsize=8)
 fig.tight_layout()
 fig.savefig(HERE / "dual_bus_capacitors.png", dpi=100)

@@ -1,5 +1,40 @@
 # Lesson 09 again: the bus capacitors of the two-channel board
 
+## Rev A update · December 12
+
+Run `python3 sim/09_bus_capacitors/dual.py` and
+`python3 fpga/dual/tests/test_interleave.py` from the repository root.
+The 14 TDK bulk capacitors include two at the drivers. Assume only six
+per bridge share ripple. The provisional budget is 2.56 A RMS per can,
+80% of the 3.2 A rating at 100 kHz. The factor is an engineering
+allowance. Verify the actual spectrum, temperature and unequal sharing.
+
+Both 20 kHz carriers start 450 of 1800 clocks apart. For each ceramic
+bias case the model samples 41,790 combinations of depth, current lag,
+angle and electrical frequency at up to 30 A per motor. Include dead
+time, compare correction, asymmetric driver delay and 16 µH winding
+ripple. Assume no help from the lead. An independent three-node solve
+checks the worst sampled point from the frequency-domain search.
+
+| Effective µF per 1210 | Worst sampled stagger, A | Sustained alignment, A |
+|---:|---:|---:|
+| 0.65 | 2.516 | 2.608 |
+| 0.50 | 2.520 | 2.615 |
+| 0.30 | 2.515 | 2.622 |
+
+**Sustained alignment fails.** It had been a required continuous case.
+The updated design latches both channels off and stops the watchdog
+on a wrong carrier peak. Only reset releases the latch. Alignment
+is now a fault exposure. The same 2.56 A budget still applies to
+continuous operation. The actual RTL test injected aligned, missing,
+early, late and extra peak signals. A common clock failure or a
+distorted pulse that leaves the peak signal correct needs separate
+protection. The 1.6% margin on the worst stagger result is too small
+to assume production sharing. This remains an engineering hold.
+The analytical plot uses ideal waveforms for comparison only.
+
+## Historical single-setting analysis before the Rev A changes
+
 **What to take away:** twelve capacitors for two bridges holds, but only
 just, and for a reason worth knowing. The FPGA switches both bridges
 from counters that run together, so the two bridges' ripple currents
