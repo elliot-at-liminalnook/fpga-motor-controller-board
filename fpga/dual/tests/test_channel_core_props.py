@@ -893,8 +893,8 @@ def pts_batt(log):
 
     out.append(("battery current with no limit (mean of 50 periods)", mean("free", ib), 4624, 0.02,
                 "vq = 20 counts x 7 pairs x 8 x kff 4000 / 256 = 17500; 17500 x 10000 / 32768 = 5340; x 28378 / 32768"))
-    out.append(("battery current held at the limit of 2000", mean("lim1", ib), 2000, 0.03, "the limit, register 30"))
-    out.append(("cut while held", mean("lim1", cut), 14173, 0.05, "2000 / 4624 x 32768"))
+    out.append(("battery draw after reserve", mean("lim1", ib), 1750, 0.03, "register 30 allocation 2000 minus 250 estimator reserve"))
+    out.append(("cut while held", mean("lim1", cut), round(1750 / 4624 * 32768), 0.05, "1750 / 4624 x 32768"))
     i = log.mark("lim1")
     out.append(("cut 9 periods after the limit is taken away", int(cut[i + 9]) if i is not None else None, 32768, 0,
                 "room 32767 / 8 = 4095 a period; 32768 / 4095 = 8.002, so 9 periods from any value"))
