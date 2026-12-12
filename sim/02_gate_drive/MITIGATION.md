@@ -283,3 +283,21 @@ also increases estimated channel heating here. The open-loop unclamped
 peaks above rating show why qualification is blocked. Avalanche, lead
 impedance and commutation dynamics determine the real voltage and energy.
 Keep these pulse results separate from the coupled short circuit.
+
+### Common source sensitivity on R · incomplete
+
+Run common_source.py with the R directory and a fresh output folder.
+Hold the extracted 28.82 nH total constant and allocate 0, 0.5, 1, 2 or
+4 nH to each source lead. The gate return remains outside that lead.
+See [TI SLPA009A](https://www.ti.com/lit/an/slpa009a/slpa009a.pdf)
+for the feedback mechanism. These are assumed partitions. The
+board extraction does not resolve the internal package.
+
+With no source allocation the abrupt baseline reproduced 171.03 V on
+the low side at 60.3 V and gave 148.62 V at 50.4 V. Using an approximately
+1.1 ns driver command transition at 50.4 V gave 148.62 V with zero lead
+inductance and 148.04 V at 0.5 nH per source. At 0.5 nH the external
+phase peaked at 146.32 V and the high-side gate reached 11.88 V relative
+to its internal source. Eight of twelve requested pairs did not converge,
+including every finite-rise case at 60.3 V. Keep all failed decks and
+attempts. The four results do not establish a trend or a worst case.
