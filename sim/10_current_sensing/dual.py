@@ -673,7 +673,7 @@ worst_sum_now = max(s[4][C_LATE] for s in sweep)
 worst_sum_right = max(s[4][round(c_late_right)] for s in sweep)
 worst_sum_zero = max(s[4][0] for s in sweep)
 top = sweep[-1]
-finding(f"THE LOOP'S TWO READINGS ARE GOOD. Inside the limit of part 2, A and B are within {max(np.abs(r['err'][:2][:, labels == p[0]]).max() for p in POINTS):.2f} A of the current "
+finding(f"At the characterization points, A and B are within {max(np.abs(r['err'][:2][:, labels == p[0]]).max() for p in POINTS):.2f} A of the current "
         f"at the middle of the quiet stretch at every point tried, 76 A included. Lesson 10's worst was 3.2 A at 30 A. At full depth they are off by up to {top[2]:.1f} A "
         f"at {I_USUAL:.0f} A ({top[2] / I_USUAL:.0%}), because at some rotor angles there is no quiet stretch left to read in.")
 bow_worst = max(np.abs((r["mean"] - r["true"])[:, labels == p_[0]]).max() for p_ in POINTS)
@@ -681,15 +681,15 @@ finding(f"THE MIDDLE VALUE IS NOT QUITE THE AVERAGE. The loop steers on the curr
         f"{bow_worst:.2f} A at the points tried, because the back-EMF turns while the duty is held. That is a property of 20 kHz PWM on a {L_M * 1e6:.0f} uH motor, not of the "
         f"sensing chain, and the closed-loop lessons (14, 15) already run with it.")
 finding(f"PHASE C IS READ {FRAME * 1e6:.2f} us LATER and the current has moved on by then: back-EMF / inductance, {abs(top[1]) * 2 * math.pi / 60 * POLE_PAIRS * FLUX / L_M / 1e6:.2f} A/us at "
-        f"{top[1]:.0f} rpm. That is up to {worst_c_inside:.1f} A at the points inside the limit and {top[3]:.1f} A at full depth. It does not reach the loop. "
+        f"{top[1]:.0f} rpm. That is up to {worst_c_inside:.1f} A at the characterization points and {top[3]:.1f} A at full depth. It does not reach the loop. "
         f"It does reach the check that the three add to zero ({limit_a:.1f} A allowed, {parameter('fpga/dual/rtl/channel_core.v', 'SENSE_N')} periods in a row).")
-finding(f"THE FAULT (the FAIL line above): C_LATE = {C_LATE} takes off {C_LATE / 256 * T_PWM * 1e6:.2f} us of the current's turning, and the frame is {FRAME * 1e6:.2f} us. And the turning is not "
+finding(f"CORRECTION SENSITIVITY. C_LATE = {C_LATE} takes off {C_LATE / 256 * T_PWM * 1e6:.2f} us of the current's turning, and the frame is {FRAME * 1e6:.2f} us. And the turning is not "
         f"what moved C: the slope inside the quiet stretch did, and that is in step with the current itself, a quarter turn from what C_LATE subtracts. So the correction "
         f"mends little when it is right and adds error when it is too large. Worst sum over the depths at {I_USUAL:.0f} A: {worst_sum_now:.2f} A as built, {worst_sum_right:.2f} A with "
         f"C_LATE = {round(c_late_right)}, {worst_sum_zero:.2f} A with 0, against {limit_a:.1f} A allowed. At {I_LIMIT:.0f} A and full depth, with the sampling capacitor's worst case, "
         f"as built it reaches {lim[C_LATE].max():.2f} A: over the limit at {(lim[C_LATE] > limit_a).mean():.0%} of rotor angles. The check waits for "
         f"{parameter('fpga/dual/rtl/channel_core.v', 'SENSE_N')} periods in a row and the rotor turns {turn_per_period:.0f} degrees a period there, so no false stop is expected; "
-        f"the margin is what is lost. PROPOSED, in fpga/dual/rtl/channel_core.v: C_LATE = {round(c_late_right)} (what its own comment means); see DUAL.md.")
+        f"the margin is what is lost. Calculated C_LATE from frame timing = {round(c_late_right)}.")
 
 # ================================================================== check 4
 print("4. Kelvin connection")

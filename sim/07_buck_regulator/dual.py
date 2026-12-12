@@ -510,7 +510,7 @@ note(f"pulse rate with the ripple {rr['pulse rate (kHz)']:.0f} kHz, without {res
 fig, axes = plt.subplots(2, 2, figsize=(11, 7.5), sharex="col")
 for col, (label, span) in enumerate([("battery full, worst load", 20e-6), ("battery full, quiet board", 80e-6)]):
     t, q, fbv, v12, il, _ = traces[label]
-    start = np.flatnonzero((q[:-1] < 0.5) & (q[1:] >= 0.5))[0] - 500
+    start = max(0, np.flatnonzero((q[:-1] < 0.5) & (q[1:] >= 0.5))[0] - 500)
     sel = slice(start, start + int(span / (t[1] - t[0])))
     us = (t[sel] - t[sel][0]) * 1e6
     top, bottom = axes[0][col], axes[1][col]
@@ -524,7 +524,7 @@ for col, (label, span) in enumerate([("battery full, worst load", 20e-6), ("batt
     bottom.set(xlabel="time (us)", ylabel="volts at the feedback pin")
     bottom.legend(fontsize="small", loc="center right")
 fig.suptitle("The two-channel board's 12 V regulator (LM5164): one pulse of fixed length each time the feedback pin falls to 1.2 V.\n"
-             "The saw-tooth on the pin is made by the 453 k and 3.3 nF, not by the rail. On a quiet board the pulses are far apart (here in pairs).")
+             "The saw-tooth on the pin is made by the 453 k and 3.3 nF, not by the rail. On a quiet board pulses can occur in groups.")
 fig.tight_layout()
 fig.savefig(HERE / "dual_buck_regulator.png", dpi=100)
 

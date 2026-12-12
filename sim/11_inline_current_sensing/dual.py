@@ -112,7 +112,7 @@ HALF, DEAD, SAMPLE_LAG, C_LATE = (rtl_param(n) for n in ("HALF", "DEAD", "SAMPLE
 T_PWM = 2 * HALF / F_CLK                                         # 50 us
 F_PWM = 1 / T_PWM
 T_DEAD = DEAD / F_CLK                                            # 417 ns
-T_LAG = SAMPLE_LAG / F_CLK                                       # 1.61 us after the middle of the period: A and B are read
+T_LAG = SAMPLE_LAG / F_CLK                                       # A and B are read together after the middle
 T_C_LATE = C_LATE / 256 * T_PWM                                  # 5.3 us after that: C is read (used only for a sensor check)
 assert re.search(r"nsum\s*=\s*-\(ia \+ ib\)", RTL), "channel_core.v no longer works phase C out from A and B"
 
@@ -120,7 +120,7 @@ assert re.search(r"nsum\s*=\s*-\(ia \+ ib\)", RTL), "channel_core.v no longer wo
 VBUS = 50.4                     # V: 12 cells full
 VBUS_LOW = 36.0                 # V: 12 cells at 3.0 V
 I_HOLD = 76.0                   # A: the largest phase current the board holds (L15, rotor clamped)
-I_LIMIT = 70.0                  # A: the FPGA's own winding limit after reset, register 32 (L15)
+I_LIMIT = 70.0                  # A: historical overload characterization, above the Rev A ceiling
 I_PEAK_L15 = 76.0               # A: the worst winding peak L15 saw with the limit at 70 A and the motor turning fast
 FW_RPM = 15600.0                # RPM: the fastest L15 ran, with field weakening
 V_TRIP_LATEST = 63.9            # V: the over-voltage trip at its latest (L13; ../17_supplies/run.py uses the same figure)
@@ -437,7 +437,7 @@ def fitted_lag(offset):
 
 check(f"phase lag of the chain at {FW_RPM:.0f} RPM ({W_FW / 2 / math.pi:.0f} Hz), deg", hand_lag, fitted_lag(0), 0.02, "deg")
 # Tolerance 0.02 degrees: what is left is the difference of two nearly equal angles, so a percentage would mean nothing.
-check("the same, read the FPGA's 1.61 us after the middle, deg", hand_lag_fpga, fitted_lag(N_LAG), 0.02, "deg", absolute=True)
+check(f"the same, read {T_LAG * 1e6:.2f} us after the middle, deg", hand_lag_fpga, fitted_lag(N_LAG), 0.02, "deg", absolute=True)
 info(f"chain: {TAU_A * 1e9:.0f} ns (amplifier, 400 kHz) + {TAU_F * 1e6:.1f} us (filter) = {D_LIN * 1e6:.2f} us. The gate driver passes each edge on "
      f"{T_PD * 1e9:.0f} ns late (DRV page 12). The FPGA reads SAMPLE_LAG = {SAMPLE_LAG} clocks = {T_LAG * 1e6:.2f} us after the middle of the period, "
      f"which is {D_LIN * 1e6:.2f} + {T_PD * 1e6:.1f} us: the wait is there to cancel those two (channel_core.v says so).")
@@ -553,7 +553,7 @@ def longest_outside(v):
     return (ends - starts).max() * DT if starts.size else 0.0
 
 
-# The sweep is run at I_LIMIT, the most the FPGA lets a winding carry while the motor turns (register 32 after reset).
+# The historical overload sweep remains. Rev A requests are checked separately.
 DEPTHS = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 0.95, 1.0]
 I_RUN = I_LIMIT
 sweep = {}
@@ -739,6 +739,51 @@ for amps, label in ((I_HOLD, "OUT to the motor"), (-I_HOLD, "IN to the bridge"))
          f"({(v0.min() - VS / 2) / K_V_PER_A:.1f} to {(v0.max() - VS / 2) / K_V_PER_A:.1f} A without); the levels are +/-{I_TRIP:.1f} A")
 check_bound(f"{I_RUN:.0f} A turning, WITH the disturbance: longest time past a trip level, us", CMP_DELAY * 1e6, trip_time_cm * 1e6, "us")
 info(f"the most negative the trip's input looks in that sweep: {seen_lo_cm:.1f} A")
+# Compare simultaneous A/B samples, including reconstructed C, at the
+# two Rev A requests. Preserve the older overload cases separately.
+# Alternative offsets are diagnostics. No retiming of the converter
+# sequencer, control pipeline or independent trip path is assumed.
+def compare_sample_windows(amps):
+    clocks = np.arange(0, 2 * SAMPLE_LAG + 1, dtype=int)
+    edge = np.zeros(len(clocks))
+    total = np.zeros_like(edge)
+    clean = np.zeros_like(edge)
+    duration = 0.0
+    for depth in DEPTHS:
+        for angle in (0.0, 0.3, 0.6, 0.9):
+            count = periods_for(depth)
+            ideal = waveform(depth, count, angle, amps)
+            noisy = waveform(depth, count, angle, amps, with_cm=True)
+            centers = np.arange(2, count - 1) * N_PER + N_PER // 2
+            samples = centers[:, None] + 2 * clocks
+            assert samples.max() < count * N_PER
+            wanted = ideal["fund"][:, centers + N_PD + N_DEAD // 2, None]
+
+            def sampled(signal):
+                a, b = code_to_amps(to_code(signal["v_adc"][:2, samples]))
+                return np.stack((a, b, -a-b))
+
+            a, b = sampled(ideal), sampled(noisy)
+            for metric, difference in ((edge, b-a), (total, b-wanted), (clean, a-wanted)):
+                np.maximum(metric, np.abs(difference).max(axis=(0, 1)), out=metric)
+            duration = max(duration, *(longest_outside(v[2 * N_PER:]) for v in noisy["v_adc"]))
+            if angle == 0.3:
+                reference = readings(noisy, "fpga")[0]
+                assert np.allclose((b-wanted)[:, :, SAMPLE_LAG].T.ravel(), reference)
+    for tag, clock in (("actual", SAMPLE_LAG), ("least pickup", int(edge.argmin())),
+                       ("least total", int(total.argmin()))):
+        info(f"{amps} A, {tag}, lag {clock} clocks: worst edge change {edge[clock]:.3f} A, "
+             f"total error {total[clock]:.3f} A, clean error {clean[clock]:.3f} A")
+    check_bound(f"{amps} A turning, actual ADC timing: edge change", A_PER_COUNT, edge[SAMPLE_LAG], "A")
+    check_bound(f"{amps} A turning, with disturbance: time beyond comparator level", CMP_DELAY * 1e6, duration * 1e6, "us")
+    for sign in (-1, 1):
+        check_bound(f"{sign * amps} A stationary, with disturbance: time beyond comparator level", CMP_DELAY * 1e6,
+                    longest_outside(held_still(sign * amps, True)) * 1e6, "us")
+
+
+for request in (30, 60):
+    compare_sample_windows(request)
+
 hold_ok = I_TRIP - worst_dip - CMP_OFFSET / K_V_PER_A
 R_MID_NEW = 24.3e3
 i_trip_new = (VS * (R_MID_NEW + R_BOT) / (R_TOP + R_MID_NEW + R_BOT) - VS / 2) / K_V_PER_A
