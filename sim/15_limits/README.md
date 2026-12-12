@@ -255,3 +255,9 @@ trial 5 and retained braking through that restart attempt (off at
 182.74 ms). Its 90% target and divisor 64 apply in both directions.
 The 70.11 A instantaneous phase peak in the staged reversal needs
 hardware review separately from the averaged acceleration criterion.
+
+At 93bbe87 the full limits run passed. The averaged peak was 61.6 A.
+The direct source still accepted 6.984 J with zero charge permission
+and reached 15.643 A reverse. The ideal blocker and two brakes reduced
+return to zero in that fixture, with a bus peak of 57.28 V and 7.140 J
+dumped. Physical reverse isolation remains necessary for that guarantee.

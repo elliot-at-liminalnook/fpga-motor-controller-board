@@ -367,3 +367,15 @@ also checks final gate discharge. It cannot establish safe operation
 across temperature, diode recovery, avalanche, opposite current,
 component spread or driver limits. Re-extract the changed layout,
 check both switches and repeat the [driver-pin study](../../board/dual/fields/README.md#driver-pin-replay-on-r--hold).
+
+### 5 A follow-up on the 470 nF candidate
+
+One of the 21 unresolved rows above closed on a finer paired retry.
+Run the archived damping/retry5.py from the source root with the path
+to studies/geometry/R. At 0.08 and 0.04 ns maximum trapezoidal steps,
+the peak across the upper device was 53.294 V and the lower 53.003
+and 53.002 V. Positive channel energy was 20.182 µJ and branch loss
+0.981 µJ. Relative flux and charge discrepancies were below 1e-8.
+Gear at 0.02 ns gave 53.294 and 53.002 V. Four of eight attempts
+aborted, including both 0.01 ns runs. Numerical sensitivity remains.
+All 20 still unresolved rows concern the alternative transistor.

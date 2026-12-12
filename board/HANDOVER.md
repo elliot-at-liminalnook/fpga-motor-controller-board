@@ -2,6 +2,14 @@
 
 ## Start here · December 12 · Rev A R on hold
 
+Use [the final regression](dual/REGRESSION.md) at 93bbe87 and
+[latest braking results](dual/BRAKING.md#integrated-braking-at-93bbe87).
+The first candidate for redesign is a local 470 nF effective, 0.22 Ω
+series branch with a 4 nH assumed connection across each bridge supply.
+It is absent on R. Check feasibility under bias and pulse loading before
+rerouting. Keep the 25K FPGA for now. Repeat braking with staged commands
+and a failed branch. No full stopping distance is established.
+
 Read [current results](STATUS.md#checks-2026-12-12), the
 [review plan](dual/REV-A-PLAN.md) and [decision 44](decisions.md#owner-44).
 The routed candidate has review exports. Keep the release hold through

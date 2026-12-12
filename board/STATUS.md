@@ -30,7 +30,7 @@ and [review plan](dual/REV-A-PLAN.md).
   independent of powered position control.
 - The [25K FPGA](../fpga/dual/README.md) now withholds short PWM
   starts and detects bursts of implausibly fast encoder edges. The
-  05933f6 placement estimated 60.6 MHz against 36 MHz requested.
+  93bbe87 placement estimated 114.7 MHz against 36 MHz requested.
   Verify the five [input detours](../fpga/dual/DRV8353.md#timing-on-the-routed-rev-a-candidate)
   and possible repeated serial-clock crossings. [File integrity](../fpga/dual/LOADING.md)
   has a separate offline check. No programmer or loading path is approved.
@@ -42,11 +42,15 @@ and [review plan](dual/REV-A-PLAN.md).
   No procurement or fabrication is authorized. Use the revision-specific
   review evidence for FPGA timing and regression results.
 
-- The current regression is open. The revised field weakening passed
-  [draw limiting](../sim/15_limits/README.md) but left a braking torque
-  shortfall in a staged reversal. Sensing, parameter spread and historical
-  baseline discrepancies remain. See [handover](HANDOVER.md) and
-  [deferred cost work](REV-B-BACKLOG.md).
+- [Final regression](dual/REGRESSION.md) at 93bbe87 finished with 101
+  zero exits in 110 commands. The full make target remains red. The
+  revised field weakening passed limits, properties and faults. Five
+  dual simulations and four historical commands failed.
+- **Ordinary switching is a blocker.** The [nonlinear model](../sim/02_gate_drive/MITIGATION.md#local-rail-damping-on-r)
+  reached 141.35 V on a 100 V switch at 50.4 V and 30 A. The promising
+  local damping candidate needs new geometry and qualification. The
+  [brake rerun](dual/BRAKING.md#integrated-braking-at-93bbe87) lost M2
+  in two abrupt two-bank reversals. Keep fabrication on hold.
 
 The following entries describe older revisions.
 

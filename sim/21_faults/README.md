@@ -575,3 +575,18 @@ the link latch persists and no gate re-enables. Use another case with
 reconnection at 250 ms to check the original post-shutdown restart
 condition. Require at least 20 measurements after a 0.5 ms settling
 interval in each case. A missing window fails the test.
+
+## Integrated rerun at 93bbe87
+
+The 90% field weakening target with divisor 64 passed the full fault
+script including both reconnect times. A run request at 176 ms during
+autonomous braking left the link latch set. Gates shut off at 182.740 ms
+and the recorded phase peak after shutdown was 0.001 A. A 12-step
+reversal averaged −58.1 A just before disconnection with −42.8 A at
+the source. The ideal bank took 19.09 J and the bus reached 57.62 V.
+Without dissipation the one-axis trip took 257.2 µs, two axes 87.7 µs.
+The latter reached 63.63 V. See [physical bank sensitivities](../../board/dual/BRAKING.md#integrated-braking-at-93bbe87).
+
+A successful shutdown timing check does not establish survival. The
+failed amplifier case on motor 2 reached 146.40 A before shutdown at
+838.1 µs. Recovery still drew 358.6 A. Retain both holds.

@@ -137,3 +137,23 @@ The owner authorized additional software for this work on December 12.
 Check the official upstream source, release signatures or hashes where
 available, dependencies, installation risk and compatibility before
 installing anything. Prefer isolated installs and skip unverified sources.
+
+## December 12 completion record · owner review only
+
+- Routed and exported candidate R. [Status](../STATUS.md) identifies
+  the PCB digest, design checks and outstanding exceptions. The review
+  set includes source, an offline board viewer, Gerbers and drills,
+  parts, placements, fixture, process notes and a staged bench plan.
+- Compared filled copper, via sharing, switch loops with returns,
+  driver and clock coupling and both-channel thermal sensitivity.
+  The [rail experiment](../../sim/02_gate_drive/MITIGATION.md#local-rail-damping-on-r)
+  shows a possible change for the next layout. R remains unsafe to release.
+- At 93bbe87 the implemented host and FPGA exercised both simulated
+  motors. Final routing meets the modeled clock targets. The integrated
+  run ended at 19:21 UTC with [nine failures](REGRESSION.md). Follow-up
+  host, serial timing and brake studies completed by 19:31 UTC.
+- [Braking](BRAKING.md#integrated-braking-at-93bbe87), driver stress,
+  current sensing, the pack path, load support, thermal performance,
+  parts and manufacturing remain open. No approval for production,
+  flashing, energized tests or purchase. Use [handover](../HANDOVER.md)
+  for the next work and [Revision B](../REV-B-BACKLOG.md) for cost work.

@@ -4,6 +4,9 @@
 a full pack and a stationary load. A working resistor does not replace a
 wheel stop or a spring-applied holding brake.
 
+Use [the integrated rerun](#integrated-braking-at-93bbe87) for current
+reversal results. Earlier profiles are retained for comparison.
+
 ## Electrical interface
 
 Use two independent external resistor assemblies, each **0.90 Ω ±5% installed**
@@ -217,3 +220,40 @@ remaining bank in this specific trajectory. Neither the request nor
 the winding setting bounds instantaneous current. Do not adopt 40 A
 as a fallback rating. There is no demonstrated advance warning of
 bank loss and no full stop or loaded joint validation in this sweep.
+
+## Integrated braking at 93bbe87
+
+These results supersede the earlier reversal and remaining-bank pilot
+numbers above. Use the same profiles with the final field weakening
+setting. The simulated lead opens 3 ms after the final command. The
+observation ends 12 ms later. Starting speed, current and the time of
+opening change with the ramp, so this compares complete trajectories.
+
+| Both axes commanded | Trials keeping both axes braking | Observed failure |
+|---|---:|---|
+| Two banks, abrupt 60 A reversal | 4/6 | M2 lost in the split and late nominal-rail cases |
+| Two banks, 12 steps to 60 A | 6/6 | No gate loss within the window |
+| One bank, 60 A, either profile and reversal | 0/8 | One or both axes off |
+| One late bank, abrupt 10–30 A | 6/6 | No gate loss within the window |
+| One late bank, abrupt 40 A | 1/2 | Mixed thresholds lost M1 |
+| One late bank, 12 steps to 20, 30 or 40 A | 6/6 | No gate loss within the window |
+| One late bank, 50 A, abrupt or staged | 0/4 | One or both axes off |
+
+In the two-bank split and late failures M2 crossed 80 A and the trip
+latched 401.5 and 204.8 µs after opening. Phase peaks were 81.18 and
+80.24 A. The bus stayed below 58.52 V against the modeled 60.27 V
+threshold. Increasing the resistor rating alone cannot fix this.
+
+In the one-late-bank 40 A mixed case the abrupt command produced
+59.605 V against M1's 58.686 V threshold and lost M1 after 815 µs.
+The staged command reached 58.242 V and kept both braking. Their
+speeds were still 11,815 and 12,140 rpm. At 50 A the staged nominal
+case lost both axes and reached 61.425 V. Require a complete stop
+trajectory, branch monitoring, actual loads and independent support.
+No fixed fallback rating follows. Keep fast trips and test a ramp
+with the actual deadline to stop.
+
+Reproduce from the source root with brake_corners.py in sim/21_faults
+using --split and --reserve separately. Run stop_window.py with the
+output CSV path after --split. The archive includes the extra staged.py
+driver in evidence/integrated, the three event traces and all results.
