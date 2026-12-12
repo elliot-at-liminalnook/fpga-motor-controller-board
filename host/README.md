@@ -7,15 +7,16 @@ it with a motor.
 
 ## What to take away
 
-- The board is commanded by reading and writing 33 numbered **registers**
+- The board is commanded by reading and writing 44 numbered **registers**
   (a register is one 16-bit number held in the FPGA). The library turns
   amperes, rpm, turns and volts into those numbers and back.
 - The library was tested against the **real Verilog** of the board's
   register block, run in simulation one clock at a time, and against the
   project's reference CAN FD encoder. It was **not** tested on hardware.
 - The motor only runs while the host keeps sending a **heartbeat** (a
-  message that says "I am still here"). If the host stops, the board stops
-  the motor by itself within 10 ms plus the ramp down.
+  message that says "I am still here"). After about 10 ms of silence the FPGA invokes the
+  configured [link-loss action](#when-the-host-stops-sending-heartbeats).
+  A settled joint in hold mode may continue to apply torque.
 
 ## What is in the folder
 
@@ -59,7 +60,7 @@ Units:
 | Bus voltage | converter code x 85.7 / 4096 | 21 mV |
 | Electrical angle | 65536 to an electrical turn | 0.0055 degrees |
 
-`python3 -m motorctl registers` prints all 33 with their units.
+`python3 -m motorctl registers` prints all 44 with their units.
 
 ## Using the command line
 
@@ -137,7 +138,7 @@ Verilog; `controller.py` cites the lines):
   thermal state (36 and 37). The timer rounds down to 102.4 ms bins.
   The startup cap is 30 A for at least 58 s. The cold burst lasts up to
   0.49 s from first heavy demand. Cooling or a thermal fault can reduce
-  the cap independently of the requested value. Use, `set_field_weakening()` (whole amps, in
+  the cap independently of the requested value. Use `set_field_weakening()` (whole amps, in
   the high byte of register 6).
 - **Identification.** `identify(test_current_a)` runs the board's own
   measurement of the motor (`fpga/dual/rtl/identify.v`). THE MOTOR TURNS.
@@ -183,13 +184,13 @@ python3 host/tests/run_all.py            # all five, about a minute and a half
 python3 host/tests/test_registers.py     # or any one alone
 ```
 
-| Test | What it compares | Checks |
-|---|---|---|
-| `test_registers.py` | Every register's frames and units against bytes worked out by hand; the status word bit by bit; the register list against the Verilog's text. | 48 |
-| `test_frames.py` | The library's frames as bits against `fpga/can/canfd_ref.py` (7424 protocol frames, 300 random ones); the decoder. | 11 |
-| `test_identify.py` | The identification sums against a hand calculation (0.1 %), and against the lines of `sim/16_identify/run.py` read from that file and run (1 part in 10^12). | 24 |
-| `test_controller.py` | The sequences (heartbeat, enable, faults, limits, identification, JSON, self-test, command line) on the simulated board. | 84 |
-| `test_verilog.py` | The library against the real `can_regs2.v` + `can_fd.v`, built by Verilator and driven one clock at a time: every address written and read back, the output pins, the reply frames bit for bit, damaged frames, channel 2, and three planted faults that must be caught. | 37 |
+| Test | What it compares |
+|---|---|
+| `test_registers.py` | Every register's frames and units against bytes worked out by hand; the status word bit by bit; the register list against the Verilog's text. |
+| `test_frames.py` | The library's frames as bits against `fpga/can/canfd_ref.py` (7424 protocol frames, 300 random ones); the decoder. |
+| `test_identify.py` | The identification sums against a hand calculation (0.1 %), and against the lines of `sim/16_identify/run.py` read from that file and run (1 part in 10^12). |
+| `test_controller.py` | The sequences (heartbeat, enable, faults, limits, identification, JSON, self-test, command line) on the simulated board. |
+| `test_verilog.py` | The library against the real `can_regs2.v` + `can_fd.v`, built by Verilator and driven one clock at a time: every address written and read back, the output pins, the reply frames bit for bit, damaged frames, channel 2, and three planted faults that must be caught. |
 
 `test_verilog.py` builds in a temporary folder (or the one named by the
 environment variable `MOTORCTL_BUILD`). It does not touch
@@ -202,8 +203,11 @@ fast part of a rate-switched frame is five bit times long, not six. This
 board's protocol never switches rate, so the host's frames do not go down
 that path.
 
-The tests are not part of `make check`. Adding them is the owner's
-decision (the Makefile is not this folder's).
+The root `make check` runs `host/tests/run_all.py` and the
+[closed-loop host demonstration](../sim/14_closed_loop/host_demo.py).
+The latter connects the Python controller to two FPGA channels on the
+same simulated bus, with motor feedback. Only the verifier inspects the
+plant output. See the test logs for the current counts.
 
 ## What is not tested
 
@@ -222,11 +226,12 @@ decision (the Makefile is not this folder's).
   allows 10 ms. A desktop operating system can stall a Python thread for
   longer than that, and a USB adapter adds delay of its own. The test
   prints the longest gap it saw on the test machine (about 4 ms on a busy
-  one) but that says nothing about another machine or an adapter. If the
-  heartbeat is late the board stops the motor and reports `fault_link`:
-  the failure is safe, but it will be a nuisance if it is common.
-- **Both channels on one bus at once.** The Verilog test runs each
-  channel's register block alone.
+  one) but that says nothing about another machine or an adapter. A missed
+  deadline can initiate a stop, braking or powered hold. Check the
+  selected response, CAN latency and load support before operation.
+- **Both channels on a physical bus.** The demonstration uses
+  a simulated transport and scheduled frames. Check arbitration,
+  bus load, error recovery and adapter buffering on the target system.
 - **What the board does with a register.** The library is tested up to the
   register block's pins. That 10 A in register 1 becomes 10 A in a motor
   is the subject of lessons 14 to 16, in simulation.
