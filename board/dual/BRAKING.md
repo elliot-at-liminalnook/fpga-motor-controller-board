@@ -94,6 +94,13 @@ increases it by half. The matrix also removes the other channel entirely.
 An opening under load, current distribution within each bank, mutual
 inductance and contact heating still require physical qualification.
 
+The 659-row study on December 12 passed the half-step comparison for
+unequal banks (under 0.1 V peak change and 1% energy change with a 1 mJ
+floor). At 19,040 rpm, with one channel lost and an open element on
+the other, the two assignments reached 66.50 V and 65.19 V across the
+lead sweep. Both cross the earliest TVS conduction threshold. At 15,660
+rpm the corresponding peaks were 58.89 V and 58.64 V. Neither speed is qualified. Keep the higher-speed cases on hold.
+
 ## Faults requiring system controls
 
 - A full battery connected directly to VBUS sees reverse current before

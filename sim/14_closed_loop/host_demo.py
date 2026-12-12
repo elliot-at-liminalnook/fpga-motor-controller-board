@@ -30,6 +30,7 @@ class PlantBus(VerilogBus):
 
     def sleep(self,seconds):
         left=round(seconds*rig.CLK)
+        if left<0: raise ValueError("negative simulation delay")
         while left:
             n=min(left,36000)
             if "0" in self.play("1"*n):
@@ -62,9 +63,11 @@ def demo():
             axis.set_battery_limits(15,0)
             axis.set_winding_limit(60)
             axis.set_link_action("hold" if axis is joint else "brake")
+            initial=axis.thermal()
+            assert initial["shutdown"] and initial["applied_a"]==0,initial
+            axis.clear_faults()
             cap=axis.thermal()
             assert abs(cap["applied_a"]-30)<.1 and not cap["boost"],cap
-            axis.clear_faults()
             print(f"M{axis.channel} proof {axis.startup().raw:04x}, startup cap {cap['applied_a']:.2f} A")
         for axis in axes:
             for a in axes:
@@ -75,9 +78,14 @@ def demo():
         joint.set_position(0,15,round(scale*wn**2),round(scale*2.2*wn/.001))
         wheel.set_torque(10)
         maintain(.055)
-        sample=wheel.measurements()
+        # Average over switching ripple while staying inside the link watchdog.
+        samples=[wheel.measurements() for _ in range(4)]
+        sample=samples[-1]
+        mean_iq=np.mean([m["iq_a"] for m in samples])
+        print("Mean measured iq over 4 CAN reads",mean_iq)
         print("Driving M2",sample)
-        assert sample["speed_rpm"]>250 and abs(sample["iq_a"]-10)<2
+        assert sample["speed_rpm"]>250 and abs(mean_iq-10)<2
+        assert bus.now()<.060, "telemetry exceeded the scheduled heartbeat window"
         maintain(.060)
         silent=bus.now()
         bus.sleep(.138-silent)
