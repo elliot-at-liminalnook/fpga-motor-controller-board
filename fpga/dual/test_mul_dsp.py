@@ -35,7 +35,7 @@ RTL = [HERE / "rtl" / f for f in ("dual_top.v", "channel_core.v", "drv8353_cfg.v
     + [FPGA / "trial" / "rtl" / f for f in ("pwm3.v", "quad_enc.v", "safety.v")] + [FPGA / "can" / "can_fd.v"]
 FAULTS = {1: "one bit of the answer wrong", 2: "operands taken as unsigned", 3: "answers one clock late", 4: "the last answer added in"}
 PLACES = ["channel 1's own", "channel 1's current loop's", "channel 2's own", "channel 2's current loop's", "identify.v's (shared)"]
-PERIODS = 30          # PWM periods each whole-design run lasts
+PERIODS = 40          # five periods for stop proof, 24 wake, 4 SPI, ADC restart and PWM
 
 fails = 0
 

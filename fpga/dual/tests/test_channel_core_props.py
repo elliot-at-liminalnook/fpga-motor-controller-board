@@ -178,12 +178,12 @@ PLANTED = [
      "foc_checked && !foc_bad && ident_mul_ok;",
      "foc_checked && !foc_bad && (ident_mul_ok || plant == 8'd17);"),
     (18, "trip-stop", "the PWM stops 20 clocks late  [on the proposed change]",
-     "    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD)) pwm (",
+     "    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START)) pwm (",
      "    reg [7:0] plant; reg fixon;\n"
      "    reg [19:0] gate_d;\n"
-     "    always @(posedge clk) gate_d <= {gate_d[18:0], t2 || tripped};\n"
-     "    wire late_gate = run && awake && !fault_drv && !fault_brake && !fault_still && line_ok && !gate_d[19];\n"
-     "    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD)) pwm ("),
+     "    always @(posedge clk) gate_d <= {gate_d[18:0], run && awake && !halt};\n"
+     "    wire late_gate = gate_d[19];\n"
+     "    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START)) pwm ("),
     (19, "reset-pls", "the latch is not clocked after reset",
      "if (!booted) begin booted <= 1'b1; pulse <= 4'd8; end",
      "if (!booted) begin booted <= 1'b1; pulse <= (plant == 8'd19) ? 4'd0 : 4'd8; end"),
@@ -837,7 +837,13 @@ def check_zero(log):
             continue
         checked += 1
         why = None
-        if count[k] != zcount[k]:
+        if not awake[k + 1]:
+            # A hardware trip now aborts the ADC/driver transaction before
+            # safety drops run. Verify the abandoned accumulator was cleared.
+            if zeroed[k + 1] or zn[k + 1] != 0:
+                why = "driver disabled during calibration, accumulator still active"
+            acc[:] = 0
+        elif count[k] != zcount[k]:
             notes["zero_given_up"] += 1
             if not zeroed[k + 1] or (z[k + 1] != z[k]).any():
                 why = (f"the count is {count[k]}, it began at {zcount[k]}: the measurement should be given up and the zeros "

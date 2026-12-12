@@ -147,7 +147,8 @@ static bool go_was = false, kick_watch = false, expect_reset_quiet = false, expe
 static i64  kick_fall_t = 0, go_rise_t = -1, last_kick_t = -1, max_kick_gap = 0;
 static long looks_low = 0, looks = 0, off_edge_changes_ok = 0, kick_changes = 0, gate_rises = 0, go_rises = 0, trst_rises[2] = {0, 0};
 static long cov_gate = 0, cov_en = 0, cov_trst = 0, cov_kick = 0, cov_run = 0, cov_cs = 0, falls = 0, narrow_falls = 0;
-static bool kick_alive_watch = false;
+static bool kick_alive_watch = false, config_seen = false;
+static i64 max_config_gap = 0;
 static void monitor(int kind) {
     bool go = TOPSIG(go);
     unsigned lo = lows(), dr = drv(), tr = tri();
@@ -170,11 +171,16 @@ static void monitor(int kind) {
                   kind == E_LOCK_FALL ? "LOCK fell" : kind == E_LOCK_RISE ? "LOCK rose" : kind == E_50 ? "an edge of clk50" : kind == E_NEG36 ? "the falling edge of clk36" : "an input changed",
                   lows_was, lo, drv_was, dr, tri_was, tr);
     }
+    if (kick_alive_watch && go && ((~tr & dr) & 3)) config_seen = true;
     // P4: the watchdog kick after LOCK has fallen
     if (((lo ^ lows_was) >> 16) & 1) {
         kick_changes++;
         if (kick_watch && t > kick_fall_t + PERIOD) fail(P4, "wdt_kick changed %.3f us after LOCK fell (one PWM period is 50 us)", (t - kick_fall_t) / (double)US);
-        if (kick_alive_watch && last_kick_t >= 0 && t - last_kick_t > max_kick_gap) max_kick_gap = t - last_kick_t;
+        if (kick_alive_watch && last_kick_t >= 0) {
+            i64& longest = config_seen ? max_config_gap : max_kick_gap;
+            if (t - last_kick_t > longest) longest = t - last_kick_t;
+        }
+        config_seen = false;
         last_kick_t = t;
     }
     if (go && lock && t - t_rise >= NEED) kick_watch = false;
@@ -411,7 +417,7 @@ int main(int argc, char **argv) {
             phase = "running";
             long more = uni(0, 70) * 1800 + uni(0, 1799);                                 // 24 periods to wake, 40 to find zero: before, during or after
             long gates_before = gate_rises, kicks_before = kick_changes;
-            kick_alive_watch = true; last_kick_t = -1;
+            kick_alive_watch = true; config_seen = false; last_kick_t = -1;
             clocks(more);
             kick_alive_watch = false;
             if (more > 30 * 1800 && gate_rises == gates_before) fail(RIG, "no gate command rose in %ld clocks of RUN", more);
@@ -429,6 +435,7 @@ int main(int argc, char **argv) {
     stat["looks"] = looks; stat["looks_go_low"] = looks_low; stat["falls"] = falls; stat["narrow_falls"] = narrow_falls;
     stat["cov_gate"] = cov_gate; stat["cov_en"] = cov_en; stat["cov_trip_reset"] = cov_trst; stat["cov_kick"] = cov_kick; stat["cov_run"] = cov_run; stat["cov_cs_low"] = cov_cs;
     stat["safe_at_fall"] = off_edge_changes_ok; stat["go_rises"] = go_rises; stat["fresh_checks"] = fresh_checks; stat["frames"] = frames_played;
+    stat["config_gap_us"] = max_config_gap / (double)US;
     stat["kick_changes"] = kick_changes; stat["gate_rises"] = gate_rises; stat["max_kick_gap_us"] = max_kick_gap / (double)US;
     stat["sim_ms"] = t / (double)MS; stat["clk36_edges"] = cyc; stat["finished"] = aborted ? 0 : 1;
     for (auto &s : stat) printf("STAT %s %.3f\n", s.first.c_str(), s.second);

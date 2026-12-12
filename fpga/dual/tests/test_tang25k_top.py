@@ -250,7 +250,7 @@ def main():
           f"(by hand 2,621,447.8 to 2,621,495.6); the reset after it: {g('reset_clocks'):.0f} clocks (by hand 256); "
           f"trip_reset high {g('trip_reset_clocks'):.0f} clocks (by hand 8)")
     print(f"        {g('frames'):.0f} CAN frames played and acknowledged; the gate commands rose {g('gate_rises'):,.0f} times; "
-          f"wdt_kick changed {g('kick_changes'):,.0f} times, at most {g('max_kick_gap_us'):.3f} us apart while running")
+          f"wdt_kick changed {g('kick_changes'):,.0f} times, at most {g('max_kick_gap_us'):.3f} us apart outside configuration")
 
     # is the test looking at anything? (each of these, were it zero, would make a pass above mean nothing)
     print("\n2. WHAT THE RUNS REACHED (a pass above means little if these are zero)")
@@ -269,9 +269,13 @@ def main():
     report(all(g(f"loss_kind_{k}") > 0 for k in range(3)),
            "LOCK lost with clk36 carrying on %d, going wrong %d, stopping %d" % tuple(g(f"loss_kind_{k}") for k in range(3)))
     report(g("fresh_checks") == g("go_rises") and g("go_rises") >= 4 * SEEDS, f"the restart was checked after every go ({g('fresh_checks'):.0f} of {g('go_rises'):.0f})")
+    # The two SPI buses are independent. A driver takes 156 us of its ADC
+    # link, followed by 19 us ADC setup and up to one more PWM period.
+    # Separate a gap only when a driver select was physically asserted.
+    report(0 < g("config_gap_us") <= 250., f"driver selected, longest watchdog gap {g('config_gap_us'):.3f} us (limit 250)")
     # by hand: the kick changes when channel 1's sum finishes, then when channel 2's does, in turn; each finishes once
     # in a PWM period of 50 us, so two changes are never further apart than one period
-    report(0 < g("max_kick_gap_us") <= 50.0, f"while running, wdt_kick never stood still longer than one PWM period: {g('max_kick_gap_us'):.3f} us (by hand at most 50)")
+    report(0 < g("max_kick_gap_us") <= 50.0, f"outside driver configuration, wdt_kick never stood still longer than one PWM period: {g('max_kick_gap_us'):.3f} us (by hand at most 50)")
 
     # ---------------------------------------------------------------- planted faults
     print(f"\n3. PLANTED FAULTS: each check must fail on a copy with one fault (seeds 0 to {MUTANT_SEEDS - 1})")
