@@ -1393,6 +1393,15 @@ class Negotiator:
             # not known here, so they join nothing)
             if z.GetNetname() == net and not z.GetIsRuleArea() and net not in self.g.free_nets:
                 items.append(("zone", z))
+        # Opt in after a zone refill. Same-net grid cells in a void
+        # (e.g. clearance around the adjacent high-side gate) are not
+        # valid landings. Cache per layer for the lifetime of islands().
+        filled = {}
+        if net in getattr(self, "filled_terminals", ()):
+            for kind, z in items:
+                if kind == "zone":
+                    filled[id(z)] = {pcbnew.LayerName(l):z.GetFilledPolysList(l)
+                                     for l in z.GetLayerSet().CuStack()}
         parent = list(range(len(items)))
 
         def find(i):
@@ -1427,6 +1436,9 @@ class Negotiator:
                     return False
                 return item.HitTest(here, bl.MM(0.001))
             if kind == "zone":
+                if id(item) in filled:
+                    return any(poly.Contains(here) for lid,poly in filled[id(item)].items()
+                               if layer is None or layer==lid)
                 layers = {pcbnew.LayerName(l) for l in item.GetLayerSet().CuStack()}
                 return (layer is None or layer in layers) and item.Outline().Contains(here)
             return False
@@ -1471,13 +1483,14 @@ class Negotiator:
                     i0, j0 = self.g.cell(bl.mm(box.GetLeft()), bl.mm(box.GetTop()))
                     i1, j1 = self.g.cell(bl.mm(box.GetRight()), bl.mm(box.GetBottom()))
                     i0, j0, i1, j1 = max(i0, 0), max(j0, 0), min(i1, self.nx - 1), min(j1, self.ny - 1)
-                    outline = item.Outline()
-                    inside = [j * self.nx + i for j in range(j0, j1 + 1) for i in range(i0, i1 + 1)
-                              if outline.Contains(bl.pt(float(self.g.xs[i]), float(self.g.ys[j])))]
                     for l in item.GetLayerSet().CuStack():
-                        k = k_of.get(pcbnew.LayerName(l))
-                        if k is not None:
-                            cells |= {(k, c) for c in inside}
+                        name = pcbnew.LayerName(l)
+                        k = k_of.get(name)
+                        if k is None:
+                            continue
+                        outline = filled[id(item)][name] if id(item) in filled else item.Outline()
+                        cells.update((k,j*self.nx+i) for j in range(j0,j1+1) for i in range(i0,i1+1)
+                                     if outline.Contains(bl.pt(float(self.g.xs[i]), float(self.g.ys[j]))))
             if cells:
                 out.append(frozenset(cells))
                 plane = getattr(self, "_plane_whole", {}).get(net, self.planes.get(net))    # a via or drilled pin of it that stands in the net's plane: joined already

@@ -248,6 +248,17 @@ for lug, net in [(plus, "VBUS"), (minus, "GND")] + brake_lugs:
            f"{net} 74650195, 3x3 holes at 4.435 mm pitch, 1.85 drill, 3.2 land, 3.1 paste (Würth p1)")
 # The signal router treats outer power zone outlines as solid. A
 # clean refill DRC alone missed the comparator pins inside the band.
+def top_supply_lane(plane):
+    # 1.0 mm clear width sampled every 0.1 mm through the seam.
+    return all(plane.Contains(L.boardlib.pt(L.SEAM_X+u/10.,v/10.))
+               for u in range(-10,190) for v in range(10,21))
+
+
+logic_plane = next(z for z in board.Zones() if z.GetNetname()=="+3V3" and z.IsOnLayer(pcbnew.In2_Cu))
+report(top_supply_lane(logic_plane.GetFilledPolysList(pcbnew.In2_Cu)),
+       "3V3 supply crosses the battery seam north of the terminal on In2.Cu")
+
+
 def trapped_control_pads(allow):
     return {f.GetReference() for f in board.GetFootprints() for pin in f.Pads()
             if pin.GetNetname().startswith(("DUMP_IN_","DUMP_MID_","DUMP_REF","DUMP_EN"))
@@ -410,6 +421,31 @@ def in_far(x, y):
     return x < gx0 and y > gy1
 
 
+def crosses_corner(a, b, radius):
+    """Clip to x < gx1, y > gy0. Expand the forbidden quadrant by
+    the half width on each axis (a conservative square around the
+    round trace). The whole track box includes unoccupied corners.
+    Preserve the existing 1 um numerical tolerance.
+    """
+    lo, hi = 0., 1.
+    for p, q, edge in [(a[0], b[0], gx1+radius-.001), (-a[1], -b[1], -gy0+radius-.001)]:
+        if q > p:
+            hi=min(hi,(edge-p)/(q-p))
+        elif q < p:
+            lo=max(lo,(edge-p)/(q-p))
+        elif p>=edge:
+            return False
+    return lo<hi
+
+
+report(not crosses_corner((21.45,76.45),(24.95,79.95),.075)
+       and crosses_corner((21.45,77.70),(24.95,81.20),.075)
+       and crosses_corner((24.95,81.20),(21.45,77.70),.075)
+       and crosses_corner((24.04,81.),(24.04,83.),.075)
+       and not crosses_corner((24.10,81.),(24.10,83.),.075),
+       "isolation corner: distinguish diagonal bounding box from a crossing or trace edge intrusion")
+
+
 def boxes_of_copper():
     """(net, what, [(x0, y0, x1, y1), ...]) for every piece of copper: a pad's or track's box, and for a copper area one
     small box per corner of its FILLED outline (an area's own box would cover the gap it bends round)."""
@@ -419,6 +455,13 @@ def boxes_of_copper():
                 yield p.GetNetname(), f"{fp.GetReference()} pad {p.GetNumber()}", [pad_box(p)]
     for t in board.GetTracks():
         b = t.GetBoundingBox()
+        if t.GetClass()=="PCB_TRACK" and t.GetNetname() and not L.is_far(t.GetNetname()):
+            # Exact segment interval with a conservative half-width. An
+            # empty list still counts the item in the coverage report.
+            a,c = [(mm(p.x),mm(p.y)) for p in (t.GetStart(),t.GetEnd())]
+            if not crosses_corner(a,c,mm(t.GetWidth())/2):
+                yield t.GetNetname(), "a track", []
+                continue
         yield t.GetNetname(), "a via" if t.GetClass() == "PCB_VIA" else "a track", [(mm(b.GetLeft()), mm(b.GetTop()), mm(b.GetRight()), mm(b.GetBottom()))]
     for z in board.Zones():
         if z.GetIsRuleArea():
@@ -428,13 +471,22 @@ def boxes_of_copper():
             for i in range(polys.OutlineCount()):
                 chain = polys.Outline(i)
                 pts = [(mm(chain.CPoint(k).x), mm(chain.CPoint(k).y)) for k in range(chain.PointCount())]
+                # Check edges too, e.g. a pour spanning a corner whose
+                # vertices all lie on the permitted side.
+                if not L.is_far(z.GetNetname()):
+                    edge = next(((a,b) for a,b in zip(pts,pts[1:]+pts[:1]) if crosses_corner(a,b,0.)),None)
+                    if edge:
+                        a,b = edge
+                        yield z.GetNetname(), f"crossing pour edge on {board.GetLayerName(lid)}", [
+                            (min(a[0],b[0]),min(a[1],b[1]),max(a[0],b[0]),max(a[1],b[1]))]
+                        continue
                 yield z.GetNetname(), f"copper area on {board.GetLayerName(lid)}", [(x, y, x, y) for x, y in pts]
 
 
 wrong, pieces = [], 0
 for net, what, boxes in boxes_of_copper():
     # a pin joined to nothing (its net is "unconnected-...") belongs to the side its part stands on
-    far = L.is_far(net) or ((not net or net.startswith("unconnected-")) and in_far(boxes[0][0], boxes[0][1]))
+    far = L.is_far(net) or ((not net or net.startswith("unconnected-")) and boxes and in_far(boxes[0][0], boxes[0][1]))
     pieces += 1
     for x0, y0, x1, y1 in boxes:
         if (far and (x1 > gx0 + 0.001 or y0 < gy1 - 0.001)) or (not far and x0 < gx1 - 0.001 and y1 > gy0 + 0.001):

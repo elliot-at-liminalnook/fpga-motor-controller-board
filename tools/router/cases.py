@@ -956,6 +956,10 @@ CASES = {
     "adjacent_driver_open":lambda:adjacent_driver(True),
     "driver_blocked": lambda: bypass_escape(False),
     "driver_open": lambda: bypass_escape(True),
+    "switch_node_gate_void": lambda: dict(
+        size=(20, 12), layers=["F.Cu", "B.Cu"], off=0, rounds=2, repair=True, gate_void=True,
+        nets={"A": [(3,6), (17,6)], "_gate": [(10,6)]},
+        why="the gate pad at (10,6) clears a hole in A. A can land at (8,6) but never at (10,6)"),
     "repair_gap_in_a_track": lambda: mend("gap"),
     "repair_short_of_its_pad": lambda: mend("short_of_pad"),
     "repair_nothing_to_do": lambda: mend("whole"),
@@ -1262,6 +1266,8 @@ def run(name, work):
             neg.set_area([a["rect"]], a["clearance"], a["width"], a["via"], a["drill"])
         for net, (_, rects) in case.get("planes", {}).items():
             neg.set_plane(net, rects)
+        if case.get("gate_void"):
+            neg.filled_terminals = {"A"}
         neg.protect = set(case.get("protect", ()))
         for net, a, b in case.get("direct", ()):                 # [(net, (x, y) of one pad, (x, y) of the other)]
             at = lambda q: min(pads[net], key=lambda p: abs(bl.xy(p.GetPosition())[0] - q[0]) + abs(bl.xy(p.GetPosition())[1] - q[1] - shift))
@@ -1280,7 +1286,16 @@ def run(name, work):
             neg.net_via_cost[net] = mm / neg.pitch
         return neg
 
+    if case.get("gate_void"):
+        bl.add_zone(board, "A", ["F.Cu"], [(2,3),(12,3),(12,9),(2,9)], clearance=C)
+        board.BuildConnectivity()
+        bl.refill_zones(board)
     neg = make(board)
+    if case.get("gate_void"):
+        cells = next(t for t in neg.islands("A") if isinstance(t, frozenset))
+        for x, expected in ((8,True), (10,False)):
+            i, j = neg.g.cell(x,6)
+            assert ((0,j*neg.nx+i) in cells) == expected, f"bad zone target at ({x},6)"
     packings = []                                            # pack_word: what each packing in mid-run left worse
     if case.get("pack_word"):
         pack_round = neg._pack_round
@@ -1301,7 +1316,7 @@ def run(name, work):
             # REPAIR: the board comes with copper on it and something left unjoined. negotiate.repair asks KiCad what,
             # and routes that. What is checked is what KiCad still lists afterwards, and how much copper was ADDED.
             made = []
-            fill = (lambda: pcbnew.ZONE_FILLER(board).Fill(board.Zones())) if case.get("planes") else None
+            fill = (lambda: pcbnew.ZONE_FILLER(board).Fill(board.Zones())) if case.get("planes") or case.get("gate_void") else None
             used, _ = negotiate.repair(board, path, lambda b: made.append(make(b)) or made[-1], log=said.append, before_save=fill)
             result = {"clashing": [], "no_path": 0, "rounds": used}
             neg = made[-1] if made else neg

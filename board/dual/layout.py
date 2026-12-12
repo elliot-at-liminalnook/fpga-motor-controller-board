@@ -59,6 +59,7 @@ import importlib.util
 import math
 import pathlib
 import sys
+import re
 import time
 import xml.etree.ElementTree as ET
 
@@ -910,7 +911,9 @@ class Dual(chan.Layout):
         b, sx = self.board, SEAM_X
         def rect(x0, y0, x1, y1):
             return rectangle(sx+x0, y0, sx+x1, y1)
-        shape = [(sx+1, 1), (sx+17, 1), (sx+17, 22.4), (sx+34, 22.4),
+        # Leave a continuous 3V3 lane north of the positive terminal.
+        # Closing it to y=1 isolated the right driver's logic supply.
+        shape = [(sx+1, 3.6), (sx+17, 3.6), (sx+17, 22.4), (sx+34, 22.4),
                  (sx+34, BAND[0]+.5), (sx+1, BAND[0]+.5)]
         add_zone(b, "VBUS", ["F.Cu", "B.Cu", "In2.Cu"], shape, priority=3, clearance=HV_GAP)
         add_zone(b, "GND", ["F.Cu", "B.Cu"], rect(18,1,35,21.6), priority=3)
@@ -1037,6 +1040,9 @@ class Dual(chan.Layout):
             layer_cost={"F.Cu": 1.0, "B.Cu": 1.3}, free_nets=("GND", "GND_F"), plane_layers=("In1.Cu", "In2.Cu"),
             blocks=self.route_blocks() + list(extra_blocks), edge_clearance=0.3, hole_clearance=0.25, hole_gap=0.5, min_width=FINE,
             pair_rule=(high, local + ["unconnected-*"], HV_GAP), log=log)
+        # self.save() refills before each phase. Land the driver
+        # returns on the filled switch-node copper, clear of gate voids.
+        neg.filled_terminals = {n for n in nets if re.fullmatch("M[12]_(PH|MOT)_[ABC]", n)}
         neg.net_width = {n: WIDE for n in nets if is_wide(n)}
         neg.net_width.update({n: (WIDE if n == "VBUS" else 0.3) for n in nets if n in PLANES})
         boxes = [self.box(r_) for r_, (_, note, _) in self.notes.items() if note.startswith("the module's socket")]
