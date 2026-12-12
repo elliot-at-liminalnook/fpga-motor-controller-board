@@ -89,7 +89,10 @@ FACTOR_HYB = 0.80    # engineering allowance for the PWM spectrum, no manufactur
 ESL_BULK = 5e-9      # H per can: assumed
 L_TRACE = 10e-9      # H, copper between a bridge's cans and its half-bridges: assumed, as lesson 09
 HEAT_CAP_CAN = 2.0   # J/K for one can: assumed
-C_CER = .65e-6       # F per 1.5 uF open-mode ceramic, provisional DC bias allowance
+# C1210J155K1RACAUTO, maker simulation page 2, roughly -66% at 50.4 V
+# and -72% at 60.3 V. Also screen .30 uF (~.42 x .90 x .85 rounded
+# down), and retain the earlier .65 uF model. These are not guarantees.
+C_CER = .50e-6
 ESR_CER = 0.035      # ohm near 20 kHz: read by eye in lesson 09
 ESL_CER = 1e-9       # H: assumed
 
@@ -274,11 +277,11 @@ for i in wave:
 
 
 # --- 2. Where that current goes -----------------------------------------------------------------------------------
-def branches(f, lead=True, l_link=L_LINK, l_trace=L_TRACE, esr_cer=ESR_CER):
+def branches(f, lead=True, l_link=L_LINK, l_trace=L_TRACE, esr_cer=ESR_CER, c_cer=C_CER):
     """Impedance of each path. A bridge has its ceramics and its cans; half the bus copper joins it to the middle,
     where the battery lead leaves."""
     w = 2j * PI * f
-    z_cer = (esr_cer + w * ESL_CER + 1 / (w * C_CER)) / N_CER
+    z_cer = (esr_cer + w * ESL_CER + 1 / (w * c_cer)) / N_CER
     z_bulk = w * l_trace + (ESR_HYB + w * ESL_BULK + 1 / (w * C_HYB)) / N_BULK
     z_half = (R_LINK + w * l_link) / 2
     z_sup = R_SUPPLY + w * L_LEAD if lead else np.full(np.shape(f), 1e12 + 0j)
@@ -412,13 +415,18 @@ def per_can(i1, i2, **kw):
 p30 = per_can(wave[I_CONT], wave[I_CONT])
 verdict(f"both at {I_CONT:.0f} A all day, motors at the same angle, per can", p30, LIMIT, "A rms")
 p30h = per_can(harsh[I_CONT], harsh[I_CONT], lead=False)
-verdict("the same, dead time and motor ripple added, no help from the lead", p30h, LIMIT, "A rms")
+# Continuous alignment remains a failed stress condition wherever over
+# budget. The hardware now latches both channels off on either wrong
+# peak, with a one-period detection interval. See test_interleave.py.
+verdict("alignment fault sustained, dead time and ripple, no lead", p30h, LIMIT, "A rms", must_pass=False)
+print(f"INFO  one aligned period at this RMS deposits {1e6*p30h**2*ESR_HYB/FSW:.2f} uJ per can. "
+      "Illustration only, excludes current decay and the fault transient.")
 
-def spectrum_sweep():
+def spectrum_sweep(c_cer):
     """Use symmetry of the lead-open network and Parseval to check both banks."""
     freq = np.fft.rfftfreq(N, T[1])
     keep = (freq > 0) & (freq < 5e6)
-    zc, zb, zh, _ = branches(freq[keep], lead=False)
+    zc, zb, zh, _ = branches(freq[keep], lead=False, c_cer=c_cer)
     # Common mode sees only the local capacitors. Opposite excitation
     # puts the centre of the symmetric link at virtual ground.
     same = 1 / (1 + zb / zc)
@@ -436,15 +444,26 @@ def spectrum_sweep():
     modes = [(m, phi, I_CONT) for m in depths for phi in (0., PI, PI/2, -PI/2)]
     modes += [(M_WORST, 0., I_CONT / 2), (0., 0., 0.)]
     a = np.stack([spec(*point, 0., 0.) for point in modes])
+    aligned = per_can(harsh[I_CONT], harsh[I_CONT], lead=False, c_cer=c_cer)
+    print(f"INFO  {c_cer*1e6:.2f} uF per ceramic, aligned {aligned:.3f} A vs {LIMIT:.2f} A "
+          f"({'FAIL if sustained' if aligned>LIMIT else 'within budget'})")
     check("4c. aligned, independent modal solve vs three-node solve",
-          mag(same * a[modes.index((M_WORST, 0., I_CONT))]), p30h, 1e-6, "A rms")
+          mag(same * a[modes.index((M_WORST, 0., I_CONT))]), aligned, 1e-6, "A rms")
+    own, cross = near*a, far*a
+    # Expand |own + far*b|^2. Avoid a 30 x 12499 array per angle.
+    own_ms = mag(own)**2
+    cross_ms = mag(cross)**2
+    own_dot = (own.conj()*far).copy()
+    cross_dot = (cross.conj()*near).copy()
     worst = 0
     count = 0
     for point in modes:
         for angle in ANGLES if point[2] else [0.]:
             for speed in (1, 2) if point[2] else (1,):
                 b = spec(*point, angle, .25, speed)
-                banks = np.array([mag(near*a + far*b), mag(far*a + near*b)])
+                ms = np.array([own_ms + mag(far*b)**2 + 2*(own_dot @ b).real,
+                               cross_ms + mag(near*b)**2 + 2*(cross_dot @ b).real])
+                banks = np.sqrt(np.maximum(ms, 0))
                 count += len(a)
                 if banks.max() > worst:
                     bank, j = np.unravel_index(banks.argmax(), banks.shape)
@@ -452,22 +471,22 @@ def spectrum_sweep():
                     case = modes[j], point, angle, speed, bank
     first, second, angle, speed, bank = case
     ref = per_can(bus_current(*first, dead=True, l_motor=L_MOTOR),
-                  bus_current(*second, angle, .25, True, L_MOTOR, speed), lead=False)
+                  bus_current(*second, angle, .25, True, L_MOTOR, speed), lead=False, c_cer=c_cer)
     check("4d. worst sampled stagger, modal vs three-node solve", worst, ref, 1e-6, "A rms")
     print(f"INFO  {count} pairs, depth / current lag (rad) / A peak: {first}, {second}, "
           f"400 and {speed*400} Hz, offset {np.degrees(angle):.0f} deg, bank {bank+1}")
     return worst
 
 
-p_stagger = spectrum_sweep()
+p_stagger = max(spectrum_sweep(c) for c in (.65e-6, C_CER, .30e-6))
 verdict("quarter-period stagger with dead time and ripple, open lead", p_stagger, LIMIT, "A rms")
 
 p_one = per_can(zero, wave[I_CONT])
 print(f"INFO  one bridge alone at {I_CONT:.0f} A: {p_one:.2f} A in each of its own cans. Lesson 09 had 2.47 A: the other bridge's cans now help.")
 # The largest current both bridges may hold all day, as far as the cans go: scale the 30 A case (the network is linear).
-i_all_day = I_CONT * LIMIT / p30h
-print(f"INFO  the cans allow both bridges about {i_all_day:.0f} A all day at the worst speed; above that it is a matter of seconds")
-print(f"INFO  so at {I_CONT:.0f} A a can that takes more than {LIMIT / p30h:.2f} times its even share is over its rating. Sharing between cans is not modelled.")
+i_all_day = I_CONT * LIMIT / p_stagger
+print(f"INFO  linear extrapolation of worst stagger sample {i_all_day:.0f} A, no rating inferred")
+print(f"INFO  so at {I_CONT:.0f} A a can that takes more than {LIMIT / p_stagger:.2f} times its even share is over this budget. Sharing between cans is not modelled.")
 heat = lambda a: a * a * ESR_HYB
 base = heat(p30)
 for name, i1, i2 in ((f"bridge 1 at {I_CONT:.0f} A, bridge 2 at {I_BURST:.0f} A (lesson 15's run)", wave[I_CONT], wave[I_BURST]),
@@ -496,7 +515,7 @@ zc_, zb_, zh_, _ = (z[0] for z in branches(np.array([F_TONE])))
 opposite = bands[1] / I_CONT * abs(1 / (1 / zc_ + 1 / zb_ + 1 / zh_) / zb_) / N_BULK
 hand_apart = float(np.hypot(opposite, quarter.max() / (N_CH * N_BULK)))
 check("4b. counters a quarter period apart: per can, per amp (to 200 kHz)", apart_per_can(F_SLOW), hand_apart, 0.30, "A rms")
-print(f"INFO     with every harmonic to 5 MHz it is {worst_apart:.3f}: the rest is each bridge's own 620 kHz ringing, which moving the counters does not cancel")
+print(f"INFO     with every harmonic to 5 MHz it is {worst_apart:.3f}: the rest is each bridge's own local resonance, which moving the counters does not cancel")
 print(f"INFO  with the counters a quarter period apart: {worst_apart * I_CONT:.2f} A per can at {I_CONT:.0f} A (worst angle), "
       f"{worst_apart * I_HELD:.2f} A at {I_HELD:.0f} A; all day both could hold about {LIMIT / worst_apart:.0f} A as far as the cans go")
 
@@ -505,14 +524,20 @@ print("\n5. Bus voltage with the ripple on top")
 out = split(harsh[I_HELD], harsh[I_HELD])
 pk = max(np.abs(out["v1"]).max(), np.abs(out["v2"]).max())
 hand_pk = np.sqrt(2) * split_hand(wave[I_HELD].std(), wave[I_HELD].std(), F_TONE, True)[3]
-print(f"INFO  both at {I_HELD:.0f} A: the bus swings {pk:.1f} V either side of its average (one tone by hand: {hand_pk:.1f} V; the rest is the 620 kHz ringing)")
+print(f"INFO  both at {I_HELD:.0f} A: the bus swings {pk:.1f} V either side of its average (one tone by hand: {hand_pk:.1f} V; the rest is the local resonance)")
 v_brake = VBUS + N_CH * I_BACK * R_BATTERY
 print(f"   braking: {N_CH} x {I_BACK} A back into {R_BATTERY} ohm lifts the bus to {v_brake:.1f} V by hand (lesson 15 measured 52.2 V with one channel braking)")
 verdict(f"braking bus plus the {I_HELD:.0f} A ripple's peak, under the {V_TRIP} V trip", v_brake + pk, V_TRIP, "V")
 verdict(f"the trip level plus that peak, under the cans' {V_HYB:.0f} V", V_TRIP + pk, V_HYB, "V")
+for c in (.65e-6, C_CER, .30e-6):
+    for shift in (0., .25):
+        trial = split(harsh[I_HELD], bus_current(M_WORST,0.,I_HELD,shift=shift,dead=True,l_motor=L_MOTOR),
+                      c_cer=c,lead=False)
+        peak = max(np.max(np.abs(trial[key])) for key in ("v1","v2"))
+        verdict(f"{c*1e6:.2f} uF, stagger {shift:.2f}, brake + open lead ripple", v_brake+peak, V_TRIP, "V")
 low = split(harsh[I_HELD], harsh[I_HELD], esr_cer=0.005)
 tight = split(harsh[I_HELD], harsh[I_HELD], l_trace=2e-9)
-print(f"INFO  that peak is as good as its guesses: {np.abs(low['v2']).max():.1f} V if the ceramics' resistance at 620 kHz is 5 mOhm, not 35; "
+print(f"INFO  that peak is as good as its guesses: {np.abs(low['v2']).max():.1f} V if the ceramics' resistance at resonance is 5 mOhm, not 35; "
       f"{np.abs(tight['v2']).max():.1f} V if the copper to the cans is 2 nH, not 10")
 print(f"INFO  the trip has {V_TRIP - v_brake:.1f} V above the braking bus; the peak may be {(V_TRIP - v_brake) / pk:.1f} times what is worked out here")
 
@@ -533,7 +558,7 @@ ax2.axhline(LIMIT, color="red", ls="--", lw=1, label=f"provisional budget, {LIMI
 for i in (I_CONT, I_BURST, I_HELD):
     ax2.axvline(i, color="gray", lw=0.5, ls=":")
 ax2.set(xlabel="phase current in BOTH bridges, A peak (dotted: 30, 60, 76 A)", ylabel="current in each can, A rms",
-        title="Each of the twelve cans against its rating")
+        title="Each of the fourteen cans against its rating")
 ax2.legend(fontsize=8)
 fig.tight_layout()
 fig.savefig(HERE / "dual_bus_capacitors.png", dpi=100)
