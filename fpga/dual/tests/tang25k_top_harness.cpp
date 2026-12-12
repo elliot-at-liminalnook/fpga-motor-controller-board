@@ -311,10 +311,10 @@ static void fresh(bool pulse_too) {
             if(c<60*1800 && (top->trip_reset & (1<<k)))
                 fail(P3,"premature latch clear on channel %d",k+1);
         }
-        if(((CHSIG(0,proof_word)>>9)&7)==5 && ((CHSIG(1,proof_word)>>9)&7)==5)break;
+        if(((CHSIG(0,regs__DOT__proof_word)>>9)&7)==5 && ((CHSIG(1,regs__DOT__proof_word)>>9)&7)==5)break;
     }
-    for(int k=0;k<2;k++) if(high[k]!=16 || trst_rises[k]!=2 || ((CHSIG(k,proof_word)>>9)&7)!=5)
-        fail(P3,"channel %d startup used %ld clocks in %ld pulses, result 0x%x",k+1,high[k],trst_rises[k],CHSIG(k,proof_word));
+    for(int k=0;k<2;k++) if(high[k]!=16 || trst_rises[k]!=2 || ((CHSIG(k,regs__DOT__proof_word)>>9)&7)!=5)
+        fail(P3,"channel %d startup used %ld clocks in %ld pulses, result 0x%x",k+1,high[k],trst_rises[k],CHSIG(k,regs__DOT__proof_word));
     stat["trip_reset_clocks"]=high[0];
 }
 static void quiet_window(long periods, bool heartbeats) {       // no run command: nothing may start (expect_off does the looking)

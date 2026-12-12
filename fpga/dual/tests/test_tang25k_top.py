@@ -170,7 +170,7 @@ def build(exe, env, tmp, name, changes):
                        + [str(f) for f in OURS] + srcs + [str(HERE / "tang25k_top_harness.cpp"), "-o", "t"],
                        env=dict(os.environ, **env), capture_output=True, text=True)
     if b.returncode:
-        return name, None, (b.stdout[-3000:] + b.stderr[-3000:])
+        return name, None, (b.stdout[-3000:] + b.stderr[:8000])
     return name, d / "obj" / "t", ""
 
 
