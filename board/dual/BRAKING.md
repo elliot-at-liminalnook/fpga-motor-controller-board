@@ -81,6 +81,19 @@ maximum falling load to set energy and repetition limits. Include reflected
 inertia, stop duration, duty cycle and allowable surface temperature.
 Continuous external driving has no finite energy bound.
 
+## External bank tolerance study
+
+The [catalog candidates](EXTERNAL.md) can fall outside the installation
+window above. Keep that acceptance test. The separate stress matrix in
+`sim/25_brake_clamp/run.py --table banks.csv` spans 0.8208–0.9828 Ω
+before lead resistance. At the low extreme the ideal 64.4 V demand
+is 78.5 A and 5.05 kW in one bank. Independent hysteresis, delay, line
+inductance and resistance are varied on the two branches. A pre-existing
+open in a two-element bank doubles its resistance. Losing one of three
+increases it by half. The matrix also removes the other channel entirely.
+An opening under load, current distribution within each bank, mutual
+inductance and contact heating still require physical qualification.
+
 ## Faults requiring system controls
 
 - A full battery connected directly to VBUS sees reverse current before
@@ -88,8 +101,8 @@ Continuous external driving has no finite energy bound.
   charge acceptance is unavailable. Commanded regeneration also needs a
   live BMS allowance. Validate disconnect under regeneration at the highest
   accepted current. See [the battery interface](BATTERY.md).
-- A shorted switch with an intact cold resistor could draw 58.9 A at
-  50.4 V and dissipate 2.97 kW indefinitely. The 80 A fuse may remain
+- A shorted switch with an intact cold resistor could draw 61.4 A at
+  50.4 V and dissipate 3.09 kW indefinitely at the 0.8208 Ω extreme. The 80 A fuse may remain
   closed. Require independent branch current and temperature supervision,
   a latched external disconnect and a mechanical stopping strategy. Also
   cover a shorted resistor, failed recirculation diode, broken wire,

@@ -2,6 +2,8 @@
 """DC link and two independent resistor branches. See BRAKING.md and the
 source log. Fail for missing parts, altered polarity or inadequate margins."""
 from pathlib import Path
+import csv
+import argparse
 import itertools
 import math
 import subprocess
@@ -12,6 +14,9 @@ here = Path(__file__).resolve().parent
 sys.path.insert(0, str(here.parents[1] / 'board/dual'))
 import circuit
 
+cli=argparse.ArgumentParser()
+cli.add_argument("--table",type=Path,help="write the full input and output matrix")
+args_cli=cli.parse_args()
 bad = []
 def check(ok, message):
     if not ok: bad.append(message)
@@ -71,7 +76,14 @@ cases={}
 def add(name, **kw):
     data=dict(speed=19040,seconds=.01,step=1e-7,flux=1.,charge=0.,initial=0.,cap=1.4e-3,esr=.022/14,
               upper=55.415,lower=53.429,r=.9,l=1e-6,delay=5e-6,angle=0.,offset=0.,good=2,driven=1)
-    data.update(kw)
+    # Keep the two hysteresis windows, losses and line dynamics independent.
+    first = tuple(data)
+    other = ("upper","lower","r","l","delay")
+    assert set(kw) <= set(first) | {k+"B" for k in other}
+    data.update((k,kw[k]) for k in first if k in kw)
+    for k in other:
+        data[k+"B"] = kw.get(k+"B",data[k])
+    assert name not in cases
     cases[name]=data
 add('open all',good=0)
 add('two branches')
@@ -105,16 +117,44 @@ for current,good,cap,r,delay in itertools.product([73.,110.],[0,1,2],[.8,1.2],[.
 for induct,source in itertools.product([.1,1,5,20,100],[0.,110.]):
     add(f'line{len(cases)}',l=induct*1e-6,charge=source,upper=max(on),lower=max(off),
         cap=1.12e-3,esr=.00275,r=.945,initial=60,flux=1.06,delay=6e-6)
+# TE +/-5% and +/-400 ppm/K over an assumed 100 K. Static opens
+# precede braking. No model for arcing, shared returns or part self-heating.
+cold=.9*.95*.96
+hot=.9*1.05*1.04
+banks={"low pair":(cold,cold),"high pair":(hot,hot),"mismatch":(cold,hot),
+       "A element open":(hot*2,hot),"B element open":(hot*1.5,hot),
+       "A open plus channel lost":(hot*2,None),"B open plus channel lost":(hot*1.5,None),
+       "sole high":(hot,None)}
+groups={}
+for bank,(ra,rb) in banks.items():
+    for speed,charge,wire,skew in itertools.product((15660,19040),(0,73,110),(1,5,20),(-1,0,1)):
+        if charge and speed!=15660: continue
+        key=f"bank {len(groups)}"
+        groups[key]=bank
+        def window(early):
+            return (min(on),min(off),3e-6) if early else (max(on),max(off),8e-6)
+        ua,da,ta=window(skew<0)
+        ub,db,tb=window(skew>0)
+        add(key,speed=speed,charge=charge,flux=1.06,initial=60,cap=.00112,esr=.00275,
+            r=ra,rB=rb or hot,good=1 if rb is None else 2,l=wire*1e-6,lB=1e-6,
+            upper=ua,lower=da,delay=ta,upperB=ub,lowerB=db,delayB=tb,seconds=.004)
+for tag,step in (("coarse",100e-9),("fine",50e-9)):
+    add("mismatch "+tag,speed=19040,flux=1.06,cap=.00112,esr=.00275,
+        r=cold,rB=hot,l=5e-6,lB=1e-6,upper=min(on),lower=min(off),upperB=max(on),
+        lowerB=max(off),delay=3e-6,delayB=8e-6,initial=60,step=step,seconds=.004)
+add("swapped",speed=19040,flux=1.06,cap=.00112,esr=.00275,
+    r=hot,rB=cold,l=1e-6,lB=5e-6,upper=max(on),lower=max(off),upperB=min(on),
+    lowerB=min(off),delay=8e-6,delayB=3e-6,initial=60,step=100e-9,seconds=.004)
 with tempfile.TemporaryDirectory() as td:
     exe = str(Path(td)/'clamp')
     subprocess.run(['g++','-std=c++17','-O3','-Wall','-Wextra','-Werror',str(here/'clamp.cpp'),'-o',exe],check=True)
     data=''.join(' '.join(map(str,row.values()))+'\n' for row in cases.values())
     rows=subprocess.run([exe],input=data,capture_output=True,text=True,check=True).stdout.splitlines()
-keys='peak low final speed dc winding branch ea eb switch diode hz error drive trip'.split()
+keys='peak low final speed dc winding branch ea eb switch diode hz error drive trip branchB switchB diodeB hzB'.split()
 result={name:dict(zip(keys,map(float,row.split()),strict=True)) for name,row in zip(cases,rows,strict=True)}
 print(f' {len(cases)} simulations. Peak V, peak A from both bridges, A each resistor max, J in A/B, Hz and trip')
 for name,x in result.items():
-    if not name.startswith(('corner','active','trial','line')):
+    if not name.startswith(('corner','active','trial','line','bank ')):
         print(f" {name:18s} {x['peak']:5.2f} {x['dc']:6.2f} {x['branch']:6.2f} {x['ea']:7.3f}/{x['eb']:7.3f} {x['hz']:6.0f} {int(x['trip'])}")
 a,b=result['coasting'],result['coast fine']
 print(f" Coasting: {a['speed']:.0f} rpm after 130 ms, one switch {a['switch']:.3f} J conduction, its diode {a['diode']:.3f} J. Balance error {a['error']:.3f} J.")
@@ -171,8 +211,35 @@ for name in ['two branches','coasting','60 A both','110 A stress']:
     print(f" {name} per switch overlap screen {power:.2f} W, {power*cases[name]['seconds']:.3f} J extra")
 check(max(x['hz'] for x in result.values())<25000,'driver switching frequency below 25 kHz budget in these cases')
 check(max(x['branch'] for x in result.values())<85,'terminal current below room temperature limit')
+if args_cli.table:
+    with args_cli.table.open("w",newline="") as f:
+        writer=csv.writer(f)
+        writer.writerow(["case","bank",*next(iter(cases.values())),"peak","low","final","end_rpm",*keys[4:]])
+        for name,case in cases.items():
+            writer.writerow([name,groups.get(name,""),*case.values(),*result[name].values()])
+a,b=result["mismatch coarse"],result["mismatch fine"]
+other=result["swapped"]
+check(all(abs(a[k]-other[j])<.0001 for k,j in (("ea","eb"),("eb","ea"),("peak","peak"),
+      ("branch","branchB"),("diode","diodeB"))), "branch exchange preserves bus and exchanges currents and energies")
+check(abs(a["peak"]-b["peak"])<.1 and abs(a["ea"]-b["ea"])<.01*max(.1,b["ea"])
+      and abs(a["eb"]-b["eb"])<.01*max(.1,b["eb"]),
+      "unequal banks, half step changes peak <0.1 V and energy <1% (1 mJ floor)")
+print(f" Resistance range {cold:.4f} to {hot:.4f} ohm excluding wiring. Independent branch corners.")
+for bank in banks:
+    for speed in (15660,19040):
+        selected=[(cases[k],result[k]) for k,v in groups.items() if v==bank and cases[k]["speed"]==speed]
+        peak=max(x["peak"] for row,x in selected)
+        nominal=max(x["peak"] for row,x in selected if row["l"]<=1e-6)
+        amp=max(max(x["branch"],x["branchB"]) for _,x in selected)
+        power=max(max(x["ea"],x["eb"])/row["seconds"] for row,x in selected)
+        err=max(abs(x["error"]) for _,x in selected)
+        check(err<.5 and (speed>15660 or nominal<64.4),
+              f"{bank}, {speed} rpm, 1 µH {nominal:.2f} V, through 20 µH {peak:.2f} V, "
+              f"{amp:.1f} A max, hottest bank {power:.0f} W over 4 ms, balance {err:.4f} J")
+        if peak>=64.4:
+            print(" HOLD above earliest TVS conduction",bank,speed)
 # A permanently shorted switch on a full pack will not reliably open F1.
-short=50.4/.855
+short=50.4/cold
 check(short<80 and short*50.4>2600,
       f'short control case {short:.1f} A, {short*50.4:.0f} W in a single resistor. Fuse alone cannot clear this.')
 print(' HOLD Shorted switch, loss of bias, external drive, resistor pulse data, ground offsets, parasitics, full-pack charge blocking and mechanical stop require independent controls and tests.')

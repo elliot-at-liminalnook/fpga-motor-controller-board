@@ -75,10 +75,11 @@ struct Branch {
 };
 int main(){
     double speed,duration,h,field,charge,initial,cap,esr,upper,lower,res,induct,delay,angle,offset;
+    double upperB,lowerB,resB,inductB,delayB;
     int live,driven;
-    while(scanf("%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%d%d",
+    while(scanf("%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%lf%d%d%lf%lf%lf%lf%lf",
            &speed,&duration,&h,&field,&charge,&initial,&cap,&esr,&upper,&lower,&res,&induct,&delay,
-           &angle,&offset,&live,&driven)==17){
+           &angle,&offset,&live,&driven,&upperB,&lowerB,&resB,&inductB,&delayB)==22){
         Motor m[2]={{speed*rpm,angle},{speed*rpm,angle+offset}};
         for(auto &x:m) for(int k=0;k<3;k++) x.i[k]=initial*sin(x.angle-2*k*pi/3);
         Branch b[2];
@@ -101,9 +102,8 @@ int main(){
             }
             dcmax=max(dcmax,current);
             signal+=alpha*(bus-signal);
-            for(int k=0;k<2;k++){
-                current-=b[k].step(bus,h,signal,upper,lower,res,induct,ceil(delay/h),k>=live);
-            }
+            current-=b[0].step(bus,h,signal,upper,lower,res,induct,ceil(delay/h),live<1);
+            current-=b[1].step(bus,h,signal,upperB,lowerB,resB,inductB,ceil(delayB/h),live<2);
             v+=h*current/cap;
             loss+=h*current*current*esr;
             bus=v+esr*current;
@@ -111,9 +111,11 @@ int main(){
             if(b[0].edges) low=min(low,bus);
         }
         double e=m[0].store()+m[1].store()+.5*cap*v*v+loss;
-        for(auto &x:b) e+=x.energy+x.diodeJ+x.switchJ+.5*induct*x.amp*x.amp;
-        printf("%.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %d\n",
+        for(auto &x:b) e+=x.energy+x.diodeJ+x.switchJ;
+        e+=.5*(induct*b[0].amp*b[0].amp+inductB*b[1].amp*b[1].amp);
+        printf("%.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %.9g %d %.9g %.9g %.9g %.9g\n",
                peak,low,v,m[0].w/rpm,dcmax,imax,b[0].ipeak,b[0].energy,b[1].energy,
-               b[0].switchJ,b[0].diodeJ,b[0].edges/(2*duration),e-start-shaft-inject,shaft+inject,trip);
+               b[0].switchJ,b[0].diodeJ,b[0].edges/(2*duration),e-start-shaft-inject,shaft+inject,trip,
+               b[1].ipeak,b[1].switchJ,b[1].diodeJ,b[1].edges/(2*duration));
     }
 }
