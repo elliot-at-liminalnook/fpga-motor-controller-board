@@ -120,3 +120,44 @@ of each switching path. The older input-minus-output result is printed
 alongside it because sampling by switch command can miss the current
 at commutation. Neither is a total loss measurement. Confirm behavior
 with component models and measurements at the actual load and temperature.
+
+### Low-capacitance sensitivity — HOLD
+
+In the review archive `studies/probes/summary.csv` records 28 attempts.
+Run from the repository root with a separate output directory for each.
+For example, to isolate the loaded chain on the smaller time step use
+
+```sh
+python3 sim/17_supplies/run.py --bias low --probe extra5 --steady --refine --out /tmp/rail-extra5-fine
+```
+
+Omit `--steady` to simulate startup as well. Omit `--refine` for the
+base step. The two warm columns below report the last half millisecond
+of a 1.5 ms loaded start. Width change is the median absolute difference
+between consecutive high intervals on the 5 V converter. Ripple is
+peak-to-peak in that final window.
+
+| Probe | Startup ripple mV, base / fine | Warm ripple mV, base / fine | Fine warm width change ns | Fine warm coil swing mA |
+|---|---:|---:|---:|---:|
+| base | 13.19 / 12.66 | 13.34 / 12.79 | 440 | 1057 |
+| slope20 | 6.96 / abort | 7.02 / 6.58 | 10 | 877 |
+| slope40 | abort / abort | 6.96 / 6.57 | 10 | 876 |
+| extra12 | 14.39 / 13.98 | 14.61 / 14.18 | 540 | 1093 |
+| extra5 | 5.35 / abort | 5.55 / 5.04 | 10 | 877 |
+| both | 5.47 / 5.07 | 5.40 / 5.05 | 10 | 875 |
+| both20 | 5.12 / 4.87 | 5.16 / 4.90 | 10 | 873 |
+
+The extra part is one more nominal 22 µF CC1210KKX7R8BB226 per
+selected output. Applied effective capacitance rises from 19.46 to
+27.20 µF on 12 V or 37.19 to 52.34 µF on 5 V. Additional 12 V
+capacitance alone made the pattern worse. The 5 V change alone
+deserves comparison if measurements confirm alternating widths.
+Both parts together passed the numerical run at both time steps.
+Four startup runs hit a time-step failure. Leave them unresolved.
+
+The two artificial current ramps are 0.2 and 0.4 A/µs. Both20 combines
+the added parts with the smaller ramp. The internal slope and loop
+response of the regulator are unverified. A ramp alone substantially
+changes the predicted result. Compare with measured switch timing,
+effective capacitance and rail noise before changing the board. No
+capacitance change or ramp setting has been made in manufacturing data.
