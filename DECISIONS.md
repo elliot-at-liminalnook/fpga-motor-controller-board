@@ -1,0 +1,30 @@
+# Revision B decision record
+
+## Owner review
+
+**Approve the direction, not a build or a rating.** These are the decisions that would change the next allocation of engineering time. Suggested defaults remain proposals.
+
+| Decision | Recommendation | Other choice and consequence |
+|---|---|---|
+| How many kinds of controller should we design? | **Two.** A gentle range for fingers and small drives, and a heavy range for legs and wheels. Test both against the same commands. Design the heavy bridge first because its faults threaten the platform. | One board simplifies stocking but the heavy sensor loses small forces. A third board is worthwhile only if typical arms fall between ranges often enough to repay its validation. |
+| What should a finger be able to feel? | **Begin with an instrumented finger and a 0.1 N change** at an example 20 mm contact radius. Allow a force sensor at the contact. Specify the smallest useful change, largest grip and actual linkage before freezing the range. | Current-only grips cost less but cannot distinguish sticking gears from contact reliably. A 0.01 N goal would move the mechanical sensor and friction work to the front. |
+| Which batteries must work on day one? | **Use the actual 12-series-cell robot as the first heavy case.** Study a lower-voltage hand rail and 16-series-cell heavy variant separately. | Requiring one shared high-voltage rail for every actuator reduces rail count but increases hand-stage pulse, insulation and fault demands. Requiring 16S immediately forces a wider driver and protection review. |
+| How many joints move and brake together? | **Plan for 48 connected axes and test correlated stops by limb**, including a fully charged pack. Supply one typical motion, moving masses, speeds, gearing, holding time and an emergency descent or stop. | Requiring every axis to stop from maximum speed together could dominate brake size and weight. Smaller concurrency needs a defensible physical bound, including falls and lost power. |
+| What must stay put when power disappears? | **Classify each gravity-loaded joint for independent support.** Choose which may descend under controlled conditions and define acceptable travel. | A brake or counterbalance adds cost and mass. Passive release is acceptable only for a load that can safely drop or coast. |
+
+Missing answers do not turn example numbers into product requirements. No vendor selection or minor tuning choice is requested.
+
+## Engineering proposals
+
+| ID | Provisional choice and reason | Reopen when |
+|---|---|---|
+| D1 | P and H power boards share definitions and algorithms. One dual-axis board per node keeps common overhead reasonable. [Range trade](docs/rev-b/TORQUE.md) | One fault must leave an adjacent joint operational, or four-axis P materially reduces harness or electronics cost. Compare mixed P/H loads and spare channels. |
+| D2 | Three simultaneous phase channels and independent, fast protection. Evaluate parallel inexpensive 14-bit converters alongside a 16-bit reference path. | Effective noise, skew or settling breaks allocation. Upgrade only where it changes usable torque. |
+| D3 | Keep a deterministic hardware control island. Trial the existing 25K against a larger open-tool FPGA. [Compute](ARCHITECTURE.md#compute-budget) | Fit, memory, pins, external timing, cost or resource isolation fails. Do not force an embedded CPU. |
+| D4 | Scheduled binary commands. Prefer switched Ethernet for the full robot, keep a segmented CAN FD profile for smaller networks and migration. Populate one transport per installation. | [Bus tests](docs/rev-b/NETWORK.md) miss synchronization or switching cost. Compare EtherCAT with a verified open integration path. |
+| D5 | Shared power manager plus independently protected branches and a local path for trapped energy. | A branch can prove no hazardous energy after isolation, or shared failure defeats braking. Use standalone protection where needed. |
+| D6 | Keep the front-side assembly preference, insulated cooling and inexpensive board processes where electrical performance allows. | [Cost and process](docs/rev-b/COST.md) show a local advanced process pays for itself, or relocation breaks the loop budget. |
+| D7 | Continuous short on-chip fault trace, optional external history with a nonblocking writer. | Guaranteed capture exceeds local capacity, or external memory adds control jitter or power-loss risk. |
+| D8 | Supersede direct A register control with an atomic physical-unit protocol. Preserve A tooling against its own baseline. | A specific installed dependency needs an external adapter. Avoid embedding compatibility in the fast path. |
+
+Change a decision by recording the requirement, measured or modeled reason, counterexample, affected tests and replacement here. The [A decision log](board/decisions.md) remains historical.

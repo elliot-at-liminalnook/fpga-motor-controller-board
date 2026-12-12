@@ -1,0 +1,66 @@
+# Verification and acceptance
+
+[Requirements](REQUIREMENTS.md) give the target numbers and [risk register](docs/rev-b/AUDIT.md) gives the A counterexamples. **No B gate is signed off.** Numeric planning scripts only test their equations and fixtures. A passing replay of a failure confirms that the test still detects it.
+
+```text
+immutable A inputs and events ──→ reproduce A outcome ──→ preserved counterexample
+owner cases + measured inputs ──→ independent limits ───→ B positive and negative tests
+                                         │
+plant + sensor + cable ↔ gateware ↔ encoded host commands and fault injection
+      ↑                     ↓                     ↓
+layout R/L + heat     deterministic trace → independent replay and diff
+      ↑                     ↓
+schematic and BOM → routing and assembly checks → engineering review → separate authorization
+```
+
+## Run the planning checks
+
+From repository root run `python3 -B docs/rev-b/check.py`. This regenerates both planning tables in memory, checks the example packet including corruption, verifies requirement coverage and document links, and tests the A source boundary. With the original local A archive present add `--archive board/dual/out/RevA-HOLD-2026-12-12.zip` to verify its digest and contents. See [reproduction](docs/rev-b/BASELINE.md) for the distinct hardware and simulation tests. Do not add planning files to A's make target.
+
+## Acceptance matrix for the next run and later qualification
+
+For each case record input and output hashes, revision, tool versions, parameter ranges, random seed, reference, comparison metric, tolerance basis, status and location. Use PASS, FAIL, UNRESOLVED or SKIPPED. Test both channels alone and together, both polarities, supply and temperature extremes, communications overload, reset at transitions and variant boundaries. Log every failed corner. Refuse exposure beyond a proven envelope.
+
+### V1 · hardware permission and reset
+
+SAF1, SAF2, SAF4, REC2. Assert no gate enable before supply, stop and latch proof. Require an observed stop transition, independent manual clear while disarmed and a separate fresh authorization. Assert mutual exclusion, minimum off-time and no pulse after veto. Trip with stalled clocks, wrong session, bus flood, corrupted configuration, shorted driver, missing resistor, failed sensor and brownout. Remove each fault without rearming and prove zero restarts. Measure time to gate removal and current decay separately. Bound allowed delay by measured current rise, device safe operating area, stored energy and detection uncertainty. If a single fault prevents detection, show a diverse path covers it. A model of a watchdog is insufficient proof of a physical veto.
+
+### V2 · power electronics and acquisition
+
+SAF2, ELE2, ELE3, SEN3. Reproduce R01 and R02 using [A stress inputs](sim/02_gate_drive/MITIGATION.md) and [A current pickup](sim/11_inline_current_sensing/DUAL.md). Execute both switching directions, low, rated, boost, short, elevated link, minimum and long pulses, package and mounting variation, temperature, cable and dead-time corners. Verify local VDS, VGS, driver pin absolute values and slew, pole current, false turn-on, safe operating area, reverse recovery and heat. Check numerical convergence under halved time step and alternate solver, preserve A's 0.2 V, 2 µJ and 0.5% consistency screens where applicable. Close only with worst credible spread plus quantified model and instrument uncertainty inside manufacturer limits. Do not silently count solver aborts as passes. Later require independent differential measurement with characterized probe loop and bandwidth. Protect users from destructive testing through separately reviewed fixtures.
+
+### V3 · continuous and burst envelope
+
+ELE1, ELE2, SEN2. Include stationary electrical angle pairs, rotating duty, both axes, hot restart, fan loss, thermal pad variation, sensor disconnect and overload. Sweep H 30 A to equilibrium and 60 A for increasing modeled pulse durations, including A's 0.24 s and failed 2 s cases. Characterize P separately. Record maximum permitted time from each initial state, actual phase peaks and recovery, rather than assuming a duty rating. Proposed equilibrium screen <1 K rise over the last ten minutes after at least five dominant time constants. Require a positive margin to every qualified component, winding, interface and connector limit accounting for sensor lag. Include mechanical support transfer as derating occurs.
+
+### V4 · energy, link loss and mechanics
+
+SAF3, SAF4, ELE3, ELE4. Reproduce the 6.984 J reverse path, 358.6 A recovery, two-bank and one-bank failures, lost supply at speed, and abrupt vs 12-step requests. Verify signed pack and branch power against calibrated independent measurements at DC and pulse conditions. Reconcile energy into capacitance, inertia, resistors, windings and losses. Test all outstanding grants at once, expired grants, missing manager, contact weld, fuse coordination, stuck/open sink, branch cutoff, full battery and gravity-driven backdrive. Require no prohibited charge, no destructive voltage or current and bounded support behavior. Track time to command, first corrective duty, torque decay, shaft stop and total unintended travel as separate results. Integrate angle or distance through full rest and verify load retention without power. A 12 ms observation cannot pass a full-stop requirement. No joint approval without owner load and travel limits.
+
+### V5 · identity and feedback
+
+SEN1, SEN2, CTL3, EXT1. Emulate differential levels, encoder delay and drift, reverse direction, rollover, illegal quadrature, frozen absolute code, missing index, cable miswire, CRC, stale data, shaft slip, gear backlash and real stationary holds. Compare true reference angle at the sample time with compensated angle. Allocate mechanical error from task torque and permitted phase error, e.g. 5° electrical misalignment loses 1−cos(5°) ≈0.38% torque in an ideal nonsalient case. Specify tighter position needs independently. Corrupt each calibration slot and interrupt writes. Reject unsafe, unrecognized or mismatched configurations. Verify recovered configuration, trace identity and zero unintended torque. Approve identification only after confirming current, energy, motion and residual bounds on the specific fixture.
+
+### V6 · precision and dynamics
+
+SEN2, SEN3, CTL1, CTL2, CTL3. Use [numeric gates](REQUIREMENTS.md#proposed-acceptance-numbers--p). First zero and calibrate against an independent reference at several temperatures. Hold out directions, temperatures, loads, angles and motor specimens. Log raw ADC, aperture offsets, current vector before and after filtering, pulse widths, torque reference, motor and output angles and external force. No changing filter settings merely to pass a test.
+
+- Proposed low-range sweep around zero and ±1%, 10%, 50%, 100% of declared range at 0, 25 and 60 °C electronics temperature, within qualified conditions only. Repeat at 12 rotor angles, quiet and switching, each direction. Report bias, max absolute error, RMS, drift, spectral lines, outliers, clipping and sensor disagreement. Include reference uncertainty ≤¼ of target error or classify unresolved.
+- For the small increments run at least 30 randomized up/down pairs per condition. Compare steady 100 ms windows after a common settling delay. Require the signed mean change within 20% of target, a 95% paired confidence interval excluding zero and ≥29/30 correct signs. Also test hysteresis and breakaway from both directions. Account for correlated repetitions with independent runs or block statistics. Report full-band ripple even if the averaged result passes.
+- Sweep bounded sine or chirp commands across crossover on validated loads. Derive gain, −3 dB bandwidth, measured phase margin using a defined loop injection, noise and saturation. Apply 1 A equivalent small steps where permitted and record overshoot and settling to ±2%. Check the 2 kHz interaction task, velocity reversals, contact against compliant and stiff loads, maximum gains and injected energy. Require stability, no sustained oscillation, verified limits and ≤1 ms local response on the proposed fixture. No claim of human safety.
+
+### V7 · communication and synchronized motion
+
+COM1, CTL2, SAF4. Exercise 12 and 24 dual nodes on real-time bus models and subsequently instrumented hardware. Use independent decoders, cross-language golden captures, sequence wrap, loss, duplication, burst errors, stale epoch, delay asymmetry, node reboot, link saturation and partial group commit. Correlate timestamps against a common external trigger. Require no accepted invalid command, no stale lease extension and no cross-node execution or snapshot spread beyond the advertised 5 µs bound over ≥10⁶ nominal epochs. Report maximum and percentiles separately. Invalid clock confidence must block coordinated moves. Verify fallback at precise expiry. Model worst permitted queues analytically as well as running the stress trace.
+
+### V8 · recorder independence
+
+REC1, REC2. Compare identical inputs with tracing disabled, saturated and failed. Cycle-by-cycle gate commands, limits, fault timestamps and responses must match exactly. Prove absence of a stall path in RTL and check memory arbitration across clocks. Stress worst-case incompressible data, simultaneous triggers and clears, indefinite backpressure, wrap, corrupt chunks and clock reset. Require zero missing samples in the admitted envelope, explicit lost counts and sequence gaps outside it, immutable pinned snapshots and intact first fault. Replay a known fault exactly for captured digital inputs. Flag incomplete state and distinguish statistical plant replay.
+
+### V9 · manufacture and compute
+
+EXT1, FAB1. Rebuild every populated variant, verify package and pin assignments, resource headroom, post-route timing including serial I/O and all clock crossings. Test timing exceptions with planted errors. Check startup, power tree and power-down. Regenerate schematic, placement, stack, BOM, netlist and plots in a clean checkout. Zero missing connections, project DRC and parity errors. Review every additional warning and physical exception with a documented disposition. Independently reconstruct copper, drill and paste, compare placements, fixture coverage and thermal interface. Mesh under refinement and changed boundaries must resolve the margin claimed. Require available replacement plans and actual manufacturing process acceptance before release.
+
+### V10 · reproducibility and scope
+
+REP1, FUT1. Verify A archive and reference tests independently. Keep B evidence in its own tree. Verify positive tests and planted counterexamples, identify expected legacy failures, and never conflate an interrupted suite with a pass. Reject undocumented parameter changes, untracked vendor dependencies, hidden proprietary overlays and optional feature dependencies. Keep the owner gate between evidence, physical prototype and release.

@@ -1,24 +1,21 @@
-# FOC motor controller: the hardware between the FPGA and the motor
+# Open robotics actuator controller
 
-An open-source motor controller with a good feature set, built so that
-anyone can check it. The FOC algorithm lives on an FPGA; this repository
-designs everything between the FPGA's pins and the motor's wires.
+**Revision B is an architecture proposal. Revision A is routed and on engineering hold.** No hardware has been qualified.
 
-It began as a set of lessons. On 2026-11-25 the aim changed: we are
-designing our own board, taking the feature set of Trampa's VESC 6 MkVI
-as inspiration and choosing what we want from it. The lessons remain, and
-more are written when they help a decision.
+Start with [status](STATUS.md) or the [interactive design comparison](docs/rev-b/review.html) opened locally. The goal is precise interaction from delicate grasps to strong actuation. Review the [five owner choices](DECISIONS.md#owner-review) before implementing the design.
 
-- **What the board will do:** [board/features.md](board/features.md). A
-  proposal so far. Nothing is designed yet.
-- **The first prototype of one motor channel:** [board/channel/README.md](board/channel/README.md),
-  tracked in [board/STATUS.md](board/STATUS.md). A schematic and a routed
-  board made by script. Not built.
-- **How the pieces fit together:** [docs/system-map.md](docs/system-map.md).
-- **What to rerun to check everything:** `make check`.
+| Need | Read |
+|---|---|
+| Product and scope | [Vision](PRODUCT-VISION.md) · [Requirements](REQUIREMENTS.md) · [Decision record](DECISIONS.md) |
+| Design | [Architecture](ARCHITECTURE.md) · [Torque](docs/rev-b/TORQUE.md) · [Power](docs/rev-b/POWER.md) · [Network and recording](docs/rev-b/NETWORK.md) · [Cost](docs/rev-b/COST.md) |
+| Evidence | [A audit](docs/rev-b/AUDIT.md) · [A reproduction](docs/rev-b/BASELINE.md) · [Verification](VERIFICATION.md) |
+| Next work | [Roadmap](ROADMAP.md) · [72-hour proposal](REV-B-PLAN.md) · [Agent guidance](AGENTS.md) |
 
-Other people's designs kept for study are indexed in
-[docs/reference](docs/reference/README.md).
+Run `python3 -B docs/rev-b/check.py` for planning checks. The existing `make check` tests A and historical projects and has [known failures](board/dual/REGRESSION.md).
+
+## Historical tools and lessons
+
+The following stack and teaching examples describe the original development environment. They are not B requirements. [Reference materials](docs/reference/README.md) keep their own licenses.
 
 ## The stack
 
@@ -48,15 +45,6 @@ them holds a small track router, about 150 lines, written here so it can
 be read.
 KiCad's 3D model library (about 4.8 GB) is also not installed.
 
-## How to check everything
-
-```bash
-make check
-```
-
-This runs every simulation and fails if any result disagrees with its hand
-calculation. ERC and DRC are added to it once schematics exist.
-
 ## Lessons
 
 Each lesson is one small circuit, one idea, and one hand calculation that
@@ -85,15 +73,7 @@ project following the VESC 6, plus a circuit file of its power stage
 driving our motor. Its part values flow from the KiCad schematic into the
 simulation, so it is something to build from and compare against.
 
-We are adding the features of Trampa's current VESC 6, the MkVI, to our
-copy one block at a time. The list, with the evidence for each feature
-and what is done, is in
-[sim/baseline_vesc6/mkvi-features.md](sim/baseline_vesc6/mkvi-features.md).
-
-## From lessons to our own board
-
-After the lessons, each block is drawn in KiCad one at a time, with a
-datasheet reference recorded for every connection.
+The [MkVI comparison](sim/baseline_vesc6/mkvi-features.md) is retained for study.
 
 ## Licence
 

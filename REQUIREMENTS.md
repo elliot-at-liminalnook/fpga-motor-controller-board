@@ -1,0 +1,59 @@
+# Revision B requirements and evidence contract
+
+The [vision](PRODUCT-VISION.md) sets priority. The owner brief of December 12 governs B. The design is proposed. None of these B tests has established a physical result. IDs are stable across variants. One owner requirement may have several engineering tests. A target is a falsifiable starting point, never permission to operate.
+
+| Mark | Meaning |
+|---|---|
+| O | Owner requirement or explicit direction |
+| E | Proposed engineering requirement derived from a failure or necessary interface |
+| G | Optimization objective, compare against cost and risk |
+| P | Provisional assumption or proposed numeric acceptance target |
+| D | Datasheet limitation under stated conditions |
+| S | Simulation result with revision and model boundaries |
+| M | Physically verified with instrument, uncertainty and conditions. No controller results yet |
+| F | Deferred capability |
+| H | Historical choice, outside B authority |
+
+**Scope.** Initial motor family is sensored three-phase permanent-magnet synchronous motors including sinusoidally driven brushless motors. Expand only with explicit motor models and commissioning tests. Peak winding current means peak amplitude of a balanced phase sinusoid, or equivalent amplitude-invariant d/q current vector including field weakening. Report actual phase peaks separately. Continuous means steady thermal equilibrium in the declared mounting and ambient. Burst needs initial temperature, duration, repetition and recovery. Distinguish normal operation, optional peak, survivable fault requiring shutdown, and unsupported conditions.
+
+## Trace register
+
+| ID | Class | Behavior or constraint | Cost or boundary | Acceptance |
+|---|---|---|---|---|
+| SAF1 | O | Startup stop test, latched hardware inhibition, manual restart and fresh command after release. No automatic restart on reset or cooling. | Independent paths and proof circuit | V1 |
+| SAF2 | E | Limit phase and supply stress even without FPGA, communications, correct software, a functioning regulator or reliable feedback. Detect persistent faults. | Comparator, latch, independent watchdog, fuse and isolation | V1, V2 |
+| SAF3 | O | Loaded joints require holding through power loss. Independent support before torque disappears. | Mechanical brake, counterbalance or equivalent | V4 |
+| SAF4 | O | Select link-loss behavior in software per actuator subject to higher-priority stops, feedback and residual energy. | Local state and supervision | V1, V4, V7 |
+| ELE1 | O | H design targets 30 A continuous and 60 A peak per motor. Permit thermal reduction. Quantify simultaneous duty. | Cooling and copper dominate. No minimum burst duration ratified here | V3 |
+| ELE2 | G | Broader voltage range, lower-current precision and higher H capability. Each board declares its own envelope. | Extra voltage classes require requalification | V2, V3 |
+| ELE3 | O | Battery fuse, protection, precharge, regenerative management and configurable external braking. Consider shared infrastructure. | Pack fault rating, pulse energy and loss of branch return | V2, V4 |
+| ELE4 | E | Direct signed pack and branch electrical power plus local energy accounting. No assumed charge acceptance. | Calibrated V/I paths, timing and independent isolation | V4 |
+| SEN1 | O | Differential incremental, absolute, motor and output encoders per actuator. Detect implausibility and disagreement. | Two independent acquisition paths per axis | V5 |
+| SEN2 | O | Temperature, current and power diagnostics, standardized external torque or force feedback. Distinguish measured and estimated signals. | Additional converter and timestamped sensor interfaces | V3, V5, V6 |
+| SEN3 | E | Acquire three phase samples simultaneously with qualified aperture, settling and overrange behavior. Protection stays effective through clipping. | Three parallel channels and independent trip sensing | V2, V6 |
+| CTL1 | O | Local field-oriented control, torque, velocity, position, and combined impedance with independent targets, stiffness, damping and feedforward. | Dedicated deterministic execution | V6 |
+| CTL2 | O | Timestamped trajectories with interpolation, torque, speed and acceleration limits and fast local disturbance response. | Buffers and profile bounds | V6, V7 |
+| CTL3 | O | Automatic motor identification and calibration with bounded excitation, abort and explicit commissioning authorization. | Fixture time and nonvolatile storage | V5, V6 |
+| COM1 | O | Coordinate 24–48 axes over synchronized buses. Hardware timestamps, scheduled execution, simultaneous snapshots, versioned binary discovery. | Ports, timebases and bounded queues | V7 |
+| REC1 | O | Configurable streaming and circular history, fault and manual triggers, pre/post data, snapshot, background transfer and explicit clear. Count and report loss. Replay events. | On-chip reserve, optional external storage | V8 |
+| REC2 | E | No diagnostic activity can stall control, alter protection or delay shutdown. Continue acquisition through transfer within admitted capacity. | One-way observation and independent queues | V1, V8 |
+| EXT1 | O | Actuator identity, calibration and revision detection. Reserved analog, digital, sensor and communication expansion and compute headroom. | Pin, power and resource reserves, optional population | V5, V9 |
+| FAB1 | G | Maximize useful performance per installed dollar, availability and manufacturability. Flexible outline, central mounting. | Estimate complete harness, service and failure containment | V9 |
+| REP1 | E | Repeatable open engineering, immutable A reference, independent oracles and retained failures. | Test infrastructure and versioned evidence | V10 |
+| FUT1 | F | Learned limits, general onboard programming, neural execution, extensive SDK, ROS 2, commercial and automated layout systems. | No baseline resource dependency | V10 |
+
+## Proposed acceptance numbers · P
+
+Keep goals separate from hard device constraints and from the [operating hypotheses](docs/rev-b/POWER.md). An unmet P target calls for design review, never relaxed protection.
+
+| Metric | Proposed first gate | Conditions |
+|---|---|---|
+| Current metrology | P ≤2 mA and H ≤20 mA absolute zero-region error after trim, plus ≤0.5% of reading. Noise ≤1/10 mA rms respectively over 0–100 Hz. | Bidirectional independent reference, switching enabled, declared temperature range. Report fast-loop ripple separately. |
+| Smallest repeatable change | P 5 mA, H 50 mA, both polarities. Finger example 0.1 N change. | Repeatable change in mean under load. Measure hysteresis and ripple. Force target needs owner linkage and sensor. |
+| Current loop | 20 kHz update, sample to applied duty ≤50 µs, jitter ≤0.5 µs. Small-signal bandwidth ≥1 kHz, phase margin ≥45°, overshoot ≤15%. | Commissioned representative P and H fixtures, unsaturated. Derive a separate envelope for high inductance or near voltage limit. |
+| Interaction | 2 kHz local impedance, ≥50 Hz measured output torque bandwidth on specified fixture, local disturbance to first corrective duty ≤1 ms. | Include sensor and filter delay. Check contact stability separately. No guarantee of stopping time or travel. |
+| Coordination | 1 kHz command and state per axis on primary network. Across nodes application and snapshot skew ≤5 µs, including both axes. | 24 and 48 axes with concurrent admitted diagnostic traffic. Reduced CAN profiles must disclose rate. |
+| Recording | 100 ms minimum event trace at 2 kHz, 32 bytes per dual node tick plus separate fault state. Optional two seconds at 20 kHz, 64 bytes per tick. | Explicit pre/post split, capacity reporting and gaps. No unbounded loss claim. |
+| Headroom | ≥20% post-route logic, RAM and DSP headroom on chosen device, positive worst-case external timing and ≥20% estimated clock slack against target frequency. | Include recorder, CDC, debug and selected transport in the same build. Confirm pin and power reserves. |
+
+Owner inputs required for release include joint torque and accuracy by task, allowable speed and travel, burst duty, pack limits, ambient and cooling, sensor ranges and actual mechanical support. [Review decisions](DECISIONS.md#owner-review) collect the choices.

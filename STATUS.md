@@ -1,0 +1,19 @@
+# Project state · December 12, 2026
+
+**Revision B is a proposal awaiting owner review. Revision A remains on engineering hold.** No physical performance, protection, manufacturing yield or human-contact safety has been established. No purchases, fabrication, programming or powered work.
+
+[Explore the design](docs/rev-b/review.html) locally. Change the grip, joint count, recording depth or current to compare the tradeoffs.
+
+## Read in five minutes
+
+1. [Vision](PRODUCT-VISION.md) and [owner choices](DECISIONS.md#owner-review). Low-torque interaction and usable high torque take priority over rpm.
+2. [Architecture](ARCHITECTURE.md). Two dual-axis variants with common control and independent hardware shutdown. The middle range is an experiment on paper.
+3. [Torque evidence](docs/rev-b/TORQUE.md), [failure register](docs/rev-b/AUDIT.md) and [next run](REV-B-PLAN.md). Start by challenging switching stress, sensing and loss of braking. Do not launch the run without review.
+
+| Baseline | Established | Boundary |
+|---|---|---|
+| B planning | [Numerical screens](docs/rev-b/RESULTS.md) for current, sampled control, heat, power and network sizing. [Review checks](VERIFICATION.md) are repeatable. | No B schematic, layout, bitstream, firmware or measured result. No component selected for production. |
+| A integrated code 93bbe87 | Host drove two simulated motors. 25K placement met the specified 36 MHz clock. 101/110 command exits zero, including independent continuations. | **make check failed** at command 23. [Nine failures](board/dual/REGRESSION.md) and successful tests exposing hazards both matter. |
+| A review d4bed7c | Routed candidate R, clean project-profile board checks and 543 placements. [Full record](board/STATUS.md) and [backup instructions](docs/rev-b/BASELINE.md). | Switching stress even at ordinary current, driver, sensing, braking, recovery, heat, process and timing holds. Never submit. |
+
+The root documents govern B. Paths below board, fpga, host, sim and tools describe A or earlier work. The [engineering audit](docs/rev-b/AUDIT.md) is the bridge. Older dates, speed-first language, part choices and register maps do not set B requirements.

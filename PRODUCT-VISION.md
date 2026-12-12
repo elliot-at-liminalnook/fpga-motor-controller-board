@@ -1,0 +1,11 @@
+# One robotics actuator interface, two ranges of physical effort
+
+**Owner direction · December 12, 2026.** A hand should be able to increase its grip gently and repeatably. A wheel should be able to catch a falling robot. Both should report what happened, at what instant, and how much authority remains. Design for personal robots and open development first. Maximum rpm is secondary.
+
+Our product is a general-purpose actuator controller for balancing wheels, arms, hands, grippers, legs, multifunction appendages and experimental mechanisms. Mount electronics centrally by default. Count every sensor, cable, cooler, protection device and shared service when comparing performance per dollar. There is no fixed price ceiling. Standardize the host experience and expansion points where useful.
+
+**Mandatory protection and safe failure come first.** Then optimize, in order, predictable reliability, useful robotics performance, precise responsive torque and motion, installed cost, manufacturing and sourcing, extensibility, efficiency, ease of integration and diagnostics, weight, then size. An expense should buy a measurable result.
+
+Success means predictable small torque changes in both directions, substantial short-term effort, transparent limits and a usable recording when something goes wrong. Establish what the joint actually delivered with instrumentation. Treat current-derived torque as an estimate. A powered controller alone cannot hold an unpowered limb. No human-safety claim follows from simulation.
+
+[Requirements](REQUIREMENTS.md) distinguish these goals from proposed numbers. [Decisions](DECISIONS.md) explains why two ranges currently lead. All Revision B implementation awaits review.

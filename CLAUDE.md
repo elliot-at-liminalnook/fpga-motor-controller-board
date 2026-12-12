@@ -4,43 +4,17 @@
 
 Engineering conservatism must be traceable to a requirement, physical constraint or credible failure scenario. Every significant cost, complexity or performance penalty should have a documented justification. Prefer measured evidence over speculative margins, and distinguish protection against a fault from continuous operation during that fault.
 
-Deliver a capable, affordable, robust robotics controller. Evaluate speed,
-torque, manufacturability, parts supply, installed mass and cost across
-the whole robot. Consider shared energy management and independent local
-fault protection. Board dimensions are flexible. Treat simulations as
-evidence with assumptions. Record the conditions for retiring provisional
-limits. Start with [the current handover](board/HANDOVER.md) and
-[owner requirements](board/features.md). See [AGENTS.md](AGENTS.md)
-for the same priorities across tools.
+Revision B is the current architectural proposal. Read [AGENTS.md](AGENTS.md),
+[status](STATUS.md) and [requirements](REQUIREMENTS.md) first. The root
+product documents govern. Prioritize useful precise robotics interaction
+over maximum speed. Preserve A as a held reference. Do not start full B
+implementation before owner review. No purchases, external distribution,
+fabrication, programming or powered tests.
 
-## What this project is
-
-An open-source motor controller with a good feature set, built so that
-anyone can check it.
-
-- **The goal is a design worth using,** not a set of lessons. The feature
-  set of Trampa's VESC 6 MkVI is the inspiration. Its features, and the
-  evidence for each, are listed in `sim/baseline_vesc6/mkvi-features.md`.
-- **Open source throughout:** the tools, and the design itself. Anything
-  borrowed keeps its licence, and where it came from is written down.
-- **Checkable by anyone.** Use `make check` and document any separate
-  engineering studies, evidence files and bench checks. That is what makes an open design worth trusting.
-- **The owner is new to motor drives and power electronics.** Writing
-  stays plain. A lesson is written when it helps the owner understand or
-  decide something. Lessons are no longer the point.
-- Being correct and checkable matters more than being finished quickly.
-
-Decided by the owner on 2026-11-25: **we are designing a new board**, and
-choosing its feature set ourselves.
-
-- `board/features.md` is the new board's feature list. A feature is in
-  only when the owner has marked it there. Claude proposes, the owner
-  decides.
-- The copy of the community VESC 6 board in `sim/baseline_vesc6` stays as
-  a reference and as the place the tools were proven. Do not extend it
-  further unless asked.
-- The tools made for it (the netlist checks, the board script helpers,
-  the layout checks) are meant to be reused on the new board.
+Use open-source tools. Write for an owner learning power electronics.
+Record test limits, uncertainties and competing aims. Preserve third-party
+licenses, original A test behavior and the VESC comparison baseline.
+New proposals remain distinct from owner commitments.
 
 ## How to read these rules
 
@@ -59,7 +33,7 @@ only when the owner says so.
 
 ## Features
 
-- Every feature has a row in a feature list: what it is, the evidence for
+- Every B feature has a traceable row in REQUIREMENTS.md covering what it is, the evidence for
   it, and how far it has got (schematic, simulation, board).
 - A feature is not called done on the strength of one of those. Say which
   it has reached.
