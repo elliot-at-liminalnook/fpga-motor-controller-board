@@ -7,7 +7,7 @@ checks as a dedicated heatsink. Board area alone is insufficient.
 
 ## Proposed operating limits
 
-Treat 30 A per motor as a continuous design target, 60 A as a provisional 0.99-second
+Treat 30 A per motor as a continuous design target, 60 A as a provisional 0.49-second
 boost, both expressed as peak winding current. Include field weakening and
 holding current in that vector. Budget at least 58 seconds at or below
 30 A between full boosts. Reduce sooner on high temperature. Require
@@ -65,13 +65,34 @@ at 60.3 V with a modeled 80 mA sink drive. At 50.4 V and 100 mA it
 reached 122.8 °C after 36 s plus 2 s, still rising at the search limit.
 See the review archive's geometry/R/guard-high.csv and guard.csv.
 
-Reduce the 60 A window to 0.99 s, reserve another 10 ms for intervention,
+Reduce the 60 A window to 0.49 s, reserve another 10 ms for intervention,
 and move derating to about 47 °C. Re-arm below about 43 °C. At high
 ambient the board may never qualify for a burst. The [spatial
 screen](fields/guard.py) uses 48 °C as a conservative rounded upper
 threshold and tests both channels until the last sensor responds. This
 does not cover every prior duty history, temperature gradient or sensor
 failure. Never use junction estimates as sensor readings.
+
+### Why the one-second trial is on hold
+
+With 80 seconds of possible preheating, the original command window
+of 0.99 s plus 10 ms for intervention still fails the 125 °C junction
+target in the high-voltage case. Each row below selects the hottest
+Q2 result independently. It uses both channels, sector 3, a 1 mm grid,
+0.25 s steps, 8 s sensor lag, −3 °C bias and a 48 °C cutoff. The assumed
+0.5 mm interface conducts 3 W/(m·K). The cooler is 0.10 K/W.
+
+| Bus and gate sink | Preheat at 30 A | Exposure at 60 A | Q2 |
+|---|---:|---:|---:|
+| 50.4 V, 100 mA | 18.50 s | 1.00 s | 109.31 °C |
+| 60.3 V, 80 mA | 16.25 s | 1.00 s | **128.74 °C** |
+| 50.4 V, 100 mA | 19.25 s | 0.50 s | 102.68 °C |
+| 60.3 V, 80 mA | 17.00 s | 0.50 s | 120.55 °C |
+
+The 4.45 °C remaining in the last case does not bound numerical or
+physical uncertainty. Verify the actual current decay, source spreading,
+temperature gradients and previous duty before enabling high current.
+See the archived `earlier.csv` and `earlier-high.csv` in geometry/R.
 
 ## Mechanical and purchasing decision
 
@@ -123,7 +144,7 @@ can be inferred from these thresholds alone.
   disabled by its cap, or commanded to at most 30 A. During recovery
   the timer may expire while holding a load. That alone cannot rearm it.
 - First identification or sum of absolute current references above
-  5958 counts during RUN spends the whole 19,800-period window even
+  5958 counts during RUN spends the whole 9,800-period window even
   if briefly disarmed. The triangle bound can count a diagonal vector
   early. It is independent of the vector limiter. A command ceiling
   cannot guarantee measured peak current during ripple or a transient.

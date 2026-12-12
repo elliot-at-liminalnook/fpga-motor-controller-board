@@ -443,7 +443,7 @@ component stress and fixture. No high-energy fault injection is authorized.
 | 8.6 | battery return, register 31 | zero permission at reset and on stale link. Residual current remains possible | verify independent reverse blocking, braking and pack disconnect |
 | 8.7 | overvoltage | predicted 60.6 V (59.1 to 62.1 V) | review divider and fixture response with bridges inhibited |
 | 8.8 | load holding | verify independent support with lost feedback, communication and power | test each failure separately with a restrained load |
-| 8.9 | thermal interlock | up to 0.99 s, recover at least 58 s. Below code 1280 derate, both codes at least 1408 for recovery | COOLING.md. All current ratings on hold |
+| 8.9 | thermal interlock | up to 0.49 s, recover at least 58 s. Below code 1280 derate, both codes at least 1408 for recovery | COOLING.md. All current ratings on hold |
 <!-- END stage8 -->
 
 Check readback of both directions of battery current, winding limits,

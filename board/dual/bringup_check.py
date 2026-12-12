@@ -512,7 +512,7 @@ PROOF_LOW=rtl_num(r"wire references = .* b >= (\d+)")
 SCALED=round(4096*oc_ratios(1,test_extra(1,R_TEST))[0])
 report(SCALED<PROOF_LOW and "|| !permitted" in top,
        f"scaled divider {SCALED} cannot meet startup minimum {PROOF_LOW}, enabling prohibited")
-report(0<BURST_S<=.99 and REST_S>=58 and WARM>=1280 and COOL>WARM and BASE_CAP<=30.1,
+report(0<BURST_S<=.49 and REST_S>=58 and WARM>=1280 and COOL>WARM and BASE_CAP<=30.1,
        "warm gate, cooldown and burst consistent with the post-layout review")
 report("status[4] || regen_max[15] ? 16'd0 : regen_max" in top and ".pack_limited(1'b1)" in top,
        "stale link revokes charge, pack limiter enabled")
