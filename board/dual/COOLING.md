@@ -275,3 +275,8 @@ counted once. Interpolate the model's cubic or lower losses from 0, 10,
 20 and 30 A and solve for each temperature up to 30 A. A forward solve
 at 25 A with sectors 3 and 1 agrees within 4e-10 °C in all cases. This
 checks the reduction only. The physical uncertainties remain.
+
+Run `python3 fields/holding_map.py holding-.5.csv holding.svg` to plot
+all four cases. The nominal reference peak occurs at B− on motor 1 and
+A− on motor 2. That pair also gives the largest value in the other
+three cases. Include this orientation when validating the cooler.
