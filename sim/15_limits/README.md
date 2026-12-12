@@ -1,9 +1,18 @@
 # Lesson 15: how much the board can do
 
-**Take away:** with the motor of the earlier lessons (ODrive D5065 figures) each channel holds **76 A, 2.33 N m**,
-up to about 11,000 rpm on a full 12-cell battery, which is **2.0 kW at the shaft per channel**. Torque is set by
-the board's current limit. Speed, and so power, is set by the battery's voltage. Nothing in this lesson needed a
-change to the circuit; it needed six changes to the FPGA's code, listed below.
+**Characterization only.** The ladder lifts the software clamp in a simulation fixture to
+measure trip headroom. Its 76 A plateau is not a usable current rating. The speed sweeps
+also bypass the production governor. Use the separate production tests for the governor
+and consult the Rev A release holds before drawing any operating conclusions.
+
+`governor.py` runs the production top in both directions. It commands 8 A of opposing
+torque after acceleration. With a receptive test source and a 10 A return allowance
+per channel, each must deliver more than 5 A opposing current. With zero permission,
+the controller should reduce that torque while retaining more than 1 A and slowing
+each axis by over 300 rpm. The bare-source control prints the residual reverse current
+and energy as a release hold. An independent ideal return blocker and two dump branches
+must keep return under 0.1 mA and 0.1 mJ with peak bus below 60.3 V. Hardware verification
+remains open. The speed regression is separate from the energy protection check.
 
 `python3 run.py` runs it (about three minutes) and fails if any figure leaves its tolerance.
 
@@ -42,9 +51,17 @@ Everything runs in lesson 14's simulation: the FPGA's own Verilog, the two-chann
 
 Each is checked against a hand figure in `run.py`:
 
-- **Heat when clamped:** 2 channels x 1.5 x I² x 42.2 mΩ (motor 39, MOSFET 2.7, shunt 0.5). Within 6 %; the
-  simulation is 2 to 3 % higher, which is switching loss and the diodes during dead time.
-- **Corner speed:** where √((back-EMF + R I)² + (ω L I)²) reaches bus / √3, less 1.7 % for dead time. Within 5 %.
+- **Heat when clamped** includes 2 channels × 1.5 × I² × 42.2 mΩ (motor 39, MOSFET 2.7,
+  shunt 0.5). During two dead intervals per period, replace each conducting FET drop with
+  0.70 V + 2.2 mΩ × |phase current|. The compare offset recovers duty but leaves this
+  diode loss. The acceptance band remains 6%.
+- **Loaded corner speed** uses the voltage magnitude √((back-EMF + R I)² + (ω L I)²)
+  at 95% of requested current. The linear estimate assumes full compare correction.
+  At a rail, two phases of opposite current sign each need one physical gap G of
+  duty headroom. At sector offset a, the largest line demand is √3 × phase peak × cos(a).
+  Average the lesser of the linear ceiling and (1 − 2G)/cos(a) over 0–30° by symmetry,
+  and multiply by bus / √3. This approximation ignores ripple and phase lag. Keep the
+  linear result visible and check the loaded prediction within 5%.
 - **Battery power:** torque x speed + 1.5 x I² x R for the two channels. Within 5 % (it came out within 0.3 %).
 - **Bus while braking:** battery voltage + current returned x its resistance. Within 0.5 V.
 

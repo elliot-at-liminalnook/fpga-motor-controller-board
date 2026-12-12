@@ -29,11 +29,11 @@ T_PWM = 2 * HALF / CLK
 # Unsaturated duty. pwm3 drops one side, counts DEAD, then turns on
 # the other one cycle later. The gate model adds 3 on and 29 off.
 # channel_core offsets the compare by 39 clocks on both pulse edges.
-def timing_fraction():
+def timing_fraction(compensate=True):
     rtl = ROOT / 'fpga/dual/rtl'
     dead = int(re.search(r'parameter DEAD = (\d+)', (rtl / 'dual_top.v').read_text())[1])
     change = int(re.search(r'drive>(\d+)', (rtl / 'channel_core.v').read_text())[1])
-    return (dead + 1 + 3 - 29 - 2 * change) / (2 * HALF)
+    return (dead + 1 + 3 - 29 - 2 * (change if compensate else 0)) / (2 * HALF)
 
 FS_I = 165.0                      # A at the converter's full scale: 1.65 V / (gain 20 x 0.5 mohm)
 CPR = 8192

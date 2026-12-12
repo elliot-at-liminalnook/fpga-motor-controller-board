@@ -172,9 +172,20 @@ def mean(data, name, t0, t1):
     return float(np.mean(data[name][keep]))
 
 
-def corner_by_hand(i, vbus):
+GAP = rig.timing_fraction(compensate=False)
+
+
+def loaded_voltage_fraction():
+    # Largest line demand at sector angle a is sqrt(3) Vphase cos(a).
+    # Reserve a full physical gap on each rail for the two opposing
+    # current signs, then cap by the controller's circular voltage limit.
+    sector = (np.arange(3600) + .5) * math.pi / (6*3600)
+    return np.minimum(1 - 2*DEAD, (1 - 2*GAP)/np.cos(sector)).mean()
+
+
+def corner_by_hand(i, vbus, fraction=1-2*DEAD):
     """The speed (rad/s) at which holding i amps takes all the voltage there is: bus / sqrt 3, less the dead time."""
-    v = vbus / math.sqrt(3) * (1 - 2 * DEAD)
+    v = vbus / math.sqrt(3) * fraction
     lo, hi = 0.0, 5000.0
     for _ in range(60):
         w = (lo + hi) / 2 * PAIRS
@@ -205,10 +216,15 @@ for k, i in enumerate(LADDER):
         break
     iq = [mean(lad, f"iq_true{ch}", t0 + 4e-3, t0 + T_STEP) for ch in (1, 2)]
     power = mean(lad, "ibatt", t0 + 4e-3, t0 + T_STEP) * mean(lad, "vbus", t0 + 4e-3, t0 + T_STEP)
-    by_hand = 2 * 1.5 * i * i * R
+    ohmic = 2 * 1.5 * i * i * R
+    # Two bridges, two diode intervals per period. Replace the FET
+    # channel by the diode model for each phase during those intervals.
+    currents = [i*math.sin(PAIRS*THETA + k*2*math.pi/3) for k in range(3)]
+    diode = 2 * 2*GAP * sum(.7*abs(x) + (.0022-.0027)*x*x for x in currents)
+    by_hand = ohmic + diode
     report(all(abs(x / i - 1) < 0.01 for x in iq) and abs(power / by_hand - 1) < 0.06,
            f"{i} A asked: {iq[0]:.2f} and {iq[1]:.2f} A (within 1 %), {KT * iq[0]:.2f} N m each. From the battery {power:.0f} W; "
-           f"by hand 2 x 1.5 x I2 x {R * 1e3:.1f} mohm = {by_hand:.0f} W, all of it heat (within 6 %)")
+           f"by hand {ohmic:.1f} W resistive + {diode:.1f} W diode correction = {by_hand:.1f} W (within 6 %)")
     held = i
 report(held == 76, f"the largest current held was {held} A: {KT * held:.2f} N m from this motor. That is 95 % of the trip level; the PWM ripple and the loop's overshoot need the rest")
 after = mean(lad, "iq_true1", lad["t"][-1] - 2e-3, lad["t"][-1])
@@ -228,10 +244,11 @@ for title, (data, summary, events), battery, supply_r in (("3. Full battery: 50.
             report(False, f"channel {ch}, {i} A: the current never fell away"); continue
         k = int(late[0]); t = float(data["t"][k])
         w, vbus = mean(data, f"omega{ch}", t - 1e-3, t), mean(data, "vbus", t - 1e-3, t)
-        hand = corner_by_hand(0.95 * i, vbus)
+        linear = corner_by_hand(0.95 * i, vbus)
+        hand = corner_by_hand(0.95 * i, vbus, loaded_voltage_fraction())
         report(abs(w / hand - 1) < 0.05,
                f"channel {ch}, {i} A ({KT * i:.2f} N m): held up to {w:.0f} rad/s ({w * 30 / math.pi:.0f} rpm), where the bus is {vbus:.1f} V. "
-               f"By hand, where back-EMF plus the windings' drops reach bus / sqrt 3: {hand:.0f} rad/s (within 5 %). Power at the shaft there: {KT * 0.95 * i * w:.0f} W")
+               f"Linear ceiling {linear:.0f} rad/s, loaded estimate at {loaded_voltage_fraction():.3f} bus / sqrt 3: {hand:.0f} rad/s (within 5 %). Power at the shaft there: {KT * 0.95 * i * w:.0f} W")
         if ch == 2:
             t0 = t - 3e-3
             got = mean(data, "ibatt", t0, t0 + 2e-3) * mean(data, "vbus", t0, t0 + 2e-3)
