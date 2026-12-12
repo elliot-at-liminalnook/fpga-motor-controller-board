@@ -245,3 +245,41 @@ all loss. Its residual energy is neither avalanche energy nor a safe
 operating limit. In this limit reducing L changes charging current
 and timing but cannot lower the peak on its own. Characterize the
 actual turn-on edge and losses as well as loop area and the return.
+
+### Nonlinear paired time steps on R
+
+Run `narrow.py GEOMETRY --curve`, then repeat with `--gear` and
+`--iterate` even when some events fail. Keep the partial tables and
+failure logs. Run `resolve_edges.py GEOMETRY`. Match only the 36 distinct
+input combinations from the fixed charge table. The companion small
+capacitance table has the same input keys. Require identical counts of
+half-bus crossings, peak differences at most 0.2 V on **both** switches
+and at most 3 ns change in total time above half bus.
+
+**34 of 36 paired.** The default trapezoid run supplied 28. Two further
+cases used the increased iteration budget. Four more at 5 A and
+550/100 mA agreed at 0.15 and 0.075 ns. For all accepted pairs the
+largest changes were 0.098 V on the low switch, 0.118 V on the high
+switch and 1.5 ns in time. Where multiple pairs succeeded, the largest
+spread between accepted fine runs was 0.072 V and 0.8 ns. The 24 and
+48 clock cases at 60 A and 300/100 mA failed to settle numerically even
+at the additional 0.125/0.0625 and 0.08/0.04 ns steps. The script exits
+with a failure to preserve those two omissions.
+
+At 24 clocks, 60 A and 60.3 V the nonlinear screen gives the following
+peaks. Gate currents describe the modeled charge and discharge sources.
+The energy column integrates positive high-side channel dissipation only.
+
+| Source / sink | Low switch | High switch | Channel |
+|---|---:|---:|---:|
+| 100 / 100 mA | 100.07 V | 89.67 V | 622 µJ |
+| 150 / 100 mA | 120.00 V | 89.76 V | 524 µJ |
+| 440 / 80 mA | 164.94 V | 84.11 V | 491 µJ |
+| 550 / 100 mA | 171.02 V | 90.19 V | 406 µJ |
+| 660 / 120 mA | 174.21 V | 93.95 V | 331 µJ |
+
+Even the slowest case leaves no modeled voltage margin. Lower drive
+also increases estimated channel heating here. The open-loop unclamped
+peaks above rating show why qualification is blocked. Avalanche, lead
+impedance and commutation dynamics determine the real voltage and energy.
+Keep these pulse results separate from the coupled short circuit.
