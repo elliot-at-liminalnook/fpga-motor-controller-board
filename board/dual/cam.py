@@ -219,7 +219,9 @@ def purchasing(row):
                 "resistance "+value)
         require(tol<=(.1 if '0.1%' in value else 1.) and rating.startswith(f"{tol:g}% tolerance"),
                 "resistor tolerance "+value)
-    if fp.startswith("C_") and row[5]=="no":
+    if fp.startswith("C_") and re.fullmatch(r"[0-9.]+[pnu] [0-9.]+V (X7R|C0G)",value):
+        import ceramics
+        require(order==ceramics.select(value,fp), "capacitor part "+value)
         spec=re.search(r"([0-9.]+)V (X7R|C0G)",value)
         buy=re.match(r"at least ([0-9.]+) V (X7R|C0G)",rating)
         require(spec and buy and float(buy[1])>=float(spec[1]) and buy[2]==spec[2],
@@ -312,6 +314,8 @@ def planted(src,bom,out):
         cap=next(r for r in parts if r[3]=="100n 50V X7R").copy()
         cap[7]="at least 10 V X7R"
         reject("relaxed bypass capacitor",lambda:purchasing(cap),"capacitor rating")
+        cap[6]="CC0603KRX7R9BB103"
+        reject("decade error in capacitor order code",lambda:purchasing(cap),"capacitor part")
         pos=assy/'positions.csv'
         rows=list(csv.reader(pos.read_text().splitlines()))
         index=next(i for i,r in enumerate(rows) if r[0]=='J13')

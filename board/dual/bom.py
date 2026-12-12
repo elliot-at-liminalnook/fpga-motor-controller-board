@@ -53,6 +53,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import circuit  # noqa: E402
 import resistors  # noqa: E402
+import ceramics  # noqa: E402
 
 ROOT = HERE.parents[1]
 LCSC = json.loads((ROOT / "docs" / "research" / "price-estimate" / "lcsc-prices.json").read_text())
@@ -487,20 +488,8 @@ def order_for(lib, value, fp):
         mpn, entry = resistors.PARTS[key]
         return mpn, "manual", entry, "BOM candidate"
     if k == "C":
-        c = farads(value)
-        if "1210" in name:
-            if value.startswith("10u 100V"):
-                return "10 uF 100 V 1210 (no maker's part named)", "manual", MANUAL["10u 100V 1210"], "no"
-            key = "C1210C225K1RACTU" if "100V" in value else "GRM32ER71E226KE15L" if "25V" in value else "CL32A226KOJNNNE"
-        elif "0805" in name:
-            key = "CL21A106KAYNNNE"             # a 10 uF 25 V X5R 0805. The two 100 V 0805 values are UNDER-priced by it.
-        elif c >= 0.47e-6:
-            key = "CL10A105KB8NNNC"             # 1 uF 50 V X5R 0603
-        elif "C0G" in value or c <= 1e-9:
-            key = "CL10C101JB8NNNC"             # 100 pF 50 V C0G 0603
-        else:
-            key = "CL10B104KB8NNNC"             # 100 nF 50 V X7R 0603
-        return f"{name.split('_')[1]} ceramic capacitor (no maker's part named)", "stand-in", ladder_lcsc(key), "no"
+        mpn = ceramics.select(value, name)
+        return mpn, "manual", ceramics.PARTS[mpn], "BOM candidate"
     raise SystemExit(f"bom.py: no way to price {value} ({fp})")
 
 
@@ -554,10 +543,11 @@ def main():
             rating="39 ohm 1%, 0.66 W 1206. HOLD Verify gate pulse stress (Panasonic AOA0000C331)"
         elif what == "ERJ-P08F1200V":
             rating="120 ohm 1%, 0.66 W 1206, verify thermal derating and pulses (Panasonic AOA0000C331)"
-        elif named == "no" and kind_of(lib) == "C":
+        elif named == "BOM candidate" and kind_of(lib) == "C":
+            g["ds"] = ceramics.MURATA_TABLE if what==ceramics.MURATA else ceramics.YAGEO + what
             rs = need_by_line[(value, fp)]
             worst = max(rs, key=lambda r: r["v"])
-            rating = f"at least {max(worst['stated'], worst['buy']):g} V {worst['kind']} (worst {worst['v']:.1f} V across, x 1.2 = {worst['need']:.1f} V). {worst['dielectric']}"
+            rating = f"at least {max(worst['stated'], worst['buy']):g} V {worst['kind']} (worst {worst['v']:.1f} V across, x 1.2 = {worst['need']:.1f} V). {worst['dielectric']}. Check effective capacitance under bias"
         elif named == "BOM candidate" and kind_of(lib) == "R":
             rs = res_by_line[(value, fp)]
             worst = max(rs, key=lambda r: r["w"])
@@ -769,7 +759,7 @@ BY_HAND = {
     "gate_mW": 233.5,       # 139e-9 x 20e3 = 2.78 mA; x 3 x 28 V = 233.5 mW
     "series_mW": 100.5,     # 0.61 x 0.61 x 0.27 = 100.5 mW
 }
-RECORDED = {1: 282.63, 10: 245.92, 100: 208.08}       # $ of parts for one board, as written in BOM.md
+RECORDED = {1: 305.13, 10: 258.02, 100: 216.64}       # $ of parts for one board, as written in BOM.md
 
 if __name__ == "__main__":
     sys.exit(main())

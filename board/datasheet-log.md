@@ -2014,3 +2014,37 @@ temperature, short pulses and procurement still need qualification.
 | [RC0603FR-0724KL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0724KL) | 92387ca106dcf7f5 |
 | [RC0603FR-07680RL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07680RL) | b95cae3f8658ce85 |
 | [RC0603FR-0722KL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0722KL) | f2d47597aa48caf8 |
+
+### 2026-12-12 · Yageo and KEMET ceramic screening
+
+Read exact order codes, page 1 ratings and selected page 2 Y-SIM
+curves. Includes alternatives screened for availability. See
+[ceramics.csv](dual/ceramics.csv) and the two open-mode order codes
+in circuit.py for the subset used. Each file is named after its code.
+
+| Maker sheet | SHA-256 prefix |
+|---|---|
+| [C0805J104K1RACAUTO](https://yageogroup.com/component-documentation/download/specsheet/C0805J104K1RACAUTO) | 0e6b86139e5f82c4 |
+| [C1210J155K1RACAUTO](https://yageogroup.com/component-documentation/download/specsheet/C1210J155K1RACAUTO) | b4179dfe8949d7f0 |
+| [CC0603CRNPO9BN6R8](https://yageogroup.com/component-documentation/download/specsheet/CC0603CRNPO9BN6R8) | 6c3c602f91a49913 |
+| [CC0603JRNPO9BN101](https://yageogroup.com/component-documentation/download/specsheet/CC0603JRNPO9BN101) | b6ef8c22e305d6aa |
+| [CC0603JRNPO9BN102](https://yageogroup.com/component-documentation/download/specsheet/CC0603JRNPO9BN102) | a6aa2986b5f7ae47 |
+| [CC0603JRNPO9BN560](https://yageogroup.com/component-documentation/download/specsheet/CC0603JRNPO9BN560) | 54cd5eb840664bd3 |
+| [CC0603JRX7R9BB332](https://yageogroup.com/component-documentation/download/specsheet/CC0603JRX7R9BB332) | a9fceaa2068a650b |
+| [CC0603KRX7R0BB332](https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R0BB332) | 9c5cf873c5a6dbd9 |
+| [CC0603KRX7R7BB474](https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R7BB474) | 8aef1771bcf71360 |
+| [CC0603KRX7R8BB105](https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R8BB105) | 6a187be6e97a718e |
+| [CC0603KRX7R8BB332](https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R8BB332) | 3ecd83060cc48a63 |
+| [CC0603KRX7R9BB103](https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R9BB103) | afb0d1a7b64907ef |
+| [CC0603KRX7R9BB104](https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R9BB104) | 756848d157155c2f |
+| [CC0603KRX7R9BB153](https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R9BB153) | 4b1b4842852395a3 |
+| [CC0603KRX7R9BB222](https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R9BB222) | db427f0a4a728fec |
+| [CC0603KRX7R9BB332](https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R9BB332) | 2b230297bc39c4fb |
+| [CC0603KRX7R9BB333](https://yageogroup.com/component-documentation/download/specsheet/CC0603KRX7R9BB333) | 23e624c172df2b7e |
+| [CC0805KKX7R0BB473](https://yageogroup.com/component-documentation/download/specsheet/CC0805KKX7R0BB473) | ee32bc616507d49b |
+| [CC0805KKX7R6BB106](https://yageogroup.com/component-documentation/download/specsheet/CC0805KKX7R6BB106) | d80bec9750716c52 |
+| [CC0805KKX7R6BB475](https://yageogroup.com/component-documentation/download/specsheet/CC0805KKX7R6BB475) | d937affda7f878c9 |
+| [CC0805KKX7R7BB106](https://yageogroup.com/component-documentation/download/specsheet/CC0805KKX7R7BB106) | e2d7941fd2d85f40 |
+| [CC0805KKX7R8BB105](https://yageogroup.com/component-documentation/download/specsheet/CC0805KKX7R8BB105) | 738bda5788c1d579 |
+| [CC1210KKX7R0BB225](https://yageogroup.com/component-documentation/download/specsheet/CC1210KKX7R0BB225) | 4a14b22aa8e6bcb0 |
+| [CC1210KKX7R8BB226](https://yageogroup.com/component-documentation/download/specsheet/CC1210KKX7R8BB226) | 0efbd4d8a23f928e |

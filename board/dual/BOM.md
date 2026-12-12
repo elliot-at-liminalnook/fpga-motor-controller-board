@@ -37,29 +37,28 @@ for the place they sit in.
 
 Board components only. Add PCB, assembly, stencil, harness, pack fuse,
 switchgear, mounting, cooling, encoder, holding brake and both external
-[resistor assemblies](BRAKING.md). The two switched branches add $39.69
-to the single-board estimate, including four M5 terminals. See the CSV for
+[resistor assemblies](BRAKING.md). The estimate includes the two switched branches and four M5 brake terminals. See the CSV for
 each listing, stock snapshot and quantity price. The [battery assembly](BATTERY.md)
 is separate. No vendor has quoted or approved the assembly.
 
 | Boards | Parts without the module | The module | All parts, one board | The whole run |
 |---:|---:|---:|---:|---:|
-| 1 | $257.11 | $25.53 | **$282.63** | $282.63 |
-| 10 | $220.39 | $25.53 | **$245.92** | $2,459.23 |
-| 100 | $182.55 | $25.53 | **$208.08** | $20,808.27 |
+| 1 | $279.60 | $25.53 | **$305.13** | $305.13 |
+| 10 | $232.49 | $25.53 | **$258.02** | $2,580.24 |
+| 100 | $191.11 | $25.53 | **$216.64** | $21,663.92 |
 
 How the price at each quantity is taken: the seller's price break for
 (parts per board × boards). For one board the sellers' smallest orders
-add $49.47 of left-over parts (36 lines). That is not in the totals.
+add $35.54 of left-over parts (14 lines). That is not in the totals.
 
 ### How far to trust the prices
 
 | Kind | Share of one board | What it is |
 |---|---:|---|
 | lcsc | $149.43 | Read from LCSC's own pages by `tools/price` on 2026-11-29, 11-30 and 12-06. **Dated: not read again.** The scripts need Selenium and geckodriver, which this machine does not have since the move to Arch. |
-| stand-in | $4.86 | The same file, but one typical part priced for every value of its kind (e.g. generic ceramic capacitor estimates). |
+| stand-in | $0.12 | Estimated from a similar part. Confirm the exact order code and price. |
 | distributor | $40.83 | Three brake ICs (DigiKey index) and six [Würth 74650195 terminals](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D), 409 listed on 2026-12-11. |
-| snippet | $87.21 | A web search's summary of a seller's page, 2026-12-10 to 12. The page itself could not be read. Check by eye before ordering. |
+| snippet | $114.44 | A web search's summary of a seller's page, 2026-12-10 to 12. The page itself could not be read. Check by eye before ordering. |
 | guess | $0.30 | No price found. A placeholder (the pin headers and the shorting link). |
 
 ### The ten dearest lines (one board)
@@ -169,14 +168,28 @@ higher of the circuit voltage rating and the calculated requirement.
 The worst 0603 is the bus
 and phase dividers' 41.2 kΩ at 20.4 mW and 29 V (limit 75 V).
 
-Every small ceramic capacitor now names 50 V and its kind: `"100n 50V
-X7R"`, `"1n 50V C0G"`, `"15n 50V X7R"`, `"33n 50V X7R"`, `"3.3n 50V X7R"`,
-`"56p 50V C0G"`, `"6.8p 50V C0G"` (42 c). The worst needs were 11.4 V
-(the 56 pF) and 5.5 V (a 100 nF on the far side's 5 V), so 50 V is far
-over; it is the voltage of the stand-ins the list is priced with.
-**C0G** and **X7R** are kinds of ceramic. C0G keeps its value with
-voltage and temperature; X7R holds more in the same size but loses some
-("DC bias", not checked here).
+### Ceramic selection, December 12
+
+[The candidate list](ceramics.csv) replaces 23 generic price lines with
+19 order codes. Lines sharing a code are priced separately, so a combined
+purchase may cost less. Compare the current quantities before ordering.
+Run `python3 board/dual/ceramics.py` with the maker sheets to verify 18
+Yageo parts. The remaining 10 µF, 25 V, 0805 uses the
+[Murata table](https://www.murata.com/-/media/webrenewal/tool/library/common-pdf/dynamic-model/component-list-d-mlcc-2608.ashx?cvid=20260827010000000000&la=en#page=38)
+for GRM21BZ71E106KE15. DigiKey showed zero for suffix L. The
+[LCSC listing](https://www.lcsc.com/product-detail/C237493.html)
+showed inventory for this exact part in an older index. Check stock,
+height, packing, approval and capacitance at the 12 V regulator output.
+
+Yageo page 2 simulations show the 22 µF 25 V parts retain about 90% at
+5 V and 46% at 12 V. The 1 µF 0603 25 V part retains about 40% at
+12 V and 27% at 16 V. Verify the DRV8353 reservoirs and gate supply
+droop under load. The open-mode 1.5 µF parts retain about 34% at
+50.4 V and 28% at 60.3 V. See [the sheet log](../datasheet-log.md).
+All are typical curves. Bias, tolerance, aging and temperature remain
+assembly and bench holds.
+
+
 
 The NTC thermistors are TDK B57330V2103F260 since 42 e: 10 kΩ ±1 % at
 25 °C, B25/50 3380 K (`tdk_ntc_smd_0603_standard.pdf` p2, p3). The FPGA
