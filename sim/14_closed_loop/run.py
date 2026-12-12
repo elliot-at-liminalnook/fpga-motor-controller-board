@@ -180,7 +180,7 @@ for motor in (1,2):
     report(starts >= 1 and not summary[f"drv_early{motor}"] and not summary[f"drv_overlap{motor}"],
            f"driver {motor} verified {starts:.0f} times, no PWM before settings checked and no SPI collisions")
 conv = summary["adc"]
-report(all(c["pin_cfg"] == 0x60 and c["gpio_cfg"] == 0x60 and c["drive"] == 0x60 and c["seq"] == 2 and c["bad_outputs"] == 0 for c in conv.values()),
+report(all(c["pin_cfg"] == 0x60 and c["gpio_cfg"] == 0xe0 and c["drive"] == 0x60 and c["seq"] == 2 and c["bad_outputs"] == 0 for c in conv.values()),
        f"the four converters were set up as the link intends (inputs 5 and 6 as outputs, on-the-fly mode), and none drove an output into ground")
 # -- the current step on motor 2
 steady = mean(a, "iq_true2", 30e-3, 49e-3)

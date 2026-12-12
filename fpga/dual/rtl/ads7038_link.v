@@ -35,7 +35,7 @@
 // after each sample: the conversion takes up to 600 ns [p7].
 // NOT VERIFIED against the datasheet: that chip select may stay low, with the clock stopped, for most of a period
 // before it rises to sample; that a register write in on-the-fly mode leaves the selected input alone.
-module ads7038_link #(parameter DIV = 4, parameter GAP = 22) (
+module ads7038_link #(parameter DIV = 4, parameter GAP = 22, parameter SCAN = 0) (
     input  wire        clk, rst,
     input  wire        sample,              // one clock: the top of the PWM counter
     input  wire [1:0]  filt,                // bit 0 current filter slow, bit 1 phase filter in
@@ -44,7 +44,13 @@ module ads7038_link #(parameter DIV = 4, parameter GAP = 22) (
     output reg  [11:0] da, db, dc, vbus,
     output reg         done,        // one clock only for a complete NEW set
     output reg         period,      // timebase including a held set during a filter write
-    output reg         ready                // the converters are set up
+    output reg         ready,               // the converters are set up
+    // Optional third frame, after the two current frames, without delaying done.
+    // SBAS979C p26, p16 Table 7-2. AIN7 can only be pulled LOW, open drain.
+    input wire         stimulate,
+    output reg         stimulating, diag_valid,
+    output reg [1:0]   diag_pair,           // 0,1,2,3 correspond to inputs 2,3,4,7
+    output wire [11:0] diag_a, diag_b
 );
     localparam S_GAP = 3'd0, S_SHIFT = 3'd1, S_HOLD = 3'd2, S_LATCH = 3'd3;
     reg [2:0]  state;
@@ -60,16 +66,23 @@ module ads7038_link #(parameter DIV = 4, parameter GAP = 22) (
     function [23:0] setup(input [2:0] k, input [1:0] f);
         case (k)
             3'd0: setup = 24'h08_05_60;
-            3'd1: setup = 24'h08_07_60;
+            3'd1: setup = SCAN ? 24'h08_07_e0 : 24'h08_07_60;
             3'd2: setup = 24'h08_09_60;
             3'd3: setup = {16'h08_0B, 1'b0, f, 5'b0};
             default: setup = 24'h08_10_02;
         endcase
     endfunction
+    reg [1:0] scan_index;
+    reg pin_write;
+    wire [2:0] mux = scan_index == 3 ? 3'd7 : 3'd2 + scan_index;
+    assign diag_a = sha;
+    assign diag_b = shb;
     always @(posedge clk) begin
+        diag_valid <= 1'b0;
         period <= 1'b0;
         done <= 1'b0;
         if (rst) begin
+            stimulating <= 0; pin_write <= 0; scan_index <= 0; diag_pair <= 0;
             state <= S_GAP; init <= 0; phase <= 2'd2; filt_set <= 0; rewrite <= 1'b0; skip <= 1'b0; bits <= 0; div <= 0; out <= 0;
             sclk <= 1'b0; cs_n <= 1'b1; mosi <= 1'b0; da <= 0; db <= 0; dc <= 0; vbus <= 0; ready <= 1'b0; sha <= 0; shb <= 0;
         end else case (state)
@@ -81,11 +94,16 @@ module ads7038_link #(parameter DIV = 4, parameter GAP = 22) (
                     if (init != 3'd5) begin                              // set-up write
                         phase <= 2'd2; bits <= 6'd24; out <= setup(init, filt); mosi <= 1'b0;
                         if (init == 3'd3) filt_set <= filt;
+                    end else if (SCAN && pin_write) begin
+                        // PIN_CFG selects input or open-drain. GPO bit 7 always zero.
+                        phase <= 2'd2; bits <= 6'd24; out <= {16'h08_05, !stimulating, 7'h60}; mosi <= 1'b0;
                     end else if (rewrite) begin                          // a changed filter setting
                         phase <= 2'd2; bits <= 6'd24; out <= setup(3'd3, filt); mosi <= 1'b0; filt_set <= filt;
                     end else if (phase == 2'd0) begin                    // frame 1: ask for input 1
                         bits <= 6'd12; out <= {5'b10001, 19'b0}; mosi <= 1'b1;
-                    end else begin                                       // frame 2 (or the first frame of all): ask for input 0
+                    end else if (SCAN && phase == 1 && ready && !skip) begin
+                        bits <= 6'd12; out <= {2'b10, mux, 19'b0}; mosi <= 1'b1;
+                    end else begin                                       // last frame: ask for input 0
                         bits <= 6'd12; out <= {5'b10000, 19'b0}; mosi <= 1'b1;
                     end
                 end
@@ -106,20 +124,30 @@ module ads7038_link #(parameter DIV = 4, parameter GAP = 22) (
                     if (init != 3'd5) begin
                         init <= init + 1'b1;
                         if (init == 3'd4) phase <= 2'd1;                 // next: a frame that asks for input 0, then hold
-                    end else begin rewrite <= 1'b0; skip <= 1'b1; phase <= 2'd1; end
+                    end else begin
+                        if (SCAN && pin_write) stimulating <= !stimulating;
+                        pin_write <= 0; rewrite <= 1'b0; skip <= 1'b1; phase <= 2'd1;
+                    end
                 end else if (phase == 2'd0) begin                        // frame 1 is finished: A and B
                     da <= sha; db <= shb; cs_n <= 1'b1; state <= S_GAP; div <= 0; phase <= 2'd1;
+                end else if (SCAN && phase == 3) begin
+                    diag_valid <= 1; diag_pair <= scan_index; scan_index <= scan_index + 1'b1;
+                    state <= S_HOLD;
                 end else begin                                           // frame 2 is finished: C and the bus
                     if (ready && !skip) begin dc <= sha; vbus <= shb; end
                     done <= ready && !skip;
                     period <= ready;                                       // not for the very first frame after set-up
-                    skip <= 1'b0; ready <= 1'b1; state <= S_HOLD;       // chip select stays low
+                    skip <= 1'b0; ready <= 1'b1; state <= S_HOLD;
+                    if (SCAN && ready && !skip) begin
+                        phase <= 3; cs_n <= 1; div <= 0; state <= S_GAP;
+                    end
                 end
             end
             // chip select low, input 0 selected, waiting for the top of the PWM counter
             S_HOLD: if (sample) begin
                 cs_n <= 1'b1; state <= S_GAP; div <= 0;
-                if (filt != filt_set) begin rewrite <= 1'b1; phase <= 2'd2; end
+                if (SCAN && stimulate != stimulating) begin pin_write <= 1; phase <= 2'd2; end
+                else if (filt != filt_set) begin rewrite <= 1'b1; phase <= 2'd2; end
                 else phase <= 2'd0;
             end
             default: state <= S_GAP;

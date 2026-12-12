@@ -405,7 +405,12 @@ module channel_core #(
 
     pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START)) pwm (.clk(clk), .rst(rst), .run(run && awake && !halt), .cmp_a(cmp_a), .cmp_b(cmp_b),
         .cmp_c(cmp_c), .inh(inh), .inl(inl), .sample(sample), .valley(valley));
-    ads7038_link adc (.clk(clk), .rst(rst || drv_busy), .sample(sample_late), .filt(aux[1:0]), .sclk(link_clk), .cs_n(adc_cs_n), .mosi(link_data),
+    wire [11:0] diag_a, diag_b;
+    wire [1:0] diag_pair;
+    wire diag_valid, stimulating;
+    wire stimulate = 1'b0;
+    ads7038_link #(.SCAN(1)) adc (.stimulate(stimulate), .stimulating(stimulating),
+        .diag_a(diag_a), .diag_b(diag_b), .diag_valid(diag_valid), .diag_pair(diag_pair),.clk(clk), .rst(rst || drv_busy), .sample(sample_late), .filt(aux[1:0]), .sclk(link_clk), .cs_n(adc_cs_n), .mosi(link_data),
         .miso_a(adc_miso_a), .miso_b(adc_miso_b), .da(d0), .db(d1), .dc(d2), .vbus(vbus), .done(adc_fresh), .period(adc_done), .ready(adc_ready));
     encoder_guard enc (.clk(clk), .rst(rst), .clear(clear_fault && state == 2'd0),
         .a(enc_a), .b(enc_b), .z(enc_z), .count(count), .index_seen(z_seen), .fault(encoder_bad));
