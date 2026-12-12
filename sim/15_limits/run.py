@@ -345,7 +345,7 @@ run1 = (data["t"] > T_GO + 5e-3) & (data["t"] < T_FIN - 2e-3)
 id1, iq1 = mean(data, "id_true1", T_FIN - 6e-3, T_FIN - 2e-3), mean(data, "iq_true1", T_FIN - 6e-3, T_FIN - 2e-3)
 ref1 = mean(data, "iq_ref1", T_FIN - 6e-3, T_FIN - 2e-3) * FS_I / 32768
 a = min(FW_BIG * 198, amps(I_MAX) - 1024) / (32768 / FS_I)      # what the FPGA asks for along the magnets: its amps scale is x 198, a true amp is 198.6
-lim_hand = max(0.0, I_MAX - 0.375 * a if I_MAX - 0.375 * a >= a else (I_MAX - a) * 2.625)     # channel_core.v's rule, by hand
+lim_hand = max(0.0, I_MAX - 0.4375 * a if I_MAX - 0.4375 * a >= a else (I_MAX - a) * 2.25)     # channel_core.v's rule, by hand
 report(float(whole[run1].max()) < 1.05 * I_MAX and a > 0.5 * FW_BIG,
        f"channel 1, 70 A asked and up to {FW_BIG} A of field weakening: the winding's whole current was never above {float(whole[run1].max()):.1f} A "
        f"(limit {I_MAX:.0f} A, within +5 %). At the end {-id1:.1f} A against the magnets and {iq1:.1f} A of torque: {math.hypot(id1, iq1):.1f} A. "

@@ -269,9 +269,8 @@ module channel_core #(
     // THE WINDINGS' WHOLE CURRENT IS HELD TO i_max, REGISTER 32 (2026-12-10; 60 A after reset). Since the audit of
     // 2026-12-10 (finding 4) that is true of every source: the d current (register 2 plus field weakening, or
     // identification's) is clipped to +-i_max first, and the torque current (the loops', or identification's) to what
-    // is left. i_max of 0 or less allows nothing. A negative d current is held to -i_max - 1 (one step, 5 mA, over:
-    // the exact negative took a carry chain a channel). Field weakening's own floor is held 1,024 (5.2 A) under i_max,
-    // so a stop at that floor still has torque current for its brake (3/8 rule below: 2.625 x 5.2 A = 13.6 A >= 10 A).
+    // is left. Non-positive limits permit no current. Leave 1024 codes
+    // above field weakening for the brake (2.25 x 5.15 A exceeds 10 A).
     // identify.v's test current is held within 0 .. i_max here too (ident_i_test), so its open-voltage steps, which
     // raise the voltage until the current reaches it, stop at i_max. NOT COVERED: register 2 and field weakening
     // together can still leave the brake no room (register 2 is the host's own d current). A lower i_max written at
@@ -279,9 +278,8 @@ module channel_core #(
     // Field weakening's current and the torque current are
     // at right angles, and the winding carries the square root of their squares. Without this, 60 A of torque and
     // 40 A of field weakening were 72 A, and more of either would have reached the 80 A hardware trip. The size is
-    // estimated as elsewhere here (the larger plus 3/8 of the smaller: never more than 3 % under), and turned round
-    // to give the most torque current that fits beside the current along the magnets.
-    // The d current and its size, aid, are worked out after field weakening, below.
+    // bounded from above by max + 7/16 min. For 0 <= r = min/max <= 1,
+    // (1+7r/16)^2 - (1+r^2) = r(224-207r)/256 >= 0.
     wire signed [15:0] i_cap = i_max[15] ? 16'sd0 : i_max;
     assign ident_i_test = i_test[15] ? 16'sd0 : (i_test > i_cap) ? i_cap : i_test;
     // FIELD WEAKENING (aux bits 15:8, the most current spent on it, in amps; 0 = none). When the voltage the loop asks
@@ -330,20 +328,25 @@ module channel_core #(
     wire signed [16:0] id_pick = ident_active ? ident_id : id_cmd + id_fw;
     wire        [16:0] aid_raw = id_pick[16] ? -id_pick : id_pick;               // up to 65,536: fits 17 bits
     wire               id_over = aid_raw > {1'b0, i_cap};
-    wire signed [15:0] id_total = id_over ? (id_pick[16] ? ~i_cap : i_cap) : id_pick[15:0];       // ~i_cap = -i_cap - 1
+    wire signed [15:0] id_total = id_over ? (id_pick[16] ? -i_cap : i_cap) : id_pick[15:0];
     wire signed [17:0] aid = id_over ? {2'b0, i_cap} : {1'b0, aid_raw};
-    wire signed [17:0] room_i = i_max - aid;
-    wire signed [17:0] lim1 = i_max - (aid >>> 2) - (aid >>> 3);                     // while the torque current is the larger
-    wire signed [19:0] lim2 = (room_i <<< 1) + (room_i >>> 1) + (room_i >>> 3);      // x 2.625 = 1 / (3/8), while it is the smaller
+    wire signed [17:0] room_i = i_cap - aid;
+    // Subtract ceil(7*aid/16) if torque is larger. With field larger,
+    // floor(2.25*room) is conservative relative to (16/7)*room.
+    wire [18:0] seven = ({1'b0,aid} << 3) - {1'b0,aid} + 19'd15;
+    wire signed [17:0] lim1 = i_cap - $signed({3'b0,seven[18:4]});
+    wire signed [19:0] lim2 = (room_i <<< 1) + (room_i >>> 2);
     wire signed [15:0] iq_lim = (room_i <= 0) ? 16'sd0 : (lim1 >= aid) ? lim1[15:0] : lim2[15:0];
     wire signed [15:0] iq_cut16 = iq_cut[30:15];
     wire signed [15:0] iq_src = ident_active ? ident_iq : iq_cut16;
     wire signed [15:0] iq_asked = (iq_src > iq_lim) ? iq_lim : (iq_src < -iq_lim) ? -iq_lim : iq_src;
     reg  signed [15:0] iq_paced;
-    wire signed [16:0] gap = iq_asked - iq_paced;
+    // Downward limit changes take precedence over the acceleration ramp.
+    wire signed [15:0] iq_safe = iq_paced > iq_lim ? iq_lim : iq_paced < -iq_lim ? -iq_lim : iq_paced;
+    wire signed [16:0] gap = iq_asked - iq_safe;
     always @(posedge clk) begin
         if (rst || !run || !awake || !zeroed) iq_paced <= 0;
-        else if (adc_done) iq_paced <= (gap > I_SLEW) ? iq_paced + I_SLEW : (gap < -I_SLEW) ? iq_paced - I_SLEW : iq_asked;
+        else if (adc_done) iq_paced <= (gap > I_SLEW) ? iq_safe + I_SLEW : (gap < -I_SLEW) ? iq_safe - I_SLEW : iq_asked;
     end
 
     reg [15:0] held;
@@ -424,7 +427,7 @@ module channel_core #(
     safety #(.TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) safe (.clk(clk), .rst(rst),
         .tick(adc_done), .heartbeat(heartbeat), .fast(fast), .halt(halt), .logic_present(1'b1),
         .run_req(run_req && (nf2 || run) && !t2 && !tripped && (adc_ready || (run && !awake)) && mul_ok && !halt),
-        .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(id_total), .iq_cmd(iq_paced), .id_ref(id_ref),
+        .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(id_total), .iq_cmd(iq_safe), .id_ref(id_ref),
         .iq_ref(iq_ref), .state(state), .run(run), .fault_over(fault_over), .fault_link(fault_link), .fault_sense(fault_sense));
     reg go;
     // A filter rewrite advances elapsed time but must not run another

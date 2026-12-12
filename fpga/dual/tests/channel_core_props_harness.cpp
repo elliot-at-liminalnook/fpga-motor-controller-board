@@ -85,7 +85,7 @@ static void adc_react() {
 
 // ---- what is watched
 static int p_first = 1;
-static int l_prev[6], f_prev[3] = {99999, -1, -1}, g_prev = -1, tr_prev = -1, r_prev = -1, s_prev = -1, e_prev = -1, rst_prev = -1;
+static int l_prev[7], f_prev[3] = {99999, -1, -1}, g_prev = -1, tr_prev = -1, r_prev = -1, s_prev = -1, e_prev = -1, rst_prev = -1;
 static int cutmin = 1 << 20, cutmax = -1, fwmin = 1 << 20, fwmax = -(1 << 20), runlow = 0, auxz = 0;
 static int m2vd = 0, m2id = 0, m3vq = 0, m3iq = 0, m4want = 0, m4cut = 0, m4state = 0, m4turn = 0;
 static bool quiet_l = false;
@@ -104,9 +104,9 @@ static void monitors() {
     if (ms == 2) { m2vd = s16(R(vd)); m2id = s16(t.id); }
     if (ms == 3) { m3vq = s16(R(vq)); m3iq = s16(t.iq); }
     if (ms == 4) { m4want = s16(R(iq_want_raw)); m4cut = cut; m4state = state; m4turn = s16(R(turn)); }
-    int l[6] = {s16(R(id_total)), s16(t.i_max), s16(R(iq_cut16)), (int)t.ident_active, s16(t.ident_iq), s16(R(iq_asked))};
+    int l[7] = {s16(R(id_total)), s16(t.i_max), s16(R(iq_cut16)), (int)t.ident_active, s16(t.ident_iq), s16(R(iq_asked)), s16(R(iq_safe))};
     if (!quiet_l && memcmp(l, l_prev, sizeof l)) {
-        printf("L %lld %d %d %d %d %d %d\n", cyc, l[0], l[1], l[2], l[3], l[4], l[5]); memcpy(l_prev, l, sizeof l);
+        printf("L %lld %d %d %d %d %d %d %d\n", cyc, l[0], l[1], l[2], l[3], l[4], l[5], l[6]); memcpy(l_prev, l, sizeof l);
     }
     if (idfw != f_prev[0] || aux8 != f_prev[1] || t.i_max != f_prev[2]) { printf("F %lld %d %d %d\n", cyc, idfw, aux8, s16(t.i_max)); f_prev[2] = t.i_max; f_prev[0] = idfw; f_prev[1] = aux8; }
     int g = (t.inh | t.inl) != 0;
@@ -263,8 +263,8 @@ int main(int argc, char **argv) {
                     unsigned r = rnd();
                     t.ident_active = (r % 16 == 0); t.ident_iq = pick() & 0xffff;
                     t.clk = 0; t.eval();
-                    printf("L %lld %d %d %d %d %d %d\n", cyc, s16(R(id_total)), s16(t.i_max), s16(R(iq_cut16)), (int)t.ident_active,
-                           s16(t.ident_iq), s16(R(iq_asked)));
+                    printf("L %lld %d %d %d %d %d %d %d\n", cyc, s16(R(id_total)), s16(t.i_max), s16(R(iq_cut16)), (int)t.ident_active,
+                           s16(t.ident_iq), s16(R(iq_asked)), s16(R(iq_safe)));
                 }
                 t.ident_active = 0;
             }

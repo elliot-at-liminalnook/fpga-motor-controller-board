@@ -30,10 +30,10 @@ legs are driven alike and the converters' reading of zero current is averaged.
 
 WHAT IS CHECKED (each line of the output is one of these; "by hand" lines compare with a number worked out below)
   limit     The torque current asked for (iq_asked) against the rule, for every id_total and i_max: estimated size
-            max(|id|, |iq|) + 3/8 min(|id|, |iq|) <= i_max + 2 counts; zero when |id| alone is at or over i_max, or
+            max(|id|, |iq|) + 7/16 min(|id|, |iq|) <= i_max; zero when |id| alone is at or over i_max, or
             i_max is negative; never larger than, or of the other sign to, what was wanted; and when it was cut
-            back, not cut by more than the rule needs. By hand: the estimate is never more than 2.8 % under the true
-            sqrt (worst when |id| = |iq|: 1.375 / 1.4142 = 0.9723), so the true current is at most i_max / 0.9723.
+            back, within the rounding and reciprocal error. For r = min/max, r in [0,1],
+            (1+7r/16)^2-(1+r^2) = r(224-207r)/256 >= 0.
   limit=m   The same answers against a bit-for-bit model of the rule's arithmetic.
   cut       cut is within 0 .. 32768 at every clock, and follows cut + room / 8 held to 0 .. 32768 each period,
             where room = limit - battery current; it is 32768 when the bridge is off.
@@ -72,8 +72,8 @@ NOT COVERED
     that slows a real motor (it depends on foc_core2.v's sign convention, checked there, not here).
   - The board's latch and comparators: the trip input is a wire set by the test. Whether 8 clocks of trip_reset
     is long enough for the latch on the board is not checked here.
-  - iq_asked is the request BEFORE pacing (8 A a period). After i_max is lowered, or field weakening grows, the
-    loop's target is above the new limit for up to (step / 8 A) periods. Not judged.
+  - The input and clamped output of pacing must respect the vector limit. Actual winding current
+    follows with a delay. The electrical response to a smaller target is a separate check.
   - A lowered field-weakening limit (aux bits 15:8) takes effect at the next reading: up to one period late, two
     if the filter setting changed in the same period. Not judged a fault.
   - An encoder that moves by a count and back between two readings during the zero measurement is not seen by
@@ -572,8 +572,8 @@ def at(events, c, default=0):
 def limit_model(idt, imax, cut16, ia, iiq):
     aid = np.abs(idt)
     room = imax - aid
-    lim1 = imax - (aid >> 2) - (aid >> 3)
-    lim2 = (room << 1) + (room >> 1) + (room >> 3)
+    lim1 = imax - ((7 * aid + 15) >> 4)
+    lim2 = (room << 1) + (room >> 2)
     lim = np.where(room <= 0, 0, np.where(lim1 >= aid, s16(lim1), s16(lim2)))
     cut16 = np.where(ia == 1, iiq, cut16)
     want = np.where(cut16 > lim, lim, np.where(cut16 < s16(-lim), s16(-lim), cut16))
@@ -581,12 +581,12 @@ def limit_model(idt, imax, cut16, ia, iiq):
 
 
 def check_limit(log):
-    L = np.array(log.ev["L"], dtype=np.int64).reshape(-1, 7)
+    L = np.array(log.ev["L"], dtype=np.int64).reshape(-1, 8)
     L = L[L[:, 0] > 8]                              # the first clocks, in reset
     res = {}
     if len(L) == 0:
         return {"limit": (0, 0, None), "limit=m": (0, 0, None)}, {}
-    cyc, idt, imax, cut16, ia, iiq, asked = L.T
+    cyc, idt, imax, cut16, ia, iiq, asked, paced = L.T
     model, room, big = limit_model(idt, imax, cut16, ia, iiq)
     bad = np.nonzero(model != asked)[0]
     first = None
@@ -599,17 +599,18 @@ def check_limit(log):
     n = np.ones_like(ia, dtype=bool)
     cut16 = np.where(ia == 1, iiq, cut16)
     a, d = np.abs(asked).astype(float), np.abs(idt).astype(float)
-    est = np.maximum(a, d) + 0.375 * np.minimum(a, d)
+    est = np.maximum(a, d) + 0.4375 * np.minimum(a, d)
     none = room <= 0
     wrong = n & none & (asked != 0)
-    wrong |= n & ~none & (est > imax + 2)
+    wrong |= n & ~none & (est > imax)
     wrong |= n & (np.abs(asked) > np.abs(cut16))
     wrong |= n & (asked * cut16 < 0)
     cutback = n & ~none & (asked != cut16)
     wrong |= cutback & (est < imax - room / 60.0 - 3)
     wrong |= n & ~none & (asked != cut16) & (np.abs(asked) == np.abs(cut16))
     true = np.sqrt(a * a + d * d)
-    wrong |= n & ~none & (true > (imax + 2) / 0.9723 + 1)           # the true size, by hand
+    wrong |= true > np.maximum(imax,0)
+    wrong |= paced**2 + idt**2 > np.maximum(imax,0)**2
     bad = np.nonzero(wrong)[0]
     first = None
     if len(bad):
@@ -621,7 +622,7 @@ def check_limit(log):
     notes = dict(none=int((n & none).sum()), big=int((cutback & big).sum()), small=int((cutback & ~big).sum()),
                  passed=int((n & ~none & (asked == cut16)).sum()), ident=int((ia == 1).sum()),
                  worst=float(np.max(true[ok] / imax[ok])) if ok.any() else 0.0,
-                 worst_abs=float(np.max(true[ok] - imax[ok] / 0.9723)) if ok.any() else 0.0)
+                 worst_abs=float(np.max(true[ok] - imax[ok])) if ok.any() else 0.0)
     return res, notes
 
 
@@ -1182,8 +1183,7 @@ def main():
     g = nt.get
     extra = {
         "limit": (f"; none allowed {g('none', 0):,}, cut back beside a small id {g('big', 0):,}, beside a large id {g('small', 0):,}, "
-                  f"let through {g('passed', 0):,}; true current at most {g('worst', 0):.4f} x i_max (by hand 1 / 0.9723 = 1.0285, "
-                  f"and 2 counts of rounding)"),
+                  f"let through {g('passed', 0):,}; true current at most {g('worst', 0):.4f} x i_max (maximum 1.0000)"),
         "limit=m": f"; {g('ident', 0):,} of them with identify.v's own request passed through",
         "cut": f"; cut below 1.0 in {g('cut_low', 0):,} periods, at 0 in {g('cut_zero', 0):,}",
         "id_fw": f"; id_fw at work in {g('fw_low', 0):,} periods, at its limit in {g('fw_floor', 0):,}",
