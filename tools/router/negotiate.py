@@ -728,14 +728,38 @@ class Negotiator:
             self._others[key] = (np.array(rects).reshape(-1, 6), np.array(circles).reshape(-1, 5), np.array(segs).reshape(-1, 7))
         return self._others[key]
 
-    def segment_clear(self, net, k, a, b):
+    def near_pad(self, net, x, y, reach):
+        """Retain every object whose clearance envelope can touch the search square.
+        Used for the many stub trials on one pad. Preserve each object's full
+        coordinates, layer mask and net-dependent clearance in the exact test.
+        """
+        r, c, g = self.others(net)
+        pad = reach + self.w(net) * .5 + 1e-7
+        d = pad + r[:,5]
+        rect = (r[:,0]<=x+d)&(r[:,2]>=x-d)&(r[:,1]<=y+d)&(r[:,3]>=y-d)
+        d = pad + c[:,2] + c[:,4]
+        circle = (np.abs(c[:,0]-x)<=d)&(np.abs(c[:,1]-y)<=d)
+        d = pad + g[:,4] + g[:,6]
+        line = ((np.minimum(g[:,0],g[:,2])<=x+d)&(np.maximum(g[:,0],g[:,2])>=x-d)&
+                (np.minimum(g[:,1],g[:,3])<=y+d)&(np.maximum(g[:,1],g[:,3])>=y-d))
+        return r[rect], c[circle], g[line]
+
+    def segment_clear(self, net, k, a, b, region=None):
         """True if a track of this router's width from a to b, on layer k, keeps its clearance to all fixed copper
         and to the board's edge. Checked at points 0.02 mm apart along it. By the area's rules when both ends stand
         in the area (see area)."""
         if self.area is not None and not self._fine and all(self.in_area(j * self.nx + i) for i, j in (self._cell(*a), self._cell(*b))):
             with self._fine_rules():
-                return self.segment_clear(net, k, a, b)
-        rects, circles, segs = self.others(net)
+                return self.segment_clear(net, k, a, b, region)
+        if region is None:
+            rects, circles, segs = self.others(net)
+        else:
+            cx, cy, reach, cache = region
+            if max(abs(a[0]-cx),abs(b[0]-cx),abs(a[1]-cy),abs(b[1]-cy)) > reach + 1e-9:
+                raise ValueError("escape segment outside selected region")
+            if self._fine not in cache:
+                cache[self._fine] = self.near_pad(net, cx, cy, reach)
+            rects, circles, segs = cache[self._fine]
         n = max(2, int(math.hypot(b[0] - a[0], b[1] - a[1]) / 0.02) + 1)
         t = np.linspace(0, 1, n)
         px, py = a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t
@@ -789,18 +813,20 @@ class Negotiator:
         out = {(k, c) for k in ks for c in inside if ok_t[k].ravel()[c]}
         cx, cy = bl.xy(pad.GetPosition())
         stubs = self.stubs.setdefault(net, {})
+        # Include the final snap to a grid cell in addition to the 3 mm ray.
+        region = (cx, cy, 3.0 + self.pitch, {})
         for k in ks:
             for dx, dy in DIRS:
                 ux, uy = (dx, dy) if not (dx and dy) else (dx / SQRT2, dy / SQRT2)
                 for s in np.arange(0.0, 3.0, self.pitch / 2):
                     p = (float(cx + ux * s), float(cy + uy * s))
-                    if not self.segment_clear(net, k, (cx, cy), p):
+                    if not self.segment_clear(net, k, (cx, cy), p, region):
                         break                                         # this way out is shut
                     i, j = self._cell(*p)
                     if not self.g.inside(i, j):
                         break
                     q = (float(self.g.xs[i]), float(self.g.ys[j]))
-                    if ok_t[k][j, i] and self.segment_clear(net, k, p, q):
+                    if ok_t[k][j, i] and self.segment_clear(net, k, p, q, region):
                         cell = j * self.nx + i
                         if (k, cell) not in out:
                             out.add((k, cell))

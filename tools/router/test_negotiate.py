@@ -339,6 +339,24 @@ for new in ([], [(0.,0.)], [(0.,0.), (9.,7.)], [(4.,7.)], [(4.,7.),(-1.,0.)]):
     left.remove(got)
 report(all(correct), "the order of all five nearest terminals agrees with a full search after each added piece")
 
+# Routing the dual board used to spend minutes checking short pad
+# connections against thousands of vias. Compare the reduced set with
+# the exact same queries over every obstacle, including an edge, circles,
+# diagonals in either direction and the boundary of a fine pitch socket.
+probe.set_area([(4., 2., 15., 9.)], .2, .15)
+seen = set()
+same = True
+for net in ("A","B",""):
+    for cx,cy in [(1.,1.),(4.,4.),(6.,5.),(8.,5.),(10.,5.),(12.,7.),(15.,8.),(18.,3.)]:
+        region = (cx,cy,3.1,{})
+        for k in (0,1):
+            for dx,dy in negotiate.DIRS:
+                for extent in (0., .4, 2.5, 3.1):
+                    a,b = (cx,cy),(cx+extent*dx,cy+extent*dy)
+                    before = probe.segment_clear(net,k,a,b)
+                    seen.add(before)
+                    same &= before == probe.segment_clear(net,k,a,b,region)
+report(same and seen=={True,False}, "3,072 pad escape queries, local obstacle set agrees with full search")
 print(f"        search in {'C (astar.c)' if negotiate.FAST else 'Python'}; files in {work}")
 sys.stdout.flush()
 os._exit(0 if ok else 1)          # pcbnew can crash while Python shuts down
