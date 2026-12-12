@@ -445,3 +445,54 @@ nonlinear component behavior, the other phases and broadband return
 redistribution remain unresolved. Compare both the voltage and slew
 with [TI DRV8353, SLVSDY6A p10](https://www.ti.com/lit/ds/symlink/drv8353.pdf)
 and retain a hold pending measurement at the driver pins.
+
+### Clock branches and source damping
+
+[Serial timing](../../../fpga/dual/DRV8353.md#timing-on-the-routed-rev-a-candidate)
+leaves input threshold crossings and the installed loads open. To screen
+those effects on SCLK, run the following from `board/dual/fields`.
+
+```sh
+python3 test_clock_edge.py
+python3 clock_net.py ../kicad/dual.kicad_pcb clock-tree.json
+python3 clock_edge.py clock-tree.json clock-results
+```
+
+[clock_net.py](clock_net.py) splits the routed clock at junctions, treats
+contacts within one land as equipotential and keeps the two ends of a
+via separate. Check every pin, junction, length and via, including the
+tree topology. R has one exact T projection, no offset joins, and 0.44
+and 0.58 mm of track collapsed inside contacts for M1 and M2 respectively.
+Both clocks reach two converter inputs and one driver. The source starts
+at the socket. The harness, module and FPGA package are outside this tree.
+
+[clock_edge.py](clock_edge.py) divides every track into symmetric π
+sections. For a section delay τ and line impedance Z use L = Zτ and
+C = τ/Z. Series resistance uses 22 nΩ m, nominal 70 µm foil and the
+actual segment widths. Assign each through via 1 nH, 0.3 pF and 1 mΩ,
+and the socket 3 pF. These are allowances. Apply a 3.3 V trapezoid with
+a 55.56 ns half period. An ideal 0, 22, 47 or 68 Ω addition in series
+with the assumed output resistance tests possible damping at the source.
+Only the 0 Ω addition represents the design connection. Keep the three
+sets of assumptions together when comparing results.
+
+| Z | Delay | Source resistance | Rise and fall | Each load |
+|---:|---:|---:|---:|---:|
+| 65 Ω | 6.5 ps/mm | 25 Ω | 2 ns | 5 pF |
+| 85 Ω | 7.5 ps/mm | 15 Ω | 0.8 ns | 3 pF |
+| 45 Ω | 5.5 ps/mm | 40 Ω | 5 ns | 10 pF |
+
+Use implicit midpoint integration and check energy conservation to
+10⁻⁸ nJ. For the analytic matched 1 ns lossless line, the output is half
+the source amplitude delayed by 1 ns. Maximum errors at 10, 20 and 40
+sections were 2.22, 0.86 and 0.34 mV. On the actual trees compare maximum
+section lengths 4 and 2 mm with time steps 20 and 10 ps. Count crossings
+at 30%, 50% and 70% of the swing during one cycle. More than two at a
+level calls for checking false clocks at the corresponding receiver.
+
+Treat peaks as unclamped linear sensitivities. This excludes nonlinear
+pin currents, distributed return discontinuities, neighboring signals,
+frequency dependent loss, repeated cycles and receiver hysteresis.
+Neither a threshold count nor a damping resistor trial qualifies the
+interface. Use installed source and load models and measure each pin
+before specifying routing or termination changes.
