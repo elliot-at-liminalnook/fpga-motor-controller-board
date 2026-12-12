@@ -197,3 +197,23 @@ switch and 3.0 ns above half bus. Crossing counts agreed in 71 cases.
 The four-clock, 5 A, 440/80 mA charge case remains unresolved. See
 `geometry/R/narrow/width.csv` (phase_peak_V is the low device and
 peak_VDS_V is the high device), `width.png` and the individual decks.
+
+### Voltage-dependent capacitance comparison
+
+Run `python3 charge_curve.py`, then `python3 narrow.py GEOMETRY --curve`
+after the constant-capacitance runs. Use the [Infineon IPB027N10N5
+datasheet](https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipb027n10n5-ds-en.pdf)
+revision 2.4, diagram 11 and tables 5–6. Interpolate approximate readings
+of Crss and Coss linearly with voltage. For each switch apply the integral
+of Crss to the drain-gate voltage and the integral of Coss minus Crss to
+the drain-source voltage. Keep each differential capacitance fixed beyond
+the plot endpoints. Use ngspice's [charge expression](https://ngspice.sourceforge.io/docs/ngspice-41-manual.pdf#page=84).
+Hold Cgs at 7.867 nF. The curves were measured at zero gate bias. Their
+extension to a conducting channel is an assumption.
+
+At 50 V this gives 143.41 nC output charge against 142 nC typical. A
+50 to 0 V drain swing at the 4.6 V plateau gives 24.15 nC against 23 nC
+typical. Integrated current in both directions on −10 to 120 V ramps at
+1 V/ns agrees with direct integration of the piecewise linear curves
+within 0.004%. This checks the implementation. Channel dynamics, diode
+recovery, package parasitics, avalanche and driver handover remain open.

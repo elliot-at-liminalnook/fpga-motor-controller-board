@@ -23,6 +23,9 @@ def simulate(rl,clocks,current,source,sink,cap,step,save=None):
     deck=deck.replace('Roff1 gh ph 150k','Roff1 gh ph 150k\nRbleed1 gh ph 100k')
     deck=deck.replace('Roff2 gl 0 150k','Roff2 gl 0 150k\nRbleed2 gl 0 100k')
     deck=deck.replace('wrdata edge.dat','set wr_singlescale\nwrdata edge.dat')
+    if cap=='curve':
+        from charge_curve import replace
+        deck=replace(deck)
     if save: save.write_text(deck)
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp,'edge.cir').write_text(deck)
@@ -46,18 +49,18 @@ def simulate(rl,clocks,current,source,sink,cap,step,save=None):
         end_gate_V=gate[-1]-v[-1])
 
 
-def run(folder):
+def run(folder,curve=False):
     digest,rows=read_cases([folder/'full-set.csv'])
     key=max(rows,key=lambda k:rows[k][-1])
     rl=rows[key]
     print('Longest loop',key,rl)
     assert d.IDRIVEP[2:5]==[100,150,300]
-    out=folder/'narrow'
+    out=folder/('nonlinear' if curve else 'narrow')
     out.mkdir(exist_ok=True)
     failures=[]
     with (out/'width.csv').open('w') as f:
         writer=None
-        for cap in ('charge','small'):
+        for cap in (('curve',) if curve else ('charge','small')):
             for current in (5,60):
                 for source,sink in ((.55,.1),(.44,.08),(.66,.12),(.1,.1),(.15,.1),(.3,.1)):
                     if source<.4 and current!=60:
@@ -87,7 +90,33 @@ def run(folder):
         for case,error in failures:
             print("Unresolved",case,error)
         raise SystemExit(1)
-    plot(out)
+    if curve:
+        compare(folder)
+    else:
+        plot(out)
+
+
+def compare(folder):
+    import matplotlib
+    matplotlib.use('Agg')
+    import matplotlib.pyplot as plt
+    fig,axes=plt.subplots(2,1,figsize=(10,6),sharex=True)
+    for model,color in [('charge','#116875'),('small','#aa5227'),('curve','#3b4fbe')]:
+        where=folder/('nonlinear' if model=='curve' else 'narrow')
+        t,v,high,g,off=np.loadtxt(where/f'{model}-60-0.55-24.csv',delimiter=',',skiprows=1,unpack=True)
+        for ax,y in zip(axes,(v,high)):
+            ax.plot(t*1e6,y,c=color,lw=1,label=model)
+    for ax,name in zip(axes,('Low','High')):
+        ax.set_ylabel(name+' switch VDS (V)')
+        ax.axhline(100,c='#823c3c',ls=':',label='100 V rating')
+        ax.axvspan(0,24/36,color='#8299a3',alpha=.2)
+        ax.grid(alpha=.2)
+        ax.set_xlim(-.01,2.2)
+    axes[0].legend(ncol=4,fontsize=8)
+    axes[1].set_xlabel('Time from command (µs)')
+    fig.suptitle('Rev A   /   M2B   •   60 A at 60.3 V   /   24 clocks   /   unclamped')
+    fig.tight_layout()
+    fig.savefig(folder/'nonlinear'/'compare.png',dpi=160)
 
 
 def plot(out):
@@ -118,4 +147,6 @@ def plot(out):
 if __name__=='__main__':
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument('folder',type=Path)
-    run(cli.parse_args().folder)
+    cli.add_argument('--curve',action='store_true')
+    args=cli.parse_args()
+    run(args.folder,args.curve)
