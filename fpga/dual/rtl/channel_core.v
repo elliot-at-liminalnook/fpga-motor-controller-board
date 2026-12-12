@@ -188,12 +188,10 @@ module channel_core #(
     // backwards. 8192 counts per turn is still a PLACEHOLDER. While identify.v is finding the motor out it sets the
     // angle itself.
     wire [12:0] rel = count - offset;
-    reg  [18:0] turned;
-    wire [15:0] electrical = {turned[12:0], 3'b0};
-    always @(posedge clk) begin
-        turned <= rel * pairs;
-        angle <= ident_force ? ident_angle : dir ? -electrical : electrical;
-    end
+    // Use the channel multiplier between the other products. Keep the
+    // last valid angle during the short burst of power calculations.
+    // The ADC tick and late sample see a three-clock encoder pipeline.
+    reg [1:0] angle_valid;
     // How far the angle moves in one PWM period: for the angle a period ahead, and for the back-EMF feed-forward.
     reg  [15:0] angle_then;
     reg  signed [15:0] turn, ff;
@@ -225,8 +223,20 @@ module channel_core #(
             4'd2: begin m_a = vd;   m_b = id;  end
             4'd3: begin m_a = vq;   m_b = iq;  end
             4'd6: begin m_a = p_loop >>> 15; m_b = 17'sd28378; end   // x sqrt 3 / 2, for the battery current
-            default: begin m_a = iq_want_raw; m_b = $signed({1'b0, cut}); end
+            4'd4: begin m_a = iq_want_raw; m_b = $signed({1'b0, cut}); end
+            default: begin m_a = $signed({4'b0, rel}); m_b = $signed({11'b0, pairs}); end
         endcase
+    end
+    wire [15:0] electrical = {m_pw[12:0], 3'b0};
+    always @(posedge clk) begin
+        if (rst) begin
+            angle_valid <= 0;
+            angle <= 0;
+        end else begin
+            angle_valid <= {angle_valid[0],mul_checked && (mstep==0 || mstep==5 || mstep>=7)};
+            if (ident_force) angle <= ident_angle;
+            else if (angle_valid[1]) angle <= dir ? -electrical : electrical;
+        end
     end
     always @(posedge clk) begin
         if (adc_done) begin turn <= angle - angle_then; angle_then <= angle; end

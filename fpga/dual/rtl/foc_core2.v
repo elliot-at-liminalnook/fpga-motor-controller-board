@@ -191,7 +191,7 @@ module foc_core2 #(parameter HALF = 900, parameter W = 11) (
                 // Clarke: alpha = ia, beta = (ib - ic) / sqrt 3.   Park: id = alpha cos + beta sin, iq = beta cos - alpha sin
                 oh[7]:  t1 <= p15;
                 oh[10]: rom_addr <= angle_out[15:6];                // DUAL
-                oh[11]: rom_addr <= angle_out[15:6] + 10'd256;      // DUAL
+                oh[11]: rom_addr <= rom_addr + 10'd256; // use the same angle even if the encoder advances
                 oh[12]: sin2 <= rom_q;                              // DUAL
                 oh[13]: cos2 <= rom_q;                              // DUAL
                 oh[8]:  ibeta <= p15;
