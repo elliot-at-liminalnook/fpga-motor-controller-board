@@ -61,10 +61,10 @@
 // 3. WHEN THE PLL COUNTS AS LOCKED. "The output LOCK signal may generate glitches during the locking process, so it
 //    must be continuously monitored for at least 2ms to confirm that the PLL has been locked" (UG306 p74, note 1).
 //    So a counter on the 50 MHz clock counts while LOCK is high and is cleared the moment LOCK is low; "ok" is set
-//    when it has counted 2^17 = 131,072 clocks without a break: 131,072 / 50 MHz = 2.62 ms. LOCK clears the counter
+//    when it has counted 2^19 = 524,288 clocks without a break: 524,288 / 50 MHz = 10.49 ms. LOCK clears the counter
 //    directly, not through the clock, so a low pulse shorter than a clock period is not missed and a stopped clock
 //    does not hide it. "go" is "ok" brought into the 36 MHz clock by two registers, cleared directly in the same way.
-//    From the end of loading to "go": the lock time, 6 ms at most (DS1103 p72), and 2.62 ms.
+//    From the end of loading to "go": the lock time, 6 ms at most (DS1103 p72), and 10.49 ms.
 //
 // 3a. RESETTING A PLL THAT DOES NOT LOCK. Gowin, under the PLLA port table: "If the PLL is already operating while
 //    the input clock is still unstable, it must be reset after the input clock has stabilized" (UG306 p74). The PLL
@@ -75,7 +75,7 @@
 //    starts again. Added 2026-12-10 (audit 2026-12-10, finding 25; tests/test_pll_reset.py); until then RESET was
 //    tied low and a PLL that never locked left the board dead until the power was cycled.
 //      why 2^20: a start that is merely slow is never reset. The worst normal start is the lock time, 6 ms
-//        (TLOCKMAX, DS1103 table 3-37, p72), and 2.62 ms of watching: 8.6 ms, well inside 21 ms.
+//        (TLOCKMAX, DS1103 table 3-37, p72), and 10.49 ms of watching: 16.5 ms, well inside 21 ms.
 //      why 16 clocks: RSTMINPULSE, the shortest reset pulse, is 10 ns (DS1103 table 3-37, p72). One clock would do;
 //        16 is margin. No reference for 16: design decision.
 //      the pulse comes from a register on the 50 MHz, which is running whatever the PLL does, so it has no glitch.
@@ -150,11 +150,14 @@ module tang25k_top (
         .LOCK(lock), .CLKOUT0(clk36)
     );
 
-    // 3: LOCK high without a break for 2^17 clocks of 50 MHz
-    reg [16:0] seen = 17'd0;
+    // TI ADS7038 SBAS979C p7 tPU allows 5 ms after AVDD rises.
+    // The 10.49 ms guard also covers up to 5 ms rail skew after LOCK.
+    // LOCK cannot prove rail timing. Verify the skew on the module.
+    // 3: LOCK high without a break for 2^19 clocks of 50 MHz
+    reg [18:0] seen = 19'd0;
     reg        ok = 1'b0;
     always @(posedge clk50 or negedge lock)
-        if (!lock) begin seen <= 17'd0; ok <= 1'b0; end
+        if (!lock) begin seen <= 19'd0; ok <= 1'b0; end
         else if (&seen) ok <= 1'b1;
         else seen <= seen + 1'b1;
     reg [1:0] ok36 = 2'b00;

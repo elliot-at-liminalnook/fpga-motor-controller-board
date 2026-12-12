@@ -11,7 +11,7 @@ tied low, so nothing could recover it.
 
 THE FIGURES (DS1103-1.1.1E, table 3-37 for the GW5A-25, p72 of 87): the PLL locks within TLOCKMAX = 6 ms;
 RSTMINPULSE, the shortest reset pulse it takes, is 10 ns. tang25k_top.v section 3 waits for LOCK to be high
-without a break for 2^17 clocks of 50 MHz (2.62 ms) before it believes it.
+without a break for 2^19 clocks of 50 MHz (10.49 ms) before it believes it.
 
 WHAT IS BUILT. rtl/tang25k_top.v as it is, with -DDUAL_TOP_HOLD, under Verilator, with two stand-ins written below:
   dual_top   drives every output HIGH all the time (the worst it could do), so any output seen high before "go" is
@@ -23,20 +23,20 @@ THE FOUR RUNS (n = clocks of 50 MHz from the end of loading; 50,000 clocks = 1 m
   normal  LOCK flickers twice (high for 1,000 clocks at 100,000 and 200,000), then rises for good at 300,000 = 6 ms,
           the latest the data sheet allows. Nothing must reset it.
   stuck   LOCK never rises until RESET has been pulsed; then 6 ms later.
-  lost    locks as "normal"; at 600,000 (12 ms) LOCK falls and never comes back until RESET is pulsed.
+  lost    locks as "normal"; at 1,000,000 (20 ms) LOCK falls and never comes back until RESET is pulsed.
   dead    LOCK never rises at all, reset or not.
 
 THE CHECKS, and the hand sums. The fix: a counter on the 50 MHz counts while "ok" is low; when it reaches
 2^20 = 1,048,576 clocks (20.97 ms) RESET is held high for 16 clocks (320 ns) and the count starts again.
   K1  no output is high, and none of the three undriven-until-go pins is driven, while "go" is low (in every run).
-  K2  "normal": RESET is never pulsed. BY HAND: go at 300,000 + 2^17 + up to 4 clocks (two clk36 registers, here the
-      same clock, and the count's first edge) = 431,072 to 431,076; 21 ms is well after that.
+  K2  "normal": RESET is never pulsed. BY HAND: go at 300,000 + 2^19 + up to 4 clocks (two clk36 registers, here the
+      same clock, and the count's first edge) = 824,288 to 824,292; 21 ms is well after that.
   K3  "stuck": go rises. BY HAND: the counter starts at clock 0 and reaches 2^20 at clock 1,048,576; RESET high from
-      there for 16 clocks; the stand-in relocks 300,000 clocks after RESET falls; then 2^17 clocks to "ok" and up to 4
-      more: go at 1,048,576 + 16 + 300,000 + 131,072 = 1,479,664, allowing 8 clocks either way for where exactly
+      there for 16 clocks; the stand-in relocks 300,000 clocks after RESET falls; then 2^19 clocks to "ok" and up to 4
+      more: go at 1,048,576 + 16 + 300,000 + 524,288 = 1,872,880, allowing 8 clocks either way for where exactly
       each count starts and stops.
-  K4  "lost": go rises, falls at 600,000, and rises again. BY HAND: "ok" falls at 600,000; the counter reaches 2^20
-      at 1,648,576; go again at 1,648,576 + 16 + 300,000 + 131,072 = 2,079,664 (8 clocks either way).
+  K4  "lost": go rises, falls at 1,000,000, and rises again. BY HAND: "ok" falls at 1,000,000; the counter reaches 2^20
+      at 2,048,576; go again at 2,048,576 + 16 + 300,000 + 524,288 = 2,872,880 (8 clocks either way).
   K5  every RESET pulse is 16 clocks of 50 MHz (320 ns), at least RSTMINPULSE (10 ns); RESET changes only on a
       rising edge of the 50 MHz (it comes from a register, so it has no glitch).
   K6  "dead": RESET is pulsed again and again, 2^20 + 16 = 1,048,592 clocks from the start of one to the start of
@@ -59,9 +59,9 @@ import tempfile
 
 HERE = pathlib.Path(__file__).resolve().parent
 TOP = HERE.parent / "rtl" / "tang25k_top.v"
-RELOCK, LOCK_AT, LOSE_AT = 300000, 300000, 600000
-WAIT, PULSE, QUAL = 2 ** 20, 16, 2 ** 17
-RUNS = {"normal": (0, 1_500_000), "stuck": (1, 2_000_000), "lost": (2, 2_600_000), "dead": (3, 3_300_000)}
+RELOCK, LOCK_AT, LOSE_AT = 300000, 300000, 1000000
+WAIT, PULSE, QUAL = 2 ** 20, 16, 2 ** 19
+RUNS = {"normal": (0, 1_500_000), "stuck": (1, 2_000_000), "lost": (2, 3_100_000), "dead": (3, 3_300_000)}
 
 STUBS = f"""
 `default_nettype none

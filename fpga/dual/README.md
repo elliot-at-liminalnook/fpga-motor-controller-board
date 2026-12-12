@@ -56,7 +56,7 @@ table of direct pin-to-PLL wires has no entry for ball E2. What that costs in ji
 
 ## The hold
 
-`tang25k_top.v` counts the PLL as locked when its LOCK output has been high without a break for 2.62 ms (Gowin asks for
+`tang25k_top.v` counts the PLL as locked when its LOCK output has been high without a break for 10.49 ms (Gowin asks for
 at least 2 ms). Until then, and again the moment LOCK falls, it holds the 17 lines the board pulls down low (bridges
 off), the converters' clock and data lines low, and leaves the chip selects and CAN_TX undriven, where the board's
 own resistors and the isolator give them their harmless level. This is done between `dual_top.v` and the pins.
@@ -216,7 +216,7 @@ Checked, by `test_cst.py` (rerun with `make check`):
 - yosys synthesises the top to one flat netlist: one PLLA, five multiplier blocks, a pin buffer on each port and no
   others, and the five buffers that can leave a pin undriven on exactly the chip selects and CAN_TX;
 - the PLL's numbers in that netlist against the hand sums and Gowin's limits;
-- the lock logic in simulation, with a stand-in PLL: on after 2.62 ms of unbroken LOCK, off the clock LOCK falls, a
+- the lock logic in simulation, with a stand-in PLL: on after 10.49 ms of unbroken LOCK, off the clock LOCK falls, a
   half-clock dip in LOCK seen; dual_top's `hold` the opposite of `go` at every clock edge (and a planted `hold` tied
   low caught).
 

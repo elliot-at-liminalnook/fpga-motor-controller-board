@@ -30,7 +30,7 @@ typedef long long i64;
 static const i64 NS = 1000000, US = 1000 * NS, MS = 1000 * US, NEVER = (i64)1 << 62;
 static const i64 H50 = 10 * NS;              // half a period of 50 MHz
 static const i64 H36 = 13888889;             // half a period of 36 MHz, to the femtosecond
-static const i64 NEED = 131071 * 2 * H50;    // 2^17 rising edges of clk50 span at least 131,071 periods: 2,621,420 ns
+static const i64 NEED = 524287 * 2 * H50;    // 2^19 rising edges of clk50 span at least 524,287 periods: 10,485,740 ns
 static const i64 PERIOD = 50 * US;           // one PWM period: 1,800 clocks of 36 MHz
 
 #define TOPSIG(x) top->rootp->tang25k_top_tb__DOT__top__DOT__##x
@@ -151,7 +151,7 @@ static void monitor(int kind) {
     looks++;
     // P0: "go" against LOCK's own history
     if (go && !lock) fail(P0, "go is high while LOCK is low");
-    else if (go && t - t_rise < NEED) fail(P0, "go is high after only %.6f ms of unbroken LOCK (2^17 clocks of 50 MHz need 2.621420 ms)", (t - t_rise) / (double)MS);
+    else if (go && t - t_rise < NEED) fail(P0, "go is high after only %.6f ms of unbroken LOCK (2^19 clocks of 50 MHz need 10.485740 ms)", (t - t_rise) / (double)MS);
     if (go && !go_was) { go_rises++; go_rise_t = t; if (kind != E_POS36) fail(P2, "go rose at a moment that is not a rising edge of clk36"); }
     // P1: nothing high, nothing driven, while "go" is low
     if (!go) {
@@ -245,7 +245,7 @@ static i64 flicker(i64 from, int most) {
     i64 at_t = from;
     int n = (int)uni(0, most);
     for (int i = 0; i < n; i++) {
-        i64 high = (rng() % 10 < 7) ? logu(1, 100 * US) : uni(100 * US, 2600 * US);      // never as long as 2^17 clocks
+        i64 high = (rng() % 10 < 7) ? logu(1, 100 * US) : uni(100 * US, 10400 * US);      // never as long as 2^19 clocks
         at(at_t, 0, 1); at_t += high; at(at_t, 0, 0); at_t += logu(1, 200 * US);
     }
     at(at_t, 0, 1);
@@ -364,11 +364,11 @@ static void lose_and_relock(i64 when, int kind) {
     bus_quiet();
     static i64 b; b = back;
     until([] { return t >= b && sched.empty(); }, back - t + MS, "LOCK to come back");
-    // by hand: go rises 2^17 clocks of clk50 and then two rising edges of clk36 after LOCK came back for good
+    // by hand: go rises 2^19 clocks of clk50 and then two rising edges of clk36 after LOCK came back for good
     phase = "waiting for go after LOCK came back";
-    if (!until([] { return (bool)TOPSIG(go); }, 4 * MS, "go after LOCK came back")) return;
+    if (!until([] { return (bool)TOPSIG(go); }, 12 * MS, "go after LOCK came back")) return;
     double took = (t - back) / (double)NS;
-    if (took < 2621447.7 || took > 2621495.7) fail(P0, "go rose %.1f ns after LOCK came back for good; by hand 2,621,447.8 to 2,621,495.6 ns", took);
+    if (took < 10485767.7 || took > 10485815.7) fail(P0, "go rose %.1f ns after LOCK came back for good; by hand 10,485,767.8 to 10,485,815.6 ns", took);
     if (stat.find("lock_to_go_min") == stat.end() || took < stat["lock_to_go_min"]) stat["lock_to_go_min"] = took;
     if (took > stat["lock_to_go_max"]) stat["lock_to_go_max"] = took;
 }
@@ -401,9 +401,9 @@ int main(int argc, char **argv) {
     static i64 b0; b0 = up;
     until([] { return t >= b0 && sched.empty(); }, up + MS, "LOCK at power-up");
     phase = "waiting for go at power-up";
-    if (until([] { return (bool)TOPSIG(go); }, 4 * MS, "go at power-up")) {
+    if (until([] { return (bool)TOPSIG(go); }, 12 * MS, "go at power-up")) {
         double took = (t - up) / (double)NS;
-        if (took < 2621447.7 || took > 2621495.7) fail(P0, "go rose %.1f ns after LOCK came for good; by hand 2,621,447.8 to 2,621,495.6 ns", took);
+        if (took < 10485767.7 || took > 10485815.7) fail(P0, "go rose %.1f ns after LOCK came for good; by hand 10,485,767.8 to 10,485,815.6 ns", took);
         stat["lock_to_go_min"] = took; stat["lock_to_go_max"] = took;
         phase = "the reset after power-up";
         bool on_the_pulse = (seed % 3 == 0);

@@ -62,7 +62,7 @@ only where this document relies on them.
 | 1 | POR to READY rising: the chip clears its memory | **5 ms typical, 23 ms at most** (Tportready, UG714 table 4-1, p51) | "The POR circuit ensures that the external I/O pins are in a high-resistance state" (UG714 4.2.1, p53) | **No**, as in 0 |
 | 2 | Configuration: the bitstream is read from the module's flash (master SPI) | **Not known.** It is the bitstream's length divided by the SPI clock. The clock may be 2.5 to 105 MHz, one data line by default ("MSPI x1 frequency range: 2.5Mhz~105Mhz"; "The default configuration is MSPI x1", UG714 figure 3-33 notes, p40). The rate is a setting in the bitstream that apicula's `gowin_pack` writes, and this document has not read which setting that is | "All GPIOs output high resistance state before FPGA is waken up" (UG714 4.1, p50). PUDC_B is grounded inside the MG121N package (UG985 MG121N pin list, IOT29A/PUDC_B "GND", p15), so "all GPIOs except PUDC_B weak pull-up" (UG985 pin definitions, p6). The pull-up is "Medium" on the 25K (UG714 table of configuration pins, PUDC_B, p11; UG987 3.3.1, p8): 150 µA at most. The largest figure in the data sheet is 400 µA (DS1103 table 3-16, p53). Against 1.5 kΩ: 0.23 V, or 0.6 V at 400 µA | **No**, as in 0 |
 | 3 | Wake-up | **Not given** in the documents read | In order (UG714 4.2.4, p54): (1) GOE turns on and "the FPGA I/O exits the high resistance state and takes on its programmed functions", while GSR holds every flip-flop at its initial value; (2) GSR is released. In `tang25k_top.v` every flip-flop starts at 0 (`seen`, `ok`, `ok36`, `pll_reset`, `waited`), so `go` = 0. The 17 pulled-down lines and the converters' clock and data are `d_x & go`, which is driven low. The chip selects and CAN_TX are not driven. Each pin's own pull is now the one in `tang25k.cst`: none on outputs (UG304 p5) | **No.** FPGA_EN is driven low, and WDT_KICK too |
-| 4 | Waiting for the PLL: lock, then 2^17 clocks of unbroken LOCK | **6 ms at most to lock** (TLOCKMAX, DS1103 table 3-37, p72), **plus 2.62 ms** (tang25k_top.v section 3). New on 2026-12-10: if `ok` has not come after 2^20 clocks (20.97 ms), RESET is pulsed for 320 ns and the wait starts again (section 3a). Gowin asks for this (UG306 p74); `tests/test_pll_reset.py` checks it | As in 3: `go` = 0. `dual_top.v` is held in reset (`hold = !go`). Checked in simulation by `test_cst.py` part 5, `tests/test_tang25k_top.py` and `tests/test_pll_reset.py` | **No.** The gating holds FPGA_EN low. With WDT_KICK held low, the watchdog is not fed, so SYS_OK stays low as well: a second, independent barrier |
+| 4 | Waiting for the PLL: lock, then 2^19 clocks of unbroken LOCK | **6 ms at most to lock** (TLOCKMAX, DS1103 table 3-37, p72), **plus 10.49 ms** (tang25k_top.v section 3). New on 2026-12-10: if `ok` has not come after 2^20 clocks (20.97 ms), RESET is pulsed for 320 ns and the wait starts again (section 3a). Gowin asks for this (UG306 p74); `tests/test_pll_reset.py` checks it | As in 3: `go` = 0. `dual_top.v` is held in reset (`hold = !go`). Checked in simulation by `test_cst.py` part 5, `tests/test_tang25k_top.py` and `tests/test_pll_reset.py` | **No.** The gating holds FPGA_EN low. With WDT_KICK held low, the watchdog is not fed, so SYS_OK stays low as well: a second, independent barrier |
 | 5 | `go`: `dual_top.v`'s own reset | **256 clocks = 7.1 µs** (dual_top.v, `por`) | Every output low, or not driven (`tests/test_tang25k_top.py` P3) | **No** |
 | 6 | Startup with the bridges off | Allow at least 25 ms after the converters and supply settle. There is no fixed upper bound. Check register 33 rather than assuming a delay guarantees success. See [the latch test](../../board/dual/TRIP.md). | The PWM timer runs. Two eight-clock clear pulses bracket the forced trip. The watchdog needs both loops to keep completing. | **No.** FPGA_EN stays low. |
 | 7 | Wait for manual restart | Exercise the physical stop and confirm release. Both converters, references, the stationary checks, trip and multiplier tests must pass. Each channel needs its own clear while off, a heartbeat and a separate run request. | The logic independently checks the physical stop input and the local proof state. | **No** |
@@ -103,3 +103,27 @@ only where this document relies on them.
 | Gowin UG304, Arora V GPIO guide | UG304-1.3.8E | `gowin_ug304e.pdf` |
 | TI DRV8353 | SLVSDY6A | `drv8353.pdf` |
 | TI SN74LVC1G123 | SCES586E | `sn74lvc1g123.pdf` |
+
+### Rev A converter startup and timing checks
+
+[TI SBAS979C](https://www.ti.com/lit/ds/symlink/ads7038.pdf), pp. 6–7,
+allows 5 ms for power-up with AVDD ≥ 2.35 V and 1 µF at DECAP.
+The earlier 2.62 ms lock guard alone was too short. With 524,288
+consecutive 50 MHz edges the minimum span is 10.48574 ms at nominal
+clock frequency. Even if the last converter reaches its operating
+voltage 5 ms after LOCK, setup still has over 5 ms of settling time.
+Measure AVDD, DVDD and chip select during startup, brownout recovery
+and module reset. There is no guarantee that the rails meet this
+assumption. The lock counter only knows about the clock.
+
+At 36 MHz the converter clock divides by four. Each half is 55.56 ns.
+The maximum 16 ns clock-to-data delay leaves 39.56 ns for both pin
+paths, board flight time, receiver setup and skew. For the first bit
+use 15 ns enable time. Check at the pins that clock duty remains
+45–55%, data setup and hold exceed 1.5 and 2 ns, select precedes
+capture by at least 3.5 ns, and select rises at least 6 ns after the
+final falling edge. The nominal 22-clock conversion gap gives 611.11 ns
+against 600 ns maximum. Confirm the 10 ns quiet time and the long
+select-low interval in the actual sampling sequence. The internal
+clock report does not cover external timing. Keep the routed SDF and
+scope both data paths on each channel before authorizing PWM.

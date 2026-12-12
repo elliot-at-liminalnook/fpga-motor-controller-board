@@ -115,7 +115,7 @@ def stop():
 
 
 BUILD.mkdir(parents=True, exist_ok=True)
-for old in ("tang25k_pnr.json", "tang25k.fs", "timing.json", "nextpnr.log", "unpacked.v", "balls.json"):
+for old in ("tang25k_pnr.json", "routed.sdf", "tang25k.fs", "timing.json", "nextpnr.log", "unpacked.v", "balls.json"):
     (BUILD / old).unlink(missing_ok=True)               # so that nothing below can be read from an earlier build
 shutil.copy(FPGA / "trial" / "rtl" / "sin1024.hex", BUILD)
 print("The two-channel design, built for the Tang Primer 25K (GW5A-LV25MG121N)")
@@ -145,7 +145,7 @@ report(kinds["MULTALU27X18"] == MULTIPLIERS, f"{kinds['MULTALU27X18']} multiplie
 print(f"2. nextpnr-himbaechel, device {DEVICE}, seed {seed}, pins from {CST.name} (a few minutes)")
 done = subprocess.run([nextpnr, "--json", "tang25k.json", "--write", "tang25k_pnr.json", "--device", DEVICE, "--vopt", f"family={FAMILY}",
                        "--vopt", f"cst={CST}", "--sdc", str(HERE / "tang25k.sdc"), "--seed", seed,
-                       "--report", "timing.json", "--log", "nextpnr.log", "-q"], cwd=BUILD, env=env, capture_output=True, text=True)
+                       "--sdf", "routed.sdf", "--report", "timing.json", "--log", "nextpnr.log", "-q"], cwd=BUILD, env=env, capture_output=True, text=True)
 log = (BUILD / "nextpnr.log").read_text() if (BUILD / "nextpnr.log").exists() else ""
 errors = [line for line in log.splitlines() if line.startswith("ERROR")]
 routed = done.returncode == 0 and not errors and (BUILD / "tang25k_pnr.json").exists()
@@ -155,7 +155,7 @@ if used:
     print("        what it used: " + "; ".join(f"{name} {n} of {of} ({100 * n / of:.0f} %)" for name, (n, of) in used.items() if n and of > 1))
     lines.append("used: " + "; ".join(f"{name} {n} of {of}" for name, (n, of) in used.items() if n and of > 1))
 warnings = [line for line in log.splitlines() if line.startswith("Warning")]
-# the three seen on every build so far (README, "Three warnings"): an input pin's buffer could not use its short
+# Dedicated-route warnings: an input pin's buffer could not use its short
 # dedicated wire to a flip-flop, so ordinary wires were used. Routed and timed like any other net. Any other warning
 # fails, so a new one is read before it is accepted (the 2026-12-10 claims review, finding 44)
 KNOWN_WARNING = re.compile(r"Warning: Failed to route net 'dual\.ch\[\d\]\.core\.(enc\.a|adc\.miso_a)' from \S+ to \S+ using dedicated routing\.")

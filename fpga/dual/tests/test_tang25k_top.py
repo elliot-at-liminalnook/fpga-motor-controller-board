@@ -23,11 +23,11 @@ WHAT ONE RUN (one seed) DOES. Every time and choice below is drawn from the seed
 
 THE CHECKS. After EVERY change of clk50, clk36, LOCK or an input, the harness looks at all the pins.
   P0  "go" (tang25k_top.v's own word for "the clock may be trusted") is never high while LOCK is low, and never
-      before LOCK has been high without a break for 2^17 clocks of 50 MHz. BY HAND: 2^17 rising edges span at least
-      (2^17 - 1) x 20 ns = 2,621,420 ns (tang25k_top.v section 3 rounds this to 2.62 ms; Gowin asks for 2 ms).
-      And go comes when it should: the first rising edge of clk50 is up to 20 ns after LOCK, the 2^17th is
-      131,071 x 20 ns later, and go is the second rising edge of clk36 after that, 27.78 to 55.56 ns more:
-      2,621,447.8 to 2,621,495.6 ns after LOCK comes for good. The harness fails outside that.
+      before LOCK has been high without a break for 2^19 clocks of 50 MHz. BY HAND: 2^19 rising edges span at least
+      (2^19 - 1) x 20 ns = 10,485,740 ns (tang25k_top.v section 3 rounds this to 10.49 ms; Gowin asks for 2 ms).
+      And go comes when it should: the first rising edge of clk50 is up to 20 ns after LOCK, the 2^19th is
+      524,287 x 20 ns later, and go is the second rising edge of clk36 after that, 27.78 to 55.56 ns more:
+      10,485,767.8 to 10,485,815.6 ns after LOCK comes for good. The harness fails outside that.
   P1  While go is low: inh, inl (the 12 gate commands), fpga_en, trip_reset, wdt_kick, adc_sclk and adc_mosi are
       all low, and cs_drv_n, adc_cs_n and can_tx are not driven at all. After go, those five are driven.
   P2  No pin changes except at a rising edge of clk36. The one exception allowed: at the instant LOCK falls,
@@ -85,8 +85,8 @@ MUTANT_SEEDS = 3                     # seeds 0, 1, 2: seed 0 is one that loses L
 
 # (name, the check that must catch it, file, the text as it is, the text planted, what the fault is)
 MUTANTS = [
-    ("short_count", "P0", "tang25k_top.v", "else if (&seen) ok <= 1'b1;", "else if (&seen[15:0]) ok <= 1'b1;",
-     "LOCK is believed after 2^16 clocks (1.31 ms), not 2^17"),
+    ("short_count", "P0", "tang25k_top.v", "else if (&seen) ok <= 1'b1;", "else if (&seen[16:0]) ok <= 1'b1;",
+     "LOCK is believed after 2^17 clocks (2.62 ms) instead of 2^19"),
     ("clocked_clear", "P0", "tang25k_top.v", "always @(posedge clk50 or negedge lock)", "always @(posedge clk50)",
      "LOCK clears the counter only through the 50 MHz clock: a short low pulse is missed"),
     ("gate_inh", "P1", "tang25k_top.v", "assign inh        = d_inh        & {6{go}};", "assign inh        = d_inh;",
@@ -232,7 +232,7 @@ def main():
             else:
                 total[k] = total.get(k, 0) + v
     g = lambda k: total.get(k, 0)
-    what = {"P0": "go only after LOCK has been high without a break for 2^17 clocks of 50 MHz (2,621,420 ns), never with LOCK low, and on time",
+    what = {"P0": "go only after LOCK has been high without a break for 2^19 clocks of 50 MHz (10,485,740 ns), never with LOCK low, and on time",
             "P1": "while go is low: gate commands, fpga_en, trip_reset, wdt_kick, adc_sclk, adc_mosi all low; cs_drv_n, adc_cs_n, can_tx undriven",
             "P2": "no pin changes except at a rising edge of clk36, or to its safe state at the instant LOCK falls",
             "P3": "after LOCK returns: 256 clocks of reset from a clean start, the registers at reset values, both channels OFF, nothing starts unasked",
@@ -247,7 +247,7 @@ def main():
     print(f"        looked at the pins {g('looks'):,.0f} times ({g('looks_go_low'):,.0f} with go low) over {g('sim_ms'):.1f} ms of simulated time, "
           f"{g('clk36_edges'):,.0f} clocks of clk36")
     print(f"        go rose {g('go_rises'):.0f} times, {g('lock_to_go_min'):,.1f} to {g('lock_to_go_max'):,.1f} ns after LOCK came for good "
-          f"(by hand 2,621,447.8 to 2,621,495.6); the reset after it: {g('reset_clocks'):.0f} clocks (by hand 256); "
+          f"(by hand 10,485,767.8 to 10,485,815.6); the reset after it: {g('reset_clocks'):.0f} clocks (by hand 256); "
           f"trip_reset high {g('trip_reset_clocks'):.0f} clocks (two pulses of 8)")
     print(f"        {g('frames'):.0f} CAN frames played and acknowledged; the gate commands rose {g('gate_rises'):,.0f} times; "
           f"wdt_kick changed {g('kick_changes'):,.0f} times, at most {g('max_kick_gap_us'):.3f} us apart outside configuration")

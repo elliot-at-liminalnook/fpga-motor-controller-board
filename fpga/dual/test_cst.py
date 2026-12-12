@@ -356,7 +356,7 @@ else:
 
 # ---------------------------------------------------------------- 5. the lock logic, simulated
 print("5. the lock logic, simulated with a stand-in PLL and a stand-in dual_top that drives every output high (DUAL_TOP_HOLD)")
-UP, GLITCH, DROP, BACK, END = 1000, 60000, 400000, 400010, 560000      # in clocks of 50 MHz: what the stand-in LOCK does
+UP, GLITCH, DROP, BACK, END = 1000, 60000, 750000, 750010, 1350000      # in clocks of 50 MHz: what the stand-in LOCK does
 STUBS = f"""
 module PLLA #(parameter FCLKIN = "", IDIV_SEL = 1, FBDIV_SEL = 1, MDIV_SEL = 8, MDIV_FRAC_SEL = 0, ODIV0_SEL = 8, ODIV0_FRAC_SEL = 0,
               CLKOUT0_EN = "", CLKFB_SEL = "") (
@@ -425,14 +425,14 @@ else:
             report(False, "Verilator could not build the simulation: " + (b.stdout + b.stderr)[-1500:])
         else:
             first, fell, second, early, hold_wrong = map(int, subprocess.run([str(d / "obj" / "t")], capture_output=True, text=True).stdout.split())
-            # by hand: the count starts again on the clock after the dip (GLITCH + 1), runs 2^17 clocks, and two more
-            # 36 MHz clocks (here the same clock) carry "ok" to "go": within a few clocks of GLITCH + 2^17
-            by_hand = GLITCH + 2 ** 17
-            report(0 <= first - by_hand <= 4, f"the pins come on at clock {first}; by hand {by_hand} (the dip at {GLITCH}, then 2^17 = 131072) and up to 4 more. "
-                                              f"Without the half-clock dip it would have been {UP + 2 ** 17}: the dip was seen")
+            # by hand: the count starts again on the clock after the dip (GLITCH + 1), runs 2^19 clocks, and two more
+            # 36 MHz clocks (here the same clock) carry "ok" to "go": within a few clocks of GLITCH + 2^19
+            by_hand = GLITCH + 2 ** 19
+            report(0 <= first - by_hand <= 4, f"the pins come on at clock {first}; by hand {by_hand} (the dip at {GLITCH}, then 2^19 = 524288) and up to 4 more. "
+                                              f"Without the half-clock dip it would have been {UP + 2 ** 19}: the dip was seen")
             report((first - GLITCH) / 50e6 * 1e3 >= LOCK_WATCH_MS, f"that is {(first - GLITCH) / 50e3:.2f} ms of unbroken LOCK, at least {LOCK_WATCH_MS:g} ms")
             report(fell == DROP, f"they go off at clock {fell}, the clock LOCK falls ({DROP}), not later")
-            report(0 <= second - (BACK + 2 ** 17) <= 4, f"and come back at clock {second}; by hand {BACK + 2 ** 17} and up to 4 more")
+            report(0 <= second - (BACK + 2 ** 19) <= 4, f"and come back at clock {second}; by hand {BACK + 2 ** 19} and up to 4 more")
             report(early == 0, "at no clock are some pins on and others off: all 26 output bits switch together")
             report(hold_wrong == 0, f"dual_top's hold is the opposite of go at every one of {END:,} clock edges (it is wrong at {hold_wrong})")
         # planted: hold tied low (dual_top never held). The hold check must see it
