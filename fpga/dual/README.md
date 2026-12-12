@@ -8,8 +8,8 @@ The 25K candidate uses the full two-channel design, including the revised
 9,800-period burst window. `build.py` keeps seed 1 and sets the nextpnr
 HeAP spread factor `--placer-heap-beta 0.76`. Default-density trials could
 fail during placement with ample apparent space. Neither LUT count nor a
-successful earlier image establishes fit. In the integration trial nextpnr
-reported 16,625 LUT4, 4,192 ALU, 7,015 DFF, four RAM and five multiplier
+successful earlier image establishes fit. In the 05933f6 integration trial nextpnr
+reported 16,866 LUT4, 4,272 ALU, 7,037 DFF, four RAM and five multiplier
 blocks. The packed counts include overlapping resources. Use the final
 archive log for the actual test revision and clocks.
 

@@ -28,6 +28,12 @@ and [review plan](dual/REV-A-PLAN.md).
   local thermal screen. Verify the revised shorter window, installed
   cooler and both motor temperatures. Require mechanical load support
   independent of powered position control.
+- The [25K FPGA](../fpga/dual/README.md) now withholds short PWM
+  starts and detects bursts of implausibly fast encoder edges. The
+  05933f6 placement estimated 60.6 MHz against 36 MHz requested.
+  Verify the five [input detours](../fpga/dual/DRV8353.md#timing-on-the-routed-rev-a-candidate)
+  and possible repeated serial-clock crossings. [File integrity](../fpga/dual/LOADING.md)
+  has a separate offline check. No programmer or loading path is approved.
 - The [pack interface](dual/BATTERY.md) and [braking system](dual/BRAKING.md)
   require external hardware. A setting of zero cannot physically block
   charging. Validate the complete system including a shorted switch.
