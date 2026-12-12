@@ -134,7 +134,7 @@ NET_RULES = [   # (pattern on the net's name with M1_/M2_ removed, kind, lo, hi,
     (r"\+5V", "fixed", V5, V5, "5 V + 5 % (allowance)"),
     (r"\+12V|BK12_RA", "fixed", V12, V12, "12.09 V + 5 % (allowance); BK12_RA averages to the output"),
     (r"\+5V_F", "fixed", CABLE_5V, CABLE_5V, "the CAN cable's 5 V, 5.5 V at most (circuit.py)"),
-    (r"MOT_[ABC]", "driven", 0, BUS_V, "a motor wire: ground to the bus"),
+    (r"MOT_[ABC]|BIAS_MID", "driven", 0, BUS_V, "a motor wire: ground to the bus"),
     (r"BK12_SW", "driven", 0, BUS_V, "the 12 V regulator's switching point: ground to the bus"),
     (r"BK5_SW", "driven", 0, V12, "the 5 V regulator's switching point: ground to 12 V"),
     (r"SENS_MID_[ABC]|SENS_[ABC]|VBUS_SENSE_MID|VBUS_SENSE|OV_SENSE_MID|OV_SENSE_TAP|OV_SENSE|HI_TEST|OV_TEST|OC_HI_REF|OC_LO_REF|OV_TRIP_REF|BK12_FB|BK5_FB|BK33_FB|TEMP_FET",
@@ -230,6 +230,9 @@ def special_resistor(note, value):
     """(watts, volts, how) for the positions the general rule cannot do; None otherwise."""
     if note.startswith("NOR gate to RUN"):
         return (V33 / (ohms(value)+9900))**2 * ohms(value), V33, "100 ohm series, 10k receiver bias. Pulse loading on edges separate"
+    if note.startswith("rest bias, "):
+        v=BUS_V*1.01/2
+        return v*v/(.99*ohms(value)),v,"two 47k in series at 1% opposite extremes, phase clamped low"
     if note.startswith("gate discharge "):
         return 12.5**2 / (.99*ohms(value)), 12.5, "across its own source, DRV8353 p13, worst VGS, resistor at -1%"
     if note.startswith("brake ") and note.endswith("gate series"):
@@ -748,7 +751,7 @@ def main():
 
 
 BY_HAND = {
-    "parts": 545,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
+    "parts": 549,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
     "lines": 126,            # the same netlist's different (symbol, value, footprint); 407 and 92 until entries 41 and 42 added and split lines
     "divider_mW": 20.40,    # 60.3 / 85 700 = 0.7036 mA; squared x 41 200 = 20.40 mW
     "shunt_W": 2.888,       # 76 x 76 = 5776; x 0.0005 = 2.888 W
@@ -759,7 +762,7 @@ BY_HAND = {
     "gate_mW": 233.5,       # 139e-9 x 20e3 = 2.78 mA; x 3 x 28 V = 233.5 mW
     "series_mW": 100.5,     # 0.61 x 0.61 x 0.27 = 100.5 mW
 }
-RECORDED = {1: 272.11, 10: 240.65, 100: 204.41}       # $ of parts for one board, as written in BOM.md
+RECORDED = {1: 272.12, 10: 240.66, 100: 204.42}       # $ of parts for one board, as written in BOM.md
 
 if __name__ == "__main__":
     sys.exit(main())

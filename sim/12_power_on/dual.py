@@ -492,9 +492,11 @@ dividers += [("brake", f"brake {b} divider") for b in "AB"]
 paths = [sum(circuit.ov_arms("M"+group[-1]+"_OV_SENSE")) if group.startswith("trip") else
          sum(value_of(p[3]) for p in PARTS if p[2]=="Device:R" and p[7].startswith(prefix) and p[0]==group)
          for group, prefix in dividers]
+paths.extend([sum(value_of(p[3]) for p in PARTS if p[0]==f"power{n}" and p[7].startswith("rest bias, "))+85700
+              for n in circuit.CHANNELS])
 r_bleed = 1/sum(1/r for r in paths)
-report(len(paths)==6 and close(r_bleed, 1/(4/85700+2/220000), .01),
-       f"six VBUS dividers (ignoring brake feedback) in parallel {r_bleed/1e3:.2f} kohm. Hand estimate 17.93 kohm, 1%")
+report(len(paths)==8 and close(r_bleed, 1/(4/85700+2/220000+2/179700), .01),
+       f"six VBUS dividers and two phase bias paths (ignoring brake feedback) in parallel {r_bleed/1e3:.2f} kohm. Hand estimate 14.95 kohm, 1%")
 note(f"Stored at {VBAT} V with printed capacitance: {0.5 * c_store * VBAT**2:.2f} J. At full load {e_bus/p_most*1e3:.0f} ms to 6 V if regulation persists.")
 note(f"Passive estimate with {c_store*r_bleed:.0f} s for each fall to 37 %. Tolerances, charge from other sources and broken dividers invalidate a timed wait. Measure before handling.")
 

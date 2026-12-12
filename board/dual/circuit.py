@@ -1330,6 +1330,14 @@ for _i in (3,4):
     C("supply", "1.5u 100V X7R C1210J155K1RACAUTO", "VBUS", "GND", FP["C1210"], note=f"12 V regulator input, {_i} of 4")
 
 
+# With the bridge disabled a connected, stationary winding carries
+# this small bias to B and C. Test all three readings before enabling.
+for _n in CHANNELS:
+    _g,_m=f"power{_n}", f"M{_n}_"
+    R(_g,"47k","VBUS",_m+"BIAS_MID",note="rest bias, upper")
+    R(_g,"47k",_m+"BIAS_MID",_m+"PH_A",note="rest bias, lower")
+
+
 def ov_arms(net, rows=None):
     """Reduce actual resistor edges to first upper, remaining upper and parallel lower.
     Only valid with a common tolerance (monotonic corners) and unloaded taps.

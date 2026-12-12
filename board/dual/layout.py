@@ -152,7 +152,7 @@ PLANE_GAP, HV_GAP = chan.PLANE_GAP, chan.HV_GAP
 PLANES = ["GND", "GND_F", "VBUS", "+3V3", "+5V_F"]
 # Battery voltage and what rides on it keeps HV_GAP (0.6 mm) from logic: ../decisions.md, 16a. The lists are the
 # channel board's, read with each channel's prefix (M1_, M2_) taken off.
-HV_NETS = ["VBUS", "DUMP_SW_?", "DUMP_MID_?", "PH_?", "MOT_?", "GH_?", "SNS_?_?", "VCP", "CPH", "CPL", "VBUS_SENSE_MID", "OV_SENSE_MID", "OV_SENSE_TAP", "SENS_MID_?", "BK12_SW", "BK12_BST", "BK12_RA"]
+HV_NETS = ["VBUS", "DUMP_SW_?", "DUMP_MID_?", "PH_?", "MOT_?", "GH_?", "SNS_?_?", "VCP", "CPH", "CPL", "VBUS_SENSE_MID", "OV_SENSE_MID", "OV_SENSE_TAP", "BIAS_MID", "SENS_MID_?", "BK12_SW", "BK12_BST", "BK12_RA"]
 DRIVER_LOCAL = ["GND", "GND_F", "GL_?", "VGLS", "DVDD", "BUCK_VCC", "unconnected-*", "BK12_RON", "BK12_FB"]
 SAFETY_NETS = ["INH_?", "INL_?", "DRV_INH_?", "DRV_INL_?", "EN", "EN_REQ", "FPGA_EN", "RUN", "RUN_*", "FAR_*", "SYS_OK", "STOP_*", "PWM_OK", "PG33", "RAIL_*", "MON*", "WDT_*", "TRIP", "TRIP_*",
                "OC", "OC_*", "OV_*", "nFAULT", "CURR_?"]
@@ -505,6 +505,8 @@ class Dual(chan.Layout):
             amp = r(sense, f"current amplifier {p}, motor {n}")
             self.put(amp, x, Y_AMP, 0)
             self.put_beside(r(sense, f"amplifier decoupling {p}"), amp, "5")
+        for side,y in (("upper",45.7),("lower",42.15)):
+            self.put(r(power,"rest bias, "+side),x0-.45,y,90)
         for i in range(circuit.BULK_CAPS):
             self.put_with(r(power, f"bulk capacitor {i + 1}, motor {n}"), x0 + BULK_U[i], Y_BULK, "VBUS", "top", (90, 270))
         # the phase dividers' two upper resistors beside each motor pad, so that battery voltage stays there (as the
@@ -828,6 +830,11 @@ class Dual(chan.Layout):
         add_zone(b, "VBUS", ["F.Cu"], rectangle(x0 + 0.6, BAND[1] - .6, x0 + 67., Y_BULK - 3.), priority=3, clearance=HV_GAP)
         # ground on the front under the bulk capacitors' - pads, the tile's whole width
         add_zone(b, "GND", ["F.Cu"], rectangle(x0 + 0.6, Y_BULK + 2.6, x0 + 67.0, Y_BULK + 6.9), priority=2)
+        a,bias_low=[self.r(f"power{n}","rest bias, "+side) for side in ("upper","lower")]
+        self.track(m("BIAS_MID"),[self.pad_xy(a,"2"),self.pad_xy(bias_low,"1")],.25)
+        self.track("VBUS",[self.pad_xy(a,"1"),(x0-.45,48.1)],.25)
+        self.via("VBUS",x0-.45,48.1)
+        self.track(m("PH_A"),[self.pad_xy(bias_low,"2"),(x0+2.1,38.775),(x0+4.5,38.775)],.25)
         for i in range(circuit.BULK_CAPS):
             self.bulk_vias_upright(self.r(f"power{n}", f"bulk capacitor {i + 1}, motor {n}"))
         for p, u in COLUMN_U.items():

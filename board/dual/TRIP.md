@@ -67,3 +67,23 @@ guarantee behavior with floating supply pins or backfeed. Verify
 edges at the enable gate against the 10 ns/V limit. The 680 Ω link
 with 5 pF typical input load gives a 3.4 ns time constant before
 trace capacitance and output resistance. Do not bridge live pins.
+
+## Stationary winding check
+
+Each bridge has two 47 kΩ resistors in series from the bus to phase A.
+With an attached motor at rest and all switches off, all three phases
+should sit above ground and below the bus. Check the three voltage
+dividers before enabling, with independent restraint for loaded joints.
+Require each phase between 3% and 70% of the measured bus as an initial
+screen. Record the actual range on a fixture with the intended motor.
+Require the sensor and physical motion checks independently.
+
+Run `python3 sim/30_rest_bias/run.py`. At 50.4 V the resistance-only
+model gives 11.75 V. Adding typical input current to all six amplifier
+pins gives 5.56 V. The disconnected phase A model then gives 15.40 V.
+Current through driver sense pins, temperature, tolerances, a turning
+rotor and the amplifiers' actual 3.3 V bias require measurements.
+The hard-short cases are detectable in the stationary model. One
+simulated 2 kΩ partial short passes the broad screen under leakage.
+An open gate connection is also undetectable this way. No automatic
+switching test is authorized by this result.

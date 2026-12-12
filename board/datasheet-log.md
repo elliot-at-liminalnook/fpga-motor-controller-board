@@ -1940,3 +1940,12 @@ and the [simulation](../sim/29_trip_diagnostics/run.py).
   four at LM5164 VIN. TI LM5164 SNVSAU4D p19 guidance remains open.
   Confirm effective VIN capacitance and validate the voltage margin
   with TI before release. 100 V is below twice the maximum bus.
+
+## Phase bias 2026-12-12
+
+Two 47 kΩ 0603 parts per bridge. No new IC pins. Vishay D/CRCW e3
+pp2–3 limits at 70 °C, 0.10 W and 75 V. INA240 SBOS662C pp5,8
+figure 7-14 read from ina240.pdf. IPB027N10N5 Rev 2.4 p4 IDSS at 100 V.
+[Bias test](../sim/30_rest_bias/run.py) uses the typical amplifier curve
+at a different supply as a sensitivity study. No bound established for
+DRV8353 SHx current. See [trip limits](dual/TRIP.md).

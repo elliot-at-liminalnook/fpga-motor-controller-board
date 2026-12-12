@@ -304,10 +304,10 @@ def chain_ohms(c):
         assert len(c)==7
         return 24300+28700+29400+1/(2/11000+2/16500)
     return sum(value_of(p["value"]) for p in c)
-R_BLEED_HAND = 1 / sum(1 / chain_ohms(c) for c in BUS_CHAINS)
+R_BLEED_HAND = 1 / (sum(1 / chain_ohms(c) for c in BUS_CHAINS)+2/(94000+85700))
 R_BLEED = r_between("VBUS", "GND")
 report(abs(R_BLEED - R_BLEED_HAND) <= 0.001 * R_BLEED_HAND,
-       f"six divider paths, neglecting weak brake feedback: {R_BLEED / 1e3:.2f} kohm by the solver, {R_BLEED_HAND / 1e3:.2f} kohm by hand (0.1 %)")
+       f"six direct dividers and two phase-A bias paths, neglecting weak brake feedback: {R_BLEED / 1e3:.2f} kohm by the solver, {R_BLEED_HAND / 1e3:.2f} kohm by hand (0.1 %)")
 
 
 def bus_ma(volts, i33, i5_extra, drivers_awake=False):
@@ -623,7 +623,11 @@ def floor_ohm(v, ma):
 
 ph = [f"M{n}_MOT_{p}" for n in CH for p in circuit.PHASES]
 r_ph_gnd, r_ph_bus = {round(r_between(x, "GND")) for x in ph}, {round(r_between(x, "VBUS")) for x in ph}
-report(len(r_ph_gnd) == 1 and len(r_ph_bus) == 1, "solver: the six motor pads read alike, to ground and to the bus")
+report(len(r_ph_gnd)==len(r_ph_bus)==2 and all(
+    abs(r_between("M1_MOT_"+q,d)-r_between("M2_MOT_"+q,d))<1
+    for q in "ABC" for d in ("GND","VBUS")), "two matching sets of A bias and B/C phase dividers")
+def rest_levels(dest):
+    return f"A {rr('M1_MOT_A',dest)}, B and C {rr('M1_MOT_B',dest)}"
 term = find("end-of-bus resistor")
 r_stop_diode = 1 / (1 / value_of(STOP_PD["value"]) + 1 / (value_of(STOP_SER["value"]) + 1/(1/local_stop+1/value_of(BLEED_F["value"]))))
 en_r = value_of(r_on("M1_EN", "GND")["value"])
@@ -633,8 +637,8 @@ B["stage1"] = table(["#", "Between", "Expect (resistors only)", "A fault looks l
     ["1.3", "5 V rail and ground", f"{rr('+5V', 'GND')} or less", f"under {floor_ohm(V5, circuit.BY_HAND['+5V'])}", "no short on the 5 V rail"],
     ["1.4", "3.3 V rail and ground", f"{rr('+3V3', 'GND')} or less", f"under {floor_ohm(V33, circuit.BY_HAND['+3V3'])}", "no short on the 3.3 V rail"],
     ["1.5", "3.3 V rail and 5 V rail; 5 V and 12 V; 12 V and the bus", "each well over the two rails' own readings added", "near 0 Ω", "no rail bridged to its neighbour"],
-    ["1.6", "each of the six motor pads and ground", f"{kohm(r_ph_gnd.pop())}", "near 0 Ω: a low-side MOSFET shorted", "the phase dividers; no shorted low-side MOSFET"],
-    ["1.7", "each of the six motor pads and the bus", f"{kohm(r_ph_bus.pop())}, red lead on the bus. The other way round the MOSFET's own diode conducts", "near 0 Ω both ways: a high-side MOSFET shorted", "no shorted high-side MOSFET"],
+    ["1.6", "each of the six motor pads and ground", rest_levels("GND"), "near 0 Ω: a low-side MOSFET shorted", "the phase dividers; no shorted low-side MOSFET"],
+    ["1.7", "each of the six motor pads and the bus", f"{rest_levels('VBUS')}, red lead on the bus. The other way round the MOSFET's own diode conducts", "near 0 Ω both ways: a high-side MOSFET shorted", "no shorted high-side MOSFET"],
     ["1.8", "each of the twelve bridge gates to its own source", f"about {kohm(1/(1/DRV_GATE_HOLD + 1/100e3))} if the driver presents its sleep resistance. A 100 kΩ local resistor parallels the driver's nominal {kohm(DRV_GATE_HOLD)} (DRV8353 pp14, 36). Unpowered silicon can differ", "near zero or open. At 100 kΩ check the driver path. At 150 kΩ check the resistor", "compare all six legs and inspect local connections, sim/26"],
     ["1.9", f"each of the {len(PULLED)} lines the module drives, and ground", f"{kohm(PD)}", "open, or near 0 Ω", "the pull-downs that keep the bridges off while the FPGA loads"],
     ["1.10", f"ENABLE of each driver ({ref(r_on('M1_EN', 'GND'))}, {ref(r_on('M2_EN', 'GND'))}) and ground", f"{kohm(1 / (1 / en_r + 1 / DRV_EN_PULLDOWN))}: the {kohm(en_r)} drawn beside the driver's own {DRV_EN_PULLDOWN / 1e3:.0f} kΩ (DRV8353 p12)", "open", "the drivers stay asleep by default"],
@@ -663,7 +667,7 @@ B["stage2"] = table(["#", "Measure", "Expect", "Band", "Source"], [
     ["2.11", f"over-voltage reference ({OV_REFNET.replace('M1_', '')}) on each channel", f"{solve({'+3V3': V33, 'GND': 0.0})[0][OV_REFNET]:.3f} V", f"which trips at {OV_NOM:.1f} V on the bus ({OV_LO:.1f} to {OV_HI:.1f} V)", "the over-voltage divider and reference in `circuit.py`"],
     ["2.12", "MOSFET temperature reading (TEMP_FET)", f"{V33 * rl / (ru + rl):.2f} V at 25 °C", "lower when warm. No band: `circuit.py` names no thermistor part, so its curve is not known", f"{ref(r_on('+3V3', 'M1_TEMP_FET'))} with the thermistor"],
     ["2.13", "each driver's DVDD and VGLS pins", "about 0 V", "the driver is asleep: both supplies are off", "DRV8353 p53, sleep mode"],
-    ["2.14", "the six motor pads", "about 0 V", "", "both MOSFETs of each pair off; the phase dividers pull the pads down"],
+    ["2.14", "six motor pads, motors disconnected", "A biased above ground on both bridges, B and C near ground", "A near ground or any pad near the bus. Investigate before enable.", "Measure each unpowered bridge first. Verify all three readings again with each stationary motor attached and gate drives disabled. See simulation 30."],
     ["2.15", "driver VIN at both CIN capacitors", f"{V12:.2f} V", f"{V12_LO:.2f} to {V12_HI:.2f} V, stop if unloaded +12 V droops or overheats", "DRV8353 pp8–11 and 21, pin 43, RT/SD grounded"],
     ["2.16", "both brake gate to source voltages, current limited bench input", "near 0 V at the low bench voltage", "stop on either high gate or unexpected heating", "test clamp switching separately with isolated low-energy injection before fitting loads"],
 ])

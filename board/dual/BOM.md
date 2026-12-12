@@ -44,9 +44,9 @@ is separate. No vendor has quoted or approved the assembly.
 
 | Boards | Parts without the module | The module | All parts, one board | The whole run |
 |---:|---:|---:|---:|---:|
-| 1 | $246.58 | $25.53 | **$272.11** | $272.11 |
-| 10 | $215.12 | $25.53 | **$240.65** | $2,406.52 |
-| 100 | $178.88 | $25.53 | **$204.41** | $20,441.16 |
+| 1 | $246.59 | $25.53 | **$272.12** | $272.12 |
+| 10 | $215.13 | $25.53 | **$240.66** | $2,406.59 |
+| 100 | $178.89 | $25.53 | **$204.42** | $20,441.54 |
 
 How the price at each quantity is taken: the seller's price break for
 (parts per board × boards). For one board the sellers' smallest orders
@@ -57,7 +57,7 @@ add $54.87 of left-over parts (66 lines). That is not in the totals.
 | Kind | Share of one board | What it is |
 |---|---:|---|
 | lcsc | $149.43 | Read from LCSC's own pages by `tools/price` on 2026-11-29, 11-30 and 12-06. **Dated: not read again.** The scripts need Selenium and geckodriver, which this machine does not have since the move to Arch. |
-| stand-in | $5.24 | The same file, but one typical part priced for every value of its kind (one 0603 resistor for all resistors, and so on). |
+| stand-in | $5.25 | The same file, but one typical part priced for every value of its kind (one 0603 resistor for all resistors, and so on). |
 | distributor | $40.69 | Three brake ICs (DigiKey index) and six [Würth 74650195 terminals](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D), 409 listed on 2026-12-11. |
 | snippet | $76.44 | A web search's summary of a seller's page, 2026-12-10 to 12. The page itself could not be read. Check by eye before ordering. |
 | guess | $0.30 | No price found. A placeholder (the pin headers and the shorting link). |
