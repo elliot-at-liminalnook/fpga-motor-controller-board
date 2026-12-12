@@ -217,3 +217,31 @@ typical. Integrated current in both directions on −10 to 120 V ramps at
 1 V/ns agrees with direct integration of the piecewise linear curves
 within 0.004%. This checks the implementation. Channel dynamics, diode
 recovery, package parasitics, avalanche and driver handover remain open.
+
+### Why the low switch peaks can be high
+
+An independent energy check helps interpret the nearly undamped decks.
+Run `python3 energy_check.py GEOMETRY`. Connect an initially uncharged
+capacitor through a lossless inductor to a voltage step U with zero
+initial current. At voltage V, the supply has provided U Q(V). The
+capacitor stores the integral of v C(v) from zero to V. The remainder
+is magnetic energy. At the first positive voltage maximum the current
+returns to zero, so these energies are equal. The peak charging current
+occurs at V = U. The code recovers 2 U and U √(C/L) for fixed C.
+
+| Step | Fixed C peak | Diagram 11 peak | Inductor energy remaining at 100 V, diagram model |
+|---|---:|---:|---:|
+| 50.4 V | 100.8 V | 149.4 V | 3.30 µJ |
+| 60.3 V | 120.6 V | 175.0 V | 5.21 µJ |
+
+In the second row changing the last differential capacitance and its
+constant extension from 0.90 nF to 0.70 or 1.10 nF moves the ideal peak
+to 190.1 or 164.2 V. The 24-clock 60 A ngspice case at the nominal
+550/100 mA settings gave 171.0 V in the nonlinear model and 118.7 or
+119.9 V with constant capacitors. This explains the scale and the
+sensitivity. The ideal calculation omits both transistors, reverse
+recovery, any existing motor current, finite rise time, breakdown and
+all loss. Its residual energy is neither avalanche energy nor a safe
+operating limit. In this limit reducing L changes charging current
+and timing but cannot lower the peak on its own. Characterize the
+actual turn-on edge and losses as well as loop area and the return.
