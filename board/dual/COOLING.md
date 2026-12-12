@@ -311,3 +311,12 @@ The model assumes ideal current transitions, a particular sector and
 switching losses that require separate qualification. The new timer
 does not address extended holding loads or a hot start at other angles.
 Keep the thermal release hold.
+
+For the candidate material, repeat with identical geometry, thresholds
+and lag. The four hottest Q8 estimates in order of increasing exposure
+were 111.72, 114.61, 117.28 and 119.71 °C. The corresponding preheats
+were 17.75, 17.625, 17.5 and 17.25 s. All 72 searches reached both
+cutoffs and direct-solve disagreement stayed below 1e−9 °C. The
+0.25 s case improves by 5.19 °C despite the longer preheat. Keep the
+same timer until assembled thermal and insulation tests establish the
+benefit of the new material.
