@@ -1,7 +1,43 @@
 # Motor controller status
 
+<a id="checks-2026-12-12"></a>
+## December 12 · Rev A candidate R
+
+**Hold fabrication and powered bring-up.** The board has routed copper
+and review exports. No physical board has been validated. Start with the
+[feature table](features.md), [owner choices](decisions.md#owner-43)
+and [review plan](dual/REV-A-PLAN.md).
+
+- [KiCad](dual/kicad/dual.kicad_pcb) SHA-256
+  `9b7f66844be376359849adf430da5ff60fb5f60491509761838cba37cc753f00`.
+  All connections routed, no PCB rule violations or schematic differences.
+  Six [electrical warnings](dual/CAM.md) need physical review. All six
+  encoder pull-ups now match the 2.2 kΩ design. 587 schematic items,
+  five additional fiducials and 543 placement rows. The fabrication
+  proposal requires 3,498 filled and capped holes. Obtain written process
+  acceptance including the fine-pitch pads and stencil.
+- [Copper and return studies](dual/fields/TRIALS.md) show why phase B
+  changed. The post-layout turn-off simulation exceeds the 100 V switch
+  rating under a modeled short. Resolve and repeat the stress study
+  before any release. The [bench plan](dual/BRINGUP.md) prohibits the
+  old scaled-trip test. Its altered reference would fail startup.
+- A [60 A request](dual/COOLING.md) is subject to temperature, time,
+  speed and pack limits. The full two-second stress case failed the
+  local thermal screen. Verify the revised shorter window, installed
+  cooler and both motor temperatures. Require mechanical load support
+  independent of powered position control.
+- The [pack interface](dual/BATTERY.md) and [braking system](dual/BRAKING.md)
+  require external hardware. A setting of zero cannot physically block
+  charging. Validate the complete system including a shorted switch.
+- [BOM](dual/BOM.md), [stock risks](dual/AVAILABILITY.md) and
+  [external costs](dual/EXTERNAL.md) cover separate purchasing questions.
+  No procurement or fabrication is authorized. Use the revision-specific
+  review evidence for FPGA timing and regression results.
+
+The following entries describe older revisions.
+
 <a id="checks-2026-12-11"></a>
-## Active two-channel board · 2026-12-11
+## Prior baseline · 2026-12-11
 
 **Blocked for fabrication.** [Requirements](features.md) · [Owner decisions](decisions.md#owner-43) · [Proposed 24-hour plan](dual/REV-A-PLAN.md)
 

@@ -6,20 +6,20 @@ Maximise useful motor speed and capability. Keep the controller robust,
 inexpensive to manufacture and easy to source. Board size is flexible.
 These owner decisions override conflicting earlier rows, including cut 5.
 See [decision 43](decisions.md#owner-43) for the trade-offs and
-[current checks](STATUS.md#checks-2026-12-11) for the evidence.
+[current checks](STATUS.md#checks-2026-12-12) for the evidence.
 
 | Feature | Owner's choice | Status and remaining work |
 |---|---|---|
-| Speed and electrical braking (U) | Enforce a motor-specific speed limit **and** add a switched brake resistor to absorb excess energy. Aim for the highest verified speed. | [Braking study](studies/d01-brake.md). Absent from the dual schematic. Size for both motors, including loss of the battery. No new speed approved. |
-| Emergency stop (T) | Test the stop at each startup. Releasing it must leave the motors off. Require an explicit reset and a fresh run command. | [Stop study](studies/d10-can-loss-estop.md). Hardware signal drawn. Integration and restart tests outstanding. |
-| Lost communication | Choose the response in software by fault and motor role wherever control is still possible. | Hardware disables both drives when cable power disappears. Test a silent computer separately from a pulled cable. |
-| Load-bearing joints (Y) | Hold position even without power. | Mechanical holding, interface and load tests outstanding. A brake resistor cannot hold a stationary joint. |
-| Winding current (O) | 30 A continuous target per motor, 60 A peak for a few seconds. Allow automatic reduction after heavy use. | Register 32 still starts at 70 A. Verify the new limit across FPGA and host, heat, standstill and simultaneous loads. |
-| Sustained output | Stagger switching first, then consider more capacitors. | [Capacitor simulation](../sim/09_bus_capacitors/DUAL.md) only. Validate timing and current control on both motors. |
-| Battery protection | Include a fuse at the battery in the system. Simulate and verify the complete path. | [Fuse study](studies/d02-fuse.md). Pack, cable, fuse selection, coordination with the board fuse and pre-charge method remain open. |
-| Position sensing (P) | Differential encoder per motor. Emulate the signal path. | [Port tests](../sim/19_encoder_ports/README.md) and digital counting tests exist separately. Choose a sensor and test both together. |
-| FPGA (R) | Optimise the current module first. Move to a larger one if needed. | Measure capacity and timing after integration before committing to a socket. |
-| Cooling and production (AE) | Prefer components on one face where economical. Compare frame cooling with a dedicated heatsink. | [Heat model](studies/d09-thermal.md). Compare total assembled cost and measure cooling before assigning a continuous rating. |
+| Speed and electrical braking (U) | Enforce a motor-specific speed limit **and** add a switched brake resistor to absorb excess energy. Aim for the highest verified speed. | [Two independent brake outputs](dual/BRAKING.md) and a profile-based speed ceiling are implemented. Qualify both banks, load inertia and maximum speed. |
+| Emergency stop (T) | Test the stop at each startup. Releasing it must leave the motors off. Require an explicit reset and a fresh run command. | The guard requires an observed stop test and separate manual clear. Verify the physical stop, startup proof and stale command rejection on the assembled board. |
+| Lost communication | Choose the response in software by fault and motor role wherever control is still possible. | Selectable ramp, brake or settled hold. Full braking torque is unproven after charge permission expires. Measure stopping distance. |
+| Load-bearing joints (Y) | Hold position even without power. | The [powered joint test](../sim/14_closed_loop/run.py) holds against a modeled 0.15 N·m load. Require independent support on loss of power, torque or feedback. |
+| Winding current (O) | 30 A continuous target per motor, 60 A peak for a few seconds. Allow automatic reduction after heavy use. | The request can reach 60 A. The [thermal guard](dual/COOLING.md) caps at 30 A on startup and shortens boost on a warm board. No rating released. |
+| Sustained output | Stagger switching first, then consider more capacitors. | Both channels target 30 A. Verify interleaving and installed cooling including a stalled rotor. Simulated high-stress two-second boost exceeds the thermal limit. |
+| Battery protection | Include a fuse at the battery in the system. Simulate and verify the complete path. | Use the [external fuse, independent disconnect and precharge](dual/BATTERY.md). Confirm the pack, BMS, wiring, reverse block, fault current and interrupt rating. |
+| Position sensing (P) | Differential encoder per motor. Emulate the signal path. | [Differential harness](dual/HARNESS.md) and [emulation](../sim/28_encoder_path/run.py) included. Frozen legal levels and plausible errors still need independent detection. |
+| FPGA (R) | Optimise the current module first. Move to a larger one if needed. | Keep the Tang Primer 25K on this layout. Share CAN logic and arithmetic. Require final routing, timing and hardware validation after every change. |
+| Cooling and production (AE) | Prefer components on one face where economical. Compare frame cooling with a dedicated heatsink. | Front assembly and an insulated underside cooling interface on a 300 × 146 mm board. Confirm [fabrication capability](dual/MANUFACTURING.md) and [part availability](dual/AVAILABILITY.md). |
 
 The sections below record how the requirements and drawings evolved.
 

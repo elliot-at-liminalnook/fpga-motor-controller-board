@@ -1,5 +1,7 @@
 # The two-channel FPGA design, and how it is built for the module
 
+**December 12 update.** See [Rev A status](../../board/STATUS.md#checks-2026-12-12) and [driver configuration](DRV8353.md). The December 10 figures below are historical. Use the exact revision in the owner review package for current evidence.
+
 Started 2026-12-10. The FPGA is the Gowin GW5A-LV25MG121N on Sipeed's Tang Primer 25K module, which plugs into the
 two-channel board (`board/dual`).
 

@@ -1,5 +1,7 @@
 # The two-channel board's layout: where it stands
 
+**December 12 update.** See [Rev A status](../STATUS.md#checks-2026-12-12) and [routing record](CAM.md). The December 10 figures below are historical. Use the exact revision in the owner review package for current evidence.
+
 Written 2026-12-10 by the layout work, for merging into STATUS.md, features.md and decisions.md by whoever keeps
 those. **Nothing here has been sent to a board maker, and nothing may be without the owner's own review.**
 
