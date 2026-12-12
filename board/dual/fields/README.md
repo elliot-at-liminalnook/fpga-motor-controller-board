@@ -1,0 +1,92 @@
+# Filled copper checks
+
+Start from a freshly filled board with passing KiCad checks. From
+`board/dual`, run these serially. Save the exact geometry file alongside
+the results. The cache records the board SHA-256. The comparison needs
+the log from the same board.
+
+```sh
+mkdir -p out/dc
+python3 layoutcheck.py >out/cuts.txt
+python3 fields/test_dc.py
+python3 fields/extract.py kicad/dual.kicad_pcb out/filled.json.gz
+nice -n 16 env OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 python3 fields/sweep.py out/filled.json.gz out/cuts.txt out/dc
+```
+
+## What the numbers mean
+
+A steady current enters a solder land or a set of post holes, spreads in
+four thin sheets and passes through plated hole walls. The voltage is the
+solution of Kirchhoff's current balance at each cell. For more than two
+terminals the reported drop is total dissipation divided by total input
+current, a current-weighted mean. It can hide an overloaded branch.
+Check the separate pin and hole currents. The 60 A cases are snapshots.
+The two 60 A regeneration paths deliberately stress the brake distribution.
+They do not establish operating limits or the duration of a pulse.
+
+* Use the actual filled polygons and flashes from KiCad, including voids.
+  Use the foil thicknesses from the board, uniform copper at 100 °C and
+  25 µm plating extending inward from the nominal drill. Confirm finished
+  holes and stack with the shop. Model each circumferential ring as one
+  potential. Only the wall between foil centres dissipates power axially.
+  The plated terminal model ties each group of holes together at the front.
+  It omits pin, solder, wire and module resistances. Actual solder wetting,
+  hole tolerances and fastener/contact resistance can change current sharing.
+* Constant voltage across each active surface pad approximates a perfect
+  termination. Mask, paste coverage, lead geometry and internal package
+  spreading need a separate model. Inactive pads remain copper.
+* The last three columns of the comparison integrate loss on the back
+  over the same longitudinal interval as the cuts and report how much
+  current actually passes through it. Compare those resistances only with
+  similar through-current. Complete path loss includes the ends and vias.
+* Report separate mesh results. A change over 5% on the last resistance
+  refinement is a hold. The cell grid can omit thin traces and bridge tiny
+  gaps. Check disconnected pieces and current paths against KiCad. A
+  sub-cell hole uses the nearest metal cell at its centre. Local maxima
+  at sharp corners depend strongly on grid spacing. Use them to locate
+  crowding, never as a converged material stress or an ampacity rating.
+* Check total loss independently against terminal power, terminal currents
+  against the sum at the post holes and relative residual below 1e-7.
+  The unit cases cover a straight sheet, unequal parallel holes and
+  removal of both conductors. Neither current balance nor mesh refinement
+  proves that a boundary condition represents the physical assembly.
+
+## Numerical environment and source review
+
+The December 12 study used system KiCad 10, CPython 3.14, NumPy 2.5.5
+and SciPy 1.18.1. Small checks use SciPy directly. Larger systems use
+[PyAMG](https://pyamg.readthedocs.io/en/latest/) as a preconditioner for
+conjugate gradients. The only added software was the Linux x86-64 wheel
+from the [5.4.1 release](https://pypi.org/project/pyamg/5.4.1/).
+Use a compatible environment and repeat verification for other builds.
+
+```
+pyamg-5.4.1-cp314-cp314-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl
+SHA256 2b56a96bc7f492ec49377ef537bd74f6ef7e53d8c39222dd8464f000f89d8441
+```
+
+Checked project links against [upstream](https://github.com/pyamg/pyamg),
+the download against the PyPI release digest and the subject digest and
+publisher in PyPI's provenance record (pyamg/pyamg, wheels.yml,
+publish_pypi). No independent signature-chain validation. Checked archive
+paths and all recorded payload hashes and sizes, looked for startup hooks
+and symlinks, reviewed imports and inspected native library dependencies.
+The native extensions still carry execution risk. Used a private extracted
+directory on the solver process's PYTHONPATH with existing dependencies.
+No system install, build scripts, additional dependencies or changes to
+the project's usual KiCad environment. A 3000-resistor smoke test gave
+3000.0000000005 Ω.
+
+## Maps
+
+`python3 fields/maps.py out/maps out/dc` makes the phase and rail maps.
+For a direct comparison, insert prior result folders in order before
+`out/dc`. Each row on the phase map gives the first ten digits of the
+board digest. White regions have no sampled metal on that net. The
+dashed rectangle marks the transistor source pad, viewed through the
+board from above. The via labels are absolute amperes in the first barrel
+segment. Cells show the square root of average squared X-face current
+density plus average squared Y-face current density. The table instead
+gives the largest individual face density. Layer totals include metal
+outside the crop and exclude the barrel walls. The total includes walls.
+Each saved map rechecks the sum of local losses against input power.
