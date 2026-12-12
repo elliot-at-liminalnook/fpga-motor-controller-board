@@ -339,10 +339,18 @@ def main():
     with tempfile.TemporaryDirectory(dir=out.parent) as d:
         root=Path(d)/'review'
         root.mkdir()
+        # layoutcheck reads KiCad's XML. Never trust a stale out/ from
+        # another drawing, including in a fresh source archive.
+        command('sch','export','netlist','--format','kicadxml','-o',here/'out/dual.xml',
+                src.with_suffix('.kicad_sch'))
         for script in ('bom','fixture','layoutcheck'):
             with (root/(script+'.txt')).open('w') as log:
-                subprocess.run(['python3','-u',str(here/(script+'.py'))],stdout=log,
-                               stderr=subprocess.STDOUT,check=True,cwd=here)
+                result = subprocess.run(['python3','-u',str(here/(script+'.py'))],stdout=log,
+                                        stderr=subprocess.STDOUT,cwd=here)
+            if result.returncode:
+                lines=(root/(script+'.txt')).read_text().splitlines()
+                raise RuntimeError(script+' failed\n'+'\n'.join(
+                    [line for line in lines if 'FAIL' in line]+lines[-15:]))
         command('pcb','drc','--schematic-parity','--severity-all','--exit-code-violations',
                 '--format','json','-o',root/'drc.json',src)
         command('sch','erc','--severity-all','--format','json','-o',root/'erc.json',src.with_suffix('.kicad_sch'))
