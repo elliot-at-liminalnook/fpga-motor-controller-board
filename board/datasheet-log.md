@@ -1864,3 +1864,26 @@ test the voltage rise when the gate driver is still asleep.
 
 [Checks and limits](dual/RAILS.md) include a deliberate monitor fault
 that disables detection. The logic and divider models only check DC levels.
+
+## 2026-12-12 · Differential build
+
+- [RLS RM36D01_05](https://cdn.rls.si/documents/datasheets/RM36D01_05EN_datasheet.pdf)
+  pp2, 4, 8. RM36IC option 13B gives 8,192 quadrature counts,
+  5 V ±5%, 35 mA maximum, differential A/B/Z and 120 Ω plus 10 nF.
+  The 30,000 rpm catalog limit requires actuator and installation checks.
+  The ±0.5° typical accuracy does not bound individual edge jitter.
+- [Panasonic ERJP](https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf)
+  pp1–3. P08, 1206, 0.66 W at 70 °C. F at 120 Ω is 1%,
+  J at 4.7 Ω is 5%. Verify terminal temperature, derating and pulse
+  curves for the actual land pattern and drive. BOM selects
+  [ERJ-P08F1200V](https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-P08F1200V/9812652)
+  for CAN and encoder terminations and
+  [ERJ-P08J4R7V](https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-P08J4R7V/9813211)
+  on both brake gates. The first needs a maximum 5.25 V differential
+  RMS assumption. The latter's average power screen uses 200 nC at
+  25 kHz. At 13.7 V, 4.7 Ω minus 12% would initially take up to
+  45.4 W with ideal drive. Verify the repetitive pulse waveform against
+  manufacturer limits. The mean alone cannot qualify the part.
+- [TI THVD2450](https://www.ti.com/lit/ds/symlink/thvd2450.pdf) pp1,4,12
+  and [onsemi MBR1H100SF](https://www.onsemi.com/pdf/datasheet/mbr1h100sf-d.pdf)
+  pp1–3 considered for harness faults. See [constraints](dual/HARNESS.md).

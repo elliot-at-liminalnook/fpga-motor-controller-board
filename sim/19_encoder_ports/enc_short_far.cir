@@ -1,6 +1,6 @@
 * Lesson 19, short_far: written by run.py, do not edit
 .options method=gear reltol=1e-3
-C5 v5 c5 5.9e-05 ic=5
+C5 v5 c5 5.93e-05 ic=5
 R5 c5 0 3m
 Co out co 9.999999999999999e-06 ic=5
 Ro co 0 3m

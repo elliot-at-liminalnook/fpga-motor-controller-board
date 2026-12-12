@@ -136,7 +136,8 @@ def part(group, prefix, lib_id, value, footprint, by_name=None, by_number=None, 
 
 
 def R(group, value, a, b, footprint=FP["R"], note=""):
-    return part(group, "R", "Device:R", value, footprint, by_number={"1": a, "2": b}, note=note)
+    source = {"datasheet":"https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"} if footprint==FP["R1206"] and value in ("120","4.7") else {}
+    return part(group, "R", "Device:R", value, footprint, by_number={"1": a, "2": b}, note=note, **source)
 
 
 def C(group, value, a, b, footprint=FP["C"], note=""):
@@ -276,7 +277,7 @@ def channel(n):
     # sim/14 assume only its 10 kohm at 25 C; the FPGA's conversion to degrees must use 3380 K (or the maker's table).
     # KiCad's R_0603 pads (0.8 x 0.95 mm, 2.45 mm over all) are inside TDK's largest (p17: A 1.0, B 1.0, C 3.0 mm).
     part(sense, "TH", "Device:Thermistor_NTC", "10k NTC B57330V2103F260", FP["ntc"], by_number={"1": m("TEMP_FET"), "2": "GND"}, note=f"beside motor {n}'s MOSFETs")
-    R(sense, "10k", "+3V3", m("TEMP_MOTOR_IN"), note="with the motor's own thermistor")       # it comes in on the encoder connector, pin 9 (block 8)
+    R(sense, "10k", "+3V3", m("TEMP_MOTOR_IN"), note="with the motor's own thermistor")       # it comes in on the encoder connector, pin 10 (block 8)
     R(sense, "1k", m("TEMP_MOTOR_IN"), m("TEMP_MOTOR"), note="input protection, motor temperature")
     C(sense, "100n 50V X7R", m("TEMP_MOTOR"), "GND", note="filter")
     # CHANGE 1, THE CUTS: no battery current reading (IMON: the electronic power switch is gone) and no force input.
@@ -530,8 +531,7 @@ for _i in (1, 2):
 R("can", "10k", "RUN_F_IN", "GND_F", note="pull-down: stop if the stop wire is open")
 R("can", "10k", "RUN_F_IN", "RUN_F", note="stop line series resistor")
 # In a 1206 case since 2026-12-10 (../decisions.md, 42 b): 3 V across it (TCAN1044A p6, the driven bus at most) is
-# 75 mW, 62.5 mW averaged, 62 % of an 0603's 100 mW, over bom.py's half. A thick-film 1206 is rated 0.25 W, 200 V
-# (Vishay D/CRCW e3, vishay_dcrcwe3.pdf p1): 25 %.
+# 75 mW, 62.5 mW averaged, 62 % of an 0603's 100 mW, over bom.py's half. Use the same 0.66 W Panasonic part as the encoder terminations.
 R("can", "120", "CANH", "CAN_TERM", FP["R1206"], note="end-of-bus resistor")
 part("can", "J", "Connector_Generic:Conn_01x02", "CAN END", FP["hdr2"], by_number={"1": "CAN_TERM", "2": "CANL"}, note="jumper: fit on the last board only")
 part("can", "D", "channel:ESD2CAN24", "ESD2CAN24DBZRQ1", FP["dbz"], datasheet=DS["ESD2CAN24"], note="CAN protection diodes",
@@ -573,41 +573,15 @@ part("can", "D", "channel:ESD2CAN24", "ESD2CAN24DBZRQ1", FP["dbz"], datasheet=DS
 # from -7 to +7 V and is read as high or low once the two wires differ by 0.2 V (RX p4, p5), so a 5 V encoder is
 # within its range. Enabled for good: G high, G_N low (RX p9, table 8-1). The fourth receiver is unused, its inputs
 # left open, for which the output is defined (high: RX p9). 100 nF at its supply (RX p11).
-# Each pair has its END RESISTOR across it through a solder jumper that is made at the factory (for a differential
-# encoder), and a bias: + pulled up by 4.7 kohm, - held at 1.65 V by 4.7 kohm each way. Cut the jumper and a
-# single-ended encoder (A, B, Z against ground; open collector, or driving up to 5 V) works on the + pins alone.
-# THE END RESISTOR IS 120 ohm IN SERIES WITH 4.7 nF SINCE 2026-12-10 (it was 120 ohm alone). The fault, found by
-# ../../sim/19_encoder_ports: with nothing plugged in and the jumper made, the 120 ohm joined the two wires and the
-# bias could put only 28 mV between them. The receiver needs 200 mV; under that its output "is not defined and can
-# randomly assume high or low" (RX p8, p9 table 8-1: "?"), and its fail-safe is for OPEN inputs only (p1, p8). A
-# board with no encoder handed the FPGA three signals that could be anything.
-#   WITH THE CAPACITOR the 120 ohm is there for an edge and absent for a steady level. An edge sees 120 ohm for
-#   120 ohm x 4.7 nF = 0.56 us, far longer than a cable's echo (10 m there and back is 0.1 us at 5 ns a metre), so
-#   the cable is still ended in its own impedance. A steady level sees only the bias: with nothing plugged in the
-#   wires sit 1.65 V apart (0.48 V if the receiver's inputs are at their lowest 4 kohm, RX p5): HIGH, defined.
-#   It settles there in (4.7 + 2.35) kohm x 4.7 nF = 33 us after a plug is pulled.
-#   THE OTHER WAY, NOT TAKEN: a stiffer bias (the simulation's proposal: 330 ohm up, 680 over 680 ohm) reaches 251 mV
-#   across a plain 120 ohm, 237 mV at the worst. It would cost 4.5 mA for each pair all the time, make a
-#   single-ended encoder sink 10 mA, load a differential driver with 102 ohm in place of 120, and put 0.3 W into a
-#   pull-up if the encoder's ground sat 7 V below the board's. A receiver whose fail-safe covers joined wires would
-#   be best of all; none could be read (Renesas's site refused the download of the one tried, ISL32173E).
-#   WHAT IT COSTS: three 0603 capacitors a port. A differential driver now charges the capacitor at each edge
-#   instead of feeding the resistor all the time: with 2 V between the wires (an allowance) and the fastest motor
-#   of lesson 16 (464 kHz), 4.7 nF x (4 V)^2 x 464 kHz = 35 mW shared between the driver and the 120 ohm; the plain
-#   resistor took 2^2 / 120 = 33 mW always. A 0603 resistor is rated 0.10 W (RES p1).
-#   Value: no reference, design decision (the rule used: several times the cable's echo, and no larger).
-#   NOT COVERED: two wires SHORTED together still read as anything; an encoder plugged in but without power; a
-#   cable much longer than 10 m; the capacitor's own tolerance and voltage (50 V X7R; a pair is within 7 V).
-#   The FPGA still cannot tell an absent encoder (high, high, high) from one standing still.
-#
-# THE JUMPERS ARE OPEN AS DELIVERED SINCE THE AUDIT OF 2026-12-10 (finding 1; ../decisions.md, 41 c; FOR THE OWNER TO
-# CONFIRM). They were made, to be cut for a single-ended encoder. With the 4.7 nF added that day, a single-ended
-# encoder on a jumper left made READ CORRECTLY BY HAND AND LOST COUNTS AT SPEED: the capacitor carries each edge of the
-# + wire onto the - wire (held only by 2.35 kohm), and the receiver sees a rising edge 4.8 us and a falling edge
-# 13.8 us late ((120 + 2350) ohm x 4.7 nF = 11.6 us; ../../sim/19_encoder_ports simulates it). Open, the forgotten case
-# is a differential encoder with no end resistor, which still reads correctly on a short cable. Everything above
-# about "nothing plugged in" holds either way. THE BOARD SHOULD PRINT "BRIDGE FOR DIFFERENTIAL" beside each: layout's.
-# NOT COVERED: a single-ended encoder on a BRIDGED jumper is still wrong at speed, and nothing detects it.
+# Differential build, RLS RM36IC 13B reference (RM36D01_05 p4). Drive both legs.
+# Each pair terminates in 120 ohms plus 10 nF in series. A capacitor blocks the
+# steady 120 ohm path which would collapse the idle bias. Missing connectors
+# read high on A, B and Z. This alone cannot prove the encoder is attached.
+# Fit all six resistors. Single-ended and open-collector inputs are unsupported.
+# 2.2k to +3V3 on the positive input, 4.7k each way on the negative input.
+# H33: ground pin 9 separates the thermistor (10) and Z- (8). Monitor index
+# validity separately. H31/32: segregate all sensor wiring from motor power.
+# A phase-to-sensor short is destructive. See HARNESS.md.
 #
 # THE ENCODER'S SUPPLY: the board's 5 V through a TI TPS2553DBVR for each port, so that a short on one motor's cable
 # does not take the other's encoder, or the 5 V rail, with it. Limited to
@@ -635,7 +609,7 @@ part("can", "D", "channel:ESD2CAN24", "ESD2CAN24DBZRQ1", FP["dbz"], datasheet=DS
 #     not conduct below 14 V (p5), and 14 V is already the receiver's own limit (RX p4): it could not be shown to
 #     keep a pin inside its rating. It would cost three parts and 15 pF a wire for each port. An array that clamps
 #     near 6 V (below) would take away the range below ground. FOR THE OWNER TO CONFIRM: ../decisions.md, 40.
-#   - the THERMISTOR wire (pin 9) and the 5 V pin (pin 1) had nothing: the thermistor wire reaches a converter's
+#   - the THERMISTOR wire (pin 10) and the 5 V pin (pin 1) had nothing: the thermistor wire reaches a converter's
 #     input through 1 kohm. They get one TI TPD4E1U06DBVR a port, the old board's part (ESD = SLVSBQ9E): four diodes
 #     to ground, pins 1 D1+, 6 D1-, 3 D2+, 4 D2-, 2 GND, 5 not connected (ESD p3). +-15 kV contact and air (p4); stands
 #     off 5.5 V, breaks down between 6.5 and 8.5 V at 1 mA, leaks 10 nA at most at 2.5 V, 1 pF at most (p5). D1+ on
@@ -650,7 +624,7 @@ part("can", "D", "channel:ESD2CAN24", "ESD2CAN24DBZRQ1", FP["dbz"], datasheet=DS
 #
 # THE CONNECTOR: JST GH 10-pin, locking and keyed (GH p1: 1 A, 50 V). 1 the 5 V, 2 ground, 3/4 A+/A-, 5/6 B+/B-,
 # 7/8 Z+/Z-: the old board's first eight pins. Pins 9 and 10 carried an absolute encoder's clock there; that is cut,
-# and they now carry THE MOTOR'S THERMISTOR and its ground return (to the sensing block's 10 kohm pull-up and 1 kohm).
+# and they now carry GROUND (9) and THE MOTOR'S THERMISTOR (10) (to the sensing block's 10 kohm pull-up and 1 kohm).
 # On the old board the thermistor came in on the Hall port, which is gone. CLAUDE'S CHOICE, not the owner's, and it
 # has a cost: a motor whose thermistor and encoder are on separate cables needs them joined into one plug.
 def encoder_port(n):
@@ -664,14 +638,12 @@ def encoder_port(n):
     C(enc, "10u 10V X7R", m("ENC_SW"), "GND", FP["C0805"], note="encoder supply output")
     part(enc, "J", "Connector_Generic_MountingPin:Conn_01x10_MountingPin", f"MOTOR {n} ENCODER", FP["gh10"], datasheet=DS["JST-GH"], note=f"encoder connector, motor {n}",
          by_number={"1": m("+5V_ENC"), "2": "GND", "3": m("ENC_AP"), "4": m("ENC_AN"), "5": m("ENC_BP"), "6": m("ENC_BN"),
-                    "7": m("ENC_ZP"), "8": m("ENC_ZN"), "9": m("TEMP_MOTOR_IN"), "10": "GND", "MP": "GND"})
+                    "7": m("ENC_ZP"), "8": m("ENC_ZN"), "9": "GND", "10": m("TEMP_MOTOR_IN"), "MP": "GND"})
     rx = {"G": "+3V3", "G_N": "GND", "VCC": "+3V3", "GND": "GND", "4A": None, "4B": None, "4Y": None}
     for ch, sig in ((1, "A"), (2, "B"), (3, "Z")):
         p_net, n_net = m(f"ENC_{sig}P"), m(f"ENC_{sig}N")
         rx.update({f"{ch}A": p_net, f"{ch}B": n_net, f"{ch}Y": m(f"ENC_{sig}")})
-        part(enc, "JP", "Jumper:SolderJumper_2_Open", "open: bridge for differential", FP["jumper"], by_number={"1": p_net, "2": m(f"ENC_{sig}T")},
-             note=f"encoder {sig} termination jumper")
-        R(enc, "120", m(f"ENC_{sig}T"), m(f"ENC_{sig}C"), note=f"encoder {sig} termination")       # its capacitor is at the end of this file
+        R(enc, "120", p_net, m(f"ENC_{sig}C"), FP["R1206"], note=f"encoder {sig} termination")
         # 2.2 KOHM since 2026-12-10 (lesson 19 re-checked; ../decisions.md, 42 q): with 4.7 kohm the idle pair read only
         # +68 mV with the receiver's inputs unequal (4k and 17k, RX p5: no maximum, no matching), UNDEFINED under its
         # 200 mV. With 2.2 kohm: +479 mV (sim/19_encoder_ports). COST: 1.5 mA into each + wire an encoder pulls low.
@@ -1201,7 +1173,7 @@ def encoder_port_fixes(n):
         return f"M{n}_{net}"
     enc = f"encoder{n}"
     for sig in "ABZ":
-        C(enc, "4.7n 50V X7R", m(f"ENC_{sig}C"), m(f"ENC_{sig}N"), note=f"encoder {sig} termination capacitor")
+        C(enc, "10n 50V X7R", m(f"ENC_{sig}C"), m(f"ENC_{sig}N"), note=f"encoder {sig} termination capacitor")
     R(enc, "0.27 1% CRL1206-FW-R270ELF", m("ENC_SW"), m("+5V_ENC"), FP["R1206"], note="encoder supply series resistor")
     part(enc, "U", "channel:TPD4E1U06", "TPD4E1U06DBVR", FP["sot6"], datasheet=DS["TPD4E1U06"], note=f"encoder connector protection diodes, motor {n}",
          by_name={"D1+": m("+5V_ENC"), "D1-": m("TEMP_MOTOR_IN"), "D2+": "GND", "D2-": "GND", "GND": "GND", "NC": None})
@@ -1401,7 +1373,7 @@ OPEN = ["the module's current is an allowance, not a sourced worst case: to be m
         "the bulk capacitors are checked for about 35 A held in both motors, not the 60 to 70 A the FPGA can hold",
         "plugging the battery in with no pre-charge can pass the gate drivers' 2 V/us on VDRAIN and ring the bus past 80 V: pre-charge is REQUIRED, off the board, and not chosen",
         "nothing in the FPGA reads the motor's thermistor or the MOSFETs' yet, and a dead encoder is not detected",
-        "the encoder end-resistor jumpers are open as delivered (bridge for a differential encoder): for the owner to confirm",
+        "differential-only encoder. Qualify RM36IC 13B shaft fit and cable, voltage, thermal and phase isolation before loading",
         "no capacitor maker's voltage curve was read; with half its printed capacitance the 5 V rail falls to 3.1 V in an encoder short if the switch takes 5 us, not its typical 2 us (the module wants 3.6 V)",
         "the battery switch and plug are on the lead, off the board, and not chosen; nothing protects against a reversed battery",
         "the module can be plugged in half a turn round: the layout needs a marked outline",

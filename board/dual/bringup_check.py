@@ -679,7 +679,7 @@ B["stage3b"] = table(["#", "Measure (no module, cable side unpowered unless said
     ["3.10", f"the {len(PULLED)} pulled-down lines; the four chip selects", "0 V; the 3.3 V rail", "the pull resistors"],
     ["3.11", "TRIP and TRIP_OK of each channel", "one high and one low; which is not defined", f"{ref(LATCH[1])}, {ref(LATCH[2])}: see the hazards table"],
     ["3.12", "encoder outputs to the module (A, B, Z of each port), nothing plugged in", "high", "lesson 19: an absent encoder reads high, high, high"],
-    ["3.13", "encoder connector, nothing plugged in: pin 1 and pin 9", "pin 1: the 5 V rail. Pin 9: the 3.3 V rail", f"pin 1 through the supply switch and {ref(r_on('M1_ENC_SW', 'M1_+5V_ENC'))}; pin 9 is the motor thermistor's pull-up {ref(r_on('+3V3', 'M1_TEMP_MOTOR_IN'))} with no thermistor"],
+    ["3.13", "encoder connector, nothing plugged in: pin 1 and pin 10", "pin 1: the 5 V rail. Pin 9 ground. Pin 10: the 3.3 V rail", f"pin 1 through the supply switch and {ref(r_on('M1_ENC_SW', 'M1_+5V_ENC'))}; pin 9 is the motor thermistor's pull-up {ref(r_on('+3V3', 'M1_TEMP_MOTOR_IN'))} with no thermistor"],
 ])
 
 # ---- stage 4: the module, loading

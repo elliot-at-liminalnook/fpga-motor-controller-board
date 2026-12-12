@@ -369,7 +369,7 @@ report(len(marks) >= 2 and len(dots) == 1, f"the module's outline is printed wit
 print("        Not covered: the module's height, and that the printed outline is read the right way round by whoever plugs it in (the two sockets are alike: only the print tells).")
 
 # ------------------------------------------------------------------------------------------------ 4b. marks and the regulator's pad
-print("4b. Polarity marks, the encoder jumpers, the 12 V regulator's pad (the footprint review of 2026-12-10, ../reviews/footprints-2026-12-10.md)")
+print("4b. Polarity marks, differential termination, the 12 V regulator's pad (the footprint review of 2026-12-10, ../reviews/footprints-2026-12-10.md)")
 texts = [(t.GetText(), mm(t.GetPosition().x), mm(t.GetPosition().y), mm(t.GetTextSize().y)) for t in silk if t.GetClass() == "PCB_TEXT"]
 
 
@@ -390,9 +390,10 @@ for ref in cans:
         bare_cans.append(ref)
 report(cans and not bare_cans, f"{len(cans)} bulk cans, each with a '+' at least 1.2 mm tall nearer its + pad than its - pad, outside the can's body: {len(bare_cans)} without {bare_cans or ''}")
 jumpers = [ref for ref, (g, note) in NOTE.items() if "termination jumper" in note]
-bad_j = [ref for ref in jumpers if "Open" not in fp_of(ref).GetFPID().GetLibItemName().wx_str()
-         or not any(w == "BRIDGE FOR DIFFERENTIAL" and math.hypot(tx - mm(fp_of(ref).GetPosition().x), ty - mm(fp_of(ref).GetPosition().y)) <= 3.0 for w, tx, ty, _ in texts)]
-report(jumpers and not bad_j, f"{len(jumpers)} encoder termination jumpers, each the open-as-made footprint with 'BRIDGE FOR DIFFERENTIAL' printed within 3 mm: {len(bad_j)} not {bad_j or ''}")
+terminators = [fp_of(ref) for ref, (g,note) in NOTE.items() if note.startswith("encoder ") and note.endswith(" termination")]
+report(not jumpers and len(terminators)==6 and all("1206" in str(f.GetFPID().GetLibItemName()) and f.GetValue()=="120"
+       for f in terminators) and not any("BRIDGE FOR DIFFERENTIAL" in w for w, *_ in texts),
+       "six fixed 120 ohm 1206 differential terminations, no solder jumper or legacy marking")
 reg = fp_of(REF[("supply", "12 V regulator")])
 ep_box = pad_box(big_pad(reg, "GND"))
 under_reg = [v for v in VIAS if v.GetNetname() == "GND" and ep_box[0] <= mm(v.GetPosition().x) <= ep_box[2] and ep_box[1] <= mm(v.GetPosition().y) <= ep_box[3]]

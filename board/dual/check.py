@@ -507,11 +507,11 @@ c5 = sum(float(v.split("u")[0]) * 1e-6 if "u" in v.split()[0] else float(v.split
          if lib == "Device:C" and set(pins.values()) == {"+5V", "GND"})
 for n in circuit.CHANNELS:
     m = lambda net: f"M{n}_{net}"
-    pairs_ok = all(frozenset((m(f"ENC_{x}P"), m(f"ENC_{x}T"))) in jumpers and resistors.get(frozenset((m(f"ENC_{x}T"), m(f"ENC_{x}C")))) == "120"
-                   and caps.get(frozenset((m(f"ENC_{x}C"), m(f"ENC_{x}N"))), "").startswith("4.7n") and frozenset((m(f"ENC_{x}T"), m(f"ENC_{x}N"))) not in resistors
+    pairs_ok = all(resistors.get(frozenset((m(f"ENC_{x}P"), m(f"ENC_{x}C")))) == "120"
+                   and caps.get(frozenset((m(f"ENC_{x}C"), m(f"ENC_{x}N"))), "").startswith("10n") and frozenset((m(f"ENC_{x}P"), m(f"ENC_{x}N"))) not in resistors
                    and number(resistors.get(frozenset(("+3V3", m(f"ENC_{x}P"))), "0")) == BIAS_P
                    and number(resistors.get(frozenset(("+3V3", m(f"ENC_{x}N"))), "0")) == number(resistors.get(frozenset((m(f"ENC_{x}N"), "GND")), "0")) == BIAS_N for x in "ABZ")
-    report(pairs_ok and idle(None) > 2 * RX_NEEDS, f"motor {n}: each of the three pairs has jumper, 120 ohm and 4.7 nF in a row across it and no steady path besides the bias "
+    report(pairs_ok and idle(None) > 2 * RX_NEEDS, f"motor {n}: each of the three pairs has 120 ohm and 10 nF in a row across it and no steady path besides the bias "
            f"(+ wire {BIAS_P / 1e3:g}k up, - wire {BIAS_N / 1e3:g}k up and down; the + wire's was 4.7k until 42 q); with nothing "
            f"plugged in the wires sit {idle(None) * 1e3:.0f} mV apart at the worst, and the receiver needs {RX_NEEDS * 1e3:.0f} mV (asked: twice that)")
     switch = next(nm for ref, nm in names.items() if by_ref[ref][0] == "TPS2553" and GROUP[ref] == f"encoder{n}")
@@ -523,7 +523,7 @@ for n in circuit.CHANNELS:
            f"{SW_ANSWERS * 1e6:.0f} us the switch needs (by hand): {5 - lost:.2f} V left, and the module wants {MODULE_LEAST} V (asked: 1.2 times that). In the limit the resistor takes "
            f"{watts * 1e3:.0f} mW of its {CRL_WATTS} W")
     tvs = next((nm for ref, nm in names.items() if by_ref[ref][0] == "TPD4E1U06" and GROUP[ref] == f"encoder{n}"), {})
-    report(tvs.get("D1+") == plug["1"] and tvs.get("D1-") == plug["9"] == m("TEMP_MOTOR_IN") and tvs.get("GND") == tvs.get("D2+") == tvs.get("D2-") == "GND",
+    report(tvs.get("D1+") == plug["1"] and tvs.get("D1-") == plug["10"] == m("TEMP_MOTOR_IN") and plug["9"] == "GND" and tvs.get("GND") == tvs.get("D2+") == tvs.get("D2-") == "GND",
            f"motor {n}: the protection diodes are on the connector's 5 V pin and its thermistor pin, the two spare diodes on ground. (The six encoder wires have none: circuit.py, block 8)")
 C5_THEN = 59e-6       # F on the 5 V rail as drawn until 2026-12-10 (two more 22 uF were added by the audit of that day: part 13, [19])
 report(idle(120.0) < RX_NEEDS and 5 - dip(0.0, C5_THEN) < MODULE_LEAST,
@@ -571,14 +571,14 @@ report(len(seen_at) == 1 and circuit.PORT_OF.get(seen_at[0][0]) == "sys_ok" and 
 
 # ---- [1]: a single-ended encoder with the end-resistor jumpers as the board is delivered
 jp = [(lib, fp) for _, _, lib, _, fp, _, _, note_ in circuit.PARTS if "termination jumper" in note_]
-r_t, c_t, r_bias = 120.0, 4.7e-9, 4.7e3 / 2            # the pair's parts (part 12 above holds them to these values)
+r_t, c_t, r_bias = 120.0, 10e-9, 4.7e3 / 2            # the pair's parts (part 12 above holds them to these values)
 tau_se = (r_t + r_bias) * c_t
 kick = 5.0 * r_bias / (r_t + r_bias)                    # V the - wire jumps when a 5 V edge arrives on the + wire through the capacitor
 late_up, late_down = tau_se * math.log(kick / (5.0 - 1.65 - RX_NEEDS)), tau_se * math.log(kick / (1.65 - RX_NEEDS))
-report(len(jp) == 6 and all(lib == "Jumper:SolderJumper_2_Open" and "Open" in fp for lib, fp in jp),
-       f"[1] the six end-resistor jumpers are OPEN as delivered (a differential encoder's builder bridges them): {sorted(set(jp))}. With a jumper MADE and a single-ended 0 to 5 V "
+report(not jp and sum(1 for _,_,_,v,fp,_,_,note in circuit.PARTS if note.startswith("encoder ") and note.endswith(" termination") and v=="120" and fp==circuit.FP["R1206"])==6,
+       f"[1] fixed differential termination on all six pairs. With an unsupported single-ended 0 to 5 V "
        f"encoder, the capacitor carries each edge onto the - wire ({kick:.2f} V) and the receiver sees it late: {late_up * 1e6:.1f} us rising, {late_down * 1e6:.1f} us falling "
-       f"(by hand: ({r_t:.0f} + {r_bias:.0f}) ohm x 4.7 nF = {tau_se * 1e6:.1f} us; sim/19_encoder_ports simulates it). It read correctly by hand and lost counts at speed")
+       f"(by hand: ({r_t:.0f} + {r_bias:.0f}) ohm x 10 nF = {tau_se * 1e6:.1f} us; sim/19_encoder_ports simulates it). It read correctly by hand and lost counts at speed")
 
 # ---- [2]: a battery fuse covering the full prospective range
 V_MOST = 60.3             # off-nominal stress for the inrush sweep below
@@ -750,7 +750,7 @@ for note_, why in sorted(not_settled.items()):
 adc_inputs = {net: (ref, pin) for ref, n in names.items() if KIND[ref] == "ADS7038" for pin, net in n.items() if pin.startswith("AIN") and net}
 therm = {n: (adc_inputs.get(f"M{n}_TEMP_MOTOR"), adc_inputs.get(f"M{n}_TEMP_FET"), r_between(f"M{n}_TEMP_MOTOR_IN", f"M{n}_TEMP_MOTOR"), r_between("+3V3", f"M{n}_TEMP_MOTOR_IN")) for n in circuit.CHANNELS}
 report(all(all(v) for v in therm.values()) and "thermistor" in open_text,
-       f"[27] each motor's thermistor wire (encoder plug, pin 9) reaches a converter input through its pull-up and 1 kohm: {therm[1][0]}; the MOSFETs' thermistor: {therm[1][1]}. "
+       f"[27] each motor's thermistor wire (encoder plug, pin 10) reaches a converter input through its pull-up and 1 kohm: {therm[1][0]}; the MOSFETs' thermistor: {therm[1][1]}. "
        "An unplugged cable reads the rail (full scale), a shorted one 0 V. ON THE BOARD IT IS READ; the open list says that nothing in the FPGA acts on it yet")
 
 # ---- [28], [31]: the over-voltage trip level, from the parts drawn, and how late its filter makes it

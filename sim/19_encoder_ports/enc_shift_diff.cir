@@ -5,7 +5,7 @@ Rap v33 ap 2200.0
 Rau v33 an 4700.0
 Ral an 0 4700.0
 Rat ap atc 120.0
-Cat atc an 4.700000000000001e-09 ic=0
+Cat atc an 1e-08 ic=0
 Raip ap 0 17000.0
 Rain an 0 17000.0
 Bay ayt 0 V = (v(ap) - v(an)) > 0.2 ? 1 : ((v(ap) - v(an)) < -0.2 ? 0 : (v(ay) > 0.5 ? 1 : 0))

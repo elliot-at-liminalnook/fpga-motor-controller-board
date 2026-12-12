@@ -3,7 +3,7 @@
 
 An encoder tells the FPGA where the rotor is with two square waves a quarter step apart (A and B) and one pulse a
 turn (Z). board/dual/circuit.py, block 8, gives each motor a port: a receiver chip (AM26LV32E) that compares the two
-wires of each signal, 120 ohm across each pair through a solder jumper, three bias resistors for each pair, and a
+wires of each signal, 120 ohm across each pair in series with 10 nF, three bias resistors for each pair, and a
 current-limited 5 V supply (TPS2553). Until this lesson nothing of the block was simulated. Every resistor and
 capacitor value below is read from circuit.py when this script runs.
 
@@ -12,7 +12,7 @@ a capacitor in series with each pair's 120 ohm, and 0.27 ohm between each supply
 circuit as it was (a plain 120 ohm, no series resistor) is run through the same two cases: those lines pass only
 when the old circuit still shows its fault, so the lesson is known to be able to fail.
 
-Two kinds of encoder. A DIFFERENTIAL one drives both wires of a pair, one up while the other goes down; the jumper
+Only DIFFERENTIAL is supported. In comparison cases, jumper MADE means populated and CUT means termination omitted. Two kinds of encoder. A DIFFERENTIAL one drives both wires of a pair, one up while the other goes down; the jumper
 stays made. A SINGLE-ENDED one drives only the + wire: "TTL" drives it both ways, "open-collector" only pulls it
 down and leaves the board's pull-up to bring it back. For these the jumper is cut, and the - wire sits at half the
 supply as the level to compare against.
@@ -105,7 +105,7 @@ for s in "BZ":
 C_T = v("encoder A termination capacitor")
 assert all(v(f"encoder {s_} termination capacitor") == C_T for s_ in "BZ")
 TERM = {tuple(sorted(n[3:] for n in nets.values())) for *_, nets, _, note_ in circuit.PARTS if note_ in ("encoder A termination", "encoder A termination capacitor")}
-assert TERM == {("ENC_AC", "ENC_AT"), ("ENC_AC", "ENC_AN")}, "the end resistor and its capacitor are not in a row as this lesson models them"
+assert TERM == {("ENC_AC", "ENC_AP"), ("ENC_AC", "ENC_AN")}, "the end resistor and its capacitor are not in a row as this lesson models them"
 R_S = v("encoder supply series resistor")
 R_S_WATTS = 0.50                                          # W: CRL p1, the 1206 size
 R_ILIM = v("encoder supply current limit")
@@ -156,7 +156,7 @@ def pair(x, jumper, ri=None, plain=False, charged=None, ri_n="same"):
 
 
 print("Lesson 19: the encoder ports")
-note(f"from circuit.py, each pair: {R_T:.0f} ohm in series with {C_T * 1e9:.1f} nF across it through the jumper; + pulled to 3.3 V by {R_P / 1e3:.1f}k; - held by {R_NU / 1e3:.1f}k up and {R_NL / 1e3:.1f}k down; "
+note(f"from circuit.py, each pair: {R_T:.0f} ohm in series with {C_T * 1e9:.1f} nF fitted across it; + pulled to 3.3 V by {R_P / 1e3:.1f}k; - held by {R_NU / 1e3:.1f}k up and {R_NL / 1e3:.1f}k down; "
      f"capacitors from an encoder wire to ground: {ENC_CAPS or 'none'}. Supply switch: {R_ILIM / 1e3:.1f}k limit resistor, {C_OUT * 1e6:.0f} uF on its output, then {R_S} ohm to the connector")
 
 # ================================================================ 1. levels
@@ -245,7 +245,7 @@ note(f"THE CHANGE NOT TAKEN (by hand): a stiffer bias on a plain {R_T:.0f} ohm, 
      f"The capacitor costs no current and leaves the bias as it was")
 
 # ---- the audit of 2026-12-10, finding 1: a SINGLE-ENDED encoder (0 to 5 V on the + wire) with the jumper MADE
-# The 4.7 nF carries each edge onto the - wire, which only 2.35 kohm holds, so the difference keeps its OLD sign until the
+# The 10 nF carries each edge onto the - wire, which only 2.35 kohm holds, so the difference keeps its OLD sign until the
 # capacitor has recharged through (120 + 2350) ohm. By hand: the - wire jumps 5 V x 2350 / 2470; the difference crosses
 # +0.2 V after tau x ln(jump / (5 - 1.65 - 0.2)) on a rising edge and -0.2 V after tau x ln(jump / (1.65 - 0.2)) on a falling one.
 r_hold = 1 / (1 / R_NU + 1 / R_NL)
@@ -259,8 +259,8 @@ report(close(late_sim[0], late_hand[0], 0.1) and close(late_sim[1], late_hand[1]
        f"(by hand {late_hand[0] * 1e6:.1f} and {late_hand[1] * 1e6:.1f} us, within 10 %; tau = {tau_se * 1e6:.1f} us); the - wire swings to {float(se['sn'].max()):.1f} and {float(se['sn'].min()):.1f} V, inside the receiver's +-7 V. "
        f"The two differ by {(late_sim[1] - late_sim[0]) * 1e6:.0f} us: a quarter period of a 2048-line encoder is {quarter * 1e6:.0f} us at 800 rpm, so it reads by hand and LOSES COUNTS AT SPEED")
 JUMPERS = {lib for _, _, lib, _, _, _, _, n_ in circuit.PARTS if "termination jumper" in n_}
-report(JUMPERS == {"Jumper:SolderJumper_2_Open"}, f"so the jumpers are OPEN as the board is delivered ({sorted(JUMPERS)}): a single-ended encoder then works with nothing done, and a differential one whose "
-       "builder forgets to bridge them has no end resistor, which still reads on a short cable. This line FAILED on the board as drawn until the audit (jumpers made)")
+report(not JUMPERS and C_T==10e-9 and R_T==120 and late_sim[1]-late_sim[0]>quarter,
+       "Rev A has fixed differential termination. Reject single-ended input even if it appears correct at low speed")
 
 # ================================================================ 2. speed
 print("2. How fast an encoder may be")
@@ -352,7 +352,7 @@ def steady(shift_v, ri=17e3):
 
 
 vid_hand = min(steady(0), steady(up_most), steady(down_most))
-settled = cm["t"] > 10e-6                                    # the capacitor starts empty in this run and charges in 4 x (120 + 40) ohm x 4.7 nF = 3 us
+settled = cm["t"] > 10e-6                                    # the capacitor starts empty in this run and charges in 4 x (120 + 40) ohm x 10 nF = 3 us
 pins = (float(min(cm["ap"].min(), cm["an"].min())), float(max(cm["ap"].max(), cm["an"].max())))
 report(close(float(cm["d"][settled].min()), vid_hand, 0.08) and cm["d"].min() > 0.95 * vid_edge and cm["ay"].min() > 0.5 and pins[0] >= -VIC - 0.01 and pins[1] <= VIC + 0.01,
        f"differential (2 V behind 20 ohm a wire, around 2.5 V: ALLOWANCE): just after an edge the {R_T:.0f} ohm is across the pair, {DIFF_V} x {R_T:.0f} / ({R_T:.0f} + 2 x {DIFF_R:.0f}) = {vid_edge:.2f} V; "

@@ -1,4 +1,18 @@
-# Lesson 19: the encoder ports
+# Differential encoder ports on dual Rev A
+
+Both ports now have fixed 120 Ω and 10 nF series termination per pair.
+Use [Rev A wiring](../../board/dual/HARNESS.md) and differential A, B
+and Z. In the historical comparisons “jumper made” means termination
+present and “cut” means omitted. Single-ended examples are comparison
+circuits only. The old 4.7 nF and open-jumper figures below are historical.
+
+Run `python3 sim/19_encoder_ports/run.py` for the present network. It
+checks static levels, loss of cable, ground shifts, supply faults and
+the slow edges from incorrect single-ended drive. Verify connector
+orientation, cable noise and timing with the intended sensor.
+
+## Historical study
+
 
 **What to take away:** the encoder ports read differential and
 single-ended encoders correctly, and a differential encoder of 2048

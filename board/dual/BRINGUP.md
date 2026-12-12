@@ -252,7 +252,7 @@ board would run with its stop line broken.
 | 3.10 | the 17 pulled-down lines; the four chip selects | 0 V; the 3.3 V rail | the pull resistors |
 | 3.11 | TRIP and TRIP_OK of each channel | one high and one low; which is not defined | U20, U41: see the hazards table |
 | 3.12 | encoder outputs to the module (A, B, Z of each port), nothing plugged in | high | lesson 19: an absent encoder reads high, high, high |
-| 3.13 | encoder connector, nothing plugged in: pin 1 and pin 9 | pin 1: the 5 V rail. Pin 9: the 3.3 V rail | pin 1 through the supply switch and R143; pin 9 is the motor thermistor's pull-up R37 with no thermistor |
+| 3.13 | encoder connector, nothing plugged in: pin 1 and pin 10 | pin 1: the 5 V rail. Pin 9 ground. Pin 10: the 3.3 V rail | pin 1 through the supply switch and R143; pin 9 is the motor thermistor's pull-up R37 with no thermistor |
 <!-- END stage3b -->
 
 At this stage, scope PG33, RAIL_RAW and RAIL_OK while powering up.

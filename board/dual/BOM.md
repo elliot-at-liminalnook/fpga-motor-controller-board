@@ -7,7 +7,7 @@ once, with how many and where. This page says what the list costs, which
 parts are hard to get, and which resistors and capacitors are not rated
 for the place they sit in.
 
-- The list itself: [out/bom.csv](out/bom.csv), 125 lines (123 from
+- The list itself: [out/bom.csv](out/bom.csv), 123 lines (121 from
   `circuit.py`, then the FPGA module and one loose part: the CAN END
   jumper's shorting link).
 - The script that makes and checks it: [bom.py](bom.py). Run
@@ -44,9 +44,9 @@ is separate. No vendor has quoted or approved the assembly.
 
 | Boards | Parts without the module | The module | All parts, one board | The whole run |
 |---:|---:|---:|---:|---:|
-| 1 | $246.74 | $25.53 | **$272.27** | $272.27 |
-| 10 | $230.55 | $25.53 | **$256.08** | $2,560.78 |
-| 100 | $197.83 | $25.53 | **$223.36** | $22,335.64 |
+| 1 | $248.68 | $25.53 | **$274.21** | $274.21 |
+| 10 | $231.25 | $25.53 | **$256.78** | $2,567.82 |
+| 100 | $198.27 | $25.53 | **$223.80** | $22,379.55 |
 
 How the price at each quantity is taken: the seller's price break for
 (parts per board × boards). For one board the sellers' smallest orders
@@ -57,8 +57,8 @@ add $54.87 of left-over parts (66 lines). That is not in the totals.
 | Kind | Share of one board | What it is |
 |---|---:|---|
 | lcsc | $149.43 | Read from LCSC's own pages by `tools/price` on 2026-11-29, 11-30 and 12-06. **Dated: not read again.** The scripts need Selenium and geckodriver, which this machine does not have since the move to Arch. |
-| stand-in | $17.12 | The same file, but one typical part priced for every value of its kind (one 0603 resistor for all resistors, and so on). |
-| distributor | $31.03 | Three brake ICs (DigiKey index) and six [Würth 74650195 terminals](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D), 409 listed on 2026-12-11. |
+| stand-in | $17.23 | The same file, but one typical part priced for every value of its kind (one 0603 resistor for all resistors, and so on). |
+| distributor | $40.69 | Three brake ICs (DigiKey index) and six [Würth 74650195 terminals](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D), 409 listed on 2026-12-11. |
 | snippet | $30.56 | A web search's summary of a seller's page, 2026-12-10. The page itself could not be read. Check by eye before ordering. |
 | guess | $36.30 | No price found. A placeholder (the bulk capacitors, the pin headers and the shorting link). |
 
@@ -115,8 +115,7 @@ dissipate no more than half its package's rated power.
   Half is 50 mW. **Fail** (62.5 %).
 - The 5/6 is an assumption for the worst steady traffic. Real traffic is
   lighter. Inside the full rating, outside the half rule.
-- **Done (42 b):** a 1206 footprint. A thick-film 1206 is rated 0.25 W
-  and 200 V (`vishay_dcrcwe3.pdf` p1): 25 %. Costs about 3 mm² of board.
+- **Done (42 b):** a 1206 footprint. Rev A uses the same 0.66 W Panasonic resistor for CAN and all six encoder terminations.
 
 ### Near misses (pass, with nothing spare)
 
@@ -125,8 +124,7 @@ dissipate no more than half its package's rated power.
   fails a part exactly on the bound.
 - **The 24 V wrong-plug fault** on the stop wire puts 57.6 mW in a
   10 kΩ 0603: inside its 100 mW, over half. A fault, not steady use.
-- **Encoder end resistors**: 34.9 mW of 100. The half rule holds up to
-  2.39 V between the wires at 464 kHz; `circuit.py` allows 2 V.
+- **Encoder end resistors**: 234.4 mW of 660 using 5.25 V RMS at the lowest resistance. Verify peak pulses, cable ringing and actual pad temperature.
 - **Shunts at 76 A: OPEN, not a pass (42 n).** The shunt's 6 W is at a
   70 °C terminal. Above that it falls in a straight line to 0 at 170 °C
   (`bourns_css2h-2512.pdf` p3). The terminal temperature is ASSUMED to be
@@ -156,7 +154,7 @@ is 234 mW in each driver. That is a floor; lesson 02 has the full sum.
 ## Ratings of the parts with no maker's number
 
 Every resistor without a maker's number: 0603 thick film, 0.10 W, 1 %,
-except the CAN end resistor (1206, 0.25 W). The worst 0603 is the bus
+except the precision groups marked 0.1%. The worst 0603 is the bus
 and phase dividers' 41.2 kΩ at 20.4 mW and 29 V (limit 75 V).
 
 Every small ceramic capacitor now names 50 V and its kind: `"100n 50V
@@ -229,7 +227,7 @@ beyond what is said.
 - A CAN bus where this board's 120 Ω is the only end resistor. The
   transceiver may then give more than 3 V (up to 5 V into 2240 Ω, same
   table; no row for 120 Ω). At 5 V that is 174 mW: inside the 1206's
-  250 mW, over half of it.
+  660 mW at 70 °C.
 - Regulated rails are taken as nominal + 5 %. That is an allowance, not
   a datasheet figure.
 - Whether each footprint fits the part priced.
@@ -245,7 +243,7 @@ beyond what is said.
 | One 41.2 kΩ of the bus divider: (60.3 V / 85.7 kΩ)² × 41.2 kΩ | 20.40 mW |
 | A shunt at 76 A: 76² × 0.5 mΩ | 2.888 W |
 | CAN end resistor: 3² / 120 × 5/6 | 62.5 mW |
-| Encoder end resistor: 4.7 nF × (4 V)² × 464 kHz | 34.89 mW |
+| Encoder end resistor: 5.25² / 117.6 Ω | 234.375 mW |
 | VGLS capacitor needs 16 × 1.2 | 19.2 V |
 | A bus capacitor needs 60.3 × 1.2 | 72.36 V |
 | Gate drive: 3 × 139 nC × 20 kHz × (12 + 16) V | 233.5 mW |

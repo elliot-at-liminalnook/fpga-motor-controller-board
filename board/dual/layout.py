@@ -1157,10 +1157,6 @@ def main():
     for ref, (_, note, _) in layout.notes.items():          # the sockets' names are printed inside the module's outline (module_marks)
         if note.startswith("the module's socket"):
             layout.placed[ref].Reference().SetVisible(False)
-    for ref, (_, note, _) in layout.notes.items():          # the encoder ports' solder jumpers are open as made (since 2026-12-10)
-        if "termination jumper" in note and "Open" in layout.placed[ref].GetFPID().GetLibItemName().wx_str():
-            x, y = boardlib.xy(layout.placed[ref].GetPosition())
-            layout.text("BRIDGE FOR DIFFERENTIAL", x, y + 1.9, 0.5)
     # POLARITY, large (footprint review, 2026-12-10): this board has no reverse-battery protection, and a bulk can
     # fitted backwards fails. A + and a - beside the battery pads, a + above each bulk can's + pad, outside its body.
     layout.text("+", SEAM_X + BATT_P[0] - 7.9, BATT_P[1], 2.6)

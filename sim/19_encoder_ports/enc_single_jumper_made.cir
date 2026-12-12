@@ -5,7 +5,7 @@ Rsp v33 sp 2200.0
 Rsu v33 sn 4700.0
 Rsl sn 0 4700.0
 Rst sp stc 120.0
-Cst stc sn 4.700000000000001e-09 ic=-1.65
+Cst stc sn 1e-08 ic=-1.65
 Bsy syt 0 V = (v(sp) - v(sn)) > 0.2 ? 1 : ((v(sp) - v(sn)) < -0.2 ? 0 : (v(sy) > 0.5 ? 1 : 0))
 Rsy syt sy 100
 Csy sy 0 5p ic=1

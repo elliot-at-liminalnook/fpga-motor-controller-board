@@ -77,8 +77,10 @@ I_PHASE = (70.0, 76.0)                  # A, the phase current the board is desi
 
 R0603_W, R0603_V = 0.10, 75.0           # Vishay D/CRCW e3 (vishay_dcrcwe3.pdf) p2: D11/CRCW0603 e3, "Rated dissipation, P70" 0.10 W,
 #                                         "Operating voltage, Umax" 75 V (the standard column; the "power" column is 0.125 W)
-R1206_W, R1206_V = 0.25, 200.0         # Vishay D/CRCW e3 (vishay_dcrcwe3.pdf) p1, "Technical specifications": D25/CRCW1206 e3, "Rated dissipation,
-#                                         P70" 0.25 W, "Operating voltage, Umax." 200 V (p2's standard/extended table stops at 0805)
+# Panasonic ERJP08F1200V, AOA0000C331 p2. Use the power-limited
+# continuous RMS value for a 120 ohm part with 2% resistance allowance.
+R1206_W = 0.66
+R1206_V = (R1206_W * 117.6) ** 0.5
 R1206_CRL_W = 0.50                      # Bourns CRL (bourns_crl.pdf) p1: "Power Rating @ 70 C (W)", CRL1206, 0.50
 R1206_CRL_W_SELLERS = 0.25              # what RS and Farnell print for CRL1206-FW-R270ELF (search summaries, 2026-12-10): a disagreement, see BOM.md
 SHUNT_W = 6.0                           # Bourns CSS2H-2512 (bourns_css2h-2512.pdf) p1: CSS2H-2512R-L500x, "0.5 mohm / 6 W", power rating at 70 C
@@ -108,9 +110,7 @@ CAN_VOD_MAX = 3.0                       # V, tcan1044a-q1.pdf p6: VOD(DOM), 50 t
 CAN_DOMINANT_SHARE = 5 / 6              # at most five equal bits in a row before CAN inserts an opposite one ("bit stuffing"): an
 #                                         assumption for the worst steady traffic, not a datasheet figure
 ENC_LIMIT_A = 0.610                     # A, the encoder supply's limit at its most: circuit.py, "499 / 551 / 610 mA", TPS2553 p16-17
-ENC_VOD = 2.0                           # V between an encoder pair's wires: circuit.py's own allowance (block 8)
-ENC_HZ = 464e3                          # Hz, the fastest encoder of lesson 16: circuit.py (block 8)
-ENC_C = 4.7e-9
+ENC_VOD = 5.25                         # V differential RMS bound, subject to overshoot measurements
 RAIL_TOL = 1.05                         # an ALLOWANCE of +5 % on each regulated rail (reference and 1 % resistors). Not a datasheet figure.
 CABLE_5V = 5.5                          # V, the CAN cable's 5 V at most: circuit.py, "the cable's 5 V present (5.5 V at most)"
 WRONG_PLUG_V = 24.0                     # V on the stop wire by mistake: the fault circuit.py says the board survives (block 7)
@@ -234,14 +234,14 @@ def special_resistor(note, value):
         return 12.5**2 / (.99*ohms(value)), 12.5, "across its own source, DRV8353 p13, worst VGS, resistor at -1%"
     if note.startswith("brake ") and note.endswith("gate series"):
         # All charging and discharging loss assigned to the series resistor.
-        return 200e-9 * V12 * 25000, V12, "200 nC at full supply and 25 kHz. Check pulse rating separately"
+        gate_w = 200e-9 * V12 * 25000
+        return gate_w, (gate_w*ohms(value)*1.12)**.5, "RMS at 200 nC and 25 kHz. Peak voltage and repetitive pulse rating separate"
     if note.startswith("brake ") and note.endswith("hysteresis"):
         return V12**2 / ohms(value), V12, "worst voltage at the comparator output"
     if "encoder" in note and "termination" in note:
-        # a capacitor in series: the resistor carries current only at an edge. Each edge moves the capacitor by twice
-        # the voltage between the wires; energy lost per edge 1/2 C (2V)^2, two edges a cycle: P = C (2V)^2 f.
-        # ALL of it is put in the resistor here (circuit.py shares it with the encoder's driver).
-        return ENC_C * (2 * ENC_VOD) ** 2 * ENC_HZ, 2 * ENC_VOD, f"C (2 x {ENC_VOD:g} V)^2 f at {ENC_HZ / 1e3:.0f} kHz, all in the resistor"
+        # A passive series RC cannot deliver more resistor RMS voltage
+        # than the source in steady state. This holds at every harmonic.
+        return ENC_VOD**2/(ohms(value)*.98), ENC_VOD, "RMS no larger than source, 2% resistance budget"
     if "end-of-bus" in note:
         return CAN_VOD_MAX ** 2 / ohms(value) * CAN_DOMINANT_SHARE, CAN_VOD_MAX, f"{CAN_VOD_MAX:g} V (TCAN1044A p6, max) for 5/6 of the time, jumper fitted"
     if "encoder supply series" in note:
@@ -271,7 +271,8 @@ def resistor_rows():
         if "CRL1206" in value:
             rated_w, rated_v = R1206_CRL_W, (R1206_CRL_W * ohms(value)) ** 0.5      # CRL p1: "Maximum Working Voltage (PR)^1/2"
         elif "1206" in fp:
-            rated_w, rated_v = R1206_W, R1206_V         # a standard thick-film 1206 (since 2026-12-10, decisions.md 42 b: the CAN end resistor)
+            assert value in ("120","4.7"), "choose a rating and exact part for this 1206"
+            rated_w, rated_v = R1206_W, R1206_V if value=="120" else (R1206_W*4.7*.88)**.5
         else:
             rated_w, rated_v = R0603_W, R0603_V
         rows.append(dict(ref=ref, value=value, note=note, fp=fp, w=w, v=v, rated_w=rated_w, rated_v=rated_v, how=how))
@@ -448,6 +449,16 @@ NOTHING_TO_BUY = ("SolderWire", "SolderJumper")
 def order_for(lib, value, fp):
     """(what to order, kind, price entry, is a maker's part named in circuit.py)."""
     name = fp.split(":")[1]
+    if value=="4.7" and "1206" in name:
+        return "ERJ-P08J4R7V","manual",dict(kind="distributor",ladder=list(zip((1,10,25,50,100,250,500,1000),
+            (.17,.081,.0636,.0536,.0457,.03772,.03316,.02955))),date="2026-12-12",
+            stock="931 indexed, verify before release",
+            source="https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-P08J4R7V/9813211"),"BOM spec"
+    if value=="120" and "1206" in name:
+        return "ERJ-P08F1200V","manual",dict(kind="distributor",ladder=list(zip((1,10,25,50,100,250,500,1000),
+            (.23,.117,.0932,.0796,.0689,.05808,.05186,.04694))),date="2026-12-12",
+            stock="10834 indexed, verify before release",
+            source="https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-P08F1200V/9812652"),"BOM spec"
     if value in ORDER:
         what, kind, key = ORDER[value]
         named = "no" if "no maker" in what else ("family only" if value in FAMILY else "yes")
@@ -526,7 +537,11 @@ def main():
             continue
         what, kind, entry, named = order_for(lib, value, fp)
         rating = ""
-        if named == "no" and kind_of(lib) == "C":
+        if what == "ERJ-P08J4R7V":
+            rating="4.7 ohm 5%, 0.66 W 1206. HOLD Verify gate pulse stress (Panasonic AOA0000C331)"
+        elif what == "ERJ-P08F1200V":
+            rating="120 ohm 1%, 0.66 W 1206, verify thermal derating and pulses (Panasonic AOA0000C331)"
+        elif named == "no" and kind_of(lib) == "C":
             rs = need_by_line[(value, fp)]
             worst = max(rs, key=lambda r: r["v"])
             rating = f"at least {worst['buy']:g} V (worst {worst['v']:.1f} V across, x 1.2 = {worst['need']:.1f} V); {worst['dielectric']}"
@@ -640,13 +655,12 @@ def main():
     pull = WRONG_PLUG_V ** 2 / 10e3
     report(pull <= R0603_W, f"FAULT, not the half rule: 24 V on the stop wire puts {pull * 1e3:.1f} mW in its 10 kohm pull-down, "
            f"{100 * pull / R0603_W:.0f} % of the 0603's {R0603_W * 1e3:.0f} mW: inside the rating, over half of it")
-    enc_half_v = (HALF * R0603_W / (ENC_C * ENC_HZ)) ** 0.5 / 2
-    print(f"        encoder end resistors: the half rule is met up to {enc_half_v:.2f} V between the wires at {ENC_HZ / 1e3:.0f} kHz "
-          f"(circuit.py allows {ENC_VOD:g} V); a driver that swings further fails it")
+    enc_half_v = (HALF * R1206_W * 117.6) ** .5
+    print(f"        Termination half-power screen up to {enc_half_v:.2f} V RMS. Verify pulse rating, actual RMS and derating.")
     sellers = ENC_LIMIT_A ** 2 * 0.27 / R1206_CRL_W_SELLERS
     print(f"        CAN end resistor, NOT COVERED: a bus with this board's 120 ohm as its ONLY end resistor. The transceiver may then give more than "
           f"{CAN_VOD_MAX:g} V\n          (TCAN1044A p6: 3.3 V at most into 45 to 70 ohm, 5 V into 2240 ohm; no row for 120 ohm). At 5 V it would be "
-          f"{25 / 120 * CAN_DOMINANT_SHARE * 1e3:.0f} mW: under the 1206's whole {R1206_W * 1e3:.0f} mW (Vishay p1), over half of it.")
+          f"{25 / 120 * CAN_DOMINANT_SHARE * 1e3:.0f} mW: under the 1206's whole {R1206_W * 1e3:.0f} mW (Panasonic p2), below half of it.")
     print(f"        0.27 ohm: if the sellers' 0.25 W is right and Bourns's 0.50 W is not, it is at {100 * sellers:.0f} % of its rating, still under half")
     print("  The twelve bridge gates have 100 kohm to source, no series part. Dynamic charge estimate follows. DC cost and driver heating in sim/26 and sim/23.")
     i_gate = QG_MAX * F_PWM
@@ -681,7 +695,7 @@ def main():
     got = {"divider_mW": divider["w"] * 1e3, "shunt_W": shunt["w"], "can_mW": can["w"] * 1e3, "enc_mW": enc["w"] * 1e3,
            "vgls_need_V": vgls["need"], "bus_need_V": BUS_V * MARGIN, "gate_mW": p_drv * 1e3, "series_mW": ENC_LIMIT_A ** 2 * 0.27 * 1e3}
     for k, text in (("divider_mW", "one 41.2 kohm of the bus divider: (60.3 / 85.7k)^2 x 41.2k"), ("shunt_W", "a shunt at 76 A: 76^2 x 0.0005"),
-                    ("can_mW", "CAN end resistor: 3^2 / 120 x 5/6"), ("enc_mW", "encoder end resistor: 4.7 nF x 4^2 x 464 kHz"),
+                    ("can_mW", "CAN end resistor: 3^2 / 120 x 5/6"), ("enc_mW", "encoder end resistor: 5.25^2 / 117.6 ohm"),
                     ("vgls_need_V", "CVGLS needs 16 x 1.2"), ("bus_need_V", "a bus capacitor needs 60.3 x 1.2"),
                     ("gate_mW", "gate drive: 3 x 139 nC x 20 kHz x (12 + 16)"), ("series_mW", "0.27 ohm at 610 mA")):
         report(abs(got[k] - BY_HAND[k]) <= 0.01 * BY_HAND[k], f"{text}: {got[k]:.4g} computed, {BY_HAND[k]:g} by hand")
@@ -728,18 +742,18 @@ def main():
 
 
 BY_HAND = {
-    "parts": 519,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
-    "lines": 123,            # the same netlist's different (symbol, value, footprint); 407 and 92 until entries 41 and 42 added and split lines
+    "parts": 513,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
+    "lines": 121,            # the same netlist's different (symbol, value, footprint); 407 and 92 until entries 41 and 42 added and split lines
     "divider_mW": 20.40,    # 60.3 / 85 700 = 0.7036 mA; squared x 41 200 = 20.40 mW
     "shunt_W": 2.888,       # 76 x 76 = 5776; x 0.0005 = 2.888 W
     "can_mW": 62.5,         # 9 / 120 = 75 mW; x 5/6 = 62.5 mW
-    "enc_mW": 34.89,        # 4.7e-9 x 16 x 464e3 = 34.89 mW
+    "enc_mW": 234.375,     # 5.25^2 / 117.6
     "vgls_need_V": 19.2,    # 16 x 1.2
     "bus_need_V": 72.36,    # 60.3 x 1.2
     "gate_mW": 233.5,       # 139e-9 x 20e3 = 2.78 mA; x 3 x 28 V = 233.5 mW
     "series_mW": 100.5,     # 0.61 x 0.61 x 0.27 = 100.5 mW
 }
-RECORDED = {1: 272.27, 10: 256.08, 100: 223.36}       # $ of parts for one board, as written in BOM.md
+RECORDED = {1: 274.21, 10: 256.78, 100: 223.80}       # $ of parts for one board, as written in BOM.md
 
 if __name__ == "__main__":
     sys.exit(main())
