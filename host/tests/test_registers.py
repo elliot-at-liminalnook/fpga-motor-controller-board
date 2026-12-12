@@ -244,7 +244,8 @@ report(ch.limits() == {"battery_draw_a": R.q15_to_amps(5958), "battery_charge_a"
 print("6. The library's register list against the Verilog's own text (fails if the Verilog moves on without it)")
 text = (ROOT / "fpga/dual/rtl/can_regs2.v").read_text()
 read_case = text[text.index("always @* case (addr[5:0])"):text.index("default: rd = 16'd0;")]
-write_case = text[text.index("4'd6: if (addr[7]) begin"):text.index("end else begin\n                    held <= rd")]
+write_start = text.index("case (addr[5:0])", text.index("4'd6: if (addr[7]) begin"))
+write_case = text[write_start:text.index("endcase", write_start)]
 readable = {int(n) for n in re.findall(r"\d'd(\d+): rd =", read_case)}
 writable = {int(n) for n in re.findall(r"\d'd(\d+): (?:begin )?(?:if \([^)]+\) )?\w+ <=", write_case)}
 mine_r = {a for a, r in R.REGISTERS.items() if "r" in r.access}
