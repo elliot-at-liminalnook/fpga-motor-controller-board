@@ -1,6 +1,6 @@
 `default_nettype none
 // Commands over CAN FD for the TWO-CHANNEL board: ../../board/can_regs.v with six more registers (2026-12-09).
-//   6 settings: bit 0 current filter slow, bit 1 phase filter in, bits 3:2 mode (0 torque, 1 speed, 2 position)
+//   6 settings: bits 5:4 link policy, bit 0 current filter slow, bit 1 phase filter in, bits 3:2 mode (0 torque, 1 speed, 2 position)
 //   7 target (speed or position)    12 gain 1    13 gain 2      14 speed (read)    15 position, low 16 bits (read)
 //   16 write 1: find out the motor (identify.v)    17 the test current for that
 //   18 pole pairs   19 sensor offset   20 sensor direction      (set by 16, or written by the host)
@@ -35,9 +35,18 @@
 //   5 heartbeat (write anything)
 // NOT YET: a second copy of each command, a sequence number, or any check beyond CAN's own checksum; the node's
 // identifier set from outside (it is a parameter, so two channels built alike would answer together).
-module can_regs2 #(parameter [10:0] ID = 11'h100) (
+module can_regs2 #(parameter [10:0] ID = 11'h100, parameter SHARED=0) (
     input  wire               clk, rst, can_rx,
     output wire               can_tx,
+    // Standalone benches may use a private CAN controller. The board routes
+    // one controller to two independent register and reply queues.
+    input wire frame, sent,
+    input wire [10:0] identifier,
+    input wire [3:0] length,
+    input wire [7:0] received,
+    output wire [1:0] index,
+    output wire reply,
+    output wire [23:0] answer,
     output reg                run_req, clear_fault, heartbeat,
     output reg  signed [15:0] iq_cmd, id_cmd, kp, ki, target, g1, g2,
     output reg         [15:0] aux,
@@ -74,16 +83,29 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
     reg         tx_req, tx_we;
     reg  [5:0]  tx_waddr, rx_raddr;
     reg  [7:0]  tx_wdata;
+    reg [7:0] response_addr;
+    assign index = rx_raddr[1:0];
+    assign reply = tx_req;
+    generate if (SHARED) begin: shared
+        assign can_tx = 1;
+        assign rx_valid = frame;
+        assign rx_id = identifier;
+        assign rx_dlc = length;
+        assign rx_rdata = received;
+        assign tx_done = sent;
+    end else begin: private_phy
     can_fd can (.clk(clk), .rst(rst), .can_rx(can_rx), .can_tx(can_tx), .tx_req(tx_req), .tx_id(ID + 11'd1), .tx_dlc(4'd3),
         .tx_brs(1'b0), .tx_we(tx_we), .tx_waddr(tx_waddr), .tx_wdata(tx_wdata), .tx_done(tx_done), .rx_valid(rx_valid),
         .rx_id(rx_id), .rx_dlc(rx_dlc), .rx_raddr(rx_raddr), .rx_rdata(rx_rdata), .tec(tec), .rec(rec),
         .passive(passive), .busoff(busoff), .error(error));
 
+    end endgenerate
     reg [3:0]  step;                // 0 = waiting for a frame
     reg [7:0]  addr, hi;
     reg [15:0] rd, held;
     reg        busy, q;             // busy: a reply is waiting or on the wire. q: one more read waits for it to go
     reg [7:0]  q_addr;
+    assign answer = {response_addr,held};
     wire [15:0] value = {hi, rx_rdata};
     always @* case (addr[5:0])
         5'd1: rd = iq_cmd;  5'd2: rd = id_cmd; 5'd3: rd = kp; 5'd4: rd = ki;
@@ -149,13 +171,65 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
                   end else if (busy) begin
                     q <= 1'b1; q_addr <= addr; step <= 4'd0;                 // the store is in use: wait
                   end else begin
-                    held <= rd; tx_we <= 1'b1; tx_waddr <= 6'd0; tx_wdata <= addr; step <= 4'd7;
+                    response_addr <= addr; held <= rd; tx_we <= 1'b1; tx_waddr <= 6'd0; tx_wdata <= addr; step <= 4'd7;
                   end
             4'd7: begin tx_we <= 1'b1; tx_waddr <= 6'd1; tx_wdata <= held[15:8]; step <= 4'd8; end
             4'd8: begin tx_we <= 1'b1; tx_waddr <= 6'd2; tx_wdata <= held[7:0];  step <= 4'd9; end
             4'd9: begin tx_req <= 1'b1; busy <= 1'b1; step <= 4'd0; end
-            4'd10: begin held <= rd; tx_we <= 1'b1; tx_waddr <= 6'd0; tx_wdata <= addr; step <= 4'd7; end
+            4'd10: begin response_addr <= addr; held <= rd; tx_we <= 1'b1; tx_waddr <= 6'd0; tx_wdata <= addr; step <= 4'd7; end
             default: step <= 4'd0;
         endcase
     end
+endmodule
+
+// One physical CAN pair. Only a real peer can acknowledge our reply.
+// A node holds its three bytes from request to completion. A delayed
+// reply remains local even while the other ID owns the transmit store.
+module can_pair #(parameter [10:0] BASE=11'h100) (
+    input wire clk, rst, can_rx,
+    output wire can_tx,
+    input wire [3:0] indexes,
+    input wire [1:0] requests,
+    input wire [47:0] answers,
+    output wire frame,
+    output wire [10:0] identifier,
+    output wire [3:0] length,
+    output wire [7:0] received,
+    output wire [1:0] sent,
+    output wire error
+);
+    reg [1:0] pending;
+    reg owner;
+    reg [2:0] phase;
+    localparam IDLE=0, HEADER=1, HIGH=2, LOW=3, SEND=4, IN_FLIGHT=5;
+    wire done;
+    wire [23:0] data = owner ? answers[47:24] : answers[23:0];
+    wire [7:0] payload = phase==HEADER ? data[23:16] : phase==HIGH ? data[15:8] : data[7:0];
+    wire [1:0] index = identifier==BASE ? indexes[1:0] : indexes[3:2];
+    wire [10:0] id = owner ? BASE+11'd17 : BASE+11'd1;
+    assign sent = {done && owner, done && !owner};
+    always @(posedge clk) begin
+        if (rst) begin
+            phase <= IDLE; pending <= 0; owner <= 0;
+        end else begin
+            pending <= pending | requests;
+            case (phase)
+                IDLE: if (|pending) begin
+                    // If both are waiting, prefer the lower ID.
+                    owner <= !pending[0];
+                    pending[!pending[0]] <= 0;
+                    phase <= HEADER;
+                end
+                IN_FLIGHT: if (done) phase <= IDLE;
+                default: phase <= phase+1'b1;
+            endcase
+        end
+    end
+    can_fd bus (.clk(clk), .rst(rst), .can_rx(can_rx), .can_tx(can_tx),
+        .tx_req(phase==SEND), .tx_id(id), .tx_dlc(4'd3), .tx_brs(1'b0),
+        .tx_we(phase==HEADER || phase==HIGH || phase==LOW),
+        .tx_waddr({4'd0,phase[1:0]-2'd1}), .tx_wdata(payload), .tx_done(done),
+        .rx_valid(frame), .rx_id(identifier), .rx_dlc(length),
+        .rx_raddr({4'd0,index}), .rx_rdata(received), .tec(), .rec(),
+        .passive(), .busoff(), .error(error));
 endmodule

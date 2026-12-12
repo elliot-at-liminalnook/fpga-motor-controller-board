@@ -26,9 +26,17 @@ module dual_top #(
     reg [8:0] por = 0;                       // reset for the first 256 clocks after the design loads
     wire rst = !por[8];
     always @(posedge clk) if (hold) por <= 9'd0; else if (rst) por <= por + 1'b1;
-    wire [1:0] tx, done, clear_idle, blocked;
+    wire [1:0] done, clear_idle, blocked;
     stop_guard guard (.clk(clk), .rst(rst), .sys_ok(sys_ok), .clear_idle(clear_idle), .blocked(blocked));
-    assign can_tx = &tx;                     // either may pull the bus low; they never answer the same frame
+    wire [1:0] requests, sent;
+    wire [47:0] answers;
+    wire [3:0] indexes, length;
+    wire [10:0] identifier;
+    wire [7:0] received;
+    wire frame;
+    can_pair #(.BASE(CAN_ID)) bus (.clk(clk), .rst(rst), .can_rx(can_rx), .can_tx(can_tx),
+        .indexes(indexes), .requests(requests), .answers(answers), .sent(sent),
+        .frame(frame), .identifier(identifier), .length(length), .received(received), .error());
     // ONE identify.v FOR BOTH CHANNELS (2026-12-09). One for each did not fit the FPGA (fpga/dual/fit.py). It works
     // on one motor at a time: a start for the other channel while it is busy is ignored (the host waits for the
     // first to finish). "sel" is the channel it works for; results are copied to that channel's registers.
@@ -117,7 +125,10 @@ module dual_top #(
             .light(!heavy && !s_active && aux[3:2]==0 && iq_cmd==0 && id_cmd==0),
             .temp_board(temp_board),.temp_motor(temp_motor),.requested(winding_request),
             .applied(i_max),.shutdown(thermal_stop),.budget(budget));
-        can_regs2 #(.ID(CAN_ID + 16 * n)) regs (.clk(clk), .rst(rst), .can_rx(can_rx), .can_tx(tx[n]), .run_req(run_req),
+        can_regs2 #(.ID(CAN_ID + 16 * n), .SHARED(1)) regs (.clk(clk), .rst(rst),
+            .can_rx(1'b1), .can_tx(), .frame(frame), .sent(sent[n]), .identifier(identifier),
+            .length(length), .received(received), .index(indexes[2*n+:2]),
+            .reply(requests[n]), .answer(answers[24*n+:24]), .run_req(run_req),
             .clear_fault(clear_fault), .heartbeat(heartbeat), .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki),
             .target(target), .g1(g1), .g2(g2), .aux(aux), .speed(speed), .position(position[15:0]),
             .status(status), .id(id), .iq(iq), .angle(angle), .pairs(pairs), .offset(offset), .dir(dir),

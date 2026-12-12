@@ -3,8 +3,8 @@
 (../can/can_fd.v) under it.
 
 How it works. Verilator turns the Verilog into C++ ("Verilator" is an open-source simulator for Verilog). The test
-bench has what the board has: two can_regs2 on one wire, identifiers 0x100 and 0x110, their can_tx ANDed as in
-dual_top.v. A third can_fd plays the host. This file writes a script of frames and input changes from a fixed
+bench has what the board has: two can_regs2 sharing a single can_fd through can_pair, identifiers 0x100 and 0x110.
+A separate can_fd plays the host. This file writes a script of frames and input changes from a fixed
 seed, can_regs2_harness.cpp plays it and records every output change with its clock number, and the MODEL below
 (a table of the registers written from the comment at the top of can_regs2.v, not from its code) says what the
 record should have been. Every output of both channels is compared with the model at every clock on which
@@ -133,6 +133,7 @@ SECTIONS = [    # (name, what it shows, errors on the wire expected)
     ("ident", "the identify 'load' inputs overwrite their registers; a CAN write on the same clock wins", False),
     ("enc_good", "frames from the Python reference encoder are obeyed, and a reply matches it bit for bit", False),
     ("enc_bad", "a frame with one checksum bit wrong is not obeyed", True),
+    ("no_peer", "each reply needs a peer ACK and retries when that peer returns", True),
     ("soak", "everything above mixed at random", False),
 ]
 ERRORS_OK = {n for n, _, e in SECTIONS if e}
@@ -167,8 +168,10 @@ def run_model(lines, injected):
     act = [{} for _ in ID]
     known = [False, False]
     pending = [[], []]                  # reads whose replies the host has not yet seen, oldest first: (address byte, value, clock)
+    missing_ack = False
     host_rst = True                     # the host's controller starts in reset
     expect = [None, None]               # a frame this channel must act on: (first clock, last clock, the three bytes)
+    last_error = -1
     release = [0, 0]                    # the clock each channel's reset was last let go
     frames, expect_hr, bus_c, bus_v, bitchecks = {}, [], [], [], []
 
@@ -215,6 +218,9 @@ def run_model(lines, injected):
                 if w[3] == "rst" and not int(w[4]):
                     release[int(w[2])] = c
             elif w[0] == "HRST":
+                if sec == "no_peer" and not int(w[2]) and not missing_ack:
+                    fail("reply did not report a missing ACK with the only peer in reset")
+                missing_ack = False
                 host_rst = bool(int(w[2]))
         # ---- this clock edge
         s6 = {int(w[2]) for w in evs if w[0] == "S6"}
@@ -252,7 +258,13 @@ def run_model(lines, injected):
                 t, ident, dlc, data = frames[int(w[2])]
                 count(0)
                 for ch in range(2):
-                    if ident == ID[ch] and dlc == 3 and not inp[ch]["rst"] and release[ch] <= t:
+                    # There is one physical controller on the board. A
+                    # reset before ACK now causes a real host retry. Keep
+                    # rejecting partial frames. A fresh acknowledged copy
+                    # requires a host error and time for another frame
+                    # after reset, even with BRS (at least 38 slow bits).
+                    retried = t < last_error < c and c-release[ch] >= 38*NBT
+                    if ident == ID[ch] and dlc == 3 and not inp[ch]["rst"] and (release[ch] <= t or retried):
                         if expect[ch]:
                             fail(f"ch{ch}: two frames delivered before the first was acted on (clock {c})")
                         expect[ch] = (c + 1, c + 14, data)
@@ -261,8 +273,12 @@ def run_model(lines, injected):
             elif w[0] == "B":
                 bus_c.append(c)
                 bus_v.append(int(w[2]))
-            elif w[0] == "HE" and sec not in ERRORS_OK and not host_rst:
-                fail(f"the host's controller found an error on the wire at clock {c}")
+            elif w[0] == "HE":
+                last_error = c
+                if sec not in ERRORS_OK and not host_rst:
+                    fail(f"the host's controller found an error on the wire at clock {c}")
+            elif w[0] == "NE" and sec == "no_peer" and host_rst:
+                missing_ack = True
             elif w[0] == "NE" and sec not in ERRORS_OK and not inp[int(w[2])]["rst"]:
                 fail(f"ch{w[2]}: its controller found an error on the wire at clock {c}")
             elif w[0] == "TIMEOUT":
@@ -514,6 +530,7 @@ class Script:
             self.done()
             self.quiet()
         self.traffic(100, wrong=False)
+        self.quiet()   # drain both independently buffered replies before the next section
 
         self.add("sec", "pulses")
         for i in range(60):
@@ -556,7 +573,7 @@ class Script:
                 self.set(ch, "rst", 0)
                 self.add("tick", 2)
                 self.set(ch, load, 0)
-            elif kind == 2:                                 # in the middle of a frame meant for it (the other channel acknowledges)
+            elif kind == 2:                                 # in the middle of a frame meant for it (host retries after a missed ACK)
                 self.write(ch, r.choice(WRITABLE), 0x5A5B)
                 self.add("tick", r.randint(200, 2000))
                 self.reset(ch, r.randint(1, 5))
@@ -632,6 +649,16 @@ class Script:
             self.add("tick", 40 * NBT)
             self.quiet()
 
+        self.add("sec", "no_peer")
+        for ch in range(2):
+            self.read(ch, 12)
+            self.done()
+            self.add("hrst", 1)
+            self.add("tick", 155 * NBT)
+            self.add("hrst", 0)
+            self.add("tick", 300 * NBT)
+            self.quiet()
+
         self.add("sec", "soak")
         self.traffic(250, wrong=True)
         self.quiet()
@@ -687,6 +714,8 @@ class Script:
 # ---------------------------------------------------------------------------------------------------------------
 # PLANTED FAULTS: (name, file, text to find, text to put, the sections that must fail, what it is)
 FAULTS = [
+    ("silent_error", "regs", ".error(error));", ".error()); assign error = 0;", ["no_peer"],
+     "missing ACK error indication suppressed"),
     ("read_mux", "regs", "5'd12: rd = g1;", "5'd12: rd = g2;", ["registers"], "reading gain 1 returns gain 2"),
     ("write_reg", "regs", "5'd31: regen_max <= value;", "5'd31: batt_max <= value;", ["registers"],
      "a write to the charging limit lands in the drawing limit"),
@@ -703,13 +732,13 @@ FAULTS = [
     ("any_len", "regs", "&& rx_dlc == 4'd3", "&& rx_dlc >= 4'd3", ["wrong_len"], "frames longer than 3 bytes obeyed"),
     ("short_len", "regs", "&& rx_dlc == 4'd3", "&& rx_dlc <= 4'd3", ["wrong_len"], "frames shorter than 3 bytes obeyed"),
     ("write_spoils_reply", "regs", "if (addr[7]) begin\n                    step <= 4'd0;",
-     "if (addr[7]) begin\n                    step <= 4'd0; tx_we <= 1'b1; tx_waddr <= 6'd1; tx_wdata <= hi;",
+     "if (addr[7]) begin\n                    step <= 4'd0; held[15:8] <= hi;",
      ["flight_write", "flight_gap"], "a write overwrites a byte of the reply that is waiting"),
-    ("reply_not_held", "regs", "tx_wdata <= held[7:0];", "tx_wdata <= rd[7:0];", ["flight_held"],
+    ("reply_not_held", "regs", "tx_wdata <= held[7:0];", "tx_wdata <= rd[7:0]; held[7:0] <= rd[7:0];", ["flight_held"],
      "the reply's low byte read two clocks after the high byte"),
     ("id_bit4", "regs", "rx_id == ID &&", "(rx_id | 11'h010) == (ID | 11'h010) &&", ["two_nodes"],
      "bit 4 of the identifier not compared: each channel obeys the other's frames"),
-    ("same_reply_id", "regs", ".tx_id(ID + 11'd1)", ".tx_id(11'h101)", ["two_nodes"],
+    ("same_reply_id", "regs", ".tx_id(id)", ".tx_id(11'h101)", ["two_nodes"],
      "both channels reply with identifier 0x101"),
     ("heartbeat_value", "regs", "5'd5: heartbeat <= 1'b1;", "5'd5: heartbeat <= value[0];", ["pulses"],
      "the heartbeat depends on the value written"),
@@ -761,17 +790,24 @@ def write_bench(d):
         for n, b in OUTPUTS:
             v.append(f"    output wire [{b - 1}:0] o{ch}_{n},")
         v.append(f"    output wire [3:0] step{ch}, output wire nerr{ch}{',' if ch == 0 else ''}")
-    v += [");", "    wire tx0, tx1, txh;", "    assign bus = tx0 & tx1 & txh & inj;      // any of them may pull the wire low",
+    v += [");", "    wire txb, txh;", "    assign bus = txb & txh & inj;      // any of them may pull the wire low",
           "    wire [8:0] tec; wire [7:0] rec; wire passive, busoff;",
           "    can_fd host (.clk(clk), .rst(h_rst), .can_rx(bus), .can_tx(txh), .tx_req(h_req), .tx_id(h_id), .tx_dlc(h_dlc),",
           "        .tx_brs(h_brs), .tx_we(h_we), .tx_waddr(h_waddr), .tx_wdata(h_wdata), .tx_done(h_done), .rx_valid(h_valid),",
           "        .rx_id(h_rid), .rx_dlc(h_rdlc), .rx_raddr(h_raddr), .rx_rdata(h_rdata), .tec(tec), .rec(rec),",
           "        .passive(passive), .busoff(busoff), .error(h_err));"]
+    v += ["    wire frame, err; wire [1:0] requests, sent; wire [47:0] answers;",
+          "    wire [3:0] indexes, length; wire [10:0] identifier; wire [7:0] received;",
+          "    can_pair phy (.clk(clk), .rst(i0_rst || i1_rst), .can_rx(bus), .can_tx(txb),",
+          "        .indexes(indexes), .requests(requests), .answers(answers), .sent(sent),",
+          "        .frame(frame), .identifier(identifier), .length(length), .received(received), .error(err));"]
     for ch in range(2):
-        ports = [".clk(clk)", f".can_rx(bus)", f".can_tx(tx{ch})"]
+        ports = [".clk(clk)", ".can_rx(1'b1)", ".can_tx()", ".frame(frame)", f".sent(sent[{ch}])",
+                 ".identifier(identifier)", ".length(length)", ".received(received)", f".index(indexes[{2*ch}+:2])",
+                 f".reply(requests[{ch}])", f".answer(answers[{24*ch}+:24])"]
         ports += [f".{n}(i{ch}_{n})" for n, _ in INPUTS] + [f".{n}(o{ch}_{n})" for n, _ in OUTPUTS]
-        v.append(f"    can_regs2 #(.ID(11'h{ID[ch]:x})) u{ch} ({', '.join(ports)});")
-        v.append(f"    assign step{ch} = u{ch}.step; assign nerr{ch} = u{ch}.error;")
+        v.append(f"    can_regs2 #(.ID(11'h{ID[ch]:x}), .SHARED(1)) u{ch} ({', '.join(ports)});")
+        v.append(f"    assign step{ch} = u{ch}.step; assign nerr{ch} = err;")
     v.append("endmodule")
     (d / "can_regs2_tb.v").write_text("\n".join(v) + "\n")
     c = [f"static const int NIN = {len(INPUTS)}, NOUT = {len(OUTPUTS)};",
