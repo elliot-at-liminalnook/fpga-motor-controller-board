@@ -445,7 +445,10 @@ module channel_core #(
     wire signed [11:0] volts = $signed({1'b0,raw_pwm}) - HALF/2;
     wire quiet = !turning && !ident_active && (measured[15:8]=={8{measured[15]}});
     wire signed [12:0] drive = quiet ? (volts <<< 2) : (measured >>> 4);
-    wire signed [6:0] change = drive>39 ? 7'sd39 : drive< -39 ? -7'sd39 : drive[6:0];
+    // Positive stationary d excitation begins at angle zero. Predict
+    // its A+, B-, C- signs even before the first nonzero reading.
+    wire signed [6:0] change = ident_open && ident_vd>0 ?
+                             (adjust[0] ? 7'sd39 : -7'sd39) : drive>39 ? 7'sd39 : drive< -39 ? -7'sd39 : drive[6:0];
     wire signed [12:0] corrected = $signed({1'b0,raw_pwm}) + change;
     wire [W-1:0] width_cmd = corrected<0 ? 0 : corrected>HALF ? HALF : corrected[W-1:0];
     always @(posedge clk) begin

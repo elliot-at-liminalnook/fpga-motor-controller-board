@@ -331,7 +331,11 @@ module identify #(
                         open <= 1'b1; vd_set <= vb; id_ref <= 0; restart_settle; wait_n <= 0; st <= ROT1;
                     end
                  end
-            ROT1: if (tick && settled) begin r_moved <= moved; offset <= count; dir <= moved[31]; waiting <= 1'b0; st <= DIV3; end
+            // The 15-pair hub was still creeping at 0.2 rad/s when
+            // consecutive short windows first agreed. Wait at least
+            // 2048 PWM periods, retaining the original settling and
+            // timeout checks. At 20 kHz this gives 102.4 ms to align.
+            ROT1: if (tick && settled && |wait_n[13:11]) begin r_moved <= moved; offset <= count; dir <= moved[31]; waiting <= 1'b0; st <= DIV3; end
             DIV3: if (!waiting) begin                     // pairs = TURNS x 8192 / counts moved, to the nearest whole number
                     if (moved_abs < TURNS * 8192 / 60) begin flags[2] <= 1'b1; st <= DONE; end
                     else begin num_in <= TURNS * 8192 + (moved_abs >> 1); den <= moved_abs; div_go <= 1'b1; waiting <= 1'b1; end
