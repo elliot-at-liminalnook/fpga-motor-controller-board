@@ -178,8 +178,8 @@ def heartbeat_open():
 BRAKE_I, T_BRAKE_OPEN = 60.0, T_F + 3e-3
 
 
-def brake_open(name, chans, **figures):
-    """The host brakes at 60 A from top speed; 3 ms later the battery's lead opens (a battery that cuts itself off when charged too hard)."""
+def brake_open(name, chans, current=BRAKE_I, **figures):
+    """The host brakes from top speed; 3 ms later the battery's lead opens (a battery that cuts itself off when charged too hard)."""
     end = T_F + 12e-3
     s = rig.Scenario(end)
     s.log_every = 450
@@ -188,9 +188,26 @@ def brake_open(name, chans, **figures):
     spin(s, chans)
     for ch in chans:
         s.write(T_F-.003, ch, 31, amps(60))  # receptive source right up to disconnect
-        s.write(T_F, ch, 1, amps(-BRAKE_I))
+        s.write(T_F, ch, 1, amps(-current))
     mark(s, T_F - 1e-4); mark(s, T_BRAKE_OPEN - 5e-5); s.event(T_BRAKE_OPEN, "supply_r", OPEN)
     return finish(s, name, end)
+
+
+def staged_brake(steps=12):
+    """Compare a stepped reversal with the original 60 A request. Ideal two-bank dump."""
+    end=T_F+.018
+    s=rig.Scenario(end)
+    s.log_every=450
+    s.rig(with_dump=1)
+    spin(s)
+    s.write(T_F-.003,1,31,amps(60))
+    for k in range(steps):
+        s.write(T_F+k*.0005,1,1,amps(30-90*(k+1)/steps))
+    opened=T_F+(steps-1)*.0005+.003
+    mark(s,T_F-.0001)
+    mark(s,opened-.00005)
+    s.event(opened,"supply_r",OPEN)
+    return finish(s,"brake_open_steps"+str(steps),end)
 
 
 # ---------------------------------------------------------------------------------------------- 4. the position sensor
@@ -303,6 +320,8 @@ RUNS = {
     "stop": stop_line, "stop_sleep": lambda: stop_line("stop_sleep", 1e-3, False), "stop_still": stop_still, "watchdog": watchdog,
     "heartbeat": heartbeat, "heartbeat_open": heartbeat_open,
     "brake_open1": lambda: brake_open("brake_open1", (1,)), "brake_open2": lambda: brake_open("brake_open2", (1, 2)),
+    "brake_open_steps12": staged_brake,
+    "brake_open1_40": lambda: brake_open("brake_open1_40", (1,), current=40),
     "brake_open2_dump": lambda: brake_open("brake_open2_dump", (1,2), with_dump=1),
     "brake_open2_fast": lambda: brake_open("brake_open2_fast", (1, 2), vbus_sense_c=C_PROPOSED),
     "enc_top": enc_top, "enc_low": enc_low, "enc_burst": lambda: enc_slip("enc_burst", BURST), "enc_drift": lambda: enc_slip("enc_drift", DRIFT, True),

@@ -22,6 +22,39 @@ remain independent of whether the simulation reproduces the expected response.
 - Separate comparator, interlock and digital shutdown. Verify gates stay off across
   premature restarts. Lesson 14 checks recovery after a complete proof sequence.
 
+## Braking and supply recovery on the review design
+
+A protection check can pass while braking performance remains **on hold**.
+In the single-axis pilot a single register change from +30 to −60 A during
+field weakening produced 80.24 A in a winding. The current latch interrupted
+braking 0.76 ms **before** the cable opened. The motor was coasting when
+the disconnect was supposed to exercise the overvoltage circuit. Keep
+that test and require the gates to go off promptly. A separate −40 A
+test reaches disconnect with about 2.17 kW flowing back and no dump load.
+It tripped after 322 µs, against 293 µs estimated at constant power.
+
+With both brake banks modeled as one ideal 0.45 Ω load, compare 1, 3, 6,
+9, 12 and 18 equal command increments, 0.5 ms apart. Disconnect the
+receptive source 3 ms after the final write. The run ends at 78 ms, so
+the time left for energy dissipation differs. Repeat any one by calling
+`scenarios.staged_brake(steps)` after the lesson 21 build. These trials
+use the same pre-cooled winding credit and current controller. The abrupt
+and three-step cases tripped early. Twelve steps reduced the peak before
+disconnect to 69.76 A and retained −58.7 A mean torque current in the last
+0.5 ms. This is one operating point. Establish a safe command rate against
+speed, load, electrical angle, battery acceptance and braking distance.
+No change to emergency shutdown timing or the host default is implied.
+
+The brownout starts with the **pack** budget cold even when the winding
+budget is pre-cooled. For one running channel the draw target is 5957
+counts, about 30 A. With an 0.8 Ω source, the expected bus is 26.4 V.
+Solve for torque current from input power, back EMF and resistive loss.
+Check that available phase voltage exceeds demand. For the restoration
+estimate keep average duty fixed and integrate lead current, capacitor
+voltage and winding current. Halve the integration step as a check.
+Recovery can trip the controller and creates a large harness current
+pulse. Verify restart, fuse stress and battery protection independently.
+
 ## Historical study before the Rev A interlocks
 
 # Lesson 21: faults at speed
