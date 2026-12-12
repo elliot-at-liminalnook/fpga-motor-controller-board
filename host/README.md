@@ -91,7 +91,7 @@ from motorctl import Channel, LoopbackTransport, SimBoard
 
 ch = Channel(LoopbackTransport(SimBoard()), channel=1)
 with ch.heartbeat_running():        # a thread sends a heartbeat every 2 ms
-    ch.clear_faults()
+    # This simulated board starts after a successful manual clear.
     ch.set_battery_limits(draw_amps=30, charge_amps=10)
     ch.enable()
     ch.set_torque(5.0)              # amperes of torque-making current
@@ -116,7 +116,12 @@ Verilog; `controller.py` cites the lines):
   heartbeat.
 - **Clear faults.** The board only clears faults while the channel is OFF,
   and ignores a clear at any other time without saying so.
-  `clear_faults()` stops, waits for OFF, clears, and reads back.
+  `clear_faults()` stops, waits for OFF, checks the [startup test](../board/dual/TRIP.md),
+  requests a clear and reads back. On a failed startup it requests a retest
+  and raises. Investigate the failure before issuing another manual clear.
+  Motion commands and identification leave faults latched. Use `status`
+  to inspect the cause, `clear` as a separate action and verify OFF before
+  a new command. An older board returning zero for register 33 is inhibited.
 - **Targets.** `set_torque(amps)`, `set_speed(rpm, limit_amps)`,
   `set_position(turns, limit_amps)`. Register 1 is the torque target in
   torque mode and the current *limit* in the other two. The library

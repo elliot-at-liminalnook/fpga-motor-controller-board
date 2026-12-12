@@ -128,6 +128,12 @@ def enable_without_heartbeat():
 report.raises(TransportError, enable_without_heartbeat, "enable() with no heartbeat ever sent: the board does not start")
 report(sim.regs.run_req == 0, "and the run request is taken away again (left behind, it would start the bridge at the first heartbeat)")
 ch.start_heartbeat()
+for raw,why in ((0,"no test"),(0x3C00,"trip did not set"),(0x0B01,"waiting for manual clear"),
+                (0x0A03,"no fresh stationary check"),(0x0B0B,"latch set")):
+    sim.regs.inputs[33]=raw
+    report.raises(TransportError,ch.enable,f"refuse {why}")
+    report(sim.regs.run_req==0,f"no run request after {why}")
+sim.regs.inputs[33]=0x0B03
 began = hand.t
 s = ch.enable()
 report(s.state == 1 and s.awake and 1.2e-3 <= hand.t - began <= 3e-3, f"enable(): RUN and awake after {(hand.t - began) * 1e3:.0f} ms of the board's time (the gate driver's wake-up is 1.2 ms)")
@@ -277,12 +283,12 @@ report.raises(ValueError, lambda: MotorParameters.from_json(p.to_json().replace(
 print("7. The bring-up self-test")
 hand, board, t, ch, sim = rig()
 steps = ch.self_test()
-report(len(steps) == 10 and all(ok for _, ok, _ in steps) and not any(f.data[0] in (0x80, 0x85) for f in t.sent),
+report(len(steps) == 11 and all(ok for _, ok, _ in steps) and not any(f.data[0] in (0x80, 0x85) for f in t.sent),
        f"a good board, not powered: {len(steps)} steps pass, and neither the control register nor the heartbeat was written (the bridge cannot have run)")
 report(sim.regs.reg[7] == 0 and sim.regs.reg[12] == 0 and sim.regs.reg[13] == 0, "registers 7, 12 and 13 are as they were")
 steps = ch.self_test(powered=True)
 names = [n for n, _, _ in steps]
-report(len(steps) == 15 and all(ok for _, ok, _ in steps), f"a good board, powered: {len(steps)} steps pass, the last five being: " + "; ".join(n.split(":")[0][:38] for n in names[10:]))
+report(len(steps) == 16 and all(ok for _, ok, _ in steps), f"a good board, powered: {len(steps)} steps pass, the last five being: " + "; ".join(n.split(":")[0][:38] for n in names[11:]))
 s = ch.status()
 report(s.state == 0 and not s.faults and sim.regs.run_req == 0 and ch._beat is None, "afterwards: OFF, no fault, no run request, heartbeat thread stopped")
 
@@ -335,14 +341,22 @@ def cli(*words):
 code, text = cli("status")
 report(code == 0 and "status 0x0120" in text and "state              OFF" in text and "bus 50.4 V" in text, "status: exit 0, the word, the state, the bus voltage")
 code, text = cli("registers")
-report(code == 0 and len(text.splitlines()) == 33, "registers: 33 lines")
+report(code == 0 and len(text.splitlines()) == 36, "registers: 36 lines")
 code, text = cli("selftest")
-report(code == 0 and "10 of 10 steps passed" in text, "selftest: exit 0, 10 of 10 (the powered steps are section 7's: they need the board's true 10 ms timeout, which real time on a busy machine cannot promise)")
+report(code == 0 and "11 of 11 steps passed" in text, "selftest: exit 0, 11 of 11 (the powered steps are section 7's: they need the board's true 10 ms timeout, which real time on a busy machine cannot promise)")
 board.channels[1].bus_volts = 20.0
 code, text = cli("selftest")
-report(code == 1 and "FAIL  the bus voltage" in text and "9 of 10 steps passed" in text, "selftest with a 20 V bus: exit 1, the failing step named")
+report(code == 1 and "FAIL  the bus voltage" in text and "10 of 11 steps passed" in text, "selftest with a 20 V bus: exit 1, the failing step named")
 board.channels[1].bus_volts = 50.4
 motor_file = os.path.join(folder, "cli.json")
+for args in (("torque","1","--seconds","0.01"),("identify","--current","1")):
+    model=board.channels[1]
+    model.fault_link=True
+    code,text=cli(*args)
+    report(code==1 and model.fault_link and not model.regs.run_req,
+           f"{args[0]} preserves a latched fault until a separate clear")
+    code,text=cli("clear")
+    report(code==0 and not model.fault_link and not model.regs.run_req, "explicit clear leaves the motor off")
 code, text = cli("identify", "--current", "10", "--save", motor_file, "--name", "bench")
 report(code == 0 and "42.3 mohm" in text and "pole pairs         7" in text and os.path.exists(motor_file), "identify --current 10 --save: exit 0, 42.3 mohm, 7 pole pairs, file written")
 code, text = cli("--channel", "2", "load", motor_file)

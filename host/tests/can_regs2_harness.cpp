@@ -32,7 +32,7 @@ static int step() {
 
 static bool set(const std::string &n, long v) {
 #define IN(x) if (n == #x) { d->x = v; return true; }
-    IN(status) IN(id) IN(iq) IN(angle) IN(speed) IN(position) IN(vbus)
+    IN(status) IN(id) IN(iq) IN(angle) IN(speed) IN(position) IN(vbus) IN(proof_word) IN(temp_board) IN(temp_motor)
     IN(ident_kff) IN(ident_pairs) IN(ident_offset) IN(ident_dir) IN(ident_kp) IN(ident_ki) IN(ident_dv) IN(ident_di)
     IN(ident_dvq) IN(ident_ds) IN(ident_tau) IN(ident_moved) IN(ident_flags)
     IN(ident_load) IN(ident_load_m) IN(ident_load_f)

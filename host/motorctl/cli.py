@@ -64,14 +64,35 @@ def build_parser():
 def _show(ch, out):
     for line in ch.status().lines():
         print(line, file=out)
+    startup = ch.startup()
+    print(f"  startup 0x{startup.raw:04X}  {startup.message}", file=out)
+    print(f"  thermistor codes  board {ch.read(34)}  motor {ch.read(35)}", file=out)
     m = ch.measurements()
     print(f"  bus {m['bus_volts']:.1f} V   id {m['id_a']:+.2f} A   iq {m['iq_a']:+.2f} A   speed {m['speed_rpm']:+.0f} rpm   "
           f"position {m['position_turns_mod_8']:+.3f} turns (wraps every 8)", file=out)
 
 
+def _prepare_start(ch):
+    # Never clear a fault as part of requesting motion. Remove a stale
+    # run request before starting the periodic heartbeat. Check writes
+    # before enabling, including after speed and position control.
+    if ch.status().state != 0:
+        raise TransportError("start requires an idle channel")
+    ch.stop()
+    proof = ch.startup()
+    if not proof.ready_at_rest:
+        raise TransportError(proof.message)
+    faults = ch.status().faults
+    if faults:
+        raise TransportError(f"inspect and clear faults separately: {', '.join(faults)}")
+    ch.write_checked(1, 0)
+    ch.write_checked(2, 0)
+    ch.write_checked(6, ch.read(6) & ~0x0c)
+
+
 def _run_for(ch, seconds, out, set_target):
+    _prepare_start(ch)
     with ch.heartbeat_running():
-        ch.clear_faults()
         ch.enable()
         try:
             set_target()
@@ -120,8 +141,8 @@ def main(argv=None, out=None, transport=None):
                 print(line, file=out)
         elif c == "identify":
             print("Finding out the motor. It will turn.", file=out)
+            _prepare_start(ch)
             with ch.heartbeat_running():
-                ch.clear_faults()
                 result = ch.identify(args.current)
             for line in result.lines():
                 print(line, file=out)

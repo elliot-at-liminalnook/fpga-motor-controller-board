@@ -199,11 +199,17 @@ class Channel:
     def status(self):
         return R.decode_status(self.read(8))
 
+    def startup(self):
+        return R.Startup(self.read(33))
+
     def enable(self, wait=0.05):
         """Ask the bridge to run and wait until the board says it is (state RUN, gate driver awake).
         Raises if a fault is standing or it does not come up. A heartbeat must already be running."""
         self._check_beat()
         s = self.status()
+        proof = self.startup()
+        if not proof.passed or (s.state != 1 and not proof.ready_at_rest):
+            raise TransportError(f"channel {self.channel} startup 0x{proof.raw:04x}: {proof.message}")
         if s.faults:
             raise TransportError(f"channel {self.channel} will not run: {', '.join(s.faults)} (clear_faults() first)")
         if not s.adc_ready:
@@ -243,7 +249,19 @@ class Channel:
         which this command does not reset)."""
         self.stop()
         self.wait_off(wait)
+        proof = self.startup()
+        if proof.stage == 6:
+            # This command requests another diagnostic only. Never send a
+            # second clear automatically after an unsuccessful proof.
+            self.write(0, 2)
+            raise TransportError(f"channel {self.channel} failed startup ({proof.message}). "
+                                 "Retest requested. Inspect the cause before a separate manual clear.")
+        if proof.stage != 5 or (proof.raw & 0x101) != 0x101 or proof.raw & 0xF01C:
+            raise TransportError(f"channel {self.channel} cannot clear yet: {proof.message}")
         self.write(0, 2)
+        proof = self.startup()
+        if not proof.ready_at_rest:
+            raise TransportError(f"channel {self.channel} still inhibited: {proof.message}")
         s = self.status()
         if s.faults:
             raise TransportError(f"channel {self.channel} still shows {', '.join(s.faults)} after a clear")
@@ -451,6 +469,8 @@ class Channel:
             step("registers 7, 12 and 13 keep what is written, and are put back", kept, "kept" if kept else "A WRITE DID NOT HOLD")
         else:
             step("registers 7, 12 and 13 keep what is written", False, "not tried: the channel is not in torque mode")
+        proof = self.startup()
+        step("startup test, manual clear and stationary check", proof.ready_at_rest, proof.message)
         volts = R.vbus_code_to_volts(self.read(28))
         step(f"the bus voltage reads between {bus_volts[0]:.0f} and {bus_volts[1]:.0f} V", bus_volts[0] <= volts <= bus_volts[1], f"{volts:.1f} V")
         lim = R.q15_to_amps(self.read(32))

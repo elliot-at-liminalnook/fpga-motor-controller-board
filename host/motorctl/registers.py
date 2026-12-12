@@ -73,6 +73,9 @@ REGISTERS = {r.address: r for r in [
     _R(30, "batt_max", "rw", True, "Q15 of 165 A", "battery current limit, drawing (0 = none)"),
     _R(31, "regen_max", "rw", True, "Q15 of 165 A", "battery current limit, charging (0 = none)"),
     _R(32, "i_max", "rw", True, "Q15 of 165 A", "the most current in the windings (60 A after reset)"),
+    _R(33, "startup", "r", False, "bits", "latch test, manual clear and rest status"),
+    _R(34, "board_ntc", "r", False, "converter code", "board thermistor, 12 bits"),
+    _R(35, "motor_ntc", "r", False, "converter code", "motor thermistor, 12 bits"),
 ]}
 BY_NAME = {r.name: r for r in REGISTERS.values()}
 # what each writable register holds after reset (can_regs2.v, "if (rst)")
@@ -231,3 +234,56 @@ def encode_status(state=0, run=None, fault_over=False, fault_link=False, driver_
     bits = [run, fault_over, fault_link, driver_ok, fault_sense, tripped, adc_ready, awake, multiplier_bad,
             fault_drv, fault_brake, fault_still, z_seen, stop_fault]
     return (state & 3) | sum(int(bool(v)) << (i + 2) for i, v in enumerate(bits))
+
+
+@dataclass(frozen=True)
+class Startup:
+    """Register 33, as packed by trip_proof in dual_top.v."""
+    raw: int
+
+    @property
+    def stage(self):
+        return (self.raw >> 9) & 7
+
+    @property
+    def failure(self):
+        return self.raw >> 12
+
+    @property
+    def passed(self):
+        # Ignore the intermediate scan mask, which clears every fourth sample.
+        return self.stage == 5 and self.failure == 0 and (self.raw & 0x1e) == 2
+
+    @property
+    def ready_at_rest(self):
+        return self.passed and (self.raw & 0x101) == 0x101
+
+    @property
+    def message(self):
+        if self.failure:
+            return {
+                1: "initial latch clear or readback failed",
+                2: "no acknowledgement of the reference test",
+                3: "trip did not set or monitor did not go low",
+                4: "latch did not release cleanly",
+                5: "test pins did not return to analog input",
+                6: "references, latch or stationary readings failed after recovery",
+                7: "hardware trip, stale diagnostics or unexpected test output",
+                8: "reference outside its allowed band",
+                9: "board temperature input or latch monitor invalid",
+                10: "motor temperature input invalid",
+                11: "start requested before manual clear or before rest was confirmed",
+                12: "test interrupted by motion, command, missing samples or supply change",
+            }.get(self.failure, "invalid startup state")
+        if self.stage != 5:
+            return ("waiting for a stationary motor, valid sensors and supply",
+                    "checking initial latch clear", "testing trip response",
+                    "waiting for references to recover", "checking latch release",
+                    "ready", "test failed", "invalid startup state")[self.stage]
+        if self.raw & 0x1c:
+            return "trip or test signal still active"
+        if not self.passed:
+            return "test complete, waiting for manual clear"
+        if not self.ready_at_rest:
+            return "waiting for a fresh stationary check"
+        return "test passed, manually cleared and stationary"

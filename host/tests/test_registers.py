@@ -110,6 +110,9 @@ READS = [
     (29, "1D 06 4C", P.signed16, 1612, 0, "feed-forward"),
     (30, "1E 17 46", R.q15_to_amps, 30.0, 0.003, "battery draw limit: 5958 -> 30.0009 A"),
     (31, "1F 07 C2", R.q15_to_amps, 10.0, 0.003, "battery charge limit"),
+    (33, "21 0B 03", int, 0x0B03, 0, "startup passed and stationary"),
+    (34, "22 08 00", int, 2048, 0, "board thermistor code"),
+    (35, "23 07 D0", int, 2000, 0, "motor thermistor code"),
     (32, "20 2E 8C", R.q15_to_amps, 60.0, 0.003, "winding limit: 11916 -> 60.002 A"),
 ]
 bad = []
@@ -126,7 +129,7 @@ for address, reply, convert, figure, tol, what in READS:
         if (value != figure) if tol is None else not near(value, figure, tol):
             bad.append(f"{what}: {value!r}, by hand {figure!r}")
 report(not bad, f"{len(READS)} reads on both channels: question bytes 'address 00 00', replies (0x101, 0x111) decoded to the hand-worked figures" + "".join("\n        " + b for b in bad))
-report({a for a, *_ in READS} == set(range(33)) == set(R.REGISTERS), "the table reads every register, 0 to 32")
+report({a for a, *_ in READS} == set(range(36)) == set(R.REGISTERS), "the table reads every register, 0 to 35")
 report(P.parse_reply(P.Frame(0x100, H("08 03 25"))) is None and P.parse_reply(P.Frame(0x101, H("08 03"))) is None
        and P.parse_reply(P.Frame(0x101, H("88 03 25"))) is None and P.parse_reply(P.Frame(0x121, H("08 03 25"))) is None,
        "not taken for a reply: a command's identifier, two bytes, the write bit set, another node's identifier")
@@ -243,7 +246,7 @@ report("i_max <= 16'sd11916" in text and "pairs <= 6'd7" in text, "reset values:
 report("pairs <= value[5:0]" in text and "offset <= value[12:0]" in text and "dir <= value[0]" in text
        and (R.REGISTERS[18].mask, R.REGISTERS[19].mask, R.REGISTERS[20].mask) == (0x3F, 0x1FFF, 1), "the bits a write keeps: 6 of pole pairs, 13 of the offset, 1 of the direction")
 core = (ROOT / "fpga/dual/rtl/channel_core.v").read_text()
-report("assign status = {stop_fault, z_seen, fault_still, fault_brake, fault_drv, !mul_ok, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};" in core,
+report("assign status = {stop_fault, z_seen, fault_still || encoder_bad, fault_brake, fault_drv, !mul_ok, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};" in core,
        "channel_core.v's status line is still the one the library decodes")
 report("parameter TIMEOUT = 200" in core and "parameter WAKE = 24" in core and R.HEARTBEAT_PERIODS == 200, "heartbeat timeout 200 PWM periods (10 ms), gate driver wake 24 (1.2 ms)")
 top = (ROOT / "fpga/dual/rtl/dual_top.v").read_text()
