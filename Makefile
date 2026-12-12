@@ -6,6 +6,7 @@ check:
 	@for s in $(filter-out fpga/dual/tests/test_build_pins.py,$(wildcard fpga/dual/tests/test_*.py)); do echo "== $$s"; python3 $$s; rc=$$?; \
 	  if [ $$rc -eq 2 ]; then echo "FAIL: $$s was NOT RUN (Verilator or a file it needs is missing; it says which). Not run is not a pass."; exit 1; \
 	  elif [ $$rc -ne 0 ]; then exit 1; fi; done
+	@echo "== board/dual/bringup_check.py"; python3 board/dual/bringup_check.py || exit 1
 	@echo "== board/dual/test_power_entry.py"; python3 board/dual/test_power_entry.py || exit 1
 	@echo "== board/dual/fields/test_dc.py"; python3 board/dual/fields/test_dc.py || exit 1
 	@for s in board/dual/fields/test_magnetic.py board/dual/fields/test_eddy.py board/dual/fields/test_coupling.py board/dual/fields/process.py board/dual/fields/test_spatial.py; do echo "== $$s"; python3 $$s || exit 1; done

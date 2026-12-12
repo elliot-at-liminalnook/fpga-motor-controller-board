@@ -420,13 +420,6 @@ TRIP_NET = pins_by_name(find("trip comparators 1", "trip1", lib="channel:LM339LV
 T_TRIP_US, PEAK14 = lesson(L14, r"every gate off ([\d.]+) µs after 80 A; peak (\d+) A", 2)
 RISE14 = lesson(L14, r"climbs at (\d+) A/µs")
 MOTOR_R, MOTOR_L, MOTOR_ITEST = lesson(L16, r"5065 outrunner, 270 rpm/V \| (\d+) mΩ \| (\d+) µH \| \d+ \| [\d.]+ \| (\d+) A", 3)
-R_STALL = lesson(L15, r"I² x ([\d.]+) mΩ")
-OVERSHOOT = V_BENCH / (2 * MOTOR_L * 1e-6) * T_TRIP_US * 1e-6
-I_TEST_ASK = round_up(1.5 * TEST_NOM, 1.0)
-I_CAL = math.floor(TEST_LO / 2)
-P_STALL = 1.5 * TEST_HI ** 2 * R_STALL / 1e3
-I_LIMIT_6 = round_up(2 * (P_STALL / V_BENCH * 1e3 + bus_ma(V_BENCH, I33_ALL, I5_MODULE, True)), 500.0)
-DIODE_W = FET_DIODE_V[1] * TEST_HI
 MOT_BELOW = FET_DIODE_V[1]
 report(-MOT_BELOW > INA_CM[0] and -MOT_BELOW * K_BUS > ADC_PIN_LEAST,
        f"static trip test: the motor pad sits up to {MOT_BELOW} V below ground (the MOSFET's diode, FET p5). The amplifier allows {INA_CM[0]:.0f} V (INA240 p4); the "
@@ -501,12 +494,28 @@ J_ROTOR = 1e-4 if "1e-4 kg m²" in (text_of(L04) or "") else float("nan")
 report(J_ROTOR == J_ROTOR, "lesson 04 on this board still names the rotor's inertia, 1e-4 kg m² (lesson 14's assumption)")
 E_TO_TRIP = 0.5 * C_BUS * (OV_LO ** 2 - V_BENCH ** 2)
 RPM_SAFE = math.floor(math.sqrt(2 * E_TO_TRIP / J_ROTOR) * 60 / (2 * math.pi) / 100) * 100
-TOP_RPM = lesson(L15, r"Top speed, almost no load \| ([\d,]+) rpm")
-RPM_BENCH_TOP = TOP_RPM * V_BENCH / E["battery_V"]
-HELD_A = lesson(L15, r"each channel holds \*\*(\d+) A")
-STANDSTILL_A = lesson(L15, r"60 A in the motor takes under (\d+) A from the battery")
-REGEN_A = lesson(L15, r"returns up to (\d+) A")
-FRAME_C = lesson(L15, r"60 A for as long as wanted with the frame at (\d+) °C")
+# Numbers shared with the production guard and the injected fault study.
+def rtl_num(pattern):
+    match=re.search(pattern,top)
+    if not match:
+        raise ValueError(f"missing guard constant {pattern}")
+    return int(match[1])
+
+BURST_S=rtl_num(r"BURST=21'd(\d+)")/F_PWM
+REST_S=rtl_num(r"RECOVERY=21'd(\d+)")/F_PWM
+WARM=rtl_num(r"warm = temp_board < (\d+)")
+COOL=rtl_num(r"cool = temp_board >= (\d+)")
+BASE_CAP=REG.q15_to_amps(rtl_num(r"ceiling = boost .* : 16'sd(\d+)"))
+PACK_BASE=REG.q15_to_amps(rtl_num(r"cap = allowed .* : 16'd(\d+)"))
+PACK_TOP=REG.q15_to_amps(rtl_num(r"cap = allowed . 16'd(\d+)"))
+PROOF_LOW=rtl_num(r"wire references = .* b >= (\d+)")
+SCALED=round(4096*oc_ratios(1,test_extra(1,R_TEST))[0])
+report(SCALED<PROOF_LOW and "|| !permitted" in top,
+       f"scaled divider {SCALED} cannot meet startup minimum {PROOF_LOW}, enabling prohibited")
+report(0<BURST_S<=.99 and REST_S>=58 and WARM>=1280 and COOL>WARM and BASE_CAP<=30.1,
+       "warm gate, cooldown and burst consistent with the post-layout review")
+report("status[4] || regen_max[15] ? 16'd0 : regen_max" in top and ".pack_limited(1'b1)" in top,
+       "stale link revokes charge, pack limiter enabled")
 IMAX_RESET = REG.q15_to_amps(REG.I_MAX_RESET_RAW)
 IDENT_S = lesson(L16, r"It takes about ([\d.]+) s")
 TOL16 = lesson(L16, r"Tolerances: R (\d+) %, L (\d+) %, pole pairs exact, direction exact, angle (\d+) electrical degrees, back-EMF constant (\d+) %", 4)
@@ -559,7 +568,7 @@ B["settings"] = table(["Setting", "Value", "Where it comes from"], [
     ["Energy in the bus capacitors at that voltage", f"{joules(V_BENCH):.2f} J", f"½ C V², C = {C_BUS * 1e3:.2f} mF ({C_BULK * 1e3:.1f} mF of bulk capacitors and {C_CER * 1e6:.0f} µF of ceramic ones at their printed value, counted from `circuit.py`)"],
     ["Current limit, stage 2 (no module)", f"{I_LIMIT_2:.0f} mA", f"three times what the board's {P_BARE:.1f} W at most takes at {BK12_VIN_LEAST:.0f} V, the 12 V regulator's least input (LM5164 p1), rounded up to 50 mA. Lower and the supply may stick in its limit while the rails start"],
     ["Current limit, stages 4 and 5 (module fitted)", f"{I_LIMIT_4:.0f} mA", "the same rule with the module's allowances added (`circuit.py`, LOADS)"],
-    ["Current limit, stages 6 and 7 (current in a motor)", f"{I_LIMIT_6 / 1e3:.1f} A", f"twice (the board with both drivers awake, and 1.5 × I² × {R_STALL:g} mΩ at the scaled trip's highest {TEST_HI:.1f} A), rounded up to 0.5 A. {R_STALL:g} mΩ is lesson 15's motor and board; another motor changes it"],
+    ["Stages 6 and 7", "HOLD", "qualify energy, current limits and independent interruption before proceeding"],
     ["Cable-side supply", f"5 V, limit {I_LIMIT_FAR:.0f} mA", f"twice the most the cable side draws, {I_FAR_MOST:.1f} mA (see stage 3)"],
     ["\"Discharged\"", f"under {V_SAFE:.0f} V", f"this procedure's choice: {joules(V_SAFE) * 1e3:.1f} mJ left"],
 ])
@@ -584,14 +593,14 @@ B["hazards"] = table(["Hazard", "The number", "Source"], [
      "lesson 12 on this board (`sim/12_power_on/DUAL.md`); `circuit.py` REQUIRED_OFF_BOARD"],
     ["Treat the supply as unable to receive charge. Calculate the worst case with both brake loads open. Require qualified external loads and cutoffs before rotation.",
      f"from {V_BENCH:.0f} V the capacitors take {E_TO_TRIP:.2f} J before the over-voltage trip's lowest level, {OV_LO:.1f} V. A rotor of 1e-4 kg m² (lesson 14's assumption) holds that much at {RPM_SAFE:,} rpm; "
-     f"the same motor can reach about {round(RPM_BENCH_TOP, -2):,.0f} rpm on {V_BENCH:.0f} V. The trip then switches the bridge off at {OV_LO:.1f} to {OV_HI:.1f} V and the bus STAYS there (see the first row). "
-     f"With a bridge off, a motor turned fast enough charges the bus by itself: the FPGA must keep the motor's own voltage, wire to wire, under {BEMF_MOST:.0f} V",
-     "lessons 04 and 13 on this board; lesson 15 (top speed, scaled by the voltage); `circuit.py` FPGA_MUST and its over-voltage divider"],
+     f"the trip switches the bridge off at {OV_LO:.1f} to {OV_HI:.1f} V. The bus can stay charged or rise further. "
+     f"An externally driven rotor can charge it through the diodes. Keep line peak below {BEMF_MOST:.0f} V and verify the independent speed limit",
+     "Energy comparison only. See BATTERY.md and BRAKING.md"],
     ["No board fuse. A battery requires the qualified harness",
      f"Use current limiting on the bench. The candidate external {E['fuse_part']} is rated {E['fuse_A']:.0f} A. Require verified clearing for prospective faults up to {BATT_FUSE:.0f} A.",
      "BATTERY.md, Mersen battery fuse data p2, lesson 24"],
     ["Loss of gate driver configuration", drv_line, "lessons 02 and 08 on this board (`DUAL.md` in each); IPB027N10N5 p4"],
-    ["The bulk capacitors' ripple rating", f"checked for about {HELD_CAPS:.0f} A held in both motors at once, not the {IMAX_RESET:.0f} A the FPGA allows after reset", "`circuit.py` FPGA_MUST (lesson 09 on this board)"],
+    ["Bulk capacitor ripple", f"{HELD_CAPS:.0f} A simultaneous winding target. Verify carrier interleave and capacitor temperatures before any increase", "lesson 09, COOLING.md"],
     ["The module can be plugged in turned half a turn", "5 V lands on other pins. Nothing electrical stops it", "`circuit.py`, block 2, NOT COVERED (a); OPEN"],
     ["The power-up state of the two trip latches is not defined", "TRIP may read high or low until the FPGA has clocked TRIP_RESET once", f"`circuit.py`: {ref(LATCH[1])}, {ref(LATCH[2])} have no power-on reset drawn. No reference: read from the circuit, not from a lesson"],
     ["The oscilloscope's ground clip is earth", f"clip it to the board's ground only. On a phase node it shorts up to {OV_HI:.1f} V through the scope; on the cable side it joins the two sides the isolator keeps apart", "`circuit.py`, block 7 (the isolator)"],
@@ -599,14 +608,14 @@ B["hazards"] = table(["Hazard", "The number", "Source"], [
 
 # ---- equipment
 B["equipment"] = table(["What", "It must do", "Why (the design's figure)"], [
-    ["Bench supply 1, floating, with an adjustable current limit and an output switch", f"{V_BENCH:.0f} V at {I_LIMIT_6 / 1e3:.1f} A for stages 2 to 7; a limit that can be set to {I_LIMIT_2:.0f} mA", "the settings table"],
-    ["Bench supply 2, floating", f"5 V at {I_LIMIT_FAR:.0f} mA for the cable side; in stage 6, {round_up(TEST_HI, 1):.0f} A at a volt or two for the static trip test", f"the cable side is powered from the cable (`circuit.py`, block 7); the scaled trip is at {TEST_LO:.1f} to {TEST_HI:.1f} A"],
+    ["Bench supply 1, floating, with an adjustable current limit and an output switch", f"{V_BENCH:.0f} V for stages 2 to 5; a limit that can be set to {I_LIMIT_2:.0f} mA", "the settings table"],
+    ["Bench supply 2, floating", f"5 V at {I_LIMIT_FAR:.0f} mA for the cable side", "maintain isolation"],
     ["Multimeter", f"volts to 3 digits after the point on the 3.3 V rail; ohms up to {kohm(DRV_GATE_HOLD)}", f"the 3.3 V rail's band is {V33_LO:.3f} to {V33_HI:.3f} V"],
     ["Oscilloscope with matched differential probes", f"resolve {EDGE_NS:.1f} ns edges and {T_DEAD * 1e9:.0f} ns command gaps. Confirm common-mode range, transient voltage rating, bandwidth and rejection at edge frequencies", "lesson 02 reset transient screen and FPGA timing"],
-    ["Current probe or clamp, DC", f"{round_up(TEST_HI, 1):.0f} A for stage 6; {E['fuse_A']:.0f} A for stage 8", "the trip levels"],
+    ["Current probes", "independent DC and transient measurements", "select range after fixture review"],
     ["CAN FD adapter that Linux shows as a network device, with the cable's 5 V and stop wire brought out", f"identifier 0x{CAN_ID:03X} (motor 1) and 0x{CAN_ID + 16:03X} (motor 2)", "`dual_top.v` (CAN_ID, a placeholder); `host/motorctl` (python-can, untested on hardware)"],
     ["A programmer for the module's four programming pins", "NOT CHOSEN" if not LOADER_CHOSEN else "see fpga/dual/README.md", "`fpga/dual/README.md`, \"Loading\""],
-    [f"Two resistors of {R_TEST / 1e3:g} kΩ, 1 %", f"soldered across {ref(OC_PARTS[1][1])} and {ref(OC_PARTS[2][1])} for stage 6", f"brings the hardware trip from {TRIP_NOM:.1f} A to {TEST_NOM:.1f} A"],
+    ["Low-energy fault fixture", "independent inhibition and diagnostic observation", "qualification pending"],
     ["A discharge resistor on insulated leads", f"about 100 Ω: the bus then falls to 37 % every {100 * C_BUS:.2f} s", f"takes {joules(OV_HI):.2f} J at the very most. Its power rating: no reference, a bench tool"],
     ["The motor, free to turn, and a way to clamp its rotor", "for stages 6 to 8", "lessons 15 and 16"],
     ["For stage 8 only, qualified pack harness and two brake assemblies", f"External {E['fuse_A']} A battery fuse, {E['precharge_ohm']} Ω ±5% monitored precharge, independent pack isolation and welded switch detection", "BATTERY.md and BRAKING.md. No pack test before qualification"],
@@ -666,7 +675,7 @@ B["stage2"] = table(["#", "Measure", "Expect", "Band", "Source"], [
     ["2.9", f"trip thresholds ({ref(OC_PARTS[1][0])}/{ref(OC_PARTS[1][1])}/{ref(OC_PARTS[1][2])} and {ref(OC_PARTS[2][0])}/{ref(OC_PARTS[2][1])}/{ref(OC_PARTS[2][2])})", f"{hi_s * V33:.3f} V and {lo_s * V33:.3f} V", f"{hi_s:.4f} and {lo_s:.4f} of the measured 3.3 V rail, within {(band(lambda s: oc_ratios(1, (), s)[0], OC_PARTS[1])[2] / hi_s - 1) * 100:.1f} % and {(band(lambda s: oc_ratios(1, (), s)[1], OC_PARTS[1])[2] / lo_s - 1) * 100:.1f} %", f"which is ±{TRIP_NOM:.1f} A ({TRIP_LO:.1f} to {TRIP_HI:.1f} A over every tolerance: the rail, the resistors, the shunt, the amplifier, the comparator). From your own readings: (upper − lower) / 2 × {A_PER_V:.0f} A for each volt"],
     ["2.10", "the six current amplifiers' outputs, no current", f"{V33 / 2:.3f} V", f"half the measured rail, within {(INA_MID_ERR * V33 / 2 + INA_OFFSET_V * INA_GAIN) * 1e3:.1f} mV", "INA240 p5: reference divider accuracy and offset"],
     ["2.11", f"over-voltage reference ({OV_REFNET.replace('M1_', '')}) on each channel", f"{solve({'+3V3': V33, 'GND': 0.0})[0][OV_REFNET]:.3f} V", f"which trips at {OV_NOM:.1f} V on the bus ({OV_LO:.1f} to {OV_HI:.1f} V)", "the over-voltage divider and reference in `circuit.py`"],
-    ["2.12", "MOSFET temperature reading (TEMP_FET)", f"{V33 * rl / (ru + rl):.2f} V at 25 °C", "lower when warm. No band: `circuit.py` names no thermistor part, so its curve is not known", f"{ref(r_on('+3V3', 'M1_TEMP_FET'))} with the thermistor"],
+    ["2.12", "MOSFET temperature reading (TEMP_FET)", f"{V33 * rl / (ru + rl):.2f} V at 25 °C", "lower when warm. B57330V2103F260, verify curve and lag at the actual location per COOLING.md", f"{ref(r_on('+3V3', 'M1_TEMP_FET'))} with the thermistor"],
     ["2.13", "each driver's DVDD and VGLS pins", "about 0 V", "the driver is asleep: both supplies are off", "DRV8353 p53, sleep mode"],
     ["2.14", "six motor pads, motors disconnected", "A biased above ground on both bridges, B and C near ground", "A near ground or any pad near the bus. Investigate before enable.", "Measure each unpowered bridge first. Verify all three readings again with each stationary motor attached and gate drives disabled. See simulation 30."],
     ["2.15", "driver VIN at both CIN capacitors", f"{V12:.2f} V", f"{V12_LO:.2f} to {V12_HI:.2f} V, stop if unloaded +12 V droops or overheats", "DRV8353 pp8–11 and 21, pin 43, RT/SD grounded"],
@@ -731,16 +740,16 @@ B["stage5"] = table(["#", "Probe", "Expect", "Band", "Source"], [
     ["5.11", "nFAULT of each driver", "high", "", "a low means the driver reports a fault: read status"],
 ])
 
-# ---- stage 6: the hardware trip, scaled
+# ---- stage 6: nominal references and rejected divider fixture
 B["stage6"] = table(["#", "Step", "Expect", "Band", "Source"], [
-    ["6.1", f"fit {R_TEST / 1e3:g} kΩ across {ref(OC_PARTS[1][1])} (motor 1) and {ref(OC_PARTS[2][1])} (motor 2); power up; measure the two thresholds", f"{oc_ratios(1, test_extra(1, R_TEST))[0] * V33:.3f} V and {oc_ratios(1, test_extra(1, R_TEST))[1] * V33:.3f} V", f"the trip is now at ±{TEST_NOM:.1f} A ({TEST_LO:.1f} to {TEST_HI:.1f} A: the band is wide because the two thresholds are now close together). From your own readings: (upper − lower) / 2 × {A_PER_V:.0f} A for each volt", "the solver and the hand sum in this script"],
-    ["6.2", f"static test, negative side: supply 2 with + on a motor pad and − on the bus, current raised slowly from 0", f"TRIP goes high between {TEST_LO:.1f} and {TEST_HI:.1f} A and STAYS high when the current is taken away", f"up to {DIODE_W:.0f} W in the MOSFET's diode while it flows: seconds, not minutes", f"current runs motor pad → shunt → high-side diode → bus; {FET_DIODE_V[1]} V at most (IPB027N10N5 p5)"],
-    ["6.3", "static test, positive side: supply 2 with + on the board's ground and − on a motor pad", "the same, through the upper threshold", f"the motor pad sits up to {MOT_BELOW} V below ground, inside what the amplifier ({INA_CM[0]:.0f} V) allows", "INA240 p4; ADS7038 p4"],
-    ["6.4", "`clear` from the host", "TRIP low again", "", "the latch is clocked by TRIP_RESET"],
-    ["6.5", f"motor connected, rotor free: `torque {I_CAL} --seconds 1`", f"{I_CAL} A in the clamp and in register 10; the rotor swings to one place and holds", f"under half the scaled trip's lowest; reading within {(T_SHUNT + INA_GAIN_ERR + (V33 / 3.3 - 1)) * 100:.1f} % and one converter step", "shunt 1 %, INA240 p5, and the rail being 3.318 V where the FPGA's scale takes 3.3 V"],
-    ["6.6", f"`torque {I_TEST_ASK:.0f} --seconds 1`: more than the scaled trip's highest", f"status: tripped. Every gate off about {T_TRIP_US} µs after the level is passed; the current peaks about {OVERSHOOT:.1f} A above it", f"{V_BENCH:.0f} V over two windings of {MOTOR_L:.0f} µH for {T_TRIP_US} µs; another motor: bus / (2 L) × {T_TRIP_US} µs", f"lesson 14 ({T_TRIP_US} µs); the trip's own filter is {TRIP_FILTER_US[1]:.1f} µs ({TRIP_NET}), fixed"],
-    ["6.7", "the FPGA's own limits during 6.6", f"did NOT act: its over-current fault is at {SOFT_TRIP_A:.0f} A for {SOFT_TRIP_N} periods and register 32 at {IMAX_RESET:.0f} A", "so what stopped the bridge was the board", "`safety.v` I_TRIP, TRIP_N; `registers.py`"],
-    ["6.8", "low-side drain to source and high-side drain to source with differential probes", "record turn-off peaks at each low-energy step", f"stop for unexplained ringing or any loss of margin below {FET_VDS:.0f} V. Require independent review before increasing energy", "sim/02_gate_drive/extracted.py, geometry-specific R and L"],
+    ["6.1", "Nominal references with bridges inhibited", "measure both channels against row 2.9", "include polarity, tolerances and sensor offset", "TRIP.md"],
+    ["6.2", "Rejected scaled divider, calculation only", f"{R_TEST / 1e3:g} kΩ across {ref(OC_PARTS[1][1])} or {ref(OC_PARTS[2][1])} predicts code {SCALED}", f"below proof minimum {PROOF_LOW}. No RUN or bypass permitted", "trip_proof and resistor solver"],
+    ["6.3", "Disabled bridge self-test, independently monitor each path", "both references restored and trip observed before clear", "reject missing stimulus, stale conversion, partial response or latch mismatch", "TRIP.md"],
+    ["6.4", "Independent low-energy fault fixture required", "prove each polarity, shunt, comparator, veto, latch and manual restart separately", "fixture design and limits pending. No motor current until qualified", "TRIP.md"],
+    ["6.5", "First current after fixture approval only", "use nominal hardware, verify direction, offset, all phase readings and trip reporting", "separate current clamp and independent cutoff required", "hardware verification open"],
+    ["6.6", "Recorded short simulation only, never a test stimulus", f"{T_TRIP_US} µs from threshold to gates off and {PEAK14:.0f} A peak", "unresolved turn-off overvoltage blocks powered tests", "lesson 14, switching study"],
+    ["6.7", "Independent software check", f"{SOFT_TRIP_A:.0f} A for {SOFT_TRIP_N} periods", "cannot substitute for hardware veto", "safety.v"],
+    ["6.8", "High and low side differential waveforms", "check both polarities, off-state gate voltage, simultaneous conduction and drain stress", "require reviewed margin including measurement uncertainty", "DRV8353.md"],
 ])
 
 # ---- stage 7 and 8
@@ -749,29 +758,30 @@ B["stage7"] = table(["Figure", "Tolerance against the motor's data sheet", "Sour
     ["pole pairs, sensor direction", "exact", "lesson 16"], ["sensor offset", f"{TOL16[2]:.0f} electrical degrees", "lesson 16"],
     ["back-EMF constant", f"{TOL16[3]:.0f} %", "lesson 16"], ["current afterwards", f"{TOL16_I:.0f} %", "lesson 16"],
     ["time taken", f"about {IDENT_S} s", "lesson 16"],
-    ["test current", f"{I_CAL} A while the test resistors are fitted (lesson 16 used {MOTOR_ITEST:.0f} A for its first motor)", "under half the scaled trip's lowest"],
-]) + f"\n\n    cd host\n    python3 -m motorctl --interface socketcan --bus can0 --channel 1 identify --current {I_CAL} --save motor1.json"
+    ["test current", "unassigned for hardware", f"{MOTOR_ITEST:.0f} A in lesson 16 is a simulation input only"],
+])
 B["stage8"] = table(["#", "Limit", "Figure", "Source"], [
     ["8.1", "hardware trip, test resistors removed, thresholds measured again", f"±{TRIP_NOM:.1f} A ({TRIP_LO:.1f} to {TRIP_HI:.1f} A)", "row 2.9"],
-    ["8.2", "winding current (register 32)", f"{IMAX_RESET:.0f} A after reset; the most that held in simulation was {HELD_A:.0f} A with the rotor clamped", "lesson 15; `registers.py`"],
+    ["8.2", "winding current", f"register 32 requests {IMAX_RESET:.0f} A after reset. Register 37 initially caps it at {BASE_CAP:.0f} A", "thermal_guard"],
     ["8.3", "PWM before driver readback", "prohibited, including after a trip", "Stage 5 and DRV8353.md"],
-    ["8.4", "current held in both motors at once", f"about {HELD_CAPS:.0f} A", "`circuit.py` FPGA_MUST: the bulk capacitors' ripple rating"],
-    ["8.5", "battery current, drawing (register 30)", f"combined under {E['bus_cont_A']:.0f} A sustained and {E['bus_peak_A']:.0f} A transient; one channel at 60 A at its corner takes {E['corner_one_A']:.0f} A, two take {E['corner_both_A']:.0f} A", "`circuit.py` ENTRY (lesson 15)"],
-    ["8.6", "battery current, charging (register 31)", f"0 after reset, which is NO limit. Braking at 60 A from top speed returns up to {REGEN_A:.0f} A", "lesson 15; `registers.py`"],
-    ["8.7", "over-voltage trip", f"{OV_NOM:.1f} V ({OV_LO:.1f} to {OV_HI:.1f} V). To test it the supply must reach {OV_HI:.1f} V; the bus is then left charged", "row 2.11"],
-    ["8.8", "at a standstill", f"60 A in the motor takes under {STANDSTILL_A:.0f} A from the battery", "lesson 15"],
-    ["8.9", "heat", f"60 A for as long as wanted only with the frame at {FRAME_C:.0f} °C; {HELD_A:.0f} A is a short-term figure with no time worked out", "lesson 15, quoting lesson 06"],
+    ["8.4", "simultaneous winding load", f"{HELD_CAPS:.0f} A per motor design target only", "verify current vector, interleave and cooling"],
+    ["8.5", "combined battery draw", f"software estimates {PACK_BASE:.0f} A sustained and {PACK_TOP:.0f} A transient, split for simultaneous use", "soft targets only, BATTERY.md"],
+    ["8.6", "battery return, register 31", "zero permission at reset and on stale link. Residual current remains possible", "verify independent reverse blocking, braking and pack disconnect"],
+    ["8.7", "overvoltage", f"predicted {OV_NOM:.1f} V ({OV_LO:.1f} to {OV_HI:.1f} V)", "review divider and fixture response with bridges inhibited"],
+    ["8.8", "load holding", "verify independent support with lost feedback, communication and power", "test each failure separately with a restrained load"],
+    ["8.9", "thermal interlock", f"up to {BURST_S:.2f} s, recover at least {REST_S:.0f} s. Below code {WARM} derate, both codes at least {COOL} for recovery", "COOLING.md. All current ratings on hold"],
 ])
 
 # ---- what blocks a stage today
 blocked = [
     ["All powered stages", "Hold for independent electrical review, qualified tooling and owner authorization. No fabrication release.", "REV-A-PLAN.md"],
+    ["Stage 6 onward", "No energization with a changed divider. Qualify an independent, inhibited test fixture first", "TRIP.md"],
     ["Stage 5 onward", "Verify both trip latches, gate blanking, readback, off-state immunity and turn-off voltage on a protected low-energy fixture before proceeding", "fpga/dual/DRV8353.md"],
     ["Stages 7 and 8", "Use independent mechanical restraint. Prove calibration, current limits, charge blocking and braking under component variation first", "BATTERY.md and BRAKING.md"],
     ["Stage 8", "Hold for measured switching stress under faults and cooling validation with both channels. Never reproduce a cable short on an unprotected supply", "COOLING.md and fields/README.md"],
 ]
 if not LOADER_CHOSEN:
-    blocked.append(["Stage 4", "no open-source tool has been chosen to load the FPGA, and no programmer", "`fpga/dual/README.md`, \"Loading. NOT DONE\". Ask the owner before installing one"])
+    blocked.append(["Stage 4", "no open-source tool has been chosen to load the FPGA, and no programmer", "`fpga/dual/README.md`, \"Loading. NOT DONE\". Select and vet an open-source loading path before bench use"])
 if not DRV_WRITTEN:
     blocked.append(["Stage 8", f"the FPGA does not write the gate drivers' registers: no more than {ceiling_a(E['battery_V']):.0f} A on the battery, and a cool board", "lessons 02 and 08 on this board"])
 if not SYS_OK_IN_FPGA:
