@@ -106,3 +106,19 @@ type of finding stops export.
 The custom symbol library comes from the project pin tables. The other
 entries use KiCad 10's symbol directory. The footprint table expects
 the installed system footprint collection under /usr/share/kicad.
+
+## Standalone review map
+
+Generate `Board.html` alongside the manufacturing directory using
+`python3 board/dual/viewer.py manufacturing filled.json.gz Board.html`.
+Use [the filled geometry](fields/README.md) from the same board. The
+generator compares the board digest with the extraction and CAM audit,
+checks the manufacturing files and cross-checks placed coordinates.
+Open the result in a browser. It works without a network connection.
+
+Select a component to see its position, estimate and pad connections.
+Select a net to highlight the copper and list its endpoints. The display
+uses the front view even on inner and back layers. It rounds to a micron
+and draws guide rectangles around pads. It omits mask, paste, graphic
+elements, legend and unconnected copper. It cannot verify part bodies,
+mechanical clearances, socket rotation or assembly.

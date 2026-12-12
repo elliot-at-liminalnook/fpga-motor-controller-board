@@ -1,0 +1,147 @@
+<!DOCTYPE html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'">
+<title>Dual motor controller · Board review</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#0b151e;color:#e9f0f5;font:14px/1.5 system-ui,sans-serif}
+header,nav,footer,.links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}header,nav,footer{padding:12px 22px;border-bottom:1px solid #30404c}
+header{background:#142331}header b{font-size:18px}header span{margin-left:auto;font-size:13px;color:#ffcd82;background:#472f19;padding:4px 9px;border-radius:5px}
+button,input,select{border:1px solid #475764;border-radius:6px;color:inherit;background:#203342;padding:7px 11px;font:inherit}
+button,select{cursor:pointer}button:hover,button:focus-visible,select:hover{background:#2d505e}input{width:min(320px,75vw);background:#091119}
+main{display:grid;grid-template-columns:minmax(0,1fr) 310px;height:calc(100dvh - 186px);min-height:470px}
+canvas{width:100%;height:100%;min-height:0;cursor:crosshair;touch-action:none;background:radial-gradient(#1c3040,#09131b)}
+aside{border-left:1px solid #30404c;background:#12202c;overflow:auto;padding:16px 19px;overflow-wrap:anywhere}
+h1,h2,p{margin:0 0 12px}h1{font-size:23px;line-height:1.2}h2{font-size:13px;color:#83ded0;letter-spacing:.08em;text-transform:uppercase;margin-top:22px}
+code,output{font:13px ui-monospace,monospace;color:#9de7db}p,footer{color:#bdcdd9}footer{border-top:1px solid #30404c;font-size:12px}
+.links{gap:5px}.links button{padding:5px 7px;font:13px ui-monospace,monospace}
+a{color:#93e6db}label{display:flex;gap:6px;align-items:center}#readout{min-width:140px}
+@media(max-width:860px){main{height:auto;display:block}canvas{height:50dvh;min-height:260px}aside{border-left:0}header span{margin:0}nav,header,footer{padding:10px}}
+</style>
+<header><b>Dual motor controller</b><code id="revision"></code><span>Owner review only · Fabrication on hold</span></header>
+<nav>
+<form id="lookup"><input id="query" aria-label="Find a reference or signal" placeholder="Find part or net, e.g. Q2 or VBUS" list="options" autocomplete="off"><datalist id="options"></datalist> <button>Find</button></form>
+<select id="layer" aria-label="Copper layer"><option value="0">Front copper</option><option value="1">Inner 1</option><option value="2">Inner 2</option><option value="3">Back copper</option></select>
+<button id="minus" aria-label="Zoom out">−</button><button id="plus" aria-label="Zoom in">+</button>
+<button id="fit">Fit board</button><button id="clear">Reset</button><output id="readout"></output>
+</nav>
+<main><canvas id="pcb" tabindex="0" aria-label="Board from above. Select by reference using Find."></canvas><aside id="info" aria-live="polite"></aside></main>
+<footer>300 × 146 mm · View from above on every layer · Origin at upper left · Scroll to zoom, drag to pan, click a land to inspect.
+Only net copper and drill locations are shown. Labels and pad outlines are guides. Use the checked manufacturing plots for dimensional review.</footer>
+<script>
+'use strict';
+const data=/*DATA*/;
+const el=id=>document.getElementById(id),cv=el('pcb'),ctx=cv.getContext('2d'),info=el('info');
+const parts=Object.entries(data.parts),nets=Object.keys(data.nets);
+let focusRef='',signal='',cx=150,cy=73,zoom=1,w,h,s,drag=null;
+let drawPending=false;
+const colors=['#367879','#376ba2','#855fab','#976653'];
+el('revision').textContent='REV A · '+data.sha.slice(0,12);
+const keys=[...parts.map(([r])=>r),...nets].sort((a,b)=>a.localeCompare(b,'en',{numeric:true}));
+for(const k of keys){let opt=document.createElement('option');opt.value=k;el('options').append(opt)}
+function add(tag,text){let o=document.createElement(tag);o.textContent=text;info.append(o);return o}
+function links(items,cb=choose){
+ const root=add('div','');root.className='links';
+ for(const key of items){let b=document.createElement('button');b.textContent=key;b.onclick=()=>cb(key);root.append(b)}
+}
+function overview(){
+ info.replaceChildren();add('h1','Board map');
+ add('p',data.placed+' placements · '+parts.length+' footprints · '+nets.length+' nets');
+ add('h2','Power entry and braking');links(['J15','J16','VBUS','GND','J17','J18','J19','J20','Q13','Q15']);
+ for(const n of [1,2]){
+  add('h2','Motor '+n);const i=(n-1)*3;
+  links(['J'+(i+1),'J'+(i+2),'J'+(i+3),n==1?'U1':'U22','TH'+n,'J'+(9+n)]);
+  links(['A','B','C'].map(p=>'M'+n+'_PH_'+p))
+ }
+ add('h2','FPGA and communication');links(['J12','J13','J14','CANH','CANL','J7','J8','J9']);
+ add('h2','How to read the map');add('p','Gold highlights connected copper on the selected layer. White rings mark unplated holes. Select a reference to see its pads, then choose a signal to find its other connections.');
+ add('p','Prices are estimates for one board. Confirm every order code and stock level before purchase.');
+}
+function choose(key){
+ const p=data.parts[key];if(!p&&!nets.includes(key))return;
+ info.replaceChildren();el('query').value=key;focusRef=p?key:'';signal=p?'':key;
+ add('h1',key);
+ if(p){
+  cx=p.x;cy=p.y;zoom=Math.min(13,Math.max(4,80/Math.max(3,p.b[2]-p.b[0],p.b[3]-p.b[1])));
+  add('p',p.v);add('code',p.x.toFixed(2)+' × '+p.y.toFixed(2)+' mm · '+p.angle+'°');add('p',p.process);
+  if(p.line){let [item,price,quality]=data.costs[p.line];add('h2','BOM line '+p.line);add('p',item);add('p','Estimated $'+price+' each · '+quality+' pricing basis')}
+  add('h2','Pad connections');
+  let pp=p.pins.filter(a=>a[1]).sort((a,b)=>parseInt(a[0])-parseInt(b[0]));
+  const ids=new Map(pp.map(a=>[a[0]+' · '+a[1],a[1]]));links([...ids.keys()],k=>choose(ids.get(k)));
+ }else{
+  let refs=parts.filter(([,p])=>p.pins.some(a=>a[1]===key)).map(([r])=>r);
+  add('p',refs.length+' connected footprints. Choose a layer above to follow the copper.');
+  const layers=['Front','Inner 1','Inner 2','Back'];let available=[...new Set(data.nets[key].map(a=>a[0]))].sort();
+  if(!available.includes(+el('layer').value))el('layer').value=available[0];
+  links(available.map(j=>layers[j]),k=>{el('layer').value=layers.indexOf(k);request()});
+  add('h2','Connected parts');links(refs);fitBoard()
+ }
+ info.scrollTop=0;request()
+}
+function fitBoard(){cx=150;cy=73;zoom=1;request()}
+function request(){if(!drawPending){drawPending=true;requestAnimationFrame(draw)}}
+function draw(){
+ drawPending=false;
+ const dpr=Math.min(2,window.devicePixelRatio||1);
+ w=cv.clientWidth;h=cv.clientHeight;s=Math.min(w/312,h/158)*zoom;
+ cv.width=w*dpr;cv.height=h*dpr;
+ ctx.setTransform(s*dpr,0,0,s*dpr,(w/2-cx*s)*dpr,(h/2-cy*s)*dpr);
+ ctx.fillStyle='#102a34';ctx.fillRect(0,0,300,146);
+ const layer=+el('layer').value;
+ for(const name of nets){
+  ctx.fillStyle=signal?name===signal?'#ffca60':'#254252':colors[layer];
+  for(const [z,paths] of data.nets[name]){
+   if(z!==layer)continue;ctx.beginPath();
+   for(const path of paths){ctx.moveTo(path[0]/1000,path[1]/1000);for(let j=2;j<path.length;j+=2)ctx.lineTo(path[j]/1000,path[j+1]/1000);ctx.closePath()}
+   ctx.fill('evenodd');
+  }
+ }
+ ctx.lineWidth=1/s;ctx.strokeStyle='#75b6b8';ctx.strokeRect(0,0,300,146);
+ if(!layer)for(const [r,p] of parts){
+  for(const [,n,x,y,x2,y2] of p.pins){
+   if(!n||signal&&signal!==n)continue;
+   ctx.strokeStyle=r===focusRef?'#ffda71':signal?'#fff1ba':'#9acac4';ctx.lineWidth=Math.min(.10,1.2/s);
+   ctx.strokeRect(x,y,x2-x,y2-y)
+  }
+ }
+ for(const [x,y,d,t] of data.holes){
+  ctx.fillStyle='#071019';ctx.beginPath();ctx.arc(x,y,d/2,0,2*Math.PI);ctx.fill();
+  if(t==='NPTH'){ctx.lineWidth=1.4/s;ctx.strokeStyle='#eefbff';ctx.stroke()}
+ }
+ ctx.textAlign='center';ctx.textBaseline='middle';
+ for(const [r,p] of parts){
+  const active=r===focusRef,conn=signal&&p.pins.some(a=>a[1]===signal);
+  if(!active&&!conn&&(signal||layer||zoom<2&&!/^(J|Q|TH|U(1|22|46|48|50|51)$)/.test(r)||zoom<5&&/^[RC]/.test(r)))continue;
+  if(conn&&zoom<3&&/^[RC]/.test(r))continue;
+  const [l,t,b,d]=p.b;
+  if(active){ctx.strokeStyle='#ffcf66';ctx.lineWidth=2/s;ctx.strokeRect(l-.5,t-.5,b-l+1,d-t+1)}
+  ctx.font='bold '+(active?15:11)/s+'px monospace';ctx.fillStyle=active||conn?'#ffe292':'#effeff';
+  ctx.strokeStyle='#08151b';ctx.lineWidth=3/s;ctx.strokeText(r,p.x,p.y);ctx.fillText(r,p.x,p.y)
+ }
+ cv.dataset.rendered=data.sha
+}
+function zoomBy(f,x=w/2,y=h/2){
+ const z=Math.min(60,Math.max(1,zoom*f));cx+=(x-w/2)/s*(1-zoom/z);cy+=(y-h/2)/s*(1-zoom/z);zoom=z;if(z===1)fitBoard();request()
+}
+el('lookup').onsubmit=e=>{
+ e.preventDefault();const q=el('query').value.trim().toUpperCase(),hit=keys.find(k=>k.toUpperCase()===q);
+ if(hit)choose(hit);else{info.replaceChildren();add('h1','Search results');let hits=keys.filter(k=>k.toUpperCase().includes(q)||data.parts[k]?.v.toUpperCase().includes(q));if(!hits.length)add('p','No matching net or component.');links(hits)}
+};
+el('layer').onchange=request;el('fit').onclick=fitBoard;
+el('clear').onclick=()=>{signal=focusRef=el('query').value='';el('layer').value=0;fitBoard();overview()};
+el('plus').onclick=()=>zoomBy(1.6);el('minus').onclick=()=>zoomBy(1/1.6);
+cv.onwheel=e=>{e.preventDefault();zoomBy(e.deltaY<0?1.3:1/1.3,e.offsetX,e.offsetY)};
+cv.onpointerdown=e=>{cv.setPointerCapture(e.pointerId);drag=[e.offsetX,e.offsetY,cx,cy]};
+cv.onpointermove=e=>{
+ const x=e.offsetX,y=e.offsetY;
+ el('readout').value=(cx+(x-w/2)/s).toFixed(2)+', '+(cy+(y-h/2)/s).toFixed(2)+' mm';
+ if(drag){cx=drag[2]-(x-drag[0])/s;cy=drag[3]-(y-drag[1])/s;request()}
+};
+cv.onpointercancel=()=>drag=null;
+cv.onpointerup=e=>{
+ if(!drag)return;const moved=Math.hypot(e.offsetX-drag[0],e.offsetY-drag[1]);drag=null;if(moved>4)return;
+ const x=cx+(e.offsetX-w/2)/s,y=cy+(e.offsetY-h/2)/s;
+ const candidates=parts.filter(([,p])=>x>=p.b[0]-.3&&x<=p.b[2]+.3&&y>=p.b[1]-.3&&y<=p.b[3]+.3);
+ const dist=p=>Math.hypot(p.x-x,p.y-y);candidates.sort((a,b)=>dist(a[1])-dist(b[1]));
+ if(candidates.length)choose(candidates[0][0])
+};
+new ResizeObserver(request).observe(cv);overview();request()
+</script></html>
