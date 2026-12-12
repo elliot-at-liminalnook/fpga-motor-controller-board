@@ -1,5 +1,24 @@
 # Handover: the two-channel motor controller
 
+## Start here · December 12 · Rev A R on hold
+
+Read [current results](STATUS.md#checks-2026-12-12), the
+[review plan](dual/REV-A-PLAN.md) and [decision 44](decisions.md#owner-44).
+The routed candidate has review exports. Keep the release hold through
+all rework. Use the board digest in STATUS to match simulation evidence.
+Start with [switch stress](../sim/02_gate_drive/MITIGATION.md) and
+[driver pins](dual/fields/README.md). Resolve normal pulse stress and
+fault shutdown separately, then recheck sensing, timing, both-axis stops,
+thermal limits and manufacturing exceptions. Refill copper, extract loops
+again and regenerate all outputs after layout changes.
+
+Collect actual motor parameters, gear ratio, inertia, stationary loads,
+stop frequency, pack acceptance, wiring and cooling contact before
+claiming speed, torque or price. See [deferred options](REV-B-BACKLOG.md).
+The old channel and comparison projects are historical controls.
+
+## Archive
+
 **Update, 2026-12-11.** See the [owner's answers](decisions.md#owner-43),
 [rerun results](STATUS.md#checks-2026-12-11) and [proposed work plan](dual/REV-A-PLAN.md).
 The sections below are the December 10 snapshot.

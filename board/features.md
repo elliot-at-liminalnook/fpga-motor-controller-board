@@ -1,6 +1,14 @@
 # The new board: feature list
 
-## Current requirements for the two-channel board (2026-12-11)
+## Current requirements for the two-channel board (2026-12-12)
+
+The priority is useful performance in a robot. Compare installed price,
+weight, robustness, procurement and assembly across the whole robot,
+including cooling, braking and battery services shared by several boards.
+Keep standalone use economical where practical. Sharing is an option to
+evaluate. No specific duty cycle or number of controllers is guaranteed.
+See [decision 44](decisions.md#owner-44) for where the targets end and
+the current model assumptions begin.
 
 Maximise useful motor speed and capability. Keep the controller robust,
 inexpensive to manufacture and easy to source. Board size is flexible.

@@ -1,5 +1,18 @@
 # Project rules
 
+## Engineering priorities
+
+Engineering conservatism must be traceable to a requirement, physical constraint or credible failure scenario. Every significant cost, complexity or performance penalty should have a documented justification. Prefer measured evidence over speculative margins, and distinguish protection against a fault from continuous operation during that fault.
+
+Deliver a capable, affordable, robust robotics controller. Evaluate speed,
+torque, manufacturability, parts supply, installed mass and cost across
+the whole robot. Consider shared energy management and independent local
+fault protection. Board dimensions are flexible. Treat simulations as
+evidence with assumptions. Record the conditions for retiring provisional
+limits. Start with [the current handover](board/HANDOVER.md) and
+[owner requirements](board/features.md). See [AGENTS.md](AGENTS.md)
+for the same priorities across tools.
+
 ## What this project is
 
 An open-source motor controller with a good feature set, built so that
@@ -10,8 +23,8 @@ anyone can check it.
   evidence for each, are listed in `sim/baseline_vesc6/mkvi-features.md`.
 - **Open source throughout:** the tools, and the design itself. Anything
   borrowed keeps its licence, and where it came from is written down.
-- **Checkable by anyone.** Every claim has a check that can be rerun with
-  `make check`. That is what makes an open design worth trusting.
+- **Checkable by anyone.** Use `make check` and document any separate
+  engineering studies, evidence files and bench checks. That is what makes an open design worth trusting.
 - **The owner is new to motor drives and power electronics.** Writing
   stays plain. A lesson is written when it helps the owner understand or
   decide something. Lessons are no longer the point.
@@ -81,7 +94,9 @@ only when the owner says so.
 - Anything in the distribution's own archive (Arch Linux's since
   2026-12-09, Ubuntu's before) may be installed without asking.
 - **Always:** ask before adding a tool or downloading a file from any
-  other source.
+  other source unless the owner already authorized it for the task.
+  Verify the official source, available signatures or hashes, compatibility
+  and dependencies. Prefer isolated installs. Skip unverified tools.
 - Makers' datasheets are the exception (the owner, 2026-12-09): download
   them without asking. Keep them in `docs/datasheets/`, which is out of
   git, and log each in `board/datasheet-log.md`.

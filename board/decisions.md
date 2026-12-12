@@ -1,7 +1,35 @@
 # Design decisions
 
 [Decision 43](#owner-43) records the owner’s 2026-12-11 answers for the dual board.
+[Decision 44](#owner-44) adds the installed-system priorities.
 The introduction below describes the original prototype log.
+
+<a id="owner-44"></a>
+## 44. December 12 · Protect the robot and justify the cost
+
+The owner prioritizes first-board function, manufacturability and
+reliability. Compare capability and total installed cost against a
+VESC-class solution. Controller size is flexible. Preserve the startup,
+restart, load support, battery and braking requirements in the
+[feature table](features.md).
+
+| Regime | What to design and verify |
+|---|---|
+| Normal | Test both channels at the continuous target, including holding a joint, light load, and short commanded PWM pulses. A voltage excursion here can block ordinary use. |
+| Peak | Seek 60 A per motor with automatic derating. The 0.24 s boost and 58 s recovery are provisional controls from a thermal screen. Measure the actual heat path before adopting a larger budget. |
+| Fault | Check turn-off voltage, stored energy, fuse clearing and safe support after loss of torque. Surviving a short does not require continuous operation into the short. |
+| Unsupported | No assumed ability to sink energy into a full pack, hold an unpowered joint electrically, or operate with arbitrary motors, coolers and shared harnesses. Qualify each installation. |
+
+The symmetric pack allocation bounds competing requests without a pack
+sensor. It can strand capacity when only one motor works hard. Keep the
+guard until measurement and arbitration can cover sensor failure,
+regen and pack loss. The [external resistor set](dual/EXTERNAL.md)
+is a priced example. Compare pulse duty and shared services before
+selecting it. A shared bus also creates common failure modes. Keep
+independent isolation and a verified energy path for each disconnect.
+See the [prioritized experiments](REV-B-BACKLOG.md).
+
+## Historical prototype log
 
 The owner asked for a prototype channel built without stopping for
 questions, with each question written down: what was chosen, what else

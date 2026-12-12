@@ -45,3 +45,60 @@ aging or pulse drift. At 64.4 V the low extreme would draw 78.5 A.
 That exceeds the current of the 76 A brake edge study. The higher
 resistance reduces braking after a fault. These are release holds.
 Measure the installed bank, including the loop to its terminals.
+
+## Robot-level cost screen
+
+The $572.01 is one deliberately oversized hardware comparison. It is
+neither a minimum system price nor an approved selection. No measured
+robot duty trace, braking event frequency, reflected inertia, cooling
+surface or installed mass allowance is available. See [Revision B](../REV-B-BACKLOG.md)
+for the measurements needed.
+
+**Normal braking.** A 12 ms trial in [the branch study](BRAKING.md)
+put 47.94 J into the earlier branch and 8.87 J into the other.
+Repeating that energy every 10 seconds gives 4.79 and 0.89 W by
+division. Once a second gives 47.94 and 8.87 W. Neither describes the
+rest of the stop. At 56 V a conducting 0.90 Ω branch sees 3.48 kW
+instantaneously. A pulse-rated bank should be compared by hot pulse
+energy, peak current, inductance, repetition limit, cooling time and
+measured enclosure temperature. Continuous lowering of a load and
+a welded switch require separate duration limits and independent
+isolation. Do not buy several kilowatts of continuous dissipation solely
+because of an instantaneous peak. Do not substitute a low average-wattage
+part solely because of the stop interval.
+
+**Precharge.** A possible qualification sample is the
+[Ohmite HS100 4R7 J](https://www.digikey.com/en/products/detail/ohmite/HS100-4R7-J/5307126).
+The indexed listing showed 43 at $15.74 each in a December 12 search,
+a potential $67.31 saving per board. The
+[manufacturer HS data](https://www.ohmite.com/hs-aluminium-housed-resistors/)
+calls for heatsink mounting and thermal compound. A matched value and
+100 W label do not verify 569 W for a 100 ms fault. The published family
+table as read online is inconsistent. Obtain a part-specific pulse
+curve and validate mounting, temperature and fault isolation before
+changing R1. In ordinary unloaded startup the 1.73 mF upper assumption
+stores only 2.20 J at 50.4 V, with comparable heat in the resistance.
+The fault screen demands roughly 26 times this energy.
+
+**Four-controller example.** Four individual option A assemblies would
+cost $2,288.04 at the quoted unit prices. Sharing just R1 would reduce
+the resistor subtotal to $2,038.89 before extra switches, local protection,
+cooling or wiring. Sharing all resistors would appear to save $1,716.03,
+but that arithmetic assumes one assembly can absorb all stops and is
+always connected. Four simultaneous repetitions of the 12 ms example
+deliver 227.24 J. Current sharing depends on harness impedance and
+threshold spread. Opening any branch can disconnect its only sink.
+Retain local protection and independent dump switching on Rev A.
+
+| Controllers connected together | Maximum assumed capacitance | Energy at 50.4 V | Initial unloaded 4.7 Ω time constant | Steady gap with 75 mA each |
+|---:|---:|---:|---:|---:|
+| 1 | 1.73 mF | 2.20 J | 8.13 ms | 0.353 V |
+| 2 | 3.46 mF | 4.39 J | 16.26 ms | 0.705 V |
+| 4 | 6.92 mF | 8.79 J | 32.52 ms | 1.410 V |
+
+For constant current the gap tends to I × R. Two or four cannot reach
+the [0.5 V closure criterion](BATTERY.md) under that assumption even
+with unlimited time. Compare individually sequenced isolated branches
+with a central active precharger. Account for inrush, welded contacts,
+reverse feed and the need to keep controls powered during a fault.
+Do not simply extend the 100 ms timeout or parallel brake outputs.

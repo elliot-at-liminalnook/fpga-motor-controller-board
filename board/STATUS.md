@@ -42,6 +42,12 @@ and [review plan](dual/REV-A-PLAN.md).
   No procurement or fabrication is authorized. Use the revision-specific
   review evidence for FPGA timing and regression results.
 
+- The current regression is open. The revised field weakening passed
+  [draw limiting](../sim/15_limits/README.md) but left a braking torque
+  shortfall in a staged reversal. Sensing, parameter spread and historical
+  baseline discrepancies remain. See [handover](HANDOVER.md) and
+  [deferred cost work](REV-B-BACKLOG.md).
+
 The following entries describe older revisions.
 
 <a id="checks-2026-12-11"></a>

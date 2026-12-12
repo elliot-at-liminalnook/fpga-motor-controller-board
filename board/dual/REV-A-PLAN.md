@@ -1,4 +1,23 @@
-# First dual board · proposed 24-hour build plan
+# First dual board · 24-hour engineering and review plan
+
+## December 12 checkpoint and owner amendment
+
+Candidate R is routed. [Status](../STATUS.md) records the design hash,
+checks, export counts and holds. [Trial comparisons](fields/TRIALS.md)
+and [post-layout studies](fields/README.md) cover copper, switching
+returns and thermal behavior. Review exports exist. No hardware rating
+or fabrication approval follows from those checks.
+
+Use the remaining engineering window first for ordinary PWM and fault
+voltage stress, braking and regression failures and final FPGA timing.
+Run only studies that can change a decision. Distinguish normal, peak,
+fault and unsupported conditions as in [decision 44](../decisions.md#owner-44).
+Preserve protections. Review [installed cost](EXTERNAL.md), then defer
+substantial changes to the [Revision B backlog](../REV-B-BACKLOG.md).
+Reserve 20:08–23:08 UTC for package verification and handoff. Deliver
+a clearly held review snapshot even if safety gates remain open.
+
+## Original scope
 
 **Goal for review** — a complete routed PCB and a repeatable demonstration
 of the host commanding two simulated motors through the actual FPGA design.
