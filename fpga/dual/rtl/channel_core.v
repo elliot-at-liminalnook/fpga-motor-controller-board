@@ -90,6 +90,8 @@ module channel_core #(
     input  wire run_req, clear_fault, heartbeat,
     input  wire signed [15:0] iq_cmd, id_cmd, kp, ki, target, g1, g2,
     input  wire signed [15:0] batt_max, regen_max,  // battery current limits, Q15 of 165 A; 0 = none
+    input  wire        [11:0] max_step,
+    output wire        [15:0] speed_guard_word,
     input  wire signed [15:0] i_max,                // the most current in the windings (register 32)
     input  wire signed [15:0] i_test,               // identification's test current as the host wrote it (register 21)
     output wire signed [15:0] ident_i_test,         // ... and as identify.v is given it: within 0 .. i_max
@@ -356,7 +358,11 @@ module channel_core #(
     wire signed [15:0] iq_asked = (iq_src > iq_lim) ? iq_lim : (iq_src < -iq_lim) ? -iq_lim : iq_src;
     reg  signed [15:0] iq_paced;
     // Downward limit changes take precedence over the acceleration ramp.
-    wire signed [15:0] iq_safe = iq_paced > iq_lim ? iq_lim : iq_paced < -iq_lim ? -iq_lim : iq_paced;
+    wire signed [15:0] iq_bounded = iq_paced > iq_lim ? iq_lim : iq_paced < -iq_lim ? -iq_lim : iq_paced;
+    wire signed [15:0] iq_safe;
+    speed_guard overspeed (.clk(clk),.rst(rst),.clear(clear_fault && !run),
+        .speed(speed),.step(turn),.sample(mstep==3),.emf(ff_w),.kff(kff),
+        .maximum(max_step),.before_limit(iq_bounded),.limited(iq_safe),.word(speed_guard_word));
     wire signed [16:0] gap = iq_asked - iq_safe;
     always @(posedge clk) begin
         if (rst || !run || !awake || !zeroed) iq_paced <= 0;
@@ -553,4 +559,42 @@ module link_response (
             brake_ready <= 0;
         else if (tick && state==RUN) brake_ready <= 1;
     end
+endmodule
+
+// Independent of the requested control mode. Remove only accelerating
+// torque. Do not switch off field weakening or suppress opposing current.
+// maximum==0 is reserved for the standalone core arithmetic fixture.
+// dual_top always supplies a nonzero ceiling. With no valid feed-forward
+// calibration use the lower of the programmed and commissioning ceilings.
+module speed_guard(
+    input wire clk, rst, clear, sample,
+    input wire signed [15:0] speed, step, kff, before_limit,
+    input wire signed [33:0] emf,
+    input wire [11:0] maximum,
+    output wire signed [15:0] limited,
+    output wire [15:0] word
+);
+    wire [11:0] cap = kff<=0 && maximum>409 ? 12'd409 : maximum;
+    wire [15:0] magnitude = speed[15] ? -speed : speed;
+    reg mechanical, electrical, reverse, hit;
+    // The unsaturated product is in units of calibrated bus / 32768.
+    // 35108 corresponds to ~54 V at 50.4 V calibration. The step check
+    // also limits demand near 2500 electrical Hz at 20 kHz.
+    wire excess = emf>=35108 || emf<=-35108 || step>=8192 || step<=-8192;
+    always @(posedge clk) begin
+        if (rst || clear) begin
+            mechanical<=0; electrical<=0; reverse<=0; hit<=0;
+        end else begin
+            mechanical <= magnitude >= {4'd0,cap};
+            if (sample) begin
+                electrical <= excess;
+                reverse <= step[15];
+            end
+            if (limited != before_limit) hit<=1;
+        end
+    end
+    wire inhibit = (mechanical && speed[15]==before_limit[15]) ||
+                   (electrical && reverse==before_limit[15]);
+    assign limited = maximum!=0 && inhibit ? 16'sd0 : before_limit;
+    assign word = {hit,electrical,mechanical,kff<=0,cap};
 endmodule

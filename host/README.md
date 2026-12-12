@@ -272,3 +272,35 @@ answers reads and accepts STOP. Transfer any load to independent support
 before STOP or clear. After OFF, inspect the fault and use the explicit
 manual recovery sequence. Physical stop and loss of cable power override
 all three policies.
+
+### Choosing a speed ceiling
+
+Use `set_speed_ceiling(rpm, pole_pairs, peak_flux_vs, reserve_rpm)`
+with the channel OFF. Set the pole pairs first. Supply the lowest
+mechanical limit across the motor, bearings, encoder and load, an upper
+bound on per-phase flux in V·s per electrical radian, and an allowance
+for acceleration during detection and torque decay. Use worst-case
+flux including calibration, temperature and tolerance. A single
+identification result is insufficient.
+
+The method takes the lowest of the requested speed, 19,040 rpm,
+2500 electrical Hz and the speed giving 58 V peak line-to-line,
+subtracts the reserve and rounds down to counts per millisecond.
+Register 38 holds that request. Zero or a value over 2599 selects
+409 counts/ms (2996 rpm). Missing or nonpositive feed-forward
+calibration also caps it at 409. Even this commissioning value needs
+verification against the motor. Read `speed_guard()` for the effective
+mechanical ceiling and intervention history. Register 39 bits 15–12
+indicate a torque cut since clear, present electrical limit, present
+mechanical limit, and absent positive calibration. The low 12 bits
+give the effective mechanical ceiling.
+
+The FPGA independently compares the unsaturated feed-forward estimate
+against 35108 counts (about 54 V if calibrated at 50.4 V) and the
+electrical angle change against 8192 counts per carrier period. Wrong
+scaling or aliased encoder data can defeat these checks. Recommission
+after changing the motor, sensor, voltage reference, drive ratio or
+calibration. Limits suppress torque in the direction of motion while
+preserving reverse torque and field weakening. The controller cannot
+restrain external acceleration or guarantee the motor stops on a fault.
+See [braking limits](../board/dual/BRAKING.md).

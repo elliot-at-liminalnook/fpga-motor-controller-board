@@ -54,10 +54,12 @@ def build(quiet=True, *, trip_fixture=False):
         # in an instrumented, simulation-only copy. Never edit RTL in place.
         src = rtl[0].read_text()
         assert src.count(".applied(i_max)")==1 and src.count("input  wire clk, hold,")==1
-        src = src.replace("input  wire clk, hold,", "input wire bench_fault, input wire clk, hold,")
+        src = src.replace("input  wire clk, hold,", "input wire bench_fault, bench_envelope, input wire clk, hold,")
         src = src.replace("        thermal_guard heat", """        wire signed [15:0] guarded;
         assign i_max = bench_fault ? winding_request : guarded;
         thermal_guard heat""").replace(".applied(i_max)",".applied(guarded)")
+        assert src.count(".max_step(speed_ceiling)") == 1
+        src = src.replace(".max_step(speed_ceiling)", ".max_step(bench_envelope ? 12'd0 : speed_ceiling)")
         rtl[0] = BUILD/"fault_fixture.v"
         rtl[0].write_text("`ifdef VERILATOR\n"+src+"\n`endif\n")
         extra = " -DTRIP_FIXTURE"

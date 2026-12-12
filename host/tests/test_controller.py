@@ -182,6 +182,11 @@ report.raises(ValueError, lambda: Channel(t, 3), "channel 3 refused")
 print("4. Limits")
 hand, board, t, ch, sim = rig()
 reg = sim.regs.reg
+rpm = ch.set_speed_ceiling(19040, 7, .0031, 500)
+report(14225 < rpm < 14240 and reg[38] == 1943, f"58 V against 3.1 mWb and 7 pairs, 500 rpm reserve: {rpm:.1f}")
+report(ch.speed_guard()["uncalibrated"] and ch.speed_guard()["ceiling_rpm"] < 3000, "effective commissioning speed while uncalibrated")
+for values in [(200,7,.003,500),(19040,6,.003,100),(19040,7,0,200),(19040,7,.003,0)]:
+    report.raises(ValueError, lambda: ch.set_speed_ceiling(*values), f"refused unsafe ceiling inputs {values}")
 for action, code in [("hold", 32), ("brake", 16), ("ramp", 0)]:
     ch.set_link_action(action)
     ch.set_filters(current_filter_slow=True)
@@ -349,7 +354,7 @@ def cli(*words):
 code, text = cli("status")
 report(code == 0 and "status 0x0120" in text and "state              OFF" in text and "bus 50.4 V" in text, "status: exit 0, the word, the state, the bus voltage")
 code, text = cli("registers")
-report(code == 0 and len(text.splitlines()) == 38, "registers: 38 lines")
+report(code == 0 and len(text.splitlines()) == 40, "registers: 40 lines")
 code, text = cli("selftest")
 report(code == 0 and "11 of 11 steps passed" in text, "selftest: exit 0, 11 of 11 (the powered steps are section 7's: they need the board's true 10 ms timeout, which real time on a busy machine cannot promise)")
 board.channels[1].bus_volts = 20.0

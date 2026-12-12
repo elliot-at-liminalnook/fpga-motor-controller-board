@@ -43,7 +43,7 @@ def start(s, chans=(1, 2), theta=0.0, offset=0):
     for ch in (1, 2):
         s.motor(ch, R=R_MOTOR, L=L_MOTOR, flux=FLUX, pairs=PAIRS, J=J, B=B, theta=theta)
     for ch in chans:
-        s.write(1e-3, ch, 19, offset)
+        s.write(1e-3, ch, 38, 1900); s.write(1e-3, ch, 19, offset)
         s.write(1e-3, ch, 3, KP); s.write(1e-3, ch, 4, KI); s.write(1e-3, ch, 29, KFF)
         s.write(1e-3, ch, 1, 0); s.write(1e-3, ch, 5, 0)
     for ch in chans:

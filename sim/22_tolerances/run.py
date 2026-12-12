@@ -330,7 +330,7 @@ def start15(s, theta=0.0, offset=0, channels=(1, 2)):
     for ch in channels:
         s.motor(ch, R=R15, L=L15, flux=FLUX15, pairs=PAIRS15, J=J15, B=B15, theta=theta)
         s.write(1e-3, ch, 19, offset)
-        s.write(1e-3, ch, 3, KP15); s.write(1e-3, ch, 4, KI15); s.write(1e-3, ch, 29, KFF15)
+        s.write(1e-3, ch, 38, 1900); s.write(1e-3, ch, 3, KP15); s.write(1e-3, ch, 4, KI15); s.write(1e-3, ch, 29, KFF15)
         s.write(1e-3, ch, 1, 0); s.write(1e-3, ch, 5, 0); s.write(15e-3, ch, 0, 2); s.write(16e-3, ch, 0, 1)
 
 

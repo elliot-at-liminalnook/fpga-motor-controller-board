@@ -125,7 +125,7 @@ PULSE = 8                # clocks of trip_reset
 PLANTED = [
     (1, "limit", "no torque current allowed is no longer zero when |id| is over i_max",
      "wire signed [15:0] iq_lim = (room_i <= 0) ? 16'sd0 :",
-     "wire signed [15:0] iq_lim = (room_i <= 0 && plant != 8'd1) ? 16'sd0 :"),
+     "wire signed [15:0] iq_lim = (room_i <= 0) ? (plant == 8'd1 ? 16'sd1986 : 16'sd0) :"),
     (2, "limit", "the rule for a small torque current beside a large id is left out",
      "(lim1 >= aid) ? lim1[15:0] : lim2[15:0];",
      "(lim1 >= aid || plant == 8'd2) ? lim1[15:0] : lim2[15:0];"),

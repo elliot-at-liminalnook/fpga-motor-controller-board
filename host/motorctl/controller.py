@@ -25,6 +25,7 @@ What the board needs from the host, and why the methods are shaped as they are (
 import contextlib
 import json
 import threading
+import math
 import time
 from dataclasses import dataclass, asdict, field
 
@@ -301,6 +302,33 @@ class Channel:
     def set_field_current(self, amps):
         """Current along the magnets (register 2). Normally 0; field weakening adds its own."""
         self.write(2, R.amps_to_q15(amps))
+
+    def set_speed_ceiling(self, rpm, pole_pairs, peak_flux_vs, reserve_rpm):
+        """While OFF, configure the earliest mechanical, emf or electrical cutoff.
+        rpm is the maximum for this assembly. Use an upper bound on phase
+        flux and a positive allowance for acceleration and measuring delay.
+        """
+        if not isinstance(pole_pairs, int) or not 1 <= pole_pairs <= 63:
+            raise ValueError("expected 1 to 63 pole pairs")
+        if not all(math.isfinite(x) and x > 0 for x in (rpm, peak_flux_vs, reserve_rpm)):
+            raise ValueError("speed, flux and overshoot allowance must be finite and positive")
+        emf_rpm = 58 * 30 / (math.pi * math.sqrt(3) * pole_pairs * peak_flux_vs)
+        cap = min(rpm, emf_rpm, 2500 * 60 / pole_pairs, 19040) - reserve_rpm
+        raw = math.floor(cap / 60 * R.CPR * R.T_SPEED)
+        if not 1 <= raw <= 2599:
+            raise ValueError("no speed margin left after overshoot allowance")
+        if self.status().state != 0:
+            raise TransportError("set the speed ceiling while OFF")
+        if self.read(18) != pole_pairs:
+            raise ValueError("pole pairs disagree with channel settings")
+        self.write_checked(38, raw)
+        return R.counts_per_ms_to_rpm(raw)
+
+    def speed_guard(self):
+        word = self.read(39)
+        return dict(intervened=bool(word & 32768), electrical=bool(word & 16384),
+                    mechanical=bool(word & 8192), uncalibrated=bool(word & 4096),
+                    ceiling_rpm=R.counts_per_ms_to_rpm(word & 4095))
 
     def set_speed(self, rpm, limit_amps, g1=None, g2=None):
         """Speed mode: hold `rpm` (mechanical; the register's step is 7.32 rpm) with at most `limit_amps`.

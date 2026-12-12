@@ -32,7 +32,7 @@ static int step() {
 
 static bool set(const std::string &n, long v) {
 #define IN(x) if (n == #x) { d->x = v; return true; }
-    IN(status) IN(id) IN(iq) IN(angle) IN(speed) IN(position) IN(vbus) IN(proof_word) IN(temp_board) IN(temp_motor) IN(budget) IN(effective_limit)
+    IN(status) IN(id) IN(iq) IN(angle) IN(speed) IN(position) IN(vbus) IN(proof_word) IN(temp_board) IN(temp_motor) IN(speed_guard_word) IN(budget) IN(effective_limit)
     IN(ident_kff) IN(ident_pairs) IN(ident_offset) IN(ident_dir) IN(ident_kp) IN(ident_ki) IN(ident_dv) IN(ident_di)
     IN(ident_dvq) IN(ident_ds) IN(ident_tau) IN(ident_moved) IN(ident_flags)
     IN(ident_load) IN(ident_load_m) IN(ident_load_f)
@@ -64,7 +64,7 @@ int main() {
 #define OUT(x) printf(" " #x "=%d", (int)d->x);
             printf("O");
             OUT(run_req) OUT(iq_cmd) OUT(id_cmd) OUT(kp) OUT(ki) OUT(target) OUT(g1) OUT(g2) OUT(aux) OUT(pairs) OUT(offset)
-            OUT(dir) OUT(i_test) OUT(kff) OUT(batt_max) OUT(regen_max) OUT(i_max)
+            OUT(dir) OUT(i_test) OUT(kff) OUT(batt_max) OUT(regen_max) OUT(i_max) OUT(speed_max)
 #undef OUT
             printf(" clear_fault=%d heartbeat=%d ident_start=%d\n", n_clear, n_beat, n_ident);
             n_clear = n_beat = n_ident = 0;

@@ -46,7 +46,7 @@ REGISTERS = {r.address: r for r in [
     _R(3, "kp", "rw", True, "raw", "current loop gain, proportional (set by identification)"),
     _R(4, "ki", "rw", True, "raw", "current loop gain, integral (set by identification)"),
     _R(5, "heartbeat", "w", False, "-", "write anything: the host is alive. Reads as 0."),
-    _R(6, "settings", "rw", False, "bits", "bit 0 current filter slow, bit 1 phase filter in, bits 3:2 mode, bits 15:8 field weakening amps"),
+    _R(6, "settings", "rw", False, "bits", "bit 0 current filter slow, bit 1 phase filter in, bits 3:2 mode, bits 5:4 link action, bits 15:8 field weakening amps"),
     _R(7, "target", "rw", True, "counts/ms or counts", "speed target (mode 1) or position target (mode 2)"),
     _R(8, "status", "r", False, "bits", "state, run, faults: see decode_status"),
     _R(9, "id", "r", True, "Q15 of 165 A", "measured current along the magnets"),
@@ -78,6 +78,8 @@ REGISTERS = {r.address: r for r in [
     _R(35, "motor_ntc", "r", False, "converter code", "motor thermistor, 12 bits"),
     _R(36, "thermal", "r", False, "bits", "temperature faults and burst timer"),
     _R(37, "effective_limit", "r", False, "Q15", "active winding current limit"),
+    _R(38, "speed_max", "rw", False, "counts/ms", "mechanical speed ceiling while OFF"),
+    _R(39, "speed_guard", "r", False, "bits", "speed intervention and effective ceiling"),
 ]}
 BY_NAME = {r.name: r for r in REGISTERS.values()}
 # what each writable register holds after reset (can_regs2.v, "if (rst)")

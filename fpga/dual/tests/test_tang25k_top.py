@@ -146,7 +146,7 @@ def frames(path):
         vals = {1: r.randint(1, 500), 2: r.randint(1, 300), 3: r.randint(1, 2000), 4: r.randint(1, 200), 6: r.randint(1, 3),
                 7: r.randint(1, 65535), 12: r.randint(1, 65535), 13: r.randint(1, 65535), 17: r.randint(1, 65535),
                 18: r.choice([x for x in range(1, 64) if x != 7]), 19: r.randint(1, 8191), 20: 1, 29: r.randint(1, 65535),
-                30: r.randint(1000, 30000), 31: r.randint(1000, 30000), 32: r.randint(5000, 13000)}
+                30: r.randint(1000, 30000), 31: r.randint(1000, 30000), 32: r.randint(5000, 13000), 38: 900}
         out += [f"S {ch} {a} {v} {fr(ch, a, v)}" for a, v in vals.items()]
     out += [f"H {ch} 5 0 {fr(ch, 5, 0)}" for ch in (0, 1)]
     out += [f"C {ch} 0 2 {fr(ch, 0, 2)}" for ch in (0, 1)]

@@ -60,6 +60,7 @@ WRITES = [
     (29, 1612, "9D 06 4C", "feed-forward 1612 = 0x064C"),
     (30, R.amps_to_q15(30), "9E 17 46", "battery draw limit 30 A"),
     (31, R.amps_to_q15(10), "9F 07 C2", "battery charge limit 10 A"),
+    (38, 1920, "A6 07 80", "speed ceiling 1920 counts/ms"),
     (32, R.amps_to_q15(60), "A0 2E 8C", "winding limit 60 A (address 32 = 0x20, + 0x80)"),
 ]
 bad = []
@@ -113,6 +114,8 @@ READS = [
     (33, "21 0B 03", int, 0x0B03, 0, "startup passed and stationary"),
     (34, "22 08 00", int, 2048, 0, "board thermistor code"),
     (36, "24 18 13", int, 0x1813, 0, "thermal burst"),
+    (38, "26 07 80", int, 1920, 0, "speed ceiling"),
+    (39, "27 11 99", int, 4505, 0, "speed guard on commissioning ceiling"),
     (37, "25 17 46", int, 5958, 0, "effective winding limit"),
     (35, "23 07 D0", int, 2000, 0, "motor thermistor code"),
     (32, "20 2E 8C", R.q15_to_amps, 60.0, 0.003, "winding limit: 11916 -> 60.002 A"),
@@ -131,7 +134,7 @@ for address, reply, convert, figure, tol, what in READS:
         if (value != figure) if tol is None else not near(value, figure, tol):
             bad.append(f"{what}: {value!r}, by hand {figure!r}")
 report(not bad, f"{len(READS)} reads on both channels: question bytes 'address 00 00', replies (0x101, 0x111) decoded to the hand-worked figures" + "".join("\n        " + b for b in bad))
-report({a for a, *_ in READS} == set(range(38)) == set(R.REGISTERS), "the table reads every register, 0 to 37")
+report({a for a, *_ in READS} == set(range(40)) == set(R.REGISTERS), "the table reads every register, 0 to 39")
 report(P.parse_reply(P.Frame(0x100, H("08 03 25"))) is None and P.parse_reply(P.Frame(0x101, H("08 03"))) is None
        and P.parse_reply(P.Frame(0x101, H("88 03 25"))) is None and P.parse_reply(P.Frame(0x121, H("08 03 25"))) is None,
        "not taken for a reply: a command's identifier, two bytes, the write bit set, another node's identifier")
@@ -239,7 +242,7 @@ text = (ROOT / "fpga/dual/rtl/can_regs2.v").read_text()
 read_case = text[text.index("always @* case (addr[5:0])"):text.index("default: rd = 16'd0;")]
 write_case = text[text.index("4'd6: if (addr[7]) begin"):text.index("end else begin\n                    held <= rd")]
 readable = {int(n) for n in re.findall(r"\d'd(\d+): rd =", read_case)}
-writable = {int(n) for n in re.findall(r"\d'd(\d+): (?:begin )?\w+ <=", write_case)}
+writable = {int(n) for n in re.findall(r"\d'd(\d+): (?:begin )?(?:if \([^)]+\) )?\w+ <=", write_case)}
 mine_r = {a for a, r in R.REGISTERS.items() if "r" in r.access}
 mine_w = {a for a, r in R.REGISTERS.items() if "w" in r.access}
 report(readable == mine_r, f"readable registers: the Verilog's read case has {len(readable)}, the library {len(mine_r)}" + ("" if readable == mine_r else f"; differ in {sorted(readable ^ mine_r)}"))

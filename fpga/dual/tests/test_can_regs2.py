@@ -56,11 +56,11 @@ NBT = 36                                # clocks per bit at the slow rate (can_f
 INPUTS = [("rst", 1), ("ident_load", 1), ("ident_load_m", 1), ("ident_load_f", 1), ("ident_kff", 16),
           ("ident_pairs", 6), ("ident_offset", 13), ("ident_dir", 1), ("ident_kp", 16), ("ident_ki", 16),
           ("ident_dv", 16), ("ident_di", 16), ("ident_dvq", 16), ("ident_ds", 16), ("ident_tau", 16),
-          ("ident_moved", 32), ("ident_flags", 9), ("vbus", 12), ("proof_word", 16), ("budget", 16), ("effective_limit", 16), ("temp_board", 12), ("temp_motor", 12), ("speed", 16), ("position", 16), ("status", 16),
+          ("ident_moved", 32), ("ident_flags", 9), ("vbus", 12), ("proof_word", 16), ("speed_guard_word", 16), ("budget", 16), ("effective_limit", 16), ("temp_board", 12), ("temp_motor", 12), ("speed", 16), ("position", 16), ("status", 16),
           ("id", 16), ("iq", 16), ("angle", 16)]
 OUTPUTS = [("run_req", 1), ("clear_fault", 1), ("heartbeat", 1), ("iq_cmd", 16), ("id_cmd", 16), ("kp", 16),
            ("ki", 16), ("target", 16), ("g1", 16), ("g2", 16), ("aux", 16), ("pairs", 6), ("offset", 13), ("dir", 1),
-           ("ident_start", 1), ("i_test", 16), ("kff", 16), ("batt_max", 16), ("regen_max", 16), ("i_max", 16)]
+           ("ident_start", 1), ("i_test", 16), ("kff", 16), ("batt_max", 16), ("regen_max", 16), ("i_max", 16), ("speed_max", 16)]
 IN_BITS = dict(INPUTS)
 PULSES = ("clear_fault", "heartbeat", "ident_start")        # outputs that last one clock
 
@@ -71,12 +71,12 @@ RESET.update(pairs=7, i_max=11916)      # "60 A after reset": 11916 is the value
 WRITE = {1: ("iq_cmd", 0xFFFF), 2: ("id_cmd", 0xFFFF), 3: ("kp", 0xFFFF), 4: ("ki", 0xFFFF), 6: ("aux", 0xFFFF),
          7: ("target", 0xFFFF), 12: ("g1", 0xFFFF), 13: ("g2", 0xFFFF), 17: ("i_test", 0xFFFF), 18: ("pairs", 0x3F),
          19: ("offset", 0x1FFF), 20: ("dir", 1), 29: ("kff", 0xFFFF), 30: ("batt_max", 0xFFFF),
-         31: ("regen_max", 0xFFFF), 32: ("i_max", 0xFFFF)}
+         31: ("regen_max", 0xFFFF), 32: ("i_max", 0xFFFF), 38: ("speed_max", 0xFFFF)}
 READ_IN = {8: ("status", 0xFFFF), 9: ("id", 0xFFFF), 10: ("iq", 0xFFFF), 11: ("angle", 0xFFFF), 14: ("speed", 0xFFFF),
            15: ("position", 0xFFFF), 21: ("ident_dv", 0xFFFF), 22: ("ident_di", 0xFFFF), 23: ("ident_tau", 0xFFFF),
            24: ("ident_moved", 0xFFFF), 25: ("ident_dvq", 0xFFFF), 26: ("ident_ds", 0xFFFF),
            27: ("ident_flags", 0x1FF), 28: ("vbus", 0xFFF), 33: ("proof_word", 0xFFFF),
-           34: ("temp_board", 0xFFF), 35: ("temp_motor", 0xFFF), 36: ("budget", 0xffff), 37: ("effective_limit", 0xffff)}
+           34: ("temp_board", 0xFFF), 35: ("temp_motor", 0xFFF), 36: ("budget", 0xffff), 37: ("effective_limit", 0xffff), 39: ("speed_guard_word", 0xffff)}
 WRITABLE = sorted(WRITE)
 LOADS = {"ident_load": [("kp", "ident_kp"), ("ki", "ident_ki")],                    # what each "load" input copies in
          "ident_load_f": [("kff", "ident_kff")],
@@ -91,7 +91,7 @@ def model_read(addr, out, inp):
     if a in READ_IN:
         name, mask = READ_IN[a]
         return inp[name] & mask
-    return 0                            # 0 (control), 5 (heartbeat), 16 (identify) and 38..63 read as 0
+    return 0                            # 0 (control), 5 (heartbeat), 16 (identify) and 40..63 read as 0
 
 
 def model_write(addr, value, out, status):
@@ -107,6 +107,8 @@ def model_write(addr, value, out, status):
         out["heartbeat"] = 1
     elif a == 16:
         out["ident_start"] = value & 1
+    elif a == 38 and (out["run_req"] or status & 4):
+        return
     elif a in WRITE:
         name, mask = WRITE[a]
         out[name] = value & mask

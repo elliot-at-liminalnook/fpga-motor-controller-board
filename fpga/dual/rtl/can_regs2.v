@@ -49,6 +49,8 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
     input  wire signed [15:0] ident_kff,
     output reg  signed [15:0] kff,
     output reg  signed [15:0] batt_max, regen_max, i_max,
+    output reg         [15:0] speed_max,
+    input  wire        [15:0] speed_guard_word,
     input  wire        [5:0]  ident_pairs,
     input  wire        [12:0] ident_offset,
     input  wire               ident_dir,
@@ -91,6 +93,7 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
         5'd25: rd = ident_dvq; 5'd26: rd = ident_ds; 5'd27: rd = {7'd0, ident_flags}; 5'd28: rd = {4'd0, vbus}; 5'd29: rd = kff; 5'd30: rd = batt_max; 5'd31: rd = regen_max; 6'd32: rd = i_max;
         6'd33: rd = proof_word; 6'd34: rd = {4'd0,temp_board}; 6'd35: rd = {4'd0,temp_motor};
         6'd36: rd = budget; 6'd37: rd = effective_limit;
+        6'd38: rd = speed_max; 6'd39: rd = speed_guard_word;
         default: rd = 16'd0;
     endcase
     always @(posedge clk) begin
@@ -100,7 +103,7 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
         if (ident_load_f && !rst) kff <= ident_kff;
         if (ident_load_m && !rst) begin pairs <= ident_pairs; offset <= ident_offset; dir <= ident_dir; end
         if (rst) begin
-            step <= 0; run_req <= 1'b0; iq_cmd <= 0; id_cmd <= 0; kp <= 0; ki <= 0; target <= 0; g1 <= 0; g2 <= 0; aux <= 0; pairs <= 6'd7; offset <= 0; dir <= 1'b0; i_test <= 0; kff <= 0; batt_max <= 0; regen_max <= 0; i_max <= 16'sd11916; addr <= 0; hi <= 0; rx_raddr <= 0; busy <= 1'b0; q <= 1'b0;
+            step <= 0; run_req <= 1'b0; iq_cmd <= 0; id_cmd <= 0; kp <= 0; ki <= 0; target <= 0; g1 <= 0; g2 <= 0; aux <= 0; pairs <= 6'd7; offset <= 0; dir <= 1'b0; i_test <= 0; kff <= 0; batt_max <= 0; regen_max <= 0; i_max <= 16'sd11916; speed_max <= 0; addr <= 0; hi <= 0; rx_raddr <= 0; busy <= 1'b0; q <= 1'b0;
         end else case (step)
             // The controller's store answers one clock after the address is given: each byte gets two clocks.
             4'd0: if (rx_valid && rx_id == ID && rx_dlc == 4'd3) begin rx_raddr <= 6'd0; step <= 4'd1; end
@@ -137,6 +140,7 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
                         5'd30: batt_max <= value;
                         5'd31: regen_max <= value;
                         6'd32: i_max <= value;
+                        6'd38: if (!status[2] && !run_req) speed_max <= value;
                         default: ;
                     endcase
                   end else if (busy) begin

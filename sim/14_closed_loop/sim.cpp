@@ -524,7 +524,7 @@ int main(int argc, char** argv) {
     int lead = -1;
     for (size_t k = 0; k < b.s.ind.size(); k++) if (b.s.ind[k].a == b.s.node("LEAD") || b.s.ind[k].b == b.s.node("LEAD")) lead = (int)k;
     const double lead_sign = b.s.ind[lead].a == b.s.node("LEAD") ? 1 : -1;     // found once: looked up by name every clock, it cost time
-    bool precooled=false, fault_fixture=false;
+    bool precooled=false, fault_fixture=false, envelope_fixture=false;
     bool aged[2]={false,false};
     std::vector<Frame> frames; std::vector<Event> events; long total = 0, log_from = 0; int every = 1800;
     {
@@ -533,6 +533,7 @@ int main(int argc, char** argv) {
             std::istringstream ls(line); std::string kind; ls >> kind;
             if (kind == "T") ls >> total;
             else if (kind == "PRECOOLED") precooled=true;
+            else if (kind == "ENVELOPE_FIXTURE") envelope_fixture=true;
             else if (kind == "TRIP_FIXTURE") fault_fixture=true;
             else if (kind == "LOG") ls >> every;
             else if (kind == "LOGFROM") ls >> log_from;                  // nothing goes into the .csv before this clock (lesson 22: every clock of a short stretch)
@@ -543,8 +544,9 @@ int main(int argc, char** argv) {
     Vdual_top* top = new Vdual_top;
 #ifdef TRIP_FIXTURE
     top->bench_fault=fault_fixture;
+    top->bench_envelope=envelope_fixture;
 #else
-    if(fault_fixture) { fprintf(stderr,"TRIP_FIXTURE requires an instrumented simulator\n");return 2; }
+    if(fault_fixture || envelope_fixture) { fprintf(stderr,"fixture requires an instrumented simulator\n");return 2; }
 #endif
     int run_net = b.dnet("RUN"), sys_ok = b.dnet("SYS_OK");
     // Module wrapper tri-states both chip selects through startup. Give the
@@ -747,6 +749,12 @@ int main(int argc, char** argv) {
             ++active[ch];
         }
         for(int ch=0;ch<2;ch++) {
+            static int prior_guard[2]={-1,-1};
+            int guard=ch?CH(1,speed_guard_word):CH(0,speed_guard_word);
+            if(guard!=prior_guard[ch]) {
+                fprintf(ev,"%.9f M%d_SPEED_GUARD %d\n",t,ch+1,guard);
+                prior_guard[ch]=guard;
+            }
             int proof=ch?CH(1,proof_word):CH(0,proof_word);
             if(active[ch]!=prev_pull[ch]) {
                 fprintf(ev,"%.9f M%d_PULL_COUNT %d\n",t,ch+1,active[ch]);

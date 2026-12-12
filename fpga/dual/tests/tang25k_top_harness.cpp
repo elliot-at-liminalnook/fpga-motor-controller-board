@@ -271,10 +271,11 @@ static int reg_now(int n, int addr) {
         case 17: return (unsigned short)CHSIG(n, regs__DOT__i_test); case 18: return CHSIG(n, regs__DOT__pairs);
         case 19: return CHSIG(n, regs__DOT__offset);                 case 20: return CHSIG(n, regs__DOT__dir);
         case 29: return (unsigned short)CHSIG(n, regs__DOT__kff);    case 30: return (unsigned short)CHSIG(n, regs__DOT__batt_max);
+        case 38: return (unsigned short)CHSIG(n, regs__DOT__speed_max);
         case 31: return (unsigned short)CHSIG(n, regs__DOT__regen_max); default: return (unsigned short)CHSIG(n, regs__DOT__i_max);
     }
 }
-static const int ADDRS[] = {0, 1, 2, 3, 4, 6, 7, 12, 13, 17, 18, 19, 20, 29, 30, 31, 32};
+static const int ADDRS[] = {0, 1, 2, 3, 4, 6, 7, 12, 13, 17, 18, 19, 20, 29, 30, 31, 32, 38};
 static void registers_are_reset(const char *when, bool heartbeats_sent = false) {
     for (int n = 0; n < 2; n++) {
         for (int a : ADDRS) if (reg_now(n, a) != REG_RESET(a))

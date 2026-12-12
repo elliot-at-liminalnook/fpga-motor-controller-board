@@ -33,6 +33,13 @@ class RegisterModel:
     def write(self, address, value):
         address &= ADDRESS_MASK
         value &= 0xFFFF
+        status = self.inputs.get(8, 0)
+        if status & 0x14 == 0x14:
+            if address == 0 and not value & 1:
+                self.run_req = 0
+            return
+        if address == 38 and (self.run_req or status & 4):
+            return
         if address == 0:
             self.run_req = value & 1
             if value & 2:
@@ -49,7 +56,7 @@ class RegisterModel:
         address &= ADDRESS_MASK
         if address in self.reg:
             return self.reg[address]
-        return self.inputs.get(address, 0) & 0xFFFF       # 0, 5, 16 and anything above 37 read as 0
+        return self.inputs.get(address, 0) & 0xFFFF       # 0, 5, 16 and anything above 39 read as 0
 
     def frame(self, channel, frame):
         """What this channel's registers do with a frame: a list of answers (none or one)."""
@@ -80,7 +87,7 @@ class SimChannel:
         self.driver_ok, self.adc_ready, self.multiplier_bad = True, True, False
         # Begin these host-only scenarios after a healthy manual clear.
         # Actual startup timing and latching are tested against the RTL.
-        self.regs.inputs.update({33:0x0B03, 34:2048, 35:2048, 36:566, 37:5958})
+        self.regs.inputs.update({33:0x0B03, 34:2048, 35:2048, 36:566, 37:5958, 39:0x1199})
         self.last_heartbeat = None
         self.enabled_at = None
         self.ident_until = None

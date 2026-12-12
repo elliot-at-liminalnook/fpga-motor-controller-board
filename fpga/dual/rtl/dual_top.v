@@ -88,7 +88,9 @@ module dual_top #(
         assign start_v[n] = ident_start; assign tick_v[n] = ident_tick; assign en_v[n] = ident_enabled;
         assign itest_v[16 * n +: 16] = ident_i_test; assign imax_v[16 * n +: 16] = i_max; assign id_v[16 * n +: 16] = id; assign vq_v[16 * n +: 16] = ident_vq;
         assign speed_v[16 * n +: 16] = speed; assign pos_v[32 * n +: 32] = position; assign count_v[13 * n +: 13] = ident_count;
-        wire [15:0] proof_word;
+        wire [15:0] proof_word, speed_max, speed_guard_word;
+        // Invalid/uncommissioned profiles get at most 409 counts/ms.
+        wire [11:0] speed_ceiling = speed_max==0 || speed_max>2599 ? 12'd409 : speed_max[11:0];
         wire [11:0] temp_board, temp_motor, diag_a, diag_b;
         wire [1:0] diag_pair;
         wire diag_valid, stimulating, stimulate, proof_tick, trip_sync, permitted;
@@ -109,7 +111,7 @@ module dual_top #(
             .ident_start(ident_start), .i_test(i_test), .ident_load(ident_load), .ident_load_m(ident_load_m), .ident_load_f(ident_load_f), .ident_kff(ident_kff), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(winding_request), .budget(budget), .effective_limit(i_max), .ident_pairs(ident_pairs),
             .ident_offset(ident_offset), .ident_dir(ident_dir), .ident_kp(ident_kp), .ident_ki(ident_ki), .ident_dv(ident_dv),
             .ident_di(ident_di), .ident_dvq(ident_dvq), .ident_ds(ident_ds), .ident_tau(ident_tau), .ident_moved(ident_moved),
-            .ident_flags(ident_flags), .vbus(vbus), .proof_word(proof_word),
+            .ident_flags(ident_flags), .vbus(vbus), .proof_word(proof_word), .speed_max(speed_max), .speed_guard_word(speed_guard_word),
             .temp_board(temp_board), .temp_motor(temp_motor));
         // A combined clear+run must never release an interlock.
         assign clear_idle[n] = clear_fault && !run_req && status[1:0] == 0;
@@ -120,7 +122,7 @@ module dual_top #(
             .cs_drv_n(cs_drv_n[n]), .adc_miso_b(adc_miso_b[n]), .enc_a(enc_a[n]), .enc_b(enc_b[n]), .enc_z(enc_z[n]), .trip(trip[n]),
             .trip_reset(), .stimulate(stimulate), .stimulating(stimulating),
             .diag_pair(diag_pair), .diag_valid(diag_valid), .diag_a(diag_a), .diag_b(diag_b),
-            .proof_tick(proof_tick), .trip_sync(trip_sync), .heavy(heavy), .stop_fault(blocked[n] || !permitted || thermal_stop), .run_req(run_req), .clear_fault(clear_idle[n]), .heartbeat(heartbeat),
+            .proof_tick(proof_tick), .trip_sync(trip_sync), .heavy(heavy), .max_step(speed_ceiling), .speed_guard_word(speed_guard_word), .stop_fault(blocked[n] || !permitted || thermal_stop), .run_req(run_req), .clear_fault(clear_idle[n]), .heartbeat(heartbeat),
             .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki), .target(target), .g1(g1), .g2(g2), .aux(aux),
             .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max), .i_test(i_test), .ident_i_test(ident_i_test),
             .ident_tick(ident_tick), .ident_enabled(ident_enabled), .ident_vq(ident_vq), .ident_count(ident_count),

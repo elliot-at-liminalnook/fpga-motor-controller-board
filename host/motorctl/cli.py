@@ -67,6 +67,9 @@ def _show(ch, out):
     startup = ch.startup()
     print(f"  startup 0x{startup.raw:04X}  {startup.message}", file=out)
     print(f"  on host silence  {ch.settings()['link_action']}", file=out)
+    guard = ch.speed_guard()
+    print(f"  speed ceiling {guard['ceiling_rpm']:.0f} rpm  intervened {guard['intervened']}"
+          f"  uncalibrated {guard['uncalibrated']}", file=out)
     heat = ch.thermal()
     print(f"  winding cap {heat['applied_a']:.2f} A  {heat['mode']}  {heat['remaining_s']:.1f} s"
           f"  warm {heat['warm']}  critical {heat['critical']}  shutdown {heat['shutdown']}", file=out)
