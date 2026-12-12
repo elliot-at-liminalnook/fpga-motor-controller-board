@@ -130,8 +130,12 @@ Verilog; `controller.py` cites the lines):
 - **Limits.** `set_battery_limits()` (register 30 drawing, 31 charging;
   0 means "no limit" to the board, so a limit too small to be a whole
   step is refused instead of being rounded to 0),
-  `set_winding_limit()` (register 32; more than the board's own 70 A is
-  refused unless insisted on), `set_field_weakening()` (whole amps, in
+  `set_winding_limit()` (register 32; maximum 60 A, including calls using
+  the deprecated override). Read `thermal()` for the current cap and
+  thermal state (36 and 37). The timer rounds down to 102.4 ms bins.
+  The startup cap is 30 A for at least 58 s. The cold burst lasts up to
+  1.99 s from first heavy demand. Cooling or a thermal fault can reduce
+  the cap independently of the requested value. Use, `set_field_weakening()` (whole amps, in
   the high byte of register 6).
 - **Identification.** `identify(test_current_a)` runs the board's own
   measurement of the motor (`fpga/dual/rtl/identify.v`). THE MOTOR TURNS.

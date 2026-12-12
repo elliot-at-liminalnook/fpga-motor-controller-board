@@ -79,3 +79,36 @@ mass alone does not establish a sink-to-air resistance.
   blocked rotor, uneven loading, repeated restarts, disconnected sensor,
   fan loss and degraded contact. Confirm the actual assembly stays within
   all component limits and fails safely. No cooling rating is released.
+
+## Implemented guard and remaining uncertainties
+
+The production top samples both inputs per channel. Each has a 10 kΩ
+pull-up. Using the TDK B57330V2103F260 curve 8509 and the ideal divider
+4096 × R/(10000 + R), code 1024 is about 57 °C, 576 about 81 °C and
+1152 about 52 °C. See [TDK p. 3](https://www.tdk-electronics.tdk.com/inf/50/db/ntc/NTC_SMD_Standard_series_0603.pdf#page=3).
+These are nominal **sensor** temperatures. The motor curve is assumed
+identical and must be confirmed. Neither winding nor junction temperature
+can be inferred from these thresholds alone.
+
+- Either code below 1024 returns to the 30 A ceiling. Below 576 or
+  at least 4050 latches shutdown. This includes uninitialized readings.
+  Clear only while stopped with both inputs in 1152–4049.
+- Boot, shutdown, heat and a spent burst cost 1,160,000 carrier periods
+  at 20 kHz. To restore boost both sensors must recover and the channel
+  must be off, at zero torque demand in current mode with light references,
+  disabled by its cap, or commanded to at most 30 A. During recovery
+  the timer may expire while holding a load. That alone cannot rearm it.
+- First identification or sum of absolute current references above
+  5958 counts during RUN spends the whole 39,800-period window even
+  if briefly disarmed. The triangle bound can count a diagonal vector
+  early. It is independent of the vector limiter. A command ceiling
+  cannot guarantee measured peak current during ripple or a transient.
+- Register 36 bits 15–12 indicate shutdown, critical input, warm input
+  and boost enabled. Bits 11–10 encode cooling, available and spending
+  as 0, 1 and 2. Bits 9–0 give whole 102.4 ms bins left. Register 37
+  reads the effective cap in Q15 units of 165 A. Register 32 retains
+  the requested value. The Verilator trip fixture injects a failed cap
+  only for protection tests and is absent from synthesized logic.
+
+Recheck thresholds against sensor tolerance, ADC errors, thermal lag,
+the final copper loss map and both loaded channels before release.

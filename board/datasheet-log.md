@@ -1767,7 +1767,7 @@ curve or drawing was needed). Four documents are new.
 
 | What the datasheet says | What the board does with it | Where |
 |---|---|---|
-| B57330V2103F260: 10 kΩ at 25 °C, ±1 %; B25/50 3380 K; B25/85 3435 K ±1 %; "260" the 180 mm reel | TH1, TH2's value string; priced in `bom.py` by NCP18XH103F03RB as a stand-in | NTC p2, p3 |
+| B57330V2103F260: 10 kΩ at 25 °C, ±1 %; B25/50 3380 K; B25/85 3435 K, B25/100 3455 K ±1 % (curve 8509); "260" the 180 mm reel | TH1, TH2's value string; priced in `bom.py` by NCP18XH103F03RB as a stand-in | NTC p2, p3 |
 | SPC02SYAN: closed-top 2.54 mm shorting link; the code read with the page's key | the CAN END link as a BOM line (`circuit.LOOSE_PARTS`) | SUL printed p129 (PDF p131) |
 | FLEXI-E 2.5 mm²: 32 A; 4 mm²: 42 A; 6 mm²: 54 A | motor and battery pads now take 6 mm² wire (`check.py` [42 g]) | STB p9, p11 |
 | D/CRCW1206 e3: 0.25 W at 70 °C, 200 V | R104 in 1206; `bom.py`'s 1206 rating | `vishay_dcrcwe3.pdf` p1 |

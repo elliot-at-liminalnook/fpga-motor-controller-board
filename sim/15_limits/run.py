@@ -77,6 +77,7 @@ def start(s, theta=0.0, offset=0):
 
 def ladder():
     s = rig.Scenario(T_LADDER)
+    s.setup.append("TRIP_FIXTURE")
     s.log_every = 257           # seven points a PWM period, and not in step with it: an average of them is a true average
     start(s, THETA, OFFSET)
     s.event(0, "locked1", 1); s.event(0, "locked2", 1)
@@ -93,6 +94,7 @@ def ladder():
 
 def speed(name, battery, supply_r):
     s = rig.Scenario(T_END)
+    s.setup.append("PRECOOLED")
     s.rig(battery=battery, supply_r=supply_r)
     start(s)
     s.write(T_GO, 1, 1, amps(30)); s.write(T_GO, 2, 1, amps(60)); s.write(T_BRAKE, 2, 1, amps(-60))
@@ -104,6 +106,7 @@ def features():
     """Channel 1: 60 A asked, battery draw limited to 15 A, and later braking with charge limited to 8 A.
     Channel 2: 30 A asked with up to 30 A of field weakening; runs on to its top speed."""
     s = rig.Scenario(T_FEAT)
+    s.setup.append("PRECOOLED")
     start(s)
     s.event(T_END, "run", 0)       # then the stop line: both bridges off, channel 2 above the speed the battery holds by itself
     s.write(1e-3, 1, 30, amps(BATT_MAX)); s.write(1e-3, 1, 31, amps(REGEN_MAX))
@@ -121,6 +124,7 @@ def stops():
     """Channel 1: 70 A asked and up to 60 A of field weakening: the two together must stay within 60 A.
     Channel 2: as in features(), 30 A and up to 30 A of field weakening, to its top speed; then the HOST asks for a stop."""
     s = rig.Scenario(T_FIN)
+    s.setup.append("PRECOOLED")
     start(s)
     s.write(1e-3, 1, 6, FW_BIG << 8); s.write(1e-3, 2, 6, FW_MAX << 8)
     s.write(T_GO, 1, 1, amps(70)); s.write(T_GO, 2, 1, amps(30))
@@ -147,6 +151,7 @@ T_AUD_STOP, T_AUD_SPEED, T_AUD = 0.060, 0.120, 0.260
 
 def audit():
     s = rig.Scenario(T_AUD)
+    s.setup.append("PRECOOLED")
     start(s)
     s.motor(1, R=1000.0)                    # after start(): the later line wins
     s.motor(2, sensor=-1)
@@ -180,7 +185,8 @@ def corner_by_hand(i, vbus):
 
 print("Lesson 15: how much the board can do")
 print("1. Build, and run the six cases (at once; about three minutes)")
-rig.build()
+print("Burst cases assume the board has already cooled for 58 s. TRIP_FIXTURE cases inject a failed software clamp in a Verilator-only copy.")
+rig.build(trip_fixture=True)
 with ThreadPoolExecutor(6) as pool:
     jobs = [pool.submit(ladder), pool.submit(speed, "limits_full", 50.4, 0.05), pool.submit(speed, "limits_low", 36.0, 0.10), pool.submit(features), pool.submit(stops),
             pool.submit(audit)]

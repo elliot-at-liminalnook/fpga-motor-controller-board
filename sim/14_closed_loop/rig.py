@@ -36,7 +36,7 @@ def verilator():
     raise SystemExit("Verilator is not installed: `sudo pacman -S verilator`, or see sim/14_closed_loop/README.md")
 
 
-def build(quiet=True):
+def build(quiet=True, *, trip_fixture=False):
     import netlist
     BUILD.mkdir(exist_ok=True)
     text, counts, digital = netlist.build()
@@ -47,10 +47,24 @@ def build(quiet=True):
     made = subprocess.run([sys.executable, str(ROOT / 'fpga' / 'dual' / 'make_foc_core2.py'), '--check'], capture_output=True, text=True)
     if made.returncode != 0:
         raise SystemExit(made.stderr)
+    rtl = list(RTL)
+    extra = ""
+    if trip_fixture:
+        # Test hardware trips beyond the operational software limit only
+        # in an instrumented, simulation-only copy. Never edit RTL in place.
+        src = rtl[0].read_text()
+        assert src.count(".applied(i_max)")==1 and src.count("input  wire clk, hold,")==1
+        src = src.replace("input  wire clk, hold,", "input wire bench_fault, input wire clk, hold,")
+        src = src.replace("        thermal_guard heat", """        wire signed [15:0] guarded;
+        assign i_max = bench_fault ? winding_request : guarded;
+        thermal_guard heat""").replace(".applied(i_max)",".applied(guarded)")
+        rtl[0] = BUILD/"fault_fixture.v"
+        rtl[0].write_text("`ifdef VERILATOR\n"+src+"\n`endif\n")
+        extra = " -DTRIP_FIXTURE"
     cmd, env = verilator()
     run = subprocess.run(cmd + ["--cc", "--exe", "--build", "-j", os.environ.get("PYTHON_CPU_COUNT", "8"), "-O3", "--public-flat-rw", "-Wno-fatal", "--top-module", "dual_top",
-                                "-Mdir", str(BUILD / "obj"), "-CFLAGS", f"-O3 -march=native -std=c++17 -I{BUILD}", "-o", str(BUILD / "sim")]
-                         + [str(f) for f in RTL] + [str(HERE / "sim.cpp")], capture_output=True, text=True, env={**os.environ, **env})
+                                "-Mdir", str(BUILD / "obj"), "-CFLAGS", f"-O3 -march=native -std=c++17 -I{BUILD}{extra}", "-o", str(BUILD / "sim")]
+                         + [str(f) for f in rtl] + [str(HERE / "sim.cpp")], capture_output=True, text=True, env={**os.environ, **env})
     if run.returncode != 0:
         raise SystemExit("the build failed:\n" + (run.stdout + run.stderr)[-3000:])
     return counts

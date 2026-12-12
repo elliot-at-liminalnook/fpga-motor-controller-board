@@ -76,6 +76,8 @@ REGISTERS = {r.address: r for r in [
     _R(33, "startup", "r", False, "bits", "latch test, manual clear and rest status"),
     _R(34, "board_ntc", "r", False, "converter code", "board thermistor, 12 bits"),
     _R(35, "motor_ntc", "r", False, "converter code", "motor thermistor, 12 bits"),
+    _R(36, "thermal", "r", False, "bits", "temperature faults and burst timer"),
+    _R(37, "effective_limit", "r", False, "Q15", "active winding current limit"),
 ]}
 BY_NAME = {r.name: r for r in REGISTERS.values()}
 # what each writable register holds after reset (can_regs2.v, "if (rst)")

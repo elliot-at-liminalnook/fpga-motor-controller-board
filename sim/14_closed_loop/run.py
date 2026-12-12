@@ -132,14 +132,17 @@ print(f"        the board has {counts['parts on the board']} parts. In the simul
 report(counts["calls made"] > 150, "every part in the signal path has a model (a part with none stops the build)")
 
 # Readback bit flipped in one channel, missing fault clear and a deliberate restart.
-s = rig.Scenario(21e-3)
+s = rig.Scenario(49e-3)
 start(s, both_locked=True)
 s.event(0, "corrupt_drv1", 4)
 s.event(7e-3, "corrupt_drv1", 0)
 s.write(8e-3, 1, 0, 1)
 s.write(12e-3, 1, 0, 2)
-s.write(13e-3, 1, 0, 1)
-s.heartbeats(21e-3)
+# First clear requests a complete new proof. Keep both enables under
+# observation until a separate manual clear and subsequent RUN.
+s.write(39e-3, 1, 0, 2)
+s.write(40e-3, 1, 0, 1)
+s.heartbeats(49e-3)
 fault, stats, startup = s.run("readback")
 for n in (1, 2):
     def edges(signal):
@@ -162,6 +165,9 @@ bad = (fault["t"] > 6.5e-3) & (fault["t"] < 12e-3)
 report(bad.any() and np.all(fault["status1"][bad].astype(int) & 0x800)
        and not fault["en1"][bad].any() and np.all(fault["en2"][bad]),
        "bad register 4 readback disables only motor 1, latches bit 11 and rejects run without clear")
+retry = [int(v) for t,key,v in startup if t>0 and key=="M1_PROOF"]
+report(retry == [6,0,1,2,3,4,5] and not fault["en1"][(fault["t"]>0.0065)&(fault["t"]<0.040)].any(),
+       f"failed start, complete retest and no power before fresh RUN: {retry}")
 report(stats["drv_pass1"] == 1 and stats["drv_early1"] == 0 and stats["drv_overlap1"] == 0
        and int(fault["status1"][-1]) & 0xa00 == 0x200,
        "manual restart reprograms the driver, reads all five settings and allows PWM")
@@ -181,7 +187,8 @@ s.event(T_UNSHORT, "short2", 0)
 s.event(T_GROUND, "ground2", 1)
 s.event(T_UNGROUND, "ground2", 0)
 s.write(T_CLEAR, 2, 0, 2)
-t_again = s.write(T_CLEAR + 1e-3, 2, 0, 1)
+s.write(T_CLEAR + 26e-3, 2, 0, 2)
+t_again = s.write(T_CLEAR + 27e-3, 2, 0, 1)
 s.event(T_LOAD, "load1", LOAD)
 s.write(T_FILTER, 2, 6, 1)
 for address, value in ((12, G1_SPD), (13, G2_SPD), (7, SPEED_TARGET), (6, MODE_SPEED)):
@@ -230,7 +237,10 @@ if t_trip and t_off and t_over:
     report(summary["peak2"] < 80 + slope * (lag + 0.8e-6), f"the highest current in a shunt: {summary['peak2']:.0f} A. By hand, no more than 80 A + {slope / 1e6:.0f} A/us x {(lag + 0.8e-6) * 1e6:.1f} us = "
            f"{80 + slope * (lag + 0.8e-6):.0f} A (the bus across the cable's 2 uH)")
     report(when(events, "M1_TRIP", 1, T_SHORT) is None, "channel 1 did not trip")
-back = mean(a, "iq_true2", 100e-3, 118e-3)
+retry = [int(v) for t,key,v in events if t>0 and key=="M2_PROOF"]
+report(retry == [6,0,1,2,3,4,5] and not a["en2"][(a["t"]>0.061)&(a["t"]<0.107)].any(),
+       f"short requires full proof and separate restart: {retry}")
+back = mean(a, "iq_true2", 115e-3, 119e-3)
 report(abs(back / STEP_I - 1) < 0.02, f"short removed, 'clear faults' and 'run' sent: motor 2 is back at {back:.2f} A")
 slow = mean(a, "iq_true2", 140e-3, 190e-3)
 chan2 = [c for name, c in sorted(conv.items())][2]

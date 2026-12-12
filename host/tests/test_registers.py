@@ -112,6 +112,8 @@ READS = [
     (31, "1F 07 C2", R.q15_to_amps, 10.0, 0.003, "battery charge limit"),
     (33, "21 0B 03", int, 0x0B03, 0, "startup passed and stationary"),
     (34, "22 08 00", int, 2048, 0, "board thermistor code"),
+    (36, "24 18 13", int, 0x1813, 0, "thermal burst"),
+    (37, "25 17 46", int, 5958, 0, "effective winding limit"),
     (35, "23 07 D0", int, 2000, 0, "motor thermistor code"),
     (32, "20 2E 8C", R.q15_to_amps, 60.0, 0.003, "winding limit: 11916 -> 60.002 A"),
 ]
@@ -129,7 +131,7 @@ for address, reply, convert, figure, tol, what in READS:
         if (value != figure) if tol is None else not near(value, figure, tol):
             bad.append(f"{what}: {value!r}, by hand {figure!r}")
 report(not bad, f"{len(READS)} reads on both channels: question bytes 'address 00 00', replies (0x101, 0x111) decoded to the hand-worked figures" + "".join("\n        " + b for b in bad))
-report({a for a, *_ in READS} == set(range(36)) == set(R.REGISTERS), "the table reads every register, 0 to 35")
+report({a for a, *_ in READS} == set(range(38)) == set(R.REGISTERS), "the table reads every register, 0 to 37")
 report(P.parse_reply(P.Frame(0x100, H("08 03 25"))) is None and P.parse_reply(P.Frame(0x101, H("08 03"))) is None
        and P.parse_reply(P.Frame(0x101, H("88 03 25"))) is None and P.parse_reply(P.Frame(0x121, H("08 03 25"))) is None,
        "not taken for a reply: a command's identifier, two bytes, the write bit set, another node's identifier")

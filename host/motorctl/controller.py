@@ -330,14 +330,23 @@ class Channel:
                 raise ValueError(f"{amps} A is below one step and would be read as \"no limit\"")
             self.write_checked(address, raw)
 
+    def thermal(self):
+        """Two successive reads. The timer rounds down in 102.4 ms bins."""
+        word = self.read(36)
+        return dict(shutdown=bool(word & 0x8000), critical=bool(word & 0x4000),
+                    warm=bool(word & 0x2000), boost=bool(word & 0x1000),
+                    mode=("cooling", "available", "spending", "invalid")[(word >> 10) & 3],
+                    remaining_s=(word & 1023) * 0.1024,
+                    applied_a=R.q15_to_amps(self.read(37)))
+
     def set_winding_limit(self, amps, above_advised=False):
         """Register 32: the most current in the windings, torque and field weakening together. The board sets 60 A
         at reset; can_regs2.v records that at 76 A the ripple reached the board's 80 A hardware trip, so more than
-        60 A is refused unless above_advised=True."""
+        60 A is refused even with the deprecated override. Read thermal() for the applied cap."""
         if amps <= 0:
             raise ValueError("the winding limit must be above 0 (0 would allow no current at all)")
-        if amps > R.I_MAX_ADVISED_A and not above_advised:
-            raise ValueError(f"{amps} A is above the {R.I_MAX_ADVISED_A:.0f} A the board sets itself (see can_regs2.v); pass above_advised=True to insist")
+        if amps > R.I_MAX_ADVISED_A:
+            raise ValueError(f"{amps} A is above the {R.I_MAX_ADVISED_A:.0f} A the board sets itself (see dual_top.v)")
         self.write_checked(32, R.amps_to_q15(amps))
 
     def set_field_weakening(self, amps):

@@ -64,7 +64,9 @@ module dual_top #(
         wire        dir, ident_start, ident_load, ident_load_m, ident_dir;
         wire        ident_load_f;
         wire signed [15:0] kff, ident_kff;
-        wire signed [15:0] batt_max, regen_max, i_max;
+        wire signed [15:0] batt_max, regen_max, i_max, winding_request;
+        wire [15:0] budget;
+        wire thermal_stop, heavy;
         wire signed [15:0] i_test, ident_kp, ident_ki;
         wire signed [15:0] ident_i_test;          // i_test held within 0 .. i_max by channel_core.v (audit 2026-12-10, finding 4)
         // what the shared identify.v measured for THIS channel: kept from when it last worked on this channel
@@ -95,11 +97,16 @@ module dual_top #(
             .valid(diag_valid), .pair_index(diag_pair), .a(diag_a), .b(diag_b), .bus(vbus),
             .position(ident_count), .stimulate(stimulate), .reset_latch(trip_reset[n]),
             .passed(permitted), .report(proof_word), .temp_board(temp_board), .temp_motor(temp_motor));
+        thermal_guard heat (.clk(clk),.rst(rst),.tick(proof_tick),.clear_idle(clear_idle[n]),
+            .running(status[2]),.heavy(heavy),
+            .light(!heavy && !s_active && aux[3:2]==0 && iq_cmd==0 && id_cmd==0),
+            .temp_board(temp_board),.temp_motor(temp_motor),.requested(winding_request),
+            .applied(i_max),.shutdown(thermal_stop),.budget(budget));
         can_regs2 #(.ID(CAN_ID + 16 * n)) regs (.clk(clk), .rst(rst), .can_rx(can_rx), .can_tx(tx[n]), .run_req(run_req),
             .clear_fault(clear_fault), .heartbeat(heartbeat), .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki),
             .target(target), .g1(g1), .g2(g2), .aux(aux), .speed(speed), .position(position[15:0]),
             .status(status), .id(id), .iq(iq), .angle(angle), .pairs(pairs), .offset(offset), .dir(dir),
-            .ident_start(ident_start), .i_test(i_test), .ident_load(ident_load), .ident_load_m(ident_load_m), .ident_load_f(ident_load_f), .ident_kff(ident_kff), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max), .ident_pairs(ident_pairs),
+            .ident_start(ident_start), .i_test(i_test), .ident_load(ident_load), .ident_load_m(ident_load_m), .ident_load_f(ident_load_f), .ident_kff(ident_kff), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(winding_request), .budget(budget), .effective_limit(i_max), .ident_pairs(ident_pairs),
             .ident_offset(ident_offset), .ident_dir(ident_dir), .ident_kp(ident_kp), .ident_ki(ident_ki), .ident_dv(ident_dv),
             .ident_di(ident_di), .ident_dvq(ident_dvq), .ident_ds(ident_ds), .ident_tau(ident_tau), .ident_moved(ident_moved),
             .ident_flags(ident_flags), .vbus(vbus), .proof_word(proof_word),
@@ -113,7 +120,7 @@ module dual_top #(
             .cs_drv_n(cs_drv_n[n]), .adc_miso_b(adc_miso_b[n]), .enc_a(enc_a[n]), .enc_b(enc_b[n]), .enc_z(enc_z[n]), .trip(trip[n]),
             .trip_reset(), .stimulate(stimulate), .stimulating(stimulating),
             .diag_pair(diag_pair), .diag_valid(diag_valid), .diag_a(diag_a), .diag_b(diag_b),
-            .proof_tick(proof_tick), .trip_sync(trip_sync), .stop_fault(blocked[n] || !permitted), .run_req(run_req), .clear_fault(clear_idle[n]), .heartbeat(heartbeat),
+            .proof_tick(proof_tick), .trip_sync(trip_sync), .heavy(heavy), .stop_fault(blocked[n] || !permitted || thermal_stop), .run_req(run_req), .clear_fault(clear_idle[n]), .heartbeat(heartbeat),
             .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki), .target(target), .g1(g1), .g2(g2), .aux(aux),
             .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max), .i_test(i_test), .ident_i_test(ident_i_test),
             .ident_tick(ident_tick), .ident_enabled(ident_enabled), .ident_vq(ident_vq), .ident_count(ident_count),
@@ -305,6 +312,67 @@ module trip_proof(
                 (!idle || moving || !bus_ok || timed_out || (&stale))) begin
                 stage <= FAILED; fault <= 12; pulse <= 0;
             end
+        end
+    end
+endmodule
+
+// Independent per motor. Always count carrier periods, including OFF,
+// pauses during SPI reconfiguration, and loss of host communication.
+// A reset earns no fresh boost. At 20 kHz the two intervals are 58 s
+// and 1.99 s (reserve 10 ms for detection, pacing and current decay).
+module thermal_guard (
+    input wire clk, rst, tick, clear_idle, running, heavy, light,
+    input wire [11:0] temp_board, temp_motor,
+    input wire signed [15:0] requested,
+    output wire signed [15:0] applied,
+    output reg shutdown,
+    output wire [15:0] budget
+);
+    localparam [20:0] RECOVERY=21'd1160000, BURST=21'd39800;
+    localparam [1:0] COOLING=0, AVAILABLE=1, SPENDING=2;
+    reg [20:0] remaining;
+    reg [1:0] mode;
+    // 10 k NTC to ground on each input. Lower code is hotter. Upper
+    // rail and missing readings also inhibit. See board/dual/COOLING.md.
+    wire warm = temp_board < 1024 || temp_motor < 1024;
+    wire cool = temp_board >= 1152 && temp_motor >= 1152;
+    wire invalid = temp_board >= 4050 || temp_motor >= 4050;
+    wire critical = temp_board < 576 || temp_motor < 576 || invalid;
+    wire boost = (mode==AVAILABLE || mode==SPENDING) && !warm && !critical && !shutdown;
+    wire signed [15:0] ceiling = boost ? 16'sd11916 : 16'sd5958;
+    assign applied = requested[15] || critical || shutdown ? 16'sd0 :
+                     requested < ceiling ? requested : ceiling;
+    assign budget = {shutdown,critical,warm,boost,mode,remaining[20:11]};
+
+    always @(posedge clk) begin
+        if (rst) begin
+            remaining <= RECOVERY;
+            mode <= COOLING;
+            shutdown <= 0;
+        end else begin
+            if (clear_idle && !running && cool && !invalid) shutdown <= 0;
+            if (critical) shutdown <= 1;
+            if (warm || critical || shutdown) begin
+                mode <= COOLING;
+                remaining <= RECOVERY;
+            end else if (tick) case(mode)
+                COOLING: begin
+                    if (remaining!=0) remaining <= remaining - 1'b1;
+                    else if (cool && (!running || light || applied==0 || requested<=5958))
+                        mode <= AVAILABLE;
+                end
+                AVAILABLE: begin
+                    if (running && heavy) begin
+                        mode <= SPENDING;
+                        remaining <= BURST;
+                    end
+                end
+                SPENDING: begin
+                    if (remaining>1) remaining <= remaining - 1'b1;
+                    else begin mode <= COOLING; remaining <= RECOVERY; end
+                end
+                default: begin mode <= COOLING; remaining <= RECOVERY; shutdown <= 1; end
+            endcase
         end
     end
 endmodule

@@ -524,12 +524,16 @@ int main(int argc, char** argv) {
     int lead = -1;
     for (size_t k = 0; k < b.s.ind.size(); k++) if (b.s.ind[k].a == b.s.node("LEAD") || b.s.ind[k].b == b.s.node("LEAD")) lead = (int)k;
     const double lead_sign = b.s.ind[lead].a == b.s.node("LEAD") ? 1 : -1;     // found once: looked up by name every clock, it cost time
+    bool precooled=false, fault_fixture=false;
+    bool aged[2]={false,false};
     std::vector<Frame> frames; std::vector<Event> events; long total = 0, log_from = 0; int every = 1800;
     {
         std::ifstream in(argv[1]); std::string line;
         while (std::getline(in, line)) {
             std::istringstream ls(line); std::string kind; ls >> kind;
             if (kind == "T") ls >> total;
+            else if (kind == "PRECOOLED") precooled=true;
+            else if (kind == "TRIP_FIXTURE") fault_fixture=true;
             else if (kind == "LOG") ls >> every;
             else if (kind == "LOGFROM") ls >> log_from;                  // nothing goes into the .csv before this clock (lesson 22: every clock of a short stretch)
             else if (kind == "F") { Frame f; ls >> f.start >> f.ack >> f.bits; frames.push_back(f); }
@@ -537,6 +541,11 @@ int main(int argc, char** argv) {
         }
     }
     Vdual_top* top = new Vdual_top;
+#ifdef TRIP_FIXTURE
+    top->bench_fault=fault_fixture;
+#else
+    if(fault_fixture) { fprintf(stderr,"TRIP_FIXTURE requires an instrumented simulator\n");return 2; }
+#endif
     int run_net = b.dnet("RUN"), sys_ok = b.dnet("SYS_OK");
     // Module wrapper tri-states both chip selects through startup. Give the
     // synchronous reset two clocks before exposing pins to the board.
@@ -714,6 +723,17 @@ int main(int argc, char** argv) {
             bool whole = true;                                     // not in the pause between two switches: every half-bridge has one switch on
             for (int f = 0; f < 6; f += 2) whole &= b.s.sw[b.fets[f].sw].on != b.s.sw[b.fets[f + 1].sw].on;
             if (whole && (a != bb || bb != c)) { armed = false; frozen = true; fprintf(ev, "%.9f FROZEN 1\n", t); }
+        }
+        // Optional initial condition for burst studies. Skip only the
+        // 58 s cold-board countdown once per channel after a successful
+        // startup and manual clear, while idle. All hot checks still apply.
+        if(precooled && n>=0) {
+            if(!aged[0] && (CH(0,proof_word)&2) && !(CH(0,budget)&0xe000) && !(top->fpga_en&1)) {
+                CH(0,heat__DOT__remaining)=0;aged[0]=true;fprintf(ev,"%.9f M1_PRECOOLED 1\n",t);
+            }
+            if(!aged[1] && (CH(1,proof_word)&2) && !(CH(1,budget)&0xe000) && !(top->fpga_en&2)) {
+                CH(1,heat__DOT__remaining)=0;aged[1]=true;fprintf(ev,"%.9f M2_PRECOOLED 1\n",t);
+            }
         }
         if (!frozen) { top->clk = 0; top->eval(); top->clk = 1; top->eval(); }
         int active[2]={0,0};

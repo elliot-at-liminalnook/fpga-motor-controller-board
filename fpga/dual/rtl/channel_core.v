@@ -86,7 +86,7 @@ module channel_core #(
     input wire stimulate,
     output wire [11:0] diag_a, diag_b,
     output wire [1:0] diag_pair,
-    output wire diag_valid, stimulating, proof_tick, trip_sync,
+    output wire diag_valid, stimulating, proof_tick, trip_sync, heavy,
     input  wire run_req, clear_fault, heartbeat,
     input  wire signed [15:0] iq_cmd, id_cmd, kp, ki, target, g1, g2,
     input  wire signed [15:0] batt_max, regen_max,  // battery current limits, Q15 of 165 A; 0 = none
@@ -126,6 +126,12 @@ module channel_core #(
     wire [W-1:0] cmp_a, cmp_b, cmp_c;
     wire [12:0] count;
     wire signed [15:0] id_ref, iq_ref, vd, vq, iq_want;
+    // Budget by the sum of absolute requested components, which bounds
+    // vector magnitude from above. Also cover open-voltage identification.
+    wire [15:0] id_heat = id_ref[15] ? -id_ref : id_ref;
+    wire [15:0] iq_heat = iq_ref[15] ? -iq_ref : iq_ref;
+    assign heavy = ident_active || ({1'b0,id_heat} + {1'b0,iq_heat} > 17'd5958);
+
     // Converter code 0..4095 -> Q15. WHERE ZERO CURRENT READS IS MEASURED, not taken as 2048, and it is measured
     // WITH THE BRIDGE SWITCHING: each time the bridge starts, the three legs are first driven alike (half the bus
     // each, so no current flows) for ZERO_SKIP + 32 periods, and the last 32 readings of each phase are averaged.

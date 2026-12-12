@@ -306,6 +306,7 @@ SEED = 22000
 def identify_scenario(m, ch, d):
     name, R, L, pairs, kt, J, B, drag, i_test, theta, sensor = m
     s = rig.Scenario(T_END)
+    s.setup.append("PRECOOLED")
     s.motor(ch, R=R, L=L, flux=kt / (1.5 * pairs), pairs=pairs, J=J, B=B, drag=drag, theta=theta, sensor=sensor)
     s.write(1e-3, ch, 17, amps(i_test)); s.write(1e-3, ch, 5, 0); s.write(15e-3, ch, 0, 2); s.write(16e-3, ch, 0, 1)
     s.write(T_IDENT, ch, 16, 1)
@@ -342,6 +343,7 @@ def ramp_scenario(d):
     is asked for positive torque current and channel 2 for negative, so that one meets the high level and the other the low."""
     steps = int(round((RAMP_TO - RAMP_FROM) / RAMP_STEP))
     s = rig.Scenario(T_RAMP + (2 * steps + 2 * steps // 16 + 8) * rig.Scenario.FRAME / CLK)
+    s.setup.append("TRIP_FIXTURE")
     s.log_every = 257
     start15(s, THETA15, OFFSET15)
     s.event(0, "locked1", 1); s.event(0, "locked2", 1)
@@ -381,6 +383,7 @@ def limit_scenario(d):
     """Lesson 15's hardest case for the winding current, on channel 1: 60 A asked (the FPGA's own limit) with up to 60 A
     of field weakening, run up to top speed."""
     s = rig.Scenario(T_LIMIT)
+    s.setup.append("PRECOOLED")
     s.log_every = 257
     start15(s, channels=(1,))
     s.write(1e-3, 1, 6, 60 << 8)
@@ -396,6 +399,7 @@ I_SENSE, T_SENSE = 76.0, 45e-3
 def sense_scenario(d):
     """Both rotors clamped, both asked for 76 A (the largest current lesson 15 held)."""
     s = rig.Scenario(T_SENSE)
+    s.setup.append("TRIP_FIXTURE")
     s.log_every = 257
     start15(s, THETA15, OFFSET15)
     s.event(0, "locked1", 1); s.event(0, "locked2", 1)
@@ -575,7 +579,8 @@ for k, d in enumerate(ideal_noise):
 jobs[("cm",)] = (zero_scenario(cm_board, log_from=18.0e-3), "tol_cm")
 
 print(f"2. Build, and run {len(jobs)} cases: {sum(NDRAW)} drawn boards ({NDRAW} for the five motors) and 5 perfect ones through lesson 16's test (1.28 s each), and {len(jobs) - sum(NDRAW) - 5} short ones")
-rig.build()
+print("Burst cases assume the board has already cooled for 58 s. TRIP_FIXTURE cases inject a failed software clamp in a Verilator-only copy.")
+rig.build(trip_fixture=True)
 order = sorted(jobs, key=lambda key: -jobs[key][0].total)
 def run_or_load(key):
     scenario, name = jobs[key]
