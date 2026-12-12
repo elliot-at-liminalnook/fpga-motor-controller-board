@@ -216,3 +216,10 @@ gate began discharging. The phase took another 455 ns to fall to half
 the bus. Even the quickest hypothetical detector still exceeds the device
 rating. Keep the present filter until the switching network, return geometry
 and device stress have been addressed together.
+
+### Driver supply and drain sense · HOLD
+
+In the [five-port replay](fields/README.md#driver-pin-replay-on-r--hold),
+the steepest 1 µs recovery of VDRAIN is 5.61 to 6.75 V/µs across the
+nine fine-grid cases. Resolve this separately from the switch rating.
+The 150 V switch option alone does not close the driver's slew concern.

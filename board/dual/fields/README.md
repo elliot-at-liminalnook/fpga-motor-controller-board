@@ -653,3 +653,40 @@ the error in interpolation between field samples or actual part spread.
 The deliberately unequal case is a sensitivity. It does not predict
 installed ripple. Verify biased capacitance and loss, and measure
 the individual bypass currents and local temperatures on both bridges.
+
+## Driver pin replay on R · HOLD
+
+Run driver_port.py on filled.json.gz with output driver-port.csv and
+`--grid .20,.16`, then port_transient.py on the R folder containing
+that CSV and 150V/comparison.csv. Close the M2 B loop through Q9/Q10
+and C63. Include C72, C73 and the two U22 inputs relative to pad 49.
+The earlier trial with C64 used a different return and is superseded.
+The frequency study contains 48 rows. At 10 MHz and 0.16 mm with 1 A
+injected, C72 carries 0.483 A nominal, 2.833 A derated, and 4.572 A
+with lower C73 loss. The magnitudes exceed net input because of
+circulation. These are sinusoidal ratios, not ripple ratings.
+
+Replay the 60.3 V, 2 µH short with 1.4 µs delay and 120 mA sink for
+the original switch and both assumed 150 V variants. Prescribe current
+from ngspice. Integrate the coupled passive network with 750 nF, 50 nF
+and 80 µF, and 5, 5 and 25 mΩ respectively. Use separate constant
+matrices from DC, 2 and 10 MHz. Check the implicit trapezoid recurrence
+against the coupled equations. Among nine 0.16 mm, 0.1 ns cases the
+minimum VM is 49.43 V and minimum VDRAIN is 49.42 V. Both peak at the
+initial 60.3 V. Peak C73 current magnitude spans 162–168 A.
+
+| Moving interval | Fastest rise per case, V/µs | Fastest fall per case, V/µs |
+|---|---:|---:|
+| 10 ns | 87.36 to 141.34 | −125.33 to −55.87 |
+| 100 ns | 36.00 to 58.48 | −25.57 to −17.31 |
+| 1 µs | 5.61 to 6.75 | −3.84 to −3.17 |
+
+These are VDRAIN averages. Even the 1 µs **rising** edge exceeds the
+2 V/µs VDRAIN limit in [TI SLVSDY6A, p. 10](https://www.ti.com/lit/ds/symlink/drv8353.pdf).
+Keep this separate from the 80 V VM and 102 V VDRAIN absolute voltage
+limits. The replay cannot qualify either input. The switch current does
+not respond to the reconstructed sag, other branches and the pack are
+omitted, and the constant matrices cannot resolve broadband ringing.
+Verify local pin waveforms during switching, recovery and disconnect.
+Check any added filtering against the response time of drain sensing
+and fault protection before relying on it.

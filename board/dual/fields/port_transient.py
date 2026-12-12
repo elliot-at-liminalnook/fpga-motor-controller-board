@@ -104,7 +104,10 @@ def study(rows,faults):
                         result[prefix+'_min_V']=60.3+v[k].min()
                         for span in (10,100,1000):
                             n=round(span/dt)
-                            result[prefix+f'_slew_{span}ns_V_us']=abs(v[k,n:]-v[k,:-n]).max()*1000/span
+                            slew=(v[k,n:]-v[k,:-n])*1000/span
+                            result[prefix+f'_slew_{span}ns_V_us']=abs(slew).max()
+                            result[prefix+f'_rise_{span}ns_V_us']=slew.max()
+                            result[prefix+f'_fall_{span}ns_V_us']=slew.min()
                     yield result
 
 
