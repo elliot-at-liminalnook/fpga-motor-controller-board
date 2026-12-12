@@ -194,3 +194,15 @@ levels at the corners, and the three-currents sum.
   say little about one in a thousand. The corners are the worst case, the draws are not.
 - **The gains `identify.v` sets** (kp, ki) were not compared again: they follow R and L.
 - The slow filter setting. Everything is at the fast one.
+
+## Rev A comparison
+
+The current default sweep uses 12, 2, 3, 3 and 3 draws respectively.
+Use the same 545 counts/ms servo profile as the commissioned case in
+[lesson 16](../16_identify/README.md#rev-a-speed-ceiling-regression).
+The default ceiling cuts the torque reference during the measurement
+window. Check explicitly that the reference stays positive and the
+commissioned ceiling is never reached during that window. Keep the
+separate default intervention test, original gain, current and motor
+parameter tolerances. Record individual seeds and errors to distinguish
+outlying draws from errors in the hand estimate.

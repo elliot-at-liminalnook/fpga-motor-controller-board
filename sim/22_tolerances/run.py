@@ -308,6 +308,10 @@ def identify_scenario(m, ch, d):
     s = rig.Scenario(T_END)
     s.setup.append("PRECOOLED")
     s.motor(ch, R=R, L=L, flux=kt / (1.5 * pairs), pairs=pairs, J=J, B=B, drag=drag, theta=theta, sensor=sensor)
+    # Use lesson 16's commissioned servo setting for this current accuracy
+    # measurement. The default-cutoff experiment stays in lesson 16.
+    if m == MOTORS[4]:
+        s.write(1e-3, ch, 38, 545)
     s.write(1e-3, ch, 17, amps(i_test)); s.write(1e-3, ch, 5, 0); s.write(15e-3, ch, 0, 2); s.write(16e-3, ch, 0, 1)
     s.write(T_IDENT, ch, 16, 1)
     s.write(T_TORQUE, ch, 1, amps(i_test / 2))
@@ -462,6 +466,8 @@ def figures(m, ch, d, result):
     out["angle"] = math.degrees((believed - pairs * theta_end + math.pi) % (2 * math.pi) - math.pi)
     keep = (data["t"] > T_TORQUE + 15e-3) & (data["t"] < T_END - 1e-3)
     want = i_test / 2
+    out["min_ref"] = float(np.min(data[f"iq_ref{ch}"][keep]))
+    out["speed_peak"] = float(np.max(np.abs(data[f"speed{ch}"][keep])))
     out["iq"] = float(np.mean(data[f"iq_true{ch}"][keep])) / want
     out["id"] = float(np.mean(data[f"id_true{ch}"][keep])) / want
     out["ripple"] = float(np.std(data[f"iq_true{ch}"][keep]))
@@ -624,7 +630,7 @@ for duty in (0.5, 0.8, 0.9, 0.95):
 note(f"the steady part: {PARTS['amp_cm_dc'] * 1e6:.0f} uV per V. The currents are read with the low switches on, both inputs at 0 V: {PARTS['amp_cm_dc'] * 12 / SHUNT:.3f} A, the same in the zero reading, which takes it out")
 
 # ================================================================================================ 1. identification
-print("4. Check 1: the five motors found out by twelve boards each")
+print(f"4. Check 1: five motors with {NDRAW} board draws respectively")
 mc = {key[1:]: figures(MOTORS[key[1]], CHANNEL[key[1]], boards[key[1:]], done[key]) for key in done if key[0] == "mc"}
 base = {mi: figures(MOTORS[mi], CHANNEL[mi], ideal, done[("ideal", mi)]) for mi in range(5)}
 table = {}
@@ -641,6 +647,14 @@ for mi, m in enumerate(MOTORS):
     report(all(r["pairs"] for r in good) and all(r["dir"] for r in good), f"pole pairs {pairs} and sensor direction: right on every board")
     if not good:
         continue
+    if mi == 4:
+        report(all(x["min_ref"] > 0 and x["speed_peak"] < 545 for x in good+[b]),
+               "servo torque window stays below the commissioned speed limit on all boards")
+    for k,r in enumerate(runs):
+        if r["finished"]:
+            note(f"draw {mi}/{k}, seed {boards[(mi,k)]['seed']}, "
+                 f"L error {100*(r['L']-1):+.3f}%, flux error {100*(r['flux']-1):+.3f}%, "
+                 f"current error {100*(r['iq']-1):+.3f}%, speed peak {r['speed_peak']:.0f} counts/ms")
     # by hand, board by board: what the gains do. R = volts / amps: the host's volts come from the bus reading, the amps
     # from phase A's reading (the test current is along phase A). The rail is in both and cancels.
     hand_r, hand_flux = [], []
