@@ -4,7 +4,7 @@
 Run:  python3 fpga/dual/tests/test_can_fd.py            (1 to 2 minutes; exit 0 = all pass, 1 = a FAIL, 2 = not run)
       python3 fpga/dual/tests/test_can_fd.py --only tx_no_ack --seed 7     one property, another seed
       python3 fpga/dual/tests/test_can_fd.py --rtl /path/to/can_fd.v      another copy of the controller
-      python3 fpga/dual/tests/test_can_fd.py --no-planted                 skip the planted faults and the proposed fix
+      python3 fpga/dual/tests/test_can_fd.py --no-planted                 skip the planted faults and the second seed
 
 How it works. Verilator turns can_fd.v into a program (can_fd_harness.cpp is its main loop) holding two copies of
 the controller, "node 0" and "node 1", on one bus with a "tester". This script is the tester: it plays frames onto
@@ -30,20 +30,16 @@ Where the expected answers come from.
     text was read for this test: ISO 11898-1 is not free and nothing was downloaded. canfd_ref.py holds no error
     rules at all. Each rule is stated beside its check, by hand, with the number it leads to.
 
-Every property has at least one planted fault: a copy of can_fd.v with one line changed, which the named check
-must FAIL on. Lines the real controller fails have no planted fault (they already show they can fail). For those
-the opposite is shown instead: can_fd_proposed_fix.patch (beside this file; a PROPOSAL, not applied to fpga/can) is
-put on a copy of can_fd.v, and every line must PASS on that copy. So each failing line is seen both to fail and to
-pass. If the patch no longer fits can_fd.v (because can_fd.v was changed), that part says so and is left out.
+The error handling changes previously tested on a copy are now in the controller.
+Run the normal properties again with an independent seed, and require each selected
+planted fault to fail its designated property.
 
 Not covered: a second clock (both nodes and the tester share one clock, and the bus has no delay; the 0.3 % slow
 clock and real edges are in fpga/can/check.py and reference_check.py); other bit timings than the defaults; frames
 with 29-bit identifiers and classic CAN frames (the controller skips them by design); transmitter delay
 compensation; overload frames beyond the two conditions checked; the two exceptions to "a sender adds 8" other
-than the missing-ACK one; the sender's count of dominant bits after its own flag; bit errors inside an error flag;
+than the missing-ACK one; extended passive flags; bit errors inside an error flag;
 a node let out of reset inside a frame at the slow rate only, or inside the last 15 slow bit times of a frame.
-The planted faults are tried against the controller as it is; lines that only the patched copy passes (bus-off
-recovery, the suspended transmission, the receive counter's + 8 rules, joining) have no planted fault of their own.
 """
 import argparse
 import concurrent.futures
@@ -650,6 +646,23 @@ def p_tx_bit_error(exe, seed):
     o.note["flag"] = (f"{n['flag']} frames with one bit read back wrong at the slow rate (seed {seed}; the kinds of bit spoiled over both rates: {', '.join(sorted(kinds))}): "
                       "the frame stops there, one error pulse, and an active error flag of 6 bit times starts with the next bit")
     o.note["flag_fast"] = f"{n['flag_fast']} more with the bad bit at the fast rate: the same, the flag (6 slow bit times) starting within one slow bit time"
+    o.key("extension", "After a missing ACK the transmitting node counts every eight extra dominant bits against TEC only")
+    fr = Fr(0x120, 1, [0x55], 0)
+    for extra in (1, 7, 8, 15, 16):
+        s.fresh()
+        s.write(0, fr.data)
+        s.req(0, fr)
+        if not s.run(3 * NBT, 1):
+            o.fail("extension", "missing start bit")
+            continue
+        # ACK recessive, then keep the input dominant from the ACK
+        # delimiter through the six-bit active flag and the extension.
+        start = s.now + fr.starts[fr.i_adel]
+        s.ovr(1, start, FLAG + extra * NBT, 0)
+        s.run_to(start + FLAG + (extra + 2) * NBT)
+        expected = 8 + 8 * (extra // 8)
+        o.check("extension", s.tec() == expected and s.rec() == 0,
+                f"{extra} extra bits, TEC {s.tec()} wanted {expected}, REC {s.rec()} wanted 0")
     s.close()
     return o.lines()
 
@@ -1124,43 +1137,50 @@ FAULTS = [
     ("tx_done_twice", "if (txing) begin tx_done <= 1'b1; pending <= 1'b0;", "if (txing) begin tx_done <= 1'b1; pending <= 1'b1;", "tx_bits", "done"),
     ("received_bit_order", "rx_wdata <= {rbyte[6:0], b};", "rx_wdata <= {b, rbyte[6:0]};", "rx_frames", "frames"),
     ("ack_one_bit_late", "ACK:             can_tx <= (txing || crc_err) ? 1'b1 : 1'b0;\n                EFLAG:", "ADEL:            can_tx <= (txing || crc_err) ? 1'b1 : 1'b0;\n                EFLAG:", "rx_frames", "frames"),
-    ("start_in_third_gap_bit_missed", "if (!b) begin sof = 1'b1; txing <= pending && !busoff; end\n                    else if (n == 6'd2) st <= IDLE;", "if (!b && n != 6'd2) begin sof = 1'b1; txing <= pending && !busoff; end\n                    else if (n == 6'd2) st <= IDLE;", "rx_frames", "frames"),
+    ('start_in_third_gap_bit_missed', "else if (!b) begin sof = 1'b1; txing <= pending && !busoff; end", "else if (!b && n != 6'd2) begin sof = 1'b1; txing <= pending && !busoff; end", 'rx_frames', 'frames'),
     ("crc_not_checked", "if (b != crcsh[20]) crc_err <= 1'b1;", "", "rx_crc", "crc"),
     ("crc_error_still_acknowledged", "ACK:             can_tx <= (txing || crc_err) ? 1'b1 : 1'b0;", "ACK:             can_tx <= txing ? 1'b1 : 1'b0;", "rx_crc", "crc"),
     ("stuff_count_not_checked", "if (b != sc[2'd3 - k[1:0]]) crc_err <= 1'b1;", "", "rx_crc", "count"),
     ("stuff_error_not_seen", "if (b == last) e = 1'b1;\n                        if (mine_differs) e = 1'b1;", "if (mine_differs) e = 1'b1;", "rx_stuff", "stuff"),
     ("receiver_error_adds_2", "else if (rec != 8'hff) rec <= rec + 1'b1;", "else if (rec != 8'hff) rec <= rec + 2'd2;", "rx_stuff", "stuff"),
-    ("error_flag_five_bits", "EFLAG:  begin if (n == 6'd5) st <= EWAIT;", "EFLAG:  begin if (n == 6'd4) st <= EWAIT;", "rx_stuff", "stuff"),
+    ('error_flag_five_bits', "EFLAG:  begin if (n == 6'd5) begin st <= EWAIT;", "EFLAG:  begin if (n == 6'd4) begin st <= EWAIT;", 'rx_stuff', 'stuff'),
     ("fixed_stuff_bit_not_checked", "if (b == last) e = 1'b1;                                // a fixed stuff bit", "// a fixed stuff bit", "rx_form", "fsb"),
     ("crc_delimiter_not_checked", "CDEL: begin fast <= 1'b0; if (!b) e = 1'b1; else st <= ACK; end", "CDEL: begin fast <= 1'b0; st <= ACK; end", "rx_form", "cdel"),
     ("ack_of_two_bits_refused", "if (!b) begin if (ack_ext) e = 1'b1; else ack_ext <= 1'b1; end", "if (!b) begin e = 1'b1; end", "rx_form", "ack2"),
     ("ack_of_any_length", "if (!b) begin if (ack_ext) e = 1'b1; else ack_ext <= 1'b1; end", "if (!b) begin ack_ext <= 1'b1; end", "rx_form", "ack3"),
-    ("end_of_frame_not_checked", "EOF: begin\n                    if (!b) e = 1'b1;\n                    else if (n == 6'd6)", "EOF: begin\n                    if (n == 6'd6)", "rx_form", "eof"),
+    ('end_of_frame_not_checked', "if (!b && (txing || n != 6'd6)) e = 1'b1;", "if (1'b0) e = 1'b1;", 'rx_form', 'eof'),
     ("data_bit_error_not_seen", "rbyte <= {rbyte[6:0], b};\n                            if (mine_differs) e = 1'b1;", "rbyte <= {rbyte[6:0], b};", "tx_bit_error", "flag"),
-    ("sender_error_adds_1", "tec <= tec + 9'd8;", "tec <= tec + 9'd1;", "tx_bit_error", "tec"),
+    ('sender_error_adds_1', "if (!(passive && e_ack_r) && !busoff) tec <= tec + 9'd8;", "if (!(passive && e_ack_r) && !busoff) tec <= tec + 9'd1;", 'tx_bit_error', 'tec'),
     ("no_minus_1_after_success", "if (tec != 0) tec <= tec - 1'b1;", "", "tx_bit_error", "tec"),
     ("delimiter_seven_bits", "else if (n == 6'd7) begin st <= IFS; n <= 0; end", "else if (n == 6'd6) begin st <= IFS; n <= 0; end", "tx_bit_error", "again"),
     ("identifier_bit_error_is_lost_arbitration", "if (n <= 6'd11 && can_tx) txing <= 1'b0;", "if (n <= 6'd11) txing <= 1'b0;", "tx_bit_error", "idbit"),
-    ("missing_ack_accepted", "ACK:  begin if (txing && b) begin e = 1'b1; e_ack = 1'b1; end else st <= ADEL; end", "ACK:  st <= ADEL;", "tx_no_ack", "active"),
+    ('missing_ack_accepted', "if (txing && b) begin e = 1'b1; e_ack = 1'b1; end", 'if (txing && b) st <= ADEL;', 'tx_no_ack', 'active'),
     ("passive_at_129", "passive <= (tec >= 9'd128)", "passive <= (tec > 9'd128)", "tx_no_ack", "active"),
     ("alone_goes_bus_off", "if (!(passive && e_ack_r) && !busoff) tec", "if (!busoff) tec", "tx_no_ack", "passive"),
     ("esi_always_0", "1'b0, p_brs, passive, p_dlc}", "1'b0, p_brs, 1'b0, p_dlc}", "tx_no_ack", "passive"),
-    ("passive_node_sends_active_flag", "EFLAG:           can_tx <= passive;", "EFLAG:           can_tx <= 1'b0;", "tx_no_ack", "passive"),
+    ("passive_node_sends_active_flag", "EFLAG:           can_tx <= pflag;", "EFLAG:           can_tx <= 1'b0;", "tx_no_ack", "passive"),
     ("passive_latched", "passive <= (tec >= 9'd128) || (rec >= 8'd128);", "passive <= passive || (tec >= 9'd128) || (rec >= 8'd128);", "tx_no_ack", "leave"),
     ("passive_at_tec_120", "passive <= (tec >= 9'd128)", "passive <= (tec >= 9'd120)", "bus_off", "to_passive"),
     ("passive_sender_error_not_counted", "if (!(passive && e_ack_r) && !busoff) tec", "if (!passive && !busoff) tec", "bus_off", "passive_flag"),
     ("never_bus_off", "busoff <= tec[8];", "busoff <= 1'b0;", "bus_off", "busoff"),
-    ("bus_off_node_still_acknowledges", "if (busoff) begin st <= IDLE; txing <= 1'b0; can_tx <= 1'b1; end", "", "bus_off", "silent"),
+    ('bus_off_node_still_acknowledges', 'if (busoff) begin', "if (1'b0) begin", 'bus_off', 'silent'),
     ("arbitration_ignored", "if (n <= 6'd11 && can_tx) txing <= 1'b0;", "if (1'b0) txing <= 1'b0;", "arbitration", "lose"),
     ("loser_does_not_resend", "if (!b) begin sof = 1'b1; txing <= pending && !busoff; end", "if (!b) begin sof = 1'b1; txing <= pending && !busoff; end\n                    else if (n == 6'd2 && pending) st <= SKIP;", "arbitration", "lose"),
     ("sender_resyncs_on_its_own_edges", "if (can_tx && tq > SYNC) tq", "if (tq > SYNC) tq", "arbitration", "win"),
     ("loser_overwrites_what_it_received", "rx_we <= 1'b1; rx_waddr <= byte_i[5:0];", "rx_we <= 1'b1; rx_waddr <= byte_i[5:0] ^ {5'd0, pending};", "arbitration", "two"),
-    ("gap_of_four_bits", "else if (n == 6'd2) st <= IDLE;", "else if (n == 6'd3) st <= IDLE;", "back_to_back", "tx_gap"),
+    ('gap_of_four_bits', "else if (n == 6'd2) begin st <= IDLE;", "else if (n == 6'd3) begin st <= IDLE;", 'back_to_back', 'tx_gap'),
     ("request_during_a_frame_lost", "if (tx_req) begin pending <= 1'b1;", "if (tx_req && (st == IDLE || st == IFS || st == EOF)) begin pending <= 1'b1;", "back_to_back", "after_rx"),
     ("does_not_join_a_start_in_the_gap", "if (!b) begin sof = 1'b1; txing <= pending && !busoff; end", "if (!b) begin sof = 1'b1; txing <= 1'b0; end", "back_to_back", "join"),
     ("received_length_from_sender", "rx_id <= rh[19:9]; rx_dlc <= dlc_now;", "rx_id <= rh[19:9]; rx_dlc <= pending ? p_dlc : dlc_now;", "soak", "soak"),
     ("passive_at_rec_129", "(rec >= 8'd128)", "(rec > 8'd128)", "rec_rules", "to_passive"),
-    ("passive_receiver_sends_active_flag", "EFLAG:           can_tx <= passive;", "EFLAG:           can_tx <= 1'b0;", "rec_rules", "passive_flag"),
+    ("passive_receiver_sends_active_flag", "EFLAG:           can_tx <= pflag;", "EFLAG:           can_tx <= 1'b0;", "rec_rules", "passive_flag"),
+    ("sender_role_lost", "if (e) e_tx <= txing;", "e_tx <= txing;", "tx_bit_error", "extension"),
+    ('short_recovery', "if (quiet11 == 7'd127)", "if (quiet11 == 7'd126)", 'bus_off', 'recover'),
+    ('no_suspend', "susp <= (sent && passive) ? 4'd8 : 4'd0;", "susp <= 4'd0;", 'tx_no_ack', 'suspend'),
+    ('no_first_dominant_penalty', 'n == 0 && ecount && !e_tx && !pflag', "1'b0", 'rec_rules', 'first'),
+    ('skip_edge_ignored', 'if (edge_ && st == SKIP)', "if (1'b0 && st == SKIP)", 'join', 'silent'),
+    ("wrong_flag_at_transition", "pflag <= passive;", "pflag <= passive || (e_tx && tec >= 120);", "tx_no_ack", "turn"),
+    ('ack_readback_ignored', "else if (!txing && !crc_err && b) e = 1'b1;", '', 'rx_ack_bit', 'ack_bit'),
 ]
 
 
@@ -1225,24 +1245,6 @@ def run_fault(args):
     return name, False, f"{prop}/{key} did NOT fail on it"
 
 
-def run_fixed(args):
-    """the properties again, on a copy of the controller with can_fd_proposed_fix.patch put on"""
-    tmp, base, rtl, names, seed_off = args
-    d = pathlib.Path(tmp) / "fixed"
-    d.mkdir()
-    if not shutil.which("patch"):
-        return None, "the 'patch' program is not installed"
-    r = subprocess.run(["patch", "-s", "-o", str(d / "can_fd.v"), str(rtl), str(HERE / "can_fd_proposed_fix.patch")], capture_output=True, text=True)
-    if r.returncode:
-        return None, "can_fd_proposed_fix.patch does not fit this can_fd.v any more"
-    try:
-        exe = build(d / "can_fd.v", d / "obj", base)
-    except RuntimeError as e:
-        return None, "the patched copy did not build: " + str(e)[-300:]
-    seeds = {n: s for n, _, s in PROPS}
-    return [run_prop(exe, n, seeds[n] + seed_off) for n in names], None
-
-
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--rtl", default=str(RTL))
@@ -1266,14 +1268,12 @@ def main():
         with concurrent.futures.ProcessPoolExecutor(a.jobs) as pool:
             jobs = [pool.submit(run_prop, exe, n, s) for n, s in props]
             fjobs = [pool.submit(run_fault, (tmp, str(pathlib.Path(tmp) / "obj"), rtl_text, k, a.seed)) for k in faults]
-            xjob = None if a.no_planted else pool.submit(run_fixed, (tmp, str(pathlib.Path(tmp) / "obj"), a.rtl, [n for n, _ in props], a.seed))
-            failed = []
+            repeat = [] if a.no_planted else [pool.submit(run_prop, exe, n, seed + 1000) for n, seed in props]
             print(f"can_fd.v ({a.rtl}) against canfd_ref.py and the CAN error rules; the tester is this script")
             for j in jobs:
                 name, lines, took = j.result()
                 for ok, key, text in lines:
                     fails += not ok
-                    if not ok: failed.append((name, key))
                     print(f"  {'PASS' if ok else 'FAIL'}  {name}/{key}: {text}")
             if fjobs:
                 print("planted faults: one line of a copy of can_fd.v changed; the named check must fail on it")
@@ -1281,23 +1281,14 @@ def main():
                 name, ok, text = j.result()
                 fails += not ok
                 print(f"  {'PASS' if ok else 'FAIL'}  planted {name}: {text}")
-            if xjob:
-                res, why = xjob.result()
-                print("the proposed fix: can_fd_proposed_fix.patch on a copy of can_fd.v; every line must pass on it")
-                if res is None:
-                    print(f"  ----  not run: {why}")
-                else:
-                    got = {(name, key): (ok, text) for name, lines, _ in res for ok, key, text in lines}
-                    for nk in failed:                               # the lines that fail above: seen to pass here
-                        ok, text = got.get(nk, (False, "no such line in the run on the patched copy"))
-                        fails += not ok
-                        print(f"  {'PASS' if ok else 'FAIL'}  fixed {nk[0]}/{nk[1]}: " + ("passes on the patched copy" if ok else "still fails on the patched copy: " + text.split("FIRST FAILURE: ")[-1]))
-                    rest = [(nk, v[1]) for nk, v in got.items() if not v[0] and nk not in failed]
-                    fails += len(rest)
-                    for nk, text in rest:
-                        print(f"  FAIL  fixed {nk[0]}/{nk[1]}: passes on can_fd.v but FAILS on the patched copy: " + text.split("FIRST FAILURE: ")[-1])
-                    if not rest:
-                        print(f"  PASS  fixed, all the rest: the other {len(got) - len(failed)} lines pass on the patched copy too")
+            for job in repeat:
+                name, lines, _ = job.result()
+                fails += not lines
+                for ok, key, detail in lines:
+                    fails += not ok
+                    if not ok:
+                        print(f"  FAIL  second seed {name}/{key}: {detail}")
+                print(f"  second seed {name}: {sum(ok for ok, _, _ in lines)} of {len(lines)}")
     print(f"{'FAILED: ' + str(fails) + ' line(s)' if fails else 'all passed'} in {time.time() - t_all:.0f} s")
     sys.exit(1 if fails else 0)
 

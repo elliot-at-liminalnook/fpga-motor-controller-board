@@ -180,7 +180,7 @@ Each of these is logic still to add. None has been sized.
 - **Rates above about 2 Mbit/s.** They need "transmitter delay
   compensation", which allows for the delay through the isolator and the
   bus driver chip. That delay has not been read from any datasheet.
-- **Some rules of the error counters,** recovery from bus-off, and
+- **Some rules of the error counters,** and full handling of
   "overload" frames.
 - **Message filters,** more than one frame waiting to send, and the link
   to the motor logic's registers.
@@ -199,3 +199,19 @@ Each of these is logic still to add. None has been sized.
 4. **The Bosch patent notice** in the reference's licence: does it
    matter for an open board, and should a licence be sought? Not looked
    into. See "Licences".
+
+## Rev A error handling trial
+
+The design includes the previously proposed error flag, startup, overload,
+suspend and bus-off recovery logic. It retains the sender role through
+the error delimiter. Test the sender with 1, 7, 8, 15 and 16 extra
+dominant bits after an unacknowledged frame. Check the boundary after
+each group of eight against [Bosch CAN 2.0 part B, §8](https://www.tekeye.uk/downloads/can2spec.pdf#page=63).
+The test suite also checks the receiver separately and includes a
+mutation which forgets the sender role.
+
+Protocol recovery does not clear a motor fault or establish that an old
+reply is fresh. Pending transmissions can resume after recovery. Verify
+host request expiry, stale replies, two active nodes, errors on real wires
+and restart with the actual transceiver. This trial does not establish
+CAN FD compliance.
