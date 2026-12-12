@@ -608,7 +608,7 @@ def judge(args):
 PLANTED = [
     # (check that must fail, what the fault is, the line as it is, the line with the fault)
     ("limit", "speed mode's answer is not held within the limit",
-     "iq_out <= clamp(p_term + (stuck ? integ : i_lim), lim);", "iq_out <= p_term + (stuck ? integ : i_lim);"),
+     "bounded = clamp(demand,lim);", "bounded = demand;"),
     ("limit", "a limit of -32768 is negated in 16 bits (the fault of 2026-12-09, put back)",
      "(limit == -16'sd32768) ? 16'sd32767 : (limit < 0) ? -limit : limit;", "(limit < 0) ? -limit : limit;"),
     ("wind-up", "the sum is added to even when the answer is past the limit",
@@ -624,10 +624,10 @@ PLANTED = [
     ("formula", "the position error is cut to 20 bits instead of being held there",
      "err <= sat20(err_now);", "err <= err_now[19:0];"),
     ("formula", "the multiplier adds the top bit of the error instead of taking it off",
-     "acc <= (k == 5'd20) ? acc - mc : acc + mc;", "acc <= acc + mc;"),
+     "k==20 ? -mc : mc;", "mc;"),
     ("formula", "the sum is widened without its sign (the fault of 2026-12-09, put back)",
-     "iq_out <= clamp(p_term + (stuck ? integ : i_lim), lim);",
-     "iq_out <= clamp(p_term + (stuck ? integ : {16'd0, i_lim}), lim);"),
+     "integral = stuck ? integ : i_lim;",
+     "integral = stuck ? integ : {16'd0, i_lim};"),
     ("model", "the integral gain is divided by 128, not 256",
      "i_inc <= prod >>> 8;", "i_inc <= prod >>> 7;"),
     ("position", "dir is ignored (audit finding 5, put back)",

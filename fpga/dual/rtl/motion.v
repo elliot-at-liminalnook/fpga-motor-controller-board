@@ -46,10 +46,16 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
     // reverse current whatever was asked: review, 2026-12-09), so it is taken as 32767
     wire signed [15:0] lim = (limit == -16'sd32768) ? 16'sd32767 : (limit < 0) ? -limit : limit;
     function signed [15:0] clamp(input signed [37:0] x, input signed [15:0] l);
-        clamp = (x > l) ? l : (x < -l) ? -l : x[15:0];
+        reg signed [15:0] bottom;
+        begin
+            bottom=-l;
+            if (x[37]) clamp = !(&x[37:15]) || x[14:0]<bottom[14:0] || l==0 ? bottom : x[15:0];
+            else clamp = |x[37:15] || x[14:0]>l[14:0] ? l : x[15:0];
+        end
     endfunction
     wire signed [31:0] moved = position - pos_then;
-    wire signed [31:0] err_now = (mode == 2'd2) ? {{16{target[15]}}, target} - position : {{16{target[15]}}, target} - moved;
+    wire signed [31:0] sensed = mode == 2'd2 ? position : moved;
+    wire signed [31:0] err_now = target - sensed;
     // Use full position, including the high word that CAN reads omit.
     assign at_target = mode == 2 && err_now >= -32'sd64 && err_now <= 32'sd64;
     // ONE MULTIPLIER, USED THREE TIMES IN A ROW (2026-12-09). Written as three "*" this module took 3,250 of the
@@ -64,12 +70,19 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
     // bit, whose weight is -2^19, is taken off instead. 36 bits hold every product exactly, so prod is the same number
     // that ma * mb gave.
     reg  [4:0] k;                             // 0 start; 1 .. 20 bit k-1 of mb; 21 the product is ready
-    reg  signed [35:0] acc, mc;
+    // Add to the high 16 bits then shift the partial product right.
+    // On the last step the multiplier's sign bit has negative weight.
+    reg  signed [35:0] acc;
+    reg  signed [15:0] mc;
+    wire signed [16:0] upper = $signed(acc[35:20]);
+    wire signed [16:0] partial = !mb[k-1] ? 17'sd0 : k==20 ? -mc : mc;
+    wire signed [16:0] total = upper + partial;
     wire signed [35:0] prod = acc;
     // The errors are kept within +-2^19 counts (64 turns) before multiplying. Beyond that the answer is at its limit
     // anyway for any gain of 2 or more (2 x 2^19 / 16 = 65536, over the largest limit, 32767).
     function signed [19:0] sat20(input signed [31:0] x);
-        sat20 = (x > 32'sd524287) ? 20'sd524287 : (x < -32'sd524288) ? -20'sd524288 : x[19:0];
+        sat20 = x[31] ? (&x[30:19] ? x[19:0] : 20'h80000) :
+                        (|x[30:19] ? 20'h7ffff : x[19:0]);
     endfunction
     reg  signed [35:0] p_term, d_term;       // the product is 36 bits; nothing wider is needed
     reg  signed [27:0] i_inc;                // the product / 256
@@ -82,7 +95,13 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
     // added to. (Clamping the sum alone was not enough: it filled to the limit during a long acceleration and the
     // speed overshot by 10 %, in the closed-loop simulation of 2026-12-09.)
     wire signed [36:0] sum_now = p_term + integ;
-    wire stuck = (sum_now > lim && err > 0) || (sum_now < -lim && err < 0);
+    wire signed [15:0] neg_lim = -lim;
+    wire too_low = !(&sum_now[36:15]) || sum_now[14:0]<neg_lim[14:0] || lim==0;
+    wire too_high = |sum_now[36:15] || sum_now[14:0]>lim[14:0];
+    wire stuck = sum_now[36] ? (too_low && err[19]) : (too_high && err>0);
+    wire signed [31:0] integral = stuck ? integ : i_lim;
+    wire signed [37:0] demand = mode_u==2 ? p_term - d_term : p_term + integral;
+    wire signed [15:0] bounded = clamp(demand,lim);
     always @(*) begin
         case (phase)
             3'd1: begin ma = g1; mb = err; end
@@ -98,10 +117,9 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
             last <= count;
             position <= position + step;
             if (phase >= 3'd1 && phase <= 3'd3 && k != 5'd21) begin
-                if (k == 5'd0) begin acc <= (phase == 3'd3) ? {28'd0, rem} : 36'sd0; mc <= ma; end     // the third: g2 x err + rem
+                if (k == 5'd0) begin acc <= (phase == 3'd3) ? {8'd0, rem, 20'd0} : 36'sd0; mc <= ma; end     // the third: g2 x err + rem
                 else begin
-                    if (mb[k - 5'd1]) acc <= (k == 5'd20) ? acc - mc : acc + mc;
-                    mc <= mc <<< 1;
+                    acc <= {total,acc[19:1]};
                 end
                 k <= k + 5'd1;
             end else case (phase)
@@ -117,9 +135,9 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
                             // came out as +limit, so speed mode could not brake or reverse. fpga/dual/test_motion.py.)
                             integ <= hold ? 32'sd0 : stuck ? integ : i_lim;
                             rem <= hold ? 8'd0 : stuck ? rem : frac;
-                            iq_out <= clamp(p_term + (stuck ? integ : i_lim), lim);
+                            iq_out <= bounded;
                         end
-                        2'd2: begin integ <= 0; rem <= 0; iq_out <= clamp(p_term - d_term, lim); end
+                        2'd2: begin integ <= 0; rem <= 0; iq_out <= bounded; end
                         default: begin integ <= 0; rem <= 0; iq_out <= limit; end
                     endcase
                 end
