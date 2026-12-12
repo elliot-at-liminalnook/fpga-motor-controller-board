@@ -4,6 +4,12 @@ from spatial import Grid, FOIL, Z, FR, CU, BOARD, ring_area
 
 
 def check():
+    from guard import lag
+    t=np.arange(0.,20.,.25)
+    for tau in (4.,8.):
+        assert np.max(abs(lag(40+2*t,.25,tau)-(40+2*(t-tau*(1-np.exp(-t/tau))))))<1e-9
+    assert np.array_equal(lag(t,.25,0),t)
+    print("PASS sensor lag vs exact response to a ramp")
     # J1, 4.4 mm drill. A centre source injected all the barrel
     # loss into a cell with zero copper and produced a false hotspot.
     for h in (1.,.5,.25):

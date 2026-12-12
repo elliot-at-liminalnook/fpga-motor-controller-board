@@ -307,3 +307,27 @@ without asserting a measured slew rate. The model omits electric field
 coupling, eddy redistribution, common impedance, termination networks,
 cable loops, analog bandwidth, switching blanking and sampling.
 Check both polarities at the amplifier and receiver pins on hardware.
+
+### Delayed thermal protection
+
+From this directory, pass the same geometry and DC field cache as for
+spatial.py to `python3 guard.py filled.json.gz cache guard.csv`.
+Repeat with `--bus 60.3 --off .08` and halve the time step. The model
+superposes the responses to a 30 A stall and the increase to 60 A in
+both bridges. Check against a direct 60 A solve and the exact first-order
+response to a ramp. It searches boost starts every 250 ms during 36 s
+of preheating from uniform 40 °C, assuming both are initially eligible.
+Each tile uses the average of its thermistor lands. To bound the thermal
+benefit of the FPGA cutback conservatively, both continue until the
+*last* sensor indicates 57 °C, rounded up to the next time step, or
+the selected duration expires. Report the largest junction estimate
+up to cutoff. No credit for motor thermistors or pack throttling.
+
+The [TDK sheet](https://www.tdk-electronics.tdk.com/inf/50/db/ntc/NTC_SMD_Standard_series_0603.pdf)
+lists approximately four seconds for cooling on a PCB. Use that as
+a heating hypothesis, compare ideal tracking and eight seconds, and
+include a hypothetical 3 °C under-read. The actual mounting time
+constant, die-to-land response, contact pressure, fan faults, starts
+after arbitrary motion and cooling, and actuation delays need tests.
+If search_ends_hot is false, the preheat interval ends before both
+readings cross the threshold. Extend the horizon for that case.
