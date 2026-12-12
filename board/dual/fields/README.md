@@ -619,3 +619,37 @@ python3 guard.py filled.json.gz cache relieved-reference-fine.csv \
 Repeat with a separate output file and `--interface .0968`. Require every
 `search_ends_hot` to be true. Compare the 48 °C results with the 1 mm
 preheat search at the same time step. See [thermal limits](../COOLING.md#half-second-screen-failed-on-the-finer-grid).
+
+### Local capacitor sharing on R
+
+Run `python3 sharing_scan.py sharing.csv sharing-peaks.csv --plot sharing.png`.
+At 20 kHz on the 0.20 mm mesh, three equal 0.75 µF devices with 5 mΩ
+series resistance share 1 A almost exactly equally. At 5 MHz the
+magnitudes are 0.579, 0.254 and 0.487 A in C62, C63 and C190.
+At this point the copper inductance inferred from reactive power is
+22.81 nH versus 22.49 nH for a forced equal split. For all seven
+frequency samples and both meshes the seventh field solve agreed
+with the reconstructed equal drive within 0.00000026 mΩ.
+
+The following peak branch magnitudes per 1 A sinusoidal input include
+interpolated frequencies. Branch currents add as vectors, so one branch
+can exceed the input while current circulates through the others.
+
+| Capacitances in µF, C62 / C63 / C190 | Series loss each | 0.25 mm | 0.20 mm | Peak frequency at 0.20 mm |
+|---|---:|---:|---:|---:|
+| 0.75 / 0.75 / 0.75 | 5 mΩ | 0.797 A | 0.810 A | 4.44 MHz |
+| 0.75 / 0.75 / 0.75 | 1 mΩ | 1.862 A | 1.932 A | 4.53 MHz |
+| 0.30 / 1.50 / 0.30 | 5 mΩ | 3.638 A | 3.723 A | 4.85 MHz |
+
+In the last row C63 peaks at −76.9°, C62 and C190 at +91.6° and
++84.5° at that same frequency. The maximum among the actual field
+samples was 3.329 A for C63. Interpolate each resistance and inductance
+matrix linearly against log frequency. Repeat with 4,096, 8,192 and
+16,384 intervals. The largest relative change in peak magnitude on the
+last doubling was below 0.0014%. A separate two-branch cancellation
+case checks the analytical current and equivalent impedance. Mesh
+refinement changes the last row by about 2.3%. Neither check resolves
+the error in interpolation between field samples or actual part spread.
+The deliberately unequal case is a sensitivity. It does not predict
+installed ripple. Verify biased capacitance and loss, and measure
+the individual bypass currents and local temperatures on both bridges.
