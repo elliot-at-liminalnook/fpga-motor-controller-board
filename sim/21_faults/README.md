@@ -1,3 +1,29 @@
+# Rev A fault regression
+
+Run `python3 run.py` for new evidence. The original study below documents the old board.
+Use current run logs for the Rev A limits, warnings and measured results. Review holds
+remain independent of whether the simulation reproduces the expected response.
+
+- Simulate failure of the production speed and pack limits only for the three
+  `trip_batt`, `trip_open` and `trip_open_deep` stress tests. Those cases, the clamped
+  converter faults, commanded braking with lead opening and the brownout assume prior
+  cooling. Normal speed and pack behavior are exercised separately in lesson 15.
+- Include 29 clocks of modeled gate discharge. Check trip delay and short-circuit
+  peak separately. Record exceedances of earlier targets and verify VDS on the bench.
+  A pulsed-current rating alone cannot clear the switch stress hold.
+- Compare open-cable stops with and without both brake branches. The independent
+  trip filter has 1 nF. Changing only the 100 nF ADC filter cannot substitute for it.
+  A stale link revokes charge permission. Measure impulse and report the shortfall
+  against 10 A. No assumption of battery receptivity is valid for a real robot.
+- Inject encoder bursts, slow inserted edges, stuck levels and a frozen count.
+  Check the stall timer at full duration. Stillness is ambiguous for a loaded joint,
+  and small plausible position errors can evade these checks. Independent support and
+  loss-of-feedback validation remain mandatory for load-bearing use.
+- Separate comparator, interlock and digital shutdown. Verify gates stay off across
+  premature restarts. Lesson 14 checks recovery after a complete proof sequence.
+
+## Historical study before the Rev A interlocks
+
 # Lesson 21: faults at speed
 
 **What to take away.** With this motor, a 12-cell battery and no more than

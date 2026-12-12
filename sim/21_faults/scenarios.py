@@ -35,7 +35,7 @@ FW_DEEP = 60                            # A: field weakening as lesson 15's part
 # The bus surge diode as the EARLIEST one its datasheet row allows (Vishay SMBJ58A, doc. 88392 p2): it starts at 64.4 V,
 # and the line is drawn to the same clamping point, 93.6 V at 6.4 A. (The rig's own is the latest: 71.2 V. netlist.py.)
 TVS_EARLY = (64.4, (93.6 - 64.4) / 6.4)
-C_PROPOSED = 10e-9                      # F: the bus reading's filter capacitor this lesson proposes (100 nF on the board)
+C_PROPOSED = 10e-9                      # ADC-only sensitivity. The separate trip filter stays at 1 nF.
 T_SAG, SAG_FOR, SAG_R = 35e-3, 30e-3, 0.8
 
 
@@ -87,6 +87,11 @@ def mark(s, t):
 
 
 def finish(s, name, end, spans=None):
+    # Control for a failed speed limiter, isolated from production guard tests.
+    if name in ("trip_batt","trip_open","trip_open_deep"):
+        s.setup.extend(["PRECOOLED","ENVELOPE_FIXTURE"])
+    elif name.startswith(("conv_","brake_open")) or name=="brownout":
+        s.setup.append("PRECOOLED")
     beats(s, spans or {1: [(0, end)], 2: [(0, end)]})
     return s.run("faults_" + name), s
 
@@ -182,6 +187,7 @@ def brake_open(name, chans, **figures):
         s.rig(**figures)
     spin(s, chans)
     for ch in chans:
+        s.write(T_F-.003, ch, 31, amps(60))  # receptive source right up to disconnect
         s.write(T_F, ch, 1, amps(-BRAKE_I))
     mark(s, T_F - 1e-4); mark(s, T_BRAKE_OPEN - 5e-5); s.event(T_BRAKE_OPEN, "supply_r", OPEN)
     return finish(s, name, end)
@@ -205,7 +211,7 @@ T_LOW1, T_LOW2 = T_GO + 23e-3, T_GO + 6e-3
 
 def enc_low():
     """Both asked for 30 A from rest, no field weakening. Channel 2's cable comes out at about 500 rpm, channel 1's at about 2000 rpm."""
-    end = T_GO + 60e-3
+    end = T_GO + 2.045  # exercise the actual 40,000-period standstill timeout
     s = rig.Scenario(end)
     start(s)
     for ch in (1, 2):
@@ -297,6 +303,7 @@ RUNS = {
     "stop": stop_line, "stop_sleep": lambda: stop_line("stop_sleep", 1e-3, False), "stop_still": stop_still, "watchdog": watchdog,
     "heartbeat": heartbeat, "heartbeat_open": heartbeat_open,
     "brake_open1": lambda: brake_open("brake_open1", (1,)), "brake_open2": lambda: brake_open("brake_open2", (1, 2)),
+    "brake_open2_dump": lambda: brake_open("brake_open2_dump", (1,2), with_dump=1),
     "brake_open2_fast": lambda: brake_open("brake_open2_fast", (1, 2), vbus_sense_c=C_PROPOSED),
     "enc_top": enc_top, "enc_low": enc_low, "enc_burst": lambda: enc_slip("enc_burst", BURST), "enc_drift": lambda: enc_slip("enc_drift", DRIFT, True),
     "conv_a": lambda: clamped("conv_a", ("miso_a", 0, -1), ("miso_a", 1, -1)),
