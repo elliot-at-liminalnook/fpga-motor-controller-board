@@ -140,8 +140,8 @@ supply_caps = [p for p in PARTS if p[7] in ("CVCP", "CVGLS")]
 
 def value_of(text):
     """'1u 25V X7R' -> 1e-6 (the leading number and its prefix)."""
-    m = re.match(r"([\d.]+)([pnum]?)", text)
-    return round(float(m.group(1)) * {"": 1, "p": 1e-12, "n": 1e-9, "u": 1e-6, "m": 1e-3}[m.group(2)], 15)
+    m = re.match(r"([\d.]+)([pnumk]?)", text)
+    return round(float(m.group(1)) * {"": 1, "p": 1e-12, "n": 1e-9, "u": 1e-6, "m": 1e-3, "k": 1e3}[m.group(2)], 15)
 
 
 def volts_of(text):

@@ -131,3 +131,46 @@ The [standalone test](../../fpga/dual/tests/test_trip_proof.py) drives
 uses a 30 ms interval before the host timeline, with the actual latch,
 monitor path, converter transfers and nominal external 10 kΩ motor sensors.
 Check the release evidence for its result on the selected revision.
+
+## Fault current at turn-off
+
+Run `python3 sim/02_gate_drive/short.py OUTPUT full-set.csv` using the
+full-board [loop extraction](fields/README.md) for this PCB. The test
+shorts a previously unloaded phase to battery negative through 10 mΩ
+and 2 µH with its upper switch on. This extends the lesson 03 fault
+through the gate and half-bridge model of lesson 02. The shunt adds
+0.5 mΩ. The 50.4 V and 60.3 V sources stay stiff throughout. The latter
+combines a fault with a raised bus and intentionally omits a possible
+earlier voltage trip. Treat it as a stress case.
+
+The nominal 3.3 V divider sets the upper threshold at 2.447 V, or
+79.73 A at 10 mV/A about 1.65 V. For a 60.3 V ideal ramp into 2 µH
+the slope is 30.15 A/µs. The [INA240](https://www.ti.com/lit/ds/symlink/ina240.pdf)
+is represented by a single 400 kHz pole. With the independent 1 kΩ
+and 1 nF filter, convolution of those two lags with the ramp predicts
+a crossing after 4.012 µs. Check for −1% to +10% deviation, allowing
+for the voltage lost in the switch, cable and loop. Also check current
+against the ideal slope to 7%, and peak current and voltage against
+a half step to 0.25 A and 0.25 V. Halving the time step tests numerical
+resolution only.
+
+The nominal 0.8 µs from threshold crossing to gate discharge combines
+the [LM339LV](https://www.ti.com/lit/ds/symlink/lm339lv.pdf) 600 ns
+typical comparison with the 200 ns driver estimate of lesson 03.
+The timer explicitly starts gate discharge, so the 29 clocks in the
+digital plant are not added a second time. A 1.4 µs case tests additional
+latency. Neither is a guaranteed bound. The [DRV8353](https://www.ti.com/lit/ds/symlink/drv8353.pdf)
+overcurrent soft shutdown description applies to its own VDS or VSENSE
+detection. Verify the actual response to simultaneous input inhibition
+and enable removal. The external trip path includes the pull-up,
+Schmitt gates, latch and logic propagation, omitted as individual parts
+here. The nominal model assumes the programmed 100 mA sink remains
+active. The 80 and 120 mA runs are sensitivities.
+
+The 330 ns RC and 350 ns total latency cases explore redesigns only.
+A quicker trip needs a separate false-trigger analysis under switching
+noise. No substitution is approved. Check other cable lengths, current
+polarities, a loaded motor, common source inductance, switch avalanche,
+diode recovery, amplifier common-mode transients and device operating
+area separately. Lumped loop inductance cannot establish absolute pin
+stress at the driver or amplifier.
