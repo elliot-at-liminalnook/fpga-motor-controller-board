@@ -29,6 +29,7 @@ usage: run.py [draws] [reuse] [missing]
 import itertools
 import math
 import pathlib
+import os
 import re
 import sys
 import time
@@ -71,9 +72,7 @@ PARTS = {
     # the shunt: Bourns CSS2H-2512R-L500F. 1 % from circuit.py. Its drift, 100 ppm/K, is in board/bom.md from the maker's
     # sheet (REV. 01/26, p1); that sheet is not among docs/datasheets, so it was NOT read here: unverified.
     "shunt": SHUNT_TOL,
-    # every other resistor: Vishay CRCW0603, 1 % (doc 20035 p1; board/bom.md: "all 0603 resistors ... 1 %").
-    # circuit.py's value strings for the dividers ("41.2k", "10k") do not say a tolerance. 0.1 % is what board/bom.md
-    # says would be worth it for the dividers; check 6 works out what it buys.
+    # Default for unspecified 0603 parts. Verify the specified groups below.
     "resistor": 0.01,
     # the 3.3 V rail: TLV62569, feedback voltage 0.588 to 0.612 V at 25 C (SLVSDG1C p4), times (1 + 453k / 100k) from circuit.py
     "vfb": (0.588, 0.600, 0.612),
@@ -99,6 +98,17 @@ PARTS = {
     # (4.6 counts, once a turn), and each of its 8192 edges out of place by up to a quarter of a count.
     "enc_ecc": math.radians(0.2), "enc_edge": 0.25,
 }
+TEXT = {ref: val for _, ref, _, val, *_ in netlist.circuit.PARTS}
+def group_tol(refs):
+    limits = {float(m[1]) / 100 if (m := re.search(r"([0-9.]+)%", TEXT[ref])) else PARTS["resistor"] for ref in refs}
+    assert len(limits) == 1, limits
+    return limits.pop()
+
+
+FB_TOL = group_tol(ref for _, ref, *_, note in netlist.circuit.PARTS if note.startswith("3.3 V feedback, ") and ref.startswith("R"))
+TOLS = {g: group_tol(ref for b in BOARD.values() for ref in b[g].values()) for g in ("bus", "oc", "ov", "ov_bus")}
+assert TOLS["ov"] == TOLS["ov_bus"] == FB_TOL == 0.001
+assert TOLS["oc"] == TOLS["bus"] == PARTS["resistor"]
 RAIL_NOMINAL = 3.3          # what lessons 14 to 16 use, and what the FPGA's and the host's scales assume
 QUANT = 1 / math.sqrt(12)   # steps rms: rounding to whole steps
 
@@ -107,7 +117,7 @@ def rail_of(vfb, up, lo):
     return vfb * (1 + FEEDBACK["upper"] * (1 + up) / (FEEDBACK["lower"] * (1 + lo)))
 
 
-RAIL_MIN, RAIL_MAX = rail_of(PARTS["vfb"][0], -PARTS["resistor"], PARTS["resistor"]), rail_of(PARTS["vfb"][2], PARTS["resistor"], -PARTS["resistor"])
+RAIL_MIN, RAIL_MAX = rail_of(PARTS["vfb"][0], -FB_TOL, FB_TOL), rail_of(PARTS["vfb"][2], FB_TOL, -FB_TOL)
 
 
 def perfect():
@@ -116,7 +126,7 @@ def perfect():
     for n in (1, 2):
         d["ch"][n] = {"shunt": {p: 0.0 for p in "ABC"}, "amp": {p: {"vos": 0.0, "gain": 0.0, "div": 0.0, "cm_dc": 0.0, "cm_ac": 0.0} for p in "ABC"},
                       "adc": {k: {"off": 0.0, "gain": 0.0, "inl1": 0.0, "inl2": 0.0} for k in (1, 2)},
-                      "bus": {k: 0.0 for k in BOARD[n]["bus"]}, "oc": {k: 0.0 for k in BOARD[n]["oc"]}, "ov": {k: 0.0 for k in BOARD[n]["ov"]},
+                      "ov_bus": {k: 0.0 for k in BOARD[n]["ov_bus"]}, "bus": {k: 0.0 for k in BOARD[n]["bus"]}, "oc": {k: 0.0 for k in BOARD[n]["oc"]}, "ov": {k: 0.0 for k in BOARD[n]["ov"]},
                       "cmp": {k: 0.0 for k in BOARD[n]["cmp"]}, "enc": {"ecc": 0.0, "ecc_at": 0.0, "edge": 0.0}}
     return d
 
@@ -127,7 +137,7 @@ def draw(seed):
     u = lambda limit: float(rng.uniform(-limit, limit))       # noqa: E731
     d = perfect()
     d.update(seed=seed, amp_noise=PARTS["amp_noise"], adc_noise=PARTS["adc_noise"])
-    d["rail"] = rail_of(float(rng.uniform(PARTS["vfb"][0], PARTS["vfb"][2])), u(PARTS["resistor"]), u(PARTS["resistor"]))
+    d["rail"] = rail_of(float(rng.uniform(PARTS["vfb"][0], PARTS["vfb"][2])), u(FB_TOL), u(FB_TOL))
     for n in (1, 2):
         ch = d["ch"][n]
         for p in "ABC":
@@ -135,12 +145,15 @@ def draw(seed):
             ch["amp"][p] = {"vos": u(PARTS["amp_vos"]), "gain": u(PARTS["amp_gain"]), "div": u(PARTS["amp_div"]), "cm_dc": u(PARTS["amp_cm_dc"]), "cm_ac": u(PARTS["amp_cm_ac"])}
         for k in (1, 2):
             ch["adc"][k] = {"off": u(PARTS["adc_off"]), "gain": u(PARTS["adc_gain"]), "inl1": u(0.6 * PARTS["adc_inl"]), "inl2": u(0.4 * PARTS["adc_inl"])}
-        for group in ("bus", "oc", "ov"):
+        for group in TOLS:
             for k in ch[group]:
-                ch[group][k] = u(PARTS["resistor"])
+                ch[group][k] = 0.0 if group == "ov_bus" else u(TOLS[group])
         for k in ch["cmp"]:
             ch["cmp"][k] = u(PARTS["cmp_vos"])
         ch["enc"] = {"ecc": PARTS["enc_ecc"], "ecc_at": float(rng.uniform(0, 2 * math.pi)), "edge": PARTS["enc_edge"]}
+    for ch in d["ch"].values():
+        for k in ch["ov_bus"]:
+            ch["ov_bus"][k] = u(TOLS["ov_bus"])
     return d
 
 
@@ -154,7 +167,7 @@ def lines(d):
             out += [f"amp {where['amp'][p]} {k} {v!r}" for k, v in ch["amp"][p].items()]
         for k in (1, 2):
             out += [f"adc {where['adc'][k]} {what} {v!r}" for what, v in ch["adc"][k].items()]
-        for group in ("bus", "oc", "ov"):
+        for group in TOLS:
             out += [f"r {where[group][k]} {1 + v!r}" for k, v in ch[group].items()]
         out += [f"cmp {where['cmp'][k]} {v!r}" for k, v in ch["cmp"].items()]
         out += [f"enc {n} {k} {v!r}" for k, v in ch["enc"].items()]
@@ -189,8 +202,8 @@ def i_fpga(d, n, p, i):
     return (code(d, n, CONVERTER[p], amp_out(d, n, p, i)) - code(d, n, CONVERTER[p], amp_out(d, n, p, 0.0))) * FS_I / 2048
 
 
-def bus_ratio(d, n, nominal=False):
-    b, where = d["ch"][n]["bus"], BOARD[n]["bus"]
+def bus_ratio(d, n, nominal=False, group="bus"):
+    b, where = d["ch"][n][group], BOARD[n][group]
     r = {k: VALUE[where[k]] * (1 + (0 if nominal else b[k])) for k in b}
     return r["lower"] / (r["upper 1"] + r["upper 2"] + r["lower"])
 
@@ -220,7 +233,7 @@ def trip_current(d, n, p, side):
 def ov_trip(d, n):
     ch, where = d["ch"][n], BOARD[n]["ov"]
     r = {k: VALUE[where[k]] * (1 + ch["ov"][k]) for k in where}
-    return (d["rail"] * r["lower"] / (r["upper"] + r["lower"]) + ch["cmp"]["ov"]) / bus_ratio(d, n)
+    return (d["rail"] * r["lower"] / (r["upper"] + r["lower"]) + ch["cmp"]["ov"]) / bus_ratio(d, n, group="ov_bus")
 
 
 def corner(figure, knobs, lowest=True, n=1):
@@ -496,11 +509,11 @@ MARGIN_KNOBS = OC_ONE("A", +1) + [(("adc", 1, "gain"), PARTS["adc_gain"]), (("ad
 margin = lambda d: i_fpga(d, 1, "A", trip_current(d, 1, "A", +1))        # noqa: E731   the trip level in the FPGA's own amperes
 margin_low, margin_board = corner(margin, MARGIN_KNOBS, True)
 def ov_knobs(resistor):
-    return [("rail", RAIL_MIN, RAIL_MAX), (("ov", "upper"), resistor), (("ov", "lower"), resistor), (("cmp", "ov"), PARTS["cmp_vos"])] + [(("bus", k), resistor) for k in BOARD[1]["bus"]]
+    return [("rail", RAIL_MIN, RAIL_MAX), (("ov", "upper"), resistor), (("ov", "lower"), resistor), (("cmp", "ov"), PARTS["cmp_vos"])] + [(("ov_bus", k), resistor) for k in BOARD[1]["ov_bus"]]
 
 
-ov = {lowest: corner(lambda d: ov_trip(d, 1), ov_knobs(PARTS["resistor"]), lowest) for lowest in (True, False)}
-ov_tight = {lowest: corner(lambda d: ov_trip(d, 1), ov_knobs(0.001), lowest)[0] for lowest in (True, False)}     # the same with 0.1 % resistors in the two dividers
+ov = {lowest: corner(lambda d: ov_trip(d, 1), ov_knobs(TOLS["ov"]), lowest) for lowest in (True, False)}
+ov_loose = {lowest: corner(lambda d: ov_trip(d, 1), ov_knobs(0.01), lowest)[0] for lowest in (True, False)}     # the same with 1 % resistors in the two dividers
 ov_nominal = ov_trip(ideal, 1)
 
 
@@ -567,7 +580,7 @@ def run_or_load(key):
     return rig.load(name) if REUSE or (MISSING and (rig.BUILD / f"{name}.summary").exists()) else scenario.run(name)
 
 
-with ThreadPoolExecutor(len(jobs) if MISSING else 14) as pool:
+with ThreadPoolExecutor(min(14, os.cpu_count() or 1)) as pool:
     done = dict(zip(order, pool.map(run_or_load, order)))
 note(f"({time.time() - t_start:.0f} s so far)")
 
@@ -819,18 +832,18 @@ def bus_at(result, ch):
     return float(np.interp(summary[f"trip_at{ch}"], data["t"], data["vbus"])) if summary[f"trip_at{ch}"] > 0 else float("nan")
 
 
-ov_lag = OV_STEP / OV_EVERY * 0.1e-6 * (1 / (1 / 3.3e3 + 1 / 82.4e3))      # the 100 nF on the divider, while the bus climbs
+ov_lag = OV_STEP / OV_EVERY * 1e-9 * (1 / (1 / 3.3e3 + 1 / 82.4e3))      # the 1 nF on the trip divider, while the bus climbs
 for key, hand in (("nominal", ov_nominal), (True, ov[True][0]), (False, ov[False][0])):
     seen = [bus_at(done[("ov", key)], ch) for ch in (1, 2)]
     report(all(abs(v - hand - ov_lag) < 0.15 for v in seen), f"over-voltage trip, {'perfect parts' if key == 'nominal' else 'every part at the limit that makes it ' + ('earliest' if key else 'latest')}: by hand {hand:.2f} V; "
-           f"simulated {seen[0]:.2f} and {seen[1]:.2f} V on the two channels, {ov_lag:.2f} V of it the divider's filter while the bus climbs (within 0.15 V)")
-# what the highest level leaves under 80 V (lesson 13's question, on this board: no brake resistor). After a trip the windings'
+           f"simulated {seen[0]:.2f} and {seen[1]:.2f} V on the two channels, {ov_lag:.4f} V of it the divider's filter while the bus climbs (within 0.15 V)")
+# what the highest level leaves under 80 V (lesson 13's question, brake resistors unplugged, one motor conducting). After a trip the windings'
 # energy goes into the bus capacitors: 1/2 x (3/2 L) x I2 = 1/2 C (80^2 - V^2), at the highest current the trip can act at.
 C_BUS = 12 * 100e-6 + 18 * 2.2e-6
 l_max = lambda v, i: C_BUS * (80 ** 2 - v ** 2) / (1.5 * i ** 2)      # noqa: E731
 report(ov[False][0] < 80 and ov[True][0] > 50.4 + 2, f"the trip acts between {ov[True][0]:.1f} and {ov[False][0]:.1f} V: above a full battery (50.4 V) by {ov[True][0] - 50.4:.1f} V at the least (2 V wanted), under the 80 V parts by {80 - ov[False][0]:.1f} V at the least")
 note(f"what that margin holds: the windings' energy at a trip must fit in the bus capacitors between the trip level and 80 V. Nominal ({ov_nominal:.1f} V, {trip_nominal:.0f} A): motors up to {l_max(ov_nominal, trip_nominal) * 1e6:.0f} uH a phase. "
-     f"At worst ({ov[False][0]:.1f} V, {trip_max:.1f} A): {l_max(ov[False][0], trip_max) * 1e6:.0f} uH. With 0.1 % resistors in the two dividers ({ov_tight[True]:.1f} to {ov_tight[False]:.1f} V): {l_max(ov_tight[False], trip_max) * 1e6:.0f} uH. "
+     f"At worst ({ov[False][0]:.1f} V, {trip_max:.1f} A): {l_max(ov[False][0], trip_max) * 1e6:.0f} uH. Substituting 1 % in both trip dividers ({ov_loose[True]:.1f} to {ov_loose[False]:.1f} V): {l_max(ov_loose[False], trip_max) * 1e6:.0f} uH. "
      f"The capacitors' own tolerance is not in this.")
 
 # ================================================================================================ the picture

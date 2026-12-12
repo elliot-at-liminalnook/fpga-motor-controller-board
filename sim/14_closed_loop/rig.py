@@ -148,7 +148,7 @@ def board_parts():
         tail = group[-1]
         if not tail.isdigit() or group[:-1] not in ("power", "sense", "trip"):
             continue
-        ch = found.setdefault(int(tail), {"shunt": {}, "amp": {}, "filter": {}, "adc": {}, "bus": {}, "oc": {}, "ov": {}, "cmp": {}})
+        ch = found.setdefault(int(tail), {"shunt": {}, "amp": {}, "filter": {}, "adc": {}, "bus": {}, "oc": {}, "ov": {}, "ov_bus": {}, "cmp": {}})
         nets_here = {n for n in nets.values() if n}
         if note.startswith("shunt "):
             ch["shunt"][note[6]] = ref
@@ -161,6 +161,8 @@ def board_parts():
             ch["adc"][int(note[10])] = ref
         elif note.startswith("bus voltage divider, "):
             ch["bus"][note.split(", ")[1]] = ref
+        elif note.startswith("over-voltage divider, "):
+            ch["ov_bus"][note.split(", ")[1]] = ref
         elif note.startswith("trip thresholds, "):
             ch["oc"][note.split(", ")[1]] = ref
         elif note.startswith("over-voltage trip level, "):
@@ -170,7 +172,7 @@ def board_parts():
         elif note.startswith("trip comparators 2") and lib_id.endswith("LM339LV"):
             ch["cmp"].update({"C_hi": ref + ".1", "C_lo": ref + ".2", "ov": ref + ".3"})
     for n, ch in found.items():
-        assert len(ch["shunt"]) == 3 and len(ch["amp"]) == 3 and len(ch["adc"]) == 2 and len(ch["bus"]) == 3 and len(ch["oc"]) == 3 and len(ch["ov"]) == 2 and len(ch["cmp"]) == 7, (n, ch)
+        assert len(ch["shunt"]) == 3 and len(ch["amp"]) == 3 and len(ch["adc"]) == 2 and len(ch["bus"]) == 3 and len(ch["oc"]) == 3 and len(ch["ov"]) == 2 and len(ch["ov_bus"]) == 3 and len(ch["cmp"]) == 7, (n, ch)
     return found
 
 
