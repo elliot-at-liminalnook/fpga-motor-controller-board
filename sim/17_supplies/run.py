@@ -89,7 +89,10 @@ import circuit  # noqa: E402
 parser = argparse.ArgumentParser()
 parser.add_argument("--bias", choices=("printed", "typical", "low"), default="printed")
 parser.add_argument("--out", type=pathlib.Path)
+parser.add_argument("--refine", action="store_true", help="halve internal and output time steps")
 args = parser.parse_args()
+if args.refine and not args.out:
+    parser.error("Use --out DIRECTORY for time step comparisons")
 if args.bias!="printed" and not args.out:
     parser.error("Use --out DIRECTORY to keep the original decks")
 if args.out:
@@ -219,6 +222,18 @@ def latch(name, set_, reset):
             f"R{name} {name}t {name} 100\nC{name} {name} 0 10p ic=0\n")
 
 
+def zero_current(p):
+    # With derated capacitors the ideal current sign test can chatter
+    # during DCM entry. Use a 100 uA linear transition into the same
+    # latch. It remains set until the upper switch is commanded again.
+    # This is numerical smoothing, not a measured detector offset.
+    if args.bias == "printed":
+        return latch(f"{p}zc", f"v({p}q) < 0.5 && i(V{p}i) < 0", f"v({p}q) > 0.5")
+    return (f"B{p}zc {p}zct 0 V = v({p}q) > 0.5 ? 0 : "
+            f"max(min(1,max(0,-i(V{p}i)*1e4)),min(1,max(0,2*v({p}zc)-.5)))\n"
+            f"R{p}zc {p}zct {p}zc 100\nC{p}zc {p}zc 0 10p ic=0\n")
+
+
 def power_stage(p, vin, out, rhs, rls, henries, dcr, farads, vout0, i0):
     """Two switches, the lower one opening when the coil current reaches zero, the coil and the output capacitors.
     The upper switch follows its command about 5 ns late, and the lower one closes only once the upper is fully open,
@@ -228,7 +243,7 @@ def power_stage(p, vin, out, rhs, rls, henries, dcr, farads, vout0, i0):
             f"S{p}hs {vin} {p}sw {p}qh 0 S{p}H\n.model S{p}H SW(vt=0.5 vh=0.1 ron={rhs} roff=10meg)\n"
             f"S{p}ls {p}sw 0 {p}ql 0 S{p}L\n.model S{p}L SW(vt=0.5 vh=0.1 ron={rls} roff=10meg)\n"
             f"D{p} 0 {p}sw DBODY\nC{p}sw {p}sw 0 100p\n"
-            + latch(f"{p}zc", f"v({p}q) < 0.5 && i(V{p}i) < 0", f"v({p}q) > 0.5") +
+            + zero_current(p) +
             f"B{p}ql {p}qlt 0 V = (v({p}q) < 0.5 && v({p}qh) < 0.2 && v({p}zc) < 0.5) ? 1 : 0\nR{p}ql {p}qlt {p}ql 100\nC{p}ql {p}ql 0 30p ic=0\n"
             f"V{p}i {p}sw {p}sw2 0\nL{p} {p}sw2 {p}l {henries} ic={i0}\nR{p}dcr {p}l {out} {dcr}\nR{p}damp {p}sw {out} 100k\n"
             f"C{p}out {out} {p}c {farads} ic={vout0}\nR{p}esr {p}c 0 {ESR}\n")
@@ -306,6 +321,9 @@ def simulate(name, body, saved, tend, step=20e-9, maxstep=20e-9):
     # the zero-current latch at 20 ns, so halve the internal step ceiling.
     if args.bias != "printed":
         maxstep = min(maxstep, 10e-9)
+    if args.refine:
+        step *= .5
+        maxstep *= .5
     cir = HEAD.format(name=name) + body + TAIL.format(step=step, tend=tend, maxstep=maxstep, name=name, saved=" ".join(saved))
     (HERE / f"supplies_{name}.cir").write_text(cir)
     with tempfile.TemporaryDirectory() as tmp:
@@ -451,6 +469,25 @@ i12, rip12, pk12, f12 = steady(chain, *WIN, "vai", "aq")
 i5, rip5, pk5, f5 = steady(chain, *WIN, "vbi", "bq")
 w = window(chain, *WIN)
 v12, v5 = float(w["v12"].mean()), float(w["v5"].mean())
+if args.out:
+    # Identify alternating cycles or slow modulation. The median swing
+    # alone cannot distinguish either from a frequency error.
+    import csv
+    with (HERE/"cycles.csv").open("w",newline="") as f:
+        writer=csv.writer(f)
+        writer.writerow(["rail","start_s","period_us","high_us","min_A","max_A","ripple_A",
+                         "start_A","end_A","rise_A","mean_V","swing_mV"])
+        for rail,q,cur in (("v12","aq","vai"),("v5","bq","vbi")):
+            state=w[q]>.5
+            starts=np.flatnonzero(~state[:-1]&state[1:])+1
+            for a,b in zip(starts,starts[1:]):
+                high=np.flatnonzero(~state[a:b])[0]
+                i=w[cur][a:b]
+                v=w[rail][a:b]
+                writer.writerow([rail,w["t"][a],1e6*(w["t"][b]-w["t"][a]),
+                    1e6*(w["t"][a+high]-w["t"][a]),min(i),max(i),np.ptp(i),
+                    i[0],w[cur][b],i[high]-i[0],np.mean(v),np.ptp(v)*1e3])
+
 line = runs[VFULL]
 lw = window(line, 1.0e-3, 1.5e-3)
 ton_full = RON / 1e3 / (VFULL * 2.5) * 1e-6
