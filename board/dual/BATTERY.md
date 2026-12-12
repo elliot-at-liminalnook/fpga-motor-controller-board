@@ -102,3 +102,57 @@ reduces torque via feedback, with delay. Field current, identification,
 diode rectification and failures can bypass that action. Independent
 overload cutoff and charge blocking are required. Verify braking under
 zero charge allowance on a protected fixture before relying on it.
+
+## Reverse current during a no-charge command
+
+The contact diagram above does not provide reverse blocking by itself.
+If charge acceptance can disappear, the interlock must cover the main
+path, precharge bypass and any shared supply. Never close a bypass into
+an energized link. An external one-way path would also prevent permitted
+regeneration, so allow for the entire braking load in the dump banks.
+A controlled two-way mode adds a transition and welded-bypass hazards.
+
+Run `python3 sim/24_battery_path/reverse.py --table reverse.csv`.
+This separates ideal blocking from finite interruption. Drive 10, 40
+or 70 A onto a 50.4 V bus initially at zero cable current. Use 1.12 or
+1.73 mF with 22 mΩ/14 ESR, 0.1 or 1 µH cable, 5 or 50 mΩ pack, wire,
+contacts and fuse as above. A fully conducting series device contributes
+2.7 or 4.455 mΩ as a sensitivity from the bridge part. This deliberately
+pessimistic initial gate state ignores forward regulation. Capacitor
+current is injected current minus return current. Cable current rises at
+bus excess minus series drop divided by inductance. Compare 64 and 128
+steps to 2 mA and 1 mV, final current to the exact second-order solution
+within 1 µA, and integrated charge to capacitor balance within 0.01% of
+injected charge.
+
+| Time before interruption | Highest reverse current | Largest returned charge | Maximum cable energy at interruption |
+|---|---:|---:|---:|
+| 0.5 µs | 0.61 A | 0.147 µC | 0.019 µJ |
+| 5 µs | 10.11 A | 21.98 µC | 5.11 µJ |
+| 20 µs | 52.39 A | 503.34 µC | 137.25 µJ |
+
+These are separate maxima over 144 pre-opening cases. Peak bus stayed
+below 51.68 V. The brake has not yet reached its nominal threshold.
+The table stops immediately before opening. It cannot determine clamp
+or avalanche stress, reverse recovery, allowable charge or BMS response.
+
+Two external approaches were screened. Neither is fitted or included
+in the component estimate.
+
+- An [LTC4359](https://www.analog.com/media/en/technical-documentation/data-sheets/ltc4359.pdf)
+  active path has a published 0.5 µs maximum turn-off delay for a
+  specified reverse step **with no gate load** (Rev F p. 3). A real
+  MOSFET adds gate charge and depends on overdrive. Even 139 nC divided
+  by 70 mA gives another 1.99 µs as a scale estimate, with different
+  test conditions. The 4.455 mΩ case dissipates 7.13 W at 40 A.
+- A passive [STPS160H100TV](https://www.st.com/resource/en/datasheet/stps160h100tv.pdf)
+  path avoids controller delay. Its single-diode loss formula gives
+  24.8 W at steady 40 A and 46.55 W at 70 A. At rated reverse voltage
+  the 125 °C leakage limit is 50 mA per diode (pp. 2–3). Cooling,
+  voltage headroom, leakage, reverse recovery, closure sequencing
+  and fault coordination all need separate verification.
+
+Require pack-specific allowable charge versus time, including short
+pulses, before selecting the interface. Neither candidate proves zero
+return. The ideal one-way element in the motor simulation is a boundary
+condition only.

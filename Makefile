@@ -3,6 +3,7 @@ check:
 	@echo "== host/tests/run_all.py"; python3 host/tests/run_all.py || exit 1
 	@for s in sim/*/run.py; do echo "== $$s"; python3 $$s || exit 1; done
 	@echo "== sim/14_closed_loop/host_demo.py"; python3 sim/14_closed_loop/host_demo.py || exit 1
+	@echo "== sim/24_battery_path/reverse.py"; python3 sim/24_battery_path/reverse.py || exit 1
 	@for s in sim/*/dual.py; do echo "== $$s (the lesson redone on the two-channel board)"; python3 $$s || exit 1; done
 	@for s in $(filter-out fpga/dual/tests/test_build_pins.py,$(wildcard fpga/dual/tests/test_*.py)); do echo "== $$s"; python3 $$s; rc=$$?; \
 	  if [ $$rc -eq 2 ]; then echo "FAIL: $$s was NOT RUN (Verilator or a file it needs is missing; it says which). Not run is not a pass."; exit 1; \
