@@ -68,6 +68,7 @@ rails rise (Sipeed's specification does not say); the capacitors' loss of capaci
 import concurrent.futures
 import argparse
 import math
+import os
 import pathlib
 import re
 import shutil
@@ -301,16 +302,26 @@ def pwl(points):
 
 
 def simulate(name, body, saved, tend, step=20e-9, maxstep=20e-9):
+    # Preserve nominal baseline. The bias cases hit discontinuities in
+    # the zero-current latch at 20 ns, so halve the internal step ceiling.
+    if args.bias != "printed":
+        maxstep = min(maxstep, 10e-9)
     cir = HEAD.format(name=name) + body + TAIL.format(step=step, tend=tend, maxstep=maxstep, name=name, saved=" ".join(saved))
     (HERE / f"supplies_{name}.cir").write_text(cir)
     with tempfile.TemporaryDirectory() as tmp:
         shutil.copy(HERE / f"supplies_{name}.cir", tmp)
-        subprocess.run(["ngspice", "-b", f"supplies_{name}.cir"], cwd=tmp, check=True, capture_output=True, timeout=900)
+        result = subprocess.run(["ngspice", "-b", f"supplies_{name}.cir"], cwd=tmp,
+                                stdout=subprocess.PIPE, stderr=subprocess.STDOUT, timeout=300)
+        if result.returncode or b"aborted" in result.stdout.lower():
+            raise RuntimeError(f"ngspice {name} failed: {result.stdout[-600:]!r}")
         raw = (pathlib.Path(tmp) / f"{name}.raw").read_bytes()
     head, data = raw.split(b"Binary:\n", 1)
     nvar = int(re.search(rb"No. Variables:\s*(\d+)", head).group(1))
     npts = int(re.search(rb"No. Points:\s*(\d+)", head).group(1))
     d = np.frombuffer(data, dtype=np.float64, count=nvar * npts).reshape(npts, nvar)
+    if (npts < 2 or nvar != len(saved)+1 or not np.isfinite(d).all()
+            or not np.all(np.diff(d[:, 0]) > 0) or abs(d[-1, 0]-tend) > 1.01*step):
+        raise ValueError(f"{name} invalid or incomplete transient ({npts} points, target {tend} s)")
     names = ["t"] + [re.sub(r"[vi]\((.*)\)", r"\1", s).lower() for s in saved]
     return {n: d[:, i] for i, n in enumerate(names)}
 
@@ -408,7 +419,8 @@ note(f"loads from circuit.py: 3.3 V {LOAD33 * 1e3:.0f} mA; 5 V {I5_NORMAL * 1e3:
      f"ASSUMED at {MODULE * 1e3:.0f} mA) and {I5_WORST * 1e3:.0f} mA with both encoder cables shorted; 12 V {I12_NORMAL * 1e3:.0f} and {I12_WORST * 1e3:.0f} mA. "
      f"These use the efficiencies read from TI's curves ({ETA12:.0%}, {ETA5:.0%}, {ETA33:.0%}), not circuit.py's {circuit.EFFICIENCY:.0%} allowance")
 
-with concurrent.futures.ThreadPoolExecutor(max_workers=10) as pool:
+cpus = len(os.sched_getaffinity(0)) if hasattr(os, "sched_getaffinity") else os.cpu_count() or 1
+with concurrent.futures.ThreadPoolExecutor(max_workers=max(1,min(10,cpus,int(os.getenv("PYTHON_CPU_COUNT","10"))))) as pool:
     jobs = {"chain": pool.submit(run_chain), "sweep": pool.submit(run_sweep), "fig19": pool.submit(run_33, "fig19", 10e-6, *FIG19),
             "own33": pool.submit(run_33, "own33", C33, LOAD33 - MODULE_IO, LOAD33), **{vin: pool.submit(run_line, vin) for vin in VBAT}}
     runs = {k: j.result() for k, j in jobs.items()}
