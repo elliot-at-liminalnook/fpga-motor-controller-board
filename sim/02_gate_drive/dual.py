@@ -8,12 +8,11 @@ board/dual/circuit.py, with its own parts and its own numbers.
 
 WHAT IS READ WHEN THIS RUNS, so the lesson follows the board:
   board/dual/circuit.py     the bridge MOSFETs and the gate drivers (their values and how many), what else is joined to
-                            each gate wire (nothing: no gate resistor), the driver's two supply capacitors, the battery
+                            each gate wire (100 kohm discharge to source), the driver's two supply capacitors, the battery
                             voltage and the bus trip level (ENTRY);
-  fpga/dual/rtl/dual_top.v  the PWM's half period and dead time in clocks, and WHETHER THE FPGA EVER TALKS TO THE GATE
-                            DRIVER. It does not: "assign cs_drv_n = 2'b11" holds both chip selects high. So each
-                            DRV8353RS runs on the settings it wakes with, its "reset values". That is this lesson's
-                            operating point, and it is not the one lesson 08 advises (300 mA each way).
+  fpga/dual/rtl/            PWM timing and production configuration. Both drivers are programmed for 300 mA
+                            in each direction before PWM. The unprogrammed driver remains a fault comparison.
+                            The 76 A point is an overload for comparison with previous measurements.
 
 Documents (pages are PDF pages; files in docs/datasheets, logged in board/datasheet-log.md):
   DRV = TI DRV8353RS, SLVSDY6A        FET = Infineon IPB027N10N5, Final Data Sheet Rev. 2.4
@@ -152,7 +151,7 @@ def volts_of(text):
 bulk = [p for p in PARTS if p[7].startswith("bulk capacitor")]
 V_FULL, V_TRIP = circuit.ENTRY["battery_V"], circuit.ENTRY["bus_trip_V"]
 V_LOW = 36.0                            # V, the flat battery of lesson 15 (12 cells at 3.0 V): not in circuit.py
-I_HELD, I_TRIP = 76.0, 80.0             # A: the most each channel holds, and the current trip (sim/15_limits/README.md)
+I_HELD, I_TRIP = 76.0, 80.0             # A: overload comparison point and the current trip (sim/15_limits/README.md)
 L_STRAY = 10e-9                         # H, ASSUMED, no reference: the figure lessons 08 and 09 assume too
 
 top = (ROOT / "fpga/dual/rtl/dual_top.v").read_text()
@@ -160,7 +159,9 @@ HALF = int(re.search(r"parameter HALF = (\d+)", top).group(1))
 DEAD = int(re.search(r"parameter DEAD = (\d+)", top).group(1))
 F_CLK = 36e6                            # Hz: dual_top.v's own comment ("clk is taken as 36 MHz")
 F_PWM, T_DEAD = F_CLK / (2 * HALF), DEAD / F_CLK
-DRIVER_NEVER_WRITTEN = bool(re.search(r"assign\s+cs_drv_n\s*=\s*2'b11\s*;", top))
+sys.path.insert(0, str(ROOT / "fpga/dual"))
+from driver_settings import read_words
+DRIVER_WORDS = read_words()
 
 
 # ---------------------------------------------------------------- the hand calculation
@@ -253,7 +254,7 @@ wrdata {name}.dat v(ph) v(d1) v(ghi) v(gli) @m1[id]
 """
 
 
-def simulate(name, i_p, i_n, v_bus, i_load, spike=False, l_stray=L_STRAY):
+def simulate(name, i_p, i_n, v_bus, i_load, spike=False, l_stray=L_STRAY, r_stray=0., step_scale=1., save=None, snubber=None):
     h = hand(i_p, i_n, v_bus, i_load)
     t_on_edge = h["on"]["t_delay"] + h["on"]["t_current"] + h["on"]["t_voltage"]
     ton = 5e-9
@@ -261,15 +262,35 @@ def simulate(name, i_p, i_n, v_bus, i_load, spike=False, l_stray=L_STRAY):
     if spike:                                                   # the spike runs start with the MOSFET already on: with
         ton, toff = -1.0, 5e-9                                  # nothing in the model to damp it, a turn-on would leave the
     tstop = toff + 2.0 * (QG / i_n) + 40e-9                     # stray inductance ringing into the turn-off being measured
-    step = min(t_on_edge, QG / i_n) / 4000
+    step = min(t_on_edge, QG / i_n) * step_scale / 4000
     text = NETLIST.format(name=name, ip=i_p, in_=i_n, vbus=v_bus, iload=i_load, vdrv=VGSH_TYP, ton=ton, toff=toff,
                           lstray=l_stray if spike else 1e-15, cgs=M_CGS, cgd=HI_CGD if spike else M_CGD,
                           cds=HI_CDS if spike else M_CDS, rg=RG_TYP, vth=VTH_TYP, kp=M_KP, dis=M_IS, istrong=ISTRONG,
                           step=step, tstop=tstop)
+    # Model both the original intrinsic gate paths and the added
+    # discrete discharge resistors. L and R are the complete differential
+    # loop equivalents. They appear once at the supply in this lumped test.
+    text=text.replace('Roff1 gh ph 150k', 'Roff1 gh ph 150k\nRbleed1 gh ph 100k')
+    text=text.replace('Roff2 gl 0 150k', 'Roff2 gl 0 150k\nRbleed2 gl 0 100k')
+    if r_stray:
+        assert r_stray>0 and spike
+        text=text.replace('Lstr  bus  d1', f'Rcu bus via {r_stray}\nLstr  via  d1')
+    if snubber:
+        resistance,capacitance,lead=snubber
+        assert min(snubber)>0
+        lines=[]
+        for j,(p,n) in enumerate((('d1','ph'),('ph','0'))):
+            lines.extend([f'Lsn{j} {p} s{j} {lead}',f'Rsn{j} s{j} t{j} {resistance}',
+                          f'Csn{j} t{j} {n} {capacitance}'])
+        text=text.replace('.options', '\n'.join(lines)+'\n.options')
+    if save is not None:
+        pathlib.Path(save).write_text(text)
     with tempfile.TemporaryDirectory() as tmp:
         (pathlib.Path(tmp) / f"{name}.cir").write_text(text)
         subprocess.run(["ngspice", "-b", f"{name}.cir"], cwd=tmp, check=True, capture_output=True, timeout=100)
         d = np.loadtxt(pathlib.Path(tmp) / f"{name}.dat")
+        if d[-1,0]<.999*tstop or not np.all(np.isfinite(d)):
+            raise RuntimeError(f"{name}: incomplete transient")
         if name == "reset":
             shutil.copy(pathlib.Path(tmp) / f"{name}.cir", HERE / "dual_gate_drive.cir")
     t, ph, d1, ghi, gli, i_d = d[:, 0], d[:, 1], d[:, 3], d[:, 5], d[:, 7], d[:, 9]
@@ -304,169 +325,176 @@ RUNS = {"reset": (IDRIVEP[RESET["IDRIVEP"]] / 1e3, IDRIVEN[RESET["IDRIVEN"]] / 1
         "spike-advised": (IDRIVEP[ADVISED["IDRIVEP"]] / 1e3, IDRIVEN[ADVISED["IDRIVEN"]] / 1e3, V_TRIP, I_TRIP, True)}
 TABLE = ((0b1111, 0b1111), (0b1000, 0b1000), (0b0100, 0b0100), (0b0100, 0b0011), (0b0011, 0b0011))     # settings (codes in, out) shown side by side at the end
 L_TRIED = (1e-9, 2e-9, 3e-9, 5e-9, 7.5e-9, 10e-9, 15e-9, 20e-9)                                         # H, stray inductances tried for the two settings
-with concurrent.futures.ThreadPoolExecutor() as pool:
-    futures = {name: pool.submit(simulate, name, *args) for name, args in RUNS.items()}
-    futures.update({("row", cn): pool.submit(simulate, f"row{cn}", IDRIVEP[0b0100] / 1e3, IDRIVEN[cn] / 1e3, V_TRIP, I_TRIP, True) for cn in {n for _, n in TABLE}})
-    futures.update({(which, l): pool.submit(simulate, f"{which}{i}", *RUNS[f"spike-{which}"][:4], True, l) for which in ("reset", "advised") for i, l in enumerate(L_TRIED)})
-    SIM = {name: f.result() for name, f in futures.items()}
-I_P, I_N = RUNS["reset"][0], RUNS["reset"][1]
-A_P, A_N = RUNS["advised"][0], RUNS["advised"][1]
+if __name__ == "__main__":
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
+        futures = {name: pool.submit(simulate, name, *args) for name, args in RUNS.items()}
+        futures.update({("row", cn): pool.submit(simulate, f"row{cn}", IDRIVEP[0b0100] / 1e3, IDRIVEN[cn] / 1e3, V_TRIP, I_TRIP, True) for cn in {n for _, n in TABLE}})
+        futures.update({(which, l): pool.submit(simulate, f"{which}{i}", *RUNS[f"spike-{which}"][:4], True, l) for which in ("reset", "advised") for i, l in enumerate(L_TRIED)})
+        SIM = {name: f.result() for name, f in futures.items()}
+    I_P, I_N = RUNS["reset"][0], RUNS["reset"][1]
+    A_P, A_N = RUNS["advised"][0], RUNS["advised"][1]
 
-# ================================================================ 1. what the board has
-print("1. What drives the gates on this board (read from board/dual/circuit.py and fpga/dual/rtl/dual_top.v)")
-report(len(fets) == 12 and {p[3] for p in fets} == {"IPB027N10N5"} and len(drivers) == 2 and {p[3][:9] for p in drivers} == {"DRV8353RS"},
-       f"{len(fets)} bridge MOSFETs, all {'/'.join(sorted({p[3] for p in fets}))}; {len(drivers)} gate drivers, {'/'.join(sorted({p[3] for p in drivers}))}: the parts this lesson's tables are for")
-bare = all(len(v) == 2 for v in on_gate.values())
-report(len(gate_nets) == 12 and bare,
-       f"{len(gate_nets)} gate wires, each joining one driver pin to one gate and nothing else: no gate resistor, so the driver's own current setting is the only thing that sets the edge")
-report(DRIVER_NEVER_WRITTEN is not None,
-       ("dual_top.v holds both drivers' chip selects high (\"assign cs_drv_n = 2'b11\"): the settings are never written, so each driver runs at its reset values: "
-        f"{I_P * 1e3:.0f} mA in, {I_N * 1e3:.0f} mA out, its strongest (DRV p60-61); TDRIVE {RESET['TDRIVE_ns']} ns; its own dead time {RESET['DEAD_TIME_ns']} ns (p61-62)") if DRIVER_NEVER_WRITTEN
-       else "dual_top.v no longer holds cs_drv_n high: the FPGA may now write the driver's settings. THIS LESSON'S OPERATING POINT (the reset values) NEEDS ANOTHER LOOK")
-if not DRIVER_NEVER_WRITTEN:
-    ok = False
-report(abs(F_PWM - 20e3) < 1 and abs(T_DEAD - 417e-9) < 1e-9,
-       f"PWM: 36 MHz / (2 x {HALF}) = {F_PWM / 1e3:.1f} kHz; dead time (both switches of a pair off) {DEAD} clocks = {T_DEAD * 1e9:.0f} ns, from dual_top.v")
-report(VM_RANGE[0] <= V_LOW and V_TRIP <= VM_RANGE[1] and V_LOW >= 15,
-       f"the driver's supply pin VM is on the bus: {V_LOW:g} V (flat battery) to {V_TRIP:g} V (bus trip), inside its {VM_RANGE[0]:g} to {VM_RANGE[1]:g} V (DRV p11), "
-       f"and above the 15 V at which it gives its full gate voltage, {VGSH_MIN:g} V at least (p13)")
-report(len(supply_caps) == 4 and all(value_of(p[3]) == value_of(C_SUPPLY_ASKED) and volts_of(p[3]) >= volts_of(C_SUPPLY_ASKED) for p in supply_caps),     # 1 uF, 16 V OR MORE (CVGLS is 25 V since 42 a)
-       f"each driver's two gate supplies have the capacitor TI asks for ({C_SUPPLY_ASKED}, DRV p67): filling one gate takes {QG_MAX * 1e9:.0f} nC from 1 uF, a dip of {QG_MAX / 1e-6:.2f} V")
-note(f"The two channels share only the bus ({len(bulk)} bulk capacitors of {bulk[0][3].split()[0]}): each has its own driver and its own gate supplies, so nothing here is halved by there being two.")
+    # ================================================================ 1. what the board has
+    print("1. What drives the gates on this board (read from board/dual/circuit.py and fpga/dual/rtl/dual_top.v)")
+    report(len(fets) == 12 and {p[3] for p in fets} == {"IPB027N10N5"} and len(drivers) == 2 and {p[3][:9] for p in drivers} == {"DRV8353RS"},
+           f"{len(fets)} bridge MOSFETs, all {'/'.join(sorted({p[3] for p in fets}))}; {len(drivers)} gate drivers, {'/'.join(sorted({p[3] for p in drivers}))}: the parts this lesson's tables are for")
+    def discharge(net):
+        parts=on_gate[net]
+        fet,=[p for p in parts if p in fets]
+        source=fet[5]['3']
+        return (len(parts)==3 and sum(p in drivers for p in parts)==1 and
+                any(p[3]=='100k' and set(p[5].values())=={net,source} for p in parts))
 
-# ================================================================ 2. hand against simulation
-print(f"\n2. One turn-on and one turn-off at {V_FULL:g} V and {I_HELD:g} A: hand against simulation")
-TOL = 0.10
-for name, label in (("reset", f"As the board is: {I_P * 1e3:.0f} mA in, {I_N * 1e3:.0f} mA out (reset values)"),
-                    ("advised", f"As lesson 08 advises: {A_P * 1e3:.0f} mA in, {A_N * 1e3:.0f} mA out")):
-    ip, in_, vb, il, _ = RUNS[name]
-    h, m = hand(ip, in_, vb, il), measure(SIM[name])
-    RUNS[name] = RUNS[name] + (h, m)
-    print(f"  {label}")
-    compare("plateau voltage", m["plateau"], h["plateau"], TOL, "V")
-    compare("voltage falls in (turn-on)", m["t_voltage_on"] * 1e9, h["on"]["t_voltage"] * 1e9, TOL, "ns")
-    compare("voltage rises in (turn-off)", m["t_voltage_off"] * 1e9, h["off"]["t_voltage"] * 1e9, TOL, "ns")
-    compare("turn-on energy", m["e_on"] * 1e6, h["on"]["energy"] * 1e6, TOL, "uJ")
-    compare("turn-off energy", m["e_off"] * 1e6, h["off"]["energy"] * 1e6, TOL, "uJ")
-    compare("both edges together", (m["e_on"] + m["e_off"]) * 1e6, (h["on"]["energy"] + h["off"]["energy"]) * 1e6, TOL, "uJ")
-    compare("bump on the gate that should stay off", m["bump"], h["bump"], 0.15, "V")
-h = RUNS["reset"][5]
-o, f = h["on"], h["off"]
-note(f"By hand, reset values, turn-on. Voltage: {M_CGD * 1e12:.0f} pF x {V_FULL + VSD:.1f} V / {I_P:g} A = {o['t_voltage'] * 1e9:.1f} ns. Meanwhile the phase node's own {h['c_node'] * 1e9:.2f} nF takes "
-     f"{h['c_node'] * 1e9:.2f} nF x {V_FULL + VSD:.1f} V / {o['t_voltage'] * 1e9:.1f} ns = {o['i_node']:.1f} A, so the channel carries {o['i_channel']:.1f} A.")
-note(f"Plateau: 3.0 + sqrt(2 x {o['i_channel']:.1f} / {M_KP:.1f}) = {o['plateau']:.2f} V. Current: {M_CISS * 1e9:.2f} nF x {o['plateau'] - VTH_TYP:.2f} V / {I_P:g} A = {o['t_current'] * 1e9:.1f} ns.")
-note(f"Energy = {V_FULL + VSD:.1f} V x ({o['i_channel']:.1f} A x {o['t_current'] * 1e9:.1f} ns / 3 + {I_HELD:g} A x {o['t_voltage'] * 1e9:.1f} ns / 2) + {h['e_node'] * 1e6:.1f} uJ held by the phase node's capacitance = {o['energy'] * 1e6:.1f} uJ.")
-note(f"Turn-off, at {I_N:g} A out: {f['t_voltage'] * 1e9:.1f} ns; the node takes {f['i_node']:.1f} A OFF the channel, leaving {f['i_channel']:.1f} A to fall in {f['t_current'] * 1e9:.1f} ns; "
-     f"{V_FULL + VSD:.1f} x ({f['i_channel']:.1f} x {f['t_current'] * 1e9:.1f} / 3 + {I_HELD:g} x {f['t_voltage'] * 1e9:.1f} / 2) - {h['e_node'] * 1e6:.1f} = {f['energy'] * 1e6:.1f} uJ.")
-note("What gap is left: the edges' corners are round where the hand sum has them sharp, and the diode's voltage is taken as 0.92 V at any current.")
+    report(len(gate_nets)==12 and all(map(discharge,gate_nets)),
+           "each of twelve gate nets joins a driver, gate and 100 kohm discharge to that device's source")
+    report(all((word & 255)==0x43 for word in DRIVER_WORDS[1:3]),
+           "driver configuration and readback required before PWM, 300 mA each way, 2 us drive, 400 ns driver dead time")
+    report(abs(F_PWM - 20e3) < 1 and abs(T_DEAD - 417e-9) < 1e-9,
+           f"PWM: 36 MHz / (2 x {HALF}) = {F_PWM / 1e3:.1f} kHz; dead time (both switches of a pair off) {DEAD} clocks = {T_DEAD * 1e9:.0f} ns, from dual_top.v")
+    report(VM_RANGE[0] <= V_LOW and V_TRIP <= VM_RANGE[1] and V_LOW >= 15,
+           f"the driver's supply pin VM is on the bus: {V_LOW:g} V (flat battery) to {V_TRIP:g} V (bus trip), inside its {VM_RANGE[0]:g} to {VM_RANGE[1]:g} V (DRV p11), "
+           f"and above the 15 V at which it gives its full gate voltage, {VGSH_MIN:g} V at least (p13)")
+    report(len(supply_caps) == 4 and all(value_of(p[3]) == value_of(C_SUPPLY_ASKED) and volts_of(p[3]) >= volts_of(C_SUPPLY_ASKED) for p in supply_caps),     # 1 uF, 16 V OR MORE (CVGLS is 25 V since 42 a)
+           f"each driver's two gate supplies have the capacitor TI asks for ({C_SUPPLY_ASKED}, DRV p67): filling one gate takes {QG_MAX * 1e9:.0f} nC from 1 uF, a dip of {QG_MAX / 1e-6:.2f} V")
+    note(f"The two channels share only the bus ({len(bulk)} bulk capacitors of {bulk[0][3].split()[0]}): each has its own driver and its own gate supplies, so nothing here is halved by there being two.")
 
-# ================================================================ 3. heat
-print(f"\n3. The lesson's claim on this board: switching heat in one MOSFET at {F_PWM / 1e3:.0f} kHz, the most it can be ({I_HELD:g} A at every edge: a clamped rotor, lesson 15)")
-m_r, m_a = RUNS["reset"][6], RUNS["advised"][6]
-h_r, h_a = RUNS["reset"][5], RUNS["advised"][5]
-heat_r, heat_a = (m_r["e_on"] + m_r["e_off"]) * F_PWM, (m_a["e_on"] + m_a["e_off"]) * F_PWM
-conduction = I_HELD ** 2 * RDS_MAX * HOT_125
+    # ================================================================ 2. hand against simulation
+    print(f"\n2. One turn-on and one turn-off at {V_FULL:g} V and {I_HELD:g} A: hand against simulation")
+    TOL = 0.10
+    for name, label in (("reset", f"Reset fault: {I_P * 1e3:.0f} mA in, {I_N * 1e3:.0f} mA out (reset values)"),
+                        ("advised", f"Production: {A_P * 1e3:.0f} mA in, {A_N * 1e3:.0f} mA out")):
+        ip, in_, vb, il, _ = RUNS[name]
+        h, m = hand(ip, in_, vb, il), measure(SIM[name])
+        RUNS[name] = RUNS[name] + (h, m)
+        print(f"  {label}")
+        compare("plateau voltage", m["plateau"], h["plateau"], TOL, "V")
+        compare("voltage falls in (turn-on)", m["t_voltage_on"] * 1e9, h["on"]["t_voltage"] * 1e9, TOL, "ns")
+        compare("voltage rises in (turn-off)", m["t_voltage_off"] * 1e9, h["off"]["t_voltage"] * 1e9, TOL, "ns")
+        compare("turn-on energy", m["e_on"] * 1e6, h["on"]["energy"] * 1e6, TOL, "uJ")
+        compare("turn-off energy", m["e_off"] * 1e6, h["off"]["energy"] * 1e6, TOL, "uJ")
+        compare("both edges together", (m["e_on"] + m["e_off"]) * 1e6, (h["on"]["energy"] + h["off"]["energy"]) * 1e6, TOL, "uJ")
+        compare("bump on the gate that should stay off", m["bump"], h["bump"], 0.15, "V")
+    h = RUNS["reset"][5]
+    o, f = h["on"], h["off"]
+    note(f"By hand, reset values, turn-on. Voltage: {M_CGD * 1e12:.0f} pF x {V_FULL + VSD:.1f} V / {I_P:g} A = {o['t_voltage'] * 1e9:.1f} ns. Meanwhile the phase node's own {h['c_node'] * 1e9:.2f} nF takes "
+         f"{h['c_node'] * 1e9:.2f} nF x {V_FULL + VSD:.1f} V / {o['t_voltage'] * 1e9:.1f} ns = {o['i_node']:.1f} A, so the channel carries {o['i_channel']:.1f} A.")
+    note(f"Plateau: 3.0 + sqrt(2 x {o['i_channel']:.1f} / {M_KP:.1f}) = {o['plateau']:.2f} V. Current: {M_CISS * 1e9:.2f} nF x {o['plateau'] - VTH_TYP:.2f} V / {I_P:g} A = {o['t_current'] * 1e9:.1f} ns.")
+    note(f"Energy = {V_FULL + VSD:.1f} V x ({o['i_channel']:.1f} A x {o['t_current'] * 1e9:.1f} ns / 3 + {I_HELD:g} A x {o['t_voltage'] * 1e9:.1f} ns / 2) + {h['e_node'] * 1e6:.1f} uJ held by the phase node's capacitance = {o['energy'] * 1e6:.1f} uJ.")
+    note(f"Turn-off, at {I_N:g} A out: {f['t_voltage'] * 1e9:.1f} ns; the node takes {f['i_node']:.1f} A OFF the channel, leaving {f['i_channel']:.1f} A to fall in {f['t_current'] * 1e9:.1f} ns; "
+         f"{V_FULL + VSD:.1f} x ({f['i_channel']:.1f} x {f['t_current'] * 1e9:.1f} / 3 + {I_HELD:g} x {f['t_voltage'] * 1e9:.1f} / 2) - {h['e_node'] * 1e6:.1f} = {f['energy'] * 1e6:.1f} uJ.")
+    note("What gap is left: the edges' corners are round where the hand sum has them sharp, and the diode's voltage is taken as 0.92 V at any current.")
 
-
-def heat_by_hand(ip, in_, vb, il=I_HELD):
-    x = hand(ip, in_, vb, il)
-    return (x["on"]["energy"] + x["off"]["energy"]) * F_PWM
+    # ================================================================ 3. heat
+    print(f"\n3. The lesson's claim on this board: switching heat in one MOSFET at {F_PWM / 1e3:.0f} kHz, stress case ({I_HELD:g} A at every edge: a clamped rotor, lesson 15)")
+    m_r, m_a = RUNS["reset"][6], RUNS["advised"][6]
+    h_r, h_a = RUNS["reset"][5], RUNS["advised"][5]
+    heat_r, heat_a = (m_r["e_on"] + m_r["e_off"]) * F_PWM, (m_a["e_on"] + m_a["e_off"]) * F_PWM
+    conduction = I_HELD ** 2 * RDS_MAX * HOT_125
 
 
-weak = heat_by_hand(IDRIVEP[0] / 1e3, IDRIVEN[0] / 1e3, V_FULL)
-diode_dead = VSD * I_HELD * 2 * T_DEAD * F_PWM
-qrr = (QRR_TYP * V_FULL * F_PWM, QRR_MAX * V_FULL * F_PWM)
-print(f"        {'gate current in / out':34s} {'36 V':>8s} {'50.4 V':>8s} {'60.3 V':>8s}   (W, by hand; 50.4 V simulated: {heat_r:.2f} W reset, {heat_a:.2f} W advised)")
-for label, ip, in_ in ((f"{I_P * 1e3:.0f} / {I_N * 1e3:.0f} mA, as the board is", I_P, I_N), (f"{A_P * 1e3:.0f} / {A_N * 1e3:.0f} mA, lesson 08's advice", A_P, A_N),
-                       (f"{IDRIVEP[0]} / {IDRIVEN[0]} mA, the driver's weakest", IDRIVEP[0] / 1e3, IDRIVEN[0] / 1e3)):
-    print(f"        {label:34s} " + " ".join(f"{heat_by_hand(ip, in_, v):8.2f}" for v in (V_LOW, V_FULL, V_TRIP)))
-report(heat_r < 0.2 * conduction,
-       f"as the board is, switching makes {heat_r:.1f} W in the MOSFET that switches; simply carrying {I_HELD:g} A makes {I_HELD:g}^2 x {RDS_MAX * 1e3:g} mohm x {HOT_125} (at 125 C) = {conduction:.1f} W "
-       f"(shared by the pair). Switching is {heat_r / conduction:.0%} of that: the driver is strong enough, and lesson 02's claim holds here")
-report(abs(heat_a / heat_r - (1 / A_P + 1 / A_N) / (1 / I_P + 1 / I_N)) / (heat_a / heat_r) < 0.15,
-       f"heat goes with edge time: at {A_P * 1e3:.0f}/{A_N * 1e3:.0f} mA the simulated heat is {heat_a / heat_r:.1f} times the reset setting's; by hand (1/{A_P:g} + 1/{A_N:g}) / (1/{I_P:g} + 1/{I_N:g}) = {(1 / A_P + 1 / A_N) / (1 / I_P + 1 / I_N):.1f} times "
-       f"(the times scale so; the phase node's own energy adds at one edge what it takes off at the other)")
-note(f"So lesson 08's 300 mA would cost {heat_a:.1f} W in the switching MOSFET at {I_HELD:g} A, not the {heat_r:.1f} W of today: {heat_a - heat_r:.1f} W more, to be found room for in the heat lesson (06).")
-note(f"The driver's weakest setting would make {weak:.0f} W: a driver that could give only that would not do. A logic pin (3.3 V, a few mA) cannot turn this MOSFET on at all: it needs {V_PLATEAU} V to carry 100 A (FET p4).")
-note(f"Not in the simulation, by hand: the other MOSFET's diode carries the current through both dead times, {VSD} V x {I_HELD:g} A x 2 x {T_DEAD * 1e9:.0f} ns x {F_PWM / 1e3:.0f} kHz = {diode_dead:.2f} W;")
-note(f"and that diode's stored charge is paid for at each turn-on, {QRR_TYP * 1e9:.0f} to {QRR_MAX * 1e9:.0f} nC x {V_FULL} V x {F_PWM / 1e3:.0f} kHz = {qrr[0]:.2f} to {qrr[1]:.2f} W (FET p5, given at 100 A/us; our edge is far quicker: not verified).")
+    def heat_by_hand(ip, in_, vb, il=I_HELD):
+        x = hand(ip, in_, vb, il)
+        return (x["on"]["energy"] + x["off"]["energy"]) * F_PWM
 
-# ================================================================ 4. can the driver keep it up
-print("\n4. Can the driver keep it up, and is there time? (hand only, DRV's own method)")
-q_most = QG_MAX + CISS_MAX * (VGS_MOST - 10)
-i_need = 3 * q_most * F_PWM
-report(i_need < I_SUPPLY, f"gate supply: 3 x {q_most * 1e9:.0f} nC x {F_PWM / 1e3:.0f} kHz = {i_need * 1e3:.1f} mA from each of the driver's two gate supplies, which give {I_SUPPLY * 1e3:.0f} mA (DRV p68 equation 12, p13). "
-       f"{q_most * 1e9:.0f} nC is FET's {QG_MAX * 1e9:.0f} nC at most to 10 V, carried on to {VGS_MOST} V at {CISS_MAX * 1e9:.1f} nF")
-report(h_r["full_charge_most"] < 0.5 * RESET["TDRIVE_ns"] * 1e-9,
-       f"the driver pushes for TDRIVE = {RESET['TDRIVE_ns']} ns and calls a fault if the gate is not there by then (DRV p37): filling the largest gate takes {q_most * 1e9:.0f} nC / {I_P:g} A = {h_r['full_charge_most'] * 1e9:.0f} ns")
-report(h_r["emptied_most"] < 0.5 * T_DEAD,
-       f"dead time: after a MOSFET is told to stop it conducts until its gate is down to threshold, {h_r['emptied_most'] * 1e9:.0f} ns at {I_N:g} A; the FPGA waits {T_DEAD * 1e9:.0f} ns, {T_DEAD / h_r['emptied_most']:.1f} times that")
-note(f"At lesson 08's {A_N * 1e3:.0f} mA that would be {h_a['emptied_most'] * 1e9:.0f} ns for the largest gate ({(QG + CISS * 0.5 - QGS * VTH_TYP / V_PLATEAU) / A_N * 1e9:.0f} ns for a typical one): no longer under the FPGA's {T_DEAD * 1e9:.0f} ns. "
-     "The driver's own check of the gate voltage (its \"handshake\", DRV p36) would then be what keeps both from conducting, and it would stretch the dead time.")
 
-# ================================================================ 5. too strong?
-print("\n5. Is it too strong? The two prices of a fast edge")
-bump_most = I_P * RG_MAX
-vmin = VTH_MIN_HOT[T_J_LIMIT]
-largest_ok = max((i for i in IDRIVEP if i / 1e3 * RG_MAX < vmin), default=0)
-print(f"  a. The bump. A rising phase node pushes current into the gate of the MOSFET that is off; with the driver holding, what is left is (gate current of the one switching) x (resistance inside the gate).")
-report(bump_most < VTH_MIN, f"cold: {I_P:g} A x {RG_MAX} ohm (FET's most) = {bump_most:.2f} V, against a least threshold of {VTH_MIN} V at 25 C (FET p4). Room {VTH_MIN - bump_most:.2f} V (typical part: {I_P * RG_TYP:.2f} V; simulated {m_r['bump']:.2f} V)")
-report(bump_most < vmin, f"hot, {T_J_LIMIT} C (this project's limit): the threshold falls to {VTH_TYP_HOT[T_J_LIMIT]} V typical (FET p8 diagram 10), so about {VTH_MIN} x {VTH_TYP_HOT[T_J_LIMIT]} / {VTH_TYP} = {vmin:.2f} V at least (estimate). "
-       f"{bump_most:.2f} V is {'under' if bump_most < vmin else 'OVER'} it" + ("" if bump_most < vmin else f": the off MOSFET can be lifted to its threshold at every edge. The largest setting that stays under is {largest_ok} mA; lesson 08's {A_P * 1e3:.0f} mA gives {A_P * RG_MAX:.2f} V"))
-note(f"At 175 C, the part's own limit, the estimate is {VTH_MIN_HOT[175]:.2f} V. How much current flows when the bump passes threshold by a few tenths of a volt for {h_r['on']['t_voltage'] * 1e9:.0f} ns is not worked out: threshold is where 184 uA flows, so it starts small.")
+    weak = heat_by_hand(IDRIVEP[0] / 1e3, IDRIVEN[0] / 1e3, V_FULL)
+    diode_dead = VSD * I_HELD * 2 * T_DEAD * F_PWM
+    qrr = (QRR_TYP * V_FULL * F_PWM, QRR_MAX * V_FULL * F_PWM)
+    print(f"        {'gate current in / out':34s} {'36 V':>8s} {'50.4 V':>8s} {'60.3 V':>8s}   (W, by hand; 50.4 V simulated: {heat_r:.2f} W reset, {heat_a:.2f} W advised)")
+    for label, ip, in_ in ((f"{I_P * 1e3:.0f} / {I_N * 1e3:.0f} mA, reset fault", I_P, I_N), (f"{A_P * 1e3:.0f} / {A_N * 1e3:.0f} mA, configured", A_P, A_N),
+                           (f"{IDRIVEP[0]} / {IDRIVEN[0]} mA, the driver's weakest", IDRIVEP[0] / 1e3, IDRIVEN[0] / 1e3)):
+        print(f"        {label:34s} " + " ".join(f"{heat_by_hand(ip, in_, v):8.2f}" for v in (V_LOW, V_FULL, V_TRIP)))
+    report(heat_r < 0.2 * conduction,
+           f"reset fault, switching makes {heat_r:.1f} W in the MOSFET that switches; simply carrying {I_HELD:g} A makes {I_HELD:g}^2 x {RDS_MAX * 1e3:g} mohm x {HOT_125} (at 125 C) = {conduction:.1f} W "
+           f"(shared by the pair). Switching is {heat_r / conduction:.0%} of that: the driver is strong enough, and lesson 02's claim holds here")
+    report(abs(heat_a / heat_r - (1 / A_P + 1 / A_N) / (1 / I_P + 1 / I_N)) / (heat_a / heat_r) < 0.15,
+           f"heat goes with edge time: at {A_P * 1e3:.0f}/{A_N * 1e3:.0f} mA the simulated heat is {heat_a / heat_r:.1f} times the reset setting's; by hand (1/{A_P:g} + 1/{A_N:g}) / (1/{I_P:g} + 1/{I_N:g}) = {(1 / A_P + 1 / A_N) / (1 / I_P + 1 / I_N):.1f} times "
+           f"(the times scale so; the phase node's own energy adds at one edge what it takes off at the other)")
+    note(f"So lesson 08's 300 mA would cost {heat_a:.1f} W in the switching MOSFET at {I_HELD:g} A, not the {heat_r:.1f} W of today: {heat_a - heat_r:.1f} W more, to be found room for in the heat lesson (06).")
+    note(f"The driver's weakest setting would make {weak:.0f} W: a driver that could give only that would not do. A logic pin (3.3 V, a few mA) cannot turn this MOSFET on at all: it needs {V_PLATEAU} V to carry 100 A (FET p4).")
+    note(f"Not in the simulation, by hand: the other MOSFET's diode carries the current through both dead times, {VSD} V x {I_HELD:g} A x 2 x {T_DEAD * 1e9:.0f} ns x {F_PWM / 1e3:.0f} kHz = {diode_dead:.2f} W;")
+    note(f"and that diode's stored charge is paid for at each turn-on, {QRR_TYP * 1e9:.0f} to {QRR_MAX * 1e9:.0f} nC x {V_FULL} V x {F_PWM / 1e3:.0f} kHz = {qrr[0]:.2f} to {qrr[1]:.2f} W (FET p5, given at 100 A/us; our edge is far quicker: not verified).")
 
-print(f"  b. The spike. At turn-off the current in the copper between the bus capacitors and the MOSFET has to stop. {L_STRAY * 1e9:.0f} nH is ASSUMED for it (no reference; not measured from the layout).")
-for name, label in (("spike-reset", f"{I_N * 1e3:.0f} mA out (as the board is)"), ("spike-advised", f"{A_N * 1e3:.0f} mA out (lesson 08)")):
-    _, in_, vb, il, _ = RUNS[name]
-    hs, t_fall, ceiling = hand_spike(in_, il)
-    peak = SIM[name]["vds"].max()
-    RUNS[name] = RUNS[name] + (hs, peak)
-    compare(f"spike above the bus, {label}", peak - vb, hs, 0.35, "V")
-    note(f"by hand: the gate takes the channel from {il:g} A to nothing in {t_fall * 1e9:.1f} ns; the inductance and the MOSFET's {(HI_CDS + HI_CGD) * 1e9:.2f} nF swing in "
-         f"{2 * math.pi * math.sqrt(L_STRAY * (HI_CDS + HI_CGD)) * 1e9:.0f} ns a turn; the most any gate speed can give is {il:g} A x sqrt(L / C) = {ceiling:.0f} V")
-note("The hand sum is on the high side, more so for the fast edge: it lets the current start to fall only once the diode has taken over. In the simulation it starts sooner, while the")
-note("voltage swings, because the other MOSFET's capacitance takes a share of the motor's current then. Hence the wide tolerance, 35 %; the verdicts below use the simulated figure.")
-for which, label in (("reset", "as the board is"), ("advised", "at lesson 08's 300 mA")):
-    _, in_, vb, il, _, hs, peak = RUNS[f"spike-{which}"]
-    peaks = {l: SIM[(which, l)]["vds"].max() for l in L_TRIED}
-    l_ok = max((l for l in L_TRIED if all(peaks[x] < V_RATED for x in L_TRIED if x <= l)), default=0.0)
-    tried = ", ".join(f"{l * 1e9:g} nH {p:.0f} V" for l, p in peaks.items())
-    report(peak < V_RATED, f"{label}: {vb:g} V bus + spike = {peak:.0f} V simulated across a {V_RATED:g} V MOSFET (FET p4), at {il:g} A. "
-           + (f"Room {V_RATED - peak:.0f} V" if peak < V_RATED else "OVER") + f". Other inductances, simulated: {tried}. "
-           + (f"Under {V_RATED:g} V up to {l_ok * 1e9:g} nH of those tried" if l_ok else f"Over {V_RATED:g} V at every one tried, down to {L_TRIED[0] * 1e9:g} nH"))
-note("A real MOSFET does not go to these voltages: at its breakdown voltage it conducts (\"avalanche\") and takes the inductance's energy as heat, "
-     f"0.5 x {L_STRAY * 1e9:.0f} nH x {I_TRIP:g}^2 = {0.5 * L_STRAY * I_TRIP ** 2 * 1e6:.0f} uJ an edge, {0.5 * L_STRAY * I_TRIP ** 2 * F_PWM:.2f} W at {F_PWM / 1e3:.0f} kHz.")
-note("FET rates single avalanche pulses (p3, p9 diagram 13), not 20,000 a second: running there is outside what the data sheet promises.")
-note("WHAT WOULD MAKE THIS BETTER THAN THE SIMULATION: inductance shared by the power path and the gate's loop (the MOSFET's source leg) slows the current's edge. FET gives no figure for it, so none is taken.")
+    # ================================================================ 4. can the driver keep it up
+    print("\n4. Can the driver keep it up, and is there time? (hand only, DRV's own method)")
+    q_most = QG_MAX + CISS_MAX * (VGS_MOST - 10)
+    i_need = 3 * q_most * F_PWM
+    report(i_need < I_SUPPLY, f"gate supply: 3 x {q_most * 1e9:.0f} nC x {F_PWM / 1e3:.0f} kHz = {i_need * 1e3:.1f} mA from each of the driver's two gate supplies, which give {I_SUPPLY * 1e3:.0f} mA (DRV p68 equation 12, p13). "
+           f"{q_most * 1e9:.0f} nC is FET's {QG_MAX * 1e9:.0f} nC at most to 10 V, carried on to {VGS_MOST} V at {CISS_MAX * 1e9:.1f} nF")
+    report(h_r["full_charge_most"] < 0.5 * RESET["TDRIVE_ns"] * 1e-9,
+           f"the driver pushes for TDRIVE = {RESET['TDRIVE_ns']} ns and calls a fault if the gate is not there by then (DRV p37): filling the largest gate takes {q_most * 1e9:.0f} nC / {I_P:g} A = {h_r['full_charge_most'] * 1e9:.0f} ns")
+    report(h_r["emptied_most"] < 0.5 * T_DEAD,
+           f"dead time: after a MOSFET is told to stop it conducts until its gate is down to threshold, {h_r['emptied_most'] * 1e9:.0f} ns at {I_N:g} A; the FPGA waits {T_DEAD * 1e9:.0f} ns, {T_DEAD / h_r['emptied_most']:.1f} times that")
+    report(h_a["full_charge_most"] < 1e-6,
+           f"configured gate charge {h_a['full_charge_most']*1e9:.0f} ns, under half of 2000 ns drive")
+    report(h_a["emptied_most"] < 0.5*T_DEAD,
+           f"configured gate discharge {h_a['emptied_most']*1e9:.0f} ns against half of "
+           f"{T_DEAD*1e9:.0f} ns blanking. Verify driver handshake and measure actual delays.")
 
-print(f"\n  What each setting would give (by hand: edge, heat at {V_FULL:g} V and {I_HELD:g} A, bump, gate empty. Simulated: the spike, with the assumed {L_STRAY * 1e9:.0f} nH, at {V_TRIP:g} V and {I_TRIP:g} A):")
-print(f"        {'in / out, mA':>14s} {'edge on/off, ns':>16s} {'heat, W':>8s} {'bump most, V':>13s} {'spike, V':>9s} {'peak at 60.3 V':>15s} {'gate empty, ns':>15s}")
-for cp, cn in TABLE:
-    ip, in_ = IDRIVEP[cp] / 1e3, IDRIVEN[cn] / 1e3
-    x, s = hand(ip, in_, V_FULL, I_HELD), SIM[("row", cn)]["vds"].max() - V_TRIP
-    print(f"        {IDRIVEP[cp]:>6d} / {IDRIVEN[cn]:<5d} {x['on']['t_voltage'] * 1e9:>8.0f} / {x['off']['t_voltage'] * 1e9:<5.0f} {heat_by_hand(ip, in_, V_FULL):>8.1f} {ip * RG_MAX:>13.2f} {s:>9.0f} {V_TRIP + s:>15.0f} {x['emptied_most'] * 1e9:>15.0f}"
-          + ("   <- the board today" if cp == cn == 0b1111 else "   <- lesson 08's advice" if (cp, cn) == (0b0100, 0b0011) else ""))
-note(f"Rules: bump under {vmin:.2f} V (hot, estimate); peak under {V_RATED:g} V (with the assumed 10 nH); gate empty in under half the {T_DEAD * 1e9:.0f} ns dead time, or the driver's handshake stretches it.")
+    # ================================================================ 5. too strong?
+    print("\n5. Is it too strong? The two prices of a fast edge")
+    bump_most = I_P * RG_MAX
+    vmin = VTH_MIN_HOT[T_J_LIMIT]
+    largest_ok = max((i for i in IDRIVEP if i / 1e3 * RG_MAX < vmin), default=0)
+    print(f"  a. The bump. A rising phase node pushes current into the gate of the MOSFET that is off; with the driver holding, what is left is (gate current of the one switching) x (resistance inside the gate).")
+    report(bump_most < VTH_MIN, f"cold: {I_P:g} A x {RG_MAX} ohm (FET's most) = {bump_most:.2f} V, against a least threshold of {VTH_MIN} V at 25 C (FET p4). Room {VTH_MIN - bump_most:.2f} V (typical part: {I_P * RG_TYP:.2f} V; simulated {m_r['bump']:.2f} V)")
+    report(A_P * RG_MAX < vmin <= bump_most, f"hot reset fault must exceed estimated threshold and configured gate must stay below it, {T_J_LIMIT} C (this project's limit): the threshold falls to {VTH_TYP_HOT[T_J_LIMIT]} V typical (FET p8 diagram 10), so about {VTH_MIN} x {VTH_TYP_HOT[T_J_LIMIT]} / {VTH_TYP} = {vmin:.2f} V at least (estimate). "
+           f"{bump_most:.2f} V is {'under' if bump_most < vmin else 'OVER'} it" + ("" if bump_most < vmin else f": the off MOSFET can be lifted to its threshold at every edge. The largest setting that stays under is {largest_ok} mA; lesson 08's {A_P * 1e3:.0f} mA gives {A_P * RG_MAX:.2f} V"))
+    note(f"At 175 C, the part's own limit, the estimate is {VTH_MIN_HOT[175]:.2f} V. How much current flows when the bump passes threshold by a few tenths of a volt for {h_r['on']['t_voltage'] * 1e9:.0f} ns is not worked out: threshold is where 184 uA flows, so it starts small.")
 
-# ================================================================ plot
-fig, axes = plt.subplots(3, 2, figsize=(11, 8), sharex="col")
-for col, (name, label) in enumerate((("reset", f"As the board is: {I_P * 1e3:.0f} mA in, {I_N * 1e3:.0f} mA out"), ("advised", f"Lesson 08's advice: {A_P * 1e3:.0f} mA in, {A_N * 1e3:.0f} mA out"))):
-    r, hh = SIM[name], RUNS[name][5]
-    t = r["t"] * 1e9
-    axes[0][col].plot(t, r["vgs"], label="gate of the one switching")
-    axes[0][col].plot(t, r["gli"], label="gate of the one held off")
-    axes[0][col].axhline(hh["plateau"], ls="--", c="gray", label="plateau, by hand")
-    axes[0][col].set(ylabel="gate voltage (V)", title=label)
-    axes[0][col].legend(fontsize=8)
-    axes[1][col].plot(t, r["vds"], label="voltage across the MOSFET (V)")
-    axes[1][col].plot(t, r["i_d"], label="current in its channel (A)")
-    axes[1][col].legend(fontsize=8)
-    axes[2][col].plot(t, r["power"] / 1e3, c="tab:red")
-    axes[2][col].set(ylabel="heat in the MOSFET (kW)", xlabel="time (ns)")
-fig.suptitle(f"Two-channel board, one IPB027N10N5 switching {I_HELD:g} A at {V_FULL:g} V. Same MOSFET, two gate currents. Note the time axes.")
-fig.tight_layout()
-fig.savefig(HERE / "dual_gate_drive.png", dpi=110)
+    print(f"  b. The spike. At turn-off the current in the copper between the bus capacitors and the MOSFET has to stop. {L_STRAY * 1e9:.0f} nH is ASSUMED for it (no reference; not measured from the layout).")
+    for name, label in (("spike-reset", f"{I_N * 1e3:.0f} mA out (reset fault)"), ("spike-advised", f"{A_N * 1e3:.0f} mA out (lesson 08)")):
+        _, in_, vb, il, _ = RUNS[name]
+        hs, t_fall, ceiling = hand_spike(in_, il)
+        peak = SIM[name]["vds"].max()
+        RUNS[name] = RUNS[name] + (hs, peak)
+        compare(f"spike above the bus, {label}", peak - vb, hs, 0.35, "V")
+        note(f"by hand: the gate takes the channel from {il:g} A to nothing in {t_fall * 1e9:.1f} ns; the inductance and the MOSFET's {(HI_CDS + HI_CGD) * 1e9:.2f} nF swing in "
+             f"{2 * math.pi * math.sqrt(L_STRAY * (HI_CDS + HI_CGD)) * 1e9:.0f} ns a turn; the most any gate speed can give is {il:g} A x sqrt(L / C) = {ceiling:.0f} V")
+    note("The hand sum is on the high side, more so for the fast edge: it lets the current start to fall only once the diode has taken over. In the simulation it starts sooner, while the")
+    note("voltage swings, because the other MOSFET's capacitance takes a share of the motor's current then. Hence the wide tolerance, 35 %; the verdicts below use the simulated figure.")
+    for which, label in (("reset", "reset fault"), ("advised", "at lesson 08's 300 mA")):
+        _, in_, vb, il, _, hs, peak = RUNS[f"spike-{which}"]
+        peaks = {l: SIM[(which, l)]["vds"].max() for l in L_TRIED}
+        l_ok = max((l for l in L_TRIED if all(peaks[x] < V_RATED for x in L_TRIED if x <= l)), default=0.0)
+        tried = ", ".join(f"{l * 1e9:g} nH {p:.0f} V" for l, p in peaks.items())
+        report((peak >= V_RATED) if which=="reset" else (peak < V_RATED),
+               ("expected overvoltage for reset fault, " if which=="reset" else "") + f"{label}: {vb:g} V bus + spike = {peak:.0f} V simulated across a {V_RATED:g} V MOSFET (FET p4), at {il:g} A. "
+               + (f"Room {V_RATED - peak:.0f} V" if peak < V_RATED else "OVER") + f". Other inductances, simulated: {tried}. "
+               + (f"Under {V_RATED:g} V up to {l_ok * 1e9:g} nH of those tried" if l_ok else f"Over {V_RATED:g} V at every one tried, down to {L_TRIED[0] * 1e9:g} nH"))
+    note("A real MOSFET does not go to these voltages: at its breakdown voltage it conducts (\"avalanche\") and takes the inductance's energy as heat, "
+         f"0.5 x {L_STRAY * 1e9:.0f} nH x {I_TRIP:g}^2 = {0.5 * L_STRAY * I_TRIP ** 2 * 1e6:.0f} uJ an edge, {0.5 * L_STRAY * I_TRIP ** 2 * F_PWM:.2f} W at {F_PWM / 1e3:.0f} kHz.")
+    note("FET rates single avalanche pulses (p3, p9 diagram 13), not 20,000 a second: running there is outside what the data sheet promises.")
+    note("WHAT WOULD MAKE THIS BETTER THAN THE SIMULATION: inductance shared by the power path and the gate's loop (the MOSFET's source leg) slows the current's edge. FET gives no figure for it, so none is taken.")
 
-print("\nPASS: the two-channel board's gate drive holds lesson 02's claim and breaks no rule" if ok else
-      "\nFAIL: see the FAIL lines above. DUAL.md says what is proposed")
-sys.exit(0 if ok else 1)
+    print(f"\n  What each setting would give (by hand: edge, heat at {V_FULL:g} V and {I_HELD:g} A, bump, gate empty. Simulated: the spike, with the assumed {L_STRAY * 1e9:.0f} nH, at {V_TRIP:g} V and {I_TRIP:g} A):")
+    print(f"        {'in / out, mA':>14s} {'edge on/off, ns':>16s} {'heat, W':>8s} {'bump most, V':>13s} {'spike, V':>9s} {'peak at 60.3 V':>15s} {'gate empty, ns':>15s}")
+    for cp, cn in TABLE:
+        ip, in_ = IDRIVEP[cp] / 1e3, IDRIVEN[cn] / 1e3
+        x, s = hand(ip, in_, V_FULL, I_HELD), SIM[("row", cn)]["vds"].max() - V_TRIP
+        print(f"        {IDRIVEP[cp]:>6d} / {IDRIVEN[cn]:<5d} {x['on']['t_voltage'] * 1e9:>8.0f} / {x['off']['t_voltage'] * 1e9:<5.0f} {heat_by_hand(ip, in_, V_FULL):>8.1f} {ip * RG_MAX:>13.2f} {s:>9.0f} {V_TRIP + s:>15.0f} {x['emptied_most'] * 1e9:>15.0f}"
+              + ("   <- reset fault" if cp == cn == 0b1111 else "   <- configured" if (cp, cn) == (0b0100, 0b0011) else ""))
+    note(f"Rules: bump under {vmin:.2f} V (hot, estimate); peak under {V_RATED:g} V (with the assumed 10 nH); gate empty in under half the {T_DEAD * 1e9:.0f} ns dead time, or the driver's handshake stretches it.")
+
+    # ================================================================ plot
+    fig, axes = plt.subplots(3, 2, figsize=(11, 8), sharex="col")
+    for col, (name, label) in enumerate((("reset", f"Reset fault: {I_P * 1e3:.0f} mA in, {I_N * 1e3:.0f} mA out"), ("advised", f"Production: {A_P * 1e3:.0f} mA in, {A_N * 1e3:.0f} mA out"))):
+        r, hh = SIM[name], RUNS[name][5]
+        t = r["t"] * 1e9
+        axes[0][col].plot(t, r["vgs"], label="gate of the one switching")
+        axes[0][col].plot(t, r["gli"], label="gate of the one held off")
+        axes[0][col].axhline(hh["plateau"], ls="--", c="gray", label="plateau, by hand")
+        axes[0][col].set(ylabel="gate voltage (V)", title=label)
+        axes[0][col].legend(fontsize=8)
+        axes[1][col].plot(t, r["vds"], label="voltage across the MOSFET (V)")
+        axes[1][col].plot(t, r["i_d"], label="current in its channel (A)")
+        axes[1][col].legend(fontsize=8)
+        axes[2][col].plot(t, r["power"] / 1e3, c="tab:red")
+        axes[2][col].set(ylabel="heat in the MOSFET (kW)", xlabel="time (ns)")
+    fig.suptitle(f"Two-channel board, one IPB027N10N5 switching {I_HELD:g} A at {V_FULL:g} V. Same MOSFET, two gate currents. Note the time axes.")
+    fig.tight_layout()
+    fig.savefig(HERE / "dual_gate_drive.png", dpi=110)
+
+    print("\nPASS: gate-drive baseline checks passed. See the separate extracted-loop limits" if ok else
+          "\nFAIL: see the FAIL lines above. DUAL.md says what is proposed")
+    sys.exit(0 if ok else 1)

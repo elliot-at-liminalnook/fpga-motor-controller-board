@@ -79,19 +79,21 @@ SHUNT_RATED = 6.0  # W for the 0.5 mOhm part, its terminals at 70 C             
 # equations 26-28. Count the maximum as extra dissipation conservatively.
 I_DRAIN = 4e-3
 I_GS = 3 * 12. / 99000  # three high-side pull-downs at 100% duty (lesson 26)
-# ---- Bus capacitors: lesson 09's figures (sim/09_bus_capacitors/README.md, section 4; Panasonic's ZSU catalogue)
-CAP_ESR, CAP_RATED_A = 22e-3, 2.56  # ohm at 100 kHz, 20 C; A RMS each all day at 20 to 30 kHz
-CAP_A_PER_A = 4.95 / 60.0  # A RMS in each of six capacitors per amp of phase current (lesson 09: 2.47 A at 30, 4.95 A at 60)
+# ---- TDK B40910, lesson 09 dual, aligned counter stress comparison.
+# 3.2 A at 100 kHz times engineering factor 0.8, equal sharing only.
+CAP_ESR, CAP_RATED_A = 22e-3, 2.56
+CAP_A_PER_A = 2.54 / 30.0  # aligned, no lead assistance
 # ---- Regulators: lesson 17's figures (sim/17_supplies/run.py: the lines "ETA12, ETA5, ETA33" and "THETA12")
 ETA12, ETA5, ETA33 = 0.91, 0.95, 0.95  # read by eye there from TI's curves
 REG_RISE_WORST = 32.0  # C the hottest regulator (12 V) runs above the air round it at the worst load (lesson 17, part 9)
 REG_TJ_MAX = 150.0
 ENC_NORMAL = 0.05  # A each encoder draws: circuit.py's guess, as lesson 17
-# Rev A pre-route layoutcheck.py, copper at 100 C. Round up, review
-# on the routed board. Terminals, plating and mating resistance separate.
-R_PHASE_COPPER = .78e-3  # observed phase plus shunt path .558 + .143 mOhm
-R_ENTRY_COPPER = .18e-3  # common neck and feed .061 + .107 mOhm
-R_BAND_COPPER = (.80e-3, .06e-3)  # .351 + .394 and .036 + .009 mOhm
+# Rev A Q filled metal at 100 C. Worst upper and wire path of one
+# phase is 1.628 mOhm (M1 C). Round up. The shunt is added separately.
+R_PHASE_COPPER = 1.65e-3
+# Q battery supply + return at equal currents, (.439 + .441) mOhm
+# rounded up. Excludes post contact and pack wiring. See fields/TRIALS.md.
+R_ENTRY_COPPER = .90e-3
 # ---- The path under a MOSFET, as sim/06_heat_path. NO DATASHEET OR MEASUREMENT behind any of these.
 K_COPPER = 390.0  # W/m/K                                                                 [physical constant]
 N_VIAS, VIA_DRILL, PLATING, BOARD_THICK = 90, 0.3e-3, 25e-6, 1.6e-3  # the first two as laid out (dual.py measures them); plating ASSUMED
@@ -354,15 +356,15 @@ def others(amps, torque_amps, n_channels=2):
     return {
         "shunts": n_channels * 3 * amps**2 / 2 * R_SHUNT,
         "phase copper": n_channels * 3 * amps**2 / 2 * R_PHASE_COPPER,
-        "battery copper": (n_channels * i_batt) ** 2 * R_ENTRY_COPPER + i_batt**2 * sum(R_BAND_COPPER[:n_channels]),
+        "battery copper": (n_channels * i_batt) ** 2 * R_ENTRY_COPPER,
         "bus capacitors": n_channels * 6 * (CAP_A_PER_A * amps) ** 2 * CAP_ESR,
         "gate drivers": n_channels * P_DRV,
         "regulators and logic": P_LOGIC,
     }
 
 
-hand_others_60 = 6 * 1800 * 0.5e-3 + 6 * 1800 * 0.78e-3 + 94**2 * 0.18e-3 + 47**2 * 0.86e-3 + 12 * 4.95**2 * 0.022 + 2 * hand_drv + P_LOGIC
-report(abs(sum(others(60.0, 60.0).values()) - hand_others_60) < 0.05, f"both channels at 60 A, everything but the MOSFETs, typed out: 5.4 (shunts) + 8.4 (phase copper) + 1.6 + 1.9 (battery copper) + 4.4 (capacitors) "
+hand_others_60 = 6 * 1800 * 0.5e-3 + 6 * 1800 * 1.65e-3 + 94**2 * 0.90e-3 + 12 * 5.08**2 * 0.022 + 2 * hand_drv + P_LOGIC
+report(abs(sum(others(60.0, 60.0).values()) - hand_others_60) < 0.05, f"both channels at 60 A, everything but the MOSFETs, typed out: 5.4 (shunts) + 17.8 (phase copper) + 8.0 (battery copper) + 6.8 (capacitors) "
        f"+ {2 * hand_drv:.1f} (drivers) + {P_LOGIC:.1f} (logic) = {hand_others_60:.1f} W; the function gives {sum(others(60.0, 60.0).values()):.1f}")
 print("   The whole board, both channels turning (W):   MOSFETs  shunts  phase Cu  batt Cu  caps  drivers  logic | total")
 TOTALS = {}
@@ -374,8 +376,8 @@ for name, amps, torque in POINTS:
         note(f"{name:40s} {tag} {f12:7.1f} {o['shunts']:6.1f} {o['phase copper']:8.1f} {o['battery copper']:8.1f} {o['bus capacitors']:5.1f} {o['gate drivers']:7.1f} {o['regulators and logic']:6.1f} | {f12 + sum(o.values()):6.1f}")
 note("Field weakening adds heat through the winding's current alone: 30 A beside 30 A is 42.4 A in the winding, beside 60 A it is 67.1 A. The battery current follows the torque current.")
 i_cap_limit = CAP_RATED_A / CAP_A_PER_A
-still_open(f"the bus capacitors, on lesson 09's figures, are within their all-day ripple rating ({CAP_RATED_A} A each) only up to {i_cap_limit:.0f} A of phase current: {CAP_A_PER_A * 60:.2f} A each at 60 A, {CAP_A_PER_A * 70:.2f} A at 70 A. "
-           "Lesson 09 passed 60 A 'for 2 s only'. Lesson 09's model is one channel with six capacitors; whether two channels on one bus add or cancel is not worked out anywhere")
+still_open(f"aligned-carrier stress model from lesson 09 dual, capacitors within assumed ripple limit ({CAP_RATED_A} A each) only up to {i_cap_limit:.0f} A of phase current: {CAP_A_PER_A * 60:.2f} A each at 60 A, {CAP_A_PER_A * 70:.2f} A at 70 A. "
+           "The programmed quarter-period offset reduces matched-load ripple. Verify unequal operation, can sharing and ESR versus frequency.")
 shunt_70 = 70.0**2 / 2 * R_SHUNT
 note(f"A shunt at 70 A turning makes {shunt_70:.2f} W ({70.0**2 * R_SHUNT:.2f} W held still, loaded winding) of the {SHUNT_RATED:.0f} W it is rated for WITH ITS TERMINALS AT 70 C (Bourns p1). Parts 3 and 4 give the board's temperature: over 70 C in most cases.")
 
@@ -563,7 +565,7 @@ for _ in range(round(tau / 0.5)):
     rise = step_fn(rise, uniform)
 check(f"solver in time: the same 30 W, rise after one time constant ({tau:.0f} s)", float(rise.mean()), 30.0 / (2 * 10.0 * BOARD_W * BOARD_H) * (1 - math.exp(-1)), TOL_FIELD_EXACT, "C")
 note(f"The fin case differs by the grid: the heat is put in the first 1 mm, not on the edge itself. The spreading length sqrt(k t / 2h) is {1e3 / m_fin:.0f} mm:")
-note("heat made in one place warms the board for about that far round it, and no further. The board is 191 mm long: its far ends do little.")
+note("heat made in one place warms the board for about that far round it, and no further. The board is 300 mm long: its far ends do little.")
 
 
 # 4b. the board's own sources
@@ -720,6 +722,37 @@ def local_step_time(w, other, r_sa):
     return hi
 
 
+def gate_comparison():
+    """Estimate the heating cost of slower turn-off including extra diode time."""
+    global DEAD_SHARE
+    original=DEAD_SHARE
+    try:
+        for source_mA,sink_mA,clocks in [(300,300,15),(300,200,32),(300,100,60),
+                                        (450,100,60),(600,100,60),(700,100,60)]:
+            DEAD_SHARE=2*clocks/CLOCK*F_PWM
+            gate=(source_mA/1000,sink_mA/1000)
+            for r_sa in (.1,.25,.5):
+                model=Modes(r_sa)
+                low,hi=still_watts(30.,gate),still_watts(60.,gate)
+                so,ho=still_others(30.),still_others(60.)
+                steady,initial=model.step(low,so,1e7,T_AIR)
+                trials=[]
+                for duration in (.125,.25,.5,1.,2.):
+                    state=initial
+                    peak=steady
+                    for _ in range(200):
+                        temp,state=model.step(hi,ho,duration,state)
+                        recovered,state=model.step(low,so,60.-duration,state)
+                        peak=max(peak,temp,recovered)
+                    trials.append(f"{duration:g}s {peak:.1f}")
+                print(f"Gate trial {source_mA}/{sink_mA} mA, {clocks} clocks, {r_sa:.2f} C/W, "
+                      f"30 A {steady:.1f} C, repeated 60 A peaks (C) {', '.join(trials)}, "
+                      f"system {sum(low)+so:.1f} to {sum(hi)+ho:.1f} W")
+    finally:
+        DEAD_SHARE=original
+
+
+gate_comparison()
 print("Repeated stalled operation, 2 s at 60 A then 58 s at 30 A, 40 C ambient, 125 C on-resistance")
 for r_sa in SINK_RANGE:
     model=Modes(r_sa)
@@ -852,8 +885,8 @@ still_open("The 94 A load case is a stress test. The external fuse and pack are 
 still_open("Coasting and driving estimate. The energy in the two automatic brake switches, diodes and external resistors during braking must be added for a repeated-stop duty cycle, see lesson 25.")
 still_open(f"the shunts are rated {SHUNT_RATED:.0f} W with their terminals at 70 C; with any sink over about {(70 - T_AIR) / (12 * fet_turning(60.0, I_GATE) + sum(others(60.0, 60.0).values())):.2f} C/W to air the board is past 70 C at 60 A on both. "
            f"They make {60**2 / 2 * R_SHUNT:.1f} to {shunt_70:.1f} W turning, a fifth of the rating; Bourns's curve for hotter terminals was not read (it is a drawing in the PDF)")
-still_open("no heatsink, pad, fan or frame is specified anywhere (board/features.md, board/decisions.md, board/dual). The pad's 0.5 mm and 3 W/m/K, and every sink-to-air figure, are this lesson's assumptions")
-still_open("nothing acts on temperature: the FPGA does not read the board's two thermistors (dual_top.v: 'temperature readings ... NOT HERE YET'). Every limit above is kept only by whoever sets the current")
+still_open("no installed cooler has been tested. The pad's 0.5 mm and 3 W/m/K, and every sink-to-air figure, are this lesson's assumptions")
+still_open("Verify thermal_guard thresholds and thermal lag against the two real thermistors. No temperature foldback is credited in this calculation.")
 if I_GATE == I_GATE_RESET:
     need_other = NEED["other", 60.0]
     still_open(f"the gate drive: joining up drv8353_cfg.v (0.3 A, lesson 08's setting) raises the board's heat at 60 A on both from {12 * fet_turning(60.0, I_GATE) + sum(others(60.0, 60.0).values()):.0f} W to "

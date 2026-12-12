@@ -49,3 +49,57 @@ vias on the board, a smaller supply plane and possible added coupling
 in exchange for lower source and phase losses. No additional layer,
 assembly operation or change to the outline. Recheck both motors, the
 supply rails and the switch loops on the regenerated review board.
+
+## Review candidate Q
+
+Board SHA-256
+`662f657a4b96733414911bc6a244972c306c00d700b421fb505047d79b10780a`.
+The cleaned board replaces P and has the same power geometry except
+for three ground stubs. There were 30 load cases at three pitches each.
+Maximum relative residual was 1.0 × 10⁻⁹. Every complete-path resistance
+changed by less than 0.92% between the two finest pitches. All figures
+use 100 °C copper and 25 µm walls. The voltage column is loss divided
+by the total current entering each network.
+
+| Test | Current | Drop | Loss | Highest terminal pin |
+|---|---:|---:|---:|---:|
+| J15 to Q1 and Q7 | 40 A | 17.55 mV | 0.70 W | 11.08 A |
+| Q4 and Q10 to J16 | 40 A | 17.62 mV | 0.70 W | 10.30 A |
+| Both bridges to brake positives | 120 A | 143.74 mV | 17.25 W | 15.14 A |
+| Brake switches to bridge returns | 120 A | 98.39 mV | 11.81 W | — |
+| Each switched brake post to switch | 60 A | 8.40 mV | 0.50 W | 16.89 A |
+
+With equal sharing, J15's nine pins would each carry 4.44 A. The
+11.08 A maximum is 2.49 times that. Verify complete wetting, post
+temperature and clamping under load. The 120 A braking snapshot costs
+about 30.1 W in the four copper paths combined (supply, return and two
+switched nets, plus rounding). It excludes switch and resistor heat.
+It does not imply a permitted duty cycle.
+
+For channel 1 phase B at 60 A, the high-side path to the shunt gives
+1.009 mΩ, 60.53 mV and 3.63 W. The low side gives 0.639 mΩ and
+2.30 W. The shunt to wire adds 0.594 mΩ and 2.14 W either way.
+The worst of these three phases is C with 1.628 mΩ above the shunt
+and out to the wire combined. Include the shunt itself separately.
+Check the 508 A/mm² front-layer face at (57.58, 43.85) mm on phase B.
+This single-cell value depends on grid and ideal pad geometry.
+
+The back layer carries only 38.96 A on average in the upper B interval.
+Its contribution to loss normalized to 60 A is 0.279 mΩ compared with
+the full-current cut estimate of 0.577 mΩ. On the wire side all 60 A
+cross the interval. Here spreading raises the estimate from 0.177 to
+0.211 mΩ (+19%). The cut model alone misses pad and barrel losses.
+
+### Refined brake return
+
+| Device | Highest via location in mm | 0.175 mm plane | 0.025 mm crop | Spread including offset and wider crop |
+|---|---|---:|---:|---:|
+| Q4 | 53.65, 21.45 | 6.23 A | 6.94 A | 1.04% |
+| Q10 | 159.65, 21.45 | 5.57 A | 5.72 A | 0.15% |
+
+Q4's busiest 0.30 mm hole reaches about 321 A/mm² in the wall.
+Use at least the 6.94 A figure when estimating heat. This is conditional
+on the [coarse boundary and contact assumptions](README.md).
+Both hot regions and concentrated terminal currents remain on hold for
+thermal and physical qualification. See the review archive's phase,
+battery and regeneration maps and geometry/Q CSVs.

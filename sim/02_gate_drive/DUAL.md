@@ -1,21 +1,16 @@
-# Lesson 02 on the two-channel board: the gate drive is strong enough, and at the moment too strong
+# Dual gate drive · Rev A evaluation
 
-**Take away:** lesson 02's claim holds on this board. The gate driver gives the gates
-enough current that switching makes about 1.9 W in a MOSFET that is carrying 76 A,
-against about 26 W for simply carrying it. **But the driver is running at the settings it
-wakes with, its strongest (1000 mA in, 2000 mA out), because the FPGA never writes to
-it.** At those settings two rules that lesson 08 set are broken, so `dual.py` fails:
+**Release hold.** The programmed 300 mA turn-off passes the historical
+10 nH peak check. It fails when the [filled copper estimates](../../board/dual/fields/README.md)
+are substituted. The largest modeled gate also takes 469 ns to
+discharge against 417 ns of FPGA blanking. Verify the driver handshake
+and both switching delays before operating at power.
 
-1. The MOSFET that should stay off has its gate lifted by up to 1.80 V at each edge. A
-   hot, worst-case part may start to conduct at about 1.55 V.
-2. With the 10 nH of stray inductance that lessons 08 and 09 assume, turning off 80 A
-   puts 197 V across a 100 V MOSFET.
-
-The circuit needs no change. The FPGA needs to write two registers of each driver
-(below). That has a price in heat, which is this lesson's own subject: at lesson 08's
-300 mA the switching heat is 8.2 W, not 1.9 W.
-
-`python3 dual.py` runs it (about 3 seconds) and exits 1 while the two rules are broken.
+Run `python3 dual.py` for the original 10 nH comparison and
+`extracted.py` for routed cases. The earlier hot gate and 197 V failures
+at the driver reset settings are now required negative controls.
+Both tests would fail if those hazards stopped being detected.
+The 76 A case is an overload study.
 
 ![the two gate currents side by side](dual_gate_drive.png)
 
@@ -53,7 +48,7 @@ IPB027N10N5 data sheet, Rev. 2.4. Page numbers are PDF pages. Both files are in
 | | the drivers' gate supply capacitors | 1 µF 16 V on VCP and VGLS, as DRV p67 asks |
 | | battery and bus trip | 50.4 V, 60.3 V (36 V flat battery is lesson 15's figure) |
 | `fpga/dual/rtl/dual_top.v` | PWM | 36 MHz / (2 x 900) = 20 kHz, dead time 15 clocks = 417 ns |
-| | does the FPGA write the driver's settings? | **no**: `assign cs_drv_n = 2'b11;` holds both chip selects high |
+| | does the FPGA write the driver's settings? | yes, see drv8353_cfg.v and driver_settings.py |
 
 So each driver runs at its reset values (DRV p60 table 15, p61 table 16, p62 table 17):
 IDRIVEP 1000 mA, IDRIVEN 2000 mA, TDRIVE 4000 ns, its own dead time 100 ns. Lesson 08
@@ -138,10 +133,10 @@ pair. Not in the simulation, by hand: the other MOSFET's diode during both dead 
 
 ## What it found
 
-### 1. Nothing writes the driver's settings, so it runs at full strength
+### 1. Driver reset fault
 
-This was known as a gap ("NOT HERE YET" in `dual_top.v`). What was not written down is
-what it costs. Two rules of lesson 08 fail.
+PWM must remain inhibited with the reset settings. A loss of
+configuration during operation must also be detected.
 
 **The bump.** When the phase node rises, current is pushed into the gate of the MOSFET
 that is off. The driver holds that gate down, but cannot remove the voltage across the
@@ -189,7 +184,7 @@ the high side (33 % at 2000 mA, 18 % at 300 mA). The verdicts use the simulated 
 
 | in / out, mA | edge on / off | heat, 76 A | bump, most | peak at 60.3 V, 80 A | gate empty in |
 |---|---|---|---|---|---|
-| 1000 / 2000 (today) | 24 / 12 ns | 1.8 W | **1.80 V** | **197 V** | 70 ns |
+| 1000 / 2000 (reset fault) | 24 / 12 ns | 1.8 W | **1.80 V** | **197 V** | 70 ns |
 | 550 / 1100 | 43 / 21 ns | 3.3 W | 0.99 V | **153 V** | 128 ns |
 | 300 / 600 | 79 / 39 ns | 6.1 W | 0.54 V | **120 V** | 234 ns |
 | 300 / 300 (lesson 08) | 79 / 79 ns | 8.2 W | 0.54 V | 95 V | **469 ns** |
@@ -206,30 +201,12 @@ keeps the MOSFET inside its voltage rating, and it has two costs:
   low (its "handshake", DRV p36), so the pair is still safe, but the dead time stretches
   and is no longer the FPGA's figure.
 
-### 3. Proposed change
+### 3. Driver programming
 
-In `fpga/dual/rtl` (not edited by this lesson): once after each driver wakes (1 ms after
-ENABLE, DRV p12), write two 16-bit words to it over its serial port, chip select
-`cs_drv_n` low for 16 clocks each. The word is 0, four address bits, eleven data bits,
-most significant bit first (DRV p55).
-
-| Register | Fields | Word |
-|---|---|---|
-| Gate Drive HS, address 3 (DRV p60) | LOCK 011, IDRIVEP_HS 0100 (300 mA), IDRIVEN_HS 0011 (300 mA) | `16'h1B43` |
-| Gate Drive LS, address 4 (DRV p61) | CBC 1, TDRIVE 10 (2000 ns), IDRIVEP_LS 0100, IDRIVEN_LS 0011 | `16'h2643` |
-
-and in `dual_top.v` line 31, `assign cs_drv_n = 2'b11;` becomes the port of that writer.
-Then read both registers back and refuse to run if they differ. When that is done,
-`ADVISED` and `RESET` in `dual.py` swap roles: the script already fails if the
-`cs_drv_n` line changes, to force that second look.
-
-The values are lesson 08's. Which row of the table to take is the owner's choice. The
-spike column rests on an assumed 10 nH, so measuring the layout's loop comes first.
-
-**A gate resistor is not proposed.** It would slow the edge, but it would sit between
-the driver's pull-down and the gate, and make the bump larger.
-
-Until the FPGA writes them: the board as drawn should not be run at high current.
+The FPGA writes and checks registers 2 through 6. The high-side and
+low-side data words are 0x343 and 0x243. Both select 300 mA source
+and sink (DRV pp60–61). The low-side word selects 2 µs drive time.
+See [driver logic](../../fpga/dual/rtl/drv8353_cfg.v).
 
 ## What this does not cover
 
@@ -239,12 +216,12 @@ Until the FPGA writes them: the board as drawn should not be run at high current
   switching heat is lower than these figures. They are an upper estimate.
 - **The model's channel is softer than the part.** It gives 125 A/V at 100 A; FET gives
   204 typical. The real current edge is faster.
-- **The stray inductance is assumed**, 10 nH, as in lessons 08 and 09. It has not been
-  worked out from `board/dual/kicad/dual.kicad_pcb`.
+- **The stray inductance is assumed**, 10 nH, as in lessons 08 and 09. See the separate
+  extracted cases for the sensitivity to the layout.
 - **Inductance shared between the power path and the gate's loop** (the MOSFET's source
   leg) slows the current's edge and shrinks the spike. FET gives no figure, so none is
   taken. The spike figures are on the high side for that reason.
-- **Nothing damps the ringing in the spike runs.** Only the first peak is used.
+- **Damping is uncertain.** The extracted runs include DC copper resistance. The peak is taken over the entire transient.
 - **The spike runs use the capacitances at 50 V and above** (53 pF and 1157 pF) and
   start with the MOSFET already on. They are for the spike only.
 - **The diode's stored charge** is a hand figure from a data sheet line given at

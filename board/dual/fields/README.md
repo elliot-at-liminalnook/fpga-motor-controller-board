@@ -113,3 +113,58 @@ field. It cannot quantify errors in the solder contact model, barrel
 plating or the coarse-plane field itself. Check for disconnected regions,
 unequal branch currents and loss concentration even if the 5% numerical
 spread test passes.
+
+## Commutation loops
+
+From this folder, use an output directory in the same Python environment
+as the DC tests. The path to the compressed board is an example.
+
+```sh
+python3 test_magnetic.py
+python3 loops.py Q.json.gz loops.csv --sensitivity
+python3 loops.py Q.json.gz whole-plane.csv --loops M1B --board --grid .25,.2,.16
+python3 ../../../sim/02_gate_drive/extracted.py switching loops.csv whole-plane.csv
+python3 ../../../sim/25_brake_clamp/edge.py loops.csv switching
+```
+
+The two simulation commands check the board digest and exit nonzero for
+a voltage violation. Keep the failing reports. Never treat the original
+10 nH test in lesson 02 as evidence for the real board.
+
+For each phase impose 1 A from a nearby 1210 capacitor to the upper
+drain, upper source to lower drain and lower source back to the
+capacitor. For equal sharing, use all three adjacent capacitors at
+1/3 A each. The external motor current is constant during commutation.
+For each brake, use its bypass, diode and switch. The external lead
+current is constant. These are incremental closed circuits. Each sheet
+solve minimizes DC dissipation with the prescribed pad currents.
+
+The magnetic calculation uses the Neumann double integral in free
+space. See [NBS Circular 544](https://nvlpubs.nist.gov/nistpubs/Legacy/circ/nbscircular544.pdf#page=18).
+With mm and 1 A, sum 0.1 times the dot product of each pair of current
+moments divided by their separation for nH. Include self terms. The
+regularized distance uses mean squared radii added to squared distance.
+For a foil cell use the pitch divided by 2.9732 in quadrature with a
+third of foil thickness. The in-plane term approximates the integral of
+1/r over two unit squares. Integrate parallel vertical paths analytically
+and sum planar interactions by zero-padded FFT. The two directions are
+orthogonal. A plated hole is a line at its drill centre with the bore
+radius. Radial spokes carry pad current to the contact centre. Join
+device terminals by two uprights and a horizontal path over the board.
+Vary this path's height and equivalent radius together to expose
+sensitivity. They are assumptions, including for the capacitors.
+
+The rectangular test evaluates each straight side and its opposite by
+closed form. For length x and effective separation d, the double
+integral is 2 × [x asinh(x/d) − hypot(x,d) + d]. Check flat and upright
+orientations within 0.2%, a missing return and complete cancellation.
+Check both total current moment and terminal power. A zero moment by
+itself cannot establish continuity.
+
+**Limit of this estimate.** The current distribution is a DC solution.
+Switching current may take different paths due to coupling, proximity,
+skin effect and the actual impedances of the capacitors and packages.
+Changing the return extent materially changes the prediction. Neither
+the cropped nor whole-plane result bounds the installed inductance.
+Verify with an impedance measurement and staged double-pulse testing.
+The test decks do not predict avalanche current or validate survival.
