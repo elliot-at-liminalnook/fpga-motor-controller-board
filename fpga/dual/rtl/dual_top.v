@@ -366,7 +366,7 @@ endmodule
 // Independent per motor. Always count carrier periods, including OFF,
 // pauses during SPI reconfiguration, and loss of host communication.
 // A reset earns no fresh boost. At 20 kHz the two intervals are 58 s
-// and 0.49 s (reserve 10 ms for detection, pacing and current decay).
+// and 0.24 s (reserve 10 ms for detection, pacing and current decay).
 module thermal_guard (
     input wire clk, rst, tick, clear_idle, running, heavy, light,
     input wire [11:0] temp_board, temp_motor,
@@ -375,7 +375,7 @@ module thermal_guard (
     output reg shutdown,
     output wire [15:0] budget
 );
-    localparam [20:0] RECOVERY=21'd1160000, BURST=21'd9800;
+    localparam [20:0] RECOVERY=21'd1160000, BURST=21'd4800;
     localparam [1:0] COOLING=0, AVAILABLE=1, SPENDING=2;
     reg [20:0] remaining;
     reg [1:0] mode;

@@ -7,7 +7,7 @@ checks as a dedicated heatsink. Board area alone is insufficient.
 
 ## Proposed operating limits
 
-Treat 30 A per motor as a continuous design target, 60 A as a provisional 0.49-second
+Treat 30 A per motor as a continuous design target, 60 A as a provisional 0.24-second
 boost, both expressed as peak winding current. Include field weakening and
 holding current in that vector. Budget at least 58 seconds at or below
 30 A between full boosts. Reduce sooner on high temperature. Require
@@ -65,7 +65,7 @@ at 60.3 V with a modeled 80 mA sink drive. At 50.4 V and 100 mA it
 reached 122.8 °C after 36 s plus 2 s, still rising at the search limit.
 See the review archive's geometry/R/guard-high.csv and guard.csv.
 
-Reduce the 60 A window to 0.49 s, reserve another 10 ms for intervention,
+Reduce the 60 A window to 0.24 s, reserve another 10 ms for intervention,
 and move derating to about 47 °C. Re-arm below about 43 °C. At high
 ambient the board may never qualify for a burst. The [spatial
 screen](fields/guard.py) uses 48 °C as a conservative rounded upper
@@ -151,7 +151,7 @@ can be inferred from these thresholds alone.
   disabled by its cap, or commanded to at most 30 A. During recovery
   the timer may expire while holding a load. That alone cannot rearm it.
 - First identification or sum of absolute current references above
-  5958 counts during RUN spends the whole 9,800-period window even
+  5958 counts during RUN spends the whole 4,800-period window even
   if briefly disarmed. The triangle bound can count a diagonal vector
   early. It is independent of the vector limiter. A command ceiling
   cannot guarantee measured peak current during ripple or a transient.
@@ -280,3 +280,34 @@ Run `python3 fields/holding_map.py holding-.5.csv holding.svg` to plot
 all four cases. The nominal reference peak occurs at B− on motor 1 and
 A− on motor 2. That pair also gives the largest value in the other
 three cases. Include this orientation when validating the cooler.
+
+### Half-second screen failed on the finer grid
+
+The revised FPGA cap is **4,800 periods at 20 kHz**, or 0.24 s after
+heavy demand is detected. Leave another 10 ms within a modeled 0.25 s
+for response and current decay. Require a measured bound on this delay.
+The earlier 9,800-period cap left the same allowance within 0.50 s.
+
+Use reduced rear contact, 60.3 V, 80 mA gate sink, a 0.10 K/W cooler,
+sector 3 on both motors, 8 s lag, 3 °C under-reading and 48 °C cutoff.
+The 0.5 mm grid and 0.125 s time step give the following hot starts
+for the reference material. Each row maximizes temperature separately.
+
+| Modeled 60 A exposure | Prior 30 A stall | Peak Q8 estimate |
+|---:|---:|---:|
+| 0.125 s | 16.375 s | 116.88 °C |
+| 0.250 s | 16.250 s | 119.80 °C |
+| 0.375 s | 16.125 s | 122.52 °C |
+| 0.500 s | 16.000 s | **125.06 °C** |
+
+At half a second the peak rose 3.31 °C between 1 and 0.5 mm grids.
+With only 2.48 °C of calculated margin, the 0.375 s case is also
+too close for the design screen. At 0.25 s the calculated margin
+is 5.20 °C. All 72 searches reached the cutoff for both sensors
+by 24 s of continuous preheating. The direct solve and superposed
+responses agreed within 1e−9 °C. This checks the calculation only.
+Neither mesh convergence nor a physical limit has been established.
+The model assumes ideal current transitions, a particular sector and
+switching losses that require separate qualification. The new timer
+does not address extended holding loads or a hot start at other angles.
+Keep the thermal release hold.

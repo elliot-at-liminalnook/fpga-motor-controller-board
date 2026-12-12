@@ -604,3 +604,18 @@ thermal controller. The six sectors are discrete rotor angles. Resolve
 intermediate angles, current ripple, shaft load, local heating, ambient,
 position error, motor sensors and motor winding temperature separately.
 A value capped at 30 A says nothing about higher current.
+
+### Final hot-start refinement on R
+
+Use the R filled geometry, corresponding cached DC fields and archived
+manufacturing geometry for the relief calculation. From this directory run
+
+```sh
+python3 guard.py filled.json.gz cache relieved-reference-fine.csv \
+  --relieved manufacturing --bus 60.3 --off .08 --cutoffs 44 46 48 \
+  --step .125 --durations .125 .25 .375 .5 --preheat 24 --pitch .5
+```
+
+Repeat with a separate output file and `--interface .0968`. Require every
+`search_ends_hot` to be true. Compare the 48 °C results with the 1 mm
+preheat search at the same time step. See [thermal limits](../COOLING.md#half-second-screen-failed-on-the-finer-grid).

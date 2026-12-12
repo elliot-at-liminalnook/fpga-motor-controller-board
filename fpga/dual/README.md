@@ -5,7 +5,7 @@
 ## December 12 integration build
 
 The 25K candidate uses the full two-channel design, including the revised
-9,800-period burst window. `build.py` keeps seed 1 and sets the nextpnr
+4,800-period burst window. `build.py` keeps seed 1 and sets the nextpnr
 HeAP spread factor `--placer-heap-beta 0.76`. Default-density trials could
 fail during placement with ample apparent space. Neither LUT count nor a
 successful earlier image establishes fit. In the 05933f6 integration trial nextpnr

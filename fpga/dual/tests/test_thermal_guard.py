@@ -30,11 +30,11 @@ int main() {
     t.requested=32768;wait(1);check(t.applied==0);
     t.requested=175;wait(1);check(t.applied==175);
     t.requested=11916;t.running=1;t.heavy=1;t.light=0;wait(1);
-    wait(2000);t.running=0;wait(3000);
+    wait(1000);t.running=0;wait(1500);
     t.clear_idle=1;wait(1);t.clear_idle=0;t.running=1;
-    wait(4798);check(t.applied==11916);
+    wait(2298);check(t.applied==11916);
     wait(1);check(t.applied==5958);
-    printf("PASS 9800 periods, intervening OFF and clear did not extend boost\n");
+    printf("PASS 4800 periods, intervening OFF and clear did not extend boost\n");
     wait(recovery+1000);check(t.applied==5958);
     t.heavy=0;t.light=1;wait(1);check(t.applied==11916);
     t.heavy=1;t.light=0;wait(100);

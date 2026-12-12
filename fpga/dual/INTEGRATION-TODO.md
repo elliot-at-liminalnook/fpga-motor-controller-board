@@ -17,7 +17,7 @@ mechanical system.
   enable and output shutdown even with no FPGA clock. A parameter
   outside the 8-bit interlock range now fails elaboration.
 - Register 32 requests up to 60 A through the host. The [thermal cap](../../board/dual/COOLING.md)
-  is normally 30 A with a provisional 0.49 s boost and 58 s recovery.
+  is normally 30 A with a provisional 0.24 s boost and 58 s recovery.
   Monitor both thermistors and read register 37 for the applied limit.
   The [shared pack limits](../../board/dual/BATTERY.md) can further
   restrict torque. Zero charge allowance cannot prevent rectification.
