@@ -100,11 +100,21 @@ def main():
                         refined=edge(volt,amps,r,l,gate,dt=.025,save=args.out/f'brake_{gate:g}.cir')
                         assert abs(row['peak_V']-refined['peak_V'])<.1
                         print(gate,'ohm,',round(row['peak_V'],2),'V, dt/2',round(refined['peak_V'],2))
+        # Fast side of the turn-off screen. Reserve 12% of the
+        # external resistance for tolerance and drift. 0.15 ohm is
+        # a sensitivity point, not a guaranteed pulsed ROL bound.
+        for gate in actual:
+            x=worst
+            r,l=float(x['R_mOhm']),float(x['L_nH'])
+            row=edge(64.4,76.,r,l,gate*.88,output=.15)
+            rows.append(dict(branch=branch,case='stress',R_mOhm=r,L_nH=l,**row,sha256=digest))
+            print(branch,'64.4 V at 76 A, low gate R',round(row['peak_V'],2),'V')
+    assert max(x['peak_V'] for x in rows if x['gate_ohm']==4.7)>d.V_RATED
     with (args.out/'brake-edge.csv').open('w') as f:
         writer=csv.DictWriter(f,fieldnames=rows[0])
         writer.writeheader()
         writer.writerows(rows)
-    if any(x['gate_ohm'] in actual and x['peak_V']>=d.V_RATED for x in rows):
+    if any((x['gate_ohm'] in actual or x['case']=='stress') and x['peak_V']>=d.V_RATED for x in rows):
         print('HOLD brake switch voltage at fitted resistance')
         return 1
     print('Screen passed. Verify switching losses, pulse rating, delay and transients.')

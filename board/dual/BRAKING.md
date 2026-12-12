@@ -43,17 +43,18 @@ diode and winding model. The initial bus is 50.4 V. The battery is absent
 or blocked from receiving current. No energy absorption by the surge
 diode is assumed. The table shows worst modeled bus peaks under imposed
 shaft speed and up to 6% higher flux, 60 A starting current, two rotor
-alignments, ±20% capacitance, elevated series resistance and a 3 µs
-assumed delay. The 19,040 rpm row is a stress case.
+alignments, ±20% capacitance, elevated series resistance and a 5 µs
+assumed delay. Additional high-speed corners at low capacitance,
+high resistance and high flux use 3, 6 and 8 µs. The 19,040 rpm row is a stress case.
 
 | Both D5065 models | Both working | One open | Both open or no bias |
 |---|---:|---:|---:|
-| 15,660 rpm | 56.95 V | 57.64 V | 62.10 V |
-| 19,040 rpm | 57.82 V | 63.03 V | 72.69 V |
+| 15,660 rpm | 57.11 V | 57.74 V | 62.10 V |
+| 19,040 rpm | 58.22 V | 63.11 V | 72.69 V |
 
-At the high speed a 1.2 Ω branch with its partner open reached 64.92 V,
+At the high speed a 1.2 Ω branch with its partner open reached 64.94 V,
 above the earliest 64.4 V surge-diode threshold. Lower resistance improves
-margin but increases current. Even 63.03 V leaves only 1.37 V. Neither
+margin but increases current. Even 63.11 V leaves only 1.29 V. Neither
 row establishes a rated speed. Retain a line-to-line back-EMF ceiling
 of 58 V or less, with further allowance for speed and flux error and
 acceleration. Also enforce the motor, sensor, shaft, bearing and gear
@@ -61,11 +62,11 @@ limits. Holding the shaft at speed can force current past the electronic
 winding limit with all gate commands off.
 
 Two unloaded reference rotors initially hold 397.55 J at 19,040 rpm.
-The 1.25 s coast simulation gives **65.5 J per resistor** with equal
-branches. At 130 ms, speed is still 15,709 rpm. It approaches 15,340 rpm,
+The 1.25 s coast simulation gives **65.45 J per resistor** with equal
+branches. At 130 ms, speed is still 15,693 rpm. It approaches 15,340 rpm,
 where the diodes can no longer recharge the bus to turn the brake back
 on. The initial estimate of coasting below 15,660 rpm by 130 ms failed.
-Halving the numerical step to 50 ns changed 130 ms energy by 0.005 J
+Halving the numerical step to 50 ns changed 130 ms energy by 0.004 J
 per resistor. The total energy balance error at 100 ns was 0.023 J.
 
 A shaft driven continuously at 19,040 rpm requires about **2.18 kW per
@@ -104,3 +105,33 @@ Continuous external driving has no finite energy bound.
 - On loss of supply, the resistor circuit cannot hold the shaft. Require
   an independent spring-applied holding brake and verify static torque,
   worst stopping load and release interlock on each load-bearing joint.
+
+## Switching voltages on revision R
+
+The gate resistors R168 and R175 changed from 4.7 Ω to 39 Ω in the
+same 1206 lands. Use [edge.py](../../sim/25_brake_clamp/edge.py) with
+the [loop extraction](fields/README.md). The higher inductance example
+for A is 23.81 nH. At 60.3 V, 71 A the simulated peak falls from
+165.74 V to 87.40 V. At 64.4 V, 76 A, with 12% less external resistance
+and an assumed 0.15 Ω driver sink, A reaches **95.83 V** and B 95.63 V.
+These are stress predictions with avalanche omitted. The original
+resistor must still fail the screen. Halving the time step must change
+the 71 A peak by less than 0.1 V. Compare the fall to 6 V with RC ln 2
+within 4% and the ring frequency with the LC estimate within 20%.
+
+Use the high-voltage capacitances and channel model of lesson 02 for
+this turn-off calculation. Model the diode with gate shorted to source.
+External lead current stays constant through the edge. Turn-on recovery,
+gate-loop impedance, common source inductance, avalanche and dynamic
+driver impedance need measurements. The nominal model predicts 3.34 W
+peak in each gate resistor and about 0.55 µJ during turn-off. Check the
+actual repeating pulse train including turn-on against manufacturer data.
+
+The slower gate adds switching loss. Allowing 47 nC per overlap from
+lesson 23, adding resistance tolerances and assuming gate plateaus at
+3 and 5 V gives 0.40 and 0.73 µs. At 73 A total injection the estimate
+is 16.4 W per switch during the 10 ms event, in addition to conduction.
+The 130 ms free coast gives another 0.878 J per switch. This estimate
+charges both transitions at peak current. The energy balance of the
+motor model excludes it. Keep repeat braking, case temperature and
+measured response delay on hold.

@@ -2137,7 +2137,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7"
+		(property "Value" "39"
 			(at 0 1.83 0)
 			(layer "F.Fab")
 			(uuid "2bf7329a-47cc-4231-8e24-05b2452060ab")
@@ -45260,7 +45260,7 @@
 				)
 			)
 		)
-		(property "Value" "4.7"
+		(property "Value" "39"
 			(at 0 1.83 180)
 			(layer "F.Fab")
 			(uuid "bd0c6bb8-1cee-4718-a5b5-bbfeed75eb3e")

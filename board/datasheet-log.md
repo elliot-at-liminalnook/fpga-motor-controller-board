@@ -1874,15 +1874,15 @@ that disables detection. The logic and divider models only check DC levels.
   The ±0.5° typical accuracy does not bound individual edge jitter.
 - [Panasonic ERJP](https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf)
   pp1–3. P08, 1206, 0.66 W at 70 °C. F at 120 Ω is 1%,
-  J at 4.7 Ω is 5%. Verify terminal temperature, derating and pulse
+  F at 39 Ω is 1%. Verify terminal temperature, derating and pulse
   curves for the actual land pattern and drive. BOM selects
   [ERJ-P08F1200V](https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-P08F1200V/9812652)
   for CAN and encoder terminations and
-  [ERJ-P08J4R7V](https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-P08J4R7V/9813211)
+  [ERJ-P08F39R0V](https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-P08F39R0V/9812947)
   on both brake gates. The first needs a maximum 5.25 V differential
   RMS assumption. The latter's average power screen uses 200 nC at
-  25 kHz. At 13.7 V, 4.7 Ω minus 12% would initially take up to
-  45.4 W with ideal drive. Verify the repetitive pulse waveform against
+  25 kHz. At 13.7 V, 39 Ω minus 12% would initially take up to
+  5.47 W with ideal drive. Verify the repetitive pulse waveform against
   manufacturer limits. The mean alone cannot qualify the part.
 - [TI THVD2450](https://www.ti.com/lit/ds/symlink/thvd2450.pdf) pp1,4,12
   and [onsemi MBR1H100SF](https://www.onsemi.com/pdf/datasheet/mbr1h100sf-d.pdf)
@@ -1949,3 +1949,12 @@ figure 7-14 read from ina240.pdf. IPB027N10N5 Rev 2.4 p4 IDSS at 100 V.
 [Bias test](../sim/30_rest_bias/run.py) uses the typical amplifier curve
 at a different supply as a sensitivity study. No bound established for
 DRV8353 SHx current. See [trip limits](dual/TRIP.md).
+
+### Brake gate revision R, December 12
+
+R168 and R175 use the Panasonic part above. The DigiKey listing showed
+2,790 units and $0.24 at one piece, indexed and subject to change.
+[TI UCC27524](https://www.ti.com/lit/ds/symlink/ucc27524.pdf) p7, section
+7.3.4. Use pulldown 0.6 Ω typical and 1.1 Ω maximum at 50 mA. Pullup
+8.5 Ω maximum is a DC measurement. Neither is a dynamic switching
+guarantee. See [brake screens](dual/BRAKING.md).

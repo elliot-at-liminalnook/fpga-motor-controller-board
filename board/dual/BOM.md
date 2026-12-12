@@ -44,9 +44,9 @@ is separate. No vendor has quoted or approved the assembly.
 
 | Boards | Parts without the module | The module | All parts, one board | The whole run |
 |---:|---:|---:|---:|---:|
-| 1 | $246.59 | $25.53 | **$272.12** | $272.12 |
-| 10 | $215.13 | $25.53 | **$240.66** | $2,406.59 |
-| 100 | $178.89 | $25.53 | **$204.42** | $20,441.54 |
+| 1 | $246.73 | $25.53 | **$272.26** | $272.26 |
+| 10 | $215.21 | $25.53 | **$240.74** | $2,407.45 |
+| 100 | $178.94 | $25.53 | **$204.47** | $20,447.00 |
 
 How the price at each quantity is taken: the seller's price break for
 (parts per board × boards). For one board the sellers' smallest orders

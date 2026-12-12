@@ -136,7 +136,7 @@ def part(group, prefix, lib_id, value, footprint, by_name=None, by_number=None, 
 
 
 def R(group, value, a, b, footprint=FP["R"], note=""):
-    source = {"datasheet":"https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"} if footprint==FP["R1206"] and value in ("120","4.7") else {}
+    source = {"datasheet":"https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf"} if footprint==FP["R1206"] and value in ("120","39") else {}
     return part(group, "R", "Device:R", value, footprint, by_number={"1": a, "2": b}, note=note, **source)
 
 
@@ -1215,7 +1215,7 @@ R("can", "100", "RUN_NOR", "RUN", note="NOR gate to RUN: damping")
 # Shared DC-link protection, independent of FPGA and motor drivers. See BRAKING.md.
 # Two separate switched resistors. The reference, comparator package, driver package
 # and supply are common dependencies. Failure of either rail or reference is hazardous.
-BRAKE = dict(external_ohm=.9, tolerance=.05, lead_H=1.e-6, delay_s=3.e-6)
+BRAKE = dict(external_ohm=.9, tolerance=.05, lead_H=1.e-6, delay_s=5.e-6)
 part("brake","U","channel:LM4040C25Q","LM4040C25QDBZR",FP["dbz"],datasheet=DS["LM4040"],
      by_name={"CATHODE":"DUMP_REF","ANODE":"GND","STAR":"GND"}, note="brake 2.5 V reference")
 R("brake","12k","+12V","DUMP_REF",note="brake reference bias")
@@ -1245,7 +1245,7 @@ for _b in "AB":
     C("brake","100p 50V C0G",_sense,"GND",note=f"brake {_b} filter")
     R("brake","1.21M",_out,_sense,note=f"brake {_b} hysteresis")
     R("brake","4.7k","+12V",_out,note=f"brake {_b} pull up")
-    R("brake","4.7",_drv,_gate,FP["R1206"],note=f"brake {_b} gate series")
+    R("brake","39",_drv,_gate,FP["R1206"],note=f"brake {_b} gate series")
     R("brake","10k",_gate,"GND",note=f"brake {_b} gate pull down")
 
 # H2. A broken trace to the driver must still leave each gate with

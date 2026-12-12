@@ -274,8 +274,8 @@ def resistor_rows():
         if "CRL1206" in value:
             rated_w, rated_v = R1206_CRL_W, (R1206_CRL_W * ohms(value)) ** 0.5      # CRL p1: "Maximum Working Voltage (PR)^1/2"
         elif "1206" in fp:
-            assert value in ("120","4.7"), "choose a rating and exact part for this 1206"
-            rated_w, rated_v = R1206_W, R1206_V if value=="120" else (R1206_W*4.7*.88)**.5
+            assert value in ("120","39"), "choose a rating and exact part for this 1206"
+            rated_w, rated_v = R1206_W, R1206_V if value=="120" else (R1206_W*39*.88)**.5
         else:
             rated_w, rated_v = R0603_W, R0603_V
         rows.append(dict(ref=ref, value=value, note=note, fp=fp, w=w, v=v, rated_w=rated_w, rated_v=rated_v, how=how))
@@ -458,11 +458,11 @@ NOTHING_TO_BUY = ("TestPoint_", "SolderWire", "SolderJumper")
 def order_for(lib, value, fp):
     """(what to order, kind, price entry, is a maker's part named in circuit.py)."""
     name = fp.split(":")[1]
-    if value=="4.7" and "1206" in name:
-        return "ERJ-P08J4R7V","manual",dict(kind="distributor",ladder=list(zip((1,10,25,50,100,250,500,1000),
-            (.17,.081,.0636,.0536,.0457,.03772,.03316,.02955))),date="2026-12-12",
-            stock="931 indexed, verify before release",
-            source="https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-P08J4R7V/9813211"),"BOM spec"
+    if value=="39" and "1206" in name:
+        return "ERJ-P08F39R0V","manual",dict(kind="distributor",ladder=list(zip((1,10,25,50,100,250,500,1000),
+            (.24,.124,.09880,.08440,.073,.06156,.05498,.04975))),date="2026-12-12",
+            stock="2790 indexed, verify before release",
+            source="https://www.digikey.com/en/products/detail/panasonic-industry/ERJ-P08F39R0V/9812947"),"BOM spec"
     if value=="120" and "1206" in name:
         return "ERJ-P08F1200V","manual",dict(kind="distributor",ladder=list(zip((1,10,25,50,100,250,500,1000),
             (.23,.117,.0932,.0796,.0689,.05808,.05186,.04694))),date="2026-12-12",
@@ -546,8 +546,8 @@ def main():
             continue
         what, kind, entry, named = order_for(lib, value, fp)
         rating = ""
-        if what == "ERJ-P08J4R7V":
-            rating="4.7 ohm 5%, 0.66 W 1206. HOLD Verify gate pulse stress (Panasonic AOA0000C331)"
+        if what == "ERJ-P08F39R0V":
+            rating="39 ohm 1%, 0.66 W 1206. HOLD Verify gate pulse stress (Panasonic AOA0000C331)"
         elif what == "ERJ-P08F1200V":
             rating="120 ohm 1%, 0.66 W 1206, verify thermal derating and pulses (Panasonic AOA0000C331)"
         elif named == "no" and kind_of(lib) == "C":
@@ -762,7 +762,7 @@ BY_HAND = {
     "gate_mW": 233.5,       # 139e-9 x 20e3 = 2.78 mA; x 3 x 28 V = 233.5 mW
     "series_mW": 100.5,     # 0.61 x 0.61 x 0.27 = 100.5 mW
 }
-RECORDED = {1: 272.12, 10: 240.66, 100: 204.42}       # $ of parts for one board, as written in BOM.md
+RECORDED = {1: 272.26, 10: 240.74, 100: 204.47}       # $ of parts for one board, as written in BOM.md
 
 if __name__ == "__main__":
     sys.exit(main())

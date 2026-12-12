@@ -36,12 +36,12 @@ for branch in 'AB':
     check(all(match(f'BRAKE {branch} {p}',{'1':n},circuit.FP['battery'])==1 for p,n in [('+','VBUS'),('-',sw)]),
           f'{branch} resistor to bus and drain only, M5 terminals')
     check(all(link(*row)==1 for row in [('105k 0.1%','VBUS',mid),('105k 0.1%',mid,sense),('10k 0.1%',sense,'GND'),
-          ('1.21M',sense,out),('100p 50V C0G',sense,'GND'),('4.7k','+12V',out),('4.7',drv,gate),('10k',gate,'GND')]),
+          ('1.21M',sense,out),('100p 50V C0G',sense,'GND'),('4.7k','+12V',out),('39',drv,gate),('10k',gate,'GND')]),
           f'{branch} divider, feedback, driver and gate resistors')
 if bad:
     sys.exit('Cannot claim a brake simulation for this schematic.')
 
-check(circuit.BRAKE==dict(external_ohm=.9,tolerance=.05,lead_H=1.e-6,delay_s=3.e-6),
+check(circuit.BRAKE==dict(external_ohm=.9,tolerance=.05,lead_H=1.e-6,delay_s=5.e-6),
       'external resistor, loop inductance and control path allowance')
 # 0.1% dividers, 1% feedback, 39 mV reference error, 4 mV offset,
 # 50 nA through ~9.5 k equivalent (<0.5 mV). Allow 5 mV ground error.
@@ -70,7 +70,7 @@ check(peak_r<85 and abs(55**2/.9-3361.111)<1, 'per branch 55² / 0.9 = 3361 W. 6
 cases={}
 def add(name, **kw):
     data=dict(speed=19040,seconds=.01,step=1e-7,flux=1.,charge=0.,initial=0.,cap=1.4e-3,esr=.022/14,
-              upper=55.415,lower=53.429,r=.9,l=1e-6,delay=3e-6,angle=0.,offset=0.,good=2,driven=1)
+              upper=55.415,lower=53.429,r=.9,l=1e-6,delay=5e-6,angle=0.,offset=0.,good=2,driven=1)
     data.update(kw)
     cases[name]=data
 add('open all',good=0)
@@ -87,15 +87,19 @@ add('one lost',charge=73,good=1)
 add('both lost',charge=73,good=0)
 add('nominal limit',speed=15660,good=0)
 add('no chopper fault',speed=15660,good=0,flux=1.06,initial=60)
-# 50% extra ESR, 3 us assumed propagation delay, power path R and C bounds.
+# 50% extra ESR, 5 us assumed propagation delay, power path R and C bounds.
 for speed,good,c,r,field,angle,offset in itertools.product([15660,19040],[0,1,2],[.8,1.2],[.855,.945],[1,1.06],[0.,math.pi/6],[0.,math.pi/6]):
     add(f'corner{len(cases)}',speed=speed,good=good,cap=.0014*c,esr=.00275,r=r,flux=field,
         angle=angle,offset=offset,initial=60,upper=max(on),lower=max(off),seconds=.004)
+# Compare old delay and adverse delays with the same motor and cap corners.
+for delay,good,angle,offset in itertools.product([3e-6,6e-6,8e-6],[1,2],[0.,math.pi/6],[0.,math.pi/6]):
+    add(f'corner{len(cases)}',speed=19040,good=good,cap=.00112,esr=.00275,r=.945,flux=1.06,
+        angle=angle,offset=offset,initial=60,upper=max(on),lower=max(off),seconds=.004,delay=delay)
 for ohms in [.9, .91, 1., 1.2]:
     for c,angle,offset in itertools.product([.8,1.2],[0.,math.pi/6],[0.,math.pi/6]):
         add(f'trial{len(cases)}',speed=19040,good=1,cap=.0014*c,esr=.00275,r=ohms*1.05,flux=1.06,
             angle=angle,offset=offset,initial=60,upper=max(on),lower=max(off),seconds=.004)
-for current,good,cap,r,delay in itertools.product([73.,110.],[0,1,2],[.8,1.2],[.855,.945],[3e-6,6e-6]):
+for current,good,cap,r,delay in itertools.product([73.,110.],[0,1,2],[.8,1.2],[.855,.945],[3e-6,5e-6,6e-6,8e-6]):
     add(f'active{len(cases)}',charge=current,good=good,cap=.0014*cap,esr=.00275,r=r,
         upper=max(on),lower=max(off),seconds=.004,delay=delay)
 for induct,source in itertools.product([.1,1,5,20,100],[0.,110.]):
@@ -153,6 +157,18 @@ for good in (0,1,2):
           f"active, {good} working, early-trip model. Worst {max(x['peak'] for x in sub):.2f} V and {sum(x['trip'] for x in sub):.0f} trips of {len(sub)}")
 check(not result['60 A both']['trip'] and result['one lost']['trip'] and result['both lost']['trip'],
       '73 A injection fits both branches, a lost branch demands independent trip')
+# Qsw screening allowance per edge from lesson 23. Use 3 and 5 V as
+# assumed plateau extremes and bound the drive impedance as a resistor.
+# UCC27524 p7 and section 7.3.4. Dynamic impedance needs measurement.
+t_on=47e-9*(39*1.12+8.5+1.8)/(11.4-5.)
+t_off=47e-9*(39*1.12+1.1+1.8)/3.
+print(f' Edge overlap allowances on {t_on*1e6:.3f} us, off {t_off*1e6:.3f} us')
+for name in ['two branches','coasting','60 A both','110 A stress']:
+    x=result[name]
+    # Charge both edges at the peak current, even though the lead
+    # should start with lower current after time spent freewheeling.
+    power=.5*x['peak']*x['branch']*(t_on+t_off)*x['hz']
+    print(f" {name} per switch overlap screen {power:.2f} W, {power*cases[name]['seconds']:.3f} J extra")
 check(max(x['hz'] for x in result.values())<25000,'driver switching frequency below 25 kHz budget in these cases')
 check(max(x['branch'] for x in result.values())<85,'terminal current below room temperature limit')
 # A permanently shorted switch on a full pack will not reliably open F1.
