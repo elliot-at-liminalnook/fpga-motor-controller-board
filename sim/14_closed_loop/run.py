@@ -102,6 +102,8 @@ print("0. The circuit solver by itself, against three results that can be writte
 subprocess.run(["python3", str(rig.HERE / "netlist.py")], capture_output=True, check=True)
 subprocess.run(["g++", "-O2", "-std=c++17", f"-I{rig.BUILD}", f"-I{rig.HERE}", "-o", str(rig.BUILD / "solver_test"), str(rig.HERE / "solver_test.cpp")], check=True)
 lines = {l.split()[0]: list(map(float, l.split()[1:])) for l in subprocess.run([str(rig.BUILD / "solver_test")], capture_output=True, text=True, check=True).stdout.splitlines()}
+report(abs(lines["wide"][0] - 20/3) < 1e-5 and abs(lines["wide"][1] - 5) < 1e-5,
+       "switches 1 and 65 select distinct divider voltages of 6.66667 V and 5 V (10 uV tolerance)")
 report(abs(lines["rl"][0] / lines["rl"][1] - 1) < 0.001, f"a step into 0.117 ohm and 48 uH, after one time constant: {lines['rl'][0]:.3f} A, by hand {lines['rl'][1]:.3f} A (within 0.1 %)")
 report(abs(lines["rc"][0] / lines["rc"][1] - 1) < 0.02, f"the fast current filter (1 kohm, 1 nF) after 1 us: {lines['rc'][0]:.4f} V, by hand {lines['rc'][1]:.4f} V (within 2 %: "
        f"the solver's rule is first order, and its step is 1/36 of this filter's time)")

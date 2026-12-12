@@ -1,4 +1,4 @@
-// The circuit solver by itself, against three results that can be written down. Run by run.py.
+// The circuit solver by itself, against four results that can be written down. Run by run.py.
 #define SOLVER_ONLY
 #include "sim.cpp"
 int main() {
@@ -17,5 +17,13 @@ int main() {
       double before = b.s.ind[l].i; b.s.sw[0].on = false; b.s.step(); b.s.step();
       double i = b.s.ind[l].i;
       printf("diode %.6f %.6f %.6f %.6f\n", b.s.v(b.s.node("ph")), -(FET_DIODE_V + i * FET_DIODE_R), before, i); }
+    // 4. Switch 65 completes a 1:1 divider. Cache entries for bits 0 and 64
+    // must be distinct even though the other 63 switches are unchanged.
+    { Board b; b.V("v", "a", "GND", 10); b.R("r", "a", "m", 1);
+      int m = b.s.node("m");
+      b.s.sw.assign(65, {m, -1, 0.5, false}); b.s.sw[64].g = 1;
+      b.s.finish(); b.s.sw[0].on = true; b.s.step(); double first = b.s.v(m);
+      b.s.sw[0].on = false; b.s.sw[64].on = true; b.s.step();
+      printf("wide %.6f %.6f\n", first, b.s.v(m)); }
     return 0;
 }

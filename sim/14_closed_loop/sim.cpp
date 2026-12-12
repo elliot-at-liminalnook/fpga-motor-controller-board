@@ -36,11 +36,13 @@
 #include "verilated.h"
 #endif
 #include "board_gen.hpp"
+#include <bitset>
 
 static const double CLK = 36e6, H = 1.0 / CLK, PI = 3.14159265358979323846;
 
 // ------------------------------------------------------------------------------------------------ the circuit
 struct Solver {
+    using State = std::bitset<128>;
     struct Res { int a, b; double g; };
     struct Cap { int a, b; double g, v; };
     struct Ind { int a, b; double g, i; };
@@ -56,7 +58,7 @@ struct Solver {
     // above it (2026-12-10, for lesson 22's many runs). Most of the matrix is zero, and a term that is exactly zero
     // changes no sum, so leaving those out gives the same numbers about three times as fast.
     struct LU { std::vector<double> a; std::vector<int> p; std::vector<int> ls, lr, us, uc; std::vector<double> lv, uv, ud; };
-    std::unordered_map<uint64_t, LU> cache;
+    std::unordered_map<State, LU> cache;
     long factorings = 0, resolves = 0, stuck = 0;
 
     int node(const std::string& s) {
@@ -68,14 +70,14 @@ struct Solver {
     }
     double v(int i) const { return i < 0 ? 0.0 : x[i]; }
     void changed() { cache.clear(); }          // a resistor's value was changed mid-run (the rig's battery lead): the kept factors are stale
-    void finish() { N = nn + (int)src.size(); x.assign(N, 0.0); rhs.assign(N, 0.0); if (sw.size() + dio.size() > 64) { fprintf(stderr, "more than 64 switches and diodes\n"); exit(2); } }
-    uint64_t mask() const {
-        uint64_t m = 0; int k = 0;
-        for (auto& s : sw) m |= (uint64_t)s.on << k++;
-        for (auto& d : dio) m |= (uint64_t)d.on << k++;
+    void finish() { N = nn + (int)src.size(); x.assign(N, 0.0); rhs.assign(N, 0.0); if (sw.size() + dio.size() > State{}.size()) { fprintf(stderr, "more than 128 switches and diodes\n"); exit(2); } }
+    State mask() const {
+        State m; int k = 0;
+        for (auto& s : sw) m[k++] = s.on;
+        for (auto& d : dio) m[k++] = d.on;
         return m;
     }
-    const LU& factors(uint64_t m) {
+    const LU& factors(State m) {
         auto it = cache.find(m);
         if (it != cache.end()) return it->second;
         LU& f = cache[m];
