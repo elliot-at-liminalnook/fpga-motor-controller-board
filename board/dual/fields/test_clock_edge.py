@@ -28,3 +28,10 @@ for count in (10,20,40):
     print(count,'sections, peak error V',error,'midpoint ns',mid,'residual nJ',residual)
 assert errors[2]<errors[1]<errors[0] and errors[2]<.002
 print('PASS matched line')
+
+from clock_edge import retrace
+assert retrace([0,3.3,0])==0.
+assert abs(retrace([0,1.7,1.3,3.3,1.5,2.,0])-.7)<1e-12
+assert abs(retrace([0,3.3,0,3.3,0])-1.32)<1e-12
+assert retrace([0,.95,.4,3.3,2.4,2.8,0])==0.
+print('PASS continuous threshold band including overlapping retraces')

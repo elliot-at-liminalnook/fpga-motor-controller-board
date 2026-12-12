@@ -82,6 +82,21 @@ def crossing(t,x,threshold):
     return t[index]+(t[1]-t[0])*(threshold-x[index])/(x[index+1]-x[index])
 
 
+def retrace(x):
+    # Exact interval union for a piecewise-linear sampled waveform.
+    # Between 30 and 70% a threshold sees extra edges iff the downward
+    # or upward traversals cover it more than once (full clock cycle).
+    a,b=np.clip(x,0.99,2.31)[:-1],np.clip(x,0.99,2.31)[1:]
+    lo=np.minimum(a,b)
+    hi=np.maximum(a,b)
+    points=np.unique(np.r_[lo,hi])
+    if len(points)<2:
+        return 0.
+    changes=np.bincount(np.searchsorted(points,lo),minlength=len(points))
+    changes-=np.bincount(np.searchsorted(points,hi),minlength=len(points))
+    return float(np.diff(points)[np.cumsum(changes)[:-1]>2].sum())
+
+
 def analyze(tree,pitch,dt,z0,delay,rise,driver,series,load):
     cap,branches,src=ladder(tree,pitch,z0,delay,load)
     period=1000/9
@@ -97,7 +112,8 @@ def analyze(tree,pitch,dt,z0,delay,rise,driver,series,load):
                    delay_ps_mm=delay*1000,drive_ohm=driver,series_ohm=series,rise_ns=rise,
                    load_pF=load*1000,shunt_pF=cap.sum()*1000,min_V=x.min(),max_V=x.max(),
                    first_ns=hits[0],midlevel_edges=len(hits),edges_at_30pct=len(crossing(t,x,.99)),
-                   edges_at_70pct=len(crossing(t,x,2.31)),energy_residual_nJ=residual),t,x
+                   edges_at_70pct=len(crossing(t,x,2.31)),retrace_mV=1000*retrace(x),
+                   energy_residual_nJ=residual),t,x
 
 
 def study(source,folder):
@@ -112,15 +128,15 @@ def study(source,folder):
         for i,tree in enumerate(data['nets']):
             for model in [(65,.0065,2,25,.005),(85,.0075,.8,15,.003),(45,.0055,5,40,.010)]:
                 z0,delay,rise,driver,load=model
-                for series in (0,22,47,68):
-                    for pitch,step in ((4.,.02),(2.,.01)):
+                for series in (0,22,39,43,47,51,56,68):
+                    for pitch,step in ((4.,.02),(2.,.01),(1.,.005)):
                         for row,t,x in analyze(tree,pitch,step,z0,delay,rise,driver,series,load):
                             row['sha256']=data['sha256']
                             if writer is None:
                                 writer=csv.DictWriter(f,fieldnames=list(row))
                                 writer.writeheader()
                             writer.writerow(row)
-                            if pitch==2 and z0==65 and series in (0,47):
+                            if pitch==1 and z0==65 and series in (0,47):
                                 ax=axes[i,int(series!=0)]
                                 ax.plot(t,x,label=row['pad'],lw=1.35)
                                 ax.set_title(f"{tree['net']}   /   {series} Ω added")

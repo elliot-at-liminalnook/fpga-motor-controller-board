@@ -471,7 +471,7 @@ sections. For a section delay τ and line impedance Z use L = Zτ and
 C = τ/Z. Series resistance uses 22 nΩ m, nominal 70 µm foil and the
 actual segment widths. Assign each through via 1 nH, 0.3 pF and 1 mΩ,
 and the socket 3 pF. These are allowances. Apply a 3.3 V trapezoid with
-a 55.56 ns half period. An ideal 0, 22, 47 or 68 Ω addition in series
+a 55.56 ns half period. An ideal 0, 22, 39, 43, 47, 51, 56 or 68 Ω addition in series
 with the assumed output resistance tests possible damping at the source.
 Only the 0 Ω addition represents the design connection. Keep the three
 sets of assumptions together when comparing results.
@@ -486,9 +486,13 @@ Use implicit midpoint integration and check energy conservation to
 10⁻⁸ nJ. For the analytic matched 1 ns lossless line, the output is half
 the source amplitude delayed by 1 ns. Maximum errors at 10, 20 and 40
 sections were 2.22, 0.86 and 0.34 mV. On the actual trees compare maximum
-section lengths 4 and 2 mm with time steps 20 and 10 ps. Count crossings
+section lengths 4, 2 and 1 mm with time steps 20, 10 and 5 ps. Count crossings
 at 30%, 50% and 70% of the swing during one cycle. More than two at a
 level calls for checking false clocks at the corresponding receiver.
+Also compute the union of all voltage intervals between 0.99 and 2.31 V
+traversed more than twice per cycle. This measure in mV catches reversals
+between the three thresholds. It treats adjacent samples as joined by
+straight lines and assigns no weight to isolated points of tangency.
 
 Treat peaks as unclamped linear sensitivities. This excludes nonlinear
 pin currents, distributed return discontinuities, neighboring signals,
