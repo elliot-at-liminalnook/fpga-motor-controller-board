@@ -132,12 +132,25 @@ def coil():
     return out + ")\n"
 
 
+BULK_NAME = "TDK_B40910_Vibration_10x12.8"
+def bulk():
+    # TDK B40910 p5 KAL1980-6-E. Pin 1 positive, two support tabs
+    # per side share that side's land. Overall span 12.7 mm.
+    out = wrapper(BULK_NAME,"B40910 vibration resistant only, TDK sheet p5. Positive left.")
+    out += text("Reference","REF**",-6.4,"F.SilkS")+text("Value",BULK_NAME,6.4,"F.Fab")+'\t(attr smd)\n'
+    out += box(-5.15,-5.15,5.15,5.15,"F.Fab",.1)
+    out += box(-6.60,-5.40,6.60,5.40,"F.CrtYd",.05)
+    for i,x in ((1,-4.15),(2,4.15)):
+        out += pad(i,"smd","rect",x,0,4.4,4.7,("F.Cu","F.Mask","F.Paste"))
+    return out + ")\n"
+
+
 if __name__ == "__main__":
     # A folder given on the command line is written instead of dual.pretty/ (since 2026-12-10, decisions.md 42 k):
     # check.py writes into a temporary folder and compares, so that running the check never changes the project's files.
     import sys
     out = pathlib.Path(sys.argv[1]) if len(sys.argv) > 1 else LIBRARY
     out.mkdir(exist_ok=True)
-    for name, body in ((DF40_NAME, socket()), (FUSE_NAME, fuse()), (COIL_NAME, coil())):
+    for name, body in ((DF40_NAME, socket()), (FUSE_NAME, fuse()), (COIL_NAME, coil()), (BULK_NAME, bulk())):
         (out / f"{name}.kicad_mod").write_text(body)
         print(f"wrote {out.name}/{name}.kicad_mod")

@@ -332,6 +332,19 @@ report(len(sock) == 60 and pitch_ok and rows_ok and size_ok and abs(odd[-1][0] -
        f"the socket: {len(sock)} pads of {PAD_W} x {(OUTER - INNER) / 2:.2f} mm, {P} mm apart, {B_SPAN} mm from first to last, the two rows {(OUTER + INNER) / 2:.2f} mm apart (Hirose p8)")
 report(sock["1"][:2] == (-5.8, -1.54) and sock["2"][:2] == (-5.8, 1.54) and sock["59"][:2] == (5.8, -1.54),
        "the socket: pin 1 at the left end of the upper row, pin 2 under it, odd numbers along the upper row (Sipeed's own footprint file)")
+def protected_caps(parts):
+    direct = [(v,fp) for _,_,lib,v,fp,pins,_,_ in parts if lib=="Device:C" and set(pins.values())=={"VBUS","GND"}]
+    return sorted(direct)==sorted([("1.5u 100V X7R C1210J155K1RACAUTO",circuit.FP["C1210"])]*24+
+                                  [("100n 100V X7R C0805J104K1RACAUTO",circuit.FP["C0805"])]*2)
+report(protected_caps(circuit.PARTS), "24 large and two small direct bus ceramics, all flexible open-mode at 100 V")
+for bad in ("2.2u 100V X7R","1.5u 50V X7R C1210J155K5RACAUTO"):
+    mutant=[(*p[:3],bad,*p[4:]) if p[1]=="C1" else p for p in circuit.PARTS]
+    report(not protected_caps(mutant),f"refuse bus ceramic {bad}")
+tz = pads_of("TDK_B40910_Vibration_10x12.8")
+report(tz=={"1":(-4.15,0.,4.4,4.7),"2":(4.15,0.,4.4,4.7)}
+       and sum(v=="100u 80V B40910A0107M100" and pins=={"1":"VBUS","2":"GND"}
+               and fp=="dual:TDK_B40910_Vibration_10x12.8" for _,_,_,v,fp,pins,_,_ in circuit.PARTS)==14,
+       "TDK B40910 p5, vibration resistant: 4.4 x 4.7 mm lands, 3.9 mm gap and positive to VBUS")
 fz = pads_of("BelFuse_0ACH_12.3x4.5mm")
 span_fuse = fz["2"][0] + fz["2"][2] / 2 - (fz["1"][0] - fz["1"][2] / 2)
 gap_fuse = fz["2"][0] - fz["2"][2] / 2 - (fz["1"][0] + fz["1"][2] / 2)
@@ -608,18 +621,18 @@ for volts, what in ((E["tvs_standoff_V"], "the surge diode's stand-off: THE LIMI
     print(f"        lesson 15's motor ({FLUX * 1e3:.3f} mV s, {PAIRS} pole pairs) reaches {volts:.1f} V at {rpm_for(volts):,.0f} rpm: {what}")
 
 # ---- [14]: what the bulk capacitors were checked for
-CAN_A_AT_30, CAN_RATED = 2.47, 2.98                     # A rms in each can with both bridges at 30 A; A rms allowed: sim/09_bus_capacitors/DUAL.md (dual.py), its table
+CAN_A_AT_30, CAN_RATED = 2.47, 2.56                     # A rms in each can with both bridges at 30 A; A rms allowed: sim/09_bus_capacitors/DUAL.md (dual.py), its table
 caps_hold = MUST.get("held_current_bulk_caps_A", (None, ""))[0]
 by_ripple = 30.0 * CAN_RATED / CAN_A_AT_30
 report(caps_hold is not None and caps_hold <= by_ripple and "bulk capacitors" in open_text,
-       f"[14] the twelve bulk capacitors carry {CAN_A_AT_30} A rms each with both motors at 30 A and are rated {CAN_RATED} A (sim/09_bus_capacitors/DUAL.md): by that sum they allow "
+       f"[14] the twelve bulk capacitors carry {CAN_A_AT_30} A rms each with both motors at 30 A against the provisional budget of {CAN_RATED} A (sim/09_bus_capacitors/DUAL.md): by that sum they allow "
        f"{by_ripple:.0f} A held in both motors, NOT the 60 A that MOSFET heat allows or the 70 A the FPGA's limit resets to. "
        + (f"Written down as the figure the FPGA must fold back to: {caps_hold:.0f} A" if caps_hold is not None else "NOTHING SAYS SO (circuit.FPGA_MUST, circuit.OPEN)")
-       + ". NOT covered: Panasonic's catalogue is not in docs/datasheets (the download was refused), so 2.98 A is lesson 09's record of it")
+       + ". NOT covered: TDK states 3.2 A at 100 kHz. The 0.8 frequency factor is an allowance requiring measurement")
 
 # ---- [15]: plugging the battery in: the gate driver's VDRAIN pin may not rise faster than 2 V/us
 VDRAIN_SLEW_MOST = 2.0                                  # V/us, absolute maximum: DRV8353 (SLVSDY6A) p10, "MOSFET drain sense pin voltage slew rate (VDRAIN)"
-ESR_BUS = 0.015 / 12                                    # ohm: twelve cans of 15 milliohm (sim/09)
+ESR_BUS = 0.022 / 12                                    # ohm: twelve cans of 22 milliohm (sim/09)
 
 
 def plug_in(volts, ohm, henry, farad=E["bus_F"], esr=ESR_BUS, dt=2e-8, tend=6e-4):
@@ -886,12 +899,15 @@ pad = re.search(r'\(pad "1" thru_hole \w+\s*\(at [-\d. ]+\)\s*\(size ([\d.]+) ([
 HV_GAP_LAYOUT = float(re.search(r"^HV_GAP = ([\d.]+)", (HERE.parent / "channel" / "layout.py").read_text(), re.M).group(1))      # the copper gap layout.py keeps at bus voltage
 column = [float(x) for x in re.findall(r'"[ABC]": ([\d.]+)', next((l for l in (HERE / "layout.py").read_text().splitlines() if l.startswith("COLUMN_U")), ""))]
 pitch = min(b_ - a_ for a_, b_ in zip(column, column[1:])) if len(column) == 3 else None
-report(wire_a >= HELD_A and f"{wire_a:.0f} A" in held_row and pad is not None and pitch is not None and float(pad.group(1)) + 2 * HV_GAP_LAYOUT < pitch,
-       f"[42 g] the six motor pads ({wire_fp}) take a {mm2} mm2 wire, rated {wire_a:.0f} A by its maker (Staubli {row}), against the {HELD_A:.0f} A the board may hold "
+# Screen the wire for the 60 A peak sinusoid's RMS as well as
+# continuous holding. A locked rotor still needs independent time limits.
+wire_screen = max(HELD_A, 60/2**.5)
+report(wire_a >= wire_screen and f"{wire_a:.0f} A" in held_row and pad is not None and pitch is not None and float(pad.group(1)) + 2 * HV_GAP_LAYOUT < pitch,
+       f"[42 g] the six motor pads ({wire_fp}) take a {mm2} mm2 wire, rated {wire_a:.0f} A by its maker (Staubli {row}), against {wire_screen:.1f} A RMS turning or {HELD_A:.0f} A held "
        f"(FPGA_MUST: the bulk capacitors); features.md's row 'Largest phase current held' {'names' if f'{wire_a:.0f} A' in held_row else 'DOES NOT NAME'} the wire's {wire_a:.0f} A. "
        f"The pad, {pad.group(1) if pad else '?'} mm across, against the columns' {pitch} mm pitch (layout.py) less twice the {HV_GAP_LAYOUT} mm gap. NOT covered: the rating's conditions "
        "(ambient, bundling: not stated on the pages read), the copper behind the pad, a wire bought that is not this one")
-report(WIRE["Connector_Wire:SolderWire-2.5sqmm_1x01_D2.4mm_OD3.6mm"][1] < HELD_A, f"[42 g] the same sum refuses the 2.5 mm2 pad drawn until 2026-12-10 (32 A)")
+report(WIRE["Connector_Wire:SolderWire-2.5sqmm_1x01_D2.4mm_OD3.6mm"][1] < wire_screen, f"[42 g] the same sum refuses the 2.5 mm2 pad drawn until 2026-12-10 (32 A)")
 
 # ---- 42 i: the surge diodes are one-directional parts, drawn with a symbol that shows the cathode
 tvs_parts = [(ref, VALUE[ref], names[ref], next(fp for _, r_, _, _, fp, _, _, _ in circuit.PARTS if r_ == ref)) for ref in by_ref if VALUE[ref].startswith("SMBJ")]

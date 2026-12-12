@@ -41,10 +41,7 @@ Documents (PDF pages; the files are in docs/datasheets):
   BK12 = TI LM5164, SNVSAU4D, p4: VIN 100 V at most.
   the figures circuit.py already holds in ENTRY (battery 50.4 V and 0.05 ohm, bus 1.2 mF, fuse) are used from there.
 
-The bulk capacitors' series resistance (15 mohm each) is read from sim/09_bus_capacitors/run.py when this runs; it
-agrees with Panasonic's ZSU sheet (docs/datasheets/panasonic_zsu.pdf p2, EEHZS1K101UP). Read since and logged in
-board/datasheet-log.md, but NOT yet checked by this script: surge voltage 1.25 x 80 = 100 V, only at 15 to 35 C (ZSU
-p1); rush current at most 100 A (Panasonic hybrid catalogue, printed p4, PDF p6).
+Bulk ESR from the dual capacitor model, TDK B40910 p9. No surge or inrush credit.
 
 ALLOWANCES, with no datasheet behind them: the battery lead is a pair of 6 mm2 wires (the pads are for 6 mm2), 0.5 m
 long, 10 mm between centres, so 0.45 uH by the two-wire formula; copper is 1.72e-8 ohm m; each bulk can has 5 nH and
@@ -126,7 +123,7 @@ R_OFF = 1/(1/R_SLEEP + 1/100e3)  # External gate discharge resistors, sim/26
 FET_VOLTS, BK12_VOLTS = 100.0, 100.0                          # V (FET p4 breakdown, least; BK12 p4)
 R_FUSE = E["fuse_model_ohm"]  # external loss equivalent at rating, Mersen p2. See lesson 24.
 TVS_BV, TVS_R = 67.8, (93.6 - 67.8) / 6.4                     # V (the middle of 64.4 to 71.2), ohm (TVS p2)
-ESR_BULK = float(re.search(r"^ESR_HYB = ([\d.]+)", (HERE / "../09_bus_capacitors/run.py").read_text(), re.M).group(1))    # UNVERIFIED here
+ESR_BULK = float(re.search(r"^ESR_HYB = ([\d.]+)", (HERE / "../09_bus_capacitors/dual.py").read_text(), re.M).group(1))    # UNVERIFIED here
 ESL_BULK, ESR_CER, ESL_CER, CER_KEEPS = 5e-9, 0.035, 1e-9, 1.0 / 2.2       # ALLOWANCES (lesson 09's)
 LEAD_LEN, LEAD_GAP, LEAD_MM2 = 0.5, 10e-3, 6.0                # ALLOWANCE: the battery lead
 LEAD_RADIUS = math.sqrt(LEAD_MM2 * 1e-6 / math.pi)
@@ -285,7 +282,7 @@ LIMIT = min(VM_MOST, BULK_VOLTS, CER_VOLTS, FET_VOLTS, BK12_VOLTS)
 report(sim["v_peak"] < LIMIT, f"under the lowest rating on the bus, {LIMIT:.0f} V (the gate drivers' VM, and the bulk capacitors)")
 report(close(sim["slew"], hand["slew"], 0.10), f"fastest rise of the bus over any microsecond: {hand['slew']:.2f} V/us by hand (peak current / capacitance, nearly), {sim['slew']:.2f} simulated (10 %)")
 report(sim["slew"] < SLEW_MOST, f"under the {SLEW_MOST:.0f} V/us the gate driver allows on its VDRAIN pin (DRV p10)")
-note(f"each bulk can takes a twelfth of the peak, {sim['i_peak'] / len(bulk):.0f} A, for about {hand['r'] * C_BULK * 1e6:.0f} us. Panasonic's limit on that, if it gives one, HAS NOT BEEN READ.")
+note(f"each bulk can takes a twelfth of the peak, {sim['i_peak'] / len(bulk):.0f} A, for about {hand['r'] * C_BULK * 1e6:.0f} us. No allowable inrush established.")
 note(f"at 36 V everything above is {36 / VBAT:.2f} times as large (the circuit is linear): {hand['i_peak'] * 36 / VBAT:.0f} A.")
 
 # ================================================================ part 2: other sources, other leads

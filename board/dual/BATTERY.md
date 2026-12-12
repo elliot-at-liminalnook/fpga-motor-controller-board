@@ -52,9 +52,9 @@ the board. Confirm a discharged bus by measurement before service.
 
 Run `python3 sim/24_battery_path/run.py`. The assumed pack spans 36–50.4 V
 and 5–50 mΩ, lead inductance 0.1–1 µH, contact resistance 0.5 mΩ total,
-and 1,200 µF ±20% polarized capacitance. The 75 mA startup load must be
+and 1,400 µF ±20% polarized capacitance plus ceramics to 1,730 µF total. The 75 mA startup load must be
 measured. Heavier startup loads may prevent closure. The model compares
-against the unloaded RC energy, ½CV² = 1.83 J at maximum capacitance.
+against the unloaded RC energy, ½CV² = 2.20 J at maximum capacitance.
 The fuse's rated loss implies a 2.34 mΩ sensitivity case. A bolted short
 directly across a 5 mΩ source gives 10,080 A prospective before any
 intervening resistance. Compare the installed short current and L/R with the

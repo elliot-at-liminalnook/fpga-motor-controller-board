@@ -62,7 +62,7 @@ DS = {
 }
 FP = {
     "R": "Resistor_SMD:R_0603_1608Metric", "C": "Capacitor_SMD:C_0603_1608Metric", "C0805": "Capacitor_SMD:C_0805_2012Metric",
-    "C1210": "Capacitor_SMD:C_1210_3225Metric", "bulk": "channel:Panasonic_G16_CP_Elec_10x16.5", "shunt": "channel:Shunt_Bourns_CSS2H-2512_Kelvin",
+    "C1210": "Capacitor_SMD:C_1210_3225Metric", "bulk": "dual:TDK_B40910_Vibration_10x12.8", "shunt": "channel:Shunt_Bourns_CSS2H-2512_Kelvin",
     "amp": "channel:TI_PW0008A_TSSOP-8_4.4x3mm_P0.65mm", "fet": "channel:Infineon_PG-TO263-3_D2PAK",
     "drv": "channel:QFN-48-1EP_7x7mm_P0.5mm_EP4.6x4.975mm_TI_RGZ0048L", "adc": "channel:TI_RTE0016C_WQFN-16_3x3mm_P0.5mm_EP1.68mm",
     "sw": "channel:TI_DBV0005A_SOT-23-5", "ntc": "Resistor_SMD:R_0603_1608Metric",
@@ -169,9 +169,9 @@ def channel(n):
         part(power, "R", "channel:Shunt_Kelvin", "CSS2H-2512R-L500F 0.5m 1%", FP["shunt"], datasheet=DS["CSS2H-2512"], note=f"shunt {p}, motor {n}",
              by_name={"I+": m(f"PH_{p}"), "I-": m(f"MOT_{p}"), "S+": m(f"SNS_P_{p}"), "S-": m(f"SNS_N_{p}")})
         for _ in range(2):
-            C(power, "2.2u 100V X7R", "VBUS", "GND", FP["C1210"], note=f"close to half-bridge {p}, motor {n}")
+            C(power, "1.5u 100V X7R C1210J155K1RACAUTO", "VBUS", "GND", FP["C1210"], note=f"close to half-bridge {p}, motor {n}")
     for i in range(BULK_CAPS):
-        part(power, "C", "Device:C_Polarized", "100u 80V EEHZS1K101UP", FP["bulk"], by_number={"1": "VBUS", "2": "GND"}, note=f"bulk capacitor {i + 1}, motor {n}")
+        part(power, "C", "Device:C_Polarized", "100u 80V B40910A0107M100", FP["bulk"], by_number={"1": "VBUS", "2": "GND"}, note=f"bulk capacitor {i + 1}, motor {n}")
 
     # ------------------------------------------------------------ gate driver (as ../channel/circuit.py)
     # Six switch commands, the owner's decision of 2026-12-09 ("Keep six"): ../features.md.
@@ -187,8 +187,8 @@ def channel(n):
         drv.update({f"GH{p}": m(f"GH_{p}"), f"SH{p}": m(f"PH_{p}"), f"GL{p}": m(f"GL_{p}"), f"SP{p}": "GND", f"SN{p}": "GND",
                     f"SO{p}": None, f"INH{p}": m(f"DRV_INH_{p}"), f"INL{p}": m(f"DRV_INL_{p}")})
     part(driver, "U", "channel:DRV8353RS", "DRV8353RSRGZR", FP["drv"], by_name=drv, datasheet=DS["DRV8353RS"], note=f"gate driver, motor {n}")
-    C(driver, "100n 100V X7R", "VBUS", "GND", FP["C0805"], note="CVM1")
-    C(driver, "10u 100V", "VBUS", "GND", FP["C1210"], note="CVM2")        # its kind is NOT SETTLED: KIND_NOT_SETTLED, at the end
+    C(driver, "100n 100V X7R C0805J104K1RACAUTO", "VBUS", "GND", FP["C0805"], note="CVM1")
+    part(driver, "C", "Device:C_Polarized", "100u 80V B40910A0107M100", FP["bulk"], by_number={"1":"VBUS","2":"GND"}, note="CVM2")
     C(driver, "1u 16V X7R", m("VCP"), "VBUS", note="CVCP")       # "X5R or X7R, 1-uF, 16-V" (DRV8353 SLVSDY6A, the pin table)
     # CVGLS AND CDVDD ARE ABOVE THE PIN TABLE'S "16-V" AND "6.3-V" since 2026-12-10 (../decisions.md, 42 a): VGLS reaches
     # 16 V and DVDD 5.25 V at most (DRV8353 SLVSDY6A p12, "VGLS" 13 / 14.5 / 16 V; "DVDD" 4.75 / 5 / 5.25 V), and a
@@ -769,7 +769,7 @@ COIL_12V_SATURATES = 2600.0   # mA, typical, inductance down 10 % (SRR p1, the r
 part("supply", "U", "channel:LM5164", "LM5164DDAR", FP["dda"], datasheet=DS["LM5164"], note="12 V regulator",
      by_name={"VIN": "VBUS", "EN/UVLO": "VBUS", "GND": "GND", "EP": "GND", "RON": "BK12_RON", "FB": "BK12_FB", "BST": "BK12_BST", "SW": "BK12_SW", "PGOOD": None})
 for _i in range(2):
-    C("supply", "2.2u 100V X7R", "VBUS", "GND", FP["C1210"], note=f"12 V regulator input, {_i + 1} of 2")
+    C("supply", "1.5u 100V X7R C1210J155K1RACAUTO", "VBUS", "GND", FP["C1210"], note=f"12 V regulator input, {_i + 1} of 4")
 R("supply", "100k", "BK12_RON", "GND", note="12 V regulator on-time")
 C("supply", "2.2n 50V X7R", "BK12_BST", "BK12_SW", note="12 V regulator boot capacitor")
 part("supply", "L", "Device:L", "SRR1208-680YL 68u 1.8A", FP["srr1208"], by_number={"1": "BK12_SW", "2": "+12V"}, datasheet=DS["SRR1208"], note="12 V regulator inductor")
@@ -1160,7 +1160,7 @@ ENTRY = {       # the figures check.py, part 9, works with; each is in the comme
     "battery_min_ohm": .005, "battery_min_V": 36.0, "precharge_ohm": 4.7,
     "bus_peak_A": 70.0, "bus_cont_A": 40.0,
     "bus_trip_V": None, "battery_V": 50.4,      # the trip level is worked out from the parts at the end of this file (trip_level), no longer typed
-    "battery_ohm": 0.05, "bus_F": 12 * 100e-6,                                # LIM; 12 bulk capacitors of 100 uF
+    "battery_ohm": 0.05, "bus_F": 14 * 100e-6,                                # 12 in rows plus two local bulk capacitors of 100 uF
     "corner_both_A": 95.0, "corner_30_60_A": 61.7, "corner_one_A": 47.0,                                             # LIM
     "tvs_standoff_V": 58.0, "tvs_breakdown_V": 64.4,                                                                 # TVS p2
 }
@@ -1238,7 +1238,7 @@ for _b in "AB":
     for _d,_g,_s,_name in [(_sw,_gate,"GND","switch"),("VBUS",_sw,_sw,"recirculation diode")]:
         part("brake","Q","Transistor_FET:Q_NMOS_GDS","IPB027N10N5",FP["fet"],datasheet=DS["IPB027N10N5"],
              by_name={"D":_d,"G":_g,"S":_s},note=f"brake {_b} {_name}")
-    C("brake","2.2u 100V X7R","VBUS","GND",FP["C1210"],note=f"brake {_b} local bypass")
+    C("brake","1.5u 100V X7R C1210J155K1RACAUTO","VBUS","GND",FP["C1210"],note=f"brake {_b} local bypass")
     R("brake","105k 0.1%","VBUS",_mid,note=f"brake {_b} divider 1")
     R("brake","105k 0.1%",_mid,_sense,note=f"brake {_b} divider 2")
     R("brake","10k 0.1%",_sense,"GND",note=f"brake {_b} divider 3")
@@ -1322,6 +1322,14 @@ for _n in CHANNELS:
         R(_g, _v+" 0.1%", _m+"OV_SENSE", "GND", note=f"over-voltage divider, lower {_j}")
 
 
+# Flexible open-mode bypasses. Extra parts appended to preserve references.
+for _n in CHANNELS:
+    for _p in PHASES:
+        C(f"power{_n}", "1.5u 100V X7R C1210J155K1RACAUTO", "VBUS", "GND", FP["C1210"], note=f"close to half-bridge {_p}, motor {_n}")
+for _i in (3,4):
+    C("supply", "1.5u 100V X7R C1210J155K1RACAUTO", "VBUS", "GND", FP["C1210"], note=f"12 V regulator input, {_i} of 4")
+
+
 def ov_arms(net, rows=None):
     """Reduce actual resistor edges to first upper, remaining upper and parallel lower.
     Only valid with a common tolerance (monotonic corners) and unloaded taps.
@@ -1362,8 +1370,8 @@ REQUIRED_OFF_BOARD = {
 FPGA_MUST = {
     "back_emf_line_peak_V": (58.0, "keep each motor's back-EMF under 58 V line to line at the peak (sqrt(3) x flux x electrical speed; 15,660 rpm for lesson 15's motor), whatever "
                                    "the bus reads and however much field weakening is asked: above it a bridge cut with the battery's path open charges the bus past the surge diode"),
-    "held_current_bulk_caps_A": (35.0, "fold the current held in both motors back to about 35 A (or limit how long more may last): the bulk capacitors' ripple rating allows no more "
-                                       "(sim/09_bus_capacitors/DUAL.md); or the owner fits more capacitors or shifts one channel's PWM by half a period"),
+    "held_current_bulk_caps_A": (30.0, "fold the current held in both motors back to 30 A (or limit how long more may last): the bulk capacitors' ripple rating allows no more "
+                                       "(sim/09_bus_capacitors/DUAL.md); or the owner fits more capacitors or shifts one channel's PWM by a quarter period"),
     "sys_ok": (None, "treat sys_ok low (J1 18) as a stop, and ask for a new run command after it returns"),
     "temperature": (None, "read and act on the thermistors: converter 2 channel 3 is the motor's (full scale = cable out), converter 1 channel 4 the MOSFETs'. Nothing does yet"),
 }
@@ -1375,7 +1383,7 @@ LOOSE_PARTS = [
                 "SPC02SYAN drawn as the closed-top single circuit; its code read with the page's key: S PBT/phosphor bronze, P gold flash, C 2.54 mm, "
                 "02 positions, S 1 circuit, YA profile, N no mounting", n=1),
 ]
-KIND_NOT_SETTLED = {"CVM2": "10 uF 100 V in a 1210 case: no such ceramic was found (../questions.md, 20), so no kind is named; the driver asks for '10-uF local capacitance', not a ceramic"}
+KIND_NOT_SETTLED = {}
 
 # Nets ERC cannot see a driver for. VBUS comes from the externally fused lead and GND from a terminal, neither of which ERC takes
 # for a source. The far side's 5 V and ground come in
@@ -1393,7 +1401,7 @@ OPEN = ["the module's current is an allowance, not a sourced worst case: to be m
         "the shunts at 76 A held: 2.888 W; the rating falls from 6 W at a 70 C terminal to 0 at 170 C (CSS2H p3), so the half rule holds only up to a 73.7 C terminal and the "
         "rating itself up to 121.9 C. The terminal's temperature is not worked out: assumed 82 C (50 C frame + 32 C of phase B's copper, LAYOUT.md), the drain tab's heat not counted. "
         "At 70 A (the FPGA's limit after reset) the half rule holds to 88.3 C. Options: widen phase B's copper at the shunt; the 10 W CSS4J-4026R-L500F (its own derating to be read); "
-        "a lower held current (the wire, 54 A, and the bulk capacitors, about 35 A, already limit it)",
+        "a lower held current (the wire, 54 A, and the bulk capacitors, provisional 30 A, already limit it)",
         "the converters' inputs while the 3.3 V starts: the bus (and a turning motor's phases) is up first, so each divider holds its converter input one diode above an AVDD near 0 V "
         "for a few ms: about 0.54 mA a pin (2.32 V behind 3.17 kohm, a 0.6 V diode assumed), inside the 10 mA of ADS7038 p4, but OVER its AVDD + 0.3 V rating. Accepted, not "
         "survived by design; a low-leakage Schottky to +3V3_ADC (under 0.3 V at 0.6 mA, from its datasheet) would meet it",
@@ -1409,7 +1417,7 @@ OPEN = ["the module's current is an allowance, not a sourced worst case: to be m
         "base board's USB-JTAG, which shares the same ground and so does NOT answer this; or programme only with the battery's charger unplugged and nothing else earthed",
         "the external harness must be qualified with its 80 A pack fuse and battery current limits before a battery test",
         "keep back-EMF under 58 V line to line even with the brake resistors. Validate both branches, the 12 V supply, resistor energy and speed limit before an open-battery test",
-        "the bulk capacitors are checked for about 35 A held in both motors, not the 60 to 70 A the FPGA can hold",
+        "the bulk capacitors are screened at 30 A held in both motors, not the 60 to 70 A the FPGA can hold",
         "plugging the battery in with no pre-charge can pass the gate drivers' 2 V/us on VDRAIN and ring the bus past 80 V: pre-charge is REQUIRED, off the board, and not chosen",
         "nothing in the FPGA reads the motor's thermistor or the MOSFETs' yet, and a dead encoder is not detected",
         "differential-only encoder. Qualify RM36IC 13B shaft fit and cable, voltage, thermal and phase isolation before loading",

@@ -46,7 +46,7 @@ def note(text):
 
 # ---- the board's figures, each with where it comes from
 R = R_MOTOR + 0.0027 + 0.0005           # ohm in series with each winding: the motor, one MOSFET, the shunt (lesson 15)
-C_BUS = 12 * 100e-6 + 18 * 2.2e-6       # F: the bulk capacitors and the ceramics on the bus (board/dual/circuit.py)
+C_BUS = 14 * 100e-6 + 24 * 1.5e-6 + 2 * 100e-9       # F: the bulk capacitors and the ceramics on the bus (board/dual/circuit.py)
 V_OV = 3.3 * 23.7 / 33.7 * (41.2 + 41.2 + 3.3) / 3.3      # V: the over-voltage trip, 60.3 V (lesson 15)
 TAU_OV = (82.4e3 * 3.3e3 / 85.7e3) * 100e-9               # s: the bus reading's filter, 3.17 kohm and 100 nF: 0.32 ms
 I_TRIP = 80.0                           # A: the overcurrent comparators
@@ -55,7 +55,7 @@ DEAD = 15 / 1800
 # What is on the bus and what each stands. ABSOLUTE maximum unless said.
 RATINGS = [
     (80.0, "the gate driver's supply pin VM (DRV8353, SLVSDY6A p10: 80 V absolute maximum)"),
-    (80.0, "the twelve bulk capacitors (100 uF 80 V EEHZS1K101UP: the value in circuit.py; its datasheet is NOT in docs/datasheets, so the 80 V is UNVERIFIED and no surge figure is known)"),
+    (80.0, "the fourteen bulk capacitors (100 uF 80 V B40910A0107M100: TDK B40910 p9, no surge credit)"),
     (100.0, "the MOSFETs (IPB027N10N5, Rev. 2.4 p4: 100 V breakdown at least)"),
     (100.0, "the 12 V regulator's input (LM5164, SNVSAU4D p4: 100 V absolute maximum)"),
     (100.0, "the bus ceramics (100 V: the value in circuit.py)"),

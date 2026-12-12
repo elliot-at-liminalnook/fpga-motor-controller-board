@@ -10,16 +10,14 @@ for two bridges on one bus". This script re-works it. What is new on this board:
   - the FPGA centres the three voltages ("min-max injection", fpga/dual/rtl/foc_core2.v), which lesson 09 left out;
   - dead time, 15 clocks of 36 MHz = 417 ns, which lesson 09 left out;
   - more current: lesson 15 holds 76 A in each channel (trip at 80 A);
-  - a thicker battery lead (6 mm2) with a fuse in it.
+  - a battery lead (16 mm2) with a fuse in it.
 
 Every count and value that circuit.py or the FPGA's code holds is read from them when this runs. Every simulated
 figure is printed beside a figure worked out another way, with its tolerance. Exit code 1 if a pair disagrees by
 more than its tolerance or a must-pass limit is broken.
 
-NOT RE-READ HERE: the Panasonic catalogue. Its address (industrial.panasonic.com/cdbs/www-data/pdf/RDD0000/
-DMD0000COL92.pdf) timed out three times on 2026-12-10, and no copy is in docs/datasheets. The capacitor's figures
-below are the ones lesson 09 cites from it (ZSU series, pages 41 to 42, read 2026-11-25). They are UNVERIFIED in
-this run. The ceramic's figures are lesson 09's too (KEMET part sheet, read by eye).
+TDK B40910 (Jan 2025) pp5, 9, 100 uF, 80 V, vibration version.
+No guarantee of current sharing or ripple derating at the PWM frequencies.
 """
 import pathlib
 import re
@@ -42,13 +40,15 @@ PI = np.pi
 # --- Read from the circuit and the FPGA's code ------------------------------------------------------------------
 ON_BUS = [(g, value, lib, note) for g, _, lib, value, _, nets, _, note in circuit.PARTS
           if lib.startswith("Device:C") and set(nets.values()) == {"VBUS", "GND"}]
-BULK = [p for p in ON_BUS if p[2] == "Device:C_Polarized"]
+# Leave the two local driver cans out of the sharing budget.
+LOCAL = [p for p in ON_BUS if p[3]=="CVM2"]
+BULK = [p for p in ON_BUS if p[2] == "Device:C_Polarized" and p not in LOCAL]
 CER = [p for p in ON_BUS if "close to half-bridge" in p[3]]
 OTHER = [p for p in ON_BUS if p not in BULK and p not in CER]
 N_CH = len(circuit.CHANNELS)
 N_BULK = len(BULK) // N_CH                     # for each bridge
 N_CER = len(CER) // N_CH
-BULK_VALUE = BULK[0][1]                        # "100u 80V EEHZS1K101UP"
+BULK_VALUE = BULK[0][1]                        # "100u 80V B40910A0107M100"
 assert all(p[1] == BULK_VALUE for p in BULK) and all(p[1] == CER[0][1] for p in CER)
 C_HYB = float(re.match(r"([\d.]+)u", BULK_VALUE).group(1)) * 1e-6
 V_HYB = float(re.search(r"(\d+)V", BULK_VALUE).group(1))
@@ -56,7 +56,7 @@ C_CER_LABEL = float(re.match(r"([\d.]+)u", CER[0][1]).group(1)) * 1e-6
 VBUS = circuit.ENTRY["battery_V"]              # 50.4 V, 12 cells full
 V_TRIP = circuit.ENTRY["bus_trip_V"]           # 60.3 V
 R_BATTERY = circuit.ENTRY["battery_ohm"]       # 0.05 ohm, battery and lead (lesson 15's full battery)
-R_FUSE = 0.29e-3                               # ohm cold: circuit.py's comment on the fuse (Bel 0ACH, "FUSE p2")
+R_FUSE = circuit.ENTRY["fuse_model_ohm"]      # external battery fuse, loss equivalent
 
 _top = (ROOT / "fpga/dual/rtl/dual_top.v").read_text()
 HALF = int(re.search(r"parameter HALF = (\d+)", _top).group(1))
@@ -71,27 +71,27 @@ I_HELD, I_TRIP = 76.0, 80.0                    # A                              
 I_BACK = 25.8                                  # A returned to the battery by one channel braking at 60 A  [same]
 L_MOTOR = 16e-6                                # H, D5065                         [sim/15_limits/run.py]
 
-# --- Capacitor figures: lesson 09's, not re-read (see the top) ------------------------------------------------------
-ESR_HYB = 0.015      # ohm at 100 kHz, 20 C. Used at every frequency: assumed
-RATING_HYB = 3.5     # A rms at 100 kHz, 125 C
-FACTOR_HYB = 0.85    # maker's factor for 20 to 30 kHz (lesson 09: also 0.85 at 40 kHz)
+# TDK B40910 p9. Frequency, temperature and aging require bench confirmation.
+ESR_HYB = 0.022      # ohm maximum at 100 kHz, 20 C, assumed at other frequencies
+RATING_HYB = 3.2     # A RMS at 100 kHz, 125 C
+FACTOR_HYB = 0.80    # engineering allowance for the PWM spectrum, no manufacturer guarantee
 ESL_BULK = 5e-9      # H per can: assumed
 L_TRACE = 10e-9      # H, copper between a bridge's cans and its half-bridges: assumed, as lesson 09
 HEAT_CAP_CAN = 2.0   # J/K for one can: assumed
-C_CER = 1.0e-6       # F left of 2.2 uF at 50 V: read by eye in lesson 09
+C_CER = .65e-6       # F per 1.5 uF open-mode ceramic, provisional DC bias allowance
 ESR_CER = 0.035      # ohm near 20 kHz: read by eye in lesson 09
 ESL_CER = 1e-9       # H: assumed
 
 # --- Copper and lead: ASSUMED. Nothing is measured; the layout (board/dual/layout.py) is not finished ---------------
 # The battery joins the bus between the two bridges (layout.py: "The battery comes in at the middle of the top edge").
 # Bus copper from one bridge's cans to the other's: a plane over a ground plane. Hand formula for two flat sheets:
-# mu0 x gap x length / width. Length 88 mm (centre of one row of cans to the other: six cans at 10.9 mm and a 22 mm
-# seam, layout.py), width 28 mm (its battery plane, y 50 to 78.5), gap 1.1 mm (the core of an ordinary 1.6 mm
-# four-layer board: NOT stated anywhere in the project).
-L_LINK = 4e-7 * PI * 1.1e-3 * 88e-3 / 28e-3
-R_LINK = 1.7e-8 * 88e-3 / (28e-3 * 35e-6)      # ohm, 1 oz copper (layout.py STACK, In2), cold
-# Battery lead: twin 6 mm2 wire (circuit.py: pads "for a 6 mm2 wire"), 0.3 m long as lesson 09, 8 mm between centres.
-LEAD_LEN, LEAD_GAP, LEAD_RADIUS = 0.30, 8e-3, np.sqrt(6e-6 / PI)
+# mu0 x gap x length / width. Length 106 mm between tiles,
+# width 28 mm between capacitor rows, 0.99 mm core per manufacturing.py
+
+L_LINK = 4e-7 * PI * .99e-3 * 106e-3 / 28e-3
+R_LINK = 1.7e-8 * 106e-3 / (28e-3 * 35e-6)      # ohm, 1 oz copper (layout.py STACK, In2), cold
+# Battery lead: 1 m loop per BATTERY.md. 10 mm centre spacing assumed.
+LEAD_LEN, LEAD_GAP, LEAD_RADIUS = 0.50, 10e-3, np.sqrt(16e-6 / PI)
 L_LEAD = 4e-7 * (np.log(LEAD_GAP / LEAD_RADIUS) + 0.25) * LEAD_LEN
 R_SUPPLY = R_BATTERY + R_FUSE
 
@@ -203,9 +203,9 @@ print(f"   also across the bus, left out of the sums (they are behind more coppe
       + ", ".join(sorted({f"{sum(q[1] == p[1] for q in OTHER)} x {p[1]}" for p in OTHER})))
 print(f"   battery {VBUS} V, {R_BATTERY} ohm; trip {V_TRIP} V. From fpga/dual/rtl/dual_top.v: HALF {HALF}, DEAD {DEAD} "
       f"-> {FSW / 1e3:.0f} kHz, dead time {T_DEAD * 1e9:.0f} ns")
-ok = abs(len(BULK) * C_HYB - circuit.ENTRY["bus_F"]) < 1e-9 and N_BULK == circuit.BULK_CAPS
+ok = abs((len(BULK)+len(LOCAL)) * C_HYB - circuit.ENTRY["bus_F"]) < 1e-9 and N_BULK == circuit.BULK_CAPS
 results.append(ok)
-print(f"{'PASS' if ok else 'FAIL'}  the parts drawn add up to circuit.py's own bus figure: {len(BULK) * C_HYB * 1e6:.0f} uF against {circuit.ENTRY['bus_F'] * 1e6:.0f} uF")
+print(f"{'PASS' if ok else 'FAIL'}  the parts drawn add up to circuit.py's own bus figure: {(len(BULK)+len(LOCAL)) * C_HYB * 1e6:.0f} uF against {circuit.ENTRY['bus_F'] * 1e6:.0f} uF")
 
 print("\n1. Ripple current into the bus capacitors")
 print("   one bridge, with the FPGA's centred PWM (lesson 09 had plain sine waves):")
@@ -316,7 +316,7 @@ print("   the hand side at one frequency by series and parallel sums, the simula
 print("   share of the ripple's power near each multiple of 20 kHz: "
       + ", ".join(f"{k}x {(b / wave[I_CONT].std()) ** 2:.0%}" for k, b in enumerate(bands[:4], 1))
       + f". The hand method puts it all at {F_TONE / 1e3:.0f} kHz.")
-print(f"   ASSUMED: battery lead {LEAD_LEN * 100:.0f} cm of twin 6 mm2 wire, {L_LEAD * 1e9:.0f} nH by formula; battery, lead and fuse {R_SUPPLY * 1e3:.1f} mOhm;")
+print(f"   ASSUMED: battery lead {LEAD_LEN * 100:.0f} cm of twin 16 mm2 wire, {L_LEAD * 1e9:.0f} nH by formula; battery, lead and fuse {R_SUPPLY * 1e3:.1f} mOhm;")
 print(f"   bus copper between the two rows of cans {L_LINK * 1e9:.1f} nH and {R_LINK * 1e3:.1f} mOhm by formula; cans to their half-bridges {L_TRACE * 1e9:.0f} nH")
 
 zero = np.zeros(N)
@@ -384,7 +384,7 @@ check("3c. the loop of lead and all cans: where its impedance is least", peak_be
       f_res(L_LEAD, N_CH * c_bank) / 1e3, 0.05, "kHz")
 
 # --- 4. Heating of the cans against the rating ------------------------------------------------------------------------
-print("\n4. Current in each can against the maker's ripple rating (figures as lesson 09 cites them; not re-read)")
+print("\n4. Current in each can against the provisional ripple allowance (TDK B40910 p9, frequency factor assumed)")
 LIMIT = RATING_HYB * FACTOR_HYB
 print(f"   {RATING_HYB} A at 100 kHz and 125 C, times {FACTOR_HYB} for 20 to 40 kHz = {LIMIT:.2f} A each, all day")
 
@@ -465,7 +465,7 @@ ax1.legend(fontsize=8)
 amps = np.linspace(0, I_TRIP, 50)
 ax2.plot(amps, amps * p30 / I_CONT, label="counters together, motors at the same angle (as the FPGA is)")
 ax2.plot(amps, amps * worst_apart, label="counters a quarter period apart, worst angle (not made)")
-ax2.axhline(LIMIT, color="red", ls="--", lw=1, label=f"all-day rating, {LIMIT:.2f} A (not re-read)")
+ax2.axhline(LIMIT, color="red", ls="--", lw=1, label=f"provisional budget, {LIMIT:.2f} A")
 for i in (I_CONT, I_BURST, I_HELD):
     ax2.axvline(i, color="gray", lw=0.5, ls=":")
 ax2.set(xlabel="phase current in BOTH bridges, A peak (dotted: 30, 60, 76 A)", ylabel="current in each can, A rms",

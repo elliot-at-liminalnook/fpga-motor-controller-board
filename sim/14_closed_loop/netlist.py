@@ -57,7 +57,7 @@ RIG = {
     "supply_r": 0.05,         # ohm, battery plus lead: assumed, as sim/09_bus_capacitors
     "lead_l": 2.59e-7,        # H: two 2.5 mm2 wires 0.3 m long, 6 mm apart: sim/09's hand formula
     "trace_l": 10e-9,         # H between the bulk capacitors and the bridges: assumed, as sim/09
-    "esr_bulk": 0.015,        # ohm per can, EEHZS1K101 at 100 kHz (sim/09)
+    "esr_bulk": 0.022,        # ohm per can, TDK B40910 p9 at 100 kHz (sim/09)
     "esr_cer": 0.035,         # ohm per 2.2 uF ceramic near 20 kHz (sim/09)
     "rail": 3.3,              # V: the 3.3 V rail, ideal. The supply block is not drawn yet.
     "motor_r": 0.039, "motor_l": 16e-6,      # ohm, H, phase to neutral: ODrive D5065 (docs/system-map.md)
@@ -218,10 +218,10 @@ def build():
     if not (abs(watchdog_rc.get("R", 0) - 10e3) < 1 and abs(watchdog_rc.get("C", 0) - 100e-9) < 1e-12):
         raise SystemExit(f"the watchdog's resistor and capacitor are {watchdog_rc}: its time is only known for 10 kohm and 100 nF")
     # ---- the bus capacitors, lumped, and the rig
-    n22 = sum(1 for c in ceramics if abs(c - 2.2e-6) < 1e-12)
+    n_large = sum(1 for c in ceramics if c > 1e-6)
     rig = [
         f'b.V("rail", "+3V3", "GND", {RIG["rail"]!r});',
-        f'b.Cesr("ceramics", "VBUS", "GND", {sum(ceramics)!r}, {RIG["esr_cer"] / n22!r});',
+        f'b.Cesr("ceramics", "VBUS", "GND", {sum(ceramics)!r}, {RIG["esr_cer"] / n_large!r});',
         f'b.L("trace", "VBUS", "VBUS_BULK", {RIG["trace_l"]!r});',
         f'b.Cesr("bulk", "VBUS_BULK", "GND", {bulk * 100e-6!r}, {RIG["esr_bulk"] / bulk!r});',
         f'b.V("battery", "BATT", "GND", {RIG["battery"]!r});',

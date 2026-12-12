@@ -47,8 +47,7 @@ Documents (PDF pages; the files are in docs/datasheets):
   CMP = TI LM339LV, SNOSDA4D: p8 input offset 3 mV at most over temperature; p9 delay 600 ns typical
   BK3 = TI TLV62569, SLVSDG1C: p4 feedback voltage 0.588 to 0.612 V (it sets the 3.3 V rail the trip level hangs on)
   AMP = TI INA240: its inputs follow the motor wires; 80 V is the top of its recommended range (p4: common-mode input -4 to 80 V)
-  CAP = Panasonic ZSU sheet (panasonic_zsu.pdf): p2 EEHZS1K101UP is rated 80 V; p1 surge voltage 1.25 x rated, but only
-        at 15 to 35 C. No figure is given outside that range, so the limit here stays 80 V.
+  CAP = TDK B40910 p9, 80 V, 100 uF, 22 mohm. No surge credit.
   Delays and the MOSFET diode's model are sim/14_closed_loop/netlist.py's figures (PART), with its pages.
 
 Resistor tolerances are read from each value string in circuit.py ("41.2k 0.1%", "453k 1%"). A resistor whose value

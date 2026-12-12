@@ -39,10 +39,7 @@ Documents (PDF pages; files in docs/datasheets):
   CMP = TI LM339LV, SNOSDA4D: 600 ns typical delay (p9); input offset 3 mV at most over temperature (p8)
   BK3 = TI TLV62569, SLVSDG1C: feedback voltage 0.588 to 0.612 V (p4): the 3.3 V rail the trip level hangs on
   L15 = ../15_limits/README.md: the simulated speeds (11,080 rpm at 60 A, 12,900 rpm top speed, full battery)
-  L09 = ../09_bus_capacitors: the bulk capacitor's 15 mohm, from Panasonic's catalogue (pages 41-42)
-CAP  = Panasonic ZSU sheet (docs/datasheets/panasonic_zsu.pdf): p2, EEHZS1K101UP is 80 V, 100 uF, 15 mohm, G16;
-        p1, surge voltage 1.25 x rated (100 V), only at 15 to 35 C. No rating is given outside that range, so the
-        margins here are counted against 80 V, not 100 V.
+  CAP = TDK B40910 p9, 80 V, 100 uF, 22 mohm. No surge credit.
 
 NOT COVERED: see DUAL.md. Shortly: the speed is held fixed (a real motor slows, so less comes back as time goes on);
 no switching ripple; the FPGA's own limits (registers 31 and 32) are not in the model; one motor (the D5065 of
@@ -186,7 +183,7 @@ assert all("80V" in p[3] for p in BULK) and all("SMBJ58A" in p[3] for p in TVS),
 V_WORK, V_ABS = 75.0, 80.0                             # DRV p11, p10. 80 V is also the bulk capacitors' rating (circuit.py)
 V_FET = 100.0                                          # FET p4
 R_FET, VF_DIODE, I_VF = 2.7e-3, 0.92, 100.0            # FET p1, p5
-ESR_CAN = 0.015                                        # L09: ohm at 100 kHz, each can
+ESR_CAN = 0.022                                        # L09: ohm at 100 kHz, each can
 TVS_EARLY, TVS_LATE, TVS_CLAMP, TVS_AMPS = 64.4, 71.2, 93.6, 6.4     # TVS p2, row SMBJ58A
 TVS_OHMS = (TVS_CLAMP - TVS_LATE) / TVS_AMPS           # the slope of the straight line through the two datasheet points
 TVS_W_1MS, TVS_SLOPE = 600.0, -0.46                    # TVS p1; figure 1 p4 READ BY EYE: 40 kW at 0.1 us down to 0.2 kW at 10 ms
@@ -361,7 +358,7 @@ ports = {p[3]:p[5]["1"] for p in BRAKE_PARTS if p[7].startswith("brake resistor 
 report(ports == {"BRAKE A +":"VBUS", "BRAKE A -":"DUMP_SW_A", "BRAKE B +":"VBUS", "BRAKE B -":"DUMP_SW_B"}
        and all(any(p[7] == f"brake {b} switch" and p[5]["2"]==f"DUMP_SW_{b}" for p in BRAKE_PARTS) for b in "AB"),
        "two brake ports and switches present. Fault injection disconnects both external resistors, see lesson 25 for intact loads")
-report(N_BULK == 12 and len(TVS) == 1 and len(OV_WATCHES) == N_CH and all(OV[ch]["net"] == f"M{ch}_OV_SENSE" for ch in circuit.CHANNELS),
+report(N_BULK == 14 and len(TVS) == 1 and len(OV_WATCHES) == N_CH and all(OV[ch]["net"] == f"M{ch}_OV_SENSE" for ch in circuit.CHANNELS),
        f"on the bus: {N_BULK} bulk capacitors, {C_BUS * 1e6:.0f} uF together, rated 80 V; {N_FET} MOSFETs rated {V_FET:.0f} V; one surge diode (SMBJ58A); "
        f"{len(OV_WATCHES)} over-voltage comparators, one in each channel, alike, each on a divider of its own ({', '.join(OV[ch]['net'] for ch in circuit.CHANNELS if OV[ch])}) "
        f"and each stopping its OWN bridge only")

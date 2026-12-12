@@ -495,7 +495,7 @@ class Dual(chan.Layout):
             x = x0 + u
             caps = [ref for ref, (g, note, _) in self.notes.items() if g == power and note == f"close to half-bridge {p}, motor {n}"]
             for i, ref in enumerate(caps):
-                self.put_with(ref, x - 2.6 + 5.2 * i, Y_CAP, "GND", "bottom", (90, 270))
+                self.put_with(ref, x + (i - 1)*3.92, Y_CAP, "GND", "bottom", (90, 270))
             self.put_with(r(power, f"high side {p}, motor {n}"), x, Y_HIGH, "VBUS", "bottom", (90, 270))
             self.put_with(r(power, f"low side {p}, motor {n}"), x, Y_LOW, m(f"PH_{p}"), "bottom", (90, 270))
             for kind,offset,y in (("high", 0., 42.5), ("low", 1.65, 23.05)):
@@ -517,7 +517,7 @@ class Dual(chan.Layout):
         self.put(r(sense, f"beside motor {n}'s MOSFETs"), x0 + 12.5, Y_LOW - 11.0, 90)
         # Two independent taps on the edge of the inner bus plane. R34.2 used to be
         # boxed between the B and C shunts. Now both low sides exit toward logic.
-        for g, name, u in [(sense, "bus voltage", 26.0), (trip, "over-voltage", 46.0)]:
+        for g, name, u in [(sense, "bus voltage", 23.0), (trip, "over-voltage", 46.0)]:
             self.put(r(g, name + " divider, upper 1"), x0 + u, 81.4, 270)
             self.put(r(g, name + " divider, upper 2"), x0 + u, 85.1, 270)
         self.put(r(trip, "over-voltage divider, upper 3"), x0+46.0, 88.8, 270)
@@ -528,7 +528,7 @@ class Dual(chan.Layout):
         for name, (ox, oy, angle) in {
             "CVGLS": (-5.655, -5.25, 180), "CSW, charge pump": (-5.30, -2.38, 90),
             "CVM1": (-7.28, -1.55, 90), "CVCP": (-5.968, 1.755, 90),
-            "CVM2": (-11.8, -3.5, 0), "CDVDD": (2.65, -7.3, 90),
+            "CVM2": (-8.65, -14.70, 90), "CDVDD": (2.65, -7.3, 90),
             "CVCC": (-2.35, -5.7, 90), "CIN": (0.15, -8.0, 90),
             "CVREF": (5.0, 3.025, 270),
         }.items():
@@ -688,13 +688,22 @@ class Dual(chan.Layout):
         # 5 V under it: the coil at the right, the chip and its parts at the left
         self.put(r("5 V regulator inductor"), 16.6, 14.2, 0)
         self.pack_in(self.chips_first(by("5 V")), 0.8, 10.5, 11.8, 20.4, "the 5 V regulator's parts", gap=0.25)
-        # 12 V: the coil (12.7 mm square since 2026-12-10, its courtyard 13.3 by 14.6: x 8.0 to 21.2, y 20.7 to 35.3),
-        # the chip under it with its two input capacitors at its VIN pin (decoupling()), its small parts (boot capacitor,
-        # timing and feedback resistors) in the rows right under the chip, and its large output capacitors left of the coil.
-        # The pin review of 2026-12-10 found the small parts 15 to 21 mm from the chip; they are now within about 10 mm,
-        # NOT at its pins: placing each against its pin by hand is still to do.
+        # LM5164. Pair two rows of input capacitors with VIN, with
+        # the supply pads facing each other. Boot and feedback parts
+        # sit just outside the pins, clear of the high-voltage switch.
         self.put(r("12 V regulator inductor"), 14.6, 28.0, 90)
         self.put(r("12 V regulator"), 15.0, 40.0, 0)
+        for i,x in enumerate((9.41,6.02),3):
+            self.put(r(f"12 V regulator input, {i} of 4"),x,43.3,270)
+        for name,x,y,angle in [
+            ("regulator boot capacitor",20.25,38.72,90),
+            ("regulator on-time",12.45,44.85,270),
+            ("feedback, upper",15.5,44.85,90),
+            ("feedback, lower",17.4,44.85,270),
+            ("ripple injection, coupling",19.3,44.85,90),
+            ("ripple injection, resistor",21.3,42.,270),
+            ("ripple injection, capacitor",21.3,45.5,270)]:
+            self.put(r("12 V "+name),x,y,angle)
         twelve = by("12 V")
         large = [ref for ref in twelve if ref not in self.pairs and len([q for q in self.parts[ref]["pads"] if q]) <= 2 and ref.startswith("C") and farads(self.notes[ref][2]) >= 4e-6]
         self.pack_in([ref for ref in twelve if ref not in large], 0.8, 43.4, 21.4, 49.7, "the 12 V regulator's small parts", upright=True, gap=0.3)
@@ -792,7 +801,7 @@ class Dual(chan.Layout):
             return [(x0 + 0.5, 13.7), (x0 + 37.5, 13.7), (x0 + 37.5, 3.6), (x0 + 84.0 + du, 3.6), (x0 + 84.0 + du, 22.5 + dv), (x0 + 77.0 + du, 22.5 + dv),
                     (x0 + 77.0 + du, 29.0 + dv), (x0 + 70.0 + du, 29.0 + dv), (x0 + 70.0 + du, 36.0 + dv), (x0 + 58.0 + du, 36.0 + dv), (x0 + 58.0 + du, 47.0)]
         top = 47.0
-        return ([(9.0, top), (TILE_X[1] + 0.5, top)] + upper(TILE_X[1]) + [(SEAM_X + 1.0, top), (SEAM_X + 1.0, 19.9), (TILE_X[2] + 0.5, 19.9)]
+        return ([(9.0, top), (9.0, 44.), (4., 44.), (4., 38.), (11.,38.), (11.,top), (TILE_X[1] + 0.5, top)] + upper(TILE_X[1]) + [(SEAM_X + 1.0, top), (SEAM_X + 1.0, 19.9), (TILE_X[2] + 0.5, 19.9)]
                 + upper(TILE_X[2]) + [(BRAKE_X, top), (BRAKE_X, 1.0), (W-1., 1.0), (W-1., VBUS_PLANE_BOTTOM), (9.0, VBUS_PLANE_BOTTOM)])
 
     @staticmethod
@@ -855,7 +864,7 @@ class Dual(chan.Layout):
             self.via_grid(m(f"PH_{p}"), x, PH_VIAS)
             self.via_grid(m(f"MOT_{p}"), x, MOT_VIAS)
 
-    def bulk_vias_upright(self, ref, across=1.95, along=0.8):
+    def bulk_vias_upright(self, ref, across=2.35, along=1.6):
         """Four vias for each pad of an upright bulk capacitor down to its plane (+ on In2, - on In1): two left of the
         pad and two right, each joined to it by a short 0.6 mm track (../channel/layout.py's bulk_vias, turned)."""
         for pad in self.placed[ref].Pads():
@@ -932,6 +941,17 @@ class Dual(chan.Layout):
         for y in range(26, 50, 3):
             for dx in range(3, 34, 5):
                 self.field_via("VBUS", sx + dx, float(y))
+        u = self.r("supply","12 V regulator")
+        boot = self.r("supply","12 V regulator boot capacitor")
+        for q,i,net in [("7","1","BK12_BST"),("8","2","BK12_SW")]:
+            self.track(net,[self.pad_xy(u,q),self.pad_xy(boot,i)],.35)
+        for i in (1,2):
+            a = self.pad_xy(self.r("supply",f"12 V regulator input, {i} of 4"),"1")
+            b = self.pad_xy(self.r("supply",f"12 V regulator input, {i+2} of 4"),"1")
+            self.track("VBUS",[a,b],.8)
+            self.via("VBUS",a[0],40.6)
+            if i==1:
+                self.track("VBUS",[a,self.pad_xy(u,"2"),self.pad_xy(u,"3"),(a[0],40.635)],.35)
         # the 12 V regulator's exposed pad: four vias under it to the ground plane, its way to lose heat (footprint
         # review, 2026-12-10). COST: open vias in a soldered pad draw solder down; a maker's "filled" or "tented" vias cure it.
         ep = max((p for p in self.placed[self.r("supply", "12 V regulator")].Pads() if p.GetNetname() == "GND"),
@@ -962,6 +982,7 @@ class Dual(chan.Layout):
             self.track(net, [self.pad_xy(ref, str(pad)), at(x, y)], 0.3)
             self.via(net, *at(x, y))
 
+        self.bulk_vias_upright(self.r(drv,"CVM2"))
         # Pins 5 and 7 of the enable AND pair are one short local
         # feedback connection. Leave pin 6 open on the outside for SYS_OK.
         logic = self.r(f"trip{n}", f"enable gates, motor {n}")
@@ -996,7 +1017,7 @@ class Dual(chan.Layout):
             connect(self.r(drv, cap), 2, x, y)
         connect(self.r(drv, "CVM1"), 1, -8.75, -0.6)
         connect(self.r(drv, "CIN"), 1, 0.15, -7.95)
-        for g, name, u in [(f"sense{n}", "bus voltage", 26.0), (f"trip{n}", "over-voltage", 46.0)]:
+        for g, name, u in [(f"sense{n}", "bus voltage", 23.0), (f"trip{n}", "over-voltage", 46.0)]:
             a = self.r(g, name + " divider, upper 1")
             b = self.r(g, name + " divider, upper 2")
             connect(a, 1, u + 0.5 - DRIVER_U, 78.25 - DRIVER_V)
@@ -1180,6 +1201,9 @@ def main():
     layout.text("+", SEAM_X + BATT_P[0] - 7.9, BATT_P[1], 2.6)
     layout.text("-", SEAM_X + BATT_N[0] + 7.9, BATT_N[1], 2.6)
     for ref, (_, note, _) in layout.notes.items():
+        if note=="CVM2":
+            px,py=layout.pad_xy(ref,"1")
+            layout.text("+",px-3.6,py+2.7,1.3)
         if note.startswith("bulk capacitor"):
             px, py = boardlib.xy(next(p for p in layout.placed[ref].Pads() if p.GetNetname() == "VBUS").GetPosition())
             layout.text("+", px + 2.6, Y_BULK - 6.0, 1.3)

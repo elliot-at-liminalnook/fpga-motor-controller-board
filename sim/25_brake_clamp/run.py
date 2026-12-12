@@ -69,7 +69,7 @@ check(peak_r<85 and abs(55**2/.9-3361.111)<1, 'per branch 55² / 0.9 = 3361 W. 6
 # reference as sim/21_faults. No TVS. 1 mF-class bulk alone in the model.
 cases={}
 def add(name, **kw):
-    data=dict(speed=19040,seconds=.01,step=1e-7,flux=1.,charge=0.,initial=0.,cap=1.2e-3,esr=.015/12,
+    data=dict(speed=19040,seconds=.01,step=1e-7,flux=1.,charge=0.,initial=0.,cap=1.4e-3,esr=.022/14,
               upper=55.415,lower=53.429,r=.9,l=1e-6,delay=3e-6,angle=0.,offset=0.,good=2,driven=1)
     data.update(kw)
     cases[name]=data
@@ -89,18 +89,18 @@ add('nominal limit',speed=15660,good=0)
 add('no chopper fault',speed=15660,good=0,flux=1.06,initial=60)
 # 50% extra ESR, 3 us assumed propagation delay, power path R and C bounds.
 for speed,good,c,r,field,angle,offset in itertools.product([15660,19040],[0,1,2],[.8,1.2],[.855,.945],[1,1.06],[0.,math.pi/6],[0.,math.pi/6]):
-    add(f'corner{len(cases)}',speed=speed,good=good,cap=.0012*c,esr=.001875,r=r,flux=field,
+    add(f'corner{len(cases)}',speed=speed,good=good,cap=.0014*c,esr=.00275,r=r,flux=field,
         angle=angle,offset=offset,initial=60,upper=max(on),lower=max(off),seconds=.004)
 for ohms in [.9, .91, 1., 1.2]:
     for c,angle,offset in itertools.product([.8,1.2],[0.,math.pi/6],[0.,math.pi/6]):
-        add(f'trial{len(cases)}',speed=19040,good=1,cap=.0012*c,esr=.001875,r=ohms*1.05,flux=1.06,
+        add(f'trial{len(cases)}',speed=19040,good=1,cap=.0014*c,esr=.00275,r=ohms*1.05,flux=1.06,
             angle=angle,offset=offset,initial=60,upper=max(on),lower=max(off),seconds=.004)
 for current,good,cap,r,delay in itertools.product([73.,110.],[0,1,2],[.8,1.2],[.855,.945],[3e-6,6e-6]):
-    add(f'active{len(cases)}',charge=current,good=good,cap=.0012*cap,esr=.001875,r=r,
+    add(f'active{len(cases)}',charge=current,good=good,cap=.0014*cap,esr=.00275,r=r,
         upper=max(on),lower=max(off),seconds=.004,delay=delay)
 for induct,source in itertools.product([.1,1,5,20,100],[0.,110.]):
     add(f'line{len(cases)}',l=induct*1e-6,charge=source,upper=max(on),lower=max(off),
-        cap=.96e-3,esr=.001875,r=.945,initial=60,flux=1.06,delay=6e-6)
+        cap=1.12e-3,esr=.00275,r=.945,initial=60,flux=1.06,delay=6e-6)
 with tempfile.TemporaryDirectory() as td:
     exe = str(Path(td)/'clamp')
     subprocess.run(['g++','-std=c++17','-O3','-Wall','-Wextra','-Werror',str(here/'clamp.cpp'),'-o',exe],check=True)

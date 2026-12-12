@@ -19,11 +19,11 @@ for the place they sit in.
 
 ## What to take away
 
-1. **Parts for one board cost about $272** at one board, $256 at ten,
-   $223 at a hundred. The FPGA module is $25.53 of each.
-2. **Important prices are uncertain.** $36 is a guess (the twelve bulk
-   capacitors: no seller found) and $31 comes from search summaries, not
-   from a seller's page.
+1. **Use the quantity table below** for the current component estimate.
+   It includes the FPGA module at an unconfirmed $25.53.
+2. **Stock is uncertain.** The indexed listing for the specified TDK
+   capacitor covered a single prototype, with two pieces to spare.
+   Verify price, quantity, suffix and lead time before committing.
 3. **No rating failures since 42.** The two 1 µF 16 V capacitors on the
    gate driver's VGLS pin are 25 V, the DVDD ones 10 V, and the CAN end
    resistor is a 1206.
@@ -44,9 +44,9 @@ is separate. No vendor has quoted or approved the assembly.
 
 | Boards | Parts without the module | The module | All parts, one board | The whole run |
 |---:|---:|---:|---:|---:|
-| 1 | $248.73 | $25.53 | **$274.26** | $274.26 |
-| 10 | $231.30 | $25.53 | **$256.83** | $2,568.34 |
-| 100 | $198.32 | $25.53 | **$223.85** | $22,384.57 |
+| 1 | $246.58 | $25.53 | **$272.11** | $272.11 |
+| 10 | $215.12 | $25.53 | **$240.65** | $2,406.52 |
+| 100 | $178.88 | $25.53 | **$204.41** | $20,441.16 |
 
 How the price at each quantity is taken: the seller's price break for
 (parts per board × boards). For one board the sellers' smallest orders
@@ -57,22 +57,22 @@ add $54.87 of left-over parts (66 lines). That is not in the totals.
 | Kind | Share of one board | What it is |
 |---|---:|---|
 | lcsc | $149.43 | Read from LCSC's own pages by `tools/price` on 2026-11-29, 11-30 and 12-06. **Dated: not read again.** The scripts need Selenium and geckodriver, which this machine does not have since the move to Arch. |
-| stand-in | $17.28 | The same file, but one typical part priced for every value of its kind (one 0603 resistor for all resistors, and so on). |
+| stand-in | $5.24 | The same file, but one typical part priced for every value of its kind (one 0603 resistor for all resistors, and so on). |
 | distributor | $40.69 | Three brake ICs (DigiKey index) and six [Würth 74650195 terminals](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D), 409 listed on 2026-12-11. |
-| snippet | $30.56 | A web search's summary of a seller's page, 2026-12-10. The page itself could not be read. Check by eye before ordering. |
-| guess | $36.30 | No price found. A placeholder (the bulk capacitors, the pin headers and the shorting link). |
+| snippet | $76.44 | A web search's summary of a seller's page, 2026-12-10 to 12. The page itself could not be read. Check by eye before ordering. |
+| guess | $0.30 | No price found. A placeholder (the pin headers and the shorting link). |
 
 ### The ten dearest lines (one board)
 
 | Line $ | Quantity | Each | Part | Price kind | Stock as read |
 |---:|---:|---:|---|---|---|
 | 65.33 | 16 | 4.0834 | IPB027N10N5ATMA1 (the MOSFETs) | lcsc | 2,000 |
-| 36.00 | 12 | 3.00 | EEHZS1K101UP (bulk capacitors) | **guess** | no seller found |
+| 29.47 | 14 | 2.105 | [B40910A0107M100](https://www.digikey.com/en/products/detail/tdk/B40910A0107M100/26860487) | snippet | 16 |
 | 27.90 | 6 | 4.65 | 74650195 M5 battery and brake terminals | distributor | Mouser, 409 |
 | 25.53 | 1 | 25.53 | Sipeed Tang Primer 25K | snippet | retired at SparkFun and Core Electronics |
 | 24.15 | 4 | 6.0387 | ADS7038IRTER (the ADCs) | lcsc | 0 at LCSC; about 5,230 at DigiKey UK (summary) |
 | 19.29 | 6 | 3.2157 | INA240A1PWR (current amplifiers) | lcsc | 6,408 |
-| 13.86 | 18 | 0.7698 | 2.2 µF 100 V X7R 1210 | stand-in (KEMET C1210C225K1RACTU) | 234 |
+| 17.83 | 24 | 0.743 | [C1210J155K1RACAUTO](https://www.digikey.com/en/products/detail/kemet/C1210J155K1RACAUTO/26735354) | snippet | 1,574 |
 | 11.54 | 2 | 5.7718 | DRV8353RSRGZR (gate drivers) | lcsc | 0 |
 | 5.24 | 6 | 0.8725 | CSS2H-2512R-L500F (the shunts) | lcsc | 0 |
 | 4.57 | 1 | 4.5715 | ISO7763DWR (the isolator) | lcsc | 128 |
@@ -174,7 +174,7 @@ must convert with that curve. Priced by Murata's 10 kΩ 0603 (stand-in).
 
 | Part | Problem |
 |---|---|
-| EEHZS1K101UP, 12 on the board | **No seller found** in four searches on 2026-12-10. Lesson 09 read the EEHZS1K101UV row of Panasonic's catalogue; `circuit.py` draws the UP. Neither was found on sale. The 63 V sister part is not a substitute: 63 V is under the 72.4 V needed. |
+| Driver and bridge capacitors | TDK B40910 vibration suffix 100 only. The [100 nF KEMET](https://www.digikey.com/en/products/detail/kemet/C0805J104K1RACAUTO/26735351) showed 10,331 pieces. Verify the three capacitor listings again. |
 | Sipeed Tang Primer 25K | One maker. SparkFun and Core Electronics list it as retired. Sipeed's own shop was not read. $25.53 is a marketplace listing; it was $19 at launch in 2024. |
 | DRV8353RSRGZR | TI only. 0 at LCSC on 2026-11-29. Other sellers not read. |
 | ADS7038IRTER | TI only. 0 at LCSC; a summary of DigiKey UK's page gave about 5,230. |

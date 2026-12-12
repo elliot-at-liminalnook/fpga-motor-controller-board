@@ -1909,3 +1909,34 @@ and the [simulation](../sim/29_trip_diagnostics/run.py).
   bounds 2.4 V and 0.4 V at 3 V, 16 mA. SN74LVC1G14 SCES218AA pp3,
   7 and 11, pin 4 biases on both stages. Resistor values, timing,
   reservoir and ADC code bands are design decisions.
+
+## Rev A bus capacitors 2026-12-12
+
+* [TDK B40910](https://www.tdk-electronics.tdk.com/inf/20/30/db/aec/b40910.pdf),
+  June 2026 p9. Also checked the January 2025 edition
+  [manufacturer PDF mirror](https://datasheet.octopart.com/B40910A5337M000-EPCOS-datasheet-184990867.pdf),
+  local tdk_b40910.pdf. Page 9 lists the 80 V 100 µF entry,
+  22 mΩ maximum ESR at 100 kHz and 20 °C, rated ripple 3.2 A at
+  100 kHz and 125 °C. Suffix 100 selects the vibration version.
+  Page 5 drawing KAL1980-6-E gives 4.4 × 4.7 mm lands, 3.9 mm gap,
+  positive first, with support tabs on the lands and a 0.20 mm paste
+  recommendation. Confirm this print alongside the fine sockets.
+  No approval for the 000 pattern, 93.6 V surge, live insertion,
+  or full rated ripple under the actual PWM spectrum. Keep the vent free.
+  The 0.8 ripple multiplier is an engineering allowance.
+* [KEMET C1012](https://content.kemet.com/datasheets/KEM_C1012_X7R_OPENMODE_SMD.pdf)
+  October 2025, local kemet_c1012_x7r_openmode.pdf. Pages 1, 4, 8,
+  10 and packaging table. J means flexible termination with open-mode
+  construction. K means 10%, 1 selects 100 V, R selects X7R. AUTO is
+  the distribution code. C1210J155K1RACAUTO and C0805J104K1RACAUTO
+  are the only direct ceramic bypasses across VBUS. The larger body's
+  limits are 3.70 × 2.90 × 2.80 mm. Check assembly fit, lot variation
+  and effective capacitance with voltage and temperature applied.
+  Cracking can still cause a short. Require independent battery-side
+  leakage and temperature monitoring. See [battery interface](dual/BATTERY.md).
+* TI DRV8353 SLVSDY6A section 11.1. Use 100 nF at VM and one local
+  100 µF polarized can per driver in addition to the six per bridge.
+  Use three 1.5 µF parts by each half bridge, one at each brake and
+  four at LM5164 VIN. TI LM5164 SNVSAU4D p19 guidance remains open.
+  Confirm effective VIN capacitance and validate the voltage margin
+  with TI before release. 100 V is below twice the maximum bus.

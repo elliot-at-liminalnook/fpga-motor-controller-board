@@ -40,7 +40,10 @@ if failed:
 # Cathode of the TVS on the positive bus. Read every bulk value from source.
 caps = [p for p in circuit.PARTS if p[2] == 'Device:C_Polarized' and set(p[5].values()) == {'VBUS','GND'}]
 cap = sum(float(p[3].split('u')[0])*1e-6 for p in caps)
-check(len(caps)==12 and abs(cap-1.2e-3)<1e-10, '12 x 100 µF nominal')
+check(len(caps)==14 and abs(cap-1.4e-3)<1e-10, '14 x 100 µF nominal')
+ceramics=[p for p in circuit.PARTS if p[2]=="Device:C" and set(p[5].values())=={"VBUS","GND"}]
+max_c=1.2*(cap+sum(float(p[3].split()[0][:-1])*{"n":1e-9,"u":1e-6}[p[3].split()[0][-1]] for p in ceramics))
+check(max_c<.00173, "all counted with 20% upward allowance stay under 1.73 mF")
 # The fuse rated-loss equivalent R is a sensitivity point, not a cold-resistance datum.
 rwire = 1.72e-8 * 1 / (16e-6)     # 1 m loop, stated resistivity model
 rfuse = 15/80**2                    # at rating (Mersen, table p2)
@@ -68,7 +71,7 @@ def record(**kw):
     for k,v in kw.items():
         worst[k]=max(worst[k],float(v))
 
-for vs,rpack,l,c,rp in itertools.product([36.,50.4],[.005,.05],[.1e-6,1e-6],[.8*cap,1.2*cap],[4.7*.95,4.7*1.05]):
+for vs,rpack,l,c,rp in itertools.product([36.,50.4],[.005,.05],[.1e-6,1e-6],[.8*cap,.00173],[4.7*.95,4.7*1.05]):
     r = rpack+rwire+rcontact+rfuse
     direct, surge = charge(t,vs,r,l,c,0.)
     v,i = charge(t,vs,r+rp,l,c,0.)
@@ -81,21 +84,21 @@ for vs,rpack,l,c,rp in itertools.product([36.,50.4],[.005,.05],[.1e-6,1e-6],[.8*
            inrush=i.max(),error=abs(i2t/hand-1),joules=i2t*rp,close=ib.max(),
            slope=max(i.max(),ib.max())/c*1e-6,post=vb.max())
     assert abs(v[-1]-vs)<.01
-print(' 32 corners, 36–50.4 V, 5–50 mΩ, .1–1 µH, ±20% bulk C, ±5% precharge')
+print(' 32 corners, 36–50.4 V, 5–50 mΩ, .1–1 µH, bulk -20% to 1.73 mF incl. ceramics, ±5% precharge')
 check(worst['error']<.001, f'∫i² dt against C V²/(2 R), worst error {worst["error"]:.4%} < 0.1%')
-check(worst['inrush']<=50.4/4.465 and worst['joules']<=1.831,
-      f'precharge {worst["inrush"]:.2f} A ≤ 11.29 A and {worst["joules"]:.3f} J ≤ ½ × 1.44 mF × 50.4²')
+check(worst['inrush']<=50.4/4.465 and worst['joules']<=2.198,
+      f'precharge {worst["inrush"]:.2f} A ≤ 11.29 A and {worst["joules"]:.3f} J ≤ ½ × 1.73 mF × 50.4²')
 check(worst['close']<=.5/(.005+rwire+rcontact+rfuse)+.075 and worst['post']<51 and worst['slope']<2,
       f'at 0.5 V difference {worst["close"]:.2f} A, {worst["post"]:.2f} V, {worst["slope"]:.3f} V/µs')
 check(worst['direct']>60.3 or worst['direct_slope']>2, f'unsafe control, direct plug-in without TVS {worst["direct"]:.1f} V, {worst["direct_slope"]:.2f} V/µs')
-# A healthy unloaded bus completes by 50 ms. A short must time out without main closure.
+# A healthy unloaded bus completes by 60 ms. A short must time out without main closure.
 rmax = 4.935+.05+rwire+rcontact+rfuse
-err = 50.4*math.exp(-.05/(rmax*.00144)) + .075*rmax
+err = 50.4*math.exp(-.06/(rmax*.00173)) + .075*rmax
 fault_j = 50.4**2/4.465*.1
-check(err < .5 and .15*rmax>.5, f'50 ms hand bound {err:.3f} V at 75 mA. Reject 150 mA if voltage fails to converge.')
+check(err < .5 and .15*rmax>.5, f'60 ms hand bound {err:.3f} V at 75 mA. Reject 150 mA if voltage fails to converge.')
 check(56 < fault_j < 57, f'short during precharge at 100 ms timeout requires {fault_j:.1f} J and 569 W pulse capability')
 # Discharge is a separate path. Evaluate charged bus itself as a source.
-check(abs(.5*1.2*cap*50.4**2-1.829)<.002, 'a local short can receive 1.83 J even with the pack already disconnected')
+check(abs(.5*.00173*50.4**2-2.197)<.002, 'a local short can receive 2.20 J even with the pack already disconnected')
 
 # The fuse maker gives an integral at 1000 V, L/R=2 ms. Report the time
 # needed to accumulate the same integral IF a prospective RL short persists.

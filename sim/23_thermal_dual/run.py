@@ -2,7 +2,7 @@
 """Lesson 23: the heat of the whole two-channel board, both channels at once.
 
 Lesson 06 (and its dual.py) follows ONE MOSFET to a frame that is simply taken to be at 50 C. This lesson asks what
-lesson 06 could not: when twelve MOSFETs, six shunts, two gate drivers, three regulators, a fuse and the copper all
+lesson 06 could not: when twelve MOSFETs, six shunts, two gate drivers, three regulators, the clamp control and the copper all
 heat ONE board, where does the heat go, how hot does the board itself get, and what must be bolted to it?
 
 Words. The JUNCTION is the working silicon inside a MOSFET; its temperature is what is limited (175 C by the
@@ -19,7 +19,7 @@ What is in it:
      added), both channels turning. Each MOSFET figure by a formula AND by laying one PWM period out in 1 ns steps
      at 360 angles of a turn (tolerance 0.5 %).
   2. The gate driver's own heat (TI's equations 26 to 28) against its limits; the regulators (lesson 17's sums);
-     the shunts, fuse, copper and bus capacitors.
+     the shunts, copper and bus capacitors.
   3. WITH A HEATSINK: a network of 38 nodes (12 MOSFETs x 3, the sink, the air), stepped through time with numpy,
      against a hand calculation of where it settles (0.1 %), with the on-resistance following temperature (0.5 %).
   4. BARE: the board as a sheet of copper losing heat to still air, solved on a 1 mm grid. The solver is first
@@ -74,22 +74,24 @@ DRV_THETA_JA = 24.7  # C/W junction to air on TI's test board, the same column  
 DRV_TJ_MAX, DRV_WARN_MIN, DRV_SHUT_MIN = 150.0, 130.0, 150.0  # C: operating limit; warning and shutdown, earliest   [p11 TJ; p16 TOTW, TOTSD]
 # ---- Shunt: Bourns CSS2H-2512, REV. 01/26 (docs/datasheets/bourns_css2h-2512.pdf)
 SHUNT_RATED = 6.0  # W for the 0.5 mOhm part, its terminals at 70 C                       [p1, "Power Rating @70 C", note 1]
-# ---- Fuse: Bel Fuse Type 0ACH, Rev. 0ACH Apr2023 (docs/datasheets/belfuse_0ach.pdf), the row 0ACH-K100
-R_FUSE_COLD = 0.29e-3  # ohm, typical, cold                                               [p2]
-R_FUSE_HOT = 55e-3 / 100.0  # ohm: "typical voltage drop" 55 mV at its 100 A              [p2]
+# External pack fuse losses are outside the board, see sim/24.
+# TI p12 lists VDRAIN as a separate operating current, not explicit in
+# equations 26-28. Count the maximum as extra dissipation conservatively.
+I_DRAIN = 4e-3
+I_GS = 3 * 12. / 99000  # three high-side pull-downs at 100% duty (lesson 26)
 # ---- Bus capacitors: lesson 09's figures (sim/09_bus_capacitors/README.md, section 4; Panasonic's ZSU catalogue)
-CAP_ESR, CAP_RATED_A = 15e-3, 2.98  # ohm at 100 kHz, 20 C; A RMS each all day at 20 to 30 kHz
+CAP_ESR, CAP_RATED_A = 22e-3, 2.56  # ohm at 100 kHz, 20 C; A RMS each all day at 20 to 30 kHz
 CAP_A_PER_A = 4.95 / 60.0  # A RMS in each of six capacitors per amp of phase current (lesson 09: 2.47 A at 30, 4.95 A at 60)
 # ---- Regulators: lesson 17's figures (sim/17_supplies/run.py: the lines "ETA12, ETA5, ETA33" and "THETA12")
 ETA12, ETA5, ETA33 = 0.91, 0.95, 0.95  # read by eye there from TI's curves
 REG_RISE_WORST = 32.0  # C the hottest regulator (12 V) runs above the air round it at the worst load (lesson 17, part 9)
 REG_TJ_MAX = 150.0
 ENC_NORMAL = 0.05  # A each encoder draws: circuit.py's guess, as lesson 17
-# ---- Copper: board/dual/LAYOUT.md as written 2026-12-10 (layoutcheck.py's measurement of the board file, copper at
-# ---- 100 C). COPIED, not measured again here: the board file is still being routed.
-R_PHASE_COPPER = 0.61e-3 + 0.17e-3  # ohm, one phase: MOSFETs to shunt, shunt to wire pad, the worse column
-R_ENTRY_COPPER = 0.012e-3 + 0.135e-3  # ohm: + pad to fuse, fuse to band; carries both channels' battery current
-R_BAND_COPPER = (0.37e-3 + 0.28e-3, 0.02e-3 + 0.01e-3)  # ohm: band and ground return, channel 1, channel 2
+# Rev A pre-route layoutcheck.py, copper at 100 C. Round up, review
+# on the routed board. Terminals, plating and mating resistance separate.
+R_PHASE_COPPER = .78e-3  # observed phase plus shunt path .558 + .143 mOhm
+R_ENTRY_COPPER = .18e-3  # common neck and feed .061 + .107 mOhm
+R_BAND_COPPER = (.80e-3, .06e-3)  # .351 + .394 and .036 + .009 mOhm
 # ---- The path under a MOSFET, as sim/06_heat_path. NO DATASHEET OR MEASUREMENT behind any of these.
 K_COPPER = 390.0  # W/m/K                                                                 [physical constant]
 N_VIAS, VIA_DRILL, PLATING, BOARD_THICK = 90, 0.3e-3, 25e-6, 1.6e-3  # the first two as laid out (dual.py measures them); plating ASSUMED
@@ -150,23 +152,25 @@ sys.path.insert(0, str(ROOT / "board" / "dual"))
 try:
     import circuit  # noqa: E402   (board/dual/circuit.py)
 
-    fets = [ref for _, ref, _, value, _, _, _, _ in circuit.PARTS if value == FET]
+    fets = [ref for group, ref, _, value, _, _, _, _ in circuit.PARTS if value == FET and group.startswith("power")]
     shunts = [value for _, _, _, value, _, _, _, n_ in circuit.PARTS if n_.startswith("shunt ")]
     drivers = [pins for _, _, _, value, _, pins, _, n_ in circuit.PARTS if n_.startswith("gate driver")]
-    bulk = [1 for _, _, _, value, _, _, _, n_ in circuit.PARTS if n_.startswith("bulk capacitor")]
-    fuse = [value for _, _, _, value, _, _, _, n_ in circuit.PARTS if n_ == "battery fuse"]
+    bulk = [1 for _, _, _, value, _, _, _, n_ in circuit.PARTS if n_.startswith("bulk capacitor") or n_=="CVM2"]
+    fuse = [p for p in circuit.PARTS if p[2] == "Device:Fuse"]
+    aux12 = .001 * sum(count * ma for _,count,ma,_ in circuit.LOADS["+12V"])
+    clamp_fets = [p for p in circuit.PARTS if p[0]=="brake" and p[3]==FET]
     R_SHUNT = float(re.search(r"\s([\d.]+)m\s", shunts[0]).group(1)) * 1e-3
     V_BUS, V_TRIP = circuit.ENTRY["battery_V"], circuit.ENTRY["bus_trip_V"]
-    vm_nets = {tuple(sorted(pin for pin, net in d.items() if net == "VBUS")) for d in drivers}
-    single_supply = all(sum(1 for net in d.values() if net == "VBUS") >= 3 for d in drivers)  # VM, VDRAIN (two pins) and VIN
+    single_supply = all(d["5"]==d["6"]=="VBUS" and d["43"]=="+12V" for d in drivers)
     load33 = sum(n * each for _, n, each, _ in circuit.LOADS["+3V3"]) * 1e-3
     module5 = next(n * each for what, n, each, _ in circuit.LOADS["+5V"] if "module" in what) * 1e-3
     enc_limit, enc_ports = next((each * 1e-3, n) for what, n, each, _ in circuit.LOADS["+5V"] if what == "TPS2553")
-    report(len(fets) == 12 and len(shunts) == 6 and len(drivers) == 2 and len(bulk) == 12 and len(fuse) == 1 and "0ACH-K100" in fuse[0],
-           f"circuit.py: {len(fets)} MOSFETs {FET}, {len(shunts)} shunts of {R_SHUNT * 1e3:.1f} mOhm, {len(drivers)} gate drivers, {len(bulk)} bus capacitors, fuse '{fuse[0]}'; battery {V_BUS} V, trip {V_TRIP} V")
-    report(single_supply, "circuit.py: each gate driver's VM, VDRAIN and VIN pins are all on VBUS: TI's 'single supply' arrangement, the hot one (DRV p70). Part 2 works out what that costs")
+    report(len(fets) == 12 and len(shunts) == 6 and len(drivers) == 2 and len(bulk) == 14 and not fuse and len(clamp_fets)==4 and circuit.ENTRY["fuse_part"]=="10NH1GBAT80B",
+           f"circuit.py: {len(fets)} MOSFETs {FET}, {len(shunts)} shunts of {R_SHUNT * 1e3:.1f} mOhm, {len(drivers)} gate drivers, {len(bulk)} bus capacitors, external pack fuse, {len(clamp_fets)} clamp devices off; battery {V_BUS} V, trip {V_TRIP} V")
+    report(single_supply, "circuit.py: each gate driver's VM and VDRAIN on VBUS, unused buck VIN on +12V: TI's 'single supply' arrangement, the hot one (DRV p70). Part 2 works out what that costs")
 except Exception as e:  # another agent may be part-way through an edit
     report(False, f"board/dual/circuit.py could not be read ({type(e).__name__}: {e}); the figures below are this script's copies of 2026-12-10, NOT what is drawn")
+    aux12 = .0265
     R_SHUNT, V_BUS, V_TRIP, load33, module5, enc_limit, enc_ports = 0.5e-3, 50.4, 60.3, 0.18, 0.2, 0.61, 2
 
 top = (ROOT / "fpga" / "dual" / "rtl" / "dual_top.v").read_text()
@@ -201,18 +205,18 @@ try:
     SHUNT_XY = [(L.TILE_X[n] + u, L.Y_SHUNT) for n in (1, 2) for u in L.COLUMN_U.values()]
     DRIVER_XY = [(L.TILE_X[n] + L.DRIVER_U, L.DRIVER_V) for n in (1, 2)]
     CAP_XY = [(L.TILE_X[n] + u, L.Y_BULK) for n in (1, 2) for u in L.BULK_U]
-    FUSE_XY = [(L.SEAM_X + L.FUSE[0], L.FUSE[1])]
+    ENTRY_XY = [(L.SEAM_X + 9., 33.)]
     LOGIC_XY = [(L.LEFT / 2, 30.0), (L.MODULE[0], L.MODULE[1])]  # the supplies' strip; the module
-    report(abs(BOARD_W - 0.191) < 1e-6 and abs(BOARD_H - 0.121) < 1e-6 and abs(sum(STACK.values()) - 210e-6) < 1e-9,
+    report(abs(BOARD_W - 0.300) < 1e-6 and abs(BOARD_H - 0.146) < 1e-6 and abs(sum(STACK.values()) - 210e-6) < 1e-9,
            f"layout.py: the board is {BOARD_W * 1e3:.0f} x {BOARD_H * 1e3:.0f} mm, copper {' + '.join(f'{t * 1e6:.0f}' for t in STACK.values())} um = {sum(STACK.values()) * 1e6:.0f} um on four layers")
 except Exception as e:
     sys.argv = sys.argv[:1]
     report(False, f"board/dual/layout.py could not be read ({type(e).__name__}: {e}); the bare-board part uses this script's copy of 2026-12-10")
-    BOARD_W, BOARD_H, STACK = 0.191, 0.121, {"F.Cu": 70e-6, "In1.Cu": 35e-6, "In2.Cu": 35e-6, "B.Cu": 70e-6}
+    BOARD_W, BOARD_H, STACK = 0.300, 0.146, {"F.Cu": 70e-6, "In1.Cu": 35e-6, "In2.Cu": 35e-6, "B.Cu": 70e-6}
     FET_XY = [(x0 + u, y) for x0 in (22.0, 114.0) for u in (6.5, 18.5, 30.5) for y in (50.75, 34.0)]
     SHUNT_XY = [(x0 + u, 20.0) for x0 in (22.0, 114.0) for u in (6.5, 18.5, 30.5)]
     DRIVER_XY, CAP_XY = [(x0 + 51.5, 34.0) for x0 in (22.0, 114.0)], [(x0 + 6.45 + 10.9 * i, 70.3) for x0 in (22.0, 114.0) for i in range(6)]
-    FUSE_XY, LOGIC_XY = [(98.0, 17.8)], [(11.0, 30.0), (103.0, 93.0)]
+    ENTRY_XY, LOGIC_XY = [(98.0, 17.8)], [(11.0, 30.0), (103.0, 93.0)]
 note("No heatsink, fan, frame or air temperature is specified anywhere in board/ or sim/. Everything about them below is a stated assumption or a range.")
 
 
@@ -313,17 +317,17 @@ i_gate_avg_typ, i_gate_avg_max = 3 * Q_G_TYP * F_PWM, 3 * Q_G_MAX * F_PWM  # DRV
 
 def driver_heat(v, i_avg, i_vm):
     """TI's equations 26, 27, 28 (DRV p70), VM = VDRAIN = v, the buck unused (its RT/SD pin is on ground)."""
-    return i_avg * (v + v) + i_avg * v + i_vm * v
+    return i_avg * (v + v) + i_avg * v + (i_vm + I_DRAIN + 2*I_GS) * v
 
 
 P_DRV, P_DRV_TYP, P_DRV_TRIP = driver_heat(V_BUS, i_gate_avg_max, I_VM_MAX), driver_heat(V_BUS, i_gate_avg_typ, I_VM_TYP), driver_heat(V_TRIP, i_gate_avg_max, I_VM_MAX)
-hand_drv = 3 * 139e-9 * 20e3 * 3 * 50.4 + 13e-3 * 50.4
-report(abs(P_DRV - hand_drv) < 1e-6 and (abs(hand_drv - 1.916) < 0.002 or abs(V_BUS - 50.4) > 1e-9),
+hand_drv = 3 * 139e-9 * 20e3 * 3 * 50.4 + (13e-3+4e-3+6*12./99000) * 50.4
+report(abs(P_DRV - hand_drv) < 1e-6 and (abs(hand_drv - 2.1545) < 0.002 or abs(V_BUS - 50.4) > 1e-9),
        f"one gate driver at {V_BUS} V: gate current 3 x {Q_G_MAX * 1e9:.0f} nC x {F_PWM / 1e3:.0f} kHz = {i_gate_avg_max * 1e3:.2f} mA each side; charge pump {i_gate_avg_max * 2 * V_BUS:.2f} W + low-side regulator "
-       f"{i_gate_avg_max * V_BUS:.2f} W + itself {I_VM_MAX * V_BUS:.2f} W = {P_DRV:.2f} W (typical figures: {P_DRV_TYP:.2f} W; at the {V_TRIP} V trip: {P_DRV_TRIP:.2f} W)")
-report(i_gate_avg_max < I_GATE_AVG_MAX, f"gate current {i_gate_avg_max * 1e3:.2f} mA is under the {I_GATE_AVG_MAX * 1e3:.0f} mA each supply can give (DRV p11): {i_gate_avg_max / I_GATE_AVG_MAX:.0%} of it")
+       f"{i_gate_avg_max * V_BUS:.2f} W + VM, VDRAIN and gate pull-down budget {(I_VM_MAX+I_DRAIN+2*I_GS) * V_BUS:.2f} W = {P_DRV:.2f} W (typical figures: {P_DRV_TYP:.2f} W; at the {V_TRIP} V trip: {P_DRV_TRIP:.2f} W)")
+report(i_gate_avg_max + 3*12.5/99000 < I_GATE_AVG_MAX, f"gate current {i_gate_avg_max * 1e3:.2f} mA is under the {I_GATE_AVG_MAX * 1e3:.0f} mA each supply can give (DRV p11): {i_gate_avg_max / I_GATE_AVG_MAX:.0%} of it")
 note(f"This does not depend on the motor's current, only on switching: {2 * P_DRV:.1f} W from the two drivers whenever the bridges run. On 12 V instead of the battery (TI's 'dual supply', p76)")
-note(f"the same sums give {driver_heat(0, 0, 0) + i_gate_avg_max * (12 + V_BUS) + i_gate_avg_max * 12 + I_VM_MAX * 12:.2f} W each. The board does not do this: VM is on VBUS (part 0).")
+note(f"the same sums give {driver_heat(0, 0, 0) + i_gate_avg_max * (12 + V_BUS) + i_gate_avg_max * 12 + I_VM_MAX * 12 + I_DRAIN * V_BUS + I_GS * (V_BUS + 12):.2f} W each. The board does not do this: VM is on VBUS (part 0).")
 drv_board_limit, drv_board_warn = DRV_TJ_MAX - P_DRV_TRIP * DRV_PSI_JB, DRV_WARN_MIN - P_DRV_TRIP * DRV_PSI_JB
 note(f"Its junction runs {P_DRV * DRV_PSI_JB:.0f} C over the board under it ({DRV_PSI_JB} C/W, p11; {P_DRV_TRIP * DRV_PSI_JB:.0f} C at the trip voltage). So the board under a driver must stay under "
      f"{drv_board_limit:.0f} C for its {DRV_TJ_MAX:.0f} C limit, and under {drv_board_warn:.0f} C to be sure its own warning ({DRV_WARN_MIN:.0f} C at the earliest, p16) stays quiet.")
@@ -332,8 +336,10 @@ note(f"On TI's test board in open air ({DRV_THETA_JA} C/W) it would be {P_DRV * 
 i5_normal = enc_ports * ENC_NORMAL + module5 + load33 * 3.3 / ETA33 / 5.0
 i5_worst = enc_ports * enc_limit + module5 + load33 * 3.3 / ETA33 / 5.0
 P_LOGIC, P_LOGIC_WORST = i5_normal * 5.0 / ETA5 / ETA12, i5_worst * 5.0 / ETA5 / ETA12
-hand_logic = (2 * 0.05 + 0.2 + 0.18 * 3.3 / 0.95 / 5.0) * 5.0 / 0.95 / 0.91
-report(abs(P_LOGIC - hand_logic) / hand_logic < 0.05, f"the three regulators and all they feed, from the battery: ({enc_ports} x {ENC_NORMAL} + {module5} + {load33:.3f} x 3.3 / {ETA33} / 5) A x 5 V / {ETA5} / {ETA12} = {P_LOGIC:.2f} W "
+P_LOGIC += aux12 * 12. / ETA12
+P_LOGIC_WORST += aux12 * 12. / ETA12
+hand_logic = .0265 * 12 / .91 + (2 * 0.05 + 0.2 + 0.18 * 3.3 / 0.95 / 5.0) * 5.0 / 0.95 / 0.91
+report(abs(P_LOGIC - hand_logic) / hand_logic < 0.05, f"regulators with auxiliary budget {aux12*1e3:.1f} mA x 12 V / {ETA12} + ({enc_ports} x {ENC_NORMAL} + {module5} + {load33:.3f} x 3.3 / {ETA33} / 5) A x 5 V / {ETA5} / {ETA12} = {P_LOGIC:.2f} W "
        f"(by hand with lesson 17's round figures {hand_logic:.2f} W, within 5 %). All of it is counted as heat on the board; with both encoder cables shorted it is {P_LOGIC_WORST:.1f} W")
 reg_board_limit = REG_TJ_MAX - REG_RISE_WORST
 note(f"Lesson 17: the 12 V regulator's junction runs {REG_RISE_WORST:.0f} C over its surroundings at the worst load. So the board there must stay under {reg_board_limit:.0f} C for its {REG_TJ_MAX:.0f} C limit.")
@@ -346,24 +352,23 @@ def others(amps, torque_amps, n_channels=2):
         "shunts": n_channels * 3 * amps**2 / 2 * R_SHUNT,
         "phase copper": n_channels * 3 * amps**2 / 2 * R_PHASE_COPPER,
         "battery copper": (n_channels * i_batt) ** 2 * R_ENTRY_COPPER + i_batt**2 * sum(R_BAND_COPPER[:n_channels]),
-        "fuse": (n_channels * i_batt) ** 2 * R_FUSE_HOT,
         "bus capacitors": n_channels * 6 * (CAP_A_PER_A * amps) ** 2 * CAP_ESR,
         "gate drivers": n_channels * P_DRV,
         "regulators and logic": P_LOGIC,
     }
 
 
-hand_others_60 = 6 * 1800 * 0.5e-3 + 6 * 1800 * 0.78e-3 + 94**2 * 0.147e-3 + 47**2 * 0.68e-3 + 94**2 * 0.55e-3 + 12 * 4.95**2 * 0.015 + 2 * hand_drv + P_LOGIC
-report(abs(sum(others(60.0, 60.0).values()) - hand_others_60) < 0.05, f"both channels at 60 A, everything but the MOSFETs, typed out: 5.4 (shunts) + 8.4 (phase copper) + 1.3 + 1.5 (battery copper) + 4.9 (fuse) + 4.4 (capacitors) "
+hand_others_60 = 6 * 1800 * 0.5e-3 + 6 * 1800 * 0.78e-3 + 94**2 * 0.18e-3 + 47**2 * 0.86e-3 + 12 * 4.95**2 * 0.022 + 2 * hand_drv + P_LOGIC
+report(abs(sum(others(60.0, 60.0).values()) - hand_others_60) < 0.05, f"both channels at 60 A, everything but the MOSFETs, typed out: 5.4 (shunts) + 8.4 (phase copper) + 1.6 + 1.9 (battery copper) + 4.4 (capacitors) "
        f"+ {2 * hand_drv:.1f} (drivers) + {P_LOGIC:.1f} (logic) = {hand_others_60:.1f} W; the function gives {sum(others(60.0, 60.0).values()):.1f}")
-print("   The whole board, both channels turning (W):   MOSFETs  shunts  phase Cu  batt Cu  fuse  caps  drivers  logic | total")
+print("   The whole board, both channels turning (W):   MOSFETs  shunts  phase Cu  batt Cu  caps  drivers  logic | total")
 TOTALS = {}
 for name, amps, torque in POINTS:
     for tag, gate in (("as is", I_GATE), ("other", I_GATE_OTHER)):
         o = others(amps, torque)
         f12 = 12 * fet_turning(amps, gate)
         TOTALS[name, tag] = (f12, o)
-        note(f"{name:40s} {tag} {f12:7.1f} {o['shunts']:6.1f} {o['phase copper']:8.1f} {o['battery copper']:8.1f} {o['fuse']:6.1f} {o['bus capacitors']:5.1f} {o['gate drivers']:7.1f} {o['regulators and logic']:6.1f} | {f12 + sum(o.values()):6.1f}")
+        note(f"{name:40s} {tag} {f12:7.1f} {o['shunts']:6.1f} {o['phase copper']:8.1f} {o['battery copper']:8.1f} {o['bus capacitors']:5.1f} {o['gate drivers']:7.1f} {o['regulators and logic']:6.1f} | {f12 + sum(o.values()):6.1f}")
 note("Field weakening adds heat through the winding's current alone: 30 A beside 30 A is 42.4 A in the winding, beside 60 A it is 67.1 A. The battery current follows the torque current.")
 i_cap_limit = CAP_RATED_A / CAP_A_PER_A
 still_open(f"the bus capacitors, on lesson 09's figures, are within their all-day ripple rating ({CAP_RATED_A} A each) only up to {i_cap_limit:.0f} A of phase current: {CAP_A_PER_A * 60:.2f} A each at 60 A, {CAP_A_PER_A * 70:.2f} A at 70 A. "
@@ -564,7 +569,7 @@ def bare_field(sheet, amps, torque, gate, factor):
     q = sheet.patch(FET_XY, 10.0, fet_turning(amps, gate, factor))
     q += sheet.patch(SHUNT_XY, 6.0, o["shunts"] / 6) + sheet.patch(SHUNT_XY, 10.0, o["phase copper"] / 6)
     q += sheet.patch(DRIVER_XY, 7.0, o["gate drivers"] / 2) + sheet.patch(CAP_XY, 10.0, o["bus capacitors"] / 12)
-    q += sheet.patch(FUSE_XY, 12.0, o["fuse"] + o["battery copper"]) + sheet.patch(LOGIC_XY, 16.0, o["regulators and logic"] / 2)
+    q += sheet.patch(ENTRY_XY, 12.0, o["battery copper"]) + sheet.patch(LOGIC_XY, 16.0, o["regulators and logic"] / 2)
     return sheet.steady(q), float(q.sum())
 
 
@@ -703,7 +708,7 @@ for tag, gate in (("as is", I_GATE), ("other", I_GATE_OTHER)):
         o = others(70.0, 70.0)
         q = sh.patch(FET_XY, 10.0, fet_turning(70.0, gate)) + sh.patch(SHUNT_XY, 6.0, o["shunts"] / 6) + sh.patch(SHUNT_XY, 10.0, o["phase copper"] / 6)
         q += sh.patch(DRIVER_XY, 7.0, o["gate drivers"] / 2) + sh.patch(CAP_XY, 10.0, o["bus capacitors"] / 12)
-        q += sh.patch(FUSE_XY, 12.0, o["fuse"] + o["battery copper"]) + sh.patch(LOGIC_XY, 16.0, o["regulators and logic"] / 2)
+        q += sh.patch(ENTRY_XY, 12.0, o["battery copper"]) + sh.patch(LOGIC_XY, 16.0, o["regulators and logic"] / 2)
         step_fn, rise, t, dt = sh.stepper(0.25), np.full((sh.ny, sh.nx), T_SOAK - T_AIR), 0.0, 0.25
         local = fet_turning(70.0, gate) * R_BARE_LOCAL
         trace = [(0.0, T_SOAK + local)]
@@ -766,8 +771,8 @@ for tag, gate in (("as is", I_GATE), ("other", I_GATE_OTHER)):
 need60_hand = (T_J_LIMIT - T_AIR - fet_turning(60.0, I_GATE) * R_LOCAL) / (12 * fet_turning(60.0, I_GATE) + sum(others(60.0, 60.0).values()))
 check("sink-to-air needed for 60 A on both, as is: (125 - air - P x 3.74) / total W", NEED["as is", 60.0], need60_hand, 0.01, "C/W")
 note("Other limits, which this lesson states and does not settle:")
-still_open(f"the fuse: lesson 15's battery current for two channels at 60 A at their corner is 95 A, 110 A at 70 A; the fuse is sure of 83 A on a warm board (circuit.py, ENTRY). "
-           f"At 95 A it makes {95**2 * R_FUSE_HOT:.1f} W (55 mV, Bel p2) in a part 12 x 4.5 mm. Already OPEN in board/dual/check.py; here it is the first thing to limit full power from both channels: about {83 / 2 / BATTERY_PER_PHASE_A:.0f} A each at the corner speed")
+still_open("The 94 A load case is a stress test. The external fuse and pack are separate. Enforce aggregate 40 A continuous / 70 A transient, see lesson 24.")
+still_open("Coasting and driving estimate. The energy in the two automatic brake switches, diodes and external resistors during braking must be added for a repeated-stop duty cycle, see lesson 25.")
 still_open(f"the shunts are rated {SHUNT_RATED:.0f} W with their terminals at 70 C; with any sink over about {(70 - T_AIR) / (12 * fet_turning(60.0, I_GATE) + sum(others(60.0, 60.0).values())):.2f} C/W to air the board is past 70 C at 60 A on both. "
            f"They make {60**2 / 2 * R_SHUNT:.1f} to {shunt_70:.1f} W turning, a fifth of the rating; Bourns's curve for hotter terminals was not read (it is a drawing in the PDF)")
 still_open("no heatsink, pad, fan or frame is specified anywhere (board/features.md, board/decisions.md, board/dual). The pad's 0.5 mm and 3 W/m/K, and every sink-to-air figure, are this lesson's assumptions")
@@ -793,8 +798,8 @@ for line in (
 # ================================================================ the plot
 fig, ax = plt.subplots(2, 2, figsize=(13, 9.5))
 names = [n for n, _, _ in POINTS]
-causes = ["MOSFETs", "shunts", "phase copper", "battery copper", "fuse", "bus capacitors", "gate drivers", "regulators and logic"]
-colours = ["#b03a2e", "#d68910", "#b9770e", "#7d6608", "#6c3483", "#1f618d", "#117a65", "#5d6d7e"]
+causes = ["MOSFETs", "shunts", "phase copper", "battery copper", "bus capacitors", "gate drivers", "regulators and logic"]
+colours = ["#b03a2e", "#d68910", "#b9770e", "#7d6608", "#1f618d", "#117a65", "#5d6d7e"]
 for k, tag in enumerate(("as is", "other")):
     bottom = np.zeros(len(names))
     for cause, colour in zip(causes, colours):
@@ -819,7 +824,7 @@ ax[0, 1].set_ylabel("A, both channels, for as long as wanted")
 ax[0, 1].set_title("What the sink must be", fontsize=9)
 ax[0, 1].set_ylim(0, 82)
 ax[0, 1].legend(fontsize=7)
-for r_sa, colour in zip(SINK_RANGE, ("#117a65", "#1f618d", "#6c3483", "#d68910", "#b03a2e")):
+for r_sa, colour in zip(SINK_RANGE, ("#117a65", "#1f618d", "#d68910", "#b03a2e")):
     net = Network(R_PAD, r_sa, C_SINK)
     times, hot, sink = net.run(same(fet_turning(70.0, I_GATE)), sum(others(70.0, 70.0).values()), 900.0, t_start=T_SOAK)
     ax[1, 0].plot(times, hot, color=colour, label=f"sink {r_sa} C/W")

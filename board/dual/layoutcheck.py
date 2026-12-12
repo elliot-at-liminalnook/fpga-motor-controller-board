@@ -391,7 +391,7 @@ def mark(word, x, y, reach, least):
 px_, py_ = mm(plus.GetPosition().x), mm(plus.GetPosition().y)
 report(mark("+", px_, py_, 8.2, 2.5) and mark("-", mx, my, 8.2, 2.5) and not mark("-", px_, py_, 4.99, 0) and not mark("+", mx, my, 4.99, 0),
        "a '+' at least 2.5 mm tall within 8.2 mm of the battery's + pad and a '-' by its - pad, and neither by the other (the board has no reverse-battery protection)")
-cans = [ref for ref, (g, note) in NOTE.items() if note.startswith("bulk capacitor")]
+cans = [ref for ref, (g, note) in NOTE.items() if note.startswith("bulk capacitor") or note=="CVM2"]
 bare_cans = []
 for ref in cans:
     p = next(q for q in fp_of(ref).Pads() if q.GetNetname() == "VBUS").GetPosition()

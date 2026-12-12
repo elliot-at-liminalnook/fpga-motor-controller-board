@@ -321,7 +321,7 @@ def dielectric_needed(value, note, volts):
 
 
 def kind_of_value_bulk(value):
-    return "EEHZS" in value
+    return "B40910" in value
 
 
 def cap_rows():
@@ -391,8 +391,12 @@ MANUAL = {      # parts lcsc-prices.json does not have. kind "snippet" or "guess
                                source=f"element14 Australia's 500+ price taken as dollars, {SNIPPET} (au.element14.com, order code 2008303)"),
     "10u 100V 1210": dict(kind="snippet", ladder=[(1, 1.12), (100, 0.5146), (1000, 0.39565)], stock="not read",
                           source=f"Murata GRM32EC72A106KE05L (an X7S part) at DigiKey, {SNIPPET}; TDK C3225X7R2A106K250AC is the X7R one, 1.16 pounds for one"),
-    "EEHZS1K101UP": dict(kind="guess", ladder=[(1, 3.00)], stock="NO SELLER FOUND: four searches on 2026-12-10 (with and without Panasonic's hyphen) returned no listing under this number",
-                         source="placeholder $3, as docs/research/price_estimate.py; a 63 V sister (EEHZS1J101P) was S$3.37 for one, S$1.46 for 400 at element14 Singapore"),
+    "C1210J155K1RACAUTO": dict(kind="snippet", ladder=[(1,1.17),(10,.743),(50,.5746),(100,.5228),(500,.43512),(1000,.40802),(3000,.37454)],
+                         date="2026-12-12", stock="1,574 cached", source="DigiKey US 26735354, accessed 2026-12-12"),
+    "C0805J104K1RACAUTO": dict(kind="snippet", ladder=[(1,.41),(10,.243),(50,.1776),(100,.1574),(500,.12346),(2500,.10194)],
+                         date="2026-12-12", stock="10,331 cached", source="DigiKey US 26735351, accessed 2026-12-12"),
+    "B40910A0107M100": dict(kind="snippet", ladder=[(1,3.16),(10,2.105),(50,1.667),(100,1.5288),(400,1.24378),(800,1.16893),(1200,1.13117)],
+                         date="2026-12-12", stock="16, cached US listing, verify before sourcing", source="DigiKey US 26860487, accessed 2026-12-12. Use vibration version only."),
     "pin header": dict(kind="guess", ladder=[(1, 0.10)], stock="not read", source="placeholder $0.10, as docs/research/price_estimate.py"),
     "SPC02SYAN": dict(kind="guess", ladder=[(1, 0.10)], stock="not read", source="placeholder $0.10, the pin header's: no price was read for it"),
     "Tang Primer 25K": dict(kind="snippet", ladder=[(1, 25.53)], stock="Akizuki 129610 kit: 28 shown online at JPY 6,280 each (2026-12-11). SparkFun retired. Core-only price below unconfirmed.",
@@ -420,7 +424,9 @@ ORDER = {
     **{f"BRAKE {b} {p}": ("74650195", "manual", "74650195") for b in "AB" for p in "+-"},
     **{k:(k,"manual",k) for k in ("UCC27524DR","LM2903BIDR","LM4040C25QDBZR","TPS3700DDCR","SN74LVC1G17DBVR")},
     "BATTERY +": ("74650195", "manual", "74650195"), "BATTERY -": ("74650195", "manual", "74650195"),
-    "100u 80V EEHZS1K101UP": ("EEHZS1K101UP", "manual", "EEHZS1K101UP"),
+    "1.5u 100V X7R C1210J155K1RACAUTO": ("C1210J155K1RACAUTO","manual","C1210J155K1RACAUTO"),
+    "100n 100V X7R C0805J104K1RACAUTO": ("C0805J104K1RACAUTO","manual","C0805J104K1RACAUTO"),
+    "100u 80V B40910A0107M100": ("B40910A0107M100", "manual", "B40910A0107M100"),
     "10k NTC B57330V2103F260": ("B57330V2103F260", "stand-in", "NCP18XH103F03RB"),     # priced by Murata's 10 kohm 1 % 0603: TDK's not read
 }
 ELSEWHERE = {   # stock seen at another seller, where a search summary gave one (2026-12-10; the page itself not read)
@@ -742,7 +748,7 @@ def main():
 
 
 BY_HAND = {
-    "parts": 537,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
+    "parts": 545,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
     "lines": 126,            # the same netlist's different (symbol, value, footprint); 407 and 92 until entries 41 and 42 added and split lines
     "divider_mW": 20.40,    # 60.3 / 85 700 = 0.7036 mA; squared x 41 200 = 20.40 mW
     "shunt_W": 2.888,       # 76 x 76 = 5776; x 0.0005 = 2.888 W
@@ -753,7 +759,7 @@ BY_HAND = {
     "gate_mW": 233.5,       # 139e-9 x 20e3 = 2.78 mA; x 3 x 28 V = 233.5 mW
     "series_mW": 100.5,     # 0.61 x 0.61 x 0.27 = 100.5 mW
 }
-RECORDED = {1: 274.26, 10: 256.83, 100: 223.85}       # $ of parts for one board, as written in BOM.md
+RECORDED = {1: 272.11, 10: 240.65, 100: 204.41}       # $ of parts for one board, as written in BOM.md
 
 if __name__ == "__main__":
     sys.exit(main())
