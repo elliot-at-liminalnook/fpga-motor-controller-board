@@ -436,6 +436,14 @@ class Dual(chan.Layout):
         self.place_monitors()
         self.place_can()
         self.place_brake()
+        def probes(row,n,points):
+            for name,(x,y) in zip(circuit.PROBES[row],points,strict=True):
+                fp=self.put(self.r(f"test{n}",f"probe {row}{n} {name}"),x,y)
+                fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
+        probes("supply",0,[(2.4,48.),(2.4,53.),(2.4,60.),(2.4,63.),(35.,43.),(30.,74.),(119.,84.),(125.,84.)])
+        for n,x in TILE_X.items():
+            probes("sense",n,[(x+u,100.6) for u in (5.,10.,18.,21.,24.,31.,35.)])
+            probes("trip",n,[(x+u,112.5) for u in range(33,69,5)])
         # Bare copper alignment marks. No paste or placement entry. Keep a
         # clear field around the dots, including where the router can pass.
         cx, cy = MODULE

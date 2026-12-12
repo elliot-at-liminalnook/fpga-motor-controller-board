@@ -772,7 +772,10 @@ if not SYS_OK_IN_FPGA:
     blocked.append(["Stages 5 to 8", "the FPGA does not look at SYS_OK: releasing the stop wire with a run command still standing restarts the bridge at full effort. Always `clear` before releasing a stop", f"`{AUDIT}`, finding 0; `circuit.py` FPGA_MUST"])
 if not (ROOT / "host/README.md").exists():
     blocked.append(["Stages 4 to 8", "the host tool has never talked to a real adapter, and the README its help text points to is not written", "`host/motorctl/transport.py`: \"UNTESTED\""])
-blocked.append(["Every stage", "no test points are drawn: each probe point in this document is a part's pad", "`circuit.py` has none; proposed in this work's report"])
+fixture = [p for p in PARTS if p["lib"]=="Connector:TestPoint"]
+report(len(fixture)==38 and all(p["nets"]["1"] not in {"VBUS","GND_F"} for p in fixture),
+       "38 fixture contacts, no direct bus or isolated return")
+blocked.append(["All", "Verify fixture clearance and measurement loading before use", "See TEST-POINTS.md"])
 B["blocked"] = table(["Stage", "What stands in the way today", "Source"], blocked)
 
 # ================================================================== the document

@@ -7,7 +7,7 @@ once, with how many and where. This page says what the list costs, which
 parts are hard to get, and which resistors and capacitors are not rated
 for the place they sit in.
 
-- The list itself: [out/bom.csv](out/bom.csv), 128 lines (126 from
+- The list itself: [out/bom.csv](out/bom.csv), 129 lines (127 from
   `circuit.py`, then the FPGA module and one loose part: the CAN END
   jumper's shorting link).
 - The script that makes and checks it: [bom.py](bom.py). Run

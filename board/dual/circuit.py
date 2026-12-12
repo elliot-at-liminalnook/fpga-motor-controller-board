@@ -1338,6 +1338,20 @@ for _n in CHANNELS:
     R(_g,"47k",_m+"BIAS_MID",_m+"PH_A",note="rest bias, lower")
 
 
+# Low-voltage fixture contacts on the non-isolated side. No paste.
+PROBES = {
+    "supply": ["GND","+12V","+5V","+3V3","RAIL_OK","RUN","WDT_OK","SYS_OK"],
+    "sense": ["GND","CURR_A","CURR_B","CURR_C","VBUS_SENSE","TEMP_FET","TEMP_MOTOR"],
+    "trip": ["GND","OV_TEST","HI_TEST","TRIP_MON","TRIP","nFAULT","EN","PWM_OK"],
+}
+for _row,_nets in PROBES.items():
+    for _n in ([0] if _row=="supply" else CHANNELS):
+        for _net in _nets:
+            _full=_net if not _n or _net=="GND" else f"M{_n}_{_net}"
+            part(f"test{_n}","TP","Connector:TestPoint","Probe","TestPoint:TestPoint_Pad_D1.0mm",
+                 by_number={"1":_full},note=f"probe {_row}{_n} {_net}")
+
+
 def ov_arms(net, rows=None):
     """Reduce actual resistor edges to first upper, remaining upper and parallel lower.
     Only valid with a common tolerance (monotonic corners) and unloaded taps.

@@ -54,7 +54,7 @@ Read this first. Some stages cannot be done as the project stands.
 |---|---|---|
 | Stage 4 | no open-source tool has been chosen to load the FPGA, and no programmer | `fpga/dual/README.md`, "Loading. NOT DONE". Ask the owner before installing one |
 | Stage 8 | the FPGA does not write the gate drivers' registers: no more than 30 A on the battery, and a cool board | lessons 02 and 08 on this board |
-| Every stage | no test points are drawn: each probe point in this document is a part's pad | `circuit.py` has none; proposed in this work's report |
+| All | Verify fixture clearance and measurement loading before use | See TEST-POINTS.md |
 <!-- END blocked -->
 
 ## Safety
@@ -128,8 +128,8 @@ The rules that follow from the table:
 | "Discharged" | under 1 V | this procedure's choice: 0.7 mJ left |
 <!-- END settings -->
 
-There are no test points on the board. Each probe point is named by the
-part whose pad to touch. A net name such as `M1_INL_A` is the name in
+See [the fixture map](TEST-POINTS.md) for low-voltage probe pads.
+Other checks identify component pads. A net name such as `M1_INL_A` is the name in
 `circuit.py` and on the schematic; `M1_` is motor 1 and `M2_` motor 2.
 
 ## Stage 1: look, then measure with no power

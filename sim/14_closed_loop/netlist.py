@@ -72,7 +72,7 @@ RIG = {
 }
 # Groups of circuit.PARTS that are left out whole, and what stands in for each. A part in one of these groups is NOT
 # simulated, whatever it is: say so wherever a result of this simulation is quoted for one of them.
-OUTSIDE = {"brake": "clamps open for worst-case tests, switching model in sim/25",
+OUTSIDE = {**{f"test{n}": "unloaded low voltage probe pads" for n in range(3)}, "brake": "clamps open for worst-case tests, switching model in sim/25",
            "can": "CAN and the stop line, with their isolator (the rig drives RUN and the FPGA's CAN pin)",
            **{f"encoder{n}": "the encoder ports and their supply (the rig drives the FPGA's encoder pins)" for n in circuit.CHANNELS},
            "supply": "the supplies (the rig has an ideal 3.3 V source)",

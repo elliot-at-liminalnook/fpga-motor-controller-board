@@ -28,7 +28,7 @@ base = importlib.util.module_from_spec(spec)
 spec.loader.exec_module(base)
 assert base.circuit is circuit
 
-base.NAME, base.PAPER = "dual", '"User" 3100 1300'
+base.NAME, base.PAPER = "dual", '"User" 3700 1300'
 base.LOWER_TOP, base.FLAG_Y = 460, 900        # the sensing group is 430 grid steps tall since the filter capacitors got their resistors
 base.KICAD, base.OUT = HERE / "kicad", HERE / "out"
 base.SCH = base.KICAD / "dual.kicad_sch"
@@ -40,6 +40,8 @@ base.COLUMNS["system"] = 6
 base.COLUMNS["can"] = 6            # under the board's own group, in the lower half
 base.LOWER.add("can")
 base.COLUMNS["supply"] = 8
+base.COLUMNS.update(test0=11, test1=10, test2=10)
+base.LOWER.add("test2")
 base.COLUMNS["brake"] = 9
 base.COLUMNS["monitor"] = 9
 base.LOWER.add("monitor")
@@ -53,6 +55,7 @@ base.TITLES["monitor"] = "SUPPLY WINDOWS AND HARDWARE RUN INTERLOCK"
 base.TITLES["brake"] = "DC LINK BRAKING. FIT TWO SEPARATE EXTERNAL 0.9 OHM RESISTORS. NEITHER RETURN IS GROUND"
 base.TITLES["supply"] = "SUPPLIES: 12 V, 5 V, 3.3 V. AT THE END: BATTERY ENTRY (M5 TERMINALS AND TVS. FUSE AND SWITCHGEAR AT PACK)"
 base.TITLES["socket"] = "THE FPGA MODULE'S SOCKET, START-UP RESISTORS AND PROGRAMMING HEADER"
+base.TITLES.update(test0="BOARD TEST PADS", test1="MOTOR 1 TEST PADS", test2="MOTOR 2 TEST PADS")
 
 WAITING = {f"M{n}_{net}" for n in circuit.CHANNELS for nets in circuit.WAITING.values() for net in nets} | {net for nets in circuit.WAITING_BOARD.values() for net in nets}
 NET_OF = {(ref, pin): net for _, ref, _, _, _, nets, _, _ in circuit.PARTS for pin, net in nets.items()}
