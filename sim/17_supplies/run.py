@@ -92,7 +92,11 @@ parser.add_argument("--out", type=pathlib.Path)
 parser.add_argument("--refine", action="store_true", help="halve internal and output time steps")
 parser.add_argument("--probe", choices=("base","slope20","slope40","extra12","extra5","both","both20"),
                     help="chain-only low-capacitance sensitivity, never a qualification run")
+parser.add_argument("--steady", action="store_true",
+                    help="isolate the loaded switching pattern with a warm start, requires --probe")
 args = parser.parse_args()
+if args.steady and not args.probe:
+    parser.error("Warm start is only available for sensitivity probes")
 if args.probe and args.bias != "low":
     parser.error("Use --bias low --out DIRECTORY for chain probes")
 if args.refine and not args.out:
@@ -474,7 +478,13 @@ def probe():
         C12+=22e-6*BIAS["+12V"]["CC1210KKX7R8BB226"]*.9*.85
     if args.probe in ("extra5","both","both20"):
         C5+=22e-6*BIAS["+5V"]["CC1210KKX7R8BB226"]*.9*.85
-    w=window(run_chain(),*WIN)
+    if args.steady:
+        body=(f"Vbus vbus 0 {VFULL}\n"+lm5164(VOUT12,I12_WORST,A_PEAK,A_VALLEY,True)
+              +tps62933(VOUT5,I5_WORST,B_PEAK,True)+tlv62569_averaged(True)
+              +loads([(0,LOAD33)],[(0,ENC_PORTS*ENC_LIMIT)],[(0,MODULE)]))
+        w=window(simulate("steady",body,SAVED,1.5e-3),1e-3,1.5e-3)
+    else:
+        w=window(run_chain(),*WIN)
     cycle_log(w)
     state=w["bq"]>.5
     starts=np.flatnonzero(~state[:-1]&state[1:])+1
@@ -482,7 +492,7 @@ def probe():
     assert len(intervals)>200
     high=np.array([w["t"][a+np.flatnonzero(~state[a:b])[0]]-w["t"][a] for a,b in intervals])
     swing=np.array([np.ptp(w["vbi"][a:b]) for a,b in intervals])
-    print("Sensitivity only",args.probe,"step",("fine" if args.refine else "base"),
+    print("Sensitivity only","steady" if args.steady else "chain",args.probe,"step",("fine" if args.refine else "base"),
           f"C12 {1e6*C12:.2f} uF C5 {1e6*C5:.2f} uF mean {w['v12'].mean():.4f} / {w['v5'].mean():.4f} V",
           f"V5 range {1e3*np.ptp(w['v5']):.2f} mV median coil swing {1e3*np.median(swing):.1f} mA",
           f"median absolute high time change {1e9*np.median(abs(np.diff(high))):.1f} ns")
