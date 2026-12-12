@@ -59,4 +59,9 @@ module deadtime #(parameter DEAD = 15) (
             l <= 1'b1;
         end
     end
+    // Make truncation an elaboration failure in both Yosys hierarchy
+    // -check and Verilator, even without running a single clock.
+    generate if (DEAD < 0 || DEAD > 255) begin : invalid_deadtime
+        DEAD_must_fit_8_unsigned_bits invalid_setting();
+    end endgenerate
 endmodule
