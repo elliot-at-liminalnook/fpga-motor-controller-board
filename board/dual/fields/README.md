@@ -90,3 +90,26 @@ density plus average squared Y-face current density. The table instead
 gives the largest individual face density. Layer totals include metal
 outside the crop and exclude the barrel walls. The total includes walls.
 Each saved map rechecks the sum of local losses against input power.
+
+## Local return-via refinement
+
+After the whole-board sweep run
+`python3 fields/refine.py out/filled.json.gz out/dc`.
+This repeats the return path at Q4 and Q10 with their original
+−60 A pad current and voltages transferred to the perimeter of an
+18 mm square from the 0.175 mm full-plane solution. Each new boundary
+cell uses inverse square distance weights from up to four same-layer
+copper cells within 1.6 coarse pitches. An edge with no matching metal
+is insulated and reported. Ports and vias inside the cropped area retain
+their physical locations. A partial via crossing the outer edge can be
+omitted or identified with the boundary, so inspect only holes within
+the central 12 mm square. Verify the result against the 22 mm crop
+and shifted cell centres. The crop's total loss includes an artificial
+boundary and is never added to whole-board loss. The analytical checks
+include a centre-fed strip with two fixed-voltage return boundaries.
+
+This estimates local mesh sensitivity conditional on the coarse boundary
+field. It cannot quantify errors in the solder contact model, barrel
+plating or the coarse-plane field itself. Check for disconnected regions,
+unequal branch currents and loss concentration even if the 5% numerical
+spread test passes.

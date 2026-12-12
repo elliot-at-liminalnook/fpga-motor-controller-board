@@ -24,7 +24,7 @@ def ring_area(d):
     return math.pi*(d-WALL)*WALL
 
 
-def raster(contours,h,x0,y0):
+def raster(contours,h,x0,y0,shape=None):
     """Cell centres satisfying left <= x < right, bottom-exclusive y.
     Horizontal ray crossing parity includes voids and coincident seam edges."""
     lines=[]
@@ -35,12 +35,17 @@ def raster(contours,h,x0,y0):
     x,y,u,v=np.concatenate(lines).T
     ends=np.ceil(np.maximum(y,v)).astype(int)
     starts=np.ceil(np.minimum(y,v)).astype(int)
+    if shape is not None:
+        ends=ends.clip(0,shape[0])
+        starts=starts.clip(0,shape[0])
     lengths=ends-starts
     ix=np.repeat(np.arange(len(x)),lengths)
     if not len(ix):
         return
     yy=starts[ix]+np.arange(len(ix))-(lengths.cumsum()-lengths)[ix]
     xx=np.ceil(x[ix]+(u[ix]-x[ix])*(yy-y[ix])/(v[ix]-y[ix])).astype(int)
+    if shape is not None:
+        xx=xx.clip(0,shape[1])
     sel=np.lexsort((xx,yy))
     cols=xx[sel].reshape(-1,2)
     rows=yy[sel].reshape(-1,2)
@@ -57,7 +62,7 @@ def raster(contours,h,x0,y0):
 
 
 class Mesh:
-    def __init__(self,data,h,contacts,offset=(0.,0.)):
+    def __init__(self,data,h,contacts,offset=(0.,0.),bounds=None):
         self.data=data
         self.h=h
         low,high=np.array([xy for layer,c in data['polys'] for xy in c[0]]).reshape(-1,2).T
@@ -65,6 +70,12 @@ class Mesh:
         self.y0=y0=math.floor(high.min()/h)-2+offset[1]
         nx=math.ceil(low.max()/h-x0)+2
         ny=math.ceil(high.max()/h-y0)+2
+        if bounds is not None:
+            xmin,ymin,xmax,ymax=bounds
+            self.x0=x0=xmin/h+offset[0]
+            self.y0=y0=ymin/h+offset[1]
+            nx=round((xmax-xmin)/h)
+            ny=round((ymax-ymin)/h)
         # 0 air, 1 metal. Negative numbers initially label electrode groups.
         label=self.label=np.zeros((4,ny,nx),dtype=np.int32)
         contacts=sorted(set(contacts))
@@ -72,10 +83,12 @@ class Mesh:
         self.pads={}
         portpoly={n:k for k in contacts for _,n in data['pads'].get(k,[])}
         for n,(i,c) in enumerate(data['polys']):
-            region=raster(c,h,x0,y0)
+            region=raster(c,h,x0,y0,(ny,nx) if bounds is not None else None)
             if region is None:
                 continue
             sy,sx,mask=region
+            if not mask.size:
+                continue
             if n in portpoly:
                 key=portpoly[n]
                 self.pads.setdefault(key,[]).append((i,sy,sx,mask))
@@ -91,6 +104,8 @@ class Mesh:
             # Cells inside the bore stand for a single (zero area for loss)
             # wall electrode. The closest cell also works for subcell holes.
             u,v=x/h-x0-.5,y/h-y0-.5
+            if bounds is not None and not (0<=u+.5<nx and 0<=v+.5<ny):
+                continue
             r=d/(2*h)
             ys=slice(max(0,math.floor(v-r)),min(ny,math.ceil(v+r)+1))
             xs=slice(max(0,math.floor(u-r)),min(nx,math.ceil(u+r)+1))
@@ -132,7 +147,7 @@ class Mesh:
         self.solve_info={}
         self.ready=False
 
-    def graph(self):
+    def graph(self,boundary=None):
         parts=[]
         for i,p in enumerate(self.label):
             for a,b in ((p[:,:-1],p[:,1:]),(p[:-1],p[1:])):
@@ -149,7 +164,19 @@ class Mesh:
             raise ValueError(f"split at pitch {self.h}: {[(k,int(comp[j])) for k,j in self.ports.items()]}")
         alive=(comp==comp[0])
         self.solve_info.update(nodes=int(alive.sum()),islands=ncomp-1,unused=int((~alive).sum()))
-        alive[0]=False
+        self.boundary=boundary
+        if boundary is None:
+            alive[0]=False
+        else:
+            # Specified voltages at the crop edge. Keep the interior
+            # electrode current fixed. Reject a floating interior.
+            pins=np.isfinite(boundary)&alive
+            if not pins.any() or any(pins[i] for i in self.ports.values()):
+                raise ValueError('missing edge potential or cropped terminal')
+            alive[pins]=False
+            self.coupling=grid[pins,:].tocsr()
+            self.pins=pins
+            self.offset=(self.coupling.T@boundary[pins])[alive]
         self.active=alive
         self.a=grid[alive,:][:,alive].tocsr()
         del grid
@@ -170,9 +197,12 @@ class Mesh:
         b=np.zeros(self.n)
         for name,current in currents.items():
             b[self.ports[name]]=current
-        assert abs(b.sum())<1e-9 and np.any(b)
+        assert (self.boundary is not None or abs(b.sum())<1e-9) and np.any(b)
         rhs=b[self.active]
         v=np.zeros(self.n)
+        if self.boundary is not None:
+            v[self.pins]=self.boundary[self.pins]
+            rhs=rhs-self.offset
         if self.amg is None:
             u=spsolve(self.a,rhs)
             its=1
@@ -185,6 +215,9 @@ class Mesh:
             raise ArithmeticError(f"relative current residual {err}, iterations {its}")
         v[self.active]=u
         self.solve_info.update(iterations=its,residual=float(err))
+        if self.boundary is not None:
+            b[self.pins]=self.coupling@v
+            self.solve_info['imbalance_A']=float(b.sum())
         return v,float(b@v/1000)
 
     def flow(self,v,layer):

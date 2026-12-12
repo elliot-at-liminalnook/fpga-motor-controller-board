@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Analytical tests of finite volume, plated holes, offsets and disconnected metal."""
 import math
+import numpy as np
 from dc import Mesh, RHO, FOIL, Z, ring_area
 
 
@@ -32,6 +33,23 @@ def checks():
         expect(shifted,expected)
         if h==.1:
             assert m.solve_info['unused']==1600
+    # Clip a strip at 5 and 15 mm, return 10 A to two edges at
+    # 7 mV. The pad occupies one column in the middle. A current source
+    # has to pick its own voltage. Each edge must carry exactly 5 A.
+    for h in (.2,.1,.05):
+        pad=rect(10,0,h,4)
+        data=dict(polys=[(0,rect(-10,-3,40,10)),(0,pad)],pads={'in':[(0,1)]},barrels=[])
+        m=Mesh(data,h,['in'],bounds=(5,0,15+h,4))
+        edge=np.full(m.n,np.nan)
+        edge[m.label[0,:,0]]=edge[m.label[0,:,-1]]=7.
+        m.graph(edge)
+        v,w=m.solve({'in':10.})
+        expect(v[0],7+5*5*RHO/(4*FOIL[0]))
+        expect(w,.001*10*(v[0]-7))
+        expect(m.quantities(v)['loss_W'],w)
+        assert abs(m.solve_info['imbalance_A'])<1e-7
+        fx,_=m.flow(v,0)
+        assert np.allclose(fx.sum(axis=0),np.repeat([-5.,5.],round(5/h)))
     # Two dissimilar barrels joining ideal top and bottom lands. Current
     # division proportional to the conducting annuli, not the hole count.
     land=rect(0,0,8,5)
