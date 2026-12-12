@@ -25,7 +25,7 @@ remain independent of whether the simulation reproduces the expected response.
 ## Braking and supply recovery on the review design
 
 A protection check can pass while braking performance remains **on hold**.
-In the single-axis pilot a single register change from +30 to −60 A during
+In the pre-admission single-axis pilot a single register change from +30 to −60 A during
 field weakening produced 80.24 A in a winding. The current latch interrupted
 braking 0.76 ms **before** the cable opened. The motor was coasting when
 the disconnect was supposed to exercise the overvoltage circuit. Keep
@@ -54,6 +54,42 @@ estimate keep average duty fixed and integrate lead current, capacitor
 voltage and winding current. Halve the integration step as a check.
 Recovery can trip the controller and creates a large harness current
 pulse. Verify restart, fuse stress and battery protection independently.
+
+### December 12 pulse admission and charge recovery
+
+With minimum start admission of 24 clocks the 60 A single-motor case
+now reaches the disconnect while regenerating. Require both latches
+to set **after** opening, the active gates to go off within 2 µs, and
+no re-enable. In the pilot the pack current averaged −50.90 A over the
+preceding 0.5 ms, peak phase current was 76.43 A before opening, both
+latches set 251.0 µs after opening and the active gates went off another
+0.83 µs later. The two-bank dual case must keep both axes braking without
+a latch or shutdown. These are short tests with ideal banks.
+
+The earlier frozen-power estimate misses its 25% timing comparison on
+the −40 A case. It predicts 336.7 µs against 423.0 µs, a 25.6% difference.
+Actual torque current averaged −47.57 A before opening and fell in
+magnitude as voltage rose. Retain that diagnostic. Cross-check all the
+no-dump cases with a second estimate using commanded current, ten PWM
+periods of pre-opening speed and mean bus voltage, torque constant and
+winding loss. Require active braking, time within 20% of the independent
+estimate and the same bus peak limits. Neither calculation models the
+changing current during the open interval. The overshoot in torque and
+the timing discrepancy remain open for review.
+
+In the weak-source pilot the pack recharge reached **408.1 A at 14.8 µs**.
+The 50 µs log saw only 282.7 A. Accumulate at 36 MHz for 1 ms after
+source resistance falls. This gave 8.97 A²s and 37.69 mC. Independently
+hold pre-recovery current draw fixed. For a voltage step ΔV the lead
+current increment is ΔV (exp(pt) − exp(qt)) / (L (p − q)), where p and
+q are the two real poles of the harness RLC. Use 14 parallel bulk ESRs
+plus source resistance. The predicted peak is 408.4 A after 14.9 µs.
+Divide stored mismatch energy C ΔV² / 2 by resistance to integrate
+squared excess current over its full decay. Add 2 I C ΔV and 1 ms of I²
+for a 9.83 A²s comparison. This neglects subsequent load shutdown and
+counts the entire transient tail. It cannot establish fuse clearing,
+cell, contactor or connector suitability. Verify recovery independently
+from initial precharge.
 
 ## Historical study before the Rev A interlocks
 
@@ -458,3 +494,46 @@ without a dump. The staged single-axis trial with a dump completed with
 −60.53 A before opening and a 58.19 V peak. These observations do not
 qualify current accuracy, a speed limit or the full stop. Verify startup,
 low modulation, changing widths, early inhibit and both driver polarities.
+
+## Two-axis braking corners
+
+`python3 sim/21_faults/brake_corners.py` repeats the abrupt and
+12-increment reversals with the production digital logic, modeled reduced
+speed-up inertia followed by the reference inertia, pre-cooled winding
+budget and a receptive source before disconnection. Use 3.3 V nominal,
+3.246 V early/early or early/late comparator corners, and 3.390 V
+late/late. Apply opposing 0.35% resistance errors and 3 mV comparator
+offsets. See [trip limits](../../board/dual/TRIP.md). Report first
+latch and gate shutdown after starting, pre-opening speed and current,
+peak phase current and bus voltage since 50 µs before opening, and
+resistor energy accumulated across the entire trial. Static limits are
+not applied directly to instantaneous ripple. The divider, capacitor,
+comparator and latch are simulated. An exit of zero means completion.
+
+The original case models two matched resistors switching together
+with a pure 5 µs delay. Both runs end at 78 ms. The abrupt reversal
+therefore has 15 ms after opening versus 9.5 ms for the staged case.
+Do not compare those energies as equivalent stops.
+
+Add `--split` for independent 1 µH paths and 12 ms after opening
+in **both** profiles. Model 6 mΩ switches and 0.7 V plus 1 mΩ
+recirculation diodes, with a continuous threshold crossing required
+throughout each delay. Use the same bridge, bus, harness, surge model
+and electrical solve every 27.78 ns. Compare the
+nominal and mixed trip thresholds with the following resistor paths.
+
+| Profile | First resistor | Second |
+|---|---|---|
+| matched | 0.90 Ω, 55.415 / 53.429 V, 5 µs | Same |
+| split | 0.855 Ω, 54.16 / 52.04 V, 3 µs | 0.945 Ω, 56.62 / 54.77 V, 8 µs |
+| late | 0.945 Ω, 56.62 / 54.77 V, 8 µs | Same |
+| one | Nominal | Open |
+| one_late | Late | Open |
+
+Count energy in each resistor and semiconductor path. Check terminal
+energy against those losses, final magnetic energy and backward Euler
+numerical loss (½ L Σ Δi²), with a 10 µJ energy residual limit. Flag
+diode iteration failures. Omit diode recovery, switching transients,
+thermal drift, driver supply loss and unequal mounting. This complements
+the [brake model](../../board/dual/BRAKING.md). It cannot qualify an
+actual stop, a failed resistor or the ability to hold a loaded hinge.

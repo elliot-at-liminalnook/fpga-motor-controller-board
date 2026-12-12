@@ -483,12 +483,65 @@ struct Event { long at; std::string key; double value; };
 #define CORE(n, x) top->rootp->dual_top__DOT__ch__BRA__##n##__KET____DOT__core__DOT__##x
 #define CH(n, x) top->rootp->dual_top__DOT__ch__BRA__##n##__KET____DOT__##x
 
+// Optional split brake fixture. The independent switched RL paths and
+// return diodes are solved in the existing electrical matrix. Values
+// here are test assumptions, including switch and diode drops (sim/25).
+struct BrakePath {
+    double r=.9, high=55.415, low=53.429, delay=5e-6, henry=1e-6;
+    int sw=-1, coil=-1, drain=-1, wait=0, edges=0;
+    double joule=0., peak=0., loss=0., input=0., numeric=0., prior=0.;
+    bool setting(const std::string& key,double v) {
+        if (key=="ohm") r=v;
+        else if (key=="high") high=v;
+        else if (key=="low") low=v;
+        else if (key=="delay") delay=v;
+        else if (key=="henry") henry=v;
+        else return false;
+        return r>0 && high>low && low>0 && delay>=H && henry>0;
+    }
+    void attach(Board& b,const std::string& name) {
+        b.R(name,"VBUS",name+"L",r);
+        coil=b.L(name,name+"L",name+"D",henry);
+        drain=b.s.node(name+"D");
+        sw=b.SW(name+"D","GND",.006);
+        b.s.dio.push_back({drain,b.s.node("VBUS"),.7,1000.,false});
+    }
+    void drive(Board& b,double voltage) {
+        auto& load=b.s.sw[sw];
+        // Require the condition throughout the assumed delay, like sim/25.
+        if (load.on ? voltage<=low : voltage>=high) {
+            if (++wait>=std::lround(delay/H)) {
+                load.on=!load.on;
+                wait=0;
+                ++edges;
+            }
+        } else wait=0;
+    }
+    void sample(Board& b,double voltage) {
+        double i=b.s.ind[coil].i, v=b.s.v(drain);
+        double isw=v*(b.s.sw[sw].on ? 1./.006 : 1e-9);
+        input+=H*voltage*isw;
+        peak=std::max(peak,std::fabs(i));
+        joule+=H*i*i*r;
+        loss+=H*(v*isw+(v-voltage)*(i-isw));
+        numeric+=.5*henry*(i-prior)*(i-prior);
+        prior=i;
+    }
+    void report(FILE* f,int k) const {
+        double residual=input-joule-loss-numeric-.5*henry*prior*prior;
+        fprintf(f,"bank%d_J %.8f\nbank%d_A %.8f\nbank%d_loss_J %.8f\nbank%d_numeric_J %.8f\nbank%d_error_J %.10g\nbank%d_edges %d\n",
+                k,joule,k,peak,k,loss,k,numeric,k,residual,k,edges);
+    }
+};
+
 int main(int argc, char** argv) {
     if (argc < 3) { fprintf(stderr, "usage: sim SCENARIO OUT_PREFIX\n"); return 2; }
     Verilated::commandArgs(argc, argv);
     Board b;
     build_board(b);
     bool block_return=false, with_dump=false, meter=false;
+    BrakePath banks[2];
+    int bank_count=0;
     double tvs_v = TVS_V, tvs_r = TVS_R;
     {   // the motors and the battery of this run: lines "M <channel> <what> <value>" and "G <what> <value>", before anything is built
         std::ifstream in(argv[1]); std::string line;
@@ -506,6 +559,11 @@ int main(int argc, char** argv) {
                 else if (key == "rail") { for (auto& s : b.s.src) if (s.a == b.s.node("+3V3")) { s.v = v; done = true; } }      // the 3.3 V rail's real voltage (lesson 22)
                 if (key == "block_return") { block_return = v != 0; done = true; }
                 if (key == "with_dump") { with_dump = v != 0; done = true; }
+                if (key=="bank_count" && (v==1 || v==2)) { bank_count=(int)v; done=true; }
+                for (int j=0;j<2;j++) {
+                    auto prefix="bank"+std::to_string(j+1)+"_";
+                    if (key.find(prefix)==0) done=banks[j].setting(key.substr(prefix.size()),v);
+                }
                 if (key == "drv_sleep") { b.drv_sleep = v; done = true; }
                 if (key == "vbus_sense_c") {                 // the bus reading's filter capacitor (100 nF on the board): lesson 21 tries a smaller one
                     for (int c2 = 1; c2 <= 2; c2++) { int nd = b.s.node("M" + std::to_string(c2) + "_VBUS_SENSE"); for (auto& c : b.s.cap) if (c.a == nd || c.b == nd) { c.g = v / H; done = true; } }
@@ -558,6 +616,8 @@ int main(int argc, char** argv) {
     }
     // Two matched 0.90 ohm branches switch together at nominal thresholds.
     // Lumped delay, no wire inductance or failed switches here. See sim/25.
+    if (with_dump && bank_count) { fprintf(stderr,"choose one dump model\n"); return 2; }
+    for (int j=0;j<bank_count;j++) banks[j].attach(b,"#bank"+std::to_string(j+1));
     int dump=with_dump ? b.SW("VBUS","GND",.45) : -1;
     double dump_j=0., back_j=0., peak_back=0.;
     // One millisecond after the last decrease of source impedance.
@@ -725,7 +785,9 @@ int main(int argc, char** argv) {
             if (due<0 && (load.on ? v<=53.429 : v>=55.415))
                 due=n+180; // 5 us, transport delay on both edges
         }
+        for (int j=0;j<bank_count;j++) banks[j].drive(b,b.s.v(vbus));
         b.s.step();
+        for (int j=0;j<bank_count;j++) banks[j].sample(b,b.s.v(vbus));
         if (restored>0) {
             double pack=b.s.ind[lead].i*lead_sign;
             restore_i2t+=pack*pack*H;
@@ -930,6 +992,7 @@ int main(int argc, char** argv) {
     FILE* sum = fopen((std::string(argv[2]) + ".summary").c_str(), "w");
     fprintf(sum, "clocks %ld\nunknowns %d\nswitches %zu\ndiodes %zu\npatterns %zu\nfactorings %ld\ndiode_resolves %ld\ndiode_stuck %ld\n", total, b.s.N, b.s.sw.size(), b.s.dio.size(), b.s.cache.size(), b.s.factorings, b.s.resolves, b.s.stuck);
     fprintf(sum, "frames %ld\nacks %ld\nshoot_through_clocks %ld\nkicks %ld\npeak1 %.3f\npeak2 %.3f\n", frames_played, acks, shoot, kicks, peak[0], peak[1]);
+    for (int j=0;j<bank_count;j++) banks[j].report(sum,j+1);
     if (restore_time>0) fprintf(sum,"restored_peak_A %.8f\nrestored_delay_s %.10f\nrestored_i2t %.9f\nrestored_charge_C %.10f\nrestored_remaining %d\n",
             restore_peak,restore_delay,restore_i2t,restore_charge,restored);
     fprintf(sum,"dump_j %.7f\ndump_bursts %d\nback_j %.7f\npeak_back %.7f\n",dump_j,bursts,back_j,peak_back);

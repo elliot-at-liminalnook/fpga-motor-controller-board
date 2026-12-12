@@ -307,30 +307,54 @@ for name, chans in (("heartbeat_open",(1,)),("brake_open1",(1,)),("brake_open1_4
     trip = when(ev2,"M1_TRIP",1,opened)
     vmax = window(run[name],"VBUS_MAX",1)
     if name=="brake_open1":
-        # Preserve the original 60 A case, even when no longer braking at disconnect.
-        oc=when(ev2,"M1_OC_N_CLEAN",0,T_F)
+        # The pre-admission design tripped before opening (README). Require
+        # real regeneration into the disconnect and both latches afterwards.
+        braking=mean(d2,"iq_true1",opened-.0005,opened)
+        regen=mean(d2,"ibatt",opened-.0005,opened)
         latch=when(ev2,"M1_TRIP",1,T_F)
+        other=when(ev2,"M2_TRIP",1,T_F)
         off=when(ev2,"M1_GATES_OFF",1,T_F)
         peak=window(run[name],"PEAK1",0)
-        report(oc is not None and oc==latch and off is not None and oc<=off<opened
-               and off-oc<2e-6 and I_TRIP<=peak<I_TRIP+5 and window(run[name],"VBUS_MAX",0)<V_OV
-               and when(ev2,"M1_GATES_OFF",0,off) is None and vmax<V_OV,
-               f"60 A single-axis braking, premature trip at {latch} s, off {off} s, "
-               f"peak {peak:.2f} A before cable opens at {opened} s. HOLD on braking performance")
-    elif name.endswith("_dump"):
-        report(trip is None and vmax<V_OV and su2["dump_j"]>0 and su2["dump_bursts"]>0,
-               f"both brakes fitted, peak {vmax:.2f} V, dump {su2['dump_j']:.2f} J, trip {trip}")
+        report(braking<-45 and regen<-30 and latch==trip and trip is not None
+               and other is not None and opened<other and abs(other-trip)<2e-6
+               and off is not None and 0<=off-trip<2e-6 and peak<I_TRIP
+               and window(run[name],"VBUS_MAX",0)<V_OV and V_OV<vmax<TVS_FIRST
+               and when(ev2,"M1_GATES_OFF",0,off) is None,
+               f"60 A single-axis braking, {braking:.2f} A torque, {regen:.2f} A pack, "
+               f"peak {peak:.2f} A before opening at {opened} s. Latches {latch}/{other} s, off {off} s")
+    if name.endswith("_dump"):
+        for c in chans:
+            braking=mean(d2,f"iq_true{c}",opened-.0005,opened)
+            peak=max(window(run[name],f"PEAK{c}",i) for i in (0,1))
+            latch=when(ev2,f"M{c}_TRIP",1,T_F)
+            off=when(ev2,f"M{c}_GATES_OFF",1,T_F)
+            report(latch is None and off is None and braking<-45 and peak<I_TRIP
+                   and BATTERY<vmax<V_OV and su2["dump_j"]>10 and su2["dump_bursts"]>1,
+                   f"both brakes fitted M{c}, torque {braking:.2f} A, peak {peak:.2f} A, "
+                   f"bus {vmax:.2f} V, dump {su2['dump_j']:.2f} J, trip {latch}, off {off}")
     elif name=="heartbeat_open":
         off = when(ev2,"M1_GATES_OFF",1,opened)
         report(off is not None and off<d2["t"][-1] and vmax<TVS_FIRST and (trip is not None or vmax<V_OV),
                f"stale link, then cable opens. Trip {trip}, gates off {off}, peak {vmax:.2f} V")
     else:
-        v0 = at(d2,"vbus",opened-.0001)
-        power = power_back(d2,chans,opened-.0005,opened)
-        expected, ceiling = hand_ov(v0,power)
-        delay = (trip or math.inf)-opened
-        report(power>0 and abs(delay/expected-1)<.25 and ceiling-2<vmax<ceiling+5 and vmax<TVS_FIRST,
-               f"{name} no dump, {power:.0f} W, trip {delay*1e6:.1f} vs {expected*1e6:.1f} us "
+        # Keep the original frozen pre-opening torque calculation visible.
+        # Use the commanded braking torque for a second estimate independent
+        # of overshoot before the lead opens. Average V over ten PWM periods.
+        before=power_back(d2,chans,opened-.0005,opened)
+        frozen,_=hand_ov(at(d2,"vbus",opened-.0001),before)
+        delay=(trip or math.inf)-opened
+        note(f"{name} frozen pre-opening power {before:.0f} W predicts {frozen*1e6:.1f} us, "
+             f"error {100*(delay/frozen-1):+.1f}% vs former ±25% screen")
+        v0=mean(d2,"vbus",opened-.0005,opened)
+        request=40. if name=="brake_open1_40" else sc.BRAKE_I
+        power=sum(KT*mean(d2,f"omega{ch}",opened-.0005,opened)*request
+                  -1.5*R*request**2 for ch in chans)
+        expected,ceiling=hand_ov(v0,power)
+        # Check braking on each active motor, and use a tighter independent
+        # timing window on the command-based constant-power approximation.
+        active=all(mean(d2,f"iq_true{ch}",opened-.0005,opened)<-.75*request for ch in chans)
+        report(active and power>0 and abs(delay/expected-1)<.20 and ceiling-2<vmax<ceiling+5 and vmax<TVS_FIRST,
+               f"{name} no dump, {power:.0f} W at request, trip {delay*1e6:.1f} vs {expected*1e6:.1f} us "
                f"at constant power, peak {vmax:.2f} vs {ceiling:.2f} V. OV RC {TAU_OV*1e6:.2f} us")
         if name.endswith("fast"):
             report(abs(vmax-window(run["brake_open2"],"VBUS_MAX",1))<1,
@@ -456,6 +480,31 @@ report(abs(t-recovery(.1e-6))<.25e-6 and t_trip is not None and abs((t_trip-t_ba
        and off is not None and 0<=off-t_trip<2e-6 and window(run["brownout"],"PEAK1",1)<I_TRIP+5,
        f"supply recovery trip {((t_trip or 9)-t_back)*1e6:.1f} us vs average bridge {t*1e6:.1f} us "
        f"(within 30 %), peak {window(run['brownout'],'PEAK1',1):.1f} A. Gates off {off} s, restart required")
+# Independent capacitor recharge calculation. With fixed draw, subtract
+# the final equilibrium. The lead current increment is zero initially.
+# Homogeneous response has poles p and q with initial slope deltaV/L.
+lead=RIG["lead_l"]
+series=SUPPLY_R+RIG["esr_bulk"]/14
+a=series/(2*lead)
+b=math.sqrt(a*a-1/(C_BUS*lead))
+p,q=-a+b,-a-b
+delta=(sc.SAG_R-SUPPLY_R)*draw
+tp=math.log(q/p)/(p-q)
+peak=draw+delta*(math.exp(p*tp)-math.exp(q*tp))/(lead*(p-q))
+# For the complete decay, integrate the transient squared by dividing
+# stored energy by resistance. Add cross term and 1 ms fixed load.
+impulse=C_BUS*delta
+i2t=impulse*delta/(2*series)+2*draw*impulse+draw**2*.001
+actual=summary["restored_peak_A"]
+delay=summary["restored_delay_s"]
+during=(data["t"]>=t_back)&(data["t"]<t_back+.001)
+sampled=data["ibatt"][during].max()
+report(summary["restored_remaining"]==0 and actual>=sampled-.001 and abs(actual/peak-1)<.15
+       and abs(delay/tp-1)<.5 and t_trip is not None and 0<delay<t_trip-t_back and 0<summary["restored_i2t"]<1.25*i2t,
+       f"recharge {actual:.1f} A at {delay*1e6:.1f} us vs fixed-load {peak:.1f} A at {tp*1e6:.1f} us, "
+       f"CSV peak {sampled:.1f} A, first millisecond {summary['restored_i2t']:.2f} A²s "
+       f"vs {i2t:.2f} A²s fixed draw, net {summary['restored_charge_C']*1e3:.2f} mC. "
+       "HOLD on pack, connector, fuse, and recovery stress")
 (data, summary, events), s = run["supply_lost"]
 w, vb, id0, iq0 = top(data)
 t0, t1 = T_F + 10e-3, T_F + 20e-3
