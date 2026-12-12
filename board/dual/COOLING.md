@@ -89,8 +89,15 @@ Q2 result independently. It uses both channels, sector 3, a 1 mm grid,
 | 50.4 V, 100 mA | 19.25 s | 0.50 s | 102.68 °C |
 | 60.3 V, 80 mA | 17.00 s | 0.50 s | 120.55 °C |
 
-The 4.45 °C remaining in the last case does not bound numerical or
-physical uncertainty. Verify the actual current decay, source spreading,
+Repeat the high-voltage cases at 0.125 s resolution. The half-second
+peak rises to 120.79 °C after 16.75 s preheat. The full second rises to
+129.15 °C after 16.125 s. With the 96.8 K·mm²/W interface below,
+the 0.25 s step gives 116.04 °C for half a second and 124.00 °C
+for one second. The smaller model impedance is a material sensitivity.
+Keep the shorter command limit for both interfaces.
+
+The remaining 4.21 °C in the finer reference calculation does not bound
+numerical or physical uncertainty. Verify the actual current decay, source spreading,
 temperature gradients and previous duty before enabling high current.
 See the archived `earlier.csv` and `earlier-high.csv` in geometry/R.
 
