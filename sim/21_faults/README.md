@@ -423,3 +423,38 @@ has three more columns at its end. Lessons 14, 15 and 16 use none of
 these, and no run of theirs reaches the surge diode's voltage. All three
 were run again with the changed rig on 2026-12-10 and pass (41, 38 and 50
 checks).
+
+## Minimum commands during braking
+
+Run `python3 sim/21_faults/pulse_screen.py` from the repository root.
+The C++ monitor counts the consecutive 36 MHz samples of each mutually
+exclusive command accepted at the six driver inputs, before propagation
+and gate delays. Count only pulses that end. Track ends with enable low
+or readiness lost separately. A logic shutdown with enable still high can
+also truncate a pulse. Never delay a stop to meet a width target.
+
+The 24-clock screen (667 ns) is a design trial. It is not a characterized
+minimum at the MOSFET. In these runs the model starts with cooling credit,
+temporarily uses reduced inertia, restores the reference inertia 10 ms
+before reversal and keeps the pack and speed guards active. The dual
+case uses ideal dump banks. Compare both the pre-opening torque current
+and the protection events. A script exit of zero only means that the
+measurement ran and its consistency checks passed.
+
+| December 12 trial on both axes | Minimum clocks | Pulses below 24 | Bus peak | Trips |
+|---|---:|---:|---:|---|
+| Original compare, 0 to 900 | 1 | 188 of 11,359 | 59.45 V | Neither |
+| Constrain compare to 65 through 836 | 24 | 0 of 11,051 | 59.31 V | Both |
+| Require 12 clocks before starting | 12 | 123 of 11,272 | 59.44 V | Neither |
+| Require 24 clocks before starting | 24 | 0 of 11,193 | 59.60 V | Neither |
+
+The constrained compare changed the available modulation and reduced
+speed to 13,683 and 13,673 rpm from 14,167 and 14,146 rpm. It lost
+both axes within 0.67 ms after disconnection. Reject that change.
+The 24-clock admission trial retained 14,063 and 14,038 rpm. It also
+changed the single-axis reversal. At 60 A the original overcurrent trip
+preceded the opening, while the trial tripped 251 µs after the opening
+without a dump. The staged single-axis trial with a dump completed with
+−60.53 A before opening and a 58.19 V peak. These observations do not
+qualify current accuracy, a speed limit or the full stop. Verify startup,
+low modulation, changing widths, early inhibit and both driver polarities.

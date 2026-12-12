@@ -287,7 +287,13 @@ struct Board {
         combinational();
     }
     // ---- gate driver (DRV8353, six-command mode, its reset state). SLVSDY6A p30 table 1.
-    struct Drv { Sig en; int nfault; std::array<Sig, 6> in; std::array<int, 6> g; double awake; std::deque<std::array<char, 6>> line; std::array<int, 6> off_for; double low_for; std::array<int,6> delay; DriverSpi spi; int cs, sc, sdi, sdo, adc_cs; long early; };
+    struct Drv { Sig en; int nfault; std::array<Sig, 6> in; std::array<int, 6> g; double awake; std::deque<std::array<char, 6>> line; std::array<int, 6> off_for; double low_for; std::array<int,6> delay; DriverSpi spi; int cs, sc, sdi, sdo, adc_cs; long early;
+        // Complete commands at the driver inputs. Never lengthen an
+        // interrupted pulse. Log shutdown separately from ordinary PWM.
+        std::array<int,6> width{};
+        int shortest=0;
+        long pulses=0, narrow=0, interrupted=0;
+    };
     std::vector<Drv> drvs;
     // HOW LONG AFTER ENABLE GOES LOW THE GATES GO OFF. The datasheet gives one figure: "turnoff time, ENABLE = 0 V to device
     // sleep mode", 1 ms AT MOST (SLVSDY6A p12, tSLEEP), and a low pulse of 5 to 40 us is a fault reset, not a stop (p12,
@@ -324,6 +330,15 @@ struct Board {
             std::array<char, 6> now = v.line.front(); v.line.pop_front();
             for (int k = 0; k < 6; k++) {
                 char& g = gate[v.g[k]];
+                if (want[k]) ++v.width[k];
+                else if (v.width[k]) {
+                    if (ready && pin) {
+                        ++v.pulses;
+                        if (!v.shortest || v.width[k]<v.shortest) v.shortest=v.width[k];
+                        if (v.width[k]<24) ++v.narrow;
+                    } else ++v.interrupted;
+                    v.width[k]=0;
+                }
                 int other = k ^ 1;
                 // Edge delay beyond the common 200 ns propagation.
                 // Count down reversals only while the request persists.
@@ -902,6 +917,8 @@ int main(int argc, char** argv) {
     int ndrv=0;
     for (auto& v : b.drvs) {
         ++ndrv;
+        fprintf(sum,"pwm_complete%d %ld\npwm_min%d %d\npwm_under24_%d %ld\npwm_disabled%d %ld\n",
+                ndrv,v.pulses,ndrv,v.shortest,ndrv,v.narrow,ndrv,v.interrupted);
         fprintf(sum,"drv_pass%d %u\ndrv_early%d %ld\ndrv_overlap%d %u\n", ndrv,v.spi.passes, ndrv,v.early, ndrv,v.spi.overlap);
     }
     for (auto& a : b.adcs) fprintf(sum, "adc %s samples %ld writes %ld pin_cfg %d gpio_cfg %d drive %d gpo %d seq %d bad_outputs %ld\n", a.ref.c_str(), a.samples, a.writes, a.reg[5], a.reg[7], a.reg[9], a.reg[0xB], a.reg[0x10], a.bad_outputs);
