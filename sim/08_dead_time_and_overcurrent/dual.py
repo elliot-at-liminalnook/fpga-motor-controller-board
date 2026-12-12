@@ -160,7 +160,7 @@ L_STRAY = 10e-9                                                # H, the board's 
 # and the table under it DISAGREE on two fields; both readings are carried, "a" the picture's, "b" the table's.
 RESET = dict(name="comparison: the driver's reset values", P=15, N=15, TDRIVE=3, DEAD=1, MODE=1, ACT=0, VDS=(13, 9), DEG=(1, 2))
 LESSON = dict(name="the lesson's words (0x343, 0x643, 0x328)", P=4, N=3, TDRIVE=2, DEAD=3, MODE=0, ACT=1, VDS=(8, 8), DEG=(2, 2))
-PROPOSED = dict(name="configured (0x343, 0x243, 0x329)", P=4, N=3, TDRIVE=2, DEAD=3, MODE=0, ACT=1, VDS=(9, 9), DEG=(2, 2))
+PROPOSED = dict(name="configured (0x380, 0x380, 0x329)", P=8, N=0, TDRIVE=3, DEAD=3, MODE=0, ACT=1, VDS=(9, 9), DEG=(2, 2))
 AS_BUILT = PROPOSED
 
 # ---- the simple MOSFET of the simulation: the lesson's, three capacitors and a square-law channel
@@ -315,8 +315,8 @@ TOL_FAST, TOL_SLOW, TOL_BUMP, TOL_GAP, TOL_HEAT = 0.10, 0.05, 0.10, 0.05, 0.05
 CASES = [  # label, bus, load, settings, hold, checked
     ("reset comparison (1000 / 2000 mA), full battery", V_FULL, I_HELD, (I_P, I_N), True),
     (f"reset comparison (1000 / 2000 mA), bus at its {V_TRIP} V trip", V_TRIP, I_HELD, (I_P, I_N), True),
-    ("configured (300 / 300 mA), full battery", V_FULL, I_HELD, (I_P2, I_N2), True),
-    (f"configured (300 / 300 mA), bus at its {V_TRIP} V trip", V_TRIP, I_HELD, (I_P2, I_N2), True),
+    ("configured (550 / 100 mA), full battery", V_FULL, I_HELD, (I_P2, I_N2), True),
+    (f"configured (550 / 100 mA), bus at its {V_TRIP} V trip", V_TRIP, I_HELD, (I_P2, I_N2), True),
     (f"configured, battery low ({V_LOW:g} V), driver NOT holding (150 kohm only)", V_LOW, I_HELD, (I_P2, I_N2), False),
 ]
 fig, axes = plt.subplots(3, 1, figsize=(9, 8), sharex=True)
@@ -402,8 +402,8 @@ w4 = s["TDRIVE"] << 8 | s["P"] << 4 | s["N"]
 w5 = s["DEAD"] << 8 | s["MODE"] << 6 | s["DEG"][0] << 4 | s["VDS"][0]
 w6 = 0b0_1_0_10_1_000_11
 print(f"  0x02 Driver Control  0x{s['ACT'] << 10:03X}  OCP_ACT=1 (a trip stops all three half-bridges), six separate commands")
-print(f"  0x03 Gate Drive HS   0x{w3:03X}  unlocked, IDRIVEP 300 mA, IDRIVEN 300 mA")
-print(f"  0x04 Gate Drive LS   0x{w4:03X}  CBC=0, TDRIVE 2000 ns, IDRIVEP 300 mA, IDRIVEN 300 mA")
+print(f"  0x03 Gate Drive HS   0x{w3:03X}  unlocked, IDRIVEP 550 mA, IDRIVEN 100 mA")
+print(f"  0x04 Gate Drive LS   0x{w4:03X}  CBC=0, TDRIVE 4000 ns, IDRIVEP 550 mA, IDRIVEN 100 mA")
 print(f"  0x05 OCP Control     0x{w5:03X}  dead time 400 ns, latched, deglitch 4 us, VDS_LVL 0.6 V   <- the lesson's 0x328 (0.5 V) with the level one step up")
 print(f"  0x06 CSA Control     0x{w6:03X}  the reset word with DIS_SEN=1 (the shunt trip can see nothing)")
 report((s['ACT'] << 10, w3, w4, w5, w6) == driver_words, "five words agree bit for bit with drv8353_cfg.v")

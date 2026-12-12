@@ -1,6 +1,11 @@
 # Bringing up the first two-channel board on the bench
 
-**What to take away:** the first board is powered in eight stages. Each
+**Review draft. All powered stages are on hold.** Resolve the outstanding
+fixture, switching stress, calibration and cooling issues in the review
+package before using the staged procedure. A calculation in this document
+does not authorize a bench test.
+
+The proposed procedure uses eight stages. Each
 stage adds one thing, and each has a table of what to read and how far
 off it may be. Do not go on to a stage until the one before it reads
 right. The hardware trip is proven at a small current, with nothing
@@ -52,6 +57,10 @@ Read this first. Some stages cannot be done as the project stands.
 <!-- BEGIN blocked -->
 | Stage | What stands in the way today | Source |
 |---|---|---|
+| All powered stages | Hold for independent electrical review, qualified tooling and owner authorization. No fabrication release. | REV-A-PLAN.md |
+| Stage 5 onward | Verify both trip latches, gate blanking, readback, off-state immunity and turn-off voltage on a protected low-energy fixture before proceeding | fpga/dual/DRV8353.md |
+| Stages 7 and 8 | Use independent mechanical restraint. Prove calibration, current limits, charge blocking and braking under component variation first | BATTERY.md and BRAKING.md |
+| Stage 8 | Hold for measured switching stress under faults and cooling validation with both channels. Never reproduce a cable short on an unprotected supply | COOLING.md and fields/README.md |
 | Stage 4 | no open-source tool has been chosen to load the FPGA, and no programmer | `fpga/dual/README.md`, "Loading. NOT DONE". Ask the owner before installing one |
 | All | Verify fixture clearance and measurement loading before use | See TEST-POINTS.md |
 <!-- END blocked -->
@@ -68,7 +77,7 @@ Each row is a number from the project, with where it is written.
 | Connecting a live, stiff supply rings the bus above its parts' rating. A bench supply with a large output capacitor is such a source | 82 V on the bus with half a metre of lead and a 2 mΩ source, against the 80 V of the gate drivers and bulk capacitors; about 764 A even with the assumed battery. Charge through 4.7 Ω ±5% with verified voltage match and timeout per BATTERY.md | lesson 12 on this board (`sim/12_power_on/DUAL.md`); `circuit.py` REQUIRED_OFF_BOARD |
 | Treat the supply as unable to receive charge. Calculate the worst case with both brake loads open. Require qualified external loads and cutoffs before rotation. | from 24 V the capacitors take 2.09 J before the over-voltage trip's lowest level, 59.1 V. A rotor of 1e-4 kg m² (lesson 14's assumption) holds that much at 1,900 rpm; the same motor can reach about 6,100 rpm on 24 V. The trip then switches the bridge off at 59.1 to 62.1 V and the bus STAYS there (see the first row). With a bridge off, a motor turned fast enough charges the bus by itself: the FPGA must keep the motor's own voltage, wire to wire, under 58 V | lessons 04 and 13 on this board; lesson 15 (top speed, scaled by the voltage); `circuit.py` FPGA_MUST and its over-voltage divider |
 | No board fuse. A battery requires the qualified harness | Use current limiting on the bench. The candidate external 10NH1GBAT80B is rated 80 A. Require verified clearing for prospective faults up to 10080 A. | BATTERY.md, Mersen battery fuse data p2, lesson 24 |
-| Loss of gate driver configuration | On every start, check registers 2 to 6 against 400, 343, 243, 329, 2A3 (hex). Require readback before PWM. Bit 11 flags a mismatch or nFAULT. Verify 300 mA source and sink settings, actual gate edges and no simultaneous conduction. See fpga/dual/DRV8353.md. The gate driver cannot limit winding current on its own. | lessons 02 and 08 on this board (`DUAL.md` in each); IPB027N10N5 p4 |
+| Loss of gate driver configuration | On every start, check registers 2 to 6 against 400, 380, 380, 329, 2A3 (hex). Require readback before PWM. Bit 11 flags a mismatch or nFAULT. Verify 550 mA source and 100 mA sink settings, actual gate edges and no simultaneous conduction. See fpga/dual/DRV8353.md. The gate driver cannot limit winding current on its own. | lessons 02 and 08 on this board (`DUAL.md` in each); IPB027N10N5 p4 |
 | The bulk capacitors' ripple rating | checked for about 30 A held in both motors at once, not the 60 A the FPGA allows after reset | `circuit.py` FPGA_MUST (lesson 09 on this board) |
 | The module can be plugged in turned half a turn | 5 V lands on other pins. Nothing electrical stops it | `circuit.py`, block 2, NOT COVERED (a); OPEN |
 | The power-up state of the two trip latches is not defined | TRIP may read high or low until the FPGA has clocked TRIP_RESET once | `circuit.py`: U20, U41 have no power-on reset drawn. No reference: read from the circuit, not from a lesson |
@@ -103,7 +112,7 @@ The rules that follow from the table:
 | Bench supply 1, floating, with an adjustable current limit and an output switch | 24 V at 1.5 A for stages 2 to 7; a limit that can be set to 500 mA | the settings table |
 | Bench supply 2, floating | 5 V at 40 mA for the cable side; in stage 6, 14 A at a volt or two for the static trip test | the cable side is powered from the cable (`circuit.py`, block 7); the scaled trip is at 8.4 to 13.3 A |
 | Multimeter | volts to 3 digits after the point on the 3.3 V rail; ohms up to 150.0 kΩ | the 3.3 V rail's band is 3.246 to 3.390 V |
-| Oscilloscope, two channels, two ×10 probes | edges of 12.1 ns and a gap of 417 ns; probes rated over 100 V | lesson 02 on this board (the edge as the board is); `dual_top.v` (the dead time) |
+| Oscilloscope with matched differential probes | resolve 12.1 ns edges and 2889 ns command gaps. Confirm common-mode range, transient voltage rating, bandwidth and rejection at edge frequencies | lesson 02 reset transient screen and FPGA timing |
 | Current probe or clamp, DC | 14 A for stage 6; 80 A for stage 8 | the trip levels |
 | CAN FD adapter that Linux shows as a network device, with the cable's 5 V and stop wire brought out | identifier 0x100 (motor 1) and 0x110 (motor 2) | `dual_top.v` (CAN_ID, a placeholder); `host/motorctl` (python-can, untested on hardware) |
 | A programmer for the module's four programming pins | NOT CHOSEN | `fpga/dual/README.md`, "Loading" |
@@ -341,9 +350,12 @@ No motor is connected. The CAN adapter is connected, with the stop wire
 high. Current target zero. Ask one channel to run (`torque 0` for a few
 seconds, from `host/`), and probe while it runs.
 
-Probe the gates at the MOSFETs' own gate leads. For a high-side gate use
-two probes and let the scope subtract: both ground clips stay on the
-board's ground.
+With all power removed and stored energy discharged, connect rated
+differential probes directly between each gate and its local source.
+Check the probe limits, deskew and reference connections before enabling
+the test. Never connect an earth clip to a switching node or defeat the
+scope's protective earth. See the
+[Tektronix probing guide](https://www.tek.com/en/documents/application-note/probing-techniques-accurate-voltage-measurements-power-converters-oscillos).
 
 <!-- BEGIN stage5 -->
 | # | Probe | Expect | Band | Source |
@@ -352,10 +364,10 @@ board's ground.
 | 5.2 | DVDD | 5 V | 4.75 to 5.25 V | DRV8353 p12 |
 | 5.3 | VGLS | 14.5 V | 13 to 16 V | DRV8353 p12, VM at 15 V or more |
 | 5.4 | INH and INL of one phase at their pull-down resistors (two probes) | 20 kHz, each high about half the time, never both high | period 50 µs | `dual_top.v`: HALF |
-| 5.5 | the gap between INL falling and INH rising, and the other way | 417 ns | 15 clocks of 27.8 ns; allow one clock either way for the two pins' own delays (an allowance) | `dual_top.v`: DEAD |
+| 5.5 | the gap between INL falling and INH rising, and the other way | 2889 ns | 104 clocks of 27.8 ns; allow one clock either way for the two pins' own delays (an allowance) | `dual_top.v`: DEAD |
 | 5.6 | low-side gate (the MOSFET's gate lead) against ground | 0 V and 11 V | 9.5 to 12.5 V; never over 20 V | DRV8353 p13; IPB027N10N5 p3 |
-| 5.7 | high-side gate minus the motor pad (two probes, both clips on ground, the scope subtracting) | 0 V and 10.5 V | 9 to 12 V | DRV8353 p13 |
-| 5.8 | both gates below threshold | positive gap on every edge | At 50.4 V and 76 A the reference simulation gives 279 ns (278 ns by hand). Check at the actual operating point. Reject overlap | sim/08 dual.py, 300 mA gate setting |
+| 5.7 | high-side gate to local source with a suitably rated differential probe | 0 V and 10.5 V | 9 to 12 V | DRV8353 p13 |
+| 5.8 | both gates below threshold | positive gap on every edge | At 50.4 V and 76 A the configured model gives about 2272 ns. Verify both directions across load and temperature. Reject overlap | sim/08 dual.py, 550 mA on and 100 mA off |
 | 5.9 | the motor pad | a square wave, 0 V to the bus, 20 kHz |  |  |
 | 5.10 | the rise in supply current when both channels run with no motor | about 69 mA or less | several times that, or the supply in its limit: both MOSFETs of a pair are on together. Stop | two drivers awake (17 mA each at most, DRV8353 p12), their gate charge (9.9 mA each, lesson 02) and six phase nodes of 5.22 nF charged 20,000 times a second (0.36 W) |
 | 5.11 | nFAULT of each driver | high |  | a low means the driver reports a fault: read status |
@@ -394,9 +406,9 @@ Then the test resistors come off, and row 2.9 is read again.
 | 6.3 | static test, positive side: supply 2 with + on the board's ground and − on a motor pad | the same, through the upper threshold | the motor pad sits up to 1.2 V below ground, inside what the amplifier (-4 V) allows | INA240 p4; ADS7038 p4 |
 | 6.4 | `clear` from the host | TRIP low again |  | the latch is clocked by TRIP_RESET |
 | 6.5 | motor connected, rotor free: `torque 4 --seconds 1` | 4 A in the clamp and in register 10; the rotor swings to one place and holds | under half the scaled trip's lowest; reading within 1.7 % and one converter step | shunt 1 %, INA240 p5, and the rail being 3.318 V where the FPGA's scale takes 3.3 V |
-| 6.6 | `torque 17 --seconds 1`: more than the scaled trip's highest | status: tripped. Every gate off about 2.08 µs after the level is passed; the current peaks about 1.6 A above it | 24 V over two windings of 16 µH for 2.08 µs; another motor: bus / (2 L) × 2.08 µs | lesson 14 (2.08 µs); the trip's own filter is 1.0 µs (TRIP_A), fixed |
+| 6.6 | `torque 17 --seconds 1`: more than the scaled trip's highest | status: tripped. Every gate off about 2.89 µs after the level is passed; the current peaks about 2.2 A above it | 24 V over two windings of 16 µH for 2.89 µs; another motor: bus / (2 L) × 2.89 µs | lesson 14 (2.89 µs); the trip's own filter is 1.0 µs (TRIP_A), fixed |
 | 6.7 | the FPGA's own limits during 6.6 | did NOT act: its over-current fault is at 80 A for 3 periods and register 32 at 60 A | so what stopped the bridge was the board | `safety.v` I_TRIP, TRIP_N; `registers.py` |
-| 6.8 | scope on a low-side MOSFET's drain (the motor pad) at the moment of 6.6, and at the edges in 6.5 | overshoot above the bus: by hand 1.67 V for each ampere, so about 7 V at 4 A | WRITE IT DOWN. Volts per ampere × 85 A + 62.1 V must stay under 100 V before stage 8 | lessons 02 and 08: the 10 nH is assumed, this measures it |
+| 6.8 | low-side drain to source and high-side drain to source with differential probes | record turn-off peaks at each low-energy step | stop for unexplained ringing or any loss of margin below 100 V. Require independent review before increasing energy | sim/02_gate_drive/extracted.py, geometry-specific R and L |
 <!-- END stage6 -->
 
 Rows 6.2 and 6.3 need no switching at all: the bridge is asleep and the

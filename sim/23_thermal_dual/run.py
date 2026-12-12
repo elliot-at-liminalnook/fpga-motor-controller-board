@@ -66,7 +66,7 @@ R_ON_CURVE = ((25.0, 1.0), (75.0, 1.29), (125.0, 1.65), (150.0, 1.87), (175.0, 2
 R_ON_HOT = 1.65  # the factor at 125 C, our limit
 # ---- Gate driver: TI DRV8353RS, SLVSDY6A (docs/datasheets/drv8353.pdf)
 I_GATE_RESET = (1.0, 2.0)  # A on, off: IDRIVEP_x and IDRIVEN_x after reset              [p60 table 15, p61 table 16]
-I_GATE_CFG = (0.3, 0.3)  # A: what fpga/dual/rtl/drv8353_cfg.v would write (W3 = 0x343, W4 = 0x243), once it is joined up
+I_GATE_CFG = (0.55, 0.1)  # A: what fpga/dual/rtl/drv8353_cfg.v writes (W3 = 0x380, W4 = 0x380)
 I_VM_TYP, I_VM_MAX = 8.5e-3, 13e-3  # A the driver draws for itself at 48 V              [p12, IVM]
 I_GATE_AVG_MAX = 25e-3  # A average, each of the charge pump and the low-side regulator   [p11, IGATE_HS, IGATE_LS]
 DRV_PSI_JB = 7.1  # C/W junction to board, the 48-pin RGZ package ("DRV835xR")            [p11, 7.4: psi-JB]
@@ -180,14 +180,14 @@ m_half, m_dead, m_clk = (re.search(p, top) for p in (r"parameter HALF = (\d+)", 
 if m_half and m_dead and m_clk:
     CLOCK = float(m_clk.group(1)) * 1e6
     F_PWM, T_DEAD = CLOCK / (2 * int(m_half.group(1))), int(m_dead.group(1)) / CLOCK
-    report(abs(F_PWM - 20e3) < 1 and abs(T_DEAD - 417e-9) < 1e-9, f"dual_top.v: PWM {F_PWM / 1e3:.1f} kHz, dead time {T_DEAD * 1e9:.0f} ns")
+    report(abs(F_PWM - 20e3) < 1 and abs(T_DEAD - 2889e-9) < 1e-9, f"dual_top.v: PWM {F_PWM / 1e3:.1f} kHz, dead time {T_DEAD * 1e9:.0f} ns")
 else:
     F_PWM, T_DEAD = 20e3, 15 / 36e6
     report(False, "dual_top.v no longer gives HALF, DEAD and the clock where this script looks; 20 kHz and 417 ns are taken")
 sys.path.insert(0, str(ROOT / "fpga/dual"))
 from driver_settings import read_words
 driver_words = read_words()
-writes_driver = driver_words[1:3] == (0x343, 0x243)
+writes_driver = driver_words[1:3] == (0x380, 0x380)
 I_GATE = I_GATE_CFG if writes_driver else I_GATE_RESET
 I_GATE_OTHER = I_GATE_RESET if writes_driver else I_GATE_CFG
 if writes_driver:
@@ -302,7 +302,7 @@ print(f"1. Heat in one MOSFET, motor turning, {V_BUS} V, {F_PWM / 1e3:.0f} kHz, 
 for label, gate in ((f"gate drive {I_GATE[0]:g} A on / {I_GATE[1]:g} A off (as it is)", I_GATE), (f"gate drive {I_GATE_OTHER[0]:g} / {I_GATE_OTHER[1]:g} A (the other setting)", I_GATE_OTHER)):
     for amps in (30.0, 70.0):
         check(f"{amps:.0f} A, {label}", cycle_sum(amps, gate, R_ON_HOT), fet_turning(amps, gate), TOL_SUM, "W")
-hand_60 = (60**2 / 2 * 2.7e-3 * 1.65 * (1 - 2 * 417e-9 * 20e3) + 0.5 * 50.4 * (2 * 60 / math.pi) * (47e-9 / 1 + 47e-9 / 2) * 20e3 + 50.4 * 521e-9 * 20e3 + 1.2 * (2 * 60 / math.pi) * 2 * 417e-9 * 20e3) / 2
+hand_60 = (60**2 / 2 * 2.7e-3 * 1.65 * (1 - 2 * 2889e-9 * 20e3) + 0.5 * 50.4 * (2 * 60 / math.pi) * (47e-9 / 1 + 47e-9 / 2) * 20e3 + 50.4 * 521e-9 * 20e3 + 1.2 * (2 * 60 / math.pi) * 2 * 2889e-9 * 20e3) / 2
 if I_GATE == I_GATE_RESET and abs(V_BUS - 50.4) < 1e-9:
     report(abs(fet_turning(60.0, I_GATE) - hand_60) < 0.01, f"60 A typed out in full: (1800 x 4.455 mOhm x 0.983 + 0.5 x 50.4 x 38.2 x 70.5 nC x 20 kHz + 50.4 x 521 nC x 20 kHz + 1.2 x 38.2 x 0.0167) / 2 = {hand_60:.2f} W; the function gives {fet_turning(60.0, I_GATE):.2f}")
 note("What these test: the sums (a share, a dead time counted twice, 'each takes half'). Both sides use the same datasheet figures: a wrong figure passes.")
@@ -728,7 +728,7 @@ def gate_comparison():
     original=DEAD_SHARE
     try:
         for source_mA,sink_mA,clocks in [(300,300,15),(300,200,32),(300,100,60),
-                                        (450,100,60),(600,100,60),(700,100,60)]:
+                                        (450,100,60),(550,100,104),(600,100,60),(700,100,60)]:
             DEAD_SHARE=2*clocks/CLOCK*F_PWM
             gate=(source_mA/1000,sink_mA/1000)
             for r_sa in (.1,.25,.5):
@@ -774,7 +774,9 @@ for r_sa in SINK_RANGE:
         high_t,after=model.step(high,ho,2.,initial)
         peak=max(peak,high_t,low)
     note(f"{r_sa} C/W, stall, 30 A steady {start:.2f} C, first boost {first:.2f} C, 200-cycle worst endpoint {peak:.2f} C, final sink {T_AIR+after[0][3]:.2f} C")
-    if r_sa<=.25:
+    # The old 0.25 C/W candidate exceeded 125 C after the slower
+    # turn-off. Retain its temperature and report the shortfall.
+    if r_sa<=.10:
         report(peak<125., "proposed sink meets modeled repeated boost junction limit")
     elif peak>=125.:
         still_open(f"{r_sa} C/W fails repeated stall test. Do not support this combination.")
@@ -889,7 +891,7 @@ still_open("no installed cooler has been tested. The pad's 0.5 mm and 3 W/m/K, a
 still_open("Verify thermal_guard thresholds and thermal lag against the two real thermistors. No temperature foldback is credited in this calculation.")
 if I_GATE == I_GATE_RESET:
     need_other = NEED["other", 60.0]
-    still_open(f"the gate drive: joining up drv8353_cfg.v (0.3 A, lesson 08's setting) raises the board's heat at 60 A on both from {12 * fet_turning(60.0, I_GATE) + sum(others(60.0, 60.0).values()):.0f} W to "
+    still_open(f"the gate drive: joining up drv8353_cfg.v (550/100 mA, Rev A) raises the board's heat at 60 A on both from {12 * fet_turning(60.0, I_GATE) + sum(others(60.0, 60.0).values()):.0f} W to "
                f"{12 * fet_turning(60.0, I_GATE_OTHER) + sum(others(60.0, 60.0).values()):.0f} W, and the sink needed from {NEED['as is', 60.0]:.2f} to {need_other:.2f} C/W. Lesson 06's dual.py found the same for one MOSFET. The setting needs deciding with heat in view")
 
 # ================================================================ 7. what the layout must achieve

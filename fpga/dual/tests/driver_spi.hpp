@@ -31,8 +31,8 @@ struct DriverSpi {
                 reads &= ~(1u<<addr);
                 checked=false;
             } else if (addr) reads |= 1u<<addr;
-            else if (writes==0x7c && reads==0x7c && reg[2]==0x400 && reg[3]==0x343 &&
-                     reg[4]==0x243 && reg[5]==0x329 && reg[6]==0x2a3 && !corrupt) {
+            else if (writes==0x7c && reads==0x7c && reg[2]==0x400 && reg[3]==0x380 &&
+                     reg[4]==0x380 && reg[5]==0x329 && reg[6]==0x2a3 && !corrupt) {
                 checked=true; passes++;
             }
         }

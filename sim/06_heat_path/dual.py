@@ -25,7 +25,7 @@ READ WHEN THIS RUNS, so the lesson follows the board:
 WHAT IS NEW AGAINST run.py:
   - the currents: 70 A (the FPGA's own limit on a winding after reset, register 32) and 76 A (the most that holds);
   - the heat: the dead-time diode, the diode's stored charge, and the gate drive AS IT IS on this board. The FPGA
-    writes the driver after every enable. Use the verified 0.3 A command in both directions.
+    writes the driver after every enable. Use the 550 mA source and 100 mA sink command.
   - held still, how the two MOSFETs of a leg share the heat is worked out from the motor's resistance, not assumed;
   - a second chain with the MOSFET's own heat store put at its case, not its junction, so that a time to a limit is
     given as a bracket (run.py's check 4 found its one chain too slow for short bursts);
@@ -74,7 +74,7 @@ R_ON_CURVE = ((25.0, 1.0), (75.0, 1.29), (125.0, 1.65), (150.0, 1.87), (175.0, 2
 R_ON_HOT = 1.65  # the factor at 125 C, our limit: see "WHY A FIXED FACTOR", below
 # ---- From the gate driver's datasheet: TI DRV8353, SLVSDY6A (docs/datasheets/drv8353.pdf).
 I_GATE_ON_RESET, I_GATE_OFF_RESET = 1.0, 2.0  # A: IDRIVEP and IDRIVEN after reset, 1111b   [p60 table 15, p61 table 16; the figures p13 and p14]
-I_GATE_SIM08 = 0.3  # A, both ways: what sim/08_dead_time_and_overcurrent recommends (registers 0x343, 0x243)
+I_GATE_SIM08 = (0.55, 0.1)  # A, nominal source and sink at 0x380, 0x380
 # ---- From the shunt's datasheet: Bourns CSS2H-2512, REV. 01/26 (docs/datasheets/bourns_css2h-2512.pdf).
 SHUNT_RATED = 6.0  # W for the 0.5 mOhm part, with its terminals at 70 C                [p1, "Power Rating @70 C", footnote 1]
 # ---- The path, as run.py and board/channel/thermal.py. NO DATASHEET OR MEASUREMENT behind any of these.
@@ -146,9 +146,9 @@ F_PWM, T_DEAD = CLOCK / (2 * HALF), DEAD / CLOCK
 sys.path.insert(0, str(ROOT / "fpga/dual"))
 from driver_settings import read_words
 driver_words = read_words()
-report(abs(F_PWM - 20e3) < 1 and abs(T_DEAD - 417e-9) < 1e-9, f"dual_top.v: the counter runs 0 -> {HALF} -> 0 at {CLOCK / 1e6:.0f} MHz: {F_PWM / 1e3:.1f} kHz; dead time {DEAD} clocks = {T_DEAD * 1e9:.0f} ns")
-I_GATE_ON = I_GATE_OFF = I_GATE_SIM08
-report(driver_words[1:3] == (0x343, 0x243), "0.3 A requested in both directions, DRV8353 pp60-61")
+report(abs(F_PWM - 20e3) < 1 and abs(T_DEAD - 2889e-9) < 1e-9, f"dual_top.v: the counter runs 0 -> {HALF} -> 0 at {CLOCK / 1e6:.0f} MHz: {F_PWM / 1e3:.1f} kHz; dead time {DEAD} clocks = {T_DEAD * 1e9:.0f} ns")
+I_GATE_ON, I_GATE_OFF = I_GATE_SIM08
+report(driver_words[1:3] == (0x380, 0x380), "550 mA source, 100 mA sink, DRV8353 pp60-61")
 motor = re.search(r"^R_MOTOR, .* = ([\d.]+),", (ROOT / "sim" / "15_limits" / "run.py").read_text(), re.M)
 R_MOTOR = float(motor.group(1))
 note(f"sim/15_limits/run.py: the motor's winding is {R_MOTOR * 1e3:.0f} mOhm (ODrive D5065). Battery {V_LOW:.0f} to {V_BUS} V, trip {V_TRIP} V (circuit.ENTRY).")
@@ -431,7 +431,7 @@ hard_hand, partner_hand = heat_still(I_HOLD, share_76)
 hard_sim, partner_sim = period_sum(I_HOLD, share_76, V_BUS)
 check("76 A held still, this motor: the hard-switched MOSFET", hard_sim, hard_hand, TOL_SUM, "W")
 check("76 A held still, this motor: its partner", partner_sim, partner_hand, TOL_SUM, "W")
-by_hand_hard = 76**2 * 2.7e-3 * 1.65 * 0.550 + 0.5 * 50.4 * 76 * (2 * 47e-9 / 0.3) * 20e3 + 50.4 * 521e-9 * 20e3
+by_hand_hard = 76**2 * 2.7e-3 * 1.65 * 0.550 + 0.5 * 50.4 * 76 * (47e-9 / .55 + 47e-9 / .1) * 20e3 + 50.4 * 521e-9 * 20e3
 report(abs(hard_hand - by_hand_hard) < 0.05, f"the same by hand: 76^2 x 2.7 mOhm x 1.65 x 0.550 = 14.15 W conducting + 1/2 x 50.4 V x 76 A x 313.3 ns x 20 kHz = 12.00 W at the edges"
                                              f" + 50.4 V x 521 nC x 20 kHz = 0.53 W of stored charge = {by_hand_hard:.2f} W; computed {hard_hand:.2f} W")
 check("76 A turning: one MOSFET (half of a leg's heat)", cycle_sum(I_HOLD), heat_turning(I_HOLD), TOL_SUM, "W")
@@ -552,12 +552,12 @@ if over_max:
                f" The curve read off the page ends at 175 C; past it the line is carried on straight")
 
 print("5. Compare the configured gate currents with the unsafe reset settings")
-slow = (I_GATE_SIM08, I_GATE_SIM08)
+slow = I_GATE_SIM08
 reset_gate = (I_GATE_ON_RESET, I_GATE_OFF_RESET)
-AS_SET, AS_SIM08 = "reset comparison (1 A, 2 A)", "configured 0.3 A"
+AS_SET, AS_SIM08 = "reset comparison (1 A, 2 A)", "configured 0.55 A / 0.1 A"
 edge_fast, edge_slow = edges(I_HOLD, V_BUS, *reset_gate), edges(I_HOLD, V_BUS, *slow)
-by_hand_slow = 0.5 * 50.4 * 76 * (2 * 47e-9 / 0.3) * 20e3 + 50.4 * 521e-9 * 20e3
-report(abs(edge_slow - by_hand_slow) < 0.05, f"switching heat at 76 A and 0.3 A of gate drive by hand: 1/2 x 50.4 V x 76 A x 2 x 157 ns x 20 kHz + 0.53 W = {by_hand_slow:.1f} W; computed {edge_slow:.1f} W"
+by_hand_slow = 0.5 * 50.4 * 76 * (47e-9 / .55 + 47e-9 / .1) * 20e3 + 50.4 * 521e-9 * 20e3
+report(abs(edge_slow - by_hand_slow) < 0.05, f"switching heat at 76 A and 550/100 mA of gate drive by hand: 1/2 x 50.4 V x 76 A x (85 + 470) ns x 20 kHz + 0.53 W = {by_hand_slow:.1f} W; computed {edge_slow:.1f} W"
                                              f" (at reset: {edge_fast:.1f} W)")
 gate_rows = {}
 for amps in (I_BURST, I_HOLD):

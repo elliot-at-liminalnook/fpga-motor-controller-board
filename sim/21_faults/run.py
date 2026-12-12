@@ -51,7 +51,7 @@ V_OV = 3.3 * 23.7 / 33.7 * (41.2 + 41.2 + 3.3) / 3.3      # V: the over-voltage 
 TAU_OV = (82.4e3 * 3.3e3 / 85.7e3) * 100e-9               # s: the bus reading's filter, 3.17 kohm and 100 nF: 0.32 ms
 I_TRIP = 80.0                           # A: the overcurrent comparators
 V_DIODE = 0.70                          # V: a MOSFET's own diode, as the rig models it (netlist.py)
-DEAD = 15 / 1800
+DEAD = rig.timing_fraction()  # linear modulation estimate, excludes clipping near the rails
 # What is on the bus and what each stands. ABSOLUTE maximum unless said.
 RATINGS = [
     (80.0, "the gate driver's supply pin VM (DRV8353, SLVSDY6A p10: 80 V absolute maximum)"),

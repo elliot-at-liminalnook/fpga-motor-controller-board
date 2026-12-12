@@ -1,10 +1,13 @@
 # Dual gate drive · Rev A evaluation
 
-**Release hold.** The programmed 300 mA turn-off passes the historical
-10 nH peak check. It fails when the [filled copper estimates](../../board/dual/fields/README.md)
-are substituted. The largest modeled gate also takes 469 ns to
-discharge against 417 ns of FPGA blanking. Verify the driver handshake
-and both switching delays before operating at power.
+**Release hold.** The historical 300 mA turn-off passed at 10 nH and
+failed with routed copper. The candidate uses 550 mA on, 100 mA off,
+and a 4 µs drive window. At 36 MHz / (2 x 900) = 20 kHz, dead time 104 clocks = 2889 ns.
+The largest modeled gate takes about 1406 ns to reach threshold.
+The spike at a possible short-circuit current still needs resolution.
+See [the gate budget](../../fpga/dual/DRV8353.md) and
+[the extraction method](../../board/dual/fields/README.md).
+Historical settings and calculations below are retained for comparison.
 
 Run `python3 dual.py` for the original 10 nH comparison and
 `extracted.py` for routed cases. The earlier hot gate and 197 V failures

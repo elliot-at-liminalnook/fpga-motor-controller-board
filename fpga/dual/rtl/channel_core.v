@@ -16,13 +16,12 @@
 // in a row before it tells the safety block. The loop itself uses only A and B, read together. Found in the
 // closed-loop simulation, 2026-12-09: a position move stopped itself the moment it began to brake.
 //
-// THE CURRENTS ARE READ SAMPLE_LAG CLOCKS AFTER THE MIDDLE OF THE PWM PERIOD, not at it. What the converter sees is
-// late: the gate driver passes each edge on 0.2 us late (DRV8353, SLVSDY6A p12), the amplifier's 400 kHz adds
-// 0.4 us (INA240, SBOS662C p5) and the fast filter (1 kohm, 1 nF) 1.0 us. With a 16 uH motor the current falls
-// quickly in the quiet part of the period, by back-EMF / inductance, so a reading 1.6 us early is high: 0.4 A at
-// 2000 rpm, in the simulation of 2026-12-09. Reading 1.6 us later takes that out. It is right for the fast
-// filter setting only; the slow setting (16 us) is for a different kind of motor.
-//
+// Sample 58 clocks after the actual low interval centre for common
+// propagation (0.2 us), amplifier (0.4 us) and fast filter (1 us).
+// The command centre shifts by (104+3+29)/2 = 68 more clocks for
+// blanking and asymmetric gate response. Verify both edges on hardware.
+// The slow 16 us filter needs a separate motor and timing qualification.
+
 // THE GATE DRIVER TAKES UP TO 1 ms TO WAKE after its ENABLE pin goes high (DRV8353, SLVSDY6A p12, tWAKE), and until
 // then it ignores the six commands. So after asking for enable the PWM and the loop's sums are held for WAKE
 // periods (1.2 ms). Without this the sums ran up against a bridge that was not answering, and the first real
@@ -56,13 +55,13 @@
 //   bit 15  the common stop path has not passed its startup test or needs a fresh clear.
 // A clear-faults also clears bit 14.
 module channel_core #(
-    parameter HALF = 900, parameter DEAD = 15, parameter PWM_START = 0,
+    parameter HALF = 900, parameter DEAD = 104, parameter PWM_START = 0,
     parameter TIMEOUT = 200, parameter RAMP_STEP = 60, parameter RAMP_MAX = 2000,
     parameter signed [15:0] SENSE_LIMIT = 16'sd993,      // 5 A                              PLACEHOLDER
     parameter signed [15:0] I_SLEW = 16'sd1589,           // Q15 per period: 8 A
     parameter signed [7:0] C_LATE = 8'sd10,               // 1.97 us (71 clocks: the link's GAP 22 + 12 x DIV 4 + 1) of the 50 us period, in 256ths
     parameter ZERO_SKIP = 8,                              // periods driven alike before the zero readings are taken
-    parameter SAMPLE_LAG = 58,                            // clocks: 1.6 us
+    parameter SAMPLE_LAG = 126,                            // clocks: 3.5 us, including the power-stage edge shift
     parameter SENSE_N = 16,                               // PWM periods in a row: 0.8 ms         PLACEHOLDER
     parameter EVERY = 20,
     parameter WAKE = 24,                                  // PWM periods: 1.2 ms
@@ -435,8 +434,34 @@ module channel_core #(
     end
     assign trip_reset = (pulse != 0);
 
-    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START)) pwm (.clk(clk), .rst(rst), .run(run && awake && !halt), .cmp_a(cmp_a), .cmp_b(cmp_b),
-        .cmp_c(cmp_c), .inh(inh), .inl(inl), .sample(sample), .valley(valley));
+    // Reuse a single arithmetic path for all three phases between
+    // completion of the control update and the following valley.
+    // Compensation only adjusts the requested width. The actual
+    // interlock in pwm3 retains all 104 clocks.
+    reg [W-1:0] pwm_a, pwm_b, pwm_c;
+    reg [2:0] adjust;
+    wire [W-1:0] raw_pwm = adjust[0] ? cmp_a : adjust[1] ? cmp_b : cmp_c;
+    wire signed [15:0] measured = adjust[0] ? ia : adjust[1] ? ib : ic;
+    wire signed [11:0] volts = $signed({1'b0,raw_pwm}) - HALF/2;
+    wire quiet = !turning && !ident_active && (measured[15:8]=={8{measured[15]}});
+    wire signed [12:0] drive = quiet ? (volts <<< 2) : (measured >>> 4);
+    wire signed [6:0] change = drive>39 ? 7'sd39 : drive< -39 ? -7'sd39 : drive[6:0];
+    wire signed [12:0] corrected = $signed({1'b0,raw_pwm}) + change;
+    wire [W-1:0] width_cmd = corrected<0 ? 0 : corrected>HALF ? HALF : corrected[W-1:0];
+    always @(posedge clk) begin
+        adjust <= {adjust[1:0],foc_done};
+        if (rst || !going) begin
+            adjust <= 0;
+            pwm_a <= HALF/2; pwm_b <= HALF/2; pwm_c <= HALF/2;
+        end else begin
+            if (adjust[0]) pwm_a <= width_cmd;
+            if (adjust[1]) pwm_b <= width_cmd;
+            if (adjust[2]) pwm_c <= width_cmd;
+        end
+    end
+
+    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START)) pwm (.clk(clk), .rst(rst), .run(run && awake && !halt), .cmp_a(pwm_a), .cmp_b(pwm_b),
+        .cmp_c(pwm_c), .inh(inh), .inl(inl), .sample(sample), .valley(valley));
     assign proof_tick = sample;
     assign trip_sync = t2;
     ads7038_link #(.SCAN(1)) adc (.stimulate(stimulate), .stimulating(stimulating),

@@ -16,6 +16,6 @@ def read_words(rtl=RTL):
         raise ValueError("Check both channels' driver selects in dual_top")
     cfg = source("drv8353_cfg")
     words = tuple(int(re.search(rf"W{i}\s*=\s*11'h([\da-fA-F]+)", cfg)[1], 16) for i in range(2, 7))
-    if words != (0x400, 0x343, 0x243, 0x329, 0x2a3):
+    if words != (0x400, 0x380, 0x380, 0x329, 0x2a3):
         raise ValueError(f"Recalculate heat and limits for new DRV8353 words {words}")
     return words

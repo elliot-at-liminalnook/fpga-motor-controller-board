@@ -6,6 +6,7 @@ Scenario     a list of CAN FD frames (made by fpga/can/canfd_ref.py, the encoder
 """
 import os
 import pathlib
+import re
 import shutil
 import subprocess
 import sys
@@ -19,6 +20,15 @@ import canfd_ref  # noqa: E402
 CLK = 36e6
 HALF = 900
 T_PWM = 2 * HALF / CLK
+# Unsaturated duty. pwm3 drops one side, counts DEAD, then turns on
+# the other one cycle later. The gate model adds 3 on and 29 off.
+# channel_core offsets the compare by 39 clocks on both pulse edges.
+def timing_fraction():
+    rtl = ROOT / 'fpga/dual/rtl'
+    dead = int(re.search(r'parameter DEAD = (\d+)', (rtl / 'dual_top.v').read_text())[1])
+    change = int(re.search(r'drive>(\d+)', (rtl / 'channel_core.v').read_text())[1])
+    return (dead + 1 + 3 - 29 - 2 * change) / (2 * HALF)
+
 FS_I = 165.0                      # A at the converter's full scale: 1.65 V / (gain 20 x 0.5 mohm)
 CPR = 8192
 RTL = [ROOT / "fpga" / "dual" / "rtl" / f for f in ("dual_top.v", "channel_core.v", "drv8353_cfg.v", "ads7038_link.v", "motion.v", "can_regs2.v", "identify.v", "foc_core2.v", "mul_dsp.v")] + \

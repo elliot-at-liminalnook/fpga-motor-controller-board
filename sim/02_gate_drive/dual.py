@@ -10,8 +10,8 @@ WHAT IS READ WHEN THIS RUNS, so the lesson follows the board:
   board/dual/circuit.py     the bridge MOSFETs and the gate drivers (their values and how many), what else is joined to
                             each gate wire (100 kohm discharge to source), the driver's two supply capacitors, the battery
                             voltage and the bus trip level (ENTRY);
-  fpga/dual/rtl/            PWM timing and production configuration. Both drivers are programmed for 300 mA
-                            in each direction before PWM. The unprogrammed driver remains a fault comparison.
+  fpga/dual/rtl/            PWM timing and production configuration. Both drivers are programmed for 550 mA
+                            on, 100 mA off before PWM. The unprogrammed driver remains a fault comparison.
                             The 76 A point is an overload for comparison with previous measurements.
 
 Documents (pages are PDF pages; files in docs/datasheets, logged in board/datasheet-log.md):
@@ -33,7 +33,7 @@ for the channel strength, which here is set by the plateau voltage the data shee
 FOUR RUNS of one half-bridge with the motor's current leaving its middle (the "phase node"): the high-side MOSFET turns
 on, then off, and the low-side one stays off with its diode carrying the current in between.
   reset      1000 mA / 2000 mA, 50.4 V, 76 A, no stray inductance       -> edge times, switching energy, the bump
-  advised     300 mA /  300 mA, the same                                -> the same, at lesson 08's settings
+  advised     550 mA /  100 mA, the same                                -> the same, at lesson 08's settings
   spike-reset and spike-advised: 60.3 V (the bus trip level), 80 A (the current trip), with an ASSUMED 10 nH of copper
              between the bus capacitors and the MOSFET, and the MOSFET's capacitances as they are at 50 V and above
              (53 pF gate-drain, 1157 pF drain-source: FET p4 table 5), because a spike happens up there.
@@ -120,7 +120,7 @@ HI_CGD, HI_CDS = CRSS, COSS - CRSS                      # as the part is at 50 V
 IDRIVEP = [50, 50, 100, 150, 300, 350, 400, 450, 550, 600, 650, 700, 850, 900, 950, 1000]             # mA by code (p13)
 IDRIVEN = [100, 100, 200, 300, 600, 700, 800, 900, 1100, 1200, 1300, 1400, 1700, 1800, 1900, 2000]    # mA by code (p14)
 RESET = {"IDRIVEP": 0b1111, "IDRIVEN": 0b1111, "TDRIVE_ns": 4000, "DEAD_TIME_ns": 100}    # p60 table 15, p61 table 16, p62 table 17
-ADVISED = {"IDRIVEP": 0b0100, "IDRIVEN": 0b0011}        # lesson 08: 300 mA and 300 mA
+ADVISED = {"IDRIVEP": 0b1000, "IDRIVEN": 0b0000}        # lesson 08: 550 mA and 100 mA
 ISTRONG = 2.0                           # A, the pull-down on the other gate while one switches            (p14, p37)
 VGSH_TYP, VGSH_MIN, VGS_MOST = 10.5, 9.0, 12.5   # V: high-side gate voltage typical and least with VM at 15 V or more;
 #                                         the most either side gives (low side, 12.5)                      (p13)
@@ -323,7 +323,7 @@ RUNS = {"reset": (IDRIVEP[RESET["IDRIVEP"]] / 1e3, IDRIVEN[RESET["IDRIVEN"]] / 1
         "advised": (IDRIVEP[ADVISED["IDRIVEP"]] / 1e3, IDRIVEN[ADVISED["IDRIVEN"]] / 1e3, V_FULL, I_HELD, False),
         "spike-reset": (IDRIVEP[RESET["IDRIVEP"]] / 1e3, IDRIVEN[RESET["IDRIVEN"]] / 1e3, V_TRIP, I_TRIP, True),
         "spike-advised": (IDRIVEP[ADVISED["IDRIVEP"]] / 1e3, IDRIVEN[ADVISED["IDRIVEN"]] / 1e3, V_TRIP, I_TRIP, True)}
-TABLE = ((0b1111, 0b1111), (0b1000, 0b1000), (0b0100, 0b0100), (0b0100, 0b0011), (0b0011, 0b0011))     # settings (codes in, out) shown side by side at the end
+TABLE = ((0b1111, 0b1111), (0b1000, 0b1000), (0b0100, 0b0100), (0b1000, 0b0000), (0b0011, 0b0011))     # settings (codes in, out) shown side by side at the end
 L_TRIED = (1e-9, 2e-9, 3e-9, 5e-9, 7.5e-9, 10e-9, 15e-9, 20e-9)                                         # H, stray inductances tried for the two settings
 if __name__ == "__main__":
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as pool:
@@ -347,9 +347,9 @@ if __name__ == "__main__":
 
     report(len(gate_nets)==12 and all(map(discharge,gate_nets)),
            "each of twelve gate nets joins a driver, gate and 100 kohm discharge to that device's source")
-    report(all((word & 255)==0x43 for word in DRIVER_WORDS[1:3]),
-           "driver configuration and readback required before PWM, 300 mA each way, 2 us drive, 400 ns driver dead time")
-    report(abs(F_PWM - 20e3) < 1 and abs(T_DEAD - 417e-9) < 1e-9,
+    report(all(word==0x380 for word in DRIVER_WORDS[1:3]),
+           "driver configuration and readback required before PWM, 550 / 100 mA, 4 us drive, 400 ns driver dead time")
+    report(abs(F_PWM - 20e3) < 1 and abs(T_DEAD - 2889e-9) < 1e-9,
            f"PWM: 36 MHz / (2 x {HALF}) = {F_PWM / 1e3:.1f} kHz; dead time (both switches of a pair off) {DEAD} clocks = {T_DEAD * 1e9:.0f} ns, from dual_top.v")
     report(VM_RANGE[0] <= V_LOW and V_TRIP <= VM_RANGE[1] and V_LOW >= 15,
            f"the driver's supply pin VM is on the bus: {V_LOW:g} V (flat battery) to {V_TRIP:g} V (bus trip), inside its {VM_RANGE[0]:g} to {VM_RANGE[1]:g} V (DRV p11), "
@@ -425,8 +425,8 @@ if __name__ == "__main__":
            f"the driver pushes for TDRIVE = {RESET['TDRIVE_ns']} ns and calls a fault if the gate is not there by then (DRV p37): filling the largest gate takes {q_most * 1e9:.0f} nC / {I_P:g} A = {h_r['full_charge_most'] * 1e9:.0f} ns")
     report(h_r["emptied_most"] < 0.5 * T_DEAD,
            f"dead time: after a MOSFET is told to stop it conducts until its gate is down to threshold, {h_r['emptied_most'] * 1e9:.0f} ns at {I_N:g} A; the FPGA waits {T_DEAD * 1e9:.0f} ns, {T_DEAD / h_r['emptied_most']:.1f} times that")
-    report(h_a["full_charge_most"] < 1e-6,
-           f"configured gate charge {h_a['full_charge_most']*1e9:.0f} ns, under half of 2000 ns drive")
+    report(max(h_a["full_charge_most"], q_most/A_N) < 2e-6,
+           f"configured gate charge {h_a['full_charge_most']*1e9:.0f} ns, full discharge {q_most/A_N*1e9:.0f} ns, under half of 4000 ns drive")
     report(h_a["emptied_most"] < 0.5*T_DEAD,
            f"configured gate discharge {h_a['emptied_most']*1e9:.0f} ns against half of "
            f"{T_DEAD*1e9:.0f} ns blanking. Verify driver handshake and measure actual delays.")
@@ -453,7 +453,7 @@ if __name__ == "__main__":
              f"{2 * math.pi * math.sqrt(L_STRAY * (HI_CDS + HI_CGD)) * 1e9:.0f} ns a turn; the most any gate speed can give is {il:g} A x sqrt(L / C) = {ceiling:.0f} V")
     note("The hand sum is on the high side, more so for the fast edge: it lets the current start to fall only once the diode has taken over. In the simulation it starts sooner, while the")
     note("voltage swings, because the other MOSFET's capacitance takes a share of the motor's current then. Hence the wide tolerance, 35 %; the verdicts below use the simulated figure.")
-    for which, label in (("reset", "reset fault"), ("advised", "at lesson 08's 300 mA")):
+    for which, label in (("reset", "reset fault"), ("advised", "at 100 mA turn-off")):
         _, in_, vb, il, _, hs, peak = RUNS[f"spike-{which}"]
         peaks = {l: SIM[(which, l)]["vds"].max() for l in L_TRIED}
         l_ok = max((l for l in L_TRIED if all(peaks[x] < V_RATED for x in L_TRIED if x <= l)), default=0.0)
@@ -473,7 +473,7 @@ if __name__ == "__main__":
         ip, in_ = IDRIVEP[cp] / 1e3, IDRIVEN[cn] / 1e3
         x, s = hand(ip, in_, V_FULL, I_HELD), SIM[("row", cn)]["vds"].max() - V_TRIP
         print(f"        {IDRIVEP[cp]:>6d} / {IDRIVEN[cn]:<5d} {x['on']['t_voltage'] * 1e9:>8.0f} / {x['off']['t_voltage'] * 1e9:<5.0f} {heat_by_hand(ip, in_, V_FULL):>8.1f} {ip * RG_MAX:>13.2f} {s:>9.0f} {V_TRIP + s:>15.0f} {x['emptied_most'] * 1e9:>15.0f}"
-              + ("   <- reset fault" if cp == cn == 0b1111 else "   <- configured" if (cp, cn) == (0b0100, 0b0011) else ""))
+              + ("   <- reset fault" if cp == cn == 0b1111 else "   <- configured" if (cp, cn) == (0b1000, 0b0000) else ""))
     note(f"Rules: bump under {vmin:.2f} V (hot, estimate); peak under {V_RATED:g} V (with the assumed 10 nH); gate empty in under half the {T_DEAD * 1e9:.0f} ns dead time, or the driver's handshake stretches it.")
 
     # ================================================================ plot

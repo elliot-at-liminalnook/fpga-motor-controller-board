@@ -239,7 +239,7 @@ F_PWM, T_DEAD = CLK / (2 * HALF), DEAD / CLK
 sys.path.insert(0, str(ROOT / "fpga/dual"))
 from driver_settings import read_words
 driver_words = read_words()
-DRV_WRITTEN = driver_words == (0x400, 0x343, 0x243, 0x329, 0x2a3)
+DRV_WRITTEN = driver_words == (0x400, 0x380, 0x380, 0x329, 0x2a3)
 
 SYS_OK_IN_FPGA = bool(re.search(r"\bsys_ok\b", top))
 core = (ROOT / "fpga/dual/rtl/channel_core.v").read_text()
@@ -472,7 +472,7 @@ report(abs(LOAD_V_MED - s_med) <= 0.02 and abs(LOAD_V_STRONG - s_strong) <= 0.02
 wdt_r, wdt_c = value_of(find("watchdog time, resistor")["value"]), value_of(find("watchdog time, capacitor")["value"])
 report(abs(wdt_r - 10e3) < 1 and abs(wdt_c - 100e-9) < 1e-12, f"the watchdog's parts are {wdt_r / 1e3:g} kohm and {wdt_c * 1e9:g} nF, the pair its datasheet gives {WDT_MS[0]} to {WDT_MS[1]} ms for (SN74LVC1G123 p7)")
 l14_wdt = lesson(L14, r"watchdog turns both bridges off in ([\d.]+) ms")
-l02_khz, l02_dead = lesson(L02, r"2 x 900\) = (\d+) kHz, dead time 15 clocks = (\d+) ns", 2)
+l02_khz, l02_dead = lesson(L02, r"2 x 900\) = (\d+) kHz, dead time 104 clocks = (\d+) ns", 2)
 report(abs(F_PWM / 1e3 - l02_khz) < 0.01 and abs(T_DEAD * 1e9 - l02_dead) < 0.5,
        f"PWM from dual_top.v: {CLK / 1e6:.0f} MHz / (2 x {HALF}) = {F_PWM / 1e3:.0f} kHz, dead time {DEAD} clocks = {T_DEAD * 1e9:.0f} ns; lesson 02 on this board says {l02_khz:.0f} kHz and {l02_dead:.0f} ns")
 GAP_SIM, GAP_HAND = lesson(L08, r"As built, 50\.4 V \| [\d.]+ / [\d.]+ ns \| [\d.]+ / [\d.]+ V \| (\d+) / (\d+) ns", 2)
@@ -565,9 +565,9 @@ B["settings"] = table(["Setting", "Value", "Where it comes from"], [
 ])
 
 # ---- hazards
-drv_line = ("On every start, check registers 2 to 6 against 400, 343, 243, 329, 2A3 (hex). "
+drv_line = ("On every start, check registers 2 to 6 against 400, 380, 380, 329, 2A3 (hex). "
             "Require readback before PWM. Bit 11 flags a mismatch or nFAULT. "
-            "Verify 300 mA source and sink settings, actual gate edges and no simultaneous conduction. "
+            "Verify 550 mA source and 100 mA sink settings, actual gate edges and no simultaneous conduction. "
             "See fpga/dual/DRV8353.md. The gate driver cannot limit winding current on its own.")
 B["hazards"] = table(["Hazard", "The number", "Source"], [
     ["The bus capacitors hold charge after the supply is off. Nothing on the board is drawn to discharge them: the only sure path is the voltage dividers",
@@ -602,7 +602,7 @@ B["equipment"] = table(["What", "It must do", "Why (the design's figure)"], [
     ["Bench supply 1, floating, with an adjustable current limit and an output switch", f"{V_BENCH:.0f} V at {I_LIMIT_6 / 1e3:.1f} A for stages 2 to 7; a limit that can be set to {I_LIMIT_2:.0f} mA", "the settings table"],
     ["Bench supply 2, floating", f"5 V at {I_LIMIT_FAR:.0f} mA for the cable side; in stage 6, {round_up(TEST_HI, 1):.0f} A at a volt or two for the static trip test", f"the cable side is powered from the cable (`circuit.py`, block 7); the scaled trip is at {TEST_LO:.1f} to {TEST_HI:.1f} A"],
     ["Multimeter", f"volts to 3 digits after the point on the 3.3 V rail; ohms up to {kohm(DRV_GATE_HOLD)}", f"the 3.3 V rail's band is {V33_LO:.3f} to {V33_HI:.3f} V"],
-    ["Oscilloscope, two channels, two ×10 probes", f"edges of {EDGE_NS:.1f} ns and a gap of {T_DEAD * 1e9:.0f} ns; probes rated over {FET_VDS:.0f} V", "lesson 02 on this board (the edge as the board is); `dual_top.v` (the dead time)"],
+    ["Oscilloscope with matched differential probes", f"resolve {EDGE_NS:.1f} ns edges and {T_DEAD * 1e9:.0f} ns command gaps. Confirm common-mode range, transient voltage rating, bandwidth and rejection at edge frequencies", "lesson 02 reset transient screen and FPGA timing"],
     ["Current probe or clamp, DC", f"{round_up(TEST_HI, 1):.0f} A for stage 6; {E['fuse_A']:.0f} A for stage 8", "the trip levels"],
     ["CAN FD adapter that Linux shows as a network device, with the cable's 5 V and stop wire brought out", f"identifier 0x{CAN_ID:03X} (motor 1) and 0x{CAN_ID + 16:03X} (motor 2)", "`dual_top.v` (CAN_ID, a placeholder); `host/motorctl` (python-can, untested on hardware)"],
     ["A programmer for the module's four programming pins", "NOT CHOSEN" if not LOADER_CHOSEN else "see fpga/dual/README.md", "`fpga/dual/README.md`, \"Loading\""],
@@ -724,8 +724,8 @@ B["stage5"] = table(["#", "Probe", "Expect", "Band", "Source"], [
     ["5.4", "INH and INL of one phase at their pull-down resistors (two probes)", f"{F_PWM / 1e3:.0f} kHz, each high about half the time, never both high", f"period {1 / F_PWM * 1e6:.0f} µs", "`dual_top.v`: HALF"],
     ["5.5", "the gap between INL falling and INH rising, and the other way", f"{T_DEAD * 1e9:.0f} ns", f"{DEAD} clocks of {1 / CLK * 1e9:.1f} ns; allow one clock either way for the two pins' own delays (an allowance)", "`dual_top.v`: DEAD"],
     ["5.6", "low-side gate (the MOSFET's gate lead) against ground", f"0 V and {DRV_VGSL[1]:.0f} V", f"{DRV_VGSL[0]} to {DRV_VGSL[2]} V; never over {FET_VGS:.0f} V", "DRV8353 p13; IPB027N10N5 p3"],
-    ["5.7", "high-side gate minus the motor pad (two probes, both clips on ground, the scope subtracting)", f"0 V and {DRV_VGSH[1]} V", f"{DRV_VGSH[0]:.0f} to {DRV_VGSH[2]:.0f} V", "DRV8353 p13"],
-    ["5.8", "both gates below threshold", "positive gap on every edge", "At 50.4 V and 76 A the reference simulation gives 279 ns (278 ns by hand). Check at the actual operating point. Reject overlap", "sim/08 dual.py, 300 mA gate setting"],
+    ["5.7", "high-side gate to local source with a suitably rated differential probe", f"0 V and {DRV_VGSH[1]} V", f"{DRV_VGSH[0]:.0f} to {DRV_VGSH[2]:.0f} V", "DRV8353 p13"],
+    ["5.8", "both gates below threshold", "positive gap on every edge", "At 50.4 V and 76 A the configured model gives about 2272 ns. Verify both directions across load and temperature. Reject overlap", "sim/08 dual.py, 550 mA on and 100 mA off"],
     ["5.9", "the motor pad", f"a square wave, 0 V to the bus, {F_PWM / 1e3:.0f} kHz", "", ""],
     ["5.10", "the rise in supply current when both channels run with no motor", f"about {I_PWM_RISE:.0f} mA or less", "several times that, or the supply in its limit: both MOSFETs of a pair are on together. Stop", f"two drivers awake ({DRV_AWAKE_MA[1]:.0f} mA each at most, DRV8353 p12), their gate charge ({QG_MA} mA each, lesson 02) and six phase nodes of {C_NODE_NF} nF charged {F_PWM / 1e3:.0f},000 times a second ({P_COSS:.2f} W)"],
     ["5.11", "nFAULT of each driver", "high", "", "a low means the driver reports a fault: read status"],
@@ -740,7 +740,7 @@ B["stage6"] = table(["#", "Step", "Expect", "Band", "Source"], [
     ["6.5", f"motor connected, rotor free: `torque {I_CAL} --seconds 1`", f"{I_CAL} A in the clamp and in register 10; the rotor swings to one place and holds", f"under half the scaled trip's lowest; reading within {(T_SHUNT + INA_GAIN_ERR + (V33 / 3.3 - 1)) * 100:.1f} % and one converter step", "shunt 1 %, INA240 p5, and the rail being 3.318 V where the FPGA's scale takes 3.3 V"],
     ["6.6", f"`torque {I_TEST_ASK:.0f} --seconds 1`: more than the scaled trip's highest", f"status: tripped. Every gate off about {T_TRIP_US} µs after the level is passed; the current peaks about {OVERSHOOT:.1f} A above it", f"{V_BENCH:.0f} V over two windings of {MOTOR_L:.0f} µH for {T_TRIP_US} µs; another motor: bus / (2 L) × {T_TRIP_US} µs", f"lesson 14 ({T_TRIP_US} µs); the trip's own filter is {TRIP_FILTER_US[1]:.1f} µs ({TRIP_NET}), fixed"],
     ["6.7", "the FPGA's own limits during 6.6", f"did NOT act: its over-current fault is at {SOFT_TRIP_A:.0f} A for {SOFT_TRIP_N} periods and register 32 at {IMAX_RESET:.0f} A", "so what stopped the bridge was the board", "`safety.v` I_TRIP, TRIP_N; `registers.py`"],
-    ["6.8", "scope on a low-side MOSFET's drain (the motor pad) at the moment of 6.6, and at the edges in 6.5", f"overshoot above the bus: by hand {V_PER_A:.2f} V for each ampere, so about {V_PER_A * I_CAL:.0f} V at {I_CAL} A", f"WRITE IT DOWN. Volts per ampere × {TRIP_HI:.0f} A + {OV_HI:.1f} V must stay under {FET_VDS:.0f} V before stage 8", f"lessons 02 and 08: the {STRAY_NH:.0f} nH is assumed, this measures it"],
+    ["6.8", "low-side drain to source and high-side drain to source with differential probes", "record turn-off peaks at each low-energy step", f"stop for unexplained ringing or any loss of margin below {FET_VDS:.0f} V. Require independent review before increasing energy", "sim/02_gate_drive/extracted.py, geometry-specific R and L"],
 ])
 
 # ---- stage 7 and 8
@@ -764,7 +764,12 @@ B["stage8"] = table(["#", "Limit", "Figure", "Source"], [
 ])
 
 # ---- what blocks a stage today
-blocked = []
+blocked = [
+    ["All powered stages", "Hold for independent electrical review, qualified tooling and owner authorization. No fabrication release.", "REV-A-PLAN.md"],
+    ["Stage 5 onward", "Verify both trip latches, gate blanking, readback, off-state immunity and turn-off voltage on a protected low-energy fixture before proceeding", "fpga/dual/DRV8353.md"],
+    ["Stages 7 and 8", "Use independent mechanical restraint. Prove calibration, current limits, charge blocking and braking under component variation first", "BATTERY.md and BRAKING.md"],
+    ["Stage 8", "Hold for measured switching stress under faults and cooling validation with both channels. Never reproduce a cable short on an unprotected supply", "COOLING.md and fields/README.md"],
+]
 if not LOADER_CHOSEN:
     blocked.append(["Stage 4", "no open-source tool has been chosen to load the FPGA, and no programmer", "`fpga/dual/README.md`, \"Loading. NOT DONE\". Ask the owner before installing one"])
 if not DRV_WRITTEN:

@@ -17,13 +17,13 @@ budget. A joint must transfer load to independent support if the remaining
 torque cannot hold it. Verify this before suspending any load.
 
 The [switching model](../../sim/08_dead_time_and_overcurrent/dual.py)
-checks the driver at 300 mA source and sink. Using faster reset settings
-understates heat and is prohibited. The original indefinite 60 A claim
-fails the one-device worst case at 147 °C on a 50 °C frame. Even the
-reference motor stalled indefinitely gives 138 °C at 70 A and 150 °C at
-76 A at fixed hot resistance. These failed continuous-duty conditions
-remain OPEN in [the local model](../../sim/06_heat_path/dual.py). The
-acceptance tests use the owner's burst and derating requirement.
+uses 550 mA on and 100 mA off with 104 clocks of FPGA blanking.
+The slower turn-off reduces voltage stress but increases losses. Using
+the faster reset setting for cooling estimates understates heat. Even
+on a fixed 50 °C frame, continuous 60 A gives 147 °C for the reference
+motor at stall and 175 °C in the one-device worst case. See
+[the local model](../../sim/06_heat_path/dual.py). The boost case
+requires a separate transient analysis and an installed cooling test.
 
 ## Simulated cooling comparison
 
@@ -35,26 +35,31 @@ local brake heat, solar load, enclosure heating and loss of fan power.
 
 | Sink to air, °C/W | Steady 30 A | First boost | Hottest endpoint | Final sink |
 |---:|---:|---:|---:|---:|
-| 0.10 | 72.2 | 96.4 | 96.5 | 44.9 |
-| **0.25** | **79.2** | **103.4** | **103.9** | **52.3** |
-| 0.50 | 90.9 | 115.2 | 116.2 | 64.6 |
-| 1.00 | 114.4 | 138.6 | 140.8 | 89.1 |
-| 2.00 | 161.3 | 185.6 | 189.9 | 138.3 |
+| **0.10** | **88.9** | **120.9** | **121.1** | **48.0** |
+| 0.25 | 100.4 | 132.5 | 133.2 | 60.0 |
+| 0.50 | 119.6 | 151.7 | 153.2 | 80.1 |
+| 1.00 | 158.1 | 190.2 | 193.4 | 120.3 |
+| 2.00 | 235.1 | 267.2 | 273.7 | 200.5 |
+
+The previous 0.25 °C/W proposal fails at two seconds. At 0.10 °C/W
+a half-second gives about 106 °C and one second about 112 °C.
+The full two-second result leaves less than 4 °C for errors.
+Require measured margin before allowing that duration. Treat estimates
+past the part's rating only as failures.
 
 Values beyond 125 °C indicate failure. The network assumes the heat capacity
 of 300 × 146 × 5 mm of aluminium with uniform temperature. It uses a
 37-node numerical solution and an independent solution separating average
 temperature from differences among devices. For a simultaneous 70 A stall
-from 60 °C, both predict crossing 125 °C in about 3.5 seconds. A bare
-board in still air has an estimated 11–26 A continuous per motor turning,
-19 A at the middle assumptions. This range cannot support the target.
+from 60 °C with a 0.10 °C/W sink, both solutions cross 125 °C
+in about 1.8 seconds. A bare board cannot support the full target.
 
 ## Mechanical and purchasing decision
 
 | Option | What to price | Constraint |
 |---|---|---|
 | Existing chassis | Machined contact lands, insulation, clamp, inspection time and assembly | Lowest incremental material cost if the installed chassis dissipates the heat and remains cool under other robot loads |
-| Dedicated assembly | Spreader, insulating interfaces, clamp, fin stack, guarded fan, wiring, monitoring and service access | Use as the design basis. Target **0.25 °C/W or lower** as installed at the worst ambient. Include the fan's load separately |
+| Dedicated assembly | Spreader, insulating interfaces, clamp, fin stack, guarded fan, wiring, monitoring and service access | Use as the design basis. Target **0.10 °C/W or lower** as installed at the worst ambient. Include the fan's load separately |
 | Bare PCB | No added hardware | Reject for 30 A continuous on both channels |
 
 Neither assembly has an approved price or part number. The PCB estimate
@@ -112,3 +117,19 @@ can be inferred from these thresholds alone.
 
 Recheck thresholds against sensor tolerance, ADC errors, thermal lag,
 the final copper loss map and both loaded channels before release.
+
+### Interface candidate for qualification
+
+[Parker Chomerics THERM-A-GAP PAD 80](https://www.parker.com/content/dam/Parker-com/Literature/Chomerics/Parker%20Chomerics%20THERM-A-GAP%20PAD%2080%20Datasheet%20CHODS1054.pdf)
+lists a typical impedance of 0.15 °C·in²/W for the unsupported
+1 mm material at 10 psi. That converts to 96.8 K·mm²/W, or about
+0.60 K/W over 162 mm². The equivalent input for the spatial solver
+is `--interface .0968`. The reference model uses .1667. A glass or
+aluminium carrier changes the stack and needs separate characterization.
+
+Even the twelve bridge patches alone would require about 134 N total
+at that pressure. Include the brake devices and manufacturing tolerances
+in the clamp calculation. Check bow, mounting support, compression stops,
+live copper clearance and dielectric withstand after vibration. Typical
+material properties cannot guarantee assembled isolation. This sheet
+is a test candidate. No installed cooler or isolation system is approved.

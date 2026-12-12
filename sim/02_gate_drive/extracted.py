@@ -36,7 +36,8 @@ def read_cases(tables):
 
 def pulse(label,rl,gate,volts,amps,step=1.,save=None):
     h,r,l=rl
-    result=d.simulate('commutation',.3,gate/1000,volts,amps,True,l*1e-9,r*1e-3,step,save)
+    source=d.IDRIVEP[d.DRIVER_WORDS[1]>>4&15]/1000
+    result=d.simulate('commutation',source,gate/1000,volts,amps,True,l*1e-9,r*1e-3,step,save)
     # Only turn-off tested. Gate starts charged, so the source-current
     # parameter has no effect except on the default time step.
     v=result['vds']
@@ -55,6 +56,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('out',type=Path)
     parser.add_argument('tables',type=Path,nargs='+')
+    parser.add_argument('--eddy',type=Path,nargs='+',default=[])
     args=parser.parse_args()
     args.out.mkdir(exist_ok=True,parents=True)
     digest,cases=read_cases(args.tables)
@@ -95,6 +97,34 @@ def main():
                                       abs(row['ring_MHz']/row['LC_MHz']-1)<.2)
                     if label==worst:
                         axes[1].plot(*wave,label=f'{gate} mA')
+    # The closed-loop short to pack negative reached about 150 A
+    # before shutdown. Sweep that fault, and a deliberately assumed
+    # +/-20 percent drive sensitivity. The vendor gives typical values.
+    # Each projected AC pair is a separate equivalent circuit; none
+    # represents the whole transient spectrum.
+    corners={k:table[k] for k in ('baseline',ref,worst)}
+    for path in args.eddy:
+        with path.open() as f:
+            for row in csv.DictReader(f):
+                assert row['sha256']==digest and float(row['residual'])<1e-6
+                name=f"{path.stem}_{row['loop']}_{row['f_MHz']}MHz"
+                pitch=float(row['h_mm'])
+                if name not in corners or pitch<corners[name][0]:
+                    corners[name]=pitch,float(row['R_mOhm']),float(row['L_nH'])
+    for name,rl in corners.items():
+        for drive in (.8,1.,1.2):
+            gate=round(configured*drive)
+            for current in (60,80,150):
+                for voltage in (d.V_FULL,d.V_TRIP):
+                    if name in table and drive==1 and current<=80:
+                        continue
+                    row,_=pulse(name,rl,gate,voltage,current)
+                    rows.append(row)
+                    if current==150 and voltage==d.V_TRIP and drive==1:
+                        verify,_=pulse(name,rl,gate,voltage,current,.5,args.out/f'{name}_short.cir')
+                        rows.append(verify)
+                        checks.append(abs(row['peak_V']-verify['peak_V'])<.1)
+                        print(name,'150 A short at trip',round(row['peak_V'],2),'V')
     for ax,title in zip(axes,['Layout sensitivity at 300 mA',f'Turn-off current at {worst}']):
         ax.axhline(d.V_RATED,ls='--',c='firebrick',lw=1)
         ax.set(xlim=(0,850),ylabel='Drain to source (V)',title=title)
@@ -110,9 +140,15 @@ def main():
         raise ArithmeticError(f'check peak tolerance 0.1 V and LC frequency tolerance 20%: {checks}')
     for g in (300,200,100):
         print(g,'mA, highest sampled peak',max(x['peak_V'] for x in rows if x['sink_mA']==g))
-    over=[x for x in rows if x['sink_mA']==configured and x['room_V']<=0]
+    for current in (60,80,150):
+        for drive in (.8,1.,1.2):
+            gate=round(configured*drive)
+            sample=[row for row in rows if row['sink_mA']==gate and row['current_A']==current]
+            peak=max(sample,key=lambda row:row['peak_V'])
+            print(current,'A',gate,'mA',peak['case'],round(peak['peak_V'],2),'V highest')
+    over=[x for x in rows if x['sink_mA'] in (configured,round(configured*.8),round(configured*1.2)) and x['room_V']<=0]
     if over:
-        print('HOLD',len(over),'cases exceed the rating at configured turn-off current')
+        print('HOLD',len(over),'cases exceed the rating including short and sensitivity cases')
         return 1
     print('Screen passed at configured gate sink. Verify on hardware before release.')
     return 0

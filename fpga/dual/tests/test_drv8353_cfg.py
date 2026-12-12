@@ -37,8 +37,8 @@ DEG = [1, 2, 4, 8]                                                              
 VDS = [0.06, 0.07, 0.08, 0.09, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8, 0.9, 1.0, 1.5, 2.0]             # V, p62 table 17
 WANT = {
     2: 1 << 10,                                                                   # OCP_ACT; six commands (PWM_MODE 00b)
-    3: 0b011 << 8 | IDRIVEP.index(300) << 4 | IDRIVEN.index(300),                 # unlocked; 300 mA, 300 mA
-    4: 0 << 10 | TDRIVE.index(2000) << 8 | IDRIVEP.index(300) << 4 | IDRIVEN.index(300),   # CBC 0
+    3: 0b011 << 8 | IDRIVEP.index(550) << 4 | IDRIVEN.index(100),                 # unlocked; 550 mA, 100 mA
+    4: 0 << 10 | TDRIVE.index(4000) << 8 | IDRIVEP.index(550) << 4 | IDRIVEN.index(100),   # CBC 0
     5: 0 << 10 | DEAD.index(400) << 8 | 0b00 << 6 | DEG.index(4) << 4 | VDS.index(0.6),    # TRETRY 0; latched
     6: 0 << 10 | 1 << 9 | 0 << 8 | 0b10 << 6 | 1 << 5 | 0b11,                     # VREF_DIV, CSA_GAIN as reset; DIS_SEN; SEN_LVL 1 V
 }

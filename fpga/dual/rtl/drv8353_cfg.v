@@ -48,8 +48,8 @@
 // rd_valid is high for one clock when a read has finished: rd_addr is the register, rd_data what it held.
 module drv8353_cfg #(
     parameter [10:0] W2 = 11'h400,       // Driver Control  [p59]: a short-circuit trip turns off all three half-bridges
-    parameter [10:0] W3 = 11'h343,       // Gate Drive HS   [p60]: unlocked; 300 mA into the gate, 300 mA out
-    parameter [10:0] W4 = 11'h243,       // Gate Drive LS   [p61]: no restart on a PWM edge; 2000 ns drive time; 300 mA, 300 mA
+    parameter [10:0] W3 = 11'h380,       // Gate Drive HS   [p60]: unlocked; 550 mA into the gate, 100 mA out
+    parameter [10:0] W4 = 11'h380,       // Gate Drive LS   [p61]: no restart on a PWM edge; 4000 ns drive time; 550 mA, 100 mA
     parameter [10:0] W5 = 11'h329,       // OCP Control     [p62]: 400 ns dead time; a trip LATCHES; 4 us; 0.6 V
     parameter [10:0] W6 = 11'h2A3        // CSA Control     [p63]: the unused amplifiers' own trip is off
 ) (

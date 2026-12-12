@@ -48,7 +48,7 @@ R_BOARD = 0.0027 + 0.0005               # ohm in series with each winding: one M
 R = R_MOTOR + R_BOARD
 I_TRIP = 80.0                           # A: the comparators' level (board/dual/circuit.py: 2.447 V and 0.853 V)
 V_OV = 3.3 * 23.7 / 33.7 * (41.2 + 41.2 + 3.3) / 3.3      # V: the over-voltage comparator's level, from its two dividers
-DEAD = 15 / 1800                        # of the bus voltage, lost by each leg to dead time at full current
+DEAD = rig.timing_fraction()  # linear modulation estimate, excludes clipping near the rails
 # The current loop's gains for 1 kHz with this motor (as lesson 14), and the back-EMF constant as the loop's
 # feed-forward wants it: Q15 of (bus / sqrt 3) x 256, per 65536th of an electrical turn per PWM period. Lesson 16
 # has the board measure all three for itself; here they are written by the host.

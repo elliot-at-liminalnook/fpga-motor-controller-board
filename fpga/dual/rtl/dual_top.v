@@ -7,7 +7,7 @@
 // Each start reprograms the driver before enabling PWM. Still to integrate:
 // phase voltage and temperature readings, (clk is taken as 36 MHz: tang25k_top.v makes it from the module's 50 MHz).
 module dual_top #(
-    parameter HALF = 900, parameter DEAD = 15, parameter TIMEOUT = 200, parameter RAMP_STEP = 60, parameter RAMP_MAX = 2000,
+    parameter HALF = 900, parameter DEAD = 104, parameter TIMEOUT = 200, parameter RAMP_STEP = 60, parameter RAMP_MAX = 2000,
     parameter [10:0] CAN_ID = 11'h100                  // PLACEHOLDER
 ) (
     input  wire clk, hold,               // hold high: stay in reset (tang25k_top.v holds it until the clock generator has locked; it is built with DUAL_TOP_HOLD defined). 0 in the simulations

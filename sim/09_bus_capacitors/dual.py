@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Lesson 09 again, for the two-channel board: are twelve bulk capacitors enough for TWO bridges on ONE bus?
+"""Lesson 09 again, for the two-channel board: are fourteen bulk capacitors enough for TWO bridges on ONE bus?
 
 Lesson 09 (run.py, README.md) worked out six Panasonic 100 uF hybrid capacitors for ONE bridge at 30 A all day
 and 60 A for 2 seconds. board/dual/circuit.py copied that as "six for each channel" and says of it: "Not re-worked
@@ -8,7 +8,7 @@ for two bridges on one bus". This script re-works it. What is new on this board:
   - two bridges on one bus with the second carrier advanced by HALF/2 clocks (a quarter period). Compare
     aligned and half-period offsets too. Test the actual counters with fpga/dual/tests/test_interleave.py.
   - the FPGA centres the three voltages ("min-max injection", fpga/dual/rtl/foc_core2.v), which lesson 09 left out;
-  - dead time, 15 clocks of 36 MHz = 417 ns, which lesson 09 left out;
+  - dead time, asymmetric gate delay and the compare correction while turning;
   - more current: lesson 15 holds 76 A in each channel (trip at 80 A);
   - a battery lead (16 mm2) with a fuse in it.
 
@@ -63,7 +63,18 @@ HALF = int(re.search(r"parameter HALF = (\d+)", _top).group(1))
 DEAD = int(re.search(r"parameter DEAD = (\d+)", _top).group(1))
 CLK = 36e6                                     # Hz: sim/14_closed_loop/rig.py, CLK
 FSW = CLK / (2 * HALF)                         # 20 kHz
-T_DEAD = DEAD / CLK                            # 417 ns
+T_DEAD = DEAD / CLK
+# pwm3.v interlock + one cycle until first eligible edge, 3 clocks
+# turn-on and 29 off in sim/14. Common delay omitted on both bridges.
+GAP = DEAD + 1 + 3 - 29
+core = (ROOT / 'fpga/dual/rtl/channel_core.v').read_text()
+MAX_CORRECTION = int(re.search(r'drive>(\d+)', core)[1])
+
+
+def corrected(duty, current):
+    codes = np.rint(current * (32768 / 165))
+    delta = np.clip(np.floor(codes / 16), -MAX_CORRECTION, MAX_CORRECTION)
+    return np.clip(duty + delta / HALF, 0, 1)
 
 # --- Operating points ---------------------------------------------------------------------------------------------
 I_CONT, I_BURST, T_BURST = 30.0, 60.0, 2.0     # A peak of the phase current, s   [board/features.md row O]
@@ -141,6 +152,10 @@ def bus_current(m, phi, ipk, angle=0.0, shift=0.0, dead=False, l_motor=None):
     # period ahead for this reason, sim/15_limits finding 5; without it the voltage trails by 3.6 degrees here.)
     th_held = 2 * PI * F_FUND * (np.floor(x) + 0.5 - shift) / FSW + angle
     d = duties(th_held, m)
+    if dead:
+        # Estimate correction from the held fundamental current. The
+        # bridge rig tests sampling lag, quantisation and feedback.
+        d = [corrected(dk, ipk * np.sin(th_held + p - phi)) for dk,p in zip(d,PHASES)]
     i_in = np.zeros(N)
     s = [counter < dk for dk in d]
     s_mean = (s[0].astype(float) + s[1] + s[2]) / 3
@@ -152,7 +167,7 @@ def bus_current(m, phi, ipk, angle=0.0, shift=0.0, dead=False, l_motor=None):
             rip = np.cumsum(v, axis=1) / (SPP * FSW) / l_motor
             i = i + (rip - rip.mean(axis=1, keepdims=True)).ravel()
         if dead:
-            k = int(round(T_DEAD * FSW * SPP))                     # 30 samples
+            k = round(GAP * FSW * SPP / CLK)
             high = sk & np.roll(sk, k)                             # each switch turns on late by the dead time
             low = ~sk & np.roll(~sk, k)
             # with both off the winding's current finds a diode: the top one (to the bus) if it flows out of the motor
@@ -193,7 +208,7 @@ def one(m, phi, ipk=1.0, angle=0.0, dead=False):
     d = duties(TH + angle, m)
     i = [ipk * np.sin(TH + angle + p - phi) for p in PHASES]
     if dead:      # hand: with both switches off the current's direction decides, so a duty loses or gains t_dead / period
-        d = [dk - np.sign(ik) * T_DEAD * FSW for dk, ik in zip(d, i)]
+        d = [corrected(dk, ik) - np.sign(ik) * GAP * FSW / CLK for dk, ik in zip(d, i)]
     return d, i
 
 

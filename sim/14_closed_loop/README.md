@@ -1,6 +1,16 @@
 # Lesson 14: the FPGA's own code, driving the board as drawn, turning a motor
 
-**What to take away:** the two-channel FPGA design in `fpga/dual/rtl`, with
+**Rev A gate timing, December 12.** At nominal gate delay the modeled
+wire-to-ground case gives every gate off 2.89 µs after 80 A; peak 149 A.
+Use this for the latency budget. The original timing below is the
+historical comparison. The extended motor model assumes propagation
+plus three turn-on and twenty-nine turn-off clocks. Only the protected
+braking case enables the ideal one-way supply and the nominal pair of
+dump loads. The model omits load inductance and switching transients in
+those resistors. See [the separate tests](../25_brake_clamp/run.py).
+The simulation cannot qualify the voltage peak or fault energy.
+
+**Original experiment.** the two-channel FPGA design in `fpga/dual/rtl`, with
 no line changed for the test, takes commands over CAN FD and controls two
 simulated motors through a simulation of the board in
 `board/dual/circuit.py`: current, speed and position. The board's own

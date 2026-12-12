@@ -285,7 +285,7 @@ struct Board {
         combinational();
     }
     // ---- gate driver (DRV8353, six-command mode, its reset state). SLVSDY6A p30 table 1.
-    struct Drv { Sig en; int nfault; std::array<Sig, 6> in; std::array<int, 6> g; double awake; std::deque<std::array<char, 6>> line; std::array<int, 6> off_for; double low_for; DriverSpi spi; int cs, sc, sdi, sdo, adc_cs; long early; };
+    struct Drv { Sig en; int nfault; std::array<Sig, 6> in; std::array<int, 6> g; double awake; std::deque<std::array<char, 6>> line; std::array<int, 6> off_for; double low_for; std::array<int,6> delay; DriverSpi spi; int cs, sc, sdi, sdo, adc_cs; long early; };
     std::vector<Drv> drvs;
     // HOW LONG AFTER ENABLE GOES LOW THE GATES GO OFF. The datasheet gives one figure: "turnoff time, ENABLE = 0 V to device
     // sleep mode", 1 ms AT MOST (SLVSDY6A p12, tSLEEP), and a low pulse of 5 to 40 us is a fault reset, not a stop (p12,
@@ -323,8 +323,15 @@ struct Board {
             for (int k = 0; k < 6; k++) {
                 char& g = gate[v.g[k]];
                 int other = k ^ 1;
-                if (!en || !now[k]) g = 0;
-                else if (!gate[v.g[other]] && v.off_for[other] >= dead) g = 1;
+                // Edge delay beyond the common 200 ns propagation.
+                // Count down reversals only while the request persists.
+                if (!en || !now[k]) {
+                    if (g && ++v.delay[k] > 29) g=0;
+                    if (!g) v.delay[k]=0;
+                } else if (g) v.delay[k]=0;
+                else if (!gate[v.g[other]] && v.off_for[other] >= dead) {
+                    if (++v.delay[k] > 3) {g=1;v.delay[k]=0;}
+                } else v.delay[k]=0;
             }
             for (int k = 0; k < 6; k++) v.off_for[k] = gate[v.g[k]] ? 0 : v.off_for[k] + 1;
         }
@@ -464,6 +471,7 @@ int main(int argc, char** argv) {
     Verilated::commandArgs(argc, argv);
     Board b;
     build_board(b);
+    bool block_return=false, with_dump=false;
     double tvs_v = TVS_V, tvs_r = TVS_R;
     {   // the motors and the battery of this run: lines "M <channel> <what> <value>" and "G <what> <value>", before anything is built
         std::ifstream in(argv[1]); std::string line;
@@ -479,6 +487,8 @@ int main(int argc, char** argv) {
                 if (key == "battery") { for (auto& s : b.s.src) if (s.a == b.s.node("BATT")) { s.v = v; done = true; } }
                 else if (key == "supply_r") { for (auto& r : b.s.res) if ((r.a == b.s.node("BATT") && r.b == b.s.node("LEAD")) || (r.b == b.s.node("BATT") && r.a == b.s.node("LEAD"))) { r.g = 1 / v; done = true; } }
                 else if (key == "rail") { for (auto& s : b.s.src) if (s.a == b.s.node("+3V3")) { s.v = v; done = true; } }      // the 3.3 V rail's real voltage (lesson 22)
+                if (key == "block_return") { block_return = v != 0; done = true; }
+                if (key == "with_dump") { with_dump = v != 0; done = true; }
                 if (key == "drv_sleep") { b.drv_sleep = v; done = true; }
                 if (key == "vbus_sense_c") {                 // the bus reading's filter capacitor (100 nF on the board): lesson 21 tries a smaller one
                     for (int c2 = 1; c2 <= 2; c2++) { int nd = b.s.node("M" + std::to_string(c2) + "_VBUS_SENSE"); for (auto& c : b.s.cap) if (c.a == nd || c.b == nd) { c.g = v / H; done = true; } }
@@ -518,10 +528,24 @@ int main(int argc, char** argv) {
     // nothing below tvs_v, then a straight line. No run of lessons 14 to 16 brings the bus anywhere near it.
     int tvs = (int)b.s.dio.size();
     b.s.dio.push_back({b.s.node("VBUS"), -1, tvs_v, 1 / tvs_r, false});
-    b.s.finish();
+
     int supply_r = -1;
     for (size_t k = 0; k < b.s.res.size(); k++) if ((b.s.res[k].a == b.s.node("BATT") && b.s.res[k].b == b.s.node("LEAD")) || (b.s.res[k].b == b.s.node("BATT") && b.s.res[k].a == b.s.node("LEAD"))) supply_r = (int)k;
-    int lead = -1;
+    if (supply_r < 0) return 2;
+    // Optional external ideal one-way pack interface. Keep the same
+    // forward supply resistance and disable the bidirectional path.
+    if (block_return) {
+        auto& r=b.s.res[supply_r];
+        b.s.dio.push_back({b.s.node("BATT"),b.s.node("LEAD"),0.,r.g,false});
+        r.g=0.;
+    }
+    // Two matched 0.90 ohm branches switch together at nominal thresholds.
+    // Lumped delay, no wire inductance or failed switches here. See sim/25.
+    int dump=with_dump ? b.SW("VBUS","GND",.45) : -1;
+    double dump_j=0., back_j=0., peak_back=0.;
+    int due=-1, bursts=0;
+    b.s.finish();
+    int batt_node=b.s.node("BATT"), lead = -1;
     for (size_t k = 0; k < b.s.ind.size(); k++) if (b.s.ind[k].a == b.s.node("LEAD") || b.s.ind[k].b == b.s.node("LEAD")) lead = (int)k;
     const double lead_sign = b.s.ind[lead].a == b.s.node("LEAD") ? 1 : -1;     // found once: looked up by name every clock, it cost time
     bool precooled=false, fault_fixture=false, envelope_fixture=false;
@@ -603,7 +627,7 @@ int main(int argc, char** argv) {
             else if (k == "ground") b.s.sw[b.motor[ch].ground].on = e.value != 0;
             else if (k == "locked") b.motor[ch].locked = e.value != 0; else if (k == "J") b.motor[ch].J = e.value; else if (k == "B") b.motor[ch].B = e.value;
             // ---- lesson 21 (sim/21_faults)
-            else if (e.key == "supply_r") { b.s.res[supply_r].g = 1 / e.value; b.s.changed(); }          // the battery's and its lead's resistance; 1e6 = the lead open
+            else if (e.key == "supply_r") { if (block_return) { fprintf(stderr,"changing supply_r bypasses blocking\n");return 2; } b.s.res[supply_r].g = 1 / e.value; b.s.changed(); }          // the battery's and its lead's resistance; 1e6 = the lead open
             else if (e.key == "battery") { for (auto& s : b.s.src) if (s.a == b.s.node("BATT")) s.v = e.value; }
             else if (e.key == "corrupt_drv1") b.drvs.at(0).spi.corrupt = (unsigned)e.value;
             else if (e.key == "kick_stuck") kick_stuck = e.value != 0;                                  // the watchdog's line stays as it is; the FPGA carries on
@@ -640,7 +664,22 @@ int main(int argc, char** argv) {
         b.drivers();
         b.analog_chips();
         b.motors_before();
+        if (with_dump) {
+            auto& load=b.s.sw[dump];
+            if (due==n) {
+                load.on=!load.on;
+                if (load.on) ++bursts;
+                due=-1;
+            }
+            double v=b.s.v(vbus);
+            if (due<0 && (load.on ? v<=53.429 : v>=55.415))
+                due=n+180; // 5 us, transport delay on both edges
+        }
         b.s.step();
+        double rev=std::max(0.,-b.s.ind[lead].i*lead_sign);
+        peak_back=std::max(peak_back,rev);
+        back_j+=rev*b.s.v(batt_node)*H;
+        if (with_dump && b.s.sw[dump].on) dump_j+=b.s.v(vbus)*b.s.v(vbus)*H/.45;
         b.motors_after();
         for (size_t f = 0; f + 1 < b.fets.size(); f += 2) if (b.s.sw[b.fets[f].sw].on && b.s.sw[b.fets[f + 1].sw].on) shoot++;
         {
@@ -672,12 +711,12 @@ int main(int argc, char** argv) {
         for (int ch = 0; ch < 2; ch++) {
             bool on = false;
             for (int f = 6 * ch; f < 6 * ch + 6; f++) on |= b.s.sw[b.fets[f].sw].on;
-            // "gates off" is logged once every gate of the bridge has been off for 1 us (the dead time between two
-            // switches is 0.42 us and is not that), and carries the time the last gate went off
+            // "gates off" is logged once every gate of the bridge has been off for 4 us (the dead time between two
+            // switches is 2.89 us and is not that), and carries the time the last gate went off
             if (on) { if (gates_on_was[ch]) fprintf(ev, "%.9f M%d_GATES_OFF 0\n", t, ch + 1); gates_on_was[ch] = false; off_since[ch] = -1; }
             else {
                 if (off_since[ch] < 0) off_since[ch] = n;
-                if (!gates_on_was[ch] && n - off_since[ch] == 36) { gates_on_was[ch] = true; fprintf(ev, "%.9f M%d_GATES_OFF 1\n", off_since[ch] * H, ch + 1); }
+                if (!gates_on_was[ch] && n - off_since[ch] == 144) { gates_on_was[ch] = true; fprintf(ev, "%.9f M%d_GATES_OFF 1\n", off_since[ch] * H, ch + 1); }
             }
         }
         // 3. the FPGA's inputs, then one clock
@@ -721,10 +760,13 @@ int main(int argc, char** argv) {
         ea_was = ea; eb_was = eb; ez_was = ez;
         top->adc_miso_a = ma; top->adc_miso_b = mb; top->trip = tr; top->nfault = nf; top->enc_a = ea; top->enc_b = eb; top->enc_z = ez;
         if (armed) {
-            bool a = b.s.sw[b.fets[0].sw].on, bb = b.s.sw[b.fets[2].sw].on, c = b.s.sw[b.fets[4].sw].on;
-            bool whole = true;                                     // not in the pause between two switches: every half-bridge has one switch on
-            for (int f = 0; f < 6; f += 2) whole &= b.s.sw[b.fets[f].sw].on != b.s.sw[b.fets[f + 1].sw].on;
-            if (whole && (a != bb || bb != c)) { armed = false; frozen = true; fprintf(ev, "%.9f FROZEN 1\n", t); }
+            // Freeze the actual FPGA outputs. FET levels can reflect
+            // commands already cancelled by the time the clock stops.
+            unsigned hi=top->inh&7, lo=top->inl&7;
+            if (hi && lo && !(hi&lo)) {
+                armed=false; frozen=true;
+                fprintf(ev, "%.9f FROZEN 1\n%.9f LIVE_LEGS %d\n",t,t,__builtin_popcount(hi|lo));
+            }
         }
         // Optional initial condition for burst studies. Skip only the
         // 58 s cold-board countdown once per channel after a successful
@@ -810,6 +852,7 @@ int main(int argc, char** argv) {
     FILE* sum = fopen((std::string(argv[2]) + ".summary").c_str(), "w");
     fprintf(sum, "clocks %ld\nunknowns %d\nswitches %zu\ndiodes %zu\npatterns %zu\nfactorings %ld\ndiode_resolves %ld\ndiode_stuck %ld\n", total, b.s.N, b.s.sw.size(), b.s.dio.size(), b.s.cache.size(), b.s.factorings, b.s.resolves, b.s.stuck);
     fprintf(sum, "frames %ld\nacks %ld\nshoot_through_clocks %ld\nkicks %ld\npeak1 %.3f\npeak2 %.3f\n", frames_played, acks, shoot, kicks, peak[0], peak[1]);
+    fprintf(sum,"dump_j %.7f\ndump_bursts %d\nback_j %.7f\npeak_back %.7f\n",dump_j,bursts,back_j,peak_back);
     fprintf(sum, "vbus_max %.4f\nvbus_min %.4f\ntvs_joules %.6f\ntvs_peak %.4f\ntvs_joules_all %.6f\n", vmax, vmin, tvs_j, tvs_peak, tvs_j_all);     // the first four: since the last "mark"
     int ndrv=0;
     for (auto& v : b.drvs) {

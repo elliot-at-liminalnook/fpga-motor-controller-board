@@ -45,8 +45,8 @@ When the compare value CHANGES at a valley from c1 to c2, the high pulse that st
 half from c1 and its second from c2: wanted for c1 + c2 - 1 clocks, on for c1 + c2 - DEAD - 2. So it is not centred,
 and with DEAD even a 1-clock high pulse can still happen across a change. The low pulse lies between two valleys
 and is always from one value. (The "model" check covers the changing case at every clock.)
-With HALF = 900, DEAD = 15 at 36 MHz: the period is 50 us (20 kHz), the dead time 16 clocks = 444 ns, the duty is
-c / 900 less 17 clocks (0.94 %), and "sample" is 10 clocks (278 ns) before the middle of the low on-time.
+With HALF = 900, DEAD = 104 at 36 MHz: the period is 50 us (20 kHz), the dead time 105 clocks = 2.917 us, the duty is
+c / 900 less 106 clocks (5.89 %), and "sample" is 54.5 clocks (1.514 us) before the middle of the low on-time.
 The tolerance is zero: every count must match to the clock.
 
 PLANTED FAULTS. Each property must also be able to fail: FAULTS below is a list of small changes to a copy of
@@ -76,7 +76,7 @@ V = pathlib.Path.home() / ".local/opt/arch-verilator/usr"
 SEEDS = [1, 2, 3]
 # (HALF, W, DEAD, random clocks per seed): the board's own numbers, then small ones where every compare value is
 # swept, with DEAD even, and with DEAD = 0
-CONFIGS = [(900, 11, 15, 1_500_000), (37, 7, 4, 400_000), (20, 5, 0, 200_000)]
+CONFIGS = [(900, 11, 104, 1_500_000), (900, 11, 15, 1_500_000), (37, 7, 4, 400_000), (20, 5, 0, 200_000)]
 PROPS = ["both_on", "dead_min", "dead_exact", "min_off", "glitch_clk", "min_pulse", "one_pulse", "run_off", "reset_off",
          "sv_period", "sv_place", "duty", "latch", "edges", "model"]
 

@@ -193,7 +193,7 @@ PLANTED = [
 DECL_OLD = "    localparam W = 11;\n"
 DECL_NEW = "    localparam W = 11;\n    reg [7:0] plant; reg fixon;\n"
 ON_FIX = {12, 16, 18}
-PROPOSED = (".run(run && awake && !halt), .cmp_a(cmp_a)", ".run(run && awake && !t2 && !tripped), .cmp_a(cmp_a)")
+PROPOSED = (".run(run && awake && !halt), .cmp_a(pwm_a)", ".run(run && awake && !t2 && !tripped), .cmp_a(pwm_a)")
 
 
 def s16(x):
@@ -1115,8 +1115,8 @@ def main():
                 return 2
             ptext = ptext.replace(old, new)
             if num == 18:
-                ptext = ptext.replace(".run(run && awake && !halt), .cmp_a(cmp_a)",
-                                      ".run(plant == 8'd18 ? late_gate : (run && awake && !halt)), .cmp_a(cmp_a)")
+                ptext = ptext.replace(".run(run && awake && !halt), .cmp_a(pwm_a)",
+                                      ".run(plant == 8'd18 ? late_gate : (run && awake && !halt)), .cmp_a(pwm_a)")
         if text.count(PROPOSED[0]) != 1:
             print("not run: the line the proposed change is made to is not in channel_core.v exactly once")
             return 2
