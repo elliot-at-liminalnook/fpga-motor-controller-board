@@ -172,7 +172,7 @@ class Status:
     multiplier_bad: bool     # bit 10     a multiplier block failed its self-check; the channel will not run
     fault_drv: bool          # bit 11, latched gate driver fault
     fault_brake: bool        # bit 12, braking hold timed out
-    fault_still: bool        # bit 13, sustained current without motion
+    fault_still: bool        # bit 13, sustained current without motion or encoder integrity fault
     z_seen: bool             # bit 14, index pulse observed
     stop_fault: bool         # bit 15, stop test or explicit clear required
 
@@ -210,7 +210,7 @@ class Status:
                 f"  multiplier failed  {yes(self.multiplier_bad)}",
                 f"  driver latched     {yes(self.fault_drv)}",
                 f"  brake timeout      {yes(self.fault_brake)}",
-                f"  stalled            {yes(self.fault_still)}",
+                f"  stall or encoder   {yes(self.fault_still)}",
                 f"  index seen         {yes(self.z_seen)}",
                 f"  stop inhibited     {yes(self.stop_fault)}"]
 

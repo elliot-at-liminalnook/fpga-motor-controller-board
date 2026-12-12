@@ -552,7 +552,7 @@ int main(int argc, char** argv) {
     // lesson 21's faults: the watchdog's line stuck, a sensor's wires frozen or one stuck, counts the sensor never made,
     // a converter's data wire stuck (-1: not), and the figures kept since the last "mark"
     bool kick_stuck = false; std::array<bool, 2> enc_frozen{false, false}; std::array<int, 2> a_stuck{-1, -1}, miso_a_stuck{-1, -1}, miso_b_stuck{-1, -1};
-    std::array<long, 2> slip{0, 0}, slip_want{0, 0}, slip_every{4, 4}; int ea_was = 0, eb_was = 0;
+    std::array<long, 2> slip{0, 0}, slip_want{0, 0}, slip_every{4, 4}; int ea_was = 0, eb_was = 0, ez_was = 0;
     double vmax = -1e9, vmin = 1e9, tvs_j = 0, tvs_peak = 0, tvs_j_all = 0;
     std::vector<char> watch_was(b.d.size(), 0);
     std::vector<std::pair<std::string, int>> watch;
@@ -655,7 +655,7 @@ int main(int argc, char** argv) {
         can_tx_was = top->can_tx;
         top->sys_ok = b.d[sys_ok];
         top->can_rx = rx && top->can_tx;                                 // the bus is low if either end pulls it low
-        int ma = 0, mb = 0, tr = 0, nf = 0, ea = 0, eb = 0;
+        int ma = 0, mb = 0, tr = 0, nf = 0, ea = 0, eb = 0, ez = 0;
         for (int ch = 0; ch < 2; ch++) {
             ma |= b.d[miso[ch]] << ch; mb |= b.d[miso2[ch]] << ch; tr |= b.d[trip[ch]] << ch; nf |= b.d[nfault[ch]] << ch;
             if (n % slip_every[ch] == 0 && slip[ch] != slip_want[ch]) slip[ch] += slip[ch] < slip_want[ch] ? 1 : -1;
@@ -670,6 +670,9 @@ int main(int argc, char** argv) {
                 auto at = [&](long j) { return (double)j + e * Board::Tol::place((uint64_t)(((j % 8192) + 8192) % 8192), (uint64_t)ch + 1 + 16 * b.tol.seed); };
                 if (x < at(c)) c--; else if (x >= at(c + 1)) c++;
             }
+            // Index is physical. Artificial lost counts move only the A/B stream.
+            int qz = (c & 8191L) < 4;
+            ez |= (enc_frozen[ch] ? ((ez_was >> ch) & 1) : qz) << ch;
             c += slip[ch];
             int qd = (int)(((c % 4) + 4) % 4);
             int qa = (qd == 1 || qd == 2) ? 1 : 0, qb = (qd == 2 || qd == 3) ? 1 : 0;
@@ -679,8 +682,8 @@ int main(int argc, char** argv) {
             if (miso_a_stuck[ch] >= 0) ma = (ma & ~(1 << ch)) | (miso_a_stuck[ch] << ch);
             if (miso_b_stuck[ch] >= 0) mb = (mb & ~(1 << ch)) | (miso_b_stuck[ch] << ch);
         }
-        ea_was = ea; eb_was = eb;
-        top->adc_miso_a = ma; top->adc_miso_b = mb; top->trip = tr; top->nfault = nf; top->enc_a = ea; top->enc_b = eb; top->enc_z = 0;
+        ea_was = ea; eb_was = eb; ez_was = ez;
+        top->adc_miso_a = ma; top->adc_miso_b = mb; top->trip = tr; top->nfault = nf; top->enc_a = ea; top->enc_b = eb; top->enc_z = ez;
         if (armed) {
             bool a = b.s.sw[b.fets[0].sw].on, bb = b.s.sw[b.fets[2].sw].on, c = b.s.sw[b.fets[4].sw].on;
             bool whole = true;                                     // not in the pause between two switches: every half-bridge has one switch on

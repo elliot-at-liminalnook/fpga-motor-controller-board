@@ -46,9 +46,10 @@
 //           windings, and in speed or position mode asks for the whole limit. It cannot be told from a jammed rotor
 //           or a hard hold in position mode, and it does not need to be: each is the windings heating with nothing
 //           turning. Below 20.6 A nothing is flagged: 1.5 x 20.6^2 x 0.039 ohm = 25 W in lesson 15's motor, without
-//           end. At 70 A (i_max after reset) the 2 s put 1.5 x 70^2 x 0.039 x 2 = 573 J into the windings: 15 K in
+//           end. At 60 A (i_max after reset) the 2 s put 1.5 x 60^2 x 0.039 x 2 = 421 J into the windings: 11 K in
 //           100 g of copper (0.385 J/g/K) with no cooling. Both numbers are PLACEHOLDERS for the owner: a motor is
-//           not chosen. Not caught: an encoder that loses counts but still moves, or chatters on one edge.
+//           not chosen. Also flags invalid A/B transitions, missing or inconsistent index pulses.
+//           Small losses and chatter on one edge can still go unnoticed.
 //   bit 14  (not a fault) the encoder's Z pulse has been seen since reset or the last clear-faults (finding 6). Z no
 //           longer zeroes the count: the count is relative to power-up for the whole power cycle, which is what
 //           identify.v's offset is measured against. Zeroing it in mid-run made the angle jump by up to half a turn.
@@ -112,7 +113,8 @@ module channel_core #(
     wire sample, valley, adc_done, adc_fresh, adc_ready, run, fault_over, fault_link, fault_sense;
     wire [1:0] state;
     reg  nf1, nf2, t1, t2, tripped, booted, awake;          // below; declared here because they are used before
-    reg  fault_drv, fault_brake, fault_still, z_seen;
+    reg  fault_drv, fault_brake, fault_still;
+    wire z_seen, encoder_bad;
     wire halt, going;
     wire [11:0] d0, d1, d2;
     wire [W-1:0] cmp_a, cmp_b, cmp_c;
@@ -337,7 +339,7 @@ module channel_core #(
         if (rst || !run || !awake || !zeroed) iq_paced <= 0;
         else if (adc_done) iq_paced <= (gap > I_SLEW) ? iq_paced + I_SLEW : (gap < -I_SLEW) ? iq_paced - I_SLEW : iq_asked;
     end
-    reg [2:0] zs;
+
     reg [15:0] held;
     reg [5:0] waking;
     reg [3:0] pulse;
@@ -349,18 +351,17 @@ module channel_core #(
     // nFAULT: both say "the gate driver". OR it into fault_drv's set line, and replace this drv_ok with that block's.
     wire line_ok = !stop_fault;
     wire drv_ok = 1'b1;
-    assign halt = fault_drv || fault_brake || fault_still || !line_ok || t2 || tripped;
+    assign halt = fault_drv || fault_brake || fault_still || encoder_bad || !line_ok || t2 || tripped;
     // A stop's brake held, or the current asked for with the sensor still: either may last N_LONG periods (above)
     wire brake_hold = stopping && fast;
     wire stall = going && !ident_active && turn == 16'sd0 && (iq_ref[15:12] != {4{iq_ref[15]}});
     always @(posedge clk) begin
-        nf1 <= nfault; nf2 <= nf1; t1 <= trip; t2 <= t1; zs <= {zs[1:0], enc_z};
+        nf1 <= nfault; nf2 <= nf1; t1 <= trip; t2 <= t1;
         if (rst) begin
             tripped <= 1'b0; booted <= 1'b0; pulse <= 0; awake <= 1'b0; waking <= 0;
-            fault_drv <= 1'b0; fault_brake <= 1'b0; fault_still <= 1'b0; z_seen <= 1'b0; held <= 0;
+            fault_drv <= 1'b0; fault_brake <= 1'b0; fault_still <= 1'b0; held <= 0;
         end else begin
             if (run && awake && !nf2) fault_drv <= 1'b1;
-            if (zs[1] && !zs[2]) z_seen <= 1'b1;
             if (!run) held <= 0;
             else if (adc_done) begin
                 if (!(brake_hold || stall)) held <= 0;
@@ -369,7 +370,7 @@ module channel_core #(
                     if (held == N_LONG - 1) begin if (brake_hold) fault_brake <= 1'b1; else fault_still <= 1'b1; end
                 end
             end
-            if (clear_fault && state == 2'd0) begin fault_drv <= 1'b0; fault_brake <= 1'b0; fault_still <= 1'b0; z_seen <= 1'b0; end
+            if (clear_fault && state == 2'd0) begin fault_drv <= 1'b0; fault_brake <= 1'b0; fault_still <= 1'b0; end
             if (!run) begin awake <= 1'b0; waking <= 0; end
             else if (adc_done && !awake) begin waking <= waking + 1'b1; if (waking == WAKE - 1) awake <= 1'b1; end
             if (pulse != 0) pulse <= pulse - 1'b1;
@@ -398,7 +399,8 @@ module channel_core #(
         .cmp_c(cmp_c), .inh(inh), .inl(inl), .sample(sample), .valley(valley));
     ads7038_link adc (.clk(clk), .rst(rst), .sample(sample_late), .filt(aux[1:0]), .sclk(adc_sclk), .cs_n(adc_cs_n), .mosi(adc_mosi),
         .miso_a(adc_miso_a), .miso_b(adc_miso_b), .da(d0), .db(d1), .dc(d2), .vbus(vbus), .done(adc_fresh), .period(adc_done), .ready(adc_ready));
-    quad_enc enc (.clk(clk), .rst(rst), .a(enc_a), .b(enc_b), .z(1'b0), .count(count));      // Z: status bit 14 only
+    encoder_guard enc (.clk(clk), .rst(rst), .clear(clear_fault && state == 2'd0),
+        .a(enc_a), .b(enc_b), .z(enc_z), .count(count), .index_seen(z_seen), .fault(encoder_bad));
     // motion counts the way the windings turn (dir), except while identify.v runs: it measures dir from the raw count
     motion #(.EVERY(EVERY)) move (.clk(clk), .rst(rst), .tick(adc_done), .hold(!going), .dir(dir && !ident_active), .mode(aux[3:2]), .count(count),
         .target(target), .limit(iq_cmd), .g1(g1), .g2(g2), .iq_out(iq_want), .position(position), .speed(speed));
@@ -427,6 +429,64 @@ module channel_core #(
         .cmp_a(cmp_a), .cmp_b(cmp_b), .cmp_c(cmp_c), .done(foc_done), .mul_checked(foc_checked), .mul_bad(foc_bad));
     // bit 10 (2026-12-10): a multiplier block did not pass its self-check (mul_dsp.v); this channel will not run
     // bits 11 to 14 (2026-12-10): the faults latched here and Z seen (the header); bit 15 is kept for the stop line
-    assign status = {stop_fault, z_seen, fault_still, fault_brake, fault_drv, !mul_ok, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};
+    assign status = {stop_fault, z_seen, fault_still || encoder_bad, fault_brake, fault_drv, !mul_ok, awake, adc_ready, tripped, fault_sense, nf2, fault_link, fault_over, run, state};
     assign fpga_en = run && !halt;
+endmodule
+
+// Fixed 8192 count differential interface. Z is a consistency check only.
+// Keep an index anchor for the entire session between explicit idle clears.
+// One missing transition cannot be distinguished from an offset of one
+// count. Verify the +/-16 window against the installed sensor and cable.
+module encoder_guard(
+    input wire clk, rst, clear, a, b, z,
+    output wire [12:0] count,
+    output reg index_seen, fault
+);
+    // Isolate the first stage. Require three agreeing samples on each
+    // channel independently, so noise on Z cannot block real A/B edges.
+    reg [2:0] meta, synced, last, older, clean, prev;
+    reg [3:0] fill;
+    always @(posedge clk) begin
+        meta <= {z,b,a};
+        synced <= meta;
+        last <= synced;
+        older <= last;
+        clean <= (clean | (synced & last & older)) & (synced | last | older);
+        prev <= clean;
+        if (rst) fill <= 0;
+        else if (!fill[3]) fill <= fill + 1'b1;
+    end
+
+    quad_enc relative (.clk(clk), .rst(rst || !fill[3]), .a(clean[0]), .b(clean[1]), .z(1'b0), .count(count));
+    wire illegal = &(prev[1:0] ^ clean[1:0]);
+    wire index_edge = clean[2] && !prev[2];
+    reg [12:0] anchor;
+    reg signed [14:0] travel;
+    reg [1:0] prior;
+    wire [1:0] delta = count[1:0] - prior;
+    wire [12:0] phase_error = count - anchor;
+    wire displaced = phase_error > 13'd16 && phase_error < 13'd8176;
+    // Signed displacement avoids false missing pulses from repeated
+    // reversals over a small range. A stuck-high Z also has to trip.
+    wire missing = travel > 15'sd8208 || travel < -15'sd8208;
+    wire stuck = clean[2] && (travel > 15'sd16 || travel < -15'sd16);
+    always @(posedge clk) begin
+        prior <= count[1:0];
+        if (rst || !fill[3] || clear) begin
+            fault <= 0;
+            index_seen <= 0;
+            travel <= 0;
+            anchor <= 0;
+        end else begin
+            if (illegal || missing || (stuck && !index_edge) ||
+                (index_edge && index_seen && displaced)) fault <= 1;
+            if (index_edge) begin
+                if (!index_seen) anchor <= count;
+                index_seen <= 1;
+                travel <= 0;
+            end else if (delta != 0 && !missing) begin
+                travel <= travel + {{13{delta[1]}},delta};
+            end
+        end
+    end
 endmodule

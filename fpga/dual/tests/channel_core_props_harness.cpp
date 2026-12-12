@@ -150,7 +150,7 @@ static void clock1() {
     while (acc >= 256LL * PERIOD) { acc -= 256LL * PERIOD; pos++; }
     while (acc <= -256LL * PERIOD) { acc += 256LL * PERIOD; pos--; }
     int ph = (int)(((pos % 4) + 4) % 4);
-    t.enc_a = (ph == 1 || ph == 2); t.enc_b = (ph >= 2); t.enc_z = 0;
+    t.enc_a = (ph == 1 || ph == 2); t.enc_b = (ph >= 2); t.enc_z = (pos & 8191) < 4;
     // the heartbeat, and the board's latch
     t.heartbeat = 0;
     if (hb > 0 && ++hbn >= (long long)hb * PERIOD) { hbn = 0; t.heartbeat = 1; }
