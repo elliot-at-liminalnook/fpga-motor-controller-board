@@ -58,7 +58,7 @@ CHANGES = [
      "    wire stuck_d = (vd == 16'sd32767 && !errd[15]) || (vd == -16'sd32768 && errd[15]);\n"
      "    wire stuck_q = (vq == 16'sd32767 && !errq[15]) || (vq == -16'sd32768 && errq[15]);\n"),
     # the angle a period ahead
-    ("                oh[7]:  t1 <= p15;\n", "                oh[7]:  t1 <= p15;\n                oh[10]: rom_addr <= angle_out[15:6];                // DUAL\n                oh[11]: rom_addr <= angle_out[15:6] + 10'd256;      // DUAL\n"
+    ("                oh[7]:  t1 <= p15;\n", "                oh[7]:  t1 <= p15;\n                oh[10]: rom_addr <= angle_out[15:6];                // DUAL\n                oh[11]: rom_addr <= rom_addr + 10'd256; // use the same angle even if the encoder advances\n"
      "                oh[12]: sin2 <= rom_q;                              // DUAL\n                oh[13]: cos2 <= rom_q;                              // DUAL\n"),
     ("            oh[30]: begin ma_n = vd; mb_n = cos; end\n            oh[31]: begin ma_n = vq; mb_n = sin; end\n            oh[32]: begin ma_n = vd; mb_n = sin; end\n            oh[33]: begin ma_n = vq; mb_n = cos; end\n",
      "            oh[30]: begin ma_n = vd; mb_n = cos2; end          // DUAL\n            oh[31]: begin ma_n = vq; mb_n = sin2; end          // DUAL\n            oh[32]: begin ma_n = vd; mb_n = sin2; end          // DUAL\n            oh[33]: begin ma_n = vq; mb_n = cos2; end          // DUAL\n"),
