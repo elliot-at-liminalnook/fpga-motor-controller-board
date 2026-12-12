@@ -145,6 +145,7 @@ GAP_X = (21.0, 24.0)                # nor between these, for y from GAP_Y[0] dow
 # MOUNTING HOLES: M3, 3.2 mm, not plated, copper kept HOLE_KEEP from the centre (the channel board's figures: design
 # decision, no standard read). None in the bottom left corner: that is the CAN cable's side of the isolation gap, and a
 # screw there would join the frame to it. COST: that corner is held by the holes 60 mm away.
+RAIL_PROBES = [(2.4,48.),(2.4,52.5),(2.4,61.35),(2.4,64.7),(35.,43.),(30.,74.),(119.,84.),(125.,84.)]
 MOUNT_HOLES = [(4.0, 4.0), (4.0, 57.0), (BRAKE_X + 39, 5.0), (W - 3.5, 60.0), (W - 3.5, H - 4.0), (SEAM_X + 11.0, 73.0)]
 HOLE_KEEP = chan.HOLE_KEEP
 SIGNAL, WIDE, FINE = 0.2, 0.4, 0.15                  # track widths: logic; gate drive and small supplies; the sockets' way out
@@ -440,7 +441,7 @@ class Dual(chan.Layout):
             for name,(x,y) in zip(circuit.PROBES[row],points,strict=True):
                 fp=self.put(self.r(f"test{n}",f"probe {row}{n} {name}"),x,y)
                 fp.SetAttributes(fp.GetAttributes() | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
-        probes("supply",0,[(2.4,48.),(2.4,53.),(2.4,60.),(2.4,63.),(35.,43.),(30.,74.),(119.,84.),(125.,84.)])
+        probes("supply",0,RAIL_PROBES)
         for n,x in TILE_X.items():
             probes("sense",n,[(x+u,100.6) for u in (5.,10.,18.,21.,24.,31.,35.)])
             probes("trip",n,[(x+u,112.5) for u in range(33,69,5)])
@@ -811,7 +812,8 @@ class Dual(chan.Layout):
             return [(x0 + 0.5, 13.7), (x0 + 37.5, 13.7), (x0 + 37.5, 3.6), (x0 + 84.0 + du, 3.6), (x0 + 84.0 + du, 22.5 + dv), (x0 + 77.0 + du, 22.5 + dv),
                     (x0 + 77.0 + du, 29.0 + dv), (x0 + 70.0 + du, 29.0 + dv), (x0 + 70.0 + du, 36.0 + dv), (x0 + 58.0 + du, 36.0 + dv), (x0 + 58.0 + du, 47.0)]
         top = 47.0
-        return ([(9.0, top), (9.0, 44.), (4., 44.), (4., 38.), (11.,38.), (11.,top), (TILE_X[1] + 0.5, top)] + upper(TILE_X[1]) + [(SEAM_X + 1.0, top), (SEAM_X + 1.0, 19.9), (TILE_X[2] + 0.5, 19.9)]
+        return ([(9., top+1.), (7.5, top+1.), (7.5, 44.), (4., 44.), (4., 38.),
+                 (11., 38.), (11., 43.), (14., 43.), (14., top), (TILE_X[1] + 0.5, top)] + upper(TILE_X[1]) + [(SEAM_X + 1.0, top), (SEAM_X + 1.0, 19.9), (TILE_X[2] + 0.5, 19.9)]
                 + upper(TILE_X[2]) + [(BRAKE_X, top), (BRAKE_X, 1.0), (W-1., 1.0), (W-1., VBUS_PLANE_BOTTOM), (9.0, VBUS_PLANE_BOTTOM)])
 
     @staticmethod
