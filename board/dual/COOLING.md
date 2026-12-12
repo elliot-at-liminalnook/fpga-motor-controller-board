@@ -240,3 +240,38 @@ the reference interface now gives 121.75 °C for half a second after
 15.625 s preheat and 130.15 °C for one second after 15 s. The candidate
 interface gives 116.52 and 124.51 °C at 0.25 s steps. Treat all of these
 as comparisons pending finer checks and material validation.
+
+### Two stationary joints at different angles
+
+**HOLD for sustained torque.** Either sensor reaching shutdown can
+interrupt support. Evaluate both shafts together before accepting a
+holding load. In the R model at 40 °C ambient, 0.10 K/W common cooler
+and reduced plate contact, the hotter of the two thermistor pad averages
+gives the following steady results. Each motor has the same current
+amplitude. Each shaft independently takes one of six sampled positions.
+
+| Bus and gate sink | Interface | Worst at 30 A, 1 mm → 0.5 mm | Pairs reaching 81 °C at 30 A, fine | Worst pair at 78 °C, fine |
+| --- | --- | ---: | ---: | ---: |
+| 50.4 V, 100 mA | Reference | 83.03 → 84.74 °C | 24/36 | 25.94 A |
+| 50.4 V, 100 mA | Thin | 79.15 → 80.79 °C | 0/36 | 28.20 A |
+| 60.3 V, 80 mA | Reference | 89.95 → 91.91 °C | 36/36 | 22.40 A |
+| 60.3 V, 80 mA | Thin | 85.28 → 87.14 °C | 31/36 | 24.62 A |
+
+The 78 °C column reserves 3 °C for sensitivity. It gives no guarantee
+of sensor accuracy, junction temperature or achievable current. The thin
+interface clears 81 °C at nominal conditions by only 0.21 °C, well within
+the mesh change. The 0.25 K/W cooler at the higher bus already reaches
+103.68 °C on the reference interface at 1 mm. Check actual stationary
+loads with independent support, the full angle range, material tolerances,
+contact pressure, sensor error and heat soak before specifying any
+continuous holding current. Do not raise the shutdown threshold to
+sustain a load.
+
+Reproduce with `fields/holding.py filled.json.gz fields_dir manufacturing
+holding-1.csv --pitch 1` and repeat with `--pitch .5 --sink .1` to a
+different output. The symmetric heat equation allows one reverse solve per
+sensor. Combine independent channel contributions with shared loads
+counted once. Interpolate the model's cubic or lower losses from 0, 10,
+20 and 30 A and solve for each temperature up to 30 A. A forward solve
+at 25 A with sectors 3 and 1 agrees within 4e-10 °C in all cases. This
+checks the reduction only. The physical uncertainties remain.
