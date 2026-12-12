@@ -97,7 +97,7 @@ class Loops:
         return dz,len(hist),err,x
 
 
-def analyze(data,choice,h,split,margin,window,frequencies,receivers=None,weights=None):
+def analyze(data,choice,h,split,margin,window,frequencies,receivers=None,weights=None,network=None):
     inside={}
     def monitor(net,mesh):
         if net=='GND':
@@ -105,7 +105,7 @@ def analyze(data,choice,h,split,margin,window,frequencies,receivers=None,weights
             # Exclude all of them. Never cross a void or change a via current.
             a=mesh.label[1]>mesh.vb.max()
             inside[net]=a[1:,1:]&a[:-1,1:]&a[1:,:-1]&a[:-1,:-1]
-    field,resist,residual,_=source(data,choice,h,split,margin,1.,.6,monitor,weights)
+    field,resist,residual,_=source(data,choice,h,split,margin,1.,.6,monitor,weights,network)
     assert max(residual)<1e-6
     baseline=sum(field.inductance())
     active=inside['GND']
@@ -115,7 +115,8 @@ def analyze(data,choice,h,split,margin,window,frequencies,receivers=None,weights
     origin=field.origin
     if window:
         from loops import pad,paths
-        coords=np.array([pad(data[net],key) for net,pins in paths(choice,split)[0] for key in pins])
+        circuits,_=network if network is not None else paths(choice,split)
+        coords=np.array([pad(data[net],key) for net,pins in circuits for key in pins])
         lo=np.maximum(np.floor((coords.min(0)-window-field.origin)/h).astype(int),0)
         hi=np.ceil((coords.max(0)+window-field.origin)/h).astype(int)
         box=np.s_[lo[1]:hi[1],lo[0]:hi[0]]

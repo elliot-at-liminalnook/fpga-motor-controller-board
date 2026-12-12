@@ -100,8 +100,8 @@ def sheet(field,m,v,pads):
     return residual
 
 
-def source(data,choice,h,split,margin,height,radius,monitor=None,weights=None):
-    circuits,leads=paths(choice,split,weights)
+def source(data,choice,h,split,margin,height,radius,monitor=None,weights=None,network=None):
+    circuits,leads=network if network is not None else paths(choice,split,weights)
     pads={key:pad(data[net],key) for net,term in circuits for key in term}
     points=np.asarray(list(pads.values()))
     bounds=(*np.floor(points.min(axis=0)-margin),*np.ceil(points.max(axis=0)+margin))
@@ -112,6 +112,12 @@ def source(data,choice,h,split,margin,height,radius,monitor=None,weights=None):
     edge=[]
     residual=[]
     for net,term in circuits:
+        if network is not None and not any(term.values()):
+            # A multiport basis with no load at the phase port.
+            resist.append(0.)
+            residual.append(0.)
+            edge.append(0.)
+            continue
         m=Mesh(data[net],h,term,bounds=bounds)
         v,p=m.solve(term)
         q=m.quantities(v)

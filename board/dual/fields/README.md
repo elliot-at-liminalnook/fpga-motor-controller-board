@@ -391,3 +391,57 @@ resonances. Copper L is the reactive power in the geometric model divided
 by angular frequency at 1 A. The port reactance includes the capacitors
 and can be negative. Do not substitute it as a lumped inductor in an
 edge test or infer a safe ripple rating from the unit-current excitation.
+
+### Transfer to the driver supply and drain reference
+
+From this directory with the same environment as the loop extraction,
+set `R` to the folder containing `filled.json.gz` and the [150 V device
+comparison](../../../sim/02_gate_drive/MITIGATION.md) in
+`150V/comparison.csv`. Keep the two steps serial.
+
+```sh
+python3 test_driver_port.py
+python3 driver_port.py "$R/filled.json.gz" "$R/driver-port.csv" --grid .20,.16
+python3 port_transient.py "$R"
+```
+
+[driver_port.py](driver_port.py) uses the same M2B power loop and C64
+return as the single-capacitor study. Four additional paths go from
+C64 through C72, C73, U22 pin 5 or U22 pin 6. Both driver measurements
+return through U22 pad 49. The two driver ports draw no current in the
+loaded solution. Keep all contacts in every excitation, even at zero
+current. Check current balance at each pad and net. Use 5 unit drives,
+10 half-and-half drives and one equal split to recover and cross-check
+the reciprocal five-port impedance. Require positive dissipation and
+magnetic energy for every linear combination. Test the reduction against
+a shared series impedance feeding five independent branches.
+
+The frequency table compares open, nominal, derated and low ESR cases.
+Use 5 mΩ at C64 and C72 and 25 mΩ at C73 except for the 5 mΩ low ESR
+trial. Nominal C64/C72/C73 are 1.5/0.1/100 µF and derated values are
+0.75/0.05/80 µF. The open case omits the latter two branches and uses
+0.75 µF. Report capacitor current magnitudes for one ampere sinusoidal
+bridge current. Scale voltage separately to a sinusoidal peak slope of
+100 A/µs. The two normalizations differ. A frequency response by itself
+cannot establish a transient peak.
+
+[port_transient.py](port_transient.py) repeats the 60.3 V, 2 µH short
+with a 1.4 µs detection path delay and 120 mA gate discharge. Check the
+ngspice peak against the archived run before replaying the series
+current into the derated three-capacitor network. Use the full resistance
+and inductance matrices frozen at DC, 2 and 10 MHz in separate trials.
+Solve the two free bypass currents and three capacitor voltages together
+by implicit trapezoidal integration. Check equation residuals, branch
+voltages and a sinusoidal case with a known phasor solution. Compare
+0.2 ns and 0.1 ns sampling of the same source. Report both extrema
+and maximum absolute changes over 10, 100 and 1000 ns divided by the
+interval in `driver-transient.csv`.
+
+This is a one-way sensitivity test. The driver voltages cannot change
+the imposed commutation current. Excluding the rest of the capacitor
+bank and supply can exaggerate sag. The geometric lead approximation
+cannot represent voltage at the die. Driver loading, clamp action,
+nonlinear component behavior, the other phases and broadband return
+redistribution remain unresolved. Compare both the voltage and slew
+with [TI DRV8353, SLVSDY6A p10](https://www.ti.com/lit/ds/symlink/drv8353.pdf)
+and retain a hold pending measurement at the driver pins.
