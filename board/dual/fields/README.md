@@ -349,3 +349,15 @@ The scaled voltage uses the magnitude at the specified frequency.
 Do not interpret it as the filtered peak or add magnitudes across
 frequency. The differential inputs and filters, trace capacitance,
 common-mode paths, and leads beyond their pad closures are omitted.
+
+Run `python3 pickup_report.py /path/to/studies/geometry/R` against the
+three transfer tables named transfer.csv, transfer-full.csv and
+transfer-check.csv. The last uses the two full-board sources at 0.16 mm
+with a 12 mm source margin and 30 mm window. Include the static tables
+coupling.csv and coupling-full.csv for the signed cross-check.
+
+On revision R refining the local mesh changed the response by at most
+0.042 mV per 100 A/µs. Extending the source path to the whole board
+changed it by up to 4.906 mV at the same normalization. Preserve the
+whole return when comparing layout changes. Check M2A coupling to its
+own current sense input and the opposite encoder index in particular.
