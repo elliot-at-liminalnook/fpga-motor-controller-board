@@ -3,7 +3,7 @@ from pathlib import Path
 
 
 def comparators(top):
-    # Avoid spending whole carry chains on comparison with thresholds.
+    # Map both register and constant comparisons to LUTs to reduce carry chains.
     # Test the signed and unsigned replacements in tests/test_const_order.py.
     table = Path(__file__).resolve().with_name('cmp.v')
     return (f'hierarchy -top {top}\nproc\ntribuf -logic\nopt -full\nwreduce\n'

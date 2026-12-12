@@ -2,6 +2,34 @@
 
 **December 12 update.** See [Rev A status](../../board/STATUS.md#checks-2026-12-12) and [driver configuration](DRV8353.md). The December 10 figures below are historical. Use the exact revision in the owner review package for current evidence.
 
+## December 12 integration build
+
+The 25K candidate uses the full two-channel design, including the revised
+9,800-period burst window. `build.py` keeps seed 1 and sets the nextpnr
+HeAP spread factor `--placer-heap-beta 0.76`. Default-density trials could
+fail during placement with ample apparent space. Neither LUT count nor a
+successful earlier image establishes fit. In the integration trial nextpnr
+reported 16,625 LUT4, 4,192 ALU, 7,015 DFF, four RAM and five multiplier
+blocks. The packed counts include overlapping resources. Use the final
+archive log for the actual test revision and clocks.
+
+- `cmp.v` maps signed and unsigned comparisons to bitwise logic. Both
+  operands may vary. `tests/test_const_order.py` checks 5,904 expressions
+  by SAT against Yosys comparison cells including asymmetric widths.
+- `rtl/motion.v` computes P minus D before reducing the result. The prior
+  integral starts at zero and is clamped to ±32,767. Outside the new 17-bit
+  range no possible integral can bring a speed demand back inside that
+  bound. `tests/test_motion_width.py` checks the update against a wider
+  reference. Run the sequential motion tests too.
+- `tests/test_deadtime_width.py` checks both synthesis and simulation
+  reject settings outside 0–255. `tests/test_bus_handoff.py` checks shared
+  selects. Neither measures pin delays or external switching time.
+- The 36 MHz and 50 MHz constraints apply to internal paths. Check the
+  separately reported multiplier paths, dedicated input warnings, PLL
+  assumptions and board I/O timing before relying on the build.
+
+## December 10 baseline
+
 Started 2026-12-10. The FPGA is the Gowin GW5A-LV25MG121N on Sipeed's Tang Primer 25K module, which plugs into the
 two-channel board (`board/dual`).
 

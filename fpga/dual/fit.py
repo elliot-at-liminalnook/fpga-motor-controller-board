@@ -10,17 +10,17 @@ comparator) takes the place of one LUT4, so LUT4 + ALU is the count of "places".
 THIS IS A QUICK COUNT, NOT THE TEST. build.py is the test: it places, routes and times the design (about five
 minutes). This script takes seconds and says early when the design has grown towards what will not place.
 
-THE LIMIT IS NOT THE PART'S 23,040. Found by building, 2026-12-10, with nextpnr 0.11.1, seed 1:
-    17,436 places by this count   placed and routed (the design as it is; nextpnr's own count of it is 18,028 LUT4,
+HISTORICAL PLACEMENT EXAMPLES. Built 2026-12-10 with nextpnr 0.11.1, seed 1:
+    17,436 places by this count   placed and routed (the design at that date; nextpnr's own count of it is 18,028 LUT4,
                                   larger because it adds cells of its own to reach flip-flops and carry chains)
     18,759 places                 "Unable to find legal placement" (a trial: one of the five multipliers built from
                                   logic instead of a multiplier block)
     21,200 places                 the same error (all five built from logic, as before 2026-12-10)
 (Those three are counts with the module's top, tang25k_top.v, which adds about 75 places to what this script counts.)
-So the most nextpnr can place is somewhere between 17,436 and 18,759, about 76 to 81 % of the part. Where exactly is
-not known, and it will depend on what the logic is, not only how much. The default limit here is 18,000: a line
-between the two, no reference, a design decision. Under it, build.py still has to pass. THE ROOM LEFT IS SMALL:
-at most some 1,300 places, perhaps far fewer.
+These examples do not bound placement of a different design. In December 12 trials the
+optimized design failed default placement even at about 16,500 places. The same logic
+can be sensitive to placement settings. The default 18,000 is only an area screen.
+Use build.py to check legal placement, routing and timing.
 
 The five multipliers are in the part's multiplier blocks (rtl/mul_dsp.v, built here with MUL_DSP_GOWIN defined).
 yosys 0.66 does not put a multiplier there by itself for this family, so mul_dsp.v names the block outright.
@@ -89,7 +89,7 @@ print(f"  LUT4 {luts}, ALU {alu}: {used} of {LUTS} ({100 * used / LUTS:.0f} %)")
 print(f"  registers {regs} of {REGS} ({100 * regs / REGS:.0f} %)")
 print(f"  DSP multipliers {mults} of 28")
 ok = used <= limit
-print(f"  {'PASS' if ok else 'FAIL'}  logic within {limit} places. nextpnr placed 17,436 and could not place 18,759: the true limit is between")
+print(f"  {'PASS' if ok else 'FAIL'}  logic estimate {used} against screening budget {limit}. Placement requires build.py")
 good = mults == MULTIPLIERS
 print(f"  {'PASS' if good else 'FAIL'}  {mults} multiplier blocks; the design has {MULTIPLIERS} mul_dsp.v")
 ok &= good

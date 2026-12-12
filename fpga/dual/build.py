@@ -145,7 +145,7 @@ report(kinds["MULTALU27X18"] == MULTIPLIERS, f"{kinds['MULTALU27X18']} multiplie
 print(f"2. nextpnr-himbaechel, device {DEVICE}, seed {seed}, pins from {CST.name} (a few minutes)")
 done = subprocess.run([nextpnr, "--json", "tang25k.json", "--write", "tang25k_pnr.json", "--device", DEVICE, "--vopt", f"family={FAMILY}",
                        "--vopt", f"cst={CST}", "--sdc", str(HERE / "tang25k.sdc"), "--seed", seed,
-                       "--sdf", "routed.sdf", "--report", "timing.json", "--log", "nextpnr.log", "-q"], cwd=BUILD, env=env, capture_output=True, text=True)
+                       "--placer-heap-beta", "0.76", "--sdf", "routed.sdf", "--report", "timing.json", "--log", "nextpnr.log", "-q"], cwd=BUILD, env=env, capture_output=True, text=True)
 log = (BUILD / "nextpnr.log").read_text() if (BUILD / "nextpnr.log").exists() else ""
 errors = [line for line in log.splitlines() if line.startswith("ERROR")]
 routed = done.returncode == 0 and not errors and (BUILD / "tang25k_pnr.json").exists()

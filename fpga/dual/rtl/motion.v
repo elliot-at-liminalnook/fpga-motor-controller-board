@@ -84,23 +84,35 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
         sat20 = x[31] ? (&x[30:19] ? x[19:0] : 20'h80000) :
                         (|x[30:19] ? 20'h7ffff : x[19:0]);
     endfunction
-    reg  signed [35:0] p_term, d_term;       // the product is 36 bits; nothing wider is needed
-    reg  signed [27:0] i_inc;                // the product / 256
+    // Form P-D at full precision before narrowing. P and D can nearly
+    // cancel even when both exceed the current limit. After this point,
+    // each term can only be added to a signed 16-bit value then clamped
+    // to +/-32767. At +65535 even subtracting 32768 leaves 32767.
+    // At -65536 even adding 32767 leaves -32769. Preserve the low
+    // fractional byte of I separately for the next update.
+    function signed [16:0] sat17(input signed [35:0] x);
+        sat17 = x[35] ? (&x[34:16] ? x[16:0] : 17'h10000) :
+                        (|x[34:16] ? 17'h0ffff : x[16:0]);
+    endfunction
+    reg signed [31:0] p_full;
+    reg signed [16:0] p_term, i_inc;
+    wire signed [35:0] pd = p_full - (prod >>> 4);
+    wire signed [15:0] previous = integ[15:0];
     reg  [2:0] phase;                         // 0 idle; 1, 2, 3 the three products; 4 the update
     reg  [1:0] mode_u;                        // the mode at the update's tick
     reg  [7:0] rem, frac;                     // the sum's 256ths: kept, and this update's
-    wire signed [36:0] i_next = integ + i_inc;
+    wire signed [17:0] i_next = previous + i_inc;
     wire signed [15:0] i_lim = clamp(i_next, lim);
     // No wind-up: while the answer is already at the limit and the error would push it further, the sum is not
     // added to. (Clamping the sum alone was not enough: it filled to the limit during a long acceleration and the
     // speed overshot by 10 %, in the closed-loop simulation of 2026-12-09.)
-    wire signed [36:0] sum_now = p_term + integ;
+    wire signed [17:0] sum_now = p_term + previous;
     wire signed [15:0] neg_lim = -lim;
-    wire too_low = !(&sum_now[36:15]) || sum_now[14:0]<neg_lim[14:0] || lim==0;
-    wire too_high = |sum_now[36:15] || sum_now[14:0]>lim[14:0];
-    wire stuck = sum_now[36] ? (too_low && err[19]) : (too_high && err>0);
-    wire signed [31:0] integral = stuck ? integ : i_lim;
-    wire signed [37:0] demand = mode_u==2 ? p_term - d_term : p_term + integral;
+    wire too_low = !(&sum_now[17:15]) || sum_now[14:0]<neg_lim[14:0] || lim==0;
+    wire too_high = |sum_now[17:15] || sum_now[14:0]>lim[14:0];
+    wire stuck = sum_now[17] ? (too_low && err[19]) : (too_high && err>0);
+    wire signed [16:0] integral = stuck ? previous : i_lim;
+    wire signed [17:0] demand = p_term + (mode_u==2 ? 17'sd0 : integral);
     wire signed [15:0] bounded = clamp(demand,lim);
     always @(*) begin
         case (phase)
@@ -112,7 +124,7 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
     always @(posedge clk) begin
         if (rst) begin
             last <= 0; n <= 0; position <= 0; pos_then <= 0; speed <= 0; integ <= 0; iq_out <= 0; phase <= 0;
-            err <= 0; mv <= 0; k <= 0; acc <= 0; mc <= 0; p_term <= 0; d_term <= 0; i_inc <= 0; mode_u <= 0; rem <= 0; frac <= 0;
+            err <= 0; mv <= 0; k <= 0; acc <= 0; mc <= 0; p_term <= 0; p_full <= 0; i_inc <= 0; mode_u <= 0; rem <= 0; frac <= 0;
         end else begin
             last <= count;
             position <= position + step;
@@ -123,9 +135,9 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
                 end
                 k <= k + 5'd1;
             end else case (phase)
-                3'd1: begin p_term <= prod >>> 4; phase <= 3'd2; k <= 5'd0; end
-                3'd2: begin d_term <= prod >>> 4; phase <= 3'd3; k <= 5'd0; end
-                3'd3: begin i_inc <= prod >>> 8; frac <= prod[7:0]; phase <= 3'd4; k <= 5'd0; end
+                3'd1: begin p_full <= prod[35:4]; phase <= 3'd2; k <= 5'd0; end
+                3'd2: begin p_term <= mode_u==2 ? sat17(pd) : sat17(p_full); phase <= 3'd3; k <= 5'd0; end
+                3'd3: begin i_inc <= sat17(prod >>> 8); frac <= prod[7:0]; phase <= 3'd4; k <= 5'd0; end
                 3'd4: begin
                     phase <= 3'd0;
                     case (mode_u)

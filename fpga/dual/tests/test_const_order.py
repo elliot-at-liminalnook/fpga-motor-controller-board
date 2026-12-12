@@ -1,4 +1,4 @@
-"""Prove the constant comparator mapping against the original Yosys cells."""
+"""Prove the constant and variable comparator mapping against the original Yosys cells."""
 import pathlib, subprocess, shutil, random, tempfile
 ROOT=pathlib.Path(__file__).resolve().parents[1]
 yosys=shutil.which('yosys') or pathlib.Path.home()/'.local/opt/arch-yosys/usr/bin/yosys'
@@ -10,10 +10,16 @@ def prove(work,width,poison=False):
     for op in ('<','>','<=','>='):
         for signed in ('','s'):
             x='$signed(x)' if signed else 'x'
+            # Free operands may have unequal widths after wreduce.
+            # Signed comparisons only apply when both arguments are signed.
+            for n in sorted({1,max(width//2,1),width-1,width}):
+                part=f"b[{n-1}:0]"
+                for y in (part,f"$signed({part})"):
+                    checks.extend((x+op+y,y+op+x))
             for number in sorted(constants):
                 y=f"{width}'{signed}d{number}"
                 checks.extend((x+op+y,y+op+x))
-    verilog=f"module gold(input [{width-1}:0] x, output [{len(checks)-1}:0] y);assign y={{"+','.join(checks)+"};endmodule"
+    verilog=f"module gold(input [{width-1}:0] x, b, output [{len(checks)-1}:0] y);assign y={{"+','.join(checks)+"};endmodule"
     (work/'order.v').write_text(verilog)
     js=(ROOT/'cmp.v').read_text()
     if poison:
@@ -42,6 +48,6 @@ sat -prove trigger 0 -show-inputs
     return len(checks)
 with tempfile.TemporaryDirectory() as td:
     n=sum(prove(pathlib.Path(td),w) for w in (2,3,4,5,6,7,8,10,12,13,14,15,16,17,18,19,20,24,26,32,33,34,36,38,40,44,48))
-    print('PASS',n,'comparison expressions for all assignments to the free input')
+    print('PASS',n,'comparison expressions for all assignments to both free inputs')
     prove(pathlib.Path(td),16,True)
     print('PASS replacing strict comparisons with inclusive gives a counterexample')
