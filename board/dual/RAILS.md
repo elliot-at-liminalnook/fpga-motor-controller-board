@@ -67,3 +67,56 @@ The 12 V and 3.3 V ladders each draw under 0.1 mA in normal operation.
 4. Qualify a separate upstream cutoff and energy limits for regulator
    shorts before applying pack energy. Verify shutdown when 5 V or
    ground is lost. Measure mechanical holding independently.
+
+## Supply model with biased capacitors
+
+**Hold on regulator validation.** The two checks on the typical curves
+completed within the model's comparison limits. The low-capacitance runs
+failed at both time steps. This is a discrepancy between a switching
+model and hand estimates. It does not demonstrate a trip in hardware.
+The 12.39 V mean remains below the 13.150 V earliest static high trip.
+Fast ripple, stability and transient overshoot still need verification.
+
+Run `python3 sim/17_supplies/run.py --bias typical --out out/typical`
+and repeat with `--bias low`. Add `--refine` and use new output folders
+for the second pass. Each folder contains the decks, cycle measurements
+and plot. The default regression uses printed capacitances. The
+supplemental cases use fixed values derived from the curves listed
+in [run.py](../../sim/17_supplies/run.py). For the low case scale by
+0.90 and 0.85 for initial tolerance and temperature and assign no
+capacitance to the uncertain 10 µF Murata input. The resulting totals
+on 12 / 5 / 3.3 V are 27.9 / 48.6 / 16.7 µF typical and 19.5 / 37.2 /
+12.8 µF low. Verify production distributions and ageing.
+
+Both encoder supplies are loaded to the assumed short-circuit limits.
+Use the final 0.5 ms window at 50.4 V input. The 5 V ripple column
+uses the comparison in lesson 17. See the cycle tables for individual
+periods and widths.
+
+| Case | Internal step ceiling | Mean 12 V | 12 V ripple | 5 V coil ripple | 5 V ripple | Failed comparisons |
+|---|---:|---:|---:|---:|---:|---:|
+| Typical | 10 ns | 12.31 V | 69 mV | 874 mA | 6.0 mV | 0 |
+| Typical refined | 5 ns | 12.31 V | 66 mV | 876 mA | 5.6 mV | 0 |
+| Low | 7.5 ns | 12.39 V | 136 mV | 1,052 mA | 13.2 mV | 4 |
+| Low refined | 3.75 ns | 12.39 V | 111 mV | 1,064 mA | 12.7 mV | 3 |
+
+Hand estimates for the low case give 12.20 V, 877 mA and 8.5 mV.
+The 12 V ripple check changes verdict under refinement. Treat its value
+as unresolved. The other three misses persist. Look at alternating
+pulse widths on the 5 V switch and interaction with the upstream
+constant-on-time regulator. [TI's diagram on p17](https://www.ti.com/lit/ds/symlink/tps62933.pdf)
+includes slope compensation. Its contribution is absent from the
+original behavioral model. Use `--probe` with `--bias low` for the
+chain-only comparisons. The 0.2 and 0.4 A/µs ramps and extra 22 µF
+capacitors are hypothetical. No PCB or BOM change follows from a
+probe alone.
+
+Earlier time steps and ideal zero-current transitions caused numerical
+aborts. For the bias studies, approximate detection at −0.45 mA with
+memory, 1 ns filtering and reset by the next high command. Keep the
+original detector for the printed-value control. Quantify regulator
+conduction using the squared inductor waveform and estimated resistance
+of each switching path. The older input-minus-output result is printed
+alongside it because sampling by switch command can miss the current
+at commutation. Neither is a total loss measurement. Confirm behavior
+with component models and measurements at the actual load and temperature.

@@ -90,7 +90,11 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--bias", choices=("printed", "typical", "low"), default="printed")
 parser.add_argument("--out", type=pathlib.Path)
 parser.add_argument("--refine", action="store_true", help="halve internal and output time steps")
+parser.add_argument("--probe", choices=("base","slope20","slope40","extra12","extra5","both","both20"),
+                    help="chain-only low-capacitance sensitivity, never a qualification run")
 args = parser.parse_args()
+if args.probe and args.bias != "low":
+    parser.error("Use --bias low --out DIRECTORY for chain probes")
 if args.refine and not args.out:
     parser.error("Use --out DIRECTORY for time step comparisons")
 if args.bias!="printed" and not args.out:
@@ -223,15 +227,18 @@ def latch(name, set_, reset):
 
 
 def zero_current(p):
-    # With derated capacitors the ideal current sign test can chatter
-    # during DCM entry. Use a 100 uA linear transition into the same
-    # latch. It remains set until the upper switch is commanded again.
-    # This is numerical smoothing, not a measured detector offset.
+    # Keep the nominal legacy deck as a control. In DCM the self-sensing
+    # behavioral voltage source could chatter until ngspice aborted, even
+    # with a smoothed current threshold. For bias studies use a switch
+    # with memory. It sets near -0.45 mA, retains its state at zero and
+    # resets on the next high command. Filter the detector on a 1 ns RC.
+    # This regularization is a model assumption, not a chip specification.
     if args.bias == "printed":
         return latch(f"{p}zc", f"v({p}q) < 0.5 && i(V{p}i) < 0", f"v({p}q) > 0.5")
-    return (f"B{p}zc {p}zct 0 V = v({p}q) > 0.5 ? 0 : "
-            f"max(min(1,max(0,-i(V{p}i)*1e4)),min(1,max(0,2*v({p}zc)-.5)))\n"
-            f"R{p}zc {p}zct {p}zc 100\nC{p}zc {p}zc 0 10p ic=0\n")
+    return (f"B{p}zc {p}zct 0 V = 0.5+0.5*tanh(-1000*i(V{p}i)-1)-2*v({p}q)\n"
+            f"R{p}zc {p}zct {p}zs 100\nC{p}zc {p}zs 0 10p ic=0\n"
+            f"V{p}one {p}one 0 1\nS{p}det {p}one {p}zc {p}zs 0 S{p}z OFF\n"
+            f".model S{p}z SW(vt=0 vh=0.25 ron=1 roff=10meg)\nR{p}det {p}zc 0 1k\n")
 
 
 def power_stage(p, vin, out, rhs, rls, henries, dcr, farads, vout0, i0):
@@ -261,7 +268,16 @@ def lm5164(vout0, i0, peak, valley, started):
 
 
 def tps62933(vout0, i0, peak, started):
-    return ("* ---- 5 V: TPS62933, 500 kHz, peak current mode\n" + power_stage("b", "v12", "v5", B_RHS, B_RLS, L5, DCR5, C5, vout0, i0) +
+    slope={"slope20":.2,"slope40":.4,"both20":.2}.get(args.probe,0.)
+    ramp=""
+    threshold="v(bctl)"
+    if slope:
+        # Amperes per microsecond. Synchronize with the oscillator and
+        # reset just before the following clock. The raw peak limit stays.
+        period=1/B_FSW
+        ramp=f"Vbramp bramp 0 pulse(0 {slope*(period-2e-9)*1e6} 0 {period-2e-9} 1n 0.1n {period})\n"
+        threshold="(v(bctl)-v(bramp))"
+    return (ramp+"* ---- 5 V: TPS62933, 500 kHz, peak current mode\n" + power_stage("b", "v12", "v5", B_RHS, B_RLS, L5, DCR5, C5, vout0, i0) +
             f"Rb1 v5 bfb {B_TOP}\nRb2 bfb 0 {B_BOT}\n"
             + latch("ben", f"v(v12) > {B_ON}", f"v(v12) < {B_OFF}").replace("ic=0", f"ic={1 if started else 0}") +
             f"Bbss 0 bss I = v(ben) > 0.5 ? {B_ISS} * min(1, max(0, (1.0 - v(bss)) * 50)) : -v(bss) * 1m\nCbss bss 0 {CSS} ic={1.0 if started else 0}\n"
@@ -271,7 +287,7 @@ def tps62933(vout0, i0, peak, started):
             f"Cbint bint 0 1 ic={i0}\n"
             f"Bbctl bctl 0 V = min(max(v(braw), {B_PFM}), {peak})\n"
             f"Vbclk bclk 0 pulse(0 1 0 2n 2n 30n {1 / B_FSW})\n"
-            + latch("bq", "v(bclk) > 0.5 && v(ben) > 0.5 && v(braw) > 0 && v(bq) < 0.5 && i(Vbi) < v(bctl)", "i(Vbi) > v(bctl) || v(ben) < 0.5"))
+            + latch("bq", f"v(bclk) > 0.5 && v(ben) > 0.5 && v(braw) > 0 && v(bq) < 0.5 && i(Vbi) < {threshold}", f"i(Vbi) > {threshold} || v(ben) < 0.5"))
 
 
 def tlv62569(vin, out, vout0, i0, started):
@@ -318,9 +334,9 @@ def pwl(points):
 
 def simulate(name, body, saved, tend, step=20e-9, maxstep=20e-9):
     # Preserve nominal baseline. The bias cases hit discontinuities in
-    # the zero-current latch at 20 ns, so halve the internal step ceiling.
+    # the zero-current latch at 20 ns and the low case also at 10 ns.
     if args.bias != "printed":
-        maxstep = min(maxstep, 10e-9)
+        maxstep = min(maxstep, 7.5e-9 if args.bias=="low" else 10e-9)
     if args.refine:
         step *= .5
         maxstep *= .5
@@ -429,6 +445,54 @@ def run_33(name, farads, before, after):
     return simulate(name, body, ["v(v33)", "i(Vci)", "v(cq)"], T33[1], step=5e-9, maxstep=5e-9)
 
 
+def cycle_log(w):
+    # Identify alternating cycles or slow modulation. The median swing
+    # alone cannot distinguish either from a frequency error.
+    import csv
+    with (HERE/"cycles.csv").open("w",newline="") as f:
+        writer=csv.writer(f)
+        writer.writerow(["rail","start_s","period_us","high_us","min_A","max_A","ripple_A",
+                         "start_A","end_A","rise_A","mean_V","swing_mV"])
+        for rail,q,cur in (("v12","aq","vai"),("v5","bq","vbi")):
+            state=w[q]>.5
+            starts=np.flatnonzero(~state[:-1]&state[1:])+1
+            for a,b in zip(starts,starts[1:]):
+                high=np.flatnonzero(~state[a:b])[0]
+                i=w[cur][a:b]
+                v=w[rail][a:b]
+                writer.writerow([rail,w["t"][a],1e6*(w["t"][b]-w["t"][a]),
+                    1e6*(w["t"][a+high]-w["t"][a]),min(i),max(i),np.ptp(i),
+                    i[0],w[cur][b],i[high]-i[0],np.mean(v),np.ptp(v)*1e3])
+
+
+def probe():
+    # The TPS62933 block diagram includes slope compensation (SLUSEA4D,
+    # p17). Its value here is hypothetical. The additional capacitors
+    # model one more of the existing 22 uF parts per selected rail.
+    global C12,C5
+    if args.probe in ("extra12","both","both20"):
+        C12+=22e-6*BIAS["+12V"]["CC1210KKX7R8BB226"]*.9*.85
+    if args.probe in ("extra5","both","both20"):
+        C5+=22e-6*BIAS["+5V"]["CC1210KKX7R8BB226"]*.9*.85
+    w=window(run_chain(),*WIN)
+    cycle_log(w)
+    state=w["bq"]>.5
+    starts=np.flatnonzero(~state[:-1]&state[1:])+1
+    intervals=list(zip(starts[:-1],starts[1:]))
+    assert len(intervals)>200
+    high=np.array([w["t"][a+np.flatnonzero(~state[a:b])[0]]-w["t"][a] for a,b in intervals])
+    swing=np.array([np.ptp(w["vbi"][a:b]) for a,b in intervals])
+    print("Sensitivity only",args.probe,"step",("fine" if args.refine else "base"),
+          f"C12 {1e6*C12:.2f} uF C5 {1e6*C5:.2f} uF mean {w['v12'].mean():.4f} / {w['v5'].mean():.4f} V",
+          f"V5 range {1e3*np.ptp(w['v5']):.2f} mV median coil swing {1e3*np.median(swing):.1f} mA",
+          f"median absolute high time change {1e9*np.median(abs(np.diff(high))):.1f} ns")
+
+
+if args.probe:
+    probe()
+    sys.exit(0)
+
+
 print("Lesson 17: the 12 V, 5 V and 3.3 V rails")
 note(f"from circuit.py: 12 V: {L12 * 1e6:.0f} uH, {C12 * 1e6:.1f} uF, feedback {A_TOP / 1e3:.0f}k over {A_BOT / 1e3:.1f}k, on-time resistor {RON / 1e3:.0f}k;  "
      f"5 V: {L5 * 1e6:.1f} uH, {C5 * 1e6:.1f} uF, {B_TOP / 1e3:.1f}k over {B_BOT / 1e3:.1f}k, soft start {CSS * 1e9:.0f} nF;  "
@@ -470,23 +534,7 @@ i5, rip5, pk5, f5 = steady(chain, *WIN, "vbi", "bq")
 w = window(chain, *WIN)
 v12, v5 = float(w["v12"].mean()), float(w["v5"].mean())
 if args.out:
-    # Identify alternating cycles or slow modulation. The median swing
-    # alone cannot distinguish either from a frequency error.
-    import csv
-    with (HERE/"cycles.csv").open("w",newline="") as f:
-        writer=csv.writer(f)
-        writer.writerow(["rail","start_s","period_us","high_us","min_A","max_A","ripple_A",
-                         "start_A","end_A","rise_A","mean_V","swing_mV"])
-        for rail,q,cur in (("v12","aq","vai"),("v5","bq","vbi")):
-            state=w[q]>.5
-            starts=np.flatnonzero(~state[:-1]&state[1:])+1
-            for a,b in zip(starts,starts[1:]):
-                high=np.flatnonzero(~state[a:b])[0]
-                i=w[cur][a:b]
-                v=w[rail][a:b]
-                writer.writerow([rail,w["t"][a],1e6*(w["t"][b]-w["t"][a]),
-                    1e6*(w["t"][a+high]-w["t"][a]),min(i),max(i),np.ptp(i),
-                    i[0],w[cur][b],i[high]-i[0],np.mean(v),np.ptp(v)*1e3])
+    cycle_log(w)
 
 line = runs[VFULL]
 lw = window(line, 1.0e-3, 1.5e-3)
@@ -719,12 +767,28 @@ report(low < VBAT[0] / 2 and ton_low > 300e-9, f"low end, by hand only: each cyc
 
 # ================================================================ 9. heat, by hand
 print(f"9. Heat in each regulator at the worst load, by hand (ambient taken as {T_AMBIENT:.0f} C: an allowance)")
+def trace_conduction(trace, cur, gate, rhs, rls, dcr, residual):
+    # The command precedes physical turn-on. Charging current pulses
+    # can be shorter than one saved sample. Subtracting two large powers
+    # from command-gated samples aliases these edges. Instead integrate
+    # the squared inductor current with the two path resistances, using
+    # switch command for path selection only. Exclude commutation loss.
+    x = trace[cur]
+    high = trace[gate] > .5
+    loss = np.mean(x**2*(dcr+np.where(high,rhs,rls)))
+    note(f"{cur} sampled input minus output {residual*1000:.1f} mW, "
+         f"coil waveform I²R {loss*1000:.1f} mW, RMS {np.mean(x*x)**.5:.4f} A")
+    return loss
+
+
 hot = []
 for name, pout, eta, i_coil, dcr, theta, src, duty, rhs, rls, sim_loss in (
         ("12 V, LM5164", VOUT12 * I12_WORST, ETA12, I12_WORST, DCR12, THETA12, "BK12 p7 figure 5-2, the 48 V curve; p5", d12, A_RHS, A_RLS,
-         float(VFULL * np.mean(lw["vai"] * (lw["aq"] > 0.5)) - np.mean(lw["v12"]) * I12_WORST)),
+         trace_conduction(lw,"vai","aq",A_RHS,A_RLS,DCR12,
+                          float(VFULL * np.mean(lw["vai"] * (lw["aq"] > 0.5)) - np.mean(lw["v12"]) * I12_WORST))),
         ("5 V, TPS62933", VOUT5 * I5_WORST, ETA5, I5_WORST, DCR5, THETA5, "BK5 p35 figure 10-2, the 12 V curve; p6, TI's own board", d5, B_RHS, B_RLS,
-         float(np.mean(w["v12"] * w["vbi"] * (w["bq"] > 0.5)) - np.mean(w["v5"]) * I5_WORST)),
+         trace_conduction(w,"vbi","bq",B_RHS,B_RLS,DCR5,
+                          float(np.mean(w["v12"] * w["vbi"] * (w["bq"] > 0.5)) - np.mean(w["v5"]) * I5_WORST))),
         ("3.3 V, TLV62569", VOUT33 * LOAD33, ETA33, LOAD33, DCR33, THETA33, "BK3 p11 figure 9; p4", VOUT33 / VOUT5, C_RHS, C_RLS, None)):
     loss = pout * (1 / eta - 1)
     in_coil = i_coil ** 2 * dcr
@@ -738,7 +802,7 @@ for name, pout, eta, i_coil, dcr, theta, src, duty, rhs, rls, sim_loss in (
         note(line_)
     else:
         report(close(sim_loss, conduction, 0.25), line_ + f". Of that, resistance alone is, by hand, {conduction * 1e3:.0f} mW (current squared x the switches' and coil's resistance); "
-               f"the simulation, which has nothing but resistance, loses {sim_loss * 1e3:.0f} mW (within 25 %). The rest is switching loss, which only TI's curve knows")
+               f"waveform estimate {sim_loss * 1e3:.0f} mW (25 % tolerance). Validate total dissipation separately")
 p_top = VOUT12 * I12_WORST * (1 / 0.89 - 1) - I12_WORST ** 2 * DCR12
 note(f"at the top of the battery's range the 12 V chip loses more: TI's 72 V curve reads 89 % at this load (by eye), {p_top * 1e3:.0f} mW in the chip, {p_top * THETA12:.0f} C of rise. "
      f"The bus stops at {VBAT[-1]} V, between the two curves")
