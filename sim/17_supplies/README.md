@@ -153,3 +153,28 @@ resistance; each is still inside the tolerance it had.
   condition the 50 ns needs. Still far under 18 V, half of 36 V. Still 32 PASS.
 - **[34]** The module's 3.6 V is cited to Sipeed's specification section 1.4, Working Conditions (it said 1.2,
   Hardware Overview).
+
+## Rev A rail capacitor sensitivity
+
+The default retains the original printed-value experiment. Repeat it
+with the exact BOM candidates in [ceramics.csv](../../board/dual/ceramics.csv).
+
+```sh
+python3 sim/17_supplies/run.py --bias typical --out board/dual/out/bias-typical
+python3 sim/17_supplies/run.py --bias low --out board/dual/out/bias-low
+```
+
+The script applies fixed effective capacitance to each of the three
+regulated rails. See the BIAS table in run.py and the Yageo Y-SIM
+capacitance change plots on page 2 of the [maker sheets](../../board/datasheet-log.md).
+The estimates are read to a few percentage points at 3.3, 5 or 12 V.
+Typical credits 25% of the Murata 10 µF input part at 12 V as a guess.
+Low excludes it and multiplies the remaining estimates by 0.90 and 0.85
+for simultaneous tolerance and temperature sensitivity. This is a
+stress case. Neither production variation nor aging is bounded.
+
+This experiment retains the existing ideal upstream source, nominal
+feedback parts, fixed ESR and controller approximations. It omits the
+voltage dependence during charging, high-frequency spatial distribution
+and short wiring impedance. Check the LM5164 input ceramics separately.
+Verify regulator stability, startup sequence and cable faults on hardware.

@@ -55,7 +55,7 @@ THE MODELS, sentence by sentence:
 
 ALLOWANCES, with no datasheet behind them: the battery bus rises in 0.2 ms (the battery entry is not drawn yet); every
 ceramic capacitor has 3 milliohm of series resistance and its PRINTED capacitance (a ceramic loses capacitance with
-voltage across it; no capacitor maker's curve has been read); ambient 60 C for the heat sums; two encoders draw 50 mA
+voltage across it; see --bias for the maker-curve runs); ambient 60 C for the heat sums; two encoders draw 50 mA
 each in normal running (circuit.py's own guess).
 
 NOT COVERED: switching losses (the model's switches change over in no time, so its efficiency is better than a real
@@ -66,6 +66,7 @@ bounces; radio noise; layout; temperature drift; whether the FPGA module minds t
 rails rise (Sipeed's specification does not say); the capacitors' loss of capacitance with voltage.
 """
 import concurrent.futures
+import argparse
 import math
 import pathlib
 import re
@@ -84,6 +85,16 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE / "../../board/dual"))
 import circuit  # noqa: E402
 
+parser = argparse.ArgumentParser()
+parser.add_argument("--bias", choices=("printed", "typical", "low"), default="printed")
+parser.add_argument("--out", type=pathlib.Path)
+args = parser.parse_args()
+if args.bias!="printed" and not args.out:
+    parser.error("Use --out DIRECTORY to keep the original decks")
+if args.out:
+    HERE = args.out.resolve()
+    HERE.mkdir(parents=True, exist_ok=True)
+print("Rail capacitance screen",args.bias)
 ok = True
 
 
@@ -116,8 +127,38 @@ def coil(n):
     return float(m.group(1)) * 1e-6, float(m.group(2))
 
 
+# Retained capacitance from page 2 maker plots at nominal DC voltage.
+# The Murata 10 uF on the 12 V rail is an assumption (see README).
+# A low case scales the curves by tolerance and temperature separately.
+# These are sensitivity cases, not guarantees or start-up trajectories.
+BIAS = {
+    "+3V3": {"CC0603KRX7R9BB104": 1., "CC0603KRX7R8BB105": .97,
+             "CC0805KKX7R7BB106": .77},
+    "+5V": {"CC0603KRX7R9BB104": 1., "CC1210KKX7R8BB226": .90,
+            "CC0805KKX7R6BB475": .62, "CC0805KKX7R7BB106": .55},
+    "+12V": {"CC0603KRX7R9BB104": .95, "CC1210KKX7R0BB225": .94,
+             "CC1210KKX7R8BB226": .46, "GRM21BZ71E106KE15L": .25,
+             "CC0805KKX7R8BB105": .78},
+}
+
+
+def installed(net, value, footprint):
+    import ceramics
+    nominal = value_of(value)
+    if args.bias=="printed":
+        return nominal
+    mpn = ceramics.select(value,footprint.split(":")[-1])
+    fraction = BIAS[net][mpn]
+    if args.bias=="low":
+        fraction *= .9 * .85
+        if mpn==ceramics.MURATA:
+            fraction = 0.
+    return nominal*fraction
+
+
 def caps_on(net):
-    return sum(value_of(value) for _, _, lib, value, _, nets, _, _ in circuit.PARTS if lib == "Device:C" and set(nets.values()) == {net, "GND"})
+    return sum(installed(net,value,fp) for _, _, lib, value, fp, nets, _, _ in circuit.PARTS
+               if lib == "Device:C" and set(nets.values()) == {net, "GND"})
 
 
 # ---------------------------------------------------------------- the circuit's values, from circuit.py
@@ -128,7 +169,8 @@ B_TOP, B_BOT, CSS = v("5 V feedback, upper"), v("5 V feedback, lower"), v("5 V r
 C_TOP, C_BOT, CFF = v("3.3 V feedback, upper"), v("3.3 V feedback, lower"), v("3.3 V feedback, feed-forward")
 (L12, IRMS12), (L5, IRMS5), (L33, IRMS33) = coil("12 V regulator inductor"), coil("5 V regulator inductor"), coil("3.3 V regulator inductor")
 C12, C5, C33 = caps_on("+12V"), caps_on("+5V"), caps_on("+3V3")
-C33_REG = v("3.3 V regulator output")
+C33_REG = next(installed("+3V3",val,fp) for _,_,_,val,fp,_,_,note_ in circuit.PARTS
+               if note_=="3.3 V regulator output")
 LOAD33 = sum(n * each for _, n, each, _ in circuit.LOADS["+3V3"]) * 1e-3
 MODULE_IO = next(n * each for what, n, each, _ in circuit.LOADS["+3V3"] if "module" in what) * 1e-3
 ENC_LIMIT = next(each for what, _, each, _ in circuit.LOADS["+5V"] if what == "TPS2553") * 1e-3          # A, one port at its limit
@@ -466,7 +508,7 @@ report(close(f33_own, f33_psm, 0.15) and pk33 < C_PEAK_MIN and pk33 < SAT33 and 
        f"{SAT33:.0f} A (SRP40 p1; the datasheet gives no HIGHEST limit for the chip to set the coil against)")
 
 # ================================================================ 4. output ripple
-print("4. Ripple on each rail (printed capacitance; a ceramic gives less under voltage, and the ripple grows in step)")
+print(f"4. Ripple on each rail ({args.bias} capacitance)")
 vr12_hand = rip12_hand / (8 * f12_hand * C12) + rip12_hand * ESR
 vr12 = float(np.ptp(lw["v12"]))
 report(close(vr12, vr12_hand, 0.25), f"12 V, the regulator alone: by hand {rip12_hand * 1e3:.0f} mA / (8 x {f12_hand / 1e3:.0f} kHz x {C12 * 1e6:.0f} uF) + {rip12_hand * 1e3:.0f} mA x {ESR * 1e3:.0f} milliohm = "
