@@ -158,9 +158,11 @@ PLANTED = [
     (11, "brake", "dir is ignored (the brake goes by the sensor's own direction)",
      "angle <= ident_force ? ident_angle : dir ? -electrical : electrical;",
      "angle <= ident_force ? ident_angle : (dir && plant != 8'd11) ? -electrical : electrical;"),
-    (12, "trip-go", "the trip does not hold the PWM off before the zero measurement is over  [on the proposed change]",
-     ".run(run && awake && !halt), .cmp_a(cmp_a)",
-     ".run(run && awake && !fault_drv && !fault_brake && !fault_still && line_ok && !(gate_p && !(plant == 8'd12 && !zeroed))), .cmp_a(cmp_a)"),
+    # The independent safety state machine now goes OFF at the next tick
+    # too. Corrupt the synchronised indication itself during wake. Corrupting
+    # only the PWM mask can prolong PWM but cannot cause the forbidden start.
+    (12, "trip-go", "the trip indication is lost while waiting for the first current zero",
+     "t1 <= trip; t2 <= t1;", "t1 <= trip && !(plant == 8'd12 && !zeroed); t2 <= t1;"),
     (13, "reset-pls", "a trip clocks the board's latch by itself",
      "if (t2 && run) tripped <= 1'b1;",
      "if (t2 && run && plant != 8'd16) tripped <= 1'b1;\n"
@@ -180,7 +182,7 @@ PLANTED = [
      "    reg [7:0] plant; reg fixon;\n"
      "    reg [19:0] gate_d;\n"
      "    always @(posedge clk) gate_d <= {gate_d[18:0], t2 || tripped};\n"
-     "    wire gate_p = (plant == 8'd18) ? gate_d[19] : (t2 || tripped);\n"
+     "    wire late_gate = run && awake && !fault_drv && !fault_brake && !fault_still && line_ok && !gate_d[19];\n"
      "    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD)) pwm ("),
     (19, "reset-pls", "the latch is not clocked after reset",
      "if (!booted) begin booted <= 1'b1; pulse <= 4'd8; end",
@@ -284,7 +286,7 @@ def sc_brake(seed, head, d, n=40):
     s.until("fast", 1, 600 * PERIOD, "field weakening at work again")
     s.add("per 20", "set hb 0")
     s.until("state", 2, 300 * PERIOD, "the link lost")
-    s.add("per 40", "mark lost-", "set rate 2560", "per 40", "mark lost+", *RELAX)
+    s.add("per 40", "mark lost-", "set rate 2560", "per 40", "mark lost+", "set rate 0", "per 42", "mark torque_zero", "per 98", "mark rested", *RELAX)
     s.until("state", 0, 700 * PERIOD, "the second stop finishing")
     s.add("per 3")
     return s
@@ -920,8 +922,25 @@ def pts_brake(log):
             continue
         e = sgn * (-1 if d[i] else 1)
         out.append((f"{what}: safety state", int(st[i]), 2, 0, "still ramping: field weakening is at work"))
+        if not sgn:
+            # The merged protections leave fast braking after two periods.
+            # At period 12 the ordinary 60-count ramp has taken ten steps.
+            out.append((f"{what}: request before safety ramp", int(want[i]), 0, 0, "no speed: no braking requested"))
+            out.append((f"{what}: remaining current after 12 ticks", int(ref[i]), (I_BRAKE-10*60)*(-1 if d[i] else 1),
+                        0, "ten 60-count steps from the last braking target"))
+            continue
         out.append((f"{what}: the loop's torque target", int(ref[i]), -I_BRAKE * e, 0,
                     f"electrical speed {'+' if e > 0 else '-' if e < 0 else '0'}: {'-' if e > 0 else '+'}10 A = 1986" if e else "no speed: no braking"))
+    i = log.mark("torque_zero")
+    out.append(("encoder held still after link loss", int(ref[i]) if i is not None else None, 0, 0,
+                "42 ticks exceeds 2 plus ceil(1986 / 60)"))
+    # The field current, unlike torque, can be as large as the 40 A
+    # field-weakening setting. The bridge waits for BOTH axes to ramp.
+    i = log.mark("rested")
+    for axis in ("idref", "iqref"):
+        out.append((f"{axis} after rest", int(log.p(axis)[i]) if i is not None else None, 0, 0,
+                    "140 ticks exceeds 2 + ceil(40 x 198 / 60) + 1"))
+    out.append(("bridge off after link loss and rest", int(st[i]) if i is not None else None, 0, 0, "both targets zero"))
     return out
 
 
@@ -1088,6 +1107,9 @@ def main():
                 print(f"not run: the line for planted fault {num} is not in channel_core.v exactly once: {old}")
                 return 2
             ptext = ptext.replace(old, new)
+            if num == 18:
+                ptext = ptext.replace(".run(run && awake && !halt), .cmp_a(cmp_a)",
+                                      ".run(plant == 8'd18 ? late_gate : (run && awake && !halt)), .cmp_a(cmp_a)")
         if text.count(PROPOSED[0]) != 1:
             print("not run: the line the proposed change is made to is not in channel_core.v exactly once")
             return 2
