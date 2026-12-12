@@ -52,6 +52,12 @@ module dual_top #(
         .id_ref(s_id), .iq_ref(s_iq), .load(s_load), .load_m(s_load_m), .load_f(s_load_f), .kff(s_kff), .pairs(s_pairs),
         .offset(s_offset), .dir(s_dir), .kp(s_kp), .ki(s_ki), .r_dv(s_dv), .r_di(s_di), .r_tau(s_tau), .r_moved(s_moved),
         .r_dvq(s_dvq), .r_ds(s_ds), .flags(s_flags), .mul_checked(s_mul_checked), .mul_bad(s_mul_bad));
+    wire [1:0] pack_tick, pack_active;
+    wire [15:0] pack_share, pack_word;
+    wire [31:0] pack_current;
+    pack_budget pack (.clk(clk),.rst(rst),.tick(pack_tick[0]),.active(pack_active),
+        .current0(pack_current[15:0]),.current1(pack_current[31:16]),
+        .allowance(pack_share),.report(pack_word));
     genvar n;
     generate for (n = 0; n < 2; n = n + 1) begin : ch
         wire run_req, clear_fault, heartbeat;
@@ -94,6 +100,13 @@ module dual_top #(
         wire [11:0] temp_board, temp_motor, diag_a, diag_b;
         wire [1:0] diag_pair;
         wire diag_valid, stimulating, stimulate, proof_tick, trip_sync, permitted;
+        assign pack_tick[n] = proof_tick;
+        assign pack_active[n] = status[2];
+        wire [15:0] draw_limit = batt_max==0 || batt_max[15] || $unsigned(batt_max)>pack_share ?
+                                    pack_share : batt_max;
+        wire [15:0] return_limit = status[4] || regen_max[15] ? 16'd0 : regen_max;
+        wire [15:0] measured_bus;
+        assign pack_current[16*n+:16] = measured_bus;
         trip_proof proof (.clk(clk), .rst(rst), .tick(proof_tick), .clear_idle(clear_idle[n]),
             .request(run_req), .running(status[2]), .trip(trip_sync), .stimulated(stimulating),
             .valid(diag_valid), .pair_index(diag_pair), .a(diag_a), .b(diag_b), .bus(vbus),
@@ -112,6 +125,7 @@ module dual_top #(
             .ident_offset(ident_offset), .ident_dir(ident_dir), .ident_kp(ident_kp), .ident_ki(ident_ki), .ident_dv(ident_dv),
             .ident_di(ident_di), .ident_dvq(ident_dvq), .ident_ds(ident_ds), .ident_tau(ident_tau), .ident_moved(ident_moved),
             .ident_flags(ident_flags), .vbus(vbus), .proof_word(proof_word), .speed_max(speed_max), .speed_guard_word(speed_guard_word),
+            .pack_word(pack_word),.draw_limit(draw_limit),.measured_bus(measured_bus),.return_limit(return_limit),
             .temp_board(temp_board), .temp_motor(temp_motor));
         // A combined clear+run must never release an interlock.
         assign clear_idle[n] = clear_fault && !run_req && status[1:0] == 0;
@@ -124,7 +138,8 @@ module dual_top #(
             .diag_pair(diag_pair), .diag_valid(diag_valid), .diag_a(diag_a), .diag_b(diag_b),
             .proof_tick(proof_tick), .trip_sync(trip_sync), .heavy(heavy), .max_step(speed_ceiling), .speed_guard_word(speed_guard_word), .stop_fault(blocked[n] || !permitted || thermal_stop), .run_req(run_req), .clear_fault(clear_idle[n]), .heartbeat(heartbeat),
             .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki), .target(target), .g1(g1), .g2(g2), .aux(aux),
-            .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max), .i_test(i_test), .ident_i_test(ident_i_test),
+            .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(draw_limit), .regen_max(return_limit),
+            .pack_limited(1'b1),.measured_bus(measured_bus), .i_max(i_max), .i_test(i_test), .ident_i_test(ident_i_test),
             .ident_tick(ident_tick), .ident_enabled(ident_enabled), .ident_vq(ident_vq), .ident_count(ident_count),
             .ident_active(s_active && sel == n), .ident_open(s_open && sel == n), .ident_force(s_steer && sel == n),
             .ident_angle(s_angle), .ident_mul_ok(s_mul_checked && !s_mul_bad), .ident_vd(s_vd), .ident_id(s_id), .ident_iq(s_iq),
@@ -376,5 +391,42 @@ module thermal_guard (
                 default: begin mode <= COOLING; remaining <= RECOVERY; shutdown <= 1; end
             endcase
         end
+    end
+endmodule
+
+// Shared battery power allowance, synchronized to channel 1's free-running
+// PWM tick. Do not debit regenerated current against the other motor.
+// This is a controller target. It has no battery shunt and cannot open
+// a failed power switch or block rectification. See BATTERY.md.
+module pack_budget (
+    input wire clk, rst, tick,
+    input wire [1:0] active,
+    input wire signed [15:0] current0, current1,
+    output wire [15:0] allowance,
+    output wire [15:0] report
+);
+    localparam [20:0] RECOVER=21'd1160000, PEAK=21'd38000;
+    localparam [1:0] COLD=0, READY=1, BOOST=2;
+    reg [1:0] mode;
+    reg [20:0] remaining;
+    // Reserve 10 A for loss, estimation error and auxiliaries under
+    // the provisional 40/70 A targets. Split equally if both run.
+    wire [15:0] draw0 = active[0] && !current0[15] ? current0 : 0;
+    wire [15:0] draw1 = active[1] && !current1[15] ? current1 : 0;
+    wire [15:0] total = draw0 + draw1;
+    wire allowed = mode==READY || mode==BOOST;
+    wire [15:0] cap = allowed ? 16'd11914 : 16'd5957;
+    assign allowance = &active ? cap >> 1 : cap;
+    assign report = {mode,active,remaining[20:9]};
+    always @(posedge clk) begin
+        if (rst) begin mode <= COLD; remaining <= RECOVER; end
+        else if (tick) case (mode)
+            COLD: if (remaining!=0) remaining <= remaining-1'b1;
+                  else if (total<4965) mode <= READY;
+            READY: if (total>5957) begin mode <= BOOST; remaining <= PEAK; end
+            BOOST: if (remaining>1) remaining <= remaining-1'b1;
+                   else begin mode <= COLD; remaining <= RECOVER; end
+            default: begin mode <= COLD; remaining <= RECOVER; end
+        endcase
     end
 endmodule

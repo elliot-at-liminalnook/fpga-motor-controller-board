@@ -41,7 +41,7 @@ report = Report("motorctl: end to end against the real Verilog (can_regs2.v + ca
 OUTPUT_OF = {"iq_cmd": 1, "id_cmd": 2, "kp": 3, "ki": 4, "aux": 6, "target": 7, "g1": 12, "g2": 13, "i_test": 17, "pairs": 18,
              "offset": 19, "dir": 20, "kff": 29, "batt_max": 30, "regen_max": 31, "i_max": 32, "speed_max": 38}      # output pin -> register
 INPUT_OF = {"status": 8, "id": 9, "iq": 10, "angle": 11, "speed": 14, "position": 15, "ident_dv": 21, "ident_di": 22, "ident_tau": 23,
-            "ident_moved": 24, "ident_dvq": 25, "ident_ds": 26, "ident_flags": 27, "vbus": 28, "proof_word": 33, "temp_board": 34, "temp_motor": 35, "budget": 36, "effective_limit": 37, "speed_guard_word": 39}        # input pin -> register
+            "ident_moved": 24, "ident_dvq": 25, "ident_ds": 26, "ident_flags": 27, "vbus": 28, "proof_word": 33, "temp_board": 34, "temp_motor": 35, "budget": 36, "effective_limit": 37, "speed_guard_word": 39, "pack_word":40, "draw_limit":41, "measured_bus":42, "return_limit":43}        # input pin -> register
 PATTERNS = (0x5AA5, 0xA55A, 0xFFFF)
 
 
@@ -121,15 +121,15 @@ print("2. After reset")
 pins = outputs(bus)
 report(all(pins[name] == R.RESET[reg] for name, reg in OUTPUT_OF.items()) and pins["run_req"] == 0,
        f"the output pins: everything 0 except pole pairs {pins['pairs']} and the winding limit {pins['i_max']} (60 A)")
-got = {a: ch.read(a) for a in range(40)}
-report(all(got[a] == R.RESET.get(a, 0) for a in range(40)), f"read through the library, registers 0 to 39: the same ({bus.replies} answers decoded, {bus.acked} frames acknowledged by the module)")
+got = {a: ch.read(a) for a in range(44)}
+report(all(got[a] == R.RESET.get(a, 0) for a in range(44)), f"read through the library, registers 0 to 43: the same ({bus.replies} answers decoded, {bus.acked} frames acknowledged by the module)")
 report(abs(R.q15_to_amps(got[32]) - 60.0) < 0.003, f"register 32 as amperes: {R.q15_to_amps(got[32]):.3f} A")
 
 # ---------------------------------------------------------------------------------------------------------------
 print("3. Every address, written and read back: the Verilog against the library's model of it")
 # inputs set to something other than 0, so that a read-only register that is NOT overwritten is told from one that reads 0
 SEEN = [("status", 0x0325), ("id", -993), ("iq", 1986), ("angle", 0x4000), ("speed", -410), ("position", 0x3000), ("ident_dv", 119), ("ident_di", 496),
-        ("ident_tau", 121), ("ident_moved", -7021), ("ident_dvq", 6554), ("ident_ds", -2378), ("ident_flags", 0x41), ("vbus", 2409), ("proof_word", 0x0B03), ("temp_board", 2019), ("temp_motor", 1842), ("budget", 0x1813), ("effective_limit", 11916), ("speed_guard_word", 0x1199)]
+        ("ident_tau", 121), ("ident_moved", -7021), ("ident_dvq", 6554), ("ident_ds", -2378), ("ident_flags", 0x41), ("vbus", 2409), ("proof_word", 0x0B03), ("temp_board", 2019), ("temp_motor", 1842), ("budget", 0x1813), ("effective_limit", 11916), ("speed_guard_word", 0x1199), ("pack_word",0xb001), ("draw_limit",5957), ("measured_bus",-1986), ("return_limit",1000)]
 before = bus.acked, bus.replies
 diffs = compare(bus, 1, SEEN)
 report(not diffs, f"64 addresses x 3 patterns: {bus.acked - before[0]} frames acknowledged, {bus.replies - before[1]} answers, every answer and every output pin as the model says"

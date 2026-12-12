@@ -70,8 +70,8 @@ REGISTERS = {r.address: r for r in [
     _R(27, "ident_flags", "r", False, "bits", "identification: bit 0 done, 1 no current, 2 did not turn, 3 never reached speed, 4 abandoned, 7:5 slower, 8 did not settle"),
     _R(28, "vbus_code", "r", False, "converter code", "bus voltage, 12 bits"),
     _R(29, "kff", "rw", True, "raw", "back-EMF constant for the loop's feed-forward (set by identification; 0 = none)"),
-    _R(30, "batt_max", "rw", True, "Q15 of 165 A", "battery current limit, drawing (0 = none)"),
-    _R(31, "regen_max", "rw", True, "Q15 of 165 A", "battery current limit, charging (0 = none)"),
+    _R(30, "batt_max", "rw", True, "Q15 of 165 A", "battery current limit, drawing (0 = board allowance)"),
+    _R(31, "regen_max", "rw", True, "Q15 of 165 A", "battery current limit, charging (0 = no return requested)"),
     _R(32, "i_max", "rw", True, "Q15 of 165 A", "the most current in the windings (60 A after reset)"),
     _R(33, "startup", "r", False, "bits", "latch test, manual clear and rest status"),
     _R(34, "board_ntc", "r", False, "converter code", "board thermistor, 12 bits"),
@@ -80,6 +80,10 @@ REGISTERS = {r.address: r for r in [
     _R(37, "effective_limit", "r", False, "Q15", "active winding current limit"),
     _R(38, "speed_max", "rw", False, "counts/ms", "mechanical speed ceiling while OFF"),
     _R(39, "speed_guard", "r", False, "bits", "speed intervention and effective ceiling"),
+    _R(40, "pack_budget", "r", False, "bits", "shared battery draw timer and active channels"),
+    _R(41, "draw_limit", "r", False, "Q15 of 165 A", "effective draw target for this channel"),
+    _R(42, "estimated_bus", "r", True, "Q15 of 165 A", "estimated bridge current excluding switching and auxiliaries"),
+    _R(43, "return_limit", "r", False, "Q15 of 165 A", "effective regeneration target for this channel"),
 ]}
 BY_NAME = {r.name: r for r in REGISTERS.values()}
 # what each writable register holds after reset (can_regs2.v, "if (rst)")

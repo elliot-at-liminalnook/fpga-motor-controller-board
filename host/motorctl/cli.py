@@ -70,6 +70,9 @@ def _show(ch, out):
     guard = ch.speed_guard()
     print(f"  speed ceiling {guard['ceiling_rpm']:.0f} rpm  intervened {guard['intervened']}"
           f"  uncalibrated {guard['uncalibrated']}", file=out)
+    pack = ch.pack_budget()
+    print(f"  pack {pack['mode']}  {pack['remaining_s']:.1f} s  draw target {pack['draw_a']:.2f} A"
+          f"  charge target {pack['charge_a']:.2f} A  bridge estimate {pack['estimated_a']:.2f} A",file=out)
     heat = ch.thermal()
     print(f"  winding cap {heat['applied_a']:.2f} A  {heat['mode']}  {heat['remaining_s']:.1f} s"
           f"  warm {heat['warm']}  critical {heat['critical']}  shutdown {heat['shutdown']}", file=out)
@@ -171,7 +174,7 @@ def main(argv=None, out=None, transport=None):
                 ch.set_field_weakening(args.field_weakening)
             lim = ch.limits()
             none = lambda a: "none" if a == 0 else f"{a:.1f} A"                 # noqa: E731
-            print(f"battery, drawing {none(lim['battery_draw_a'])}; charging {none(lim['battery_charge_a'])}; "
+            print(f"battery, drawing {none(lim['battery_draw_a']) if lim['battery_draw_a'] else 'board allowance'}, charging {lim['battery_charge_a']:.2f} A, "
                   f"windings {lim['winding_a']:.1f} A; field weakening {none(lim['field_weakening_a'])}", file=out)
         elif c == "torque":
             _run_for(ch, args.seconds, out, lambda: ch.set_torque(args.amps))

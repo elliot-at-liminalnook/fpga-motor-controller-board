@@ -91,6 +91,8 @@ module channel_core #(
     input  wire signed [15:0] iq_cmd, id_cmd, kp, ki, target, g1, g2,
     input  wire signed [15:0] batt_max, regen_max,  // battery current limits, Q15 of 165 A; 0 = none
     input  wire        [11:0] max_step,
+    input wire pack_limited,
+    output wire signed [15:0] measured_bus,
     output wire        [15:0] speed_guard_word,
     input  wire signed [15:0] i_max,                // the most current in the windings (register 32)
     input  wire signed [15:0] i_test,               // identification's test current as the host wrote it (register 21)
@@ -216,6 +218,7 @@ module channel_core #(
     reg  signed [31:0] vdid, vqiq, iq_cut;
     wire signed [31:0] p_loop = vdid + vqiq;                                          // Q30, last period's
     reg  signed [15:0] i_batt;                                                       // Q15 of 165 A
+    assign measured_bus = i_batt;
     wire signed [33:0] ff_w = m_p >>> 8;
     always @(*) begin
         case (mstep)
@@ -254,7 +257,7 @@ module channel_core #(
     // under 2^31, is the same 32 bits the separate multiply gave. i_batt now changes 8 clocks after a reading
     // (4 at first, then 5); it is read only at the next reading, 1,800 clocks on, so cut is the same.
     wire signed [16:0] room   = (i_batt >= 0) ? ((batt_max == 0) ? 17'sd32767 : batt_max - i_batt)
-                                              : ((regen_max == 0) ? 17'sd32767 : regen_max + i_batt);
+                                              : ((regen_max == 0 && !pack_limited) ? 17'sd32767 : regen_max + i_batt);
     reg  [15:0] cut;                                                                 // Q15, 32768 = 1.0
     wire signed [17:0] cut_n  = $signed({2'b0, cut}) + (room >>> 3);
     always @(posedge clk) begin

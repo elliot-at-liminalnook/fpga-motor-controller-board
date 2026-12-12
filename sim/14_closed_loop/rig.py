@@ -60,6 +60,10 @@ def build(quiet=True, *, trip_fixture=False):
         thermal_guard heat""").replace(".applied(i_max)",".applied(guarded)")
         assert src.count(".max_step(speed_ceiling)") == 1
         src = src.replace(".max_step(speed_ceiling)", ".max_step(bench_envelope ? 12'd0 : speed_ceiling)")
+        assert src.count(".pack_limited(1'b1)")==1
+        src = src.replace(".pack_limited(1'b1)", ".pack_limited(!bench_envelope)")
+        src = src.replace(".batt_max(draw_limit)", ".batt_max(bench_envelope ? batt_max : draw_limit)")
+        src = src.replace(".regen_max(return_limit)", ".regen_max(bench_envelope ? regen_max : return_limit)")
         rtl[0] = BUILD/"fault_fixture.v"
         rtl[0].write_text("`ifdef VERILATOR\n"+src+"\n`endif\n")
         extra = " -DTRIP_FIXTURE"

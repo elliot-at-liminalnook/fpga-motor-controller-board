@@ -182,6 +182,11 @@ report.raises(ValueError, lambda: Channel(t, 3), "channel 3 refused")
 print("4. Limits")
 hand, board, t, ch, sim = rig()
 reg = sim.regs.reg
+sim.regs.inputs.update({40:0xb001,41:5957,42:0xf83e,43:0})
+pack=ch.pack_budget()
+report(pack["mode"]=="boost" and pack["active"]==3 and pack["remaining_s"]==.0256 and
+       29.99<pack["draw_a"]<30.01 and -10.01<pack["estimated_a"]<-9.99 and not pack["charge_a"],
+       "shared battery budget, negative estimate, blocked charging and lower bound on remaining time")
 rpm = ch.set_speed_ceiling(19040, 7, .0031, 500)
 report(14225 < rpm < 14240 and reg[38] == 1943, f"58 V against 3.1 mWb and 7 pairs, 500 rpm reserve: {rpm:.1f}")
 report(ch.speed_guard()["uncalibrated"] and ch.speed_guard()["ceiling_rpm"] < 3000, "effective commissioning speed while uncalibrated")
@@ -203,7 +208,7 @@ report(reg[32] == 11916 and abs(ch.thermal()["applied_a"] - 30) < .01, "60 A req
 sim.regs.inputs[36] = 0x1813
 report(ch.thermal()["boost"] and ch.thermal()["mode"] == "spending" and abs(ch.thermal()["remaining_s"]-1.9456)<1e-5, "active burst with 19 remaining bins")
 report.raises(ValueError, lambda: ch.set_winding_limit(0), "a winding limit of 0 is refused")
-report.raises(ValueError, lambda: ch.set_battery_limits(draw_amps=0.002), "a battery limit of 2 mA is refused: it would round to 0, which the board reads as 'no limit'")
+report.raises(ValueError, lambda: ch.set_battery_limits(draw_amps=0.002), "a battery limit of 2 mA is refused: it would round to 0, which selects the board allowance")
 report.raises(ValueError, lambda: ch.set_battery_limits(charge_amps=-10), "a negative battery limit is refused")
 report.raises(ValueError, lambda: ch.set_speed(1000, -5), "a negative current limit for speed mode is refused")
 report(reg[30] == 5958 and reg[31] == 1986, "none of the refusals changed a register")
@@ -354,7 +359,7 @@ def cli(*words):
 code, text = cli("status")
 report(code == 0 and "status 0x0120" in text and "state              OFF" in text and "bus 50.4 V" in text, "status: exit 0, the word, the state, the bus voltage")
 code, text = cli("registers")
-report(code == 0 and len(text.splitlines()) == 40, "registers: 40 lines")
+report(code == 0 and len(text.splitlines()) == 44, "registers: 44 lines")
 code, text = cli("selftest")
 report(code == 0 and "11 of 11 steps passed" in text, "selftest: exit 0, 11 of 11 (the powered steps are section 7's: they need the board's true 10 ms timeout, which real time on a busy machine cannot promise)")
 board.channels[1].bus_volts = 20.0
@@ -375,7 +380,7 @@ report(code == 0 and "42.3 mohm" in text and "pole pairs         7" in text and 
 code, text = cli("--channel", "2", "load", motor_file)
 report(code == 0 and board.channels[2].regs.reg[19] == 6583 and board.channels[2].regs.reg[3] == board.channels[1].regs.reg[3], "--channel 2 load: channel 2 now holds the offset and gains")
 code, text = cli("limits", "--draw", "30", "--charge", "10", "--winding", "60", "--field-weakening", "20")
-report(code == 0 and "drawing 30.0 A; charging 10.0 A; windings 60.0 A; field weakening 20.0 A" in text, "limits: set and read back")
+report(code == 0 and "drawing 30.0 A, charging 10.00 A, windings 60.0 A; field weakening 20.0 A" in text, "limits: set and read back")
 code, text = cli("limits", "--winding", "80")
 report(code == 1 and board.channels[1].regs.reg[32] == 11916, "limits --winding 80: exit 1, the register unchanged")
 code, text = cli("write", "g1", "0x1234")

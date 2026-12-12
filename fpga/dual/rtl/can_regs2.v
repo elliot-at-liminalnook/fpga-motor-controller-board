@@ -51,6 +51,7 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
     output reg  signed [15:0] batt_max, regen_max, i_max,
     output reg         [15:0] speed_max,
     input  wire        [15:0] speed_guard_word,
+    input  wire        [15:0] pack_word, draw_limit, measured_bus, return_limit,
     input  wire        [5:0]  ident_pairs,
     input  wire        [12:0] ident_offset,
     input  wire               ident_dir,
@@ -94,6 +95,8 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
         6'd33: rd = proof_word; 6'd34: rd = {4'd0,temp_board}; 6'd35: rd = {4'd0,temp_motor};
         6'd36: rd = budget; 6'd37: rd = effective_limit;
         6'd38: rd = speed_max; 6'd39: rd = speed_guard_word;
+        6'd40: rd = pack_word; 6'd41: rd = draw_limit;
+        6'd42: rd = measured_bus; 6'd43: rd = return_limit;
         default: rd = 16'd0;
     endcase
     always @(posedge clk) begin

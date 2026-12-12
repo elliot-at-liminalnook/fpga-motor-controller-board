@@ -324,6 +324,17 @@ class Channel:
         self.write_checked(38, raw)
         return R.counts_per_ms_to_rpm(raw)
 
+    def pack_budget(self):
+        """Read separately sampled controller targets and the estimated DC input.
+        Actual pack current and charge acceptance require external monitoring.
+        """
+        w=self.read(40)
+        return dict(mode=("recovery","ready","boost","fault")[w>>14],
+                    active=(w>>12)&3,remaining_s=(w&4095)*512/20000,
+                    draw_a=R.q15_to_amps(self.read(41)),
+                    estimated_a=R.q15_to_amps(self.read(42)),
+                    charge_a=R.q15_to_amps(self.read(43)))
+
     def speed_guard(self):
         word = self.read(39)
         return dict(intervened=bool(word & 32768), electrical=bool(word & 16384),
@@ -356,15 +367,17 @@ class Channel:
 
     # ------------------------------------------------------------ limits and settings
     def set_battery_limits(self, draw_amps=None, charge_amps=None):
-        """The most current to draw from the battery, and the most to put back while braking. 0 = no limit
-        (the FPGA's meaning of 0); None = leave as it is. A limit below one register step (5 mA) is refused,
-        because it would round to 0 and so mean "no limit"."""
+        """Request channel limits under the shared board budget. Draw zero
+        selects the board allowance. Charge zero requests no regeneration.
+        None preserves the previous setting. A pack with no charge headroom
+        also needs physical reverse-current blocking and a working brake.
+        """
         for address, amps in ((30, draw_amps), (31, charge_amps)):
             if amps is None:
                 continue
             raw = self._limit(amps)
             if amps > 0 and raw == 0:
-                raise ValueError(f"{amps} A is below one step and would be read as \"no limit\"")
+                raise ValueError(f"{amps} A is below one step and would round to zero")
             self.write_checked(address, raw)
 
     def thermal(self):

@@ -127,9 +127,11 @@ Verilog; `controller.py` cites the lines):
   torque mode and the current *limit* in the other two. The library
   changes mode in an order in which a limit is never read as a torque:
   it writes 0 there first, changes the mode, then writes the new figure.
-- **Limits.** `set_battery_limits()` (register 30 drawing, 31 charging;
-  0 means "no limit" to the board, so a limit too small to be a whole
-  step is refused instead of being rounded to 0),
+- **Limits.** `set_battery_limits()` (register 30 drawing, 31 charging.
+  Zero draw selects the board allowance. Zero charge requests no
+  regeneration. Both are soft targets. Read `pack_budget()` for the
+  active limits and DC estimate in registers 40 through 43. Require
+  independent pack protection and reverse-current blocking),
   `set_winding_limit()` (register 32; maximum 60 A, including calls using
   the deprecated override). Read `thermal()` for the current cap and
   thermal state (36 and 37). The timer rounds down to 102.4 ms bins.

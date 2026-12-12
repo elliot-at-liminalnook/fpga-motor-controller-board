@@ -87,7 +87,7 @@ class SimChannel:
         self.driver_ok, self.adc_ready, self.multiplier_bad = True, True, False
         # Begin these host-only scenarios after a healthy manual clear.
         # Actual startup timing and latching are tested against the RTL.
-        self.regs.inputs.update({33:0x0B03, 34:2048, 35:2048, 36:566, 37:5958, 39:0x1199})
+        self.regs.inputs.update({33:0x0B03, 34:2048, 35:2048, 36:566, 37:5958, 39:0x1199, 40:2265, 41:5957, 42:0, 43:0})
         self.last_heartbeat = None
         self.enabled_at = None
         self.ident_until = None
