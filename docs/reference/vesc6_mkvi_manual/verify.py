@@ -64,11 +64,11 @@ def report(passed, text):
     print(f"{'PASS' if passed else 'FAIL'}  {text}")
 
 
-def read_page(page, folder):
+def read_page(page, folder, dpi=200):
     """Render one page and return the text Tesseract reads from it, lower case."""
     stem = pathlib.Path(folder) / f"page{page}"
     subprocess.run(
-        ["pdftoppm", "-r", "200", "-gray", "-f", str(page), "-l", str(page), "-singlefile", "-png", str(PDF), str(stem)],
+        ["pdftoppm", "-r", str(dpi), "-gray", "-f", str(page), "-l", str(page), "-singlefile", "-png", str(PDF), str(stem)],
         check=True, capture_output=True, timeout=120,
     )
     text = subprocess.run(
@@ -97,8 +97,18 @@ report(not plain.split(), "file holds no extractable text, which is why text rec
 with tempfile.TemporaryDirectory() as folder, concurrent.futures.ThreadPoolExecutor() as pool:
     pages = dict(zip(range(1, PAGES + 1), pool.map(lambda p: read_page(p, folder), range(1, PAGES + 1))))
 
+    # Small labels in the wiring diagram can vanish at 200 dpi. Keep
+    # the identical phrase and page checks on each independent rendering.
+    diagram = [pages[1]]
+    for dpi in (300, 400):
+        if all(any(phrase in result for result in diagram) for page, phrase, _ in CLAIMS if page == 1):
+            break
+        print(f"Rechecking wiring diagram at {dpi} dpi")
+        diagram.append(read_page(1, folder, dpi))
+
 for page, phrase, meaning in CLAIMS:
-    report(phrase in pages[page], f"page {page}: {phrase!r:50s} {meaning}")
+    readings = diagram if page == 1 else [pages[page]]
+    report(any(phrase in result for result in readings), f"page {page}: {phrase!r:50s} {meaning}")
 
 # The README's arithmetic
 report(abs(11.1 / 3 - 3.7) < 1e-9 and abs(44.4 / 12 - 3.7) < 1e-9, "11.1 V over 3 cells and 44.4 V over 12 cells are both 3.7 V per cell")

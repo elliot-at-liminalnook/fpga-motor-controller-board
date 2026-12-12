@@ -323,3 +323,12 @@ Smaller, for the record:
   temperature, cogging, the rotor's inertia (assumed), whether it may
   turn at 13,000 rpm.
 - **Everything a built board adds.** Nothing here has been measured.
+
+### December 12 integration check
+
+The simulated end is a counter valley after the last sample. Average
+the four complete final valley-to-valley periods including both endpoints.
+The earlier time window included part of a fifth period. The low-bus
+76 A historical stress point still misses the one-code criterion
+(76.034 A versus 75.944 A). Keep the discrepancy visible. This point
+does not establish the accuracy of sensing at the 30 and 60 A targets.

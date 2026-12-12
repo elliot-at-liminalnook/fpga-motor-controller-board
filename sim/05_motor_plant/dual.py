@@ -314,7 +314,7 @@ def loop(i_ref, duration, vbus=V_FULL, tau=TAU_FAST, paced=True, switching=False
                 if now >= -1e-12:
                     if not switching:
                         t.append(now), i_q.append(motor.i_q), i_d.append(motor.i_d), speed.append(motor.speed)
-                    elif now >= duration - keep:
+                    elif now >= (periods + 1) * TS - t_read - keep - 1e-12:
                         fine_t.append(now), fine_a.append(motor.phase_currents()[0]), fine_seen.append((chain.x[2][0] - V_CENTRE) / VOLT_PER_AMP)
                 motor.step_abc(*volts, dt)
                 amps_now = motor.phase_currents()
@@ -331,6 +331,12 @@ def loop(i_ref, duration, vbus=V_FULL, tau=TAU_FAST, paced=True, switching=False
                 v_next = dq_to_abc(v_d, v_q, angle + motor.electrical_speed * TS)
                 ts.append((k + 1) * TS), meas_q.append(m_q), meas_d.append(m_d), v_size.append(math.hypot(v_d, v_q))
         v_now = v_next
+    if switching and keep:
+        # The simulation ends at a valley after the last sample. Include
+        # that endpoint so integration covers exactly the requested span.
+        fine_t.append((periods + 1) * TS - t_read)
+        fine_a.append(motor.phase_currents()[0])
+        fine_seen.append((chain.x[2][0] - V_CENTRE) / VOLT_PER_AMP)
     out = {name: np.array(v) for name, v in zip(("t", "i_q", "i_d", "speed", "ts", "meas_q", "meas_d", "v_size", "fine_t", "fine_a", "fine_seen"),
                                                 (t, i_q, i_d, speed, ts, meas_q, meas_d, v_size, fine_t, fine_a, fine_seen))}
     out["seen_top"] = max(chain.top - V_CENTRE, V_CENTRE - chain.bottom) / VOLT_PER_AMP  # the largest the comparators saw, in amps
@@ -565,8 +571,9 @@ for vbus, amps_ in ((V_FULL, I_HOLD), (V_LOW, I_HOLD), (V_FULL, I_LIMIT)):
     v_hand = R_LOOP * amps_ + dead_hand(vbus)
     report(close(v_asked, v_hand, 0.03), f"        the loop asks for {v_asked:.3f} V. By hand R x I + dead time's share = {R_LOOP * amps_:.3f} + {dead_hand(vbus):.3f} = {v_hand:.3f} V "
                                          f"({pct(v_asked, v_hand)}; allowed 3 %)")
+    assert abs(r["fine_t"][-1] - r["fine_t"][0] - KEEP) < 1e-12
     mean = float(np.trapezoid(r["fine_a"], r["fine_t"]) / (r["fine_t"][-1] - r["fine_t"][0]))
-    report(abs(mean - (amps_ - amps_ * (RAIL / V_AVDD - 1))) < STEP,
+    report(abs(mean - amps_ * V_AVDD / RAIL) < STEP,
            f"        its average over a period is {mean:.3f} A: the reading in the middle of the period is the average (by hand {amps_ * V_AVDD / RAIL:.3f} A; allowed one step)")
     r["swing"], r["mean"] = swing, mean
 
