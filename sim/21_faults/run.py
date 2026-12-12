@@ -280,12 +280,29 @@ if off_at == off_at:
     p = power_back(data, (1,), t0, t1)
     vb_brake, vmax = mean(data, "vbus", t0, t1), window(run["heartbeat"], "VBUS_MAX", 1)
     after = (data["t"] > off_at + 0.5e-3) & (data["t"] < sc.T_BEATS_BACK)
-    peak_after = float(np.max(np.abs(np.stack([data[f"i{q}1"][after] for q in "abc"]))))
+    peak_after = (float(np.max(np.abs(np.stack([data[f"i{q}1"][after] for q in "abc"]))))
+                  if after.sum() >= 20 else math.inf)
+    report(after.sum() >= 20, f"{after.sum()} post-brake samples before late reconnect, at least 20 required")
     report(abs(vb_brake - (BATTERY + p / vb_brake * SUPPLY_R)) < 0.5 and vmax < V_OV and peak_after < 1.0,
            f"meanwhile the bus is {vb_brake:.2f} V. By hand: (torque x speed - heat) = {p:.0f} W into the battery is {p / vb_brake:.1f} A x {SUPPLY_R} ohm above {BATTERY} V = {BATTERY + p / vb_brake * SUPPLY_R:.2f} V (within 0.5 V). "
            f"Highest {vmax:.1f} V. After the bridge is off no current flows at all ({peak_after:.2f} A at most): the motor's voltage is by then under the bus")
 else:
     report(False, "the bridge NEVER SWITCHED OFF in the time run")
+# Preserve the original 165 ms reconnect and 176 ms premature run.
+# Require the autonomous brake and link latch to survive both writes.
+(early, _, ev), early_s = run["heartbeat_early"]
+attempt = early_s.times["run"]
+off = when(ev, "M1_GATES_OFF", 1, T_F)
+mask = early["t"] >= T_F + .105
+post = early["t"] > (off or math.inf) + .0005
+post_peak = (max(np.abs(early["i"+phase+"1"][post]).max() for phase in "abc")
+             if post.sum() >= 20 else math.inf)
+report(off is not None and attempt < off and state(early, 1, attempt)[0] == 2
+       and np.all((early["status1"][mask].astype(int) & 16) != 0)
+       and not np.any(early["state1"][mask] == 1) and not early["en1"][-1]
+       and when(ev, "M1_GATES_OFF", 0, off) is None and post_peak < 1.0,
+       f"early reconnect, RUN request {attempt} during brake, off {off}, "
+       f"link stays latched and peak after shutdown {post_peak:.3f} A")
 name = "brake_open_steps12"
 (d2, su2, ev2), _ = run[name]
 opened = when(ev2,"supply_r",None,T_F)

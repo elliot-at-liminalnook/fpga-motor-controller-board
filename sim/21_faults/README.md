@@ -563,3 +563,15 @@ captured only 248.3 A. The first millisecond gave 7.00 A²s and
 33.87 mC of net charge. The fixed-load model above predicted
 357.4 A after 14.9 µs and 7.53 A²s. Both trials require a hold.
 A higher current limit or a different load can increase the peak.
+
+### Reconnect during braking
+
+In the cc229bd run communication returned at 165 ms and the host
+requested RUN at 176 ms. The brake was still active. Gate commands
+stopped at 189.440 ms, so the old check had no samples between gate
+shutdown and reconnection. It stopped with an empty array. Preserve this
+timing as heartbeat_early. Check that the state never returns to RUN,
+the link latch persists and no gate re-enables. Use another case with
+reconnection at 250 ms to check the original post-shutdown restart
+condition. Require at least 20 measurements after a 0.5 ms settling
+interval in each case. A missing window fails the test.

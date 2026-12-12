@@ -151,16 +151,21 @@ def watchdog():
 
 
 # ---------------------------------------------------------------------------------------------- 3. the heartbeat lost
-T_BEATS_BACK, T_HB_END = T_F + 105e-3, T_F + 135e-3
+T_BEATS_BACK, T_HB_END = T_F + 190e-3, T_F + 220e-3
 
 
-def heartbeat():
+def heartbeat(back=T_BEATS_BACK, end=T_HB_END, name="heartbeat"):
     """Channel 1 at top speed; its heartbeats stop at T_F, come back, then: clear faults, run."""
-    s = rig.Scenario(T_HB_END)
+    s = rig.Scenario(end)
     spin(s)
-    mark(s, T_F - 1e-4); mark(s, T_F + 12e-3); mark(s, T_BEATS_BACK)
-    s.times = {"clear": s.write(T_BEATS_BACK + 10e-3, 1, 0, 2), "run": s.write(T_BEATS_BACK + 11e-3, 1, 0, 1)}
-    return finish(s, "heartbeat", T_HB_END, {1: [(0, T_F), (T_BEATS_BACK, T_HB_END)], 2: [(0, T_HB_END)]})
+    mark(s, T_F - 1e-4); mark(s, T_F + 12e-3); mark(s, back)
+    s.times = {"clear": s.write(back + 10e-3, 1, 0, 2), "run": s.write(back + 11e-3, 1, 0, 1)}
+    return finish(s, name, end, {1: [(0, T_F), (back, end)], 2: [(0, end)]})
+
+
+def heartbeat_early():
+    """Original reconnect timing. Host attempts to restart while braking."""
+    return heartbeat(T_F + .105, T_F + .135, "heartbeat_early")
 
 
 T_OPEN_IN_BRAKE = T_F + 15e-3            # 5 ms after the link counts as lost
@@ -318,7 +323,7 @@ RUNS = {
     "trip_batt": trip_batt, "trip_open": trip_open, "short_speed": short_speed,
     "trip_open_deep": lambda: trip_open("trip_open_deep", FW_DEEP, tvs_v=TVS_EARLY[0], tvs_r=TVS_EARLY[1]),
     "stop": stop_line, "stop_sleep": lambda: stop_line("stop_sleep", 1e-3, False), "stop_still": stop_still, "watchdog": watchdog,
-    "heartbeat": heartbeat, "heartbeat_open": heartbeat_open,
+    "heartbeat": heartbeat, "heartbeat_early": heartbeat_early, "heartbeat_open": heartbeat_open,
     "brake_open1": lambda: brake_open("brake_open1", (1,)), "brake_open2": lambda: brake_open("brake_open2", (1, 2)),
     "brake_open_steps12": staged_brake,
     "brake_open1_40": lambda: brake_open("brake_open1_40", (1,), current=40),
