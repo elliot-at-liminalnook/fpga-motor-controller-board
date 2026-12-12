@@ -1,3 +1,7 @@
+> Historical run with 15 clocks. For Rev A use the archived dual.py log.
+> The FPGA interlock is now 104 clocks at 36 MHz, with 14 bulk capacitors.
+> The earlier dead-time and current estimates below do not describe Rev A.
+
 # Lesson 01 again, for the two-channel board
 
 **Take away:** the lesson's idea holds: a winding answers to the *average* of the square wave a half bridge makes.

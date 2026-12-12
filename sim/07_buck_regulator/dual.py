@@ -159,18 +159,17 @@ for ref, nets, what in DRIVERS:
     pin = {name: nets[number] for name, number in DRV_PIN.items()}
     report(pin["RT/SD"] == "GND", f"{ref} ({what}): RT/SD is joined to {pin['RT/SD']}. \"The LM5008A can be remotely disabled by taking the RT/SD pin to ground\" (DRV p49); "
            f"off for certain below {SD_THRESHOLD_LEAST} V (p17). So it never switches, whatever the other pins do")
-    report(pin["VIN"] == "VBUS" and V_TRIP < VIN_MOST, f"{ref}: VIN is on {pin['VIN']}. The bus trips at {V_TRIP} V; the pin is recommended to {VIN_MOST:.0f} V (p11) and stands {VIN_ABS:.0f} V (p10)")
+    report(pin["VIN"] == "+12V" and VOUT < VIN_MOST, f"{ref}: VIN is on {pin['VIN']}. Rail nominal {VOUT:.2f} V. The pin is recommended to {VIN_MOST:.0f} V (p11) and stands {VIN_ABS:.0f} V (p10)")
     report(pin["FB"] == "GND" and pin["RCL"] == "GND" and IN_PIN_ABS[0] <= 0 <= IN_PIN_ABS[1],
            f"{ref}: FB and RCL are on GND, inside their {IN_PIN_ABS[0]} to {IN_PIN_ABS[1]:.0f} V rating (p10). The datasheet does not say what to do with them on an unused regulator: no reference, design decision")
     report(pin["SW"] is None and pin["BST"] is None, f"{ref}: SW and BST are left open (no coil, no diode, no boot capacitor). Nothing can drive them with the switch held off. No reference, design decision")
     vcc_caps = [value_of(value) for _, _, lib, value, _, cn, _, _ in circuit.PARTS if lib == "Device:C" and set(cn.values()) == {pin["VCC"], "GND"}]
     report(len(vcc_caps) == 1 and vcc_caps[0] >= VCC_CAP_LEAST * 0.999, f"{ref}: VCC (the regulator's own 7 V supply) has {sum(vcc_caps) * 1e9:.0f} nF to GND; the least asked is {VCC_CAP_LEAST * 1e9:.0f} nF (p48, p9). "
            f"It is exactly the least, with nothing to spare for the capacitor's tolerance: see DUAL.md")
-p_typ, p_most = V_FULL * I_OFF, V_TRIP * I_OFF_MOST
-note(f"what it still costs, by hand: shut down, each draws {I_OFF * 1e6:.0f} uA from the bus, {I_OFF_MOST * 1e6:.0f} uA at most (p17, given at 48 V).")
-note(f"At {V_FULL} V that is {p_typ * 1e3:.1f} mW a chip; at the trip, {V_TRIP} V and the most, {p_most * 1e3:.1f} mW, which warms the chip {p_most * DRV_THETA:.2f} C ({DRV_THETA} C/W, p11).")
-note(f"Both together: {len(DRIVERS) * I_OFF * 1e6:.0f} uA, {len(DRIVERS) * p_typ * 1e3:.0f} mW. Running, each would draw {I_RUNNING * 1e6:.0f} uA before any load (p17).")
-report(len(DRIVERS) * I_OFF_MOST < 1e-3 and p_most * DRV_THETA < 1.0, f"the two dormant regulators together draw under 1 mA ({len(DRIVERS) * I_OFF_MOST * 1e6:.0f} uA at most) and warm their chips by under 1 C")
+p_typ, p_most = VOUT * I_OFF, VOUT * I_OFF_MOST
+note("Sensitivity only. The available shutdown current figures are at 48 V, not the +12V supply.")
+note(f"At {VOUT:.2f} V with those currents: {p_typ * 1e3:.2f} to {p_most * 1e3:.2f} mW per chip. Verify current at the actual rail.")
+report(len(DRIVERS) * I_OFF_MOST < 1e-3 and p_most * DRV_THETA < 1.0, "under 1 mA and 1 C in the assumed shutdown-current case")
 
 # ================================================================ 2. could it have stayed?
 print("\n2. Could lesson 07's regulator have fed this board? By hand, with the lesson's own circuit and formulas")

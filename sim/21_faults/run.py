@@ -442,7 +442,8 @@ w = mean(data, "omega1", t0, t1)
 e_ph, we = FLUX * PAIRS * w, PAIRS * w
 # PRECOOLED advances winding credit only. With one active channel the
 # pack starts at 5957 Q15 counts, not its 58-second boost allowance.
-draw = 5957 * FS_I / 32768
+# The control loop reserves floor(allocation / 8) for estimator error.
+draw = (5957 - 5957 // 8) * FS_I / 32768
 v = BATTERY - sc.SAG_R * draw
 # 1.5 (e i + R i²) = V I. Neglect field current and ripple. Check the
 # assumed operating regime independently against torque and voltage limits.

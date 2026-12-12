@@ -40,7 +40,7 @@ the pins of both from `board/dual/circuit.py` and checks each:
 | Pin | Joined to | Against the datasheet |
 |---|---|---|
 | RT/SD (on-time, and shut-down) | GND | "can be remotely disabled by taking the RT/SD pin to ground" (DRV p49). Off for certain below 0.4 V (p17) |
-| VIN (its supply) | the battery bus | bus trips at 60.3 V; pin recommended to 95 V (p11), stands 100 V (p10) |
+| VIN (its supply) | +12V | nominal 12 V, pin recommended to 95 V (p11), stands 100 V (p10) |
 | FB (feedback), RCL | GND | inside −0.3 to 7 V (p10). **No reference, design decision** |
 | SW (switch), BST | left open | **No reference, design decision** |
 | VCC (its own 7 V supply) | 470 nF to GND | "must be a minimum of 0.47 µF" (p48); the pin table asks 0.47 µF, 16 V (p9) |
@@ -50,11 +50,9 @@ pins on a regulator that is not used. Grounded inputs and an open
 output are the ordinary choice, and with the switch held off nothing
 can drive them.
 
-What it still costs, by hand: a shut-down regulator draws 110 µA from
-its supply, 176 µA at most (DRV p17, given at 48 V). At a full battery
-that is 5.5 mW a chip, 11 mW for both. At the trip voltage and the
-highest current it is 10.6 mW, which warms the chip by a quarter of a
-degree.
+Shutdown current at +12V needs verification. Using the 48 V figures
+of 110 and 176 µA as a sensitivity gives 1.32 and 2.11 mW per chip at
+12 V. These are not verified limits at the fitted operating point.
 
 **Could it have stayed?** No. By the lesson's own formulas, with this
 board's load:

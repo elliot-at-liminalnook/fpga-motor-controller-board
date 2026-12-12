@@ -36,8 +36,8 @@ Documents (PDF pages; files in docs/datasheets, logged in board/datasheet-log.md
   SHUNT Bourns CSS2H-2512R-L500x: 0.5 mohm, 6 W at 70 C at its terminals, p1.
   AMP   TI INA240, SBOS662C: INA240A1 is gain 20, p3.
   DRV   TI DRV8353, SLVSDY6A: command to gate 200 ns typical, p12; the chip's own pause between switches
-        (tDEAD) 50 to 400 ns by setting, p13. The FPGA does not write the chip's settings yet
-        (fpga/dual/rtl/dual_top.v: "its reset values are used"), and the reset value was not looked up here.
+        (tDEAD) 50 to 400 ns by setting, p13. The driver is configured separately in
+        fpga/dual/rtl/drv8353_cfg.v. This model uses the FPGA interlock alone.
 
 ALLOWANCES with no datasheet behind them: the diode's shape below 100 A (an ordinary diode curve through the one
 point, with 1 mohm in series); 5 ns for a command edge, over which a switch's conductance rises in step with the
@@ -149,8 +149,8 @@ note(f"circuit.py: trip dividers {r_top / 1e3:g}k / {r_mid / 1e3:g}k / {r_bot / 
 note(f"dual_top.v: HALF = {HALF}, DEAD = {DEAD} clocks of {CLK / 1e6:g} MHz: PWM {FSW / 1e3:.1f} kHz, dead time {TD * 1e9:.0f} ns")
 note(f"lesson 15: motor {R_MOTOR * 1e3:.0f} mohm and {L_MOTOR * 1e6:.0f} uH a winding. One winding with its shunt and switch: {R_LEG * 1e3:.1f} mohm, "
      f"L / R = {L_MOTOR / R_LEG * 1e3:.2f} ms")
-report(len(fets) == 12 and len(shunts) == 6 and len(amps) == 6 and len(bulk) == 12 and abs(FSW - 20e3) < 1 and abs(TD - 417e-9) < 1e-9,
-       "the board is the one this lesson was asked about: 12 MOSFETs, 6 shunts, 6 amplifiers, 12 bulk capacitors, 20 kHz, 417 ns")
+report(len(fets) == 12 and len(shunts) == 6 and len(amps) == 6 and len(bulk) == 14 and abs(FSW - 20e3) < 1 and DEAD == 104 and abs(TD - 2889e-9) < 1e-9,
+       "the board is the one this lesson was asked about: 12 MOSFETs, 6 shunts, 6 amplifiers, 14 bulk capacitors, 20 kHz, 104 clocks (2889 ns)")
 
 # ------------------------------------------------------------------ the netlists
 HEAD = f"""* Written by dual.py: do not edit, run dual.py. {{title}}
