@@ -1,0 +1,8 @@
+# TI TPS3700DDCR, 6-pin DDC, SBVS187G p4 table, DDC column. See board/dual/RAILS.md.
+# number,name,type
+1,OUTA,od
+2,GND,pwr
+3,INA+,in
+4,INB-,in
+5,VDD,pwr
+6,OUTB,od

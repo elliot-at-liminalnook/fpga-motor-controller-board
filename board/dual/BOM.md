@@ -19,8 +19,8 @@ for the place they sit in.
 
 ## What to take away
 
-1. **Parts for one board cost about $264** at one board, $251 at ten,
-   $219 at a hundred. The FPGA module is $25.53 of each.
+1. **Parts for one board cost about $272** at one board, $256 at ten,
+   $223 at a hundred. The FPGA module is $25.53 of each.
 2. **Important prices are uncertain.** $36 is a guess (the twelve bulk
    capacitors: no seller found) and $31 comes from search summaries, not
    from a seller's page.
@@ -44,9 +44,9 @@ is separate. No vendor has quoted or approved the assembly.
 
 | Boards | Parts without the module | The module | All parts, one board | The whole run |
 |---:|---:|---:|---:|---:|
-| 1 | $238.79 | $25.53 | **$264.32** | $264.32 |
-| 10 | $225.08 | $25.53 | **$250.61** | $2,506.11 |
-| 100 | $193.22 | $25.53 | **$218.75** | $21,874.98 |
+| 1 | $246.74 | $25.53 | **$272.27** | $272.27 |
+| 10 | $230.55 | $25.53 | **$256.08** | $2,560.76 |
+| 100 | $197.82 | $25.53 | **$223.35** | $22,335.47 |
 
 How the price at each quantity is taken: the seller's price break for
 (parts per board × boards). For one board the sellers' smallest orders

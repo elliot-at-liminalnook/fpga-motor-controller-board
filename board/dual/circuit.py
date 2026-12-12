@@ -35,6 +35,8 @@ DS = {
     "DRV8353RS": "https://www.ti.com/lit/ds/symlink/drv8353.pdf", "IPB027N10N5": "https://datasheet.lcsc.com/datasheet/pdf/c508b8502cc256d8f6933b47a876bc88.pdf",
     "ADS7038": "https://www.ti.com/lit/ds/symlink/ads7038.pdf", "SN74LVC1G66": "https://www.ti.com/lit/ds/symlink/sn74lvc1g66.pdf",
     "CSS2H-2512": "https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf", "INA240": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
+    "TPS3700": "https://www.ti.com/lit/ds/symlink/tps3700.pdf",
+    "SN74LVC1G17": "https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf",
     "SN74LVC2G08": "https://www.ti.com/lit/ds/symlink/sn74lvc2g08.pdf",
     "LM339LV": "https://www.ti.com/lit/ds/symlink/lm339lv.pdf", "SN74LVC1G14": "https://www.ti.com/lit/ds/symlink/sn74lvc1g14.pdf",
     "SN74LVC1G74": "https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf", "SN74LVC1G08": "https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf",
@@ -94,6 +96,7 @@ SPECIAL = {
     # THE DIFFERENCE: the converter's eight channels are neutral pins here, because two of them are now used as digital
     # OUTPUTS (see "the slow settings" below). In the pin table they are inputs.
     "ADS7038": {"DECAP": "passive", "SDO": "tri", **{f"AIN{i}": "passive" for i in range(8)}},
+    "TPS3700": {"OUTA":"od","OUTB":"od"}, "SN74LVC1G17": {},
     "Shunt_Kelvin": {}, "INA240": {}, "SN74LVC2G08": {}, "LM339LV": {f"OUT{i}": "od" for i in range(1, 5)},
     "SN74LVC1G14": {}, "SN74LVC1G74": {}, "SN74LVC1G08": {}, "SN74LVC1G123": {}, "TCAN1044AV": {}, "ESD2CAN24": {},
     "AM26LV32E": {}, "TPS2553": {}, "BZX84": {}, "SN74LVC1G02": {}, "BAS16": {}, "TPD4E1U06": {},
@@ -311,7 +314,7 @@ def channel(n):
     # Kept by the owner on 2026-12-09 ("Keep separate trip"). M<n>_TRIP_OK comes from this channel's trip block, below.
     for p in PHASES:
         part(gates, "U", "channel:SN74LVC2G08", "SN74LVC2G08DCTR", FP["gate8"], datasheet=DS["SN74LVC2G08"], note=f"trip gates {p}, motor {n}",
-             by_name={"1A": m(f"INH_{p}"), "1B": m("TRIP_OK"), "1Y": m(f"DRV_INH_{p}"), "2A": m(f"INL_{p}"), "2B": m("TRIP_OK"), "2Y": m(f"DRV_INL_{p}"),
+             by_name={"1A": m(f"INH_{p}"), "1B": m("PWM_OK"), "1Y": m(f"DRV_INH_{p}"), "2A": m(f"INL_{p}"), "2B": m("PWM_OK"), "2Y": m(f"DRV_INL_{p}"),
                       "VCC": "+3V3", "GND": "GND"})
         C(gates, "100n 50V X7R", "+3V3", "GND", note=f"trip gates {p} decoupling")
 
@@ -391,7 +394,7 @@ C("system", "100n 50V X7R", "WDT_C", "WDT_RC", note="watchdog time, capacitor")
 C("system", "100n 50V X7R", "+3V3", "GND", note="watchdog decoupling")
 R("system", PULL_DOWN, "WDT_KICK", "GND", note="pull-down: no kick while the module is not driving")
 part("system", "U", "channel:SN74LVC1G08", "SN74LVC1G08DBVR", FP["sot5"], datasheet=DS["SN74LVC1G08"], note="may-run gate",
-     by_name={"A": "WDT_OK", "B": "RUN", "Y": "SYS_OK", "VCC": "+3V3", "GND": "GND"})
+     by_name={"A": "WDT_OK", "B": "RUN", "Y": "STOP_OK", "VCC": "+3V3", "GND": "GND"})
 C("system", "100n 50V X7R", "+3V3", "GND", note="may-run gate decoupling")
 
 # ---------------------------------------------------------------- block 7: CAN and the stop line, across the isolator
@@ -759,16 +762,16 @@ for _n in CHANNELS:
 # is inside the module. Our +3V3, which feeds the three bank supplies, starts when the 5 V does, as the module's own
 # regulators do; which is first has not been worked out and nothing read says it matters.
 LOADS = {       # (what, how many, mA each, where the figure comes from). check.py part 5 counts the parts and adds these up.
-    "+3V3": [("INA240", 6, 2.6, "INA240 p5"), ("ADS7038", 4, 1.16, "ADS7038 p6"), ("LM339LV", 4, 0.2, "LM339LV p12"), ("AM26LV32E", 2, 17.0, "AM26LV32E p5"),
-             ("logic packages, a channel's", 2, 3.13, "ICC 10 uA x 13, delta-ICC 500 uA x 6"), ("pull resistors and dividers, a channel's", 2, 8.9, "by hand"),
+    "+3V3": [("rail and stop interlocks", 1, 5.5, "RAILS.md, bias, logic and divider allowance"), ("INA240", 6, 2.6, "INA240 p5"), ("ADS7038", 4, 1.16, "ADS7038 p6"), ("LM339LV", 4, 0.2, "LM339LV p12"), ("AM26LV32E", 2, 17.0, "AM26LV32E p5"),
+             ("logic packages, a channel's", 2, 3.14, "ICC 10 uA x 14, delta-ICC 500 uA x 6"), ("pull resistors and dividers, a channel's", 2, 8.9, "by hand"),
              ("DRV8353RS", 2, 2.5, "DRV8353 p15, IVREF at most, at 5 V"), ("ISO7763DW", 1, 8.4, "ISO7763 p16"), ("watchdog and may-run gate", 1, 0.6, "SN74LVC1G123 p5, by hand"),
              ("pull-downs held high by the FPGA's pins", 17, round(3.3 / float(PULL_DOWN.rstrip("k")), 2), f"Ohm's law, 3.3 V / {PULL_DOWN}ohm"), ("the module's I/O banks besides", 1, 50.0, "ALLOWANCE")],
     # 4 mA for the driver and 0.8 mA comparator. 2 x 12.6/4.65k = 5.42 mA, bias plus enable <2 mA,
     # both gates' 10k pull-downs <2.6 mA. Two gates at 200 nC each, 25 kHz = 10 mA. Round up to 26.
-    "+12V": [("disabled buck, VIN", 2, .25, "DRV p17 176 uA at 48 V, 250 uA allowance at 12 V"), ("brake control and gate charge", 1, 26., "BRAKING.md, including 25 kHz allowance")],
-    "+5V": [("TPS2553", 2, 610.0, "TPS2553 p16 eq. 1"), ("the module", 1, 200.0, "ALLOWANCE")],
+    "+12V": [("12 V divider",1,.1,"RAILS.md"), ("disabled buck, VIN", 2, .25, "DRV p17 176 uA at 48 V, 250 uA allowance at 12 V"), ("brake control and gate charge", 1, 26., "BRAKING.md, including 25 kHz allowance")],
+    "+5V": [("rail sensing and 5 V divider", 1, .1, "RAILS.md"), ("TPS3700", 3, .013, "SBVS187G p6"), ("TPS2553", 2, 610.0, "TPS2553 p16 eq. 1"), ("the module", 1, 200.0, "ALLOWANCE")],
 }
-BY_HAND = {"+3V3": 180, "+5V": 1560, "+12V": 791.5}       # mA, the sums in the comment above; check.py part 5 adds LOADS up again
+BY_HAND = {"+3V3": 186, "+5V": 1565, "+12V": 794}       # mA, the sums in the comment above; check.py part 5 adds LOADS up again
 EFFICIENCY = 0.85       # allowance
 RATED = {"+3V3": 2000.0, "+5V": 3000.0, "+12V": 1000.0}       # mA: BK3 p1, BK5 p3, BK12 p1
 PEAK_LIMIT_12V = 1250.0       # mA, the 12 V regulator's peak limit at least (BK12 p6)
@@ -827,8 +830,8 @@ C("supply", "100n 25V X7R", "+12V", "GND", note="5 V regulator input, 100n")
 C("supply", "100n 16V X7R", "BK5_BST", "BK5_SW", note="5 V regulator boot capacitor")
 C("supply", "33n 50V X7R", "BK5_SS", "GND", note="5 V regulator soft start")
 part("supply", "L", "Device:L", "SRP7028A-6R8M 6.8u 4.5A", FP["srp7028"], by_number={"1": "BK5_SW", "2": "+5V"}, datasheet=DS["SRP7028A"], note="5 V regulator inductor")
-R("supply", "53.6k", "+5V", "BK5_FB", note="5 V feedback, upper")
-R("supply", "10.2k", "BK5_FB", "GND", note="5 V feedback, lower")
+R("supply", "53.6k 0.1%", "+5V", "BK5_FB", note="5 V feedback, upper")
+R("supply", "10.2k 0.1%", "BK5_FB", "GND", note="5 V feedback, lower")
 for _i in range(2):
     C("supply", "22u 25V X7R", "+5V", "GND", FP["C1210"], note=f"5 V output, {_i + 1} of 2")
 # 3.3 V: TI TLV62569PDDCR, 2.5 to 5.5 V in, 2 A, 1.5 MHz (BK3 p1, p4; pins p3). Feedback 453 kohm over 100 kohm on its
@@ -841,11 +844,11 @@ for _i in range(2):
 # NOT READ: any capacitor maker's own curve for the part that will be bought. EN to the 5 V rail (it may not be left open: p3; rated 6 V): the
 # 3.3 V starts when the 5 V does.
 part("supply", "U", "channel:TLV62569", "TLV62569PDDCR", FP["ddc"], datasheet=DS["TLV62569"], note="3.3 V regulator",
-     by_name={"VIN": "+5V", "EN": "+5V", "GND": "GND", "SW": "BK33_SW", "FB": "BK33_FB", "PG": "RUN"})        # PG holds RUN low while the rail is not good: at the end
+     by_name={"VIN": "+5V", "EN": "+5V", "GND": "GND", "SW": "BK33_SW", "FB": "BK33_FB", "PG": "PG33"})
 C("supply", "4.7u 10V X7R", "+5V", "GND", FP["C0805"], note="3.3 V regulator input")
 part("supply", "L", "Device:L", "SRP4020TA-2R2M 2.2u 4A", FP["srp4020"], by_number={"1": "BK33_SW", "2": "+3V3"}, datasheet=DS["SRP4020TA"], note="3.3 V regulator inductor")
-R("supply", "453k 1%", "+3V3", "BK33_FB", note="3.3 V feedback, upper")       # the tolerance is stated since 2026-12-10: the over-voltage level follows this rail
-R("supply", "100k 1%", "BK33_FB", "GND", note="3.3 V feedback, lower")
+R("supply", "453k 0.1%", "+3V3", "BK33_FB", note="3.3 V feedback, upper")       # the tolerance is stated since 2026-12-10: the over-voltage level follows this rail
+R("supply", "100k 0.1%", "BK33_FB", "GND", note="3.3 V feedback, lower")
 C("supply", "6.8p 50V C0G", "+3V3", "BK33_FB", note="3.3 V feedback, feed-forward")
 C("supply", "10u 10V X7R", "+3V3", "GND", FP["C0805"], note="3.3 V regulator output")
 
@@ -1123,7 +1126,7 @@ part("can", "U", "channel:SN74LVC1G14", "SN74LVC1G14DBVR", FP["sot5"], datasheet
      by_name={"A": "RUN_F", "Y": "STOP_F", "VCC": "+5V_F", "GND": "GND_F", "N.C.": None})
 C("can", "100n 50V X7R", "+5V_F", "GND_F", note="far-side inverter decoupling")
 part("can", "U", "channel:SN74LVC1G02", "SN74LVC1G02DBVR", FP["sot5"], datasheet=DS["SN74LVC1G02"], note="run only if the stop line and the far side both say so (NOR)",
-     by_name={"A": "STOP_ISO", "B": "FAR_LOST", "Y": "RUN_NOR", "VCC": "+3V3", "GND": "GND"})        # RUN_NOR -- 10 kohm -- RUN since 2026-12-10: "THE 3.3 V RAIL MUST BE GOOD", at the end
+     by_name={"A": "STOP_ISO", "B": "FAR_LOST", "Y": "RUN_NOR", "VCC": "+3V3", "GND": "GND"})        # RUN_NOR -- 100 ohm -- RUN. Independent rail supervision follows.
 C("can", "100n 50V X7R", "+3V3", "GND", note="stop line NOR gate decoupling")
 
 # ---------------------------------------------------------------- CAN's two diodes against a wrong plug (2026-12-10; see block 7)
@@ -1232,23 +1235,10 @@ for _n in CHANNELS:
     audit_fixes(_n)
 # [0], [7] SYS_OK to the FPGA (BOARD_PINS, above). 1 kohm: no reference, design decision, as CAN_RX's.
 R("system", "1k", "SYS_OK", "SYS_OK_R", note="into the module: SYS_OK")
-# [18] THE 3.3 V RAIL MUST BE GOOD. The 3.3 V regulator's power-good pin, PG (TLV62569P, BK3 = SLVSDG1C), is on RUN, and
-# the NOR gate now reaches RUN through 10 kohm. PG is an open drain: it lets go once the rail is above 95 % and pulls
-# low below 90 % (typical), in shut-down, and while its own input is between 1.4 V and its 2.45 V lock-out (BK3 p7,
-# table 1); it sinks 1 mA at 0.4 V at most (p4), and here 3.6 V / 10 kohm = 0.36 mA. So below about 3.0 V of rail
-# RUN, SYS_OK and both ENABLEs are low whatever the isolator's outputs do. Below 1.4 V of input PG lets go again:
-# the rail, which a buck cannot lift above its input, is then under the gates' 1.65 V and the driver's 1.5 V.
-# NOT THE AUDIT'S OWN FIX, which put PG on the watchdog's CLR pin: (a) sim/14_closed_loop/netlist.py stops unless
-# CLR is on +3V3, and that file is not this work's; (b) CLR rising with the kick high starts one 1 ms pulse
-# (SN74LVC1G123 table 7-1). The effect on SYS_OK is the same. COST: two connections and one resistor; RUN's source is
-# 10 kohm now (a short net; a few pF, tens of ns). NOT COVERED: PG's low level is given at VIN = 5 V only.
-# CORRECTED 2026-12-10 (pin review P4, P9; ../decisions.md, 42 r): "tens of ns" is too slow for the may-run gate.
-# The SN74LVC1G08 asks for input edges of 10 ns/V or faster (SCES217AA p5); 10 kohm into its own 4 pF alone is
-# 12.1 ns/V at the steepest, and the track adds more. NOT FIXED: a Schmitt buffer would answer the edge but its low
-# threshold at 1.65 V (0.35 V at least, SN74LVC1G17 p6) is under PG's 0.4 V (TLV62569 p4), which breaks the sum
-# above. OPEN for the owner (OPEN, below).
-R("can", "10k", "RUN_NOR", "RUN", note="NOR gate to RUN: lets the 3.3 V regulator's PG hold RUN low")
-
+# RUN and supply supervision are independent inputs. A solder bridge
+# from PG to +5V no longer drives RUN high. The 100 ohm resistor damps
+# the edge at the NOR. Its maximum acceptable loading is in RAILS.md.
+R("can", "100", "RUN_NOR", "RUN", note="NOR gate to RUN: damping")
 
 
 # Shared DC-link protection, independent of FPGA and motor drivers. See BRAKING.md.
@@ -1294,6 +1284,46 @@ for _n in CHANNELS:
         for _kind,_wire,_return in (("high","GH",f"M{_n}_PH_{_phase}"), ("low","GL","GND")):
             R(f"power{_n}","100k",f"M{_n}_{_wire}_{_phase}",_return,
               note=f"gate discharge {_kind} {_phase}, motor {_n}")
+
+
+# H16-H19, H22. Three independent dividers, common shutdown.
+# See RAILS.md. Keep U1.. and the earlier resistors stable for routing.
+WINDOWS = {
+    "33": ("+3V3", "19.1k", "19.6k", "1.54k"),
+    "5":  ("+5V", "30.1k", "30.9k", "1.5k"),
+    "12": ("+12V", "80.6k", "80.6k", "2.10k"),
+}
+for _id, (_rail, _upper1, _upper2, _midval) in WINDOWS.items():
+    _node, _uv, _ov = (f"MON{_id}_{s}" for s in ("MID","UV","OV"))
+    part("monitor","U","channel:TPS3700","TPS3700DDCR",FP["ddc"],datasheet=DS["TPS3700"],
+         by_name={"VDD":"+5V","GND":"GND","INA+":_uv,"INB-":_ov,"OUTA":"RAIL_RAW","OUTB":"RAIL_RAW"},
+         note=f"supervisor {_id}")
+    C("monitor","100n 50V X7R","+5V","GND",note=f"supervisor {_id} bypass")
+    # Pair top in series and both lower sections in parallel to avoid full input
+    # voltage on either sense input after one open or short at the ends.
+    for _i,(_a,_b,_v) in enumerate([(_rail,_node,_upper1),(_node,_uv,_upper2),
+                                   (_uv,_ov,_midval),(_uv,_ov,_midval),(_ov,"GND","10k"),(_ov,"GND","10k")]):
+        R("monitor",_v+" 0.1%",_a,_b,note=f"supervisor {_id} divider {_i+1}")
+R("monitor","2.2k","PG33","RAIL_RAW",note="PG isolation")
+R("monitor","33k","+3V3","RAIL_RAW",note="rail good pull-up")
+part("monitor","U","channel:SN74LVC1G17","SN74LVC1G17DBVR",FP["sot5"],datasheet=DS["SN74LVC1G17"],
+     by_name={"A":"RAIL_RAW","Y":"RAIL_OK","VCC":"+3V3","GND":"GND","N.C.":None},
+     note="rail Schmitt buffer")
+C("monitor","100n 50V X7R","+3V3","GND",note="rail Schmitt bypass")
+part("monitor","U","channel:SN74LVC1G08","SN74LVC1G08DBVR",FP["sot5"],datasheet=DS["SN74LVC1G08"],
+     by_name={"A":"STOP_OK","B":"RAIL_OK","Y":"SYS_OK","VCC":"+3V3","GND":"GND"},
+     note="independent rail gate")
+C("monitor","100n 50V X7R","+3V3","GND",note="rail gate bypass")
+for _net in ("RUN","WDT_OK","STOP_OK","RAIL_OK","SYS_OK"):
+    R("monitor", "1.5k" if _net=="SYS_OK" else "10k", _net,"GND",note="open wire hold-off "+_net)
+for _net in ("STOP_ISO","FAR_LOST"):
+    R("monitor","47k",_net,"+3V3",note="open isolator hold-off "+_net)
+for _n in CHANNELS:
+    part(f"trip{_n}","U","channel:SN74LVC1G08","SN74LVC1G08DBVR",FP["sot5"],datasheet=DS["SN74LVC1G08"],
+         by_name={"A":f"M{_n}_TRIP_OK","B":"SYS_OK","Y":f"M{_n}_PWM_OK","VCC":"+3V3","GND":"GND"},
+         note=f"PWM permission, motor {_n}")
+    C(f"trip{_n}","100n 50V X7R","+3V3","GND",note=f"PWM permission bypass {_n}")
+    R(f"trip{_n}","10k",f"M{_n}_PWM_OK","GND",note=f"PWM mask pull-down {_n}")
 
 
 def trip_level(channel_=1, rail=3.3):
@@ -1354,11 +1384,7 @@ OPEN = ["the module's current is an allowance, not a sourced worst case: to be m
         "survived by design; a low-leakage Schottky to +3V3_ADC (under 0.3 V at 0.6 mA, from its datasheet) would meet it",
         "the CAN cable's 5 V and ground swapped (a cable made wrong): the far side's rail sits one surge-diode drop below its ground; nothing keeps it above the isolator's "
         "-0.5 V (ISO7763 p6) or the CAN chip's -0.3 V (TCAN1044A p4). Not survived by design; reverse blocking on +5V_F (a series Schottky or a P-MOSFET) would answer it",
-        "RUN is driven through 10 kohm (so the 3.3 V regulator's PG can hold it low) into the may-run gate, which has no hysteresis: 12.1 ns/V at the steepest with its 4 pF alone, "
-        "against the 10 ns/V it allows (SN74LVC1G08 p5); SYS_OK may chatter on a stop or run edge. A Schmitt buffer (SN74LVC1G17) fixes the edge but its 0.35 V low threshold at "
-        "1.65 V (p6) is under PG's 0.4 V (TLV62569 p4), so audit 18's sum no longer holds at the bottom of the band. For the owner: accept the edge, or the buffer with 18's "
-        "sum redone (PG's low level at 0.36 mA, not given), or a may-run gate with Schmitt inputs and PG on its own input. A smaller resistor does not answer it: PG's 1 mA "
-        "(p4) needs 3.6 kohm at least, which is 4.4 ns/V at the steepest with 4 pF but 12 ns/V over the 10 to 90 % swing, before the track",
+        "qualify supply supervision thresholds, stopping times and protection against a short through a regulator. See RAILS.md",
         "the encoder's 5 V at the switch's 610 mA limit is 4.748 V from an exact 5 V over -40 to 125 C (0.27 ohm at its most, the switch's 0.135 ohm hot), against the 4.75 V "
         "asked (an allowance); with the 5 V regulator's own tolerance no series resistor reaches 4.75 V. For the owner: 0.22 ohm and 4.75 V as typical only, a higher 5 V set "
         "point, or a lower encoder current limit",

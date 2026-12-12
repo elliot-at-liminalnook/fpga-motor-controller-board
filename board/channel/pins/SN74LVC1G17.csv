@@ -1,0 +1,7 @@
+# TI SN74LVC1G17DBVR, DBV, SCES351Y pp3-4 pin functions. No internal connection at pin 1.
+# number,name,type
+1,N.C.,nc
+2,A,in
+3,GND,pwr
+4,Y,out
+5,VCC,pwr

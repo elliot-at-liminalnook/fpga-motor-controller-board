@@ -1853,3 +1853,14 @@ The solder short still violates normal operation. Protect +12 V and inspect
 the assembly. [Gate fault checks](../sim/26_gate_faults/run.py) test the
 wiring and charge on an isolated lead. [Power-on checks](../sim/12_power_on/dual.py)
 test the voltage rise when the gate driver is still asleep.
+
+## 2026-12-12 · Dual board supply supervision
+
+| Maker document and PDF pages | Use in the design |
+|---|---|
+| [TI TPS3700 SBVS187G](https://www.ti.com/lit/ds/symlink/tps3700.pdf) pp4–7 | DDC pins 1 OUTA, 2 GND, 3 INA+, 4 INB−, 5 VDD, 6 OUTB. Supply 1.8–18 V, sense input up to 6.5 V. Rising 396–404 mV, falling 387–400 mV, use 25 and 15 nA input bias bounds, 0.3 µA output leakage and 0.25 V low at 3 mA. Startup up to 450 µs. Propagation figures 18 and 29 µs typical. |
+| [TI SN74LVC1G17 SCES351Y](https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf) pp3–4,6 | DBV 1 unused, 2 A, 3 ground, 4 Y, 5 supply. Use 0.35 V falling minimum at 1.65 V and 0.89 V falling minimum, 1.92 V rising maximum at 3 V. |
+| [TI SN74LVC1G08 SCES217AA](https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf) p5, [TI SN74LVC1G02 SCES213Y](https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf), [TI TLV62569P SLVSDG1C](https://www.ti.com/lit/ds/symlink/tlv62569.pdf) | Reuse the logic thresholds 0.8 and 2.0 V with 3.3 V healthy. The regulator power-good output now acts on RAIL_RAW through 2.2 kΩ. |
+
+[Checks and limits](dual/RAILS.md) include a deliberate monitor fault
+that disables detection. The logic and divider models only check DC levels.

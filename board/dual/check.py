@@ -255,8 +255,8 @@ def run_values(gates, far, wire):
                     level[n["Y"]] = level[n["A"]] & level[n["B"]]
                 elif kind == "SN74LVC1G02" and n["A"] in level and n["B"] in level:      # NOR: SCES213Y p1
                     level[n["Y"]] = 1 - (level[n["A"]] | level[n["B"]])
-        found.add(level.get(gates[-1][1]["Y"]))      # the last gate's output. On the board it is RUN_NOR since the audit of 2026-12-10: RUN through 10 kohm, with the 3.3 V
-    return found                                      # regulator's power-good able to hold RUN low (part 13, [18]); with the rail good, RUN is this level
+        found.add(level.get(gates[-1][1]["Y"]))      # NOR output through 100 ohm to RUN
+    return found  # power-good inhibits SYS_OK separately
 
 
 WANT = {("powered", "high"): ({1},), ("band", "high"): ({0}, {1}, {0, 1})}                  # every other case: {0}
@@ -278,11 +278,12 @@ report(not wrong(DRAWN) and kinds == ["ISO7763DW", "SN74LVC1G02", "SN74LVC1G14"]
 iso = next(n for kind, n in DRAWN if kind == "ISO7763DW")
 inv = next(n for kind, n in DRAWN if kind == "SN74LVC1G14")
 nor = next(n for kind, n in DRAWN if kind == "SN74LVC1G02")
-may_run = next(n for ref, n in names.items() if by_ref[ref][0] == "SN74LVC1G08" and n["Y"] == "SYS_OK")
+may_run = next(n for ref,n in names.items() if by_ref[ref][0]=="SN74LVC1G08" and n["Y"]=="STOP_OK")
+run_final = next(n for ref,n in names.items() if by_ref[ref][0]=="SN74LVC1G08" and n["Y"]=="SYS_OK")
 report(inv["VCC"] == "+5V_F" and inv["GND"] == "GND_F" and inv["A"] == "RUN_F" and inv["Y"] == iso["INB"] and iso["INC"] == "GND_F" and iso["Vcc1"] == "+5V_F"
        and {nor["A"], nor["B"]} == {iso["OUTB"], iso["OUTC"]} and (nor["Y"] == "RUN" or resistors.get(frozenset((nor["Y"], "RUN")))) and nor["VCC"] == "+3V3" and iso["Vcc2"] == "+3V3" and {may_run["A"], may_run["B"]} == {"WDT_OK", "RUN"},
        "the inverter is on the far side's supply between the stop wire and the isolator's channel B; channel C's input is the far side's ground; the NOR gate, on 3.3 V, "
-       "makes RUN from the two outputs (through 10 kohm since the audit: part 13, [18]); RUN still goes to the may-run gate with the watchdog, high = run")
+       "makes RUN through 100 ohm. The watchdog and RUN gate feed the independent rail gate")
 old_wrong = wrong(AS_ON_12_09)
 report(old_wrong and all(far == "band" for far, _, _ in old_wrong),
        "the same working refuses the gates of 2026-12-09 (inverter and AND gate on the battery side), and only in the band: "
@@ -547,7 +548,7 @@ def r_between(a, b, parts=None):
 
 
 # ---- [0], [7]: the FPGA can see that the board has cut the bridges
-via = [(set(n) - {"SYS_OK"}).pop() for v, n, _ in ALL_R if "SYS_OK" in n and len(n) == 2]
+via = [(set(n) - {"SYS_OK"}).pop() for v, n, _ in ALL_R if "SYS_OK" in n and "GND" not in n and len(n) == 2]
 seen_at = [(net, at) for net in via for at, n in nets.items() if n == net and at in circuit.MODULE_IO and not has_job(at)]
 report(len(seen_at) == 1 and circuit.PORT_OF.get(seen_at[0][0]) == "sys_ok" and seen_at[0][1] in circuit.BOARD_PINS,
        "[0, 7] SYS_OK (the watchdog is fed AND the stop line says run AND the 3.3 V rail is good) reaches one FPGA pin through a series resistor, as the port sys_ok: "
@@ -684,22 +685,27 @@ reg33 = next((n for ref, n in names.items() if KIND[ref] == "TLV62569"), {})
 r_run = r_between(nor["Y"], "RUN") if nor["Y"] != "RUN" else None
 
 
-def run_in_band(pg_net, r_series):
-    """Every level RUN can take with +3V3 between 1.7 and 2.25 V: both isolator outputs may be anything there (ISO p29, table 7-2, the VCCO row)."""
-    found = set()
-    for stop_iso, far_lost in itertools.product((0, 1), repeat=2):
-        nor_out = 1 - (stop_iso | far_lost)
-        found.add(0 if pg_net == "RUN" and r_series else nor_out)      # PG is LOW there (p7 table 1: VFB under 90 %, or 1.4 V < VIN < UVLO) and wins against the resistor
-    return found
+def rail_gate_valid(pg, monitors):
+    # The TPS3700 running from 5 V, after startup, also pulls RAIL_RAW
+    # below the Schmitt's 0.35 V lower threshold. PG on its own could
+    # produce 0.4 V. Exercise PG open and a missing independent monitor.
+    s = next((n for ref,n in names.items() if KIND[ref]=="SN74LVC1G17"),{})
+    return (pg=="PG33" and r_between("PG33","RAIL_RAW")=="2.2k"
+            and r_between("+3V3","RAIL_RAW")=="33k"
+            and s.get("A")=="RAIL_RAW" and s.get("Y")=="RAIL_OK"
+            and {run_final["A"],run_final["B"]}=={"STOP_OK","RAIL_OK"}
+            and all(any(n["VDD"]=="+5V" and n["GND"]=="GND" and n["OUTA"]==n["OUTB"]=="RAIL_RAW"
+                        and n["INA+"]=="MON"+rail+"_UV" and n["INB-"]=="MON"+rail+"_OV"
+                        for n in monitors) for rail in ("33","5","12")))
 
 
-report(run_in_band(reg33.get("PG"), r_run) == {0} and r_run is not None and 3.6 / number(r_run) < PG_SINK and PG_LOW_MOST < GATE_VIL_AT_1V65 and PG_HIZ_BELOW < min(GATE_SUPPLY_LEAST, DRV_VIH),
-       "[18] with the battery side's 3.3 V between 1.7 and 2.25 V the isolator's two outputs may be anything, and the gates after it work from 1.65 V: RUN is held LOW all the same, "
-       "by the 3.3 V regulator's power-good output" + (f" pulling RUN down against {r_run} from the NOR gate ({3.6 / number(r_run) * 1e3:.2f} mA of the {PG_SINK * 1e3:.0f} mA it sinks; "
-       f"{PG_LOW_MOST} V at most, under the may-run gate's {GATE_VIL_AT_1V65:.2f} V low level at 1.65 V). PG lets go again below {PG_HIZ_BELOW} V of ITS input, where the 3.3 V rail "
-       f"(never above its input) is under the gates' {GATE_SUPPLY_LEAST} V and the driver's {DRV_VIH} V" if r_run else ": IT IS NOT. PG is open and RUN can be " + words(run_in_band(reg33.get("PG"), r_run)))
-       + ". NOT covered: PG's low level is given at VIN = 5 V only; an isolator output LOW by fault with a healthy rail")
-report(run_in_band(None, r_run) != {0}, "[18] the same working refuses the circuit with PG left open: RUN could be high in the band")
+monitors = [n for ref,n in names.items() if KIND[ref]=="TPS3700"]
+report(rail_gate_valid(reg33.get("PG"),monitors) and .25<.35 and 3.6/32670<PG_SINK,
+       "[18] PG isolated from RUN. TPS3700 monitors drive RAIL_RAW low, 0.25 V max vs 0.35 V falling at 1.65 V, "
+       "including 1.7 to 2.25 V at VCC once the +5 V monitors are ready. See sim/27 for the corners. No timing guarantee at power-up")
+report(not rail_gate_valid(None,monitors) and not rail_gate_valid("RUN",monitors)
+       and all(not rail_gate_valid("PG33",monitors[:i]+monitors[i+1:]) for i in range(3)),
+       "[18] reject missing PG, PG tied to RUN and each missing voltage monitor")
 
 # ---- [19]: capacitors are drawn with their kind and voltage, and the 5 V rail is checked on what is left of them
 DERATE = 0.5                # ALLOWANCE: a ceramic keeps at least half its printed value at its working voltage. TLV62569 p9 note 2 counts on the same. No maker's curve could be downloaded
@@ -914,21 +920,14 @@ print(f"  {'OPEN' if p5_open else 'FAIL'}  " + "[42 p] the CAN cable's 5 V and g
        "Vishay gives VF only at 50 A (3.5 V at most, SMBJ p2 note 6), so nothing keeps it above the isolator's -0.5 V (ISO7763 p6) or the CAN chip's -0.3 V (TCAN1044A p4). "
        "Not survived by design; " + ("in the open list for the owner" if p5_open else "NOT IN THE OPEN LIST"))
 
-# ---- 42 r (pin review P4, P9): RUN, driven through 10 kohm, into a gate input with no hysteresis
-G08_RATE_MOST, G08_CI = 10e-9, 4e-12      # s/V at VCC 3.3 +- 0.3 V: SN74LVC1G08 (SCES217AA) p5, input transition rate; F: p6, Ci typical
-SCHMITT = ("SN74LVC1G17", "SN74LVC1G14")  # Schmitt inputs: SN74LVC1G17 (SCES351Y) p5 has no transition-rate row; SN74LVC1G14 likewise (SCES218AA)
-on_run = [VALUE[ref] for ref in by_ref if "RUN" in BY_NUMBER[ref].values() and KIND[ref] not in ("R", "TLV62569")]
-rate = number(r_run or "0") * G08_CI / 3.3          # s/V at the steepest point of the RC edge (its start), with the gate's own 4 pF alone
-slow_ok = all(v.startswith(SCHMITT) for v in on_run) or rate <= G08_RATE_MOST
-p4_open = any("RUN" in o and "ns/V" in o for o in circuit.OPEN)
-print(f"  {'PASS' if slow_ok else 'OPEN' if p4_open else 'FAIL'}  [42 r] RUN is driven through {r_run} (so that the 3.3 V regulator's power-good can hold it low, audit [18]); its edge, with only the "
-      f"may-run gate's own {G08_CI * 1e12:.0f} pF, is {rate * 1e9:.1f} ns/V at its steepest, against the {G08_RATE_MOST * 1e9:.0f} ns/V the SN74LVC1G08 allows (p5); its track adds more. "
-      f"Parts reading RUN: {on_run}. " + ("Each has a Schmitt input." if slow_ok else "NOT A SCHMITT INPUT. A Schmitt buffer at PG breaks [18]'s sum: its low threshold at 1.65 V is 0.35 V at least "
-      "(SN74LVC1G17 p6) and PG gives 0.4 V at most (TLV62569 p4): " + ("OPEN for the owner (circuit.OPEN)" if p4_open else "and it is NOT IN THE OPEN LIST")))
-ok &= slow_ok or p4_open
-r_least = 3.6 / PG_SINK                     # ohm: the smallest R159 that PG can still pull down (TLV62569 p4, 1 mA)
-print(f"        [42 r] a smaller resistor instead: PG's 1 mA sets {r_least:.0f} ohm at least, which with the gate's 4 pF alone is {r_least * G08_CI / 3.3 * 1e9:.1f} ns/V at the steepest; "
-      f"over the 10 % to 90 % swing (2.2 RC over 2.64 V) it is {2.2 * r_least * G08_CI / 2.64 * 1e9:.1f} ns/V before the track. No value meets both by a margin")
+# ---- 42 r. Passive part of the RUN edge, 30 pF allowance including
+# the gate and trace. Verify on the bench including driver and reflections.
+def run_rate(r):
+    return 2.2*number(r)*1.01*30e-12/(.8*3.)
+report(r_run=="100" and run_rate(r_run)<10e-9 and run_rate("10k")>10e-9
+       and reg33.get("PG")!="RUN" and r_between("RUN","GND")=="10k",
+       f"[42 r] 100 ohm into 30 pF, passive 10 to 90 percent rate {run_rate('100')*1e9:.2f} ns/V, "
+       "gate limit 10 ns/V (SCES217AA p5). Reject the former 10k path. Probe the complete edge including driver")
 
 # ---- 42 s (lesson 19's re-check): the encoder's 5 V at the switch's current limit, over temperature
 CRL_OHM = 0.27 * 1.01 * (1 + 200e-6 * 100)       # ohm: 1 %, 200 ppm/C over 100 C (Bourns CRL p1)

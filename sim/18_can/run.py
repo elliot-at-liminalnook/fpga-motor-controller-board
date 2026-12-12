@@ -29,7 +29,7 @@ Documents (PDF pages; files in docs/datasheets, logged in board/datasheet-log.md
   ISO = TI ISO776x, SLLSER1H    CAN = TI TCAN1044A-Q1, SLLSFJ3D    ESD = TI ESD2CAN24-Q1    BAS = onsemi BAS16LT1/D
   G14 = TI SN74LVC1G14, SCES218AA    NOR = TI SN74LVC1G02, SCES213Y    GW = Gowin DS1103 (GW5A data sheet)
   G08 = TI SN74LVC1G08, SCES217AA (the may-run gate RUN feeds; also the old circuit's AND gate)
-  BK3 = TI TLV62569, SLVSDG1C (its PG pin is on RUN)    for the circuit as it was:  ZEN = onsemi BZX84C
+  BK3 = TI TLV62569, SLVSDG1C (PG is now on the independent supply interlock)    for the circuit as it was:  ZEN = onsemi BZX84C
 
 THE MODELS:
   The CAN driver. TI gives no open model. The datasheet promises (CAN p6) at least 1.5 V between the wires into
@@ -286,18 +286,14 @@ print("3. The stop line: RUN = NOR(the stop line upside down through the isolato
 INV, NORG, CLAMP = nets_of("stop line, far-side Schmitt inverter"), nets_of("run only if the stop line and the far side both say so (NOR)"), nets_of("stop line clamp to the far side's 5 V")
 assert {"STOP_F", "STOP_ISO", "FAR_LOST", "GND_F"} <= set(ISO_NETS.values()) and "RUN_F" not in ISO_NETS.values(), "the stop line is not drawn as this lesson models it"
 assert {"RUN_F", "STOP_F", "+5V_F", "GND_F"} <= set(INV.values()) and set(NORG.values()) == {"STOP_ISO", "FAR_LOST", "RUN_NOR", "+3V3", "GND"}, "the stop line's gates are not drawn as this lesson models them"
-# SINCE THE AUDIT OF 2026-12-10 (finding 18) the NOR gate's output is RUN_NOR and reaches RUN through a resistor, so that
-# the 3.3 V regulator's power-good pin (PG, an open drain) can hold RUN low while that rail is not good. The model has
-# that resistor (read from circuit.py) and RUN's capacitance, and every stop-line line below measures RUN itself, at the
-# may-run AND gate's input levels. With the 3.3 V rail good PG has let go. NOT SIMULATED: the power-good path
-# itself (board/dual/check.py part 13, [18], works it by hand).
+# RUN is now independent of supply sensing. R_RUN damps the line,
+# a pull-down makes an open default low. See sim/27 for PG.
 R_RUN = next(value_of(value) for _, _, lib, value, _, nets, _, _ in circuit.PARTS if lib == "Device:R" and set(nets.values()) == {"RUN_NOR", "RUN"})
 ON_RUN = sorted(value for *_, value, _, nets, _, _ in circuit.PARTS if "RUN" in nets.values())
-assert ON_RUN == ["10k", "SN74LVC1G08DBVR", "TLV62569PDDCR"], f"RUN carries other parts than this lesson models: {ON_RUN}"
+assert ON_RUN == ["100", "10k", "SN74LVC1G08DBVR"], f"RUN carries other parts than this lesson models: {ON_RUN}"
 G08_CI = 4e-12                                            # F at 3.3 V, TYPICAL (no maximum given): G08 p6
-C_PG_TRACK = 5e-12                                        # F: ALLOWANCE for PG's drain (BK3 gives no capacitance) and the track
+C_PG_TRACK = 26e-12                                        # F: ALLOWANCE for the track (no PG connection)
 C_RUN = G08_CI + C_PG_TRACK
-PG_LEAK = 0.01e-6                                         # A typical, at 5 V: BK3 (TI TLV62569, SLVSDG1C) p4; no maximum given
 assert set(CLAMP.values()) == {"RUN_F", "+5V_F", None}, "the stop wire's clamp is not drawn as this lesson models it"
 R_FAR = 5.0 / (ISO_ICC + CAN_ICC)                                         # ohm: ALLOWANCE, see the first lines
 C_IN = BAS_CAP + G14_CI                                                   # F on RUN_F: the diode and the inverter's input
@@ -346,7 +342,7 @@ def stop(name, supply, plug, wire, uvb, uvc, tend, old=False, v5_wire=None, wire
                  + schmitt("ga", "outb", NOR_HI, NOR_LO) + schmitt("gb", "farlost", NOR_HI, NOR_LO)
                  + delay("nor", "(v(ga) < 0.5 && v(gb) < 0.5) ? 3.3 : 0", "runnor", NOR_TPD)
                  # RUN_NOR -- R_RUN -- RUN, with RUN's capacitance; the gate's output taken as stiff against R_RUN
-                 + f"Bnorout norout 0 V = v(runnor)\nRrun norout run {R_RUN}\nCrun run 0 {C_RUN} ic=0\n")
+                 + f"Bnorout norout 0 V = v(runnor)\nRrun norout run {R_RUN}\nRdown run 0 10k\nCrun run 0 {C_RUN} ic=0\n")
     return simulate(name, body, ["v(v5f)", "v(runf)", "v(outb)", "v(farlost)", "v(run)"] + ([] if old else ["v(runnor)"]), tend, step or (2e-7 if tend > 2e-3 else 2e-9))
 
 
@@ -370,18 +366,32 @@ report(got == want, f"the four cases, simulated, RUN read at the may-run gate ({
 
 # the stop wire driven low, far side still powered
 T0 = 20e-6
-t_gates = G14_TPD5 + T_ISO_MAX + NOR_TPD
+# delay() defines the 50% time. With 100 ohm in RUN rather than
+# 10k, using all three half-way times in the hand estimate misses the
+# 10% test. Account for the actual switching threshold at each input.
+t_inv = -G14_TPD5 / LN2 * math.log(1 - ISO_HI)
+t_iso = -T_ISO_MAX / LN2 * math.log(1 - NOR_HI/3.3)
+t_gates = t_inv + t_iso
 wire_open = stop("wire", [(0, 5)], [(0, 1)], [(0, 1), (T0, 1), (T0 + 1e-10, 0)], 2.0, 2.0, 22e-6, step=2e-10)
-t_run_rc = R_RUN * C_RUN * math.log(3.3 / G08_LO)          # RUN_NOR to RUN: the resistor charging RUN's capacitance down to the AND gate's low level
-note(f"RUN_NOR to RUN: {R_RUN / 1e3:g}k (circuit.py) into the may-run gate's {G08_CI * 1e12:.0f} pF (typical, G08 p6) and {C_PG_TRACK * 1e12:.0f} pF for the PG pin and the track (ALLOWANCE: BK3 gives "
-     f"PG no capacitance), down to the gate's {G08_LO} V (G08 p5): {R_RUN / 1e3:g}k x {C_RUN * 1e12:.0f} pF x ln(3.3 / {G08_LO}) = {t_run_rc * 1e9:.0f} ns more, in both lines below. PG's leakage, "
-     f"{PG_LEAK * 1e6:.2f} uA typical (BK3 p4), drops {PG_LEAK * R_RUN * 1e3:.1f} mV across it")
+# Exact step response of two buffered stages, the NOR's falling edge
+# followed by the run resistor, bias and receiver load. Solve V(t)=VIL.
+t1, t2 = NOR_TPD / LN2, C_RUN/(1/R_RUN+1/10000)
+u0 = 3.3*10000/(10000+R_RUN)
+start, end = 0., 20*max(t1,t2)
+for _ in range(40):
+    t_run_rc=(start+end)/2
+    u = u0*(t1*math.exp(-t_run_rc/t1)-t2*math.exp(-t_run_rc/t2))/(t1-t2)
+    if u>G08_LO:
+        start=t_run_rc
+    else:
+        end=t_run_rc
+note(f"RUN_NOR to RUN via {R_RUN} ohm, 10k pull-down, {C_RUN*1e12:.0f} pF assumed. Time to logic low {t_run_rc*1e9:.2f} ns")
 t_low = first(wire_open, "run", G08_LO, after=T0, falling=True) - T0
 t_low_nor = first(wire_open, "runnor", 1.65, after=T0, falling=True) - T0
 t_low_hand = R_SER * C_IN * math.log(1 / G14F_LO) + t_gates + t_run_rc
 report(close(t_low, t_low_hand, 0.1), f"stop wire DRIVEN low: the wire's end at the inverter falls through {R_SER / 1e3:g}k with the diode's {BAS_CAP * 1e12:.0f} pF (BAS p2) and the inverter's "
-       f"{G14_CI * 1e12:.1f} pF (G14 p7), and reads low at {G14F_LO:.2f} of the supply; then the inverter's {G14_TPD5 * 1e9:.1f} ns, the isolator's {T_ISO_MAX * 1e9:.1f} ns and the NOR gate's "
-       f"{NOR_TPD * 1e9:.1f} ns, then RUN_NOR to RUN {t_run_rc * 1e9:.0f} ns: by hand {t_low_hand * 1e9:.0f} ns; simulated RUN is under {G08_LO} V {t_low * 1e9:.0f} ns later (within 10 %; "
+       f"{G14_CI * 1e12:.1f} pF (G14 p7), and reads low at {G14F_LO:.2f} of the supply; then {t_inv*1e9:.1f} ns to the isolator threshold, {t_iso*1e9:.1f} ns to the NOR input threshold, "
+       f"NOR and RUN load together {t_run_rc * 1e9:.0f} ns: by hand {t_low_hand * 1e9:.0f} ns; simulated RUN is under {G08_LO} V {t_low * 1e9:.0f} ns later (within 10 %; "
        f"RUN_NOR itself is half way down at {t_low_nor * 1e9:.0f} ns). The tracks' own capacitance on the stop wire is not in it")
 
 # the cable pulled out while running: every corner of the isolator's "undetermined" band

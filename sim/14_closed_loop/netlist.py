@@ -72,7 +72,8 @@ RIG = {
 }
 # Groups of circuit.PARTS that are left out whole, and what stands in for each. A part in one of these groups is NOT
 # simulated, whatever it is: say so wherever a result of this simulation is quoted for one of them.
-OUTSIDE = {"can": "CAN and the stop line, with their isolator (the rig drives RUN and the FPGA's CAN pin)",
+OUTSIDE = {"brake": "clamps open for worst-case tests, switching model in sim/25",
+           "can": "CAN and the stop line, with their isolator (the rig drives RUN and the FPGA's CAN pin)",
            **{f"encoder{n}": "the encoder ports and their supply (the rig drives the FPGA's encoder pins)" for n in circuit.CHANNELS},
            "supply": "the supplies (the rig has an ideal 3.3 V source)",
            "socket": "the module's socket (the FPGA design is joined to the board's nets directly, whatever pin each is on)"}
@@ -118,6 +119,8 @@ def build():
     digital -= {None, "GND", "+3V3"}
     out, left_out = [], {"decoupling on an ideal rail": 0, "the gate driver's own supplies": 0, "a pull resistor on a driven logic net": 0,
                          **{f"a block the rig stands in for: {what}": 0 for what in sorted(set(OUTSIDE.values()))}}
+    left_out["supervised supply assumed valid unless rig injects rail fault"] = 0
+    left_out["local resistor on switch driven digitally, sim/26"] = 0
     ceramics, bulk, watchdog_rc = [], 0, {}
     rail = {"+3V3"}
 
@@ -142,7 +145,11 @@ def build():
 
     for group, ref, lib_id, val, fp, nets, ds, note in circuit.PARTS:
         k, pins = kind[ref], by_name[ref]
-        if group in OUTSIDE:
+        if group=="monitor" and k!="SN74LVC1G08":
+            left_out["supervised supply assumed valid unless rig injects rail fault"] += 1
+        elif note.startswith("gate discharge "):
+            left_out["local resistor on switch driven digitally, sim/26"] += 1
+        elif group in OUTSIDE:
             left_out[f"a block the rig stands in for: {OUTSIDE[group]}"] += 1
         elif k in ("R", "C"):
             a, b = nets["1"], nets["2"]
@@ -152,7 +159,7 @@ def build():
                 watchdog_rc[k] = value(val)
             elif k == "R" and ({a, b} & digital):
                 left_out["a pull resistor on a driven logic net"] += 1
-            elif k == "C" and {a, b} == {"+3V3", "GND"}:
+            elif k == "C" and ({a, b} == {"+3V3", "GND"} or ({a,b}=={"+12V","GND"} and note=="CIN")):
                 left_out["decoupling on an ideal rail"] += 1
             elif k == "C" and {a, b} == {"VBUS", "GND"}:
                 ceramics.append(value(val))

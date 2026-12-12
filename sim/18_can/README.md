@@ -71,12 +71,10 @@ line the script prints.
   chip's own loop-back, and printed 15 ns.)
 - **Stop line, steady.** Only "far side powered and wire high" runs,
   with RUN read at the may-run AND gate's levels (2.0 V and 0.8 V).
-- **Stop line, wire driven low:** RUN is under 0.8 V 0.24 µs later
-  (0.23 µs by hand). 0.13 µs of that is the 10 kΩ from the NOR gate's
-  output, `RUN_NOR`, into RUN's 9 pF. The rest is the gates; the NOR
-  gate's own output is half way down at 0.11 µs.
-- **Stop line, cable pulled out:** RUN is under 0.8 V 0.32 µs later
-  (0.31 µs by hand), and stays low at every corner of the isolator's
+- **Stop line, wire driven low:** RUN is under 0.8 V 0.120 µs later
+  (0.119 µs by hand). The NOR output crosses halfway at 0.112 µs.
+- **Stop line, cable pulled out:** RUN is under 0.8 V 0.195 µs later
+  (0.194 µs by hand), and stays low at every corner of the isolator's
   undetermined band.
 - **Cable's 5 V rising slowly, stop wire low:** RUN is never high.
 - **Cable's 5 V wire broken, stop wire still held high:** the stop wire
@@ -159,19 +157,18 @@ and the 24 V wrong plug.
 - More than 24 V on the stop wire.
 - The diode's leakage, and the tracks' capacitance on the stop wire, are
   in the hand sums only.
-- RUN's capacitance is the AND gate's 4 pF (SN74LVC1G08 p6, a typical
-  figure: no maximum is given) and an **allowance** of 5 pF for the
-  TLV62569's PG pin and the track. TI gives PG no capacitance. More than that makes RUN slower: each 1 pF
-  adds 14 ns.
-- The power-good path itself: PG holding RUN low while the 3.3 V rail
-  is not good. `board/dual/check.py` part 13 works it by hand.
+- RUN's 30 pF model includes the AND gate's 4 pF typical (SN74LVC1G08
+  p6) and 26 pF allowed for wiring. A 100 Ω series resistor feeds RUN
+  with a 10 kΩ pull-down. Measure the complete path to bridge shutdown
+  under load. This test ends at RUN.
+- Power good now goes through [separate rail supervision](../../board/dual/RAILS.md).
 - The pin RC's single switching level: the FPGA switches somewhere
   between 0.8 V and 2.0 V, and each 2 Mbit/s case takes the level that
   is worse for it.
 - A partner with another driver chip: its tBIT(BUS) is its own.
 - What happens at the other end of the cable.
 
-## Changed on 2026-12-10, after the audit
+## Historical results for the superseded 2026-12-10 circuit
 
 The NOR gate's output is now the net `RUN_NOR`, and reaches `RUN` through 10 kΩ so that the 3.3 V regulator's
 power-good pin can hold `RUN` low.

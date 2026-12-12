@@ -108,11 +108,11 @@ MM, mm = pcbnew.FromMM, pcbnew.ToMM
 STACK = {"F.Cu": 70e-6, "In1.Cu": 35e-6, "In2.Cu": 35e-6, "B.Cu": 70e-6}      # m of copper
 
 # ------------------------------------------------------------------ the floor plan
-LEFT = 26.0                         # the left strip: supplies above the band, CAN below it
+LEFT = 41.0                         # the left strip: supplies above the band, CAN below it
 TILE_W = 70.0                       # one channel's tile
 SEAM = 36.0                         # between the tiles: battery entry, module
 RIGHT = 83.0
-BRAKE_X = 205.0                         # the right strip: mounting holes only
+BRAKE_X = 220.0                         # the right strip: mounting holes only
 TILE_X = {1: LEFT, 2: LEFT + TILE_W + SEAM}
 TILE_PITCH = TILE_W + SEAM
 SEAM_X = LEFT + TILE_W              # the seam's left edge
@@ -153,7 +153,7 @@ PLANES = ["GND", "GND_F", "VBUS", "+3V3", "+5V_F"]
 # channel board's, read with each channel's prefix (M1_, M2_) taken off.
 HV_NETS = ["VBUS", "DUMP_SW_?", "DUMP_MID_?", "PH_?", "MOT_?", "GH_?", "SNS_?_?", "VCP", "CPH", "CPL", "VBUS_SENSE_MID", "OV_SENSE_MID", "SENS_MID_?", "BK12_SW", "BK12_BST", "BK12_RA"]
 DRIVER_LOCAL = ["GND", "GND_F", "GL_?", "VGLS", "DVDD", "BUCK_VCC", "unconnected-*", "BK12_RON", "BK12_FB"]
-SAFETY_NETS = ["INH_?", "INL_?", "DRV_INH_?", "DRV_INL_?", "EN", "EN_REQ", "FPGA_EN", "RUN", "RUN_*", "FAR_*", "SYS_OK", "WDT_*", "TRIP", "TRIP_*",
+SAFETY_NETS = ["INH_?", "INL_?", "DRV_INH_?", "DRV_INL_?", "EN", "EN_REQ", "FPGA_EN", "RUN", "RUN_*", "FAR_*", "SYS_OK", "STOP_*", "PWM_OK", "PG33", "RAIL_*", "MON*", "WDT_*", "TRIP", "TRIP_*",
                "OC", "OC_*", "OV_*", "nFAULT", "CURR_?"]
 FAR_NETS = ("+5V_F", "GND_F", "CANH", "CANL", "CAN_TERM")       # the CAN cable's side, with every net ending in _F and RUN_F_IN
 
@@ -432,6 +432,7 @@ class Dual(chan.Layout):
             self.place_tile(n)
         self.place_seam()
         self.place_supplies()
+        self.place_monitors()
         self.place_can()
         self.place_brake()
         # Bare copper alignment marks. No paste or placement entry. Keep a
@@ -691,6 +692,16 @@ class Dual(chan.Layout):
         under = self.pack_in(large, 0.8, 20.8, 7.7, 35.3, "the 12 V regulator's output capacitors", gap=0.3)
         self.pack_in(self.group("supply"), 0.8, under + 0.3, 7.7, 35.3, "supply parts with no place written for them", gap=0.3)
 
+    def place_monitors(self):
+        def place(prefixes, x, y, xmax, ymax, title):
+            parts = [r for r in self.group("monitor") if self.notes[r][1].startswith(prefixes)]
+            self.pack_in(self.chips_first(parts),x,y,xmax,ymax,title,gap=.38)
+        for rail,y in [("33",1.5),("5",13.),("12",25.)]:
+            place("supervisor "+rail,23.,y,38.,y+10.8,"voltage window "+rail)
+        place(("PG isolation","rail good","rail Schmitt"),23.,36.,38.,46.5,"rail signal")
+        place("open isolator",19.,69.,24.,78.5,"isolation pulls")
+        place(("independent rail","rail gate","open wire"),SEAM_X+22.,69.,SEAM_X+35.,82.,"system supervisor")
+
     def place_can(self):
         """CAN and the stop line, in the left strip under the band. The isolator stands astride the gap, its battery side
         up. Below the gap is the CAN cable's side, with the two connectors on the left edge. KEPT LOOSE: a gate, a
@@ -741,7 +752,18 @@ class Dual(chan.Layout):
         add_zone(b, "+3V3", ["In2.Cu"], near, priority=0, clearance=PLANE_GAP)
         add_zone(b, "VBUS", ["In2.Cu"], self.vbus_plane(), priority=1, clearance=HV_GAP)
         # ---- the band on the front, from the left strip (the 12 V regulator's input) to tile 2's last column and bulk capacitor
-        add_zone(b, "VBUS", ["F.Cu"], rectangle(9.0, BAND[0], W - 1, BAND[1]), priority=2, clearance=HV_GAP)
+        # Wrap the band around the brake control, leaving a route between
+        # the driver and the comparator. Both limbs overlap the B.Cu feed
+        # to a lug. Stitch each limb to both the feed and the inner bus.
+        x, y0, y1 = BRAKE_X, *BAND
+        band = [(9.,y0), (x+18.,y0), (x+18.,73.), (x+60.,73.),
+                (x+60.,y0), (W-1.,y0), (W-1.,89.), (x+2.,89.),
+                (x+2.,y1), (9.,y1)]
+        add_zone(b,"VBUS",["F.Cu"],band,priority=2,clearance=HV_GAP)
+        for col in (10,68):
+            for dx in (-5., -3., -1., 1., 3., 4.):
+                for y in (52.,55.,58.,61.,64.):
+                    self.field_via("VBUS",x+col+dx,y)
         for n in circuit.CHANNELS:
             self.tile_copper(n)
             self.driver_copper(n)
@@ -928,6 +950,14 @@ class Dual(chan.Layout):
             net = self.parts[ref]["pads"][str(pad)]
             self.track(net, [self.pad_xy(ref, str(pad)), at(x, y)], 0.3)
             self.via(net, *at(x, y))
+
+        # Pins 5 and 7 of the enable AND pair are one short local
+        # feedback connection. Leave pin 6 open on the outside for SYS_OK.
+        logic = self.r(f"trip{n}", f"enable gates, motor {n}")
+        u,v = self.pad_xy(logic,"5")
+        u2,v2 = self.pad_xy(logic,"7")
+        assert abs(u-u2)<.001 and abs(v-v2-1.3)<.001
+        self.track(f"M{n}_EN_REQ",[(u,v),(u-1.,v),(u-1.,v2),(u2,v2)],.2)
 
         # Alternate the distances to the first filled via. The nearest
         # via clears the neighbouring 0.24 mm pad. Spacing 0.5 mm in

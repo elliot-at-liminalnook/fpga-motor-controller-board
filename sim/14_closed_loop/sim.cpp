@@ -526,6 +526,8 @@ int main(int argc, char** argv) {
     Vdual_top* top = new Vdual_top;
     int run_net = b.dnet("RUN"), sys_ok = b.dnet("SYS_OK");
     top->hold = 0;
+    int rail_ok = b.dnet("RAIL_OK");
+    b.d[rail_ok] = 1;
     b.d[run_net] = 1;
     const char* ph = "ABC";
     std::array<std::array<int, 6>, 2> in_net; std::array<int, 2> en_net, sclk, csadc, mosi, csdrv, treset, miso, miso2, trip, nfault, tripok, enable;
@@ -560,7 +562,8 @@ int main(int argc, char** argv) {
         double t = n * H;
         while (ei < events.size() && events[ei].at <= n) {
             const Event& e = events[ei++]; int ch = e.key.back() - '1'; std::string k = e.key.substr(0, e.key.size() - 1);
-            if (e.key == "run") b.d[run_net] = e.value != 0;
+            if (e.key == "rail_ok") b.d[rail_ok] = e.value != 0;
+            else if (e.key == "run") b.d[run_net] = e.value != 0;
             else if (e.key == "battery") { for (auto& s : b.s.src) if (s.a == b.s.node("BATT")) s.v = e.value; }       // the battery's voltage changes (lesson 22 raises it to find the over-voltage trip)
             else if (e.key == "freeze") { frozen = e.value == 1; armed = e.value == 2; }   // 2: stop at the next clock on which channel 1's three high switches are not all alike                 // the FPGA's clock stops: its pins stay as they are
             else if (k == "load") b.motor[ch].load = e.value; else if (k == "short") b.s.sw[b.motor[ch].fault].on = e.value != 0;

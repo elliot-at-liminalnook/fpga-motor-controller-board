@@ -686,7 +686,7 @@ B["stage4pins"] = table(["Pins", "While the FPGA loads (and with the module blan
     ["CS_ADC, CS_DRV of each channel", "high: the board's pull-ups and the FPGA's agree", "not driven: the pull-ups hold them high", "CS_ADC pulses; CS_DRV " + ("pulses after each enable" if DRV_WRITTEN else "stays high (nothing is written to the drivers)")],
     ["CAN_TX", "open: the isolator reads it as high, \"bus left alone\"", "not driven: the same", "CAN frames"],
     [f"DONE (at its pull-up, {ref(r_on('MOD_3V3', 'MOD_DONE'))})", "low", "high (Gowin UG987, pin table: high once the FPGA is configured)", "high"],
-    ["RUN, SYS_OK, ENABLE", "SYS_OK low: no kicks, so the watchdog's output is low", "low", f"SYS_OK follows RUN once the kicks arrive; ENABLE only on a run command"],
+    ["RUN, SYS_OK, ENABLE", "SYS_OK low: no kicks, so the watchdog's output is low", "low", f"With RAIL_OK high and kicks present, SYS_OK follows RUN. ENABLE requires a run command"],
 ])
 B["stage4"] = table(["#", "Measure", "Expect", "Source"], [
     ["4.0", "the file to load", f"Run `python3 fpga/dual/build.py`, check the resulting file and hash. The earlier build in the README was {FS_BYTES:,.0f} bytes. Size changes with RTL and routing.", "`fpga/dual/README.md`"],

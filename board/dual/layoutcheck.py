@@ -246,9 +246,37 @@ for lug, net in [(plus, "VBUS"), (minus, "GND")] + brake_lugs:
            all(p.GetNetname()==net and p.GetDrillSize().x==pcbnew.FromMM(1.85) and p.GetSize().x==pcbnew.FromMM(3.2) for p in pads)
            and len(stencil)==9 and {loc(p) for p in stencil}==expected and all(p.GetSize().x==pcbnew.FromMM(3.1) for p in stencil),
            f"{net} 74650195, 3x3 holes at 4.435 mm pitch, 1.85 drill, 3.2 land, 3.1 paste (Würth p1)")
+# The signal router treats outer power zone outlines as solid. A
+# clean refill DRC alone missed the comparator pins inside the band.
+def trapped_control_pads(allow):
+    return {f.GetReference() for f in board.GetFootprints() for pin in f.Pads()
+            if pin.GetNetname().startswith(("DUMP_IN_","DUMP_MID_","DUMP_REF","DUMP_EN"))
+            and any(zone.Outline().Contains(pin.GetPosition()) for zone in allow)}
+
+
+front_bus = [z for z in board.Zones() if z.IsOnLayer(pcbnew.F_Cu) and z.GetNetname()=="VBUS"]
+blocked = trapped_control_pads(front_bus)
+report(not blocked and bool(front_bus), f"brake control pads inside a fixed front battery pour: {sorted(blocked)}")
+# Restore the original straight band on an isolated test outline.
+sample=pcbnew.ZONE(board)
+sample.Outline().NewOutline()
+for x,y in ((9.,49.95),(L.W-1.,49.95),(L.W-1.,67.3),(9.,67.3)):
+    sample.Outline().Append(pcbnew.FromMM(x),pcbnew.FromMM(y))
+report(len(trapped_control_pads([sample]))>=8,"a straight battery band blocks both comparator dividers")
+
 # Electrical braking is a pulse load. Screen the steady copper first,
 # retain the full pulse current in a separate dissipation estimate.
+measured("brake front bus across the controls", 40., "VBUS", ["F.Cu"], "x",
+         L.BRAKE_X+10., L.BRAKE_X+68., 73., 89., hand_width=16.)
 for branch, xo, xs in (("A",10.,28.),("B",68.,50.)):
+    cx = L.BRAKE_X+xo
+    measured(f"brake {branch} front bus to crossbar",40.,"VBUS",["F.Cu"],"y",
+             57.,81.,cx-8.,cx+8.,hand_width=16.)
+    measured(f"brake {branch} rear bus to lug",40.,"VBUS",["B.Cu","In2.Cu"],"y",
+             19.,56.,cx-8.,cx+8.,hand_width=16.)
+    feed = [v for v in VIAS if v.GetNetname()=="VBUS" and v.GetDrillValue()>=pcbnew.FromMM(.30)
+            and abs(mm(v.GetPosition().x)-cx)<6 and 51.<mm(v.GetPosition().y)<65.]
+    report(len(feed)>=30,f"brake {branch} front to back and inner bus, {len(feed)} vias")
     for x,net,axis,end,layers,w in [(L.BRAKE_X+xo, "VBUS", "y", 23., ["F.Cu","B.Cu","In2.Cu"],16.),
                                   (L.BRAKE_X+xs, "DUMP_SW_"+branch, "y", 26., ["F.Cu","B.Cu"],16.)]:
         a=measured(f"brake {branch} terminal {net}",40.,net,layers,axis,16.1,end,x-8,x+8,hand_width=w)
