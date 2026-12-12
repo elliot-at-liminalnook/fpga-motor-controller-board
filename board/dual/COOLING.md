@@ -206,3 +206,37 @@ Redraw the plate and its dielectric underlay using the assembled lead
 and fastener envelopes. The overlap concerns a proposed cooling part.
 It can exist on a board with clean electrical spacing checks. Keep the
 continuous-area results above as an optimistic comparison.
+
+### Reduced contact sensitivity
+
+The [relieved model](fields/README.md#cooling-contacts-on-r) retains
+1,935.5 of 2,592 mm². The following are peak junction estimates in °C
+for both axes at stall, sector 3, 50.4 V, 100 mA sink, 40 °C ambient
+and 0.125 s integration. For the stress sequence start at the steady
+cycle-average temperature for two seconds at 60 A per minute, then
+apply 60 A. These rows intentionally disregard sensor derating.
+
+| Cooler K/W | Grid mm | Continuous 30 A | After 0.25 s | After 0.5 s | After 1 s | After 2 s |
+|---:|---:|---:|---:|---:|---:|---:|
+| 1.00 | 1 | 158.05 | 176.64 | 180.67 | 187.28 | 196.64 |
+| 0.25 | 1 | 114.22 | 130.93 | 134.96 | 141.57 | 150.93 |
+| 0.10 | 1 | 102.14 | 118.32 | 122.36 | 128.96 | 138.32 |
+| 0.10 | 0.5 | 104.10 | 120.42 | 124.53 | 131.32 | 141.11 |
+
+At 0.5 s, the last row rises 2.36 °C relative to the same grid with
+full contact. Only 0.47 °C remains to target, less than the 2.17 °C
+change on mesh refinement. This hot start exceeds the sensor threshold.
+Do not assume it is an allowed command. At that instant the first tile
+probe reads 87.2 °C in the model. At continuous stall its estimate is
+83.6 °C, also above the nominal critical sensor threshold. **The
+continuous stall target may be unavailable even with the strong cooler.**
+Keep the shutdown threshold. Verify sustained torque and independent
+support under load. The 1 mm grid gives 81.1 °C peak junction while
+turning with that cooler. The distinction matters for a stationary joint.
+
+With the earlier sensor-aware preheat search at 60.3 V and 80 mA sink,
+use 1 mm contact cells, 8 s lag and −3 °C bias. At 0.125 s time steps
+the reference interface now gives 121.75 °C for half a second after
+15.625 s preheat and 130.15 °C for one second after 15 s. The candidate
+interface gives 116.52 and 124.51 °C at 0.25 s steps. Treat all of these
+as comparisons pending finer checks and material validation.
