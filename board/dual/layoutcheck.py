@@ -235,7 +235,9 @@ ground2 = measured("ground back from channel 2 to the - pad's ground (GND)", I_C
                    sx + 35.0, L.TILE_X[2] + L.COLUMN_U["A"] - half, 1.0, L.BAND[0] - 1.0)
 # Check the plated holes and recommended paste precisely. The nominal
 # current split is a calculation point, not a guaranteed equal split.
-for lug, net in ((plus, "VBUS"), (minus, "GND")):
+brake_lugs = [(fp_of(REF[("brake", f"brake resistor {b} {pol}")]), net)
+              for b in "AB" for pol,net in (("+", "VBUS"), ("-", "DUMP_SW_"+b))]
+for lug, net in [(plus, "VBUS"), (minus, "GND")] + brake_lugs:
     pads = [p for p in lug.Pads() if p.GetNumber() == "1"]
     stencil = [p for p in lug.Pads() if p.IsOnLayer(pcbnew.F_Paste)]
     loc = lambda p: tuple(round(mm(v), 3) for v in (p.GetPosition()-lug.GetPosition()))
@@ -244,6 +246,26 @@ for lug, net in ((plus, "VBUS"), (minus, "GND")):
            all(p.GetNetname()==net and p.GetDrillSize().x==pcbnew.FromMM(1.85) and p.GetSize().x==pcbnew.FromMM(3.2) for p in pads)
            and len(stencil)==9 and {loc(p) for p in stencil}==expected and all(p.GetSize().x==pcbnew.FromMM(3.1) for p in stencil),
            f"{net} 74650195, 3x3 holes at 4.435 mm pitch, 1.85 drill, 3.2 land, 3.1 paste (Würth p1)")
+# Electrical braking is a pulse load. Screen the steady copper first,
+# retain the full pulse current in a separate dissipation estimate.
+for branch, xo, xs in (("A",10.,28.),("B",68.,50.)):
+    for x,net,axis,end,layers,w in [(L.BRAKE_X+xo, "VBUS", "y", 23., ["F.Cu","B.Cu","In2.Cu"],16.),
+                                  (L.BRAKE_X+xs, "DUMP_SW_"+branch, "y", 26., ["F.Cu","B.Cu"],16.)]:
+        a=measured(f"brake {branch} terminal {net}",40.,net,layers,axis,16.1,end,x-8,x+8,hand_width=w)
+        if a:
+            print(f"        At 76 A transient, estimated loss {a[0]*76**2:.2f} W. Excludes contacts, package leads and current crowding.")
+    q=fp_of(REF[("brake",f"brake {branch} switch")])
+    diode=fp_of(REF[("brake",f"brake {branch} recirculation diode")])
+    fp_nets=lambda f:{p.GetNumber():p.GetNetname() for p in f.Pads() if p.GetNumber()}
+    report(fp_nets(diode)=={"1":"DUMP_SW_"+branch,"2":"VBUS","3":"DUMP_SW_"+branch}
+           and fp_nets(q)=={"1":"DUMP_G_"+branch,"2":"DUMP_SW_"+branch,"3":"GND"},
+           f"brake {branch} recirculation diode and switch orientation")
+    # Through vias carrying the switch source directly to the ground plane.
+    x=L.BRAKE_X+xs
+    vias=[t for t in board.GetTracks() if isinstance(t,pcbnew.PCB_VIA) and t.GetNetname()=="GND"
+          and t.GetDrillValue()==pcbnew.FromMM(.3) and x+.7<mm(t.GetPosition().x)<x+6.6 and 37.<mm(t.GetPosition().y)<43.]
+    report(len(vias)>=24,f"brake {branch} source via group, {len(vias)} x 0.3 mm. At 76 A, {76/max(len(vias),1):.2f} A per via for equal sharing")
+still_open("qualify the brake pulse envelope, voltage at both bridges, unequal resistor load and spreading over the complete return path")
 for n in circuit.CHANNELS:
     for p, u in L.COLUMN_U.items():
         x = L.TILE_X[n] + u
@@ -444,6 +466,12 @@ for (chip, pin), found in sorted(by_pin.items()):
             far_caps.append(f"{cap} {dist:.1f} mm from {chip} pin {pin} ({NOTE[chip][1][:28]})")
 report(pairs and not far_caps, f"{len(pairs)} capacitors paired with {len(by_pin)} supply pins by layout.py's rule: {len(far_caps)} too far (the nearest on each pin within {MAX_DECOUPLING} mm, "
        f"any further one on the same pin within {MAX_SECOND} mm)" + (": " + "; ".join(far_caps) if far_caps else ""))
+# JTAG_TDI on the left socket was walled in by the completed left
+# negotiation. Route all four programming connections in that first pass.
+jtag={"JTAG_TDI","JTAG_TDO","JTAG_TMS","JTAG_TCK"}
+pads_jtag=[p for fp in board.GetFootprints() for p in fp.Pads() if p.GetNetname() in jtag]
+report({p.GetNetname() for p in pads_jtag}==jtag and all(mm(p.GetPosition().x)<=L.MODULE[0] for p in pads_jtag),
+       "all JTAG endpoints in the left routing stage, including the programming header")
 with_cap = {(chip, pin) for _, chip, pin, _ in pairs}
 marked = L.supply_pins()
 bare = sorted(f"{ref} pin {p} on {n}" for g, ref, _, value, _, nets, _, _ in circuit.PARTS if ref.startswith("U") and not value.startswith("DRV8353")

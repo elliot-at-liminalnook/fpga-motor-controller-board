@@ -109,7 +109,8 @@ STACK = {"F.Cu": 70e-6, "In1.Cu": 35e-6, "In2.Cu": 35e-6, "B.Cu": 70e-6}      # 
 LEFT = 26.0                         # the left strip: supplies above the band, CAN below it
 TILE_W = 70.0                       # one channel's tile
 SEAM = 36.0                         # between the tiles: battery entry, module
-RIGHT = 7.0                         # the right strip: mounting holes only
+RIGHT = 83.0
+BRAKE_X = 205.0                         # the right strip: mounting holes only
 TILE_X = {1: LEFT, 2: LEFT + TILE_W + SEAM}
 TILE_PITCH = TILE_W + SEAM
 SEAM_X = LEFT + TILE_W              # the seam's left edge
@@ -141,14 +142,14 @@ GAP_X = (21.0, 24.0)                # nor between these, for y from GAP_Y[0] dow
 # MOUNTING HOLES: M3, 3.2 mm, not plated, copper kept HOLE_KEEP from the centre (the channel board's figures: design
 # decision, no standard read). None in the bottom left corner: that is the CAN cable's side of the isolation gap, and a
 # screw there would join the frame to it. COST: that corner is held by the holes 60 mm away.
-MOUNT_HOLES = [(4.0, 4.0), (4.0, 57.0), (W - 3.5, 4.0), (W - 3.5, 60.0), (W - 3.5, H - 4.0), (SEAM_X + 11.0, 73.0)]
+MOUNT_HOLES = [(4.0, 4.0), (4.0, 57.0), (BRAKE_X + 39, 5.0), (W - 3.5, 60.0), (W - 3.5, H - 4.0), (SEAM_X + 11.0, 73.0)]
 HOLE_KEEP = chan.HOLE_KEEP
 SIGNAL, WIDE, FINE = 0.2, 0.4, 0.15                  # track widths: logic; gate drive and small supplies; the sockets' way out
 PLANE_GAP, HV_GAP = chan.PLANE_GAP, chan.HV_GAP
 PLANES = ["GND", "GND_F", "VBUS", "+3V3", "+5V_F"]
 # Battery voltage and what rides on it keeps HV_GAP (0.6 mm) from logic: ../decisions.md, 16a. The lists are the
 # channel board's, read with each channel's prefix (M1_, M2_) taken off.
-HV_NETS = ["VBUS", "PH_?", "MOT_?", "GH_?", "SNS_?_?", "VCP", "CPH", "CPL", "VBUS_SENSE_MID", "OV_SENSE_MID", "SENS_MID_?", "BK12_SW", "BK12_BST", "BK12_RA"]
+HV_NETS = ["VBUS", "DUMP_SW_?", "DUMP_MID_?", "PH_?", "MOT_?", "GH_?", "SNS_?_?", "VCP", "CPH", "CPL", "VBUS_SENSE_MID", "OV_SENSE_MID", "SENS_MID_?", "BK12_SW", "BK12_BST", "BK12_RA"]
 DRIVER_LOCAL = ["GND", "GND_F", "GL_?", "VGLS", "DVDD", "BUCK_VCC", "unconnected-*", "BK12_RON", "BK12_FB"]
 SAFETY_NETS = ["INH_?", "INL_?", "DRV_INH_?", "DRV_INL_?", "EN", "EN_REQ", "FPGA_EN", "RUN", "RUN_*", "FAR_*", "SYS_OK", "WDT_*", "TRIP", "TRIP_*",
                "OC", "OC_*", "OV_*", "nFAULT", "CURR_?"]
@@ -158,7 +159,7 @@ FAR_NETS = ("+5V_F", "GND_F", "CANH", "CANL", "CAN_TERM")       # the CAN cable'
 def is_wide(net):
     """Nets whose track carries current itself: gate drive, the charge pump, and the supplies that have no plane."""
     b = bare(net)
-    return b.startswith(("GH_", "GL_", "VGLS", "VCP", "CP", "BK")) and not b.endswith(("_FB", "_SS", "_RON", "_RA")) \
+    return b.startswith(("GH_", "GL_", "VGLS", "VCP", "CP", "BK", "DUMP_DRV_", "DUMP_G_")) and not b.endswith(("_FB", "_SS", "_RON", "_RA")) \
         or b in ("+12V", "+5V", "MOD_3V3", "DVDD", "+5V_ENC", "ENC_SW")
 
 
@@ -430,10 +431,11 @@ class Dual(chan.Layout):
         self.place_seam()
         self.place_supplies()
         self.place_can()
+        self.place_brake()
         # Bare copper alignment marks. No paste or placement entry. Keep a
         # clear field around the dots, including where the router can pass.
         cx, cy = MODULE
-        self.marks = [(LEFT + 3, H - 6), (W - 5, 11), (W - 5, H - 12),
+        self.marks = [(LEFT + 3, H - 6), (W - 3.5, 17), (W - 5, H - 12),
                       (cx - 13, cy - 12), (cx + 13, cy + 12)]
         for k, (x, y) in enumerate(self.marks, 1):
             mark = boardlib.add_footprint(self.board, "Fiducial", "Fiducial_1mm_Mask2mm", f"FID{k}",
@@ -447,6 +449,36 @@ class Dual(chan.Layout):
             raise RuntimeError(f"not placed: {sorted(missing)}")
         for x, y in MOUNT_HOLES:
             self.circle(x, y, 3.2)
+
+    def place_brake(self):
+        """Two switched resistor pairs. Use both columns for the large, hot devices
+        and put the gate driver directly between them on the component face."""
+        def position(name, x, y, angle=0):
+            self.put(self.r("brake", "brake " + name), BRAKE_X+x, y, angle)
+        for branch, out, sw, direction in (("A", 10., 28., 1), ("B", 68., 50., -1)):
+            position("resistor "+branch+" +", out, 10)
+            position("resistor "+branch+" -", sw, 10)
+            for x, label in ((out, "+"), (sw, "SW")):
+                self.text("R"+branch+" "+label, BRAKE_X+x, 1.95, 1.0)
+            position(branch+" recirculation diode", out, 25, 90)
+            position(branch+" switch", sw, 33, 90)
+            position(branch+" local bypass", out+direction*6, 39, -90)
+            position(branch+" gate series", sw-2.55+direction*4.05, 44.25, 180 if direction==1 else 0)
+            position(branch+" gate pull down", sw-2.55, 46.0)
+            for k, name in enumerate(("divider 1","divider 2","divider 3","filter")):
+                position(branch+" "+name, 39-direction*10, 57+2.5*k)
+            position(branch+" hysteresis", 39-direction*6., 65.5)
+            position(branch+" pull up", 39-direction*6., 56.)
+        position("gate driver", 36.5, 44, 90)
+        position("comparators", 39, 61)
+        position("2.5 V reference", 39, 69)
+        position("reference bias", 34, 69)
+        position("enable upper", 33, 49)
+        position("enable lower", 33, 51.5)
+        for name in ("gate driver bypass","driver reservoir","comparator bypass"):
+            self.beside_its_chip(self.r("brake","brake "+name))
+        self.text("RA / RB   0.9 OHM EACH", BRAKE_X+39, 77, 1.3)
+        self.text("SW IS LIVE    KEEP ISOLATED", BRAKE_X+39, 80, 1.3)
 
     def place_tile(self, n):
         """One channel. Everything is placed at (TILE_X[n] + u, v), so the two tiles are the same but for that shift."""
@@ -488,7 +520,7 @@ class Dual(chan.Layout):
         self.put(drv, dx, dy, 0)
         for name, (ox, oy, angle) in {
             "CVGLS": (-5.655, -5.25, 180), "CSW, charge pump": (-5.30, -2.38, 90),
-            "CVM1": (-7.35, -1.55, 90), "CVCP": (-5.55, 1.48, 90),
+            "CVM1": (-7.35, -1.55, 90), "CVCP": (-5.968, 1.755, 90),
             "CVM2": (-11.8, -3.5, 0), "CDVDD": (2.65, -7.3, 90),
             "CVCC": (-2.35, -5.7, 90), "CIN": (0.15, -8.0, 90),
             "CVREF": (5.0, 3.025, 270),
@@ -573,7 +605,7 @@ class Dual(chan.Layout):
         system = self.chips_first(self.group("system"))
         self.pack_in(system[:len(system) // 2 + 1], sx + 0.6, BAND[1] + 1.2, sx + 7.0, 81.0, "the watchdog and may-run gate, left of the hole", gap=0.3)
         self.pack_in(system[len(system) // 2 + 1:], sx + 15.0, BAND[1] + 1.2, sx + 21.4, 81.0, "the watchdog and may-run gate, right of the hole", gap=0.3)
-        self.put(self.r("socket", "programming header"), sx + SEAM / 2, H - 3.0, 90)
+        self.put(self.r("socket", "programming header"), sx + 2.0, H - 3.0, 90)
         self.pack_in(self.group("socket"), sx + 6.6, MODULE[1] + MODULE_SIZE[1] / 2 + 2.6, sx + SEAM - 6.6, H - 5.3, "the socket's small parts", gap=0.3)
 
     def module_marks(self, j1, j2):
@@ -705,11 +737,12 @@ class Dual(chan.Layout):
         add_zone(b, "+3V3", ["In2.Cu"], near, priority=0, clearance=PLANE_GAP)
         add_zone(b, "VBUS", ["In2.Cu"], self.vbus_plane(), priority=1, clearance=HV_GAP)
         # ---- the band on the front, from the left strip (the 12 V regulator's input) to tile 2's last column and bulk capacitor
-        add_zone(b, "VBUS", ["F.Cu"], rectangle(9.0, BAND[0], TILE_X[2] + 67.0, BAND[1]), priority=2, clearance=HV_GAP)
+        add_zone(b, "VBUS", ["F.Cu"], rectangle(9.0, BAND[0], W - 1, BAND[1]), priority=2, clearance=HV_GAP)
         for n in circuit.CHANNELS:
             self.tile_copper(n)
             self.driver_copper(n)
         self.entry_copper()
+        self.brake_copper()
         for hx, hy in MOUNT_HOLES:
             k = HOLE_KEEP / math.cos(math.pi / 8)
             self.keep_out([(hx + k * math.cos(math.pi / 8 + i * math.pi / 4), hy + k * math.sin(math.pi / 8 + i * math.pi / 4)) for i in range(8)], "mounting hole")
@@ -725,7 +758,7 @@ class Dual(chan.Layout):
                     (x0 + 77.0 + du, 29.0 + dv), (x0 + 70.0 + du, 29.0 + dv), (x0 + 70.0 + du, 36.0 + dv), (x0 + 58.0 + du, 36.0 + dv), (x0 + 58.0 + du, 47.0)]
         top = 47.0
         return ([(9.0, top), (TILE_X[1] + 0.5, top)] + upper(TILE_X[1]) + [(SEAM_X + 1.0, top), (SEAM_X + 1.0, 19.9), (TILE_X[2] + 0.5, 19.9)]
-                + upper(TILE_X[2]) + [(TILE_X[2] + TILE_W, top), (TILE_X[2] + TILE_W, VBUS_PLANE_BOTTOM), (9.0, VBUS_PLANE_BOTTOM)])
+                + upper(TILE_X[2]) + [(BRAKE_X, top), (BRAKE_X, 1.0), (W-1., 1.0), (W-1., VBUS_PLANE_BOTTOM), (9.0, VBUS_PLANE_BOTTOM)])
 
     @staticmethod
     def plane_reaches(net, x, y):
@@ -785,6 +818,53 @@ class Dual(chan.Layout):
                     self.via(pad.GetNetname(), px + dx, py + dy)
                     self.track(pad.GetNetname(), [(px + dx, py + dy), (px, py + dy)], width=0.6)
 
+    def brake_copper(self):
+        """Wide rails both faces with the brake drain as an isolated thermal island.
+        Gate and recirculation source of the upper device both join that island."""
+        def zone(net, x0, y0, x1, y1, layers=("F.Cu","B.Cu"), priority=4):
+            add_zone(self.board, net, list(layers), rectangle(BRAKE_X+x0,y0,BRAKE_X+x1,y1),
+                     priority=priority, clearance=0.6 if net!="GND" else 0.2)
+        driver=self.r("brake","brake gate driver")
+        # Short bypass to VDD and the inner return. Both gate traces are fixed
+        # so later signal negotiation cannot take them around the power stage.
+        close=self.r("brake","brake gate driver bypass")
+        res=self.r("brake","brake driver reservoir")
+        self.track("+12V",[self.pad_xy(driver,"6"),self.pad_xy(close,"1"),self.pad_xy(res,"1")],.55)
+        for cap in (close,res):
+            self.via("GND", *self.pad_xy(cap,"2"))
+        self.via("GND", *self.pad_xy(driver,"3"))
+        for branch, out, sw in (("A",10.,28.),("B",68.,50.)):
+            drain = "DUMP_SW_"+branch
+            zone("VBUS", out-8., 1.5, out+8., 28.)
+            # A second path in parallel with the In2 plane from band to lug.
+            zone("VBUS",out-8.,27.,out+8.,66.,layers=("B.Cu",),priority=3)
+            zone(drain,sw-8.,1.5,sw+8.,36.3)
+            zone(drain,min(sw,out)-5.5,28.25,max(sw,out)+5.5,36.3,layers=("F.Cu",),priority=5)
+            zone("GND",sw+.7,36.8,sw+6.6,45.,priority=5)
+            for name in ("switch","recirculation diode"):
+                self.thermal_vias_filled(self.r("brake",f"brake {branch} {name}"))
+            for xi in range(5):
+                for yi in range(6):
+                    self.field_via("GND",BRAKE_X+sw+1.25+xi,37.4+yi)
+            cap = self.r("brake",f"brake {branch} local bypass")
+            for pin,net in [("1","VBUS"),("2","GND")]:
+                x,y=self.pad_xy(cap,pin)
+                for d in (-.85,.85):
+                    self.via(net,x+d,y)
+            # Route the low impedance gate path explicitly, keeping the cable
+            # node separate from both the gate and the source at all times.
+            q=self.r("brake",f"brake {branch} switch")
+            r=self.r("brake",f"brake {branch} gate series")
+            pd=self.r("brake",f"brake {branch} gate pull down")
+            x,y=self.pad_xy(q,"1")
+            g0,h0=self.pad_xy(driver,"7" if branch=="A" else "5")
+            g1,h1=self.pad_xy(r,"1")
+            self.track("DUMP_DRV_"+branch,[(g0,h0),(g0,42.95),
+                                        (g0+(1 if g1>g0 else -1)*(h1-42.95),h1),(g1,h1)],.5)
+            gate="DUMP_G_"+branch
+            self.track(gate,[(x,y),(x,44.25),self.pad_xy(r,"2")],.5)
+            self.track(gate,[(x,44.25),self.pad_xy(pd,"1")],.35)
+
     def entry_copper(self):
         """Battery input downstream of the pack fuse and disconnect.
         Three copper paths in parallel, all tied by the terminal's nine
@@ -833,20 +913,22 @@ class Dual(chan.Layout):
             self.track(net, [self.pad_xy(ref, str(pad)), at(x, y)], 0.3)
             self.via(net, *at(x, y))
 
-        # The two pins trapped in the first trial get their own short
-        # escape on the front. The rest of each net starts from the via.
-        for pin, corners in ((8, [(-4.08, 0.75), (-4.08, 3.4)]),
-                             (39, [(1.75, -4.02), (2.25, -4.52)])):
+        # Alternate the distances to the first filled via. The nearest
+        # via clears the neighbouring 0.24 mm pad. Spacing 0.5 mm in
+        # one direction and at least 0.60 in the other leaves >0.58 mm
+        # between the 0.20 mm drills. The back layer has no bypass parts.
+        for pin, coord in {8:(-4.,.75), 9:(-4.62,1.25), 10:(-4.,1.75),
+                           37:(2.75,-4.05),38:(2.25,-4.7),39:(1.75,-4.05),
+                           31:(4.05,-.25),32:(4.7,-.75),33:(4.05,-1.25)}.items():
             net = self.parts[chip]["pads"][str(pin)]
-            pts = [at(*c) for c in corners]
-            self.track(net, [self.pad_xy(chip, str(pin)), *pts], 0.2)
-            self.via(net, *pts[-1])
+            self.track(net,[self.pad_xy(chip,str(pin)),at(*coord)],.2)
+            self.via(net,*at(*coord),size=.4,drill=.2)
         link(2, "CVGLS", 1, (-3.8, -2.25), (-4.03, -2.48), (-4.03, -4.4))
         link(3, "CSW, charge pump", 2, (-3.985, -1.75), (-4.48, -2.245), (-4.48, -2.51))
         link(4, "CSW, charge pump", 1, (-4.12, -1.25), (-4.37, -1.5))
         link(5, "CVM1", 1, (-4.23, -0.6))
-        link(6, "CVCP", 2, (-5.55, -0.25))
-        link(7, "CVCP", 1, (-4.4, 0.25), (-4.58, 0.43), (-4.58, 1.285))
+        link(6, "CVCP", 2, (-5.968, -0.25))
+        link(7, "CVCP", 1, (-4.51, 0.25), (-5.16, 0.9), (-5.16, 1.722))
         link(26, "CVREF", 1)
         link(40, "CDVDD", 1, (1.25, -5.125))
         link(43, "CIN", 1, (-0.25, -4.45), (0.15, -4.85))
@@ -928,7 +1010,7 @@ class Dual(chan.Layout):
         try:
             netkinds.kind = lambda net: kind(bare(net))
             netkinds.PAIRS = [("CANH", "CANL")]
-            neg.mark_noise(netkinds.NOISY + ["M?_" + q for q in netkinds.NOISY] + ["BK*_SW", "BK*_BST"], inductors)
+            neg.mark_noise(netkinds.NOISY + ["M?_" + q for q in netkinds.NOISY] + ["BK*_SW", "BK*_BST", "DUMP_SW_?", "DUMP_G_?"], inductors)
             self.kinds_told = netkinds.apply(neg, [n for n in nets if n not in high and n not in local and n not in PLANES], protected=neg.protect)
         finally:
             netkinds.kind, netkinds.PAIRS = kind, pairs

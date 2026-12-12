@@ -935,7 +935,25 @@ def bypass_escape(gap):
                 why="a 0.5 mm driver pin row with bypass copper " + ("clear of the exit" if gap else "closing its only exit"))
 
 
+def adjacent_driver(gap):
+    """Escaping one driver pin along the row trapped both neighbours.
+    Three ground obstacles behind three adjacent pads and an occupied
+    column in front. A 0.25 mm pad on a 0.5 mm grid leaves a gap of
+    0.25 mm. A 0.2 mm track with clearance needs 0.6 mm. With the
+    column removed the three tracks have straight exits."""
+    row = [(5,4.5),(5,5),(5,5.5)]
+    cover = [(5.5,y) for y in (4.5,5,5.5)]+[(5,4),(5,6)]
+    if not gap:
+        cover += [(4.5,y) for y in (4.5,5,5.5)]
+    return dict(size=(10,10), layers=["F.Cu","B.Cu"], pad=.25,
+                nets={**{n:[(2,p[1]),p] for n,p in zip(("GH","PH","GL"),row)},"_driver":cover},
+                off=0, no_path=0 if gap else 3, rounds=3,
+                why="GH, PH and GL all escape" if gap else "a long bypass blocks the full driver row")
+
+
 CASES = {
+    "adjacent_driver_blocked":lambda:adjacent_driver(False),
+    "adjacent_driver_open":lambda:adjacent_driver(True),
     "driver_blocked": lambda: bypass_escape(False),
     "driver_open": lambda: bypass_escape(True),
     "repair_gap_in_a_track": lambda: mend("gap"),
