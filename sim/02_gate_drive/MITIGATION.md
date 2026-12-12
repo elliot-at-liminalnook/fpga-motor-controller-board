@@ -167,3 +167,33 @@ Use the curves to identify sensitivity to the gate command. Do not use
 the indicated peak beyond device rating to select a replacement. Check
 nonlinear capacitances, diode recovery, impedance and damping over the
 actual frequency range, package parasitics and both switch waveforms.
+
+### Rev A pulse results — HOLD
+
+R, board SHA-256 starting `9b7f66844be3`. The longest single extracted
+path in this set was M2B at 28.820 nH and 1.911 mΩ. All 72 cases completed
+at both 0.2 and 0.1 ns. The table gives fine-step values at 60 A with
+0.55 A source and 0.10 A sink. Pairs show charge / small capacitance.
+
+| Command clocks | Time above 30.15 V (ns) | Low switch peak (V) | High switch peak (V) |
+|---:|---:|---:|---:|
+| 1 | 0 / 0 | −0.90 / −0.90 | 61.41 / 61.23 |
+| 4 | 91.5 / 199.4 | 100.37 / 119.94 | 77.40 / 88.86 |
+| 12 | 645.4 / 544.7 | 118.74 / 119.94 | 77.16 / 88.75 |
+| 24 | 910.7 / 806.3 | 118.74 / 119.94 | 77.12 / 88.74 |
+| 48 | 1544.7 / 1431.3 | 118.74 / 119.94 | 77.15 / 88.73 |
+
+On one clock the phase stays near the modeled diode drop. Skipping a
+late start addresses that control error. Voltage stress remains a
+separate blocker. **39 of 72** low switch peaks exceed 100 V, including
+**22 of 36** at 24 and 48 clocks. At 24 clocks and 60 A, reducing source
+current to 150 mA gives 74.60 / 106.65 V. At 100 mA it gives 69.44 /
+80.40 V, but the charge model then delivers just 337.5 ns above half
+bus for a 666.7 ns command while dissipating 1.34 mJ in the upper channel.
+Changing gate strength requires new control, thermal and blanking checks.
+
+Maximum changes on refinement were 0.264 V low switch, 0.746 V high
+switch and 3.0 ns above half bus. Crossing counts agreed in 71 cases.
+The four-clock, 5 A, 440/80 mA charge case remains unresolved. See
+`geometry/R/narrow/width.csv` (phase_peak_V is the low device and
+peak_VDS_V is the high device), `width.png` and the individual decks.
