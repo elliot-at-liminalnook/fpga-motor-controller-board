@@ -380,6 +380,22 @@ class Channel:
                 raise ValueError(f"{amps} A is below one step and would round to zero")
             self.write_checked(address, raw)
 
+    def thermistors(self):
+        """Sequential snapshots, independent of the shutdown latch. See COOLING.md."""
+        def reading(code):
+            if not 0 <= code < 4050:
+                state = "invalid or open input"
+            elif code < 576:
+                state = "shutdown range or shorted input"
+            elif code <= 661:  # nominal board sensor at 75 C, curve 8509
+                state = "near shutdown"
+            elif code < 1280:
+                state = "warm"
+            else:
+                state = "below warm threshold"
+            return dict(code=code, state=state)
+        return dict(board=reading(self.read(34)), motor=reading(self.read(35)))
+
     def thermal(self):
         """Two successive reads. The timer rounds down in 102.4 ms bins."""
         word = self.read(36)

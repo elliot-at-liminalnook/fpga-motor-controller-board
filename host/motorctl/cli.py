@@ -76,7 +76,8 @@ def _show(ch, out):
     heat = ch.thermal()
     print(f"  winding cap {heat['applied_a']:.2f} A  {heat['mode']}  {heat['remaining_s']:.1f} s"
           f"  warm {heat['warm']}  critical {heat['critical']}  shutdown {heat['shutdown']}", file=out)
-    print(f"  thermistor codes  board {ch.read(34)}  motor {ch.read(35)}", file=out)
+    for name, sensor in ch.thermistors().items():
+        print(f"  {name} thermistor  {sensor['code']}  {sensor['state']}", file=out)
     m = ch.measurements()
     print(f"  bus {m['bus_volts']:.1f} V   id {m['id_a']:+.2f} A   iq {m['iq_a']:+.2f} A   speed {m['speed_rpm']:+.0f} rpm   "
           f"position {m['position_turns_mod_8']:+.3f} turns (wraps every 8)", file=out)

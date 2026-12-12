@@ -358,6 +358,19 @@ def cli(*words):
 
 code, text = cli("status")
 report(code == 0 and "status 0x0120" in text and "state              OFF" in text and "bus 50.4 V" in text, "status: exit 0, the word, the state, the bus voltage")
+inputs = board.channels[1].regs.inputs
+for board_code, motor_code, board_label, motor_label in (
+        (0, 4050, "shutdown range or shorted input", "invalid or open input"),
+        (575, 576, "shutdown range or shorted input", "near shutdown"),
+        (661, 662, "near shutdown", "warm"),
+        (1279, 1280, "warm", "below warm threshold"),
+        (4049, 65535, "below warm threshold", "invalid or open input")):
+    inputs.update({34: board_code, 35: motor_code})
+    code, text = cli("status")
+    report(code == 0 and f"board thermistor  {board_code}  {board_label}" in text
+           and f"motor thermistor  {motor_code}  {motor_label}" in text,
+           f"distinct board and motor thermal bands at codes {board_code}, {motor_code}")
+inputs.update({34: 2048, 35: 2048})
 code, text = cli("registers")
 report(code == 0 and len(text.splitlines()) == 44, "registers: 44 lines")
 code, text = cli("selftest")

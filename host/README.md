@@ -136,6 +136,12 @@ Verilog; `controller.py` cites the lines):
   `set_winding_limit()` (register 32; maximum 60 A, including calls using
   the deprecated override). Read `thermal()` for the current cap and
   thermal state (36 and 37). The timer rounds down to 102.4 ms bins.
+  `thermistors()` and `status` label both sensor codes (34 and 35).
+  The host marks 576–661 as near shutdown. Code 661 corresponds to about
+  75 °C at the nominal [board sensor](../board/dual/COOLING.md#implemented-guard-and-remaining-uncertainties).
+  Confirm the motor sensor separately. These sequential snapshots give
+  no guaranteed lead time. Reading them never changes torque or clears
+  a fault. The separate shutdown latch can stay set as a sensor cools.
   The startup cap is 30 A for at least 58 s. The cold burst lasts up to
   0.49 s from first heavy demand. Cooling or a thermal fault can reduce
   the cap independently of the requested value. Use `set_field_weakening()` (whole amps, in
