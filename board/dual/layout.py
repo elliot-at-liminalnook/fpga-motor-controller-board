@@ -152,7 +152,7 @@ PLANE_GAP, HV_GAP = chan.PLANE_GAP, chan.HV_GAP
 PLANES = ["GND", "GND_F", "VBUS", "+3V3", "+5V_F"]
 # Battery voltage and what rides on it keeps HV_GAP (0.6 mm) from logic: ../decisions.md, 16a. The lists are the
 # channel board's, read with each channel's prefix (M1_, M2_) taken off.
-HV_NETS = ["VBUS", "DUMP_SW_?", "DUMP_MID_?", "PH_?", "MOT_?", "GH_?", "SNS_?_?", "VCP", "CPH", "CPL", "VBUS_SENSE_MID", "OV_SENSE_MID", "SENS_MID_?", "BK12_SW", "BK12_BST", "BK12_RA"]
+HV_NETS = ["VBUS", "DUMP_SW_?", "DUMP_MID_?", "PH_?", "MOT_?", "GH_?", "SNS_?_?", "VCP", "CPH", "CPL", "VBUS_SENSE_MID", "OV_SENSE_MID", "OV_SENSE_TAP", "SENS_MID_?", "BK12_SW", "BK12_BST", "BK12_RA"]
 DRIVER_LOCAL = ["GND", "GND_F", "GL_?", "VGLS", "DVDD", "BUCK_VCC", "unconnected-*", "BK12_RON", "BK12_FB"]
 SAFETY_NETS = ["INH_?", "INL_?", "DRV_INH_?", "DRV_INL_?", "EN", "EN_REQ", "FPGA_EN", "RUN", "RUN_*", "FAR_*", "SYS_OK", "STOP_*", "PWM_OK", "PG33", "RAIL_*", "MON*", "WDT_*", "TRIP", "TRIP_*",
                "OC", "OC_*", "OV_*", "nFAULT", "CURR_?"]
@@ -520,6 +520,7 @@ class Dual(chan.Layout):
         for g, name, u in [(sense, "bus voltage", 26.0), (trip, "over-voltage", 46.0)]:
             self.put(r(g, name + " divider, upper 1"), x0 + u, 81.4, 270)
             self.put(r(g, name + " divider, upper 2"), x0 + u, 85.1, 270)
+        self.put(r(trip, "over-voltage divider, upper 3"), x0+46.0, 88.8, 270)
         # Place and wire these together. The check measures actual track length.
         dx, dy = x0 + DRIVER_U, DRIVER_V
         drv = r(driver, f"gate driver, motor {n}")
@@ -573,7 +574,14 @@ class Dual(chan.Layout):
         self.put_with(r(sense, "converter reference filter"), x0 + 12.6, top + 23.1, m("+3V3_ADC"), "top", (90, 270))
         self.pack_in(self.group(sense), x0 + 26.0, top + 15.0, x0 + 40.0, top + 25.8, "the rest of the sensing parts", upright=True, gap=0.25)
         # the hardware trip: comparators, thresholds, inverters, latch, enable gates
-        self.pack_in(self.chips_first(self.group(trip)), x0 + 41.5, top + 4.0, x0 + 69.5, top + 25.5, "the hardware trip", gap=0.3)
+        parts = self.chips_first(self.group(trip))
+        # Place enable isolation and both local loads directly below
+        # the latch and enable gate, ahead of the other small parts.
+        near = [r(trip,t) for t in ("enable readback","isolate enable input","default enable veto")]
+        parts = [u for u in parts if u not in near]
+        start = parts.index(r(trip,"trip threshold filter, high"))
+        parts[start:start] = near
+        self.pack_in(parts, x0 + 41.5, top + 4.0, x0 + 69.5, top + 25.5, "the hardware trip", gap=0.3)
         # the encoder port: the connector on the bottom edge, its parts above it. KEPT LOOSE: more parts are coming here.
         self.put(r(enc, f"encoder connector, motor {n}"), x0 + 20.0, H - 4.3, 0)
         self.put(r(enc, f"encoder receivers, motor {n}"), x0 + 20.0, top + 30.5, 90)
@@ -993,6 +1001,10 @@ class Dual(chan.Layout):
             b = self.r(g, name + " divider, upper 2")
             connect(a, 1, u + 0.5 - DRIVER_U, 78.25 - DRIVER_V)
             self.track(self.parts[a]["pads"]["2"], [self.pad_xy(a, "2"), self.pad_xy(b, "1")])
+
+        b = self.r(f"trip{n}", "over-voltage divider, upper 2")
+        c = self.r(f"trip{n}", "over-voltage divider, upper 3")
+        self.track(self.parts[b]["pads"]["2"], [self.pad_xy(b, "2"), self.pad_xy(c, "1")])
 
     def sense_pairs(self):
         """Each shunt's two measuring tracks, laid by hand as a close pair from the shunt's sense fingers to its

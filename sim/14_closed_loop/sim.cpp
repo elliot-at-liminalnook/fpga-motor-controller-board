@@ -262,6 +262,10 @@ struct Board {
                 else d[g.out] = g.t > 0;
             }
     }
+    std::vector<std::pair<int,int>> logic_sources;
+    void logic_source(const std::string& net) {
+        logic_sources.emplace_back(V(net, net, "GND", 0), dnet(net));
+    }
     void logic() {
         combinational();
         for (auto& g : gates) {
@@ -331,7 +335,7 @@ struct Board {
         Adc a; a.ref = ref; a.sclk = sclk; a.cs = cs; a.sdi = sdi; a.sdo = dnet(sdo); a.avdd = s.node(avdd);
         for (int i = 0; i < 8; i++) {
             a.wired[i] = !ain[i].empty(); a.ain[i] = a.wired[i] ? s.node(ain[i]) : -1; a.gsw[i] = a.gsrc[i] = -1;
-            if (a.wired[i] && ain[i] != "GND" && (i == 5 || i == 6)) {       // the two pins the board uses as outputs
+            if (a.wired[i] && ain[i] != "GND" && (i == 5 || i == 6 || i == 7)) {  // filter outputs and open-drain tests
                 std::string inner = ref + "#out" + std::to_string(i);
                 a.gsrc[i] = V(inner, inner, "GND", 0); a.gsw[i] = SW(inner, ain[i], GPO_R);
             }
@@ -600,6 +604,8 @@ int main(int argc, char** argv) {
         kick_was = top->wdt_kick;
         // 2. the board
         b.logic();
+        for (auto [src, pin] : b.logic_sources)
+            b.s.src[src].v = b.d[pin] ? b.s.v(b.s.index.at("+3V3")) : 0;
         b.drivers();
         b.converters();
         b.analog_chips();

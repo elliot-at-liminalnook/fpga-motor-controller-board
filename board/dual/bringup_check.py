@@ -299,7 +299,12 @@ def chain(kind, group):
 
 BUS_CHAINS = [c for n in CH for c in (chain("bus voltage divider", f"sense{n}"), chain("over-voltage divider", f"trip{n}")) if c]
 BUS_CHAINS += [chain(f"brake {b} divider", "brake") for b in "AB"]
-R_BLEED_HAND = 1 / sum(1 / sum(value_of(p["value"]) for p in c) for c in BUS_CHAINS)
+def chain_ohms(c):
+    if c[0]["group"].startswith("trip"):
+        assert len(c)==7
+        return 24300+28700+29400+1/(2/11000+2/16500)
+    return sum(value_of(p["value"]) for p in c)
+R_BLEED_HAND = 1 / sum(1 / chain_ohms(c) for c in BUS_CHAINS)
 R_BLEED = r_between("VBUS", "GND")
 report(abs(R_BLEED - R_BLEED_HAND) <= 0.001 * R_BLEED_HAND,
        f"six divider paths, neglecting weak brake feedback: {R_BLEED / 1e3:.2f} kohm by the solver, {R_BLEED_HAND / 1e3:.2f} kohm by hand (0.1 %)")
@@ -677,6 +682,7 @@ B["stage3b"] = table(["#", "Measure (no module, cable side unpowered unless said
     ["3.8", "the watchdog's output WDT_OK, and SYS_OK", "low, always, without the module", f"{ref(WDT)}: no kick arrives (WDT_KICK is pulled down); its outputs reset at power-up (SN74LVC1G123 p1)"],
     ["3.9", "ENABLE of each gate driver", "low in every row above", "ENABLE needs the FPGA's request as well"],
     ["3.10", f"the {len(PULLED)} pulled-down lines; the four chip selects", "0 V; the 3.3 V rail", "the pull resistors"],
+    ["3.10a","With power switching disabled, check both trip channels at the measured board supply", "Allow initial trip during the voltage ramp. Follow TRIP.md for the disarmed test and both readbacks.", "Any missing response, failed reset or diagnostic outside its band blocks motor tests", "simulation 29 and TRIP.md. Measure actual thresholds before qualifying the assembly"],
     ["3.11", "TRIP and TRIP_OK of each channel", "one high and one low; which is not defined", f"{ref(LATCH[1])}, {ref(LATCH[2])}: see the hazards table"],
     ["3.12", "encoder outputs to the module (A, B, Z of each port), nothing plugged in", "high", "lesson 19: an absent encoder reads high, high, high"],
     ["3.13", "encoder connector, nothing plugged in: pin 1 and pin 10", "pin 1: the 5 V rail. Pin 9 ground. Pin 10: the 3.3 V rail", f"pin 1 through the supply switch and {ref(r_on('M1_ENC_SW', 'M1_+5V_ENC'))}; pin 9 is the motor thermistor's pull-up {ref(r_on('+3V3', 'M1_TEMP_MOTOR_IN'))} with no thermistor"],

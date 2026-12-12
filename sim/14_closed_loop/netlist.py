@@ -117,6 +117,9 @@ def build():
         elif k == "ADS7038":
             digital |= {pins[p] for p in ("SCLK", "SDI", "CS", "SDO")}
     digital -= {None, "GND", "+3V3"}
+    # The gate-side veto has no digital driver. Its analog value is
+    # set by the latch through the isolating resistor and local pull.
+    digital -= {f"M{n}_TRIP_OK_G" for n in circuit.CHANNELS}
     out, left_out = [], {"decoupling on an ideal rail": 0, "the gate driver's own supplies": 0, "a pull resistor on a driven logic net": 0,
                          **{f"a block the rig stands in for: {what}": 0 for what in sorted(set(OUTSIDE.values()))}}
     left_out["supervised supply assumed valid unless rig injects rail fault"] = 0
@@ -157,6 +160,10 @@ def build():
                 left_out["the gate driver's own supplies"] += 1
             elif "WDT_RC" in (a, b):
                 watchdog_rc[k] = value(val)
+            elif k == "R" and note == "isolate enable input":
+                assert a in digital and b not in digital
+                out.append(f'b.logic_source({node(a)});')
+                out.append(f'b.R({q(ref)}, {node(a)}, {node(b)}, {value(val)!r});')
             elif k == "R" and ({a, b} & digital):
                 left_out["a pull resistor on a driven logic net"] += 1
             elif k == "C" and ({a, b} == {"+3V3", "GND"} or ({a,b}=={"+12V","GND"} and note=="CIN")):

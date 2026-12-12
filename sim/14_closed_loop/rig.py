@@ -172,7 +172,7 @@ def board_parts():
         elif note.startswith("trip comparators 2") and lib_id.endswith("LM339LV"):
             ch["cmp"].update({"C_hi": ref + ".1", "C_lo": ref + ".2", "ov": ref + ".3"})
     for n, ch in found.items():
-        assert len(ch["shunt"]) == 3 and len(ch["amp"]) == 3 and len(ch["adc"]) == 2 and len(ch["bus"]) == 3 and len(ch["oc"]) == 3 and len(ch["ov"]) == 2 and len(ch["ov_bus"]) == 3 and len(ch["cmp"]) == 7, (n, ch)
+        assert len(ch["shunt"]) == 3 and len(ch["amp"]) == 3 and len(ch["adc"]) == 2 and len(ch["bus"]) == 3 and len(ch["oc"]) == 3 and len(ch["ov"]) == 2 and len(ch["ov_bus"]) == 7 and len(ch["cmp"]) == 7, (n, ch)
     return found
 
 

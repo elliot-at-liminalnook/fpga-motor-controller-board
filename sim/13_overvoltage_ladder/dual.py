@@ -139,6 +139,10 @@ def between(a, b):
 
 def divider(net):
     """The divider from VBUS onto 'net': {upper 1, upper 2, lower: (ohms, tolerance)}, the filter's farads on 'net', or None."""
+    if net.endswith("_OV_SENSE"):
+        a,b,d = circuit.ov_arms(net)
+        return dict(up1=(a,.001), up2=(b,.001), lower=(d,.001), net=net,
+                    farads=sum(c for c,n,_ in CAP if n=={net,"GND"}))
     lower = resistor(net, "GND")
     for r, n, p in RES:
         if net in n and len(n) == 2 and not n & {"GND", "+3V3", "VBUS"}:

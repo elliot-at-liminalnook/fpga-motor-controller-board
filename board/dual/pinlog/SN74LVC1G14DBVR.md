@@ -1,5 +1,7 @@
 # SN74LVC1G14DBVR: bypass capacitor placement (claim check)
 
+**Rev A update.** [Trip diagnostics](../TRIP.md) and [current pin sources](../../datasheet-log.md) supersede the original wiring below.
+
 Datasheet: docs/datasheets/sn74lvc1g14.pdf (TI SCES218AA, Oct 2025). Board: board/dual/kicad/dual.kicad_pcb (written 14:31, after layout.py 14:30).
 Distances: pad centre to pad centre, pcbnew, script /tmp/claude-1000/s/375823816851/scratchpad/meas.py.
 

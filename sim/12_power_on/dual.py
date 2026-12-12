@@ -492,7 +492,8 @@ e_bus = 0.5 * c_store * (VBAT ** 2 - 6.0 ** 2)
 dividers = [(f"sense{n}", "bus voltage divider") for n in circuit.CHANNELS]
 dividers += [(f"trip{n}", "over-voltage divider") for n in circuit.CHANNELS]
 dividers += [("brake", f"brake {b} divider") for b in "AB"]
-paths = [sum(value_of(p[3]) for p in PARTS if p[2]=="Device:R" and p[7].startswith(prefix) and p[0]==group)
+paths = [sum(circuit.ov_arms("M"+group[-1]+"_OV_SENSE")) if group.startswith("trip") else
+         sum(value_of(p[3]) for p in PARTS if p[2]=="Device:R" and p[7].startswith(prefix) and p[0]==group)
          for group, prefix in dividers]
 r_bleed = 1/sum(1/r for r in paths)
 report(len(paths)==6 and close(r_bleed, 1/(4/85700+2/220000), .01),

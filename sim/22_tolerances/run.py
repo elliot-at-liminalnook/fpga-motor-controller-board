@@ -205,7 +205,9 @@ def i_fpga(d, n, p, i):
 def bus_ratio(d, n, nominal=False, group="bus"):
     b, where = d["ch"][n][group], BOARD[n][group]
     r = {k: VALUE[where[k]] * (1 + (0 if nominal else b[k])) for k in b}
-    return r["lower"] / (r["upper 1"] + r["upper 2"] + r["lower"])
+    upper = sum(x for k,x in r.items() if k.startswith("upper"))
+    lower = 1/sum(1/x for k,x in r.items() if k.startswith("lower"))
+    return lower/(upper+lower)
 
 
 def v_host(vbus_code):

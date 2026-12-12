@@ -51,7 +51,11 @@ def topology(parts):
         or not resistor("STOP_ISO","+3V3","47k") or not resistor("FAR_LOST","+3V3","47k")):
         return False
     for n in ("M1_","M2_"):
-        if a.get(n+"PWM_OK")!={n+"TRIP_OK","SYS_OK"} or a.get(n+"EN")!={n+"EN_REQ","SYS_OK"}:
+        if (a.get(n+"PWM_OK")!={n+"TRIP_OK","SYS_OK"} or a.get(n+"EN")!={n+"EN_REQ","SYS_OK"}
+            or a.get(n+"EN_REQ")!={n+"FPGA_EN",n+"TRIP_OK_G"}
+            or not resistor(n+"TRIP_OK",n+"TRIP_OK_G","680")
+            or not resistor(n+"TRIP_OK_G","GND","22k")
+            or not resistor(n+"TRIP_OK_G",n+"TRIP_MON","10k")):
             return False
         for pin in ("INH_A","INH_B","INH_C","INL_A","INL_B","INL_C"):
             if a.get(n+"DRV_"+pin)!={n+pin,n+"PWM_OK"}:
@@ -75,13 +79,17 @@ tests=0
 for n in ("M1_","M2_"):
     for run,wdt,rail,trip,req,pwm in itertools.product([False,True],repeat=6):
         ok=run and wdt and rail and trip
-        levels={"RUN":run,"WDT_OK":wdt,"RAIL_OK":rail,n+"TRIP_OK":trip,n+"FPGA_EN":req}
+        levels={"RUN":run,"WDT_OK":wdt,"RAIL_OK":rail,n+"TRIP_OK":trip,n+"TRIP_OK_G":trip,n+"FPGA_EN":req}
         assert output(n+"EN",levels)==(ok and req)
         for pin in ("INH_A","INH_B","INH_C","INL_A","INL_B","INL_C"):
             assert output(n+"DRV_"+pin,{**levels,n+pin:pwm})==(ok and pwm)
             tests+=1
+    # Bridge at enable pins 1-2 or 2-3. Even if pin 2 stays
+    # high while the independent latch has fired, no PWM passes.
+    for pin in ("INH_A","INH_B","INH_C","INL_A","INL_B","INL_C"):
+        assert not output(n+"DRV_"+pin,{**levels,n+pin:True,n+"TRIP_OK_G":True,n+"TRIP_OK":False})
 check(tests==768, f"{tests} command, trip, watchdog, rail and stop cases including enable stuck on")
-for x,y in [("M1_PWM_OK","M1_TRIP_OK"),("RAIL_OK","RUN"),("PG33","RUN"),("SYS_OK","WDT_OK")]:
+for x,y in [("M1_TRIP_OK_G","M1_TRIP_OK"),("M1_PWM_OK","M1_TRIP_OK"),("RAIL_OK","RUN"),("PG33","RUN"),("SYS_OK","WDT_OK")]:
     wrong=[(*p[:5],{i:y if v==x else v for i,v in p[5].items()},*p[6:]) for p in parts]
     check(not topology(wrong),"reject short "+x+" to "+y)
 for note in ("may-run gate","supervisor 12","supervisor 5","supervisor 33","PG isolation"):

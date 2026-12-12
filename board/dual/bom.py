@@ -137,7 +137,7 @@ NET_RULES = [   # (pattern on the net's name with M1_/M2_ removed, kind, lo, hi,
     (r"MOT_[ABC]", "driven", 0, BUS_V, "a motor wire: ground to the bus"),
     (r"BK12_SW", "driven", 0, BUS_V, "the 12 V regulator's switching point: ground to the bus"),
     (r"BK5_SW", "driven", 0, V12, "the 5 V regulator's switching point: ground to 12 V"),
-    (r"SENS_MID_[ABC]|SENS_[ABC]|VBUS_SENSE_MID|VBUS_SENSE|OV_SENSE_MID|OV_SENSE|OC_HI_REF|OC_LO_REF|OV_TRIP_REF|BK12_FB|BK5_FB|BK33_FB|TEMP_FET",
+    (r"SENS_MID_[ABC]|SENS_[ABC]|VBUS_SENSE_MID|VBUS_SENSE|OV_SENSE_MID|OV_SENSE_TAP|OV_SENSE|HI_TEST|OV_TEST|OC_HI_REF|OC_LO_REF|OV_TRIP_REF|BK12_FB|BK5_FB|BK33_FB|TEMP_FET",
      "solved", None, None, "inside a resistor chain"),
     (r"VGLS", "driven", 0, VGLS_MAX, "DRV8353 p12: 16 V at most"),
     (r"DVDD", "driven", 0, DVDD_MAX, "DRV8353 p12: 5.25 V at most"),
@@ -146,7 +146,7 @@ NET_RULES = [   # (pattern on the net's name with M1_/M2_ removed, kind, lo, hi,
     (r"RUN_F_IN|RUN_F", "driven", 0, CABLE_5V, "the stop wire, driven from the cable's 5 V"),
     (r"BK12_RON|BK5_SS", "driven", 0, 5.5, "a regulator's setting pin: 5.5 V taken as an allowance (pin level not read)"),
     # logic and small-signal nets on the 3.3 V side: anywhere between ground and 3.3 V
-    (r"nFAULT|MISO|EN|IN[HL]_[ABC]|FPGA_EN|TRIP_RESET|WDT_KICK|WDT_C|WDT_RC|CS_ADC|CS_DRV|OC_N|CURR_FILTER|PHASE_FILTER|"
+    (r"nFAULT|MISO|EN|IN[HL]_[ABC]|FPGA_EN|TRIP_RESET|WDT_KICK|WDT_C|WDT_RC|CS_ADC|CS_DRV|TRIP_OK|TRIP_OK_G|TRIP_MON|OC|OC_N_CLEAN|OC_N|CURR_FILTER|PHASE_FILTER|"
      r"SO_[ABC]|CURR_[ABC]|CF_[ABC]|PF_[ABC]|TRIP_[ABC]|TEMP_MOTOR_IN|TEMP_MOTOR|ADC[12]_DECAP|CAN_RX|CAN_RX_R|JTAG_TCK|JTAG_TMS|MOD_DONE|MOD_READY|"
      r"RUN|RUN_NOR|SYS_OK|SYS_OK_R",
      "driven", 0, V33, "a 3.3 V logic or measuring line"),
@@ -742,8 +742,8 @@ def main():
 
 
 BY_HAND = {
-    "parts": 513,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
-    "lines": 121,            # the same netlist's different (symbol, value, footprint); 407 and 92 until entries 41 and 42 added and split lines
+    "parts": 537,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
+    "lines": 126,            # the same netlist's different (symbol, value, footprint); 407 and 92 until entries 41 and 42 added and split lines
     "divider_mW": 20.40,    # 60.3 / 85 700 = 0.7036 mA; squared x 41 200 = 20.40 mW
     "shunt_W": 2.888,       # 76 x 76 = 5776; x 0.0005 = 2.888 W
     "can_mW": 62.5,         # 9 / 120 = 75 mW; x 5/6 = 62.5 mW
@@ -753,7 +753,7 @@ BY_HAND = {
     "gate_mW": 233.5,       # 139e-9 x 20e3 = 2.78 mA; x 3 x 28 V = 233.5 mW
     "series_mW": 100.5,     # 0.61 x 0.61 x 0.27 = 100.5 mW
 }
-RECORDED = {1: 274.21, 10: 256.78, 100: 223.80}       # $ of parts for one board, as written in BOM.md
+RECORDED = {1: 274.26, 10: 256.83, 100: 223.85}       # $ of parts for one board, as written in BOM.md
 
 if __name__ == "__main__":
     sys.exit(main())

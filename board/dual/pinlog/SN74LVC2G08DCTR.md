@@ -1,5 +1,7 @@
 # SN74LVC2G08DCTR (U21 / U42, enable gates) -- claim "rail band 1.5 to 1.65 V"
 
+**Rev A update.** [Trip diagnostics](../TRIP.md) and [current pin sources](../../datasheet-log.md) supersede the original wiring below.
+
 Nets traced in board/dual/circuit.py as of 2026-12-10 (lines shift; file being edited):
 enable gate: 1A = M<n>_FPGA_EN (1.5 kohm to GND), 1B = M<n>_TRIP_OK, 1Y/2A = M<n>_EN_REQ, 2B = SYS_OK, 2Y = M<n>_EN, VCC = +3V3.
 SYS_OK = SN74LVC1G08(WDT_OK, RUN), VCC +3V3. RUN = RUN_NOR via 10 kohm, and TLV62569P PG (open drain) on RUN.

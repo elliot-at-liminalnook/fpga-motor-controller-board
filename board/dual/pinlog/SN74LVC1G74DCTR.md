@@ -1,5 +1,7 @@
 # SN74LVC1G74DCTR: pin log (U20 trip latch motor 1, U41 trip latch motor 2)
 
+**Rev A update.** [Trip diagnostics](../TRIP.md) and [current pin sources](../../datasheet-log.md) supersede the original wiring below.
+
 Datasheet: TI SCES794G (Oct 2009, revised Sep 2021), docs/datasheets/sn74lvc1g74.pdf, SHA-256 e46a5a867fec7422...
 (the same hash as board/datasheet-log.md line 391). Pages are the printed page numbers.
 - p4: Figure 5-1 (DCT pinout) and the Pin Functions table

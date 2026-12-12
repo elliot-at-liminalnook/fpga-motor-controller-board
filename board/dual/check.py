@@ -766,6 +766,12 @@ def ov_parts(ch, parts=None):
     cmp_ = next(n for ref, n in names.items() if KIND[ref] == "LM339LV" and m_ + "OV_TRIP_REF" in n.values())
     watched = next(net for pin, net in cmp_.items() if pin.endswith("-") and net and net != "GND" and r_between("+3V3", net) is None
                    and cmp_[pin[:-1] + "+"] == m_ + "OV_TRIP_REF")
+    if watched == m_+"OV_SENSE":
+        rows = [(v,k) for v,k,_ in (ALL_R if parts is None else parts)]
+        arms = tuple(f"{x:.8f} 0.1%" for x in circuit.ov_arms(watched, rows))
+        farads = sum(number(v) for v,k,_ in ALL_C if k=={watched,"GND"})
+        return (*arms,farads,r_between("+3V3",m_+"OV_TRIP_REF",parts),
+                r_between(m_+"OV_TRIP_REF","GND",parts),watched)
     mids = [(set(k) - {watched}).pop() for v, k, _ in ALL_R if watched in k and not k & {"GND", "+3V3"}]
     mid = next((x for x in mids if r_between("VBUS", x)), None)
     if mid is None:

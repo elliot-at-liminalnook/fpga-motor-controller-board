@@ -1887,3 +1887,25 @@ that disables detection. The logic and divider models only check DC levels.
 - [TI THVD2450](https://www.ti.com/lit/ds/symlink/thvd2450.pdf) pp1,4,12
   and [onsemi MBR1H100SF](https://www.onsemi.com/pdf/datasheet/mbr1h100sf-d.pdf)
   pp1–3 considered for harness faults. See [constraints](dual/HARNESS.md).
+
+## Dual Rev A trip diagnostics, 2026-12-12
+
+Both channels. Local TI PDFs read again. See [TRIP.md](dual/TRIP.md)
+and the [simulation](../sim/29_trip_diagnostics/run.py).
+
+* [ADS7038](https://www.ti.com/lit/ds/symlink/ads7038.pdf), SBAS979C
+  pp3–6, 14–16, 30 and 36–37. Both pin 6 inputs now sense references,
+  ADC2 pin 3 senses enable veto. Reset analog. Only pin 6 is also used
+  for open drain test. GPIO leakage is a proxy pending dynamic tests.
+* [LM339LV](https://www.ti.com/lit/ds/symlink/lm339lv.pdf), SNOSDA4D
+  pp5–6, 12, 20. Comparator package 2 pin 10 to OC_LO_REF, 11 to
+  OV_SENSE and 13 still to OC_N. Pins 8, 9 and 14 keep the OV comparison.
+  Recommended input range through 5.6 V. Common-mode and offset table
+  for the quad is on p12.
+* [SN74LVC2G08](https://www.ti.com/lit/ds/symlink/sn74lvc2g08.pdf)
+  SCES198N pp4–6, enable gate pin 2 to TRIP_OK_G, 2 V and 0.8 V logic
+  limits at 3–3.6 V. [SN74LVC1G74](https://www.ti.com/lit/ds/symlink/sn74lvc1g74.pdf)
+  SCES794G pp4, 6–7. Pin 3 still drives the PWM veto directly. Output
+  bounds 2.4 V and 0.4 V at 3 V, 16 mA. SN74LVC1G14 SCES218AA pp3,
+  7 and 11, pin 4 biases on both stages. Resistor values, timing,
+  reservoir and ADC code bands are design decisions.

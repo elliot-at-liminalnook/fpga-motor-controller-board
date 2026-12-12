@@ -115,6 +115,10 @@ def resistor(a, b):
 
 def divider(net):
     """The divider from VBUS onto 'net': {up1, up2, lower: (ohms, tolerance)}, its filter's farads, or None."""
+    if net.endswith("_OV_SENSE"):
+        a,b,d = circuit.ov_arms(net)
+        return dict(up1=(a,.001), up2=(b,.001), lower=(d,.001), net=net,
+                    farads=sum(value_of(c[3]) for c in PARTS if c[2]=="Device:C" and set(c[5].values())=={net,"GND"}))
     lower = resistor(net, "GND")
     for p in PARTS:
         nets = set(p[5].values())

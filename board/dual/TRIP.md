@@ -1,0 +1,69 @@
+# What the trip circuit can prove
+
+A hardware latch remembers a current or voltage fault. It cuts the gate
+commands even if the FPGA keeps asking for torque. The FPGA must also
+withdraw enable, report the fault and wait for a fresh restart request.
+Never use this as the sole protection for a suspended load.
+
+## Changes for review
+
+* H12 and H13. A 680 Ω resistor separates the latch output from the enable
+  gate input. With an adjacent pin short at the enable gate, the latch
+  still drives the separate PWM veto. The calculated maximum bridge
+  current through that resistor is 5.35 mA. The enable output itself may
+  stay high until FPGA_EN falls. A 22 kΩ return at the input defaults to
+  inhibit. ADC2 input 4 sees that input through 10 kΩ with 10 nF to ground.
+  Wait at least 1 ms after a transition. Accept a low through code 650
+  and a high from 2500. Reject intermediate or inverted results.
+* H9, H10 and H14. ADC1 input 7 monitors the voltage reference and ADC2
+  input 7 the high current reference. Both connect through 2.2 kΩ. The
+  shared command wire permits simultaneous stimulation only. With all
+  gates off and the driver disabled, first check the resting levels. Use
+  open drain low on both for 2 ms, require the latch to set, restore both
+  to analog inputs and allow 13 ms recovery. Verify both readings again,
+  clock the latch only while disarmed, and check both outputs. The proposed
+  12-bit bands are 2960–3115 for current and 2820–2940 for voltage.
+  Confirm ADC calibration and settling on actual boards. A missing or
+  failed test must inhibit arming. A manual restart still requires the
+  independent stop test.
+* H15. Three series resistors total 82.4 kΩ. Two 11 kΩ and two 16.5 kΩ
+  resistors in parallel give 3.3 kΩ. This keeps the original threshold
+  and filter response. A single upper short or lower open gives at most
+  5.497 V at the comparator under the modeled 93.6 V transient, including
+  0.1% initial tolerances. With the original divider, a shorted upper
+  would give 6.94 V and an open lower could expose the pin to the bus.
+  Comparator 4 watches the low side of the window. An open upper or
+  shorted lower now pulls the reading below the low current reference
+  and blocks the driver. The lowest permitted bench supply is 24 V
+  **at the board**. Anticipate a latched trip during power-up.
+
+## Evidence and limits
+
+Run `python3 sim/29_trip_diagnostics/run.py` and
+`python3 sim/27_rail_interlock/run.py`. The first counts 896 upward
+fault cases per channel and checks an ngspice pulse against the static
+divider calculation. The second verifies the veto through actual logic
+connections. See [pin sources](../datasheet-log.md) and the
+[original review](../reviews/fix-recheck/22.md).
+
+**Release hold.** These checks exercise the circuit. Require a separate
+end-to-end FPGA test and bench measurements before relying on diagnostics.
+The 1 V sink level, 20 counts of conversion uncertainty, 20% capacitance
+increase and 65 °C departure from room temperature on 1% resistors are
+engineering allowances. The 0.1% parts need a temperature and aging
+budget. The 5.6 V pin limit leaves little transient margin and the
+normal common-mode specification ends at the positive rail. Operation
+above that rail is unproven. An opened top part can have the whole
+transient across its failed joint. Verify spacing and voltage withstand.
+
+The common latch only proves at least one comparator responded. Test
+each path separately on a fixture. An input 7 short to supply, a bad
+configuration write, sampling kickback, a break at a comparator pin,
+or common loss of reference may defeat a protection. Never drive input
+7 high. Confirm the veto and readback load experimentally, including
+during brownout and with a charged reservoir. The two 47 kΩ biases
+on the inverter outputs favor a trip on loss of drive. They cannot
+guarantee behavior with floating supply pins or backfeed. Verify
+edges at the enable gate against the 10 ns/V limit. The 680 Ω link
+with 5 pF typical input load gives a 3.4 ns time constant before
+trace capacitance and output resistance. Do not bridge live pins.

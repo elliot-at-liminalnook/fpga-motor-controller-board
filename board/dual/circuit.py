@@ -299,10 +299,10 @@ def channel(n):
     adc = {"AVDD": m("+3V3_ADC"), "DVDD": "+3V3", "GND": "GND", "PAD": "GND", "SCLK": m("SCLK"), "SDI": m("MOSI"), "CS": m("CS_ADC")}
     part(sense, "U", "channel:ADS7038", "ADS7038IRTER", FP["adc"], datasheet=DS["ADS7038"], note=f"converter 1, motor {n}: currents, voltages, filter settings",
          by_name={**adc, "DECAP": m("ADC1_DECAP"), "SDO": m("MISO"), "AIN0": m("CURR_A"), "AIN1": m("CURR_C"), "AIN2": m("SENS_A"), "AIN3": m("SENS_C"),
-                  "AIN4": m("TEMP_FET"), "AIN5": m("CURR_FILTER"), "AIN6": m("PHASE_FILTER"), "AIN7": "GND"})
+                  "AIN4": m("TEMP_FET"), "AIN5": m("CURR_FILTER"), "AIN6": m("PHASE_FILTER"), "AIN7": m("OV_TEST")})
     part(sense, "U", "channel:ADS7038", "ADS7038IRTER", FP["adc"], datasheet=DS["ADS7038"], note=f"converter 2, motor {n}: current B, bus voltage, motor temperature",
          by_name={**adc, "DECAP": m("ADC2_DECAP"), "SDO": m("MISO2"), "AIN0": m("CURR_B"), "AIN1": m("VBUS_SENSE"), "AIN2": m("SENS_B"), "AIN3": m("TEMP_MOTOR"),
-                  "AIN4": "GND", "AIN5": None, "AIN6": None, "AIN7": "GND"})
+                  "AIN4": m("TRIP_MON"), "AIN5": None, "AIN6": None, "AIN7": m("HI_TEST")})
     for net in ("CURR_FILTER", "PHASE_FILTER"):
         R(sense, "10k", m(net), "GND", note=f"pull-down: {net} at the fast setting until the converter is set up")
     for i in (1, 2):
@@ -356,7 +356,7 @@ def channel(n):
          by_name={**cmp, "IN1+": hi, "IN1-": m("TRIP_A"), "IN2+": m("TRIP_A"), "IN2-": lo, "IN3+": hi, "IN3-": m("TRIP_B"), "IN4+": m("TRIP_B"), "IN4-": lo})
     C(trip, "100n 50V X7R", "+3V3", "GND", note="trip comparators 1 decoupling")
     part(trip, "U", "channel:LM339LV", "LM339LVPWR", FP["pw14"], datasheet=DS["LM339LV"], note=f"trip comparators 2 and over-voltage, motor {n}",
-         by_name={**cmp, "IN1+": hi, "IN1-": m("TRIP_C"), "IN2+": m("TRIP_C"), "IN2-": lo, "IN3+": m("OV_TRIP_REF"), "IN3-": m("OV_SENSE"), "IN4+": hi, "IN4-": "GND"})
+         by_name={**cmp, "IN1+": hi, "IN1-": m("TRIP_C"), "IN2+": m("TRIP_C"), "IN2-": lo, "IN3+": m("OV_TRIP_REF"), "IN3-": m("OV_SENSE"), "IN4+": m("OV_SENSE"), "IN4-": lo})
     C(trip, "100n 50V X7R", "+3V3", "GND", note="trip comparators 2 decoupling")
     R(trip, "3.3k", "+3V3", oc, note="pull-up: trip line")
     for i, (a, y) in enumerate(((oc, m("OC")), (m("OC"), m("OC_N_CLEAN"))), 1):
@@ -371,7 +371,7 @@ def channel(n):
     # tripped, and the board as a whole may run (SYS_OK, below). Each channel has its own request so that a fault on one
     # motor does not stop the other: design decision (../decisions.md, 36).
     part(trip, "U", "channel:SN74LVC2G08", "SN74LVC2G08DCTR", FP["gate8"], datasheet=DS["SN74LVC2G08"], note=f"enable gates, motor {n}",
-         by_name={"1A": m("FPGA_EN"), "1B": m("TRIP_OK"), "1Y": m("EN_REQ"), "2A": m("EN_REQ"), "2B": "SYS_OK", "2Y": m("EN"), "VCC": "+3V3", "GND": "GND"})
+         by_name={"1A": m("FPGA_EN"), "1B": m("TRIP_OK_G"), "1Y": m("EN_REQ"), "2A": m("EN_REQ"), "2B": "SYS_OK", "2Y": m("EN"), "VCC": "+3V3", "GND": "GND"})
     C(trip, "100n 50V X7R", "+3V3", "GND", note="enable gates decoupling")
     R(trip, PULL_DOWN, m("FPGA_EN"), "GND", note="pull-down: no request while the module is not driving")
 
@@ -1194,11 +1194,11 @@ def audit_fixes(n):
         R(trip, "1k", m(f"SO_{p}"), m(f"TRIP_{p}"), note=f"trip filter {p}, fixed")
         C(trip, "1n 50V C0G", m(f"TRIP_{p}"), "GND", note=f"trip filter {p}, fixed")
     # [31], [28] the over-voltage comparator's own divider: the converter's ratio (41.2k + 41.2k over 3.3k), 0.1 %, with
-    # 1 nF: (82.4k and 3.3k in parallel) x 1 nF = 3.2 us. Each 41.2 kohm has 29 V across it at 60 V, 20 mW. It draws
+    # 1 nF: (82.4k and 3.3k in parallel) x 1 nF = 3.2 us. H15 uses three upper and four lower parts. It draws
     # 0.7 mA from the bus. The comparator's input range reaches both rails (LM339LV SNOSDA4D p8).
-    R(trip, "41.2k 0.1%", "VBUS", m("OV_SENSE_MID"), note="over-voltage divider, upper 1")
-    R(trip, "41.2k 0.1%", m("OV_SENSE_MID"), m("OV_SENSE"), note="over-voltage divider, upper 2")
-    R(trip, "3.3k 0.1%", m("OV_SENSE"), "GND", note="over-voltage divider, lower")
+    R(trip, "24.3k 0.1%", "VBUS", m("OV_SENSE_MID"), note="over-voltage divider, upper 1")
+    R(trip, "28.7k 0.1%", m("OV_SENSE_MID"), m("OV_SENSE_TAP"), note="over-voltage divider, upper 2")
+    R(trip, "11k 0.1%", m("OV_SENSE"), "GND", note="over-voltage divider, lower 1")
     C(trip, "1n 50V C0G", m("OV_SENSE"), "GND", note="over-voltage divider filter")
 
 
@@ -1301,13 +1301,52 @@ for _n in CHANNELS:
 R("can","24k","RUN_F","GND_F",note="stop inverter local bias")
 
 
+# H9, H10, H12, H13 and H14. Appended to preserve assembly references.
+# Only sink the paired test pins during a disarmed self-test. Both are
+# analog inputs at reset and throughout operation. See TRIP.md.
+for _n in CHANNELS:
+    _g, _m = f"trip{_n}", f"M{_n}_"
+    R(_g, "2.2k", _m+"HI_TEST", _m+"OC_HI_REF", note="current reference test")
+    R(_g, "2.2k", _m+"OV_TEST", _m+"OV_TRIP_REF", note="voltage reference test")
+    R(_g, "47k", _m+"OC", "+3V3", note="bias first inverter output")
+    R(_g, "47k", _m+"OC_N_CLEAN", "GND", note="bias latch preset")
+    R(_g, "680", _m+"TRIP_OK", _m+"TRIP_OK_G", note="isolate enable input")
+    R(_g, "22k", _m+"TRIP_OK_G", "GND", note="default enable veto")
+    R(_g, "10k", _m+"TRIP_OK_G", _m+"TRIP_MON", note="enable readback")
+    C(_g, "10n 50V X7R", _m+"TRIP_MON", "GND", note="enable readback reservoir")
+
+
+    # H15. Same 82.4k over 3.3k transfer, including filter pole.
+    R(_g, "29.4k 0.1%", _m+"OV_SENSE_TAP", _m+"OV_SENSE", note="over-voltage divider, upper 3")
+    for _j,_v in enumerate(("11k", "16.5k", "16.5k"), 2):
+        R(_g, _v+" 0.1%", _m+"OV_SENSE", "GND", note=f"over-voltage divider, lower {_j}")
+
+
+def ov_arms(net, rows=None):
+    """Reduce actual resistor edges to first upper, remaining upper and parallel lower.
+    Only valid with a common tolerance (monotonic corners) and unloaded taps.
+    Rows are (value string, pair of nets). Check the independent solver in bringup_check.
+    """
+    if rows is None:
+        rows = [(v,set(pins.values())) for _,_,lib,v,_,pins,_,_ in PARTS if lib=="Device:R"]
+    taps = ["VBUS", net+"_MID", net+"_TAP", net]
+    edges = [set(pair) for pair in zip(taps,taps[1:])] + [{net,"GND"}]
+    groups = [[v for v,pair in rows if pair==edge] for edge in edges]
+    assert list(map(len,groups))==[1,1,1,4], (net, groups)
+    assert all(v.endswith("k 0.1%") for group in groups for v in group), groups
+    assert sum(bool(set(pair)&set(taps[1:])) for _,pair in rows)==7, net
+    a,b,c,d = [[float(v.split("k")[0])*1000 for v in group] for group in groups]
+    return a[0], b[0]+c[0], 1/sum(1/x for x in d)
+
+
 def trip_level(channel_=1, rail=3.3):
     """The bus voltage at which channel_'s over-voltage comparator switches, from the resistors drawn, at a given rail."""
     def ohms(a, b):
         return next(float(v.split()[0].rstrip("k")) * 1e3 for _, _, lib, v, _, nets, _, _ in PARTS if lib == "Device:R" and set(nets.values()) == {a, b})
     m = f"M{channel_}_"
-    upper = ohms("VBUS", m + "OV_SENSE_MID") + ohms(m + "OV_SENSE_MID", m + "OV_SENSE")
-    lower, ref_up, ref_low = ohms(m + "OV_SENSE", "GND"), ohms("+3V3", m + "OV_TRIP_REF"), ohms(m + "OV_TRIP_REF", "GND")
+    first, rest, lower = ov_arms(m+"OV_SENSE")
+    upper = first + rest
+    ref_up, ref_low = ohms("+3V3", m + "OV_TRIP_REF"), ohms(m + "OV_TRIP_REF", "GND")
     return rail * ref_low / (ref_up + ref_low) * (upper + lower) / lower
 
 
