@@ -53,7 +53,7 @@ THE MODELS:
 ALLOWANCES, with no datasheet behind them: the cable is 5 m, 120 ohm, 5 ns a metre; the far side's chips are taken
 to draw current in proportion to their supply voltage as it falls (a resistor that takes the datasheets' typical
 8.5 mA at 5 V), and as drawing NOTHING in the two cases where that is the worse assumption (the 5 V wire broken,
-and 24 V on the stop wire); whatever drives the stop wire at the other end is ideal; 26 pF allowed for the RUN trace in addition to
+and 24 V on the stop wire); whatever drives the stop wire at the other end is ideal; 26 pF allowed for the RUN trace and its uncontacted test pad in addition to
 the receiving gate. The PG pin is on its own net.
 
 NOT COVERED: radio noise and ground shifts between boards; more than two nodes; stubs; the oscillators' tolerance
@@ -291,9 +291,9 @@ assert {"RUN_F", "STOP_F", "+5V_F", "GND_F"} <= set(INV.values()) and set(NORG.v
 # a pull-down makes an open default low. See sim/27 for PG.
 R_RUN = next(value_of(value) for _, _, lib, value, _, nets, _, _ in circuit.PARTS if lib == "Device:R" and set(nets.values()) == {"RUN_NOR", "RUN"})
 ON_RUN = sorted(value for *_, value, _, nets, _, _ in circuit.PARTS if "RUN" in nets.values())
-assert ON_RUN == ["100", "10k", "SN74LVC1G08DBVR"], f"RUN carries other parts than this lesson models: {ON_RUN}"
+assert ON_RUN == ["100", "10k", "Probe", "SN74LVC1G08DBVR"], f"RUN carries other parts than this lesson models: {ON_RUN}"
 G08_CI = 4e-12                                            # F at 3.3 V, TYPICAL (no maximum given): G08 p6
-C_PG_TRACK = 26e-12                                        # F: ALLOWANCE for the track (no PG connection)
+C_PG_TRACK = 26e-12                                        # F: ALLOWANCE for track and bare pad, no fixture attached
 C_RUN = G08_CI + C_PG_TRACK
 assert set(CLAMP.values()) == {"RUN_F", "+5V_F", None}, "the stop wire's clamp is not drawn as this lesson models it"
 R_FAR = 5.0 / (ISO_ICC + CAN_ICC)                                         # ohm: ALLOWANCE, see the first lines
