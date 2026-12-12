@@ -537,3 +537,19 @@ diode iteration failures. Omit diode recovery, switching transients,
 thermal drift, driver supply loss and unequal mounting. This complements
 the [brake model](../../board/dual/BRAKING.md). It cannot qualify an
 actual stop, a failed resistor or the ability to hold a loaded hinge.
+
+After the split runs, use `python3 sim/21_faults/stop_window.py OUT.csv`.
+This reads the 20 saved traces and emits one row per motor. Identical
+bank and bus quantities in a row pair describe the same physical system.
+Use the first recorded sample after disconnect through the final sample
+less than one logger interval before the end. Check angle change against
+integrated shaft speed within 0.001 turn. Final current and torque are
+averages over the last half millisecond. Empty trip and off entries
+mean that no corresponding event occurred during the monitored interval.
+See [braking results](../../board/dual/BRAKING.md#active-reversal-on-the-controller--hold).
+
+The `--reserve` option on brake_corners.py repeats the abrupt one-late-bank
+case at 10 through 60 A in 10 A increments. Keep the same 60 A current
+cap and pack return permission. Only the requested torque current changes.
+The first setting is a direct register write and does not exercise the
+autonomous fast-stop state machine.

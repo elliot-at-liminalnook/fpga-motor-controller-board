@@ -31,7 +31,7 @@ def threshold(rail,sign):
     return (rail*23.7*f/(10*g+23.7*f)+sign*.003)*(1+82.4*f/(3.3*g))
 
 
-def measure(case):
+def measure(case,request=60):
     rail,signs,steps,profile=case
     opened=sc.T_F+(steps-1)*.0005+.003
     # The original ideal-bank trials run to a common final time. For
@@ -51,13 +51,15 @@ def measure(case):
         sc.rig.imperfect(s,component_errors(ch,sign))
         s.write(sc.T_F-.003,ch,31,sc.amps(60))
         for k in range(steps):
-            s.write(sc.T_F+k*.0005,ch,1,sc.amps(30-90*(k+1)/steps))
+            s.write(sc.T_F+k*.0005,ch,1,sc.amps(30-(30+request)*(k+1)/steps))
     sc.mark(s,sc.T_F-.0001)
     sc.mark(s,opened-.00005)
     s.event(opened,'supply_r',sc.OPEN)
     name=f'brake_corner_{round(rail*1000)}_{signs[0]}_{signs[1]}_{steps}'
     if profile:
         name+='_'+profile
+    if request!=60:
+        name+=f'_request{request}'
     (d,summary,events),_=sc.finish(s,'brake_open_'+name,s.total/sc.CLK)
     assert summary['frames']==summary['acks'] and summary['shoot_through_clocks']==0
     rows=[]
@@ -81,10 +83,13 @@ def measure(case):
         iq=d[f'iq_true{ch}'][before].mean()
         trip=next((t for t,k,v in events if t>=sc.T_GO and k==f'M{ch}_TRIP' and v),None)
         off=next((t for t,k,v in events if t>=sc.T_GO and k==f'M{ch}_GATES_OFF' and v),None)
-        status='inactive' if rpm<10000 or iq>=-30 else 'trip' if trip else 'off' if off else 'braking'
+        status='inactive' if rpm<10000 or iq>=-request/2 else 'trip' if trip else 'off' if off else 'braking'
+        last=d["t"]>=d["t"][-1]-.0005
+        final_iq=d[f'iq_true{ch}'][last].mean()
+        final_rpm=d[f'omega{ch}'][-1]*30/math.pi
         rows.append(f"{name} M{ch} {threshold(rail,sign):.3f} V static, {rpm:.0f} rpm, {iq:.2f} A before opening, "
                     f"trip {trip}, gates off {off}, bus {summary['vbus_max']:.3f} V, phase {summary[f'peak{ch}']:.2f} A, "
-                    f"banks {energy:.3f} J, {status}")
+                    f"banks {energy:.3f} J, last {final_iq:.2f} A at {final_rpm:.0f} rpm, {status}")
     return '\n'.join(rows)
 
 
@@ -106,9 +111,25 @@ def study(split=False):
             print(result,flush=True)
 
 
+def reserve():
+    # Retain the original winding cap and regeneration setting. Change
+    # only the commanded torque current in the lead-loss experiment.
+    with ThreadPoolExecutor(sc.rig.workers(2)) as pool:
+        jobs=[pool.submit(measure,(v,pair,1,'one_late'),target)
+              for target in (10,20,30,40,50,60)
+              for v,pair in [(3.3,(0,0)),(3.246,(-1,1))]]
+        for job in jobs:
+            print(job.result(),flush=True)
+
+
 if __name__=='__main__':
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--split',action='store_true')
+    group=parser.add_mutually_exclusive_group()
+    group.add_argument('--split',action='store_true')
+    group.add_argument('--reserve',action='store_true')
     args=parser.parse_args()
     sc.rig.build(trip_fixture=True)
-    study(args.split)
+    if args.reserve:
+        reserve()
+    else:
+        study(args.split)

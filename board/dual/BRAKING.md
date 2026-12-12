@@ -155,3 +155,39 @@ The 130 ms free coast gives another 0.878 J per switch. This estimate
 charges both transitions at peak current. The energy balance of the
 motor model excludes it. Keep repeat braking, case temperature and
 measured response delay on hold.
+
+## Active reversal on the controller — HOLD
+
+The [split-bank study](../../sim/21_faults/README.md#two-axis-braking-corners)
+uses closed-loop control of both shafts starting near 14,000 rpm. It asks
+for −60 A on both axes, abruptly or in twelve increments, then opens the
+receptive battery path 3 ms after the final request. Use the winding
+credit and reduced acceleration inertia assumptions in the test notes.
+Observe 12 ms after opening. This is a commanded reversal under a
+particular initial condition. The built-in fast stop has a separate
+10 A request. The results do not qualify a complete stop.
+
+| Bank state | Trials | Peak bus range | Effect |
+|---|---:|---:|---|
+| Both nominal | 4 | 57.66–57.90 V | Both still braking |
+| Early and late | 4 | 58.56–58.78 V | Both still braking, first resistor took up to 47.94 J versus 8.87 J in the second on that run |
+| Both late | 4 | 59.14–59.36 V | Both still braking |
+| One nominal left | 4 | 59.85–61.36 V | Both shut down at nominal thresholds, only M1 shut down at mixed thresholds |
+| One late left | 4 | 59.86–61.95 V | Same pattern. Earliest gate shutdown 88.25 µs after opening |
+
+All eight single-bank tests lost commanded braking on at least one
+axis. At the low rail with mixed thresholds and one late brake,
+the abrupt case ended at 13,612 and 11,574 rpm. M1 had essentially
+zero torque current and M2 retained −60.3 A. They turned another
+2.736 and 2.538 revolutions from disconnect, a difference of 0.198
+revolution. With matched banks under the same trip conditions the
+difference was 0.007 revolution. These are motor turns before any
+gearing. The effect at the load depends on transmission and coupling.
+
+Do not infer a fail-operational brake from two resistor paths or a
+shared voltage threshold. Require detection of lost capacity before
+a high-energy maneuver, a verified response to a loss during braking
+and independent support if torque disappears. Rate each path for
+unequal duty. Check external energy, shaft alignment and the allowed
+motion of each joint independently. The 12 ms window excludes most
+of the rotor's energy and any continued external drive.
