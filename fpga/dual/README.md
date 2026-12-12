@@ -231,6 +231,8 @@ the placed netlist only, not in the file.
 
 ### 4. Loading. NOT DONE, and no tool has been chosen
 
+See the [offline configuration audit and candidate review](LOADING.md). Programming remains on hold.
+
 The board brings the module's four programming pins to a header (`board/dual/circuit.py`, JTAG_PINS). A loader would
 have to be open source and is not in this project yet.
 

@@ -20,6 +20,7 @@ check:
 	@echo "== fpga/dual/build.py (place, route, timing, pins, the file to load; about five minutes)"; python3 fpga/dual/build.py; rc=$$?; \
 	  if [ $$rc -eq 2 ]; then echo "FAIL: fpga/dual/build.py was NOT RUN: nextpnr or apicula is not installed (its first lines say where it looks). Not run is not a pass."; exit 1; \
 	  elif [ $$rc -ne 0 ]; then exit 1; fi
+	@echo "== fpga/dual/file_integrity.py"; python3 fpga/dual/file_integrity.py || exit 1
 	@echo "== fpga/dual/tests/test_build_pins.py"; python3 fpga/dual/tests/test_build_pins.py || exit 1
 	@echo "== sim/16_identify/quantization.py"; python3 sim/16_identify/quantization.py || exit 1
 	@for s in docs/reference/*/verify.py; do echo "== $$s"; python3 -I $$s || exit 1; done
