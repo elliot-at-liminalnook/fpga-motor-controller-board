@@ -39,7 +39,7 @@ WHAT IS CHECKED (each line of the output is one of these; "by hand" lines compar
             where room = target - battery current (positive draw reserves 1/8); it is 32768 when the bridge is off.
   cut=batt  The battery current figure is sqrt 3 / 2 x (vd id + vq iq), from the numbers the loop itself used.
   id_fw     id_fw is within [-fw_max, 0] after every change, fw_max = min(held amps x 198, max(0, i_max - 1024)); and it follows
-            id_fw + (28672 - voltage) / 32 each period.
+            id_fw + (29491 - voltage) / 64 each period.
   brake     While the safety block is stopping (its state 2), the torque asked for is I_BRAKE with the sign
             OPPOSITE to the true electrical speed: the encoder's direction as the stand-in turns it, turned round
             when dir = 1. Both values of dir, both ways round, slow, and still (then zero).
@@ -690,7 +690,7 @@ def check_fw(log):
         a8, imax = log.p("fw_amps"), log.p("imax")
         avd, avq = np.abs(vd), np.abs(vq)
         vmag = np.maximum(avd, avq) + (np.minimum(avd, avq) >> 2) + (np.minimum(avd, avq) >> 3)
-        nxt = np.clip(idfw + ((28672 - vmag) >> 5), -fw_max(a8, imax), 0)
+        nxt = np.clip(idfw + ((29491 - vmag) >> 6), -fw_max(a8, imax), 0)
         want = np.where((run[:-1] == 1) & (run[1:] == 1) & (a8[:-1] != 0), nxt[:-1], 0)
         fc = np.array([c for c, _, _, _ in F], dtype=np.int64)
         # leave out a period in which the setting changed between two readings (the scripts change it at a reading)
@@ -912,9 +912,9 @@ def pts_fw(log):
         i = log.mark(name)
         return int(idfw[i]) if i is not None else None
     return [("id_fw with 40 A allowed and the voltage at its limit", v("deep"), -7920, 0, "40 x 198: 39.9 A"),
-            ("id_fw once the voltage is small again", v("back"), 0, 0, "28672 / 32 = 896 a period back up, held at 0"),
+            ("id_fw once the voltage is small again", v("back"), 0, 0, "29491 / 64 = 460 a period back up, held at 0"),
             ("id_fw with 200 A allowed", v("wide"), -12879, 0, "200 x 198 = 39600, held at 13903 - 1024 = 12879"),
-            ("id_fw when the limit is lowered back to 40 A", v("narrow"), 0, 0, "back up at 972 a period"),
+            ("id_fw when the limit is lowered back to 40 A", v("narrow"), 0, 0, "back up at 460 a period"),
             ]
 
 
@@ -1169,7 +1169,7 @@ def main():
         "limit=m": "iq_asked = a bit-for-bit model of the rule",
         "cut": "cut within 0 .. 1.0 at every clock, and = cut + room / 8 each period",
         "cut=batt": "battery current figure = sqrt 3 / 2 (vd id + vq iq)",
-        "id_fw": "id_fw within [-fw_max, 0], and = id_fw + (28672 - voltage) / 32 each period",
+        "id_fw": "id_fw within [-fw_max, 0], and = id_fw + (29491 - voltage) / 64 each period",
         "brake": "braking torque has the sign opposite to the electrical speed",
         "trip-stop": f"all six commands low from {N_STOP} clocks after a trip until clear-faults",
         "trip-go": "the PWM never starts after a trip until clear-faults",

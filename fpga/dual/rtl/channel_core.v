@@ -317,7 +317,7 @@ module channel_core #(
     // FIELD WEAKENING (aux bits 15:8, the most current spent on it, in amps; 0 = none). When the voltage the loop asks
     // for nears what the PWM can make, current is put AGAINST the magnets (negative id): that lowers the motor's
     // own voltage by speed x L x id, so it can go faster. The voltage magnitude is estimated as the larger of
-    // abs(vd), abs(vq) plus 3/8 of the smaller. Target 87.5% to leave duty headroom.
+    // abs(vd), abs(vq) plus 3/8 of the smaller. Target 90% to leave duty headroom.
     // Costs: the extra current heats the motor and the bridge and makes no torque; and if the bridge stops above the
     // speed the battery can hold by itself, the motor's voltage is above the bus and current flows back through the
     // MOSFETs' diodes, unasked. How much is NOT worked out yet (lesson 15 says so).
@@ -341,7 +341,7 @@ module channel_core #(
     wire        [15:0] fw_cap = (i_cap[15:10] == 6'd0) ? 16'd0 : {fw_cap_hi, i_cap[9:0]};
     wire signed [15:0] fw_max = (fw_w > {1'b0, fw_cap}) ? $signed(fw_cap) : $signed(fw_w[15:0]);
     reg  signed [15:0] id_fw;
-    wire signed [17:0] fw_n = id_fw + ($signed({1'b0, 17'd28672} - {1'b0, vmag}) >>> 5);
+    wire signed [17:0] fw_n = id_fw + ($signed({1'b0, 17'd29491} - {1'b0, vmag}) >>> 6);
     always @(posedge clk) begin
         if (rst) fw_amps <= 8'd0;
         else if (!run || id_fw == 16'sd0 || aux[15:8] >= fw_amps) fw_amps <= aux[15:8];

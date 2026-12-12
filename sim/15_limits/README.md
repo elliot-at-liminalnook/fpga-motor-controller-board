@@ -236,9 +236,22 @@ the vector length. Speed is the first motor at 120 ms, before the stop.
 | 1/8 | 29491 | 32 | 61.58 | 1484 |
 | 1/16 | 31130 | 64 | 62.59 | 1542 |
 
-Select the first trial. It starts weakening at 87.5% of the estimated
+The initial choice was the first trial. It starts weakening at 87.5% of the estimated
 voltage range. It gave the lowest observed peak at a 1.9% speed cost
 relative to the fastest trial. All five peaks exceed 60 A. The original
 5% tracking test still applies. This open speed fixture does not prove
 operation at any given current or rpm. Test actual load inertia, voltage,
 demagnetization limits and a failed stop before setting any speed limit.
+
+### Joint selection with braking
+
+The same five candidates in table order gave 48.60, 52.92, 58.13,
+48.64 and 58.83 A braking magnitude in the half millisecond before
+lead opening in brake_open_steps12. Only the third and fifth reached
+the required 54–66 A range. The fifth shut off at 121.54 ms in the
+heartbeat test, before the 176 ms attempted restart. Use **trial 3**
+for the integrated rerun. It had lower peak accelerating current than
+trial 5 and retained braking through that restart attempt (off at
+182.74 ms). Its 90% target and divisor 64 apply in both directions.
+The 70.11 A instantaneous phase peak in the staged reversal needs
+hardware review separately from the averaged acceleration criterion.

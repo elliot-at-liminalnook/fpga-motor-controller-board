@@ -349,10 +349,10 @@ size = float(np.mean(np.hypot(data["vd2"][keep], data["vq2"][keep])))
 # Either it holds the voltage at its target, or it has used all the current it is allowed and the voltage stays above
 # (changed 2026-12-09 evening: with the amps scale corrected the 30 A really is reached, and the first form of this
 # check, "holds at target", assumed it never would be).
-held = abs(estimate / 28672 - 1) < 0.03
-at_limit = -1.05 * FW_MAX < id2 < -0.90 * FW_MAX and estimate > 28672
+held = abs(estimate / 29491 - 1) < 0.03
+at_limit = -1.05 * FW_MAX < id2 < -0.90 * FW_MAX and estimate > 29491
 report((held or at_limit) and -1.05 * FW_MAX < id2 < 0,
-       f"field weakening: the FPGA's estimate of the voltage is {estimate:.0f} against its target 28672 (87.5 %), "
+       f"field weakening: the FPGA's estimate of the voltage is {estimate:.0f} against its target 29491 (90 %), "
        + ("held there (within 3 %)" if held else "above it because all the current allowed is in use" if at_limit else "NEITHER held nor at the limit")
        + f"; {-id2:.1f} A against the magnets (most allowed {FW_MAX}, within -10 % and +5 %). The true size of the voltage: {size:.0f}")
 v = size / 32768 * vbus / math.sqrt(3) * (1 - 2 * DEAD)
