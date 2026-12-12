@@ -44,22 +44,22 @@ is separate. No vendor has quoted or approved the assembly.
 
 | Boards | Parts without the module | The module | All parts, one board | The whole run |
 |---:|---:|---:|---:|---:|
-| 1 | $246.73 | $25.53 | **$272.26** | $272.26 |
-| 10 | $215.21 | $25.53 | **$240.74** | $2,407.45 |
-| 100 | $178.94 | $25.53 | **$204.47** | $20,447.00 |
+| 1 | $257.11 | $25.53 | **$282.63** | $282.63 |
+| 10 | $220.39 | $25.53 | **$245.92** | $2,459.23 |
+| 100 | $182.55 | $25.53 | **$208.08** | $20,808.27 |
 
 How the price at each quantity is taken: the seller's price break for
 (parts per board × boards). For one board the sellers' smallest orders
-add $54.87 of left-over parts (66 lines). That is not in the totals.
+add $49.47 of left-over parts (36 lines). That is not in the totals.
 
 ### How far to trust the prices
 
 | Kind | Share of one board | What it is |
 |---|---:|---|
 | lcsc | $149.43 | Read from LCSC's own pages by `tools/price` on 2026-11-29, 11-30 and 12-06. **Dated: not read again.** The scripts need Selenium and geckodriver, which this machine does not have since the move to Arch. |
-| stand-in | $5.25 | The same file, but one typical part priced for every value of its kind (one 0603 resistor for all resistors, and so on). |
-| distributor | $40.69 | Three brake ICs (DigiKey index) and six [Würth 74650195 terminals](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D), 409 listed on 2026-12-11. |
-| snippet | $76.44 | A web search's summary of a seller's page, 2026-12-10 to 12. The page itself could not be read. Check by eye before ordering. |
+| stand-in | $4.86 | The same file, but one typical part priced for every value of its kind (e.g. generic ceramic capacitor estimates). |
+| distributor | $40.83 | Three brake ICs (DigiKey index) and six [Würth 74650195 terminals](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D), 409 listed on 2026-12-11. |
+| snippet | $87.21 | A web search's summary of a seller's page, 2026-12-10 to 12. The page itself could not be read. Check by eye before ordering. |
 | guess | $0.30 | No price found. A placeholder (the pin headers and the shorting link). |
 
 ### The ten dearest lines (one board)
@@ -153,8 +153,20 @@ is 234 mW in each driver. That is a floor; lesson 02 has the full sum.
 
 ## Ratings of the parts with no maker's number
 
-Every resistor without a maker's number: 0603 thick film, 0.10 W, 1 %,
-except the precision groups marked 0.1%. The worst 0603 is the bus
+The 43 generic 0603 values now have individual candidate codes.
+The [price file](resistors.csv) records indexed US DigiKey breaks on
+December 12, with the age of each listing. The 20 precision lines
+(46 placements) use Yageo RT thin film, 0.1%. The other 23 use RC
+thick film, 1%. Both need 0.10 W at 70 °C and a 75 V ceiling.
+[Individual source documents](../datasheet-log.md#dual-rev-a-resistor-candidates-2026-12-12)
+and line links are provided. Confirm temperature coefficient, thermal
+derating, orderable suffix and stock. Unconfirmed listings, including
+zero quantities, remain holds. Check actual divider error over temperature.
+The previous column allowed 1% parts in precision positions. Discard
+earlier lists. The new capacitor purchasing field also preserves the
+higher of the circuit voltage rating and the calculated requirement.
+
+The worst 0603 is the bus
 and phase dividers' 41.2 kΩ at 20.4 mW and 29 V (limit 75 V).
 
 Every small ceramic capacitor now names 50 V and its kind: `"100n 50V

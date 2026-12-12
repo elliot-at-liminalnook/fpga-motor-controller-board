@@ -1958,3 +1958,59 @@ R168 and R175 use the Panasonic part above. The DigiKey listing showed
 7.3.4. Use pulldown 0.6 Ω typical and 1.1 Ω maximum at 50 mA. Pullup
 8.5 Ω maximum is a DC measurement. Neither is a dynamic switching
 guarantee. See [brake screens](dual/BRAKING.md).
+
+
+## Dual Rev A resistor candidates, 2026-12-12
+
+Yageo Group, individual specification sheets, page 1. Retrieved directly
+from [the manufacturer](https://yageogroup.com/). The filename is the
+part number plus `.pdf` in `docs/datasheets/`. Checked size, resistance,
+initial tolerance, rated dissipation and working voltage with
+[resistors.py](dual/resistors.py). Temperature drift, actual local
+temperature, short pulses and procurement still need qualification.
+
+| Yageo part and specification | SHA-256 prefix |
+|---|---|
+| [RT0603BRD0710KL](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0710KL) | e8f96d99930b7dbc |
+| [RT0603BRD0723K7L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0723K7L) | 5dcfb43c2c89c323 |
+| [RT0603BRD0753K6L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0753K6L) | e3f9d8f40cc7c124 |
+| [RT0603BRD0710K2L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0710K2L) | 7cee2fafdccd6e58 |
+| [RT0603BRD07453KL](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD07453KL) | 4896da55b0fc7074 |
+| [RT0603BRD07100KL](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD07100KL) | 1107eb4061b5070f |
+| [RT0603BRD0724K3L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0724K3L) | af4af78ff77b00c0 |
+| [RT0603BRD0728K7L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0728K7L) | c3365acf78c938aa |
+| [RT0603BRD0711KL](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0711KL) | 140a430dc5e528f4 |
+| [RT0603BRD07105KL](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD07105KL) | 905077d3a0f5577f |
+| [RT0603BRD0719K1L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0719K1L) | 869a3d6369744398 |
+| [RT0603BRD0719K6L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0719K6L) | 8891c4568e33bb46 |
+| [RT0603BRD071K54L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD071K54L) | 42eb8a1cfa1051ab |
+| [RT0603BRD0730K1L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0730K1L) | 410d44a0d3beb265 |
+| [RT0603BRD0730K9L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0730K9L) | 0fd596ec07972d7e |
+| [RT0603BRD071K5L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD071K5L) | 7d9213fe65196a90 |
+| [RT0603BRD0780K6L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0780K6L) | 8a80159677185e57 |
+| [RT0603BRD072K1L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD072K1L) | bf6177d015535499 |
+| [RT0603BRD0729K4L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0729K4L) | d52deb608394358e |
+| [RT0603BRD0716K5L](https://yageogroup.com/component-documentation/download/specsheet/RT0603BRD0716K5L) | 857d2e6691e795f4 |
+| [RC0603FR-0710KL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0710KL) | 900f7f1b7fc07f29 |
+| [RC0603FR-074K7L](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-074K7L) | 9c0db03a67732042 |
+| [RC0603FR-071K5L](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071K5L) | 6ec4259cda639960 |
+| [RC0603FR-072K2L](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-072K2L) | bca11968b6f9b084 |
+| [RC0603FR-071KL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071KL) | f9025982b4776d80 |
+| [RC0603FR-07100KL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07100KL) | 0abbab0137732a98 |
+| [RC0603FR-0741K2L](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0741K2L) | 102842deb757dc69 |
+| [RC0603FR-073K3L](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-073K3L) | e1d6f5f361ec6b6c |
+| [RC0603FR-071ML](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071ML) | 43685e0a4ca64a9a |
+| [RC0603FR-072R2L](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-072R2L) | cacbda611e9762d5 |
+| [RC0603FR-0718K7L](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0718K7L) | 77586dd061401d2e |
+| [RC0603FR-0747K5L](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747K5L) | 4a760290582bcdc9 |
+| [RC0603FR-07453KL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07453KL) | 70f1649cb69b62be |
+| [RC0603FR-0749K9L](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0749K9L) | adc40aab75bedfb3 |
+| [RC0603FR-072K7L](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-072K7L) | a3b550f08fba553e |
+| [RC0603FR-07100RL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07100RL) | 729c028183aa9cc7 |
+| [RC0603FR-0712KL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0712KL) | ecfdba5fe6a3be2d |
+| [RC0603FR-071M21L](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-071M21L) | 2da58e42f2ccb9f8 |
+| [RC0603FR-0733KL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0733KL) | 5bdd020f53358e39 |
+| [RC0603FR-0747KL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0747KL) | b91589ce33c8ec33 |
+| [RC0603FR-0724KL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0724KL) | 92387ca106dcf7f5 |
+| [RC0603FR-07680RL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-07680RL) | b95cae3f8658ce85 |
+| [RC0603FR-0722KL](https://yageogroup.com/component-documentation/download/specsheet/RC0603FR-0722KL) | f2d47597aa48caf8 |

@@ -52,6 +52,7 @@ import numpy as np
 HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 import circuit  # noqa: E402
+import resistors  # noqa: E402
 
 ROOT = HERE.parents[1]
 LCSC = json.loads((ROOT / "docs" / "research" / "price-estimate" / "lcsc-prices.json").read_text())
@@ -481,7 +482,10 @@ def order_for(lib, value, fp):
         return "2.54 mm pin header (no maker's part named)", "manual", MANUAL["pin header"], "no"
     k = kind_of(lib)
     if k == "R":
-        return "0603 thick-film resistor (no maker's part named)", "stand-in", ladder_lcsc("0603WAF1002T5E"), "no"
+        assert "0603" in name, name
+        key = (round(ohms(value), 5), .1 if "0.1%" in value else 1.)
+        mpn, entry = resistors.PARTS[key]
+        return mpn, "manual", entry, "BOM candidate"
     if k == "C":
         c = farads(value)
         if "1210" in name:
@@ -553,12 +557,15 @@ def main():
         elif named == "no" and kind_of(lib) == "C":
             rs = need_by_line[(value, fp)]
             worst = max(rs, key=lambda r: r["v"])
-            rating = f"at least {worst['buy']:g} V (worst {worst['v']:.1f} V across, x 1.2 = {worst['need']:.1f} V); {worst['dielectric']}"
-        elif named == "no" and kind_of(lib) == "R":
+            rating = f"at least {max(worst['stated'], worst['buy']):g} V {worst['kind']} (worst {worst['v']:.1f} V across, x 1.2 = {worst['need']:.1f} V). {worst['dielectric']}"
+        elif named == "BOM candidate" and kind_of(lib) == "R":
             rs = res_by_line[(value, fp)]
             worst = max(rs, key=lambda r: r["w"])
-            tol = "1 %" if any(tolerance_needed(r["note"]) == "1 %" for r in rs) else "5 % will do (1 % costs the same)"
-            rating = f"{tol}; {worst['rated_w']:.2f} W {'1206' if '1206' in fp else '0603'} thick film (worst {worst['w'] * 1e3:.2g} mW, {max(r['v'] for r in rs):.1f} V)"
+            nominal,tol = resistors.decode(what)
+            assert abs(nominal-ohms(value))<1e-6
+            film = 'thin' if tol==.1 else 'thick'
+            g["ds"] = resistors.SOURCE + what
+            rating = f"{tol:g}% tolerance, 0.10 W at 70 C, 75 V, 0603 {film} film (worst {worst['w'] * 1e3:.2g} mW, {max(r['v'] for r in rs):.1f} V). Check hot drift and derating"
         elif named == "no" and kind_of(lib) == "Thermistor_NTC":
             rating = "10 kohm at 25 C NTC, 0603; the curve (its 'B' value) the FPGA's table assumes is not stated in circuit.py"
         lines.append(dict(value=value, fp=name, qty=len(refs), refs=refs, order=what, named=named, kind=kind, entry=entry, ds=g["ds"], rating=rating))
@@ -732,7 +739,7 @@ def main():
     for ln in zero:
         print(f"          {ln['qty']:3d} x {ln['order'][:20]:20s} {ln['entry']['stock'][:110]}"
               + (f"   [elsewhere: {ELSEWHERE[ln['order']]}]" if ln["order"] in ELSEWHERE else ""))
-    print("        (the 0603 resistor stand-in also showed 0 at LCSC on 2026-11-29; any maker's 0603 1 % resistor will do, so it is not listed)")
+    report(all("0.1% tolerance" in ln["rating"] and ln["order"].startswith("RT0603B") for ln in lines if "0.1%" in ln["value"] and ln["fp"].startswith("R_0603")), "preserve the precision divider specifications in the purchasing fields")
     for n in BOARDS:
         report(abs(total[n] - RECORDED[n]) < 0.005, f"parts for one board at {n} board(s): ${total[n]:.2f} (BOM.md says ${RECORDED[n]:.2f})")
     md = (HERE / "BOM.md")
@@ -762,7 +769,7 @@ BY_HAND = {
     "gate_mW": 233.5,       # 139e-9 x 20e3 = 2.78 mA; x 3 x 28 V = 233.5 mW
     "series_mW": 100.5,     # 0.61 x 0.61 x 0.27 = 100.5 mW
 }
-RECORDED = {1: 272.26, 10: 240.74, 100: 204.47}       # $ of parts for one board, as written in BOM.md
+RECORDED = {1: 282.63, 10: 245.92, 100: 208.08}       # $ of parts for one board, as written in BOM.md
 
 if __name__ == "__main__":
     sys.exit(main())

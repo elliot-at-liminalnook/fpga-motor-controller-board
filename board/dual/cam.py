@@ -208,11 +208,30 @@ def verify_layers(fab,board):
     return counts
 
 
+def purchasing(row):
+    """Compare assembly instructions with the schematic value."""
+    value,fp,_,order,rating=row[3:8]
+    if fp.startswith("R_0603") and "NTC" not in value:
+        import resistors
+        nominal,tol=resistors.decode(order)
+        m=re.fullmatch(r"([0-9.]+)([kM]?)(?: [0-9.]+%)?",value)
+        require(m and abs(nominal-float(m[1])*{"":1,"k":1000,"M":1e6}[m[2]])<1e-6,
+                "resistance "+value)
+        require(tol<=(.1 if '0.1%' in value else 1.) and rating.startswith(f"{tol:g}% tolerance"),
+                "resistor tolerance "+value)
+    if fp.startswith("C_") and row[5]=="no":
+        spec=re.search(r"([0-9.]+)V (X7R|C0G)",value)
+        buy=re.match(r"at least ([0-9.]+) V (X7R|C0G)",rating)
+        require(spec and buy and float(buy[1])>=float(spec[1]) and buy[2]==spec[2],
+                "capacitor rating "+value)
+
+
 def placements(assy,board,bom):
     with bom.open() as f:
         lines=list(csv.reader(f))[1:]
     ordered={}
     for row in lines:
+        purchasing(row)
         refs=row[2].split()
         if row[14]=='none' or row[2] in ('(loose)','(module)'):
             continue
@@ -285,6 +304,14 @@ def planted(src,bom,out):
         p=fab/'dual-In2_Cu.gbr'
         p.write_bytes((fab/'dual-In1_Cu.gbr').read_bytes())
         reject('inner copper swap',lambda:verify_layers(fab,b),'In2_Cu')
+        with bom.open() as f:
+            parts=list(csv.reader(f))[1:]
+        prec=next(r for r in parts if r[3]=="10k 0.1%").copy()
+        prec[7]="1% tolerance"
+        reject("relaxed precision divider",lambda:purchasing(prec),"resistor tolerance")
+        cap=next(r for r in parts if r[3]=="100n 50V X7R").copy()
+        cap[7]="at least 10 V X7R"
+        reject("relaxed bypass capacitor",lambda:purchasing(cap),"capacitor rating")
         pos=assy/'positions.csv'
         rows=list(csv.reader(pos.read_text().splitlines()))
         index=next(i for i,r in enumerate(rows) if r[0]=='J13')
