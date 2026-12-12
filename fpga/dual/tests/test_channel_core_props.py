@@ -156,8 +156,8 @@ PLANTED = [
      "wire signed [15:0] brake0 = (turn > 16'sd0) ? -I_BRAKE : (turn < 16'sd0) ? I_BRAKE : 16'sd0;\n"
      "    wire signed [15:0] brake = (plant == 8'd10) ? -brake0 : brake0;"),
     (11, "brake", "dir is ignored (the brake goes by the sensor's own direction)",
-     "angle <= ident_force ? ident_angle : dir ? -electrical : electrical;",
-     "angle <= ident_force ? ident_angle : (dir && plant != 8'd11) ? -electrical : electrical;"),
+     "angle <= dir ? -electrical : electrical;",
+     "angle <= (dir && plant != 8'd11) ? -electrical : electrical;"),
     # The independent safety state machine now goes OFF at the next tick
     # too. Corrupt the synchronised indication itself during wake. Corrupting
     # only the PWM mask can prolong PWM but cannot cause the forbidden start.
@@ -178,12 +178,12 @@ PLANTED = [
      "foc_checked && !foc_bad && ident_mul_ok;",
      "foc_checked && !foc_bad && (ident_mul_ok || plant == 8'd17);"),
     (18, "trip-stop", "the PWM stops 20 clocks late  [on the proposed change]",
-     "    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START)) pwm (",
+     "    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START), .MIN_CMD(24)) pwm (",
      "    reg [7:0] plant; reg fixon;\n"
      "    reg [19:0] gate_d;\n"
      "    always @(posedge clk) gate_d <= {gate_d[18:0], run && awake && !halt};\n"
      "    wire late_gate = gate_d[19];\n"
-     "    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START)) pwm ("),
+     "    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START), .MIN_CMD(24)) pwm ("),
     (19, "reset-pls", "the latch is not clocked after reset",
      "if (!booted) begin booted <= 1'b1; pulse <= 4'd8; end",
      "if (!booted) begin booted <= 1'b1; pulse <= (plant == 8'd19) ? 4'd0 : 4'd8; end"),

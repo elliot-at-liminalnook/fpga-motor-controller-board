@@ -86,8 +86,8 @@ C = "hc <= run && (cnt < cc); lc <= run && !(cnt < cc);"
 BLIP = "(cnt == HALF / 2 && !up)"
 # (name, [(text to find, text to put instead), ...], the properties that must fail)
 FAULTS = [
-    ("low_side_not_through_dead_time", [(".want_h(ha), .want_l(la), .h(inh[0]), .l(inl[0]));",
-                                         ".want_h(ha), .want_l(la), .h(inh[0]), .l());\n    assign inl[0] = la;")], ["both_on"]),
+    ("low_side_not_through_dead_time", [(".want_h(ha && start_h[0]), .want_l(la && start_l[0]), .h(inh[0]), .l(inl[0]));",
+                                         ".want_h(ha && start_h[0]), .want_l(la && start_l[0]), .h(inh[0]), .l());\n    assign inl[0] = la;")], ["both_on"]),
     ("dead_time_2_short_after_low", [("            l <= 1'b0; t <= DEAD;", "            l <= 1'b0; t <= DEAD - 2;")], ["dead_min", "min_off"]),
     ("dead_time_2_short_after_high", [("h <= 1'b0; t <= DEAD;", "h <= 1'b0; t <= DEAD - 2;")], ["dead_min", "min_off"]),
     ("dead_time_1_long_after_high", [("h <= 1'b0; t <= DEAD;", "h <= 1'b0; t <= DEAD + 1;")], ["dead_exact", "min_pulse"]),

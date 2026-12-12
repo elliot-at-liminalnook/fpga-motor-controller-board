@@ -278,3 +278,23 @@ Not checked:
 - whether a pin can pulse as the loaded design takes over (Gowin does not say; `POWERUP.md` has what the documents
   do say, interval by interval);
 - See [driver programming](DRV8353.md) for gate settings. Phase and temperature acquisition require separate checks.
+
+### Pulse admission in the Rev A integration build
+
+The dual channels select `MIN_CMD=24` at 36 MHz. The trial design keeps
+the original default of one sample. A fresh complementary drive command
+must have 24 consecutive carrier samples available. Starts that would
+need an unknown comparison after a valley are deferred. Once active,
+the original compare and the inhibit paths determine when to stop.
+No pulse is extended to reach the target. A fault may interrupt one at
+any time. The 104-clock blanking interval remains in force.
+
+`tests/test_pulse_admission.py` evaluates the carrier sample by sample
+for 7.92 million clocks on three legs, with all 901 compare settings,
+random changes, interruptions and an intentionally shortened lookahead.
+See [closed-loop comparison](../../sim/21_faults/README.md#minimum-commands-during-braking)
+and [device stress](../../sim/02_gate_drive/MITIGATION.md). A valid digital
+command still needs physical validation at the gate and phase node.
+
+Both channels also use the [fast transition check](../../sim/28_encoder_path/README.md#repeated-fast-transitions).
+Verify the installed encoder against its timing assumptions.

@@ -84,6 +84,17 @@ void drive(double rpm, int dir, double cm, int start_at) {
 int main() {
     for(double rpm:{15660.,19040.,30000.}) for(int d:{-1,1}) for(double cm:{-1.5,1.5})
         drive(rpm,d,cm,d==1?73:4218);
+    for(int dir:{-1,1}) {
+        start();
+        for(int i=1;i<=64;i++) hold(ab(dir*i),i%3?6:7);
+        hold(0);
+        check(!g.fault,"seventh clock breaks an otherwise fast train");
+        for(int i=1;i<=4;i++) hold(ab(dir*i),6);
+        hold(0);
+        check(g.fault,"four transitions spaced six clocks latch");
+        g.clear=1; tick(0); g.clear=0; hold(0);
+        check(!g.fault,"clear also clears the burst history");
+    }
     start(); hold(7,2); hold(0);
     check(!g.fault && !g.count && !g.index_seen,"two-clock disturbance on all inputs suppressed");
     hold(3); hold(0);

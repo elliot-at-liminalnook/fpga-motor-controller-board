@@ -473,7 +473,7 @@ module channel_core #(
         end
     end
 
-    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START)) pwm (.clk(clk), .rst(rst), .run(run && awake && !halt), .cmp_a(pwm_a), .cmp_b(pwm_b),
+    pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START), .MIN_CMD(24)) pwm (.clk(clk), .rst(rst), .run(run && awake && !halt), .cmp_a(pwm_a), .cmp_b(pwm_b),
         .cmp_c(pwm_c), .inh(inh), .inl(inl), .sample(sample), .valley(valley));
     assign proof_tick = sample;
     assign trip_sync = t2;
@@ -540,6 +540,22 @@ module encoder_guard(
 
     quad_enc relative (.clk(clk), .rst(rst || !fill[3]), .a(clean[0]), .b(clean[1]), .z(1'b0), .count(count));
     wire illegal = &(prev[1:0] ^ clean[1:0]);
+    // A single narrow interval may be jitter. Four filtered edges
+    // with three consecutive gaps <= 6 clocks span <= 18 clocks.
+    // At 30 krpm and 8192 counts/turn three ordinary gaps span 26.37.
+    wire moved_ab = |(prev[1:0] ^ clean[1:0]);
+    reg [2:0] recent;
+    reg [1:0] fast_gaps;
+    wire too_fast = moved_ab && recent != 0 && fast_gaps == 2;
+    always @(posedge clk) begin
+        if (rst || !fill[3] || clear) begin
+            recent <= 0;
+            fast_gaps <= 0;
+        end else if (moved_ab) begin
+            recent <= 6;
+            fast_gaps <= recent == 0 ? 0 : fast_gaps + 1'b1;
+        end else if (recent != 0) recent <= recent - 1'b1;
+    end
     wire index_edge = clean[2] && !prev[2];
     reg [12:0] anchor;
     reg signed [14:0] travel;
@@ -559,7 +575,7 @@ module encoder_guard(
             travel <= 0;
             anchor <= 0;
         end else begin
-            if (illegal || missing || (stuck && !index_edge) ||
+            if (illegal || too_fast || missing || (stuck && !index_edge) ||
                 (index_edge && index_seen && displaced)) fault <= 1;
             if (index_edge) begin
                 if (!index_seen) anchor <= count;

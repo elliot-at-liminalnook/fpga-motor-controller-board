@@ -4,7 +4,7 @@
 //   sample : one clock long, when the counter reaches the top (the middle of the low switches' on-time)
 //   valley : one clock long, when the counter is back at 0; new compare values are taken only here
 // run = 0 turns all six switches off (the motor coasts).
-module pwm3 #(parameter HALF = 900, parameter W = 11, parameter DEAD = 15, parameter START = 0) (
+module pwm3 #(parameter HALF = 900, parameter W = 11, parameter DEAD = 15, parameter START = 0, parameter MIN_CMD = 1) (
     input  wire         clk, rst, run,
     input  wire [W-1:0] cmp_a, cmp_b, cmp_c,
     output wire [2:0]   inh, inl,
@@ -33,9 +33,32 @@ module pwm3 #(parameter HALF = 900, parameter W = 11, parameter DEAD = 15, param
         hb <= run && (cnt < cb); lb <= run && !(cnt < cb);
         hc <= run && (cnt < cc); lc <= run && !(cnt < cc);
     end
-    deadtime #(.DEAD(DEAD)) da (.clk(clk), .rst(rst), .want_h(ha), .want_l(la), .h(inh[0]), .l(inl[0]));
-    deadtime #(.DEAD(DEAD)) db (.clk(clk), .rst(rst), .want_h(hb), .want_l(lb), .h(inh[1]), .l(inl[1]));
-    deadtime #(.DEAD(DEAD)) dc (.clk(clk), .rst(rst), .want_h(hc), .want_l(lc), .h(inh[2]), .l(inl[2]));
+
+    // Admit a new command only if the next MIN_CMD carrier samples
+    // (including this one) stay on its side of the comparison. A low
+    // command can span the peak. At the valley, where new widths arrive,
+    // defer any uncertain starts. Never extend a command or delay a stop.
+    localparam [W:0] LOOK = MIN_CMD - 1;
+    wire [W:0] ahead = {1'b0,cnt} + LOOK;
+    wire over_peak = ahead > HALF;
+    wire [W:0] end_count = up ? (over_peak ? 2*HALF-ahead : ahead) : {1'b0,cnt}-LOOK;
+    wire can_start = up || cnt >= MIN_CMD;
+    wire [2:0] low_at_end = {end_count >= cc, end_count >= cb, end_count >= ca};
+    reg [2:0] may_h, may_l;
+    always @(posedge clk) begin
+        may_h <= {3{can_start && !over_peak && up}} & ~low_at_end |
+                 {3{can_start && !up}};
+        may_l <= {3{can_start}} & low_at_end;
+    end
+    // Once asserted, only the original request controls pulse termination.
+    wire [2:0] start_h = MIN_CMD == 1 ? 3'b111 : may_h | inh;
+    wire [2:0] start_l = MIN_CMD == 1 ? 3'b111 : may_l | inl;
+    generate if (MIN_CMD < 1 || MIN_CMD > HALF) begin : invalid_command
+        MIN_CMD_must_be_in_1_to_HALF invalid_setting();
+    end endgenerate
+    deadtime #(.DEAD(DEAD)) da (.clk(clk), .rst(rst), .want_h(ha && start_h[0]), .want_l(la && start_l[0]), .h(inh[0]), .l(inl[0]));
+    deadtime #(.DEAD(DEAD)) db (.clk(clk), .rst(rst), .want_h(hb && start_h[1]), .want_l(lb && start_l[1]), .h(inh[1]), .l(inl[1]));
+    deadtime #(.DEAD(DEAD)) dc (.clk(clk), .rst(rst), .want_h(hc && start_h[2]), .want_l(lc && start_l[2]), .h(inh[2]), .l(inl[2]));
 endmodule
 
 // One half-bridge: never both switches on, and DEAD clocks with both off between one going off and the other on.

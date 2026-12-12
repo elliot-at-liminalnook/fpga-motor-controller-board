@@ -35,3 +35,24 @@ first index and small slips inside the acceptance window can also escape.
 Check position mechanically and perform a monitored rotation with gate
 drive inhibited before using closed-loop torque. A load-bearing joint
 needs its independent mechanical support throughout.
+
+## Repeated fast transitions
+
+One short interval is possible with jitter. The burst check latches
+bit 13 on four successive filtered A/B edges separated by three gaps
+of at most six clocks each. With 8,192 counts per revolution that
+corresponds to at least 43,945 rpm over those three steps. The 30,000 rpm
+test averages 26.37 clocks for three counts. The digital boundary test
+repeats gaps of 6, 6 and 7 clocks without tripping, then trips on 6, 6
+and 6, in both directions. A seventh clock breaks the streak. An explicit
+clear discards its history.
+
+In the earlier pulse-admission build the 20-count injection on the first
+axis mimicked legal motion until an index check. Gate shutdown took
+3,078.5 µs, missing the 95 µs test limit. In the revised pilot shutdown
+took 1.19 µs on that injection. The second axis with 400 additional
+counts scheduled over 20 ms shut off at 101 µs. The actual time to detect
+a slip depends on edge phase and whether the sequence appears plausible.
+This check is separate from overspeed protection. Validate the sensor's
+phase tolerance, resolution and edge spacing before changing the speed
+range or encoder.

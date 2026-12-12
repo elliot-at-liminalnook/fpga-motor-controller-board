@@ -28,7 +28,7 @@ FAULTS = [
     ("extra_delay", "trial_top.v", "always @(posedge clk) go <= adc_done;", "reg go0; always @(posedge clk) begin go0 <= adc_done; go <= go0; end\n    reg [3:0] go_pad;", "sampling instant"),
     ("dead_time_gone", "pwm3.v", "h <= 1'b0; t <= DEAD;", "h <= 1'b0; t <= 0;", "less than"),
     ("dead_time_long", "pwm3.v", "h <= 1'b0; t <= DEAD;", "h <= 1'b0; t <= 3 * DEAD;", "of dead time"),
-    ("both_on", "pwm3.v", ".want_h(ha), .want_l(la), .h(inh[0]), .l(inl[0]));", ".want_h(ha), .want_l(la), .h(inh[0]), .l());\n    assign inl[0] = la;", "on together"),
+    ("both_on", "pwm3.v", ".want_h(ha && start_h[0]), .want_l(la && start_l[0]), .h(inh[0]), .l(inl[0]));", ".want_h(ha && start_h[0]), .want_l(la && start_l[0]), .h(inh[0]), .l());\n    assign inl[0] = la;", "on together"),
     ("timeout_ignored", "safety.v", "alive    <= seen && (quiet != TIMEOUT);", "alive    <= seen;", "the heartbeat stops"),
     ("ramp_skipped", "safety.v", "if (at_zero || ramp_end) state <= OFF;", "state <= OFF;", "the ramp:"),
     ("ramp_never_ends", "safety.v", "id_ref <= id_next; iq_ref <= iq_next;", "id_ref <= id_ref; iq_ref <= iq_ref;", "the ramp:"),
