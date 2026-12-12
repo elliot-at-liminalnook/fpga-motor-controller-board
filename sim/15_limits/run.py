@@ -107,6 +107,7 @@ def features():
     Channel 2: 30 A asked with up to 30 A of field weakening; runs on to its top speed."""
     s = rig.Scenario(T_FEAT)
     s.setup.extend(["PRECOOLED","ENVELOPE_FIXTURE"])
+    s.setup.append("METER")
     start(s)
     s.event(T_END, "run", 0)       # then the stop line: both bridges off, channel 2 above the speed the battery holds by itself
     s.write(1e-3, 1, 30, amps(BATT_MAX)); s.write(1e-3, 1, 31, amps(REGEN_MAX))
@@ -302,21 +303,35 @@ print("5. The battery limits and field weakening (full battery)")
 data, summary, events = feat
 trips = [key for t, key, v in events if (key.endswith("_TRIP") and v == 1 or key.endswith("GATES_OFF") and v == 1) and T_GO < t < T_END]
 report(not trips, "no trip and no fault" if not trips else f"STOPPED: {trips}")
-# channel 1 alone draws from the battery while channel 2 is still slow; take the battery current, less channel 2's
-# share worked out by hand (its torque x speed + its heat, over the bus)
+# A pack meter alone cannot separate the channels. The previous estimate
+# subtracted M2 torque and winding power but omitted its diode loss and
+# link energy. Cross-check the two direct bridge meters by charge balance.
+def bridge(t0):
+    t=data["t"]
+    samples=np.flatnonzero((t>=t0)&(t<t0+.004))
+    start,end=samples[0]-1,samples[-1]
+    elapsed=t[end]-t[start]
+    assert start>=0 and np.allclose(np.diff(t[start:end+1]),elapsed/len(samples))
+    delta=(data["link_charge"][end]-data["link_charge"][start])/elapsed
+    ib,i1,i2=[np.mean(data[k][samples]) for k in ("ibatt","dc1","dc2")]
+    error=ib-i1-i2-delta
+    # Small bus voltage dividers draw a few mA. No dump or TVS current here.
+    report(abs(error)<.01 and not np.any(data["itvs"][samples]),
+           f"pack {ib:.4f} A = M1 {i1:.4f} + M2 {i2:.4f} + capacitor {delta:.4f} + residual {error:.4f} A (under 10 mA)")
+    return i1
+
+
 for t0 in (0.06, 0.12):            # (by 0.18 s channel 1 is at the speed where the voltage runs out, and draws less by itself)
     vb = mean(data, "vbus", t0, t0 + 4e-3)
-    ch2 = (KT * mean(data, "iq_true2", t0, t0 + 4e-3) * mean(data, "omega2", t0, t0 + 4e-3) + 1.5 * (mean(data, "iq_true2", t0, t0 + 4e-3) ** 2 + mean(data, "id_true2", t0, t0 + 4e-3) ** 2) * R) / vb
-    ch1 = mean(data, "ibatt", t0, t0 + 4e-3) - ch2
+    ch1 = bridge(t0)
     report(0.85 * BATT_MAX < ch1 < 1.10 * BATT_MAX,
-           f"at {t0 * 1e3:.0f} ms channel 1 draws {ch1:.1f} A from the battery (limit {BATT_MAX:.0f} A; within -15 % and +10 %: the FPGA's figure leaves out switching losses), "
+           f"at {t0 * 1e3:.0f} ms channel 1 draws {ch1:.3f} A from the DC link (limit {BATT_MAX:.0f} A; within -15 % and +10 %: the FPGA's figure leaves out switching losses), "
            f"with {mean(data, 'iq_true1', t0, t0 + 4e-3):.1f} A in the motor at {mean(data, 'omega1', t0, t0 + 4e-3):.0f} rad/s. By hand, {BATT_MAX:.0f} A x {vb:.1f} V / speed / Kt = "
            f"{BATT_MAX * vb / max(mean(data, 'omega1', t0, t0 + 4e-3), 1) / KT:.1f} A, less what heats the windings")
 t0 = T_BRAKE + 10e-3
 vb = mean(data, "vbus", t0, t0 + 4e-3)
-ch2 = (KT * mean(data, "iq_true2", t0, t0 + 4e-3) * mean(data, "omega2", t0, t0 + 4e-3) + 1.5 * (mean(data, "iq_true2", t0, t0 + 4e-3) ** 2 + mean(data, "id_true2", t0, t0 + 4e-3) ** 2) * R) / vb
-ch1 = mean(data, "ibatt", t0, t0 + 4e-3) - ch2
-report(-1.15 * REGEN_MAX < ch1 < -0.8 * REGEN_MAX, f"braking, channel 1 returns {-ch1:.1f} A to the battery (limit {REGEN_MAX:.0f} A, within -20 % and +15 %), "
+ch1 = bridge(t0)
+report(-1.15 * REGEN_MAX < ch1 < -0.8 * REGEN_MAX, f"braking, channel 1 returns {-ch1:.3f} A to the DC link (limit {REGEN_MAX:.0f} A, within -20 % and +15 %), "
        f"braking with {mean(data, 'iq_true1', t0, t0 + 4e-3):.1f} A of the 60 asked")
 w2 = mean(data, "omega2", T_END - 4e-3, T_END)
 id2 = mean(data, "id_true2", T_END - 4e-3, T_END)

@@ -209,7 +209,8 @@ struct Board {
     std::map<std::string, int> rindex;                            // a resistor's reference -> where it is in the solver (lesson 22 gives each its own error)
     void R(const std::string& ref, const std::string& a, const std::string& b, double ohm) { rindex[ref] = (int)s.res.size(); s.res.push_back({s.node(a), s.node(b), 1 / ohm}); }
     void C(const std::string&, const std::string& a, const std::string& b, double f) { s.cap.push_back({s.node(a), s.node(b), f / H, 0}); }
-    void Cesr(const std::string& n, const std::string& a, const std::string& b, double f, double esr) { R(n, a, n + "#", esr); C(n, n + "#", b, f); }
+    std::vector<size_t> link_caps;
+    void Cesr(const std::string& n, const std::string& a, const std::string& b, double f, double esr) { if (n=="bulk" || n=="ceramics") link_caps.push_back(s.cap.size()); R(n, a, n + "#", esr); C(n, n + "#", b, f); }
     int L(const std::string&, const std::string& a, const std::string& b, double h) { s.ind.push_back({s.node(a), s.node(b), H / h, 0}); return (int)s.ind.size() - 1; }
     int V(const std::string&, const std::string& a, const std::string& b, double volts) { s.src.push_back({s.node(a), s.node(b), volts}); return (int)s.src.size() - 1; }
     int SW(const std::string& a, const std::string& b, double ohm) { s.sw.push_back({s.node(a), s.node(b), 1 / ohm, false}); return (int)s.sw.size() - 1; }
@@ -217,12 +218,12 @@ struct Board {
     // ---- MOSFETs: a switch from drain to source, and the diode every MOSFET has from source to drain
     // A gate net's state (on or off, set by the gate driver) is kept by number: looking each up by name every clock
     // took a third of the run's time (2026-12-10). The logic is the same.
-    struct Fet { std::string ref, gate; int sw, drain, source, g; };
+    struct Fet { std::string ref, gate; int sw, drain, source, g, diode; };
     std::vector<Fet> fets;
     std::map<std::string, int> gindex; std::vector<char> gate;    // gate net -> its number; number -> on or off
     int gnet(const std::string& n) { auto it = gindex.find(n); if (it != gindex.end()) return it->second; gindex[n] = (int)gate.size(); gate.push_back(0); return (int)gate.size() - 1; }
     void fet(const std::string& ref, const std::string& g, const std::string& dr, const std::string& so) {
-        fets.push_back({ref, g, SW(dr, so, FET_RON), s.node(dr), s.node(so), gnet(g)});
+        fets.push_back({ref, g, SW(dr, so, FET_RON), s.node(dr), s.node(so), gnet(g), (int)s.dio.size()});
         s.dio.push_back({s.node(so), s.node(dr), FET_DIODE_V, 1 / FET_DIODE_R, false});
     }
     // ---- current amplifier (INA240): output = middle of its two reference pins + gain x (IN+ - IN-), one pole, slew limit, rails
@@ -472,7 +473,7 @@ int main(int argc, char** argv) {
     Verilated::commandArgs(argc, argv);
     Board b;
     build_board(b);
-    bool block_return=false, with_dump=false;
+    bool block_return=false, with_dump=false, meter=false;
     double tvs_v = TVS_V, tvs_r = TVS_R;
     {   // the motors and the battery of this run: lines "M <channel> <what> <value>" and "G <what> <value>", before anything is built
         std::ifstream in(argv[1]); std::string line;
@@ -561,6 +562,7 @@ int main(int argc, char** argv) {
             std::istringstream ls(line); std::string kind; ls >> kind;
             if (kind == "T") ls >> total;
             else if (kind == "HOST") live_host=true;
+            else if (kind == "METER") meter=true;
             else if (kind == "PRECOOLED") precooled=true;
             else if (kind == "ENVELOPE_FIXTURE") envelope_fixture=true;
             else if (kind == "TRIP_FIXTURE") fault_fixture=true;
@@ -602,6 +604,12 @@ int main(int argc, char** argv) {
     FILE* ev = fopen((std::string(argv[2]) + ".events").c_str(), "w");
     fprintf(log, "t,vbus,ibatt");
     for (int ch = 1; ch <= 2; ch++) fprintf(log, ",ia%d,ib%d,ic%d,theta%d,omega%d,torque%d,id_true%d,iq_true%d,id_fpga%d,iq_fpga%d,iq_ref%d,state%d,en%d,trip%d,pos%d,speed%d,vbus_code%d,curr_a%d,status%d,vd%d,vq%d", ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch, ch);
+    double drawn[2]={};
+    if (meter) {
+        if (b.fets.size()!=12 || b.link_caps.size()!=2) return 2;
+        for (int k=0;k<12;k+=2) if (b.fets[k].drain!=vbus) return 2;
+        fprintf(log,",dc1,dc2,link_charge");
+    }
     fprintf(log, ",wdt_ok,count1,count2,itvs\n");
     FILE* sense = b.tol.on ? fopen((std::string(argv[2]) + ".sense").c_str(), "w") : nullptr;     // once a PWM period: what the three-currents check saw
     double true_peak[2] = {0, 0}; long trip_at[2] = {-1, -1}; double trip_i[2] = {0, 0}; int trip_side[2] = {0, 0}; bool trip_clear[2] = {false, false};
@@ -848,6 +856,16 @@ int main(int argc, char** argv) {
             fprintf(sense, "%.7f %d %d %d %d %d %d\n", t, n + 1, lo, (int)CORE(n, off_run), (int)(int16_t)CORE(n, ia), (int)(int16_t)CORE(n, ib), (int)(int16_t)CORE(n, c_last)); }
             SENSE(0) SENSE(1)
         }
+        // Integrate the actual six upper switches and their anti-parallel
+        // diodes. No controller estimates or motor loss models enter this meter.
+        if (meter) for (int k=0;k<12;k+=2) {
+            const auto& fet=b.fets[k];
+            const auto& sw=b.s.sw[fet.sw];
+            const auto& diode=b.s.dio[fet.diode];
+            double vds=b.s.v(vbus)-b.s.v(fet.source);
+            drawn[k/6]+=vds*(sw.on ? sw.g : 1e-9)
+                       +(diode.on ? (vds+diode.vf)*diode.g : vds*1e-9);
+        }
         since++; ibsum += b.s.ind[lead].i * lead_sign;
         for (int ch = 0; ch < 2; ch++) {                                 // the true currents along and across the magnets, averaged over a PWM period
             const Board::Motor& m = b.motor[ch]; double te = m.pairs * m.theta, al = (2 * m.i[0] - m.i[1] - m.i[2]) / 3, be = (m.i[1] - m.i[2]) / std::sqrt(3.0);
@@ -865,6 +883,12 @@ int main(int argc, char** argv) {
                 int vb = ch ? CORE(1, vbus) : CORE(0, vbus);
                 fprintf(log, ",%.4f,%.4f,%.4f,%.6f,%.4f,%.5f,%.4f,%.4f,%d,%d,%d,%d,%d,%d,%d,%d,%d,%.5f,%d,%d,%d", m.i[0], m.i[1], m.i[2], m.theta, m.omega, m.torque, idt, iqt, idf, iqf, iqr, st,
                         (int)b.d[enable[ch]], (int)b.d[trip[ch]], pos, sp, vb, b.s.v(b.s.node("M" + std::to_string(ch + 1) + "_CURR_A")), (int)(ch ? CORE(1, status) : CORE(0, status)), (int)(int16_t)(ch ? CORE(1, vd) : CORE(0, vd)), (int)(int16_t)(ch ? CORE(1, vq) : CORE(0, vq)));
+            }
+            if (meter) {
+                double charge=0;
+                for (auto k:b.link_caps) charge+=b.s.cap[k].g*H*b.s.cap[k].v;
+                fprintf(log,",%.7f,%.7f,%.12f",drawn[0]/since,drawn[1]/since,charge);
+                drawn[0]=drawn[1]=0;
             }
             fprintf(log, ",%d,%d,%d,%.4f\n", (int)b.d[wdt_ok], (int)CORE(0, count), (int)CORE(1, count), b.s.dio[tvs].on ? (b.s.v(vbus) - tvs_v) / tvs_r : 0.0);
             since = 0;
