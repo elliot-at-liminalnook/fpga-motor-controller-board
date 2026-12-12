@@ -50,11 +50,30 @@ connections. See [pin sources](../datasheet-log.md) and the
 end-to-end FPGA test and bench measurements before relying on diagnostics.
 The 1 V sink level, 20 counts of conversion uncertainty, 20% capacitance
 increase and 65 °C departure from room temperature on 1% resistors are
-engineering allowances. The 0.1% parts need a temperature and aging
-budget. The 5.6 V pin limit leaves little transient margin and the
+engineering allowances. The 0.1% parts still need an aging and solder-shift
+budget. The 5.6 V recommended input limit leaves little margin and the
 normal common-mode specification ends at the positive rail. Operation
 above that rail is unproven. An opened top part can have the whole
 transient across its failed joint. Verify spacing and voltage withstand.
+
+### Temperature sensitivity
+
+For a separate 100 K excursion, take initial tolerance plus 25 ppm/K
+for the precision resistors and 100 ppm/K for the 1% parts. Use
+3.246–3.390 V supply and ±3 mV offset. See [resistor data](../datasheet-log.md)
+and the [LM339LV limits on pp. 6 and 12](https://www.ti.com/lit/ds/symlink/lm339lv.pdf).
+Under these assumptions, the static low trip spans 20.923–23.667 V.
+The upper trip spans 58.686–62.539 V. Keep the wider 58.2–63.9 V
+system allowance for brake and surge studies. Offsets at the actual
+supply, shared return noise, ADC leakage, temperature gradients,
+power-up and fault dynamics require validation.
+
+With a single upper short or lower open and 93.6 V applied, the worst
+of 896 high-going corners per motor reaches **5.5226 V**. This leaves
+77 mV to the 5.6 V recommended input limit. A static 94.912 V bus
+exhausts that margin. The 6 V absolute maximum is a stress limit.
+This calculation applies to the bus divider, not the switching node
+on an individual transistor. Measure both at their own returns.
 
 The common latch only proves at least one comparator responded. Test
 each path separately on a fixture. An input 7 short to supply, a bad

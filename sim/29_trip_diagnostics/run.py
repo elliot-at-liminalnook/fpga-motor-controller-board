@@ -45,17 +45,21 @@ for motor in circuit.CHANNELS:
     circuit.ov_arms(m+"OV_SENSE")
     up=[numeric(part(f"over-voltage divider, upper {i}")[3]) for i in range(1,4)]
     lo=[numeric(part(f"over-voltage divider, lower {i}")[3]) for i in range(1,5)]
-    ratios=[]
-    for r in product((.999,1.001),repeat=7):
-        a,b=np.array(up)*r[:3],np.array(lo)*r[3:]
-        worst=0
-        # Open upper or short lower goes to zero and asserts UV.
-        # Short upper or open lower can increase the comparator voltage.
-        for i in range(7):
-            upper=sum(a)-(a[i] if i<3 else 0)
-            g=sum(1/b)-(1/b[i-3] if i>=3 else 0)
-            ratios.append(1/(1+upper*g))
+    def faults(error):
+        ratios=[]
+        for r in product((1-error,1+error),repeat=7):
+            a,b=np.array(up)*r[:3],np.array(lo)*r[3:]
+            # Open upper or short lower goes to zero and asserts UV.
+            for i in range(7):
+                upper=sum(a)-(a[i] if i<3 else 0)
+                g=sum(1/b)-(1/b[i-3] if i>=3 else 0)
+                ratios.append(1/(1+upper*g))
+        return ratios
+    ratios=faults(.001)
     peak=93.6*max(ratios)
+    drift=faults(.0035)
+    assert len(drift)==896 and peak<93.6*max(drift)<5.6
+    print(f"PASS {m}100 K drift screen, peak {93.6*max(drift):.4f} V, 5.6 V reached at {5.6/max(drift):.3f} V bus")
     assert peak<5.6 and abs(peak-93.6*3300/(53000+3300))<.012
     assert 93.6*3300/(41200+3300)>6  # old top short, and a single old low open would put the full bus on the pin
     print(f"PASS {m}{len(ratios)} rising single fault corners, <= {peak:.3f} V at 93.6 V. Old circuit exceeds 6 V")
@@ -79,6 +83,19 @@ for motor in circuit.CHANNELS:
             UV.append((rail*c/(a+b+c)+offset)*(1+sum(up)*(1+t)*sum(1/np.array(lo))/(1-t)))
     assert min(UV)>20 and max(UV)<24
     print(f"PASS {m}UV {min(UV):.2f} to {max(UV):.2f} V. A zero sense node trips, 24 V is above the modeled range")
+    # At 100 K excursion assume 25 ppm/K for precision parts and
+    # 100 ppm/K for ordinary 1% parts. Include 3 mV offset at each end.
+    low,high=[],[]
+    for rail,offset,t,d,e in product((3.246,3.390),(-.003,.003),(-.0035,.0035),(-.0035,.0035),(-.02,.02)):
+        factor=1+sum(up)*(1+t)*sum(1/np.array(lo))/(1-t)
+        fl=(1+e)*bottom/((1-e)*(top+middle)+(1+e)*bottom)
+        fh=(1+d)*vl/((1+d)*vl+(1-d)*vu)
+        low.append((rail*fl+offset)*factor)
+        high.append((rail*fh+offset)*factor)
+        assert 2820<4096*fh-20 and 4096*fh+20<2940
+        assert 2960<4096*(1-fl)-20 and 4096*(1-fl)+20<3115 and top==bottom
+    assert 20<min(low)<max(low)<24 and 58.2<min(high)<max(high)<63.9
+    print(f"PASS {m}100 K static UV {min(low):.3f} to {max(low):.3f} V, OV {min(high):.3f} to {max(high):.3f} V")
     # Disarmed test. Check time-domain response independently in ngspice.
     # Capacitors at +20%, external test sink at a deliberately poor 1.0 V.
     with tempfile.TemporaryDirectory() as td:
