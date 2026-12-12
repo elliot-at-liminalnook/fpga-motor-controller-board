@@ -35,6 +35,7 @@ usage: fit.py [--limit N]     exits 1 if LUT4 + ALU is over N (default 18000), o
 """
 import os
 import pathlib
+import mapping
 import re
 import shutil
 import subprocess
@@ -62,8 +63,9 @@ with tempfile.TemporaryDirectory() as tmp:
     shutil.copy(FPGA / "trial" / "rtl" / "sin1024.hex", tmp)
     script = pathlib.Path(tmp) / "fit.ys"
     script.write_text(f"read_verilog -sv -DMUL_DSP_GOWIN {' '.join(map(str, FILES))}\n"
+                      f"{mapping.comparators('dual_top')}"
                       "synth_gowin -top dual_top -family gw5a -noflatten -nolutram -run begin:map_luts\n"
-                      f"abc -exe {abc} -lut 4 -dress\n"
+                      f"{mapping.lut4(abc)}"
                       "synth_gowin -top dual_top -family gw5a -noflatten -nolutram -run map_cells:\nstat\n")
     done = subprocess.run([yosys, "-q", "-l", "fit.log", "fit.ys"], cwd=tmp, env=env, capture_output=True, text=True)
     log = (pathlib.Path(tmp) / "fit.log").read_text() if (pathlib.Path(tmp) / "fit.log").exists() else ""

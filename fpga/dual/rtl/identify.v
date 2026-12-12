@@ -109,18 +109,22 @@ module identify #(
     wire        near = dpos == 16'd0 || dpos == 16'd1 || dpos == 16'hffff;
     wire signed [16:0] drift = avg - prev;
     // one divider: 48 bits by 32, a bit a clock
-    reg [47:0] num, num_in, quo;
+    reg [47:0] num_in, quo;
     reg [31:0] den;
-    reg [48:0] rem;
+    reg [31:0] rem;
     reg [5:0]  bit_n;
     reg        div_busy, div_go;
-    wire [48:0] rem_next = {rem[47:0], num[47]};
+    // The high end of quo still holds the unused numerator bits.
+    // After each step rem < den (nonzero). Thus the trial remainder
+    // needs 33 bits, and one subtract gives both comparison and result.
+    // For den==0 this still shifts in 48 ones as in the original.
+    wire [32:0] trial = {rem,quo[47]};
+    wire [33:0] difference = {1'b0,trial} - {2'b0,den};
     always @(posedge clk) begin
-        if (div_go) begin num <= num_in; rem <= 0; quo <= 0; bit_n <= 6'd48; div_busy <= 1'b1; end
+        if (div_go) begin rem <= 0; quo <= num_in; bit_n <= 6'd48; div_busy <= 1'b1; end
         else if (div_busy) begin
-            num <= {num[46:0], 1'b0};
-            if (rem_next >= {17'd0, den}) begin rem <= rem_next - {17'd0, den}; quo <= {quo[46:0], 1'b1}; end
-            else begin rem <= rem_next; quo <= {quo[46:0], 1'b0}; end
+            rem <= difference[33] ? trial[31:0] : difference[31:0];
+            quo <= {quo[46:0],!difference[33]};
             bit_n <= bit_n - 1'b1;
             if (bit_n == 6'd1) div_busy <= 1'b0;
         end
@@ -133,7 +137,9 @@ module identify #(
     reg signed [39:0] sum;
     reg [15:0] n, wait_n;
     reg signed [31:0] p0;
-    reg [47:0] kp_w, ki_w;
+    // Positive gain products are at most (2^24-1)*643 before
+    // shifting down 8 bits. R is used only in bits 23:0 before FIT.
+    reg [25:0] kp_w, ki_w;
     reg [2:0]  slower;
     reg        got_a, waiting;
     wire [15:0] back = wait_n - 16'd3056;
@@ -282,7 +288,7 @@ module identify #(
                     if (di_acc <= 0 || vb <= va) begin flags[1] <= 1'b1; st <= DONE; end
                     else begin num_in <= {17'd0, vb - va, 15'd0}; den <= {12'd0, di_acc}; div_go <= 1'b1; waiting <= 1'b1; end
                   end else if (!div_go && !div_busy) begin
-                    r_dv <= vb - va; r_di <= di_acc[18:3]; ki_w <= quo; waiting <= 1'b0; gstep <= 0; st <= DIV2;       // ki_w holds R for a moment
+                    r_dv <= vb - va; r_di <= di_acc[18:3]; ki_w <= quo[25:0]; waiting <= 1'b0; gstep <= 0; st <= DIV2;       // ki_w holds R for a moment
                   end
             DIV2: if (!waiting) begin                     // L / R in sixteenths of a period: the eight areas x 16 / the eight rises
                     num_in <= area_acc[43] ? 48'd0 : {area_acc, 4'd0}; den <= {12'd0, di_acc}; div_go <= 1'b1; waiting <= 1'b1;

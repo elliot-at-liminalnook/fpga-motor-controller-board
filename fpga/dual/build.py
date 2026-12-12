@@ -56,6 +56,7 @@ import collections
 import json
 import os
 import pathlib
+import mapping
 import re
 import shutil
 import subprocess
@@ -122,17 +123,23 @@ print("1. yosys")
 opts = "-top tang25k_top -family gw5a -noflatten -noiopads -nolutram"
 (BUILD / "top.ys").write_text(
     f"read_verilog -sv -DDUAL_TOP_HOLD -DMUL_DSP_GOWIN {' '.join(map(str, FILES))}\n"
+    f"{mapping.comparators('tang25k_top')}"
     f"synth_gowin {opts} -run begin:map_ffs\n"
     "iopadmap -bits -inpad IBUF O:I -outpad OBUF I:O -toutpad TBUF ~OEN:I:O -tinoutpad IOBUF ~OEN:O:I:IO tang25k_top\n"
     f"synth_gowin {opts} -run map_ffs:map_luts\n"
-    f"abc -exe {abc} -lut 4 -dress\n"
+    f"{mapping.lut4(abc)}"
     f"synth_gowin {opts} -run map_cells:vout\n"
     "flatten\nclean -purge\nwrite_json tang25k.json\n")
 done = subprocess.run([yosys, "-q", "-l", "yosys.log", "top.ys"], cwd=BUILD, env=env, capture_output=True, text=True)
 report(done.returncode == 0, "one flat netlist, build/tang25k.json" if done.returncode == 0 else f"yosys failed: {done.stderr[-800:]}")
 if not ok:
     stop()
-kinds = collections.Counter(c["type"] for c in json.load(open(BUILD / "tang25k.json"))["modules"]["tang25k_top"]["cells"].values())
+mapped = json.loads((BUILD / "tang25k.json").read_text())["modules"]["tang25k_top"]
+report(mapping.startup_buffers(mapped), "ADC selects, driver selects and CAN TX are high impedance until ok36[1]")
+if not ok:
+    stop()
+kinds = collections.Counter(c["type"] for c in mapped["cells"].values())
+del mapped
 report(kinds["MULTALU27X18"] == MULTIPLIERS, f"{kinds['MULTALU27X18']} multiplier blocks (MULTALU27X18) in it; the design has {MULTIPLIERS} mul_dsp.v")
 
 print(f"2. nextpnr-himbaechel, device {DEVICE}, seed {seed}, pins from {CST.name} (a few minutes)")

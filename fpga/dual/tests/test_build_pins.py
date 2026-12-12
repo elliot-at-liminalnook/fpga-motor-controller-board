@@ -85,6 +85,16 @@ def main():
     report(all(ok for ok, _ in got.values()), "every comparison passes on the real build (ports in make_cst.PENDING are OPEN, not failed)")
 
     print("2. planted faults")
+    import mapping
+    mapped = json.loads((BUILD / "tang25k.json").read_text())["modules"]["tang25k_top"]
+    report(mapping.startup_buffers(mapped), "all five startup enables follow ok36[1]")
+    tbuf = next(c for c in mapped["cells"].values() if c["type"] == "TBUF")
+    tbuf["type"] = "OBUF"
+    report(not mapping.startup_buffers(mapped), "a push-pull substitution fails")
+    tbuf["type"] = "TBUF"
+    tbuf["connections"]["OEN"] = ["0"]
+    report(not mapping.startup_buffers(mapped), "an always enabled pin fails")
+    del mapped
     sw = swapped_cst(cst)
     moved = copy.deepcopy(real)
     a, b = buffer_of(moved[top_name], A), buffer_of(moved[top_name], B)
