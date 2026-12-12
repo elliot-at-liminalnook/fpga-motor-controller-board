@@ -41,12 +41,12 @@ def crossing(bus, initial, cable, tf, threshold):
     return brentq(residual,0,40e-6)
 
 
-def deck(rl, bus, initial, cable, tf, delay, sink, step, threshold):
+def deck(rl, bus, initial, cable, tf, delay, sink, step, threshold, *, device=d):
     _,r,l = rl
     text = d.NETLIST.format(name='fault', ip=.55, in_=sink, vbus=bus, iload=initial,
-            vdrv=d.VGSH_TYP, ton=-1, toff=1, lstray=l*1e-9, cgs=d.M_CGS,
-            cgd=d.HI_CGD, cds=d.HI_CDS, rg=d.RG_TYP, vth=d.VTH_TYP, kp=d.M_KP,
-            dis=d.M_IS, istrong=d.ISTRONG, step=step, tstop=16e-6)
+            vdrv=d.VGSH_TYP, ton=-1, toff=1, lstray=l*1e-9, cgs=device.M_CGS,
+            cgd=device.HI_CGD, cds=device.HI_CDS, rg=device.RG_TYP, vth=device.VTH_TYP, kp=device.M_KP,
+            dis=device.M_IS, istrong=d.ISTRONG, step=step, tstop=16e-6)
     # Delay cell integrates 1 V per specified delay from threshold. It
     # holds after the first trip even if the current falls below threshold.
     text = text.replace('Lstr  bus  d1',f'Rloop bus x {r*1e-3}\nLstr  x  d1')
@@ -82,8 +82,8 @@ wrdata fault.dat {names}
 '''
 
 
-def simulate(rl, bus, initial, cable, tf, delay, sink, step, threshold, keep=None):
-    text = deck(rl,bus,initial,cable,tf,delay,sink,step,threshold)
+def simulate(rl, bus, initial, cable, tf, delay, sink, step, threshold, keep=None, *, device=d):
+    text = deck(rl,bus,initial,cable,tf,delay,sink,step,threshold,device=device)
     if keep:
         keep.write_text(text)
     with tempfile.TemporaryDirectory() as folder:
@@ -114,7 +114,7 @@ def simulate(rl, bus, initial, cable, tf, delay, sink, step, threshold, keep=Non
         delay_us=delay*1e6,sink_mA=sink*1000,step_ns=step*1e9,threshold_A=threshold,
         hand_us=hand*1e6,detect_us=(t[k]-T0)*1e6,trip_A=initial+cable_i[k],
         command_A=initial+cable_i[j],fall_ns=(t[off]-t[j])*1e9,peak_A=max(loop_i),
-        peak_V=max(v[j:]),switch_uJ=1e6*np.trapezoid(v[j:]*channel[j:],t[j:]))
+        peak_V=max(v[j:]),drain_V=max(drain[j:]),phase_min_V=min(ph[j:]),switch_uJ=1e6*np.trapezoid(v[j:]*channel[j:],t[j:]))
 
 
 def main():

@@ -68,3 +68,69 @@ different device response. The ordinary edge energies rule out treating
 the lower-voltage gate-capacitance results as a free improvement. Repeat
 the coupled short, energy, gate-drive and heat studies before changing
 anything on the schematic.
+
+## Unfitted 150 V bridge comparison
+
+Run `python3 alternative_fet.py output full-set.csv` using the archived
+R geometry. Leave the braking devices unchanged. The comparison reuses the
+2 µH cable, 1 µs current filter, 0.8 and 1.4 µs assumed delays, three gate
+sink settings, 60.3 V bus, M2B resistance and inductance, and both time
+steps of [the coupled short](../../board/dual/TRIP.md). Each candidate
+must settle off and meet the numerical consistency tests. The two new
+columns track the absolute drain peak and minimum phase voltage relative
+to the ideal return. The actual voltage on the driver's pins depends
+on how the total loop inductance divides up. That distribution is missing.
+
+The [Infineon IPB029N15NM6 data sheet](https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipb029n15nm6-datasheet-en.pdf)
+gives a 150 V alternative. Use 75 V small-signal capacitances, a
+square-law fit to the 50 A plateau, and the independent 100 A body diode
+voltage. Repeat with table maximum capacitances and gate resistance.
+Also reduce all three typical capacitances by 25% as an assumed sensitivity.
+These are independent scenarios. There is no joint probability or
+guaranteed minimum. Exclude reverse recovery, nonlinear capacitance,
+temperature dependence, source inductance and avalanche from the model.
+It does not predict total switching loss or safe operating area.
+
+**Mechanical check.** Page 1 assigns gate 1, drain 2 and tab, source 3,
+consistent with [the board pads](../../board/channel/footprints.py).
+The U01 outline uses 5.08 mm lead spacing against 5.10 mm on copper.
+Maximum package span 15.90 mm leaves only 0.25 mm total inside the
+16.15 mm land span before alignment tolerance. Body maxima are
+9.45 × 10.20 mm. Review the actual lead position, tab wetting, toe and
+heel allowance, placement origin and stencil before considering a change.
+
+**Purchasing check.** On December 12 the indexed
+[Mouser US listing](https://www.mouser.com/en/ProductDetail/Infineon-Technologies/IPB029N15NM6ATMA1?qs=VVKQmw408U%2FVc3bMuNG6SA%3D%3D)
+showed 2,097 IPB029N15NM6ATMA1 units, with $3.64 each at ten.
+Twelve would cost $43.68 before shipping and handling, compared with
+$49.00 allocated to Q1–Q12 at the existing $4.0834 unit estimate.
+This comparison mixes distributors and dates. Reprice the four remaining
+devices, inspect lead time and request fresh quotes before relying on it.
+
+**Operating cost.** Maximum specified on-resistance at 10 V gate and
+25 °C rises from 2.7 to 2.9 mΩ. The extra 0.2 mΩ dissipates 0.72 W
+per continuously conducting device at 60 A under those conditions.
+Check the 8 V and hot limits, switching and recovery energy, timing,
+driver voltage and current, layout and heatsink again before selection.
+The review BOM and manufacturing files still use the original part.
+
+### Coupled 60.3 V result • prototype candidate only
+
+Six combinations per row, independent maxima. The low-capacitance
+sensitivity reduces all three capacitances by 25%. The two time steps
+differed by less than 0.001 V and 0.003 A on these cases.
+
+| Device model | Peak VDS | Peak loop current | Maximum turn-off channel energy |
+|---|---:|---:|---:|
+| Existing 100 V | **114.36 V** | 174.94 A | 1.638 mJ |
+| 150 V typical | 108.27 V | 168.55 A | 1.652 mJ |
+| 150 V table maxima for C and RG | 98.17 V | 171.22 A | 2.117 mJ |
+| 150 V low capacitance | 119.36 V | 166.24 A | 1.316 mJ |
+
+Of the options tested, prioritize qualifying the 150 V bridge over a
+drain-to-gate clamp. It survived the numerical voltage comparison across
+the tested sensitivities without a new gate feedback path. The 118.49 V
+absolute drain excursion in the low-capacitance model would exceed
+driver ratings if applied directly. The lumped model places the whole
+series impedance upstream of that point. It cannot tell how much appears
+at the driver, and the result does not qualify any part for use.

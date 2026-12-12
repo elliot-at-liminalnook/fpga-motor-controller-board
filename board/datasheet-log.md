@@ -2070,3 +2070,15 @@ at 1 mA, clamp 103 V at 5.8 A, maximum breakdown temperature coefficient
 0.105 %/°C. Used in `sim/02_gate_drive/mitigation.py` to screen a
 hypothetical drain-to-gate clamp only. No BOM or pin change. Other
 assumptions and model limitations accompany the script in MITIGATION.md.
+
+### 2026-12-12 • alternate bridge study, no BOM substitution
+
+[Infineon IPB029N15NM6](https://www.infineon.com/part/IPB029N15NM6),
+[manufacturer datasheet](https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipb029n15nm6-datasheet-en.pdf),
+revision 2.0, April 16 2024. Tables 1–7, pp. 3–5 for ratings, the 75 V
+capacitance test, gate resistance and threshold, plateau and diode point.
+Read from the web copy. A direct download returned HTTP 202 and zero
+bytes. No local PDF or checksum claimed. Used only by
+`sim/02_gate_drive/alternative_fet.py`. PG-TO263-3 package family.
+Land overlap, orderability, dynamic drive and thermal performance
+require separate review before considering a substitution.
