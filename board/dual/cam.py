@@ -297,6 +297,29 @@ def planted(src,bom,out):
     return passed
 
 
+def check_erc(report):
+    """Keep every finding visible. Only these reviewed pin pairs are expected."""
+    allowed = {frozenset(pair) for pair in (
+        ('U1.29', 'U11.12'), ('U22.29', 'U32.12'),
+        ('U56.3', '#FLG02.1'), ('U56.4', '#FLG02.1'),
+        ('U57.3', '#FLG02.1'), ('U57.4', '#FLG02.1'))}
+    seen = set()
+    for sheet in report['sheets']:
+        for issue in sheet['violations']:
+            require(issue['severity']=='warning' and issue['type']=='pin_to_pin',
+                    f'unreviewed ERC finding {issue}')
+            pins = set()
+            for item in issue['items']:
+                m = re.match(r'Symbol (\S+) Pin (\S+) ', item['description'])
+                require(m, f'unrecognized ERC description {item}')
+                pins.add('.'.join(m.groups()))
+            pair = frozenset(pins)
+            require(len(issue['items'])==2 and pair in allowed and pair not in seen,
+                    f'unreviewed pin conflict {issue}')
+            seen.add(pair)
+    return sorted(sorted(pair) for pair in seen)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('out',type=Path,help='new local review directory')
@@ -307,7 +330,9 @@ def main():
     src=here/'kicad/dual.kicad_pcb'
     bom=here/'out/bom.csv'
     sources=[src,src.with_suffix('.kicad_sch'),src.with_suffix('.kicad_pro'),src.with_suffix('.kicad_dru')]
+    sources.extend(src.parent/name for name in ('channel.kicad_sym','sym-lib-table','fp-lib-table'))
     before={f.name:digest(f) for f in sources}
+    bom.parent.mkdir(exist_ok=True)
     checks=manufacturing.check(src)
     require(all(v['pass_check'] for v in checks['checks'].values()),'failed construction checks')
     out.parent.mkdir(parents=True,exist_ok=True)
@@ -318,11 +343,11 @@ def main():
             with (root/(script+'.txt')).open('w') as log:
                 subprocess.run(['python3','-u',str(here/(script+'.py'))],stdout=log,
                                stderr=subprocess.STDOUT,check=True,cwd=here)
-        for domain,test in [('pcb','drc'),('sch','erc')]:
-            opts=['--schematic-parity'] if domain=='pcb' else []
-            command(domain,test,*opts,'--severity-error','--exit-code-violations','--format','json',
-                    '-o',root/(test+'.json'),src.with_suffix('.kicad_'+domain))
-        result={'notice':HOLD,'source_sha256':before,'construction':checks,
+        command('pcb','drc','--schematic-parity','--severity-all','--exit-code-violations',
+                '--format','json','-o',root/'drc.json',src)
+        command('sch','erc','--severity-all','--format','json','-o',root/'erc.json',src.with_suffix('.kicad_sch'))
+        warnings=check_erc(json.loads((root/'erc.json').read_text()))
+        result={'notice':HOLD,'erc_warning_pairs':warnings,'source_sha256':before,'construction':checks,
                 'kicad':subprocess.check_output(['kicad-cli','version'],text=True).strip()}
         result.update(export(src,root))
         result.update(audit(src,bom,root))

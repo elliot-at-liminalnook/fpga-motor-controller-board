@@ -71,8 +71,27 @@ def expected(violation):
 
 base.EXPECTED = expected
 
+def write_symbols():
+    # Use the same source as the embedded symbols. This lets a clean
+    # KiCad installation compare the drawing to its actual libraries.
+    names=sorted({row[2] for row in circuit.PARTS})
+    custom=[circuit.symbol(name).replace('(symbol "channel:', '(symbol "', 1)
+            for name in names if name.startswith("channel:")]
+    (base.KICAD/"channel.kicad_sym").write_text(
+        '(kicad_symbol_lib (version 20250114) (generator "kicad_symbol_editor")\n'
+        + '\n'.join(custom) + '\n)\n')
+    libraries=sorted({name.split(":")[0] for name in names} | {"power"})
+    table=['(sym_lib_table', '  (version 7)']
+    for lib in libraries:
+        uri=('${KIPRJMOD}/channel.kicad_sym' if lib=="channel" else
+             f'${{KICAD10_SYMBOL_DIR}}/{lib}.kicad_sym')
+        table.append(f'  (lib (name "{lib}")(type "KiCad")(uri "{uri}")(options "")(descr ""))')
+    (base.KICAD/"sym-lib-table").write_text('\n'.join(table)+'\n)\n')
+
+
 def draw():
     base.draw()
+    write_symbols()
     (base.KICAD / "fp-lib-table").write_text(
         '(fp_lib_table\n  (version 7)\n'
         '  (lib (name "channel")(type "KiCad")(uri "' + base.FP_LIB + '")(options "")(descr "written by board/channel/footprints.py"))\n'

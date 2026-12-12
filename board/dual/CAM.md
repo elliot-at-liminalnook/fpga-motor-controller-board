@@ -9,7 +9,7 @@ and unverified stock. Do not purchase from this list.
 Run `python3 board/dual/cam.py board/dual/out/review-01` from a cleanly
 generated routed design. Use a new destination for each review. The
 exporter checks construction, BOM, fixture, layout, schematic parity,
-DRC and ERC. It records the original four KiCad file hashes in
+DRC and ERC. It records the hashes of the four design files and three library files in
 `audit.json` and aborts if they change during export. Run
 `sha256sum -c SHA256SUMS` from the resulting directory to check the files.
 These checks are a subset of the full engineering and release checks.
@@ -84,3 +84,25 @@ cleanup script edits an isolated copy, refills it in KiCad and rejects
 any residual violation, open or schematic difference before replacement.
 Do not reuse measurements after regeneration without checking the board
 hash. Generated UUIDs and routing can vary.
+
+## Electrical warnings on Q
+
+The export requires clean PCB DRC including warnings, clean schematic
+parity and no ERC errors. Read the full `erc.json`. Only the following
+six schematic pin-pair warnings are recognized. A new pair or any other
+type of finding stops export.
+
+- U1 pin 29 with U11 pin 12, and U22 pin 29 with U32 pin 12. Each
+  driver's open-collector SDO shares the return with a tri-state ADC
+  output. Verify the separate selects and release timing, pull-up,
+  configuration, reset and power sequencing on both channels. Check
+  for overlap on a scope. The digital model alone cannot resolve
+  output contention or validate transition timing.
+- U56 and U57 pins 3 and 4 with ground flag #FLG02. These are the
+  unused D2 protection channels deliberately connected to ground.
+  Their library pins are bidirectional. Inspect part orientation and
+  ground continuity on the assembly. The drawing retains their pin types.
+
+The custom symbol library comes from the project pin tables. The other
+entries use KiCad 10's symbol directory. The footprint table expects
+the installed system footprint collection under /usr/share/kicad.
