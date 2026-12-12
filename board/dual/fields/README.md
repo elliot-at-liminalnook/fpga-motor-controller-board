@@ -361,3 +361,33 @@ On revision R refining the local mesh changed the response by at most
 changed it by up to 4.906 mV at the same normalization. Preserve the
 whole return when comparing layout changes. Check M2A coupling to its
 own current sense input and the opposite encoder index in particular.
+
+### Current sharing at the three local bypass capacitors
+
+Run `python3 test_sharing.py` and
+`python3 sharing.py filled.json.gz sharing.csv`. The default is M2B,
+the highest single-return inductance in the 0.20 mm whole-board trials.
+Keep the same three equipotential pad pairs in every solve. A zero
+current specifies a floating electrode. This boundary differs slightly
+from extracting one capacitor with the other two lands treated as foil.
+
+Compute the complex impedance in the eddy model for unit current from
+each capacitor alone and for half current from each pair. Recover each
+mutual impedance by subtracting half the two diagonal terms from twice
+the pair result. Require positive resistance and inductance matrices,
+then check the equal split with a separate seventh solve. Add a series
+capacitor and resistance to each diagonal. Solve for equal terminal
+voltages and one ampere of net current. Compare complex input power to
+the sum of capacitor and copper contributions. Branch magnitudes can
+exceed the total because the branch phases differ. The analytical test
+includes this condition and deliberately corrupts three measurements.
+
+The scenario capacitances of 0.30, 0.75 and 1.50 µF and resistances
+of 1 and 5 mΩ are sensitivities. They do not describe a measured
+voltage-dependent model. Retain the same package paths, 18 mm return
+window and exclusions as in the ground return study. Only three local
+bypasses participate. The finite frequency list cannot resolve narrow
+resonances. Copper L is the reactive power in the geometric model divided
+by angular frequency at 1 A. The port reactance includes the capacitors
+and can be negative. Do not substitute it as a lumped inductor in an
+edge test or infer a safe ripple rating from the unit-current excitation.

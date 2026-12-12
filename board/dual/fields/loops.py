@@ -26,17 +26,21 @@ def choices():
         yield 'brake'+branch,'DUMP_SW_'+branch,14+2*j,13+2*j,[173+2*j]
 
 
-def paths(choice,split):
+def paths(choice,split,weights=None):
     _,net,hi,lo,caps=choice
     if not split:
         caps=[caps[len(caps)//2]]
-    vbus={f'C{i}.1':1/len(caps) for i in caps}
+    if weights is None:
+        weights=[1/len(caps)]*len(caps)
+    if len(weights)!=len(caps) or abs(sum(weights)-1)>1e-10:
+        raise ValueError("capacitor currents must sum to one ampere")
+    vbus={f'C{i}.1':w for i,w in zip(caps,weights)}
     vbus[f'Q{hi}.2']=-1
     phase={f'Q{hi}.3':1,f'Q{lo}.2':-1}
-    gnd={f'C{i}.2':-1/len(caps) for i in caps}
+    gnd={f'C{i}.2':-w for i,w in zip(caps,weights)}
     gnd[f'Q{lo}.3']=1
     leads=[(f'Q{k}.2',f'Q{k}.3',1.) for k in (hi,lo)]
-    leads.extend((f'C{i}.2',f'C{i}.1',1/len(caps)) for i in caps)
+    leads.extend((f'C{i}.2',f'C{i}.1',w) for i,w in zip(caps,weights))
     return [('VBUS',vbus),(net,phase),('GND',gnd)],leads
 
 
@@ -96,8 +100,8 @@ def sheet(field,m,v,pads):
     return residual
 
 
-def source(data,choice,h,split,margin,height,radius,monitor=None):
-    circuits,leads=paths(choice,split)
+def source(data,choice,h,split,margin,height,radius,monitor=None,weights=None):
+    circuits,leads=paths(choice,split,weights)
     pads={key:pad(data[net],key) for net,term in circuits for key in term}
     points=np.asarray(list(pads.values()))
     bounds=(*np.floor(points.min(axis=0)-margin),*np.ceil(points.max(axis=0)+margin))

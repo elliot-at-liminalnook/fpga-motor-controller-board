@@ -97,7 +97,7 @@ class Loops:
         return dz,len(hist),err,x
 
 
-def analyze(data,choice,h,split,margin,window,frequencies,receivers=None):
+def analyze(data,choice,h,split,margin,window,frequencies,receivers=None,weights=None):
     inside={}
     def monitor(net,mesh):
         if net=='GND':
@@ -105,7 +105,7 @@ def analyze(data,choice,h,split,margin,window,frequencies,receivers=None):
             # Exclude all of them. Never cross a void or change a via current.
             a=mesh.label[1]>mesh.vb.max()
             inside[net]=a[1:,1:]&a[:-1,1:]&a[1:,:-1]&a[:-1,:-1]
-    field,resist,residual,_=source(data,choice,h,split,margin,1.,.6,monitor)
+    field,resist,residual,_=source(data,choice,h,split,margin,1.,.6,monitor,weights)
     assert max(residual)<1e-6
     baseline=sum(field.inductance())
     active=inside['GND']
