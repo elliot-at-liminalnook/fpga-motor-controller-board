@@ -301,3 +301,69 @@ phase peaked at 146.32 V and the high-side gate reached 11.88 V relative
 to its internal source. Eight of twelve requested pairs did not converge,
 including every finite-rise case at 60.3 V. Keep all failed decks and
 attempts. The four results do not establish a trend or a worst case.
+
+## Local rail damping on R
+
+**Release hold applies to ordinary operation.** The modeled off-side
+device exceeds its rating when turning the other device on at 30 A.
+A fault-only clamp study misses that failure. Keep the installed 100 V
+part and the proposed changes separate. No rail network was added to
+the manufacturing outputs.
+
+At revision 93bbe87 run rail_damping.py with the R geometry directory
+and an output CSV. Repeat with `--network 470,.22,4` and separately
+with `--corners` for each of `100,.47,5`, `220,.33,10` and `470,.22,4`.
+Units are effective nF, Ω and total connection nH. Put the initially
+charged series branch across the bridge DC rails downstream of the
+28.82 nH M2B loop. Use a 24-clock high-side command at 550/100 mA
+source/sink and positive outgoing phase current. The short starts with
+zero current and the upper switch already on, 2 µH cable, 1 µs filter,
+1.4 µs additional delay and 120 mA turn-off. Other cases hold the
+low-side gate off. Values below are the larger of the two peak VDS
+readings on the modeled IPB027N10N5.
+
+| Local branch | Normal 50.4 V 30 A | Peak 50.4 V 60 A | Elevated 60.3 V 60 A | Short 60.3 V |
+|---|---:|---:|---:|---:|
+| As drawn | 141.35 | 148.63 | 171.03 | 118.26 |
+| 47 nF 0.68 Ω 2 nH | 65.38 | 75.40 | 85.38 | 117.41 |
+| 100 nF 0.47 Ω 5 nH | 61.64 | 70.21 | 80.15 | 109.11 |
+| 220 nF 0.33 Ω 10 nH | 72.43 | 71.90 | 88.23 | 96.53 |
+| 470 nF 0.22 Ω 4 nH | 56.96 | 62.17 | 72.07 | 91.30 |
+
+The short here uses nonlinear capacitances. The earlier 104.89 V
+coupled result used fixed values. Neither predicts the actual peak
+after avalanche. The 220 nF trial gave 97.72 V on the off-side
+device and 103.69 V at the local rail at 660/120 mA and 60.3 V.
+That rail is distinct from the driver's VDRAIN pin.
+
+**First experiment for a revised layout.** Try the 470 nF network
+first, subject to mounting inductance and capacitance under DC bias.
+At 50.4 V the resistor absorbs 21.39 µJ at 30 A and 80.47 µJ at
+60 A. One such pulse each 50 µs represents 0.43 and 1.61 W per
+branch respectively. The simulated short drives 85 A through it and
+deposits 287 µJ in the resistor. Check pulse rating, terminal layout,
+local heat, simultaneous switching and repeated braking. The 5 A
+sensitivity failed numerically. The 30 A phase stayed above half bus
+for 1.435 µs on a 0.667 µs command. Verify delivered volt-seconds,
+dead time and opposing drive. A smaller peak alone is insufficient.
+
+**Alternative transistor.** The IPB029N15NM6 proxy without a branch
+gave 116.08, 127.64, 142.71 and 105.02 V respectively. With the
+100 nF branch these became 60.66, 67.13, 77.09 and 98.45 V.
+For each capacitance fit a constant above a 30 V knee and a linearly
+increasing value below it. The integrated excess charge is half the
+slope magnitude times knee voltage squared. Check against the
+[datasheet inputs](../../board/datasheet-log.md) and vary the knee
+to 15 and 45 V or reduce charge and capacitance by 25%. This is a
+sensitivity model. Gate charge does not directly measure the reverse
+transfer curve.
+
+Require paired step sizes differing by two, peak agreement within
+0.2 V, energy agreement within 2 µJ, and integrated loop voltage and
+branch current within 0.5% of flux and charge excursions. Of 100
+requested rows including repeats, 21 were unresolved and seven
+exceeded the voltage screen. Keep all attempted rows. The screen
+also checks final gate discharge. It cannot establish safe operation
+across temperature, diode recovery, avalanche, opposite current,
+component spread or driver limits. Re-extract the changed layout,
+check both switches and repeat the [driver-pin study](../../board/dual/fields/README.md#driver-pin-replay-on-r--hold).
