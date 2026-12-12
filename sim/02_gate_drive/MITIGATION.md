@@ -134,3 +134,36 @@ absolute drain excursion in the low-capacitance model would exceed
 driver ratings if applied directly. The lumped model places the whole
 series impedance upstream of that point. It cannot tell how much appears
 at the driver, and the result does not qualify any part for use.
+
+## Accepted pulse length and turn-on ringing
+
+Use `python3 sim/02_gate_drive/narrow.py FOLDER` with the revision's
+`full-set.csv` in FOLDER. The test requires the same PCB hash and loop
+screen as [extracted.py](extracted.py). For this sensitivity, retain the
+loop **through both edges**. Start with load current in the freewheel
+diode and command the upper gate for a chosen number of 36 MHz periods.
+Retain both gate discharge resistors. Compare a charge-equivalent fixed
+capacitance with the fixed capacitance at high drain voltage. The latter
+is called `small`. Repeat with time steps of 0.2 and 0.1 ns.
+
+The [driver description](https://www.ti.com/lit/ds/symlink/drv8353.pdf)
+describes a timed gate drive that can end on a subsequent command.
+The 4 µs drive setting therefore cannot guarantee a minimum pulse.
+Assume the driver accepts the command and compare phase voltage, gate
+charge response and high- and low-side stress. Fixed propagation would
+shift both edges equally. Pulse filtering, asymmetric propagation and
+detailed driver state transitions are outside this calculation.
+
+The low device sees phase voltage relative to ground. The upper device
+sees the local drain voltage minus phase voltage. Count all crossings
+of half the 60.3 V bus. The integral of time above half bus can include
+several disconnected intervals. Channel energy uses only positive
+instantaneous channel power for the upper switch. Waveform CSVs are
+decimated by five for viewing. Compute extrema before decimating.
+
+There is very little damping in this model. A long-lived oscillation
+or excursion past breakdown means the switching hypothesis needs review.
+Use the curves to identify sensitivity to the gate command. Do not use
+the indicated peak beyond device rating to select a replacement. Check
+nonlinear capacitances, diode recovery, impedance and damping over the
+actual frequency range, package parasitics and both switch waveforms.
