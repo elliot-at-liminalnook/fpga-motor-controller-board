@@ -592,8 +592,8 @@ B["hazards"] = table(["Hazard", "The number", "Source"], [
      f"Charge through {E['precharge_ohm']} Ω ±5% with verified voltage match and timeout per BATTERY.md",
      "lesson 12 on this board (`sim/12_power_on/DUAL.md`); `circuit.py` REQUIRED_OFF_BOARD"],
     ["Treat the supply as unable to receive charge. Calculate the worst case with both brake loads open. Require qualified external loads and cutoffs before rotation.",
-     f"from {V_BENCH:.0f} V the capacitors take {E_TO_TRIP:.2f} J before the over-voltage trip's lowest level, {OV_LO:.1f} V. A rotor of 1e-4 kg m² (lesson 14's assumption) holds that much at {RPM_SAFE:,} rpm; "
-     f"the trip switches the bridge off at {OV_LO:.1f} to {OV_HI:.1f} V. The bus can stay charged or rise further. "
+     f"from {V_BENCH:.0f} V the capacitors take {E_TO_TRIP:.2f} J before the initial-tolerance low trip point, {OV_LO:.1f} V. A rotor of 1e-4 kg m² (lesson 14's assumption) holds that much at {RPM_SAFE:,} rpm; "
+     f"the static initial threshold spans {OV_LO:.1f} to {OV_HI:.1f} V. The bus can stay charged or rise further. "
      f"An externally driven rotor can charge it through the diodes. Keep line peak below {BEMF_MOST:.0f} V and verify the independent speed limit",
      "Energy comparison only. See BATTERY.md and BRAKING.md"],
     ["No board fuse. A battery requires the qualified harness",
@@ -603,7 +603,7 @@ B["hazards"] = table(["Hazard", "The number", "Source"], [
     ["Bulk capacitor ripple", f"{HELD_CAPS:.0f} A simultaneous winding target. Verify carrier interleave and capacitor temperatures before any increase", "lesson 09, COOLING.md"],
     ["The module can be plugged in turned half a turn", "5 V lands on other pins. Nothing electrical stops it", "`circuit.py`, block 2, NOT COVERED (a); OPEN"],
     ["The power-up state of the two trip latches is not defined", "TRIP may read high or low until the FPGA has clocked TRIP_RESET once", f"`circuit.py`: {ref(LATCH[1])}, {ref(LATCH[2])} have no power-on reset drawn. No reference: read from the circuit, not from a lesson"],
-    ["The oscilloscope's ground clip is earth", f"clip it to the board's ground only. On a phase node it shorts up to {OV_HI:.1f} V through the scope; on the cable side it joins the two sides the isolator keeps apart", "`circuit.py`, block 7 (the isolator)"],
+    ["An earth-referenced probe return can short a switching node or bypass isolation", "Keep protective earth intact. Use suitably rated differential probes and review all return paths, including USB and isolated CAN. The comparator threshold cannot bound peak voltage", "[Tektronix floating measurements](https://www.tek.com/en/datasheet/floating-measurements-selection-guide)"],
 ])
 
 # ---- equipment
@@ -616,7 +616,7 @@ B["equipment"] = table(["What", "It must do", "Why (the design's figure)"], [
     ["CAN FD adapter that Linux shows as a network device, with the cable's 5 V and stop wire brought out", f"identifier 0x{CAN_ID:03X} (motor 1) and 0x{CAN_ID + 16:03X} (motor 2)", "`dual_top.v` (CAN_ID, a placeholder); `host/motorctl` (python-can, untested on hardware)"],
     ["A programmer for the module's four programming pins", "NOT CHOSEN" if not LOADER_CHOSEN else "see fpga/dual/README.md", "`fpga/dual/README.md`, \"Loading\""],
     ["Low-energy fault fixture", "independent inhibition and diagnostic observation", "qualification pending"],
-    ["A discharge resistor on insulated leads", f"about 100 Ω: the bus then falls to 37 % every {100 * C_BUS:.2f} s", f"takes {joules(OV_HI):.2f} J at the very most. Its power rating: no reference, a bench tool"],
+    ["A discharge resistor on insulated leads", f"about 100 Ω: the bus then falls to 37 % every {100 * C_BUS:.2f} s", f"{joules(OV_HI):.2f} J at the initial-tolerance upper trip point. Rate the fixture independently for actual voltage, pulse energy and repetition"],
     ["The motor, free to turn, and a way to clamp its rotor", "for stages 6 to 8", "lessons 15 and 16"],
     ["For stage 8 only, qualified pack harness and two brake assemblies", f"External {E['fuse_A']} A battery fuse, {E['precharge_ohm']} Ω ±5% monitored precharge, independent pack isolation and welded switch detection", "BATTERY.md and BRAKING.md. No pack test before qualification"],
 ])
@@ -674,7 +674,7 @@ B["stage2"] = table(["#", "Measure", "Expect", "Band", "Source"], [
     ["2.8", f"bus reading at the converters ({ref(r_on('M1_VBUS_SENSE', 'GND'))}, {ref(r_on('M2_VBUS_SENSE', 'GND'))})", f"{V_BENCH * K_BUS:.3f} V", f"the bus × {K_BUS:.5f}, within {2 * (1 - K_BUS) * R_TOL_ASSUMED * 100:.1f} %", "the bus divider; 1 % resistors assumed"],
     ["2.9", f"trip thresholds ({ref(OC_PARTS[1][0])}/{ref(OC_PARTS[1][1])}/{ref(OC_PARTS[1][2])} and {ref(OC_PARTS[2][0])}/{ref(OC_PARTS[2][1])}/{ref(OC_PARTS[2][2])})", f"{hi_s * V33:.3f} V and {lo_s * V33:.3f} V", f"{hi_s:.4f} and {lo_s:.4f} of the measured 3.3 V rail, within {(band(lambda s: oc_ratios(1, (), s)[0], OC_PARTS[1])[2] / hi_s - 1) * 100:.1f} % and {(band(lambda s: oc_ratios(1, (), s)[1], OC_PARTS[1])[2] / lo_s - 1) * 100:.1f} %", f"which is ±{TRIP_NOM:.1f} A ({TRIP_LO:.1f} to {TRIP_HI:.1f} A over every tolerance: the rail, the resistors, the shunt, the amplifier, the comparator). From your own readings: (upper − lower) / 2 × {A_PER_V:.0f} A for each volt"],
     ["2.10", "the six current amplifiers' outputs, no current", f"{V33 / 2:.3f} V", f"half the measured rail, within {(INA_MID_ERR * V33 / 2 + INA_OFFSET_V * INA_GAIN) * 1e3:.1f} mV", "INA240 p5: reference divider accuracy and offset"],
-    ["2.11", f"over-voltage reference ({OV_REFNET.replace('M1_', '')}) on each channel", f"{solve({'+3V3': V33, 'GND': 0.0})[0][OV_REFNET]:.3f} V", f"which trips at {OV_NOM:.1f} V on the bus ({OV_LO:.1f} to {OV_HI:.1f} V)", "the over-voltage divider and reference in `circuit.py`"],
+    ["2.11", f"over-voltage reference ({OV_REFNET.replace('M1_', '')}) on each channel", f"{solve({'+3V3': V33, 'GND': 0.0})[0][OV_REFNET]:.3f} V", f"at nominal {V33:.3f} V rail, static bus threshold {OV_NOM:.1f} V ({OV_LO:.1f} to {OV_HI:.1f} V initial range)", "the over-voltage divider and reference in `circuit.py`"],
     ["2.12", "MOSFET temperature reading (TEMP_FET)", f"{V33 * rl / (ru + rl):.2f} V at 25 °C", "lower when warm. B57330V2103F260, verify curve and lag at the actual location per COOLING.md", f"{ref(r_on('+3V3', 'M1_TEMP_FET'))} with the thermistor"],
     ["2.13", "each driver's DVDD and VGLS pins", "about 0 V", "the driver is asleep: both supplies are off", "DRV8353 p53, sleep mode"],
     ["2.14", "six motor pads, motors disconnected", "A biased above ground on both bridges, B and C near ground", "A near ground or any pad near the bus. Investigate before enable.", "Measure each unpowered bridge first. Verify all three readings again with each stationary motor attached and gate drives disabled. See simulation 30."],
@@ -767,7 +767,7 @@ B["stage8"] = table(["#", "Limit", "Figure", "Source"], [
     ["8.4", "simultaneous winding load", f"{HELD_CAPS:.0f} A per motor design target only", "verify current vector, interleave and cooling"],
     ["8.5", "combined battery draw", f"software estimates {PACK_BASE:.0f} A sustained and {PACK_TOP:.0f} A transient, split for simultaneous use", "soft targets only, BATTERY.md"],
     ["8.6", "battery return, register 31", "zero permission at reset and on stale link. Residual current remains possible", "verify independent reverse blocking, braking and pack disconnect"],
-    ["8.7", "overvoltage", f"predicted {OV_NOM:.1f} V ({OV_LO:.1f} to {OV_HI:.1f} V)", "review divider and fixture response with bridges inhibited"],
+    ["8.7", "overvoltage", f"{OV_NOM:.1f} V at nominal {V33:.3f} V rail, {OV_AT_33:.2f} V at exactly 3.3 V. Initial range {OV_LO:.1f} to {OV_HI:.1f} V", "see TRIP.md for temperature and transient allowances. Review divider and fixture response with bridges inhibited"],
     ["8.8", "load holding", "verify independent support with lost feedback, communication and power", "test each failure separately with a restrained load"],
     ["8.9", "thermal interlock", f"up to {BURST_S:.2f} s, recover at least {REST_S:.0f} s. Below code {WARM} derate, both codes at least {COOL} for recovery", "COOLING.md. All current ratings on hold"],
 ])

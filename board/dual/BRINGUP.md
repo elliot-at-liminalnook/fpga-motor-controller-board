@@ -66,6 +66,29 @@ Read this first. Some stages cannot be done as the project stands.
 | All | Verify fixture clearance and measurement loading before use | See TEST-POINTS.md |
 <!-- END blocked -->
 
+### Additional review gates from the routed board
+
+- At incoming inspection, compare the [contact overlay](COOLING.md)
+  with the proposed plate, isolation sheet and assembled terminal tails.
+  Resolve the interference around both brake terminals before clamping.
+- Before relying on converter or driver data, verify each receiver sees
+  one clock per intended cycle, including serial ownership changes.
+  The [clock study](fields/README.md#r-clock-results--hold) flags extra
+  transitions even with some proposed terminations.
+- Require independent review of [both switch voltages](../../sim/02_gate_drive/MITIGATION.md),
+  driver input stress and phase-node ringing. Verify damping, turn-on
+  slew, blanking and response to interrupted commands on a separately
+  qualified fixture. Digital pulse duration cannot establish conduction
+  time or voltage margin.
+- Include [source recovery](../../sim/21_faults/README.md#december-12-pulse-admission-and-charge-recovery)
+  in pack qualification. Capture transient current and energy independently
+  of the normal status stream. Do not reproduce a hard supply step on
+  the review board.
+- Keep the [static threshold](TRIP.md#temperature-sensitivity), the
+  voltage when the gates actually stop driving and the later voltage
+  maximum separate in every report. The initial component tolerance
+  range omits temperature drift and switching dynamics.
+
 ## Safety
 
 Each row is a number from the project, with where it is written.
@@ -76,13 +99,13 @@ Each row is a number from the project, with where it is written.
 | The bus capacitors hold charge after the supply is off. Nothing on the board is drawn to discharge them: the only sure path is the voltage dividers | 0.41 J at 24 V, 1.82 J at 50.4 V, 2.77 J at 62.1 V. Dividers: 14.95 kΩ; with 1.44 mF the voltage falls to 37 % every 21 s. To under 1 V by the dividers alone: 68 s from 24 V, 84 s from 50.4 V, 89 s from 62.1 V. The supplies help only down to about 6 V (about 0.4 s from 24 V at the bare board's heaviest load, longer in practice); from there it is 38 s more | `circuit.py`: R33, R34, R35, R149, R150, R151, R226, R227, R228, R229, R82, R83, R84, R155, R156, R157, R237, R238, R239, R240, R163, R164, R165, R170, R171, R172; the bulk and ceramic capacitors on VBUS. LM5164 p1 for the 6 V. Lesson 12 on this board still says 23 s: it counts two dividers and the bulk capacitors only, and `circuit.py` now draws 6 dividers |
 | A supply the wrong way round destroys the board. Nothing on it stops that | no number: there is no part. The current runs through the twelve MOSFETs' own diodes and the surge diode, and the bulk capacitors see reverse voltage | `circuit.py`, block 4, "A BATTERY THE WRONG WAY ROUND DESTROYS THE BOARD" |
 | Connecting a live, stiff supply rings the bus above its parts' rating. A bench supply with a large output capacitor is such a source | 82 V on the bus with half a metre of lead and a 2 mΩ source, against the 80 V of the gate drivers and bulk capacitors; about 764 A even with the assumed battery. Charge through 4.7 Ω ±5% with verified voltage match and timeout per BATTERY.md | lesson 12 on this board (`sim/12_power_on/DUAL.md`); `circuit.py` REQUIRED_OFF_BOARD |
-| Treat the supply as unable to receive charge. Calculate the worst case with both brake loads open. Require qualified external loads and cutoffs before rotation. | from 24 V the capacitors take 2.09 J before the over-voltage trip's lowest level, 59.1 V. A rotor of 1e-4 kg m² (lesson 14's assumption) holds that much at 1,900 rpm; the trip switches the bridge off at 59.1 to 62.1 V. The bus can stay charged or rise further. An externally driven rotor can charge it through the diodes. Keep line peak below 58 V and verify the independent speed limit | Energy comparison only. See BATTERY.md and BRAKING.md |
+| Treat the supply as unable to receive charge. Calculate the worst case with both brake loads open. Require qualified external loads and cutoffs before rotation. | from 24 V the capacitors take 2.09 J before the initial-tolerance low trip point, 59.1 V. A rotor of 1e-4 kg m² (lesson 14's assumption) holds that much at 1,900 rpm; the static initial threshold spans 59.1 to 62.1 V. The bus can stay charged or rise further. An externally driven rotor can charge it through the diodes. Keep line peak below 58 V and verify the independent speed limit | Energy comparison only. See BATTERY.md and BRAKING.md |
 | No board fuse. A battery requires the qualified harness | Use current limiting on the bench. The candidate external 10NH1GBAT80B is rated 80 A. Require verified clearing for prospective faults up to 10080 A. | BATTERY.md, Mersen battery fuse data p2, lesson 24 |
 | Loss of gate driver configuration | On every start, check registers 2 to 6 against 400, 380, 380, 329, 2A3 (hex). Require readback before PWM. Bit 11 flags a mismatch or nFAULT. Verify 550 mA source and 100 mA sink settings, actual gate edges and no simultaneous conduction. See fpga/dual/DRV8353.md. The gate driver cannot limit winding current on its own. | lessons 02 and 08 on this board (`DUAL.md` in each); IPB027N10N5 p4 |
 | Bulk capacitor ripple | 30 A simultaneous winding target. Verify carrier interleave and capacitor temperatures before any increase | lesson 09, COOLING.md |
 | The module can be plugged in turned half a turn | 5 V lands on other pins. Nothing electrical stops it | `circuit.py`, block 2, NOT COVERED (a); OPEN |
 | The power-up state of the two trip latches is not defined | TRIP may read high or low until the FPGA has clocked TRIP_RESET once | `circuit.py`: U20, U41 have no power-on reset drawn. No reference: read from the circuit, not from a lesson |
-| The oscilloscope's ground clip is earth | clip it to the board's ground only. On a phase node it shorts up to 62.1 V through the scope; on the cable side it joins the two sides the isolator keeps apart | `circuit.py`, block 7 (the isolator) |
+| An earth-referenced probe return can short a switching node or bypass isolation | Keep protective earth intact. Use suitably rated differential probes and review all return paths, including USB and isolated CAN. The comparator threshold cannot bound peak voltage | [Tektronix floating measurements](https://www.tek.com/en/datasheet/floating-measurements-selection-guide) |
 <!-- END hazards -->
 
 ### Prerequisites for an approved test
@@ -118,7 +141,7 @@ Each row is a number from the project, with where it is written.
 | CAN FD adapter that Linux shows as a network device, with the cable's 5 V and stop wire brought out | identifier 0x100 (motor 1) and 0x110 (motor 2) | `dual_top.v` (CAN_ID, a placeholder); `host/motorctl` (python-can, untested on hardware) |
 | A programmer for the module's four programming pins | NOT CHOSEN | `fpga/dual/README.md`, "Loading" |
 | Low-energy fault fixture | independent inhibition and diagnostic observation | qualification pending |
-| A discharge resistor on insulated leads | about 100 Ω: the bus then falls to 37 % every 0.14 s | takes 2.77 J at the very most. Its power rating: no reference, a bench tool |
+| A discharge resistor on insulated leads | about 100 Ω: the bus then falls to 37 % every 0.14 s | 2.77 J at the initial-tolerance upper trip point. Rate the fixture independently for actual voltage, pulse energy and repetition |
 | The motor, free to turn, and a way to clamp its rotor | for stages 6 to 8 | lessons 15 and 16 |
 | For stage 8 only, qualified pack harness and two brake assemblies | External 80.0 A battery fuse, 4.7 Ω ±5% monitored precharge, independent pack isolation and welded switch detection | BATTERY.md and BRAKING.md. No pack test before qualification |
 <!-- END equipment -->
@@ -209,7 +232,7 @@ The module is not fitted. No motor, no CAN cable.
 | 2.8 | bus reading at the converters (R35, R84) | 0.924 V | the bus × 0.03851, within 1.9 % | the bus divider; 1 % resistors assumed |
 | 2.9 | trip thresholds (R42/R43/R44 and R91/R92/R93) | 2.461 V and 0.857 V | 0.7416 and 0.2584 of the measured 3.3 V rail, within 0.5 % and 1.5 % | which is ±80.2 A (75.7 to 84.7 A over every tolerance: the rail, the resistors, the shunt, the amplifier, the comparator). From your own readings: (upper − lower) / 2 × 100 A for each volt |
 | 2.10 | the six current amplifiers' outputs, no current | 1.659 V | half the measured rail, within 2.2 mV | INA240 p5: reference divider accuracy and offset |
-| 2.11 | over-voltage reference (OV_TRIP_REF) on each channel | 2.333 V | which trips at 60.6 V on the bus (59.1 to 62.1 V) | the over-voltage divider and reference in `circuit.py` |
+| 2.11 | over-voltage reference (OV_TRIP_REF) on each channel | 2.333 V | at nominal 3.318 V rail, static bus threshold 60.6 V (59.1 to 62.1 V initial range) | the over-voltage divider and reference in `circuit.py` |
 | 2.12 | MOSFET temperature reading (TEMP_FET) | 1.66 V at 25 °C | lower when warm. B57330V2103F260, verify curve and lag at the actual location per COOLING.md | R36 with the thermistor |
 | 2.13 | each driver's DVDD and VGLS pins | about 0 V | the driver is asleep: both supplies are off | DRV8353 p53, sleep mode |
 | 2.14 | six motor pads, motors disconnected | A biased above ground on both bridges, B and C near ground | A near ground or any pad near the bus. Investigate before enable. | Measure each unpowered bridge first. Verify all three readings again with each stationary motor attached and gate drives disabled. See simulation 30. |
@@ -441,7 +464,7 @@ component stress and fixture. No high-energy fault injection is authorized.
 | 8.4 | simultaneous winding load | 30 A per motor design target only | verify current vector, interleave and cooling |
 | 8.5 | combined battery draw | software estimates 30 A sustained and 60 A transient, split for simultaneous use | soft targets only, BATTERY.md |
 | 8.6 | battery return, register 31 | zero permission at reset and on stale link. Residual current remains possible | verify independent reverse blocking, braking and pack disconnect |
-| 8.7 | overvoltage | predicted 60.6 V (59.1 to 62.1 V) | review divider and fixture response with bridges inhibited |
+| 8.7 | overvoltage | 60.6 V at nominal 3.318 V rail, 60.27 V at exactly 3.3 V. Initial range 59.1 to 62.1 V | see TRIP.md for temperature and transient allowances. Review divider and fixture response with bridges inhibited |
 | 8.8 | load holding | verify independent support with lost feedback, communication and power | test each failure separately with a restrained load |
 | 8.9 | thermal interlock | up to 0.49 s, recover at least 58 s. Below code 1280 derate, both codes at least 1408 for recovery | COOLING.md. All current ratings on hold |
 <!-- END stage8 -->
