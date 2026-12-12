@@ -2048,3 +2048,15 @@ in circuit.py for the subset used. Each file is named after its code.
 | [CC0805KKX7R8BB105](https://yageogroup.com/component-documentation/download/specsheet/CC0805KKX7R8BB105) | 738bda5788c1d579 |
 | [CC1210KKX7R0BB225](https://yageogroup.com/component-documentation/download/specsheet/CC1210KKX7R0BB225) | 4a14b22aa8e6bcb0 |
 | [CC1210KKX7R8BB226](https://yageogroup.com/component-documentation/download/specsheet/CC1210KKX7R8BB226) | 0efbd4d8a23f928e |
+
+### 2026-12-12 · External resistor alternatives
+
+* [Vishay RH/NH 30201](https://www.vishay.com/docs/30201/rhnh.pdf)
+  rhnh.pdf 69cb5a113455f33d and [pulse handling note](https://www.vishay.com/docs/49076/_wirewound_resistors_pulse_handling_capabilities_vmn_pl0396_1604.pdf)
+  _wirewound_resistors_pulse_handling_capabilities_vmn_pl0396_1604.pdf
+  548cf935c4d704a2. Screened out the panel-mounted RH250 option on
+  assembly size and sourcing. No substitution approval.
+* [TE 9-1773453-2 revision E](https://www.te.com/commerce/DocumentDelivery/DDEController?Action=srchrtrv&DocFormat=pdf&DocLang=English&DocNm=9-1773453-2&DocType=Data+Sheet&PartCntxt=1879452-6)
+  read online only. Pages 1–2 give the temperature coefficients,
+  overload summary and ranges. Check the page 4 overload condition
+  with TE. No pulse guarantee inferred. Page 5 gives dimensions.
