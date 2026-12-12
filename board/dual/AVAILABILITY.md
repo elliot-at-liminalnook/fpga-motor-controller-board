@@ -17,8 +17,8 @@ for the brake and precharge parts.
    The suffix, gain, package, switching behavior and manufacturer matter.
    A similar listing from a different maker cannot prove TI availability.
 3. For 100 boards, six shunts per board require 600 before attrition.
-   The listing below covers 46 complete sets. Obtain a second confirmed
-   supply or verify an alternative's power, drift, Kelvin geometry, pulse
+   The two listings below cover 46 and 391 sets separately. Confirm
+   actual cut-tape or re-reel availability or verify an alternative's power, drift, Kelvin geometry, pulse
    behavior and current calibration before changing the BOM.
 4. Confirm all remaining lines, the module and both mating heights,
    assembly spares, handling and delivered cost before release. No
@@ -34,6 +34,8 @@ Zero indicates the named listing had no stock in that snapshot.
 |---:|---|---:|---:|---|---:|
 | 2 | IPB027N10N5ATMA1 | 16 | [4,087](https://www.digikey.com/en/products/detail/infineon-technologies/IPB027N10N5ATMA1/IPB027N10N5ATMA1CT-ND/5213949) | 3 months | 255 |
 | 3 | CSS2H-2512R-L500F | 6 | [278](https://www.digikey.com/en/products/detail/bourns-inc/CSS2H-2512R-L500F/6023753) | 3 months | 46 |
+| 3 | CSS2H-2512R-L500F | 6 | [2,348](https://www.newark.com/bourns/css2h-2512r-l500f/curr-sense-res-smd-500-ohm-6w/dp/34AK1558) | 2 weeks | 391 |
+| 7 | B40910A0107M100 | 14 | [16](https://www.digikey.com/en/products/detail/tdk/B40910A0107M100/26860487) | 3 months | 1 |
 | 7 | B40910A0107M100 | 14 | [0](https://www.mouser.com/en/ProductDetail/TDK/B40910A0107M100) | last month | 0 |
 | 8 | DRV8353RSRGZR | 2 | [2,267](https://www.digikey.com/en/products/detail/texas-instruments/DRV8353RSRGZR/9692628) | 3 months | 1133 |
 | 21 | INA240A1PWR | 6 | [0](https://www.mouser.com/en/ProductDetail/Texas-Instruments/INA240A1PWR) | 2 months | 0 |
@@ -54,3 +56,22 @@ Zero indicates the named listing had no stock in that snapshot.
 | 119 | RC0603FR-0733KL | 1 | [107,740](https://www.newark.com/yageo/rc0603fr-0733kl/res-thick-film-33k-1-0-1w-0603/dp/98K7395) | last month | 107740 |
 | 124 | RC0603FR-0722KL | 2 | [1,981](https://www.newark.com/yageo/rc0603fr-0722kl/res-22k-0-1w-75v-thick-film-0603/dp/51AM7194) | 2 weeks | 990 |
 | 129 | SPC02SYAN | 1 | [1,089,822](https://www.digikey.com/en/products/detail/sullins-connector-solutions/SPC02SYAN/76375) | 2 months | 1089822 |
+
+## Reels and single-board quantities
+
+- The second Bourns listing shows cut tape and re-reel stock. The full
+  reel showed backorder. Even the unchanged manufacturer code requires
+  checking the assembler's feeder, leader and spare requirements.
+- The TDK listing at DigiKey would leave only two spares after a single
+  assembly. [Newark](https://www.newark.com/tdk/b40910a0107m100/hybrid-poly-cap-100uf-80v-smd/dp/92AM0443)
+  showed delivery starting April 16, 2027 in a three-month-old snapshot.
+  Confirm all fourteen capacitors before committing to this footprint.
+- [TI's package list, p. 19](https://www.ti.com/lit/ds/symlink/sn74lvc1g02.pdf#page=19)
+  identifies SN74LVC1G02DBVT as a 250-piece small reel in the same five-pin
+  DBV package as the 3,000-piece DBVR. Ask about this suffix if DBVR is
+  unavailable. Require TI traceability and assembler review before approval.
+- [TI's INA240 ordering table, p. 27](https://www.ti.com/lit/ds/symlink/ina240.pdf#page=27)
+  lists INA240A1PWRG4 alongside INA240A1PWR as active 8-pin PW options
+  on 2,000-piece reels. Both carry the I240A1 marking. Ask TI to confirm
+  interchangeability and supply. Exclude obsolete tube stock and other
+  gains. No alternate suffix has been included in the cost estimate.
