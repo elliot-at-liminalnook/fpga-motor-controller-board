@@ -560,6 +560,10 @@ int main(int argc, char** argv) {
     // Lumped delay, no wire inductance or failed switches here. See sim/25.
     int dump=with_dump ? b.SW("VBUS","GND",.45) : -1;
     double dump_j=0., back_j=0., peak_back=0.;
+    // One millisecond after the last decrease of source impedance.
+    // The 50 us CSV samples can miss almost the whole charging impulse.
+    int restored=0;
+    double restore_time=0., restore_peak=0., restore_delay=0., restore_i2t=0., restore_charge=0.;
     int due=-1, bursts=0;
     b.s.finish();
     int batt_node=b.s.node("BATT"), lead = -1;
@@ -666,7 +670,14 @@ int main(int argc, char** argv) {
             else if (k == "ground") b.s.sw[b.motor[ch].ground].on = e.value != 0;
             else if (k == "locked") b.motor[ch].locked = e.value != 0; else if (k == "J") b.motor[ch].J = e.value; else if (k == "B") b.motor[ch].B = e.value;
             // ---- lesson 21 (sim/21_faults)
-            else if (e.key == "supply_r") { if (block_return) { fprintf(stderr,"changing supply_r bypasses blocking\n");return 2; } b.s.res[supply_r].g = 1 / e.value; b.s.changed(); }          // the battery's and its lead's resistance; 1e6 = the lead open
+            else if (e.key == "supply_r") { if (block_return) { fprintf(stderr,"changing supply_r bypasses blocking\n");return 2; }
+                if (1 / e.value > b.s.res[supply_r].g) {
+                    restored=(int)std::lround(.001/H);
+                    restore_time=t;
+                    restore_peak=restore_delay=restore_i2t=restore_charge=0.;
+                }
+                b.s.res[supply_r].g = 1 / e.value; b.s.changed();
+            }          // the battery's and its lead's resistance; 1e6 = the lead open
             else if (e.key == "battery") { for (auto& s : b.s.src) if (s.a == b.s.node("BATT")) s.v = e.value; }
             else if (e.key == "corrupt_drv1") b.drvs.at(0).spi.corrupt = (unsigned)e.value;
             else if (e.key == "kick_stuck") kick_stuck = e.value != 0;                                  // the watchdog's line stays as it is; the FPGA carries on
@@ -715,6 +726,13 @@ int main(int argc, char** argv) {
                 due=n+180; // 5 us, transport delay on both edges
         }
         b.s.step();
+        if (restored>0) {
+            double pack=b.s.ind[lead].i*lead_sign;
+            restore_i2t+=pack*pack*H;
+            restore_charge+=pack*H;
+            if (pack>restore_peak) {restore_peak=pack; restore_delay=t+H-restore_time;}
+            --restored;
+        }
         double rev=std::max(0.,-b.s.ind[lead].i*lead_sign);
         peak_back=std::max(peak_back,rev);
         back_j+=rev*b.s.v(batt_node)*H;
@@ -912,6 +930,8 @@ int main(int argc, char** argv) {
     FILE* sum = fopen((std::string(argv[2]) + ".summary").c_str(), "w");
     fprintf(sum, "clocks %ld\nunknowns %d\nswitches %zu\ndiodes %zu\npatterns %zu\nfactorings %ld\ndiode_resolves %ld\ndiode_stuck %ld\n", total, b.s.N, b.s.sw.size(), b.s.dio.size(), b.s.cache.size(), b.s.factorings, b.s.resolves, b.s.stuck);
     fprintf(sum, "frames %ld\nacks %ld\nshoot_through_clocks %ld\nkicks %ld\npeak1 %.3f\npeak2 %.3f\n", frames_played, acks, shoot, kicks, peak[0], peak[1]);
+    if (restore_time>0) fprintf(sum,"restored_peak_A %.8f\nrestored_delay_s %.10f\nrestored_i2t %.9f\nrestored_charge_C %.10f\nrestored_remaining %d\n",
+            restore_peak,restore_delay,restore_i2t,restore_charge,restored);
     fprintf(sum,"dump_j %.7f\ndump_bursts %d\nback_j %.7f\npeak_back %.7f\n",dump_j,bursts,back_j,peak_back);
     fprintf(sum, "vbus_max %.4f\nvbus_min %.4f\ntvs_joules %.6f\ntvs_peak %.4f\ntvs_joules_all %.6f\n", vmax, vmin, tvs_j, tvs_peak, tvs_j_all);     // the first four: since the last "mark"
     int ndrv=0;
