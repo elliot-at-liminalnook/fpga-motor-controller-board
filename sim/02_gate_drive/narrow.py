@@ -25,7 +25,7 @@ def simulate(rl,clocks,current,source,sink,cap,step,save=None):
     deck=deck.replace('wrdata edge.dat','set wr_singlescale\nwrdata edge.dat')
     if cap=='curve':
         from charge_curve import replace
-        deck=replace(deck)
+        deck=replace(deck).replace("set wr_singlescale","set numdgt=16\nset wr_singlescale")
     if save: save.write_text(deck)
     with tempfile.TemporaryDirectory() as tmp:
         Path(tmp,'edge.cir').write_text(deck)
@@ -33,7 +33,8 @@ def simulate(rl,clocks,current,source,sink,cap,step,save=None):
         if p.returncode or 'aborted' in (p.stderr+p.stdout).lower():
             raise RuntimeError(p.stderr[-500:]+p.stdout[-300:])
         t,v,drain,gate,off,amps=np.loadtxt(Path(tmp,'edge.dat'),unpack=True)
-    assert t[-1]>.999*stop and np.all(np.diff(t)>0) and np.isfinite(amps).all()
+    if t[-1]<=.999*stop or np.any(np.diff(t)<=0) or not np.isfinite([t,v,drain,gate,off,amps]).all():
+        raise RuntimeError(f"invalid trace: stop {t[-1]:.16g} vs {stop:.16g}, minimum step {np.diff(t).min():g}")
     if save and clocks in (1,24) and source==.55 and current==60:
         np.savetxt(save.with_suffix('.csv'),np.c_[t-start,v,drain-v,gate-v,off][::5],
                    fmt='%.8g',delimiter=',',header='relative_s,phase_V,high_VDS_V,gate_V,low_gate_V',comments='')

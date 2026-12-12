@@ -530,3 +530,40 @@ transfer through adjacent dielectric at that interface. This tests
 sensitivity to contact size. It cannot establish an insulation distance,
 flatness, pressure distribution, solder height or manufacturable plate
 geometry. See [cooling](../COOLING.md) for the release hold.
+
+### R clock results — HOLD
+
+Board digest begins `9b7f66844be3`. Read `clock-tree.json` for the
+extracted branch points, `clock-edge.png` for the nominal first rising
+edge, and `clock-edge.csv` for 432 receiver records. Each row below
+combines both buses, three receivers per bus and three line models on
+the 1 mm / 5 ps grid. Count a case once if a threshold is crossed more
+than twice in the cycle. The band column uses every possible threshold
+from 30 to 70%. Worst retrace gives the width of that set of thresholds
+on the worst receiver. It is not an input noise voltage.
+
+| Added Ω | Minimum V | Maximum V | Latest first midpoint ns | Extra at 50% / 18 | Extra anywhere in band / 18 | Worst retrace mV |
+|---:|---:|---:|---:|---:|---:|---:|
+| 0 | −3.126 | 6.552 | 4.984 | 2 | 4 | 1320 |
+| 22 | −1.656 | 4.993 | 5.802 | 0 | 6 | 364 |
+| 39 | −0.890 | 4.211 | 6.458 | 0 | 6 | 968 |
+| 43 | −0.742 | 4.061 | 6.700 | 0 | 6 | 916 |
+| 47 | −0.605 | 3.922 | 6.922 | 0 | 6 | 869 |
+| 51 | −0.477 | 3.792 | 7.100 | 2 | 6 | 810 |
+| 56 | −0.329 | 3.643 | 7.360 | 2 | 6 | 636 |
+| 68 | −0.210 | 3.498 | 7.845 | 4 | 8 | 417 |
+
+Refining from 4 to 2 mm and then 1 mm changed extrema by at most
+20.12 and 6.07 mV, first midpoint by 10.07 and 1.67 ps and retrace
+by 19.09 and 4.07 mV. All 144 three-threshold counts agreed at each
+refinement. This is consistency within a simplified line model.
+
+**A single source resistor has no demonstrated clean setting.** With
+the existing connection, both driver inputs see repeated crossings
+through the whole band in the fast case. With 47 Ω all 18 cases have
+two crossings at each of the three sampled levels. However the ADC
+inputs retrace portions of the band between those levels, including
+U11.13 and U12.13 even in the nominal case. Compare shorter branches,
+per-branch damping and output slew in a receiver-specific model.
+Measure the waveforms, input clamp current and actual clock counts,
+including driver-to-ADC handoff. Repeat timing after any layout change.
