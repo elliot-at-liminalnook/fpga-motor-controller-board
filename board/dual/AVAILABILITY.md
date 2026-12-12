@@ -38,7 +38,6 @@ Zero indicates the named listing had no stock in that snapshot.
 | 8 | DRV8353RSRGZR | 2 | [2,267](https://www.digikey.com/en/products/detail/texas-instruments/DRV8353RSRGZR/9692628) | 3 months | 1133 |
 | 21 | INA240A1PWR | 6 | [0](https://www.mouser.com/en/ProductDetail/Texas-Instruments/INA240A1PWR) | 2 months | 0 |
 | 30 | B57330V2103F260 | 2 | [30,076](https://www.digikey.com/en/products/detail/tdk/B57330V2103F260/4360615) | 2 months | 15038 |
-| 30 | B57330V2103F260 | 2 | [30,076](https://www.digikey.com/en/products/detail/tdk/B57330V2103F260/4360615) | 2 months | 15038 |
 | 31 | ADS7038IRTER | 4 | [1,776](https://www.digikey.com/en/products/detail/texas-instruments/ADS7038IRTER/11502258) | 2 months | 444 |
 | 34 | RC0603FR-0718K7L | 2 | [2,389](https://www.newark.com/yageo/rc0603fr-0718k7l/chip-res-smd-18k7-1-100mw/dp/49AK1899) | 2 months | 1194 |
 | 39 | SN74LVC1G74DCTR | 2 | [15,525](https://www.mouser.com/en/ProductDetail/Texas-Instruments/SN74LVC1G74DCTR) | 2 months | 7762 |
