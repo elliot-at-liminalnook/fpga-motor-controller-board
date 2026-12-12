@@ -46,8 +46,9 @@ speed, load, electrical angle, battery acceptance and braking distance.
 No change to emergency shutdown timing or the host default is implied.
 
 The brownout starts with the **pack** budget cold even when the winding
-budget is pre-cooled. For one running channel the draw target is 5957
-counts, about 30 A. With an 0.8 Ω source, the expected bus is 26.4 V.
+budget is pre-cooled. For one running channel the draw allocation is 5957
+counts, about 30 A. The estimator reserve removes 744 counts, giving
+26.25 A. With a 0.8 Ω source, the expected bus is 29.4 V.
 Solve for torque current from input power, back EMF and resistive loss.
 Check that available phase voltage exceeds demand. For the restoration
 estimate keep average duty fixed and integrate lead current, capacitor
@@ -77,7 +78,7 @@ estimate and the same bus peak limits. Neither calculation models the
 changing current during the open interval. The overshoot in torque and
 the timing discrepancy remain open for review.
 
-In the weak-source pilot the pack recharge reached **408.1 A at 14.8 µs**.
+In the earlier weak-source pilot without the draw reserve the pack recharge reached **408.1 A at 14.8 µs**.
 The 50 µs log saw only 282.7 A. Accumulate at 36 MHz for 1 ms after
 source resistance falls. This gave 8.97 A²s and 37.69 mC. Independently
 hold pre-recovery current draw fixed. For a voltage step ΔV the lead
@@ -553,3 +554,12 @@ case at 10 through 60 A in 10 A increments. Keep the same 60 A current
 cap and pack return permission. Only the requested torque current changes.
 The first setting is a direct register write and does not exercise the
 autonomous fast-stop state machine.
+
+### Revised estimator reserve
+
+At 935b499 the same weak source gave 26.3 A and 29.2 V under load.
+Peak pack recharge reached **358.6 A after 15.5 µs**. The slow log
+captured only 248.3 A. The first millisecond gave 7.00 A²s and
+33.87 mC of net charge. The fixed-load model above predicted
+357.4 A after 14.9 µs and 7.53 A²s. Both trials require a hold.
+A higher current limit or a different load can increase the peak.

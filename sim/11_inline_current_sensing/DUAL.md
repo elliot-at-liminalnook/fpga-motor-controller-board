@@ -1,5 +1,38 @@
 # Lesson 11 on the two-channel board
 
+## Rev A sampling trial · HOLD
+
+At 785c771 the sample time is 126 clocks after the carrier midpoint.
+Evaluate **all 253 integer offsets from 0 to 252 clocks** for each of
+30 and 60 A. For each of 11 modulation depths, use four starting angles
+(0, 0.3, 0.6 and 0.9 rad) and at least one electrical turn after settling.
+Compare A and B at the same instant, derive C from their negative sum
+and keep the reference sinusoid at the original power-stage midpoint.
+Check the vectorized 126-clock result against the scalar simulator at
+0.3 rad for every depth. Use the converter quantizer for both the clean
+and disturbed traces.
+
+| Request | Peak edge change at 126 | Total peak error at 126 | Lowest peak edge change | Lowest total peak error |
+|---|---:|---:|---:|---:|
+| 30 A | 8.782 A | 10.295 A | 4.834 A at 22 clocks | 6.799 A at 28 clocks |
+| 60 A | 8.782 A | 10.358 A | 4.753 A at 28 clocks | 7.234 A at 31 clocks |
+
+No common fixed offset tried gets within one converter count (0.08057 A)
+of the clean readings. Without the edge disturbance the peak errors
+at 126 clocks were 2.241 and 2.426 A. Neither requested amplitude
+crossed the modeled comparator levels in this sweep or in the stationary
+test in either direction. Keep the historical 70 and 76 A overload
+failures visible separately. The assumed common-mode disturbance is
+digitized from a typical plot. Its gain and edge speed are uncertain.
+The ideal PWM waveforms omit admission, dynamic duty correction and
+closed-loop response. A lower numerical error alone does not justify
+moving the aperture. Measure the switching transient at the shunt
+amplifier and converter, and verify phase selection, converter timing
+and the independent fault path across the actual duty and speed range.
+
+## Earlier 70 and 76 A characterization
+
+
 **What to take away:** the circuit still does what lesson 11 promised.
 The FPGA's code does not yet do the one thing lesson 11 asked of it,
 and the hardware trip, which lesson 11 did not have, may be too close
