@@ -62,6 +62,24 @@ Each is checked against a hand figure in `run.py`:
   Average the lesser of the linear ceiling and (1 − 2G)/cos(a) over 0–30° by symmetry,
   and multiply by bus / √3. This approximation ignores ripple and phase lag. Keep the
   linear result visible and check the loaded prediction within 5%.
+  Compare speed, current and bus voltage over the same 20 samples.
+  On 976bd41 the old speed window lagged by ten samples. It reported
+  1,185.5 rad/s when the current averaged 29.85 A, while the window
+  crossing 28.5 A actually averaged 1,189.3 rad/s and 28.32 A.
+
+### Current reserve trials
+
+On 976bd41 the 120 ms bridge average was 16.583 A for a 15 A draw
+request. Reconstructing power from the simultaneous sampled dq words
+gave 15.10 A. With a separate 70 A torque request and field weakening
+the peak 1 ms winding average was 63.43 A at 75.125 ms. The q request
+at that point was 60 A. Retain both original acceptance tests. Reserve
+one eighth of positive draw in the integrator and one sixteenth of
+the torque ceiling when field weakening is enabled. The d-axis and
+combined vector limits still apply. The ungoverned speed run also
+removes pack allocation for characterization. Verify the production
+governor independently.
+
 - **Battery power:** torque x speed + 1.5 x I² x R for the two channels. Within 5 % (it came out within 0.3 %).
 - **Bus while braking:** battery voltage + current returned x its resistance. Within 0.5 V.
 

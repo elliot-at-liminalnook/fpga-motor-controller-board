@@ -265,7 +265,11 @@ module channel_core #(
     // written as its own "*" it took about 350 logic cells a channel). p_loop >>> 15 fits 17 bits, and the product,
     // under 2^31, is the same 32 bits the separate multiply gave. i_batt now changes 8 clocks after a reading
     // (4 at first, then 5); it is read only at the next reading, 1,800 clocks on, so cut is the same.
-    wire signed [16:0] room   = (i_batt >= 0) ? ((batt_max == 0) ? 17'sd32767 : batt_max - i_batt)
+    // Reserve one eighth on positive draw. At speed the sampled dq
+    // estimator missed about 1.5 A at a measured 16.58 A in sim/15.
+    // Preserve the unlimited sentinel and the separate return policy.
+    wire signed [15:0] draw_target = batt_max > 0 ? batt_max - (batt_max >>> 3) : batt_max;
+    wire signed [16:0] room   = (i_batt >= 0) ? ((batt_max == 0) ? 17'sd32767 : draw_target - i_batt)
                                               : ((regen_max == 0 && !pack_limited) ? 17'sd32767 : regen_max + i_batt);
     reg  [15:0] cut;                                                                 // Q15, 32768 = 1.0
     wire signed [17:0] cut_n  = $signed({2'b0, cut}) + (room >>> 3);
@@ -370,7 +374,13 @@ module channel_core #(
     wire signed [15:0] iq_asked = (iq_src > iq_lim) ? iq_lim : (iq_src < -iq_lim) ? -iq_lim : iq_src;
     reg  signed [15:0] iq_paced;
     // Downward limit changes take precedence over the acceleration ramp.
-    wire signed [15:0] iq_bounded = iq_paced > iq_lim ? iq_lim : iq_paced < -iq_lim ? -iq_lim : iq_paced;
+    // Reserve 1/16 of peak torque when field weakening is selected.
+    // Entering the voltage limit can overshoot before id_fw responds.
+    // The combined vector limit and the d-axis brake reserve still apply.
+    wire signed [15:0] fw_torque = i_cap - (i_cap >>> 4);
+    wire signed [15:0] paced_limit = fw_amps != 0 && !ident_active && fw_torque < iq_lim ? fw_torque : iq_lim;
+    wire signed [15:0] iq_bounded = iq_paced > paced_limit ? paced_limit :
+                                   iq_paced < -paced_limit ? -paced_limit : iq_paced;
     wire signed [15:0] iq_safe;
     speed_guard overspeed (.clk(clk),.rst(rst),.clear(clear_fault && !run),
         .speed(speed),.step(turn),.sample(mstep==3),.emf(ff_w),.kff(kff),

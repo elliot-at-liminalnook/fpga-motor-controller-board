@@ -244,7 +244,11 @@ for title, (data, summary, events), battery, supply_r in (("3. Full battery: 50.
         if not len(late):
             report(False, f"channel {ch}, {i} A: the current never fell away"); continue
         k = int(late[0]); t = float(data["t"][k])
-        w, vbus = mean(data, f"omega{ch}", t - 1e-3, t), mean(data, "vbus", t - 1e-3, t)
+        # With an even 20-point kernel, numpy "same" at k averages
+        # samples k-10 through k+9. Compare the same motor state.
+        window = slice(k-10, k+10)
+        assert np.isclose(smooth[k], np.mean(iq[window]))
+        w, vbus = (float(np.mean(data[key][window])) for key in (f"omega{ch}", "vbus"))
         linear = corner_by_hand(0.95 * i, vbus)
         hand = corner_by_hand(0.95 * i, vbus, loaded_voltage_fraction())
         report(abs(w / hand - 1) < 0.05,

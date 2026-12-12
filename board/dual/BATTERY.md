@@ -84,6 +84,14 @@ estimated draw below 25 A. Once qualified, the first estimate above
 extend it. The register values round down to whole converter counts.
 
 Register 30 can only lower the draw target. Zero selects the allocation.
+The draw integrator reserves a further one eighth of a positive target
+(rounded down in converter counts). Register 41 still shows the allocation
+after register 30 and before this reserve. At a nominal 15 A target it
+aims for about 13.13 A on the sampled estimate. At high speed a 15.10 A
+estimate previously accompanied 16.58 A at the bridge. The reserve is an
+engineering allowance. It cannot guarantee actual pack current or cover
+losses for every motor.
+
 Register 31 requests a maximum return current per channel. Give both
 channels combined no more than the latest BMS charge allowance. Zero
 requests no return and is the default. A latched link loss suppresses
@@ -93,7 +101,7 @@ stale while control messages continue.
 | Register | Meaning |
 |---|---|
 | 40 | Bits 15–14 select recovery, ready or spending (0, 1 or 2). Bits 13–12 report active motors. Bits 11–0 count whole 25.6 ms bins remaining. |
-| 41 | Draw target for this channel |
+| 41 | Draw allocation for this channel before estimator reserve |
 | 42 | Estimated signed DC bridge current |
 | 43 | Return target for this channel |
 

@@ -131,7 +131,10 @@ Verilog; `controller.py` cites the lines):
 - **Limits.** `set_battery_limits()` (register 30 drawing, 31 charging.
   Zero draw selects the board allowance. Zero charge requests no
   regeneration. Both are soft targets. Read `pack_budget()` for the
-  active limits and DC estimate in registers 40 through 43. Require
+  allocations and DC estimate in registers 40 through 43. The control
+  loop reserves one eighth of the positive draw allocation shown in 41.
+  Field weakening also reserves one sixteenth of the winding cap on
+  the torque axis. These reserves allow for tracking error. Require
   independent pack protection and reverse-current blocking),
   `set_winding_limit()` (register 32; maximum 60 A, including calls using
   the deprecated override). Read `thermal()` for the current cap and

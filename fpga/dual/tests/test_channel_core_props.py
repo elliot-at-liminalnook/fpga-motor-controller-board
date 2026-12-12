@@ -36,7 +36,7 @@ WHAT IS CHECKED (each line of the output is one of these; "by hand" lines compar
             (1+7r/16)^2-(1+r^2) = r(224-207r)/256 >= 0.
   limit=m   The same answers against a bit-for-bit model of the rule's arithmetic.
   cut       cut is within 0 .. 32768 at every clock, and follows cut + room / 8 held to 0 .. 32768 each period,
-            where room = limit - battery current; it is 32768 when the bridge is off.
+            where room = target - battery current (positive draw reserves 1/8); it is 32768 when the bridge is off.
   cut=batt  The battery current figure is sqrt 3 / 2 x (vd id + vq iq), from the numbers the loop itself used.
   id_fw     id_fw is within [-fw_max, 0] after every change, fw_max = min(held amps x 198, max(0, i_max - 1024)); and it follows
             id_fw + (31130 - voltage) / 32 each period.
@@ -633,7 +633,8 @@ def check_cut(log):
     cyc, cut, lo, hi, ib, bm, rm, run = (log.p(n) for n in ("cyc", "cut", "cutmin", "cutmax", "ibatt", "bmax", "rmax", "run"))
     seg = log.seg()
     out = (lo < 0) | (hi > 32768)
-    room = np.where(ib >= 0, np.where(bm == 0, 32767, bm - ib), np.where(rm == 0, 32767, rm + ib))
+    draw = np.where(bm > 0, bm - bm // 8, bm)
+    room = np.where(ib >= 0, np.where(bm == 0, 32767, draw - ib), np.where(rm == 0, 32767, rm + ib))
     nxt = np.clip(cut + (room >> 3), 0, 32768)
     want = np.where((run[:-1] == 1) & (run[1:] == 1), nxt[:-1], 32768)
     same = seg[:-1] == seg[1:]
