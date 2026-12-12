@@ -87,3 +87,47 @@ The hard-short cases are detectable in the stationary model. One
 simulated 2 kΩ partial short passes the broad screen under leakage.
 An open gate connection is also undetectable this way. No automatic
 switching test is authorized by this result.
+
+## Reading the startup result
+
+The FPGA enforces the sequence in [trip_proof](../../fpga/dual/rtl/dual_top.v).
+Read register 33 separately on each channel. All time intervals assume the
+36 MHz design and a 20 kHz carrier. Never treat elapsed time as permission
+to move. Keep the load supported independently.
+
+| Bits | Interpretation |
+|---|---|
+| 15–12 | Failure code, decoded in [Startup.message](../../host/motorctl/registers.py) |
+| 11–9 | 0 waiting for rest, 1 initial clear, 2 pulling references down, 3 recovery, 4 final clear, 5 ready for manual clear or already cleared, 6 failed |
+| 8 | Fresh, valid stationary scan |
+| 7–5 | Intermediate checks of the three diagnostic pairs, cleared after each scan |
+| 4–2 | Open-drain write active, synchronized trip and latch-reset pulse respectively |
+| 1 | Local test passed and manual clear accepted. The separate stop input can still block the channel. |
+| 0 | No count change for 63 periods with the bridge off |
+
+Registers 34 and 35 report the latest board and motor temperature codes.
+The startup test rejects codes at or below 100 or at or above 4050.
+This is an open or short screen. It cannot establish safe temperatures.
+The three resting phase checks use 1/32 to 11/16 of the bus reading.
+Bus codes 1100–2600 are a plausibility screen only. Do not use the test
+to set operating limits. The hardware comparator and bench supply limits
+apply independently. Movement during proof, a missed transition or missing
+samples blocks acceptance. An unchanged encoder can also mean a broken
+sensor. Verify motion independently.
+
+An initial clear is needed because the latch can power up set. The proof
+then checks both transitions while disabled. At 20 kHz the write and
+recovery windows allow ten periods for command latency, then at least
+2 ms pulled low and 13 ms after release. Each clear pulse lasts eight
+36 MHz clocks. Wait for the next complete diagnostic scan after the
+monitor settling interval. A failure requires investigation and a new
+test. A clear in the failed state only requests the retest. The subsequent
+manual clear and run are separate commands. A combined clear and run
+cannot unlock the channel. A successful test cannot certify every
+comparator or the mechanical stop.
+
+The [standalone test](../../fpga/dual/tests/test_trip_proof.py) drives
+25 feedback scenarios. [The closed-loop model](../../sim/14_closed_loop/sim.cpp)
+uses a 30 ms interval before the host timeline, with the actual latch,
+monitor path, converter transfers and nominal external 10 kΩ motor sensors.
+Check the release evidence for its result on the selected revision.

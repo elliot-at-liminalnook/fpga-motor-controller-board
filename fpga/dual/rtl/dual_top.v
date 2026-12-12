@@ -86,6 +86,15 @@ module dual_top #(
         assign start_v[n] = ident_start; assign tick_v[n] = ident_tick; assign en_v[n] = ident_enabled;
         assign itest_v[16 * n +: 16] = ident_i_test; assign imax_v[16 * n +: 16] = i_max; assign id_v[16 * n +: 16] = id; assign vq_v[16 * n +: 16] = ident_vq;
         assign speed_v[16 * n +: 16] = speed; assign pos_v[32 * n +: 32] = position; assign count_v[13 * n +: 13] = ident_count;
+        wire [15:0] proof_word;
+        wire [11:0] temp_board, temp_motor, diag_a, diag_b;
+        wire [1:0] diag_pair;
+        wire diag_valid, stimulating, stimulate, proof_tick, trip_sync, permitted;
+        trip_proof proof (.clk(clk), .rst(rst), .tick(proof_tick), .clear_idle(clear_idle[n]),
+            .request(run_req), .running(status[2]), .trip(trip_sync), .stimulated(stimulating),
+            .valid(diag_valid), .pair_index(diag_pair), .a(diag_a), .b(diag_b), .bus(vbus),
+            .position(ident_count), .stimulate(stimulate), .reset_latch(trip_reset[n]),
+            .passed(permitted), .report(proof_word), .temp_board(temp_board), .temp_motor(temp_motor));
         can_regs2 #(.ID(CAN_ID + 16 * n)) regs (.clk(clk), .rst(rst), .can_rx(can_rx), .can_tx(tx[n]), .run_req(run_req),
             .clear_fault(clear_fault), .heartbeat(heartbeat), .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki),
             .target(target), .g1(g1), .g2(g2), .aux(aux), .speed(speed), .position(position[15:0]),
@@ -93,7 +102,8 @@ module dual_top #(
             .ident_start(ident_start), .i_test(i_test), .ident_load(ident_load), .ident_load_m(ident_load_m), .ident_load_f(ident_load_f), .ident_kff(ident_kff), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max), .ident_pairs(ident_pairs),
             .ident_offset(ident_offset), .ident_dir(ident_dir), .ident_kp(ident_kp), .ident_ki(ident_ki), .ident_dv(ident_dv),
             .ident_di(ident_di), .ident_dvq(ident_dvq), .ident_ds(ident_ds), .ident_tau(ident_tau), .ident_moved(ident_moved),
-            .ident_flags(ident_flags), .vbus(vbus));
+            .ident_flags(ident_flags), .vbus(vbus), .proof_word(proof_word),
+            .temp_board(temp_board), .temp_motor(temp_motor));
         // A combined clear+run must never release an interlock.
         assign clear_idle[n] = clear_fault && !run_req && status[1:0] == 0;
         // Advance motor 2 by one quarter carrier. Keep sampling local to each peak.
@@ -101,7 +111,9 @@ module dual_top #(
             .clk(clk), .rst(rst), .inh(inh[3 * n +: 3]), .inl(inl[3 * n +: 3]), .fpga_en(fpga_en[n]), .nfault(nfault[n]),
             .adc_sclk(adc_sclk[n]), .adc_cs_n(adc_cs_n[n]), .adc_mosi(adc_mosi[n]), .adc_miso_a(adc_miso_a[n]),
             .cs_drv_n(cs_drv_n[n]), .adc_miso_b(adc_miso_b[n]), .enc_a(enc_a[n]), .enc_b(enc_b[n]), .enc_z(enc_z[n]), .trip(trip[n]),
-            .trip_reset(trip_reset[n]), .stop_fault(blocked[n]), .run_req(run_req), .clear_fault(clear_idle[n]), .heartbeat(heartbeat),
+            .trip_reset(), .stimulate(stimulate), .stimulating(stimulating),
+            .diag_pair(diag_pair), .diag_valid(diag_valid), .diag_a(diag_a), .diag_b(diag_b),
+            .proof_tick(proof_tick), .trip_sync(trip_sync), .stop_fault(blocked[n] || !permitted), .run_req(run_req), .clear_fault(clear_idle[n]), .heartbeat(heartbeat),
             .iq_cmd(iq_cmd), .id_cmd(id_cmd), .kp(kp), .ki(ki), .target(target), .g1(g1), .g2(g2), .aux(aux),
             .pairs(pairs), .offset(offset), .dir(dir), .kff(kff), .batt_max(batt_max), .regen_max(regen_max), .i_max(i_max), .i_test(i_test), .ident_i_test(ident_i_test),
             .ident_tick(ident_tick), .ident_enabled(ident_enabled), .ident_vq(ident_vq), .ident_count(ident_count),
@@ -145,6 +157,154 @@ module stop_guard (
                 stable <= stable + 1'b1;
                 if (&stable) phase <= phase + 1'b1;
             end else stable <= 0;
+        end
+    end
+endmodule
+
+// The board's actual TRIP_RESET pin is owned here. A clear request on
+// CAN cannot clock the latch directly. All test actions require OFF.
+// tick is the independent PWM sample strobe (20 kHz), even if the
+// converter is silent. Start each timed check after the write completes.
+module trip_proof(
+    input wire clk, rst, tick, clear_idle, request, running, trip, stimulated,
+    input wire valid,
+    input wire [1:0] pair_index,
+    input wire [11:0] a, b, bus,
+    input wire [12:0] position,
+    output wire stimulate, reset_latch, passed,
+    output wire [15:0] report,
+    output reg [11:0] temp_board, temp_motor
+);
+    localparam WAIT_REST=0, CHECK_IDLE=1, PULL=2, RECOVER=3,
+               CHECK_RELEASE=4, READY=5, FAILED=6;
+    reg [2:0] stage;
+    reg [8:0] age;
+    reg [3:0] pulse;
+    reg [3:0] fault;
+    reg [12:0] previous;
+    reg [2:0] good;
+    reg [3:0] stale;
+    reg [1:0] sequence_next;
+    reg [5:0] stationary;
+    reg fresh_rest, manual;
+    wire moving = previous != position;
+    wire idle = !running && !request;
+    wire references = a >= 2820 && a <= 2940 && b >= 2960 && b <= 3115;
+    wire bus_ok = bus >= 1100 && bus <= 2600;
+    // The phase and bus dividers match. Use a conservative subset of
+    // 3 .. 70 percent without another multiplier (1/32 .. 11/16).
+    wire [11:0] low = bus >> 5;
+    wire [11:0] high = (bus >> 1) + (bus >> 3) + (bus >> 4);
+    wire a_rest = a > low && a <= high;
+    wire b_rest = b > low && b <= high;
+    wire motor_connected = b > 100 && b < 4050;
+    wire board_connected = a > 100 && a < 4050;
+    wire monitor_ok = trip ? b <= 650 : b >= 2500;
+    wire complete = valid && pair_index == 3 && sequence_next == 3;
+    wire qualified = complete && references && (&good) && bus_ok && (&stationary) && !moving;
+    wire timed_out = &age;
+    // Require a fresh clear after proof. A held RUN must not turn
+    // into an enable as the proof completes, even for one tick.
+    wire safe_start = fresh_rest && !moving && (&stationary) && bus_ok;
+    assign passed = stage == READY && manual && !trip && !stimulated &&
+                    (running || !request || safe_start);
+    always @(posedge clk) begin
+        if (rst || stage != READY) manual <= 0;
+        else if (clear_idle && idle && safe_start) manual <= 1;
+    end
+    assign stimulate = !rst && stage == PULL && idle;
+    assign reset_latch = !rst && pulse != 0 && idle && !stimulated;
+    assign report = {fault, stage, fresh_rest, good, stimulated, trip, reset_latch, passed, &stationary};
+
+    always @(posedge clk) begin
+        previous <= position;
+        if (rst || moving || running) stationary <= 0;
+        else if (tick && !(&stationary)) stationary <= stationary + 1'b1;
+        if (rst) begin
+            good <= 0; stale <= 0; sequence_next <= 0; fresh_rest <= 0;
+            temp_board <= 0; temp_motor <= 0;
+        end else begin
+            if (tick && !(&stale)) stale <= stale + 1'b1;
+            if (running || moving || !bus_ok || &stale || stimulated) fresh_rest <= 0;
+            else if (complete) fresh_rest <= qualified;
+            if (valid) begin
+                stale <= 0;
+                sequence_next <= pair_index + 1'b1;
+                if (pair_index != sequence_next || pair_index == 3)
+                    good <= 0;
+                else case (pair_index)
+                    0: good[0] <= a_rest && b_rest && bus_ok;
+                    1: good[1] <= a_rest && motor_connected && bus_ok;
+                    2: good[2] <= board_connected && monitor_ok && bus_ok;
+                    default: good <= 0;
+                endcase
+                if (pair_index == 1) temp_motor <= b;
+                if (pair_index == 2) temp_board <= a;
+            end
+        end
+    end
+
+    always @(posedge clk) begin
+        if (rst) begin
+            stage <= WAIT_REST; pulse <= 0; age <= 0; fault <= 0;
+        end else begin
+            if (pulse != 0) pulse <= pulse - 1'b1;
+            if (tick && !timed_out) age <= age + 1'b1;
+            case (stage)
+                WAIT_REST: begin
+                    age <= 0;
+                    if (idle && qualified && !stimulated) begin
+                        pulse <= 8; stage <= CHECK_IDLE;
+                    end
+                end
+                CHECK_IDLE, CHECK_RELEASE: begin
+                    if (age >= 22 && complete) begin
+                        if (!qualified || trip || stimulated) begin
+                            stage <= FAILED; fault <= stage == CHECK_IDLE ? 1 : 4;
+                        end else begin
+                            stage <= stage == CHECK_IDLE ? PULL : READY;
+                            age <= 0;
+                        end
+                    end
+                end
+                PULL: begin
+                    if (!stimulated) begin
+                        if (age >= 10) begin stage <= FAILED; fault <= 2; end
+                    end else if (age >= 51 && valid && pair_index == 2) begin
+                        // At least 41 complete periods after the latest
+                        // acceptable acknowledgement of the pin write.
+                        if (trip && b <= 650) begin stage <= RECOVER; age <= 0; end
+                        else begin stage <= FAILED; fault <= 3; end
+                    end
+                end
+                RECOVER: begin
+                    if (stimulated) begin
+                        if (age >= 10) begin stage <= FAILED; fault <= 5; end
+                    end else if (age >= 272 && complete) begin
+                        if (trip && qualified) begin pulse <= 8; stage <= CHECK_RELEASE; age <= 0; end
+                        else begin stage <= FAILED; fault <= 6; end
+                    end
+                end
+                READY: begin
+                    age <= 0;
+                    if (trip || stimulated || (&stale)) begin stage <= FAILED; fault <= 7; end
+                    else if (valid && pair_index == 3 && !references) begin stage <= FAILED; fault <= 8; end
+                    else if (valid && pair_index == 2 && (!board_connected || b < 2500)) begin stage <= FAILED; fault <= 9; end
+                    else if (valid && pair_index == 1 && !motor_connected) begin stage <= FAILED; fault <= 10; end
+                    else if (request && !running && (!safe_start || !manual)) begin
+                        stage <= FAILED; fault <= 11;
+                    end
+                end
+                FAILED: begin
+                    pulse <= 0; age <= 0;
+                    if (clear_idle && idle && !stimulated) begin stage <= WAIT_REST; fault <= 0; end
+                end
+                default: begin stage <= FAILED; pulse <= 0; fault <= 15; end
+            endcase
+            if (stage != READY && stage != FAILED && stage != WAIT_REST &&
+                (!idle || moving || !bus_ok || timed_out || (&stale))) begin
+                stage <= FAILED; fault <= 12; pulse <= 0;
+            end
         end
     end
 endmodule

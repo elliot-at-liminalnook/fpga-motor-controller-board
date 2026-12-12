@@ -6,8 +6,8 @@
 // THE HARDWARE TRIP (board/dual/circuit.py). "trip" is the board's latch: high once any current has passed 80 A or
 // the bus 60 V. The board has then already taken the six commands low by itself. Here it only stops the loop:
 // the sums are held at zero, the run request is dropped, and "tripped" stays set until a clear-faults command,
-// which also clocks the board's latch (trip_reset) to let the commands through again. The latch's state at
-// power-up is not known, so it is clocked once after reset too.
+// with state OFF. The legacy core strobe is unconnected in dual_top. The physical trip-reset line comes
+// exclusively from trip_proof after the independent monitor, stationary and reference checks.
 //
 // THE THREE CURRENTS NOT ADDING UP TO ZERO is a check on the sensors, and it has to be patient. Phase C is read
 // one frame (2.0 us: 71 clocks) after A and B. When the loop asks for a large change the duty goes to its limit, the quiet
@@ -80,7 +80,13 @@ module channel_core #(
     input  wire adc_miso_a, adc_miso_b,
     input  wire enc_a, enc_b, enc_z,
     input  wire trip, stop_fault,
+    // The isolated core's legacy clear strobe stays inside the FPGA.
+    // Only dual_top.trip_proof drives the physical latch.
     output wire trip_reset,
+    input wire stimulate,
+    output wire [11:0] diag_a, diag_b,
+    output wire [1:0] diag_pair,
+    output wire diag_valid, stimulating, proof_tick, trip_sync,
     input  wire run_req, clear_fault, heartbeat,
     input  wire signed [15:0] iq_cmd, id_cmd, kp, ki, target, g1, g2,
     input  wire signed [15:0] batt_max, regen_max,  // battery current limits, Q15 of 165 A; 0 = none
@@ -405,10 +411,8 @@ module channel_core #(
 
     pwm3 #(.HALF(HALF), .W(W), .DEAD(DEAD), .START(PWM_START)) pwm (.clk(clk), .rst(rst), .run(run && awake && !halt), .cmp_a(cmp_a), .cmp_b(cmp_b),
         .cmp_c(cmp_c), .inh(inh), .inl(inl), .sample(sample), .valley(valley));
-    wire [11:0] diag_a, diag_b;
-    wire [1:0] diag_pair;
-    wire diag_valid, stimulating;
-    wire stimulate = 1'b0;
+    assign proof_tick = sample;
+    assign trip_sync = t2;
     ads7038_link #(.SCAN(1)) adc (.stimulate(stimulate), .stimulating(stimulating),
         .diag_a(diag_a), .diag_b(diag_b), .diag_valid(diag_valid), .diag_pair(diag_pair),.clk(clk), .rst(rst || drv_busy), .sample(sample_late), .filt(aux[1:0]), .sclk(link_clk), .cs_n(adc_cs_n), .mosi(link_data),
         .miso_a(adc_miso_a), .miso_b(adc_miso_b), .da(d0), .db(d1), .dc(d2), .vbus(vbus), .done(adc_fresh), .period(adc_done), .ready(adc_ready));

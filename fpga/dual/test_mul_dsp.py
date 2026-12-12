@@ -86,6 +86,7 @@ int main(int argc, char **argv) {
 """
 WHOLE = r"""
 #include "driver_spi.hpp"
+#include "diagnostic_spi.hpp"
 #include "Vdual_top.h"
 #include "Vdual_top___024root.h"
 #include <cstdio>
@@ -103,22 +104,17 @@ int main(int argc, char **argv) {
     if (place == 2) CH(1, core__DOT__mul__DOT__fault) = fault;
     if (place == 3) CH(1, core__DOT__foc__DOT__mul__DOT__fault) = fault;
     if (place == 4) t.rootp->dual_top__DOT__ident__DOT__mul__DOT__fault = fault;
-    bool en[2] = {false, false}, gate[2] = {false, false}, first[2] = {false, false}, cs_was[2] = {true, true};
-    for (long c = 0; c < clocks; c++) {
-        // the converters: each 12-bit answer is 100000000000, mid-scale, which is zero current
-        for (int n = 0; n < 2; n++) {
-            bool cs = (t.adc_cs_n >> n) & 1, sclk = (t.adc_sclk >> n) & 1;
-            if (cs_was[n] && !cs) first[n] = true;
-            if (sclk) first[n] = false;
-            cs_was[n] = cs;
-        }
-        t.adc_miso_a = (first[0] ? 1 : 0) | (first[1] ? 2 : 0); t.adc_miso_b = t.adc_miso_a;
-        static DriverSpi drv[2];
-        t.adc_miso_a=0;
+    bool en[2] = {false, false}, gate[2] = {false, false};
+    DriverSpi drv[2]; DiagnosticSpi adc[2];
+    for (long c=-500*1800L; c < clocks; c++) {
+        t.adc_miso_a=t.adc_miso_b=t.trip=0;
         for (int n=0;n<2;n++) {
             int k=1<<n;
+            adc[n].tick(t.adc_cs_n & k,t.adc_sclk & k,t.adc_mosi & k,t.trip_reset & k);
             t.adc_miso_a |= drv[n].tick(t.fpga_en & k, t.cs_drv_n & k, t.adc_sclk & k,
-                                        t.adc_mosi & k, t.adc_cs_n & k, first[n]) << n;
+                                        t.adc_mosi & k, t.adc_cs_n & k, adc[n].a) << n;
+            t.adc_miso_b |= adc[n].b << n;
+            t.trip |= adc[n].trip << n;
         }
         t.sys_ok = (c < 3000 || c >= 6000);
         if (c == 9000) { CH(0, regs__DOT__clear_fault) = 1; CH(1, regs__DOT__clear_fault) = 1; }
@@ -151,6 +147,7 @@ def verilate(d, name, top, files, main):
 
 with tempfile.TemporaryDirectory() as d:
     d = pathlib.Path(d)
+    (d / "diagnostic_spi.hpp").write_bytes((HERE / "tests/diagnostic_spi.hpp").read_bytes())
     (d / "driver_spi.hpp").write_bytes((HERE / "tests/driver_spi.hpp").read_bytes())
     (d / "sin1024.hex").write_bytes((FPGA / "trial" / "rtl" / "sin1024.hex").read_bytes())
 
@@ -174,7 +171,7 @@ with tempfile.TemporaryDirectory() as d:
         report(flags == "1 1", f"planted, {what}: the self-check ends bad (checked, bad = \"{flags}\")")
 
     # -------------------------------------------------------------- 3. the whole design
-    print(f"3. dual_top.v, both channels asked to run, {PERIODS} PWM periods each time (Verilator)")
+    print(f"3. dual_top.v, both channels asked to run, 500 diagnostic + {PERIODS} command periods each time (Verilator)")
     whole = verilate(d, "whole", "dual_top", RTL, WHOLE)
 
     def run(place, fault):

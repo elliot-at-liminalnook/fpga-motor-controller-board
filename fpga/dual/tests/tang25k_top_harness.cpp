@@ -1,4 +1,5 @@
 #include "driver_spi.hpp"
+#include "diagnostic_spi.hpp"
 // The main loop of test_tang25k_top.py: tang25k_top.v with the REAL dual_top.v under it, a stand-in PLL whose two
 // outputs this file writes (tang25k_top_plla.v), and stand-ins for what the board answers with:
 //   the converters   every reading is code 0x800, "zero current" (the first bit of each 12-bit frame is 1, the rest 0)
@@ -95,25 +96,20 @@ static std::string pins() {
 }
 
 // ---------------------------------------------------------------- the board's stand-ins
-static int adc_edges[2]; static unsigned sclk_was;
-static void converters() {                    // after every look: what the converters put on MISO next
-    for (int n = 0; n < 2; n++) {
-        bool cs = !((top->adc_cs_n_driven >> n) & 1) || ((top->adc_cs_n >> n) & 1);      // undriven: the board pulls it high
-        bool sc = (top->adc_sclk >> n) & 1;
-        if (cs) adc_edges[n] = 0; else if (sc && !((sclk_was >> n) & 1)) adc_edges[n]++;
-    }
-    sclk_was = top->adc_sclk;
-    if (!noise) {
-        int m = 0;
-        for (int n = 0; n < 2; n++) { bool cs = !((top->adc_cs_n_driven >> n) & 1) || ((top->adc_cs_n >> n) & 1); if (!cs && adc_edges[n] == 0) m |= 1 << n; }
-        static DriverSpi drv[2];
-        top->adc_miso_a = 0; top->adc_miso_b = m;
-        for (int n=0;n<2;n++) {
-            int k=1<<n;
-            bool cs = !(top->cs_drv_n_driven & k) || (top->cs_drv_n & k);
-            bool bit = drv[n].tick(top->fpga_en & k, cs, top->adc_sclk & k, top->adc_mosi & k, top->adc_cs_n & k, m & k);
-            top->adc_miso_a |= bit<<n;
-        }
+static void converters() {
+    if (noise) return;
+    static DriverSpi drv[2];
+    static DiagnosticSpi adc[2];
+    top->adc_miso_a=0; top->adc_miso_b=0; top->trip=0;
+    for (int n=0;n<2;n++) {
+        int k=1<<n;
+        bool cs=!(top->cs_drv_n_driven & k) || (top->cs_drv_n & k);
+        bool sel=!(top->adc_cs_n_driven & k) || (top->adc_cs_n & k);
+        adc[n].tick(sel,top->adc_sclk & k,top->adc_mosi & k,top->trip_reset & k);
+        top->adc_miso_a|=drv[n].tick(top->fpga_en & k,cs,top->adc_sclk & k,
+                                     top->adc_mosi & k,sel,adc[n].a)<<n;
+        top->adc_miso_b|=adc[n].b<<n;
+        top->trip|=adc[n].trip<<n;
     }
 }
 struct Frame { int ch, addr, value; std::string bits; };
@@ -305,19 +301,28 @@ static void fresh(bool pulse_too) {
     stat["reset_clocks"] = n;
     registers_are_reset("as the reset after go ends");
     if (!pulse_too) return;
-    // the one trip-reset pulse: 8 clocks on each channel, starting with the second clock after reset
-    long high[2] = {0, 0};
-    for (int c = 0; c < 40; c++) { while (step() != E_POS36) {} for (int k = 0; k < 2; k++) high[k] += (top->trip_reset >> k) & 1; }
-    for (int k = 0; k < 2; k++) if (high[k] != 8 || trst_rises[k] != 1)
-        fail(P3, "after the reset, channel %d's trip_reset was high for %ld clocks in %ld pulses; by hand 8 clocks, once", k + 1, high[k], trst_rises[k]);
-    stat["trip_reset_clocks"] = high[0];
+    // No unconditional clearing on reset. The first pulse follows a
+    // stationary interval and the second follows an observed test trip.
+    long high[2]={0,0};
+    for (int c=0;c<540*1800;c++) {
+        while (step()!=E_POS36) {}
+        for(int k=0;k<2;k++) {
+            high[k]+=(top->trip_reset>>k)&1;
+            if(c<60*1800 && (top->trip_reset & (1<<k)))
+                fail(P3,"premature latch clear on channel %d",k+1);
+        }
+        if(((CHSIG(0,proof_word)>>9)&7)==5 && ((CHSIG(1,proof_word)>>9)&7)==5)break;
+    }
+    for(int k=0;k<2;k++) if(high[k]!=16 || trst_rises[k]!=2 || ((CHSIG(k,proof_word)>>9)&7)!=5)
+        fail(P3,"channel %d startup used %ld clocks in %ld pulses, result 0x%x",k+1,high[k],trst_rises[k],CHSIG(k,proof_word));
+    stat["trip_reset_clocks"]=high[0];
 }
 static void quiet_window(long periods, bool heartbeats) {       // no run command: nothing may start (expect_off does the looking)
     hb_auto = heartbeats; since_hb = 20000;
     clocks(periods * 1800);
     registers_are_reset(heartbeats ? "after heartbeats only" : "after a wait with nothing sent", heartbeats);
     if (heartbeats) for (int n = 0; n < 2; n++) if (!CHSIG(n, core__DOT__safe__DOT__seen)) fail(RIG, "channel %d did not take the heartbeats sent after the restart", n + 1);
-    for (int k = 0; k < 2; k++) if (trst_rises[k] != 1) fail(P3, "channel %d's trip_reset pulsed %ld times since go with no clear-faults command; by hand once", k + 1, trst_rises[k]);
+    for (int k = 0; k < 2; k++) if (trst_rises[k] != 2) fail(P3, "channel %d's trip_reset pulsed %ld times since go with no clear-faults command; expected two startup pulses", k + 1, trst_rises[k]);
 }
 
 // Write every register, start the channels in "which" (bit 0 = motor 1), and wait until they are in RUN.
@@ -403,8 +408,8 @@ int main(int argc, char **argv) {
         bool on_the_pulse = (seed % 3 == 0);
         fresh(!on_the_pulse);
         if (on_the_pulse) {
-            // 2. LOCK LOST WHILE trip_reset IS HIGH (its one pulse after reset), at any moment inside the pulse
-            until([] { return top->trip_reset != 0; }, 100 * US, "the trip_reset pulse");
+            // 2. LOCK LOST WHILE trip_reset IS HIGH (its first startup pulse), at any moment inside the pulse
+            until([] { return top->trip_reset != 0; }, 8 * MS, "the trip_reset pulse");
             lose_and_relock(t + uni(1, 7 * 2 * H36), (int)uni(0, 2));
             if (!aborted) { phase = "the reset after the first loss"; fresh(true); }
         }

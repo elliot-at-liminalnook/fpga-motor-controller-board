@@ -13,7 +13,7 @@ WHAT ONE RUN (one seed) DOES. Every time and choice below is drawn from the seed
   1. Power-up. clk36 is wrong (stopped; steady anywhere from 5 to 56 MHz; steady from 56 to 250 MHz; or every half
      period a different length), every input pin is random noise, and LOCK flickers up to three times (each false
      "locked" from 1 fs to 2.6 ms long) before it stays.
-  2. On one seed in three: LOCK is taken away again in the middle of the one trip_reset pulse dual_top.v gives after
+  2. On one seed in three: LOCK is taken away again in the middle of the first trip_reset pulse dual_top.v gives after
      its reset, the only moment that line is high.
   3. Three times over: every register is written over CAN with a value that is not its reset value, one or both
      channels are started and reach RUN (the converters answer "zero current", heartbeats keep coming, the gate
@@ -36,7 +36,7 @@ THE CHECKS. After EVERY change of clk50, clk36, LOCK or an input, the harness lo
       lasts 256 clocks, by hand (the counter is 9 bits and reset ends when bit 8 sets); during it every one of the 21
       lines is low; as it ends all 17 writable registers of both channels hold their reset values (0, except pole
       pairs 7 and the current limit 13,902: can_regs2.v's reset line), both channels are OFF, no heartbeat is
-      remembered, no trip is held; trip_reset then pulses once for 8 clocks on each channel (channel_core.v: "clock
+      remembered, no trip is held; trip_reset then pulses twice for 8 clocks each on each channel (channel_core.v: "clock
       the board's latch once after reset") and not again; and with heartbeats arriving but no run command, no gate
       command and no enable goes high. 24 periods would wake the gate driver if a run request had survived, so
       30 periods of looking is enough to see a stale one.
@@ -248,7 +248,7 @@ def main():
           f"{g('clk36_edges'):,.0f} clocks of clk36")
     print(f"        go rose {g('go_rises'):.0f} times, {g('lock_to_go_min'):,.1f} to {g('lock_to_go_max'):,.1f} ns after LOCK came for good "
           f"(by hand 2,621,447.8 to 2,621,495.6); the reset after it: {g('reset_clocks'):.0f} clocks (by hand 256); "
-          f"trip_reset high {g('trip_reset_clocks'):.0f} clocks (by hand 8)")
+          f"trip_reset high {g('trip_reset_clocks'):.0f} clocks (two pulses of 8)")
     print(f"        {g('frames'):.0f} CAN frames played and acknowledged; the gate commands rose {g('gate_rises'):,.0f} times; "
           f"wdt_kick changed {g('kick_changes'):,.0f} times, at most {g('max_kick_gap_us'):.3f} us apart outside configuration")
 

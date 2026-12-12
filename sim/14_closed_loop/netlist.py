@@ -221,6 +221,8 @@ def build():
     # ---- the bus capacitors, lumped, and the rig
     n_large = sum(1 for c in ceramics if c > 1e-6)
     rig = [
+        # Two external 10 kΩ thermistors at nominal room temperature.
+        *[f'b.R("motor_ntc{n}", "M{n}_TEMP_MOTOR_IN", "GND", 10000.);' for n in circuit.CHANNELS],
         f'b.V("rail", "+3V3", "GND", {RIG["rail"]!r});',
         f'b.Cesr("ceramics", "VBUS", "GND", {sum(ceramics)!r}, {RIG["esr_cer"] / n_large!r});',
         f'b.L("trace", "VBUS", "VBUS_BULK", {RIG["trace_l"]!r});',

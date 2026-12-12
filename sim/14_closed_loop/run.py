@@ -140,7 +140,24 @@ s.write(8e-3, 1, 0, 1)
 s.write(12e-3, 1, 0, 2)
 s.write(13e-3, 1, 0, 1)
 s.heartbeats(21e-3)
-fault, stats, _ = s.run("readback")
+fault, stats, startup = s.run("readback")
+for n in (1, 2):
+    def edges(signal):
+        return [(t,int(v)) for t,key,v in startup if t<0 and key==f"M{n}_{signal}"]
+    stages=edges("PROOF")
+    resets=edges("TRIP_RESET")
+    pulls=edges("PULL_COUNT")
+    changes=edges("TRIP")
+    report([v for t,v in stages] == list(range(6)),
+           f"motor {n} startup path through both clear checks and recovery: {stages}")
+    report([v for t,v in resets]==[1,0,1,0] and
+           all(abs((resets[k+1][0]-resets[k][0])*CLK-8)<.05 for k in [0,2]),
+           f"motor {n} actual latch resets, two pulses of eight clocks: {resets}")
+    ok=([v for t,v in pulls]==[2,0] and len(resets)==4
+        and pulls[1][0]-pulls[0][0]>=.002 and resets[2][0]-pulls[1][0]>=.013
+        and any(pulls[0][0]<=t<pulls[1][0] and v==1 for t,v in changes)
+        and any(t>=resets[2][0] and not v for t,v in changes))
+    report(ok,f"motor {n} open drains held 2 ms or more, recovered at least 13 ms: {pulls}, latch {changes}")
 bad = (fault["t"] > 6.5e-3) & (fault["t"] < 12e-3)
 report(bad.any() and np.all(fault["status1"][bad].astype(int) & 0x800)
        and not fault["en1"][bad].any() and np.all(fault["en2"][bad]),

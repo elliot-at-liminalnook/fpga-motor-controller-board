@@ -576,7 +576,11 @@ int main(int argc, char** argv) {
     std::vector<std::pair<std::string, int>> watch;
     for (auto& kv : b.dindex) if (kv.first.find("TRIP") != std::string::npos || kv.first.find("_EN") != std::string::npos || kv.first == "WDT_OK" || kv.first == "SYS_OK" || kv.first.find("OC_N_CLEAN") != std::string::npos) watch.push_back({kv.first, kv.second});
     std::array<bool, 2> gates_on_was{true, true}, over_was{false, false}; std::array<long, 2> off_since{0, 0};     // gates_on_was: "off" has been logged
-    for (long n = 0; n < total; n++) {
+    // Run 30 ms in real clocks before the scenario origin. Allow the
+    // physical gate veto, references and ADC serial interface to settle.
+    // CAN stays recessive until the actual scenario starts.
+    int prev_proof[2] = {-1,-1}, prev_pull[2] = {0,0};
+    for (long n = -600*1800L; n < total; n++) {
         double t = n * H;
         while (ei < events.size() && events[ei].at <= n) {
             const Event& e = events[ei++]; int ch = e.key.back() - '1'; std::string k = e.key.substr(0, e.key.size() - 1);
@@ -635,7 +639,7 @@ int main(int argc, char** argv) {
             if (it > tvs_peak) tvs_peak = it;
             tvs_j += vb * it * H; tvs_j_all += vb * it * H;
         }
-        if (b.tol.on) for (int ch = 0; ch < 2; ch++) {                   // the largest true current in a winding, and what it was when the trip first acted
+        if (n >= 0 && b.tol.on) for (int ch = 0; ch < 2; ch++) {         // the largest true current in a winding, and what it was when the trip first acted
             for (int k = 0; k < 3; k++) if (std::fabs(b.motor[ch].i[k]) > true_peak[ch]) true_peak[ch] = std::fabs(b.motor[ch].i[k]);
             if (!b.d[trip[ch]]) trip_clear[ch] = true;                 // the latch wakes set, and stays so until the host clears it
             if (trip_at[ch] < 0 && trip_clear[ch] && b.d[trip[ch]]) {   // the latch has just set: the winding with the most current, and which way its amplifier saw it
@@ -712,6 +716,42 @@ int main(int argc, char** argv) {
             if (whole && (a != bb || bb != c)) { armed = false; frozen = true; fprintf(ev, "%.9f FROZEN 1\n", t); }
         }
         if (!frozen) { top->clk = 0; top->eval(); top->clk = 1; top->eval(); }
+        int active[2]={0,0};
+        for(const auto &a:b.adcs) {
+            if(a.gsw[7]<0 || !b.s.sw[a.gsw[7]].on)continue;
+            int ch=(a.sdo==miso[1] || a.sdo==miso2[1]);
+            if((a.reg[9]&128) || (a.reg[11]&128) || (top->fpga_en & (1<<ch))) {
+                fprintf(stderr,"invalid reference test drive on %s at %.9f s\n",a.ref.c_str(),t);
+                return 2;
+            }
+            ++active[ch];
+        }
+        for(int ch=0;ch<2;ch++) {
+            int proof=ch?CH(1,proof_word):CH(0,proof_word);
+            if(active[ch]!=prev_pull[ch]) {
+                fprintf(ev,"%.9f M%d_PULL_COUNT %d\n",t,ch+1,active[ch]);
+                prev_pull[ch]=active[ch];
+            }
+            int state=(proof>>9)&7;
+            if(state!=prev_proof[ch]) {
+                fprintf(ev,"%.9f M%d_PROOF %d\n",t,ch+1,state);
+                prev_proof[ch]=state;
+            }
+            if(n==0 || (n<0 && n%180000==0)) {
+                fprintf(ev,"%.9f M%d_SELFTEST %d\n",t,ch+1,proof);
+                for(const char* suffix:{"TRIP_MON","HI_TEST","OV_TEST","TEMP_MOTOR","TEMP_FET","SENS_A","SENS_B","SENS_C"}) {
+                    auto net="M"+std::to_string(ch+1)+"_"+suffix;
+                    fprintf(ev,"%.9f %s_V %.6f\n",t,net.c_str(),b.s.v(b.s.index.at(net)));
+                }
+            }
+        }
+        if(n<0) {
+            if(top->fpga_en || top->inh || top->inl || b.d[enable[0]] || b.d[enable[1]]) {
+                fprintf(stderr,"unexpected enable or gate command during self-test at %.9f s\n",t);
+                return 2;
+            }
+            continue;
+        }
         if (sense) {
 #define SENSE(n) if (CORE(n, done_d) & 4) { int lo = (int)CORE(n, left_over); if (lo & 0x20000) lo -= 0x40000; \
             fprintf(sense, "%.7f %d %d %d %d %d %d\n", t, n + 1, lo, (int)CORE(n, off_run), (int)(int16_t)CORE(n, ia), (int)(int16_t)CORE(n, ib), (int)(int16_t)CORE(n, c_last)); }

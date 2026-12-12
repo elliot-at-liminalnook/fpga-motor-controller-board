@@ -56,7 +56,7 @@ NBT = 36                                # clocks per bit at the slow rate (can_f
 INPUTS = [("rst", 1), ("ident_load", 1), ("ident_load_m", 1), ("ident_load_f", 1), ("ident_kff", 16),
           ("ident_pairs", 6), ("ident_offset", 13), ("ident_dir", 1), ("ident_kp", 16), ("ident_ki", 16),
           ("ident_dv", 16), ("ident_di", 16), ("ident_dvq", 16), ("ident_ds", 16), ("ident_tau", 16),
-          ("ident_moved", 32), ("ident_flags", 9), ("vbus", 12), ("speed", 16), ("position", 16), ("status", 16),
+          ("ident_moved", 32), ("ident_flags", 9), ("vbus", 12), ("proof_word", 16), ("temp_board", 12), ("temp_motor", 12), ("speed", 16), ("position", 16), ("status", 16),
           ("id", 16), ("iq", 16), ("angle", 16)]
 OUTPUTS = [("run_req", 1), ("clear_fault", 1), ("heartbeat", 1), ("iq_cmd", 16), ("id_cmd", 16), ("kp", 16),
            ("ki", 16), ("target", 16), ("g1", 16), ("g2", 16), ("aux", 16), ("pairs", 6), ("offset", 13), ("dir", 1),
@@ -75,7 +75,8 @@ WRITE = {1: ("iq_cmd", 0xFFFF), 2: ("id_cmd", 0xFFFF), 3: ("kp", 0xFFFF), 4: ("k
 READ_IN = {8: ("status", 0xFFFF), 9: ("id", 0xFFFF), 10: ("iq", 0xFFFF), 11: ("angle", 0xFFFF), 14: ("speed", 0xFFFF),
            15: ("position", 0xFFFF), 21: ("ident_dv", 0xFFFF), 22: ("ident_di", 0xFFFF), 23: ("ident_tau", 0xFFFF),
            24: ("ident_moved", 0xFFFF), 25: ("ident_dvq", 0xFFFF), 26: ("ident_ds", 0xFFFF),
-           27: ("ident_flags", 0x1FF), 28: ("vbus", 0xFFF)}
+           27: ("ident_flags", 0x1FF), 28: ("vbus", 0xFFF), 33: ("proof_word", 0xFFFF),
+           34: ("temp_board", 0xFFF), 35: ("temp_motor", 0xFFF)}
 WRITABLE = sorted(WRITE)
 LOADS = {"ident_load": [("kp", "ident_kp"), ("ki", "ident_ki")],                    # what each "load" input copies in
          "ident_load_f": [("kff", "ident_kff")],
