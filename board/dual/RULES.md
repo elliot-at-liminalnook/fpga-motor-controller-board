@@ -46,3 +46,12 @@ addition to review of the drawings, pin numbers and orientation.
 See filters.csv for the individual references. These warnings are distinct
 from the shared serial outputs and unused protection pins. Those six
 electrical warnings remain visible with either profile.
+
+## Planted clearance control on R
+
+The added VBUS segment near X=160 also violates clearance to M2_+5V_ENC.
+Counting every violation near that position attributed this extra hit to
+the wide control. Request all track errors and match the two planted
+track UUIDs in either order. Swap locations and repeat. Both runs on R
+report the 0.4 mm pair once and the 0.7 mm pair zero times. The separate
+encoder violation on the modified copy is logged in both runs.

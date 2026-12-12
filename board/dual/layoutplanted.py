@@ -42,7 +42,7 @@ def check(board, folder, name):
     for suffix in (".kicad_pro", ".kicad_dru"):
         shutil.copy(KICAD / f"dual{suffix}", folder / f"{name}{suffix}")
     out = folder / f"{name}.json"
-    subprocess.run(["kicad-cli", "pcb", "drc", "--severity-all", "--format", "json", "-o", str(out), str(path)], capture_output=True, timeout=900)
+    subprocess.run(["kicad-cli", "pcb", "drc", "--all-track-errors", "--severity-all", "--format", "json", "-o", str(out), str(path)], capture_output=True, timeout=900)
     return json.loads(out.read_text())["violations"]
 
 
@@ -51,14 +51,16 @@ def track(board, net, a, b):
     t.SetStart(pcbnew.VECTOR2I(MM(a[0]), MM(a[1]))); t.SetEnd(pcbnew.VECTOR2I(MM(b[0]), MM(b[1]))); t.SetWidth(MM(0.2))
     t.SetLayer(pcbnew.F_Cu); t.SetNet(board.FindNet(net))
     board.Add(t)
+    return t.m_Uuid.AsString()
 
 
 def named(violations, rule):
     return [v for v in violations if rule in v["description"]]
 
 
-def near(violation, x, y, reach=3.0):
-    return any(abs(i["pos"]["x"] - x) < reach and abs(i["pos"]["y"] - y) < reach for i in violation["items"])
+def plant_pair(board, x, y, gap):
+    return {track(board, "VBUS", (x, y), (x + 2, y)),
+            track(board, "+3V3", (x, y + gap + .2), (x + 2, y + gap + .2))}
 
 
 print("Planted violations of the board's custom rules (board/dual/layoutplanted.py)")
@@ -68,14 +70,22 @@ with tempfile.TemporaryDirectory() as work:
     hv0, under0 = named(plain, "battery voltage to logic"), named(plain, "nothing under the module")
     report(not hv0 and not under0, f"the board as it stands reports neither rule ({len(hv0)} and {len(under0)})")
 
-    board = pcbnew.LoadBoard(str(BOARD))
-    x, y = 150.0, 139.0                                      # along the bottom edge; what else is there does not matter to the test
-    track(board, "VBUS", (x, y), (x + 2, y)); track(board, "+3V3", (x, y + 0.6), (x + 2, y + 0.6))          # 0.4 mm apart
-    track(board, "VBUS", (x + 10, y), (x + 12, y)); track(board, "+3V3", (x + 10, y + 0.9), (x + 12, y + 0.9))   # 0.7 mm apart
-    found = named(check(board, work, "close"), "battery voltage to logic")
-    close = [v for v in found if near(v, x + 1, y) and all(i["description"].startswith("Track") for i in v["items"])]
-    wide = [v for v in found if near(v, x + 11, y) and all(i["description"].startswith("Track") for i in v["items"])]
-    report(close and not wide, f"a VBUS track 0.4 mm from a +3V3 track is reported under the rule ({len(close)} time(s)); the pair 0.7 mm apart is not ({len(wide)})")
+    # A real track near (160,139) can conflict with a planted track.
+    # Match the two actual track IDs, then exchange positions to ensure
+    # each site detects the narrow pair and accepts the wide pair.
+    for left,right in [(150.,160.),(160.,150.)]:
+        board = pcbnew.LoadBoard(str(BOARD))
+        close = plant_pair(board,left,139.,.4)
+        wide = plant_pair(board,right,139.,.7)
+        found = named(check(board,work,"pair"+str(int(left))),"battery voltage to logic")
+        pairs = [{i["uuid"] for i in v["items"]} for v in found]
+        print("  track identifiers",sorted(close),sorted(wide),"reported",[sorted(pair) for pair in pairs])
+        for v,ids in zip(found,pairs):
+            if ids!=close and ids!=wide:
+                print("  other conflict on modified board",[(i["description"],i["pos"]) for i in v["items"]])
+        report(close in pairs and wide not in pairs,
+               f"identified VBUS to +3V3 pairs, 0.4 mm at X={left} reported {pairs.count(close)} times, "
+               f"0.7 mm at X={right} reported {pairs.count(wide)} times")
 
     board = pcbnew.LoadBoard(str(BOARD))
     sockets = [f for f in board.GetFootprints() if "DF40" in f.GetFPID().GetLibItemName().wx_str()]
