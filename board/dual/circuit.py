@@ -460,19 +460,18 @@ C("system", "100n 50V X7R", "+3V3", "GND", note="may-run gate decoupling")
 #   than the simulation's models; (c) the isolator's table is typed into check.py, not measured.
 #
 # THE STOP WIRE'S OWN PARTS (2026-12-10; they replace the 5.1 V Zener, see "AGAINST A WRONG PLUG" below):
-#   connector pin 5 -- 10 kohm to GND_F (stop if the wire is open) -- 10 kohm in series -- RUN_F -- the inverter's input,
+#   connector pin 1 -- 10 kohm to GND_F (stop if the wire is open) -- 10 kohm in series -- RUN_F -- the inverter's input,
 #   with a diode from RUN_F up to +5V_F (onsemi BAS16L) and 2.7 kohm from +5V_F to GND_F (a "bleed" resistor).
 #   The inverter's input needs no clamp to its own supply: it "accepts voltages to 5.5 V" whatever VCC is, and its
 #   limit is 6.5 V (G14 p5, p6). So the diode has only to keep RUN_F under 6.5 V in a wrong plug.
 #   THE SUMS (G14 = TI SCES218AA; BAS = onsemi BAS16LT1/D rev. 16; RES = Vishay D/CRCW e3, doc. 20035):
 #   - reads HIGH: the input switches high at 3.33 V at most on 5.5 V, 2.74 V on 4.5 V (G14 p7). Its 5 uA (p7)
-#     through 10 kohm loses 0.05 V. A wire driven to the cable's 5 V reads high with more than 1.1 V to spare. A wire
-#     driven from 3.3 V logic does NOT surely read high: the stop wire's driver must use the cable's 5 V.
-#   - reads LOW with the wire OPEN: the input's 5 uA and the diode's leakage, 30 uA at most (BAS p2: at 25 V and
-#     150 C, far more than here), through 10 + 10 kohm lift RUN_F 0.70 V. The input switches low at 1.41 V or more
-#     (G14 p7, at 4.5 V). The Zener had no such figure: this is why a small-signal diode was taken and not a
-#     Schottky diode (the simulation's proposal), whose leakage when hot is hundreds of times larger and which the
-#     inverter's input does not need.
+#     The local 24k to ground makes a divider. Require the cable to deliver at least 98 % of the
+#     local cable-side supply on pin 1. Check at each end of the chain with all devices attached.
+#   - reads LOW with the wire OPEN: 1.41 V at least (G14 p7, at 4.5 V). With either 10k open,
+#     (5 + 30) uA times 24.24k gives 0.849 V maximum using BAS p2 at 25 V, 150 C. With the 24k
+#     open use both 10k resistors. Limit resistor errors to 1 % including temperature.
+#     The wrong-plug calculations below neglect current diverted by 24k for an upper bound.
 #   - 24 V ON THE STOP WIRE BY MISTAKE, the cable's 5 V present (5.5 V at most): the diode feeds (24 - 5.5) / 9.9 kohm
 #     = 1.9 mA into the far side's 5 V. The bleed resistor alone takes 5.5 / 2.73 kohm = 2.0 mA, so the rail does
 #     not rise even if its source cannot take current back and the chips drew nothing. RUN_F sits one diode drop
@@ -527,7 +526,7 @@ C("can", "4.7u 10V X7R", "+5V_F", "GND_F", FP["C0805"], note="far side bulk capa
 # 24 V working, p1).
 for _i in (1, 2):
     part("can", "J", "Connector_Generic_MountingPin:Conn_01x05_MountingPin", f"CAN {_i}", FP["gh5"], datasheet=DS["JST-GH"], note=f"CAN connector {_i}",
-         by_number={"1": "+5V_F", "2": "GND_F", "3": "CANH", "4": "CANL", "5": "RUN_F_IN", "MP": "GND_F"})
+         by_number={"1": "RUN_F_IN", "2": "GND_F", "3": "CANH", "4": "CANL", "5": "+5V_F", "MP": "GND_F"})
 R("can", "10k", "RUN_F_IN", "GND_F", note="pull-down: stop if the stop wire is open")
 R("can", "10k", "RUN_F_IN", "RUN_F", note="stop line series resistor")
 # In a 1206 case since 2026-12-10 (../decisions.md, 42 b): 3 V across it (TCAN1044A p6, the driven bus at most) is
@@ -1326,6 +1325,10 @@ for _n in CHANNELS:
     R(f"trip{_n}","10k",f"M{_n}_PWM_OK","GND",note=f"PWM mask pull-down {_n}")
 
 
+# H20/27. Return at the inverter pad even with the series resistor missing.
+R("can","24k","RUN_F","GND_F",note="stop inverter local bias")
+
+
 def trip_level(channel_=1, rail=3.3):
     """The bus voltage at which channel_'s over-voltage comparator switches, from the resistors drawn, at a given rail."""
     def ohms(a, b):
@@ -1341,6 +1344,7 @@ ENTRY["bus_trip_V"] = round(trip_level(), 1)       # 60.3 V: at rest, at a rail 
 # WHAT THE BUILDER MUST ADD OFF THE BOARD, and WHAT THE FPGA MUST KEEP, because no part on the board does.
 # {key: (figure, sentence)}. check.py part 13 fails if one is missing and prints each as OPEN: none is checked by anything.
 REQUIRED_OFF_BOARD = {
+    "CAN harness": (.98, "Rev A pin 1 stop, pin 5 isolated 5 V. Current limit each cable branch and check end-to-end before power. Drive pin 1 to 98% of local cable supply or higher for run. See HARNESS.md."),
     "battery fuse": (10080.0, "fuse at the battery, Mersen 10NH1GBAT80B. Require a qualified harness and BMS. Verify measured prospective fault current, time constant and clearing."),
     "pre-charge": (4.7*.95, "monitored pre-charge through 4.7 ohm ±5% before main closure. Require a measured difference of at most 0.5 V and a 100 ms independent timeout."),
 }

@@ -53,8 +53,8 @@ THE MODELS:
 ALLOWANCES, with no datasheet behind them: the cable is 5 m, 120 ohm, 5 ns a metre; the far side's chips are taken
 to draw current in proportion to their supply voltage as it falls (a resistor that takes the datasheets' typical
 8.5 mA at 5 V), and as drawing NOTHING in the two cases where that is the worse assumption (the 5 V wire broken,
-and 24 V on the stop wire); whatever drives the stop wire at the other end is ideal; 5 pF on RUN for the regulator's PG
-pin and the track (TI gives PG no capacitance).
+and 24 V on the stop wire); whatever drives the stop wire at the other end is ideal; 26 pF allowed for the RUN trace in addition to
+the receiving gate. The PG pin is on its own net.
 
 NOT COVERED: radio noise and ground shifts between boards; more than two nodes; stubs; the oscillators' tolerance
 (the bit-time sums assume exact clocks); a bus fault (a wire shorted); the far-side surge diode; anything about the
@@ -109,6 +109,7 @@ v = lambda n: value_of(NOTES[n])
 
 # ---------------------------------------------------------------- from circuit.py
 R_TERM = v("end-of-bus resistor")
+R_LOCAL = v("stop inverter local bias")
 R_PD, R_SER = v("pull-down: stop if the stop wire is open"), v("stop line series resistor")
 R_RX = v("into the module: CAN_RX")
 R_BLEED = v("far side bleed resistor")
@@ -333,7 +334,7 @@ def stop(name, supply, plug, wire, uvb, uvc, tend, old=False, v5_wire=None, wire
                  + schmitt("ga", "outb", G08_HI, G08_LO) + schmitt("gb", "farok", G08_HI, G08_LO)
                  + delay("run", "(v(ga) > 0.5 && v(gb) > 0.5) ? 3.3 : 0", "run", G08_TPD))
     else:       # as drawn: the diode and the bleed resistor, the far-side inverter, the isolator, the NOR gate
-        body += (f"Rser runin runf {R_SER}\nDc runf v5f BAS\n.model BAS D(is={BAS_IS} n={BAS_N})\nCin runf 0 {C_IN}\nRbleed v5f 0 {R_BLEED}\n"
+        body += (f"Rser runin runf {R_SER}\nRlocal runf 0 {R_LOCAL}\nDc runf v5f BAS\n.model BAS D(is={BAS_IS} n={BAS_N})\nCin runf 0 {C_IN}\nRbleed v5f 0 {R_BLEED}\n"
                  + schmitt("inv", "runf", G14F_HI, G14F_LO, "v5f")
                  # STOP_F: the far side's supply when the inverter works and its input is low; else 0 V (without supply it is taken as low)
                  + delay("sf", f"(v(v5f) > {G14_MIN_VCC} && v(inv) < 0.5) ? v(v5f) : 0", "stopf", G14_TPD5)
@@ -388,8 +389,9 @@ for _ in range(40):
 note(f"RUN_NOR to RUN via {R_RUN} ohm, 10k pull-down, {C_RUN*1e12:.0f} pF assumed. Time to logic low {t_run_rc*1e9:.2f} ns")
 t_low = first(wire_open, "run", G08_LO, after=T0, falling=True) - T0
 t_low_nor = first(wire_open, "runnor", 1.65, after=T0, falling=True) - T0
-t_low_hand = R_SER * C_IN * math.log(1 / G14F_LO) + t_gates + t_run_rc
-report(close(t_low, t_low_hand, 0.1), f"stop wire DRIVEN low: the wire's end at the inverter falls through {R_SER / 1e3:g}k with the diode's {BAS_CAP * 1e12:.0f} pF (BAS p2) and the inverter's "
+run_fraction = R_LOCAL/(R_SER+R_LOCAL)
+t_low_hand = R_SER * run_fraction * C_IN * math.log(run_fraction / G14F_LO) + t_gates + t_run_rc
+report(close(t_low, t_low_hand, 0.1), f"stop wire DRIVEN low: the wire's end at the inverter falls through {R_SER / 1e3:g}k parallel {R_LOCAL/1e3:g}k with the diode's {BAS_CAP * 1e12:.0f} pF (BAS p2) and the inverter's "
        f"{G14_CI * 1e12:.1f} pF (G14 p7), and reads low at {G14F_LO:.2f} of the supply; then {t_inv*1e9:.1f} ns to the isolator threshold, {t_iso*1e9:.1f} ns to the NOR input threshold, "
        f"NOR and RUN load together {t_run_rc * 1e9:.0f} ns: by hand {t_low_hand * 1e9:.0f} ns; simulated RUN is under {G08_LO} V {t_low * 1e9:.0f} ns later (within 10 %; "
        f"RUN_NOR itself is half way down at {t_low_nor * 1e9:.0f} ns). The tracks' own capacitance on the stop wire is not in it")
@@ -401,18 +403,18 @@ PULLED = lambda b, c: ([(0, 5)], [(0, 1), (T1, 1), (T1 + 1e-7, 0)], [(0, 1)], b,
 SLOW_T = 20 * ms
 SLOW = lambda b, c: ([(0, 0), (SLOW_T, 5)], [(0, 1)], [(0, 0)], b, c, SLOW_T)
 pulled = {(b, c): stop(f"pulled_{i}", *PULLED(b, c)) for i, (b, c) in enumerate(CORNERS)}
-tau_wire = (R_PD + R_SER) * C_IN
-t_first_hand = tau_wire * math.log(1 / G14F_LO) + t_gates + t_run_rc
+tau_wire = C_IN / (1/(R_PD+R_SER) + 1/R_LOCAL)
+t_first_hand = tau_wire * math.log(run_fraction / G14F_LO) + t_gates + t_run_rc
 fine = stop("pulled_edge", [(0, 5)], [(0, 1), (T0, 1), (T0 + 1e-10, 0)], [(0, 1)], 1.7, 1.7, 22e-6, step=2e-10)
 t_first = first(fine, "run", G08_LO, after=T0, falling=True) - T0
-report(close(t_first, t_first_hand, 0.15), f"CABLE PULLED OUT while running: the stop wire falls through {R_PD / 1e3:g}k + {R_SER / 1e3:g}k with {C_IN * 1e12:.1f} pF, and the inverter reads low "
-       f"at {G14F_LO:.2f} of its supply: by hand {tau_wire * 1e9:.0f} ns x ln(1 / {G14F_LO:.2f}) + {t_gates * 1e9:.1f} ns + {t_run_rc * 1e9:.0f} ns (RUN_NOR to RUN) = {t_first_hand * 1e9:.0f} ns; "
+report(close(t_first, t_first_hand, 0.15), f"CABLE PULLED OUT while running: the stop wire falls through {R_PD / 1e3:g}k + {R_SER / 1e3:g}k parallel {R_LOCAL/1e3:g}k with {C_IN * 1e12:.1f} pF, and the inverter reads low "
+       f"at {G14F_LO:.2f} of its supply: by hand {tau_wire * 1e9:.0f} ns x ln({run_fraction:.3f} / {G14F_LO:.2f}) + {t_gates * 1e9:.1f} ns + {t_run_rc * 1e9:.0f} ns (RUN_NOR to RUN) = {t_first_hand * 1e9:.0f} ns; "
        f"simulated RUN is under {G08_LO} V {t_first * 1e9:.0f} ns after the plug leaves (within 15 %). It was 4.0 us with the Zener's 225 pF on the wire")
 r_far_all = 1 / (1 / R_FAR + 1 / R_BLEED)
 tau_far = r_far_all * C_FAR
 note(f"then the far side's {C_FAR * 1e6:.1f} uF runs down through its chips (taken as {R_FAR:.0f} ohm: ALLOWANCE) and the {R_BLEED / 1e3:g}k bleed resistor: {tau_far * 1e3:.1f} ms x ln(5 / 2.25) = "
      f"{tau_far * math.log(5 / 2.25) * 1e3:.1f} ms to {ISO_UV[1]} V and {tau_far * math.log(5 / ISO_UV[0]) * 1e3:.1f} ms to {ISO_UV[0]} V. Between the two the isolator's outputs are \"undetermined\" (ISO p29 note 1)")
-settle = T1 + 20 * (tau_wire * math.log(1 / G14F_LO) + t_gates + 1e-6)
+settle = T1 + 20 * (tau_wire * math.log(run_fraction / G14F_LO) + t_gates + 1e-6)
 again = {k: high_time(r, after=settle) for k, r in pulled.items()}
 report(max(again.values()) == 0,
        f"AFTER THE CABLE IS OUT, RUN MUST STAY LOW, at every corner of the band (channel B, the stop line, and channel C, \"far side lost\", each giving its default from {ISO_UV[0]} or from "
@@ -476,14 +478,12 @@ report(into_hand < bleed_hand and w_rail < RAIL_MOST + 0.01 and w_pin < G14_VI_M
 
 # the stop wire's levels at the inverter, by hand
 print("4. The stop wire's levels against the inverter's input, by hand")
-lift = (G14_II + BAS_LEAK) * (R_PD + R_SER)
-report(lift < G14_DOWN_LEAST[4.5] / 1.5, f"open wire: the inverter's input current ({G14_II * 1e6:.0f} uA at most, G14 p7) and the diode's leakage ({BAS_LEAK * 1e6:.0f} uA at most, at 25 V and 150 C: BAS p2) "
-       f"through {(R_PD + R_SER) / 1e3:g}k lift RUN_F {lift * 1e3:.0f} mV: under the {G14_DOWN_LEAST[4.5]} V that still reads low on a 4.5 V supply (asked: 1.5 times under)")
-highs = {vcc: vcc - G14_II * R_SER for vcc in G14_UP_MOST}
-report(all(highs[vcc] > 1.1 * G14_UP_MOST[vcc] for vcc in highs),
-       "HIGH LEVEL: nothing loads the wire below its supply any more (the Zener is gone; the diode conducts only above the far side's 5 V). A stop wire driven to the cable's 5 V reaches the "
-       "inverter less " + f"{G14_II * R_SER * 1e3:.0f} mV: " + ", ".join(f"{highs[vcc]:.2f} V on a {vcc} V supply, where the inverter switches high at {G14_UP_MOST[vcc]} V at most" for vcc in highs)
-       + ". Asked for: 10 % above, as before. A stop wire driven from 3.3 V logic would NOT surely read high")
+for label, r in [("both present",1/(1/R_LOCAL+1/(R_PD+R_SER))),("either 10k open",R_LOCAL),("local open",R_PD+R_SER)]:
+    lift = (G14_II + BAS_LEAK)*r*1.01
+    report(lift < G14_DOWN_LEAST[4.5]/1.5,f"stop wire open, {label}, worst {lift:.3f} V including 1% resistors")
+for supply,threshold in G14_UP_MOST.items():
+    high = (.98*supply-G14_II*R_SER*1.01)*(.99*R_LOCAL)/(.99*R_LOCAL+1.01*R_SER)
+    report(high > 1.1*threshold,f"98% drive at {supply} V gives {high:.3f} V, minimum {1.1*threshold:.3f} V")
 vcc = 5.5
 i_avail = (vcc - Z_1MA_MIN) / OLD_R_SER
 v_est = Z_1MA_MIN - (1e-3 - i_avail) * Z_ZZT

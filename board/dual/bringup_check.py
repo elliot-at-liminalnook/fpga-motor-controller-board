@@ -507,12 +507,16 @@ INRUSH_A = lesson(L12, r"about (\d+) A flows for a tenth")
 STOP_US = lesson(L18, r"wire driven low:\*\* RUN is under 0\.8 V ([\d.]+) µs later")
 BLEED_F = r_on("+5V_F", "GND_F")
 STOP_PD, STOP_SER = r_on("RUN_F_IN", "GND_F"), r_on("RUN_F_IN", "RUN_F")
+STOP_LOCAL = r_on("RUN_F", "GND_F")
+local_stop = value_of(STOP_LOCAL["value"])
+report(local_stop == 24e3 and all(p[5]["1"]=="RUN_F_IN" and p[5]["5"]=="+5V_F" for p in circuit.PARTS if p[7].startswith("CAN connector")), "stop local return and both connector pinouts")
 I_FAR_TYP = ISO_FAR_MA[0] + CAN_REC_MA[0] + 5.0 / value_of(BLEED_F["value"]) * 1e3
-I_FAR_MOST = ISO_FAR_MA[1] + CAN_REC_MA[1] + 5.0 / value_of(BLEED_F["value"]) * 1e3 + 0.8 + 5.0 / value_of(STOP_PD["value"]) * 1e3      # 0.8 mA: the surge diode's leakage (circuit.py, TVS p2)
+I_FAR_MOST = ISO_FAR_MA[1] + CAN_REC_MA[1] + .8 + .005 + 5500/.99*(
+    1/value_of(BLEED_F["value"]) + 1/value_of(STOP_PD["value"]) + 1/(value_of(STOP_SER["value"])+local_stop))
 I_LIMIT_FAR = round_up(2 * I_FAR_MOST, 10.0)
 G14_HIGH, G14_LOW = 3.33, 1.41        # V, circuit.py's block 7: SN74LVC1G14 p7, switches high at most at 3.33 V on 5.5 V, low at least at 1.41 V on 4.5 V
-report("3.33 V at most on 5.5 V" in (pathlib.Path(circuit.__file__).read_text()) and "1.41 V or more" in pathlib.Path(circuit.__file__).read_text(),
-       f"circuit.py still gives the stop wire's two levels, {G14_HIGH} V and {G14_LOW} V (SN74LVC1G14 p7)")
+report("3.33 V at most on 5.5 V" in (pathlib.Path(circuit.__file__).read_text()) and "1.41 V at least" in pathlib.Path(circuit.__file__).read_text(),
+       f"circuit.py still gives the inverter's two levels, {G14_HIGH} V and {G14_LOW} V (SN74LVC1G14 p7)")
 PRECHARGE = circuit.REQUIRED_OFF_BOARD["pre-charge"][0] if hasattr(circuit, "REQUIRED_OFF_BOARD") else float("nan")
 BATT_FUSE = circuit.REQUIRED_OFF_BOARD["battery fuse"][0] if hasattr(circuit, "REQUIRED_OFF_BOARD") else float("nan")
 HELD_CAPS = circuit.FPGA_MUST["held_current_bulk_caps_A"][0] if hasattr(circuit, "FPGA_MUST") else float("nan")
@@ -616,7 +620,7 @@ ph = [f"M{n}_MOT_{p}" for n in CH for p in circuit.PHASES]
 r_ph_gnd, r_ph_bus = {round(r_between(x, "GND")) for x in ph}, {round(r_between(x, "VBUS")) for x in ph}
 report(len(r_ph_gnd) == 1 and len(r_ph_bus) == 1, "solver: the six motor pads read alike, to ground and to the bus")
 term = find("end-of-bus resistor")
-r_stop_diode = 1 / (1 / value_of(STOP_PD["value"]) + 1 / (value_of(STOP_SER["value"]) + value_of(BLEED_F["value"])))
+r_stop_diode = 1 / (1 / value_of(STOP_PD["value"]) + 1 / (value_of(STOP_SER["value"]) + 1/(1/local_stop+1/value_of(BLEED_F["value"]))))
 en_r = value_of(r_on("M1_EN", "GND")["value"])
 B["stage1"] = table(["#", "Between", "Expect (resistors only)", "A fault looks like", "What it proves"], [
     ["1.1", "battery + and − terminals, harness removed", f"climbs for some seconds, then {rr('VBUS', 'GND')} or less", "stays near 0 Ω", "no short on the bus. Inspect the external fuse separately"],
@@ -630,9 +634,9 @@ B["stage1"] = table(["#", "Between", "Expect (resistors only)", "A fault looks l
     ["1.9", f"each of the {len(PULLED)} lines the module drives, and ground", f"{kohm(PD)}", "open, or near 0 Ω", "the pull-downs that keep the bridges off while the FPGA loads"],
     ["1.10", f"ENABLE of each driver ({ref(r_on('M1_EN', 'GND'))}, {ref(r_on('M2_EN', 'GND'))}) and ground", f"{kohm(1 / (1 / en_r + 1 / DRV_EN_PULLDOWN))}: the {kohm(en_r)} drawn beside the driver's own {DRV_EN_PULLDOWN / 1e3:.0f} kΩ (DRV8353 p12)", "open", "the drivers stay asleep by default"],
     ["1.11", "the board's ground and the cable side's ground (CAN connector pin 2)", rr("GND", "GND_F"), "any reading", "the isolation gap is not bridged"],
-    ["1.12", "CAN connector pins 1 and 2 (cable's 5 V and ground)", f"{rr('+5V_F', 'GND_F')}, the bleed resistor {ref(BLEED_F)}", "near 0 Ω", "no short on the cable side"],
+    ["1.12", "CAN connector pins 5 and 2 (cable's 5 V and ground)", f"{rr('+5V_F', 'GND_F')}, the bleed resistor {ref(BLEED_F)}", "near 0 Ω", "no short on the cable side"],
     ["1.13", "CAN connector pins 3 and 4 (CANH, CANL)", f"no path with the jumper off; {value_of(term['value']):.0f} Ω with it on", "", f"the end-of-bus resistor {ref(term)}"],
-    ["1.14", "CAN connector pins 5 and 2 (stop wire and cable ground)", f"{rr('RUN_F_IN', 'GND_F')}; down to {kohm(r_stop_diode)} if the meter turns the clamp diode on", "open: a board that would run with the stop wire broken", f"{ref(STOP_PD)}, which stops the board when the stop wire is open"],
+    ["1.14", "CAN connector pins 1 and 2 (stop wire and cable ground)", f"{rr('RUN_F_IN', 'GND_F')}; down to {kohm(r_stop_diode)} if the meter turns the clamp diode on", "open: a board that would run with the stop wire broken", f"{ref(STOP_PD)}, which stops the board when the stop wire is open"],
     ["1.15", "both drivers, CIN positive to +12 V and to CVCC positive", "continuity to +12 V. No short to CVCC or VBUS", "bridge between 43 and 44, or open VIN", "buck disabled, VIN separated from VCC and battery"],
     ["1.16", "both switched brake returns to GND with resistors removed", "no hard short, compare both polarities on both branches", "short in both directions", "a welded switch could leave nearly 3 kW in one resistor. Inspect gate pull-down and diode polarity separately"],
     ["1.17", "each disconnected external brake assembly, four-wire meter including its leads", "0.855 to 0.945 Ω over the entire operating temperature range", "out of range or case insulation fault", "resistance only. Confirm inductance, temperature cutout, pulse energy and pack disconnect separately per BRAKING.md"],
@@ -660,7 +664,7 @@ B["stage2"] = table(["#", "Measure", "Expect", "Band", "Source"], [
 ])
 
 # ---- stage 3: logic states with a meter, no module
-B["stage3"] = table(["#", "Cable side", "Stop wire (pin 5)", "STOP_ISO", "FAR_LOST", "RUN", "SYS_OK"], [
+B["stage3"] = table(["#", "Cable side", "Stop wire (pin 1)", "STOP_ISO", "FAR_LOST", "RUN", "SYS_OK"], [
     ["3.1", "no power", "any", "high", "high", "low", "low"],
     ["3.2", "5 V", "open", "high", "low", "low", "low"],
     ["3.3", "5 V", "to cable ground", "high", "low", "low", "low"],
@@ -668,8 +672,8 @@ B["stage3"] = table(["#", "Cable side", "Stop wire (pin 5)", "STOP_ISO", "FAR_LO
 ])
 B["stage3b"] = table(["#", "Measure (no module, cable side unpowered unless said)", "Expect", "Source"], [
     ["3.5", f"current from the 5 V cable-side supply", f"about {I_FAR_TYP:.0f} mA; at most {I_FAR_MOST:.1f} mA", f"ISO7763 p14 ({ISO_FAR_MA[0]} typical, {ISO_FAR_MA[1]} mA at most), TCAN1044A p5 ({CAN_REC_MA[0]}, {CAN_REC_MA[1]} mA), the bleed resistor {ref(BLEED_F)}, the surge diode's leakage and the stop wire's pull-down"],
-    ["3.6", "the stop wire's level that reads \"run\"", f"at or above {G14_HIGH} V: use the cable's 5 V, not 3.3 V logic", "`circuit.py`, block 7 (SN74LVC1G14 p7)"],
-    ["3.7", "the stop wire's level that reads \"stop\"", f"at or below {G14_LOW} V; RUN is low {STOP_US} µs after the wire is driven low", "the same; lesson 18"],
+    ["3.6", "the stop wire's level that reads \"run\"", f"at least 98% of local cable supply at pin 1. Inverter threshold up to {G14_HIGH} V", "`circuit.py`, block 7 (SN74LVC1G14 p7)"],
+    ["3.7", "the stop wire's level that reads \"stop\"", f"open or ground pin 1. Check below {G14_LOW} V at inverter. Model RUN low {STOP_US} µs after the wire is driven low", "the same; lesson 18"],
     ["3.8", "the watchdog's output WDT_OK, and SYS_OK", "low, always, without the module", f"{ref(WDT)}: no kick arrives (WDT_KICK is pulled down); its outputs reset at power-up (SN74LVC1G123 p1)"],
     ["3.9", "ENABLE of each gate driver", "low in every row above", "ENABLE needs the FPGA's request as well"],
     ["3.10", f"the {len(PULLED)} pulled-down lines; the four chip selects", "0 V; the 3.3 V rail", "the pull resistors"],

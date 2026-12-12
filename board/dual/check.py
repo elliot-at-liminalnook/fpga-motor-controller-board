@@ -410,13 +410,27 @@ BAS_LEAK, BAS_VF = 30e-6, 0.855                              # A at 25 V and 150
 RAIL_MOST, RAIL_LIMIT, ISO_DEFAULT_BELOW, WRONG_PLUG = 5.5, 6.0, 1.7, 24.0      # V: ISO p7; ISO p6 and CAN p4; ISO p29 note 1; the wrong plug planned for
 R_WATTS = 0.10                                               # W, a standard 0603 chip resistor: Vishay D/CRCW e3 p1
 TOL = 0.01                                                   # the resistors' tolerance, each taken the wrong way
-high_at = RAIL_MOST - G14_II * R_SERIES
-report(high_at > 1.1 * G14_VT_UP_MOST[5.5] and 4.5 - G14_II * R_SERIES > 1.1 * G14_VT_UP_MOST[4.5],
-       f"stop wire HIGH: driven to the cable's 5 V it reaches the inverter less {G14_II * R_SERIES * 1e3:.0f} mV; the inverter switches high at {G14_VT_UP_MOST[5.5]} V at most on 5.5 V and "
-       f"{G14_VT_UP_MOST[4.5]} V on 4.5 V: more than 10 % to spare on both (nothing loads the wire below its supply now)")
-lift = (G14_II + BAS_LEAK) * (R_PULL + R_SERIES)
-report(lift < G14_VT_DOWN_LEAST[4.5] / 1.5, f"stop wire OPEN: the inverter's {G14_II * 1e6:.0f} uA and the diode's leakage, {BAS_LEAK * 1e6:.0f} uA at most, through {(R_PULL + R_SERIES) / 1e3:g} kohm lift the input "
-       f"{lift:.2f} V; it reads low up to {G14_VT_DOWN_LEAST[4.5]} V at least (asked: 1.5 times under)")
+def check_gh(pinmap):
+    return pinmap == {"1":"RUN_F_IN","2":"GND_F","3":"CANH","4":"CANL","5":"+5V_F","MP":"GND_F"}
+
+
+connectors = [pins for group, _, _, _, _, pins, _, note in circuit.PARTS if group=="can" and note.startswith("CAN connector")]
+report(len(connectors)==2 and all(map(check_gh, connectors)), "CAN pin 1 stop beside ground only, pin 5 power, both headers")
+report(not check_gh({**connectors[0],"1":"+5V_F","5":"RUN_F_IN"}), "reject old connector with CANL beside stop")
+R_LOCAL = ohms("RUN_F","GND_F")
+def stop_bounds(local):
+    series = R_SERIES*(1+TOL)
+    ratio = local*(1-TOL)/(series+local*(1-TOL))
+    good = all((.98*v - G14_II*series)*ratio > 1.1*vt for v,vt in G14_VT_UP_MOST.items())
+    leakage = (G14_II+BAS_LEAK)*(1+TOL)
+    return good and leakage*local < 1.41/1.5 and leakage*(R_SERIES+R_PULL) < 1.41/1.5
+
+
+report(stop_bounds(R_LOCAL),"98% cable drive clears both HIGH thresholds by 10%. Either 10k or local bias open leaves at least 1.5x LOW margin")
+report(not any(stop_bounds(r) for r in (float("nan"),1e12,27000,15000)), "reject missing, open, too weak or too strong local bias")
+lift = (G14_II + BAS_LEAK)*(1+TOL)/(1/R_LOCAL+1/(R_PULL+R_SERIES))
+report(lift < G14_VT_DOWN_LEAST[4.5]/1.5, f"stop wire OPEN, both returns healthy, maximum {lift:.3f} V")
+report(G14_VI_MOST**2/(R_LOCAL*(1-TOL))<R_WATTS, "local stop resistor survives the maximum input voltage")
 
 
 def wrong_plug(r_bleed):

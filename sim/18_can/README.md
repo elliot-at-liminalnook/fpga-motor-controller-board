@@ -71,15 +71,15 @@ line the script prints.
   chip's own loop-back, and printed 15 ns.)
 - **Stop line, steady.** Only "far side powered and wire high" runs,
   with RUN read at the may-run AND gate's levels (2.0 V and 0.8 V).
-- **Stop line, wire driven low:** RUN is under 0.8 V 0.120 µs later
-  (0.119 µs by hand). The NOR output crosses halfway at 0.112 µs.
-- **Stop line, cable pulled out:** RUN is under 0.8 V 0.195 µs later
-  (0.194 µs by hand), and stays low at every corner of the isolator's
+- **Stop line, wire driven low:** RUN is under 0.8 V 0.081 µs later
+  (0.081 µs by hand). The NOR output crosses halfway at 0.074 µs.
+- **Stop line, cable pulled out:** RUN is under 0.8 V 0.102 µs later
+  (0.101 µs by hand), and stays low at every corner of the isolator's
   undetermined band.
 - **Cable's 5 V rising slowly, stop wire low:** RUN is never high.
 - **Cable's 5 V wire broken, stop wire still held high:** the stop wire
   cannot keep the far side alive (1.17 V by hand with nominal resistors; 1.19 V at most with each 1 % the wrong way, as `board/dual/check.py` works it). RUN goes low
-  within 21 ms by hand, 19 ms simulated, if the far side's chips draw
+  within 21.4 ms by hand, 16.7 ms simulated, if the far side's chips draw
   nothing; about 2 ms if they draw their typical current. Until then
   the board runs on the stop wire's word alone.
 - **24 V on the stop wire by mistake:** the far side's rail stays under
@@ -87,6 +87,15 @@ line the script prints.
   with the cable's 5 V present or absent. With it absent, the far side
   is powered from the stop wire and the board reads "run": the mistake
   is survived, not detected.
+
+## Dual Rev A stop cable
+
+Use [the Rev A pinout](../../board/dual/HARNESS.md). A 24 kΩ return
+at the inverter now acts even if the 10 kΩ series part opens. A full
+5 V command puts 5 × 24 / 34 = 3.53 V at the inverter with ideal
+resistors. With the wire open the return is 20 kΩ in parallel with
+24 kΩ. The above timing estimates use both paths. Wiring capacitance,
+noise and inverter delay spread still need measurement.
 
 ## What it found, and what was changed
 

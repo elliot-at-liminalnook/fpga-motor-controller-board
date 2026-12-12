@@ -279,6 +279,8 @@ def resistor_rows():
 
 
 def tolerance_needed(note):
+    if "stop " in note or note == "far side bleed resistor":
+        return "1 %"
     loose = ("pull-up", "pull-down", "keeps the switched capacitor charged", "bleed", "series resistor", "input protection", "into the module")
     return "5 % will do (1 % costs the same)" if any(w in note for w in loose) else "1 %"
 
@@ -726,8 +728,8 @@ def main():
 
 
 BY_HAND = {
-    "parts": 518,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
-    "lines": 122,            # the same netlist's different (symbol, value, footprint); 407 and 92 until entries 41 and 42 added and split lines
+    "parts": 519,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
+    "lines": 123,            # the same netlist's different (symbol, value, footprint); 407 and 92 until entries 41 and 42 added and split lines
     "divider_mW": 20.40,    # 60.3 / 85 700 = 0.7036 mA; squared x 41 200 = 20.40 mW
     "shunt_W": 2.888,       # 76 x 76 = 5776; x 0.0005 = 2.888 W
     "can_mW": 62.5,         # 9 / 120 = 75 mW; x 5/6 = 62.5 mW
@@ -737,7 +739,7 @@ BY_HAND = {
     "gate_mW": 233.5,       # 139e-9 x 20e3 = 2.78 mA; x 3 x 28 V = 233.5 mW
     "series_mW": 100.5,     # 0.61 x 0.61 x 0.27 = 100.5 mW
 }
-RECORDED = {1: 272.27, 10: 256.08, 100: 223.35}       # $ of parts for one board, as written in BOM.md
+RECORDED = {1: 272.27, 10: 256.08, 100: 223.36}       # $ of parts for one board, as written in BOM.md
 
 if __name__ == "__main__":
     sys.exit(main())

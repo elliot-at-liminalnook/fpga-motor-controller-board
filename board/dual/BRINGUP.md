@@ -124,7 +124,7 @@ The rules that follow from the table:
 | Current limit, stage 2 (no module) | 500 mA | three times what the board's 1.0 W at most takes at 6 V, the 12 V regulator's least input (LM5164 p1), rounded up to 50 mA. Lower and the supply may stick in its limit while the rails start |
 | Current limit, stages 4 and 5 (module fitted) | 1450 mA | the same rule with the module's allowances added (`circuit.py`, LOADS) |
 | Current limit, stages 6 and 7 (current in a motor) | 1.5 A | twice (the board with both drivers awake, and 1.5 × I² × 42.2 mΩ at the scaled trip's highest 13.3 A), rounded up to 0.5 A. 42.2 mΩ is lesson 15's motor and board; another motor changes it |
-| Cable-side supply | 5 V, limit 40 mA | twice the most the cable side draws, 19.3 mA (see stage 3) |
+| Cable-side supply | 5 V, limit 40 mA | twice the most the cable side draws, 19.7 mA (see stage 3) |
 | "Discharged" | under 1 V | this procedure's choice: 0.6 mJ left |
 <!-- END settings -->
 
@@ -162,9 +162,9 @@ swap the meter's leads and take the higher of the two.
 | 1.9 | each of the 17 lines the module drives, and ground | 1.50 kΩ | open, or near 0 Ω | the pull-downs that keep the bridges off while the FPGA loads |
 | 1.10 | ENABLE of each driver (R6, R55) and ground | 9.09 kΩ: the 10.00 kΩ drawn beside the driver's own 100 kΩ (DRV8353 p12) | open | the drivers stay asleep by default |
 | 1.11 | the board's ground and the cable side's ground (CAN connector pin 2) | no path (over the meter's range) | any reading | the isolation gap is not bridged |
-| 1.12 | CAN connector pins 1 and 2 (cable's 5 V and ground) | 2.70 kΩ, the bleed resistor R145 | near 0 Ω | no short on the cable side |
+| 1.12 | CAN connector pins 5 and 2 (cable's 5 V and ground) | 2.70 kΩ, the bleed resistor R145 | near 0 Ω | no short on the cable side |
 | 1.13 | CAN connector pins 3 and 4 (CANH, CANL) | no path with the jumper off; 120 Ω with it on |  | the end-of-bus resistor R104 |
-| 1.14 | CAN connector pins 5 and 2 (stop wire and cable ground) | 10.00 kΩ; down to 5.59 kΩ if the meter turns the clamp diode on | open: a board that would run with the stop wire broken | R102, which stops the board when the stop wire is open |
+| 1.14 | CAN connector pins 1 and 2 (stop wire and cable ground) | 7.73 kΩ; down to 5.54 kΩ if the meter turns the clamp diode on | open: a board that would run with the stop wire broken | R102, which stops the board when the stop wire is open |
 | 1.15 | both drivers, CIN positive to +12 V and to CVCC positive | continuity to +12 V. No short to CVCC or VBUS | bridge between 43 and 44, or open VIN | buck disabled, VIN separated from VCC and battery |
 | 1.16 | both switched brake returns to GND with resistors removed | no hard short, compare both polarities on both branches | short in both directions | a welded switch could leave nearly 3 kW in one resistor. Inspect gate pull-down and diode polarity separately |
 | 1.17 | each disconnected external brake assembly, four-wire meter including its leads | 0.855 to 0.945 Ω over the entire operating temperature range | out of range or case insulation fault | resistance only. Confirm inductance, temperature cutout, pulse energy and pack disconnect separately per BRAKING.md |
@@ -219,17 +219,18 @@ in the 12 V regulator; the ripple's effect on a current reading.
 ## Stage 3: the stop line and the watchdog, with a meter
 
 Still no module. Supply 1 stays on. Supply 2 becomes the cable: its
-5 V goes to pins 1 (+) and 2 (−) of either CAN connector. Keep supply 2
+**Check the [Rev A harness](HARNESS.md) pin by pin. Pins 1 and 5 have
+exchanged functions.** 5 V goes to pins 5 (+) and 2 (−) of either CAN connector. Keep supply 2
 floating, and do not join its ground to the board's ground: that is the
 gap the isolator is there to keep.
 
-The stop wire is pin 5. "High" on the battery side is within a few
+The stop wire is pin 1. "High" on the battery side is within a few
 tenths of a volt of the 3.3 V rail; "low" is near 0 V. STOP_ISO and
 FAR_LOST are the isolator's two outputs; RUN is after the gate that
 joins them. SYS_OK requires RUN, a live watchdog and healthy rails.
 
 <!-- BEGIN stage3 -->
-| # | Cable side | Stop wire (pin 5) | STOP_ISO | FAR_LOST | RUN | SYS_OK |
+| # | Cable side | Stop wire (pin 1) | STOP_ISO | FAR_LOST | RUN | SYS_OK |
 |---|---|---|---|---|---|---|
 | 3.1 | no power | any | high | high | low | low |
 | 3.2 | 5 V | open | high | low | low | low |
@@ -243,9 +244,9 @@ board would run with its stop line broken.
 <!-- BEGIN stage3b -->
 | # | Measure (no module, cable side unpowered unless said) | Expect | Source |
 |---|---|---|---|
-| 3.5 | current from the 5 V cable-side supply | about 12 mA; at most 19.3 mA | ISO7763 p14 (5.7 typical, 8.6 mA at most), TCAN1044A p5 (4.5, 7.5 mA), the bleed resistor R145, the surge diode's leakage and the stop wire's pull-down |
-| 3.6 | the stop wire's level that reads "run" | at or above 3.33 V: use the cable's 5 V, not 3.3 V logic | `circuit.py`, block 7 (SN74LVC1G14 p7) |
-| 3.7 | the stop wire's level that reads "stop" | at or below 1.41 V; RUN is low 0.12 µs after the wire is driven low | the same; lesson 18 |
+| 3.5 | current from the 5 V cable-side supply | about 12 mA; at most 19.7 mA | ISO7763 p14 (5.7 typical, 8.6 mA at most), TCAN1044A p5 (4.5, 7.5 mA), the bleed resistor R145, the surge diode's leakage and the stop wire's pull-down |
+| 3.6 | the stop wire's level that reads "run" | at least 98% of local cable supply at pin 1. Inverter threshold up to 3.33 V | `circuit.py`, block 7 (SN74LVC1G14 p7) |
+| 3.7 | the stop wire's level that reads "stop" | open or ground pin 1. Check below 1.41 V at inverter. Model RUN low 0.081 µs after the wire is driven low | the same; lesson 18 |
 | 3.8 | the watchdog's output WDT_OK, and SYS_OK | low, always, without the module | U43: no kick arrives (WDT_KICK is pulled down); its outputs reset at power-up (SN74LVC1G123 p1) |
 | 3.9 | ENABLE of each gate driver | low in every row above | ENABLE needs the FPGA's request as well |
 | 3.10 | the 17 pulled-down lines; the four chip selects | 0 V; the 3.3 V rail | the pull resistors |

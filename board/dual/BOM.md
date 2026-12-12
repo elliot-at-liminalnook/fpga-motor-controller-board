@@ -7,7 +7,7 @@ once, with how many and where. This page says what the list costs, which
 parts are hard to get, and which resistors and capacitors are not rated
 for the place they sit in.
 
-- The list itself: [out/bom.csv](out/bom.csv), 111 lines (109 from
+- The list itself: [out/bom.csv](out/bom.csv), 125 lines (123 from
   `circuit.py`, then the FPGA module and one loose part: the CAN END
   jumper's shorting link).
 - The script that makes and checks it: [bom.py](bom.py). Run
@@ -45,8 +45,8 @@ is separate. No vendor has quoted or approved the assembly.
 | Boards | Parts without the module | The module | All parts, one board | The whole run |
 |---:|---:|---:|---:|---:|
 | 1 | $246.74 | $25.53 | **$272.27** | $272.27 |
-| 10 | $230.55 | $25.53 | **$256.08** | $2,560.76 |
-| 100 | $197.82 | $25.53 | **$223.35** | $22,335.47 |
+| 10 | $230.55 | $25.53 | **$256.08** | $2,560.78 |
+| 100 | $197.83 | $25.53 | **$223.36** | $22,335.64 |
 
 How the price at each quantity is taken: the seller's price break for
 (parts per board × boards). For one board the sellers' smallest orders
@@ -56,7 +56,7 @@ add $54.87 of left-over parts (66 lines). That is not in the totals.
 
 | Kind | Share of one board | What it is |
 |---|---:|---|
-| lcsc | $149.29 | Read from LCSC's own pages by `tools/price` on 2026-11-29, 11-30 and 12-06. **Dated: not read again.** The scripts need Selenium and geckodriver, which this machine does not have since the move to Arch. |
+| lcsc | $149.43 | Read from LCSC's own pages by `tools/price` on 2026-11-29, 11-30 and 12-06. **Dated: not read again.** The scripts need Selenium and geckodriver, which this machine does not have since the move to Arch. |
 | stand-in | $17.12 | The same file, but one typical part priced for every value of its kind (one 0603 resistor for all resistors, and so on). |
 | distributor | $31.03 | Three brake ICs (DigiKey index) and six [Würth 74650195 terminals](https://www.mouser.com/en/ProductDetail/Wurth-Elektronik/74650195?qs=HXFqYaX1Q2xUBo7eMXPQqQ%3D%3D), 409 listed on 2026-12-11. |
 | snippet | $30.56 | A web search's summary of a seller's page, 2026-12-10. The page itself could not be read. Check by eye before ordering. |
