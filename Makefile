@@ -7,6 +7,7 @@ check:
 	  elif [ $$rc -ne 0 ]; then exit 1; fi; done
 	@echo "== board/dual/test_power_entry.py"; python3 board/dual/test_power_entry.py || exit 1
 	@echo "== board/dual/fields/test_dc.py"; python3 board/dual/fields/test_dc.py || exit 1
+	@for s in board/dual/fields/test_magnetic.py board/dual/fields/test_eddy.py board/dual/fields/test_spatial.py; do echo "== $$s"; python3 $$s || exit 1; done
 	@echo "== board/dual/fixture.py"; python3 board/dual/fixture.py || exit 1
 	@echo "== board/dual/bom.py (every part's rating against its net, and the parts list)"; python3 board/dual/bom.py || exit 1
 	@echo "== fpga/dual/test_motion.py"; python3 fpga/dual/test_motion.py || exit 1

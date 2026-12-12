@@ -168,3 +168,102 @@ Changing the return extent materially changes the prediction. Neither
 the cropped nor whole-plane result bounds the installed inductance.
 Verify with an impedance measurement and staged double-pulse testing.
 The test decks do not predict avalanche current or validate survival.
+
+### Frequency dependence of the ground return
+
+Run these on the same geometry after the DC solve. The window is the
+distance from the outermost terminal in each direction, in millimetres.
+A margin of zero uses the whole board for the incident currents.
+
+```sh
+python3 test_eddy.py
+python3 eddy.py filled.json.gz eddy-local.csv --grid .25,.2,.16
+python3 eddy.py filled.json.gz eddy-board.csv --grid .25,.2,.16 --margin 0 --window 18
+python3 eddy.py filled.json.gz eddy-window.csv --grid .2 --margin 0 --window 28
+python3 eddy.py filled.json.gz eddy-split.csv --grid .2 --margin 0 --window 18 --split
+```
+
+The DC current pattern extends into the ground plane, even far from
+the switches. At higher frequencies a shorter return near the outgoing
+path can store less magnetic energy. To study that sensitivity, add
+circulating currents around adjacent groups of four cells on the first
+inner ground layer. All four must be ordinary copper. A current flowing
+around such a square has zero net flow at each node and does no work
+against the DC potential gradient. Thus no terminal or barrel current
+changes and the added dissipation is nonnegative.
+
+For each frequency solve `(R + jωL)i = -jωm` where m couples the original
+one-ampere path to the squares. Each common edge contributes a negative
+off-diagonal sheet resistance. The magnetic kernel is the one in
+[magnetic.py](magnetic.py). The Fourier transforms apply these matrices
+with zero padding. The impedance change is `jω mᵀi`. Check its real part
+against added sheet dissipation and its imaginary part against the
+magnetic energy of the induced currents. Compare an isolated square with
+its analytical reflected impedance, then a group with a direct dense sum.
+Store the residual, grid, frequency, mode count and geometry digest.
+
+This is a restricted sensitivity calculation. It cannot capture modes
+circulating around holes, redistribution across vias, skin effect through
+the copper thickness, other planes' induced currents, or the actual
+switch and capacitor connections. A single-frequency R and L pair does
+not reproduce a broadband transient. Retain the DC-distribution tests
+and charge the outstanding uncertainty against hardware qualification.
+
+## Board and cooler temperatures
+
+Use the retained DC fields from the same PCB digest. For example, with
+the isolated solver packages visible to Python, run in this directory
+
+```
+python3 test_spatial.py
+python3 spatial.py filled.json.gz cache heat --sub 20 --step .125 --plots
+python3 spatial.py filled.json.gz cache heat1 --pitch 1 --sub 10 --step .125 --sink .1 --plots
+python3 spatial.py filled.json.gz cache halfstep --pitch 1 --step .0625 --sink .1 --quick
+```
+
+Each front, inner and back layer has its own temperature field.
+The solver averages copper coverage within each cell after subtracting
+plated holes. Adjacent cells exchange heat through the harmonic mean
+sheet conductance. FR4 connects adjacent foils vertically. Plated
+barrels conduct directly between outer foils. The model omits internal
+barrel taps, lead spreading, hole fill and heat carried off by wiring.
+Averaging can give separated traces an artificial lateral path. Check
+grid sensitivity before interpreting a local temperature.
+
+A 5 mm aluminum plate covers the outline, with contact only in 12 × 13.5
+mm rectangles under each power tab. The interface, assumed 0.5 mm at
+3 W/(m K), includes no additional contact resistance. The plate loses
+heat uniformly to 40 °C surroundings at the specified total thermal
+resistance. Top convection is 6 W/(m² K). Plate, FR4 and copper
+conductivities are 175, 0.3 and 390 W/(m K). Volumetric heat capacities
+are 2.43, 1.6 and 3.45 J/(cm³ K). The package volume is assigned the FR4
+heat capacity at the tab. Junction temperature adds an instantaneous
+0.6 K/W times package loss to the area-weighted tab temperature.
+Other components report the hottest board cell under a land. A sensor
+reading on real hardware has additional lag.
+
+The input combines phase and bus I²R maps, both drivers, gate and
+switching losses, diode conduction, shunts, capacitor ESR, selected
+analog neighbors and supply converters. The electronics loads are
+allowances. Each solved conduction mode contributes its own loss map.
+Cross terms between modes on common copper, temperature feedback and
+actual current sharing between capacitors are unresolved. Sector 0
+puts full positive current on A and half negative current on B and C.
+Sectors 1 and 2 rotate the phases. Sectors 3–5 reverse polarity. The
+brake case superimposes a 130 ms dump on two rotating drives with
+60 A phase peaks. Its external load resistors are assumed remote.
+
+For boost, begin at the steady average loss for one burst per minute
+and apply full loss for the requested duration with backward Euler.
+This approximates residual heat and does not prove a periodic bound.
+Intermediate rows share the initial condition of the full burst.
+Do not infer automatic boost eligibility from a simulated command.
+No temperature foldback is credited. Reject a cooling configuration
+if the junction estimate exceeds 125 °C. See [cooling](../COOLING.md)
+for controller thresholds, interface risks and qualification work.
+
+The analytical checks cover a uniformly heated slab with and without
+plated holes, an isolated plate cooling with one time constant, and a
+fin with an insulated end. Check energy balance within 0.1 mW at every
+solve. Passing these checks establishes consistency of the calculation.
+Installed performance still requires physical measurement.

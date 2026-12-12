@@ -96,7 +96,7 @@ def sheet(field,m,v,pads):
     return residual
 
 
-def extract(data,choice,h,split=False,margin=12.,height=1.,radius=.6):
+def source(data,choice,h,split,margin,height,radius,monitor=None):
     circuits,leads=paths(choice,split)
     pads={key:pad(data[net],key) for net,term in circuits for key in term}
     points=np.asarray(list(pads.values()))
@@ -117,11 +117,18 @@ def extract(data,choice,h,split=False,margin=12.,height=1.,radius=.6):
         residual.append(sheet(field,m,v,pads))
         resist.append(p*1e3)
         edge.append(m.solve_info['residual'])
+        if monitor is not None:
+            monitor(net,m)
         del m,v
     for start,end,amps in leads:
         field.post(pads[start],Z[0],-height,amps,radius)
         field.segment(pads[start],pads[end],amps,-height,radius)
         field.post(pads[end],-height,Z[0],amps,radius)
+    return field,resist,residual,edge
+
+
+def extract(data,choice,h,split=False,margin=12.,height=1.,radius=.6):
+    field,resist,residual,edge=source(data,choice,h,split,margin,height,radius)
     xy,z=field.inductance()
     return dict(loop=choice[0],split=int(split),h_mm=h,margin_mm=margin,height_mm=height,
                 equivalent_radius_mm=radius,VBUS_mOhm=resist[0],phase_mOhm=resist[1],
