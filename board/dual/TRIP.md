@@ -174,3 +174,26 @@ polarities, a loaded motor, common source inductance, switch avalanche,
 diode recovery, amplifier common-mode transients and device operating
 area separately. Lumped loop inductance cannot establish absolute pin
 stress at the driver or amplifier.
+
+### Revision R result · hold
+
+The worst extracted unsplit loop was M2B at 28.820 nH and 1.911 mΩ
+on the 0.20 mm mesh. Of 24 simulated combinations, nine exceeded 100 V.
+Changing the time step from 0.2 to 0.1 ns changed the peaks by less than
+0.0004 V and 0.002 A. This agreement does not bound physical model error.
+
+| Bus | Filter | Detection to discharge | Peak at 100 mA sink | VDS at 100 mA | VDS at 120 mA |
+|---|---|---|---:|---:|---:|
+| 50.4 V | 1 µs | 0.80 µs | 142.87 A | 93.11 V | 99.67 V |
+| 50.4 V | 1 µs | 1.40 µs | 156.97 A | 95.09 V | 102.00 V |
+| 60.3 V | 1 µs | 0.80 µs | 155.05 A | 104.89 V | 111.69 V |
+| 60.3 V | 1 µs | 1.40 µs | 171.95 A | 107.15 V | 114.36 V |
+| 60.3 V | 330 ns | 0.80 µs | 136.81 A | 102.31 V | 108.64 V |
+| 60.3 V | 330 ns | 0.35 µs | 124.06 A | 100.40 V | 106.39 V |
+
+At 60.3 V with the nominal path, 119.59 A was flowing when the comparator
+input reached threshold at 4.082 µs. Current rose to 142.64 A before the
+gate began discharging. The phase took another 455 ns to fall to half
+the bus. Even the quickest hypothetical detector still exceeds the device
+rating. Keep the present filter until the switching network, return geometry
+and device stress have been addressed together.
