@@ -5,6 +5,7 @@ import csv
 import gzip
 import hashlib
 import json
+import re
 from pathlib import Path
 import shutil
 import subprocess
@@ -50,6 +51,13 @@ def validate(root, complete=True):
     report = json.loads((cam/"audit.json").read_text())
     for file,digest in report["source_sha256"].items():
         require(digest==sha(design/"kicad"/file),file)
+    drc = json.loads((cam/"drc.json").read_text())
+    for key in ("unconnected_items","violations","schematic_parity"):
+        require(drc[key]==[],f"DRC {key}")
+    erc = json.loads((cam/"erc.json").read_text())
+    warnings = [v for sheet in erc["sheets"] for v in sheet["violations"]]
+    require(len(warnings)==len(report["erc_warning_pairs"])==6 and
+            all(v["severity"]=="warning" for v in warnings),"ERC warning scope")
     board_hash = report["source_sha256"]["dual.kicad_pcb"]
     require(sha(design/"kicad/dual.kicad_pcb")==board_hash,"PCB")
     for file in ("CAM.md","MANUFACTURING.md","TEST-POINTS.md"):
@@ -64,6 +72,15 @@ def validate(root, complete=True):
     with gzip.open(geom/"filled.json.gz") as f:
         require(json.load(f)["sha256"]==board_hash,"geometry digest")
     require(board_hash in (root/"Board.html").read_text(),"viewer digest")
+    # Reject mixed geometry even if someone recomputes the outer manifest.
+    # Legacy current mesh files are tied to the revision via filled.json.gz
+    # and the archive manifest. Later tables have their own digest column.
+    for path in geom.rglob("*.csv"):
+        with path.open() as f:
+            rows=csv.DictReader(f)
+            require(bool(rows.fieldnames),str(path))
+            if "sha256" in rows.fieldnames:
+                require({row["sha256"] for row in rows}=={board_hash},f"stale {path}")
     for name in ("loops.csv","whole-plane.csv","eddy-board.csv"):
         with (geom/name).open() as f:
             require({r['sha256'] for r in csv.DictReader(f)}=={board_hash},name)
@@ -72,6 +89,13 @@ def validate(root, complete=True):
         require((geom/file).stat().st_size>0,file)
     for file in ("REVIEW.md","REVISION.txt","evidence/INDEX.md"):
         require((root/file).stat().st_size>0,file)
+    for file in ("REVIEW.md","evidence/INDEX.md"):
+        doc=root/file
+        for url in re.findall(r"\]\(([^)]+)\)",doc.read_text()):
+            if url.startswith(("https://","#")):
+                continue
+            path=(doc.parent/url.split("#")[0]).resolve()
+            require(path.is_relative_to(root.resolve()) and path.exists(),f"broken {file} link {url}")
     print("Integrity verified",board_hash,report["placed"],"placements")
     print(NOTICE)
 
