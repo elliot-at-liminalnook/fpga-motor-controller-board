@@ -32,9 +32,9 @@ int main() {
     t.requested=11916;t.running=1;t.heavy=1;t.light=0;wait(1);
     wait(7000);t.running=0;wait(5000);
     t.clear_idle=1;wait(1);t.clear_idle=0;t.running=1;
-    wait(27798);check(t.applied==11916);
+    wait(7798);check(t.applied==11916);
     wait(1);check(t.applied==5958);
-    printf("PASS 39800 periods, intervening OFF and clear did not extend boost\n");
+    printf("PASS 19800 periods, intervening OFF and clear did not extend boost\n");
     wait(recovery+1000);check(t.applied==5958);
     t.heavy=0;t.light=1;wait(1);check(t.applied==11916);
     t.heavy=1;t.light=0;wait(100);
@@ -43,10 +43,10 @@ int main() {
     printf("PASS held demand cannot restore boost, reset costs 58 s\n");
     for(int i=0;i<2;i++){
         auto &sensor=i?t.temp_motor:t.temp_board;
-        sensor=1024;wait(1);check(t.applied==11916);
-        sensor=1023;wait(1);check(t.applied==5958);
-        sensor=1151;wait(recovery+1);check(t.applied==5958);
-        sensor=1152;wait(1);check(t.applied==11916);
+        sensor=1280;wait(1);check(t.applied==11916);
+        sensor=1279;wait(1);check(t.applied==5958);
+        sensor=1407;wait(recovery+1);check(t.applied==5958);
+        sensor=1408;wait(1);check(t.applied==11916);
         sensor=576;wait(1);check(t.applied==5958);
         sensor=575;wait(1);check(t.shutdown && t.applied==0);
         t.clear_idle=1;wait(1);check(t.shutdown);

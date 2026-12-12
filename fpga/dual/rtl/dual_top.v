@@ -366,7 +366,7 @@ endmodule
 // Independent per motor. Always count carrier periods, including OFF,
 // pauses during SPI reconfiguration, and loss of host communication.
 // A reset earns no fresh boost. At 20 kHz the two intervals are 58 s
-// and 1.99 s (reserve 10 ms for detection, pacing and current decay).
+// and 0.99 s (reserve 10 ms for detection, pacing and current decay).
 module thermal_guard (
     input wire clk, rst, tick, clear_idle, running, heavy, light,
     input wire [11:0] temp_board, temp_motor,
@@ -375,14 +375,14 @@ module thermal_guard (
     output reg shutdown,
     output wire [15:0] budget
 );
-    localparam [20:0] RECOVERY=21'd1160000, BURST=21'd39800;
+    localparam [20:0] RECOVERY=21'd1160000, BURST=21'd19800;
     localparam [1:0] COOLING=0, AVAILABLE=1, SPENDING=2;
     reg [20:0] remaining;
     reg [1:0] mode;
     // 10 k NTC to ground on each input. Lower code is hotter. Upper
     // rail and missing readings also inhibit. See board/dual/COOLING.md.
-    wire warm = temp_board < 1024 || temp_motor < 1024;
-    wire cool = temp_board >= 1152 && temp_motor >= 1152;
+    wire warm = temp_board < 1280 || temp_motor < 1280;
+    wire cool = temp_board >= 1408 && temp_motor >= 1408;
     wire invalid = temp_board >= 4050 || temp_motor >= 4050;
     wire critical = temp_board < 576 || temp_motor < 576 || invalid;
     wire boost = (mode==AVAILABLE || mode==SPENDING) && !warm && !critical && !shutdown;

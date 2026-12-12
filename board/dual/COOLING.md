@@ -7,7 +7,7 @@ checks as a dedicated heatsink. Board area alone is insufficient.
 
 ## Proposed operating limits
 
-Treat 30 A per motor as a continuous design target, 60 A as a two-second
+Treat 30 A per motor as a continuous design target, 60 A as a provisional 0.99-second
 boost, both expressed as peak winding current. Include field weakening and
 holding current in that vector. Budget at least 58 seconds at or below
 30 A between full boosts. Reduce sooner on high temperature. Require
@@ -54,6 +54,25 @@ temperature from differences among devices. For a simultaneous 70 A stall
 from 60 °C with a 0.10 °C/W sink, both solutions cross 125 °C
 in about 1.8 seconds. A bare board cannot support the full target.
 
+## Post-layout limit revision
+
+The 2 s column above is a stress study. The older 57 °C derating threshold
+is rejected. With both axes loaded, sector 3, a 0.10 K/W sink, 40 °C air,
+8 s sensor lag and a −3 °C reading error, the 1 mm spatial model found
+Q2 at 145.1 °C following 31.5 s at 30 A and 2 s at 60 A. Even a half
+second reached 125.3 °C after a 34.5 s preheat. These are separate starts
+at 60.3 V with a modeled 80 mA sink drive. At 50.4 V and 100 mA it
+reached 122.8 °C after 36 s plus 2 s, still rising at the search limit.
+See the review archive's geometry/R/guard-high.csv and guard.csv.
+
+Reduce the 60 A window to 0.99 s, reserve another 10 ms for intervention,
+and move derating to about 47 °C. Re-arm below about 43 °C. At high
+ambient the board may never qualify for a burst. The [spatial
+screen](fields/guard.py) uses 48 °C as a conservative rounded upper
+threshold and tests both channels until the last sensor responds. This
+does not cover every prior duty history, temperature gradient or sensor
+failure. Never use junction estimates as sensor readings.
+
 ## Mechanical and purchasing decision
 
 | Option | What to price | Constraint |
@@ -89,22 +108,22 @@ mass alone does not establish a sink-to-air resistance.
 
 The production top samples both inputs per channel. Each has a 10 kΩ
 pull-up. Using the TDK B57330V2103F260 curve 8509 and the ideal divider
-4096 × R/(10000 + R), code 1024 is about 57 °C, 576 about 81 °C and
-1152 about 52 °C. See [TDK p. 3](https://www.tdk-electronics.tdk.com/inf/50/db/ntc/NTC_SMD_Standard_series_0603.pdf#page=3).
+4096 × R/(10000 + R), code 1280 is about 47 °C, 576 about 81 °C and
+1408 about 43 °C. See [TDK p. 6](https://www.tdk-electronics.tdk.com/inf/50/db/ntc/NTC_SMD_Standard_series_0603.pdf#page=6).
 These are nominal **sensor** temperatures. The motor curve is assumed
 identical and must be confirmed. Neither winding nor junction temperature
 can be inferred from these thresholds alone.
 
-- Either code below 1024 returns to the 30 A ceiling. Below 576 or
+- Either code below 1280 returns to the 30 A ceiling. Below 576 or
   at least 4050 latches shutdown. This includes uninitialized readings.
-  Clear only while stopped with both inputs in 1152–4049.
+  Clear only while stopped with both inputs in 1408–4049.
 - Boot, shutdown, heat and a spent burst cost 1,160,000 carrier periods
   at 20 kHz. To restore boost both sensors must recover and the channel
   must be off, at zero torque demand in current mode with light references,
   disabled by its cap, or commanded to at most 30 A. During recovery
   the timer may expire while holding a load. That alone cannot rearm it.
 - First identification or sum of absolute current references above
-  5958 counts during RUN spends the whole 39,800-period window even
+  5958 counts during RUN spends the whole 19,800-period window even
   if briefly disarmed. The triangle bound can count a diagonal vector
   early. It is independent of the vector limiter. A command ceiling
   cannot guarantee measured peak current during ripple or a transient.

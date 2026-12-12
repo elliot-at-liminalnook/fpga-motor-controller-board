@@ -136,7 +136,7 @@ Verilog; `controller.py` cites the lines):
   the deprecated override). Read `thermal()` for the current cap and
   thermal state (36 and 37). The timer rounds down to 102.4 ms bins.
   The startup cap is 30 A for at least 58 s. The cold burst lasts up to
-  1.99 s from first heavy demand. Cooling or a thermal fault can reduce
+  0.99 s from first heavy demand. Cooling or a thermal fault can reduce
   the cap independently of the requested value. Use, `set_field_weakening()` (whole amps, in
   the high byte of register 6).
 - **Identification.** `identify(test_current_a)` runs the board's own

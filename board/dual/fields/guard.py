@@ -63,30 +63,32 @@ def sweep(board, args):
     for tau in (0,4,8):
         base = lag(pre[:,:2],dt,tau)
         boost = lag(delta[:,:2],dt,tau)
-        for offset in (0,-3):
-            for duration in (.5,1.,1.5,2.):
-                length = round(duration/dt)
-                assert length*dt==duration
-                # Assume both channels continue at full current through
-                # the interval in which the *last* sensor goes warm.
-                worst = None
-                for i in range(len(pre)-n):
-                    sensor = TA+offset+base[i:i+length+1]+boost[:length+1]
-                    if sensor[0].min()>=57:
-                        continue
-                    crossings = np.flatnonzero(sensor.min(axis=1)>=57)
-                    j = int(crossings[0]) if len(crossings) else length
-                    temp = TA+pre[i:i+j+1,2:]+delta[:j+1,2:]+rise
-                    ix,device = np.unravel_index(temp.argmax(),temp.shape)
-                    if worst is None or temp.max()>worst["peak_C"]:
-                        worst = dict(sha256=board.digest,h_mm=g.h,dt_s=dt,sector=args.sector,
-                                     interface=args.interface,sink_K_W=args.sink,bus_V=args.bus,
-                                     off_A=args.off,tau_s=tau,offset_C=offset,limit_s=duration,
-                                     preheat_s=i*dt,exposure_s=j*dt,at_s=ix*dt,
-                                     sensor_start_C=sensor[0].min(),sensor_end_C=sensor[j].min(),
-                                     hot=FETS[device],peak_C=temp.max(),residual_K=error,
-                                     search_ends_hot=TA+offset+base[-n-1].min()>=57)
-                yield worst
+        assert np.all(np.diff(base,axis=0)>=-1e-6)
+        for threshold in args.cutoffs:
+            for offset in (0,-3):
+                for duration in (.5,1.,1.5,2.):
+                    length = round(duration/dt)
+                    assert length*dt==duration
+                    # Assume both channels continue at full current through
+                    # the interval in which the *last* sensor goes warm.
+                    worst = None
+                    for i in range(len(pre)-n):
+                        sensor = TA+offset+base[i:i+length+1]+boost[:length+1]
+                        if sensor[0].min()>=threshold:
+                            break  # monotone preheat, no later start can qualify
+                        crossings = np.flatnonzero(sensor.min(axis=1)>=threshold)
+                        j = int(crossings[0]) if len(crossings) else length
+                        temp = TA+pre[i:i+j+1,2:]+delta[:j+1,2:]+rise
+                        ix,device = np.unravel_index(temp.argmax(),temp.shape)
+                        if worst is None or temp.max()>worst["peak_C"]:
+                            worst = dict(sha256=board.digest,h_mm=g.h,dt_s=dt,sector=args.sector,
+                                         interface=args.interface,sink_K_W=args.sink,bus_V=args.bus,
+                                         off_A=args.off,tau_s=tau,offset_C=offset,cutoff_C=threshold,limit_s=duration,
+                                         preheat_s=i*dt,exposure_s=j*dt,at_s=ix*dt,
+                                         sensor_start_C=sensor[0].min(),sensor_end_C=sensor[j].min(),
+                                         hot=FETS[device],peak_C=temp.max(),residual_K=error,
+                                         search_ends_hot=TA+offset+base[-n-1].min()>=threshold)
+                    yield worst
 
 
 if __name__=="__main__":
@@ -98,9 +100,11 @@ if __name__=="__main__":
     parser.add_argument("--off",type=float,default=.1)
     parser.add_argument("--pitch",type=float,default=1.)
     parser.add_argument("--step",type=float,default=.25)
-    parser.add_argument("--preheat",type=float,default=36.)
+    parser.add_argument("--preheat",type=float,default=80.)
     parser.add_argument("--interface",type=float,default=.5/3)
     parser.add_argument("--sink",type=float,default=.1)
+    parser.add_argument("--cutoffs",type=float,nargs="+",default=[48.,50.,53.,57.],
+                        help="ceiling rounded up in sensor degrees C, old and candidate thresholds")
     parser.add_argument("--sector",type=int,default=3)
     args=parser.parse_args()
     np.random.seed(101)
@@ -114,5 +118,5 @@ if __name__=="__main__":
                 writer=csv.DictWriter(f,fieldnames=row)
                 writer.writeheader()
             writer.writerow(row)
-            print("tau {tau_s} bias {offset_C} {limit_s}s preheat {preheat_s}s "
+            print("cutoff {cutoff_C} tau {tau_s} bias {offset_C} {limit_s}s preheat {preheat_s}s "
                   "{hot} {peak_C:.2f} C in {exposure_s}s".format(**row))
