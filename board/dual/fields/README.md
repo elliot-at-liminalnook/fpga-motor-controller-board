@@ -267,3 +267,43 @@ plated holes, an isolated plate cooling with one time constant, and a
 fin with an insulated end. Check energy balance within 0.1 mW at every
 solve. Passing these checks establishes consistency of the calculation.
 Installed performance still requires physical measurement.
+
+## Alternative copper builds
+
+Run `python3 process.py --cache cache --out process.csv` on the finest
+saved fields. These are resistance bounds on the original grid. For
+each sheet and each barrel compute the resistance ratio k with the
+proposed thickness. Call the original loss of each element P. Keeping
+the original currents is feasible and gives the upper bound Σ(kP).
+Keeping the original voltage pattern and optimizing one scale factor
+gives the lower bound (ΣP)²/Σ(P/k) by the resistor network energy
+principle. The tests include series and parallel circuits which attain
+opposite bounds. Hold layer heights, temperature, etched geometry,
+terminal currents and hole diameters fixed. Neither bound constrains
+a particular via current or pad temperature. A proposed 18 µm wall
+is modeled uniformly. Specifying an average cannot guarantee this.
+
+## Magnetic pickup
+
+Run `python3 test_coupling.py`, then
+`python3 coupling.py filled.json.gz coupling.csv`. The study uses the
+same power and return circuits as the switching tests. Repeat with
+`--split` and `--margin 0` for capacitor sharing and full plane sensitivity.
+Drive a mathematical unit test current through the two Kelvin sense
+traces, two encoder conductors or both CAN traces. The positive path
+runs from shunt or connector to receiver, then returns along the
+negative conductor. Close each end 0.5 mm above the board. These are
+open-circuit pickup estimates by reciprocity. No ampere actually
+flows into the receiver in this calculation.
+
+Solve the signal traces at 0.05 mm, then interpolate their signed
+current moments onto the power mesh. Correlate the planes using a
+zero-padded Fourier transform, weight each displacement by inverse
+distance, and integrate vertical conductors analytically. Compare with
+two congruent parallel rectangular loops, check reciprocity and
+polarity, and recover self inductance by substituting the same source.
+One nH produces 100 mV at 100 A/µs. This normalization allows comparison
+without asserting a measured slew rate. The model omits electric field
+coupling, eddy redistribution, common impedance, termination networks,
+cable loops, analog bandwidth, switching blanking and sampling.
+Check both polarities at the amplifier and receiver pins on hardware.

@@ -62,6 +62,26 @@ class Grid:
         return (np.asarray(y/self.h,dtype=int).clip(0,self.shape[0]-1),
                 np.asarray(x/self.h,dtype=int).clip(0,self.shape[1]-1))
 
+    def plate_holes(self,xy,values):
+        """Spread extensive quantities over the plated circumference.
+
+        Each sub-cell drill is represented by its centre. For larger
+        holes sample the rim, not the electrically empty centre.
+        """
+        result=np.zeros(self.shape)
+        if not len(xy):
+            return result
+        x,y,d=np.asarray(xy).T
+        small=d<=self.h
+        np.add.at(result,self.point(x[small],y[small]),values[small])
+        for k in np.where(~small)[0]:
+            count=8*math.ceil(4*math.pi*d[k]/self.h)
+            phi=(np.arange(count)+.5)*(2*math.pi/count)
+            cells=self.point(x[k]+.5*d[k]*np.cos(phi),y[k]+.5*d[k]*np.sin(phi))
+            np.add.at(result,cells,values[k]/count)
+        assert math.isclose(result.sum(),values.sum(),rel_tol=1e-10,abs_tol=1e-12)
+        return result
+
     def weights(self,box):
         # Exact overlap with a rectangle avoiding grid-dependent heat input.
         w=[]
@@ -81,9 +101,8 @@ class Grid:
         sheet=self.empty()
         sheet[:4]=FR*die[:,None,None]+CU*FOIL[:,None,None]*foils
         sheet[4]=PLATE*AL
-        via=np.zeros(self.shape)
-        for x,y,d,_ in barrels:
-            via[self.point(x,y)]+=ring_area(d)
+        via=self.plate_holes([v[:3] for v in barrels],
+                             np.array([ring_area(v[2]) for v in barrels]))
         self.sink=np.zeros(self.size)
         self.sink[self.ids[4]]=1/(sink*self.n)
         self.sink[self.ids[0]]=air*1e-6*h*h
@@ -125,7 +144,7 @@ class Grid:
                 self.cache[dt]=pyamg.smoothed_aggregation_solver(a,symmetry='symmetric',
                     presmoother=('gauss_seidel',{'sweep':'symmetric'}),
                     postsmoother=('gauss_seidel',{'sweep':'symmetric'})).aspreconditioner()
-            x,info=cg(a,rhs,M=self.cache[dt],rtol=2e-9,atol=1e-11,maxiter=250,x0=t)
+            x,info=cg(a,rhs,M=self.cache[dt],rtol=1e-11,atol=1e-11,maxiter=250,x0=t)
             if info:
                 raise ArithmeticError(f'CG failed {info}')
         error=x@self.sink-rhs.sum() if dt is None else x@self.sink+(x-t)@c-p.sum()
@@ -169,10 +188,10 @@ def copper(grid,folder,name):
     for k in range(4):
         out[k]=np.bincount(bins,field.deposit(k).ravel(),minlength=grid.n).reshape(grid.shape)
     if len(field.xy):
-        y,x=grid.point(*field.xy[:,:2].T)
         for k,w in enumerate(field.barrel_losses().T):
+            surface=grid.plate_holes(field.xy,w/2)
             for z in (k,k+1):
-                np.add.at(out[z],(y,x),w/2)
+                out[z]+=surface
     assert abs(out.sum()-float(field.row['W']))<1e-6
     return out/float(field.row['amps'])**2
 
@@ -292,10 +311,12 @@ class Assembly:
         tabs={ref:float((front*tab).sum()/tab.sum()) for ref,tab in self.tabs.items()}
         ju={ref:tabs[ref]+RJC*parts.get(ref,0) for ref in FETS}
         hot=max(ju,key=ju.get)
+        iy,ix=np.unravel_index(front.argmax(),front.shape)
         return dict(hottest=hot,peak_C=ju[hot],M1_C=max(ju[f'Q{n}'] for n in range(1,7)),
                     M2_C=max(ju[f'Q{n}'] for n in range(7,13)),
                     brake_C=max(ju[f'Q{n}'] for n in range(13,17)),
-                    front_C=front.max(),plate_C=TA+t[-self.grid.n:].max(),
+                    front_C=front.max(),front_x_mm=(ix+.5)*self.grid.h,
+                    front_y_mm=(iy+.5)*self.grid.h,front_fill=self.foil[0,iy,ix],plate_C=TA+t[-self.grid.n:].max(),
                     driver_board_C=max(map(hottest,['U1','U22'])),
                     shunt_C=max(hottest('R'+str(i)) for i in [1,2,3,50,51,52]),
                     can_C=max(hottest('C'+str(i)) for i in CANS+[n+59 for n in CANS]),
@@ -331,7 +352,8 @@ def study(board,sink,interface,duration,args,emit):
         emit(row)
         print(f"{name} {p.sum():.2f} W {row['hottest']} {row['peak_C']:.2f} C, "
               f"TH1 {row['TH1_C']:.1f} C, can {row['can_C']:.1f} C, "
-              f"plate {row['plate_C']:.1f} C",flush=True)
+              f"plate {row['plate_C']:.1f} C, front {row['front_C']:.1f} C at "
+              f"{row['front_x_mm']},{row['front_y_mm']} fill {row['front_fill']:.2f}",flush=True)
         if args.plots and name in ['turn','stall','boost2','brake']:
             plot(board,t,p,args.out/f'{name}-{sink:g}-{g.h:g}.png',f'{name}   {sink:g} K/W')
     pars=dict(source=args.source,sink=args.off,clocks=args.clocks,sector=args.sector,bus=args.bus)
@@ -341,7 +363,8 @@ def study(board,sink,interface,duration,args,emit):
     hi,hparts=board.load(60,'stall',**pars)
     # Use cycle-average steady state to include residual heat when
     # estimating the next burst, then apply the entire hot interval.
-    t=g.solve(p+(hi-p)*(duration/60))
+    t=(g.solve(p+(hi-p)*(duration/60)) if args.start is None else
+       np.full(g.size,args.start-TA,dtype=float))
     steps=round(duration/args.step)
     assert math.isclose(steps*args.step,duration)
     for i in range(1,steps+1):
@@ -378,6 +401,7 @@ def main():
     parser.add_argument('--off',type=float,default=.1)
     parser.add_argument('--clocks',type=int,default=104)
     parser.add_argument('--sector',type=int,default=0,choices=range(6))
+    parser.add_argument('--start',type=float,help='uniform initial temperature for boost only (C)')
     parser.add_argument('--bus',type=float,default=50.4)
     parser.add_argument('--quick',action='store_true')
     parser.add_argument('--plots',action='store_true')
@@ -392,7 +416,7 @@ def main():
         def emit(row):
             nonlocal writer
             row.update(source_A=args.source,off_A=args.off,dead_clocks=args.clocks,
-                       duty_s=args.duration,sector=args.sector,bus=args.bus)
+                       initial_C=args.start,duty_s=args.duration,sector=args.sector,bus=args.bus)
             if writer is None:
                 writer=csv.DictWriter(f,fieldnames=row)
                 writer.writeheader()

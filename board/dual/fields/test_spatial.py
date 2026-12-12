@@ -4,6 +4,18 @@ from spatial import Grid, FOIL, Z, FR, CU, BOARD, ring_area
 
 
 def check():
+    # J1, 4.4 mm drill. A centre source injected all the barrel
+    # loss into a cell with zero copper and produced a false hotspot.
+    for h in (1.,.5,.25):
+        grid=Grid(h,12,12)
+        center=grid.point(6.,6.)
+        heating=grid.plate_holes([(6.,6.,4.4)],np.array([2.]))
+        assert heating[center]==0 and abs(heating.sum()-2)<1e-10
+        assert np.allclose(heating,np.rot90(heating))
+        y,x=np.nonzero(heating)
+        radius=np.hypot((x+.5)*h-6,(y+.5)*h-6)
+        assert max(abs(radius-2.2))<=h/np.sqrt(2)
+    print('PASS hole wall deposition and conservation')
     # One W uniformly into 8x10 mm. With the top adiabatic the only
     # path to ambient is through dielectric and barrel in parallel,
     # then the pad and plate. Compare to series/parallel arithmetic.
