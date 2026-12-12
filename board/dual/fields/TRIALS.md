@@ -103,3 +103,29 @@ on the [coarse boundary and contact assumptions](README.md).
 Both hot regions and concentrated terminal currents remain on hold for
 thermal and physical qualification. See the review archive's phase,
 battery and regeneration maps and geometry/Q CSVs.
+
+## Review candidate R
+
+PCB SHA-256
+`9b7f66844be376359849adf430da5ff60fb5f60491509761838cba37cc753f00`.
+R changes R168 and R175 to 39 Ω in their existing footprints.
+The extracted conductor geometry is identical to Q after removing the
+revision digest. The DC figures above apply to both. Use the R switching
+studies for the changed brake network.
+
+The 0.20 mm whole-board extraction with one local capacitor per leg puts
+the largest bridge loop on M2B at 28.82 nH, versus 28.46 nH at 0.25 mm.
+The corresponding equal three-capacitor cases are 26.80 and 26.52 nH.
+These are current distribution assumptions. The worst single-capacitor
+case produces 88.76 V at 60 A, 60.3 V bus and 100 mA gate sink, versus
+72.40 V for the old baseline. Its predicted ringing is 26.96 MHz.
+The fixed 150 A fault exceeds rating at 104.11 V and so does the
+[time-dependent fault](../TRIP.md). Both use the same switch model.
+The frequency-dependent ground study changes that prediction appreciably.
+For example, on M1B at 150 A, using the 20 kHz impedance for the entire
+edge gives 103.71 V and using the 10 MHz impedance gives 96.68 V. Neither
+single frequency establishes the actual transient peak.
+
+The brake test at 64.4 V and 79 A reaches 96.54 V on branch A and
+96.33 V on B at low gate resistance. Voltage, delay, switching losses,
+pulse rating and parasitic assumptions remain qualification items.

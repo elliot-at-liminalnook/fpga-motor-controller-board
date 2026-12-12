@@ -10,7 +10,9 @@ and [review plan](dual/REV-A-PLAN.md).
 
 - [KiCad](dual/kicad/dual.kicad_pcb) SHA-256
   `9b7f66844be376359849adf430da5ff60fb5f60491509761838cba37cc753f00`.
-  All connections routed, no PCB rule violations or schematic differences.
+  All connections routed. No schematic differences or PCB violations in
+  the project profile. [All-rule review](dual/RULES.md) adds 37 via
+  center warnings and 47 schematic footprint-name warnings.
   Six [electrical warnings](dual/CAM.md) need physical review. All six
   encoder pull-ups now match the 2.2 kΩ design. 587 schematic items,
   five additional fiducials and 543 placement rows. The fabrication
