@@ -484,6 +484,18 @@ class Script:
             self.quiet()
 
         self.add("sec", "flight_write")
+        # With a common transmitter the first reply is already copied
+        # into can_fd by the time any write can land. Occupy it with
+        # channel 1, then let two lower IDs win arbitration. Channel 0
+        # must hold 0x1234 in its own reply buffer across the overwrite.
+        for op, args in [(self.write, (0, 1, 0x1234)), (self.read, (1, 1)),
+                         (self.read, (0, 1)), (self.write, (0, 1, 0xabcd))]:
+            op(*args)
+            self.done()
+        self.quiet()
+        self.read(0, 1)
+        self.done()
+        self.quiet()
         for i in range(30):
             ch, a = r.randrange(2), r.choice(WRITABLE)
             self.read(ch, a)
@@ -523,7 +535,7 @@ class Script:
             self.quiet()
 
         self.add("sec", "two_nodes")
-        for i in range(10):                                 # both replies waiting at once: 0x101 goes first, then 0x111
+        for i in range(10):                                 # first reply already in the shared transmitter
             self.read(1, r.choice(WRITABLE))
             self.done()
             self.read(0, r.choice(WRITABLE))
