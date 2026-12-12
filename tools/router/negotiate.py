@@ -198,6 +198,18 @@ RESERVE_CELLS = 600
 PACKED_BUDGET = 600e6
 
 
+def nearest_remaining(centres, nearest, remaining, new_x, new_y):
+    """Cache the shortest distance to the growing tree for each unjoined pad.
+    The former all-pairs scan on the dual board revisited thousands of plane
+    cells for every remaining pad after each new connection. Only the new
+    cells can improve those minima. Keep the first pad in an exact tie."""
+    if len(new_x):
+        for i in remaining:
+            x,y=centres[i]
+            nearest[i]=min(nearest[i], float(np.hypot(new_x-x,new_y-y).min()))
+    return min(remaining, key=nearest.__getitem__)
+
+
 class Negotiator:
     def __init__(self, board, layers, width=0.25, clearance=0.2, via=0.6, drill=0.3, pitch=0.1, via_cost=10.0,
                  layer_cost=None, free_nets=(), plane_layers=(), blocks=(), slack=0.03, margin=4.0, edge_clearance=0.3,
@@ -262,6 +274,8 @@ class Negotiator:
         self._pull = None
         self.pack_undone = 0        # nets a packing in mid-run put in and had to take out again (see _pack_round)
         self._settling = False
+        self.pack_limit = PACK_MOST
+        self.tidy_sweeps = 3
         self._exact = False                                  # bends priced exactly (astar.c): on while tidying
         self.gates, self._barred, self._probing = {}, {}, False   # see GATES
         # PLANES (2026-12-09). planes: {net: a map, True where a via lands on a plane of that net on an inner layer}
@@ -1212,11 +1226,11 @@ class Negotiator:
         terms = list(self._terminals(net, pads))
         stubs = self.stubs.get(net, {})
 
-        def take(path, ends):                                      # a found path becomes part of the route
+        def take(path, ends, sources=()):                                      # a found path becomes part of the route
             route.paths.append(path)
             if NECK and FAST is not None and self.w(net) > self.min_width + 1e-9:
                 wide = self.fixed_maps(net)[0]
-                route.thin.update((k, c) for k, c in path if not wide[k].ravel()[c] and (k, c) not in ends)
+                route.thin.update((k, c) for k, c in path if not wide[k].ravel()[c] and (k, c) not in ends and (k, c) not in sources)
             for (k, c), (m, d) in zip(path, path[1:]):
                 if m != k:
                     route.vias.add(c)
@@ -1258,12 +1272,15 @@ class Negotiator:
                     tree |= cells
                     joined.add(index)
         failed = 0
-        centres = {id(item): self._centre(item, cells) for item, cells in terms}
+        centres = [self._centre(item, cells) for item, cells in terms]
+        nearest = [float("inf")] * len(terms)
+        added = tree
         while left:
-            cells = np.fromiter((c for _, c in tree), np.int64)
+            cells = np.fromiter((c for _, c in added), np.int64)
             tx, ty = self.g.xs[cells % self.nx], self.g.ys[cells // self.nx]
-            near = [float(np.hypot(tx - centres[id(t[1][0])][0], ty - centres[id(t[1][0])][1]).min()) if len(cells) else 0.0 for t in left]
-            index, (pad, sources) = left.pop(int(np.argmin(near)))
+            remaining = [item[0] for item in left]
+            index = nearest_remaining(centres, nearest, remaining, tx, ty)
+            _, (pad, sources) = left.pop(remaining.index(index))
             # No path at all means the fixed copper walls this terminal off from the ones joined so far. Other nets
             # are only a price, never a wall, so the answer is the same every round: it is remembered, and the
             # search (which has to flood the whole board to be sure) is not repeated. Until 2026-12-06 it was, twice
@@ -1281,21 +1298,23 @@ class Negotiator:
                         break                                      # (else: barred from those gate cells, and again)
                 if path is None:
                     self._dead.add(dead)
-                    x, y = centres[id(pad)]
+                    x, y = centres[index]
                     what = "copper already joined" if isinstance(pad, (set, frozenset)) else \
                         f"{pad.GetParentFootprint().GetReference()}.{pad.GetNumber()}"
                     self.log(f"no path at all: {net}, at {self.w(net):.2f} mm wide, {what} at ({x:.1f}, {y:.1f})")
                     self.log(f"  why: {self.shut_in(net, sources, tree)}")
             if path is None:
                 failed += 1
+                added = sources
                 tree |= sources                                    # carry on: later pads may still join each other
                 continue
             if path[-1][0] == len(self.layers):                    # it ended on a via down to the net's plane
                 route.plane_vias.add(path[-1][1])
                 route.vias.add(path[-1][1])
                 path = path[:-1]
-            take(path, tree | sources)
-            tree |= set(path) | sources
+            take(path, tree, sources)
+            added = set(path) | sources
+            tree |= added
         return route, failed
 
     @staticmethod
@@ -1649,6 +1668,8 @@ class Negotiator:
                 self._halo(route, net, +1)
                 self.clock["halo"] += (t1 - t0) + (time.time() - t2)
                 self.clock["route"] += t2 - t1
+                if t2 - t1 > 5.:
+                    self.log(f"long search: {net} {len(nets[net])} pieces, {t2-t1:.1f} s")
             t0 = time.time()
             clashes = {net: self.conflicts(net) for net in self.routes}
             self.clock["conflicts"] += time.time() - t0
@@ -1878,7 +1899,8 @@ class Negotiator:
                     kept.append(n)
                 else:
                     dropped.append(n)
-        self.tidy(nets, kept, failed)
+        if self.tidy_sweeps:
+            self.tidy(nets, kept, failed, sweeps=self.tidy_sweeps)
         for net in dropped:
             self.log(f"left off: {net}: {self.blockers(nets, net, kept)}")
         return dropped
@@ -2044,7 +2066,7 @@ class Negotiator:
             inside = (ys >= 0) & (ys < near.shape[0]) & (xs >= 0) & (xs < near.shape[1])
             if inside.any() and near[ys[inside], xs[inside]].any():
                 group.append(n)
-        if len(group) + 1 > PACK_MOST:
+        if len(group) + 1 > self.pack_limit:
             return False
         before = {n: self.routes[n] for n in group}
         for n in group:

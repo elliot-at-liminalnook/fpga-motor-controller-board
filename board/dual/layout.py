@@ -10,7 +10,8 @@ circuit.py, so a part added there appears here on the next run), then, in stages
            by the negotiating router (tools/router)
   rest     the right half and whatever spans both; then repair: what KiCad still lists, routed again
 
-Usage: python3 layout.py [--stop-after=place|power|left|rest] [--left-seconds=N] [--rest-seconds=N]
+Usage: python3 layout.py [--stop-after=place|power|left|rest] [--left-seconds=N] [--rest-seconds=N] [--trial]
+--trial omits optional group packing and track shortening for placement experiments.
        (a full run: see LAYOUT.md for how long; each negotiation's rounds are logged in out/route-*.log)
 
 WORDS. A "tile" is one motor channel's patch of board: channel 2's is channel 1's moved TILE_PITCH mm to the right,
@@ -92,6 +93,7 @@ import pcbnew  # noqa: E402
 import boardlib  # noqa: E402
 from boardlib import add_zone, rectangle  # noqa: E402
 
+TRIAL = "--trial" in sys.argv[1:]
 TILE_SECONDS = int(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--left-seconds=")), "3000"))
 REST_SECONDS = int(next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--rest-seconds=")), "5400"))
 STOP = next((a.split("=")[1] for a in sys.argv[1:] if a.startswith("--stop-after=")), "")
@@ -1014,6 +1016,9 @@ class Dual(chan.Layout):
             self.kinds_told = netkinds.apply(neg, [n for n in nets if n not in high and n not in local and n not in PLANES], protected=neg.protect)
         finally:
             netkinds.kind, netkinds.PAIRS = kind, pairs
+        if TRIAL:
+            neg.pack_limit = 0
+            neg.tidy_sweeps = 0
         return neg
 
     def negotiate(self, name, keep=None, extra_blocks=(), rounds=200, time_limit=3600):
@@ -1036,7 +1041,7 @@ class Dual(chan.Layout):
             if len(pieces) > 1 or (net in neg.planes and any(q not in neg._grounded for q in pieces)):
                 todo[net] = pieces
         began = time.time()
-        result = neg.run(todo, rounds=rounds, patience=30, time_limit=time_limit)
+        result = neg.run(todo, rounds=rounds, patience=22 if TRIAL else 30, time_limit=time_limit, pack=not TRIAL)
         print(f"  routing, {name}: {len(todo)} nets ({sum(n in neg.protect for n in todo)} protected), {result['rounds']} rounds, "
               f"{len(result['in_conflict'])} still in conflict, of which {len(result['clashing'])} left off, {result['no_path']} connections with no path, "
               f"{time.time() - began:.0f} s" + (": " + " ".join(sorted(result["clashing"])) if result["clashing"] else ""), flush=True)

@@ -321,6 +321,24 @@ for growth in (10.0, 1.0):
     tops.append(float(n.history.max()))
 report(tops[0] == negotiate.HISTORY_MAX == 1e4 and 0 < tops[1] <= 16,
        f"highest history after 8 rounds: {tops[0]:.0f} with a tenfold rise (by hand: the ceiling, 10000), {tops[1]:.0f} with a steady one (by hand: 16 at most)")
+
+# Exercise the ordering used for large plane fills against a complete rescan.
+# Empty initial tree, symmetric ties, new track through a nearer island and
+# overlapping layer coordinates. Equal distances keep the original pad order.
+dense = np.array([[0.,0.], [1.,0.], [-1.,0.], [9.,7.], [5.,7.]])
+best = np.full(len(dense), np.inf)
+left = list(range(len(dense)))
+seen = []
+correct = []
+for new in ([], [(0.,0.)], [(0.,0.), (9.,7.)], [(4.,7.)], [(4.,7.),(-1.,0.)]):
+    seen.extend(new)
+    part = np.array(new, float).reshape(-1,2)
+    got = negotiate.nearest_remaining(dense,best,left,part[:,0],part[:,1])
+    expected = min(left, key=lambda i:min((float(np.linalg.norm(dense[i]-q)) for q in seen), default=np.inf))
+    correct.append(got == expected)
+    left.remove(got)
+report(all(correct), "the order of all five nearest terminals agrees with a full search after each added piece")
+
 print(f"        search in {'C (astar.c)' if negotiate.FAST else 'Python'}; files in {work}")
 sys.stdout.flush()
 os._exit(0 if ok else 1)          # pcbnew can crash while Python shuts down
