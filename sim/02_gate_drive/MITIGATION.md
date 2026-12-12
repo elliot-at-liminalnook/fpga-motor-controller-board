@@ -42,3 +42,29 @@ impedance, common source and package inductance, driver handover to strong
 pull-down, gate charge variation with voltage, body diode recovery, avalanche,
 temperature feedback, actual component placement and repetitive pulse limits.
 A value just below breakdown is inadequate evidence of operating margin.
+
+## Revision R • 25 network cases
+
+The worst single-capacitor loop used here is M2B, 28.820 nH and 1.911 mΩ.
+Candidate numbers match the CSV and retained input decks. Pair energy
+combines the two separate ordinary-edge tests. It excludes heat in the
+added parts. The active time is measured from the discharge command.
+
+| Candidate | Change | Short peak | Pair energy | Last active |
+|---|---|---:|---:|---:|
+| 0 | as drawn | 111.12 V | 355 µJ | 919 ns |
+| 4 | 220 pF to drain, 10 Ω | 95.13 V | 722 µJ | 1088 ns |
+| 6 | 470 pF to drain, 10 Ω | 88.69 V | 1085 µJ | 1273 ns |
+| 9 | 4.7 nF to source, 1 Ω | 99.71 V | 436 µJ | 1445 ns |
+| 15 | 33 nF across switch, 2.2 Ω | 105.81 V | 273 µJ | 918 ns |
+| 18 | feedback clamp, 50 pF, high hot knee | 92.81 V | 447 µJ | 961 ns |
+| 21 | same clamp assumption at 200 pF | 132.53 V | 10760 µJ | 4544 ns |
+
+No network selected. Cases 3, 19 and 23 also failed the 0.2 V numerical
+agreement test. At 200 pF, the clamp model can still have the gate above
+the threshold screen at the end of the time window. Its apparent last
+active time is censored. The 50 pF results depend on an unverified, very
+different device response. The ordinary edge energies rule out treating
+the lower-voltage gate-capacitance results as a free improvement. Repeat
+the coupled short, energy, gate-drive and heat studies before changing
+anything on the schematic.
