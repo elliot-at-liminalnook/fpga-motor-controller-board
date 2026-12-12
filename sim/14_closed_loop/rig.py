@@ -17,6 +17,12 @@ BUILD = HERE / "build"
 sys.path.insert(0, str(ROOT / "fpga" / "can"))
 import canfd_ref  # noqa: E402
 
+def workers(limit):
+    """Respect CPU affinity and an explicit smaller job budget."""
+    cpus = len(os.sched_getaffinity(0)) if hasattr(os, 'sched_getaffinity') else os.cpu_count() or 1
+    return max(1, min(limit, cpus, int(os.environ.get('PYTHON_CPU_COUNT', cpus))))
+
+
 CLK = 36e6
 HALF = 900
 T_PWM = 2 * HALF / CLK

@@ -188,7 +188,7 @@ print("1. Build and run the six component characterization cases")
 print("ENVELOPE_FIXTURE removes speed intervention in the original ungoverned cases. Production ceiling tests follow separately.")
 print("Burst cases assume the board has already cooled for 58 s. TRIP_FIXTURE cases inject a failed software clamp in a Verilator-only copy.")
 rig.build(trip_fixture=True)
-with ThreadPoolExecutor(6) as pool:
+with ThreadPoolExecutor(rig.workers(6)) as pool:
     jobs = [pool.submit(ladder), pool.submit(speed, "limits_full", 50.4, 0.05), pool.submit(speed, "limits_low", 36.0, 0.10), pool.submit(features), pool.submit(stops),
             pool.submit(audit)]
     (lad, lad_sum, lad_ev), full, low, feat, stp, aud = [j.result() for j in jobs]

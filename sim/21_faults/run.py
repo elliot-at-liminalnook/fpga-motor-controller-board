@@ -152,7 +152,7 @@ rig.build()
 if os.environ.get("FAULTS_REUSE"):
     rig.Scenario.run = lambda self, name: rig.load(name)
 order = sorted(sc.RUNS, key=lambda n: n not in ("heartbeat", "enc_drift", "trip_batt", "stop", "watchdog"))      # the longest first
-with ThreadPoolExecutor(16) as pool:
+with ThreadPoolExecutor(rig.workers(16)) as pool:
     jobs = {n: pool.submit(sc.RUNS[n]) for n in order}
     run = {n: j.result() for n, j in jobs.items()}
 report(all(r[0][1]["acks"] == r[0][1]["frames"] for r in run.values()) and all(r[0][1]["shoot_through_clocks"] == 0 for r in run.values()),

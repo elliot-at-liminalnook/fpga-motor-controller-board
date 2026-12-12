@@ -70,11 +70,11 @@ def scenario(pair):
 
 
 print("Lesson 16: the board finds out what motor is connected, then controls it")
-print("1. Build, and run the five motors (one to a board, five boards at once; about six minutes)")
+print("1. Build, and run the five motors (one motor per simulated board)")
 rig.build()
 # One motor to a board: the board finds out one motor at a time. Two of the five are on channel 2.
 groups = [[(1, MOTORS[0])], [(2, MOTORS[1])], [(1, MOTORS[2])], [(2, MOTORS[3])], [(1, MOTORS[4])]]
-with ThreadPoolExecutor(5) as pool:
+with ThreadPoolExecutor(rig.workers(5)) as pool:
     results = list(pool.map(lambda g: scenario(g[1]).run(f"identify{g[0]}"), enumerate(groups)))
 
 n = 1

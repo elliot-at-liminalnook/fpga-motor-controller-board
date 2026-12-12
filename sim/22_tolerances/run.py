@@ -587,7 +587,7 @@ def run_or_load(key):
     return rig.load(name) if REUSE or (MISSING and (rig.BUILD / f"{name}.summary").exists()) else scenario.run(name)
 
 
-with ThreadPoolExecutor(min(14, os.cpu_count() or 1)) as pool:
+with ThreadPoolExecutor(rig.workers(14)) as pool:
     done = dict(zip(order, pool.map(run_or_load, order)))
 note(f"({time.time() - t_start:.0f} s so far)")
 
