@@ -1,11 +1,10 @@
 #!/usr/bin/env python3
-"""Lesson 04 again, for the two-channel board: there is NO brake resistor. Where does braking energy go, and is it safe?
+"""Loss of both external brake loads. How far can the bus rise?
 
-The lesson's own claim (README.md): "braking energy comes back into the bus. If nothing takes it, the bus passes its
-voltage limit within milliseconds. A brake resistor burns the power that comes back." The two-channel board has no
-brake resistor: the owner cut it (board/features.md, "the board is cut down", row 5: "a battery takes it, a bench
-supply does not. The over-voltage trip stays"). So this script asks what the lesson asks, of the board as drawn:
-
+Rev A adds two automatic switches and two external resistors. Lesson 25
+checks normal operation and a single failure. Here both leads are open.
+The rest of the board, including the two local bypass capacitors, remains.
+This also models an unfitted harness. Never operate in this condition.
   A  with the battery joined: how much current comes back, and how far does it lift the bus?
   B  with nothing to take it (the battery's own protection has opened, the fuse has gone, the plug is out, or the
      supply is a bench supply that can only push current out): how fast does the bus rise, when does the over-voltage
@@ -352,10 +351,12 @@ def tail(d, name, span=0.3e-3):
 
 
 # ---------------------------------------------------------------- the report
-print("Lesson 04 on the two-channel board: no brake resistor. Where does braking energy go?")
+print("Lesson 04 on the two-channel board: both external brake loads open. Where does braking energy go?")
 print(f"\nPart 0: what circuit.py draws ({len(PARTS)} parts)")
-report(not BRAKE_PARTS, "no brake resistor, no switch for one and no connector for one is drawn: features.md's cut, row 5"
-       if not BRAKE_PARTS else f"brake parts ARE drawn ({len(BRAKE_PARTS)}): this lesson is about a board without them, and needs rewriting")
+ports = {p[3]:p[5]["1"] for p in BRAKE_PARTS if p[7].startswith("brake resistor ")}
+report(ports == {"BRAKE A +":"VBUS", "BRAKE A -":"DUMP_SW_A", "BRAKE B +":"VBUS", "BRAKE B -":"DUMP_SW_B"}
+       and all(any(p[7] == f"brake {b} switch" and p[5]["2"]==f"DUMP_SW_{b}" for p in BRAKE_PARTS) for b in "AB"),
+       "two brake ports and switches present. Fault injection disconnects both external resistors, see lesson 25 for intact loads")
 report(N_BULK == 12 and len(TVS) == 1 and len(OV_WATCHES) == N_CH and all(OV[ch]["net"] == f"M{ch}_OV_SENSE" for ch in circuit.CHANNELS),
        f"on the bus: {N_BULK} bulk capacitors, {C_BUS * 1e6:.0f} uF together, rated 80 V; {N_FET} MOSFETs rated {V_FET:.0f} V; one surge diode (SMBJ58A); "
        f"{len(OV_WATCHES)} over-voltage comparators, one in each channel, alike, each on a divider of its own ({', '.join(OV[ch]['net'] for ch in circuit.CHANNELS if OV[ch])}) "
@@ -395,7 +396,7 @@ report(abs(i_sim / i_hand - 1) < TOL_I and abs(v_sim - v_hand) < TOL_V,
 TRIP_LEAST = level(OV[1], -1)
 report(v_sim < TRIP_LEAST and d["trips"] == [None] * N_CH and v_sim < V_WORK,
        f"that is {TRIP - v_sim:.1f} V under the trip ({TRIP:.1f} V), {TRIP_LEAST - v_sim:.1f} V under its lowest level ({TRIP_LEAST:.1f} V), and no trip came: "
-       f"with this battery the board is safe without a brake resistor")
+       f"this model with an accepting battery stays below the trip level even with both loads open")
 r_trip = (TRIP - V_FULL) / (W_WORST / TRIP)
 r_one = (TRIP - V_FULL) / (returned_watts(I_HELD, RPM_TOP) / TRIP)
 note(f"by hand only: the trip is reached when the battery and lead have more than ({TRIP:.1f} - {V_FULL}) V / {W_WORST / TRIP:.0f} A = {r_trip:.3f} ohm "
@@ -502,7 +503,7 @@ ax1.plot(d["t"] * 1e3, d["v(bus)"], c="gray", ls="--", lw=0.9, label=f"worst cas
 for level, name in ((TRIP, "trip, as drawn"), (TRIP_MOST, "trip, highest"), (V_WORK, "75 V: driver's recommended maximum"), (V_ABS, "80 V: driver's absolute maximum, capacitors' rating")):
     ax1.axhline(level, c="gray", lw=0.6, ls=":")
     ax1.text(2.98, level + 0.25, name, fontsize=7, ha="right")
-ax1.set(xlabel="time (ms)", ylabel="bus voltage (V)", xlim=(0, 3), ylim=(V_FULL - 2, V_ABS + 4), title="Braking with no brake resistor: the bus with nothing to take the current, and with a battery")
+ax1.set(xlabel="time (ms)", ylabel="bus voltage (V)", xlim=(0, 3), ylim=(V_FULL - 2, V_ABS + 4), title="Both brake loads open: the bus with nothing to take the current, and with a battery")
 ax1.legend(loc="lower right", fontsize="x-small")
 d = RUN["tvs_early"]
 ax2.plot(d["t"] * 1e3, d["v(bus)"], c="tab:red", label="bus voltage (V)")

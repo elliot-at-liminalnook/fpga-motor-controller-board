@@ -5,10 +5,10 @@ Lesson 13 (run.py, README.md) was written for the single-channel board. Its clai
 above the last, keep the bus (the board's supply) under the 80 V its parts are rated for: the brake resistor's switch
 (57.4 V), a hardware over-voltage trip (60.3 V) and the surge diode (from 64.4 V).
 
-THE TWO-CHANNEL BOARD HAS NO BRAKE RESISTOR (board/features.md, "the board is cut down", row 5: the owner's decision;
-"the over-voltage trip stays"). So the ladder has two rungs, and the question becomes: when a motor is braking and the
-battery stops taking the current (its own protection opens, the fuse opens, the plug or the switch on the lead is
-opened), where does the braking energy go, and do the 80 V parts survive?
+Both brake loads disconnected, for comparison with the automatic clamps
+in lesson 25. Only the trip and surge diode remain effective. A supply
+that rejects charge, a disconnect or a blown fuse removes the battery
+as well. What absorbs the stored energy in this fault?
 
 Three things are different from the old board, and each makes it harder:
   1. two motors can brake at once into one bus, and each may carry 76 A (sim/15_limits) where the old lesson took 30 A
@@ -370,13 +370,15 @@ if tvs is None:
     sys.exit(1)
 note(f"from circuit.py: {N_BULK} bulk capacitors, {C_BUS * 1e6:.0f} uF (and {C_CER * 1e6:.1f} uF of ceramics, left out); each channel's trip watches net "
      f"{SENSED}: {R_UP / 1e3:.1f} k over {R_LO / 1e3:.1f} k with {C_FILT * 1e9:g} nF; level {REF_UP / 1e3:.0f} k over {REF_LO / 1e3:.1f} k from the 3.3 V rail; "
-     f"surge diode {TVS[0]['value']}; fuse {FUSE[0]['value'] if FUSE else 'none'}. Before the audit it watched {BEFORE['net']}, the converter's divider, with {C_BEFORE * 1e9:g} nF")
+     f"surge diode {TVS[0]['value']}; external fuse {circuit.ENTRY['fuse_part']}. Before the audit it watched {BEFORE['net']}, the converter's divider, with {C_BEFORE * 1e9:g} nF")
 
 # ---- 1. what is on this board, and the order of the rungs when nothing moves
 same = [{k: v for k, v in TRIPS[ch].items() if k != "net"} for ch in circuit.CHANNELS]
-report(not BRAKE_PARTS and len(TVS) == 1 and all(s == same[0] for s in same) and all("VBUS" in d["nets"].values() for d in DRIVERS) and FETS == {"IPB027N10N5"},
-       f"what the lesson is about on this board: NO brake resistor and no switch for one ({len(BRAKE_PARTS)} parts); an over-voltage comparator on each channel, "
-       f"both with the same values; one surge diode; both gate drivers' VM pins on the bus (80 V absolute maximum, DRV p10). The ladder has two rungs, not three")
+loads = {p["value"]:p["nets"]["1"] for p in BRAKE_PARTS}
+report(loads == {"BRAKE A +":"VBUS", "BRAKE A -":"DUMP_SW_A", "BRAKE B +":"VBUS", "BRAKE B -":"DUMP_SW_B"}
+       and not FUSE and len(TVS) == 1 and all(s == same[0] for s in same) and all("VBUS" in d["nets"].values() for d in DRIVERS) and FETS == {"IPB027N10N5"},
+       f"fault injection at all {len(BRAKE_PARTS)} brake terminals (both loads disconnected, see lesson 25 for active brakes), an over-voltage comparator on each channel, "
+       f"both with the same values; one surge diode; both gate drivers' VM pins on the bus (80 V absolute maximum, DRV p10). Only the trip and TVS remain in this fault")
 hand_tau = TAU
 p_15 = braking_power(I_15, RPM_TOP)
 p_most = 2 * braking_power(I_HELD, RPM_TOP)

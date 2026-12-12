@@ -1840,3 +1840,16 @@ Gate resistance, filter, feedback, electronic delay, sensing noise and cable
 bounds are design choices. The output low at tiny comparator overdrive, hot
 switching, gate-drive rail during a brownout and turn-off spikes require bench
 verification. No manufacturer specifies a worst-case trip time for this network.
+
+## Dual Rev A · Gate discharge and inactive buck · 2026-12-12
+
+| Device and connections | Source | Reading and design consequence |
+|---|---|---|
+| DRV8353RS, both motors, 43 VIN, 44 VCC, 47 RT/SD | [TI SLVSDY6A](https://www.ti.com/lit/ds/symlink/drv8353.pdf) pp8–11, 17, 21, 48 | Buck die allows a separate supply. Use +12 V (operating range 6–95 V) and keep the VM-rated ceramic bypass, VCC capacitor and grounded RT/SD. A 43–44 solder bridge previously put VBUS on a 14 V maximum pin. Shutdown current at the stated 48 V test is 176 µA maximum. 250 µA at 12 V is a design allowance to measure. |
+| Same drivers, GHx to SHx and GLx to SPx | TI pp11–14, 36, 53, 70 | 150 kΩ internal discharge in sleep. Gate supply current limit used here 25 mA per supply. Use gate swings 12 and 12.5 V as stress inputs from the VM = 15 V table. Equations 26–27 for losses. Confirm gate voltage and heat at the actual VM. |
+| IPB027N10N5 bridge switches, pin 1 to 3 | Infineon ipb027n10n5.pdf p4 | Up to 100 nA gate leakage at 20 V with VDS zero. Ciss 7920 pF typical, 10300 pF maximum at the specified test point. These are model inputs, no bound for a moving drain. Add 100 kΩ ±1% locally. Value and 1 V discharge test criterion are design decisions. |
+
+The solder short still violates normal operation. Protect +12 V and inspect
+the assembly. [Gate fault checks](../sim/26_gate_faults/run.py) test the
+wiring and charge on an isolated lead. [Power-on checks](../sim/12_power_on/dual.py)
+test the voltage rise when the gate driver is still asleep.

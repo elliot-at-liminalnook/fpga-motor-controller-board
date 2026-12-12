@@ -17,3 +17,13 @@ No track or via ends on U1/U22 pads 5, 6, 11, 14, 21 -- but at this moment no ga
 the board's signal routing is absent, so "joined by fill only" describes a partly built board. The structural point holds anyway:
 GND and VBUS are in layout.py's PLANES, so the router drops them into the plane at the pad.
 Earlier reviews (audit, footprints, lessons-dual 2026-12-10): no finding on SPx/VDRAIN routing (audit 15 is the VDRAIN slew rate, a different point).
+
+## Dual Rev A changes · 2026-12-12
+
+Both chips use VIN pin 43 on +12 V with CIN to GND. VCC pin 44 still has
+only its capacitor and RT/SD pin 47 stays grounded. Pins 5 and 6 retain
+the battery supply. The cost of protecting the adjacent low-voltage pin
+is another 0.5 mA budgeted on +12 V and two new supply routes. Each
+GH and GL output now has a 100 kΩ resistor on the switch side to the
+corresponding source. See [source table](../../datasheet-log.md#dual-rev-a--gate-discharge-and-inactive-buck--2026-12-12).
+The measurements above describe the earlier placement only.

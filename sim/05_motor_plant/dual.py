@@ -115,7 +115,7 @@ def board(n):
         "trip_mid": value_of(one("trip thresholds, middle")),
         "trip_bot": value_of(one("trip thresholds, bottom")),
         "fet": one("high side A"),
-        "fets": sum(1 for p in parts if p[2] == "Transistor_FET:Q_NMOS_GDS"),
+        "fets": sum(1 for p in parts if p[2] == "Transistor_FET:Q_NMOS_GDS" and p[0].startswith("power")),
         "bulk": sum(1 for p in parts if "bulk capacitor" in p[7]),
         "bulk_each": value_of(one("bulk capacitor 1,")),
     }

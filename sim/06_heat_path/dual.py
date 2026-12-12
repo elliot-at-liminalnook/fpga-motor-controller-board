@@ -131,7 +131,7 @@ print("Lesson 06 for the two-channel board: the MOSFETs' heat path at this board
 print("0. What the board is, read from its files")
 import circuit  # noqa: E402     (board/dual/circuit.py)
 
-fets = [(ref, note_) for _, ref, _, value, _, _, _, note_ in circuit.PARTS if value == FET]
+fets = [(ref, note_) for group, ref, _, value, _, _, _, note_ in circuit.PARTS if value == FET and group.startswith("power")]
 other = [value for group, _, lib, value, _, _, _, _ in circuit.PARTS if group.startswith("power") and lib == "Transistor_FET:Q_NMOS_GDS" and value != FET]
 report(len(fets) == 12 and not other, f"circuit.py: {len(fets)} MOSFETs of type {FET} in the two power stages, {len(other)} of any other type (the datasheet figures above are this type's)")
 shunts = [value for _, _, _, value, _, _, _, note_ in circuit.PARTS if note_.startswith("shunt ")]

@@ -174,7 +174,7 @@ def channel(n):
     # ITS ENABLE is the channel's own net, M<n>_EN, with its own pull-down. What drives it (the board's one enable, this
     # channel's trip, the watchdog) is the enable chain's block, not drawn yet.
     drv = {
-        "GND": "GND", "AGND": "GND", "DGND": "GND", "PAD": "GND", "VM": "VBUS", "VDRAIN": "VBUS", "VIN": "VBUS",
+        "GND": "GND", "AGND": "GND", "DGND": "GND", "PAD": "GND", "VM": "VBUS", "VDRAIN": "VBUS", "VIN": "+12V",
         "VGLS": m("VGLS"), "CPL": m("CPL"), "CPH": m("CPH"), "VCP": m("VCP"), "DVDD": m("DVDD"), "VREF": "+3V3",
         "nFAULT": m("nFAULT"), "SDO": m("MISO"), "SDI": m("MOSI"), "SCLK": m("SCLK"), "nSCS": m("CS_DRV"), "ENABLE": m("EN"),
         "SW": None, "VCC": m("BUCK_VCC"), "BST": None, "RCL": "GND", "RT/SD": "GND", "FB": "GND",
@@ -196,7 +196,9 @@ def channel(n):
     R(driver, "10k", "+3V3", m("nFAULT"), note="pull-up, open-drain output")
     R(driver, "4.7k", "+3V3", m("MISO"), note="pull-up, the driver's data output is open-drain")
     R(driver, "10k", m("EN"), "GND", note="pull-down: off unless told otherwise")
-    C(driver, "2.2u 100V X7R", "VBUS", "GND", FP["C1210"], note="CIN")
+    # Bias the unused buck from +12V. A pin 43-44 solder bridge would
+    # otherwise put battery voltage on VCC, rated to 14 V. RT/SD stays low.
+    C(driver, "2.2u 100V X7R", "+12V", "GND", FP["C1210"], note="CIN")
     C(driver, "470n 16V X7R", m("BUCK_VCC"), "GND", note="CVCC")
     # WHILE THE MODULE IS LOADING, BLANK OR UNPLUGGED: the commands low, the chip selects high (not selected).
     # THE PULL-DOWNS ARE 1.5 kohm SINCE 2026-12-10 (they were 4.7 kohm, and 10 kohm on the trip reset and the watchdog's
@@ -763,10 +765,10 @@ LOADS = {       # (what, how many, mA each, where the figure comes from). check.
              ("pull-downs held high by the FPGA's pins", 17, round(3.3 / float(PULL_DOWN.rstrip("k")), 2), f"Ohm's law, 3.3 V / {PULL_DOWN}ohm"), ("the module's I/O banks besides", 1, 50.0, "ALLOWANCE")],
     # 4 mA for the driver and 0.8 mA comparator. 2 x 12.6/4.65k = 5.42 mA, bias plus enable <2 mA,
     # both gates' 10k pull-downs <2.6 mA. Two gates at 200 nC each, 25 kHz = 10 mA. Round up to 26.
-    "+12V": [("brake control and gate charge", 1, 26., "BRAKING.md, including 25 kHz allowance")],
+    "+12V": [("disabled buck, VIN", 2, .25, "DRV p17 176 uA at 48 V, 250 uA allowance at 12 V"), ("brake control and gate charge", 1, 26., "BRAKING.md, including 25 kHz allowance")],
     "+5V": [("TPS2553", 2, 610.0, "TPS2553 p16 eq. 1"), ("the module", 1, 200.0, "ALLOWANCE")],
 }
-BY_HAND = {"+3V3": 180, "+5V": 1560, "+12V": 791}       # mA, the sums in the comment above; check.py part 5 adds LOADS up again
+BY_HAND = {"+3V3": 180, "+5V": 1560, "+12V": 791.5}       # mA, the sums in the comment above; check.py part 5 adds LOADS up again
 EFFICIENCY = 0.85       # allowance
 RATED = {"+3V3": 2000.0, "+5V": 3000.0, "+12V": 1000.0}       # mA: BK3 p1, BK5 p3, BK12 p1
 PEAK_LIMIT_12V = 1250.0       # mA, the 12 V regulator's peak limit at least (BK12 p6)
@@ -1284,6 +1286,15 @@ for _b in "AB":
     R("brake","4.7k","+12V",_out,note=f"brake {_b} pull up")
     R("brake","4.7",_drv,_gate,FP["R1206"],note=f"brake {_b} gate series")
     R("brake","10k",_gate,"GND",note=f"brake {_b} gate pull down")
+
+# H2. A broken trace to the driver must still leave each gate with
+# a discharge path on the switch side. Keep the original reference numbers.
+for _n in CHANNELS:
+    for _phase in PHASES:
+        for _kind,_wire,_return in (("high","GH",f"M{_n}_PH_{_phase}"), ("low","GL","GND")):
+            R(f"power{_n}","100k",f"M{_n}_{_wire}_{_phase}",_return,
+              note=f"gate discharge {_kind} {_phase}, motor {_n}")
+
 
 def trip_level(channel_=1, rail=3.3):
     """The bus voltage at which channel_'s over-voltage comparator switches, from the resistors drawn, at a given rail."""

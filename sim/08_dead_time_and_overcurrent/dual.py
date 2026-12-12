@@ -79,7 +79,7 @@ def number(text):
 # ================================================================= what the board is, read from its own files
 print("The board as drawn and as coded (read now from board/dual/circuit.py and fpga/dual)")
 PARTS = circuit.PARTS  # (group, ref, lib_id, value, footprint, {pin number: net}, datasheet, note)
-fets = [p for p in PARTS if p[2] == "Transistor_FET:Q_NMOS_GDS"]
+fets = [p for p in PARTS if p[2] == "Transistor_FET:Q_NMOS_GDS" and p[0].startswith("power")]
 drvs = [p for p in PARTS if p[3].startswith("DRV8353RS")]
 shunts = [p for p in PARTS if p[2] == "channel:Shunt_Kelvin"]
 amps = [p for p in PARTS if p[2] == "channel:INA240"]

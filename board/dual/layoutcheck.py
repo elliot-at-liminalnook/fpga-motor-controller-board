@@ -305,6 +305,17 @@ same_way = float(numpy.dot((at(j2, "59") - at(j2, "1")) / numpy.linalg.norm(at(j
 report(abs(float(numpy.dot(d, along))) < 0.01 and abs(float(numpy.dot(d, odd)) - L.SOCKET_APART) < 0.01 and same_way > 0.99999,
        f"J2's centre is {float(numpy.dot(d, along)):+.3f} mm along and {float(numpy.dot(d, odd)):+.3f} mm across from J1's, on the side of J1's odd row, and turned the same way "
        f"(asked: 0 and +{L.SOCKET_APART}, within 0.01 mm; circuit.py's constraint, which check.py part 11 holds against Sipeed's own file)")
+# With the pads on integer tenths, the old socket placement joined a
+# 0.20 mm stub to a 0.15 mm trace 0.05 mm off its axis. KiCad found
+# 0.1759 mm of clearance to the neighbouring track (JTAG_TDO/TMS).
+# Cell centres lie at odd half-tenths. This is a placement constraint.
+def escape_rows(ys):
+    return len(ys)==120 and all(abs(y - (.05 + round((y-.05)*10)/10)) < 1e-5 for y in ys)
+
+
+rows = [at(j, str(i))[1] for j in (j1,j2) for i in range(1,61)]
+report(escape_rows(rows) and not escape_rows([y-.05 for y in rows]),
+       "120 pad rows aligned to the track grid, half-cell socket shift rejected")
 circles = [(mm(s.GetCenter().x), mm(s.GetCenter().y), mm(s.GetRadius())) for s in board.GetDrawings()
            if s.GetClass() == "PCB_SHAPE" and s.GetShape() == pcbnew.SHAPE_T_CIRCLE and s.GetLayer() == pcbnew.Edge_Cuts]
 wanted = [tuple(c + sign * L.MODULE_HOLE_ALONG * along) for c in (c1, c2) for sign in (-1, 1)]
@@ -413,6 +424,45 @@ print("        of board surface is good for (no standard was read), and the conn
 
 # ------------------------------------------------------------------------------------------------ 6. driver capacitors
 print("6. The gate drivers' capacitors (TI SLVSDY6A p67 tables 21 and 22 name them; p78 asks 'as near to the pin as possible' and gives no figure)")
+# Require dedicated front tracks from each discharge resistor to the
+# switch itself. Check the two actual pad centres, ignoring plane pours
+# and signal routes, so an independent route back to the driver cannot
+# stand in for the local connection.
+def local_links():
+    paths = {}
+    for t in board.GetTracks():
+        if t.GetClass() != "PCB_TRACK" or t.GetLayer()!=pcbnew.F_Cu or t.GetWidth()!=pcbnew.FromMM(.25):
+            continue
+        a,b = ((v.x,v.y) for v in (t.GetStart(),t.GetEnd()))
+        links=paths.setdefault(t.GetNetname(),set())
+        links.add((a,b))
+        links.add((b,a))
+    return paths
+
+
+def local_reach(paths, r, rpin, q, qpin):
+    pr,pq = [next(p for p in fp.Pads() if p.GetNumber()==pin) for fp,pin in [(r,rpin),(q,qpin)]]
+    if pr.GetNetname()!=pq.GetNetname():
+        return False
+    a,b = ((v.x,v.y) for v in (pr.GetPosition(),pq.GetPosition()))
+    links=paths.get(pr.GetNetname(),set())
+    # Two short legs with a corner. The low-side source is the
+    # longest at 7.62 mm from pad centre to pad centre via its corner.
+    return any((c,b) in links and math.dist(a,c)+math.dist(c,b)<=pcbnew.FromMM(8.)
+               for start,c in links if start==a)
+
+
+paths = local_links()
+for n in (1,2):
+    for kind in ("high","low"):
+        discharge_checks = []
+        for phase in "ABC":
+            r = fp_of(REF[(f"power{n}",f"gate discharge {kind} {phase}, motor {n}")])
+            q = fp_of(REF[(f"power{n}",f"{kind} side {phase}, motor {n}")])
+            for a,b in (("1","1"),("2","3")):
+                discharge_checks.append(local_reach(paths,r,a,q,b) and not local_reach({},r,a,q,b))
+        report(all(discharge_checks), f"motor {n}, {kind} side, {sum(discharge_checks)}/6 direct gate and source links, open tracks rejected")
+
 names = {}
 for row in csv.reader(line for line in open(L.CHANNEL / "pins" / "DRV8353RS.csv") if not line.startswith("#")):
     names.setdefault(row[1], []).append(row[0])

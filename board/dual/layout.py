@@ -120,20 +120,20 @@ W, H = LEFT + 2 * TILE_W + SEAM + RIGHT, 146.0
 COLUMN_U = {"A": 6.5, "B": 18.5, "C": 30.5}          # one half-bridge per column, as on the channel board (12 mm apart)
 # Down each column (see ../channel/layout.py for the reasoning; the figures are that board's):
 Y_MOTOR, Y_AMP, Y_SHUNT, Y_LOW = chan.Y_MOTOR, chan.Y_AMP, chan.Y_SHUNT, chan.Y_LOW
-Y_HIGH, Y_CAP = chan.Y_HIGH, chan.Y_CAP
+Y_HIGH, Y_CAP = chan.Y_HIGH + 2.1, chan.Y_CAP + 2.1   # 100k at the high-side leads
 TAB_FAR, LEAD_FAR = chan.TAB_FAR, chan.LEAD_FAR
 ISLAND_HALF, CORRIDOR, BULGE_Y, ISLAND_BULGE = chan.ISLAND_HALF, chan.CORRIDOR, chan.BULGE_Y, chan.ISLAND_BULGE
 SOURCE_VIAS, PH_VIAS, MOT_VIAS = chan.SOURCE_VIAS, chan.PH_VIAS, chan.MOT_VIAS
-BAND = (Y_HIGH - 0.8, 67.3)         # the battery band on the front, y from, to: over the high-side tabs, the small bus
+BAND = (chan.Y_HIGH - 0.8, 67.3)         # the battery band on the front, y from, to: over the high-side tabs, the small bus
 #                                     capacitors and the bulk capacitors' + pads
-Y_BULK = 70.3                       # the six bulk capacitors of a tile, in one row under the band, + pad up
+Y_BULK = 72.2                       # the six bulk capacitors of a tile, in one row under the band, + pad up
 BULK_U = [6.45 + 10.9 * i for i in range(6)]
 VBUS_PLANE_BOTTOM = 78.5            # the battery plane (In2) reaches this far down: under the bulk capacitors
 DRIVER_U, DRIVER_V = 51.5, 34.0     # the gate driver: 21 mm right of column C, level with the gate leads, as on the channel board
 LOGIC_TOP = 88.0                    # a tile's logic starts here
 # The seam. s is a place across it, from its left edge.
 BATT_P, BATT_N = (9.0, 9.0), (27.0, 9.0)       # M5 terminals, relative to SEAM_X
-MODULE = (SEAM_X + SEAM / 2, 105.0)                       # the module's middle
+MODULE = (SEAM_X + SEAM / 2, 105.05)                       # the module's middle
 MODULE_SIZE = (17.78, 22.86)                         # across, along, as turned (Sipeed's dimension drawing: 22.86 x 17.78)
 SOCKET_APART = 13.97                                 # J1's centre to J2's (Sipeed's own footprint file; circuit.py, "WHERE THE TWO SOCKETS GO")
 MODULE_HOLE_ALONG = 9.525                            # each of the module's four holes, from a socket's centre along its length
@@ -496,6 +496,8 @@ class Dual(chan.Layout):
                 self.put_with(ref, x - 2.6 + 5.2 * i, Y_CAP, "GND", "bottom", (90, 270))
             self.put_with(r(power, f"high side {p}, motor {n}"), x, Y_HIGH, "VBUS", "bottom", (90, 270))
             self.put_with(r(power, f"low side {p}, motor {n}"), x, Y_LOW, m(f"PH_{p}"), "bottom", (90, 270))
+            for kind,offset,y in (("high", 0., 42.5), ("low", 1.65, 23.05)):
+                self.put(r(power,f"gate discharge {kind} {p}, motor {n}"), x+offset, y, 180)
             self.put_with(r(power, f"shunt {p}, motor {n}"), x, Y_SHUNT, m(f"PH_{p}"), "bottom", (90, 270))
             self.put(r(power, f"motor {n} wire {p}"), x, Y_MOTOR - 0.9)    # (0.9 mm nearer the edge since 2026-12-10: the pad is now a 6 mm2 wire's, 7 mm across, and reached the amplifier's courtyard)
             amp = r(sense, f"current amplifier {p}, motor {n}")
@@ -514,15 +516,15 @@ class Dual(chan.Layout):
         # Two independent taps on the edge of the inner bus plane. R34.2 used to be
         # boxed between the B and C shunts. Now both low sides exit toward logic.
         for g, name, u in [(sense, "bus voltage", 26.0), (trip, "over-voltage", 46.0)]:
-            self.put(r(g, name + " divider, upper 1"), x0 + u, 79.4, 270)
-            self.put(r(g, name + " divider, upper 2"), x0 + u, 83.1, 270)
+            self.put(r(g, name + " divider, upper 1"), x0 + u, 81.4, 270)
+            self.put(r(g, name + " divider, upper 2"), x0 + u, 85.1, 270)
         # Place and wire these together. The check measures actual track length.
         dx, dy = x0 + DRIVER_U, DRIVER_V
         drv = r(driver, f"gate driver, motor {n}")
         self.put(drv, dx, dy, 0)
         for name, (ox, oy, angle) in {
             "CVGLS": (-5.655, -5.25, 180), "CSW, charge pump": (-5.30, -2.38, 90),
-            "CVM1": (-7.35, -1.55, 90), "CVCP": (-5.968, 1.755, 90),
+            "CVM1": (-7.28, -1.55, 90), "CVCP": (-5.968, 1.755, 90),
             "CVM2": (-11.8, -3.5, 0), "CDVDD": (2.65, -7.3, 90),
             "CVCC": (-2.35, -5.7, 90), "CIN": (0.15, -8.0, 90),
             "CVREF": (5.0, 3.025, 270),
@@ -782,6 +784,8 @@ class Dual(chan.Layout):
         us = sorted(COLUMN_U.values())
         # the heat island on the back under the three high-side tabs, one piece, on the battery's +
         add_zone(b, "VBUS", ["B.Cu"], rectangle(x0 + us[0] - ISLAND_HALF - 0.9, CORRIDOR[1], x0 + us[-1] + ISLAND_HALF + 0.9, BAND[1]), priority=2, clearance=HV_GAP)
+        # Extend only under the shifted bulk positive terminals. Keep the centre clear.
+        add_zone(b, "VBUS", ["F.Cu"], rectangle(x0 + 0.6, BAND[1] - .6, x0 + 67., Y_BULK - 3.), priority=3, clearance=HV_GAP)
         # ground on the front under the bulk capacitors' - pads, the tile's whole width
         add_zone(b, "GND", ["F.Cu"], rectangle(x0 + 0.6, Y_BULK + 2.6, x0 + 67.0, Y_BULK + 6.9), priority=2)
         for i in range(circuit.BULK_CAPS):
@@ -806,6 +810,16 @@ class Dual(chan.Layout):
             add_zone(b, m(f"MOT_{p}"), ["B.Cu"], rectangle(x - 3.6, Y_MOTOR - 2.0, x + 3.6, Y_SHUNT - 1.5), priority=2, clearance=HV_GAP)
             for kind in ("high", "low"):
                 self.thermal_vias_filled(self.r(f"power{n}", f"{kind} side {p}, motor {n}"))
+            # Tie the pull-downs to the actual gate and source lands
+            # before allowing the router to touch those gate nets.
+            for kind in ("high","low"):
+                q=self.r(f"power{n}",f"{kind} side {p}, motor {n}")
+                r=self.r(f"power{n}",f"gate discharge {kind} {p}, motor {n}")
+                for a,bpin in (("1","1"),("2","3")):
+                    x1,y1=self.pad_xy(r,a)
+                    x2,y2=self.pad_xy(q,bpin)
+                    path=[(x1,y1),(x2,y1),(x2,y2)] if a=="2" else [(x1,y1),(x2,y1+abs(x1-x2)),(x2,y2)]
+                    self.track(self.parts[r]["pads"][a],path,.25)
             self.via_grid("GND", x, [(SOURCE_VIAS[0], y) for y in SOURCE_VIAS[1]])
             self.via_grid(m(f"PH_{p}"), x, PH_VIAS)
             self.via_grid(m(f"MOT_{p}"), x, MOT_VIAS)
@@ -944,7 +958,7 @@ class Dual(chan.Layout):
         for g, name, u in [(f"sense{n}", "bus voltage", 26.0), (f"trip{n}", "over-voltage", 46.0)]:
             a = self.r(g, name + " divider, upper 1")
             b = self.r(g, name + " divider, upper 2")
-            connect(a, 1, u - DRIVER_U, 77.25 - DRIVER_V)
+            connect(a, 1, u + 0.5 - DRIVER_U, 78.25 - DRIVER_V)
             self.track(self.parts[a]["pads"]["2"], [self.pad_xy(a, "2"), self.pad_xy(b, "1")])
 
     def sense_pairs(self):

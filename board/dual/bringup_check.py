@@ -298,16 +298,17 @@ def chain(kind, group):
 
 
 BUS_CHAINS = [c for n in CH for c in (chain("bus voltage divider", f"sense{n}"), chain("over-voltage divider", f"trip{n}")) if c]
+BUS_CHAINS += [chain(f"brake {b} divider", "brake") for b in "AB"]
 R_BLEED_HAND = 1 / sum(1 / sum(value_of(p["value"]) for p in c) for c in BUS_CHAINS)
 R_BLEED = r_between("VBUS", "GND")
 report(abs(R_BLEED - R_BLEED_HAND) <= 0.001 * R_BLEED_HAND,
-       f"the only resistors from the bus to ground are the dividers: {R_BLEED / 1e3:.2f} kohm by the solver, {R_BLEED_HAND / 1e3:.2f} kohm by hand (0.1 %)")
+       f"six divider paths, neglecting weak brake feedback: {R_BLEED / 1e3:.2f} kohm by the solver, {R_BLEED_HAND / 1e3:.2f} kohm by hand (0.1 %)")
 
 
 def bus_ma(volts, i33, i5_extra, drivers_awake=False):
     """Bus current, mA, at most: the rails' loads through three regulators at circuit.py's efficiency, and what hangs on the bus itself."""
     i5 = i5_extra + i33 * V33 / EFF / V5
-    i12 = i5 * V5 / EFF / V12
+    i12 = i5 * V5 / EFF / V12 + sum(n*ma for _,n,ma,_ in circuit.LOADS["+12V"])
     own = volts / R_BLEED * 1e3 + BK12_ACTIVE_MA + len(CH) * (DRV_AWAKE_MA[1] if drivers_awake else DRV_SLEEP_UA[1] / 1e3)
     return i12 * V12 / EFF / volts + own
 
@@ -568,10 +569,10 @@ B["hazards"] = table(["Hazard", "The number", "Source"], [
      "no number: there is no part. The current runs through the twelve MOSFETs' own diodes and the surge diode, and the bulk capacitors see reverse voltage",
      "`circuit.py`, block 4, \"A BATTERY THE WRONG WAY ROUND DESTROYS THE BOARD\""],
     ["Connecting a live, stiff supply rings the bus above its parts' rating. A bench supply with a large output capacitor is such a source",
-     f"{STIFF_V:.0f} V on the bus with half a metre of lead and no source resistance, against the {DRV_VM_MOST:.0f} V of the gate drivers and bulk capacitors; about {INRUSH_A:.0f} A even with the assumed battery. "
-     f"Required: charge the bus through {PRECHARGE:g} Ω or more first",
+     f"{STIFF_V:.0f} V on the bus with half a metre of lead and a 2 mΩ source, against the {DRV_VM_MOST:.0f} V of the gate drivers and bulk capacitors; about {INRUSH_A:.0f} A even with the assumed battery. "
+     f"Charge through {E['precharge_ohm']} Ω ±5% with verified voltage match and timeout per BATTERY.md",
      "lesson 12 on this board (`sim/12_power_on/DUAL.md`); `circuit.py` REQUIRED_OFF_BOARD"],
-    ["There is no brake resistor. A bench supply cannot take current back, so everything a slowing motor returns goes into the bus capacitors",
+    ["Treat the supply as unable to receive charge. Calculate the worst case with both brake loads open. Require qualified external loads and cutoffs before rotation.",
      f"from {V_BENCH:.0f} V the capacitors take {E_TO_TRIP:.2f} J before the over-voltage trip's lowest level, {OV_LO:.1f} V. A rotor of 1e-4 kg m² (lesson 14's assumption) holds that much at {RPM_SAFE:,} rpm; "
      f"the same motor can reach about {round(RPM_BENCH_TOP, -2):,.0f} rpm on {V_BENCH:.0f} V. The trip then switches the bridge off at {OV_LO:.1f} to {OV_HI:.1f} V and the bus STAYS there (see the first row). "
      f"With a bridge off, a motor turned fast enough charges the bus by itself: the FPGA must keep the motor's own voltage, wire to wire, under {BEMF_MOST:.0f} V",
@@ -598,7 +599,7 @@ B["equipment"] = table(["What", "It must do", "Why (the design's figure)"], [
     [f"Two resistors of {R_TEST / 1e3:g} kΩ, 1 %", f"soldered across {ref(OC_PARTS[1][1])} and {ref(OC_PARTS[2][1])} for stage 6", f"brings the hardware trip from {TRIP_NOM:.1f} A to {TEST_NOM:.1f} A"],
     ["A discharge resistor on insulated leads", f"about 100 Ω: the bus then falls to 37 % every {100 * C_BUS:.2f} s", f"takes {joules(OV_HI):.2f} J at the very most. Its power rating: no reference, a bench tool"],
     ["The motor, free to turn, and a way to clamp its rotor", "for stages 6 to 8", "lessons 15 and 16"],
-    ["For stage 8 only: the battery, a pre-charge resistor or anti-spark plug, a fuse at the battery, an isolator switch", f"{PRECHARGE:g} Ω or more; a fuse that breaks {BATT_FUSE:.0f} A", "`circuit.py` REQUIRED_OFF_BOARD"],
+    ["For stage 8 only, qualified pack harness and two brake assemblies", f"External {E['fuse_A']} A battery fuse, {E['precharge_ohm']} Ω ±5% monitored precharge, independent pack isolation and welded switch detection", "BATTERY.md and BRAKING.md. No pack test before qualification"],
 ])
 
 # ---- stage 1: resistances with no power
@@ -625,13 +626,16 @@ B["stage1"] = table(["#", "Between", "Expect (resistors only)", "A fault looks l
     ["1.5", "3.3 V rail and 5 V rail; 5 V and 12 V; 12 V and the bus", "each well over the two rails' own readings added", "near 0 Ω", "no rail bridged to its neighbour"],
     ["1.6", "each of the six motor pads and ground", f"{kohm(r_ph_gnd.pop())}", "near 0 Ω: a low-side MOSFET shorted", "the phase dividers; no shorted low-side MOSFET"],
     ["1.7", "each of the six motor pads and the bus", f"{kohm(r_ph_bus.pop())}, red lead on the bus. The other way round the MOSFET's own diode conducts", "near 0 Ω both ways: a high-side MOSFET shorted", "no shorted high-side MOSFET"],
-    ["1.8", "gate and source of each of the twelve MOSFETs", f"about {kohm(DRV_GATE_HOLD)}, the sleeping driver's own resistor (DRV8353 p36); no resistor is drawn", "near 0 Ω", "no shorted gate"],
+    ["1.8", "each of the twelve bridge gates to its own source", f"about {kohm(1/(1/DRV_GATE_HOLD + 1/100e3))} if the driver presents its sleep resistance. A 100 kΩ local resistor parallels the driver's nominal {kohm(DRV_GATE_HOLD)} (DRV8353 pp14, 36). Unpowered silicon can differ", "near zero or open. At 100 kΩ check the driver path. At 150 kΩ check the resistor", "compare all six legs and inspect local connections, sim/26"],
     ["1.9", f"each of the {len(PULLED)} lines the module drives, and ground", f"{kohm(PD)}", "open, or near 0 Ω", "the pull-downs that keep the bridges off while the FPGA loads"],
     ["1.10", f"ENABLE of each driver ({ref(r_on('M1_EN', 'GND'))}, {ref(r_on('M2_EN', 'GND'))}) and ground", f"{kohm(1 / (1 / en_r + 1 / DRV_EN_PULLDOWN))}: the {kohm(en_r)} drawn beside the driver's own {DRV_EN_PULLDOWN / 1e3:.0f} kΩ (DRV8353 p12)", "open", "the drivers stay asleep by default"],
     ["1.11", "the board's ground and the cable side's ground (CAN connector pin 2)", rr("GND", "GND_F"), "any reading", "the isolation gap is not bridged"],
     ["1.12", "CAN connector pins 1 and 2 (cable's 5 V and ground)", f"{rr('+5V_F', 'GND_F')}, the bleed resistor {ref(BLEED_F)}", "near 0 Ω", "no short on the cable side"],
     ["1.13", "CAN connector pins 3 and 4 (CANH, CANL)", f"no path with the jumper off; {value_of(term['value']):.0f} Ω with it on", "", f"the end-of-bus resistor {ref(term)}"],
     ["1.14", "CAN connector pins 5 and 2 (stop wire and cable ground)", f"{rr('RUN_F_IN', 'GND_F')}; down to {kohm(r_stop_diode)} if the meter turns the clamp diode on", "open: a board that would run with the stop wire broken", f"{ref(STOP_PD)}, which stops the board when the stop wire is open"],
+    ["1.15", "both drivers, CIN positive to +12 V and to CVCC positive", "continuity to +12 V. No short to CVCC or VBUS", "bridge between 43 and 44, or open VIN", "buck disabled, VIN separated from VCC and battery"],
+    ["1.16", "both switched brake returns to GND with resistors removed", "no hard short, compare both polarities on both branches", "short in both directions", "a welded switch could leave nearly 3 kW in one resistor. Inspect gate pull-down and diode polarity separately"],
+    ["1.17", "each disconnected external brake assembly, four-wire meter including its leads", "0.855 to 0.945 Ω over the entire operating temperature range", "out of range or case insulation fault", "resistance only. Confirm inductance, temperature cutout, pulse energy and pack disconnect separately per BRAKING.md"],
 ])
 
 # ---- stage 2: first power, no module
@@ -651,6 +655,8 @@ B["stage2"] = table(["#", "Measure", "Expect", "Band", "Source"], [
     ["2.12", "MOSFET temperature reading (TEMP_FET)", f"{V33 * rl / (ru + rl):.2f} V at 25 °C", "lower when warm. No band: `circuit.py` names no thermistor part, so its curve is not known", f"{ref(r_on('+3V3', 'M1_TEMP_FET'))} with the thermistor"],
     ["2.13", "each driver's DVDD and VGLS pins", "about 0 V", "the driver is asleep: both supplies are off", "DRV8353 p53, sleep mode"],
     ["2.14", "the six motor pads", "about 0 V", "", "both MOSFETs of each pair off; the phase dividers pull the pads down"],
+    ["2.15", "driver VIN at both CIN capacitors", f"{V12:.2f} V", f"{V12_LO:.2f} to {V12_HI:.2f} V, stop if unloaded +12 V droops or overheats", "DRV8353 pp8–11 and 21, pin 43, RT/SD grounded"],
+    ["2.16", "both brake gate to source voltages, current limited bench input", "near 0 V at the low bench voltage", "stop on either high gate or unexpected heating", "test clamp switching separately with isolated low-energy injection before fitting loads"],
 ])
 
 # ---- stage 3: logic states with a meter, no module

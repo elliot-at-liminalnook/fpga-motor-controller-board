@@ -148,7 +148,7 @@ NET_RULES = [   # (pattern on the net's name with M1_/M2_ removed, kind, lo, hi,
      r"RUN|RUN_NOR|SYS_OK|SYS_OK_R",
      "driven", 0, V33, "a 3.3 V logic or measuring line"),
     # handled by a rule of their own in SPECIAL_R / SPECIAL_C, never by these ranges:
-    (r"VCP|CPH|CPL|BK12_BST|BK5_BST|CANH|CAN_TERM", "special", None, None, "see the part's own rule"),
+    (r"GH_[ABC]|GL_[ABC]|PH_[ABC]|VCP|CPH|CPL|BK12_BST|BK5_BST|CANH|CAN_TERM", "special", None, None, "see the part's own rule"),
 ]
 
 
@@ -225,6 +225,8 @@ def across(a, b):
 # ====================================================================================================================
 def special_resistor(note, value):
     """(watts, volts, how) for the positions the general rule cannot do; None otherwise."""
+    if note.startswith("gate discharge "):
+        return 12.5**2 / (.99*ohms(value)), 12.5, "across its own source, DRV8353 p13, worst VGS, resistor at -1%"
     if note.startswith("brake ") and note.endswith("gate series"):
         # All charging and discharging loss assigned to the series resistor.
         return 200e-9 * V12 * 25000, V12, "200 nC at full supply and 25 kHz. Check pulse rating separately"
@@ -633,7 +635,7 @@ def main():
           f"{CAN_VOD_MAX:g} V\n          (TCAN1044A p6: 3.3 V at most into 45 to 70 ohm, 5 V into 2240 ohm; no row for 120 ohm). At 5 V it would be "
           f"{25 / 120 * CAN_DOMINANT_SHARE * 1e3:.0f} mW: under the 1206's whole {R1206_W * 1e3:.0f} mW (Vishay p1), over half of it.")
     print(f"        0.27 ohm: if the sellers' 0.25 W is right and Bourns's 0.50 W is not, it is at {100 * sellers:.0f} % of its rating, still under half")
-    print("  GATE RESISTORS: there are none. The DRV8353RS drives each gate directly with a set current; what the gates cost is heat in the driver:")
+    print("  The twelve bridge gates have 100 kohm to source, no series part. Dynamic charge estimate follows. DC cost and driver heating in sim/26 and sim/23.")
     i_gate = QG_MAX * F_PWM
     p_drv = 3 * QG_MAX * F_PWM * VCP_MAX + 3 * QG_MAX * F_PWM * VGLS_MAX
     print(f"        {QG_MAX * 1e9:.0f} nC (IPB027N10N5 p4, max) x 20 kHz = {i_gate * 1e3:.2f} mA a MOSFET; three high at {VCP_MAX:g} V and three low at "
@@ -713,7 +715,7 @@ def main():
 
 
 BY_HAND = {
-    "parts": 463,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
+    "parts": 475,           # counted in KiCad's own netlist (kicad-cli sch export netlist of dual.kicad_sch), 2026-12-11, external pack protection
     "lines": 109,            # the same netlist's different (symbol, value, footprint); 407 and 92 until entries 41 and 42 added and split lines
     "divider_mW": 20.40,    # 60.3 / 85 700 = 0.7036 mA; squared x 41 200 = 20.40 mW
     "shunt_W": 2.888,       # 76 x 76 = 5776; x 0.0005 = 2.888 W
@@ -724,7 +726,7 @@ BY_HAND = {
     "gate_mW": 233.5,       # 139e-9 x 20e3 = 2.78 mA; x 3 x 28 V = 233.5 mW
     "series_mW": 100.5,     # 0.61 x 0.61 x 0.27 = 100.5 mW
 }
-RECORDED = {1: 264.30, 10: 250.59, 100: 218.74}       # $ of parts for one board, as written in BOM.md
+RECORDED = {1: 264.32, 10: 250.61, 100: 218.75}       # $ of parts for one board, as written in BOM.md
 
 if __name__ == "__main__":
     sys.exit(main())
