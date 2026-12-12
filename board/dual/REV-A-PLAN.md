@@ -89,3 +89,32 @@ bench checklist.
 
 No fabrication or order before the owner's review. Hardware operation,
 cooling, stopping distance and mechanical holding require physical tests.
+
+## December 12 amendment · post-layout verification
+
+The review deadline remains **December 12, 2026 at 23:08 UTC**. No
+fabrication or ordering. Preserve the control, safety, PCB, build and
+release checks above. Run one heavy job at a time. Use spare capacity
+for preparing models and analytical tests while routing proceeds.
+
+| UTC on December 12 | Priority and stopping condition |
+|---|---|
+| 02:40–05:00 | Prepare extraction from the KiCad board and its actual filled polygons, tracks, plated holes and terminal pads. Limit optional solver evaluation and installation to 30 minutes. Prefer available, validated open-source numerical methods. |
+| 05:00–08:00 | First solve DC drop, copper current density, pad crowding and individual via sharing with supply and return boundaries. Compare against layoutcheck.py. Verify analytical cases, mesh refinement and current conservation before making design decisions. |
+| 08:00–11:00 | Extract effective R and L for critical switching loops with explicit returns. Feed them into ngspice, retain original baseline cases and compare ringing, overshoot and limits. |
+| 11:00–14:00 | Map local losses into a spatial thermal model of both channels including neighbors, frame and dedicated cooler. Compare candidates and assess coupling to sensitive analog and communication paths if time allows. |
+| 14:00 onward | Prioritize integration, routing closure, repeat checks on the final revision and package preparation. Defer optional studies whenever needed. Preserve the last three hours for independent checks and handoff. |
+
+Time windows apply to the additional studies. Ongoing firmware and PCB
+work continues throughout. Use an earlier routed trial to develop the
+method. Record the revision and geometry hash of each result and repeat
+on the review board. Keep trial results separate. Include quantitative
+tables, heatmaps where practical, source and return assumptions, numerical
+error, limits of the model, omitted cases and any new release blockers.
+An unresolved electrical or thermal limit remains a release hold even if
+KiCad passes.
+
+The owner authorized additional software for this work on December 12.
+Check the official upstream source, release signatures or hashes where
+available, dependencies, installation risk and compatibility before
+installing anything. Prefer isolated installs and skip unverified sources.
