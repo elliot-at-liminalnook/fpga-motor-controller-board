@@ -53,15 +53,15 @@ report(r.ok and r.complaints == [] and r.loop_slower == 0 and r.pole_pairs == 7,
 report(len(r.lines()) == 8 and "42.3 mohm" in r.lines()[2] and "16.0 uH" in r.lines()[3] and "2.918 mV s" in r.lines()[6], "the printed form shows 42.3 mohm, 16.0 uH, 2.918 mV s")
 
 # ---------------------------------------------------------------------------------------------------------------
-print("2. The flags (identify.v: 0 done, 1 no current, 2 did not turn, 3 never reached speed, 4 abandoned, 7:5 slower)")
+print("2. The flags (identify.v: 0 done, 1 no current, 2 did not turn, 3 never reached speed, 4 abandoned or refused, 7:5 slower, 8 did not settle)")
 text = (ROOT / "fpga/dual/rtl/identify.v").read_text()
-report("// 0 done, 1 no current, 2 did not turn, 3 never reached speed, 4 abandoned, 7:5 slower" in text, "identify.v still describes its flags so")
+report("// 0 done, 1 no current, 2 did not turn, 3 never reached speed, 4 abandoned or refused, 7:5 slower, 8 did not settle" in text, "identify.v still describes its flags so")
 base = dict(dv=119, di=496, tau=121, moved_low16=0, dvq=6554, ds=2378, vbus_code=2409, pole_pairs=7)
-for flags, ok, words, slower in ((0b00000011, False, ["no current"], 0), (0b00000101, False, ["did not turn"], 0), (0b00001001, False, ["never reached"], 0),
+for flags, ok, words, slower in ((0x141, False, ['did not settle'], 2), (0b00000011, False, ["no current"], 0), (0b00000101, False, ["did not turn"], 0), (0b00001001, False, ["never reached"], 0),
                                  (0b00010000, False, ["abandoned"], 0), (0b01000001, True, [], 2), (0b00000000, False, [], 0), (0b11101111, False, ["no current", "did not turn", "never reached"], 7)):
     x = I.convert(flags=flags, **base)
     report(x.ok == ok and len(x.complaints) == len(words) and all(any(w in c for c in x.complaints) for w in words) and x.loop_slower == slower,
-           f"flags {flags:08b}: {'good' if x.ok else 'not good'}; {'; '.join(c.split(' (')[0].split(':')[0] for c in x.complaints) or 'no complaint'}; slower {x.loop_slower}")
+           f"flags {flags:09b}: {'good' if x.ok else 'not good'}; {'; '.join(c.split(' (')[0].split(':')[0] for c in x.complaints) or 'no complaint'}; slower {x.loop_slower}")
 x = I.convert(flags=0b00000011, dv=0, di=0, tau=0, moved_low16=0, dvq=0, ds=0, vbus_code=2409, pole_pairs=7)
 report(math.isnan(x.resistance_ohm) and math.isnan(x.inductance_h) and math.isnan(x.flux_vs) and "not measured" in x.lines()[2],
        "no current difference and no speed difference: 'not measured', not a division by zero")
@@ -75,8 +75,8 @@ source = (ROOT / "sim/16_identify/run.py").read_text().splitlines()
 STARTS = ["v_half = ", "r_seen = ", "l_seen = ", "speed = abs(", "flux_seen = "]
 lines = [next((ln.strip() for ln in source if ln.strip().startswith(s)), None) for s in STARTS]
 board_r = next((ln for ln in source if ln.startswith("BOARD_R = ")), None)
-gains = [next((ln.strip() for ln in source if ln.strip().startswith(s)), None) for s in ("ki_hand = ", "kp_hand = ")]
-found = report(all(lines) and board_r and all(gains), "run.py's five lines for the sums, its BOARD_R and its two gain lines are found")
+gains = [next((ln.strip() for ln in source if ln.strip().startswith(s)), None) for s in ("slower = ", "ki_hand = ", "kp_hand = ")]
+found = report(all(lines) and board_r and all(gains), "run.py's five lines for the sums, its BOARD_R and its gain calculation are found")
 if found:
     program = compile("\n".join(lines), "run.py's sums", "exec")
     gain_program = compile("\n".join(gains), "run.py's gains", "exec")
@@ -88,7 +88,7 @@ if found:
     for k in range(2000):
         raw = dict(vbus_code=rng.randrange(1, 4096), dv=rng.randrange(-32768, 32768), di=rng.choice([0, rng.randrange(-32768, 32768)]) if k % 50 == 0 else rng.randrange(1, 32768),
                    tau=rng.randrange(0, 65536), dvq=rng.randrange(-32768, 32768), ds=0 if k % 77 == 0 else rng.randrange(-32768, 32768), pairs=rng.randrange(1, 64))
-        flags = rng.randrange(8) << 5 | 1
+        flags = rng.randrange(16) << 5 | 1
         space = {"r": raw, "math": math, "FS_I": rig.FS_I, "CPR": rig.CPR, "T_PWM": rig.T_PWM}
         exec(program, space)
         mine = I.convert(dv=raw["dv"], di=raw["di"], tau=raw["tau"], moved_low16=0, dvq=raw["dvq"], ds=raw["ds"], flags=flags, vbus_code=raw["vbus_code"], pole_pairs=raw["pairs"])
@@ -96,7 +96,7 @@ if found:
         pairs_ = [(mine.v_half, space["v_half"]), (mine.resistance_ohm, space["r_seen"]), (mine.inductance_h, space["l_seen"]), (mine.flux_vs, space["flux_seen"])]
         if not any(math.isnan(v) for v in (mine.resistance_ohm, mine.inductance_h)):
             exec(gain_program, space)
-            kp_, ki_ = I.gains_by_rule(mine.resistance_ohm, mine.inductance_h, mine.v_half, slower=flags >> 5)
+            kp_, ki_ = I.gains_by_rule(mine.resistance_ohm, mine.inductance_h, mine.v_half, slower=(flags >> 5) & 7)
             pairs_ += [(kp_, space["kp_hand"]), (ki_, space["ki_hand"])]
         for a, b in pairs_:
             if math.isnan(a) or math.isnan(b):

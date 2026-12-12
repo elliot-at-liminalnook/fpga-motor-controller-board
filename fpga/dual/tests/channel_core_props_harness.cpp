@@ -127,7 +127,7 @@ static void monitors() {
             p_first = 0;
         }
         printf("P %lld %d %d %d %d %d %d %d %lld %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d "
-               "%d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d\n",
+               "%d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d %d\n",
                cyc, state, (int)R(run), (int)R(awake), (int)R(zeroed), (int)R(zn), (int)R(count), (int)R(zcount), pos, cut, cutmin,
                cutmax, s16(R(i_batt)), s16(t.batt_max), s16(t.regen_max), idfw, fwmin, fwmax, (int)t.aux, s16(R(vd)), s16(R(vq)),
                s16(t.id), s16(t.iq), s16(R(turn)), s16(R(iq_want_raw)), s16(R(iq_cut16)), s16(R(iq_asked)), s16(R(iq_paced)),

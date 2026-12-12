@@ -520,6 +520,8 @@ class Log:
                 continue
             k = f[0]
             if k == "P":
+                if len(f)-1 != len(self.names):
+                    raise ValueError(f"period record has {len(f)-1} fields, expected {len(self.names)}")
                 rows.append(f[1:])
             elif k == "H":
                 self.names = f[1:]
