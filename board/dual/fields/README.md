@@ -315,11 +315,14 @@ spatial.py to `python3 guard.py filled.json.gz cache guard.csv`.
 Repeat with `--bus 60.3 --off .08` and halve the time step. The model
 superposes the responses to a 30 A stall and the increase to 60 A in
 both bridges. Check against a direct 60 A solve and the exact first-order
-response to a ramp. It searches boost starts every 250 ms during 36 s
+response to a ramp. It searches boost starts every 250 ms during 80 s
 of preheating from uniform 40 °C, assuming both are initially eligible.
+Use `--preheat 36 --cutoffs 57` to reproduce the original search horizon.
 Each tile uses the average of its thermistor lands. To bound the thermal
 benefit of the FPGA cutback conservatively, both continue until the
-*last* sensor indicates 57 °C, rounded up to the next time step, or
+*last* sensor indicates the modeled cutoff (48 °C as an upper estimate
+for code 1280, 50 and 53 °C for comparison, 57 °C for the old design),
+rounded up to the next time step, or
 the selected duration expires. Report the largest junction estimate
 up to cutoff. No credit for motor thermistors or pack throttling.
 
