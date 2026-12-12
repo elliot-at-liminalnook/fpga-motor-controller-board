@@ -180,3 +180,29 @@ in the clamp calculation. Check bow, mounting support, compression stops,
 live copper clearance and dielectric withstand after vibration. Typical
 material properties cannot guarantee assembled isolation. This sheet
 is a test candidate. No installed cooler or isolation system is approved.
+
+## Back copper and plate fit — HOLD
+
+A [contact check](fields/README.md#cooling-contacts-on-r) compares the
+model with the filled R board, rear mask and drill exports. **The
+162 mm² assumption is not met on this layout.** All 16 rectangles
+include 90 tab-net holes. Surface area still varies.
+
+| Device group | Drain copper within 12 × 13.5 mm | Mechanical conflict |
+|---|---:|---|
+| Odd Q1–Q11 | 154.3–161.0 mm² | Adjacent model lands touch |
+| Even Q2–Q12 | 105.2–105.4 mm² | Lands touch and some include other nets |
+| Q13 and Q15 | 149.4 mm² | Ground copper also lies under the land |
+| Q14 and Q16 | 162.0 mm² | J17 and J19 opening boxes overlap by 0.225 mm |
+
+The rear terminal openings reach y = 16.035 mm while the Q14 and Q16
+footprints of the proposed plate begin at 15.810 mm. These are nominal
+plan-view limits, before solder and tolerances. On Q2, 2.15 mm² of
+the back area belongs to the temperature signal. Do not expose or bridge
+that copper. The maximum drain-area change from 0.10 to 0.05 mm samples
+is about 0.58 mm². See `contacts.csv` for the per-net breakdown.
+
+Redraw the plate and its dielectric underlay using the assembled lead
+and fastener envelopes. The overlap concerns a proposed cooling part.
+It can exist on a board with clean electrical spacing checks. Keep the
+continuous-area results above as an optimistic comparison.
