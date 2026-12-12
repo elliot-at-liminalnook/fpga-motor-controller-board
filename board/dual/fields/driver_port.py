@@ -9,7 +9,7 @@ from eddy import analyze
 from loops import choices
 
 # Columns: commutation, CVM1, CVM2, VM measurement, VDRAIN measurement.
-# Every loop returns through C64. Retain all contacts as equipotential
+# Every loop returns through C63. Retain all contacts as equipotential
 # electrodes throughout, including those with zero external current.
 PORTS=('M2B','C72','C73','VM','VDRAIN')
 SINGLES=list(np.eye(5))
@@ -20,10 +20,10 @@ DRIVES=SINGLES+[(SINGLES[i]+SINGLES[j])/2 for i,j in PAIRS]+[np.ones(5)/5]
 def network(a):
     b,c,d,vm,vd=a
     total=sum(a)
-    vbus={'C64.1':total,'Q9.2':-b,'C72.1':-c,'C73.1':-d,'U22.5':-vm,'U22.6':-vd}
+    vbus={'C63.1':total,'Q9.2':-b,'C72.1':-c,'C73.1':-d,'U22.5':-vm,'U22.6':-vd}
     phase={'Q9.3':b,'Q10.2':-b}
-    gnd={'C64.2':-total,'Q10.3':b,'C72.2':c,'C73.2':d,'U22.49':vm+vd}
-    leads=[('Q9.2','Q9.3',b),('Q10.2','Q10.3',b),('C64.2','C64.1',total),
+    gnd={'C63.2':-total,'Q10.3':b,'C72.2':c,'C73.2':d,'U22.49':vm+vd}
+    leads=[('Q9.2','Q9.3',b),('Q10.2','Q10.3',b),('C63.2','C63.1',total),
            ('U22.5','U22.49',vm),('U22.6','U22.49',vd),
            ('C72.1','C72.2',c),('C73.1','C73.2',d)]
     circuits=[('VBUS',vbus),('M2_PH_B',phase),('GND',gnd)]
@@ -79,7 +79,7 @@ def cases(f):
 
 def study(doc,h,margin):
     branch,=[c for c in choices() if c[0]=='M2B']
-    assert branch[2:4]==(9,10) and branch[-1][1]==64
+    assert branch[2:4]==(9,10) and branch[-1][1]==63
     freqs=[.2,1.,2.,5.,10.,20.]
     values={f:[] for f in freqs}
     values[0]=[]
@@ -96,7 +96,7 @@ def study(doc,h,margin):
         for label,supply,load in cases(f):
             drop,a=response(z,supply,load)
             row=dict(sha256=doc['sha256'],h_mm=h,margin_mm=margin,f_MHz=f,loading=label,
-                     solver_check_mOhm=error,C72_A=abs(a[1]),C73_A=abs(a[2]),C64_A=abs(a.sum()))
+                     solver_check_mOhm=error,C72_A=abs(a[1]),C73_A=abs(a[2]),C63_A=abs(a.sum()))
             for k in (0,3,4):
                 # Normalize to sinusoidal slew 100 A/us, not a step or a peak rating.
                 tag=PORTS[k]

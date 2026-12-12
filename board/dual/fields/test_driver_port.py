@@ -2,6 +2,15 @@
 import numpy as np
 from driver_port import DRIVES,network,matrix,response,cases
 
+# The energized port must match the commutation loop used in ngspice.
+# Extra floating bypass/monitor contacts have zero external current.
+from loops import choices,paths
+phase,=[c for c in choices() if c[0]=='M2B']
+reference_paths,reference_leads=paths(phase,False)
+actual_paths,actual_leads=network(DRIVES[0])
+assert [(net,{k:v for k,v in pins.items() if v}) for net,pins in actual_paths]==reference_paths
+assert [(s,t,a) for s,t,a in actual_leads if a]==reference_leads
+
 common=3+13j
 paths=np.array([1+8j,2+10j,4+7j,8+5j,7+5j])
 reference=common+np.diag(paths)

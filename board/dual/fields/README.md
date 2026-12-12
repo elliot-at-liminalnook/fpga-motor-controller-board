@@ -405,9 +405,9 @@ python3 driver_port.py "$R/filled.json.gz" "$R/driver-port.csv" --grid .20,.16
 python3 port_transient.py "$R"
 ```
 
-[driver_port.py](driver_port.py) uses the same M2B power loop and C64
+[driver_port.py](driver_port.py) uses the same M2B power loop and C63
 return as the single-capacitor study. Four additional paths go from
-C64 through C72, C73, U22 pin 5 or U22 pin 6. Both driver measurements
+C63 through C72, C73, U22 pin 5 or U22 pin 6. Both driver measurements
 return through U22 pad 49. The two driver ports draw no current in the
 loaded solution. Keep all contacts in every excitation, even at zero
 current. Check current balance at each pad and net. Use 5 unit drives,
@@ -417,8 +417,8 @@ magnetic energy for every linear combination. Test the reduction against
 a shared series impedance feeding five independent branches.
 
 The frequency table compares open, nominal, derated and low ESR cases.
-Use 5 mΩ at C64 and C72 and 25 mΩ at C73 except for the 5 mΩ low ESR
-trial. Nominal C64/C72/C73 are 1.5/0.1/100 µF and derated values are
+Use 5 mΩ at C63 and C72 and 25 mΩ at C73 except for the 5 mΩ low ESR
+trial. Nominal C63/C72/C73 are 1.5/0.1/100 µF and derated values are
 0.75/0.05/80 µF. The open case omits the latter two branches and uses
 0.75 µF. Report capacitor current magnitudes for one ampere sinusoidal
 bridge current. Scale voltage separately to a sinusoidal peak slope of
