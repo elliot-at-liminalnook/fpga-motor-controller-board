@@ -162,3 +162,21 @@ Two things it showed that are not faults:
 Arch's own package. Where it cannot be installed system-wide, `rig.py`
 also looks in `~/.local/opt/arch-verilator`, where the same package can
 be unpacked.
+
+## Interactive host on the motor rig
+
+`python3 host_demo.py` uses the regular dual_top build with the motors and
+switching circuit. The simulator waits for a block of host RX levels, advances
+one clock per level and returns the TX levels. The host adapter reuses the
+bit stuffing, CRC, ACK and frame checks in host/tests/verilog_bus.py.
+No register access, motor state or simulated time passes through that pin
+interface. Virtual time advances with traffic and explicit quiet periods.
+This excludes scheduling jitter, transport delays and real adapter behavior.
+
+The Python Channel API loads and checks both motor profiles, sets pack and
+winding limits, completes manual startup and selects different link responses.
+Host commands cease together. The joint gets a load after silence, the wheel
+must slow down, and a restart without clearing the fault must be rejected.
+The test compares host data against independent mechanical outputs after
+closing the connection. An ideal pack reverse blocker and lumped dump
+branches are included. Neither substitutes for hardware qualification.

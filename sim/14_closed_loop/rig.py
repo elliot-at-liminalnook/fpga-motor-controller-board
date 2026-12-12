@@ -139,12 +139,16 @@ class Scenario:
     def event(self, t, key, value):
         self.events.append((int(t * CLK), key, value))
 
-    def run(self, name):
+    def scenario_file(self, name):
         path = BUILD / f"{name}.scenario"
         lines = self.setup + [f"T {self.total}", f"LOG {getattr(self, 'log_every', 1800)}"]
         lines += [f"F {s} {a} {b}" for s, a, b in sorted(self.frames)]
         lines += [f"P {at} {k} {v!r}" for at, k, v in sorted(self.events)]
         path.write_text("\n".join(lines) + "\n")
+        return path
+
+    def run(self, name):
+        path = self.scenario_file(name)
         done = subprocess.run([str(BUILD / "sim"), str(path), str(BUILD / name)], cwd=BUILD, capture_output=True, text=True)
         if done.returncode != 0:
             raise SystemExit(f"the simulation failed: {done.stderr[-2000:]}")

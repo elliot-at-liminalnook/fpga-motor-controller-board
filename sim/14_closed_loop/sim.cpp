@@ -26,6 +26,7 @@
 #include <deque>
 #include <fstream>
 #include <map>
+#include <iostream>
 #include <sstream>
 #include <string>
 #include <unordered_map>
@@ -548,6 +549,9 @@ int main(int argc, char** argv) {
     int batt_node=b.s.node("BATT"), lead = -1;
     for (size_t k = 0; k < b.s.ind.size(); k++) if (b.s.ind[k].a == b.s.node("LEAD") || b.s.ind[k].b == b.s.node("LEAD")) lead = (int)k;
     const double lead_sign = b.s.ind[lead].a == b.s.node("LEAD") ? 1 : -1;     // found once: looked up by name every clock, it cost time
+    bool live_host=false;
+    std::string host_rx,host_tx;
+    size_t host_index=0;
     bool precooled=false, fault_fixture=false, envelope_fixture=false;
     bool aged[2]={false,false};
     std::vector<Frame> frames; std::vector<Event> events; long total = 0, log_from = 0; int every = 1800;
@@ -556,6 +560,7 @@ int main(int argc, char** argv) {
         while (std::getline(in, line)) {
             std::istringstream ls(line); std::string kind; ls >> kind;
             if (kind == "T") ls >> total;
+            else if (kind == "HOST") live_host=true;
             else if (kind == "PRECOOLED") precooled=true;
             else if (kind == "ENVELOPE_FIXTURE") envelope_fixture=true;
             else if (kind == "TRIP_FIXTURE") fault_fixture=true;
@@ -616,6 +621,17 @@ int main(int argc, char** argv) {
     // CAN stays recessive until the actual scenario starts.
     int prev_proof[2] = {-1,-1}, prev_pull[2] = {0,0};
     for (long n = -600*1800L; n < total; n++) {
+        // Optional synchronous CAN transport. Python supplies one wire
+        // level per clock and sees only the module's TX pin. Simulated
+        // time stops while the host constructs its next bus transaction.
+        if (live_host && n>=0 && host_index==host_rx.size()) {
+            std::string cmd;
+            if (!std::getline(std::cin,cmd)) {total=n;break;}
+            if (!frames.empty() || cmd.compare(0,2,"p ") || cmd.size()<=2 ||
+                cmd.find_first_not_of("01",2)!=std::string::npos || long(cmd.size()-2)>=total-n)
+                return 3;
+            host_rx=cmd.substr(2); host_index=0; host_tx.clear();
+        }
         double t = n * H;
         while (ei < events.size() && events[ei].at <= n) {
             const Event& e = events[ei++]; int ch = e.key.back() - '1'; std::string k = e.key.substr(0, e.key.size() - 1);
@@ -720,7 +736,7 @@ int main(int argc, char** argv) {
             }
         }
         // 3. the FPGA's inputs, then one clock
-        bool rx = true;
+        bool rx = live_host && n>=0 ? host_rx[host_index]=='1' : true;
         while (fi < frames.size() && n >= frames[fi].start + (long)frames[fi].bits.size()) { fi++; frames_played++; }
         if (fi < frames.size() && n >= frames[fi].start) {
             long k = n - frames[fi].start;
@@ -780,6 +796,11 @@ int main(int argc, char** argv) {
             }
         }
         if (!frozen) { top->clk = 0; top->eval(); top->clk = 1; top->eval(); }
+        if (live_host && n>=0) {
+            host_tx+=top->can_tx?'1':'0';
+            if (++host_index==host_rx.size())
+                std::cout << "T " << host_tx << "\n.\n" << std::flush;
+        }
         int active[2]={0,0};
         for(const auto &a:b.adcs) {
             if(a.gsw[7]<0 || !b.s.sw[a.gsw[7]].on)continue;
