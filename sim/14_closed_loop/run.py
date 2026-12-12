@@ -376,6 +376,43 @@ for name, how, text in (("frozen", 1, "in the quiet part of a PWM period, when t
         report(summary_c["peak1"] < top, f"the highest shunt current: {summary_c['peak1']:.0f} A. By hand, no more than 80 A + {slope / 1e6:.1f} A/us x 3 us + 5 A of ripple = {top:.0f} A")
 print("        So a stopped clock is only harmless by luck. The watchdog's millisecond is far too long at 2 A/us: the overcurrent trip is what protects the bridge.")
 
+print("6. Silent host, same cable: hold a settled joint and brake a moving motor")
+s = rig.Scenario(.170)
+start(s)
+s.event(.006, "locked2", 0)
+for address, value in ((12, G1_POS), (13, G2_POS), (7, 0), (6, MODE_POSITION | 32), (1, amps(15))):
+    s.write(.009, 1, address, value)
+s.write(.010, 2, 6, MODE_TORQUE | 16)
+s.write(.010, 2, 1, amps(10))
+s.heartbeats(.060)
+s.event(.074, "load1", LOAD)
+# Returning communication, stale setpoint, mode, run and heartbeat writes.
+for motor in (1,2):
+    for address, value in ((5,0), (7, MOVE_TO), (6, 0), (1, amps(25)), (0,1)):
+        s.write(.083, motor, address, value)
+s.event(.150, "load1", 0)  # independent support takes over before stop
+s.write(.152, 1, 0, 0)
+s.write(.162, 1, 5, 0)
+s.write(.163, 1, 0, 1)
+roles, info, role_events = s.run("roles")
+held = (roles["t"] > .110) & (roles["t"] < .150)
+end = roles["t"] > .160
+for motor in (1,2):
+    status = roles[f"status{motor}"].astype(int)
+    report(np.all(status[roles["t"]>.070] & 16) and not roles[f"en{motor}"][end].any(),
+           f"motor {motor}: link fault remains latched, no automatic restart")
+displacement = -mean(roles, "theta1", .110, .150) / RAD_PER_COUNT
+load_counts = LOAD / (KP_POS * KT * RAD_PER_COUNT)
+report(np.all(roles["state1"][held]==2) and np.all(roles["en1"][held])
+       and abs(displacement-load_counts)<8 and abs(mean(roles,"torque1",.110,.150)-LOAD)<.02,
+       f"settled joint under load after silence and stale writes: deflection {displacement:.2f} counts, expected {load_counts:.2f}")
+before = mean(roles,"omega2",.066,.068)
+after = mean(roles,"omega2",.144,.150)
+braking = mean(roles,"iq_true2",.080,.100)
+report(before>120 and -11<braking<-9 and abs(after)<20
+       and not roles["en2"][(roles["t"]>.144)].any(),
+       f"brake on loss: {before:.1f} to {after:.1f} rad/s with {braking:.2f} A then OFF")
+
 # ------------------------------------------------------------------------------------------------ picture
 try:
     import matplotlib

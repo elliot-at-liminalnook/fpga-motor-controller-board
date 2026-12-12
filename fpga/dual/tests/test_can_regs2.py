@@ -91,11 +91,15 @@ def model_read(addr, out, inp):
     if a in READ_IN:
         name, mask = READ_IN[a]
         return inp[name] & mask
-    return 0                            # 0 (control), 5 (heartbeat), 16 (identify) and 33..63 read as 0
+    return 0                            # 0 (control), 5 (heartbeat), 16 (identify) and 38..63 read as 0
 
 
-def model_write(addr, value, out):
+def model_write(addr, value, out, status):
     a = addr & 0x3F
+    if (status & 0x14) == 0x14:
+        if a==0 and not (value & 1):
+            out["run_req"] = 0
+        return
     if a == 0:
         out["run_req"] = value & 1
         out["clear_fault"] = (value >> 1) & 1
@@ -236,7 +240,7 @@ def run_model(lines, injected):
                         out[ch][reg] = inp[ch][src] & ((1 << IN_BITS[src]) - 1)
             if payload:
                 if payload[0] & 0x80:
-                    model_write(payload[0], payload[1] << 8 | payload[2], out[ch])  # after the loads: the write wins
+                    model_write(payload[0], payload[1] << 8 | payload[2], out[ch], inp[ch]["status"])  # after the loads: the write wins
                 else:
                     pending[ch].append((payload[0], held, c))               # every read is owed a reply, in order
         # ---- what the harness saw after this edge

@@ -242,3 +242,33 @@ decision (the Makefile is not this folder's).
   register are 16 bits of counts, 8192 to a turn. The position read back
   wraps every 8 turns, and the library does not unwrap it.
 - **A real motor, and a real board.**
+
+### When the host stops sending heartbeats
+
+Set each channel separately with `ch.set_link_action("ramp")`,
+`"brake"` or `"hold"` while OFF. Read the selection with
+`ch.settings()["link_action"]`. Register 6 bits 5–4 encode 0, 1 and
+2 respectively. Value 3 falls back to ramp. Software should configure
+these settings at each boot. The Python stand-in only models the
+register bits. Use the closed-loop Verilator test for motion.
+
+- **Ramp** is the default. It takes current toward zero. The existing
+  high-speed stop logic still brakes while field weakening is needed.
+- **Brake** requests 10 A opposite rotation until below 16 counts/ms
+  (about 117 rpm), subject to limits. The ramp follows. The brake
+  timeout and normal fault shutdown remain active. Verify the actual
+  pack, brake and load energy before enabling this mode.
+- **Hold** continues a settled position command. It requires 20 ms in
+  position mode within ±64 counts and ±4 counts/ms. A moving joint
+  outside that window falls back to the default. The hold ends on STOP,
+  loss of eligibility, temperature shutdown or hardware fault. Normal
+  thermal caps still apply. Verify deflection and allowable torque for
+  the joint and provide independent mechanical support for loss of power.
+  An encoder that freezes at a plausible position can defeat this check.
+
+During autonomous operation status shows RAMP and link fault. The
+controller ignores motion, settings, RUN and heartbeat writes. It still
+answers reads and accepts STOP. Transfer any load to independent support
+before STOP or clear. After OFF, inspect the fault and use the explicit
+manual recovery sequence. Physical stop and loss of cable power override
+all three policies.

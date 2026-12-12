@@ -182,6 +182,12 @@ report.raises(ValueError, lambda: Channel(t, 3), "channel 3 refused")
 print("4. Limits")
 hand, board, t, ch, sim = rig()
 reg = sim.regs.reg
+for action, code in [("hold", 32), ("brake", 16), ("ramp", 0)]:
+    ch.set_link_action(action)
+    ch.set_filters(current_filter_slow=True)
+    report(reg[6] == code+1 and ch.settings()["link_action"] == action, f"preserved {action} while changing filter")
+    ch.set_filters(current_filter_slow=False)
+report.raises(ValueError, lambda: ch.set_link_action("restart"), "unknown link action refused")
 ch.set_battery_limits(draw_amps=30, charge_amps=10)
 ch.set_winding_limit(60)
 ch.set_field_weakening(20)

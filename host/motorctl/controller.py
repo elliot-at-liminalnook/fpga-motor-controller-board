@@ -289,6 +289,15 @@ class Channel:
             self._change_settings(mode=R.MODE_TORQUE)
         self.write(1, raw)
 
+    def set_link_action(self, action):
+        """Select ramp, brake or settled position hold while disarmed.
+        Cable power loss or physical stop always disables both bridges.
+        Transfer a supported load to an independent brake before STOP.
+        """
+        if self.status().state != 0:
+            raise TransportError("set the communication loss response while OFF")
+        self._change_settings(link_action=action)
+
     def set_field_current(self, amps):
         """Current along the magnets (register 2). Normally 0; field weakening adds its own."""
         self.write(2, R.amps_to_q15(amps))

@@ -268,8 +268,16 @@ module channel_core #(
     // NOT COVERED, and it cannot be from here: a hardware trip or a gate-driver fault switches the bridge off at
     // once, at any speed. A motor driven from outside is braked for as long as it is driven.
     wire stopping = (state == 2'd2);
+    // RAMP also owns autonomous stops. CAN freezes writes during a
+    // lost-link response except STOP. A return of heartbeats cannot
+    // hand control back to a stale command or extend the braking timer.
+    wire at_target, keep_position, link_brake, qualified_joint;
+    link_response response(.clk(clk), .rst(rst), .tick(adc_done), .policy(aux[5:4]),
+        .request(run_req), .healthy(going && nf2 && !ident_active && adc_ready),
+        .state(state), .lost(fault_link), .at_target(at_target), .speed(speed),
+        .hold(keep_position), .braking(link_brake), .joint(qualified_joint));
     wire signed [15:0] brake = (turn > 16'sd0) ? -I_BRAKE : (turn < 16'sd0) ? I_BRAKE : 16'sd0;
-    wire signed [15:0] iq_want_raw = ident_active ? ident_iq : stopping ? brake : iq_want;
+    wire signed [15:0] iq_want_raw = ident_active ? ident_iq : (stopping && !keep_position) ? brake : iq_want;
     // While identify.v works on this channel its currents are clamped below (id_pick, iq_src), but identify.v holds its own test
     // current to the same i_max (audit 2026-12-10, finding 22). The battery limits (iq_cut) are NOT applied to it.
     // THE WINDINGS' WHOLE CURRENT IS HELD TO i_max, REGISTER 32 (2026-12-10; 60 A after reset). Since the audit of
@@ -371,8 +379,8 @@ module channel_core #(
     assign adc_mosi = drv_data | link_data;
     assign halt = fault_drv || fault_brake || fault_still || encoder_bad || !line_ok || t2 || tripped;
     // A stop's brake held, or the current asked for with the sensor still: either may last N_LONG periods (above)
-    wire brake_hold = stopping && fast;
-    wire stall = going && !ident_active && turn == 16'sd0 && (iq_ref[15:12] != {4{iq_ref[15]}});
+    wire brake_hold = stopping && (fast || link_brake);
+    wire stall = going && !ident_active && !qualified_joint && turn == 16'sd0 && (iq_ref[15:12] != {4{iq_ref[15]}});
     always @(posedge clk) begin
         nf1 <= nfault; nf2 <= nf1; t1 <= trip; t2 <= t1;
         if (rst) begin
@@ -429,9 +437,9 @@ module channel_core #(
         .a(enc_a), .b(enc_b), .z(enc_z), .count(count), .index_seen(z_seen), .fault(encoder_bad));
     // motion counts the way the windings turn (dir), except while identify.v runs: it measures dir from the raw count
     motion #(.EVERY(EVERY)) move (.clk(clk), .rst(rst), .tick(adc_done), .hold(!going), .dir(dir && !ident_active), .mode(aux[3:2]), .count(count),
-        .target(target), .limit(iq_cmd), .g1(g1), .g2(g2), .iq_out(iq_want), .position(position), .speed(speed));
+        .target(target), .limit(iq_cmd), .g1(g1), .g2(g2), .iq_out(iq_want), .position(position), .speed(speed), .at_target(at_target));
     safety #(.TIMEOUT(TIMEOUT), .RAMP_STEP(RAMP_STEP), .RAMP_MAX(RAMP_MAX)) safe (.clk(clk), .rst(rst),
-        .tick(adc_done), .heartbeat(heartbeat), .fast(fast), .halt(halt), .logic_present(1'b1),
+        .tick(adc_done), .heartbeat(heartbeat), .fast(fast || link_brake || keep_position), .halt(halt), .logic_present(1'b1),
         .run_req(run_req && (nf2 || run) && !t2 && !tripped && (adc_ready || (run && !awake)) && mul_ok && !halt),
         .clear_fault(clear_fault), .sense_bad(sense_bad), .ia(ia), .ib(ib), .ic(ic), .id_cmd(id_total), .iq_cmd(iq_safe), .id_ref(id_ref),
         .iq_ref(iq_ref), .state(state), .run(run), .fault_over(fault_over), .fault_link(fault_link), .fault_sense(fault_sense));
@@ -514,5 +522,35 @@ module encoder_guard(
                 travel <= travel + {{13{delta[1]}},delta};
             end
         end
+    end
+endmodule
+
+
+// Only a settled position can be held. A moving target, stale history,
+// broken feedback, STOP or leaving the window makes hold unavailable
+// until a new RUN. Brake mode uses the ordinary fast-stop torque command
+// down to 16 counts/ms (~117 rpm). The ordinary ramp finishes the stop.
+module link_response (
+    input wire clk, rst, tick, request, healthy, lost, at_target,
+    input wire [1:0] policy, state,
+    input wire signed [15:0] speed,
+    output wire hold, braking, joint
+);
+    localparam [1:0] BRAKE=1, POSITION=2, RUN=1, RAMP=2;
+    reg [8:0] settled;
+    reg brake_ready;
+    wire slow = speed >= -16'sd4 && speed <= 16'sd4;
+    wire moving = speed <= -16'sd16 || speed >= 16'sd16;
+    wire eligible = healthy && request && policy==POSITION && at_target && slow;
+    wire autonomous = state==RAMP && lost && request && healthy;
+    assign joint = eligible && settled==400;
+    assign hold = autonomous && joint;
+    assign braking = autonomous && policy==BRAKE && moving && brake_ready;
+    always @(posedge clk) begin
+        if (rst || !eligible || state==0 || (state==RAMP && !lost)) settled <= 0;
+        else if (tick && state==RUN && settled!=400) settled <= settled+1'b1;
+        if (rst || !healthy || !request || state==0 || policy!=BRAKE || !moving)
+            brake_ready <= 0;
+        else if (tick && state==RUN) brake_ready <= 1;
     end
 endmodule

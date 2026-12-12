@@ -112,7 +112,12 @@ module can_regs2 #(parameter [10:0] ID = 11'h100) (
             4'd5: step <= 4'd6;
             4'd6: if (addr[7]) begin
                     step <= 4'd0;
-                    case (addr[5:0])
+                    // During autonomous operation allow only STOP. This
+                    // includes holding a joint with a silent host. Never
+                    // update its setpoint, gains or limits on reconnect.
+                    if (status[4] && status[2]) begin
+                        if (addr[5:0]==0 && !value[0]) run_req <= 0;
+                    end else case (addr[5:0])
                         5'd0: begin run_req <= value[0]; clear_fault <= value[1]; end
                         5'd1: iq_cmd <= value;
                         5'd2: id_cmd <= value;

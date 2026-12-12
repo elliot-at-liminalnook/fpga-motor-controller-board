@@ -84,7 +84,7 @@ READS = [
     (3, "03 09 1E", P.signed16, 2334, 0, "kp"),
     (4, "04 09 9F", P.signed16, 2463, 0, "ki"),
     (5, "05 00 00", int, 0, 0, "heartbeat reads as 0"),
-    (6, "06 14 06", lambda v: tuple(R.split_settings(v).values()), (False, True, 1, 20), None, "settings: filter fast, phase filter in, mode 1, 20 A"),
+    (6, "06 14 06", lambda v: tuple(R.split_settings(v).values()), (False, True, 1, 20, "ramp"), None, "settings: filter fast, phase filter in, mode 1, 20 A"),
     (7, "07 01 9A", R.counts_per_ms_to_rpm, 3002.93, 0.01, "target: 410 counts/ms x 7.32421875 = 3002.93 rpm"),
     (8, "08 03 25", lambda v: R.decode_status(v).state_name, "RUN", None, "status 0x0325"),
     (9, "09 FC 1F", R.q15_to_amps, -5.0, 0.003, "id measured"),

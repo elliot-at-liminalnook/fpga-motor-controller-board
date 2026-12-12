@@ -32,7 +32,8 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
     input  wire signed [15:0] target, limit, g1, g2,
     output reg  signed [15:0] iq_out,
     output reg  signed [31:0] position,
-    output reg  signed [15:0] speed
+    output reg  signed [15:0] speed,
+    output wire at_target
 );
     reg [W-1:0] last;
     reg [7:0]   n;
@@ -49,6 +50,8 @@ module motion #(parameter EVERY = 20, parameter CPR = 8192, parameter W = 13) (
     endfunction
     wire signed [31:0] moved = position - pos_then;
     wire signed [31:0] err_now = (mode == 2'd2) ? {{16{target[15]}}, target} - position : {{16{target[15]}}, target} - moved;
+    // Use full position, including the high word that CAN reads omit.
+    assign at_target = mode == 2 && err_now >= -32'sd64 && err_now <= 32'sd64;
     // ONE MULTIPLIER, USED THREE TIMES IN A ROW (2026-12-09). Written as three "*" this module took 3,250 of the
     // FPGA's logic cells per channel, and the two-channel design did not fit the GW5A-25 (23,040). The update
     // happens once a millisecond; a few more clocks do not matter.

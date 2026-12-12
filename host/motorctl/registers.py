@@ -142,18 +142,23 @@ def volts_to_vbus_code(volts):
     return max(0, min(4095, int(round(volts / VBUS_PER_CODE))))
 
 
-def settings_word(current_filter_slow=False, phase_filter_in=False, mode=MODE_TORQUE, field_weakening_amps=0):
+LINK_ACTIONS = ("ramp", "brake", "hold")
+
+
+def settings_word(current_filter_slow=False, phase_filter_in=False, mode=MODE_TORQUE, field_weakening_amps=0, link_action="ramp"):
     """Register 6 from its parts."""
     if mode not in MODE_NAMES:
         raise ValueError(f"mode {mode!r} is not 0 (torque), 1 (speed) or 2 (position)")
     if not isinstance(field_weakening_amps, int) or not 0 <= field_weakening_amps <= 255:
         raise ValueError("field weakening is a whole number of amps, 0 to 255 (the FPGA holds it at 165)")
-    return (field_weakening_amps << 8) | (mode << 2) | (int(bool(phase_filter_in)) << 1) | int(bool(current_filter_slow))
+    if link_action not in LINK_ACTIONS:
+        raise ValueError("link_action must be ramp, brake or hold")
+    return (field_weakening_amps << 8) | (LINK_ACTIONS.index(link_action) << 4) | (mode << 2) | (int(bool(phase_filter_in)) << 1) | int(bool(current_filter_slow))
 
 
 def split_settings(raw):
     return {"current_filter_slow": bool(raw & 1), "phase_filter_in": bool(raw & 2), "mode": (raw >> 2) & 3,
-            "field_weakening_amps": (raw >> 8) & 0xFF}
+            "field_weakening_amps": (raw >> 8) & 0xFF, "link_action": (LINK_ACTIONS + ("reserved",))[(raw >> 4) & 3]}
 
 
 # ------------------------------------------------------------------ the status word
