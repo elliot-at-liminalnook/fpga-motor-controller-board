@@ -69,6 +69,31 @@ def check():
         errors.append(abs(t[-g.n]/hand-1))
     print('Fin relative errors',errors)
     assert errors[-1]<.02 and errors[-1]<errors[0]
+    # Reverse solves must recover a direct result with asymmetric loads.
+    # Each source is cubic in current with a different spatial weight.
+    from holding import responses, estimate, TA
+    g=Grid(1.,8.,6.)
+    g.build(np.ones((4,*g.shape)),[],np.ones(g.shape),.4,air=10)
+    class Fixture:
+        grid=g
+        pads={'TH1.1':[0,0,1,1],'TH1.2':[1,0,2,1],
+              'TH2.1':[6,5,7,6],'TH2.2':[7,5,8,6]}
+        def load(self,a,kind,active,sector):
+            p=g.empty()
+            p[0,3,4]=1.
+            p[0,0,0]=a*a*.003*(sector+1)
+            if active==2:
+                p[0,5,7]=a**3*.0001*(6-sector)
+            return p,{}
+    fixture=Fixture()
+    probes,inverse=responses(fixture)
+    _,predict=estimate(fixture,{},inverse)
+    p=g.empty()
+    p[0,3,4]=1.
+    p[0,0,0]=22.5**2*.003*4
+    p[0,5,7]=22.5**3*.0001*5
+    assert np.max(abs(predict(22.5)[3,1]-TA-probes@g.solve(p)))<1e-9
+    print('PASS independent motor sectors, reciprocal sensor solves, cubic interpolation')
     print('PASS slab, plated array, transient convergence, insulated end fin')
 
 

@@ -567,3 +567,40 @@ U11.13 and U12.13 even in the nominal case. Compare shorter branches,
 per-branch damping and output slew in a receiver-specific model.
 Measure the waveforms, input clamp current and actual clock counts,
 including driver-to-ADC handoff. Repeat timing after any layout change.
+
+### Steady holding current at the board sensors
+
+Use the same inputs as the contact check. Use `--pitch 1` with the
+default two coolers and `--pitch .5 --sink .1` to refine the strong
+cooler. The output is an **upper screen at the sensors only**.
+
+```sh
+python3 holding.py "$S/filled.json.gz" "$F" "$CAM" "$S/holding-1.csv"
+python3 holding.py "$S/filled.json.gz" "$F" "$CAM" "$S/holding-.5.csv" --pitch .5 --sink .1
+```
+
+For a given cooler and interface the steady conductance matrix K is
+symmetric. With unit heat distributed on the two lands of a thermistor
+in proportion to pad area, solve Kx = w. Then for any power vector p,
+the area-weighted temperature rise wᵀ K⁻¹ p equals xᵀ p. Do this once
+per sensor. Reuse both responses while varying electrical angle and
+current. As a check solve the forward problem at 25 A with sectors
+3 and 1 and require agreement within 10⁻⁵ °C at both sensors.
+
+Keep fixed background and 5 A battery-path losses. Assume independent
+rotor sectors for each motor, including both current signs for each
+dominant phase. Add the first motor and background in one sector to
+the second motor's incremental losses in the other. In this model
+the conduction share is affine in current and the current-squared
+losses have degree at most three. Fit the exact cubic from 0, 10, 20
+and 30 A. Search each of the 36 combinations for the largest equal
+winding amplitude up to 30 A compatible with both probes at 81, 78 or
+75 °C. The latter two are reserve sensitivities. The interpolated
+probe average can differ from the maximum cell under the pad reported
+by spatial.py. Verify the actual sensor response and filtering.
+
+This assumes constant material properties and never simulates a closed
+thermal controller. The six sectors are discrete rotor angles. Resolve
+intermediate angles, current ripple, shaft load, local heating, ambient,
+position error, motor sensors and motor winding temperature separately.
+A value capped at 30 A says nothing about higher current.
