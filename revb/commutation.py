@@ -68,14 +68,18 @@ def simulate(config,amps,bus,gate,clamp,step,method,bias=12,scale=1,pull=2,clamp
     text=deck(config,amps,bus,gate,clamp,step,method,bias,scale,pull,clamp_nH)
     return measure(text,config,amps,bus,bias)
 
-def measure(text,config,amps,bus,bias,observe=None):
+def transient(text):
     with tempfile.TemporaryDirectory() as td:
         Path(td,'b.cir').write_text(text)
         p=subprocess.run(['ngspice','-b','b.cir'],cwd=td,text=True,capture_output=True,timeout=35)
         if p.returncode or 'aborted' in p.stderr.lower() or not Path(td,'data').exists():
             raise RuntimeError(p.stderr[:240])
-        values=np.loadtxt(Path(td,'data'))
+        return np.loadtxt(Path(td,'data'))
+def measure(text,config,amps,bus,bias,observe=None,aux=0):
+    values=transient(text)
     t,h,l,gh,gl,ih,il,i,*extra=values.T
+    diagnostics=extra[-aux:] if aux else []
+    if aux:extra=extra[:-aux]
     j,vc=extra if extra else (np.zeros_like(t),np.zeros_like(t))
     check(np.isfinite(values).all() and t[-1]>=3.499e-6 and np.all(np.diff(t)>0),'waveform')
     _,(_,r,ind),_,(cap,rs,_)=config
@@ -92,7 +96,7 @@ def measure(text,config,amps,bus,bias,observe=None):
                 heat_uJ=np.trapezoid(np.maximum(h*ih,0),t)*1e6,
                 damp_uJ=rs*np.trapezoid(j*j,t)*1e6,flux=flux,charge=charge)
 
-    if observe:result.update(observe(t,h,l,gh,gl,ih,il))
+    if observe:result.update(observe(t,h,l,gh,gl,ih,il,*diagnostics))
     return result
 
 def run(path,scale=1,reference=False):

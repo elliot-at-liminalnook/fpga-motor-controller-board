@@ -123,3 +123,20 @@ All comparison groups met the same numerical tolerances with additional 1 ns tra
 ## Clock and malformed input checks
 
 The previous [control model](control.py) continued issuing both currents when the local timestamp was NaN. A missing stop state could be interpreted as a release. The shared path now requires a monotonic unsigned 64-bit integer timestamp and explicit Boolean safety inputs. A bad clock trips both axes. A malformed local sample or overflowing impedance calculation trips the affected axis and retains its invalid-data flag in telemetry. [Injection checks](integration.py) verify loss of authority and continued operation of the unaffected axis. A clock that stops delivering updates altogether still requires a separate hardware watchdog.
+
+## When the fault changes the current ramp
+
+**The fastest branch still defeats the measurement range.** The [coupled model](fault_loop.py) connects a 10 mΩ branch to the opposite rail at 1.5 µs, ramping the connection over 1 ns with an ideal power-preserving ratio. It starts with 60 A of imposed signed load and zero branch current. Branch voltage now determines the extra current. Detector filters and independent latches consume the resulting total current, and the gate command responds through a matched 45 ns delay and a 1.82 ns output time constant. Either the PWM mask or DIS is deliberately defeated. The surviving DIS path uses the same 100 pF and 70% threshold assumptions as above. The driver operates at 12 V with 2 Ω modeled output impedance plus the external resistor. All delays and fault inductances remain hypotheses.
+
+| Gate and surviving path | Worst A at 0.5 µH | At 2 µH | At 4 µH | Worst V across switch during fault |
+|---|---|---|---|---|
+| 10 Ω PWM mask | 90.87 | 72.58 | 69.32 | 92.71 |
+| 10 Ω active DIS | 96.43 | 76.29 | 72.68 | 94.65 |
+| 10 Ω passive DIS | 125.30 | 83.88 | 76.51 | 103.15 |
+| 22 Ω PWM mask | 103.75 | 76.24 | 71.21 | 83.16 |
+| 22 Ω active DIS | 109.17 | 79.93 | 74.55 | 83.79 |
+| 22 Ω passive DIS | 137.27 | 87.44 | 78.36 | 88.78 |
+
+Each current entry takes the maximum over two polarities, two mounting cases, 50.4 and 60.3 V, and converged methods. Every 0.5 µH case crossed the 80 A span. At 2 µH only the passive backup crossed, though 79.93 A leaves effectively no margin. At 4 µH none crossed. The imposed-ramp screen and this model ask different questions. Current here slows as voltage commutates. The 80 A crossing is a measurement warning, not a switch rating or a permitted operating current. Even the faster 10 Ω mask left up to 26.84 A of additional branch current after two microseconds at 0.5 µH. No evidence here verifies interruption, thermal survival or clearing the stored energy.
+
+[432 runs](evidence/loop.csv) had one failed reverse-polarity, 0.5 µH passive case. A [10 nF equivalent](evidence/loop-extra.csv) also failed that step. [2 nF normalization](evidence/loop-two.csv) completed the missing waveform. [All 144 groups](evidence/loop-combined.csv) then met the prior voltage, energy, time and current tolerances with full method coverage. Initial ramp must be within 12% of supply divided by branch inductance, integrated branch flux within 0.5%, and the modeled propagation plus output RC within 1 ns. A rail short through both transistors, sensing saturation, response of a real driver, gate loop parasitics, post-fault cooling and physical common causes remain outside this test.

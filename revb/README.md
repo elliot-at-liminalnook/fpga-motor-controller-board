@@ -137,3 +137,16 @@ python3 -B revb/tuning.py board/rev-b/out/logic/tuning.csv > board/rev-b/out/tun
 ```
 
 [Gain injection](tuning.py) writes a simulation-only derived module into the output directory. The [plant](rtl/plant.cpp) scales the proportional gain by inductance ratio times 48 V divided by bus voltage and integral gain by 48 V divided by bus voltage. Winding resistance and correction stay fixed. The nominal 48 V, 16 µH results must match the original observations. A scaled model cannot be promoted to hardware without checking range, stability, ripple and sampling delays beyond the stationary study.
+
+## Feedback from a branch fault
+
+```sh
+out=board/rev-b/out
+python3 -B revb/fault_loop.py "$out/loop.csv"
+python3 -B revb/fault_loop.py --retry "$out/loop.csv" "$out/loop-extra.csv" 10
+python3 -B revb/fault_loop.py --retry "$out/loop.csv" "$out/loop-two.csv" 2
+python3 -B revb/fault_loop.py --compare "$out/loop.csv" "$out/loop-two.csv" > "$out/loop-combined.csv"
+cmp "$out/loop-combined.csv" revb/evidence/loop-combined.csv
+```
+
+Review unsuccessful attempts too. The 10 nF retry did not recover the missing waveform on the development machine.
