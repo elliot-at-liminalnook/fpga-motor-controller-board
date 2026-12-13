@@ -93,6 +93,16 @@ def run():
     st.pages[1][1]^=1
     check(st.read() is None,'invalid both')
     reject(lambda:st.save(0,1.1))
+    st=Store('axis')
+    st.save(0,1)
+    st.read()['gain']=0
+    check(st.read()['gain']==1,'immutable read')
+    st.save(.001,1)
+    st.pages[0][0]['gain']=float('nan')
+    check(st.read()['version']==1,'nonfinite calibration fallback')
+    st.pages[0]=[{}]
+    check(st.read()['version']==1,'malformed calibration fallback')
+    reject(lambda:st.save(0,True))
     r=Recorder()
     def simulate(trace):
         n=ready()

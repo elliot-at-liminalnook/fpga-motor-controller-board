@@ -1,5 +1,5 @@
 """V5. Simulated differential encoder and independent absolute reference."""
-from math import pi,cos
+from math import isfinite
 from zlib import crc32
 from struct import pack,unpack
 from cases import check
@@ -9,13 +9,15 @@ def differential(bit):
     return (1,-1) if bit else (-1,1)
 
 def receive(pair):
+    if not isinstance(pair,(tuple,list)) or len(pair)!=2:raise ValueError('line')
     diff=pair[0]-pair[1]
-    if abs(diff)<.2:raise ValueError('line')
+    if not isfinite(diff) or abs(diff)<.2:raise ValueError('line')
     return int(diff>0)
 
 GRAY=(0,1,3,2)
 class Encoder:
     def __init__(self,cpr):
+        if type(cpr) is not int or cpr<=0:raise ValueError("counts per revolution")
         self.count=0
         self.prev=0
         self.index=None
@@ -43,9 +45,11 @@ class Encoder:
             return False
         stamp,code=unpack('<IH',frame[:6])
         age=delta(now,stamp)
-        if not 0<=age<=100:self.error='stamp'
+        if not 0<=age<=100:
+            self.error='stamp'
+            return False
         estimate=code+velocity*age*1e-6*65536
-        if abs(delta(estimate,self.count/self.cpr*65536,16))>65536*5/(360*7):
+        if not isfinite(estimate) or abs(delta(estimate,self.count/self.cpr*65536,16))>65536*5/(360*7):
             self.error='angle mismatch'
         return not self.error
 
@@ -78,6 +82,14 @@ def run():
         check(e.error,bad)
         tests.append((bad,j,e.error))
     check(Encoder(4096).verify(absolute(0,0),0,0),'stationary')
+    for invalid in (float('nan'),float('inf'),-float('inf'),1e308):
+        e=Encoder(4096)
+        check(not e.verify(absolute(0,32768),100,invalid),'nonfinite estimate')
+        check(not e.verify(absolute(1,0),1,0),'fault latches')
+    for line in ((),(1,), (float('nan'),1),(1,float('inf')),(-1e308,1e308)):
+        e=Encoder(4096)
+        e.edge(line,differential(0),differential(0))
+        check(e.error=='line','invalid line')
     return tests
 
 if __name__=='__main__':print(run())

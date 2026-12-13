@@ -22,6 +22,8 @@ def epochs(axes):
 def group(nodes,packets,receipt,confidence,t):
     # Host barrier in simulation. Losing the final message cannot be undone.
     if (not nodes or not len(nodes)==len(packets)==len(receipt)==len(confidence)
+        or len({n.node for n in nodes})!=len(nodes)
+        or any(len(b)!=64 for b in packets) or len({bytes(b[8:12]) for b in packets})!=1
         or not all(receipt) or not all(0<=u<=2.5 for u in confidence)):
         for n in nodes:n.trip()
         return False
@@ -32,6 +34,13 @@ def group(nodes,packets,receipt,confidence,t):
     return True
 
 def run():
+    for duplicate in (True,False):
+        pair=[ready(),ready()]
+        if not duplicate:pair[1].node=8
+        frames=[packet(1,n.node,1,9,500 if duplicate else 500*(i+1),[A,B])
+                for i,n in enumerate(pair)]
+        check(not group(pair,frames,[True]*2,[0]*2,0) and all(n.latched for n in pair),
+              'duplicate node identity or execution time mismatch')
     for count in (12,24):
         for loss,uncertainty in [(False,2.5),(True,2.5),(False,2.51)]:
             nodes=[ready() for _ in range(count)]

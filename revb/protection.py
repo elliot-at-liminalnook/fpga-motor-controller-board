@@ -1,7 +1,7 @@
 """Counterexample-driven fault model. This code has no physical outputs."""
 from dataclasses import dataclass
 from itertools import product
-from math import exp
+from math import exp,isfinite
 from cases import check,P,H
 from energy import allocate
 
@@ -57,7 +57,9 @@ def precharge(vpack,vlink,pack_current,welded=False,overtemp=False,complete=Fals
     return 'qualified' if complete else 'confirm'
 
 def grant(draw,charge,timestamp,now,request):
-    if not 0<=now-timestamp<5000:return [0.]*len(request)
+    if (not 0<=now-timestamp<5000 or draw<0 or charge<0
+        or not all(isfinite(v) for v in (draw,charge,*request))):
+        return [0.]*len(request)
     take=allocate([max(0,x) for x in request],draw)
     give=allocate([max(0,-x) for x in request],charge)
     return [a-b for a,b in zip(take,give)]
@@ -93,6 +95,11 @@ def run():
                 r=grant(60,charge,0,now,[1,-5,20,-15]*n)
                 check(sum(max(x,0) for x in r)<=60+1e-9 and sum(max(-x,0) for x in r)<=charge+1e-9,'budget')
                 if now==5000:check(not any(r),'expiry')
+    for bad in (float('nan'),float('inf'),-float('inf'),-1):
+        check(grant(bad,1,0,0,[100,-2])==[0,0],'invalid draw')
+        check(grant(1,bad,0,0,[100,-2])==[0,0],'invalid regen')
+        if not isfinite(bad):
+            check(grant(100,100,0,0,[bad,2])==[0,0],'invalid branch')
     # 50.4 V recovering to a 40 V link across 30 mOhm under a welded path.
     surge=(50.4-40)/.03
     check(surge>300,'welded recovery')

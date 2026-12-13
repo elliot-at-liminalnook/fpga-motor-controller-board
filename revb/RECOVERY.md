@@ -66,3 +66,12 @@ The old FPGA fixture failed the added sensor-dropout test. It retained permissio
 [Seed 2 placement after the restart fix](evidence/restart-timing.json) meets the 43.2 MHz fixture screen for P and H. The independent multiplier checks found worst delays of 7.798 and 8.282 ns and 22 and 10 calibrated wire segments respectively. Each log retains eight warnings. This evidence covers the correction-disabled resource fixture with an arbitrary pin assignment. External timing, asynchronous input qualification, the optional correction build and actual board integration remain open.
 
 An invalid sensor previously caused telemetry encoding to throw, and the next valid sample concealed the local trip. [State capture](trace.py) now zeros the invalid sample fields together, marks bit 6, preserves the local fault on bit 1 until rearm and leaves the other axis intact. [Regressions](integration.py) cover NaN, infinities, both signed overflow boundaries and recovery. This is a diagnostic convention for the offline model. Consumers must reject invalid samples.
+
+## Invalid inputs and coordinated motion
+
+Additional offline counterexamples found after b357b01 now have regressions.
+
+- An invalid velocity hid a half-turn encoder disagreement because comparisons with NaN returned false. [Encoder checks](feedback.py) latch nonfinite angle predictions and invalid differential inputs. The receiver is a behavioral model. Physical line-fault coverage remains unknown.
+- Corrupt calibration containing NaN could interrupt fallback. The [two-slot store](control.py) rejects malformed pages, checks the version and types, and isolates read results from the stored data. The tests still require the old record to survive a torn write.
+- A nonfinite draw limit granted the full requested draw in the [allocation model](energy.py). The [supervisor](protection.py) now returns zero grants for invalid limits or branch requests. This model cannot disconnect a real supply.
+- The [coordination model](epochs.py) accepted two commands scheduled 500 µs apart as one synchronized group. It now rejects mismatched execution timestamps and duplicate node IDs before enqueueing. Loss after the last common acknowledgment can still cause asymmetric motion.

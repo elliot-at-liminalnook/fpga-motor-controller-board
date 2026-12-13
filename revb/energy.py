@@ -1,11 +1,11 @@
 """V3/V4. SI units. Explicit counterexamples, never authorizes physical operation."""
-from math import cos, pi, sqrt, exp, log
+from math import cos, pi, sqrt, exp, log, isfinite
 from itertools import product
 from cases import H,P,kt,check
 
 def allocate(request,limit):
     # Water filling. Redistribute spare branch capacity to active loads.
-    if limit<0 or any(x<0 for x in request):raise ValueError('unsigned budget')
+    if not isfinite(limit) or limit<0 or any(not isfinite(x) or x<0 for x in request):raise ValueError('unsigned budget')
     grant=[0.]*len(request)
     for j,i in enumerate(sorted(range(len(request)),key=request.__getitem__)):
         grant[i]=min(request[i],limit/(len(request)-j))
