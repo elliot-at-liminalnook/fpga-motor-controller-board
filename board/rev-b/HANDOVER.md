@@ -2,6 +2,8 @@
 
 **Start with the [independent verification](independent/README.md) and [six physical steps](../../REV-B-PLAN.md#physical-board-run).** The December 13 priority change paused the switching work at `72e10ad`. The six-layer board at `75b745b` uses the 51 Ω gate circuit. The fault detector still sees excessive voltage in a model. Do not assemble the alternate circuit by inference.
 
+On `d1117b5`, the [sensitivity study](independent/SENSITIVITY.md) traced much of the fault delay variation to the Zener diode. Evaluate early trips as well as late trips. Keep the large modeled pad-to-sensor temperature gap and extra control period in the regression cases.
+
 The [revised solder and hole geometry](independent/ORIENTATION.md) passed the orientation replay, including actual module contacts, clip holes and 16 transistor stencils. Keep the solder process hold. The geometry change requires new physical inputs for electrical and heat checks.
 
 The [independent circuit comparison](independent/XYCE.md) confirms the pin violation and identifies a promising clamp move. The [six FPGA proofs](independent/FORMAL.md) cover synchronous logic. They do not cover transistor turnoff or a stopped clock.

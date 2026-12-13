@@ -146,6 +146,7 @@ def heat(path,amp,h):
 
 
 def generate(folder=OUT,step=.125,pitches=(2.,1.,.5)):
+    folder.mkdir(parents=True,exist_ok=True)
     db=Cache()
     start=time.monotonic()
     print('Contact clearance', dimple_check(db))

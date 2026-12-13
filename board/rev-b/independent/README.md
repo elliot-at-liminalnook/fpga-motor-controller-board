@@ -10,6 +10,8 @@ The [run plan](../../../REV-B-PLAN.md#independent-checks-now-lead-steps-5-and-6)
 
 Two circuit solvers [reproduced the voltage spikes and fault input problem](XYCE.md). Six [FPGA proofs](FORMAL.md) cover command exclusion, vetoes, restart, expiry, support and recorder isolation.
 
+The [sensitivity study](SENSITIVITY.md) ranks the biggest uncertainties in fault delay, temperature and motor control. A one-sample delay and the sensor's distance from the switch both matter.
+
 The [first trial ZIP](FAB.md) matched every exported layer. Always test the final ZIP separately.
 
 ## Run locally

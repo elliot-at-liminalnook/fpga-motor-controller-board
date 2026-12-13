@@ -17,6 +17,20 @@ def column(gap,air=0.,pad=2.,mass=1.):
 
 
 class Material(unittest.TestCase):
+    def test_clean_output_directory(self):
+        # A first run of the geometry generator has no prior heat output.
+        from pathlib import Path
+        from tempfile import TemporaryDirectory
+        from unittest.mock import patch
+        with TemporaryDirectory() as tmp, patch.object(plate,'Cache'), \
+             patch.object(plate,'dimple_check',return_value=0), \
+             patch.object(plate,'raster',return_value=(None,2.)), \
+             patch.object(plate,'plane',return_value=dict(h=2.)):
+            target=Path(tmp)/'out'/'heat'
+            plate.generate(target,pitches=(2.,))
+            with np.load(target/'primary_2.npz') as data:
+                self.assertEqual(float(data['h']),2.)
+
     def test_hole_on_cell_corner(self):
         # A symmetric hole centered at the common corner of four equal
         # cells has one quarter of its wall in each one.

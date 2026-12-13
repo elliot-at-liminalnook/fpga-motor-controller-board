@@ -19,6 +19,8 @@ schematic and BOM → routing and assembly checks → engineering review → sep
 
 The [extended scope](REV-B-PLAN.md#add-the-first-board-risk-checks-to-the-same-run) adds circuit replay, logic proof, footprint orientation and sensitivity first. Run the [orientation and drawing checks](board/rev-b/independent/ORIENTATION.md) after every footprint change. Preserve the known-bad stencil, via and connector tests. Hardware fit, motor simulation and mutation coverage follow. Repeat the [61 paired circuit simulations](board/rev-b/independent/XYCE.md) and [six unbounded logic proofs](board/rev-b/independent/FORMAL.md) with their negative controls. Show proof assumptions and planted failures. An analytical control can pass while the physical case disagrees. The [two thermal calculations](board/rev-b/independent/THERMAL.md) agree on the cooling benefit and fail the warm-up comparison.
 
+Rerun [the SALib sensitivity checks](board/rev-b/independent/SENSITIVITY.md) after any revision to the detector, motor gains, timing, losses or cooling. Compare the same ranges before judging an improvement. Preserve the independent numerical controls. Ranking uncertainty does not establish safe operating limits.
+
 ## Implementation evidence
 
 [Gate results](revb/RESULT.md) and [rebuild](revb/README.md). A green regression can reproduce an expected failure. Unresolved hardware gates keep the design on hold.
