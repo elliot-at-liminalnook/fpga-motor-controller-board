@@ -13,7 +13,27 @@ def grid():
     return product((10,15),(30,-30,60,-60),(2,5),(.25,1.5),(0,30,48),
                    (('trap',.2),('trap',.1),('gear',.1)))
 
-def one(g,a,n,k,tau,m,h,scale=1,settle=3000,*,snub=0,lead=1,damped=False):
+def reference(text,point):
+    """Move the numerical reference only. The isolated charge computers keep
+    their own zero and sense differences. No physical connections added."""
+    check(point in ('ph','d1','diode'),'numerical reference')
+    out=['* Relative to '+point,f'Vref {point} 0 0']
+    changed=set()
+    for line in text.splitlines():
+        if line.startswith(('Vbus ','Iload ','Clocal ','Ltl ','Cslo ')):
+            k,a,b,rest=line.split(' ',3)
+            check(b=='0','external return')
+            line=f'{k} {a} ret {rest}'
+            changed.add(k)
+        if line.startswith('.nodeset'):continue
+        if line.startswith('wrdata'):
+            for k in ('sl','z','tapl','plo'):
+                line=line.replace(f'v({k})',f'v({k},ret)')
+        out.append(line)
+    check({'Vbus','Iload','Clocal','Ltl'}<=changed,'return topology')
+    return '\n'.join(out)+'\n'
+
+def one(g,a,n,k,tau,m,h,scale=1,settle=3000,*,snub=0,lead=1,damped=False,point=None):
     c=CONFIGS[3]
     text=deck(c,a,50.4,g,.4,h,m,scale=scale,source_nh=n,common=k)
     text=sink_path(text,g,a)
@@ -30,7 +50,8 @@ def one(g,a,n,k,tau,m,h,scale=1,settle=3000,*,snub=0,lead=1,damped=False):
     text=text.replace('v(z)\n','v(z) i(Vsense)\n')
     if damped:
         check(m=='trap','XMU applies only to trapezoidal integration')
-        text=text.replace('.options method=trap ','.options method=trap xmu=.495 ')
+        xmu='.475' if point else '.495'
+        text=text.replace('.options method=trap ',f'.options method=trap xmu={xmu} ')
     if snub:
         # One series RLC path per device. Connect to the terminals outside
         # the modeled source inductance, including the freewheel device.
@@ -40,6 +61,7 @@ def one(g,a,n,k,tau,m,h,scale=1,settle=3000,*,snub=0,lead=1,damped=False):
                           f'Cs{tag} p{tag} {s} {snub}n'])
         text=text.replace('.options ','\n'.join(lines)+'\n.options ')
         text=text.replace('i(Vsense)\n','i(Vsense) i(Lshi) v(phi,ph) i(Lslo) v(plo)\n')
+    if point:text=reference(text,point)
     def probe(t,driven,idle,gh,gl,ih,il,d,*extra):
         ns=t*1e9-settle
         check(abs(d[0]-abs(a))<.1,'freewheel')

@@ -326,3 +326,12 @@ python3 -B revb/snubber.py "$d/rc2.csv" 2 4000
 python3 -B revb/snubber.py "$d/rcdc.csv" 1 0
 python3 -B revb/snubber.py --compare "$d/rc.csv" "$d/rc2.csv" "$d/rcdc.csv"
 ```
+
+For the separate [numerical reference](STORAGE.md#solver-diagnosis) trials, keep the earlier attempts and use a separate comparison. The last argument to each simulation is the charge integrator scale.
+
+```sh
+python3 -B revb/snubber.py anode "$d/anode.csv" 1
+python3 -B revb/snubber.py cathode "$d/cathode.csv" 1
+python3 -B revb/snubber.py cathode "$d/cathode5.csv" 5
+python3 -B revb/snubber.py --relative "$d"/{anode,cathode,cathode5}.csv
+```

@@ -5,7 +5,7 @@ import csv,json
 from cases import ROOT,check
 import pack_grants
 import settling,diode_storage
-import engagement,diode_bridge
+import engagement,diode_bridge,snubber
 import shared_dump
 import thermal_loss
 import transfer,source_study,source_trip,manual_veto,short_veto
@@ -33,6 +33,13 @@ def run():
     compare("grants.csv",pack_grants.run)
     compare("settling.csv",settling.run)
     compare("engagement.csv",engagement.run)
+    compare('rc-summary.csv',snubber.compare,E/'rc.csv')
+    compare('rc-retry.csv',snubber.compare,*(E/f'{f}.csv' for f in ('rc','rc2','rcdc')))
+    for name,failed in [('rc',60),('rc2',72),('rcdc',63)]:
+        check(sum(bool(x['error']) for x in rows(name+'.csv'))==failed,'damping solver failures')
+    check(sum(x['status']=='missing' for x in rows('rc-retry.csv'))==23
+          and sum(x['status']=='disagreement' for x in rows('rc-retry.csv'))==1,
+          'damping negative controls')
     compare("diode-summary.csv",diode_bridge.compare,E/'diode.csv')
     check(sum(bool(x['error']) for x in rows('diode.csv'))==41,'bridge failures')
     for tau,complete,high in [('0',32,0),('30',17,2),('48',14,10)]:

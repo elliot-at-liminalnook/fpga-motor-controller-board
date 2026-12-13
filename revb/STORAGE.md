@@ -27,3 +27,11 @@ The [separate trial](snubber.py) keeps the original local rail damping, 2 nH sou
 Repeat with Gear at 0.1 and 0.05 ns and trapezoidal integration at 0.05 ns with XMU 0.495. The ngspice 46 manual section 11.1.4 describes this slight numerical damping and the risk of hiding physical ringing. The installed solver is version 47. Retain the original undamped failures. Require the same 0.2 V, 0.2 A and 2 µJ spread limits including new channels, 0.5% charge and flux residuals, 0.5 V final gate magnitude and recovery charge spread at most the larger of 1 nC or 1%. This experiment is pending and cannot qualify the hardware.
 
 The [first damping run](evidence/rc.csv) at 3268b4d left [all 24 groups incomplete](evidence/rc-summary.csv). Many solves aborted during the artificial initial load ramp before the gate pulse. Recheck with a direct loaded DC starting point, retaining the exact initial gate, current and freewheel checks.
+
+## Solver diagnosis
+
+Of 72 runs per condition, the initial series failed 60, [alternate normalization and settling](evidence/rc2.csv) failed 72 and [direct DC](evidence/rcdc.csv) failed 63. Their [combined evidence](evidence/rc-retry.csv) leaves 23 missing groups and one with disagreement. Individual probes varying current and relative tolerances, diode resistance, integration step, bypass, matrix solver and charge representation did not reliably converge. No results from those probes are used for selection.
+
+To test sensitivity to subtracting two voltages near 50 V at a conducting junction, the [next deck](diode_bridge.py) takes the idle diode anode or cathode as numerical zero. The old ground becomes a floating return with all physical connections preserved. The auxiliary charge integrators use only voltage differences. The gate and source probes, local capacitor and added capacitors are still measured differentially. A DC starting hint dependent on the previous ground is omitted. Every initial-state check is retained.
+
+Use Gear at 0.1 and 0.05 ns and a distinct 0.05 ns trapezoidal trial with XMU 0.475. The stronger numerical damping could suppress real ringing, so keep the earlier failures separate. Within this new family compare all completed trials, requiring both methods, both steps and unchanged numerical agreement limits. No such numerical comparison validates actual device recovery.
