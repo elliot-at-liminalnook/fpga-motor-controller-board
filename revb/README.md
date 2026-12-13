@@ -239,3 +239,12 @@ cmp board/rev-b/out/hold.csv revb/evidence/hold.csv
 ```
 
 The first screen models isolated powered braking until a rail threshold. It preserves early rail exits and excessive mechanical work. The second compares moving and stationary loads across seven storage sizes.
+
+## Thermal policy comparison
+
+```sh
+python3 -B revb/thermal_policy.py > board/rev-b/out/thermal-policy.csv
+cmp board/rev-b/out/thermal-policy.csv revb/evidence/thermal-policy.csv
+```
+
+The fixture reports scalar current magnitudes for a stationary duty cycle. It is separate from the motion scheduler. No simulated temperature is a measured thermal limit.

@@ -23,6 +23,12 @@ def run():
     for name in ['motor','tuning']:
         compare(name+'-summary.csv',motor.run,E/(name+'.csv'),tuned=name=='tuning')
     compare('startup.csv',startup.sweep)
+    thermal=rows('thermal-policy.csv')
+    check(len(thermal)==216 and sum(x['status']=='over' for x in thermal)==59
+          and sum(x['status']=='support_required' for x in thermal)==9,'thermal cases')
+    reserve=[x for x in thermal if x['policy']=='reserve']
+    check(len(reserve)==72 and all(x['status']=='modeled' and float(x['peak_C'])<=110
+          and float(x['min_A'])>=15.625 for x in reserve),'holding reserve')
     isolated=rows('isolated.csv')
     check(len(isolated)==96 and sum(x['result']=='high_link' for x in isolated)==48
           and sum(x['fallback']=='work_exceeded' for x in isolated)==2,'isolated losses')
