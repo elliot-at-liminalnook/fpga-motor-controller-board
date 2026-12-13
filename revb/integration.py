@@ -48,6 +48,16 @@ def invalid_inputs():
         check(result[0]==0 and result[1]>0 and n.axes[0].faulted,'isolate bad sample')
         slots=decode(snapshot(n,500,1,[bad,REST[1]],result))[-1]
         check(slots[0][-1]==82 and slots[1][-1]==17,'isolated diagnostic')
+    for value,valid in ((2147.483647,True),(-2147.483648,True),
+                        (2147.483648,False),(-2147.483649,False)):
+        for sample in ((value,0),(0,value)):
+            n=ready()
+            check(n.receive(cmd,0),'range fixture')
+            sensors=[sample,REST[1]]
+            result=n.tick(500,sensors)
+            flags=decode(snapshot(n,500,1,sensors,result))[-1][0][-1]
+            check(n.axes[0].enabled==valid and flags==(17 if valid else 82)
+                  and result[1]>0 and (valid or not result[0]),'control and state range agree')
     n=Node((P,H))
     n.stop_test(True)
     n.stop_test(None)

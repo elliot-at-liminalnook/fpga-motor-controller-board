@@ -23,6 +23,7 @@ class Encoder:
         self.index=None
         self.cpr=cpr
         self.error=None
+        self.last_sample=self.last_receipt=None
 
     def edge(self,a,b,z):
         if self.error:return
@@ -48,10 +49,21 @@ class Encoder:
             return False
         stamp,code=unpack('<IH',frame[:6])
         age=delta(now,stamp)
-        if not 0<=age<=100:
+        acquired=now-age
+        if not 0<=age<=100 or acquired<0:
             self.error='stamp'
             return False
-        estimate=code+velocity*age*1e-6*65536
+        if self.last_sample is not None and (now<self.last_receipt or
+            not 0<acquired-self.last_sample<1<<31):
+            self.error='reference sequence'
+            return False
+        # A modulo angle alone cannot disambiguate a half turn or more.
+        turns=velocity*age*1e-6
+        if not abs(turns)<.5:
+            self.error='ambiguous advance'
+            return False
+        self.last_sample,self.last_receipt=acquired,now
+        estimate=code+turns*65536
         if not isfinite(estimate) or abs(delta(estimate,self.count/self.cpr*65536,16))>65536*5/(360*7):
             self.error='angle mismatch'
         return not self.error
@@ -70,7 +82,8 @@ def run():
         for n in range(9000):
             count=sign*n
             step(enc,count)
-            check(enc.count==count and enc.verify(absolute(-50,16*(count-sign)),0,sign*20000/4096),'rollover')
+            now=(1<<32)-100+50*n
+            check(enc.count==count and enc.verify(absolute(now-50,16*(count-sign)),now,sign*20000/4096),'rollover')
     tests=[]
     for bad in ('crc','frozen','stale','reverse','index','illegal','line','slip'):
         e=Encoder(4096)
@@ -79,12 +92,25 @@ def run():
             if bad=='illegal':step(e,j+2)
             if bad=='line':e.edge((1,1),(1,-1),(1,-1))
             code=0 if bad=='frozen' else j*16
-            frame=absolute(0 if bad=='stale' else j,code+(300 if bad=='slip' else 0))
+            frame=absolute(0 if bad=='stale' and j>=101 else j,code+(300 if bad=='slip' else 0))
             if bad=='crc':frame=bytes([frame[0]^1])+frame[1:]
             if not e.verify(frame,j,0):break
         check(e.error,bad)
         tests.append((bad,j,e.error))
     check(Encoder(4096).verify(absolute(0,0),0,0),'stationary')
+    for stamp,receipt in ((51,52),(50+(1<<32),51+(1<<32))):
+        e=Encoder(4096)
+        check(e.verify(absolute(50,0),55,0),'reference origin')
+        check(not e.verify(absolute(stamp,0),receipt,0),'reference ordering')
+    frozen=Encoder(4096)
+    check(frozen.verify(absolute(0,0),0,0) and not frozen.verify(absolute(0,16),1,0)
+          and frozen.error=='reference sequence','frozen timestamp with changing code')
+    for stamp in (49,50):
+        e=Encoder(4096)
+        check(e.verify(absolute(50,0),50,0) and not e.verify(absolute(stamp,0),51,0),'replay')
+    check(not Encoder(4096).verify(absolute(-1,0),0,0),'pre-epoch sample')
+    for rate,code in ((5000,32768),(-5000,32768),(10000,0),(-10000,0)):
+        check(not Encoder(4096).verify(absolute(0,code),100,rate),'wrapped prediction')
     for invalid in (None,True,10**500,float('nan'),float('inf'),-float('inf'),1e308):
         e=Encoder(4096)
         check(not e.verify(absolute(0,32768),100,invalid),'nonfinite estimate')

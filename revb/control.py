@@ -19,6 +19,14 @@ def valid_sample(x):
     return ((type(x) is float and isfinite(x)) or
             (type(x) is int and -(1<<63)<=x<1<<63))
 
+def state_word(x):
+    """Encode a signed micro-unit or reject a sample outside the current origin."""
+    if not valid_sample(x):return None
+    scaled=x*1e6
+    if not isfinite(scaled):return None
+    word=round(scaled)
+    return word if -(1<<31)<=word<1<<31 else None
+
 def delta(a,b,n=32):
     h=1<<(n-1)
     return (a-b+h)%(2*h)-h
@@ -106,7 +114,7 @@ class Axis:
 
     def tick(self,now,pos,vel):
         if not self.enabled: return 0.
-        if now>=self.deadline or not (valid_sample(pos) and valid_sample(vel)):
+        if now>=self.deadline or state_word(pos) is None or state_word(vel) is None:
             self.stop()
             return 0.
         if self.queue and self.queue[0].time<now:
