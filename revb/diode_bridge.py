@@ -13,7 +13,7 @@ def grid():
     return product((10,15),(30,-30,60,-60),(2,5),(.25,1.5),(0,30,48),
                    (('trap',.2),('trap',.1),('gear',.1)))
 
-def one(g,a,n,k,tau,m,h,scale=1,settle=3000):
+def one(g,a,n,k,tau,m,h,scale=1,settle=3000,*,snub=0,lead=1,damped=False):
     c=CONFIGS[3]
     text=deck(c,a,50.4,g,.4,h,m,scale=scale,source_nh=n,common=k)
     text=preload(sink_path(text,g,a),a,h,settle)
@@ -25,7 +25,19 @@ def one(g,a,n,k,tau,m,h,scale=1,settle=3000):
     check(text.count(old)==1,'diode mapping')
     text=text.replace(old,f'Vsense {src} diode 0\n{label} diode ')
     text=text.replace('v(z)\n','v(z) i(Vsense)\n')
-    def probe(t,driven,idle,gh,gl,ih,il,d):
+    if damped:
+        check(m=='trap','XMU applies only to trapezoidal integration')
+        text=text.replace('.options method=trap ','.options method=trap xmu=.495 ')
+    if snub:
+        # One series RLC path per device. Connect to the terminals outside
+        # the modeled source inductance, including the freewheel device.
+        lines=[]
+        for tag,d,s in [('hi','d1','ph'),('lo','ph','0')]:
+            lines.extend([f'Ls{tag} {d} n{tag} {lead}n',f'Rs{tag} n{tag} p{tag} 2',
+                          f'Cs{tag} p{tag} {s} {snub}n'])
+        text=text.replace('.options ','\n'.join(lines)+'\n.options ')
+        text=text.replace('i(Vsense)\n','i(Vsense) i(Lshi) v(phi,ph) i(Lslo) v(plo)\n')
+    def probe(t,driven,idle,gh,gl,ih,il,d,*extra):
         ns=t*1e9-settle
         check(abs(d[0]-abs(a))<.1,'freewheel')
         # Stop before the commanded turn-off. Integrate every reverse excursion.
@@ -33,9 +45,20 @@ def one(g,a,n,k,tau,m,h,scale=1,settle=3000):
         q=np.trapezoid(np.maximum(-d[sel],0),ns[sel])
         at=np.flatnonzero(sel & (d<0))
         if tau:check(len(at)>0 and q>0,'storage')
-        return dict(recovery_nC=q,reverse_A=max(-d[sel]),channel_A=max(ih[sel]),
+        r=dict(recovery_nC=q,reverse_A=max(-d[sel]),channel_A=max(ih[sel]),
                     diode_uJ=np.trapezoid(-d*idle,t)*1e6)
-    return measure(text,c,a,50.4,12,probe,1,source_nh=n,common=k)
+        if snub:
+            top,vt,bot,vb=extra
+            def charge(i,v):
+                integrated=np.cumsum(.5*(i[1:]+i[:-1])*np.diff(t))
+                expected=snub*1e-9*(v[1:]-v[0])
+                return max(abs(integrated-expected))/max(abs(expected))
+            r.update(rc_uJ=2e6*np.trapezoid(top**2+bot**2,t),
+                     rc_A=max(max(abs(top)),max(abs(bot))),
+                     rc_V=max(max(abs(vt)),max(abs(vb))),
+                     rc_error=max(charge(top,vt),charge(bot,vb)))
+        return r
+    return measure(text,c,a,50.4,12,probe,5 if snub else 1,source_nh=n,common=k)
 
 def run(path,scale=1,settle=3000):
     check(abs(fit(.5,220)-30)<.5 and abs(fit(1,820)-48)<.5,'bracket')

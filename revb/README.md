@@ -304,4 +304,17 @@ python3 -B revb/diode_bridge.py "$d/diode.csv"
 python3 -B revb/diode_bridge.py --compare "$d/diode.csv" >"$d/diode-summary.csv"
 ```
 
+## Passive engagement
+
 `python3 -B revb/engagement.py` reproduces [the passive engagement sensitivity](evidence/engagement.csv). The follow-up check verifies the table and the impulse and work balances.
+
+## Switch-terminal damping
+
+```sh
+d=board/rev-b/out/diode
+mkdir -p "$d"
+python3 -B revb/snubber.py "$d/rc.csv"
+python3 -B revb/snubber.py --compare "$d/rc.csv" >"$d/rc-summary.csv"
+```
+
+See the [comparison conditions](STORAGE.md#testing-damping-across-each-switch). Retain the earlier trap runs even when a later solver agrees.
