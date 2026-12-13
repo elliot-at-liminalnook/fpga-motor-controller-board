@@ -8,6 +8,8 @@
 
 ## December 13 engineering run
 
+[Startup proof](revb/RECOVERY.md#sensor-dropout-during-stop-proof) now rejects either feedback dropout across the stop test. Fixture placements reported before this change are historical pending fresh checks.
+
 The owner requested offline debugging and optimization through 08:00 EST (13:00 UTC). [Follow-up evidence](revb/RECOVERY.md) covers paired damping and clamp tests, restart, recorder, encoder, power grants and support. [Full-cycle monitoring](revb/CONTROL.md#between-control-samples) found a 249 mA modeled peak at a 50 mA H request. The default FPGA fixture remains correction-disabled.
 
 | Area | Latest evidence and remaining limits |

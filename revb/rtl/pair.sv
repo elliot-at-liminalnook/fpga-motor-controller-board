@@ -62,7 +62,7 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
  // Skewed release is permissible if permit stays low until both contacts clear.
  reg prev_clear,prev_arm;
  always @(posedge clk) begin
-   stop_seen<=!rst && !permit && safety_ok && !(|bad) && !invalid_commit &&
+   stop_seen<=!rst && !permit && safety_ok && (&feedback_ok) && !(|bad) && !invalid_commit &&
               ((&stop_contact) || stop_seen);
    prev_clear<=clear || fault || !(&feedback_ok);
    prev_arm<=arm;

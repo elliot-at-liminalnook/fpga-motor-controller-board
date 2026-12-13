@@ -58,6 +58,18 @@ int main(){
   for(int j=0;j<25;++j)tick();
   m.clear=1;tick();m.clear=0;tick();m.arm=1;tick();m.arm=0;tick();
   assert(!m.live);
+  // Losing either sensor while inhibited invalidates the stop proof even
+  // if feedback recovers on the same clock as permission.
+  for(int available:{1,2})for(int phase:{0,1,2}){
+    m.permit=0;
+    for(int i=0;i<3;i++){
+      m.stop_contact=3>>i;m.feedback_ok=(i==phase)?available:3;tick();
+    }
+    m.feedback_ok=3;m.permit=1;
+    for(int j=0;j<25;j++)tick();
+    m.clear=1;tick();m.clear=0;tick();m.arm=1;tick();m.arm=0;tick();
+    assert(!m.live);
+  }
   // Losing sensor health after clear must invalidate that clear.
   proof();
   for(int j=0;j<25;++j)tick();
