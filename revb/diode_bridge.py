@@ -1,0 +1,96 @@
+"""Matched turn-on experiment. Charge-storage sensitivity, not a device model."""
+from itertools import product
+from collections import defaultdict
+from math import isfinite
+import numpy as np
+import csv,sys,subprocess
+from cases import check,ROOT
+from commutation import deck,measure,CONFIGS
+from source_study import preload,sink_path
+from diode_storage import fit
+
+def grid():
+    return product((10,15),(30,-30,60,-60),(2,5),(.25,1.5),(0,30,48),
+                   (('trap',.2),('trap',.1),('gear',.1)))
+
+def one(g,a,n,k,tau,m,h,scale=1,settle=3000):
+    c=CONFIGS[3]
+    text=deck(c,a,50.4,g,.4,h,m,scale=scale,source_nh=n,common=k)
+    text=preload(sink_path(text,g,a),a,h,settle)
+    text=text.replace('D(Is=',f'D(TT={tau}n Is=')
+    # Probe only the idle diode. Its channel current and the existing nonlinear
+    # capacitors bypass the probe. Both diodes have the same transit time.
+    label,src=('Dl','sl') if a>0 else ('Dh','sh')
+    old=f'{label} {src} '
+    check(text.count(old)==1,'diode mapping')
+    text=text.replace(old,f'Vsense {src} diode 0\n{label} diode ')
+    text=text.replace('v(z)\n','v(z) i(Vsense)\n')
+    def probe(t,driven,idle,gh,gl,ih,il,d):
+        ns=t*1e9-settle
+        check(abs(d[0]-abs(a))<.1,'freewheel')
+        # Stop before the commanded turn-off. Integrate every reverse excursion.
+        sel=ns<670
+        q=np.trapezoid(np.maximum(-d[sel],0),ns[sel])
+        at=np.flatnonzero(sel & (d<0))
+        if tau:check(len(at)>0 and q>0,'storage')
+        return dict(recovery_nC=q,reverse_A=max(-d[sel]),channel_A=max(ih[sel]),
+                    diode_uJ=np.trapezoid(-d*idle,t)*1e6)
+    return measure(text,c,a,50.4,12,probe,1,source_nh=n,common=k)
+
+def run(path,scale=1,settle=3000):
+    check(abs(fit(.5,220)-30)<.5 and abs(fit(1,820)-48)<.5,'bracket')
+    keys=('gate amps nH common TT_ns method step driven_V opposite_V off_V off_min_V idle_A '
+          'gate_end_V gate_max_V gate_min_V heat_uJ damp_uJ flux charge bounce_V source_flux '
+          'recovery_nC reverse_A channel_A diode_uJ error').split()
+    with open(path,'w') as f:
+        w=csv.DictWriter(f,fieldnames=keys,lineterminator='\n')
+        w.writeheader()
+        for *settings,(m,h) in grid():
+            r=dict(zip(keys[:7],(*settings,m,h),strict=True))
+            try:r.update(one(*settings,m,h,scale,settle))
+            except (RuntimeError,AssertionError,ValueError,subprocess.TimeoutExpired) as exc:
+                r['error']=type(exc).__name__
+                print(r,str(exc)[:180],flush=True)
+            w.writerow(r)
+            f.flush()
+
+def compare(*paths):
+    groups=defaultdict(list)
+    with (ROOT/'evidence'/'normal.csv').open() as f:
+        refs=[r for r in csv.DictReader(f) if r['return'] in ('.25','0.25','1.5') and not r['error']]
+    check(len(refs)==96,'ordinary baseline')
+    for path in paths:
+        with open(path) as f:
+            for r,(*settings,(m,h)) in zip(csv.DictReader(f),grid(),strict=True):
+                meta=tuple(r.values())[:7]
+                check(meta==tuple(map(str,(*settings,m,h))),'identity')
+                groups[meta[:5]].append(r)
+    w=csv.writer(sys.stdout,lineterminator='\n')
+    w.writerow('gate amps nH common TT_ns status peak_V off_V idle_A heat_uJ damp_uJ recovery_nC reverse_A channel_A diode_uJ dv de di dq residual'.split())
+    for key,rows in groups.items():
+        rows=[r for r in rows if not r['error']]
+        if len({(r['method'],r['step']) for r in rows})<3:
+            w.writerow([*key,'missing',*['']*14])
+            continue
+        if key[4]=='0':
+            rows.extend(x for x in refs if (x['gate'],x['amps'],x['nH'],x['return'])==key[:4])
+        def values(k):
+            a=[float(x[k]) for x in rows if k in x]
+            check(all(map(isfinite,a)),k)
+            return a
+        def spread(fields):
+            return max(max(values(k))-min(values(k)) for k in fields.split())
+        dv=spread('driven_V opposite_V off_V off_min_V gate_max_V gate_min_V gate_end_V bounce_V')
+        de=spread('heat_uJ damp_uJ diode_uJ')
+        di=spread('idle_A channel_A reverse_A')
+        dq=spread('recovery_nC')
+        residual=max(values('flux')+values('charge')+values('source_flux'))
+        good=(dv<=.2 and de<=2 and di<=.2 and dq<=max(1,.01*max(values('recovery_nC')))
+              and residual<=.005 and max(map(abs,values('gate_end_V')))<.5)
+        w.writerow([*key,'consistent' if good else 'disagreement',
+                    max(values('driven_V')+values('opposite_V')),
+                    *(max(values(k)) for k in 'off_V idle_A heat_uJ damp_uJ recovery_nC reverse_A channel_A diode_uJ'.split()),
+                    dv,de,di,dq,residual])
+if __name__=='__main__':
+    if sys.argv[1]=='--compare':compare(*sys.argv[2:])
+    else:run(sys.argv[1],*map(int,sys.argv[2:]))

@@ -29,6 +29,16 @@ def taps():
         for m,h in [('trap',.2),('trap',.1),('gear',.1)]:
             yield CONFIGS[3],g,a,n,k,m,h
 
+def sink_path(text,g,a):
+    # As in the branch runs, use 2 ohms to source and 0.55 to sink.
+    side='h' if a>0 else 'l'
+    conductance=1/(g+.55)-1/(g+2)
+    pair=f'u{side} pad{side}'
+    pull=(f'Bpull {pair} I=V(u{side},pad{side})*{conductance}'
+          f'*(1-min(1,max(0,V(u{side},tap{side})/12)))')
+    text=text.replace('.options ',pull+'\n.options ')
+    return text
+
 def run(path,scale=1,nodeset=False,ramp=False,reverse=False,settle=3000,split=False):
     bus=50.4 if split else 60.3
     keys=('geometry gate amps nH return method step driven_V opposite_V off_V off_min_V idle_A '
@@ -41,14 +51,7 @@ def run(path,scale=1,nodeset=False,ramp=False,reverse=False,settle=3000,split=Fa
             try:
                 text=deck(c,a,bus,g,.4,h,m,scale=scale,source_nh=n,kelvin=k=='kelvin',
                           common=k if split else 0)
-                if split:
-                    # As in the branch runs, use 2 ohms to source and 0.55 to sink.
-                    side='h' if a>0 else 'l'
-                    conductance=1/(g+.55)-1/(g+2)
-                    pair=f'u{side} pad{side}'
-                    pull=(f'Bpull {pair} I=V(u{side},pad{side})*{conductance}'
-                          f'*(1-min(1,max(0,V(u{side},tap{side})/12)))')
-                    text=text.replace('.options ',pull+'\n.options ')
+                if split:text=sink_path(text,g,a)
                 # Let the DC solution settle without forcing the initial gate
                 # voltage. Never waive the existing gate and current tests.
                 if nodeset and n:text=text.replace('.ic v(gh)','.nodeset v(gh)')
