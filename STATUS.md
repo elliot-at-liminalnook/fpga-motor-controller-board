@@ -2,7 +2,7 @@
 
 **Active priority** — [Revision B physical design](board/rev-b/README.md) through the [manufacturing package](REV-B-PLAN.md#physical-board-run). The earlier checkpoint below describes the model and single-leg study. No physical work is authorized.
 
-The [dual H board](board/rev-b/kicad/RevB-H.kicad_pcb) now has a checked 73-page schematic and a [placement checkpoint](board/rev-b/README.md#placement-checkpoint--december-13). All 1,091 electrical parts fit with zero placement or schematic parity findings. The placement checkpoint is unrouted. Device choices, thermal contact, overvoltage, independent protection and support on power loss all require further evidence.
+The [dual H board](board/rev-b/kicad/RevB-H.kicad_pcb) now has a checked 73-page schematic and a [placement checkpoint](board/rev-b/README.md#placement-checkpoint--december-13). All 1,091 electrical parts fit with zero placement or schematic parity findings. The six power sections are routed locally. The supply bay and shared interconnect are in progress. Device choices, thermal contact, overvoltage, independent protection and support on power loss all require further evidence.
 
 [Power and protection](revb/RECOVERY.md) · December 13 follow-up covers switching in both directions, independent shutdown and loaded joints during power loss. All physical gates remain open.
 

@@ -46,11 +46,596 @@
         "via_diameter": 0.6,
         "via_drill": 0.3,
         "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Traction",
+        "priority": 0,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
+      },
+      {
+        "bus_width": 12,
+        "clearance": 0.15,
+        "diff_pair_gap": 0.2,
+        "diff_pair_via_gap": 0.25,
+        "diff_pair_width": 0.2,
+        "line_style": 0,
+        "microvia_diameter": 0.3,
+        "microvia_drill": 0.1,
+        "name": "Cable",
+        "priority": 1,
+        "track_width": 0.2,
+        "via_diameter": 0.6,
+        "via_drill": 0.3,
+        "wire_width": 6
       }
     ],
     "meta": {
       "version": 5
     },
-    "netclass_patterns": []
+    "netclass_patterns": [
+      {
+        "netclass": "Traction",
+        "pattern": "AU_AINN"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_AINP"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_DAH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_DESH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_FB"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_FLOAT"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_GH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_GND_SENSE"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_MOTOR"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_OFFH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_ONH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_SENSE_I"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_SNH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_SNL"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_SW"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_TRIP_REF"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_V5ISO"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_VAUX"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AU_WIN"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_AINN"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_AINP"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_DAH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_DESH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_FB"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_FLOAT"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_GH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_GND_SENSE"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_MOTOR"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_OFFH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_ONH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_SENSE_I"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_SNH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_SNL"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_SW"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_TRIP_REF"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_V5ISO"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_VAUX"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AV_WIN"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_AINN"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_AINP"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_DAH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_DESH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_FB"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_FLOAT"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_GH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_GND_SENSE"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_MOTOR"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_OFFH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_ONH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_SENSE_I"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_SNH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_SNL"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_SW"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_TRIP_REF"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_V5ISO"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_VAUX"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "AW_WIN"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BLEED0"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BLEED1"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BLEED2"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_AINN"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_AINP"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_DAH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_DESH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_FB"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_FLOAT"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_GH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_GND_SENSE"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_MOTOR"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_OFFH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_ONH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_SENSE_I"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_SNH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_SNL"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_SW"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_TRIP_REF"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_V5ISO"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_VAUX"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BU_WIN"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_AINN"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_AINP"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_DAH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_DESH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_FB"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_FLOAT"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_GH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_GND_SENSE"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_MOTOR"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_OFFH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_ONH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_SENSE_I"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_SNH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_SNL"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_SW"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_TRIP_REF"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_V5ISO"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_VAUX"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BV_WIN"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_AINN"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_AINP"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_DAH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_DESH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_FB"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_FLOAT"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_GH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_GND_SENSE"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_MOTOR"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_OFFH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_ONH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_SENSE_I"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_SNH"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_SNL"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_SW"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_TRIP_REF"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_V5ISO"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_VAUX"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "BW_WIN"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "D1_MID"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "D1_OMID"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "D1_SW"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "D2_MID"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "D2_OMID"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "D2_SW"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "DRV_BST"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "DRV_SW"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "FEED"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "LIMIT_LHM"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "LIMIT_LLM"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "LINK"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "LINK_MID"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "SAFE_BST"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "SAFE_SW"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "SH_IN"
+      },
+      {
+        "netclass": "Traction",
+        "pattern": "SH_LINK"
+      },
+      {
+        "netclass": "Cable",
+        "pattern": "CAN_5V"
+      },
+      {
+        "netclass": "Cable",
+        "pattern": "CAN_GND"
+      },
+      {
+        "netclass": "Cable",
+        "pattern": "CAN_H"
+      },
+      {
+        "netclass": "Cable",
+        "pattern": "CAN_L"
+      }
+    ]
   }
 }

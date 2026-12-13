@@ -1,0 +1,14 @@
+(version 1)
+# Functional spacing across nets on each physical layer. No isolation rating.
+# Only the low-side sense lead at U1001 encounters the PW ground pin.
+# All rules leave the global project minimum in force.
+(rule "Traction separation"
+  (condition "A.NetClass == 'Traction' && B.NetClass != 'Traction' && B.NetName != 'unconnected-*' && !(A.NetName == 'SH_LINK' && B.NetName == 'GND' && (A.memberOfFootprint('U1001') || B.memberOfFootprint('U1001')))")
+  (constraint clearance (min 0.6mm)))
+# Exact lead-to-exposed-pad distance inside two catalog DDA footprints.
+(rule "DDA exposed-pad spacing"
+  (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.NetClass == 'Traction' && B.NetName == 'GND' && ((A.memberOfFootprint('U701') && B.memberOfFootprint('U701')) || (A.memberOfFootprint('U801') && B.memberOfFootprint('U801')))")
+  (constraint clearance (min 0.45mm)))
+(rule "CAN cable separation"
+  (condition "A.NetClass == 'Cable' && B.NetClass != 'Cable' && B.NetName != 'unconnected-*'")
+  (constraint clearance (min 3.0mm)))

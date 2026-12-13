@@ -7,6 +7,40 @@ from place_leg import position
 
 
 class Placement(unittest.TestCase):
+    def test_supply_pin_gaps(self):
+        # The two catalog DDA EPs sit 0.45 mm from four high-potential
+        # pads each. A 0.6 mm blanket condition incorrectly rejects these.
+        b=Layout()
+        b.place('DRV.REG',25,30)
+        b.place('SAFE.REG',45,30)
+        b.place('IN.CUR',65,30)
+        r=drc(b.output(OUT/'proof-supply'),show=0)
+        self.assertEqual(Counter(v['type'] for v in r['violations']),{})
+        # Move the actual pad 40 um closer to VIN. A neighboring track
+        # outside the package must still hold the full 0.6 mm gap.
+        b.pad('DRV.REG',9).SetPosition(pt(24.96,30))
+        b.track('GND',[(21,28.5),(21,31.5)])
+        b.track('SH_LINK',[(60,29),(60,31)])
+        b.track('GND',[(59.3,29),(59.3,31)])
+        r=drc(b.output(OUT/'proof-supply-planted'),show=4)
+        gaps=[v['description'] for v in r['violations'] if v['type']=='clearance']
+        self.assertEqual(sum("DDA exposed-pad spacing" in s for s in gaps),2)
+        self.assertGreaterEqual(sum("Traction separation" in s for s in gaps),2)
+
+    def test_clearance_rules(self):
+        import spacing
+        b=Layout()
+        self.assertFalse((spacing.HOT|spacing.CABLE)-b.c.nets().keys())
+        for j,(a,x,other) in enumerate([('LINK',.68,'3V3'),('BU_WIN',.67,'GND'),
+                                        ('CAN_L',2.5,'A_LIVE'),('CAN_GND',2.9,'GND')]):
+            y=15+j*10
+            b.track(a,[(35,y),(65,y)])
+            b.track(other,[(35,y+x),(65,y+x)])
+        r=drc(b.output(OUT/'proof-spacing'),show=4)
+        for name,count in [('Traction separation',2),('CAN cable separation',2)]:
+            self.assertEqual(sum(name in v['description'] for v in r['violations']
+                                 if v['type']=='clearance'),count)
+
     def test_mechanical_library(self):
         # Mechanical-only footprints are absent from the electrical model.
         b=Layout()

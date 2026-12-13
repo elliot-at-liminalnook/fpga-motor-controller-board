@@ -62,3 +62,29 @@ The trial runs use `out/leg` or `out/board`. The initial placement stage deliber
 - The outline is 294 × 242 mm, approximately 711 cm². All mounted electrical parts are on the front, leaving the rear for insulated thermal contact. Six copper layers, 35 µm nominal each. The 1.6 mm study stack uses 0.10, 0.40, 0.39, 0.40 and 0.10 mm FR-4 intervals between layers. These are design inputs. Confirm a production stack, tolerances and impedance before release. The extra layers cost more and allow ground under surface signals while carrying DC power separately. There are 16 chassis clearance holes and four module registration holes.
 - At placement the 73 schematic pages describe 1,091 parts, 3,901 symbol pins and 642 named nets. All pin assignments agree with the exported KiCad model. Electrical and schematic parity checks are clean. There are no placement violations. The [defect fixtures](tests_pcb.py) exercise the initial gate-driver bypass short, voltage reference short, timing-part collisions, Ethernet shield and edge conflict and missing mechanical library.
 
+
+### Switching copper · December 13
+
+```sh
+python3 -B tests_routing.py
+python3 -B leg_routes.py
+PYTHONHASHSEED=0 python3 -B leg_routes.py --search
+python3 -B layout.py --stage legs --fill
+```
+
+[Power copper](copper.py) is explicit. Each half bridge has direct front copper from the local link to both switches, multiple copper layers at the power terminals and thermal via arrays beside the drain pads. The gate return leaves the opposite end of source land 2. The current sense traces go to the shunt's inner fingers. The switching and thermal results from older revisions do not apply.
+
+The [leg test](leg_routes.py) uses twelve disposable terminals beyond the edge of the 76 mm cell. The isolated fixture is in `out/leg`. KiCad checks connectivity after filling all zones. The real board has no terminal pads there. Use [the selected paths](routes/leg.json) for replay. Optional search writes `out/leg-candidate.json`, leaves the twelve signal ends for the next stage and never replaces the chosen wires. It uses the repository's CPU router with its [layer inventory and via constraints](paths.py) set for this board. The first-party compiled engine was byte-compared against a fresh build of `tools/router/astar.c` with GCC.
+
+| Phase signal trial | New paths in mm | New vias | Upper command in mm | Upper inhibit in mm |
+|---|---:|---:|---:|---:|
+| Shortest of three | 879.3 | 31 | 91.5 | 81.6 |
+| Wider barrier reservation | 947.7 | 40 | 90.5 | 124.3 |
+| Selected | 886.3 | 34 | 91.2 | 85.6 |
+
+These are centerline sums for the searched connections only. The shortest trial took an inhibit close to the floating supply. The longest crossed the sensor area. The selected one takes both paths around the eastern side of the converter, above a ground reference. This costs three vias and 7 mm per leg compared with the shortest trial. Propagation and coupling still need verification. UCC14141-Q1 layout guidance on pages 40–44 favors heavier outer copper, small bypass packages, extensive thermal stitching and a full isolation gap. Here the 0603 bypass capacitors connect directly to their pins, feedback senses the driver capacitor separately, and the 35 µm stack and via counts are provisional. The floating domains provide functional separation only.
+
+The [spacing rules](spacing.py) use 0.60 mm between traction and low-voltage circuits and 3.0 mm from the CAN cable side to other connected nets. Check the rule expressions against the [KiCad 10 PCB manual](https://docs.kicad.org/10.0/en/pcbnew/pcbnew.html). The two DDA regulator exposed pads have 0.45 mm to adjacent high-potential pads inside the package. The PW current sensor has a 0.65 mm pin pitch, with its negative input beside ground. Only these specified pad relationships use the local footprint limits. Both retain the global 0.15 mm manufacturing minimum. [Tests](tests_pcb.py) move a regulator land and insert unrelated traces to prove the checks are active. These are engineering selections, with no claim of certified isolation.
+
+KiCad can merge touching loose tracks when saving. A trial sampling clock crossing a supply via was able to change the apparent net of the via before the ordinary check. The generator now compares every saved trace and via by identifier against the assigned net, including after the final fill. The [regression set](tests_routing.py) includes both this fault and a pair of loose traces.
+

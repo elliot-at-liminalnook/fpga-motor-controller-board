@@ -52,6 +52,21 @@ def laminate(path):
     path.write_text(body.replace('(setup\n','(setup\n\t\t(stackup\n\t\t\t'+'\n\t\t\t'.join(layers)+'\n\t\t)\n'))
     pcb=k.LoadBoard(str(path))
     assert pcb.GetCopperLayerCount()==len(LAYERS) and pcb.GetDesignSettings().m_HasStackup
+    return pcb
+
+
+def track_assignments(board):
+    return {t.m_Uuid.AsString():t.GetNetname() for t in board.GetTracks()}
+
+
+def check_track_assignments(before,pcb):
+    after=track_assignments(pcb)
+    changes=[(n,before.get(n),after.get(n)) for n in sorted(before.keys()|after.keys())
+             if before.get(n)!=after.get(n)]
+    if changes:
+        wrong=set(n for n,_,_ in changes)
+        pos=[xy(t.GetStart()) for t in pcb.GetTracks() if t.m_Uuid.AsString() in wrong]
+        raise ValueError(f'PCB net rewrite on {len(changes)} tracks near {pos[:6]}: {changes[:4]}')
 
 def mm(x):
     return round(x*1e6)
@@ -257,12 +272,15 @@ class Layout:
         self.pcb.SetFileName(str(path))
         if final:
             assert self.placed.keys()==self.c.parts.keys(),self.c.parts.keys()-self.placed.keys()
-        if fill:
-            self.pcb.BuildListOfNets()
-            self.pcb.BuildConnectivity()
-            k.ZONE_FILLER(self.pcb).Fill(self.pcb.Zones())
+        assignments=track_assignments(self.pcb)
         k.SaveBoard(str(path),self.pcb)
-        laminate(path)
+        loaded=laminate(path)
+        check_track_assignments(assignments,loaded)
+        if fill:
+            # The CLI loads the local netclasses and clearance rules before
+            # the fill. A standalone BOARD() does not inherit a project.
+            drc(path,refill=True,save=True,show=0)
+            check_track_assignments(assignments,k.LoadBoard(str(path)))
         out=OUT/('physical' if folder==CAD else folder.name)
         table(out/'placement.csv','Function Reference X_mm Y_mm Degrees',
               [(key,fp.GetReference(),*xy(fp.GetPosition()),fp.GetOrientationDegrees())
@@ -320,7 +338,7 @@ class Cell:
         return self.l.zone(self.net(net),layers,[self.coord(*p) for p in outline],*args,**kwargs)
 
 
-def drc(path,parity=False,refill=False,show=8):
+def drc(path,parity=False,refill=False,show=8,save=False):
     out=(OUT/'physical' if path.parent==CAD else path.parent)/'drc.json'
     out.parent.mkdir(parents=True,exist_ok=True)
     cmd=['kicad-cli','pcb','drc','--format','json','--severity-all','--all-track-errors','-o',str(out)]
@@ -328,6 +346,9 @@ def drc(path,parity=False,refill=False,show=8):
         cmd+=['--schematic-parity']
     if refill:
         cmd+=['--refill-zones']
+    if save:
+        assert refill
+        cmd+=['--save-board']
     run=subprocess.run(cmd+[str(path)],capture_output=True,text=True)
     for ln in run.stderr.splitlines():
         if 'Debug: Adding duplicate image handler' not in ln:
@@ -367,17 +388,40 @@ def place(b,partial=False):
     return cells
 
 
+def power_sections(b,cells,partial=False):
+    import copper
+    import leg_routes
+    copper.main_planes(b,partial)
+    for cell in cells:
+        leg_routes.critical(cell)
+        leg_routes.apply(cell)
+
+
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('--leg',action='store_true')
-    cli.add_argument('--stage',default='place')
+    cli.add_argument('--stage',default='place',choices=('place','bridge','leg','legs'))
     cli.add_argument('--fill',action='store_true')
     cli.add_argument('--retain',action='store_true')
     args=cli.parse_args()
     b=Layout(W_LEG,H_LEG) if args.leg else Layout()
     cells=place(b,args.leg)
+    if args.stage=='legs':
+        power_sections(b,cells,args.leg)
+    if args.stage in ('bridge','leg'):
+        import copper
+        copper.main_planes(b,args.leg)
+        for cell in cells:
+            copper.bridge(cell)
+            if args.stage=="leg":
+                for side in "HL":
+                    copper.driver(cell,side)
+                copper.bias(cell)
+                copper.receiver(cell)
+                copper.rails(cell)
     if args.retain:
         assert not args.leg
-    path=b.output(CAD if args.retain else OUT/('leg' if args.leg else 'board'),
-                  final=args.retain,fill=args.fill)
-    drc(path,parity=args.retain)
+    path=b.output(CAD if args.retain else OUT/('leg' if args.leg else 'board'),final=args.retain)
+    expected=track_assignments(b.pcb)
+    drc(path,parity=args.retain,refill=args.fill,save=args.fill)
+    check_track_assignments(expected,k.LoadBoard(str(path)))

@@ -1,6 +1,7 @@
 """KiCad project defaults. No relaxed severities, exclusions or waived DRC markers."""
 import json
 from design import BASE
+import spacing
 
 RULES=dict(max_error=.005,min_clearance=.15,min_connection=.15,
            min_copper_edge_clearance=.50,min_hole_clearance=.25,min_hole_to_hole=.35,
@@ -19,4 +20,8 @@ def save(where):
                  board=dict(design_settings=dict(meta=dict(version=2), rules=RULES,
                                                  drc_exclusions=[],rule_severities={})),
                  net_settings=dict(classes=[DEFAULT],meta=dict(version=5),netclass_patterns=[]))
+    for i,(name,nets) in enumerate(spacing.DOMAINS.items()):
+        project['net_settings']['classes'].append(dict(DEFAULT,name=name,priority=i))
+        project['net_settings']['netclass_patterns']+=[dict(netclass=name,pattern=n) for n in sorted(nets)]
+    spacing.save(where)
     (where/filename).write_text(json.dumps(project,indent=2,sort_keys=True)+'\n')
