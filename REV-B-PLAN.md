@@ -48,3 +48,10 @@ The owner set a stop for the current debugging and optimization run at **08:00 E
 - [Current state](STATUS.md) and [reproduction](revb/README.md) track the evidence. Keep both revisions on hold. No ordering, physical work or external distribution.
 
 The [combined H trial](revb/RECOVERY.md#measure-and-retain-overrange-during-loaded-operation) keeps the first excessive raw current across a separate event-history erase. Four placements passed internal checks. Retain seed 5 as a failed calibration. Prioritize first-clear fault capture, the real detector pulse envelope, and the voltage and heat cost of containing reverse stress. The external load path and the trusted input framing still need independent proof.
+
+### Handoff for the held engineering package
+
+- The [last switching comparison](revb/STORAGE.md#reverse-stress-with-smaller-numerical-integrators) obtained 15 of 16 ordinary comparisons and all 16 branch-fault comparisons. [Connection inductance](revb/STORAGE.md#damping-connection-length) consumed nearly all modeled voltage margin. Resolve containment and the path of residual current before optimizing the board for size or speed.
+- [Receiver threshold](revb/RECOVERY.md#receiver-threshold-and-the-shortest-trip) and loading still require a real detector envelope. Preserve first-clear and short-event failure tests. [Explore unpowered travel](docs/rev-b/review.html#support) before choosing an external mechanism. A request to hold position does not supply energy.
+- [Command snapshots](revb/RECOVERY.md#receive-buffers-during-coordinated-motion) prevent buffer reuse from changing a group after validation. The projection and gain alternatives remain experiments. Keep correction disabled and the commissioned current limits unchanged.
+- Rebuild the [held archive](revb/README.md) from committed sources. Verify its manifest after extraction. Keep A and B on engineering hold. No B manufacturing release, external distribution or physical operation is authorized.

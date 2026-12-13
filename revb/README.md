@@ -469,3 +469,56 @@ unset OUT
 ```
 
 For the [receiver threshold comparison](RECOVERY.md#receiver-threshold-and-the-shortest-trip), run `python3 -B revb/receiver.py` for the paired transients, repeat with `--tradeoff` for the drive calculation and `--guard` for the reduced-load candidate. Run serially. The 5 pF failure is intentional.
+
+## Smaller numerical charge integrators
+
+Repeat both symmetric-gate studies with the same circuit and integration controls as the earlier runs. The numerical scaling arguments below are fractional, so use the Python functions directly. The older command-line wrappers parse integer factors. Run from the repository root. These commands write only to the ignored review output folder.
+
+```bash
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B - <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0,'revb')
+import idle,storage_trip
+out=Path('board/rev-b/out/reduced-charge')
+out.mkdir(parents=True,exist_ok=True)
+for scale in (0.1,0.01):
+    idle.run(out/f'dual-{scale}.csv','anode',scale,'dual')
+    storage_trip.run(out/f'trip-{scale}.csv','anode',scale)
+PY
+d=board/rev-b/out/reduced-charge
+python3 -B revb/idle.py --dual-summary revb/evidence/dual-{anode,cathode,hint}.csv "$d"/dual-{0.1,0.01}.csv
+python3 -B revb/storage_trip.py --compare revb/evidence/trip-{anode,cathode,anode5,hint}.csv "$d"/trip-{0.1,0.01}.csv
+```
+
+Use the same shell environment for the 15 Ω damping connection study. Keep the nominal 1 nH and 2.2 nF rows as controls against the full bridge simulation.
+
+```bash
+d=board/rev-b/out/reduced-charge
+mkdir -p "$d"
+python3 -B revb/damping_lead.py "$d/lead.csv" 0.1
+python3 -B revb/damping_lead.py --compare "$d/lead.csv"
+```
+
+Repeat all three methods in each remaining ordinary switching group. The retry list follows the first two numerical scales, before looking at alternate references. Then repeat the six incomplete connection groups using the diode cathode reference.
+
+```bash
+python3 -B - <<'PY'
+import sys
+from pathlib import Path
+sys.path.insert(0,'revb')
+import idle
+d=Path('board/rev-b/out/reduced-charge')
+retries=[]
+for label,point,s in [('cathode','cathode',.1),('hint','hint',.1),('small','cathode',.025),('mid','cathode',.05)]:
+    retries.append(d/f'dual-gap-{label}.csv')
+    idle.run(retries[-1],point,s,'dual',retry=True)
+idle.compare(*(Path('revb/evidence')/f'dual-{name}.csv' for name in ('anode','cathode','hint')),
+             d/'dual-0.1.csv',d/'dual-0.01.csv',mode='dual',retries=retries)
+PY
+python3 -B revb/damping_lead.py --retry "$d/lead-retry.csv" 0.1
+python3 -B revb/damping_lead.py --retry "$d/lead-retry2.csv" 0.025
+python3 -B revb/damping_lead.py --retry "$d/lead-retry3.csv" 0.05
+python3 -B revb/damping_lead.py --compare "$d"/lead{,-retry,-retry2,-retry3}.csv
+```

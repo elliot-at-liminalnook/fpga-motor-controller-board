@@ -25,7 +25,13 @@ def grid(mode='threshold'):
     return product((10,15),(60,-60),(3.5,3.,2.5),(1,.25),
                    (('gear',.1),('gear',.05),('trap475',.05)))
 
-def run(path,point,scale,mode='threshold'):
+def cases(mode,retry):
+    if not retry:return grid(mode)
+    check(mode=='dual','dual retry')
+    missing={(10,-60,50.4,.25),(10,-60,60.3,.5)}
+    return (x for x in grid(mode) if x[:4] in missing)
+
+def run(path,point,scale,mode='threshold',*,retry=False):
     taps=mode in ('tap','bias','dual')
     check(point in ('anode','cathode','hint'),'numerical reference')
     header=HEADER.replace('clamp_nH','common_nH') if taps else HEADER
@@ -37,7 +43,7 @@ def run(path,point,scale,mode='threshold'):
     with open(path,'w') as f:
         w=csv.DictWriter(f,fieldnames=keys,lineterminator='\n')
         w.writeheader()
-        for g,a,v,l,(m,h) in grid(mode):
+        for g,a,v,l,(m,h) in cases(mode,retry):
             r=dict(zip(keys[:6],(g,a,v,l,m,h),strict=True))
             try:
                 r.update(one(g,a,2,l if taps else .25,48,'trap' if m=='trap475' else m,h,scale,0,
@@ -53,15 +59,15 @@ def run(path,point,scale,mode='threshold'):
             w.writerow(r)
             f.flush()
 
-def compare(*paths,mode='threshold'):
+def compare(*paths,mode='threshold',retries=()):
     taps=mode in ('tap','bias','dual')
     groups=defaultdict(list)
     header=HEADER.replace('clamp_nH','common_nH') if taps else HEADER
     if mode=='dual':header=header.replace('threshold_V','bus_V')
     if mode=='bias':header=header.replace('threshold_V','idle_bias_V')
-    for path in paths:
+    for path in (*paths,*retries):
         with open(path) as f:
-            for r,(*settings,(m,h)) in zip(csv.DictReader(f),grid(mode),strict=True):
+            for r,(*settings,(m,h)) in zip(csv.DictReader(f),cases(mode,path in retries),strict=True):
                 check(tuple(r)[:4]==tuple(header.split()),'idle study')
                 key=tuple(r.values())[:6]
                 check(key==tuple(map(str,(*settings,m,h))),'idle identity')

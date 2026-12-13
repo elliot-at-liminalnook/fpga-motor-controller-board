@@ -11,12 +11,25 @@
 <header><div><div class="tag">Robotics &nbsp; / &nbsp; Revision B &nbsp; / &nbsp; Owner review</div>
 <h1>One control interface.<br>Two ranges of effort.</h1>
 <p>A small drive for fine contact and a heavy drive for loaded motion. Both speak the same language, run local loops and record what happened.</p>
-<nav><a href="../../revb/RESULT.md">Engineering results</a><a href="../../revb/RECOVERY.md">Power and protection</a><a href="../../revb/STORAGE.md">Switching risk</a><a href="../../revb/SHARED.md">Shared battery</a><a href="GUIDE.md">Terms explained</a><a href="#response">Reversal</a><a href="#grip">Grip precision</a><a href="#scale">Robot scale</a><a href="#heat">Heat</a><a href="#review">Decisions</a></nav></div></header>
+<nav><a href="../../revb/RESULT.md">Engineering results</a><a href="../../revb/RECOVERY.md">Power and protection</a><a href="../../revb/STORAGE.md">Switching risk</a><a href="../../revb/SHARED.md">Shared battery</a><a href="GUIDE.md">Terms explained</a><a href="#support">Power loss</a><a href="#response">Reversal</a><a href="#grip">Grip precision</a><a href="#scale">Robot scale</a><a href="#heat">Heat</a><a href="#review">Decisions</a></nav></div></header>
 <main><section><div class="tag">Proposed family · two motors per node</div>
 <div class="cards"><article class="precision"><small>Precision · P</small><strong>±8 A sensing</strong><p>Hands and small mechanisms. Study 2 A steady and 5 A burst. Use direct contact sensing when force matters.</p></article>
 <article class="heavy"><small>Heavy · H</small><strong>±80 A sensing</strong><p>Legs, wheels and arms. Target 30 A continuous and 60 A peak per motor. Duration and cooling remain open.</p></article>
 <article class="wait"><small>Hold for evidence · G</small><strong>±40 A sensing</strong><p>Consider a middle board only if arm tests expose a real gap or recurring cost savings justify a third design.</p></article></div>
 <div class="note">Both revisions remain on hold. The simulations exposed voltage spikes even at ordinary loads. Added damping helped in one layout model. Sensor span alone cannot establish a current rating. No Revision B hardware has been built.</div></section>
+<section id="support"><div class="tag">Power loss · simulated joint</div>
+<h2>Would a loaded hinge stay where it is?</h2>
+<p>Choose the turning force from gravity and a spring that pulls the other way. A spring that balances the heaviest load can pull the joint upward when the load gets lighter.</p>
+<div class="panel"><div class="controls">
+<label>Gravity torque<select id="gravity"><option value="9">Heavy · 9 N·m</option><option value="3">Light · 3 N·m</option><option value="0">None · 0 N·m</option></select></label>
+<label>Counterbalance<select id="balance"><option value="4.5">4.5 N·m</option><option value="0">None</option><option value="6">6 N·m</option><option value="9">9 N·m</option></select></label>
+<label>Brake delay<select id="delay"><option value="20">20 milliseconds</option><option value="5">5 milliseconds</option></select></label></div>
+<h3>Travel before the joint stops</h3>
+<div class="cards" aria-live="polite"><div>Starting at rest<output class="metric" id="restAngle"></output></div>
+<div>Moving at 1 rad/s<output class="metric" id="slowAngle"></output></div>
+<div>Moving at 12 rad/s<output class="metric" id="fastAngle"></output></div></div>
+<p class="note" id="drift" aria-live="polite"></p>
+<p>The model assumes no motor power, 0.2 kg·m² of inertia, 0.25° of mechanical play and 10 ms to build up to 18 N·m of braking torque. Motion starts in the direction of the remaining torque. A delayed brake alone cannot promise zero travel. A load-bearing hinge still needs independent support. <a href="../../revb/RECOVERY.md">See power-loss assumptions</a>.</p></div></section>
 <section id="response"><div class="tag">Heavy controller · simulated reversal</div>
 <h2>Could a tiny command cause a sudden jerk?</h2>
 <p>The original experimental correction was meant to help the motor respond to small requests. When we asked for the same small effort in the opposite direction, the model briefly produced almost 33 times the requested current magnitude. Averaging later samples hid the problem.</p>
@@ -70,7 +83,8 @@
 <p class="note">Lower K/W means better cooling. The 110 °C comparison point is provisional. Voltage uses a separate 50.4 V simulation with 2.2 nF damping per switch and a short shared return. It does not change with the cooling controls. Neither test qualifies a board. <a href="../../revb/STORAGE.md">Review assumptions and failed trials</a>.</p></div></section>
 <section><h2>Why keep the slower switch option open?</h2>
 <p>In a separate simulated fault with a 50.4 V supply, a 0.25 nH shared return and both directions of current, changing the gate resistor from 10 Ω to 15 Ω reduced the largest switching spike from 138 V to 120 V. It also slowed shutdown. Energy in the conducting switch during the fault rose from 97 to 139 microjoules.</p>
-<p class="note">The fault current exceeded the planned 80 A measurement range in both cases. A wider sensor would let us see more of the fault. It would do nothing to absorb that extra heat. <a href="../../revb/STORAGE.md">Review the incomplete cases</a>.</p></section>
+<p>At a higher 60.3 V supply in a separate stress test, the faster switch reached 156.8 V across a 150 V part. With a short damping connection the slower option stayed below 139 V but increased the worst fault energy by about 43%. Raising the assumed connection inductance from 1 to 5 nH pushed the slower option to 148.99 V. A lower spike alone cannot establish survival.</p>
+<p class="note">The fault current exceeded the planned 80 A measurement range in both cases. A wider sensor would let us see more of the fault. It would do nothing to absorb that extra heat. <a href="../../revb/STORAGE.md">Review fault timing and remaining risks</a>.</p></section>
 <section id="review"><div class="tag">05 · Review gate</div><h2>What to decide now</h2><ol>
 <li>Keep two ranges and <a href="COST.md">compare the moteus-n1</a> before committing to custom heavy hardware?</li>
 <li>Use a 0.1 N finger step and a contact sensor for the first precision test?</li>
@@ -82,7 +96,13 @@
 <script>
 'use strict';
 const el=id=>document.getElementById(id), v=id=>Number(el(id).value), show=(id,x)=>el(id).textContent=x;
+// Joint travel in degrees from revb/evidence/engagement.csv
+const travel={"0,0,5":[0.0,1.11978,52.94063],"0,0,20":[0.0,1.97922,63.25387],"0,3,5":[0.43132,1.41997,63.58648],"0,3,20":[0.65924,2.71863,76.23306],"0,9,5":[0.98892,2.60539,106.16978],"0,9,20":[2.20265,5.64905,128.14939],"4.5,0,5":[0.52945,1.61862,70.68371],"4.5,0,20":[0.91834,3.20855,84.88582],"4.5,3,5":[0.34404,1.25668,57.77966],"4.5,3,20":[0.44362,2.31638,69.15351],"4.5,9,5":[0.52945,1.61862,70.68371],"4.5,9,20":[0.91834,3.20855,84.88582],"6,0,5":[0.6471,1.86604,79.55523],"6,0,20":[1.24026,3.81959,95.70173],"6,3,5":[0.43132,1.41997,63.58648],"6,3,20":[0.65924,2.71863,76.23306],"6,9,5":[0.43132,1.41997,63.58648],"6,9,20":[0.65924,2.71863,76.23306],"9,0,5":[0.98892,2.60539,106.16978],"9,0,20":[2.20265,5.64905,128.14939],"9,3,5":[0.6471,1.86604,79.55523],"9,3,20":[1.24026,3.81959,95.70173],"9,9,5":[0.0,1.11978,52.94063],"9,9,20":[0.0,1.97922,63.25387]};
 function render(){
+ const pull=v('gravity')-v('balance'),angles=travel[[v('balance'),v('gravity'),v('delay')].join(',')];
+ ['restAngle','slowAngle','fastAngle'].forEach((id,j)=>show(id,angles[j].toFixed(3)+'°'));
+ show('drift',pull===0?'The forces balance at this posture. A moving joint still travels while the brake takes hold.':
+   Math.abs(pull)+' N·m pulls '+(pull>0?'downward.':'upward.')+' Travel from rest is '+(angles[0]>1?'above':'below')+' the illustrative 1° comparison point.');
  const f=v('force')/100,r=v('radius'),g=v('gear'),kt=v('kt'),fr=v('loss')/r;
  const step=f*r*1000/(kt*g*.7),budget=step/5;
  show('forceV',f.toFixed(2)+' N');show('radiusV',r+' mm');show('gearV',g+' to 1');show('ktV',kt+' mN·m/A');show('lossV',v('loss')+' mN·m');

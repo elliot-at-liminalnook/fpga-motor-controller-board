@@ -7,7 +7,7 @@ import pack_grants
 import settling,diode_storage,early,projection,projected,response
 import reset_race,trip_hold,consume,receiver
 import idle,snubber_heat,storage_trip
-import engagement,diode_bridge,snubber
+import engagement,diode_bridge,snubber,damping_lead
 import shared_dump
 import thermal_loss,heat_reserve,hold_budget
 import transfer,source_study,source_trip,manual_veto,short_veto
@@ -80,6 +80,12 @@ def run():
     compare("grants.csv",pack_grants.run)
     compare("settling.csv",settling.run)
     compare("engagement.csv",engagement.run)
+    page=(ROOT.parent/'docs/rev-b/review.html').read_text()
+    table=json.loads(page.split('const travel=',1)[1].split(';',1)[0])
+    expected={','.join((r['balance_Nm'],r['gravity_Nm'],str(int(float(r['delay_ms']))))):
+              [round(float(r[k]),5) for k in ('rest_deg','at_1_deg','at_12_deg')]
+              for r in rows('engagement.csv') if float(r['rise_ms'])==10 and float(r['play_deg'])==.25}
+    check(len(table)==24 and table==expected,'power loss display')
     compare('rc-summary.csv',snubber.compare,E/'rc.csv')
     compare('rc-retry.csv',snubber.compare,*(E/f'{f}.csv' for f in ('rc','rc2','rcdc')))
     for name,failed in [('rc',60),('rc2',72),('rcdc',63)]:
@@ -155,6 +161,39 @@ def run():
         check(len(valid)==11 and len(slow)==6 and max(float(r['peak_V']) for r in valid)>156
               and max(float(r['peak_V']) for r in slow)<139
               and all(float(r['idle_A'])==0 for r in slow),'dual supply stress')
+    for name,files,fn,failures in [('dual',dual,idle.compare,9),('trip',trip,storage_trip.compare,10)]:
+        extra=[f'{name}-{factor}.csv' for factor in ('0.1','0.01')]
+        check(sum(bool(r['error']) for f in extra for r in rows(f))==failures,'charge retries')
+        compare(name+'-reduced.csv',fn,*files,*(E/f for f in extra),
+                **({'mode':'dual'} if name=='dual' else {}))
+        matched=[r for r in rows(name+'-reduced.csv') if r['status']=='consistent']
+        slow=[r for r in matched if r['gate']=='15']
+        check(len(matched)==(14 if name=='dual' else 16) and len(slow)==8 and
+              all(float(r['idle_A'])==0 and float(r['peak_V'])<139 for r in slow) and
+              sum(float(r['peak_V'])>156 for r in matched)==2,'reduced charge stress')
+        if name=='trip':
+            check(all(float(r['peak_V'])>float(r['fault_V']) and float(r['tail_A'])>25
+                      and float(r['peak_A'])>80 for r in matched)
+                  and 96.44<max(float(r['peak_A']) for r in slow)<96.45
+                  and 164.28<max(float(r['fault_uJ']) for r in slow)<164.29,'branch transfer')
+    gaps=[E/f'dual-gap-{k}.csv' for k in ('cathode','hint','small','mid')]
+    compare('dual-gaps.csv',idle.compare,*dual,E/'dual-0.1.csv',E/'dual-0.01.csv',
+            mode='dual',retries=gaps)
+    check(sum(bool(r['error']) for f in gaps for r in rows(f.name))==7 and
+          sum(r['status']=='consistent' for r in rows('dual-gaps.csv'))==15,'dual retries')
+    compare('lead-summary.csv',damping_lead.compare,E/'lead.csv')
+    compare('lead-full.csv',damping_lead.compare,E/'lead.csv',
+            *(E/f'lead-{r}.csv' for r in ('retry','retry2','retry3')))
+    check(sum(r['status']=='consistent' for r in rows('lead-summary.csv'))==18,'lead baseline')
+    lead=rows('lead-full.csv')
+    check(len(lead)==24 and all(r['status']=='consistent' for r in lead)
+          and 148.99<max(float(r['peak_V']) for r in lead)<149
+          and sum(bool(r['error']) for name in ('lead','lead-retry','lead-retry2','lead-retry3')
+                  for r in rows(name+'.csv'))==12,'damping lead sensitivity')
+    control=[list(r.values())[6:] for r in rows('dual-0.1.csv')
+             if r['gate']=='15' and r['common_nH']=='0.25']
+    check(len(control)==12 and control==[list(r.values())[6:] for r in rows('lead.csv')
+          if r['nF']=='2.2' and r['lead_nH']=='1'],'lead control traces')
     light=[E/f'light-{s}.csv' for s in ('anode','cathode','cathode3','anode5')]
     for file,paths,converged in [('light-summary.csv',light[:2],6),('light-full.csv',light,8)]:
         compare(file,idle.compare,*paths,mode='light')
