@@ -1,6 +1,7 @@
 """Dual-axis event buffer. One record per 500 us, separate immutable fault record."""
 from collections import deque
 from struct import Struct
+from math import isfinite
 from zlib import crc32
 from control import packet
 
@@ -38,8 +39,14 @@ def recover(chunks,length):
 
 def snapshot(node,t,seq,feedback,iq,gap=False):
     slots=[]
-    for a,(x,v),i in zip(node.axes,feedback,iq):
-        flags=int(a.enabled) | int(node.latched)<<1 | 16 | int(gap)<<7
-        slots.append((round(x*1e6),round(v*1e6),0,round(i*1e6),round(a.p['continuous']*500),a.applied,flags))
+    for a,(x,v),i in zip(node.axes,feedback,iq,strict=True):
+        # Keep diagnostics available even when the sample itself caused the trip.
+        scaled=[z*1e6 for z in (x,v,i)]
+        values=[round(z) if isfinite(z) else None for z in scaled]
+        invalid=any(z is None or not -(1<<31)<=z<(1<<31) for z in values)
+        X,V,I=(0,0,0) if invalid else values
+        flags=(int(a.enabled) | int(node.latched or a.faulted)<<1 | 16
+               | int(invalid)<<6 | int(gap)<<7)
+        slots.append((X,V,0,I,round(a.p['continuous']*500),a.applied,flags))
     if not node.session: raise ValueError('inactive')
     return packet(2,node.node,seq,node.session,t,slots)

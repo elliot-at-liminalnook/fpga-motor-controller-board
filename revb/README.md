@@ -10,6 +10,7 @@ Use the repository root, Python 3 with NumPy 2, SciPy, matplotlib, a C++17 compi
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 python3 -B docs/rev-b/check.py
 python3 -B revb/check.py
+python3 -B revb/recovery.py
 python3 -B revb/assess.py
 python3 -B revb/coupon.py
 python3 -B docs/rev-b/reader.py
@@ -18,6 +19,17 @@ python3 -B docs/rev-b/reader.py
 [Model outputs](evidence/model.json) include the joint hypotheses, thermal sensitivities, stop trajectories, controller delays, clock statistics, corruption cases, encoder tests and golden frames. check.py recomputes and compares them with a relative tolerance of 1e-8 and an absolute floor of 1e-8. The optional --record flag overwrites the expected file and is reserved for intentional model revisions. assess.py checks recorded sweeps including deliberate failures. It never runs a solver or clears a hold.
 
 The [packet dictionary](protocol.json) uses little-endian integers. See [scheduling and units](../docs/rev-b/NETWORK.md) and [frame acceptance](control.py). A C++ decoder reads hexadecimal records on standard input. [Cross checks](cross.py) verify both decoders against the same bytes. [Service](service.py) is an offline, read-only fragment codec. Cyclic motion and service messages have separate entry points. There is no network listener, external clock discipline, authenticated onboarding, physical brake controller or bus driver in this implementation.
+
+## Power and protection
+
+[Results and assumptions](RECOVERY.md) cover the December 13 follow-up. recovery.py checks saved switch comparisons and regenerates the veto and support trials. To regenerate everything with ngspice in a clean working copy, run these sequentially. Individual solver failures remain explicit. Review changes to CSV and JSON before accepting a new baseline.
+
+```sh
+python3 -B revb/commutation.py revb/evidence
+python3 -B revb/veto.py revb/evidence/veto.csv
+python3 -B revb/recovery.py --record
+python3 -B revb/recovery.py
+```
 
 ## Logic
 
@@ -33,6 +45,8 @@ do
   cmp "$out/logic/$step.csv" "revb/evidence/$step.csv" || exit 1
 done
 ```
+
+The [restart fix timing](evidence/restart-timing.json) uses the default seed 2 and disabled compensation. Older reports in the checkpoint describe earlier revisions.
 
 The following additional test reproduces an **expected failure** in the experimental configuration. Both variants route, but the heavy design has too few reported wire segments to pass independent calibration. Do not use its empty output file as timing evidence.
 

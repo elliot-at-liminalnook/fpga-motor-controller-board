@@ -1,5 +1,7 @@
 # Revision B requirements and evidence contract
 
+[Power and protection](revb/RECOVERY.md) · The December 13 follow-up retains the holding requirement and existing release gates. One degree of travel, 18 N·m braking and 66/69 A trip points are test inputs only.
+
 The [vision](PRODUCT-VISION.md) sets priority. The owner brief of December 12 governs B. See the [implementation status by verification gate](revb/RESULT.md). None of these B tests has established a physical result. IDs are stable across variants. One owner requirement may have several engineering tests. A target is a falsifiable starting point, never permission to operate.
 
 | Mark | Meaning |

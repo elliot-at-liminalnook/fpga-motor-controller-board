@@ -31,6 +31,12 @@ void load(bool saturated=false){
 int main(){
   m.lease_ok=m.feedback_ok=3;m.rst=1;tick();tick();m.rst=0;
   m.permit=1;m.arm=1;tick();m.arm=0;tick();assert(m.live==0);
+  // Losing sensor health after clear must invalidate that clear.
+  m.permit=0;tick();m.permit=1;
+  for(int j=0;j<25;++j)tick();
+  m.clear=1;tick();m.clear=0;tick();
+  m.feedback_ok=1;tick();m.feedback_ok=3;tick();
+  m.arm=1;tick();m.arm=0;tick();assert(!m.live);
   startup();load();
   for(int j=0;j<14000;j++){
     if(m.sample){for(int k=0;k<100;k++)tick();load();}

@@ -1,0 +1,68 @@
+# What happens when power or control fails?
+
+**December 13 follow-up to 89c8a07. Engineering hold.** Three different problems need three different remedies. A voltage spike can damage a switch before software responds. Removing permission to drive stops new commands but leaves energy in the motor. A joint can then fall even if every electrical protection works. All results here are offline examples. The [single-leg drawing](BRIDGE.md) has no implemented external protection or brake.
+
+## Switching spikes
+
+**Keep local damping and evaluate 10 Ω and 22 Ω with a clamp.** In all eight matched 22 Ω cases, damping reduced peak switch voltage and adding the clamp reduced the unwanted idle gate voltage. The clamp alone cannot be credited with fixing rail ringing. At 10 Ω the largest modeled channel energy was about half that at 22 Ω, with higher voltage stress. A real clamp must remain effective while the other switch changes state.
+
+| Candidate | Worst switch V | Highest idle gate V | Largest channel µJ | Largest damping µJ |
+|---|---|---|---|---|
+| 22 Ω bare | 112.01 | 3.01 | 384 | 0 |
+| 22 Ω damped | 78.76 | 2.94 | 388 | 39.9 |
+| 22 Ω damped and clamped | 78.74 | 1.84 | 388 | 39.9 |
+| 10 Ω damped and clamped | 84.23 | 2.10 | 207 | 45.3 |
+| 4.7 Ω damped and clamped | 96.04 | 2.27 | 126 | 48.1 |
+
+Column maxima can come from different runs. All 40 groups had three numerical methods or step combinations. The primary normalized and undamped reference sets completed all 120 runs. The native form failed 35 times, the 10 nF form failed four times and its bare counterpart failed once. Across completed results the largest voltage spread was 0.043 V rounded up and the largest energy spread under 0.055 µJ. This is numerical agreement within one model.
+
+[TI’s motor drive layout guide](https://www.ti.com/lit/an/slva959b/slva959b.pdf) motivates reducing the loop area and keeping high-frequency current local. The series resistor and capacitor here sit across the local supply. The separate gate clamp gives current coupled into the idle switch a short return path. [TI’s UCC21750](https://www.ti.com/product/UCC21750) illustrates an active clamp and controlled fault shutdown. Its minimum 13 V output supply exceeds this 12 V example. No replacement driver has been selected.
+
+[Simulation](commutation.py) uses the inherited 150 V device approximation with a smooth symmetric square-law channel, idealized body diode and charge curves with a 30 V knee. At 5.4 V gate bias in saturation the channel approximation gives about 50 A. A 4 ns command edge drives a 667 ns pulse through the trial resistor plus 2 Ω. The idle side uses the same trial resistor plus 0.55 Ω, optionally bypassed at the pad by a permanently active 0.4 Ω, 1 nH path on that side only. No real clamp timing is modeled. Each candidate covers 50.4 V at +30 and +60 A and 60.3 V at ±60 A. Negative load drives the lower switch. These are imposed currents, with no paired pulse, driver interlock, real dynamic drive limits, source bounce, hot threshold, reverse recovery, hard short or extracted B copper. Channel energy integrates positive channel power over one 3.5 µs record. It excludes diode and driver losses.
+
+The tight hypothesis uses 10 nH, 1 mΩ, 220 nF, 0.33 Ω and 3 nH mounting inductance. The mount hypothesis uses 18 nH, 1.5 mΩ, 110 nF, 0.33 Ω, 7 nH and 75% modeled charge. Compare paired changes within each hypothesis. Their difference cannot be attributed to inductance alone.
+
+A preliminary reverse case started with −61 V on a gate. We discarded that run. The corrected simulation initializes the floating gate from the diode operating point and rejects initial gate bias over 10 mV or loop current error over 10 mA. [Native charge](evidence/native-charge.csv) is compared with two equivalent representations of dQ/dt using a voltage source proportional to charge, a [1 nF](evidence/commutation.csv) or [10 nF](evidence/scale10.csv) integrator and a mirrored current. The [bare](evidence/bare.csv) and [reference](evidence/reference.csv) traces remove only local damping from the 22 Ω unclamped case. Each comparison needs trapezoidal 0.2 and 0.1 ns and Gear 0.1 ns coverage across equivalent formulations. Maximum spreads are 0.2 V for recorded voltage extrema and end gate, 2 µJ for energy, 0.5% integral residual for loop flux and local charge, and 0.5 V absolute end gate. Repeated solver formulations do not independently validate device physics. Earlier [failures](BRIDGE.md) remain open.
+
+## Independent shutdown
+
+**Keep a passive default and investigate a fast active disable.** [TI’s UCC21520](https://www.ti.com/lit/ds/symlink/ucc21520.pdf#page=4) allows operation with DIS floating. An open pull-up or a short to ground can therefore defeat this path. [TI’s two-channel example](https://www.ti.com/tool/TIDA-01599) cuts separate driver supplies. Our proposal masks PWM inputs on path A and asserts DIS on path B. Both still depend on a common driver. A stuck driver output, a shorted switch or a common sensing fault needs separate containment. No safety rating is claimed.
+
+[Clock-free latch simulation](veto.py) assumes separate magnitude detectors at 66 and 69 A, 20 and 40 ns filters and 15 ns latch time constants. A start pulse ends before each fault. The [30 cases](evidence/veto.csv) include positive and negative ramps from 60 to 90 A magnitude in 1 µs, plus stop, supply and watchdog events. Those last three use identical logic after detection. Their actual detectors, undervoltage behavior and watchdog clocks remain unmodeled. Both time steps agree within 1 ns. All five intact and twenty single-failure cases inhibited and stayed inhibited to 4 µs. All five deliberately stuck output pairs failed. A single broken sensor or contact is modeled as stuck healthy. Test pulse widths, fault priority during reset, brownout, disconnected supplies and diagnostic coverage remain open.
+
+| Remaining time in a 30 A/µs example | Result |
+|---|---|
+| From 60 A to 80 A sensor span | 667 ns |
+| A alone, after 231 ns to mask and 45 ns input propagation | 391 ns |
+| B alone, after 351 ns to logic and 2.2 kΩ charging 100 pF | 51 ns |
+| B alone, same load with hypothetical 50 Ω active drive | 310 ns |
+| B alone, 2.2 kΩ charging 1 nF | Already late by 2.33 µs |
+
+This is a visibility budget. **80 A is the provisional measurement span. It says nothing about switch survival.** The [driver input timing](https://www.ti.com/lit/ds/symlink/ucc21520.pdf#page=9) applies under the stated test conditions only. B uses −RC ln(0.3) to a trial 70% threshold with no internal loading. Both capacitances and the active resistance are sensitivities. B still owes DIS propagation. Both owe real comparator and wiring delays, gate discharge and current transfer. A faster shutdown can increase voltage stress. Next combine fault turn-off with the actual loop, energy absorption, diode recovery, device limits and measured worst-case delay.
+
+A reproduced [controller](control.py) bug allowed restart during an asserted stop. The model now requires stop assertion, observed release, a low then rising manual clear, and separate arm. [Permission tests](protection.py) cover held and coincident reset. The [FPGA fixture](rtl/pair.sv) still only sees aggregate permission and cannot verify which contact changed. The external latch must enforce the sequence independently of software.
+
+## Support without electrical power
+
+**A loaded axis needs support already available when torque disappears.** [Mayr explains spring-applied brakes](https://www.mayr.com/en/blog/where-precision-is-key~58717) and why switching time, inertia, friction work and permitted stop count matter. A holding-only brake cannot be assumed capable of emergency stopping. Consider continuous counterbalance alongside an emergency-stop-rated brake for gravity-loaded joints. A gear or coupling failure downstream of a motor brake could still drop the load.
+
+[Support model](support.py) tests 72 combinations of speed, gravity load, delay and braking torque. It assumes constant downward load, 0.2 kg·m² joint inertia, zero powered support, free acceleration until full brake engagement and constant braking thereafter. With acceleration a = load / inertia, free travel is speed × delay + a × delay² / 2. Stopping travel adds inertia × contact speed² / (2 × net braking torque). Brake work equals initial kinetic energy plus gravity work. Holding margin is checked separately. A 40 J example budget, one-degree travel and 18 N·m brake are exploratory. No joint geometry, end stops, compliance, temperature, wear, impact forces or repeated-stop limits are established.
+
+| Gravity load | Maximum delay from rest for 1° | Starting at 1 rad/s | Starting at 12 rad/s |
+|---|---|---|---|
+| 3 N·m | 44.04 ms | 8.45 ms | Impossible even instantly |
+| 9 N·m | 19.69 ms | 2.97 ms | Impossible even instantly |
+
+For a 9 N·m load and 20 ms delay, a brake alone gives 1.031° from rest. A continuous 6 N·m counterbalance reduces that to 0.206°. Perfect balance at this posture yields zero travel from rest but still 1.464° at 1 rad/s. If no drop is allowed, a delayed brake alone fails. A real counterbalance also needs an overbalance check through the full joint range.
+
+The release interlock requires observed application, permission, power, independent torque proof and a new release request. Motion waits for released feedback. Contradictory or lost feedback, timeout, torque loss or rail loss withdraw release. The integration test exercises actual model lease expiry and common trip. The interlock remains a simulated interface. Its torque proof and expiry are external inputs. A release request does not prove mechanical support. Before selection obtain worst joint load, speed, inertia, allowed travel, application time including coil decay, guaranteed hot holding and dynamic torque, stopping work and duty, support feedback and an independent load path.
+
+[Rebuild and verify](README.md) · [Machine-readable comparisons](evidence/recovery.json)
+
+## Restart and diagnostic regression
+
+The old FPGA fixture failed the added sensor-dropout test. It retained permission to arm after feedback failed between clear and arm. Both profiles now discard the clearance on this failure, and the reference controller trips on a failed arm verification. The [bench](rtl/bench.cpp) checks the old sequence. A low aggregate permit remains insufficient physical proof of a stop test.
+
+[Seed 2 placement after the restart fix](evidence/restart-timing.json) meets the 43.2 MHz fixture screen for P and H. The independent multiplier checks found worst delays of 7.798 and 8.282 ns and 22 and 10 calibrated wire segments respectively. Each log retains eight warnings. This evidence covers the correction-disabled resource fixture with an arbitrary pin assignment. External timing, asynchronous input qualification, the optional correction build and actual board integration remain open.
+
+An invalid sensor previously caused telemetry encoding to throw, and the next valid sample concealed the local trip. [State capture](trace.py) now zeros the invalid sample fields together, marks bit 6, preserves the local fault on bit 1 until rearm and leaves the other axis intact. [Regressions](integration.py) cover NaN, infinities, both signed overflow boundaries and recovery. This is a diagnostic convention for the offline model. Consumers must reject invalid samples.

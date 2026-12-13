@@ -7,7 +7,7 @@ from os.path import relpath
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 OUT=ROOT/'board/rev-b/out'
-FILES=['RESULT','CONTROL','BRIDGE','REBUILD','ARCHITECTURE','GUIDE','DECISIONS','STATUS','PRODUCT-VISION','REQUIREMENTS',
+FILES=['RESULT','RECOVERY','CONTROL','BRIDGE','REBUILD','ARCHITECTURE','GUIDE','DECISIONS','STATUS','PRODUCT-VISION','REQUIREMENTS',
        'TORQUE','PRECISION','RESULTS','CORNERS','POWER','NETWORK','AIRTIME','COST',
        'AUDIT','VERIFICATION','REV-B-PLAN','ROADMAP','BASELINE']
 def source(f):
@@ -81,7 +81,7 @@ def chapter(p,key):
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
-    labels=['Engineering results','Small currents','Switching study','Rebuild and verify','Who does what?','Terms explained','Five choices','Current status','Product vision',
+    labels=['Engineering results','Power and protection','Small currents','Switching study','Rebuild and verify','Who does what?','Terms explained','Five choices','Current status','Product vision',
             'Requirements','Torque and grip','Accuracy budget','Numerical results','Timing sensitivity',
             'Power and faults','Network and recording','CAN traffic','Costs','Rev A audit','Test plan',
             'Implementation plan','Roadmap','Reproduce A']

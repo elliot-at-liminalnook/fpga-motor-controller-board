@@ -63,6 +63,7 @@ class Axis:
         self.queue=deque()
         self.last=None
         self.enabled=False
+        self.faulted=False
         self.support=p['policy']=='support'
         self.deadline=0
         self.applied=0
@@ -82,6 +83,7 @@ class Axis:
                 and len(self.queue)<8 and (not self.queue or self.queue[-1].time<when))
 
     def stop(self):
+        self.faulted=True
         self.queue.clear()
         self.enabled=False
         self.last=None
@@ -115,12 +117,16 @@ class Node:
         self.node=node
         self.used=set()
         self.proof=False
+        self.stop_active=True
+        self.clear_low=False
         self.latched=True
         self.session=0
         self.now=-1
 
     def trip(self):
         self.proof=False
+        self.stop_active=True
+        self.clear_low=False
         self.latched=True
         self.session=0
         for axis in self.axes: axis.stop()
@@ -129,14 +135,23 @@ class Node:
         if asserted:
             self.trip()
             self.proof=True
+        self.stop_active=asserted
 
     def clear(self,manual,healthy):
-        if self.proof and manual and healthy and self.latched:
+        if not healthy:
+            self.trip()
+            return
+        if self.stop_active or not self.latched or not self.proof:return
+        if not manual:self.clear_low=True
+        elif self.clear_low:
             self.latched=False
             self.proof=False
 
     def arm(self,session,now,verified):
-        if (self.latched or not verified or self.session or not 0<session<65536
+        if not verified:
+            self.trip()
+            return False
+        if (self.latched or self.session or not 0<session<65536
             or session in self.used or now<self.now):return False
         self.used.add(session)
         self.session=session
@@ -145,6 +160,7 @@ class Node:
         for axis in self.axes:
             axis.deadline=now+5000
             axis.enabled=True
+            axis.faulted=False
             axis.applied=0
             axis.support=axis.p["policy"]=="support"
         return True

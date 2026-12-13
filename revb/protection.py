@@ -11,17 +11,23 @@ class Permission:
     locked:bool=True
     ready:bool=False
     enabled:bool=False
+    previous_manual:bool=True
+    previous_arm:bool=True
     def step(self,stop=False,rail=True,trip=False,heartbeat=True,manual=False,arm=False,disarmed=True):
+        clear_edge=manual and not self.previous_manual
+        arm_edge=arm and not self.previous_arm
+        self.previous_manual,self.previous_arm=manual,arm
         if not rail or trip or not heartbeat or stop:
+            self.previous_manual=True
             self.proved=stop and rail and not trip and heartbeat
             self.locked=True
             self.ready=self.enabled=False
         elif self.locked:
-            if self.proved and manual and disarmed and not arm:
+            if self.proved and clear_edge and disarmed and not arm:
                 self.locked=False
                 self.ready=True
                 self.proved=False
-        elif self.ready and arm and not manual:
+        elif self.ready and arm_edge and not manual:
             self.enabled=True
             self.ready=False
         return self.enabled
@@ -63,11 +69,20 @@ def run():
             s=Permission()
             check(not s.step(manual=True,arm=True),'startup')
             s.step(stop=True)
+            s.step()
             s.step(manual=True)
             check(s.step(arm=True),'fresh arm')
             check(not s.step(**{flag:fault},manual=manual,arm=arm),'veto')
             check(not s.step() and not s.step(arm=True),'automatic restart')
             cases+=1
+    early=Permission()
+    early.step(stop=True)
+    early.step(manual=True)
+    check(not early.step(arm=True),"clear coincident with release")
+    held=Permission()
+    held.step(stop=True,manual=True)
+    held.step(manual=True)
+    check(not held.step(arm=True),'held reset during fault')
     for key,value in [('welded',True),('overtemp',True),('fuse',False),('isolated',False)]:
         check(precharge(48,48,0,**{key:value})=='lock','power path')
     check(precharge(50.4,40,0,complete=True)=='lock' and precharge(48,48,0,complete=True)=='qualified','brownout')

@@ -51,7 +51,7 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
  // Permit must first be observed low, followed by separate clear and arm edges.
  reg prev_clear,prev_arm;
  always @(posedge clk) begin
-   prev_clear<=clear;
+   prev_clear<=clear || fault || !(&feedback_ok);
    prev_arm<=arm;
    if(fault || invalid_commit) begin
      proved<=!rst && !permit;
@@ -60,7 +60,12 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
      cleared<=0;
      fresh<=0;
    end else if(!armed) begin
-     if(proved && clear && !prev_clear && !arm && (&checked)) begin
+     // A sensor dropout before arm invalidates prior manual authorization.
+     // A new stop proof and a new clear are required, even after recovery.
+     if(!(&feedback_ok)) begin
+       cleared<=0;
+       proved<=0;
+     end else if(proved && clear && !prev_clear && !arm && (&checked)) begin
        cleared<=1;
        proved<=0;
      end

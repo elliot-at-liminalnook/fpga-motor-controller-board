@@ -1,5 +1,7 @@
 # Single-leg design review · hold
 
+[Power and protection](RECOVERY.md) · December 13 follow-up covers switching in both directions, independent shutdown and loaded joints during power loss. All physical gates remain open.
+
 [Generate the KiCad schematic](coupon.py) with `python3 -B revb/coupon.py`. The output is under board/rev-b/out/coupon. Open leg.pdf or leg.kicad_sch. J1 represents ten logical boundaries with no physical connector selection. The circuit is incomplete. Do not build, program or energize.
 
 ## Net and pin register
