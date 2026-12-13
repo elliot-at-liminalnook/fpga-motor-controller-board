@@ -32,7 +32,7 @@ def screen():
     data=source()
     fields=[]
     for direction in ['Pullup','Pulldown']:
-        iv=data.split('['+direction+']\n') if '\r\n' not in data else data.replace('\r','').split('['+direction+']\n')
+        iv=data.replace('\r','').split('['+direction+']\n')
         nums=iv[1].split('[')[0].splitlines()
         points=np.array([list(map(float,line.split())) for line in nums if line.strip() and not line.startswith('|')])
         assert points.shape==(99,4) and np.all(np.diff(points[:,0])>0)

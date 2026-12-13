@@ -118,7 +118,7 @@ def clocks(b):
            'The same 18 MHz source drives six separate point-to-point clocks. All six data streams return separately.',
            'Review edge skew and receiver setup and hold on the routed board. The analog comparators need no sample clock.')
     for i,leg in enumerate(LEGS):
-        b.r('LINE'+str(i),'33R',leg+'_CLK_DRV',leg+'_MCLK')
+        b.r('LINE'+str(i),'40R2',leg+'_CLK_DRV',leg+'_MCLK')
     y1,y2,y3,y4,y5,y6=[l+'_CLK_DRV' for l in LEGS]
     clk='SAMPLE_CLK'
     b.ic('CLK','SN74LVC244APWR','bh:TI_PW0020A','SCAS414AG p3 PW pin configuration',

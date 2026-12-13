@@ -152791,7 +152791,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "40R2"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -152837,7 +152837,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "RC0603FR-0740R2L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -164407,7 +164407,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "40R2"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -164453,7 +164453,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "RC0603FR-0740R2L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -181168,7 +181168,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "40R2"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -181214,7 +181214,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "RC0603FR-0740R2L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -181566,7 +181566,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "40R2"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -181612,7 +181612,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "RC0603FR-0740R2L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -195003,7 +195003,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "40R2"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -195049,7 +195049,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "RC0603FR-0740R2L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -226181,7 +226181,7 @@
 				)
 			)
 		)
-		(property "Value" "33R"
+		(property "Value" "40R2"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -226227,7 +226227,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-0733RL"
+		(property "MPN" "RC0603FR-0740R2L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

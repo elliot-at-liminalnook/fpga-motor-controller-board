@@ -44,8 +44,13 @@ Use the fitted order code to look up a maker sheet. The SHA-256 hashes identify 
 | [RC0603FR-072K49L](https://yageogroup.com/download/specsheet/RC0603FR-072K49L) | 2026-12-13 | 0c2d974da23c5b85e7698d2f9020ff3c6d370cd9c962041ea9cddbbc8af300e4 |
 | [RC0603FR-07330RL](https://yageogroup.com/download/specsheet/RC0603FR-07330RL) | 2026-12-13 | da0ee9e11a713ee4f5cb196a1ce3ef2b3eb182020d1decbd5bc6b3523ef0b59f |
 | [RC0603FR-0733RL](https://yageogroup.com/download/specsheet/RC0603FR-0733RL) | 2026-12-13 | c3229a218a3672697b58cf1ab033ff5b74e78956eeecf224871f14129801ba37 |
+| [RC0603FR-0736RL](https://yageogroup.com/download/specsheet/RC0603FR-0736RL) | 2026-12-13 | d4910277fe2aa2ab8e86c81b0b511b8e3e58d1574c8f9bd877a8cf31b055e5ba |
 | [RC0603FR-0737K4L](https://yageogroup.com/download/specsheet/RC0603FR-0737K4L) | 2026-12-13 | aa78a4e462f7d960509f1f4209bbecf3880c0b891fb1582e51ea9ac4d932ae00 |
 | [RC0603FR-0739RL](https://yageogroup.com/download/specsheet/RC0603FR-0739RL) | 2026-12-13 | 870ab307ae02fba3c997cfd754dcd70774f226d82c83373056738ce0b7cc7114 |
+| [RC0603FR-0740K2L](https://yageogroup.com/download/specsheet/RC0603FR-0740K2L) | 2026-12-13 | 7f2d481eb267b322774ac182a77e802efd26f611a6a27304a06890c372241a0d |
+| [RC0603FR-0740R2L](https://yageogroup.com/download/specsheet/RC0603FR-0740R2L) | 2026-12-13 | 5f974614c76f74ba3af4b3176404549bc5e57358579d099acadfd18f7246a7e9 |
+| [RC0603FR-0741R2L](https://yageogroup.com/download/specsheet/RC0603FR-0741R2L) | 2026-12-13 | bd0c630401254ee6c2fb14b2c1ad93085d82ba6b42d2017711de8cc083818c6a |
+| [RC0603FR-0742R2L](https://yageogroup.com/download/specsheet/RC0603FR-0742R2L) | 2026-12-13 | c60b3470d1f8e41aefa3d2ab0e967c9c24832fa34db2f1889b250deb97fba612 |
 | [RC0603FR-07470RL](https://yageogroup.com/download/specsheet/RC0603FR-07470RL) | 2026-12-13 | ebf7412100d3bcbbf891c31a65ae74799cf131b134a4577e50fa29a1d1ff4c96 |
 | [RC0603FR-0747K5L](https://yageogroup.com/download/specsheet/RC0603FR-0747K5L) | 2026-12-13 | 9a56d0b5b2d5a0c53bcb9609a1fbdea3a3f2af5055c67d8ee7ff8d9dc711c1af |
 | [RC0603FR-0747KL](https://yageogroup.com/download/specsheet/RC0603FR-0747KL) | 2026-12-13 | b604e0c8a0b6eb2b6f8215dc118d0b689eb7c32c1d96688e24d12e938ce73b42 |

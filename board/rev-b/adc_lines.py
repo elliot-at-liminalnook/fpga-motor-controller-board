@@ -38,7 +38,7 @@ def links(b):
         for role,tag,signal,pre in [('clock','CLK.LINE'+str(ix),'MCLK','CLK_DRV'),
                                     ('data',leg+'.SD','SD','DOUT')]:
             p=c.parts[tag]
-            assert p.value=='33R'
+            assert p.value==('33R' if role=='data' else '40R2')
             assert p.net(1)==leg+'_'+pre and p.net(2)==leg+'_'+signal
             points=[xy(fp[p.ref].FindPadByNumber(str(i)).GetPosition()) for i in (1,2)]
             gap=math.dist(*points)

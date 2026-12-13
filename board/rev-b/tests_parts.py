@@ -60,6 +60,20 @@ class Selection(unittest.TestCase):
         with self.assertRaises(AssertionError):
             parse('C1206C222JAGACTU-NONEXISTENT',s)
 
+    def test_series_choice(self):
+        from adc_edges import wave_stats
+        # Rise and transit in ns. Fast edge, light load, high line
+        # impedance from geometry sensitivity. Match the failing AU case.
+        cases=[[.99*r,5.,4.,.4,55.6564,1.36] for r in [33.,40.2]]
+        peaks=wave_stats(cases,144)
+        self.assertGreater(peaks[0,0],3.8)
+        self.assertLess(peaks[1,0],3.75)
+        self.assertEqual(peaks[1,-1],1.)
+        c=circuit()
+        for ix,n in enumerate(LEGS):
+            self.assertEqual(c.parts['CLK.LINE'+str(ix)].mpn,'RC0603FR-0740R2L')
+            self.assertEqual(c.parts[n+'.SD'].mpn,'RC0603FR-0733RL')
+
 
 if __name__=='__main__':
     unittest.main()

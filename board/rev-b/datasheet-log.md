@@ -97,7 +97,7 @@ These are reference documents only. The register includes candidates examined an
 
 ## Passive selections for the routed board
 
-The [order-specific register](passives.md) covers the Yageo and KEMET parts. The [comparison](passive_check.py) reads the printed values from page 1 of each sheet. It checks 790 positions against 78 separate order codes. Catalog values describe the components at their stated test conditions. Applied voltage, heat and repeated pulses can change the useful limits.
+The [order-specific register](passives.md) covers the Yageo and KEMET parts. The [comparison](passive_check.py) reads the printed values from page 1 of each sheet. It checks 790 positions against 79 separate order codes. Catalog values describe the components at their stated test conditions. Applied voltage, heat and repeated pulses can change the useful limits.
 
 - **Six damping resistors** use [Thin Film Technology WEL](https://www.thin-film.com/wp-content/uploads/2023/04/TFT-DMS-530-1.pdf), pages 2–3 and 6. The 330 mΩ part takes two 1.80 × 1.84 mm lands with a 1.20 mm gap. The optional sense taps in the drawing serve no purpose here. The [distributor entry](https://www.digikey.com/en/products/detail/thin-film-technology-corp/D1WEL1206MR330F-T5/16735290) confirms the D1 prefix on the short-side 1%, 1 W part. Verify pulse life. Retire the old WSLP1206 code. [Vishay page 1](https://www.vishay.com/docs/30122/wslp.pdf) ends the 1% range at 50 mΩ.
 - **Fourteen local capacitors** use [CC0805KKX7R8BB225](https://yageogroup.com/download/specsheet/CC0805KKX7R8BB225), page 1. The earlier KR code had no corresponding manufacturer sheet in the lookup. The KK code provides the same nominal 2.2 µF, 25 V and 0805 case. The substitution changes no circuit value.
@@ -111,4 +111,7 @@ The [AMC1306M05](https://www.ti.com/lit/ds/symlink/amc1306m05.pdf) table on page
 The [TI modulator model](https://www.ti.com/lit/mo/sbam315a/sbam315a.zip) on the [AMC1306M05 page](https://www.ti.com/product/AMC1306M05) includes AMC1306M05DWV. Its filename and simulation basis refer to the M25. Revision 1.1 reuses a related device for package parasitics. [The estimate](driver_data.py) uses only the 3.3 V static pull-up and pull-down data as a check on the range of driver impedances. The unsigned file came from TI over HTTPS on December 13. Its SHA-256 is `46f3541e4ad566a6b1d9fd3008a8090746fa8d3d41188088652edc4837bf79d8`. No model data is redistributed.
 
 I excluded three other files after reading their headers. The clock buffer SCAM008C model includes acceptance conditions. Both gate-driver archives SLUM718 and SLUM736 contain the same UCC21750 file with a confidentiality notice. I removed the temporary copies. No result relies on these files. The switching study needs independent assumptions about the driver.
+
+
+The [GW5A-25 sheet](../datasheet-log.md) DS1103-1.1.1E, table 3-16, lists a typical 5 pF and maximum 8 pF input capacitance. Table 3-23 gives 0.8 V as the upper low level and 2.0 to 3.45 V for a high level in LVCMOS33. The 12 pF sensitivity case includes an assumed allowance for the connector and module. Use the operating input range as a design screen. It does not set a transient damage threshold.
 

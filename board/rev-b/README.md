@@ -232,9 +232,40 @@ I reserved the twelve 18 MHz sensor lines before routing the other 187 signals. 
 |---|---:|---:|---|
 | First complete search | 1,182 | 15.68 m | Reject. Five duplicate drills, eight narrow plane connections and nine solder conflicts. |
 | Increased penalty for vias | 915 | 16.25 m | Reject before full board checks. Fourteen layer changes on one sensor clock alone. |
-| Twelve sensor lines first, then local edits | 1,066 | 16.06 m | Retain. Ten vias on all twelve lines combined. Add 31 separate ground connections in the middle and two per phase. |
+| Twelve sensor lines first, then local edits | 1,066 | 16.06 m | Retain. Ten additional signal vias in the central section. The twelve complete paths use 28 signal vias. Add 31 separate ground connections in the middle and two per phase. |
 
 The [search](centre.py) used the existing CPU router, a 0.1 mm grid and the [central clearance map](route_grid.py). The map now uses the complete board for drills and solder openings even when the endpoint finder inspects one signal at a time. [Regression cases](tests_grid.py) reproduce a crowded corner, duplicate holes, a narrow plane connection, a loose branch and a collision with a connector tab. I increased the minimum fill width of the large ground and logic pours from 0.20 to 0.28 mm. The fabrication floor remains 0.15 mm. The [final edits](finish_routes.py) move the two switching commands away from the long data trace and leave room for an unbroken ground strip at the module.
 
 The [return inspection](clock_audit.py) samples each centreline and both edges against the *filled* ground planes. It excludes a radius of 0.65 mm around each signal's own transition and checks the distance to the nearest ground connection separately. At a 0.05 mm sampling interval all 119,679 checked points on the twelve sensor lines had ground beneath them. The Ethernet lines also passed at all 41,700 checked points. The greatest distance from a sensor via to ground dropped from 13.27 to 3.36 mm. The slower diagnostic and encoder clock routes still cross short openings. Use the exported tables to inspect these paths. Sampling cannot rule out every narrower gap or prove timing through the module.
+
+
+## Six sensor clock resistors reduce the estimated peak by 0.34 V
+
+The clock sets the instant when each phase sensor takes a sample. An extra edge can corrupt the stream. A series resistor at the source reduces a reflected voltage spike. I selected **40.2 Ω** for each sensor clock. The six data lines retain 33 Ω. Their receiver samples after the output has settled.
+
+| Clock resistance | Highest rising peak | Latest stable high | Cases crossing 70% of 3.3 V more than once |
+|---|---:|---:|---:|
+| 33 Ω | 4.061 V | 3.51 ns | 0 of 576 |
+| 39 Ω | 3.772 V | 3.70 ns | 0 of 576 |
+| 40.2 Ω | 3.719 V | 3.75 ns | 0 of 576 |
+| 41.2 Ω | 3.676 V | 3.80 ns | 0 of 576 |
+| 42.2 Ω | 3.634 V | 3.87 ns | 2 of 576 |
+| 47 Ω | 3.444 V | 4.81 ns | 22 of 576 |
+
+The [clock input limit](datasheet-log.md#clock-and-data-traces-need-different-source-resistances) is 3.8 V at a 3.3 V supply. The 40.2 Ω choice gives some separation from both the high peak at 39 Ω and the first repeated crossings at 42.2 Ω. This model assumes a common 3.3 V rail. Actual thresholds, supply mismatch, connector discontinuities, coupling and output impedance over temperature still need verification.
+
+[Path extraction](adc_lines.py) includes the short driver leads, resistor length, vias and loaded layer stack. [Edge simulation](adc_edges.py) uses a lossless line with delays from the routed paths at 44.2, 49.8 and 55.7 Ω. The sweep uses ±1% resistor corners, 0.4 and 2 ns transitions, assumed 5 to 34 Ω clock drivers and 4 or 8 pF loads. A falling edge mirrors the rising edge in this linear model. Each step accounts for the wave arriving at the receiver, charging its capacitor and reflecting back from the source.
+
+The 33 Ω data case peaks at 3.333 V for [estimated driver resistances](driver_data.py) of 22, 35 and 61 Ω and loads of 5 or 12 pF. Five of 432 cases cross the high screen multiple times. All settle by 6.31 ns. An assumed 8 Ω driver outside that estimate raises the peak to 3.892 V. A 100 Ω case increases the maximum settling time to 7.49 ns. Use the next 18 MHz clock cycle for capture, 55.56 ns later. Establish actual setup and hold at the field-programmable gate array (FPGA). Nominal data traces add 16.54 to 27.46 pF before either endpoint. This exceeds the 15 pF fixture used for the manufacturer's timing guarantee.
+
+The matched line reproduces a delayed resistor-capacitor ramp to within 10⁻¹⁰ V. The first open-end plateau equals twice the launched wave. Four independent ngspice cases agreed within 0.000070 V, against a 0.005 V tolerance. Doubling the time resolution changed the peaks by at most 0.00036 V and crossing times by at most 0.020 ns. The limits are 0.003 V and 0.030 ns.
+
+~~~sh
+python3 -B microstrip.py
+python3 -B driver_data.py
+python3 -B adc_lines.py physical
+python3 -B adc_edges.py physical
+~~~
+
+The driver estimate uses the [registered TI file](datasheet-log.md#clock-and-data-traces-need-different-source-resistances). It checks the hash before parsing. Without a cached copy the estimate fetches that file from TI. The other three commands work offline and write tables under `out/physical`.
 
