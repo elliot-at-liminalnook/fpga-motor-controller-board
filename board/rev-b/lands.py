@@ -45,6 +45,28 @@ def hsof():
     return out
 
 
+def gh(n):
+    """JST eGH pp 2–3. Mounting view rotated so pin 1 is at lower left."""
+    span=(n-1)*1.25/2
+    body=span+2.25
+    out=start(f'JST_GH_{n:02d}','JST GH top entry, drawing p2. Separate floating tab lands',
+              span+2.90,3.345,body,2.125)
+    out[-1]=f'  (fp_rect (start {-body} -2.5) (end {body} 1.75) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))'
+    out.append(mark(-span-.84,2.48))
+    # Rounded corners, same layout envelope as the standard library. Do not
+    # assign an internal electrical connection to the two mechanical tabs.
+    def land(k,x,y,w,h):
+        return (f'  (pad "{k}" smd roundrect (at {x:g} {y:g}) (size {w:g} {h:g}) '
+                '(layers "F.Cu" "F.Mask" "F.Paste") (roundrect_rratio 0.25))')
+    out.extend(land(i+1,i*1.25-span,1.95,.6,1.7) for i in range(n))
+    out.extend(land(tag,s*(span+1.85),-1.40,1,2.8) for tag,s in [('M1',-1),('M2',1)])
+    # Mark the top and two ends of the body above the row of terminals.
+    for a,b in [((-span-1.,-2.56),(span+1.,-2.56)),
+                ((-body,0.40),(-body,1.84)),((body,.40),(body,1.84))]:
+        out.append(f'  (fp_line (start {a[0]:g} {a[1]:g}) (end {b[0]:g} {b[1]:g}) (stroke (width 0.12) (type solid)) (layer "F.SilkS"))')
+    return out
+
+
 def custom_lands():
     hole=start('Primer_1.7','Sipeed Primer 25K SOM baseboard clearance hole',1.45,1.45,1.1,1.1,'through_hole')
     hole+=['  (pad "" np_thru_hole circle (at 0 0) (size 1.7 1.7) (drill 1.7) (layers "*.Cu" "*.Mask"))']
@@ -58,7 +80,7 @@ def custom_lands():
     for i in range(5):
         for num,x in [(i+1,-.4175),(10-i,.4175)]:
             tv.append(smt(num,x,(i-2)*.50,.565,.40 if i==2 else .20))
-    return [hsof(), l, d, tv, hole,
+    return [gh(n) for n in (4,6,8,12)]+[hsof(), l, d, tv, hole,
             so('TI_PW0020A',20,.65,5.8,1.5,.45,4.4,6.5,'TI SN74LVC244A PW0020A example board layout'),
             so('TI_DWN0036A',36,.65,9.95,1.85,.45,7.50,12.83,'TI SLUSF10B DWN0036A example board layout p54, mm'),
             so('TI_DWV0008A',8,1.27,10.9,1.80,.60,7.50,5.85,'TI AMC1306M05 and AMC23C12 DWV0008A example board layout')]

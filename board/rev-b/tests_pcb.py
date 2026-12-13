@@ -116,6 +116,44 @@ class Placement(unittest.TestCase):
         r=drc(b.output(OUT/'proof-clean'),show=0)
         self.assertEqual(Counter(v['type'] for v in r['violations']),{})
 
+    def test_repeated_mount_id(self):
+        # The stock footprint assigns the same pin number to both tabs.
+        b=Layout()
+        fp=b.land('X1','trial','Connector_JST:JST_GH_BM08B-GHS-TBT_1x08-1MP_P1.25mm_Vertical',30,30,0)
+        from layout import k
+        n='unconnected-(X1-PadMP)'
+        b.pcb.Add(k.NETINFO_ITEM(b.pcb,n))
+        for p in fp.Pads():
+            if p.GetNumber()=='MP':
+                p.SetNet(b.net(n))
+                p.SetPinType('no_connect')
+        r=drc(b.output(OUT/'proof-tabs'),show=0)
+        self.assertEqual(len(r['unconnected_items']),1)
+        self.assertTrue(all(n in p['description'] for p in r['unconnected_items'][0]['items']))
+
+    def test_tab_geometry(self):
+        from layout import k,xy
+        b=Layout()
+        items=[p for p in b.c.parts.values() if p.fp.startswith('RevBH:JST_GH_')]
+        self.assertEqual(len(items),10)
+        for i,p in enumerate(items):
+            n=len(p.pins)-2
+            x=28+22*i
+            new=b.place(p.key,x,24)
+            old=b.land(f'X{i+1}','test',
+                  f'Connector_JST:JST_GH_BM{n:02d}B-GHS-TBT_1x{n:02d}-1MP_P1.25mm_Vertical',x,24,0)
+            old.SetPosition(pt(x,42))
+            def contact(offset,fp):
+                return sorted((round(x,5),round(y-offset,5),xy(p.GetSize()),p.GetShape(),p.GetRoundRectRadiusRatio())
+                            for p in fp.Pads() for x,y in [xy(p.GetPosition())])
+            self.assertEqual(contact(0,new),contact(18,old))
+            self.assertNotEqual(new.FindPadByNumber('M1').GetNetname(),new.FindPadByNumber('M2').GetNetname())
+            self.assertEqual(xy(new.FindPadByNumber('1').GetPosition()),(x-(n-1)*.625,25.95))
+            b.pcb.Remove(old)
+        r=drc(b.output(OUT/'proof-gh'),show=0)
+        self.assertFalse(any('M1' in i['description'] or 'M2' in i['description']
+                             for v in r['unconnected_items'] for i in v['items']))
+
 
 if __name__=='__main__':
     unittest.main()

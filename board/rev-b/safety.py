@@ -19,8 +19,11 @@ def contacts(b,x):
         b.cap('F'+k,'1u' if k=='KEY' else '1n',sense,G)
         sigs.extend([src,ret])
     gh(b,'PORT',sigs)
-    protect(b,'ES1',*sigs[:4])
-    protect(b,'ES2',*sigs[4:])
+    # Pair each adjacent contact feed and return down one side of
+    # the clamp. SLVSBQ9E Table 4-1 lists four separate I/O channels.
+    for i,tag in enumerate(('ES1','ES2')):
+        a,p,d,q=sigs[4*i:4*i+4]
+        protect(b,tag,a,d,p,q)
     inv(b,'FILTER',(x+'_STOP',x+'_OPEN'),(x+'_OPEN',x+'_CLOSED'),
         (x+'_KEY',x+'_RELEASED'),(x+'_RELEASED',x+'_PUSH'),
         (x+'_EXTERNAL',x+'_UNSAFE'),(x+'_UNSAFE',x+'_SYS_OK'))
@@ -136,7 +139,8 @@ def handoff(b):
     for x in 'AB':
         b.r('SAFE'+x,'2K2',x+'_REL_CMD',G)
     gh(b,'PORT',[signals[0],G,signals[1],G,signals[2],G,signals[3],G])
-    protect(b,'ES',*signals)
+    # Keep the two requests on the left, the two proofs on the right.
+    protect(b,'ES',signals[0],signals[2],signals[1],signals[3])
 
 
 def safety(c):

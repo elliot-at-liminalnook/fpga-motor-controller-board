@@ -87,3 +87,10 @@ These are reference documents only. The register includes candidates examined an
 | [ucc14141-q1](https://www.ti.com/lit/ds/symlink/ucc14141-q1.pdf) | b09c65705d5fc3d53eb56fab6bfa9a6c97c5104887874abd87cd9b192582baf7 |
 | [ucc21550](https://www.ti.com/lit/ds/symlink/ucc21550.pdf) | 5f80a86ae72418d7d538067f3f0438907b9692b74554a8d7aa6866c2f6ffc7ba |
 | [ucc21750](https://www.ti.com/lit/ds/symlink/ucc21750.pdf) | 49ba388d22d0bcf2ebebd400cd81aff8fb3e8cb1582cd59a1832b51041d0f4b2 |
+
+## Contact wiring and mounting tabs
+
+[JST GH drawing](https://www.jst-mfg.com/product/pdf/eng/eGH.pdf), cached `jst_gh.pdf` in the [reference register](../datasheet-log.md). Pages 2 and 3 give the 1.25 mm top-entry row, 0.60 × 1.70 mm contact lands, two 1.00 × 2.80 mm end lands and housing dimensions. The board rotates the mounting view by 180° in the local footprint. Pin 1 sits at lower left. M1 and M2 have separate no-connect declarations. Leaving both end lands electrically floating, their corner radius and the assembly clearance are design choices.
+
+[TPD4E1U06](https://www.ti.com/lit/ds/symlink/tpd4e1u06.pdf), SLVSBQ9E page 3, table 4-1. On each contact protection chip the connector order follows protected pins 1, 3, 6, 4. Pin 2 goes to ground. Pin 5 stays open. Assignment of individual channels is a layout choice. Read the [contact-order tests](tests_circuit.py) before moving these traces.
+

@@ -248,6 +248,13 @@ class Interfaces(unittest.TestCase):
         v=findings(b,'clock-fanout')
         self.assertEqual((v['shorting_items'],v['hole_clearance']),(1,1))
 
+    def test_header_envelope(self):
+        b=Layout()
+        c=Cell(b,'CAN')
+        c.part('JA',287.3,139)
+        c.part('C2',282.05,142.55,180)
+        self.assertEqual(findings(b,'header-overlap')['courtyards_overlap'],1)
+
 
 if __name__=='__main__':
     unittest.main()

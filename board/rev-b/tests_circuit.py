@@ -88,6 +88,28 @@ class CircuitChecks(unittest.TestCase):
         self.assertEqual(len(set(full)),40)
         self.assertEqual(prev,c.parts['IO.SER'].net(1))
 
+    def test_dry_contact_order(self):
+        c=circuit()
+        for name in 'AB':
+            stem='PERMIT'+name+'.'
+            port=c.parts[stem+'PORT']
+            for j,tag in enumerate(['STOP','EXTERNAL','HELD','KEY']):
+                es=c.parts[stem+'ES'+str(1+j//2)]
+                self.assertEqual(es.net(2),G)
+                for i,pin in enumerate([(1,3),(6,4)][j%2]):
+                    self.assertEqual(es.net(pin),port.net(1+j*2+i))
+                    self.assertEqual(es.net(pin),name+'_'+tag+['_SRC','_RET'][i])
+                    self.assertEqual(es.net(pin),c.parts[stem+['OUT','IN'][i]+tag].net(2-i))
+
+    def test_support_order(self):
+        c=circuit()
+        for j,(net,n) in enumerate(zip(['A_REL_OUT','B_REL_OUT','EXT_GRANT','EXT_OK'],[1,3,6,4])):
+            self.assertEqual(c.parts['HOLD.PORT'].net(2*j+1),net)
+            self.assertEqual(c.parts['HOLD.PORT'].net(2*j+2),G)
+            self.assertEqual(c.parts['HOLD.ES'].net(n),net)
+            self.assertEqual(c.parts['HOLD.R'+str(j)].net(2),net)
+            self.assertEqual(c.parts['HOLD.PD'+str(j)].net(1),net)
+
 
 if __name__=='__main__':
     unittest.main()

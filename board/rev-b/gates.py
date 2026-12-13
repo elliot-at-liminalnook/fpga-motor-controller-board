@@ -7,9 +7,9 @@ def gh(b,tag,nets):
     n=len(nets)
     part=f'BM{n:02d}B-GHS-TBT'
     return b.add(tag,'J',part,'JST',part+'(LF)(SN)',
-                 f'Connector_JST:JST_GH_{part}_1x{n:02d}-1MP_P1.25mm_Vertical',
-                 'JST GH top-entry header drawing. Design-assigned signals. Floating hold-down tabs',
-                 [f'P{i+1}a' for i in range(n)]+['MP:MPa'],nets+[None])
+                 f'bh:JST_GH_{n:02d}',
+                 'JST GH pp2-3 top-entry header drawing. Design-assigned signals. Floating hold-down tabs',
+                 [f'P{i+1}a' for i in range(n)]+['M1:TAB1x','M2:TAB2x'],nets+[None,None])
 
 
 def protect(b,tag,*nets):

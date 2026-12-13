@@ -176,3 +176,18 @@ python3 -B solder.py board
 python3 -B signal_audit.py board --step .05
 ~~~
 
+
+## Both permission chains have local power and contact wiring
+
+The [two independent chains](logic_copper.py) use separate connector clamps, contact filters and memory packages. The first drives the positive permission line. The other drives the inhibit line through an inverter. Its damping resistor is beside that inverter. Separate heartbeat timers monitor the two activity inputs. The 12 V supervisor receives a dedicated measurement feed from the brake supply. Neither path can provide mechanical support after power loss.
+
+Each top-entry connector uses a [local footprint](lands.py) with separate floating mounting tabs. The standard footprint gives both tabs one number. KiCad then requested ten extra electrical connections. The [regression](tests_pcb.py) reproduces that result and compares the size, shape and position of every new contact with the stock land pattern. The larger rectangular assembly envelope required moving one CAN connector and a nearby capacitor.
+
+The [control fixture](control_trial.py) checks local traces at their actual board locations. The complete assembly at this stage has **402 remaining connections on 201 nets**, including 75 unfinished tracks at the power sections and 45 open module vias. The board has no other design rule findings or schematic differences at this point. Rebuilding the updated schematic checks 3,911 pins on 1,091 electrical components.
+
+~~~sh
+python3 -B tests_controls.py
+python3 -B control_trial.py 6
+python3 -B layout.py --stage controls --fill
+~~~
+

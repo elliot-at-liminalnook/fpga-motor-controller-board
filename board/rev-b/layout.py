@@ -411,7 +411,7 @@ def sensors(b):
     logic_copper.clock(Cell(b,'CLK'))
 
 
-STAGES=('place','bridge','leg','legs','power','network','sensors')
+STAGES=('place','bridge','leg','legs','power','network','sensors','controls')
 
 
 def populate(b,stage,partial=False):
@@ -426,6 +426,9 @@ def populate(b,stage,partial=False):
         peripherals(b)
     if stage in STAGES[6:]:
         sensors(b)
+    if stage in STAGES[7:]:
+        import logic_copper
+        logic_copper.controls(b,6)
     return cells
 
 

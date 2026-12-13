@@ -29,7 +29,10 @@ def chain(c):
     p('DELAY_TEST',47.25,18.6,-90)
     p('RARM',47.25,25.1,-90)
     p('CARM',47.25,28.6,-90)
-    p('FAN',18,31.3,180)
+    if c.name=='PERMITA':
+        p('FAN',18,31.3,180)
+    else:
+        p('FAN',39.15,31.3)
     p('PROBE',58.2,27)
 
 
@@ -75,8 +78,8 @@ def support(c):
         p('PD'+str(i),x,123.2)
     p('RUN',109.95,129.25)
     p('CRUN',112.85,125.3,180)
-    p('SAFEA',116.5,128)
-    p('SAFEB',116.5,130.2)
+    p('SAFEB',116.5,128)
+    p('SAFEA',116.5,130.2)
 
 
 def module(c):
@@ -104,7 +107,7 @@ def interface(c):
     for j,tag in enumerate(sense):
         p(tag,190+j*1.65,137.25,90)
     for j,tag in enumerate(['SC','SL','SLP','SER']):
-        p(tag,170+3.8*j,131)
+        p(tag,170+3.8*j,131,180 if tag=='SLP' else 0)
     for j,tag in enumerate(commands):
         p(tag,173.5+(j%3)*4,102.75+2.15*((j%6)//3)+35.85*(j//6),180)
 
