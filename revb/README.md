@@ -254,3 +254,7 @@ The fixture reports scalar current magnitudes for a stationary duty cycle. It is
 ## Loaded-axis command handoff
 
 Run `python3 -B revb/integration.py` for the state transitions and `python3 -B revb/transfer.py` for the 800-case timing sweep. The follow-up check reproduces [the summary](evidence/transfer.csv). The normal Node requires confirm_transfer with a withheld session after release. TransferTrial is a separate candidate for supervised waiting.
+
+## Incomplete branch fault groups
+
+Run `python3 -B revb/resolve_trip.py board/rev-b/out/trip-repeat` to regenerate fast and sense retries and combined comparisons. The follow-up command recomputes both summaries from the stored attempts. Run `python3 -B revb/range_check.py --complete` for the expanded sensor screen. The default reproduces the original 47-group comparison.

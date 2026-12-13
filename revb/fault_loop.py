@@ -96,7 +96,7 @@ def run(path):
             w.writerow(row)
             f.flush()
 
-def retry(path,target,scale="10"):
+def retry(path,target,scale="10",*,grid=vectors,asymmetric=False,threshold=None):
     # Repeat the entire affected group to preserve cross-formulation overlap.
     with open(path) as f:
         raw=csv.DictReader(f)
@@ -106,10 +106,16 @@ def retry(path,target,scale="10"):
     with open(target,'w') as f:
         w=csv.DictWriter(f,fieldnames=fields,lineterminator='\n')
         w.writeheader()
-        for row,v in zip(rows,vectors(),strict=True):
+        for row,v in zip(rows,grid(),strict=True):
+            check(tuple(row.values())[:8]==(v[0][0],*map(str,v[1:])),'retry identity')
             if tuple(row.values())[:6] not in failed:continue
             new={k:row[k] for k in fields[:8]}
-            try:new.update(one(*v,scale=int(scale)))
+            try:
+                if asymmetric:
+                    config,sink,sign,L,route,bus,method,step=v
+                    new.update(one(config,10,sign,L,route,bus,method,step,scale=int(scale),
+                                   sink=sink,detector=threshold(route) if threshold else None))
+                else:new.update(one(*v,scale=int(scale)))
             except (AssertionError,RuntimeError,ValueError,subprocess.TimeoutExpired) as exc:
                 new['error']=type(exc).__name__
                 print(new,str(exc)[:220],flush=True)
@@ -123,8 +129,9 @@ def compare(path,secondary=None,grid=vectors,count=144):
             check(metadata==(v[0][0],*map(str,v[1:])),'identity')
             groups[metadata[:6]].append(r)
     check(len(groups)==count,'case grid')
-    if secondary:
-        with open(secondary) as f:
+    repeats=secondary if isinstance(secondary,(tuple,list)) else ([secondary] if secondary else [])
+    for repeat in repeats:
+        with open(repeat) as f:
             expected={tuple(r.values())[:8] for rows in groups.values() if any(r['error'] for r in rows)
                       for r in rows}
             for row in csv.DictReader(f):

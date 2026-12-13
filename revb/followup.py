@@ -46,6 +46,12 @@ def run():
         compare(summary,fault_loop.compare,E/(name+'.csv'),grid=sim.grid,count=48)
         check(sum(r['status']=='missing' for r in rows(summary))==failed,name)
         check(all(r['status'] in ('missing','consistent') for r in rows(summary)),name)
+        repeats=[E/f'{name}-q{n}.csv' for n in (2,10,5)]
+        compare(name+'-combined.csv',fault_loop.compare,E/(name+'.csv'),repeats,grid=sim.grid,count=48)
+        check(all(r['status']=='consistent' for r in rows(name+'-combined.csv')),name+' overlap')
+        for scale in (2,10,5):
+            attempts=rows(f'{name}-q{scale}.csv')
+            check(sum(bool(r['error']) for r in attempts)==(failed if scale==10 else 0),'solver history')
     for name in ['shutdown-summary.csv','loop-combined.csv']:
         check(all(r['status']=='consistent' for r in rows(name)),name)
     for r in rows('loop-combined.csv'):
@@ -53,6 +59,7 @@ def run():
         expect=r['uH']=='0.5' or (r['uH']=='2' and r['route']=='passive')
         check((float(r['peak_A'])>=80)==expect,'branch fault result')
     compare('range.csv',range_check.run)
+    compare('range-complete.csv',range_check.run,True)
     check(capture(wide.evaluate,E/'wide.csv').splitlines()==[
         'ideal80 574 576 0.248664 1.10016e-12',
         'candidate165 574 576 0.248664 1.10016e-12'],'wide plant')

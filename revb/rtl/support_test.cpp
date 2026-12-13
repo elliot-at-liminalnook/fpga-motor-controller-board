@@ -10,7 +10,7 @@ void tick(){
     assert(!g.release_request);
 }
 void init(){
-  g.sample_id=65533;g.rst=1;g.session=1;g.sample=0;tick();g.rst=0;tick();assert(g.trip);
+  g.sample_age=0;g.sample_id=65533;g.rst=1;g.session=1;g.sample=0;tick();g.rst=0;tick();assert(g.trip);
   g.session=0;tick();g.session=1;
   g.permit=g.lease_ok=g.torque_ok=g.coherent=1;
   g.sample=g.applied=1;g.released=0;g.request=1;tick();assert(!g.release_request);
@@ -22,6 +22,25 @@ void opened(){
   g.released=1;tick();assert(g.motion_allowed);
 }
 int main(){
+  // A fresh ID cannot turn an old acquisition into a new observation.
+  for(unsigned delay:{1u,36000u,0xffffffffu}){
+    opened();g.sample_age=delay;tick();assert(g.trip && !g.motion_allowed);
+  }
+  opened();g.session=0;tick();g.session=1;tick();assert(g.trip); // already released
+  init();g.session=0;tick();g.session=1;g.sample_age=1;tick();assert(g.trip);
+  // The release observation is newer than the previous capture but was
+  // acquired at the release request edge. Reject this apparent completion.
+  init();g.session=0;tick();g.session=1;g.sample=0;
+  for(int j=0;j<10;++j)tick();
+  g.sample=1;g.request=0;g.sample_age=3;tick();
+  g.request=1;tick();assert(g.release_request);
+  g.applied=0;g.released=1;g.sample_age=1;tick();assert(g.trip && !g.motion_allowed);
+  // A delayed, ordered sample must consume the corresponding freshness budget.
+  opened();g.sample=0;for(int j=0;j<500;++j)tick();
+  g.sample=1;g.sample_age=500;tick();assert(g.motion_allowed);
+  g.sample=0;
+  for(int j=501;j<35999;++j){tick();assert(g.motion_allowed);}
+  tick();assert(!g.motion_allowed);
   for(int fault=0;fault<7;fault++){
     opened();
     switch(fault){

@@ -272,3 +272,21 @@ The [group model](epochs.py) also accepted the string “missing” as a receipt
 ## Faults before the first transfer
 
 At addf0c4, contradictory support contacts or an unknown torque proof on the initial observation could be followed by normal-looking samples and an accepted release without a new session. The loaded axis now latches off in the [Node model](control.py) when the [support check](support.py) fails, including an unexpected released indication before a request. [Regressions](integration.py) include subsequent valid samples, attempted confirmation and the unaffected peer. This requires qualified holding evidence when the session starts. The standalone support model exposes the failure to its caller. It has no physical authority.
+
+## Acquisition age in the support guard
+
+A new sample number could carry an old observation. In the [updated bench](rtl/support_test.cpp), the addf0c4 guard with an unused age port failed the duplicate-acquisition assertion even though the ID advanced. The [revised guard](rtl/support_guard.sv) tracks elapsed clocks from acquisition. It rejects observations before session start, non-advancing capture time, confirmation acquired at or before the release request, and release already present before a request. A 500-clock transport delay now consumes 500 clocks of the freshness window. The new bench passed, including the original timeout and veto cases.
+
+The upstream ingress must supply a coherent, saturating 32-bit age at the sampling edge and detect future timestamps. The guard cannot verify that ingress, prove mechanical holding or remove energy on loss of clock. It remains standalone. The 75977f3 control fixture passed the serial [replay](replay.sh), including byte comparisons of all eight plant tables. The revised standalone support bench ran separately afterward.
+
+## Resolving incomplete switching simulations
+
+The two fast pull-down groups and one late-detector group that lacked solver coverage now have consistent results for both time steps and integration methods. [Retry code](resolve_trip.py) repeats each affected three-run group using equivalent 2, 10 and 5 nF charge representations. These are internal solver units. They do not change physical capacitance. Both 2 and 5 nF completed all nine waveforms. The 10 nF formulation failed three attempts. Original failures remain in the record. The comparison uses every successful result and the same spread and residual limits as before.
+
+| Recovered reverse mask case at 60.3 V | Peak current | Peak switch voltage |
+|---|---|---|
+| [Fast](evidence/fast-combined.csv), 0.5 µH, 2.2 Ω | 78.71 A | 135.38 V |
+| Fast, 0.5 µH, 10 Ω | 85.46 A | 95.47 V |
+| [Late detector](evidence/sense-combined.csv), 4 µH, 10 Ω | 71.70 A | 91.42 V |
+
+All 48 groups in each updated table passed the numerical screen. The [updated sensing table](evidence/range-complete.csv) covers all 48 late-detector groups. The extra case changes none of the overrange counts. Retain the original electrical holds. These numerical results still use an ideal source return, omit diode recovery and provide no evidence of hardware survival.
