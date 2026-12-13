@@ -28,7 +28,9 @@ def inline(s,p):
             dest=(p.parent/name).resolve()
             if not dest.is_relative_to(ROOT):
                 raise ValueError(url)
-            if dest in PAGES:
+            if dest==HERE/'review.html':
+                url='Compare.html'+('#'+anchor if anchor else '')
+            elif dest in PAGES:
                 url='#'+PAGES[dest]+('-'+anchor if anchor else '')
             else:
                 url=relpath(dest,OUT)+('#'+anchor if anchor else '')
@@ -118,6 +120,12 @@ th{background:#e2eeeb}tr:last-child td{border:0}td:first-child{font-weight:600}s
     if len(ids)!=len(set(ids)):raise ValueError('duplicate heading')
     for a in re.findall(r'href="#([^"]+)"',out)+re.findall(r'href="Handbook.html#([^"]+)"',demo):
         if a not in ids:raise ValueError(a)
+    demo_ids=re.findall(r' id="([^"]+)"',demo)
+    if len(demo_ids)!=len(set(demo_ids)):raise ValueError('duplicate review identifier')
+    for a in re.findall(r'href="#([^"]+)"',demo)+re.findall(r'href="Compare.html#([^"]+)"',out):
+        if a not in demo_ids:raise ValueError(a)
+    for a in re.findall(r'href="([^"]+)"',demo):
+        if not a.startswith(('https://','#','Handbook.html#')):raise ValueError(a)
     for a in re.findall(r'href="([^"]+)"',out):
         if a.startswith(('https://','#','Compare.html')):continue
         if not (OUT/a.split('#')[0]).exists():raise ValueError(a)
