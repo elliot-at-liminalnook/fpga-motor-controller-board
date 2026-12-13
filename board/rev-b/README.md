@@ -4,6 +4,8 @@
 
 Use the [plan](../../REV-B-PLAN.md#physical-board-run), [requirements](../../REQUIREMENTS.md), [audit](../../docs/rev-b/AUDIT.md) and [release gates](../../VERIFICATION.md). Measured current, temperature, stopping and isolation claims require real evidence. Do not submit files to any supplier, order, fabricate, program or energize.
 
+[Brake startup and logic power](fields/POWER.md) changed after simulation exposed a false brake command and a possible shutdown on a healthy supply. The board uses an 8 V turn-on threshold for the brake drivers and targets 3.288 V for logic. A supply fault can still take the module outside its recommended voltage range.
+
 ## Scope and boundaries
 
 - Two sensored three-phase permanent-magnet motors on one 12-series battery branch. Use the 24 to 50.4 V input study, 30 A continuous objective and 60 A burst objective per motor as design inputs. No current, duty, voltage or cooling rating is granted.

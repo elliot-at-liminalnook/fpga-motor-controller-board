@@ -8,10 +8,10 @@ REF='REF_2V5'
 
 
 def reference(b,net):
-    b.ic('REF','LM4040C25QDBZR',SOT3,'SLOS456Q pp4,11. Pin 3 to anode for noise',
+    b.ic('REF','LM4050AEM3-2.5/NOPB',SOT3,'SNOS455H pp3,7,15. Pin 3 to anode for noise',
          'Ka Aa STARa',[net,G,G])
-    b.r('ZB','6K8',S,net)
-    b.cap('CZ','100n',net,G)
+    b.r('ZB','15K',S,net,prec=True)
+    b.cap('CZ','1n',net,G)
 
 
 def compare(b,tag,pairs):
@@ -73,8 +73,8 @@ def dump(b,second):
     fet(b,'CLAMP',sw,sw,P)
     b.r('GS','10K',gate,G)
     b.r('RG','39R',out,gate,'1206',custom=('Panasonic','ERJ-P08F39R0V','ERJP p2. Pulse train pending'))
-    b.ic('DRV','UCC27524DR',SO8,'SLUSFA9 p4 table 5-1, p5 D package input limits',
-         'ENAi INAi GNDp INBi OUTBo VDDp OUTAo ENBi',[S,call,G,G,None,S,out,G])
+    b.ic('DRV','2EDN8534FXTMA1',SO8,'2EDN8534F 1.0 p5 table 3, pp15-16. Direct, 8 V lockout',
+         'ENAi INAi GNDp INBi OUTBo VDDp OUTAo ENBi',[S,call,G,G,None,S,out,G],maker='Infineon')
     b.bypass('DRV',S)
     b.cap('CR','2u2',S,G)
     b.page('reg',b.name+'  /  Automatic brake',
@@ -128,7 +128,7 @@ def rails(b):
            'The automatic braking thresholds are below the upper voltage trip. Tripping a bridge cannot stop regeneration.',
            'Both comparator outputs in a window must release. The discharge resistor is only a bleeder.')
     compare(b,'LINK',window(b,'L',P,'38K3 38K3','113K 113K','VOLT_OK')+
-            window(b,'V',V,'2K32','3K92','LOGIC_OK'))
+            window(b,'V',V,'2K32','3K83','LOGIC_OK'))
     b.r('VOK','2K2',V,'VOLT_OK')
     b.r('LOK','2K2',V,'LOGIC_OK')
     b.page('amps','Current window and power checks',

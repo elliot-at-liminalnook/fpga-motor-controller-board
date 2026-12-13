@@ -12204,7 +12204,7 @@
 				)
 			)
 		)
-		(property "Value" "6K8"
+		(property "Value" "15K"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12250,7 +12250,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-076K8L"
+		(property "MPN" "RT0603BRD0715KL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -12283,7 +12283,7 @@
 				)
 			)
 		)
-		(property "Source" "Yageo part sheet p1. RC 1%"
+		(property "Source" "Yageo part sheet p1. RT 0.1%"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -33959,7 +33959,7 @@
 				)
 			)
 		)
-		(property "Value" "100n 50V"
+		(property "Value" "1n 50V C0G"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -34005,7 +34005,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CC0603JRNPO9BN102"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -64118,7 +64118,7 @@
 				)
 			)
 		)
-		(property "Value" "LM4040C25QDBZR"
+		(property "Value" "LM4050AEM3-2.5/NOPB"
 			(at 0 2.7 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -64152,7 +64152,7 @@
 				)
 			)
 		)
-		(property "MPN" "LM4040C25QDBZR"
+		(property "MPN" "LM4050AEM3-2.5/NOPB"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -64185,7 +64185,7 @@
 				)
 			)
 		)
-		(property "Source" "SLOS456Q pp4,11. Pin 3 to anode for noise"
+		(property "Source" "SNOS455H pp3,7,15. Pin 3 to anode for noise"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -66331,7 +66331,7 @@
 				)
 			)
 		)
-		(property "Value" "UCC27524DR"
+		(property "Value" "2EDN8534FXTMA1"
 			(at 0 3.7 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -66365,7 +66365,7 @@
 				)
 			)
 		)
-		(property "MPN" "UCC27524DR"
+		(property "MPN" "2EDN8534FXTMA1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -66387,7 +66387,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Texas Instruments"
+		(property "Manufacturer" "Infineon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -66398,7 +66398,7 @@
 				)
 			)
 		)
-		(property "Source" "SLUSFA9 p4 table 5-1, p5 D package input limits"
+		(property "Source" "2EDN8534F 1.0 p5 table 3, pp15-16. Direct, 8 V lockout"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -106716,7 +106716,7 @@
 				)
 			)
 		)
-		(property "Value" "453K"
+		(property "Value" "448K"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -106762,7 +106762,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0603BRD07453KL"
+		(property "MPN" "RT0603BRD07448KL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -121816,7 +121816,7 @@
 				)
 			)
 		)
-		(property "Value" "UCC27524DR"
+		(property "Value" "2EDN8534FXTMA1"
 			(at 0 3.7 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -121850,7 +121850,7 @@
 				)
 			)
 		)
-		(property "MPN" "UCC27524DR"
+		(property "MPN" "2EDN8534FXTMA1"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -121872,7 +121872,7 @@
 				)
 			)
 		)
-		(property "Manufacturer" "Texas Instruments"
+		(property "Manufacturer" "Infineon"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -121883,7 +121883,7 @@
 				)
 			)
 		)
-		(property "Source" "SLUSFA9 p4 table 5-1, p5 D package input limits"
+		(property "Source" "2EDN8534F 1.0 p5 table 3, pp15-16. Direct, 8 V lockout"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -126332,7 +126332,7 @@
 				)
 			)
 		)
-		(property "Value" "LM4040C25QDBZR"
+		(property "Value" "LM4050AEM3-2.5/NOPB"
 			(at 0 2.7 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -126366,7 +126366,7 @@
 				)
 			)
 		)
-		(property "MPN" "LM4040C25QDBZR"
+		(property "MPN" "LM4050AEM3-2.5/NOPB"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -126399,7 +126399,7 @@
 				)
 			)
 		)
-		(property "Source" "SLOS456Q pp4,11. Pin 3 to anode for noise"
+		(property "Source" "SNOS455H pp3,7,15. Pin 3 to anode for noise"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -165943,7 +165943,7 @@
 				)
 			)
 		)
-		(property "Value" "6K8"
+		(property "Value" "15K"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -165989,7 +165989,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-076K8L"
+		(property "MPN" "RT0603BRD0715KL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -166022,7 +166022,7 @@
 				)
 			)
 		)
-		(property "Source" "Yageo part sheet p1. RC 1%"
+		(property "Source" "Yageo part sheet p1. RT 0.1%"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -177147,7 +177147,7 @@
 				)
 			)
 		)
-		(property "Value" "100n 50V"
+		(property "Value" "1n 50V C0G"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -177193,7 +177193,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CC0603JRNPO9BN102"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -189266,7 +189266,7 @@
 				)
 			)
 		)
-		(property "Value" "3K92"
+		(property "Value" "3K83"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -189312,7 +189312,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0603BRD073K92L"
+		(property "MPN" "RT0603BRD073K83L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -194196,7 +194196,7 @@
 				)
 			)
 		)
-		(property "Value" "6K8"
+		(property "Value" "15K"
 			(at 0 1.43 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -194242,7 +194242,7 @@
 				)
 			)
 		)
-		(property "MPN" "RC0603FR-076K8L"
+		(property "MPN" "RT0603BRD0715KL"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -194275,7 +194275,7 @@
 				)
 			)
 		)
-		(property "Source" "Yageo part sheet p1. RC 1%"
+		(property "Source" "Yageo part sheet p1. RT 0.1%"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -207269,7 +207269,7 @@
 				)
 			)
 		)
-		(property "Value" "LM4040C25QDBZR"
+		(property "Value" "LM4050AEM3-2.5/NOPB"
 			(at 0 2.7 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -207303,7 +207303,7 @@
 				)
 			)
 		)
-		(property "MPN" "LM4040C25QDBZR"
+		(property "MPN" "LM4050AEM3-2.5/NOPB"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -207336,7 +207336,7 @@
 				)
 			)
 		)
-		(property "Source" "SLOS456Q pp4,11. Pin 3 to anode for noise"
+		(property "Source" "SNOS455H pp3,7,15. Pin 3 to anode for noise"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -212532,7 +212532,7 @@
 				)
 			)
 		)
-		(property "Value" "100n 50V"
+		(property "Value" "1n 50V C0G"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -212578,7 +212578,7 @@
 				)
 			)
 		)
-		(property "MPN" "CC0603KRX7R9BB104"
+		(property "MPN" "CC0603JRNPO9BN102"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

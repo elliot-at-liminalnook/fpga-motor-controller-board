@@ -4,7 +4,7 @@
 
 The [dual H board](board/rev-b/kicad/RevB-H.kicad_pcb) is [fully routed](board/rev-b/README.md#both-motors-now-connect-to-the-control-section). Its 73-page schematic covers both motors. KiCad verified 3,915 symbol pins on 1,093 electrical parts. The filled six-layer layout has zero unconnected pairs, zero rule findings and zero schematic differences. The extra solder check passed.
 
-The [filled copper study](board/rev-b/fields/README.md) led to changes at all six motor shunts and an [extra reference measurement](board/rev-b/README.md#the-board-now-measures-its-own-branch-current-reference). Switching stress, heat and real sensor accuracy still need verification. The separate FPGA study cannot establish module timing on this board. The hardware veto, voltage limits, mechanical support and manufacturing evidence remain open.
+The [filled copper study](board/rev-b/fields/README.md) led to changes at all six motor shunts and an [extra reference measurement](board/rev-b/README.md#the-board-now-measures-its-own-branch-current-reference). The [brake startup and supply changes](board/rev-b/fields/POWER.md) suppressed a simulated false brake command during a 2 ms ramp. The revised logic rail has 49 mV static margin to its high shutdown threshold in the tested cases. A supply fault can still exceed the module’s recommended voltage. Switching stress, heat and real sensor accuracy still need verification. The separate FPGA study cannot establish module timing on this board. The hardware veto, voltage limits, mechanical support and manufacturing evidence remain open.
 
 [Power and protection](revb/RECOVERY.md) · December 13 follow-up covers switching in both directions, independent shutdown and loaded joints during power loss. All physical gates remain open.
 

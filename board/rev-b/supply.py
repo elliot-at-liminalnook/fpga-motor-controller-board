@@ -80,7 +80,7 @@ def logic(b):
          'SLVSDG1C p3 DDC column, application pp10-13',
          'ENi GNDp SWo VINp PGc FBi',[F,G,sw,F,'PG33',fb])
     b.cap('CIN3','4u7',F,G)
-    b.r('FT','453K',V,fb,prec=True)
+    b.r('FT','448K',V,fb,prec=True)
     b.r('FB','100K',fb,G,prec=True)
     b.cap('FF','6p8',V,fb)
     val,pn,fp=COILS[V]

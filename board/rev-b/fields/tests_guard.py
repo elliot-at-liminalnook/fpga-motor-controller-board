@@ -1,0 +1,74 @@
+"""Two independent pre-fix reproductions. Run before a board export."""
+import math
+import unittest
+from guard_screen import OLD,TIGHT,actual,startup,idle_margin,model
+
+
+class BeforeStart(unittest.TestCase):
+    def test_both_threshold_probes(self):
+        from rails import samples,ref,Demand
+        d=Demand(0).all_loads()
+        _,_,g=samples('GND',d)
+        for rail,letter in [('3V3','V'),('5V','F'),('SAFE12','S'),('DRV15','D'),('LINK','L')]:
+            ports,_,data=samples(rail,d)
+            for edge in 'LH':
+                self.assertIn(ref('LIMIT.'+letter+edge+'R',2),g)
+                self.assertIn(ref('LIMIT.'+letter+edge+'0',1),data)
+
+    def test_spice_output(self):
+        from brake_spice import clean
+        self.assertTrue(clean('berror#branch     0\nngspice-47 done'))
+        self.assertFalse(clean('Error: Tran: timestep too small'))
+        self.assertFalse(clean('run simulation(s) aborted'))
+        self.assertFalse(clean('Fatal error at voltage source'))
+
+    def test_valid_supply_must_not_be_a_fault(self):
+        # Legacy 3.318 V feedback versus the low end of the high voltage
+        # threshold, with hot precision resistors and no ground shift.
+        self.assertAlmostEqual(idle_margin(OLD),-3.68532317817,places=5)
+        self.assertGreater(idle_margin(actual()),30.)
+
+    def test_brakes_must_not_start_early(self):
+        # Fully charged disconnected link and 12 V in 2 ms.
+        # At 4.5 V the old reference is still below the high input at
+        # the comparator, so the driver can assert with valid supply.
+        ref,ready,early,ends,lead,pulse=startup(OLD,.006)
+        self.assertAlmostEqual(early,3800./6.)
+        self.assertLess(ref,1.4)
+        self.assertGreater(ends,850.)
+        self.assertGreater(pulse,100.)
+        test=startup(actual(),.006)
+        self.assertEqual(test[-1],0.)
+        self.assertGreater(test[-2],500.)
+
+    def test_reference_after_the_ramp(self):
+        # End the linear ramp at 12 V. For the old slow filter and a
+        # 12 µs ramp the remaining 2.5 V settling interval is exponential.
+        v12=12.+680.*math.expm1(-12./680.)
+        t12=12.-680.*math.log((12.-2.5)/(12.-v12))
+        self.assertAlmostEqual(startup(OLD,1.)[1],t12)
+        # Above the brake release voltage the comparator must stay on.
+        self.assertTrue(math.isinf(startup(actual(),.006,link=60.)[-1]))
+
+    def test_late_driver_still_works_without_logic(self):
+        c=model()
+        for bank in ['D1','D2']:
+            p=c.parts[bank+'.DRV']
+            self.assertEqual(p.mpn,'2EDN8534FXTMA1')
+            self.assertEqual(p.maker,'Infineon')
+            self.assertEqual([p.net(n) for n in range(1,9)],
+                             ['SAFE12',bank+'_CALL','GND','GND',None,'SAFE12',bank+'_OUT','GND'])
+            self.assertEqual(c.parts[bank+'.CMP'].net(8),'SAFE12')
+            self.assertEqual(c.parts[bank+'.PU'].net(1),'SAFE12')
+        for bank in ['D1','D2','LIMIT']:
+            z=c.parts[bank+'.REF']
+            self.assertEqual(z.mpn,'LM4050AEM3-2.5/NOPB')
+            self.assertEqual(z.net(1),c.parts[bank+'.ZB'].net(2))
+            self.assertEqual(z.net(2),z.net(3))
+            self.assertEqual(z.net(2),'GND')
+            self.assertEqual(c.parts[bank+'.ZB'].mpn,'RT0603BRD0715KL')
+            self.assertEqual(c.parts[bank+'.CZ'].mpn,'CC0603JRNPO9BN102')
+
+
+if __name__=='__main__':
+    unittest.main()
