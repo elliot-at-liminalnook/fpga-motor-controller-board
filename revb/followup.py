@@ -268,7 +268,7 @@ def run():
     check(capture(wide.evaluate,E/'wide.csv').splitlines()==[
         'ideal80 574 576 0.248664 1.10016e-12',
         'candidate165 574 576 0.248664 1.10016e-12'],'wide plant')
-    for prefix,axis,accepted in [('wide','H',{3,4}),('combined','H',{2,3,4}),('precision','P',{1,4,5})]:
+    for prefix,axis,accepted in [('wide-loaded','H',{1,2,3,4}),('wide','H',{3,4}),('combined','H',{2,3,4}),('precision','P',{1,4,5})]:
         attempts=rows(prefix+'-routes.csv')
         check(len(attempts)==5 and {int(r['seed']) for r in attempts}==set(range(1,6)),prefix)
         for row in attempts:

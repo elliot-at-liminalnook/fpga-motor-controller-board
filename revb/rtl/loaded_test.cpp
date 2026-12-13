@@ -58,7 +58,49 @@ void active(){
   m.handle_ok=0;tick();m.handle_ok=3;tick();load();
   cycles(4);assert(seen==4095 && m.admitted==3 && !m.fault);
 }
+#ifdef WIDE_LOADED
+void check_range(){
+  for(int address=0;address<10;address++){
+    active();
+    m.address=address;m.data=32768;m.write=1;m.eval();
+    if(address%5>=3){
+      tick();assert(!m.first_overrange && m.live==3);continue;
+    }
+    unsigned other=address<5?2:1;
+    assert(m.release_request==other);
+    assert(!(m.gates&(address<5?63:4032)));
+    tick();m.write=0;tick();
+    assert(m.live==other && m.first_overrange && m.first_outside);
+    assert(m.first_address==address && m.first_raw==32768);
+    m.address=(address+5)%10;m.data=18000;m.write=1;tick();m.write=0;tick();
+    assert(!m.live && m.first_address==address && m.first_raw==32768);
+  }
+  for(int code:{-15887,15887,-15888,15888,-29789,29789,-29790,29790}){
+    active();
+    m.address=0;m.data=code;m.write=1;tick();m.write=0;tick();
+    bool reject=std::abs(code)>=15888;
+    assert(m.first_overrange==reject && m.live==(reject?2:3));
+    assert(m.first_outside==(std::abs(code)>=29790));
+    if(reject)assert(m.first_raw==(code&65535));
+  }
+  // Duplicate writes to a phase may never hide the first excessive sample.
+  active();m.address=6;m.data=18000;m.write=1;tick();m.data=0;tick();
+  assert(m.live==1 && m.first_overrange && m.first_raw==18000 && !m.first_outside);
+  // Conversion must affect only the six measured phase words.
+  active();m.write=1;
+  for(int i=0;i<10;i++){m.address=i;m.data=32;tick();}
+  m.write=0;commit();
+  for(int i=0;i<10;i++){
+    int word=(m.observation[i/2]>>(16*(i%2)))&65535;
+    assert(word==(i%5<3?66:32));
+  }
+  assert(!m.first_overrange && m.live==3);
+}
+#endif
 int main(){
+#ifdef WIDE_LOADED
+  check_range();
+#endif
   start();load();cycles(4);
   assert(!seen && !m.admitted && m.live==3); // torque commands during transfer
   release();cycles(3);assert(!seen && !m.admitted); // stale handle stays high

@@ -46,3 +46,5 @@ The owner set a stop for the current debugging and optimization run at **08:00 E
 - [Independent inhibition, support and control](revb/RECOVERY.md) cover latch pulses, startup proof, the dual loaded fixture, commissioning and motion regressions. The load must remain supported through loss of powered torque. Physical proof remains open.
 - [Shared infrastructure](revb/SHARED.md) covers grant expiry, brake overlap and restrictions on realizing savings. Do not count a reduction before enforcement.
 - [Current state](STATUS.md) and [reproduction](revb/README.md) track the evidence. Keep both revisions on hold. No ordering, physical work or external distribution.
+
+The [combined H trial](revb/RECOVERY.md#measure-and-retain-overrange-during-loaded-operation) keeps the first excessive raw current across a separate event-history erase. Four placements passed internal checks. Retain seed 5 as a failed calibration. Prioritize first-clear fault capture, the real detector pulse envelope, and the voltage and heat cost of containing reverse stress. The external load path and the trusted input framing still need independent proof.

@@ -13,6 +13,13 @@ cd "$out"
 cp "$here/../fpga/trial/rtl/sin1024.hex" .
 files=("$here/rtl/correction.sv" "$here/rtl/pair.sv" "$here/../fpga/dual/rtl/foc_core2.v" "$here/../fpga/dual/rtl/mul_dsp.v" "$here/../fpga/trial/rtl/pwm3.v")
 case "${1:-test}" in
+wide-fit)
+  python3 -B "$here/wide_fit.py" >"$PWD/fit.sv"
+  verilator --cc --exe --build -j 1 --top-module fit -Wno-WIDTH -DREVB_SUPPORT -GHEAVY=1 --Mdir wide-fit "${files[@]}" "$here/rtl/support_guard.sv" "$here/rtl/loaded_pair.sv" "$here/rtl/range_h.sv" "$here/rtl/wide_loaded.sv" "$here/rtl/event.sv" "$PWD/fit.sv" "$here/rtl/wide_fit_test.cpp"
+  ./wide-fit/Vfit ;;
+wide-loaded)
+  verilator --cc --exe --build -j 1 --top-module wide_loaded --prefix Vloaded_pair -Wno-WIDTH -DREVB_SUPPORT -CFLAGS -DWIDE_LOADED --Mdir wide-loaded "${files[@]}" "$here/rtl/support_guard.sv" "$here/rtl/loaded_pair.sv" "$here/rtl/range_h.sv" "$here/rtl/wide_loaded.sv" "$here/rtl/loaded_test.cpp"
+  ./wide-loaded/Vloaded_pair ;;
 loaded)
   verilator --cc --exe --build -j 1 --top-module loaded_pair -Wno-WIDTH -DREVB_SUPPORT --Mdir loaded "${files[@]}" "$here/rtl/support_guard.sv" "$here/rtl/loaded_pair.sv" "$here/rtl/loaded_test.cpp"
   ./loaded/Vloaded_pair ;;
@@ -101,10 +108,21 @@ plant)
     verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GHEAVY=$h --Mdir "plant$h" "${files[@]}" "$here/rtl/plant.cpp"
     for blank in 1 2;do "./plant$h/Vpair" "$h" "$blank" >>plant.csv;done
   done ;;
-route|wide-route|loaded-route|projected-route)
+route|wide-route|loaded-route|projected-route|wide-loaded-route)
   targets=(0 1)
   defines=""
-  if [[ "$1" == projected-route ]];then
+  fixture="$here/rtl/fit.sv"
+  if [[ "$1" == wide-loaded-route ]];then
+    targets=(1)
+    defines="-DREVB_SUPPORT"
+    COMPENSATE=0
+    files+=("$here/rtl/support_guard.sv" "$here/rtl/loaded_pair.sv" "$here/rtl/range_h.sv" "$here/rtl/wide_loaded.sv")
+    mkdir -p wide-placement
+    cd wide-placement
+    cp "$here/../fpga/trial/rtl/sin1024.hex" .
+    fixture="$PWD/fit.sv"
+    python3 -B "$here/wide_fit.py" >"$fixture"
+  elif [[ "$1" == projected-route ]];then
     # Isolate the nominal-range H trial and keep the reference sources intact.
     targets=(1)
     COMPENSATE=1
@@ -128,7 +146,7 @@ route|wide-route|loaded-route|projected-route)
     cp "$here/../fpga/trial/rtl/sin1024.hex" .
   fi
   for h in "${targets[@]}";do
-    yosys -ql "synth$h.log" -p "read_verilog -sv $defines -DMUL_DSP_GOWIN ${files[*]} $here/rtl/event.sv $here/rtl/fit.sv; chparam -set HEAVY $h -set COMPENSATE ${COMPENSATE:-0} fit; synth_gowin -family gw5a -top fit -nolutram -run begin:map_luts; abc -exe $opt/arch-abc/usr/bin/abc -lut 4; synth_gowin -family gw5a -top fit -nolutram -run map_cells:vout; clean -purge; write_json pair$h.json"
+    yosys -ql "synth$h.log" -p "read_verilog -sv $defines -DMUL_DSP_GOWIN ${files[*]} $here/rtl/event.sv $fixture; chparam -set HEAVY $h -set COMPENSATE ${COMPENSATE:-0} fit; synth_gowin -family gw5a -top fit -nolutram -run begin:map_luts; abc -exe $opt/arch-abc/usr/bin/abc -lut 4; synth_gowin -family gw5a -top fit -nolutram -run map_cells:vout; clean -purge; write_json pair$h.json"
     python3 -B "$here/fit.py" "pair$h.json" > fixture.cst
     nextpnr-himbaechel --vopt cst=fixture.cst --json "pair$h.json" --device GW5A-LV25MG121NC1/I0 --vopt family=GW5A-25A --freq 43.2 --seed "${SEED:-2}" --report "timing$h.json" --log "route$h.log" --write "placed$h.json" -q
   done ;;

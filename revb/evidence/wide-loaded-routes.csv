@@ -1,0 +1,6 @@
+seed,achieved_MHz,calibration_segments,warnings,result
+2,126.35835266113281,16,6,passed
+1,119.50286865234375,10,6,passed
+3,125.31328582763672,11,6,passed
+4,129.4665985107422,16,6,passed
+5,125.5650405883789,8,6,wire calibration

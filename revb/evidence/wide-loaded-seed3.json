@@ -1,0 +1,64 @@
+{
+  "H": {
+    "achieved_MHz": 125.31328582763672,
+    "multiplier_ns": [
+      7.404,
+      6.905
+    ],
+    "calibrated_routes": 11,
+    "utilization": {
+      "ALU": {
+        "available": 17280,
+        "used": 1852
+      },
+      "BSRAM": {
+        "available": 56,
+        "used": 8
+      },
+      "DFF": {
+        "available": 23040,
+        "used": 3407
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 4
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "IOB": {
+        "available": 240,
+        "used": 43
+      },
+      "LUT4": {
+        "available": 23040,
+        "used": 5444
+      },
+      "MULTALU27X18": {
+        "available": 28,
+        "used": 2
+      },
+      "PINCFG": {
+        "available": 1,
+        "used": 1
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "warnings": [
+      "Warning: Failed to route net 'unit.guarded.core.safety_ok' from X2Y0/F5 to X14Y1/C3 using dedicated routing.",
+      "Warning: Failed to route net 'unit.guarded.core.safety_ok' from X2Y0/F5 to X7Y1/C4 using dedicated routing.",
+      "Warning: Failed to route net 'unit.feedback_ok[1]' from X91Y30/F5 to X24Y1/A0 using dedicated routing.",
+      "Warning: Failed to route net 'unit.feedback_ok[1]' from X91Y30/F5 to X13Y15/C3 using dedicated routing.",
+      "Warning: Failed to route net 'unit.feedback_ok[1]' from X91Y30/F5 to X14Y2/C3 using dedicated routing.",
+      "Warning: Failed to route net 'unit.feedback_ok[1]' from X91Y30/F5 to X16Y2/C4 using dedicated routing."
+    ]
+  }
+}
