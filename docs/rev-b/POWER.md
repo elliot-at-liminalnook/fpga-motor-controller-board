@@ -57,6 +57,8 @@ The [A nonlinear trials](../../sim/02_gate_drive/MITIGATION.md#local-rail-dampin
 
 ### Braking
 
+[Isolated stop study](../../revb/RECOVERY.md#losing-the-battery-while-braking) checks depletion as well as overvoltage. A sink alone cannot guarantee holding power.
+
 Include kinetic energy ½J(ω₁²−ω₂²), changes in gravitational potential, externally applied work and efficiency. Distinguish stored energy, watts during a pulse and repetitive average. Example axle inertia 0.002 kg·m² at 200 rad/s stores 40 J. Four axes returning 80% in 0.1 s deliver 128 J and 1.28 kW mean during the stop, 25.6 W averaged over five seconds. A 10 kg load descending 0.5 m adds up to 49 J before losses. Use the worst simultaneous credible trajectory and peak regeneration, including a powered-off drive being back-driven.
 
 A 1.73 mF isolated link rising from 50.4 to 58 V takes only 0.713 J, about 143 µs at 5 kW. For A, two axes without a dump tripped in 87.7 µs. **Network action is too slow.** Keep autonomous local response independent of the shared bank. Compare pulse-rated resistor, shared energy storage and a bidirectional power stage on pulse curves, mass, fault isolation, cooling and installed cost. Exercise open or short switch, lost sense, full battery, failed BMS, stuck contact and loss of one bank. A's [two-bank failures](../../board/dual/BRAKING.md#integrated-braking-at-93bbe87) also involved overcurrent. Stage torque within a validated travel limit. Never rely solely on a software charge command, ideal pack, or a surviving bank. A standalone drive needs a full local envelope or explicit operating restriction.

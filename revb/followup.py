@@ -23,6 +23,12 @@ def run():
     for name in ['motor','tuning']:
         compare(name+'-summary.csv',motor.run,E/(name+'.csv'),tuned=name=='tuning')
     compare('startup.csv',startup.sweep)
+    isolated=rows('isolated.csv')
+    check(len(isolated)==96 and sum(x['result']=='high_link' for x in isolated)==48
+          and sum(x['fallback']=='work_exceeded' for x in isolated)==2,'isolated losses')
+    for policy,total in [('fixed',3),('taper',9)]:
+        check(sum(x['result']=='rest_and_wait' and x['policy']==policy for x in isolated)==total,
+              'transfer outcomes '+policy)
     check(all(x['status']=='consistent' for x in gate_corners.summarize(E/'gate-corners.csv')),'gate')
     compare('shutdown-summary.csv',shutdown.compare,E/'shutdown.csv')
     compare('loop-combined.csv',fault_loop.compare,E/'loop.csv',E/'loop-two.csv')

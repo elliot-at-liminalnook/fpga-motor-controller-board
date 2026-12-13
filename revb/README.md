@@ -228,3 +228,14 @@ unset OUT
 ```
 
 The --wide timing option checks the H index only, including in a narrow build. The default checks both. The P seed 2 calibration in the narrow build failed. The followup.py command near the start of this file recomputes summary tables from stored engineering results, reruns the startup and converter models, and checks negative controls. It cannot replace the solver and FPGA rebuilds.
+
+## Supply loss during braking
+
+```sh
+python3 -B revb/ride_through.py > board/rev-b/out/isolated.csv
+cmp board/rev-b/out/isolated.csv revb/evidence/isolated.csv
+python3 -B revb/hold_energy.py > board/rev-b/out/hold.csv
+cmp board/rev-b/out/hold.csv revb/evidence/hold.csv
+```
+
+The first screen models isolated powered braking until a rail threshold. It preserves early rail exits and excessive mechanical work. The second compares moving and stationary loads across seven storage sizes.
