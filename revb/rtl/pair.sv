@@ -5,6 +5,9 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
 `ifdef REVB_STUDY
  input wire signed [15:0] trial_ff,
 `endif
+`ifdef REVB_SUPPORT
+ input wire [1:0] admitted,
+`endif
  input wire clk, rst, permit, clear, arm,
  input wire safety_ok, input wire [1:0] stop_contact,
  input wire [1:0] lease_ok, feedback_ok,
@@ -14,6 +17,9 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
  output wire [11:0] gates, output wire sample, output reg [15:0] trace_word,
  output reg [1:0] live, output wire fault
 );
+`ifndef REVB_SUPPORT
+ wire [1:0] admitted=2'b11;
+`endif
  reg [15:0] shadow[0:9];
  reg [9:0] written;
  reg [15:0] active[0:9];
@@ -34,7 +40,7 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
  reg [1:0] busy;
  always @(posedge clk) begin
    if(rst || inhibited || !armed) busy<=0;
-   else if(sample) busy<=live & valid & fresh;
+   else if(sample) busy<=live & valid & fresh & admitted;
    else busy<=busy & ~done & live;
  end
  wire invalid_commit=commit && (!complete || sample || write || (|busy));
@@ -104,7 +110,7 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
    wire signed [15:0] req=active[O+4];
    wire signed [15:0] limited=(req>LIM)?LIM:((req< -LIM)? -LIM:req);
    wire [10:0] a,b,c;
-   wire en=live[m] && valid[m] && !fault;
+   wire en=live[m] && valid[m] && admitted[m] && !fault;
    reg result;
    always @(posedge clk) begin
      if(!en) begin

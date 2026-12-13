@@ -262,3 +262,15 @@ Run `python3 -B revb/resolve_trip.py board/rev-b/out/trip-repeat` to regenerate 
 See [source-return studies](RETURNS.md) for switching rebuilds. Run `python3 -B revb/manual_veto.py > board/rev-b/out/manual-veto.csv` to regenerate the stuck-clear and pulse-width comparisons. The script expects the original restart failures and both versions' short-pulse misses.
 
 Run `python3 -B revb/short_veto.py > board/rev-b/out/short-veto.csv` to repeat the post-detector pulse test. Keep the narrow missed events as negative controls.
+
+## Dual loaded channel fixture
+
+```sh
+export OUT="$PWD/board/rev-b/out/loaded-check"
+bash revb/hardware.sh loaded
+bash revb/hardware.sh loaded-route
+python3 -B revb/timing.py "$OUT" --wide
+unset OUT
+```
+
+The last flag selects the H report index. This fixture uses the ordinary current range. The serial replay now also runs the loaded-pair bench.

@@ -125,6 +125,10 @@ def run():
             else:
                 check(row['result']=='wire calibration' and int(row['calibration_segments'])<10,
                       'rejected placement')
+    loaded=json.loads((E/'loaded-timing.json').read_text())['H']
+    check(loaded['calibrated_routes']>=10 and loaded['achieved_MHz']>=43.2
+          and len(loaded['multiplier_ns'])==2 and all(0<x*43.2<1000 for x in loaded['multiplier_ns'])
+          and loaded['utilization']['IOB']['used']==43,'support timing')
     for build,axes in [('default','PH'),('correction','PH'),('wide','H'),('combined','H')]:
         data=json.loads((E/f'proof-{build}.json').read_text())
         check(set(data)==set(axes),build+' stop inputs')

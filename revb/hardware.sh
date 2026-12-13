@@ -13,6 +13,9 @@ cd "$out"
 cp "$here/../fpga/trial/rtl/sin1024.hex" .
 files=("$here/rtl/correction.sv" "$here/rtl/pair.sv" "$here/../fpga/dual/rtl/foc_core2.v" "$here/../fpga/dual/rtl/mul_dsp.v" "$here/../fpga/trial/rtl/pwm3.v")
 case "${1:-test}" in
+loaded)
+  verilator --cc --exe --build -j 1 --top-module loaded_pair -Wno-WIDTH -DREVB_SUPPORT --Mdir loaded "${files[@]}" "$here/rtl/support_guard.sv" "$here/rtl/loaded_pair.sv" "$here/rtl/loaded_test.cpp"
+  ./loaded/Vloaded_pair ;;
 support) verilator --cc --exe --build -j 1 --top-module support_guard --Mdir support "$here/rtl/support_guard.sv" "$here/rtl/support_test.cpp"
   ./support/Vsupport_guard ;;
 range) verilator --cc --exe --build -j 1 --top-module range_h --Mdir range "$here/rtl/range_h.sv" "$here/rtl/range_test.cpp"
@@ -90,10 +93,14 @@ plant)
     verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GHEAVY=$h --Mdir "plant$h" "${files[@]}" "$here/rtl/plant.cpp"
     for blank in 1 2;do "./plant$h/Vpair" "$h" "$blank" >>plant.csv;done
   done ;;
-route|wide-route)
+route|wide-route|loaded-route)
   targets=(0 1)
   defines=""
-  if [[ "$1" == wide-route ]];then
+  if [[ "$1" == loaded-route ]];then
+    targets=(1)
+    defines="-DREVB_SUPPORT"
+    files+=("$here/rtl/support_guard.sv" "$here/rtl/loaded_pair.sv")
+  elif [[ "$1" == wide-route ]];then
     targets=(1)
     defines="-DH_RANGE_STUDY"
     files+=("$here/rtl/range_h.sv" "$here/rtl/wide_pair.sv")

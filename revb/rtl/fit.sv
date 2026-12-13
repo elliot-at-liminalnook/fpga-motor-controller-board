@@ -1,6 +1,10 @@
 // Logic utilization fixture only. A pin list is used as an I/O count bound.
 // Synchronous one-bit shift register. The trusted upstream owns word framing.
 module fit #(parameter HEAVY=0, parameter COMPENSATE=0)(
+`ifdef REVB_SUPPORT
+ input wire support_shift,support_load,input wire [1:0] torque_ok,
+ output wire [1:0] release_request,
+`endif
  input wire clk, rst, permit, clear, arm,
  input wire safety_ok, input wire [1:0] stop_contact,
  input wire [1:0] lease_ok,feedback_ok,
@@ -28,7 +32,13 @@ module fit #(parameter HEAVY=0, parameter COMPENSATE=0)(
      else if(clear_event) running<=0;
    end
  end
- wire [7:0] cause={trigger,1'b0,running && !permit,running && fault,
+`ifdef REVB_SUPPORT
+ wire [1:0] trip;
+ wire transfer_fault=|trip;
+`else
+ wire transfer_fault=1'b0;
+`endif
+ wire [7:0] cause={trigger,transfer_fault,running && !permit,running && fault,
                    last_live & ~live,live & ~feedback_ok};
  event_store store(.clk(clk),.rst(rst),.clear(clear_event),.inhibited(~|live),
    .tick(sample && divider==9),.payload(observation),.cause(cause),.address(packet[11:0]),
@@ -54,7 +64,26 @@ module fit #(parameter HEAVY=0, parameter COMPENSATE=0)(
    end
  end
  assign dout=returned[15];
-`ifdef H_RANGE_STUDY
+`ifdef REVB_SUPPORT
+ // Resource fixture only. The upstream owns framing, monotonic age and
+ // independent torque proof. Shifting never changes active observations.
+ reg [107:0] transfer_buffer,transfer_frame;
+ reg strobe;
+ always @(posedge clk)begin
+   if(rst)begin transfer_buffer<=0;transfer_frame<=0;strobe<=0;end
+   else begin
+     if(support_shift)transfer_buffer<={transfer_buffer[106:0],din};
+     if(support_load)transfer_frame<=transfer_buffer;
+     strobe<=support_load;
+   end
+ end
+ loaded_pair unit(.release_request(release_request),.torque_ok(torque_ok),.trip(trip),
+   .sample_id(transfer_frame[31:0]),.sample_age(transfer_frame[95:32]),
+   .support_sample(transfer_frame[97:96] & {2{strobe}}),.coherent(transfer_frame[99:98]),
+   .transfer_request(transfer_frame[101:100]),.applied(transfer_frame[103:102]),
+   .released(transfer_frame[105:104]),.handle_ok(transfer_frame[107:106]),
+   .opened(),.admitted(),
+`elsif H_RANGE_STUDY
  wide_pair #(.COMPENSATE(COMPENSATE)) unit(
 `else
  pair #(.HEAVY(HEAVY),.COMPENSATE(COMPENSATE)) unit(
