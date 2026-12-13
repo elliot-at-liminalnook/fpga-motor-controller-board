@@ -40,9 +40,14 @@ class Offer:
 
 class Branch:
     """Authenticated offers only. Clock health must cover the entire active lease."""
-    def __init__(self,session,branch):
+    def __init__(self,session,branch,*,response_us):
         if not valid_time(session) or not session or type(branch) is not int or branch<0:
             raise ValueError('identity')
+        # Include the worst polling interval plus sensing, actuation and
+        # current settling. Zero is only for the instantaneous reference.
+        if not valid_time(response_us) or response_us+SKEW>=LEASE:
+            raise ValueError('response budget')
+        self.lead=response_us+SKEW
         self.session,self.branch=session,branch
         self.now=-1
         self.serial=0
@@ -56,14 +61,14 @@ class Branch:
             self.offer=None
             return 0
         self.now=now
-        if self.offer and now+SKEW>=self.offer.expires:self.offer=None
+        if self.offer and now+self.lead>=self.offer.expires:self.offer=None
         return self.offer.value if self.offer else 0
 
     def apply(self,offer,now,synchronized=True):
         self.current(now,synchronized)
         if (self.locked or type(offer) is not Offer or not offer.valid(self.session)
             or offer.branch!=self.branch or offer.serial<=self.serial
-            or offer.issued>now+SKEW or offer.expires<=now+SKEW):return False
+            or offer.issued>now+SKEW or offer.expires<=now+self.lead):return False
         self.serial=offer.serial
         self.offer=offer
         return True
@@ -137,12 +142,12 @@ def regression():
         check(m.issue([0,full],5099,5099)[1].value==0,'last outstanding microsecond')
         check(m.issue([0,full],5100,5100)[1].value==full,'expiry')
         for offset in (-5,0,5):
-            b=Branch(77,0)
+            b=Branch(77,0,response_us=0)
             check(b.apply(old[0],100+offset) and b.current(1100+offset)==full,'issue')
             check(b.current(5100+offset)==0,'skewed expiry')
             check(not b.apply(old[0],5101+offset),'expired replay')
         m=Manager(2,77,60000,15000)
-        b=Branch(77,0)
+        b=Branch(77,0,response_us=0)
         x=m.issue([full,0],0,0)
         z=m.issue([0,full],100,100)
         check(b.apply(z[0],100) and not b.apply(x[0],100),'reordered offer')
@@ -165,7 +170,7 @@ def interleavings():
     # or installed and acknowledged. Probe delayed copies after each update.
     for actions in product(range(3),repeat=6):
         m=Manager(2,11,60,15)
-        clients=[Branch(11,i) for i in range(2)]
+        clients=[Branch(11,i,response_us=0) for i in range(2)]
         buffered=[]
         for k,demand in enumerate(([60,-15],[-15,60],[60,-15])):
             now=100+1000*k
@@ -187,7 +192,7 @@ def exercise(count,period,delivery):
     # Hot set moves through quarters of the robot. The next quarter brakes.
     # Synthetic workload is the same for each delivery model.
     m=Manager(count,42,60000,15000)
-    clients=[Branch(42,i) for i in range(count)]
+    clients=[Branch(42,i,response_us=0) for i in range(count)]
     offsets=[(-5,5,0)[j%3] for j in range(count)]
     delivered=returned=fixed=static_return=0
     flight=[]

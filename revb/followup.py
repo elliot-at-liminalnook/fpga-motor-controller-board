@@ -4,6 +4,7 @@ from io import StringIO
 import csv,json
 from cases import ROOT,check
 import pack_grants
+import settling
 import shared_dump
 import thermal_loss
 import transfer,source_study,source_trip,manual_veto,short_veto
@@ -29,6 +30,7 @@ def run():
     compare('startup.csv',startup.sweep)
     compare("transfer.csv",transfer.sweep)
     compare("grants.csv",pack_grants.run)
+    compare("settling.csv",settling.run)
     compare("dump.csv",shared_dump.run)
     compare("heat-loss.csv",thermal_loss.run)
     compare('source-all.csv',source_study.compare,E/'source.csv',E/'source-dc.csv',E/'source-ramp.csv')
