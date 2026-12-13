@@ -52,6 +52,10 @@ def invalid():
             x[i]=(*base[i][:-1],bad)
             check(schedule(*x) is None,'invalid thermal input')
     check(schedule(*base)==(60,60),'initial boost')
+    request=[30.,30.]
+    answer=schedule(base[0],base[1],request,*base[3:])
+    request[1]=999
+    check(answer==(30.,30.),'granted thermal ceiling must not alias the request')
 
 def run():
     invalid()

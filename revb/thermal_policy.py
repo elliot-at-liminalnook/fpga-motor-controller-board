@@ -73,7 +73,7 @@ def schedule(model,state,request,floor,dt,reserve=True):
         if bound>110 and model.hold_peak(state,model.target(x),dt,nxt)>110:return False
         return model.hold_peak(nxt,minimum)<=110
     if not allowed(floor):return None
-    if allowed(request):return request
+    if allowed(request):return tuple(request)
     # Preserve the declared holding floor and proportionally share remaining requests.
     def trial(s):return tuple(a+s*(b-a) for a,b in zip(floor,request))
     lo,hi=0.,1.

@@ -438,3 +438,14 @@ python3 -B revb/timing.py board/rev-b/out/projection/projected-placement --wide
 ```
 
 For the [actual gain screen](CONTROL.md#gain-checks-using-the-actual-voltage-scale), run `python3 -B revb/response.py --linear`, then `bash revb/response.sh` with OUT unset and `python3 -B revb/response.py board/rev-b/out/response/response.csv`. The gain ports and plant overrides are generated only inside the isolated trial directory. They have no placement evidence.
+
+After response.sh, run the [four shortlisted gain pairs](CONTROL.md#comparing-the-four-gain-candidates) inside the existing output directory.
+
+```sh
+script="$PWD/revb/response.py"
+(cd board/rev-b/out/response && python3 -B "$script" --repeat ./trial/Vpair)
+python3 -B revb/response.py --grid board/rev-b/out/response/grid.csv
+python3 -B revb/response.py --mid board/rev-b/out/response/mid.csv
+```
+
+Use `python3 -B revb/hold_budget.py` for the [analytical bounds](RECOVERY.md#detector-skew-and-added-capacitance) and append `--spice` to repeat the loaded-circuit experiment. Use `python3 -B revb/heat_reserve.py` for the [repeated boost comparison](STORAGE.md#does-repeated-boost-leave-enough-holding-current).

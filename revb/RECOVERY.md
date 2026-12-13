@@ -424,3 +424,9 @@ This illustrates a pulse-capture requirement. There is no evidence a physical de
 ## Rejected group commands still consume clock time
 
 At 07dca8f a simulated group command failed at 1,000 µs because a receipt was missing. Both queues stopped, but the software clock could stay at zero. After a manual test the node accepted an arm timestamp of 1 µs. The [group barrier](epochs.py) now polls every known member before any validation can short-circuit. Cases with a missing receipt, an invalid member, one clock ahead of its peers and a stale packet reject rearming in the past. This fixes the local clock invariant. It cannot guarantee simultaneous motion if the last packet is lost on a real network.
+
+## Detector skew and added capacitance
+
+**The pulse extension can still restart.** The [timing envelope](evidence/hold-budget.csv) includes ±10% resistance and capacitance, normalized thresholds of 0.4–0.6, 7 pF additional ready memory loading, and up to 5 pF loading of the 1 pF extension capacitor. Starting at full charge requires 1.512 ns for run and 2.448 ns for ready to fall to the low threshold in the slowest examples. The calculation charges the extension at the slowest rate and discharges at the fastest, allowing for 0 or 0.2 ns lost at the leading edge. This yields a sufficient pulse width under those assumptions.
+
+[36 paired simulations](evidence/hold-loaded.csv) use the actual 2.1 pF extension, a 0.6 threshold, 0.2 ns lost at onset, 45 kΩ discharge, 51 pF ready and nominal latch resistors. A 1.12 ns fault restarted all three 500 Ω cases at the high resistance corner, including each single stuck output. The 250 Ω examples stayed off there but missed 0.4 and 0.6 ns events. Even 100 Ω missed 0.4 ns. Analytical and simulated durations differed by at most 0.069 ns. Lower charging resistance demands higher peak drive. No assumption here establishes physical speed or acceptable driver loading. Keep the independent protection hold.

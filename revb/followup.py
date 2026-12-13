@@ -9,7 +9,7 @@ import reset_race,trip_hold
 import idle,snubber_heat,storage_trip
 import engagement,diode_bridge,snubber
 import shared_dump
-import thermal_loss
+import thermal_loss,heat_reserve,hold_budget
 import transfer,source_study,source_trip,manual_veto,short_veto
 import gate_corners,shutdown,fault_loop,fast_trip,sense_budget,motor,startup,range_check,ripple,wide
 
@@ -31,6 +31,14 @@ def run():
     except AssertionError as err:check(str(err)=='hold time','initial extension failure')
     else:raise AssertionError('lost pulse duration negative control')
     trip_hold.verify(rows('hold-refined.csv'))
+    compare('hold-budget.csv',hold_budget.run)
+    hold_budget.verify(rows('hold-loaded.csv'))
+    compare('heat-reserve.csv',heat_reserve.run)
+    for r in rows('heat-reserve.csv'):
+        check(r['status']==('over' if r['policy']=='open_loop' else 'modeled'),'reserve versus fixed duty')
+    for name,shift in [('grid',0),('mid',.125)]:
+        compare('gain-'+name+'-summary.csv',response.compare,E/('gain-'+name+'.csv'),
+                response.SHORTLIST,response.RATIOS,shift)
     compare('response-linear.csv',response.screen)
     compare('response-summary.csv',response.compare,E/'response.csv')
     model=rows('response-linear.csv')

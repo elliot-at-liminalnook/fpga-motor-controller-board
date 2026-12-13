@@ -44,7 +44,7 @@ def outcome(place,width,tau,cap):
     if ready>.5 and cap*log(2*ready)>15*log(2*(1-run)):return 'restarted'
     return 'inhibited'
 
-def simulate(path,place,width,tau,cap,step,refine=False):
+def simulate(path,place,width,tau,cap,step,refine=False,corner=False):
     deck=fixture('pulse2',path,step,cap,100,1)
     fault=215 if place=='arming' else 600
     offset={'early':-1,'late':.25}.get(place,0)
@@ -59,11 +59,16 @@ def simulate(path,place,width,tau,cap,step,refine=False):
     end=900 if place=='fresh' else fault+120
     deck=deck.replace('4u 0 ',f'{end}n 0 ')
     check(f'{command})' in deck and f'{fault}n .1n' in deck,'stimulus')
+    if corner:
+        check(refine and tau and place=='rise' and cap==51,'memory loading comparison')
+        # Replay the same event on the memory path with 0.2 ns less width.
+        # It starts later and ends at the direct path's trailing edge.
+        deck=deck.replace('.tran ',f'Vlate late 0 PULSE(0 1 {fault+.2}n .1n .1n {width-.3}n 20u)\n.tran ')
     if refine:
         # Force integration breakpoints just either side of both detector
         # crossings. The timing source has no connection to the latch.
         knots=' '.join(f'{x+delta:.5f}n {value}' for x in
-                       (fault+.05,fault+.05+width)
+                       ((fault+.05,fault+.25,fault+.05+width) if corner else (fault+.05,fault+.05+width))
                        for delta,value in ((-.0001,0),(.0001,1),(.0002,0)))
         deck=deck.replace('.tran ',f'.options reltol=1e-5\nVmark mark 0 PWL(0 0 {knots})\n.tran ')
     if tau:
@@ -75,6 +80,10 @@ def simulate(path,place,width,tau,cap,step,refine=False):
             extra=(f'Cmem{p} mem{p} 0 1p IC=0\n'
                    f'Bmem{p} mem{p} 0 I=(V(raw{p})>0.5) ? V(mem{p})/50000 : (V(mem{p})-1)/{1000*tau}\n'
                    f'Bext{p} ok{p} 0 V=(V(raw{p})>0.5 && V(mem{p})<0.5) ? 1 : 0\n')
+            if corner:
+                extra=(extra.replace(' 1p IC=0',' 2.1p IC=0').replace('/50000','/45000')
+                       .replace(f'I=(V(raw{p})>0.5)','I=(V(late)<0.5)')
+                       .replace(f'V(mem{p})<0.5',f'V(mem{p})<0.6'))
             deck=deck.replace('.tran ',extra+'.tran ')
     deck=deck.replace('wrdata out','wrdata data').replace('v(current)\n','v(okA) v(okB)\n')
     t,mask,dis,qa,qb,a,b=transient(deck).T

@@ -112,3 +112,16 @@ The discrete winding pole is exp(−R/(L × 20000)). The calculation checks open
 | 1285 | 1333, current | 2134 | 52.99 | 15.72 | 5/6 |
 
 The unmodified gain pair crosses the overshoot target at 50.4 V and 12.8 µH. None of the 96 extra-delay cases with two additional periods met all targets. [All 192 results](evidence/response-linear.csv) retain the failed cases. In the separate switched simulation with the projected table, the fastest gains achieved 184 of 192 first-millisecond means at 16 µH but failed every one-delay linear corner. Keep the [4,608 switched observations](evidence/response.csv) and [summary](evidence/response-summary.csv) separate from the linear estimate.
+
+## Comparing the four gain candidates
+
+Repeat the three pairs that passed all six one-delay calculations and the baseline on [the original grid](evidence/gain-grid.csv) and [the shifted grid](evidence/gain-mid.csv). Each score counts 1,152 nonzero requests across both angle sets, both signs, both directions of transition and three inductances. The zero command is a separate check. All baseline fields matched the projected simulations at corresponding angles.
+
+| Integer gains | First ms | Second ms | Settled samples | Settled cycle means |
+|---|---|---|---|---|
+| 964, 1000 | 741 | 1038 | 1040 | 1097 |
+| 964, 1333 | 828 | 1070 | 1058 | 1119 |
+| 1285, 1000 | 828 | 1066 | 1033 | 1103 |
+| 1285, 1333 | 909 | 1085 | 1055 | 1117 |
+
+[Original](evidence/gain-grid-summary.csv) and [shifted](evidence/gain-mid-summary.csv) scores suggest testing 964, 1333 next for overshoot headroom. It loses 81 first-millisecond passes against the baseline and gains only two settled cycle means. Keep the default unchanged. None of these clocked tests includes a moving motor or demonstrates physical interaction bandwidth.
