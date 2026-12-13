@@ -1,0 +1,33 @@
+# Two circuit solvers reproduce the detector problem
+
+At revision `75b745b` the **fault detector input goes below its −0.30 V limit during ordinary switching** in both circuit models. Moving the two clamps to the far side of the series resistor improves the simulated voltage. That change still needs a routed board and a fault-energy check. Matching answers give confidence in the calculation. Both programs share the device assumptions and cannot establish the real voltage.
+
+Run `board/rev-b/independent/run.sh xyce` on a board with current [loop results](../fields/LOOPS.md). The [adapter](case_xyce.py) generates paired decks for ngspice and [Sandia Xyce 7.10.0](https://github.com/Xyce/Xyce/tree/a592a42ae7472151d1c8e3bca0ca62d27476f2f3). It rejects a mismatched board, unfinished trace, missing signal or failed analytical check. See [source and runtime](README.md#dependencies-and-credit). No device models from a proprietary simulator are used.
+
+## What changed the answer
+
+The first translation predicted only about 78 V in an old circuit where ngspice predicted 239 V. A reverse-biased diode briefly conducts while stored charge leaves it. Without a junction capacitance entry, Xyce omitted this charge in our test. The [diode implementation](https://github.com/Xyce/Xyce/blob/a592a42ae7472151d1c8e3bca0ca62d27476f2f3/src/DeviceModelPKG/OpenModels/N_DEV_Diode.C#L1351-L1377) and a four-diode test isolate the cause.
+
+The hand check is the transit time of 42 ns times the change in forward current, about 3.79 nC. With capacitance omitted, ngspice gave 3.788 nC and Xyce gave zero. The adapter adds 10⁻²¹ F to those transit-time models for Xyce. It returned 3.790 nC for that value and for 1,000 times that value. All enabled variants must match their integrals within 0.2%. The omitted case stays in the regression. The higher old-circuit result is more credible under the stated transit-time model. Actual diode recovery charge still needs characterization.
+
+## Motor A, phase U
+
+The first run on December 13 used board SHA-256 `35bb12746aac8374a7c92bdd2e32d601b769cddbd9ddfd4fb957500484b05e58`. The [coupled loop model](../fields/SWITCH-HOLD.md) and original component equations are shared. Each row is the largest switch voltage over both current directions.
+
+| Case | Supply | Phase current | ngspice | Xyce |
+|---|---:|---:|---:|---:|
+| Ordinary | 50.4 V | ±60 A | 76.40 V | 76.37 V |
+| Fast diode recovery | 60.3 V | ±60 A | 86.11 V | 86.12 V |
+| Prior 15 Ω circuit on the same copper | 60.3 V | ±60 A | 238.54 V | 238.66 V |
+| Loose component bounds | 60.3 V | ±72 A | 126.86 V | 127.02 V |
+| Weak drive | 60.3 V | ±60 A | 81.29 V | 81.29 V |
+
+The 72 A case steps the DC current to its operating point before switching. Both solvers must start within 2 mA of the intended freewheel current and 1 mV of the bus voltage. Peak voltage tolerance is the larger of 0.25 V or 1%, with identical decisions at 160 V and 200 V. Allow 2% or 2 ns for transition time, 2% or 1 µJ for edge energy, 2% or 0.5 A for peak conduction current, 50 mV for the inactive gate and 10% or 0.1 A for its much smaller channel current. Absolute floors cover peak sampling and time-step differences. None expands a device limit.
+
+## Detector and brake startup
+
+The same drain waveform drives both detector tests to separate protection differences from switching differences. At +60 A and 50.4 V both solvers give −0.3568 V with the installed clamps and −0.0837 V with both moved. Over 17 cases per circuit the minima are −0.5283 V and −0.1466 V respectively. The longest constant-drain times to fault threshold are 5.550 and 5.432 µs **before the driver turns off**. A 50 ns pulse filter is a model assumption. The fastest credible short circuit and the energy the switch can survive remain open.
+
+Compare voltages within 10 mV, starting bias within 0.2 mV, crossings within 2 ns or 0.1%, and require identical limit classifications. The fixed-drain test must match the two-capacitor equation within 1 ns or 0.1%. A forced zero starting voltage would erase the initial bias, so both simulators solve DC first.
+
+Both solvers reproduced the former false brake command up to 182.61 µs at 50.4 V and zero such time on the revised circuit. Both brake banks still request braking at 60 V. The 12 tests include a 2 ms ramp and a fast 68.57 µs startup at 50.4 V. Width must agree within 0.5 µs, gate within 30 mV and reference within 3 mV. Four rail charging tests must match capacitance times voltage divided by current plus half a 1 ns edge within 2 ns. These 61 transients per solver include the diode control. The charging bounds omit feedback loops, soft start and simultaneous load steps. Keep regulator startup and stability on hold.

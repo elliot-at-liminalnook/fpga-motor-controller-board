@@ -1,0 +1,4 @@
+ada 4.1.1-1 0ce3b9969faaadea5b1509013f17a0d88a3bad9e759d28d870a5dab5e9b808b4 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/ada-4.1.1-1-x86_64.pkg.tar.zst 449469 8FC15A064950A99DD1BD14DD39E4B877E62EB915
+c-ares 1.34.9-1 d5311eb9e8dfb8e25bc0246737c89b2343571673d91032f5395cfaef55139016 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/c-ares-1.34.9-1-x86_64.pkg.tar.zst 251971 991F6E3F0765CF6295888586139B09DA5BF0D338
+simdjson 2:5.4.1-1 ca33816d83f78bb8064445598fe1ba0e6aa67a54c3a17ea954b6fea197d65e35 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/simdjson-2:5.4.1-1-x86_64.pkg.tar.zst 560388 2E36D8620221482FC45CB7F2A91764759326B440
+nodejs 26.15.0-1 dd07069087f2cdd0dc23f582fdb906914555c25a921612f3b291f8d6d20aa6ee https://fastly.mirror.pkgbuild.com/extra/os/x86_64/nodejs-26.15.0-1-x86_64.pkg.tar.zst 18318040 E499C79F53C96A54E572FEE1C06086337C50773E

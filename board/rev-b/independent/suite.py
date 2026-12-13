@@ -19,7 +19,7 @@ def main():
     if not set(keys) <= TOOLS.keys() or len(keys)!=len(set(keys)):
         parser.error('Select check names once from '+', '.join(TOOLS))
     if args.summary:
-        for row in collect():
+        for row in collect(args.archive):
             print('SECONDARY', row['tool'], row['status'].upper(), '·',
                   ' / '.join(c['name']+' '+c['status'] for c in row['cases']))
         return 0
@@ -36,7 +36,7 @@ def main():
             for key in keys:
                 print('BEGIN',key,flush=True)
                 Run(key, args.archive).execute()
-        rows = collect()
+        rows = collect(args.archive)
         (RESULTS/'SUMMARY.md').write_text(report(rows))
         if args.report:
             for r in rows:

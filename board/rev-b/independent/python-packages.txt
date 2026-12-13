@@ -1,0 +1,5 @@
+python-click 8.5.1-1 57ee5e51828ea4e664199a7eccab3535bfd3c510d4cf2fdcdd28b80f9e7c9d43 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/python-click-8.5.1-1-any.pkg.tar.zst 270443 E240B57E2C4630BA768E2F26FC1B547C8D8172C8
+python-pytz 2026.1-1 e9c5e927fa574bba9364f13230fb6d6048f52fae30e05e93bf7d063b1a341cd3 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/python-pytz-2026.1-1-any.pkg.tar.zst 52512 B5971F2C5C10A9A08C60030F786C63F330D7CB92
+python-pandas 2.3.3-7 e025ad56daaf4159b53ad76bd73662679dbe8695e1b2411116b0fff1ee6dc5b4 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/python-pandas-2.3.3-7-x86_64.pkg.tar.zst 16371929 9D74DF6F91B7BDABD5815CA84AC5588F941C2A25
+python-dill 0.4.1-1 b4966c7d1971a69b2e791a6373b8fd0c937f86354fe210efe18f2cdd36edc220 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/python-dill-0.4.1-1-any.pkg.tar.zst 242000 034D823DA2055BEE6A6BF0BB25EA6900D9EA5EBC
+python-multiprocess 0.70.19-1 26919f8926c36beb976502dcf0eee4cf84775ae89deeb98b32edea0e3dda5aad https://fastly.mirror.pkgbuild.com/extra/os/x86_64/python-multiprocess-0.70.19-1-any.pkg.tar.zst 380274 109415E692007609CA7EBFE4001CF4810BE8D911

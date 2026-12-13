@@ -1,0 +1,24 @@
+{
+  "top": [
+    "xmcdxf82pwjly2chykywmqw6aryf8jwp-xyce-7.10.0"
+  ],
+  "packages": {
+    "1xgx8dbzp5iyqxgpb4lgvln1x7z5m94r-gfortran-16.2.0-libgcc": "sha256:05dnjxnkhmh6fxya1h46gssrr2fwyqfdyx0ylp4canvafy6xc4rn",
+    "4xqn7w1bzyqq6sbdwsa2kq6718vj9f6g-gcc-16.2.0-lib": "sha256:16glsvfflmwsvsyi6g33i3c8w1gig2p4rsjv1j5g2ss92szqpka7",
+    "5yk9i4x442q0gi3xhjwlkmzq30m8dxmr-xgcc-16.2.0-libgcc": "sha256:02crsn39w9wxan1z3dz9g1zb76l09jb462qzb3q8r8zic4p2k6rg",
+    "754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57": "sha256:0n89lk3h5aclmb73raa33d5wv35i4haw0wwn13arfwa6991aadw7",
+    "b595iz5p53fs9lgf9204vrcmis10b2pp-libidn2-2.3.8": "sha256:12pb5vns7vabw93kqsg6479gz28jw4r0cjlzvpvq5kcc3c34k6l3",
+    "clq9dqh863jnyl7rl9m1zk5vaq7ijlsy-gcc-16.2.0-libgcc": "sha256:1qp62adnjfrnimm7m8qxv40qip8v5zhmaf9dvmcp0smj8zwn07f4",
+    "f2i0dpmh1pbk1mbjn4kbp1ddixm946ma-libunistring-1.4.2": "sha256:14mdih79lafdapqs6flm1p7ydadzbpn67av1v2zmv5213g3bs5cf",
+    "fv6w6jr2ya16sb36bmvrg2k4z420xd3p-trilinos-16.1.0": "sha256:1wc7ny2lmvrk4bcq69dim03fm3b1wqpvsgv7mbv11774izs21nj3",
+    "g1i92y9zw5m19z74h8bca1adfkh8cjj2-lapack-3": "sha256:1scvljb9v8lv54ps4z6axmq8sfdbwzw5w9yj8y8m3hq5dx4mzvcp",
+    "kyjdiyq25c7qpahmc4iz8j92vxm3920m-gmp-with-cxx-6.3.0": "sha256:0qjr8d4xrzwx8zp1fhbg8imcvg1z1c516973ija3pkcsac2x2z0f",
+    "n6h9k471zk6vg5vspm9m1lvn7vpxkx63-mpfr-4.2.2": "sha256:1g6zfi2byzx748bixnf8pk50ijrn3h8dwjr9glriy9i1mmqh9ngj",
+    "ng27llpbryivpkczdy0yf5kx76kiq9b7-blas-3": "sha256:018kzcxd60h5fgg0bhygvim7l2k1b0ydv2zcyy0f6yz6mkbgx05n",
+    "qzn6ra52prnvgfqr31if953yl4cwm2xw-fftw-double-3.3.11": "sha256:1mw8860snd0wzgj84ch65r1502s9bmlz7hd3amh1l1hfj17hwkac",
+    "xmcdxf82pwjly2chykywmqw6aryf8jwp-xyce-7.10.0": "sha256:0w7mnhmsqdiwjicmh1c7bdm1fdag45r617380pndw2ymmpzcbqsg",
+    "yhhxb47ik346p8pxrjcclza0dlaxa31a-openblas-0.3.33": "sha256:1as87dzjp6771szf6mhl4g9anq45kz756ax8cf06pisq3vrxbkrr",
+    "yng56q2f751vxk8sdz1l0vr59rg4qa0q-gfortran-16.2.0-lib": "sha256:0y30i1mxn1krpim9f3m4mxx4wwp01p0dj38rl1d338zhj7rn7div",
+    "zmlpkqhk791q2r568asv1li2jfcn3hfl-suitesparse-7.10.0": "sha256:0p687xq4nnd2q7jgksvwb86z4c7vkpv9b4lgf7jdyyj3v3ldf5ry"
+  }
+}

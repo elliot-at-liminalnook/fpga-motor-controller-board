@@ -41,15 +41,23 @@
   },
   "kisi": {
     "url": "https://github.com/riehlies/kisi",
-    "authors": "David Riehl and kisi contributors",
+    "authors": "David Riehl and kisi contributors with Henrik Forstén’s js_2d_fields",
     "license": "GPL-3.0-only",
     "version": "0.3.4",
-    "commit": "5c1daf841163164ce610cf9e4eef3e2a56e1c782",
-    "git_tree": "dd65434c761d3177b0a64d37e1bb168e73b7db6a",
+    "commit": "4984c3ea1a0e977fd771ae4f1fc799ff4a766421",
+    "git_tree": "01cf6653729445fa4abc470d0f1911d838e8e59d",
     "github_verification": "valid",
-    "sha256": "c09faf198ea408872c656e096b9440676dee9a0923342b36906163e560318ec7",
+    "sha256": "3a5f7c1cd5d5709254169c721573839f88e379d284c5b5459233838ae9576a19",
     "notices": {
-      "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+      "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986",
+      "UPSTREAM.md": "e3c215ecf90b91c2f4595a1364a88ec8af6cd61d2c35d2f38a88c7f808fbba06",
+      "third_party/UPSTREAM_REV": "a1287b07840d9b3401e22490906f3e83e5db2def7af50412ecfded79f6de30b4",
+      "third_party/js_2d_fields/LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    },
+    "release": {
+      "url": "https://github.com/riehlies/kisi/releases/download/v0.3.4/kisi.mjs",
+      "sha256": "b558079a154b71a9260d3389b70f258b2028ae8edcdee56e7d8a60f373b2d732",
+      "bytes": 2843492
     }
   },
   "pypeec": {
@@ -78,6 +86,101 @@
     "notices": {
       "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
       "NOTICE": "0a27c38581f69a21cfc10716ec70432668e1715eaf788796f685be2e73f2b399"
+    }
+  },
+  "Xyce": {
+    "url": "https://github.com/Xyce/Xyce",
+    "authors": "National Technology & Engineering Solutions of Sandia, LLC and Xyce contributors",
+    "license": "GPL-3.0-or-later",
+    "version": "Release-7.10.0",
+    "commit": "a592a42ae7472151d1c8e3bca0ca62d27476f2f3",
+    "git_tree": "36a2f69ed8a0731e879c86636ed5b308b4f3f7ee",
+    "github_verification": "unsigned",
+    "sha256": "db520c6376f8acda00ea87fae62da9af355b4e62448ef3aa947259a96d5cd882",
+    "notices": {
+      "COPYING": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+    }
+  },
+  "sby": {
+    "url": "https://github.com/YosysHQ/sby",
+    "authors": "Claire Xenia Wolf and YosysHQ contributors",
+    "license": "ISC",
+    "version": "b21f778333ef",
+    "commit": "b21f778333efc1e7c33fe22b56d43f87e4f759d4",
+    "git_tree": "02a38412f053e607caff195a2f1cde38450a80e6",
+    "github_verification": "valid",
+    "sha256": "1234a9a80094e2b1cb59801ffa179688131ebc171bd862c5e5f97787784e2b84",
+    "notices": {
+      "COPYING": "8c4da1cb5c73984bc4fe4c254c3e5d0d8c70a7c22468d5271751494b314aea57"
+    }
+  },
+  "kicad-chirality": {
+    "url": "https://github.com/rune-lynx/kicad-chirality",
+    "authors": "Keith and Rune Lynx Claude",
+    "license": "Apache-2.0",
+    "version": "2b943222cc2d",
+    "commit": "2b943222cc2dfa276cd4473f059724469dd18d64",
+    "git_tree": "e0964658bfceab722a5e7448dcd35e75bdad5a8e",
+    "github_verification": "unsigned",
+    "sha256": "df8872f823ac6ffa57bb20c8931ead59f757230020503c6f5d030ada2d487ff9",
+    "notices": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+    }
+  },
+  "SALib": {
+    "url": "https://github.com/SALib/SALib",
+    "authors": "Takuya Iwanaga, Will Usher, Jon Herman and contributors",
+    "license": "MIT",
+    "version": "v1.6.0",
+    "commit": "c8b2be52a136d861caf4b1e53a4dae2e036ee390",
+    "git_tree": "4e393faa5c1406ea130f0ab3a190b8c54de6f375",
+    "github_verification": "unsigned",
+    "sha256": "017c458a91c02d168fd82a21db1219d261c99284541858cf036d9841d7630ea0",
+    "notices": {
+      "LICENSE.md": "954fea77d90439a34c285a0989b31350c6f9c3e32bd44ad373fbe235995e56d1",
+      "CITATION.cff": "63c1be4639de5e58ff9e9f4bf735d5df58097edbfbe236a6380c438c40e064dc",
+      "AUTHORS.rst": "20def62f577206c8229525336333670afa56bdc498d77f06395e7c37268748b1",
+      "CITATIONS.rst": "a1791bb08a5875c17b18141266cfdbe44f0a0ab8b0dc0f5d5603ec7e935a441c"
+    }
+  },
+  "cadquery": {
+    "url": "https://github.com/CadQuery/cadquery",
+    "authors": "CadQuery contributors",
+    "license": "Apache-2.0",
+    "version": "v2.8.0",
+    "commit": "fb4c6d41863aee270c46ab64397f0d2675e74be0",
+    "git_tree": "dea6843dc93d7a284c8b7ede3db63d11ae744399",
+    "github_verification": "valid",
+    "sha256": "9bd7aec8fef11a43525c2c67b0ee599897bc52278096b76e08cd38e5af7967a5",
+    "notices": {
+      "LICENSE": "7345486c76eb0160046e06c9c77797294979e15fc7cd1502d5c9cb650931bb84",
+      "CITATION.cff": "ff6f7290531539662a921f385b1a8493612a3b1bc3a4606fc8bdd3a826a11edc"
+    }
+  },
+  "motulator": {
+    "url": "https://github.com/Aalto-Electric-Drives/motulator",
+    "authors": "Aalto Electric Drives",
+    "license": "MIT",
+    "version": "v0.9.0",
+    "commit": "9bd7eb1cb258334ce7fd6c4976a884aa613288a6",
+    "git_tree": "f195b016f13acede74d1eed87e5ca7c586ff156d",
+    "github_verification": "valid",
+    "sha256": "2abb55f4df90d24d66728b8949cc60d26dd52bd27359325cd6adeeb17288be10",
+    "notices": {
+      "LICENSE": "58c19672e810156320c4a022542006fb35cd8ecedb27b6d5a3698fb6882a162f"
+    }
+  },
+  "mcy": {
+    "url": "https://github.com/YosysHQ/mcy",
+    "authors": "Claire Xenia Wolf and contributors",
+    "license": "ISC",
+    "version": "5a2cad0cbefc",
+    "commit": "5a2cad0cbefceb7f23051c08348bd23128fd1046",
+    "git_tree": "19ac413084848970762c79232317cef06a043fec",
+    "github_verification": "unsigned",
+    "sha256": "a54a12b383d518977ea793eb23f4bd852c15b0610bea3aa3373d132c34e2d0f9",
+    "notices": {
+      "COPYING": "a3f63265b7068c3f354338572c2d858ddd2068a2edc37e2f0d91361112eaa6ec"
     }
   }
 }

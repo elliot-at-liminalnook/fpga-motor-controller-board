@@ -65,6 +65,9 @@ def verify(tool, fetch=False):
             git(stage, 'init', '--quiet')
             git(stage, 'fetch', '--depth=1', '--no-tags', '--no-recurse-submodules',
                 pin['url']+'.git', pin['commit'])
+            # Materialize Git symlinks as their target text. This affects only
+            # an unused SymbiYosys test link. No live links are trusted.
+            git(stage, 'config', 'core.symlinks', 'false')
             git(stage, 'checkout', '--detach', pin['commit'])
             git(stage, 'fsck', '--strict', '--no-dangling')
             check(stage, pin)

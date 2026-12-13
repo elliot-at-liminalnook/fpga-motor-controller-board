@@ -11,7 +11,9 @@ import traceback
 from provenance import DESIGN, HERE, OUT, PCB, pins, read, save, sha, verify
 
 TOOLS = dict(feed='KiPI', thermal='KiCad_Thermal_Sim', fab='kicad-fab-check', si='kisi',
-             loop='pypeec', volume='pcb-thermal-lab')
+             xyce='Xyce', formal='sby', orientation='kicad-chirality', sensitivity='SALib',
+             loop='pypeec', volume='pcb-thermal-lab', clearance='cadquery',
+             motor='motulator', mutation='mcy')
 RESULTS = OUT / 'results'
 STATUS = ('failed execution','disagreement','unsupported','skipped','pass')
 SCHEMA = 1
@@ -78,7 +80,7 @@ def without(key, detail):
                 cases=[dict(name='Coverage',status='skipped',detail=detail)])
 
 
-def latest(key):
+def latest(key,archive=None):
     path = RESULTS / f'{key}.json'
     if not path.exists():
         return without(key, 'No completed run')
@@ -87,6 +89,8 @@ def latest(key):
         checksum = saved.pop('record_sha256')
         if fingerprint(saved)!=checksum or saved['key']!=key or saved['tool']!=TOOLS[key]:
             raise ValueError('Changed or mismatched run record')
+        if key=='fab' and archive is not None and saved.get('archive_sha256')!=sha(archive):
+            raise ValueError('The selected ZIP differs from the last verified archive')
         if any(c['status'] in ('disagreement','pass') for c in saved['cases']):
             verify_inputs(saved, importlib.import_module('case_'+key))
         elif saved['board_sha256']!=sha(PCB):
@@ -116,8 +120,8 @@ def report(records):
     return '\n'.join(lines)+'\n'
 
 
-def collect():
-    return [latest(k) for k in TOOLS]
+def collect(archive=None):
+    return [latest(k,archive) for k in TOOLS]
 
 
 class Run:
@@ -169,7 +173,8 @@ class Run:
                 self.retain(self.work/'log.txt')
                 self.data['files'] = sources(self.files)
                 self.data['status'] = aggregate(self.data['cases'])
-                verify_inputs(self.data,module)
+                if any(c['status'] in ('pass','disagreement') for c in self.data['cases']):
+                    verify_inputs(self.data,module)
         except Exception as exc:
             # An exception can never preserve a previous passing result.
             path = self.work/'failure.txt'

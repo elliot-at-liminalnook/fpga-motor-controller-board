@@ -2,6 +2,8 @@
 
 **The current 51 Ω gate circuit still has a fault-sensing pin voltage problem.** The owner redirected work to independent verification on December 13. The retained design at `75b745b` still has both clamp diodes on the driver side of the 1 kΩ resistor. The alternate diode connections and split capacitor have not been routed. Do not substitute them in assembly. This checkpoint preserves the completed results and outstanding checks.
 
+[Xyce independently reproduced](../independent/XYCE.md) the voltage problem with the same circuit assumptions. Check both solver decks again after any change.
+
 ## Voltage at the switch improved
 
 [The first screen](SWITCH-TRIAL.md) selected the new parts. This comparison uses the revised PCB, SHA-256 `35bb12746aac8374a7c92bdd2e32d601b769cddbd9ddfd4fb957500484b05e58`, 0.16 mm mesh and 0.25 mm field grid. The [phase and driver cases](drive_cases.py) include the local capacitor paths and 60 steps of the induced-current calculation. The full model lets impedance change with frequency. The old values use the same revised copper with open capacitor ports and two 15 Ω resistors.

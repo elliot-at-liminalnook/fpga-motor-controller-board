@@ -10,6 +10,8 @@ The [filled copper study](board/rev-b/fields/README.md) led to changes at all si
 
 [KiPI independently confirmed](board/rev-b/independent/DC.md) the feed improvement. On `75b745b` it predicts 5.769 W and 3.783 A in the busiest via. The primary calculation gives 5.746 W and 3.837 A. The [two thermal calculations](board/rev-b/independent/THERMAL.md) put the hottest power stage at 137–141 °C with both motors holding 30 A and a 1 K/W heatsink. The warm-up comparison differs by up to 12.4 °C. Do not assign a burst duration.
 
+[Two circuit solvers](board/rev-b/independent/XYCE.md) give −0.357 V at the detector on `75b745b` during ordinary switching. The alternative clamp connections give −0.084 V in that test, with fault delay still unresolved. [Six FPGA proofs](board/rev-b/independent/FORMAL.md) passed within the documented digital scope.
+
 The [initial switching tests](board/rev-b/fields/SWITCH-TRIAL.md) exposed a possible overvoltage on the first design. Revision `75b745b` changes all 12 gate networks. Confirm voltage, idle current, driver timing, protection delays and heat before any release.
 
 The [switching-loop calculations](board/rev-b/fields/LOOPS.md) now cover all six phases and both brakes on the routed board. Detailed calculations for one phase and one brake include circulating currents. The brake's small capacitor showed a peak near 22 MHz. Its real current and heating need verification.
