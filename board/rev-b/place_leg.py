@@ -3,9 +3,9 @@
 
 def position(c):
     put=c.part
-    put('MOTOR',23.3,21.8)
+    from outlet import post
+    post(c)
     put('SH',36.5,24.5,180)
-    put('TEMP',22,29.5)
     for s in 'LH':
         def fit(tag,x,y,a=0):
             if s=='H':

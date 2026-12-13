@@ -269,3 +269,8 @@ python3 -B adc_edges.py physical
 
 The driver estimate uses the [registered TI file](datasheet-log.md#clock-and-data-traces-need-different-source-resistances). It checks the hash before parsing. Without a cached copy the estimate fetches that file from TI. The other three commands work offline and write tables under `out/physical`.
 
+
+## Shorter motor connections reduce loss at all six shunts
+
+The [filled copper study](fields/README.md) compares the first complete route with the revised motor post and two reshaped entries to each current-sensing resistor. It includes hole and pin currents, KiCad trials, a simple width estimate, the numerical checks and the limits of each result. The generator uses [the 19-hole fan](outlet.py) on the motor side and [the offset rows](shunt_entry.py) on the switch side. The first full-board check of the revision at 0.14 mm local spacing gave 0.952 W on the motor lead of either first phase in the 60 A snapshot, down from 1.616 W in the isolated comparison at the same spacing. This removes heat at a sensitive component without adding drills.
+

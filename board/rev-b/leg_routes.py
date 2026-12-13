@@ -68,7 +68,8 @@ def candidate(c,partial=False):
 
 
 def apply(c):
-    replay(c,json.loads((CACHE/'leg.json').read_text()),lambda n:renamed(c,n))
+    import outlet
+    replay(c,outlet.connect(json.loads((CACHE/'leg.json').read_text())),lambda n:renamed(c,n))
 
 
 def temporary_test_tabs(c):

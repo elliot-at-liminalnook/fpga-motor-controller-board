@@ -92,6 +92,22 @@ class Copper(unittest.TestCase):
         self.assertGreaterEqual(v['clearance'],3)
         self.assertGreaterEqual(v['solder_mask_bridge'],3)
 
+    def test_wire_moved_too_far(self):
+        # Keep the motor lead away from both split sensing contacts and
+        # the amplifier. The old thermistor ground via blocks the move.
+        for key,x,y,errors in [('middle',26.8,24.4,{'courtyards_overlap','clearance'}),
+                               ('short',28.1,24.6,{'courtyards_overlap','shorting_items','solder_mask_bridge'}),
+                               ('spread',27.75,24.6,{'courtyards_overlap','solder_mask_bridge','clearance'})]:
+            b=Layout(W_LEG,H_LEG)
+            c=Cell(b,'AU')
+            c.part('CMA',29.05,19.15,-90)
+            c.part('ISOP',31.75,20.85,90)
+            c.part('MOTOR',x,y)
+            c.via(G,22.825,28.3)
+            v=findings(b,'lead-'+key)
+            self.assertTrue(set(v)>=errors,(key,v))
+            self.assertEqual(v['courtyards_overlap'],2)
+
     def test_clock_return(self):
         from leg_routes import critical,apply
         from layout import xy,k

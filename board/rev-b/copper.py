@@ -56,19 +56,12 @@ def bridge(c):
     # The switch node meets the inner end of shunt 1. Retain a gap for the
     # two Kelvin traces on the north side of the shunt. No gate return via
     # in either high-current tab.
-    z('.SW',TOP,[(23.15,30.1),(26,29.15),(34.3,29.15),(36.05,27.4),
-                 (37.9,27.4),(37.9,22.53),(42.6,22.53),(45.88,25.81),
-                 (45.88,34.26),(38.1,34.26),(37.6,34.76),(37.6,39.52),
-                 (25.45,39.52),(25.45,32.6),(23.15,32.6)],5,.32)
-    z('.MOTOR',TOP,[(18.5,17.4),(27.2,17.4),(29.6,20.75),(32.8,22.45),
-                    (35.04,22.45),(35.04,26.75),(19.8,26.75),(18.5,25.45)],5,.35)
+    import shunt_entry
+    shunt_entry.draw(c)
+    import outlet
+    outlet.copper(c)
     # Reinforcement under the two tabs and motor exit. No signal routing
     # through these backside patches. Touching cooling metal needs insulation.
-    z('.SW',[MID,BOT],[(25.15,28.45),(33.7,28.45),(36,26.15),(37.35,26.15),
-                       (37.35,22.1),(43,22.1),(46.35,25.45),(46.35,34.18),
-                       (38,34.18),(37.65,34.53),(37.65,39.75),(25.15,39.75)],4,.38)
-    z('.MOTOR',[MID,BOT],[(18.6,17.55),(29.3,17.55),(33,20.9),(35.25,21.9),
-                           (35.25,26.35),(34,27.55),(18.6,27.55)],4,.38)
     z(P,[MID,BOT],[(38.12,35.35),(38.8,34.67),(49.85,34.67),(49.85,45.8),
                    (45.75,50.3),(45.75,71.85),(33.4,71.85),(33.4,63.2),
                    (38.12,60.8)],4,.38)
@@ -81,15 +74,10 @@ def bridge(c):
     fields(c,'.SW',25.82,30.75,0,1,7)
     fields(c,'.SW',37.22,30.75,0,1,8)
     for y in [29.6,33.8]:
-        fields(c,'.SW',39.15,y,1.15,0,6)
-    fields(c,'.SW',37.1,27.85,1.1,0,5)
-    fields(c,'.SW',40.7,23.15,0,1.1,3)
-    fields(c,'.SW',41.9,23.15,0,1.1,3)
-    fields(c,'.SW',38.4,26.85,1.1,0,4)
-    fields(c,'.MOTOR',32.35,23.05,0,1.05,4)
-    fields(c,'.MOTOR',31.25,23.05,0,1.05,4)
-    fields(c,'.MOTOR',30.15,22,0,1.05,5)
-    fields(c,'.MOTOR',29.05,21,0,1.05,6)
+        if shunt_entry.SHAPE=='offset':
+            fields(c,'.SW',40.05,y,.97,0,6)
+        else:
+            fields(c,'.SW',39.15,y,1.15,0,6)
     for y in [35.0,44.27]:
         fields(c,P,39,y,1,0,10)
     fields(c,P,49.15,35.95,0,1,8)
@@ -309,8 +297,8 @@ def rails(c):
          (17.4,53.25),(20.9,53.25),(21.9,54.25),(21.9,73.5)],.86,MID)
     t(V,['PGB',(65.6,57.7)],.31)
     c.via(V,65.6,57.7)
-    t(G,['TEMP:2',(22.825,28.3)],.24)
-    c.via(G,22.825,28.3)
+    import outlet
+    outlet.reference(c)
     for k,y in [('AND',53.8),('OR',62.9)]:
         cap='C'+k
         t(V,[k+':14',(13.9,y+.775),cap,(15.85,y)],.37)
