@@ -23,3 +23,14 @@ The [sensing calculation](measurement.py) is separate. With synthetic offset, no
 In the [RTL sweep](evidence/compensate.csv) the voltage correction was computed directly in the simulated digital design. The P table is the rounded sector-center interpolation above. H uses 1051 + 35 sin²(3θ) as a sensitivity test. The trial includes 48 angles at each of three inductances. Of 576 nonzero observations per profile, P met the mean criterion in 576, H in 574. The two H misses were roughly −39.45 and −39.68 mA against −50 mA. The worst sample magnitudes were 7.43 mA for P and 186.42 mA for H. All currents in these summaries are sampled at the control epoch. They do not bound the maxima between samples.
 
 **Leave correction disabled in the reference build.** The test uses a stationary shaft, ideal timing and a narrow range of command magnitudes. Voltage correction depends on actual current direction. Validate at speed, across bus voltage and switching delay, under reversal, with noise and load backdrive, before drawing conclusions about real behavior. The 30 ms and 400 ms trials retain the standard controller with zero added correction.
+
+## Between control samples
+
+The [full-cycle run](evidence/intersample.csv) on the restart-fixed logic monitors every one of the 1,800 winding updates per period. Each of 1,728 rows covers 160 periods after discarding the first 40 of that request. The original ten columns match the archived experimental correction study exactly. The added average, RMS and maximum use all 288,000 updates per row. Phase peak is the largest absolute current in any of the three windings. The rotor stays locked and the ideal diode model still omits switching transients.
+
+| Profile | Request magnitude | Epoch mean within 20% | Full-cycle mean within 20% | Highest epoch magnitude | Highest full-cycle magnitude |
+|---|---|---|---|---|---|
+| P | 5 mA | 576/576 | 576/576 | 7.43 mA | 7.90 mA |
+| H | 50 mA | 574/576 | 576/576 | 186.42 mA | 248.66 mA |
+
+[Worst H row](evidence/ripple.json) occurred at 80% inductance and 90 electrical degrees. Its q current averaged 50.30 mA with 71.39 mA RMS. The average alone conceals heating and ripple. These peaks exclude the initial 40 periods, do not bound real hardware and cannot establish contact force. Retain the original sampled acceptance score and keep correction experimental. Investigate minimum pulse voltage and motor inductance before tuning solely to the average.

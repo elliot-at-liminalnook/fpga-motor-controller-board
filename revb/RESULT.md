@@ -2,7 +2,7 @@
 
 [Power and protection](RECOVERY.md) · December 13 follow-up covers switching in both directions, independent shutdown and loaded joints during power loss. All physical gates remain open.
 
-**Keep the precision controller. Keep the heavy controller on the bench in simulation.** The finger-scale model can make a small change quickly with a correction for switch timing. The heavy model has larger ripple. Even where its average is close, a brief peak can be almost four times the command. Treat both as engineering candidates. **No board is cleared for fabrication or powered operation.**
+**Keep the precision controller. Keep the heavy controller on the bench in simulation.** The finger-scale model can make a small change quickly with a correction for switch timing. The heavy model has larger ripple. Even where its average is close, a [between-sample peak](CONTROL.md#between-control-samples) can be almost five times the command. Treat both as engineering candidates. **No board is cleared for fabrication or powered operation.**
 
 The owner authorized implementation on December 12. The architecture was frozen at 3965f40 and the first implementation candidate at 9c5704b. Revision 59c5ca1 adds the hardware event recorder. [Rebuild instructions](README.md) and [assumptions](profiles.json) accompany the results. All numbers below come from calculations, simulation or design-tool reports. The only physical specifications used are published component and product data.
 

@@ -13,6 +13,20 @@ double phase[2][3]{},bus,res,ind,span,alpha;
 int blank=0;
 double theta=0;
 double iq(int a){return (phase[a][1]-phase[a][2])/sqrt(3.0)*cos(theta)-phase[a][0]*sin(theta);}
+#ifdef INTERSAMPLE
+struct Window {
+  unsigned count=0;
+  double sum=0, squares=0, maximum=0, phase_peak=0;
+  void observe(int a){
+    double q=iq(a);
+    ++count;sum+=q;squares+=q*q;
+    maximum=std::max(maximum,std::abs(q));
+    for(double x:phase[a])phase_peak=std::max(phase_peak,std::abs(x));
+  }
+};
+Window cycle_stats[2];
+bool capture=false;
+#endif
 void tick(){
   m.clk=0;m.eval();m.clk=1;m.eval();
   for(int i=0;i<2;i++){
@@ -44,6 +58,9 @@ void tick(){
       phase[i][k]+=alpha*((u[k]-mean)/res-phase[i][k]);
       assert(std::isfinite(phase[i][k]));
     }
+#ifdef INTERSAMPLE
+    if(capture)cycle_stats[i].observe(i);
+#endif
     assert(std::abs(phase[i][0]+phase[i][1]+phase[i][2])<1e-8);
   }
 }
@@ -100,7 +117,13 @@ int main(int argc,char **argv){
 #endif
     double sum[2]={},ss[2]={},peak[2]={};
     int samples=0;
+#ifdef INTERSAMPLE
+    cycle_stats[0]=cycle_stats[1]=Window{};
+#endif
     for(int j=0;j<stop;j++){
+#ifdef INTERSAMPLE
+      capture=j>=skip;
+#endif
       // Submit the next set 24 clocks ahead of the sample epoch.
       for(int k=0;k<1776;k++)tick();
       frame(ref);
@@ -121,7 +144,13 @@ int main(int argc,char **argv){
       if(argc==6)std::cout<<argv[5]<<",";
       std::cout<<argv[3]<<","<<argv[4]<<",";
 #endif
-      std::cout<<(heavy?"H":"P")<<","<<blank<<","<<a<<","<<(a?-ref:ref)<<","<<mean<<","<<sd<<","<<peak[a]<<"\n";
+      std::cout<<(heavy?"H":"P")<<","<<blank<<","<<a<<","<<(a?-ref:ref)<<","<<mean<<","<<sd<<","<<peak[a];
+#ifdef INTERSAMPLE
+      const auto &w=cycle_stats[a];
+      assert(w.count==1800u*samples && w.maximum>=peak[a]);
+      std::cout<<","<<w.sum/w.count<<","<<std::sqrt(w.squares/w.count)<<","<<w.maximum<<","<<w.phase_peak;
+#endif
+      std::cout<<"\n";
     }
   }
 }

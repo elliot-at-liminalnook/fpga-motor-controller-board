@@ -88,3 +88,14 @@ Initial unbanked RAM synthesis produced width warnings. The four explicit banks 
 ## Local review copy
 
 The local package is for engineering review only. Open board/rev-b/out/Handbook.html after extracting. The ZIP contains the tracked source snapshot, held historical references, recorded study results, generated review pages, coupon schematic and local regression logs. Vendor PDFs, a Git history, tool installations and the separate Revision A archive are excluded. The hardware files under A retain all original holds. To recreate the package use a clean committed checkout on the original workstation with the archived regression logs, rebuild the handbook and coupon, and run `python3 -B revb/package.py`. The script hashes each entry and verifies the contents of the completed ZIP against the input bytes.
+
+## Current between samples
+
+Use the same tool environment as the logic checks. The first ten columns must reproduce the old correction results before the added statistics are accepted.
+
+```sh
+bash revb/hardware.sh intersample
+python3 -B revb/ripple.py board/rev-b/out/logic/intersample.csv > board/rev-b/out/ripple.json
+cmp board/rev-b/out/ripple.json revb/evidence/ripple.json
+cmp board/rev-b/out/logic/intersample.csv revb/evidence/intersample.csv
+```

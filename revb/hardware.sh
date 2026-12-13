@@ -21,6 +21,14 @@ test)
     verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GHEAVY=$h --Mdir "obj$h" "${files[@]}" "$here/rtl/bench.cpp"
     "./obj$h/Vpair"
   done ;;
+intersample)
+  echo 'L_ratio,ff,angle,profile,midrail,axis,command_A,mean_A,sd_A,peak_A,cycle_mean_A,cycle_rms_A,cycle_peak_A,phase_peak_A' >intersample.csv
+  for h in 0 1;do
+    verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GCOMPENSATE=1 -CFLAGS "-DRTL_CHECK -DINTERSAMPLE" -GHEAVY=$h --Mdir "cycle$h" "${files[@]}" "$here/rtl/plant.cpp"
+    for ratio in 1 .8 1.2;do
+      for angle in $(seq 0 .25 11.75);do "./cycle$h/Vpair" "$h" 2 -2 "$angle" "$ratio" >>intersample.csv;done
+    done
+  done ;;
 compensate)
   echo 'L_ratio,ff,angle,profile,midrail,axis,command_A,mean_A,sd_A,peak_A' >compensate.csv
   for h in 0 1;do
