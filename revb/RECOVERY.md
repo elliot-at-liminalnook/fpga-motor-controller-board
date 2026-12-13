@@ -420,3 +420,7 @@ The 1.12 ns detected event with a 0.5 ns charge and 50 ns discharge time constan
 The [initial 78 comparisons](evidence/hold-initial.csv) missed the 0.18 ns duration tolerance by reporting up to 1.378 ns error. The [repeat](evidence/hold-refined.csv) pins integration points 0.1 ps on either side of each detector crossing and tightens relative tolerance to 10⁻⁵. The 40 and 20 ps maximum steps now agree with the analytical outcomes, with worst duration error 0.033 ns or less. The derivation adds the time for the peak voltage to decay to half scale only if the trip charged the memory above half.
 
 This illustrates a pulse-capture requirement. There is no evidence a physical detector sees such a short event. Switch, comparator and parasitic delays, threshold spread, power failure and independent implementation remain unresolved. No faster physical protection is credited.
+
+## Rejected group commands still consume clock time
+
+At 07dca8f a simulated group command failed at 1,000 µs because a receipt was missing. Both queues stopped, but the software clock could stay at zero. After a manual test the node accepted an arm timestamp of 1 µs. The [group barrier](epochs.py) now polls every known member before any validation can short-circuit. Cases with a missing receipt, an invalid member, one clock ahead of its peers and a stale packet reject rearming in the past. This fixes the local clock invariant. It cannot guarantee simultaneous motion if the last packet is lost on a real network.

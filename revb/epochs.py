@@ -2,7 +2,7 @@
 import numpy as np
 from cases import check
 from integration import ready,A,B,REST
-from control import packet,valid_time,valid_sample
+from control import packet,valid_sample,_Schedule
 
 def epochs(axes):
     rng=np.random.default_rng(75+axes)
@@ -21,7 +21,13 @@ def epochs(axes):
 
 def group(nodes,packets,receipt,confidence,t):
     # Host barrier in simulation. Losing the final message cannot be undone.
-    if (not nodes or not valid_time(t)
+    # A failed barrier is still a timed event for every participating node.
+    # Consume the timestamp before validating the other fields. Never let
+    # the first invalid clock short-circuit polling the remaining members.
+    if type(nodes) not in (tuple,list) or not nodes:return False
+    members=[n for n in nodes if isinstance(n,_Schedule)]
+    clocks=[n.poll(t) for n in members]
+    if (len(members)!=len(nodes) or not all(clocks)
         or any(type(x) not in (tuple,list) for x in (packets,receipt,confidence))
         or not len(nodes)==len(packets)==len(receipt)==len(confidence)
         or any(type(n.node) is not int or not 1<=n.node<=254 for n in nodes)
@@ -29,15 +35,34 @@ def group(nodes,packets,receipt,confidence,t):
         or any(not isinstance(b,(bytes,bytearray)) or len(b)!=64 for b in packets) or len({bytes(b[8:12]) for b in packets})!=1
         or not all(r is True for r in receipt)
         or not all(valid_sample(u) and 0<=u<=2.5 for u in confidence)):
-        for n in nodes:n.trip()
+        for n in members:n.trip()
         return False
     ok=[n.receive(b,t) for n,b in zip(nodes,packets,strict=True)]
     if not all(ok):
-        for n in nodes:n.trip()
+        for n in members:n.trip()
         return False
     return True
 
+def barrier_time():
+    for fault in ('missing','unknown','rollback','stale'):
+        nodes=[ready(),ready()]
+        nodes[1].node=8
+        frames=[packet(1,n.node,1,9,1500,[A,B]) for n in nodes]
+        if fault=='rollback':nodes[0].poll(1001)
+        if fault=='stale':frames[1]=packet(1,8,1,9,500,[A,B])
+        ok=group(nodes+[None] if fault=='unknown' else nodes,frames,
+                 [True,fault!='missing'],[0,0],1000)
+        check(not ok and all(n.latched and n.now>=1000 for n in nodes),'barrier clocks')
+        for n in nodes:
+            n.stop_test(True)
+            n.stop_test(False)
+            n.clear(False,True)
+            n.clear(True,True)
+            check(not n.arm(10,1,True) and n.latched,'rearm before barrier')
+    check(not group(None,[],[],[],1000),'absent group')
+
 def run():
+    barrier_time()
     for field,bad in [('receipt','missing'),('receipt',1),('confidence',False),
                       ('confidence',None),('confidence',float('nan')),('packet',None),
                       ('packet',[0]*64),('vector',None)]:
