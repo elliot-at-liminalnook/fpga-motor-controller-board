@@ -306,7 +306,7 @@ class Node(_Schedule):
             was_active=g.started is not None
             release,motion=g.update(s.request,a.enabled,healthy,s.torque_proven,
                                     s.applied,s.released,now_us=now,sample_us=s.stamp)
-            if was_active and not release:
+            if g.failed or (was_active and not release):
                 a.stop()
                 g.reset()
             elif not motion and (a.last or a.queue):

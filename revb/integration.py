@@ -93,6 +93,13 @@ def transfer_tests():
     n=ready(500,Node)
     n.tick(500,REST,support=(None,held(499)))
     check(not n.axes[1].enabled,'pre-arm proof')
+    for bad in (SupportSample(0,False,True,True,True),released(0),
+                SupportSample(0,False,True,False,None),SupportSample(0,False,True,False,False)):
+        n=ready(controller=Node)
+        for obs in (bad,held(100),SupportSample(200,True,True,False,True),released(300)):
+            n.tick(obs.stamp,REST,support=(None,obs))
+        check(not n.confirm_transfer(10,300) and n.axes[1].support and not n.axes[1].enabled
+              and n.axes[0].enabled,'fault before initial support proof')
     for bad in (None,held(1000),released(500),SupportSample(1000,True,True,True,True),
                 SupportSample(1000,True,False,True,False)):
         n=ready(controller=Node)

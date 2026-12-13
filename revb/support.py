@@ -2,6 +2,7 @@
 from math import isclose, degrees, radians, sqrt, isfinite
 from itertools import product
 from cases import H,check
+from control import valid_time
 
 def descent(speed,load,delay,brake,holding,capacity,inertia=H['inertia']):
     """All torques and inertia referred to the joint. No credit for powered torque."""
@@ -44,12 +45,13 @@ class Support:
         self.started=None
         self.engaged_proof=self.opened=False
         self.previous=True
+        self.failed=False
 
     def update(self,request,permitted,rail,torque_proven,applied,released,expired=False,
                *,now_us,sample_us):
         # Sample stamp covers a coherent acquisition including independent torque proof.
         # Receipt time alone cannot renew proof. All time values are local microseconds.
-        valid=(type(now_us) is int and type(sample_us) is int
+        valid=(valid_time(now_us) and valid_time(sample_us)
                and now_us>=self.now and 0<=sample_us<=now_us and self.sample<sample_us
                and now_us-sample_us<self.fresh_us)
         if type(now_us) is int:self.now=max(self.now,now_us)
@@ -59,10 +61,12 @@ class Support:
                  and now_us-self.started>=self.release_us)
         edge=request is True and self.previous is False
         self.previous=request
-        if (not valid or gap or timeout or not all(type(x) is bool for x in
+        self.failed=(not valid or gap or timeout or not all(type(x) is bool for x in
             (request,permitted,rail,torque_proven,applied,released,expired))
             or not permitted or not rail or not torque_proven or expired or (applied and released)
-            or (self.opened and not released)):
+            or (self.started is None and released) or (self.opened and not released)
+            or (self.started is not None and (not request or (released and sample_us<=self.started))))
+        if self.failed:
             self.started=None
             self.engaged_proof=False
         elif not request:
@@ -71,8 +75,6 @@ class Support:
         elif edge and self.engaged_proof and applied:
             self.started=now_us
             self.engaged_proof=False
-        if self.started is not None and released and sample_us<=self.started:
-            self.started=None
         self.opened=self.started is not None and released and not applied
         return self.started is not None,self.opened
 
