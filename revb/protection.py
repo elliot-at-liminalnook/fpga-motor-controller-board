@@ -14,6 +14,10 @@ class Permission:
     previous_manual:bool=True
     previous_arm:bool=True
     def step(self,stop=False,rail=True,trip=False,heartbeat=True,manual=False,arm=False,disarmed=True):
+        if any(type(v) is not bool for v in (stop,rail,trip,heartbeat,manual,arm,disarmed)):
+            self.locked=self.previous_manual=self.previous_arm=True
+            self.proved=self.ready=self.enabled=False
+            return False
         clear_edge=manual and not self.previous_manual
         arm_edge=arm and not self.previous_arm
         self.previous_manual,self.previous_arm=manual,arm
@@ -77,6 +81,9 @@ def run():
             check(not s.step(**{flag:fault},manual=manual,arm=arm),'veto')
             check(not s.step() and not s.step(arm=True),'automatic restart')
             cases+=1
+    for field in ('stop','rail','trip','heartbeat','manual','arm','disarmed'):
+        malformed=Permission(locked=False,enabled=True)
+        check(not malformed.step(**{field:None}) and malformed.locked,'invalid safety input')
     early=Permission()
     early.step(stop=True)
     early.step(manual=True)

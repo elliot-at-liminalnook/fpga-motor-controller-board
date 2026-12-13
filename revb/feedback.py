@@ -3,13 +3,13 @@ from math import isfinite
 from zlib import crc32
 from struct import pack,unpack
 from cases import check
-from control import delta
+from control import delta,valid_sample,valid_time
 
 def differential(bit):
     return (1,-1) if bit else (-1,1)
 
 def receive(pair):
-    if not isinstance(pair,(tuple,list)) or len(pair)!=2:raise ValueError('line')
+    if not isinstance(pair,(tuple,list)) or len(pair)!=2 or not all(map(valid_sample,pair)):raise ValueError('line')
     diff=pair[0]-pair[1]
     if not isfinite(diff) or abs(diff)<.2:raise ValueError('line')
     return int(diff>0)
@@ -40,7 +40,10 @@ class Encoder:
 
     def verify(self,frame,now,velocity):
         if self.error:return False
-        if len(frame)!=10 or crc32(frame[:6])!=int.from_bytes(frame[6:],'little'):
+        if not valid_time(now) or not valid_sample(velocity):
+            self.error="invalid reference input"
+            return False
+        if not isinstance(frame,(bytes,bytearray)) or len(frame)!=10 or crc32(frame[:6])!=int.from_bytes(frame[6:],'little'):
             self.error='CRC'
             return False
         stamp,code=unpack('<IH',frame[:6])
@@ -82,11 +85,11 @@ def run():
         check(e.error,bad)
         tests.append((bad,j,e.error))
     check(Encoder(4096).verify(absolute(0,0),0,0),'stationary')
-    for invalid in (float('nan'),float('inf'),-float('inf'),1e308):
+    for invalid in (None,True,10**500,float('nan'),float('inf'),-float('inf'),1e308):
         e=Encoder(4096)
         check(not e.verify(absolute(0,32768),100,invalid),'nonfinite estimate')
         check(not e.verify(absolute(1,0),1,0),'fault latches')
-    for line in ((),(1,), (float('nan'),1),(1,float('inf')),(-1e308,1e308)):
+    for line in ((),(1,),(None,1),(True,1), (float('nan'),1),(1,float('inf')),(-1e308,1e308)):
         e=Encoder(4096)
         e.edge(line,differential(0),differential(0))
         check(e.error=='line','invalid line')

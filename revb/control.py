@@ -12,6 +12,13 @@ HEADER=struct.Struct('<BBBBHHI')
 SLOT=struct.Struct('<iiiIIHH')
 STATE=struct.Struct('<iiiiHHI')
 
+def valid_time(t):
+    return type(t) is int and 0<=t<1<<64
+
+def valid_sample(x):
+    return ((type(x) is float and isfinite(x)) or
+            (type(x) is int and -(1<<63)<=x<1<<63))
+
 def delta(a,b,n=32):
     h=1<<(n-1)
     return (a-b+h)%(2*h)-h
@@ -99,7 +106,7 @@ class Axis:
 
     def tick(self,now,pos,vel):
         if not self.enabled: return 0.
-        if now>=self.deadline or not (isfinite(pos) and isfinite(vel)):
+        if now>=self.deadline or not (valid_sample(pos) and valid_sample(vel)):
             self.stop()
             return 0.
         if self.queue and self.queue[0].time<now:
@@ -116,6 +123,9 @@ class Axis:
             cmd=[a+f*(b-a) for a,b in zip(cmd,upcoming.values)]
         x,v,t,k,d=cmd[:5]
         a=(t+k*(x*1e-6-pos)+d*(v*1e-6-vel))*1e-6/kt(self.p)
+        if not isfinite(a):
+            self.stop()
+            return 0.
         lim=self.p['continuous']
         return min(lim,max(-lim,a))
 
@@ -140,13 +150,16 @@ class Node:
         for axis in self.axes: axis.stop()
 
     def stop_test(self,asserted):
+        if type(asserted) is not bool:
+            self.trip()
+            return
         if asserted:
             self.trip()
             self.proof=True
         self.stop_active=asserted
 
     def clear(self,manual,healthy):
-        if not healthy:
+        if healthy is not True or type(manual) is not bool:
             self.trip()
             return
         if self.stop_active or not self.latched or not self.proof:return
@@ -156,11 +169,11 @@ class Node:
             self.proof=False
 
     def arm(self,session,now,verified):
-        if not verified:
+        if verified is not True or not valid_time(now) or now<self.now:
             self.trip()
             return False
-        if (self.latched or self.session or not 0<session<65536
-            or session in self.used or now<self.now):return False
+        if (self.latched or self.session or type(session) is not int or not 0<session<65536
+            or session in self.used):return False
         self.used.add(session)
         self.session=session
         self.seq=None
@@ -174,11 +187,11 @@ class Node:
         return True
 
     def receive(self,b,now):
-        if now<self.now:
+        if not valid_time(now) or now<self.now:
             self.trip()
             return False
         self.now=now
-        if len(b)!=64 or crc32(b[:12]+b[16:])!=int.from_bytes(b[12:16],'little'):return False
+        if not isinstance(b,(bytes,bytearray)) or len(b)!=64 or crc32(b[:12]+b[16:])!=int.from_bytes(b[12:16],'little'):return False
         version,kind,node,mask,seq,session,t=HEADER.unpack_from(b)
         when=now+delta(t,now)
         if ((version,kind,node)!=(1,1,self.node) or not 0<mask<4 or not self.session
@@ -199,8 +212,15 @@ class Node:
         return True
 
     def tick(self,now,feedback,healthy=True):
-        if now<self.now or not healthy or len(feedback)!=2:
+        if (not valid_time(now) or now<self.now or healthy is not True
+            or not isinstance(feedback,(tuple,list)) or len(feedback)!=2):
             self.trip()
             return [0.,0.]
         self.now=now
-        return [a.tick(now,*v) for a,v in zip(self.axes,feedback)]
+        result=[]
+        for a,v in zip(self.axes,feedback,strict=True):
+            if not isinstance(v,(tuple,list)) or len(v)!=2:
+                a.stop()
+                result.append(0.)
+            else:result.append(a.tick(now,*v))
+        return result

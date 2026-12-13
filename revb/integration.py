@@ -31,7 +31,32 @@ def reject(fn):
     except ValueError:return
     raise AssertionError('invalid accepted')
 
+def invalid_inputs():
+    cmd=packet(1,7,1,9,500,[A,B])
+    for bad in (float('nan'),float('inf'),False,-1,1<<64,0.5,None):
+        n=ready()
+        check(n.receive(cmd,0) and all(n.tick(500,REST)),'active fixture')
+        check(not any(n.tick(bad,REST)) and n.latched,'invalid motion clock')
+        n=ready()
+        check(not n.receive(cmd,bad) and n.latched,'invalid arrival clock')
+    for bad in (None,(0,),(True,0),(1e308,-1e308),(10**500,0)):
+        n=ready()
+        check(n.receive(cmd,0),'command')
+        result=n.tick(500,[bad,REST[1]])
+        check(result[0]==0 and result[1]>0 and n.axes[0].faulted,'isolate bad sample')
+        slots=decode(snapshot(n,500,1,[bad,REST[1]],result))[-1]
+        check(slots[0][-1]==82 and slots[1][-1]==17,'isolated diagnostic')
+    n=Node((P,H))
+    n.stop_test(True)
+    n.stop_test(None)
+    n.clear(False,True)
+    n.clear(True,True)
+    check(not n.arm(9,0,True),'missing stop state')
+    n=ready()
+    check(not any(n.tick(1,REST,'false')) and n.latched,'invalid shared health')
+
 def run():
+    invalid_inputs()
     n=ready()
     n.stop_test(True)
     n.stop_test(False)

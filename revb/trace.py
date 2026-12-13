@@ -3,7 +3,7 @@ from collections import deque
 from struct import Struct
 from math import isfinite
 from zlib import crc32
-from control import packet
+from control import packet,valid_sample
 
 RECORD=Struct('<Qiiiiii')
 
@@ -39,9 +39,10 @@ def recover(chunks,length):
 
 def snapshot(node,t,seq,feedback,iq,gap=False):
     slots=[]
-    for a,(x,v),i in zip(node.axes,feedback,iq,strict=True):
+    for a,pair,i in zip(node.axes,feedback,iq,strict=True):
+        x,v=pair if isinstance(pair,(tuple,list)) and len(pair)==2 else (None,None)
         # Keep diagnostics available even when the sample itself caused the trip.
-        scaled=[z*1e6 for z in (x,v,i)]
+        scaled=[z*1e6 if valid_sample(z) else float("nan") for z in (x,v,i)]
         values=[round(z) if isfinite(z) else None for z in scaled]
         invalid=any(z is None or not -(1<<31)<=z<(1<<31) for z in values)
         X,V,I=(0,0,0) if invalid else values
