@@ -20,6 +20,12 @@ Extension of [the original register](../datasheet-log.md) for the B hardware. Th
 
 Use the low-input check in [buck.py](buck.py) for both supplies. [TI LM5013](https://www.ti.com/lit/ds/symlink/lm5013.pdf) SNVSCB3 pp11–12, 20 and [TI LM5164](https://www.ti.com/lit/ds/symlink/lm5164.pdf) SNVSAU4D pp10–11, 19 use the 20 mV design target and the 12 mV low-line minimum. The layout follows the current loop discussion on LM5013 pp23–24. LM5164 came from the original cache, SHA-256 `cce03619fbe13951eea47458cd45e140361637d8fef32ae143b82b16d597e32d`.
 
+## Network layout
+
+- [DP83825I](https://www.ti.com/lit/ds/symlink/dp83825i.pdf) SNLS638C pp83–89 covers controlled impedance, trace length, return continuity, shield and termination. The 25 MHz clock is on the board. The device supplies the 50 MHz interface clock. Verify the reset and power sequence on pp85–86 and the actual module interface timing.
+- [Steer, Microstrip Transmission Lines §4.4.1](https://eng.libretexts.org/Bookshelves/Electrical_Engineering/Electronics/Fundamentals_of_Microwave_and_RF_Design_%28Steer%29/04%3A_Planar_Transmission_Lines/4.04%3A_Microstrip_Transmission_Lines), equation 4, gives impedance from the two capacitances. [TI differential transmission lines](https://www.ti.com/lit/ug/snla187/snla187.pdf#page=39) pp39–40 describes the relationship between the two odd-mode impedances and differential impedance.
+- Sipeed 52300 dimension drawing, top view, and baseboard footprint file from the shared cache define the module opening and mounting axes. See [the manufacturer's pin and center comparison](../dual/compare_module.py). The CAD footprint for the Hirose DF40C-60DS-0.4V(51) uses DF40 page 8. Socket tolerances and contact reliability remain open.
+
 ## TI downloads
 
 These are reference documents only. The register includes candidates examined and rejected. See the generated connection log for actual usage. Downloads on 2026-12-13 from TI over HTTPS. Hashes identify the local copies. They are not maker signatures.

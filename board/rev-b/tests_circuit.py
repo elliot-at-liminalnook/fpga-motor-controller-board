@@ -37,6 +37,9 @@ class CircuitChecks(unittest.TestCase):
         self.assertEqual(len(assignments),64)
         self.assertEqual(assignments['J1',51],'CLK50')
         self.assertEqual(module.io['J1',51][0],'C11')
+        self.assertEqual([assignments['J1',i] for i in (33,35,37,39,41,43,47,49,51)],
+                         ['MDC_SRC','RX_D1','RX_D0','CRS_DV','RX_ER','TX_D0_SRC',
+                          'TX_D1_SRC','TX_EN_SRC','CLK50'])
         for n in (3,5,13,15,17):
             self.assertIsNone(c.parts['SOM.J2'].net(n))
         for n,name in [(21,'TCK'),(23,'TMS'),(25,'TDO'),(27,'TDI')]:

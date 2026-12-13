@@ -38,10 +38,13 @@ def assignment():
             [a+'_ENC_'+z for z in 'ABZD']+[a+'_SSI']+extra)
     put('J2',[7,9,11],safe[:3])
     put('J1',[19,21,23],safe[3:])
-    put('J1',[30,32,33,34,35,36,37,38,39,40,41,42,43,44,46,47,48,49,51,52,53,54,55,56,57,58],
-        ['A_ADC_N','B_ADC_N','B_MON_IN','CAL_N','CAN_TX','CAN_RX']+
-        sense+['SCAN_LOAD_SRC','SCAN_IN','RX_ER','TX_EN_SRC','CLK50','TX_D0_SRC','TX_D1_SRC',
-               'RX_D0','RX_D1','CRS_DV','MDIO','MDC_SRC'])
+    # Leave the RMII data, control and clock pins in PHY order on the
+    # north row of J1. CLK50 stays on the clock-capable C11 input.
+    put('J1',[33,35,37,39,41,43,47,49,51],['MDC_SRC','RX_D1','RX_D0','CRS_DV','RX_ER',
+                                          'TX_D0_SRC','TX_D1_SRC','TX_EN_SRC','CLK50'])
+    put('J1',[38,40,42,44,46,48,52,54],sense)
+    put('J1',[30,32,34,36,53,55,56,57,58],
+        ['A_ADC_N','B_ADC_N','CAL_N','CAN_RX','SCAN_IN','B_MON_IN','SCAN_LOAD_SRC','MDIO','CAN_TX'])
     assert len(set(pins.values()))==len(pins)==64
     eligible={k for k,(_,_,ext) in io.items() if not any(w in ext for w in m['SECOND_JOBS_KEPT_CLEAR'])}
     assert pins.keys()==eligible,(pins.keys()^eligible)

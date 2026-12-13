@@ -83,13 +83,13 @@ def module(c):
     p=c.part
     p('J2',0,-SOCKET_HALF)
     p('J1',0,SOCKET_HALF)
-    p('B23',-5.55,-10.5)
+    p('B23',-6.35,-10.5)
     p('B5',5.55,-10.5,180)
     p('B5B',6.5,-13.3,180)
     p('B3',1.8,-10.5,180)
-    p('B01',-2.5,10.5)
-    p('B67',1.2,10.5,180)
-    p('BB',5.3,10.85,180)
+    p('B01',-4.05,11.65)
+    p('B67',-7.6,11.65,180)
+    p('BB',-5.95,14.2,180)
     c.l.holes([c.coord(i*HALF_SPAN,j*SOCKET_HALF) for i in [-1,1] for j in [-1,1]],small=True)
 
 
@@ -98,11 +98,11 @@ def interface(c):
     p('BUF',172.25,120.75,180)
     p('CU',169.35,125.6)
     for j,tag in enumerate(safe):
-        p('DN'+tag,179,113+2.05*j)
+        p('DN'+tag,178.5,113+2.05*j)
     for j,tag in enumerate(['UPREADY','DNREADY','UPDONE','DNDONE']):
         p(tag,165.7,116+2*j)
     for j,tag in enumerate(sense):
-        p(tag,186+j*2.35,136.5,90)
+        p(tag,190+j*1.65,137.25,90)
     for j,tag in enumerate(['SC','SL','SLP','SER']):
         p(tag,170+3.8*j,131)
     for j,tag in enumerate(commands):

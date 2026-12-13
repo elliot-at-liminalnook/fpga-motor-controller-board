@@ -295,7 +295,8 @@ def distribution(b):
                   (58.65,166.4),(61.35,166.4),(61.35,168),(55.85,168),
                   (55.85,156.06),(47.75,156.06),(47.75,154.30),
                   (52.45,154.3),(55.85,150.9)],5,.22)
-    b.zone(F,MID,rect(72,148,90,161),5,.22)
+    b.zone(F,MID,[(72,145),(159,145),(168,136),(168,76.65),(267,76.65),
+                  (267,165.35),(72,165.35)],5,.22)
     # Output row to the west brake and to the lower brake. The bottom
     # routing plane is adjacent to unbroken GND along both sides of entry.
     b.zone(S,BOT,rect(47.95,67.35,55.82,69.1),5,.22)

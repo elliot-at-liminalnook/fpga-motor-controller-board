@@ -115,3 +115,45 @@ python3 -B solder.py board
 
 The [standalone check](supply_trial.py) terminates the three status lines that go to the shared controls. KiCad reports no open connection or design-rule violation in that fixture. The integrated power stage leaves these three and 72 motor signals for the controller. The [hole check](solder.py) also checks vias on the same net as the pad. It requires a nominal 0.15 mm from each via hole to an exposed surface-mount land, including a 0.025 mm opening allowance. Confirm actual registration with the board process.
 
+
+## Ethernet data and clock stay on one layer
+
+Moving the sensor chips and [changing the FPGA pin order](module.py) let the fast Ethernet signals cross the board without a via. The 50 MHz clock remains on pin 51 of J1, ball C11. Use the new `module-pins.csv`. The location file describes connections only. Firmware, external timing and power-up straps still require verification.
+
+The [socket wiring](sockets.py) leaves the area under the module clear. It uses a 22.86 × 17.78 mm outline, 13.97 mm between connectors and four 1.7 mm holes. The [port regressions](tests_ports.py) include a resistor planted under the module. Confirm connector heights, mounting tolerances and access mechanically.
+
+| Trace group | Paths | Length between pad centers | Vias |
+| --- | ---: | ---: | ---: |
+| Network chip to jack, transmit | 2 | 23.854 mm | 0 |
+| Network chip to jack, receive | 2 | 25.710 mm | 0 |
+| FPGA transmit to network chip | 3 | 63.450 mm | 0 |
+| Receive and 50 MHz clock to FPGA | 5 | 65.617 mm | 0 |
+
+The [trace check](signal_audit.py) reads the saved board. It adds the terminal spacing once for each series resistor. It requires less than 0.01 mm difference within each group for this artwork. It also checks the center and both edges against the nearest ground plane at 0.05 mm intervals, except within 1.4 mm of the jack's signal holes. This caught a gap under the management clock. Moving the adjacent data via cleared it. This geometric check does not model component delay or crosstalk.
+
+### Verify the layer stack before ordering
+
+The [network chip guidelines](datasheet-log.md#network-layout) call for 50 Ω signal lines and 100 Ω differential pairs. A 0.16 mm trace gives 49.82 Ω in the nominal cross section. Two 0.15 mm traces with a 0.45 mm edge gap give 99.97 Ω together. The gap changes locally at pins, protection devices and length adjustments. Verify those transitions and confirm impedance against the actual process.
+
+[The electrostatic model](microstrip.py) puts 35 µm copper on a 100 µm dielectric with relative permittivity 4.3. It assumes a conformal 10 µm mask with relative permittivity 3.6. It solves the field with and without dielectrics. The pair uses a zero-voltage plane midway between oppositely driven lines. The hand test uses two 50 µm dielectric layers between 1 mm wide parallel plates. For relative permittivities 4.3 and 1, the series capacitance is 143.67 pF per metre. The script requires agreement within one part per billion in this uniform field.
+
+| Smallest cell | Single line | Differential pair |
+| ---: | ---: | ---: |
+| 5 µm | 49.63 Ω | 99.57 Ω |
+| 2.5 µm | 49.76 Ω | 99.86 Ω |
+| 1.25 µm | 49.82 Ω | 99.97 Ω |
+
+Halving the final cell size must change the estimate by less than 0.5%. Doubling the boundary distance must change it by less than 0.3%. Varying trace width and insulation thickness by ±10 µm, copper by ±5 µm and dielectric constant by ±0.2 together gave 44.20 to 55.66 Ω and 88.83 to 111.54 Ω. These are sensitivity cases, not production tolerances.
+
+### The external CAN bus has its own return
+
+The [CAN connections](cable.py) keep cable power separate from the rest of the board. Only the upper data line changes layers on the short link between the two ports. The 120 Ω end resistor is normally omitted. The cable-side copper and the [Ethernet shield island](ethernet.py) are distinct. No safety isolation rating is claimed.
+
+```sh
+python3 -B tests_ports.py
+python3 -B microstrip.py
+python3 -B port_trial.py 6
+python3 -B layout.py --stage network --fill
+python3 -B signal_audit.py board --step .05
+```
+

@@ -8,15 +8,22 @@ def fields(c,n,x,y,dx,dy,count,size=.6,drill=.3):
         c.via(n,x+i*dx,y+i*dy,size,drill)
 
 
+def with_cable_gap(x0,y0,x1,y1):
+    """Excise the CAN island on every reference plane before filling."""
+    return [(x0,y0),(x1,y0),(x1,134.55),(276.45,134.55),
+            (276.45,166.65),(x1,166.65),(x1,y1),(x0,y1)]
+
+
 def main_planes(b,partial):
-    b.zone(G,[G1,G4],rect(0,0,b.w,b.h),priority=1,clearance=.2)
+    ground=rect(0,0,b.w,b.h) if partial else with_cable_gap(0,0,b.w,b.h)
+    b.zone(G,[G1,G4],ground,priority=1,clearance=.2)
     if partial:
         b.zone(P,P2,rect(0,0,b.w,71.85),priority=1,clearance=.42)
         b.zone(V,P2,rect(0,72.5,b.w,b.h),priority=1,clearance=.2)
     else:
         b.zone(P,P2,[(0,0),(b.w,0),(b.w,71.85),(54,71.85),(54,b.h-71.85),
                      (b.w,b.h-71.85),(b.w,b.h),(0,b.h)],priority=1,clearance=.42)
-        b.zone(V,P2,rect(55,72.5,b.w,b.h-72.5),priority=1,clearance=.20)
+        b.zone(V,P2,with_cable_gap(55,72.5,b.w,b.h-72.5),priority=1,clearance=.20)
     # One unbroken polygon per row. KiCad reports an intersection where
     # separate same-priority zones share even a single boundary segment.
     repeats=1 if partial else 3
