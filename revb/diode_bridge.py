@@ -73,7 +73,10 @@ def compare(*paths):
             w.writerow([*key,'missing',*['']*14])
             continue
         if key[4]=='0':
-            rows.extend(x for x in refs if (x['gate'],x['amps'],x['nH'],x['return'])==key[:4])
+            matched=[x for x in refs if (x['gate'],x['amps'],x['nH'],x['return'])==key[:4]]
+            check(len(matched)==3 and {(x['method'],x['step']) for x in matched}
+                  =={('trap','0.2'),('trap','0.1'),('gear','0.1')},'baseline methods')
+            rows.extend(matched)
         def values(k):
             a=[float(x[k]) for x in rows if k in x]
             check(all(map(isfinite,a)),k)

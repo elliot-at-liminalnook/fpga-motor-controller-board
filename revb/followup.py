@@ -4,7 +4,7 @@ from io import StringIO
 import csv,json
 from cases import ROOT,check
 import pack_grants
-import settling
+import settling,diode_storage
 import shared_dump
 import thermal_loss
 import transfer,source_study,source_trip,manual_veto,short_veto
@@ -31,6 +31,15 @@ def run():
     compare("transfer.csv",transfer.sweep)
     compare("grants.csv",pack_grants.run)
     compare("settling.csv",settling.run)
+    targets=[(.5,220,44),(.5,440,88),(1.,410,40),(1.,820,80)]
+    for r,(s,q,t) in zip(rows('storage.csv'),targets,strict=True):
+        tau=diode_storage.fit(s,q)
+        x=diode_storage.crossing(s,tau)
+        check(tuple(map(float,list(r.values())[:3]))==(s,q,t)
+              and abs(float(r['tau_ns'])-tau)<1e-8 and abs(float(r['analytic_ns'])-x)<1e-8
+              and abs(float(r['simulated_nC'])-q)<.01*q and 0<=float(r['delta_nC'])<.005*q
+              and abs(float(r['zero_V_ns'])-x)<.11 and abs(float(r['reverse_A'])-s*x)<.11,
+              'diode calibration')
     compare("dump.csv",shared_dump.run)
     compare("heat-loss.csv",thermal_loss.run)
     compare('source-all.csv',source_study.compare,E/'source.csv',E/'source-dc.csv',E/'source-ramp.csv')
@@ -137,8 +146,10 @@ def run():
     check(loaded['calibrated_routes']>=10 and loaded['achieved_MHz']>=43.2
           and len(loaded['multiplier_ns'])==2 and all(0<x*43.2<1000 for x in loaded['multiplier_ns'])
           and loaded['utilization']['IOB']['used']==43,'support timing')
-    for build,axes in [('default','PH'),('correction','PH'),('wide','H'),('combined','H')]:
-        data=json.loads((E/f'proof-{build}.json').read_text())
+    for build,axes in [('proof-default','PH'),('proof-correction','PH'),('proof-wide','H'),
+                       ('proof-combined','H'),('handoff-default','PH'),('handoff-wide','H'),
+                       ('handoff-combined','H')]:
+        data=json.loads((E/f'{build}.json').read_text())
         check(set(data)==set(axes),build+' stop inputs')
         for f in data.values():
             paths=f['multiplier_ns']

@@ -225,13 +225,17 @@ python3 -B revb/wide_review.py "$OUT/wide-placement"
 python3 -B revb/timing.py "$OUT/wide-placement" --wide
 export OUT="$PWD/board/rev-b/out/narrow-compensated"
 COMPENSATE=1 bash revb/hardware.sh route
-python3 -B revb/timing.py "$OUT" --wide
+# Keep the original seed 2 failures in both review tables.
 bash revb/wide_routes.sh --precision
 python3 -B revb/wide_review.py "$OUT" --precision
+mkdir -p "$OUT/wide-placement"
+cp "$OUT"/{pair1.json,timing1.json,route1.log,placed1.json} "$OUT/wide-placement/"
+bash revb/wide_routes.sh
+python3 -B revb/wide_review.py "$OUT/wide-placement"
 unset OUT
 ```
 
-The --wide timing option checks the H index only, including in a narrow build. The default checks both. The compensated P seed 2 calibration in the narrow build failed at 49454c9 and passed with separate stop inputs. The followup.py command near the start of this file recomputes summary tables from stored engineering results, reruns the startup and converter models, and checks negative controls. It cannot replace the solver and FPGA rebuilds.
+The --wide timing option checks the H index only, including in a narrow build. The default checks both. The compensated P seed 2 calibration in the narrow build failed at 49454c9 and passed at 75977f3 with separate stop inputs. At ef9f33e both compensated nominal-range placements at seed 2 failed calibration. The H directory name selects an index here and does not change the synthesized input range. The followup.py command near the start of this file recomputes summary tables from stored engineering results, reruns the startup and converter models, and checks negative controls. It cannot replace the solver and FPGA rebuilds.
 
 ## Supply loss during braking
 
@@ -286,3 +290,16 @@ The last flag selects the H report index. This fixture uses the ordinary current
 `python3 -B revb/shared_dump.py` regenerates the [shared brake sizing table](evidence/dump.csv). Columns paths and band_paths include one redundant path. The local cost fraction excludes added wiring and control and may be negative.
 
 `python3 -B revb/thermal_loss.py` regenerates the switching-to-thermal sensitivity, checks the steady-state inverse and tests rejection of malformed thermal data. The original coefficient remains the default for thermal_policy.py.
+
+## Stored charge
+
+Run the [isolated comparison](STORAGE.md) before the new bridge trials. Keep the old no-storage baseline for comparison.
+
+```sh
+d=board/rev-b/out/diode
+mkdir -p "$d"
+python3 -B revb/diode_storage.py >"$d/storage.csv"
+cmp "$d/storage.csv" revb/evidence/storage.csv
+python3 -B revb/diode_bridge.py "$d/diode.csv"
+python3 -B revb/diode_bridge.py --compare "$d/diode.csv" >"$d/diode-summary.csv"
+```
