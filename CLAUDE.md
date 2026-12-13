@@ -7,8 +7,8 @@ Engineering conservatism must be traceable to a requirement, physical constraint
 Revision B is the current architectural proposal. Read [AGENTS.md](AGENTS.md),
 [status](STATUS.md) and [requirements](REQUIREMENTS.md) first. The root
 product documents govern. Prioritize useful precise robotics interaction
-over maximum speed. Preserve A as a held reference. Do not start full B
-implementation before owner review. No purchases, external distribution,
+over maximum speed. Preserve A as a held reference. The owner authorized autonomous B
+engineering implementation under REV-B-PLAN.md. No purchases, external distribution,
 fabrication, programming or powered tests.
 
 Use open-source tools. Write for an owner learning power electronics.

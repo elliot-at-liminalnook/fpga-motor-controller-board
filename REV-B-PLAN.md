@@ -1,6 +1,6 @@
-# Proposed next 72 hours · only after owner review
+# Revision B · authorized 72-hour implementation
 
-**Start condition.** Owner accepts or revises the [architecture choices](DECISIONS.md#owner-review). This is a plan, not an active implementation job. Confirm local inputs and allowed operations. A new run still does not authorize purchase, fabrication, external distribution, programming or powered work.
+**Start condition.** The owner authorized immediate implementation after planning. Use [provisional architecture choices](DECISIONS.md#owner-review) with uncertainty labels. No further start command required. Confirm local inputs and allowed operations. A new run still does not authorize purchase, fabrication, external distribution, programming or powered work.
 
 **Build or buy.** Within hours 0–4, screen the [moteus-n1](docs/rev-b/COST.md#should-we-build-the-heavy-controller) against the same heavy motion and power profile. At hour 18 identify which requirement justifies custom H. If none is established, defer H layout and use its remaining time for P, single-axis CAN message timing, missing capability reporting and shared protection tests. Keep the failed A cases and H model as references. Treat unknown commercial behavior as unverified. No hardware purchase is implied.
 
@@ -26,4 +26,4 @@ Use the 72 hours as elapsed budgets, not labor quotes. One heavy solver, place-a
 
 If the critical path slips, cut in order the third range, H+ and extended voltage implementation, extra transports, external history depth, complete second layout and full-board layout. Keep the fault path, low-torque evidence, testable interface and honest failure record. Do not let unsupported optional features hide the baseline.
 
-Suggested future boundaries after approval are a B system schema, shared actuator RTL, transport adapters, profile-specific boards, common simulation harness, independent tests and versioned evidence. Choose paths outside A's Makefile globs until there is an explicit B build entry point. Keep archived fixtures immutable and record every imported source and license.
+Implementation boundaries are a B system schema, shared actuator RTL, transport adapters, profile-specific boards, common simulation harness, independent tests and versioned evidence. Choose paths outside A's Makefile globs until there is an explicit B build entry point. Keep archived fixtures immutable and record every imported source and license.

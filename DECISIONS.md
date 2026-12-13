@@ -2,7 +2,7 @@
 
 ## Owner review
 
-**Approve the direction, not a build or a rating.** These are the decisions that would change the next allocation of engineering time. Suggested defaults remain proposals.
+**December 12, 2026 ET. The owner authorized autonomous Revision B implementation after planning.** Use provisional defaults for unspecified inputs. Hardware work and release remain prohibited. These are the decisions that would change the next allocation of engineering time. Suggested defaults remain proposals.
 
 | Decision | Recommendation | Other choice and consequence |
 |---|---|---|

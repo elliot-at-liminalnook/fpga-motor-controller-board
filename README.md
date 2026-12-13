@@ -1,10 +1,10 @@
 # Open robotics actuator controller
 
-**Revision B is an architecture proposal. Revision A is routed and on engineering hold.** No hardware has been qualified.
+**Revision B engineering is authorized. Revision A is routed and on engineering hold.** No hardware has been qualified.
 
 New to motor control? [Start with a cup and a robot hand](docs/rev-b/GUIDE.md).
 
-Start with [status](STATUS.md) or the [interactive design comparison](docs/rev-b/review.html) opened locally. The goal is precise interaction from delicate grasps to strong actuation. Review the [five owner choices](DECISIONS.md#owner-review) before implementing the design.
+Start with [status](STATUS.md) or the [interactive design comparison](docs/rev-b/review.html) opened locally. The goal is precise interaction from delicate grasps to strong actuation. Use the [five provisional defaults](DECISIONS.md#owner-review) until better inputs are available.
 
 | Need | Read |
 |---|---|

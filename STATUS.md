@@ -1,6 +1,6 @@
 # Project state · December 12, 2026
 
-**Revision B is a proposal awaiting owner review. Revision A remains on engineering hold.** No physical performance, protection, manufacturing yield or human-contact safety has been established. No purchases, fabrication, programming or powered work.
+**Revision B planning is complete. The owner authorized engineering implementation. Revision A remains on engineering hold.** No physical performance, protection, manufacturing yield or human-contact safety has been established. No purchases, fabrication, programming or powered work.
 
 [Read the plain-language guide](docs/rev-b/GUIDE.md) or [explore the design](docs/rev-b/review.html) locally. Change the grip, joint count, recording depth or current to compare the tradeoffs.
 
@@ -8,7 +8,7 @@
 
 1. [Vision](PRODUCT-VISION.md) and [owner choices](DECISIONS.md#owner-review). Low-torque interaction and usable high torque take priority over rpm.
 2. [Architecture](ARCHITECTURE.md). Two ranges with common commands. [Compare existing heavy drives](docs/rev-b/COST.md#should-we-build-the-heavy-controller) before committing to two custom boards. The middle range is an experiment on paper.
-3. [Torque evidence](docs/rev-b/TORQUE.md), [failure register](docs/rev-b/AUDIT.md) and [next run](REV-B-PLAN.md). Start by challenging switching stress, sensing and loss of braking. Do not launch the run without review.
+3. [Torque evidence](docs/rev-b/TORQUE.md), [failure register](docs/rev-b/AUDIT.md) and [next run](REV-B-PLAN.md). Start by challenging switching stress, sensing and loss of braking. Use provisional inputs and retain all release holds.
 
 | Baseline | Established | Boundary |
 |---|---|---|
