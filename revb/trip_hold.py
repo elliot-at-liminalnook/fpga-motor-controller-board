@@ -61,7 +61,7 @@ def consume(deck):
           and 1<=text.count('<0.25)')<=2,'consumption interlock')
     return text
 
-def simulate(path,place,width,tau,cap,step,refine=False,corner=False,spent=False,entry=None):
+def simulate(path,place,width,tau,cap,step,refine=False,corner=False,spent=False,entry=None,*,extra_pf=1,receiver=None):
     deck=fixture('pulse2',path,step,cap,100,1)
     if spent:deck=consume(deck)
     fault=(218 if spent else 215) if place=='arming' else 600
@@ -85,6 +85,22 @@ def simulate(path,place,width,tau,cap,step,refine=False,corner=False,spent=False
         # Replay the same event on the memory path with 0.2 ns less width.
         # It starts later and ends at the direct path's trailing edge.
         deck=deck.replace('.tran ',f'Vlate late 0 PULSE(0 1 {fault+.2}n .1n .1n {width-.3}n 20u)\n.tran ')
+    if receiver is not None:
+        # Preserve the requested direct threshold crossing as the fault time.
+        # Delay ONLY the leading edge of the extension input by 0.2 ns.
+        edge_ns,half_ns,threshold=receiver
+        check(corner and half_ns>=edge_ns and width>.2,'receiver timing')
+        start=fault+.05-edge_ns*threshold
+        check(abs(width-(half_ns+edge_ns*(1-2*threshold)))<1e-10,'receiver width')
+        for name,delay in [('event',0),('late',.2)]:
+            # Delay entire memory input by 0.2 ns, truncate its trailing
+            # transition at the direct crossing using an independent gate.
+            source=f'V{name} {name} 0 '
+            lines=deck.splitlines()
+            found=[s for s in lines if s.startswith(source)]
+            check(len(found)==1,'receiver stimulus')
+            deck=deck.replace(found[0],source+f'PULSE(0 1 {start+delay}n {edge_ns}n {edge_ns}n {half_ns-edge_ns}n 20u)')
+        deck=deck.replace('V(event)<0.5',f'V(event)<{threshold}')
     if refine:
         # Force integration breakpoints just either side of both detector
         # crossings. The timing source has no connection to the latch.
@@ -102,9 +118,11 @@ def simulate(path,place,width,tau,cap,step,refine=False,corner=False,spent=False
                    f'Bmem{p} mem{p} 0 I=(V(raw{p})>0.5) ? V(mem{p})/50000 : (V(mem{p})-1)/{1000*tau}\n'
                    f'Bext{p} ok{p} 0 V=(V(raw{p})>0.5 && V(mem{p})<0.5) ? 1 : 0\n')
             if corner:
-                extra=(extra.replace(' 1p IC=0',' 2.1p IC=0').replace('/50000','/45000')
+                extra=(extra.replace(' 1p IC=0',f' {1.1+extra_pf}p IC=0').replace('/50000','/45000')
                        .replace(f'I=(V(raw{p})>0.5)','I=(V(late)<0.5)')
                        .replace(f'V(mem{p})<0.5',f'V(mem{p})<0.6'))
+            if receiver is not None:
+                extra=extra.replace('V(late)<0.5',f'V(late)<{threshold} || V(event)<{threshold}')
             deck=deck.replace('.tran ',extra+'.tran ')
     deck=deck.replace('wrdata out','wrdata data').replace('v(current)\n','v(okA) v(okB)\n')
     t,mask,dis,qa,qb,a,b=transient(deck).T

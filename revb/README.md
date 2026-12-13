@@ -467,3 +467,5 @@ bash revb/wide_routes.sh
 python3 -B revb/wide_review.py "$OUT/wide-placement"
 unset OUT
 ```
+
+For the [receiver threshold comparison](RECOVERY.md#receiver-threshold-and-the-shortest-trip), run `python3 -B revb/receiver.py` for the paired transients, repeat with `--tradeoff` for the drive calculation and `--guard` for the reduced-load candidate. Run serially. The 5 pF failure is intentional.

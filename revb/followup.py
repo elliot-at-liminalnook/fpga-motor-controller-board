@@ -5,7 +5,7 @@ import csv,json,hashlib
 from cases import ROOT,check
 import pack_grants
 import settling,diode_storage,early,projection,projected,response
-import reset_race,trip_hold,consume
+import reset_race,trip_hold,consume,receiver
 import idle,snubber_heat,storage_trip
 import engagement,diode_bridge,snubber
 import shared_dump
@@ -32,6 +32,9 @@ def run():
     else:raise AssertionError('lost pulse duration negative control')
     trip_hold.verify(rows('hold-refined.csv'))
     consume.verify(rows('consume.csv'))
+    receiver.verify(rows("receiver.csv"))
+    receiver.verify_guard(rows("receiver-guard.csv"))
+    compare("receiver-drive.csv",receiver.tradeoff)
     initial=rows('entry-initial.csv')
     fine=rows('entry-fine.csv')
     consume.verify_entry(fine)
