@@ -27,3 +27,19 @@ The two partial targets write only to `out/partial`. Each exports the KiCad netl
 - [Power](supply.py) supplies the control chain and the automatic brake on two converters. [Link protection](link.py) includes a signed branch sensor, voltage and temperature windows, a resistor bleed and two external resistor switches. A shared return, supply and battery remain common failures.
 - [Wired permissions](safety.py) test the stop contacts and sample a manual button before permitting a new host-independent arm edge. Chain A masks commands, chain B inhibits both inputs. [Component pins](gates.py) and [mounting lands](lands.py) are traceable to the [source register](datasheet-log.md). A dry contact is an isolated switch with no external drive voltage. Actuator support and its proof are external.
 
+- [Feedback](feedback.py) includes two differential motor and two joint sensor inputs, six simultaneous phase data streams and two auxiliary converters. The external load sensors and calibration matter. Motor current alone cannot measure joint torque.
+- [Network](network.py) adds one 100BASE-TX interface and isolated CAN with an external regulated cable supply. [FPGA connections](module.py) use all 64 unrestricted contacts and a five-device scan chain for status. The baseboard has two connectors. The separately installed Tang Primer 25K module must be counted once in addition to the two sockets.
+
+### Full schematic
+
+Run `python3 -B board/dual/compare_module.py` at repository root for the original pin source and socket dimensions. Then in this directory run
+
+```sh
+python3 -B schematic.py
+python3 -B permission.py
+```
+
+`schematic.py --read-only` checks the retained files. Full output goes to `out/electrical/`. The 72-page circuit includes the index and power declarations. The checks compare every net, value and footprint with an independently parsed KiCad export. `module-locations.cst` constrains locations only. It does not finish the FPGA design or prove board timing.
+
+The first implementation left one restart latch active when its peer lost its watchdog or supervisor and the peer's mask was stuck permissive. Reapplying the lost signal could restart the bridge. Both paths now monitor both inputs through separate packages. The [pin-level logic test](permission.py) reintroduces four cases of that failure on a test copy, and compares 108 sequences with the intended response. This tests digital states and edge order. It does not qualify real delays, partial supply, actuator motion or the response of the external monitor.
+

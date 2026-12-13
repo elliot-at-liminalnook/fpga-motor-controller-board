@@ -48,7 +48,16 @@ def hsof():
 def custom_lands():
     l = start('SRP1265A','Bourns SRP1265A p1 recommended layout, 14.2 outside 8.0 gap 5.0 high',7.45,6.85,6.75,6.25)
     l += [smt(1,-5.55,0,3.10,5),smt(2,5.55,0,3.10,5)]
-    return [hsof(), l,
+    d = start('TI_DCK0003A','TI TPD2E007 DCK0003A example board layout',1.85,1.30,.625,1)
+    d += [smt(1,-1.10,-.65,.95,.40),smt(2,-1.10,.65,.95,.40),smt(3,1.10,0,.95,.40),
+          mark(-1.58,-1.22)]
+    tv = start('TI_DQA0010A','TI SLVSBO7O DQA0010A USON p29 layout',1.0,1.5,.50,1.25)
+    tv.append(mark(-.66,-1.47))
+    for i in range(5):
+        for num,x in [(i+1,-.4175),(10-i,.4175)]:
+            tv.append(smt(num,x,(i-2)*.50,.565,.40 if i==2 else .20))
+    return [hsof(), l, d, tv,
+            so('TI_PW0020A',20,.65,5.8,1.5,.45,4.4,6.5,'TI SN74LVC244A PW0020A example board layout'),
             so('TI_DWN0036A',36,.65,9.95,1.85,.45,7.50,12.83,'TI SLUSF10B DWN0036A example board layout p54, mm'),
             so('TI_DWV0008A',8,1.27,10.9,1.80,.60,7.50,5.85,'TI AMC1306M05 and AMC23C12 DWV0008A example board layout')]
 

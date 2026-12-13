@@ -195,4 +195,10 @@ def circuit(upto=None):
     link(c)
     from safety import safety
     safety(c)
+    from feedback import feedback
+    feedback(c)
+    from network import network
+    network(c)
+    from module import module
+    module(c)
     return c

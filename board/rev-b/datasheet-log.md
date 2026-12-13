@@ -10,6 +10,12 @@ Extension of [the original register](../datasheet-log.md) for the B hardware. Th
 - [KEMET C0G range](https://content.kemet.com/datasheets/kem_c1003_c0g_smd.pdf), 1206 voltage code A. Capacitance under bias, repetitive current, stocking and exact suffix remain procurement checks. The other candidate passives, Bourns sense lands, TDK polarized capacitors and Sipeed sources cross-reference the original register. Use `connections.csv` for the new net at each physical pin.
 - Unsuccessful TI part-name lookups for LMR38030 and TPS7A2033 are excluded as sources. Use LM5013 for the main supply. Poppler warnings in a few cached sheets require visual cross-check for drawings.
 
+- [Microchip 25LC256](https://ww1.microchip.com/downloads/en/DeviceDoc/25AA256-25LC256-256K-SPI-Bus-Serial-EEPROM-20001822J.pdf) pages 1 and 6. SPI storage. SHA-256 `04808db290796c8599a471b7e6ea821de27964359d9678d53b2ba700d1e56e09`.
+- [TI DP83825 evaluation board](https://www.ti.com/lit/df/snlr041a/snlr041a.pdf), page 3. SHA-256 `95d86e18f7f72dd3e743af078ac1f25fee5d51d590283df64a09692f47bea422`. [ECS-2520MV](https://ecsxtal.com/store/pdf/ECS-2520MV.pdf), SHA-256 `386c37290564facd47e55d6f86f4824931a61599a4adcb88bcb58f3db4f682e1`, rejected because its 7 ns edge specification exceeds the 5 ns limit in SNLS638C page 9. [SiTime SiT1602B](https://www.sitime.com/datasheet/SiT1602-datasheet.pdf), figure 1, page 2, page 11 and table 13. Check jitter and actual clock loading.
+- [Würth 7499010121A](https://www.we-online.com/components/products/datasheet/7499010121A.pdf) revision 003.001 pages 1–2. Pin 8 goes to the internal termination capacitor. LEDs unused. The SiTime and Würth documents were read online. Direct download failed, no cached hash.
+- TI AM26LV31E page 3 conflicts with pages 1 and 4 on VCC. This design uses the recommended operating range on page 4, with a 3.3 V supply.
+- [Sipeed and Gowin sources](../dual/pinlog/TangPrimer25K_J1_J2.md) and [comparison](../dual/compare_module.py). Read the module pin tables as data only. Module inputs, outputs, secondary uses and bank domains are unchanged. Baseboard assignments, JTAG protection and the command buffer are new. Run the three source comparisons from the repository root. For the exact assignment see `module-pins.csv` and `connections.csv`.
+
 ## TI downloads
 
 These are reference documents only. The register includes candidates examined and rejected. See the generated connection log for actual usage. Downloads on 2026-12-13 from TI over HTTPS. Hashes identify the local copies. They are not maker signatures.
@@ -62,6 +68,7 @@ These are reference documents only. The register includes candidates examined an
 | [tlv760](https://www.ti.com/lit/ds/symlink/tlv760.pdf) | cbc82492fc6f0dcb87f1be90aa1fea13134a65aa283ae048f4b5772d47b2d844 |
 | [tlv9004](https://www.ti.com/lit/ds/symlink/tlv9004.pdf) | 75802f2461994638da4f24ab654c40a3de8f1b3709a603bbc58115829f5ee8f9 |
 | [tlv9064](https://www.ti.com/lit/ds/symlink/tlv9064.pdf) | 886beb416b9396aeda7b289a677503edd80c3d566795d460e68df46f0251bda7 |
+| [tpd4e05u06](https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf) | 798ab5d3cf58d18abb1de446de304b402e794f10dbdba0d04bc40ea256002df8 |
 | [tps3430](https://www.ti.com/lit/ds/symlink/tps3430.pdf) | f9887a28788bac6ae6743e211ae50dddd809e3ff7bf0d6a3447c8d71f62c6b4d |
 | [tps3431](https://www.ti.com/lit/ds/symlink/tps3431.pdf) | 99bf5dbfffe06e8f85d9a86cfb777a0151e85b4a103033bc025f4897a0bdc6f3 |
 | [tps3808-q1](https://www.ti.com/lit/ds/symlink/tps3808-q1.pdf) | 651d84621721decbc1efb8ae1bc871393749ea14c92e7479a2c9bacf45888a98 |

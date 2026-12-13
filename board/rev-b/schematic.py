@@ -45,6 +45,8 @@ def poly(points):
 
 
 def symbol_name(p):
+    if p.key.startswith("SOM.J"):
+        return "Primer_25K_"+p.key.split(".")[-1]
     if p.ref.startswith('#'):
         return 'ORIGIN'
     if p.sym=='C' and p.pins['1'].name=='+':
@@ -190,7 +192,7 @@ def build(c,where,partial):
     for i,page in enumerate(pages):
         sheet=uid('sheet',page.name)
         short=page.name+'.kicad_sch'
-        x,y=14+(i%5)*89,42+(i//5)*19
+        x,y=14+(i%5)*89,42+(i//5)*15
         assert y<278,(page.name,i)
         root.extend([f'(sheet (at {pos(x,y)}) (size {pos(83,10)}) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) '
                      f'(stroke (width 0.1524) (type solid)) (fill (color 0 0 0 0)) (uuid "{sheet}")',
@@ -261,4 +263,7 @@ if __name__=='__main__':
     if not args.read_only:
         build(c,where,partial)
     c.pinlog(out)
+    if not args.leg:
+        import module
+        module.export(c,out)
     verify(c,where,out,partial)

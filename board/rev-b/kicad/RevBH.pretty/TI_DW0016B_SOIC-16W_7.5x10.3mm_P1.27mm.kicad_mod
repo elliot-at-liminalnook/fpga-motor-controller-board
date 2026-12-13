@@ -1,0 +1,204 @@
+(footprint "TI_DW0016B_SOIC-16W_7.5x10.3mm_P1.27mm"
+	(version 20241229)
+	(generator "board/channel/footprints.py")
+	(layer "F.Cu")
+	(descr "TI DW0016B, 16-pin wide SOIC, for the ISO776x. Land pattern (IPC-7351 nominal): TI SLLSER1H page 47, stencil page 48. Written by board/channel/footprints.py")
+	(property "Reference" "REF**"
+		(at 0 -6.4 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TI_DW0016B_SOIC-16W_7.5x10.3mm_P1.27mm"
+		(at 0 6.4 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -3.75 -5.15)
+		(end 3.75 -5.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 3.75 -5.15)
+		(end 3.75 5.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 3.75 5.15)
+		(end -3.75 5.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.75 5.15)
+		(end -3.75 -5.15)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -5.9 -5.4)
+		(end 5.9 -5.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 5.9 -5.4)
+		(end 5.9 5.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 5.9 5.4)
+		(end -5.9 5.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -5.9 5.4)
+		(end -5.9 -5.4)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -5.9 -5.55)
+		(end -4.9 -5.55)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(pad "1" smd roundrect
+		(at -4.65 -4.445)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "16" smd roundrect
+		(at 4.65 -4.445)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2" smd roundrect
+		(at -4.65 -3.175)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "15" smd roundrect
+		(at 4.65 -3.175)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "3" smd roundrect
+		(at -4.65 -1.905)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "14" smd roundrect
+		(at 4.65 -1.905)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "4" smd roundrect
+		(at -4.65 -0.635)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "13" smd roundrect
+		(at 4.65 -0.635)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "5" smd roundrect
+		(at -4.65 0.635)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "12" smd roundrect
+		(at 4.65 0.635)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "6" smd roundrect
+		(at -4.65 1.905)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "11" smd roundrect
+		(at 4.65 1.905)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "7" smd roundrect
+		(at -4.65 3.175)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "10" smd roundrect
+		(at 4.65 3.175)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "8" smd roundrect
+		(at -4.65 4.445)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "9" smd roundrect
+		(at 4.65 4.445)
+		(size 2 0.6)
+		(roundrect_rratio 0.0833)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+)

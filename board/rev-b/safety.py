@@ -84,10 +84,14 @@ def chain(b,x):
          ('A_PH_OK','B_PH_OK','CURRENT_OK','HOT_OK',n('LOAD_OK')))
     and4(b,'MON3',(n('RESET_OK'),n('V_OK'),n('OUTPUT_OK'),n('LOAD_OK'),n('POWER_OK')),
          ('A_READY','B_READY','A_DRV_OK','B_DRV_OK',n('GATE_OK')))
-    and4(b,'MON4',(n('POWER_OK'),n('WD_OK'),n('SYS_OK'),'MOD_DONE',n('LIFE')),
+    # Each path must clear its own token on either heartbeat or supervisor
+    # drop. A short on the other mask must never turn EN recovery into a restart.
+    and4(b,'PEER',('A_WD_OK','B_WD_OK','A_SYS_OK','B_SYS_OK',n('PEERS_OK')),
+         ('A_HELD','B_HELD','D1_PRESENT','D2_PRESENT',n('SUPPORT_OK')))
+    and4(b,'MON4',(n('POWER_OK'),n('PEERS_OK'),'MOD_DONE',V,n('LIFE')),
          (n('LIFE'),n('GATE_OK'),'A_CLOSED','B_CLOSED',n('BASE')))
     # Readiness for a new authorization is distinct from permission during motion.
-    and4(b,'MON5',('SECURED','PWM_IDLE',n('BASE'),n('STOPPED'),n('CAN_WAIT')),
+    and4(b,'MON5',(n('SUPPORT_OK'),'PWM_IDLE',n('BASE'),n('STOPPED'),n('CAN_WAIT')),
          ('A_OPEN','B_OPEN',n('LIFE'),n('TESTABLE'),n('PROVING')))
     b.page('memory',f'Chain {x}  /  Manual restart',
            'A stop test, a new button edge and a fresh arm edge are three different events. Each consumes the prior token.',
@@ -101,10 +105,10 @@ def chain(b,x):
     b.r('RARM','10K','ARM_REQ',n('ARM_RC'))
     b.cap('CARM','1n',n('ARM_RC'),G)
     inv(b,'CLOCK',('ARM_REQ',n('NO_GO')),(n('ALLOW'),n('DENY')) if x=='B' else (G,None))
-    and4(b,'TEST',('SECURED','PWM_IDLE',n('NO_GO'),n('RELEASED'),n('TESTABLE')),
+    and4(b,'TEST',(n('SUPPORT_OK'),'PWM_IDLE',n('NO_GO'),n('RELEASED'),n('TESTABLE')),
          (n('LIFE'),n('UNUSED'),n('STOPPED'),V,n('KEEP_TEST')))
     triple(b,'SEQ','11',(n('PROVED'),n('NO_GO'),'PWM_IDLE',n('QUALIFIED')),
-           (n('TOKEN'),n('RELEASED'),'SECURED',n('GO_DATA')),
+           (n('TOKEN'),n('RELEASED'),n('SUPPORT_OK'),n('GO_DATA')),
            (n('BASE'),'ARM_REQ',V,n('KEEP_RUN')))
     # P ends as soon as M is granted. M ends as soon as R is granted.
     memory(b,'CHECK',(n('KEEP_TEST'),n('PROVING'),n('TEST_RC'),n('PROVED'),None),

@@ -32,6 +32,7 @@ CAPS.update({
     'BUS':('1210','1u5 100V','KEMET','C1210J155K1RACAUTO','KEMET C1012 open mode and C1210J155K1RACAUTO p1'),
     'BUS100n':('0805','100n 100V','KEMET','C0805J104K1RACAUTO','KEMET C1012 open mode and C0805J104K1RACAUTO p1'),
     'SNUB':('1206','2n2 250V C0G','KEMET','C1206C222JAGACTU','No reference, design decision. Check pulse/dVdt'),
+    'SHIELD':('1206','1n 2kV','KEMET','C1206C102KGRACTU','Design decision. Check impulse withstand and leakage, no safety isolation'),
 })
 
 DW16 = 'channel:TI_DW0016B_SOIC-16W_7.5x10.3mm_P1.27mm'

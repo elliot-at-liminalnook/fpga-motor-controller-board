@@ -1,0 +1,156 @@
+(footprint "TI_PW0008A_TSSOP-8_4.4x3mm_P0.65mm"
+	(version 20241229)
+	(generator "board/channel/footprints.py")
+	(layer "F.Cu")
+	(descr "TI PW0008A, TSSOP-8, for the INA240A1. Land pattern: TI SBOS662C page 37, stencil page 38. Written by board/channel/footprints.py")
+	(property "Reference" "REF**"
+		(at 0 -2.75 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TI_PW0008A_TSSOP-8_4.4x3mm_P0.65mm"
+		(at 0 2.75 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -2.2 -1.5)
+		(end 2.2 -1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 2.2 -1.5)
+		(end 2.2 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 2.2 1.5)
+		(end -2.2 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -2.2 1.5)
+		(end -2.2 -1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -3.9 -1.75)
+		(end 3.9 -1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 3.9 -1.75)
+		(end 3.9 1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 3.9 1.75)
+		(end -3.9 1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -3.9 1.75)
+		(end -3.9 -1.75)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -3.9 -1.9)
+		(end -2.9 -1.9)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(pad "1" smd roundrect
+		(at -2.9 -0.975)
+		(size 1.5 0.45)
+		(roundrect_rratio 0.1111)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "8" smd roundrect
+		(at 2.9 -0.975)
+		(size 1.5 0.45)
+		(roundrect_rratio 0.1111)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2" smd roundrect
+		(at -2.9 -0.325)
+		(size 1.5 0.45)
+		(roundrect_rratio 0.1111)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "7" smd roundrect
+		(at 2.9 -0.325)
+		(size 1.5 0.45)
+		(roundrect_rratio 0.1111)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "3" smd roundrect
+		(at -2.9 0.325)
+		(size 1.5 0.45)
+		(roundrect_rratio 0.1111)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "6" smd roundrect
+		(at 2.9 0.325)
+		(size 1.5 0.45)
+		(roundrect_rratio 0.1111)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "4" smd roundrect
+		(at -2.9 0.975)
+		(size 1.5 0.45)
+		(roundrect_rratio 0.1111)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "5" smd roundrect
+		(at 2.9 0.975)
+		(size 1.5 0.45)
+		(roundrect_rratio 0.1111)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+)

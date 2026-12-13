@@ -1,0 +1,216 @@
+(footprint "TI_RTE0016C_WQFN-16_3x3mm_P0.5mm_EP1.68mm"
+	(version 20241229)
+	(generator "board/channel/footprints.py")
+	(layer "F.Cu")
+	(descr "TI RTE0016C, 16-pin WQFN 3 x 3 mm, for the ADS7038. Land pattern: TI SBAS979C page 84, stencil page 85. Written by board/channel/footprints.py")
+	(property "Reference" "REF**"
+		(at 0 -2.95 0)
+		(layer "F.SilkS")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(property "Value" "TI_RTE0016C_WQFN-16_3x3mm_P0.5mm_EP1.68mm"
+		(at 0 2.95 0)
+		(layer "F.Fab")
+		(effects
+			(font
+				(size 1 1)
+				(thickness 0.15)
+			)
+		)
+	)
+	(attr smd)
+	(fp_line
+		(start -1.5 -1.5)
+		(end 1.5 -1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 1.5 -1.5)
+		(end 1.5 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start 1.5 1.5)
+		(end -1.5 1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -1.5 1.5)
+		(end -1.5 -1.5)
+		(stroke
+			(width 0.1)
+			(type solid)
+		)
+		(layer "F.Fab")
+	)
+	(fp_line
+		(start -1.95 -1.95)
+		(end 1.95 -1.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 1.95 -1.95)
+		(end 1.95 1.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start 1.95 1.95)
+		(end -1.95 1.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -1.95 1.95)
+		(end -1.95 -1.95)
+		(stroke
+			(width 0.05)
+			(type solid)
+		)
+		(layer "F.CrtYd")
+	)
+	(fp_line
+		(start -1.95 -2.1)
+		(end -0.95 -2.1)
+		(stroke
+			(width 0.12)
+			(type solid)
+		)
+		(layer "F.SilkS")
+	)
+	(pad "1" smd roundrect
+		(at -1.4 -0.75)
+		(size 0.6 0.24)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "5" smd roundrect
+		(at -0.75 1.4)
+		(size 0.24 0.6)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "9" smd roundrect
+		(at 1.4 0.75)
+		(size 0.6 0.24)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "13" smd roundrect
+		(at 0.75 -1.4)
+		(size 0.24 0.6)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "2" smd roundrect
+		(at -1.4 -0.25)
+		(size 0.6 0.24)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "6" smd roundrect
+		(at -0.25 1.4)
+		(size 0.24 0.6)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "10" smd roundrect
+		(at 1.4 0.25)
+		(size 0.6 0.24)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "14" smd roundrect
+		(at 0.25 -1.4)
+		(size 0.24 0.6)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "3" smd roundrect
+		(at -1.4 0.25)
+		(size 0.6 0.24)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "7" smd roundrect
+		(at 0.25 1.4)
+		(size 0.24 0.6)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "11" smd roundrect
+		(at 1.4 -0.25)
+		(size 0.6 0.24)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "15" smd roundrect
+		(at -0.25 -1.4)
+		(size 0.24 0.6)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "4" smd roundrect
+		(at -1.4 0.75)
+		(size 0.6 0.24)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "8" smd roundrect
+		(at 0.75 1.4)
+		(size 0.24 0.6)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "12" smd roundrect
+		(at 1.4 -0.75)
+		(size 0.6 0.24)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "16" smd roundrect
+		(at -0.75 -1.4)
+		(size 0.24 0.6)
+		(roundrect_rratio 0.2083)
+		(layers "F.Cu" "F.Mask" "F.Paste")
+	)
+	(pad "17" smd roundrect
+		(at 0 0)
+		(size 1.68 1.68)
+		(roundrect_rratio 0.0298)
+		(layers "F.Cu" "F.Mask")
+	)
+	(pad "" smd roundrect
+		(at 0 0)
+		(size 1.55 1.55)
+		(roundrect_rratio 0.0323)
+		(layers "F.Paste")
+	)
+)

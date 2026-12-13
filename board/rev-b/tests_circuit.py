@@ -29,6 +29,46 @@ class CircuitChecks(unittest.TestCase):
             self.assertEqual(check.net(11),name+'_PUSH')
             self.assertEqual(c.parts['PERMIT'+name+'.RUN'].net(3),name+'_ARM_RC')
 
+    def test_module(self):
+        import module
+        c=circuit()
+        self.assertTrue(all(len(r)>1 for r in c.nets().values()))
+        assignments=module.assignment()
+        self.assertEqual(len(assignments),64)
+        self.assertEqual(assignments['J1',51],'CLK50')
+        self.assertEqual(module.io['J1',51][0],'C11')
+        for n in (3,5,13,15,17):
+            self.assertIsNone(c.parts['SOM.J2'].net(n))
+        for n,name in [(21,'TCK'),(23,'TMS'),(25,'TDO'),(27,'TDI')]:
+            self.assertEqual(c.parts['SOM.J2'].net(n),'JTAG_'+name)
+        for sock,pin in assignments:
+            port=assignments[sock,pin]
+            phys=c.parts['SOM.'+sock].net(pin)
+            if port in module.safe:
+                self.assertEqual(phys,'MOD_'+port)
+                self.assertEqual(c.parts['IO.DN'+port].net(2),G)
+            elif port in module.sense:
+                self.assertEqual(phys,'READ_'+port)
+                self.assertEqual(c.parts['IO.'+port].net(1),port)
+            else:
+                self.assertEqual(phys,port)
+
+    def test_scan(self):
+        import module
+        c=circuit()
+        full=[]
+        prev=G
+        for j in range(5):
+            reg=c.parts['SCAN.SR'+str(j)]
+            self.assertEqual(reg.net(10),prev)
+            self.assertEqual(reg.net(1),'SCAN_LOAD')
+            self.assertEqual(reg.net(2),'SCAN_CLK')
+            full+=[reg.net(p) for p in (11,12,13,14,3,4,5,6)]
+            prev=reg.net(9)
+        self.assertEqual(full,[s for group in module.scan for s in group])
+        self.assertEqual(len(set(full)),40)
+        self.assertEqual(prev,c.parts['IO.SER'].net(1))
+
 
 if __name__=='__main__':
     unittest.main()
