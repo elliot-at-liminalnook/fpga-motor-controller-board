@@ -142,6 +142,11 @@ def run():
             else:
                 check(row['result']=='wire calibration' and int(row['calibration_segments'])<10,
                       'rejected placement')
+    for axis,counts in [('P',[7,8,7,8,7]),('H',[9,9,8,8,8])]:
+        for r,seed,pieces in zip(rows(f'handoff-{axis}-routes.csv'),[2,1,3,4,5],counts,strict=True):
+            check(int(r['seed'])==seed and int(r['calibration_segments'])==pieces<10
+                  and int(r['warnings'])==30 and r['result']=='wire calibration',
+                  'nominal correction calibration')
     loaded=json.loads((E/'loaded-timing.json').read_text())['H']
     check(loaded['calibrated_routes']>=10 and loaded['achieved_MHz']>=43.2
           and len(loaded['multiplier_ns'])==2 and all(0<x*43.2<1000 for x in loaded['multiplier_ns'])
