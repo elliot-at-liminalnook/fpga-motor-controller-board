@@ -97,3 +97,18 @@ The [independent component test](rtl/projected_test.cpp) exercised all 65,536 an
 Shift all 48 angles by 3.75 electrical degrees and repeat both [earlier](evidence/mid-original.csv) and [revised](evidence/mid-projected.csv) H correction runs. The [second grid](evidence/mid-summary.csv) confirms a reduction from 1.638 A to 0.211 A on reversal. First-millisecond passes rose from zero to 214 of 288 and second-millisecond passes from zero to 263. Settled sampled passes fell from 268 to 240 and cycle-average passes fell from 278 to 263. Nominal zero-offset scaling alone does not provide uniform accuracy.
 
 The [new table in the paired H timing fixture](evidence/projected-timing.json) passed a separate seed 2 internal check with 16 calibrated segments, 182.18 MHz reported logic frequency and 7.501 and 7.334 ns audited multiplier paths. It retained 27 routing warnings. This uses nominal acquisition and the original gains. The original correction's calibration failure still stands. No external timing, upgraded sensor range or powered test is implied.
+
+## Gain checks using the actual voltage scale
+
+The earlier 63° phase margin and 2.1% overshoot describe an ideal controller tuned to a 1 kHz crossover. They cannot establish the response of the integer gains in the fixture. The [new calculation](response.py) uses the 519-count scale, a signed ±80 A conversion, 39 mΩ winding resistance, 20 kHz updates and three inductances from 12.8 to 19.2 µH. The applied volts per ampere of error are the bus voltage times 519/(900 × 80), multiplied by the proportional code divided by 4096. The integral code divided by 32768 uses the same voltage scale and integrates the current sample.
+
+The discrete winding pole is exp(−R/(L × 20000)). The calculation checks open-loop crossover and the first closed-loop −3 dB crossing separately, then simulates 500 samples of an unclipped unit step. Each gain pair faces six one-extra-sample combinations at 48 and 50.4 V. The screen uses [the existing targets](../REQUIREMENTS.md) of at least 1 kHz bandwidth, at least 45° phase margin and at most 15% overshoot. It also checks that the final error is below one part per million. This is a linear estimate. It omits dead time, voltage correction, saturation, sensor poles and actual sampling delay.
+
+| Proportional code | Integral code | Lowest bandwidth Hz | Lowest margin ° | Highest overshoot % | Cases meeting screen |
+|---|---|---|---|---|---|
+| 964 | 1000 | 1310 | 64.52 | 3.44 | 6/6 |
+| 964 | 1333 | 1501 | 57.30 | 10.71 | 6/6 |
+| 1285 | 1000 | 1985 | 57.70 | 8.80 | 6/6 |
+| 1285 | 1333, current | 2134 | 52.99 | 15.72 | 5/6 |
+
+The unmodified gain pair crosses the overshoot target at 50.4 V and 12.8 µH. None of the 96 extra-delay cases with two additional periods met all targets. [All 192 results](evidence/response-linear.csv) retain the failed cases. In the separate switched simulation with the projected table, the fastest gains achieved 184 of 192 first-millisecond means at 16 µH but failed every one-delay linear corner. Keep the [4,608 switched observations](evidence/response.csv) and [summary](evidence/response-summary.csv) separate from the linear estimate.

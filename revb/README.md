@@ -436,3 +436,5 @@ To reproduce the separate H fixture at zero offset, run the following with the t
 OUT="$PWD/board/rev-b/out/projection" SEED=2 bash revb/hardware.sh projected-route
 python3 -B revb/timing.py board/rev-b/out/projection/projected-placement --wide
 ```
+
+For the [actual gain screen](CONTROL.md#gain-checks-using-the-actual-voltage-scale), run `python3 -B revb/response.py --linear`, then `bash revb/response.sh` with OUT unset and `python3 -B revb/response.py board/rev-b/out/response/response.csv`. The gain ports and plant overrides are generated only inside the isolated trial directory. They have no placement evidence.

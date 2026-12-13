@@ -4,7 +4,7 @@ from io import StringIO
 import csv,json,hashlib
 from cases import ROOT,check
 import pack_grants
-import settling,diode_storage,early,projection,projected
+import settling,diode_storage,early,projection,projected,response
 import reset_race,trip_hold
 import idle,snubber_heat,storage_trip
 import engagement,diode_bridge,snubber
@@ -31,6 +31,17 @@ def run():
     except AssertionError as err:check(str(err)=='hold time','initial extension failure')
     else:raise AssertionError('lost pulse duration negative control')
     trip_hold.verify(rows('hold-refined.csv'))
+    compare('response-linear.csv',response.screen)
+    compare('response-summary.csv',response.compare,E/'response.csv')
+    model=rows('response-linear.csv')
+    check(len(model)==192 and not any(int(r['pass_model']) for r in model if r['delay']=='2'),
+          'late step negative controls')
+    for pair in response.GAINS:
+        gains=response.gains(*pair)
+        count=sum(int(r['pass_model']) for r in model if r['delay']=='1' and
+                  (int(r['kp']),int(r['ki']))==gains)
+        check((count==6)==(pair in response.SHORTLIST[:-1]) and
+              (pair!=(1,1) or count==5),'gain downselection')
     compare('mid-summary.csv',projection.midpoints,E/'mid-original.csv',E/'mid-projected.csv')
     projected_timing=json.loads((E/'projected-timing.json').read_text())['H']
     check(projected_timing['calibrated_routes']>=10 and projected_timing['achieved_MHz']>=43.2
