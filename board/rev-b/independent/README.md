@@ -6,6 +6,8 @@ The [run plan](../../../REV-B-PLAN.md#independent-checks-now-lead-steps-5-and-6)
 
 [The two heating models](THERMAL.md) flag overheating at 30 A per motor with both cooling options. They disagree about warm-up. This blocks timing claims.
 
+The [first trial ZIP](FAB.md) matched every exported layer. Always test the final ZIP separately.
+
 ## Run locally
 
 From the repository root use `board/rev-b/independent/run.sh --archive /absolute/path/to/the-B-package.zip`. Run one check by adding `feed`, `thermal`, `fab`, `si`, `loop` or `volume`. Use `--report` to validate the last evidence without running solvers. `--summary` prints the coverage that [the normal verification](../../../docs/rev-b/check.py) also reports. Full runs and readback return a failing status unless every selected case passed. The normal documentation checks do not certify a board.
