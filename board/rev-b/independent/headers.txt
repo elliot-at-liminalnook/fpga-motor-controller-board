@@ -1,0 +1,3 @@
+boost 1.92.0-2 70822c23dacb0921196ca0c449de615179055d5208b99b33b7785bc1cc5b99b7 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/boost-1.92.0-2-x86_64.pkg.tar.zst 12741868
+eigen 5.0.1-2 d2aa0db929ba7a72cebd2675d74526a31302fc921fe6b846f173d6392e89cfd4 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/eigen-5.0.1-2-x86_64.pkg.tar.zst 2417546
+cgal 6.2.1-1 20a4ac4ae88649df516ce93cdab3b3d49680c4f3211358b7a41f20f853964641 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/cgal-6.2.1-1-any.pkg.tar.zst 5538658

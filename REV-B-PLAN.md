@@ -68,3 +68,16 @@ On December 13 after the debugging run, the owner authorized a full offline boar
 6. Export editable source, schematic, copper, mask, legend, paste, outline, drills, netlist, BOM, assembly positions, drawings, build notes, verification evidence and hashes. Inspect the exported files independently and recheck the archive after extraction.
 
 Preserve time for independent readback and packaging. Physical isolation, containment, real load support and operator approval remain mandatory release gates.
+
+### Independent checks now lead steps 5 and 6
+
+**December 13, 21:31 UTC.** The owner prioritized six [independent checks](board/rev-b/independent/README.md). Preserve the [gate circuit investigation](board/rev-b/fields/SWITCH-HOLD.md) at `72e10ad` and the routed board at `75b745b`. Resume the deferred checks from [the handoff](board/rev-b/HANDOVER.md) after integrating the checks below. Keep the December 14, 13:48 UTC package deadline.
+
+1. Compare the 60 A positive feed in KiPI on both boards from the original comparison and the current PCB.
+2. Compare both motors' shared losses with frame and heatsink cooling in KiCad Thermal Sim.
+3. Exercise kicad-fab-check on faults and on the extracted archive. Start export work early enough to repeat it after a design change.
+4. Use kisi to examine network impedance and interference near clocks and sensors.
+5. Compare motor A phase U at 10 MHz in PyPEEC with the original loop calculation.
+6. Use PCB Thermal Lab with Gmsh and Elmer to examine the hottest local case.
+
+Run one heavy job at a time. Keep the last four hours available for final checks, export, extraction, readback and a local owner report. Move past a blocked dependency after recording what failed and any available independent substitute. Never relax the primary tests. This work does not change either release hold.

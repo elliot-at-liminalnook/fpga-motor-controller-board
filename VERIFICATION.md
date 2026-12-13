@@ -13,6 +13,10 @@ layout R/L + heat     deterministic trace → independent replay and diff
 schematic and BOM → routing and assembly checks → engineering review → separate authorization
 ```
 
+## Independent evidence for V2, V3, V7, V9 and V10
+
+**Compare the same board, load and boundary conditions.** The [secondary suite](board/rev-b/independent/README.md) checks copper, cooling, signals, loop inductance and extracted manufacturing files. A pass covers the stated comparison only. Keep disagreement, failed execution, unsupported cases and skipped tests visible. Report stale evidence as skipped. The [handoff](board/rev-b/HANDOVER.md) lists the unverified hardware and model limits.
+
 ## Implementation evidence
 
 [Gate results](revb/RESULT.md) and [rebuild](revb/README.md). A green regression can reproduce an expected failure. Unresolved hardware gates keep the design on hold.

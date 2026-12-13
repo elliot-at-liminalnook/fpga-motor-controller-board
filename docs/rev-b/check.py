@@ -98,6 +98,10 @@ def run():
         print('PASS', program)
     documents()
     baseline()
+    # Read back the local secondary coverage without starting solvers or
+    # mistaking the preserved A archive for the B manufacturing ZIP.
+    subprocess.run([sys.executable,'-B',str(ROOT/'board/rev-b/independent/suite.py'),
+                    '--summary'],check=True)
     if args.archive: verify_zip(args.archive)
     else: print('SKIPPED original local ZIP, use --archive to include it')
 

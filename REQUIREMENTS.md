@@ -63,3 +63,5 @@ Owner inputs required for release include joint torque and accuracy by task, all
 ## Physical board deliverables
 
 **Owner direction, December 13 · FAB1, REP1, ELE1–4, SAF1–4 and SEN1–3.** Implement the [two-axis PCB](board/rev-b/README.md) through all [six physical design stages](REV-B-PLAN.md#physical-board-run). Report schematic, placement, copper, model, export and release state separately under V1–V10. Preserve the existing limits, failed examples and physical holds. The files are for local owner review.
+
+**Owner direction, December 13 · FAB1, REP1, ELE1–4.** Add [secondary checks](board/rev-b/independent/README.md) to the normal verification and manufacturing reports. Identify the upstream authors, licenses, revisions, changes, input hashes, units, conditions, tolerances and discrepancies. Test a broken connection and a short on disposable examples. Read back the actual unpacked archive. Report skipped layers and unsupported checks. No result from a stale or missing tool qualifies as a pass.

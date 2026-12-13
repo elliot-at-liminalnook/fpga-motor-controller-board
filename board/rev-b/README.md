@@ -16,6 +16,8 @@ The [current trip](fields/TRIPS.md) now responds to a lost amplifier output. The
 
 The [2.5 V measurement standard](fields/METER.md) on input B6 reduces the error in the voltage and current reported to the robot. Use the matching channel assignment and decoder.
 
+The [independent checks](independent/README.md) and [remaining work](HANDOVER.md) apply to the routed hardware. See the [gate circuit hold](fields/SWITCH-HOLD.md) before reviewing switching results.
+
 ## Scope and boundaries
 
 - Two sensored three-phase permanent-magnet motors on one 12-series battery branch. Use the 24 to 50.4 V input study, 30 A continuous objective and 60 A burst objective per motor as design inputs. No current, duty, voltage or cooling rating is granted.

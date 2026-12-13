@@ -1,0 +1,83 @@
+{
+  "KiPI": {
+    "url": "https://github.com/drewsum/KiPI",
+    "authors": "Drew Maatman",
+    "license": "GPL-3.0-or-later",
+    "version": "1.0.3",
+    "commit": "673743097c83d60bf50ef52761ab4f0bcdb4ba03",
+    "git_tree": "0d38c0b111a70674eda2ae504f4d101c5983e9ad",
+    "github_verification": "valid",
+    "sha256": "fa35a9e939d05ae7b90c2e0d4f16e9b7634cb6db61f7a84cebfb58f37e5571ce",
+    "notices": {
+      "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  "KiCad_Thermal_Sim": {
+    "url": "https://github.com/PoeAlex/KiCad_Thermal_Sim",
+    "authors": "PoeAlex",
+    "license": "MIT",
+    "version": "0.6.1",
+    "commit": "7bea4efe77a193eddc3ef761bb4a8f8be8ead2b3",
+    "git_tree": "77b0fca19e7f4268108e2f14a789228fb50d5b26",
+    "github_verification": "unsigned",
+    "sha256": "8db5f97290cddd28a6b8bb70e6694e79198966eaab5cb54276acc61c4cf98e57",
+    "notices": {
+      "LICENSE.txt": "c6fe027516009a53ccd6b7a98e461f646982622801bf5fe54f42c19aad54b250"
+    }
+  },
+  "kicad-fab-check": {
+    "url": "https://github.com/creopus/kicad-fab-check",
+    "authors": "Creopus AI Private Limited",
+    "license": "Apache-2.0",
+    "version": "64ffb19",
+    "commit": "64ffb19852abc824e286ff33ce15fbde8abee7da",
+    "git_tree": "26f35d3de99b40b763e2c2d9069f14fa8138e2a2",
+    "github_verification": "valid",
+    "sha256": "194f717f22145fe7a825dba6d46094ca40e3e9a5a04c12cdd8b7eccbd0b084a7",
+    "notices": {
+      "LICENSE": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "NOTICE": "b41cad740c568a448f9a12ceeb54fd45795348f1430e7b7746efef637bd2bf96"
+    }
+  },
+  "kisi": {
+    "url": "https://github.com/riehlies/kisi",
+    "authors": "David Riehl and kisi contributors",
+    "license": "GPL-3.0-only",
+    "version": "0.3.4",
+    "commit": "5c1daf841163164ce610cf9e4eef3e2a56e1c782",
+    "git_tree": "dd65434c761d3177b0a64d37e1bb168e73b7db6a",
+    "github_verification": "valid",
+    "sha256": "c09faf198ea408872c656e096b9440676dee9a0923342b36906163e560318ec7",
+    "notices": {
+      "LICENSE": "3972dc9744f6499f0f9b2dbf76696f2ae7ad8af9b23dde66d6af86c9dfb36986"
+    }
+  },
+  "pypeec": {
+    "url": "https://github.com/otvam/pypeec",
+    "authors": "Thomas Guillod, Dartmouth College (paper with Charles R. Sullivan)",
+    "license": "MPL-2.0",
+    "version": "754a734",
+    "commit": "754a7342ebdcec3fd52c5df08701b2707f4dcf6b",
+    "git_tree": "41e2ede45c6d08da03cf7f7060d84cbf0e64f609",
+    "github_verification": "unsigned",
+    "sha256": "e3b72cdef0af82a5b73841e782b3603bf9c7f1f1fe23abb4e0fc81c4e9933fff",
+    "notices": {
+      "LICENSE.txt": "3f3d9e0024b1921b067d6f7f88deb4a60cbe7a78e76c64e3f1d7fc3b779b9d04",
+      "CITATION.cff": "f39c7aa5f194da2dcd6a03e3912295f5359792d31574458550f4dc974d5c69ae"
+    }
+  },
+  "pcb-thermal-lab": {
+    "url": "https://github.com/gerhardmalberg/pcb-thermal-lab",
+    "authors": "Gerhard Malberg",
+    "license": "Apache-2.0",
+    "version": "0.1.0",
+    "commit": "df0f63b753a11d865cbe7128c5cdfece37c38258",
+    "git_tree": "296b546208965526ad69288aa10e0eefe6f4ae3a",
+    "github_verification": "unsigned",
+    "sha256": "28bdb448f25121b075901ad99a540522300382bbe13c726a3d934c581c21f120",
+    "notices": {
+      "LICENSE": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "NOTICE": "0a27c38581f69a21cfc10716ec70432668e1715eaf788796f685be2e73f2b399"
+    }
+  }
+}
