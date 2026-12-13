@@ -62,6 +62,9 @@ def one(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None,detector=No
             source_nh=0,kelvin=False,ramp_start=False,common=0,settle=3000):
     text=coupled(config,gate,sign,ind,route,bus,method,step,scale,sink,detector,
                  source_nh=source_nh,kelvin=kelvin,ramp_start=ramp_start,common=common,settle=settle)
+    return analyze(text,config,sign,bus,ind,detector,ramp_start,settle,source_nh,common)
+
+def analyze(text,config,sign,bus,ind,detector,ramp_start,settle,source_nh,common,low=0):
     def observe(t,h,l,gh,gl,ih,il,branch,v,permit,slew,sensor):
         ns=t*1e9-(1500+settle if ramp_start else 1500)
         sel=ns>=0
@@ -85,7 +88,8 @@ def one(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None,detector=No
                     channel_A=max(ih[sel]),fault_V=max(max(h[sel]),max(l[sel])),
                     initial_A_us=ramp,branch_flux=residual,tail_A=branch[-1],
                     fault_uJ=np.trapezoid(np.maximum(ih[sel]*h[sel],0),t[sel])*1e6)
-    return measure(text,config,sign*60,bus,12,observe,5,source_nh=source_nh,common=common)
+    return measure(text,config,sign*60,bus,12,observe,5,source_nh=source_nh,common=common,
+                   idle_bias=low,drive_low=low)
 
 def vectors():
     for c,gate,sign,L,route,bus in product(CONFIGS[2:4],(10,22),(1,-1),(.5,2,4),

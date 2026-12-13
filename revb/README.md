@@ -393,3 +393,15 @@ python3 -B revb/idle.py --dual "$d/dual-hint.csv" hint 3
 python3 -B revb/idle.py --dual-summary "$d"/dual-{anode,cathode}.csv
 python3 -B revb/idle.py --dual-summary "$d"/dual-{anode,cathode,hint}.csv
 ```
+
+Replay the same component assumptions with the [late active branch trip](storage_trip.py). Retain all four runs, including the failures.
+
+```bash
+for p in anode cathode; do
+  python3 -B revb/storage_trip.py "$d/trip-$p.csv" "$p" 1
+done
+python3 -B revb/storage_trip.py --compare "$d"/trip-{anode,cathode}.csv > "$d/trip-summary.csv"
+python3 -B revb/storage_trip.py "$d/trip-anode5.csv" anode 5
+python3 -B revb/storage_trip.py "$d/trip-hint.csv" hint 3
+python3 -B revb/storage_trip.py --compare "$d"/trip-{anode,cathode,anode5,hint}.csv > "$d/trip-full.csv"
+```

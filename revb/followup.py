@@ -6,7 +6,7 @@ from cases import ROOT,check
 import pack_grants
 import settling,diode_storage
 import reset_race
-import idle,snubber_heat
+import idle,snubber_heat,storage_trip
 import engagement,diode_bridge,snubber
 import shared_dump
 import thermal_loss
@@ -95,6 +95,13 @@ def run():
         if not missing:
             quiet=x['idle_bias_V']=='-2' and float(x['common_nH'])<=.5
             check((float(x['idle_A'])==0)==quiet,'off drive sensitivity')
+    trip=[E/f'trip-{s}.csv' for s in ('anode','cathode','anode5','hint')]
+    for file,paths,count in [('trip-summary.csv',trip[:2],3),('trip-full.csv',trip,6)]:
+        compare(file,storage_trip.compare,*paths)
+        valid=[r for r in rows(file) if r['status']=='consistent']
+        check(len(valid)==count and all(r['bus']=='50.4' and float(r['peak_A'])>80
+              and float(r['peak_V'])>float(r['fault_V']) and float(r['tail_A'])>25
+              for r in valid),'late shutdown with storage')
     dual=[E/f'dual-{s}.csv' for s in ('anode','cathode','hint')]
     for file,paths in [('dual-summary.csv',dual[:2]),('dual-full.csv',dual)]:
         compare(file,idle.compare,*paths,mode='dual')

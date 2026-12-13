@@ -102,3 +102,18 @@ Give both drivers the same ideal −2 to 12 V range. Retain the 2.5 V idle thres
 [Eleven of sixteen groups agreed](evidence/dual-full.csv). The 10 Ω model reached 156.62 V under stress. With 15 Ω all four full-pack cases stayed below 120 V and both positive stress cases stayed below 139 V. Those six groups showed no idle channel current. Neither resistor has complete reverse-current stress coverage. The [first comparison](evidence/dual-summary.csv) and a repeat with different charge scaling and DC starting guesses have the same five gaps. Across 144 solves 65 failed. A missing comparison gives no margin credit.
 
 The slower edge warrants further study. Its costs include additional heat and a separate negative supply with startup, undervoltage and loss-of-bias behavior to validate. The phase temperature estimates above still use 0 to 12 V. No timing, cooling or voltage rating changes follow from this screen.
+
+## Branch fault with both gates biased
+
+[The combined trial](storage_trip.py) uses the same component assumptions as the two-rail comparison above. The gate command rises after 500 ns and the 0.5 µH branch connects after 1.5 µs. The mask path is unavailable. The surviving active driver shutdown uses the late detector threshold, 40 ns filter and 55 ns transport delay. Compare the largest voltage over the entire simulation with the maximum from branch closure onward. The fault current column uses the imposed 60 A plus the new branch current. The detector sees this sum only. It cannot establish immunity to recovery pulses at a real shunt.
+
+The moving numerical reference preserves the reflected power branch and its voltage sense together. Keep the existing branch flux, initial ramp, pre-fault conduction, latch, delay and transfer checks. Compare voltage, current, time, channel energy and rail damping with the same tolerances as the earlier source trip study, checking final gate voltage relative to −2 V. This trial does not check the added capacitors' loss or recovery charge agreement. Shutdown ends channel conduction while residual branch current can still flow.
+
+The [first 96 runs](evidence/trip-summary.csv) gave three comparisons. Two repeats with alternate charge scaling brought the [combined count](evidence/trip-full.csv) to six of sixteen. There were 126 solver failures in 192 attempts. No elevated-link group completed. At 50.4 V with 0.25 nH shared, both directions agreed for each resistor. The largest voltage came at ordinary turn-on. The maxima below include only those matched cases.
+
+| Gate Ω | Whole record V | During fault V | Sensed A | Time to transfer ns | Driven channel fault µJ | Residual branch A |
+|---|---|---|---|---|---|---|
+| 10 | 137.68 | 109.50 | 89.61 | 334.0 | 96.82 | 25.48 |
+| 15 | 119.85 | 100.64 | 92.31 | 373.0 | 139.49 | 28.15 |
+
+These are rounded upward. Both exceed the ±80 A measurement range. The slower drive reduces voltage at the cost of more fault energy and current. Keep [wider sensing](RECOVERY.md#separate-detection-speed-from-measurement-range) as a diagnostic option. It cannot protect a switch against the additional energy. No evidence here establishes survival or independent interruption. Retain the unresolved [anode](evidence/trip-anode.csv), [cathode](evidence/trip-cathode.csv), [rescaled](evidence/trip-anode5.csv) and [DC hint](evidence/trip-hint.csv) attempts.
