@@ -425,3 +425,5 @@ bash revb/projected.sh 0
 ```
 
 The sweep requests fixed bias magnitudes via the study input for H only. The second build generates a temporary pair with [the new table](rtl/projected.sv), exhausts angles and boundary commands on the component, then compares all nominal closed-loop rows to the injected sweep. Offset arguments other than zero are sensitivity trials. No synthesis or device timing is implied.
+
+Reproduce the [detected trip extension](RECOVERY.md#holding-an-already-detected-fault) with `python3 -B revb/trip_hold.py` and `python3 -B revb/trip_hold.py --refine`. The initial duration check must fail. The refined run keeps the same acceptance criteria.

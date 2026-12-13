@@ -5,7 +5,7 @@ import csv,json,hashlib
 from cases import ROOT,check
 import pack_grants
 import settling,diode_storage,early,projection,projected
-import reset_race
+import reset_race,trip_hold
 import idle,snubber_heat,storage_trip
 import engagement,diode_bridge,snubber
 import shared_dump
@@ -27,6 +27,10 @@ def compare(filename,fn,*args,**kwargs):
     check((E/filename).read_text()==capture(fn,*args,**kwargs),filename+' differs')
 
 def run():
+    try:trip_hold.verify(rows('hold-initial.csv'))
+    except AssertionError as err:check(str(err)=='hold time','initial extension failure')
+    else:raise AssertionError('lost pulse duration negative control')
+    trip_hold.verify(rows('hold-refined.csv'))
     compare('projection-summary.csv',projection.compare,E/'projection.csv')
     check(capture(projected.render)==(ROOT/'rtl/projected.sv').read_text(),'projected ROM')
     capture(projected.verify,E/'projection.csv',E/'projected.csv',0)

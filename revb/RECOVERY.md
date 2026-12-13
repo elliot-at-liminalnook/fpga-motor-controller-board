@@ -410,3 +410,13 @@ At 06c8a5a the Python recorder raised a packing exception on an out-of-range pos
 A torn update at 241220d erased the only usable record when the two simulated flash pages had been restored in reverse order. The writer chose the target by version parity. It now writes opposite the actual current page. Two different valid records with the same generation previously selected one by list order. [Store](control.py) now returns no calibration and rejects updates until that ambiguity is resolved. Identical duplicates can still advance.
 
 [Regression cases](integration.py) cover the swapped-page interruption, matching and conflicting replicas, immutable provisioning identity, Boolean versus integer identities and an invalid commit indicator. These checks model atomic page selection and recovery. They cannot establish real flash behavior during power loss or authenticate records.
+
+## Holding an already detected fault
+
+A [clock-free simulation](trip_hold.py) keeps the immediate raw trip in each path. A separate local capacitor charges during that path's trip and discharges more slowly. It can delay release of the inhibit. This gives the manual clear memory time to drain. No new pulse is issued to the power stage.
+
+The 1.12 ns detected event with a 0.5 ns charge and 50 ns discharge time constant kept the inhibit active for about 30.15 ns. The nine second-clear collisions stayed off, including either output stuck permissive. All nine restarted without extension. All nine also restarted with a 2 ns charge time constant because the capacitor never reached threshold. With 47 pF ready memory the 0.5 ns example caught the 0.4 and 0.6 ns tests. A 1 ns charge time missed both. Startup with clear held stayed off, and fresh clears worked in the tested cases.
+
+The [initial 78 comparisons](evidence/hold-initial.csv) missed the 0.18 ns duration tolerance by reporting up to 1.378 ns error. The [repeat](evidence/hold-refined.csv) pins integration points 0.1 ps on either side of each detector crossing and tightens relative tolerance to 10⁻⁵. The 40 and 20 ps maximum steps now agree with the analytical outcomes, with worst duration error 0.033 ns or less. The derivation adds the time for the peak voltage to decay to half scale only if the trip charged the memory above half.
+
+This illustrates a pulse-capture requirement. There is no evidence a physical detector sees such a short event. Switch, comparator and parasitic delays, threshold spread, power failure and independent implementation remain unresolved. No faster physical protection is credited.

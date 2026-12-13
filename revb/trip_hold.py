@@ -1,0 +1,116 @@
+"""Normalized independent extension of a detected trip. No change to the direct path."""
+from itertools import product
+from math import expm1,log,exp
+import csv,sys
+import numpy as np
+from cases import check
+from manual_veto import fixture
+from commutation import transient
+
+def grid():
+    # Retain a slow charge path and a missed pulse as negative controls.
+    for path in ('none','A_output','B_output'):
+        for place in ('rise','early','late','arming','fresh','startup'):
+            for tau in (0,.5,2):
+                yield path,place,1.12,tau,40
+        for width,tau,cap in product((.4,.6,1.12,2.6),(.5,1), (47,)):
+            yield path,'rise',width,tau,cap
+
+def duration(width,tau):
+    # Normalized time constants in ns. A reservoir charges to 1-exp(-w/tau)
+    # and decays to the threshold after the detected event has ended.
+    peak=-expm1(-width/tau) if tau else 0
+    return width+(50*log(peak/.5) if peak>.5 else 0)
+
+def outcome(place,width,tau,cap):
+    if place=='startup':return 'inhibited'
+    total=duration(width,tau)
+    if total<15/11*log(2):return 'missed'
+    if place=='fresh':return 'fresh_reset'
+    # At entry to the fault, the manual line has been high for roughly
+    # 14.55 ns in the arming case. It rose 1 ns early in the early case.
+    # Before the second edge, ready has recharged since the first pulse.
+    ready=1-exp(-200.5/cap)
+    run=1
+    if place=='arming':
+        ready*=exp(-14.55/cap)
+        run=1-exp(-14.55/15)
+    else:
+        ready*=exp(-101/cap)
+        ready=1-(1-ready)*exp(-(298.55-(place=='early'))/cap)
+        if place=='early':ready*=exp(-1/cap)
+    run*=exp(-total*11/15)
+    ready*=exp(-total*21/cap)
+    if ready>.5 and cap*log(2*ready)>15*log(2*(1-run)):return 'restarted'
+    return 'inhibited'
+
+def simulate(path,place,width,tau,cap,step,refine=False):
+    deck=fixture('pulse2',path,step,cap,100,1)
+    fault=215 if place=='arming' else 600
+    offset={'early':-1,'late':.25}.get(place,0)
+    edge=fault+offset
+    clear='0 0 200n 0 201n 1 301n 1 302n 0'
+    command=clear+f' {edge}n 0 {edge+.1}n 1'
+    if place=='arming':command=clear
+    if place=='startup':command='0 1'
+    if place=='fresh':command=clear+' 800n 0 801n 1'
+    deck=deck.replace(clear+')',command+')')
+    deck=deck.replace('1u 1n 1n 2n 20u',f'{fault}n .1n .1n {width-.1}n 20u')
+    end=900 if place=='fresh' else fault+120
+    deck=deck.replace('4u 0 ',f'{end}n 0 ')
+    check(f'{command})' in deck and f'{fault}n .1n' in deck,'stimulus')
+    if refine:
+        # Force integration breakpoints just either side of both detector
+        # crossings. The timing source has no connection to the latch.
+        knots=' '.join(f'{x+delta:.5f}n {value}' for x in
+                       (fault+.05,fault+.05+width)
+                       for delta,value in ((-.0001,0),(.0001,1),(.0002,0)))
+        deck=deck.replace('.tran ',f'.options reltol=1e-5\nVmark mark 0 PWL(0 0 {knots})\n.tran ')
+    if tau:
+        for p in 'AB':
+            original=f'Bok{p} ok{p} 0 '
+            check(deck.count(original)==1,'detector')
+            # Keep raw trip assertion direct. Only its release can be delayed.
+            deck=deck.replace(original,f'Bok{p} raw{p} 0 ')
+            extra=(f'Cmem{p} mem{p} 0 1p IC=0\n'
+                   f'Bmem{p} mem{p} 0 I=(V(raw{p})>0.5) ? V(mem{p})/50000 : (V(mem{p})-1)/{1000*tau}\n'
+                   f'Bext{p} ok{p} 0 V=(V(raw{p})>0.5 && V(mem{p})<0.5) ? 1 : 0\n')
+            deck=deck.replace('.tran ',extra+'.tran ')
+    deck=deck.replace('wrdata out','wrdata data').replace('v(current)\n','v(okA) v(okB)\n')
+    t,mask,dis,qa,qb,a,b=transient(deck).T
+    t*=1e9
+    check(t[-1]>end-.01 and np.all(np.diff(t)>0) and np.all(a==b),'trace')
+    bad=np.flatnonzero(a<.5)
+    elapsed=t[bad[-1]+1]-t[bad[0]]
+    on=(mask>.5)&(dis<.5)
+    if place=='startup':
+        check(not any(on),'held at boot')
+        return 'inhibited',elapsed
+    check(all(on[(t>fault-2)&(t<fault)]) and any(t<fault),'prior permission')
+    off=np.flatnonzero((t>=fault)&~on)
+    if not len(off):return 'missed',elapsed
+    later=t[off[0]:][on[off[0]:]]
+    if place=='fresh':
+        check(len(later)>0 and 810<later[0]<812 and all(on[t>=815]),'fresh clear')
+        return 'fresh_reset',elapsed
+    return ('restarted' if len(later) else 'inhibited'),elapsed
+
+def run(refine=False):
+    w=csv.writer(sys.stdout,lineterminator='\n')
+    w.writerow('path place width_ns rise_ns ready_pF analytic_ns coarse_ns fine_ns predicted coarse fine'.split())
+    for x in grid():
+        _,place,width,tau,cap=x
+        (m,a),(n,b)=[simulate(*x,h,refine) for h in (.04,.02)]
+        w.writerow([*x,duration(width,tau),a,b,outcome(place,width,tau,cap),m,n])
+        sys.stdout.flush()
+
+def verify(rows):
+    for r,x in zip(rows,grid(),strict=True):
+        _,place,width,tau,cap=x
+        check(tuple(r.values())[:5]==tuple(map(str,x)),'extension identity')
+        d=duration(width,tau)
+        check(float(r['analytic_ns'])==d and all(abs(float(r[k])-d)<.18 for k in
+              ('coarse_ns','fine_ns')),'hold time')
+        check(r['predicted']==r['coarse']==r['fine']==outcome(place,width,tau,cap),'inhibit state')
+
+if __name__=='__main__':run(sys.argv[1:]==['--refine'])
