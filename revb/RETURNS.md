@@ -78,3 +78,14 @@ python3 -B revb/source_trip.py --split-compare "$d/split.csv"
 ```
 
 For these tables the return column is the shared portion in nH. The nH column is the total per source.
+
+## Longer initialization check
+
+Allowing an additional microsecond before the capture window recovered three more branch groups. The [ordinary retry](evidence/source-long.csv) left [55 of 56 groups consistent](evidence/source-full.csv). The [branch retry](evidence/source-trip-long.csv) brought the [combined set](evidence/source-trip-full.csv) to 33 consistent, seven incomplete and two above the spread limit. All attempts remain recorded. The 246 V counterexample persists.
+
+```sh
+python3 -B revb/source_study.py "$d/source-long.csv" 1 --ramp --long --reverse-kelvin
+python3 -B revb/source_study.py --compare "$d/source.csv" "$d/source-dc.csv" "$d/source-ramp.csv" "$d/source-reverse2.csv" "$d/source-reverse5.csv" "$d/source-long.csv"
+python3 -B revb/source_trip.py --long "$d/source-trip-long.csv"
+python3 -B revb/source_trip.py --compare "$d/source-trip.csv" "$d/source-trip2.csv" "$d/source-trip-long.csv"
+```

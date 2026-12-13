@@ -3,7 +3,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 import csv,json
 from cases import ROOT,check
-import transfer,source_study,source_trip,manual_veto
+import transfer,source_study,source_trip,manual_veto,short_veto
 import gate_corners,shutdown,fault_loop,fast_trip,sense_budget,motor,startup,range_check,ripple,wide
 
 E=ROOT/'evidence'
@@ -48,6 +48,20 @@ def run():
         else:
             a,b=float(r['coarse_ns']),float(r['refined_ns'])
             check(abs(a-b)<1 and 10<b<12,'trip RC check')
+    for r,vector in zip(rows('short-veto.csv'),short_veto.vectors(),strict=True):
+        case,path,shunt=vector
+        check((r['case'],r['broken'],int(r['ohms']))==vector,'short pulse identity')
+        delay=float(r['refined_ns']) if r['refined_ns'] else None
+        short_veto.validate(case,shunt,r['outcome'],delay)
+        check((delay is None and not r['coarse_ns']) or
+              abs(float(r['coarse_ns'])-delay)<.3,'short capture steps')
+    compare('source-full.csv',source_study.compare,
+            *(E/f'source{k}.csv' for k in ('','-dc','-ramp','-reverse2','-reverse5','-long')))
+    compare('source-trip-full.csv',source_trip.compare,E/'source-trip.csv',E/'source-trip2.csv',
+            E/'source-trip-long.csv')
+    for name,counts in [('source-full.csv',[55,1,0]),('source-trip-full.csv',[33,7,2])]:
+        check([sum(r['status']==x for r in rows(name)) for x in ('consistent','missing','disagreement')]
+              ==counts,'longer initialization')
     paths=rows('source-all.csv')
     check(sum(r['status']=='consistent' for r in paths)==55,'initial return coverage')
     shared=[r for r in paths if r['nH']=='5' and r['return']=='shared']

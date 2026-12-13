@@ -260,3 +260,5 @@ Run `python3 -B revb/integration.py` for the state transitions and `python3 -B r
 Run `python3 -B revb/resolve_trip.py board/rev-b/out/trip-repeat` to regenerate fast and sense retries and combined comparisons. The follow-up command recomputes both summaries from the stored attempts. Run `python3 -B revb/range_check.py --complete` for the expanded sensor screen. The default reproduces the original 47-group comparison.
 
 See [source-return studies](RETURNS.md) for switching rebuilds. Run `python3 -B revb/manual_veto.py > board/rev-b/out/manual-veto.csv` to regenerate the stuck-clear and pulse-width comparisons. The script expects the original restart failures and both versions' short-pulse misses.
+
+Run `python3 -B revb/short_veto.py > board/rev-b/out/short-veto.csv` to repeat the post-detector pulse test. Keep the narrow missed events as negative controls.

@@ -22,7 +22,7 @@ def qualify(text,rc):
         lines.append(line)
     return '\n'.join(lines)+'\n'
 
-def fixture(case,path,step,rc):
+def fixture(case,path,step,rc,shunt=None):
     text=net('stop',path,step)
     pulse='0 0 200n 0 201n 1 301n 1 302n 0'
     stimulus={
@@ -35,19 +35,27 @@ def fixture(case,path,step,rc):
         'bounce':pulse+' 1200n 0 1201n 1 2050n 1 2051n 0 2056n 0 2057n 1',
     }
     duration=1000
-    if case.startswith('pulse'):
+    if case=='runt':
+        duration=.4
+        manual=pulse
+    elif case.startswith('pulse'):
         duration=int(case[5:])
         manual=pulse
     else:manual=stimulus[case]
     text=text.replace('Vclear clear 0 PULSE(0 1 0.2u 1n 1n 100n 20u)',f'Vclear clear 0 PWL({manual})')
     text=text.replace('1u 1n 1n 1u 20u',f'1u 1n 1n {duration}n 20u')
     check('Vclear clear 0 PWL' in text and f'1n 1n {duration}n' in text,'stimulus')
+    if case=='runt':text=text.replace('1u 1n 1n 0.4n','1u 0.1n 0.1n 0.4n')
     if rc:text=qualify(text,rc)
+    if shunt:
+        for p in 'AB':
+            pull=f'Btrip{p} q{p} 0 I=(V(ok{p})<0.5) ? V(q{p})/{shunt} : 0'
+            text=text.replace('.tran ',pull+'\n.tran ')
     return text
 
-def observe(case,path,step,rc):
+def observe(case,path,step,rc,shunt=None):
     with tempfile.TemporaryDirectory() as d:
-        Path(d,'case.cir').write_text(fixture(case,path,step,rc))
+        Path(d,'case.cir').write_text(fixture(case,path,step,rc,shunt))
         p=subprocess.run(['ngspice','-b','case.cir'],cwd=d,capture_output=True,text=True,timeout=15)
         check(not p.returncode and 'aborted' not in p.stderr.lower(),p.stderr)
         t,a,b,*_=np.loadtxt(Path(d,'out')).T
