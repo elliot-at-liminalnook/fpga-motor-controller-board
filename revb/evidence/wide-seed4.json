@@ -1,0 +1,63 @@
+{
+  "H": {
+    "achieved_MHz": 169.49151611328125,
+    "multiplier_ns": [
+      7.674,
+      7.348
+    ],
+    "calibrated_routes": 11,
+    "utilization": {
+      "ALU": {
+        "available": 17280,
+        "used": 1340
+      },
+      "BSRAM": {
+        "available": 56,
+        "used": 8
+      },
+      "DFF": {
+        "available": 23040,
+        "used": 3000
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 4
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "IOB": {
+        "available": 240,
+        "used": 34
+      },
+      "LUT4": {
+        "available": 23040,
+        "used": 4680
+      },
+      "MULTALU27X18": {
+        "available": 28,
+        "used": 2
+      },
+      "PINCFG": {
+        "available": 1,
+        "used": 1
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "warnings": [
+      "Warning: Failed to route net 'unit.core.write_LUT3_I2_F[2]' from X91Y30/F5 to X23Y16/A2 using dedicated routing.",
+      "Warning: Failed to route net 'unit.core.write_LUT3_I2_F[2]' from X91Y30/F5 to X21Y1/C6 using dedicated routing.",
+      "Warning: Failed to route net 'unit.core.write_LUT3_I2_F[2]' from X91Y30/F5 to X21Y1/C1 using dedicated routing.",
+      "Warning: Failed to route net 'cause[7]' from X2Y0/F5 to X24Y16/C3 using dedicated routing.",
+      "Warning: Failed to route net 'cause[7]' from X2Y0/F5 to X23Y19/D0 using dedicated routing."
+    ]
+  }
+}
