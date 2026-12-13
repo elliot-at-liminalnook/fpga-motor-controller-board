@@ -32,6 +32,20 @@ class Selection(unittest.TestCase):
         self.assertEqual(len(group),14)
         self.assertEqual({p.mpn for p in group},{'CC0805KKX7R8BB225'})
 
+    def test_adc_only_small_resistors(self):
+        from dataclasses import replace
+        from passive_check import read,verify,HERE
+        small=[p for p in circuit().parts.values() if '_0402_' in p.land]
+        self.assertEqual(len(small),16)
+        data=read('RC0402FR-07470RL',(HERE/'passives.md').read_text())
+        for p in small:
+            verify(p,data)
+        for field in ({'volt':25},{'watt':.04}):
+            with self.assertRaises(AssertionError):
+                verify(small[0],replace(data,**field))
+        with self.assertRaises(AssertionError):
+            verify(replace(small[0],key='LIMIT.IS'),data)
+
     def test_preserve_register(self):
         with tempfile.TemporaryDirectory() as folder:
             path=Path(folder)/'index.md'

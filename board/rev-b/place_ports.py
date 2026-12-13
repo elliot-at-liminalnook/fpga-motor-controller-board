@@ -33,9 +33,22 @@ def sensor(c):
     p('CDP',222.45,100.6,-90)
     p('RDO',224,94.05)
     p('CS',227.5,94.05)
+    p('LIM3',252.86,94.7,180)
+    p('LIM7',225.96,91.,180)
     for j in range(3):
-        p('DRV'+str(j+4),213,96.65+2*j)
-        p('LP'+str(j+4),216.6,96.65+2*j)
+        y=96.31+2*j
+        x=212.29
+        p('DRV'+str(j+4),x,98.64 if j==1 and c.name=='SENSA' else y)
+        p('LP'+str(j+4),x+3.10,y)
+        p('LIM'+str(j+4),x+5.60,y+.81)
+        # Slow temperature taps above the converters. The two sides
+        # leave different gaps for the encoder and CAN lines.
+        y=(86.81 if c.name=='SENSA' else 90.64)+1.68*j
+        if c.name=='SENSB' and j<2:
+            x+=2.15
+        p('RT'+str(j),x,y)
+        p('CT'+str(j),x+3.10,y)
+        p('LIM'+str(j),x+5.60,y+.81)
 
 
 def shared(c):

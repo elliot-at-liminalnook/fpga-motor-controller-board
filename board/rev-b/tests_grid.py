@@ -151,5 +151,20 @@ class MapCheck(unittest.TestCase):
             findings(b,'same-row')
 
 
+    def test_replay_partition(self):
+        # The original 402 pairs predate the branch reference and
+        # the six independent thermal filters. Route each exactly once.
+        import json
+        from paths import CACHE
+        from centre import FROZEN
+        manual={'BR_ZERO','BR_I','BR_V'}
+        adc={f'SENS{axis}_ADC{j}' for axis in 'AB' for j in range(3)}
+        routed={p[0] for p in json.loads((CACHE/'centre.json').read_text())}
+        self.assertEqual(FROZEN,manual)
+        self.assertFalse(manual & routed)
+        self.assertTrue(adc <= routed)
+        self.assertEqual(len(manual | routed),208)
+
+
 if __name__=='__main__':
     unittest.main()

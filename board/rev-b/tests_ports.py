@@ -21,6 +21,38 @@ class Interfaces(unittest.TestCase):
         result=findings(b,'offset-ground')
         self.assertEqual((result['hole_to_hole'],result['clearance']),(1,2))
 
+    def test_first_input_resistors(self):
+        from layout import H
+        # Three local signal clashes and one pair of overlapping
+        # footprints in the first populated 16-channel filter trial.
+        b=Layout()
+        a=Cell(b,'SENSA')
+        d=Cell(b,'SENSB',480,H,180)
+        c=Cell(b,'SENS')
+        can=Cell(b,'CAN')
+        can.part('PULL',269.75,149.9)
+        d.part('RT1',212.29,92.32)
+        d.part('DRV6',212.29,100.31)
+        d.part('DRV5',212.29,98.31)
+        c.track('VB_BUF',[(269.04,138.99),(269.04,143.305),d.coord(*d.pin('DRV5'))],.19)
+        a.part('DRV6',212.29,100.31)
+        a.part('DRV5',212.29,98.31)
+        a.track('BR_ZERO',[(212.98,105.72),(212.98,99.825),'DRV5'],.20)
+        a.part('LIM3',252.66,94.7,180)
+        a.part('LOAD1',255.4,96.7)
+        a.track('A_LOAD_IN',[(252.9,88.55),(252.9,95.025),'LOAD1'],.22)
+        errs=findings(b,'first-input-stops')
+        self.assertEqual(errs['courtyards_overlap'],1)
+        self.assertEqual((errs['shorting_items'],errs['clearance']),(5,1))
+
+    def test_load_path_vs_differential(self):
+        b=Layout()
+        c=Cell(b,'SENSA')
+        c.part('TD',249.45,92.4,180)
+        c.part('LOAD1',255.4,96.7)
+        c.track('A_LOAD_IN',[(251.45,90.80),(251.45,95.00),(253.15,96.7),'LOAD1'],.22)
+        self.assertEqual(findings(b,'load-vs-data')['shorting_items'],1)
+
     def test_module_clearance(self):
         b=Layout()
         module(Cell(b,'SOM',X,Y))
@@ -254,6 +286,98 @@ class Interfaces(unittest.TestCase):
         c.part('JA',287.3,139)
         c.part('C2',282.05,142.55,180)
         self.assertEqual(findings(b,'header-overlap')['courtyards_overlap'],1)
+
+
+    def test_filter_stitch(self):
+        b=Layout()
+        c=Cell(b,'SENSA')
+        c.part('DRV5',212.29,98.31)
+        c.via(G,213.3,97.6,.5,.22)
+        with self.assertRaisesRegex(ValueError,'net rewrite'):
+            b.output(OUT/'proof-filter-return')
+
+    def test_filter_crossings(self):
+        b=Layout()
+        c=Cell(b,'SENSA')
+        c.part('DRV5',212.29,98.31)
+        c.part('LIM6',217.89,101.12)
+        c.via('BU_MCLK',212.55,97.65,.5,.22)
+        c.track('BU_MCLK',[(212.55,97.65),(210.35,97.65)],.16)
+        c.track('A_ENC_D',[(217.25,102.95),(219.55,100.65)],.16)
+        c.via(G,217.,86.81,.48,.21)
+        c.track('AW_TEMP',[(220.95,83.45),(215.45,88.95)],.16,BOT)
+        v=findings(b,'filter-crossings')
+        self.assertEqual((v['clearance'],v['hole_clearance']),(4,3))
+        from layout import track_assignments,k
+        from design import BASE
+        groups=[]
+        last=track_assignments(b.pcb)
+        c.via('MON_CLK',221.15,94.05,.5,.22)
+        c.track('.ADC7',[(224.67,91),(220.6,95.07)],.18,BOT)
+        groups.append(set(track_assignments(b.pcb))-set(last))
+        last=track_assignments(b.pcb)
+        c.track('MON_CLK',[(211.65,95.05),(210.15,96.55),(210.15,105)],.16,BOT)
+        c.track('MON_DATA',[(211.55,94.65),(209.35,96.85)],.16,BOT)
+        c.via('A_LOAD_BUF',210.3,96.31,.5,.22)
+        c.track('A_LOAD_BUF',[(210.30,103.02),(210.30,96.31)],.21,BOT)
+        groups.append(set(track_assignments(b.pcb))-set(last))
+        last=track_assignments(b.pcb)
+        d=Cell(b,'SENSB',480,242,180)
+        d.track('B_LOAD_IN',[(252.18,90.07),(252.18,92.91),(251.45,93.64),(251.45,95.00),
+                             (253.15,96.7)],.22)
+        for tag,x,y in [('A',252.35,92.35),('D',252.15,95.85),('Z',253.35,96.25)]:
+            d.via('B_ENC_'+tag,x,y,.5,.22)
+        # With no pad to choose the correct name, the surviving net
+        # varies with KiCad's UUID order. Detect every shorted group.
+        before=track_assignments(b.pcb)
+        groups.append(set(before)-set(last))
+        folder=OUT/'proof-filter-spurs'
+        with self.assertRaisesRegex(ValueError,'net rewrite'):
+            b.output(folder)
+        after=track_assignments(k.LoadBoard(str(folder/(BASE+'.kicad_pcb'))))
+        self.assertEqual(set(before),set(after))
+        for targets in groups:
+            self.assertGreater(len({before[i] for i in targets}),1)
+            self.assertTrue(any(before[i]!=after[i] for i in targets))
+            self.assertLess(len({after[i] for i in targets}),len({before[i] for i in targets}))
+
+
+    def test_load_clearance(self):
+        b=Layout()
+        c=Cell(b,'SENSB',480,242,180)
+        c.part('LIM3',252.86,94.7,180)
+        exit_pin(c,'LIM3:2',252.35,93.83,.2,.5,.22)
+        c.part('LOAD1',255.4,96.7)
+        c.track('B_LOAD_IN',[(252.9,92.79),(251.53,94.16),(251.53,94.64),(252.54,95.65),
+                             (253.70,95.65),(254.575,96.525),'LOAD1'],.22)
+        c.via('B_ENC_D',252.15,95.85,.5,.22)
+        c.track('B_ENC_D',[(252.15,95.85),(251.05,95.85)],.16)
+        v=findings(b,'load-clearance')
+        self.assertEqual((v['shorting_items'],v['clearance'],v['hole_clearance']),(1,4,3))
+        a=Cell(b,'SENSA')
+        a.part('CA',220.55,100.6,-90)
+        exit_pin(a,'CA:2',219.585,101.375,.3,.5,.22)
+        a.track('A_ENC_D',[(217.55,102.95),(219.85,100.65)],.16)
+        with self.assertRaisesRegex(ValueError,'net rewrite on 1 tracks'):
+            b.output(OUT/'proof-filter-ground')
+
+
+    def test_reference_filter_space(self):
+        b=Layout()
+        c=Cell(b,'SENSA')
+        c.part('LP6',215.39,100.31)
+        c.part('LIM6',217.6,101.12)
+        self.assertEqual(findings(b,'filter-space')['courtyards_overlap'],1)
+
+
+    def test_select_vs_filter_return(self):
+        b=Layout()
+        c=Cell(b,'SENSA')
+        c.part('CA',220.55,100.6,-90)
+        exit_pin(c,'CA:2',219.74,101.375,.3,.5,.22)
+        c.track('A_ADC_N',[(218.95,102.75),(222.55,99.15)],.16,BOT)
+        v=findings(b,'filter-select')
+        self.assertEqual((v['clearance'],v['hole_clearance']),(1,1))
 
 
 if __name__=='__main__':

@@ -191,7 +191,7 @@ The [two independent chains](logic_copper.py) use separate connector clamps, con
 
 Each top-entry connector uses a [local footprint](lands.py) with separate floating mounting tabs. The standard footprint gives both tabs one number. KiCad then requested ten extra electrical connections. The [regression](tests_pcb.py) reproduces that result and compares the size, shape and position of every new contact with the stock land pattern. The larger rectangular assembly envelope required moving one CAN connector and a nearby capacitor.
 
-The [control fixture](control_trial.py) checks local traces at their actual board locations. The complete assembly at this stage has **402 remaining connections on 201 nets**, including 75 unfinished tracks at the power sections and 45 open module vias. The board has no other design rule findings or schematic differences at this point. Rebuilding the updated schematic checks 3,911 pins on 1,091 electrical components.
+The [control fixture](control_trial.py) checks local traces at their actual board locations. The initial control-stage assembly had 402 open pairs. The reference measurement and the six temperature filters bring the current pre-route inventory to **409 pairs on 208 nets**. The control stage leaves 77 track ends and 45 module vias for the next step. The three measurement lines get separate manual routing. The fully routed board below closes every pair.
 
 ~~~sh
 python3 -B tests_controls.py
@@ -230,17 +230,18 @@ python3 -B clock_audit.py physical --step .05
 python3 -B route_review.py routes/centre.json
 ~~~
 
-The generator lays the six power sections, power bay, communications and control circuits. The [battery voltage and current pair](backbone.py) crosses the board inside, away from the phase switches. The [199 remaining signals](routes/centre.json) connect 400 pairs. All track assignments survive KiCad reload and refill. Editing the board by hand will not update those source files.
+The generator lays the six power sections, power bay, communications and control circuits. The [battery voltage and current pair](backbone.py) crosses the board inside, away from the phase switches. The original route connected 199 more signals. [Separating the six temperature readings from shutdown](fields/TEMPERATURE.md) raised that total to [205 signals](routes/centre.json). All track assignments survive KiCad reload and refill. Editing the board by hand will not update those source files.
 
 ### The route with the fewest vias hurt a critical clock
 
-I reserved the twelve 18 MHz sensor lines before routing the other 187 signals. A via is a plated hole that connects copper layers. Too many layer changes complicate the electrical return and add drill cost. The comparison counts only new signal vias in the central section.
+In the original search I reserved the twelve 18 MHz sensor lines before routing the other 187 signals. A via is a plated hole that connects copper layers. Too many layer changes complicate the electrical return and add drill cost. The comparison counts only new signal vias in the central section.
 
 | Search | New vias | Copper length | Decision |
 |---|---:|---:|---|
 | First complete search | 1,182 | 15.68 m | Reject. Five duplicate drills, eight narrow plane connections and nine solder conflicts. |
 | Increased penalty for vias | 915 | 16.25 m | Reject before full board checks. Fourteen layer changes on one sensor clock alone. |
-| Twelve sensor lines first, then local edits | 1,066 | 16.06 m | Retain. Ten additional signal vias in the central section. The twelve complete paths use 28 signal vias. Add 31 separate ground connections in the middle and two per phase. |
+| Twelve sensor lines first, then local edits | 1,066 | 16.06 m | First retained version. Ten additional signal vias in the central section. The twelve complete paths use 28 signal vias. Add 31 separate ground connections in the middle and two per phase. |
+| Revised temperature inputs | 1,082 | 16.10 m | Retain all twelve sensor lines. Add six low-speed measurements. Move one of the 31 central ground connections clear of the new filters. |
 
 The [search](centre.py) used the existing CPU router, a 0.1 mm grid and the [central clearance map](route_grid.py). The map now uses the complete board for drills and solder openings even when the endpoint finder inspects one signal at a time. [Regression cases](tests_grid.py) reproduce a crowded corner, duplicate holes, a narrow plane connection, a loose branch and a collision with a connector tab. I increased the minimum fill width of the large ground and logic pours from 0.20 to 0.28 mm. The fabrication floor remains 0.15 mm. The [final edits](finish_routes.py) move the two switching commands away from the long data trace and leave room for an unbroken ground strip at the module.
 
@@ -288,3 +289,16 @@ The [filled copper study](fields/README.md) compares the first complete route wi
 **Use [the four readings together](fields/METER.md).** A5 carries the zero-current voltage. A6 carries signed branch current. B5 carries link voltage. B6 now measures an independent 2.5 V standard. The [first change](fields/README.md#a-spare-input-can-distinguish-braking-current-from-battery-current) compensated for ground differences. The second also corrects the measurement scale when the supply varies. The independent current trip remains wired to the amplifier.
 
 Run `python3 -B tests_meter.py` here to check the mapping. The [decoder](meter.py) runs offline. The field-programmable gate array (FPGA) needs verified acquisition and calibration against this board.
+
+## Keep the converter out of the temperature shutdown path
+
+[The six temperature inputs](fields/TEMPERATURE.md) preserve the wired shutdown with a monitoring pin stuck at either supply rail in the tested model. The earlier connection could report a 110 °C sensor as a normal 25 °C sensor. Each converter input also has a resistor to limit the discharge current from its local capacitor.
+
+The revised board has 1,125 electrical parts, 3,983 symbol pins and 666 named nets. KiCad and the independent pin check agree. It has 4,249 vias and 12,107 track segments. All three branch measurement paths and the 205 signals in the central route list have continuous connections.
+
+The optional route search uses an intermediate board. To verify its input inventory, run these commands before starting a new search. The deterministic build above uses the saved routes.
+
+~~~sh
+python3 -B centre_trial.py --prepare
+python3 -B centre.py --inventory
+~~~

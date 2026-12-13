@@ -58,9 +58,9 @@ def axis(b,x):
             'Channel 5 reads link voltage. Channel 6 measures the 2.5 V reference. Channel 7 checks the sensor supply.'))
     monitors=['BR_ZERO','IB_BUF'] if x=='A' else ['VB_BUF',l('REF25')]
     for i,net in enumerate([n('LOAD_BUF'),*monitors],4):
-        b.r('DRV'+str(i),'47R',net,l('ADC'+str(i)))
-        b.cap('LP'+str(i),'47n' if net=='BR_ZERO' else '2n2',l('ADC'+str(i)),G)
-    channels=[x+p+'_TEMP' for p in 'UVW']+[n('MOTOR_TEMP'),l('ADC4'),l('ADC5'),l('ADC6'),l('SENS5')]
+        b.r('DRV'+str(i),'47R',net,l('CF'+str(i)))
+        b.cap('LP'+str(i),'47n' if net=='BR_ZERO' else '2n2',l('CF'+str(i)),G)
+    channels=[l('ADC'+str(i)) for i in range(8)]
     b.ic('ADC','ADS7038IRTER','channel:TI_RTE0016C_WQFN-16_3x3mm_P0.5mm_EP1.68mm',
          'SBAS979C p3 table 5-1, RTE, pin 17 exposed pad',
          'AIN2i AIN3i AIN4i AIN5i AIN6i AIN7i AVDDp DECAPa GNDp DVDDp CSni SDOt SCLKi SDIi AIN0i AIN1i EPp',
@@ -77,6 +77,15 @@ def axis(b,x):
              'GND_Fp GND_Sp ENi INp OUT_Si OUT_Fo',[G,G,V,V,l('REF25'),l('REF25')])
         b.cap('CREFI','1u',V,G)
         b.cap('CREFO','1u',l('REF25'),G)
+    # The ADS7038 inputs can be configured as digital outputs. Limit
+    # both the direct current into an input and the sampling capacitor
+    # discharge. The wired trips use the sensor side of the 590 kΩ taps.
+    for j,ph in enumerate('UVW'):
+        b.r('RT'+str(j),'590K',x+ph+'_TEMP',l('TF'+str(j)),prec=True)
+        b.cap('CT'+str(j),'100n',l('TF'+str(j)),G)
+    paths=[l('TF'+str(j)) for j in range(3)]+[n('MOTOR_TEMP'),l('CF4'),l('CF5'),l('CF6'),l('SENS5')]
+    for j,net in enumerate(paths):
+        b.r('LIM'+str(j),'470R',net,channels[j],'0402')
 
 
 def shared(b):

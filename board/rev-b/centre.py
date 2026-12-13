@@ -8,7 +8,7 @@ import math
 import re
 import time
 import numpy as np
-from centre_trial import work,SNAP,inspect
+from centre_trial import work,SNAP,inspect,check_snapshot
 from design import OUT,G,V,F,A,LEGS
 from layout import TOP,MID,BOT,Cell,leg_cells,k,xy
 from leg_routes import renamed,FRONT,BACK,END
@@ -24,7 +24,7 @@ POWER_ENDS={'D1_PRESENT':(58.05,80.05,BOT),
 FAST={n for ns in NETWORK.values() for n in ns}|{'TX_EN_SRC','TX_D0_SRC','TX_D1_SRC','XT_OUT','MDC_SRC'}
 SENSITIVE={'BR_I','BR_V','IB_BUF','VB_BUF','B_LOAD_BUF','A_LOAD_BUF','B_LOAD_DIV','A_LOAD_DIV'}
 SAMPLE={leg+'_'+tag for leg in LEGS for tag in ['SD','MCLK']}
-FROZEN={'BR_V','BR_I'}
+FROZEN={'BR_V','BR_I','BR_ZERO'}
 
 
 def open_signals():
@@ -32,7 +32,9 @@ def open_signals():
     def net(item):
         return re.search(r'\[(.*?)\]',item['description'])[1]
     count=Counter(net(v['items'][0]) for v in src['unconnected_items'])
-    assert sum(count.values())==402 and len(count)==201
+    check_snapshot(src)
+    assert len(count)==208 and all(count[n]==1 for n in FROZEN)
+    assert all(count[f'SENS{x}_ADC{k}']==1 for x in 'AB' for k in range(3))
     vias={net(v['items'][0]):tuple(v['items'][0]['pos'].values())
           for v in src['violations'] if v['type']=='via_dangling'}
     assert len(vias)==45

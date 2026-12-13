@@ -13,10 +13,10 @@ def trial(stage):
     place_control.interface(Cell(b,'IO'))
     place_control.clock(Cell(b,'CLK'))
     place_control.jtag(Cell(b,'JTAG'))
-    from copper import with_cable_gap
-    b.zone(G,[G1,G4],with_cable_gap(0,0,b.w,b.h))
-    b.zone(V,P2,with_cable_gap(55,72.5,b.w,b.h-72.5))
-    b.zone(F,MID,rect(165,78,268,164))
+    from copper import with_cable_gap,PLANE_WEB
+    b.zone(G,[G1,G4],with_cable_gap(0,0,b.w,b.h),minimum=PLANE_WEB)
+    b.zone(V,P2,with_cable_gap(55,72.5,b.w,b.h-72.5),minimum=PLANE_WEB)
+    b.zone(F,MID,rect(165,78,268,164),clearance=.22,minimum=PLANE_WEB)
     if stage:
         import sockets
         sockets.apply(b)

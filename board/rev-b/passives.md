@@ -8,6 +8,8 @@ Use the fitted order code to look up a maker sheet. The SHA-256 hashes identify 
 | [C1206C102KGRACTU](https://yageogroup.com/download/specsheet/C1206C102KGRACTU) | 2026-12-13 | d980c13339dea0cc3e8a2e146457d80d9692a935878929424d3856217eee965d |
 | [C1206C222JAGACTU](https://yageogroup.com/download/specsheet/C1206C222JAGACTU) | 2026-12-13 | 4beda35cb4e3b57fd36fad38fe8524a55539f1092f9a74037daa43cd3a558592 |
 | [C1210J155K1RACAUTO](https://yageogroup.com/download/specsheet/C1210J155K1RACAUTO) | 2026-12-13 | 051301f337aa3b6d1967e38e3c01be800b32aa83ee7122ce68b3c560d27cfff5 |
+| [CC0402KRX7R8BB222](https://yageogroup.com/download/specsheet/CC0402KRX7R8BB222) | 2026-12-13 | 6d3cd455b975ab4c9a6cb901ba856908439ab893bf50a416c06c4b8a113967f0 |
+| [CC0402KRX7R8BB473](https://yageogroup.com/download/specsheet/CC0402KRX7R8BB473) | 2026-12-13 | 1b4e1764a3cf92db382992ec90cd02a2a1a7061e22637dcc9e17f1a0a660185a |
 | [CC0603CRNPO9BN6R8](https://yageogroup.com/download/specsheet/CC0603CRNPO9BN6R8) | 2026-12-13 | c1eb597709ac9a656f6f2d1f7561a2b2a3a7b65fc9197fb17613bbeed89d4077 |
 | [CC0603JRNPO9BN101](https://yageogroup.com/download/specsheet/CC0603JRNPO9BN101) | 2026-12-13 | 3d48aaf8ad328f0565cf2a7899e2ab2eb34f0a97a84c439c8bf1d51607416d79 |
 | [CC0603JRNPO9BN102](https://yageogroup.com/download/specsheet/CC0603JRNPO9BN102) | 2026-12-13 | 690f0ae9b8a6c0032a42a0c0f9c5d246a5d789f3ef295a018589c9dcace2f18b |
@@ -29,6 +31,8 @@ Use the fitted order code to look up a maker sheet. The SHA-256 hashes identify 
 | [CC1206JKNPOBBN222](https://yageogroup.com/download/specsheet/CC1206JKNPOBBN222) | 2026-12-13 | e38b4c2fe2e5e5109fca7318b9a2f70ca67e8864e67d0c39e128a0f386cd0a50 |
 | [CC1210KKX7R0BB225](https://yageogroup.com/download/specsheet/CC1210KKX7R0BB225) | 2026-12-13 | 799bef49b1ee2b1201cf0884666df70c8eb2c019a9f5d22b473927270706e1c5 |
 | [CC1210KKX7R8BB226](https://yageogroup.com/download/specsheet/CC1210KKX7R8BB226) | 2026-12-13 | 4eac93cde7dbb7aa9208a6ceb84954b63ce66c7080374bcbdd55d140e02e90f4 |
+| [RC0402FR-07470RL](https://yageogroup.com/download/specsheet/RC0402FR-07470RL) | 2026-12-13 | 3e6e9c7ee57e791fef3a533a2b77303ffd19cd26c58b07e6889e7a67c02d8251 |
+| [RC0402FR-0747RL](https://yageogroup.com/download/specsheet/RC0402FR-0747RL) | 2026-12-13 | 96d66924d6d20b1c6cd8ac2928549e017382730c237dfc3e9a5889e52d1b9cb6 |
 | [RC0603FR-07100KL](https://yageogroup.com/download/specsheet/RC0603FR-07100KL) | 2026-12-13 | 13b5afbafc8f49998709515ac50857040ac762d4b9516a0c8c120f9a57ce15d3 |
 | [RC0603FR-07100RL](https://yageogroup.com/download/specsheet/RC0603FR-07100RL) | 2026-12-13 | b45c90b5272f828834bd5fcc17a3a28eba210d097b9b07443d32807a5c0cb2f5 |
 | [RC0603FR-0710KL](https://yageogroup.com/download/specsheet/RC0603FR-0710KL) | 2026-12-13 | dd18025f7e8d170c030355fd9465640b5df358684d88f17b9074359e4ef61d74 |
@@ -80,6 +84,7 @@ Use the fitted order code to look up a maker sheet. The SHA-256 hashes identify 
 | [RT0603BRD0730K1L](https://yageogroup.com/download/specsheet/RT0603BRD0730K1L) | 2026-12-13 | 111fe269c45e1a011c0426e57137b26e86e27e9caa1af13429d86bd5ae9e4054 |
 | [RT0603BRD07332KL](https://yageogroup.com/download/specsheet/RT0603BRD07332KL) | 2026-12-13 | 4829f8626eca1a13f762239e2591386064441be37a2ac23424bf05bb3368ab2c |
 | [RT0603BRD0738K3L](https://yageogroup.com/download/specsheet/RT0603BRD0738K3L) | 2026-12-13 | cd950ee7670af200e01fd1acda7183210eb5c2da1cc383f715344812037aaabb |
+| [RT0603BRD073K32L](https://yageogroup.com/download/specsheet/RT0603BRD073K32L) | 2026-12-13 | 34dc04e233def4230f3e6080adad88044392a0986e8c65712cd3057f972ab1c9 |
 | [RT0603BRD073K74L](https://yageogroup.com/download/specsheet/RT0603BRD073K74L) | 2026-12-13 | f58cc209bd089f0bc2112218fb5171054682edcda8f09f4d093d9500c85215bb |
 | [RT0603BRD073K83L](https://yageogroup.com/download/specsheet/RT0603BRD073K83L) | 2026-12-13 | c309c6ae2043af1e3cf01a3155a8bd51f3909ef6c3ec2d84d701e21f2dc55c68 |
 | [RT0603BRD073K92L](https://yageogroup.com/download/specsheet/RT0603BRD073K92L) | 2026-12-13 | 699c117d657494e69847a7b8d37b2c08f98381d5b21701fe223bb5d8e767ac9c |

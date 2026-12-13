@@ -18,7 +18,11 @@ def prepare():
     result=drc(path,refill=True,save=True,show=0)
     check_track_assignments(track_assignments(b.pcb),k.LoadBoard(str(path)))
     assert {v['type'] for v in result['violations']}=={'via_dangling','track_dangling'}
-    assert len(result['unconnected_items'])==402
+    check_snapshot(result)
+
+
+def check_snapshot(result):
+    assert len(result['unconnected_items'])==409
 
 
 def work():

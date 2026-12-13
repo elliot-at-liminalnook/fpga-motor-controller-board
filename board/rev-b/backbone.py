@@ -72,7 +72,7 @@ def join(b):
     analog(b)
     corner(b)
     pieces=json.loads((CACHE/'centre.json').read_text())
-    assert len({item[0] for item in pieces})==199
+    assert len({item[0] for item in pieces})==205
     pads=json.loads((CACHE/'returns.json').read_text())
     assert all(item[:2]==['GND','via'] for item in pads)
     replay(Cell(b,'CENTRE'),pieces+pads)

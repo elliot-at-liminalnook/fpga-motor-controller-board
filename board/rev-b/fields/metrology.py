@@ -126,8 +126,8 @@ def hand():
     assert np.allclose(first[:2],[49.32,61.65],atol=1.e-10,rtol=0.)
     assert np.allclose(other,[48.,60.,3.2],atol=1.e-10,rtol=0.)
     for cap,r,step,target in [(47.,198.,1.84,.86),(2.2,60.,3.465,.03)]:
-        value=max(sample(r,cap*f*1.e-9,1.e-6,50.e-6,prior=step)[0]*1000.
-                  for f in np.linspace(.5,1.10,31))
+        value=max(sample(r,cap*f*1.e-9,1.e-6,50.e-6,prior=step,Rs=150.+470.*k)[0]*1000.
+                  for f in np.linspace(.5,1.10,31) for k in (.98,1.02))
         print('Acquisition disturbance mV',cap,value)
         assert value<target
     # A 100 °C rise at 100 ppm/K contributes 0.60 A at 60 A.

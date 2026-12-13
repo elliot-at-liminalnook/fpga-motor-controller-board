@@ -153,7 +153,7 @@ def thermal(b):
            'Actual junction temperatures and sensor time constants need separate measurements. Measure both axes loaded.')
     b.r('HOTUP','100K',V,'TH_LO',prec=True)
     b.r('HOTDN','9K76','TH_LO',G,prec=True)
-    b.r('BADUP','2K49',V,'TH_HI',prec=True)
+    b.r('BADUP','3K32',V,'TH_HI',prec=True)
     b.r('BADDN','100K','TH_HI',G,prec=True)
     b.r('PU','2K2',V,'HOT_OK')
     b.cap('HI','10n','TH_HI',G)

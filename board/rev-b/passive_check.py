@@ -66,8 +66,15 @@ def verify(p,d):
         assert p.sym=='R'
         precision='RT 0.1%' in p.source
         tol='0.1%' if precision else '1%'
-        assert d.watt>=dict(zip(('0603','0805'),(.1,.125)))[d.size],(p.key,d)
-        assert d.volt>=75,(p.key,d.volt)
+        if d.size=='0402':
+            # Only for the 3.3 V ADC input stops. A rail-to-rail
+            # disagreement at 3.465 V across -2% gives 26.1 mW.
+            assert re.fullmatch(r'SENS[AB]\.LIM[0-7]',p.key),p.key
+            assert p.mpn=='RC0402FR-07470RL' and d.watt>=.063 and d.volt>=50,(p.key,d)
+            assert 3.465**2/(d.val*.98)<.027
+        else:
+            assert d.watt>=dict(zip(('0603','0805'),(.1,.125)))[d.size],(p.key,d)
+            assert d.volt>=75,(p.key,d.volt)
         if precision:
             assert float(d.temp.split()[0].strip('+-/'))<=25,(p.key,d)
     assert tol==d.tol,(p.key,tol,d)
