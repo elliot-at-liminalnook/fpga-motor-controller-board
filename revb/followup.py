@@ -257,6 +257,18 @@ def run():
             paths=f['multiplier_ns']
             check(f['calibrated_routes']>=10 and f['achieved_MHz']>=43.2
                   and len(paths)==2 and all(0<t*43.2<1000 for t in paths),build+' timing')
+    fixtures=json.loads((E/'sensor-routes.json').read_text())
+    check(set(fixtures)=={'default','loaded','wide','combined','correction'},'sensor fixtures')
+    for name,profiles in fixtures.items():
+        check(set(profiles)==set('PH' if name in ('default','correction') else 'H'),'sensor axes')
+        for axis,f in profiles.items():
+            if (name,axis)==('correction','H'):
+                check(f['result']=='fail' and f['calibrated_routes']==7 and 'multiplier_ns' not in f,
+                      'retained calibration failure')
+            else:
+                check(f['result']=='pass' and f['calibrated_routes']>=10 and f['achieved_MHz']>=43.2
+                      and len(f['multiplier_ns'])==2 and all(0<t*43.2<1000 for t in f['multiplier_ns']),
+                      'post-interlock timing')
     print('Verified follow-up evidence including retained negative controls. HOLD.')
 
 if __name__=='__main__':run()

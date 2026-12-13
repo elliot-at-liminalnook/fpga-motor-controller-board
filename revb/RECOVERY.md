@@ -380,3 +380,17 @@ The [reference scheduler](control.py) now checks each axis on every timed event,
 On the earlier pair, a missing sensor invalidated proof after leaving inhibit. The stop memory could still accumulate while either feedback input was invalid. A dropout during contact release followed by simultaneous recovery of feedback and permission allowed a subsequent clear and arm without a new healthy contact test. The [bench](rtl/bench.cpp) reproduced this on the P build at fe3ad8a. The assertion that both axes remain inactive failed.
 
 The [pair](rtl/pair.sv) now requires both feedback inputs to accumulate or retain proof inside the inhibited interval. Six injected failures cover each feedback input during joint contact assertion, skewed release and the last inhibited cycle. Reasserting both contacts with healthy feedback still permits normal manual startup. This concerns startup authorization. A single channel feedback failure in operation still stops that axis independently. Lint, P and H pair benches, loaded pair, and wide H with all 864 recorded plant rows passed. Physical sensor diagnostics and independent inhibition remain open.
+
+[Rebuilt fixtures](evidence/sensor-routes.json) at d85362d used seed 2 and the same 43.2 MHz internal check. Six passed both logic and multiplier checks. Frequencies are router estimates for logic alone. Each passed multiplier path also had to fit the 23.15 ns budget independently.
+
+| Fixture | Logic MHz | Calibrated segments | Slower multiplier ns | Warnings |
+|---|---|---|---|---|
+| P default | 122.47 | 18 | 7.674 | 27 |
+| H default | 132.84 | 20 | 7.909 | 27 |
+| H support | 126.02 | 13 | 8.105 | 4 |
+| H wide | 126.28 | 20 | 7.841 | 25 |
+| H wide with correction | 189.72 | 20 | 7.629 | 25 |
+| P with correction | 197.24 | 18 | 7.965 | 27 |
+| H with correction | 181.16 | 7 | unverified | 27 |
+
+The last row fails the ten-segment calibration floor. Retain dedicated routing warnings, prior failures and all external timing holds. Correction stays disabled.

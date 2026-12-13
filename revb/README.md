@@ -49,7 +49,7 @@ done
 
 For a serial replay of all logic benches and eight plant tables, including the longer motor and tuning studies, run `OUT="$PWD/board/rev-b/out/verified-replay" bash revb/replay.sh`. The script stops at the first failure. Check steps.log for completion. Run placement separately.
 
-Current [default timing](evidence/handoff-default.json) uses the ordinary route and timing commands above. The compensated seed 2 calibration failed for both profiles at ef9f33e.
+Earlier [default timing](evidence/handoff-default.json) uses the ordinary route and timing commands above. The compensated seed 2 calibration failed for both profiles at ef9f33e.
 
 At 75977f3 for the contact-aware [default](evidence/proof-default.json) use seed 2 with compensation off as above. For [correction](evidence/proof-correction.json) repeat route with COMPENSATE=1 and a separate OUT directory. Run timing.py on that directory. The [earlier restart fix timing](evidence/restart-timing.json) used the default seed 2 and disabled compensation. Older reports in the checkpoint describe earlier revisions.
 
@@ -405,3 +405,7 @@ python3 -B revb/storage_trip.py "$d/trip-anode5.csv" anode 5
 python3 -B revb/storage_trip.py "$d/trip-hint.csv" hint 3
 python3 -B revb/storage_trip.py --compare "$d"/trip-{anode,cathode,anode5,hint}.csv > "$d/trip-full.csv"
 ```
+
+## Timing after the sensor interlock change
+
+Run `bash revb/sensor_routes.sh` with OUT unset to rebuild all seed 2 placements. The script returns failure after all seven inspections if any fail. At d85362d only nominal H with correction failed wire calibration. Run `python3 -B revb/sensor_review.py board/rev-b/out/sensor-routes` to reproduce [the current results](evidence/sensor-routes.json). Compare with [the startup regression](RECOVERY.md#sensor-dropout-during-stop-proof).
