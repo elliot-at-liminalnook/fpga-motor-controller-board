@@ -1,0 +1,111 @@
+// Internal synchronous integration fixture. Never connect directly to a bridge.
+// An external independent latch must hold permit low through any trip.
+// Software decoder provides validated atomic data on a 16-bit internal bus.
+module pair #(parameter HEAVY=0)(
+ input wire clk, rst, permit, clear, arm,
+ input wire [1:0] lease_ok, feedback_ok,
+ input wire [15:0] data, input wire [3:0] address,
+ input wire write, commit, read_trace,
+ output wire [11:0] gates, output wire sample, output reg [15:0] trace_word,
+ output reg [1:0] live, output wire fault
+);
+ reg [15:0] shadow[0:9];
+ reg [9:0] written;
+ reg [15:0] active[0:9];
+ wire [1:0] bad,checked;
+ wire complete=&written;
+ wire veto=rst || !permit || (|bad);
+ reg armed,proved,cleared;
+ reg [1:0] fresh;
+ reg [1:0] loaded;
+ reg [1:0] started;
+ wire [1:0] valid=lease_ok & feedback_ok;
+ wire timeout=sample && (|(live & ~fresh));
+ assign fault=veto || timeout || (commit && (!complete || sample || write));
+ // The register file is an internal interface, synchronous to clk.
+ integer j;
+ always @(posedge clk) begin
+   if(rst || !permit || commit || !armed) written<=0;
+   else if(write && address<10) begin
+     shadow[address]<=data;
+     written[address]<=1'b1;
+   end
+   if(commit && complete && !fault && armed)
+     for(j=0;j<10;j=j+1) active[j]<=shadow[j];
+ end
+ // Permit must first be observed low, followed by separate clear and arm edges.
+ reg prev_clear,prev_arm;
+ always @(posedge clk) begin
+   prev_clear<=clear;
+   prev_arm<=arm;
+   if(fault) begin
+     proved<=!rst && !permit;
+     armed<=0;
+     live<=0;
+     cleared<=0;
+     fresh<=0;
+   end else if(!armed) begin
+     if(proved && clear && !prev_clear && !arm && (&checked)) begin
+       cleared<=1;
+       proved<=0;
+     end
+     if(cleared && arm && !prev_arm && !clear && (&valid)) begin
+       armed<=1;
+       live<=2'b11;
+       cleared<=0;
+     end
+   end else begin
+     live<=live & valid;
+     if(commit && complete) fresh<=live & valid;
+     else if(sample) fresh<=0;
+     if(!( |(live & valid))) armed<=0;
+   end
+ end
+ wire [5:0] high,low;
+ wire [1:0] samples,done,valley;
+ wire [15:0] actual[0:1];
+ assign sample=samples[0];
+ genvar m;
+ generate for(m=0;m<2;m=m+1) begin:axis
+   localparam integer O=5*m;
+   localparam signed [15:0] LIM=HEAVY ? 16'sd12288 : 16'sd8192;
+   wire signed [15:0] req=active[O+4];
+   wire signed [15:0] limited=(req>LIM)?LIM:((req< -LIM)? -LIM:req);
+   wire [10:0] a,b,c;
+   wire en=live[m] && valid[m] && !fault;
+   reg result;
+   always @(posedge clk) begin
+     if(!en) begin
+       loaded[m]<=0; started[m]<=0; result<=0;
+     end else begin
+       if(sample) loaded[m]<=fresh[m];
+       if(done[m] && loaded[m]) result<=1;
+       if(valley[m] && result) started[m]<=1;
+     end
+   end
+   foc_core2 core(.clk(clk),.rst(rst || !permit),.start(sample && en && fresh[m]),.hold(!en),
+     .ia(active[O]),.ib(active[O+1]),.ic(active[O+2]),.angle(active[O+3]),
+     .id_ref(16'd0),.iq_ref(limited),.kp(HEAVY ? 16'd1285 : 16'd15229),
+     .ki(HEAVY ? 16'd1333 : 16'd2392),.open(1'b0),.vd_set(16'd0),.ff(16'd0),
+     .angle_out(active[O+3]),.id(),.vd(),.vq(),.iq(actual[m]),.cmp_a(a),.cmp_b(b),.cmp_c(c),
+     .done(done[m]),.mul_checked(checked[m]),.mul_bad(bad[m]));
+   pwm3 #(.DEAD(24),.MIN_CMD(24)) carrier(.clk(clk),.rst(rst),.run(en && started[m]),
+     .cmp_a(a),.cmp_b(b),.cmp_c(c),.inh(high[3*m+:3]),.inl(low[3*m+:3]),
+     .sample(samples[m]),.valley(valley[m]));
+   assign gates[6*m+:6]=en && started[m] ? {high[3*m+:3],low[3*m+:3]}:6'd0;
+ end endgenerate
+ // Rolling last 256 pairs of measured q-current, read port cannot stall the cores.
+ reg [31:0] history[0:255];
+ reg [7:0] ptr;
+ reg [31:0] rd;
+ reg half;
+ always @(posedge clk) begin
+   if(rst) ptr<=0;
+   else if((&done) && (|live)) begin
+     history[ptr]<={actual[1],actual[0]};
+     ptr<=ptr+1'b1;
+   end
+   if(read_trace) begin rd<=history[data[7:0]];half<=data[8];end
+   trace_word<=half ? rd[31:16]:rd[15:0];
+ end
+endmodule

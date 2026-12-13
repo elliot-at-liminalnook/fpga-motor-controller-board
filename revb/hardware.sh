@@ -1,0 +1,27 @@
+#!/usr/bin/env bash
+# Offline only. Never emits a programming file.
+set -eu
+here=$(cd "$(dirname "$0")" && pwd)
+opt="$HOME/.local/opt"
+export VERILATOR_ROOT="$opt/arch-verilator/usr/share/verilator"
+export LD_LIBRARY_PATH="$opt/arch-abc/usr/lib:$opt/arch-build/usr/lib:${LD_LIBRARY_PATH:-}"
+export PATH="$opt/arch-verilator/usr/bin:$opt/arch-yosys/usr/bin:$opt/arch-abc/usr/bin:$opt/fpga-tools/nextpnr-install/bin:$PATH"
+out="${OUT:-$here/../board/rev-b/out/logic}"
+mkdir -p "$out"
+cd "$out"
+cp "$here/../fpga/trial/rtl/sin1024.hex" .
+files=("$here/rtl/pair.sv" "$here/../fpga/dual/rtl/foc_core2.v" "$here/../fpga/dual/rtl/mul_dsp.v" "$here/../fpga/trial/rtl/pwm3.v")
+case "${1:-test}" in
+lint) verilator --lint-only --top-module pair -Wno-WIDTH "${files[@]}" ;;
+test)
+  for h in 0 1;do
+    verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GHEAVY=$h --Mdir "obj$h" "${files[@]}" "$here/rtl/bench.cpp"
+    "./obj$h/Vpair"
+  done ;;
+route)
+  for h in 0 1;do
+    yosys -ql "synth$h.log" -p "read_verilog -sv -DMUL_DSP_GOWIN ${files[*]}; chparam -set HEAVY $h pair; synth_gowin -family gw5a -top pair -nolutram -json pair$h.json"
+    nextpnr-himbaechel --json "pair$h.json" --device GW5A-LV25MG121NC1/I0 --vopt family=GW5A-25A --freq 43.2 --seed 1 --report "timing$h.json" --log "route$h.log" --write "placed$h.json" -q
+  done ;;
+*) exit 2 ;;
+esac
