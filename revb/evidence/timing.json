@@ -1,11 +1,11 @@
 {
   "P": {
-    "achieved_MHz": 161.13438415527344,
+    "achieved_MHz": 172.71157836914062,
     "multiplier_ns": [
-      7.237,
-      7.754
+      6.971,
+      7.156
     ],
-    "calibrated_routes": 16,
+    "calibrated_routes": 13,
     "utilization": {
       "ALU": {
         "available": 17280,
@@ -37,7 +37,7 @@
       },
       "LUT4": {
         "available": 23040,
-        "used": 3843
+        "used": 3872
       },
       "MULTALU27X18": {
         "available": 28,
@@ -53,17 +53,17 @@
       }
     },
     "warnings": [
-      "Warning: Failed to route net 'unit.write' from X0Y0/F5 to X68Y3/B6 using dedicated routing.",
-      "Warning: Failed to route net 'unit.write' from X0Y0/F5 to X68Y4/C7 using dedicated routing."
+      "Warning: Failed to route net 'unit.write' from X0Y0/F5 to X62Y1/B6 using dedicated routing.",
+      "Warning: Failed to route net 'unit.write' from X0Y0/F5 to X64Y3/C5 using dedicated routing."
     ]
   },
   "H": {
-    "achieved_MHz": 135.33631896972656,
+    "achieved_MHz": 189.78933715820312,
     "multiplier_ns": [
       7.447,
-      8.103
+      7.87
     ],
-    "calibrated_routes": 17,
+    "calibrated_routes": 15,
     "utilization": {
       "ALU": {
         "available": 17280,
@@ -95,7 +95,7 @@
       },
       "LUT4": {
         "available": 23040,
-        "used": 3893
+        "used": 3862
       },
       "MULTALU27X18": {
         "available": 28,
@@ -111,8 +111,8 @@
       }
     },
     "warnings": [
-      "Warning: Failed to route net 'unit.write' from X0Y0/F5 to X69Y3/B6 using dedicated routing.",
-      "Warning: Failed to route net 'unit.write' from X0Y0/F5 to X69Y4/C3 using dedicated routing."
+      "Warning: Failed to route net 'unit.write' from X0Y0/F5 to X71Y3/B1 using dedicated routing.",
+      "Warning: Failed to route net 'unit.write' from X0Y0/F5 to X71Y4/C7 using dedicated routing."
     ]
   }
 }

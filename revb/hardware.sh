@@ -13,6 +13,8 @@ cd "$out"
 cp "$here/../fpga/trial/rtl/sin1024.hex" .
 files=("$here/rtl/correction.sv" "$here/rtl/pair.sv" "$here/../fpga/dual/rtl/foc_core2.v" "$here/../fpga/dual/rtl/mul_dsp.v" "$here/../fpga/trial/rtl/pwm3.v")
 case "${1:-test}" in
+event) verilator --cc --exe --build -j 1 --top-module event_store -Wno-WIDTH --Mdir event "$here/rtl/event.sv" "$here/rtl/event_test.cpp"
+  ./event/Vevent_store ;;
 lint) verilator --lint-only --top-module pair -Wno-WIDTH "${files[@]}" ;;
 test)
   for h in 0 1;do
@@ -51,9 +53,9 @@ plant)
   done ;;
 route)
   for h in 0 1;do
-    yosys -ql "synth$h.log" -p "read_verilog -sv -DMUL_DSP_GOWIN ${files[*]} $here/rtl/fit.sv; chparam -set HEAVY $h -set COMPENSATE ${COMPENSATE:-0} fit; synth_gowin -family gw5a -top fit -nolutram -run begin:map_luts; abc -exe $opt/arch-abc/usr/bin/abc -lut 4; synth_gowin -family gw5a -top fit -nolutram -run map_cells:vout; clean -purge; write_json pair$h.json"
+    yosys -ql "synth$h.log" -p "read_verilog -sv -DMUL_DSP_GOWIN ${files[*]} $here/rtl/event.sv $here/rtl/fit.sv; chparam -set HEAVY $h -set COMPENSATE ${COMPENSATE:-0} fit; synth_gowin -family gw5a -top fit -nolutram -run begin:map_luts; abc -exe $opt/arch-abc/usr/bin/abc -lut 4; synth_gowin -family gw5a -top fit -nolutram -run map_cells:vout; clean -purge; write_json pair$h.json"
     python3 -B "$here/fit.py" "pair$h.json" > fixture.cst
-    nextpnr-himbaechel --vopt cst=fixture.cst --json "pair$h.json" --device GW5A-LV25MG121NC1/I0 --vopt family=GW5A-25A --freq 43.2 --seed 1 --report "timing$h.json" --log "route$h.log" --write "placed$h.json" -q
+    nextpnr-himbaechel --vopt cst=fixture.cst --json "pair$h.json" --device GW5A-LV25MG121NC1/I0 --vopt family=GW5A-25A --freq 43.2 --seed "${SEED:-2}" --report "timing$h.json" --log "route$h.log" --write "placed$h.json" -q
   done ;;
 *) exit 2 ;;
 esac

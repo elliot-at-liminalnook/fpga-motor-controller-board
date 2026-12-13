@@ -1,0 +1,6 @@
+Warning: Replacing memory \active with list of registers. See <snapshot>/revb/rtl/pair.sv:48
+Warning: Failed to route net 'unit.write' from X0Y0/F5 to X70Y6/B6 using dedicated routing.
+Warning: Failed to route net 'unit.write' from X0Y0/F5 to X69Y6/C6 using dedicated routing.
+ERROR: Found two arcs with same sink wire X89Y28/LSR0: $PACKER_VCC (811) vs unit.axis[0].carrier.hc_LUT3_I0_F_LUT2_I1_F (4)
+ERROR: Routing design failed.
+2 warnings, 2 errors

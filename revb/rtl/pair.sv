@@ -9,6 +9,7 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
  input wire [1:0] lease_ok, feedback_ok,
  input wire [15:0] data, input wire [3:0] address,
  input wire write, commit, read_trace,
+ output wire [191:0] observation,
  output wire [11:0] gates, output wire sample, output reg [15:0] trace_word,
  output reg [1:0] live, output wire fault
 );
@@ -79,6 +80,9 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
  wire [1:0] samples,valley;
  wire [15:0] actual[0:1];
  assign sample=samples[0];
+ // Previous completed q values, then the staged observations at this epoch.
+ assign observation={actual[1],actual[0],active[9],active[8],active[7],active[6],active[5],
+                     active[4],active[3],active[2],active[1],active[0]};
  genvar m;
  generate for(m=0;m<2;m=m+1) begin:axis
    localparam integer O=5*m;
