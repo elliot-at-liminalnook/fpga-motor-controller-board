@@ -2,7 +2,7 @@
 import hashlib,json,struct
 from zlib import crc32
 from cases import ROOT,P,H,check
-from control import Store
+from control import Store,valid_time
 from host import decode
 from integration import ready,A,B,reject
 from control import packet
@@ -21,9 +21,20 @@ def describe(board,boot,profiles,stores):
                            dictionary=hashlib.sha256((ROOT/'protocol.json').read_bytes()).hexdigest(),
                            capabilities=['scheduled','trace200','estimated current'],simulation=True),sort_keys=True).encode()
 
+def identity(op,session,request):
+    if (type(op) is not int or op not in (1,2) or
+        any(type(x) is not int or not 0<x<65536 for x in (session,request))):
+        raise ValueError('identity')
+
 def fragments(op,session,request,content):
+    identity(op,session,request)
+    if type(content) not in (bytes,bytearray) or not 0<len(content)<=51*160:
+        raise ValueError('exchange')
+    # Freeze at request time. A caller may reuse its buffer before transmission.
+    return _encode(op,session,request,bytes(content))
+
+def _encode(op,session,request,content):
     count=(len(content)+50)//51
-    if op not in (1,2) or not session or not request or not 0<count<=160:raise ValueError('exchange')
     for i in range(count):
         piece=content[51*i:51*i+51]
         b=HEADER.pack(1,op,session,request,i,count,len(piece))+piece.ljust(51,b'\0')
@@ -31,7 +42,10 @@ def fragments(op,session,request,content):
 
 class Read:
     def __init__(self,op,session,request,t):
-        if not session or not request or op not in (1,2):raise ValueError('identity')
+        identity(op,session,request)
+        if not valid_time(t) or not valid_time(t+20000):raise ValueError('clock')
+        self.last=t
+        self.closed=False
         self.id=(1,op,session,request)
         self.parts=[]
         self.count=None
@@ -39,7 +53,13 @@ class Read:
         self.retries=0
 
     def accept(self,b,t):
-        if (not self.start<=t<self.start+20000 or len(b)!=64 or crc32(b[:60])!=int.from_bytes(b[60:],'little')):
+        if self.closed or not valid_time(t) or not self.last<=t<self.start+20000:
+            self.closed=True
+            raise ValueError('closed or invalid clock')
+        self.last=t
+        if type(b) not in (bytes,bytearray) or len(b)!=64:raise ValueError('transport')
+        b=bytes(b)
+        if crc32(b[:60])!=int.from_bytes(b[60:],'little'):
             raise ValueError('transport')
         *key,i,n,size=HEADER.unpack_from(b)
         if (tuple(key)!=self.id or not i<n<=160 or not 0<size<=51 or
@@ -47,12 +67,15 @@ class Read:
             raise ValueError('identity or bounds')
         if i!=len(self.parts):
             self.retries+=1
-            if self.retries>2:raise ValueError('excess retries')
+            if self.retries>2:
+                self.closed=True
+                raise ValueError('excess retries')
             return None
-        if self.retries>2:raise ValueError('aborted')
         self.count=n
         self.parts.append(b[9:9+size])
-        if len(self.parts)==n:return b''.join(self.parts)
+        if len(self.parts)==n:
+            self.closed=True
+            return b''.join(self.parts)
         return None
 
 def run():
@@ -64,10 +87,31 @@ def run():
     stream=list(fragments(1,9,5,payload))
     request=Read(1,9,5,0)
     reject(lambda:request.accept(stream[0],20000))
+    reject(lambda:request.accept(stream[0],1))
+    request=Read(1,9,5,0)
     reject(lambda:Read(1,10,5,0).accept(stream[0],1))
     request.accept(stream[1],1)
     for b in stream:result=request.accept(b,2)
     check(result==payload,'reassembly')
+    reject(lambda:request.accept(stream[0],3))
+    for bad in (False,0.,None,-1,1<<64,(1<<64)-100):
+        reject(lambda:Read(1,9,5,bad))
+    for bad in (False,1.,None,-1,65536):
+        reject(lambda:Read(2,9,bad,0))
+        reject(lambda:fragments(2,bad,9,b'x'))
+    mutable=bytearray(b'a'*52)
+    transfer=fragments(2,9,6,mutable)
+    mutable[0]=99
+    first=next(transfer)
+    mutable[-1]=98
+    last=next(transfer)
+    r=Read(2,9,6,0)
+    r.accept(first,15000)
+    reject(lambda:r.accept(last,1000))
+    reject(lambda:r.accept(last,15001))
+    r=Read(2,9,6,0)
+    r.accept(first,19999)
+    check(r.accept(last,19999)==b'a'*52,'immutable response')
     stream=list(fragments(2,9,6,bytes(6400)))
     check(len(stream)==126,'trace size')
     r=Read(2,9,6,0)

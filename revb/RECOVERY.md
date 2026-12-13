@@ -394,3 +394,11 @@ The [pair](rtl/pair.sv) now requires both feedback inputs to accumulate or retai
 | H with correction | 181.16 | 7 | unverified | 27 |
 
 The last row fails the ten-segment calibration floor. Retain dedicated routing warnings, prior failures and all external timing holds. Correction stays disabled.
+
+## Preserve fault data across invalid samples
+
+At 06c8a5a the Python recorder raised a packing exception on an out-of-range position and lost the first cause. A second test asked for one record, then pushed another before reading the first chunk. That read silently grew to two records. A mutable diagnostic buffer could also change between fragments, and the receiver accepted an earlier timestamp after timeout.
+
+[Recorder](trace.py) now retains the first valid timestamp and cause independently of invalid payloads, counts rejected observations as gaps and pins the next 50 valid post-trigger records. Time must increase. A malformed cause or timestamp counts as a gap without claiming an event time. The [integration tests](integration.py) verify the original 6,400-byte capture, 350 gaps, seven gaps in a shorter fault case, overflow and duplicate captures. Readback bounds total records and checks strictly increasing timestamps. This model counts rejected submissions. It cannot detect every absent acquisition.
+
+[Service](service.py) and event chunks snapshot their bytes when requested. A backward clock, expired read, excessive retries or completed request now closes that read. These changes concern the offline software. They do not provide physical nonvolatile storage, transport authentication or control authority.

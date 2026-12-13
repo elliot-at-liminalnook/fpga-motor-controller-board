@@ -340,6 +340,26 @@ def run():
     st.pages[0]=[{}]
     check(st.read()['version']==1,'malformed calibration fallback')
     reject(lambda:st.save(0,True))
+    edge=Recorder()
+    z=(0,0)
+    edge.push(0,z,z,z)
+    read=edge.chunks()
+    edge.push(500,z,z,z)
+    check(len(recover(read,1))==1,'freeze at request')
+    edge.push(1000,(1<<31,0),z,z,True)
+    check(edge.first==(1000,1) and edge.gaps==1,'capture despite payload overflow')
+    for when,bad in [(1000,z),(500,z),(1500,None),(2000,(True,0)),(2500,z+z)]:
+        edge.push(when,z,z,bad,2)
+    for j in range(51):edge.push(3000+j*500,z,z,z,3)
+    records=recover(edge.chunks(),52)
+    check(edge.first==(1000,1) and edge.gaps==7 and records[-1][0]==27500,
+          'invalid history isolated')
+    reject(lambda:recover(edge.chunks(),201))
+    reject(lambda:recover(edge.chunks(),51))
+    reject(lambda:recover([(0,None,0)],1))
+    duplicate=list(edge.chunks())[0][1][:32]*2
+    from zlib import crc32
+    reject(lambda:recover([(0,duplicate,crc32(duplicate))],2))
     r=Recorder()
     def simulate(trace):
         n=ready()
