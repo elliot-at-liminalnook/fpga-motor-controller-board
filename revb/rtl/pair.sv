@@ -6,6 +6,7 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
  input wire signed [15:0] trial_ff,
 `endif
  input wire clk, rst, permit, clear, arm,
+ input wire safety_ok, input wire [1:0] stop_contact,
  input wire [1:0] lease_ok, feedback_ok,
  input wire [15:0] data, input wire [3:0] address,
  input wire write, commit, read_trace,
@@ -18,8 +19,11 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
  reg [15:0] active[0:9];
  wire [1:0] bad,checked;
  wire complete=&written;
- wire veto=rst || !permit || (|bad);
- reg armed,proved,cleared;
+ // Contact bits are asserted on stop. A separate supervisor qualifies rails,
+ // watchdog and other trips even while the stop contacts are asserted.
+ wire inhibited=!permit || !safety_ok || (|stop_contact);
+ wire veto=rst || inhibited || (|bad);
+ reg armed,proved,cleared,stop_seen;
  reg [1:0] fresh;
  reg [1:0] loaded;
  reg [1:0] started;
@@ -29,7 +33,7 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
  wire [1:0] done;
  reg [1:0] busy;
  always @(posedge clk) begin
-   if(rst || !permit || !armed) busy<=0;
+   if(rst || inhibited || !armed) busy<=0;
    else if(sample) busy<=live & valid & fresh;
    else busy<=busy & ~done & live;
  end
@@ -40,7 +44,7 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
  // The register file is an internal interface, synchronous to clk.
  integer j;
  always @(posedge clk) begin
-   if(rst || !permit || commit || !armed) written<=0;
+   if(rst || inhibited || commit || !armed) written<=0;
    else if(write && address<10) begin
      shadow[address]<=data;
      written[address]<=1'b1;
@@ -48,13 +52,16 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
    if(commit && complete && !invalid_commit && !fault && armed)
      for(j=0;j<10;j=j+1) active[j]<=shadow[j];
  end
- // Permit must first be observed low, followed by separate clear and arm edges.
+ // Accumulate proof only within one uninterrupted, healthy inhibit interval.
+ // Skewed release is permissible if permit stays low until both contacts clear.
  reg prev_clear,prev_arm;
  always @(posedge clk) begin
+   stop_seen<=!rst && !permit && safety_ok && !(|bad) && !invalid_commit &&
+              ((&stop_contact) || stop_seen);
    prev_clear<=clear || fault || !(&feedback_ok);
    prev_arm<=arm;
    if(fault || invalid_commit) begin
-     proved<=!rst && !permit;
+     proved<=0;
      armed<=0;
      live<=0;
      cleared<=0;
@@ -65,6 +72,8 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
      if(!(&feedback_ok)) begin
        cleared<=0;
        proved<=0;
+     end else if(stop_seen) begin
+       proved<=1;
      end else if(proved && clear && !prev_clear && !arm && (&checked)) begin
        cleared<=1;
        proved<=0;
@@ -116,7 +125,7 @@ module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
      assign bias=0;
    end
 `endif
-   foc_core2 core(.clk(clk),.rst(rst || !permit),.start(sample && en && fresh[m]),.hold(!en),
+   foc_core2 core(.clk(clk),.rst(rst || inhibited),.start(sample && en && fresh[m]),.hold(!en),
      .ia(active[O]),.ib(active[O+1]),.ic(active[O+2]),.angle(active[O+3]),
      .id_ref(16'd0),.iq_ref(limited),.kp(HEAVY ? 16'd1285 : 16'd15229),
      .ki(HEAVY ? 16'd1333 : 16'd2392),.open(1'b0),.vd_set(16'd0),.ff(bias),

@@ -1,0 +1,174 @@
+{
+  "P": {
+    "achieved_MHz": 193.8360137939453,
+    "multiplier_ns": [
+      7.826,
+      7.014
+    ],
+    "calibrated_routes": 17,
+    "utilization": {
+      "ALU": {
+        "available": 17280,
+        "used": 1484
+      },
+      "BSRAM": {
+        "available": 56,
+        "used": 8
+      },
+      "DFF": {
+        "available": 23040,
+        "used": 3005
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 4
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "IOB": {
+        "available": 240,
+        "used": 37
+      },
+      "LUT4": {
+        "available": 23040,
+        "used": 4912
+      },
+      "MULTALU27X18": {
+        "available": 28,
+        "used": 2
+      },
+      "PINCFG": {
+        "available": 1,
+        "used": 1
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "warnings": [
+      "Warning: Failed to route net 'unit.safety_ok' from X0Y0/F5 to X4Y1/C6 using dedicated routing.",
+      "Warning: Failed to route net 'unit.safety_ok' from X0Y0/F5 to X18Y1/D5 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X20Y15/A3 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X20Y1/C0 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X21Y1/D6 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X20Y1/B7 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X20Y2/C2 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X20Y1/D5 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X20Y1/C6 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X10Y21/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X17Y5/CE0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X10Y21/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X9Y26/CE2 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X5Y25/CE0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X11Y26/CE2 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X18Y24/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X19Y25/CE0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X7Y25/CE2 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X11Y24/CE0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X14Y10/CE0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X18Y5/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X11Y26/CE2 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X18Y22/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X13Y23/CE2 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X11Y26/CE2 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X11Y24/CE0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X14Y22/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X11Y23/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X13Y23/CE2 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X18Y19/B5 using dedicated routing."
+    ]
+  },
+  "H": {
+    "achieved_MHz": 182.11618041992188,
+    "multiplier_ns": [
+      8.062,
+      7.35
+    ],
+    "calibrated_routes": 13,
+    "utilization": {
+      "ALU": {
+        "available": 17280,
+        "used": 1484
+      },
+      "BSRAM": {
+        "available": 56,
+        "used": 8
+      },
+      "DFF": {
+        "available": 23040,
+        "used": 3005
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 4
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "IOB": {
+        "available": 240,
+        "used": 37
+      },
+      "LUT4": {
+        "available": 23040,
+        "used": 4917
+      },
+      "MULTALU27X18": {
+        "available": 28,
+        "used": 2
+      },
+      "PINCFG": {
+        "available": 1,
+        "used": 1
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "warnings": [
+      "Warning: Failed to route net 'unit.safety_ok' from X0Y0/F5 to X18Y1/C6 using dedicated routing.",
+      "Warning: Failed to route net 'unit.safety_ok' from X0Y0/F5 to X17Y1/C6 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X29Y17/A7 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X27Y1/C0 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X23Y1/D7 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X23Y1/B3 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X29Y1/C0 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X28Y1/D4 using dedicated routing.",
+      "Warning: Failed to route net 'unit.cleared_DFFRE_Q_CE_LUT4_F_I1[3]' from X91Y30/F5 to X28Y1/C0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X15Y2/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X14Y4/CE2 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X19Y22/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X20Y23/CE2 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X22Y23/CE0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X21Y23/CE0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X20Y22/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X22Y22/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X16Y22/CE0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X22Y21/CE0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X20Y11/CE2 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X14Y6/CE2 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X22Y22/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X20Y23/CE2 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X20Y22/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X22Y21/CE0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X19Y22/CE1 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X16Y22/CE0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X19Y23/CE0 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X18Y17/CE2 using dedicated routing.",
+      "Warning: Failed to route net 'shift_IBUF_I_O[1]' from X2Y0/F5 to X22Y17/B3 using dedicated routing."
+    ]
+  }
+}

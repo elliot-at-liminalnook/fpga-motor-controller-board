@@ -40,7 +40,7 @@ A preliminary reverse case started with −61 V on a gate. We discarded that run
 
 This is a visibility budget. **80 A is the provisional measurement span. It says nothing about switch survival.** The [driver input timing](https://www.ti.com/lit/ds/symlink/ucc21520.pdf#page=9) applies under the stated test conditions only. B uses −RC ln(0.3) to a trial 70% threshold with no internal loading. Both capacitances and the active resistance are sensitivities. B still owes DIS propagation. Both owe real comparator and wiring delays, gate discharge and current transfer. A faster shutdown can increase voltage stress. Next combine fault turn-off with the actual loop, energy absorption, diode recovery, device limits and measured worst-case delay.
 
-A reproduced [controller](control.py) bug allowed restart during an asserted stop. The model now requires stop assertion, observed release, a low then rising manual clear, and separate arm. [Permission tests](protection.py) cover held and coincident reset. The [FPGA fixture](rtl/pair.sv) still only sees aggregate permission and cannot verify which contact changed. The external latch must enforce the sequence independently of software.
+A reproduced [controller](control.py) bug allowed restart during an asserted stop. The model now requires stop assertion, observed release, a low then rising manual clear, and separate arm. [Permission tests](protection.py) cover held and coincident reset. The earlier FPGA fixture saw only aggregate permission. See the [separate contact fix](#startup-contact-proof) below. The external latch must enforce the sequence independently of software.
 
 ## Support without electrical power
 
@@ -236,3 +236,17 @@ The [216 scenarios](evidence/thermal-policy.csv) compare three policies over 10 
 | 5 K/W lost cooling | 25.11 A | 0.22 s | 23.35 A |
 
 The frame case averaged 36.59 A when its peer only held. Mean current is not a continuous rating. The algorithm approaches the model boundary with essentially zero margin. A physical implementation needs identified thermal impedance and losses, sensor error and latency, hot restart state retention, winding and connector limits and a verified fallback before any floor is lost. The example shared sink case still deposits about 1.79 kJ in the two windings over 10 s. No extra authority has been granted.
+
+## Startup contact proof
+
+At 49454c9 a drop of the shared enable could count as the required stop test. With no contact touched, the [new bench](rtl/bench.cpp) failed its zero-live assertion after clear and arm. A power or watchdog fault could therefore substitute for operator action.
+
+The [pair fixture](rtl/pair.sv) now requires both contact signals asserted together with permission withdrawn and separate safety health present. It tolerates staggered release while inhibited. Either asserted contact or loss of safety health directly masks both channels even when the clock is stopped. A healthy release must precede a fresh manual clear and separate arm. Tests cover each single contact, permission stuck high, loss of safety health, repeated inhibition and successful staggered release.
+
+These are synchronous proof inputs plus combinational output masks. The external supervisor must still latch short trips independently, qualify the contacts and detect wiring faults, enforce stop and restart, and remove drive with no FPGA clock. Synchronization, bounce, common failures and physical shutdown remain open. The software scheduler's stop_test input abstracts an already qualified test.
+
+With arbitrary fixture pins at seed 2, the [default](evidence/proof-default.json) P/H placements provided 31/16 calibrated segments, 137.67/176.68 MHz logic estimates and worst multiplier delays of 8.004/7.571 ns. [Correction](evidence/proof-correction.json) provided 17/13 segments and 7.826/8.062 ns worst delays. [Wide H](evidence/proof-wide.json) and [wide H with correction](evidence/proof-combined.json) provided 19 and 16 segments and 8.092 and 8.245 ns worst delays. All six cleared the 43.2 MHz screen. External timing remains untested.
+
+## Invalid battery grants
+
+The [budget model](protection.py) granted 1 A draw and 2 A return for a negative timestamp. A Boolean draw limit acted as 1 A and a missing branch value raised an exception. It now checks unsigned microsecond clocks and finite numeric budgets and requests before redistributing. Invalid data returns zero for every branch, with an empty result for a missing vector. Injections cover all six fields of a two-branch transaction and preserve the 5 ms expiry. Callers must discard prior grants on any invalid vector. This is offline arbitration, with no pack-current enforcement hardware.

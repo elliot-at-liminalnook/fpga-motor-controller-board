@@ -4,6 +4,7 @@ from itertools import product
 from math import exp,isfinite
 from cases import check,P,H
 from energy import allocate
+from control import valid_time,valid_sample
 
 @dataclass
 class Permission:
@@ -63,8 +64,11 @@ def precharge(vpack,vlink,pack_current,welded=False,overtemp=False,complete=Fals
     return 'qualified' if complete else 'confirm'
 
 def grant(draw,charge,timestamp,now,request):
-    if (not 0<=now-timestamp<5000 or draw<0 or charge<0
-        or not all(isfinite(v) for v in (draw,charge,*request))):
+    # No valid vector means there is no branch identity to authorize.
+    if type(request) not in (list,tuple):return []
+    if (not valid_time(now) or not valid_time(timestamp) or not 0<=now-timestamp<5000
+        or not all(valid_sample(v) for v in (draw,charge,*request))
+        or draw<0 or charge<0):
         return [0.]*len(request)
     take=allocate([max(0,x) for x in request],draw)
     give=allocate([max(0,-x) for x in request],charge)
@@ -112,6 +116,15 @@ def run():
         check(grant(1,bad,0,0,[100,-2])==[0,0],'invalid regen')
         if not isfinite(bad):
             check(grant(100,100,0,0,[bad,2])==[0,0],'invalid branch')
+    for bad in (True,False,None,"0",1<<1024):
+        for index in range(6):
+            v=[60,15,0,0,1,-2]
+            v[index]=bad
+            check(grant(*v[:4],v[4:])==[0,0],'malformed grant input')
+    for stamp,now in ((-1,0),(0,0.),(1,0),(1<<64,1<<64)):
+        check(grant(60,15,stamp,now,[1,-2])==[0,0],'invalid grant clock')
+    check(grant(60,15,0,0,None)==[],'missing branch vector')
+    check(grant(60,15,0,4999,(1,100,-20))==[1,59,-15],'signed redistribution')
     # 50.4 V recovering to a 40 V link across 30 mOhm under a welded path.
     surge=(50.4-40)/.03
     check(surge>300,'welded recovery')

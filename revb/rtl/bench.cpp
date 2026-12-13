@@ -14,8 +14,12 @@ void tick(){
     }else age[a]++;
   }
 }
+void proof(){
+  m.permit=0;m.stop_contact=3;tick();m.stop_contact=1;tick();
+  m.stop_contact=0;tick();m.permit=1;
+}
 void startup(){
-  m.permit=0;tick();m.permit=1;
+  proof();
   for(int j=0;j<25;++j)tick();
   m.clear=1;tick();m.clear=0;tick();m.arm=1;tick();m.arm=0;tick();
   assert(m.live==3);
@@ -29,10 +33,33 @@ void load(bool saturated=false){
   m.write=0;m.commit=1;tick();m.commit=0;tick();
 }
 int main(){
-  m.lease_ok=m.feedback_ok=3;m.rst=1;tick();tick();m.rst=0;
+  m.safety_ok=1;m.stop_contact=0;m.lease_ok=m.feedback_ok=3;m.rst=1;tick();tick();m.rst=0;
   m.permit=1;m.arm=1;tick();m.arm=0;tick();assert(m.live==0);
-  // Losing sensor health after clear must invalidate that clear.
+  // Losing permission alone cannot stand in for a stop-contact test.
   m.permit=0;tick();m.permit=1;
+  for(int j=0;j<25;j++)tick();
+  m.clear=1;tick();m.clear=0;tick();m.arm=1;tick();m.arm=0;tick();
+  assert(m.live==0);
+  for(int pins:{1,2,3}){
+    m.permit=0;m.stop_contact=pins;tick();
+    if(pins==3){ m.safety_ok=0;tick(); }
+    m.stop_contact=0;m.safety_ok=1;m.permit=1;
+    for(int j=0;j<25;j++)tick();
+    m.clear=1;tick();m.clear=0;tick();m.arm=1;tick();m.arm=0;tick();
+    assert(!m.live);
+  }
+  // A second inhibition without a stop cannot reuse the first proof.
+  proof();tick();m.permit=0;tick();m.permit=1;
+  for(int j=0;j<25;++j)tick();
+  m.clear=1;tick();m.clear=0;tick();m.arm=1;tick();m.arm=0;tick();
+  assert(!m.live);
+  // Nor can a stop with permit stuck on count as a successful inhibition.
+  m.stop_contact=3;tick();m.stop_contact=0;
+  for(int j=0;j<25;++j)tick();
+  m.clear=1;tick();m.clear=0;tick();m.arm=1;tick();m.arm=0;tick();
+  assert(!m.live);
+  // Losing sensor health after clear must invalidate that clear.
+  proof();
   for(int j=0;j<25;++j)tick();
   m.clear=1;tick();m.clear=0;tick();
   m.feedback_ok=1;tick();m.feedback_ok=3;tick();
@@ -55,7 +82,9 @@ int main(){
   m.lease_ok=3;tick();assert(m.live==1);
   for(int j=0;j<4000 && !m.gates;j++)tick();
   assert(m.gates);
-  m.permit=0;m.eval();assert(!m.gates); // no clock
+  m.stop_contact=1;m.eval();assert(!m.gates && m.fault); // permit stuck high
+  m.stop_contact=0;m.safety_ok=0;m.eval();assert(!m.gates && m.fault);
+  m.safety_ok=1;m.permit=0;m.eval();assert(!m.gates); // no clock
   tick();m.permit=1;tick();assert(!m.live);
   startup();load();while(!m.sample)tick();tick();load();assert(!m.live);
   startup();m.commit=1;tick();assert(!m.live);m.commit=0;

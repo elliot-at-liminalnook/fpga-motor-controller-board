@@ -47,9 +47,11 @@ do
 done
 ```
 
-The [restart fix timing](evidence/restart-timing.json) uses the default seed 2 and disabled compensation. Older reports in the checkpoint describe earlier revisions.
+For a serial replay of all logic benches and eight plant tables, including the longer motor and tuning studies, run `OUT="$PWD/board/rev-b/out/verified-replay" bash revb/replay.sh`. The script stops at the first failure. Check steps.log for completion. Run placement separately.
 
-The following additional test reproduces an **expected failure** in the experimental configuration. Both variants route, but the heavy design has too few reported wire segments to pass independent calibration. Do not use its empty output file as timing evidence.
+For the contact-aware [default](evidence/proof-default.json) use seed 2 with compensation off as above. For [correction](evidence/proof-correction.json) repeat route with COMPENSATE=1 and a separate OUT directory. Run timing.py on that directory. The [earlier restart fix timing](evidence/restart-timing.json) used the default seed 2 and disabled compensation. Older reports in the checkpoint describe earlier revisions.
+
+At 49454c9, before the stop input changes, the following additional test reproduced an **expected failure** in the experimental configuration. Both variants route, but the heavy design has too few reported wire segments to pass independent calibration. Do not use its empty output file as timing evidence.
 
 ```sh
 out=board/rev-b/out
@@ -190,7 +192,7 @@ python3 -B revb/timing.py "$out/logic/wide-placement" --wide
 
 The fault comparison contains one unresolved group. range_check.py reads the archived fault summaries. The H wrapper exercise uses correction for the plant study. The separate routing trial keeps correction disabled. The default route and current scaling stay unchanged.
 
-The wide seed 2 timing command above is an expected failure. It reported seven critical routing segments and the independent check requires at least ten. To check other placements of the same netlist, run these separately after wide-route.
+At 49454c9 the wide seed 2 timing command above was an expected failure. It reported seven critical routing segments and the independent check requires at least ten. To check other placements of the same netlist, run these separately after wide-route.
 
 ```sh
 bash revb/wide_routes.sh
@@ -227,7 +229,7 @@ python3 -B revb/wide_review.py "$OUT" --precision
 unset OUT
 ```
 
-The --wide timing option checks the H index only, including in a narrow build. The default checks both. The P seed 2 calibration in the narrow build failed. The followup.py command near the start of this file recomputes summary tables from stored engineering results, reruns the startup and converter models, and checks negative controls. It cannot replace the solver and FPGA rebuilds.
+The --wide timing option checks the H index only, including in a narrow build. The default checks both. The compensated P seed 2 calibration in the narrow build failed at 49454c9 and passed with separate stop inputs. The followup.py command near the start of this file recomputes summary tables from stored engineering results, reruns the startup and converter models, and checks negative controls. It cannot replace the solver and FPGA rebuilds.
 
 ## Supply loss during braking
 

@@ -1,6 +1,7 @@
 // H-only simulation wrapper. Convert phase words, leave angle and request alone.
 module wide_pair #(parameter COMPENSATE=0)(
  input wire clk, rst, permit, clear, arm,
+ input wire safety_ok, input wire [1:0] stop_contact,
  input wire [1:0] lease_ok, feedback_ok,
  input wire [15:0] data, input wire [3:0] address,
  input wire write, commit, read_trace,

@@ -67,6 +67,13 @@ def run():
             else:
                 check(row['result']=='wire calibration' and int(row['calibration_segments'])<10,
                       'rejected placement')
+    for build,axes in [('default','PH'),('correction','PH'),('wide','H'),('combined','H')]:
+        data=json.loads((E/f'proof-{build}.json').read_text())
+        check(set(data)==set(axes),build+' stop inputs')
+        for f in data.values():
+            paths=f['multiplier_ns']
+            check(f['calibrated_routes']>=10 and f['achieved_MHz']>=43.2
+                  and len(paths)==2 and all(0<t*43.2<1000 for t in paths),build+' timing')
     print('Verified follow-up evidence including retained negative controls. HOLD.')
 
 if __name__=='__main__':run()

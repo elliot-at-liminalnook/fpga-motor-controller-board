@@ -1,7 +1,8 @@
 // Logic utilization fixture only. A pin list is used as an I/O count bound.
 // Synchronous one-bit shift register. The trusted upstream owns word framing.
 module fit #(parameter HEAVY=0, parameter COMPENSATE=0)(
- input wire clk,rst,permit,clear,arm,
+ input wire clk, rst, permit, clear, arm,
+ input wire safety_ok, input wire [1:0] stop_contact,
  input wire [1:0] lease_ok,feedback_ok,
  input wire trigger,clear_event,
  input wire din,shift,write,commit,read_trace,
@@ -58,7 +59,7 @@ module fit #(parameter HEAVY=0, parameter COMPENSATE=0)(
 `else
  pair #(.HEAVY(HEAVY),.COMPENSATE(COMPENSATE)) unit(
 `endif
-   .clk(clk),.rst(rst),.permit(permit),.clear(clear),.arm(arm),
+   .clk(clk),.rst(rst),.permit(permit),.safety_ok(safety_ok),.stop_contact(stop_contact),.clear(clear),.arm(arm),
    .lease_ok(lease_ok),.feedback_ok(feedback_ok),.write(write),.commit(commit),
    .read_trace(read_trace),.data(packet[15:0]),.address(packet[19:16]),.gates(gates),
    .sample(sample),.fault(fault),.live(live),.trace_word(fast_word),.observation(observation));

@@ -118,8 +118,8 @@ int main(int argc,char **argv){
   m.trial_p=p;m.trial_i=i;
 #endif
   alpha=-std::expm1(-res/ind/36e6);
-  m.lease_ok=m.feedback_ok=3;m.rst=1;tick();tick();m.rst=0;tick();
-  m.permit=1;for(int j=0;j<30;j++)tick();
+  m.safety_ok=1;m.stop_contact=3;m.permit=0;m.lease_ok=m.feedback_ok=3;m.rst=1;tick();tick();m.rst=0;tick();
+  m.stop_contact=0;m.permit=1;for(int j=0;j<30;j++)tick();
   m.clear=1;tick();m.clear=0;tick();m.arm=1;tick();m.arm=0;tick();
   assert(m.live==3);
   frame(0);
