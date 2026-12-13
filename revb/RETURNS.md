@@ -107,3 +107,19 @@ Keep 10 Ω as the first low-inductance comparison. The 15 Ω option merits atten
 python3 -B revb/source_study.py --split "$d/normal.csv"
 python3 -B revb/source_study.py --split-compare "$d/normal.csv"
 ```
+
+## Cooling consequence of the switching waveforms
+
+**The frame cooling decision is still open.** The original thermal study allowed 0.05 W of switching loss per ampere per motor. A sensitivity based on [the ordinary pulses](evidence/normal-summary.csv) gives 0.142 W/A for 10 Ω and 0.175 W/A for 15 Ω. With both motors at 30 A and transistor resistance at 1.4 times nominal, the resulting model no longer clears the 110 °C screen at 2 K/W.
+
+| Assumption, 45 °C ambient | Steady hot spot at 2 K/W | Thermal resistance at 110 °C for both at 30 A | Current per axis at 110 °C and 2 K/W |
+|---|---|---|---|
+| Original | 103.06 °C | 2.32 K/W | 31.98 A |
+| 10 Ω sensitivity | 114.05 °C | 1.85 K/W | 28.91 A |
+| 15 Ω sensitivity | 118.05 °C | 1.72 K/W | 27.88 A |
+
+The [calculation](thermal_loss.py) takes the largest ratio of channel plus damping energy to current across the 30 and 60 A trials for each resistor. It applies one event per phase at 20 kHz and uses twice phase amplitude for the maximum sum of absolute phase currents. It projects that ratio linearly, including below 30 A. It charges the common plate with all damping heat and counts the short conduction interval again alongside steady conduction. Those choices can overstate some losses. Missing diode recovery, real gate dynamics and hot switching could increase others. This is a sensitivity, not a measured coefficient or a bound.
+
+The [18 cases](evidence/heat-loss.csv) also project a single burst starting at 45 °C followed by indefinite 9 N·m holding per axis. The plate and local time constants are 2 and 0.1 seconds. At 1 K/W and 1.4 times nominal resistance, a 240 ms burst reached a projected 109.59 °C for 10 Ω and 110.04 °C for 15 Ω. That difference is too small to use as a pass/fail decision about hardware. Require actual switching and thermal impedance evidence. The [earlier reserve results](RECOVERY.md#thermal-budgeting-with-two-loaded-axes) still describe the original loss model only.
+
+The allocator previously accepted a Boolean as 1 A and raised an exception on missing temperature data. The [allocator](thermal_policy.py) now rejects malformed states, currents, time steps and policy flags. Loss of a trustworthy thermal estimate requires independent load support.

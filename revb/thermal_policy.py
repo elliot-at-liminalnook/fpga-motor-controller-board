@@ -1,10 +1,11 @@
 """Offline two-axis thermal allocation. No change to any operating current limit."""
-from math import exp, isclose, isfinite, log
+from math import exp, isclose, log
 from itertools import product
 from dataclasses import dataclass
 import csv,sys
 from cases import H,kt,check
 from energy import thermal
+from control import valid_sample
 
 @dataclass(frozen=True)
 class Model:
@@ -13,16 +14,19 @@ class Model:
     plate_s:float
     local_s:float
     ambient:float=45.
+    switching_W_A:float=.05
 
     def __post_init__(self):
-        if not (all(isfinite(x) for x in (self.cooling,self.r_factor,self.ambient,self.local_s,self.plate_s))
+        if not (all(valid_sample(x) for x in (self.cooling,self.r_factor,self.ambient,self.local_s,
+                                                self.plate_s,self.switching_W_A))
+                and self.switching_W_A>=0
                 and self.cooling>0 and self.r_factor>0 and 0<self.local_s<self.plate_s):
             raise ValueError('unsupported thermal network')
 
     def target(self,current):
         # Same steady estimates as energy.py at the highest-loss rotor alignment.
         fet=H['fet']*self.r_factor
-        total=2+sum(1.5*i*i*(fet+H['shunt'])+.05*i for i in current)
+        total=2+sum(1.5*i*i*(fet+H['shunt'])+self.switching_W_A*i for i in current)
         return (self.ambient+self.cooling*total,*(3*fet*i*i for i in current))
 
     def forecast(self,state,current,dt):
@@ -52,8 +56,11 @@ class Model:
 
 def schedule(model,state,request,floor,dt,reserve=True):
     # Always decline invalid or unsupported inputs. This is an allocation study only.
-    if (len(request)!=2 or len(floor)!=2 or len(state)!=3 or not 0<dt<=.01
-        or not all(isfinite(x) for x in state) or min(state[1:])<0 or state[0]<model.ambient
+    if (not isinstance(model,Model) or type(reserve) is not bool or not valid_sample(dt)
+        or not 0<dt<=.01 or any(type(x) not in (tuple,list) for x in (request,floor,state))
+        or len(request)!=2 or len(floor)!=2 or len(state)!=3
+        or not all(map(valid_sample,(*state,*request,*floor)))
+        or min(state[1:])<0 or state[0]<model.ambient
         or not all(0<=a<=b<=H['peak'] for a,b in zip(floor,request))):
         return None
     minimum=model.target(floor)

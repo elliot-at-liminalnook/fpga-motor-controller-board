@@ -5,6 +5,7 @@ import csv,json
 from cases import ROOT,check
 import pack_grants
 import shared_dump
+import thermal_loss
 import transfer,source_study,source_trip,manual_veto,short_veto
 import gate_corners,shutdown,fault_loop,fast_trip,sense_budget,motor,startup,range_check,ripple,wide
 
@@ -29,6 +30,7 @@ def run():
     compare("transfer.csv",transfer.sweep)
     compare("grants.csv",pack_grants.run)
     compare("dump.csv",shared_dump.run)
+    compare("heat-loss.csv",thermal_loss.run)
     compare('source-all.csv',source_study.compare,E/'source.csv',E/'source-dc.csv',E/'source-ramp.csv')
     compare('source-checked.csv',source_study.compare,
             *(E/f'source{k}.csv' for k in ('','-dc','-ramp','-reverse2','-reverse5')))
