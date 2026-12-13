@@ -79,6 +79,7 @@ class Knot:
     seq:int
     values:tuple
     expires:int
+    received:int
 
 class Axis:
     def __init__(self,p):
@@ -95,7 +96,9 @@ class Axis:
         pos,vel,torque,k,d,profile,lease=slot
         prev=self.queue[-1] if self.queue else self.last
         if prev:
-            elapsed=when-prev.time
+            # A late packet cannot spend time already spent holding the
+            # previous target. Use the same origin for interpolation below.
+            elapsed=when-max(prev.time,now)
             # Between knots limit slope and slew. A first setpoint is a bounded
             # impedance equilibrium, not a position trajectory from rest.
             if (elapsed<=0 or abs(pos-prev.values[0])>self.p['speed']*elapsed or
@@ -127,7 +130,8 @@ class Axis:
         cmd=self.last.values
         if self.queue:
             upcoming=self.queue[0]
-            f=(now-self.last.time)/(upcoming.time-self.last.time)
+            start=max(self.last.time,upcoming.received)
+            f=(now-start)/(upcoming.time-start)
             cmd=[a+f*(b-a) for a,b in zip(cmd,upcoming.values)]
         x,v,t,k,d=cmd[:5]
         a=(t+k*(x*1e-6-pos)+d*(v*1e-6-vel))*1e-6/kt(self.p)
@@ -213,7 +217,7 @@ class _Schedule:
                 if any(slot):return False
                 continue
             if not a.enabled or now>=a.deadline or not a.validate(slot,now,when): return False
-            pending.append((a,Knot(when,seq,slot,now+100*slot[-1])))
+            pending.append((a,Knot(when,seq,slot,now+100*slot[-1],now)))
         for a,knot in pending:
             a.queue.append(knot)
             a.deadline=knot.expires

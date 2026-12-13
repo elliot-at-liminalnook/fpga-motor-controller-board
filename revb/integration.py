@@ -181,7 +181,32 @@ def supervised_tests():
     n.trip()
     check(not any(n.confirmed) and not n.confirm_transfer(12,2000),'trip invalidates both')
 
+def late_knot_tests():
+    # A held target must not accumulate unused slope credit. Exercise each
+    # rate independently, including a legal update arriving between ticks.
+    for i,rate in enumerate((P['speed'],P['accel'])):
+        for sign in (-1,1):
+            n=ready()
+            def cmd(seq,when,value):
+                slot=[0,0,0,0,0,1,50]
+                slot[i]=sign*value
+                slot[3+i]=1000000
+                return packet(1,7,seq,9,when,[slot,B])
+            check(n.receive(cmd(1,500,0),0),'start hold')
+            for t in range(500,4000,500):
+                check(n.tick(t,REST)[0]==0,'held target')
+            for value in (4000*rate,750*rate+1):
+                check(not n.receive(cmd(2,4500,value),3750) and n.seq==1
+                      and all(a.deadline==5000 and not a.queue for a in n.axes),
+                      'late packet slope and atomic rejection')
+            check(n.receive(cmd(2,4500,750*rate),3750),'exact slope')
+            for t in (3750,4000,4500):
+                check(isclose(n.tick(t,REST)[0],sign*(t-3750)*rate*1e-6/.14),
+                      'no retroactive interpolation')
+            check(not n.receive(cmd(3,5000,1250*rate),4999),'one microsecond left')
+
 def run():
+    late_knot_tests()
     supervised_tests()
     transfer_tests()
     invalid_inputs()

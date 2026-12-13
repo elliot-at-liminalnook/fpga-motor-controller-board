@@ -36,7 +36,10 @@ class Encoder:
             if receive(z):
                 if self.count%self.cpr:raise ValueError('index position')
                 self.index=self.count
-            if abs(self.count-(self.index or 0))>=self.cpr:raise ValueError('index missing')
+            # This fixture assumes a one-count Z pulse at the known zero.
+            # Net displacement cannot detect a lost pulse on a return visit.
+            elif d and self.count%self.cpr==0:
+                raise ValueError('index missing')
         except ValueError as e:self.error=str(e)
 
     def verify(self,frame,now,velocity):
@@ -84,6 +87,15 @@ def run():
             step(enc,count)
             now=(1<<32)-100+50*n
             check(enc.count==count and enc.verify(absolute(now-50,16*(count-sign)),now,sign*20000/4096),'rollover')
+    for direction in (-1,1):
+        for index in (False,True):
+            enc=Encoder(4096)
+            for n in (0,direction,2*direction,direction):
+                step(enc,n)
+            step(enc,0,index)
+            check(enc.verify(absolute(100,0),100,0)==index,'index on reversal')
+            step(enc,0,True)
+            check((enc.error is None)==index,'late index cannot revive channel')
     tests=[]
     for bad in ('crc','frozen','stale','reverse','index','illegal','line','slip'):
         e=Encoder(4096)
