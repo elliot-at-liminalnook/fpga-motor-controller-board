@@ -449,3 +449,5 @@ python3 -B revb/response.py --mid board/rev-b/out/response/mid.csv
 ```
 
 Use `python3 -B revb/hold_budget.py` for the [analytical bounds](RECOVERY.md#detector-skew-and-added-capacitance) and append `--spice` to repeat the loaded-circuit experiment. Use `python3 -B revb/heat_reserve.py` for the [repeated boost comparison](STORAGE.md#does-repeated-boost-leave-enough-holding-current).
+
+Run `python3 -B revb/consume.py` for the [manual authorization consumption study](RECOVERY.md#consume-a-manual-clear-before-exposing-permission). Repeat with `--entry` and `--fine` for faults during the initial clear at 40/20 and 10/5 ps maximum steps. The first comparison includes three numerical disagreements.

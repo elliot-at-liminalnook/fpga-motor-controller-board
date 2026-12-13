@@ -5,7 +5,7 @@ import csv,json,hashlib
 from cases import ROOT,check
 import pack_grants
 import settling,diode_storage,early,projection,projected,response
-import reset_race,trip_hold
+import reset_race,trip_hold,consume
 import idle,snubber_heat,storage_trip
 import engagement,diode_bridge,snubber
 import shared_dump
@@ -31,6 +31,14 @@ def run():
     except AssertionError as err:check(str(err)=='hold time','initial extension failure')
     else:raise AssertionError('lost pulse duration negative control')
     trip_hold.verify(rows('hold-refined.csv'))
+    consume.verify(rows('consume.csv'))
+    initial=rows('entry-initial.csv')
+    fine=rows('entry-fine.csv')
+    consume.verify_entry(fine)
+    check(all(tuple(a.values())[:4]==tuple(b.values())[:4] and a['fine']==b['fine']
+              for a,b in zip(initial,fine,strict=True)) and
+          sum(x['coarse']!=x['fine'] for x in initial)==3 and
+          sum(x['fine']=='enabled' for x in fine)==21,'first-clear negative controls')
     compare('hold-budget.csv',hold_budget.run)
     hold_budget.verify(rows('hold-loaded.csv'))
     compare('heat-reserve.csv',heat_reserve.run)

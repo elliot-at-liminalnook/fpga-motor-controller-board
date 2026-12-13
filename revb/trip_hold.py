@@ -44,9 +44,30 @@ def outcome(place,width,tau,cap):
     if ready>.5 and cap*log(2*ready)>15*log(2*(1-run)):return 'restarted'
     return 'inhibited'
 
-def simulate(path,place,width,tau,cap,step,refine=False,corner=False):
+def consume(deck):
+    """Consume the ready state on run, before releasing either output."""
+    out=[]
+    for line in deck.splitlines():
+        for p in 'AB':
+            if line.startswith(f'Bprep{p} '):
+                line=line.replace('V(clear)<0.5)',f'V(clear)<0.5 && V(q{p})<0.5)')
+            if line.startswith(f'Bdrain{p} '):
+                line=line.replace('0.5) ?',f'0.5 || V(q{p})>0.5) ?')
+            if line.startswith(('Bmask ','Bdisable ')):
+                line=line.replace(f'V(q{p})>0.5)',f'V(q{p})>0.5 && V(ready{p})<0.25)')
+        out.append(line)
+    text='\n'.join(out)+'\n'
+    check(text.count('&& V(q')==2 and text.count('|| V(q')==4
+          and 1<=text.count('<0.25)')<=2,'consumption interlock')
+    return text
+
+def simulate(path,place,width,tau,cap,step,refine=False,corner=False,spent=False,entry=None):
     deck=fixture('pulse2',path,step,cap,100,1)
-    fault=215 if place=='arming' else 600
+    if spent:deck=consume(deck)
+    fault=(218 if spent else 215) if place=='arming' else 600
+    if entry is not None:
+        check(spent and place=='arming' and 0<=entry<13,'first clear overlap')
+        fault=200.45+entry
     offset={'early':-1,'late':.25}.get(place,0)
     edge=fault+offset
     clear='0 0 200n 0 201n 1 301n 1 302n 0'
@@ -60,7 +81,7 @@ def simulate(path,place,width,tau,cap,step,refine=False,corner=False):
     deck=deck.replace('4u 0 ',f'{end}n 0 ')
     check(f'{command})' in deck and f'{fault}n .1n' in deck,'stimulus')
     if corner:
-        check(refine and tau and place=='rise' and cap==51,'memory loading comparison')
+        check(refine and tau and (place=='rise' or spent) and cap==51,'memory loading comparison')
         # Replay the same event on the memory path with 0.2 ns less width.
         # It starts later and ends at the direct path's trailing edge.
         deck=deck.replace('.tran ',f'Vlate late 0 PULSE(0 1 {fault+.2}n .1n .1n {width-.3}n 20u)\n.tran ')
@@ -92,6 +113,9 @@ def simulate(path,place,width,tau,cap,step,refine=False,corner=False):
     bad=np.flatnonzero(a<.5)
     elapsed=t[bad[-1]+1]-t[bad[0]]
     on=(mask>.5)&(dis<.5)
+    if entry is not None:
+        check(not any(on[t<fault]),'not yet released')
+        return ('enabled' if any(on[t>=fault]) else 'inhibited'),elapsed
     if place=='startup':
         check(not any(on),'held at boot')
         return 'inhibited',elapsed
@@ -100,7 +124,8 @@ def simulate(path,place,width,tau,cap,step,refine=False,corner=False):
     if not len(off):return 'missed',elapsed
     later=t[off[0]:][on[off[0]:]]
     if place=='fresh':
-        check(len(later)>0 and 810<later[0]<812 and all(on[t>=815]),'fresh clear')
+        check(len(later)>0 and (813<later[0]<815 if spent else 810<later[0]<812)
+              and all(on[t>=815]),'fresh clear')
         return 'fresh_reset',elapsed
     return ('restarted' if len(later) else 'inhibited'),elapsed
 
