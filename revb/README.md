@@ -49,7 +49,9 @@ done
 
 For a serial replay of all logic benches and eight plant tables, including the longer motor and tuning studies, run `OUT="$PWD/board/rev-b/out/verified-replay" bash revb/replay.sh`. The script stops at the first failure. Check steps.log for completion. Run placement separately.
 
-For the contact-aware [default](evidence/proof-default.json) use seed 2 with compensation off as above. For [correction](evidence/proof-correction.json) repeat route with COMPENSATE=1 and a separate OUT directory. Run timing.py on that directory. The [earlier restart fix timing](evidence/restart-timing.json) used the default seed 2 and disabled compensation. Older reports in the checkpoint describe earlier revisions.
+Current [default timing](evidence/handoff-default.json) uses the ordinary route and timing commands above. The compensated seed 2 calibration failed for both profiles at ef9f33e.
+
+At 75977f3 for the contact-aware [default](evidence/proof-default.json) use seed 2 with compensation off as above. For [correction](evidence/proof-correction.json) repeat route with COMPENSATE=1 and a separate OUT directory. Run timing.py on that directory. The [earlier restart fix timing](evidence/restart-timing.json) used the default seed 2 and disabled compensation. Older reports in the checkpoint describe earlier revisions.
 
 At 49454c9, before the stop input changes, the following additional test reproduced an **expected failure** in the experimental configuration. Both variants route, but the heavy design has too few reported wire segments to pass independent calibration. Do not use its empty output file as timing evidence.
 
