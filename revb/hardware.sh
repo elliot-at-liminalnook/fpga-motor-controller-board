@@ -19,6 +19,12 @@ test)
     verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GHEAVY=$h --Mdir "obj$h" "${files[@]}" "$here/rtl/bench.cpp"
     "./obj$h/Vpair"
   done ;;
+plant)
+  echo 'profile,midrail,axis,command_A,mean_A,sd_A,peak_A' >plant.csv
+  for h in 0 1;do
+    verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GHEAVY=$h --Mdir "plant$h" "${files[@]}" "$here/rtl/plant.cpp"
+    for blank in 0 1;do "./plant$h/Vpair" "$h" "$blank" >>plant.csv;done
+  done ;;
 route)
   for h in 0 1;do
     yosys -ql "synth$h.log" -p "read_verilog -sv -DMUL_DSP_GOWIN ${files[*]} $here/rtl/fit.sv; chparam -set HEAVY $h fit; synth_gowin -family gw5a -top fit -nolutram -run begin:map_luts; abc -exe $opt/arch-abc/usr/bin/abc -lut 4; synth_gowin -family gw5a -top fit -nolutram -run map_cells:vout; clean -purge; write_json pair$h.json"

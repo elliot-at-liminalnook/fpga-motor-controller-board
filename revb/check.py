@@ -2,10 +2,10 @@
 import hashlib,json,sys
 from pathlib import Path
 from cases import ROOT,comparison,check
-import energy,feedback,integration,measurement,system
+import energy,feedback,integration,measurement,system,epochs,service,cross
 
 def report():
-    evidence=dict(scenarios=comparison(),energy=energy.run(),encoder=feedback.run(),
+    evidence=dict(epochs=epochs.run(),service=service.run(),cross=cross.run(),scenarios=comparison(),energy=energy.run(),encoder=feedback.run(),
                   communications=integration.run(),measurement=measurement.run(),motion=system.run())
     for key,m in evidence['measurement'].items():
         check(m['adc']['16']['failures']==0 and m['adc']['14']['failures']>0,key+' ADC regression')

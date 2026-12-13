@@ -1,0 +1,9 @@
+{
+  "version": 1, "order":"little", "cyclic_bytes":64,
+  "header":{"version_u8":0,"kind_u8":1,"node_u8":2,"axes_u8":3,"sequence_u16":4,"session_u16":6,"time_us_u32":8,"crc32_u32":12},
+  "axis_offsets":[16,40],
+  "command":["position_urad_i32","velocity_urad_s_i32","effort_uNm_i32","stiffness_uNm_rad_u32","damping_uNm_s_rad_u32","profile_u16","lease_100us_u16"],
+  "state":["position_urad_i32","velocity_urad_s_i32","effort_uNm_i32","iq_uA_i32","limit_2mA_u16","applied_u16","flags_u32"],
+  "service":{"frame_bytes":64,"header":"version:u8 op:u8 session:u16 request:u16 index:u8 count:u8 bytes:u8","data_bytes":51,"crc32_offset":60,"ops":{"1":"describe","2":"read_event"},"max_fragments":160,"timeout_us":20000,"max_retries":2},
+  "trace":{"tick_us":500,"format":"<Qiiiiii","fields":["time_us","x0_urad","x1_urad","v0_urad_s","v1_urad_s","iq0_uA","iq1_uA"]}
+}

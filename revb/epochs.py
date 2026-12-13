@@ -1,0 +1,49 @@
+"""V7 bounded clock model. Synthetic time, private full duplex switched fabric."""
+import numpy as np
+from cases import check
+from integration import ready,A,B,REST
+from control import packet
+
+def epochs(axes):
+    rng=np.random.default_rng(75+axes)
+    parts=[]
+    for _ in range(100):
+        shape=(10000,axes//2)
+        # us. Residual path asymmetry, servo, epoch quantization, local aperture.
+        offset=sum(rng.uniform(-b,b,shape) for b in (.5,.5,.5,.75))
+        phase=np.arange(10000)[:,None]%10+1
+        offset+=rng.uniform(-25,25,shape)*phase*.001
+        parts.append(np.ptp(offset,axis=1))
+    skew=np.concatenate(parts)
+    check(len(skew)==1000000 and skew.max()<=5,'timing')
+    return dict(epochs=len(skew),max_us=float(skew.max()),p99_us=float(np.percentile(skew,99)),
+                p999_us=float(np.percentile(skew,99.9)),analytic_us=2*(.5+.5+.5+.75+.25))
+
+def group(nodes,packets,receipt,confidence,t):
+    # Host barrier in simulation. Losing the final message cannot be undone.
+    if not all(receipt) or max(confidence)>2.5 or min(confidence)<0:
+        for n in nodes:n.trip()
+        return False
+    ok=[n.receive(b,t) for n,b in zip(nodes,packets,strict=True)]
+    if not all(ok):
+        for n in nodes:n.trip()
+        return False
+    return True
+
+def run():
+    for count in (12,24):
+        for loss,uncertainty in [(False,2.5),(True,2.5),(False,2.51)]:
+            nodes=[ready() for _ in range(count)]
+            for i,n in enumerate(nodes):n.node=i+1
+            packets=[packet(1,n.node,1,9,2000,[A,B]) for n in nodes]
+            ack=[True]*count
+            ack[-1]=not loss
+            ok=group(nodes,packets,ack,[uncertainty]*count,0)
+            check(ok==(not loss and uncertainty<=2.5),'clock or incomplete group')
+            check(all(bool(n.tick(2000,REST)[0])==ok for n in nodes),'barrier')
+        nodes=[ready() for _ in range(count)]
+        for n in nodes[:-1]:check(n.receive(packet(1,7,1,9,2000,[A,B]),0),'partial')
+        active=sum(bool(n.tick(2000,REST)[0]) for n in nodes)
+        check(active==count-1,'asymmetric final delivery counterexample')
+        check(all(not any(n.tick(5000,REST)) for n in nodes),'expiry')
+    return {str(n):epochs(n) for n in (24,48)}
