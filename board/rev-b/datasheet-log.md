@@ -115,3 +115,9 @@ I excluded three other files after reading their headers. The clock buffer SCAM0
 
 The [GW5A-25 sheet](../datasheet-log.md) DS1103-1.1.1E, table 3-16, lists a typical 5 pF and maximum 8 pF input capacitance. Table 3-23 gives 0.8 V as the upper low level and 2.0 to 3.45 V for a high level in LVCMOS33. The 12 pF sensitivity case includes an assumed allowance for the connector and module. Use the operating input range as a design screen. It does not set a transient damage threshold.
 
+
+## Branch zero and phase return measurements
+
+The [ADC input](https://www.ti.com/lit/ds/symlink/ads7038.pdf) for A5 now reads half the supply at the [current amplifier](https://www.ti.com/lit/ds/symlink/ina240.pdf). The TI ADS7038 sheet SBAS979C gives the converter resolution on page 1, the supply reference on page 3, the input loading and acquisition time on pages 5–6 and the illustrative 150 Ω, 12 pF input on page 14. The INA240 sheet SBOS662C shows the gain on page 3 and the split reference in figure 8-6 on page 14. The 300 Ω pair and 47 nF filter are design choices. The [input study](fields/meter_study.py) treats the switch parameters as typical.
+
+[The phase-return model](fields/sense.py) uses the [AMC1306M05](https://www.ti.com/lit/ds/symlink/amc1306m05.pdf) SBAS734D pages 8–9 for bias and 5 V supply current. The [AMC23C12](https://www.ti.com/lit/ds/symlink/amc23c12.pdf) SBASAB2B pages 8–9 give reference current, hysteresis and 5 V supply current. The [TLV760](https://www.ti.com/lit/ds/symlink/tlv760.pdf) SNVSAV1A page 5 lists no-load ground current. Using it under load is an assumption.

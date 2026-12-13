@@ -1,6 +1,6 @@
 """Keep independent reproductions of rejected control layouts."""
 import unittest
-from design import OUT,G,V,F
+from design import OUT,G,V,F,A
 from layout import Layout,Cell,rect,TOP,MID,BOT
 from power_copper import exit_pin
 from tests_routing import findings
@@ -52,6 +52,28 @@ class ControlTrials(unittest.TestCase):
         c.track('SAFE12',[(84.0,130),(121.665,130)],.4,MID)
         v=findings(b,'supervisor-input')
         self.assertEqual((v['shorting_items'],v['hole_clearance']),(1,1))
+
+    def test_measurement_cut_both_supplies(self):
+        # A minimum-width reference trace passed every spacing rule but
+        # severed the 15 V driver feed and the independent 12 V monitor.
+        from layout import drc
+        for layer,expected in [(MID,2),(BOT,0)]:
+            b=Layout(92,40)
+            def land(name,x,y):
+                f=b.land('X'+str(x)+'_'+str(y),name,'TestPoint:TestPoint_Pad_D1.0mm',x,y,0)
+                f.SetBoardOnly(True)
+                f.FindPadByNumber('1').SetNet(b.net(name))
+                b.via(name,x,y)
+            for name,x in [(A,57),('SAFE12',64)]:
+                b.zone(name,MID,rect(x-1.4,6,x+1.4,34),5,.22)
+                for y in (8,32):
+                    land(name,x,y)
+            for x in (53,72):
+                land('BR_ZERO',x,20)
+            b.track('BR_ZERO',[(53,20),(72,20)],.17,layer)
+            r=drc(b.output(OUT/('proof-zero-'+layer)),refill=True,save=True,show=0)
+            self.assertFalse(r['violations'])
+            self.assertEqual(len(r['unconnected_items']),expected)
 
     def test_battery_sense(self):
         c=Cell(Layout(),'LIMIT',50,96)

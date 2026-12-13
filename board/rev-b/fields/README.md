@@ -80,3 +80,38 @@ I used copper resistivity 0.0172 mΩ·mm at 20 °C with a temperature coefficien
 - [Analytical tests](tests_field.py) cover a 20 × 4 mm strip, a 3-to-1 current divider, two unequal plated holes, a radial contact and a true open gap. The strip, divider and axial cases must agree within 10⁻⁷ in their stated units. The radial contact has an exact resistance of 0.213384 mΩ. Refining the mesh reduced error from 1.01% through 0.287% to 0.078%, within the 0.3% final limit.
 - The [refinement check](convergence.py) compares 0.28, 0.14 and 0.07 mm settings. On the first route the last refinement changed total losses by at most 1.50%, highest via current by 2.01% and highest switch contact current by 0.65% across 53 cases. Limits are 3%, 5% and 5%. The numerical residual at each vertex must stay below 0.1 mA. The power discrepancy must stay below 10 µW.
 - The largest single-triangle density changed by up to 39.1%. It is sensitive to an ideal sharp corner. Use [loss per square](windows.py) to compare pad designs. It integrates each triangle over 1 mm squares on 0.25 mm centers and searches all candidates that could exceed the current maximum. The last refinement changed that loss by at most 7.05% across 18 cases, below the 10% comparison limit. This is a spatial average over one foil with no credit for heat spreading. Temperature, pulse duration and failure limits need separate evidence.
+
+## A spare input can distinguish braking current from battery current
+
+**Measure the zero level beside the battery shunt.** At 60 A into both motors the simulated error fell from 0.76 A to 0.17 A. When both motors fed the brake resistors with the battery disconnected, a false 1.83 A fell below 0.01 A. This calculation isolates the voltage difference between ground points. It assumes one common positive supply potential and ideal components unless specified.
+
+[The revised board](../kicad/RevB-H.kicad_pcb) uses two 300 Ω resistors near the current amplifier. They divide its supply in half. They draw 5.5 mA at 3.3 V and add 18.2 mW. One spare copy of the voltage measurement now carries that midpoint to the analog-to-digital converter (ADC) for motor A. The new route crosses the two gate and protection supplies on the back. The [regression](../tests_controls.py) reproduces the two cuts in the power planes caused by crossing them on the third inner layer.
+
+Use [the offline calculation](../meter.py) on settled and time-aligned samples. Channels A5, A6, B5 and B6 contain the midpoint, branch current, link voltage and a second copy of branch current. Subtracting A5 from A6 removes their common ground shift. The two copies of the current signal then estimate the relative reference voltages at the two converters. The separate hardware trip still uses the amplifier output directly.
+
+| Ground-only case on PCB `97265967aa03` | A6 current error | Corrected error | B5 voltage error | Corrected error |
+|---|---:|---:|---:|---:|
+| 60 A input to two far phases | −0.761 A | −0.166 A | −179 mV | −54 mV |
+| 80 A stress, same paths | −0.938 A | −0.294 A | −239 mV | −72 mV |
+| 120 A to two brakes, no battery, reversed paths | +1.829 A | <0.001 A | +324 mV | +59 mV |
+
+The [ground calculation](ground.py) uses the return paths at 100 °C on both sides of the board. It sets the link measurement point to 48 V. Motor current changes the ground at each converter relative to the zero measurement. The [error study](meter_study.py) uses 11 loads and repeats at 0.14 and 0.07 mm. In the 60 A example, rounding each sample to 12 bits and applying opposite 0.1% errors to the two resistors gave a worst error of 0.255 A. Calibrating their ratio reduced this to 0.156 A. The [decoder test](../tests_meter.py) also reproduces a false 1.976 A with a known 40 mV shift. These estimates do not cover supply variation, calibration drift, real offsets, switching noise or samples taken at different loads.
+
+**Sample the midpoint slowly.** A 47 nF filter on A5 reduces the disturbance when the ADC connects its sampling capacitor. For a previous channel 1.65 V away, simple charge sharing gives 1.65 V × 12 pF / (47 nF + 12 pF). Including recovery through 197 Ω gives 0.40960 mV after a 0.3 µs acquisition every 50 µs. The two-capacitor model gives 0.40975 mV, within the 0.1% check. With 1 Ω added for the trace, 50–110% effective capacitance and sampling every 50–100 µs, the worst disturbance reached 0.791 mV or 0.080 A equivalent. Allow up to 47.2 µs for a 1% recovery in that model. Neither the circuit nor this software calculation replaces the fast protection path.
+
+## Separate phase taps keep local sensor supply current out of the measurement
+
+**Keep the split connection at the switch-side shunt pad.** In the [six-phase model](sense.py) the largest current error from the local sense copper at zero signal was 0.031 mA. The actual sensor offsets and the voltage distribution inside the solder joint can be much larger.
+
+Each phase routes a lightly loaded trace to the negative input resistor and a separate plated hole to the sensor return. The worst modeled return shift at the trip comparator was 0.060 mV. The nominal trip points moved from ±68 A to +67.87 A and −68.11 A for positive current out of the bridge. The last mesh refinement changed either limit by less than 0.004 A. The hand check raises the reference return and comparator return by 0.25 mV together. Both thresholds shift by −0.50 A across a 0.50 mΩ shunt. A second check moves the reference alone and requires the thresholds to move in opposite directions.
+
+The model places 7.2 or 9.8 mA at the modulator, 3.2 or 4.3 mA at the comparator and 2 or 5 mA at the local regulator ground. It uses matched input bias at zero, 36 or 48.5 µA out per terminal. It omits bias mismatch, input offset, inductive pickup, real shunt contact error and heating. The nominal calculation uses 30 mV reference and 4 mV hysteresis. Do not use its result as an absolute trip limit.
+
+Run these after extracting the matching metal. The commands use the environment above.
+
+~~~sh
+python3 -B tests_meter.py
+python3 -B fields/ground.py
+python3 -B fields/meter_study.py
+python3 -B fields/sense.py
+~~~

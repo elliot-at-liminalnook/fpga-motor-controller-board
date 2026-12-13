@@ -53,10 +53,12 @@ def axis(b,x):
     b.bypass('RX')
     b.page('adc',x+'  /  Monitoring converter',
            'Channels 0 to 2 read the three switch temperatures. Channels 3 and 4 read motor temperature and load.',
-           'Channels 5 and 6 sample link voltage and signed current. Channel 7 checks the sensor supply.')
-    for i,net in enumerate([n('LOAD_BUF'),'VB_BUF','IB_BUF'],4):
+           ('Channel 5 samples the branch zero level. Channel 6 reads signed current. Channel 7 checks the sensor supply.'
+            if x=='A' else
+            'Channel 5 reads link voltage. Channel 6 repeats branch current. Channel 7 checks the sensor supply.'))
+    for i,net in enumerate([n('LOAD_BUF'),'BR_ZERO' if x=='A' else 'VB_BUF','IB_BUF'],4):
         b.r('DRV'+str(i),'47R',net,l('ADC'+str(i)))
-        b.cap('LP'+str(i),'2n2',l('ADC'+str(i)),G)
+        b.cap('LP'+str(i),'47n' if net=='BR_ZERO' else '2n2',l('ADC'+str(i)),G)
     channels=[x+p+'_TEMP' for p in 'UVW']+[n('MOTOR_TEMP'),l('ADC4'),l('ADC5'),l('ADC6'),l('SENS5')]
     b.ic('ADC','ADS7038IRTER','channel:TI_RTE0016C_WQFN-16_3x3mm_P0.5mm_EP1.68mm',
          'SBAS979C p3 table 5-1, RTE, pin 17 exposed pad',

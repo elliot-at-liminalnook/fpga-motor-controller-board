@@ -61,7 +61,7 @@
 )
 (text "B  /  Monitoring converter" (exclude_from_sim no) (at 17.780 22.860 0) (effects (font (size 3.15 3.15)) (justify left bottom)) (uuid "e3787088-ce5a-5e90-8d80-d5b67b216a68"))
 (text "Channels 0 to 2 read the three switch temperatures. Channels 3 and 4 read motor temperature and load." (exclude_from_sim no) (at 17.780 30.480 0) (effects (font (size 1.72 1.72)) (justify left bottom)) (uuid "9c2c351e-914b-5dea-a41f-40d2db24df6d"))
-(text "Channels 5 and 6 sample link voltage and signed current. Channel 7 checks the sensor supply." (exclude_from_sim no) (at 17.780 35.560 0) (effects (font (size 1.72 1.72)) (justify left bottom)) (uuid "1334b54b-82df-567c-bc8e-f87d9a95a77a"))
+(text "Channel 5 reads link voltage. Channel 6 repeats branch current. Channel 7 checks the sensor supply." (exclude_from_sim no) (at 17.780 35.560 0) (effects (font (size 1.72 1.72)) (justify left bottom)) (uuid "1334b54b-82df-567c-bc8e-f87d9a95a77a"))
 (symbol (lib_id "RevBH:R") (at 62.230 50.800 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "d5a8f85c-1a38-599d-b50f-235be281e284")
 (property "Reference" "R2015" (at 62.230 46.990 0) (effects (font (size 1.27 1.27))))
 (property "Value" "47R" (at 62.230 54.610 0) (effects (font (size 1.12 1.12))))

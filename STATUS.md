@@ -2,9 +2,9 @@
 
 **Active priority** — [Revision B physical design](board/rev-b/README.md) through the [manufacturing package](REV-B-PLAN.md#physical-board-run). The earlier checkpoint below describes the model and single-leg study. No physical work is authorized.
 
-The [dual H board](board/rev-b/kicad/RevB-H.kicad_pcb) is [fully routed](board/rev-b/README.md#both-motors-now-connect-to-the-control-section). Its 73-page schematic covers both motors. KiCad verified 3,911 symbol pins on 1,091 electrical parts. The filled six-layer layout has zero unconnected pairs, zero rule findings and zero schematic differences. The extra solder check passed.
+The [dual H board](board/rev-b/kicad/RevB-H.kicad_pcb) is [fully routed](board/rev-b/README.md#both-motors-now-connect-to-the-control-section). Its 73-page schematic covers both motors. KiCad verified 3,915 symbol pins on 1,093 electrical parts. The filled six-layer layout has zero unconnected pairs, zero rule findings and zero schematic differences. The extra solder check passed.
 
-The next checks use the routed metal for electrical loss, switching stress and heat. The separate FPGA study cannot establish module timing on this board. The hardware veto, voltage limits, mechanical support and manufacturing evidence remain open.
+The [filled copper study](board/rev-b/fields/README.md) led to changes at all six motor shunts and an [extra reference measurement](board/rev-b/README.md#the-board-now-measures-its-own-branch-current-reference). Switching stress, heat and real sensor accuracy still need verification. The separate FPGA study cannot establish module timing on this board. The hardware veto, voltage limits, mechanical support and manufacturing evidence remain open.
 
 [Power and protection](revb/RECOVERY.md) · December 13 follow-up covers switching in both directions, independent shutdown and loaded joints during power loss. All physical gates remain open.
 

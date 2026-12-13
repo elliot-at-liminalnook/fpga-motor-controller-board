@@ -26,7 +26,7 @@ def compare(b,tag,pairs):
 def entry(b):
     b.page('input','Branch input and signed current',
            'Connect the paired positive leads to the same protected branch after precharge and isolation. No bare pack input.',
-           'Positive current means power into the board. The external power manager measures the entire battery separately.')
+           'Positive current means power into the board. ZH and ZL sample the zero level for A5. Measure pack current separately.')
     vin='FEED'
     for i in (1,2):
         wire(b,'PL'+str(i),vin)
@@ -51,6 +51,10 @@ def entry(b):
         z='BLEED'+str(i) if i<3 else G
         b.r('BLEED'+str(i),'1K21',a,z,'1206',custom=('Panasonic','ERJ-P08F1211V','ERJP p2 dissipation, check hot derating'))
         a=z
+    # The two inputs share the INA240 reference points. This extra
+    # measurement cannot change the wired overcurrent thresholds.
+    b.r('ZH','300R',V,'BR_ZERO',prec=True)
+    b.r('ZL','300R','BR_ZERO',G,prec=True)
 
 
 def dump(b,second):

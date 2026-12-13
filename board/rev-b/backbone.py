@@ -6,6 +6,22 @@ from power_copper import exit_pin
 def analog(b):
     c=Cell(b,'SENS')
     t=c.track
+    # The third member is a slow reference channel. Route among the
+    # two branch signals, on the same internal layer next to In4 ground.
+    # Overpass the vertical supply strip on B.Cu. A continuous In3 trace
+    # here splits both the driver and the independent monitor supply.
+    c.via('BR_ZERO',56.10,106.30,.50,.22)
+    t('BR_ZERO',[(56.10,106.30),(56.85,107.05),(56.85,109.04),(55.65,110.24),
+                 (55.65,113.01),(61.23,118.59),(61.98,118.59),(62.8,119.41)],.17,BOT)
+    path=[(62.8,119.41),(73.5,119.41),(73.90,119.81),
+          (77.2,119.81),(77.95,119.06),(87.3,119.06),(87.715,119.475),
+          (92.,119.475),(92.765,118.71),(97.,118.71),(97.9,119.61),
+          (106.,119.61),(106.29,119.90),(167.65,119.90),(168.72,118.83),
+          (175.22,118.83),(176.29,119.90),(200.5,119.90),(201.1,119.30),
+          (205.85,119.30),(213.70,111.45)]
+    for x,y in path[0],path[-1]:
+        c.via('BR_ZERO',x,y,.50,.22)
+    t('BR_ZERO',path,.17,MID)
     t('BR_V',[(46,117.3),(51.60,117.3),(55.90,121.60),(59.20,121.60),
               (60.46,120.34),(60.46,119.28)],.21)
     c.via('BR_V',60.46,119.28,.50,.22)

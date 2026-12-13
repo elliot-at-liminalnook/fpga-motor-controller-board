@@ -274,3 +274,7 @@ The driver estimate uses the [registered TI file](datasheet-log.md#clock-and-dat
 
 The [filled copper study](fields/README.md) compares the first complete route with the revised motor post and two reshaped entries to each current-sensing resistor. It includes hole and pin currents, KiCad trials, a simple width estimate, the numerical checks and the limits of each result. The generator uses [the 19-hole fan](outlet.py) on the motor side and [the offset rows](shunt_entry.py) on the switch side. The first full-board check of the revision at 0.14 mm local spacing gave 0.952 W on the motor lead of either first phase in the 60 A snapshot, down from 1.616 W in the isolated comparison at the same spacing. This removes heat at a sensitive component without adding drills.
 
+
+## The board now measures its own branch current reference
+
+**Use the [revised telemetry mapping](fields/README.md#a-spare-input-can-distinguish-braking-current-from-battery-current).** Input A5 changed from a duplicate voltage reading to the branch current reference. Input B5 still measures link voltage. Both channels numbered 6 still measure signed current. The two new resistors use an existing part number. They bring the schematic to **1,093 parts, 3,915 pin assignments and 643 named nets**. The independent current trip remains wired to the amplifier. Run `python3 -B tests_meter.py` here to check this mapping. [The decoder](meter.py) runs offline. The FPGA needs verified acquisition and calibration against this board.
