@@ -23,7 +23,32 @@ def normalized(net,scale=1):
     check(n==4,'charge elements')
     return '\n'.join(out)
 
-def deck(config,amps,bus,gate,clamp,step,method,bias=12,scale=1,pull=2,clamp_nH=1):
+def source_paths(net,nh,kelvin):
+    """Add one power inductance per source. The Kelvin reference is idealized."""
+    check(nh>0,'positive source inductance')
+    out=[]
+    for line in net.splitlines():
+        label=line.split()[0]
+        for k,pin,i in [('h','ph','1'),('l','0','2')]:
+            src='s'+k
+            if label in ('Cgs'+k,'B'+k,'D'+k,'Cds'+i) or (kelvin and
+                        label in ('Vcmd'+k,'Rbleed'+k,'Rcl'+k)):
+                parts=line.split(' ',3)
+                j=1 if label=='D'+k else 2
+                check(parts[j]==pin,label)
+                parts[j]=src
+                if label=='B'+k:
+                    parts[3]=parts[3].replace(f'v(g{k},{pin})',f'v(g{k},{src})')
+                if label=='Cds'+i:
+                    old,new=('v(d1,ph)','v(d1,sh)') if k=='h' else ('v(ph)','v(ph,sl)')
+                    check(old in parts[3],label)
+                    parts[3]=parts[3].replace(old,new)
+                line=' '.join(parts)
+        out.append(line)
+    return '\n'.join(out+[f'Lsh sh ph {nh}n',f'Lsl sl 0 {nh}n'])
+
+def deck(config,amps,bus,gate,clamp,step,method,bias=12,scale=1,pull=2,clamp_nH=1,
+         source_nh=0,kelvin=False):
     _,(_,r,l),device,(cap,rs,ls)=config
     _,_,m=list(models())[device]
     # Vectors are relative to each switch's own source. Outputs aligned to driven device.
@@ -51,6 +76,10 @@ def deck(config,amps,bus,gate,clamp,step,method,bias=12,scale=1,pull=2,clamp_nH=
     # Alternate() expects original node names. Preserve capacitor polarity and knee.
     net='\n'.join(lines).replace('link','d1')
     net=alternate(net,.75 if device==3 else 1,30).replace('ghi','gh').replace('gli','gl')
+    if source_nh:
+        net=source_paths(net,source_nh,kelvin)
+        v[:4]=['v(d1,sh)','v(ph,sl)','v(gh,sh)','v(gl,sl)']
+        v.extend(['v(sh,ph)','v(sl)','i(Lsh)','i(Lsl)'])
     vectors=' '.join(v+['i(Lloop)']+(['i(Llocal)','v(z)'] if cap else [])).replace('link','d1')
     return (normalized(net,scale) if scale else net)+'\n'+f'''.options method={method} maxord=2 itl4=200 abstol=1n
 {"" if high else f".ic v(gh)={bus-amps*r*.001+drop}"}
@@ -75,18 +104,21 @@ def transient(text):
         if p.returncode or 'aborted' in p.stderr.lower() or not Path(td,'data').exists():
             raise RuntimeError(p.stderr[:240])
         return np.loadtxt(Path(td,'data'))
-def measure(text,config,amps,bus,bias,observe=None,aux=0):
+def measure(text,config,amps,bus,bias,observe=None,aux=0,source_nh=0):
     values=transient(text)
-    t,h,l,gh,gl,ih,il,i,*extra=values.T
+    t,h,l,gh,gl,ih,il,*tails=values.T
+    vh=vl=0
+    if source_nh:vh,vl,ish,isl,*tails=tails
+    i,*extra=tails
     diagnostics=extra[-aux:] if aux else []
     if aux:extra=extra[:-aux]
     j,vc=extra if extra else (np.zeros_like(t),np.zeros_like(t))
-    check(np.isfinite(values).all() and t[-1]>=3.499e-6 and np.all(np.diff(t)>0),'waveform')
+    check(np.isfinite(values).all() and t[-1]-t[0]>=3.499e-6 and np.all(np.diff(t)>0),'waveform')
     _,(_,r,ind),_,(cap,rs,_)=config
     def error(x,y):
         q=np.cumsum(np.diff(t)*(x[1:]+x[:-1])*.5)
         return float(max(abs(q-(y[1:]-y[0])))/max(abs(y-y[0])))
-    flux=error(bus-h-l-i*r*.001,ind*1e-9*i)
+    flux=error(bus-h-l-vh-vl-i*r*.001,ind*1e-9*i)
     charge=error(j,cap*1e-9*vc) if cap else None
     check(max(abs(gh[0]),abs(gl[0]))<.01 and abs(i[0]-min(amps,0))<.01,"initial bias")
     if amps<0:h,l,gh,gl,ih,il=l,h,gl,gh,il,ih
@@ -96,6 +128,9 @@ def measure(text,config,amps,bus,bias,observe=None,aux=0):
                 heat_uJ=np.trapezoid(np.maximum(h*ih,0),t)*1e6,
                 damp_uJ=rs*np.trapezoid(j*j,t)*1e6,flux=flux,charge=charge)
 
+    if source_nh:
+        result.update(bounce_V=max(max(abs(vh)),max(abs(vl))),
+                      source_flux=max(error(vh,source_nh*1e-9*ish),error(vl,source_nh*1e-9*isl)))
     if observe:result.update(observe(t,h,l,gh,gl,ih,il,*diagnostics))
     return result
 

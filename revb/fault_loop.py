@@ -7,13 +7,18 @@ from commutation import deck,measure,CONFIGS
 from cases import check
 from veto import net
 
-def coupled(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None,detector=None):
+def coupled(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None,detector=None,*,
+            source_nh=0,kelvin=False,ramp_start=False):
     # Load is an imposed 60 A current. A previously unenergized branch closes
     # from the phase to the opposite rail. An ideal transformer ratio ramps
     # from zero to one over 1 ns. Both sides see the same instantaneous power.
-    text=deck(config,sign*60,bus,gate,.4,step,method,scale=scale)
+    text=deck(config,sign*60,bus,gate,.4,step,method,scale=scale,source_nh=source_nh,kelvin=kelvin)
+    if ramp_start:
+        from source_study import preload
+        text=preload(text,sign*60,step)
     key,d,s=('h','ph','0') if sign>0 else ('l','d1','ph')
     pin='ph' if sign>0 else '0'
+    if source_nh and kelvin:pin='s'+key
     broken='B_output' if route=='mask' else 'A_output'
     latch=net('current',broken,step).split('.tran')[0].splitlines()
     lines=[x for x in latch if not x.startswith(('Vfault','*'))]
@@ -47,12 +52,17 @@ def coupled(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None,detecto
         lines.append(f'Bpull u{key} pad{key} I=V(u{key},pad{key})*{conductance}*(1-min(1,max(0,V(slew))))')
     original,=[x for x in text.splitlines() if x.startswith(f'Vcmd{key} ')]
     text=text.replace(original,'\n'.join(lines))
+    if ramp_start:
+        text=(text.replace(' 500n 4n',' 3500n 4n').replace(' 1500n 0 1501n',' 4500n 0 4501n')
+              .replace('0.2u 1n','3.2u 1n'))
     return text.replace('v(z)\n','v(z) i(Lload) v(bx) v(permit) v(slew) v(current)\n')
 
-def one(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None,detector=None):
-    text=coupled(config,gate,sign,ind,route,bus,method,step,scale,sink,detector)
+def one(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None,detector=None,*,
+            source_nh=0,kelvin=False,ramp_start=False):
+    text=coupled(config,gate,sign,ind,route,bus,method,step,scale,sink,detector,
+                 source_nh=source_nh,kelvin=kelvin,ramp_start=ramp_start)
     def observe(t,h,l,gh,gl,ih,il,branch,v,permit,slew,sensor):
-        ns=t*1e9-1500
+        ns=t*1e9-(4500 if ramp_start else 1500)
         sel=ns>=0
         pre=(ns>-20)&(ns<0)
         check(pre.any() and np.max(abs(ih[pre]-60))<1 and np.min(permit[pre])>.99,'conduction')
@@ -74,7 +84,7 @@ def one(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None,detector=No
                     channel_A=max(ih[sel]),fault_V=max(max(h[sel]),max(l[sel])),
                     initial_A_us=ramp,branch_flux=residual,tail_A=branch[-1],
                     fault_uJ=np.trapezoid(np.maximum(ih[sel]*h[sel],0),t[sel])*1e6)
-    return measure(text,config,sign*60,bus,12,observe,5)
+    return measure(text,config,sign*60,bus,12,observe,5,source_nh=source_nh)
 
 def vectors():
     for c,gate,sign,L,route,bus in product(CONFIGS[2:4],(10,22),(1,-1),(.5,2,4),

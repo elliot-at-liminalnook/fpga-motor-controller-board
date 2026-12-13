@@ -4,6 +4,8 @@
 
 ## Switching spikes
 
+[Gate return study](RETURNS.md) found unintended idle conduction with 5 nH added to each shared source despite the clamp. The original values below assume zero shared source inductance.
+
 **Keep local damping and evaluate 10 Ω and 22 Ω with a clamp.** In all eight matched 22 Ω cases, damping reduced peak switch voltage and adding the clamp reduced the unwanted idle gate voltage. The clamp alone cannot be credited with fixing rail ringing. At 10 Ω the largest modeled channel energy was about half that at 22 Ω, with higher voltage stress. A real clamp must remain effective while the other switch changes state.
 
 | Candidate | Worst switch V | Highest idle gate V | Largest channel µJ | Largest damping µJ |

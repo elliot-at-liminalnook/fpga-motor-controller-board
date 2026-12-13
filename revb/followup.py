@@ -3,7 +3,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 import csv,json
 from cases import ROOT,check
-import transfer
+import transfer,source_study
 import gate_corners,shutdown,fault_loop,fast_trip,sense_budget,motor,startup,range_check,ripple,wide
 
 E=ROOT/'evidence'
@@ -25,6 +25,11 @@ def run():
         compare(name+'-summary.csv',motor.run,E/(name+'.csv'),tuned=name=='tuning')
     compare('startup.csv',startup.sweep)
     compare("transfer.csv",transfer.sweep)
+    compare('source-all.csv',source_study.compare,E/'source.csv',E/'source-dc.csv',E/'source-ramp.csv')
+    paths=rows('source-all.csv')
+    check(sum(r['status']=='consistent' for r in paths)==55,'initial return coverage')
+    shared=[r for r in paths if r['nH']=='5' and r['return']=='shared']
+    check(len(shared)==8 and all(float(r['idle_A'])>0 for r in shared),'idle conduction')
     thermal=rows('thermal-policy.csv')
     check(len(thermal)==216 and sum(x['status']=='over' for x in thermal)==59
           and sum(x['status']=='support_required' for x in thermal)==9,'thermal cases')
