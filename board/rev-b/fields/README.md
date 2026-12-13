@@ -99,11 +99,11 @@ I used copper resistivity 0.0172 mΩ·mm at 20 °C with a temperature coefficien
 
 ## A spare input can distinguish braking current from battery current
 
-**Measure the zero level beside the battery shunt.** At 60 A into both motors the simulated error fell from 0.76 A to 0.17 A. When both motors fed the brake resistors with the battery disconnected, a false 1.83 A fell below 0.01 A. This calculation isolates the voltage difference between ground points. It assumes one common positive supply potential and ideal components unless specified.
+**Keep the zero measurement on A5 and use the [2.5 V standard](METER.md) on B6.** The following comparison documents the first change at `2bc40a7`. At 60 A into both motors the simulated error fell from 0.76 A to 0.17 A. When both motors fed the brake resistors with the battery disconnected, a false 1.83 A fell below 0.01 A. This calculation isolates the voltage difference between ground points. It assumes one common positive supply potential and ideal components unless specified.
 
 [The revised board](../kicad/RevB-H.kicad_pcb) uses two 300 Ω resistors near the current amplifier. They divide its supply in half. They draw 5.5 mA at 3.3 V and add 18.2 mW. One spare copy of the voltage measurement now carries that midpoint to the analog-to-digital converter (ADC) for motor A. The new route crosses the two gate and protection supplies on the back. The [regression](../tests_controls.py) reproduces the two cuts in the power planes caused by crossing them on the third inner layer.
 
-Use [the offline calculation](../meter.py) on settled and time-aligned samples. Channels A5, A6, B5 and B6 contain the midpoint, branch current, link voltage and a second copy of branch current. Subtracting A5 from A6 removes their common ground shift. The two copies of the current signal then estimate the relative reference voltages at the two converters. The separate hardware trip still uses the amplifier output directly.
+The earlier [offline calculation](../meter.py) used A5, A6, B5 and B6 for the midpoint, branch current, link voltage and a second copy of branch current. Subtracting A5 from A6 removes their common ground shift. The two copies estimated the relative converter spans. That left the absolute scale unknown. The separate hardware trip still uses the amplifier output directly.
 
 | Ground-only case on PCB `97265967aa03` | A6 current error | Corrected error | B5 voltage error | Corrected error |
 |---|---:|---:|---:|---:|

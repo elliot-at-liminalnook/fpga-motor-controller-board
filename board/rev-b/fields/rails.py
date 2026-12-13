@@ -54,6 +54,7 @@ def samples(rail,case):
             for edge in 'LH':
                 add('LIMIT.'+letter+edge+'R',2)
         add('IN.CUR',4)
+        add('SENSB.REF',2)
     if rail=='LINK':
         for key in ('D1.A','D2.A','LIMIT.LL0','LIMIT.LH0','IN.V1'):
             add(key,1)

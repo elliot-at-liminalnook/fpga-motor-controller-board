@@ -14,7 +14,7 @@ import numpy as np
 from metal import FOLDER,Cache,LEGS,table
 from loads import ref,loads
 from rail_budget import Demand,stages
-from meter import decode
+from meter import calibrated
 
 
 def read(root,rail,sha):
@@ -114,7 +114,7 @@ class Operating:
     def gnd(self,key,n):
         return self.get('GND',key,n)
 
-    def readout(self):
+    def readout(self,reference=True):
         v=lambda k,n=1:self.get('3V3',k,n)
         g=self.gnd
         pos,neg=v('IN.CUR',7),g('IN.CUR',6)
@@ -125,7 +125,8 @@ class Operating:
         vb=(link+20.*div)/21.
         av,ag=v('SENSA.ADC',7),g('SENSA.ADC',9)
         bv,bg=v('SENSB.ADC',7),g('SENSB.ADC',9)
-        data=((zero-ag)/(av-ag),(cur-ag)/(av-ag),(vb-bg)/(bv-bg),(cur-bg)/(bv-bg))
+        b6=g('SENSB.REF',2)+2500. if reference else cur
+        data=((zero-ag)/(av-ag),(cur-ag)/(av-ag),(vb-bg)/(bv-bg),(b6-bg)/(bv-bg))
         assert min(data)>0 and max(data)<1
         return data,(pos-neg,av-ag,bv-bg,ag-neg,bg-neg,av-pos,bv-pos,link-div,div-neg)
 
@@ -133,9 +134,9 @@ class Operating:
         vals,terms=self.readout()
         s=stages['3V3'].volts
         link=terms[7]*.001
-        out,i,_=decode(*vals,source_V=s)
+        out,i,_=calibrated(*vals)
         rounding=[(int(a*4096)+.5)/4096. for a in vals]
-        vq,iq,_=decode(*rounding,source_V=s)
+        vq,iq,_=calibrated(*rounding)
         return [self.amps,(vals[1]-.5)*100.*s-self.amps,i-self.amps,iq-self.amps,
                 21*s*vals[2]-link,out-link,vq-link,*terms]
 

@@ -15,6 +15,17 @@ class BeforeStart(unittest.TestCase):
                 self.assertIn(ref('LIMIT.'+letter+edge+'R',2),g)
                 self.assertIn(ref('LIMIT.'+letter+edge+'0',1),data)
 
+    def test_reference_load_and_ground_sense(self):
+        from rails import samples,ref,Demand
+        for level,draw in enumerate([.00008,.00011]):
+            d=Demand(level).all_loads()
+            _,gi,g=samples('GND',d)
+            _,vi,v=samples('3V3',d)
+            self.assertAlmostEqual(vi[v[ref('SENSB.REF',4)]],-draw)
+            self.assertAlmostEqual(gi[g[ref('SENSB.REF',1)]],draw)
+            self.assertNotEqual(g[ref('SENSB.REF',1)],g[ref('SENSB.REF',2)])
+            self.assertEqual(gi.get(g[ref('SENSB.REF',2)],0.),0.)
+
     def test_spice_output(self):
         from brake_spice import clean
         self.assertTrue(clean('berror#branch     0\nngspice-47 done'))

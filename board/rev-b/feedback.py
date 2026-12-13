@@ -55,8 +55,9 @@ def axis(b,x):
            'Channels 0 to 2 read the three switch temperatures. Channels 3 and 4 read motor temperature and load.',
            ('Channel 5 samples the branch zero level. Channel 6 reads signed current. Channel 7 checks the sensor supply.'
             if x=='A' else
-            'Channel 5 reads link voltage. Channel 6 repeats branch current. Channel 7 checks the sensor supply.'))
-    for i,net in enumerate([n('LOAD_BUF'),'BR_ZERO' if x=='A' else 'VB_BUF','IB_BUF'],4):
+            'Channel 5 reads link voltage. Channel 6 measures the 2.5 V reference. Channel 7 checks the sensor supply.'))
+    monitors=['BR_ZERO','IB_BUF'] if x=='A' else ['VB_BUF',l('REF25')]
+    for i,net in enumerate([n('LOAD_BUF'),*monitors],4):
         b.r('DRV'+str(i),'47R',net,l('ADC'+str(i)))
         b.cap('LP'+str(i),'47n' if net=='BR_ZERO' else '2n2',l('ADC'+str(i)),G)
     channels=[x+p+'_TEMP' for p in 'UVW']+[n('MOTOR_TEMP'),l('ADC4'),l('ADC5'),l('ADC6'),l('SENS5')]
@@ -69,6 +70,13 @@ def axis(b,x):
     b.cap('CDP','1u',l('DECAP'),G)
     b.r('RDO','47R',l('SDO'),n('MON_IN'))
     b.r('CS','4K7',V,n('ADC_N'))
+    if x=='B':
+        # Measure the converter span. The output has no connection to
+        # the independent wired limit references or the brake supplies.
+        b.ic('REF','REF3425IDBVR',SOT6,'SBAS804G p4 fig 5-1 and table 5-1, DBV six-pin non-T version',
+             'GND_Fp GND_Sp ENi INp OUT_Si OUT_Fo',[G,G,V,V,l('REF25'),l('REF25')])
+        b.cap('CREFI','1u',V,G)
+        b.cap('CREFO','1u',l('REF25'),G)
 
 
 def shared(b):

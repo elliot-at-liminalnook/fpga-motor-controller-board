@@ -112,6 +112,10 @@ def can(c):
 def position(b):
     sensor(Cell(b,'SENSA'))
     sensor(Cell(b,'SENSB',480,H,180))
+    rb=Cell(b,'SENSB')
+    rb.part('REF',260.65,136.70,-90)
+    rb.part('CREFI',257.8,136.70,90)
+    rb.part('CREFO',263.5,136.70,90)
     shared(Cell(b,'SENS'))
     ethernet(Cell(b,'ETH'))
     can(Cell(b,'CAN'))

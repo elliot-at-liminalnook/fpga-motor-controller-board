@@ -8,6 +8,8 @@ Use the [plan](../../REV-B-PLAN.md#physical-board-run), [requirements](../../REQ
 
 The [reinforced positive feed](fields/FEED.md) cut modeled loss by 15% in the 60 A far-switch case. Use the revised 16-hole chassis pattern. Keep the fastener or standoff contact diameter within 6 mm, and insulate the back surface from the frame.
 
+The [2.5 V measurement standard](fields/METER.md) on input B6 reduces the error in the voltage and current reported to the robot. Use the matching channel assignment and decoder.
+
 ## Scope and boundaries
 
 - Two sensored three-phase permanent-magnet motors on one 12-series battery branch. Use the 24 to 50.4 V input study, 30 A continuous objective and 60 A burst objective per motor as design inputs. No current, duty, voltage or cooling rating is granted.
@@ -281,4 +283,6 @@ The [filled copper study](fields/README.md) compares the first complete route wi
 
 ## The board now measures its own branch current reference
 
-**Use the [revised telemetry mapping](fields/README.md#a-spare-input-can-distinguish-braking-current-from-battery-current).** Input A5 changed from a duplicate voltage reading to the branch current reference. Input B5 still measures link voltage. Both channels numbered 6 still measure signed current. The two new resistors use an existing part number. They bring the schematic to **1,093 parts, 3,915 pin assignments and 643 named nets**. The independent current trip remains wired to the amplifier. Run `python3 -B tests_meter.py` here to check this mapping. [The decoder](meter.py) runs offline. The FPGA needs verified acquisition and calibration against this board.
+**Use [the four readings together](fields/METER.md).** A5 carries the zero-current voltage. A6 carries signed branch current. B5 carries link voltage. B6 now measures an independent 2.5 V standard. The [first change](fields/README.md#a-spare-input-can-distinguish-braking-current-from-battery-current) compensated for ground differences. The second also corrects the measurement scale when the supply varies. The independent current trip remains wired to the amplifier.
+
+Run `python3 -B tests_meter.py` here to check the mapping. The [decoder](meter.py) runs offline. The field-programmable gate array (FPGA) needs verified acquisition and calibration against this board.

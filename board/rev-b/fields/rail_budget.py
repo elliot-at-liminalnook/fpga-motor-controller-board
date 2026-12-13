@@ -143,6 +143,8 @@ class Demand:
             for p in ('ROTOR','OUTPUT'):
                 self.load('5V',(k+'.PWR',1),(k+'.'+p,2),pick(.075,.2))
             self.chip('PERMIT'+x+'.MON1',14,7,9.,19.)
+        # Reference bias, enable and ADC charge. Pin 2 senses return.
+        self.chip('SENSB.REF',4,1,.080,.110)
         self.chip('SENS.AMP',4,11,3.,5.)
         self.chip('SENS.EE',8,4,2.,6.)
         self.chip('SENS.TX',16,8,72.,110.)
