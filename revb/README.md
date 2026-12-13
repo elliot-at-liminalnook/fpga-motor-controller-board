@@ -413,3 +413,15 @@ Run `bash revb/sensor_routes.sh` with OUT unset to rebuild all seed 2 placements
 ## Initial response
 
 Run `OUT="$PWD/board/rev-b/out/sensor-replay" bash revb/hardware.sh early`, then `python3 -B revb/early.py board/rev-b/out/sensor-replay/early.csv`. The [first 40 cycles](CONTROL.md#the-first-two-milliseconds) include the reversal transient. The CSV angle unit is 30 electrical degrees.
+
+## Compare scaling during low-current reversals
+
+With OUT unset, run these serially. The second script requires the sweep directory from the first. The offline [projection trial](CONTROL.md#why-the-correction-overshoots) leaves the default and historical compensation logic unchanged.
+
+```bash
+python3 -B revb/projection.py --test
+bash revb/projection.sh
+bash revb/projected.sh 0
+```
+
+The sweep requests fixed bias magnitudes via the study input for H only. The second build generates a temporary pair with [the new table](rtl/projected.sv), exhausts angles and boundary commands on the component, then compares all nominal closed-loop rows to the injected sweep. Offset arguments other than zero are sensitivity trials. No synthesis or device timing is implied.
