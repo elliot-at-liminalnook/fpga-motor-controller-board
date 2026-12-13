@@ -34,3 +34,11 @@ The [full-cycle run](evidence/intersample.csv) on the restart-fixed logic monito
 | H | 50 mA | 574/576 | 576/576 | 186.42 mA | 248.66 mA |
 
 [Worst H row](evidence/ripple.json) occurred at 80% inductance and 90 electrical degrees. Its q current averaged 50.30 mA with 71.39 mA RMS. The average alone conceals heating and ripple. These peaks exclude the initial 40 periods, do not bound real hardware and cannot establish contact force. Retain the original sampled acceptance score and keep correction experimental. Investigate minimum pulse voltage and motor inductance before tuning solely to the average.
+
+## Motor matching
+
+[All 8,064 H rows](evidence/motor.csv) and the [28-setting comparison](evidence/motor-summary.csv) vary only supply voltage and winding inductance. Resistance stays at 39 mΩ and the experimental compensation and loop gains remain fixed. Each setting includes 192 signed ±50 mA cases and 96 returns to zero. All 864 overlapping observations agree exactly with the original between-sample results after matching by case identity. The first comparison failed because the two sweeps listed inductance in different orders.
+
+At 48 V, moving from 16 to 19.2 µH lowered worst absolute q current from 203 to 172 mA and improved the sampled score from 190 to 192 out of 192. Both full-cycle scores were 192. Doubling to 32 µH reduced the worst peak to 110 mA but only 185 full-cycle means passed. More inductance can also make reversal slow. At 24 V and 64 µH the peak reached 258 mA and only 81 full-cycle means passed. The worst tested combination across all settings was 261 mA at 50.4 V and 12.8 µH.
+
+Keep the original requirements. Investigate tuning with identified winding parameters and bus voltage before proposing extra inductors or restricting the motor range. A lower supply limits speed and a real motor change also alters resistance and back EMF. These locked-rotor, settled-window trials cannot establish either high-speed response or transient current limits.

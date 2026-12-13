@@ -8,7 +8,9 @@ def run(path):
     with Path(path).open() as f:rows=list(csv.DictReader(f))
     with (ROOT/'evidence/intersample.csv').open() as f:
         base=[x for x in csv.DictReader(f) if x['profile']=='H']
-    for a,b in zip(base,rows[:864],strict=True):
+    order=lambda r:(r["L_ratio"],r["angle"],r["axis"],r["command_A"])
+    replay=[r for r in rows if r["bus_V"]=="48" and r["L_ratio"] in (".8","1","1.2")]
+    for a,b in zip(sorted(base,key=order),sorted(replay,key=order),strict=True):
         check(all(a[k]==b[k] for k in a),'nominal replay')
     check(len(rows)==8064,'grid size')
     out=csv.writer(sys.stdout,lineterminator='\n')
