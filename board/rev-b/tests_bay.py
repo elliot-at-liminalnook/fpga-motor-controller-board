@@ -6,6 +6,29 @@ from tests_routing import findings
 
 
 class Bay(unittest.TestCase):
+    def test_brake_neck(self):
+        from collections import Counter
+        from layout import drc,rect
+        from power_copper import fields
+        def make(right):
+            b=Layout(60,56)
+            c=Cell(b,'D2',60,56,180)
+            c.zone('.SW',[TOP,MID,BOT],[(22.8,9),(25.5,6.3),(32.7,6.3),(35.5,9.1),(35.5,15.65),
+                                    (44.95,15.65),(47,17.7),(47,21.83),(37,21.83),(36.15,22.68),
+                                    (36.15,26.92),(22.8,26.92)],6,.28)
+            c.zone(P,[TOP,MID,BOT],[(37.4,6),(50,6),(52.5,8.5),(52.5,37.5),(45,45),(45,49.15),
+                                 (36.38,49.15),(36.38,35),(36.72,34.65),(36.72,23.2),(37.6,22.32),
+                                 (47.5,22.32),(47.5,17.32),(45.35,15.17),(37.4,15.17)],6,.34)
+            fields(c,'.SW',35.7,18.15,0,1.1,8)
+            fields(c,'.SW',37.85,21.33,1.17,0,8)
+            fields(c,P,37.3,22.72,1.05,0,10)
+            c.zone(P,BOT,rect(.6,.6,right,54),2,.65,.6)
+            path=b.output(OUT/'proof-neck')
+            res=drc(path,refill=True,save=True,show=0)
+            return Counter(v['type'] for v in res['violations'])
+        self.assertEqual(make(59)['connection_width'],1)
+        self.assertEqual(make(27)['connection_width'],0)
+
     def test_inline_amplifier(self):
         b=Layout(62,80)
         c=Cell(b,'IN',0,40)

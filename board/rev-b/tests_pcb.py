@@ -41,6 +41,19 @@ class Placement(unittest.TestCase):
             self.assertEqual(sum(name in v['description'] for v in r['violations']
                                  if v['type']=='clearance'),count)
 
+    def test_contact_area(self):
+        # A masked track and via can clear a non-plated hole while
+        # sitting directly under the standoff or screw head.
+        from layout import BOT
+        b=Layout(40,35)
+        b.holes([(12,15)])
+        b.track('PG12',[(6,16.97),(19,16.97)])
+        b.track('AU_SD',[(6,12.5),(19,12.5)],.2,BOT)
+        b.via('GND',15,15)
+        r=drc(b.output(OUT/'proof-bearing'),show=5)
+        n=Counter(v['type'] for v in r['violations'])
+        self.assertEqual(n['items_not_allowed'],3,n)
+
     def test_mechanical_library(self):
         # Mechanical-only footprints are absent from the electrical model.
         b=Layout()

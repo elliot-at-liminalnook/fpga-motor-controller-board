@@ -75,12 +75,17 @@ class Cache:
         self.nets={n['net']:n for n in self.header['nets']}
 
     def read(self,name):
-        a=self.nets[name]
+        m,=self.many([name])
+        return m
+
+    def many(self,names=None):
         with ZipFile(self.path) as z:
-            def geom(key):
-                return s.from_wkb(z.read(f"{a['id']}/{key}.wkb"))
-            return Metal(name,[geom(i) for i in range(6)],a['barrels'],
-                         {p:geom(p) for p in a['pads']},a['tracks'])
+            for name in (self.nets if names is None else names):
+                a=self.nets[name]
+                def geom(key):
+                    return s.from_wkb(z.read(f"{a['id']}/{key}.wkb"))
+                yield Metal(name,[geom(i) for i in range(6)],a['barrels'],
+                            {p:geom(p) for p in a['pads']},a['tracks'])
 
 
 def patches(ps):

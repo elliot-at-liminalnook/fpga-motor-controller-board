@@ -26,7 +26,7 @@ MIDDLE=90
 W=BAY+3*W_LEG+6
 H=2*H_LEG+MIDDLE
 MOUNTS=([(x,y) for x in (5,57,135,211,289) for y in (5,H-5)]+
-        [(6,59),(6,H-59),(289,63),(289,H-63),(77,85),(205.5,153)])
+        [(6,59),(6,H-59),(289,63),(289,H-63),(82,110.5),(207.5,153)])
 COPPER=.035
 DIELECTRIC=[.1,.4,.39,.4,.1]
 
@@ -214,6 +214,30 @@ class Layout:
             fp.SetExcludedFromPosFiles(True)
             self.mounts[ref]=fp
             self.courts[ref]=bbox(fp)
+            if not small:
+                self.bearing(x,y)
+
+    def bearing(self,x,y):
+        """Reserve both faces for a 6 mm maximum contact, plus tolerances."""
+        area=k.ZONE(self.pcb)
+        ls=k.LSET()
+        for lid in (k.F_Cu,k.B_Cu):
+            ls.AddLayer(lid)
+        area.SetLayerSet(ls)
+        area.SetIsRuleArea(True)
+        area.SetDoNotAllowTracks(True)
+        area.SetDoNotAllowVias(True)
+        area.SetDoNotAllowZoneFills(True)
+        # Keep the non-plated hole footprint itself legal. The surface
+        # clearance check measures all metal, including other footprints.
+        area.SetDoNotAllowPads(False)
+        area.SetDoNotAllowFootprints(False)
+        poly=area.Outline()
+        poly.NewOutline()
+        for i in range(48):
+            angle=i*math.tau/48
+            poly.Append(mm(x+3.65*math.cos(angle)),mm(y+3.65*math.sin(angle)))
+        self.pcb.Add(area)
 
     def pad(self,key,pad=1):
         a=self.placed[key].FindPadByNumber(str(pad))
@@ -414,7 +438,7 @@ def sensors(b):
 STAGES=('place','bridge','leg','legs','power','network','sensors','controls','routed')
 
 
-def populate(b,stage,partial=False):
+def populate(b,stage,partial=False,*,parallel_link=True):
     cells=place(b,partial)
     if stage in STAGES[3:]:
         power_sections(b,cells,partial)
@@ -432,6 +456,9 @@ def populate(b,stage,partial=False):
     if stage in STAGES[8:]:
         import backbone
         backbone.join(b)
+        if parallel_link:
+            import link_paths
+            link_paths.reinforce(b)
     return cells
 
 

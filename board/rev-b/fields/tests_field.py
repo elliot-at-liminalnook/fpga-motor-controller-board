@@ -15,6 +15,15 @@ def two_holes():
 
 
 class GeometryChecks(unittest.TestCase):
+    def test_hardware_over_trace(self):
+        from fasteners import clearances
+        # The earlier H19 sat above PG12 and AU_SD. Model 0.2 mm tracks.
+        m=Metal('fixture',[s.box(74,86.87,80,87.07)]+[s.Polygon() for _ in range(4)]+
+                [s.box(74,87.295,80,87.495)])
+        r=clearances([m],[[77,85,3.2,'H19.'],[77,83,3.2,'H20.']])
+        self.assertEqual([bool(q[-1]) for q in r],[False,False,True,True])
+        np.testing.assert_allclose([q[-2] for q in r],[1.87,2.295,3.87,4.295])
+
     def test_underside_anchor_in_trial(self):
         # The isolated leg has temporary underside anchors. A production
         # board including one must fail the front-only assembly check.

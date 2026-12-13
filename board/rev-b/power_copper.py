@@ -38,9 +38,14 @@ def branch(c):
         for x in [32.55,35.8,39.05,42.3,45.55,48.8]:
             fields(c,P,x,d*26.1,0,d*1.3,4)
         for x,n,dx in [(23.38,feed,-1),(31.62,P,1)]:
-            fields(c,n,x,d*.6,0,d*1.0,5)
+            if n==feed:
+                fields(c,n,x,d*.6,0,d*1.0,5)
             fields(c,n,x-dx*.92,d*2.47,-dx*.92,0,2)
             fields(c,n,x-dx*.92,d*3.47,-dx*.92,0,2)
+    # A second staggered column spreads the concentrated upper-foil
+    # current without changing drill size or the voltage pickup.
+    fields(c,P,31.65,-4.,0,1.,9)
+    fields(c,P,32.70,-3.5,0,1.,8)
     # Sense pair. The amplifier looks back at the shunt rather than at
     # the interconnect. No via or filter in either input lead.
     t('SH_IN',['SH:3',(26.48,0),(27.175,-.695),'CUR:2'],.21)
