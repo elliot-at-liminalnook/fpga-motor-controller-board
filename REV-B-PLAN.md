@@ -81,3 +81,15 @@ Preserve time for independent readback and packaging. Physical isolation, contai
 6. Use PCB Thermal Lab with Gmsh and Elmer to examine the hottest local case.
 
 Run one heavy job at a time. Keep the last four hours available for final checks, export, extraction, readback and a local owner report. Move past a blocked dependency after recording what failed and any available independent substitute. Never relax the primary tests. This work does not change either release hold.
+
+### Add the first-board risk checks to the same run
+
+**December 13, 22:17 UTC.** The owner added seven tools. Keep the six checks above active. Preserve the final four hours from 09:48 to 13:48 UTC on December 14 for stabilization, regressions, final exports, archive readback and documentation.
+
+1. Reproduce switching, drain fault detection and power startup in Xyce. Resolve material differences before using a circuit change.
+2. Use SymbiYosys for shutdown priority, complementary outputs, expiry, restart and recorder isolation. Record assumptions, proof depth and reachability.
+3. Test footprint handedness with KiCad Chirality. Compare pin numbers, contact geometry, polarity and exposed pads with manufacturer drawings.
+4. Use SALib to identify which electrical, thermal and motor uncertainties most affect margins.
+5. Use remaining investigation time for CadQuery physical clearances, motulator motor behavior and MCY logic mutations. Check the clearance of the module, cooling, hardware and connectors even where detailed solid geometry is missing.
+
+Reproduce failures before editing the source. Rerun the checks that depend on a changed design. Use the [secondary evidence record](board/rev-b/independent/README.md) for each tool. A blocked program, an installation or a mock earns no coverage. Do not spend the package window on optional dependency work.

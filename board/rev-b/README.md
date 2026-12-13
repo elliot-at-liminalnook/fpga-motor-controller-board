@@ -16,6 +16,8 @@ The [current trip](fields/TRIPS.md) now responds to a lost amplifier output. The
 
 The [2.5 V measurement standard](fields/METER.md) on input B6 reduces the error in the voltage and current reported to the robot. Use the matching channel assignment and decoder.
 
+[Both cooling models](independent/THERMAL.md) flag overheating at a stationary 30 A per motor. A local switch can exceed the screen before its board sensor trips.
+
 The [independent checks](independent/README.md) and [remaining work](HANDOVER.md) apply to the routed hardware. See the [gate circuit hold](fields/SWITCH-HOLD.md) before reviewing switching results.
 
 ## Scope and boundaries

@@ -17,6 +17,8 @@ schematic and BOM → routing and assembly checks → engineering review → sep
 
 **Compare the same board, load and boundary conditions.** The [secondary suite](board/rev-b/independent/README.md) checks copper, cooling, signals, loop inductance and extracted manufacturing files. A pass covers the stated comparison only. Keep disagreement, failed execution, unsupported cases and skipped tests visible. Report stale evidence as skipped. The [handoff](board/rev-b/HANDOVER.md) lists the unverified hardware and model limits.
 
+The [extended scope](REV-B-PLAN.md#add-the-first-board-risk-checks-to-the-same-run) adds circuit replay, logic proof, footprint orientation and sensitivity first. Hardware fit, motor simulation and mutation coverage follow. Show proof assumptions and planted failures. An analytical control can pass while the physical case disagrees. The [two thermal calculations](board/rev-b/independent/THERMAL.md) agree on the cooling benefit and fail the warm-up comparison.
+
 ## Implementation evidence
 
 [Gate results](revb/RESULT.md) and [rebuild](revb/README.md). A green regression can reproduce an expected failure. Unresolved hardware gates keep the design on hold.

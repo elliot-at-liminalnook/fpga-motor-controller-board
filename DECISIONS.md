@@ -43,4 +43,6 @@ Change a decision by recording the requirement, measured or modeled reason, coun
 
 **D-B5 · engineering selection.** Start with [dual H](board/rev-b/README.md), where thermal and switching constraints make real placement essential. P remains the precision design track. A different sensing range or alternate power stage needs separate qualification.
 
+**D-B7 · owner, December 13.** Prioritize mistakes that could prevent the first board from working. Add [seven checks](REV-B-PLAN.md#add-the-first-board-risk-checks-to-the-same-run) to the six in D-B6. Start with a second circuit solver, logic proofs, footprint drawings and parameter sensitivity. Reserve the last four hours for the package. No change to physical authorization.
+
 **D-B6 · owner, December 13.** Put [independent numerical and manufacturing checks](REV-B-PLAN.md#independent-checks-now-lead-steps-5-and-6) first within the existing board deadline. Match the model inputs and actual board revision. Investigate material differences. Report missing coverage separately so a tool failure cannot look like a safe result. Keep the [gate circuit checkpoint](board/rev-b/fields/SWITCH-HOLD.md) and the original release tests.
