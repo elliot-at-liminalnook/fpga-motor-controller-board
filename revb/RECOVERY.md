@@ -402,3 +402,9 @@ At 06c8a5a the Python recorder raised a packing exception on an out-of-range pos
 [Recorder](trace.py) now retains the first valid timestamp and cause independently of invalid payloads, counts rejected observations as gaps and pins the next 50 valid post-trigger records. Time must increase. A malformed cause or timestamp counts as a gap without claiming an event time. The [integration tests](integration.py) verify the original 6,400-byte capture, 350 gaps, seven gaps in a shorter fault case, overflow and duplicate captures. Readback bounds total records and checks strictly increasing timestamps. This model counts rejected submissions. It cannot detect every absent acquisition.
 
 [Service](service.py) and event chunks snapshot their bytes when requested. A backward clock, expired read, excessive retries or completed request now closes that read. These changes concern the offline software. They do not provide physical nonvolatile storage, transport authentication or control authority.
+
+## Calibration recovery across slot order
+
+A torn update at 241220d erased the only usable record when the two simulated flash pages had been restored in reverse order. The writer chose the target by version parity. It now writes opposite the actual current page. Two different valid records with the same generation previously selected one by list order. [Store](control.py) now returns no calibration and rejects updates until that ambiguity is resolved. Identical duplicates can still advance.
+
+[Regression cases](integration.py) cover the swapped-page interruption, matching and conflicting replicas, immutable provisioning identity, Boolean versus integer identities and an invalid commit indicator. These checks model atomic page selection and recovery. They cannot establish real flash behavior during power loss or authenticate records.

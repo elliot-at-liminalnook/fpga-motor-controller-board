@@ -41,38 +41,55 @@ def packet(kind,node,seq,session,when,slots):
     body=b''.join(fmt.pack(*x) if x is not None else bytes(24) for x in slots)
     return h+crc32(h+body).to_bytes(4,'little')+body
 
+def canonical(record):
+    return json.dumps(record,sort_keys=True,allow_nan=False,separators=(',',':')).encode()
+
 def digest(record):
-    return crc32(json.dumps(record,sort_keys=True,allow_nan=False,separators=(',',':')).encode())
+    return crc32(canonical(record))
 
 class Store:
     """Two-slot model. Commit marker written last. Trusted provisioning only."""
     def __init__(self,identity):
-        self.identity=deepcopy(identity)
+        self._identity=canonical(identity)
         self.pages=[None,None]
 
-    def read(self):
+    @property
+    def identity(self):
+        return json.loads(self._identity)
+
+    def _current(self):
         good=[]
-        for page in self.pages:
+        for index,page in enumerate(self.pages):
             if not isinstance(page,(list,tuple)) or len(page)!=3:continue
             data,checksum,committed=page
             if committed is not True or type(data) is not dict:continue
             try:
                 if (type(checksum) is int and digest(data)==checksum
-                    and data['identity']==self.identity and type(data['schema']) is int
+                    and canonical(data['identity'])==self._identity and type(data['schema']) is int
                     and data['schema']==1 and type(data['version']) is int and data['version']>0
                     and type(data['offset']) in (float,int) and type(data['gain']) in (float,int)
                     and abs(data['offset'])<=.02 and .98<=data['gain']<=1.02):
-                    good.append(data)
-            except (KeyError,TypeError,ValueError,OverflowError):
+                    good.append((index,data))
+            except (KeyError,TypeError,ValueError,OverflowError,RecursionError):
                 continue
-        return deepcopy(max(good,key=lambda d:d['version'],default=None))
+        if len(good)==2:
+            a,b=good[0][1],good[1][1]
+            if a['version']==b['version'] and canonical(a)!=canonical(b):
+                raise ValueError('conflicting calibration generation')
+        return max(good,key=lambda pair:pair[1]['version'],default=(0,None))
+
+    def read(self):
+        try:return deepcopy(self._current()[1])
+        except ValueError:return None
 
     def save(self,offset,gain,cut=False):
-        prev=self.read()
+        if type(cut) is not bool:raise ValueError('commit status')
+        active,prev=self._current()
         ver=1 if not prev else prev['version']+1
         if type(offset) not in (float,int) or type(gain) not in (float,int) or not abs(offset)<=.02 or not .98<=gain<=1.02: raise ValueError('trim')
         data=dict(identity=deepcopy(self.identity),version=ver,schema=1,offset=offset,gain=gain)
-        self.pages[ver%2]=[data,digest(data),not cut]
+        # Preserve the actual working copy even if recovery swapped the slots.
+        self.pages[1-active]=[data,digest(data),not cut]
 
 @dataclass(frozen=True)
 class Knot:

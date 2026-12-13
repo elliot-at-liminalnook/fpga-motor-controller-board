@@ -340,6 +340,24 @@ def run():
     st.pages[0]=[{}]
     check(st.read()['version']==1,'malformed calibration fallback')
     reject(lambda:st.save(0,True))
+    st=Store(['fixture','axis',1])
+    st.identity[-1]=2
+    st.save(0,1)
+    st.pages.reverse()
+    st.save(.001,1,True)
+    check(st.read()['version']==1 and st.identity[-1]==1,'swapped slot torn write')
+    reject(lambda:st.save(.001,1,None))
+    other=Store(['fixture','axis',True])
+    other.pages=st.pages.copy()
+    check(other.read() is None,'typed calibration identity')
+    alternate=Store(st.identity)
+    alternate.save(.019,1)
+    st.pages[1]=alternate.pages[1]
+    check(st.read() is None,'ambiguous generation')
+    reject(lambda:st.save(.001,1))
+    st.pages[1]=st.pages[0]
+    st.save(.002,1)
+    check(st.read()['version']==2,'identical replicas')
     edge=Recorder()
     z=(0,0)
     edge.push(0,z,z,z)

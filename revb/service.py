@@ -2,7 +2,7 @@
 import hashlib,json,struct
 from zlib import crc32
 from cases import ROOT,P,H,check
-from control import Store,valid_time
+from control import Store,valid_time,canonical
 from host import decode
 from integration import ready,A,B,reject
 from control import packet
@@ -14,7 +14,7 @@ def describe(board,boot,profiles,stores):
     axes=[]
     for ident,p,st in zip(board['motors'],profiles,stores,strict=True):
         cal=st.read()
-        if not cal or st.identity!=[board['serial'],ident,p['id']]:raise ValueError('identity')
+        if not cal or canonical(st.identity)!=canonical([board['serial'],ident,p['id']]):raise ValueError('identity')
         axes.append(dict(motor=ident,profile=p['id'],origin_urad=0,current_limit_A=p['continuous'],
                          expiry=p['policy'],calibration=hashlib.sha256(json.dumps(cal,sort_keys=True).encode()).hexdigest()))
     return json.dumps(dict(board=board['serial'],boot=boot,axes=axes,version=1,tick_us=500,
