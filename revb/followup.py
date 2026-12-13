@@ -4,7 +4,7 @@ from io import StringIO
 import csv,json,hashlib
 from cases import ROOT,check
 import pack_grants
-import settling,diode_storage,early
+import settling,diode_storage,early,projection,projected
 import reset_race
 import idle,snubber_heat,storage_trip
 import engagement,diode_bridge,snubber
@@ -27,6 +27,9 @@ def compare(filename,fn,*args,**kwargs):
     check((E/filename).read_text()==capture(fn,*args,**kwargs),filename+' differs')
 
 def run():
+    compare('projection-summary.csv',projection.compare,E/'projection.csv')
+    check(capture(projected.render)==(ROOT/'rtl/projected.sv').read_text(),'projected ROM')
+    capture(projected.verify,E/'projection.csv',E/'projected.csv',0)
     compare('early-summary.csv',early.compare,E/'early.csv')
     worst,=[r for r in rows('early-summary.csv') if r['profile']=='H' and r['transition']=='reverse']
     check(float(worst['early_peak_A'])>1.64 and worst['second_ms_pass']=='0','initial reversal')

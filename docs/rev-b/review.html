@@ -23,7 +23,7 @@
 <div class="cards"><article><small>Command</small><strong>+50 to −50 mA</strong><p>Reverse the requested direction while holding the shaft still in simulation.</p></article>
 <article class="heavy"><small>Fourth switching period</small><strong>1,644 mA peak</strong><p>The largest absolute current in the first two milliseconds of the worst case.</p></article>
 <article><small>Later average</small><strong>−50.69 mA</strong><p>The same case appears accurate across the original eight-millisecond scoring window.</p></article></div>
-<p class="note">The default controller keeps this correction off. Current alone cannot tell us how much force a person would feel. <a href="../../revb/CONTROL.md">See the test and assumptions</a>.</p></section>
+<p class="note">The revised calculation reduced the worst reversal peak to 220 mA, but missed more of the later accuracy checks. The default controller keeps this correction off. Current alone cannot tell us how much force a person would feel. <a href="../../revb/CONTROL.md">See the test and assumptions</a>.</p></section>
 <section id="grip"><div class="tag">01 · Torque precision</div><h2>What would a finger need to feel?</h2>
 <p>Change the finger geometry or desired force step. The model assumes 70% transmission efficiency and a single perpendicular contact. It allocates one fifth of the requested change to current error.</p>
 <div class="panel">

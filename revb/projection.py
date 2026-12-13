@@ -73,7 +73,10 @@ def compare(path):
                 check(r['profile']=='H' and r['midrail']=='2' and int(r['axis'])==i%2 and
                       float(r['command_A'])==(.05,-.05,0)[i//2]*(-1)**i,'input sequence')
                 check(all(math.isfinite(float(v)) for k,v in r.items() if k!='profile'),'finite')
-                check(1<=int(r['peak_cycle'])<=40 and
+                # Window::observe updates the index only for a positive magnitude.
+                # A completely zero trace retains index zero.
+                empty=all(float(r[k])==0 for k in ('early_peak_A','largest_mean_A','first_ms_A','second_ms_A'))
+                check((int(r['peak_cycle'])==0 if empty else 1<=int(r['peak_cycle'])<=40) and
                       max(abs(float(r[k])) for k in ('first_ms_A','second_ms_A'))<=
                       float(r['largest_mean_A'])<=float(r['early_peak_A']) and
                       abs(float(r['cycle_mean_A']))<=float(r['cycle_rms_A'])<=float(r['cycle_peak_A']),

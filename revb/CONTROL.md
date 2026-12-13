@@ -71,3 +71,23 @@ The original 1,051-code estimate used a 450-count scale. The [dual control engin
 [The new estimate](projection.py) divides 25 × 32768 by 519 and by the difference between the highest and lowest of the three unit phase sines. At 0° the result is 911.30 codes, at 30° it is 1,052.28. Folding the angle into ±30° gives the same result using √3 times the cosine. Both calculations agree within 10⁻⁹ codes at all 1,024 sine ROM addresses. The [candidate table](rtl/projected.sv) uses 64 entries after symmetry, with maximum nominal approximation error 2.69 codes. It retains the original small-command taper and both polarities. It never changes the required switch dead time.
 
 This estimates the first overlap from zero current. The actual voltage also depends on conduction history, current direction, pulse quantization and device delays. Test the nominal result and offsets of ±8 and ±16 codes against the original and correction off. Include every initial and settled observation. The candidate remains outside the default build. Do not assume the P table, which was already fitted separately, needs the same change.
+
+## Reversal with the corrected compare scale
+
+In the stationary H model the zero-offset table reduced the worst early reversal peak from 1.644 A to 0.220 A, an 86.6% decrease. The second millisecond improved from zero to 273 of 288 reversals within 20% of the command. The settled score worsened. The correction remains experimental.
+
+| Bias | Early reversal peak mA | First ms within 20% | Second ms within 20% | Settled sample within 20% | Settled cycle mean within 20% |
+|---|---|---|---|---|---|
+| Earlier | 1,644 | 0 | 0 | 287 | 288 |
+| Off | <0.001 | 0 | 0 | 0 | 0 |
+| Projected −16 | 134 | 0 | 0 | 249 | 267 |
+| Projected −8 | 172 | 1 | 132 | 274 | 286 |
+| Projected | 220 | 223 | 273 | 275 | 287 |
+| Projected +8 | 291 | 1 | 256 | 278 | 287 |
+| Projected +16 | 397 | 0 | 170 | 282 | 287 |
+
+Every denominator is 288. The off case failed to produce the requested response during this short test. The new estimate also reduced the early peak from rest from 834 to 215 mA. The largest settled peak across both command transitions remains 249 mA. The [5,184 injected trials](evidence/projection.csv) and [comparison](evidence/projection-summary.csv) retain the start and return-to-zero cases. The parser initially rejected 24 exact-zero windows because there was no peak index. Index zero is now valid only for an entirely zero window. No sample changed.
+
+This isolates a scaling error in a model, with no measured interaction, no high-speed validation and no change to dead time. The ±8-code trials show sensitivity to small voltage errors. Do not use this result as a reliable force or motion limit.
+
+The [independent component test](rtl/projected_test.cpp) exercised all 65,536 angle words and 99 requests per angle. Maximum error versus the exact overlap calculation was 2.6864 codes. The [H-only Verilator run](evidence/projected.csv) with the generated table reproduced every measured field of all 864 zero-offset trials. These runs used the 06c8a5a RTL and stimuli with the parser fix described above. This standalone replacement has no placement or physical timing credit.
