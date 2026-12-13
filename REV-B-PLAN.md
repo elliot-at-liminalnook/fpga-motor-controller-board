@@ -37,3 +37,12 @@ The owner superseded the planning-only stop and authorized engineering implement
 - **Controls.** e29e80a introduced the scheduled host reference. 54b1420, 85c8521 and 2bf2276 added control, physical models, gate logic, independent decoders, timing exercises and the test schematic. 9c5704b captured the low-current study and A repeat. 59c5ca1 added the on-chip event recorder. The experimental correction stays off by default.
 - **Implementation boundary.** Routed internal compute fixtures on GW5A-25A using the local device database. No installed larger-device database was available for the other candidate. Retain portable tests, defer module choice. Physical ADC and network integration, external timing, coordinated fallback, complete schematics and board layout are open. No manufacturing output for B.
 - **Verification.** Reproduce with [these commands](revb/README.md). Repeated all A commands with two interruptions and independent continuations. Kept all failures. Physical work and any release remain separately prohibited.
+
+## December 13 follow-up
+
+The owner set a stop for the current debugging and optimization run at **08:00 EST on December 13 (13:00 UTC)**. Reserve 12:40–13:00 UTC for checks and the local review package. The earlier 72-hour allocation describes the implementation budget. It does not extend this run.
+
+- [Switching](revb/RETURNS.md) and [recovery charge](revb/STORAGE.md) cover voltage, unintended current and switching losses. Keep comparisons with the earlier simplified devices. Retain every unresolved numerical or voltage excursion.
+- [Independent inhibition, support and control](revb/RECOVERY.md) cover latch pulses, startup proof, the dual loaded fixture, commissioning and motion regressions. The load must remain supported through loss of powered torque. Physical proof remains open.
+- [Shared infrastructure](revb/SHARED.md) covers grant expiry, brake overlap and restrictions on realizing savings. Do not count a reduction before enforcement.
+- [Current state](STATUS.md) and [reproduction](revb/README.md) track the evidence. Keep both revisions on hold. No ordering, physical work or external distribution.
