@@ -40,6 +40,14 @@ def run():
     check(sum(x['status']=='missing' for x in rows('rc-retry.csv'))==23
           and sum(x['status']=='disagreement' for x in rows('rc-retry.csv'))==1,
           'damping negative controls')
+    relative=['anode','cathode','cathode5']
+    compare('relative5.csv',snubber.compare,*(E/f'{f}.csv' for f in relative),relative=True)
+    for name,failed in zip(relative,[24,17,31],strict=True):
+        check(sum(bool(x['error']) for x in rows(name+'.csv'))==failed,'relative failures')
+    trial=rows('relative5.csv')
+    check({(int(x['gate']),int(x['amps']),float(x['nF'])) for x in trial
+           if x['status']=='missing'}==snubber.RETRY,'retry identity')
+    check(sum(x['status']=='consistent' for x in trial)==20,'relative comparison')
     compare("diode-summary.csv",diode_bridge.compare,E/'diode.csv')
     check(sum(bool(x['error']) for x in rows('diode.csv'))==41,'bridge failures')
     for tau,complete,high in [('0',32,0),('30',17,2),('48',14,10)]:

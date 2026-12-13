@@ -35,3 +35,17 @@ Of 72 runs per condition, the initial series failed 60, [alternate normalization
 To test sensitivity to subtracting two voltages near 50 V at a conducting junction, the [next deck](diode_bridge.py) takes the idle diode anode or cathode as numerical zero. The old ground becomes a floating return with all physical connections preserved. The auxiliary charge integrators use only voltage differences. The gate and source probes, local capacitor and added capacitors are still measured differentially. A DC starting hint dependent on the previous ground is omitted. Every initial-state check is retained.
 
 Use Gear at 0.1 and 0.05 ns and a distinct 0.05 ns trapezoidal trial with XMU 0.475. The stronger numerical damping could suppress real ringing, so keep the earlier failures separate. Within this new family compare all completed trials, requiring both methods, both steps and unchanged numerical agreement limits. No such numerical comparison validates actual device recovery.
+
+## First matched comparisons
+
+With the numerical reference at the [anode](evidence/anode.csv), [cathode](evidence/cathode.csv) and [cathode at five times integrator scale](evidence/cathode5.csv), 144 of 216 attempts passed initial and solver checks. Nine attempts failed the initial bias check and 63 failed during simulation. Pooling all successful observations produced [20 consistent groups](evidence/relative5.csv) and four incomplete groups. Below are separate maxima over **both directions of 60 A** for groups with all three solver settings available.
+
+| Gate Ω | Added nF per switch | Drain V | Idle gate V | Driven channel A | Channel µJ | Both added resistors µJ |
+|---|---|---|---|---|---|---|
+| 10 | 0 | 189.36 | 3.15 | 136.34 | 160.57 | 0 |
+| 10 | 2.2 | 137.70 | 3.03 | 138.71 | 154.31 | 20.58 |
+| 10 | 4.7 | 132.21 | 3.13 | 139.71 | 150.90 | 29.73 |
+| 15 | 2.2 | 119.86 | 2.82 | 128.38 | 213.71 | 14.51 |
+| 15 | 4.7 | 115.03 | 2.91 | 129.29 | 210.22 | 22.14 |
+
+The 15 Ω no-addition case lacks the positive direction here. **Keep 2.2 nF with both gate values for sensitivity testing.** At 10 Ω it reduced modeled peak stress by about 52 V. Increasing to 4.7 nF gained another 5.5 V but raised peak current in the added branch from 31.91 to 38.72 A and added about 9 µJ per event in its resistors. This is a real cost and routing question for six switches per axis. Energy excludes any change to driver demand and cannot bound physical dissipation. Peak channel current is a transient, distinct from phase or battery current. The model has no verified hot idle threshold, device avalanche or actual clamp response. No candidate is approved.
