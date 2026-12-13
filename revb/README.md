@@ -351,3 +351,5 @@ python3 -B revb/snubber.py --relative "$d"/{anode,cathode,cathode5,cathode3,cath
 python3 -B revb/snubber.py --fill hint "$d/hint.csv" 1
 python3 -B revb/snubber.py --relative "$d"/{anode,cathode,cathode5,cathode3,cathode9,anode5,hint}.csv
 ```
+
+`python3 -B revb/snubber_heat.py` reproduces the [switching heat comparison](evidence/snubber-heat.csv) from the completed relative trials. The optional local switching term defaults to zero in the older thermal scheduler regressions.

@@ -6,6 +6,7 @@ from cases import ROOT,check
 import pack_grants
 import settling,diode_storage
 import reset_race
+import snubber_heat
 import engagement,diode_bridge,snubber
 import shared_dump
 import thermal_loss
@@ -85,6 +86,7 @@ def run():
               'diode calibration')
     compare("dump.csv",shared_dump.run)
     compare("heat-loss.csv",thermal_loss.run)
+    compare("snubber-heat.csv",snubber_heat.run)
     compare('source-all.csv',source_study.compare,E/'source.csv',E/'source-dc.csv',E/'source-ramp.csv')
     compare('source-checked.csv',source_study.compare,
             *(E/f'source{k}.csv' for k in ('','-dc','-ramp','-reverse2','-reverse5')))

@@ -15,11 +15,14 @@ class Model:
     local_s:float
     ambient:float=45.
     switching_W_A:float=.05
+    # Portion of the per-axis switching allowance at the hottest device.
+    # The original reference put all switching loss on the common plate.
+    local_switch_W_A:float=0.
 
     def __post_init__(self):
         if not (all(valid_sample(x) for x in (self.cooling,self.r_factor,self.ambient,self.local_s,
-                                                self.plate_s,self.switching_W_A))
-                and self.switching_W_A>=0
+                                                self.plate_s,self.switching_W_A,self.local_switch_W_A))
+                and 0<=self.local_switch_W_A<=self.switching_W_A
                 and self.cooling>0 and self.r_factor>0 and 0<self.local_s<self.plate_s):
             raise ValueError('unsupported thermal network')
 
@@ -27,7 +30,7 @@ class Model:
         # Same steady estimates as energy.py at the highest-loss rotor alignment.
         fet=H['fet']*self.r_factor
         total=2+sum(1.5*i*i*(fet+H['shunt'])+self.switching_W_A*i for i in current)
-        return (self.ambient+self.cooling*total,*(3*fet*i*i for i in current))
+        return (self.ambient+self.cooling*total,*(3*fet*i*i+3*self.local_switch_W_A*i for i in current))
 
     def forecast(self,state,current,dt):
         target=self.target(current)

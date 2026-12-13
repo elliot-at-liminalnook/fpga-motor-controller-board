@@ -55,3 +55,16 @@ The 15 Ω no-addition case lacks the positive direction here. **Keep 2.2 nF with
 The [four repeated groups](evidence/relative-all.csv) used three more charge normalizations, repeating all methods and steps in each. Three cases still lacked evidence, all at −30 A. The [last nine runs](evidence/hint.csv) used a DC starting guess for Newton iteration. With the upper drain as the numerical reference, the return is initially about −50.445 V because 30 A flows back through 1.5 mΩ. The diode raises the phase terminal and idle upper gate to about +0.86 V. These hints impose no transient voltage. The original current, gate and freewheel checks still apply.
 
 [All 24 groups](evidence/relative-final.csv) now agree numerically **within the re-referenced study**. Of 261 attempted solves, 163 completed and 98 failed validation or simulation. The largest spreads were 0.085 V, 0.027 A, 0.118 µJ and 8.80 nC rounded up. The largest charge or flux residual was below 0.020%. No earlier failure was reclassified. Six of eight cases without the switch network still exceeded 150 V. The positive 60 A case at 15 Ω reached 164.59 V. Neither capacitor value exceeded 150 V in these sixteen damped cases. This is a model comparison under one layout assumption. It does not clear the original storage disagreements, hot switching, fault operation, actual layout or component stress.
+
+## Local heating in the switching transistor
+
+The earlier thermal budget put estimated switching losses on the shared plate but omitted their local temperature rise at the transistor. [The revised model](thermal_policy.py) adds a local term without counting the same power twice at the plate. [The comparison](snubber_heat.py) uses the highest driven-channel µJ/A ratio across the four 30 and 60 A cases per network. Assume one such event in the hottest phase each cycle at 20 kHz. The shared term uses the largest sum of channel, rail damping and switch resistor energies per amp and twice phase amplitude. This follows the earlier absolute sine sum estimate.
+
+[Steady and transient results](evidence/snubber-heat.csv) for the 2.2 nF case below use 45 °C ambient, 1.4 times channel resistance, both axes active, a 3 K/W local path and the provisional 110 °C comparison point.
+
+| Gate Ω | Added local rise at 30 A | Dual 30 A on 2 K/W frame | Dual 30 A on 1 K/W sink | Shared path at 30 A crossing | Dual 60 A from cold on frame |
+|---|---|---|---|---|---|
+| 10 | 4.63 °C | 122.17 °C | 93.46 °C | 1.58 K/W | 142 ms |
+| 15 | 6.41 °C | 127.57 °C | 97.05 °C | 1.42 K/W | 130 ms |
+
+At the original resistance the frame estimates are 109.21 and 114.61 °C. With the hotter resistance and a degraded 5 K/W path, even the 9 N·m holding example crosses 110 °C in steady state. A guaranteed independent support path remains essential. Cooling, 2 s plate and 0.1 s local time constants, equal phase duty, load, timing and energy scaling are assumptions. The local screen assigns peak conduction and switching to the same device. The recorded channel heat includes some conduction already. The model omits diode loss, driver demand, thermal coupling at the small resistors and low-current deviations from linear scaling. No new current or time rating follows.
