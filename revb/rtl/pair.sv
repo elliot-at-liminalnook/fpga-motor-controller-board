@@ -21,7 +21,18 @@ module pair #(parameter HEAVY=0)(
  reg [1:0] started;
  wire [1:0] valid=lease_ok & feedback_ok;
  wire timeout=sample && (|(live & ~fresh));
- assign fault=veto || timeout || (commit && (!complete || sample || write));
+ // Hold the entire committed observation through the last use by either running core.
+ wire [1:0] done;
+ reg [1:0] busy;
+ always @(posedge clk) begin
+   if(rst || !permit || !armed) busy<=0;
+   else if(sample) busy<=live & valid & fresh;
+   else busy<=busy & ~done & live;
+ end
+ wire invalid_commit=commit && (!complete || sample || write || (|busy));
+ reg rejected;
+ always @(posedge clk) rejected<=!rst && invalid_commit;
+ assign fault=veto || timeout || rejected;
  // The register file is an internal interface, synchronous to clk.
  integer j;
  always @(posedge clk) begin
@@ -30,7 +41,7 @@ module pair #(parameter HEAVY=0)(
      shadow[address]<=data;
      written[address]<=1'b1;
    end
-   if(commit && complete && !fault && armed)
+   if(commit && complete && !invalid_commit && !fault && armed)
      for(j=0;j<10;j=j+1) active[j]<=shadow[j];
  end
  // Permit must first be observed low, followed by separate clear and arm edges.
@@ -38,7 +49,7 @@ module pair #(parameter HEAVY=0)(
  always @(posedge clk) begin
    prev_clear<=clear;
    prev_arm<=arm;
-   if(fault) begin
+   if(fault || invalid_commit) begin
      proved<=!rst && !permit;
      armed<=0;
      live<=0;
@@ -62,7 +73,7 @@ module pair #(parameter HEAVY=0)(
    end
  end
  wire [5:0] high,low;
- wire [1:0] samples,done,valley;
+ wire [1:0] samples,valley;
  wire [15:0] actual[0:1];
  assign sample=samples[0];
  genvar m;

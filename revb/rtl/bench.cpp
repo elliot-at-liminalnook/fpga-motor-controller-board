@@ -20,11 +20,11 @@ void startup(){
   m.clear=1;tick();m.clear=0;tick();m.arm=1;tick();m.arm=0;tick();
   assert(m.live==3);
 }
-void load(){
+void load(bool saturated=false){
   m.write=1;
   for(int j=0;j<10;j++){
     m.address=j;
-    m.data=j==4?32767:(j==9?32768:0);tick();
+    m.data=j==4?(saturated?32767:256):(j==9?(saturated?32768:65280):0);tick();
   }
   m.write=0;m.commit=1;tick();m.commit=0;tick();
 }
@@ -33,16 +33,19 @@ int main(){
   m.permit=1;m.arm=1;tick();m.arm=0;tick();assert(m.live==0);
   startup();load();
   for(int j=0;j<14000;j++){
-    if(m.sample){tick();load();}
+    if(m.sample){for(int k=0;k<100;k++)tick();load();}
     m.read_trace=j&1;tick();
   }
+  std::cerr<<"driven "<<driven<<" live "<<int(m.live)<<" fault "<<int(m.fault)<<"\n";
   assert(driven==4095);
+  for(int j=0;j<8500;j++){if(m.sample){for(int k=0;k<100;k++)tick();load(true);}tick();assert(m.live==3 && !m.fault);}
   m.lease_ok=1;tick();assert(m.live==1 && m.gates<64);
   m.lease_ok=3;tick();assert(m.live==1);
   for(int j=0;j<4000 && !m.gates;j++)tick();
   assert(m.gates);
   m.permit=0;m.eval();assert(!m.gates); // no clock
   tick();m.permit=1;tick();assert(!m.live);
+  startup();load();while(!m.sample)tick();tick();load();assert(!m.live);
   startup();m.commit=1;tick();assert(!m.live);m.commit=0;
   startup();load();for(int j=0;j<4000;j++)tick();
   assert(!m.live && !m.gates);

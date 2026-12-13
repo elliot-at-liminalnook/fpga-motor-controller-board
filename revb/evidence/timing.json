@@ -1,0 +1,118 @@
+{
+  "P": {
+    "achieved_MHz": 161.13438415527344,
+    "multiplier_ns": [
+      7.237,
+      7.754
+    ],
+    "calibrated_routes": 16,
+    "utilization": {
+      "ALU": {
+        "available": 17280,
+        "used": 1062
+      },
+      "BSRAM": {
+        "available": 56,
+        "used": 4
+      },
+      "DFF": {
+        "available": 23040,
+        "used": 2456
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 4
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "IOB": {
+        "available": 240,
+        "used": 31
+      },
+      "LUT4": {
+        "available": 23040,
+        "used": 3843
+      },
+      "MULTALU27X18": {
+        "available": 28,
+        "used": 2
+      },
+      "PINCFG": {
+        "available": 1,
+        "used": 1
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "warnings": [
+      "Warning: Failed to route net 'unit.write' from X0Y0/F5 to X68Y3/B6 using dedicated routing.",
+      "Warning: Failed to route net 'unit.write' from X0Y0/F5 to X68Y4/C7 using dedicated routing."
+    ]
+  },
+  "H": {
+    "achieved_MHz": 135.33631896972656,
+    "multiplier_ns": [
+      7.447,
+      8.103
+    ],
+    "calibrated_routes": 17,
+    "utilization": {
+      "ALU": {
+        "available": 17280,
+        "used": 1062
+      },
+      "BSRAM": {
+        "available": 56,
+        "used": 4
+      },
+      "DFF": {
+        "available": 23040,
+        "used": 2456
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 4
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "IOB": {
+        "available": 240,
+        "used": 31
+      },
+      "LUT4": {
+        "available": 23040,
+        "used": 3893
+      },
+      "MULTALU27X18": {
+        "available": 28,
+        "used": 2
+      },
+      "PINCFG": {
+        "available": 1,
+        "used": 1
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "warnings": [
+      "Warning: Failed to route net 'unit.write' from X0Y0/F5 to X69Y3/B6 using dedicated routing.",
+      "Warning: Failed to route net 'unit.write' from X0Y0/F5 to X69Y4/C3 using dedicated routing."
+    ]
+  }
+}

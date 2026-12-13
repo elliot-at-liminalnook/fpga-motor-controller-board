@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Offline only. Never emits a programming file.
+ulimit -c 0
 set -eu
 here=$(cd "$(dirname "$0")" && pwd)
 opt="$HOME/.local/opt"
@@ -20,8 +21,9 @@ test)
   done ;;
 route)
   for h in 0 1;do
-    yosys -ql "synth$h.log" -p "read_verilog -sv -DMUL_DSP_GOWIN ${files[*]}; chparam -set HEAVY $h pair; synth_gowin -family gw5a -top pair -nolutram -json pair$h.json"
-    nextpnr-himbaechel --json "pair$h.json" --device GW5A-LV25MG121NC1/I0 --vopt family=GW5A-25A --freq 43.2 --seed 1 --report "timing$h.json" --log "route$h.log" --write "placed$h.json" -q
+    yosys -ql "synth$h.log" -p "read_verilog -sv -DMUL_DSP_GOWIN ${files[*]} $here/rtl/fit.sv; chparam -set HEAVY $h fit; synth_gowin -family gw5a -top fit -nolutram -run begin:map_luts; abc -exe $opt/arch-abc/usr/bin/abc -lut 4; synth_gowin -family gw5a -top fit -nolutram -run map_cells:vout; clean -purge; write_json pair$h.json"
+    python3 -B "$here/fit.py" "pair$h.json" > fixture.cst
+    nextpnr-himbaechel --vopt cst=fixture.cst --json "pair$h.json" --device GW5A-LV25MG121NC1/I0 --vopt family=GW5A-25A --freq 43.2 --seed 1 --report "timing$h.json" --log "route$h.log" --write "placed$h.json" -q
   done ;;
 *) exit 2 ;;
 esac

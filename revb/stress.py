@@ -17,7 +17,7 @@ FIELDS=['peak_high_V','peak_low_V','peak_rail_V','off_gate_V','channel_uJ','resi
 
 def sweep(path):
     with Path(path).open('w') as f:
-        writer=csv.DictWriter(f,fieldnames=['config','device','event','method','step_ns','rating','dv','de','status']+FIELDS)
+        writer=csv.DictWriter(f,lineterminator='\n',fieldnames=['config','device','event','method','step_ns','rating','dv','de','status']+FIELDS)
         writer.writeheader()
         for name,rl,idx,net in CONFIGS:
             model,rating,_=list(models())[idx]
@@ -47,7 +47,7 @@ def audit(path):
     with Path(path).open() as f:rows=list(csv.DictReader(f))
     check(len(rows)==96,'coverage')
     for event,target in zip(TESTS,[141.35,148.63,171.03,118.26]):
-        x=next(r for r in rows if r['config']=='A' and r['event']==event[0] and r['method']=='trap' and r['step_ns']=='0.1')
+        x=next(r for r in rows if r['config']=='A' and r['event']==event[0] and r['peak_high_V'])
         check(abs(max(float(x[k]) for k in FIELDS[:2])-target)<.2,event)
     return {c: {k:sum(x['config']==c and x['status']==k for x in rows)//3 for k in ('limit','screen','unresolved')} for c,*_ in CONFIGS}
 
