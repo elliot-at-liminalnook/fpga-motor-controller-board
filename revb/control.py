@@ -4,6 +4,7 @@ from copy import deepcopy
 from dataclasses import dataclass
 import json
 from math import isfinite
+from types import MappingProxyType
 import struct
 from zlib import crc32
 from cases import kt
@@ -83,12 +84,22 @@ class Knot:
 
 class Axis:
     def __init__(self,p):
-        self.p=p
+        # Commission once. Caller-owned configuration may be reused by the
+        # host for editing, but cannot change queued motion or fault policy.
+        fields=('kt','gear','eff','speed','accel','continuous','peak','span')
+        if (type(p) is not dict or type(p.get('id')) is not int or not 0<p['id']<65536
+            or type(p.get('policy')) is not str or p['policy'] not in ('coast','support')
+            or any(not valid_sample(p.get(k)) or p[k]<=0 for k in fields)
+            or not p['continuous']<=p['peak']<=p['span'] or p['eff']>1
+            or not kt(p)>0 or not isfinite(kt(p)*p['continuous']*1e6)
+            or not p['continuous']<=65535/500 or round(p['continuous']*500)==0):
+            raise ValueError('unusable axis profile')
+        self.p=MappingProxyType(p.copy())
         self.queue=deque()
         self.last=None
         self.enabled=False
         self.faulted=False
-        self.support=p['policy']=='support'
+        self.support=self.p['policy']=='support'
         self.deadline=0
         self.applied=0
 
@@ -143,6 +154,7 @@ class Axis:
 
 class _Schedule:
     def __init__(self,profiles,node=7):
+        if type(node) is not int or not 1<=node<=254:raise ValueError('node identity')
         self.axes=[Axis(p) for p in profiles]
         self.node=node
         self.used=set()
@@ -252,8 +264,7 @@ class Node(_Schedule):
     def __init__(self,profiles,node=7):
         from support import Support
         super().__init__(profiles,node)
-        if len(self.axes)!=2 or any(a.p['policy'] not in ('support','coast') for a in self.axes):
-            raise ValueError('two commissioned axis policies required')
+        if len(self.axes)!=2:raise ValueError('two commissioned axes required')
         self.guards=[Support() if a.support else None for a in self.axes]
         self.confirmed=[False,False]
 

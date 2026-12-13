@@ -205,7 +205,28 @@ def late_knot_tests():
                       'no retroactive interpolation')
             check(not n.receive(cmd(3,5000,1250*rate),4999),'one microsecond left')
 
+def profile_tests():
+    p,h=P.copy(),H.copy()
+    n=ready(controller=lambda _:Node((p,h)))
+    cmd=(6300000,0,0,20000000,0,1,50)
+    check(n.receive(packet(1,7,1,9,500,[cmd,None]),0),'commissioned command')
+    p['continuous']=60
+    h['policy']='coast'
+    check(n.tick(500,REST)==[2.,0.] and n.axes[1].support,
+          'external edit changed queued command or fallback')
+    check(decode(snapshot(n,500,1,REST,[2.,0.]))[-1][0][4]==1000,'reported current cap')
+    for changes in (dict(id=True),dict(id=0),dict(id=65536),dict(kt=0),dict(gear=-1),
+                    dict(kt=1e308),dict(eff=1.1),dict(continuous=.0001),dict(speed=True),
+                    dict(accel=float('nan')),dict(continuous=6),dict(peak=9),
+                    dict(span=None),dict(continuous=140,peak=150,span=160)):
+        reject(lambda:Node((dict(P,**changes),H)))
+    for address in (True,0,255,None):
+        reject(lambda:Node((P,H),address))
+    for absent in (None,{},dict(id=1)):
+        reject(lambda:Node((absent,H)))
+
 def run():
+    profile_tests()
     late_knot_tests()
     supervised_tests()
     transfer_tests()
