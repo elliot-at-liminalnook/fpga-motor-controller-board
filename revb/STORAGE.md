@@ -8,7 +8,15 @@ The numerical check uses an isolated diode with a 50 A initial current and a pro
 
 The [eight isolated runs](evidence/storage.csv) at 244751f agreed with the analytical target within 0.13% at a 0.1 ns step. Halving the step from 0.2 ns changed charge by at most 0.81 nC. The voltage crossed zero within 0.04 ns of the predicted depletion time. For the 820 nC fit the crossing was 40.53 ns, while the data sheet lists an 80 ns maximum recovery time. Those two timing definitions are different. This verifies the numerical charge fit only.
 
-The [bridge experiment](diode_bridge.py) brackets that sensitivity with 30 and 48 ns versus zero added transit time. It uses the same nominal 50.4 V conditions as the [gate return comparison](RETURNS.md#ordinary-operation-at-504-v), retaining both signs, both currents, both resistors, two total inductances and the outer two tap positions. The ideal current monitor is in the idle diode alone. Its reverse charge integral includes all reverse excursions before the turn-off command. The diode energy column is net terminal work over the complete record. It includes reversible storage and is not a calorimetric loss measurement. Require comparison with the zero-storage baseline, convergence across step and method and a separate check on actual recovery shape before design use. Solver verification is pending.
+The [bridge experiment](diode_bridge.py) brackets that sensitivity with 30 and 48 ns versus zero added transit time. It uses the same nominal 50.4 V conditions as the [gate return comparison](RETURNS.md#ordinary-operation-at-504-v), retaining both signs, both currents, both resistors, two total inductances and the outer two tap positions. The ideal current monitor is in the idle diode alone. Its reverse charge integral includes all reverse excursions before the turn-off command. The diode energy column is net terminal work over the complete record. It includes reversible storage and is not a calorimetric loss measurement. Require comparison with the zero-storage baseline, convergence across step and method and a separate check on actual recovery shape before design use. The [288 trials](evidence/diode.csv) at 4d2e7e4 had 41 transient failures, 39 with negative load. The [group comparison](evidence/diode-summary.csv) retains every failure.
+
+| Transit time | Consistent | Disagree | Incomplete | Complete groups at or above 150 V |
+|---|---|---|---|---|
+| 0 ns | 32 | 0 | 0 | 0 |
+| 30 ns | 0 | 17 | 15 | 2 |
+| 48 ns | 0 | 14 | 18 | 10 |
+
+**Reopen the ordinary switching question.** All 32 zero-storage groups reproduced the earlier comparison. All 31 complete groups with storage failed recovery charge agreement even though voltage spreads stayed below 0.13 V. At 10 Ω with 5 nH and a 0.25 nH shared return, the 48 ns sensitivity reached 193.82 V at 30 A and 222.18 V at 60 A. Those voltage demands exceed the modeled device rating even without a branch fault. The circuit omits breakdown and the recovery shape is uncalibrated. They indicate a design risk, not predicted physical peaks. Keep [prior ordinary results](RETURNS.md#ordinary-operation-at-504-v) as a zero-storage comparison only. Do not use them as evidence of margin or as a bound on heating.
 
 ## Testing damping across each switch
 

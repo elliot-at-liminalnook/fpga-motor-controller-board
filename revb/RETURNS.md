@@ -2,6 +2,8 @@
 
 **Offline study on engineering hold.** A gate driver controls voltage relative to its own return terminal. The transistor responds to voltage between its internal gate and source. A fast change in current through their shared connection can make those two voltages differ. A Kelvin return takes a separate connection to the source. It can prevent unintended turn-on but also remove feedback that slows switching.
 
+**Later evidence.** [Diode storage](STORAGE.md) exposed additional voltage risk at ordinary current. These zero-storage results cannot qualify the bridge or bound losses.
+
 ## What changed
 
 Starting from d240be6, [the switching model](commutation.py) adds identical inductors between each internal source and its external power terminal. The shared variant references the driver, pull-down and clamp to the power terminal. The ideal Kelvin variant moves all three to the internal source, retaining both inductors in the power circuit. Channel, diode and nonlinear charge use intrinsic voltages in both cases. The load remains on the external phase node. Only the return connection changes within each pair.
