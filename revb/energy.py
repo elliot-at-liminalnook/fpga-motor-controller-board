@@ -13,6 +13,11 @@ def allocate(request,limit):
     return grant
 
 def precharge(n,load,v0=0,v=50.4,r=4.7):
+    # This equation models forward charging only. Return zero when already matched.
+    if (type(n) is not int or n<1 or not all(isfinite(x) for x in (load,v0,v,r))
+        or load<0 or v<=.5 or v0<0 or r<=0):raise ValueError('invalid precharge model')
+    if v0>v:return None
+    if v0>=v-.5:return 0.
     vinf=v-r*n*load
     if vinf<=v-.5:return None
     return r*n*.00173*log((vinf-v0)/(vinf-v+.5))
@@ -75,6 +80,7 @@ def budget(p,a,b,cool,ambient,start):
 def run():
     check(allocate([1,50],30)==[1,29] and allocate([50,50],30)==[15,15],'grant')
     check(allocate([1,50],0)==[0,0],'expired')
+    check(precharge(24,0,50)==0 and precharge(24,0,51) is None,'charged or reversed')
     check(abs(precharge(24,0)-.900)<.001 and precharge(24,.075) is None,'precharge')
     scenarios=[]
     for n,g,k,r in product([1,2],[0,3],[0,1,2],[1,12]):

@@ -160,3 +160,12 @@ cmp board/rev-b/out/fast-summary.csv revb/evidence/fast-summary.csv
 ```
 
 The gate column here is the turn-off resistance only. Two missing groups remain unresolved.
+
+## Precharge and recovery
+
+```sh
+python3 -B revb/startup.py > board/rev-b/out/startup.csv
+cmp board/rev-b/out/startup.csv revb/evidence/startup.csv
+```
+
+The final candidate flag describes only analytical reachability and the modeled startup current checks. Run the qualification regression with the same command.

@@ -51,6 +51,8 @@ The [A nonlinear trials](../../sim/02_gate_drive/MITIGATION.md#local-rail-dampin
 
 ### Precharge and recovery
 
+[December 13 qualification study](../../revb/RECOVERY.md#startup-and-total-installed-cost) identifies a conflict between the 4.7 Ω example and the 2 A startup model. The alternatives remain provisional.
+
 [Screen](RESULTS.md) uses A's upper 1.73 mF per node. At 24 nodes, 41.52 mF stores 52.73 J at 50.4 V. Through a shared 4.7 Ω resistor, even unloaded it takes 900 ms to come within 0.5 V. Constant 75 mA per node would leave an 8.46 V gap. Compare sequential isolated branches with active current-limited charging and delayed nonessential loads. Verify polarity, welded contacts, shorted link, timeout, cooldown, brownout recovery and discharge indication. Require independent requalification of voltage match after a drop. A's recovery surge was 358.6 A despite initial precharge. Power cycling must not reset hot-start or brake energy budgets.
 
 ### Braking

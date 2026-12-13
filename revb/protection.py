@@ -54,8 +54,10 @@ def stress(p,fault_L=None,delay=2.4e-6):
 def precharge(vpack,vlink,pack_current,welded=False,overtemp=False,complete=False,
               fuse=True,isolated=True):
     # Decision model. Physical contact feedback is required. Off is a request.
-    if (welded or overtemp or not fuse or not isolated or not 24<=vpack<=50.4
-        or not 0<=vlink<=51 or not abs(pack_current)<=2):
+    if (any(type(x) is not bool for x in (welded,overtemp,complete,fuse,isolated))
+        or any(type(x) not in (float,int) for x in (vpack,vlink,pack_current))
+        or welded or overtemp or not fuse or not isolated or not 24<=vpack<=50.4
+        or not 0<=vlink<=vpack or not 0<=pack_current<=2):
         return 'lock'
     if abs(vlink-vpack)>.5:return 'lock' if complete else 'precharge'
     return 'qualified' if complete else 'confirm'
@@ -96,6 +98,9 @@ def run():
         check(precharge(48,48,0,**{key:value})=='lock','power path')
     check(precharge(50.4,40,0,complete=True)=='lock' and precharge(48,48,0,complete=True)=='qualified','brownout')
     check(precharge(48,2,1)=='precharge','charge')
+    for args in ((36,48,0),(48,48,-.1),(48,48,None),(48,48,float('nan'))):
+        check(precharge(*args)=='lock','reverse or invalid precharge')
+    check(precharge(48,48,0,complete='false')=='lock','unproven completion')
     for n in [1,12,24]:
         for charge in [0,15]:
             for now in [0,4999,5000]:
