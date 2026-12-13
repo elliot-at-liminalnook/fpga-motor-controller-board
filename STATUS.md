@@ -7,7 +7,7 @@
 ## Read in five minutes
 
 1. [Vision](PRODUCT-VISION.md) and [owner choices](DECISIONS.md#owner-review). Low-torque interaction and usable high torque take priority over rpm.
-2. [Architecture](ARCHITECTURE.md). Two dual-axis variants with common control and independent hardware shutdown. The middle range is an experiment on paper.
+2. [Architecture](ARCHITECTURE.md). Two ranges with common commands. [Compare existing heavy drives](docs/rev-b/COST.md#should-we-build-the-heavy-controller) before committing to two custom boards. The middle range is an experiment on paper.
 3. [Torque evidence](docs/rev-b/TORQUE.md), [failure register](docs/rev-b/AUDIT.md) and [next run](REV-B-PLAN.md). Start by challenging switching stress, sensing and loss of braking. Do not launch the run without review.
 
 | Baseline | Established | Boundary |

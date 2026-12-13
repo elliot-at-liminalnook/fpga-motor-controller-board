@@ -2,7 +2,7 @@
 
 ## What I recommend
 
-Build two kinds of board that understand the same commands. Each controls two motors.
+Design for two ranges of effort with the same commands. Each proposed custom board controls two motors. Before committing to a heavy board, [compare two single-motor moteus-n1 controllers](docs/rev-b/COST.md#should-we-build-the-heavy-controller). They could handle the heavy joints while we focus on fine touch. The diagrams below describe the custom option.
 
 - **Precision (P)** for fingers and small mechanisms. It can measure smaller changes in motor current. That helps it make smaller changes in effort.
 - **Heavy (H)** for wheels, legs and stronger arms. Its power electronics and cooling can handle larger currents by design. The goal is 30 A continuously and 60 A briefly per motor. Neither rating has been proven.

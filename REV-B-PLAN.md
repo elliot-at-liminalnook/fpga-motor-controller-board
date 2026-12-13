@@ -2,6 +2,8 @@
 
 **Start condition.** Owner accepts or revises the [architecture choices](DECISIONS.md#owner-review). This is a plan, not an active implementation job. Confirm local inputs and allowed operations. A new run still does not authorize purchase, fabrication, external distribution, programming or powered work.
 
+**Build or buy.** Within hours 0–4, screen the [moteus-n1](docs/rev-b/COST.md#should-we-build-the-heavy-controller) against the same heavy motion and power profile. At hour 18 identify which requirement justifies custom H. If none is established, defer H layout and use its remaining time for P, single-axis CAN message timing, missing capability reporting and shared protection tests. Keep the failed A cases and H model as references. Treat unknown commercial behavior as unverified. No hardware purchase is implied.
+
 **End condition.** Provide an auditable two-axis design checkpoint. Show whether the P/H family, local control, power protection and synchronized protocol work together in bounded simulations. Establish one credible physical implementation direction or isolate exactly why it fails. A routed board is contingent. Two production-ready boards in 72 hours are not the acceptance criterion.
 
 | Relative hours | Work and outputs | Gate or contingency |

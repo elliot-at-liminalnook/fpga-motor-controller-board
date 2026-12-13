@@ -2,6 +2,29 @@
 
 **Early estimates in USD for a dual-axis node, December 12.** No supplier contacted, purchase authorized or cost ceiling assumed. Use sensitivity ranges until actual board dimensions, part lots, yield, thermal stack, leads, load and brake duty are known.
 
+## Should we build the heavy controller?
+
+**Use the moteus-n1 as the first comparison for wheels and legs.** Keep two ranges of effort in the software. A custom heavy board earns its place if the specific joint needs more sustained output, better coordinated timing, more diagnostic detail or a protection function that an off-the-shelf solution cannot economically deliver. The precision design has to earn its place on the finger test too.
+
+The [mjbots listing](https://mjbots.com/products/moteus-n1) gives $149 each or $139 at 10–99, one motor per unit with a magnetic encoder, 14.6 g, 10–54 V up to 12S, 100 A peak and 9/26 A continuous without/with thermal management. The cooled figure is below the H goal of 30 A. Check current conventions, speed, load duration, ambient, available airflow and mounting before drawing a conclusion. Peak current alone cannot tell us how long a bent knee can hold a load.
+
+The [manufacturer power table](https://mjbots.github.io/moteus/reference/hardware/) matters more than the 2 kW headline for fast motion. At default 20 kHz switching it lists 1,333 W at or below 36 V and 667 W at or above 44 V, including a full 12S pack. The limit applies in either direction. Model the actual voltage through the move. For example, 8 Nm at 100 rad/s requires 800 W mechanically, exceeding 667 W even before losses. At rest mechanical output is zero but the winding still heats. Recheck losses if changing switching rate.
+
+| Comparison in USD | n1 | Custom H |
+|---|---:|---:|
+| Two motors, electronics plus board assembly | 298 | 425–935 |
+| Add local cooling, mounts and short leads | Obtain actual allowance | 75–260 |
+| Two motors with those extras | 298 + extras | 500–1,195 |
+
+Against the optimistic H estimate, a pair of n1s has $202 left for extras before reaching parity. Count any extra CAN adapters, wiring, protection, shared stop system, braking and sensing differences on their respective sides. A magnetic motor encoder does not measure fingertip force. At 48 motors split evenly, 12 P nodes plus 24 n1s cost $7,716–12,516 before n1 extras and shared services, compared with $10,380–23,520 for 12 P and 12 H with local extras. These are scenarios, not guaranteed savings. Neither includes development labor.
+
+### How to decide
+
+1. Replay the same joint profile against the published limits and custom model. Include a loaded pause, acceleration, full-pack braking and loss of communication. Record unknowns explicitly. A missing published limit requires evidence.
+2. Use the [register reference](https://mjbots.github.io/moteus/protocol/registers/) to map position, velocity, gain scales, torque limits and watchdog behavior. Report unsupported features to the host. Recalculate bus load with actual single-motor messages. The [dual-axis example](AIRTIME.md) cannot establish n1 capacity. Check synchronized execution, fault history, independent stop and power-loss support separately.
+3. Only with separate hardware permission, compare both a supported joint and a gripper using independent force readings, repeated warm and cold trials and the same gearing. Determine if the proposed 0.1 N step is distinguishable from noise and friction. A missing result is an open question.
+4. Prefer an existing drive where it passes the required load, controls, protection and cost checks. Keep a custom design only for a specific unmet need or credible installed cost advantage. No purchase or design substitution has been approved.
+
 ## Anchors
 
 The [A BOM](../../board/dual/BOM.md) estimated $305.91/258.50/216.97 for one/ten/100 boards, parts only. The archived one-board table has $65.33 for sixteen switches including braking, $29.47 for fourteen bulk capacitors, $27.90 for six power terminals, $25.53 for the module, $24.15 for four ADCs and $19.29 for six amplifiers. Together $191.67, about 63%. A's [external candidate](../../board/dual/EXTERNAL.md) adds $572.01 per dual board for resistors alone. That is an indication of sensitivity to architecture, not a required price.
