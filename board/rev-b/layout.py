@@ -400,14 +400,18 @@ def power_sections(b,cells,partial=False):
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('--leg',action='store_true')
-    cli.add_argument('--stage',default='place',choices=('place','bridge','leg','legs'))
+    cli.add_argument('--stage',default='place',choices=('place','bridge','leg','legs','power'))
     cli.add_argument('--fill',action='store_true')
     cli.add_argument('--retain',action='store_true')
     args=cli.parse_args()
     b=Layout(W_LEG,H_LEG) if args.leg else Layout()
     cells=place(b,args.leg)
-    if args.stage=='legs':
+    if args.stage in ('legs','power'):
         power_sections(b,cells,args.leg)
+    if args.stage=='power':
+        assert not args.leg
+        import power_copper
+        power_copper.apply(b)
     if args.stage in ('bridge','leg'):
         import copper
         copper.main_planes(b,args.leg)

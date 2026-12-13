@@ -22,7 +22,7 @@ def sink(c):
     p('CMP',13.25,45.5)
     p('CCMP',16.4,41.55,180)
     p('A',5.25,37.5)
-    p('B',5.25,39.5)
+    p('B',5.25,39.5,180)
     p('C',5.25,41.5)
     p('HY',9,50,-90)
     p('PU',10,40,180)
@@ -66,7 +66,7 @@ def primary(c):
     p('BOT',3.4,4)
     p('INJ',7.45,1.35,-90)
     p('RIP',9.05,4)
-    p('CP',6.9,6)
+    p('CP',6.9,6,180)
     p('L',16.6,-5.15)
     p('HF',-5.3,-1.05,90)
     for i in range(4 if main else 3):
@@ -74,9 +74,9 @@ def primary(c):
     for i in range(2):
         p('OUT'+str(i),26.5+3.7*i,-5.15,-90)
     if main:
-        p('D',2.75,-7.1)
+        p('D',1.55,-5.95,90)
         p('ENH',3.4,8,180)
-        p('ENL',6.9,8)
+        p('ENL',3.4,10)
     else:
         p('PG',-2,6.5)
     p('TP',24.2,3.3)
@@ -112,17 +112,17 @@ def window(c):
     p('REF',16,26.5)
     p('ZB',11.75,26.5)
     p('CZ',20.3,26.5)
-    for i,(tag,divs,ok) in enumerate([('LINK','LL LH VL VH','VOK LOK'),
-                                      ('AMPS','SL SH','IOK BOK'),('DC','DL DH FL FH','DCOK')]):
+    for i,(tag,divs,ok) in enumerate([('LINK','LL LH VH VL','VOK LOK'),
+                                      ('AMPS','SH SL','IOK BOK'),('DC','DL DH FH FL','DCOK')]):
         y=4+i*15.6
         p(tag,16,y)
         p('C'+tag,10.85,y-1,-90)
         for j,z in enumerate(divs.split()):
             # Comparator input pairs flank each IC, split HV dividers farthest away.
-            side=1 if j>=2 else -1
+            side=1 if j>=2 or i==1 else -1
             x=16+side*8
             y0=y-3.3+6.7*(j%2)
-            p(z+'0',x+side*3.7,y0,180 if side==1 else 0)
+            p(z+'0',x+side*(3.7 if z.startswith('L') else 0),y0,180 if side==1 else 0)
             if z.startswith('L'):
                 p(z+'1',x,y0,180 if side==1 else 0)
             p(z+'R',x,y0+2,0 if side==1 else 180)
@@ -131,7 +131,7 @@ def window(c):
             p(z,14.25+3.5*j,y-4)
     # Keep the reference between the windows and away from the entry divider.
     for j,k in enumerate(['UP','MID','LOW','IS','IF']):
-        p(k,24,15.7+2*j)
+        p(k,7.1,15.7+2*j,180 if k in ('LOW','IF') else 0)
 
 
 def thermal(c):
@@ -143,9 +143,9 @@ def thermal(c):
         p('C'+k,4,y-1,-90)
         for j,z in enumerate(('AU','AV','AW','BU','BV','BW')[2*i:2*i+2]):
             p('P'+z,6.75+4.5*j,y+4)
-            p('F'+z,6.75+4.5*j,y+6)
+            p('F'+z,6.75+4.5*j,y+6,180)
     for j,z in enumerate('HOTUP HOTDN HI BADUP BADDN LO PU'.split()):
-        p(z,16.2,8+2*j)
+        p(z,16.2,8+2*j,180 if z in ('HOTUP','BADUP') else 0)
 
 
 def power_cells(b):

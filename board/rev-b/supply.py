@@ -33,7 +33,8 @@ def high(b,control):
     b.cap('BST','2n2',bst,sw)
     b.r('TOP','590K' if control else '453K',rail,fb,prec=True)
     b.r('BOT','49K9',fb,G,prec=True)
-    b.r('INJ','536K' if control else '453K',sw,inj,'0805')
+    # Select for 24 V low line, including coupling and tolerances. See buck.py.
+    b.r('INJ','316K',sw,inj,'0805')
     b.cap('RIP','3n3',inj,rail)
     b.cap('CP','56p',inj,fb)
     coil(b,sw,rail)

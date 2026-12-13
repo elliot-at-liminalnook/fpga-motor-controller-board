@@ -16,6 +16,10 @@ Extension of [the original register](../datasheet-log.md) for the B hardware. Th
 - TI AM26LV31E page 3 conflicts with pages 1 and 4 on VCC. This design uses the recommended operating range on page 4, with a 3.3 V supply.
 - [Sipeed and Gowin sources](../dual/pinlog/TangPrimer25K_J1_J2.md) and [comparison](../dual/compare_module.py). Read the module pin tables as data only. Module inputs, outputs, secondary uses and bank domains are unchanged. Baseboard assignments, JTAG protection and the command buffer are new. Run the three source comparisons from the repository root. For the exact assignment see `module-pins.csv` and `connections.csv`.
 
+## Primary power feedback
+
+Use the low-input check in [buck.py](buck.py) for both supplies. [TI LM5013](https://www.ti.com/lit/ds/symlink/lm5013.pdf) SNVSCB3 pp11–12, 20 and [TI LM5164](https://www.ti.com/lit/ds/symlink/lm5164.pdf) SNVSAU4D pp10–11, 19 use the 20 mV design target and the 12 mV low-line minimum. The layout follows the current loop discussion on LM5013 pp23–24. LM5164 came from the original cache, SHA-256 `cce03619fbe13951eea47458cd45e140361637d8fef32ae143b82b16d597e32d`.
+
 ## TI downloads
 
 These are reference documents only. The register includes candidates examined and rejected. See the generated connection log for actual usage. Downloads on 2026-12-13 from TI over HTTPS. Hashes identify the local copies. They are not maker signatures.

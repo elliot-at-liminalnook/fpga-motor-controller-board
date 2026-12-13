@@ -88,3 +88,30 @@ The [spacing rules](spacing.py) use 0.60 mm between traction and low-voltage cir
 
 KiCad can merge touching loose tracks when saving. A trial sampling clock crossing a supply via was able to change the apparent net of the via before the ordinary check. The generator now compares every saved trace and via by identifier against the assigned net, including after the final fill. The [regression set](tests_routing.py) includes both this fault and a pair of loose traces.
 
+
+## Low battery operation changed two resistor values
+
+Both converters now use a 316 kΩ resistor to feed a small signal back to the regulator. The signal tells the chip when to start the next pulse. Too little can cause irregular switching. [TI’s sizing equations](datasheet-log.md#primary-power-feedback) call for at least 12 mV at the lowest input. For the main converter at 24 V, multiplying the 8.61 V step by 2.167 µs and dividing by 536 kΩ × 3.3 nF gives only 10.55 mV.
+
+| Regulator | First value | Lowest modeled feedback before | Lowest after | Highest modeled output after |
+| --- | ---: | ---: | ---: | ---: |
+| Drive and logic | 536 kΩ | 8.01 mV | 13.59 mV | 15.94 V |
+| Automatic braking | 453 kΩ | 10.21 mV | 14.64 mV | 12.49 V |
+
+Run `python3 -B buck.py` here. [The filter calculation](buck.py) solves for the repeatable voltage across both capacitors. It tests 24, 36, 48 and 50.4 V plus a separate 60.3 V stress point. The table excludes stress. The model varies pulse time and 3.3 nF capacitance by ±10%, 56 pF by ±5%, resistance by ±1% and output bias by ±2%. These are study assumptions. The script rejects discrepancies above 5.5% from the hand estimate. The largest was 4.91%.
+
+The extra signal raises the predicted average output slightly. The model assumes a continuous inductor current, a fixed output during each cycle and ideal switching. Check startup, light loads, capacitance under bias, noise on the board and full load before claiming stable operation.
+
+## The two drives and the power bay share the same board
+
+The [power bay](power_copper.py) routes 211 parts. Four soldered leads feed one current sensor. The gate-drive supply and the independent braking supply draw directly from the local link. Two brake switches still need their external loads. Hardware comparators check supply voltage, signed branch current and six temperature sensors. A correct connection alone cannot establish their limits or response time.
+
+```sh
+python3 -B tests_bay.py
+python3 -B supply_trial.py 5
+python3 -B layout.py --stage power --fill
+python3 -B solder.py board
+```
+
+The [standalone check](supply_trial.py) terminates the three status lines that go to the shared controls. KiCad reports no open connection or design-rule violation in that fixture. The integrated power stage leaves these three and 72 motor signals for the controller. The [hole check](solder.py) also checks vias on the same net as the pad. It requires a nominal 0.15 mm from each via hole to an exposed surface-mount land, including a 0.025 mm opening allowance. Confirm actual registration with the board process.
+
