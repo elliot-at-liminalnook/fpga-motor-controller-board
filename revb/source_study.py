@@ -12,18 +12,19 @@ def cases():
             for m,h in [('trap',.2),('trap',.1),('gear',.1)]:
                 yield c,g,a,n,k,m,h
 
-def preload(text,amps,step):
-    # Start unloaded. Ramp the load for 500 ns, then wait another 2.5 us
+def preload(text,amps,step,settle=3000):
+    # Start unloaded. Ramp the load for 500 ns, then wait at least 2.5 us
     # before the original record. Exclude startup from all energy integrals.
+    check(settle in (3000,4000),'settling window')
     text='\n'.join(x for x in text.splitlines() if not x.startswith('.ic '))+'\n'
     return (text.replace(f'Iload ph 0 {amps}',f'Iload ph 0 PWL(0 0 500n {amps})')
-            .replace(' 10n 4n 4n ', ' 3010n 4n 4n ')
-            .replace(f'.tran {step}n 3.5u 0 ', f'.tran {step}n 6.5u 3u '))
+            .replace(' 10n 4n 4n ', f' {settle+10}n 4n 4n ')
+            .replace(f'.tran {step}n 3.5u 0 ', f'.tran {step}n {3.5+settle/1000}u {settle//1000}u '))
 
 def reverse_kelvin():
     return (v for v in cases() if v[2]<0 and v[4]=='kelvin')
 
-def run(path,scale=1,nodeset=False,ramp=False,reverse=False):
+def run(path,scale=1,nodeset=False,ramp=False,reverse=False,settle=3000):
     keys=('geometry gate amps nH return method step driven_V opposite_V off_V off_min_V idle_A '
           'gate_end_V gate_max_V gate_min_V heat_uJ damp_uJ flux charge bounce_V source_flux error').split()
     with open(path,'w') as f:
@@ -36,7 +37,7 @@ def run(path,scale=1,nodeset=False,ramp=False,reverse=False):
                 # Let the DC solution settle without forcing the initial gate
                 # voltage. Never waive the existing gate and current tests.
                 if nodeset and n:text=text.replace('.ic v(gh)','.nodeset v(gh)')
-                if ramp:text=preload(text,a,h)
+                if ramp:text=preload(text,a,h,settle)
                 x.update(measure(text,c,a,60.3,12,source_nh=n))
                 if not n:x.update(bounce_V=0,source_flux=0)
             except (RuntimeError,AssertionError,ValueError,subprocess.TimeoutExpired) as e:
@@ -90,4 +91,5 @@ def compare(*paths):
 
 if __name__=='__main__':
     if sys.argv[1]=='--compare':compare(*sys.argv[2:])
-    else:run(sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else 1,'--nodeset' in sys.argv,'--ramp' in sys.argv,'--reverse-kelvin' in sys.argv)
+    else:run(sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else 1,'--nodeset' in sys.argv,'--ramp' in sys.argv,'--reverse-kelvin' in sys.argv,
+             4000 if '--long' in sys.argv else 3000)

@@ -4,6 +4,8 @@
 
 [Generate the KiCad schematic](coupon.py) with `python3 -B revb/coupon.py`. The output is under board/rev-b/out/coupon. Open leg.pdf or leg.kicad_sch. J1 represents ten logical boundaries with no physical connector selection. The circuit is incomplete. Do not build, program or energize.
 
+[Return-path sensitivity](RETURNS.md) found overvoltage demand even with an ideal Kelvin connection. The drawing does not specify or verify a source inductance budget. The [held-clear test](RECOVERY.md#independent-latch-and-a-stuck-clear-input) also rules out treating a level-sensitive reset as a qualified restart. These remain release blockers.
+
 ## Net and pin register
 
 [TI UCC21520DW SLUSCJ9F p.4](https://www.ti.com/lit/ds/symlink/ucc21520.pdf#page=4) defines every U1 pin. [Infineon IPB029N15NM6 p.1](https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipb029n15nm6-datasheet-en.pdf#page=1) defines both switch assignments including the drain tab. The design decisions below specify where those pins go. All passive values and external nets are provisional engineering choices. No populated layout exists.

@@ -3,7 +3,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 import csv,json
 from cases import ROOT,check
-import transfer,source_study
+import transfer,source_study,source_trip,manual_veto
 import gate_corners,shutdown,fault_loop,fast_trip,sense_budget,motor,startup,range_check,ripple,wide
 
 E=ROOT/'evidence'
@@ -26,6 +26,23 @@ def run():
     compare('startup.csv',startup.sweep)
     compare("transfer.csv",transfer.sweep)
     compare('source-all.csv',source_study.compare,E/'source.csv',E/'source-dc.csv',E/'source-ramp.csv')
+    compare('source-checked.csv',source_study.compare,
+            *(E/f'source{k}.csv' for k in ('','-dc','-ramp','-reverse2','-reverse5')))
+    compare('source-trip-paired.csv',source_trip.compare,E/'source-trip.csv',E/'source-trip2.csv')
+    fault_rows=rows('source-trip-paired.csv')
+    check([sum(r['status']==x for r in fault_rows) for x in ('consistent','missing','disagreement')]
+          ==[30,10,2],'fault returns')
+    check(max(float(r['fault_V']) for r in fault_rows if r['status']=='consistent')>246,
+          'overvoltage counterexample')
+    for r,vector in zip(rows('manual-veto.csv'),manual_veto.combinations(),strict=True):
+        case,path,rc=vector
+        check((r['case'],r['broken'],int(r['qualify_ns']))==vector,'reset vector')
+        manual_veto.verify(case,rc,r['outcome'])
+        if r['outcome'] in ('missed','startup_enabled') or case=='startup_high':
+            check(not r['coarse_ns'] and not r['refined_ns'],'missing trip classification')
+        else:
+            a,b=float(r['coarse_ns']),float(r['refined_ns'])
+            check(abs(a-b)<1 and 10<b<12,'trip RC check')
     paths=rows('source-all.csv')
     check(sum(r['status']=='consistent' for r in paths)==55,'initial return coverage')
     shared=[r for r in paths if r['nH']=='5' and r['return']=='shared']

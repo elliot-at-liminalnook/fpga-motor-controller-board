@@ -292,3 +292,11 @@ The two fast pull-down groups and one late-detector group that lacked solver cov
 | [Late detector](evidence/sense-combined.csv), 4 µH, 10 Ω | 71.70 A | 91.42 V |
 
 All 48 groups in each updated table passed the numerical screen. The [updated sensing table](evidence/range-complete.csv) covers all 48 late-detector groups. The extra case changes none of the overrange counts. Retain the original electrical holds. These numerical results still use an ideal source return, omit diode recovery and provide no evidence of hardware survival.
+
+## Independent latch and a stuck clear input
+
+**A held clear could turn the original latch back on.** The earlier analog test supplied a single clean pulse. [Fault injection](manual_veto.py) held clear high at power-up, across a trip, from inside the fault and coincident with recovery. It also applied a 5 ns low bounce after recovery. The original level-sensitive input enabled on startup in three cases and restarted in twelve. These are latch outputs. The downstream command and arm checks are separate.
+
+The candidate adds local memory on each path. The memory charges only with its own healthy input and clear low, discharges while clear is high and discharges faster during a trip. This limits how long a clear can set the latch. In [132 comparisons](evidence/manual-veto.csv), 30, 40 and 60 ns memory time constants prevented all tested unintended resets. They accepted nine intentionally fresh clears. Intact logic and either output stuck permissive were tested at 0.5 and 0.25 ns steps.
+
+Both versions **missed the short pulses** with 2 and 5 ns plateaus. Both latched trips with 12 and 25 ns plateaus. A 15 ns RC crossing half scale takes about 10.4 ns after detection. The simulated event adds 1 ns rise and fall times. There is no physical minimum pulse guarantee. The trial assumes an ideal comparator, normalized logic, no input noise and a functioning supply. A low interval longer than the memory window can still look like a fresh command. Mechanical debounce, startup contact proof, arm separation, stuck output diagnostics and actual trip timing remain mandatory. This candidate is separate from the earlier switching decks and the schematic.

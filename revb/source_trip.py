@@ -13,18 +13,24 @@ def grid():
             for m,h in [('trap',.2),('trap',.1),('gear',.1)]:
                 yield gate,sign,nh,k,m,h
 
-def run(path,scale=1):
+def partial():
+    # Compare a tap on the power path with both inductors modeled explicitly.
+    for gate,sign,nh,shared in product((4.7,10,15),(1,-1),(2,5),(.25,.5,1,1.5)):
+        for m,h in [('trap',.2),('trap',.1),('gear',.1)]:
+            yield gate,sign,nh,shared,m,h
+
+def run(path,scale=1,split=False,settle=3000):
     keys=('sink sign nH return method step driven_V opposite_V off_V off_min_V idle_A gate_end_V '
           'gate_max_V gate_min_V heat_uJ damp_uJ flux charge bounce_V source_flux veto_ns stop_ns '
           'peak_A channel_A fault_V initial_A_us branch_flux tail_A fault_uJ error').split()
     with open(path,'w') as f:
         w=csv.DictWriter(f,fieldnames=keys,lineterminator='\n')
         w.writeheader()
-        for g,s,n,k,m,h in grid():
+        for g,s,n,k,m,h in (partial() if split else grid()):
             x=dict(zip(keys[:6],(g,s,n,k,m,h),strict=True))
             try:
-                x.update(one(CONFIGS[3],10,s,.5,'active',60.3,m,h,scale=scale,sink=g,
-                             detector=inputs('active'),source_nh=n,kelvin=k=='kelvin',ramp_start=True))
+                x.update(one(CONFIGS[3],max(10,g),s,.5,'active',60.3,m,h,scale=scale,sink=g,
+                             detector=inputs('active'),source_nh=n,kelvin=k=='kelvin',ramp_start=True,common=k if split else 0,settle=settle))
                 if not n:x.update(bounce_V=0,source_flux=0)
             except (RuntimeError,AssertionError,ValueError,subprocess.TimeoutExpired) as exc:
                 x['error']=type(exc).__name__
@@ -32,7 +38,7 @@ def run(path,scale=1):
             w.writerow(x)
             f.flush()
 
-def compare(*paths):
+def compare(*paths,split=False):
     groups=defaultdict(list)
     with (ROOT/'evidence'/'sense.csv').open() as f:
         original=[r for r in csv.DictReader(f) if r['geometry']=='mount' and r['route']=='active'
@@ -40,7 +46,7 @@ def compare(*paths):
     check(len(original)==12,'original nominal cases')
     for path in paths:
         with open(path) as f:
-            for r,case in zip(csv.DictReader(f),grid(),strict=True):
+            for r,case in zip(csv.DictReader(f),partial() if split else grid(),strict=True):
                 meta=tuple(r.values())[:6]
                 check(meta==tuple(map(str,case)),'fault case identity')
                 groups[meta[:4]].append(r)
@@ -67,5 +73,8 @@ def compare(*paths):
                     max(values('off_V')),min(values('off_min_V')),
                     *(max(values(k)) for k in 'peak_A channel_A idle_A stop_ns fault_uJ bounce_V'.split()),err])
 if __name__=='__main__':
-    if sys.argv[1]=='--compare':compare(*sys.argv[2:])
+    if sys.argv[1]=='--long':run(sys.argv[2],settle=4000,split='--split' in sys.argv)
+    elif sys.argv[1]=='--split':run(sys.argv[2],int(sys.argv[3]) if len(sys.argv)>3 else 1,True)
+    elif sys.argv[1]=='--split-compare':compare(*sys.argv[2:],split=True)
+    elif sys.argv[1]=='--compare':compare(*sys.argv[2:])
     else:run(sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else 1)

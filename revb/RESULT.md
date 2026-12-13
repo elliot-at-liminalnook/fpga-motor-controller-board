@@ -6,6 +6,8 @@
 
 The owner authorized implementation on December 12. The architecture was frozen at 3965f40 and the first implementation candidate at 9c5704b. Revision 59c5ca1 adds the hardware event recorder. [Rebuild instructions](README.md) and [assumptions](profiles.json) accompany the results. All numbers below come from calculations, simulation or design-tool reports. The only physical specifications used are published component and product data.
 
+**Switching blocker.** [Gate return study](RETURNS.md) shows that separating the driver return can suppress unintended turn-on while making drain stress worse. In one fast shutdown case the unclamped numerical model demanded about 246 V across a 150 V device. This indicates missing voltage containment. The model omits breakdown and cannot predict physical voltage or survival.
+
 ## Build or buy
 
 The [comparison](../docs/rev-b/COST.md#should-we-build-the-heavy-controller) makes an existing drive a serious alternative. For a wheel or limb that fits the manufacturer's sustained current, pack voltage and actual duty, the moteus-n1 is the first option to evaluate. Two cost $298 before extras. Our custom heavy pair is estimated at $500–1,195 including local cooling, assembly and short cables. Test the cost of the missing items on both sides before claiming savings.

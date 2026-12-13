@@ -31,3 +31,26 @@ python3 -B revb/source_study.py --compare "$d/source.csv" "$d/source-dc.csv" "$d
 python3 -B revb/source_trip.py "$d/source-trip.csv"
 python3 -B revb/source_trip.py --compare "$d/source-trip.csv"
 ```
+
+## Fault shutdown exceeded the voltage rating
+
+**Keep release blocked.** In the reverse 0.5 µH branch fault with 5 nH per source and an ideal Kelvin return, every tested sink choice exceeded the 150 V switch rating. The fastest option reduced peak branch current by about 6.5 A compared with the slowest but increased drain stress by about 87 V. The model omits avalanche breakdown. The numbers beyond 150 V express voltage demand without breakdown. They cannot predict actual terminal voltage, absorbed energy or survival.
+
+| Added sink resistance | Peak drain demand | Peak sensed current | Time from fault until channel transfer |
+|---|---|---|---|
+| 2.2 Ω | 246.26 V | 88.39 A | 259 ns |
+| 4.7 Ω | 209.73 V | 90.48 A | 286 ns |
+| 10 Ω | 159.52 V | 94.90 A | 338 ns |
+
+This is a fault case at 60.3 V, outside normal pack operation. It tests containment. It does not establish a lower normal operating limit. At 10 Ω with only 2 nH added per source the reverse Kelvin result fell to 125.59 V. That is a reason to control the entire power loop, along with the fraction shared by the driver. A three-terminal device cannot provide an ideal return from inside the package.
+
+[First combined comparison](evidence/source-trip-paired.csv) uses [1 nF](evidence/source-trip.csv) and [2 nF](evidence/source-trip2.csv) charge units. Thirty of 42 groups agreed. Ten lacked coverage. Two 2.2 Ω shared, 5 nH groups failed the 0.2 V spread check by about 0.08 V. Those two remain rejected. Separately, ordinary reverse Kelvin trials at [2 nF](evidence/source-reverse2.csv) and [5 nF](evidence/source-reverse5.csv) left the [original missing group](evidence/source-checked.csv) unresolved.
+
+```sh
+for q in 2 5; do
+  python3 -B revb/source_study.py "$d/source-reverse$q.csv" "$q" --ramp --reverse-kelvin
+done
+python3 -B revb/source_study.py --compare "$d/source.csv" "$d/source-dc.csv" "$d/source-ramp.csv" "$d/source-reverse2.csv" "$d/source-reverse5.csv"
+python3 -B revb/source_trip.py "$d/source-trip2.csv" 2
+python3 -B revb/source_trip.py --compare "$d/source-trip.csv" "$d/source-trip2.csv"
+```

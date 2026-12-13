@@ -23,20 +23,20 @@ def normalized(net,scale=1):
     check(n==4,'charge elements')
     return '\n'.join(out)
 
-def source_paths(net,nh,kelvin):
+def source_paths(net,nh,kelvin,common=0):
     """Add one power inductance per source. The Kelvin reference is idealized."""
-    check(nh>0,'positive source inductance')
+    check(nh>0 and (not common or (not kelvin and 0<common<nh)),'source split')
     out=[]
     for line in net.splitlines():
         label=line.split()[0]
         for k,pin,i in [('h','ph','1'),('l','0','2')]:
             src='s'+k
-            if label in ('Cgs'+k,'B'+k,'D'+k,'Cds'+i) or (kelvin and
-                        label in ('Vcmd'+k,'Rbleed'+k,'Rcl'+k)):
+            driver=label in ('Vcmd'+k,'Rbleed'+k,'Rcl'+k)
+            if label in ('Cgs'+k,'B'+k,'D'+k,'Cds'+i) or ((kelvin or common) and driver):
                 parts=line.split(' ',3)
                 j=1 if label=='D'+k else 2
                 check(parts[j]==pin,label)
-                parts[j]=src
+                parts[j]='tap'+k if common and driver else src
                 if label=='B'+k:
                     parts[3]=parts[3].replace(f'v(g{k},{pin})',f'v(g{k},{src})')
                 if label=='Cds'+i:
@@ -45,10 +45,14 @@ def source_paths(net,nh,kelvin):
                     parts[3]=parts[3].replace(old,new)
                 line=' '.join(parts)
         out.append(line)
+    if common:
+        for k,pin in [('h','ph'),('l','0')]:
+            out.extend([f'Ls{k} s{k} tap{k} {common}n',f'Lt{k} tap{k} {pin} {nh-common}n'])
+        return '\n'.join(out)
     return '\n'.join(out+[f'Lsh sh ph {nh}n',f'Lsl sl 0 {nh}n'])
 
 def deck(config,amps,bus,gate,clamp,step,method,bias=12,scale=1,pull=2,clamp_nH=1,
-         source_nh=0,kelvin=False):
+         source_nh=0,kelvin=False,common=0):
     _,(_,r,l),device,(cap,rs,ls)=config
     _,_,m=list(models())[device]
     # Vectors are relative to each switch's own source. Outputs aligned to driven device.
@@ -77,9 +81,10 @@ def deck(config,amps,bus,gate,clamp,step,method,bias=12,scale=1,pull=2,clamp_nH=
     net='\n'.join(lines).replace('link','d1')
     net=alternate(net,.75 if device==3 else 1,30).replace('ghi','gh').replace('gli','gl')
     if source_nh:
-        net=source_paths(net,source_nh,kelvin)
+        net=source_paths(net,source_nh,kelvin,common)
         v[:4]=['v(d1,sh)','v(ph,sl)','v(gh,sh)','v(gl,sl)']
         v.extend(['v(sh,ph)','v(sl)','i(Lsh)','i(Lsl)'])
+        if common:v.extend(['v(taph,ph)','v(tapl)','i(Lth)','i(Ltl)'])
     vectors=' '.join(v+['i(Lloop)']+(['i(Llocal)','v(z)'] if cap else [])).replace('link','d1')
     return (normalized(net,scale) if scale else net)+'\n'+f'''.options method={method} maxord=2 itl4=200 abstol=1n
 {"" if high else f".ic v(gh)={bus-amps*r*.001+drop}"}
@@ -104,11 +109,12 @@ def transient(text):
         if p.returncode or 'aborted' in p.stderr.lower() or not Path(td,'data').exists():
             raise RuntimeError(p.stderr[:240])
         return np.loadtxt(Path(td,'data'))
-def measure(text,config,amps,bus,bias,observe=None,aux=0,source_nh=0):
+def measure(text,config,amps,bus,bias,observe=None,aux=0,source_nh=0,common=0):
     values=transient(text)
     t,h,l,gh,gl,ih,il,*tails=values.T
     vh=vl=0
     if source_nh:vh,vl,ish,isl,*tails=tails
+    if common:vth,vtl,ith,itl,*tails=tails
     i,*extra=tails
     diagnostics=extra[-aux:] if aux else []
     if aux:extra=extra[:-aux]
@@ -131,6 +137,11 @@ def measure(text,config,amps,bus,bias,observe=None,aux=0,source_nh=0):
     if source_nh:
         result.update(bounce_V=max(max(abs(vh)),max(abs(vl))),
                       source_flux=max(error(vh,source_nh*1e-9*ish),error(vl,source_nh*1e-9*isl)))
+    if common:
+        outer=(source_nh-common)*1e-9
+        inner=common*1e-9
+        result.update(source_flux=max(error(vh-vth,inner*ish),error(vl-vtl,inner*isl),
+                                      error(vth,outer*ith),error(vtl,outer*itl)))
     if observe:result.update(observe(t,h,l,gh,gl,ih,il,*diagnostics))
     return result
 
