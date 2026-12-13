@@ -2,6 +2,8 @@
 
 **Revision B is an architecture proposal. Revision A is routed and on engineering hold.** No hardware has been qualified.
 
+New to motor control? [Start with a cup and a robot hand](docs/rev-b/GUIDE.md).
+
 Start with [status](STATUS.md) or the [interactive design comparison](docs/rev-b/review.html) opened locally. The goal is precise interaction from delicate grasps to strong actuation. Review the [five owner choices](DECISIONS.md#owner-review) before implementing the design.
 
 | Need | Read |
@@ -10,6 +12,8 @@ Start with [status](STATUS.md) or the [interactive design comparison](docs/rev-b
 | Design | [Architecture](ARCHITECTURE.md) · [Torque](docs/rev-b/TORQUE.md) · [Power](docs/rev-b/POWER.md) · [Network and recording](docs/rev-b/NETWORK.md) · [Cost](docs/rev-b/COST.md) |
 | Evidence | [A audit](docs/rev-b/AUDIT.md) · [A reproduction](docs/rev-b/BASELINE.md) · [Verification](VERIFICATION.md) |
 | Next work | [Roadmap](ROADMAP.md) · [72-hour proposal](REV-B-PLAN.md) · [Agent guidance](AGENTS.md) |
+
+Run `python3 -B docs/rev-b/reader.py` to build the local reading copy. Open `board/rev-b/out/Handbook.html` for the guide and `Compare.html` beside it for the interactive examples.
 
 Run `python3 -B docs/rev-b/check.py` for planning checks. The existing `make check` tests A and historical projects and has [known failures](board/dual/REGRESSION.md).
 

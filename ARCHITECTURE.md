@@ -1,26 +1,58 @@
 # Proposed Revision B architecture
 
-**Choose a family with one actuator contract.** Start with dual-axis precision (P) and dual-axis high-power (H). Share logic, signal definitions, calibration format, protocol and simulation fixtures. Differentiate the shunts, feedback gain, power switches, passives, gate timing, input range, cooling and harness. Initially develop one H bridge and one P acquisition path against models. No hardware has been committed.
+## What I recommend
+
+Build two kinds of board that understand the same commands. Each controls two motors.
+
+- **Precision (P)** for fingers and small mechanisms. It can measure smaller changes in motor current. That helps it make smaller changes in effort.
+- **Heavy (H)** for wheels, legs and stronger arms. Its power electronics and cooling can handle larger currents by design. The goal is 30 A continuously and 60 A briefly per motor. Neither rating has been proven.
+- **Wait on a third board** for medium-sized arms until we know which arms genuinely need it.
+
+The first proposed engineering step is to simulate how the heavy board switches power and how the precision board measures current. No B hardware has been built. [Explore the examples](docs/rev-b/review.html) or [compare the choices](DECISIONS.md#owner-review).
+
+## Who does what?
+
+Imagine picking up an egg. The robot computer decides where the hand should go, which fingers should move together and how gently to grip. Each board handles the small, fast adjustments. With a fingertip force sensor the board can measure contact. Without it the board can only estimate how hard the finger is squeezing. A sticky gear can fool that estimate.
 
 ```text
-Robot computer                         Independent stop and power supervisor
-planning • balance • force allocation   pack sensing • grants • isolation • dump
-             │ scheduled intent                         │
-      timestamped switched fabric                  protected DC tree
-        ┌────┴─────────────┐                       │         │
-  P node · two axes    H node · two axes ◄─────────┘         │
-        ▲                  ▲                                  │
-        └──────────────────┴── separate stop / supply veto ───┘
-       12–24 nodes in a 24–48 motor robot, grouped by failure domain
+Robot computer                “Close these fingers together at this time.”
+       ↓
+Motor controller board        “How much should each motor pull right now?”
+       ↓                                  ↑
+Two motors → gears → fingers   ← readings from the motors and fingertips
+
+Battery manager → limits what each board can draw or send back
+Independent stop circuit → can shut off motor drive even if software freezes
+Mechanical brake → can support a loaded joint after power disappears
 ```
 
-### Boundaries
+A **node** means one board on the robot's network. An **axis** means one motor the board controls. So a robot with 48 motors could use 24 boards if each has both motors connected. A joint is the moving part, like a knee. Some mechanisms use more than one motor per joint.
 
-- The central computer owns coordinated trajectory planning, balance and gait, multi-contact force allocation, collision reasoning, dynamics and operator tools. It supplies scheduled intent, never raw gate patterns. Shared infrastructure arbitrates power independently of planner enthusiasm.
-- Each node owns current control, commutation, local impedance, limits, short trajectory segments, sensor health, contact response and loss-of-link behavior. The fast path cannot wait for host feedback. Each axis has its own watchdog state, calibration and command queue. A shared rail or stop fault disables both. Do not place two indispensable support axes in the same failure domain without independent support.
-- The hardware veto acts without a processor or clock. The FPGA can withdraw permission, never override a missing one. The independent mechanical support is outside the powered torque loop. [Fault priorities](docs/rev-b/POWER.md) govern local and shared failures.
+### What a board does on its own
 
-## Hardware and acquisition
+1. **Tracks the next piece of motion.** The computer sends a few points along a planned path, called a trajectory. Each point has a time. The board keeps upcoming commands in a short waiting list, the command queue, and fills in the motion between points.
+2. **Controls how hard the motor pulls.** Current control measures the electricity flowing through the motor coils and adjusts it to produce the requested turning effort, called torque. Commutation means timing the current in each coil so the magnetic pull points the right way as the motor turns.
+3. **Decides how much to give when pushed.** This is local impedance control. Picture a spring and a shock absorber. Stiffness sets how strongly the joint pushes back when moved away from its target. Damping sets how strongly it resists moving faster or slower than requested. A finger can yield when it touches something. A knee might need to resist much more strongly.
+4. **Checks the readings.** Each motor has its own calibration, a set of corrections for its sensors and mechanics. The board checks for old, impossible or conflicting readings. For example, the motor might turn while a jammed joint stays put. It also limits current, speed and temperature.
+5. **Handles missing messages.** Each motor has a watchdog timer. A fresh valid motion command renews it. If the timer expires, the board follows that motor's agreed response. A wheel might brake. A stationary arm might keep holding while power, position readings and available torque remain adequate. Losing the computer connection is different from losing motor power.
+
+The proposed board checks current every **50 millionths of a second** and adjusts how the joint responds to a push every **half millisecond**. The main computer might send a new target once a millisecond. Waiting for the computer on every adjustment would make the motor depend on network timing. These are engineering targets. The robot takes longer to physically stop.
+
+### What if a board dies?
+
+A **rail** is a power supply shared by parts of the circuit. If that supply fails, both motors on the board can lose drive together. Engineers call everything one fault can disable a **failure domain**. Imagine both knees on the same board. One failed supply could take out both knees.
+
+Put essential supports on separate boards where practical. Two boards can still share a battery or stop line, so that alone cannot prevent a fall. A loaded joint needs independent support, such as a spring-applied brake or counterbalance, that works when the motor cannot.
+
+A separate electrical stop circuit can block both motors even if the control chip freezes. Clearing the fault does not restart the motors. The operator must reset the fault and send a fresh command. [Fault priorities](docs/rev-b/POWER.md#fault-priority) explain what takes precedence.
+
+## Engineering detail
+
+The rest of this page is for checking the design. [Plain-language guide](docs/rev-b/GUIDE.md) explains the terms. Both boards share control logic, units, calibration format, messages and tests. The current sensors, power switches, cooling, connectors and operating limits can differ. The central computer coordinates balance, walking, contact forces and collision avoidance. Local boards enforce their own limits and the battery manager's limits even when a requested motion exceeds them.
+
+## How the board reads its sensors
+
+Three small resistors called shunts let the board measure the currents in a motor’s three sets of coils. An analog-to-digital converter (ADC) turns the voltages into numbers. A separate fast circuit can shut down the power switches if current gets dangerous before the next reading. An encoder measures rotation. One encoder watches the motor and a second watches the joint after the gearbox.
 
 ```text
 branch fuse + isolator → signed input sensor → local link → bridges A/B → motors
@@ -57,6 +89,8 @@ bridge heat → insulated spreader → chassis or replaceable sink → ambient
 
 ## Fast and slow control
 
+The computer can say where to go, how fast to move, how much to give when pushed and how much steady turning effort to apply. For example, an arm can apply enough effort to balance its own weight while still letting someone move it gently. The steady effort is called feedforward because the board applies it before waiting for an error.
+
 ```text
 scheduled segment → bounded interpolator → position / velocity / impedance
        │                                           ↓ joint torque target
@@ -74,6 +108,8 @@ In joint coordinates, command τ = τff + K(qref−q) + D(ωref−ω), with inde
 Store timestamped knots. Use position and velocity Hermite segments with explicit extrema checks for velocity and acceleration, bounded linear interpolation of torque and gains, and reject infeasible segments. Do not extrapolate past validity. Replan from the measured state after interruption. Host loss, clock loss, encoder loss and emergency stop are different events.
 
 ## Compute budget
+
+An FPGA is a chip whose internal circuits we can configure. We can give motor timing its own circuitry so transferring a recording never makes the motor wait. A lookup table (LUT) is one small building block of that chip. The old chip fits A. The extra functions in B may require a larger one.
 
 ```text
 ADC / encoder domains → timestamp + handshake → fixed-cycle control per axis → PWM timer
@@ -94,6 +130,6 @@ Use synchronizers for levels, pulse capture for brief events, dual-clock queues 
 | Motor MCU | [STM32G474 data sheet p. 1](https://www.st.com/resource/en/datasheet/stm32g474re.pdf) 170 MHz and high-resolution timers. About 8,500 core cycles per 50 µs for both axes before overhead. | Potential low-cost P if measured worst-case interrupt, DMA and feedback jitter satisfy the same tests. Integrated ADC resolution alone cannot settle this choice. No MCU dependency. |
 | Split control FPGA and service processor | Separate slow work from deadlines at the cost of firmware, boot sequencing and another fault boundary. | Defer. First isolate with queues and a transport module. |
 
-**Planning allowance, not synthesis.** Starting from A, reserve 2–4k LUTs for added feedback and impedance, 1–3k for timing, identity and limits, 2–4k for recording and 3–8k for transport and synchronization. Total 25.15–36.15k before mapping differences. Allow 12–24 multipliers and 256–768 Kbit working memory including local trace. The top estimate exceeds 80% of 44k. Compare 85 class or move noncritical transport first. Never remove a safety check to fit. Estimate 38 A signals + 8 acquisition + 10 second-encoder/absolute + 8 auxiliary + 14 network + 8 memory + 4 reserved ≈90 I/O before reassignment. Validate pin banks, clock pins, connector escape, voltages and spare allocation. Module header counts and die I/O differ. Check the [early four-axis study](board/appendage/architecture.md) before increasing density.
+**Planning allowance, not synthesis.** Starting from A, reserve 2–4k LUTs for added feedback and impedance, 1–3k for timing, identity and limits, 2–4k for recording and 3–8k for transport and synchronization. Total 25.15–36.15k before mapping differences. Allow 12–24 multipliers and 256–768 Kbit working memory including local trace. The top estimate exceeds 80% of 44k. Compare 85 class or move noncritical transport first. Never remove a safety check to fit. Estimate 38 existing Rev A signals + 8 acquisition + 10 second-encoder/absolute + 8 auxiliary + 14 network + 8 memory + 4 reserved ≈90 I/O before reassignment. Validate pin banks, clock pins, connector escape, voltages and spare allocation. Module header counts and die I/O differ. Check the [early four-axis study](board/appendage/architecture.md) before increasing density.
 
 See [power and protection](docs/rev-b/POWER.md), [communications and recording](docs/rev-b/NETWORK.md), [manufacturing](docs/rev-b/COST.md) and [verification](VERIFICATION.md).

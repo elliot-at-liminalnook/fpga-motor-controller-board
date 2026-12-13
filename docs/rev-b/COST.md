@@ -15,7 +15,7 @@ Indexed US single-unit price examples, subject to availability and exact grades.
 | [INA241A3 Q1 price proxy](https://www.digikey.com/en/products/detail/texas-instruments/INA241A3QDDFRQ1/18724273) | $4.62 | Six cost $27.72. Verify exact grade against [sensing study](TORQUE.md) before approving a substitution. |
 | [LAN9252](https://www.digikey.com/en/products/detail/microchip-technology/LAN9252-ML/5252338) | $9.59 | One interface controller only. Add magnetics, ports, memory, timing and integration. |
 
-Changing converters alone adds $64.48/node or $1,547.52 at 48 motors. Budget the 16-bit path as the P reference. First test H with 14-bit parallel channels and independent calibration. Downselect P to 14 bits only if actual unfiltered linearity, switching and interaction pass. A $20 reduction in CPU or FPGA cost is a poor trade for a missed protection deadline.
+Changing converters alone adds $64.48/node or $1,547.52 at 48 motors. Budget the 16-bit path as the P reference. Model both boards first with the 16-bit reference. H at 14 bits is a cost challenge that currently misses the [one-point trim screen](PRECISION.md). Budget another $64.48 per H pair plus differential drivers if it fails. Downselect P to 14 bits only if actual unfiltered linearity, switching and interaction pass. A $20 reduction in CPU or FPGA cost is a poor trade for a missed protection deadline.
 
 ## Small-run planning model
 

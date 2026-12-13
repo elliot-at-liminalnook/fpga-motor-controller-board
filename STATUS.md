@@ -2,7 +2,7 @@
 
 **Revision B is a proposal awaiting owner review. Revision A remains on engineering hold.** No physical performance, protection, manufacturing yield or human-contact safety has been established. No purchases, fabrication, programming or powered work.
 
-[Explore the design](docs/rev-b/review.html) locally. Change the grip, joint count, recording depth or current to compare the tradeoffs.
+[Read the plain-language guide](docs/rev-b/GUIDE.md) or [explore the design](docs/rev-b/review.html) locally. Change the grip, joint count, recording depth or current to compare the tradeoffs.
 
 ## Read in five minutes
 

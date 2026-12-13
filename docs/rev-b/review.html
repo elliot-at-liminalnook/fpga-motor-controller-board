@@ -11,7 +11,7 @@
 <header><div><div class="tag">Robotics &nbsp; / &nbsp; Revision B &nbsp; / &nbsp; Owner review</div>
 <h1>One control interface.<br>Two ranges of effort.</h1>
 <p>A small drive for fine contact and a heavy drive for loaded motion. Both speak the same language, run local loops and record what happened.</p>
-<nav><a href="#grip">Grip precision</a><a href="#scale">Robot scale</a><a href="#heat">Heat</a><a href="#review">Decisions</a></nav></div></header>
+<nav><a href="GUIDE.md">Terms explained</a><a href="#grip">Grip precision</a><a href="#scale">Robot scale</a><a href="#heat">Heat</a><a href="#review">Decisions</a></nav></div></header>
 <main><section><div class="tag">Proposed family · two motors per node</div>
 <div class="cards"><article class="precision"><small>Precision · P</small><strong>±8 A sensing</strong><p>Hands and small mechanisms. Study 2 A steady and 5 A burst. Use direct contact sensing when force matters.</p></article>
 <article class="heavy"><small>Heavy · H</small><strong>±80 A sensing</strong><p>Legs, wheels and arms. Target 30 A continuous and 60 A peak per motor. Duration and cooling remain open.</p></article>
@@ -31,7 +31,7 @@
 <div class="cards" aria-live="polite"><div>Required current change<output class="metric" id="step"></output></div><div>Current error budget<output class="metric" id="budget"></output></div><div>Force hidden by friction<output class="metric" id="friction"></output></div></div>
 <h3 style="margin-top:28px">Estimated white noise in 10 kHz</h3>
 <p>Shorter bars mean less noise. The dashed mark is your current error budget. Code size and untrimmed amplifier offset are separate errors.</p>
-<div id="bars"></div><div class="note" id="verdict" aria-live="polite"></div>
+<div id="bars"></div><div class="note" id="verdict" aria-live="polite"></div><p>With one-point calibration and a 60 K temperature change, the 16-bit precision example still has 3.24 mA of potential absolute error before mechanical effects. <a href="PRECISION.md">Compare calibration sensitivity</a>.</p>
 </div><p style="margin-top:12px"><a href="TORQUE.md">Assumptions, actual filter delays and mechanical tests</a></p></section>
 <section><div class="tag">02 · Independent paths</div><h2>What happens if the host goes away?</h2>
 <div class="panel">

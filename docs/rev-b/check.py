@@ -92,7 +92,7 @@ def run():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--archive',type=Path)
     args=parser.parse_args()
-    for program,expected in [('screen','RESULTS.md'),('robustness','CORNERS.md'),('wire',None)]:
+    for program,expected in [('screen','RESULTS.md'),('robustness','CORNERS.md'),('precision','PRECISION.md'),('bus_load','AIRTIME.md'),('wire',None)]:
         output=subprocess.check_output([sys.executable,'-B',str(HERE/(program+'.py'))],text=True)
         require(output==((HERE/expected).read_text() if expected else FRAME+'\n'),program)
         print('PASS', program)

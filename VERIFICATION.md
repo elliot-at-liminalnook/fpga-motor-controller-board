@@ -15,7 +15,9 @@ schematic and BOM → routing and assembly checks → engineering review → sep
 
 ## Run the planning checks
 
-From repository root run `python3 -B docs/rev-b/check.py`. This regenerates both planning tables in memory, checks the example packet including corruption, verifies requirement coverage and document links, and tests the A source boundary. With the original local A archive present add `--archive board/dual/out/RevA-HOLD-2026-12-12.zip` to verify its digest and contents. See [reproduction](docs/rev-b/BASELINE.md) for the distinct hardware and simulation tests. Do not add planning files to A's make target.
+From repository root run `python3 -B docs/rev-b/check.py`. This regenerates the four planning reports in memory, checks the example packet including corruption, verifies requirement coverage and document links, and tests the A source boundary. With the original local A archive present add `--archive board/dual/out/RevA-HOLD-2026-12-12.zip` to verify its digest and contents. See [reproduction](docs/rev-b/BASELINE.md) for the distinct hardware and simulation tests. Do not add planning files to A's make target.
+
+Use `python3 -B docs/rev-b/reader.py` to rebuild both offline review pages and check chapter references. Open `board/rev-b/out/Handbook.html` and follow Terms explained and Explore the tradeoffs.
 
 ## Acceptance matrix for the next run and later qualification
 
