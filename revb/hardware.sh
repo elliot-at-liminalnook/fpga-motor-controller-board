@@ -21,6 +21,16 @@ test)
     verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GHEAVY=$h --Mdir "obj$h" "${files[@]}" "$here/rtl/bench.cpp"
     "./obj$h/Vpair"
   done ;;
+tuning)
+  python3 -B "$here/tuning.py" --fixture "$here/rtl/pair.sv" >trial_pair.sv
+  files[1]="$PWD/trial_pair.sv"
+  echo 'bus_V,L_ratio,ff,angle,profile,midrail,axis,command_A,mean_A,sd_A,peak_A,cycle_mean_A,cycle_rms_A,cycle_peak_A,phase_peak_A' >tuning.csv
+  verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GCOMPENSATE=1 -CFLAGS "-DRTL_CHECK -DINTERSAMPLE -DMOTOR_SENSITIVITY -DGAIN_TEST" -GHEAVY=1 --Mdir tuning "${files[@]}" "$here/rtl/plant.cpp"
+  for volts in 48 50.4 36 24;do
+    for ratio in .8 1 1.2 1.5 2 3 4;do
+      for angle in $(seq 0 .25 11.75);do REVB_TEST_BUS=$volts ./tuning/Vpair 1 2 -2 "$angle" "$ratio" >>tuning.csv;done
+    done
+  done ;;
 motor)
   echo 'bus_V,L_ratio,ff,angle,profile,midrail,axis,command_A,mean_A,sd_A,peak_A,cycle_mean_A,cycle_rms_A,cycle_peak_A,phase_peak_A' >motor.csv
   verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GCOMPENSATE=1 -CFLAGS "-DRTL_CHECK -DINTERSAMPLE -DMOTOR_SENSITIVITY" -GHEAVY=1 --Mdir motor "${files[@]}" "$here/rtl/plant.cpp"

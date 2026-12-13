@@ -105,6 +105,12 @@ int main(int argc,char **argv){
   bus=std::atof(std::getenv("REVB_TEST_BUS"));
   assert(bus>=24 && bus<=50.4);
 #endif
+#ifdef GAIN_TEST
+  const int p=std::lround(1285.*std::atof(argv[5])*48./bus);
+  const int i=std::lround(1333.*48./bus);
+  assert(p>0 && p<=32767 && i>0 && i<=32767);
+  m.trial_p=p;m.trial_i=i;
+#endif
   alpha=-std::expm1(-res/ind/36e6);
   m.lease_ok=m.feedback_ok=3;m.rst=1;tick();tick();m.rst=0;tick();
   m.permit=1;for(int j=0;j<30;j++)tick();

@@ -128,3 +128,12 @@ cmp board/rev-b/out/shutdown-summary.csv revb/evidence/shutdown-summary.csv
 ```
 
 The fault input is an imposed ramp. A positive margin only means the modeled conducting channel fell below the screening criterion before sensor span was exceeded.
+
+## Experimental H gain scaling
+
+```sh
+bash revb/hardware.sh tuning
+python3 -B revb/tuning.py board/rev-b/out/logic/tuning.csv > board/rev-b/out/tuning-summary.csv
+```
+
+[Gain injection](tuning.py) writes a simulation-only derived module into the output directory. The [plant](rtl/plant.cpp) scales the proportional gain by inductance ratio times 48 V divided by bus voltage and integral gain by 48 V divided by bus voltage. Winding resistance and correction stay fixed. The nominal 48 V, 16 µH results must match the original observations. A scaled model cannot be promoted to hardware without checking range, stability, ripple and sampling delays beyond the stationary study.

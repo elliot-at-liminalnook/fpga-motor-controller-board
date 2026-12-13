@@ -4,12 +4,15 @@ from pathlib import Path
 from itertools import product
 from cases import ROOT,check
 
-def run(path):
+def run(path,tuned=False):
     with Path(path).open() as f:rows=list(csv.DictReader(f))
     with (ROOT/'evidence/intersample.csv').open() as f:
         base=[x for x in csv.DictReader(f) if x['profile']=='H']
     order=lambda r:(r["L_ratio"],r["angle"],r["axis"],r["command_A"])
     replay=[r for r in rows if r["bus_V"]=="48" and r["L_ratio"] in (".8","1","1.2")]
+    if tuned:
+        base=[r for r in base if r['L_ratio']=='1']
+        replay=[r for r in replay if r['L_ratio']=='1']
     for a,b in zip(sorted(base,key=order),sorted(replay,key=order),strict=True):
         check(all(a[k]==b[k] for k in a),'nominal replay')
     check(len(rows)==8064,'grid size')
