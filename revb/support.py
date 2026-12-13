@@ -33,28 +33,78 @@ def delay_limit(travel,speed,load,brake,inertia):
 
 class Support:
     """Fail-closed simulation of a spring brake release request, never a force sensor."""
-    def __init__(self):
-        self.engaged_proof=False
-        self.releasing=False
+    def __init__(self,fresh_us=1000,release_us=20000):
+        if any(type(x) is not int or x<=0 for x in (fresh_us,release_us)):
+            raise ValueError('invalid support timing')
+        self.fresh_us,self.release_us=fresh_us,release_us
+        self.now=self.sample=-1
+        self.started=None
+        self.engaged_proof=self.opened=False
         self.previous=True
-        self.opened=False
 
-    def update(self,request,permitted,rail,torque_proven,applied,released,expired=False):
-        edge=request and not self.previous
+    def update(self,request,permitted,rail,torque_proven,applied,released,expired=False,
+               *,now_us,sample_us):
+        # Sample stamp covers a coherent acquisition including independent torque proof.
+        # Receipt time alone cannot renew proof. All time values are local microseconds.
+        valid=(type(now_us) is int and type(sample_us) is int
+               and now_us>=self.now and 0<=sample_us<=now_us and self.sample<sample_us
+               and now_us-sample_us<self.fresh_us)
+        if type(now_us) is int:self.now=max(self.now,now_us)
+        gap=self.sample>=0 and valid and now_us-self.sample>=self.fresh_us
+        if valid:self.sample=sample_us
+        timeout=(self.started is not None and not self.opened and valid
+                 and now_us-self.started>=self.release_us)
+        edge=request is True and self.previous is False
         self.previous=request
-        if (not permitted or not rail or not torque_proven or expired or (applied and released)
+        if (not valid or gap or timeout or not all(type(x) is bool for x in
+            (request,permitted,rail,torque_proven,applied,released,expired))
+            or not permitted or not rail or not torque_proven or expired or (applied and released)
             or (self.opened and not released)):
-            self.releasing=self.engaged_proof=False
+            self.started=None
+            self.engaged_proof=False
         elif not request:
-            self.releasing=False
+            self.started=None
             self.engaged_proof=applied and not released
         elif edge and self.engaged_proof and applied:
-            self.releasing=True
+            self.started=now_us
             self.engaged_proof=False
-        self.opened=self.releasing and released and not applied
-        return self.releasing,self.opened
+        if self.started is not None and released and sample_us<=self.started:
+            self.started=None
+        self.opened=self.started is not None and released and not applied
+        return self.started is not None,self.opened
+
+def timing_checks():
+    for fault in ('stale','duplicate','future','rollback','gap','late','precommand','invalid'):
+        s=Support(fresh_us=1000,release_us=2000)
+        def step(t,sample,request,opened,torque=True):
+            return s.update(request,True,True,torque,not opened,opened,
+                            now_us=t,sample_us=sample)
+        step(0,0,False,False)
+        check(step(500,250,True,False)==(True,False),'begin')
+        if fault=='late':
+            for t in (750,1250,1750,2250):
+                check(s.update(True,True,True,True,False,False,now_us=t,sample_us=t)
+                      ==(True,False),'transition')
+        now,sample={'stale':(2000,1000),'duplicate':(600,250),'future':(600,700),
+                    'rollback':(450,400),'gap':(1250,1250),'late':(2500,2500),
+                    'precommand':(600,450),'invalid':(600,600)}[fault]
+        check(step(now,sample,True,True,None if fault=='invalid' else True)==(False,False),fault)
+        check(step(3000,3000,True,True)==(False,False),'held after '+fault)
+        step(3200,3200,False,False)
+        check(step(3300,3300,True,False)==(True,False),'fresh transfer')
+        for t in range(3400,6000,100):
+            check(step(t,t,True,True)==(True,True),'confirmed release persists')
+
+def fixture():
+    s=Support()
+    ticks=iter(range(0,5000,100))
+    def update(*args,**kwargs):
+        t=next(ticks)
+        return s.update(*args,**kwargs,now_us=t,sample_us=t)
+    return s,update
 
 def run():
+    timing_checks()
     cases=[descent(v,g,d,b,b,40) for v,g,d,b in
            product((0,1,12),(3,9),(.005,.020,.050),(0,6,18,36))]
     check(descent(0,3,.02,18,18,40)['status']=='bounded_model','standstill')
@@ -69,30 +119,31 @@ def run():
             check(abs(descent(speed,load,t,18,18,40)['travel_deg']-1)<1e-9,'delay inversion')
         limits.append(dict(speed=speed,load_Nm=load,max_delay_ms=None if t is None else 1000*t))
     for fault in ['rail','permitted','torque_proven','expired','contradiction','released']:
-        s=Support()
+        s,update=fixture()
         data=dict(rail=True,permitted=True,torque_proven=True,applied=True,released=False)
-        check(s.update(True,**data)==(False,False),'held release request')
-        s.update(False,**data)
-        check(s.update(True,**data)==(True,False),'wait for release')
+        check(update(True,**data)==(False,False),'held release request')
+        update(False,**data)
+        check(update(True,**data)==(True,False),'wait for release')
         data.update(applied=False,released=True)
-        check(s.update(True,**data)==(True,True),'released')
+        check(update(True,**data)==(True,True),'released')
         bad=data.copy()
         if fault=='contradiction':bad['applied']=True
         else:bad[fault]=fault=='expired'
-        check(s.update(True,**bad)==(False,False),'drop release on fault')
-        check(s.update(True,**data)==(False,False),'no automatic restart')
+        check(update(True,**bad)==(False,False),'drop release on fault')
+        check(update(True,**data)==(False,False),'no automatic restart')
     # Exercise real protocol expiry and shared veto with the H profile.
     from integration import ready, REST
     for reason in ('timeout','shared'):
         node=ready()
         axis=node.axes[1]
-        s=Support()
-        s.update(False,axis.enabled,True,True,True,False)
-        s.update(True,axis.enabled,True,True,True,False)
-        check(s.update(True,axis.enabled,True,True,False,True)[1],'motion')
-        node.tick(5000 if reason=='timeout' else 1,REST,healthy=reason!='shared')
+        s,update=fixture()
+        update(False,axis.enabled,True,True,True,False)
+        update(True,axis.enabled,True,True,True,False)
+        check(update(True,axis.enabled,True,True,False,True)[1],'motion')
+        now=5000 if reason=='timeout' else 300
+        node.tick(now,REST,healthy=reason!='shared')
         check(axis.support and not axis.enabled,'passive support requested')
-        check(s.update(True,axis.enabled,True,True,False,True)==(False,False),'withdraw release')
+        check(s.update(True,axis.enabled,True,True,False,True,now_us=now,sample_us=now)==(False,False),'withdraw release')
     # Contrast a brake alone with an always-present counterbalance at one posture.
     alternatives=[]
     for speed,offset in product((0,1,12),(0,6,9)):
