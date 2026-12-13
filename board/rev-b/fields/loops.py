@@ -12,14 +12,14 @@ ALL=(*LEGS,'D1','D2')
 
 
 def compute(leg,h=.1,pitch=.125,margin=10.,height=1.,radius=.6,bulk_height=4.,
-            *,proc=Process(),bulk=True,extras=True,gates=False,bypass='CG',gate_position=0.,read=metal,observer=None):
-    spec=Circuit(leg,bulk=bulk,extras=extras,gates=gates,bypass=bypass)
+            *,proc=Process(),bulk=True,extras=True,gates=False,bypass='CG',gate_position=0.,gate_caps=None,read=metal,observer=None):
+    spec=Circuit(leg,bulk=bulk,extras=extras,gates=gates,bypass=bypass,gate_caps=gate_caps)
     job=build(spec,h,pitch,margin,proc=proc,read=read,observer=observer)
     job.devices(height,radius,bulk_height,gate_position)
     r,horizontal,vertical=job.matrices()
     result=dict(R_mOhm=r,L_nH=horizontal+vertical,horizontal_nH=horizontal,vertical_nH=vertical,
                 PCB=Cache().header['sha256'],leg=leg,names=spec.names,
-                drive_bypass=bypass if gates else None,gate_position=gate_position,
+                gate_caps=gate_caps,drive_bypass=bypass if gates else None,gate_position=gate_position,
                 bound_mm=job.limits,margin_mm=margin,h_mm=h,pitch_mm=pitch,
                 package_height_mm=height,wire_radius_mm=radius,bulk_height_mm=bulk_height,
                 temp_C=proc.celsius,wall_mm=proc.wall,foil_mm=proc.foil,
@@ -96,6 +96,7 @@ if __name__=='__main__':
     cli.add_argument('--gates',action='store_true')
     cli.add_argument('--bypass',choices=['CG','CB'],default='CG')
     cli.add_argument('--gate-position',type=float,default=0.)
+    cli.add_argument('--gate-caps',choices=['GS','GX'])
     cli.add_argument('--no-bulk',action='store_true')
     cli.add_argument('--no-extra',action='store_true')
     options=cli.parse_args()
@@ -103,4 +104,4 @@ if __name__=='__main__':
     run(ROOT/options.study,options.legs,h=options.h,pitch=options.pitch,margin=options.margin,
         height=options.height,radius=options.radius,bulk_height=options.bulk_height,
         bulk=not options.no_bulk,extras=not options.no_extra,gates=options.gates,
-        bypass=options.bypass,gate_position=options.gate_position)
+        bypass=options.bypass,gate_position=options.gate_position,gate_caps=options.gate_caps)

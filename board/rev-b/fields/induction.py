@@ -96,6 +96,7 @@ if __name__=='__main__':
     p.add_argument('--margin',type=float,default=10.)
     p.add_argument('--steps',nargs='+',type=int,default=[8,16,32,48,60])
     p.add_argument('--images',action='store_true')
+    p.add_argument('--gate-caps',choices=['GS','GX'])
     p.add_argument('--power-only',action='store_true')
     p.add_argument('--height',type=float,default=1.)
     p.add_argument('--radius',type=float,default=.60)
@@ -104,4 +105,4 @@ if __name__=='__main__':
     assert opts.study.isidentifier()
     for leg in opts.legs:
         study(ROOT/opts.study,leg,opts.h,opts.pitch,opts.margin,opts.steps,
-              not opts.power_only,opts.images,height=opts.height,radius=opts.radius,bulk_height=opts.bulk_height)
+              not opts.power_only,opts.images,gate_caps=opts.gate_caps,height=opts.height,radius=opts.radius,bulk_height=opts.bulk_height)

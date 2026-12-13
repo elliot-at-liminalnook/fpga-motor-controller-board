@@ -31,7 +31,7 @@ class Device:
 
 
 class Circuit:
-    def __init__(self,leg,*,bulk=False,extras=True,gates=False,bypass='CG'):
+    def __init__(self,leg,*,bulk=False,extras=True,gates=False,bypass='CG',gate_caps=None):
         assert leg in (*LEGS,'D1','D2')
         self.leg=leg
         phase=leg in LEGS
@@ -41,6 +41,9 @@ class Circuit:
         power=set(self.names)
         if gates:
             self.names+=([t+s for s in 'HL' for t in ['ON','OFF','CL']] if phase else ['ON','OFF'])
+        if gate_caps:
+            assert gates and phase and gate_caps in ('GS','GX')
+            self.names+=['GXH','GXL']
         self.devices=[]
         self.ports=defaultdict(dict)
         self.current=defaultdict(dict)
@@ -84,6 +87,12 @@ class Circuit:
                 add('OFF'+s,1,[2],off,'resistor')
                 add('DRV'+s,8,[7],cl,'driver')
                 drives['Q'+s]=on+off+cl
+                if gate_caps:
+                    # For a trial, use the existing 10k pad positions as
+                    # an estimate of available geometry near the gate.
+                    current=self.basis['GX'+s]
+                    add(gate_caps+s,2,[1],current,'ceramic')
+                    drives['Q'+s]+=current
         elif gates:
             on,off=[self.basis[t] for t in ('ON','OFF')]
             add('CDRV' if bypass=='CG' else 'CR',2,[1],on,'ceramic')
