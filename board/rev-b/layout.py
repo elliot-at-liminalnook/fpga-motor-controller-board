@@ -397,26 +397,47 @@ def power_sections(b,cells,partial=False):
         leg_routes.apply(cell)
 
 
+def peripherals(b):
+    import sockets,ethernet,cable
+    sockets.apply(b)
+    ethernet.apply(b)
+    cable.apply(b)
+
+
+def sensors(b):
+    import encoders,logic_copper
+    encoders.apply(b,5)
+    logic_copper.jtag(Cell(b,'JTAG'))
+    logic_copper.clock(Cell(b,'CLK'))
+
+
+STAGES=('place','bridge','leg','legs','power','network','sensors')
+
+
+def populate(b,stage,partial=False):
+    cells=place(b,partial)
+    if stage in STAGES[3:]:
+        power_sections(b,cells,partial)
+    if stage in STAGES[4:]:
+        assert not partial
+        import power_copper
+        power_copper.apply(b)
+    if stage in STAGES[5:]:
+        peripherals(b)
+    if stage in STAGES[6:]:
+        sensors(b)
+    return cells
+
+
 if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument('--leg',action='store_true')
-    cli.add_argument('--stage',default='place',choices=('place','bridge','leg','legs','power','network'))
+    cli.add_argument('--stage',default='place',choices=STAGES)
     cli.add_argument('--fill',action='store_true')
     cli.add_argument('--retain',action='store_true')
     args=cli.parse_args()
     b=Layout(W_LEG,H_LEG) if args.leg else Layout()
-    cells=place(b,args.leg)
-    if args.stage in ('legs','power','network'):
-        power_sections(b,cells,args.leg)
-    if args.stage in ('power','network'):
-        assert not args.leg
-        import power_copper
-        power_copper.apply(b)
-    if args.stage=='network':
-        import sockets,ethernet,cable
-        sockets.apply(b)
-        ethernet.apply(b)
-        cable.apply(b)
+    cells=populate(b,args.stage,args.leg)
     if args.stage in ('bridge','leg'):
         import copper
         copper.main_planes(b,args.leg)

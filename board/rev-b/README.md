@@ -157,3 +157,22 @@ python3 -B layout.py --stage network --fill
 python3 -B signal_audit.py board --step .05
 ```
 
+
+## Both motors have separate sensor wiring
+
+The four differential clock pairs run from the [shared driver](encoders.py) to separate motor and joint connectors. Each pair uses two conductors carrying opposite versions of one signal. The motor and joint on a given axis receive the same clock. The [pin test](tests_circuit.py) follows each polarity from the driver through its resistor to the intended header. Reassigning the output pairs removed crossings without changing the harness.
+
+The largest difference within a clock pair is 1.46 mm. That comparison adds the length of each trace and 1.6 mm for each through via. Both wires pass through identical resistor footprints. Receiver traces include branches to termination resistors, so the same sum would overstate the delay to the chip. Cable length, termination and edge quality still need verification.
+
+The two monitoring converters have local input filters. The longer buffered paths to the second converter cross the Ethernet wiring behind two ground planes. The memory stores calibration. A [separate six-output buffer](logic_copper.py) distributes the phase sampling clock. Its outputs face their series resistors.
+
+At this stage 17 interface tests pass. The full board has no detected spacing or schematic parity errors. **Control wiring remains incomplete.** KiCad reports 75 unfinished track ends, 45 unfinished vias and an open-connection list capped at 499. Read the most recent stage before using the board.
+
+~~~sh
+python3 -B tests_ports.py
+python3 -B port_trial.py 13
+python3 -B layout.py --stage sensors --fill
+python3 -B solder.py board
+python3 -B signal_audit.py board --step .05
+~~~
+

@@ -59,6 +59,19 @@ class CircuitChecks(unittest.TestCase):
             else:
                 self.assertEqual(phys,port)
 
+    def test_encoder_clock_order(self):
+        c=circuit()
+        tx=c.parts['SENS.TX']
+        for key,order in [('AJ',(1,2,3)),('AM',(7,6,5)),('BJ',(9,10,11)),('BM',(15,14,13))]:
+            axis,kind=key
+            self.assertEqual(tx.net(order[0]),axis+'_SSI')
+            for leg,pin in zip('PN',order[1:]):
+                r=c.parts['SENS.R'+key+leg]
+                self.assertEqual(tx.net(pin),r.net(1))
+                self.assertEqual(r.net(2),axis+'_'+kind+'_CK'+leg)
+                con=c.parts['SENS'+axis+'.'+('OUTPUT' if kind=='J' else 'ROTOR')]
+                self.assertEqual(r.net(2),con.net((3 if kind=='J' else 9)+(leg=='N')))
+
     def test_scan(self):
         import module
         c=circuit()

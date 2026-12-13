@@ -111,5 +111,143 @@ class Interfaces(unittest.TestCase):
         self.assertFalse(ref.Contains(pt(249.58,118.22)))
 
 
+    def test_encoder_return(self):
+        b=Layout()
+        c=Cell(b,'SENSA')
+        c.part('RX',242.9,96.3)
+        c.part('LPB',236.3,97.3,180)
+        c.part('TA',236,92.4)
+        c.part('CRX',245.05,92.2,180)
+        c.track('A_RX_AP',[(235.1975,94.05),(238.375,94.05),(239,94.675),'RX:2'],.16)
+        c.track('A_RX_AN',['TA:2',(237.4625,92.86),(238.6275,94.025),'RX'],.16)
+        c.track('A_RX_BP',[(238.145,98),(235.45,98),(234.5375,98.9125)],.16)
+        for n,x,y in [('A_RX_ZP',245.25,90.47),('A_RX_ZN',246.55,90.32)]:
+            c.track(n,[(x,y),(x-1.9,y+1.9)],.16,BOT)
+            c.via(n,x,y,.5,.22)
+        c.part('ESZ',245.9,87.75,90)
+        for j in range(2):
+            c.track('A_RX_Z'+'PN'[j],['ESZ:'+str(j+1),(245.25+1.3*j,[90.47,90.32][j])],.16)
+        exit_pin(c,'CRX',245.825,91.1)
+        exit_pin(c,'CRX:2',244.275,91.1)
+        v=findings(b,'encoder-return')
+        self.assertEqual((v['diff_pair_gap_out_of_range'],v['shorting_items'],v['clearance']),(1,2,7))
+
+
+    def test_load_input(self):
+        b=Layout()
+        a=Cell(b,'SENSA')
+        a.part('TVS',254.2,87.6)
+        a.part('ESD',264,87.75,90)
+        exit_pin(a,'ESD',263.35,89.93,.16,.5,.22)
+        exit_pin(a,'TVS:3',252.9,89.69,.24)
+        a.track('A_LOAD_IN',[(255.61,85.65),(252.9,88.36),(252.9,89.69)],.22,BOT)
+        a.track('A_RX_DP',[(263.35,89.93),(251.9825,89.93)],.16,BOT)
+        v=findings(b,'load-input')
+        self.assertEqual((v['shorting_items'],v['clearance']),(1,1))
+
+
+    def test_clock_crossings(self):
+        b=Layout()
+        a=Cell(b,'SENSA')
+        c=Cell(b,'SENS')
+        c.part('IDLEB',237.4,107.4)
+        c.track('B_SSI',[(235,107.8),(236.05,106.75),(237.67,106.75),
+                         (238.225,107.305),'IDLEB:2'],.19)
+        exit_pin(c,'IDLEB',235.43,107.4)
+        for tag,x in [('ESJ',260.2),('ESD',264.)]:
+            a.part(tag,x,87.75,90)
+        for key,x in [('ESJ:1',259.55),('ESJ:2',260.85),('ESD:1',263.35)]:
+            exit_pin(a,key,x,89.93,.16,.5,.22)
+        a.track('A_RX_DP',[(263.35,89.93),(251.9825,89.93)],.21,MID)
+        v=findings(b,'clock-pair')
+        self.assertEqual((v['shorting_items'],v['clearance']),(4,1))
+
+    def test_sense_cable(self):
+        b=Layout()
+        c=Cell(b,'SENSA')
+        s=Cell(b,'SENS')
+        c.part('CS',227.5,94.05)
+        exit_pin(c,'CS:2',228.325,95.08,.2,.50,.22)
+        c.track('A_MOTOR_TEMP',[(254.54,95.46),(222.3,95.46)],.21,MID)
+        c.part('LOAD_C',255.4,100.7)
+        c.track('A_J_CKN',[(237.765,101.4),(254.49,101.4),(260.85,95.04)],.16,BOT)
+        exit_pin(c,'LOAD_C',254.625,101.8,.21,.50,.22)
+        s.part('TX',228.8,106.75,-90)
+        exit_pin(s,'TX:8',225.18,103.85)
+        s.track('A_LOAD_DIV',[(219,109.6),(225.1,103.5),(252.925,103.5),(254.625,101.8)],.21,MID)
+        d=Cell(b,'SENSB',480,242,180)
+        d.part('LOAD_C',255.4,100.7)
+        exit_pin(d,'LOAD_C:2',257.25,100.7)
+        s.track('B_LOAD_DIV',[(216.48,141.3),d.coord(*d.pin('LOAD_C'))],.21)
+        v=findings(b,'sense-cable')
+        self.assertEqual((v['shorting_items'],v['clearance'],v['tracks_crossing']),(4,3,1))
+
+    def test_buffer_lanes(self):
+        b=Layout()
+        s=Cell(b,'SENS')
+        s.track('A_LOAD_BUF',[(214.68,107.4),(211.09,103.81)],.21,BOT)
+        s.track('VB_BUF',[(212.98,105.55),(212.98,112.4),(215.2,114.62),(215.2,135.60)],.19,BOT)
+        s.via('VB_BUF',212.98,105.55,.5,.22)
+        s.via('VB_BUF',215.2,135.6,.5,.22)
+        s.track('IB_BUF',[(214.03,134.43),(216.35,136.75)],.19,BOT)
+        s.track('B_LOAD_DIV',[(216.48,114.55),(216.48,140.03)],.21,BOT)
+        s.via('IB_BUF',216.35,136.75,.5,.22)
+        s.track('CLK50',[(212.26,127.65),(219.237227,134.627227),
+                (233.522773,134.627227),(236.75,131.4)],.16)
+        s.track('B_LOAD_BUF',[(217.7,134.45),(265.23,134.45)],.19)
+        s.via(V,238.55,95.975,.5,.22)
+        s.track('A_MOTOR_TEMP',[(254.25,95.75),(227.8,95.75)],.21,MID)
+        # Unanchored crossing nets get merged during the partial export.
+        with self.assertRaisesRegex(ValueError,'net rewrite'):
+            b.output(OUT/'proof-buffer-lanes')
+
+    def test_ee_buffer(self):
+        b=Layout()
+        c=Cell(b,'SENS')
+        c.part('CEE',213.1,136.75,180)
+        exit_pin(c,'CEE',214.91,136.75)
+        c.track('VB_BUF',[(215.2,114.62),(215.2,137.35)],.19,BOT)
+        c.via('VB_BUF',215.2,137.35,.5,.22)
+        with self.assertRaisesRegex(ValueError,'net rewrite'):
+            b.output(OUT/'proof-buffer-ee')
+
+    def test_supply_feedback_gap(self):
+        b=Layout()
+        c=Cell(b,'SENS')
+        c.via(G,215.75,114.55,.5,.22)
+        c.track('VB_BUF',[(212.98,112.4),(215.64,115.06)],.19,BOT)
+        v=findings(b,'supply-feedback')
+        self.assertEqual((v['clearance'],v['hole_clearance']),(1,1))
+
+    def test_jtag_escapes(self):
+        b=Layout()
+        c=Cell(b,'JTAG')
+        c.part('J',197.25,81.6)
+        c.part('ES',197.8,87.4)
+        c.part('CLK',191.5,96.1)
+        c.part('MODE',191.5,98.3)
+        exit_pin(c,'ES:6',198.0,86.45,.2,.50,.22)
+        c.track('JT_TDI',['J:5',(199.125,84.77),(197.43,86.465),(197.43,88.09)],.17)
+        exit_pin(c,'CLK:2',192.325,97.2,.25,.5,.22)
+        c.track('.TMS',[(195.6,94.3),(192.325,97.575),'MODE:2'],.19)
+        v=findings(b,'jtag-escapes')
+        self.assertEqual((v['clearance'],v['shorting_items']),(3,1))
+
+    def test_clock_fanout(self):
+        b=Layout()
+        c=Cell(b,'SOM',X,Y)
+        c.part('B5B',6.5,-13.3,180)
+        c.track(G,['B5B:2',(4.35,-13.3)],.55)
+        c.via(G,4.35,-13.3)
+        q=Cell(b,'CLK')
+        q.part('CLK',202.8,99.75,180)
+        q.track('SAMPLE_CLK',['CLK:15',(202.8,99.425),(202.8,103.375)],.19)
+        q.via('SAMPLE_CLK',202.8,103.375,.50,.22)
+        q.track('SAMPLE_CLK',[(193.52,110.62),(198.42,105.72),
+                  (199.62,105.72),(201.965,103.375),(202.8,103.375)],.16,BOT)
+        v=findings(b,'clock-fanout')
+        self.assertEqual((v['shorting_items'],v['hole_clearance']),(1,1))
+
+
 if __name__=='__main__':
     unittest.main()

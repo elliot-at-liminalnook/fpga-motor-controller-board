@@ -29,6 +29,11 @@ def trial(stage):
     if stage>6:
         import encoders
         encoders.apply(b,stage-6)
+    if stage>=12:
+        import logic_copper as ctrl
+        ctrl.jtag(Cell(b,'JTAG'))
+        if stage>=13:
+            ctrl.clock(Cell(b,'CLK'))
     return b
 
 

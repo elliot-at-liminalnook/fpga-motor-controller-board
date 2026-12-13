@@ -83,7 +83,9 @@ def shared(b):
             b.r('R'+x+kind+'P','10R',plus,stem+'P')
             b.r('R'+x+kind+'N','10R',minus,stem+'N')
         b.r('IDLE'+x,'4K7',V,x+'_SSI')
-    (a,p,q),(d,e,f),(i,j,k),(u,r,s)=outputs
+    # Assign each pair to the closest driver outputs without crossing
+    # the other axis. Motor and joint clocks share an input per motor.
+    (d,e,f),(a,p,q),(u,r,s),(i,j,k)=outputs
     b.ic('TX','AM26LV31EIPWR',PW16,'SLLS848C pp1,3,4 PW. VCC 3.0-3.6 V per p4, see source register',
          '1Ai 1Yo 1Zo Gi 2Zo 2Yo 2Ai GNDp 3Ai 3Yo 3Zo Gni 4Zo 4Yo 4Ai VCCp',
          [a,p,q,V,f,e,d,G,i,j,k,G,s,r,u,V])

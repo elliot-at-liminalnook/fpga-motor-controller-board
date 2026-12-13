@@ -130,12 +130,13 @@ def chain_readout(c):
 
 def clock(c):
     p=c.part
-    p('CLK',202.8,99.75)
-    p('CCLK',205.7,94.75,180)
-    p('HF',202.2,94.75,180)
-    p('ZERO',199.3,104.75)
+    p('CLK',202.8,99.75,180)
+    p('CCLK',199.9,104.75)
+    p('HF',203.4,104.75)
+    p('ZERO',206.3,94.75,180)
     for i in range(6):
-        p('LINE'+str(i),196.5+12.65*(i//3),97.55+2.2*(i%3),180 if i<3 else 0)
+        lane=2-i if i<3 else i-3
+        p('LINE'+str(i),196.5+12.65*(i//3),97.55+2.2*lane,180 if i<3 else 0)
 
 
 def position(b):
