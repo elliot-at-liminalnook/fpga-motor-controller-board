@@ -1,3 +1,72 @@
 # Revision B source register
 
 Extension of [the original register](../datasheet-log.md) for the B hardware. The original file is covered by the immutable A baseline. Manufacturer PDFs are cached outside Git in `docs/datasheets`, including the `revb` subdirectory. No third-party datasheets accompany the manufacturing files. Use the document revision and pin reference recorded for each part. A design decision or missing source remains explicitly identified.
+
+## New manufacturer readings, December 13
+
+- [Infineon IPT067N20NM6](https://www.infineon.com/assets/row/public/documents/24/49/infineon-ipt067n20nm6-datasheet-en.pdf), revision 2.1. Pin assignment on page 1, characteristics in tables 2–7, outline on page 10. [Ordering record](https://www.infineon.com/part/IPT067N20NM6). Separate source lands and segmented paste are design choices. No separate internal source-sense lead is claimed.
+- [Nexperia BAS21H](https://assets.nexperia.com/documents/data-sheet/BAS21H.pdf), pages 1–3, and [BAT54H](https://assets.nexperia.com/documents/data-sheet/BAT54H.pdf), pages 1–2. Both use the banded cathode at pad 1. Confirm reel suffix before a quote. These and the Infineon reference were readable online. Direct PDF fetches returned empty or forbidden responses so there is no local PDF hash. The IPB029N15NM6 study remains a different device.
+- [Bourns SRP1265A](https://www.bourns.com/docs/product-datasheets/srp1265a.pdf), page 1, lead-frame 330M and mounting pattern. Cached srp1265a.pdf SHA-256 `30b470999b737a6350ce5b09a917a5f12090c2e0895a78ddc15285e3d44ec649`.
+- [KEMET C0G range](https://content.kemet.com/datasheets/kem_c1003_c0g_smd.pdf), 1206 voltage code A. Capacitance under bias, repetitive current, stocking and exact suffix remain procurement checks. The other candidate passives, Bourns sense lands, TDK polarized capacitors and Sipeed sources cross-reference the original register. Use `connections.csv` for the new net at each physical pin.
+- Unsuccessful TI part-name lookups for LMR38030 and TPS7A2033 are excluded as sources. Use LM5013 for the main supply. Poppler warnings in a few cached sheets require visual cross-check for drawings.
+
+## TI downloads
+
+These are reference documents only. The register includes candidates examined and rejected. See the generated connection log for actual usage. Downloads on 2026-12-13 from TI over HTTPS. Hashes identify the local copies. They are not maker signatures.
+
+| Document | SHA-256 |
+| --- | --- |
+| [am26lv31e](https://www.ti.com/lit/ds/symlink/am26lv31e.pdf) | 67ca71ca9a81798e0e71fa2cb191065e776068a9205de0e3b1dbb5dc7e4e5f79 |
+| [am26lv32e](https://www.ti.com/lit/ds/symlink/am26lv32e.pdf) | 2e3c8f022c192972982a712da7b04f96dd181caf854a420ae59aa670b9798618 |
+| [amc1306m05](https://www.ti.com/lit/ds/symlink/amc1306m05.pdf) | 8516d55d290034b8c2996a9b97b1d9fb1c16647e91b7dddc35dfc87bafd939aa |
+| [amc23c12](https://www.ti.com/lit/ds/symlink/amc23c12.pdf) | 466758682f2641b7230843cba1fdd8560298c6df413ff4a91b0b7204442f852e |
+| [dp83822i](https://www.ti.com/lit/ds/symlink/dp83822i.pdf) | d73d83c018e6dab3f935ea45ca1771bbc34c030b6b24de45fccd1dfa6998a2d3 |
+| [dp83825i](https://www.ti.com/lit/ds/symlink/dp83825i.pdf) | ec16ad2e7f01ede18aea5fbc39349cf4e6bceabc3541e6d3d43fc7bf17e3cb06 |
+| [dp83826e](https://www.ti.com/lit/ds/symlink/dp83826e.pdf) | 4e440fb8bd1cd44ee9ab0773944bef4f0605884f25c4ab96ea55d0ed859fd9c3 |
+| [iso1042](https://www.ti.com/lit/ds/symlink/iso1042.pdf) | 6b8f06c3db2e7bd8f5febd6b1b60b94614f3bc1571528be9dcc6df7a7fd6623e |
+| [lm4040-n](https://www.ti.com/lit/ds/symlink/lm4040-n.pdf) | c06c6337438bd950ee514ddd863070ab505f5d90e2dabf9ffc4c4a0843058ff6 |
+| [lm5013](https://www.ti.com/lit/ds/symlink/lm5013.pdf) | 72e5debcca4f84d22a3f3f72446ed0080baee3f8b3603ab5620fb9e2ed720ec1 |
+| [lm74700-q1](https://www.ti.com/lit/ds/symlink/lm74700-q1.pdf) | e16b3a8c0023201fafa5825436f5f2dd6f885b92b84e65602b3f50d741c58b6f |
+| [lmr38020](https://www.ti.com/lit/ds/symlink/lmr38020.pdf) | da2ed000a8525ec9794e943e4cda8e6e3433515b2be24d5ead1d4478916b1585 |
+| [sn65hvd75](https://www.ti.com/lit/ds/symlink/sn65hvd75.pdf) | 90426f60b3a025ab48232672c7cdbede5ed118d56061eee13ec777f7af4a25f0 |
+| [sn74ahc1g14](https://www.ti.com/lit/ds/symlink/sn74ahc1g14.pdf) | 8b24f30ed10da59d8c6621b619280470fc212670e1799f62f3a2145568d09971 |
+| [sn74ahc1g86](https://www.ti.com/lit/ds/symlink/sn74ahc1g86.pdf) | 97511b8917dfc2240e2455a1755f451c2a8863476c92b26dcdcae76de0892bb6 |
+| [sn74hcs00](https://www.ti.com/lit/ds/symlink/sn74hcs00.pdf) | 5d3804a3b0d1c009d8994f2374618bebebcfb3724fb29d144a5fafe423170b7c |
+| [sn74hcs02](https://www.ti.com/lit/ds/symlink/sn74hcs02.pdf) | e4ac5e76460cea7e421f30bcda9301ed09f1dc6d2ba240243ad4904df1e553d3 |
+| [sn74hcs04](https://www.ti.com/lit/ds/symlink/sn74hcs04.pdf) | 1a663b88a75b029063ff586a920e2e1639c7f5dfc16359fd8d3e88da46f27903 |
+| [sn74hcs08](https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf) | 355d8db1c46dfc02885409947020e937b1f093f82c2cab24063b5c5be90b4064 |
+| [sn74hcs10](https://www.ti.com/lit/ds/symlink/sn74hcs10.pdf) | 9ab247881b8b2518488493b11f743239fe09abaa2dc371fc21d56db7e7f53cb2 |
+| [sn74hcs11](https://www.ti.com/lit/ds/symlink/sn74hcs11.pdf) | 9d2bd456aa0714be3975b05d4a12c9f7eec90c3416d7f2182676b4a940ac1268 |
+| [sn74hcs14](https://www.ti.com/lit/ds/symlink/sn74hcs14.pdf) | 9bddc357354fb0536078ee180da7fad174237644282626ad817bc49c195f3457 |
+| [sn74hcs153](https://www.ti.com/lit/ds/symlink/sn74hcs153.pdf) | e8c4ac6c00fa59dc511a6882282eb078700e41275b252a25b0ab1f1f98ed6aea |
+| [sn74hcs157](https://www.ti.com/lit/ds/symlink/sn74hcs157.pdf) | 2163a572761a2f95135fced58ccb2158e26f3dfa900b13d16dca14bca61db42b |
+| [sn74hcs165](https://www.ti.com/lit/ds/symlink/sn74hcs165.pdf) | 524c47f4a1b0ddf046149ac6951346f5d45d9775ce2f169fd9f955f2dc8e0eb6 |
+| [sn74hcs20](https://www.ti.com/lit/ds/symlink/sn74hcs20.pdf) | bf599281c02857e83707157d01dc5368b727430faab15690df5b3dd14005ad65 |
+| [sn74hcs21](https://www.ti.com/lit/ds/symlink/sn74hcs21.pdf) | 74192b7ecb6dcbd673ba77039458582285ea40bf2faf37e46fbb9245d0156e49 |
+| [sn74hcs27](https://www.ti.com/lit/ds/symlink/sn74hcs27.pdf) | 28573ab1199d358c88fdaa0e1452e5d623495d77c52eb3269279bfa74b550d46 |
+| [sn74hcs30](https://www.ti.com/lit/ds/symlink/sn74hcs30.pdf) | a71982d16149e56781bd555176659dc382766e16677fe387ba1ca36811a41c73 |
+| [sn74hcs32](https://www.ti.com/lit/ds/symlink/sn74hcs32.pdf) | 9a29e4ea4ba6c45950a94bec5d37d1bee4084adca1c2774b7107694cacbbcdc2 |
+| [sn74hcs74](https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf) | eac261a31ca71eed79dd051ed66a03bbd5d837f88087023fd864a3599cfa95fa |
+| [sn74hcs86](https://www.ti.com/lit/ds/symlink/sn74hcs86.pdf) | 8f4bb222884bf20c88d3b5acefd59ae5aaef3874013b2f6eaa06f93041459147 |
+| [sn74lvc1g08](https://www.ti.com/lit/ds/symlink/sn74lvc1g08.pdf) | 627e4419b28215e00ddec21405c2cf1b0193d870ccae0f8768475da620bc1cf4 |
+| [sn74lvc1g11](https://www.ti.com/lit/ds/symlink/sn74lvc1g11.pdf) | 05464c6cc1df6867150f87b4ce274f41f34e1f7135fc81174f5b9cef70e3d561 |
+| [sn74lvc1g125](https://www.ti.com/lit/ds/symlink/sn74lvc1g125.pdf) | 1098d46e4565695e9823a08309bc581e2c9ead26b19e99a43a011a38642b27ca |
+| [sn74lvc1g17](https://www.ti.com/lit/ds/symlink/sn74lvc1g17.pdf) | 008258178704e94bd61b81ca2bf082cc16c0ba765e1afaab6a1019812e1b27b9 |
+| [sn74lvc1g32](https://www.ti.com/lit/ds/symlink/sn74lvc1g32.pdf) | 58f445df950a01435493e62963d07d8d80813180c6da5b8ca5c853df364ebf93 |
+| [sn74lvc244a](https://www.ti.com/lit/ds/symlink/sn74lvc244a.pdf) | 68bbf4a4772b3ee75012d70069a7c8929e8653d05d0225540670bddc2a67c366 |
+| [sn74lvc2g17](https://www.ti.com/lit/ds/symlink/sn74lvc2g17.pdf) | 74b10a9dcc8d1e11ff298cca990e80cb82a74eeba86423efeec241ac24f10156 |
+| [sn74lvc541a](https://www.ti.com/lit/ds/symlink/sn74lvc541a.pdf) | 1341bf46dbe37ed3dd3a83767c09a607e760baba6ab541e69708d5c282b08f71 |
+| [tlv1704](https://www.ti.com/lit/ds/symlink/tlv1704.pdf) | 182fb45f5b166ce4e32f1b2df7661aa9de4c91ac76958bb4a30016bc23776846 |
+| [tlv1805](https://www.ti.com/lit/ds/symlink/tlv1805.pdf) | d401c6da68a1556e880815963e52f17323f3e201d15b40deb1e8272d2fc770cd |
+| [tlv3202](https://www.ti.com/lit/ds/symlink/tlv3202.pdf) | c906e41a02f11b40b9b2f748623dda778bc170d94a3cac9a4d402ee7cb9bfaf2 |
+| [tlv760](https://www.ti.com/lit/ds/symlink/tlv760.pdf) | cbc82492fc6f0dcb87f1be90aa1fea13134a65aa283ae048f4b5772d47b2d844 |
+| [tlv9004](https://www.ti.com/lit/ds/symlink/tlv9004.pdf) | 75802f2461994638da4f24ab654c40a3de8f1b3709a603bbc58115829f5ee8f9 |
+| [tlv9064](https://www.ti.com/lit/ds/symlink/tlv9064.pdf) | 886beb416b9396aeda7b289a677503edd80c3d566795d460e68df46f0251bda7 |
+| [tps3430](https://www.ti.com/lit/ds/symlink/tps3430.pdf) | f9887a28788bac6ae6743e211ae50dddd809e3ff7bf0d6a3447c8d71f62c6b4d |
+| [tps3431](https://www.ti.com/lit/ds/symlink/tps3431.pdf) | 99bf5dbfffe06e8f85d9a86cfb777a0151e85b4a103033bc025f4897a0bdc6f3 |
+| [tps3808-q1](https://www.ti.com/lit/ds/symlink/tps3808-q1.pdf) | 651d84621721decbc1efb8ae1bc871393749ea14c92e7479a2c9bacf45888a98 |
+| [tps3808](https://www.ti.com/lit/ds/symlink/tps3808.pdf) | b25476cfb25be6ec75733b5a468123cc01a57996e4d75981cef11523876b0c83 |
+| [ucc14131-q1](https://www.ti.com/lit/ds/symlink/ucc14131-q1.pdf) | 50d7737965d1be6509ff5477fb2d3fe479eb11cad560d352bb55cb9236c89fc5 |
+| [ucc14141-q1](https://www.ti.com/lit/ds/symlink/ucc14141-q1.pdf) | b09c65705d5fc3d53eb56fab6bfa9a6c97c5104887874abd87cd9b192582baf7 |
+| [ucc21550](https://www.ti.com/lit/ds/symlink/ucc21550.pdf) | 5f80a86ae72418d7d538067f3f0438907b9692b74554a8d7aa6866c2f6ffc7ba |
+| [ucc21750](https://www.ti.com/lit/ds/symlink/ucc21750.pdf) | 49ba388d22d0bcf2ebebd400cd81aff8fb3e8cb1582cd59a1832b51041d0f4b2 |

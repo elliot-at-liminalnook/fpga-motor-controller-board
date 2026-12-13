@@ -1,0 +1,76 @@
+"""Local KiCad pads. Standard footprints refer to the official KiCad 10 library."""
+from pathlib import Path
+from design import HERE, CAD, LIB
+
+SYS = Path('/usr/share/kicad/footprints')
+
+
+def start(name,note,cx,cy,bx,by,kind='smd'):
+    return [f'(footprint "{name}" (version 20241229) (generator "revbh") (layer "F.Cu")',
+            f'  (descr "{note}") (attr {kind})',
+            f'  (property "Reference" "REF**" (at 0 {-cy-1.0:g}) (layer "F.SilkS") (effects (font (size 0.85 0.85) (thickness 0.15))))',
+            f'  (property "Value" "{name}" (at 0 {cy+1.0:g}) (layer "F.Fab") (effects (font (size 1 1) (thickness 0.15))))',
+            f'  (fp_rect (start {-cx:g} {-cy:g}) (end {cx:g} {cy:g}) (stroke (width 0.05) (type solid)) (fill no) (layer "F.CrtYd"))',
+            f'  (fp_rect (start {-bx:g} {-by:g}) (end {bx:g} {by:g}) (stroke (width 0.1) (type solid)) (fill no) (layer "F.Fab"))']
+
+
+def smt(n,x,y,w,h,lay='"F.Cu" "F.Mask" "F.Paste"'):
+    return f'  (pad "{n}" smd rect (at {x:.5f} {y:.5f}) (size {w:g} {h:g}) (layers {lay}))'
+
+
+def mark(x,y):
+    return f'  (fp_circle (center {x:g} {y:g}) (end {x+.21:g} {y:g}) (stroke (width 0.12) (type solid)) (fill solid) (layer "F.SilkS"))'
+
+
+def so(name,n,pitch,row,w,h,bx,by,note):
+    cx,cy = round(row/2+w/2+.30,2),round(by/2+.33,2)
+    out = start(name,note,cx,cy,bx/2,by/2)
+    out.append(mark(-row/2,-cy+.06))
+    for i in range(n//2):
+        y = (i-(n/2-1)/2)*pitch
+        out.extend([smt(i+1,-row/2,y,w,h),smt(n-i,row/2,y,w,h)])
+    return out
+
+
+def hsof():
+    """Eight separate leads, equivalent outside envelope to KiCad PG-HSOF-8-1. Tab faces +X."""
+    out = start('PG_HSOF8','IPT067N20NM6 p10, source lands separate for return routing. Validate stencil',7,5.5,5.2,4.95)
+    out.append(mark(-5.25,-5.12))
+    for i in range(8):
+        out.append(smt(i+1,-5.25,-4.2+1.2*i,2.8,.8))
+    out.append(smt(9,2.65,0,8.0,10.10,'"F.Cu" "F.Mask"'))
+    for x in [-.35,1.65,3.65,5.65]:
+        for y in [-3.75,-1.25,1.25,3.75]:
+            out.append(smt('',x,y,1.65,2.10,'"F.Paste"'))
+    return out
+
+
+def custom_lands():
+    l = start('SRP1265A','Bourns SRP1265A p1 recommended layout, 14.2 outside 8.0 gap 5.0 high',7.45,6.85,6.75,6.25)
+    l += [smt(1,-5.55,0,3.10,5),smt(2,5.55,0,3.10,5)]
+    return [hsof(), l,
+            so('TI_DWN0036A',36,.65,9.95,1.85,.45,7.50,12.83,'TI SLUSF10B DWN0036A example board layout p54, mm'),
+            so('TI_DWV0008A',8,1.27,10.9,1.80,.60,7.50,5.85,'TI AMC1306M05 and AMC23C12 DWV0008A example board layout')]
+
+
+def write(c,where=CAD):
+    directory = where/(LIB+'.pretty')
+    directory.mkdir(parents=True, exist_ok=True)
+    for src in custom_lands():
+        name=src[0].split('"')[1]
+        (directory/(name+'.kicad_mod')).write_text('\n'.join(src+[')'])+'\n')
+    libs={LIB:'$'+'{KIPRJMOD}/'+directory.name}
+    for land in sorted(set(p.land for p in c.parts.values())):
+        lib,name = land.split(':')
+        file=name+'.kicad_mod'
+        if lib in ('channel','dual'):
+            # First-party generators in /board/channel and /board/dual, never modify their files.
+            (directory/file).write_bytes((HERE.parent/lib/(lib+'.pretty')/file).read_bytes())
+        elif lib=='bh':
+            assert (directory/file).is_file(),land
+        else:
+            assert (SYS/(lib+'.pretty')/file).is_file(),land
+            libs[lib]='$'+'{KICAD10_FOOTPRINT_DIR}/'+lib+'.pretty'
+    lines=['(fp_lib_table','  (version 7)']
+    lines += [f'  (lib (name "{k}")(type "KiCad")(uri "{v}")(options "")(descr "RevB H"))' for k,v in sorted(libs.items())]
+    (where/'fp-lib-table').write_text('\n'.join(lines+[')'])+'\n')

@@ -10,3 +10,20 @@ Use the [plan](../../REV-B-PLAN.md#physical-board-run), [requirements](../../REQ
 - The system needs battery-level protection, coordinated precharge, charge control and isolation. Independent mechanical support must carry any load that cannot coast on loss of motor power. Neither the copper nor the control logic can guarantee an unpowered hold.
 - Keep B sources, KiCad files and results separate from A. Use read-only component references and tools with independent checks. The new [datasheet register](datasheet-log.md) is an extension of the frozen [A register](../datasheet-log.md).
 - Use reproducible offline generation and independent readback. Keep documented limitations in every review archive. A fabrication export describes geometry only.
+
+## Circuit generation
+
+Run these commands in `board/rev-b` with the system KiCad 10 CLI and Python module. Rebuilding does not fetch any software.
+
+```sh
+python3 -B tests_circuit.py
+python3 -B schematic.py --leg
+python3 -B schematic.py --partial
+```
+
+The two partial targets write only to `out/partial`. Each exports the KiCad netlist and compares every connected signal, value and footprint to [the source model](design.py). Both print **all** electrical rule check findings, including pins waiting for the rest of the system. They cannot qualify the final design. The final generator uses a separate path and fails on any ERC finding. The master schematic is the index and its sub-sheets are part of the design.
+
+- [Switching sections](bridge.py) share geometry and have separate analog returns. A nominal 200 V device exchanges higher channel losses for greater voltage margin than the earlier 150 V study. Device models, gate bias and wiring have changed. No earlier voltage result transfers directly.
+- [Power](supply.py) supplies the control chain and the automatic brake on two converters. [Link protection](link.py) includes a signed branch sensor, voltage and temperature windows, a resistor bleed and two external resistor switches. A shared return, supply and battery remain common failures.
+- [Wired permissions](safety.py) test the stop contacts and sample a manual button before permitting a new host-independent arm edge. Chain A masks commands, chain B inhibits both inputs. [Component pins](gates.py) and [mounting lands](lands.py) are traceable to the [source register](datasheet-log.md). A dry contact is an isolated switch with no external drive voltage. Actuator support and its proof are external.
+
