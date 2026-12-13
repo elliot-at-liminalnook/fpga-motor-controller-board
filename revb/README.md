@@ -1,0 +1,76 @@
+# Reproduce Revision B engineering
+
+Start with the [outcome](RESULT.md), [current response](CONTROL.md) and [switching study](BRIDGE.md). The immutable A baseline and B architecture proposal remain in the repository. These are offline simulations. No command here programs a device or submits a board.
+
+## Software
+
+Use the repository root, Python 3 with NumPy 2, SciPy, matplotlib, a C++17 compiler and existing engineering dependencies. Use a full clone with git history for the A boundary check. On the development machine the FPGA tools are in ~/.local/opt. The schematic uses local KiCad symbols at /usr/share/kicad/symbols. No installer or proprietary models supplied. Work in a clean checkout to avoid mixing logs. Run computationally heavy steps one at a time.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B docs/rev-b/check.py
+python3 -B revb/check.py
+python3 -B revb/assess.py
+python3 -B revb/coupon.py
+python3 -B docs/rev-b/reader.py
+```
+
+[Model outputs](evidence/model.json) include the joint hypotheses, thermal sensitivities, stop trajectories, controller delays, clock statistics, corruption cases, encoder tests and golden frames. check.py recomputes and compares them with a relative tolerance of 1e-8 and an absolute floor of 1e-8. The optional --record flag overwrites the expected file and is reserved for intentional model revisions. assess.py checks recorded sweeps including deliberate failures. It never runs a solver or clears a hold.
+
+The [packet dictionary](protocol.json) uses little-endian integers. See [scheduling and units](../docs/rev-b/NETWORK.md) and [frame acceptance](control.py). A C++ decoder reads hexadecimal records on standard input. [Cross checks](cross.py) verify both decoders against the same bytes. [Service](service.py) is an offline, read-only fragment codec. Cyclic motion and service messages have separate entry points. There is no network listener, external clock discipline, authenticated onboarding, physical brake controller or bus driver in this implementation.
+
+## Logic
+
+```sh
+out=board/rev-b/out
+for step in lint test event plant study validate compensate route
+do
+  bash revb/hardware.sh "$step" || exit 1
+done
+python3 -B revb/timing.py "$out/logic" > "$out/timing.json"
+for step in plant study validate compensate
+do
+  cmp "$out/logic/$step.csv" "revb/evidence/$step.csv" || exit 1
+done
+```
+
+The following additional test reproduces an **expected failure** in the experimental configuration. Both variants route, but the heavy design has too few reported wire segments to pass independent calibration. Do not use its empty output file as timing evidence.
+
+```sh
+out=board/rev-b/out
+SEED=3 COMPENSATE=1 OUT="$PWD/$out/with_comp" bash revb/hardware.sh route
+python3 -B revb/timing.py "$out/with_comp"
+```
+
+The build references the unchanged A control engine, multiplier, sine table and complementary switch timing from fpga/dual and fpga/trial. [Test bench](rtl/bench.cpp) exercises trust-boundary inputs directly. The carrier is 20 kHz at 36 MHz. The internal input transaction stages ten words and accepts them atomically. Lease, sensor qualification, stop latch and clear inputs come from outside this block. The [resource fixture](rtl/fit.sv) serializes the staging port. Its pin order is arbitrary and incompatible with a physical board. No programming file is generated.
+
+Yosys and the local ABC binary synthesize for GW5A-25A. nextpnr-himbaechel routes with seed 2 by default targeting 43.2 MHz to test 20% frequency headroom. [Timing check](timing.py) invokes the original A wire-delay calibration and multiplier audit under the existing Apicula environment. Logic frequency reports exclude multiplier internals. The independent calculation uses the slowest multiplier arc in that timing table. External input and output timing, pin legality on a product, PLL startup and measured clock limits remain open.
+
+The short-window comparison corresponds to the early diode sign model, retained as a failed interpretation. To regenerate 30ms.csv use the default plant experiment with 600 settling samples for every command. The 400 ms test used 8,000 settling samples on the small steps. Both average 2,000 samples. The correction studies are shorter screening windows. Their ff values −1 and −2 identify the interpolated software hypothesis and the synthesized lookup logic respectively.
+
+## Circuit studies
+
+```sh
+out=board/rev-b/out
+mkdir -p "$out"
+python3 -B revb/stress.py "$out/stress.csv"
+python3 -B revb/refine.py "$out/stress.csv" "$out/refine.csv"
+python3 -B revb/edge.py "$out/edge.csv"
+python3 -B revb/leg.py "$out/leg.csv"
+```
+
+These import the previous A ngspice deck and charge functions from sim/02_gate_drive without editing them. Record the ngspice version. Numerical aborts can differ on other systems. Compare every completed peak, energy and solver outcome with the stored files. The generated KiCad drawing uses board/channel/schlib.py. Its nets, remaining warning and limits are described in the [pin register](BRIDGE.md). All prior code and library rights remain with their respective projects.
+
+## Recorder and known limitations
+
+The event store pins the most recent 200 records after the fiftieth post-trigger record. Its clock is 36 MHz. Timestamps use that clock, even when a trigger falls between samples. A reduced prehistory is valid following early startup. Reset loses volatile records. A requested clear requires an inhibited pair, no active cause and an idle writer. Saturated gap count reports missed ticks while pinned. The 256-pair fast ring remains separate.
+
+Memory is 4 × 1,024 × 16 physical bits of addressable words, of which 3,200 words are used. All 3,200 were read back in a wrap and trigger test. Record words 0–3 hold the low-first 64-bit clock count. Words 4–13 contain the two staged sets of phase currents, electrical angle and current request. Words 14–15 hold the preceding q estimates. This internal format differs from the host model's event record. Do not interchange traces. After shutdown, inputs can be stale and cannot establish current decay.
+
+The fit fixture shifts in a 20-bit staging register. For a read hold the address steady through the two-cycle pipeline. Bit 13 selects metadata, with selector 0 giving oldest index and count, 1 first cause, 2–3 gaps, 4–7 first time. Otherwise bit 12 selects the event memory, with frame and word in bits 11–4 and 3–0. Low addresses with both selects clear read the fast ring. This diagnostic port has no operational connection to a host device.
+
+Initial unbanked RAM synthesis produced width warnings. The four explicit banks removed those warnings. The earlier logic-only [seed 1 placement](evidence/seed1.txt) failed on a routing conflict. With the experimental correction in the earlier fixture, seed 2 produced only six route calibration pieces on H, below the ten-piece acceptance floor. Keep that outcome separate from later successful placements. Tool versions used include KiCad 10.0.8, ngspice 47, Verilator 5.054 and Yosys 0.66. Generated source locations and implementation versions can affect placement.
+
+## Local review copy
+
+The local package is for engineering review only. Open board/rev-b/out/Handbook.html after extracting. The ZIP contains the tracked source snapshot, held historical references, recorded study results, generated review pages, coupon schematic and local regression logs. Vendor PDFs, a Git history, tool installations and the separate Revision A archive are excluded. The hardware files under A retain all original holds. To recreate the package use a clean committed checkout on the original workstation with the archived regression logs, rebuild the handbook and coupon, and run `python3 -B revb/package.py`. The script hashes each entry and verifies the contents of the completed ZIP against the input bytes.

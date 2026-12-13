@@ -1,6 +1,6 @@
 # Motor controller engineering
 
-Start with [status](STATUS.md), [vision](PRODUCT-VISION.md), [owner review](DECISIONS.md#owner-review) and [architecture](ARCHITECTURE.md). Use [requirements](REQUIREMENTS.md) for scope and units, [verification](VERIFICATION.md) for evidence and [the next plan](REV-B-PLAN.md) for sequencing. The root documents supersede older product guidance. The process and tool rules in [CLAUDE.md](CLAUDE.md) apply alongside this file.
+Start with [implementation and open gates](revb/RESULT.md), [rebuild commands](revb/README.md), [status](STATUS.md), [vision](PRODUCT-VISION.md), [owner review](DECISIONS.md#owner-review) and [architecture](ARCHITECTURE.md). Use [requirements](REQUIREMENTS.md) for scope and units, [verification](VERIFICATION.md) for evidence and [the next plan](REV-B-PLAN.md) for sequencing. The root documents supersede older product guidance. The process and tool rules in [CLAUDE.md](CLAUDE.md) apply alongside this file.
 
 **Revision B engineering implementation is authorized.** Proceed autonomously under REV-B-PLAN.md using explicit provisional inputs. A is a frozen reference on engineering hold. No fabrication, purchases, external distribution, programming or powered hardware work. A new authorization is required for physical work.
 

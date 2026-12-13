@@ -13,6 +13,10 @@ layout R/L + heat     deterministic trace → independent replay and diff
 schematic and BOM → routing and assembly checks → engineering review → separate authorization
 ```
 
+## Implementation evidence
+
+[Gate results](revb/RESULT.md) and [rebuild](revb/README.md). A green regression can reproduce an expected failure. Unresolved hardware gates keep the design on hold.
+
 ## Run the planning checks
 
 From repository root run `python3 -B docs/rev-b/check.py`. This regenerates the four planning reports in memory, checks the example packet including corruption, verifies requirement coverage and document links, and tests the A source boundary. With the original local A archive present add `--archive board/dual/out/RevA-HOLD-2026-12-12.zip` to verify its digest and contents. See [reproduction](docs/rev-b/BASELINE.md) for the distinct hardware and simulation tests. Do not add planning files to A's make target.

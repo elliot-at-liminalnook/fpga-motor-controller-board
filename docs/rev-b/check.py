@@ -67,7 +67,7 @@ def documents():
             require(key in re.findall(r'\b[A-Z]+\d+\b',gates[t]),(key,t))
     risks=re.findall(r'^\| (R\d+) P[01] .*?\| (V[0-9, V]+)\.',(HERE/'AUDIT.md').read_text(),re.M)
     require(len(dict(risks))==11 and all(t in gates for _,vs in risks for t in vs.split(', ')),'risk mapping')
-    files=list(ROOT.glob('*.md'))+list(HERE.glob('*.md'))+[HERE/'review.html']
+    files=list(ROOT.glob('*.md'))+list(HERE.glob('*.md'))+list((ROOT/'revb').glob('*.md'))+[HERE/'review.html']
     count=0
     for p in files:
         s=p.read_text()

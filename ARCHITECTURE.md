@@ -1,5 +1,7 @@
 # Proposed Revision B architecture
 
+[What has been implemented and tested](revb/RESULT.md) · [Small-current response](revb/CONTROL.md)
+
 ## What I recommend
 
 Design for two ranges of effort with the same commands. Each proposed custom board controls two motors. Before committing to a heavy board, [compare two single-motor moteus-n1 controllers](docs/rev-b/COST.md#should-we-build-the-heavy-controller). They could handle the heavy joints while we focus on fine touch. The diagrams below describe the custom option.

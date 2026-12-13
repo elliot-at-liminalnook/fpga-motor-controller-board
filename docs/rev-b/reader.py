@@ -7,10 +7,13 @@ from os.path import relpath
 HERE=Path(__file__).resolve().parent
 ROOT=HERE.parents[1]
 OUT=ROOT/'board/rev-b/out'
-FILES=['ARCHITECTURE','GUIDE','DECISIONS','STATUS','PRODUCT-VISION','REQUIREMENTS',
+FILES=['RESULT','CONTROL','BRIDGE','REBUILD','ARCHITECTURE','GUIDE','DECISIONS','STATUS','PRODUCT-VISION','REQUIREMENTS',
        'TORQUE','PRECISION','RESULTS','CORNERS','POWER','NETWORK','AIRTIME','COST',
        'AUDIT','VERIFICATION','REV-B-PLAN','ROADMAP','BASELINE']
-PAGES={((ROOT if (ROOT/(f+'.md')).is_file() else HERE)/(f+'.md')):f.lower() for f in FILES}
+def source(f):
+    if f=='REBUILD':return ROOT/'revb/README.md'
+    return next(folder/(f+'.md') for folder in (ROOT,ROOT/'revb',HERE) if (folder/(f+'.md')).is_file())
+PAGES={source(f):f.lower() for f in FILES}
 E=html.escape
 
 def slug(text):
@@ -78,10 +81,10 @@ def chapter(p,key):
 
 def main():
     OUT.mkdir(parents=True,exist_ok=True)
-    labels=['Who does what?','Terms explained','Five choices','Current status','Product vision',
+    labels=['Engineering results','Small currents','Switching study','Rebuild and verify','Who does what?','Terms explained','Five choices','Current status','Product vision',
             'Requirements','Torque and grip','Accuracy budget','Numerical results','Timing sensitivity',
             'Power and faults','Network and recording','CAN traffic','Costs','Rev A audit','Test plan',
-            'Next 72 hours','Roadmap','Reproduce A']
+            'Implementation plan','Roadmap','Reproduce A']
     def nav():
         return ''.join(f'<a href="#{k}">{label}</a>' for k,label in zip(PAGES.values(),labels,strict=True))
     out='''<!doctype html><html lang="en"><head><meta charset="utf-8">

@@ -28,3 +28,9 @@ Missing answers do not turn example numbers into product requirements. No vendor
 | D8 | Supersede direct A register control with an atomic physical-unit protocol. Preserve A tooling against its own baseline. | A specific installed dependency needs an external adapter. Avoid embedding compatibility in the fast path. |
 
 Change a decision by recording the requirement, measured or modeled reason, counterexample, affected tests and replacement here. The [A decision log](board/decisions.md) remains historical.
+
+## Implementation decisions
+
+- **D-B1.** Keep 16-bit acquisition as the precision reference after the synthetic 14-bit cases missed the absolute-error allocation. Test actual noise and drift before downselecting parts. Compare [the campaign](revb/RESULT.md).
+- **D-B2.** A correction for switch timing is an experiment. Accepting the mean alone would hide excessive peaks. Keep the baseline unchanged until the [feedback study](revb/CONTROL.md) covers speed, drift, load and contact stability.
+- **D-B3.** Retain an existing drive option for moderate loads. The provisional 30 A continuous objective keeps a separate high-power study worthwhile. Implement only the [test schematic](revb/BRIDGE.md) at this gate. Never transfer the single-leg study into a production layout while stress and detection remain unresolved.

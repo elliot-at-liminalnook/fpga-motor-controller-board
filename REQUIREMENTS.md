@@ -1,6 +1,6 @@
 # Revision B requirements and evidence contract
 
-The [vision](PRODUCT-VISION.md) sets priority. The owner brief of December 12 governs B. The design is proposed. None of these B tests has established a physical result. IDs are stable across variants. One owner requirement may have several engineering tests. A target is a falsifiable starting point, never permission to operate.
+The [vision](PRODUCT-VISION.md) sets priority. The owner brief of December 12 governs B. See the [implementation status by verification gate](revb/RESULT.md). None of these B tests has established a physical result. IDs are stable across variants. One owner requirement may have several engineering tests. A target is a falsifiable starting point, never permission to operate.
 
 | Mark | Meaning |
 |---|---|

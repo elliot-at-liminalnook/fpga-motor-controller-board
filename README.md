@@ -1,6 +1,6 @@
 # Open robotics actuator controller
 
-**Revision B engineering is authorized. Revision A is routed and on engineering hold.** No hardware has been qualified.
+**[Revision B simulation and FPGA results](revb/RESULT.md) are available. Both revisions remain on engineering hold.** No hardware has been qualified.
 
 New to motor control? [Start with a cup and a robot hand](docs/rev-b/GUIDE.md).
 

@@ -27,3 +27,13 @@ Use the 72 hours as elapsed budgets, not labor quotes. One heavy solver, place-a
 If the critical path slips, cut in order the third range, H+ and extended voltage implementation, extra transports, external history depth, complete second layout and full-board layout. Keep the fault path, low-torque evidence, testable interface and honest failure record. Do not let unsupported optional features hide the baseline.
 
 Implementation boundaries are a B system schema, shared actuator RTL, transport adapters, profile-specific boards, common simulation harness, independent tests and versioned evidence. Choose paths outside A's Makefile globs until there is an explicit B build entry point. Keep archived fixtures immutable and record every imported source and license.
+
+## Execution record · December 12 Eastern
+
+The owner superseded the planning-only stop and authorized engineering implementation. The budget runs from December 13 at 01:49 UTC to December 16 at 01:49 UTC. The hour ranges above are allocations. A gate may be reached sooner. The [gate matrix](revb/RESULT.md) distinguishes passing simulations from unresolved requirements.
+
+- **Architecture and trade.** Frozen at 3965f40. Retain two ranges. Carry the moteus-n1 as a candidate for moderate duty and keep H as a model for the 30 A objective. No buying decision. Use synthetic fixtures until actual loads are known.
+- **Feasibility.** A ordinary switching and a short reproduced excessive voltage. Several modified configurations lowered the observed stress, but insufficient numerical convergence and driver evidence block the full bridge layout. Executed the single-leg schematic contingency. Detailed power entry, cooling and energy studies are sensitivity models only.
+- **Controls.** e29e80a introduced the scheduled host reference. 54b1420, 85c8521 and 2bf2276 added control, physical models, gate logic, independent decoders, timing exercises and the test schematic. 9c5704b captured the low-current study and A repeat. 59c5ca1 added the on-chip event recorder. The experimental correction stays off by default.
+- **Implementation boundary.** Routed internal compute fixtures on GW5A-25A using the local device database. No installed larger-device database was available for the other candidate. Retain portable tests, defer module choice. Physical ADC and network integration, external timing, coordinated fallback, complete schematics and board layout are open. No manufacturing output for B.
+- **Verification.** Reproduce with [these commands](revb/README.md). Repeated all A commands with two interruptions and independent continuations. Kept all failures. Physical work and any release remain separately prohibited.

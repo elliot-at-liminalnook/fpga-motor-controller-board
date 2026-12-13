@@ -1,6 +1,6 @@
 # Project state · December 12, 2026
 
-**Revision B planning is complete. The owner authorized engineering implementation. Revision A remains on engineering hold.** No physical performance, protection, manufacturing yield or human-contact safety has been established. No purchases, fabrication, programming or powered work.
+**[Revision B implementation checkpoint](revb/RESULT.md) is on engineering hold. Revision A remains on engineering hold.** No physical performance, protection, manufacturing yield or human-contact safety has been established. No purchases, fabrication, programming or powered work.
 
 [Read the plain-language guide](docs/rev-b/GUIDE.md) or [explore the design](docs/rev-b/review.html) locally. Change the grip, joint count, recording depth or current to compare the tradeoffs.
 
@@ -12,7 +12,8 @@
 
 | Baseline | Established | Boundary |
 |---|---|---|
-| B planning | [Numerical screens](docs/rev-b/RESULTS.md) for current, sampled control, heat, power and network sizing. [Review checks](VERIFICATION.md) are repeatable. | No B schematic, layout, bitstream, firmware or measured result. No component selected for production. |
+| B candidate 59c5ca1 | Offline dual motor control, independent decoders, encoder faults, switching and thermal simulation, FPGA fit, single-leg schematic. | [Small-current behavior](revb/CONTROL.md), [bridge](revb/BRIDGE.md), energy handling, physical support and external timing remain open. |
+| B planning | [Numerical screens](docs/rev-b/RESULTS.md) for current, sampled control, heat, power and network sizing. [Review checks](VERIFICATION.md) are repeatable. | See [implementation checks](revb/README.md). No production layout, complete device image or measured result. |
 | A integrated code 93bbe87 | Host drove two simulated motors. 25K placement met the specified 36 MHz clock. 101/110 command exits zero, including independent continuations. | **make check failed** at command 23. [Nine failures](board/dual/REGRESSION.md) and successful tests exposing hazards both matter. |
 | A review d4bed7c | Routed candidate R, clean project-profile board checks and 543 placements. [Full record](board/STATUS.md) and [backup instructions](docs/rev-b/BASELINE.md). | Switching stress even at ordinary current, driver, sensing, braking, recovery, heat, process and timing holds. Never submit. |
 

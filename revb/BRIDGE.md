@@ -27,3 +27,20 @@ The A driver integrates detection but has a drain slew problem. This isolated-dr
 The [switching study](stress.py) reuses A's controlled gate-current model and nonlinear switch approximations. The 22 Ω trial resistors and the U1 output impedance in this drawing are **not** equivalent to that stimulus. The finite-command [comparison](edge.py) changes only the transition of the driver current request. No claim of driver pin compliance, minimum pulse, reverse recovery, safe operating area, thermal impedance or short survival follows. The hardware still needs verified fault sensing independent of torque estimation. Do not route the full H board until those risks are closed.
 
 The ERC run checks all severities. Logical continuity is compared with the generated pin map using KiCad's XML export. This catches drawing errors but shares the map with the generator. A separate source review remains necessary. Local KiCad power flags model supply boundaries only.
+
+## Switching evidence at 9c5704b
+
+All voltage rows are simulated. A used the field extraction from M2B on routed R, 28.81964 nH and 1.91116 mΩ, with a nonlinear charge model. Replaying the ordinary command gave 141.35 V on the lower device against its 100 V rating. The elevated 60 A case produced approximately 171 V in the completed runs. The original gate network therefore fails independently of the short study.
+
+| Data | What changed | Completed attempts / attempts |
+|---|---|---:|
+| [Stress](evidence/stress.csv) | Five configurations. Trap at 0.2 and 0.1 ns and Gear at 0.1 ns | 59/96 |
+| [Refinement](evidence/refine.csv) | Both integration methods at 0.075 and 0.0375 ns on unresolved events | 34/92 |
+| [Finite command](evidence/edge.csv) | 1 ns source/sink crossfade on non-short events | 52/90 |
+| [Gate resistor](evidence/leg.csv) | Trial resistive driver on two 150 V geometries | 31/60 |
+
+A failed process or missing waveform leaves the case unresolved. A successful single waveform does not close a group. The stress study compares high, low, rail and opposite gate peaks to 0.2 V, channel and resistor energies to 2 µJ, and integrated charge and flux to 0.5%. A screen only concerns modeled switch voltage and final gate return. It cannot establish false turn-on immunity. Neither additional sweep healed all convergence failures. The solver reported time steps too small at the channel transition. The open rows remain part of the evidence.
+
+The [resistive study](leg.py) asks a narrower question about the gate network. It replaces the ideal commanded currents with a floating 4 ns voltage ramp and a fixed effective series resistance per path. Use 10–14 V bias and 0.55/2/5 Ω sensitivity values in addition to the gate resistors. [TI table 6.9 on page 9](https://www.ti.com/lit/ds/symlink/ucc21520.pdf#page=9) describes small-current output resistance. It does not characterize dynamic pull-up strength with those numbers. The model omits current limiting, nonlinear driver impedance and common-source inductance. Among completed runs the inactive gate reached 2.96 V with 22 Ω and 2.85 V with 4.7 Ω. The 4.7 Ω example reached 101.73 V across a switch. Neither resistor can be accepted without hot threshold, false conduction, current, delay and power data. No conclusion is drawn from the missing runs.
+
+For the schematic, a 667 ns input pulse is comparable to the nominal 680 ns protection interval. The discrete logic's gap and actual driver processing interact. Do not assume an input pulse appears unmodified on the switch. Pulse acceptance, invalid-sample handling, both directions, negative current, high-duty stationary bias, pin limits and fault paths still require explicit analysis.
