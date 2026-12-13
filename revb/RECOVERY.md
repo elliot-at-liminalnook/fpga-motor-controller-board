@@ -97,3 +97,25 @@ The event test and both pair benches passed. The [revised seed 2 fixture](eviden
 ## Stale support feedback
 
 The original release model accepted delayed feedback indefinitely if the caller forgot to set its expiry flag. [The interlock](support.py) now checks a coherent acquisition timestamp against a monotonic local clock. It rejects duplicate, stale, future and pre-request release data, backward time, excessive sample gaps, invalid logic levels and a missing release confirmation. A fresh applied proof and a new request are required after failure. The examples use a strict 1 ms sample window and 20 ms transfer timeout. Both are test inputs pending a real support interface. These are separate from the mechanical stopping delay. A stopped host cannot execute this check, so a physical independent watchdog remains essential.
+
+## Can shutdown beat the sensor range?
+
+**Do not rely on the 2.2 kΩ default pull-up as the only fast backup.** In the modeled fault all 36 passive cases crossed the 80 A measurement span before the conducting channel fell below 10% of load. The active backup with a 10 Ω gate resistor stayed inside that timing window in 12 of 12 cases, with only 63 ns left at worst. The 15 Ω option had less than 2 ns left. With 22 Ω, ten of twelve missed. Favor investigating active disable with 10 Ω and a short clamp path. Do not change the schematic values or trip policy on this model alone.
+
+[Coupled screen](shutdown.py) takes the measured simulation times from the [latch cases](evidence/veto.csv) and schedules the falling command on a conducting switch. A signed load ramps from 60 A to 90 A magnitude in 1 µs starting at 1.5 µs and holds at 90 A. The imposed ramp continues after commutation. Thus the reported interval measures transfer out of the driven channel, not time to stop winding current. The load crosses the provisional sensor span after 666.7 ns. A different fault inductance, supply or return path could give a radically different result.
+
+| Only available path | Gate Ω | Groups below 667 ns | Latest transfer ns | Highest switch V after fault | Largest channel µJ after fault |
+|---|---|---|---|---|---|
+| PWM mask | 10 | 12/12 | 479 | 91.6 | 162 |
+| PWM mask | 15 | 12/12 | 541 | 85.2 | 219 |
+| PWM mask | 22 | 12/12 | 643 | 81.8 | 301 |
+| Active DIS | 10 | 12/12 | 604 | 93.1 | 177 |
+| Active DIS | 15 | 12/12 | 665 | 86.1 | 236 |
+| Active DIS | 22 | 2/12 | 767 | 82.3 | 322 |
+| Passive DIS | 10 | 0/12 | 860 | 96.0 | 207 |
+| Passive DIS | 15 | 0/12 | 920 | 88.0 | 273 |
+| Passive DIS | 22 | 0/12 | 1022 | 83.5 | 369 |
+
+[All 324 traces summarized by run](evidence/shutdown.csv) and [108 comparisons](evidence/shutdown-summary.csv) cover both signs and mounting cases, the three paired drive settings above, and the short clamp. The delay includes 45 ns for the mask path after detection. Both DIS examples assume 45 ns of **unverified** propagation after charging 100 pF to 70% through 50 Ω or 2.2 kΩ. A starts falling at 276 ns, active B at 402 ns and passive B at 660 ns. The additional gate discharge is solved in ngspice. Integrated channel energy includes conduction from fault onset through the remainder of the record. Each maximum may come from a different run.
+
+All comparison groups met the same numerical tolerances with additional 1 ns transfer and 0.2 A channel peak spread checks. These numerical results cannot establish independent cutoff or peak survival. Detector saturation, reverse recovery, nonlinear driver sink capability, actual DIS response, fault energy recirculation, hard shorts and shared failures remain open. Verify device stress and interruption separately from the sensor range.

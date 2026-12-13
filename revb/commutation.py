@@ -66,6 +66,9 @@ wrdata data {vectors}
 
 def simulate(config,amps,bus,gate,clamp,step,method,bias=12,scale=1,pull=2,clamp_nH=1):
     text=deck(config,amps,bus,gate,clamp,step,method,bias,scale,pull,clamp_nH)
+    return measure(text,config,amps,bus,bias)
+
+def measure(text,config,amps,bus,bias,observe=None):
     with tempfile.TemporaryDirectory() as td:
         Path(td,'b.cir').write_text(text)
         p=subprocess.run(['ngspice','-b','b.cir'],cwd=td,text=True,capture_output=True,timeout=35)
@@ -84,10 +87,13 @@ def simulate(config,amps,bus,gate,clamp,step,method,bias=12,scale=1,pull=2,clamp
     check(max(abs(gh[0]),abs(gl[0]))<.01 and abs(i[0]-min(amps,0))<.01,"initial bias")
     if amps<0:h,l,gh,gl,ih,il=l,h,gl,gh,il,ih
     check(max(gh)>bias*.7 and max(ih)>abs(amps)*.8,"missing switching edge")
-    return dict(driven_V=max(h),opposite_V=max(l),off_V=max(gl),off_min_V=min(gl),idle_A=max(il),
+    result=dict(driven_V=max(h),opposite_V=max(l),off_V=max(gl),off_min_V=min(gl),idle_A=max(il),
                 gate_end_V=gh[-1],gate_max_V=max(gh),gate_min_V=min(gh),
                 heat_uJ=np.trapezoid(np.maximum(h*ih,0),t)*1e6,
                 damp_uJ=rs*np.trapezoid(j*j,t)*1e6,flux=flux,charge=charge)
+
+    if observe:result.update(observe(t,h,l,gh,gl,ih,il))
+    return result
 
 def run(path,scale=1,reference=False):
     with open(path,'w') as f:

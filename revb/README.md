@@ -118,3 +118,13 @@ python3 -B revb/motor.py board/rev-b/out/logic/motor.csv > board/rev-b/out/motor
 ```
 
 This exploratory test changes bus voltage and winding inductance independently with fixed winding resistance and controller tuning. It makes no claim that a real motor changes only its inductance. Compare the 48 V nominal subset against the heavy intersample evidence before using other points. Each setting includes 192 nonzero commands and 96 release cases. The repeated default route after the recorder change should be compared to [recorder timing](evidence/recorder-clear-timing.json).
+
+## Shutdown timing
+
+```sh
+python3 -B revb/shutdown.py board/rev-b/out/shutdown.csv
+python3 -B revb/shutdown.py --compare board/rev-b/out/shutdown.csv > board/rev-b/out/shutdown-summary.csv
+cmp board/rev-b/out/shutdown-summary.csv revb/evidence/shutdown-summary.csv
+```
+
+The fault input is an imposed ramp. A positive margin only means the modeled conducting channel fell below the screening criterion before sensor span was exceeded.
