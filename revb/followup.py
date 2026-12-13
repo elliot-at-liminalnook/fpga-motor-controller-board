@@ -88,6 +88,26 @@ def run():
         if status=='consistent':
             check(float(x['idle_A'])>10,'unintended channel current')
         if status=='disagreement':check(float(x['di'])>.2,'tap disagreement')
+    compare('bias-summary.csv',idle.compare,E/'bias-anode.csv',E/'bias-cathode.csv',mode='bias')
+    for x in rows('bias-summary.csv'):
+        missing=x['gate']=='10' and x['amps']=='-60' and x['idle_bias_V']=='-2' and x['common_nH']!='0.25'
+        check(x['status']==('missing' if missing else 'consistent'),'bias solver')
+        if not missing:
+            quiet=x['idle_bias_V']=='-2' and float(x['common_nH'])<=.5
+            check((float(x['idle_A'])==0)==quiet,'off drive sensitivity')
+    dual=[E/f'dual-{s}.csv' for s in ('anode','cathode','hint')]
+    for file,paths in [('dual-summary.csv',dual[:2]),('dual-full.csv',dual)]:
+        compare(file,idle.compare,*paths,mode='dual')
+        valid=[r for r in rows(file) if r['status']=='consistent']
+        slow=[r for r in valid if r['gate']=='15']
+        check(len(valid)==11 and len(slow)==6 and max(float(r['peak_V']) for r in valid)>156
+              and max(float(r['peak_V']) for r in slow)<139
+              and all(float(r['idle_A'])==0 for r in slow),'dual supply stress')
+    light=[E/f'light-{s}.csv' for s in ('anode','cathode','cathode3','anode5')]
+    for file,paths,converged in [('light-summary.csv',light[:2],6),('light-full.csv',light,8)]:
+        compare(file,idle.compare,*paths,mode='light')
+        check(sum(x['status']=='consistent' for x in rows(file))==converged,'light coverage')
+    compare('phase-heat.csv',snubber_heat.phases)
     compare("diode-summary.csv",diode_bridge.compare,E/'diode.csv')
     check(sum(bool(x['error']) for x in rows('diode.csv'))==41,'bridge failures')
     for tau,complete,high in [('0',32,0),('30',17,2),('48',14,10)]:

@@ -46,4 +46,57 @@ def run():
         w.writerow([gate,cap,peak,c,d,sink,r,steady(m,9/kt(H)),steady(m,30),delta,
                     required,amps,time,status])
 
-if __name__=='__main__':run()
+def phase_curve(gate):
+    import numpy as np
+    # Take the higher loss across both signs at each measured magnitude.
+    records=[]
+    for file in ('light-full.csv','relative-final.csv'):
+        with (ROOT/'evidence'/file).open() as f:
+            records.extend(r for r in csv.DictReader(f)
+                           if r['gate']==gate and r.get('nF','2.2')=='2.2')
+    channel=[0.]
+    combined=[0.]
+    for current in (5,15,30,60):
+        pair=[r for r in records if abs(int(r['amps']))==current]
+        check({int(r['amps']) for r in pair}=={-current,current} and
+              len(pair)==2 and all(r['status']=='consistent' for r in pair),'light coverage')
+        channel.append(.02*max(float(r['heat_uJ']) for r in pair))
+        combined.append(.02*max(sum(float(r[k]) for k in ('heat_uJ','rc_uJ','damp_uJ'))
+                                for r in pair))
+    return np.array(channel),np.array(combined)
+
+def phase_peak(curves,amps,minimum,step,sink=2,r=1.4):
+    import numpy as np
+    # Worst steady local junction on axis A. Axis B independently chooses
+    # its hottest plate angle. Loads and switching frequency are identical.
+    angles=np.arange(0.,60.+step/2,step)[:,None]+np.array([0.,120.,240.])
+    i=amps*np.abs(np.cos(np.deg2rad(angles)))
+    check(np.allclose((i*i).sum(axis=1),1.5*amps**2,rtol=1e-12,atol=1e-12),'phase sum')
+    ch,sw=[np.interp(np.maximum(minimum,i),[0.,5.,15.,30.,60.],c) for c in curves]
+    f=H['fet']*r
+    axis=1.5*amps**2*(f+H['shunt'])+sw.sum(axis=1)
+    local=3*np.max(i*i*f+ch,axis=1)
+    heat=axis+max(axis)+2
+    hottest=45+sink*heat+local
+    required=np.min((110-45-local)/heat)
+    check(np.isclose(max(45+required*heat+local),110),'angle cooling intercept')
+    return max(hottest),required,max(sw.sum(axis=1))
+
+def phases():
+    w=csv.writer(sys.stdout,lineterminator='\n')
+    w.writerow('gate amplitude_A minimum_A peak_C required_K_W switching_axis_W linear_C delta_C step_delta_C status'.split())
+    for g,c,plate,hot,_ in coefficients():
+        if c!='2.2':continue
+        curves=phase_curve(g)
+        ref=Model(2,1.4,2,.1,switching_W_A=plate,local_switch_W_A=hot)
+        for amps,minimum in product((5,9/kt(H),30,60),(0,5)):
+            a=phase_peak(curves,amps,minimum,.5)
+            b=phase_peak(curves,amps,minimum,.05)
+            check(abs(a[0]-b[0])<.005 and abs(a[1]-b[1])<.001,'angle refinement')
+            old=steady(ref,amps)
+            w.writerow([g,amps,minimum,b[0],b[1] if b[1]>0 else None,b[2],old,
+                        b[0]-old,b[0]-a[0],'possible_model' if b[1]>0 else 'local_exceeds'])
+
+if __name__=='__main__':
+    if sys.argv[1:]==['--phase']:phases()
+    else:run()

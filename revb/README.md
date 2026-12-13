@@ -373,3 +373,23 @@ python3 -B revb/idle.py --bias-summary "$d"/bias-{anode,cathode}.csv
 ```
 
 See [threshold sensitivity](STORAGE.md#can-the-other-switch-turn-on) for scope. The extra tests change the shared source path, load or idle gate bias separately.
+
+For the light-load comparison repeat the entire grid twice, then recompute the phase-angle sensitivity from the checked-in tables.
+
+```sh
+python3 -B revb/idle.py --light "$d/light-cathode3.csv" cathode 3
+python3 -B revb/idle.py --light "$d/light-anode5.csv" anode 5
+python3 -B revb/idle.py --light-summary "$d"/light-{anode,cathode,cathode3,anode5}.csv
+python3 -B revb/snubber_heat.py --phase
+```
+
+Test [both gate supplies](STORAGE.md#both-gates-on-the-same-supplies) with the same output directory.
+
+```bash
+for p in anode cathode; do
+  python3 -B revb/idle.py --dual "$d/dual-$p.csv" "$p" 1
+done
+python3 -B revb/idle.py --dual "$d/dual-hint.csv" hint 3
+python3 -B revb/idle.py --dual-summary "$d"/dual-{anode,cathode}.csv
+python3 -B revb/idle.py --dual-summary "$d"/dual-{anode,cathode,hint}.csv
+```

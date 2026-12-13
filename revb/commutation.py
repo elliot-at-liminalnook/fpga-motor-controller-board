@@ -109,7 +109,7 @@ def transient(text):
         if p.returncode or 'aborted' in p.stderr.lower() or not Path(td,'data').exists():
             raise RuntimeError(p.stderr[:240])
         return np.loadtxt(Path(td,'data'))
-def measure(text,config,amps,bus,bias,observe=None,aux=0,source_nh=0,common=0,idle_bias=0):
+def measure(text,config,amps,bus,bias,observe=None,aux=0,source_nh=0,common=0,idle_bias=0,drive_low=0):
     values=transient(text)
     t,h,l,gh,gl,ih,il,*tails=values.T
     vh=vl=0
@@ -126,7 +126,7 @@ def measure(text,config,amps,bus,bias,observe=None,aux=0,source_nh=0,common=0,id
         return float(max(abs(q-(y[1:]-y[0])))/max(abs(y-y[0])))
     flux=error(bus-h-l-vh-vl-i*r*.001,ind*1e-9*i)
     charge=error(j,cap*1e-9*vc) if cap else None
-    expected_h,expected_l=(0,idle_bias) if amps>0 else (idle_bias,0)
+    expected_h,expected_l=(drive_low,idle_bias) if amps>0 else (idle_bias,drive_low)
     check(max(abs(gh[0]-expected_h),abs(gl[0]-expected_l))<.01
           and abs(i[0]-min(amps,0))<.01,"initial bias")
     if amps<0:h,l,gh,gl,ih,il=l,h,gl,gh,il,ih

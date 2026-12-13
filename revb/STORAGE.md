@@ -80,3 +80,25 @@ At the original resistance the frame estimates are 109.21 and 114.61 °C. With t
 **Keep the shared gate return short even with switch damping.** With the 3.0 V idle threshold, 10 Ω drive, 1 nH clamp and the same 2.2 nF components, increasing the shared portion of each 2 nH source connection reduced peak drain voltage but increased unwanted conduction. At ±60 A the largest peak went from 137.70 V at 0.25 nH shared to 125.84 V at 0.5 nH and 106.13 V at 1 nH. Over those same steps the largest modeled idle current rose from 0.010 A to 18.36 A and then 70.84 A. Increasing drive resistance to 15 Ω still gave 54.72 A at 1 nH. A conducting second device is an unacceptable way to absorb a spike.
 
 The [anode](evidence/tap-anode.csv) and [cathode](evidence/tap-cathode.csv) trials had seven solver failures. [Seven groups agreed](evidence/tap-summary.csv). The 15 Ω negative case at 0.5 nH was incomplete. All four 1.5 nH cases exceeded the 0.2 A agreement tolerance. None is counted as passing. These assumed inductances require physical verification. The earlier zero-storage curves do not bound this effect.
+
+## Bias on the idle transistor
+
+For the 2.5 V threshold sensitivity, drive only the idle gate toward −2 V with its clamp tied to that same supply. Leave the switching device at 0 to 12 V. With the 0.25 nH shared source path, the calculated unwanted channel current disappeared for both resistors and polarities. At 1 nH the idle device still carried 37.62 A with 10 Ω in the positive case and up to 22.41 A with 15 Ω. Do not use a negative supply as a substitute for reducing shared inductance.
+
+The [anode](evidence/bias-anode.csv) and [cathode](evidence/bias-cathode.csv) studies had 21 solver failures. [22 comparisons](evidence/bias-summary.csv) agreed. Two 10 Ω, −60 A cases at −2 V were incomplete, with 0.5 and 1 nH shared. This is an ideal supply sensitivity, without a design for creating or monitoring that rail. It excludes the change in drive timing that would occur if both gates used that supply.
+
+## How much does the low-current loss assumption matter?
+
+[Eight additional light-load groups](evidence/light-full.csv) used the original 0 to 12 V drive, 3.5 V threshold, 1 nH clamp and 2.2 nF switch network. The [first comparison](evidence/light-summary.csv) was missing both 10 Ω cases at 5 A. Two repeats with different charge scaling completed the grid. Across 96 attempts 51 succeeded. The 10 Ω channel, damping and added resistors consumed about 30 µJ per recorded event at 5 A. Scaling the 60 A result down linearly would predict only 21 µJ.
+
+The [angle sweep](snubber_heat.py) interpolates the larger loss from the two polarities at 5, 15, 30 and 60 A. Below 5 A the alternatives taper to zero or retain the 5 A loss. One channel carries the hottest phase and its peer independently maximizes plate heating. Comparing 0.5° and 0.05° grids changed peak temperature by less than 0.005 °C.
+
+[Steady temperatures](evidence/phase-heat.csv) use the 2 K/W frame, 45 °C ambient and 1.4 resistance factor. At 5 A the two assumptions raise the estimate by 1.54 to 4.31 °C over the earlier linear screen. At the example holding current the increase is 0.45 to 1.35 °C. At 30 A the angle results are 121.68 and 126.08 °C for 10 and 15 Ω. Both exceed the provisional 110 °C point. For sustained 60 A even the local rise alone exceeds available headroom, so the required cooling path is blank. The extreme temperatures are mathematical extrapolations outside useful operation. The 60 A goal is a burst goal.
+
+## Both gates on the same supplies
+
+Give both drivers the same ideal −2 to 12 V range. Retain the 2.5 V idle threshold, 2 nH total source path, 1 nH idle clamp connection, 48 ns transit time and the 2 Ω, 2.2 nF, 1 nH network across each transistor. Test ±60 A with 0.25 and 0.5 nH shared paths. The 50.4 V case represents a full pack and 60.3 V is elevated link stress.
+
+[Eleven of sixteen groups agreed](evidence/dual-full.csv). The 10 Ω model reached 156.62 V under stress. With 15 Ω all four full-pack cases stayed below 120 V and both positive stress cases stayed below 139 V. Those six groups showed no idle channel current. Neither resistor has complete reverse-current stress coverage. The [first comparison](evidence/dual-summary.csv) and a repeat with different charge scaling and DC starting guesses have the same five gaps. Across 144 solves 65 failed. A missing comparison gives no margin credit.
+
+The slower edge warrants further study. Its costs include additional heat and a separate negative supply with startup, undervoltage and loss-of-bias behavior to validate. The phase temperature estimates above still use 0 to 12 V. No timing, cooling or voltage rating changes follow from this screen.

@@ -53,7 +53,7 @@ def compare(*paths,relative=False):
                 groups[key[:3]].append(r)
     report(groups,'gate amps nF')
 
-def report(groups,header,extra=''):
+def report(groups,header,extra='',drive_low=0):
     w=csv.writer(sys.stdout,lineterminator='\n')
     w.writerow((header+' status peak_V off_V idle_A heat_uJ damp_uJ rc_uJ rc_A rc_V recovery_nC reverse_A channel_A diode_uJ'+extra+' dv de di dq residual').split())
     for key,rows in groups.items():
@@ -73,7 +73,7 @@ def report(groups,header,extra=''):
         dq=spread('recovery_nC')
         residual=max(values('flux')+values('charge')+values('source_flux')+values('rc_error'))
         good=(dv<=.2 and de<=2 and di<=.2 and dq<=max(1,.01*max(values('recovery_nC')))
-              and residual<=.005 and max(map(abs,values('gate_end_V')))<.5)
+              and residual<=.005 and max(abs(v-drive_low) for v in values('gate_end_V'))<.5)
         w.writerow([*key,'consistent' if good else 'disagreement',
                     max(values('driven_V')+values('opposite_V')),
                     *(max(values(k)) for k in

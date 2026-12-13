@@ -33,14 +33,7 @@ def reference(text,point):
     check({'Vbus','Iload','Clocal','Ltl'}<=changed,'return topology')
     return '\n'.join(out)+'\n'
 
-def one(g,a,n,k,tau,m,h,scale=1,settle=3000,*,snub=0,lead=1,damped=False,point=None,
-        idle_vth=None,clamp_nh=1,idle_bias=0):
-    c=CONFIGS[3]
-    text=deck(c,a,50.4,g,.4,h,m,scale=scale,source_nh=n,common=k,clamp_nH=clamp_nh)
-    text=sink_path(text,g,a)
-    # Alternate loaded DC start avoids an artificial current-source ramp.
-    # The gate voltage hint is not a constraint on the operating point.
-    text=preload(text,a,h,settle) if settle else text.replace('.ic v(gh)','.nodeset v(gh)')
+def storage_network(text,a,tau,m,settle,snub,lead,damped,point,idle_vth,idle_bias,bus):
     text=text.replace('D(Is=',f'D(TT={tau}n Is=')
     # Probe only the idle diode. Its channel current and the existing nonlinear
     # capacitors bypass the probe. Both diodes have the same transit time.
@@ -85,13 +78,28 @@ def one(g,a,n,k,tau,m,h,scale=1,settle=3000,*,snub=0,lead=1,damped=False,point=N
         text=text.replace('.options ','\n'.join(lines)+'\n.options ')
         text=text.replace('i(Vsense)\n','i(Vsense) i(Lshi) v(phi,ph) i(Lslo) v(plo)\n')
     if point=='hint':
-        check(a in (-5,-15,-30) and not settle,'loaded DC hint')
+        check(a in (-5,-15,-30,-60) and not settle,'loaded DC hint')
         text=reference(text,'d1')
         # Newton starting guesses only. Never constrain the transient.
-        drop={-5:'.81',-15:'.84',-30:'.86'}[a]
-        rail=-50.4+.0015*a
-        text=text.replace('.options ',f'.nodeset v(ret)={rail:g} v(gh)={drop} v(ph)={drop}\n.options ')
+        drop={-5:'.81',-15:'.84',-30:'.86',-60:'.88'}[a]
+        rail=-bus+.0015*a
+        text=text.replace('.options ',f'.nodeset v(ret)={rail:g} v(gh)={float(drop)+idle_bias:g} v(ph)={drop}\n.options ')
     elif point:text=reference(text,point)
+    return text
+
+def one(g,a,n,k,tau,m,h,scale=1,settle=3000,*,snub=0,lead=1,damped=False,point=None,
+        idle_vth=None,clamp_nh=1,idle_bias=0,drive_low=0,bus=50.4):
+    c=CONFIGS[3]
+    text=deck(c,a,bus,g,.4,h,m,scale=scale,source_nh=n,common=k,clamp_nH=clamp_nh)
+    text=sink_path(text,g,a)
+    if drive_low:
+        check(drive_low==idle_bias==-2 and not settle and text.count('PULSE(0 12 ')==1,
+              'symmetric gate supplies')
+        text=text.replace('PULSE(0 12 ',f'PULSE({drive_low} 12 ')
+    # Alternate loaded DC start avoids an artificial current-source ramp.
+    # The gate voltage hint is not a constraint on the operating point.
+    text=preload(text,a,h,settle) if settle else text.replace('.ic v(gh)','.nodeset v(gh)')
+    text=storage_network(text,a,tau,m,settle,snub,lead,damped,point,idle_vth,idle_bias,bus)
     def probe(t,driven,idle,gh,gl,ih,il,d,*extra):
         ns=t*1e9-settle
         check(abs(d[0]-abs(a))<.1,'freewheel')
@@ -115,7 +123,7 @@ def one(g,a,n,k,tau,m,h,scale=1,settle=3000,*,snub=0,lead=1,damped=False,point=N
                      rc_V=max(max(abs(vt)),max(abs(vb))),
                      rc_error=max(charge(top,vt),charge(bot,vb)))
         return r
-    return measure(text,c,a,50.4,12,probe,5 if snub else 1,source_nh=n,common=k,idle_bias=idle_bias)
+    return measure(text,c,a,bus,12,probe,5 if snub else 1,source_nh=n,common=k,idle_bias=idle_bias,drive_low=drive_low)
 
 def run(path,scale=1,settle=3000):
     check(abs(fit(.5,220)-30)<.5 and abs(fit(1,820)-48)<.5,'bracket')
