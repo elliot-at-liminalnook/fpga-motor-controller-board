@@ -59,3 +59,7 @@ Keep goals separate from hard device constraints and from the [operating hypothe
 | Headroom | ≥20% post-route logic, RAM and DSP headroom on chosen device, positive worst-case external timing and ≥20% estimated clock slack against target frequency. | Include recorder, CDC, debug and selected transport in the same build. Confirm pin and power reserves. |
 
 Owner inputs required for release include joint torque and accuracy by task, allowable speed and travel, burst duty, pack limits, ambient and cooling, sensor ranges and actual mechanical support. [Review decisions](DECISIONS.md#owner-review) collect the choices.
+
+## Physical board deliverables
+
+**Owner direction, December 13 · FAB1, REP1, ELE1–4, SAF1–4 and SEN1–3.** Implement the [two-axis PCB](board/rev-b/README.md) through all [six physical design stages](REV-B-PLAN.md#physical-board-run). Report schematic, placement, copper, model, export and release state separately under V1–V10. Preserve the existing limits, failed examples and physical holds. The files are for local owner review.

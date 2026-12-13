@@ -1,5 +1,7 @@
 # Project state · December 13, 2026
 
+**Active priority** — [Revision B physical design](board/rev-b/README.md) through the [manufacturing package](REV-B-PLAN.md#physical-board-run). The earlier checkpoint below describes the model and single-leg study. No physical work is authorized.
+
 [Power and protection](revb/RECOVERY.md) · December 13 follow-up covers switching in both directions, independent shutdown and loaded joints during power loss. All physical gates remain open.
 
 **[Revision B implementation checkpoint](revb/RESULT.md) is on engineering hold. Revision A remains on engineering hold.** No physical performance, protection, manufacturing yield or human-contact safety has been established. No purchases, fabrication, programming or powered work.

@@ -55,3 +55,16 @@ The [combined H trial](revb/RECOVERY.md#measure-and-retain-overrange-during-load
 - [Receiver threshold](revb/RECOVERY.md#receiver-threshold-and-the-shortest-trip) and loading still require a real detector envelope. Preserve first-clear and short-event failure tests. [Explore unpowered travel](docs/rev-b/review.html#support) before choosing an external mechanism. A request to hold position does not supply energy.
 - [Command snapshots](revb/RECOVERY.md#receive-buffers-during-coordinated-motion) prevent buffer reuse from changing a group after validation. The projection and gain alternatives remain experiments. Keep correction disabled and the commissioned current limits unchanged.
 - Rebuild the [held archive](revb/README.md) from committed sources. Verify its manifest after extraction. Keep A and B on engineering hold. No B manufacturing release, external distribution or physical operation is authorized.
+
+## Physical board run
+
+On December 13 after the debugging run, the owner authorized a full offline board design including manufacturing exports. This supersedes the earlier layout stop and time allocation for this work. Keep both revisions on hold. Use [dual H](board/rev-b/README.md) as the first physical target.
+
+1. Select component order codes, land patterns, sources and interfaces. Record uncertainty and alternatives.
+2. Generate the complete schematic, independent pin register and electrical checks. Review every shared supply, reference, inhibit and sensor connection.
+3. Place the parts, confirm mounting, cooling and cable clearance, and specify a manufacturable stack.
+4. Design the high-current paths, returns and sensitive routes, then route remaining signals. Check rules, unconnected pairs, schematic parity and negative controls.
+5. Use filled copper for DC, current distribution and loop analysis, compare the switching and thermal models and revise weak paths. Retain unresolved dependencies on fabrication, installation, parts and physical validation.
+6. Export editable source, schematic, copper, mask, legend, paste, outline, drills, netlist, BOM, assembly positions, drawings, build notes, verification evidence and hashes. Inspect the exported files independently and recheck the archive after extraction.
+
+Preserve time for independent readback and packaging. Physical isolation, containment, real load support and operator approval remain mandatory release gates.

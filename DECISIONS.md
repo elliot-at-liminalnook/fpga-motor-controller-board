@@ -36,3 +36,9 @@ Change a decision by recording the requirement, measured or modeled reason, coun
 - **D-B1.** Keep 16-bit acquisition as the precision reference after the synthetic 14-bit cases missed the absolute-error allocation. Test actual noise and drift before downselecting parts. Compare [the campaign](revb/RESULT.md).
 - **D-B2.** A correction for switch timing is an experiment. Accepting the mean alone would hide excessive peaks. Keep the baseline unchanged until the [feedback study](revb/CONTROL.md) covers speed, drift, load and contact stability.
 - **D-B3.** Retain an existing drive option for moderate loads. The provisional 30 A continuous objective keeps a separate high-power study worthwhile. Implement only the [test schematic](revb/BRIDGE.md) at this gate. Never transfer the single-leg study into a production layout while stress and detection remain unresolved.
+
+## Physical design authorization · December 13
+
+**D-B4 · owner.** Prioritize the complete Revision B board through component selection, schematic, stack and placement, routing, actual copper analysis and a local manufacturing package. This supersedes the coupon-only limit on offline engineering in D-B3. It does not authorize fabrication or any physical work. A remains frozen. Keep failed checks and independent safety gates visible even when the manufacturing files are complete.
+
+**D-B5 · engineering selection.** Start with [dual H](board/rev-b/README.md), where thermal and switching constraints make real placement essential. P remains the precision design track. A different sensing range or alternate power stage needs separate qualification.
