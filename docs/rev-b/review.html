@@ -11,12 +11,19 @@
 <header><div><div class="tag">Robotics &nbsp; / &nbsp; Revision B &nbsp; / &nbsp; Owner review</div>
 <h1>One control interface.<br>Two ranges of effort.</h1>
 <p>A small drive for fine contact and a heavy drive for loaded motion. Both speak the same language, run local loops and record what happened.</p>
-<nav><a href="../../revb/RESULT.md">Engineering results</a><a href="../../revb/RECOVERY.md">Power and protection</a><a href="../../revb/STORAGE.md">Switching risk</a><a href="../../revb/SHARED.md">Shared battery</a><a href="GUIDE.md">Terms explained</a><a href="#grip">Grip precision</a><a href="#scale">Robot scale</a><a href="#heat">Heat</a><a href="#review">Decisions</a></nav></div></header>
+<nav><a href="../../revb/RESULT.md">Engineering results</a><a href="../../revb/RECOVERY.md">Power and protection</a><a href="../../revb/STORAGE.md">Switching risk</a><a href="../../revb/SHARED.md">Shared battery</a><a href="GUIDE.md">Terms explained</a><a href="#response">Reversal</a><a href="#grip">Grip precision</a><a href="#scale">Robot scale</a><a href="#heat">Heat</a><a href="#review">Decisions</a></nav></div></header>
 <main><section><div class="tag">Proposed family · two motors per node</div>
 <div class="cards"><article class="precision"><small>Precision · P</small><strong>±8 A sensing</strong><p>Hands and small mechanisms. Study 2 A steady and 5 A burst. Use direct contact sensing when force matters.</p></article>
 <article class="heavy"><small>Heavy · H</small><strong>±80 A sensing</strong><p>Legs, wheels and arms. Target 30 A continuous and 60 A peak per motor. Duration and cooling remain open.</p></article>
 <article class="wait"><small>Hold for evidence · G</small><strong>±40 A sensing</strong><p>Consider a middle board only if arm tests expose a real gap or recurring cost savings justify a third design.</p></article></div>
 <div class="note">Both revisions remain on hold. The simulations exposed voltage spikes even at ordinary loads. Added damping helped in one layout model. Sensor span alone cannot establish a current rating. No Revision B hardware has been built.</div></section>
+<section id="response"><div class="tag">Heavy controller · simulated reversal</div>
+<h2>Could a tiny command cause a sudden jerk?</h2>
+<p>The original experimental correction was meant to help the motor respond to small requests. When we asked for the same small effort in the opposite direction, the model briefly produced almost 33 times the requested current magnitude. Averaging later samples hid the problem.</p>
+<div class="cards"><article><small>Command</small><strong>+50 to −50 mA</strong><p>Reverse the requested direction while holding the shaft still in simulation.</p></article>
+<article class="heavy"><small>Fourth switching period</small><strong>1,644 mA peak</strong><p>The largest absolute current in the first two milliseconds of the worst case.</p></article>
+<article><small>Later average</small><strong>−50.69 mA</strong><p>The same case appears accurate across the original eight-millisecond scoring window.</p></article></div>
+<p class="note">The default controller keeps this correction off. Current alone cannot tell us how much force a person would feel. <a href="../../revb/CONTROL.md">See the test and assumptions</a>.</p></section>
 <section id="grip"><div class="tag">01 · Torque precision</div><h2>What would a finger need to feel?</h2>
 <p>Change the finger geometry or desired force step. The model assumes 70% transmission efficiency and a single perpendicular contact. It allocates one fifth of the requested change to current error.</p>
 <div class="panel">
@@ -38,7 +45,7 @@
 <div class="flow"><div>Robot computer<br><small>Goals &amp; time</small></div><span>→</span><div>Local impedance<br><small>2 kHz proposal</small></div><span>→</span><div>Motor control<br><small>20 kHz proposal</small></div></div>
 <div class="flow alt"><div>Pack and manager<br><small>Energy grants</small></div><span>↔</span><div>Branch protection<br><small>Local sink</small></div><span>↔</span><div>Motor bridge<br><small>Regeneration</small></div></div>
 <div class="flow"><div>Hard fault or stop<br><small>Independent latch</small></div><span>→</span><div>Gate inhibition<br><small>Without a clock</small></div><span>→</span><div>Restart blocked<br><small>Manual clear</small></div></div>
-<p>On a communication timeout, a healthy local controller follows its commissioned fallback. A hard fault overrides motion. Gravity loads need independent support even when the electronics lose power.</p>
+<p>On a communication timeout, a healthy local controller follows its commissioned fallback. A hard fault overrides motion. A joint carrying weight needs a separate way to bear it after power disappears. Even a brake takes time to engage. A spring sized for a heavy load can lift a lighter one unexpectedly.</p>
 </div></section>
 <section id="scale"><div class="tag">03 · Shared network</div><h2>How many buses does the robot need?</h2>
 <div class="panel"><div class="controls"><label>Active axes<output id="axesV"></output><input type="range" id="axes" min="2" max="48" step="2" value="48"></label><label>Command and state rate (Hz)<select id="rate"><option>1000</option><option>500</option><option>250</option></select></label><label>History per node<output id="historyV"></output><input id="history" type="range" min="1" max="8" value="2"></label></div>
@@ -61,6 +68,9 @@
 <div>Highest spike across 30 and 60 A trials<output class="metric" id="spike"></output></div></div>
 <p id="margin" aria-live="polite"></p>
 <p class="note">Lower K/W means better cooling. The 110 °C comparison point is provisional. Voltage uses a separate 50.4 V simulation with 2.2 nF damping per switch and a short shared return. It does not change with the cooling controls. Neither test qualifies a board. <a href="../../revb/STORAGE.md">Review assumptions and failed trials</a>.</p></div></section>
+<section><h2>Why keep the slower switch option open?</h2>
+<p>In a separate simulated fault with a 50.4 V supply, a 0.25 nH shared return and both directions of current, changing the gate resistor from 10 Ω to 15 Ω reduced the largest switching spike from 138 V to 120 V. It also slowed shutdown. Energy in the conducting switch during the fault rose from 97 to 139 microjoules.</p>
+<p class="note">The fault current exceeded the planned 80 A measurement range in both cases. A wider sensor would let us see more of the fault. It would do nothing to absorb that extra heat. <a href="../../revb/STORAGE.md">Review the incomplete cases</a>.</p></section>
 <section id="review"><div class="tag">05 · Review gate</div><h2>What to decide now</h2><ol>
 <li>Keep two ranges and <a href="COST.md">compare the moteus-n1</a> before committing to custom heavy hardware?</li>
 <li>Use a 0.1 N finger step and a contact sensor for the first precision test?</li>
