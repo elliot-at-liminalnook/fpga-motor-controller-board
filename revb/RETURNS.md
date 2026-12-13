@@ -89,3 +89,21 @@ python3 -B revb/source_study.py --compare "$d/source.csv" "$d/source-dc.csv" "$d
 python3 -B revb/source_trip.py --long "$d/source-trip-long.csv"
 python3 -B revb/source_trip.py --compare "$d/source-trip.csv" "$d/source-trip2.csv" "$d/source-trip-long.csv"
 ```
+
+## Ordinary operation at 50.4 V
+
+The [normal-current runs](evidence/normal.csv) use the same mount geometry and eight source taps as the fault study. They switch both signs of 30 and 60 A with a 667 ns command, 12 V bias, 2 Ω driver sourcing and 0.55 Ω sinking, plus the selected resistor on both edges. There is no new branch fault. [All 64 groups](evidence/normal-summary.csv) met the numerical checks. All 32 matched changes from 10 to 15 Ω reduced peak drain voltage by 1.08–15.07 V but increased positive driven channel energy by 22.46–52.66 µJ. At 20,000 identical events per second that extra energy would be 0.45–1.05 W for the affected device. A real motor cycles through different currents and duty ratios.
+
+| Gate Ω | Current magnitude | Highest drain V | Highest idle gate V | Largest channel µJ | Largest damping µJ |
+|---|---|---|---|---|---|
+| 10 | 30 A | 85.28 | 2.66 | 67.18 | 14.38 |
+| 10 | 60 A | 113.63 | 2.55 | 171.82 | 45.08 |
+| 15 | 30 A | 76.73 | 2.40 | 90.07 | 13.24 |
+| 15 | 60 A | 98.56 | 2.27 | 223.87 | 42.16 |
+
+Keep 10 Ω as the first low-inductance comparison. The 15 Ω option merits attention if the layout cannot limit drain stress, subject to loss and fault-current checks. Neither result addresses the driver's minimum command width, reverse recovery or actual temperature limits.
+
+```sh
+python3 -B revb/source_study.py --split "$d/normal.csv"
+python3 -B revb/source_study.py --split-compare "$d/normal.csv"
+```

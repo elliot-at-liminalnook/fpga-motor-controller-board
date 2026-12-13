@@ -30,6 +30,14 @@ def run():
             *(E/f'source{k}.csv' for k in ('','-dc','-ramp','-reverse2','-reverse5')))
     compare('source-trip-paired.csv',source_trip.compare,E/'source-trip.csv',E/'source-trip2.csv')
     compare('split-summary.csv',source_trip.compare,E/'split.csv',split=True)
+    compare('normal-summary.csv',source_study.compare,E/'normal.csv',split=True)
+    normal=rows('normal-summary.csv')
+    check(len(normal)==64 and all(r['status']=='consistent' and float(r['idle_A'])==0
+          for r in normal),'ordinary source tap')
+    for a,b in zip(normal[:32],normal[32:],strict=True):
+        check(all(a[k]==b[k] for k in ('geometry','amps','nH','return'))
+              and float(a['heat_uJ'])<float(b['heat_uJ'])
+              and float(a['peak_V'])>float(b['peak_V']),'nominal resistor tradeoff')
     split=rows('split-summary.csv')
     check(len(split)==48 and all(x['status']=='consistent' and float(x['peak_A'])>80
           and float(x['idle_A'])==0 for x in split),'tapped return results')

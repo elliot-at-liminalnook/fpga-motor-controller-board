@@ -24,21 +24,36 @@ def preload(text,amps,step,settle=3000):
 def reverse_kelvin():
     return (v for v in cases() if v[2]<0 and v[4]=='kelvin')
 
-def run(path,scale=1,nodeset=False,ramp=False,reverse=False,settle=3000):
+def taps():
+    for g,a,n,k in product((10,15),(30,-30,60,-60),(2,5),(.25,.5,1,1.5)):
+        for m,h in [('trap',.2),('trap',.1),('gear',.1)]:
+            yield CONFIGS[3],g,a,n,k,m,h
+
+def run(path,scale=1,nodeset=False,ramp=False,reverse=False,settle=3000,split=False):
+    bus=50.4 if split else 60.3
     keys=('geometry gate amps nH return method step driven_V opposite_V off_V off_min_V idle_A '
           'gate_end_V gate_max_V gate_min_V heat_uJ damp_uJ flux charge bounce_V source_flux error').split()
     with open(path,'w') as f:
         w=csv.DictWriter(f,fieldnames=keys,lineterminator='\n')
         w.writeheader()
-        for c,g,a,n,k,m,h in (reverse_kelvin() if reverse else cases()):
+        for c,g,a,n,k,m,h in (taps() if split else reverse_kelvin() if reverse else cases()):
             x=dict(zip(keys[:7],(c[0],g,a,n,k,m,h),strict=True))
             try:
-                text=deck(c,a,60.3,g,.4,h,m,scale=scale,source_nh=n,kelvin=k=='kelvin')
+                text=deck(c,a,bus,g,.4,h,m,scale=scale,source_nh=n,kelvin=k=='kelvin',
+                          common=k if split else 0)
+                if split:
+                    # As in the branch runs, use 2 ohms to source and 0.55 to sink.
+                    side='h' if a>0 else 'l'
+                    conductance=1/(g+.55)-1/(g+2)
+                    pair=f'u{side} pad{side}'
+                    pull=(f'Bpull {pair} I=V(u{side},pad{side})*{conductance}'
+                          f'*(1-min(1,max(0,V(u{side},tap{side})/12)))')
+                    text=text.replace('.options ',pull+'\n.options ')
                 # Let the DC solution settle without forcing the initial gate
                 # voltage. Never waive the existing gate and current tests.
                 if nodeset and n:text=text.replace('.ic v(gh)','.nodeset v(gh)')
                 if ramp:text=preload(text,a,h,settle)
-                x.update(measure(text,c,a,60.3,12,source_nh=n))
+                x.update(measure(text,c,a,bus,12,source_nh=n,common=k if split else 0))
                 if not n:x.update(bounce_V=0,source_flux=0)
             except (RuntimeError,AssertionError,ValueError,subprocess.TimeoutExpired) as e:
                 x['error']=type(e).__name__
@@ -46,7 +61,7 @@ def run(path,scale=1,nodeset=False,ramp=False,reverse=False,settle=3000):
             w.writerow(x)
             f.flush()
 
-def compare(*paths):
+def compare(*paths,split=False):
     groups=defaultdict(list)
     with (ROOT/'evidence'/'commutation.csv').open() as f:
         base={(r['geometry'],r['gate'],r['amps'],r['method'],r['step']):r for r in csv.DictReader(f)
@@ -56,7 +71,7 @@ def compare(*paths):
         with open(path) as f:
             rows=list(csv.DictReader(f))
             # Retry the entire reverse Kelvin subset, including working cases.
-            grid=reverse_kelvin() if i and len(rows)==36 else cases()
+            grid=taps() if split else reverse_kelvin() if i and len(rows)==36 else cases()
             for r,(c,g,a,n,k,m,h) in zip(rows,grid,strict=True):
                 meta=tuple(r.values())[:7]
                 check(meta==(c[0],*map(str,(g,a,n,k,m,h))),'source path identity')
@@ -66,7 +81,7 @@ def compare(*paths):
                     if not r['error']:
                         check(all(abs(float(b[z])-float(r[z]))<=1e-6 for z in list(b)[7:-1]),'baseline')
                 groups[meta[:5]].append(r)
-    check(len(groups)==56,'source path grid')
+    check(len(groups)==(64 if split else 56),'source path grid')
     w=csv.writer(sys.stdout,lineterminator='\n')
     w.writerow('geometry gate amps nH return status peak_V off_V min_off_V idle_A bounce_V heat_uJ damp_uJ residual dv de'.split())
     for key,rows in groups.items():
@@ -90,6 +105,8 @@ def compare(*paths):
                     *(max(values(k)) for k in ['idle_A','bounce_V','heat_uJ','damp_uJ']),err,dv,de])
 
 if __name__=='__main__':
-    if sys.argv[1]=='--compare':compare(*sys.argv[2:])
+    if sys.argv[1]=='--split':run(sys.argv[2],ramp=True,split=True,settle=4000 if '--long' in sys.argv else 3000)
+    elif sys.argv[1]=='--split-compare':compare(*sys.argv[2:],split=True)
+    elif sys.argv[1]=='--compare':compare(*sys.argv[2:])
     else:run(sys.argv[1],int(sys.argv[2]) if len(sys.argv)>2 else 1,'--nodeset' in sys.argv,'--ramp' in sys.argv,'--reverse-kelvin' in sys.argv,
              4000 if '--long' in sys.argv else 3000)
