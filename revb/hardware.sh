@@ -101,10 +101,21 @@ plant)
     verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GHEAVY=$h --Mdir "plant$h" "${files[@]}" "$here/rtl/plant.cpp"
     for blank in 1 2;do "./plant$h/Vpair" "$h" "$blank" >>plant.csv;done
   done ;;
-route|wide-route|loaded-route)
+route|wide-route|loaded-route|projected-route)
   targets=(0 1)
   defines=""
-  if [[ "$1" == loaded-route ]];then
+  if [[ "$1" == projected-route ]];then
+    # Isolate the nominal-range H trial and keep the reference sources intact.
+    targets=(1)
+    COMPENSATE=1
+    mkdir -p projected-placement
+    cd projected-placement
+    cp "$here/../fpga/trial/rtl/sin1024.hex" .
+    python3 -B "$here/projected.py" --render | cmp - "$here/rtl/projected.sv"
+    python3 -B "$here/projected.py" --fixture 0 >trial_pair.sv
+    files[0]="$here/rtl/projected.sv"
+    files[1]="$PWD/trial_pair.sv"
+  elif [[ "$1" == loaded-route ]];then
     targets=(1)
     defines="-DREVB_SUPPORT"
     files+=("$here/rtl/support_guard.sv" "$here/rtl/loaded_pair.sv")

@@ -1,0 +1,7 @@
+offset,step,cases,peak_A,settled_peak_A,first_ms,second_ms,sampled,settled
+original,start,288,0.825208,0.222727,0,41,288,288
+original,reverse,288,1.63836,0.214889,0,0,268,278
+original,return,288,0.203921,1.08833e-12,,,,
+projected,start,288,0.214889,0.222727,224,267,265,280
+projected,reverse,288,0.211212,0.214889,214,263,240,263
+projected,return,288,0.148525,3.64603e-13,,,,

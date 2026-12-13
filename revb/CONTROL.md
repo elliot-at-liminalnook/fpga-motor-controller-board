@@ -90,4 +90,10 @@ Every denominator is 288. The off case failed to produce the requested response 
 
 This isolates a scaling error in a model, with no measured interaction, no high-speed validation and no change to dead time. The ±8-code trials show sensitivity to small voltage errors. Do not use this result as a reliable force or motion limit.
 
-The [independent component test](rtl/projected_test.cpp) exercised all 65,536 angle words and 99 requests per angle. Maximum error versus the exact overlap calculation was 2.6864 codes. The [H-only Verilator run](evidence/projected.csv) with the generated table reproduced every measured field of all 864 zero-offset trials. These runs used the 06c8a5a RTL and stimuli with the parser fix described above. This standalone replacement has no placement or physical timing credit.
+The [independent component test](rtl/projected_test.cpp) exercised all 65,536 angle words and 99 requests per angle. Maximum error versus the exact overlap calculation was 2.6864 codes. The [H-only Verilator run](evidence/projected.csv) with the generated table reproduced every measured field of all 864 zero-offset trials. These runs used the 06c8a5a RTL and stimuli with the parser fix described above. The standalone test gives no timing credit. See the separate placement below.
+
+## Angles between the original tests
+
+Shift all 48 angles by 3.75 electrical degrees and repeat both [earlier](evidence/mid-original.csv) and [revised](evidence/mid-projected.csv) H correction runs. The [second grid](evidence/mid-summary.csv) confirms a reduction from 1.638 A to 0.211 A on reversal. First-millisecond passes rose from zero to 214 of 288 and second-millisecond passes from zero to 263. Settled sampled passes fell from 268 to 240 and cycle-average passes fell from 278 to 263. Nominal zero-offset scaling alone does not provide uniform accuracy.
+
+The [new table in the paired H timing fixture](evidence/projected-timing.json) passed a separate seed 2 internal check with 16 calibrated segments, 182.18 MHz reported logic frequency and 7.501 and 7.334 ns audited multiplier paths. It retained 27 routing warnings. This uses nominal acquisition and the original gains. The original correction's calibration failure still stands. No external timing, upgraded sensor range or powered test is implied.

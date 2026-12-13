@@ -31,6 +31,11 @@ def run():
     except AssertionError as err:check(str(err)=='hold time','initial extension failure')
     else:raise AssertionError('lost pulse duration negative control')
     trip_hold.verify(rows('hold-refined.csv'))
+    compare('mid-summary.csv',projection.midpoints,E/'mid-original.csv',E/'mid-projected.csv')
+    projected_timing=json.loads((E/'projected-timing.json').read_text())['H']
+    check(projected_timing['calibrated_routes']>=10 and projected_timing['achieved_MHz']>=43.2
+          and len(projected_timing['multiplier_ns'])==2
+          and all(0<t*43.2<1000 for t in projected_timing['multiplier_ns']),'projected timing')
     compare('projection-summary.csv',projection.compare,E/'projection.csv')
     check(capture(projected.render)==(ROOT/'rtl/projected.sv').read_text(),'projected ROM')
     capture(projected.verify,E/'projection.csv',E/'projected.csv',0)

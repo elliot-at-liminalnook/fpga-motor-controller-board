@@ -58,6 +58,31 @@ def sweep(exe,path):
                 w.writerow([variant,*row])
             f.flush()
 
+def validate(r,i):
+    check(r['profile']=='H' and r['midrail']=='2' and int(r['axis'])==i%2 and
+          float(r['command_A'])==(.05,-.05,0)[i//2]*(-1)**i,'input sequence')
+    check(all(math.isfinite(float(v)) for k,v in r.items() if k!='profile'),'finite')
+    # Window::observe updates the index only for a positive magnitude.
+    # A completely zero trace retains index zero.
+    empty=all(float(r[k])==0 for k in ('early_peak_A','largest_mean_A','first_ms_A','second_ms_A'))
+    check((int(r['peak_cycle'])==0 if empty else 1<=int(r['peak_cycle'])<=40) and
+          max(abs(float(r[k])) for k in ('first_ms_A','second_ms_A'))<=
+          float(r['largest_mean_A'])<=float(r['early_peak_A']) and
+          abs(float(r['cycle_mean_A']))<=float(r['cycle_rms_A'])<=float(r['cycle_peak_A']),
+          'window consistency')
+
+def midpoints(original,projected):
+    groups={}
+    for name,path in [('original',original),('projected',projected)]:
+        with Path(path).open() as f:
+            rows=list(csv.DictReader(f))
+        groups[name]=rows
+        for r,(ratio,j,i) in zip(rows,product(('1','.8','1.2'),range(48),range(6)),strict=True):
+            check(r['L_ratio']==ratio and float(r['angle'])==(j+.5)/4 and r['ff']=='-2',
+                  'interleaved angle')
+            validate(r,i)
+    summary(groups)
+
 def compare(path):
     test()
     with (ROOT/'evidence/early.csv').open() as f:
@@ -70,19 +95,12 @@ def compare(path):
                 r=next(reader)
                 check(r.pop('offset')==str(variant) and r['L_ratio']==ratio and
                       float(r['angle'])==j/4 and int(r['ff'])==ff(j/4,variant),'trial identity')
-                check(r['profile']=='H' and r['midrail']=='2' and int(r['axis'])==i%2 and
-                      float(r['command_A'])==(.05,-.05,0)[i//2]*(-1)**i,'input sequence')
-                check(all(math.isfinite(float(v)) for k,v in r.items() if k!='profile'),'finite')
-                # Window::observe updates the index only for a positive magnitude.
-                # A completely zero trace retains index zero.
-                empty=all(float(r[k])==0 for k in ('early_peak_A','largest_mean_A','first_ms_A','second_ms_A'))
-                check((int(r['peak_cycle'])==0 if empty else 1<=int(r['peak_cycle'])<=40) and
-                      max(abs(float(r[k])) for k in ('first_ms_A','second_ms_A'))<=
-                      float(r['largest_mean_A'])<=float(r['early_peak_A']) and
-                      abs(float(r['cycle_mean_A']))<=float(r['cycle_rms_A'])<=float(r['cycle_peak_A']),
-                      'window consistency')
+                validate(r,i)
                 groups.setdefault(variant,[]).append(r)
         check(next(reader,None) is None,'extra data')
+    summary(groups)
+
+def summary(groups):
     w=csv.writer(sys.stdout,lineterminator='\n')
     w.writerow('offset step cases peak_A settled_peak_A first_ms second_ms sampled settled'.split())
     for variant,group in groups.items():
@@ -99,4 +117,5 @@ def compare(path):
 if __name__=='__main__':
     if sys.argv[1]=='--sweep':sweep(*sys.argv[2:])
     elif sys.argv[1]=='--test':test()
+    elif sys.argv[1]=='--mid':midpoints(*sys.argv[2:])
     else:compare(sys.argv[1])

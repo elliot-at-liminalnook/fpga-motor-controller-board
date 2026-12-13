@@ -427,3 +427,12 @@ bash revb/projected.sh 0
 The sweep requests fixed bias magnitudes via the study input for H only. The second build generates a temporary pair with [the new table](rtl/projected.sv), exhausts angles and boundary commands on the component, then compares all nominal closed-loop rows to the injected sweep. Offset arguments other than zero are sensitivity trials. No synthesis or device timing is implied.
 
 Reproduce the [detected trip extension](RECOVERY.md#holding-an-already-detected-fault) with `python3 -B revb/trip_hold.py` and `python3 -B revb/trip_hold.py --refine`. The initial duration check must fail. The refined run keeps the same acceptance criteria.
+
+For the [second angle grid](CONTROL.md#angles-between-the-original-tests), use the default projection output and build the original early bench with `OUT="$PWD/board/rev-b/out/sensor-replay" bash revb/hardware.sh early`. Run `bash revb/midpoints.sh` then `python3 -B revb/projection.py --mid board/rev-b/out/projection/mid-{original,projected}.csv`.
+
+To reproduce the separate H fixture at zero offset, run the following with the tool versions above.
+
+```sh
+OUT="$PWD/board/rev-b/out/projection" SEED=2 bash revb/hardware.sh projected-route
+python3 -B revb/timing.py board/rev-b/out/projection/projected-placement --wide
+```
