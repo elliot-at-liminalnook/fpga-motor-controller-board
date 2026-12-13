@@ -1,6 +1,6 @@
 """Communication, recording, and feedback injected failures."""
 from cases import P,H,check,ROOT
-from control import Node,packet,Store
+from control import Node,packet,Store,_Schedule,SupportSample
 from host import decode
 from trace import Recorder,recover,snapshot
 import subprocess,sys
@@ -10,8 +10,10 @@ A=(100000,-200000,5000,200000,3000,1,50)
 B=(0,0,576000,0,0,2,50)
 REST=[(0.,0.)]*2
 
-def ready(now=0):
-    n=Node((P,H))
+def ready(now=0,controller=_Schedule):
+    # Historical command, contact and communications fixtures exercise the
+    # scheduler by itself. Loaded transfer regressions use the complete Node.
+    n=controller((P,H))
     check(not n.arm(9,now,True),'startup')
     n.stop_test(True)
     n.clear(False,True)
@@ -55,7 +57,58 @@ def invalid_inputs():
     n=ready()
     check(not any(n.tick(1,REST,'false')) and n.latched,'invalid shared health')
 
+def transfer_tests():
+    def held(t):return SupportSample(t,False,True,False,True)
+    def released(t):return SupportSample(t,True,False,True,True)
+    def transition(n):
+        n.tick(0,REST,support=(None,held(0)))
+        n.tick(100,REST,support=(None,SupportSample(100,True,True,False,True)))
+        check(not n.axes[1].support and not n.guards[1].opened,'release pending')
+        check(not n.receive(packet(1,7,0,9,500,[A,B]),150) and
+              not n.axes[0].queue,'reject partial transfer')
+        n.tick(200,REST,support=(None,released(200)))
+        check(n.guards[1].opened,'release feedback')
+        check(n.receive(packet(1,7,1,9,500,[A,B]),250),'fresh command')
+        check(all(n.tick(500,REST,support=(None,released(500)))),'both moving')
+        check(n.receive(packet(1,7,2,9,1500,[A,B]),550),'queued movement')
+    n=ready(controller=Node)
+    check(not n.receive(packet(1,7,1,9,500,[None,B]),0),'movement before proof')
+    check(n.receive(packet(1,7,1,9,500,[A,None]),0),'unloaded access')
+    result=n.tick(500,REST)
+    check(result[0]>0 and result[1]==0 and n.axes[1].support,'missing support')
+    n=ready(500,Node)
+    n.tick(500,REST,support=(None,held(499)))
+    check(not n.axes[1].enabled,'pre-arm proof')
+    for bad in (None,held(1000),released(500),SupportSample(1000,True,True,True,True),
+                SupportSample(1000,True,False,True,False)):
+        n=ready(controller=Node)
+        transition(n)
+        result=n.tick(1000,REST,support=(None,bad))
+        axis=n.axes[1]
+        check(result[0]>0 and result[1]==0 and axis.support and not axis.enabled
+              and not axis.queue and not n.guards[1].opened,'isolate transfer failure')
+        check(not n.tick(1500,REST,support=(None,released(1500)))[1],'no resumption')
+    for shared in (True,False):
+        n=ready(controller=Node)
+        transition(n)
+        for t in range(1000,5501,500):
+            n.tick(t,REST,support=(None,released(t)))
+        check(n.axes[1].enabled,'last valid instant')
+        t=5501 if shared else 5550
+        check(not any(n.tick(t,REST,not shared,support=(None,released(t))))
+              and n.axes[1].support and not n.guards[1].opened,'trip or expiry')
+    for mask in (1,2,3):
+        n=ready(controller=Node)
+        transition(n)
+        feedback=list(REST)
+        for i in range(2):
+            if mask&(1<<i):feedback[i]=(float('nan'),0)
+        result=n.tick(1000,feedback,support=(None,released(1000)))
+        check([bool(x) for x in result]==[not mask&1,not mask&2] and
+              n.axes[1].support==bool(mask&2),'per-axis sensor drop')
+
 def run():
+    transfer_tests()
     invalid_inputs()
     n=ready()
     n.stop_test(True)

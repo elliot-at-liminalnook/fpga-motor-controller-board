@@ -37,6 +37,9 @@ class Support:
         if any(type(x) is not int or x<=0 for x in (fresh_us,release_us)):
             raise ValueError('invalid support timing')
         self.fresh_us,self.release_us=fresh_us,release_us
+        self.reset()
+
+    def reset(self):
         self.now=self.sample=-1
         self.started=None
         self.engaged_proof=self.opened=False

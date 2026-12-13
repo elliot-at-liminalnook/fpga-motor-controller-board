@@ -129,7 +129,7 @@ class Axis:
         lim=self.p['continuous']
         return min(lim,max(-lim,a))
 
-class Node:
+class _Schedule:
     def __init__(self,profiles,node=7):
         self.axes=[Axis(p) for p in profiles]
         self.node=node
@@ -178,6 +178,7 @@ class Node:
         self.session=session
         self.seq=None
         self.now=now
+        self.armed_at=now
         for axis in self.axes:
             axis.deadline=now+5000
             axis.enabled=True
@@ -223,4 +224,68 @@ class Node:
                 a.stop()
                 result.append(0.)
             else:result.append(a.tick(now,*v))
+        return result
+
+@dataclass(frozen=True)
+class SupportSample:
+    """Coherent external support observation and local release request."""
+    stamp:int
+    request:bool
+    applied:bool
+    released:bool
+    torque_proven:bool
+
+class Node(_Schedule):
+    """Motion scheduler with mandatory transfer proof for each load-bearing axis."""
+    def __init__(self,profiles,node=7):
+        from support import Support
+        super().__init__(profiles,node)
+        if len(self.axes)!=2 or any(a.p['policy'] not in ('support','coast') for a in self.axes):
+            raise ValueError('two commissioned axis policies required')
+        self.guards=[Support() if a.support else None for a in self.axes]
+
+    def trip(self):
+        super().trip()
+        for guard in self.guards:
+            if guard:guard.reset()
+
+    def receive(self,b,now):
+        if not valid_time(now) or now<self.now:
+            self.trip()
+            return False
+        # Never queue a movement from before the independent transfer.
+        if isinstance(b,(bytes,bytearray)) and len(b)==64:
+            for i,g in enumerate(self.guards):
+                if g and b[3]&(1<<i) and (not g.opened or now-g.sample>=g.fresh_us):
+                    self.now=now
+                    return False
+        return super().receive(b,now)
+
+    def tick(self,now,feedback,healthy=True,*,support=(None,None)):
+        if (not valid_time(now) or now<self.now or healthy is not True
+            or not isinstance(support,(tuple,list)) or len(support)!=2):
+            self.trip()
+            return [0.,0.]
+        for a,g,s in zip(self.axes,self.guards,support,strict=True):
+            if g is None:continue
+            if (not a.enabled or now>=a.deadline or not isinstance(s,SupportSample)
+                or not valid_time(s.stamp) or s.stamp<self.armed_at):
+                a.stop()
+                g.reset()
+                continue
+            was_active=g.started is not None
+            release,motion=g.update(s.request,a.enabled,healthy,s.torque_proven,
+                                    s.applied,s.released,now_us=now,sample_us=s.stamp)
+            if was_active and not release:
+                a.stop()
+                g.reset()
+            elif not motion and (a.last or a.queue):
+                a.stop()
+                g.reset()
+            a.support=not release
+        result=super().tick(now,feedback,healthy)
+        for a,g in zip(self.axes,self.guards,strict=True):
+            if g and not a.enabled:
+                g.reset()
+                a.support=True
         return result

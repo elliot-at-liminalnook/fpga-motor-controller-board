@@ -13,6 +13,8 @@ cd "$out"
 cp "$here/../fpga/trial/rtl/sin1024.hex" .
 files=("$here/rtl/correction.sv" "$here/rtl/pair.sv" "$here/../fpga/dual/rtl/foc_core2.v" "$here/../fpga/dual/rtl/mul_dsp.v" "$here/../fpga/trial/rtl/pwm3.v")
 case "${1:-test}" in
+support) verilator --cc --exe --build -j 1 --top-module support_guard --Mdir support "$here/rtl/support_guard.sv" "$here/rtl/support_test.cpp"
+  ./support/Vsupport_guard ;;
 range) verilator --cc --exe --build -j 1 --top-module range_h --Mdir range "$here/rtl/range_h.sv" "$here/rtl/range_test.cpp"
   ./range/Vrange_h ;;
 event) verilator --cc --exe --build -j 1 --top-module event_store -Wno-WIDTH --Mdir event "$here/rtl/event.sv" "$here/rtl/event_test.cpp"

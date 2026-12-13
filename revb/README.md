@@ -197,3 +197,13 @@ python3 -B revb/wide_review.py board/rev-b/out/logic/wide-placement
 ```
 
 The review checks every attempted placement. Never use an empty checked.json after rejection as passing evidence.
+
+## Loaded support
+
+```sh
+python3 -B revb/check.py
+python3 -B revb/recovery.py
+bash revb/hardware.sh support
+```
+
+The protocol and historical contact comparisons exercise the scheduler alone. The transfer regression uses the complete loaded Node. The RTL guard is a separate simulation target.
