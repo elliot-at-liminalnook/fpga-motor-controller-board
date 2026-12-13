@@ -42,3 +42,9 @@ The [full-cycle run](evidence/intersample.csv) on the restart-fixed logic monito
 At 48 V, moving from 16 to 19.2 µH lowered worst absolute q current from 203 to 172 mA and improved the sampled score from 190 to 192 out of 192. Both full-cycle scores were 192. Doubling to 32 µH reduced the worst peak to 110 mA but only 185 full-cycle means passed. More inductance can also make reversal slow. At 24 V and 64 µH the peak reached 258 mA and only 81 full-cycle means passed. The worst tested combination across all settings was 261 mA at 50.4 V and 12.8 µH.
 
 Keep the original requirements. Investigate tuning with identified winding parameters and bus voltage before proposing extra inductors or restricting the motor range. A lower supply limits speed and a real motor change also alters resistance and back EMF. These locked-rotor, settled-window trials cannot establish either high-speed response or transient current limits.
+
+## Gain scaling tradeoff
+
+**Keep scaling experimental.** [Raw results](evidence/tuning.csv) and [summary](evidence/tuning-summary.csv) repeat the H grid with proportional gain scaled by inductance and inverse bus voltage. The integral gain scales with inverse bus voltage. This keeps nominal fixture gains at 16 µH and 48 V, where all 288 rows matched exactly. Gains are supplied only by a [test wrapper](tuning.py).
+
+Scaling increased full-cycle mean passes from 4,566 to 4,806 out of 5,376 nonzero commands. Sampled passes increased from 4,562 to 4,821. It also produced severe regressions. At 48 V and 64 µH, peak magnitude rose from 81 to 228 mA with only 79 full-cycle passes either way. At 24 V and the same inductance the peak fell from 258 to 136 mA while passes rose from 81 to 153. A uniform gain formula cannot be accepted from the aggregate score. Preserve the 48 V, 64 µH case as a negative control.
