@@ -4,6 +4,8 @@
 
 Use the [plan](../../REV-B-PLAN.md#physical-board-run), [requirements](../../REQUIREMENTS.md), [audit](../../docs/rev-b/AUDIT.md) and [release gates](../../VERIFICATION.md). Measured current, temperature, stopping and isolation claims require real evidence. Do not submit files to any supplier, order, fabricate, program or energize.
 
+The [initial switching study](fields/SWITCH-TRIAL.md) found 243 V in one stress case on a 200 V part. The [revised gate network](#all-12-phase-switches-now-have-local-gate-capacitors) adds 12 small capacitors. Keep switching and fault survival on hold until the new design is qualified.
+
 [The switching-loop study](fields/LOOPS.md) accounts for current returning through the filled copper. At 10 MHz the A-U power circuit gives 6.45 or 13.27 nH depending on how nearby conductors respond. The frame, package paths and wiring remain uncertain.
 
 [Brake startup and logic power](fields/POWER.md) changed after simulation exposed a false brake command and a possible shutdown on a healthy supply. The board uses an 8 V turn-on threshold for the brake drivers and targets 3.288 V for logic. A supply fault can still take the module outside its recommended voltage range.
@@ -296,7 +298,7 @@ Run `python3 -B tests_meter.py` here to check the mapping. The [decoder](meter.p
 
 [The six temperature inputs](fields/TEMPERATURE.md) preserve the wired shutdown with a monitoring pin stuck at either supply rail in the tested model. The earlier connection could report a 110 °C sensor as a normal 25 °C sensor. Each converter input also has a resistor to limit the discharge current from its local capacitor.
 
-The revised board has 1,125 electrical parts, 3,983 symbol pins and 666 named nets. KiCad and the independent pin check agree. It has 4,249 vias and 12,107 track segments. All three branch measurement paths and the 205 signals in the central route list have continuous connections.
+The sensor revision at `a9c3e2b` had 1,125 electrical parts, 3,983 symbol pins and 666 named nets. KiCad and the independent pin check agree. It has 4,249 vias and 12,107 track segments. All three branch measurement paths and the 205 signals in the central route list have continuous connections.
 
 The optional route search uses an intermediate board. To verify its input inventory, run these commands before starting a new search. The deterministic build above uses the saved routes.
 
@@ -304,3 +306,13 @@ The optional route search uses an intermediate board. To verify its input invent
 python3 -B centre_trial.py --prepare
 python3 -B centre.py --inventory
 ~~~
+
+## All 12 phase switches now have local gate capacitors
+
+**Keep the gate network on [engineering hold](fields/SWITCH-HOLD.md).** The fault detector can see excess negative voltage. The retained design still uses the original clamp connections.
+
+The [resistor comparison](fields/SWITCH-TRIAL.md) led to a 51 Ω charge resistor, 3.3 Ω discharge resistor and a 3.3 nF capacitor for each gate. A 10 kΩ discharge resistor remains beside each capacitor. The choice adds 12 small components, one capacitor order code, and 60 track segments without extra vias or another placement side. It raises the [estimated 48 V input power](fields/POWER.md#auxiliary-power-affects-cooling-and-startup) by 0.46 W at 20 kHz.
+
+The [phase placement](place_leg.py) puts each capacitor by the transistor gate. The [copper](copper.py) connects it back to the transistor source. The new loop inductances in the fixed-current model are 7.459–7.460 nH for the upper devices and 7.634–7.636 nH for the lower devices across the six phases. This comparison uses the 0.10 mm mesh and 0.125 mm field grid with the nominal package model. It excludes induced currents.
+
+Git revision `75b745b` has PCB SHA-256 `35bb12746aac8374a7c92bdd2e32d601b769cddbd9ddfd4fb957500484b05e58`. KiCad and the independent check agree on 1,137 parts, 4,007 symbol pins and 666 named nets. The filled layout has 12,167 track segments and 4,249 vias. KiCad reported zero electrical violations, board violations, unconnected pairs and schematic differences. The solder and clock-route checks found no new issues. Physical operation remains on hold.

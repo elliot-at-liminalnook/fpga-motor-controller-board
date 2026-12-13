@@ -2,9 +2,11 @@
 
 **Active priority** — [Revision B physical design](board/rev-b/README.md) through the [manufacturing package](REV-B-PLAN.md#physical-board-run). The earlier checkpoint below describes the model and single-leg study. No physical work is authorized.
 
-The [dual H board](board/rev-b/kicad/RevB-H.kicad_pcb) is [fully routed](board/rev-b/README.md#both-motors-now-connect-to-the-control-section). Its 73-page schematic covers both motors. KiCad verified 3,983 symbol pins on 1,125 electrical parts. The filled six-layer layout has zero unconnected pairs, zero rule findings and zero schematic differences. The extra solder check passed.
+The [dual H board](board/rev-b/kicad/RevB-H.kicad_pcb) is [fully routed](board/rev-b/README.md#both-motors-now-connect-to-the-control-section). Its 73-page schematic covers both motors. KiCad verified 4,007 symbol pins on 1,137 electrical parts. The filled six-layer layout has zero unconnected pairs, zero rule findings and zero schematic differences. The extra solder check passed.
 
 The [filled copper study](board/rev-b/fields/README.md) led to changes at all six motor shunts and an [extra reference measurement](board/rev-b/README.md#the-board-now-measures-its-own-branch-current-reference). A [2.5 V standard](board/rev-b/fields/METER.md) now scales the voltage and current measurements. The [revised positive feed and mounting holes](board/rev-b/fields/FEED.md) lower modeled feed loss from 6.77 W to 5.75 W at 60 A and protect the surface under 16 chassis fasteners.
+
+The [initial switching tests](board/rev-b/fields/SWITCH-TRIAL.md) exposed a possible overvoltage on the first design. Revision `75b745b` changes all 12 gate networks. Confirm voltage, idle current, driver timing, protection delays and heat before any release.
 
 The [switching-loop calculations](board/rev-b/fields/LOOPS.md) now cover all six phases and both brakes on the routed board. Detailed calculations for one phase and one brake include circulating currents. The brake's small capacitor showed a peak near 22 MHz. Its real current and heating need verification.
 

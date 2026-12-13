@@ -91,6 +91,21 @@ def measure(p,w):
     low_one=edges(w[a+'gate'],t,1.,False)
     a_on=edges(w[a+'v'],t,p.bus*.1,False)
     a_off=edges(w[a+'v'],t,p.bus*.90)
+    near=edges(w[a+'v'],t,p.bus*.50,False)
+    far=edges(w[a+'v'],t,p.bus*.50)
+    near=near[(near>=p.start)&(near<p.fall)]
+    far=far[far>=p.fall]
+    info['width50_ns']=(far[0]-near[0]) if len(far) and len(near) else -1.
+    info['on50_ns']=near[0]-p.start if len(near) else -1.
+    info['off50_ns']=far[0]-p.fall if len(far) else -1.
+    info['baseline_W']=np.mean(w[a+'v'][stable]*w[a+'channel'][stable])
+    info['idleForward_W']=np.mean(-w[b+'v'][first]*w[b+'diode'][first])
+    info['idlePositive_nC']=np.trapezoid(np.maximum(0.,w[b+'channel']),t)
+    info['idleAbove1A_ns']=np.trapezoid((w[b+'channel']>1.).astype(float),t)
+    if info['width50_ns']>0.:
+        info['activeEdge_uJ']=info['activeChannel_uJ']-info['width50_ns']*info['baseline_W']*.001
+        info['idleEdge_uJ']=info['idleBody_uJ']-(p.stop-info['width50_ns'])*info['idleForward_W']*.001
+    info['idleExternal_Vmax']=np.max(w[b+'v']-w[b+'gate'])
     info['gateOn_ns']=first_high[0]-p.start if len(first_high) else -1.
     info['gateOff_ns']=last_low[-1]-p.fall if len(last_low) else -1.
     info['to1V_ns']=low_one[-1]-p.fall if len(low_one) else -1.
@@ -118,6 +133,7 @@ def measure(p,w):
     for tag in drives:
         j=w['i'+tag]
         info[tag+'_peakA']=max(abs(j))
+        info[tag+'_charge_nC']=np.trapezoid(j,t)
         info[tag+'_I2us']=np.trapezoid(j*j,t)*.001
     if p.phase:
         for tag in 'HL':
@@ -128,6 +144,14 @@ def measure(p,w):
                 pin=w['out'+k]+se*w['i'+k]
                 info[k+'_outMaxV']=pin.max()
                 info[k+'_outMinV']=pin.min()
+                bias=(15.275 if tag=='H' else 15.39)*p.bias
+                mask=(pin<-.3)|(pin>bias)
+                crossings=np.diff(np.r_[0,mask.astype(int),0])
+                left=np.where(crossings>0)[0]
+                right=np.where(crossings<0)[0]-1
+                info[k+'_outer_ns']=max(t[right]-t[left],default=0.)
+                if p.pin_clips:
+                    info[k+'_clipA']=max(0.,pin.max()-bias-.6,-pin.min()-.6)/.3
             if p.extra_nf:
                 v=w['vGX'+tag]
                 j=w['iGX'+tag]
@@ -135,7 +159,23 @@ def measure(p,w):
                 info['GX'+tag+'_chargeError_nC']=abs(np.trapezoid(j,t)+p.extra_nf*(v[-1]-v[0]))
     if not p.phase:
         info['loadI']=max(w['dump'])
-        info['load_uJ']=p.dump*np.trapezoid(w['dump']**2,t)*.001
+        j=w['dump']
+        info['load_uJ']=p.dump*np.trapezoid(j*j,t)*.001
+        info['loadEndA']=j[-1]
+        info['remain_uJ']=.0005*p.load_nh*j[-1]**2
+        # Check terminal energy on the brake resistor and its leads.
+        power=j*w['Hv']
+        error=np.trapezoid(power-p.dump*j*j,t)-.5*p.load_nh*(j[-1]**2-j[0]**2)
+        info['cableError_pct']=abs(error)*100./max(1.,np.trapezoid(abs(power),t))
+        # At turn-off the positive terminal of the RL load is the DC
+        # link. Its return swings just above the link during circulation.
+        # Compare the late conducting current with the solution for a
+        # constant driver voltage and a linear resistance.
+        r=p.dump+p.power.resistance(12.*p.bias,60.)
+        on_time=p.width-info['on50_ns']-30.
+        info['linearLoadA']=(p.bus/r)*(-np.expm1(-r*on_time/p.load_nh))
+        info['lateLoadA']=np.mean(j[stable])
+        info['linearLoadError_pct']=100.*abs(info['lateLoadA']/info['linearLoadA']-1.)
     assert all(np.isfinite(x) for x in info.values() if not isinstance(x,str))
     return info
 

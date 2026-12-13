@@ -252,9 +252,10 @@ def build(p):
     if p.extra_nf:
         assert p.phase and net.get('gate_caps') and p.extra_nf>0 and p.extra_ohm>0.
         for tag,(dr,src) in SIDES.items():
+            resistance=1.e8 if getattr(p,'missing','')==tag else p.extra_ohm
             ends['GX'+tag]=('gx'+tag,'pad'+tag)
             deck.extend([f'Cgx{tag} {src} gxr{tag} {p.extra_nf}n',
-                         f'Rgx{tag} gxr{tag} gx{tag} {p.extra_ohm}'])
+                         f'Rgx{tag} gxr{tag} gx{tag} {resistance}'])
             vec['vGX'+tag]=f'v(gxr{tag},{src})'.replace(',0)',')')
     deck+=copper(net,ends)
     for i,port in enumerate(ports):

@@ -52,6 +52,8 @@ def execute(prefix,cases,*,resume=False):
                 report=measure(p,w)
                 (target/'result.json').write_text(json.dumps(dict(prompt=prompt,stats=report),indent=2,
                                                              sort_keys=True,allow_nan=False)+'\n')
+            if (target/'error.txt').is_file():
+                (target/'error.txt').rename(target/'earlier-failure.txt')
             row.update(report)
             row['status']='computed'
             print(name,report['backend'],'V, idle V/A, reverse A, active µJ, on ns, max energy/charge %',

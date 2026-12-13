@@ -30,6 +30,39 @@ class Switching(unittest.TestCase):
                 self.assertGreater(w[p.first+'channel'].max(),.95*abs(a))
 
 
+    def test_driver_output_capacitance(self):
+        # The positive phase on the coarse field grid used to stop at
+        # 1710.52 ns or before the first command in the alternate solver.
+        from drive_cases import driver
+        p=dict(driver())['p_normal_mid']
+        self.assertEqual(p.pin_pf,20.)
+        with tempfile.TemporaryDirectory() as td:
+            f=measure(p,run(p,Path(td)))
+            self.assertAlmostEqual(f['maxV'],75.77,delta=.9)
+            self.assertAlmostEqual(f['stepExcess_uJ'],292.46,delta=3.)
+            self.assertLess(f['maxKCLA'],.0001)
+            self.assertLess(f['capError_pct'],.05)
+
+    def test_soft_cutoff_balance(self):
+        # 0.75 ns / 2e-5 had 1.251 mA current mismatch in this
+        # sensitivity. Keep the 1 mA limit with a finer integration.
+        from drive_cases import driver
+        p=dict(driver())['n_loose_soft']
+        self.assertEqual(p.soft_sink,.25)
+        with tempfile.TemporaryDirectory() as td:
+            f=measure(p,run(p,Path(td)))
+            self.assertLess(f['maxKCLA'],.001)
+            self.assertTrue(110.<f['maxV']<127.)
+            self.assertLess(f['capError_pct'],.1)
+
+    def test_plot_labels_both_peaks(self):
+        # A single 85.58 V label was previously applied to the idle
+        # transistor. Its own peak was 61.64 V at a different edge.
+        from drive_plots import peak_pair
+        a,b=peak_pair({'Hv':np.array([60.,.3,85.58]),'Lv':np.array([0.,61.64,.25])},
+                      {'maxV':85.58,'upperV':85.58,'lowerV':61.64})
+        self.assertEqual((a,b),(1,2))
+
     def test_earlier_results(self):
         from screen_results import added_cap
         self.assertEqual(added_cap("pilot",{}),"0.0")
