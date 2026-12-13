@@ -54,3 +54,27 @@ python3 -B revb/source_study.py --compare "$d/source.csv" "$d/source-dc.csv" "$d
 python3 -B revb/source_trip.py "$d/source-trip2.csv" 2
 python3 -B revb/source_trip.py --compare "$d/source-trip.csv" "$d/source-trip2.csv"
 ```
+
+## A practical return tap
+
+**Prioritize a short power loop and evaluate a 10 Ω sink first.** A gate return to the source pad still shares the path inside a three-terminal transistor. The [split model](commutation.py) represents two inductors in series per device. The driver, bleed and clamp return at the intermediate tap. The inner inductance shared with the driver is 0.25, 0.5, 1 or 1.5 nH. Total per source is 2 or 5 nH. Both sections have separate current and flux checks. These are sensitivity values, not extracted device parameters.
+
+[144 waveforms](evidence/split.csv) yielded [48 consistent comparisons](evidence/split-summary.csv). Each row below lists separate maxima over four tap positions and both directions in the 60.3 V late active-disable fault. The gate resistance on turn-on was 10 Ω for the first two sink choices and 15 Ω for the 15 Ω sink. The last comparison changes both edges.
+
+| Total per source | Sink Ω | Drain V | Sensed A | Idle gate V | Transfer ns | Driven channel µJ during fault |
+|---|---|---|---|---|---|---|
+| 2 nH | 4.7 | 140.50 | 90.58 | 3.06 | 304 | 151 |
+| 2 nH | 10 | 114.65 | 95.01 | 2.85 | 357 | 223 |
+| 2 nH | 15 | 102.24 | 99.11 | 2.64 | 408 | 296 |
+| 5 nH | 4.7 | 185.68 | 90.46 | 3.01 | 305 | 172 |
+| 5 nH | 10 | 145.55 | 94.86 | 2.81 | 358 | 247 |
+| 5 nH | 15 | 126.52 | 98.93 | 2.55 | 409 | 323 |
+
+The 4.7 Ω sink crossed 150 V in four groups. At 5 nH even 10 Ω leaves only 4.45 V to the nominal rating at the worst tap. The 15 Ω trial reduced voltage further but raised channel energy and peak current. All 48 groups exceeded the original ±80 A acquisition range. No idle channel turned on in this nominal threshold model. Do not add shared inductance deliberately. Verify package and layout paths, minimum threshold at temperature, clamp timing, reverse recovery, allowed pulse energy and actual independent measurement range before selecting a resistor. The results do not authorize short-circuit operation.
+
+```sh
+python3 -B revb/source_trip.py --split "$d/split.csv"
+python3 -B revb/source_trip.py --split-compare "$d/split.csv"
+```
+
+For these tables the return column is the shared portion in nH. The nH column is the total per source.

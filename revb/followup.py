@@ -29,6 +29,11 @@ def run():
     compare('source-checked.csv',source_study.compare,
             *(E/f'source{k}.csv' for k in ('','-dc','-ramp','-reverse2','-reverse5')))
     compare('source-trip-paired.csv',source_trip.compare,E/'source-trip.csv',E/'source-trip2.csv')
+    compare('split-summary.csv',source_trip.compare,E/'split.csv',split=True)
+    split=rows('split-summary.csv')
+    check(len(split)==48 and all(x['status']=='consistent' and float(x['peak_A'])>80
+          and float(x['idle_A'])==0 for x in split),'tapped return results')
+    check(sum(float(x['fault_V'])>=150 for x in split)==4,'tapped overvoltage')
     fault_rows=rows('source-trip-paired.csv')
     check([sum(r['status']==x for r in fault_rows) for x in ('consistent','missing','disagreement')]
           ==[30,10,2],'fault returns')
