@@ -16,6 +16,7 @@ for key,mpn,val in [
         ('1n','CC0603JRNPO9BN102','1n 50V C0G'),
         ('2n2','CC0603KRX7R9BB222','2n2 50V'),
         ('3n3','CC0603KRX7R9BB332','3n3 50V'),
+        ('GATE','CC0603JRNPO9BN332','3n3 50V C0G'),
         ('10n','CC0603KRX7R9BB103','10n 50V'),
         ('15n','CC0603KRX7R9BB153','15n 50V'),
         ('47n','CC0603KRX7R9BB473','47n 50V'),

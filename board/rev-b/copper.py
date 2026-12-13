@@ -103,8 +103,12 @@ def bridge(c):
         t(n,[(x,y-d*.95),(x+d*1.2,y-d*.95)],.52)
         t(n,[(x,y+d*1.0),(x,y+d*2.1)],.48)
         c.via(n,x,y+d*2.1)
-        t(n,[(x,y+d*2.1),(x+.425*d,y+2.525*d),'GS'+s+':2'],.34)
-        t('.G'+s,['Q'+s,(x-1.2*d,y+3.0*d),'GS'+s],.4)
+        # Close the extra gate capacitor at the switch. The static
+        # discharge resistor connects outside this loop.
+        t(n,[(x,y+d*2.1),(x+.35*d,y+2.45*d),'GX'+s+':2'],.46)
+        t('.G'+s,['Q'+s,'GX'+s],.46)
+        t(n,['GX'+s+':2',(x+.35*d,y+4.10*d),(x+.925*d,y+4.675*d),'GS'+s+':2'],.34)
+        t('.G'+s,['GX'+s,(x-1.20*d,y+4.10*d),(x-.725*d,y+4.575*d),'GS'+s],.34)
 
 
 

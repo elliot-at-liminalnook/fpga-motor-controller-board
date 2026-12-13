@@ -21,6 +21,25 @@ class CircuitChecks(unittest.TestCase):
             self.assertEqual(c.parts[leg+'.MOD'].net(4),leg+'_GND_SENSE')
             self.assertEqual(c.parts[leg+'.OC'].net(4),leg+'_GND_SENSE')
 
+    def test_phase_gates(self):
+        c=circuit()
+        for leg in LEGS:
+            for side in 'HL':
+                def part(stem):
+                    return c.parts[leg+'.'+stem+side]
+                gate=part('Q').net(1)
+                source=part('Q').net(2)
+                for tag,pin,r in [('ON',4,'51R'),('OFF',6,'3R3')]:
+                    self.assertEqual(part(tag).value,r)
+                    self.assertEqual(part(tag).net(1),part('DRV').net(pin))
+                    self.assertEqual(part(tag).net(2),gate)
+                self.assertEqual(part('DRV').net(7),gate)
+                for tag in ['GS','GX']:
+                    self.assertEqual(part(tag).net(1),gate)
+                    self.assertEqual(part(tag).net(2),source)
+                self.assertEqual(part('GX').mpn,'CC0603JRNPO9BN332')
+                self.assertEqual(part('GS').value,'10K')
+
     def test_guard_clocks(self):
         c=circuit()
         for name in 'AB':

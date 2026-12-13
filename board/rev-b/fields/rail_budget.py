@@ -67,15 +67,20 @@ def high(case):
     ldo=input_V*sensor-local_out*(mod+trip)
     bias_feedback=bias/(val('FB1')+val('FB2'))
     freq=pick(20.e3,40.e3)
+    # Intrinsic and extra gate charge are separate. Use the actual
+    # bias on each side. The higher case also includes +5% on GX.
     q=pick(110.e-9,175.e-9)
-    gate_avg=q*freq
+    gx=val('GXH')*pick(1.,1.05)
+    assert val('GXH')==val('GXL')
+    gate_avg=(q+gx*bias)*freq
+    low_gate=(q+gx*line)*freq
     iq=pick(.004,.0059)
     # Half the period high on each side. 10 kΩ static discharge path.
     # Allow a further 0.5 to 1 mA for the desaturation circuit and
     # unmodeled drive load. Do not assume that all of it is chip heat.
     drive=iq+gate_avg+pick(.0005,.001)
     upper=drive+.5*bias/val('GSH')
-    lower=drive+.5*line/val('GSL')
+    lower=drive-gate_avg+low_gate+.5*line/val('GSL')
     demand=upper+sensor+bias_feedback
     output=bias*demand
     eta=pick(.30,.22)
@@ -84,7 +89,7 @@ def high(case):
     assert math.isclose(losses,output,abs_tol=1.e-12)
     return dict(bias_V=bias,mod_A=mod,comp_A=trip,reg_ground_A=reg,load_A=sensor,
                 reg_input_V=input_V,reg_W=ldo,limit_W=r*sensor**2,gate_A=gate_avg,
-                upper_A=upper,lower_A=lower,local_A=demand,bias_W=output,
+                low_gate_A=low_gate,upper_A=upper,lower_A=lower,local_A=demand,bias_W=output,
                 input_W=source,input_A=source/line,converter_W=source-output)
 
 
@@ -217,9 +222,12 @@ def hand():
     # The 448/100 pair multiplies the bottom mismatch by 4.48.
     s=stages['3V3']
     assert math.isclose(s.absolute(20.,19.),3312.48,abs_tol=1.e-10)
-    # Gate charge, 110 nC at 20 kHz, and 12.4 mA into 68 Ω.
+    # 110 nC plus 3.3 nF at 15.275 V, then 20 kHz. Also test the
+    # intrinsic charge alone and 12.4 mA into 68 Ω as before.
     h=high(0)
-    assert math.isclose(h['gate_A'],.0022,abs_tol=1.e-12)
+    assert math.isclose(h['gate_A'],.00320815,abs_tol=1.e-12)
+    assert math.isclose(h['gate_A']-3.3e-9*h['bias_V']*20000,.0022,abs_tol=1.e-12)
+    assert math.isclose(high(1)['gate_A'],.009117115,abs_tol=1.e-12)
     assert math.isclose(h['reg_input_V'],14.4318,abs_tol=1.e-10)
     assert math.isclose(h['reg_W'],.12695432,abs_tol=1.e-10)
     for c in (0,1):

@@ -87,7 +87,7 @@ def scenarios(leg):
 
 def signatures(d):
     t=[]
-    for key in ('DC0','CBUS','DAMP','SNH','SNL','ONH','OFFH','CLH','ONL','OFFL','CLL','ON','OFF'):
+    for key in ('DC0','CBUS','DAMP','SNH','SNL','ONH','OFFH','CLH','ONL','OFFL','CLL','GXH','GXL','ON','OFF'):
         if key in d['names']:
             t.append((key,d['names'].index(key)))
     return t

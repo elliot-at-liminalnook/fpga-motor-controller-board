@@ -13,6 +13,10 @@ ALL=(*LEGS,'D1','D2')
 
 def compute(leg,h=.1,pitch=.125,margin=10.,height=1.,radius=.6,bulk_height=4.,
             *,proc=Process(),bulk=True,extras=True,gates=False,bypass='CG',gate_position=0.,gate_caps=None,read=metal,observer=None):
+    # Include the fitted capacitor ports in every driven phase model.
+    # An open-capacitor comparison can remove those ports after extraction.
+    if gate_caps is None and gates and leg in LEGS:
+        gate_caps='GX'
     spec=Circuit(leg,bulk=bulk,extras=extras,gates=gates,bypass=bypass,gate_caps=gate_caps)
     job=build(spec,h,pitch,margin,proc=proc,read=read,observer=observer)
     job.devices(height,radius,bulk_height,gate_position)

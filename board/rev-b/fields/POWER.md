@@ -61,15 +61,17 @@ Budget the **whole controller**, including the six floating supplies and the mod
 |---|---:|---:|
 | 3.288 V output | 0.403 A | 0.756 A |
 | 5 V output including 3.288 V input | 1.094 A | 2.398 A |
-| 15.39 V output including 5 V input | 0.835 A | 1.937 A |
+| 15.39 V output including 5 V input | 0.861 A | 2.007 A |
 | 12.09 V brake and monitor supply | 0.022 A | 0.042 A |
-| Total auxiliary draw at 48 V | 15.54 W | 38.69 W |
-| Loss in one floating converter | 0.717 W | 1.842 W |
+| Total auxiliary draw at 48 V | 16.00 W | 40.04 W |
+| Loss in one floating converter | 0.753 W | 1.957 W |
 | Loss in one local 5 V linear regulator | 0.127 W | 0.200 W |
 
 The total includes the bleeder and estimated external sensor draw. It excludes traction and braking. Do not add the nested rows to it. The 15 V converter uses an assumed efficiency of 88% or 80%. The floating supplies use 30% or 22%. TI's efficiency graphs describe a different secondary voltage. Check input power, temperature and the safe operating area at each location. The high case puts enough heat into the converters to make it unsuitable as a continuous rating.
 
-A 110 nC gate charge at 20 kHz draws 2.2 mA. The 68 Ω feed to each phase sensor drops 0.8432 V at 12.4 mA. That leaves 14.4318 V and 0.12695 W in its linear regulator with 10.4 mA delivered at 5 V. The higher case assumes 175 nC. The hand checks require agreement within 10⁻¹⁰ in the indicated units and balance all terminal loads and losses against the complete input.
+The [new gate capacitors](SWITCH-TRIAL.md) add 0.457 W and 1.349 W to the two 48 V totals compared with `64414c7`. At 20 kHz the intrinsic 110 nC assumption draws 2.2 mA. The added 3.3 nF draws another 1.008 mA at 15.275 V. The higher case includes 5% more capacitance. Neither total includes driver current from unmodeled internal clamp activity.
+
+The 68 Ω feed to each phase sensor drops 0.8432 V at 12.4 mA. That leaves 14.4318 V and 0.12695 W in its linear regulator with 10.4 mA delivered at 5 V. The higher case assumes 175 nC. The hand checks require agreement within 10⁻¹⁰ in the indicated units and balance all terminal loads and losses against the complete input.
 
 The [supply calculation](rails.py) puts these currents at component pins. It includes the converter ground currents. It divides module demand among the connector contacts and assumes no short between distant returns inside the module. [Superposition](rail_result.py) applies both motor current and those auxiliary currents. In isolated braking it reduces current to the brake loads to supply the board, so battery current stays zero.
 

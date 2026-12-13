@@ -39,6 +39,8 @@ class Pulse:
     bias:float=1.
     slew:float=8.
     clamp:float=.6
+    pin_pf:float=0.
+    pin_clips:bool=False
     extra_nf:float=0.
     extra_ohm:float=.06
     snubber:float=2.
@@ -86,7 +88,9 @@ class Pulse:
         assert self.leg in ALL and self.method in ['gear','trap']
         assert self.width>3.*self.slew and min(self.start,self.tail,self.step,self.bus,self.lead,self.source)>0.
         assert min(self.drive,self.bias,self.on,self.off,self.dump_drive,self.load_nh,self.dump)>0
-        assert self.clamp>=0. and self.soft_sink>=0.
+        assert self.clamp>=0. and self.soft_sink>=0. and self.pin_pf>=0.
+        if self.pin_clips or self.pin_pf:
+            assert self.phase
         def part(tag):
             return parts[self.leg+'.'+tag]
         if self.phase:
@@ -94,8 +98,8 @@ class Pulse:
             for s in 'HL':
                 assert part('Q'+s).mpn=='IPT067N20NM6ATMA1'
                 assert part('DRV'+s).mpn=='UCC21750DWR' and part('GS'+s).value=='10K'
-                for stem in ('ON','OFF'):
-                    assert part(stem+s).value=='15R'
+                assert part('GX'+s).mpn=='CC0603JRNPO9BN332'
+                assert part('ON'+s).value=='51R' and part('OFF'+s).value=='3R3'
         else:
             assert self.amp==0.
             assert part('DRV').mpn=='2EDN8534FXTMA1' and part('RG').value=='39R'
@@ -180,6 +184,20 @@ def gate(p,tag,src,ends):
             enabled='0' if mode=='ON' else '1'
         if mode=='CL' and (current or not p.clamp):
             enabled='0'
+        # Optionally resolve an assumed output pin capacitance and
+        # current returns beyond the supply rails. Neither is guaranteed
+        # by the data sheet. Keep the package inductance in its own port.
+        if p.pin_pf or p.pin_clips:
+            if external:
+                term='pin'+name
+                cards.append(f'Rout{name} {term} {a} {external:.12g}')
+                a,external=term,0.
+            if p.pin_pf:
+                cards.append(f'Cout{name} {a} {src} {p.pin_pf:.12g}p')
+            if p.pin_clips:
+                # An assumed 0.6 V onset, 0.3 ohm path each way.
+                for suffix,pin,ret in [('P',a,'b'+tag),('N',src,a)]:
+                    cards.append(f'Bclip{suffix}{name} {pin} {ret} I=max(0,v({pin},{ret})-.6)/.3')
         base=f'v({ref},{a})'
         if current and mode=='OFF' and p.soft_sink:
             amp=p.soft_sink

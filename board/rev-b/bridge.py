@@ -18,6 +18,7 @@ def phase(b):
         gate = l('G'+s)
         fet(b,'Q'+s,gate,src,drain)
         b.r('GS'+s,'10K',gate,src)
+        b.cap('GX'+s,'GATE',gate,src)
         # Drain to R to C to source, span the actual commutating terminals.
         b.r('SN'+s,'2R',drain,l('SN'+s),'1206',
             custom=('Panasonic','ERJ-P08J2R0V','ERJP p2 5%, 0.66 W at 70 C. Pulse train unresolved'))
@@ -39,8 +40,8 @@ def phase(b):
              'AINi DESATi COMp OUTHo VDDp OUTLo CLMPIi VEEp GNDp IN+i IN-i RDYc FLTc RST_ENi VCCp APWMo',
              [src,p('DES'),src,p('ON'),vdd,p('OFF'),p('G'),src,
               G,p('CMD'),p('DIS'),axis+'_READY',axis+'_DRV_OK','DRIVER_EN',V,None])
-        b.r('ON'+s,'15R',p('ON'),p('G'),'0805')
-        b.r('OFF'+s,'15R',p('OFF'),p('G'),'0805')
+        b.r('ON'+s,'51R',p('ON'),p('G'),'0805')
+        b.r('OFF'+s,'3R3',p('OFF'),p('G'),'0805')
         b.cap('CG'+s,'100n',vdd,src)
         b.cap('CB'+s,'22u',vdd,src)
         b.cap('CD'+s,'2u2',V,G)
