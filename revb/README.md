@@ -280,3 +280,5 @@ The last flag selects the H report index. This fixture uses the ordinary current
 ## Shared power
 
 `python3 -B revb/pack_grants.py` exercises the double allocation failure and bounded delivery histories, then generates the [workload table](evidence/grants.csv). The follow-up check compares this table byte for byte.
+
+`python3 -B revb/shared_dump.py` regenerates the [shared brake sizing table](evidence/dump.csv). Columns paths and band_paths include one redundant path. The local cost fraction excludes added wiring and control and may be negative.

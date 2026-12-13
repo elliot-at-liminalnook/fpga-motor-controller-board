@@ -15,3 +15,28 @@ The [ledger](pack_grants.py) keeps the highest outstanding offer to each branch 
 No trial exceeded either budget. When demands changed each millisecond and no acknowledgments arrived, the benefit over fixed allocation disappeared. Never depend on another motor continuing to regenerate.
 
 These are branch currents, separate from phase currents. The model assumes fixed net budgets after all reserves, trusted identity, no reboot that loses outstanding offers and instant enforcement at the branch. A real reduction needs measured current settling, an expiry guard for response time as well as clock uncertainty, and a new inhibited session after timer loss. An abrupt BMS refusal, noncompliant node or failed sensor still requires independent pack and branch protection, local dissipation and a support path. This is an offline manager candidate. No protocol, hardware or permanent current limit has been selected.
+
+## When a shared brake can save money
+
+**Size for overlapping stops before counting savings.** The [56-case screen](evidence/dump.csv) compares one mass stop with staggered motion. Each H node has two axes moving down at 12 rad/s against 3 or 9 N·m of gravity per axis. It assumes constant braking effort from the first instant. The pack takes no return current. The model credits no other branch drawing power. It is a sizing calculation for a commanded stop, with no credit for powered stopping after a veto.
+
+The [calculation](shared_dump.py) sums positive triangular pulses as speed falls under constant deceleration. It checks the peak at every start, integrates across all slope changes and balances against mechanical work. The winding case credits the losses in the [isolated model](ride_through.py). The gross case omits losses to challenge dependence on that assumption. Neither covers the actual robot until inertia, motion and loss are identified.
+
+| 24 H nodes at 30 A per axis, 9 N·m load | Peak returned power | Energy per stop | Shared paths including one spare |
+|---|---|---|---|
+| Together, winding losses | 6.02 kW | 586 J | 15 |
+| 10 ms apart, winding losses | 2.57 kW | 586 J | 7 |
+| 50 ms apart, winding losses | 0.62 kW | 586 J | 3 |
+| Together, gross | 9.95 kW | 1,443 J | 24 |
+| 10 ms apart, gross | 6.00 kW | 1,443 J | 15 |
+| 50 ms apart, gross | 1.42 kW | 1,443 J | 5 |
+
+A path is one hypothetical 6 Ω switch and load with ±10% resistance. At 54 V it can absorb at least 442 W rounded to the nearest watt. With one path unavailable, the surviving set must take the peak at 54 V, so an ideal fully engaged group cannot rise farther. Requiring that much power even at the 52 V turn-off point would raise the two simultaneous counts to 16 and 26. The model does not need the voltage to reach turn-off during peak braking. It assumes all required paths can engage together. At 80% of 1.73 mF per node the gross simultaneous 30 A screen reaches 54.55 V after a 100 µs delay from 54 V. A single isolated node at that power has about 748 µs to reach 58 V. Higher power shortens this window.
+
+**A smaller current can require a larger energy rating.** Under the 9 N·m load, reducing phase current from 30 to 18 A lengthens modeled travel from 1.74 to 10.53 rad. Gravity feeds the system longer. With losses, group pulse energy grows from 586 to 2,974 J. That distance may be impossible for an actual joint. Conversely the highest instantaneous generation with these assumed losses occurs near 47.3 A, where a quadratic loss offsets the linear increase in power. The 60 A gross trial reaches 19.91 kW and would require 47 paths. These high-current sensitivities are conditional on an available burst. The screen grants no new burst or travel allowance.
+
+### Cost decision
+
+For 24 equivalent standalone paths priced at C each, the simultaneous winding example leaves 9C for all remaining local pulse protection and additional shared infrastructure to break even. That is **37.5% of C per node** before extra wiring, controls and cooling. Four independent six-node groups need 20 paths with one spare per group, leaving 16.7%. The gross simultaneous case leaves nothing for those extras in one group. This comparison tests whether a cost opportunity exists. The standalone reference has no spare and has not demonstrated equivalent fault tolerance. The [earlier $572 reference](../docs/rev-b/COST.md#robot-level-services) covers a different assembly and is not a path quote.
+
+A five-second repeat interval gives 117 W aggregate mean in the 586 J example. A single stuck-on 5.4 Ω path at 50.4 V dissipates about 470 W continuously. Require independent stuck-on containment. Keep autonomous local pulse handling on every disconnected branch. Neither synchronized triggering, actual duty correlation, cable impedance, thermal sharing, failure selectivity nor component pulse ratings have been verified. No saving may rely on staggering a fault response.
