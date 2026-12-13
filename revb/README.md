@@ -353,3 +353,23 @@ python3 -B revb/snubber.py --relative "$d"/{anode,cathode,cathode5,cathode3,cath
 ```
 
 `python3 -B revb/snubber_heat.py` reproduces the [switching heat comparison](evidence/snubber-heat.csv) from the completed relative trials. The optional local switching term defaults to zero in the older thermal scheduler regressions.
+
+## Idle switch sensitivity
+
+```sh
+d=board/rev-b/out/diode
+mkdir -p "$d"
+for p in anode cathode
+do
+  python3 -B revb/idle.py "$d/idle-$p.csv" "$p" 1
+  python3 -B revb/idle.py --taps "$d/tap-$p.csv" "$p" 1
+  python3 -B revb/idle.py --light "$d/light-$p.csv" "$p" 1
+  python3 -B revb/idle.py --bias "$d/bias-$p.csv" "$p" 1
+done
+python3 -B revb/idle.py --compare "$d"/idle-{anode,cathode}.csv
+python3 -B revb/idle.py --tap-summary "$d"/tap-{anode,cathode}.csv
+python3 -B revb/idle.py --light-summary "$d"/light-{anode,cathode}.csv
+python3 -B revb/idle.py --bias-summary "$d"/bias-{anode,cathode}.csv
+```
+
+See [threshold sensitivity](STORAGE.md#can-the-other-switch-turn-on) for scope. The extra tests change the shared source path, load or idle gate bias separately.

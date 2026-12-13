@@ -6,7 +6,7 @@ from cases import ROOT,check
 import pack_grants
 import settling,diode_storage
 import reset_race
-import snubber_heat
+import idle,snubber_heat
 import engagement,diode_bridge,snubber
 import shared_dump
 import thermal_loss
@@ -65,6 +65,20 @@ def run():
         check(sum(x['status']=='consistent' for x in groups)==count,'snubber coverage')
     check(all((float(x['peak_V'])>=150)==(x['nF']=='0' and
               (x['gate']=='10' or abs(int(x['amps']))==60)) for x in groups),'drain screening')
+    compare('idle-summary.csv',idle.compare,E/'idle-anode.csv',E/'idle-cathode.csv')
+    for name,failed in [('anode',4),('cathode',3)]:
+        attempts=rows('idle-'+name+'.csv')
+        check(sum(bool(x['error']) for x in attempts)==failed,'idle failures')
+        for x in attempts:
+            if x['error']:continue
+            over=max(float(x['off_V'])-float(x['threshold_V']),0)
+            check(abs(float(x['idle_A'])-50*(over/1.9)**2)<.001,'idle channel peak')
+    for x in rows('idle-summary.csv'):
+        check(x['status']=='consistent','threshold solver')
+        if x['threshold_V']=='3.5' and x['clamp_nH']=='1':
+            base,=[r for r in groups if r['gate']==x['gate'] and r['amps']==x['amps']
+                   and r['nF']=='2.2']
+            check(abs(float(base['peak_V'])-float(x['peak_V']))<.2,'nominal overlap')
     compare("diode-summary.csv",diode_bridge.compare,E/'diode.csv')
     check(sum(bool(x['error']) for x in rows('diode.csv'))==41,'bridge failures')
     for tau,complete,high in [('0',32,0),('30',17,2),('48',14,10)]:
