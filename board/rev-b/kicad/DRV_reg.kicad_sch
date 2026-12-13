@@ -96,7 +96,7 @@
 (symbol (lib_id "RevBH:LM5013DDAR") (at 62.230 57.150 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "c1e7edf6-cdf1-51c9-9781-6d9caaaabbb9")
 (property "Reference" "U701" (at 62.230 46.990 0) (effects (font (size 1.27 1.27))))
 (property "Value" "LM5013DDAR" (at 62.230 67.310 0) (effects (font (size 1.12 1.12))))
-(property "Footprint" "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm" (at 62.230 57.150 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "RevBH:TI_DDA0008B" (at 62.230 57.150 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 62.230 57.150 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Function" "DRV.REG" (at 62.230 57.150 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Manufacturer" "Texas Instruments" (at 62.230 57.150 0) (effects (font (size 1.27 1.27)) (hide yes)))

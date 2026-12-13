@@ -6,6 +6,8 @@ The [run plan](../../../REV-B-PLAN.md#independent-checks-now-lead-steps-5-and-6)
 
 [The two heating models](THERMAL.md) flag overheating at 30 A per motor with both cooling options. They disagree about warm-up. This blocks timing claims.
 
+[The footprint check](ORIENTATION.md) found the Ethernet connector hole spacing and four kinds of solder or contact geometry to review. It covers all custom footprints.
+
 Two circuit solvers [reproduced the voltage spikes and fault input problem](XYCE.md). Six [FPGA proofs](FORMAL.md) cover command exclusion, vetoes, restart, expiry, support and recorder isolation.
 
 The [first trial ZIP](FAB.md) matched every exported layer. Always test the final ZIP separately.

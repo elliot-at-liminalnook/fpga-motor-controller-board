@@ -34,14 +34,20 @@ def so(name,n,pitch,row,w,h,bx,by,note):
 
 def hsof():
     """Eight separate leads, equivalent outside envelope to KiCad PG-HSOF-8-1. Tab faces +X."""
-    out = start('PG_HSOF8','IPT067N20NM6 p10, source lands separate for return routing. Validate stencil',7,5.5,5.2,4.95)
+    out = start('PG_HSOF8','IPT067N20NM6 p10, split source lands. PG-HSOF-8-1 stencil. Review paste transfer',7,5.5,5.2,4.95)
     out.append(mark(-5.25,-5.12))
     for i in range(8):
-        out.append(smt(i+1,-5.25,-4.2+1.2*i,2.8,.8))
+        out.append(smt(i+1,-5.25,-4.2+1.2*i,2.8,.8,'"F.Cu" "F.Mask"'))
+        out.append(smt('',-5.30,-4.2+1.2*i,2.7,.8,'"F.Paste"'))
     out.append(smt(9,2.65,0,8.0,10.10,'"F.Cu" "F.Mask"'))
-    for x in [-.35,1.65,3.65,5.65]:
-        for y in [-3.75,-1.25,1.25,3.75]:
-            out.append(smt('',x,y,1.65,2.10,'"F.Paste"'))
+    # Infineon PG-HSOF-8-1, 42 circular apertures. The lead center
+    # is our coordinate datum. Do not print outside the notched tab.
+    for j in range(6):
+        for k in range(8):
+            if j in (2,3,4) and k in (0,7):
+                continue
+            x,y=5.83-1.2*j,-4.2+1.2*k
+            out.append(f'  (pad "" smd circle (at {x:g} {y:g}) (size 1 1) (layers "F.Paste"))')
     return out
 
 
@@ -67,6 +73,75 @@ def gh(n):
     return out
 
 
+def dda():
+    """TI DDA0008B. The regulator EP is mask defined. See LM5013 pp36–37."""
+    out=so('TI_DDA0008B',8,1.27,5.40,1.55,.60,3.9,4.9,
+           'DDA0008B 4214849/B. 0.125 mm stencil example. Confirm solder window')
+    out.append(smt(9,0,0,2.95,4.9,'"F.Cu"'))
+    for layer in ('F.Mask','F.Paste'):
+        out.append(smt('',0,0,2.71,3.40,'"'+layer+'"'))
+    return out
+
+
+def rmq():
+    """DP83825I pp97–98. TI 4221088/B. No open holes in the pad."""
+    out=start('TI_RMQ0024A','TI RMQ0024A 0.10 mm stencil example',2.10,2.10,1.5,1.5)
+    out.append(mark(-1.85,-1.69))
+    for side in range(4):
+        for n in range(6):
+            if n==5:
+                x,y,w,h=-1.325,1.325,.25,.25
+            else:
+                x,y,w,h=-1.475,[-.9,-.5,0,.5,.9][n],.45,(.4 if n==2 else .2)
+            for _ in range(side):
+                x,y,w,h=y,-x,h,w
+            # Keep a 0.05 mm corner radius on rectangular perimeter pads.
+            pad=smt(1+6*side+n,x,y,w,h)
+            if n!=5:
+                pad=pad[:-1].replace('smd rect','smd roundrect')+f' (roundrect_rratio {.05/min(w,h):g}))'
+            out.append(pad)
+    out.extend([smt(25,0,0,1.90,1.90,'"F.Cu" "F.Mask"'),smt('',0,0,1.71,1.71,'"F.Paste"')])
+    return out
+
+
+def jack():
+    """Würth 7499010121A rev 003.001 p1. Port faces +X. Anchor pin 1."""
+    out=start('RJ45_Wuerth_7499010121A','Wurth rev 003.001 16.00 shield hole span',
+              13.3,8.6,12.7,8.05,'through_hole')[:-2]
+    def line(layer,a,b,width):
+        x,y=a
+        u,v=b
+        out.append(f'  (fp_line (start {x:g} {y:g}) (end {u:g} {v:g}) '
+                   f'(stroke (width {width:g}) (type solid)) (layer "{layer}"))')
+    def perimeter(layer,polygon,width):
+        for a,b in zip(polygon,polygon[1:]+polygon[:1]):
+            line(layer,a,b,width)
+    # Length 25.4. Mouth lip projects 10.8 beyond the locating holes.
+    perimeter('F.Fab',[(-5.71,-3.605),(19.69,-3.605),(19.69,12.495),(-5.71,12.495)],.1)
+    perimeter('F.CrtYd',[(-6.21,-4.11),(4.24,-4.11),(4.24,-5.16),(7.44,-5.16),(7.44,-4.11),
+                         (20.19,-4.11),(20.19,13.00),(7.44,13.00),(7.44,14.05),(4.24,14.05),
+                         (4.24,13.00),(-6.21,13.00)],.05)
+    out.append(mark(-1.3,0))
+    for y in (-3.74,12.63):
+        line('F.SilkS',(-5.85,y),(4.3,y),.12)
+        line('F.SilkS',(7.4,y),(19.75,y),.12)
+    line('F.SilkS',(-5.85,-3.74),(-5.85,12.63),.12)
+    def hole(number,x,y,dia,land):
+        kind='np_thru_hole' if number=='' else 'thru_hole'
+        shape='rect' if number==1 else 'circle'
+        out.append(f'  (pad "{number}" {kind} {shape} (at {x:g} {y:g}) (size {land:g} {land:g}) '
+                   f'(drill {dia:g}) (layers "*.Cu" "*.Mask"))')
+    for n in range(8):
+        hole(n+1,0 if n%2==0 else 2.54,n*1.27,.9,1.6)
+    for n,y in enumerate([-1.02,1.52,7.37,9.91]):
+        hole(n+9,-4.83,y,1.02,1.72)
+    for y in (-1.27,10.16):
+        hole('',8.89,y,3.25,3.25)
+    for y in (-3.555,12.445):
+        hole('SH',5.84,y,1.60,2.20)
+    return out
+
+
 def custom_lands():
     wel=start('TFT_WEL1206','TFT-DMS-530-1 WEL short side p6 recommended pads',2.65,1.2,1.65,.85)
     wel+=[smt(1,-1.50,0,1.8,1.84),smt(2,1.50,0,1.8,1.84)]
@@ -82,7 +157,7 @@ def custom_lands():
     for i in range(5):
         for num,x in [(i+1,-.4175),(10-i,.4175)]:
             tv.append(smt(num,x,(i-2)*.50,.565,.40 if i==2 else .20))
-    return [gh(n) for n in (4,6,8,12)]+[hsof(), wel, l, d, tv, hole,
+    return [gh(n) for n in (4,6,8,12)]+[hsof(), dda(), rmq(), jack(), wel, l, d, tv, hole,
             so('TI_PW0020A',20,.65,5.8,1.5,.45,4.4,6.5,'TI SN74LVC244A PW0020A example board layout'),
             so('TI_DWN0036A',36,.65,9.95,1.85,.45,7.50,12.83,'TI SLUSF10B DWN0036A example board layout p54, mm'),
             so('TI_DWV0008A',8,1.27,10.9,1.80,.60,7.50,5.85,'TI AMC1306M05 and AMC23C12 DWV0008A example board layout')]

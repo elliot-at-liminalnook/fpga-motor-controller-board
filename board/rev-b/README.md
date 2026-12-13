@@ -4,6 +4,8 @@
 
 Use the [plan](../../REV-B-PLAN.md#physical-board-run), [requirements](../../REQUIREMENTS.md), [audit](../../docs/rev-b/AUDIT.md) and [release gates](../../VERIFICATION.md). Measured current, temperature, stopping and isolation claims require real evidence. Do not submit files to any supplier, order, fabricate, program or energize.
 
+[The footprint comparison](independent/ORIENTATION.md) corrected the Ethernet jack shield spacing, two regulators, Ethernet chip and 16 power transistor stencils. Review the mixed solder-volume demands before assembly.
+
 The [initial switching study](fields/SWITCH-TRIAL.md) found 243 V in one stress case on a 200 V part. The [revised gate network](#all-12-phase-switches-now-have-local-gate-capacitors) adds 12 small capacitors. Keep switching and fault survival on hold until the new design is qualified.
 
 [The switching-loop study](fields/LOOPS.md) accounts for current returning through the filled copper. At 10 MHz the A-U power circuit gives 6.45 or 13.27 nH depending on how nearby conductors respond. The frame, package paths and wiring remain uncertain.

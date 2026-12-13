@@ -69,7 +69,7 @@
 (symbol (lib_id "RevBH:DP83825IRMQR") (at 62.230 67.310 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "bb220772-e8fd-53d0-b5d7-fdf3832c84d3")
 (property "Reference" "U2401" (at 62.230 46.990 0) (effects (font (size 1.27 1.27))))
 (property "Value" "DP83825IRMQR" (at 62.230 87.630 0) (effects (font (size 1.12 1.12))))
-(property "Footprint" "Package_DFN_QFN:Texas_RMQ0024A_WQFN-24-1EP_3x3mm_P0.4mm_EP1.9x1.9mm" (at 62.230 67.310 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "RevBH:TI_RMQ0024A" (at 62.230 67.310 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 62.230 67.310 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Function" "ETH.PHY" (at 62.230 67.310 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Manufacturer" "Texas Instruments" (at 62.230 67.310 0) (effects (font (size 1.27 1.27)) (hide yes)))

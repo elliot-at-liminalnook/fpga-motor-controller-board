@@ -3,7 +3,7 @@ from design import V, F, G, A, P
 from catalog import bulk
 
 S = 'SAFE12'
-DDA='Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm'
+DDA='bh:TI_DDA0008B'
 COILS = {
     A:('33u','SRP1265A-330M','bh:SRP1265A'),
     S:('68u','SRR1208-680YL','dual:L_Bourns_SRR1208_12.7x12.7mm'),

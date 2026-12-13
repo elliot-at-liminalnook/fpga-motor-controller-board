@@ -17,9 +17,9 @@ def check(board,threshold=LAND_GAP):
     results=[]
     for f in board.GetFootprints():
         for a in f.Pads():
-            if a.GetAttribute()!=k.PAD_ATTRIB_SMD or not a.IsOnLayer(k.F_Cu):
-                continue
-            if not a.GetLayerSet().Contains(k.F_Mask):
+            # Some packages open the mask using a separate unnumbered pad.
+            # A copper-only thermal pad just beneath it has no mask layer.
+            if a.GetAttribute()!=k.PAD_ATTRIB_SMD or not a.GetLayerSet().Contains(k.F_Mask):
                 continue
             box=a.GetBoundingBox()
             dx=np.maximum(np.maximum(box.GetLeft()/1e6-pos[:,0],pos[:,0]-box.GetRight()/1e6),0)
@@ -28,7 +28,7 @@ def check(board,threshold=LAND_GAP):
             candidates=np.flatnonzero((dx*dx+dy*dy)<(threshold+radii+expansion+1e-6)**2)
             if not len(candidates):
                 continue
-            shape=a.GetEffectiveShape(k.F_Cu)
+            shape=a.GetEffectiveShape(k.F_Cu if a.IsOnLayer(k.F_Cu) else k.F_Mask)
             for i in candidates:
                 via=plugs[i]
                 gap=shape.Distance(via.GetPosition())/1e6-radii[i]-expansion

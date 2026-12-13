@@ -69,7 +69,7 @@
 (symbol (lib_id "RevBH:7499010121A") (at 62.230 59.690 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "7be997a8-542f-5375-a823-24e66dc750fc")
 (property "Reference" "J2401" (at 62.230 46.990 0) (effects (font (size 1.27 1.27))))
 (property "Value" "RJ45 100BASE-TX" (at 62.230 72.390 0) (effects (font (size 1.12 1.12))))
-(property "Footprint" "Connector_RJ:RJ45_Wuerth_7499010121A_Horizontal" (at 62.230 59.690 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "RevBH:RJ45_Wuerth_7499010121A" (at 62.230 59.690 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 62.230 59.690 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Function" "ETH.J" (at 62.230 59.690 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Manufacturer" "Wurth Elektronik" (at 62.230 59.690 0) (effects (font (size 1.27 1.27)) (hide yes)))

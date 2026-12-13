@@ -6,6 +6,8 @@ The owner prioritized [thirteen independent checks](board/rev-b/independent/READ
 
 The [dual H board](board/rev-b/kicad/RevB-H.kicad_pcb) is [fully routed](board/rev-b/README.md#both-motors-now-connect-to-the-control-section). Its 73-page schematic covers both motors. KiCad verified 4,007 symbol pins on 1,137 electrical parts. The filled six-layer layout has zero unconnected pairs, zero rule findings and zero schematic differences. The extra solder check passed.
 
+The [drawing check](board/rev-b/independent/ORIENTATION.md) found a 0.20 mm discrepancy in the Ethernet jack shield spacing. The corrected board also updates the Ethernet chip, regulator and power transistor solder patterns. All 242 orientation checks and six planted failures passed. Mixed paste thickness, connector fit and solder transfer still need verification.
+
 The [filled copper study](board/rev-b/fields/README.md) led to changes at all six motor shunts and an [extra reference measurement](board/rev-b/README.md#the-board-now-measures-its-own-branch-current-reference). A [2.5 V standard](board/rev-b/fields/METER.md) now scales the voltage and current measurements. The [revised positive feed and mounting holes](board/rev-b/fields/FEED.md) lower modeled feed loss from 6.77 W to 5.75 W at 60 A and protect the surface under 16 chassis fasteners.
 
 [KiPI independently confirmed](board/rev-b/independent/DC.md) the feed improvement. On `75b745b` it predicts 5.769 W and 3.783 A in the busiest via. The primary calculation gives 5.746 W and 3.837 A. The [two thermal calculations](board/rev-b/independent/THERMAL.md) put the hottest power stage at 137–141 °C with both motors holding 30 A and a 1 K/W heatsink. The warm-up comparison differs by up to 12.4 °C. Do not assign a burst duration.

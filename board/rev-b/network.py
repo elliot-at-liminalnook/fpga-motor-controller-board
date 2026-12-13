@@ -35,7 +35,7 @@ def ethernet(b):
     signals=['TX_EN','CLK50','NPD','LINK_LED','POR_OK',av,'MDI_RN','MDI_RP',G,
              'MDI_TN','MDI_TP',None,'XT25','PHY_BIAS','MDIO','MDC','RX_D1','RX_D0',V,
              'CRS_DV',G,'RX_ER','TX_D0','TX_D1',G]
-    b.ic('PHY','DP83825IRMQR','Package_DFN_QFN:Texas_RMQ0024A_WQFN-24-1EP_3x3mm_P0.4mm_EP1.9x1.9mm',
+    b.ic('PHY','DP83825IRMQR','bh:TI_RMQ0024A',
          'SNLS638C pp3-4 table 4-1, p36 strap tables, pp82-86 supply and signal network',
          'TX_ENi CLK50o PWRDNb LED0o RST_Ni VDDAp RD_Ma RD_Pa GNDp TD_Ma TD_Pa XOa XIi RBIASa MDIOb MDCi RX_D1o RX_D0o VDDIOp CRS_DVo GNDp RX_ERo TX_D0i TX_D1i DAPp',
          signals)
@@ -70,7 +70,7 @@ def ethernet(b):
            'Keep both center taps separate. Do not connect a power-over-Ethernet supply. The jack LEDs are unused.')
     earth='CHASSIS'
     b.add('J','J','RJ45 100BASE-TX','Wurth Elektronik','7499010121A',
-          'Connector_RJ:RJ45_Wuerth_7499010121A_Horizontal',
+          'bh:RJ45_Wuerth_7499010121A',
           'WE-RJ45LAN 7499010121A rev 003.001 pp1-2. Terminal 8 returns internal capacitor',
           'TD+a CTDa TD-a RD+a CRDa RD-a NCx RETa L9a L10a L11a L12a SH:Shielda',
           ['MDI_TP','CT_T','MDI_TN','MDI_RP','CT_R','MDI_RN',None,earth,None,None,None,None,earth])

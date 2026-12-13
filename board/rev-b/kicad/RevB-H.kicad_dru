@@ -5,7 +5,7 @@
 (rule "Traction separation"
   (condition "A.NetClass == 'Traction' && B.NetClass != 'Traction' && B.NetName != 'unconnected-*' && !(A.NetName == 'SH_LINK' && B.NetName == 'GND' && (A.memberOfFootprint('U1001') || B.memberOfFootprint('U1001')))")
   (constraint clearance (min 0.6mm)))
-# Exact lead-to-exposed-pad distance inside two catalog DDA footprints.
+# Exact lead-to-exposed-pad distance inside two DDA0008B regulator footprints.
 (rule "DDA exposed-pad spacing"
   (condition "A.Type == 'Pad' && B.Type == 'Pad' && A.NetClass == 'Traction' && B.NetName == 'GND' && ((A.memberOfFootprint('U701') && B.memberOfFootprint('U701')) || (A.memberOfFootprint('U801') && B.memberOfFootprint('U801')))")
   (constraint clearance (min 0.45mm)))

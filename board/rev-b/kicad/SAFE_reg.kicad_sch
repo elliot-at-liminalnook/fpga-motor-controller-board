@@ -82,7 +82,7 @@
 (symbol (lib_id "RevBH:LM5164DDAR") (at 62.230 57.150 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "12fd7174-ba5b-5438-b7f4-4de710a4c554")
 (property "Reference" "U801" (at 62.230 46.990 0) (effects (font (size 1.27 1.27))))
 (property "Value" "LM5164DDAR" (at 62.230 67.310 0) (effects (font (size 1.12 1.12))))
-(property "Footprint" "Package_SO:Texas_HSOP-8-1EP_3.9x4.9mm_P1.27mm" (at 62.230 57.150 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "RevBH:TI_DDA0008B" (at 62.230 57.150 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 62.230 57.150 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Function" "SAFE.REG" (at 62.230 57.150 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Manufacturer" "Texas Instruments" (at 62.230 57.150 0) (effects (font (size 1.27 1.27)) (hide yes)))

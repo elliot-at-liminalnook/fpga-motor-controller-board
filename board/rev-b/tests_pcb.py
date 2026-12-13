@@ -7,8 +7,19 @@ from place_leg import position
 
 
 class Placement(unittest.TestCase):
+    def test_mask_only_opening(self):
+        # DDA uses unnumbered F.Mask and F.Paste over a separate copper pad.
+        # The original copper-only check missed holes anywhere in the window.
+        import solder
+        b=Layout()
+        b.place('DRV.REG',25,30)
+        b.via('GND',25,30)
+        violations=solder.check(b.pcb)
+        self.assertEqual(len(violations),1)
+        self.assertEqual(violations[0][1:3],('U701',''))
+
     def test_supply_pin_gaps(self):
-        # The two catalog DDA EPs sit 0.45 mm from four high-potential
+        # The two DDA0008B regulator EPs sit 0.45 mm from four high-potential
         # pads each. A 0.6 mm blanket condition incorrectly rejects these.
         b=Layout()
         b.place('DRV.REG',25,30)
