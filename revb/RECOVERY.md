@@ -356,3 +356,13 @@ Centering the residual torque with 4.5 N·m helps at rest. Even then the example
 ## Additional timing report check
 
 Repeating nominal correction seed 2 with nextpnr's --detailed-timing-report at 4d2e7e4 produced the same cell, net and critical path data for both profiles. Only the constraints filename setting differed in the placed module. The additional 518 P and 521 H net timing entries give endpoint delays. They cannot simply be counted as individual routed segments. Both calibration failures stand.
+
+## Reset and trip arriving together
+
+**The short-pulse latch could switch itself back on.** A second manual clear rising near a short fault can leave enough stored authorization to recharge the run latch after it has already tripped. This does not require a second rising edge after the fault. In the 100 Ω trip example the run latch drops below half scale after 0.945 ns, yet a 40 pF ready memory with a 50 Ω drain takes 1.320 ns. A 1.12 ns event fits between them.
+
+[Simulated timing sweep](evidence/reset-race.csv) covers a new clear rising 1 ns before, simultaneously with or 0.25 ns after the fault. Both edges take 0.1 ns. The test includes either inhibit output stuck permissive and intact logic. Across 36 original 50 Ω cases, 18 restarted, nine stayed off and nine missed the 0.6 ns pulse. Reducing the ready drain to 15 Ω prevented the 18 restarts but asks for more current.
+
+[Another candidate](manual_veto.py) uses eight times the ready charging resistance and one eighth the capacitance. The nominal qualification interval stays unchanged while the 50 Ω drain clears the smaller memory sooner. [All 27 captured cases](evidence/reset-race8.csv) stayed off, nine narrow pulses still escaped, and [90 earlier short-trip scenarios](evidence/short-veto8.csv) passed their original classifications, including intentional fresh clears. Steps of 40 and 20 ps in the overlap trials agreed with the [two RC calculations](reset_race.py).
+
+This is a timing requirement for an independent latch, not a physical component selection. For the 40 ns candidate, assume ±10% on each resistance and capacitance, thresholds from 0.4 to 0.6 and a 100 Ω trip discharge. Time from latest removal of ready to earliest loss of run is only 0.289 ns with 8 kΩ and 5 pF. Adding 2 pF leaves 0.189 ns. At 7 pF added, ordering reverses. This is insufficient evidence for a physical race-free circuit. Prefer a trip-dominant latch that requires a new low and rising clear after the fault, with specified minimum pulse capture and propagation skew. Retain the independent arm check and manual restart requirement.

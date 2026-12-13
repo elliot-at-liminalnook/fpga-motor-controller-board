@@ -335,3 +335,7 @@ python3 -B revb/snubber.py cathode "$d/cathode.csv" 1
 python3 -B revb/snubber.py cathode "$d/cathode5.csv" 5
 python3 -B revb/snubber.py --relative "$d"/{anode,cathode,cathode5}.csv
 ```
+
+## Reset and trip overlap
+
+`python3 -B revb/reset_race.py` generates the original and stronger-drain comparisons. Repeat with argument 8 for the scaled memory. Run `python3 -B revb/short_veto.py 8` for the scaled regression. [Trial assumptions](RECOVERY.md#reset-and-trip-arriving-together) include deliberate misses.

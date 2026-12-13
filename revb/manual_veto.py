@@ -6,7 +6,8 @@ import numpy as np
 from cases import check
 from veto import net
 
-def qualify(text,rc):
+def qualify(text,rc,factor=1):
+    check(factor in (1,8),"reset memory ratio")
     # The latch can be set only while a local low-clear observation remains.
     # A trip additionally discharges that memory. Retain original run latch RC.
     lines=[]
@@ -15,14 +16,14 @@ def qualify(text,rc):
             p=line[2]
             lines.extend([
                 f'Bprep{p} prep{p} 0 V=(V(ok{p})>0.5 && V(clear)<0.5) ? 1 : 0',
-                f'Rprep{p} prep{p} ready{p} 1k',
-                f'Cprep{p} ready{p} 0 {rc}p IC=0',
+                f'Rprep{p} prep{p} ready{p} {factor}k',
+                f'Cprep{p} ready{p} 0 {rc/factor:g}p IC=0',
                 f'Bdrain{p} ready{p} 0 I=(V(ok{p})<0.5) ? V(ready{p})/50 : 0'])
             line=line.replace('V(clear)>0.5',f'(V(clear)>0.5 && V(ready{p})>0.5)')
         lines.append(line)
     return '\n'.join(lines)+'\n'
 
-def fixture(case,path,step,rc,shunt=None):
+def fixture(case,path,step,rc,shunt=None,factor=1):
     text=net('stop',path,step)
     pulse='0 0 200n 0 201n 1 301n 1 302n 0'
     stimulus={
@@ -46,16 +47,16 @@ def fixture(case,path,step,rc,shunt=None):
     text=text.replace('1u 1n 1n 1u 20u',f'1u 1n 1n {duration}n 20u')
     check('Vclear clear 0 PWL' in text and f'1n 1n {duration}n' in text,'stimulus')
     if case=='runt':text=text.replace('1u 1n 1n 0.4n','1u 0.1n 0.1n 0.4n')
-    if rc:text=qualify(text,rc)
+    if rc:text=qualify(text,rc,factor)
     if shunt:
         for p in 'AB':
             pull=f'Btrip{p} q{p} 0 I=(V(ok{p})<0.5) ? V(q{p})/{shunt} : 0'
             text=text.replace('.tran ',pull+'\n.tran ')
     return text
 
-def observe(case,path,step,rc,shunt=None):
+def observe(case,path,step,rc,shunt=None,factor=1):
     with tempfile.TemporaryDirectory() as d:
-        Path(d,'case.cir').write_text(fixture(case,path,step,rc,shunt))
+        Path(d,'case.cir').write_text(fixture(case,path,step,rc,shunt,factor))
         p=subprocess.run(['ngspice','-b','case.cir'],cwd=d,capture_output=True,text=True,timeout=15)
         check(not p.returncode and 'aborted' not in p.stderr.lower(),p.stderr)
         t,a,b,*_=np.loadtxt(Path(d,'out')).T

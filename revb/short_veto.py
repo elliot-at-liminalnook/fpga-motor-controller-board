@@ -19,14 +19,14 @@ def validate(case,r,state,delay):
     check(abs(delay-expected)<.22,(case,r,delay,expected))
     check(state==('fresh_reset' if case=='fresh' else 'inhibited'),'inhibit or fresh clear')
 
-def run():
+def run(factor=1):
     w=csv.writer(sys.stdout,lineterminator='\n')
     w.writerow('case broken ohms outcome coarse_ns refined_ns'.split())
     for case,path,r in vectors():
         steps=(.1,.05) if case=='runt' else (.25,.125)
-        (s,a),(u,b)=[observe(case,path,h,40,r) for h in steps]
+        (s,a),(u,b)=[observe(case,path,h,40,r,factor) for h in steps]
         w.writerow([case,path,r,s,a,b])
         check(s==u and ((a is None and b is None) or abs(a-b)<.3),'repeat')
         validate(case,r,s,b)
 
-if __name__=='__main__':run()
+if __name__=='__main__':run(*map(int,sys.argv[1:]))

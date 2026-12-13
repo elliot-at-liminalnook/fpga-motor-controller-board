@@ -5,6 +5,7 @@ import csv,json
 from cases import ROOT,check
 import pack_grants
 import settling,diode_storage
+import reset_race
 import engagement,diode_bridge,snubber
 import shared_dump
 import thermal_loss
@@ -100,13 +101,15 @@ def run():
         else:
             a,b=float(r['coarse_ns']),float(r['refined_ns'])
             check(abs(a-b)<1 and 10<b<12,'trip RC check')
-    for r,vector in zip(rows('short-veto.csv'),short_veto.vectors(),strict=True):
-        case,path,shunt=vector
-        check((r['case'],r['broken'],int(r['ohms']))==vector,'short pulse identity')
-        delay=float(r['refined_ns']) if r['refined_ns'] else None
-        short_veto.validate(case,shunt,r['outcome'],delay)
-        check((delay is None and not r['coarse_ns']) or
-              abs(float(r['coarse_ns'])-delay)<.3,'short capture steps')
+    for suffix,factor in [('',1),('8',8)]:
+        reset_race.verify(rows(f'reset-race{suffix}.csv'),factor)
+        for r,vector in zip(rows(f'short-veto{suffix}.csv'),short_veto.vectors(),strict=True):
+            case,path,shunt=vector
+            check((r['case'],r['broken'],int(r['ohms']))==vector,'short pulse identity')
+            delay=float(r['refined_ns']) if r['refined_ns'] else None
+            short_veto.validate(case,shunt,r['outcome'],delay)
+            check((delay is None and not r['coarse_ns']) or
+                  abs(float(r['coarse_ns'])-delay)<.3,'short capture steps')
     compare('source-full.csv',source_study.compare,
             *(E/f'source{k}.csv' for k in ('','-dc','-ramp','-reverse2','-reverse5','-long')))
     compare('source-trip-full.csv',source_trip.compare,E/'source-trip.csv',E/'source-trip2.csv',
