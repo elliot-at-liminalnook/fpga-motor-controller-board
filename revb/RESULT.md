@@ -8,6 +8,14 @@ The owner authorized implementation on December 12. The architecture was frozen 
 
 **Switching blocker.** [Gate return study](RETURNS.md) shows that separating the driver return can suppress unintended turn-on while making drain stress worse. In one fast shutdown case the unclamped numerical model demanded about 246 V across a 150 V device. This indicates missing voltage containment. The model omits breakdown and cannot predict physical voltage or survival.
 
+## What changed in the December 13 review
+
+- **Ordinary switching also needs attention.** In a [matched diode recovery study](STORAGE.md#closing-the-numerical-gaps), adding a resistor and capacitor across each transistor brought the 10 Ω example from 189.36 to 137.70 V at the worst tested polarity of 60 A. A small change to the [shared return path](STORAGE.md#a-smaller-voltage-spike-can-hide-unwanted-turn-on) made both switches conduct. Do not select the board from peak voltage alone.
+- **Budget for cooling before promising 30 A per motor.** With the higher resistance assumption, the [revised heat calculation](STORAGE.md#local-heating-in-the-switching-transistor) puts both damped 2.2 nF variants above 120 °C on a 2 K/W frame. A 1 K/W path looks more promising. The [interactive review](../docs/rev-b/review.html) compares both cooling options.
+- **Startup and support remain independent release blockers.** A short trip arriving with a new clear [could restart a latch](RECOVERY.md#reset-and-trip-arriving-together). The revised model requires tight timing. A passive counterbalance can [pull upward at light loads](RECOVERY.md#backlash-and-overbalance-after-power-loss). Confirm support through the full range of motion.
+- **Use the current timing results.** Both default profiles passed the internal placement checks. [All ten nominal-range correction placements](RECOVERY.md#timing-after-integrating-support) failed calibration after support integration. Corrected current results remain experimental.
+- **Sharing power needs an enforcement delay.** [Pack arbitration](SHARED.md#expiry-with-current-still-flowing) must allow for both checking permissions and reducing current. Sharing brake hardware may save little when many axes stop together.
+
 ## Build or buy
 
 The [comparison](../docs/rev-b/COST.md#should-we-build-the-heavy-controller) makes an existing drive a serious alternative. For a wheel or limb that fits the manufacturer's sustained current, pack voltage and actual duty, the moteus-n1 is the first option to evaluate. Two cost $298 before extras. Our custom heavy pair is estimated at $500–1,195 including local cooling, assembly and short cables. Test the cost of the missing items on both sides before claiming savings.
