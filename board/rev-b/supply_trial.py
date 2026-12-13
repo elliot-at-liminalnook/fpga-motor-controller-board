@@ -14,11 +14,14 @@ def trial(stage):
     copper.main_planes(b,False)
     pcb.apply(b,stage)
     if stage==5:
+        # Stop at a temporary face-down test pad on the real breakout.
+        b.via('BR_ZERO',56.10,106.30,.50,.22)
+        b.track('BR_ZERO',[(56.10,106.30),(56.85,107.05),(56.85,108.15)],.17,'B.Cu')
         for i,(net,x,y) in enumerate([('D1_PRESENT',58.05,80.05),('D2_PRESENT',63.05,163.05),
-                                      ('PG12',60.05,86.05)]):
+                                      ('PG12',60.05,86.05),('BR_ZERO',56.85,108.15)]):
             fp=b.land(f'X{i+1}',net,'TestPoint:TestPoint_Pad_D1.0mm',x,y,0)
             fp.SetBoardOnly(True)
-            if i<2:
+            if net!='PG12':
                 fp.Flip(fp.GetPosition(),k.FLIP_DIRECTION_LEFT_RIGHT)
             fp.FindPadByNumber('1').SetNet(b.net(net))
     return b

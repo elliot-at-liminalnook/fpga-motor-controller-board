@@ -40,6 +40,8 @@ These are reference documents only. The register includes candidates examined an
 | [dp83825i](https://www.ti.com/lit/ds/symlink/dp83825i.pdf) | ec16ad2e7f01ede18aea5fbc39349cf4e6bceabc3541e6d3d43fc7bf17e3cb06 |
 | [dp83826e](https://www.ti.com/lit/ds/symlink/dp83826e.pdf) | 4e440fb8bd1cd44ee9ab0773944bef4f0605884f25c4ab96ea55d0ed859fd9c3 |
 | [iso1042](https://www.ti.com/lit/ds/symlink/iso1042.pdf) | 6b8f06c3db2e7bd8f5febd6b1b60b94614f3bc1571528be9dcc6df7a7fd6623e |
+| [lm2901b](https://www.ti.com/lit/ds/symlink/lm2901b.pdf) | 7e3a0db6ff596fd4b4bf93561ca1155578c886ff0c9a7d2f4b319eca38d6583e |
+| [lm339b](https://www.ti.com/lit/ds/symlink/lm339b.pdf) | 7e3a0db6ff596fd4b4bf93561ca1155578c886ff0c9a7d2f4b319eca38d6583e |
 | [lm4040-n](https://www.ti.com/lit/ds/symlink/lm4040-n.pdf) | c06c6337438bd950ee514ddd863070ab505f5d90e2dabf9ffc4c4a0843058ff6 |
 | [lm4050-n](https://www.ti.com/lit/ds/symlink/lm4050-n.pdf) | 950d04912ac6cdab64523f3fb8633382a528afdd18239d864ffeaf556ded5aa1 |
 | [lm5013](https://www.ti.com/lit/ds/symlink/lm5013.pdf) | 72e5debcca4f84d22a3f3f72446ed0080baee3f8b3603ab5620fb9e2ed720ec1 |
@@ -78,6 +80,7 @@ These are reference documents only. The register includes candidates examined an
 | [sn74lvc541a](https://www.ti.com/lit/ds/symlink/sn74lvc541a.pdf) | 1341bf46dbe37ed3dd3a83767c09a607e760baba6ab541e69708d5c282b08f71 |
 | [tlv1704](https://www.ti.com/lit/ds/symlink/tlv1704.pdf) | 182fb45f5b166ce4e32f1b2df7661aa9de4c91ac76958bb4a30016bc23776846 |
 | [tlv1805](https://www.ti.com/lit/ds/symlink/tlv1805.pdf) | d401c6da68a1556e880815963e52f17323f3e201d15b40deb1e8272d2fc770cd |
+| [tlv1824](https://www.ti.com/lit/ds/symlink/tlv1824.pdf) | fe6a20ce3d711eefc8c800ed94182645f9e07c4ece03c4cb6e3e5ed3ddc49319 |
 | [tlv3202](https://www.ti.com/lit/ds/symlink/tlv3202.pdf) | c906e41a02f11b40b9b2f748623dda778bc170d94a3cac9a4d402ee7cb9bfaf2 |
 | [tlv760](https://www.ti.com/lit/ds/symlink/tlv760.pdf) | cbc82492fc6f0dcb87f1be90aa1fea13134a65aa283ae048f4b5772d47b2d844 |
 | [tlv9004](https://www.ti.com/lit/ds/symlink/tlv9004.pdf) | 75802f2461994638da4f24ab654c40a3de8f1b3709a603bbc58115829f5ee8f9 |
@@ -146,3 +149,13 @@ The [ADC input](https://www.ti.com/lit/ds/symlink/ads7038.pdf) for A5 now reads 
 - The [Bourns CSS2H-2512R-L500F](https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf) sheet, revision 01/26 page 1, gives 0.50 mΩ, 1% F tolerance and ±100 ppm/°C. The temperature coefficient curve and the terminal-temperature rating are distinct. The [Yageo order sheets](passives.md) on page 1 give ±0.1% and 25 ppm/°C for RT0603BRD07300RL, RT0603BRD071KL and RT0603BRD0710KL.
 
 The [REF30 family](https://www.ti.com/lit/ds/symlink/ref30.pdf) uses a different three-pin pattern. The [REF35](https://www.ti.com/lit/ds/symlink/ref35.pdf) sheet on page 3 assigns pin 5 to noise reduction. Do not substitute it for the REF34 output sense connection.
+
+## A stronger low signal gives the shutdown logic more margin
+
+**Use LM2901BIPWR in the three supply and current monitors and the three temperature monitors.** The [shutdown study](fields/TRIPS.md) explains the controller-level trade.
+
+- [TI LM2901B](https://www.ti.com/lit/ds/symlink/lm2901b.pdf), SLCS006Z page 4 table 5-1, PW. Pins 1 and 2 are the first two outputs. The input pairs on pins 4–5 and 6–7 feed outputs 2 and 1. Each pair of outputs shares a shutdown signal. Pin 3 uses the 12 V protection supply and pin 12 is ground. Pages 28 and 51–53 identify the order code and PW0014A package.
+- Pages 5–6 and 8 give the independent 38 V absolute input limit and common input range up to supply minus 2 V. These inputs normally sit below 4 V. Monitors use the 12 V supply. Keep motor permission off during supply failure. The sheet gives ±5.5 mV offset, up to 50 nA input bias across temperature and 550 mV maximum low output at 4 mA or less with −1 V differential under the table conditions. Page 12 gives a typical 1 µs delay at 5 mV overdrive. Check the actual voltage, loading, temperature and delay before release.
+- The [earlier TLV1704](https://www.ti.com/lit/ds/symlink/tlv1704.pdf) sheet SBOS589D page 7 lists 900 mV at up to 4 mA, 36 V supply and 100 mV overdrive. The [SN74HCS21](https://www.ti.com/lit/ds/symlink/sn74hcs21.pdf) sheet SCLS793B page 5 gives falling and rising thresholds at 2, 4.5 and 6 V. Page 11 explains the input limits. Neither part supplies a direct full-corner comparison at this board's operating point.
+- I also checked [TLV1824](https://www.ti.com/lit/ds/symlink/tlv1824.pdf), SNOSDC8E pages 5–9, 13–15 and 32. It has the same 14-pad order and a 250 mV low limit at 4 mA and 12 V. It can inject current through the positive input clamp if the protection supply collapses first. TI limits that path to 1 mA. The 330 Ω branch filter alone cannot ensure that limit. Its open-drain outputs also float through startup. I excluded it from this assembly.
+- The [INA240A1](https://www.ti.com/lit/ds/symlink/ina240.pdf) sheet SBOS662C page 5 lists 9.6 µs typical settling to 0.5% and a 1 nF maximum capacitive load for no sustained oscillation. The [Yageo sheets](passives.md) for RC0603FR-07330RL, RT0603BRD0751K1L, RT0603BRD0710K2L and CC0603JRNPO9BN331 identify the 330 Ω, 51.1 kΩ, 10.2 kΩ and 330 pF parts. The 51.1 kΩ resistor shares the six floating converter feedback assemblies' order code.

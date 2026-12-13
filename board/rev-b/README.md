@@ -8,6 +8,8 @@ Use the [plan](../../REV-B-PLAN.md#physical-board-run), [requirements](../../REQ
 
 The [reinforced positive feed](fields/FEED.md) cut modeled loss by 15% in the 60 A far-switch case. Use the revised 16-hole chassis pattern. Keep the fastener or standoff contact diameter within 6 mm, and insulate the back surface from the frame.
 
+The [current trip](fields/TRIPS.md) now responds to a lost amplifier output. The revised comparators give both logic paths more margin when a monitor pulls a shutdown line low.
+
 The [2.5 V measurement standard](fields/METER.md) on input B6 reduces the error in the voltage and current reported to the robot. Use the matching channel assignment and decoder.
 
 ## Scope and boundaries

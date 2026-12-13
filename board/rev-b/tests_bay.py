@@ -115,6 +115,49 @@ class Bay(unittest.TestCase):
         c.via(G,9.78,19.375,.55,.25)
         self.assertEqual(findings(b,'trip-route')['shorting_items'],3)
 
+    def test_filter_pulldown(self):
+        b=Layout(120,150)
+        c=Cell(b,'LIMIT',50,96)
+        c.part('FAIL',15.7,24.05)
+        c.part('AMPS',16,19.6)
+        c.track('IMON',['AMPS:5',(14.5,20.25),(14.875,20.625),'FAIL'],.23)
+        c.track('IHI',[(14.5,21.55),'AMPS:7'],.20)
+        c.via('IHI',14.5,21.55,.55,.25)
+        counts=findings(b,'filter-short')
+        self.assertEqual((counts['shorting_items'],counts['hole_clearance']),(1,1))
+
+    def test_branch_sample_breakout(self):
+        b=Layout(120,150)
+        c=Cell(b,'LIMIT',50,96)
+        c.part('LHR',8,9.4,180)
+        c.part('LHF',8,11.4,180)
+        fp=b.land('X4','BR_ZERO','TestPoint:TestPoint_Pad_D1.0mm',56.1,106.30,0)
+        fp.SetBoardOnly(True)
+        self.assertEqual(findings(b,'filter-port')['courtyards_overlap'],2)
+
+    def test_fail_via_vs_branch(self):
+        b=Layout(120,150)
+        c=Cell(b,'LIMIT',50,96)
+        c.part('FAIL',15.7,24.05)
+        c.track(G,['FAIL:2',(17.65,24.05)],.26)
+        c.via(G,17.65,24.05,.5,.22)
+        c.part('IS',7.1,21.7)
+        c.track('BR_I',['IS',(6.275,24.18),(12.25,24.18)],.21)
+        c.via('BR_I',12.25,24.18,.5,.22)
+        b.track('BR_I',[(62.25,120.18),(86.8,120.18)],.21,MID)
+        counts=findings(b,'filter-sense-via')
+        self.assertEqual((counts['shorting_items'],counts['hole_clearance']),(1,1))
+
+    def test_pull_via_vs_reference(self):
+        b=Layout(120,150)
+        c=Cell(b,'LIMIT',50,96)
+        c.part('FAIL',15.7,24.05)
+        c.part('REF',16,26.5)
+        c.track('REF_2V5',[(14.95,25.55),'REF',(18.575,25.55)],.27)
+        c.track(G,['FAIL:2',(17.5,25.025)],.26)
+        c.via(G,17.5,25.025,.5,.22)
+        self.assertEqual(findings(b,'filter-reference')['clearance'],1)
+
     def test_high_reference_on_brake_supply(self):
         b=Layout(120,150)
         c=Cell(b,'LIMIT',50,96)

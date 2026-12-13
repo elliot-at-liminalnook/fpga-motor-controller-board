@@ -27,6 +27,11 @@ class Config:
     feedback:float=453.
     over:float=3.92
     under:float=2.32
+    comparator:str='TLV1704AIPWR'
+
+    @property
+    def bias_uA(self):
+        return {'TLV1704AIPWR':.020,'LM2901BIPWR':.050}[self.comparator]
 
     @property
     def start(self):
@@ -62,7 +67,9 @@ def actual():
     def pn(k):
         return c.parts[k].mpn
     design=Config(pn('D1.REF'),round(.001*val('D1.ZB'),6),round(1.e9*val('D1.CZ'),5),pn('D1.DRV'),
-                  .001*val('DC.FT'),.001*val('LIMIT.VH0'),.001*val('LIMIT.VL0'))
+                  .001*val('DC.FT'),.001*val('LIMIT.VH0'),.001*val('LIMIT.VL0'),pn('LIMIT.AMPS'))
+    for key in ['LIMIT.LINK','LIMIT.DC','T.PAIR0','T.PAIR1','T.PAIR2']:
+        assert pn(key)==design.comparator
     for bank in ['D1','D2','LIMIT']:
         assert pn(bank+'.REF')==design.ref
         assert abs(.001*val(bank+'.ZB')-design.r)<1.e-6
@@ -121,8 +128,8 @@ def window(definition,rail,edge,sign,op=None):
             wire=op.get(rail,probe)-op.get(rail,st.top)
     rt=top*(1+sign*RT)
     rb=10.*(1-sign*RT)
-    # Max 20 nA input current * kΩ in mV.
-    return ref+rt*((ref-bottom)/rb+sign*.020)-wire
+    # Bound the input disturbance in either direction, µA × kΩ = mV.
+    return ref+rt*((ref-bottom)/rb+sign*definition.bias_uA)-wire
 
 
 def socket_windows(db,config):

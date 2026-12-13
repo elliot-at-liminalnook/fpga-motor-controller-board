@@ -11,11 +11,12 @@ import numpy as np
 from metal import Cache,BOARD,FOLDER,LEGS,table
 from sheets import Network
 from loads import ref,links,loads
+from branch import fitted
 
 
 def probes():
     tags=dict(cur=('IN.CUR',6),zero=('IN.ZL',2),divider=('IN.V3',2),amp=('SENS.AMP',11),
-              ampLow=('LIMIT.LOW',2),linkLow=('LIMIT.LHR',2),ref=('LIMIT.REF',2),
+              pull=('LIMIT.FAIL',2),ampLow=('LIMIT.LOW',2),linkLow=('LIMIT.LHR',2),ref=('LIMIT.REF',2),
               drive=('DRV.BOT',2),safe=('SAFE.BOT',2),five=('DC.BOT',2),logic=('DC.FB',2),
               A_adc=('SENSA.ADC',9),B_adc=('SENSB.ADC',9),clock=('CLK.CLK',10),
               A_socket=('SOM.J1',27),B_socket=('SOM.J2',35))
@@ -66,12 +67,13 @@ def run(db,h,out):
         for axis in 'AB':
             adc=v[axis+'_adc']
             ierr,verr=convert(true,48000.,v['cur'],v['divider'],adc,baseline,baseline)
-            # 10 kΩ / 20.5 kΩ / 10 kΩ divider. The allowed region
+            # 10.2 kΩ / 20.5 kΩ / 10 kΩ divider. The allowed region
             # corresponds to the two center taps relative to the INA output.
             span=baseline-v['ampLow']
             midpoint=(v['cur']+baseline)*.5
-            ihi=(baseline-10./40.5*span-midpoint)*.1
-            ilo=(v['ampLow']+10./40.5*span-midpoint)*.1
+            pair=fitted()
+            ihi=(pair.required(baseline-pair.top/(30.5+pair.top)*span,g=v['pull'])-midpoint)*.1
+            ilo=(pair.required(v['ampLow']+10./(30.5+pair.top)*span,g=v['pull'])-midpoint)*.1
             row=[name,axis,true,adc,v['cur'],adc-v['cur'],ierr,verr,ilo,ihi]
             rows.append(row)
             print(*row[:2],np.round(row[2:],4),flush=True)

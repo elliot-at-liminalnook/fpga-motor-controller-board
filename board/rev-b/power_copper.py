@@ -397,9 +397,14 @@ def window(c):
     t('IHI',['UP:2',(7.925,15.97),(6.275,17.62),'MID'],.23)
     t('ILO',['MID:2','LOW',(8.75,19.7),(9.26,20.21),(11.52,20.21),(12.13,19.6),'AMPS:4'],.23)
     t('IMON',['IF','IS:2',(10.85,21.7),(11.65,20.9),'AMPS:6','AMPS:5'],.23)
+    # The low-window input and pull-down follow the high-window input.
+    # Any open upstream of pin 5 leaves the pull-down on the trip side.
+    t('IMON',['AMPS:5',(14.67,20.25),(15.09,20.67),(15.09,22.26),
+              (14.875,22.475),'FAIL'],.23)
+    exit_pin(c,'FAIL:2',17.345,24.87,.26,.5,.22)
     exit_pin(c,'MID',6.275,16.7,.2,.5,.22)
-    exit_pin(c,'AMPS:7',14.5,21.55,.2)
-    t('IHI',[(6.275,16.7),(11.125,21.55),(14.5,21.55)],.21,BOT)
+    exit_pin(c,'AMPS:7',14.36,21.55,.2,.5,.22)
+    t('IHI',[(6.275,16.7),(11.125,21.55),(14.36,21.55)],.21,BOT)
     exit_pin(c,'UP',6.275,14.59)
     exit_pin(c,'LOW:2',6.275,20.68,.26,.5,.22)
     exit_pin(c,'IF:2',6.325,24.76,.26,.5,.22)

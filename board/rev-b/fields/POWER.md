@@ -37,11 +37,11 @@ Keep the 1 nF capacitor until there is evidence on interference. Smaller capacit
 
 ## The logic monitor now clears the expected regulation range
 
-The [window calculation](guard_screen.py) applies opposite component errors to the supply and detector. It sweeps both auxiliary loads against idle and 11 motor current snapshots. At each location it uses the actual ground and supply voltages. A 0.1% resistor gets an additional 0.25% variation for 100 °C change. The standard 1% series gets 1% additional variation. The two reference error budgets are 47 and 16.2 mV including bias current variation. Comparator offsets and input bias come from the extended-temperature tables.
+The [revised monitors](TRIPS.md) use the LM2901B. The [window calculation](guard_screen.py) applies opposite component errors to the supply and detector. It sweeps both auxiliary loads against idle and 11 motor current snapshots. At each location it uses the actual ground and supply voltages. A 0.1% resistor gets an additional 0.25% variation for 100 °C change. The standard 1% series gets 1% additional variation. The two reference error budgets are 47 and 16.2 mV including bias current variation. Comparator offsets and input bias come from the extended-temperature tables.
 
-At zero plane gradient the old high limit could be 3.69 mV below the highest regulated output. The [tests](tests_guard.py) preserve that example and the false brake command. With the actual wiring, the smallest high margin changed from −2.4 mV to +49.0 mV. The smallest low margin is now +89.0 mV. The 5 V, 15 V and brake rails have static margins of at least 137, 579 and 1,260 mV respectively. These values exclude ripple, leakage at feedback nodes, transients and aging.
+At zero plane gradient the old high limit could be 3.69 mV below the highest regulated output. The [tests](tests_guard.py) preserve that example and the false brake command. With the actual wiring, the smallest high margin changed from −2.4 mV to +48.9 mV. The smallest low margin is now +89.0 mV. The 5 V, 15 V and brake rails have static margins of at least 137, 577 and 1,258 mV respectively. These values exclude ripple, leakage at feedback nodes, transients and aging.
 
-The regulator and its return connection matter together. With a 20 mV lift at the regulator and a 19 mV lift at the divider, a 448 kΩ to 100 kΩ feedback pair produces 3,288 + 20 + 4.48 = 3,312.48 mV at the pickup. The script checks this example within 10⁻¹⁰ mV. The complete bank supply estimate at the module sockets is 3.183–3.396 V. A fault can reach 3.520 V before the high detector changes state. This exceeds the [3.465 V recommended maximum for the bank](../datasheet-log.md#brake-startup-and-rail-thresholds). The monitor removes motor permission. It cannot disconnect the bank supply. Do not assume valid logic during a fault.
+The regulator and its return connection matter together. With a 20 mV lift at the regulator and a 19 mV lift at the divider, a 448 kΩ to 100 kΩ feedback pair produces 3,288 + 20 + 4.48 = 3,312.48 mV at the pickup. The script checks this example within 10⁻¹⁰ mV. The complete bank supply estimate at the module sockets is 3.183–3.396 V. A fault can reach 3.521 V before the high detector changes state. This exceeds the [3.465 V recommended maximum for the bank](../datasheet-log.md#brake-startup-and-rail-thresholds). The monitor removes motor permission. It cannot disconnect the bank supply. Do not assume valid logic during a fault.
 
 | Threshold referred to the branch shunt | Modeled range |
 |---|---:|
@@ -49,7 +49,7 @@ The regulator and its return connection matter together. With a 20 mV lift at th
 | First brake falling | 51.21–53.25 V |
 | Second brake rising | 54.49–56.35 V |
 | Second brake falling | 52.42–54.50 V |
-| Bridge overvoltage trip | 58.06–59.99 V |
+| Bridge overvoltage trip | 58.05–59.99 V |
 
 The two brakes can exchange turn-on order. They must operate independently. The first falling threshold stays above the 50.4 V full-pack study point. The largest brake rise threshold remains below the smallest bridge trip in this static calculation. Cable inductance, comparator delays, finite capacitance, brake pulse limits and motor energy determine the actual overshoot. The table sweeps the driver input from open to 50 kΩ pulldown because the datasheet gives a typical bias only. Ranges include different part samples and cannot establish hysteresis within one sample.
 
@@ -59,11 +59,11 @@ Budget the **whole controller**, including the six floating supplies and the mod
 
 | Supply or loss | Study | Higher case |
 |---|---:|---:|
-| 3.288 V output | 0.401 A | 0.754 A |
-| 5 V output including 3.288 V input | 1.093 A | 2.397 A |
+| 3.288 V output | 0.403 A | 0.756 A |
+| 5 V output including 3.288 V input | 1.094 A | 2.398 A |
 | 15.39 V output including 5 V input | 0.835 A | 1.937 A |
-| 12.09 V brake and monitor supply | 0.018 A | 0.036 A |
-| Total auxiliary draw at 48 V | 15.47 W | 38.57 W |
+| 12.09 V brake and monitor supply | 0.022 A | 0.042 A |
+| Total auxiliary draw at 48 V | 15.54 W | 38.69 W |
 | Loss in one floating converter | 0.717 W | 1.842 W |
 | Loss in one local 5 V linear regulator | 0.127 W | 0.200 W |
 
@@ -102,4 +102,4 @@ Run these in `board/rev-b` after [metal extraction](README.md#how-to-rebuild-and
 )
 ~~~
 
-The original 0.14 to 0.07 mm comparison missed the 0.5 mV target by 0.276 mV at the module. The 0.07 to 0.05 mm comparison on this board changed rail extremes by at most 0.255 mV. The largest change in a brake threshold was 0.174 mV against a 5 mV limit. A code boundary in the 12-bit converter can move even when the analog change is small. The numerical check uses continuous estimates before quantization.
+The original 0.14 to 0.07 mm comparison missed the 0.5 mV target by 0.276 mV at the module. The 0.07 to 0.05 mm comparison on board `576fcf2ebf49` changed rail extremes by at most 0.258 mV. The largest change in a brake threshold was 0.183 mV against a 5 mV limit. A code boundary in the 12-bit converter can move even when the analog change is small. The numerical check uses continuous estimates before quantization.

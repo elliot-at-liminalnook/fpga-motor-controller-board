@@ -15,10 +15,10 @@ def reference(b,net):
 
 
 def compare(b,tag,pairs):
-    """TLV1704 package uses the LM339 order. Tuples are (positive, negative, OUT)."""
+    """LM2901B PW names the output at pin 1 as channel 1. Tuples are (positive, negative, OUT)."""
     (p1,n1,y1),(p2,n2,y2),(p3,n3,y3),(p4,n4,y4)=pairs
-    b.ic(tag,'TLV1704AIPWR',PW14,'SBOS589D p5 PW pin functions and p6 input clamp conditions',
-         '2OUTc 1OUTc VCCp 1IN-i 1IN+i 2IN-i 2IN+i 3IN-i 3IN+i 4IN-i 4IN+i VEEp 4OUTc 3OUTc',
+    b.ic(tag,'LM2901BIPWR',PW14,'SLCS006Z p4 PW table 5-1 and pp5,8,12. Pins 1 and 2 share each window',
+         '1OUTc 2OUTc VCCp 2IN-i 2IN+i 1IN-i 1IN+i 3IN-i 3IN+i 4IN-i 4IN+i GNDp 4OUTc 3OUTc',
          [y2,y1,S,n1,p1,n2,p2,n3,p3,n4,p4,G,y4,y3])
     b.bypass(tag,S)
 
@@ -133,16 +133,17 @@ def rails(b):
     b.r('LOK','2K2',V,'LOGIC_OK')
     b.page('amps','Current window and power checks',
            'Independent of phase sensors. Branch limits use the measured current, in both directions, with a common zero.',
-           'An open amplifier input is a separate fault. No fuse interruption or pack charge current is inferred.')
-    b.r('UP','10K',V,'IHI',prec=True)
+           'FAIL pulls IMON low on a lost amplifier output. It cannot detect every broken shunt input or replace a fuse.')
+    b.r('UP','10K2',V,'IHI',prec=True)
     b.r('MID','20K5','IHI','ILO',prec=True)
     b.r('LOW','10K','ILO',G,prec=True)
-    b.r('IS','1K','BR_I','IMON')
-    b.cap('IF','100p','IMON',G)
+    b.r('IS','330R','BR_I','IMON')
+    b.cap('IF','330p','IMON',G)
     compare(b,'AMPS',[('IMON','ILO','CURRENT_OK'),('IHI','IMON','CURRENT_OK')]+
             window(b,'S',S,'30K1','45K3','BRAKE_RAIL_OK'))
     b.r('IOK','2K2',V,'CURRENT_OK')
     b.r('BOK','2K2',V,'BRAKE_RAIL_OK')
+    b.r('FAIL','51K1','IMON',G,prec=True)
 
 
 def thermal(b):

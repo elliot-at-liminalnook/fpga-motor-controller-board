@@ -168,7 +168,20 @@ class Demand:
             current=(stages['SAFE12'].volts-2.5)/number(model().parts[k+'.ZB'].value)
             self.load('SAFE12',(k+'.ZB',1),(k+'.REF',2),current)
         for k in ['LIMIT.DC','LIMIT.LINK','LIMIT.AMPS','T.PAIR0','T.PAIR1','T.PAIR2']:
-            self.chip(k,3,12,.35,.75)
+            # SLCS006Z p8 gives 0.8 mA at 5 V, 1.0 mA at 36 V typical
+            # and 1.6 mA maximum at 36 V over temperature, per package.
+            assert model().parts[k].mpn=='LM2901BIPWR'
+            self.chip(k,3,12,1.,1.6)
+        self.load('3V3',('IN.CUR',5),('LIMIT.FAIL',2),pick(32.e-6,67.e-6))
+        ladder=sum(number(model().parts['LIMIT.'+key].value) for key in ('UP','MID','LOW'))
+        self.load('3V3',('LIMIT.UP',1),('LIMIT.LOW',2),stages['3V3'].volts/ladder)
+        # Nominal resistance at 25 °C or 100 °C from TDK curve 8509.
+        for leg in LEGS:
+            current=stages['3V3'].volts/(1.e4*(1.+pick(1.,.097381)))
+            self.load('3V3',('T.P'+leg,1),(leg+'.TEMP',2),current)
+        for stem in ('T.HOT','T.BAD'):
+            current=stages['3V3'].volts/sum(number(model().parts[stem+k].value) for k in ('UP','DN'))
+            self.load('3V3',(stem+'UP',1),(stem+'DN',2),current)
         self.load('LINK',('IN.BLEED0',1),('IN.BLEED3',2),48./4840.)
         self.load('LINK',('IN.V1',1),('IN.V3',2),48./21000.)
         # Assemble the power tree from its leaves. Converter return current

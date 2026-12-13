@@ -70,6 +70,23 @@ def samples(rail,case):
         add('IN.CUR',7)
         for leg in LEGS:
             add(leg+'.BIAS',4)
+    # Comparator loads, receiver thresholds and thermistor dividers
+    # use different ground contacts. Include each sensor's actual return.
+    if rail in ('3V3','GND'):
+        logic=rail=='3V3'
+        for axis in 'AB':
+            for index in '12':
+                add('PERMIT'+axis+'.MON'+index,14 if logic else 7)
+        for index in '34':
+            add('SCAN.SR'+index,16 if logic else 8)
+        for prefix in ('T.HOT','T.BAD'):
+            add(prefix+('UP' if logic else 'DN'),1 if logic else 2)
+        if logic:
+            for tag in ('DCOK','VOK','LOK','IOK','BOK'):
+                add('LIMIT.'+tag,1)
+            add('T.PU',1)
+            for leg in LEGS:
+                add('T.P'+leg,1)
     currents=defaultdict(float)
     for (k,n),a in case.ports[rail].items():
         currents[add(k,n)]-=a

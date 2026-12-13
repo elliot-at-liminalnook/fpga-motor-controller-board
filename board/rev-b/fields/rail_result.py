@@ -15,6 +15,7 @@ from metal import FOLDER,Cache,LEGS,table
 from loads import ref,loads
 from rail_budget import Demand,stages
 from meter import calibrated
+from branch import fitted
 
 
 def read(root,rail,sha):
@@ -25,7 +26,7 @@ def read(root,rail,sha):
     return detail['port'],results
 
 
-def superpose(data,case,name,aux):
+def superpose(data,case,name,aux,polarity=1.):
     """Combine linear solutions. In regeneration subtract board power
     from the dump current to avoid taking any current from a disconnected
     input. Retain the named phase currents.
@@ -37,7 +38,8 @@ def superpose(data,case,name,aux):
         for pin in out:
             if pin not in ('Loss_W','Peak_A','Residual_A'):
                 out[pin]+=data[key][pin]*scale
-    add(name)
+    assert polarity==1. or (polarity==-1. and 'branch' in loads('LINK')[name])
+    add(name,polarity)
     if 'branch' not in loads('LINK')[name]:
         if name=='cross60':
             add('single60',-aux/60)
@@ -88,15 +90,15 @@ def threshold(ground,low,call,top,r,high=False):
 
 class Operating:
     """One load and switching state. Potentials relative to connector return."""
-    def __init__(self,db,case,name):
+    def __init__(self,db,case,name,polarity=1.):
         aux=Demand(int(case=='high')).all_loads().totals['LINK'][0]
         self.pin={}
         self.case=case
-        self.name=name
+        self.name=name if polarity==1. else name+"_regen"
         for rail,(lookup,data) in db.items():
-            values=(superpose(data,case,name,aux) if rail in ('LINK','GND') else data[case])
+            values=(superpose(data,case,name,aux,polarity) if rail in ('LINK','GND') else data[case])
             self.pin[rail]={k:values[port] for k,port in lookup.items()}
-        self.amps=(aux if name=='idle' else loads('LINK')[name].get('branch',-aux)+aux)
+        self.amps=(aux if name=='idle' else polarity*loads('LINK')[name].get('branch',-aux)+aux)
         self.shift('LINK',48000.)
         for rail,st in stages.items():
             g=self.gnd(st.control,st.ctl_pin)
@@ -145,7 +147,9 @@ class Operating:
         low=g('LIMIT.LOW',2)
         up=self.get('3V3','LIMIT.UP')
         mid=(self.get('3V3','IN.CUR',7)+g('IN.CUR',6))*.5
-        lo,hi=(low+(up-low)*10./40.5-mid)*.1,(up-(up-low)*10./40.5-mid)*.1
+        pair=fitted()
+        lo,hi=[(pair.required(v,g=g('LIMIT.FAIL',2))-mid)*.1
+               for v in (low+(up-low)*10./(30.5+pair.top),up-(up-low)*pair.top/(30.5+pair.top))]
         body=g('LIMIT.REF',2)+2500.
         hv=(body+(body-g('LIMIT.LHR',2))*22.6+48000.-self.get('LINK','LIMIT.LH0'))
         limits=[]
@@ -167,7 +171,10 @@ class Operating:
                 if a<=0:continue
                 candidates=[(x,m) for (x,m) in load.ports['GND'] if x==k]
                 if k=='ETH.BEAD':candidates=[('ETH.PHY',25)]
+                if k=='LIMIT.UP':candidates=[('LIMIT.LOW',2)]
                 if k=='IN.ZH':candidates=[('IN.ZL',2)]
+                if k in ('T.HOTUP','T.BADUP'):candidates=[(k[:-2]+'DN',2)]
+                if k in ['T.P'+loc for loc in LEGS]:candidates=[(k[3:]+'.TEMP',2)]
                 if k.endswith('.PGB'):candidates=[(k[:2]+'.BIAS',1)]
                 if k.endswith('.ZB'):candidates=[(k[:-2]+'REF',2)]
                 if k.endswith('.PWR'):candidates=[(k[:-3]+v,2) for v in ('ROTOR','OUTPUT')]
@@ -182,10 +189,12 @@ class Operating:
         return results
 
 
-def states(path,sha):
+def states(path,sha,reverse=False):
     db={k:read(path,k,sha) for k in ['GND','LINK',*stages]}
     for case,name in product(('study','high'),['idle',*loads('LINK')]):
         yield Operating(db,case,name)
+        if reverse and name!='idle' and 'branch' in loads('LINK')[name]:
+            yield Operating(db,case,name,-1.)
 
 
 def study(h,sha):
