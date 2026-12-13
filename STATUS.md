@@ -6,6 +6,8 @@ The [dual H board](board/rev-b/kicad/RevB-H.kicad_pcb) is [fully routed](board/r
 
 The [filled copper study](board/rev-b/fields/README.md) led to changes at all six motor shunts and an [extra reference measurement](board/rev-b/README.md#the-board-now-measures-its-own-branch-current-reference). A [2.5 V standard](board/rev-b/fields/METER.md) now scales the voltage and current measurements. The [revised positive feed and mounting holes](board/rev-b/fields/FEED.md) lower modeled feed loss from 6.77 W to 5.75 W at 60 A and protect the surface under 16 chassis fasteners.
 
+The [switching-loop calculations](board/rev-b/fields/LOOPS.md) now cover all six phases and both brakes on the routed board. Detailed calculations for one phase and one brake include circulating currents. The brake's small capacitor showed a peak near 22 MHz. Its real current and heating need verification.
+
 An [input circuit change](board/rev-b/fields/TEMPERATURE.md) keeps a misconfigured monitoring pin from masking a 110 °C board sensor in the model. Each of the six sensor readings needs a slower scan. The protection circuit operates independently of that software.
 
 A [branch current shutdown change](board/rev-b/fields/TRIPS.md) handles an open amplifier output in the tested cases up to 10 µA of leakage. At 20 µA it can miss the fault. The revised comparator gives a calculated 271 mV low-level margin in the two logic paths.
