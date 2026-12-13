@@ -1,0 +1,92 @@
+"""Communication, recording, and feedback injected failures."""
+from cases import P,H,check,ROOT
+from control import Node,packet,Store
+from host import decode
+from trace import Recorder,recover,snapshot
+import subprocess,sys
+from math import isclose
+
+A=(100000,-200000,5000,200000,3000,1,50)
+B=(0,0,576000,0,0,2,50)
+REST=[(0.,0.)]*2
+
+def ready(now=0):
+    n=Node((P,H))
+    check(not n.arm(9,now,True),'startup')
+    n.stop_test(True)
+    n.clear(False,True)
+    check(n.latched,'manual')
+    n.clear(True,True)
+    check(n.arm(9,now,True),'arm')
+    return n
+
+def reject(fn):
+    try:fn()
+    except ValueError:return
+    raise AssertionError('invalid accepted')
+
+def run():
+    n=ready()
+    b=packet(1,7,65535,9,1000,[A,None])
+    check(b.hex()==subprocess.check_output([sys.executable,'-B',str(ROOT.parent/'docs/rev-b/wire.py')],text=True).strip(),'golden')
+    check(decode(b)[-1]==[A,None],'decoder')
+    for bit in range(512):
+        bad=bytearray(b)
+        bad[bit//8]^=1<<(bit%8)
+        reject(lambda:decode(bad))
+        check(not n.receive(bad,0),'corrupt')
+    for s in [8,10]:
+        check(not n.receive(packet(1,7,1,s,1000,[A,B]),0),'session')
+    check(not n.receive(packet(1,7,1,9,1000,[A,A]),0) and not n.axes[0].queue,'partial')
+    check(n.receive(b,0) and not n.receive(b,1),'duplicate')
+    check(n.receive(packet(1,7,0,9,2000,[A,B]),500),'wrap')
+    check(not n.receive(packet(1,7,32768,9,3000,[A,B]),500),'ambiguous')
+    check(isclose(n.tick(1000,REST)[0],.0244/.14),'spring')
+    check(isclose(n.tick(2000,REST)[1],1),'torque')
+    check(decode(snapshot(n,2000,2,REST,[0,1]))[-1][1][3]==1000000,'state')
+    check(n.receive(packet(1,7,1,9,5000,[A,None]),4500),'one')
+    n.tick(5000,REST)
+    check(n.tick(5500,REST)[1]==0 and n.axes[1].support and n.axes[0].enabled,'independent expiry')
+    n.tick(6000,REST,False)
+    check(n.latched and not n.arm(10,6000,True),'no restart')
+    n.stop_test(True)
+    n.clear(True,True)
+    check(not n.arm(9,6000,True),'replay')
+    n=ready(4294967000)
+    check(n.receive(packet(1,7,2,9,4294968000,[A,B]),4294967000),'time wrap')
+    check(isclose(n.tick(4294968000,REST)[1],1),'time execute')
+    n.tick(4294968001,[(float('nan'),0),REST[1]])
+    check(not n.axes[0].enabled,'invalid sensor')
+    st=Store('board/axis/motor')
+    st.save(0,1)
+    st.save(.001,1.01,True)
+    check(st.read()['version']==1,'torn')
+    st.save(.001,1.01)
+    st.pages[0][0]['offset']=0
+    check(st.read()['version']==1,'fallback')
+    st.pages[1][1]^=1
+    check(st.read() is None,'invalid both')
+    reject(lambda:st.save(0,1.1))
+    r=Recorder()
+    def simulate(trace):
+        n=ready()
+        result=[]
+        for j in range(600):
+            t=j*500
+            if j%2==0 and j<200:check(n.receive(packet(1,7,j,9,t+2000,[A,B]),t),'queue')
+            a=n.tick(t,REST,j<200)
+            result.append(tuple(round(x*1e6) for x in a))
+            if trace:trace.push(t,[0,0],[0,0],result[-1],j if n.latched else 0)
+        return result
+    results=simulate(r)
+    check(results==simulate(None),'backpressure')
+    chunks=list(r.chunks())
+    records=recover(chunks,200)
+    check(r.first==(100000,200) and r.gaps==350 and [x[-2:] for x in records]==results[50:250],'pinned history')
+    reject(lambda:recover(chunks[1:],200))
+    reject(lambda:recover(chunks[:-1],200))
+    reject(lambda:recover([(0,b'x',0)],1))
+    return dict(corrupt_rejected=512,record_bytes=len(records)*32,unrecorded=r.gaps,
+                first_fault_us=r.first[0],ticks=len(results))
+
+if __name__=='__main__':print(run())
