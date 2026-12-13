@@ -70,7 +70,13 @@ int encode(double x){
 void frame(double request){
   int data[10];
   for(int a=0;a<2;a++){
-    for(int k=0;k<3;k++)data[5*a+k]=encode(phase[a][k]);
+    for(int k=0;k<3;k++){
+#ifdef WIDE_TEST
+      data[5*a+k]=int(std::nearbyint(std::clamp(phase[a][k]/165.,-1.,32767./32768)*32768.))&65535;
+#else
+      data[5*a+k]=encode(phase[a][k]);
+#endif
+    }
     data[5*a+3]=int(std::round(theta*65536/(2*M_PI)))&65535;
     data[5*a+4]=encode(a?-request:request);
   }

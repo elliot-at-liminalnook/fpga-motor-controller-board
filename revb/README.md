@@ -169,3 +169,31 @@ cmp board/rev-b/out/startup.csv revb/evidence/startup.csv
 ```
 
 The final candidate flag describes only analytical reachability and the modeled startup current checks. Run the qualification regression with the same command.
+
+## Detection uncertainty and extended H acquisition
+
+```sh
+out=board/rev-b/out
+python3 -B revb/sense_budget.py "$out/sense.csv"
+python3 -B revb/sense_budget.py --compare "$out/sense.csv" > "$out/sense-summary.csv"
+cmp "$out/sense-summary.csv" revb/evidence/sense-summary.csv
+python3 -B revb/range_check.py > "$out/range.csv"
+cmp "$out/range.csv" revb/evidence/range.csv
+bash revb/hardware.sh range
+bash revb/hardware.sh wide
+python3 -B revb/wide.py "$out/logic/wide.csv"
+cmp "$out/logic/wide.csv" revb/evidence/wide.csv
+bash revb/hardware.sh wide-route
+python3 -B revb/timing.py "$out/logic/wide-placement" --wide
+```
+
+The fault comparison contains one unresolved group. range_check.py reads the archived fault summaries. The H wrapper exercise uses correction for the plant study. The separate routing trial keeps correction disabled. The default route and current scaling stay unchanged.
+
+The wide seed 2 timing command above is an expected failure. It reported seven critical routing segments and the independent check requires at least ten. To check other placements of the same netlist, run these separately after wide-route.
+
+```sh
+bash revb/wide_routes.sh
+python3 -B revb/wide_review.py board/rev-b/out/logic/wide-placement
+```
+
+The review checks every attempted placement. Never use an empty checked.json after rejection as passing evidence.

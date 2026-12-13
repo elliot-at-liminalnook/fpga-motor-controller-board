@@ -13,6 +13,8 @@ cd "$out"
 cp "$here/../fpga/trial/rtl/sin1024.hex" .
 files=("$here/rtl/correction.sv" "$here/rtl/pair.sv" "$here/../fpga/dual/rtl/foc_core2.v" "$here/../fpga/dual/rtl/mul_dsp.v" "$here/../fpga/trial/rtl/pwm3.v")
 case "${1:-test}" in
+range) verilator --cc --exe --build -j 1 --top-module range_h --Mdir range "$here/rtl/range_h.sv" "$here/rtl/range_test.cpp"
+  ./range/Vrange_h ;;
 event) verilator --cc --exe --build -j 1 --top-module event_store -Wno-WIDTH --Mdir event "$here/rtl/event.sv" "$here/rtl/event_test.cpp"
   ./event/Vevent_store ;;
 lint) verilator --lint-only --top-module pair -Wno-WIDTH "${files[@]}" ;;
@@ -20,6 +22,15 @@ test)
   for h in 0 1;do
     verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GHEAVY=$h --Mdir "obj$h" "${files[@]}" "$here/rtl/bench.cpp"
     "./obj$h/Vpair"
+  done ;;
+wide)
+  files+=("$here/rtl/range_h.sv" "$here/rtl/wide_pair.sv")
+  verilator --cc --exe --build -j 1 --top-module wide_pair --prefix Vpair -Wno-WIDTH -CFLAGS "-DWIDE_TEST" --Mdir widebench "${files[@]}" "$here/rtl/bench.cpp"
+  ./widebench/Vpair
+  echo 'L_ratio,ff,angle,profile,midrail,axis,command_A,mean_A,sd_A,peak_A,cycle_mean_A,cycle_rms_A,cycle_peak_A,phase_peak_A' >wide.csv
+  verilator --cc --exe --build -j 1 --top-module wide_pair --prefix Vpair -Wno-WIDTH -GCOMPENSATE=1 -CFLAGS "-DRTL_CHECK -DINTERSAMPLE -DWIDE_TEST" --Mdir wide "${files[@]}" "$here/rtl/plant.cpp"
+  for ratio in 1 .8 1.2;do
+    for angle in $(seq 0 .25 11.75);do ./wide/Vpair 1 2 -2 "$angle" "$ratio" >>wide.csv;done
   done ;;
 tuning)
   python3 -B "$here/tuning.py" --fixture "$here/rtl/pair.sv" >trial_pair.sv
@@ -77,9 +88,19 @@ plant)
     verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GHEAVY=$h --Mdir "plant$h" "${files[@]}" "$here/rtl/plant.cpp"
     for blank in 1 2;do "./plant$h/Vpair" "$h" "$blank" >>plant.csv;done
   done ;;
-route)
-  for h in 0 1;do
-    yosys -ql "synth$h.log" -p "read_verilog -sv -DMUL_DSP_GOWIN ${files[*]} $here/rtl/event.sv $here/rtl/fit.sv; chparam -set HEAVY $h -set COMPENSATE ${COMPENSATE:-0} fit; synth_gowin -family gw5a -top fit -nolutram -run begin:map_luts; abc -exe $opt/arch-abc/usr/bin/abc -lut 4; synth_gowin -family gw5a -top fit -nolutram -run map_cells:vout; clean -purge; write_json pair$h.json"
+route|wide-route)
+  targets=(0 1)
+  defines=""
+  if [[ "$1" == wide-route ]];then
+    targets=(1)
+    defines="-DH_RANGE_STUDY"
+    files+=("$here/rtl/range_h.sv" "$here/rtl/wide_pair.sv")
+    mkdir -p wide-placement
+    cd wide-placement
+    cp "$here/../fpga/trial/rtl/sin1024.hex" .
+  fi
+  for h in "${targets[@]}";do
+    yosys -ql "synth$h.log" -p "read_verilog -sv $defines -DMUL_DSP_GOWIN ${files[*]} $here/rtl/event.sv $here/rtl/fit.sv; chparam -set HEAVY $h -set COMPENSATE ${COMPENSATE:-0} fit; synth_gowin -family gw5a -top fit -nolutram -run begin:map_luts; abc -exe $opt/arch-abc/usr/bin/abc -lut 4; synth_gowin -family gw5a -top fit -nolutram -run map_cells:vout; clean -purge; write_json pair$h.json"
     python3 -B "$here/fit.py" "pair$h.json" > fixture.cst
     nextpnr-himbaechel --vopt cst=fixture.cst --json "pair$h.json" --device GW5A-LV25MG121NC1/I0 --vopt family=GW5A-25A --freq 43.2 --seed "${SEED:-2}" --report "timing$h.json" --log "route$h.log" --write "placed$h.json" -q
   done ;;

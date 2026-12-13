@@ -7,7 +7,7 @@ from commutation import deck,measure,CONFIGS
 from cases import check
 from veto import net
 
-def coupled(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None):
+def coupled(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None,detector=None):
     # Load is an imposed 60 A current. A previously unenergized branch closes
     # from the phase to the opposite rail. An ideal transformer ratio ramps
     # from zero to one over 1 ns. Both sides see the same instantaneous power.
@@ -17,6 +17,16 @@ def coupled(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None):
     broken='B_output' if route=='mask' else 'A_output'
     latch=net('current',broken,step).split('.tran')[0].splitlines()
     lines=[x for x in latch if not x.startswith(('Vfault','*'))]
+    if detector:
+        # Only the surviving path is modified. Delay beyond its filter is
+        # modeled with an additional transport delay on the shutoff command.
+        limit,tau,extra=detector
+        tag='A' if route=='mask' else 'B'
+        i,=[i for i,x in enumerate(lines) if x.startswith('Cf'+tag+' ')]
+        lines[i]=f'Cf{tag} f{tag} 0 {tau}p'
+        i,=[i for i,x in enumerate(lines) if x.startswith('Bok'+tag+' ')]
+        lines[i]=f'Bok{tag} ok{tag} 0 V=(abs(V(f{tag}))<{limit}) ? 1 : 0'
+    else:extra=0
     lines.extend(['Vjoin join 0 PWL(0 0 1500n 0 1501n 1)',
                   f'Bbranch bx 0 V=V(join)*V({d},{s})',
                   f'Lload bx rx {ind}u','Rload rx 0 .01',
@@ -26,7 +36,7 @@ def coupled(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None):
                   f'Rdisable dis pin {50 if route=="active" else 2200}',
                   'Cpin pin 0 100p',
                   'Bpermission permit 0 V=(V(mask)>0.5 && V(pin)<0.7) ? 1 : 0',
-                  'Tprop permit 0 arrived 0 Z0=50 TD=45n','Rterm arrived 0 50',
+                  f'Tprop permit 0 arrived 0 Z0=50 TD={45+extra}n','Rterm arrived 0 50',
                   'Rslew arrived slew 1k','Cslew slew 0 1.82p',
                   'Vrun run 0 PULSE(0 12 500n 4n 4n 5u 20u)',
                   f'Bcmd{key} u{key} {pin} V=V(run)*V(slew)'])
@@ -39,8 +49,8 @@ def coupled(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None):
     text=text.replace(original,'\n'.join(lines))
     return text.replace('v(z)\n','v(z) i(Lload) v(bx) v(permit) v(slew) v(current)\n')
 
-def one(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None):
-    text=coupled(config,gate,sign,ind,route,bus,method,step,scale,sink)
+def one(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None,detector=None):
+    text=coupled(config,gate,sign,ind,route,bus,method,step,scale,sink,detector)
     def observe(t,h,l,gh,gl,ih,il,branch,v,permit,slew,sensor):
         ns=t*1e9-1500
         sel=ns>=0
@@ -54,7 +64,7 @@ def one(config,gate,sign,ind,route,bus,method,step,scale=1,sink=None):
         at=np.flatnonzero(sel & (permit<.5))
         check(len(at)>0 and np.max(permit[at[0]:])<.5,'independent latch')
         edge=np.flatnonzero(sel & (slew<.5))
-        check(len(edge)>0 and abs(ns[edge[0]]-ns[at[0]]-46.26)<1,'line delay')
+        check(len(edge)>0 and abs(ns[edge[0]]-ns[at[0]]-46.26-(detector[2] if detector else 0))<1,'line delay')
         end=np.flatnonzero(sel & (abs(ih)>=.1*abs(sensor)))
         check(len(end)>0 and end[-1]<len(t)-2 and abs(ih[-1])<.1,'transfer')
         # Independent comparison to ideal applied bus for initial 20 ns.

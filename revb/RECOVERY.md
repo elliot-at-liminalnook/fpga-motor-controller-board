@@ -156,3 +156,36 @@ Each current entry takes the maximum over two polarities, two mounting cases, 50
 Keep the shared passive option for price comparison if startup delay and standby current permit. A real resistor needs pulse energy, overload and repeat-start verification. Preserve branch isolation. Neither 27 Ω nor 2 A is an approved rating. Even 0.5 V across a hypothetical 30 mΩ closing path can give 16.7 A. Voltage uncertainty, closing current, fuse curves, welded contact feedback, cooling, supply tolerance and recovery after brownout remain unresolved.
 
 [Qualification model](startup.py) requires an explicit new attempt, observed match before completion, increasing timestamps and a bounded wait. Loss of proof or voltage match cancels qualification. It models the startup window only. Its manual input is a separate test stimulus, not motor arm authority. The 2 A screen does not apply to a running drive. The energy check independently integrates resistor loss and balances source, auxiliary and capacitor energy. An unreachable match or failed initial check disqualifies the whole scenario.
+
+## Separate detection speed from measurement range
+
+**Reject a direct fast comparator as an established solution.** The H shunt at 0.5 mΩ produces 30 mV at the 60 A request and 33 mV at the provisional 66 A threshold. [TI TLV3601](https://www.ti.com/product/TLV3601) lists a 5 mV maximum offset at 25 °C. That alone is equivalent to 10 A. Its quoted 2.5 ns delay cannot fix the false-trip risk. This illustration ignores common-mode limits and does not propose connecting the device directly to a switching node.
+
+[Threshold budget](sense_budget.py) assumes an independent 10× front end, 0.25 mV input error beyond the comparator, ±2% total gain error, and 10 ns additional transport delay. This gives possible trips of 63.24–68.88 A on A and 66.18–71.94 A on B. All values except the comparator example are engineering targets. The slower threshold extreme feeds the [branch simulations](evidence/sense.csv) with 25 and 40 ns filter time constants, plus the prior latch and 45 ns delay. Bias, gate clamp and turn-on stay fixed. The supply is 60.3 V and sink resistance is 4.7 or 10 Ω plus 0.55 Ω.
+
+[47 of 48 comparisons](evidence/sense-summary.csv) completed. The 4 µH, 10 Ω, reverse mask case with the longer mounting path is missing. Worst modeled total current on active DIS at 2 µH reached 79.04 A with the 10 Ω sink. At 0.5 µH it reached 98.88 A. A 4.7 Ω sink lowered the latter to 92.92 A but increased worst fault voltage from 99.18 to 121.87 V. Keep the independent detector, active disable and passive default requirements. Require evidence for real input range, temperature, common-mode transients, sense error, saturation and recovery.
+
+## Wider acquisition without raising a current limit
+
+The [original estimate](../docs/rev-b/TORQUE.md) centers the current amplifier at 2.5 V and allows 3 V differential driver swing. The old ADC simulation rounded overrange samples into unbounded integers. The [conversion model](measurement.py) now bounds the codes and flags clipped or nonfinite inputs. The original precision cases still pass for 16 bits. This change does not prove overrange recovery.
+
+[TI INA241A data sheet, pages 5–7](https://www.ti.com/lit/ds/symlink/ina241a.pdf#page=5) gives the 50× A3 and 20× A2 options. The A2 sensitivity uses 15 µV input offset, 150 nV/K drift and typical 49 nV/√Hz noise in place of 10 µV, 100 nV/K and 39 nV/√Hz. A symmetric ±2.3 V output window is a screen derived from high-side headroom at 5 V. Different loading and common-mode behavior remain unverified. The listed 1.5 µs typical settling to 0.5% under the stated conditions is too slow to credit this path as the independent fast detector.
+
+[Range comparison](evidence/range.csv) uses signed 16-bit conversion with ±3.3 V differential input. It evaluates ±80 A precision tests and separately checks static swing against recorded fault peaks with 2% gain and 0.25 mV shunt error. The second precision screen changes assumed SNR from 92 to 89 dB and sinusoidal nonlinearity from two to three codes. A sinusoid does not span all possible converter errors.
+
+| Front gain × conditioning | Practical swing screen | mA per code | Branch peaks outside / 144 | Late detector peaks outside / 47 |
+|---|---|---|---|---|
+| 50 × 1.5 | ±80 A | 2.69 | 72 | 20 |
+| 50 × 0.9 | ±92 A | 4.48 | 40 | 12 |
+| 20 × 2.5 | ±120 A | 4.03 | 12 | 0 |
+| 20 × 2 | ±150 A | 5.04 | 0 | 0 |
+
+The 20 × 2 trial passed 648 bias and noise cases and 144 paired tests in each precision screen. This is a candidate for extra diagnostic range with one channel per phase. Real dynamic capture at 20 kHz can miss a sub-microsecond fault entirely. Include a separate fast peak latch or overrange indication in the physical design review. No 150 A operating permission follows.
+
+### Preserving controller units
+
+The [H conversion candidate](rtl/range_h.sv) scales a signed centered raw ADC code by 33/16, the ratio between ±165 A nominal ADC endpoints and the existing ±80 A control scale. It rounds ties to even and withdraws validity on an invalid acquisition or unrepresentable value. Its [exhaustive test](rtl/range_test.cpp) checks all 65,536 codes twice, with and without sample validity. Exactly 31,775 codes were accepted. The [simulation wrapper](rtl/wide_pair.sv) converts only phase words. The bench injects the most negative raw code in each of the ten register positions and checks that only a phase word revokes the affected axis. A disabled axis still requires restart. Raw overrange storage and real ADC receiver behavior remain open.
+
+The [864 H rows](evidence/wide.csv) use the experimental correction, fixed gains and 48 V. Both the original and extended acquisition scored 574/576 on sampled means and 576/576 on full-cycle means. Both peaked at 248.664 mA. Individual full-cycle means changed by up to 2.901 mA. This tests quantization alone. Analog noise, aperture, calibration, clipping recovery, drift and sensing latency have not been combined with the closed-loop plant.
+
+The first wide placement routed at seed 2 but failed the independent timing evidence requirement with seven critical routing segments against ten required. A detailed timing rerun reproduced the placed netlist but its endpoint timing does not supply the missing per-segment evidence. The [placement comparison](wide_routes.sh) repeats the unchanged netlist at additional seeds. Keep both experimental wide acquisition and correction out of the reference build pending review.

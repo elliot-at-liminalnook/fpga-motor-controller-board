@@ -37,6 +37,12 @@ int main(){
   m.clear=1;tick();m.clear=0;tick();
   m.feedback_ok=1;tick();m.feedback_ok=3;tick();
   m.arm=1;tick();m.arm=0;tick();assert(!m.live);
+#ifdef WIDE_TEST
+  for(int j=0;j<10;j++){
+    startup();m.write=1;m.address=j;m.data=32768;tick();m.write=0;tick();
+    assert(m.live==(j<3?2:(j>=5 && j<8)?1:3));
+  }
+#endif
   startup();load();
   for(int j=0;j<14000;j++){
     if(m.sample){for(int k=0;k<100;k++)tick();load();}

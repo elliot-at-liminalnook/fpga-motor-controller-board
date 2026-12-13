@@ -4,21 +4,31 @@ import cmath
 import numpy as np
 from cases import P,H,check
 
-def adc(p,bits):
+def encode(current,step,bits):
+    # Preserve clipping as a separate flag, including after rounding at +FS.
+    codes=np.rint(np.asarray(current)/step)
+    bound=1<<(bits-1)
+    invalid=(~np.isfinite(codes))|(codes < -bound)|(codes >= bound)
+    return np.clip(np.where(np.isfinite(codes),codes,0),-bound,bound-1)*step,invalid
+
+def adc(p,bits,gain=None,front=50,snr=92,inl=2):
     rng=np.random.default_rng(427+bits)
-    scale=p['shunt']*50*(1.5 if bits==16 else .60)
+    scale=p['shunt']*(gain if gain is not None else (75 if bits==16 else 30))
     step=(6.6 if bits==16 else 3.3)/2**bits/scale
-    offset=.00001/p['shunt']
-    drift=.1e-6/p['shunt']+((1e-6 if bits==16 else 3.3*1.75e-6)/scale)
-    noise=np.hypot(39e-9*100/p['shunt'],step*2**bits/(2*np.sqrt(2))*10**(-(92 if bits==16 else 74.9)/20))
+    offset_uV,drift_nV,density={50:(10,100,39),20:(15,150,49)}[front]
+    offset=offset_uV*1e-6/p['shunt']
+    drift=drift_nV*1e-9/p['shunt']+((1e-6 if bits==16 else 3.3*1.75e-6)/scale)
+    noise=np.hypot(density*1e-9*100/p['shunt'],step*2**bits/(2*np.sqrt(2))*10**(-(snr if bits==16 else 74.9)/20))
     target=.002 if p==P else .020
     t=np.arange(2000)/20000
     # Synthetic residual nonlinearity and an aliased component from switching pickup.
     def sample(i,temp,sw,angle):
         raw=i*(1+.00005*(temp-25))+offset+drift*(temp-25)
-        raw=raw+2*step*np.sin(2*pi*raw/(173*step))
+        raw=raw+inl*step*np.sin(2*pi*raw/(173*step))
         raw=raw+rng.normal(0,noise,np.shape(raw+t))+sw*target*(.55*np.cos(angle)+.25*np.sin(2*pi*70*t))
-        return np.rint(raw/step)*step
+        converted,clipped=encode(raw,step,bits)
+        check(not np.any(clipped),'clipped precision test, no valid measurement')
+        return converted
     zero=np.mean(sample(0,25,0,0))
     worst=worst_noise=ripple=uncal=worst_ratio=0.
     failures=total=pair_fail=0

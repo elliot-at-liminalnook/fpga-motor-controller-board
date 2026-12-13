@@ -29,4 +29,4 @@ def inspect(folder,i):
                 utilization=util,warnings=warnings)
 
 if __name__=='__main__':
-    print(json.dumps({k:inspect(Path(sys.argv[1]),i) for i,k in enumerate(['P','H'])},indent=2))
+    print(json.dumps({k:inspect(Path(sys.argv[1]),i) for i,k in enumerate(['P','H']) if sys.argv[2:]!=['--wide'] or i==1},indent=2))
