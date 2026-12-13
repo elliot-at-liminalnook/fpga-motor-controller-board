@@ -251,11 +251,33 @@ class Node(_Schedule):
         if len(self.axes)!=2 or any(a.p['policy'] not in ('support','coast') for a in self.axes):
             raise ValueError('two commissioned axis policies required')
         self.guards=[Support() if a.support else None for a in self.axes]
+        self.confirmed=[False,False]
 
     def trip(self):
         super().trip()
+        self.confirmed=[False,False]
         for guard in self.guards:
             if guard:guard.reset()
+
+    def confirm_transfer(self,new_session,now):
+        """Local supervisor issues a previously withheld handle after release.
+        No lease extension, queue change, re-arm or automatic restart.
+        """
+        if not valid_time(now) or now<self.now:
+            self.trip()
+            return False
+        self.now=now
+        if (self.latched or not self.session or type(new_session) is not int
+            or not 0<new_session<65536 or new_session in self.used):return False
+        newly_open=[i for i,g in enumerate(self.guards)
+                    if g and g.opened and not self.confirmed[i]
+                    and now-g.sample<g.fresh_us and self.axes[i].enabled
+                    and now<self.axes[i].deadline]
+        if not newly_open:return False
+        self.used.add(new_session)
+        self.session=new_session
+        for i in newly_open:self.confirmed[i]=True
+        return True
 
     def receive(self,b,now):
         if not valid_time(now) or now<self.now:
@@ -264,7 +286,7 @@ class Node(_Schedule):
         # Never queue a movement from before the independent transfer.
         if isinstance(b,(bytes,bytearray)) and len(b)==64:
             for i,g in enumerate(self.guards):
-                if g and b[3]&(1<<i) and (not g.opened or now-g.sample>=g.fresh_us):
+                if g and b[3]&(1<<i) and (not self.confirmed[i] or not g.opened or now-g.sample>=g.fresh_us):
                     self.now=now
                     return False
         return super().receive(b,now)
@@ -292,8 +314,37 @@ class Node(_Schedule):
                 g.reset()
             a.support=not release
         result=super().tick(now,feedback,healthy)
-        for a,g in zip(self.axes,self.guards,strict=True):
+        for i,(a,g) in enumerate(zip(self.axes,self.guards,strict=True)):
             if g and not a.enabled:
+                self.confirmed[i]=False
                 g.reset()
                 a.support=True
         return result
+
+class TransferTrial(Node):
+    """Offline candidate for long release. Only a separate trusted supervisor
+    may supply a fresh transfer authorization while independent support holds.
+    """
+    def __init__(self,profiles,node=7):
+        super().__init__(profiles,node)
+        self.last_transfer=[-1,-1]
+
+    def supervise(self,axis,session,stamp,now):
+        if not valid_time(now) or now<self.now:
+            self.trip()
+            return False
+        self.now=now
+        if (type(axis) is not int or axis not in (0,1)
+            or type(session) is not int or session!=self.session or not session
+            or self.latched or not valid_time(stamp)):return False
+        g,a=self.guards[axis],self.axes[axis]
+        if (not g or g.started is None or g.opened or self.confirmed[axis]
+            or not a.enabled or a.queue or a.last or now>=a.deadline
+            or now-g.sample>=g.fresh_us or now-g.started>=g.release_us
+            or not g.started<=stamp<=now or now-stamp>=g.fresh_us
+            or stamp<=self.last_transfer[axis]):return False
+        self.last_transfer[axis]=stamp
+        # The release timeout is enforced independently by Support.update.
+        # Never authorize movement with a supervision message.
+        a.deadline=stamp+5000
+        return True

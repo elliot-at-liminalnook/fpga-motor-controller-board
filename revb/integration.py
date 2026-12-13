@@ -1,6 +1,6 @@
 """Communication, recording, and feedback injected failures."""
 from cases import P,H,check,ROOT
-from control import Node,packet,Store,_Schedule,SupportSample
+from control import Node,packet,Store,_Schedule,SupportSample,TransferTrial
 from host import decode
 from trace import Recorder,recover,snapshot
 import subprocess,sys
@@ -78,9 +78,13 @@ def transfer_tests():
               not n.axes[0].queue,'reject partial transfer')
         n.tick(200,REST,support=(None,released(200)))
         check(n.guards[1].opened,'release feedback')
-        check(n.receive(packet(1,7,1,9,500,[A,B]),250),'fresh command')
+        old=packet(1,7,1,9,500,[A,B])
+        check(not n.receive(old,200),'release must not validate buffered packets')
+        check(not n.confirm_transfer(9,200) and n.confirm_transfer(10,200),'rotate handle')
+        check(not n.receive(old,225) and not n.confirm_transfer(11,225),'delayed old packet')
+        check(n.receive(packet(1,7,1,10,500,[A,B]),250),'fresh command')
         check(all(n.tick(500,REST,support=(None,released(500)))),'both moving')
-        check(n.receive(packet(1,7,2,9,1500,[A,B]),550),'queued movement')
+        check(n.receive(packet(1,7,2,10,1500,[A,B]),550),'queued movement')
     n=ready(controller=Node)
     check(not n.receive(packet(1,7,1,9,500,[None,B]),0),'movement before proof')
     check(n.receive(packet(1,7,1,9,500,[A,None]),0),'unloaded access')
@@ -117,7 +121,61 @@ def transfer_tests():
         check([bool(x) for x in result]==[not mask&1,not mask&2] and
               n.axes[1].support==bool(mask&2),'per-axis sensor drop')
 
+def supervised_tests():
+    def sample(t,release):
+        return SupportSample(t,t>=500,t<=500,t>=release,True)
+    for controller,period,release,expected in (
+        (Node,0,15500,False),(TransferTrial,0,15500,False),
+        (TransferTrial,1000,15500,True),(TransferTrial,4500,20000,True),
+        (TransferTrial,5000,15500,False),(TransferTrial,1000,20500,False)):
+        n=ready(controller=controller)
+        for t in range(0,release+1,500):
+            check(not any(n.tick(t,REST,support=(None,sample(t,release)))),'stationary transfer')
+            if t<release:
+                check(not n.confirm_transfer(10,t),'no early confirmation')
+                if period and t and t%period==0:
+                    accepted=n.supervise(1,9,t,t)
+                    check(accepted==n.axes[1].enabled,'supervision expiry')
+                    check(not n.supervise(1,9,t,t),'duplicate supervision')
+        check(not n.axes[0].enabled,'peer cannot inherit transfer lease')
+        check(n.confirm_transfer(10,release)==expected,'bounded transfer')
+        if expected:
+            check(n.receive(packet(1,7,1,10,release+500,[None,B]),release),'new handle')
+            deadline=n.axes[1].deadline
+            for t in range(release+500,deadline+1,500):
+                check(not n.supervise(1,10,t,t) and n.axes[1].deadline==deadline,'motion lease isolation')
+                q=n.tick(t,REST,support=(None,sample(t,release)))
+                check(bool(q[1])==(t<deadline),'command expiry after transfer')
+            check(n.axes[1].support and not n.confirmed[1],'support after expiry')
+        else:
+            check(n.axes[1].support and not n.axes[1].enabled,'unsupported transfer')
+    n=ready(controller=TransferTrial)
+    for t in (0,500,1000,1500):
+        n.tick(t,REST,support=(None,sample(t,10000)))
+    for args in ((True,9,1500),(1,8,1500),(1,9,499),(1,9,500),(1,9,1501),
+                 (0,9,1500),(1,9,None),(1,True,1500)):
+        check(not n.supervise(*args,1500) and n.axes[1].deadline==5000,'bad authorization')
+    check(not n.supervise(1,9,2500,2500),'stale local proof')
+    n.tick(2500,REST,support=(None,sample(2500,10000)))
+    check(not n.axes[1].enabled and n.axes[1].support,'lost proof while pending')
+    # Two independent releases, one command stream. Preserve accepted peer work.
+    n=ready(controller=lambda profiles:TransferTrial((H,H)))
+    for t in (0,500,1000):
+        n.tick(t,REST,support=(sample(t,1000),sample(t,1500)))
+    check(n.confirm_transfer(10,1000) and n.confirmed==[True,False],'first transfer')
+    check(n.receive(packet(1,7,1,10,2000,[B,None]),1000),'peer queue')
+    check(not n.receive(packet(1,7,2,10,2000,[None,B]),1000),'pending peer')
+    n.tick(1500,REST,support=(sample(1500,1000),sample(1500,1500)))
+    check(n.confirm_transfer(11,1500) and n.confirmed==[True,True],'second transfer')
+    for seq,session in ((2,10),(1,11)):
+        check(not n.receive(packet(1,7,seq,session,2000,[None,B]),1500),'old handle or sequence')
+    check(n.receive(packet(1,7,2,11,2000,[None,B]),1500),'second axis command')
+    check(all(n.tick(2000,REST,support=(sample(2000,1000),sample(2000,1500)))),'peer preserved')
+    n.trip()
+    check(not any(n.confirmed) and not n.confirm_transfer(12,2000),'trip invalidates both')
+
 def run():
+    supervised_tests()
     transfer_tests()
     invalid_inputs()
     n=ready()

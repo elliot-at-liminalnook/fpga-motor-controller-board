@@ -250,3 +250,7 @@ cmp board/rev-b/out/thermal-policy.csv revb/evidence/thermal-policy.csv
 ```
 
 The fixture reports scalar current magnitudes for a stationary duty cycle. It is separate from the motion scheduler. No simulated temperature is a measured thermal limit.
+
+## Loaded-axis command handoff
+
+Run `python3 -B revb/integration.py` for the state transitions and `python3 -B revb/transfer.py` for the 800-case timing sweep. The follow-up check reproduces [the summary](evidence/transfer.csv). The normal Node requires confirm_transfer with a withheld session after release. TransferTrial is a separate candidate for supervised waiting.

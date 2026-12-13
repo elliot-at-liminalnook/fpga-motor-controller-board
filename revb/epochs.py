@@ -2,7 +2,7 @@
 import numpy as np
 from cases import check
 from integration import ready,A,B,REST
-from control import packet
+from control import packet,valid_time,valid_sample
 
 def epochs(axes):
     rng=np.random.default_rng(75+axes)
@@ -21,10 +21,14 @@ def epochs(axes):
 
 def group(nodes,packets,receipt,confidence,t):
     # Host barrier in simulation. Losing the final message cannot be undone.
-    if (not nodes or not len(nodes)==len(packets)==len(receipt)==len(confidence)
+    if (not nodes or not valid_time(t)
+        or any(type(x) not in (tuple,list) for x in (packets,receipt,confidence))
+        or not len(nodes)==len(packets)==len(receipt)==len(confidence)
+        or any(type(n.node) is not int or not 1<=n.node<=254 for n in nodes)
         or len({n.node for n in nodes})!=len(nodes)
-        or any(len(b)!=64 for b in packets) or len({bytes(b[8:12]) for b in packets})!=1
-        or not all(receipt) or not all(0<=u<=2.5 for u in confidence)):
+        or any(not isinstance(b,(bytes,bytearray)) or len(b)!=64 for b in packets) or len({bytes(b[8:12]) for b in packets})!=1
+        or not all(r is True for r in receipt)
+        or not all(valid_sample(u) and 0<=u<=2.5 for u in confidence)):
         for n in nodes:n.trip()
         return False
     ok=[n.receive(b,t) for n,b in zip(nodes,packets,strict=True)]
@@ -34,6 +38,19 @@ def group(nodes,packets,receipt,confidence,t):
     return True
 
 def run():
+    for field,bad in [('receipt','missing'),('receipt',1),('confidence',False),
+                      ('confidence',None),('confidence',float('nan')),('packet',None),
+                      ('packet',[0]*64),('vector',None)]:
+        pair=[ready(),ready()]
+        pair[1].node=8
+        frames=[packet(1,n.node,1,9,500,[A,B]) for n in pair]
+        for n,b in zip(pair,frames):check(n.receive(b,0),'queued group')
+        frames=[packet(1,n.node,2,9,1000,[A,B]) for n in pair]
+        args={'packet':frames,'receipt':[True,True],'confidence':[0,0]}
+        if field=='vector':args['receipt']=None
+        else:args[field][1]=bad
+        check(not group(pair,args['packet'],args['receipt'],args['confidence'],100)
+              and all(n.latched and not any(n.tick(500,REST)) for n in pair),'invalid group')
     for duplicate in (True,False):
         pair=[ready(),ready()]
         if not duplicate:pair[1].node=8

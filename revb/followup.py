@@ -3,6 +3,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 import csv,json
 from cases import ROOT,check
+import transfer
 import gate_corners,shutdown,fault_loop,fast_trip,sense_budget,motor,startup,range_check,ripple,wide
 
 E=ROOT/'evidence'
@@ -23,6 +24,7 @@ def run():
     for name in ['motor','tuning']:
         compare(name+'-summary.csv',motor.run,E/(name+'.csv'),tuned=name=='tuning')
     compare('startup.csv',startup.sweep)
+    compare("transfer.csv",transfer.sweep)
     thermal=rows('thermal-policy.csv')
     check(len(thermal)==216 and sum(x['status']=='over' for x in thermal)==59
           and sum(x['status']=='support_required' for x in thermal)==9,'thermal cases')
