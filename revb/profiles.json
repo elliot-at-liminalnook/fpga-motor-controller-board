@@ -2,7 +2,7 @@
   "schema": 1, "status": "simulation-only", "control_hz": 20000, "session_us": 5000,
   "source": "Synthetic fixtures, not owner motor data. Amplitude-invariant phase current. SI units.",
   "faults": {"stop":"latch both", "supply":"latch both", "clock":"latch both", "bad_sample":"latch axis", "trip":"latch both", "lost_link":"expire axis and request passive support if loaded"},
-  "P": {"id":1,"bus":24,"R":0.35,"L":0.0009,"kt":0.02,"gear":10,"eff":0.7,"shunt":0.005,"fet":0.010,"span":8,"continuous":2,"peak":5,"speed":2,"inertia":0.0005,"policy":"coast"},
-  "H": {"id":2,"bus":48,"R":0.039,"L":0.000016,"kt":0.08,"gear":8,"eff":0.9,"shunt":0.0005,"fet":0.004,"span":80,"continuous":30,"peak":60,"speed":12,"inertia":0.2,"policy":"support"},
-  "arm": {"id":3,"bus":36,"R":0.10,"L":0.0001,"kt":0.05,"gear":8,"eff":0.8,"shunt":0.001,"fet":0.006,"span":40,"continuous":10,"peak":30,"speed":5,"inertia":0.05,"policy":"support"}
+  "P": {"id":1,"bus":24,"R":0.35,"L":0.0009,"kt":0.02,"gear":10,"eff":0.7,"shunt":0.005,"fet":0.010,"span":8,"continuous":2,"peak":5,"speed":2,"accel":20,"inertia":0.0005,"policy":"coast"},
+  "H": {"id":2,"bus":48,"R":0.039,"L":0.000016,"kt":0.08,"gear":8,"eff":0.9,"shunt":0.0005,"fet":0.004,"span":80,"continuous":30,"peak":60,"speed":12,"accel":100,"inertia":0.2,"policy":"support"},
+  "arm": {"id":3,"bus":36,"R":0.10,"L":0.0001,"kt":0.05,"gear":8,"eff":0.8,"shunt":0.001,"fet":0.006,"span":40,"continuous":10,"peak":30,"speed":5,"accel":50,"inertia":0.05,"policy":"support"}
 }

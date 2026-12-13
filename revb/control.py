@@ -69,6 +69,13 @@ class Axis:
 
     def validate(self,slot,now,when):
         pos,vel,torque,k,d,profile,lease=slot
+        prev=self.queue[-1] if self.queue else self.last
+        if prev:
+            elapsed=when-prev.time
+            # Between knots limit slope and slew. A first setpoint is a bounded
+            # impedance equilibrium, not a position trajectory from rest.
+            if (elapsed<=0 or abs(pos-prev.values[0])>self.p['speed']*elapsed or
+                    abs(vel-prev.values[1])>self.p['accel']*elapsed):return False
         return (profile==self.p['id'] and abs(pos)<=6_300_000 and abs(vel)<=self.p['speed']*1e6
                 and abs(torque)<=kt(self.p)*self.p['continuous']*1e6 and k<=20_000_000
                 and d<=2_000_000 and 0<lease<=50 and when<now+100*lease
@@ -138,7 +145,8 @@ class Node:
         for axis in self.axes:
             axis.deadline=now+5000
             axis.enabled=True
-            axis.support=False
+            axis.applied=0
+            axis.support=axis.p["policy"]=="support"
         return True
 
     def receive(self,b,now):

@@ -1,6 +1,6 @@
 // Two closed loops on actual RTL. Balanced star windings, locked shaft, no back EMF.
 // Gates released during dead time freewheel to the rail given by current polarity.
-// The zero-current floating terminal is approximated by half the bus.
+// Mode 2 solves the ideal diode complementarity condition with a floating star.
 #include "Vpair.h"
 #include <cmath>
 #include <cassert>
@@ -11,19 +11,34 @@
 Vpair m;
 double phase[2][3]{},bus,res,ind,span,alpha;
 int blank=0;
-double iq(int a){return (phase[a][1]-phase[a][2])/sqrt(3.0);}
+double theta=0;
+double iq(int a){return (phase[a][1]-phase[a][2])/sqrt(3.0)*cos(theta)-phase[a][0]*sin(theta);}
 void tick(){
   m.clk=0;m.eval();m.clk=1;m.eval();
   for(int i=0;i<2;i++){
     double u[3]{},mean=0;
-    int active=0;
+    bool off[3]{}; int active=0;
     for(int k=0;k<3;k++){
       int b=1<<(k+6*i);
       bool hi=m.gates&(b<<3),lo=m.gates&b;
       assert(!(hi&&lo));
-      if(hi||lo)active++;
-      u[k]=hi?bus:lo?0:(blank||std::abs(phase[i][k])<1.e-8?bus/2:phase[i][k]>0?0:bus);
+      if(hi||lo)active++;else off[k]=true;
+      u[k]=hi?bus:lo?0:(blank==1||std::abs(phase[i][k])<1.e-8?bus/2:phase[i][k]>0?0:bus);
       mean+=u[k]/3;
+    }
+    if(blank==2 && active<3) {
+      // Exact RL update for each held terminal. A disconnected phase either
+      // ends with zero current, or conducts in the appropriate diode direction.
+      double low=0,high=bus;
+      for(int it=0;it<40;it++){
+        mean=(low+high)*.5;
+        double diff=0;
+        for(int k=0;k<3;k++){
+          if(off[k])u[k]=std::clamp(mean-(1-alpha)*phase[i][k]*res/alpha,0.,bus);
+          diff+=u[k]-mean;
+        }
+        if(diff>0)low=mean;else high=mean;
+      }
     }
     for(int k=0;k<3;k++){
       phase[i][k]+=alpha*((u[k]-mean)/res-phase[i][k]);
@@ -39,7 +54,7 @@ void frame(double request){
   int data[10];
   for(int a=0;a<2;a++){
     for(int k=0;k<3;k++)data[5*a+k]=encode(phase[a][k]);
-    data[5*a+3]=0;
+    data[5*a+3]=int(std::round(theta*65536/(2*M_PI)))&65535;
     data[5*a+4]=encode(a?-request:request);
   }
   m.write=1;
@@ -49,9 +64,25 @@ void frame(double request){
   m.write=0;m.commit=1;tick();m.commit=0;tick();
 }
 int main(int argc,char **argv){
+#ifdef RTL_CHECK
+  assert(argc==6);
+  theta=std::atof(argv[4])*M_PI/6;
+#elif defined(REVB_STUDY)
+  assert(argc==5 || argc==6);
+  m.trial_ff=std::atoi(argv[3]);
+  theta=std::atof(argv[4])*M_PI/6;
+  if(std::atoi(argv[3])==-1){
+    double ripple=sin(3*theta);
+    m.trial_ff=std::atoi(argv[1])?1051:int(std::round(900+151*ripple*ripple));
+  }
+#else
   assert(argc==3);
+#endif
   bool heavy=std::atoi(argv[1]);blank=std::atoi(argv[2]);
   bus=heavy?48:24;res=heavy?.039:.35;ind=heavy?16e-6:.0009;span=heavy?80:8;
+#if defined(REVB_STUDY) || defined(RTL_CHECK)
+  if(argc==6)ind*=std::atof(argv[5]);
+#endif
   alpha=-std::expm1(-res/ind/36e6);
   m.lease_ok=m.feedback_ok=3;m.rst=1;tick();tick();m.rst=0;tick();
   m.permit=1;for(int j=0;j<30;j++)tick();
@@ -60,16 +91,22 @@ int main(int argc,char **argv){
   frame(0);
   while(!m.sample)tick();
   double tiny=heavy?.05:.005;
+#if defined(REVB_STUDY) || defined(RTL_CHECK)
+  for(double ref:{tiny,-tiny,0.}){
+    int skip=40,stop=200;
+#else
   for(double ref:{0.,1.,-1.,0.,tiny,-tiny}){
+    int skip=std::abs(ref)<0.1 && ref!=0 ? 8000:600,stop=skip+2000;
+#endif
     double sum[2]={},ss[2]={},peak[2]={};
     int samples=0;
-    for(int j=0;j<160;j++){
+    for(int j=0;j<stop;j++){
       // Submit the next set 24 clocks ahead of the sample epoch.
       for(int k=0;k<1776;k++)tick();
       frame(ref);
       for(int k=0;k<12;k++)tick();
       assert(m.live==3 && m.sample && !m.fault);
-      if(j>=60){
+      if(j>=skip){
         samples++;
         for(int a=0;a<2;a++){
           double x=iq(a);
@@ -80,6 +117,10 @@ int main(int argc,char **argv){
     for(int a=0;a<2;a++){
       double mean=sum[a]/samples;
       double sd=std::sqrt(std::max(0.,ss[a]/samples-mean*mean));
+#if defined(REVB_STUDY) || defined(RTL_CHECK)
+      if(argc==6)std::cout<<argv[5]<<",";
+      std::cout<<argv[3]<<","<<argv[4]<<",";
+#endif
       std::cout<<(heavy?"H":"P")<<","<<blank<<","<<a<<","<<(a?-ref:ref)<<","<<mean<<","<<sd<<","<<peak[a]<<"\n";
     }
   }

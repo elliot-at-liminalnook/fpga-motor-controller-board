@@ -1,0 +1,89 @@
+"""Counterexample-driven fault model. This code has no physical outputs."""
+from dataclasses import dataclass
+from itertools import product
+from math import exp
+from cases import check,P,H
+from energy import allocate
+
+@dataclass
+class Permission:
+    proved:bool=False
+    locked:bool=True
+    ready:bool=False
+    enabled:bool=False
+    def step(self,stop=False,rail=True,trip=False,heartbeat=True,manual=False,arm=False,disarmed=True):
+        if not rail or trip or not heartbeat or stop:
+            self.proved=stop and rail and not trip and heartbeat
+            self.locked=True
+            self.ready=self.enabled=False
+        elif self.locked:
+            if self.proved and manual and disarmed and not arm:
+                self.locked=False
+                self.ready=True
+                self.proved=False
+        elif self.ready and arm and not manual:
+            self.enabled=True
+            self.ready=False
+        return self.enabled
+
+def stress(p,fault_L=None,delay=2.4e-6):
+    # Worst alignment positive supply voltage, stationary; ideal supply, room R.
+    v=50.4 if p==H else 25.2
+    limit=p['span']
+    initial=p['peak']
+    l=fault_L or p['L']
+    r=.01 if fault_L else p['R']
+    # Detector threshold 90% of instrument range. This is a sensitivity variable.
+    threshold=.9*limit
+    peak=threshold+(v/r-threshold)*(1-exp(-delay*r/l))
+    bound=threshold+(v-r*threshold)*delay/l
+    check(threshold<=peak<=bound+1e-9,'di/dt')
+    return dict(initial_A=initial,trip_A=threshold,L_H=l,delay_s=delay,peak_A=peak,
+                range_exceeded=peak>=limit,unmeasured_decay=True)
+
+def precharge(vpack,vlink,pack_current,welded=False,overtemp=False,complete=False,
+              fuse=True,isolated=True):
+    # Decision model. Physical contact feedback is required. Off is a request.
+    if (welded or overtemp or not fuse or not isolated or not 24<=vpack<=50.4
+        or not 0<=vlink<=51 or not abs(pack_current)<=2):
+        return 'lock'
+    if abs(vlink-vpack)>.5:return 'lock' if complete else 'precharge'
+    return 'qualified' if complete else 'confirm'
+
+def grant(draw,charge,timestamp,now,request):
+    if not 0<=now-timestamp<5000:return [0.]*len(request)
+    take=allocate([max(0,x) for x in request],draw)
+    give=allocate([max(0,-x) for x in request],charge)
+    return [a-b for a,b in zip(take,give)]
+
+def run():
+    cases=0
+    for flag,fault in [('stop',True),('trip',True),('rail',False),('heartbeat',False)]:
+        for manual,arm in product((False,True),repeat=2):
+            s=Permission()
+            check(not s.step(manual=True,arm=True),'startup')
+            s.step(stop=True)
+            s.step(manual=True)
+            check(s.step(arm=True),'fresh arm')
+            check(not s.step(**{flag:fault},manual=manual,arm=arm),'veto')
+            check(not s.step() and not s.step(arm=True),'automatic restart')
+            cases+=1
+    for key,value in [('welded',True),('overtemp',True),('fuse',False),('isolated',False)]:
+        check(precharge(48,48,0,**{key:value})=='lock','power path')
+    check(precharge(50.4,40,0,complete=True)=='lock' and precharge(48,48,0,complete=True)=='qualified','brownout')
+    check(precharge(48,2,1)=='precharge','charge')
+    for n in [1,12,24]:
+        for charge in [0,15]:
+            for now in [0,4999,5000]:
+                r=grant(60,charge,0,now,[1,-5,20,-15]*n)
+                check(sum(max(x,0) for x in r)<=60+1e-9 and sum(max(-x,0) for x in r)<=charge+1e-9,'budget')
+                if now==5000:check(not any(r),'expiry')
+    # 50.4 V recovering to a 40 V link across 30 mOhm under a welded path.
+    surge=(50.4-40)/.03
+    check(surge>300,'welded recovery')
+    # signed power example. 1 ms, 48 V, 2 A and -0.5 A at the branch terminals.
+    joules=sum(48*i*.001 for i in [2,-.5])
+    check(abs(joules-.072)<1e-12,'sign')
+    return dict(fault_sequences=cases,synthetic_weld_A=surge,measured_power=False,
+                stress=[stress(p,l,t) for p in [P,H] for l in [None,2e-6] for t in [.4e-6,2.4e-6]])
+if __name__=='__main__':print(run())

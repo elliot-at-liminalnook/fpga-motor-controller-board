@@ -11,7 +11,7 @@ out="${OUT:-$here/../board/rev-b/out/logic}"
 mkdir -p "$out"
 cd "$out"
 cp "$here/../fpga/trial/rtl/sin1024.hex" .
-files=("$here/rtl/pair.sv" "$here/../fpga/dual/rtl/foc_core2.v" "$here/../fpga/dual/rtl/mul_dsp.v" "$here/../fpga/trial/rtl/pwm3.v")
+files=("$here/rtl/correction.sv" "$here/rtl/pair.sv" "$here/../fpga/dual/rtl/foc_core2.v" "$here/../fpga/dual/rtl/mul_dsp.v" "$here/../fpga/trial/rtl/pwm3.v")
 case "${1:-test}" in
 lint) verilator --lint-only --top-module pair -Wno-WIDTH "${files[@]}" ;;
 test)
@@ -19,15 +19,39 @@ test)
     verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GHEAVY=$h --Mdir "obj$h" "${files[@]}" "$here/rtl/bench.cpp"
     "./obj$h/Vpair"
   done ;;
+compensate)
+  echo 'L_ratio,ff,angle,profile,midrail,axis,command_A,mean_A,sd_A,peak_A' >compensate.csv
+  for h in 0 1;do
+    verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GCOMPENSATE=1 -CFLAGS -DRTL_CHECK -GHEAVY=$h --Mdir "comp$h" "${files[@]}" "$here/rtl/plant.cpp"
+    for ratio in 1 .8 1.2;do
+      for angle in $(seq 0 .25 11.75);do "./comp$h/Vpair" "$h" 2 -2 "$angle" "$ratio" >>compensate.csv;done
+    done
+  done ;;
+validate)
+  echo 'L_ratio,ff,angle,profile,midrail,axis,command_A,mean_A,sd_A,peak_A' >validate.csv
+  for h in 0 1;do
+    verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -DREVB_STUDY -CFLAGS -DREVB_STUDY -GHEAVY=$h --Mdir "study$h" "${files[@]}" "$here/rtl/plant.cpp"
+    for ratio in 1 .8 1.2;do
+      for angle in $(seq 0 .25 11.75);do "./study$h/Vpair" "$h" 2 -1 "$angle" "$ratio" >>validate.csv;done
+    done
+  done ;;
+study)
+  echo 'ff,angle,profile,midrail,axis,command_A,mean_A,sd_A,peak_A' >study.csv
+  for h in 0 1;do
+    verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -DREVB_STUDY -CFLAGS -DREVB_STUDY -GHEAVY=$h --Mdir "study$h" "${files[@]}" "$here/rtl/plant.cpp"
+    for ff in 0 600 800 900 1000 1051;do
+      for angle in {0..11};do "./study$h/Vpair" "$h" 2 "$ff" "$angle" >>study.csv;done
+    done
+  done ;;
 plant)
   echo 'profile,midrail,axis,command_A,mean_A,sd_A,peak_A' >plant.csv
   for h in 0 1;do
     verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GHEAVY=$h --Mdir "plant$h" "${files[@]}" "$here/rtl/plant.cpp"
-    for blank in 0 1;do "./plant$h/Vpair" "$h" "$blank" >>plant.csv;done
+    for blank in 1 2;do "./plant$h/Vpair" "$h" "$blank" >>plant.csv;done
   done ;;
 route)
   for h in 0 1;do
-    yosys -ql "synth$h.log" -p "read_verilog -sv -DMUL_DSP_GOWIN ${files[*]} $here/rtl/fit.sv; chparam -set HEAVY $h fit; synth_gowin -family gw5a -top fit -nolutram -run begin:map_luts; abc -exe $opt/arch-abc/usr/bin/abc -lut 4; synth_gowin -family gw5a -top fit -nolutram -run map_cells:vout; clean -purge; write_json pair$h.json"
+    yosys -ql "synth$h.log" -p "read_verilog -sv -DMUL_DSP_GOWIN ${files[*]} $here/rtl/fit.sv; chparam -set HEAVY $h -set COMPENSATE ${COMPENSATE:-0} fit; synth_gowin -family gw5a -top fit -nolutram -run begin:map_luts; abc -exe $opt/arch-abc/usr/bin/abc -lut 4; synth_gowin -family gw5a -top fit -nolutram -run map_cells:vout; clean -purge; write_json pair$h.json"
     python3 -B "$here/fit.py" "pair$h.json" > fixture.cst
     nextpnr-himbaechel --vopt cst=fixture.cst --json "pair$h.json" --device GW5A-LV25MG121NC1/I0 --vopt family=GW5A-25A --freq 43.2 --seed 1 --report "timing$h.json" --log "route$h.log" --write "placed$h.json" -q
   done ;;

@@ -623,6 +623,85 @@
       }
     ]
   },
+  "protection": {
+    "fault_sequences": 16,
+    "measured_power": false,
+    "stress": [
+      {
+        "L_H": 0.0009,
+        "delay_s": 4e-07,
+        "initial_A": 5,
+        "peak_A": 7.210079216040649,
+        "range_exceeded": false,
+        "trip_A": 7.2,
+        "unmeasured_decay": true
+      },
+      {
+        "L_H": 0.0009,
+        "delay_s": 2.4e-06,
+        "initial_A": 5,
+        "peak_A": 7.260451784778753,
+        "range_exceeded": false,
+        "trip_A": 7.2,
+        "unmeasured_decay": true
+      },
+      {
+        "L_H": 2e-06,
+        "delay_s": 4e-07,
+        "initial_A": 5,
+        "peak_A": 12.22057774872544,
+        "range_exceeded": true,
+        "trip_A": 7.2,
+        "unmeasured_decay": true
+      },
+      {
+        "L_H": 2e-06,
+        "delay_s": 2.4e-06,
+        "initial_A": 5,
+        "peak_A": 37.173399920541,
+        "range_exceeded": true,
+        "trip_A": 7.2,
+        "unmeasured_decay": true
+      },
+      {
+        "L_H": 1.6e-05,
+        "delay_s": 4e-07,
+        "initial_A": 60,
+        "peak_A": 73.18922016096303,
+        "range_exceeded": false,
+        "trip_A": 72.0,
+        "unmeasured_decay": true
+      },
+      {
+        "L_H": 1.6e-05,
+        "delay_s": 2.4e-06,
+        "initial_A": 60,
+        "peak_A": 79.11795966845015,
+        "range_exceeded": false,
+        "trip_A": 72.0,
+        "unmeasured_decay": true
+      },
+      {
+        "L_H": 2e-06,
+        "delay_s": 4e-07,
+        "initial_A": 60,
+        "peak_A": 81.92607062068926,
+        "range_exceeded": true,
+        "trip_A": 72.0,
+        "unmeasured_decay": true
+      },
+      {
+        "L_H": 2e-06,
+        "delay_s": 2.4e-06,
+        "initial_A": 60,
+        "peak_A": 131.2597305019292,
+        "range_exceeded": true,
+        "trip_A": 72.0,
+        "unmeasured_decay": true
+      }
+    ],
+    "synthetic_weld_A": 346.66666666666663
+  },
   "scenarios": [
     [
       1,

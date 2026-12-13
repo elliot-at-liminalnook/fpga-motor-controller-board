@@ -1,7 +1,10 @@
 // Internal synchronous integration fixture. Never connect directly to a bridge.
 // An external independent latch must hold permit low through any trip.
 // Software decoder provides validated atomic data on a 16-bit internal bus.
-module pair #(parameter HEAVY=0)(
+module pair #(parameter HEAVY=0, parameter COMPENSATE=0)(
+`ifdef REVB_STUDY
+ input wire signed [15:0] trial_ff,
+`endif
  input wire clk, rst, permit, clear, arm,
  input wire [1:0] lease_ok, feedback_ok,
  input wire [15:0] data, input wire [3:0] address,
@@ -94,10 +97,20 @@ module pair #(parameter HEAVY=0)(
        if(valley[m] && result) started[m]<=1;
      end
    end
+`ifdef REVB_STUDY
+   wire signed [15:0] bias=limited==0 ? 16'sd0 : limited<0 ? -trial_ff:trial_ff;
+`else
+   wire signed [15:0] bias;
+   if(COMPENSATE) begin:experiment
+     correction #(.HEAVY(HEAVY)) correction_unit(.angle(active[O+3]),.request(limited),.bias(bias));
+   end else begin:plain
+     assign bias=0;
+   end
+`endif
    foc_core2 core(.clk(clk),.rst(rst || !permit),.start(sample && en && fresh[m]),.hold(!en),
      .ia(active[O]),.ib(active[O+1]),.ic(active[O+2]),.angle(active[O+3]),
      .id_ref(16'd0),.iq_ref(limited),.kp(HEAVY ? 16'd1285 : 16'd15229),
-     .ki(HEAVY ? 16'd1333 : 16'd2392),.open(1'b0),.vd_set(16'd0),.ff(16'd0),
+     .ki(HEAVY ? 16'd1333 : 16'd2392),.open(1'b0),.vd_set(16'd0),.ff(bias),
      .angle_out(active[O+3]),.id(),.vd(),.vq(),.iq(actual[m]),.cmp_a(a),.cmp_b(b),.cmp_c(c),
      .done(done[m]),.mul_checked(checked[m]),.mul_bad(bad[m]));
    pwm3 #(.DEAD(24),.MIN_CMD(24)) carrier(.clk(clk),.rst(rst),.run(en && started[m]),

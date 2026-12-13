@@ -41,6 +41,8 @@ def run():
     check(n.receive(b,0) and not n.receive(b,1),'duplicate')
     check(n.receive(packet(1,7,0,9,2000,[A,B]),500),'wrap')
     check(not n.receive(packet(1,7,32768,9,3000,[A,B]),500),'ambiguous')
+    for bad in [(999999,)+A[1:],(100000,1500000)+A[2:]]:
+        check(not n.receive(packet(1,7,1,9,3000,[bad,B]),500),'knot bounds')
     check(isclose(n.tick(1000,REST)[0],.0244/.14),'spring')
     check(isclose(n.tick(2000,REST)[1],1),'torque')
     check(decode(snapshot(n,2000,2,REST,[0,1]))[-1][1][3]==1000000,'state')

@@ -21,7 +21,8 @@ def epochs(axes):
 
 def group(nodes,packets,receipt,confidence,t):
     # Host barrier in simulation. Losing the final message cannot be undone.
-    if not all(receipt) or max(confidence)>2.5 or min(confidence)<0:
+    if (not nodes or not len(nodes)==len(packets)==len(receipt)==len(confidence)
+        or not all(receipt) or not all(0<=u<=2.5 for u in confidence)):
         for n in nodes:n.trip()
         return False
     ok=[n.receive(b,t) for n,b in zip(nodes,packets,strict=True)]
