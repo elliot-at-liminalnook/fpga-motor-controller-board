@@ -150,3 +150,13 @@ cmp "$out/loop-combined.csv" revb/evidence/loop-combined.csv
 ```
 
 Review unsuccessful attempts too. The 10 nF retry did not recover the missing waveform on the development machine.
+
+## Asymmetric turn-off
+
+```sh
+python3 -B revb/fast_trip.py board/rev-b/out/fast.csv
+python3 -B revb/fast_trip.py --compare board/rev-b/out/fast.csv > board/rev-b/out/fast-summary.csv
+cmp board/rev-b/out/fast-summary.csv revb/evidence/fast-summary.csv
+```
+
+The gate column here is the turn-off resistance only. Two missing groups remain unresolved.
