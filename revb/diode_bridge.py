@@ -16,7 +16,10 @@ def grid():
 def one(g,a,n,k,tau,m,h,scale=1,settle=3000,*,snub=0,lead=1,damped=False):
     c=CONFIGS[3]
     text=deck(c,a,50.4,g,.4,h,m,scale=scale,source_nh=n,common=k)
-    text=preload(sink_path(text,g,a),a,h,settle)
+    text=sink_path(text,g,a)
+    # Alternate loaded DC start avoids an artificial current-source ramp.
+    # The gate voltage hint is not a constraint on the operating point.
+    text=preload(text,a,h,settle) if settle else text.replace('.ic v(gh)','.nodeset v(gh)')
     text=text.replace('D(Is=',f'D(TT={tau}n Is=')
     # Probe only the idle diode. Its channel current and the existing nonlinear
     # capacitors bypass the probe. Both diodes have the same transit time.

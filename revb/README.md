@@ -318,3 +318,11 @@ python3 -B revb/snubber.py --compare "$d/rc.csv" >"$d/rc-summary.csv"
 ```
 
 See the [comparison conditions](STORAGE.md#testing-damping-across-each-switch). Retain the earlier trap runs even when a later solver agrees.
+
+To test numerical sensitivity, repeat the full grid with a 2 nF charge integrator and 4 µs settling, then with a loaded DC operating point and no initial ramp. Keep failures in the original table.
+
+```sh
+python3 -B revb/snubber.py "$d/rc2.csv" 2 4000
+python3 -B revb/snubber.py "$d/rcdc.csv" 1 0
+python3 -B revb/snubber.py --compare "$d/rc.csv" "$d/rc2.csv" "$d/rcdc.csv"
+```
