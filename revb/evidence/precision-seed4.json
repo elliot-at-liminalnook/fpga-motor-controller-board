@@ -1,0 +1,66 @@
+{
+  "P": {
+    "achieved_MHz": 194.0617218017578,
+    "multiplier_ns": [
+      8.103,
+      6.736
+    ],
+    "calibrated_routes": 10,
+    "utilization": {
+      "ALU": {
+        "available": 17280,
+        "used": 1484
+      },
+      "BSRAM": {
+        "available": 56,
+        "used": 8
+      },
+      "DFF": {
+        "available": 23040,
+        "used": 3004
+      },
+      "DUMMY_CELL": {
+        "available": 0,
+        "used": 4
+      },
+      "GND": {
+        "available": 1,
+        "used": 1
+      },
+      "GSR": {
+        "available": 1,
+        "used": 1
+      },
+      "IOB": {
+        "available": 240,
+        "used": 34
+      },
+      "LUT4": {
+        "available": 23040,
+        "used": 4932
+      },
+      "MULTALU27X18": {
+        "available": 28,
+        "used": 2
+      },
+      "PINCFG": {
+        "available": 1,
+        "used": 1
+      },
+      "VCC": {
+        "available": 1,
+        "used": 1
+      }
+    },
+    "warnings": [
+      "Warning: Failed to route net 'unit.proved_LUT4_I3_F_LUT3_I0_F[2]' from X91Y30/F5 to X24Y3/A2 using dedicated routing.",
+      "Warning: Failed to route net 'unit.proved_LUT4_I3_F_LUT3_I0_F[2]' from X91Y30/F5 to X29Y1/C2 using dedicated routing.",
+      "Warning: Failed to route net 'unit.proved_LUT4_I3_F_LUT3_I0_F[2]' from X91Y30/F5 to X25Y1/D4 using dedicated routing.",
+      "Warning: Failed to route net 'unit.proved_LUT4_I3_F_LUT3_I0_F[2]' from X91Y30/F5 to X24Y1/C5 using dedicated routing.",
+      "Warning: Failed to route net 'unit.proved_LUT4_I3_F_LUT3_I0_F[2]' from X91Y30/F5 to X29Y1/C0 using dedicated routing.",
+      "Warning: Failed to route net 'unit.proved_LUT4_I3_F_LUT3_I0_F[2]' from X91Y30/F5 to X30Y3/C5 using dedicated routing.",
+      "Warning: Failed to route net 'cause[7]' from X2Y0/F5 to X23Y2/D3 using dedicated routing.",
+      "Warning: Failed to route net 'cause[7]' from X2Y0/F5 to X23Y2/D0 using dedicated routing."
+    ]
+  }
+}

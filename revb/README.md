@@ -12,6 +12,7 @@ python3 -B docs/rev-b/check.py
 python3 -B revb/check.py
 python3 -B revb/recovery.py
 python3 -B revb/assess.py
+python3 -B revb/followup.py
 python3 -B revb/coupon.py
 python3 -B docs/rev-b/reader.py
 ```
@@ -207,3 +208,23 @@ bash revb/hardware.sh support
 ```
 
 The protocol and historical contact comparisons exercise the scheduler alone. The transfer regression uses the complete loaded Node. The RTL guard is a separate simulation target.
+
+## Compensated placement follow-up
+
+The combined H fixture uses wide acquisition, event memory and the optional correction. The narrow fixture uses nominal acquisition and correction. Use different output folders to preserve the reference.
+
+```sh
+export OUT="$PWD/board/rev-b/out/combined-check"
+COMPENSATE=1 bash revb/hardware.sh wide-route
+bash revb/wide_routes.sh
+python3 -B revb/wide_review.py "$OUT/wide-placement"
+python3 -B revb/timing.py "$OUT/wide-placement" --wide
+export OUT="$PWD/board/rev-b/out/narrow-compensated"
+COMPENSATE=1 bash revb/hardware.sh route
+python3 -B revb/timing.py "$OUT" --wide
+bash revb/wide_routes.sh --precision
+python3 -B revb/wide_review.py "$OUT" --precision
+unset OUT
+```
+
+The --wide timing option checks the H index only, including in a narrow build. The default checks both. The P seed 2 calibration in the narrow build failed. The followup.py command near the start of this file recomputes summary tables from stored engineering results, reruns the startup and converter models, and checks negative controls. It cannot replace the solver and FPGA rebuilds.

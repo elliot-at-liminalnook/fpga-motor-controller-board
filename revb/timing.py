@@ -29,4 +29,6 @@ def inspect(folder,i):
                 utilization=util,warnings=warnings)
 
 if __name__=='__main__':
-    print(json.dumps({k:inspect(Path(sys.argv[1]),i) for i,k in enumerate(['P','H']) if sys.argv[2:]!=['--wide'] or i==1},indent=2))
+    variants={'--wide':(1,),'--precision':(0,),'--both':(0,1)}
+    selected=variants[sys.argv[2] if len(sys.argv)>2 else '--both']
+    print(json.dumps({('P','H')[i]:inspect(Path(sys.argv[1]),i) for i in selected},indent=2))

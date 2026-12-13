@@ -1,0 +1,60 @@
+"""Recompute comparative evidence from recorded trials. No fresh routing or SPICE."""
+from contextlib import redirect_stdout
+from io import StringIO
+import csv,json
+from cases import ROOT,check
+import gate_corners,shutdown,fault_loop,fast_trip,sense_budget,motor,startup,range_check,ripple,wide
+
+E=ROOT/'evidence'
+
+def rows(name):
+    with (E/name).open() as f:return list(csv.DictReader(f))
+
+def capture(function,*args,**kwargs):
+    b=StringIO()
+    with redirect_stdout(b):function(*args,**kwargs)
+    return b.getvalue()
+
+def compare(filename,fn,*args,**kwargs):
+    check((E/filename).read_text()==capture(fn,*args,**kwargs),filename+' differs')
+
+def run():
+    check(ripple.evaluate(E/'intersample.csv')==json.loads((E/'ripple.json').read_text()),'ripple')
+    for name in ['motor','tuning']:
+        compare(name+'-summary.csv',motor.run,E/(name+'.csv'),tuned=name=='tuning')
+    compare('startup.csv',startup.sweep)
+    check(all(x['status']=='consistent' for x in gate_corners.summarize(E/'gate-corners.csv')),'gate')
+    compare('shutdown-summary.csv',shutdown.compare,E/'shutdown.csv')
+    compare('loop-combined.csv',fault_loop.compare,E/'loop.csv',E/'loop-two.csv')
+    check(sum(bool(x['error']) for x in rows('loop-extra.csv'))==1,'failed normalization retained')
+    for name,sim,failed in [('sense',sense_budget,1),('fast',fast_trip,2)]:
+        summary=name+'-summary.csv'
+        compare(summary,fault_loop.compare,E/(name+'.csv'),grid=sim.grid,count=48)
+        check(sum(r['status']=='missing' for r in rows(summary))==failed,name)
+        check(all(r['status'] in ('missing','consistent') for r in rows(summary)),name)
+    for name in ['shutdown-summary.csv','loop-combined.csv']:
+        check(all(r['status']=='consistent' for r in rows(name)),name)
+    for r in rows('loop-combined.csv'):
+        # Sensor-span crossings are retained counterexamples, never an operating limit.
+        expect=r['uH']=='0.5' or (r['uH']=='2' and r['route']=='passive')
+        check((float(r['peak_A'])>=80)==expect,'branch fault result')
+    compare('range.csv',range_check.run)
+    check(capture(wide.evaluate,E/'wide.csv').splitlines()==[
+        'ideal80 574 576 0.248664 1.10016e-12',
+        'candidate165 574 576 0.248664 1.10016e-12'],'wide plant')
+    for prefix,axis,accepted in [('wide','H',{3,4}),('combined','H',{2,3,4}),('precision','P',{1,4,5})]:
+        attempts=rows(prefix+'-routes.csv')
+        check(len(attempts)==5 and {int(r['seed']) for r in attempts}==set(range(1,6)),prefix)
+        for row in attempts:
+            check((row['result']=='passed')==(int(row['seed']) in accepted),prefix+' seeds')
+            if row['result']=='passed':
+                facts=json.loads((E/(prefix+'-seed'+row['seed']+'.json')).read_text())[axis]
+                check(int(row['calibration_segments'])==facts['calibrated_routes']>=10
+                      and float(row['achieved_MHz'])==facts['achieved_MHz']>=43.2
+                      and max(facts['multiplier_ns'])*43.2<1000,prefix+' timing')
+            else:
+                check(row['result']=='wire calibration' and int(row['calibration_segments'])<10,
+                      'rejected placement')
+    print('Verified follow-up evidence including retained negative controls. HOLD.')
+
+if __name__=='__main__':run()
