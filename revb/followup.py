@@ -3,6 +3,7 @@ from contextlib import redirect_stdout
 from io import StringIO
 import csv,json
 from cases import ROOT,check
+import pack_grants
 import transfer,source_study,source_trip,manual_veto,short_veto
 import gate_corners,shutdown,fault_loop,fast_trip,sense_budget,motor,startup,range_check,ripple,wide
 
@@ -25,6 +26,7 @@ def run():
         compare(name+'-summary.csv',motor.run,E/(name+'.csv'),tuned=name=='tuning')
     compare('startup.csv',startup.sweep)
     compare("transfer.csv",transfer.sweep)
+    compare("grants.csv",pack_grants.run)
     compare('source-all.csv',source_study.compare,E/'source.csv',E/'source-dc.csv',E/'source-ramp.csv')
     compare('source-checked.csv',source_study.compare,
             *(E/f'source{k}.csv' for k in ('','-dc','-ramp','-reverse2','-reverse5')))

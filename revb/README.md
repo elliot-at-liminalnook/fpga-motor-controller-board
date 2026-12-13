@@ -276,3 +276,7 @@ unset OUT
 ```
 
 The last flag selects the H report index. This fixture uses the ordinary current range. The serial replay now also runs the loaded-pair bench.
+
+## Shared power
+
+`python3 -B revb/pack_grants.py` exercises the double allocation failure and bounded delivery histories, then generates the [workload table](evidence/grants.csv). The follow-up check compares this table byte for byte.
