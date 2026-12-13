@@ -23,7 +23,7 @@ def normalized(net,scale=1):
     check(n==4,'charge elements')
     return '\n'.join(out)
 
-def deck(config,amps,bus,gate,clamp,step,method,bias=12,scale=1):
+def deck(config,amps,bus,gate,clamp,step,method,bias=12,scale=1,pull=2,clamp_nH=1):
     _,(_,r,l),device,(cap,rs,ls)=config
     _,_,m=list(models())[device]
     # Vectors are relative to each switch's own source. Outputs aligned to driven device.
@@ -38,14 +38,14 @@ def deck(config,amps,bus,gate,clamp,step,method,bias=12,scale=1):
     for i,(k,d,s) in enumerate([('h','link','ph'),('l','ph','0')],1):
         on=(i==1)==high
         drive=f'PULSE(0 {bias} 10n 4n 4n 666.666667n 20u)' if on else '0'
-        rg=gate+(2 if on else .55)
+        rg=gate+(pull if on else .55)
         lines.extend([f'Vcmd{k} u{k} {s} {drive}',f'Rout{k} u{k} pad{k} {rg}',
                       f'Rbleed{k} pad{k} {s} 10k',f'Rg{k} pad{k} g{k} {m.RG_TYP}',
                       f'Cgs{k} g{k} {s} {m.M_CGS}',f'Cgd{i} g{k} {d} 1p',f'Cds{i} {d} {s} 1p',
                       f'D{k} {s} {d} body',f'V{k} {d} a{k} 0',
                       f'B{k} a{k} {s} I={m.M_KP/2}*(sat(v(g{k},{s}))-sat(v(g{k},{d})))'])
         if not on and clamp:
-            lines.extend([f'Lcl{k} pad{k} cl{k} 1n',f'Rcl{k} cl{k} {s} {clamp}'])
+            lines.extend([f'Lcl{k} pad{k} cl{k} {clamp_nH}n',f'Rcl{k} cl{k} {s} {clamp}'])
     if cap==0:
         lines=[s for s in lines if not s.startswith(('Llocal','Rlocal','Clocal'))]
     # Alternate() expects original node names. Preserve capacitor polarity and knee.
@@ -64,8 +64,8 @@ wrdata data {vectors}
 .end
 '''
 
-def simulate(config,amps,bus,gate,clamp,step,method,bias=12,scale=1):
-    text=deck(config,amps,bus,gate,clamp,step,method,bias,scale)
+def simulate(config,amps,bus,gate,clamp,step,method,bias=12,scale=1,pull=2,clamp_nH=1):
+    text=deck(config,amps,bus,gate,clamp,step,method,bias,scale,pull,clamp_nH)
     with tempfile.TemporaryDirectory() as td:
         Path(td,'b.cir').write_text(text)
         p=subprocess.run(['ngspice','-b','b.cir'],cwd=td,text=True,capture_output=True,timeout=35)

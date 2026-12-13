@@ -99,3 +99,13 @@ python3 -B revb/ripple.py board/rev-b/out/logic/intersample.csv > board/rev-b/ou
 cmp board/rev-b/out/ripple.json revb/evidence/ripple.json
 cmp board/rev-b/out/logic/intersample.csv revb/evidence/intersample.csv
 ```
+
+## Gate sensitivity
+
+```sh
+python3 -B revb/gate_corners.py board/rev-b/out/gate.csv
+python3 -B revb/gate_corners.py --compare board/rev-b/out/gate.csv
+cmp board/rev-b/out/gate.csv revb/evidence/gate-corners.csv
+```
+
+The comparison lists missing runs and disagreements separately. Review all 72 groups. Results apply only to these modeled pulses.

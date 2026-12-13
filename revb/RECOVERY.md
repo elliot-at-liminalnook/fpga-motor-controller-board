@@ -75,3 +75,15 @@ Additional offline counterexamples found after b357b01 now have regressions.
 - Corrupt calibration containing NaN could interrupt fallback. The [two-slot store](control.py) rejects malformed pages, checks the version and types, and isolates read results from the stored data. The tests still require the old record to survive a torn write.
 - A nonfinite draw limit granted the full requested draw in the [allocation model](energy.py). The [supervisor](protection.py) now returns zero grants for invalid limits or branch requests. This model cannot disconnect a real supply.
 - The [coordination model](epochs.py) accepted two commands scheduled 500 µs apart as one synchronized group. It now rejects mismatched execution timestamps and duplicate node IDs before enqueueing. Loss after the last common acknowledgment can still cause asymmetric motion.
+
+## Gate sensitivity at elevated voltage
+
+The [expanded trials](evidence/gate-corners.csv) hold the supply at 60.3 V and compare both mounting hypotheses, ±60 A, three resistors, three paired bias and drive resistance settings (10 V and 5 Ω, 12 V and 2 Ω, 14 V and 0.55 Ω), and two clamp paths (0.4 Ω and 1 nH, 1.5 Ω and 4 nH). All 216 runs finished and all 72 groups met the same numerical criteria. The paired settings are scenarios. Their effects cannot be independently separated.
+
+| Gate | Peak switch V | Peak idle gate V with short path | With weaker path | Worst channel µJ | Worst damper µJ |
+|---|---|---|---|---|---|
+| 10 Ω | 86.32 | 2.25 | 2.59 | 302 | 46.8 |
+| 15 Ω | 81.67 | 2.13 | 2.51 | 391 | 44.6 |
+| 22 Ω | 79.20 | 1.99 | 2.42 | 515 | 41.6 |
+
+The 10 Ω trial cuts worst channel energy by about 41% compared with 22 Ω at a cost of 7.1 V higher peak switch stress. Prefer 10 Ω as the next loss candidate and retain 22 Ω as the voltage comparison. The clamp return still matters with either. No idle channel conduction appeared with this nominal threshold model. That cannot exclude temperature-dependent false turn-on. A full repetitive thermal estimate needs actual dwell, diode losses, recovery, fault shutdown and switching rate.
