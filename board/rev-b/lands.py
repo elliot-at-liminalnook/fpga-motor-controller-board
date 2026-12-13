@@ -46,6 +46,8 @@ def hsof():
 
 
 def custom_lands():
+    hole=start('Primer_1.7','Sipeed Primer 25K SOM baseboard clearance hole',1.45,1.45,1.1,1.1,'through_hole')
+    hole+=['  (pad "" np_thru_hole circle (at 0 0) (size 1.7 1.7) (drill 1.7) (layers "*.Cu" "*.Mask"))']
     l = start('SRP1265A','Bourns SRP1265A p1 recommended layout, 14.2 outside 8.0 gap 5.0 high',7.45,6.85,6.75,6.25)
     l += [smt(1,-5.55,0,3.10,5),smt(2,5.55,0,3.10,5)]
     d = start('TI_DCK0003A','TI TPD2E007 DCK0003A example board layout',1.85,1.30,.625,1)
@@ -56,7 +58,7 @@ def custom_lands():
     for i in range(5):
         for num,x in [(i+1,-.4175),(10-i,.4175)]:
             tv.append(smt(num,x,(i-2)*.50,.565,.40 if i==2 else .20))
-    return [hsof(), l, d, tv,
+    return [hsof(), l, d, tv, hole,
             so('TI_PW0020A',20,.65,5.8,1.5,.45,4.4,6.5,'TI SN74LVC244A PW0020A example board layout'),
             so('TI_DWN0036A',36,.65,9.95,1.85,.45,7.50,12.83,'TI SLUSF10B DWN0036A example board layout p54, mm'),
             so('TI_DWV0008A',8,1.27,10.9,1.80,.60,7.50,5.85,'TI AMC1306M05 and AMC23C12 DWV0008A example board layout')]
@@ -69,6 +71,7 @@ def write(c,where=CAD):
         name=src[0].split('"')[1]
         (directory/(name+'.kicad_mod')).write_text('\n'.join(src+[')'])+'\n')
     libs={LIB:'$'+'{KIPRJMOD}/'+directory.name}
+    libs['MountingHole']='$'+'{KICAD10_FOOTPRINT_DIR}/MountingHole.pretty'
     for land in sorted(set(p.land for p in c.parts.values())):
         lib,name = land.split(':')
         file=name+'.kicad_mod'

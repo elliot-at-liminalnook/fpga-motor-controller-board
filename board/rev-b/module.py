@@ -15,6 +15,7 @@ fixed={(key[0],n):key[1] for key,pins in m['MODULE_OTHER'].items() for n in pins
 supply='MOD_3V3'
 safe=['A_LIVE','B_LIVE','ARM_REQ','A_REL_CMD','B_REL_CMD','SCAN_CLK_SRC']
 sense=['A_CLOSED','B_CLOSED','WAITING','GRANTED','BOTH_OK','A_PUSH','B_PUSH','POR_OK']
+commands=[leg+'_PWM'+s for leg in LEGS for s in 'HL']
 scan=[tuple(x+'_'+s for s in ['READY','DRV_OK','PH_OK','AUX_PWR_OK','HELD','EXTERNAL','WD_OK','RUN'])
       for x in 'AB']+[
     tuple(leg+'_BIAS_BAD' for leg in LEGS)+('CFG_READY','SECURED'),
@@ -76,6 +77,8 @@ def pad(key,assign):
         return label,'o','MOD_'+sig
     if sig in sense:
         return label,'i','READ_'+sig
+    if sig in commands:
+        return label,'o',sig+'_SRC'
     mode='i' if sig.endswith(('_SD','_MON_IN')) or '_ENC_' in sig or sig in (
             'CAN_RX','SCAN_IN','RX_ER','CLK50','RX_D0','RX_D1','CRS_DV') else 'b' if sig=='MDIO' else 'o'
     return label,mode,sig
@@ -127,6 +130,11 @@ def status(b):
     b.r('SL','33R','SCAN_LOAD_SRC','SCAN_LOAD')
     b.r('SLP','4K7',V,'SCAN_LOAD')
     b.r('SER','33R','SCAN_Q4','SCAN_IN')
+    b.page('command','Command line damping',
+           'Each long command line has a series resistor at the FPGA. Monitor the driven side at the pre-arm gates.',
+           'The pull-down is at the receiving end. The local masks still govern both inputs on each driver.')
+    for sig in commands:
+        b.r(sig,'33R',sig+'_SRC',sig)
 
 
 def service(b):

@@ -39,7 +39,26 @@ python3 -B schematic.py
 python3 -B permission.py
 ```
 
-`schematic.py --read-only` checks the retained files. Full output goes to `out/electrical/`. The 72-page circuit includes the index and power declarations. The checks compare every net, value and footprint with an independently parsed KiCad export. `module-locations.cst` constrains locations only. It does not finish the FPGA design or prove board timing.
+`schematic.py --read-only` checks the retained files. Full output goes to `out/electrical/`. The 73-page circuit includes the index and power declarations. The checks compare every net, value and footprint with an independently parsed KiCad export. `module-locations.cst` constrains locations only. It does not finish the FPGA design or prove board timing.
 
 The first implementation left one restart latch active when its peer lost its watchdog or supervisor and the peer's mask was stuck permissive. Reapplying the lost signal could restart the bridge. Both paths now monitor both inputs through separate packages. The [pin-level logic test](permission.py) reintroduces four cases of that failure on a test copy, and compares 108 sequences with the intended response. This tests digital states and edge order. It does not qualify real delays, partial supply, actuator motion or the response of the external monitor.
+
+## Board
+
+Open [RevB-H](kicad/RevB-H.kicad_pro) in KiCad 10. The [PCB](kicad/RevB-H.kicad_pcb) and [schematic](kicad/RevB-H.kicad_sch) share the same hierarchy. The [layout generator](layout.py) uses the actual checked netlist. Rebuild the electrical files first. The retained version is a design checkpoint.
+
+```sh
+python3 -B tests_pcb.py
+python3 -B layout.py --leg
+python3 -B layout.py
+```
+
+The trial runs use `out/leg` or `out/board`. The initial placement stage deliberately has open electrical connections. It tests footprints, collisions, drill availability and shape. KiCad limits the number of reported open items on an unfinished board. Use the final connectivity and parity reports for the completed routing. Do not infer completion from an empty list of clearance violations.
+
+### Placement checkpoint · December 13
+
+- Both axes use [one power section](place_leg.py) six times. Opposing drain tabs and source rows bring the four local link ceramics against the current loop. The inline shunt faces the motor lead. The driver sides face their respective power switch. This arrangement puts long logic runs on the outside of the switching circuits. The twelve 33 Ω command resistors are provisional line damping.
+- The [left bay](place_supply.py) holds paired branch inputs and return, signed current sense, separate control and clamp supplies and two automatic switches for **external** resistor banks. [Two logic paths](place_control.py) share feedback, support contacts and an FPGA. [Sensor interfaces and communication](place_ports.py) use the right end of the center strip. The service lead shares traction ground. Cable exit and access still require system review.
+- The outline is 294 × 242 mm, approximately 711 cm². All mounted electrical parts are on the front, leaving the rear for insulated thermal contact. Six copper layers, 35 µm nominal each. The 1.6 mm study stack uses 0.10, 0.40, 0.39, 0.40 and 0.10 mm FR-4 intervals between layers. These are design inputs. Confirm a production stack, tolerances and impedance before release. The extra layers cost more and allow ground under surface signals while carrying DC power separately. There are 16 chassis clearance holes and four module registration holes.
+- At placement the 73 schematic pages describe 1,091 parts, 3,901 symbol pins and 642 named nets. All pin assignments agree with the exported KiCad model. Electrical and schematic parity checks are clean. There are no placement violations. The [defect fixtures](tests_pcb.py) exercise the initial gate-driver bypass short, voltage reference short, timing-part collisions, Ethernet shield and edge conflict and missing mechanical library.
 

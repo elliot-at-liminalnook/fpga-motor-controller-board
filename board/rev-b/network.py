@@ -78,9 +78,9 @@ def ethernet(b):
         b.cap('C'+m,'100n','CT_'+m,G)
     b.cap('SH','SHIELD',earth,G)
     b.ic('ES','TPD4E05U06DQAR','bh:TI_DQA0010A',
-         'SLVSBO7O p4, TI DP83825EVM SNLR041A p3. Opposite NC pads left open',
-         'D1+a D1-a GNDp D2+a D2-a NC6x NC7x GNDp NC9x NC10x',
-         ['MDI_TP','MDI_TN',G,'MDI_RP','MDI_RN',None,None,G,None,None])
+         'SLVSBO7O p4 table 4-2. NC pads are straight-through copper lands only, no internal path',
+         'D1+a D1-a GNDp D2+a D2-a NC6a NC7a GNDp NC9a NC10a',
+         ['MDI_TP','MDI_TN',G,'MDI_RP','MDI_RN','MDI_RN','MDI_RP',G,'MDI_TN','MDI_TP'])
 
 
 def network(c):

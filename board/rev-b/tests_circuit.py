@@ -50,6 +50,9 @@ class CircuitChecks(unittest.TestCase):
             elif port in module.sense:
                 self.assertEqual(phys,'READ_'+port)
                 self.assertEqual(c.parts['IO.'+port].net(1),port)
+            elif port in module.commands:
+                self.assertEqual(phys,port+'_SRC')
+                self.assertEqual(c.parts['IO.'+port].net(2),port)
             else:
                 self.assertEqual(phys,port)
 
