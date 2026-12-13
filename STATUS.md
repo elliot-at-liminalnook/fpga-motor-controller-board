@@ -6,6 +6,12 @@
 
 [Read the plain-language guide](docs/rev-b/GUIDE.md) or [explore the design](docs/rev-b/review.html) locally. Change the grip, joint count, recording depth or current to compare the tradeoffs.
 
+## December 13 engineering run
+
+The owner requested offline debugging and optimization through 08:00 EST (13:00 UTC). [Follow-up evidence](revb/RECOVERY.md) covers paired damping and clamp tests, restart, recorder, encoder, power grants and support. [Full-cycle monitoring](revb/CONTROL.md#between-control-samples) found a 249 mA modeled peak at a 50 mA H request. The default FPGA fixture remains correction-disabled.
+
+The next comparison is the [motor sweep](revb/motor.py) under board/rev-b/out/overnight-final. Verify checked.json against the [latest fixture](revb/evidence/recorder-clear-timing.json), review motor-summary.csv and retain the nominal comparison. Run only one heavy task at a time. Remaining priorities include combining shutdown delay with gate discharge and voltage stress, testing independent support transfer on stale feedback, improving low-current response and checking integration regressions. Reserve the last 20 minutes for checks and a local held archive. The historical A failure record remains in force.
+
 ## Read in five minutes
 
 1. [Vision](PRODUCT-VISION.md) and [owner choices](DECISIONS.md#owner-review). Low-torque interaction and usable high torque take priority over rpm.
