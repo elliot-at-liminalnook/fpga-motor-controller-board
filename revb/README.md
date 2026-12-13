@@ -409,3 +409,7 @@ python3 -B revb/storage_trip.py --compare "$d"/trip-{anode,cathode,anode5,hint}.
 ## Timing after the sensor interlock change
 
 Run `bash revb/sensor_routes.sh` with OUT unset to rebuild all seed 2 placements. The script returns failure after all seven inspections if any fail. At d85362d only nominal H with correction failed wire calibration. Run `python3 -B revb/sensor_review.py board/rev-b/out/sensor-routes` to reproduce [the current results](evidence/sensor-routes.json). Compare with [the startup regression](RECOVERY.md#sensor-dropout-during-stop-proof).
+
+## Initial response
+
+Run `OUT="$PWD/board/rev-b/out/sensor-replay" bash revb/hardware.sh early`, then `python3 -B revb/early.py board/rev-b/out/sensor-replay/early.csv`. The [first 40 cycles](CONTROL.md#the-first-two-milliseconds) include the reversal transient. The CSV angle unit is 30 electrical degrees.

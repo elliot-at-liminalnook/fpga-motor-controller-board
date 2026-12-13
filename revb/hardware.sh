@@ -55,6 +55,14 @@ motor)
       for angle in $(seq 0 .25 11.75);do REVB_TEST_BUS=$volts ./motor/Vpair 1 2 -2 "$angle" "$ratio" >>motor.csv;done
     done
   done ;;
+early)
+  echo 'L_ratio,ff,angle,profile,midrail,axis,command_A,mean_A,sd_A,peak_A,cycle_mean_A,cycle_rms_A,cycle_peak_A,phase_peak_A,early_peak_A,peak_cycle,largest_mean_A,first_ms_A,second_ms_A' >early.csv
+  for h in 0 1;do
+    verilator --cc --exe --build -j 1 --top-module pair -Wno-WIDTH -GCOMPENSATE=1 -CFLAGS "-DRTL_CHECK -DINTERSAMPLE -DFIRST_CYCLES" -GHEAVY=$h --Mdir "early$h" "${files[@]}" "$here/rtl/plant.cpp"
+    for ratio in 1 .8 1.2;do
+      for angle in $(seq 0 .25 11.75);do "./early$h/Vpair" "$h" 2 -2 "$angle" "$ratio" >>early.csv;done
+    done
+  done ;;
 intersample)
   echo 'L_ratio,ff,angle,profile,midrail,axis,command_A,mean_A,sd_A,peak_A,cycle_mean_A,cycle_rms_A,cycle_peak_A,phase_peak_A' >intersample.csv
   for h in 0 1;do

@@ -48,3 +48,18 @@ Keep the original requirements. Investigate tuning with identified winding param
 **Keep scaling experimental.** [Raw results](evidence/tuning.csv) and [summary](evidence/tuning-summary.csv) repeat the H grid with proportional gain scaled by inductance and inverse bus voltage. The integral gain scales with inverse bus voltage. This keeps nominal fixture gains at 16 µH and 48 V, where all 288 rows matched exactly. Gains are supplied only by a [test wrapper](tuning.py).
 
 Scaling increased full-cycle mean passes from 4,566 to 4,806 out of 5,376 nonzero commands. Sampled passes increased from 4,562 to 4,821. It also produced severe regressions. At 48 V and 64 µH, peak magnitude rose from 81 to 228 mA with only 79 full-cycle passes either way. At 24 V and the same inductance the peak fell from 258 to 136 mA while passes rose from 81 to 153. A uniform gain formula cannot be accepted from the aggregate score. Preserve the 48 V, 64 µH case as a negative control.
+
+## The first two milliseconds
+
+**Reject the current H correction for quick reversals.** The [early window](evidence/early-summary.csv) covers every simulated clock of the first 40 switching periods starting at acceptance of the new request. The first cycle can still reflect the old command. The original settled window includes cycle 40, so the two measurements overlap by one period. Every original column in all [1,728 observations](evidence/early.csv) matched the settled study byte for byte.
+
+| Transition | Highest absolute q current in first 2 ms | First ms mean within 20% | Second ms mean within 20% |
+|---|---|---|---|
+| P start, 5 mA | 8.16 mA | 249/288 | 274/288 |
+| P reversal, 5 mA | 10.40 mA | 91/288 | 121/288 |
+| H start, 50 mA | 834 mA | 0/288 | 4/288 |
+| H reversal, 50 mA | 1,644 mA | 0/288 | 0/288 |
+
+The worst reversal came in period four at 67.5 electrical degrees and 12.8 µH. The command changed from +50 to −50 mA. The first millisecond averaged −749 mA, the second −142 mA, then the original 8 ms scoring window averaged −50.69 mA. A good late average can hide a large transient. For a return to zero the largest initial magnitudes were 5.73 mA P and 170 mA H. No relative accuracy score applies at zero.
+
+These are locked-rotor simulations of experimental correction. The default build disables it. A two-millisecond score is diagnostic, with no new owner requirement. Compare against correction off and try limiting the change in compensation during reversal. Preserve the separate settled score, the transient failures and the physical sensing hold.

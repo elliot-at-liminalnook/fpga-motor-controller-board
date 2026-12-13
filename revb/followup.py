@@ -4,7 +4,7 @@ from io import StringIO
 import csv,json
 from cases import ROOT,check
 import pack_grants
-import settling,diode_storage
+import settling,diode_storage,early
 import reset_race
 import idle,snubber_heat,storage_trip
 import engagement,diode_bridge,snubber
@@ -27,6 +27,9 @@ def compare(filename,fn,*args,**kwargs):
     check((E/filename).read_text()==capture(fn,*args,**kwargs),filename+' differs')
 
 def run():
+    compare('early-summary.csv',early.compare,E/'early.csv')
+    worst,=[r for r in rows('early-summary.csv') if r['profile']=='H' and r['transition']=='reverse']
+    check(float(worst['early_peak_A'])>1.64 and worst['second_ms_pass']=='0','initial reversal')
     check(ripple.evaluate(E/'intersample.csv')==json.loads((E/'ripple.json').read_text()),'ripple')
     for name in ['motor','tuning']:
         compare(name+'-summary.csv',motor.run,E/(name+'.csv'),tuned=name=='tuning')

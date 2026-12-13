@@ -26,6 +26,12 @@ struct Window {
 };
 Window cycle_stats[2];
 bool capture=false;
+#ifdef FIRST_CYCLES
+// Index 0 starts immediately after the first sample strobe that accepts
+// this setpoint. The prior command still influences the first PWM cycle.
+Window early[2][40];
+int period=-1;
+#endif
 #endif
 void tick(){
   m.clk=0;m.eval();m.clk=1;m.eval();
@@ -60,6 +66,9 @@ void tick(){
     }
 #ifdef INTERSAMPLE
     if(capture)cycle_stats[i].observe(i);
+#ifdef FIRST_CYCLES
+    if(period>=0 && period<40)early[i][period].observe(i);
+#endif
 #endif
     assert(std::abs(phase[i][0]+phase[i][1]+phase[i][2])<1e-8);
   }
@@ -140,6 +149,10 @@ int main(int argc,char **argv){
     for(int j=0;j<stop;j++){
 #ifdef INTERSAMPLE
       capture=j>=skip;
+#ifdef FIRST_CYCLES
+      if(!j)for(auto &axis:early)for(auto &w:axis)w=Window{};
+      period=j-1;
+#endif
 #endif
       // Submit the next set 24 clocks ahead of the sample epoch.
       for(int k=0;k<1776;k++)tick();
@@ -169,6 +182,18 @@ int main(int argc,char **argv){
       const auto &w=cycle_stats[a];
       assert(w.count==1800u*samples && w.maximum>=peak[a]);
       std::cout<<","<<w.sum/w.count<<","<<std::sqrt(w.squares/w.count)<<","<<w.maximum<<","<<w.phase_peak;
+#endif
+#ifdef FIRST_CYCLES
+      double peak_early=0, largest_mean=0, first=.0, second=.0;
+      unsigned peak_cycle=0;
+      for(unsigned k=0;k<40;k++){
+        auto &u=early[a][k];
+        assert(u.count==1800);
+        if(u.maximum>peak_early){peak_cycle=k+1;peak_early=u.maximum;}
+        largest_mean=std::max(largest_mean,std::abs(u.sum/u.count));
+        (k<20?first:second)+=u.sum/u.count/20;
+      }
+      std::cout<<","<<peak_early<<","<<peak_cycle<<","<<largest_mean<<","<<first<<","<<second;
 #endif
       std::cout<<"\n";
     }
