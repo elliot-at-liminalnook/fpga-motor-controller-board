@@ -109,3 +109,12 @@ cmp board/rev-b/out/gate.csv revb/evidence/gate-corners.csv
 ```
 
 The comparison lists missing runs and disagreements separately. Review all 72 groups. Results apply only to these modeled pulses.
+
+## Motor sensitivity
+
+```sh
+bash revb/hardware.sh motor
+python3 -B revb/motor.py board/rev-b/out/logic/motor.csv > board/rev-b/out/motor-summary.csv
+```
+
+This exploratory test changes bus voltage and winding inductance independently with fixed winding resistance and controller tuning. It makes no claim that a real motor changes only its inductance. Compare the 48 V nominal subset against the heavy intersample evidence before using other points. Each setting includes 192 nonzero commands and 96 release cases. The repeated default route after the recorder change should be compared to [recorder timing](evidence/recorder-clear-timing.json).

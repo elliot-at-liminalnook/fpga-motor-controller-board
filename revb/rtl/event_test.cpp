@@ -27,9 +27,14 @@ int main(){
    }
  }
  s.inhibited=s.clear=1;cycle();assert(s.frozen);s.cause=s.inhibited=0;cycle();assert(s.frozen);
- s.inhibited=1;cycle();assert(!s.frozen && !s.count && !s.gaps && !s.first_code);
+ // A clear held through a fault or through entry to inhibition must not erase evidence.
+ s.inhibited=1;cycle();assert(s.frozen && s.first_code==3);
+ s.clear=0;cycle();s.clear=1;cycle();assert(!s.frozen && !s.count && !s.gaps && !s.first_code);
  s.clear=0;s.cause=1;
- for(int i=0;i<50;i++)sample(i);
+ sample(0);s.cause=0;cycle();s.clear=1;cycle();
+ assert(s.first_code==1 && s.count==1); // no erase during post-trigger capture
+ s.clear=0;
+ for(int i=1;i<50;i++)sample(i);
  assert(s.frozen && s.count==50 && !s.oldest);s.address=80*16;cycle();assert(!s.word);
  s.rst=1;cycle();s.rst=0;s.cause=0;s.tick=1;cycle();cycle();assert(s.gaps==1);
  std::cout<<"PASS event history 3200 words, first fault, wrap, early trigger, clear, gap\n";

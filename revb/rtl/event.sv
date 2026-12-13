@@ -19,10 +19,16 @@ module event_store(
  wire latched=|first_code;
  assign frozen=closing && remaining==0;
  wire ready=remaining==0;
+ // Authorize one rising clear only after an inhibited, fault-free low.
+ // Finish capturing post-trigger history before accepting an erase.
+ reg clear_low;
+ wire erasable=inhibited && !hit && ready && (!latched || frozen);
+ wire erase=clear && clear_low && erasable;
+ always @(posedge clk) clear_low<=!rst && !clear && erasable;
  wire [11:0] wa={slot,4'd0}+(5'd16-remaining);
  always @(posedge clk) begin
    if (rst) stamp<=0; else stamp<=stamp+1'b1;
-   if (rst || (clear && inhibited && !hit && ready)) begin
+   if (rst || erase) begin
      count<=0; oldest<=0; first_code<=0; first_time<=0;
      gaps<=0; remaining<=0; closing<=0; slot<=0; post<=0;
    end else begin
@@ -62,7 +68,7 @@ module event_store(
  end endgenerate
  always @(posedge clk)begin
    bank<=address[11:10];
-   valid<=!rst && !clear && frozen && address[11:4]<count;
+   valid<=!rst && !erase && frozen && address[11:4]<count;
  end
  always @* word=valid ? rd[bank]:16'd0;
 endmodule

@@ -100,6 +100,11 @@ int main(int argc,char **argv){
 #if defined(REVB_STUDY) || defined(RTL_CHECK)
   if(argc==6)ind*=std::atof(argv[5]);
 #endif
+#ifdef MOTOR_SENSITIVITY
+  assert(heavy && argc==6 && std::getenv("REVB_TEST_BUS"));
+  bus=std::atof(std::getenv("REVB_TEST_BUS"));
+  assert(bus>=24 && bus<=50.4);
+#endif
   alpha=-std::expm1(-res/ind/36e6);
   m.lease_ok=m.feedback_ok=3;m.rst=1;tick();tick();m.rst=0;tick();
   m.permit=1;for(int j=0;j<30;j++)tick();
@@ -141,6 +146,9 @@ int main(int argc,char **argv){
       double mean=sum[a]/samples;
       double sd=std::sqrt(std::max(0.,ss[a]/samples-mean*mean));
 #if defined(REVB_STUDY) || defined(RTL_CHECK)
+#ifdef MOTOR_SENSITIVITY
+      std::cout<<bus<<",";
+#endif
       if(argc==6)std::cout<<argv[5]<<",";
       std::cout<<argv[3]<<","<<argv[4]<<",";
 #endif

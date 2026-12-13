@@ -87,3 +87,9 @@ The [expanded trials](evidence/gate-corners.csv) hold the supply at 60.3 V and c
 | 22 Ω | 79.20 | 1.99 | 2.42 | 515 | 41.6 |
 
 The 10 Ω trial cuts worst channel energy by about 41% compared with 22 Ω at a cost of 7.1 V higher peak switch stress. Prefer 10 Ω as the next loss candidate and retain 22 Ω as the voltage comparison. The clamp return still matters with either. No idle channel conduction appeared with this nominal threshold model. That cannot exclude temperature-dependent false turn-on. A full repetitive thermal estimate needs actual dwell, diode losses, recovery, fault shutdown and switching rate.
+
+## Preserve the first fault
+
+A [recorder regression](rtl/event_test.cpp) reproduced silent loss of the first fault when clear stayed high as the drive became inhibited. [Event memory](rtl/event.sv) now requires a fresh rising clear after an inhibited, fault-free low with the writer idle. A triggered record must finish its post-trigger history first. Invalid clear no longer hides the read port. Reset still destroys volatile history, and this cannot preserve records across total power loss.
+
+The event test and both pair benches passed. The [revised seed 2 fixture](evidence/recorder-clear-timing.json) yielded 11 calibration segments per variant and maximum multiplier delays of 8.008 ns P and 7.548 ns H. Each retained eight dedicated routing warnings. The external timing and hardware holds above still apply.
