@@ -49,6 +49,21 @@ def run():
     check({(int(x['gate']),int(x['amps']),float(x['nF'])) for x in trial
            if x['status']=='missing'}==snubber.RETRY,'retry identity')
     check(sum(x['status']=='consistent' for x in trial)==20,'relative comparison')
+    for name,failures in [('cathode3',5),('cathode9',10),('anode5',11),('hint',0)]:
+        cases=rows(name+'.csv')
+        for x in cases:
+            group=(int(x['gate']),int(x['amps']),float(x['nF']))
+            selected=group in snubber.RETRY and (name!='hint' or group[1]==-30)
+            check(selected==(x['error']!='not_selected'),'recovery selection')
+        check(sum(x['error'] not in ('','not_selected') for x in cases)==failures,
+              'recovery trials')
+        relative.append(name)
+    for file,inputs,count in [('relative-all.csv',relative[:-1],21),('relative-final.csv',relative,24)]:
+        compare(file,snubber.compare,*(E/f'{f}.csv' for f in inputs),relative=True)
+        groups=rows(file)
+        check(sum(x['status']=='consistent' for x in groups)==count,'snubber coverage')
+    check(all((float(x['peak_V'])>=150)==(x['nF']=='0' and
+              (x['gate']=='10' or abs(int(x['amps']))==60)) for x in groups),'drain screening')
     compare("diode-summary.csv",diode_bridge.compare,E/'diode.csv')
     check(sum(bool(x['error']) for x in rows('diode.csv'))==41,'bridge failures')
     for tau,complete,high in [('0',32,0),('30',17,2),('48',14,10)]:
