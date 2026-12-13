@@ -32,6 +32,9 @@ def clocks(c):
     t('.MCLK',[(32.115,7.35),(24.85,7.35),(13.15,19.05),(13.15,END)],.17,BOT)
     t('.SD',['SD:2',(37.025,4.35)],.17)
     c.via('.SD',37.025,4.35)
+    # Short return between the two ground planes at each signal transition.
+    c.via(G,33.015,7.35,.5,.22)
+    c.via(G,37.925,4.35,.5,.22)
     t('.SD',[(37.025,4.35),(24.05,4.35),(10.45,17.95),(10.45,END)],.17,BOT)
 
 

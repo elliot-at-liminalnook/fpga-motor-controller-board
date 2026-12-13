@@ -411,7 +411,7 @@ def sensors(b):
     logic_copper.clock(Cell(b,'CLK'))
 
 
-STAGES=('place','bridge','leg','legs','power','network','sensors','controls')
+STAGES=('place','bridge','leg','legs','power','network','sensors','controls','routed')
 
 
 def populate(b,stage,partial=False):
@@ -429,6 +429,9 @@ def populate(b,stage,partial=False):
     if stage in STAGES[7:]:
         import logic_copper
         logic_copper.controls(b,6)
+    if stage in STAGES[8:]:
+        import backbone
+        backbone.join(b)
     return cells
 
 
@@ -456,5 +459,8 @@ if __name__=='__main__':
         assert not args.leg
     path=b.output(CAD if args.retain else OUT/('leg' if args.leg else 'board'),final=args.retain)
     expected=track_assignments(b.pcb)
-    drc(path,parity=args.retain,refill=args.fill,save=args.fill)
+    report=drc(path,parity=args.retain,refill=args.fill,save=args.fill)
     check_track_assignments(expected,k.LoadBoard(str(path)))
+    if args.stage in STAGES[8:]:
+        assert args.fill
+        assert not any(report.get(key) for key in ('violations','schematic_parity','unconnected_items'))

@@ -22,17 +22,17 @@ for key,mpn,val in [
         ('100n','CC0603KRX7R9BB104','100n 50V'),
         ('470n','CC0603KRX7R7BB474','470n 16V'),
         ('1u','CC0603KRX7R8BB105','1u 25V'),
-        ('2u2','CC0805KRX7R8BB225','2u2 25V'),
+        ('2u2','CC0805KKX7R8BB225','2u2 25V'),
         ('4u7','CC0805KKX7R6BB475','4u7 10V'),
         ('10u','CC0805KKX7R7BB106','10u 16V'),
         ('22u','CC1210KKX7R8BB226','22u 25V'),
         ('BUS2','CC1210KKX7R0BB225','2u2 100V')]:
-    CAPS[key] = (mpn[2:6],val,'Yageo',mpn,'Design selection, Yageo CC. Confirm effective C and ordering code')
+    CAPS[key] = (mpn[2:6],val,'Yageo',mpn,'Yageo part sheet p1. Effective capacitance depends on applied voltage')
 CAPS.update({
     'BUS':('1210','1u5 100V','KEMET','C1210J155K1RACAUTO','KEMET C1012 open mode and C1210J155K1RACAUTO p1'),
     'BUS100n':('0805','100n 100V','KEMET','C0805J104K1RACAUTO','KEMET C1012 open mode and C0805J104K1RACAUTO p1'),
-    'SNUB':('1206','2n2 250V C0G','KEMET','C1206C222JAGACTU','No reference, design decision. Check pulse/dVdt'),
-    'SHIELD':('1206','1n 2kV','KEMET','C1206C102KGRACTU','Design decision. Check impulse withstand and leakage, no safety isolation'),
+    'SNUB':('1206','2n2 250V C0G','KEMET','C1206C222JAGACTU','KEMET C1206C222JAGACTU p1. Check pulse/dVdt'),
+    'SHIELD':('1206','1n 2kV','KEMET','C1206C102KGRACTU','KEMET C1206C102KGRACTU p1. Check impulse withstand, no safety isolation'),
 })
 
 DW16 = 'channel:TI_DW0016B_SOIC-16W_7.5x10.3mm_P1.27mm'

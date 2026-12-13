@@ -44,7 +44,11 @@ def extract(path):
 
 def register():
     header = '\n## TI downloads\n'
-    entries = [DOC.read_text().split(header)[0].rstrip() + '\n'+header,
+    source=DOC.read_text()
+    # Later notes after the generated table belong to the reader.
+    before,sep,body=source.partition(header)
+    after=body.partition('\n## ')
+    entries = [before.rstrip() + '\n'+header,
                'These are reference documents only. The register includes candidates examined and rejected. '
                'See the generated connection log for actual usage. Downloads on 2026-12-13 from TI over HTTPS. '
                'Hashes identify the local copies. They are not maker signatures.\n',
@@ -53,7 +57,7 @@ def register():
         if not p.read_bytes().startswith(b'%PDF-'):
             raise ValueError(p)
         entries.append(f'| [{p.stem}]({TI}{p.name}) | {sha256(p.read_bytes()).hexdigest()} |')
-    DOC.write_text('\n'.join(entries)+'\n')
+    DOC.write_text('\n'.join(entries)+'\n'+after[1]+after[2])
 
 
 if __name__ == '__main__':

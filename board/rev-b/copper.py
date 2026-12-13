@@ -14,16 +14,21 @@ def with_cable_gap(x0,y0,x1,y1):
             (276.45,166.65),(x1,166.65),(x1,y1),(x0,y1)]
 
 
+# Keep the post-fill waist clear of KiCad's 0.15 mm connection floor,
+# including the fine notches left between nearly tangent via clearances.
+PLANE_WEB=.28
+
+
 def main_planes(b,partial):
     ground=rect(0,0,b.w,b.h) if partial else with_cable_gap(0,0,b.w,b.h)
-    b.zone(G,[G1,G4],ground,priority=1,clearance=.2)
+    b.zone(G,[G1,G4],ground,priority=1,clearance=.2,minimum=PLANE_WEB)
     if partial:
         b.zone(P,P2,rect(0,0,b.w,71.85),priority=1,clearance=.42)
-        b.zone(V,P2,rect(0,72.5,b.w,b.h),priority=1,clearance=.2)
+        b.zone(V,P2,rect(0,72.5,b.w,b.h),priority=1,clearance=.2,minimum=PLANE_WEB)
     else:
         b.zone(P,P2,[(0,0),(b.w,0),(b.w,71.85),(54,71.85),(54,b.h-71.85),
                      (b.w,b.h-71.85),(b.w,b.h),(0,b.h)],priority=1,clearance=.42)
-        b.zone(V,P2,with_cable_gap(55,72.5,b.w,b.h-72.5),priority=1,clearance=.20)
+        b.zone(V,P2,with_cable_gap(55,72.5,b.w,b.h-72.5),priority=1,clearance=.20,minimum=PLANE_WEB)
     # One unbroken polygon per row. KiCad reports an intersection where
     # separate same-priority zones share even a single boundary segment.
     repeats=1 if partial else 3

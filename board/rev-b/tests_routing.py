@@ -92,6 +92,22 @@ class Copper(unittest.TestCase):
         self.assertGreaterEqual(v['clearance'],3)
         self.assertGreaterEqual(v['solder_mask_bridge'],3)
 
+    def test_clock_return(self):
+        from leg_routes import critical,apply
+        from layout import xy,k
+        import math
+        b=Layout(W_LEG,H_LEG)
+        c=Cell(b,'AU')
+        position(c)
+        critical(c)
+        apply(c)
+        vias=[(v.GetNetname(),xy(v.GetPosition())) for v in b.pcb.GetTracks()
+              if isinstance(v,k.PCB_VIA)]
+        for n,p in vias:
+            if n in ('AU_SD','AU_MCLK'):
+                d=min(math.dist(p,q) for m,q in vias if m=='GND')
+                self.assertLessEqual(d,1.,(n,p,d))
+
 
 if __name__=='__main__':
     unittest.main()

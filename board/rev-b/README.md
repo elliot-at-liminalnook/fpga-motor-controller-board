@@ -191,3 +191,50 @@ python3 -B control_trial.py 6
 python3 -B layout.py --stage controls --fill
 ~~~
 
+
+## Two ordering changes keep the nominal circuit values
+
+The six link damping resistors need 330 mΩ. The original series ends at 50 mΩ. Each bridge now uses two larger lands for the [WEL1206](datasheet-log.md#passive-selections-for-the-routed-board). The updated ordering code for 14 local 2.2 µF capacitors has a matching maker sheet. Neither update changes the switching model's nominal values.
+
+[Passive checks](passive_check.py) read the printed values, case and tolerance from each Yageo and KEMET sheet. They check capacitor voltage and dielectric and compare resistor power, working voltage and precision temperature coefficient against selection floors. A planted test swaps 2.2 nF for 2.2 µF, changes case, voltage, dielectric or tolerance and checks that all five substitutions fail. Dynamic and installed limits require separate evidence.
+
+~~~sh
+python3 -B tests_parts.py
+python3 -B part_sources.py
+python3 -B passive_check.py
+~~~
+
+Use the PDFs in the [register](passives.md) when reproducing the readback. The retrieval command uses local copies first. It contacts the manufacturer only for missing documents. A change of document needs fresh review before accepting an updated hash.
+
+
+## Both motors now connect to the control section
+
+**The first routed board passes the electrical and layout checks.** KiCad 10.0.9 reported no missing connections, design rule violations or schematic differences for 1,091 electrical parts and 20 mechanical holes. The [additional solder check](solder.py) found no via hole within 0.15 mm of a surface pad opening. These results apply to the six-layer board with 35 µm copper. They do not establish current capacity, protection response, off-board support or assembly yield.
+
+Rebuild the [full schematic](#full-schematic) first. Then run the following commands in this directory. Use the retained board for all subsequent field checks and manufacturing exports.
+
+~~~sh
+python3 -B tests_grid.py
+python3 -B layout.py --stage routed --fill --retain
+python3 -B solder.py physical
+python3 -B signal_audit.py physical --step .05
+python3 -B clock_audit.py physical --step .05
+python3 -B route_review.py routes/centre.json
+~~~
+
+The generator lays the six power sections, power bay, communications and control circuits. The [battery voltage and current pair](backbone.py) crosses the board inside, away from the phase switches. The [199 remaining signals](routes/centre.json) connect 400 pairs. All track assignments survive KiCad reload and refill. Editing the board by hand will not update those source files.
+
+### The route with the fewest vias hurt a critical clock
+
+I reserved the twelve 18 MHz sensor lines before routing the other 187 signals. A via is a plated hole that connects copper layers. Too many layer changes complicate the electrical return and add drill cost. The comparison counts only new signal vias in the central section.
+
+| Search | New vias | Copper length | Decision |
+|---|---:|---:|---|
+| First complete search | 1,182 | 15.68 m | Reject. Five duplicate drills, eight narrow plane connections and nine solder conflicts. |
+| Increased penalty for vias | 915 | 16.25 m | Reject before full board checks. Fourteen layer changes on one sensor clock alone. |
+| Twelve sensor lines first, then local edits | 1,066 | 16.06 m | Retain. Ten vias on all twelve lines combined. Add 31 separate ground connections in the middle and two per phase. |
+
+The [search](centre.py) used the existing CPU router, a 0.1 mm grid and the [central clearance map](route_grid.py). The map now uses the complete board for drills and solder openings even when the endpoint finder inspects one signal at a time. [Regression cases](tests_grid.py) reproduce a crowded corner, duplicate holes, a narrow plane connection, a loose branch and a collision with a connector tab. I increased the minimum fill width of the large ground and logic pours from 0.20 to 0.28 mm. The fabrication floor remains 0.15 mm. The [final edits](finish_routes.py) move the two switching commands away from the long data trace and leave room for an unbroken ground strip at the module.
+
+The [return inspection](clock_audit.py) samples each centreline and both edges against the *filled* ground planes. It excludes a radius of 0.65 mm around each signal's own transition and checks the distance to the nearest ground connection separately. At a 0.05 mm sampling interval all 119,679 checked points on the twelve sensor lines had ground beneath them. The Ethernet lines also passed at all 41,700 checked points. The greatest distance from a sensor via to ground dropped from 13.27 to 3.36 mm. The slower diagnostic and encoder clock routes still cross short openings. Use the exported tables to inspect these paths. Sampling cannot rule out every narrower gap or prove timing through the module.
+

@@ -26,7 +26,8 @@ def phase(b):
         b.cap('DC'+str(k),'BUS',P,G)
     bulk(b,'BK')
     bulk(b,'BK2')
-    b.r('RDC','0R33',P,l('DAMP'),'1206',custom=('Vishay','WSLP1206R3300FEA','Pulse selection pending'))
+    b.add('RDC','R','0R33','Thin Film Technology','D1WEL1206MR330F-T5','bh:TFT_WEL1206',
+          'TFT-DMS-530-1 pp2-3,6. Short side, 1 W. Pulse train unresolved','1a 2a',[P,l('DAMP')])
     b.cap('CDC','BUS100n',l('DAMP'),G)
     ntc(b,'TEMP',l('TEMP'))
     b.page('drive',f'{b.name}  /  Switch drivers',

@@ -2,7 +2,7 @@
 from design import P,G,V,A,F,OUT
 from supply import S
 from layout import TOP,P2,MID,BOT,rect,Cell
-from copper import fields
+from copper import fields,PLANE_WEB
 
 
 def exit_pin(c,p,x,y,width=.32,through=.55,drill=.25,steps=()):
@@ -296,7 +296,7 @@ def distribution(b):
                   (55.85,156.06),(47.75,156.06),(47.75,154.30),
                   (52.45,154.3),(55.85,150.9)],5,.22)
     b.zone(F,MID,[(72,145),(159,145),(168,136),(168,76.65),(267,76.65),
-                  (267,165.35),(72,165.35)],5,.22)
+                  (267,165.35),(72,165.35)],5,.22,minimum=PLANE_WEB)
     # Output row to the west brake and to the lower brake. The bottom
     # routing plane is adjacent to unbroken GND along both sides of entry.
     b.zone(S,BOT,rect(47.95,67.35,55.82,69.1),5,.22)

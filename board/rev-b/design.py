@@ -158,7 +158,7 @@ class Block:
         return self.add(tag,'U',value or mpn,maker,mpn,land,source,pins,nets)
 
     def r(self,tag,value,a,b,size='0603',prec=False,dnp=False,custom=None):
-        """Yageo series ordering codes are procurement candidates until independent BOM review."""
+        """Generated series codes require a match to the maker sheet in passive_check."""
         if custom:
             mk,pn,note = custom
         elif prec:
@@ -166,7 +166,7 @@ class Block:
         else:
             mk,pn,note = 'Yageo',f'RC{size}FR-07{value}L','RC 1%'
         return self.add(tag,'R',value,mk,pn,f'Resistor_SMD:R_{size}_{METRIC[size]}Metric',
-                        'No reference, design decision. '+note,'1a 2a',[a,b],dnp)
+                        (note if custom else 'Yageo part sheet p1. '+note),'1a 2a',[a,b],dnp)
 
     def cap(self,tag,spec,a,b,dnp=False):
         from catalog import CAPS

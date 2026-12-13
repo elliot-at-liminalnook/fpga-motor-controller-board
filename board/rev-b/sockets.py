@@ -49,7 +49,8 @@ def north(c):
         p='J2:'+str(n)
         x,y=c.pin('J2',n)
         direction=-1 if i%2==0 else 1
-        xx=round(x+.3*(i//2-3.5),3)
+        # Leave a continuous In4 copper web for AV_SD through this row.
+        xx=round(x+.3*(i//2-3.5)-(.20 if n==10 else 0.),3)
         yy=y+direction*.59
         steps=[(x,yy),(xx,yy+direction*abs(xx-x))]
         exit_pin(c,p,xx,-7.17 if direction<0 else -3.71,.16,.5,.22,steps)

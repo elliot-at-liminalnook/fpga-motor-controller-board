@@ -53,6 +53,51 @@ class ControlTrials(unittest.TestCase):
         v=findings(b,'supervisor-input')
         self.assertEqual((v['shorting_items'],v['hole_clearance']),(1,1))
 
+    def test_battery_sense(self):
+        c=Cell(Layout(),'LIMIT',50,96)
+        c.part('IF',7.1,23.7,180)
+        exit_pin(c,'IF:2',6.325,24.76,.26,.5,.22)
+        c.l.track('BR_V',[(54.32,120.02),(59.72,120.02)],.21)
+        c.l.via(G,166.525,118.99,.5,.22)
+        c.l.track('BR_V',[(110.87,118.49),(205.56,118.49)],.21,MID)
+        c.l.place('IN.TV',54.32,120.02)
+        v=findings(c.l,'battery-sense')
+        self.assertEqual((v['solder_mask_bridge'],v['tracks_crossing'],v['clearance']),(2,1,1))
+
+    def test_reloaded_rules(self):
+        from layout import k,drc
+        import project,json
+        b=Layout(55,45)
+        b.zone(G,TOP,rect(6,6,44,40))
+        for x in (12,38):
+            b.via(G,x,25)
+        fp=b.land('X1','test','TestPoint:TestPoint_Pad_D1.0mm',24,20,0)
+        fp.FindPadByNumber('1').SetNet(b.net(G))
+        base=b.output(OUT/'proof-initial')
+        drc(base,refill=True,save=True,show=0)
+        copy=OUT/'proof-reload'
+        copy.mkdir(exist_ok=True)
+        target=copy/base.name
+        import shutil,lands
+        lands.write(b.c,copy)
+        parent=OUT/'proof-bare'
+        parent.mkdir(exist_ok=True)
+        shutil.copyfile(base,parent/base.name)
+        fresh=k.LoadBoard(str(parent/base.name))
+        b.pcb=fresh
+        if not fresh.FindNet('BR_I'):
+            fresh.Add(k.NETINFO_ITEM(fresh,'BR_I'))
+        b.track('BR_I',[(14,15),(29,15)],.16)
+        project.save(copy)
+        k.SaveBoard(str(target),fresh)
+        r=drc(target,show=0)
+        seen={v['type'] for v in r['violations']}
+        self.assertIn('clearance',seen)
+        self.assertIn('track_width',seen)
+        project.save(copy)
+        r=drc(target,refill=True,save=True,show=0)
+        self.assertEqual({v['type'] for v in r['violations']},{'via_dangling','track_dangling'})
+
 
 if __name__=='__main__':
     unittest.main()
