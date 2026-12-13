@@ -1,5 +1,7 @@
 """Independent offline decoder. No dependency on target structs or CRC library."""
 def decode(frame):
+    if type(frame) not in (bytes,bytearray) or len(frame)!=64:raise ValueError('frame')
+    frame=bytes(frame)
     def read(off,n,signed=False):
         return int.from_bytes(frame[off:off+n],'little',signed=signed)
     if len(frame)!=64 or frame[0]!=1 or frame[1] not in (1,2) or not 0<frame[2]<255:

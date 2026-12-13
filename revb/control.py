@@ -33,9 +33,16 @@ def delta(a,b,n=32):
     return (a-b+h)%(2*h)-h
 
 def packet(kind,node,seq,session,when,slots):
+    if (not valid_time(when) or type(kind) is not int or kind not in (1,2)
+        or type(node) is not int or not 1<=node<=254
+        or type(seq) is not int or not 0<=seq<65536
+        or type(session) is not int or not 0<session<65536
+        or type(slots) not in (list,tuple) or len(slots)!=2):
+        raise ValueError('header')
+    slots=tuple(slots)
     fmt={1:SLOT,2:STATE}[kind]
     mask=sum(1<<i for i,x in enumerate(slots) if x is not None)
-    if len(slots)!=2 or not 1<=node<=254 or not session or not mask:
+    if len(slots)!=2 or not mask:
         raise ValueError("header")
     h=HEADER.pack(1,kind,node,mask,seq,session,when&0xffffffff)
     body=b''.join(fmt.pack(*x) if x is not None else bytes(24) for x in slots)
@@ -245,7 +252,10 @@ class _Schedule:
 
     def receive(self,b,now):
         if not self.poll(now):return False
-        if not isinstance(b,(bytes,bytearray)) or len(b)!=64 or crc32(b[:12]+b[16:])!=int.from_bytes(b[12:16],'little'):return False
+        # Own the bytes from CRC through the final slot read.
+        if type(b) not in (bytes,bytearray) or len(b)!=64:return False
+        b=bytes(b)
+        if len(b)!=64 or crc32(b[:12]+b[16:])!=int.from_bytes(b[12:16],'little'):return False
         version,kind,node,mask,seq,session,t=HEADER.unpack_from(b)
         when=now+delta(t,now)
         if ((version,kind,node)!=(1,1,self.node) or not 0<mask<4 or not self.session

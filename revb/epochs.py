@@ -25,14 +25,19 @@ def group(nodes,packets,receipt,confidence,t):
     # Consume the timestamp before validating the other fields. Never let
     # the first invalid clock short-circuit polling the remaining members.
     if type(nodes) not in (tuple,list) or not nodes:return False
+    nodes=tuple(nodes)
     members=[n for n in nodes if isinstance(n,_Schedule)]
     clocks=[n.poll(t) for n in members]
+    # Own every frame before comparing execution times or dispatching any.
+    if type(packets) in (tuple,list):
+        packets=tuple(bytes(b) if type(b) in (bytes,bytearray) and len(b)==64 else None
+                      for b in packets)
     if (len(members)!=len(nodes) or not all(clocks)
         or any(type(x) not in (tuple,list) for x in (packets,receipt,confidence))
         or not len(nodes)==len(packets)==len(receipt)==len(confidence)
         or any(type(n.node) is not int or not 1<=n.node<=254 for n in nodes)
         or len({n.node for n in nodes})!=len(nodes)
-        or any(not isinstance(b,(bytes,bytearray)) or len(b)!=64 for b in packets) or len({bytes(b[8:12]) for b in packets})!=1
+        or any(b is None or len(b)!=64 for b in packets) or len({b[8:12] for b in packets})!=1
         or not all(r is True for r in receipt)
         or not all(valid_sample(u) and 0<=u<=2.5 for u in confidence)):
         for n in members:n.trip()
@@ -44,6 +49,18 @@ def group(nodes,packets,receipt,confidence,t):
     return True
 
 def barrier_time():
+    # Reuse both the original RX buffer and its slot during the first send.
+    nodes=[ready(),ready()]
+    nodes[1].node=8
+    frames=[bytearray(packet(1,n.node,1,9,500,[A,B])) for n in nodes]
+    original=nodes[0].receive
+    def reuse(b,t):
+        frames[1][:]=packet(1,8,2,9,1000,[A,B])
+        frames[1]=packet(1,8,3,9,1500,[A,B])
+        return original(b,t)
+    nodes[0].receive=reuse
+    check(group(nodes,frames,[True,True],[0,0],0)
+          and all(n.axes[0].queue[0].time==500 and n.seq==1 for n in nodes),'group snapshot')
     for fault in ('missing','unknown','rollback','stale'):
         nodes=[ready(),ready()]
         nodes[1].node=8

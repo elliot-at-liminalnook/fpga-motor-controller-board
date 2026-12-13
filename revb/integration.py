@@ -34,6 +34,20 @@ def reject(fn):
     raise AssertionError('invalid accepted')
 
 def invalid_inputs():
+    class Reused(bytearray):
+        def __getitem__(self,key):
+            value=super().__getitem__(key)
+            if key==slice(12,16):self[24:28]=bytes(4)
+            return value
+    for t in (-1,True,1<<64):
+        reject(lambda:packet(1,7,1,9,t,[A,B]))
+    n=ready()
+    raw=bytearray(packet(1,7,1,9,500,[A,B]))
+    check(not n.receive(Reused(raw),0) and not n.axes[0].queue,'mutable subclass')
+    reject(lambda:decode(Reused(raw)))
+    check(n.receive(raw,1) and decode(raw)[-1]==[A,B],'ordinary receive buffer')
+    raw[:]=bytes(64)
+    check(n.axes[0].queue[0].values==A,'slot ownership')
     cmd=packet(1,7,1,9,500,[A,B])
     for bad in (float('nan'),float('inf'),False,-1,1<<64,0.5,None):
         n=ready()
