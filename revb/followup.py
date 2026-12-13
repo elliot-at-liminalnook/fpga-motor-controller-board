@@ -79,6 +79,15 @@ def run():
             base,=[r for r in groups if r['gate']==x['gate'] and r['amps']==x['amps']
                    and r['nF']=='2.2']
             check(abs(float(base['peak_V'])-float(x['peak_V']))<.2,'nominal overlap')
+    compare('tap-summary.csv',idle.compare,E/'tap-anode.csv',E/'tap-cathode.csv',mode='tap')
+    for x in rows('tap-summary.csv'):
+        status=('disagreement' if x['common_nH']=='1.5' else
+                'missing' if (x['gate'],x['amps'],x['common_nH'])==('15','-60','0.5')
+                else 'consistent')
+        check(x['status']==status,'shared source sensitivity')
+        if status=='consistent':
+            check(float(x['idle_A'])>10,'unintended channel current')
+        if status=='disagreement':check(float(x['di'])>.2,'tap disagreement')
     compare("diode-summary.csv",diode_bridge.compare,E/'diode.csv')
     check(sum(bool(x['error']) for x in rows('diode.csv'))==41,'bridge failures')
     for tau,complete,high in [('0',32,0),('30',17,2),('48',14,10)]:

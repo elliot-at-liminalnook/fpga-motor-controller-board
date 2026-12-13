@@ -11,12 +11,12 @@
 <header><div><div class="tag">Robotics &nbsp; / &nbsp; Revision B &nbsp; / &nbsp; Owner review</div>
 <h1>One control interface.<br>Two ranges of effort.</h1>
 <p>A small drive for fine contact and a heavy drive for loaded motion. Both speak the same language, run local loops and record what happened.</p>
-<nav><a href="../../revb/RESULT.md">Engineering results</a><a href="../../revb/RECOVERY.md">Power and protection</a><a href="GUIDE.md">Terms explained</a><a href="#grip">Grip precision</a><a href="#scale">Robot scale</a><a href="#heat">Heat</a><a href="#review">Decisions</a></nav></div></header>
+<nav><a href="../../revb/RESULT.md">Engineering results</a><a href="../../revb/RECOVERY.md">Power and protection</a><a href="../../revb/STORAGE.md">Switching risk</a><a href="../../revb/SHARED.md">Shared battery</a><a href="GUIDE.md">Terms explained</a><a href="#grip">Grip precision</a><a href="#scale">Robot scale</a><a href="#heat">Heat</a><a href="#review">Decisions</a></nav></div></header>
 <main><section><div class="tag">Proposed family · two motors per node</div>
 <div class="cards"><article class="precision"><small>Precision · P</small><strong>±8 A sensing</strong><p>Hands and small mechanisms. Study 2 A steady and 5 A burst. Use direct contact sensing when force matters.</p></article>
 <article class="heavy"><small>Heavy · H</small><strong>±80 A sensing</strong><p>Legs, wheels and arms. Target 30 A continuous and 60 A peak per motor. Duration and cooling remain open.</p></article>
 <article class="wait"><small>Hold for evidence · G</small><strong>±40 A sensing</strong><p>Consider a middle board only if arm tests expose a real gap or recurring cost savings justify a third design.</p></article></div>
-<div class="note">Planning estimates only. Sensing span is not a current rating. No Revision B hardware has been built. Revision A remains on hold.</div></section>
+<div class="note">Both revisions remain on hold. The simulations exposed voltage spikes even at ordinary loads. Added damping helped in one layout model. Sensor span alone cannot establish a current rating. No Revision B hardware has been built.</div></section>
 <section id="grip"><div class="tag">01 · Torque precision</div><h2>What would a finger need to feel?</h2>
 <p>Change the finger geometry or desired force step. The model assumes 70% transmission efficiency and a single perpendicular contact. It allocates one fifth of the requested change to current error.</p>
 <div class="panel">
@@ -47,7 +47,20 @@
 <section id="heat"><div class="tag">04 · Heavy drive</div><h2>How quickly does heat rise with current?</h2><div class="panel">
 <label>Current per motor <output id="ampsV"></output><input id="amps" type="range" min="5" max="100" step="5" value="30"></label>
 <div class="cards"><div>Both bridges and shunts<output class="metric" id="board"></output></div><div>Both motor windings<output class="metric" id="winding"></output></div><div>Relative to 30 A<output class="metric" id="ratio"></output></div></div>
-<p class="note">Illustrative conduction losses. Switching, copper spreading, cable and cooler losses are additional. Values beyond 60 A are stress studies. <a href="POWER.md">See assumptions</a>.</p></div></section>
+<p class="note">Illustrative conduction losses. Switching, copper spreading, cable and cooler losses are additional. Values beyond 60 A are stress studies. <a href="POWER.md">See assumptions</a>.</p></div>
+<h2>Can both motors sustain 30 A?</h2>
+<div class="panel"><p>This separate example fixes both motors at 30 A with 45 °C surroundings. Slowing the switches can reduce voltage spikes but adds heat. Try changing the cooling path.</p>
+<div class="controls">
+<label>Gate resistor<select id="drive"><option value="10">10 Ω · faster</option><option value="15">15 Ω · slower</option></select></label>
+<label>Cooling path<select id="sink"><option value="2">Frame · 2 K/W</option><option value="1">Heat sink · 1 K/W</option><option value="5">Degraded · 5 K/W</option></select></label>
+<label>Transistor resistance<select id="hot"><option value="1.4">Elevated · 1.4×</option><option value="1">Nominal · 1×</option></select></label>
+</div>
+<div class="cards">
+<div>Estimated hot transistor<output class="metric" id="junction"></output></div>
+<div>Cooling needed at 110 °C<output class="metric" id="required"></output></div>
+<div>Highest spike across 30 and 60 A trials<output class="metric" id="spike"></output></div></div>
+<p id="margin" aria-live="polite"></p>
+<p class="note">Lower K/W means better cooling. The 110 °C comparison point is provisional. Voltage uses a separate 50.4 V simulation with 2.2 nF damping per switch and a short shared return. It does not change with the cooling controls. Neither test qualifies a board. <a href="../../revb/STORAGE.md">Review assumptions and failed trials</a>.</p></div></section>
 <section id="review"><div class="tag">05 · Review gate</div><h2>What to decide now</h2><ol>
 <li>Keep two ranges and <a href="COST.md">compare the moteus-n1</a> before committing to custom heavy hardware?</li>
 <li>Use a 0.1 N finger step and a contact sensor for the first precision test?</li>
@@ -75,6 +88,13 @@ function render(){
  show('axesV',v('axes')+' motors');show('historyV',h+' s');show('traffic',(134*8*n*hz/1e6).toFixed(2)+' Mb/s');show('segments',Math.ceil(n/nodes)+(n<=nodes?' bus':' buses'));
  show('ram',(2*h*1.28e6/2**20).toFixed(2)+' MiB');show('stream','Streaming every raw trace at once would need '+(n*10.24).toFixed(2)+' Mb/s before framing. One history takes at least '+(h*10.24/5).toFixed(2)+' s to retrieve at 5 Mb/s net. Allow extra memory for metadata.');
  const i=v('amps');show('ampsV',i+' A');show('board',(3*i*i*.0045).toFixed(2)+' W');show('winding',(3*i*i*.039).toFixed(2)+' W');show('ratio',(i*i/900).toFixed(2)+'×');
+ const [plate,local,peak]=v('drive')===10?[.170669987,.051435238,137.7001]:[.200854459,.071235078,119.8616];
+ const fet=.004*v('hot'), watts=2+2700*(fet+.0005)+60*plate;
+ const rise=2700*fet+90*local, temp=45+v('sink')*watts+rise;
+ show('junction',temp.toFixed(1)+' °C');
+ show('required',((65-rise)/watts).toFixed(2)+' K/W');
+ show('spike',peak.toFixed(1)+' V');
+ show('margin',Math.abs(temp-110).toFixed(1)+' °C '+(temp>110?'above the comparison point. This cooling path falls short in the model.':'below the comparison point. Physical cooling still needs verification.'));
 }
 document.querySelectorAll('input,select').forEach(x=>x.addEventListener('input',render));
 el('reset').addEventListener('click',()=>{document.querySelectorAll('input').forEach(x=>x.value=x.defaultValue);document.querySelectorAll('select').forEach(x=>x.selectedIndex=0);render()});
