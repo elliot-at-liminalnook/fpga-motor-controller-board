@@ -2,7 +2,7 @@
 from collections import deque
 from struct import Struct
 from zlib import crc32
-from control import packet,state_word
+from control import packet,state_word,valid_time
 
 RECORD=Struct('<Qiiiiii')
 
@@ -37,14 +37,16 @@ def recover(chunks,length):
     return list(RECORD.iter_unpack(data))
 
 def snapshot(node,t,seq,feedback,iq,gap=False):
+    # Diagnostics never advance a controller clock or renew a permission.
+    if not valid_time(t) or t!=node.now or type(gap) is not bool:raise ValueError('snapshot epoch')
     slots=[]
-    for a,pair,i in zip(node.axes,feedback,iq,strict=True):
+    for index,(a,pair,i) in enumerate(zip(node.axes,feedback,iq,strict=True)):
         x,v=pair if isinstance(pair,(tuple,list)) and len(pair)==2 else (None,None)
         # Keep diagnostics available even when the sample itself caused the trip.
         values=[state_word(z) for z in (x,v,i)]
         invalid=None in values
         X,V,I=(0,0,0) if invalid else values
-        flags=(int(a.enabled) | int(node.latched or a.faulted)<<1 | 16
+        flags=(int(node.motion_allowed(index)) | int(node.latched or a.faulted)<<1 | 16
                | int(invalid)<<6 | int(gap)<<7)
         slots.append((X,V,0,I,round(a.p['continuous']*500),a.applied,flags))
     if not node.session: raise ValueError('inactive')

@@ -192,8 +192,24 @@ class _Schedule:
             self.latched=False
             self.proof=False
 
+    def poll(self,now):
+        """Consume local clock time on every event, even a rejected packet.
+        An independent timer must also call this at the actual deadlines.
+        """
+        if not valid_time(now) or now<self.now:
+            self.trip()
+            return False
+        self.now=now
+        for a in self.axes:
+            if a.enabled and (now>=a.deadline or (a.queue and now>a.queue[0].time)):
+                a.stop()
+        return True
+
+    def motion_allowed(self,i):
+        return self.axes[i].enabled
+
     def arm(self,session,now,verified):
-        if verified is not True or not valid_time(now) or now<self.now:
+        if not self.poll(now) or verified is not True or not valid_time(now+5000):
             self.trip()
             return False
         if (self.latched or self.session or type(session) is not int or not 0<session<65536
@@ -201,7 +217,6 @@ class _Schedule:
         self.used.add(session)
         self.session=session
         self.seq=None
-        self.now=now
         self.armed_at=now
         for axis in self.axes:
             axis.deadline=now+5000
@@ -212,10 +227,7 @@ class _Schedule:
         return True
 
     def receive(self,b,now):
-        if not valid_time(now) or now<self.now:
-            self.trip()
-            return False
-        self.now=now
+        if not self.poll(now):return False
         if not isinstance(b,(bytes,bytearray)) or len(b)!=64 or crc32(b[:12]+b[16:])!=int.from_bytes(b[12:16],'little'):return False
         version,kind,node,mask,seq,session,t=HEADER.unpack_from(b)
         when=now+delta(t,now)
@@ -228,7 +240,8 @@ class _Schedule:
             if not mask&(1<<i):
                 if any(slot):return False
                 continue
-            if not a.enabled or now>=a.deadline or not a.validate(slot,now,when): return False
+            if (not self.motion_allowed(i) or not valid_time(now+100*slot[-1])
+                or not a.validate(slot,now,when)):return False
             pending.append((a,Knot(when,seq,slot,now+100*slot[-1],now)))
         for a,knot in pending:
             a.queue.append(knot)
@@ -237,11 +250,10 @@ class _Schedule:
         return True
 
     def tick(self,now,feedback,healthy=True):
-        if (not valid_time(now) or now<self.now or healthy is not True
+        if (not self.poll(now) or healthy is not True
             or not isinstance(feedback,(tuple,list)) or len(feedback)!=2):
             self.trip()
             return [0.,0.]
-        self.now=now
         result=[]
         for a,v in zip(self.axes,feedback,strict=True):
             if not isinstance(v,(tuple,list)) or len(v)!=2:
@@ -274,14 +286,26 @@ class Node(_Schedule):
         for guard in self.guards:
             if guard:guard.reset()
 
+    def poll(self,now):
+        if not super().poll(now):return False
+        for i,(a,g) in enumerate(zip(self.axes,self.guards,strict=True)):
+            if not g:continue
+            if (not a.enabled or (g.sample>=0 and now-g.sample>=g.fresh_us)
+                or (g.started is not None and not g.opened and now-g.started>=g.release_us)):
+                if a.enabled:a.stop()
+                self.confirmed[i]=False
+                g.reset()
+        return True
+
+    def motion_allowed(self,i):
+        g=self.guards[i]
+        return self.axes[i].enabled and (g is None or (g.opened and self.confirmed[i]))
+
     def confirm_transfer(self,new_session,now):
         """Local supervisor issues a previously withheld handle after release.
         No lease extension, queue change, re-arm or automatic restart.
         """
-        if not valid_time(now) or now<self.now:
-            self.trip()
-            return False
-        self.now=now
+        if not self.poll(now):return False
         if (self.latched or not self.session or type(new_session) is not int
             or not 0<new_session<65536 or new_session in self.used):return False
         newly_open=[i for i,g in enumerate(self.guards)
@@ -294,20 +318,8 @@ class Node(_Schedule):
         for i in newly_open:self.confirmed[i]=True
         return True
 
-    def receive(self,b,now):
-        if not valid_time(now) or now<self.now:
-            self.trip()
-            return False
-        # Never queue a movement from before the independent transfer.
-        if isinstance(b,(bytes,bytearray)) and len(b)==64:
-            for i,g in enumerate(self.guards):
-                if g and b[3]&(1<<i) and (not self.confirmed[i] or not g.opened or now-g.sample>=g.fresh_us):
-                    self.now=now
-                    return False
-        return super().receive(b,now)
-
     def tick(self,now,feedback,healthy=True,*,support=(None,None)):
-        if (not valid_time(now) or now<self.now or healthy is not True
+        if (not self.poll(now) or healthy is not True
             or not isinstance(support,(tuple,list)) or len(support)!=2):
             self.trip()
             return [0.,0.]
@@ -345,13 +357,10 @@ class TransferTrial(Node):
         self.last_transfer=[-1,-1]
 
     def supervise(self,axis,session,stamp,now):
-        if not valid_time(now) or now<self.now:
-            self.trip()
-            return False
-        self.now=now
+        if not self.poll(now):return False
         if (type(axis) is not int or axis not in (0,1)
             or type(session) is not int or session!=self.session or not session
-            or self.latched or not valid_time(stamp)):return False
+            or self.latched or not valid_time(stamp) or not valid_time(stamp+5000)):return False
         g,a=self.guards[axis],self.axes[axis]
         if (not g or g.started is None or g.opened or self.confirmed[axis]
             or not a.enabled or a.queue or a.last or now>=a.deadline

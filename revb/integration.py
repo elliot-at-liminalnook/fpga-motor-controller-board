@@ -225,7 +225,45 @@ def profile_tests():
     for absent in (None,{},dict(id=1)):
         reject(lambda:Node((absent,H)))
 
+def watchdog_tests():
+    for edge in ('timer','bad_frame','peer','confirmation','supervision','arm','proof'):
+        n=ready(controller=TransferTrial)
+        def flags():
+            return decode(snapshot(n,n.now,1,REST,[0,0]))[-1][1][-1]
+        for t,request,opened in ((0,False,False),(100,True,False),(200,True,True)):
+            n.tick(t,REST,support=(None,SupportSample(t,request,not opened,opened,True)))
+            check(flags()==16,'loaded axis cannot advertise permission while waiting')
+        check(n.confirm_transfer(10,200) and flags()==17,'release confirmation')
+        cmd=B if edge=='proof' else (*B[:-1],4)
+        check(n.receive(packet(1,7,1,10,500,[None,cmd]),250),'timed lease')
+        q=n.tick(500,REST,support=(None,SupportSample(500,True,False,True,True)))
+        check(q[1]>0 and not n.axes[1].support,'live loaded axis')
+        due=1500 if edge=='proof' else 650
+        check(n.poll(due-1) and flags()==17,'last valid instant')
+        reject(lambda:snapshot(n,due,1,REST,[0,0]))
+        check(n.now==due-1 and n.axes[1].enabled,'read only snapshot')
+        if edge=='timer':check(n.poll(due),'timer')
+        elif edge=='bad_frame':check(not n.receive(b'',due),'broken data')
+        elif edge=='confirmation':check(not n.confirm_transfer(11,due),'late confirmation')
+        elif edge=='supervision':check(not n.supervise(1,10,due,due),'late supervision')
+        elif edge=='arm':check(not n.arm(11,due,True),'arm during session')
+        else:check(n.receive(packet(1,7,2,10,2000,[A,None]),due),'peer command')
+        check(flags()==18 and n.axes[1].support and not n.guards[1].opened
+              and not n.confirmed[1] and not n.axes[1].last and n.axes[0].enabled,
+              'event did not expire loaded axis')
+        check(not n.receive(packet(1,7,3,10,2500,[None,B]),due),'no lease revival')
+        check(not n.poll(due-1) and n.latched,'watchdog rollback')
+    n=ready()
+    check(n.receive(packet(1,7,1,9,500,[A,None]),0),'early command')
+    check(n.poll(500) and n.axes[0].enabled,'execution still possible at equality')
+    check(not n.receive(packet(1,7,2,9,1500,[A,None]),501)
+          and not n.axes[0].enabled and n.axes[1].enabled,'missed execution')
+    n=ready((1<<64)-5100)
+    check(not n.receive(packet(1,7,1,9,((n.now+1000)//500)*500,[A,B]),n.now+200),
+          'unrepresentable end time')
+
 def run():
+    watchdog_tests()
     profile_tests()
     late_knot_tests()
     supervised_tests()
