@@ -29,7 +29,23 @@ A-U means phase U of motor A. The three branch rows form one steady stress case,
 | Lower switch to shunt | y 26.20–30.35 mm | 0.0469 mΩ | 0.1932 mΩ | 4.12 |
 | Shunt to motor lead | x 86.80–93.00 mm | 0.1681 mΩ | 0.3638 mΩ | 2.16 |
 
-The table covers each slice only. The mean horizontal or vertical current in the sheets ranged from 55.2 to 60.0 A in those slices. The short distance across each idealized hole circumference bypasses some foil. The model counts axial heat but ignores resistance around the circumference. The comparison fails if the mean sheet flow misses the terminal current by over 15%.
+The table covers each slice only. The mean horizontal or vertical current in the sheets ranged from 55.2 to 60.0 A in those slices. The short distance across each idealized hole circumference bypasses some foil. The model counts axial heat but ignores resistance around the circumference. The initial comparison failed if the mean sheet flow missed the terminal current by over 15%. The hole and floating pad correction below supersedes that test.
+
+## A current check must include conductors inside the slice
+
+The [revised motor outlet](FEED.md) exposed a gap in the original cross-section check. On PCB `e60d0e810d64` the coarsest A-U motor slice counted only 50.801 A of 60 A in the foil. The 15% sheet-only comparison stopped the regression. The solver treats a hole perimeter as a perfect conductor at each layer. Some current enters at one side and leaves at the other. The old check omitted that travel.
+
+[The corrected check](compare.py) recovers the current entering each sheet at each boundary point. It multiplies that current by the fraction of slice length spanned from the center of a hole to that point. It also accounts for travel across a floating pad. Each floating terminal has zero net current, so its common origin cancels. The resistance integral has not changed. These ideal conductors still add no horizontal resistance, a limitation of the model.
+
+| A-U motor slice, x 89.95–93 mm | Sheet alone | Around the holes | Combined | Difference from 60 A |
+|---|---:|---:|---:|---:|
+| 0.28 mm mesh | 50.801 A | 9.152 A | 59.953 A | 0.047 A |
+| 0.14 mm mesh | 51.913 A | 8.063 A | 59.976 A | 0.024 A |
+| 0.07 mm mesh | 52.553 A | 7.442 A | 59.995 A | 0.005 A |
+
+The new comparison rejects a powered terminal in the slice. It requires geometric flow within 3% of the injected current. A second calculation interpolates both slice boundaries at the mesh points. It must agree within 20 µA or 0.00002%, whichever is larger. The maximum geometric difference across 31 cuts on the fine mesh was under 0.06%.
+
+The [small tests](tests_field.py) include four plated holes across a 10 A strip. A separate example puts a 1 mm floating pad across a 4 mm slice of a uniform conductor. Current bypasses the foil for exactly a quarter of the distance. This must give 7.5 A in the foil and 2.5 A on the pad when averaged over the slice.
 
 ## Two changes keep the hole count and reduce the heating
 

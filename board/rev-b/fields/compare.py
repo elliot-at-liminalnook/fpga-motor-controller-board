@@ -59,6 +59,21 @@ def band(sol,axis,start,end):
     sel=(m.xy[:,axis]>=start)&(m.xy[:,axis]<end)
     w=sol.barrel_w[sel].sum()
     flux=0.
+    radial=0.
+    pad=0.
+    linear=0.
+    def ramp(x):
+        return np.clip((x-start)/(end-start),0.,1.)
+    # An active terminal must be outside. Zero net injection does
+    # not preclude current passing through a floating contact.
+    inactive=sol.rhs[m.contacts]==0.
+    for name,land,free in zip(m.smt,m.pads,inactive):
+        lo,hi=land.bounds[axis::2]
+        if not free:
+            assert lo>=end-1.e-6 or hi<=start+1.e-6,(m.m.net,name,lo,hi,start,end)
+    for name,(i,_) in m.posts.items():
+        x,r=m.xy[i,axis],m.diam[i]*.5
+        assert x-r>=end-1.e-6 or x+r<=start+1.e-6,(name,x,r)
     for sheet in m.sheets:
         grid=sheet.mesh
         x=grid.pts[:,axis][grid.tri]
@@ -68,7 +83,30 @@ def band(sol,axis,start,end):
         size=inside*a*p.foil
         w+=np.dot(size,np.einsum('ij,ij->i',j,j))*p.rho*.001
         flux+=np.dot(size,j[:,axis])/(end-start)
-    return w*1.e3/sol.total**2,abs(flux)
+        # A hole is one equipotential per layer. Recover currents
+        # at individual perimeter nodes. For each reaction, the radial
+        # path goes from the hole center to the edge node. Its signed
+        # length in the slice accounts for the motion through that
+        # ideal conductor. The voltage is constant along that length.
+        load=sol.reactions(sheet,j)
+        ring=(grid.tag>=0)&(grid.tag<len(m.xy))
+        weight=ramp(grid.pts[:,axis])
+        radial+=np.dot(load[ring],weight[ring]-ramp(m.xy[grid.tag[ring],axis]))
+        face=grid.tag>=len(m.xy)
+        if np.any(face):
+            # All the pads of an open port have net zero reaction
+            # together. Its arbitrary origin term therefore cancels.
+            off=inactive[grid.tag[face]-len(m.xy)]
+            pad+=load[face][off]@weight[face][off]
+        # Separate nodal projection. A linear ramp at triangle nodes
+        # integrates exactly in the discrete weak form, including the
+        # two rows of triangles cut by the start and end planes.
+        linear-=load@weight
+    sign=np.sign(linear+radial+pad)
+    assert math.isclose(abs(linear+radial+pad),sol.total,abs_tol=2.e-5,rel_tol=2.e-7),(
+        m.m.net,axis,start,end,linear,radial,pad,sol.total)
+    return (w*1.e3/sol.total**2,sign*(flux+radial+pad),sign*pad,sign*flux,
+            sign*radial,sign*(linear-flux))
 
 
 def compare(sol,cut):
@@ -76,9 +114,9 @@ def compare(sol,cut):
     key=sol.n.m.net
     r,minimum,pos,layer=narrow(sol.n.m,sol.mat.proc,*cut)
     finer,*_=narrow(sol.n.m,sol.mat.proc,*cut,step=.025)
-    result,through=band(sol,*cut)
-    # An idealized conducting barrel bypasses a small length of the
-    # horizontal foil. Use through-flow to detect a clipped terminal.
+    result,through,pad,foil,radial,edge=band(sol,*cut)
+    # Check the directly clipped foil plus ideal circumferential
+    # transfers independently from the exact discrete flux identity.
     rel=abs(through/sol.total-1)
-    assert rel<.15,(key,cut,through,sol.total)
-    return ['xy'[axis],a,b,r,finer,result,through,result/r,minimum,pos,*layer]
+    assert rel<.03,(key,cut,through,sol.total,foil,radial,edge)
+    return ['xy'[axis],a,b,r,finer,result,through,result/r,minimum,pos,*layer,pad,foil,radial,edge]

@@ -153,6 +153,37 @@ class FieldTests(unittest.TestCase):
 
 
 class Cuts(unittest.TestCase):
+    def test_horizontal_flow_in_post_walls(self):
+        # A row of four plated holes bypasses part of the foil. All
+        # 10 A must still cross between the two adjacent pad edges.
+        plate=s.box(0,0,6,1.5)
+        posts=[[x,.75,.6,'',list(range(6))] for x in (1.5,2.5,3.5,4.5)]
+        void=s.union_all([disk(x,y,d/2.) for x,y,d,*_ in posts])
+        m=Metal('holes',[plate-void]*6,posts,dict(a=s.box(0,0,1,1.5),b=s.box(5,0,6,1.5)))
+        from compare import compare
+        for h in [.20,.10]:
+            sol=Network(m,dict(left=['a'],right=['b']),h).compile().solve(dict(left=10.,right=-10.))
+            r=compare(sol,(0,1.,5.))
+            # Nodal projection accounts for the pair of slice edges.
+            self.assertAlmostEqual(r[6]+r[-1],10.,places=7)
+            self.assertLess(abs(r[6]-10.),.02)
+            self.assertLess(r[-3],6.2)
+            self.assertGreater(r[-2],3.8)
+            self.assertRaises(AssertionError,compare,sol,(0,0.,5.))
+
+
+    def test_floating_land_shunts_one_quarter(self):
+        # With a perfectly conducting floating contact from x=2 to x=3
+        # the horizontal foil sees current over just 3 of the 4 mm.
+        from compare import compare
+        m=top(s.box(0,0,6,2),dict(a=s.box(0,0,1,2),b=s.box(5,0,6,2),c=s.box(2,0,3,2)))
+        sol=Network(m,dict(left=['a'],right=['b'],free=['c']),.15).compile().solve(dict(left=10.,right=-10.))
+        r=compare(sol,(0,1.,5.))
+        self.assertAlmostEqual(r[6],10.)
+        self.assertAlmostEqual(r[-4],2.5)
+        self.assertAlmostEqual(r[-3],7.5)
+        self.assertAlmostEqual(r[-2],0.)
+
     def test_triangle(self):
         from compare import fraction
         x=np.array([[0.,0.,1.],[0.,1.,1.],[0.,.5,1.]])

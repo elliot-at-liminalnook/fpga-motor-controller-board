@@ -203,6 +203,13 @@ class Solution:
         v-=v[:,0:1].copy()
         return a,-np.stack(((x*v).sum(1),(y*v).sum(1)),axis=1)/self.mat.rho
 
+    def reactions(self,sheet,j):
+        """Net amperes entering the sheet at each vertex before grouping."""
+        a,gx,gy=sheet.elements()
+        charge=-(self.mat.foil*a[:,None])*(j[:,:1]*gx+j[:,1:]*gy)
+        return np.bincount(sheet.mesh.tri.ravel(),weights=charge.ravel(),
+                           minlength=len(sheet.mesh.tag))
+
     def summary(self):
         """Integrate losses independently. Recover each pin's net reaction."""
         n=self.n
@@ -223,9 +230,7 @@ class Solution:
             maxj=max(maxj,float(np.sqrt(j2.max())))
             # Recover the unconstrained current of each contact by
             # summing the reactions of its triangle vertices.
-            _,gx,gy=sheet.elements()
-            charge=-(self.mat.foil*a[:,None])*(j[:,:1]*gx+j[:,1:]*gy)
-            react=np.bincount(m.tri.ravel(),weights=charge.ravel(),minlength=len(m.tag))
+            react=self.reactions(sheet,j)
             ix=m.tag>=0
             flow=np.bincount(m.tag[ix],weights=react[ix],minlength=len(n.bar)+len(n.smt))
             if i==0:

@@ -32,6 +32,16 @@ def review(folder,board):
                    float(v['Residual_A'])<.0001 for v in loss.values())
         s=read(at/'slice.csv')
         assert all(.8<float(v['Ratio']) and float(v['Simple_mOhm'])>0. for v in s.values())
+        assert len(s)==31
+        disagreement=[]
+        for key,v in s.items():
+            mean=float(v['MeanFlow_A'])
+            total=float(loss[key]['A'])
+            assert abs(mean-sum(float(v[k]) for k in ('Foil_A','Ring_A','Floating_A')))<1.e-7
+            assert abs(mean+float(v['EdgeCorrection_A'])-total)<max(2.e-5,total*2.e-7)
+            disagreement.append((abs(mean/total-1),key))
+        print(h,'largest geometric flow disagreement',max(disagreement))
+        assert max(disagreement)[0]<.03
         mesh=read(at/'mesh.csv')
         gap=max(float(i['SimplificationError_mm2'])/float(i['Area_mm2']) for i in mesh.values())
         print(h,'worst relative area discrepancy',gap)

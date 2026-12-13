@@ -41,7 +41,7 @@ def collect(net,name,sol,cuts,detail=False):
 HEADERS=dict(
  loss='A Mean_mV R_mOhm W '+' '.join(layer+'_W' for layer in LAYERS)+
       ' Holes_W MaxVia_A X_mm Y_mm D_mm FromLayer AtMaxCurrent_Amm2 MaxVia_Amm2 MaxSwitchPin_A MaxTriangle_Amm2 Residual_A Mismatch_W',
- slice='Axis From_mm To_mm Simple_mOhm SimpleFine_mOhm Field_mOhm MeanFlow_A Ratio Min_mm2 At_mm '+' '.join(layer+'_mm' for layer in LAYERS),
+ slice='Axis From_mm To_mm Simple_mOhm SimpleFine_mOhm Field_mOhm MeanFlow_A Ratio Min_mm2 At_mm '+' '.join(layer+'_mm' for layer in LAYERS)+' Floating_A Foil_A Ring_A EdgeCorrection_A',
  pin='Port Pin Current_A Voltage_mV',
  barrel='X_mm Y_mm D_mm Pin F_to_1_A 1_to_2_A 2_to_3_A 3_to_4_A 4_to_B_A W',
  mesh='Nodes Unused Area_mm2 SimplificationError_mm2 Skipped_mm2 Faces'
