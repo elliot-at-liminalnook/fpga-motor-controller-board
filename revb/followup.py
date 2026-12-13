@@ -1,7 +1,7 @@
 """Recompute comparative evidence from recorded trials. No fresh routing or SPICE."""
 from contextlib import redirect_stdout
 from io import StringIO
-import csv,json
+import csv,json,hashlib
 from cases import ROOT,check
 import pack_grants
 import settling,diode_storage,early
@@ -260,6 +260,14 @@ def run():
             paths=f['multiplier_ns']
             check(f['calibrated_routes']>=10 and f['achieved_MHz']>=43.2
                   and len(paths)==2 and all(0<t*43.2<1000 for t in paths),build+' timing')
+    replay=json.loads((E/'sensor-replay.json').read_text())
+    jobs='lint test support loaded event range wide plant study validate compensate intersample motor tuning'.split()
+    check(replay['steps']==[f'{s} {t}' for t in jobs for s in ('begin','pass')],'replay steps')
+    check(set(replay['tables'])=={t+'.csv' for t in jobs[6:]+['early']},'table set')
+    for name,item in replay['tables'].items():
+        data=(E/name).read_bytes()
+        check(data.count(b'\n')-1==item['records'] and hashlib.sha256(data).hexdigest()==item['sha256'],
+              'sensor replay '+name)
     fixtures=json.loads((E/'sensor-routes.json').read_text())
     check(set(fixtures)=={'default','loaded','wide','combined','correction'},'sensor fixtures')
     for name,profiles in fixtures.items():

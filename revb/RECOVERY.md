@@ -395,6 +395,8 @@ The [pair](rtl/pair.sv) now requires both feedback inputs to accumulate or retai
 
 The last row fails the ten-segment calibration floor. Retain dedicated routing warnings, prior failures and all external timing holds. Correction stays disabled.
 
+[Full replay](evidence/sensor-replay.json) with the interlock and the 0792b9f test sources passed all 15 serial steps. All eight plant tables and the separate first-40-cycle run matched 24,816 saved rows byte for byte. This checks that valid startup still admits the same motion. It also reproduces the old correction overshoot.
+
 ## Preserve fault data across invalid samples
 
 At 06c8a5a the Python recorder raised a packing exception on an out-of-range position and lost the first cause. A second test asked for one record, then pushed another before reading the first chunk. That read silently grew to two records. A mutable diagnostic buffer could also change between fragments, and the receiver accepted an earlier timestamp after timeout.

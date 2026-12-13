@@ -1,0 +1,92 @@
+{
+  "revision": "0792b9f2d0e872bb20f7c89c834f13c5bf603ac5",
+  "steps": [
+    "begin lint",
+    "pass lint",
+    "begin test",
+    "pass test",
+    "begin support",
+    "pass support",
+    "begin loaded",
+    "pass loaded",
+    "begin event",
+    "pass event",
+    "begin range",
+    "pass range",
+    "begin wide",
+    "pass wide",
+    "begin plant",
+    "pass plant",
+    "begin study",
+    "pass study",
+    "begin validate",
+    "pass validate",
+    "begin compensate",
+    "pass compensate",
+    "begin intersample",
+    "pass intersample",
+    "begin motor",
+    "pass motor",
+    "begin tuning",
+    "pass tuning"
+  ],
+  "checks": {
+    "test": [
+      "PASS both axes, complementary gates, dead time, independent expiry, veto, stale and partial data",
+      "PASS both axes, complementary gates, dead time, independent expiry, veto, stale and partial data"
+    ],
+    "support": [
+      "PASS loaded handoff, veto, stuck request, stale sample and release deadline"
+    ],
+    "loaded": [
+      "PASS loaded pair, fresh handles, split staging, per-axis faults, stale and shared stop"
+    ],
+    "event": [
+      "PASS event history 3200 words, first fault, wrap, early trigger, clear, gap"
+    ],
+    "range": [
+      "PASS 131072 range vectors, 31775 usable codes"
+    ],
+    "wide": [
+      "PASS both axes, complementary gates, dead time, independent expiry, veto, stale and partial data"
+    ]
+  },
+  "tables": {
+    "wide.csv": {
+      "records": 864,
+      "sha256": "1fe9e2218848db150f6a4011611bab366e9efbe3b3cbc3f25458f2f0bb03102e"
+    },
+    "plant.csv": {
+      "records": 48,
+      "sha256": "de8475aee3b9eaf79d75d5cc4a395cf36c0125f5f1e0cb94487304293f9fdd86"
+    },
+    "study.csv": {
+      "records": 864,
+      "sha256": "897edba6cee7be7067c4c96e860e41dcd2aacdf84c60391cfb745af80c9f5188"
+    },
+    "validate.csv": {
+      "records": 1728,
+      "sha256": "4bd61c573313fba91ba628050668b1bd818905d91e73fcbd0852af796e9f14f1"
+    },
+    "compensate.csv": {
+      "records": 1728,
+      "sha256": "33268fbea07770f2995da57db12b38b77f3927f43c7108400adeee9e5be57755"
+    },
+    "intersample.csv": {
+      "records": 1728,
+      "sha256": "629b4eae04cfbbc4fef51c255df6e390da4bfecb6063ed9f4af565a4a692a8e3"
+    },
+    "motor.csv": {
+      "records": 8064,
+      "sha256": "e988d9ec6948ff6f6088cfbf623b21184dc977c246fceafc57f0ec91ac056ade"
+    },
+    "tuning.csv": {
+      "records": 8064,
+      "sha256": "df7b58cef7721fe3f9cf4e4d1438254ad36b2e5abf0e7f57e165063d41a51472"
+    },
+    "early.csv": {
+      "records": 1728,
+      "sha256": "10d6c3595d4707f75d8c9c85cff0c2b2c6259f7affb7b650912acaa51cd1c1e8"
+    }
+  }
+}
