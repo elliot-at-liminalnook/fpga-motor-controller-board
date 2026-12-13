@@ -337,3 +337,18 @@ With the [differential encoder model](feedback.py), 50 consecutive returns to ze
 ## Commissioned motion limits
 
 At c44f67b a caller editing its precision profile after packet acceptance changed the resulting request from the 2 A limit to 60 A. Changing the loaded peer's policy in the same way could suppress its support request on loss of feedback. [Axis initialization](control.py) now takes a read-only snapshot of the scalar settings and checks the node and profile addresses, positive finite conversion and rate parameters, current ordering and the representable limit field. [Regressions](integration.py) retain 2 A, report 1,000 counts of 2 mA and request peer support after the external edits. Invalid profiles fail before arming. These checks do not authenticate commissioning or prove that a selected profile matches the installed motor.
+
+## Backlash and overbalance after power loss
+
+A counterbalance sized to support the entire load at one posture can pull the joint **upward** just as hard when gravity torque falls to zero. The [96-case extension](evidence/engagement.csv) tests net torque in both directions, with the initial speed aligned with the unopposed torque. It assumes no electrical assistance. At 20 ms delay, 0.25° additional free play and a 10 ms linear increase to 18 N·m, the following are worst magnitudes across 0, 3 and 9 N·m gravity examples.
+
+| Constant counterbalance | Travel from rest | Travel at 1 rad/s | Direction of largest excursion |
+|---|---|---|---|
+| 0 N·m | 2.203° | 5.649° | Down |
+| 4.5 N·m | 0.918° | 3.209° | Both |
+| 6 N·m | 1.240° | 3.820° | Up |
+| 9 N·m | 2.203° | 5.649° | Up |
+
+Centering the residual torque with 4.5 N·m helps at rest. Even then the example 1° screen allows just 0.045 rad/s initial speed at either torque extreme. Shortening delay to 5 ms raises that result to 0.552 rad/s. With perfect balance at 12 rad/s, the 20 ms case still travels 63.25°. Neither a delayed brake nor static balance meets a requirement of zero movement after power loss. Prioritize a continuously supported mechanism and characterize both directions before relying on a loaded joint.
+
+[Calculation](engagement.py) assumes 0.2 kg·m², constant net torque at a posture and no friction before engagement. It adds free play **after** the delay, then integrates linearly increasing brake torque until rest or full torque. The remainder uses constant braking. Energy and impulse are checked independently, and zero rise and zero play reproduce the previous model. A blank speed means failure even from rest. This is a sensitivity study. Torque varies with posture over large travels. Contact impact, compliance, reversal, wear, holding capacity and actual safe travel remain unverified.

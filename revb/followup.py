@@ -5,6 +5,7 @@ import csv,json
 from cases import ROOT,check
 import pack_grants
 import settling,diode_storage
+import engagement
 import shared_dump
 import thermal_loss
 import transfer,source_study,source_trip,manual_veto,short_veto
@@ -31,6 +32,7 @@ def run():
     compare("transfer.csv",transfer.sweep)
     compare("grants.csv",pack_grants.run)
     compare("settling.csv",settling.run)
+    compare("engagement.csv",engagement.run)
     targets=[(.5,220,44),(.5,440,88),(1.,410,40),(1.,820,80)]
     for r,(s,q,t) in zip(rows('storage.csv'),targets,strict=True):
         tau=diode_storage.fit(s,q)

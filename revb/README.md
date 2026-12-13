@@ -303,3 +303,5 @@ cmp "$d/storage.csv" revb/evidence/storage.csv
 python3 -B revb/diode_bridge.py "$d/diode.csv"
 python3 -B revb/diode_bridge.py --compare "$d/diode.csv" >"$d/diode-summary.csv"
 ```
+
+`python3 -B revb/engagement.py` reproduces [the passive engagement sensitivity](evidence/engagement.csv). The follow-up check verifies the table and the impulse and work balances.
