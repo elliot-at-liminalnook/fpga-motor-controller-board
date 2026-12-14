@@ -15,6 +15,7 @@ Use the fitted order code to look up a maker sheet. The SHA-256 hashes identify 
 | [CC0603JRNPO9BN102](https://yageogroup.com/download/specsheet/CC0603JRNPO9BN102) | 2026-12-13 | 690f0ae9b8a6c0032a42a0c0f9c5d246a5d789f3ef295a018589c9dcace2f18b |
 | [CC0603JRNPO9BN152](https://yageogroup.com/download/specsheet/CC0603JRNPO9BN152) | 2026-12-13 | 2227b16626bdce75c233ee6d4a02723345ac75d5f0cdae00edcec65738f322aa |
 | [CC0603JRNPO9BN182](https://yageogroup.com/download/specsheet/CC0603JRNPO9BN182) | 2026-12-13 | 01d3c8ac1b3749ba22177075b38caf32e13eaa9849d23f11684876f1e3af0e23 |
+| [CC0603JRNPO9BN131](https://yageogroup.com/download/specsheet/CC0603JRNPO9BN131) | 2026-12-14 | 6aca6668c31503c30874a98e9ba5eb323a6245fb4e306879f4e49ca0cd26132d |
 | [CC0603JRNPO9BN220](https://yageogroup.com/download/specsheet/CC0603JRNPO9BN220) | 2026-12-13 | ac2ecb1439c47fe42062c794352be4dab0de1711c84689b9000f664af66a7645 |
 | [CC0603JRNPO9BN221](https://yageogroup.com/download/specsheet/CC0603JRNPO9BN221) | 2026-12-13 | f1ccc78c01fcd4c6323c983ad471383f753124a870340478043df33a9ea15364 |
 | [CC0603JRNPO9BN222](https://yageogroup.com/download/specsheet/CC0603JRNPO9BN222) | 2026-12-13 | 5a73b085bb90826dc65535009eb59fef5a270781d542aef406ae6c80098545d5 |
@@ -120,6 +121,7 @@ Use the fitted order code to look up a maker sheet. The SHA-256 hashes identify 
 | [RT0603BRD074K48L](https://yageogroup.com/download/specsheet/RT0603BRD074K48L) | 2026-12-13 | 0e4dee2688f1f9a2a7552f5abd329c773817a44d8010f14cb2818263c4371257 |
 | [RT0603BRD0751K1L](https://yageogroup.com/download/specsheet/RT0603BRD0751K1L) | 2026-12-13 | 2b966244362c7749e198939c32b378a24af29f95fdf73185ac848f5071bb8f7e |
 | [RT0603BRD0753K6L](https://yageogroup.com/download/specsheet/RT0603BRD0753K6L) | 2026-12-13 | 8c9493fc0ea1ceb4762eb40b94145d5275029b424e3f204e99508cabc48232f9 |
+| [RT0603BRD0755K6L](https://yageogroup.com/download/specsheet/RT0603BRD0755K6L) | 2026-12-14 | 51a2d4bdd9f57e202f199b8f03417f29a898974d4dba6e9d449dcdba9e03e996 |
 | [RT0603BRD0756K2L](https://yageogroup.com/download/specsheet/RT0603BRD0756K2L) | 2026-12-13 | a4bf90d8e55717513fba51c0fc01dd37b3ed9a2d11ed709455e6ab873143b9df |
 | [RT0603BRD07590KL](https://yageogroup.com/download/specsheet/RT0603BRD07590KL) | 2026-12-13 | 29c75a33437abc66a90d970dfa7a3e04a802e0d1967499918cbb7934be8635bb |
 | [RT0603BRD078K66L](https://yageogroup.com/download/specsheet/RT0603BRD078K66L) | 2026-12-13 | 8434ba33112b90167cf5cf643a297c9b1b0440d678dc03664a879a02a31434a5 |
