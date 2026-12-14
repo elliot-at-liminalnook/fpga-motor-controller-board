@@ -245,8 +245,8 @@ def verify(record=False):
     table=tab(rows)
     info.update(script=digest(HERE/'balance.py'),record=data_hash(table.encode()),
                 assumed_gain_error=GAIN,offset_fraction=ZERO,link_F=LINK,uncertain_delta_V=DV)
-    save(EVIDENCE/'balance.csv',table,record)
-    save(EVIDENCE/'balance.json',canonical(info),record)
+    save(EVIDENCE/'phase-power.csv',table,record)
+    save(EVIDENCE/'phase-power.json',canonical(info),record)
 
 
 if __name__=='__main__':

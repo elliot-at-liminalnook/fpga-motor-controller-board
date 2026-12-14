@@ -1,5 +1,6 @@
 """Serial, offline checks. Never start a build on a frozen revision."""
 from pathlib import Path
+import ast
 import os
 import re
 import runpy
@@ -26,7 +27,27 @@ COMMANDS=[
 ]
 
 
+def output_names(sources):
+    """Detect independent writers sharing a literal file under evidence."""
+    owners={}
+    for name,text in sources:
+        for call in ast.walk(ast.parse(text,filename=str(name))):
+            if not isinstance(call,ast.Call) or not call.args:continue
+            method=getattr(call.func,'id',getattr(call.func,'attr',None))
+            if method!='save':continue
+            path=call.args[0]
+            if not (isinstance(path,ast.BinOp) and isinstance(path.op,ast.Div)
+                    and getattr(path.left,'id',None)=='EVIDENCE'
+                    and isinstance(path.right,ast.Constant)):continue
+            key=path.right.value
+            owner=owners.setdefault(key,name)
+            need(name==owner,f'Duplicate evidence file {key} in {name} and {owner}')
+    return owners
+
+
 def documents():
+    outputs=output_names((p,p.read_text()) for p in sorted(HERE.glob('*.py')))
+    print('Checked',len(outputs),'literal output names for collisions',flush=True)
     runpy.run_path(str(ROOT/'docs/rev-b/check.py'))['documents']()
     parts=[*HERE.glob('*.md'),*(HERE/'reference').rglob('*.md'),*(ROOT/'docs/rev-c').glob('*.md')]
     n=0
