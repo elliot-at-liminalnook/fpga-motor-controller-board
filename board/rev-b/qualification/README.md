@@ -69,6 +69,7 @@ Run these commands from `board/rev-b` with freshly generated schematic, board an
   python3 -B qualification/module_audit.py
   python3 -B qualification/stencil.py
   python3 -B fields/metal.py
+  python3 -B qualification/thermal_pad.py
   python3 -B qualification/disconnect.py
   python3 -B qualification/toll.py
   python3 -B qualification/device_audit.py

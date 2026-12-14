@@ -210,7 +210,12 @@ class Sources:
 
     def texas(self,k):
         d=self.ti[k]
-        self.add(k,'Package, ordering, pins and limits',d['source'])
+        where=d['source']['pages']
+        if k in ('LM5013DDAR','LM5164DDAR'):
+            where+=', R-PDSO-G8 and thermal layout pp. '+('32–34' if k=='LM5013DDAR' else '31–33')
+        if k=='TPD4E05U06DQAR':
+            where+=', alternate DQA0010B pp. 31–33'
+        self.add(k,'Package, ordering, pins and limits',d['source'],where)
         self.add(k,'Carrier and tape orientation',self.carriers[k])
         for row in d['extra']:
             self.add(k,'Supplement',row)
