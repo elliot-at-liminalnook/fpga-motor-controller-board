@@ -69,6 +69,9 @@ def verify_phase(e,leg,limits,events,devices,drivers):
         idx=int(row['retries'])
         need(0<=idx<len(tries) and tries[idx]==(row['backend'],float(row['step_ns'])),
              'Changed solver or attempt count '+name)
+        need(float(row['requested_ns'])==p.step and float(row['relative'])==p.reltol and
+             float(row['drive'])==p.drive and float(row['bias'])==p.bias,
+             'Wrong step, tolerance or gate stimulus '+name)
         absent=getattr(p,'missing','')
         ref=parts[leg+'.GX'+absent]['ref'] if absent else ''
         use=mesh=='fine' and name in selected
@@ -130,6 +133,34 @@ def check_resolution(r,events):
     return last<first
 
 
+def paired_gate_trials(events,legs):
+    """Use the same +72 A electrical conditions in each half of the comparison."""
+    pairs=[]
+    grid=[]
+    for leg in legs:
+        fitted,opened,fine=(events[leg,'fine',name] for name in
+                            ('p_loose_step','p_loose_drive_absent_step','p_loose_drive_absent_fine'))
+        coarse,detailed=(events[leg,k,'p_loose_coupled'] for k in ('coarse','fine'))
+        need(coarse['step_ns']==detailed['step_ns'] and not (coarse['omitted'] or detailed['omitted']),
+             'Changed time step or population in grid comparison '+leg)
+        grid.append(100.*abs(float(coarse['maxV'])/float(detailed['maxV'])-1.))
+        for q in (fitted,opened,fine,coarse,detailed):
+            need(q['leg']==leg and q['active']=='H' and (q is coarse or q['board']==fitted['board']) and
+                 float(q['phase_A'])==72. and float(q['bus_V'])==60.3 and
+                 float(q['drive'])==.6 and float(q['bias'])==1.04,
+                 'Changed physical conditions in gate comparison '+leg)
+        need(not fitted['omitted'] and opened['omitted'] and opened['omitted']==fine['omitted']
+             and float(fitted['step_ns'])==float(opened['step_ns'])==.25 and
+             float(fine['step_ns'])==.125 and float(fitted['relative'])==float(opened['relative']),
+             'Gate comparison needs matched steps and one open capacitor '+leg)
+        pairs.append((fitted,opened,fine))
+    def span(i):
+        values=[float(group[i]['maxV']) for group in pairs]
+        return f'{min(values):.2f}–{max(values):.2f}'
+    peaks=[float(row[2]['maxV']) for row in pairs]
+    return span(0),span(1),span(2),max(grid),sum(p>160 for p in peaks),sum(p>200 for p in peaks)
+
+
 def verify_switching(e):
     import switch_sites as x
     e.sites=read(e.folder/'switch-sites.json')
@@ -155,6 +186,7 @@ def verify_switching(e):
     need(e.sites['failed_attempts']==sum(int(v['retries']) for v in events.values()) and
          e.sites['retried_events']==sum(int(v['retries'])>0 for v in events.values()),
          'Missing earlier time-step failures')
+    e.gate_comparison=paired_gate_trials(events,x.LEGS)
     comp=table('comparisons')
     need(e.sites['comparisons']==Counter(r['test'] for r in comp),'Wrong comparison counts')
     resolutions=unique_entries([r for r in comp if r['test']=='resolution'],('leg','second'))

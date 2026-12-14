@@ -24,6 +24,21 @@ class EvidenceCopies(unittest.TestCase):
             self.assertTrue(unresolved(ok,ok,*check))
         self.assertTrue(unresolved(ok,dict(status='disagreement'),3.,2.,1.))
 
+    def test_same_drive_and_step_in_capacitor_comparison(self):
+        from application_review import unique_entries,paired_gate_trials
+        events=unique_entries(rows(LIVE/'site-events.csv'),('leg','mesh','event'))
+        legs=['AU','AV','AW','BU','BV','BW']
+        self.assertEqual(paired_gate_trials(events,legs)[:3],
+                         ('104.22–104.42','200.34–200.57','200.42–200.65'))
+        self.assertAlmostEqual(paired_gate_trials(events,legs)[3],1.598,places=3)
+        key='BV','fine','p_loose_drive_absent_step'
+        for field,value in [('bus_V','50.4'),('drive','1.0'),('phase_A','60.'),('bias','1.'),
+                            ('step_ns','0.125'),('omitted',''),('relative','5e-5')]:
+            with self.subTest(field):
+                changed={**events,key:{**events[key],field:value}}
+                with self.assertRaises(ValueError):
+                    paired_gate_trials(changed,legs)
+
     def test_reject_same_step_as_convergence(self):
         from application_review import check_resolution,unique_entries
         events=unique_entries(rows(LIVE/'site-events.csv'),('leg','mesh','event'))
