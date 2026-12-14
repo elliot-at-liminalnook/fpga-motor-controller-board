@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**Use [the searchable report and coverage guide](REPORT.md) for the current board.** The audit tracks 145 order codes through 1,131 component positions. The [startup comparison](STARTUP.md) and [temperature pickup study](../fields/TEMP-NOISE.md) explain why reset release and a potential false trip remain open. Earlier counts below identify prior boards.
+
 **[Keep the Ethernet assembly hold](LEADS.md).** The lead-width study covers 1,681 contacts. TI's narrowest leads at U2401 and U2402 can miss paste under the 50 µm placement assumptions. The [updated comparator envelopes](MOLD.md) use controlling inch dimensions at U1103 and U1203.
 
 **[Identify the Ethernet protection chip's underside](ETHERNET.md) before assembly.** At U2402 the ground stencil follows one TI example. A second construction shows a 0.400 mm high center and a 0.200 mm hole. The export check compares both.
@@ -30,7 +32,7 @@
 
 **A [short on any floating sensor supply](ISOLATED.md) can exceed 6.5 V.** Keep the six modulator supplies on hold. Model the local input capacitor as a separate source of fault energy.
 
-**A missing 3.3 nF part pushed a model above the transistor rating.** [The switching study](SWITCHING.md) links 3,584 waveform comparisons to 132 components. Use the 36-position gate inspection list when reviewing assembly. The physical checks remain open.
+**A missing 3.3 nF part pushed a model above the transistor rating.** [The switching study](SWITCHING.md) links 3,776 waveform comparisons to 132 components. Use the 36-position gate inspection list when reviewing assembly. The physical checks remain open.
 
 **Review [Ethernet and socket alignment](ALIGNMENT.md) with the package drawings.** The dimensional study now covers placement error at 3,900 contacts. Another 128 named pads have separate checks for hole size, placement space, terminal envelope or copper attachment. Keep the manufacturing hold.
 
@@ -71,76 +73,14 @@ For PCB `2b3b2ac82c0eac128a84165e3b2f706b2111746111d6acc449b69e7609072247` the s
 
 PCB `161302fec85f4fd3def8f3c4bf55e32ddfb5f7359682350d2b69f738db0fd7cd` retains the counts above. The live design check matched 4,031 pin assignments including 154 intentional opens. The physical pad count is 4,032 because the Ethernet jack has two shield clips. It compared both assembly options, coordinates, orientation, footprint name, value, full code and each pin to a fresh KiCad export. This checks internal consistency. Independent manufacturer evidence and the final archive comparison are separate steps.
 
-Run these commands from `board/rev-b` with freshly generated schematic, board and electrical reports. Keep the local PDF cache described in [the parts register](../passives.md) and [the solder-pad notes](LANDS.md). All measurements use millimeters except where labeled.
+## Rebuild the complete report
 
-~~~sh
-(
-  set -e
-  source geometry_env.sh
-  export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-  python3 -B qualification/inventory.py
-  python3 -B qualification/chips.py
-  python3 -B qualification/order_families.py
-  python3 -B qualification/chip_circuits.py
-  python3 -B qualification/bias.py
-  python3 -B qualification/rail_caps.py
-  python3 -B qualification/logic_supply.py
-  python3 -B qualification/ti_audit.py
-  python3 -B qualification/outline_read.py
-  python3 -B qualification/carriers.py
-  python3 -B qualification/module_audit.py
-  python3 -B qualification/stencil.py
-  python3 -B fields/metal.py
-  python3 -B qualification/thermal_pad.py
-  python3 -B qualification/disconnect.py
-  python3 -B qualification/toll.py
-  python3 -B qualification/device_audit.py
-  python3 -B qualification/envelope.py
-  python3 -B qualification/mold.py
-  python3 -B qualification/legend_plot.py
-  python3 -B qualification/header_fit.py
-  python3 -B qualification/alignment.py
-  python3 -B qualification/corner_fit.py
-  python3 -B qualification/corner_layout.py
-  python3 -B qualification/corner_process.py
-  python3 -B fields/rail_budget.py
-  python3 -B fields/rails.py --h .14 .07
-  python3 -B fields/rails.py --h .05 --nets 3V3 5V DRV15 SAFE12 LINK
-  python3 -B fields/rails.py --h .05 --nets GND
-  python3 -B fields/rail_result.py
-  python3 -B fields/guard_screen.py --strict
-  python3 -B fields/inrush.py
-  python3 -B qualification/divider_choice.py
-  python3 -B qualification/supply_points.py --solve
-  python3 -B qualification/fanout.py
-  python3 -B qualification/alarm_gap.py
-  python3 -B qualification/alarm_options.py
-  python3 -B qualification/shorted_buck.py
-  independent/run.sh clearance
-  independent/run.sh orientation
-  python3 -B -m unittest discover -s qualification -p 'tests_*.py'
-)
-~~~
+Follow the [local rebuild and readback instructions](REPORT.md#rebuild-from-the-retained-sources). The full sequence covers the electrical and thermal checks before reporting. Running the component tests in isolation requires current simulation results. Keep the local PDF cache described in [the parts register](../passives.md) and [the solder-pad notes](LANDS.md). All measurements use millimeters except where labeled.
 
 Read `out/qualification/live/reconciliation.json` first. The [pad comparison](LANDS.md) now uses 81 maker sheets for 854 placements. The [voltage correction](BIAS.md) covers all 310 X7R capacitor uses. The [TI package and connection checks](TI.md) cover 37 codes and 1,681 pins. The [27 remaining device codes](DEVICES.md) account for 639 more contacts. The [module audit](MODULE.md) links both physical sockets to the Sipeed and Gowin pin lists. The [print study](PRINT.md) checks the entire stencil. The [power transistor check](TOLL.md) reads Infineon's drawing vectors and compares the actual copper. Read the pin-level exceptions and printing limits before considering an assembly process. All evidence here is calculated or read from drawings. Real parts and process tolerances remain untested.
 
 ## Check the complete brake capacitor bank
 
-Start from the current filled geometry and inventory. Run these commands from `board/rev-b` in the same geometry environment as the main suite. Use one heavy process at a time.
-
-~~~sh
-export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
-for h in .14 .07
-do
-  for rail in LINK GND
-  do
-    python3 -B qualification/bank_ports.py --rail "$rail" --h "$h" || exit 1
-  done
-done
-for step in tests_bank brake_margin bank_ripple bank_motion tests_spectrum bank_spectrum bank_mix bank_choices
-do
-  python3 -B "qualification/$step.py" || exit 1
-done
-~~~
+After the board, supply, metering and plane checks, run `python3 -B qualification/rebuild.py --from-stage brakes --through brakes` in `board/rev-b`.
 
 Use [the modeled stop cases and limits](BANK.md) to interpret the results. The two simulated component populations do not authorize a substitution.

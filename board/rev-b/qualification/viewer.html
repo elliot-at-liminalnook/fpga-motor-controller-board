@@ -1,0 +1,445 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>Component review · Revision B H</title>
+<style>
+*{box-sizing:border-box}body{--ink:#172d3f;--muted:#526578;--edge:#d4dfe3;--accent:#01695e;margin:0;background:#f2f5f6;color:var(--ink);font:15px/1.5 system-ui,sans-serif}
+a{color:var(--accent);text-underline-offset:3px}
+nav{background:#112839;color:white;padding:14px clamp(14px,3vw,54px);display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+nav strong{letter-spacing:.08em;font-size:13px}nav a{color:#deeef0;font-size:14px}nav small{color:#abbfc7;margin-left:auto}
+header{margin:22px 3vw;display:flex;align-items:center;gap:18px;justify-content:space-between}
+h1,h2,h3,p{margin:0 0 8px}h1{font-size:clamp(21px,2.2vw,32px);letter-spacing:-.03em}h2{font-size:22px;overflow-wrap:anywhere}h3{font-size:16px;margin-top:15px}
+.sub,small{font-size:13px;color:var(--muted)}strong,b{font-weight:650}kbd,code,.num{font:14px/1.45 ui-monospace,monospace}
+.badge{font-weight:620;font-size:12px;background:#e9eef2;color:#324759;padding:4px 9px;border-radius:4px;display:inline-block;line-height:1.25}
+.badge.ok{background:#d9f0e8;color:#005546}.badge.pending{background:#fff1ce;color:#794b06}.badge.flag{background:#ffe0d6;color:#892707}
+.badge.hold{background:#ffcf8a;color:#532900;text-transform:uppercase;letter-spacing:.05em}
+aside,article{border:1px solid var(--edge);border-radius:10px;background:white;min-width:0;overflow:auto;scrollbar-gutter:stable}
+main{display:grid;grid-template-columns:minmax(290px,28%) minmax(0,1fr);margin:0 3vw 36px;gap:18px;align-items:start}
+aside{position:sticky;top:10px;max-height:calc(100vh - 20px)}
+article{padding:22px 26px 32px}form{position:sticky;top:0;background:white;padding:15px;display:grid;gap:9px;border-bottom:1px solid var(--edge)}
+input,select,button{font:inherit;color:var(--ink);background:white;cursor:pointer;max-width:100%}input,select{border:1px solid #a2b5c0;border-radius:6px;padding:8px;min-width:0}
+input{width:100%;cursor:text}select{font-size:13px}button{border:0;text-align:left}
+button:focus-visible,a:focus-visible,select:focus-visible,input:focus-visible{outline:3px solid #c17906;outline-offset:-2px}
+#items button{display:block;width:100%;padding:11px 16px;border-bottom:1px solid #edf1f3}
+#items button:hover{background:#f3fafa}#items button[aria-pressed=true]{background:#e4f5f1;box-shadow:inset 4px 0 var(--accent)}
+#items button span{display:block;overflow-wrap:anywhere}#items button b{margin-right:10px}.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:6px}
+form select{min-width:0;width:100%}form{grid-template-columns:minmax(0,1fr)}
+#clear{padding:0;background:none;color:var(--accent);font-size:13px;text-decoration:underline;text-underline-offset:3px}
+.statusline{display:flex;gap:10px;align-items:baseline;justify-content:space-between}.statusline button{flex-shrink:0}
+#samples{display:flex;gap:7px 15px;flex-wrap:wrap;margin:0 3vw 16px;align-items:center}
+#samples button{font-size:13px;color:#075c56;background:none;padding:0;border-bottom:1px solid #84aaa7}
+#samples button:hover{color:#062634;border-color:currentColor}
+#items button .badge{font-size:11px;width:max-content;max-width:100%;margin-top:4px}
+#items button small{overflow-wrap:anywhere}.selected{border-left-color:#947528;background:#fff8e6}
+article{scroll-margin-top:12px}article .layers select{max-width:100%}
+.lead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}.lead h2{margin:0}
+.location{border-top:1px solid var(--edge);padding-top:9px;display:grid;grid-template-columns:1fr minmax(150px,22%);gap:20px;margin:14px 0 8px}
+svg{width:100%;max-height:165px}svg text{font:12px system-ui}
+.block{background:#f2f7f7;border-left:4px solid #3f8b85;padding:14px 17px;margin:14px 0;border-radius:0 6px 6px 0}
+.block b{display:block;font-size:13px;color:#184b51;margin-bottom:3px}.block p:last-child{margin-bottom:0}.block.warn{background:#fff7eb;border-color:#da8e36}
+details{border-top:1px solid var(--edge);padding:11px 0}summary{cursor:pointer;font-weight:620;display:flex;align-items:center;gap:12px;flex-wrap:wrap}summary:before{content:'+';color:var(--accent)}
+details[open]>summary:before{content:'−'}summary .badge{margin-left:auto}details p,details table{margin-top:10px}
+.wrap{overflow:auto}table{border-collapse:collapse;text-align:left;font-size:13px;width:100%}td,th{border-bottom:1px solid var(--edge);padding:7px 9px;overflow-wrap:anywhere;vertical-align:top}
+th{background:#f0f4f5}p,.doc,code{overflow-wrap:anywhere}.doc{margin:12px 0 15px}
+#totals{font-size:14px;color:#36515f}.links{display:flex;flex-wrap:wrap;gap:15px}
+.artwork .plot{overflow:auto;max-height:480px}.artwork svg{width:100%;max-width:760px;max-height:none;display:block;margin:10px auto;background:#fafcfd;border:1px solid var(--edge);border-radius:5px}
+.artwork svg text{font-size:15px}
+.layers{display:flex;flex-wrap:wrap;gap:8px 14px;margin-top:10px}.layers label{display:flex;align-items:center;gap:5px;font-size:13px;font-weight:620;cursor:pointer}
+.layers input{width:auto;margin:0;cursor:pointer}
+.artwork details{padding:8px 0}.artwork details summary{font-size:14px;font-weight:500}
+@media(max-width:810px){main{display:block}aside{max-height:420px;position:static;margin-bottom:15px}header{display:block}article{padding:15px}.location{grid-template-columns:1fr}svg{max-width:190px}nav{gap:12px}nav small{margin-left:0}}
+@media print{nav,aside,header{display:none}main{display:block;margin:0}article{border:none;overflow:visible}article:before{content:'Revision B · Engineering hold';font-weight:bold}details>*,details:not([open])>*{display:block}details{break-inside:avoid}body{background:white;font-size:11pt}}
+</style></head><body>
+<nav><strong>REVISION B · DUAL H</strong><span class="badge hold">Engineering hold</span>
+<a href="SUMMARY.md">Owner summary</a><a href="parts.csv">Orders</a><a href="checks.csv">All checks</a><a href="sources.csv">Sources</a><small id="seal"></small></nav>
+<header><div><h1>Component qualification</h1><p id="totals"></p><p class="sub">Local engineering review. No fabrication, purchase, distribution or powered work.</p></div>
+<div><a href="thermal.csv">Temperatures</a> · <a href="coverage.csv">Coverage table</a> · <a href="manifest.json">File hashes</a></div></header>
+<div id="samples"><strong class="sub">Start with a finding</strong></div>
+<main><aside><form onsubmit="return false">
+<label for="search"><b>Find a part or signal</b></label>
+<input id="search" type="search" placeholder="U104, AU_SW or a part number" autocomplete="off">
+<select id="scope" aria-label="Check"><option value="">All 19 checks</option></select>
+<div class="two">
+<select id="risk" aria-label="Risk"><option value="">All risks</option><option>critical</option><option>high</option><option>review</option><option>feature</option></select>
+<select id="status" aria-label="Finding"><option value="">All findings</option><option value="omit">Omitted parts</option><option value="feature">Board only</option></select>
+</div><div class="statusline"><span class="sub" id="count" aria-live="polite"></span><button type="button" id="clear">Reset</button></div></form><div id="items"></div></aside>
+<article id="detail" aria-live="polite"><noscript>Enable local JavaScript for the viewer or open the CSV files directly.</noscript></article>
+</main>
+<script id="audit" type="application/json">@@REVIEW@@</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const db=JSON.parse($('audit').textContent), s=db.summary, detail=$('detail'), items=$('items');
+$('seal').textContent='PCB '+s.board_sha256.slice(0,12)+(s.archive_sha256?' · ZIP '+s.archive_sha256.slice(0,12):' · Draft');
+$('totals').textContent=s.order_codes+' order codes · '+s.counts.orderable.toLocaleString('en-US')+' component positions · '+s.identity_partial+' order gaps · '+s.fully_qualified+' fully qualified';
+function make(parent,tag,text,cn){let e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cn)e.className=cn;parent.append(e);return e}
+function label(parent,text){
+ let mood=({'critical':'flag','high':'pending','discrepancy':'flag','verified within scope':'ok','partial':'pending','unverified':'pending'})[text]||'';
+ return make(parent,'span',text,'badge '+mood);
+}
+function expandable(title,status,open=false){
+ let d=make(detail,'details');d.open=open;let sum=make(d,'summary',title);if(status)label(sum,status);return d;
+}
+function line(d,k,v){if(!v)return;make(d,'b',k);make(d,'p',v)}
+function leadView(p,rows){
+ const part=expandable('Can a narrow lead miss the solder?',null,true);
+ make(part,'p','These are separate positions from the exported artwork. Choose a terminal and a placement trial. The stencil prints solder paste. The mask opening exposes the copper.');
+ const menus=make(part,'div',undefined,'layers');
+ const pick=(name,pairs,value)=>{
+   const label=make(menus,'label',name+' ');
+   const e=make(label,'select');
+   for(const [k,t] of pairs)make(e,'option',t).value=k;
+   e.value=value;
+   e.onchange=render;return e;
+ };
+ const entries=new Map(rows.map(r=>[r.package+' '+r.pin,(p.ref==='U2402'?r.package+' · ':'')+r.pin+' '+r.net]));
+ const pin=pick('Pin',entries,p.ref==='U2401'?'RMQ0024A 5':entries.keys().next().value);
+ const mode=pick('Trial',[
+   ['study primary','50 µm · full lateral allowance'],
+   ['study lower_frame','50 µm · tighter lead grouping'],
+   ['study constant','50 µm · fixed lead offset'],
+   ['local30 primary','30 µm · tighter registration'],
+   ['local20 primary','20 µm · tighter registration']
+ ],'study primary');
+ const ns='http://www.w3.org/2000/svg';
+ const svg=document.createElementNS(ns,'svg');
+ svg.setAttribute('role','img');
+ svg.style.cssText='width:100%;height:245px;display:block;background:#f8faf9;margin:10px 0';
+ part.append(svg);
+ const layers=make(part,'div',undefined,'layers');
+ const controls=[],colors=['#a86222','#2a6a56','#2168b3','#622f97','#ba292d'];
+ ['Pad after etch','Mask opening','Paste','Lead','Common area'].forEach((title,i)=>{
+    const label=make(layers,'label'),b=make(label,'input');
+    b.type='checkbox';b.checked=true;
+    make(label,'b',title).style.color=colors[i];
+    b.onchange=render;controls.push(b);
+ });
+ const text=make(part,'p');text.setAttribute('aria-live','polite');
+ const measures=make(part,'div',undefined,'block');
+ function render(){
+   const r=rows.find(v=>v.package+' '+v.pin===pin.value && v.trial+' '+v.model===mode.value);
+   svg.replaceChildren();
+   svg.setAttribute('aria-label','Solder overlay for '+p.ref+' pin '+r.pin+' in local package coordinates');
+   const xy=r.polygons.join(' ').trim().split(/\s+/).map(pair=>pair.split(',').map(Number));
+   const xx=xy.map(z=>z[0]),yy=xy.map(z=>z[1]);
+   const left=Math.min(...xx)-.04,top=Math.min(...yy)-.04;
+   const width=Math.max(...xx)+.04-left,height=Math.max(...yy)+.04-top;
+   svg.setAttribute('viewBox',[left,top,width,height+.07].join(' '));
+   const draw=(type,attrs)=>{
+     const a=document.createElementNS(ns,type);
+     Object.entries(attrs).forEach(([k,v])=>a.setAttribute(k,String(v)));
+     svg.append(a);return a;
+   };
+   r.polygons.forEach((points,i)=>{
+      if(!points||!controls[i].checked)return;
+      let g=draw('polygon',{points,fill:colors[i],'fill-opacity':[.2,.04,.16,.38,.9][i],stroke:colors[i],
+                             'stroke-width':1.5,'vector-effect':'non-scaling-stroke'});
+      if(i===1||i===2)g.setAttribute('stroke-dasharray',i===1?'2 2':'6 3');
+   });
+   draw('path',{d:'M'+(left+.04)+' '+(top+height+.012)+'h.1m0 -.009v.018m-.1 0v-.018',stroke:'#183450','stroke-width':.004});
+   const um=x=>Math.round(x*1000)+' µm';
+   text.textContent=(r.common_mm2>1e-11?'Shared area '+r.common_mm2.toFixed(6)+' mm².':'No common patch in this pose.')+
+      ' Paste gap '+(1000*r.print_gap_mm).toFixed(2)+' µm. Gap to exposed pad '+(1000*r.exposed_gap_mm).toFixed(2)+' µm.';
+   measures.textContent='Scale bar 100 µm. Lead offset '+um(r.lead_shift_mm)+', body shift ('+um(r.body_dx_mm)+', '+um(r.body_dy_mm)+
+     '), rotation '+r.turn_deg+'°, mask shift '+um(r.mask_mm)+', stencil shift '+um(r.paste_mm)+'. The model excludes molten solder movement.';
+ }
+ render();
+}
+function contactPlot(p,cases){
+ const part=expandable('Can one lead reach another net?',null,true);
+ const first=cases[0];
+ make(part,'p','Pin '+first.pin+' ('+first.net+') and pad '+first.other_pin+' ('+first.other_net+'). Top view in local package coordinates before board rotation.');
+ const select=make(part,'select');select.setAttribute('aria-label','Registration and lead projection scenario');
+ const names={center:'Centered',tight:'Tight',study:'Middle',adjusted:'30 µm trial',local20:'20 µm trial',loose:'Loose'};
+ const readings={edge:'depth from body edge',metal:'depth from metal edge'};
+ const flexible=cases.some(v=>v.reading==='metal');
+ let initial=0;
+ cases.forEach((q,i)=>{
+   let desc=names[q.scenario]+(q.relative?' · include lead error':' · no lead error')+(flexible?' · '+readings[q.reading]:'');
+   make(select,'option',desc).value=String(i);
+   if(q.scenario==='study' && q.relative)initial=i;
+ });
+ const svg=document.createElementNS('http://www.w3.org/2000/svg','svg');
+ svg.style.cssText='width:100%;height:276px;display:block;background:#f8faf9;margin:12px 0';
+ svg.setAttribute('role','img');part.append(svg);
+ const legend=make(part,'div',undefined,'layers');
+ const detail=make(part,'div',undefined,'block');
+ const score=make(part,'p');score.setAttribute('aria-live','polite');
+ const colors=['#5830a1','#298277','#1162ae','#bf6725','#1162ae','#c32020'];
+ const labels=['Lead','Intended copper','Paste','Neighbor copper','Neighbor paste','Shared overlap'];
+ const layers=[];
+ for(let i of [0,1,3,2,5]){
+   let label=make(legend,'label'),box=make(label,'input');box.type='checkbox';box.checked=true;
+   let key=make(label,'b',labels[i]);key.style.color=colors[i];
+   box.onchange=()=>render();layers[i]=box;
+ }
+ make(part,'p','The model translates the whole component and stencil, then rotates the part around its center. The diagrams show selected extremes before soldering. They cannot establish a short or assembly yield.','sub');
+ function render(){
+   let q=cases[Number(select.value)];
+   let range=q.polygons.filter(Boolean).flatMap(points=>points.split(' ').map(t=>t.split(',').map(Number)));
+   let xs=range.map(x=>x[0]),ys=range.map(x=>x[1]),x0=Math.min(...xs)-.12,y0=Math.min(...ys)-.12;
+   let w=Math.max(...xs)-x0+.12,h=Math.max(...ys)-y0+.12;
+   svg.setAttribute('viewBox',[x0,y0,w,h].join(' '));svg.replaceChildren();
+   svg.setAttribute('aria-label',p.ref+' pin '+q.pin+' and pad '+q.other_pin+' with '+names[q.scenario]+' placement errors');
+   function draw(type,attrs){
+     let el=document.createElementNS(svg.namespaceURI,type);
+     for(const [k,v] of Object.entries(attrs))el.setAttribute(k,String(v));
+     svg.append(el);return el;
+   }
+   for(let i of [1,3,2,4,0,5]){
+     if(!q.polygons[i] || !layers[i===4?2:i].checked)continue;
+     let paste=i===2||i===4;
+     let g=draw('polygon',{points:q.polygons[i],fill:colors[i],'fill-opacity':paste ? .08:(i===5?1:.32),
+           stroke:colors[i],'stroke-width':i===5?2:1.45,'vector-effect':'non-scaling-stroke'});
+     if(paste)g.setAttribute('stroke-dasharray','5 3');
+     let t=document.createElementNS(svg.namespaceURI,'title');t.textContent=labels[i];g.append(t);
+   }
+   let len=[.05,.1,.25,.5,1,2].filter(y=>y<w*.32).pop()||.05;
+   let a=x0+.045,b=y0+h-.06;
+   draw('path',{d:'M'+a+' '+b+'h'+len+'m0 -.015v.03m-'+len+' 0v-.03',stroke:'#183450','stroke-width':.012});
+   detail.textContent='Reference bar '+len+' mm. Placement shift '+Math.round(q.movement_mm*1000)+' µm along '+(q.sign<0?'−':'+')+q.direction.toUpperCase()+
+     ', rotation '+q.yaw_deg+'°, extra lead offset '+Math.round(q.extra_mm*1000)+' µm, copper growth '+Math.round(q.edge_mm*1000)+
+     ' µm and opposing paste shift '+Math.round(q.paste_shift_mm*1000)+' µm.';
+   const fmt=n=>n.toFixed(5);
+   score.textContent='Lead over both copper and paste, in mm². Intended pad '+fmt(q.own_common_mm2)+
+     ', neighboring pad '+fmt(q.other_common_mm2)+'. Over the neighboring copper alone the area is '+fmt(q.other_land_mm2)+
+     ' mm². Over neighboring paste it is '+fmt(q.other_paste_mm2)+' mm².';
+ }
+ select.value=String(initial);select.onchange=render;render();
+}
+function tab(d,heading,fields,records){
+ let h=make(d,'div',undefined,'wrap'),table=make(h,'table'),r=make(table,'tr');
+ for(let x of heading)make(r,'th',x);
+ for(let q of records){r=make(table,'tr');for(let field of fields)make(r,'td',q[field]??'—')}
+}
+function map(parent,p){
+ const ns='http://www.w3.org/2000/svg',svg=document.createElementNS(ns,'svg');svg.setAttribute('viewBox','-5 -5 304 252');svg.setAttribute('role','img');
+ svg.setAttribute('aria-label',p.ref+' location on the board, component side');parent.append(svg);
+ function add(tag,attrs){let e=document.createElementNS(ns,tag);for(const [k,v] of Object.entries(attrs))e.setAttribute(k,v);svg.append(e);return e}
+ add('rect',{width:294,height:242,fill:'#e1f3ef',stroke:'#315858','stroke-width':2,rx:4});
+ for(let v of Object.values(db.positions)){
+  if(v.ref===p.ref)continue;
+  add('circle',{cx:v.x_mm,cy:v.y_mm,r:v.action==='mount'?2.4:1.25,fill:v.action==='mount'?'#485c64':'#8bafa9'});
+ }
+ add('circle',{cx:p.x_mm,cy:p.y_mm,r:12,fill:'white',stroke:'#9f3904','stroke-width':3});
+ add('circle',{cx:p.x_mm,cy:p.y_mm,r:6,fill:'#b74409'});
+}
+function drawing(p,sh){
+ const box=expandable('Dimensions in the ZIP',null);
+ box.className='artwork';
+ make(box,'p','Top view in board orientation. The copper, mask openings, stencil and holes come directly from the ZIP.','sub');
+ if(sh.body.length){
+   const [x,y,w,h,z]=sh.body;
+   make(box,'p','Modeled package envelope including leads · '+w+' × '+h+' mm on the board · '+z+' mm high','num');
+ }
+ let choices=make(box,'div',undefined,'layers'),g={};
+ const ns='http://www.w3.org/2000/svg';
+ function add(parent,tag,attrs,title){
+   let node=document.createElementNS(ns,tag);
+   for(let [k,v] of Object.entries(attrs))node.setAttribute(k,v);
+   if(title)add(node,'title',{}).textContent=title;
+   parent.append(node);return node;
+ }
+ const draw=make(box,'div',undefined,'plot');
+ const plot=add(draw,'svg',{viewBox:'0 0 720 362',role:'img','aria-label':'Measured front plots for '+p.ref});
+ let x0=p.x_mm,x1=p.x_mm,y0=p.y_mm,y1=p.y_mm;
+ function grow(x,y,w,h){x0=Math.min(x0,x-w/2);x1=Math.max(x1,x+w/2);y0=Math.min(y0,y-h/2);y1=Math.max(y1,y+h/2)}
+ if(sh.body.length)grow(...sh.body);
+ for(let [l,num,s,x,y,w,h] of sh.pads)grow(x,y,w,h);
+ for(let [x,y,d] of sh.holes)grow(x,y,d,d);
+ const scale=Math.min(610/(x1-x0),248/(y1-y0));
+ const X=x=>360+scale*(x-(x0+x1)/2),Y=y=>166+scale*(y-(y0+y1)/2);
+ function layer(k,name,color,exists=true){
+  g[k]=add(plot,'g',{'data-layer':k});
+  if(!exists)return;
+  let tag=make(choices,'label'),choice=make(tag,'input');
+  choice.type='checkbox';choice.checked=true;choice.style.accentColor=color;
+  choice.onchange=()=>g[k].style.display=choice.checked?'':'none';
+  make(tag,'span',name).style.color=color;
+ }
+ layer('copper','Copper','#a55214',sh.pads.some(q=>q[0]==='F_Cu'));
+ layer('paste','Stencil','#1d579c',sh.pads.some(q=>q[0]==='F_Paste'));
+ layer('mask','Mask opening','#006254',sh.mask.length);
+ layer('drill','Drill','#475962',sh.holes.length);
+ layer('body','Envelope','#813780',sh.body.length);
+ layer('keep','Contact reserve','#b13733',!!sh.restricted);
+ layer('tails','Illustrated terminal','#542889',!!sh.tails);
+ layer('names','Pins','#122233',sh.pads.some(q=>q[1]));
+ const extra=make(box,'p','','sub'),cells=[];
+ const fmt=v=>Number(v.toFixed(5))+'';
+ if(sh.body.length){
+   let [x,y,w,h]=sh.body;
+   add(g.body,'rect',{x:X(x-w/2),y:Y(y-h/2),width:w*scale,height:h*scale,fill:'none',stroke:'#813780','stroke-width':2,'stroke-dasharray':'6 5'});
+ }
+ let zoom=make(choices,'select');zoom.setAttribute('aria-label','Drawing zoom');
+ for(let z of [1,2,4,8])make(zoom,'option',z===1?'Fit':z+'×').value=z;
+ zoom.onchange=()=>{
+   let x=(draw.scrollLeft+draw.clientWidth*.5)/draw.scrollWidth;
+   let y=(draw.scrollTop+draw.clientHeight*.5)/draw.scrollHeight;
+   plot.style.width=(Number(zoom.value)*100)+'%';plot.style.maxWidth=Number(zoom.value)===1?'760px':'none';
+   draw.scrollLeft=x*draw.scrollWidth-draw.clientWidth*.5;
+   draw.scrollTop=y*draw.scrollHeight-draw.clientHeight*.5;
+ };
+ let counts=0,initial=null;
+ for(let [l,num,s,x,y,w,h,r] of sh.pads){
+   const a=l==='F_Cu',type=a?'Copper':'Stencil';
+   let note=type+(num?' · pin '+num+' · '+s:'')+' · '+w+' × '+h+' mm'+(r?' · radius '+r+' mm':'');
+   let el=add(g[a?'copper':'paste'],'rect',{x:X(x-w/2),y:Y(y-h/2),width:w*scale,height:h*scale,rx:r*scale,
+       fill:a?'#eaad5a':'#457cbe','fill-opacity':a ? .94 : .67,stroke:a?'#a55214':'#2f5585','stroke-width':.85},note);
+   el.onpointerenter=()=>extra.textContent=note;el.onclick=el.onpointerenter;
+   if(a){
+     const fs=Math.min(18,Math.min(w*1.27/Math.max(num.length,1),h*.82)*scale);
+     if(fs>=3.6){
+        let txt=add(g.names,'text',{x:X(x),y:Y(y),'text-anchor':'middle','dominant-baseline':'central',
+            fill:'#102034','paint-order':'stroke',stroke:'#fff','stroke-width':Math.min(2,fs*.17),'pointer-events':'none'});
+        txt.style.font='bold '+fs+'px system-ui';txt.textContent=num;
+     }
+     if(num==='1')initial=note;
+     counts++;
+   }
+   cells.push({type,pin:num,x:fmt(x),y:fmt(y),w:fmt(w),h:fmt(h),r:fmt(r)});
+ }
+ for(let [label,objects,name] of [['keep',sh.restricted,'Reserved area'],['tails',sh.tails,'Example terminal']]){
+   for(let [num,x,y,w,h,gap] of objects||[]){
+     const ink=label==='keep'?'#b13733':'#542889';
+     const title=name+' · pin '+num+' · '+w+' × '+h+' mm'+(gap!=null?' · other copper '+gap+' µm away in source':' · illustrative only');
+     const ele=add(g[label],'rect',{x:X(x-w/2),y:Y(y-h/2),width:w*scale,height:h*scale,
+       stroke:ink,'stroke-width':1.15,fill:ink,'fill-opacity':.40},title);
+     ele.onpointerenter=()=>extra.textContent=title;ele.onclick=ele.onpointerenter;
+     cells.push({type:name,pin:num,x:fmt(x),y:fmt(y),w:fmt(w),h:fmt(h),r:'—'});
+   }
+ }
+ for(let coords of sh.mask){
+   let points=coords.split(' ').map(set=>{let [x,y]=set.split(',').map(Number);return X(x).toFixed(3)+','+Y(y).toFixed(3)}).join(' ');
+   add(g.mask,'polygon',{points,fill:'none',stroke:'#007968','stroke-width':1.6,'pointer-events':'none'});
+ }
+ for(let [x,y,d] of sh.holes){
+   let title='Drill · '+d+' mm';
+   let hole=add(g.drill,'circle',{cx:X(x),cy:Y(y),r:d*scale/2,fill:'white',stroke:'#475962','stroke-width':2},title);
+   hole.onpointerenter=()=>extra.textContent=title;hole.onclick=hole.onpointerenter;
+   cells.push({type:'Drill',pin:'',x:fmt(x),y:fmt(y),w:fmt(d),h:fmt(d),r:fmt(d/2)});
+ }
+ let width=[.01,.02,.05,.1,.2,.5,1,2,5,10].filter(v=>v*scale<=158).pop()||.01;
+ let end=30+width*scale;
+ add(plot,'path',{d:'M30 324v10m0 -5H'+end+'m0 -5v10',stroke:'#233950','stroke-width':2,fill:'none'});
+ add(plot,'text',{x:end+8,y:334,fill:'#233950'}).textContent=width+' mm';
+ add(plot,'text',{x:690,y:334,'text-anchor':'end',fill:'#405765'}).textContent=p.ref+'   /   '+p.degrees+'°   /   '+counts+' copper pads';
+ extra.textContent=initial||'Select a feature for dimensions.';
+ if(sh.restricted)make(box,'p','Hirose reserves the red areas for contacts. Both mating pairs are rigid. Verify seating, alignment and restraint.','sub');
+ if(sh.tails)make(box,'p','Purple strips illustrate the JST drawing. The solderable dimensions and tolerances remain unverified.','sub');
+ if(sh.body.length)make(box,'p','The dashed envelope uses the component drawing and the assumed mounting center. Verify assembly tolerances separately.','sub');
+ let table=make(box,'details');make(table,'summary','Individual plotted dimensions in mm');
+ tab(table,['Feature','Pin','X','Y','Width','Height','Radius'],['type','pin','x','y','w','h','r'],cells);
+}
+function show(ref){
+ let p=db.positions[ref];
+ detail.replaceChildren();
+ if(!p)return;
+ const part=db.parts[p.mpn],use=db.uses[ref],pins=db.contacts[ref]||[],checks=db.checks[ref];
+ for(let el of items.children)el.setAttribute('aria-pressed',el.dataset.ref===ref?'true':'false');
+ let top=make(detail,'div',undefined,'lead');
+ make(top,'h2',p.ref+'  '+(p.mpn||p.value));label(top,p.risk);label(top,p.action);
+ make(detail,'p',[p.manufacturer,p.value,p.use,p.duty].filter(Boolean).join(' · '));
+ if(p.reason)make(detail,'p',p.reason,'block warn');
+ const chosen=$('scope').value;
+ let shown=chosen||(db.levels.includes($('status').value)&&checks?Object.keys(checks).find(k=>checks[k][0]===$('status').value):'');
+ if(checks && shown){
+   let [result,why,what]=checks[shown],box=make(detail,'div',undefined,'block selected');
+   let title=make(box,'div',undefined,'lead');make(title,'b',db.headings[shown]);label(title,result);
+   make(box,'p',why);if(what)line(box,'Next check',what);
+ }
+ let here=make(detail,'div',undefined,'location'),loc=make(here,'div');
+ make(loc,'p',p.footprint,'num');
+ make(loc,'p','Board position '+p.x_mm+', '+p.y_mm+' mm · '+p.side+' · '+p.degrees+'°');
+ if(p.drawing_page)make(loc,'p','Assembly sheet '+p.drawing_page+' · Zone '+p.zone);
+ if(part)make(loc,'p',part.positions+' positions with this code · '+part.fit+' fitted · '+part.omit+' omitted','sub');
+ map(here,p);
+ if(use){
+  let box=make(detail,'div',undefined,'block');
+  line(box,'Operating comparison',use.operating);line(box,'Supply estimates',use.supplies);
+  let bad=make(detail,'div',undefined,'block warn');line(bad,'Fault or overload',checks.fault[1]);line(bad,'Next check',checks.fault[2]||use.next);
+  make(detail,'p','Simulated conditions and maker limits are separate. A verified comparison applies only to the named check.','sub');
+  let q=expandable('Exact part and limits',part.identity);
+  line(q,'Manufacturer and order',part.manufacturer+' · '+part.order_scope);line(q,'Package',part.package);
+  line(q,'Specified limits',part.manufacturer_limits);line(q,'Dimensions in mm',part.dimensions_mm);
+  if(use.switching)line(expandable('Switching events','partial'),'Simulated pulse estimates',use.switching);
+ }
+ if(db.shapes[ref])drawing(p,db.shapes[ref]);
+ if(db.narrow[ref])leadView(p,db.narrow[ref]);
+ if(db.encounters[ref])contactPlot(p,db.encounters[ref]);
+ if(pins.length){
+  let d=expandable('Pin assignments · '+pins.length,checks?checks.pins[0]:'N/A');
+  tab(d,['Pin','Function','Schematic','Expected','Actual','Pads','Centers in mm'],['pin','role','schematic','expected_net','actual_net','pads','centers_mm'],pins);
+  make(d,'p','A dash marks an intentional open. Pin numbers follow the mounted part.','sub');
+ }
+ if(checks){
+  make(detail,'h3','Evidence by check');
+  let names=Object.keys(db.headings);
+  names.sort((a,b)=>db.levels.indexOf(checks[a][0])-db.levels.indexOf(checks[b][0]));
+  for(let k of names){
+   let [status,evidence,next]=checks[k],q=expandable(db.headings[k],status,status==='discrepancy');
+   make(q,'p',evidence);if(next)make(q,'p',next,'sub');
+  }
+  let doc=expandable('Manufacturer references · '+part.sources,null,true);
+  for(let source of db.sources[p.mpn]){
+   let q=make(doc,'div',undefined,'doc');
+   let a=make(q,'a',source.kind+' · '+source.revision);
+   if(source.url.startsWith('https://')){a.href=source.url;a.rel='noopener noreferrer';a.target='_blank'}
+   make(q,'p',source.locate+' · '+source.provenance);
+   if(source.sha256)make(q,'code','SHA-256 '+source.sha256,'sub');else make(q,'p','Observation only. No retained source bytes.','sub');
+  }
+ }
+ let links=make(detail,'p',undefined,'links');
+ for(let [url,name] of [['pins.csv','All pins'],['pads.csv','Pad dimensions'],['uses.csv','Application details'],['positions.csv','All placements']]){
+  let el=make(links,'a',name);el.href=url
+ }
+ detail.scrollTop=0;
+}
+for(let [key,name] of Object.entries(db.headings))make($('scope'),'option',name).value=key;
+for(let level of db.levels)make($('status'),'option',level[0].toUpperCase()+level.slice(1)).value=level;
+let order=Object.keys(db.positions),cache={};
+for(let ref of order){
+ let p=db.positions[ref],u=db.uses[ref]||{},table=db.contacts[ref]||[];
+ cache[ref]=[ref,p.use,p.value,p.duty,p.mpn,p.manufacturer,p.footprint,u.connections,table.map(i=>i.role+' '+i.actual_net).join(' ')].join(' ').toLowerCase();
+}
+function filter(){
+ let signal=$('search').value.trim().toLowerCase(),needle=signal.split(/\s+/),risk=$('risk').value,pick=$('status').value,key=$('scope').value;
+ let match=order.filter(r=>{
+  let q=db.positions[r],scope=db.checks[r];
+  if(risk&&risk!==q.risk)return false;
+  if(key&&(!scope||!scope[key]))return false;
+  if(db.levels.includes(pick)&&(!scope||!(key?[scope[key]]:Object.values(scope)).some(row=>row[0]===pick)))return false;
+  if((pick==='omit'&&q.action!=='omit')||(pick==='feature'&&q.risk!=='feature'))return false;
+  return needle.every(x=>cache[r].includes(x));
+ });
+ let exact=match.indexOf(signal.toUpperCase());if(exact>0)match.unshift(...match.splice(exact,1));
+ items.replaceChildren();$('count').textContent=match.length+' positions · '+new Set(match.map(r=>db.positions[r]).filter(p=>p.risk!=='feature').map(p=>p.mpn)).size+' order codes';
+ let fragment=document.createDocumentFragment();
+ for(let r of match){
+  let p=db.positions[r],el=make(fragment,'button');el.type='button';el.dataset.ref=r;
+  make(el,'b',r);make(el,'small',p.use||p.action);make(el,'span',p.mpn||p.value,'num');
+  if(key)label(el,db.checks[r][key][0]);
+  el.onclick=()=>{show(r);location.hash=r;detail.scrollIntoView({block:'start'})};
+ }
+ items.append(fragment);items.parentElement.scrollTop=0;
+ if(!match.length){detail.replaceChildren();make(detail,'h3','No matching positions');make(detail,'p','Try another signal or clear a filter.');return}
+ let requested=location.hash.slice(1);
+ show(match.includes(requested)&&!signal?requested:(signal||!match.includes('U2401')?match[0]:'U2401'));
+}
+$('search').addEventListener('input',filter);
+for(let n of ['risk','status','scope'])$(n).addEventListener('change',filter);
+function focusCheck(ref='',key=''){
+ $('search').value=ref;$('risk').value='';$('status').value='';$('scope').value=key;
+ filter(); if(ref){location.hash=ref;if(innerWidth<=810)detail.scrollIntoView()}
+}
+$('clear').onclick=()=>{focusCheck();$('search').focus()};
+for(let [ref,key,title] of [['U2401','contact','Lead alignment'],['U2402','paste','Ground stencil'],
+  ['J2501','clearance','Module fit'],['U902','fault','Power fault'],['U1401','model','Sensor noise'],
+  ['R2304','placement','Optional part']]){
+ if(!db.checks[ref])continue;
+ const b=make($('samples'),'button',ref+' · '+title);b.onclick=()=>focusCheck(ref,key);
+}
+window.addEventListener('hashchange',()=>{let r=location.hash.slice(1);if(db.positions[r]&&Array.from(items.children).some(b=>b.dataset.ref===r))show(r)});
+filter();
+</script></body></html>

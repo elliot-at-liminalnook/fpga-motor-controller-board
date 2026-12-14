@@ -1,4 +1,4 @@
-"""Check the plan in a full Git checkout. Never unpack or run archived code."""
+"""Check the plan and selected held evidence. Never execute code from an archive."""
 from pathlib import Path
 from hashlib import sha256
 import argparse
@@ -56,7 +56,7 @@ def baseline():
         require(not re.fullmatch(r'(sim/[^/]+/(run|dual)|board/[^/]+/(budget|check|planted)|docs/reference/[^/]+/verify|docs/research/[^/]+|fpga/dual/tests/test_[^/]+)\.py',p),p)
     print('PASS A engineering sources, board and build boundary')
 
-def documents():
+def documents(*,require_b_outputs=False):
     req=(ROOT/'REQUIREMENTS.md').read_text()
     matrix=(ROOT/'VERIFICATION.md').read_text()
     ids=re.findall(r'^\| ([A-Z]+\d+) \|.*?\| (V[0-9, V]+) \|$',req,re.M)
@@ -68,7 +68,11 @@ def documents():
     risks=re.findall(r'^\| (R\d+) P[01] .*?\| (V[0-9, V]+)\.',(HERE/'AUDIT.md').read_text(),re.M)
     require(len(dict(risks))==11 and all(t in gates for _,vs in risks for t in vs.split(', ')),'risk mapping')
     files=list(ROOT.glob('*.md'))+list(HERE.glob('*.md'))+list((ROOT/'revb').glob('*.md'))+[HERE/'review.html']
+    board=ROOT/'board/rev-b'
+    for directory in ('','fields','qualification','independent','manufacturing'):
+        files.extend((board/directory).glob('*.md'))
     count=0
+    unavailable=set()
     for p in files:
         s=p.read_text()
         for u in re.findall(r'\]\(([^)]+)\)|href="([^"]+)"',s):
@@ -76,6 +80,9 @@ def documents():
             if '://' in url or url.startswith('mailto:'): continue
             name,_,anchor=url.partition('#')
             dst=(p.parent/name).resolve() if name else p
+            if not dst.exists() and dst.is_relative_to(board/'out') and not require_b_outputs:
+                unavailable.add(dst.relative_to(ROOT))
+                continue
             require(dst.exists() and dst.is_relative_to(ROOT),(p,url))
             if anchor:
                 body=dst.read_text()
@@ -86,22 +93,41 @@ def documents():
     principle=next(l for l in git('show',A+':AGENTS.md').splitlines() if l.startswith('Engineering conservatism'))
     for file in ['CLAUDE.md','AGENTS.md']:
         require(principle in (ROOT/file).read_text(),file)
+    for name in sorted(unavailable):
+        print('SKIPPED unavailable local B output',name)
     print('PASS 21 requirements, 11 risks, 10 gates,',count,'local references and guidance')
 
 def run():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--archive',type=Path)
+    parser.add_argument('--archive',type=Path,help='preserved Revision A ZIP')
+    parser.add_argument('--revb-archive',type=Path,help='actual B manufacturing review ZIP')
+    parser.add_argument('--revb-checkpoint',type=Path,help='outer B review bundle including the exact inner ZIP')
     args=parser.parse_args()
+    if args.revb_checkpoint and not args.revb_archive:
+        parser.error('--revb-checkpoint requires --revb-archive')
     for program,expected in [('screen','RESULTS.md'),('robustness','CORNERS.md'),('precision','PRECISION.md'),('bus_load','AIRTIME.md'),('wire',None)]:
         output=subprocess.check_output([sys.executable,'-B',str(HERE/(program+'.py'))],text=True)
         require(output==((HERE/expected).read_text() if expected else FRAME+'\n'),program)
         print('PASS', program)
-    documents()
+    documents(require_b_outputs=bool(args.revb_checkpoint))
     baseline()
     # Read back the local secondary coverage without starting solvers or
     # mistaking the preserved A archive for the B manufacturing ZIP.
-    subprocess.run([sys.executable,'-B',str(ROOT/'board/rev-b/independent/suite.py'),
-                    '--summary'],check=True)
+    b=ROOT/'board/rev-b'
+    selected=['--archive',str(args.revb_archive.resolve(strict=True))] if args.revb_archive else []
+    subprocess.run([sys.executable,'-B',str(b/'independent/suite.py'),'--summary',*selected],check=True)
+    if selected:
+        target='qualification/report.py'
+        option=['--verify']
+        if args.revb_checkpoint:
+            target='manufacturing/checkpoint.py'
+            option.append(str(args.revb_checkpoint.resolve(strict=True)))
+        # Resolve before changing directory. Pass user paths as distinct arguments.
+        subprocess.run(['bash','-c','set -e; source geometry_env.sh; exec python3 -B "$@"',
+                        'b-review',target,*selected,*option],cwd=b,check=True)
+        print('PASS B review correspondence only. Unresolved engineering checks remain on hold.')
+    else:
+        print('SKIPPED B archive and report. Use --revb-archive to select a ZIP.')
     if args.archive: verify_zip(args.archive)
     else: print('SKIPPED original local ZIP, use --archive to include it')
 
