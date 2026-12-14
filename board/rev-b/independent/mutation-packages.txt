@@ -1,0 +1,3 @@
+python-click 8.5.1-1 57ee5e51828ea4e664199a7eccab3535bfd3c510d4cf2fdcdd28b80f9e7c9d43 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/python-click-8.5.1-1-any.pkg.tar.zst 270443 E240B57E2C4630BA768E2F26FC1B547C8D8172C8
+verilator 5.054-1 c24a0ad193cacc1191d2469c5122fc1003a7d19a5618bed156422921da180454 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/verilator-5.054-1-x86_64.pkg.tar.zst 8801901 B5971F2C5C10A9A08C60030F786C63F330D7CB92
+yosys 0.66-1 7e2665d1c7a375022b93b5e651994d99efd96b0221225df0245d153f35e24842 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/yosys-0.66-1-x86_64.pkg.tar.zst 28491382 B5971F2C5C10A9A08C60030F786C63F330D7CB92

@@ -1,5 +1,7 @@
 # Revision B remains on engineering hold
 
+**December 14, 05:47 UTC.** [The control comparison](independent/MOTOR.md) reproduces slow response with extra delay. Retain both timing failures. The [support tests and proof](independent/MUTATION.md) account for all 255 injected changes. All 13 secondary adapters have now run on B designs. Their results expire on input changes. Rebuild and check the current report before packaging.
+
 **December 14, 05:26 UTC.** Review [the Ethernet and socket alignment sensitivity](qualification/ALIGNMENT.md) during assembly planning. Keep TI's exact example as the reference. The outward pad proposal remains a numerical comparison only. Include the shorted regulator, independent mechanical support and unresolved assembly holds in the readback report.
 
 **December 14, 05:05 UTC.** Keep the [FPGA overvoltage finding](qualification/CUTOFF.md) open. U902 can apply 5 V to the 3.3 V rail through its inductor. No series cutoff is fitted. A tighter setting could help slow faults. It cannot protect against a short across the switch. Include the [pin and alarm checks](qualification/SUPPLIES.md) in the final component report.

@@ -1,0 +1,2 @@
+python-tqdm 4.70.1-1 92c4b146a00e268855373e9c93e974d162ae5b580d37a3a138f36ca8d8ae581b https://fastly.mirror.pkgbuild.com/extra/os/x86_64/python-tqdm-4.70.1-1-any.pkg.tar.zst 138428 262A58EC6C51F7EA395B2E2DFDC3040B92ACA748
+verilator 5.054-1 c24a0ad193cacc1191d2469c5122fc1003a7d19a5618bed156422921da180454 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/verilator-5.054-1-x86_64.pkg.tar.zst 8801901 B5971F2C5C10A9A08C60030F786C63F330D7CB92

@@ -1,5 +1,7 @@
 # Project state · December 14, 2026
 
+**The [motor model](board/rev-b/independent/MOTOR.md) confirms a delay problem.** The high-power profile misses the step goals in one of nine modeled 50 µs cases and all nine 100 µs cases. The actual FPGA voltage replay covers locked rotors only. [Interlock mutation tests](board/rev-b/independent/MUTATION.md) detected 244 of 255 changes. A separate proof accounts for the other 11. All six [formal groups](board/rev-b/independent/FORMAL.md) passed again.
+
 **The [terminal overlap study](board/rev-b/qualification/ALIGNMENT.md) flags U2401 and the two module sockets.** The ten wider-spaced KEMET chips retain contact in all four scenarios. The Ethernet corners need placement and solder evidence even though the saved pads match the maker example.
 
 **The [logic supply fault](board/rev-b/qualification/CUTOFF.md) blocks release on PCB `bffa57f7`.** A short inside U902 can drive the FPGA above its 3.75 V absolute rating. The [normal voltage comparison](board/rev-b/qualification/SUPPLIES.md) covers 385 local pin pairs. It finds 45.6 mV of margin at the closest socket pair. Neither the hardware veto nor a software stop disconnects that supply.

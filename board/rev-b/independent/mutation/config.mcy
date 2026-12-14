@@ -1,0 +1,23 @@
+[options]
+size 256
+seed 918273
+tags ORIGINAL EXISTING NEW SURVIVED
+
+[script]
+read -sv support_guard.sv
+prep -top support_guard
+
+[files]
+support_guard.sv
+support_test.cpp
+
+[logic]
+tag(result("guard"))
+
+[report]
+print("Control", tags("ORIGINAL"), "existing", tags("EXISTING"), "new", tags("NEW"), "surviving", tags("SURVIVED"))
+
+[test guard]
+maxbatchsize 512
+expect ORIGINAL EXISTING NEW SURVIVED
+run python3 -B /adapter/mutation/score.py

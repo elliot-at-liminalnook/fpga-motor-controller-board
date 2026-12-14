@@ -1,5 +1,7 @@
 # Independent checks apply to the board and the extracted files
 
+**The [motor comparison](MOTOR.md) reproduces a timing risk.** Doubling the modeled delay to 100 µs causes all nine heavy response cases to miss the target. The [support interlock tests](MUTATION.md) detect 244 injected changes. A separate proof accounts for the 11 remaining changes.
+
 **A second calculation can expose an error in our model.** Agreement still depends on the copper, material values, contacts and loads we supplied. The [primary checks](../fields/README.md) remain mandatory. The [gate voltage problem](../fields/SWITCH-HOLD.md) remains open.
 
 The [run plan](../../../REV-B-PLAN.md#independent-checks-now-lead-steps-5-and-6) prioritizes KiPI, KiCad Thermal Sim and kicad-fab-check, followed by kisi, PyPEEC and PCB Thermal Lab. The [additional scope](../../../REV-B-PLAN.md#add-the-first-board-risk-checks-to-the-same-run) adds seven checks for first-board risks. Only local, isolated runs count as evidence. Report each comparison as pass, disagreement, failed execution, unsupported or skipped. A stale result is skipped. Each pass applies only to the stated scope.

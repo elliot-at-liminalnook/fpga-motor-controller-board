@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**Run [motor replay and delay checks](board/rev-b/independent/MOTOR.md) and [support logic mutation tests](board/rev-b/independent/MUTATION.md)** whenever control timing or protection changes. Report every surviving mutation separately from assertion hits. Only an equivalence proof with a working negative control can close a surviving change. Preserve the delay failures in the ordinary secondary report.
+
 **Check [terminal overlap](board/rev-b/qualification/ALIGNMENT.md) after a change to the footprint, component order or process.** Distinguish a zero mathematical lower bound from a geometric example of separation. Keep both separate from a measured open joint.
 
 **Recheck [each powered pin against its local return](board/rev-b/qualification/SUPPLIES.md) and [short each regulator's power switch in the fault model](board/rev-b/qualification/CUTOFF.md) after a supply change.** The present fault study covers U901 and U902. Keep the two battery-fed stages open. Verify normal operation, an early hardware veto and physical containment separately. Mark each excursion beyond maker data and retain the graph and table variants where they differ.

@@ -21,6 +21,7 @@ void opened(){
   g.applied=0;tick();assert(!g.motion_allowed);
   g.released=1;tick();assert(g.motion_allowed);
 }
+#include "support_edges.hpp"
 int main(){
   // A fresh ID cannot turn an old acquisition into a new observation.
   for(unsigned delay:{1u,36000u,0xffffffffu}){
@@ -68,5 +69,6 @@ int main(){
   tick();assert(!g.release_request);g.sample=g.released=1;tick();assert(g.trip);
   opened();
   for(int j=0;j<740000;++j){g.sample=(j%18000==0);tick();assert(g.motion_allowed);}
+  support_edges();
   std::cout<<"PASS loaded handoff, veto, stuck request, stale sample and release deadline\n";
 }
