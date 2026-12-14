@@ -95,7 +95,7 @@ def discovery(a):
         lines[n]=set()
         for i in (clear,d,clk):
             lines.setdefault(i,set())
-    order = list(TopologicalSorter(lines).static_order())
+    order = list(TopologicalSorter({k:sorted(v) for k,v in lines.items()}).static_order())
     terminals = set(order)-set(gates)-set(flops)-set(SUPPLY)
     need(len(flops)==6 and all(x in order for x in ['WAKE','A_ALLOW','B_DENY',
          'GRANTED','BOTH_OK','WAITING','A_REL_INT','B_REL_INT']), 'Permission endpoints')

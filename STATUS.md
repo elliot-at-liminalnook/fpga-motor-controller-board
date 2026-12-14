@@ -2,7 +2,9 @@
 
 **Revision B closed early on engineering hold at the owner's request.** The [Revision B handover](board/rev-b/HANDOVER.md) identifies the preserved manufacturing ZIP, outer review, component report, exact hashes and unfinished verification. No replacement package was generated after the last retests. Do not fabricate or operate this board.
 
-**[Revision C](REV-C-PLAN.md) starts December 14 at 17:27 UTC.** Use the next 24 hours for competing architectures and a shared FPGA, circuit and motor simulator. Preserve the held designs. No new PCB or manufacturing target.
+**[Revision C](REV-C-PLAN.md) started December 14 at 17:27 UTC.** Use the next 24 hours for competing architectures and a shared FPGA, circuit and motor simulator. Preserve the held designs. No new PCB or manufacturing target.
+
+The [C test platform](revc/README.md) exercised both sets of PWM outputs from real control logic after a modeled stop test and fresh commands. Read the [coverage](docs/rev-c/INTEGRATION.md), [wiring](docs/rev-c/BOUNDARY.md) and [brake monitoring limits](docs/rev-c/PERMISSION.md). This is software evidence. No design has been selected.
 
 ## December 14 findings and earlier build notes
 

@@ -1,0 +1,43 @@
+{
+  "flags": [
+    "-Wno-WIDTH"
+  ],
+  "inputs": {
+    "fpga/dual/rtl/foc_core2.v": "0878856a3a7a5978f3d3eaa191f725d30bb6b4044735948c57faee1969d53e6f",
+    "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+    "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+    "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+    "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+    "revb/rtl/pair.sv": "cbb35c3b4bd2013eb8beef36d0294ca79ab7e3844b5afacd99508c3e728851d5",
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+    "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+    "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+    "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+    "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+    "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+    "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+    "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+    "revc/rtl/machine.sv": "5625cde2e47dc5e03e9451bda0b6688f152a553c9df835e5bfedcb4f6da88da5",
+    "revc/rtl/node.sv": "b464245e0c1ee58b6c57e55630afd3a88b9d912810a85d38f09d6e2df4141c2c",
+    "revc/rtl/serial.sv": "13ab7e9d753c720e7952d602fe2d7fd151b8744ce21235b9751dde87ed20fd91",
+    "revc/test/node.cpp": "d93e0bb7c7b818312e87ee46acb1ac8b009c4cca9961fcf1af7cc7cda722f3a7"
+  },
+  "result": {
+    "diagnostic_words": 469,
+    "driven_mask": 4095,
+    "first_gate": 532805,
+    "grant": 468988,
+    "minimum_gap_ticks": 25,
+    "negative_tests": 7,
+    "request": 468701,
+    "samples": 469,
+    "scan_one_hot": 40,
+    "ticks": 844994
+  },
+  "tools": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  }
+}

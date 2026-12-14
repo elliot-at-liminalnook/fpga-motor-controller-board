@@ -1,0 +1,515 @@
+{
+  "board": "e631886711e3396d03088405a5d8bb518c564e266311212975fcb70307b5f1b6",
+  "bypassed": [
+    "A_ADC_N",
+    "A_MON_IN",
+    "A_REL_CMD",
+    "B_ADC_N",
+    "B_MON_IN",
+    "B_REL_CMD",
+    "CAL_N",
+    "CAN_RX",
+    "CAN_TX",
+    "CLK50",
+    "CRS_DV",
+    "MDC_SRC",
+    "MDIO",
+    "MON_CLK_SRC",
+    "MON_DATA_SRC",
+    "RX_D0",
+    "RX_D1",
+    "RX_ER",
+    "TX_D0_SRC",
+    "TX_D1_SRC",
+    "TX_EN_SRC"
+  ],
+  "contacts": {
+    "AU_PWMH_SRC": {
+      "ball": "L2",
+      "bit": 56,
+      "contact": "J2501.6"
+    },
+    "AU_PWML_SRC": {
+      "ball": "L1",
+      "bit": 53,
+      "contact": "J2501.8"
+    },
+    "AU_SD": {
+      "ball": "K1",
+      "bit": 43,
+      "contact": "J2501.10"
+    },
+    "AV_PWMH_SRC": {
+      "ball": "K2",
+      "bit": 46,
+      "contact": "J2501.12"
+    },
+    "AV_PWML_SRC": {
+      "ball": "J4",
+      "bit": 39,
+      "contact": "J2501.14"
+    },
+    "AV_SD": {
+      "ball": "K4",
+      "bit": 47,
+      "contact": "J2501.16"
+    },
+    "AW_PWMH_SRC": {
+      "ball": "G2",
+      "bit": 22,
+      "contact": "J2501.18"
+    },
+    "AW_PWML_SRC": {
+      "ball": "G1",
+      "bit": 19,
+      "contact": "J2501.20"
+    },
+    "AW_SD": {
+      "ball": "L4",
+      "bit": 58,
+      "contact": "J2501.22"
+    },
+    "A_ADC_N": {
+      "ball": "L6",
+      "bit": 60,
+      "contact": "J2502.30"
+    },
+    "A_ENC_A": {
+      "ball": "L3",
+      "bit": 57,
+      "contact": "J2501.24"
+    },
+    "A_ENC_B": {
+      "ball": "J1",
+      "bit": 35,
+      "contact": "J2501.26"
+    },
+    "A_ENC_D": {
+      "ball": "G4",
+      "bit": 23,
+      "contact": "J2501.30"
+    },
+    "A_ENC_Z": {
+      "ball": "J2",
+      "bit": 38,
+      "contact": "J2501.28"
+    },
+    "A_MON_IN": {
+      "ball": "H2",
+      "bit": 30,
+      "contact": "J2501.36"
+    },
+    "A_SSI": {
+      "ball": "H4",
+      "bit": 31,
+      "contact": "J2501.32"
+    },
+    "BU_PWMH_SRC": {
+      "ball": "K8",
+      "bit": 51,
+      "contact": "J2502.9"
+    },
+    "BU_PWML_SRC": {
+      "ball": "K5",
+      "bit": 48,
+      "contact": "J2502.10"
+    },
+    "BU_SD": {
+      "ball": "F7",
+      "bit": 18,
+      "contact": "J2502.11"
+    },
+    "BV_PWMH_SRC": {
+      "ball": "J5",
+      "bit": 40,
+      "contact": "J2502.6"
+    },
+    "BV_PWML_SRC": {
+      "ball": "J8",
+      "bit": 42,
+      "contact": "J2502.7"
+    },
+    "BV_SD": {
+      "ball": "L5",
+      "bit": 59,
+      "contact": "J2502.8"
+    },
+    "BW_PWMH_SRC": {
+      "ball": "L9",
+      "bit": 63,
+      "contact": "J2502.3"
+    },
+    "BW_PWML_SRC": {
+      "ball": "H5",
+      "bit": 32,
+      "contact": "J2502.4"
+    },
+    "BW_SD": {
+      "ball": "K9",
+      "bit": 52,
+      "contact": "J2502.5"
+    },
+    "B_ADC_N": {
+      "ball": "K6",
+      "bit": 49,
+      "contact": "J2502.32"
+    },
+    "B_ENC_A": {
+      "ball": "H8",
+      "bit": 34,
+      "contact": "J2502.12"
+    },
+    "B_ENC_B": {
+      "ball": "F6",
+      "bit": 17,
+      "contact": "J2502.13"
+    },
+    "B_ENC_D": {
+      "ball": "G7",
+      "bit": 25,
+      "contact": "J2502.16"
+    },
+    "B_ENC_Z": {
+      "ball": "H7",
+      "bit": 33,
+      "contact": "J2502.14"
+    },
+    "B_MON_IN": {
+      "ball": "B11",
+      "bit": 4,
+      "contact": "J2502.55"
+    },
+    "B_SSI": {
+      "ball": "G8",
+      "bit": 26,
+      "contact": "J2502.18"
+    },
+    "CAL_N": {
+      "ball": "K7",
+      "bit": 50,
+      "contact": "J2502.34"
+    },
+    "CAN_RX": {
+      "ball": "J7",
+      "bit": 41,
+      "contact": "J2502.36"
+    },
+    "CAN_TX": {
+      "ball": "A10",
+      "bit": 1,
+      "contact": "J2502.58"
+    },
+    "CLK50": {
+      "ball": "C11",
+      "bit": 7,
+      "contact": "J2502.51"
+    },
+    "CRS_DV": {
+      "ball": "H10",
+      "bit": 28,
+      "contact": "J2502.39"
+    },
+    "MDC_SRC": {
+      "ball": "J11",
+      "bit": 37,
+      "contact": "J2502.33"
+    },
+    "MDIO": {
+      "ball": "B10",
+      "bit": 3,
+      "contact": "J2502.57"
+    },
+    "MOD_ARM_REQ": {
+      "ball": "A1",
+      "bit": 0,
+      "contact": "J2501.11"
+    },
+    "MOD_A_LIVE": {
+      "ball": "F2",
+      "bit": 15,
+      "contact": "J2501.7"
+    },
+    "MOD_A_REL_CMD": {
+      "ball": "B3",
+      "bit": 5,
+      "contact": "J2502.19"
+    },
+    "MOD_B_LIVE": {
+      "ball": "F1",
+      "bit": 14,
+      "contact": "J2501.9"
+    },
+    "MOD_B_REL_CMD": {
+      "ball": "C3",
+      "bit": 8,
+      "contact": "J2502.21"
+    },
+    "MOD_SCAN_CLK_SRC": {
+      "ball": "E3",
+      "bit": 13,
+      "contact": "J2502.23"
+    },
+    "MON_CLK_SRC": {
+      "ball": "F5",
+      "bit": 16,
+      "contact": "J2502.20"
+    },
+    "MON_DATA_SRC": {
+      "ball": "G5",
+      "bit": 24,
+      "contact": "J2502.22"
+    },
+    "READ_A_CLOSED": {
+      "ball": "L7",
+      "bit": 61,
+      "contact": "J2502.38"
+    },
+    "READ_A_PUSH": {
+      "ball": "L11",
+      "bit": 55,
+      "contact": "J2502.48"
+    },
+    "READ_BOTH_OK": {
+      "ball": "K11",
+      "bit": 45,
+      "contact": "J2502.46"
+    },
+    "READ_B_CLOSED": {
+      "ball": "L8",
+      "bit": 62,
+      "contact": "J2502.40"
+    },
+    "READ_B_PUSH": {
+      "ball": "E11",
+      "bit": 12,
+      "contact": "J2502.52"
+    },
+    "READ_GRANTED": {
+      "ball": "K10",
+      "bit": 44,
+      "contact": "J2502.44"
+    },
+    "READ_POR_OK": {
+      "ball": "E10",
+      "bit": 11,
+      "contact": "J2502.54"
+    },
+    "READ_WAITING": {
+      "ball": "L10",
+      "bit": 54,
+      "contact": "J2502.42"
+    },
+    "RX_D0": {
+      "ball": "H11",
+      "bit": 29,
+      "contact": "J2502.37"
+    },
+    "RX_D1": {
+      "ball": "J10",
+      "bit": 36,
+      "contact": "J2502.35"
+    },
+    "RX_ER": {
+      "ball": "G11",
+      "bit": 21,
+      "contact": "J2502.41"
+    },
+    "SAMPLE_CLK": {
+      "ball": "H1",
+      "bit": 27,
+      "contact": "J2501.34"
+    },
+    "SCAN_IN": {
+      "ball": "C10",
+      "bit": 6,
+      "contact": "J2502.53"
+    },
+    "SCAN_LOAD_SRC": {
+      "ball": "A11",
+      "bit": 2,
+      "contact": "J2502.56"
+    },
+    "TX_D0_SRC": {
+      "ball": "G10",
+      "bit": 20,
+      "contact": "J2502.43"
+    },
+    "TX_D1_SRC": {
+      "ball": "D11",
+      "bit": 10,
+      "contact": "J2502.47"
+    },
+    "TX_EN_SRC": {
+      "ball": "D10",
+      "bit": 9,
+      "contact": "J2502.49"
+    }
+  },
+  "order": [
+    "A1",
+    "A10",
+    "A11",
+    "B10",
+    "B11",
+    "B3",
+    "C10",
+    "C11",
+    "C3",
+    "D10",
+    "D11",
+    "E10",
+    "E11",
+    "E3",
+    "F1",
+    "F2",
+    "F5",
+    "F6",
+    "F7",
+    "G1",
+    "G10",
+    "G11",
+    "G2",
+    "G4",
+    "G5",
+    "G7",
+    "G8",
+    "H1",
+    "H10",
+    "H11",
+    "H2",
+    "H4",
+    "H5",
+    "H7",
+    "H8",
+    "J1",
+    "J10",
+    "J11",
+    "J2",
+    "J4",
+    "J5",
+    "J7",
+    "J8",
+    "K1",
+    "K10",
+    "K11",
+    "K2",
+    "K4",
+    "K5",
+    "K6",
+    "K7",
+    "K8",
+    "K9",
+    "L1",
+    "L10",
+    "L11",
+    "L2",
+    "L3",
+    "L4",
+    "L5",
+    "L6",
+    "L7",
+    "L8",
+    "L9"
+  ],
+  "scan": [
+    "PWM_IDLE",
+    "B_TOKEN",
+    "A_TOKEN",
+    "B_LIFE",
+    "A_LIFE",
+    "D2_PRESENT",
+    "D1_PRESENT",
+    "BRAKE_RAIL_OK",
+    "CURRENT_OK",
+    "HOT_OK",
+    "VOLT_OK",
+    "LOGIC_OK",
+    "REG_OK",
+    "AUX_OK",
+    "PG33",
+    "PG12",
+    "SECURED",
+    "CFG_READY",
+    "BW_BIAS_BAD",
+    "BV_BIAS_BAD",
+    "BU_BIAS_BAD",
+    "AW_BIAS_BAD",
+    "AV_BIAS_BAD",
+    "AU_BIAS_BAD",
+    "B_RUN",
+    "B_WD_OK",
+    "B_EXTERNAL",
+    "B_HELD",
+    "B_AUX_PWR_OK",
+    "B_PH_OK",
+    "B_DRV_OK",
+    "B_READY",
+    "A_RUN",
+    "A_WD_OK",
+    "A_EXTERNAL",
+    "A_HELD",
+    "A_AUX_PWR_OK",
+    "A_PH_OK",
+    "A_DRV_OK",
+    "A_READY"
+  ],
+  "static_outputs": {
+    "A_ADC_N": 1,
+    "A_REL_CMD": 0,
+    "B_ADC_N": 1,
+    "B_REL_CMD": 0,
+    "CAL_N": 1,
+    "CAN_TX": 1,
+    "MDC_SRC": 0,
+    "MON_CLK_SRC": 0,
+    "MON_DATA_SRC": 0,
+    "TX_D0_SRC": 0,
+    "TX_D1_SRC": 0,
+    "TX_EN_SRC": 0
+  },
+  "used": [
+    "ARM_REQ",
+    "AU_PWMH",
+    "AU_PWML",
+    "AU_SD",
+    "AV_PWMH",
+    "AV_PWML",
+    "AV_SD",
+    "AW_PWMH",
+    "AW_PWML",
+    "AW_SD",
+    "A_CLOSED",
+    "A_ENC_A",
+    "A_ENC_B",
+    "A_ENC_D",
+    "A_ENC_Z",
+    "A_LIVE",
+    "A_PUSH",
+    "A_SSI",
+    "BOTH_OK",
+    "BU_PWMH",
+    "BU_PWML",
+    "BU_SD",
+    "BV_PWMH",
+    "BV_PWML",
+    "BV_SD",
+    "BW_PWMH",
+    "BW_PWML",
+    "BW_SD",
+    "B_CLOSED",
+    "B_ENC_A",
+    "B_ENC_B",
+    "B_ENC_D",
+    "B_ENC_Z",
+    "B_LIVE",
+    "B_PUSH",
+    "B_SSI",
+    "GRANTED",
+    "POR_OK",
+    "SAMPLE_CLK",
+    "SCAN_CLK_SRC",
+    "SCAN_IN",
+    "SCAN_LOAD_SRC",
+    "WAITING"
+  ]
+}

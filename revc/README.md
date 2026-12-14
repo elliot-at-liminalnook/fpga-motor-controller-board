@@ -26,3 +26,7 @@ Run `python3 -B -m revc.build acquisition` for the [receiver checks](../docs/rev
 ## Check whether the wired permission circuit can stop the drives
 
 Run `python3 -B -m revc.native permission`. The [permission results](../docs/rev-c/PERMISSION.md) distinguish startup checks from operating trips. The command verifies the generated [logic network](plant/permission.inc) against the sealed connections first. To regenerate after an intentional change, run `python3 -B -m revc.circuit --record`, inspect the network and run the native check with `--record`.
+
+## Exercise the assembled digital path
+
+Run `python3 -B -m revc.model` for the [scripted interface test](../docs/rev-c/INTEGRATION.md). It checks the held sources, receiver, [pin binding](pins.py) and wired permission model before using Verilator. Run `python3 -B -m unittest revc.test.test_circuit` to verify deterministic generation, changed components and a forced broken logic input. The pin records can be regenerated with `python3 -B -m revc.pins --record` after reviewing changes. Regenerate test results with `python3 -B -m revc.model --record`.
