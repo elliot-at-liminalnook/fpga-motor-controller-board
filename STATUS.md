@@ -42,6 +42,10 @@ The [nonlinear motor test](docs/rev-c/SATURATION.md) ran 83,520 fault injections
 
 The [motion check](docs/rev-c/ROTORS.md) caught or backed up 108 injected faults at the heavy fixture's 12 rad/s operating point. The latest observed switch-off occurred at 32.03 µs. Slow or early motion can still escape. Calculated voltage correction improved a fast reversal and worsened current tracking at the representative acceleration.
 
+The [combined two-axis replay](docs/rev-c/COMBINED.md) matched all 24,444,000 output records at 60 and 100 kHz. A shared sensor scale error still produced roughly 30 A for a 15 A request. Simulated swapped leads and output pins exceeded 64 A before stopping. No rating or release follows.
+
+The [programmable logic timing study](docs/rev-c/COMPUTE.md) reports 57.63–61.64 MHz on five optimized ECP5 placements at a 36 MHz target. The alternate device lacks reported multiplier capture paths. Neither test includes final I/O or a full system implementation.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

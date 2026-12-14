@@ -39,7 +39,7 @@ timeout 100
 
 [script]
 read -formal -sv case.sv
-prep -top {self.top} -flatten
+prep -top {self.top} -flatten{'; memory_map; opt_clean' if self.top=='digits_proof' else ''}
 
 [files]
 case.sv
@@ -98,6 +98,41 @@ def lane():
     yield Check('lane_reset_conflict',change(body,'blocked<=revoke;','blocked<=0;'),
                 'lane_check','bmc',5,'FAIL')
     yield Check('lane_check',body,'lane_check','prove',5,'PASS','smtbmc z3')
+
+
+def speedmath():
+    from .compute import quick_limit,quick_scale,DIGITS,drive
+    current=(HERE/'rtl/acquisition.sv').read_text()
+    first=current.index('    wire signed [22:0] delta =')
+    stop=current.index('    assign ready =',first)
+    original=current[first:stop]
+    alt=quick_limit(original)
+    actual=alt[alt.index('    assign excess ='):]
+    table="""module trip_proof(input wire [21:0] filtered,input wire [8:0] fill);
+    wire excess,fast;
+"""+original+change(actual,'assign excess','assign fast')+"""
+    always @* assert(excess==fast);
+endmodule
+"""
+    for label,src,dst in [('lower','393226','393225'),('upper','1703926','1703927')]:
+        yield Check('trip_'+label,change(table,src,dst),'trip_proof','bmc',2,'FAIL')
+    yield Check('trip_match',table,'trip_proof','prove',2,'PASS','smtbmc z3')
+    for rate,divider in DIGITS.items():
+        source=quick_scale(drive.CARRIER.read_text(),rate)
+        constants=source[source.index('    localparam integer HALF='):source.index('    generate if')]
+        clamp=source[source.index('        wire [10:0] limited='):source.index('        wire [2:0] remainder;')]
+        use=next(s for s in source.splitlines() if 'scale(.total(' in s)
+        need('residual<=remainder;' in source,'Remainder capture')
+        use=change(change(use,'total[9:0]','selected'),'remainder','residue')
+        top=change((FORM/'digits.sv').read_text(),'MULT=3,',f'MULT={rate},')
+        for name,code in [('carrier constants',constants),('clamp and carry',clamp),('divider',use)]:
+            top=change(top,'// Insert the actual '+name+' here.',code)
+        body=divider.read_text()+'\n'+top
+        key=f'scale{rate}_'
+        corrupt=("9'd256","9'd255") if rate==3 else ("8'd153","8'd154")
+        for label,src,dst in [('top',*corrupt),('carry',' ? residual :',' ? 0 :')]:
+            yield Check(key+label,change(body,src,dst),'digits_proof','bmc',2,'FAIL')
+        yield Check(key+'match',body,'digits_proof','prove',2,'PASS','smtbmc z3')
 
 
 def window():
@@ -202,7 +237,7 @@ def verify(record=False,group='allowances',only=''):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--record',action='store_true')
-    ap.add_argument('group',choices=['allowances','lane','guard','clarke','witness','window'],nargs='?',default='allowances')
+    ap.add_argument('group',choices=['allowances','lane','guard','clarke','witness','window','speedmath'],nargs='?',default='allowances')
     ap.add_argument('--only',default='')
     a=ap.parse_args()
     verify(a.record,a.group,a.only)

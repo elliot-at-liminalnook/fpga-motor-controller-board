@@ -1,5 +1,9 @@
 # Motor controller requirements and evidence contract
 
+**Revision C timing comparison for CTL1, SEN3 and REP1.** Compare the [implemented two-axis datapath](docs/rev-c/COMPUTE.md) with monitor and trace access present. Check timing paths through each arithmetic result. Report internal frequency, unreported paths, unconstrained interfaces and work still on the processor separately.
+
+**Revision C derived test for CTL1, SEN3 and SAF2.** Run the [two integrated axes](docs/rev-c/COMBINED.md) with all monitors present. Compare the clock-by-clock actuator outputs of arithmetic alternatives. Require reachable counterexamples for boundary, carry and high-digit errors. Exercise shared measurement faults, swapped outputs, lost commands and the companion motor.
+
 **Revision C derived test for CTL1, SEN1 and SAF2.** Check [velocity-based correction](docs/rev-c/ROTORS.md) at representative acceleration as well as forced motion. Corrupt pulse spacing and direction. Freeze both angles while valid data tags continue. Check startup and slow motion separately from established speed.
 
 **Revision C derived test for SAF2 and CTL1.** Recheck [current protection with nonlinear motor flux](docs/rev-c/SATURATION.md) from normal effort through the fault peak. Check unwanted shutdown and late protection separately. A lower software command cannot replace independent shutdown.

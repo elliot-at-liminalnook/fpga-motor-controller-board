@@ -155,3 +155,11 @@ Run `python3 -B -m revc.native transfer` before `python3 -B -m revc.transfer` fo
 Run `python3 -B -m revc.native flux`, `python3 -B -m revc.saturation` and `python3 -B -m revc.margin` in order for the [saturation study](../docs/rev-c/SATURATION.md). The second command replays winding voltage with pinned motulator in a network-isolated work area. The [threshold sweep](evidence/margins.csv) compares simultaneous residual and pulse errors. Run `python3 -B -m unittest revc.test.test_saturation revc.test.test_margins` for quick numerical checks and incomplete-input tests.
 
 Run `python3 -B -m revc.advance`, `python3 -B -m revc.formal_run window` and `python3 -B -m revc.pulses` for the [rotor voltage and temporal checks](../docs/rev-c/ROTORS.md). The first produces 73 simultaneous trace pairs in `revc/out/advance`. The second checks one transition from arbitrary monitor state. The third challenges the timing window on executed control logic. The recorded tests require the original failures and flag the remaining misses.
+
+## Check controller changes one clock tick at a time
+
+Run `python3 -B -m revc.formal_run speedmath` for the exact flag and pulse math. Run `python3 -B -m revc.integrated` for the [two-motor comparison](../docs/rev-c/COMBINED.md) at 60 and 100 kHz. Both versions must match at every recorded tick and produce the same motor summaries. The regular test uses about 1 GB of temporary space. Add `--record` only for a reviewed change.
+
+## Account for the cost of both motor calculations
+
+Run `python3 -B -m revc.compute` for [dual-motor placement](../docs/rev-c/COMPUTE.md). It uses the same verified Yosys and nextpnr caches as the monitor tests. This serial run takes several minutes per Gowin placement. The original slow variants must still fail the clock target. The scenario uses artificial register access and pin assignments. No hardware image is produced.

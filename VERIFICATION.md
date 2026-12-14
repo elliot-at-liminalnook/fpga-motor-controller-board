@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**Preserve the complete control path.** Repeat the [clock-by-clock comparison](docs/rev-c/COMBINED.md) for changes to current filtering, arithmetic, pulse timing, motion or shutdown. Separate formal arithmetic equivalence from the timed replay of the motor. Examine shared sensor errors and both axes after a local fault, including the full command timeout.
+
 **A missing source can leave an energized drive.** Repeat [powered braking in simulation](docs/rev-c/REJECTION.md) and [passive charging](docs/rev-c/ISLAND.md) after changes to peak current, motor, gearing, speed, local energy storage, brake or turn-off. Check disconnection, trapped line energy, actual current, overspeed and lost clock separately.
 
 **SAF3 remains open.** Compare [rest, motion and broken connections](docs/rev-c/SUPPORT.md) independently. Require physical evidence of support, timing, residual movement and structural loads in both directions before crediting a mechanism. Require a separate test for a moving interruption.

@@ -1,5 +1,9 @@
 # Motor controller decision record
 
+**D-C22 · engineering, December 14.** Use optimized ECP5 timing for the programmable logic comparison. The original division paths exceeded 27.78 ns. Five [optimized placements](docs/rev-c/COMPUTE.md) met that internal target. The Gowin timing report omits multiplier result paths, so its higher frequency cannot establish that it is faster. Keep both real-device and external timing gates open.
+
+**D-C21 · engineering, December 14.** Retain the [exact arithmetic substitutions](docs/rev-c/COMBINED.md) as candidates. They preserve the overrange threshold and the three- and five-cycle pulse calculations. The shared scale error still doubles delivered current. Changing switching frequency alone did little to reduce the peak with swapped pins.
+
 **D-C20 · engineering, December 14.** Keep the [pulse timing veto](docs/rev-c/ROTORS.md) for further comparison. Use whole encoder lines to estimate generated voltage if enabling that correction. At rapid reversal the correction helped. At a representative 100 rad/s², tracking worsened slightly. Reversing the encoder produced 57.66 A without the timing veto. Retain early and low-speed misses as blockers.
 
 **D-C19 · engineering, December 14.** Keep [winding saturation](docs/rev-c/SATURATION.md) in overload trials. At 50.4 V and 60 kHz one severe example reached 72.82 A after a writer fault. Dropping demand from 60 to 50 A left the fault peak at 72.83 A. First reduce sensing error or choose a suitable winding. Extra series inductors carry heat, cost and saturation risk.

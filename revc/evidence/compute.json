@@ -1,0 +1,364 @@
+{
+  "attribution": "YosysHQ, Claire Wolf, David Shah, Project Trellis, Project Apicula and contributors",
+  "boundary": "Experimental controller with artificial synchronous registers, no deployment",
+  "configurations": [
+    {
+      "command": "read_verilog -sv -DPULSES -DBACKUP node.sv serial.sv acquisition.sv pair.sv correction.sv foc_core2.v mul_dsp.v pwm3.v period.sv frame_pwm.sv advance.sv pulse_window.sv witness.sv compute.sv; synth_ecp5 -top compute -json map.json; check -assert",
+      "design": {
+        "device": "ecp5",
+        "quick": false,
+        "rate": 3,
+        "scale": false,
+        "version": "complete"
+      },
+      "json": "76097636d666318687c30d93fbe41bb5ecc14652b6860f08cbfa7eb6a809e220",
+      "seeds": [
+        1
+      ],
+      "sources": {
+        "acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "compute.sv": "857e82b0f96ceafe957ee7cbd1593e40c58ea28e8cb1b4afa3bc4eadfe6181d3",
+        "correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "node.sv": "e251f8526702da69f70f8a711655816330fb40eaeea30e58383b4dc4baef7ba7",
+        "pair.sv": "6d3b37a7d7e44af542694142e255e3c995df04b09c66e421df4bad43cd68fb46",
+        "period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "witness.sv": "49475142c434127f1bf529e5d7c22ceec87e66f8bd2ec45173e1b29cb8d02f39"
+      },
+      "tools": [
+        {
+          "name": "abc",
+          "sha256": "7f8528fda4a21aa45da4a7ded9be68a28aeece82fd61042b99202bb224e7e393",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/abc-0.0.0.20260511-1-x86_64.pkg.tar.zst",
+          "version": "0.0.0.20260511-1"
+        },
+        {
+          "name": "yosys",
+          "sha256": "7e2665d1c7a375022b93b5e651994d99efd96b0221225df0245d153f35e24842",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/yosys-0.66-1-x86_64.pkg.tar.zst",
+          "version": "0.66-1"
+        }
+      ]
+    },
+    {
+      "command": "read_verilog -sv -DPULSES -DBACKUP node.sv serial.sv acquisition.sv pair.sv correction.sv foc_core2.v mul_dsp.v pwm3.v period.sv frame_pwm.sv advance.sv pulse_window.sv witness.sv compute.sv; synth_ecp5 -top compute -json map.json; check -assert",
+      "design": {
+        "device": "ecp5",
+        "quick": true,
+        "rate": 3,
+        "scale": false,
+        "version": "complete"
+      },
+      "json": "4dcf613cec646286b9910563da5dd9bc9e79aed0cadb9eaf3cb2cfe6acc7c94a",
+      "seeds": [
+        1
+      ],
+      "sources": {
+        "acquisition.sv": "56feb5505e8fe7a5add755936a610b2cae1b29245fd40a64ecc2acf0b1f7928b",
+        "advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "compute.sv": "857e82b0f96ceafe957ee7cbd1593e40c58ea28e8cb1b4afa3bc4eadfe6181d3",
+        "correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "node.sv": "e251f8526702da69f70f8a711655816330fb40eaeea30e58383b4dc4baef7ba7",
+        "pair.sv": "6d3b37a7d7e44af542694142e255e3c995df04b09c66e421df4bad43cd68fb46",
+        "period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "witness.sv": "49475142c434127f1bf529e5d7c22ceec87e66f8bd2ec45173e1b29cb8d02f39"
+      },
+      "tools": [
+        {
+          "name": "abc",
+          "sha256": "7f8528fda4a21aa45da4a7ded9be68a28aeece82fd61042b99202bb224e7e393",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/abc-0.0.0.20260511-1-x86_64.pkg.tar.zst",
+          "version": "0.0.0.20260511-1"
+        },
+        {
+          "name": "yosys",
+          "sha256": "7e2665d1c7a375022b93b5e651994d99efd96b0221225df0245d153f35e24842",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/yosys-0.66-1-x86_64.pkg.tar.zst",
+          "version": "0.66-1"
+        }
+      ]
+    },
+    {
+      "command": "read_verilog -sv node.sv serial.sv acquisition.sv pair.sv correction.sv foc_core2.v mul_dsp.v pwm3.v period.sv frame_pwm.sv scale3.sv compute.sv; synth_ecp5 -top compute -json map.json; check -assert",
+      "design": {
+        "device": "ecp5",
+        "quick": true,
+        "rate": 3,
+        "scale": true,
+        "version": "core"
+      },
+      "json": "c6bc99edbeefab62b5c6817e484e544fe924ab188559073dd0938de88d734484",
+      "seeds": [
+        1
+      ],
+      "sources": {
+        "acquisition.sv": "56feb5505e8fe7a5add755936a610b2cae1b29245fd40a64ecc2acf0b1f7928b",
+        "compute.sv": "857e82b0f96ceafe957ee7cbd1593e40c58ea28e8cb1b4afa3bc4eadfe6181d3",
+        "correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "frame_pwm.sv": "b37abea8cd871fb2513ba7441b551939e5e155d72c01a28ddfc2381122c993db",
+        "mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "node.sv": "331461240c150ffa5d5f148302eac98040923c4e71ae1f83c082291debf6883b",
+        "pair.sv": "1482af9356115d125e6a35f09f633e274329b11b453c8c39962f21db72ba8986",
+        "period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "scale3.sv": "8cd6784877d6fa34f80fe386bcdb49e1f22c2a20b172cddd70d66e636a1605be",
+        "serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060"
+      },
+      "tools": [
+        {
+          "name": "abc",
+          "sha256": "7f8528fda4a21aa45da4a7ded9be68a28aeece82fd61042b99202bb224e7e393",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/abc-0.0.0.20260511-1-x86_64.pkg.tar.zst",
+          "version": "0.0.0.20260511-1"
+        },
+        {
+          "name": "yosys",
+          "sha256": "7e2665d1c7a375022b93b5e651994d99efd96b0221225df0245d153f35e24842",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/yosys-0.66-1-x86_64.pkg.tar.zst",
+          "version": "0.66-1"
+        }
+      ]
+    },
+    {
+      "command": "read_verilog -sv -DPULSES -DBACKUP node.sv serial.sv acquisition.sv pair.sv correction.sv foc_core2.v mul_dsp.v pwm3.v period.sv frame_pwm.sv advance.sv pulse_window.sv witness.sv compute.sv; synth_ecp5 -top compute -json map.json; check -assert",
+      "design": {
+        "device": "ecp5",
+        "quick": true,
+        "rate": 5,
+        "scale": false,
+        "version": "complete"
+      },
+      "json": "a3059a2502bd692b3be1c2ceb6cc3cb3cbdaa5808bd481b36775f78c227e67bf",
+      "seeds": [
+        1
+      ],
+      "sources": {
+        "acquisition.sv": "56feb5505e8fe7a5add755936a610b2cae1b29245fd40a64ecc2acf0b1f7928b",
+        "advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "compute.sv": "857e82b0f96ceafe957ee7cbd1593e40c58ea28e8cb1b4afa3bc4eadfe6181d3",
+        "correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "node.sv": "e251f8526702da69f70f8a711655816330fb40eaeea30e58383b4dc4baef7ba7",
+        "pair.sv": "7d1e88b708161f3ce6e3abdfe45bc67561171418ec1c0b73e2ba9765e302df5f",
+        "period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "witness.sv": "49475142c434127f1bf529e5d7c22ceec87e66f8bd2ec45173e1b29cb8d02f39"
+      },
+      "tools": [
+        {
+          "name": "abc",
+          "sha256": "7f8528fda4a21aa45da4a7ded9be68a28aeece82fd61042b99202bb224e7e393",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/abc-0.0.0.20260511-1-x86_64.pkg.tar.zst",
+          "version": "0.0.0.20260511-1"
+        },
+        {
+          "name": "yosys",
+          "sha256": "7e2665d1c7a375022b93b5e651994d99efd96b0221225df0245d153f35e24842",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/yosys-0.66-1-x86_64.pkg.tar.zst",
+          "version": "0.66-1"
+        }
+      ]
+    },
+    {
+      "command": "read_verilog -sv -DPULSES -DBACKUP node.sv serial.sv acquisition.sv pair.sv correction.sv foc_core2.v mul_dsp.v pwm3.v period.sv frame_pwm.sv advance.sv pulse_window.sv witness.sv scale5.sv compute.sv; synth_ecp5 -top compute -json map.json; check -assert",
+      "design": {
+        "device": "ecp5",
+        "quick": true,
+        "rate": 5,
+        "scale": true,
+        "version": "complete"
+      },
+      "json": "09744638d5c78f7c6e8b488007767974ac4e01818374f543a725012e45deb19b",
+      "seeds": [
+        1,
+        2
+      ],
+      "sources": {
+        "acquisition.sv": "56feb5505e8fe7a5add755936a610b2cae1b29245fd40a64ecc2acf0b1f7928b",
+        "advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "compute.sv": "857e82b0f96ceafe957ee7cbd1593e40c58ea28e8cb1b4afa3bc4eadfe6181d3",
+        "correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "frame_pwm.sv": "a3568338fedafbd43950cf7b1851b60984036eaa37d3f7091a806b2e4ac5c2d3",
+        "mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "node.sv": "e251f8526702da69f70f8a711655816330fb40eaeea30e58383b4dc4baef7ba7",
+        "pair.sv": "7d1e88b708161f3ce6e3abdfe45bc67561171418ec1c0b73e2ba9765e302df5f",
+        "period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "scale5.sv": "d9e00e18869f28194bdc5ce393cdaf6b2146b90d4fef4dc9ceb595c3eb6727de",
+        "serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "witness.sv": "49475142c434127f1bf529e5d7c22ceec87e66f8bd2ec45173e1b29cb8d02f39"
+      },
+      "tools": [
+        {
+          "name": "abc",
+          "sha256": "7f8528fda4a21aa45da4a7ded9be68a28aeece82fd61042b99202bb224e7e393",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/abc-0.0.0.20260511-1-x86_64.pkg.tar.zst",
+          "version": "0.0.0.20260511-1"
+        },
+        {
+          "name": "yosys",
+          "sha256": "7e2665d1c7a375022b93b5e651994d99efd96b0221225df0245d153f35e24842",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/yosys-0.66-1-x86_64.pkg.tar.zst",
+          "version": "0.66-1"
+        }
+      ]
+    },
+    {
+      "command": "read_verilog -sv -DPULSES -DBACKUP node.sv serial.sv acquisition.sv pair.sv correction.sv foc_core2.v mul_dsp.v pwm3.v period.sv frame_pwm.sv advance.sv pulse_window.sv witness.sv scale3.sv compute.sv; synth_ecp5 -top compute -json map.json; check -assert",
+      "design": {
+        "device": "ecp5",
+        "quick": true,
+        "rate": 3,
+        "scale": true,
+        "version": "complete"
+      },
+      "json": "cfe0ec2e55c20c2d8a02bc5d5314f6ed58e012b672e4a360d8c8f4af46e93b3d",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "sources": {
+        "acquisition.sv": "56feb5505e8fe7a5add755936a610b2cae1b29245fd40a64ecc2acf0b1f7928b",
+        "advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "compute.sv": "857e82b0f96ceafe957ee7cbd1593e40c58ea28e8cb1b4afa3bc4eadfe6181d3",
+        "correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "frame_pwm.sv": "b37abea8cd871fb2513ba7441b551939e5e155d72c01a28ddfc2381122c993db",
+        "mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "node.sv": "e251f8526702da69f70f8a711655816330fb40eaeea30e58383b4dc4baef7ba7",
+        "pair.sv": "6d3b37a7d7e44af542694142e255e3c995df04b09c66e421df4bad43cd68fb46",
+        "period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "scale3.sv": "8cd6784877d6fa34f80fe386bcdb49e1f22c2a20b172cddd70d66e636a1605be",
+        "serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "witness.sv": "49475142c434127f1bf529e5d7c22ceec87e66f8bd2ec45173e1b29cb8d02f39"
+      },
+      "tools": [
+        {
+          "name": "abc",
+          "sha256": "7f8528fda4a21aa45da4a7ded9be68a28aeece82fd61042b99202bb224e7e393",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/abc-0.0.0.20260511-1-x86_64.pkg.tar.zst",
+          "version": "0.0.0.20260511-1"
+        },
+        {
+          "name": "yosys",
+          "sha256": "7e2665d1c7a375022b93b5e651994d99efd96b0221225df0245d153f35e24842",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/yosys-0.66-1-x86_64.pkg.tar.zst",
+          "version": "0.66-1"
+        }
+      ]
+    },
+    {
+      "command": "read_verilog -sv -DMUL_DSP_GOWIN -DPULSES -DBACKUP node.sv serial.sv acquisition.sv pair.sv correction.sv foc_core2.v mul_dsp.v pwm3.v period.sv frame_pwm.sv advance.sv pulse_window.sv witness.sv scale3.sv compute.sv; synth_gowin -family gw5a -nolutram -top compute -json map.json; check -assert",
+      "design": {
+        "device": "gw5a",
+        "quick": true,
+        "rate": 3,
+        "scale": true,
+        "version": "complete"
+      },
+      "fixture": "a01159df884909ccf54618e0d9687e20640d92cbefa002ace5be43b0c80f25de",
+      "json": "f715590fed4ff6b12b6fdbb49ba06e7d2886563e7ab09ee3b2253f635f62607d",
+      "seeds": [
+        1,
+        2,
+        3
+      ],
+      "sources": {
+        "acquisition.sv": "56feb5505e8fe7a5add755936a610b2cae1b29245fd40a64ecc2acf0b1f7928b",
+        "advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "compute.sv": "d3958a6ff73165297fb7f14d67c99bb54d89bea7bcddad208562e147ec666e02",
+        "correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "frame_pwm.sv": "b37abea8cd871fb2513ba7441b551939e5e155d72c01a28ddfc2381122c993db",
+        "mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "node.sv": "e251f8526702da69f70f8a711655816330fb40eaeea30e58383b4dc4baef7ba7",
+        "pair.sv": "6d3b37a7d7e44af542694142e255e3c995df04b09c66e421df4bad43cd68fb46",
+        "period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "scale3.sv": "8cd6784877d6fa34f80fe386bcdb49e1f22c2a20b172cddd70d66e636a1605be",
+        "serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "witness.sv": "49475142c434127f1bf529e5d7c22ceec87e66f8bd2ec45173e1b29cb8d02f39"
+      },
+      "tools": [
+        {
+          "name": "abc",
+          "sha256": "7f8528fda4a21aa45da4a7ded9be68a28aeece82fd61042b99202bb224e7e393",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/abc-0.0.0.20260511-1-x86_64.pkg.tar.zst",
+          "version": "0.0.0.20260511-1"
+        },
+        {
+          "name": "yosys",
+          "sha256": "7e2665d1c7a375022b93b5e651994d99efd96b0221225df0245d153f35e24842",
+          "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+          "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/yosys-0.66-1-x86_64.pkg.tar.zst",
+          "version": "0.66-1"
+        }
+      ]
+    }
+  ],
+  "distribution": "c7lj5z0xzdqysp080dw7476rxfsp6gbw-nextpnr-0.11.1",
+  "ecp5": [
+    "--25k",
+    "--package",
+    "CABGA256",
+    "--speed",
+    "6",
+    "--lpf-allow-unconstrained"
+  ],
+  "gw5a": [
+    "--device",
+    "GW5A-LV25MG121NC1/I0",
+    "--vopt",
+    "family=GW5A-25A"
+  ],
+  "license": "Yosys ISC, ABC MIT-style, nextpnr ISC. Unmodified tools, local runs only.",
+  "placement": "https://github.com/YosysHQ/nextpnr",
+  "results": "178ef558b6c5e71e42d4d31acf9d340ac370bf36a5c3320db1293c3b22b44032",
+  "runtime": "5ac128a673e66fca4df2dfd4e9281e7b36d6ab7056b4c5b9fb5d1b1f05bb2a6a",
+  "seed_mode": "single thread",
+  "sites": "6f18ece01c603a628fe4b64b3f1b4f459213d30b953381f8d2d68f482fa1a294",
+  "synthesis": "https://github.com/YosysHQ/yosys"
+}
