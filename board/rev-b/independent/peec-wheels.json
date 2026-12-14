@@ -1,0 +1,26 @@
+[
+  {
+    "name": "scilogger",
+    "author": "Thomas Guillod",
+    "url": "https://files.pythonhosted.org/packages/01/34/95155ccc4caf488a7e7354fbfef0ccc02b9735deb283b3eaffd55456c95f/scilogger-1.2.5-py3-none-any.whl",
+    "version": "1.2.5",
+    "sha256": "76ea3c52121da2961631daf78db6ff18ced940273e57f2db2a749a54ff4309d1",
+    "size": 9683,
+    "upstream": "https://github.com/otvam/scilogger",
+    "commit": "87af16639257bee0dcdff1eaed4614f41eb1e290",
+    "source_sha256": "82e33878e7557406c805e0d10de06a05848ff457cf45f5a386431f151dd3e424",
+    "license": "BSD-2-Clause"
+  },
+  {
+    "name": "scisave",
+    "author": "Thomas Guillod",
+    "url": "https://files.pythonhosted.org/packages/a7/67/e18d76c3325a2a609adec3cd5d4a17d7c344f3f4cd5f4f720bc64e2ef883/scisave-1.6.0-py3-none-any.whl",
+    "version": "1.6.0",
+    "sha256": "cb2b9a942ec8f356aee293cb9843383c5ceff04d3ec545a0f5efd2f0de0526af",
+    "size": 11476,
+    "upstream": "https://github.com/otvam/scisave",
+    "commit": "29b26cac66e927275a3681a0698cbf9eb24deceb",
+    "source_sha256": "ae88a01d4cdfc2d17cfd095cd7249efc8979cf42c7b7d0a894bde3319611481c",
+    "license": "BSD-2-Clause"
+  }
+]

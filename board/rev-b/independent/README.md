@@ -4,6 +4,8 @@
 
 The [run plan](../../../REV-B-PLAN.md#independent-checks-now-lead-steps-5-and-6) prioritizes KiPI, KiCad Thermal Sim and kicad-fab-check, followed by kisi, PyPEEC and PCB Thermal Lab. The [additional scope](../../../REV-B-PLAN.md#add-the-first-board-risk-checks-to-the-same-run) adds seven checks for first-board risks. Only local, isolated runs count as evidence. Report each comparison as pass, disagreement, failed execution, unsupported or skipped. A stale result is skipped. Each pass applies only to the stated scope.
 
+The [10 MHz switching loop](LOOP.md) uses PyPEEC magnetic integrals and a separate mesh. The [three-dimensional heat calculation](VOLUME.md) uses PCB Thermal Lab, Gmsh and Elmer on the hot B-U switch pair.
+
 The [independent signal study](SI.md) compares controlled lines and actual pad transitions, and flags potential coupling at clock, current and thermal inputs.
 
 [The two heating models](THERMAL.md) flag overheating at 30 A per motor with both cooling options. They disagree about warm-up. This blocks timing claims.
@@ -52,4 +54,11 @@ python3 -B kisi_runtime.py --fetch
 python3 -B tests_si.py
 python3 -B nix_runtime.py --fetch xyce-runtime.json
 python3 -B tests_extended.py
+python3 -B nix_runtime.py --fetch volume-runtime.json
+python3 -B arch_runtime.py --fetch peec-packages.txt
+python3 -B python_runtime.py --fetch peec-wheels.json
+(
+  source ../geometry_env.sh
+  python3 -B -m unittest tests_volume tests_peec tests_drawings
+)
 ```
