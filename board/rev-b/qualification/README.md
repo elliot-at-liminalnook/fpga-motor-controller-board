@@ -2,6 +2,12 @@
 
 **Engineering evidence only.** The acceptance unit is a manufacturer plus its complete order code. Count distinct uses of the same part separately when the circuit changes the relevant voltage, current, timing, cooling or mounting conditions. The [owner scope](../../../REV-B-PLAN.md#component-qualification-for-every-ordering-code) includes the extracted archive. A checked circuit model or catalog match cannot authorize operation.
 
+## The replacement regulator adds eight positions
+
+PCB `442871826acfaaa6c500f4e6bd2949062f6617484f9fb244b327fa994c7ab2e9` matched 1,157 schematic references, 4,053 pin assignments and 1,177 board positions. The 1,131 component references include one optional termination. The two feature codes and 20 mechanical holes remain separate. The [new regulator](LOGIC.md) uses a small top-side package with eight pads and a dedicated start detector. These additions keep the count at 146 distinct component codes for this trial.
+
+[All 854 small parts](STRESS.md) now have an individual electrical use, a nominal design target and a manufacturer book comparison. The 37 TI codes cover 140 positions and 1,681 pins. The 27 remaining codes cover 137 positions and 639 physical contacts. The [module](MODULE.md) adds a functional comparison of the two sockets. These scopes overlap. The terminal counts also differ from symbol pin totals where a connector uses extra lands. Check the extracted package separately.
+
 ## Initial inventory, December 14
 
 For PCB `2b3b2ac82c0eac128a84165e3b2f706b2111746111d6acc449b69e7609072247` the schematic parts list contains 171 grouped rows with 1,149 references. It has 148 distinct manufacturer and identifier pairs. **146 are orderable part identifiers to check.** Two describe board features, covering 14 wire lands and 12 test pads. Keep those features in the reconciliation. Also track 20 mechanical holes outside the electrical bill. The remaining 1,123 component references include one omitted termination, R2304. The same order code is fitted elsewhere. Quantities and identities must be recalculated against the final artifacts.
@@ -26,8 +32,11 @@ Run these commands from `board/rev-b` with freshly generated schematic, board an
   export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
   python3 -B qualification/inventory.py
   python3 -B qualification/chips.py
+  python3 -B qualification/order_families.py
+  python3 -B qualification/chip_circuits.py
   python3 -B qualification/bias.py
   python3 -B qualification/rail_caps.py
+  python3 -B qualification/logic_supply.py
   python3 -B qualification/ti_audit.py
   python3 -B qualification/module_audit.py
   python3 -B qualification/stencil.py
