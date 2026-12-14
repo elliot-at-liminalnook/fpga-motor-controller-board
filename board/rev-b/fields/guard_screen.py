@@ -28,6 +28,7 @@ class Config:
     over:float=3.92
     under:float=2.32
     comparator:str='TLV1704AIPWR'
+    regulator:str='TLV62569PDDCR'
 
     @property
     def bias_uA(self):
@@ -67,7 +68,7 @@ def actual():
     def pn(k):
         return c.parts[k].mpn
     design=Config(pn('D1.REF'),round(.001*val('D1.ZB'),6),round(1.e9*val('D1.CZ'),5),pn('D1.DRV'),
-                  .001*val('DC.FT'),.001*val('LIMIT.VH0'),.001*val('LIMIT.VL0'),pn('LIMIT.AMPS'))
+                  .001*val('DC.FT'),.001*val('LIMIT.VH0'),.001*val('LIMIT.VL0'),pn('LIMIT.AMPS'),pn('DC.U3'))
     for key in ['LIMIT.LINK','LIMIT.DC','T.PAIR0','T.PAIR1','T.PAIR2']:
         assert pn(key)==design.comparator
     for bank in ['D1','D2','LIMIT']:
@@ -75,7 +76,8 @@ def actual():
         assert abs(.001*val(bank+'.ZB')-design.r)<1.e-6
         assert abs(val(bank+'.CZ')*1.e9-design.cap)<1.e-5
     assert pn('D2.DRV')==design.driver
-    assert val('DC.FB')==100.e3
+    assert val('DC.FB')==10.e3 and val('DC.FT')==55600.
+    assert design.regulator=='TPS628303KRZER' and c.parts['DC.U3'].net(3)=='GND'
     for rail,(letter,lo,hi) in WINDOW.items():
         for state,expected in zip('LH',(lo,hi)):
             stem='LIMIT.'+letter+state
@@ -92,8 +94,15 @@ def actual():
 
 def feedback(definition,rail,side):
     st=stages[rail]
-    base=st.ratio if rail!='3V3' else definition.feedback/100.
+    revised=rail=='3V3' and definition.regulator=='TPS628303KRZER'
+    base=st.ratio if rail!='3V3' else definition.feedback/(10. if revised else 100.)
     ratio=base*(1+RT*side)/(1-RT*side)
+    if revised:
+        # TI SLVSG98B p6, .47 µH, effective C >=15 µF. Include PFM
+        # error and either polarity of FB leakage at each endpoint.
+        reference=.495 if side<0 else .510
+        leak=side*70.e-9*definition.feedback*1000.*(1.+RT*side)
+        return ratio,reference+leak/(1.+ratio)
     return ratio,SUP[rail][int(side>0)]
 
 

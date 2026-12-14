@@ -215,3 +215,24 @@ Choose the slow-start regulator with a separate 5 V detector. The [comparison](q
 | [TI SLYT469](https://www.ti.com/lit/an/slyt469/slyt469.pdf), D. Fernandez, 2012 | pp1–2. Divider efficiency and feedback leakage. This is a design analysis. Use the regulator sheet for limits. | `4a04312f24c42f1c07a2962758216e515f25ae2197321fc3f53dbaf26664f840` |
 
 Use [TPS3808](https://www.ti.com/lit/ds/symlink/tps3808.pdf) SBVS050N pp3–7 for the additional G33, powered by 5 V. The 130 pF row specifies 0.75–1.75 ms with its stated conditions. A rising input moves the trigger with hysteresis. [Gowin DS1103-1.1.1E](https://cdn.gowinsemi.com.cn/DS1103E.pdf) table 3-7 specifies the I/O supply ramp. [Bourns SRP4020TA](https://www.bourns.com/docs/product-datasheets/srp4020ta.pdf) p1 gives the R47M row, replacing 2R2M. Confirm inductance under switching current and temperature.
+
+### Fixed resistors at elevated temperature, December 14
+
+The manufacturer lists full power through 70 °C. At higher ambient temperature apply the descending line for the selected part size. See the order-specific references in [passives](passives.md) as well.
+
+| Source and revision | Evidence | SHA-256 of original PDF |
+|---|---|---|
+| [Yageo RT series](https://yageogroup.com/content/datasheet/asset/file/PYU-RT_1-TO-0-01_ROHS_L), V17, February 12 2026 | RT0603 dimensions p4 table 1, electrical ratings and on-request values p5 table 2, temperature p6 figure 6 | `00a9148c2958122200e8a93292e389392a795adcfe40562d6ca4f690d1e5d7d1` |
+| [Yageo RC series](https://yageogroup.com/content/datasheet/asset/file/PYU-RC_GROUP_51_ROHS_L), V14, November 14 2025 | RC0402, RC0603 and RC0805 dimensions and limits pp5–6, temperature p7 figure 10-1 | `7b6f0ae72708ca4b38126f84b5407a3e970a94cb60bc1a0afdaeb25a23d839bb` |
+| [Gowin DS1103-1.1.1E](https://cdn.gowinsemi.com.cn/DS1103E.pdf) | FPGA bank voltage ramp in table 3-7 for the 3.3 V comparison above | `109265254224924a2a5d662933fbcfbb95f8248535af8f0e64c863c1a48d78f0` |
+
+### Yageo ordering and body cross-check, December 14
+
+The full codes match their individual [specification sheets](passives.md). The family tables also distinguish reel type, body thickness and availability of nonstandard values. These are independent checks against a second manufacturer document.
+
+| Source | Evidence | SHA-256 of original PDF |
+|---|---|---|
+| [Yageo general-purpose and high-capacitance X7R](https://yageogroup.com/content/datasheet/asset/file/UPY-GPHC_X7R_6_3V-TO-250V), V.29, November 6 2026 | Ordering p2, body classes pp5, 6 and 8 tables 3, 4 and 6, reflow recommendation p15 table 13. Use DA, EB, G3 or GC according to the row. | `c0cecd6c43bc22efe714f99be02b8ffcf5613a8b21ebc74cb1063509d7833cb0` |
+| [Yageo general-purpose NP0](https://yageogroup.com/content/datasheet/asset/file/UPY-GP_NP0_16V-TO-250V), V.22, November 25 2025 | Ordering p2, outline p3, 0603 thickness pp5 and 7 tables 3 and 5. The 130 pF timer value is outside E12. The manufacturer accepts requests. [A distributor lists the exact code](https://www.digikey.com/en/products/detail/yageo/CC0603JRNPO9BN131/5883605). Confirm availability before release. | `fab457c0c995f44e07c258ed96f7fef55aff3112de8edf3905d2e2a8abbb63c8` |
+
+The RC and RT family references above supply packing and tolerance codes on p2 and dimensions on p4. Check control of termination width and stencil release separately. No specific Yageo capacitor pad pattern follows from the body drawing alone.

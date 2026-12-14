@@ -9,6 +9,7 @@ for key,mpn,val in [
         ('22p','CC0603JRNPO9BN220','22p 50V C0G'),
         ('33p','CC0603JRNPO9BN330','33p 50V C0G'),
         ('47p','CC0603JRNPO9BN470','47p 50V C0G'),
+        ('130p','CC0603JRNPO9BN131','130p 50V C0G'),
         ('100p','CC0603JRNPO9BN101','100p 50V C0G'),
         ('220p','CC0603JRNPO9BN221','220p 50V C0G'),
         ('330p','CC0603JRNPO9BN331','330p 50V C0G'),

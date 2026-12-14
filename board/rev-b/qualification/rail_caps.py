@@ -16,7 +16,7 @@ from rail_budget import Demand,high,stages
 from metal import LEGS
 
 # µs. Mirror the primary constant-C scenarios, plus the secondary rail.
-TIMES={'3V3':[450.,900.,1800.],'5V':[33000.*f*v/i for f,v,i in [
+TIMES={'3V3':[t/.95 for t in (530.,880.,1300.)],'5V':[33000.*f*v/i for f,v,i in [
     (.5,.784,6.5),(1.,.8,5.5),(1.1,.816,4.5)]],
     'DRV15':[1750.,3500.,4750.],'SAFE12':[1750.,3000.,4750.]}
 
@@ -95,15 +95,16 @@ def solve(board,curves,sheets,folder):
         banks[name]=b
         ramps.extend(dict(rail=name,**ramp(b,t,load)) for t in times)
     c=board['L902']
-    if c['mpn']!='SRP4020TA-2R2M' or {p['net'] for p in c['pads']}!={'DC_SW33','3V3'}:
+    if c['mpn']!='SRP4020TA-R47M' or {p['net'] for p in c['pads']}!={'DC_SW33','3V3'}:
         raise ValueError('Review logic filter')
     limits=[]
     for name in ['3V3','3V3+PHY']:
         b=banks[name]
         for u in (.90,1.,1.10):
             cap=b['final_uF']*u
-            limits.append(dict(rail=name,scale=u,biased_uF=cap,LC_kHz=resonance(2.2,cap),
-               matrix_ceiling_uF=44.*1.20,excess_uF=cap-44.*1.20,
+            limits.append(dict(rail=name,scale=u,biased_uF=cap,LC_kHz=resonance(.47,cap),
+               effective_max_uF=200.,ceiling_margin_uF=200.-cap,effective_min_uF=12.,
+               pfm_accuracy_min_uF=15.,table_8_5='100 uF requires individual check',
                scaling='All named branches lumped. No transfer function or stability claim.'))
     table(folder/'capacitor-banks.csv',[dict(rail=k,**v) for k,v in banks.items()])
     table(folder/'capacitor-start.csv',ramps)

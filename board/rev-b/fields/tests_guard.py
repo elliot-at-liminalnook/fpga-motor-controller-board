@@ -15,6 +15,21 @@ class BeforeStart(unittest.TestCase):
                 self.assertIn(ref('LIMIT.'+letter+edge+'R',2),g)
                 self.assertIn(ref('LIMIT.'+letter+edge+'0',1),data)
 
+    def test_sequence_returns(self):
+        # Independently move each return by 25 mV. A passive divider's
+        # return is on a different device from its positive input.
+        from rail_result import Operating
+        from rail_budget import Demand
+        for top,bottom,rail in [('FT','FB','3V3'),('UT','UB','5V'),('PU','ENL','5V')]:
+            d=Demand(0).all_loads().ports
+            self.assertGreater(d[rail]['DC.'+top,1],0)
+            self.assertEqual(d['GND']['DC.'+bottom,2],-d[rail]['DC.'+top,1])
+            op=object.__new__(Operating)
+            op.case='study'
+            op.get=lambda _rail,_key,_pin:3300.
+            op.gnd=lambda key,num:25. if (key,num)==('DC.'+bottom,2) else 0.
+            self.assertEqual(op.rails()[rail][:3],(3275.,'DC.'+top+'.1','DC.'+bottom+'.2'))
+
     def test_reference_load_and_ground_sense(self):
         from rails import samples,ref,Demand
         for level,draw in enumerate([.00008,.00011]):
@@ -38,6 +53,16 @@ class BeforeStart(unittest.TestCase):
         # threshold, with hot precision resistors and no ground shift.
         self.assertAlmostEqual(idle_margin(OLD),-3.68532317817,places=5)
         self.assertGreater(idle_margin(actual()),30.)
+
+    def test_3v3_leakage(self):
+        from guard_screen import feedback
+        # Opposite errors on both RT0603 parts, 70 nA feedback leakage.
+        for side,ref in ((-1,.495),(1,.510)):
+            top=55600.*(1.+.0035*side)
+            bottom=10000.*(1.-.0035*side)
+            current=ref/bottom+side*70.e-9
+            ratio,v=feedback(actual(),'3V3',side)
+            self.assertAlmostEqual((1.+ratio)*v,ref+top*current,places=10)
 
     def test_brakes_must_not_start_early(self):
         # Fully charged disconnected link and 12 V in 2 ms.

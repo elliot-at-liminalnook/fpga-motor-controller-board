@@ -42,7 +42,7 @@ class Stage:
 
 
 stages={
-    '3V3':Stage('DC.L3','DC.U3',2,'DC.FT','DC.FB',.60,'DC.U3',4,(.90,.83)),
+    '3V3':Stage('DC.L3','DC.U3',2,'DC.FT','DC.FB',.50,'DC.U3',1,(.90,.83)),
     '5V':Stage('DC.L','DC.U5',4,'DC.TOP','DC.BOT',.8,'DC.U5',3,(.91,.84)),
     'DRV15':Stage('DRV.L','DRV.REG',1,'DRV.TOP','DRV.BOT',1.20,'DRV.REG',2,(.88,.8)),
     'SAFE12':Stage('SAFE.L','SAFE.REG',1,'SAFE.TOP','SAFE.BOT',1.20,'SAFE.REG',2,(.75,.60))}
@@ -127,6 +127,13 @@ class Demand:
         def pick(x,y):
             return (x,y)[self.case]
         h=high(self.case)
+        # Logic supply monitor with reset released. SBVS050N p6 gives 6 µA
+        # at 6.5 V. Try 10 µA. logic_supply.py adds 1 mA for startup,
+        # including the pull-up load when reset is asserted.
+        self.chip('DC.SEQ',6,2,.006,.010)
+        self.load('5V',('DC.UT',1),('DC.UB',2),stages['5V'].volts/13830.)
+        self.load('5V',('DC.PU',1),('DC.ENL',2),stages['5V'].volts/30000.)
+        self.load('3V3',('DC.FT',1),('DC.FB',2),stages['3V3'].volts/65600.)
         # One source pin per chip for the applied loads. Other supply pins
         # remain connected by their actual copper, no package shortcuts.
         for k in LEGS:
@@ -225,10 +232,10 @@ class Demand:
 
 
 def hand():
-    # Ideal 0.6 V reference at a 20 mV regulator ground, 19 mV divider.
-    # The 448/100 pair multiplies the bottom mismatch by 4.48.
+    # Ideal 0.5 V reference at a 20 mV regulator ground, 19 mV divider.
+    # The 55.6/10 pair multiplies the bottom mismatch by 5.56.
     s=stages['3V3']
-    assert math.isclose(s.absolute(20.,19.),3312.48,abs_tol=1.e-10)
+    assert math.isclose(s.absolute(20.,19.),3305.56,abs_tol=1.e-10)
     # 110 nC plus 3.3 nF at 15.275 V, then 20 kHz. Also test the
     # intrinsic charge alone and 12.4 mA into 68 Ω as before.
     h=high(0)

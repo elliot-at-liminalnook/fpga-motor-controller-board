@@ -1,6 +1,6 @@
 """Separate converter for autonomous dump and sense. Link powers all on-board functions."""
 from design import V, F, G, A, P
-from catalog import bulk
+from catalog import bulk,SOT6
 
 S = 'SAFE12'
 DDA='bh:TI_DDA0008B'
@@ -8,7 +8,7 @@ COILS = {
     A:('33u','SRP1265A-330M','bh:SRP1265A'),
     S:('68u','SRR1208-680YL','dual:L_Bourns_SRR1208_12.7x12.7mm'),
     F:('6u8','SRP7028A-6R8M','Inductor_SMD:L_Bourns_SRP7028A_7.3x6.6mm'),
-    V:('2u2','SRP4020TA-2R2M','channel:L_Bourns_SRP4020TA_4.45x4.06mm'),
+    V:('470n','SRP4020TA-R47M','channel:L_Bourns_SRP4020TA_4.45x4.06mm'),
 }
 
 
@@ -74,22 +74,33 @@ def logic(b):
     for i in range(2):
         b.cap(f'OUT{i}','22u',F,G)
     b.testpoint('TP5',F)
-    b.section='3.3 V'
-    sw,fb=b.local('SW33','FB33')
-    b.ic('U3','TLV62569PDDCR','channel:TI_DDC0006A_SOT-23-6_Thin',
-         'SLVSDG1C p3 DDC column, application pp10-13',
-         'ENi GNDp SWo VINp PGc FBi',[F,G,sw,F,'PG33',fb])
-    b.cap('CIN3','4u7',F,G)
-    b.r('FT','448K',V,fb,prec=True)
-    b.r('FB','100K',fb,G,prec=True)
-    b.cap('FF','6p8',V,fb)
+    b.page('logic','3.3 V bank power and delayed start',
+           'U903 detects the 5 V supply before U902 can start. Separate circuits supervise the 3.3 V output.',
+           'The K version starts slowly. Pin 5 senses the output at L902. Analog feedback targets 3.28 V.')
+    sw,fb,en,ok,arm,ct=b.local('SW33','FB33','EN33','RAMP_OK','ARM5','TWAIT')
+    b.ic('U3','TPS628303KRZER','bh:TI_RZE0008A',
+         'SLVSG98B pp3-7 K start, RZE pins p4, divider pp16-17, drawing pp38-40',
+         'VINp GNDp MODEi FBi VOSi PGc SWo ENi',[F,G,G,fb,V,'PG33',sw,en])
+    b.cap('CIN3','10u',F,G)
+    b.r('FT','55K6',V,fb,prec=True)
+    b.r('FB','10K',fb,G,prec=True)
+    b.cap('HF3','100n',F,G)
     val,pn,fp=COILS[V]
     b.add('L3','L',val,'Bourns',pn,fp,pn+' p1. Check hot saturation and loss','1a 2a',[sw,V])
-    b.power(V,'TLV62569P via L3')
-    b.cap('COUT3','10u',V,G)
+    b.power(V,'TPS628303K via L3')
+    b.cap('COUT3','22u',V,G)
     b.r('PG','10K',V,'PG33')
     b.testpoint('TP3',V)
     b.testpoint('TG',G)
+    b.ic('SEQ','TPS3808G33DBVR',SOT6,'SBVS050N pp3-7, 3.07 V detection with 130 pF timing',
+         'RESETnc GNDp MRni CTa SENSEi VDDp',[ok,G,F,ct,arm,F])
+    b.r('UT','3K83',F,arm,prec=True)
+    b.r('UB','10K',arm,G,prec=True)
+    b.r('PU','10K',F,ok)
+    b.r('ENH','10K',ok,en)
+    b.r('ENL','10K',en,G)
+    b.bypass('SEQ',F)
+    b.cap('WAIT','130p',ct,G)
 
 
 def supplies(c):

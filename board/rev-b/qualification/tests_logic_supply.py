@@ -3,7 +3,7 @@ import json
 import unittest
 import numpy as np
 from logic_supply import (OUT,range_check,counts,SLOW,LATCH,OLD,sequencer,
-                          slopes,startup,Demand,stages,TIMES)
+                          slopes,startup,topology,Demand,stages,TIMES)
 
 
 class LogicSupply(unittest.TestCase):
@@ -12,6 +12,20 @@ class LogicSupply(unittest.TestCase):
         cls.pcb,cls.cap,cls.docs=[json.loads((OUT/'live'/(f+'.json')).read_text())
             for f in ('board','bias-curves','chip-sources')]
         cls.groups=counts(cls.pcb)
+
+    def test_wrong_sequence(self):
+        self.assertEqual(len(topology(self.pcb)),16)
+        for ref,change in [('C911',dict(dnp=True)),('U902',dict(mpn=LATCH)),
+                           ('R909',dict(mpn='RC0603FR-071KL')),
+                           ('U903',dict(pads=[]))]:
+            with self.assertRaisesRegex(ValueError,ref):
+                topology({**self.pcb,ref:{**self.pcb[ref],**change}})
+        pads=[{**p,'net':'GND' if p['pin']=='5' else p['net']}
+              for p in self.pcb['U902']['pads']]
+        with self.assertRaisesRegex(ValueError,'U902'):
+            topology({**self.pcb,'U902':{**self.pcb['U902'],'pads':pads}})
+        with self.assertRaisesRegex(ValueError,'Unmodeled'):
+            topology({**self.pcb,'C912':self.pcb['C911']})
 
     def test_excess_and_alternate(self):
         old=range_check(self.groups,OLD,self.cap,self.docs)

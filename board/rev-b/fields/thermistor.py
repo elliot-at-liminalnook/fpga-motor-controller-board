@@ -59,7 +59,7 @@ def installed(ch):
 
 
 def example():
-    v=3288.
+    v=3280.
     low=v*9.76/(100.+9.76)
     high=v*100./102.49
     r=ntc(110.)
@@ -169,7 +169,7 @@ def run(h,require=False):
     return np.array(extrema)
 
 
-def indicated(v,supply=3288.):
+def indicated(v,supply=3280.):
     if not 0.<v<supply:
         return math.nan
     q=v/(supply-v)
@@ -184,7 +184,7 @@ def acquisition():
     from meter_study import sample
     r,c=installed('AU')
     assert r==590. and math.isclose(c,100.,rel_tol=1.e-12)
-    assert math.isclose(indicated(1644.),25.)
+    assert math.isclose(indicated(1640.),25.)
     rmax=(r+10.)*(1.+RT)*1000.
     def disturbance(source,cap,period):
         return max(sample(source,cap*f*1.e-9,1.e-6,period,prior=3.465,Rs=150.+470.*k)[0]
@@ -201,7 +201,7 @@ def acquisition():
     # Repetitive 20 kHz on one slow channel is a negative control.
     rows=[]
     for t in (-40.,25.,100.):
-        reading=node(3288.,0.,ntc(t))
+        reading=node(3280.,0.,ntc(t))
         assert math.isclose(indicated(reading),t,abs_tol=1.e-8)
         source=(r*(1.+RT)+1./(1./ntc(t)+1./(10.*(1.+RT))))*1.e3
         for period in (50.e-6,.05,.10):

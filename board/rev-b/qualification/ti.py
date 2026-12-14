@@ -49,7 +49,7 @@ SPECS=[
  ('SN74LVC1G123DCTR','sn74lvc1g123','DCT0008A',19,23,'3',4,5,'A B !CLR GND Q Cext Rext/Cext VCC'),
  ('SN74LVC244APWR','sn74lvc244a','PW0020A',20,30,'3–4',5,6,
   '!1OE 1A1 2Y4 1A2 2Y3 1A3 2Y2 1A4 2Y1 GND 2A1 1Y4 2A2 1Y3 2A3 1Y2 2A4 1Y1 !2OE VCC'),
- ('TLV62569PDDCR','tlv62569','DDC0006A',16,24,'3',3,4,'EN GND SW VIN PG FB'),
+ ('TPS628303KRZER','tps628302','RZE0008A',30,38,'4',5,5,'VIN GND MODE FB VOS PG SW EN'),
  ('TLV76050DBZR','tlv760','DBZ0003A',17,21,'3',4,4,'OUT IN GND'),
  ('TLV9064IPWR','tlv9064','PW0014A',37,89,'8',10,10,
   'OUT1 IN1- IN1+ V+ IN2+ IN2- OUT2 OUT3 IN3- IN3+ V- IN4+ IN4- OUT4'),
@@ -71,6 +71,7 @@ SPECS=[
 # two-lead side for 3-pin parts), terminal width and lead contact length.
 # For leadless parts span is body width. The 3x3 RMQ has special corners.
 OUTLINES={
+ 'RZE0008A':((.9,1.1),(.9,1.1),(1.9,2.1),.8,.5,(.20,.30),(.325,.425)),
  'RTE0016C':((2.9,3.1),(2.9,3.1),(2.9,3.1),.8,.5,(.18,.30),(.30,.50)),
  'PW0016A':((6.2,6.6),(4.3,4.5),(4.9,5.1),1.2,.65,(.17,.30),(.50,.75)),
  'DWV0008A':((11.25,11.75),(7.4,7.6),(5.75,5.95),2.8,1.27,(.31,.51),(.5,1.0)),

@@ -151,7 +151,7 @@ class Placement(unittest.TestCase):
         for rec in [('IN.V3',49.7,112.5),('LIMIT.REF',52.5,113.8),
                     ('DRV.TP',47.2,163.4),('DRV.L',39.6,157.85),
                     ('D1.CDRV',19.55,32.25,-90),('D1.RG',21.6,29.75),
-                    ('DC.FF',84,158.5),('DC.OUT1',81.25,156.75,-90),
+                    ('DC.HF3',84,158.5),('DC.OUT1',81.25,156.75,-90),
                     ('IN.CL2',38,141,180),('IN.BLEED3',30,141.75)]:
             b.place(*rec)
         r=drc(b.output(OUT/'proof-power-bay'),show=0)

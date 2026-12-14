@@ -29,7 +29,7 @@ class Mode:
         return f'{self.kind}-{self.start:g}-{self.step:g}-{self.leak:g}-{self.wire:g}-{self.detector:g}'
 
 
-SUPPLY=3288.
+SUPPLY=3280.  # 0.5 V times (1 + 55.6 / 10), mV
 TAU=9.6/math.log(200.)
 ROOT=FOLDER/'lost-signal'
 
@@ -79,7 +79,7 @@ def example(q,c,step):
 Vcommand src 0 pwl(0 {a} .999999u {a} 1.000001u {b})
 Vkeep on 0 1
 Vbreak cut 0 pwl(0 1 .999999u 1 1.000001u 0)
-Vrail logic 0 3.288
+Vrail logic 0 {SUPPLY/1000.}
 Rup logic high {q.top}k
 Rmid high low 20.5k
 Rdn low 0 10k

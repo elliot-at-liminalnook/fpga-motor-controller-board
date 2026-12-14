@@ -82,7 +82,10 @@ def requirements():
             **{r:name+'_'+r for r in ('RON','BST','SW','FB')})
     put('DC.U5','tps62933',VIN='DRV15',EN='PG15',GND='GND',RT='-',
         SW='DC_SW',BST='DC_BST',SS='DC_SS',FB='DC_FB')
-    put('DC.U3','tlv62569',VIN='5V',EN='5V',GND='GND',SW='DC_SW33',FB='DC_FB33',PG='PG33')
+    put('DC.U3','tps628302',VIN='5V',GND='GND',MODE='GND',VOS='3V3',
+        PG='PG33',EN='DC_EN33',SW='DC_SW33',FB='DC_FB33')
+    put('DC.SEQ','tps3808',('!RESET !MR','DC_RAMP_OK 5V'),CT='DC_TWAIT',SENSE='DC_ARM5',
+        VDD='5V',GND='GND')
     put('IN.CUR','ina240',('IN+ IN- REF1 REF2','SH_IN SH_LINK 3V3 GND'),
         VS='3V3',GND='GND',NC='-',OUT='BR_I')
     for d in ['D1','D2']:

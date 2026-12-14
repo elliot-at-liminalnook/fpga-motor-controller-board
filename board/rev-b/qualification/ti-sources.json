@@ -237,6 +237,13 @@
   "revision": "SBVS050N – MAY 2004 – REVISED AUGUST 2026",
   "addendum": "16-Jul-2026"
  },
+ "tps628302": {
+  "path": "docs/datasheets/revb/tps628302.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/tps628302.pdf",
+  "sha256": "733977a5b89523edf436f093bac8a47737543c9c760bc764ce977ec887290696",
+  "revision": "SLVSG98B – FEBRUARY 2023 – REVISED MARCH 2024",
+  "addendum": "31-Oct-2025"
+ },
  "tps62933": {
   "path": "docs/datasheets/tps62933.pdf",
   "url": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",

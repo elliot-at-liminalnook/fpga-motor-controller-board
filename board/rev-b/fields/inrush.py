@@ -27,7 +27,7 @@ def drive():
         ('SAFE12',capacitance('SAFE12'),stages['SAFE12'].volts,[1750.,3000.,4750.]),
         ('5V',capacitance('5V'),stages['5V'].volts,
          [33000.*fraction*ref/i for fraction,ref,i in [(.5,.784,6.5),(1.,.8,5.5),(1.1,.816,4.5)]]),
-        ('3V3',capacitance('3V3'),stages['3V3'].volts,[450.,900.,1800.])]:
+        ('3V3',capacitance('3V3'),stages['3V3'].volts,[t/.95 for t in (530.,880.,1300.)])]:
         for us,fraction in product(time,(.25,.50,1.,1.10)):
             current=cap*fraction*volts/us
             energy=cap*fraction*volts**2/2000

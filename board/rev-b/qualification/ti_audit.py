@@ -14,7 +14,7 @@ PRINT=dict(path='docs/datasheets/revb/slua271c.pdf',revision='SLUA271C December 
     pages='11, aperture ratios',url='https://www.ti.com/lit/an/slua271c/slua271c.pdf',
     sha256='4693fd4df14f57f67088d881b9509a56db4a084a333caac53f81bc5c800b23ce')
 TOL=.000501 # Allow a half-micron rounding of the drawing coordinates.
-FINE={'RMQ0024A','DQA0010A','DRL0008A'}
+FINE={'RZE0008A','RMQ0024A','DQA0010A','DRL0008A'}
 
 
 def mismatch(actual,expected):
@@ -48,7 +48,7 @@ def contact(pads,code):
     Gull-wing/flat leads only. For RMQ, RTE, DQA use the actual TI land
     comparison rather than extending contact to a possibly recessed edge.
     """
-    if code in ('RMQ0024A','RTE0016C','DQA0010A'):
+    if code in ('RMQ0024A','RTE0016C','DQA0010A','RZE0008A'):
         return None
     span,_,_,_,pitch,_,length=OUTLINES[code]
     values=[]
@@ -89,7 +89,7 @@ def inspect(part,code):
             geom.append('corner '+pin)
     mask=[]
     paste=[]
-    nsmd_max=.05 if code.startswith('PW') or code in ('RMQ0024A','DRL0008A','DWN0036A') else .07
+    nsmd_max=.05 if code.startswith('PW') or code in ('RMQ0024A','RZE0008A','DRL0008A','DWN0036A') else .07
     exp_paste=[]
     for pin,shape in expected['pads'].items():
         if code in THERMAL and pin==str(len(named)):

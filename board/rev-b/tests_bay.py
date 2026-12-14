@@ -63,18 +63,75 @@ class Bay(unittest.TestCase):
         # 0.150 mm barrel radius. First is inside, second just too close.
         for x,y in [(30,24),(32,26.17),(34,26.175)]:
             c.via('.SW',x,y,.6,.3)
-        self.assertEqual([(r[2],r[-2]) for r in check(b.pcb)],[('9',30),('9',32)])
+        # The updated transistor has unnumbered, shaped windows over
+        # copper pad 9. Check both the copper edge and mask distance.
+        tab=b.pad('D1.Q',9)
+        self.assertEqual(tab.GetNetname(),'D1_SW')
+        self.assertAlmostEqual(tab.GetBoundingBox().GetBottom()/1e6,25.85,places=5)
+        result=check(b.pcb)
+        self.assertEqual([(r[2],r[-2]) for r in result],[('',30),('',32)])
+        self.assertAlmostEqual(result[1][0],.145,places=5)
 
 
     def test_five_volt_to_status(self):
         b=Layout(60,60)
         c=Cell(b,'DC',10,24)
-        c.part('U3',23.5,1.3,180)
+        # The original error is on the earlier six-pin device. Keep
+        # exactly that footprint and pin 5 assignment in this case.
+        fp=b.land('U902','TLV62569PDDCR','RevBH:TI_DDC0006A_SOT-23-6_Thin',33.5,25.3,180)
+        for p in fp.Pads():
+            label=('5V','GND','DC_SW33','5V','PG33','DC_FB33')[int(p.GetNumber())-1]
+            p.SetNet(b.net(label))
         c.part('CIN3',22.4,-2.05)
         c.part('OUT1',19.25,2.75,-90)
         c.track(F,['OUT1',(20.75,1.275),(21.45,.575),'CIN3'],.57)
         self.assertEqual(findings(b,'status-clearance')['clearance'],1)
 
+
+    def test_bad_3v3_output_location(self):
+        # The 1210 replacement landed on PG33 in the first placement.
+        b=Layout(112,170)
+        c=Cell(b,'DC',62.,154.)
+        c.part('COUT3',34.75,0,-90)
+        b.track('PG33',[(91.25,152.15),(103.55,152.15)],.16)
+        # With a floating end KiCad reassigns the track on reload.
+        with self.assertRaisesRegex(ValueError,"net rewrite.*'PG33', '3V3'"):
+            b.output(OUT/'proof-pg-rewrite')
+        # Anchor PG at the far end as on the routed board. This preserves
+        # both net labels so DRC itself must find the copper/mask conflict.
+        fp=b.land('X1','PG33','TestPoint:TestPoint_Pad_D1.0mm',91.25,152.15,0)
+        for p in fp.Pads():
+            p.SetNet(b.net('PG33'))
+        result=findings(b,'short-output-monitor')
+        self.assertEqual(result['shorting_items'],1)
+        self.assertEqual(result['solder_mask_bridge'],1)
+
+    def test_sequence_ground_hole(self):
+        from solder import check
+        # A ground via centered in a neighboring ground land passes
+        # electrical DRC but can drain solder from C906.
+        b=Layout(112,170)
+        c=Cell(b,'DC',62.,154.)
+        c.part('OUT1',19.25,2.75,-90)
+        c.via(G,20.32,4.75)
+        self.assertEqual([r[1:3] for r in check(b.pcb)],[('C906','2')])
+
+    def test_sequence_return_crossing(self):
+        # A via moved inside the brake continuity trace D2_PRESENT.
+        b=Layout(112,170)
+        c=Cell(b,'DC',62.,154.)
+        c.via(G,29.6,-6.05)
+        c.track(G,[(29.6,-4.8),(29.6,-6.05)],.32)
+        b.track('D2_PRESENT',[(83.25,156.45),(92.65,147.05)],.16,BOT)
+        with self.assertRaisesRegex(ValueError,'net rewrite'):
+            b.output(OUT/'proof-detector-crossing')
+
+    def test_logic_regulator_pins(self):
+        b=Layout(50,40)
+        c=Cell(b,'DC',5.,15.)
+        c.part('U3',23.5,1.3)
+        self.assertEqual([c.signal('U3',n) for n in range(1,9)],
+                        ['5V','GND','GND','DC_FB33','3V3','PG33','DC_SW33','DC_EN33'])
 
     def test_low_voltage_crossing(self):
         # A 3.3 V stitch intersecting the long SAFE12 track caused KiCad

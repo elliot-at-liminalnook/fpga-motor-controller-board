@@ -1,5 +1,7 @@
 # Voltage changes the useful capacitance
 
+**The [revised supply](LOGIC.md) addresses the excess output capacitance found below.** Keep this earlier calculation as the regression case. Recreate the capacitor tables on each board.
+
 **Check regulator stability on the assembled power network.** The components directly across the board’s 3.3 V rail add up to 67.91 µF. The maker curves predict about 60.89 µF at the regulator set point. The local capacitor alone is 10 µF nominal. Judging this regulator on that one component misses most of the load.
 
 These results apply to Revision B H board `8cd909eb5f3f70a49ae0ca0cb769965c49bf2984f35f1e670bc4be1efccf9e63`. They are calculations with typical vendor simulations and provisional loads. They leave all physical and release holds open.

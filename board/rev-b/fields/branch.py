@@ -74,9 +74,10 @@ def hcs_min(vcc):
 
 def before():
     for label,choice in [('original',ORIGINAL),('board',fitted())]:
-        t=choice.open_us(1644.,3288.*10/(30.5+choice.top))
+        supply=3288. if label=='original' else 3280.
+        t=choice.open_us(supply*.5,supply*10/(30.5+choice.top))
         print(label,choice,'zero-leakage disconnect µs',t,
-              'flat 3.288 V low margin mV',hcs_min(3288.)-choice.low)
+              f'flat {supply/1000:g} V low margin mV',hcs_min(supply)-choice.low)
 
 
 if __name__=='__main__':

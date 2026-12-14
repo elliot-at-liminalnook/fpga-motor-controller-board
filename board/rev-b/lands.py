@@ -226,6 +226,8 @@ def custom_lands():
             so('Infineon_PG-DSO-8',8,1.27,5.53,1.47,.65,3.94,4.93,'2EDN8534F revision 1.0 p29 figure 25'),
             so('TI_PW0020A',20,.65,5.8,1.5,.45,4.4,6.5,'TI SN74LVC244A PW0020A example board layout'),
             so('TI_DWN0036A',36,.65,9.95,1.85,.45,7.50,12.83,'TI SLUSF10B DWN0036A example board layout p54, mm'),
+            so('TI_RZE0008A',8,.50,.825,.575,.25,1.00,2.00,
+               'TI SLVSG98B RZE0008A 4228328/A pp38-40, 0.10 mm stencil example'),
             so('TI_DWV0008A',8,1.27,10.9,1.80,.60,7.50,5.85,'TI AMC1306M05 and AMC23C12 DWV0008A example board layout')]
 
 

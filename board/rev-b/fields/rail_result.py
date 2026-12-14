@@ -171,6 +171,8 @@ class Operating:
                 if a<=0:continue
                 candidates=[(x,m) for (x,m) in load.ports['GND'] if x==k]
                 if k=='ETH.BEAD':candidates=[('ETH.PHY',25)]
+                if k in ('DC.FT','DC.UT','DC.PU'):
+                    candidates=[({'DC.FT':'DC.FB','DC.UT':'DC.UB','DC.PU':'DC.ENL'}[k],2)]
                 if k=='LIMIT.UP':candidates=[('LIMIT.LOW',2)]
                 if k=='IN.ZH':candidates=[('IN.ZL',2)]
                 if k in ('T.HOTUP','T.BADUP'):candidates=[(k[:-2]+'DN',2)]

@@ -34,7 +34,7 @@ INDUCTORS={
     'SRP1265A-330M':(33,100,20,.058,8.,11.,20,150),
     'SRR1208-680YL':(68,1,15,.135,1.8,2.6,10,125),
     'SRP7028A-6R8M':(6.8,100,20,.060,4.5,8.,20,150),
-    'SRP4020TA-2R2M':(2.2,100,20,.061,4.,6.,20,150)}
+    'SRP4020TA-R47M':(.47,100,20,.014,8.,12.,20,150)}
 for code,land,value,doc,pages,extent,body in [
     ('SRP1265A-330M','SRP1265A','33u','srp1265a','1, 3',(14.,12.8,6.5),
         'Lead frame. 13.5 ±0.5 × 12.5 ±0.3, height 6.2 ±0.3.'),
@@ -42,7 +42,7 @@ for code,land,value,doc,pages,extent,body in [
         'Shielded ferrite. 12.7 ±0.3 square, height 8.5 max.'),
     ('SRP7028A-6R8M','L_Bourns_SRP7028A','6u8','srp7028a','1–3',(7.6,6.9,3.),
         'Lead frame. 7.3 ±0.3 × 6.6 ±0.3, height 2.8 ±0.2.'),
-    ('SRP4020TA-2R2M','L_Bourns_SRP4020TA','2u2','srp4020ta','1–2',(4.70,4.31,2.),
+    ('SRP4020TA-R47M','L_Bourns_SRP4020TA','470n','srp4020ta','1–2',(4.70,4.31,2.),
         'Lead frame. 4.45 ±0.25 × 4.06 ±0.25, height 1.8 ±0.2.')]:
     l,hz,tol,dcr,irms,isat,drop,temp=INDUCTORS[code]
     add(code,'Bourns',code.split('-')[0],land,value,doc,pages+' electrical row, winding and lands',

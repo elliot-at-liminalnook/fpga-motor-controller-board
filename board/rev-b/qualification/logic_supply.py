@@ -140,11 +140,46 @@ def sequencer():
             delay_min_us=.95*750.,delay_max_us=1.05*1750.)
 
 
+def topology(board):
+    """Require the parts and pin roles assumed in the installed ramp model.
+
+    Reference values follow the 3.28 V and 4.25 V design points in LOGIC.md.
+    TI SLVSG98B p4 and SBVS050N pp3–4 specify pin order in the top view.
+    """
+    k10='RC0603FR-0710KL'
+    rt10='RT0603BRD0710KL'
+    required={
+        'U902':(SLOW,'5V GND GND DC_FB33 3V3 PG33 DC_SW33 DC_EN33'),
+        'U903':('TPS3808G33DBVR','DC_RAMP_OK GND 5V DC_TWAIT DC_ARM5 5V'),
+        'L902':('SRP4020TA-R47M','DC_SW33 3V3'),
+        'R903':('RT0603BRD0755K6L','3V3 DC_FB33'),
+        'R904':(rt10,'DC_FB33 GND'),'R905':(k10,'3V3 PG33'),
+        'R906':('RT0603BRD073K83L','5V DC_ARM5'),'R907':(rt10,'DC_ARM5 GND'),
+        'R908':(k10,'5V DC_RAMP_OK'),'R909':(k10,'DC_RAMP_OK DC_EN33'),
+        'R910':(k10,'DC_EN33 GND'),
+        'C907':(C10,'5V GND'),'C908':(C01,'5V GND'),'C909':(C22,'3V3 GND'),
+        'C910':(C01,'5V GND'),'C911':('CC0603JRNPO9BN131','DC_TWAIT GND')}
+    for ref,(mpn,nets) in required.items():
+        row=board.get(ref)
+        if not row or row['dnp'] or row['mpn']!=mpn:
+            raise ValueError('Wrong startup component '+ref)
+        expect=sorted((str(j),net) for j,net in enumerate(nets.split(),1))
+        if sorted((p['pin'],p['net']) for p in row['pads'])!=expect:
+            raise ValueError('Wrong startup connection '+ref)
+    for ref,row in board.items():
+        if ref not in required and any(p['net'] in {
+                'DC_TWAIT','DC_ARM5','DC_RAMP_OK','DC_EN33','DC_SW33','DC_FB33'}
+                for p in row['pads']):
+            raise ValueError('Unmodeled startup connection '+ref)
+    return sorted(required)
+
+
 def run(folder):
     board,curves,sheets,rec=[json.loads((folder/(f+'.json')).read_text())
           for f in ('board','bias-curves','chip-sources','reconciliation')]
     if rec['board_sha256']!=digest(BOARD) or rec['mismatches']:
         raise ValueError('Check actual inventory')
+    matched=topology(board)
     groups=counts(board)
     caps=[range_check(groups,mpn,curves,sheets) for mpn in SPECS]
     loads=[]
@@ -156,8 +191,7 @@ def run(folder):
         aux=totals['5V'][0]-totals['3V3'][1]
         dc=totals['3V3'][0]
         eff=stages['3V3'].efficiency[n]
-        # Add the new divider and supervisor demand conservatively in both
-        # candidates. The primary model includes major loads, not these.
+        # Add uncertainty above the primary model's DC monitor current.
         aux+=.001
         for case in product([SLOW,LATCH],['full','rising'],TIMES['5V'],range(3),[0,1],[120.,220.],[1.,1.1],(False,True)):
             chip,shape,t5,j,index,delay,cf,seq_on=case
@@ -179,7 +213,7 @@ def run(folder):
         summary.append(c)
         print(part,mode,kind,gate,c['above_3A'],c['cases'],*(round(c[k],4) for k in ('max_us','max_A','max_switch_A')))
     write(folder/'logic-startup.json',dict(board=rec['board_sha256'],installed=board['U902']['mpn'],
-           caps=caps,sequencer=seq,summary=summary))
+           topology=matched,caps=caps,sequencer=seq,summary=summary))
     return caps,summary
 
 

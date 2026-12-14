@@ -11,7 +11,7 @@ from ti import checked_file
 from ti_audit import PRINT,area_ratio
 
 TDK='B40910A0107M100'
-FINE={'DF40C-60DS-0.4V(51)','DP83825IRMQR','TPD4E05U06DQAR'}
+FINE={'TPS628303KRZER','DF40C-60DS-0.4V(51)','DP83825IRMQR','TPD4E05U06DQAR'}
 THICKNESS=(90,95,100,105,120,125,200)
 LJ=dict(path='docs/datasheets/revb/laserjob.pdf',
         url='https://smtnet.com/library/files/upload/Step-Stencils-laserjob.pdf',
