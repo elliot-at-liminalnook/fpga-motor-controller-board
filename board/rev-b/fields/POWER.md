@@ -1,5 +1,7 @@
 # The brake startup and logic supply changes remove two simulated faults
 
+**PCB `bffa57f7` passes the [steady supply checks](../qualification/SUPPLIES.md) but leaves the FPGA exposed to [a failed regulator](../qualification/CUTOFF.md).** The 5 V calculation now includes the 150 nA feedback current limit at U901. Keep the normal, alarm and absolute voltage comparisons separate.
+
 **Keep the brake driver and reference changes.** The [new regulator and start circuit](../qualification/LOGIC.md) supersede the 3.288 V setting used in this comparison. Read the voltage ranges below as results on the named earlier board. The original parts allowed a false brake command during a simulated 2 ms power-up. A separate tolerance calculation showed that a healthy logic supply could trip the shutdown circuit. The proposed correction fits the same pads and preserves automatic braking without the FPGA or its 3.3 V supply.
 
 The comparison uses [the preceding design](../README.md#the-board-now-measures-its-own-branch-current-reference) at Git revision `2bc40a7` and revised PCB SHA-256 `a226ccad1ae0c361fdc0289e1aace5de5d41a6620c7ce8a4f3ce96b56903e42e`. Results are calculations at 100 °C copper temperature or circuit simulations. The [parts register](../datasheet-log.md#brake-startup-and-rail-thresholds) identifies the component data and their limits.

@@ -1,5 +1,7 @@
 # Revision B · dual H physical design
 
+**Keep the [regulator fault hold](qualification/CUTOFF.md).** The [385 steady supply comparisons](qualification/SUPPLIES.md) pass at normal load. A short across U902 can exceed the FPGA bank rating even after motor commands stop.
+
 **PCB `bffa57f7` fixes 72 [single breaks that could leave an input floating](qualification/PERMISSION.md).** The two command masks now pass through their receivers before the default resistors. The grant output can still stay high after loss of drive. Keep the independent mechanical support hold.
 
 **Engineering hold.** The December 13 owner request prioritizes a complete dual-motor PCB and a local manufacturing review package. The high-power variant is first because it exercises all six switching legs, high-current conductors, independent trips, support interfaces and cooling. Reference input is [c7ab9fd](../../revb/RESULT.md). The earlier single-leg drawing in the ignored coupon directory is a different design study.

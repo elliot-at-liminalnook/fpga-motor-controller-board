@@ -15,6 +15,33 @@ def two_holes():
 
 
 class GeometryChecks(unittest.TestCase):
+    def test_voltage_probe_does_not_bridge_copper(self):
+        from sheets import Network
+        from voltmeter import observe
+        # Two end contacts on a uniform 10 x 1 mm strip. The test pad
+        # covers 80% of the length. Making it equipotential is disruptive.
+        pads={'a':s.box(-1,0,0,1),'b':s.box(10,0,11,1),
+              'tap':s.box(1,0,9,1),'low':s.box(.5,.3,1.5,.8),
+              'end':s.box(11.5,.2,12,.6),'off':s.box(7,4,8,5)}
+        copper=Metal('strip',[s.box(-1,0,13,1)]+[s.Polygon()]*5,pads=pads)
+        ports={'left':['a'],'right':['b']}
+        net=Network(copper,ports,.25)
+        mat=net.compile()
+        amps={'left':1.,'right':-1.}
+        before=mat.solve(amps)
+        probes=observe(mat,['low','tap','end'])
+        after=mat.solve(amps)
+        np.testing.assert_array_equal(before.v,after.v)
+        for key,t in [('low',.1),('tap',.5),('end',1.)]:
+            v,w=probes[key]
+            self.assertAlmostEqual(before.v[v]@w,before.port['right']*t,8)
+        with self.assertRaisesRegex(ValueError,'conductor'):
+            observe(mat,['off'])
+        with self.assertRaises(KeyError):
+            observe(mat,['missing'])
+        bad=Network(copper,dict(ports,tap=['tap']),.25).compile().solve(amps)
+        self.assertAlmostEqual(bad.watts/before.watts,.20,7)
+
     def test_hardware_over_trace(self):
         from fasteners import clearances
         # The earlier H19 sat above PG12 and AU_SD. Model 0.2 mm tracks.

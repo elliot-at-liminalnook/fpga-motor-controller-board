@@ -77,6 +77,18 @@ class BeforeStart(unittest.TestCase):
         self.assertEqual(test[-1],0.)
         self.assertGreater(test[-2],500.)
 
+    def test_five_volt_sense_current(self):
+        from guard_screen import feedback
+        for side,ref in [(-1,.784),(1,.816)]:
+            ratio,v=feedback(actual(),'5V',side)
+            upper=53600*(1.+side*.0035)
+            lower=10200*(1.-side*.0035)
+            # Independent KCL at FB. Without leakage the high corner
+            # would be understated by a little more than 8 mV.
+            expected=ref+upper*(ref/lower+side*150.e-9)
+            self.assertAlmostEqual((1+ratio)*v,expected,places=10)
+            self.assertGreater(abs(expected-ref*(1.+ratio)),.008)
+
     def test_reference_after_the_ramp(self):
         # End the linear ramp at 12 V. For the old slow filter and a
         # 12 µs ramp the remaining 2.5 V settling interval is exponential.

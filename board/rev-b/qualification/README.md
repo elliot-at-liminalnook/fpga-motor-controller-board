@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**Keep the module power hold.** The [supply check](SUPPLIES.md) covers 385 pin pairs. The [shorted regulator test](CUTOFF.md) shows the 3.3 V supply can exceed the FPGA limit. The [permission check](PERMISSION.md) now includes wiring delay and open-line discharge.
+
 **PCB `bffa57f7` retains 145 component order codes and 1,131 component positions.** The [permission wiring](PERMISSION.md) now keeps the default resistor with an isolated input. Keep the external load support requirement.
 
 **Engineering evidence only.** The acceptance unit is a manufacturer plus its complete order code. Count distinct uses of the same part separately when the circuit changes the relevant voltage, current, timing, cooling or mounting conditions. The [owner scope](../../../REV-B-PLAN.md#component-qualification-for-every-ordering-code) includes the extracted archive. A checked circuit model or catalog match cannot authorize operation.
@@ -57,7 +59,21 @@ Run these commands from `board/rev-b` with freshly generated schematic, board an
   python3 -B qualification/toll.py
   python3 -B qualification/device_audit.py
   python3 -B qualification/envelope.py
+  python3 -B fields/rail_budget.py
+  python3 -B fields/rails.py --h .14 .07
+  python3 -B fields/rails.py --h .05 --nets 3V3 5V DRV15 SAFE12 LINK
+  python3 -B fields/rails.py --h .05 --nets GND
+  python3 -B fields/rail_result.py
+  python3 -B fields/guard_screen.py --strict
+  python3 -B fields/inrush.py
+  python3 -B qualification/divider_choice.py
+  python3 -B qualification/supply_points.py --solve
+  python3 -B qualification/fanout.py
+  python3 -B qualification/alarm_gap.py
+  python3 -B qualification/alarm_options.py
+  python3 -B qualification/shorted_buck.py
   independent/run.sh clearance
+  independent/run.sh orientation
   python3 -B -m unittest discover -s qualification -p 'tests_*.py'
 )
 ~~~

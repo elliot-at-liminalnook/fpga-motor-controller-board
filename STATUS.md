@@ -1,5 +1,7 @@
 # Project state · December 14, 2026
 
+**The [logic supply fault](board/rev-b/qualification/CUTOFF.md) blocks release on PCB `bffa57f7`.** A short inside U902 can drive the FPGA above its 3.75 V absolute rating. The [normal voltage comparison](board/rev-b/qualification/SUPPLIES.md) covers 385 local pin pairs. It finds 45.6 mV of margin at the closest socket pair. Neither the hardware veto nor a software stop disconnects that supply.
+
 **PCB `bffa57f7` removes 72 unsafe [open-circuit cases](board/rev-b/qualification/PERMISSION.md).** All 804 single breaks leave defined input levels in the static model. Electrical, layout and assembly inventory checks passed. In 694 cases the controller could still authorize motion with incomplete drive. Load transfer and power-loss support remain on hold.
 
 **Active priority** — [Revision B physical design](board/rev-b/README.md) through the [manufacturing package](REV-B-PLAN.md#physical-board-run). The earlier checkpoint below describes the model and single-leg study. No physical work is authorized.

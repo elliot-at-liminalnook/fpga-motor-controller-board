@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**Recheck [each powered pin against its local return](board/rev-b/qualification/SUPPLIES.md) and [short each regulator's power switch in the fault model](board/rev-b/qualification/CUTOFF.md) after a supply change.** The present fault study covers U901 and U902. Keep the two battery-fed stages open. Verify normal operation, an early hardware veto and physical containment separately. Mark each excursion beyond maker data and retain the graph and table variants where they differ.
+
 **Open each [hardware permission line](board/rev-b/qualification/PERMISSION.md) at every trace, via and source resistor after routing.** Preserve the old floating-input and false-grant cases. Require both controlled input levels and independent evidence of actual support. A logical stop test can pass while an isolated input floats.
 
 **Require a fresh [mechanical comparison](board/rev-b/independent/CLEARANCE.md) after changes to packages or placement.** Compare the two populations, thermal interfaces and panel against independent solid geometry. Reopen the fitted STEP. Preserve the five collision examples and the [stencil step failure](board/rev-b/qualification/PRINT.md).

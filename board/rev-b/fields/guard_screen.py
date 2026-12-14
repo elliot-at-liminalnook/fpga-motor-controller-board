@@ -103,6 +103,13 @@ def feedback(definition,rail,side):
         reference=.495 if side<0 else .510
         leak=side*70.e-9*definition.feedback*1000.*(1.+RT*side)
         return ratio,reference+leak/(1.+ratio)
+    if rail=='5V':
+        # TPS62933DRLR (SLUSEA4D, electrical characteristics p6).
+        # A possible 150 nA at FB changes the top resistor's drop.
+        # Express it as an equivalent reference shift, as for U902.
+        assert model().parts[st.control].mpn=='TPS62933DRLR'
+        upper=number(model().parts[st.top].value)*(1.+RT*side)
+        return ratio,SUP[rail][int(side>0)]+side*150.e-9*upper/(1.+ratio)
     return ratio,SUP[rail][int(side>0)]
 
 

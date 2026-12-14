@@ -119,3 +119,7 @@ On December 14 at 04:01 UTC the [CadQuery run](board/rev-b/independent/CLEARANCE
 ### The single-break test changed both command masks
 
 PCB `bffa57f7` supersedes `7cf915dd`. Use its [open-circuit regression](board/rev-b/qualification/PERMISSION.md), both local supply models and the matching copper for all remaining analyses. Repeat all six phase and both brake cases before packaging. Keep the external support hold and the grant-without-drive case for the integrated motor bench.
+
+### A regulator short can bypass motor shutdown
+
+On `bffa57f7`, [385 local supply pairs](board/rev-b/qualification/SUPPLIES.md) passed the normal comparison. [A shorted U902](board/rev-b/qualification/CUTOFF.md) can exceed the FPGA rating inside the published coil current range. Preserve the fault evidence and the unverified stopping time. Compare a separate cutoff and a clamp path for retained energy. Review propagation from the battery-fed stages as well. Include those unresolved cases and the [permission line timing](board/rev-b/qualification/PERMISSION.md) in the final package.

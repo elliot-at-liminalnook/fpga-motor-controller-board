@@ -236,3 +236,13 @@ The full codes match their individual [specification sheets](passives.md). The f
 | [Yageo general-purpose NP0](https://yageogroup.com/content/datasheet/asset/file/UPY-GP_NP0_16V-TO-250V), V.22, November 25 2025 | Ordering p2, outline p3, 0603 thickness pp5 and 7 tables 3 and 5. The 130 pF timer value is outside E12. The manufacturer accepts requests. [A distributor lists the exact code](https://www.digikey.com/en/products/detail/yageo/CC0603JRNPO9BN131/5883605). Confirm availability before release. | `fab457c0c995f44e07c258ed96f7fef55aff3112de8edf3905d2e2a8abbb63c8` |
 
 The RC and RT family references above supply packing and tolerance codes on p2 and dimensions on p4. Check control of termination width and stencil release separately. No specific Yageo capacitor pad pattern follows from the body drawing alone.
+
+## Logic supply disconnect study
+
+No extra switch is fitted. [The U902 fault study](qualification/CUTOFF.md) compares the following adjustable overvoltage detector limits and typical responses only. TI PDF copies in the local `out/sheets` cache are reference material. Do not redistribute them.
+
+| Source | PDF pages | SHA-256 of the comparison document |
+|---|---|---|
+| [Texas Instruments TPS25981 SLVSGG6D](https://www.ti.com/lit/ds/symlink/tps25981.pdf) | 8–9 | `8609249da4eb65da1d5398a4cbd5bc3ace4ca1f1f0205e41fbf3873d8e3f8e91` |
+| [Texas Instruments TPS25947 SLVSFC9C](https://www.ti.com/lit/ds/symlink/tps25947.pdf) | 9 and 11 | `8f96de389903091650d4f462dcfad3210071c3ae7093623a7978f34baf8a65b4` |
+| [Texas Instruments TPS2596 SLVSET8A](https://www.ti.com/lit/ds/symlink/tps2596.pdf) | 7–8 | `66f6bae4494f7bfe7dfdc314e508f0291d9ca1e87265cca9b6fdfeaa5cb19fe9` |

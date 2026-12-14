@@ -1,5 +1,7 @@
 # Revision B remains on engineering hold
 
+**December 14, 05:05 UTC.** Keep the [FPGA overvoltage finding](qualification/CUTOFF.md) open. U902 can apply 5 V to the 3.3 V rail through its inductor. No series cutoff is fitted. A tighter setting could help slow faults. It cannot protect against a short across the switch. Include the [pin and alarm checks](qualification/SUPPLIES.md) in the final component report.
+
 **December 14, 04:32 UTC.** Use `bffa57f7` for the next field tests and manufacturing export. It fixes the two [command masks](qualification/PERMISSION.md). Regenerate the switching and thermal evidence after the copper change. Keep the grant-without-drive counterexample in the external support tests.
 
 **Next after the current deliverables.** The owner queued [the end-to-end motor test bench](../../ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) at 00:32 UTC. Start with the final package hashes and the two independent command and feedback pin traces. No schedule change. The scope and acceptance tests are in the roadmap. Keep the current dimensional review and exports first.

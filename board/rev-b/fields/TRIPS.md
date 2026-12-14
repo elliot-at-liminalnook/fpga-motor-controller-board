@@ -1,5 +1,7 @@
 # A broken amplifier connection now requests a shutdown
 
+**A shutdown request cannot isolate a regulator short.** Keep the [power fault hold](../qualification/CUTOFF.md). Allow for [wire delay and discharge](../qualification/PERMISSION.md#a-disconnected-input-takes-time-to-settle) when assessing loss of a command.
+
 **Stopping the switches can remove holding torque.** The [permission wiring test](../qualification/PERMISSION.md) on `bffa57f7` found 694 ways a single break can interrupt a command downstream of the authorization signal. Require independent evidence of support before a load transfer.
 
 **Keep the 51.1 kΩ pull-down and the six LM2901B comparators.** The earlier circuit could report a healthy branch after its current amplifier disconnected. A separate problem left little voltage margin for detecting a fault. Both affect the two motors together.

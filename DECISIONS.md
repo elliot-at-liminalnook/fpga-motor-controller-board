@@ -1,5 +1,7 @@
 # Revision B decision record
 
+**December 14 · Keep the FPGA power fault open.** A new alarm divider alone cannot cover every normal and faulty 3.3 V condition. The [shorted regulator study](board/rev-b/qualification/CUTOFF.md) also requires a separate way to contain a failed switch. None of the three candidate disconnects has a proven response here. Preserve the fitted startup circuit and study isolation, stored energy and reverse paths together before selecting a part.
+
 **December 14 · Keep the default resistor beyond the two receivers on each command mask.** The [broken-line test](board/rev-b/qualification/PERMISSION.md) exposed 72 floating-input cases. Twelve more vias and no new parts bring the count to zero in the tested model. Keep J1801 as a request interface. A downstream break can remove torque while the grant stays asserted.
 
 **December 14 · Leave room for a panel at J2401.** The original jack position blocked a flat case wall. Move the jack and protection device 4 mm toward the edge. The matched lines grow by 4 mm. Keep the 294 mm outline and both cooling strips. This preserves a case option with [explicit registration limits](board/rev-b/independent/CLEARANCE.md). It does not commit the robot to an enclosure.

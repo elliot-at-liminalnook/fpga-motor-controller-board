@@ -93,12 +93,34 @@ def samples(rail,case):
     return ports,dict(currents),lookup
 
 
-def run(c,rail,h,folder):
+def run(c,rail,h,folder,*,extra=(),observe=()):
+    """Keep the primary terminal list by default.
+
+    For a separate component study, extra single pad IDs are individual
+    equipotential contacts. They draw zero additional current. Do not merge
+    them or short a package's return pins together through the model.
+    With observe, interpolate the existing copper potential instead.
+    """
     studies=[Demand(i).all_loads() for i in (0,1)]
     a,b=[samples(rail,d) for d in studies]
     assert a[0]==b[0] and a[2]==b[2]
+    for pad in sorted(set(extra)):
+        if pad not in a[2]:
+            key='probe.'+pad
+            assert key not in a[0]
+            a[0][key]=[pad]
+            a[2][pad]=key
     net=Network(c.read(rail),a[0],h,verbose=True)
     mat=net.compile()
+    sensors={}
+    columns=list(a[0])
+    if observe:
+        from voltmeter import observe as read_only
+        sensors=read_only(mat,observe)
+        for p in sensors:
+            a[2][p]='center.'+p
+            columns.append(a[2][p])
+        print(rail,len(sensors),'pad centers,',sum(len(i)==1 for i,w in sensors.values()),'single-contact islands')
     rows=[]
     others=loads(rail) if rail in ('GND','LINK') else {}
     for name,amps in [('study',a[1]),('high',b[1]),*others.items()]:
@@ -107,9 +129,10 @@ def run(c,rail,h,folder):
         peak=abs(res.barrel).max() if len(res.barrel) else 0.
         print(rail,name,'loss W, max distance mV, barrel A, residual A',
               np.round([res.watts,np.ptp(list(res.port.values())),peak,res.residual],8))
-        rows.append([name,res.watts,peak,res.residual,*res.port.values()])
+        values=[res.v[nodes]@w for nodes,w in sensors.values()]
+        rows.append([name,res.watts,peak,res.residual,*res.port.values(),*values])
     base=folder/'dc'/f'{h:g}'/'rails'
-    table(base/(rail+'.csv'),'Case Loss_W Peak_A Residual_A '+' '.join(a[0]),rows)
+    table(base/(rail+'.csv'),'Case Loss_W Peak_A Residual_A '+' '.join(columns),rows)
     (base/(rail+'.json')).write_text(json.dumps(dict(sha256=c.header['sha256'],port=a[2]),sort_keys=True,indent=2)+'\n')
 
 

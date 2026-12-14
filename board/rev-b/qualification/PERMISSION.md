@@ -47,3 +47,21 @@ Inspect `out/qualification/live/permission-cuts.csv` for each opening and `permi
 |---|---|
 | Earlier routing | `7cf915ddb1ef53346ec36cd5e9f12f9f4bba0facf24a311f92f055698d37e8bf` |
 | Revised routing | `bffa57f7f86e10740a33228b5a2e2b6531dd28a28ba09faefbe9628e4e7d7adf` |
+
+## A disconnected input takes time to settle
+
+Budget several microseconds for the default resistor to change a previously enabled input. The slowest detached group reaches the assumed logic threshold at 3.59 µs. The [timing estimate](fanout.py) includes the remaining wire, holes, pins and resistors for each cut. This time excludes downstream logic and switch turnoff. A detached conductor can also pick up noise.
+
+| Permission line | Total copper length across branches | Study capacitance | Latest driven rise and fall in the study | Slowest disconnected group at 3 V, heavy model |
+|---|---:|---:|---:|---:|
+| DRIVER_EN | 1,167 mm | 288 pF | 50.9 and 42.2 ns | 2.09 µs |
+| ALLOW_A | 695 mm | 175 pF | 25.2 and 26.6 ns | 3.59 µs |
+| BLOCK_B | 571 mm | 147 pF | 20.1 and 23.4 ns | 2.50 µs |
+
+The [local supply model](SUPPLIES.md) supplies both ends of the driven lines for 38 operating states. Two voltage corners, three drive and capacitance assumptions and twelve inputs on each line give 8,208 comparisons. The smallest estimated logic margin is 0.555 V. A weak driver takes up to 150 ns to raise DRIVER_EN and 128 ns to lower it. A low input at U601 pin 14 could sit 22.65 mV below local ground if the unloaded source sits exactly at its own ground. That falls outside the recommended input range. Check the actual driver output and ground bounce before relying on the logic margin.
+
+The study models a single resistance charging one equivalent capacitor. It estimates drive strength from 4.5 V output tests on the [SN74HCS21](https://www.ti.com/lit/ds/symlink/sn74hcs21.pdf#page=5) and [SN74HCS14](https://www.ti.com/lit/ds/symlink/sn74hcs14.pdf#page=5). It uses threshold ratios from the [SN74HCS08](https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf#page=5) and [SN74HCS32](https://www.ti.com/lit/ds/symlink/sn74hcs32.pdf#page=5) and 90 µA per UCC21750 logic input. Check the [TI source index](ti-sources.json) for the document versions. Allow for distributed delays, reflections, broken trace ends and the spread in internal pull strength on the assembled board.
+
+## A hard short still needs a fault test
+
+The 33 Ω resistors dissipate at most 0.456 mW in a 60,000 cycles per second stress estimate. Their continuous allowance at 100 °C is 80.9 mW. A stiff 3.6 V across the minimum resistance would imply 111 mA and 0.401 W. The HCS output has a 35 mA absolute continuous limit. Check short-circuit current, heating, backfeed and loss of either permission chain. Neither the stiff-source calculation nor the switching estimate predicts the actual fault current. See `fanout.csv` and `open-bias.csv` in the [local results](README.md).
