@@ -1,6 +1,6 @@
 # The Ethernet corner pads and FPGA sockets need assembly evidence
 
-**Keep the manufacturer's pad patterns on PCB `bffa57f7` pending a process comparison.** All 3,900 modeled contacts overlap exposed copper when centered. At 0.05 mm translation and 0.5° rotation, the test cannot establish contact on the four corner pins of Ethernet chip U2401. Three carry supply or data. The two FPGA sockets also lose the calculated margin to the solder paste in that study. This is an assembly hold.
+**Keep the manufacturer's pad patterns on PCB `741df113` pending a process comparison.** All 3,900 modeled contacts overlap exposed copper when centered. At 0.05 mm translation and 0.5° rotation, the test cannot establish contact on the four corner pins of Ethernet chip U2401. Three carry supply or data. The two FPGA sockets also lose the calculated margin to the solder paste in that study. This is an assembly hold.
 
 ## Ten wider-spaced capacitors retain a contact patch
 

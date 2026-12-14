@@ -1,0 +1,261 @@
+{
+ "ADS7038IRTER": {
+  "path": "docs/datasheets/revb-carriers/ADS7038IRTER.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=ADS7038IRTER",
+  "sha256": "9971723072e77dcfebc651c6688df1b57b727859cd3d28ac657dc60ebd042096",
+  "revision": "Generated 2026-12-14T02:57:06-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "AM26LV31EIPWR": {
+  "path": "docs/datasheets/revb-carriers/AM26LV31EIPWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=AM26LV31EIPWR",
+  "sha256": "c9561074b5ad0618518d632ca400bb29854f745e9c4119bf0992fc21e086d4df",
+  "revision": "Generated 2026-12-14T02:57:07-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "AM26LV32EIPWR": {
+  "path": "docs/datasheets/revb-carriers/AM26LV32EIPWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=AM26LV32EIPWR",
+  "sha256": "5c7309beb3f645a33af1816a0d3c3ccc4e57562114a045ee52bb593343445a2d",
+  "revision": "Generated 2026-12-14T02:57:08-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "AMC1306M05DWVR": {
+  "path": "docs/datasheets/revb-carriers/AMC1306M05DWVR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=AMC1306M05DWVR",
+  "sha256": "47098c963965c88e1e58499e6705fc490a73e38d5de1358197f26133e9053773",
+  "revision": "Generated 2026-12-14T02:57:09-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "AMC23C12DWVR": {
+  "path": "docs/datasheets/revb-carriers/AMC23C12DWVR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=AMC23C12DWVR",
+  "sha256": "af570a66ab79e358d5880293a94f6529633c2957e6012db006d35d5a77019eb9",
+  "revision": "Generated 2026-12-14T02:57:10-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "DP83825IRMQR": {
+  "path": "docs/datasheets/revb-carriers/DP83825IRMQR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=DP83825IRMQR",
+  "sha256": "f44c70970e426afc77641262f137fadebf0c2a75ae1e78562cf6e1393818c5ab",
+  "revision": "Generated 2026-12-14T02:57:11-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "ESD2CAN24DBZRQ1": {
+  "path": "docs/datasheets/revb-carriers/ESD2CAN24DBZRQ1.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=ESD2CAN24DBZRQ1",
+  "sha256": "732545755bc1d0fb90d239d06bf304dd0375e850d8715f61cc6d211d21267075",
+  "revision": "Generated 2026-12-14T02:57:12-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "INA240A1PWR": {
+  "path": "docs/datasheets/revb-carriers/INA240A1PWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=INA240A1PWR",
+  "sha256": "c5818f57fb08985f25a6970ba1c7107d6b38efbd71dea1a71bfaf2de079b6bdc",
+  "revision": "Generated 2026-12-14T02:57:13-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "ISO1042DWR": {
+  "path": "docs/datasheets/revb-carriers/ISO1042DWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=ISO1042DWR",
+  "sha256": "859ecf09d470bb78558792d4340f8a5d62ecf74c171ebdc130be8b8c28907ba9",
+  "revision": "Generated 2026-12-14T02:57:16-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "LM2901BIPWR": {
+  "path": "docs/datasheets/revb-carriers/LM2901BIPWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=LM2901BIPWR",
+  "sha256": "ba367f1b562adfc0d672c3cd8e83b2e2960abe20409fcdd30fbec9e5d29ac32f",
+  "revision": "Generated 2026-12-14T02:57:17-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "LM2903BIDR": {
+  "path": "docs/datasheets/revb-carriers/LM2903BIDR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=LM2903BIDR",
+  "sha256": "a82ba0b9dfaa6c6945f767ee89e1a1f52c9923fc877aa6757e6f5f26f630f801",
+  "revision": "Generated 2026-12-14T02:57:18-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1, 2"
+ },
+ "LM4050AEM3-2.5/NOPB": {
+  "path": "docs/datasheets/revb-carriers/LM4050AEM3-2.5_NOPB.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=LM4050AEM3-2.5%2FNOPB",
+  "sha256": "b54b7343e9f9f828c801ea559d0f6df15ce4b2ccd607343497b525135f14bb12",
+  "revision": "Generated 2026-12-14T02:57:19-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "LM5013DDAR": {
+  "path": "docs/datasheets/revb-carriers/LM5013DDAR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=LM5013DDAR",
+  "sha256": "2ab4aba76ffa9a7c03ff7c63c8e2bc54b7bf3aa30150ac47f0141230f7330526",
+  "revision": "Generated 2026-12-14T02:56:38-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "LM5164DDAR": {
+  "path": "docs/datasheets/revb-carriers/LM5164DDAR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=LM5164DDAR",
+  "sha256": "88c0468ff382a22789c78df64adee1a38b7825027e4f66ea7ffcb33f6f8ecc3b",
+  "revision": "Generated 2026-12-14T02:57:20-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "REF3425IDBVR": {
+  "path": "docs/datasheets/revb-carriers/REF3425IDBVR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=REF3425IDBVR",
+  "sha256": "7bbdb7438214fde37c1921c3cc49d3db56ca7e6b391eeab4a5397364ea312cc0",
+  "revision": "Generated 2026-12-14T02:56:39-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "SN74HCS08PWR": {
+  "path": "docs/datasheets/revb-carriers/SN74HCS08PWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=SN74HCS08PWR",
+  "sha256": "e446285aacc8f2b6b89ae5f8a04ee785d14aece5c00ca5908e6f2887b0d9f132",
+  "revision": "Generated 2026-12-14T02:57:22-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "SN74HCS11PWR": {
+  "path": "docs/datasheets/revb-carriers/SN74HCS11PWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=SN74HCS11PWR",
+  "sha256": "c2bbe8ab44edea2be22ced99b8676e4a40db5aef1f9b9cf5d97f291a838a4052",
+  "revision": "Generated 2026-12-14T02:57:23-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1, 2"
+ },
+ "SN74HCS14PWR": {
+  "path": "docs/datasheets/revb-carriers/SN74HCS14PWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=SN74HCS14PWR",
+  "sha256": "70bf31f743da175e4fcc6f529c29d24e6beaa7f688fcc232fce168d5472e8119",
+  "revision": "Generated 2026-12-14T02:57:24-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1, 2"
+ },
+ "SN74HCS165PWR": {
+  "path": "docs/datasheets/revb-carriers/SN74HCS165PWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=SN74HCS165PWR",
+  "sha256": "e9c76028e3bbc5e49de8e99904ff57179e504cf96ce098f7edfa7c087ae29369",
+  "revision": "Generated 2026-12-14T02:57:25-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1, 2"
+ },
+ "SN74HCS21PWR": {
+  "path": "docs/datasheets/revb-carriers/SN74HCS21PWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=SN74HCS21PWR",
+  "sha256": "0d6d07685d37015601cfb18f2035f03336d725162a7ec729ddfe10ea04ff4fba",
+  "revision": "Generated 2026-12-14T02:57:26-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "SN74HCS27PWR": {
+  "path": "docs/datasheets/revb-carriers/SN74HCS27PWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=SN74HCS27PWR",
+  "sha256": "cf43a34e2511b272ae8c35db908e7bb3eb7ce596cd971d989ee30aec65916587",
+  "revision": "Generated 2026-12-14T02:57:27-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "SN74HCS32PWR": {
+  "path": "docs/datasheets/revb-carriers/SN74HCS32PWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=SN74HCS32PWR",
+  "sha256": "35ae23a59260f56acd2a9c418163fc922de608803d3a88213e74ba9ddb91487f",
+  "revision": "Generated 2026-12-14T02:57:28-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "SN74HCS74PWR": {
+  "path": "docs/datasheets/revb-carriers/SN74HCS74PWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=SN74HCS74PWR",
+  "sha256": "95972754cceb4bb7ed0a95a45acd601a579276feb56615104c9c9d542cd305fd",
+  "revision": "Generated 2026-12-14T02:57:29-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "SN74LVC1G123DCTR": {
+  "path": "docs/datasheets/revb-carriers/SN74LVC1G123DCTR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=SN74LVC1G123DCTR",
+  "sha256": "064f9df5289aa5ccca837dfd3c2f5747858d47e1cd9fdadf8a0b37301dca2cea",
+  "revision": "Generated 2026-12-14T02:57:30-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "SN74LVC244APWR": {
+  "path": "docs/datasheets/revb-carriers/SN74LVC244APWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=SN74LVC244APWR",
+  "sha256": "fc5a810741fa7bbae6de86c73274dc11c28ea963cb6f7e62a66ffeea490be790",
+  "revision": "Generated 2026-12-14T02:57:31-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "TPS628303KRZER": {
+  "path": "docs/datasheets/revb-carriers/TPS628303KRZER.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=TPS628303KRZER",
+  "sha256": "be3c154fcbfe433e7f117940b8b7a747b31cea6b235f93b2caaec661e9d09ac8",
+  "revision": "Generated 2026-12-14T02:57:32-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "TLV76050DBZR": {
+  "path": "docs/datasheets/revb-carriers/TLV76050DBZR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=TLV76050DBZR",
+  "sha256": "750ec32dc205a7b04a73f28f86178a66c35472050943380a56de5fcdc19b0d18",
+  "revision": "Generated 2026-12-14T02:57:33-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "TLV9064IPWR": {
+  "path": "docs/datasheets/revb-carriers/TLV9064IPWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=TLV9064IPWR",
+  "sha256": "d7ee6be8d8da87acfbc7a01882e0a3c7889a3df00ce44d364c11b2ae35ff8acc",
+  "revision": "Generated 2026-12-14T02:57:34-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "TPD2E007DCKR": {
+  "path": "docs/datasheets/revb-carriers/TPD2E007DCKR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=TPD2E007DCKR",
+  "sha256": "194b2f4bb42d9a106a2b982120d590c54389a62adc8ef19c3db661bbbb567308",
+  "revision": "Generated 2026-12-14T02:57:35-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "TPD4E05U06DQAR": {
+  "path": "docs/datasheets/revb-carriers/TPD4E05U06DQAR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=TPD4E05U06DQAR",
+  "sha256": "45be083cf9902915125a1cfee71a239677b1df90f89e853a7c9678c7b5fbceb8",
+  "revision": "Generated 2026-12-14T02:57:36-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1, 2"
+ },
+ "TPD4E1U06DBVR": {
+  "path": "docs/datasheets/revb-carriers/TPD4E1U06DBVR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=TPD4E1U06DBVR",
+  "sha256": "0f8f75b17a6aea788006375d23d051beb91f263da3fc74b6d7a3fae488531ce6",
+  "revision": "Generated 2026-12-14T02:57:38-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1, 2"
+ },
+ "TPS2553DBVR": {
+  "path": "docs/datasheets/revb-carriers/TPS2553DBVR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=TPS2553DBVR",
+  "sha256": "c42e7cac72ef628801fc50cf4d8ebb990634dbeadfdcb7f1ae41bee52b402cc3",
+  "revision": "Generated 2026-12-14T02:57:38-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "TPS3700DDCR": {
+  "path": "docs/datasheets/revb-carriers/TPS3700DDCR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=TPS3700DDCR",
+  "sha256": "043c3690f7b32f356ba138e358040f210fb1dc6a56a845a41e5504e5aa79f646",
+  "revision": "Generated 2026-12-14T02:57:39-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "TPS3808G33DBVR": {
+  "path": "docs/datasheets/revb-carriers/TPS3808G33DBVR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=TPS3808G33DBVR",
+  "sha256": "1e507c3773b9a6101d2cdd9bc7ab154aeb108ea927168d6e66daca791b18633a",
+  "revision": "Generated 2026-12-14T02:57:40-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1, 2"
+ },
+ "TPS62933DRLR": {
+  "path": "docs/datasheets/revb-carriers/TPS62933DRLR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=TPS62933DRLR",
+  "sha256": "878031357c4443394ba624c9cb04aa5629593d3134706f57947ea434486cbdbb",
+  "revision": "Generated 2026-12-14T02:57:41-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "UCC14141QDWNRQ1": {
+  "path": "docs/datasheets/revb-carriers/UCC14141QDWNRQ1.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=UCC14141QDWNRQ1",
+  "sha256": "1b13f87cd286fd12c58bcb78c1884ea024dac9d9166d936719cf53a18521723f",
+  "revision": "Generated 2026-12-14T02:57:42-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ },
+ "UCC21750DWR": {
+  "path": "docs/datasheets/revb-carriers/UCC21750DWR.pdf",
+  "url": "https://www.ti.com/packaging/docs/carriermaterial/downloadCarrierReport?OPN=UCC21750DWR",
+  "sha256": "cc9e86dcea642bf23f489221f00ed5b565411f0b28bf0b3a125ec664c9a64a22",
+  "revision": "Generated 2026-12-14T02:57:42-06 (no printed revision)",
+  "pages": "Tape and reel, PDF 1"
+ }
+}

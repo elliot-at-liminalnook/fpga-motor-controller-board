@@ -144,6 +144,8 @@ class Sources:
         self.checked=set()
         self.ids=defaultdict(list)
         self.ti=read(folder/'ti.json')['devices']
+        self.carriers=read(HERE/'ti-carriers.json')
+        sets(self.ti,self.carriers,'Carrier sources')
         self.other=read(folder/'devices.json')
         self.chips=read(folder/'chip-sources.json')
         self.family=index(rows(folder/'chip-families.csv'),'code')
@@ -209,6 +211,7 @@ class Sources:
     def texas(self,k):
         d=self.ti[k]
         self.add(k,'Package, ordering, pins and limits',d['source'])
+        self.add(k,'Carrier and tape orientation',self.carriers[k])
         for row in d['extra']:
             self.add(k,'Supplement',row)
         info=f"Order temperature °C {d['order_table_C']}. Moisture level {d['msl']}, floor life {d['floor_life']}. Peak reflow {d['reflow_peak_C']} °C."

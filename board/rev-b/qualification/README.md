@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**The [packing and dimension checks](CARRIERS.md) cover all 37 TI codes.** Corrected dimensions at 12 positions leave the terminal study unchanged. Confirm the actual carrier at six order codes.
+
 **The [five input contacts](SOCKET-POWER.md) can share 1 A only under favorable assumptions.** Unequal path resistances and circulating ground current merit separate review. The [JST header check](ALIGNMENT.md#the-jst-plugs-stand-73-mm-high-in-the-reference-drawing) corrects the mated height on all ten placements.
 
 **The revised [FPGA socket layout](SOCKETS.md) clears 120 contact areas.** Verify the top artwork independently and keep the two-connector mounting exception open.
@@ -12,7 +14,7 @@
 
 **Keep the module power hold.** The [supply check](SUPPLIES.md) covers 385 pin pairs. The [shorted regulator test](CUTOFF.md) shows the 3.3 V supply can exceed the FPGA limit. The [permission check](PERMISSION.md) now includes wiring delay and open-line discharge.
 
-**PCB `bffa57f7` retains 145 component order codes and 1,131 component positions.** The [permission wiring](PERMISSION.md) now keeps the default resistor with an isolated input. Keep the external load support requirement.
+**PCB `741df113` retains 145 component order codes and 1,131 component positions.** The [permission wiring](PERMISSION.md) now keeps the default resistor with an isolated input. Keep the external load support requirement.
 
 **Engineering evidence only.** The acceptance unit is a manufacturer plus its complete order code. Count distinct uses of the same part separately when the circuit changes the relevant voltage, current, timing, cooling or mounting conditions. The [owner scope](../../../REV-B-PLAN.md#component-qualification-for-every-ordering-code) includes the extracted archive. A checked circuit model or catalog match cannot authorize operation.
 
@@ -62,6 +64,8 @@ Run these commands from `board/rev-b` with freshly generated schematic, board an
   python3 -B qualification/rail_caps.py
   python3 -B qualification/logic_supply.py
   python3 -B qualification/ti_audit.py
+  python3 -B qualification/outline_read.py
+  python3 -B qualification/carriers.py
   python3 -B qualification/module_audit.py
   python3 -B qualification/stencil.py
   python3 -B fields/metal.py

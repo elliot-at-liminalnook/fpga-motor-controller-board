@@ -102,3 +102,7 @@ class Qualification(unittest.TestCase):
         p=next(p for p in f['pads'] if p['pin']=='9')
         p['layers'].append('F.Mask')
         self.assertIn('redundant',inspect(f,'DDA0008B')['mask_error'])
+
+
+if __name__=='__main__':
+    unittest.main()
