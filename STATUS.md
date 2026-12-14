@@ -1,5 +1,7 @@
 # Project state · December 14, 2026
 
+**The [module contact study](board/rev-b/qualification/SOCKET-POWER.md) flags current imbalance.** A single favorable contact can carry 0.685 A in a 1 A load case. Check the actual contact resistances and module load against the 0.30 A rating. The revised [JST envelope comparison](board/rev-b/qualification/ALIGNMENT.md) covers ten connectors with a corrected 7.3 mm reference height.
+
 **PCB `741df113` clears all 120 [Hirose contact areas](board/rev-b/qualification/SOCKETS.md).** The earlier manufacturing file contained 11 overlaps and two edge contacts. Keep the two rigid socket pairs on mechanical hold. Rebuild the board-specific evidence before using the revised layout.
 
 **The [motor model](board/rev-b/independent/MOTOR.md) confirms a delay problem.** The high-power profile misses the step goals in one of nine modeled 50 µs cases and all nine 100 µs cases. The actual FPGA voltage replay covers locked rotors only. [Interlock mutation tests](board/rev-b/independent/MUTATION.md) detected 244 of 255 changes. A separate proof accounts for the other 11. All six [formal groups](board/rev-b/independent/FORMAL.md) passed again.

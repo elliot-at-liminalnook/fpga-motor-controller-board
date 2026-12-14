@@ -1,5 +1,7 @@
 # Revision B decision record
 
+**December 14 · Keep the five module inputs under review.** Imposing a 1 A load and unknown contact mismatch leaves [little voltage margin for balancing resistors](board/rev-b/qualification/SOCKET-POWER.md). No five-resistor option was fitted. Confirm the actual module load and input range before changing the design. The fault objective is safe loss of drive and support transfer when a contact opens.
+
 **December 14 · Keep other signals out from under the FPGA contacts.** Hirose reserves part of the board beneath each spring contact. [The revised routing](board/rev-b/qualification/SOCKETS.md) keeps that area free without changing the pinout. Retain the module for offline review only. Two mating pairs on rigid boards conflict with Hirose’s guidance. Require a demonstrated seating and support solution or change the mounting design.
 
 **December 14 · Protect the six current sensors against local stored charge.** The [shorted regulator calculation](board/rev-b/qualification/ISOLATED.md) shows why limiting the upstream supply alone cannot cover this fault. Keep the separate overload comparator. Verify its response independently and retain the sensor overvoltage hold.

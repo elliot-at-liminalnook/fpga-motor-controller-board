@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**The [five input contacts](SOCKET-POWER.md) can share 1 A only under favorable assumptions.** Unequal path resistances and circulating ground current merit separate review. The [JST header check](ALIGNMENT.md#the-jst-plugs-stand-73-mm-high-in-the-reference-drawing) corrects the mated height on all ten placements.
+
 **The revised [FPGA socket layout](SOCKETS.md) clears 120 contact areas.** Verify the top artwork independently and keep the two-connector mounting exception open.
 
 **A [short on any floating sensor supply](ISOLATED.md) can exceed 6.5 V.** Keep the six modulator supplies on hold. Model the local input capacitor as a separate source of fault energy.
