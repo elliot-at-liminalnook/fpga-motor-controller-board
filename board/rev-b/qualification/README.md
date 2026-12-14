@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**[Brake current concentrates in an unmatched capacitor](BANK.md).** The 16-position study found 4.36 A in one mixed-age case. Keep the fitted part under review. Compare the actual frequency range with the manufacturer's heating limits.
+
 **The [packing and dimension checks](CARRIERS.md) cover all 37 TI codes.** Corrected dimensions at 12 positions leave the terminal study unchanged. Confirm the actual carrier at six order codes.
 
 **The [five input contacts](SOCKET-POWER.md) can share 1 A only under favorable assumptions.** Unequal path resistances and circulating ground current merit separate review. The [JST header check](ALIGNMENT.md#the-jst-plugs-stand-73-mm-high-in-the-reference-drawing) corrects the mated height on all ten placements.
@@ -98,3 +100,24 @@ Run these commands from `board/rev-b` with freshly generated schematic, board an
 ~~~
 
 Read `out/qualification/live/reconciliation.json` first. The [pad comparison](LANDS.md) now uses 81 maker sheets for 854 placements. The [voltage correction](BIAS.md) covers all 310 X7R capacitor uses. The [TI package and connection checks](TI.md) cover 37 codes and 1,681 pins. The [27 remaining device codes](DEVICES.md) account for 639 more contacts. The [module audit](MODULE.md) links both physical sockets to the Sipeed and Gowin pin lists. The [print study](PRINT.md) checks the entire stencil. The [power transistor check](TOLL.md) reads Infineon's drawing vectors and compares the actual copper. Read the pin-level exceptions and printing limits before considering an assembly process. All evidence here is calculated or read from drawings. Real parts and process tolerances remain untested.
+
+## Check the complete brake capacitor bank
+
+Start from the current filled geometry and inventory. Run these commands from `board/rev-b` in the same geometry environment as the main suite. Use one heavy process at a time.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for h in .14 .07
+do
+  for rail in LINK GND
+  do
+    python3 -B qualification/bank_ports.py --rail "$rail" --h "$h" || exit 1
+  done
+done
+for step in tests_bank brake_margin bank_ripple bank_motion tests_spectrum bank_spectrum bank_mix bank_choices
+do
+  python3 -B "qualification/$step.py" || exit 1
+done
+~~~
+
+Use [the modeled stop cases and limits](BANK.md) to interpret the results. The two simulated component populations do not authorize a substitution.
