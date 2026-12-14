@@ -32,6 +32,10 @@ The [force comparison](../docs/rev-c/FORCE.md) finds a conflict between inferrin
 
 The [joint test](../docs/rev-c/MOTION.md) drives a flexible two-body model through actual current-control logic with a modeled 2 kHz position task. Keep the 0.33° clearance, gravity transfer, stuck readings, shaft break and stiff obstacle as regression challenges. Compare force sensing and measured preload before support withdrawal.
 
+Use the [force replay](../docs/rev-c/INTERACTION.md) to distinguish fast sensing at the contact from a transducer behind gear play. Keep internal-force instability, high offset, clipping, dropped samples and contact-energy comparisons.
+
+In the [49 load transfers and faults](../docs/rev-c/TRANSFER.md), checking each side continuously prevented three false openings. A late change of payload, common sensor scaling, delayed braking, lost power and transmission failure remain open. Keep a mechanical path that carries the load while the brake is open.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

@@ -9,7 +9,7 @@ static void assert_eq(bool ok,const char* message) {
 int main() {
     static constexpr int ms=36000;
     int injected=0,conditions=0;
-    for(int fail=-1;fail<=13;fail++) {
+    for(int fail=-1;fail<=19;fail++) {
         Control ctrl;
         const int end=88*ms;
         Sample seat{},link{};
@@ -36,10 +36,15 @@ int main() {
                   case 11: if(t>=59*ms+ms/2) link.Nm=10.;break;
                   case 12: seat.arrived=t+1;break;
                   case 13: if(t==58*ms) arm=false;break;
+                  case 14: --seat.arrived;break;
+                  case 15: link.Nm=std::nan("");break;
+                  case 16: if(t==55*ms) continue;break;
+                  case 17: if(t==55*ms) ctrl.inspect(t,arm,good,supported,motion,seat,link);break;
+                  case 18: if(t==55*ms) ctrl.update(t,seat,link);break;
                 }
             }
             ctrl.inspect(t,arm,good,supported,motion,seat,link);
-            if(t%(ms/2)==0) ctrl.update(t,seat,link);
+            if(t%(ms/2)==0 && !(fail==19 && t==55*ms)) ctrl.update(t,seat,link);
             if(ctrl.ready) {
                 assert_eq(ctrl.healthy>=11 && ctrl.asked>=59*ms,"early release");
                 assert_eq(arm && good && supported && !motion,"veto ignored");
@@ -55,5 +60,14 @@ int main() {
             if(fail!=11) assert_eq(ctrl.asked<0,"permission granted");
         }
     }
-    std::cout<<"{\"conditions\":"<<conditions<<",\"rejected\":"<<injected<<"}\n";
+    int restarts=0;
+    for(int i=0;i<8;++i) {
+        Control c;c.opened=1;c.stop(7,i==7?1:2);
+        assert_eq(c.carrying(7,true,true,true,true,5,10)==(i!=7),"eligibility");
+        int tick=i==4 ? 17 : 12;
+        assert_eq(!c.carrying(tick,i!=0,i!=1,i!=2,i==3,i==5?-1:5,i==6?4:10),"missed veto");
+        assert_eq(!c.carrying(tick+1,true,true,true,false,5,20),"restored carry");
+        restarts++;
+    }
+    std::cout<<"{\"conditions\":"<<conditions<<",\"rejected\":"<<injected<<",\"blocked_restarts\":"<<restarts<<"}\n";
 }

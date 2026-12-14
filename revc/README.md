@@ -146,4 +146,8 @@ Run `python3 -B -m revc.stiffness` for the [gear clearance and force signal comp
 
 ## Exercise both motor and load position
 
-Run `python3 -B -m revc.native servo` and `python3 -B -m revc.joint` for the [two-body motion experiment](../docs/rev-c/MOTION.md). The run creates 40 simultaneous two-axis CSV traces in `revc/out/motion`. The [evidence index](evidence/motion.json) binds the controller variant, inputs and trace hashes. Use `python3 -B -m revc.native loadcell` for the converter impulse, timing and noise checks. Use `python3 -B -m revc.native transfer` for the software preload policy's 14 injected failure cases. These three native tests run on mathematical models.
+Run `python3 -B -m revc.native servo` and `python3 -B -m revc.joint` for the [two-body motion experiment](../docs/rev-c/MOTION.md). The run creates 40 simultaneous two-axis CSV traces in `revc/out/motion`. The [evidence index](evidence/motion.json) binds the controller variant, inputs and trace hashes. Use `python3 -B -m revc.native loadcell` for the converter impulse, timing and noise checks. Use `python3 -B -m revc.native transfer` for the software preload policy's 20 injected failures and eight attempts to resume the temporary hold. These three native tests run on mathematical models.
+
+Run `python3 -B -m revc.tactile` for [37 force replays and a timing sweep](../docs/rev-c/INTERACTION.md). Use `python3 -B -m unittest revc.test.test_tactile` to cross-check the timing calculation and reject malformed inputs.
+
+Run `python3 -B -m revc.native transfer` before `python3 -B -m revc.transfer` for the [weight transfer and failure tests](../docs/rev-c/TRANSFER.md). The second command writes 49 traces to `revc/out/transfer`. Each frame is 50 µs, time stamps use 36 MHz ticks, angles use radians and the traces retain every fifth frame. The modeled switch acts on a mechanical fixture only.

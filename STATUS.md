@@ -34,6 +34,10 @@ The [gear and force sensor comparison](docs/rev-c/FORCE.md) found up to 3.56–4
 
 The [80 simulated axis traces](docs/rev-c/MOTION.md) include mirrored moves and reversals using decoded output feedback. Gear play of 0.33° led to a shutdown on all three jobs. The first deliberate reaction to a push took 1.4–2.9 ms with position alone. A hard contact reached 201 N·m in one synthetic heavy case.
 
+A [matched force replay](docs/rev-c/INTERACTION.md) changed duty within 450 µs through the contact sensor. The internal torque path with play took 9,950 µs. A 50 N·m channel saturated in an illustrative 201 N·m collision. No contact force rating follows from this model.
+
+The [brake handoff](docs/rev-c/TRANSFER.md) used load measurements to reduce the simulated imbalance from 9.32 to 0.020 N·m after unloading. A change during sensing delay escaped. With the brake open a power failure allowed 17.50° of travel. A broken shaft allowed 20.30°. No release output or real support has been qualified.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

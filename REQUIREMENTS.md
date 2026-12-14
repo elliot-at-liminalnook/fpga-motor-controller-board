@@ -1,5 +1,9 @@
 # Motor controller requirements and evidence contract
 
+**Revision C derived test for SAF3.** [Transfer weight](docs/rev-c/TRANSFER.md) before opening a joint brake. Inject a change of payload during release, a weak or slow brake, misleading feedback, complete power loss and a broken drive train. A powered handoff needs an independent support path through the whole interval.
+
+**Revision C derived test for SEN2 and CTL1.** Compare the [same disturbance](docs/rev-c/INTERACTION.md) with and without force feedback. State where the transducer sits relative to the moving mass. Check delay, offset, sensor overload, clearance and usable task response separately.
+
 **Revision C derived test for CTL1, CTL2, SEN1 and SAF3.** Test [two separate joint positions](docs/rev-c/MOTION.md) with load, gear clearance, angle latency, impact and reversal. Compare the first commanded correction with a matched replay. Distinguish it from changing electrical duty and from the motion of the load.
 
 **Revision C derived test for SEN1, SEN2 and CTL1.** Compare [gear motion and sensor errors](docs/rev-c/FORCE.md) against the requested force change in both directions. Include the structural load path, creep, hysteresis, temperature, switching noise and conversion delay. Verify force response against an independent output reference.

@@ -1,5 +1,9 @@
 # Motor controller decision record
 
+**D-C18 · engineering, December 14.** Test [the load on both sides of a transfer](docs/rev-c/TRANSFER.md). Continuous comparison caught three false readings that final checks accepted. Even both readings together missed a load removed 50 µs before release. A short powered hold helped when the extra measurements failed. Preserve the hard veto, manual restart and independent mechanical support.
+
+**D-C17 · engineering, December 14.** Carry a [direct contact sensor option](docs/rev-c/INTERACTION.md) for tactile tasks. Internal torque reached the simulated heavy threshold 9.70 ms after a push with play. A contact sensor reached it in 0.12 ms. Control approach energy before contact since overload can defeat active yielding.
+
 **D-C16 · engineering, December 14.** Keep [separate motor and output states](docs/rev-c/MOTION.md) in motion comparisons. Use planned acceleration in the reference move. It cut heavy tracking error from 4.29 to 1.76 mrad. Evaluate impact energy and preload before changing the rigid gear agreement check.
 
 **D-C15 · engineering, December 14.** Compare a dedicated [force measurement](docs/rev-c/FORCE.md) with the two position readings. The heavy example's encoder rounding can hide 124 small torque steps. Keep external calibrated feedback and direct measurement of the contact load in consideration. Price the acquisition channel, sensor and mounting together. No particular sensor is selected.

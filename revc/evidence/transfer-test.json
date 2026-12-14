@@ -8,13 +8,14 @@
     "-Werror"
   ],
   "result": {
-    "conditions": 26415,
-    "rejected": 14
+    "blocked_restarts": 8,
+    "conditions": 36980,
+    "rejected": 20
   },
   "sources": {
     "revc/plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea",
-    "revc/plant/transfer.hpp": "7f3d024b50e8d665f0e71c9ca5c052837981bf87228bbbb8c22d635f7033df93",
-    "revc/test/transfer.cpp": "4adffc855cff0c1fcb513b540c64b79fc3e1d1d3daf67b450a864ec0591ce1da"
+    "revc/plant/transfer.hpp": "46cb807b3575d31e54a26029a021e24fec827ff67b68a9b3ba4ec27563857f8a",
+    "revc/test/transfer.cpp": "df2d9250ab0030507337d6c86afb0fb26d0939c4ca707d73408fe63c2528ae98"
   },
   "version": "g++ (GCC) 16.2.1 20260810"
 }
