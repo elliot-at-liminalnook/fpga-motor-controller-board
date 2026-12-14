@@ -1,0 +1,1089 @@
+{
+  "board": "e631886711e3396d03088405a5d8bb518c564e266311212975fcb70307b5f1b6",
+  "boundary": {
+    "C1503": [
+      "CC0603KRX7R9BB153",
+      "A_TIME_R",
+      "A_TIME_C"
+    ],
+    "C1505": [
+      "CC0603KRX7R9BB153",
+      "B_TIME_R",
+      "B_TIME_C"
+    ],
+    "C1601": [
+      "CC0603JRNPO9BN102",
+      "A_STOP",
+      "GND"
+    ],
+    "C1602": [
+      "CC0603JRNPO9BN102",
+      "A_EXTERNAL",
+      "GND"
+    ],
+    "C1603": [
+      "CC0603JRNPO9BN102",
+      "A_HELD",
+      "GND"
+    ],
+    "C1604": [
+      "CC0603KRX7R8BB105",
+      "A_KEY",
+      "GND"
+    ],
+    "C1612": [
+      "CC0603KRX7R9BB104",
+      "A_TEST_RC",
+      "GND"
+    ],
+    "C1613": [
+      "CC0603JRNPO9BN102",
+      "A_ARM_RC",
+      "GND"
+    ],
+    "C1701": [
+      "CC0603JRNPO9BN102",
+      "B_STOP",
+      "GND"
+    ],
+    "C1702": [
+      "CC0603JRNPO9BN102",
+      "B_EXTERNAL",
+      "GND"
+    ],
+    "C1703": [
+      "CC0603JRNPO9BN102",
+      "B_HELD",
+      "GND"
+    ],
+    "C1704": [
+      "CC0603KRX7R8BB105",
+      "B_KEY",
+      "GND"
+    ],
+    "C1712": [
+      "CC0603KRX7R9BB104",
+      "B_TEST_RC",
+      "GND"
+    ],
+    "C1713": [
+      "CC0603JRNPO9BN102",
+      "B_ARM_RC",
+      "GND"
+    ],
+    "Q1101": [
+      "IPT067N20NM6ATMA1",
+      "D1_GATE",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "D1_SW"
+    ],
+    "Q1201": [
+      "IPT067N20NM6ATMA1",
+      "D2_GATE",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "GND",
+      "D2_SW"
+    ],
+    "R1109": [
+      "RC0603FR-0737K4L",
+      "D1_SW",
+      "D1_OMID"
+    ],
+    "R1110": [
+      "RC0603FR-0737K4L",
+      "D1_OMID",
+      "D1_CABLE"
+    ],
+    "R1111": [
+      "RC0603FR-0710KL",
+      "D1_CABLE",
+      "GND"
+    ],
+    "R1112": [
+      "RC0603FR-074K7L",
+      "3V3",
+      "D1_PRESENT"
+    ],
+    "R1209": [
+      "RC0603FR-0737K4L",
+      "D2_SW",
+      "D2_OMID"
+    ],
+    "R1210": [
+      "RC0603FR-0737K4L",
+      "D2_OMID",
+      "D2_CABLE"
+    ],
+    "R1211": [
+      "RC0603FR-0710KL",
+      "D2_CABLE",
+      "GND"
+    ],
+    "R1212": [
+      "RC0603FR-074K7L",
+      "3V3",
+      "D2_PRESENT"
+    ],
+    "R1507": [
+      "RC0603FR-0710KL",
+      "3V3",
+      "A_TIME_R"
+    ],
+    "R1509": [
+      "RC0603FR-0710KL",
+      "3V3",
+      "B_TIME_R"
+    ],
+    "R1601": [
+      "RC0603FR-07330RL",
+      "3V3",
+      "A_STOP_SRC"
+    ],
+    "R1602": [
+      "RC0603FR-07330RL",
+      "A_STOP_RET",
+      "A_STOP"
+    ],
+    "R1603": [
+      "RC0603FR-074K7L",
+      "A_STOP",
+      "GND"
+    ],
+    "R1604": [
+      "RC0603FR-07330RL",
+      "3V3",
+      "A_EXTERNAL_SRC"
+    ],
+    "R1605": [
+      "RC0603FR-07330RL",
+      "A_EXTERNAL_RET",
+      "A_EXTERNAL"
+    ],
+    "R1606": [
+      "RC0603FR-074K7L",
+      "A_EXTERNAL",
+      "GND"
+    ],
+    "R1607": [
+      "RC0603FR-07330RL",
+      "3V3",
+      "A_HELD_SRC"
+    ],
+    "R1608": [
+      "RC0603FR-07330RL",
+      "A_HELD_RET",
+      "A_HELD"
+    ],
+    "R1609": [
+      "RC0603FR-074K7L",
+      "A_HELD",
+      "GND"
+    ],
+    "R1610": [
+      "RC0603FR-07330RL",
+      "3V3",
+      "A_KEY_SRC"
+    ],
+    "R1611": [
+      "RC0603FR-07330RL",
+      "A_KEY_RET",
+      "A_KEY"
+    ],
+    "R1612": [
+      "RC0603FR-074K7L",
+      "A_KEY",
+      "GND"
+    ],
+    "R1613": [
+      "RC0603FR-0747KL",
+      "A_PROVING",
+      "A_TEST_RC"
+    ],
+    "R1614": [
+      "RC0603FR-0710KL",
+      "ARM_REQ",
+      "A_ARM_RC"
+    ],
+    "R1701": [
+      "RC0603FR-07330RL",
+      "3V3",
+      "B_STOP_SRC"
+    ],
+    "R1702": [
+      "RC0603FR-07330RL",
+      "B_STOP_RET",
+      "B_STOP"
+    ],
+    "R1703": [
+      "RC0603FR-074K7L",
+      "B_STOP",
+      "GND"
+    ],
+    "R1704": [
+      "RC0603FR-07330RL",
+      "3V3",
+      "B_EXTERNAL_SRC"
+    ],
+    "R1705": [
+      "RC0603FR-07330RL",
+      "B_EXTERNAL_RET",
+      "B_EXTERNAL"
+    ],
+    "R1706": [
+      "RC0603FR-074K7L",
+      "B_EXTERNAL",
+      "GND"
+    ],
+    "R1707": [
+      "RC0603FR-07330RL",
+      "3V3",
+      "B_HELD_SRC"
+    ],
+    "R1708": [
+      "RC0603FR-07330RL",
+      "B_HELD_RET",
+      "B_HELD"
+    ],
+    "R1709": [
+      "RC0603FR-074K7L",
+      "B_HELD",
+      "GND"
+    ],
+    "R1710": [
+      "RC0603FR-07330RL",
+      "3V3",
+      "B_KEY_SRC"
+    ],
+    "R1711": [
+      "RC0603FR-07330RL",
+      "B_KEY_RET",
+      "B_KEY"
+    ],
+    "R1712": [
+      "RC0603FR-074K7L",
+      "B_KEY",
+      "GND"
+    ],
+    "R1713": [
+      "RC0603FR-0747KL",
+      "B_PROVING",
+      "B_TEST_RC"
+    ],
+    "R1714": [
+      "RC0603FR-0710KL",
+      "ARM_REQ",
+      "B_ARM_RC"
+    ],
+    "U1102": [
+      "LM4050AEM3-2.5/NOPB",
+      "D1_REF",
+      "GND",
+      "GND"
+    ],
+    "U1103": [
+      "LM2903BIDR",
+      "D1_CALL",
+      "D1_REF",
+      "D1_DIV",
+      "GND",
+      "D1_CABLE",
+      "D1_REF",
+      "D1_PRESENT",
+      "SAFE12"
+    ],
+    "U1202": [
+      "LM4050AEM3-2.5/NOPB",
+      "D2_REF",
+      "GND",
+      "GND"
+    ],
+    "U1203": [
+      "LM2903BIDR",
+      "D2_CALL",
+      "D2_REF",
+      "D2_DIV",
+      "GND",
+      "D2_CABLE",
+      "D2_REF",
+      "D2_PRESENT",
+      "SAFE12"
+    ],
+    "U1503": [
+      "SN74LVC1G123DCTR",
+      "GND",
+      "A_LIVE",
+      "POR_OK",
+      "GND",
+      "A_WD_OK",
+      "A_TIME_C",
+      "A_TIME_R",
+      "3V3"
+    ],
+    "U1504": [
+      "SN74LVC1G123DCTR",
+      "GND",
+      "B_LIVE",
+      "POR_OK",
+      "GND",
+      "B_WD_OK",
+      "B_TIME_C",
+      "B_TIME_R",
+      "3V3"
+    ]
+  },
+  "gates": {
+    "A_ALLOW": [
+      "U1615.6",
+      "AND",
+      [
+        "A_RUN",
+        "A_UNUSED",
+        "A_BASE",
+        "ARM_REQ"
+      ]
+    ],
+    "A_BASE": [
+      "U1608.8",
+      "AND",
+      [
+        "A_LIFE",
+        "A_GATE_OK",
+        "A_CLOSED",
+        "B_CLOSED"
+      ]
+    ],
+    "A_BIAS_OK": [
+      "U1505.8",
+      "NOR",
+      [
+        "AU_BIAS_BAD",
+        "AV_BIAS_BAD",
+        "AW_BIAS_BAD"
+      ]
+    ],
+    "A_CAN_WAIT": [
+      "U1609.6",
+      "AND",
+      [
+        "A_SUPPORT_OK",
+        "PWM_IDLE",
+        "A_BASE",
+        "A_STOPPED"
+      ]
+    ],
+    "A_CLOSED": [
+      "U1603.4",
+      "INV",
+      [
+        "A_OPEN"
+      ]
+    ],
+    "A_GATE_OK": [
+      "U1606.8",
+      "AND",
+      [
+        "A_READY",
+        "B_READY",
+        "A_DRV_OK",
+        "B_DRV_OK"
+      ]
+    ],
+    "A_GO_DATA": [
+      "U1612.6",
+      "AND",
+      [
+        "A_TOKEN",
+        "A_RELEASED",
+        "A_SUPPORT_OK"
+      ]
+    ],
+    "A_KEEP_RUN": [
+      "U1612.8",
+      "AND",
+      [
+        "A_BASE",
+        "ARM_REQ",
+        "3V3"
+      ]
+    ],
+    "A_KEEP_TEST": [
+      "U1611.8",
+      "AND",
+      [
+        "A_LIFE",
+        "A_UNUSED",
+        "A_STOPPED",
+        "3V3"
+      ]
+    ],
+    "A_LIFE": [
+      "U1608.6",
+      "AND",
+      [
+        "A_POWER_OK",
+        "A_PEERS_OK",
+        "MOD_DONE",
+        "3V3"
+      ]
+    ],
+    "A_LOAD_OK": [
+      "U1605.8",
+      "AND",
+      [
+        "A_PH_OK",
+        "B_PH_OK",
+        "CURRENT_OK",
+        "HOT_OK"
+      ]
+    ],
+    "A_NO_GO": [
+      "U1610.2",
+      "INV",
+      [
+        "ARM_REQ"
+      ]
+    ],
+    "A_OPEN": [
+      "U1603.2",
+      "INV",
+      [
+        "A_STOP"
+      ]
+    ],
+    "A_OUTPUT_OK": [
+      "U1605.6",
+      "AND",
+      [
+        "A_BIAS_OK",
+        "B_BIAS_OK",
+        "A_AUX_PWR_OK",
+        "B_AUX_PWR_OK"
+      ]
+    ],
+    "A_PEERS_OK": [
+      "U1607.6",
+      "AND",
+      [
+        "A_WD_OK",
+        "B_WD_OK",
+        "A_SYS_OK",
+        "B_SYS_OK"
+      ]
+    ],
+    "A_POWER_OK": [
+      "U1606.6",
+      "AND",
+      [
+        "A_RESET_OK",
+        "A_V_OK",
+        "A_OUTPUT_OK",
+        "A_LOAD_OK"
+      ]
+    ],
+    "A_PROVING": [
+      "U1609.8",
+      "AND",
+      [
+        "A_OPEN",
+        "B_OPEN",
+        "A_LIFE",
+        "A_TESTABLE"
+      ]
+    ],
+    "A_PUSH": [
+      "U1603.8",
+      "INV",
+      [
+        "A_RELEASED"
+      ]
+    ],
+    "A_QUALIFIED": [
+      "U1612.12",
+      "AND",
+      [
+        "A_PROVED",
+        "A_NO_GO",
+        "PWM_IDLE"
+      ]
+    ],
+    "A_QUIET1": [
+      "U1505.12",
+      "NOR",
+      [
+        "AU_PWMH",
+        "AU_PWML",
+        "AV_PWMH"
+      ]
+    ],
+    "A_QUIET2": [
+      "U1505.6",
+      "NOR",
+      [
+        "AV_PWML",
+        "AW_PWMH",
+        "AW_PWML"
+      ]
+    ],
+    "A_RELEASED": [
+      "U1603.6",
+      "INV",
+      [
+        "A_KEY"
+      ]
+    ],
+    "A_REL_INT": [
+      "U1801.8",
+      "AND",
+      [
+        "GRANTED",
+        "A_REL_CMD"
+      ]
+    ],
+    "A_RESET_OK": [
+      "U1604.6",
+      "AND",
+      [
+        "POR_OK",
+        "PG33",
+        "AUX_OK",
+        "PG12"
+      ]
+    ],
+    "A_STOPPED": [
+      "U1614.6",
+      "INV",
+      [
+        "A_RUN"
+      ]
+    ],
+    "A_SUPPORT_OK": [
+      "U1607.8",
+      "AND",
+      [
+        "A_HELD",
+        "B_HELD",
+        "D1_PRESENT",
+        "D2_PRESENT"
+      ]
+    ],
+    "A_SYS_OK": [
+      "U1603.12",
+      "INV",
+      [
+        "A_UNSAFE"
+      ]
+    ],
+    "A_TESTABLE": [
+      "U1611.6",
+      "AND",
+      [
+        "A_SUPPORT_OK",
+        "PWM_IDLE",
+        "A_NO_GO",
+        "A_RELEASED"
+      ]
+    ],
+    "A_UNSAFE": [
+      "U1603.10",
+      "INV",
+      [
+        "A_EXTERNAL"
+      ]
+    ],
+    "A_UNUSED": [
+      "U1613.8",
+      "INV",
+      [
+        "A_TOKEN"
+      ]
+    ],
+    "A_V_OK": [
+      "U1604.8",
+      "AND",
+      [
+        "REG_OK",
+        "LOGIC_OK",
+        "BRAKE_RAIL_OK",
+        "VOLT_OK"
+      ]
+    ],
+    "BOTH_OK": [
+      "U1801.6",
+      "AND",
+      [
+        "A_BASE",
+        "B_BASE"
+      ]
+    ],
+    "B_ALLOW": [
+      "U1715.6",
+      "AND",
+      [
+        "B_RUN",
+        "B_UNUSED",
+        "B_BASE",
+        "ARM_REQ"
+      ]
+    ],
+    "B_BASE": [
+      "U1708.8",
+      "AND",
+      [
+        "B_LIFE",
+        "B_GATE_OK",
+        "A_CLOSED",
+        "B_CLOSED"
+      ]
+    ],
+    "B_BIAS_OK": [
+      "U1506.8",
+      "NOR",
+      [
+        "BU_BIAS_BAD",
+        "BV_BIAS_BAD",
+        "BW_BIAS_BAD"
+      ]
+    ],
+    "B_CAN_WAIT": [
+      "U1709.6",
+      "AND",
+      [
+        "B_SUPPORT_OK",
+        "PWM_IDLE",
+        "B_BASE",
+        "B_STOPPED"
+      ]
+    ],
+    "B_CLOSED": [
+      "U1703.4",
+      "INV",
+      [
+        "B_OPEN"
+      ]
+    ],
+    "B_DENY": [
+      "U1710.4",
+      "INV",
+      [
+        "B_ALLOW"
+      ]
+    ],
+    "B_GATE_OK": [
+      "U1706.8",
+      "AND",
+      [
+        "A_READY",
+        "B_READY",
+        "A_DRV_OK",
+        "B_DRV_OK"
+      ]
+    ],
+    "B_GO_DATA": [
+      "U1712.6",
+      "AND",
+      [
+        "B_TOKEN",
+        "B_RELEASED",
+        "B_SUPPORT_OK"
+      ]
+    ],
+    "B_KEEP_RUN": [
+      "U1712.8",
+      "AND",
+      [
+        "B_BASE",
+        "ARM_REQ",
+        "3V3"
+      ]
+    ],
+    "B_KEEP_TEST": [
+      "U1711.8",
+      "AND",
+      [
+        "B_LIFE",
+        "B_UNUSED",
+        "B_STOPPED",
+        "3V3"
+      ]
+    ],
+    "B_LIFE": [
+      "U1708.6",
+      "AND",
+      [
+        "B_POWER_OK",
+        "B_PEERS_OK",
+        "MOD_DONE",
+        "3V3"
+      ]
+    ],
+    "B_LOAD_OK": [
+      "U1705.8",
+      "AND",
+      [
+        "A_PH_OK",
+        "B_PH_OK",
+        "CURRENT_OK",
+        "HOT_OK"
+      ]
+    ],
+    "B_NO_GO": [
+      "U1710.2",
+      "INV",
+      [
+        "ARM_REQ"
+      ]
+    ],
+    "B_OPEN": [
+      "U1703.2",
+      "INV",
+      [
+        "B_STOP"
+      ]
+    ],
+    "B_OUTPUT_OK": [
+      "U1705.6",
+      "AND",
+      [
+        "A_BIAS_OK",
+        "B_BIAS_OK",
+        "A_AUX_PWR_OK",
+        "B_AUX_PWR_OK"
+      ]
+    ],
+    "B_PEERS_OK": [
+      "U1707.6",
+      "AND",
+      [
+        "A_WD_OK",
+        "B_WD_OK",
+        "A_SYS_OK",
+        "B_SYS_OK"
+      ]
+    ],
+    "B_POWER_OK": [
+      "U1706.6",
+      "AND",
+      [
+        "B_RESET_OK",
+        "B_V_OK",
+        "B_OUTPUT_OK",
+        "B_LOAD_OK"
+      ]
+    ],
+    "B_PROVING": [
+      "U1709.8",
+      "AND",
+      [
+        "A_OPEN",
+        "B_OPEN",
+        "B_LIFE",
+        "B_TESTABLE"
+      ]
+    ],
+    "B_PUSH": [
+      "U1703.8",
+      "INV",
+      [
+        "B_RELEASED"
+      ]
+    ],
+    "B_QUALIFIED": [
+      "U1712.12",
+      "AND",
+      [
+        "B_PROVED",
+        "B_NO_GO",
+        "PWM_IDLE"
+      ]
+    ],
+    "B_QUIET1": [
+      "U1506.12",
+      "NOR",
+      [
+        "BU_PWMH",
+        "BU_PWML",
+        "BV_PWMH"
+      ]
+    ],
+    "B_QUIET2": [
+      "U1506.6",
+      "NOR",
+      [
+        "BV_PWML",
+        "BW_PWMH",
+        "BW_PWML"
+      ]
+    ],
+    "B_RELEASED": [
+      "U1703.6",
+      "INV",
+      [
+        "B_KEY"
+      ]
+    ],
+    "B_REL_INT": [
+      "U1801.11",
+      "AND",
+      [
+        "GRANTED",
+        "B_REL_CMD"
+      ]
+    ],
+    "B_RESET_OK": [
+      "U1704.6",
+      "AND",
+      [
+        "POR_OK",
+        "PG33",
+        "AUX_OK",
+        "PG12"
+      ]
+    ],
+    "B_STOPPED": [
+      "U1714.6",
+      "INV",
+      [
+        "B_RUN"
+      ]
+    ],
+    "B_SUPPORT_OK": [
+      "U1707.8",
+      "AND",
+      [
+        "A_HELD",
+        "B_HELD",
+        "D1_PRESENT",
+        "D2_PRESENT"
+      ]
+    ],
+    "B_SYS_OK": [
+      "U1703.12",
+      "INV",
+      [
+        "B_UNSAFE"
+      ]
+    ],
+    "B_TESTABLE": [
+      "U1711.6",
+      "AND",
+      [
+        "B_SUPPORT_OK",
+        "PWM_IDLE",
+        "B_NO_GO",
+        "B_RELEASED"
+      ]
+    ],
+    "B_UNSAFE": [
+      "U1703.10",
+      "INV",
+      [
+        "B_EXTERNAL"
+      ]
+    ],
+    "B_UNUSED": [
+      "U1713.8",
+      "INV",
+      [
+        "B_TOKEN"
+      ]
+    ],
+    "B_V_OK": [
+      "U1704.8",
+      "AND",
+      [
+        "REG_OK",
+        "LOGIC_OK",
+        "BRAKE_RAIL_OK",
+        "VOLT_OK"
+      ]
+    ],
+    "GRANTED": [
+      "U1801.3",
+      "AND",
+      [
+        "A_ALLOW",
+        "B_ALLOW"
+      ]
+    ],
+    "PWM_IDLE": [
+      "U1507.6",
+      "AND",
+      [
+        "A_QUIET1",
+        "A_QUIET2",
+        "B_QUIET1",
+        "B_QUIET2"
+      ]
+    ],
+    "SECURED": [
+      "U1507.8",
+      "AND",
+      [
+        "A_HELD",
+        "B_HELD",
+        "D1_PRESENT",
+        "D2_PRESENT"
+      ]
+    ],
+    "WAITING": [
+      "U1508.8",
+      "AND",
+      [
+        "A_TOKEN",
+        "B_TOKEN",
+        "A_RELEASED",
+        "B_RELEASED"
+      ]
+    ],
+    "WAKE": [
+      "U1508.6",
+      "AND",
+      [
+        "A_CLOSED",
+        "B_CLOSED",
+        "A_LIFE",
+        "B_LIFE"
+      ]
+    ]
+  },
+  "inputs": [
+    "ARM_REQ",
+    "AUX_OK",
+    "AU_BIAS_BAD",
+    "AU_PWMH",
+    "AU_PWML",
+    "AV_BIAS_BAD",
+    "AV_PWMH",
+    "AV_PWML",
+    "AW_BIAS_BAD",
+    "AW_PWMH",
+    "AW_PWML",
+    "A_ARM_RC",
+    "A_AUX_PWR_OK",
+    "A_DRV_OK",
+    "A_EXTERNAL",
+    "A_HELD",
+    "A_KEY",
+    "A_PH_OK",
+    "A_READY",
+    "A_REL_CMD",
+    "A_STOP",
+    "A_TEST_RC",
+    "A_WD_OK",
+    "BRAKE_RAIL_OK",
+    "BU_BIAS_BAD",
+    "BU_PWMH",
+    "BU_PWML",
+    "BV_BIAS_BAD",
+    "BV_PWMH",
+    "BV_PWML",
+    "BW_BIAS_BAD",
+    "BW_PWMH",
+    "BW_PWML",
+    "B_ARM_RC",
+    "B_AUX_PWR_OK",
+    "B_DRV_OK",
+    "B_EXTERNAL",
+    "B_HELD",
+    "B_KEY",
+    "B_PH_OK",
+    "B_READY",
+    "B_REL_CMD",
+    "B_STOP",
+    "B_TEST_RC",
+    "B_WD_OK",
+    "CURRENT_OK",
+    "D1_PRESENT",
+    "D2_PRESENT",
+    "HOT_OK",
+    "LOGIC_OK",
+    "MOD_DONE",
+    "PG12",
+    "PG33",
+    "POR_OK",
+    "REG_OK",
+    "VOLT_OK"
+  ],
+  "parts": {
+    "U1505": "SN74HCS27PWR",
+    "U1506": "SN74HCS27PWR",
+    "U1507": "SN74HCS21PWR",
+    "U1508": "SN74HCS21PWR",
+    "U1603": "SN74HCS14PWR",
+    "U1604": "SN74HCS21PWR",
+    "U1605": "SN74HCS21PWR",
+    "U1606": "SN74HCS21PWR",
+    "U1607": "SN74HCS21PWR",
+    "U1608": "SN74HCS21PWR",
+    "U1609": "SN74HCS21PWR",
+    "U1610": "SN74HCS14PWR",
+    "U1611": "SN74HCS21PWR",
+    "U1612": "SN74HCS11PWR",
+    "U1613": "SN74HCS74PWR",
+    "U1614": "SN74HCS74PWR",
+    "U1615": "SN74HCS21PWR",
+    "U1703": "SN74HCS14PWR",
+    "U1704": "SN74HCS21PWR",
+    "U1705": "SN74HCS21PWR",
+    "U1706": "SN74HCS21PWR",
+    "U1707": "SN74HCS21PWR",
+    "U1708": "SN74HCS21PWR",
+    "U1709": "SN74HCS21PWR",
+    "U1710": "SN74HCS14PWR",
+    "U1711": "SN74HCS21PWR",
+    "U1712": "SN74HCS11PWR",
+    "U1713": "SN74HCS74PWR",
+    "U1714": "SN74HCS74PWR",
+    "U1715": "SN74HCS21PWR",
+    "U1801": "SN74HCS08PWR"
+  },
+  "storage": {
+    "A_PROVED": [
+      "U1613.5",
+      "A_KEEP_TEST",
+      "A_PROVING",
+      "A_TEST_RC"
+    ],
+    "A_RUN": [
+      "U1614.5",
+      "A_KEEP_RUN",
+      "A_GO_DATA",
+      "A_ARM_RC"
+    ],
+    "A_TOKEN": [
+      "U1613.9",
+      "A_CAN_WAIT",
+      "A_QUALIFIED",
+      "A_PUSH"
+    ],
+    "B_PROVED": [
+      "U1713.5",
+      "B_KEEP_TEST",
+      "B_PROVING",
+      "B_TEST_RC"
+    ],
+    "B_RUN": [
+      "U1714.5",
+      "B_KEEP_RUN",
+      "B_GO_DATA",
+      "B_ARM_RC"
+    ],
+    "B_TOKEN": [
+      "U1713.9",
+      "B_CAN_WAIT",
+      "B_QUALIFIED",
+      "B_PUSH"
+    ]
+  }
+}

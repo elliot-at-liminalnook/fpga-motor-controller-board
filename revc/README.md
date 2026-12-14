@@ -22,3 +22,7 @@ python3 -B -m unittest -v revc.test.test_paths
 ## Recover current and position from pins
 
 Run `python3 -B -m revc.build acquisition` for the [receiver checks](../docs/rev-c/RECEIVERS.md). It reads the local verified Verilator binaries under `~/.local/opt/arch-verilator`, compares their hashes, and compiles a single software model at a time. [Verilator 5.054](https://github.com/verilator/verilator/releases/tag/v5.054) by Wilson Snyder and contributors is used unmodified under its Artistic 2.0 or LGPL v3 terms. Generated models and tool binaries stay outside the tracked evidence. The test checks source hashes, tool versions and results against [the recorded run](evidence/acquisition.json). After reviewing a deliberate change, regenerate the record with `--record` and inspect the diff.
+
+## Check whether the wired permission circuit can stop the drives
+
+Run `python3 -B -m revc.native permission`. The [permission results](../docs/rev-c/PERMISSION.md) distinguish startup checks from operating trips. The command verifies the generated [logic network](plant/permission.inc) against the sealed connections first. To regenerate after an intentional change, run `python3 -B -m revc.circuit --record`, inspect the network and run the native check with `--record`.

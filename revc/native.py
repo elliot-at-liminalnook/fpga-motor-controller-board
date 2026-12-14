@@ -1,0 +1,48 @@
+"""Compile and run serial C++ checks without using the held board's build tree."""
+import argparse
+import json
+import subprocess as sp
+from .held import HERE,ROOT,WORK,EVIDENCE,canonical,digest,need,data_hash
+from . import circuit
+
+CXX=('g++','-O2','-std=c++17','-Wall','-Wextra','-Werror')
+PERMIT=('plant/permission.hpp','plant/permission.inc')
+SUITES={'permission': ('test/permission.cpp',*PERMIT,'circuit.py','evidence/permission.json')}
+
+
+def compile_native(name,source,files,extra=()):
+    inputs={str(p.relative_to(ROOT)):digest(p) for p in [source,*files]}
+    version=sp.check_output(['g++','--version'],text=True).splitlines()[0]
+    info=dict(sources=inputs,version=version,options=[*CXX,*extra])
+    key=data_hash(canonical(info).encode())[:18]
+    dest=WORK/'native'/f'{name}-{key}'
+    dest.mkdir(parents=True,exist_ok=True)
+    binary=dest/name
+    receipt=dest/'receipt'
+    if not (binary.is_file() and receipt.is_file() and receipt.read_text()==digest(binary)):
+        sp.run(['nice','-n','12',*CXX,*extra,'-o',str(binary),str(source)],check=True,cwd=dest)
+        need(all(digest(ROOT/p)==v for p,v in inputs.items()),'Inputs changed during build')
+        receipt.write_text(digest(binary))
+    return binary,info
+
+
+def verify(name,record=False):
+    circuit.verify()
+    source,*files=[HERE/p for p in SUITES[name]]
+    binary,info=compile_native(name,source,files)
+    observed=json.loads(sp.check_output(['nice','-n','12',str(binary)],cwd=binary.parent,timeout=60))
+    evidence=EVIDENCE/(name+'-test.json')
+    result=canonical(dict(**info,result=observed))
+    if record:
+        evidence.write_text(result)
+    else:
+        need(evidence.read_text()==result,f'Review {name} findings or inputs')
+    print(name,observed)
+
+
+if __name__=='__main__':
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('test',choices=SUITES)
+    parser.add_argument('--record',action='store_true')
+    opts=parser.parse_args()
+    verify(opts.test,opts.record)

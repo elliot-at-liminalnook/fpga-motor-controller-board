@@ -1,0 +1,35 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "button_off": 170578,
+    "button_on": 21875,
+    "grant": 288,
+    "key_and_stop_negatives": 5,
+    "open_contact": 176,
+    "proof": 135130,
+    "startup_only": 4,
+    "static_trips": 32,
+    "stuck_pwm": 12,
+    "ticks_per_us": 36,
+    "watchdog_loss_range": [
+      3502,
+      5292
+    ],
+    "watchdog_offsets": 180
+  },
+  "sources": {
+    "revc/circuit.py": "3c3246602db21145ef71dd0b834c19b8897212e09015e53d713291ba46ecbd4d",
+    "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+    "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+    "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+    "revc/test/permission.cpp": "3a75abadd59dee030e329f816b21dba83a884bf71045ee0d23fdd89fbc6d4f0d"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}
