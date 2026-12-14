@@ -80,3 +80,7 @@ EXT1, FAB1. Rebuild every populated variant, verify package and pin assignments,
 ### V10 · reproducibility and scope
 
 REP1, FUT1. Verify A archive and reference tests independently. Keep B evidence in its own tree. Verify positive tests and planted counterexamples, identify expected legacy failures, and never conflate an interrupted suite with a pass. Reject undocumented parameter changes, untracked vendor dependencies, hidden proprietary overlays and optional feature dependencies. Keep the owner gate between evidence, physical prototype and release.
+
+### Component review with V2, V3, V7 and V10
+
+Require the [per-order-code record](board/rev-b/qualification/README.md) and the per-use comparisons on the extracted manufacturing ZIP. Count fitted devices separately from DNP, board features and mounting holes. Any missing, duplicate or extra reference, wrong side, ordering suffix or mismatched population must be visible. The independent expected values come from manufacturer records. Evidence unavailable at a given bias, temperature or fault stays open even if the solver passes.

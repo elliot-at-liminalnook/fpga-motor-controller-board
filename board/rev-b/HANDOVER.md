@@ -1,5 +1,7 @@
 # Revision B remains on engineering hold
 
+**December 14 update.** Include [the complete component review](../../REV-B-PLAN.md#component-qualification-for-every-ordering-code). Owner deadline now December 14 at 19:48 UTC after one extension. The session has a separate hard stop at 13:48 UTC. Preserve four hours before the binding cutoff. Rebuild the report against the final PCB and extracted manufacturing ZIP, retaining raw per-reference and per-use evidence. Confirm the exact end time in the live instructions before continuing.
+
 **Start with the [independent verification](independent/README.md) and [six physical steps](../../REV-B-PLAN.md#physical-board-run).** The six-layer board now uses the 51 Ω gate circuit with the [revised fault detector](fields/DETECTOR.md). Voltage in normal switching improved. Confirm input voltage during supply failure and motor backdrive, missing component detection and energy in a fault. No test here authorizes power.
 
 On `d1117b5`, the [sensitivity study](independent/SENSITIVITY.md) traced much of the fault delay variation to the Zener diode. Evaluate early trips as well as late trips. Keep the large modeled pad-to-sensor temperature gap and extra control period in the regression cases.
