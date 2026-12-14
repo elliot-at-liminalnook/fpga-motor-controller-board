@@ -1,5 +1,7 @@
 # Revision B decision record
 
+**December 14 · Protect the six current sensors against local stored charge.** The [shorted regulator calculation](board/rev-b/qualification/ISOLATED.md) shows why limiting the upstream supply alone cannot cover this fault. Keep the separate overload comparator. Verify its response independently and retain the sensor overvoltage hold.
+
 **December 14 · Retain the TI Ethernet corner pattern pending an assembly comparison.** A 0.10 mm outward extension with the existing paste volume improves [modeled contact](board/rev-b/qualification/ALIGNMENT.md). The risk depends on how the lead recess relates to the minimum terminal length. Verify the lead frame, paste transfer and placement error before deviating from TI's drawing.
 
 **December 14 · Keep the FPGA power fault open.** A new alarm divider alone cannot cover every normal and faulty 3.3 V condition. The [shorted regulator study](board/rev-b/qualification/CUTOFF.md) also requires a separate way to contain a failed switch. None of the three candidate disconnects has a proven response here. Preserve the fitted startup circuit and study isolation, stored energy and reverse paths together before selecting a part.

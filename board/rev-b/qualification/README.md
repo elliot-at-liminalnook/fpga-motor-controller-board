@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**A [short on any floating sensor supply](ISOLATED.md) can exceed 6.5 V.** Keep the six modulator supplies on hold. Model the local input capacitor as a separate source of fault energy.
+
 **A missing 3.3 nF part pushed a model above the transistor rating.** [The switching study](SWITCHING.md) links 3,584 waveform comparisons to 132 components. Use the 36-position gate inspection list when reviewing assembly. The physical checks remain open.
 
 **Review [Ethernet and socket alignment](ALIGNMENT.md) with the package drawings.** The dimensional study now covers placement error at 3,900 contacts. Another 128 named pads have separate checks for hole size, placement space, terminal envelope or copper attachment. Keep the manufacturing hold.
