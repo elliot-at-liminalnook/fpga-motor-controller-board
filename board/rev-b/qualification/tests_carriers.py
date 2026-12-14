@@ -70,6 +70,19 @@ class Pockets(unittest.TestCase):
         with self.assertRaises(ValueError):
             position(wrong,self.device,self.row)
 
+    def test_controlling_inches(self):
+        from outline_read import inches
+        from mold import extent
+        self.assertEqual(inches(['.228-.244']),[5.7912,6.1976])
+        for v in ('5.80-6.19','[5.80-6.19]','.244-.228','.069mm'):
+            with self.assertRaises(ValueError):
+                inches([v])
+        doc=read(LIVE/'ti.json')['devices']['LM2903BIDR']
+        self.assertEqual(extent(doc)[0],(6.1976,5.3086,1.7526))
+        records=list(audit('LM2903BIDR','D0008A',43,doc['source'],doc))
+        self.assertEqual(len(records),7)
+        self.assertTrue(all(r['match'] and r['units']=='inch' for r in records))
+
     def test_dimension_marks(self):
         self.assertEqual(decode(['0.25+0.05','-0.10'],'a&b'),[.15,.30])
         self.assertEqual(decode(['[0.41-1.27]'],'a'),[.41,1.27])

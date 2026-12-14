@@ -1,5 +1,7 @@
 # The Ethernet corner pads and FPGA sockets need assembly evidence
 
+**Use the [width-dependent lead check](LEADS.md) alongside the fixed movement trials below.** TI’s primary position zones allow a wider test range on some narrow leads. The 50 µm placement case can leave 24 of the 56 replayed signal contacts clear of their printed paste.
+
 **Keep the manufacturer's pad patterns on PCB `e6318867` pending a process comparison.** All 3,900 modeled contacts overlap exposed copper when centered. At 0.05 mm translation and 0.5° rotation, the test cannot establish contact on the four corner pins of Ethernet chip U2401. Three carry supply or data. The two FPGA sockets also lose the calculated margin to the solder paste in that study. This is an assembly hold.
 
 ## Ten wider-spaced capacitors retain a contact patch

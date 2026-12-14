@@ -1,5 +1,7 @@
 # A half-millimeter move separates the resistor and voltage reference
 
+**Use the inch dimensions on U1103 and U1203.** [TI drawing 4214825/C p. 43, note 1](https://www.ti.com/lit/ds/symlink/lm2903b.pdf#page=43) makes inches controlling on LM2903BIDR. The reader now converts all seven callouts by exactly 25.4 mm per inch. Include 0.006 inch of plastic at each end. The envelope changes from 6.19 × 5.30 × 1.75 mm to 6.1976 × 5.3086 × 1.7526 mm. The closest nominal gaps at C1107 and C1207 each fall from 0.8500 to 0.8457 mm. Review any excess between leads separately. The corrected model leaves placement unchanged.
+
 **Use PCB `e631886711e3396d03088405a5d8bb518c564e266311212975fcb70307b5f1b6` for the next manufacturing review.** R1333 moved 0.50 mm toward the neighboring comparator U1304. That gives both parts room for the extra plastic their drawings permit. The resistor still pulls the current monitor toward ground when the amplifier path opens. Its two connections and 51.1 kΩ value stay the same.
 
 ## The plastic edge was too close

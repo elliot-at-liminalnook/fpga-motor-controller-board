@@ -22,7 +22,7 @@ def extra(package):
     if package in ALL:
         return .25,.25,('Note 5.' if package=='DBZ0003A' else 'Note 3.')+' Include extra plastic on all four sides.'
     if package=='D0008A':
-        return 0.,.15,'Note 3. Include 0.15 at each end. Note 4 excludes interlead flash without giving its limit.'
+        return 0.,.1524,'Notes 1 and 3. Include 0.006 inch (0.1524 mm) at each end. Note 4 excludes interlead flash without giving its limit.'
     if package=='DRL0008A':
         return .15,.15,'Note 3. Allow 0.15 per side. Lead tips still set the overall width.'
     if package in NONE:
@@ -46,7 +46,7 @@ def limits(package,text):
         need(not compact,'Review the changed DWN page before using the manually read notes')
         return 'Manual, drawing 4225960/A notes 3 and 4'
     if package=='D0008A':
-        need('shallnotexceed.006[0.15]perside' in compact and 'notincludeinterleadflash' in compact,
+        need('controllingdimensionsareininches.' in compact and 'shallnotexceed.006[0.15]perside' in compact and 'notincludeinterleadflash' in compact,
              'Review inch and metric callouts')
     else:
         required=[b,a] if package in TWO else ([b] if b else [])

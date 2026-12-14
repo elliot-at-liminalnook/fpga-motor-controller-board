@@ -29,7 +29,7 @@ LOC={
  'DCT0008A':('4220784/D','212:157,165 222:342,351 108:256,265 475:343 367:207 354:322,331 419:562,570'),
  'DDA0008B':('4214849/B','204:133,141 213:317,326 107:233,241 479:319 346:177 332:305,314 450:563,572 210:593,602 113:514,522'),
  'LM5164DDAR':('4214849/B','226:176,183 233:321,328 149:255,262 443:323 335:211 327:312,319 420:515,522 231:539,546 154:476,483'),
- 'D0008A':('4214825/C','187:160 196:358 78:262 479:361 351:193 342:348 329:583'),
+ 'D0008A':('4214825/C','187:151 196:350 78:254 477:353 351:185 343:339 329:574'),
  'DW0016B':('4221009/B','203:136,144 216:370,379 93:257,266 477:377 364:177 353:358,366 368:565,573'),
  'DWV0008A':('4218796/A','206:159+228:159 220:304,313 85:233,242 479:309 373:190 364:285,294 346:554,563'),
  'DBV0006A':('4214840/G','220:129,138 217:152,161 319:232,240 452:351 126:225 110:319,327 190:467,475'),
@@ -81,6 +81,15 @@ def decode(marks,pos):
     return [float(q) for q in pair]
 
 
+def inches(marks):
+    """4214825/C p43 note 1. The bracketed mm values are rounded."""
+    need(len(marks)==1 and bool(re.fullmatch(r'\.\d{3}(?:-\.\d{3})?',marks[0])),
+        'Expected the controlling inch dimension')
+    values=[Decimal(v)*Decimal('25.4') for v in marks[0].split('-')]
+    need(min(values)>0 and values==sorted(values),'Lead span reversed')
+    return list(map(float,values))
+
+
 def audit(mpn,pkg,page,doc,entry):
     path=ROOT/doc['path']
     verify_sha(path,doc['sha256'])
@@ -103,12 +112,12 @@ def audit(mpn,pkg,page,doc,entry):
     fields=[*FIELDS,*(['thermal_x_mm','thermal_y_mm'] if len(sites)>len(FIELDS) else [])]
     sets(expected,fields,'Dimension names '+mpn)
     for field,pos,v in zip(fields,sites,marks,strict=True):
-        sizes=decode(v,pos)
+        sizes=inches(v) if pkg=='D0008A' else decode(v,pos)
         original=expected[field]
         target=original if isinstance(original,list) else [original]
         yield dict(mpn=mpn,package=pkg,drawing=drawing,source=doc['path'],sha256=doc['sha256'],
                    pdf_page=page,field=field,read_method='manual' if manual else 'PDF text',
-                   locations_pt=pos,printed=' '.join(v),results_mm=' '.join(map(str,sizes)),
+                   locations_pt=pos,units='inch' if pkg=='D0008A' else 'mm',printed=' '.join(v),results_mm=' '.join(map(str,sizes)),
                    record_mm=' '.join(map(str,target)),match=sizes==target)
 
 

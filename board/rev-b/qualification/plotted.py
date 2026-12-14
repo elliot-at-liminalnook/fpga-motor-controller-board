@@ -69,8 +69,10 @@ def read_plots(board,folder):
     files[silk.name]=digest(silk)
     legends=legend_plot.check(board,next((folder/'source').rglob(BOARD.name)),silk)
     contacts=sockets.check(board,rows(OUT/'live'/'socket-pattern.csv'))
+    from lead_plot import inspect as landing
+    contacts_replayed=list(landing(board,flashes,windows,rows(OUT/'live/lead-worst.csv')))
     protect=shield.verify(rows(OUT/'live'/'shield-layers.csv'))
-    return {'plotted-ethernet':ethernet.verify(board),'plotted-shield':protect,'plotted-pads':flashes,'plotted-mask':windows,'plotted-holes':holes,'plotted-sockets':contacts,'plotted-legend':legends},files
+    return {'plotted-leads':contacts_replayed,'plotted-ethernet':ethernet.verify(board),'plotted-shield':protect,'plotted-pads':flashes,'plotted-mask':windows,'plotted-holes':holes,'plotted-sockets':contacts,'plotted-legend':legends},files
 
 
 def overview(tables):
@@ -84,7 +86,9 @@ def overview(tables):
          'Missing or incorrect shield artwork')
     from ethernet_plot import reconcile
     ethernet=reconcile(tables['plotted-ethernet'],rows(OUT/'live/ethernet-lands.csv'))
-    return dict(ethernet_ground_percent={r['package']+' '+r['layer']:float(r['common_pct']) for r in ethernet},
+    from lead_plot import summarize
+    return dict(lead_positions=summarize(tables['plotted-leads']),
+                ethernet_ground_percent={r['package']+' '+r['layer']:float(r['common_pct']) for r in ethernet},
                 shield_gap_mm=min(float(r['plot_gap_mm']) for r in shield),
                 shield_max_change_um=max(abs(float(r['change_um'])) for r in shield),legend=Counter(r['kind'] for r in legend),
                 label_strokes=sum(int(r['strokes']) for r in legend if r['kind']=='label'),
@@ -102,9 +106,9 @@ def overview(tables):
 
 
 def provenance():
-    names=['plotted','inventory','cam_dimensions','mask_plot','part_evidence','socket_pattern','socket_plot','legend_plot','shield','shield_plot','ethernet_art','ethernet_lands','ethernet_plot']
+    names=['plotted','inventory','cam_dimensions','mask_plot','part_evidence','socket_pattern','socket_plot','legend_plot','shield','shield_plot','ethernet_art','ethernet_lands','ethernet_plot','lead_plot','lead_pose','lead_position','adjacent_review','adjacent_pose','alignment','ti']
     files=[HERE/(s+'.py') for s in names]+[DESIGN/'manufacturing/cam.py',BOARD.with_suffix('.kicad_pro')]
-    files.extend(OUT/'live'/name for name in ('socket-pattern.csv','socket-pattern.json','shield-layers.csv','shield.json','ethernet-lands.json','ethernet-lands.csv'))
+    files.extend(OUT/'live'/name for name in ('socket-pattern.csv','socket-pattern.json','shield-layers.csv','shield.json','ethernet-lands.json','ethernet-lands.csv','lead-worst.csv','lead-poses.json'))
     return {str(k.relative_to(ROOT)):digest(k) for k in files}
 
 
@@ -141,6 +145,7 @@ def inspect(e,archive):
     e.shapes={}
     e.plot_paths=[]
     e.legend={}
+    e.narrow={}
     if archive is None:
         return
     dest=location(archive)
@@ -149,7 +154,7 @@ def inspect(e,archive):
     need(seal['pcb']==e.rev and seal['archive_sha256']==digest(archive)
          and seal['source_sha256']==digest(e.base/'board.json')
          and seal['inputs']==provenance(),'Stale artwork measurement')
-    required={'plotted-'+k+'.csv' for k in ('pads','mask','holes','sockets','legend','shield','ethernet')}
+    required={'plotted-'+k+'.csv' for k in ('pads','mask','holes','sockets','legend','shield','ethernet','leads')}
     sets(required,seal['files'],'Measured files')
     result={}
     for name,h in seal['files'].items():
@@ -160,6 +165,11 @@ def inspect(e,archive):
     e.legend=grouped(result['plotted-legend'],'ref')
     e.shield_plot=result['plotted-shield']
     e.ethernet_plot=result['plotted-ethernet']
+    from lead_plot import by_ref,inspect as landing
+    compare=landing(e.board,result['plotted-pads'],result['plotted-mask'],rows(OUT/'live/lead-worst.csv'))
+    for tested,old in zip(compare,result['plotted-leads'],strict=True):
+        need({k:str(v) for k,v in tested.items()}==old,'Exported position replay mismatch')
+    e.narrow=by_ref(result['plotted-leads'])
     positions=grouped(result['plotted-mask'],'ref')
     sets(e.board,positions,'Plotted mask references')
     pads=grouped(result['plotted-pads'],'ref')

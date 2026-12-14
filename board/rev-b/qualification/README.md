@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**[Keep the Ethernet assembly hold](LEADS.md).** The lead-width study covers 1,681 contacts. TI's narrowest leads at U2401 and U2402 can miss paste under the 50 µm placement assumptions. The [updated comparator envelopes](MOLD.md) use controlling inch dimensions at U1103 and U1203.
+
 **[Identify the Ethernet protection chip's underside](ETHERNET.md) before assembly.** At U2402 the ground stencil follows one TI example. A second construction shows a 0.400 mm high center and a 0.200 mm hole. The export check compares both.
 
 **[Check for contact with neighboring pads](NEIGHBORS.md) at all 145 order codes.** The modeled cases include a 15 V terminal reaching a ground print on an isolated converter and a supply terminal reaching the Ethernet reset. Hold assembly until the land, terminal and placement limits are reconciled.
