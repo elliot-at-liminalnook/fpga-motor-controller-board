@@ -10,6 +10,8 @@ from dataclasses import dataclass
 import json
 import math
 from inventory import BOARD,OUT,table,write,digest
+from contact_checks import special
+from terminal_shapes import Strip,longitudinal,additional,regions
 from ti import OUTLINES,THERMAL,TI,checked_file
 
 
@@ -31,30 +33,6 @@ TRIALS={'center':Process(0.,0.,0.,0.,0.,0.),
         'study':Process(.050,.50,.020,.040,.030,.050),
         'loose':Process(.100,1.,.025,.050,.050,.050)}
 SOCKET='DF40C-60DS-0.4V(51)'
-
-
-@dataclass(frozen=True)
-class Strip:
-    label:str
-    # Endpoint of each interval, then the min length extending inward.
-    ends_x:tuple
-    ends_y:tuple
-    w:float
-    h:float
-    sign_x:int=1
-    sign_y:int=1
-    lead_axis:str=''
-    note:str=''
-
-
-def longitudinal(sign,tangent,edge,reach,width,axis,kind,note=''):
-    # Map a radial positive end to a pad on any side. Eliminate the clockwise
-    # global board rotation before comparing to the independent top view.
-    if axis=='x':
-        return Strip(kind,tuple(edge),(tangent+width/2.,),reach,width,sign,1,'y',note)
-    if axis!='y':
-        raise ValueError('Unexpected side')
-    return Strip(kind,(tangent+width/2.,),tuple(edge),width,reach,1,sign,'x',note)
 
 
 def chip_strip(sheet,pin):
@@ -180,6 +158,26 @@ def assess(part,pad,strip,process,paste=False):
                 remaining_shift_mm=min(e,f),placement_limit_mm=min(e,f)+process.radius)
 
 
+def complex_fit(part,pad,strip,process,paste=False):
+    """A lower bound for one mask or paste window, never their summed area."""
+    fits=[]
+    for x0,y0,x1,y1 in regions(part,pad,process,paste):
+        x,y,a,b=(x0+x1)/2,(y0+y1)/2,(x1-x0)/2,(y1-y0)/2
+        turn=math.radians(process.yaw)
+        s,c=math.sin(turn),1.-math.cos(turn)
+        if min(a-b*s,b-a*s)<=0.:
+            continue
+        sx=process.radius+abs(x)*c+abs(y)*s+process.lead*('x' in strip.lead_axis)
+        sy=process.radius+abs(y)*c+abs(x)*s+process.lead*('y' in strip.lead_axis)
+        u,e=intersects(strip.sign_x*x,a-b*s,sx,strip.ends_x,strip.w)
+        v,f=intersects(strip.sign_y*y,b-a*s,sy,strip.ends_y,strip.h)
+        fits.append(dict(x_mm=u,y_mm=v,area_mm2=u*v,
+                         remaining_shift_mm=min(e,f),placement_limit_mm=min(e,f)+process.radius))
+    if not fits:
+        raise ValueError('No opening at '+part['ref']+' pin '+pad['pin'])
+    return max(fits,key=lambda r:(r['area_mm2'],r['remaining_shift_mm']))
+
+
 def run(folder):
     def read(name):
         return json.loads((folder/(name+'.json')).read_text())
@@ -192,7 +190,7 @@ def run(folder):
     if any(d['board_sha256']!=sha for d in (inv,primary,components)) or inv['mismatches']:
         raise ValueError('Different board or incomplete inventory')
     for q in [*chips.values(),*[v['source'] for v in primary['devices'].values()],
-              components['files']['hirose_df40']]:
+              *components['files'].values()]:
         checked_file(q)
     by_code=Counter()
     details=[]
@@ -204,6 +202,7 @@ def run(folder):
         pinset=[p for p in part['pads'] if p['pin']]
         for pad in pinset:
             n=pad['pin']
+            evaluate=assess
             if code in chips:
                 shape=chip_strip(chips[code],int(n))
             elif part['maker']==TI:
@@ -211,13 +210,18 @@ def run(folder):
             elif code==SOCKET:
                 shape=socket_strip(int(n))
             else:
-                unmatched.append(dict(ref=ref,mpn=code,pin=n,why='Separate drawing comparison only'))
-                continue
+                shape=additional(code,n)
+                if isinstance(shape,str):
+                    kind,check,action=special(part,pad,TRIALS)
+                    unmatched.append(dict(ref=ref,mpn=code,pin=n,why=shape,kind=kind,
+                           x_mm=pad['x'],y_mm=pad['y'],finding=check,action=action))
+                    continue
+                evaluate=complex_fit
             by_code[code]+=1
             for tag,model in TRIALS.items():
-                result=assess(part,pad,shape,model)
+                result=evaluate(part,pad,shape,model)
                 # No stencil for the optional resistor. Retain the copper.
-                paste=assess(part,pad,shape,model,True) if not part['dnp'] else None
+                paste=evaluate(part,pad,shape,model,True) if not part['dnp'] else None
                 details.append(dict(ref=ref,mpn=code,pin=n,use=part['function'],fit=not part['dnp'],
                        trial=tag,shape=shape.label,**{k:round(v,8) for k,v in result.items()},
                        stencil_mm2=None if paste is None else round(paste['area_mm2'],8),
@@ -225,12 +229,13 @@ def run(folder):
                        note=shape.note))
     if sum(by_code.values())+len(unmatched)+len(inv['features'])!=inv['counts']['connected_or_named_pads']:
         raise ValueError('Lost a contact')
-    if any(r['trial']=='center' and r['area_mm2']<=0. for r in details):
+    if any(r['trial']=='center' and (r['area_mm2']<=0. or r['stencil_mm2']==0.) for r in details):
         raise ValueError('No centered rectangular overlap')
     table(folder/'terminal-fit.csv',details)
     table(folder/'terminal-skips.csv',unmatched)
     write(folder/'terminal-fit.json',dict(sha256=sha,trials={k:vars(v) for k,v in TRIALS.items()},
-          by_code=by_code,unmodeled=len(unmatched),inputs={k:digest(folder/(k+'.json')) for k in
+          by_code=by_code,unmodeled=len(unmatched),files={k:digest(folder/k) for k in
+          ('terminal-fit.csv','terminal-skips.csv')},inputs={k:digest(folder/(k+'.json')) for k in
           ['board','reconciliation','chip-sources','ti','devices']}))
     print(len(by_code),'codes',sum(by_code.values()),'contacts',len(unmatched),'drawing only')
     for tag in TRIALS:

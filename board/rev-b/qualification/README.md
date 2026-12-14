@@ -2,7 +2,7 @@
 
 **A missing 3.3 nF part pushed a model above the transistor rating.** [The switching study](SWITCHING.md) links 3,584 waveform comparisons to 132 components. Use the 36-position gate inspection list when reviewing assembly. The physical checks remain open.
 
-**Review [Ethernet and socket alignment](ALIGNMENT.md) with the package drawings.** The dimensional study now covers placement error at 3,509 contacts. Another 519 named pads have separate drawing checks. Keep the manufacturing hold.
+**Review [Ethernet and socket alignment](ALIGNMENT.md) with the package drawings.** The dimensional study now covers placement error at 3,900 contacts. Another 128 named pads have separate checks for hole size, placement space, terminal envelope or copper attachment. Keep the manufacturing hold.
 
 **Keep the module power hold.** The [supply check](SUPPLIES.md) covers 385 pin pairs. The [shorted regulator test](CUTOFF.md) shows the 3.3 V supply can exceed the FPGA limit. The [permission check](PERMISSION.md) now includes wiring delay and open-line discharge.
 

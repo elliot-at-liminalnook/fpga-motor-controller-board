@@ -1,6 +1,6 @@
 # The Ethernet corner pads and FPGA sockets need assembly evidence
 
-**Keep the manufacturer's pad patterns on PCB `bffa57f7` pending a process comparison.** All 3,509 modeled contacts overlap exposed copper when centered. At 0.05 mm translation and 0.5° rotation, the test cannot establish contact on the four corner pins of Ethernet chip U2401. Three carry supply or data. The two FPGA sockets also lose the calculated margin to the solder paste in that study. This is an assembly hold.
+**Keep the manufacturer's pad patterns on PCB `bffa57f7` pending a process comparison.** All 3,900 modeled contacts overlap exposed copper when centered. At 0.05 mm translation and 0.5° rotation, the test cannot establish contact on the four corner pins of Ethernet chip U2401. Three carry supply or data. The two FPGA sockets also lose the calculated margin to the solder paste in that study. This is an assembly hold.
 
 ## Ten wider-spaced capacitors retain a contact patch
 
@@ -19,9 +19,9 @@ These are sensitivity cases, without an agreed fabrication process. Dimensions i
 | Study | 50 | 0.5° | 20 | 40 | 30 | 50 |
 | Loose | 100 | 1° | 25 | 50 | 50 | 50 |
 
-The test considers 1,708 chip ends, 1,681 TI contacts and 120 Hirose contacts. It bounds the overlap between an assumed straight strip on a contact and a rectangle inside each land. It subtracts corner curvature, edge or registration loss and the rotation of the rectangle. It adds the motion of the center about the body datum to the translation error. A further shift across a lead row probes sensitivity to the lead position. The test uses independent extremes of interval positions. It makes no claim of a production tolerance from a lead drawing.
+The test considers 1,708 chip ends, 1,681 Texas Instruments contacts, 120 Hirose socket contacts and 391 other contacts. It bounds the overlap between an assumed straight strip on a contact and a rectangle inside each land. It subtracts corner curvature, edge or registration loss and the rotation of the rectangle. It adds the motion of the center about the body datum to the translation error. A further shift across a lead row probes sensitivity to the lead position. The test uses independent extremes of interval positions. It makes no claim of a production tolerance from a lead drawing.
 
-The calculation omits curved lead ends and uses only the central half-width and half-length of exposed thermal pads. The [checks](tests_alignment.py) include a direct rotated polygon comparison, a wrong contact and a reversed socket. The other 519 named component pads have [drawing comparisons](DEVICES.md) only in this calculation. The archive still has to match every position and pin.
+The calculation omits curved lead ends and uses only the central half-width and half-length of exposed thermal pads. The [checks](tests_alignment.py) include a direct rotated polygon comparison, a wrong contact and a reversed socket. The [special checks](contact_checks.py) treat the remaining 128 named pads separately. The archive has to match every position and pin.
 
 | Trial | No positive lower bound for contact with copper | No positive lower bound including paste |
 |---|---|---|
@@ -55,3 +55,29 @@ Counts use the edge reading. With the other reading the current pattern has zero
 The 0.10 mm extension keeps 0.20 mm to other copper, 0.15 mm of solder mask between lands and at least 1.389 mm to a drill in the saved geometry. Increasing both land and opening to 0.35 mm adds 99.41% paste at these pins. Neither change has a qualified assembly process. Before deviating from TI's example, compare measured bottom contacts, actual stencil registration, paste transfer and joint inspection. Any board change needs a new layout check, Ethernet length tuning, signal checks and manufacturing archive.
 
 Run the [qualification sequence](README.md). Review `terminal-fit.csv`, `terminal-skips.csv`, `phy-corner.csv`, `phy-layout.csv` and `phy-process.csv` for the pin-level results and alternatives.
+
+## The added 391 contacts retain overlap under the stated assumptions
+
+**The smallest added contact with paste has a calculated 0.0432 mm² patch in the loose scenario.** It belongs to a Vishay BAV21WS detector diode, including D101. The 128 power transistor leads retain at least 0.294 mm² each. For a drain tab the 0.391 mm² result describes one common region inside one circular stencil hole. The [full tab check](TOLL.md) checks the pattern separately. The numbers describe possible overlap before solder melts.
+
+The [terminal model](terminal_shapes.py) uses dimensions from the [device sources](maker-sources.json). It treats the lead row, shifted stencil and mask as separate shapes. A rectangular contact must fit inside all three for a positive result. For larger tabs the program chooses a single continuous region and inscribes a rectangle in each circular opening. It never fills a gap between openings. [Tests](tests_alignment.py) compare bounds against rotated polygons and plant reversed pins, a missing paste pattern, a smaller pickup, an offset anchor and a wrong drill.
+
+Use these additional assumptions when reading `terminal-fit.csv`.
+
+- Infineon power switch, page 10. Center the package on the full span H. At the leads use the smaller b2 width and L4 depth. Assume a 5 × 7 mm inner drain area. Confirm the pickup reference and actual exposed tab.
+- TDK link capacitor, page 5. Assume a 1 mm square of contact inward from each lead tip. Two support surfaces on each end still require solder. The drawing recommends 0.2 mm paste thickness. Resolve the [stencil conflict](PRINT.md) before assembly.
+- SiTime oscillator, page 11. Use an inner 0.18 × 0.60 mm contact rectangle near the flat end. Verify the setback and curvature. Vishay V10P10, page 4. Assume each small lead gives 0.50 mm of width and use a 3 mm square inside the large tab.
+- For rectangular chip ends, assume the minimum underside depth across the smaller stated width. For formed leads, inspect the foot angle, standoff and coplanarity. A flat drawing alone cannot establish them.
+
+## The remaining 128 pads have four different checks
+
+**None of these 128 entries counts as a measured joint or a rectangular terminal test.** The rows in `terminal-skips.csv` state the evidence and the missing information.
+
+| Connections | Result on this board | Next action |
+|---|---|---|
+| 78 JST signal pins and 20 anchors | At the outer pin of a 12-position header, the study leaves 0.064 mm around the assumed center. The loose case runs 0.069 mm past the conservative inner opening. | Obtain true position, width, heel and anchor tolerances. |
+| 14 plated holes at J2401 | Nominal copper rings measure 0.30–0.35 mm. A trial with holes 0.10 mm larger, centers shifted 0.10 mm and 0.025 mm outer loss leaves 0.125–0.175 mm. | Compare actual maximum pin diagonals with minimum finished holes and confirm plating capability. |
+| 14 shunt sense connections | Each sense trace joins the main land over 0.050 × 0.300 mm on one copper layer. They use no separate solder. | Check [measurement error](../fields/README.md) with current in the hot shunt. |
+| Two split terminals on L801 | The full centered end envelope retains 0.178 mm to the inner window under the loose trial. | Check the split surfaces and solder volume. |
+
+The [JST catalog](https://www.jst-mfg.com/product/index.php?lang=2&series=105) gives land positions for a top-entry part. Turn the mounting view through 180° to match the board. The detailed BM08 drawing link returned HTTP 403 in this environment. The center test assumes each lead lands at the recommended pad center. [Bourns SRR1208, page 1](https://www.bourns.com/data/global/pdfs/SRR1208.pdf#page=1) gives 5.0 ±0.2 mm across both tabs together. The individual contact widths remain unknown. The two unnumbered locating holes on J2401 use the [separate jack comparison](DEVICES.md).

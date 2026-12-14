@@ -91,6 +91,60 @@ class Alignment(unittest.TestCase):
             grown=evaluate(3.1,.15,'edge',r,.05,0.,.01,.1)
             self.assertGreater(grown['area_mm2'],.003)
 
+    def test_extended_contact_directions(self):
+        from alignment import additional,complex_fit
+        for ref,n in [('Q101','1'),('D101','1'),('D102','2'),('D103','2'),('U1101','7'),
+                      ('U2103','6'),('R101','2'),('D701','1'),('L901','2'),('Y2401','4')]:
+            q=self.board[ref]
+            pad,=[p for p in q['pads'] if p['pin']==n]
+            strip=additional(q['mpn'],n)
+            wrong=additional(q['mpn'],'1' if n!='1' else '2')
+            self.assertGreater(complex_fit(q,pad,strip,TRIALS['loose'],True)['area_mm2'],0.,ref)
+            self.assertEqual(complex_fit(q,pad,wrong,TRIALS['center'],True)['area_mm2'],0.,ref)
+        # No release inference from the total area of circular openings.
+        q=self.board['Q101']
+        pad,=[p for p in q['pads'] if p['pin']=='9']
+        exposed=additional(q['mpn'],'9')
+        self.assertAlmostEqual(complex_fit(q,pad,exposed,TRIALS['center'],True)['area_mm2'],.5)
+        missing={**q,'pads':[p for p in q['pads'] if 'F.Paste' not in p['layers'] or p['shape']!='CIRCLE']}
+        with self.assertRaises(ValueError):
+            complex_fit(missing,pad,exposed,TRIALS['center'],True)
+
+    def test_conditional_intervals(self):
+        # Directly intersect a range of actual terminal positions with
+        # inscribed stencil windows. Lower bound must never exceed the area.
+        from alignment import additional,complex_fit
+        from terminal_shapes import regions
+        import itertools
+        for ref,n in [('Q101','1'),('D103','1'),('C1001','2'),('R101','1'),('D101','1')]:
+            part=self.board[ref]
+            pad,=[p for p in part['pads'] if p['pin']==n]
+            strip=additional(part['mpn'],n)
+            for t in TRIALS.values():
+                common=sh.union_all([sh.box(*bounds) for bounds in regions(part,pad,t,True)])
+                low=complex_fit(part,pad,strip,t,True)['area_mm2']
+                for x,y,a,dx,dy in itertools.product(strip.ends_x,strip.ends_y,(-1,1),(-1,1),(-1,1)):
+                    u,v=strip.sign_x,strip.sign_y
+                    lead=sh.box(u*x,v*y,u*(x-strip.w),v*(y-strip.h))
+                    lead=affinity.translate(lead,dx*t.lead*('x' in strip.lead_axis),dy*t.lead*('y' in strip.lead_axis))
+                    lead=affinity.rotate(lead,a*t.yaw,(0.,0.))
+                    lead=affinity.translate(lead,dx*t.radius*.6,dy*t.radius*.8)
+                    self.assertGreaterEqual(sh.area(sh.intersection(lead,common))+1.e-9,low)
+
+    def test_independent_special_checks(self):
+        from contact_checks import special
+        from copy import deepcopy
+        for ref,n in [('R101','3'),('J2401','SH'),('J1901','1'),('J1901','M2'),('L801','1')]:
+            part=deepcopy(self.board[ref])
+            pad=next(p for p in part['pads'] if p['pin']==n)
+            self.assertTrue(special(part,pad,TRIALS)[1])
+            if n=='SH':
+                pad['drill']=[1.8,1.8]
+            else:
+                pad['xywh'][0]+=.6
+            with self.assertRaises(ValueError):
+                special(part,pad,TRIALS)
+
     def test_corner_interpretations(self):
         self.assertEqual(shape(3.,.25,'edge',0.,12).bounds,(1.25,1.25,1.45,1.45))
         self.assertEqual(shape(3.,.25,'metal',0.,12).bounds,(1.2,1.2,1.45,1.45))
