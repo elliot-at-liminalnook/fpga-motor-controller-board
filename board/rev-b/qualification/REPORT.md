@@ -17,6 +17,26 @@ The `e631886711e3` board has 1,177 positions. The manufacturing assembly include
 
 The 145 manufacturer and ordering-code pairs include 81 small passive codes, 37 Texas Instruments codes and 27 other device codes. The program compares the set of pairs with the source register before grouping positions. It stops if two makers share a bare code. The external module, mating cable assemblies, cooling, power and mechanical load support still require separate integration.
 
+### Why 148 original identifiers became 145 order codes
+
+**The [original count](README.md#initial-inventory-december-14) included two board features.** At commit `dde19b0` there were 146 orderable codes and 1,149 electrical references. At board `e631886711e3` there are 145 orderable codes and 1,157 electrical references. Subtract the same 26 wire and test lands from either population. Neither count includes the 20 mounting holes.
+
+The [3.3 V supply change](LOGIC.md) added C910, C911, R906–R910 and U903. All previous references remain. Seven use different order codes. C908 also changed function to a supply bypass. Three order codes entered the list and four left it because other positions reuse several parts.
+
+| Reference | Original order code | Reviewed order code |
+|---|---|---|
+| C907 | CC0805KKX7R6BB475 | CC0805KKX7R7BB106 |
+| C908 | CC0603CRNPO9BN6R8 | CC0603KRX7R9BB104 |
+| C909 | CC0805KKX7R7BB106 | CC1210KKX7R8BB226 |
+| L902 | SRP4020TA-2R2M | SRP4020TA-R47M |
+| R903 | RT0603BRD07448KL | RT0603BRD0756K2L |
+| R904 | RT0603BRD07100KL | RT0603BRD0710K2L |
+| U902 | TLV62569PDDCR | TPS628303KRZER |
+
+This comparison uses the reference, function, manufacturer and full part number in each earlier schematic instance and the checked drawing index in the manufacturing ZIP. Use the archive's assembly list for quantities.
+
+### The searchable report and its tables share a single inventory
+
 | File under `qualification/` | Use it to check |
 |---|---|
 | SUMMARY.md | Key decisions, outstanding risks and the source and archive hashes |
@@ -43,6 +63,8 @@ nice -n 12 python3 -B qualification/rebuild.py
 ~~~
 
 The [stage file](rebuild-steps.json) gives the exact sequence. The [runner](rebuild.py) reads the saved schematic and checks the circuit against its netlist. It reconstructs the generator placement list without saving the design. It checks the routed board and then the independent archive export. Each step records its command, result, finish time, elapsed seconds and relevant hashes in `out/qualification/workflow-*.jsonl`.
+
+**Verify the retained ZIPs before regenerating working files.** The `board` stage leaves the KiCad design intact but rewrites the exported netlist and copper cache. Timestamps alone can change file hashes. Rebuild the dependent studies after refreshing those inputs. An older review stays readable with the standalone reader even if the working files have changed.
 
 | Stage | Evidence |
 |---|---|
