@@ -1,6 +1,6 @@
 # The switches can overheat before a board sensor trips
 
-**Current PCB `bffa57f7` still overheats in the stationary hold model.** At 55.101 W, primary and independent switch-area peaks are 154.5 and 151.1 °C on the frame and 141.5 and 138.0 °C on the heatsink. The largest 1 mm warm-up difference is 12.0 °C. Retain the disagreement. See [cooling options](../fields/COOLING.md) for the revised module heat paths and matching land temperatures. The earlier data below describe `75b745b`.
+**PCB `e6318867` still overheats in the stationary hold model.** At 55.101 W, primary and independent switch-area peaks are 154.5 and 151.1 °C on the frame and 141.5 and 138.0 °C on the heatsink. The largest 1 mm warm-up difference is 12.0 °C. Retain the disagreement. See [cooling options](../fields/COOLING.md) for the revised module heat paths and matching land temperatures. The earlier data below describe `75b745b`.
 
 **Keep 30 A continuous per motor and the 60 A burst duration open.** On PCB `75b745b`, both calculations predict more than 137 °C at a power stage with a dedicated heatsink. The primary model puts one sensor at just 83 °C. A stronger heatsink helps steady operation. It barely changes the first minute in this example.
 

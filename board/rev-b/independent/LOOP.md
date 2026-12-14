@@ -1,8 +1,8 @@
 # The return path changes the predicted switching voltage
 
-**Two solvers agree on the full loop to 0.03% on the current board. Carry a wider range for heating.** On PCB `bffa57f7f86e10740a33228b5a2e2b6531dd28a28ba09faefbe9628e4e7d7adf`, the [primary model](../fields/LOOPS.md) and the independent PyPEEC adapter differ by 11.13% on resistance with induced currents. Both results include the capacitor losses. These are numerical estimates.
+**The modeled loop inductances agree within 0.03% on the current board. Carry a wider range for heating.** On PCB `e631886711e3396d03088405a5d8bb518c564e266311212975fcb70307b5f1b6`, the [primary model](../fields/LOOPS.md) and the independent PyPEEC adapter differ by 11.13% on resistance with induced currents. Both results include the capacitor losses. These are numerical estimates.
 
-## The loaded loop measures 6.49 nH in both models
+## Both calculations give 6.49 nH for the loaded loop
 
 For motor A, phase U, the 10 MHz port includes all seven returns in parallel. The 7.515 nH entry in the primary winding matrix describes the first ceramic path with the other ports open. Use the full matrix to predict switching.
 

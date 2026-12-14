@@ -1,5 +1,9 @@
 # The hottest switch still needs a better thermal path
 
+**The comparison on PCB `e6318867` still shows a local hot spot at the high-side switch Q401.** At the same 10.035 W, the primary and Elmer calculations predict a peak rise of 76.33 and 75.32 K with 1,500 W/(m²·K) of contact conductance. Doubling that conductance gives 68.37 and 67.28 K. The primary and independent Q401 pad averages rise 66.19 and 65.02 K in the first case, and 58.21 and 56.95 K in the second. The analytical control matches all 580 nodes within 0.00001 K. A fixed local mount omits the complete frame. Use the [full board comparison](THERMAL.md) for that boundary.
+
+## Earlier 3D comparison on PCB `8cd909eb`
+
 **A simulated 10.04 W in the two B-U transistors heats the local board by about 75 K above a fixed mount.** Doubling the assumed heat transfer through the contact cuts the peak rise by about 8 K. The copper and the distance to the thermal vias still matter. Check the heat path through the board, including the insulated interface, before spending more on a larger heatsink alone.
 
 This local simulation uses Revision B H `8cd909eb5f3f70a49ae0ca0cb769965c49bf2984f35f1e670bc4be1efccf9e63`. B-U is the U phase of motor B. The high-side switch Q401 is the hotter part in this case. A temperature **rise** of 1 kelvin (K) equals a change of 1 °C. The reservoir is held at zero rise. The calculation excludes the rise inside the transistor and the warming of the frame or heatsink.

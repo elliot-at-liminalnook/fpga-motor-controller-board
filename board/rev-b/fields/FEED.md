@@ -2,7 +2,7 @@
 
 ## Both current solvers confirm the saving on the retained board
 
-**On PCB `bffa57f7f86e10740a33228b5a2e2b6531dd28a28ba09faefbe9628e4e7d7adf`, the extra feed still saves 1.02 W.** At 30 A each to A-W and B-U, the primary calculation gives 5.7518 W and 95.864 mV. [KiPI](../independent/case_feed.py) gives 5.7746 W and 96.244 mV. The peak current through a plated interlayer hole was 3.837 and 3.783 A. We matched 611 holes, with a largest individual difference of 0.0533 A. The return adds 2.3333 W in the primary calculation. These are instantaneous electrical losses at an assumed uniform 100 °C. Rotor position and motor duty change the heating.
+**On PCB `e631886711e3396d03088405a5d8bb518c564e266311212975fcb70307b5f1b6`, the extra feed still saves 1.02 W.** At 30 A each to A-W and B-U, the primary calculation gives 5.7518 W and 95.864 mV. [KiPI](../independent/case_feed.py) gives 5.7746 W and 96.244 mV. The peak current through a plated interlayer hole was 3.837 and 3.783 A. We matched 611 holes, with a largest individual difference of 0.0533 A. The return adds 2.3332 W in the primary calculation. These are instantaneous electrical losses at an assumed uniform 100 °C. Rotor position and motor duty change the heating.
 
 The direct comparison repeats the two historical boards below and the current board separately with `independent/run.sh feed`. It also checks an analytical strip and two holes and rejects a cut trace. The current primary study predicts 11.483 W for 60 A to A-W alone, 17.044 W for 120 A returning to the two brakes and 15.600 W for 60 A returning to the second brake across the board. Use the [full bank study](../qualification/README.md) for a braking waveform.
 
