@@ -1,5 +1,7 @@
 # Two Ethernet parts need close control of solder printing
 
+**Keep the corner placement hold at U2401.** The [actual corner shapes](ALIGNMENT.md) agree with TI's example. Three connected pins can lose direct overlap in the tolerance study. Check the recess dimension, registration and reflow before considering an alternative with larger pads.
+
 **Use the revised ground openings on U2402 and rounded apertures on U2401.** A uniform 125 µm stencil would put both devices below the solder release guideline in [TI SLUA271C, page 11](https://www.ti.com/lit/an/slua271c/slua271c.pdf). Keep assembly on hold pending an agreed printing process.
 
 The checks below use board `da3ea6a0ca8555017c80049064810208ca8bd9a1de0f75b7fb0774c84fb7126e`. They cover the 37 distinct Texas Instruments ordering codes fitted in 139 places. The [source register](ti-sources.json) records hashes, dates, revision and links. The [package tables](ti.py) give exact PDF page numbers. Recalculate the [qualification results](README.md) for each revision.

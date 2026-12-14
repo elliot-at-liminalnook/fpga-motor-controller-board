@@ -1,5 +1,7 @@
 # The revised board gives 47 capacitors new solder pads
 
+The [placement study](ALIGNMENT.md) now checks both dimensions and rotation for all 854 small passives. All ten KEMET 0805 exceptions retain a calculated 0.25 × 0.95 mm metal patch per end in the loose scenario. This does not establish wetting.
+
 **The generic pads were too small for 34 flexible-termination capacitors.** A flexible termination is a conductive end coating that helps the capacitor tolerate circuit board bending. KEMET publishes separate solder-pad dimensions for it. The original board also placed the pads for 13 standard ceramic capacitors 0.025 mm closer to the center than the maker’s medium-density example. We moved them out to remove that difference.
 
 | Order code | Count | Previous pad, mm | New pad, mm | New center spacing, mm | Drawing |

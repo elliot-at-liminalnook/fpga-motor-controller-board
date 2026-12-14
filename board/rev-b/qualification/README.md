@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**Review [Ethernet and socket alignment](ALIGNMENT.md) with the package drawings.** The dimensional study now covers placement error at 3,509 contacts. Another 519 named pads have separate drawing checks. Keep the manufacturing hold.
+
 **Keep the module power hold.** The [supply check](SUPPLIES.md) covers 385 pin pairs. The [shorted regulator test](CUTOFF.md) shows the 3.3 V supply can exceed the FPGA limit. The [permission check](PERMISSION.md) now includes wiring delay and open-line discharge.
 
 **PCB `bffa57f7` retains 145 component order codes and 1,131 component positions.** The [permission wiring](PERMISSION.md) now keeps the default resistor with an isolated input. Keep the external load support requirement.
@@ -59,6 +61,10 @@ Run these commands from `board/rev-b` with freshly generated schematic, board an
   python3 -B qualification/toll.py
   python3 -B qualification/device_audit.py
   python3 -B qualification/envelope.py
+  python3 -B qualification/alignment.py
+  python3 -B qualification/corner_fit.py
+  python3 -B qualification/corner_layout.py
+  python3 -B qualification/corner_process.py
   python3 -B fields/rail_budget.py
   python3 -B fields/rails.py --h .14 .07
   python3 -B fields/rails.py --h .05 --nets 3V3 5V DRV15 SAFE12 LINK
