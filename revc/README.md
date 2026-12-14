@@ -103,3 +103,7 @@ On a new x86-64 Linux workspace with the established tool cache, `python3 -B -m 
 ## Measure actual current over whole rotations
 
 Run `python3 -B -m revc.rotation` to check the [measurement timing experiment](../docs/rev-c/ROTATION.md). It tests the receiver arithmetic, executes five variants on the same two simulated drives and compares the recorded measurements. It writes scratch variants under `revc/out/variants`. Keep the short-window reference failures and clipped-input checks. Raw filter accuracy and torque accuracy require separate independent references.
+
+## Check current-loop response with separate models
+
+Run `python3 -B -m revc.schedule` and then `python3 -B -m revc.tracking`. The [response study](../docs/rev-c/RESPONSE.md) covers a linear comparison of 1,512 operating points and 40 executed axis tests with 39 frequencies each. Gain inputs in the adjusted experiment are explicit per-run assumptions. Preserve the failures on delayed feedback, unchanged tuning and return to zero.

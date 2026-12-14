@@ -12,6 +12,8 @@ The [stopped-clock trial](docs/rev-c/CLOCK.md) identified a protection gap even 
 
 The [rotation test](docs/rev-c/ROTATION.md) found 0.358 A of braking at zero command in the original simulated loop. A full-period receiver with matched angle reduced the mean to 0.24 mA on A at 33.6 V. Significant ripple remains.
 
+[Matched tuning](docs/rev-c/RESPONSE.md) improved a simulated warm winding from 264 Hz to 1,415 Hz. A delay fault still escaped detection with more than 50% overshoot. Fixed gains, changes with load, zero return and stale samples remain design issues.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
