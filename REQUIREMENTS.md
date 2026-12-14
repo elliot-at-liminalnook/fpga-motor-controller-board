@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Revision C derived test for SEN1, SEN2 and CTL1.** Compare [gear motion and sensor errors](docs/rev-c/FORCE.md) against the requested force change in both directions. Include the structural load path, creep, hysteresis, temperature, switching noise and conversion delay. Verify force response against an independent output reference.
+
 **Revision C derived test for CTL3, SEN1 and SAF2.** Verify [all six winding orders](docs/rev-c/DIRECTION.md) independently of current feedback. Reject insufficient motion and test both signs at two positions. A stationary load, a swapped lead and a stale reading need distinct evidence. Stopping the command cannot establish a travel limit.
 
 **Revision C derived test for SAF2 and ELE1.** Compare normal winding peaks and [wrong switching commands with a live heartbeat](docs/rev-c/WATCH.md) from matched waveforms. Require separate evidence for switching interference, ramp delay, current sensor loss and direct shorts. No modeled response grants a hardware rating.

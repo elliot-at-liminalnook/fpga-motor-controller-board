@@ -139,3 +139,7 @@ Run `python3 -B -m revc.formal_run witness` for the digital proofs and then `pyt
 ## Challenge motor lead order
 
 Run `python3 -B -m revc.probe` for the [two-position direction experiment](../docs/rev-c/DIRECTION.md). This uses the monitored controller on a free simulated shaft and a disposable winding mapping. The check includes insufficient motion, travel cutoff and missing encoder evidence. Ending a pulse does not stop all motion.
+
+## Torque at the load needs separate evidence
+
+Run `python3 -B -m revc.stiffness` for the [gear clearance and force signal comparison](../docs/rev-c/FORCE.md). This is a static envelope. Check the mechanical assumptions and converter filter with `python3 -B -m unittest revc.test.test_stiffness`. The [component source list](reference/load-sources.csv) flags the missing local K6D27 file hash.

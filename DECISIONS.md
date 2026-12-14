@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C15 · engineering, December 14.** Compare a dedicated [force measurement](docs/rev-c/FORCE.md) with the two position readings. The heavy example's encoder rounding can hide 124 small torque steps. Keep external calibrated feedback and direct measurement of the contact load in consideration. Price the acquisition channel, sensor and mounting together. No particular sensor is selected.
+
 **D-C14 · engineering, December 14.** Use [two distinct electrical positions](docs/rev-c/DIRECTION.md) to assess commissioning methods. A single pose hides some lead swaps. Keep an independent way to contain motion and withhold a verdict on a stalled or unknown load. The simulation does not authorize a direction attempt.
 
 **D-C13 · engineering, December 14.** Check the actual [current range and gear ratio](docs/rev-c/PRECISION.md) on every profile. Evaluate [two physically independent readings](docs/rev-c/WITNESS.md) as a backup to three primary phase measurements. Retain direct analog protection. Require a separate motor direction check and evidence of sample age even when both current paths agree.

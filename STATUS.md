@@ -30,6 +30,8 @@ A [separate digital current check](docs/rev-c/WITNESS.md) stopped the same hidde
 
 The [direction study](docs/rev-c/DIRECTION.md) rejected all five incorrect lead orders on all three virtual joints when tested at two electrical positions. A 32-count veto did not prevent the light fixture coasting to 51 counts. The physical commissioning gate stays closed.
 
+The [gear and force sensor comparison](docs/rev-c/FORCE.md) found up to 3.56–4.94 N·m of torque uncertainty from encoder rounding across one heavy gearbox stiffness range. The candidate sensing electronics could resolve much smaller changes in isolation. Neither sensor example establishes repeatability under load reversal.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

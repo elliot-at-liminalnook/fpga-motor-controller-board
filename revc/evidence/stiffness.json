@@ -1,0 +1,11 @@
+{
+  "catalog": "4b951dea8e01244625736641f8a1f8f5bc58eca1982ab83619b34938d37bfb99",
+  "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+  "script": "fbbb029218e798daa339126da86c35de5297fa0f5b0399c5e802af31d62373e4",
+  "sources": "f3be0bb9b86bce96c482668bca77cc2b61778bfa8bba2c961545448053363ec4",
+  "tiny": {
+    "H": 0.05,
+    "P": 0.005,
+    "arm": 0.025
+  }
+}

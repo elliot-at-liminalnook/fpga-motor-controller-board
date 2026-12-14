@@ -1,0 +1,5 @@
+frame,gear,kg_low,kg_high,lash_arcmin_max,K_Nm_arcmin_low,K_Nm_arcmin_high,input_kgcm2_low,input_kgcm2_high,idle_Nm_low,idle_Nm_high,continuous_Nm,cyclic_Nm,maximum_Nm
+040,10,0.4,0.4,15,0.7,1,0.022,0.033,0.05,0.05,4,5,8
+040,8,0.4,0.4,15,0.7,1,0.022,0.033,0.05,0.05,5,6,9.5
+060,8,0.9,0.9,10,2.0,2.7,0.085,0.149,0.10,0.15,15,18,28
+080,8,2.1,2.2,7,7.2,10,0.359,0.654,0.20,0.35,42,50,80

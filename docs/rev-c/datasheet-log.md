@@ -66,3 +66,15 @@ The [current measurement sources](../../revc/reference/current-sources.csv) were
 | [TI AMC1306M05, SBAS734D, August 2026](https://www.ti.com/lit/ds/symlink/amc1306m05.pdf) | pp. 8–9 analog range, drift, noise and digital filter conditions for the 50 mV version | amc1306m05.pdf `8516d55d290034b8c2996a9b97b1d9fb1c16647e91b7dddc35dfc87bafd939aa` |
 | [TI TLV3202, SBOS561C, May 2024](https://www.ti.com/lit/ds/symlink/tlv3202.pdf) | p. 5 comparator offset, common-mode rejection, typical hysteresis and overdrive conditions for the 5 V timing table | tlv3202.pdf `c906e41a02f11b40b9b2f748623dda778bc170d94a3cac9a4d402ee7cb9bfaf2` |
 | [Bourns CSS4J-4026, K2540 05/26R](https://bourns.com/docs/product-datasheets/css4j-4026.pdf) | pp. 1–2 R-L500F ordering, temperature coefficient, 10 W at 70 °C terminal temperature, inductance and package | css4j4026.pdf `27be7941ff95afc1c0a98ac573d33a987279ce2ee55985ed78308d502543e49d` |
+
+## Gear clearance and torque sensing set different limits
+
+The [motion trial](../../revc/joint.py) uses synthetic joints. These manufacturer examples bound alternatives for the architecture study. No motor, sensor, converter or gearbox has been selected. Reviewed December 14, 2026.
+
+| Manufacturer source | Pages and role | Local PDF SHA-256 or gap |
+|---|---|---|
+| [Neugart PLE, May 2026](https://cdn.neugart.com/fileadmin/user_upload/Downloads/Catalog_Chapters/05_2026/PLE/PLE_2026_05_EN.pdf) | Catalog pp. 20–22, PDF pp. 3–5. Single-stage clearance, torsional stiffness range, mass, input inertia and idle torque. Rows for reductions of 8 and 10 for cyclic, maximum and continuous torque. Size-level bounds need a ratio-specific configuration check. | ple · 4e8882eb876019c354ae3c126ea798054a0621e4f6283be1d6a5fcc045e4d63e |
+| [ME-Meßsysteme K6D27 50N/1Nm](https://www.me-systeme.de/en/pdf/921/K6D27_50N-1Nm) | October 10, 2026, web PDF pp. 1, 4–5, 7. Six-axis transducer, torque resolution, sensitivity, zero, accuracy and coupling. A single differential input cannot replace the calibration matrix. | The local request returned HTTP 403. The published web copy was readable. Source bytes and hash unverified. |
+| [ME-Meßsysteme TS110a 50Nm](https://www.me-systeme.de/data_sheets/data%20sheet_TS110a%2050Nm_1912_en.pdf) | October 18, 2026 local edition pp. 1, 3–4. Fixed reaction sensor, twist, scale, resistance and error terms. Web index shows an older April edition. Use the cached October values. | ts110a · 2ef64d9a44cb6a3e54011fd847ab5540d9e3f6d4088c623cf59038715c769f6d |
+| [TI ADS131M02 SBAS853A, April 2021](https://www.ti.com/lit/ds/symlink/ads131m02.pdf) | pp. 5–6 input limits and drift. p. 15 Table 7-1 high-gain shorted-input noise, pp. 21–22, 29 digital filtering and startup. | ads131m02 · e07ab926af54085ed5b2f853979819602c429b214c4da4905077275016537251 |
+| [TI ADS1235 SBAS824, October 2018](https://www.ti.com/lit/ds/symlink/ads1235.pdf) | pp. 5–6, 17–18, 24, 27–28, 32–33. Input range, shorted-input noise in Table 1, common mode in Equation 3, digital filter stages and initial conversion latency in Table 6. | ads1235 · 3a08cc1248468787ee2ae8215786a5b816ae2aa87cf1dea94d359ab67825cc29 |
