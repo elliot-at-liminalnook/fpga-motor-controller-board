@@ -68,6 +68,17 @@ class Review(unittest.TestCase):
                 with self.assertRaises(ValueError):
                     read_sealed.artwork(data,edit)
 
+    def test_timing_reference_retains_incomplete_calibration(self):
+        examples=c.read(c.ROOT/'revb/evidence/sensor-routes.json')
+        note=c.timing_reference(examples)
+        self.assertIn('6 of 7',note)
+        self.assertIn('7 calibrated wire segments',note)
+        with self.assertRaisesRegex(ValueError,'Missing timing fixture'):
+            c.timing_reference({k:v for k,v in examples.items() if k!='correction'})
+        examples['correction']['H']['result']='pass'
+        with self.assertRaisesRegex(ValueError,'Invalid logic timing'):
+            c.timing_reference(examples)
+
     def test_wrong_document_changed_after_audit(self):
         src=self.root/'data.csv'
         src.write_text('name,value\nU1201,10\n')

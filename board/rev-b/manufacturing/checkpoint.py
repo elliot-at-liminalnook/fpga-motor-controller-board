@@ -228,8 +228,32 @@ def primary(folder,board):
     return len(names),len(missing),solver_evidence(folder/'desaturation',board,compared)
 
 
-def description(archive,stats,counts,solves):
-    case_summary=', '.join(str(counts[k])+' '+k for k in evidence.STATUS if counts[k])
+def timing_reference(rows):
+    """Retain the earlier logic fixtures separately from the physical board."""
+    expected={'default':{'P','H'},'loaded':{'H'},'wide':{'H'},'combined':{'H'},'correction':{'P','H'}}
+    require({k:set(v) for k,v in rows.items()}==expected,'Missing timing fixture')
+    tests=[(variant,axis,v) for variant,axes in rows.items() for axis,v in axes.items()]
+    failed=[]
+    for variant,axis,v in tests:
+        if v['result']=='fail':
+            code='high-power' if axis=='H' else 'precision'
+            label=('the '+code+' trial with switch timing correction' if variant=='correction'
+                   else 'the '+code+' '+variant+' trial')
+            if v['calibrated_routes']<10:
+                label+=f" ({v['calibrated_routes']} calibrated wire segments, 10 required)"
+            failed.append(label)
+        else:
+            require(v['result']=='pass' and v['calibrated_routes']>=10 and v['achieved_MHz']>=43.2
+                    and len(v['multiplier_ns'])==2 and all(0<t*43.2<1000 for t in v['multiplier_ns']),
+                    'Invalid logic timing result')
+    note=f"{len(tests)-len(failed)} of {len(tests)} [retained logic fixtures](logic/seed-2.json) passed."
+    if failed:
+        note+=' The timing check failed for '+', '.join(failed)+'.'
+    return note
+
+
+def description(archive,stats,counts,solves,timing):
+    case_summary=', '.join(str(counts[k])+' '+k for k in evidence.STATUS if counts.get(k))
     return f"""# Revision B dual motor controller · {cam.HOLD}
 
 **Keep this design on hold.** {cam.CAUTION}
@@ -241,6 +265,23 @@ def description(archive,stats,counts,solves):
 ## Protection remains unresolved
 
 The circuit simulator ngspice returned {solves[0]} of 32 coupled fault-detector results. [The missing cases](fields/desaturation/joint/missing.json) identify {solves[1]} unsolved cases. [Compare both detector models](fields/desaturation/solver-pairs.csv). The table reports solver agreement only. A blank ngspice result means the solver did not finish. {solves[2]} See [the Xyce comparison](independent/xyce.json) for model differences and solver failures. Do not infer safe shutdown, unpowered holding or a continuous current rating from the simulations.
+
+## The ten review gates remain separate
+
+A passing file or logic check applies to that check alone. The test logic assumes signals at its inputs. The board still needs the complete sensor, command and recording paths working together.
+
+| Gate | What the evidence shows | What remains open |
+|---|---|---|
+| V1 · permission | [Logic proofs](independent/formal.json) exercise shutdown and restart. | Verify the independent supply, reset and stop paths when logic loses power. |
+| V2 · switching and sensing | [One open capacitor](qualification/evidence/site-events.csv) removes the voltage margin in the fast +72 A fault test. | Establish actual switching, detection and interruption with the fitted parts. |
+| V3 · cooling | [Modeled temperatures](qualification/thermal.csv) put the power stage above the review threshold in the 30 A hold. | Bound current and time by actual load, cooling and sensor delay. |
+| V4 · braking and support | [Brake response](qualification/evidence/brake-onset.csv) depends on the available supply and energy path. | Verify shared power limits, energy absorption and independent support after loss of torque. |
+| V5 · feedback | [Receiver examples](qualification/evidence/receiver-cases.csv) include false counts and a cable fault. | Verify polarity, decoding, freshness and independent motion checks on each axis. |
+| V6 · control | [Simulated windings](independent/motor.json) show a sensitivity to delay during reversal. | Close the loop through actual logic, sensors and a moving motor model. Current alone does not measure torque. |
+| V7 · communications | [Signal models](independent/si.json) disagree on coupling. | Verify the real network interface, timing, loss of messages and sensor interference. |
+| V8 · recording | [Read isolation](independent/formal.json) holds inside the proof assumptions. | Check the complete interface under congestion and faults. |
+| V9 · manufacture and logic | [Part and process checks](qualification/coverage.csv) flag contact, packing and fit risks. {timing} | Verify assembly and timing across the final clock, input and output connections. |
+| V10 · reproduction | The [file comparison](qualification/fabrication.json) covers the exact manufacturing ZIP. | Keep original sources and failed cases. Rebuild after any change. |
 
 ## Read the model evidence with its assumptions
 
@@ -286,7 +327,9 @@ def assemble(folder,archive):
     counts=secondary(folder/'independent',archive,board,seal)
     solves=primary(folder/'fields',board)
     copy(ROOT/'LICENSE',folder/'LICENSE')
-    (folder/'READ-ME-FIRST.md').write_text(description(archive,stats,counts,solves))
+    copy(ROOT/'revb/evidence/sensor-routes.json',folder/'logic/seed-2.json')
+    timing=timing_reference(read(folder/'logic/seed-2.json'))
+    (folder/'READ-ME-FIRST.md').write_text(description(archive,stats,counts,solves,timing))
     for name in ('READ-ME-FIRST.md','qualification/SUMMARY.md','independent/SUMMARY.md'):
         links(folder/name)
     (folder/'CHECKPOINT.json').write_text(json.dumps(dict(restriction=cam.HOLD,board_sha256=board,

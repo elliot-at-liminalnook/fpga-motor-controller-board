@@ -1,4 +1,6 @@
-# Reproduce Revision B engineering
+# Reproduce the Revision B logic and preliminary models
+
+**Use the [board workflow](../board/rev-b/qualification/REPORT.md) to check the routed circuit or manufacturing files.** The commands here reproduce the control and logic studies. Even a successful placement of the test logic leaves the real sensor ports, communication and external timing to verify.
 
 Start with the [outcome](RESULT.md), [current response](CONTROL.md) and [switching study](BRIDGE.md). The immutable A baseline and B architecture proposal remain in the repository. These are offline simulations. No command here programs a device or submits a board.
 

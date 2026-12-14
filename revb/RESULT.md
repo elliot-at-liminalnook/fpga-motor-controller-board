@@ -1,4 +1,8 @@
-# Revision B engineering checkpoint
+# Revision B logic and preliminary circuit studies
+
+**Use the [board handover](../board/rev-b/HANDOVER.md) for the routed design.** This page records the earlier controller models and logic fixtures. The physical design later changed the switch, gate drive, cooling geometry and signals. Keep the early numbers with their original test cases.
+
+Two results matter when comparing these studies. The [routed thermal model](../board/rev-b/fields/COOLING.md) puts the switch area at 141.5 °C on the modeled heatsink in a two-motor 30 A hold. The 73 °C estimate in V3 used a simpler cooling model. The [routed switching comparison](../board/rev-b/qualification/SWITCHING.md) uses 200 V devices. The 150 V examples below belong to the earlier circuit. Neither study establishes hardware ratings.
 
 [Power and protection](RECOVERY.md) · December 13 follow-up covers switching in both directions, independent shutdown and loaded joints during power loss. All physical gates remain open.
 

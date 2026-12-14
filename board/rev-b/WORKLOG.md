@@ -2,6 +2,12 @@
 
 These are dated working notes. Follow the [current handover](HANDOVER.md) for the controlling board, files and next actions. Intermediate designs, review exports and time estimates below are historical.
 
+**December 14, 14:54 UTC. The file rehearsal succeeded. The engineering hold remains.** On PCB `e631886711e3` the first rehearsal (`fe9fe8045f6d`) exposed a label over a red pad 1 mark at D604. A separate name collision stopped the shield comparison during the all-part readback. Changing the drawing and the Python module names left the copper untouched.
+
+The next rehearsal (`00381bf9d8ec`) put all 1,177 references on their assigned assembly pages without covering the 230 assigned dots. The signal and drawing checks retained 1,157 electrical references, 4,053 pins and 145 order codes. The extracted text stayed within the page bounds on all 74 schematic pages. The [independent reader](manufacturing/read_sealed.py) matched the embedded data to the tables and caught eight in-memory changes. The local browser blocked file navigation. Static data checks and a JavaScript syntax check leave interactive rendering unconfirmed.
+
+The [component summary](qualification/REPORT.md) now compares the missing capacitor with the fitted gate under the same +72 A, 60.3 V conditions. A lower-current example cannot quantify this fault. The two ZIPs above are rehearsals. Use the final checksums in the handover.
+
 **December 14 at 13:25 UTC. Finish B, then start [Revision C](../../REV-C-PLAN.md) in this thread.** Complete qualification against the exported archive and preserve the engineering hold. Limit new B investigations to defects that affect the checkpoint. Reserve 15:48–19:48 UTC for the final retests, exports, independent readback and documentation. Use the integrated motor simulation to compare alternatives during C. The 13:48 UTC refresh covers about 18 of C’s requested 24 hours, through December 15 at 13:48:09 UTC. Recheck the actual limit before handoff.
 
 **December 14, 13:00 UTC. Preserve the [neighboring pad trials](qualification/NEIGHBORS.md) with the final archive.** All 145 order codes are covered. Sampled placements on U2401, U2402 and the six isolated converters can reach two printed nets. The 20 µm trial is a sensitivity comparison. It does not establish process capability. Complete the six-phase comparison, local reset sense and pulse checks. Retain the manufacturing hold.

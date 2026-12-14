@@ -9,6 +9,10 @@
 
 The [checkpoint builder](checkpoint.py) verifies the same PCB and ZIP across both reports. It regenerates the per-part checks and requires a successful independent comparison of the extracted artwork. Other studies can fail with a recorded outcome. Missing files and stale results stop the bundle. It extracts the new ZIP into a temporary directory, verifies every checksum and compares the full file tree to the checked inputs.
 
+## Separate logic timing from board readiness
+
+The outer guide links all ten [review gates](../../../VERIFICATION.md#acceptance-matrix-for-the-next-run-and-later-qualification) to evidence and remaining work. It keeps the [retained timing results](../../../revb/evidence/sensor-routes.json) in `logic/seed-2.json`. Six of seven placements of test logic met the checks. The high-power correction trial had only seven calibrated wire segments. The check needs ten. None of these fixtures verifies the board's complete controller, sensor and network timing.
+
 ## Check the sealed files without rebuilding
 
 **Use the handover hashes before interpreting a result.** Run the [standalone reader](read_sealed.py) from `board/rev-b`. Set `BUNDLE` to the outer ZIP, `ZIP` to the separate manufacturing file and `EXPECTED` to the full outer SHA-256 in the [handover](../HANDOVER.md). The reader uses only the Python standard library.
