@@ -90,7 +90,29 @@ class Material(unittest.TestCase):
             self.assertAlmostEqual(sum(w for p,w in parts.items() if '.Q' in p),60.)
             self.assertAlmostEqual(sum(parts.values()),60.+(3.+4*active)*amp*amp*.0005)
         loads,sensor=auxiliary()
-        self.assertAlmostEqual(sum(loads.values())+sensor,15.9982838045,places=8)
+        # Reconcile against the previous hand check rather than copying
+        # the solver's new total. 48 V input, six active phase legs. The
+        # 3.9k charging paths draw for half a cycle. Only the upper ones
+        # use the converter at 30% efficiency. DRV15 runs at 88%.
+        v15=15.388376753507014
+        upper=.5*15.275**2/3900.
+        lower=.5*v15**2/3900.
+        for leg in ('AU','AV','AW','BU','BV','BW'):
+            self.assertAlmostEqual(loads[leg+'.AUXH'],upper,places=10)
+            self.assertAlmostEqual(loads[leg+'.AUXL'],lower,places=10)
+        charge=6*(upper/.30+lower)/.88
+        # New 5 V sequencer, its divider, and the enable network.
+        v5=5.003921568627451
+        start=v5*(6.e-6+v5/13830.+v5/30000.)/(.91*.88)
+        self.assertAlmostEqual(sensor,4*.075*v5,places=10)
+        # 3V3 drives 396.112 mA of fixed loads, the zero/threshold
+        # dividers, six 25 °C thermistors, and now the 66.4k divider.
+        old=3.288
+        new=.5*(1.+56.2/10.2)
+        g=1/600+1/40700+6/20000+1/109760+1/103320
+        logic=((new-old)*.396112+(new**2-old**2)*g+new**2/66400.)/(.90*.91*.88)
+        expected=15.9982838045+charge+start+logic
+        self.assertAlmostEqual(sum(loads.values())+sensor,expected,places=8)
 
 
 if __name__=='__main__':
