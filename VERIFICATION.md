@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**A missing source can leave an energized drive.** Repeat [powered braking in simulation](docs/rev-c/REJECTION.md) and [passive charging](docs/rev-c/ISLAND.md) after changes to peak current, motor, gearing, speed, local energy storage, brake or turn-off. Check disconnection, trapped line energy, actual current, overspeed and lost clock separately.
+
 **SAF3 remains open.** Compare [rest, motion and broken connections](docs/rev-c/SUPPORT.md) independently. Require physical evidence of support, timing, residual movement and structural loads in both directions before crediting a mechanism. Require a separate test for a moving interruption.
 
 **Revision C evidence.** Run `python3 -B -m revc.check` for the [integrated tests](revc/README.md). The [motion report](docs/rev-c/CLOSED.md) ties observed faults to the FPGA and discrete circuitry. The [second solver](docs/rev-c/PARTNER.md) checks the motor equations with live feedback. A reproduced fault is an unresolved engineering finding. The [C handover](revc/HANDOVER.md) lists the next decisions. Nothing here closes a physical gate.

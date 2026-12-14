@@ -7,7 +7,8 @@ from . import circuit,analog
 
 CXX=('g++','-O2','-std=c++17','-Wall','-Wextra','-Werror')
 PERMIT=('plant/permission.hpp','plant/permission.inc')
-SUITES={'bridge': ('test/bridge.cpp','plant/bridge.hpp','plant/sites.hpp',*PERMIT),
+SUITES={'supply': ('test/supply.cpp','plant/supply.hpp'),
+        'bridge': ('test/bridge.cpp','plant/bridge.hpp','plant/sites.hpp',*PERMIT),
         'charge': ('test/charge.cpp','plant/motor.hpp','plant/charge.hpp'),
         'motor': ('test/motor.cpp','plant/motor.hpp','plant/charge.hpp'),
         'permission': ('test/permission.cpp',*PERMIT,'circuit.py','evidence/permission.json')}

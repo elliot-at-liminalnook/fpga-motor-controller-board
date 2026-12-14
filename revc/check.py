@@ -11,7 +11,7 @@ from .held import HERE,ROOT,need
 COMMANDS=[
     'unittest discover -s revc/test','revc.commercial','revc.actuator','revc.catalog_motor','revc.junction',
     'revc.harness','revc.dispatch','revc.grants','revc.support','revc.fall',
-    'revc.island','revc.coast','revc.coast_spice',
+    'revc.island','revc.coast','revc.coast_spice','revc.native supply','revc.reject',
     'revc.formal_run allowances','revc.formal_run lane',
     'revc.build acquisition','revc.native permission','revc.model',
     'revc.native motor','revc.native charge','revc.native bridge',

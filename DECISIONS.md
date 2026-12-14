@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C5 · engineering, December 14.** Keep an independent local energy response on every disconnected branch. Compare a hardware veto with sufficient storage, a monitored local resistor, and shared handling of normal braking. [Active disconnection](docs/rev-c/REJECTION.md) can leave the drive energized by its motors. [External rotation](docs/rev-c/ISLAND.md) can charge it even after all switches turn off. Require independent supply permission and monitor the energy path itself. No thermal or voltage allowance is selected.
+
 **D-C4 · engineering, December 14.** Distinguish [stationary mechanical support](docs/rev-c/SUPPORT.md) from arresting a moving joint. Require the support path to survive the failure it addresses. Count a separate load path, monitoring, release power and mass. The one-degree comparison remains a study input. Select the actual moving limit from the robot geometry, load envelope and measured stopping behavior. No brake is selected.
 
 **D-C3 · engineering comparison, December 14.** Carry forward [short motor wires](docs/rev-c/WIRING.md), both individual and shared feeds and [confirmed current handoffs](docs/rev-c/RESERVATIONS.md). Compare the [purchased alternative at zero speed](docs/rev-c/JUNCTION.md) and under load. Test a 12 to 1 reduction alongside the original heavy-joint example without changing the owner's 30 and 60 A drive goals. [Actual motor limits](docs/rev-c/ACTUATOR.md) and real robot wiring can reverse these preferences. Keep them provisional.

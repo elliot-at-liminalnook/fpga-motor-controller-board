@@ -1,0 +1,25 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "energy_error_J": 2.98372e-13,
+    "interruption_J": 3.25e-05,
+    "ring_error_V": [
+      0.0132979,
+      0.0033251,
+      0.000831335
+    ],
+    "sink_J": 0.0625028
+  },
+  "sources": {
+    "revc/plant/supply.hpp": "0fd774e1494b4fc56a2baf8b45e97a960c79a78059a19f6bebd186ea47f354e8",
+    "revc/test/supply.cpp": "85578862acd8b7b90df68e15fb02c2ce0d6f419474ba2d43bbee1344cacd038b"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

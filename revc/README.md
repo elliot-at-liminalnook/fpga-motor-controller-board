@@ -84,3 +84,7 @@ Run `python3 -B -m revc.support` then `python3 -B -m revc.fall` for the [mechani
 ## Check a disconnected drive
 
 Run `python3 -B -m revc.island`, `python3 -B -m revc.coast` and `python3 -B -m revc.coast_spice` in order for [passive charging after the switches turn off](../docs/rev-c/ISLAND.md). The last command uses the system ngspice, verified Xyce source and signed serial runtime from the offline cache. Missing tools, incomplete runs, changed software and changed results fail the check. The application limits remain open.
+
+## Open the feed while both motors are braking
+
+Run `python3 -B -m revc.native supply` for a charge, energy and convergence check. Then run `python3 -B -m revc.reject` for the [58 active disconnection cases](../docs/rev-c/REJECTION.md). They execute the held logic within the C harness. The proposed rail, contact, delay and monitor are separate models. A voltage threshold alone misses some supply losses.

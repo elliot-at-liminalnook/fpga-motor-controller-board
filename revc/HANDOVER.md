@@ -10,6 +10,8 @@ The [brake model](../docs/rev-c/SUPPORT.md) separates stationary holding from ca
 
 The [isolated-rail check](../docs/rev-c/ISLAND.md) includes independent ngspice and Xyce comparisons. A fixed 48 rad/s test can charge an eight-cell branch above 60 V with all gates disabled. Keep fast local voltage protection, a physically supported external speed range or a qualified local energy path. Recheck transistor voltage separately.
 
+The [active disconnection tests](../docs/rev-c/REJECTION.md) run executed motor control, the voltage veto and a time-varying supply. A stuck brake switch or a missing pilot signal can leave the controller powered. A stopped clock produces a 51 A winding peak in one test. Check all relative times and shorter independent detection. The 0.5 ms average current near zero needs full-rotation follow-up.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
