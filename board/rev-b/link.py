@@ -73,7 +73,7 @@ def dump(b,second):
     fet(b,'CLAMP',sw,sw,P)
     b.r('GS','10K',gate,G)
     b.r('RG','39R',out,gate,'1206',custom=('Panasonic','ERJ-P08F39R0V','ERJP p2. Pulse train pending'))
-    b.ic('DRV','2EDN8534FXTMA1',SO8,'2EDN8534F 1.0 p5 table 3, pp15-16. Direct, 8 V lockout',
+    b.ic('DRV','2EDN8534FXTMA1','bh:Infineon_PG-DSO-8','2EDN8534F 1.0 pp5,15-16,26,28-29. Direct, 8 V lockout',
          'ENAi INAi GNDp INBi OUTBo VDDp OUTAo ENBi',[S,call,G,G,None,S,out,G],maker='Infineon')
     b.bypass('DRV',S)
     b.cap('CR','2u2',S,G)

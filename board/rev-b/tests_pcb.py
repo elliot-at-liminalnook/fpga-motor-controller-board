@@ -173,8 +173,20 @@ class Placement(unittest.TestCase):
             b.placed[c.key(tag)].SetPosition(pt(x,y))
         r=drc(b.output(OUT/'proof-placement'),show=0)
         findings={v['type'] for v in r['violations']}
-        self.assertTrue({'courtyards_overlap','silk_overlap','silk_over_copper',
+        # The new cathode mark avoids the former silk conflict. Exercise
+        # that rule on an explicit pair below, independently of this seed.
+        self.assertTrue({'courtyards_overlap','silk_over_copper',
                          'shorting_items','clearance','solder_mask_bridge'}<=findings)
+
+    def test_cathode_mark_clearance(self):
+        for separation,conflict in [(1.77,True),(2.45,False)]:
+            b=Layout(W_LEG,H_LEG)
+            b.land('D1','BAT54H','RevBH:Nexperia_BAT54H',30,30,0)
+            b.land('D2','BAT54H','RevBH:Nexperia_BAT54H',27.2,30-separation,180)
+            r=drc(b.output(OUT/'proof-cathode'),show=0)
+            self.assertEqual(any(v['type']=='silk_overlap' for v in r['violations']),conflict)
+            if not conflict:
+                self.assertFalse(r['violations'])
 
     def test_placement(self):
         b=Layout(W_LEG,H_LEG)

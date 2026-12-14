@@ -165,7 +165,12 @@ class Block:
             mk,pn,note = 'Yageo',f'RT{size}BRD07{value}L','RT 0.1%'
         else:
             mk,pn,note = 'Yageo',f'RC{size}FR-07{value}L','RC 1%'
-        return self.add(tag,'R',value,mk,pn,f'Resistor_SMD:R_{size}_{METRIC[size]}Metric',
+        land=f'Resistor_SMD:R_{size}_{METRIC[size]}Metric'
+        if mk=='Panasonic' and pn.startswith('ERJ-P08'):
+            if size!='1206':
+                raise ValueError('ERJ-P08 requires a 1206 case')
+            land='bh:Panasonic_ERJP08'+('_manual' if dnp else '')
+        return self.add(tag,'R',value,mk,pn,land,
                         (note if custom else 'Yageo part sheet p1. '+note),'1a 2a',[a,b],dnp)
 
     def cap(self,tag,spec,a,b,dnp=False):

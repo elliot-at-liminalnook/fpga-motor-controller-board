@@ -332,7 +332,7 @@
 (symbol (lib_id "RevBH:R") (at 355.600 106.680 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp yes) (uuid "ad212031-7f72-55a9-a2c4-cb7b227ab682")
 (property "Reference" "R2304" (at 355.600 102.870 0) (effects (font (size 1.27 1.27))))
 (property "Value" "120R" (at 355.600 110.490 0) (effects (font (size 1.12 1.12))))
-(property "Footprint" "Resistor_SMD:R_1206_3216Metric" (at 355.600 106.680 0) (effects (font (size 1.27 1.27)) (hide yes)))
+(property "Footprint" "RevBH:Panasonic_ERJP08_manual" (at 355.600 106.680 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Datasheet" "" (at 355.600 106.680 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Function" "CAN.END" (at 355.600 106.680 0) (effects (font (size 1.27 1.27)) (hide yes)))
 (property "Manufacturer" "Panasonic" (at 355.600 106.680 0) (effects (font (size 1.27 1.27)) (hide yes)))

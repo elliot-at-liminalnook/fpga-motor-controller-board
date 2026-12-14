@@ -44,7 +44,7 @@ SOT6 = 'channel:TI_DBV0006A_SOT-23-6'
 PW8 = 'channel:TI_PW0008A_TSSOP-8_4.4x3mm_P0.65mm'
 PW14 = 'channel:TI_PW0014A_TSSOP-14_4.4x5mm_P0.65mm'
 PW16 = 'channel:TI_PW0016A_TSSOP-16_4.4x5mm_P0.65mm'
-DC = 'Diode_SMD:D_SOD-123F'
+DC = 'bh:Nexperia_BAT54H'
 SHUNT = 'channel:Shunt_Bourns_CSS2H-2512_Kelvin'
 
 
@@ -83,12 +83,12 @@ def diode(b,tag,k,a,fast=False):
         return b.add(tag,'D','BAV21WS','Vishay','BAV21WS-E3-08','bh:D_SOD-323_Vishay',
                      'Vishay 86453 pp1,4 SOD-323 bar at pin 1','Ka Aa',[k,a])
     return b.add(tag,'D','BAT54H','Nexperia','BAT54H,115',DC,
-                 'BAT54H p1 table 2, SOD123F bar at pin 1','Ka Aa',[k,a])
+                 'Nexperia BAT54H v4 pp1,4-5. SOD123F bar at pin 1. Check local mask and paste','Ka Aa',[k,a])
 
 
 def zener(b,tag,k,a):
-    return b.add(tag,'D','12V','onsemi','BZX84C12LT1G','Package_TO_SOT_SMD:SOT-23',
-                 'BZX84C series pp2-3 SOT23','Aa NCx Ka',[a,None,k])
+    return b.add(tag,'D','12V','onsemi','BZX84C12LT1G','bh:onsemi_CASE318',
+                 'BZX84C series rev 24 pp1,3,9. CASE 318 AV. Pin 2 open','Aa NCx Ka',[a,None,k])
 
 
 def quad(b,tag,part,units):

@@ -18,7 +18,7 @@ def inputs():
     docs={p[-1].split(':')[0] for p in (*TWO_PADS.values(),*TWO_ROWS.values())}
     docs.update(('ads7038','revb/kemet-c1010','revb/dp83825i','revb/IPT067N20NM6-cn','revb/HSOF8-1','vishay_v10p10',
                  'jst_gh','hirose_df40','revb/sit1602B','sipeed_tang_primer_25k/som_52300_dimension',
-                 'onsemi_bzx84c','revb/W7499010121A-drawing','lm5164'))
+                 'onsemi_bzx84c','revb/nex-bat54h','revb/W7499010121A-drawing','lm5164'))
     return [HERE/'drawings.py',HERE/'orientation_run.py',SIPEED,*[CACHE/(n+'.pdf') for n in sorted(docs)],
             *sorted((PCB.parent/'RevBH.pretty').glob('*.kicad_mod'))]
 

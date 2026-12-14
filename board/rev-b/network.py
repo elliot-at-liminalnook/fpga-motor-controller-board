@@ -59,8 +59,8 @@ def ethernet(b):
     b.r('XEN','4K7',V,'XT_EN')
     b.r('XT','22R','XT_OUT','XT25')
     b.bypass('XT')
-    b.add('BEAD','FB','220R at 100MHz','Murata','BLM21PG221SN1D','Resistor_SMD:R_0805_2012Metric',
-          'SNLS638C fig 8-4. Ferrite ordering and impedance selection provisional','1a 2a',[V,av])
+    b.add('BEAD','FB','220R at 100MHz','Murata','BLM21PG221SN1D','bh:Murata_BLM21PG',
+          'JENF243A-0005Y-01 pp1,3,7. SNLS638C fig 8-4. Check effective impedance','1a 2a',[V,av])
     b.power(av,'3V3 via Ethernet ferrite')
     for prefix,net in [('ANA',av),('IO',V)]:
         for i,cap in enumerate(['10n','100n','1u','10u']):

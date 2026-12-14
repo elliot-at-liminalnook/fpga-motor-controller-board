@@ -59,6 +59,13 @@ class Drawings(unittest.TestCase):
         self.assertEqual(req['pads']['1'],(-1.475,-.9,.45,.2))
         self.assertGreater(req['paste'][0][2],1.53)
 
+    def test_brake_driver_uses_its_own_rows(self):
+        # Figure 25, 2EDN8534F, instead of the narrower TI lead.
+        pads=pattern('Infineon_PG-DSO-8')['pads']
+        self.assertEqual(pads['1'],(-2.765,-1.905,1.47,.65))
+        self.assertEqual(pads['8'],(2.765,-1.905,1.47,.65))
+        self.assertNotEqual(pads['1'],pattern('TI_D0008A')['pads']['1'])
+
     def test_half_turn_and_translation(self):
         data={(k,str(i+1)):((i//2-14.5)*.4,base+(-1,1)[i%2]*1.54)
               for k,base in [('J1',6.985),('J2',-6.985)] for i in range(60)}

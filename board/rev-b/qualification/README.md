@@ -15,7 +15,7 @@ For PCB `2b3b2ac82c0eac128a84165e3b2f706b2111746111d6acc449b69e7609072247` the s
 
 ## The routed board and assembly records agree
 
-PCB `8cd909eb5f3f70a49ae0ca0cb769965c49bf2984f35f1e670bc4be1efccf9e63` retains the counts above. The live design check matched 4,031 pin assignments including 154 intentional opens. The physical pad count is 4,032 because the Ethernet jack has two shield clips. It compared both assembly options, coordinates, orientation, footprint name, value, full code and each pin to a fresh KiCad export. This checks internal consistency. Independent manufacturer evidence and the final archive comparison are separate steps.
+PCB `4ca3c3f6b28bb91c97c6170f37ae5b1c499453287308816ce4159b156326011c` retains the counts above. The live design check matched 4,031 pin assignments including 154 intentional opens. The physical pad count is 4,032 because the Ethernet jack has two shield clips. It compared both assembly options, coordinates, orientation, footprint name, value, full code and each pin to a fresh KiCad export. This checks internal consistency. Independent manufacturer evidence and the final archive comparison are separate steps.
 
 Run these commands from `board/rev-b` with freshly generated schematic, board and electrical reports. Keep the local PDF cache described in [the parts register](../passives.md) and [the solder-pad notes](LANDS.md). All measurements use millimeters except where labeled.
 

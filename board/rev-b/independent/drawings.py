@@ -6,6 +6,7 @@ the target mounting view for each part, with +Y down and before rotation.
 
 # Perimeter count, pitch, row spacing, lead length and width, PDF and page.
 TWO_ROWS={
+    'Infineon_PG-DSO-8':(8,1.27,5.53,1.47,.65,'revb/2edn8534f-en:29'),
     'D0008A':(8,1.27,5.4,1.55,.6,'lm2903b:44'),
     'DBV0006A':(6,.95,2.6,1.1,.6,'revb/tps3808:37'),
     'DBZ0003A':(3,.95,2.1,1.3,.6,'revb/tlv760:22'),
@@ -30,12 +31,14 @@ TWO_PADS={
     'KEMET_C_1210_FO':(4.40,1.56,2.91,'revb/kemet-c1012:13'),
     'KEMET_C_0805_FO':(3.02,.54,1.56,'revb/kemet-c1012:13'),
     'KEMET_C_1206_B':(4.15,1.85,1.80,'revb/kemet-c1003:12 + revb/kemet-c1010:9'),
+    'Panasonic_ERJP08':(4.40,2.00,1.60,'revb/pan-res:84'),
+    'Murata_BLM21PG':(3.20,1.20,1.00,'revb/murata-BLM21PG221:7'),
     'D_SOD-323_Vishay':(3.2,1.6,.6,'revb/bav21ws-auto:1,4'),
     'SRP1265A':(14.2,8.,5.,'srp1265a:1'),
     'L_Bourns_SRR1208':(14.,6.,7.,'bourns_srr1208:1'),
     'L_Bourns_SRP4020TA':(5.2,2.2,2.4,'srp4020ta:1'),
     'L_Bourns_SRP7028A':(8.4,2.5,3.5,'srp7028a:2'),
-    'TFT_WEL1206':(4.8,1.2,1.84,'revb-parts/tft-wel:6'),
+    'TFT_WEL1206':(4.8,1.2,1.84,'revb/d1wel:6'),
     'TDK_B40910':(12.7,3.9,4.7,'tdk_b40910:5,9'),
     'Shunt_Bourns':(7.,3.4,3.4,'bourns_css2h-2512:2'),
 }
@@ -43,6 +46,8 @@ TWO_PADS={
 # A solder opening is described by x, y, width, height, shape.
 def pattern(name):
     code=name.split('_')[1] if name.startswith('TI_') else name.split('_')[0]
+    if name=='Infineon_PG-DSO-8':
+        code=name
     if name.startswith('Texas_HSOP'):
         code='DDA0008B'
     if name.startswith('Texas_RMQ'):
@@ -157,13 +162,18 @@ def pattern(name):
         reference='sipeed_tang_primer_25k/som_52300_dimension:1'
         orientation='hole'
         drill.append(('',0,0,1.70))
-    elif name.startswith('SOT-23'):
-        reference='onsemi_bzx84c:1,2'
-        notes.append('Pin order and pin 1 only. KiCad generic lands.')
-    elif name.startswith('D_SOD-123F'):
-        reference='Nexperia BAT54H p1 (online)'
+    elif name=='onsemi_CASE318':
+        reference='onsemi_bzx84c:1,3,9'
+        for n,x,y in [(1,-1,-.95),(2,-1,.95),(3,1,0)]:
+            add(n,x*(2.9-.95)/2,y,.95,.56)
+    elif name=='Nexperia_BAT54H':
+        reference='revb/nex-bat54h:4,5'
         orientation='row'
-        notes.append('Check the band at 1. No solder area comparison.')
+        for n,direction in [(1,-1),(2,1)]:
+            x=direction*(4.+1.6)/4
+            add(n,x,0,(4.-1.6)/2,1.2)
+            extra(paste,x,0,1.1,1.1)
+        notes.append('Band at 1. Local mask and paste centering need process review.')
     elif any(name.startswith(k) for k in TWO_PADS):
         key=next(k for k in TWO_PADS if name.startswith(k))
         total,gap,h,reference=TWO_PADS[key]

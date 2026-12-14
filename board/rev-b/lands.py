@@ -32,7 +32,7 @@ def so(name,n,pitch,row,w,h,bx,by,note):
     cx,cy = round(row/2+w/2+.30,2),round(by/2+.33,2)
     out = start(name,note,cx,cy,bx/2,by/2)
     out.append(mark(-row/2,-cy+.06))
-    land=smt if name=='TI_DWV0008A' else rounded
+    land=smt if name in ('TI_DWV0008A','Infineon_PG-DSO-8') else rounded
     for i in range(n//2):
         y = (i-(n/2-1)/2)*pitch
         out.extend([land(i+1,-row/2,y,w,h),land(n-i,row/2,y,w,h)])
@@ -166,12 +166,36 @@ def kemet_1206():
     return a+[smt(1,-1.50,0.,1.15,1.80),smt(2,1.50,0.,1.15,1.80)]
 
 
+def panasonic(manual):
+    """ERJ-P08. Fixed resistors catalog p82. The base stencil omits R2304."""
+    name='Panasonic_ERJP08'+('_manual' if manual else '')
+    lay='"F.Cu" "F.Mask"' if manual else '"F.Cu" "F.Mask" "F.Paste"'
+    note='ERJP 1206, 2.00 gap, 4.40 outside, 1.60 wide'+('. Optional, no paste' if manual else '')
+    body=start(name,note,2.45,1.07,1.6,.8)
+    return body+[rounded(n,x,0,1.2,1.60,lay) for n,x in ((1,-1.60),(2,1.60))]
+
+
 def custom_lands():
+    # Nexperia SOD123F reflow drawing, p5. Copper extends beyond
+    # the paste. Maintain the original centers. No via in these pads.
+    neg=start('Nexperia_BAT54H','BAT54H p5 fig 5. 1.20 mm copper, 1.10 mm paste. Pin 1 band',
+              2.25,1.10,1.3,.80)
+    for n,x in [(1,-1.4),(2,1.4)]:
+        neg.extend([smt(n,x,0,1.2,1.2,'"F.Cu" "F.Mask"'),smt('',x,0,1.1,1.1,'"F.Paste"')])
+    neg+=['  (fp_line (start -0.84 -0.80) (end -0.84 0.80) (stroke (width 0.19) (type solid)) (layer "F.Fab"))',
+          '  (fp_line (start -1.95 -0.90) (end -0.83 -0.90) (stroke (width 0.16) (type solid)) (layer "F.SilkS"))']
+    z=start('onsemi_CASE318','BZX84C12LT1G rev 24 CASE 318 AV p9. Pin 1 anode, pin 3 cathode',
+            1.71,1.79,.65,1.45)
+    z.extend([smt(1,-.975,-.95,.95,.56),smt(2,-.975,.95,.95,.56),smt(3,.975,0,.95,.56),
+              mark(-1.35,-1.61)])
+    bead=start('Murata_BLM21PG','JENF243A-0005Y-01 p7. 1.20 mm gap, 3.20 mm outside. 35 um copper',
+               1.85,1.,1.,.625)
+    bead.extend([smt(1,-1.1,0,1.,1.),smt(2,1.1,0,1.,1.)])
     fast=start('D_SOD-323_Vishay','Vishay 86453 p4. Cathode bar at pin 1',1.85,.93,.975,.675)
     fast+=[smt(1,-1.20,0,.8,.6),smt(2,1.20,0,.8,.6),
            '  (fp_line (start -0.72 -0.65) (end -0.72 0.65) (stroke (width 0.19) (type solid)) (layer "F.Fab"))',
            '  (fp_line (start -1.56 -0.69) (end -0.73 -0.69) (stroke (width 0.18) (type solid)) (layer "F.SilkS"))']
-    wel=start('TFT_WEL1206','TFT-DMS-530-1 WEL short side p6 recommended pads',2.65,1.2,1.65,.85)
+    wel=start('TFT_WEL1206','TFT-DMS-614-2 D1WEL short side p6 recommended pads',2.65,1.2,1.65,.85)
     wel+=[smt(1,-1.50,0,1.8,1.84),smt(2,1.50,0,1.8,1.84)]
     hole=start('Primer_1.7','Sipeed Primer 25K SOM baseboard clearance hole',1.45,1.45,1.1,1.1,'through_hole')
     hole+=['  (pad "" np_thru_hole circle (at 0 0) (size 1.7 1.7) (drill 1.7) (layers "*.Cu" "*.Mask"))']
@@ -189,8 +213,9 @@ def custom_lands():
                 tv.append(rounded('',x,0,.565,.36,'"F.Paste"'))
             else:
                 tv.append(rounded(num,x,(i-2)*.50,.565,.20))
-    return [gh(n) for n in (4,6,8,12)]+[hsof(), dda(), rmq(), jack(), fast, wel, l, d, tv, hole,
-            kemet_fo('0805'),kemet_fo('1210'),kemet_1206(),
+    return [gh(n) for n in (4,6,8,12)]+[hsof(), dda(), rmq(), jack(), fast, neg, z, bead, wel, l, d, tv, hole,
+            panasonic(False),panasonic(True),kemet_fo('0805'),kemet_fo('1210'),kemet_1206(),
+            so('Infineon_PG-DSO-8',8,1.27,5.53,1.47,.65,3.94,4.93,'2EDN8534F revision 1.0 p29 figure 25'),
             so('TI_PW0020A',20,.65,5.8,1.5,.45,4.4,6.5,'TI SN74LVC244A PW0020A example board layout'),
             so('TI_DWN0036A',36,.65,9.95,1.85,.45,7.50,12.83,'TI SLUSF10B DWN0036A example board layout p54, mm'),
             so('TI_DWV0008A',8,1.27,10.9,1.80,.60,7.50,5.85,'TI AMC1306M05 and AMC23C12 DWV0008A example board layout')]

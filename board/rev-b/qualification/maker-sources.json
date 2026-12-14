@@ -1,0 +1,218 @@
+{
+ "bourns_css2h-2512": {
+  "path": "docs/datasheets/bourns_css2h-2512.pdf",
+  "url": "https://www.bourns.com/docs/product-datasheets/css2h-2512.pdf",
+  "revision": "Rev 01/26",
+  "pages": "1–3 order key, R-L500, terminals and derating",
+  "provenance": "Manufacturer",
+  "sha256": "7e32b223f4b0f086d9e08cd5a4fb42e9935cf119db3dd9cf3ea7969bdd643909"
+ },
+ "bourns_srr1208": {
+  "path": "docs/datasheets/bourns_srr1208.pdf",
+  "url": "https://www.bourns.com/docs/product-datasheets/srr1208.pdf",
+  "revision": "Rev 01/17",
+  "pages": "1 electrical table and layout, 2 temperature",
+  "provenance": "Manufacturer",
+  "sha256": "2a20c9991e5698447326cab7689eeee0b6bbf37bc9d23d79f16ad7c784bbaf1f"
+ },
+ "srp1265a": {
+  "path": "docs/datasheets/srp1265a.pdf",
+  "url": "https://www.bourns.com/docs/product-datasheets/srp1265a.pdf",
+  "revision": "Rev 06/24",
+  "pages": "1 electrical table and layout, 3 bias",
+  "provenance": "Manufacturer",
+  "sha256": "30b470999b737a6350ce5b09a917a5f12090c2e0895a78ddc15285e3d44ec649"
+ },
+ "srp4020ta": {
+  "path": "docs/datasheets/srp4020ta.pdf",
+  "url": "https://www.bourns.com/docs/product-datasheets/srp4020ta.pdf",
+  "revision": "Rev 07/20",
+  "pages": "1 electrical table and layout, 2 bias",
+  "provenance": "Manufacturer",
+  "sha256": "601b2bd60f01531d3dd98df00eab15635fa971ebc03cf7ae4ccb5679faf03485"
+ },
+ "srp7028a": {
+  "path": "docs/datasheets/srp7028a.pdf",
+  "url": "https://www.bourns.com/docs/product-datasheets/srp7028a.pdf",
+  "revision": "Rev 11/26",
+  "pages": "1 electrical table, 2 layout, 3 bias",
+  "provenance": "Manufacturer",
+  "sha256": "64bc2dfa9faf2adec7f733efd1447dc2fd364ec4562af3f4da925ce954f9226f"
+ },
+ "hirose_df40": {
+  "path": "docs/datasheets/hirose_df40.pdf",
+  "url": "https://www.hirose.com/en/product/series/DF40",
+  "revision": "DF40 series Jan 2025",
+  "pages": "4–6 specifications and packaging, 8 DF40C 60DS receptacle, 16 tape",
+  "provenance": "Manufacturer",
+  "sha256": "07c0175a0133f222ef252702c53f04b91e3035957ce0c7b39d540e4941c6207a"
+ },
+ "jst_gh": {
+  "path": "docs/datasheets/jst_gh.pdf",
+  "url": "https://www.jst-mfg.com/product/pdf/eng/eGH.pdf",
+  "revision": "GH catalog, PDF dated 2026-04-10, no printed revision",
+  "pages": "1 limits, 2–3 top-entry board pattern and order codes",
+  "provenance": "Manufacturer",
+  "sha256": "b1dcb317b6b9a4fbbedd2dbf42c64c95306a252d23de8933b85fcf161240b722"
+ },
+ "onsemi_bzx84c": {
+  "path": "docs/datasheets/onsemi_bzx84c.pdf",
+  "url": "https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf",
+  "revision": "BZX84C2V4LT1/D rev 24 Nov 2026",
+  "pages": "1–3 ratings, cathode and C12 limits, 9 case 318AV",
+  "provenance": "Manufacturer",
+  "sha256": "4149918755a4369cc5603b077ca8819ad6b37235a343ce4a95be7f78459a1fe2"
+ },
+ "panasonic_erjp": {
+  "path": "docs/datasheets/panasonic_erjp.pdf",
+  "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf",
+  "revision": "ERJ-P 2026-03-28",
+  "pages": "1–2 model, dimensions and rating, 3–6 overload and pulse curves",
+  "provenance": "Manufacturer",
+  "sha256": "ae9046912bbabace1851da64039cd4d426063ac0a4a9827eae52ae5fa04903ec"
+ },
+ "tdk_b40910": {
+  "path": "docs/datasheets/tdk_b40910.pdf",
+  "url": "https://datasheet.octopart.com/B40910A5337M000-EPCOS-datasheet-184990867.pdf",
+  "revision": "TDK B40910 Jan 2025",
+  "pages": "2–5 ratings, vibration package and polarity, 9 A0107 row, ripple corrections",
+  "provenance": "TDK drawing, distributor archive. Compare with the newer TDK edition.",
+  "sha256": "8823bcdeaf30bc9437b85aa94916347ce8de74d6332075a94296057146174e3c"
+ },
+ "tdk_ntc_smd_0603_standard": {
+  "path": "docs/datasheets/tdk_ntc_smd_0603_standard.pdf",
+  "url": "https://www.tdk-electronics.tdk.com/inf/50/db/ntc/NTC_SMD_Standard_series_0603.pdf",
+  "revision": "0603 NTC Oct 2018, reissued June 2022",
+  "pages": "2–3 2103 and 8509, 18 mounting. Withdrawal note on p1 concerns a different code",
+  "provenance": "Manufacturer",
+  "sha256": "0dc6d39e03655b490175a82ce968ab5ef3404a97a84f4c5248eaf04a17edf265"
+ },
+ "vishay_v10p10": {
+  "path": "docs/datasheets/vishay_v10p10.pdf",
+  "url": "https://www.vishay.com/docs/89006/v10p10.pdf",
+  "revision": "89006 2021-01-07",
+  "pages": "1–2 pinout, limits and 86A, 3 curves, 4 TO-277",
+  "provenance": "Manufacturer",
+  "sha256": "a373079249334747de8d3875cb462f4fec43eef91f0d27de223b0170f312cf12"
+ },
+ "HSOF8-1": {
+  "path": "docs/datasheets/revb/HSOF8-1.pdf",
+  "url": "https://www.infineon.cn/assets/row/public/packages/202/footprint_download/infineon-pg-hsof-8-1-fpd-pdf-footprint-en.pdf",
+  "revision": "PG-HSOF-8-1, undated",
+  "pages": "1 mask and stencil drawings",
+  "provenance": "Manufacturer",
+  "sha256": "4d94749eaaa3b263ffbae79122f1057694255b9e3ac77ba7acd9571384f3e74e"
+ },
+ "W7499010121A-drawing": {
+  "path": "docs/datasheets/revb/W7499010121A-drawing.pdf",
+  "url": "https://s3.amazonaws.com/snapeda/datasheet/7499010121A_Wurth_Electronics.pdf",
+  "revision": "Würth 003.001 2024-07-26",
+  "pages": "1–2 drilling, internal magnetics, LED and scale",
+  "provenance": "Würth drawing on SnapEDA. Compare the official drawing and PCN.",
+  "sha256": "c3d3cf5970ebc9220be9a747e9ed9080dce678e53b7c8692cb7fec1129503224"
+ },
+ "bav21ws-auto": {
+  "path": "docs/datasheets/revb/bav21ws-auto.pdf",
+  "url": "https://www.vishay.com/docs/86453/bav19ws_bav20ws_bav21ws.pdf",
+  "revision": "86453 rev 1.1 2025-05-12",
+  "pages": "1–2 order code, polarity and limits, 4 SOD-323",
+  "provenance": "Manufacturer",
+  "sha256": "a5e0bece2af91df8c156035fb4c7e80c873633839b6f36a2d5d2961f407a1350"
+ },
+ "sit1602B": {
+  "path": "docs/datasheets/revb/sit1602B.pdf",
+  "url": "https://www.sitime.com/datasheet/SiT1602",
+  "revision": "SiT1602B rev 1.08 Jan 2023",
+  "pages": "1–2 ratings and pinout, 11 package 22, 13 order key",
+  "provenance": "Manufacturer",
+  "sha256": "09e5fc53343f180726cd24e8451479fa3ef84ed9696effbed80f1d36be595d61"
+ },
+ "25lc256": {
+  "path": "docs/datasheets/25lc256.pdf",
+  "url": "https://ww1.microchip.com/downloads/en/DeviceDoc/25AA256-25LC256-256K-SPI-Bus-Serial-EEPROM-20001822J.pdf",
+  "revision": "DS20001822J July 2021",
+  "pages": "1–3, 6 pinout and timing, 21–23 SN, 32 order code",
+  "provenance": "Manufacturer",
+  "sha256": "04808db290796c8599a471b7e6ea821de27964359d9678d53b2ba700d1e56e09"
+ },
+ "2edn8534f-en": {
+  "path": "docs/datasheets/revb/2edn8534f-en.pdf",
+  "url": "https://www.infineon.cn/assets/row/public/documents/24/49/infineon-2edn8534f-datasheet-en.pdf",
+  "revision": "2EDN8534F rev 1.0 2021-10-29",
+  "pages": "5 table 3, 6–10 electrical, 26 order code, 28–29 PG-DSO-8",
+  "provenance": "Manufacturer",
+  "sha256": "5adb1dc38d25805da7c4a7a1006e06c5211f279c5a43cef7690f96a9fe4e28f8"
+ },
+ "ipt067n20nm6-en": {
+  "path": "docs/datasheets/revb/ipt067n20nm6-en.pdf",
+  "url": "https://www.infineon.cn/assets/row/public/documents/24/49/infineon-ipt067n20nm6-datasheet-en.pdf",
+  "revision": "IPT067N20NM6 rev 2.1 2023-10-10",
+  "pages": "1 terminal diagram, 3–9 tables and curves, 10 figure 1",
+  "provenance": "Manufacturer",
+  "sha256": "bd67b1666fbead877545e39d4a42f07d17b7dd8391e91648dbd47daaf287b818"
+ },
+ "d1wel": {
+  "path": "docs/datasheets/revb/d1wel.pdf",
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6239/D1WEL%20Shortside%20Non-Auto%20TFT-DMS-614-2.pdf",
+  "revision": "TFT-DMS-614-2",
+  "pages": "1–3 resistance, tolerance and temperature, 6 suggested lands",
+  "provenance": "Thin Film Technology drawing via Digi-Key",
+  "sha256": "8c73df3ff1913ce0b71b6a22738b847d3fbff6e2934af842cd88f35764c18e4f"
+ },
+ "murata-BLM21PG221": {
+  "path": "docs/datasheets/revb/murata-BLM21PG221.pdf",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/1addff62e5484bf39ea4690b7cc5dd21.pdf?productCode=C85840",
+  "revision": "Murata JENF243A-0005Y-01",
+  "pages": "1 PG221, 3 dimensions, 7 PG copper at 35 µm",
+  "provenance": "Murata sheet via LCSC. Compare official part record.",
+  "sha256": "651645d072b5710a8594bf47864946d4432144ef3c6437a404b0de3349ef308e"
+ },
+ "nex-bat54h": {
+  "path": "docs/datasheets/revb/nex-bat54h.pdf",
+  "url": "https://datasheet.lcsc.com/datasheet/pdf/5d452729b69b0536541be9ab4ef736d3.pdf?productCode=C426769",
+  "revision": "BAT54H rev 3 2012-07-25",
+  "pages": "1–2 pinout and limits, 4–5 outline and reflow pattern",
+  "provenance": "Nexperia legacy drawing via LCSC. Newer edition and packing record below.",
+  "sha256": "7ecd0e921a2f7871a7c993c75dc422f48e7891efcdd3c1a3fc59b206e7935df8"
+ },
+ "pan-res": {
+  "path": "docs/datasheets/revb/pan-res.pdf",
+  "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/DMM0000COL9.pdf",
+  "revision": "Panasonic chip resistors May 2026, mounting page 2025-12-24",
+  "pages": "PDF 84, printed 82 ERJ-P mounting dimensions",
+  "provenance": "Manufacturer",
+  "sha256": "dc67f1fde8789360afa44dae3cd47e22d30b6e938987dbcf28d49085484a1b9d"
+ },
+ "WE-PCN-20240726": {
+  "path": "docs/datasheets/revb/WE-PCN-20240726.pdf",
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6161/PCN_UtRJ45LAN_20240726.pdf",
+  "revision": "PCN_UtRJ45LAN_20240726",
+  "pages": "1 scope of change",
+  "provenance": "Würth change notice via Digi-Key",
+  "sha256": "40bf4cf59c3f7311c8c977052f1caf0ab057cef229c6d98e6398a0b58d638578"
+ },
+ "som_52300_schematic": {
+  "path": "docs/datasheets/sipeed_tang_primer_25k/som_52300_schematic.pdf",
+  "url": "https://dl.sipeed.com/fileList/TANG/Primer_25K/02_Schematic",
+  "revision": "Tang Primer 25K 52300",
+  "pages": "2, 3 and 5 I/O banks and both connectors",
+  "provenance": "Manufacturer",
+  "sha256": "ec85697c31ace14a59d94cc5fdad39b889d88087a563427379634cacf50578be"
+ },
+ "som_52300_dimension": {
+  "path": "docs/datasheets/sipeed_tang_primer_25k/som_52300_dimension.pdf",
+  "url": "https://dl.sipeed.com/fileList/TANG/Primer_25K/04_Mechanical_drawing",
+  "revision": "Tang Primer 25K 52300",
+  "pages": "1 outline, centers, holes and orientation",
+  "provenance": "Manufacturer",
+  "sha256": "f655786aa0ab58cb8e7158b9fb34933d3d56031c31c0b11c2540dc0f45100ae8"
+ },
+ "footprint": {
+  "path": "docs/datasheets/sipeed_tang_primer_25k/footprint.kicad_pcb",
+  "url": "https://dl.sipeed.com/fileList/TANG/Primer_25K/06_PCB_Lib/KICAD",
+  "revision": "Tang_Primer_25K_Footprint.kicad_pcb, undated",
+  "pages": "Socket pad indices in mounting view",
+  "provenance": "Manufacturer",
+  "sha256": "9c671592607feb27e1c0782feddb83e5608e0c81bbfc4e9958cdeb51a151b6c7"
+ }
+}

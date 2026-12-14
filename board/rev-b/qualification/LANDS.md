@@ -28,3 +28,19 @@ Two other capacitor types need an assembly check. On 37 CC1210KKX7R8BB226 and ni
 ## Rebuild the evidence
 
 Follow the [qualification commands](README.md). The local cache uses `docs/datasheets/revb/kemet-c1012.pdf`, `kemet-c1003.pdf` and `kemet-c1010.pdf` from the linked sources. [The reader](chips.py) verifies SHA-256 against the inspected revisions. It records each original document, URL, hash, page, case, issue and dimensional limits in `chip-sources.json` and every placement in `chip-lands.csv`. Run `independent/run.sh orientation` separately to check the installed geometry and orientation against [the second transcription](../independent/drawings.py).
+
+## Change 54 positions to match five more maker drawings
+
+The board now leaves the optional bus terminator bare. The previous stencil printed two deposits on R2304 even with the part omitted. The revised board has 4,640 paste apertures. Keep its copper pads for the alternative assembly. A fitted R2304 needs a separate process.
+
+| Part and count | Earlier land, mm | Revised land, mm | Source and reason |
+|---|---|---|---|
+| Infineon 2EDN8534F, 2 | 1.55 × 0.60 on rows 5.40 apart | 1.47 × 0.65 on rows 5.53 apart | [PG-DSO-8 drawing, p29](https://www.infineon.cn/assets/row/public/documents/24/49/infineon-2edn8534f-datasheet-en.pdf). Center the leads on the maker's rows. The serial memory keeps its own dimensions. |
+| Nexperia BAT54H, 12 | 1.10 square | 1.20 square with 1.10 square paste | [Reflow drawing, p5](https://assets.nexperia.com/documents/data-sheet/BAT54H.pdf). Keep the band at pad 1. Check mask and print centering. |
+| onsemi BZX84C12LT1G, 12 | 1.475 × 0.60 on rows 1.875 apart | 0.95 × 0.56 on rows 1.95 apart | [Case 318AV, p9](https://www.onsemi.com/pdf/datasheet/bzx84c2v4lt1-d.pdf). Keep the anode at pad 1 and cathode at 3. |
+| Murata BLM21PG221SN1D, 1 | 0.80 inside, 2.85 overall, 1.40 wide | 1.20 inside, 3.20 overall, 1.00 wide | [PG series, p7](https://datasheet.lcsc.com/datasheet/pdf/1addff62e5484bf39ea4690b7cc5dd21.pdf?productCode=C85840). Use the 35 µm copper example. Move FB2401 by 0.30 mm for body clearance. |
+| Panasonic ERJ-P08, 27 | 1.80 inside, 4.05 overall, 1.75 wide | 2.00 inside, 4.40 overall, 1.60 wide | [Mounting ranges, printed p82](https://industrial.panasonic.com/cdbs/www-data/pdf/RDM0000/DMM0000COL9.pdf). The earlier pads fell short of the minimum inner and outer spans. |
+
+I compared PCB digests `da3ea6a0` and `4ca3c3f6`. The larger encoder lands exposed nine spacing errors in the first rebuild. Moving the two 3.3 V vias and rerouting one B encoder line restored clearance. KiCad found zero violations, open connections or schematic differences. The 0.15 mm opening-to-hole test passed. All 41,745 Ethernet samples had a return reference. The drawing and orientation check covered 321 placements including mechanical holes. It deliberately excluded 848 others.
+
+Check the [source register](maker-sources.json) for file hashes, editions and mirror details. These changes match nominal drawings. They do not establish assembly yield. The [fixture tests](../tests_pcb.py) include a separate conflict between two diode polarity marks because the revised mark avoids the historical collision.

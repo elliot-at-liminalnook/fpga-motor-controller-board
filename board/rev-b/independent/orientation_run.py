@@ -137,10 +137,24 @@ def compare(fp,req):
             miss.append('drain diode reversed')
         if field(fp,'MPN')!='BAV21WS-E3-08':
             miss.append('wrong diode variant')
-    if name in ('D_SOD-123F','D_SOD-323_Vishay') and pins(1,2)!=['K','A']:
+    if name in ('Nexperia_BAT54H','D_SOD-323_Vishay') and pins(1,2)!=['K','A']:
         miss.append('cathode band')
-    if name=='SOT-23' and pins(1,3)!=['A','K']:
+    if name=='onsemi_CASE318' and pins(1,3)!=['A','K']:
         miss.append('Zener polarity')
+    if name.startswith('Panasonic_ERJP08'):
+        manual=fp.reference=='R2304'
+        if manual!=name.endswith('_manual') or any(('F.Paste' in p['layers'])==manual for p in pads):
+            miss.append('optional termination paste')
+    if name in ('Nexperia_BAT54H','onsemi_CASE318'):
+        key=field(fp,'Function')
+        leg,side=key[:2],key[-1]
+        source=leg+'_SW' if side=='H' else 'GND'
+        sense=leg+'_DA'+side
+        if name=='Nexperia_BAT54H':
+            if nets(1,2)!=[sense,source] or any('F.Paste' in actual[n]['layers'] for n in ('1','2')):
+                miss.append('clamp polarity or redundant paste')
+        elif nets(1,3)!=[source,sense] or not nets(2)[0].startswith('unconnected-'):
+            miss.append('Zener polarity or NC')
     return dict(errors=miss,local_pads=pads)
 
 
