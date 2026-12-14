@@ -94,8 +94,8 @@ def bridge(c):
     t('.DAMP',['RDC:2','CDC'],.95)
     t('.SNH',['SNH:2','SCH'],1.3)
     t('.SNL',['SNL:2','SCL'],1.3)
-    t(G,['SCL:2',(23.2,39.075)],.68)
-    c.via(G,23.2,39.075)
+    t(G,['SCL:2',(23.04,39.075)],.68)
+    c.via(G,23.04,39.075)
     t('.SW',['SCH:2',(50.425,34.65),(49.65,34.65),(48.75,33.75),(45.4,33.75)],.66)
     # Tie the two source return pins to the source row at its inner edge.
     # The driver reference leaves the other end, away from load current.
@@ -141,7 +141,7 @@ def driver(c,s):
     t(vdd,['DRV:5',(19.55,42.115),(19.64,42.025),'CG'],.57)
     t(vs,['DRV:3',(19.55,44.655),(20.55,43.655),'CG:2'],.50)
     t(vs,['DRV:3',(19.86,44.655),(20.28,45.075),'BLK:2'],.38)
-    tie(vs,19.8,44.53,'DRV:3',.44)
+    tie(vs,19.625,44.53,'DRV:3',.44)
     tie(vs,16.45,38.305,'DRV:8')
     tie(vs,19.4,35.425,'CB:2',.58)
     tie(vdd,20.6,37.06,'CB',.62)

@@ -4,6 +4,8 @@
 
 Use the [plan](../../REV-B-PLAN.md#physical-board-run), [requirements](../../REQUIREMENTS.md), [audit](../../docs/rev-b/AUDIT.md) and [release gates](../../VERIFICATION.md). Measured current, temperature, stopping and isolation claims require real evidence. Do not submit files to any supplier, order, fabricate, program or energize.
 
+**Use the corrected solder check.** On the December 14 board it caught 19 vias that the original distance test missed. [See the before and after clearances](qualification/SOLDER.md). Earlier reports that used the original check cannot establish compliance.
+
 [The footprint comparison](independent/ORIENTATION.md) corrected the Ethernet jack shield spacing, two regulators, Ethernet chip and 16 power transistor stencils. Review the mixed solder-volume demands before assembly.
 
 The [initial switching study](fields/SWITCH-TRIAL.md) found 243 V in one stress case on a 200 V part. The [revised gate network](#all-12-phase-switches-now-have-local-gate-capacitors) adds 12 small capacitors. Keep switching and fault survival on hold until the new design is qualified.

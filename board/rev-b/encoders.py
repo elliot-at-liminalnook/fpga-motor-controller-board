@@ -201,7 +201,9 @@ def adc(c):
         mid=[(213.445,y)] if j=='5' and c.name=='SENSA' else []
         t(net+j,[src+j+':2',*mid,cap+j],.24)
         t(net+j,[cap+j,(x,y+.54),(x+.27,y+.81),'LIM'+j],.18)
-        exit_pin(c,cap+j+':2',x+(2.11 if j=='0' and c.name=='SENSA' else 2.385),y,.24,.48,.21)
+        # Keep the CT0 via outside the exposed land and above AW_TEMP.
+        bend=j=='0' and c.name=='SENSA'
+        exit_pin(c,cap+j+':2',x+(2.325 if bend else 2.385),y-(.22 if bend else 0),.24,.48,.21)
     t('.ADC4',['LIM4:2',(218.85,97.12),(218.97,97),'ADC:3'],.18)
     t('.ADC5',['LIM5:2',(218.92,98.60),(218.92,97.78),(219.20,97.50),'ADC:4'],.18)
     t('.ADC6',['LIM6:2',(218.88,100.64),(218.88,99.47),(220.10,98.25),'ADC:5'],.18)

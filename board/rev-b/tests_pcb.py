@@ -7,6 +7,31 @@ from place_leg import position
 
 
 class Placement(unittest.TestCase):
+    def test_roundrect_via_gap(self):
+        # C104.2 is centered at (84.3,39.075) and spans 1.8 mm in X.
+        # The barrel radius is .15 mm and mask expansion is .025 mm.
+        # Do not measure to the centerline of a rounded rectangle.
+        import solder
+        b=Layout()
+        b.place('AU.SCL',84.3,37.6,-90)
+        b.via('GND',83.2,39.075)
+        v,=solder.check(b.pcb)
+        self.assertEqual(v[1:3],('C104','2'))
+        self.assertAlmostEqual(v[0],.025,delta=.0002)
+        b=Layout()
+        b.place('AU.SCL',84.3,37.6,-90)
+        b.via('GND',83.075,39.075)
+        self.assertEqual(solder.check(b.pcb),[])
+
+    def test_corner_via_gap(self):
+        import solder,math
+        b=Layout()
+        b.place('AU.SCL',84.3,37.6,-90)
+        # The nearest point lies on the 0.25 mm corner arc.
+        b.via('GND',83.3,39.75)
+        v,=solder.check(b.pcb)
+        self.assertAlmostEqual(v[0],math.hypot(.35,.35)-.25-.15-.025,delta=.0002)
+
     def test_mask_only_opening(self):
         # DDA uses unnumbered F.Mask and F.Paste over a separate copper pad.
         # The original copper-only check missed holes anywhere in the window.

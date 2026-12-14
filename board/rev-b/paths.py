@@ -74,7 +74,7 @@ def engine(board,name,*,layers=(TOP,BOT),blocks=(),free=(V,),pitch=.1,track=.18,
                 # and tracks. Derive physical exclusions from the full board.
                 for fp in board.GetFootprints():
                     for a in fp.Pads():
-                        if a.GetAttribute()!=k.PAD_ATTRIB_SMD or not a.IsOnLayer(k.F_Cu):
+                        if a.GetAttribute()!=k.PAD_ATTRIB_SMD or not a.GetLayerSet().Contains(k.F_Mask):
                             continue
                         r=a.GetBoundingBox()
                         extra=drill/2+.15+max(.025,a.GetSolderMaskExpansion(k.F_Mask)/1e6)+1.e-6

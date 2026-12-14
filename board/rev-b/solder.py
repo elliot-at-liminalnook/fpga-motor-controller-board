@@ -28,7 +28,15 @@ def check(board,threshold=LAND_GAP):
             candidates=np.flatnonzero((dx*dx+dy*dy)<(threshold+radii+expansion+1e-6)**2)
             if not len(candidates):
                 continue
-            shape=a.GetEffectiveShape(k.F_Cu if a.IsOnLayer(k.F_Cu) else k.F_Mask)
+            # KiCad 10 GetEffectiveShape(...).Distance() can measure to
+            # the *axis* of a rounded-rectangle stroke, missing its radius.
+            # Polygonize the outer boundary (100 nm tolerance). Expansion
+            # stays explicit since copper and mask-only openings both occur.
+            shape=k.SHAPE_POLY_SET()
+            layer=k.F_Cu if a.IsOnLayer(k.F_Cu) else k.F_Mask
+            a.TransformShapeToPolygon(shape,layer,0,100,k.ERROR_OUTSIDE)
+            if not shape.OutlineCount():
+                raise ValueError('Empty opening at '+f.GetReference()+'.'+a.GetNumber())
             for i in candidates:
                 via=plugs[i]
                 gap=shape.Distance(via.GetPosition())/1e6-radii[i]-expansion
@@ -46,6 +54,6 @@ if __name__=='__main__':
     file=(CAD if opts.name=='physical' else OUT/opts.name)/(BASE+'.kicad_pcb')
     vios=check(k.LoadBoard(str(file)),opts.threshold)
     print(f'{len(vios)} via holes within {opts.threshold} mm of a solder-mask opening on {opts.name}')
-    for r in vios[:40]:
+    for r in vios:
         print(*r)
     sys.exit(1 if vios else 0)

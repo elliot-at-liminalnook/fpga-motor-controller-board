@@ -2,11 +2,13 @@
 
 **Active priority** — [Revision B physical design](board/rev-b/README.md) through the [manufacturing package](REV-B-PLAN.md#physical-board-run). The earlier checkpoint below describes the model and single-leg study. No physical work is authorized.
 
+**Queued next.** The [closed-loop FPGA and motor demonstration](ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) follows component qualification and the package. The existing stand-alone runs do not demonstrate this path.
+
 The owner added [component qualification for every final ordering code](REV-B-PLAN.md#component-qualification-for-every-ordering-code) and extended the project once through 19:48 UTC on December 14. The current session must still deliver by 13:48 UTC. Both schedules reserve the last four hours for verification and packaging.
 
 The owner prioritized [thirteen independent checks](board/rev-b/independent/README.md) on the routed board and extracted package. The [revised fault detector](board/rev-b/fields/DETECTOR.md) removed an ordinary switching violation in simulation. Hot leakage, motor backdrive and short-circuit energy remain open. See the [handoff](board/rev-b/HANDOVER.md) for remaining tests.
 
-The [dual H board](board/rev-b/kicad/RevB-H.kicad_pcb) is [fully routed](board/rev-b/README.md#both-motors-now-connect-to-the-control-section). Its 73-page schematic covers both motors. KiCad verified 4,031 symbol pins on 1,149 electrical parts. The filled six-layer layout has zero unconnected pairs, zero rule findings and zero schematic differences. The extra solder check passed.
+The [dual H board](board/rev-b/kicad/RevB-H.kicad_pcb) is [fully routed](board/rev-b/README.md#both-motors-now-connect-to-the-control-section). Its 73-page schematic covers both motors. KiCad verified 4,031 symbol pins on 1,149 electrical parts. The filled six-layer layout has zero unconnected pairs, zero rule findings and zero schematic differences. The [corrected solder check](board/rev-b/qualification/SOLDER.md) exposed 19 holes too close to pads, including one 0.020 mm overlap. After moving the holes, every measured opening clears the 0.15 mm design minimum or meets it exactly.
 
 The [retuned routing](board/rev-b/ethernet.py) corrected 0.06278 mm of Ethernet transmit mismatch on the detector board. The saved revision matches both signal groups to within 0.010 mm. Its 41,745 ground-return samples passed.
 
