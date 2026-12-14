@@ -7,26 +7,43 @@ from place_leg import position
 
 
 class Placement(unittest.TestCase):
+    def historic_pad(self,b):
+        # The installed snubber now has square corners. Keep challenging
+        # the old rounded-rectangle centerline error on the original geometry.
+        fp=b.land('C104','2n2','Capacitor_SMD:C_1206_3216Metric',84.3,37.6,-90)
+        for p in fp.Pads():
+            self.assertAlmostEqual(p.GetRoundRectCornerRadius()/1.e6,.25)
+
+    def test_square_via_gap(self):
+        import solder,math
+        b=Layout()
+        b.place('AU.SCL',84.3,37.6,-90)
+        # New center (84.3,39.10) with half extents (0.90,0.575).
+        b.via('GND',83.3,39.75)
+        v,=solder.check(b.pcb)
+        self.assertEqual(v[1:3],('C104','2'))
+        self.assertAlmostEqual(v[0],math.hypot(.1,.075)-.15-.025,delta=.0002)
+
     def test_roundrect_via_gap(self):
         # C104.2 is centered at (84.3,39.075) and spans 1.8 mm in X.
         # The barrel radius is .15 mm and mask expansion is .025 mm.
         # Do not measure to the centerline of a rounded rectangle.
         import solder
         b=Layout()
-        b.place('AU.SCL',84.3,37.6,-90)
+        self.historic_pad(b)
         b.via('GND',83.2,39.075)
         v,=solder.check(b.pcb)
         self.assertEqual(v[1:3],('C104','2'))
         self.assertAlmostEqual(v[0],.025,delta=.0002)
         b=Layout()
-        b.place('AU.SCL',84.3,37.6,-90)
+        self.historic_pad(b)
         b.via('GND',83.075,39.075)
         self.assertEqual(solder.check(b.pcb),[])
 
     def test_corner_via_gap(self):
         import solder,math
         b=Layout()
-        b.place('AU.SCL',84.3,37.6,-90)
+        self.historic_pad(b)
         # The nearest point lies on the 0.25 mm corner arc.
         b.via('GND',83.3,39.75)
         v,=solder.check(b.pcb)

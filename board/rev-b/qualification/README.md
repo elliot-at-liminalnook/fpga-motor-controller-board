@@ -12,3 +12,24 @@ For PCB `2b3b2ac82c0eac128a84165e3b2f706b2111746111d6acc449b69e7609072247` the s
 - Retain the distinction between recommended operation, a conditional or absolute limit, an assumed stress, a predicted result and a physical measurement. Follow the assumptions and hold points in [the decision record](../../../DECISIONS.md) and [the handoff](../HANDOVER.md).
 - Classify each question as verified within scope, partial, discrepancy, unverified or N/A. State the reason and action for gaps, including unavailable drawings, uncertain revisions and inaccessible stress data. Show the omitted population separately.
 - Review the [source log](../datasheet-log.md), [passives](../passives.md), [independent drawing checks](../independent/ORIENTATION.md) and [secondary suite](../independent/README.md). These are inputs to the audit. Every archive comparison must use the actual unpacked files.
+
+## The routed board and assembly records agree
+
+PCB `8cd909eb5f3f70a49ae0ca0cb769965c49bf2984f35f1e670bc4be1efccf9e63` retains the counts above. The live design check matched 4,031 pin assignments including 154 intentional opens. The physical pad count is 4,032 because the Ethernet jack has two shield clips. It compared both assembly options, coordinates, orientation, footprint name, value, full code and each pin to a fresh KiCad export. This checks internal consistency. Independent manufacturer evidence and the final archive comparison are separate steps.
+
+Run these commands from `board/rev-b` with freshly generated schematic, board and electrical reports. Keep the local PDF cache described in [the parts register](../passives.md) and [the solder-pad notes](LANDS.md). All measurements use millimeters except where labeled.
+
+~~~sh
+(
+  set -e
+  source geometry_env.sh
+  export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+  python3 -B qualification/inventory.py
+  python3 -B qualification/chips.py
+  python3 -B qualification/bias.py
+  python3 -B qualification/rail_caps.py
+  python3 -B -m unittest discover -s qualification -p 'tests_*.py'
+)
+~~~
+
+Read `out/qualification/live/reconciliation.json` first. The [pad comparison](LANDS.md) uses 82 maker sheets for 847 placements. The [voltage correction](BIAS.md) covers all 308 X7R capacitor uses. All evidence here is calculated or read from drawings. Real parts and process tolerances remain untested.

@@ -171,8 +171,14 @@ class Block:
     def cap(self,tag,spec,a,b,dnp=False):
         from catalog import CAPS
         size,val,mk,pn,notes = CAPS[spec]
-        return self.add(tag,'C',val,mk,pn,f'Capacitor_SMD:C_{size}_{METRIC[size]}Metric',
-                        notes,'1a 2a',[a,b],dnp)
+        land=f'Capacitor_SMD:C_{size}_{METRIC[size]}Metric'
+        if pn in ('C1210J155K1RACAUTO','C0805J104K1RACAUTO'):
+            land=f'bh:KEMET_C_{size}_FO'
+            notes+=' and p13 Table 3B, flexible termination level B'
+        elif pn in ('C1206C222JAGACTU','C1206C102KGRACTU'):
+            land='bh:KEMET_C_1206_B'
+            notes+=(' and C1003 p12' if spec=='SNUB' else ' and C1010 p9')+', Table 3 level B'
+        return self.add(tag,'C',val,mk,pn,land,notes,'1a 2a',[a,b],dnp)
 
     def bypass(self,tag,rail=V,ref=G,spec='100n'):
         return self.cap('C'+tag,spec,rail,ref)

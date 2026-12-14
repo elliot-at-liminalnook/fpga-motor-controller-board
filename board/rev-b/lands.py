@@ -142,6 +142,27 @@ def jack():
     return out
 
 
+def kemet_fo(case):
+    """KEMET C1012 (10/25) p13 Table 3B. Flexible termination, density B."""
+    center,length,width,v1,v2,bx,by={
+        # The maker's 0.54 gap violates the 0.60 DC rule. Preserve pad size and
+        # courtyard clearance. Increase pitch 0.12 to give 0.66 mm separation.
+        '0805':(.95,1.24,1.56,3.69,2.11,2.,1.25),
+        '1210':(1.49,1.42,2.91,4.95,3.41,3.30,2.60)
+    }[case]
+    note='KEMET C1012 FO-CAP flexible termination, Table 3B density B'
+    a=start(f'KEMET_C_{case}_FO',note+(' with 1.90 pitch for DC clearance' if case=='0805' else ''),
+            v1/2,v2/2,bx/2,by/2)
+    return a+[smt(1,-center,0.,length,width),smt(2,center,0.,length,width)]
+
+
+def kemet_1206():
+    """KEMET C1003 p12 and C1010 p9 Table 3, density B."""
+    a=start('KEMET_C_1206_B','KEMET C1003/C1010 standard termination, Table 3 density B',
+            2.35,1.15,1.60,.80)
+    return a+[smt(1,-1.50,0.,1.15,1.80),smt(2,1.50,0.,1.15,1.80)]
+
+
 def custom_lands():
     fast=start('D_SOD-323_Vishay','Vishay 86453 p4. Cathode bar at pin 1',1.85,.93,.975,.675)
     fast+=[smt(1,-1.20,0,.8,.6),smt(2,1.20,0,.8,.6),
@@ -162,6 +183,7 @@ def custom_lands():
         for num,x in [(i+1,-.4175),(10-i,.4175)]:
             tv.append(smt(num,x,(i-2)*.50,.565,.40 if i==2 else .20))
     return [gh(n) for n in (4,6,8,12)]+[hsof(), dda(), rmq(), jack(), fast, wel, l, d, tv, hole,
+            kemet_fo('0805'),kemet_fo('1210'),kemet_1206(),
             so('TI_PW0020A',20,.65,5.8,1.5,.45,4.4,6.5,'TI SN74LVC244A PW0020A example board layout'),
             so('TI_DWN0036A',36,.65,9.95,1.85,.45,7.50,12.83,'TI SLUSF10B DWN0036A example board layout p54, mm'),
             so('TI_DWV0008A',8,1.27,10.9,1.80,.60,7.50,5.85,'TI AMC1306M05 and AMC23C12 DWV0008A example board layout')]

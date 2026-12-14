@@ -6,6 +6,21 @@ from case_orientation import compare_socket
 
 
 class Drawings(unittest.TestCase):
+    def test_flexible_termination(self):
+        # Table 3B with the reviewed 0805 pitch correction versus generic lands.
+        for size,c,y,x,old in [('0805',.95,1.24,1.56,(.95,1.,1.45)),
+                               ('1210',1.49,1.42,2.91,(1.475,1.15,2.70))]:
+            ref=pattern('KEMET_C_'+size+'_FO')['pads']
+            self.assertEqual(set(ref),{'1','2'})
+            for j,factor in [('1',-1.),('2',1.)]:
+                self.assertLess(math.dist(ref[j],(factor*c,0.,y,x)),1.e-8)
+                self.assertGreater(math.dist(ref[j],(factor*old[0],0.,*old[1:])),.20)
+
+    def test_standard_termination(self):
+        ref=pattern('KEMET_C_1206_B')['pads']
+        self.assertLess(math.dist(ref['2'],(1.5,0.,1.15,1.8)),1.e-8)
+        self.assertLess(math.dist(ref['1'],(-1.5,0.,1.15,1.8)),1.e-8)
+
     def test_cathode(self):
         lands=pattern('D_SOD-323_Vishay')['pads']
         # The stock 0.60 x 0.45 mm pad is narrower than the maker land.

@@ -45,3 +45,9 @@ Consult the assembly process review before accepting any stencil. TDK suggests 2
 ## Drain diode revision
 
 On PCB `b87a0743` the 12 new SOD-323 positions use the [Vishay drawing](../datasheet-log.md#changing-all-twelve-phase-fault-circuits--december-13). Seven negative controls included a reversed drain diode. The run covered 246 of 1,169 positions including 219 from all 33 custom types. In that population 242 received orientation checks, including 172 winding checks. The remainder of the board still needs assembly review. The solder process hold and physical fit checks remain.
+
+## All 47 KEMET ceramic capacitors now have explicit drawing checks
+
+The [new footprints](../qualification/LANDS.md) on PCB `8cd909eb` pass the dimensional checks with the stated 0805 pitch exception. The manufacturer’s unchanged 0805 suggestion fails the traction clearance at four positions. Assembly approval remains open. The orientation adapter checked 293 positions including 266 custom placements across 36 types. It ran 289 orientation tests, 172 of them winding checks. Row order on symmetric chips is a geometry test only. No electrical polarity is implied.
+
+The [separate chip screen](../qualification/README.md) reads the original component-body and electrode tolerances. Its 847 positions include the same 47 capacitors. Do not add the two coverage counts.

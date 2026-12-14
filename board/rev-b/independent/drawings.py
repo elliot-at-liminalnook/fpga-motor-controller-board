@@ -26,6 +26,10 @@ TWO_ROWS={
 
 # Overall pad span, inside gap and pad height.
 TWO_PADS={
+    # C1012 Oct 2025 Table 3B, median. Overall 2*C+Y, inside 2*C-Y, width X.
+    'KEMET_C_1210_FO':(4.40,1.56,2.91,'revb/kemet-c1012:13'),
+    'KEMET_C_0805_FO':(3.02,.54,1.56,'revb/kemet-c1012:13'),
+    'KEMET_C_1206_B':(4.15,1.85,1.80,'revb/kemet-c1003:12 + revb/kemet-c1010:9'),
     'D_SOD-323_Vishay':(3.2,1.6,.6,'revb/bav21ws-auto:1,4'),
     'SRP1265A':(14.2,8.,5.,'srp1265a:1'),
     'L_Bourns_SRR1208':(14.,6.,7.,'bourns_srr1208:1'),
@@ -158,6 +162,12 @@ def pattern(name):
     elif any(name.startswith(k) for k in TWO_PADS):
         key=next(k for k in TWO_PADS if name.startswith(k))
         total,gap,h,reference=TWO_PADS[key]
+        if key=='KEMET_C_0805_FO':
+            # Keep exact maker widths but allow the explicitly reviewed change
+            # to satisfy the traction rule. The maker sheet alone gives .54.
+            total+=.12
+            gap+=.12
+            notes.append('Density B pad dimensions. Pitch increased 0.12 mm to preserve DC spacing. Check assembly.')
         for n in (1,2):
             add(n,(2*n-3)*(gap+total)/4,0,(total-gap)/2,h)
         orientation='row'

@@ -2,6 +2,8 @@
 
 **Active priority** — [Revision B physical design](board/rev-b/README.md) through the [manufacturing package](REV-B-PLAN.md#physical-board-run). The earlier checkpoint below describes the model and single-leg study. No physical work is authorized.
 
+**Component review in progress.** [PCB 8cd909eb](board/rev-b/qualification/LANDS.md) corrects 47 capacitor land patterns. All 68 placement, routing, connector, grid and component regressions passed. The live board matches all 1,149 schematic references. The [voltage-dependent capacitor check](board/rev-b/qualification/BIAS.md) identifies a new logic regulator stability question. Verify the distributed load and gate supplies before relying on ideal startup estimates. The final archive remains a separate check.
+
 **Queued next.** The [closed-loop FPGA and motor demonstration](ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) follows component qualification and the package. The existing stand-alone runs do not demonstrate this path.
 
 The owner added [component qualification for every final ordering code](REV-B-PLAN.md#component-qualification-for-every-ordering-code) and extended the project once through 19:48 UTC on December 14. The current session must still deliver by 13:48 UTC. Both schedules reserve the last four hours for verification and packaging.
