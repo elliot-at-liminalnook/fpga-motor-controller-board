@@ -27,6 +27,13 @@ class Drawings(unittest.TestCase):
         self.assertEqual(len(self.plan),137)
         self.assertEqual({code for code,_ in self.plan.values()},set(DEVICES))
 
+    def test_top_entry_reference_height(self):
+        # JST GH p2. Parentheses indicate a reference dimension.
+        for n,width in ((4,8.25),(6,10.75),(8,13.25),(12,18.25)):
+            part=DEVICES[f'BM{n:02d}B-GHS-TBT(LF)(SN)']
+            self.assertEqual(tuple(part['envelope_mm']),(width,4.95,7.30))
+            self.assertIn('reference',part['envelope_scope'])
+
     def test_old_stencil_rows(self):
         f=self.board['Q101']
         self.assertTrue(evaluate(f['pads'],self.vectors)['passed'])

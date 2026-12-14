@@ -1,5 +1,7 @@
 # A 4 mm move clears the Ethernet opening
 
+**The new [JST drawing check](../qualification/ALIGNMENT.md#the-jst-plugs-stand-73-mm-high-in-the-reference-drawing) corrects the mated top-entry reference height from 7.9 to 7.3 mm.** Use the new envelopes for PCB `741df113`. Keep the 15 mm insertion spaces and verify cables separately.
+
 **Keep J2401 at its new location and check the case before accepting a panel.** Board `7cf915ddb1ef53346ec36cd5e9f12f9f4bba0facf24a311f92f055698d37e8bf` cleared all modeled bodies. It leaves only 0.075 mm per side at the smallest recommended opening. No case or harness has been selected.
 
 ## The previous jack position put the panel through the board

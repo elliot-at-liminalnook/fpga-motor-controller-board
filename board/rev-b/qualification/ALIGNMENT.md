@@ -81,3 +81,22 @@ Use these additional assumptions when reading `terminal-fit.csv`.
 | Two split terminals on L801 | The full centered end envelope retains 0.178 mm to the inner window under the loose trial. | Check the split surfaces and solder volume. |
 
 The [JST catalog](https://www.jst-mfg.com/product/index.php?lang=2&series=105) gives land positions for a top-entry part. Turn the mounting view through 180° to match the board. The detailed BM08 drawing link returned HTTP 403 in this environment. The center test assumes each lead lands at the recommended pad center. [Bourns SRR1208, page 1](https://www.bourns.com/data/global/pdfs/SRR1208.pdf#page=1) gives 5.0 ±0.2 mm across both tabs together. The individual contact widths remain unknown. The two unnumbered locating holes on J2401 use the [separate jack comparison](DEVICES.md).
+
+## The JST plugs stand 7.3 mm high in the reference drawing
+
+**Correct the ten top-entry models on PCB `741df113`.** The 7.9 mm height in the earlier envelope was a transcription error. The [JST GH catalog](https://www.jst-mfg.com/product/pdf/eng/eGH.pdf#page=2), PDF dated April 10, 2026, shows a 7.3 mm mated reference height on p2 and a 4.05 mm header on p3. The cable extends above that reference. Keep plug insertion and wire access separate. Recheck CadQuery clearances and the STEP export with the corrected envelopes.
+
+The [additional drawing comparison](header_fit.py) covers every signal and anchor on all ten headers. It reads the dashed terminal outlines in the manufacturer's vector drawing. A local 1.25 mm pitch sets the scale. The 4.25 mm depth checks the other direction. The drawing breaks across the row, so the program uses the p3 table for actual widths of 8.25, 10.75, 13.25 and 18.25 mm. It checks each 0° or 180° placement against the mounting view and tests the two anchors separately. The source hash and page location appear in [the register](maker-sources.json).
+
+The dashed signal strips measure about 0.20 × 0.75 mm in the illustration. Use 0.70 mm of that depth to match the side projection. The two anchor strips measure about 0.20 × 2.20 mm. These are **illustrations without guaranteed solderable area**. The direct detailed drawing and STEP file requests returned 403. The second trial halves both width and depth around the same center. It asks how sensitive the result is to a smaller useful contact.
+
+| Assumed usable area | Smallest width over copper, exposed mask and paste in the loose trial | Smallest area |
+|---|---:|---:|
+| Signal, 0.20 × 0.70 mm | 0.108 mm | 0.07353 mm² |
+| Signal, 0.10 × 0.35 mm | 0.058 mm | 0.02023 mm² |
+| Anchor, 0.20 × 2.20 mm | 0.200 mm | 0.41354 mm² |
+| Anchor, 0.10 × 1.10 mm | 0.100 mm | 0.11000 mm² |
+
+The first check subtracts all possible rotation from both axes. Here the outer pins move mostly along their long dimension. Accounting for that direction restores transverse overlap in these examples. A second calculation physically rotates the polygons around the part center at −1°, 0° and +1° with 16 offset directions. All 672 placements of the narrowed 12-position example retain at least the calculated area. The result leaves 98 terminals open for the missing tolerances and assembly evidence. It does not count them a second time in the original 3,900 terminals.
+
+After the device and envelope checks run `python3 -B qualification/header_fit.py` and `python3 -B qualification/tests_header_fit.py` in the verified geometry environment. See `headers.json` and `headers.csv`. A missing vector outline, 7.9 mm height, reversed header, shifted pitch or lost anchor fails the test.

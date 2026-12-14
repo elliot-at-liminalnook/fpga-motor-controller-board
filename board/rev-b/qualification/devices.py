@@ -62,7 +62,7 @@ for n,length in [(4,8.25),(6,10.75),(8,13.25),(12,18.25)]:
     add(name+'(LF)(SN)','JST',f'GH top entry {n} circuit',f'JST_GH_{n:02d}',name,
         'jst_gh','1 current rating, 2 mounting side, 3 header row and label note',name,
         f'BM top entry. {n} contacts at 1.25 mm. TBT tape. Label suffix (LF)(SN) for tin finish.',
-        (length,4.95,7.9),'Nominal. 4.25 body with 0.70 terminal projection. 4.05 header, 7.9 mated. Cable excluded.',
+        (length,4.95,7.3),'Nominal. 4.25 body with 0.70 terminal projection. 4.05 header, 7.3 mated reference. Cable excluded.',
         '1 A with 26 AWG wire. 50 V, −40 to 105 °C including rise. Check conductor size, return current and strain.',
         offset=(0.,-.025))
 add('7499010121A','Wurth Elektronik','WE-RJ45LAN','RJ45_Wuerth','RJ45 100BASE-TX',
