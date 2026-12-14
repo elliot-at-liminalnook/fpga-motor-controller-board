@@ -16,6 +16,8 @@ The [rotation test](docs/rev-c/ROTATION.md) found 0.358 A of braking at zero com
 
 The [power-stage comparison](docs/rev-c/STAGES.md) estimates 3.35 W per motor in the discrete EPC2361 bridge at 30 A peak, 48 V and 40 kHz. The lower-price integrated option gives 10.09 W. Both still need interlocks and thermal evidence. A related bare-board reference test ran up to 11.6 K hotter than predicted.
 
+The [full-current test](docs/rev-c/ARITHMETIC.md) found a 60 A input could read as 46.18 A even with perfect sensors. A wider subtraction restored the reading in C. The [40 kHz simulated bridge](docs/rev-c/CARRIER.md) sustained a short 60 A ramp at the nominal cutoff. The early cutoff and a lower-inductance case still tripped.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

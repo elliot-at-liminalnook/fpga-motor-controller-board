@@ -51,6 +51,26 @@ def change(s,old,new):
     return s.replace(old,new)
 
 
+def clarke():
+    from .clarke import CORE,HDL,wide
+    proof=(FORM/'clarke.svh').read_text()
+    def instrument(path,width,mutate=False):
+        # Bind only to the actual multiplier input at stage 5. The sine
+        # table is uninitialized for this proof. It cannot affect the result.
+        s=change(path.read_text(),'initial $readmemh("sin1024.hex", rom);','')
+        port='{{'+str(27-width)+'{ma_n['+str(width-1)+']}}, ma_n}'
+        s=change(s,'.a('+port+')','.a(dsp_a)')
+        if mutate:
+            port="{10'd0,ma_n}"
+        s=change(s,'mul_dsp mul (','wire signed [26:0] dsp_a='+port+';\n    mul_dsp mul (')
+        return change(s,'endmodule',proof+'\nendmodule')+'\n'+HDL[6].read_text()
+    yield Check('clarke_s16',instrument(CORE,16),'foc_core2','bmc',12,'FAIL')
+    yield Check('clarke_unsigned',instrument(wide(),17,True),'foc_core2','bmc',12,'FAIL')
+    body=instrument(wide(),17)
+    yield Check('clarke_reach',body,'foc_core2','cover',18)
+    yield Check('clarke_inputs',body,'foc_core2','prove',10,'PASS','smtbmc z3')
+
+
 def lane():
     body=(HERE/'rtl/allowance.sv').read_text()+'\n'+(FORM/'lane.sv').read_text()
     yield Check('lane_reset_conflict',change(body,'blocked<=revoke;','blocked<=0;'),
@@ -146,7 +166,7 @@ def verify(record=False,group='allowances',only=''):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--record',action='store_true')
-    ap.add_argument('group',choices=['allowances','lane','guard'],nargs='?',default='allowances')
+    ap.add_argument('group',choices=['allowances','lane','guard','clarke'],nargs='?',default='allowances')
     ap.add_argument('--only',default='')
     a=ap.parse_args()
     verify(a.record,a.group,a.only)

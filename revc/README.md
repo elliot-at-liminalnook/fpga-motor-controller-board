@@ -111,3 +111,7 @@ Run `python3 -B -m revc.schedule` and then `python3 -B -m revc.tracking`. The [r
 ## Compare silicon, integrated GaN and discrete GaN
 
 Run `python3 -B -m revc.stage` for the [power-stage screen](../docs/rev-c/STAGES.md), including the known discrepancy against [EPC's thermal plot](evidence/epc9194-prediction.csv). Add `--local` to authenticate the exact cached manufacturer files against the [source record](reference/stage-sources.csv). An ordinary run checks calculations and recorded inputs without requiring the PDF cache.
+
+## Check full current range and carrier frequency
+
+Run `python3 -B -m revc.clarke` and `python3 -B -m revc.formal_run clarke` for [signed arithmetic](../docs/rev-c/ARITHMETIC.md). Run `python3 -B -m revc.frames` and then `python3 -B -m revc.sweep` for the [two-motor comparison](../docs/rev-c/CARRIER.md). The control loop stays at 20 kHz. The power carrier changes separately. The corrected digital transform still has an early overload case and does not detect all stale samples.

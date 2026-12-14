@@ -1,0 +1,23 @@
+{
+  "adapter": "ec1da2a468ca2bf7a3773ffa240006aa07918c0d18f3b8bbb97221cd1691e839",
+  "changed": {
+    "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+    "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+    "revc/test/clarke.cpp": "5d8c58933c9cecb308c15dd4b8a2b44300bccfb4c52ea47c0ffd1621e112c0c3"
+  },
+  "inputs": {
+    "fpga/dual/rtl/foc_core2.v": "0878856a3a7a5978f3d3eaa191f725d30bb6b4044735948c57faee1969d53e6f",
+    "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+    "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/test/clarke.cpp": "5d8c58933c9cecb308c15dd4b8a2b44300bccfb4c52ea47c0ffd1621e112c0c3"
+  },
+  "tolerance_A": 0.015,
+  "tools": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  }
+}

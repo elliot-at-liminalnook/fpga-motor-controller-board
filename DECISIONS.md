@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C9 · engineering, December 14.** Preserve the full [17-bit phase difference](docs/rev-c/ARITHMETIC.md) in C controllers. Test [fractional pulse scheduling at 40 kHz](docs/rev-c/CARRIER.md) first for the synthetic heavy motor. Keep faster switching for low inductance and lower-cost alternatives for lighter jobs. Verify [gate supplies and interlocks](docs/rev-c/STAGES.md) before selecting a switch. A simulated overload success leaves every hardware limit in force.
+
 **D-C8 · engineering, December 14.** Compare [current-loop tuning](docs/rev-c/RESPONSE.md) with the actual bus voltage, winding and path resistance and current sample age. Treat per-run manual settings as a test of the opportunity. Require evidence for voltage estimation, delay detection and smooth transitions before adopting an adaptive controller.
 
 **D-C7 · engineering, December 14.** Compare control options using [whole-cycle average current](docs/rev-c/ROTATION.md) and a matched rotor timestamp. Repeating short measurements at one instant can hide real braking. Keep a separate fast limit. A single analog converter or another filter can qualify if it demonstrates comparable accuracy and response under the same conditions.

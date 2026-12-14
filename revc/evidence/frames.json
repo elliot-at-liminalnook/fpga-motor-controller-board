@@ -1,0 +1,23 @@
+{
+  "flags": [
+    "-Wno-WIDTH"
+  ],
+  "inputs": {
+    "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+    "revc/test/frame.cpp": "f75e80a111581689b5d19af2946c44f796ec7eb0dd69cb077f5353448f2eb0ce",
+    "revc/test/frame.sv": "16c1eabd1d6b7b6e093275cccfe7a691e2a4eea4cecd6cc3c3343a49ac3e23a4"
+  },
+  "result": {
+    "changes": 321739,
+    "inhibited_ticks": 6120,
+    "periods": 17119,
+    "widths": 18921
+  },
+  "tools": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  }
+}
