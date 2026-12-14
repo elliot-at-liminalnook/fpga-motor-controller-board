@@ -135,11 +135,11 @@ add('2EDN8534FXTMA1','Infineon','PG-DSO-8','Infineon_PG-DSO-8','2EDN8534FXTMA1',
     (6.20,4.98,1.73),'Body up to 3.99 × 4.98. Span ≤6.20. Lead 0.35–0.49 wide, 0.41–0.89 long.',
     '4.5–20 V subject to lockout. Turn on ≤8.6 V, turn off ≥6.5 V. Inputs rise by 2.3 V and fall by 1 V. Supply absolute 22 V. Junction 150 °C max.')
 add('IPT067N20NM6ATMA1','Infineon','PG-HSOF-8','PG_HSOF8','200V TOLL',
-    'ipt067n20nm6-en HSOF8-1','1 terminals, 3–5 limits, 6–9 curves, 10 outline. PG-HSOF-8-1 p1',
-    'IPT067N20NM6','067N20NM6, order ATMA1 reel of 2000. Verify assembly finish and manufacturer order record.',
+    'ipt067n20nm6-en HSOF8-1 infineon-npi-2024-03-ja','1 terminals, 3–5 limits, 6–9 curves, 10 outline. PG-HSOF-8-1 p1',
+    'IPT067N20NM6','ATMA1 matches SP005562939 in March 2024 order table p8. Confirm reel quantity and finish at release.',
     (11.88,10.10,2.4),'Span 11.48–11.88. Body depth 10.28–10.58. Max height 2.4. Allow for uncertain placement center in mechanical review.',
     'Drain 200 V and gate ±20 V absolute. At 25 °C and 126 A, on-resistance ≤6.7 mΩ at 10 V or 6.2 mΩ at 15 V. Gate charge 71 nC typical, 107 nC max at 100 V, 50 A and 10 V gate. Junction 175 °C max.',
-    web='ipt-opn',partial=True)
+    web='ipt-opn')
 
 
 def sources():
@@ -153,6 +153,8 @@ def sources():
         if path.suffix=='.pdf':
             raw[name]=''.join(subprocess.check_output(
                 ['pdftotext','-layout',str(path),'-'],stderr=subprocess.PIPE,text=True).split()).lower()
+    if 'ipt067n20nm6atma1sp005562939pg-hsof-8' not in raw['infineon-npi-2024-03-ja']:
+        raise ValueError('Missing exact Infineon ordering code or changed package')
     for name,e in online.items():
         if hashlib.sha256(e['fact'].encode()).hexdigest()!=e['fact_sha256'] or e['source_sha256'] is not None:
             raise ValueError('Web-only facts need original recheck '+name)

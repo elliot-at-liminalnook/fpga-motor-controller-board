@@ -230,5 +230,13 @@
   "pages": "Two views, eight 3.4 drawing unit hole radii, scale 4 to 1",
   "sha256": "4659cad82f6726cac29793882136053d1ff47e8d8bf623247b9de91b2d56130e",
   "provenance": "Manufacturer"
+ },
+ "infineon-npi-2024-03-ja": {
+  "path": "docs/datasheets/revb/infineon-npi-2024-03-ja.pdf",
+  "url": "https://www.infineon.com/assets/row/public/documents/30/158/infineon-npi-2024-mar-newproductintroduction-ja.pdf",
+  "revision": "March 2024 new products, Japanese edition, PDF dated 7 May 2024",
+  "pages": "8, OptiMOS 6 200 V order table, SP005562939",
+  "provenance": "Manufacturer. Identical bytes from infineon.com and infineon.cn.",
+  "sha256": "0a07f1ed9a6032e49cfb0e47ee477c6753068e2ec35e52e48fc26b15fdc3abd0"
  }
 }
