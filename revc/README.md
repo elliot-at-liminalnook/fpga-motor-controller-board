@@ -18,3 +18,7 @@ python3 -B -m unittest -v revc.test.test_paths
 ~~~
 
 [How the pins and scales relate](../docs/rev-c/BOUNDARY.md) explains the test. To regenerate the [reviewed record](evidence/article.json) after an intentional source revision, use `python3 -B -m revc.paths` and inspect the diff. Do not replace an expected record before comparing the old one.
+
+## Recover current and position from pins
+
+Run `python3 -B -m revc.build acquisition` for the [receiver checks](../docs/rev-c/RECEIVERS.md). It reads the local verified Verilator binaries under `~/.local/opt/arch-verilator`, compares their hashes, and compiles a single software model at a time. [Verilator 5.054](https://github.com/verilator/verilator/releases/tag/v5.054) by Wilson Snyder and contributors is used unmodified under its Artistic 2.0 or LGPL v3 terms. Generated models and tool binaries stay outside the tracked evidence. The test checks source hashes, tool versions and results against [the recorded run](evidence/acquisition.json). After reviewing a deliberate change, regenerate the record with `--record` and inspect the diff.

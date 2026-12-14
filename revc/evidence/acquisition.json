@@ -1,0 +1,19 @@
+{
+  "inputs": {
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+    "revc/test/acquisition.cpp": "48ef9a9136b4c00ca44caef2536ab1359e57a91ad435fbdc682d6cfc1759bafe"
+  },
+  "result": {
+    "filter_samples": 30000,
+    "full_turns": 6,
+    "invalid_inputs_rejected": 8,
+    "rounding_ties": 1472,
+    "ticks": 395548
+  },
+  "tools": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  }
+}
