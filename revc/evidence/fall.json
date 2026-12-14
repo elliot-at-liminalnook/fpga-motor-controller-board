@@ -1,0 +1,28 @@
+{
+  "inputs": {
+    "brakes.csv": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef",
+    "fall.py": "cb20f46b1ab49d57a2e7ffb1d71c226d6458ef7aceb7c0ef7f135afc67c5633c",
+    "profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "support.py": "58e56ad59389ef866faf630dddbfb49a1de1512f7c0ff5f3d391a76355e516a1"
+  },
+  "microseconds": [
+    20,
+    10,
+    5
+  ],
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "scope": "Virtual hinge after loss of motor torque, no powered credit or physical rating.",
+  "sources": {
+    "revc/plant/link.hpp": "45fe9b72a89d455b6a2d92b038d142216608de23f2a9fb7c11d6d6f218569109",
+    "revc/tools/fall.cpp": "26070d98ab627319ce5df879024a7730b194bdebd5bd5056146f080b42189fc4"
+  },
+  "trace_period_us": 1000,
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

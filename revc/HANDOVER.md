@@ -6,6 +6,8 @@
 
 The [architectures](../docs/rev-c/CANDIDATES.md) include purchased and custom drives, a central pair and a regional bank. Use the [actuator screen](../docs/rev-c/ACTUATOR.md), [commercial benchmark](../docs/rev-c/COMMERCIAL.md) and [stationary transistor limits](../docs/rev-c/JUNCTION.md) together. The x1 12 V fan model at 33.6 V, 15 kHz and 40 °C starts trimming a warm 60 A stationary pulse at 156 ms in the detailed comparison. The [estimated wiring](../docs/rev-c/WIRING.md) favors short phase cables with the assumed reach. The [supply planner](../docs/rev-c/ALLOCATION.md) shows substantial benefit from sharing unused capacity. Keep the installed cost and direct enforcement questions open.
 
+The [brake model](../docs/rev-c/SUPPORT.md) separates stationary holding from catching a moving load. Both motor-side brakes let the joint fall after a shaft break. The two direct examples held the separated static load only when already engaged. No candidate has verified independent support. Retain the per-axis release power, weight and controller interface as system costs.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

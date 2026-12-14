@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**SAF3 remains open.** Compare [rest, motion and broken connections](docs/rev-c/SUPPORT.md) independently. Require physical evidence of support, timing, residual movement and structural loads in both directions before crediting a mechanism. Require a separate test for a moving interruption.
+
 **Revision C evidence.** Run `python3 -B -m revc.check` for the [integrated tests](revc/README.md). The [motion report](docs/rev-c/CLOSED.md) ties observed faults to the FPGA and discrete circuitry. The [second solver](docs/rev-c/PARTNER.md) checks the motor equations with live feedback. A reproduced fault is an unresolved engineering finding. The [C handover](revc/HANDOVER.md) lists the next decisions. Nothing here closes a physical gate.
 
 **Shared power.** Check [per-branch reservations](docs/rev-c/RESERVATIONS.md) on all changes to limit or session logic. Keep separate budgets for draw and return. Require the six deliberately faulty versions to produce counterexamples and four working scenarios to remain reachable. Separate the accounting proof from current sensing and independent enforcement.

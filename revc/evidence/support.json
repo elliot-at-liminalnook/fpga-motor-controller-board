@@ -1,0 +1,13 @@
+{
+  "inputs": {
+    "brakes.csv": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef",
+    "profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "support.py": "58e56ad59389ef866faf630dddbfb49a1de1512f7c0ff5f3d391a76355e516a1"
+  },
+  "scope": "Ideal rigid gear, fixed load, reference braking only. Open holding requirement.",
+  "source_sha256": {
+    "mayr-8980": "dc3f68be8f11b4ef16c389e8177fdf43be803cbf97cd049cd709865df4cfb3f4",
+    "mayr-8981": "2659aa7161921795633809f8bcea0b64e9058699fb420001f98ba9c06af3c078",
+    "mayr-static": "dada4ef99dd46b9672f90def89c8f64b3ced1a5a64c844a2c3e3fdf60e9f701f"
+  }
+}

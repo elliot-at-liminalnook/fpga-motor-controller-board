@@ -76,3 +76,7 @@ Run `python3 -B -m revc.junction` for the [transistor and active limit compariso
 ## Verify delivery and return reservations
 
 Run `python3 -B -m revc.grants`, `python3 -B -m revc.formal_run allowances` and `python3 -B -m revc.formal_run lane` for the [handoff test](../docs/rev-c/RESERVATIONS.md). Verilator runs full-width transactions. SymbiYosys and the signed logic packages run serially in a network-isolated temporary environment. Both intentional counterexamples and reachable valid transfers are required. These checks reuse the local tool cache in read-only mode. No held board workflow runs.
+
+## Separate holding from emergency braking
+
+Run `python3 -B -m revc.support` then `python3 -B -m revc.fall` for the [mechanical trials](../docs/rev-c/SUPPORT.md). Add `--local` to the first command to validate the manufacturer PDFs in the local cache. The second command compiles a separate mechanical model and checks work, peak travel and step refinement. The motor brake loses its load when the connection breaks. No physical holding capability is established.

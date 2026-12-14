@@ -15,3 +15,13 @@ Each [record in the input table](../../revc/reference/motors.csv) includes its f
 | [AK10-9 V3.0 KV60 complete actuator](https://img.cubemars.com/products/cubemars-product-parameter/AK10-9-V3.0-KV60.pdf) | Output 18 / 53 N·m, 235 rpm at 48 V, 940 g, 9 to 1, 0.8 N·m backdrive, 0.33° backlash | Separate ratings do not establish simultaneous performance, static friction under control, emergency support or a brake. Use output torque once. |
 
 The [CubeMars range listing](https://www.cubemars.com/category-153-Product%2BSeries.html) and the [integrated actuator store](https://store.cubemars.com/products/ak10-9-v3-0-kv60) supplied the USD prices checked December 14. Variant, stock, taxes, shipping, connectors, support structure and service can change cost. No parts were ordered.
+
+## Brake torque alone does not establish useful support
+
+The [holding study](SUPPORT.md) uses the [input table](../../revc/reference/brakes.csv). Mayr publishes typical timings and friction-dependent torque. Reference coverage stops at these catalog configurations. The 120 and 140 rows are the Classic series. Sizes 40 through 100 are the Cobot series. The three original documents from Chr. Mayr GmbH + Co. KG were retrieved December 14, 2026. Run `python3 -B -m revc.support --local` to verify the stored files against the following digests.
+
+| Document | Location and use | C cache filename and SHA-256 |
+|---|---|---|
+| [ROBA servostop Cobot B.8981.EN, November 23, 2023](https://new.mayr.com/produkte/dokumentationen/bremsen/roba-servostop-cobot/b.8981.en_23-11-2023.pdf) | p. 3 response definitions, pp. 15–16 torque, power, mass, inertia, temperature, speed and work, p. 18 timing, pp. 19–22 limitations and actuation, p. 25 friction conditions | mayr-8981.pdf `2659aa7161921795633809f8bcea0b64e9058699fb420001f98ba9c06af3c078` |
+| [ROBA servostop Classic B.8980.EN, November 23, 2023](https://www.mayr.com/produkte/dokumentationen/bremsen/roba-servostop-classic/b.8980.en_23-11-2023.pdf) | p. 3 response definitions, pp. 15–16 same mechanical data for sizes 120 and 140, p. 18 timing, pp. 19–21 actuation. Continuous coil power at 24 V. No initial voltage boost is included | mayr-8980.pdf `dc3f68be8f11b4ef16c389e8177fdf43be803cbf97cd049cd709865df4cfb3f4` |
+| [Static brake test recommendations, April 26, 2022](https://new.mayr.com/produkte/zusaetzliche-informationen/hinweise-und-empfehlungen-zum-statischen-bremsentest_en-rotation.pdf) | pp. 1–2 example factors and rotation checks. Test torque, interval, application and diagnostics need validation on the complete machine | mayr-static.pdf `dada4ef99dd46b9672f90def89c8f64b3ced1a5a64c844a2c3e3fdf60e9f701f` |
