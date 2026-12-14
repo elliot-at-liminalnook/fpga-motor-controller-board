@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Revision C derived test for SAF2 and ELE1.** Compare normal winding peaks and [wrong switching commands with a live heartbeat](docs/rev-c/WATCH.md) from matched waveforms. Require separate evidence for switching interference, ramp delay, current sensor loss and direct shorts. No modeled response grants a hardware rating.
+
 **Revision C derived test for ELE1, SEN3 and CTL1.** Verify the signed range of all intermediate arithmetic, including the [phase difference](docs/rev-c/ARITHMETIC.md). Compare the command as received, as limited, and against independently evaluated current for both signs. Include stationary angles with maximum phase current and the [earliest protection threshold](docs/rev-c/CARRIER.md). This changes no operating limit.
 
 **Revision C test for SEN3 and CTL1.** Score both [complete electrical revolutions](docs/rev-c/ROTATION.md) and fixed rotor positions. Record winding current independently of feedback. Report average, within-cycle ripple, low-frequency error and motion together. Retain overrange, sample interval and alignment faults. The derived tests leave the targets below unchanged.

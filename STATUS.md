@@ -22,6 +22,8 @@ The [switching study](docs/rev-c/RINGING.md) reproduced linear transients in two
 
 The [overload comparison](docs/rev-c/CURRENT.md) found the Hall sensor's warning alone cannot separate 62 A from 72 A across its specified error. A separate comparator could do so at a modeled 0.5 µs sensor delay with up to 38 mV of extra error. Hardware timing, noise and short protection remain open.
 
+The [matched drive and overload tests](docs/rev-c/WATCH.md) found the synthetic 50.4 V, 8.8 µH load could take 60 A at 60 kHz at the nominal detector corner. The simulated bridge used 11.02 W versus 13.99 W at 100 kHz. Early trips, sustained error and missing sensing still need resolution.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

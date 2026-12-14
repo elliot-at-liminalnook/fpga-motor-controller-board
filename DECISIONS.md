@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C12 · engineering, December 14.** Include [60 kHz in the low-inductance comparison](docs/rev-c/WATCH.md). It costs about 3 W less per motor than 100 kHz in the synthetic 60 A trial. Keep 100 kHz where reduced ripple earns that power. Judge normal peak and fault shutdown separately. The loss of current sensing requires another response.
+
 **D-C11 · engineering, December 14.** Evaluate [two-sided analog current protection](docs/rev-c/CURRENT.md) separately from precision feedback. Compare the Hall output with corrected shunts. Require adequate accuracy, ramp response and noise margin at both polarities. A winding overload study cannot establish survival of a direct short.
 
 **D-C10 · engineering, December 14.** Compare [slower edges and shorter power loops](docs/rev-c/RINGING.md) with added damping. Treat phase current interruption, voltage slew and the unpowered motor as separate failure cases. Preserve the switch-model discrepancy. A computed peak carries no switching qualification.

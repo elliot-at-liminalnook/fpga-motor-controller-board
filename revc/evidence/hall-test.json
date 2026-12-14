@@ -1,0 +1,19 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "checks": 2597,
+    "max_error": 1.06581e-14
+  },
+  "sources": {
+    "revc/plant/hall.hpp": "5b3b5ed8fde91afb2095ed626c8d53a51fd44a104a82d1fcf18603b370a56263",
+    "revc/test/hall.cpp": "f032a74bf6e7a97a44763fbf391999245da32414b7e3fd341423beabcf035d0a"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

@@ -17,6 +17,15 @@ Deliver a recommendation a robotics builder can evaluate. Identify the strongest
 3. Build the [integrated motor simulation](ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) as a reusable evaluation platform. Trace B's real programmable logic, electrical connections and feedback before granting it implementation credit. Separate behavioral models for alternatives from executed logic. Share stimuli, reference measurements and independent scoring. Preserve seeded faults, bypass lists, interactive traces, source versions and tolerances.
 4. Show which candidates meet the requirements, where a tradeoff exists and how robust the ranking is to uncertain inputs. Connect every significant cost, complexity or performance penalty to evidence. Do not estimate field failure rates without data. Record remaining uncertainties and the cheapest decisive tests.
 
+## Use the remaining time on decisions that could change the architecture
+
+The initial [motion tests](docs/rev-c/CLOSED.md), [power screen](docs/rev-c/STAGES.md) and [overload comparison](docs/rev-c/WATCH.md) establish a baseline. They leave substantial uncertainty about control during real motion, the installed system and reactions to faults.
+
+1. Extend actual control execution to the light, intermediate and heavy jobs. Test sensing latency, force changes, contact, load steps, saturation and regeneration. Explicitly separate the logic, plant, synthetic feedback and any supervisory software.
+2. Challenge the leading options with different sensing, computing, distribution and power conversion. Account for the full system including communications, local failover, commissioning and recording. Preserve uncertainty where the product's load or interface is missing.
+3. Compare costs, wiring, heat, common failures, serviceability and sensitivity to the inputs that could reverse the choice. Keep the fault injections reproducible.
+4. Reserve the end of the study for reruns, independent review, the interactive traces, coverage matrix and owner decision. Stop at 17:27 UTC.
+
 ## Keep the checkpoint intact
 
 Use the [B handover](board/rev-b/HANDOVER.md), [requirements](REQUIREMENTS.md) and [decisions](DECISIONS.md) as evidence. Keep the B package, results, failed cases, source hashes and attribution together. Keep A frozen. Run heavy jobs serially. Retain all physical and release holds. No purchases, fabrication, external distribution, hardware programming or powered work.

@@ -123,3 +123,7 @@ Run `python3 -B -m revc.ring` and then `python3 -B -m revc.edge_reference` for t
 ## Separate normal peaks from a winding overload
 
 Run `python3 -B -m revc.trip` for the [current protection study](../docs/rev-c/CURRENT.md) after the carrier comparison. Add `--local` to recheck the [seven data sheets](reference/current-sources.csv). A positive threshold interval is conditional on the assigned errors. It does not qualify a shutdown circuit.
+
+## Check late trips and unnecessary stops on actual switching patterns
+
+Run `python3 -B -m revc.native hall` to check the response against known steps and ramps. Run `python3 -B -m revc.duty` for the matching drive loss and original detector cases. Then run `python3 -B -m revc.watch` for the [separate protection experiment](../docs/rev-c/WATCH.md). The exact switching and rotor state comes from the running logic and plant. The added detector, injected disturbances and gate response remain models. Raw per-event records go under `revc/out/watch`.

@@ -22,6 +22,8 @@ The [ringing screen](../docs/rev-c/RINGING.md) favors investigating a shorter lo
 
 The [overload intervals](../docs/rev-c/CURRENT.md) favor a separate comparator on the Hall output for further tests. The built-in warning lacks the required accuracy for the 62–72 A study. Verify ramp response, nuisance trips, sensor common failures and hard shorts separately.
 
+The [running detector experiment](../docs/rev-c/WATCH.md) compares three frequencies for the low-inductance load. Carry forward 60 and 100 kHz. The 72 A boundary is numerically unresolved with a sustained 25 mV shift at high speed. Losing the sensor defeats this path.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

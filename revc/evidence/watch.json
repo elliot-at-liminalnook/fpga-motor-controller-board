@@ -1,0 +1,2142 @@
+{
+  "inputs": {
+    "drive.py": "54899930aa33dab9a7c6b2287af2157fc2b745ab1161941290f195bc87f3cc31",
+    "duty.csv": "7d36cef286255dfc535f6bf0a7835c33cf779be01757417cd5e84e79a1fde24f",
+    "sweep.py": "83199a2598449ff28ec8a330ff2bc42aeccb5c805c2e59fc9346342e22d71eaf",
+    "trip.json": "8c3c7cc82aa8d7abf0b70f6f12f497748e2b4478bf2bbd4ac53686050dee5cad",
+    "trip.py": "d33c9c672bda074a5c976eca44651968cde76d900f82974d0a0e46f42941c19f",
+    "watch.py": "8212af7eb08d19ed5b0825b9f1bec35db0d73c8df2117217ea6043fa7103041b"
+  },
+  "m2": {
+    "cases": [
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "charged",
+          "noise": 0.0,
+          "periods": 187,
+          "stage": "gan36",
+          "steps": 1,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "candidate",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 0,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "bare",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "tight",
+            "residual_mV": 0.0,
+            "threshold": 64.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "loose",
+            "residual_mV": 0.0,
+            "threshold": 66.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 1200,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "slow",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "short",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "long",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 1000
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "quiet",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 300,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "reject",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": true,
+            "name": "missing",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "balanced",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "wider",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "bound",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 1000
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "middle",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          }
+        ],
+        "refine": 1,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 2,
+          "name": "m2",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "refine",
+          "noise": 0.0,
+          "periods": 187,
+          "stage": "gan36",
+          "steps": 4,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "candidate",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "short",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 300,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "reject",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "balanced",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "wider",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "bound",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 1000
+          }
+        ],
+        "refine": 4,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 2,
+          "name": "m2",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "grid",
+          "noise": 0.0,
+          "periods": 187,
+          "stage": "gan36",
+          "steps": 8,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "candidate",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "balanced",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 50
+          }
+        ],
+        "refine": 8,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 2,
+          "name": "m2",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "fast",
+          "noise": 0.0,
+          "periods": 94,
+          "stage": "gan36",
+          "steps": 1,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "candidate",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 0,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "bare",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "tight",
+            "residual_mV": 0.0,
+            "threshold": 64.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "loose",
+            "residual_mV": 0.0,
+            "threshold": 66.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 1200,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "slow",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "short",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "long",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 1000
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "quiet",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 300,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "reject",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": true,
+            "name": "missing",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "balanced",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "wider",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "bound",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 1000
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "middle",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          }
+        ],
+        "refine": 1,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 2,
+          "name": "m2",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "reference",
+          "noise": 0.0,
+          "periods": 187,
+          "stage": "gan36",
+          "steps": 1,
+          "uH": 16.0,
+          "volts": 33.6
+        },
+        "paths": [
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "candidate",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 0,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "bare",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "tight",
+            "residual_mV": 0.0,
+            "threshold": 64.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "loose",
+            "residual_mV": 0.0,
+            "threshold": 66.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 1200,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "slow",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "short",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "long",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 1000
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "quiet",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 300,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "reject",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": true,
+            "name": "missing",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "balanced",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "wider",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "bound",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 1000
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "middle",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          }
+        ],
+        "refine": 1,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 2,
+          "name": "m2",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 55.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "reduced",
+          "noise": 0.0,
+          "periods": 187,
+          "stage": "gan36",
+          "steps": 1,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "candidate",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "balanced",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "middle",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          }
+        ],
+        "refine": 1,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 2,
+          "name": "m2",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 90.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "locked",
+          "noise": 0.0,
+          "periods": 0,
+          "stage": "gan36",
+          "steps": 1,
+          "uH": 16.0,
+          "volts": 33.6
+        },
+        "paths": [
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "candidate",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 0,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "bare",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "tight",
+            "residual_mV": 0.0,
+            "threshold": 64.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "loose",
+            "residual_mV": 0.0,
+            "threshold": 66.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 1200,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "slow",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "short",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "long",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 1000
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "quiet",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 300,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "reject",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": true,
+            "name": "missing",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "balanced",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "wider",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "bound",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 1000
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "middle",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          }
+        ],
+        "refine": 1,
+        "span": 1,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 2,
+          "name": "m2",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      }
+    ],
+    "flags": [
+      "-Wno-WIDTH"
+    ],
+    "inputs": {
+      "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+      "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+      "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+      "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+      "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+      "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+      "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+      "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+      "revc/out/variants/0f802962f1d3bd55f6/node.sv": "0f802962f1d3bd55f664809250156bead12b586e9a9cbc3a2aa8474081cbc497",
+      "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+      "revc/out/variants/cc74dee4f261da25f5/pair.sv": "cc74dee4f261da25f5400c2890e52c5136b819cde18d8c04ca1e743b8e9fde41",
+      "revc/out/variants/d5f983a57924d77935/machine.sv": "d5f983a57924d7793517d1c1adf41e1ed7c6ac75d23878e2f826d05548885632",
+      "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+      "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+      "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+      "revc/plant/hall.hpp": "5b3b5ed8fde91afb2095ed626c8d53a51fd44a104a82d1fcf18603b370a56263",
+      "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+      "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+      "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+      "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+      "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+      "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+      "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+      "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+      "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+      "revc/rtl/serial.sv": "13ab7e9d753c720e7952d602fe2d7fd151b8744ce21235b9751dde87ed20fd91",
+      "revc/tools/watch.cpp": "e0a7aef521da8c22f388f35c6cccb6bc1b9b03c46e359982c5dc3be61a7736f6"
+    },
+    "observed": "f7aa168463b190a51a62e2d6b71c7dd2ab3d06d24564dda80a6fc31bdbcecfda",
+    "spec": {
+      "ceiling": 60,
+      "distribute": true,
+      "mult": 2,
+      "name": "m2",
+      "silicon": false,
+      "wide": true
+    },
+    "stimulus": "53879054ba638cad584c3408cf400e5e8cbed2ecfed03f1af7d1d4da65ba5021"
+  },
+  "m3": {
+    "cases": [
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "fast4",
+          "noise": 0.0,
+          "periods": 94,
+          "stage": "gan36",
+          "steps": 4,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          }
+        ],
+        "refine": 4,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 3,
+          "name": "m3",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "fast8",
+          "noise": 0.0,
+          "periods": 94,
+          "stage": "gan36",
+          "steps": 8,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          }
+        ],
+        "refine": 8,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 3,
+          "name": "m3",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "split8",
+          "noise": 0.0,
+          "periods": 94,
+          "stage": "gan36",
+          "steps": 4,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          }
+        ],
+        "refine": 8,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 3,
+          "name": "m3",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "charged",
+          "noise": 0.0,
+          "periods": 187,
+          "stage": "gan36",
+          "steps": 1,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "candidate",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "balanced",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "middle",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "wider",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          }
+        ],
+        "refine": 1,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 3,
+          "name": "m3",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "fast",
+          "noise": 0.0,
+          "periods": 94,
+          "stage": "gan36",
+          "steps": 1,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "candidate",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "balanced",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "middle",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          }
+        ],
+        "refine": 1,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 3,
+          "name": "m3",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      }
+    ],
+    "flags": [
+      "-Wno-WIDTH"
+    ],
+    "inputs": {
+      "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+      "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+      "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+      "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+      "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+      "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+      "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+      "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+      "revc/out/variants/0f802962f1d3bd55f6/node.sv": "0f802962f1d3bd55f664809250156bead12b586e9a9cbc3a2aa8474081cbc497",
+      "revc/out/variants/aaaeb079997200f4d4/pair.sv": "aaaeb079997200f4d4c43040c385575bf9d22d0fd286787fced6cb60f6262ec9",
+      "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+      "revc/out/variants/d5f983a57924d77935/machine.sv": "d5f983a57924d7793517d1c1adf41e1ed7c6ac75d23878e2f826d05548885632",
+      "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+      "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+      "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+      "revc/plant/hall.hpp": "5b3b5ed8fde91afb2095ed626c8d53a51fd44a104a82d1fcf18603b370a56263",
+      "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+      "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+      "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+      "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+      "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+      "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+      "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+      "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+      "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+      "revc/rtl/serial.sv": "13ab7e9d753c720e7952d602fe2d7fd151b8744ce21235b9751dde87ed20fd91",
+      "revc/tools/watch.cpp": "e0a7aef521da8c22f388f35c6cccb6bc1b9b03c46e359982c5dc3be61a7736f6"
+    },
+    "observed": "7ee7e45a004530f1d0457b833b0c6536f788e357884764972cd2a489e759fc7e",
+    "spec": {
+      "ceiling": 60,
+      "distribute": true,
+      "mult": 3,
+      "name": "m3",
+      "silicon": false,
+      "wide": true
+    },
+    "stimulus": "de8994e151c708bed07e9ec7a18626744517dc3daaad577bd2ce1712f56373c2"
+  },
+  "m5": {
+    "cases": [
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "fast4",
+          "noise": 0.0,
+          "periods": 94,
+          "stage": "gan36",
+          "steps": 4,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          }
+        ],
+        "refine": 4,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 5,
+          "name": "m5",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "fast8",
+          "noise": 0.0,
+          "periods": 94,
+          "stage": "gan36",
+          "steps": 8,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          }
+        ],
+        "refine": 8,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 5,
+          "name": "m5",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "split8",
+          "noise": 0.0,
+          "periods": 94,
+          "stage": "gan36",
+          "steps": 4,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          }
+        ],
+        "refine": 8,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 5,
+          "name": "m5",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "charged",
+          "noise": 0.0,
+          "periods": 187,
+          "stage": "gan36",
+          "steps": 1,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "candidate",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 0,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "bare",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "tight",
+            "residual_mV": 0.0,
+            "threshold": 64.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "loose",
+            "residual_mV": 0.0,
+            "threshold": 66.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 1200,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "slow",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "short",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "long",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 1000
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "quiet",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 300,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "reject",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": true,
+            "name": "missing",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "balanced",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "wider",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "bound",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 1000
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "middle",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          }
+        ],
+        "refine": 1,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 5,
+          "name": "m5",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "refine",
+          "noise": 0.0,
+          "periods": 187,
+          "stage": "gan36",
+          "steps": 4,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "candidate",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "short",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 300,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "reject",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "balanced",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "wider",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "bound",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 1000
+          }
+        ],
+        "refine": 4,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 5,
+          "name": "m5",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "grid",
+          "noise": 0.0,
+          "periods": 187,
+          "stage": "gan36",
+          "steps": 8,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "candidate",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "balanced",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 50
+          }
+        ],
+        "refine": 8,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 5,
+          "name": "m5",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      },
+      {
+        "amplitude": 60.0,
+        "job": {
+          "R": 0.039,
+          "angle": 0.0,
+          "bias": 0.0,
+          "corner": 1,
+          "delay": 0,
+          "gain_scale": 0.31,
+          "ki": 0,
+          "kp": 0,
+          "name": "fast",
+          "noise": 0.0,
+          "periods": 94,
+          "stage": "gan36",
+          "steps": 1,
+          "uH": 8.8,
+          "volts": 50.4
+        },
+        "paths": [
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "candidate",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 100,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "short",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 300,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "reject",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "balanced",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 50
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "wider",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 25,
+            "missing": false,
+            "name": "bound",
+            "residual_mV": 0.0,
+            "threshold": 64.5,
+            "width_ns": 1000
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset",
+            "residual_mV": 25.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 0,
+            "missing": false,
+            "name": "offset_high",
+            "residual_mV": 50.0,
+            "threshold": 64.5,
+            "width_ns": 100
+          },
+          {
+            "filter_ns": 200,
+            "lag": 500,
+            "magnitude_mV": 200,
+            "missing": false,
+            "name": "middle",
+            "residual_mV": 0.0,
+            "threshold": 65.0,
+            "width_ns": 50
+          }
+        ],
+        "refine": 1,
+        "span": 187,
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 5,
+          "name": "m5",
+          "silicon": false,
+          "wide": true
+        },
+        "stride": 17
+      }
+    ],
+    "flags": [
+      "-Wno-WIDTH"
+    ],
+    "inputs": {
+      "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+      "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+      "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+      "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+      "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+      "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+      "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+      "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+      "revc/out/variants/0f802962f1d3bd55f6/node.sv": "0f802962f1d3bd55f664809250156bead12b586e9a9cbc3a2aa8474081cbc497",
+      "revc/out/variants/93c85182d77ab4b7e7/pair.sv": "93c85182d77ab4b7e71b6d77caa7132e954b1c0fb010a041379069cf977c614e",
+      "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+      "revc/out/variants/d5f983a57924d77935/machine.sv": "d5f983a57924d7793517d1c1adf41e1ed7c6ac75d23878e2f826d05548885632",
+      "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+      "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+      "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+      "revc/plant/hall.hpp": "5b3b5ed8fde91afb2095ed626c8d53a51fd44a104a82d1fcf18603b370a56263",
+      "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+      "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+      "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+      "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+      "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+      "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+      "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+      "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+      "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+      "revc/rtl/serial.sv": "13ab7e9d753c720e7952d602fe2d7fd151b8744ce21235b9751dde87ed20fd91",
+      "revc/tools/watch.cpp": "e0a7aef521da8c22f388f35c6cccb6bc1b9b03c46e359982c5dc3be61a7736f6"
+    },
+    "observed": "4d4cb47b4d9266b0486501e06ac5c21fce0aa2304b03dcb9e5fedc12cfc4370e",
+    "spec": {
+      "ceiling": 60,
+      "distribute": true,
+      "mult": 5,
+      "name": "m5",
+      "silicon": false,
+      "wide": true
+    },
+    "stimulus": "920a7f8148313228ebe01bf2eba930a11faebefa6ae44e2814dde6fefaca24bf"
+  },
+  "matched": [
+    {
+      "duty": "low_voltage",
+      "peak_A": 61.988735,
+      "variant": "m2",
+      "wave": "reference"
+    },
+    {
+      "duty": "late_55",
+      "peak_A": 59.235029,
+      "variant": "m2",
+      "wave": "reduced"
+    },
+    {
+      "duty": "late_60",
+      "peak_A": 64.331731,
+      "variant": "m2",
+      "wave": "charged"
+    },
+    {
+      "duty": "late_60",
+      "peak_A": 62.990124,
+      "variant": "m3",
+      "wave": "charged"
+    },
+    {
+      "duty": "late_60",
+      "peak_A": 61.837543,
+      "variant": "m5",
+      "wave": "charged"
+    }
+  ],
+  "tools": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  }
+}
