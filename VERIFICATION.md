@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**Add the [opposing pad check](board/rev-b/qualification/NEIGHBORS.md) to every contact review.** Reconcile all 4,028 named component pads, including both shield clips and the seven shunts’ joined sensing fingers. Test for a possible short as well as a missed connection. Confirm any conflict against the drawing, assembly process and unpacked artwork.
+
 **Run the [shunt contact and phase threshold checks](board/rev-b/qualification/SHUNTS.md) when the pickups, solder process, copper, sensor or thresholds change.** Keep a damaged-joint control, a separate ideal-contact baseline and both current signs. The [hole and terminal checks](board/rev-b/qualification/FIT.md) tie the panel and assembly scenarios to the actual component drawings.
 
 **Include [molding limits and label checks](board/rev-b/qualification/MOLD.md) in the component audit.** Run the placement test with the previous R1333 location as a negative example. Check signs, signal names and component marks in the actual unpacked artwork. Include [all sixteen capacitors](board/rev-b/qualification/BANK.md) and at least one unmatched replacement in brake heating studies.

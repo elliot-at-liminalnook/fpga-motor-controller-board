@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**[Check for contact with neighboring pads](NEIGHBORS.md) at all 145 order codes.** The modeled cases include a 15 V terminal reaching a ground print on an isolated converter and a supply terminal reaching the Ethernet reset. Hold assembly until the land, terminal and placement limits are reconciled.
+
 **[Check manufacturer changes by exact order](CHANGES.md).** The assembly site selects the center pad on U801. Check the lot before choosing stencil volume. A disconnected, terminated encoder pair also needs separate fault detection. The manufacturer change review covers all 145 codes and identifies which lack evidence.
 
 **[Check 128 recessed transistor leads and both module sockets](CONTACTS.md).** CadQuery read 24 solids from the supplier model. The old check counted empty space at each tip. The corrected comparison still finds contact under the loose placement assumptions. J2501 pin 52 can miss the paste in a separate trial.

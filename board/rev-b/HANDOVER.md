@@ -1,5 +1,7 @@
 # Revision B remains on engineering hold
 
+**December 14, 13:00 UTC. Preserve the [neighboring pad trials](qualification/NEIGHBORS.md) with the final archive.** All 145 order codes are covered. Sampled placements on U2401, U2402 and the six isolated converters can reach two printed nets. The 20 µm trial is a sensitivity comparison. It does not establish process capability. Complete the six-phase comparison, local reset sense and pulse checks. Retain the manufacturing hold.
+
 **December 14, 12:23 UTC. Keep the [feedback hold](qualification/ENCODERS.md) and [check the regulator lot](qualification/CHANGES.md).** For each of eight paths use the receiver output in tests. The FPGA lacks direct knowledge of the voltage between the two input wires. Recheck assembly origin ASH versus MEX for U801 before choosing a stencil.
 
 **December 14, 12:00 UTC. Use the [corrected transistor and socket checks](qualification/CONTACTS.md).** Regenerate the native thermal grid independently of the KiCad Thermal Sim job directory. The A-U 10 MHz inductance check passed on `e6318867`. The coupled detector run solved 20 of 32 external cases, with 12 step failures. Keep these separate from one-way tests and the alternative diode model.

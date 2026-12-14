@@ -1,5 +1,7 @@
 # Project state · December 14, 2026
 
+**The [neighboring pad check](board/rev-b/qualification/NEIGHBORS.md) found assembly risks at eight components.** A single shifted lead can reach solder and copper on two different signals in a model of the Ethernet chip, its protection circuit and six isolated converters. This is a placement sensitivity result. Keep assembly on hold.
+
 **The [encoder test](board/rev-b/qualification/ENCODERS.md) can miss eight false counts or a disconnected cable during a hold.** The FPGA still needs the full position decoder. [Manufacturer notices](board/rev-b/qualification/CHANGES.md) also identify the U801 underside by assembly site. Keep the stencil on hold pending lot confirmation.
 
 **All 128 [transistor leads](board/rev-b/qualification/CONTACTS.md) retain modeled overlap after excluding the recessed tips.** A separate socket trial found a 2.67 µm gap to paste at a 5 V lead. The 1,220-solid assembly model now allows 1.65 mm height for the two unmated sockets. Keep the joint and mating checks open.
