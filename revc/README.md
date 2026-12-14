@@ -127,3 +127,7 @@ Run `python3 -B -m revc.trip` for the [current protection study](../docs/rev-c/C
 ## Check late trips and unnecessary stops on actual switching patterns
 
 Run `python3 -B -m revc.native hall` to check the response against known steps and ramps. Run `python3 -B -m revc.duty` for the matching drive loss and original detector cases. Then run `python3 -B -m revc.watch` for the [separate protection experiment](../docs/rev-c/WATCH.md). The exact switching and rotor state comes from the running logic and plant. The added detector, injected disturbances and gate response remain models. Raw per-event records go under `revc/out/watch`.
+
+## Check three current ranges on the same drive
+
+Run `python3 -B -m revc.precision` for the [finger, arm and heavy-joint tests](../docs/rev-c/PRECISION.md). These reuse the C control loop with a separate profile and a speed fixture. Keep the half-gain case and the incorrect ratio. They test different ways a plausible signal can be wrong.
