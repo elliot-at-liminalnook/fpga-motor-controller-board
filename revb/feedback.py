@@ -23,17 +23,27 @@ class Encoder:
         self.index=None
         self.cpr=cpr
         self.error=None
-        self.last_sample=self.last_receipt=None
+        self.last_sample=self.last_receipt=self.last_poll=None
 
     def edge(self,a,b,z):
+        """Ideal differential instrument. The Rev B FPGA cannot see these voltages."""
         if self.error:return
         try:
-            i=GRAY.index(2*receive(a)+receive(b))
+            self.pins(receive(a),receive(b),receive(z))
+        except ValueError as e:self.error=str(e)
+
+    def pins(self,a,b,z):
+        """One binary output from each enabled AM26LV32E receiver."""
+        if self.error:return
+        try:
+            if any(type(bit) is not int or bit not in (0,1) for bit in (a,b,z)):
+                raise ValueError('pin')
+            i=GRAY.index(2*a+b)
             d=delta(i,self.prev,2)
             if d==-2:raise ValueError('transition')
             self.count+=d
             self.prev=i
-            if receive(z):
+            if z:
                 if self.count%self.cpr:raise ValueError('index position')
                 self.index=self.count
             # This fixture assumes a one-count Z pulse at the known zero.
@@ -42,9 +52,20 @@ class Encoder:
                 raise ValueError('index missing')
         except ValueError as e:self.error=str(e)
 
+    def reference_ready(self,now):
+        """Poll every control interval, even when the absolute cable is quiet."""
+        if self.error or self.last_sample is None:return False
+        if (not valid_time(now) or now<self.last_receipt or now-self.last_sample>100
+                or (self.last_poll is not None and now<self.last_poll)):
+            self.error='reference expired'
+            return False
+        self.last_poll=now
+        return True
+
     def verify(self,frame,now,velocity):
         if self.error:return False
-        if not valid_time(now) or not valid_sample(velocity):
+        if (not valid_time(now) or not valid_sample(velocity)
+                or (self.last_poll is not None and now<self.last_poll)):
             self.error="invalid reference input"
             return False
         if not isinstance(frame,(bytes,bytearray)) or len(frame)!=10 or crc32(frame[:6])!=int.from_bytes(frame[6:],'little'):

@@ -1,5 +1,7 @@
 # Project state · December 14, 2026
 
+**The [encoder test](board/rev-b/qualification/ENCODERS.md) can miss eight false counts or a disconnected cable during a hold.** The FPGA still needs the full position decoder. [Manufacturer notices](board/rev-b/qualification/CHANGES.md) also identify the U801 underside by assembly site. Keep the stencil on hold pending lot confirmation.
+
 **All 128 [transistor leads](board/rev-b/qualification/CONTACTS.md) retain modeled overlap after excluding the recessed tips.** A separate socket trial found a 2.67 µm gap to paste at a 5 V lead. The 1,220-solid assembly model now allows 1.65 mm height for the two unmated sockets. Keep the joint and mating checks open.
 
 **Confirm the [supply format](board/rev-b/qualification/PACKING.md) for the controller on PCB `e6318867`.** Yageo gives conflicting reel counts for 38 capacitors. A Bourns tape length disagrees with its pitch and quantity. The [shield clearance](board/rev-b/qualification/SHIELD.md) under C2412 also needs a cleaning and insulation decision.

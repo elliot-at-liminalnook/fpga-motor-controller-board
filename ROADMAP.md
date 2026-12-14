@@ -17,6 +17,8 @@ No milestone authorizes orders, external distribution, fabrication, programming 
 
 ### Prove what connects before closing the loop
 
+Start with [the eight traced receiver paths](board/rev-b/qualification/ENCODERS.md). Reuse the false movement, missing cable and stale-reference tests. Use only actual receiver output pins in the FPGA. Keep the simulated wire voltages for scoring and fault injection.
+
 1. Freeze the final schematic, routed board connectivity, component and assembly variants, pin assignments, FPGA source, constraints, clock reports and simulation versions by hash. Map every physical pin to a logic port, direction, voltage domain, polarity and electrical function. Independently check the expected mapping against drawings and netlists. Record floating pins and pulled defaults.
 2. Trace both axes from command queues through timing, enable veto, gate drivers, switching delay, windings and loads. Trace current conversion, filter delay, sample clocks, encoder timing and direction back to control. Include power-up, all clock crossings, missing supplies and the independent shutdown circuitry. Implement missing logic before claiming coverage. Maintain a register of bypassed interfaces, substituted models, consequences and exit tests.
 3. Run the implemented logic in Verilator. Feed its outputs into a time-aligned circuit and motulator plant. Return sampled signals through the implemented inputs at their actual rates. Close the loop continuously. Use fast models for motion and replay selected edges and faults in ngspice and Xyce. Establish error bounds on the reductions at matched temperatures, loads and supplies. Check conservation, timing and mechanical response with independent calculations.

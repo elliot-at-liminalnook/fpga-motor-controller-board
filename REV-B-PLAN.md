@@ -98,6 +98,8 @@ Reproduce failures before editing the source. Rerun the checks that depend on a 
 
 ### Component qualification for every ordering code
 
+**December 14, 12:23 UTC.** The [manufacturer change review](board/rev-b/qualification/CHANGES.md) resolves the U801 site-to-pad mapping. [A cable fault](board/rev-b/qualification/ENCODERS.md) can hide behind valid-looking digital levels. Preserve these checks when generating the final report. Keep the decoder and actual lot on hold.
+
 **December 14, 00:04 UTC · owner change.** Add a reproducible [component qualification report](board/rev-b/qualification/README.md) to the original manufacturing package. The owner extended the project once from December 14 at 13:48 to **19:48 UTC** (14:48 EST), 30 hours after December 13 at 13:48 UTC. Reserve **15:48–19:48 UTC** for stabilization, final regression tests, exports, independent readback of the actual archive and documentation.
 
 **December 14, 01:48 UTC.** The session limit refreshed past the owner’s deadline. The earlier runtime conflict is resolved. Keep the single 30-hour project window and the reserved four hours. Use the added time for source verification, sizing, circuit stress, corrections and reruns. Keep [the integrated simulation](ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) after the current deliverables.
