@@ -84,8 +84,8 @@ def main(args):
     for h in args.h:
         rows=run(c,h)
         table(FOLDER/'dc'/f'{h:g}'/'sense.csv',
-              'Leg Case ADC_A Positive_A Negative_A INN_mV INP_mV Comparator_mV RefLow_mV Sense_mV AVDDdrop_mV VDD1drop_mV',
-              rows)
+              'Leg Case ADC_A Positive_A Negative_A INN_mV INP_mV Comparator_mV RefLow_mV Sense_mV AVDDdrop_mV VDD1drop_mV PCB Mesh',
+              [r+[c.header['sha256'],h] for r in rows])
         curr=np.array([r[2:] for r in rows])
         if last is not None:
             diff=abs(curr-last).max(axis=0)

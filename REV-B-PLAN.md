@@ -133,3 +133,7 @@ PCB `741df113` clears all 120 [restricted areas beneath the contacts](board/rev-
 ### More space beside the reference and visible polarity marks
 
 At 09:49 UTC, PCB `e6318867` passed KiCad design rules and schematic comparison after the [R1333 move and new top legend](board/rev-b/qualification/MOLD.md). Preserve the earlier `741df113` geometry as a comparison case. Regenerate copper, field, analog, thermal and manufacturing evidence on the new board. Recheck the 13 tools, all part applications, [current sharing in the full brake bank](board/rev-b/qualification/BANK.md) and the final ZIP. Retain the owner’s [follow-on simulation](ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) after this package.
+
+### The assembled shunts change both the reading and shutdown
+
+On `e6318867` all seven [sensing resistors](board/rev-b/qualification/SHUNTS.md) now include the modeled solder contacts. Retain the 60 A goal. Recheck switching beyond the previous 72 A case and compare calibration options on temperatures excluded from the fit. Treat the [panel, hole and solder fits](board/rev-b/qualification/FIT.md) as conditional assembly evidence. Complete the archive comparison before moving to the [integrated simulation](ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine).

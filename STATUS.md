@@ -1,5 +1,9 @@
 # Project state · December 14, 2026
 
+**The 60 A phase peak remains unverified on PCB `e6318867`.** The [assembled shunt model](board/rev-b/qualification/SHUNTS.md) gives 56.24–71.71 A for a hot reference case into the motor. A single resistor cannot fit every assumed trip inside the earlier 60–72 A comparison. The 72 A case describes simulation coverage. Keep both current directions and short-circuit delay on hold.
+
+**The [Ethernet holes match the drawing](board/rev-b/qualification/FIT.md).** Lateral alignment can still consume all of the panel clearance. The smaller flexible capacitors retain the 0.66 mm pad gap. Verify solder spread and mask alignment at the gate diodes.
+
 **PCB `e6318867` passes KiCad layout and schematic checks.** The [clearance correction](board/rev-b/qualification/MOLD.md) moves R1333 by 0.50 mm and adds polarity marks and terminal labels. Regenerate board-specific evidence and the manufacturing package on this revision. The [brake bank study](board/rev-b/qualification/BANK.md) found a risk with mixed-age capacitor replacements. Keep the engineering hold.
 
 **The [module contact study](board/rev-b/qualification/SOCKET-POWER.md) flags current imbalance.** A single favorable contact can carry 0.685 A in a 1 A load case. Check the actual contact resistances and module load against the 0.30 A rating. The revised [JST envelope comparison](board/rev-b/qualification/ALIGNMENT.md) covers ten connectors with a corrected 7.3 mm reference height.

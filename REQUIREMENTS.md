@@ -1,5 +1,7 @@
 # Revision B requirements and evidence contract
 
+**Evidence for SEN3 and the H current proposal.** Keep the [assembled measurement path](board/rev-b/qualification/SHUNTS.md) separate from the independent analog trip. Compare both current directions, switch paths and a temperature outside the calibration data. Report the threshold and delay separately. The 60 A burst objective, 72 A stress case and later sensitivity trials carry no physical rating.
+
 [Power and protection](revb/RECOVERY.md) · The December 13 follow-up retains the holding requirement and existing release gates. One degree of travel, 18 N·m braking and 66/69 A trip points are test inputs only.
 
 The [vision](PRODUCT-VISION.md) sets priority. The owner brief of December 12 governs B. See the [implementation status by verification gate](revb/RESULT.md). None of these B tests has established a physical result. IDs are stable across variants. One owner requirement may have several engineering tests. A target is a falsifiable starting point, never permission to operate.
