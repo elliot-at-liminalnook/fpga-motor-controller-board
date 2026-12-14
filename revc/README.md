@@ -119,3 +119,7 @@ Run `python3 -B -m revc.clarke` and `python3 -B -m revc.formal_run clarke` for [
 ## Challenge the voltage spike model with independent measurements
 
 Run `python3 -B -m revc.ring` and then `python3 -B -m revc.edge_reference` for the [switching study](../docs/rev-c/RINGING.md). Add `--local` to verify the originals and, on the second command, extract the plotted times again. A disagreement at 30 A is retained. The circuit solvers see the same linear model. The manufacturer plots are from separate devices on other boards.
+
+## Separate normal peaks from a winding overload
+
+Run `python3 -B -m revc.trip` for the [current protection study](../docs/rev-c/CURRENT.md) after the carrier comparison. Add `--local` to recheck the [seven data sheets](reference/current-sources.csv). A positive threshold interval is conditional on the assigned errors. It does not qualify a shutdown circuit.

@@ -17,7 +17,7 @@ COMMANDS=[
     'revc.build acquisition','revc.native permission','revc.model',
     'revc.native motor','revc.native charge','revc.native bridge',
     'revc.baseline','revc.partner_check','revc.rotation','revc.schedule','revc.tracking',
-    'revc.clarke','revc.formal_run clarke','revc.frames','revc.sweep',
+    'revc.clarke','revc.formal_run clarke','revc.frames','revc.sweep','revc.trip',
 ]
 
 

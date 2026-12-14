@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C11 · engineering, December 14.** Evaluate [two-sided analog current protection](docs/rev-c/CURRENT.md) separately from precision feedback. Compare the Hall output with corrected shunts. Require adequate accuracy, ramp response and noise margin at both polarities. A winding overload study cannot establish survival of a direct short.
+
 **D-C10 · engineering, December 14.** Compare [slower edges and shorter power loops](docs/rev-c/RINGING.md) with added damping. Treat phase current interruption, voltage slew and the unpowered motor as separate failure cases. Preserve the switch-model discrepancy. A computed peak carries no switching qualification.
 
 **D-C9 · engineering, December 14.** Preserve the full [17-bit phase difference](docs/rev-c/ARITHMETIC.md) in C controllers. Test [fractional pulse scheduling at 40 kHz](docs/rev-c/CARRIER.md) first for the synthetic heavy motor. Keep faster switching for low inductance and lower-cost alternatives for lighter jobs. Verify [gate supplies and interlocks](docs/rev-c/STAGES.md) before selecting a switch. A simulated overload success leaves every hardware limit in force.

@@ -20,6 +20,8 @@ The [full-current test](docs/rev-c/ARITHMETIC.md) found a 60 A input could read 
 
 The [switching study](docs/rev-c/RINGING.md) reproduced linear transients in two circuit solvers. Its first peak still differs by up to 5 V from EPC2361 measurements on another board. Switching qualification remains open.
 
+The [overload comparison](docs/rev-c/CURRENT.md) found the Hall sensor's warning alone cannot separate 62 A from 72 A across its specified error. A separate comparator could do so at a modeled 0.5 µs sensor delay with up to 38 mV of extra error. Hardware timing, noise and short protection remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

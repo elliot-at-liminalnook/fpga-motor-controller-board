@@ -20,6 +20,8 @@ The [signed arithmetic proof](../docs/rev-c/ARITHMETIC.md) fixes an intermediate
 
 The [ringing screen](../docs/rev-c/RINGING.md) favors investigating a shorter loop with adjustable transitions before adding damping. It needs a nonlinear device and driver model. A published reference waveform differs by up to 5 V. Keep voltage stress and independent shutdown as separate checks.
 
+The [overload intervals](../docs/rev-c/CURRENT.md) favor a separate comparator on the Hall output for further tests. The built-in warning lacks the required accuracy for the 62–72 A study. Verify ramp response, nuisance trips, sensor common failures and hard shorts separately.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
