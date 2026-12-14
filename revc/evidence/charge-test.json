@@ -1,0 +1,30 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "clamp_points": 10005,
+    "forced_balance_J": 4.81792e-17,
+    "forced_current_A": 1.82853,
+    "forced_delta_A": 0.000308206,
+    "free_ring_error_A": [
+      0.000612618,
+      0.000153252,
+      3.8319e-05
+    ],
+    "iterations": 3,
+    "loss_J": 0.0024304,
+    "worst_step_energy_J": 5.42101e-20
+  },
+  "sources": {
+    "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "revc/plant/motor.hpp": "63ffb9033c20f2416dddbb9a62ca9bcf63109ae3777bccec315d6c10b0a38aca",
+    "revc/test/charge.cpp": "5eb16ec662a8b230bade9d0287687ecf1e6ac9d2befb294e1a7bf9707d7b46cd"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

@@ -3,11 +3,14 @@ import argparse
 import json
 import subprocess as sp
 from .held import HERE,ROOT,WORK,EVIDENCE,canonical,digest,need,data_hash
-from . import circuit
+from . import circuit,analog
 
 CXX=('g++','-O2','-std=c++17','-Wall','-Wextra','-Werror')
 PERMIT=('plant/permission.hpp','plant/permission.inc')
-SUITES={'permission': ('test/permission.cpp',*PERMIT,'circuit.py','evidence/permission.json')}
+SUITES={'bridge': ('test/bridge.cpp','plant/bridge.hpp','plant/sites.hpp',*PERMIT),
+        'charge': ('test/charge.cpp','plant/motor.hpp','plant/charge.hpp'),
+        'motor': ('test/motor.cpp','plant/motor.hpp','plant/charge.hpp'),
+        'permission': ('test/permission.cpp',*PERMIT,'circuit.py','evidence/permission.json')}
 
 
 def compile_native(name,source,files,extra=()):
@@ -28,6 +31,8 @@ def compile_native(name,source,files,extra=()):
 
 def verify(name,record=False):
     circuit.verify()
+    if name=='bridge':
+        analog.verify()
     source,*files=[HERE/p for p in SUITES[name]]
     binary,info=compile_native(name,source,files)
     observed=json.loads(sp.check_output(['nice','-n','12',str(binary)],cwd=binary.parent,timeout=60))

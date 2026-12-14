@@ -1,0 +1,31 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "comparator_ns": 333.3333,
+    "earliest_trips_at_60_A": true,
+    "independent_inhibits": 36,
+    "nominal_trips_at_60_A": false,
+    "rejected_short_pulses": 12,
+    "turn_on_ns": [
+      1277.778,
+      1291.667,
+      1284.722,
+      1288.194
+    ]
+  },
+  "sources": {
+    "revc/plant/bridge.hpp": "3b59ebb5f23bcada708d1b6d5821a4a8659b47b02fd69b4e86533c62d5cb13c1",
+    "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+    "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+    "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+    "revc/test/bridge.cpp": "9273608e676cac15ce57b4bc872c6eed857ba20a290234c8c6fd02d82432bc7f"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

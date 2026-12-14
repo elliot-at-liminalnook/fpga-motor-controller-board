@@ -2,6 +2,8 @@
 
 **This is a local simulation and architecture study.** Use the [study plan](../REV-C-PLAN.md), [requirements](../REQUIREMENTS.md) and [test contract](../docs/rev-c/TRIALS.md). The [held dual controller](../board/rev-b/HANDOVER.md) supplies one test article. No new PCB, purchase or hardware operation is authorized. All power limits remain open.
 
+Run `python3 -B -m revc.check` from the repository root for the [serial recorded checks](check.py). This command never regenerates expected results.
+
 ## Evidence rules
 
 - The held board, its design records and the existing FPGA source are read-only inputs. The reference map in `reference/held-locations.cst.txt` is a byte copy of the proposed pin list from the engineering workspace. Its hash is in the archived module mapping audit. That list assigns locations only. Clock and timing closure require separate evidence.
@@ -30,3 +32,16 @@ Run `python3 -B -m revc.native permission`. The [permission results](../docs/rev
 ## Exercise the assembled digital path
 
 Run `python3 -B -m revc.model` for the [scripted interface test](../docs/rev-c/INTEGRATION.md). It checks the held sources, receiver, [pin binding](pins.py) and wired permission model before using Verilator. Run `python3 -B -m unittest revc.test.test_circuit` to verify deterministic generation, changed components and a forced broken logic input. The pin records can be regenerated with `python3 -B -m revc.pins --record` after reviewing changes. Regenerate test results with `python3 -B -m revc.model --record`.
+
+## Validate the motor and power path
+
+The [electrical reference tests](../docs/rev-c/PLANT.md) use SI units, a floating neutral and a separate calculation of power and energy. Commands below check source versions and stored outcomes.
+
+~~~sh
+python3 -B -m revc.analog
+python3 -B -m revc.native motor
+python3 -B -m revc.native charge
+python3 -B -m revc.native bridge
+~~~
+
+The archived timing, gain and protection tables supply assumptions. `python3 -B -m revc.analog --record` refreshes the [reduction](evidence/analog.json) and [lookup table](plant/sites.hpp). Use `--record` on individual native checks only after reviewing changed behavior.

@@ -1,0 +1,32 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "KCL_A": 1.00364e-13,
+    "RL_max_error_A": 8.53812e-09,
+    "coast_recovery_fraction": 0.9466379,
+    "gate_states": 27,
+    "position_rad": 0.00137372,
+    "relative_balance": [
+      2.53073e-06,
+      1.26536e-06,
+      6.32685e-07
+    ],
+    "shoot_through_rejected": 37,
+    "short_circuit_error_A": 2.06927e-11,
+    "speed_rad_s": 0.909649,
+    "step_1_4_delta_A": 0.000505369
+  },
+  "sources": {
+    "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "revc/plant/motor.hpp": "63ffb9033c20f2416dddbb9a62ca9bcf63109ae3777bccec315d6c10b0a38aca",
+    "revc/test/motor.cpp": "f05349951d5fa2b76e119365fe5395b8c6f74e58b63e1eed9ab04dd3f1bed170"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

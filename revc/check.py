@@ -1,0 +1,49 @@
+"""Serial, offline checks. Never start a build on a frozen revision."""
+from pathlib import Path
+import os
+import re
+import runpy
+import subprocess as sp
+import sys
+
+from .held import HERE,ROOT,need
+
+COMMANDS=[
+    'unittest discover -s revc/test',
+    'revc.build acquisition','revc.native permission','revc.model',
+    'revc.native motor','revc.native charge','revc.native bridge',
+]
+
+
+def documents():
+    runpy.run_path(str(ROOT/'docs/rev-b/check.py'))['documents']()
+    parts=[*HERE.glob('*.md'),*(ROOT/'docs/rev-c').glob('*.md')]
+    n=0
+    for p in parts:
+        s=p.read_text()
+        for url in re.findall(r'\]\(([^)]+)\)',s):
+            if '://' in url or url.startswith('mailto:'):
+                continue
+            name,_,fragment=url.partition('#')
+            dest=(p.parent/name).resolve() if name else p
+            need(dest.is_relative_to(ROOT) and dest.exists(),f'{p} broken link {url}')
+            if fragment:
+                body=dest.read_text()
+                anchors=[re.sub(r'[^\w -]','',h.lower().strip()).replace(' ','-')
+                         for h in re.findall(r'^#+ (.+)$',body,re.M)]
+                need(fragment in anchors or f'id="{fragment}"' in body,f'{p} missing {url}')
+            n+=1
+    print('PASS',len(parts),'C documents and',n,'local references',flush=True)
+
+
+def run():
+    env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MPLBACKEND='Agg')
+    documents()
+    for cmd in COMMANDS:
+        print('>>',cmd,flush=True)
+        sp.run([sys.executable,'-B','-m',*cmd.split()],cwd=ROOT,check=True,env=env)
+    print('All recorded outcomes reproduced. Unresolved engineering findings remain on hold.')
+
+
+if __name__=='__main__':
+    run()
