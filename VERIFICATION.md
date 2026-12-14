@@ -83,6 +83,8 @@ REP1, FUT1. Verify A archive and reference tests independently. Keep B evidence 
 
 ### Component review with V2, V3, V7 and V10
 
+Use [order-family and per-use checks](board/rev-b/qualification/STRESS.md) on each generated board. Confirm both ends, tolerance and construction. Count partial pulse, cooling and cable-fault checks separately. Each power change must pass the [startup comparison](board/rev-b/qualification/LOGIC.md), fitted network check, damaged fixtures, independent maker dimensions and the full voltage-drop and trip matrix. Include the measured response of the FPGA module and power rails before releasing a voltage setting.
+
 [Compare all transistor mask and stencil openings to the drawing vectors](board/rev-b/qualification/TOLL.md). A count alone missed two misplaced deposits per device. Check the metal under the mask after filling the board. Repeat the [other device contact checks](board/rev-b/qualification/DEVICES.md) including unused pins and mechanical tabs.
 
 Require the [per-order-code record](board/rev-b/qualification/README.md) and the per-use comparisons on the extracted manufacturing ZIP. Count fitted devices separately from DNP, board features and mounting holes. Any missing, duplicate or extra reference, wrong side, ordering suffix or mismatched population must be visible. The independent expected values come from manufacturer records. Evidence unavailable at a given bias, temperature or fault stays open even if the solver passes.

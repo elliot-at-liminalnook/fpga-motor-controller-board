@@ -58,8 +58,8 @@ class BeforeStart(unittest.TestCase):
         from guard_screen import feedback
         # Opposite errors on both RT0603 parts, 70 nA feedback leakage.
         for side,ref in ((-1,.495),(1,.510)):
-            top=55600.*(1.+.0035*side)
-            bottom=10000.*(1.-.0035*side)
+            top=56200.*(1.+.0035*side)
+            bottom=10200.*(1.-.0035*side)
             current=ref/bottom+side*70.e-9
             ratio,v=feedback(actual(),'3V3',side)
             self.assertAlmostEqual((1.+ratio)*v,ref+top*current,places=10)

@@ -17,10 +17,11 @@ C10='CC0805KKX7R7BB106'
 C22='CC1210KKX7R8BB226'
 C01='CC0603KRX7R9BB104'
 C47='CC0805KKX7R6BB475'
+V3=.50*(1+56.2/10.2)
 SPECS={
     OLD:((C47,None,C10),2.2,3.288,10.,47.,(450.,900.,1800.)),
-    SLOW:((C10,C01,C22),.47,3.28,12.,200.,(530.,880.,1300.)),
-    LATCH:((C10,C01,C22),.47,3.28,12.,200.,(180.,300.,440.))}
+    SLOW:((C10,C01,C22),.47,V3,12.,200.,(530.,880.,1300.)),
+    LATCH:((C10,C01,C22),.47,V3,12.,200.,(180.,300.,440.))}
 P5=3.0  # TPS62933 recommended output, A. Not a dynamic current limit.
 
 
@@ -143,7 +144,7 @@ def sequencer():
 def topology(board):
     """Require the parts and pin roles assumed in the installed ramp model.
 
-    Reference values follow the 3.28 V and 4.25 V design points in LOGIC.md.
+    Reference values follow the 3.255 V and 4.25 V design points in LOGIC.md.
     TI SLVSG98B p4 and SBVS050N pp3–4 specify pin order in the top view.
     """
     k10='RC0603FR-0710KL'
@@ -152,8 +153,8 @@ def topology(board):
         'U902':(SLOW,'5V GND GND DC_FB33 3V3 PG33 DC_SW33 DC_EN33'),
         'U903':('TPS3808G33DBVR','DC_RAMP_OK GND 5V DC_TWAIT DC_ARM5 5V'),
         'L902':('SRP4020TA-R47M','DC_SW33 3V3'),
-        'R903':('RT0603BRD0755K6L','3V3 DC_FB33'),
-        'R904':(rt10,'DC_FB33 GND'),'R905':(k10,'3V3 PG33'),
+        'R903':('RT0603BRD0756K2L','3V3 DC_FB33'),
+        'R904':('RT0603BRD0710K2L','DC_FB33 GND'),'R905':(k10,'3V3 PG33'),
         'R906':('RT0603BRD073K83L','5V DC_ARM5'),'R907':(rt10,'DC_ARM5 GND'),
         'R908':(k10,'5V DC_RAMP_OK'),'R909':(k10,'DC_RAMP_OK DC_EN33'),
         'R910':(k10,'DC_EN33 GND'),

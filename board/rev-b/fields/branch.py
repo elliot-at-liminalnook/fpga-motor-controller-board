@@ -9,6 +9,7 @@ import math
 from metal import FOLDER,Cache,table
 from loads import model
 from buck import number
+from rail_budget import stages
 
 
 @dataclass(frozen=True)
@@ -74,7 +75,7 @@ def hcs_min(vcc):
 
 def before():
     for label,choice in [('original',ORIGINAL),('board',fitted())]:
-        supply=3288. if label=='original' else 3280.
+        supply=3288. if label=='original' else 1000.*stages['3V3'].volts
         t=choice.open_us(supply*.5,supply*10/(30.5+choice.top))
         print(label,choice,'zero-leakage disconnect µs',t,
               f'flat {supply/1000:g} V low margin mV',hcs_min(supply)-choice.low)

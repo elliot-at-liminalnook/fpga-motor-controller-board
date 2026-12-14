@@ -8,6 +8,7 @@ import numpy as np
 from scipy.linalg import expm
 from scipy.optimize import brentq
 from branch import fitted
+from rail_budget import stages
 from trip_study import ladder
 from brake_spice import clean
 from metal import FOLDER,Cache,table
@@ -29,7 +30,7 @@ class Mode:
         return f'{self.kind}-{self.start:g}-{self.step:g}-{self.leak:g}-{self.wire:g}-{self.detector:g}'
 
 
-SUPPLY=3280.  # 0.5 V times (1 + 55.6 / 10), mV
+SUPPLY=1000.*stages['3V3'].volts  # 0.5 V times (1 + 56.2 / 10.2), mV
 TAU=9.6/math.log(200.)
 ROOT=FOLDER/'lost-signal'
 

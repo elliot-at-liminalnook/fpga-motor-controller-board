@@ -11,7 +11,7 @@ from rail_caps import stages
 from guard_screen import actual,window,shifted
 from rail_result import FOLDER,states
 
-OPTIONS=[(55.6,10.,'initial K option, E192'),(56.2,10.2,'two stocked values on board'),
+OPTIONS=[(55.6,10.,'initial K option, E192'),(56.2,10.2,'two existing values on board'),
          (113.,20.5,'second pair on board'),(56.,10.,'E24'),
          (55.5,10.,'45.3 + 10.2, extra position'),(114.,20.5,'113 + 1, extra position')]
 

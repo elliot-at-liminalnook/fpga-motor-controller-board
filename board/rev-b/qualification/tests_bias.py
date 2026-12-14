@@ -45,7 +45,7 @@ class Bias(unittest.TestCase):
                        ('CC1210KKX7R0BB225',.816)]:
             y=interpolate(graphs[code],50.4)[0]*sheets[code]['nominal']*1.e6
             self.assertLess(abs(y/x-1.),.02)
-        live=bank(board,graphs,sheets,[net('3V3')],3.28)
+        live=bank(board,graphs,sheets,[net('3V3')],3.254901960784314)
         self.assertAlmostEqual(live['nominal_uF'],79.91)
         old={**board,'C909':{**board['C909'],'mpn':'CC0805KKX7R7BB106'}}
         q=bank(old,graphs,sheets,[net('3V3')],3.288)

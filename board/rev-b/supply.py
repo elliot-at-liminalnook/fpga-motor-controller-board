@@ -76,14 +76,14 @@ def logic(b):
     b.testpoint('TP5',F)
     b.page('logic','3.3 V bank power and delayed start',
            'U903 detects the 5 V supply before U902 can start. Separate circuits supervise the 3.3 V output.',
-           'The K version starts slowly. Pin 5 senses the output at L902. Analog feedback targets 3.28 V.')
+           'The K version starts slowly. Pin 5 senses the output at L902. Analog feedback targets 3.255 V.')
     sw,fb,en,ok,arm,ct=b.local('SW33','FB33','EN33','RAMP_OK','ARM5','TWAIT')
     b.ic('U3','TPS628303KRZER','bh:TI_RZE0008A',
          'SLVSG98B pp3-7 K start, RZE pins p4, divider pp16-17, drawing pp38-40',
          'VINp GNDp MODEi FBi VOSi PGc SWo ENi',[F,G,G,fb,V,'PG33',sw,en])
     b.cap('CIN3','10u',F,G)
-    b.r('FT','55K6',V,fb,prec=True)
-    b.r('FB','10K',fb,G,prec=True)
+    b.r('FT','56K2',V,fb,prec=True)
+    b.r('FB','10K2',fb,G,prec=True)
     b.cap('HF3','100n',F,G)
     val,pn,fp=COILS[V]
     b.add('L3','L',val,'Bourns',pn,fp,pn+' p1. Check hot saturation and loss','1a 2a',[sw,V])

@@ -70,12 +70,13 @@ class Wiring(unittest.TestCase):
         from thermistor import indicated
         prior=3.465
         disturbance=lambda c,p:sample(597065.,c*1.e-9,1.e-6,p,Rs=629.4,prior=prior)[0]*1.e3
-        self.assertGreater(indicated(1640.-disturbance(5.,.00005)),40.)
-        self.assertGreater(indicated(1640.-disturbance(50.,.00005)),39.)
+        self.assertGreater(indicated(1627.450980392157-disturbance(5.,.00005)),40.)
+        self.assertGreater(indicated(1627.450980392157-disturbance(50.,.00005)),39.)
         self.assertGreater(disturbance(5.,.05),8.2)
         self.assertLess(disturbance(50.,.10),.9)
         self.assertAlmostEqual(indicated(1644.,3288.),25.,places=7)
-        self.assertAlmostEqual(indicated(1640.),25.,places=7)
+        self.assertAlmostEqual(indicated(1640.,3280.),25.,places=7)
+        self.assertAlmostEqual(indicated(1627.450980392157),25.,places=7)
         self.assertTrue(math.isnan(indicated(4000.)))
 
 

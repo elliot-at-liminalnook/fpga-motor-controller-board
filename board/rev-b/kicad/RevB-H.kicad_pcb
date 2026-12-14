@@ -69434,7 +69434,7 @@
 				)
 			)
 		)
-		(property "Value" "10K"
+		(property "Value" "10K2"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -69480,7 +69480,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0603BRD0710KL"
+		(property "MPN" "RT0603BRD0710K2L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)
@@ -204684,7 +204684,7 @@
 				)
 			)
 		)
-		(property "Value" "55K6"
+		(property "Value" "56K2"
 			(at 0 1.43 180)
 			(layer "F.Fab")
 			(hide yes)
@@ -204730,7 +204730,7 @@
 				)
 			)
 		)
-		(property "MPN" "RT0603BRD0755K6L"
+		(property "MPN" "RT0603BRD0756K2L"
 			(at 0 0 0)
 			(layer "F.Fab")
 			(hide yes)

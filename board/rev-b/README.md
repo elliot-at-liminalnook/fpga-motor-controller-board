@@ -12,7 +12,7 @@ The [initial switching study](fields/SWITCH-TRIAL.md) found 243 V in one stress 
 
 [The switching-loop study](fields/LOOPS.md) accounts for current returning through the filled copper. At 10 MHz the A-U power circuit gives 6.45 or 13.27 nH depending on how nearby conductors respond. The frame, package paths and wiring remain uncertain.
 
-[Brake startup and logic power](fields/POWER.md) changed after simulation exposed a false brake command and a possible shutdown on a healthy supply. The board uses an 8 V turn-on threshold for the brake drivers and targets 3.288 V for logic. A supply fault can still take the module outside its recommended voltage range.
+[Brake startup and logic power](fields/POWER.md) changed after simulation exposed a false brake command and a possible shutdown on a healthy supply. The board uses an 8 V turn-on threshold for the brake drivers and a [sequenced 3.3 V supply](qualification/LOGIC.md). A supply fault can still take the module outside its recommended voltage range.
 
 The [reinforced positive feed](fields/FEED.md) cut modeled loss by 15% in the 60 A far-switch case. Use the revised 16-hole chassis pattern. Keep the fastener or standoff contact diameter within 6 mm, and insulate the back surface from the frame.
 

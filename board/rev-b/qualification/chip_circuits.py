@@ -38,7 +38,7 @@ DRIVE=(15.39,16.5)
 FLOAT=(15.275,16.5)
 SAFE=(12.,14.)
 SENSE=(5.,5.5)
-BANK=(3.28,3.6)
+BANK=(.5*(1+56.2/10.2),3.6)
 LOGIC=(3.3,3.6)
 LEGS=('AU','AV','AW','BU','BV','BW')
 
@@ -229,7 +229,7 @@ def logic(s):
     s.bypass('CIN3','5V',SENSE,'10u')
     s.bypass('HF3 CSEQ','5V',SENSE)
     s.bypass('COUT3',target='22u')
-    s.ladder('FT FB',[55600,10000],['3V3','DC_FB33','GND'],BANK,'logic feedback')
+    s.ladder('FT FB',[56200,10200],['3V3','DC_FB33','GND'],BANK,'logic feedback')
     s.pull('PG',10000,'PG33')
     s.ladder('UT UB',[3830,10000],['5V','DC_ARM5','GND'],SENSE,'5 V start detector')
     s.r('PU',10000,'5V','DC_RAMP_OK',SENSE,'reset pull-up')
@@ -312,7 +312,7 @@ def safety(book):
         for key in ('EXTERNAL','HELD','KEY','STOP'):
             sig=pre+key
             for tag,first,last in [('IN',sig+'_RET',sig),('OUT','3V3',sig+'_SRC')]:
-                s.r(tag+key,330,first,last,(3.28*330/5360,3.6),'permission contact',
+                s.r(tag+key,330,first,last,(BANK[0]*330/5360,3.6),'permission contact',
                    model='closed contact / shorted end',
                    todo='Check connector faults and field wiring isolation.')
             s.low('DOWN'+key,4700,sig)

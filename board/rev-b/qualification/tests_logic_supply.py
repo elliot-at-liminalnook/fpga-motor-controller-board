@@ -59,9 +59,9 @@ class LogicSupply(unittest.TestCase):
         self.assertLess(z['reset_sink_max_mA'],1.)
         self.assertLess(z['en_off_max_V'],.35)
         self.assertGreater(z['en_on_min_V'],.8)
-        # 3.28 V in 180 µs to 95% would exceed the Gowin 15 mV/µs ramp.
-        self.assertGreater(.95*3280/180,15.)
-        self.assertLess(.95*3280/530,15.)
+        # 3.255 V in 180 µs to 95% would exceed the Gowin 15 mV/µs ramp.
+        self.assertGreater(.95*3254.902/180,15.)
+        self.assertLess(.95*3254.902/530,15.)
 
     def test_sequencing(self):
         s=sequencer()

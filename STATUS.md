@@ -2,6 +2,10 @@
 
 **Active priority** — [Revision B physical design](board/rev-b/README.md) through the [manufacturing package](REV-B-PLAN.md#physical-board-run). The earlier checkpoint below describes the model and single-leg study. No physical work is authorized.
 
+**PCB `687ca4dd` uses two [standard feedback values](board/rev-b/qualification/LOGIC.md).** It passed 100 board tests, 70 qualification tests and 20 power and sensor tests. The schematic, solder clearance and filled layout pass. The comparison covers 145 component codes. The startup estimate peaks at 2.817 A. A rising regulator fault could still put 3.520 V on an FPGA bank before the motor stop trips. The module supply stays connected. Preserve that fault for review.
+
+**PCB `44287182` adds [a delayed logic supply](board/rev-b/qualification/LOGIC.md).** The 5 V demand estimate fell from 3.47 A to 2.83 A under the high startup load. All 100 board regressions, 70 component tests and 20 related supply and sensor tests passed. The [passive checks](board/rev-b/qualification/STRESS.md) now compare two manufacturer sources for every small resistor and ceramic capacitor.
+
 **PCB `161302fe` corrects [32 misplaced solder deposits and the transistor mask](board/rev-b/qualification/TOLL.md).** All 800 transistor apertures match the drawing. Filled copper covers all 48 exposed areas. The [latest device checks](board/rev-b/qualification/DEVICES.md) matched 639 contacts. All 69 board tests and 54 component tests passed. The electrical load review and final archive checks remain open. Repeat switching and thermal calculations on this revision.
 
 **The [TI package review](board/rev-b/qualification/TI.md)** at `7d23bca` checks all 37 TI codes in 139 positions. The revised Ethernet stencil passed the geometric checks. Keep the printing process on hold. The [switching loop cross-check](board/rev-b/independent/LOOP.md) passed on the earlier capacitor revision. Remaining maker and archive checks continue.
@@ -14,7 +18,7 @@ The owner added [component qualification for every final ordering code](REV-B-PL
 
 The owner prioritized [thirteen independent checks](board/rev-b/independent/README.md) on the routed board and extracted package. The [revised fault detector](board/rev-b/fields/DETECTOR.md) removed an ordinary switching violation in simulation. Hot leakage, motor backdrive and short-circuit energy remain open. See the [handoff](board/rev-b/HANDOVER.md) for remaining tests.
 
-The [dual H board](board/rev-b/kicad/RevB-H.kicad_pcb) is [fully routed](board/rev-b/README.md#both-motors-now-connect-to-the-control-section). Its 73-page schematic covers both motors. KiCad verified 4,031 symbol pins on 1,149 electrical parts. The filled six-layer layout has zero unconnected pairs, zero rule findings and zero schematic differences. The [corrected solder check](board/rev-b/qualification/SOLDER.md) exposed 19 holes too close to pads, including one 0.020 mm overlap. After moving the holes, every measured opening clears the 0.15 mm design minimum or meets it exactly.
+The [dual H board](board/rev-b/kicad/RevB-H.kicad_pcb) is [fully routed](board/rev-b/README.md#both-motors-now-connect-to-the-control-section). On `687ca4dd`, its 74-page schematic covers both motors. KiCad verified 4,053 symbol pins on 1,157 electrical references. The filled six-layer layout has zero unconnected pairs, zero rule findings and zero schematic differences. The [corrected solder check](board/rev-b/qualification/SOLDER.md) exposed 19 holes too close to pads, including one 0.020 mm overlap. After moving the holes, every measured opening clears the 0.15 mm design minimum or meets it exactly.
 
 The [retuned routing](board/rev-b/ethernet.py) corrected 0.06278 mm of Ethernet transmit mismatch on the detector board. The saved revision matches both signal groups to within 0.010 mm. Its 41,745 ground-return samples passed.
 

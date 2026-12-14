@@ -2,6 +2,12 @@
 
 **Engineering evidence only.** The acceptance unit is a manufacturer plus its complete order code. Count distinct uses of the same part separately when the circuit changes the relevant voltage, current, timing, cooling or mounting conditions. The [owner scope](../../../REV-B-PLAN.md#component-qualification-for-every-ordering-code) includes the extracted archive. A checked circuit model or catalog match cannot authorize operation.
 
+## Standard resistor values cut the total to 145 ordering codes
+
+PCB `687ca4ddcd1b0acab962263c9b998e04c72c53663b7dbc3fa5b5fd90e2778937` passed the source comparison at all 1,157 electrical references. The 1,177 board positions include 20 mounting holes. The 1,131 components comprise 1,130 fitted parts and R2304 left open. The 4,054 named or connected pads map to 4,053 symbol pins. The 26 test and wire lands account for the two other codes in the parts list. The [logic supply check](LOGIC.md) uses two resistor values already on the board. Check availability of C911 at 130 pF.
+
+The 145 codes comprise 81 small passives, 37 Texas Instruments parts and 27 other components. All 854 small parts have electrical roles. The count includes 78 positions needing event-duration checks and 27 needing repetitive-power checks. Keep the unbounded chassis stress separate. Repeat the comparison on the extracted archive.
+
 ## The replacement regulator adds eight positions
 
 PCB `442871826acfaaa6c500f4e6bd2949062f6617484f9fb244b327fa994c7ab2e9` matched 1,157 schematic references, 4,053 pin assignments and 1,177 board positions. The 1,131 component references include one optional termination. The two feature codes and 20 mechanical holes remain separate. The [new regulator](LOGIC.md) uses a small top-side package with eight pads and a dedicated start detector. These additions keep the count at 146 distinct component codes for this trial.
