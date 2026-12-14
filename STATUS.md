@@ -2,11 +2,13 @@
 
 **Active priority** — [Revision B physical design](board/rev-b/README.md) through the [manufacturing package](REV-B-PLAN.md#physical-board-run). The earlier checkpoint below describes the model and single-leg study. No physical work is authorized.
 
-**Component review in progress.** [PCB 8cd909eb](board/rev-b/qualification/LANDS.md) corrects 47 capacitor land patterns. All 68 placement, routing, connector, grid and component regressions passed. The live board matches all 1,149 schematic references. The [voltage-dependent capacitor check](board/rev-b/qualification/BIAS.md) identifies a new logic regulator stability question. Verify the distributed load and gate supplies before relying on ideal startup estimates. The final archive remains a separate check.
+**The [TI package review](board/rev-b/qualification/TI.md)** at `7d23bca` checks all 37 TI codes in 139 positions. The revised Ethernet stencil passed the geometric checks. Keep the printing process on hold. The [switching loop cross-check](board/rev-b/independent/LOOP.md) passed on the earlier capacitor revision. Remaining maker and archive checks continue.
+
+**Earlier component review.** [PCB 8cd909eb](board/rev-b/qualification/LANDS.md) corrects 47 capacitor land patterns. All 68 placement, routing, connector, grid and component regressions passed. The live board matches all 1,149 schematic references. The [voltage-dependent capacitor check](board/rev-b/qualification/BIAS.md) identifies a new logic regulator stability question. Verify the distributed load and gate supplies before relying on ideal startup estimates. The final archive remains a separate check.
 
 **Queued next.** The [closed-loop FPGA and motor demonstration](ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) follows component qualification and the package. The existing stand-alone runs do not demonstrate this path.
 
-The owner added [component qualification for every final ordering code](REV-B-PLAN.md#component-qualification-for-every-ordering-code) and extended the project once through 19:48 UTC on December 14. The current session must still deliver by 13:48 UTC. Both schedules reserve the last four hours for verification and packaging.
+The owner added [component qualification for every final ordering code](REV-B-PLAN.md#component-qualification-for-every-ordering-code) and extended the project once through 19:48 UTC on December 14. The session now covers that deadline. Keep 15:48–19:48 UTC for final verification and packaging.
 
 The owner prioritized [thirteen independent checks](board/rev-b/independent/README.md) on the routed board and extracted package. The [revised fault detector](board/rev-b/fields/DETECTOR.md) removed an ordinary switching violation in simulation. Hot leakage, motor backdrive and short-circuit energy remain open. See the [handoff](board/rev-b/HANDOVER.md) for remaining tests.
 

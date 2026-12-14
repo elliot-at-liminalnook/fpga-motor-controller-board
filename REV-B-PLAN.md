@@ -71,7 +71,7 @@ Preserve time for independent readback and packaging. Physical isolation, contai
 
 ### Independent checks now lead steps 5 and 6
 
-**December 13, 21:31 UTC.** The owner prioritized six [independent checks](board/rev-b/independent/README.md). Preserve the [gate circuit investigation](board/rev-b/fields/SWITCH-HOLD.md) at `72e10ad` and the routed board at `75b745b`. Resume the deferred checks from [the handoff](board/rev-b/HANDOVER.md) after integrating the checks below. Keep the December 14, 13:48 UTC package deadline.
+**December 13, 21:31 UTC.** The owner prioritized six [independent checks](board/rev-b/independent/README.md). Preserve the [gate circuit investigation](board/rev-b/fields/SWITCH-HOLD.md) at `72e10ad` and the routed board at `75b745b`. Resume the deferred checks from [the handoff](board/rev-b/HANDOVER.md) after integrating the checks below. Use the [updated package deadline](#component-qualification-for-every-ordering-code).
 
 1. Compare the 60 A positive feed in KiPI on both boards from the original comparison and the current PCB.
 2. Compare both motors' shared losses with frame and heatsink cooling in KiCad Thermal Sim.
@@ -84,7 +84,7 @@ Run one heavy job at a time. Keep the last four hours available for final checks
 
 ### Add the first-board risk checks to the same run
 
-**December 13, 22:17 UTC.** The owner added seven tools. Keep the six checks above active. Preserve the final four hours from 09:48 to 13:48 UTC on December 14 for stabilization, regressions, final exports, archive readback and documentation.
+**December 13, 22:17 UTC.** The owner added seven tools. Keep the six checks above active. Preserve the [final four hours](#component-qualification-for-every-ordering-code) for stabilization, regressions, final exports, archive readback and documentation.
 
 1. Reproduce switching, drain fault detection and power startup in Xyce. Resolve material differences before using a circuit change.
 2. Use SymbiYosys for shutdown priority, complementary outputs, expiry, restart and recorder isolation. Record assumptions, proof depth and reachability.
@@ -96,7 +96,9 @@ Reproduce failures before editing the source. Rerun the checks that depend on a 
 
 ### Component qualification for every ordering code
 
-**December 14, 00:04 UTC · owner change.** Add a reproducible [component qualification report](board/rev-b/qualification/README.md) to the original manufacturing package. The owner extended the project once from December 14 at 13:48 to **19:48 UTC** (14:48 EST), 30 hours after December 13 at 13:48 UTC. The requested final four hours are 15:48–19:48 UTC. The executing session still has a separate 13:48 UTC cutoff with no extension control available. Unless that changes, protect 09:48–13:48 UTC for final checks, exports, archive readback and documentation, and deliver the local package by that earlier time. The owner has been notified. This supersedes earlier schedule entries. No work beyond the runtime cutoff is presumed.
+**December 14, 00:04 UTC · owner change.** Add a reproducible [component qualification report](board/rev-b/qualification/README.md) to the original manufacturing package. The owner extended the project once from December 14 at 13:48 to **19:48 UTC** (14:48 EST), 30 hours after December 13 at 13:48 UTC. Reserve **15:48–19:48 UTC** for stabilization, final regression tests, exports, independent readback of the actual archive and documentation.
+
+**December 14, 01:48 UTC.** The session limit refreshed past the owner’s deadline. The earlier runtime conflict is resolved. Keep the single 30-hour project window and the reserved four hours. Use the added time for source verification, sizing, circuit stress, corrections and reruns. Keep [the integrated simulation](ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) after the current deliverables.
 
 - Cover every manufacturer and full order code including fitted, optional, omitted and non-orderable items. Recompute the population for the final board. The initial 148 pairs and 1,149 electrical references are a comparison only. Resolve every quantity, placement, distinct use, pin, orientation and assembly variant from the schematic through to the extracted ZIP. Inventory every mechanical feature separately.
 - Keep a separate register of manufacturer evidence with revision, page, source, SHA-256 and scope. Check package, land, hole, polarity, pin functions, exposed and unconnected pads, mask, paste, mounting clearance, value, tolerance, derating, faults and model applicability. Show electrical and thermal margins separately from absolute limits. Distinguish a drawing check from physical qualification. Prioritize energy paths and common parts without omitting low-count items.
