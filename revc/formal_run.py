@@ -58,6 +58,22 @@ def lane():
     yield Check('lane_check',body,'lane_check','prove',5,'PASS','smtbmc z3')
 
 
+def guard():
+    body=(HERE/'rtl/pulse_guard.sv').read_text()+'\n'+(FORM/'guard.sv').read_text()
+    for key,old,new in (
+        ('stale','!changed && silent>=FAST_LIMIT',"1'b0"),
+        ('one_axis','still_b && same_b>=PATTERN_LIMIT',"1'b0"),
+        ('held_key','!restart && second==0','second==0'),
+        ('conflict','{conflict,stalled_b',"{1'b0,stalled_b"),
+        ('unproved','restart && qualified && proof_valid &&','restart && qualified &&'),
+    ):
+        yield Check('guard_'+key,change(body,old,new),'guard_check','bmc',26,'FAIL')
+    yield Check('guard_cover',body,'guard_check','cover',32)
+    yield Check('guard_prove',body,'guard_check','prove')
+    full=(HERE/'rtl/pulse_guard.sv').read_text()+'\n'+(FORM/'guard_width.sv').read_text()
+    yield Check('guard_width',full,'guard_width','prove',12,'PASS','smtbmc z3')
+
+
 def allowances():
     body=(HERE/'rtl/allowance.sv').read_text()+'\n'+(FORM/'allowance.sv').read_text()
     # Mutations exist only inside the temporary subject passed to the solver.
@@ -130,7 +146,7 @@ def verify(record=False,group='allowances',only=''):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--record',action='store_true')
-    ap.add_argument('group',choices=['allowances','lane'],nargs='?',default='allowances')
+    ap.add_argument('group',choices=['allowances','lane','guard'],nargs='?',default='allowances')
     ap.add_argument('--only',default='')
     a=ap.parse_args()
     verify(a.record,a.group,a.only)

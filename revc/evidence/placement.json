@@ -1,0 +1,32 @@
+{
+  "changes": "None",
+  "command": "read_verilog -sv pulse_guard.sv guard_pins.sv; synth_ice40 -top guard_pins -json map.json; check -assert",
+  "credit": "YosysHQ, Claire Wolf, David Shah and contributors. iCE40 via Project IceStorm.",
+  "json_sha256": "897357a855c2c7db00643f18c9274aba9ad226265d30609216e8b71311ec1145",
+  "license": "ISC",
+  "pins": "5ac128a673e66fca4df2dfd4e9281e7b36d6ab7056b4c5b9fb5d1b1f05bb2a6a",
+  "report": "88415d60b6c6925f52388c9fa668fa3bbd74509d5bda58528aad5c14ed738999",
+  "runner": "a03c05fdd91d09b2aeb3a992c4b63f97b197fcb78b5e6aa31e57736d77c64558",
+  "sources": {
+    "guard_pins.sv": "9c6f380bfcdd3b06ebd92b5538cdbd32386b18223af6f1c11bbc964f2f3c6ae8",
+    "pulse_guard.sv": "c951c0637dc6eb0b9a1ffd50c13241e2ab0f7934110714083a6f54d15da261d0"
+  },
+  "synthesis": [
+    {
+      "name": "abc",
+      "sha256": "7f8528fda4a21aa45da4a7ded9be68a28aeece82fd61042b99202bb224e7e393",
+      "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+      "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/abc-0.0.0.20260511-1-x86_64.pkg.tar.zst",
+      "version": "0.0.0.20260511-1"
+    },
+    {
+      "name": "yosys",
+      "sha256": "7e2665d1c7a375022b93b5e651994d99efd96b0221225df0245d153f35e24842",
+      "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+      "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/yosys-0.66-1-x86_64.pkg.tar.zst",
+      "version": "0.66-1"
+    }
+  ],
+  "upstream": "https://github.com/YosysHQ/nextpnr",
+  "version": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.11.1)"
+}

@@ -88,3 +88,14 @@ Run `python3 -B -m revc.island`, `python3 -B -m revc.coast` and `python3 -B -m r
 ## Open the feed while both motors are braking
 
 Run `python3 -B -m revc.native supply` for a charge, energy and convergence check. Then run `python3 -B -m revc.reject` for the [58 active disconnection cases](../docs/rev-c/REJECTION.md). They execute the held logic within the C harness. The proposed rail, contact, delay and monitor are separate models. A voltage threshold alone misses some supply losses.
+
+## Compare clock loss and output stalls
+
+The [clock study](../docs/rev-c/CLOCK.md) describes the two protection times and remaining failures. Run in sequence from the repository root.
+
+- `python3 -B -m revc.stall` runs the captured gate freezes on the electrical model. Retain failures as regression evidence.
+- `python3 -B -m revc.guard` runs the monitor through Verilator at varied clock phase and frequency.
+- `python3 -B -m revc.formal_run guard` runs formal properties, reachable cases and negative fixtures.
+- `python3 -B -m revc.placement` synthesizes and routes the logic for three chips and compares 60 timing results. A reproduced timing failure is still an engineering failure.
+
+On a new x86-64 Linux workspace with the established tool cache, `python3 -B -m revc.placement --prepare` explicitly obtains the extra [signed runtime](reference/pnr.json) into `revc/out/pnr` from cache.nixos.org. The normal checks work offline and fail on missing packages.

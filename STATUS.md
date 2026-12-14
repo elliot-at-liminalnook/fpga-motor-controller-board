@@ -8,6 +8,8 @@ The [C test platform](revc/README.md) now drives two simulated motors with the a
 
 The [candidate designs](docs/rev-c/CANDIDATES.md) now have [reference motors](docs/rev-c/ACTUATOR.md), a [commercial comparison](docs/rev-c/JUNCTION.md) and [wired power estimates](docs/rev-c/WIRING.md). The [transaction experiment](docs/rev-c/RESERVATIONS.md) found and fixed a stop lost during reset. Its accounting proofs and 48-axis execution rely on trustworthy physical current limits. The [independent support model](docs/rev-c/SUPPORT.md) shows the effect of loose gears, a broken shaft and brake delay. The [active disconnection trials](docs/rev-c/REJECTION.md) found a supply loss hidden by returning motor energy. The supervisor, local overload protection and load support remain open.
 
+The [stopped-clock trial](docs/rev-c/CLOCK.md) identified a protection gap even at a zero command. The proposed monitor has separate digital proofs and internal timing estimates. Circuit delays and independent protection remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -10,7 +10,7 @@ The [brake model](../docs/rev-c/SUPPORT.md) separates stationary holding from ca
 
 The [isolated-rail check](../docs/rev-c/ISLAND.md) includes independent ngspice and Xyce comparisons. A fixed 48 rad/s test can charge an eight-cell branch above 60 V with all gates disabled. Keep fast local voltage protection, a physically supported external speed range or a qualified local energy path. Recheck transistor voltage separately.
 
-The [active disconnection tests](../docs/rev-c/REJECTION.md) run executed motor control, the voltage veto and a time-varying supply. A stuck brake switch or a missing pilot signal can leave the controller powered. A stopped clock produces a 51 A winding peak in one test. Check all relative times and shorter independent detection. The 0.5 ms average current near zero needs full-rotation follow-up.
+The [active disconnection tests](../docs/rev-c/REJECTION.md) run executed motor control, the voltage veto and a time-varying supply. A stuck brake switch or a missing pilot signal can leave the controller powered. A stopped clock produces a 51 A winding peak in one test. The [clock study](../docs/rev-c/CLOCK.md) found 476 of 7,200 starts above 72 A with slow detection and none at a modeled 1 µs veto. The separate observer implementation met internal timing in two smaller device families. Preserve the independent analog cutoff, external qualification and a second veto for failures of the observer. The 0.5 ms average current near zero needs full-rotation follow-up.
 
 ## Continue from the current experiment
 

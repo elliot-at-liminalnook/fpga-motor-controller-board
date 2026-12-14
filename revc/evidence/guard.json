@@ -1,0 +1,25 @@
+{
+  "flags": [
+    "-Wno-WIDTH"
+  ],
+  "inputs": {
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/rtl/pulse_guard.sv": "c951c0637dc6eb0b9a1ffd50c13241e2ab0f7934110714083a6f54d15da261d0",
+    "revc/test/guard.cpp": "8bbca0e7c31fd9a7b50e40e1d53b6bf82f77461ef2beb23eeb85360719901e84"
+  },
+  "result": {
+    "frozen_high": 144,
+    "quick_max_ns": 394.736842105,
+    "quick_min_ns": 337.301587302,
+    "sessions": 288,
+    "valid_samples": 2074368,
+    "vector_max_ns": 57960.5263158,
+    "vector_min_ns": 52440.4761905
+  },
+  "runner": "3e8d03d59ace13e7ca05c49e10a27178a886149fb769bbf2bfcd7f71a29be39a",
+  "tools": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  }
+}

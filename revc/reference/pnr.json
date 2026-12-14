@@ -1,0 +1,18 @@
+{
+  "packages": {
+    "4xqn7w1bzyqq6sbdwsa2kq6718vj9f6g-gcc-16.2.0-lib": "sha256:16glsvfflmwsvsyi6g33i3c8w1gig2p4rsjv1j5g2ss92szqpka7",
+    "754mnxiiif3q5jm5qvczm0a0d50bp9zf-glibc-2.44-57": "sha256:0n89lk3h5aclmb73raa33d5wv35i4haw0wwn13arfwa6991aadw7",
+    "b27pfnr0b9d0xqjfasrh6nr0lwpfp4zl-python3-3.14.10": "sha256:1z4bkp81zkx8wmc7vf87m7gx2yq9rwsrwhq50hv7s4qsnywnbgf7",
+    "c7lj5z0xzdqysp080dw7476rxfsp6gbw-nextpnr-0.11.1": "sha256:1c4diagd5lg2sv471pdym23akgsg4ak7vy5dd07hn8f7dcm6887r",
+    "c8gzfzrcv7ydjj3lwhyai2v0r6rv7j76-xz-5.8.4": "sha256:13b293mvnw02khfi26c4j5s44nj6bayxw50dhmfrkjjsbp758pa0",
+    "chbc3fmijyvb0nb60llgvdd9x7m71lm3-zlib-1.4": "sha256:034caz3nxsyla5q6j0l2jflds3bcsjrzd0zjg8vfcr5gwq061ivr",
+    "clq9dqh863jnyl7rl9m1zk5vaq7ijlsy-gcc-16.2.0-libgcc": "sha256:1qp62adnjfrnimm7m8qxv40qip8v5zhmaf9dvmcp0smj8zwn07f4",
+    "dxadizkrkw5wspxdvcdfw61n898vxpqr-bzip2-1.0.8": "sha256:1ixin06vvnifp7d7rwwxqrkiiycafrcz16qf1pzva5yj314c15gr",
+    "g31rp8s4vw29dc1fcy7immbg6cz5h1i6-icu4c-78.3": "sha256:1hwh2w67cml4lpiklhrp5h7r3fc6qgd2w1lpqfzvi51bncydfka1",
+    "k9j95q6b9888dhfj4ymxxjh2m3ibdsyp-zstd-1.5.7": "sha256:1mbk47bg160g300656182mj4xcsdqcdhx0zqjjzica0i6i1c34cn",
+    "p94dczqsc8qxs2c9365nnarlssgw61l0-boost-1.91.0": "sha256:0dcscqh8cpmcw55bwl9a178rg4dy6s0miqrxx170j8141szp74ik"
+  },
+  "top": [
+    "c7lj5z0xzdqysp080dw7476rxfsp6gbw-nextpnr-0.11.1"
+  ]
+}
