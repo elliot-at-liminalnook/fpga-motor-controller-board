@@ -1,6 +1,8 @@
 # Open robotics actuator controller
 
-**[Revision B simulation and FPGA results](revb/RESULT.md) are available. Both revisions remain on engineering hold.** No hardware has been qualified.
+**Revision B has a [routed dual-motor board](board/rev-b/README.md) on engineering hold.** Use the [handover](board/rev-b/HANDOVER.md) to find the current design, [component review](board/rev-b/qualification/REPORT.md) and manufacturing evidence. The [logic studies](revb/RESULT.md) cover individual functions. No hardware has been qualified.
+
+[Revision C](REV-C-PLAN.md) follows the held B checkpoint. Its first decision is which architecture deserves implementation.
 
 New to motor control? [Start with a cup and a robot hand](docs/rev-b/GUIDE.md).
 

@@ -2,6 +2,12 @@
 
 **The owner requested a held Revision B checkpoint followed by [Revision C](REV-C-PLAN.md).** Complete the existing component report and manufacturing review by 19:48 UTC. The 24-hour architecture comparison then incorporates the integrated motor simulation. No C layout is committed.
 
+**Use the [B handover](board/rev-b/HANDOVER.md) for the current board and open risks.** The routed two-motor design has 1,177 positions, including 145 distinct order codes. The [component audit](board/rev-b/qualification/REPORT.md) checks what each placement does. The [archive comparison](board/rev-b/manufacturing/README.md) checks what the exporter delivered. Both are required. Keep the board on engineering hold.
+
+## December 14 findings and earlier build notes
+
+Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
+
 **The [neighboring pad check](board/rev-b/qualification/NEIGHBORS.md) found assembly risks at eight components.** A single shifted lead can reach solder and copper on two different signals in a model of the Ethernet chip, its protection circuit and six isolated converters. This is a placement sensitivity result. Keep assembly on hold.
 
 **The [encoder test](board/rev-b/qualification/ENCODERS.md) can miss eight false counts or a disconnected cable during a hold.** The FPGA still needs the full position decoder. [Manufacturer notices](board/rev-b/qualification/CHANGES.md) also identify the U801 underside by assembly site. Keep the stencil on hold pending lot confirmation.
@@ -105,9 +111,10 @@ The [handoff](REV-B-PLAN.md#handoff-for-the-held-engineering-package) prioritize
 
 | Baseline | Established | Boundary |
 |---|---|---|
+| B physical design `e6318867` | [Routed dual H board](board/rev-b/README.md), [component evidence](board/rev-b/qualification/README.md) and [secondary checks](board/rev-b/independent/README.md). | [Open hardware, thermal and integration risks](board/rev-b/HANDOVER.md). No release or measured performance. |
 | B candidate 59c5ca1 | Offline dual motor control, independent decoders, encoder faults, switching and thermal simulation, FPGA fit, single-leg schematic. | [Small-current behavior](revb/CONTROL.md), [bridge](revb/BRIDGE.md), energy handling, physical support and external timing remain open. |
 | B planning | [Numerical screens](docs/rev-b/RESULTS.md) for current, sampled control, heat, power and network sizing. [Review checks](VERIFICATION.md) are repeatable. | See [implementation checks](revb/README.md). No production layout, complete device image or measured result. |
 | A integrated code 93bbe87 | Host drove two simulated motors. 25K placement met the specified 36 MHz clock. 101/110 command exits zero, including independent continuations. | **make check failed** at command 23. [Nine failures](board/dual/REGRESSION.md) and successful tests exposing hazards both matter. |
 | A review d4bed7c | Routed candidate R, clean project-profile board checks and 543 placements. [Full record](board/STATUS.md) and [backup instructions](docs/rev-b/BASELINE.md). | Switching stress even at ordinary current, driver, sensing, braking, recovery, heat, process and timing holds. Never submit. |
 
-The root documents govern B. Paths below board, fpga, host, sim and tools describe A or earlier work. The [engineering audit](docs/rev-b/AUDIT.md) is the bridge. Older dates, speed-first language, part choices and register maps do not set B requirements.
+The root documents govern B. The B design lives in `board/rev-b` and `revb`. The other board directories and the legacy fpga, host, sim and tools trees describe A or earlier work. The [engineering audit](docs/rev-b/AUDIT.md) is the bridge. Older dates, speed-first language, part choices and register maps do not set B requirements.

@@ -141,3 +141,11 @@ At 09:49 UTC, PCB `e6318867` passed KiCad design rules and schematic comparison 
 ### The assembled shunts change both the reading and shutdown
 
 On `e6318867` all seven [sensing resistors](board/rev-b/qualification/SHUNTS.md) now include the modeled solder contacts. Retain the 60 A goal. Recheck switching beyond the previous 72 A case and compare calibration options on temperatures excluded from the fit. Treat the [panel, hole and solder fits](board/rev-b/qualification/FIT.md) as conditional assembly evidence. Complete the archive comparison before moving to the [integrated simulation](ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine).
+
+### The six-leg study extends the stress comparison
+
+The [switching review](board/rev-b/qualification/SWITCHING.md) on PCB `e6318867` covers both current directions and all six phase locations. The 80 A test exceeds the latest static trip estimate. The 100 A test assumes a further current rise. The gate capacitor omission removes the margin in all six +72 A cases. Preserve the equal-step A-W retry as unresolved. The [withheld-temperature check](board/rev-b/qualification/TRIM.md) separates correctable gain error from possible residual drift at zero.
+
+### Prepare two linked review files
+
+Run the [serial component and export workflow](board/rev-b/qualification/REPORT.md). It accounts for the board, field, assembly and independent test files. The [outer checkpoint](board/rev-b/manufacturing/README.md) must contain exactly the reviewed manufacturing ZIP and the corresponding evidence. Repeat the negative tests, including a changed archive with a regenerated checksum and a solver retry that repeats the original step. Use the [handover](board/rev-b/HANDOVER.md) for active instructions. Earlier layout-specific requests above preserve history.

@@ -1,6 +1,6 @@
 # The return path changes the predicted switching voltage
 
-**The modeled loop inductances agree within 0.03% on the current board. Carry a wider range for heating.** On PCB `e631886711e3396d03088405a5d8bb518c564e266311212975fcb70307b5f1b6`, the [primary model](../fields/LOOPS.md) and the independent PyPEEC adapter differ by 11.13% on resistance with induced currents. Both results include the capacitor losses. These are numerical estimates.
+**The two solvers differ by 0.022% on inductance with induced currents and 0.22% with fixed paths. Carry a wider range for heating.** On PCB `e631886711e3396d03088405a5d8bb518c564e266311212975fcb70307b5f1b6`, the [primary model](../fields/LOOPS.md) and the independent PyPEEC adapter differ by 11.13% on resistance with induced currents. Both results include the capacitor losses. These are numerical estimates.
 
 ## Both calculations give 6.49 nH for the loaded loop
 

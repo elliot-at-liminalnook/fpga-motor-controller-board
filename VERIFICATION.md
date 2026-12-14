@@ -1,5 +1,9 @@
 # Verification and acceptance
 
+**Use both the [component audit](board/rev-b/qualification/REPORT.md) and the [archive comparison](board/rev-b/manufacturing/README.md).** The component audit checks all 19 questions at each installed or optional component position. The independent artwork test must pass on the exact inner manufacturing ZIP. Verify the outer checkpoint separately. Keep the overall result open for unresolved tests even if all files match.
+
+**Regenerate the application checks when the circuit, part or layout changes.** The [lead pose](board/rev-b/qualification/LEADS.md) and [printed artwork](board/rev-b/qualification/ETHERNET.md) checks use actual copper, mask and paste. Preserve the [reset release margin](board/rev-b/qualification/STARTUP.md), [signed comparator disturbance](board/rev-b/fields/TEMP-NOISE.md), [all six switching locations](board/rev-b/qualification/SWITCHING.md) and [both cooling cases](board/rev-b/fields/COOLING.md) with the corresponding part evidence. A failure of the circuit solver is an unresolved case.
+
 **Add the [opposing pad check](board/rev-b/qualification/NEIGHBORS.md) to every contact review.** Reconcile all 4,028 named component pads, including both shield clips and the seven shunts’ joined sensing fingers. Test for a possible short as well as a missed connection. Confirm any conflict against the drawing, assembly process and unpacked artwork.
 
 **Run the [shunt contact and phase threshold checks](board/rev-b/qualification/SHUNTS.md) when the pickups, solder process, copper, sensor or thresholds change.** Keep a damaged-joint control, a separate ideal-contact baseline and both current signs. The [hole and terminal checks](board/rev-b/qualification/FIT.md) tie the panel and assembly scenarios to the actual component drawings.

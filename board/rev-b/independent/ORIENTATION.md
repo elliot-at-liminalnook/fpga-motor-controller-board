@@ -1,5 +1,9 @@
 # Footprints can pass connectivity and still fail assembly
 
+**Use the `e631886711e3` result with the [actual component audit](../qualification/REPORT.md).** All 318 selected orientation checks agreed. These include 173 checks of the order in which pin numbers run around a package. The selection excludes symmetric commodity parts, wire pads, test points and holes. The separate component report includes every placement and exclusion. A passing orientation check cannot establish solder transfer or contact after a placement error.
+
+The transistor comparison matched 16 mask patterns and 800 paste openings to the Infineon drawing within 0.008 mm. All 120 module contacts agreed within 1.47 µm after translation. The adapter rejected all ten deliberately broken examples, including a reversed diode, swapped sockets, mirrored contacts, a gate short and wrong paste. Keep the [module seating](../qualification/SOCKETS.md) and [lead alignment risks](../qualification/LEADS.md) open.
+
 Run `board/rev-b/independent/run.sh orientation` and `python3 -B board/rev-b/independent/tests_drawings.py`. The first program reads the actual PCB. The second keeps examples of the earlier dimensions.
 
 [KiCad Chirality](https://github.com/rune-lynx/kicad-chirality) by Keith and Rune Lynx Claude, Apache-2.0, parses the embedded footprints. The [adapter](orientation_run.py) invokes its unmodified winding check for packages with a meaningful circuit of numbered pins. For connectors it sends each row of pad positions to the upstream row checker. All views face the component side. Comparing a top view to a bottom view would reverse the result.

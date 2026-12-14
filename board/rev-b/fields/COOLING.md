@@ -24,6 +24,12 @@ The [temperature cutoff](TEMPERATURE.md) can miss this local heating. Better air
 
 The [independent calculation](../independent/THERMAL.md) gives 151.1 and 138.0 °C for the first two power-stage peaks. Its warm-up curve misses the comparison limit by a wide margin. Do not infer a safe duration for 60 A. The other rows use the primary method only.
 
+## Frame cooling flags five more positions than the heatsink
+
+**Check both cooling arrangements.** Eight transistors cross the 110 °C peak board screen on the frame. Four do so on the heatsink. Q102, Q202, Q502 and Q602 account for the difference. Their hottest drain-tab cells reach 114.7–115.7 °C on the frame. Both sockets exceed 85 °C mean land temperature on the frame. Only J2501 exceeds that comparison on the heatsink. J2502 reaches 86.6 °C and 79.0 °C respectively. The [component table](../qualification/REPORT.md) tests each arrangement separately.
+
+Two other results illustrate why the type of limit matters. Average land temperatures at U2101 and U2401 reach 85.7 and 85.9 °C on the frame. TI specifies an **air** temperature range up to 85 °C for [AM26LV31EIPWR, SLLS848C p. 4](https://www.ti.com/lit/ds/symlink/am26lv31e.pdf#page=4) and [DP83825IRMQR, SNLS638C p. 5](https://www.ti.com/lit/ds/symlink/dp83825i.pdf#page=5). Check local air and junction temperatures. Neither quoted land average establishes an ambient temperature violation.
+
 ## The sockets depend on how the FPGA loses heat
 
 The full input power of the field-programmable gate array (FPGA) module is 2.697 W in this study. Assigning all that heat to the two supply connectors in proportion to electrical power puts 2.567 W into J2501. That concentrates heat into 8.4 mm². On the 1 °C/W heatsink its calculated land average reaches 128.2 °C. Changing the grid from 1 to 0.5 mm shifts that mean by 7.4 °C. In this trial the hottest point anywhere on the board is 143.7 °C near the module, above the 141.5 °C switch-area peak. The [Hirose connector](../qualification/DEVICES.md) has an 85 °C limit including its own heating.

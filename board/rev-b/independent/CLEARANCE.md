@@ -33,7 +33,8 @@ The [analytic check](../qualification/envelope.py) uses [manufacturer dimensions
 
 The post and socket leave the smallest trial margin, 0.192 mm. Component allowances combine 0.10 mm radial shift with 1° rotation around the placement origin. For the post we assumed 0.10 mm shift. These are trial errors. Demand supplier tolerance data, particularly for paired sockets.
 
-- Model 6.4 mm fastener heads, 3.2 mm posts, straight 7 mm insulated wires and ten 15 mm high insertion paths with the header cross-section. The plug shell, latch, tools, cable bends, strain relief and extraction need a harness model.
+- Keep chassis contact within **6 mm diameter**. The [outer copper check](../fields/FEED.md) allows less than 0.60 mm combined radial error at that diameter. The 6.4 mm cylinders in the mechanical model reserve space for hardware. They do not enlarge the permitted contact area.
+- Model 3.2 mm module posts, straight 7 mm insulated wires and ten 15 mm high insertion paths with the header cross-section. The plug shell, latch, tools, cable bends, strain relief and extraction need a harness model.
 - Use a 22.9 × 17.8 × 3.1 mm [module envelope](../qualification/MODULE.md) starting 0.4 mm above the carrier. Its sockets and four posts mate intentionally. Confirm the real stack height and underside clearances.
 - Use two rear 218 × 32 × 1 mm insulating strips below the power stages. Two 5.31 mm aluminum blocks represent approximately 200 g of metal. This tests the interface common to both [cooling models](THERMAL.md). The frame, fins, pressure, insulation, flatness and mounting loads remain open.
 - Deliberately move R1333 onto U1301, enlarge H1 to 5 mm, lower the module 0.65 mm, shift a bar over a wire and restore the old jack position. All five intersections must be positive. Distances between test boxes and a cylinder also have exact reference answers.

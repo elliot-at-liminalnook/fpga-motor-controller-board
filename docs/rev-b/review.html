@@ -10,11 +10,13 @@
 </style></head><body>
 <header><div><div class="tag">Robotics &nbsp; / &nbsp; Revision B &nbsp; / &nbsp; Owner review</div>
 <h1>One control interface.<br>Two ranges of effort.</h1>
-<p>A small drive for fine contact and a heavy drive for loaded motion. Both speak the same language, run local loops and record what happened.</p>
+<p>Revision B proposes a small drive for fine contact and a heavier one for loaded motion. The heavy design has a routed board. Both designs still need validation.</p>
 <nav><a href="../../board/rev-b/README.md">Routed H board</a><a href="../../board/rev-b/independent/README.md">Independent checks</a><a href="../../revb/RESULT.md">Engineering results</a><a href="../../revb/RECOVERY.md">Power and protection</a><a href="../../revb/STORAGE.md">Switching risk</a><a href="../../revb/SHARED.md">Shared battery</a><a href="GUIDE.md">Terms explained</a><a href="#support">Power loss</a><a href="#response">Reversal</a><a href="#grip">Grip precision</a><a href="#scale">Robot scale</a><a href="#heat">Heat</a><a href="#review">Decisions</a></nav></div></header>
 <main><section><div class="tag">Engineering hold · dual H</div>
-<h2>Check the parts on board e6318867</h2>
+<h2>Board e6318867 stays on hold</h2>
+<p>We have 145 order codes across 1,131 component positions. A regulator fault can reach the control electronics. A sustained 30 A hold on each motor put the hottest switch area at 141.5 °C in the heatsink model. Actual performance remains unmeasured.</p>
 <p>The resistor beside the voltage reference moved half a millimeter. Extra plastic allowed by the component drawing left too little space at the previous position. The revised board also labels every motor terminal, brake lead and large capacitor end.</p>
+<p><a href="../../board/rev-b/qualification/REPORT.md">Component audit guide</a> · <a href="../../board/rev-b/qualification/CUTOFF.md">Regulator fault</a> · <a href="../../board/rev-b/fields/COOLING.md">Cooling models</a> · <a href="../../board/rev-b/manufacturing/README.md">Manufacturing review</a></p>
 <p><a href="../../board/rev-b/qualification/MOLD.md">Placement and polarity</a> · <a href="../../board/rev-b/qualification/README.md">Component evidence</a> · <a href="../../board/rev-b/HANDOVER.md">Release blockers</a></p></section>
 <section><div class="tag">Proposed family · two motors per node</div>
 <div class="cards"><article class="precision"><small>Precision · P</small><strong>±8 A sensing</strong><p>Hands and small mechanisms. Study 2 A steady and 5 A burst. Use direct contact sensing when force matters.</p></article>

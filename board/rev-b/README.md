@@ -1,6 +1,8 @@
 # Revision B · dual H physical design
 
-**Review PCB `e6318867`.** [The voltage reference and resistor now have more space](qualification/MOLD.md). Verify the markers, complete assembly population and ZIP on this layout. Keep the [manufacturing hold](HANDOVER.md) in force.
+**Use the [held checkpoint](HANDOVER.md) for PCB `e631886711e3`.** The [assembly review](manufacturing/README.md) covers 1,177 positions. The [component report](qualification/REPORT.md) checks 145 ordering codes. No part has full qualification. Keep the package local and the board unpowered.
+
+The [six-phase study](qualification/SWITCHING.md) compares fitted and missing gate capacitors. The [thermal review](fields/COOLING.md) shows why a sensor can miss local overheating. The [voltage reference and resistor](qualification/MOLD.md) now have more space. Older hashes below identify the designs used for those studies.
 
 **Keep the [regulator fault hold](qualification/CUTOFF.md).** The [385 steady supply comparisons](qualification/SUPPLIES.md) pass at normal load. A short across U902 can exceed the FPGA bank rating even after motor commands stop.
 
@@ -18,7 +20,7 @@ Use the [plan](../../REV-B-PLAN.md#physical-board-run), [requirements](../../REQ
 
 The [initial switching study](fields/SWITCH-TRIAL.md) found 243 V in one stress case on a 200 V part. The [revised gate network](#all-12-phase-switches-now-have-local-gate-capacitors) adds 12 small capacitors. Keep switching and fault survival on hold until the new design is qualified.
 
-[The switching-loop study](fields/LOOPS.md) accounts for current returning through the filled copper. At 10 MHz the A-U power circuit gives 6.45 or 13.27 nH depending on how nearby conductors respond. The frame, package paths and wiring remain uncertain.
+[The switching-loop study](fields/LOOPS.md) accounts for current returning through the filled copper. At 10 MHz the latest [A-U comparison](independent/LOOP.md) gives 6.488 nH with current circulating in nearby metal. Fixing the current distribution gives 13.204 nH. The frame, package paths and wiring remain uncertain.
 
 [Brake startup and logic power](fields/POWER.md) changed after simulation exposed a false brake command and a possible shutdown on a healthy supply. The board uses an 8 V turn-on threshold for the brake drivers and a [sequenced 3.3 V supply](qualification/LOGIC.md). A supply fault can still take the module outside its recommended voltage range.
 

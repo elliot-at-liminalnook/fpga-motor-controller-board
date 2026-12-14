@@ -1,5 +1,7 @@
 # Revision B decision record
 
+**D-B15 · engineering, December 14.** Retain the 3.3 nF gate parts and check their identities, positions and joints individually. In the [six-phase study](board/rev-b/qualification/SWITCHING.md) removing the driven capacitor at +72 A and 60.3 V roughly doubled the predicted peak and permitted substantial current through the idle switch. The [static current thresholds](board/rev-b/qualification/SHUNTS.md) motivated intact 80 A and 100 A pulse tests. Neither test raised the operating limit or demonstrated a safe stop. Retain the [fault detector disagreements](board/rev-b/fields/DETECTOR.md) and [temperature-dependent calibration results](board/rev-b/qualification/TRIM.md).
+
 **D-B14 · engineering, December 14.** Keep the six 300 Ω reference parts. The [two-sided trip calculation](board/rev-b/qualification/SHUNTS.md) rules out solving the assumed 60–72 A conflict with one different resistor. Characterize the actual soldered shunt voltage, calibration over temperature and shutdown delay. Check higher currents separately. An accuracy correction in software cannot move a hardware trip.
 
 **D-B13 · engineering, December 14.** [Move R1333 by 0.50 mm](board/rev-b/qualification/MOLD.md) to include TI’s molding allowance. Print the signs for every polarized capacitor and label all 14 wire connections. Verify their meaning on the exported legend. Keep both brake paths and the 100 µF parts pending [stop duty and frequency-dependent heating data](board/rev-b/qualification/BANK.md). The 110 µF alternative is a cost comparison only.
