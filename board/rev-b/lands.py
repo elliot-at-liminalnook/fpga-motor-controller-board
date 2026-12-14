@@ -18,6 +18,12 @@ def smt(n,x,y,w,h,lay='"F.Cu" "F.Mask" "F.Paste"'):
     return f'  (pad "{n}" smd rect (at {x:.5f} {y:.5f}) (size {w:g} {h:g}) (layers {lay}))'
 
 
+def rounded(n,x,y,w,h,lay='"F.Cu" "F.Mask" "F.Paste"'):
+    """TI 0.05 mm typical corner radius, independent of pad aspect ratio."""
+    rect=smt(n,x,y,w,h,lay)
+    return rect[:-1].replace('smd rect','smd roundrect')+f' (roundrect_rratio {.05/min(w,h):.9g}))'
+
+
 def mark(x,y):
     return f'  (fp_circle (center {x:g} {y:g}) (end {x+.21:g} {y:g}) (stroke (width 0.12) (type solid)) (fill solid) (layer "F.SilkS"))'
 
@@ -26,9 +32,10 @@ def so(name,n,pitch,row,w,h,bx,by,note):
     cx,cy = round(row/2+w/2+.30,2),round(by/2+.33,2)
     out = start(name,note,cx,cy,bx/2,by/2)
     out.append(mark(-row/2,-cy+.06))
+    land=smt if name=='TI_DWV0008A' else rounded
     for i in range(n//2):
         y = (i-(n/2-1)/2)*pitch
-        out.extend([smt(i+1,-row/2,y,w,h),smt(n-i,row/2,y,w,h)])
+        out.extend([land(i+1,-row/2,y,w,h),land(n-i,row/2,y,w,h)])
     return out
 
 
@@ -79,7 +86,7 @@ def dda():
            'DDA0008B 4214849/B. 0.125 mm stencil example. Confirm solder window')
     out.append(smt(9,0,0,2.95,4.9,'"F.Cu"'))
     for layer in ('F.Mask','F.Paste'):
-        out.append(smt('',0,0,2.71,3.40,'"'+layer+'"'))
+        out.append(rounded('',0,0,2.71,3.40,'"'+layer+'"'))
     return out
 
 
@@ -95,12 +102,8 @@ def rmq():
                 x,y,w,h=-1.475,[-.9,-.5,0,.5,.9][n],.45,(.4 if n==2 else .2)
             for _ in range(side):
                 x,y,w,h=y,-x,h,w
-            # Keep a 0.05 mm corner radius on rectangular perimeter pads.
-            pad=smt(1+6*side+n,x,y,w,h)
-            if n!=5:
-                pad=pad[:-1].replace('smd rect','smd roundrect')+f' (roundrect_rratio {.05/min(w,h):g}))'
-            out.append(pad)
-    out.extend([smt(25,0,0,1.90,1.90,'"F.Cu" "F.Mask"'),smt('',0,0,1.71,1.71,'"F.Paste"')])
+            out.append(rounded(1+6*side+n,x,y,w,h))
+    out.extend([rounded(25,0,0,1.90,1.90,'"F.Cu" "F.Mask"'),rounded('',0,0,1.71,1.71,'"F.Paste"')])
     return out
 
 
@@ -175,13 +178,17 @@ def custom_lands():
     l = start('SRP1265A','Bourns SRP1265A p1 recommended layout, 14.2 outside 8.0 gap 5.0 high',7.45,6.85,6.75,6.25)
     l += [smt(1,-5.55,0,3.10,5),smt(2,5.55,0,3.10,5)]
     d = start('TI_DCK0003A','TI TPD2E007 DCK0003A example board layout',1.85,1.30,.625,1)
-    d += [smt(1,-1.10,-.65,.95,.40),smt(2,-1.10,.65,.95,.40),smt(3,1.10,0,.95,.40),
+    d += [rounded(1,-1.10,-.65,.95,.40),rounded(2,-1.10,.65,.95,.40),rounded(3,1.10,0,.95,.40),
           mark(-1.58,-1.22)]
-    tv = start('TI_DQA0010A','TI SLVSBO7O DQA0010A USON p29 layout',1.0,1.5,.50,1.25)
+    tv = start('TI_DQA0010A','TI SLVSBO7O DQA0010A USON pp29-30, ground stencil reduced to 0.36 mm',1.0,1.5,.50,1.25)
     tv.append(mark(-.66,-1.47))
     for i in range(5):
         for num,x in [(i+1,-.4175),(10-i,.4175)]:
-            tv.append(smt(num,x,(i-2)*.50,.565,.40 if i==2 else .20))
+            if i==2:
+                tv.append(rounded(num,x,0,.565,.40,'"F.Cu" "F.Mask"'))
+                tv.append(rounded('',x,0,.565,.36,'"F.Paste"'))
+            else:
+                tv.append(rounded(num,x,(i-2)*.50,.565,.20))
     return [gh(n) for n in (4,6,8,12)]+[hsof(), dda(), rmq(), jack(), fast, wel, l, d, tv, hole,
             kemet_fo('0805'),kemet_fo('1210'),kemet_1206(),
             so('TI_PW0020A',20,.65,5.8,1.5,.45,4.4,6.5,'TI SN74LVC244A PW0020A example board layout'),

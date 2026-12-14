@@ -104,6 +104,10 @@ def compare(fp,req):
             if fp.lib_id.endswith('PG_HSOF8') and any(layer in p['layers'] for p in pads if p['number']):
                 miss.append('redundant lead '+key)
     name=fp.lib_id.split(':')[-1]
+    if name=='TI_DQA0010A' and any('F.Paste' in actual[n]['layers'] for n in ('3','8')):
+        miss.append('duplicate ground aperture')
+    if name in ('TI_DQA0010A','TI_RMQ0024A') and any(p['shape']!='roundrect' for p in pads):
+        miss.append('sharp corner')
     def pins(*keys):
         return [actual[str(n)]['func'] for n in keys]
     def nets(*keys):
@@ -173,6 +177,14 @@ def planted(fps):
     terminals={str(p[1]):p for p in kc.children(fp.node,'pad')}
     kc.first_child(terminals['1'],'net')[1]=kc.first_child(terminals['2'],'net')[1]
     result['gate short']='gate source or tab' in compare(fp,pattern('PG_HSOF8'))['errors']
+    fp=fixture('TI_DQA0010A',lambda x,y:(x,y))
+    aperture=next(p for p in kc.children(fp.node,'pad') if not p[1])
+    kc.first_child(aperture,'size')[2]=.40
+    result['excess ground paste']='paste openings' in compare(fp,pattern('TI_DQA0010A'))['errors']
+    fp=fixture('TI_RMQ0024A',lambda x,y:(x,y))
+    corner=next(p for p in kc.children(fp.node,'pad') if str(p[1])=='6')
+    corner[3]='rect'
+    result['square corner']='sharp corner' in compare(fp,pattern('TI_RMQ0024A'))['errors']
     return result
 
 

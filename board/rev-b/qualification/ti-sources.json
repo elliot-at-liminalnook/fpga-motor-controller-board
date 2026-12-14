@@ -1,0 +1,275 @@
+{
+ "ads7038": {
+  "path": "docs/datasheets/ads7038.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/ads7038.pdf",
+  "sha256": "0197fc134bb8799070afa5eaa69b1fdeeb0a5d3332e74dc2ee36f9090726533a",
+  "revision": "SBAS979C – JUNE 2019 – REVISED SEPTEMBER 2024",
+  "addendum": "6-Jun-2026"
+ },
+ "am26lv31e": {
+  "path": "docs/datasheets/revb/am26lv31e.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/am26lv31e.pdf",
+  "sha256": "67ca71ca9a81798e0e71fa2cb191065e776068a9205de0e3b1dbb5dc7e4e5f79",
+  "revision": "SLLS848C – APRIL 2008 – REVISED APRIL 2024",
+  "addendum": "5-Dec-2026"
+ },
+ "am26lv32e": {
+  "path": "docs/datasheets/am26lv32e.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/am26lv32e.pdf",
+  "sha256": "2e3c8f022c192972982a712da7b04f96dd181caf854a420ae59aa670b9798618",
+  "revision": "SLLS849E – APRIL 2008 – REVISED AUGUST 2023",
+  "addendum": "9-Nov-2025"
+ },
+ "amc1306m05": {
+  "path": "docs/datasheets/revb/amc1306m05.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/amc1306m05.pdf",
+  "sha256": "8516d55d290034b8c2996a9b97b1d9fb1c16647e91b7dddc35dfc87bafd939aa",
+  "revision": "SBAS734D – MARCH 2017 – REVISED AUGUST 2026",
+  "addendum": "18-Jun-2026"
+ },
+ "amc23c12": {
+  "path": "docs/datasheets/revb/amc23c12.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/amc23c12.pdf",
+  "sha256": "466758682f2641b7230843cba1fdd8560298c6df413ff4a91b0b7204442f852e",
+  "revision": "SBASAB2B – FEBRUARY 2022 – REVISED DECEMBER 2024",
+  "addendum": "6-Feb-2026"
+ },
+ "dp83825i": {
+  "path": "docs/datasheets/revb/dp83825i.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/dp83825i.pdf",
+  "sha256": "ec16ad2e7f01ede18aea5fbc39349cf4e6bceabc3541e6d3d43fc7bf17e3cb06",
+  "revision": "SNLS638C – DECEMBER 2018 – REVISED APRIL 2026",
+  "addendum": "13-Jan-2026"
+ },
+ "esd2can24-q1": {
+  "path": "docs/datasheets/esd2can24-q1.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/esd2can24-q1.pdf",
+  "sha256": "1ea6aa251e2334e26e383459a1d0b7715e66bfa8e19efb6ea31c0686d89c29b4",
+  "revision": "SLVSFW5D – APRIL 2022 – REVISED MARCH 2026",
+  "addendum": "8-Oct-2026"
+ },
+ "ina240": {
+  "path": "docs/datasheets/ina240.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/ina240.pdf",
+  "sha256": "a9f6c81d224a1a2df49c2f0843a3aad4c5a4383ad562780e4e62ae9ca5f3d3be",
+  "revision": "SBOS662C – JULY 2016 – REVISED DECEMBER 2021",
+  "addendum": "5-Dec-2026"
+ },
+ "iso1042": {
+  "path": "docs/datasheets/revb/iso1042.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/iso1042.pdf",
+  "sha256": "6b8f06c3db2e7bd8f5febd6b1b60b94614f3bc1571528be9dcc6df7a7fd6623e",
+  "revision": "SLLSF09F – DECEMBER 2017 – REVISED AUGUST 2026",
+  "addendum": "6-Feb-2026"
+ },
+ "lm2901b": {
+  "path": "docs/datasheets/revb/lm2901b.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/lm2901b.pdf",
+  "sha256": "7e3a0db6ff596fd4b4bf93561ca1155578c886ff0c9a7d2f4b319eca38d6583e",
+  "revision": "SLCS006Z – OCTOBER 1979 – REVISED MAY 2025",
+  "addendum": "5-Dec-2026"
+ },
+ "lm2903b": {
+  "path": "docs/datasheets/lm2903b.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/lm2903b.pdf",
+  "sha256": "74258554e577e5163ac52d2359c3c6c1e4458033fc74be9411005438fc82c5ba",
+  "revision": "SLCS005AH – OCTOBER 1979 – REVISED APRIL 2025",
+  "addendum": "5-Dec-2026"
+ },
+ "lm4050-n": {
+  "path": "docs/datasheets/revb/lm4050-n.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/lm4050-n.pdf",
+  "sha256": "950d04912ac6cdab64523f3fb8633382a528afdd18239d864ffeaf556ded5aa1",
+  "revision": "SNOS455H – MAY 2000 – REVISED MARCH 2025",
+  "addendum": "14-Oct-2025"
+ },
+ "lm5013": {
+  "path": "docs/datasheets/revb/lm5013.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/lm5013.pdf",
+  "sha256": "72e5debcca4f84d22a3f3f72446ed0080baee3f8b3603ab5620fb9e2ed720ec1",
+  "revision": "SNVSCB3 – OCTOBER 2022",
+  "addendum": "9-Nov-2025"
+ },
+ "lm5164": {
+  "path": "docs/datasheets/lm5164.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/lm5164.pdf",
+  "sha256": "cce03619fbe13951eea47458cd45e140361637d8fef32ae143b82b16d597e32d",
+  "revision": "SNVSAU4D – SEPTEMBER 2018 – REVISED FEBRUARY 2026",
+  "addendum": "11-Aug-2025"
+ },
+ "ref34": {
+  "path": "docs/datasheets/revb/ref34.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/ref34.pdf",
+  "sha256": "8dd9d3877f96e4522daf2debbbe55644e3185d33f0d24b0c5cbf40b0ea377df3",
+  "revision": "SBAS804G – SEPTEMBER 2017 – REVISED APRIL 2026",
+  "addendum": "7-Apr-2026"
+ },
+ "sn74hcs08": {
+  "path": "docs/datasheets/revb/sn74hcs08.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hcs08.pdf",
+  "sha256": "355d8db1c46dfc02885409947020e937b1f093f82c2cab24063b5c5be90b4064",
+  "revision": "SCLS778D – DECEMBER 2019 – REVISED OCTOBER 2026",
+  "addendum": "31-Oct-2025"
+ },
+ "sn74hcs11": {
+  "path": "docs/datasheets/revb/sn74hcs11.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hcs11.pdf",
+  "sha256": "9d2bd456aa0714be3975b05d4a12c9f7eec90c3416d7f2182676b4a940ac1268",
+  "revision": "SCLS790C – JANUARY 2020 – REVISED OCTOBER 2026",
+  "addendum": "30-Sep-2026"
+ },
+ "sn74hcs14": {
+  "path": "docs/datasheets/revb/sn74hcs14.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hcs14.pdf",
+  "sha256": "9bddc357354fb0536078ee180da7fad174237644282626ad817bc49c195f3457",
+  "revision": "SCLS799F – JANUARY 2020 – REVISED OCTOBER 2026",
+  "addendum": "30-Sep-2026"
+ },
+ "sn74hcs165": {
+  "path": "docs/datasheets/revb/sn74hcs165.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hcs165.pdf",
+  "sha256": "524c47f4a1b0ddf046149ac6951346f5d45d9775ce2f169fd9f955f2dc8e0eb6",
+  "revision": "SCLS828A – AUGUST 2020 – REVISED MAY 2021",
+  "addendum": "3-May-2026"
+ },
+ "sn74hcs21": {
+  "path": "docs/datasheets/revb/sn74hcs21.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hcs21.pdf",
+  "sha256": "74192b7ecb6dcbd673ba77039458582285ea40bf2faf37e46fbb9245d0156e49",
+  "revision": "SCLS793B – MARCH 2020 – REVISED OCTOBER 2026",
+  "addendum": "31-Mar-2026"
+ },
+ "sn74hcs27": {
+  "path": "docs/datasheets/revb/sn74hcs27.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hcs27.pdf",
+  "sha256": "28573ab1199d358c88fdaa0e1452e5d623495d77c52eb3269279bfa74b550d46",
+  "revision": "SCLS794B – FEBRUARY 2020 – REVISED OCTOBER 2026",
+  "addendum": "23-Mar-2026"
+ },
+ "sn74hcs32": {
+  "path": "docs/datasheets/revb/sn74hcs32.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hcs32.pdf",
+  "sha256": "9a29e4ea4ba6c45950a94bec5d37d1bee4084adca1c2774b7107694cacbbcdc2",
+  "revision": "SCLS781D – JANUARY 2020 – REVISED OCTOBER 2026",
+  "addendum": "18-Apr-2026"
+ },
+ "sn74hcs74": {
+  "path": "docs/datasheets/revb/sn74hcs74.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74hcs74.pdf",
+  "sha256": "eac261a31ca71eed79dd051ed66a03bbd5d837f88087023fd864a3599cfa95fa",
+  "revision": "SCLS782D – NOVEMBER 2019 – REVISED DECEMBER 2021",
+  "addendum": "15-Aug-2026"
+ },
+ "sn74lvc1g123": {
+  "path": "docs/datasheets/sn74lvc1g123.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc1g123.pdf",
+  "sha256": "7248ef0ff62af4d2da172bb2900f0f1f136a6ae90109a6485228e01269fa1c1d",
+  "revision": "SCES586E – JULY 2004 – REVISED MARCH 2024",
+  "addendum": "19-Dec-2025"
+ },
+ "sn74lvc244a": {
+  "path": "docs/datasheets/revb/sn74lvc244a.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/sn74lvc244a.pdf",
+  "sha256": "68bbf4a4772b3ee75012d70069a7c8929e8653d05d0225540670bddc2a67c366",
+  "revision": "SCAS414AG – NOVEMBER 1992 – REVISED JUNE 2026",
+  "addendum": "21-Oct-2026"
+ },
+ "tlv62569": {
+  "path": "docs/datasheets/tlv62569.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv62569.pdf",
+  "sha256": "1ba6f55dfe678d06d563acd6632f1f950a497d812270806021097b55cd81d3c4",
+  "revision": "SLVSDG1C – DECEMBER 2016 – REVISED OCTOBER 2017",
+  "addendum": "15-Jul-2026"
+ },
+ "tlv760": {
+  "path": "docs/datasheets/revb/tlv760.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv760.pdf",
+  "sha256": "cbc82492fc6f0dcb87f1be90aa1fea13134a65aa283ae048f4b5772d47b2d844",
+  "revision": "SNVSAV1A – JUNE 2017 – REVISED OCTOBER 2017",
+  "addendum": "10-Nov-2025"
+ },
+ "tlv9064": {
+  "path": "docs/datasheets/revb/tlv9064.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/tlv9064.pdf",
+  "sha256": "886beb416b9396aeda7b289a677503edd80c3d566795d460e68df46f0251bda7",
+  "revision": "SBOS839N – MARCH 2017 – REVISED JULY 2026",
+  "addendum": "29-Nov-2026"
+ },
+ "tpd2e007": {
+  "path": "docs/datasheets/tpd2e007.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd2e007.pdf",
+  "sha256": "4d8f9fe9889e6fba1aead7e3313a7dc67f93f2d9960b2e1fd340ef42c78d2d97",
+  "revision": "SLVS796I – SEPTEMBER 2008 – REVISED MARCH 2016",
+  "addendum": "14-Oct-2025"
+ },
+ "tpd4e05u06": {
+  "path": "docs/datasheets/revb/tpd4e05u06.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd4e05u06.pdf",
+  "sha256": "798ab5d3cf58d18abb1de446de304b402e794f10dbdba0d04bc40ea256002df8",
+  "revision": "SLVSBO7O – DECEMBER 2012 – REVISED AUGUST 2024",
+  "addendum": "19-Nov-2026"
+ },
+ "tpd4e1u06": {
+  "path": "docs/datasheets/tpd4e1u06.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/tpd4e1u06.pdf",
+  "sha256": "660abb5e6cedbf35e16ec865510f0e628dd2c101ff5de20bcf1500d035553909",
+  "revision": "SLVSBQ9E – DECEMBER 2012 – REVISED OCTOBER 2026",
+  "addendum": "29-Oct-2026"
+ },
+ "tps2553": {
+  "path": "docs/datasheets/tps2553.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/tps2553.pdf",
+  "sha256": "b6a2d18ce02fb21eafcc7e1f1d8c4d69074cac38fad44d496682f3393f26445e",
+  "revision": "SLVS841G – NOVEMBER 2008 – REVISED OCTOBER 2026",
+  "addendum": "23-Oct-2026"
+ },
+ "tps3700": {
+  "path": "docs/datasheets/tps3700.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3700.pdf",
+  "sha256": "3bb7daed20b154bf22ded78e23269c6437eb587400b89bce0f543813df94ebf0",
+  "revision": "SBVS187G – FEBRUARY 2012 – REVISED FEBRUARY 2019",
+  "addendum": "9-Jan-2026"
+ },
+ "tps3808": {
+  "path": "docs/datasheets/revb/tps3808.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/tps3808.pdf",
+  "sha256": "b25476cfb25be6ec75733b5a468123cc01a57996e4d75981cef11523876b0c83",
+  "revision": "SBVS050N – MAY 2004 – REVISED AUGUST 2026",
+  "addendum": "16-Jul-2026"
+ },
+ "tps62933": {
+  "path": "docs/datasheets/tps62933.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/tps62933.pdf",
+  "sha256": "16ec2eac43c7374eb9e7edd7df7bdb24de6862f695e1582c68716ced4820e5f6",
+  "revision": "SLUSEA4D – JUNE 2021 – REVISED AUGUST 2022",
+  "addendum": "31-Oct-2025"
+ },
+ "ucc14141-q1": {
+  "path": "docs/datasheets/revb/ucc14141-q1.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/ucc14141-q1.pdf",
+  "sha256": "b09c65705d5fc3d53eb56fab6bfa9a6c97c5104887874abd87cd9b192582baf7",
+  "revision": "SLUSF10B – FEBRUARY 2023 – REVISED JUNE 2023",
+  "addendum": "31-Mar-2026"
+ },
+ "ucc21750": {
+  "path": "docs/datasheets/revb/ucc21750.pdf",
+  "url": "https://www.ti.com/lit/ds/symlink/ucc21750.pdf",
+  "sha256": "49ba388d22d0bcf2ebebd400cd81aff8fb3e8cb1582cd59a1832b51041d0f4b2",
+  "revision": "SLUSD78C – FEBRUARY 2019 – REVISED JANUARY 2023",
+  "addendum": "6-Feb-2026"
+ },
+ "REF3425IDBVR": {
+  "path": "docs/datasheets/revb/ti-ref3425idbvr.html",
+  "url": "https://www.ti.com/product/REF34/part-details/REF3425IDBVR",
+  "sha256": "1193b4c6246d073736c19c41179e377542c6d016d65077b014eab744951e34c2",
+  "revision": "TI product page saved 2026-12-14 UTC",
+  "pages": "Product heading and order equivalence"
+ },
+ "TPD4E05U06DQAR": {
+  "path": "docs/datasheets/revb/ti-tpd4e05u06dqar.html",
+  "url": "https://www.ti.com/product/TPD4E05U06/part-details/TPD4E05U06DQAR",
+  "sha256": "77661463c9b24266e329dff986ae59c535beae4b98e4f3636f96e76cb6ceb866",
+  "revision": "TI product page saved 2026-12-14 UTC",
+  "pages": "Product heading and order equivalence"
+ }
+}

@@ -51,3 +51,7 @@ On PCB `b87a0743` the 12 new SOD-323 positions use the [Vishay drawing](../datas
 The [new footprints](../qualification/LANDS.md) on PCB `8cd909eb` pass the dimensional checks with the stated 0805 pitch exception. The manufacturer’s unchanged 0805 suggestion fails the traction clearance at four positions. Assembly approval remains open. The orientation adapter checked 293 positions including 266 custom placements across 36 types. It ran 289 orientation tests, 172 of them winding checks. Row order on symmetric chips is a geometry test only. No electrical polarity is implied.
 
 The [separate chip screen](../qualification/README.md) reads the original component-body and electrode tolerances. Its 847 positions include the same 47 capacitors. Do not add the two coverage counts.
+
+## The December 14 checks also catch incorrect Ethernet paste
+
+**All nine deliberate faults were detected** on board `da3ea6a0ca8555017c80049064810208ca8bd9a1de0f75b7fb0774c84fb7126e`. The [Texas Instruments review](../qualification/TI.md) flagged two stencil errors that can survive a width and pitch check. The checker now rejects a full-height opening on U2402 pin 3 or 8 and a square corner land on U2401. The independent tests use private copies of the real board. The 120 module contacts still agree within 1.47 µm. Review the actual stencil with the assembler.

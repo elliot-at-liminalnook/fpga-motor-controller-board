@@ -71,10 +71,15 @@ def pattern(name):
                 row=-1 if i<=n//2 else 1
                 y=(min(i,n+1-i)-(n//2+1)/2)*pitch
                 add(i,row*span/2,y,length,.40 if code=='DQA0010A' and i in (3,8) else width)
+        if code=='DQA0010A':
+            reference='revb/tpd4e05u06:29,30'
+            for x in (-.4175,.4175):
+                extra(paste,x,0,.565,.36,'roundrect')
+            notes.append('DQA0010A ground apertures print at 90% height. DQA0010B needs a separate assembly review.')
         if code=='DDA0008B':
             add(9,0,0,2.95,4.9)
-            extra(mask,0,0,2.71,3.40)
-            extra(paste,0,0,2.71,3.40)
+            extra(mask,0,0,2.71,3.40,'roundrect')
+            extra(paste,0,0,2.71,3.40,'roundrect')
             notes.append('LM5013 and LM5164. DDA0008B example at 125 µm. Separate mask over the ground pad.')
     elif code in ('RTE0016C','RMQ0024A'):
         adc=code=='RTE0016C'
@@ -91,7 +96,7 @@ def pattern(name):
         ep=1.68 if adc else 1.90
         aperture=1.55 if adc else 1.71
         add(len(pads)+1,0,0,ep,ep)
-        extra(paste,0,0,aperture,aperture,'roundrect' if adc else 'rect')
+        extra(paste,0,0,aperture,aperture,'roundrect')
         notes.append('EP paste at '+('125' if adc else '100')+' µm stencil. Corners and paste transfer need process review.')
     elif name.startswith('PG_HSOF8'):
         reference='revb/IPT067N20NM6-cn:1,10 + revb/HSOF8-1:1'

@@ -20,6 +20,23 @@ The first suite run returned **disagreement**. Inductance with induced currents 
 
 From 0.16 to 0.13 mm, the induced-current inductance changed by 0.68% and loss resistance by 2.72%. At 0.13 mm, inductance differs from the primary fine mesh by 0.30% and resistance by 11.3%. Only the fixed paths agree to about 2% in resistance. The loss difference grows when induced currents redistribute over the edges of pads and foils. Moving the grid also changes the result. The observed sensitivity and separate energy checks support a discretization contribution. They do not identify its full cause. Keep the loss spread in thermal and switching reviews. The diagnostic run did not include a second shift. It cannot retrospectively turn the first comparison into a pass.
 
+## Both methods passed the limits on the revised capacitor lands
+
+The half-cell shift changed the independent inductance by 0.27% and loss resistance by 2.15%. The **11.49% difference in loss resistance** between the finest two methods remains material for temperature estimates. Use both values in a loss sensitivity check. A tight inductance result alone cannot establish the resistance.
+
+These 10 MHz, 50.4 V results apply to [the revised lands](../qualification/LANDS.md) at PCB `8cd909eb5f3f70a49ae0ca0cb769965c49bf2984f35f1e670bc4be1efccf9e63`. This revision precedes the [stencil changes](../qualification/TI.md). The six driven and induced calculations below share the same seven returns and measurement port.
+
+| Solver and element spacing | Fixed, nH | Fixed, mΩ | Induced, nH | Induced, mΩ |
+|---|---:|---:|---:|---:|
+| Primary 0.160 mm | 13.040 | 3.000 | 6.407 | 11.803 |
+| Primary 0.125 mm | 13.112 | 2.992 | 6.447 | 12.427 |
+| Primary 0.100 mm | 13.204 | 2.978 | 6.489 | 11.577 |
+| PyPEEC 0.160 mm | 13.095 | 3.046 | 6.526 | 9.950 |
+| PyPEEC 0.130 mm | 13.233 | 2.991 | 6.488 | 10.246 |
+| PyPEEC 0.130 mm shifted | 13.212 | 3.002 | 6.506 | 10.467 |
+
+The maximum change in one return was 0.01395 A per ampere between methods and 0.00814 with grid offset. In the independent refinement the changes were 0.59% in inductance, 2.89% in resistance and 0.01018 A per ampere. All met the limits below. The [runner](case_loop.py) also checks residuals, energy and sign. Repeat on the packaged board before using these numbers there.
+
 ## What enters the two calculations
 
 - Drive one ampere through both switches with the [same open terminals](peec_grid.py), six copper layers, full vertical posts and seven parallel return paths. Four ceramics return through C105–C108. C109 and C110 are bulk returns. R106 and C111 form the damping leg. Read the actual copper from the filled-board archive. Never read currents or inductance matrices from the primary model to build the independent solution.

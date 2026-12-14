@@ -28,8 +28,9 @@ Run these commands from `board/rev-b` with freshly generated schematic, board an
   python3 -B qualification/chips.py
   python3 -B qualification/bias.py
   python3 -B qualification/rail_caps.py
+  python3 -B qualification/ti_audit.py
   python3 -B -m unittest discover -s qualification -p 'tests_*.py'
 )
 ~~~
 
-Read `out/qualification/live/reconciliation.json` first. The [pad comparison](LANDS.md) uses 82 maker sheets for 847 placements. The [voltage correction](BIAS.md) covers all 308 X7R capacitor uses. All evidence here is calculated or read from drawings. Real parts and process tolerances remain untested.
+Read `out/qualification/live/reconciliation.json` first. The [pad comparison](LANDS.md) uses 82 maker sheets for 847 placements. The [voltage correction](BIAS.md) covers all 308 X7R capacitor uses. The [TI package and connection checks](TI.md) cover 37 codes and 1,673 pins. Read the pin-level exceptions and printing limits before considering an assembly process. All evidence here is calculated or read from drawings. Real parts and process tolerances remain untested.
