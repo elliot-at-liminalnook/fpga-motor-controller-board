@@ -15,6 +15,7 @@ import sys
 import tempfile
 
 import cam
+import read_sealed
 
 B=cam.DESIGN
 ROOT=B.parents[1]
@@ -313,6 +314,7 @@ def build(archive,existing=None):
             cam.zip_tree(folder,bundle)
         seal=cam.sha(bundle)
         n=compare(bundle,folder,Path(temp)/'readback')
+        read_sealed.review(bundle,archive,seal)
         name=f'RevB-H-checkpoint-HOLD-{cam.sha(archive)[:12]}-{seal[:12]}.zip'
         if existing:
             require(existing.name==name,'Incorrect checkpoint name')

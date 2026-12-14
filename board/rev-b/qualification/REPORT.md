@@ -60,6 +60,8 @@ The [stage file](rebuild-steps.json) gives the exact sequence. The [runner](rebu
 
 ## Recheck a specific ZIP
 
+**For a portable file check, use the [standalone reader](../manufacturing/README.md#check-the-sealed-files-without-rebuilding).** It matches the embedded viewer data to the tables and assembly files without relying on installed design software. The full check below also reconstructs the report using the retained sources.
+
 After the input stages, `python3 -B qualification/rebuild.py --from-stage package` exports a new file. To retain an existing export, set `ZIP` to the absolute path of the manufacturing review ZIP, then use the first command below. Never pass the outer checkpoint or a Revision A file in its place.
 
 ~~~sh

@@ -1,10 +1,14 @@
 """Break the local review copy while preserving its own internally valid checksums."""
+from copy import deepcopy
 from pathlib import Path
+import io
+import zipfile
 from tempfile import TemporaryDirectory
 import unittest
 from unittest.mock import patch
 
 import checkpoint as c
+import read_sealed
 
 
 class Review(unittest.TestCase):
@@ -28,6 +32,41 @@ class Review(unittest.TestCase):
         sample.write_bytes(b'original review')
         with self.assertRaisesRegex(ValueError,'differs'):
             c.compare(self.root/'2.zip',self.work,self.root/'forged')
+
+    def test_read_sealed_requires_its_entire_list(self):
+        def pack(entries):
+            data=io.BytesIO()
+            with zipfile.ZipFile(data,'w') as z:
+                for key,blob in entries.items():
+                    z.writestr(key,blob)
+            return data.getvalue()
+        expected={'readme':b'local'}
+        sealed={**expected,'SHA256SUMS':read_sealed.digest(expected['readme'])+'  readme\n'}
+        self.assertEqual(read_sealed.tree(pack(sealed)),expected)
+        for bad in (expected,dict(sealed,readme=b'edited'),dict(sealed,unlisted=b'local')):
+            with self.assertRaises(ValueError):
+                read_sealed.tree(pack(bad))
+
+    def test_read_sealed_compares_embedded_artwork_with_physical_tables(self):
+        lead=dict(ref='U1',mpn='AA',package='P',pin=1,net='X',trial='study',model='primary',
+                  common_mm2=0.,print_gap_mm=.02,exposed_gap_mm=.01)
+        sh=dict(pads=[['F_Cu','1','X',1.,2.,3.,4.,0.]],holes=[[2.,1.,.8]],mask=['front'])
+        data=dict(shapes={'U1':sh},positions={'U1':{}},narrow={'U1':[dict(lead,polygons=list('ABCDE'))]},
+                  encounters={},summary=dict(opposing_nets=dict(candidates=[])))
+        tables=dict(pads=[dict(ref='U1',layer='F_Cu',pin='1',net='X',x_mm='1',y_mm='2',w_mm='3',
+                               h_mm='4',radius_mm='0'),dict(layer='B_Cu')],
+                    holes=[dict(ref='U1',x_mm='2',y_mm='1',hole_mm='0.8')],
+                    mask=[dict(ref='U1',layer='F_Mask',outline_mm='front'),dict(layer='B_Mask')],
+                    leads=[dict(lead,artwork='A|B|C|D|E')])
+        read_sealed.artwork(data,tables)
+        for name,key,value in [('pads','net','Y'),('pads','w_mm','3.1'),('holes','hole_mm','1.0'),
+                               ('mask','outline_mm','back'),('leads','print_gap_mm','0.0'),
+                               ('leads','artwork','A|B|C|D|X')]:
+            with self.subTest(name=name,key=key):
+                edit=deepcopy(tables)
+                edit[name][0][key]=value
+                with self.assertRaises(ValueError):
+                    read_sealed.artwork(data,edit)
 
     def test_wrong_document_changed_after_audit(self):
         src=self.root/'data.csv'

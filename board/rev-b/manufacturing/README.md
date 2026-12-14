@@ -9,6 +9,20 @@
 
 The [checkpoint builder](checkpoint.py) verifies the same PCB and ZIP across both reports. It regenerates the per-part checks and requires a successful independent comparison of the extracted artwork. Other studies can fail with a recorded outcome. Missing files and stale results stop the bundle. It extracts the new ZIP into a temporary directory, verifies every checksum and compares the full file tree to the checked inputs.
 
+## Check the sealed files without rebuilding
+
+**Use the handover hashes before interpreting a result.** Run the [standalone reader](read_sealed.py) from `board/rev-b`. Set `BUNDLE` to the outer ZIP, `ZIP` to the separate manufacturing file and `EXPECTED` to the full outer SHA-256 in the [handover](../HANDOVER.md). The reader uses only the Python standard library.
+
+~~~sh
+python3 -I -B manufacturing/read_sealed.py "$BUNDLE" --archive "$ZIP" --sha256 "$EXPECTED"
+~~~
+
+The reader checks every file hash, the archived board and exact inner ZIP, the 13 independent statuses and the associated fabrication result. It compares the schematic XML, both placement variants, assembly order, drawing index, pin connections and component records. It reads the embedded report data as text. It checks the front copper, stencil, mask, drills and narrow lead overlays against the exported tables. The tables also preserve back copper and mask. The test neither executes browser code nor renders pixels.
+
+Run `python3 -B manufacturing/tests_sealed.py "$BUNDLE"` for [eight negative controls](tests_sealed.py). The tests change only in-memory copies of verified data. They check a placement angle, R2304 population, a connector suffix, an Ethernet signal, a copper dimension, a mask opening, a drill and a lead gap. Each requires the specific failure expected for that edit.
+
+Use the [workspace verification](../qualification/REPORT.md#recheck-a-specific-zip) to check the source and the retained evidence as well. Agreement within a pair of archives cannot authenticate an untrusted pair, establish manufacturer ratings or resolve hardware risks.
+
 ## What the first archive established
 
 **The independent check found no missing copper or unwanted connections in the first complete ZIP.** On December 14, [kicad-fab-check](../independent/README.md) compared all six copper layers, both masks, both paste layers, both legends and the board outline. It matched 4,321 drilled holes, 4,053 schematic pins and the component positions. Its connectivity check used 4,026 connected pad locations and 4,299 vias. The test copies revealed both inserted breaks and a bridge. All 17 source files in the exact plot comparison also matched after removing timestamps. The comparison verifies the transfer of this design into the archive. The circuit and assembly process still need qualification.
