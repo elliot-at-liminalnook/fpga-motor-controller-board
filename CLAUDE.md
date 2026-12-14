@@ -4,12 +4,11 @@
 
 Engineering conservatism must be traceable to a requirement, physical constraint or credible failure scenario. Every significant cost, complexity or performance penalty should have a documented justification. Prefer measured evidence over speculative margins, and distinguish protection against a fault from continuous operation during that fault.
 
-Revision B is the current architectural proposal. Read [AGENTS.md](AGENTS.md),
-[status](STATUS.md) and [requirements](REQUIREMENTS.md) first. The root
-product documents govern. Prioritize useful precise robotics interaction
-over maximum speed. Preserve A as a held reference. The owner authorized autonomous B
-engineering implementation under REV-B-PLAN.md. No purchases, external distribution,
-fabrication, programming or powered tests.
+Use the [Revision C plan](REV-C-PLAN.md) and [AGENTS.md](AGENTS.md) for the
+current scope. The owner ended Revision B early and preserved the review
+package on hold. Compare architectures and build the integrated simulation.
+Preserve both A and B. Do not target a C board or a manufacturing deadline.
+No purchases, external distribution, fabrication, programming or powered tests.
 
 Use open-source tools. Write for an owner learning power electronics.
 Record test limits, uncertainties and competing aims. Preserve third-party

@@ -4,6 +4,10 @@
 
 The current runtime ends December 15 at 13:48:09 UTC. That leaves 3 hours 39 minutes of the requested window outside the current runtime unless it refreshes. Keep a usable checkpoint before that limit. Run through the owner's cutoff if the runtime allows.
 
+## Compare the same robot jobs
+
+Use the [common trials](docs/rev-c/TRIALS.md) and [evaluation platform](revc/README.md). Start with the physical signal map. Connect real logic and simulated electronics before attributing accuracy to an architecture. Compare other candidates with the same requirements and identify where evidence differs. Preserve engineering holds even if all software tests pass.
+
 ## The decision must earn an implementation
 
 Deliver a recommendation a robotics builder can evaluate. Identify the strongest competing design and the measurements or changed assumptions that would reverse the choice. If material uncertainty prevents choosing, say what separates the finalists and which test resolves it. No architecture, component family, channel count or layout is selected at intake.
