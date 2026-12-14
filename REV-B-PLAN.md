@@ -1,5 +1,7 @@
 # Revision B · authorized 72-hour implementation
 
+**Owner update, December 14 at 13:25 UTC. Close B as a documented engineering checkpoint.** Complete the component report, manufacturing package and existing retests. Retain every unresolved finding. Limit further investigations to those essential for the integrity of these deliverables. Keep the December 14 19:48 UTC deadline and 15:48–19:48 UTC verification window. Then start [Revision C](REV-C-PLAN.md) in the same thread. Its 24-hour architecture comparison includes the reusable integrated motor simulation.
+
 **Active work on December 14.** Use [the physical board plan](#physical-board-run) and [qualification scope](#component-qualification-for-every-ordering-code) below. Deliver the held manufacturing package by 19:48 UTC. Reserve 15:48–19:48 UTC for stabilization, retests, exports, archive verification and documentation. The initial 72-hour allocation below records the earlier architecture implementation.
 
 **Start condition.** The owner authorized immediate implementation after planning. Use [provisional architecture choices](DECISIONS.md#owner-review) with uncertainty labels. No further start command required. Confirm local inputs and allowed operations. A new run still does not authorize purchase, fabrication, external distribution, programming or powered work.

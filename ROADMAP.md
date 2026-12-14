@@ -1,6 +1,6 @@
 # Roadmap by evidence gate
 
-**Deliver the [board and component qualification](REV-B-PLAN.md#component-qualification-for-every-ordering-code) first.** The next engineering window starts with the [end-to-end motor test bench](#test-the-actual-fpga-and-board-as-one-machine) if the current window closes before that work begins.
+**Deliver the [board and component qualification](REV-B-PLAN.md#component-qualification-for-every-ordering-code) first.** Then use [Revision C’s 24-hour exploration](REV-C-PLAN.md) to compare architectures from first principles. Build the [end-to-end motor test bench](#test-the-actual-fpga-and-board-as-one-machine) as a shared evaluation tool. The owner set this sequence on December 14 at 13:25 UTC.
 
 1. **Planning complete.** Use [provisional choices](DECISIONS.md#owner-review). Preserve the reproducible A reference and its failed tests.
 2. **Authorized · [72-hour run](REV-B-PLAN.md).** Prove the common actuator contract on two motor models, compare P and H sensing, resolve bridge stress or document the failing envelope, demonstrate two-axis recording under load, and produce a design checkpoint. Do not promise two completed layouts.
@@ -13,7 +13,7 @@ No milestone authorizes orders, external distribution, fabrication, programming 
 
 ## Test the actual FPGA and board as one machine
 
-**Queued by the owner, December 14, 00:32 UTC.** After the manufacturing review package and component qualification, command the actual field-programmable gate array (FPGA) implementation and observe a moving simulated motor through the final Revision B circuit. Judge the response independently against [the requirements](REQUIREMENTS.md). Separate circuit runs and a software controller do not complete this test.
+**Queued by the owner, December 14, 00:32 UTC, now part of Revision C.** After the manufacturing review package and component qualification, command the actual field-programmable gate array (FPGA) implementation and observe a moving simulated motor through the final Revision B circuit. Judge the response independently against [the requirements](REQUIREMENTS.md). Separate circuit runs and a software controller do not complete this test.
 
 ### Prove what connects before closing the loop
 

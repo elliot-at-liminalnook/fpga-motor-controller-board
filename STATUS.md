@@ -1,5 +1,7 @@
 # Project state · December 14, 2026
 
+**The owner requested a held Revision B checkpoint followed by [Revision C](REV-C-PLAN.md).** Complete the existing component report and manufacturing review by 19:48 UTC. The 24-hour architecture comparison then incorporates the integrated motor simulation. No C layout is committed.
+
 **The [neighboring pad check](board/rev-b/qualification/NEIGHBORS.md) found assembly risks at eight components.** A single shifted lead can reach solder and copper on two different signals in a model of the Ethernet chip, its protection circuit and six isolated converters. This is a placement sensitivity result. Keep assembly on hold.
 
 **The [encoder test](board/rev-b/qualification/ENCODERS.md) can miss eight false counts or a disconnected cable during a hold.** The FPGA still needs the full position decoder. [Manufacturer notices](board/rev-b/qualification/CHANGES.md) also identify the U801 underside by assembly site. Keep the stencil on hold pending lot confirmation.
