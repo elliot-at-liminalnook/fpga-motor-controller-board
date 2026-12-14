@@ -11,7 +11,7 @@ METHOD=('Sandia Xyce 7.10.0 open-source release, signed NixOS serial build, unmo
         'The adapter adds expression braces, a 10⁻²¹ F CJO term to activate diode transit charge, '
         'a phase current ramp for the DC operating point where needed, and Xyce solver commands. '
         'Both solvers use the same component equations and coupled impedances. '
-        'The protection comparison holds each drain trace identical. Regulator sources '
+        'Both solvers test identical imposed drain traces and separate two-way loading. Regulator sources '
         'are prescribed ramps or current limits. Neither simulator proves silicon survival.')
 F=DESIGN/'fields'
 ART=DESIGN/'out'/'fields'
@@ -24,7 +24,7 @@ def inputs():
     fields=('metal loads sheets loops division loop_basis winding_spice induction rail_result '
             'rail_budget guard_screen brake_spice inrush device edge_deck edge_measure edge_sweep '
             'drive_cases desat boost_screen detect_fitted detect_joint fault_supply trip_spice trip_study').split()
-    return [HERE/'xyce_batch.py',HERE/'xyce_joint.py',HERE/'nix_runtime.py',LOCK,ART/'metal.zip',
+    return [HERE/'xyce_batch.py',HERE/'xyce_joint.py',HERE/'xyce_refine.py',HERE/'nix_runtime.py',LOCK,ART/'metal.zip',
             *[ART/'loops'/n/'AU.json' for n in ['eddy','eddy_tall']],
             *[F/(k+'.py') for k in fields],
             *[DESIGN/(k+'.py') for k in ('bridge design buck supply link module safety feedback network catalog').split()]]
@@ -34,6 +34,30 @@ def validate(record):
     if record.get('runtime')!=read(LOCK)['packages']:
         raise ValueError('No matching Xyce build')
     runtime(LOCK)
+    validate_matrix(record)
+
+
+def validate_matrix(record):
+    from xyce_joint import case_keys,MODELS
+    for model,study,leads in MODELS:
+        pair,=[x for x in record['cases'] if x['name']==study]
+        expected={f'{model}_{label}_{corner}_{lead}' for label,corner,lead in case_keys()}
+        if set(pair['rows'])!=expected or len(expected)!=32:
+            raise ValueError('Incomplete detector matrix')
+        missing={k for k,v in pair['rows'].items() if v['ngspice'] is None}
+        if missing!=set(pair['missing']) or (missing and pair['status']!='failed execution'):
+            raise ValueError('Missing detector rows incorrectly classified')
+        mismatch={k for k,v in pair['rows'].items() if v.get('errors')}
+        if mismatch!=set(pair['different']) or (not missing and pair['status']!=verdict(not mismatch)):
+            raise ValueError('Mismatched detector rows incorrectly classified')
+        lead,=[x for x in record['cases'] if x['name']==leads]
+        if lead['status']!=verdict(not lead['flags']):
+            raise ValueError('Detector result conflicts with recorded flags')
+    cap,=[x for x in record['cases'] if x['name']=='Capacitance placement']
+    if len(cap['difference'])!=32 or cap['status']!=verdict(not cap['flags']):
+        raise ValueError('Missing or inconsistent capacitance check')
+    from xyce_refine import validate
+    validate(record)
 
 
 def translate(text,columns,relative,absolute,*,method='gear',transit=True):

@@ -12,6 +12,36 @@ from fault_supply import powerless
 
 
 class Assisted(unittest.TestCase):
+    def test_coupled_retries(self):
+        import detect_joint as j
+        from unittest.mock import patch
+        p=dict(j.first())['p_normal']
+        with patch.object(j,'run',side_effect=[RuntimeError('timestep too small'),{'peak_V':80.}]) as probe:
+            row=j.solve(p,None,4.,Path('fixture'))
+            self.assertEqual((row['backend'],row['retries'],row['failed']),('klu',1,'timestep'))
+            args=[v.args[0] for v in probe.call_args_list]
+            self.assertEqual(replace(args[0],backend='klu'),args[1])
+        with patch.object(j,'run',side_effect=ValueError('Invalid freewheel state')):
+            with self.assertRaisesRegex(ValueError,'freewheel'):
+                j.solve(p,None,4.,Path('fixture'))
+        with patch.object(j,'run',side_effect=ValueError('KCL .007 A')):
+            self.assertIsNone(j.solve(p,None,4.,Path('fixture')))
+
+    def test_distinct_capacitance_model(self):
+        import detect_joint as j
+        p=replace(dict(j.first())['p_normal'],pin_pf=5.)
+        for label in ['study','late','cold','coupling','leak']:
+            c=actual(label,check_parts())
+            for l in (0,4):
+                primary=j.deck(p,c,l)[0]
+                alternate=j.deck(p,c,l,True)[0]
+                self.assertEqual(primary.count('Csense '),2)
+                self.assertNotIn('Csense ',alternate)
+                self.assertEqual(alternate.count(f'cjo={c.sense}p m=0'),2)
+                self.assertEqual(alternate.count('cjo=1e-16 m=0'),2)
+                with self.assertRaises(ValueError):
+                    j.junction_cards(alternate,c)
+
     def test_steady(self):
         # At DC no blanking, 0.5 mA flows through the two series resistors.
         # For discharge, these two and the 400 ohm switch form a divider.

@@ -14,6 +14,92 @@ from provenance import sha,save
 
 
 class Comparisons(unittest.TestCase):
+    def refinement(self):
+        import xyce_refine as x
+        rows={}
+        for target in x.TARGETS:
+            for step in x.STEPS:
+                r=dict(above_ns=0.,peak_V=99.,channel_uJ=64.)
+                for t in 'HL':
+                    r.update({t+k:v for k,v in dict(min_V=-.20,max_V=6.,reverse_V=100.,
+                                  DS_mA=200.,terminal_mA=400.,NEG_mA=1.,forward_nC=7.,back_nC=1.,
+                                  charge=dict(longest_ps=float(step))).items()})
+                rows[x.name(target,step)]=dict(max_ps=step,bias=1.,ng_atol_A=target[-2],
+                                              ng_vtol_V=target[-1],ngspice=r,xyce=r.copy())
+        return dict(name=x.STUDY,rows=rows,**x.outcome(rows))
+
+    def test_charge_refinement_catches_lost_runs_and_false_agreement(self):
+        import xyce_refine as x
+        case=self.refinement()
+        rec=dict(cases=[case])
+        rows=case['rows']
+        self.assertEqual(case['status'],'pass')
+        x.validate(rec)
+        key=x.name(x.TARGETS[-1],x.STEPS[-1])
+        r=rows[key]
+        r['ngspice'].update(Hforward_nC=7.5,Hback_nC=1.5)
+        with self.assertRaisesRegex(ValueError,'grid result'):
+            x.validate(rec)
+        self.assertEqual(x.outcome(rows)['status'],'disagreement')
+        r['xyce']=None
+        with self.assertRaisesRegex(ValueError,'Unexplained'):
+            x.outcome(rows)
+        r['xyce_failure']='truncated'
+        self.assertEqual(x.outcome(rows)['status'],'failed execution')
+        r['ngspice']['Hcharge']['longest_ps']=26.
+        with self.assertRaisesRegex(ValueError,'exceeded'):
+            x.outcome(rows)
+        del rows[key]
+        with self.assertRaisesRegex(ValueError,'Incomplete'):
+            x.outcome(rows)
+
+    def test_linear_reversal_charge(self):
+        from xyce_refine import integrated
+        import numpy as np
+        d=integrated(np.array([0.,1.e-9,2.e-9]),np.array([-1.,1.,-1.]))
+        self.assertEqual(d['reversals'],2)
+        self.assertAlmostEqual(d['rectified_nC'],1.)
+        self.assertAlmostEqual(d['signed_nC'],0.)
+        self.assertAlmostEqual(d['overcount_nC'],.5)
+
+    def test_full_detector_sweep(self):
+        from xyce_joint import case_keys,limits
+        keys=list(case_keys())
+        self.assertEqual(len(keys),32)
+        self.assertEqual(len(set(keys)),32)
+        self.assertEqual(sum(i[2]==12 for i in keys),10)
+        self.assertEqual(sum(i[0].endswith('_full') for i in keys),2)
+        baseline=dict(above_ns=49.99,peak_V=160.)
+        for t in 'HL':
+            baseline.update({t+k:v for k,v in dict(min_V=-.30,max_V=15.,reverse_V=200.,
+                                                    DS_mA=625.,terminal_mA=625.,NEG_mA=300.).items()})
+        self.assertEqual(limits(baseline,1.),[])
+        bad=dict(baseline,above_ns=50.,Lmin_V=-.301,HDS_mA=625.1,peak_V=160.1)
+        self.assertCountEqual(limits(bad,1.),['filter','L negative','H DS_mA','switching'])
+
+        self.assertEqual(limits(dict(baseline,Lterminal_mA=640.),1.),['L terminal_mA'])
+
+    def test_missing_case_cannot_pass(self):
+        from xyce_joint import case_keys,MODELS
+        cases=[]
+        for model,study,leads in MODELS:
+            rows={f'{model}_{a}_{b}_{c}':dict(ngspice={}) for a,b,c in case_keys()}
+            cases.extend([dict(name=study,status='pass',rows=rows,missing=[],different=[]),
+                          dict(name=leads,status='pass',flags=[])])
+        cases.append(dict(name='Capacitance placement',status='pass',flags=[],difference=list(range(32))))
+        cases.append(self.refinement())
+        record=dict(cases=cases)
+        xy.validate_matrix(record)
+        k=next(iter(rows))
+        rows[k]['ngspice']=None
+        with self.assertRaisesRegex(ValueError,'Missing detector'):
+            xy.validate_matrix(record)
+        cases[2].update(missing=[k],status='failed execution')
+        xy.validate_matrix(record)
+        del rows[k]
+        with self.assertRaisesRegex(ValueError,'Incomplete detector'):
+            xy.validate_matrix(record)
+
     def test_unsafe_voltage_disagreement(self):
         a=dict(upperV=200.5,lowerV=60.,turnOnV=200.5,turnOffV=60.,on10_ns=410.,off90_ns=45.,
                idleGateV=2.,peakIdleA=0.,peakChannelA=70.,activeEdge_uJ=64.)
