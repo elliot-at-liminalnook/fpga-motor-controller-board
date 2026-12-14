@@ -1,0 +1,29 @@
+{
+  "inputs": {
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/rtl/allowance.sv": "9e50273bc126b94ca0bd79ba9cb48bb98475071546150d9743313be999219496",
+    "revc/test/transaction.cpp": "e9b6a37bbf1511cb9884819d0a1117552072378fe9dc80e1fb7cad0b9f0540f8",
+    "revc/test/transaction.sv": "ca8b75929798b8473fc518685182946834212b81634566330631ff7d8287b7a8"
+  },
+  "result": {
+    "above_room": 39900,
+    "changes": 13952,
+    "delayed_decay": 24369,
+    "dropped": 77153,
+    "edges": 156012,
+    "lanes_per_direction": 48,
+    "max_excess_quanta": 0,
+    "missing_ack": 1,
+    "peak_draw": 2400,
+    "peak_return": 640,
+    "revoked": 1082,
+    "sessions": 24,
+    "stale_receipts": 9173,
+    "updates": 153600
+  },
+  "tools": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  }
+}

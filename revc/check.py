@@ -10,7 +10,8 @@ from .held import HERE,ROOT,need
 
 COMMANDS=[
     'unittest discover -s revc/test','revc.commercial','revc.actuator','revc.catalog_motor','revc.junction',
-    'revc.harness','revc.dispatch',
+    'revc.harness','revc.dispatch','revc.grants',
+    'revc.formal_run allowances','revc.formal_run lane',
     'revc.build acquisition','revc.native permission','revc.model',
     'revc.native motor','revc.native charge','revc.native bridge',
     'revc.baseline','revc.partner_check',

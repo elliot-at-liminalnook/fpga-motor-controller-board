@@ -1,4 +1,6 @@
-# Revision B decision record
+# Motor controller decision record
+
+**D-C3 · engineering comparison, December 14.** Carry forward [short motor wires](docs/rev-c/WIRING.md), both individual and shared feeds and [confirmed current handoffs](docs/rev-c/RESERVATIONS.md). Compare the [purchased alternative at zero speed](docs/rev-c/JUNCTION.md) and under load. Test a 12 to 1 reduction alongside the original heavy-joint example without changing the owner's 30 and 60 A drive goals. [Actual motor limits](docs/rev-c/ACTUATOR.md) and real robot wiring can reverse these preferences. Keep them provisional.
 
 **D-C2 · owner, December 14 at 17:25 UTC.** Close B within ten minutes and begin [Revision C](REV-C-PLAN.md) in the same thread. Retain the [Revision B handover](board/rev-b/HANDOVER.md), existing package, source, outstanding failures and later working results. Stop B investigation and exports. This supersedes the previous B closeout schedule. No hardware work is authorized.
 

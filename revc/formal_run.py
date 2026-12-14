@@ -1,0 +1,136 @@
+"""Revision C formal evidence from authenticated sources in an offline namespace."""
+from contextlib import contextmanager
+from dataclasses import dataclass
+from pathlib import Path
+import argparse
+import os
+import re
+import sys
+import tempfile
+from .upstream import source,dependencies,isolate,IMPORT
+from .held import HERE,WORK,EVIDENCE,ROOT,need,digest,canonical,data_hash
+from .baseline import save
+
+FORM=HERE/'formal'
+ABC=IMPORT/'formal/abc'
+ABC_HASH='e55dd942a9fb66a847c52709cbc94c6e65d0d2ba4beccf876086d060cd6bbd40'
+
+
+@dataclass(frozen=True)
+class Check:
+    key:str
+    test:str
+    top:str
+    mode:str
+    depth:int=15
+    expected:str='PASS'
+    engine:str=''
+
+    @property
+    def task(self):
+        backend=self.engine or ('abc pdr' if self.mode=='prove' else 'smtbmc z3')
+        return f'''[options]
+mode {self.mode}
+depth {self.depth}
+timeout 100
+
+[engines]
+{backend}
+
+[script]
+read -formal -sv case.sv
+prep -top {self.top} -flatten
+
+[files]
+case.sv
+'''
+
+
+def change(s,old,new):
+    need(s.count(old)==1,'Changed mutation boundary '+old[:64])
+    return s.replace(old,new)
+
+
+def lane():
+    body=(HERE/'rtl/allowance.sv').read_text()+'\n'+(FORM/'lane.sv').read_text()
+    yield Check('lane_reset_conflict',change(body,'blocked<=revoke;','blocked<=0;'),
+                'lane_check','bmc',5,'FAIL')
+    yield Check('lane_check',body,'lane_check','prove',5,'PASS','smtbmc z3')
+
+
+def allowances():
+    body=(HERE/'rtl/allowance.sv').read_text()+'\n'+(FORM/'allowance.sv').read_text()
+    # Mutations exist only inside the temporary subject passed to the solver.
+    for key,old,new in (
+        ('reuse','amount>reserved ? amount : reserved','amount'),
+        ('assume_settled','receipt==ticket && current_verified','receipt==ticket'),
+        ('stale_receipt','receipt==ticket && current_verified','current_verified'),
+        ('wrong_epoch','delivery && same_session','delivery'),
+        ('spend_twice','TOTAL-spent[1-k]','TOTAL'),
+    ):
+        yield Check('grant_'+key,change(body,old,new),'handoff','bmc',15,'FAIL')
+    yield Check('grant_cover',body,'handoff','cover',20)
+    yield Check('grant_prove',body,'handoff','prove')
+
+
+@contextmanager
+def suite():
+    tree,info=source('sby')
+    need(digest(ABC)==ABC_HASH,'ABC launcher')
+    with dependencies('logic-packages.txt') as (logic,li), \
+            dependencies('python-packages.txt',{'python-click'}) as (lib,py):
+        mounts={'/tool':tree,'/packages':logic,'/python':lib,'/bridge':ABC.parent}
+        ver=f'{sys.version_info.major}.{sys.version_info.minor}'
+        env=dict(PATH='/packages/usr/bin:/usr/bin',LD_LIBRARY_PATH='/packages/usr/lib',
+            PYTHONPATH=f'/python/usr/lib/python{ver}/site-packages',ABC='/bridge/abc',
+            PYTHONDONTWRITEBYTECODE='1')
+        yield mounts,env,dict(sby=info,packages=li+py,adapter=ABC_HASH)
+
+
+def run_case(ctx,x,root):
+    mounts,env,_=ctx
+    folder=root/x.key
+    folder.mkdir(parents=True)
+    (folder/'case.sv').write_text(x.test)
+    (folder/'job.sby').write_text(x.task)
+    # Capture separate engine status, exit status and solver counterexample.
+    command=['bash','-c','python3 -B /tool/sbysrc/sby.py -j 1 job.sby >run.log 2>&1; echo $? >rc']
+    isolate(command,folder,mounts,timeout=125,env=env)
+    log=(folder/'run.log').read_text()
+    status=folder/'job/status'
+    got=status.read_text().split()[0] if status.is_file() else 'MISSING'
+    rc=int((folder/'rc').read_text())
+    traces=list((folder/'job').rglob('*.vcd'))
+    if got!=x.expected or (got=='PASS')!=(rc==0) or (x.mode!='prove' and not traces):
+        raise RuntimeError(f'{folder.name} returned {rc} and {got}, expected {x.expected}.\n{log[-1650:]}')
+    need(got=='PASS' or re.search(r'Assert failed|assertion .*failed|failed assertion',log,re.I),
+         'No failed assertion in deliberately broken case')
+    print(x.key,x.mode,got,'expected',x.expected,len(traces),'waveforms',flush=True)
+    return dict(name=x.key,result=got,expected=x.expected,mode=x.mode,
+        depth=x.depth if x.mode!='prove' else None,witnesses=len(traces),
+        subject=digest(folder/'case.sv'),settings=digest(folder/'job.sby'))
+
+
+def verify(record=False,group='allowances',only=''):
+    cases=list(globals()[group]())
+    root=WORK/'proofs'
+    root.mkdir(parents=True,exist_ok=True)
+    with suite() as ctx:
+        wd=Path(tempfile.mkdtemp(dir=root,prefix=group+'-'))
+        print('Local formal logs',wd,flush=True)
+        tools=ctx[2]
+        tools['versions']=isolate(['bash','-ec','yosys -V; abc -c version; z3 --version'],
+                              wd,ctx[0],env=ctx[1]).stdout.splitlines()
+        results=[run_case(ctx,x,wd) for x in cases if only in x.key]
+    need(results,'No matched case')
+    if not only:
+        save(EVIDENCE/('formal-'+group+'.json'),canonical(dict(tools=tools,proofs=results)),record)
+
+
+if __name__=='__main__':
+    ap=argparse.ArgumentParser(description=__doc__)
+    ap.add_argument('--record',action='store_true')
+    ap.add_argument('group',choices=['allowances','lane'],nargs='?',default='allowances')
+    ap.add_argument('--only',default='')
+    a=ap.parse_args()
+    verify(a.record,a.group,a.only)

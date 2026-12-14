@@ -6,6 +6,8 @@
 
 The [C test platform](revc/README.md) now drives two simulated motors with the archived control logic. [Motion and fault tests](docs/rev-c/CLOSED.md) exposed undetected reversed motor leads, coherent frozen positions and excessive current delay. [Live motulator feedback](docs/rev-c/PARTNER.md) reproduced the moving load response. Read the [coverage](docs/rev-c/INTEGRATION.md), [wiring](docs/rev-c/BOUNDARY.md) and [brake monitoring limits](docs/rev-c/PERMISSION.md). This is software evidence. No design has been selected.
 
+The [candidate designs](docs/rev-c/CANDIDATES.md) now have [reference motors](docs/rev-c/ACTUATOR.md), a [commercial comparison](docs/rev-c/JUNCTION.md) and [wired power estimates](docs/rev-c/WIRING.md). The [transaction experiment](docs/rev-c/RESERVATIONS.md) found and fixed a stop lost during reset. Its accounting proofs and 48-axis execution rely on trustworthy physical current limits. The supervisor, local overload protection and load support remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -2,6 +2,8 @@
 
 **Revision C evidence.** Run `python3 -B -m revc.check` for the [integrated tests](revc/README.md). The [motion report](docs/rev-c/CLOSED.md) ties observed faults to the FPGA and discrete circuitry. The [second solver](docs/rev-c/PARTNER.md) checks the motor equations with live feedback. A reproduced fault is an unresolved engineering finding. The [C handover](revc/HANDOVER.md) lists the next decisions. Nothing here closes a physical gate.
 
+**Shared power.** Check [per-branch reservations](docs/rev-c/RESERVATIONS.md) on all changes to limit or session logic. Keep separate budgets for draw and return. Require the six deliberately faulty versions to produce counterexamples and four working scenarios to remain reachable. Separate the accounting proof from current sensing and independent enforcement.
+
 **December 14 closeout.** Use the [Revision B handover](board/rev-b/HANDOVER.md) to identify the only retained review pair for this checkpoint. The later retests apply to the same PCB. The owner ended B before the proposed re-export. No new ZIP was made or tested. The sealed evidence and the later live comparisons have different input histories. Keep every release gate open.
 
 **Use both the [component audit](board/rev-b/qualification/REPORT.md) and the [archive comparison](board/rev-b/manufacturing/README.md).** The component audit checks all 19 questions at each installed or optional component position. The independent artwork test must pass on the exact inner manufacturing ZIP. Verify the outer checkpoint separately. Keep the overall result open for unresolved tests even if all files match.

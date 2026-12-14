@@ -72,3 +72,7 @@ Run `python3 -B -m revc.junction` for the [transistor and active limit compariso
 - `python3 -B -m revc.harness` checks the [wiring study](../docs/rev-c/WIRING.md), individual routes, out-of-range cases and signed power flow.
 - `python3 -B -m revc.dispatch` checks [static and adaptive power allocation](../docs/rev-c/ALLOCATION.md). This is an offline planner with no permission to energize anything.
 - `python3 -B -m unittest revc.test.test_feed revc.test.test_dispatch` checks analytic voltage drop, missing capacity, supply collapse, current signs, shared loads and command priorities.
+
+## Verify delivery and return reservations
+
+Run `python3 -B -m revc.grants`, `python3 -B -m revc.formal_run allowances` and `python3 -B -m revc.formal_run lane` for the [handoff test](../docs/rev-c/RESERVATIONS.md). Verilator runs full-width transactions. SymbiYosys and the signed logic packages run serially in a network-isolated temporary environment. Both intentional counterexamples and reachable valid transfers are required. These checks reuse the local tool cache in read-only mode. No held board workflow runs.
