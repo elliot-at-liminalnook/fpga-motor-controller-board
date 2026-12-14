@@ -10,6 +10,8 @@ The [candidate designs](docs/rev-c/CANDIDATES.md) now have [reference motors](do
 
 The [stopped-clock trial](docs/rev-c/CLOCK.md) identified a protection gap even at a zero command. The proposed monitor has separate digital proofs and internal timing estimates. Circuit delays and independent protection remain open.
 
+The [rotation test](docs/rev-c/ROTATION.md) found 0.358 A of braking at zero command in the original simulated loop. A full-period receiver with matched angle reduced the mean to 0.24 mA on A at 33.6 V. Significant ripple remains.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

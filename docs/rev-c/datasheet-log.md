@@ -25,3 +25,12 @@ The [holding study](SUPPORT.md) uses the [input table](../../revc/reference/brak
 | [ROBA servostop Cobot B.8981.EN, November 23, 2023](https://new.mayr.com/produkte/dokumentationen/bremsen/roba-servostop-cobot/b.8981.en_23-11-2023.pdf) | p. 3 response definitions, pp. 15–16 torque, power, mass, inertia, temperature, speed and work, p. 18 timing, pp. 19–22 limitations and actuation, p. 25 friction conditions | mayr-8981.pdf `2659aa7161921795633809f8bcea0b64e9058699fb420001f98ba9c06af3c078` |
 | [ROBA servostop Classic B.8980.EN, November 23, 2023](https://www.mayr.com/produkte/dokumentationen/bremsen/roba-servostop-classic/b.8980.en_23-11-2023.pdf) | p. 3 response definitions, pp. 15–16 same mechanical data for sizes 120 and 140, p. 18 timing, pp. 19–21 actuation. Continuous coil power at 24 V. No initial voltage boost is included | mayr-8980.pdf `dc3f68be8f11b4ef16c389e8177fdf43be803cbf97cd049cd709865df4cfb3f4` |
 | [Static brake test recommendations, April 26, 2022](https://new.mayr.com/produkte/zusaetzliche-informationen/hinweise-und-empfehlungen-zum-statischen-bremsentest_en-rotation.pdf) | pp. 1–2 example factors and rotation checks. Test torque, interval, application and diagnostics need validation on the complete machine | mayr-static.pdf `dada4ef99dd46b9672f90def89c8f64b3ced1a5a64c844a2c3e3fdf60e9f701f` |
+
+## A pulse graph alone cannot qualify the braking resistor
+
+The Bourns single-pulse plot places an energy limit on one event. The data sheet also restricts voltage. Check both and obtain repetitive power and case temperature limits before assigning a part. The application note restates the graph. It provides no independent test of the proposed duty. These documents were inspected December 14, 2026.
+
+| Document | Location and use | C cache filename and SHA-256 |
+|---|---|---|
+| [Bourns PWR263S-35, revision 12/20](https://www.bourns.com/docs/Product-Datasheets/pwr263s-35.pdf) | p. 1 selection table, power and voltage, p. 3 energy graph and overload limit | bourns-35.pdf `338200053f5b3979e2cd6f3057ddfec78deccb05bbbf4f5d7b8871f2dc35c7d0` |
+| [Bourns high-pulse resistor application note, December 2023](https://www.bourns.com/docs/technical-documents/technical-library/fixed-resistors/application-notes/bourns_high_pulse_resistor_appnote.pdf) | p. 5 figure 6 single-pulse example | bourns-pulse.pdf `6b9c8313765a9031c6d50069f23fa5c139f853f59831ab21eeb6c1d55cdd8249` |

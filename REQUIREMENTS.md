@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Revision C test for SEN3 and CTL1.** Score both [complete electrical revolutions](docs/rev-c/ROTATION.md) and fixed rotor positions. Record winding current independently of feedback. Report average, within-cycle ripple, low-frequency error and motion together. Retain overrange, sample interval and alignment faults. The derived tests leave the targets below unchanged.
+
 **Revision C derived tests for ELE3, ELE4, SAF1 and FAB1.** Include motion and stationary heat on equal footing. Test the same joint and the original current goals separately. Compare delivered effort after [supply sharing](docs/rev-c/ALLOCATION.md). Keep a previous reservation until the new upper bound is independently confirmed. Prevent stale confirmation, over-allocation and stop loss during reset. The [first logic tests](docs/rev-c/RESERVATIONS.md) use trial current steps and assumed readback. They establish no analog limits.
 
 **Owner override, December 14 at 17:25 UTC.** Preserve the [Revision B handover](board/rev-b/HANDOVER.md) and package on engineering hold. Skip remaining B work and begin [Revision C](REV-C-PLAN.md) within ten minutes. Keep the 24-hour architecture and integrated simulation objective. No physical work or release is authorized.

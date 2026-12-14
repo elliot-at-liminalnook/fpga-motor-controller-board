@@ -16,7 +16,7 @@ COMMANDS=[
     'revc.formal_run allowances','revc.formal_run lane',
     'revc.build acquisition','revc.native permission','revc.model',
     'revc.native motor','revc.native charge','revc.native bridge',
-    'revc.baseline','revc.partner_check',
+    'revc.baseline','revc.partner_check','revc.rotation',
 ]
 
 

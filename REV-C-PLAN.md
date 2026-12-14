@@ -2,7 +2,7 @@
 
 **Active from December 14, 2026 at 17:27 UTC through December 15 at 17:27 UTC.** The owner moved the start forward at 17:25 UTC and stopped the earlier B schedule. Preserve the [Revision B handover](board/rev-b/HANDOVER.md). Work in this one thread. This is an architecture study with an integrated simulation platform. It has no layout or manufacturing deadline.
 
-The current runtime ends December 15 at 13:48:09 UTC. That leaves 3 hours 39 minutes of the requested window outside the current runtime unless it refreshes. Keep a usable checkpoint before that limit. Run through the owner's cutoff if the runtime allows.
+The December 14 runtime refresh at 19:57 UTC covers the entire study. End the 24-hour study at the owner's cutoff on December 15 at 17:27 UTC. Reserve time within that window to rerun the serial checks and deliver the recommendation.
 
 ## Compare the same robot jobs
 

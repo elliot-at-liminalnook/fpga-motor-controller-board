@@ -1,0 +1,21 @@
+{
+  "flags": [
+    "-Wno-WIDTH"
+  ],
+  "inputs": {
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+    "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+    "revc/test/period.cpp": "b7e7d7e5b3d2cf247e76c7ef4c8a69a4d7698015834dbe22e66e3d76ce4bd2ae"
+  },
+  "result": {
+    "densities": 9,
+    "failed_streams": 7,
+    "independent_sums": 354
+  },
+  "tools": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  }
+}

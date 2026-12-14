@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C7 · engineering, December 14.** Compare control options using [whole-cycle average current](docs/rev-c/ROTATION.md) and a matched rotor timestamp. Repeating short measurements at one instant can hide real braking. Keep a separate fast limit. A single analog converter or another filter can qualify if it demonstrates comparable accuracy and response under the same conditions.
+
 **D-C6 · engineering, December 14.** Monitor [loss of the actual switching clock](docs/rev-c/CLOCK.md) separately from an unchanging output and an expired command. Keep independent phase current protection. The one-microsecond comparison justified a faster monitor trial. Neither its timing target nor a specific chip is a product requirement.
 
 **D-C5 · engineering, December 14.** Keep an independent local energy response on every disconnected branch. Compare a hardware veto with sufficient storage, a monitored local resistor, and shared handling of normal braking. [Active disconnection](docs/rev-c/REJECTION.md) can leave the drive energized by its motors. [External rotation](docs/rev-c/ISLAND.md) can charge it even after all switches turn off. Require independent supply permission and monitor the energy path itself. No thermal or voltage allowance is selected.

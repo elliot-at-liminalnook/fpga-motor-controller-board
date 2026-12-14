@@ -99,3 +99,7 @@ The [clock study](../docs/rev-c/CLOCK.md) describes the two protection times and
 - `python3 -B -m revc.placement` synthesizes and routes the logic for three chips and compares 60 timing results. A reproduced timing failure is still an engineering failure.
 
 On a new x86-64 Linux workspace with the established tool cache, `python3 -B -m revc.placement --prepare` explicitly obtains the extra [signed runtime](reference/pnr.json) into `revc/out/pnr` from cache.nixos.org. The normal checks work offline and fail on missing packages.
+
+## Measure actual current over whole rotations
+
+Run `python3 -B -m revc.rotation` to check the [measurement timing experiment](../docs/rev-c/ROTATION.md). It tests the receiver arithmetic, executes five variants on the same two simulated drives and compares the recorded measurements. It writes scratch variants under `revc/out/variants`. Keep the short-window reference failures and clipped-input checks. Raw filter accuracy and torque accuracy require separate independent references.
