@@ -1,5 +1,7 @@
 # All 120 module contacts agree with the proposed wiring
 
+**The [mounting review](SOCKETS.md) found a separate conflict with Hirose’s guidance.** The two rigid mating pairs remain on hold after the copper correction.
+
 PCB `4ca3c3f6` connects the two FPGA sockets to the intended power rails, control signals and feedback paths. The [test](module_audit.py) checks all 120 pins on J2501 and J2502, including 19 intentionally open contacts. It matches 64 configurable ports and the module's 50 MHz clock on E2. The field-programmable gate array (FPGA) still needs a complete board-level implementation, pin timing and startup checks.
 
 ## Independent sources establish socket orientation and power direction

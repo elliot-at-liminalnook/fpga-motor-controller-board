@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**The revised [FPGA socket layout](SOCKETS.md) clears 120 contact areas.** Verify the top artwork independently and keep the two-connector mounting exception open.
+
 **A [short on any floating sensor supply](ISOLATED.md) can exceed 6.5 V.** Keep the six modulator supplies on hold. Model the local input capacitor as a separate source of fault energy.
 
 **A missing 3.3 nF part pushed a model above the transistor rating.** [The switching study](SWITCHING.md) links 3,584 waveform comparisons to 132 components. Use the 36-position gate inspection list when reviewing assembly. The physical checks remain open.

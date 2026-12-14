@@ -51,7 +51,11 @@ def north(c):
         direction=-1 if i%2==0 else 1
         # Leave a continuous In4 copper web for AV_SD through this row.
         xx=round(x+.3*(i//2-3.5)-(.20 if n==10 else 0.),3)
-        yy=y+direction*.59
+        # Hirose DF40 guideline §1.2.1. Keep other signals off the
+        # 0.20 x 0.44 mm strip inward of each land. Delay the six
+        # affected diagonals until clear of the adjacent contact.
+        inset={6:.675,10:.67,14:.65,26:.66,30:.67,34:.675}
+        yy=round(y+direction*inset.get(n,.59),3)
         steps=[(x,yy),(xx,yy+direction*abs(xx-x))]
         exit_pin(c,p,xx,-7.17 if direction<0 else -3.71,.16,.5,.22,steps)
     # J2:46,48,50 are the module output. Avoid tying them to the board
@@ -65,7 +69,8 @@ def north(c):
     for i in range(52,61,2):
         x,y=c.pin('J2',i)
         t(F,[(x,y),(x,-6.13)],.2)
-    t(F,[(4.2,-6.13),(5.8,-6.13)],.6)
+    # Trim the round end clear of the inner extension at pin 50.
+    t(F,[(4.28,-6.13),(5.8,-6.13)],.6)
     for x in (4.5,5.5):
         t(F,[(x,-6.13),(x,-6.8)],.45)
         c.via(F,x,-6.8)

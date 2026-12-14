@@ -46,5 +46,13 @@
   "observed": "2026-12-14",
   "fact_sha256": "065033f6fdc865c087ab6f11996f290f40bb1cdfe2c85460d3623e0b50db294b",
   "source_sha256": null
+ },
+ "df40-guide": {
+  "url": "https://www.hirose.com/en/product/p/CL0684-4004-6-51/documents?path=%2Fapi%2Fv1%2Fproducts%2FCL0684-4004-6-51%2Fdocuments%2Fitems%2Fa9ab3174-51e4-49b5-b833-0f870ed96c22%2Fcontent%3Flang%3DEN",
+  "section": "Hirose ETAD-H1015-00 rev 1, 2021-07-13, pp. 5–9, §§1.1.4, 1.1.7, 1.2.1, 2.1",
+  "fact": "Hirose advises separate boards on one side for two mating connector sets. Avoid other signals below the inner contact. Receptacle paste target 0.0135 mm³ per pad at 0.12 mm foil. Limit bow to 0.02 mm.",
+  "observed": "2026-12-14",
+  "fact_sha256": "c295328ebef0f88d9faa47fc44858f5b0588560c0a93b1bbeca395ad417ebb65",
+  "source_sha256": null
  }
 }

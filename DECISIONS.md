@@ -1,5 +1,7 @@
 # Revision B decision record
 
+**December 14 · Keep other signals out from under the FPGA contacts.** Hirose reserves part of the board beneath each spring contact. [The revised routing](board/rev-b/qualification/SOCKETS.md) keeps that area free without changing the pinout. Retain the module for offline review only. Two mating pairs on rigid boards conflict with Hirose’s guidance. Require a demonstrated seating and support solution or change the mounting design.
+
 **December 14 · Protect the six current sensors against local stored charge.** The [shorted regulator calculation](board/rev-b/qualification/ISOLATED.md) shows why limiting the upstream supply alone cannot cover this fault. Keep the separate overload comparator. Verify its response independently and retain the sensor overvoltage hold.
 
 **December 14 · Retain the TI Ethernet corner pattern pending an assembly comparison.** A 0.10 mm outward extension with the existing paste volume improves [modeled contact](board/rev-b/qualification/ALIGNMENT.md). The risk depends on how the lead recess relates to the minimum terminal length. Verify the lead frame, paste transfer and placement error before deviating from TI's drawing.

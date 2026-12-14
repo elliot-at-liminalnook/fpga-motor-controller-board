@@ -1,5 +1,7 @@
 # A single stencil thickness misses at least one maker's guidance
 
+The [DF40 mounting guide](SOCKETS.md) gives a 0.0135 mm³ example for each receptacle pad. The plotted opening at 120 µm would hold 0.013392 mm³ before transfer losses. Measure deposits and wicking separately from opening area.
+
 **Keep assembly on hold.** The two FPGA sockets, the Ethernet chip and its protection device have small holes in the solder stencil. Thick metal makes paste harder to release from those holes. The 16 large capacitors need a much thicker deposit. Confirm a process with paste inspection before treating the assembly artwork as usable.
 
 The [checker](stencil.py) inspected 4,662 openings across 1,129 parts on PCB `7cf915dd`. Every opening stays over its intended copper and inside its nominal mask opening. There are no duplicate deposits. The omitted R2304 and through-hole J2401 have no paste. The 26 connection and test features and 20 mounting holes also have none. This screen reads the saved PCB. The archive needs its own readback.

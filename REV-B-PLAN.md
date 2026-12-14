@@ -123,3 +123,7 @@ PCB `bffa57f7` supersedes `7cf915dd`. Use its [open-circuit regression](board/re
 ### A regulator short can bypass motor shutdown
 
 On `bffa57f7`, [385 local supply pairs](board/rev-b/qualification/SUPPLIES.md) passed the normal comparison. [A shorted U902](board/rev-b/qualification/CUTOFF.md) can exceed the FPGA rating inside the published coil current range. Preserve the fault evidence and the unverified stopping time. Compare a separate cutoff and a clamp path for retained energy. Review propagation from the battery-fed stages as well. Include those unresolved cases and the [permission line timing](board/rev-b/qualification/PERMISSION.md) in the final package.
+
+### The FPGA sockets need a separate mechanical decision
+
+PCB `741df113` clears all 120 [restricted areas beneath the contacts](board/rev-b/qualification/SOCKETS.md). Recheck the Gerber artwork, contact loads and all board-specific evidence with this layout. The two rigid pairs remain on hold under Hirose's mounting guidance. Confirm alignment, support, paste transfer and contact heating before retaining this mounting method.

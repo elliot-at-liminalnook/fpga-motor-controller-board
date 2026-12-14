@@ -75,7 +75,7 @@
   "path": "docs/datasheets/tdk_b40910.pdf",
   "url": "https://datasheet.octopart.com/B40910A5337M000-EPCOS-datasheet-184990867.pdf",
   "revision": "TDK B40910 Jan 2025",
-  "pages": "2–5 ratings, vibration package and polarity, 9 A0107 row, ripple corrections",
+  "pages": "2–5 ratings, vibration package and polarity, 9 A0107 row at 100 kHz. No applicable ripple correction verified",
   "provenance": "TDK drawing, distributor archive. Compare with the newer TDK edition.",
   "sha256": "8823bcdeaf30bc9437b85aa94916347ce8de74d6332075a94296057146174e3c"
  },

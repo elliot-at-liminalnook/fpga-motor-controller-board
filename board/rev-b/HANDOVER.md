@@ -1,5 +1,11 @@
 # Revision B remains on engineering hold
 
+**December 14, 08:33 UTC. Use PCB `741df113` for the remaining verification.** It removes [13 conflicts under the module](qualification/SOCKETS.md). Hold the rigid two-connector mounting arrangement. Check all 120 contact regions on the extracted top artwork. Repeat the 13 secondary checks and issue the new component report against the matching ZIP. The earlier `bffa57f7` review below is historical.
+
+**December 14, 07:28 UTC. Continue manufacturer qualification and local archive readback.** Use PCB `bffa57f7` and the newer [manufacturing review ZIP](out/manufacturing/RevB-H-manufacturing-review-HOLD-bffa57f7f86e-10b9e2a66463.zip). The [component report](out/qualification/report-10b9e2a66463/index.html) covers 145 codes and 1,131 positions. The complete 16-capacitor study replaces the earlier 14-capacitor result. All six local sensor regulators need input-to-output short protection review. Neither the 30 A hold nor 60 A peak duration has cleared thermal verification. The plate and connector heat studies use estimates. Keep all release holds.
+
+The owner reserved 15:48–19:48 UTC for retests, final exports, independent ZIP verification and documentation. Freeze the board before that window. Keep the [integrated motor test](../../ROADMAP.md) queued until the full component and manufacturing reviews are complete. Retest every affected study after edits. Keep Revision A untouched.
+
 **December 14, 06:22 UTC.** The first [complete manufacturing ZIP](manufacturing/README.md) for `bffa57f7` matched every electrical reference, pad, part and placement after extraction. Rehearsal digest starts `bc01f0802262`. Rebuild in the reserved window. Repeat the independent ZIP comparison and the final component report against the same bytes. Retain the [gate omission fault](qualification/SWITCHING.md) and [sensor coupling flags](independent/SI.md). No engineering release.
 
 **December 14, 05:47 UTC.** [The control comparison](independent/MOTOR.md) reproduces slow response with extra delay. Retain both timing failures. The [support tests and proof](independent/MUTATION.md) account for all 255 injected changes. All 13 secondary adapters have now run on B designs. Their results expire on input changes. Rebuild and check the current report before packaging.

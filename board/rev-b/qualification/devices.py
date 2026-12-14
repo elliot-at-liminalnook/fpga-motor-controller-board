@@ -55,7 +55,8 @@ add('DF40C-60DS-0.4V(51)','Hirose','DF40C receptacle','Hirose_DF40',None,
     '5 ratings, 6 order, 8 top view, 16 tape, 21 mask. Sipeed pp2, 3, 5 and Gowin pp12–18',
     'DF40C-60DS-0.4V(##)','C without retention tabs. 60 contacts. DS receptacle. (51) embossed reel of 5000.',
     (14.8,3.58,1.60),'14.6 ±0.2 × 3.38 ±0.2. D 1.45 ±0.15. 1.5 nominal stacking height.',
-    '0.3 A per contact, 50 V. −55 to 85 °C including current heating. Board bow ≤0.02 mm at center.')
+    '0.3 A per contact, 50 V. −55 to 85 °C including current heating. Board bow ≤0.02 mm at center.',
+    web='df40-guide')
 for n,length in [(4,8.25),(6,10.75),(8,13.25),(12,18.25)]:
     name=f'BM{n:02d}B-GHS-TBT'
     add(name+'(LF)(SN)','JST',f'GH top entry {n} circuit',f'JST_GH_{n:02d}',name,

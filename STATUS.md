@@ -1,5 +1,7 @@
 # Project state · December 14, 2026
 
+**PCB `741df113` clears all 120 [Hirose contact areas](board/rev-b/qualification/SOCKETS.md).** The earlier manufacturing file contained 11 overlaps and two edge contacts. Keep the two rigid socket pairs on mechanical hold. Rebuild the board-specific evidence before using the revised layout.
+
 **The [motor model](board/rev-b/independent/MOTOR.md) confirms a delay problem.** The high-power profile misses the step goals in one of nine modeled 50 µs cases and all nine 100 µs cases. The actual FPGA voltage replay covers locked rotors only. [Interlock mutation tests](board/rev-b/independent/MUTATION.md) detected 244 of 255 changes. A separate proof accounts for the other 11. All six [formal groups](board/rev-b/independent/FORMAL.md) passed again.
 
 **The [terminal overlap study](board/rev-b/qualification/ALIGNMENT.md) flags U2401 and the two module sockets.** The ten wider-spaced KEMET chips retain contact in all four scenarios. The Ethernet corners need placement and solder evidence even though the saved pads match the maker example.
