@@ -36,8 +36,11 @@ def read_plots(board,folder):
     sockets=Window()
     from shield_plot import ShieldPlot
     shield=ShieldPlot()
+    from ethernet_plot import Plot
+    ethernet=Plot()
     def top(*args):
         sockets.add(*args)
+        ethernet.top.add(*args)
         shield.metal['F'].add(*args)
     callbacks={'F_Cu':top,'B_Cu':shield.metal['B'].add}
     flashes=[]
@@ -48,6 +51,10 @@ def read_plots(board,folder):
         path=folder/'fabrication'/f'{BASE}-{layer}.gbr'
         files[path.name]=digest(path)
         f,c=plot(path.read_text().splitlines(),layer,record=callbacks.get(layer))
+        if layer=='F_Mask':
+            ethernet.masks(c)
+        if layer=='F_Paste':
+            ethernet.print_layer(f)
         if layer.endswith('Mask'):
             windows.extend(compare(board,layer,c,web))
             shield.record(layer,c)
@@ -56,14 +63,14 @@ def read_plots(board,folder):
     for kind in ('PTH','NPTH'):
         path=folder/'fabrication'/f'{BASE}-{kind}.drl'
         files[path.name]=digest(path)
-        drills_found.extend(drills(path.read_text().splitlines(),kind=='PTH'))
+        drills_found.extend(drills(path.read_text().splitlines(),kind=='PTH',record=ethernet.drill))
     holes=component_holes(board,drills_found)
     silk=folder/'fabrication'/f'{BASE}-F_Silkscreen.gbr'
     files[silk.name]=digest(silk)
     legends=legend_plot.check(board,next((folder/'source').rglob(BOARD.name)),silk)
     contacts=sockets.check(board,rows(OUT/'live'/'socket-pattern.csv'))
     protect=shield.verify(rows(OUT/'live'/'shield-layers.csv'))
-    return {'plotted-shield':protect,'plotted-pads':flashes,'plotted-mask':windows,'plotted-holes':holes,'plotted-sockets':contacts,'plotted-legend':legends},files
+    return {'plotted-ethernet':ethernet.verify(board),'plotted-shield':protect,'plotted-pads':flashes,'plotted-mask':windows,'plotted-holes':holes,'plotted-sockets':contacts,'plotted-legend':legends},files
 
 
 def overview(tables):
@@ -75,7 +82,10 @@ def overview(tables):
     need([r['layer'] for r in shield]==['F.Cu','B.Cu'] and
          all(abs(float(r['change_um']))<=10.01 and float(r['mask_distance_mm'])>0. for r in shield),
          'Missing or incorrect shield artwork')
-    return dict(shield_gap_mm=min(float(r['plot_gap_mm']) for r in shield),
+    from ethernet_plot import reconcile
+    ethernet=reconcile(tables['plotted-ethernet'],rows(OUT/'live/ethernet-lands.csv'))
+    return dict(ethernet_ground_percent={r['package']+' '+r['layer']:float(r['common_pct']) for r in ethernet},
+                shield_gap_mm=min(float(r['plot_gap_mm']) for r in shield),
                 shield_max_change_um=max(abs(float(r['change_um'])) for r in shield),legend=Counter(r['kind'] for r in legend),
                 label_strokes=sum(int(r['strokes']) for r in legend if r['kind']=='label'),
                 DF40_minimum_um=min(1000.*float(r['clearance_mm']) for r in sockets),
@@ -92,9 +102,9 @@ def overview(tables):
 
 
 def provenance():
-    names=['plotted','inventory','cam_dimensions','mask_plot','part_evidence','socket_pattern','socket_plot','legend_plot','shield','shield_plot']
+    names=['plotted','inventory','cam_dimensions','mask_plot','part_evidence','socket_pattern','socket_plot','legend_plot','shield','shield_plot','ethernet_art','ethernet_lands','ethernet_plot']
     files=[HERE/(s+'.py') for s in names]+[DESIGN/'manufacturing/cam.py',BOARD.with_suffix('.kicad_pro')]
-    files.extend(OUT/'live'/name for name in ('socket-pattern.csv','socket-pattern.json','shield-layers.csv','shield.json'))
+    files.extend(OUT/'live'/name for name in ('socket-pattern.csv','socket-pattern.json','shield-layers.csv','shield.json','ethernet-lands.json','ethernet-lands.csv'))
     return {str(k.relative_to(ROOT)):digest(k) for k in files}
 
 
@@ -139,7 +149,7 @@ def inspect(e,archive):
     need(seal['pcb']==e.rev and seal['archive_sha256']==digest(archive)
          and seal['source_sha256']==digest(e.base/'board.json')
          and seal['inputs']==provenance(),'Stale artwork measurement')
-    required={'plotted-'+k+'.csv' for k in ('pads','mask','holes','sockets','legend','shield')}
+    required={'plotted-'+k+'.csv' for k in ('pads','mask','holes','sockets','legend','shield','ethernet')}
     sets(required,seal['files'],'Measured files')
     result={}
     for name,h in seal['files'].items():
@@ -149,6 +159,7 @@ def inspect(e,archive):
     need(overview(result)==seal['measurements'],'Plot count readback')
     e.legend=grouped(result['plotted-legend'],'ref')
     e.shield_plot=result['plotted-shield']
+    e.ethernet_plot=result['plotted-ethernet']
     positions=grouped(result['plotted-mask'],'ref')
     sets(e.board,positions,'Plotted mask references')
     pads=grouped(result['plotted-pads'],'ref')

@@ -151,7 +151,7 @@ def plot(lines,layer,*,record=None):
     return flashes,contours
 
 
-def drills(lines,plated):
+def drills(lines,plated,*,record=None):
     kind='Plated,1,6,PTH' if plated else 'NonPlated,1,6,NPTH'
     need([s for s in lines if s.startswith('; #@! TF.FileFunction,')]==['; #@! TF.FileFunction,'+kind]
          and [s for s in lines if s not in ('',) and not s.startswith(('T',';','X'))]
@@ -172,6 +172,8 @@ def drills(lines,plated):
             active=tools[t[1]]
         elif point:=re.fullmatch(r'X(-?[\d.]+)Y(-?[\d.]+)',s):
             need(active is not None,'Unassigned drill tool')
+            if record is not None:
+                record(float(point[1]),-float(point[2]),active[1],plated,active[0])
             if active[0]=='ComponentDrill':
                 hits.append((float(point[1]),-float(point[2]),active[1],plated))
         elif s.startswith(('T','X')):

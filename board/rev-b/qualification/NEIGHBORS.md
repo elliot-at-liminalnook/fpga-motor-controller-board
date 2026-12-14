@@ -17,7 +17,7 @@ Take pin 6, the analog 3.3 V supply. Shift the package 50 µm toward pin 5, the 
 | Inset metal edge | 0 µm | 17.74 µm | 0.01772 mm² | 0 |
 | Inset metal edge | 50 µm | 0 | 0.00797 mm² | 0.00467 mm² |
 
-Only the last combination puts the pin over two printed lands. The published dimension lines favor the body-edge reading. Resolve the actual corner envelope with the supplier. Repeat the inspection at pins 12, 18 and 24. A live short into a deliberately unused pin is still a concern.
+Only the last combination puts the pin over two printed lands. The [two dimension lines](ETHERNET.md#the-dimension-at-pin-6-starts-at-the-body) point to the body edge and the inner end of the lead. Resolve the actual corner envelope with the supplier. Repeat the inspection at pins 12, 18 and 24. A live short into a deliberately unused pin is still a concern.
 
 ## The same error could connect 15 V to ground
 

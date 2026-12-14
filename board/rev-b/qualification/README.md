@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**[Identify the Ethernet protection chip's underside](ETHERNET.md) before assembly.** At U2402 the ground stencil follows one TI example. A second construction shows a 0.400 mm high center and a 0.200 mm hole. The export check compares both.
+
 **[Check for contact with neighboring pads](NEIGHBORS.md) at all 145 order codes.** The modeled cases include a 15 V terminal reaching a ground print on an isolated converter and a supply terminal reaching the Ethernet reset. Hold assembly until the land, terminal and placement limits are reconciled.
 
 **[Check manufacturer changes by exact order](CHANGES.md).** The assembly site selects the center pad on U801. Check the lot before choosing stencil volume. A disconnected, terminated encoder pair also needs separate fault detection. The manufacturer change review covers all 145 codes and identifies which lack evidence.

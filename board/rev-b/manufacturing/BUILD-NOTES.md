@@ -30,6 +30,7 @@ The layer order runs from F.Cu through In1.Cu, In2.Cu, In3.Cu and In4.Cu to B.Cu
 
 ## Check the assembly lot before choosing the stencil or inspection program
 
+- Identify the underside on U2402 before accepting TPD4E05U06DQAR. The two 0.565 × 0.360 mm ground openings follow TI 4220328/A. Drawing 4230307/A shows a 0.400 mm high central area and a 0.200 mm hole. The filled design has a masked ground connection with no hole at the center. Review an alternate lead frame separately.
 - At U801, TI notice 20240409000.1 links assembly code ASH to a 1.65–2.40 × 2.65–3.10 mm thermal pad and MEX to a 2.11–2.71 × 2.80–3.40 mm pad. The opening matches the MEX example. At 127 µm foil the board gives 23.8% more center paste than the ASH example. Verify the underside on the lot. Keep the stencil on hold.
 - At U701, TI notice 20231213001.1 lists several assembly sites. Obtain the applicable underside drawing. The U801 site mapping applies only to LM5164DDAR.
 - Inspect top views for both stripe and dot pin 1 markings. TI notice 20240203000.0 covers ESD2CAN24DBZRQ1, REF3425IDBVR, TLV76050DBZR, TPD2E007DCKR, TPD4E1U06DBVR, TPS2553DBVR, TPS3700DDCR, TPS3808G33DBVR and TPS62933DRLR. TI also changed the UCC21750DWR pin 1 stripe to a dot in notice 20230518001.0. Verify orientation against the numbered contacts.
