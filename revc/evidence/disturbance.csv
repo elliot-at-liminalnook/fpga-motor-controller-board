@@ -1,0 +1,4 @@
+trial,baseline,applied_ms,step_Nm,readout_by_us,issued_by_us,accepted_by_us,duty_by_us,peak_mrad,end_mrad,live
+P_step,P_still,31.15,0.056,1400.0,1400.0,1400.0,850.0,7.9898222,-0.97952787,3
+arm_step,arm_still,31.15,0.64,2900.0,2900.0,2900.0,1250.0,1.2505212,-0.1424215,3
+H_step,H_still,31.15,3.456,2400.0,2400.0,2400.0,700.0,2.0889069,-0.21925308,3

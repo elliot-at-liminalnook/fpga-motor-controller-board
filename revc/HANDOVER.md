@@ -30,6 +30,8 @@ The [two-pose direction test](../docs/rev-c/DIRECTION.md) separates five wrong l
 
 The [force comparison](../docs/rev-c/FORCE.md) finds a conflict between inferring small force from flex and keeping the two-angle trip sensitive. Evaluate an independent load measurement and include its response delay. A low-noise converter alone cannot remove hysteresis.
 
+The [joint test](../docs/rev-c/MOTION.md) drives a flexible two-body model through actual current-control logic with a modeled 2 kHz position task. Keep the 0.33° clearance, gravity transfer, stuck readings, shaft break and stiff obstacle as regression challenges. Compare force sensing and measured preload before support withdrawal.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

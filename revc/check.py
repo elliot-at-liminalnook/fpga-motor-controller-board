@@ -20,6 +20,7 @@ COMMANDS=[
     'revc.clarke','revc.formal_run clarke','revc.frames','revc.sweep','revc.trip',
     'revc.native hall','revc.duty','revc.watch','revc.precision',
     'revc.formal_run witness','revc.witness','revc.probe',
+    'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint',
 ]
 
 

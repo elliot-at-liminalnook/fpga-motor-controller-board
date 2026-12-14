@@ -32,6 +32,8 @@ The [direction study](docs/rev-c/DIRECTION.md) rejected all five incorrect lead 
 
 The [gear and force sensor comparison](docs/rev-c/FORCE.md) found up to 3.56–4.94 N·m of torque uncertainty from encoder rounding across one heavy gearbox stiffness range. The candidate sensing electronics could resolve much smaller changes in isolation. Neither sensor example establishes repeatability under load reversal.
 
+The [80 simulated axis traces](docs/rev-c/MOTION.md) include mirrored moves and reversals using decoded output feedback. Gear play of 0.33° led to a shutdown on all three jobs. The first deliberate reaction to a push took 1.4–2.9 ms with position alone. A hard contact reached 201 N·m in one synthetic heavy case.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

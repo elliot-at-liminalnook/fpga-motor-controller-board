@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C16 · engineering, December 14.** Keep [separate motor and output states](docs/rev-c/MOTION.md) in motion comparisons. Use planned acceleration in the reference move. It cut heavy tracking error from 4.29 to 1.76 mrad. Evaluate impact energy and preload before changing the rigid gear agreement check.
+
 **D-C15 · engineering, December 14.** Compare a dedicated [force measurement](docs/rev-c/FORCE.md) with the two position readings. The heavy example's encoder rounding can hide 124 small torque steps. Keep external calibrated feedback and direct measurement of the contact load in consideration. Price the acquisition channel, sensor and mounting together. No particular sensor is selected.
 
 **D-C14 · engineering, December 14.** Use [two distinct electrical positions](docs/rev-c/DIRECTION.md) to assess commissioning methods. A single pose hides some lead swaps. Keep an independent way to contain motion and withhold a verdict on a stalled or unknown load. The simulation does not authorize a direction attempt.

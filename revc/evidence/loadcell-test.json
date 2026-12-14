@@ -1,0 +1,22 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "group_delay_us": 205.620659722,
+    "max_quant_error_Nm": 2.05690860753e-05,
+    "mean": -0.000818693030288,
+    "mean_square": 0.9987412443,
+    "transfer_error": 5.55284957564e-16
+  },
+  "sources": {
+    "revc/plant/loadcell.hpp": "f26ae29a8320e0b2de43ed50410dbbd59443ddc3a5e65b7b96c47134eb3442bf",
+    "revc/test/loadcell.cpp": "9510b1f51b643869f70f7901f2ff1bb52ae6cc006926c1c0ac96d3947093414b"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

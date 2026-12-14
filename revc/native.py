@@ -7,7 +7,10 @@ from . import circuit,analog
 
 CXX=('g++','-O2','-std=c++17','-Wall','-Wextra','-Werror')
 PERMIT=('plant/permission.hpp','plant/permission.inc')
-SUITES={'hall': ('test/hall.cpp','plant/hall.hpp'),
+SUITES={'transfer': ('test/transfer.cpp','plant/transfer.hpp','plant/servo.hpp'),
+        'servo': ('test/servo.cpp','plant/servo.hpp','plant/link.hpp'),
+        'loadcell': ('test/loadcell.cpp','plant/loadcell.hpp'),
+        'hall': ('test/hall.cpp','plant/hall.hpp'),
         'supply': ('test/supply.cpp','plant/supply.hpp'),
         'bridge': ('test/bridge.cpp','plant/bridge.hpp','plant/sites.hpp',*PERMIT),
         'charge': ('test/charge.cpp','plant/motor.hpp','plant/charge.hpp'),

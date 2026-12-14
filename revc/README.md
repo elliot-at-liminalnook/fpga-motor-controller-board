@@ -143,3 +143,7 @@ Run `python3 -B -m revc.probe` for the [two-position direction experiment](../do
 ## Torque at the load needs separate evidence
 
 Run `python3 -B -m revc.stiffness` for the [gear clearance and force signal comparison](../docs/rev-c/FORCE.md). This is a static envelope. Check the mechanical assumptions and converter filter with `python3 -B -m unittest revc.test.test_stiffness`. The [component source list](reference/load-sources.csv) flags the missing local K6D27 file hash.
+
+## Exercise both motor and load position
+
+Run `python3 -B -m revc.native servo` and `python3 -B -m revc.joint` for the [two-body motion experiment](../docs/rev-c/MOTION.md). The run creates 40 simultaneous two-axis CSV traces in `revc/out/motion`. The [evidence index](evidence/motion.json) binds the controller variant, inputs and trace hashes. Use `python3 -B -m revc.native loadcell` for the converter impulse, timing and noise checks. Use `python3 -B -m revc.native transfer` for the software preload policy's 14 injected failure cases. These three native tests run on mathematical models.
