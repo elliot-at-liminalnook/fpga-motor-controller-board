@@ -11,7 +11,7 @@ import sys
 import tempfile
 
 import cam
-import drawings
+import assembly_maps as drawings
 
 sys.path.insert(0,str(cam.DESIGN/'qualification'))
 import inventory as inv
@@ -141,6 +141,49 @@ def checked_inputs(rev):
     return inv.rows(LIVE/'body-clearance.csv')
 
 
+INTERFACES=['module-pins.csv','scan-order.csv','power-origin.csv']
+
+
+def interfaces(assembly,board):
+    """Read the signals an assembler or bring-up engineer would actually see."""
+    for name in INTERFACES:
+        check_csv(assembly/name,inv.rows(ELECTRICAL/name))
+    def pins(ref):
+        pads=[p for p in board[ref]['pads'] if p['pin']]
+        out={int(p['pin']):'NC' if p['net'].startswith('unconnected-') else p['net'] for p in pads}
+        require(len(pads)==len(out),'Duplicate interface pad '+ref)
+        return out
+    sockets={'J2502':'J1','J2501':'J2'}
+    contacts={(r,k):v for r in sockets for k,v in pins(r).items()}
+    module=inv.rows(assembly/'module-pins.csv')
+    require(len(contacts)==len(module)==120,'Module contact count')
+    for p in module:
+        ref=p['Baseboard']
+        require(sockets.get(ref)==p['Module'] and contacts.pop((ref,int(p['Pin'])),None)==p['Net'],
+                'Wrong module assignment '+ref+' pin '+p['Pin'])
+    # SN74HCS165, TI pin functions. H appears first at QH, then G to A.
+    order=[]
+    tail='GND'
+    chain=[]
+    for r in range(2801,2806):
+        ref='U'+str(r)
+        st=pins(ref)
+        require(st[10]==tail and st[1]=='SCAN_LOAD' and st[2]=='SCAN_CLK' and st[15]=='GND',
+                'Wrong serial link '+ref)
+        tail=st[9]
+        require(tail=='SCAN_Q'+str(r-2801),'Wrong scan output '+ref)
+        chain.append((ref,st))
+    for ref,st in reversed(chain):
+        for q,n in zip('HGFEDCBA',[6,5,4,3,14,13,12,11],strict=True):
+            order.append(dict(Bit=len(order),Register=ref,Input=q,Net=st[n]))
+    check_csv(assembly/'scan-order.csv',order)
+    rails=inv.rows(assembly/'power-origin.csv')
+    nets={p['net'] for item in board.values() for p in item['pads'] if p['net']}
+    require(len({r['Rail'] for r in rails})==len(rails)==27 and
+            all(r['Rail'] in nets and r['Source'].strip() for r in rails),'Missing supply origin')
+    return dict(module_contacts=len(module),scan_bits=len(order),power_origins=len(rails))
+
+
 def extra_checks(root,board):
     src,assembly,drawing,ver=directories(root)
     rev=read(root/cam.ID)['board_sha256']
@@ -158,7 +201,7 @@ def extra_checks(root,board):
     for k in [PROP,'READ-ME-FIRST.md']:
         require(cam.HOLD in (root/k).read_text() and rev in (root/k).read_text(),'Missing restrictions or identity')
     require((root/'LICENSE').read_bytes()==(inv.ROOT/'LICENSE').read_bytes(),'Missing project license')
-    return dict(**pages(root,positions),**info,codes=codes)
+    return dict(**pages(root,positions),**interfaces(assembly,board),**info,codes=codes)
 
 
 def instructions(root,identity):

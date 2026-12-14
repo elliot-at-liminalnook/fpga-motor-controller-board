@@ -24,6 +24,23 @@ class Printed(unittest.TestCase):
         self.addCleanup(t.cleanup)
         self.root=Path(t.name)
 
+    def test_archived_interfaces(self):
+        for name in p.INTERFACES:
+            shutil.copyfile(p.ELECTRICAL/name,self.root/name)
+        self.assertEqual(p.interfaces(self.root,self.board),dict(module_contacts=120,scan_bits=40,power_origins=27))
+        for name in p.INTERFACES:
+            table=self.root/name
+            original=table.read_bytes()
+            table.write_bytes(original.replace(b',',b',bad-',1))
+            with self.assertRaises(ValueError):
+                p.interfaces(self.root,self.board)
+            table.write_bytes(original)
+        for ref,pin in [('J2502','3'),('U2805','6'),('U2804','10')]:
+            data=deepcopy(self.board[ref])
+            next(v for v in data['pads'] if v['pin']==pin)['net']='WRONG'
+            with self.assertRaises(ValueError):
+                p.interfaces(self.root,{**self.board,ref:data})
+
     def test_wrong_outline_and_copper(self):
         src=p.inv.SRC
         pcb=self.root/cam.BOARD.name
