@@ -1,5 +1,7 @@
 # Project state · December 14, 2026
 
+**Confirm the [supply format](board/rev-b/qualification/PACKING.md) for the controller on PCB `e6318867`.** Yageo gives conflicting reel counts for 38 capacitors. A Bourns tape length disagrees with its pitch and quantity. The [shield clearance](board/rev-b/qualification/SHIELD.md) under C2412 also needs a cleaning and insulation decision.
+
 **The 60 A phase peak remains unverified on PCB `e6318867`.** The [assembled shunt model](board/rev-b/qualification/SHUNTS.md) gives 56.24–71.71 A for a hot reference case into the motor. A single resistor cannot fit every assumed trip inside the earlier 60–72 A comparison. The 72 A case describes simulation coverage. Keep both current directions and short-circuit delay on hold.
 
 **The [Ethernet holes match the drawing](board/rev-b/qualification/FIT.md).** Lateral alignment can still consume all of the panel clearance. The smaller flexible capacitors retain the 0.66 mm pad gap. Verify solder spread and mask alignment at the gate diodes.

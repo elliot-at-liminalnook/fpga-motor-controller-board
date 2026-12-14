@@ -26,6 +26,12 @@ The layer order runs from F.Cu through In1.Cu, In2.Cu, In3.Cu and In4.Cu to B.Cu
 - Use `gate-inspection.csv` for the 36 turn-on, turn-off and gate-capacitor sites. An incorrect 3.3 nF gate capacitor or open turn-off path can damage a transistor. Check feeder identity, solder and value separately. Check all 16 transistor drain contacts, shunt sense connections, bulk capacitor polarity, diode markings, exposed pads and intentionally unused pins.
 - Maintain an insulated thermal path under both motor stages. The rear copper can carry battery voltage. Use the two contact envelopes in the mechanical drawing for clearance review only. Solder mask is insufficient as the sole insulator. Keep the chassis contact within 6 mm diameter at each of 16 mounting locations. Reserve H1 through H4 for nonconductive module registration. Check jack projection, mating cables, lead cutback and wire strain relief with the actual enclosure.
 
+## Confirm the supply format before feeder setup
+
+- Confirm the reel count for CC1210KKX7R8BB226. The individual sheet gives 1,000 while the family footnote gives 500. Fit 38 per board.
+- Confirm L801 tape length and U2103 packaging. The SRR1208-680YL drawing gives 400 components on 20 mm pitch and 11,200 mm of components. Those dimensions disagree. The 25LC256-I/SN code lacks the tape suffix.
+- Verify the actual seated pocket fit for the six TI codes in the companion carrier review and for 2EDN8534FXTMA1, B40910A0107M100, BAT54H,115, BLM21PG221SN1D, D1WEL1206MR330F-T5 and SRP4020TA-R47M. Confirm pin 1 against actual reel orientation. The rotation from the packing drawing to the board still needs the assembler's machine reference.
+
 ## Resolve the cleaning process under C2412
 
 Keep the current copper and solder mask together. The Ethernet shield copper runs beneath the 2 kV capacitor on both faces. A fabrication change to cut a cleaning slot or to expose this area would affect the copper or expose the shield near ground. [KEMET C1010 p23](https://yageogroup.com/content/datasheet/asset/file/KEM_C1010_X7R_HV_SMD#page=23) recommends cleaning access and a compatible protective coating. Confirm flux removal, solder ball inspection, coating and connector masking. Review a local copper change if the process needs more space. The capacitor's voltage marking provides no insulation rating for this assembly.

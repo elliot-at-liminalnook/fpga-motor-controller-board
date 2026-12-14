@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**[Packing checks](PACKING.md) cover all 145 order codes.** Confirm two reel discrepancies and the supply format for U2103. The drawing comparison flags 64 positions for feeder review. Keep the [cleaning process under C2412](SHIELD.md) open.
+
 **[C2412 needs a cleaning and coating review](SHIELD.md).** The 1.85 mm gap between pads hides a 0.4205 mm gap between the shield fill and ground. Keep the mask intact until the assembly process is confirmed.
 
 **The [60 A objective needs a trip and calibration check](SHUNTS.md).** The two solder joints and board copper change the voltage seen by both detectors. A single gain adjustment at room temperature can miss the proposed accuracy even before converter drift.

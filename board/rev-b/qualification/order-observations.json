@@ -7,5 +7,14 @@
   "fact_sha256": "2822cf01cc85b6024b5bfd5b36557c9ebbe451d9826758eb35c70dd705c86c21",
   "source_sha256": null,
   "provenance": "Distributor listing. Recheck the delivered reel and manufacturer documentation."
+ },
+ "CC1210KKX7R8BB226": {
+  "url": "https://www.mouser.ca/en/ProductDetail/YAGEO/CC1210KKX7R8BB226?qs=sGAEpiMZZMvsSlwiRhF8qgf20JlQvpxlvm8AQfxS%2Fs4%3D",
+  "section": "Factory Pack Quantity",
+  "observed": "2026-12-14",
+  "fact": "For CC1210KKX7R8BB226, Mouser lists 500 per factory pack. This agrees with the asterisk in Table 8.",
+  "fact_sha256": "4d6ba59ee4e0e1b6aff48445a0b14049b7ce6e7683bf87142fa0126831c4d72c",
+  "source_sha256": null,
+  "provenance": "Distributor page. Resolve the 1,000 vs 500 conflict with an exact lot label."
  }
 }

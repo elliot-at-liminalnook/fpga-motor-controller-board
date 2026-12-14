@@ -201,6 +201,9 @@ class Sources:
         order=self.sheets[fam['family_sha256']]
         need(order['url']==fam['family_url'],'Unexpected family source '+k)
         self.add(k,'Ordering and dimensions',order,fam['family_pages'])
+        from packing import packing_key
+        _,page,where=packing_key(k)
+        self.add(k,'Reel quantity and tape',order,f'{page}, {where}')
         if k in self.available:
             self.add(k,'Supplier listing',self.available[k])
         if spec.get('land_source'):
@@ -250,13 +253,32 @@ class Sources:
             row=self.other['online'][web]
             need(row==read(HERE/'maker-online.json')[web],'Superseded document '+web)
             self.add(k,'Current product check',row)
+        from other_packing import register,TOLL,BRAKE,BAT,CAN
+        item=register()[k]
+        docs=read(HERE/'packing-sources.json')
+        source={BAT:'bat-carrier',CAN:'b40910-current','7499010121A':'we-current'}.get(k)
+        if source:
+            record=self.other['online'][source]
+            need(record==read(HERE/'maker-online.json')[source],'Updated packing sheet '+k)
+            self.add(k,'Packaging reference',record,item.location)
+        elif k!=TOLL:
+            self.add(k,'Packaging reference',self.other['files'][spec['sources'][0]],item.location)
+        if k==TOLL:
+            self.add(k,'Power switch tape',docs['toll'])
+            self.add(k,'Power switch reel size',docs['switch-reel'])
+        if k==BRAKE:
+            self.add(k,'Low-side driver quantity',docs['brake-reel'])
         pending=spec['partial_identity']
+        if k=='BAT54H,115':
+            for which,title in [('order','Dated order and plating'),('notice','Grade change notice'),
+                                ('cross','Product change table')]:
+                self.add(k,title,docs[which])
         self.parts[k]=dict(kind='Device',maker=spec['maker'],identity=PARTIAL if pending else VERIFIED,
             order=spec['order_key'],package=spec['package'],limits=spec['ratings'],
             dimensions=compact(dict(envelope_mm=spec['envelope_mm'],offset_mm=spec['center_offset_mm'],
                                      basis=spec['envelope_scope'])),
             polarity='Top assembly view. See pin comparison, contact roles and package view.',
-            identity_action='Obtain dated exact-suffix evidence and check finish.' if pending else
+            identity_action='The dated order and tin declaration matches. Archive the original order report and confirm delivered reel and finish.' if pending else
                 'Check packing and markings against the order code.')
 
     def reconcile(self,board):

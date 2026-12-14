@@ -1,0 +1,55 @@
+{
+ "order": {
+  "url": "https://www.nexperia.com/chemical-content/BAT54H.html",
+  "revision": "Nexperia product declaration generated 2026-12-13 14:06:06 CET",
+  "section": "English report, order row, post-plating composition and report creation time",
+  "observed": "2026-12-14",
+  "fact": "934059278115 | BAT54H,115 | BAT54H | SOD123F (SOD2) | RFS | 1\nPost-Plating | Tin solder | Tin (Sn) | 7440-31-5 | 0.109934 | 99.940000 | 1.114930\nReport created on 2026-12-13 14:06:06 CET+0100\n",
+  "fact_sha256": "c96b59a30db27205a8becf5cdca5b25d76438089ed9f66140431705469a2942d",
+  "source_sha256": null,
+  "normalized_report_sha256": "6704553f968f36f18391cc581131f54feac00a005db87d8d31d6df8697672d3a",
+  "provenance": "Manufacturer. Rendered text, no raw HTML hash. Normalize the English table through its first timestamp by retaining link labels, trimming each line and joining whitespace. UTF-8, LF. The observation hash covers the three selected rows."
+ },
+ "notice": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5646/CN-202308011F.PDF",
+  "revision": "Nexperia CN-202308011F, 9 October 2023",
+  "pages": "1, issue date and notice. 2–3, scope, matrix link and date codes",
+  "path": "docs/datasheets/revb/nexperia-CN-202308011F.pdf",
+  "sha256": "c002c466060b3e1879b83040d7cf13e2485ebfe36219ee777bc2d890d08b77f6",
+  "provenance": "Manufacturer change notice distributed by DigiKey. Use only for changes to product classification."
+ },
+ "cross": {
+  "url": "https://qcm.nexperia.com/Document/DOC-561752/PCN-FORM-CN-202308011F.xlsm",
+  "revision": "Nexperia PCN-FORM CN-202308011F. Retrieved 2026-12-14.",
+  "pages": "PCN sheet, C195, E195, H195, J195",
+  "path": "docs/datasheets/revb/nexperia-CN-202308011F-xlsm.data",
+  "sha256": "91ec5ec09579ac06275ee71990475066d700e02cb7b1866e4dc93f7c80ccdc3c",
+  "provenance": "Manufacturer cross-reference. Read shared strings and named cells as XML only. Never execute macros."
+ },
+ "toll": {
+  "url": "https://assets.infineon.com/is/image/infineon/infineon-pg-hsof-8-1-tnr-png-packing-en.png",
+  "path": "docs/datasheets/revb/HSOF8-1-tape.jpg",
+  "sha256": "8fc0f88f9b2680c8f6ece1b7e6bf368d75d1b2c9c805d6c06d87504e8198a32a",
+  "revision": "Infineon PG-HSOF-8-1, no printed revision. Retrieved 2026-12-14.",
+  "pages": "Tape and reel image, top view and section",
+  "provenance": "Manufacturer package page. Original server response is JPEG even though the resource URL ends in .png."
+ },
+ "brake-reel": {
+  "url": "https://www.infineon.com/part/2EDN8534F",
+  "section": "Packing details",
+  "observed": "2026-12-14",
+  "fact": "Infineon 2EDN8534FXTMA1. Tape and reel, 2,500 devices.",
+  "fact_sha256": "20178c24c3d9d5cc21ae31d06afbaa547582df39ebb3f31a15fc23484968b9b3",
+  "source_sha256": null,
+  "provenance": "Manufacturer web entry. Confirm packing against the exact shipment."
+ },
+ "switch-reel": {
+  "url": "https://www.infineon.com/package/PG-HSOF-8-1",
+  "section": "Packing details",
+  "observed": "2026-12-14",
+  "fact": "Infineon PG-HSOF-8-1. 2,000 devices, 330 mm reel.",
+  "fact_sha256": "367000d9654afdd7ca1c238a3fffcbd64c6af61ee9b9b994557e99774df01b82",
+  "source_sha256": null,
+  "provenance": "Manufacturer web entry. Confirm packing against the exact shipment."
+ }
+}
