@@ -1,0 +1,9 @@
+{
+  "scope": "Independent torque, speed, time units and sizing only",
+  "sources": {
+    "actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "catalog_motor.py": "0ca0754ca8b73ba2f7a24296dd0d81913e80e3ed90217a210c5969d8ed40c6e0",
+    "motors.csv": "2ab3db26d127d964217cae5f7bb344f66d4039a988e8f1140cd96aafc5939c39",
+    "profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c"
+  }
+}

@@ -6,7 +6,7 @@ The current runtime ends December 15 at 13:48:09 UTC. That leaves 3 hours 39 min
 
 ## Compare the same robot jobs
 
-Use the [common trials](docs/rev-c/TRIALS.md) and [evaluation platform](revc/README.md). Start with the physical signal map. Connect real logic and simulated electronics before attributing accuracy to an architecture. Compare other candidates with the same requirements and identify where evidence differs. Preserve engineering holds even if all software tests pass.
+Use the [common trials](docs/rev-c/TRIALS.md), [competing architectures](docs/rev-c/CANDIDATES.md) and [evaluation platform](revc/README.md). Start with the physical signal map. Connect real logic and simulated electronics before attributing accuracy to an architecture. Compare other candidates with the same requirements and identify where evidence differs. Preserve engineering holds even if all software tests pass.
 
 ## The decision must earn an implementation
 

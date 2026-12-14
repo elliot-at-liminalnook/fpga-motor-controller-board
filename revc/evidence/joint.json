@@ -1,0 +1,35 @@
+{
+  "corners": {
+    "high_drop": [
+      1.3,
+      1.1,
+      1.15
+    ],
+    "high_flux": [
+      1.0,
+      1.1,
+      1.15
+    ],
+    "hot": [
+      1.3,
+      0.9,
+      1.0
+    ],
+    "nominal": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "saturated": [
+      1.3,
+      0.9,
+      0.55
+    ]
+  },
+  "inputs": {
+    "actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c"
+  },
+  "scope": "Steady joint comparison, ideal windings and gearing. No switch or mechanical rating.",
+  "sets": 1440
+}

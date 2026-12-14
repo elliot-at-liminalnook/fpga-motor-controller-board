@@ -57,3 +57,8 @@ Each full regression reruns the simulation. Use `--record` after reviewing chang
 ## Compare the commercial references
 
 Run `python3 -B -m revc.commercial` to check the [published-data comparison](../docs/rev-c/COMMERCIAL.md), [table](evidence/commercial.csv) and [price and input record](evidence/commercial.json). The default check uses small [pinned inputs](reference/mjbots/README.md). It needs no network or third-party firmware. The optional source extraction reproduces those data independently of the controller calculator. Use `--record` only after inspecting changes.
+
+## Match motor, gear and supply
+
+- `python3 -B -m revc.actuator` reproduces the [job and drivetrain screens](../docs/rev-c/ACTUATOR.md). Check the motor torque at unchanged current as well as the current needed to restore torque.
+- `python3 -B -m revc.catalog_motor` checks the [five catalog examples](reference/motors.csv). Use `--local` to verify the archived PDFs against the [source record](../docs/rev-c/datasheet-log.md).
