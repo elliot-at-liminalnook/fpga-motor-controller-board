@@ -111,13 +111,17 @@ def pattern(name):
         for i in range(8):
             add(i+1,datum-5.29,(i-3.5)*1.2,2.8,.8)
             extra(paste,datum-5.34,(i-3.5)*1.2,2.7,.8)
-        # Independent lead returns and enclosing rectangular tab are a
-        # deliberate copper variation. Keep the maker's stencil pattern.
+            extra(mask,datum-5.29,(i-3.5)*1.2,2.8,.8)
+        extra(mask,datum-5.29+1.,.6,.8,7.6)
+        x=datum-1.39
+        for length,span in ((3.7,9.7),(2.8,8.7),(1.5,10.1)):
+            extra(mask,x+length/2,0,length,span)
+            x+=length
         add(9,2.65,0,8.0,10.1)
-        for i,count in enumerate((8,8,6,6,6,8)):
+        for i,count in enumerate((8,6,6,6,8,8)):
             for j in range(count):
                 extra(paste,datum+5.79-i*1.2,(j-(count-1)/2)*1.2,1.,1.,'circle')
-        notes.append('Independent source lands and full rectangular tab differ from the shared finger and notched mask drawing.')
+        notes.append('Shared source opening and notched tab. Confirm layer registration and copper coverage.')
     elif name.startswith('TO-277A'):
         reference='vishay_v10p10:1,4'
         orientation='cw'

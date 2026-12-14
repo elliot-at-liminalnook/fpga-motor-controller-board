@@ -47,7 +47,7 @@ class Drawings(unittest.TestCase):
         self.assertTrue(all(x-.5>=-1.35 and x+.5<=6.65 and abs(y)+.5<=5.05 for x,y in holes))
         self.assertAlmostEqual(max(x for x,y in holes)-(-5.25),5.79+5.29)
         self.assertEqual([sum(1 for xx,y in holes if xx==x) for x in sorted({x for x,y in holes})],
-                         [8,6,6,6,8,8])
+                         [8,8,6,6,6,8])
         self.assertGreater(old/(math.pi/4*len(holes)),1.68)
         self.assertLess(old/(math.pi/4*len(holes)),1.69)
         self.assertGreater(min(math.dist(a,b) for a in holes for b in holes if a!=b),1.1999)

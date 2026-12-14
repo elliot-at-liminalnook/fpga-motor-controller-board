@@ -100,7 +100,9 @@ def bridge(c):
     # Tie the two source return pins to the source row at its inner edge.
     # The driver reference leaves the other end, away from load current.
     for n,s,x,y,d in [(G,'L',28.5,42.25,1),('.SW','H',46.5,31.75,-1)]:
-        t(n,[(x,y-d*.95),(x+d*1.2,y-d*.95)],.52)
+        # Fill the PG-HSOF source bar between 2 and 3. Its 0.8 mm
+        # exposed width must remain covered across the gap to the pour.
+        t(n,[(x,y-d*1.0),(x+d*1.2,y-d*1.0)],.8)
         t(n,[(x,y+d*1.0),(x,y+d*2.1)],.48)
         c.via(n,x,y+d*2.1)
         # Close the extra gate capacitor at the switch. The static

@@ -223,7 +223,8 @@ def main():
                    notes=req['notes'],method=req['orientation'])
         res['orientation']=orientation(fp,req) if req['orientation']!='hole' else None
         checks.append(res)
-    save('board-check.json',dict(total=len(fps),checks=checks,other=excluded,controls=controls))
+    mos={f.reference:list(entries(f)) for f in fps if field(f,'MPN')=='IPT067N20NM6ATMA1'}
+    save('board-check.json',dict(total=len(fps),checks=checks,other=excluded,controls=controls,transistors=mos))
 
 
 if __name__=='__main__':

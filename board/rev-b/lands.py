@@ -41,17 +41,25 @@ def so(name,n,pitch,row,w,h,bx,by,note):
 
 def hsof():
     """Eight separate leads, equivalent outside envelope to KiCad PG-HSOF-8-1. Tab faces +X."""
-    out = start('PG_HSOF8','IPT067N20NM6 p10, split source lands. PG-HSOF-8-1 stencil. Review paste transfer',7,5.5,5.2,4.95)
+    out = start('PG_HSOF8','IPT067N20NM6 p10, numbered contacts. PG-HSOF-8-1 mask and stencil. Check process tolerances',7,5.5,5.2,4.95)
     out.append(mark(-5.25,-5.12))
     for i in range(8):
-        out.append(smt(i+1,-5.25,-4.2+1.2*i,2.8,.8,'"F.Cu" "F.Mask"'))
+        out.append(smt(i+1,-5.25,-4.2+1.2*i,2.8,.8,'"F.Cu"'))
+        out.append(smt('',-5.25,-4.2+1.2*i,2.8,.8,'"F.Mask"'))
         out.append(smt('',-5.30,-4.2+1.2*i,2.7,.8,'"F.Paste"'))
-    out.append(smt(9,2.65,0,8.0,10.10,'"F.Cu" "F.Mask"'))
+    # Open the common inner edge of the seven source leads. This excludes
+    # pin 1, the gate. The copper connection is checked in the filled board.
+    out.append(smt('',-4.25,.60,.80,7.60,'"F.Mask"'))
+    out.append(smt(9,2.65,0,8.0,10.10,'"F.Cu"'))
+    # The filled copper tab encloses the maker's three widths. Use exact
+    # mask-only pads instead of applying the board's 25 µm mask expansion.
+    for x,w,h in [(.50,3.70,9.70),(3.75,2.80,8.70),(5.90,1.50,10.10)]:
+        out.append(smt('',x,0,w,h,'"F.Mask"'))
     # Infineon PG-HSOF-8-1, 42 circular apertures. The lead center
     # is our coordinate datum. Do not print outside the notched tab.
     for j in range(6):
         for k in range(8):
-            if j in (2,3,4) and k in (0,7):
+            if j in (1,2,3) and k in (0,7):
                 continue
             x,y=5.83-1.2*j,-4.2+1.2*k
             out.append(f'  (pad "" smd circle (at {x:g} {y:g}) (size 1 1) (layers "F.Paste"))')

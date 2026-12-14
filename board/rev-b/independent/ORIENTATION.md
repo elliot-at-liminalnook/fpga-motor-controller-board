@@ -13,7 +13,7 @@ The initial run used `75b745b`, SHA-256 `35bb12746aac8374a7c92bdd2e32d601b769cdd
 | Drawing | Earlier design | Correction or remaining question |
 |---|---|---|
 | [Würth jack](https://www.we-online.com/components/products/datasheet/7499010121A.pdf), page 1 | Shield clip holes 15.80 mm apart, outside 16.00 ± 0.10 mm | Move each out 0.10 mm. Keep all twelve signal and LED holes and the locating pegs. Confirm panel fit. |
-| [Infineon power transistor](https://www.infineon.com/assets/row/public/packages/202/footprint_download/infineon-pg-hsof-8-1-fpd-pdf-footprint-en.pdf) | 16 rectangular tab openings totaling 55.44 mm² | Use 42 round 1 mm openings totaling 32.99 mm² and eight 2.70 × 0.80 mm lead openings. The former area was 68% larger at equal foil thickness. Keep separate source lands and a rectangular tab. Qualify the resulting wetting, voids and heat transfer. |
+| [Infineon power transistor](https://www.infineon.com/assets/row/public/packages/202/footprint_download/infineon-pg-hsof-8-1-fpd-pdf-footprint-en.pdf) | 16 rectangular tab openings totaling 55.44 mm² | Use 42 round 1 mm openings totaling 32.99 mm² and eight 2.70 × 0.80 mm lead openings. The former area was 68% larger at equal foil thickness. Follow [the corrected mask and row order](../qualification/TOLL.md). Qualify the resulting wetting, voids and heat transfer. |
 | [Regulator DDA0008B](https://www.ti.com/lit/ds/symlink/lm5013.pdf#page=36) | Library used a different DDA drawing with a 2.60 × 3.10 mm mask and paste opening | Keep the 2.95 × 4.90 mm copper pad. Match the current 2.71 × 3.40 mm openings at 125 µm. A planted via exposed a blind spot in [the solder check](../solder.py) for unnumbered mask-only windows. |
 | [Ethernet chip RMQ0024A](https://www.ti.com/lit/ds/symlink/dp83825i.pdf#page=97) | 0.675 mm extended lands and a 1.53 mm square stencil opening | Use the 0.45 mm leads on 2.95 mm centers and 1.71 mm stencil opening over a 1.90 mm ground pad at 100 µm. The tab opening now covers 81% by area before transfer losses. |
 
@@ -23,7 +23,7 @@ The opening changes reduce uncertainty in solder quantity. Extra area in a libra
 
 A new ERC, full circuit and PCB comparison, through-hole spacing and solder checks passed on board SHA-256 `097f0c78203dc0840803454ba6e3f0db866b7b382c8a96dbaca1bcdf82923ad4`. The same 246 positions passed the orientation and drawing screen, now including 207 positions in 32 project footprints. Four commercial-library placements moved to three new project footprints. No pin assignments changed. The [new land definitions](../lands.py) use the listed drawings directly.
 
-The first transcription placed the six stencil rows on the wrong side of the transistor datum in the **checker**. A regression now verifies tab containment, the 11.08 mm offset from lead center to far aperture center, 1.20 mm spacing and all six row counts. Solder-window size alone would miss this error. The board had the rows on the correct side.
+The first transcription placed the stencil on the wrong side of the transistor datum in the checker. A later correction caught that error but still reversed the order of rows on both the checker and the board. [Infineon's original vector outlines](../qualification/TOLL.md) now provide a separate comparison. The corrected order from the lead edge is 8, 8, 6, 6, 6, 8.
 
 ## Connector and polarity evidence
 

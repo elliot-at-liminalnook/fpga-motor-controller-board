@@ -1,6 +1,7 @@
 """Winding, pin order, dimensions, assembly openings and the module mounting pose."""
 from collections import Counter
 import math
+import json
 from provenance import DESIGN, HERE, PCB, read
 from isolate import launch
 from drawings import TWO_PADS,TWO_ROWS
@@ -19,7 +20,7 @@ def inputs():
     docs.update(('ads7038','revb/kemet-c1010','revb/dp83825i','revb/IPT067N20NM6-cn','revb/HSOF8-1','vishay_v10p10',
                  'jst_gh','hirose_df40','revb/sit1602B','sipeed_tang_primer_25k/som_52300_dimension',
                  'onsemi_bzx84c','revb/nex-bat54h','revb/W7499010121A-drawing','lm5164'))
-    return [HERE/'drawings.py',HERE/'orientation_run.py',SIPEED,*[CACHE/(n+'.pdf') for n in sorted(docs)],
+    return [HERE/'drawings.py',HERE/'orientation_run.py',HERE/'transistor_pdf.py',SIPEED,*[CACHE/(n+'.pdf') for n in sorted(docs)],
             *sorted((PCB.parent/'RevBH.pretty').glob('*.kicad_mod'))]
 
 
@@ -86,18 +87,31 @@ def run(job):
     detail=job.work/'board-check.json'
     job.retain(detail)
     out=read(detail)
+    from transistor_pdf import replay,defect
+    mos=out['transistors']
+    result=replay(mos)
+    audit=job.work/'power-apertures.json'
+    audit.write_text(json.dumps(result,indent=1,allow_nan=False)+'\n')
+    job.retain(audit)
+    mismatches=[ref for ref,report in result['results'].items() if not report['passed']]
+    job.case('Infineon PDF vectors','disagreement' if mismatches else 'pass',
+        f"Compared all 16 masks and 800 stencil openings with actual PG-HSOF-8-1 drawing vectors. "
+        f"{len(mismatches)} differences by placement. Drawing tolerance {result['tolerance_mm']} mm.",
+        mismatches=mismatches,drawing=result['drawing_sha256'],tool=result['cairo'],
+        worst_mm=max(q['max_delta_mm'] for q in result['results'].values()),rows=result['rows_from_leads'])
     checks=out['checks']
     controls=out['controls']
     mount=sockets()
     controls['swapped sockets']=not mount['swapped']['accepted']
+    controls['reflected rows']=defect(next(iter(mos.values())))
     counts=Counter(q['land'] for q in checks)
     custom=[r for r in checks if r['land'].startswith('RevBH:')]
     if not counts or not custom or sum(counts.values())+sum(out['other'].values())!=out['total']:
         raise ValueError('Missing placement coverage')
     job.data['populations']=dict(compared=counts,excluded=out['other'])
-    job.case('Negative controls','pass' if len(controls)==9 and all(controls.values()) else 'disagreement',
-             'Mirror, rotation, reversed row, altered ground pad, swapped sockets, reversed drain diode, gate short, excess paste and square corner. '
-             f'{sum(controls.values())} of 9 caught.',controls=controls)
+    job.case('Negative controls','pass' if len(controls)==10 and all(controls.values()) else 'disagreement',
+             'Mirror, rotation, reversed row, altered ground pad, swapped sockets, reversed drain diode, gate short, excess paste, square corner and reflected edge openings. '
+             f'{sum(controls.values())} of 10 caught.',controls=controls)
     rows=[q for q in checks if q['orientation'] is not None]
     wrong=[q['ref'] for q in rows if not q['orientation']]
     job.case('Chirality','pass' if rows and not wrong else 'disagreement',
