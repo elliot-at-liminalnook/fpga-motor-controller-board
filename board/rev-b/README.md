@@ -1,5 +1,7 @@
 # Revision B · dual H physical design
 
+**Review PCB `e6318867`.** [The voltage reference and resistor now have more space](qualification/MOLD.md). Verify the markers, complete assembly population and ZIP on this layout. Keep the [manufacturing hold](HANDOVER.md) in force.
+
 **Keep the [regulator fault hold](qualification/CUTOFF.md).** The [385 steady supply comparisons](qualification/SUPPLIES.md) pass at normal load. A short across U902 can exceed the FPGA bank rating even after motor commands stop.
 
 **PCB `bffa57f7` fixes 72 [single breaks that could leave an input floating](qualification/PERMISSION.md).** The two command masks now pass through their receivers before the default resistors. The grant output can still stay high after loss of drive. Keep the independent mechanical support hold.

@@ -459,6 +459,8 @@ def populate(b,stage,partial=False,*,parallel_link=True):
         if parallel_link:
             import link_paths
             link_paths.reinforce(b)
+        import legend
+        legend.apply(b)
     return cells
 
 

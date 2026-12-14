@@ -6,6 +6,37 @@ from envelope import Body,OUT,gap,mating,panel_result,place,proximity
 
 
 class Envelope(unittest.TestCase):
+    def test_extra_plastic(self):
+        from mold import extra,limits,extent
+        from devices import DEVICES
+        self.assertEqual(DEVICES['BAT54H,115']['envelope_mm'][0],3.6)
+        self.assertEqual(DEVICES['2EDN8534FXTMA1']['envelope_mm'][1],5.48)
+        self.assertEqual(extra('DWN0036A')[:2],(.25,.15))
+        with self.assertRaises(ValueError):
+            limits('DBZ0003A','Mold flash shall not exceed 0.15 mm per side')
+        with self.assertRaises(ValueError):
+            extra('NEW')
+        dims=json.loads((OUT/'live'/'ti.json').read_text())['devices']['LM4050AEM3-2.5/NOPB']
+        self.assertEqual(extent(dims)[0],(2.64,3.54,1.12))
+
+    def test_old_voltage_reference_fit(self):
+        from dataclasses import replace
+        from mold import support
+        fixture=dict(deg=0.,side='top',mpn='test',dnp=False)
+        a=place(dict(fixture,ref='R1333',x=65.7,y=120.05),(1.7,.90,.55),(0,0),'')
+        b=place(dict(fixture,ref='U1301',x=66.,y=122.5),(2.64,3.54,1.12),(0,0),'')
+        self.assertLess(gap(a,b)-a.tol-b.tol,0.)
+        narrow=replace(b,w=1.90)
+        result=support((a,narrow))
+        self.assertGreater(result['lower_mm'],.002)
+        self.assertLess(result['upper_mm'],.003)
+        moved=replace(a,y=119.55)
+        self.assertGreater(gap(moved,b)-moved.tol-b.tol,.47)
+        self.assertGreater(support((moved,narrow))['lower_mm'],.50)
+        self.assertLess(support((moved,narrow),.01)['upper_mm'],.503)
+        with self.assertRaises(ValueError):
+            support((a,narrow),0.)
+
     def test_panel(self):
         def jack(x):
             return {'J2401':dict(deg=0.,mpn='7499010121A',

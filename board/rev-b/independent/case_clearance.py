@@ -20,7 +20,7 @@ STEP='RevB-H-HOLD-envelopes.step'
 
 def inputs():
     docs=['reconciliation','board','ti','devices','module-check','chip-sources']
-    scripts=['inventory','module_audit','ti','ti_audit','devices','device_audit','chips','envelope']
+    scripts=['inventory','module_audit','ti','ti_audit','devices','device_audit','chips','mold','envelope']
     return [LOCK,HERE/'cq_runtime.py',HERE/'solid_run.py',HERE/'step_out.py',MODEL,EXPECT,
             *[path for _,path in files()],*[ART/(k+'.json') for k in docs],
             *[QUAL/(k+'.py') for k in scripts],QUAL/'ti-sources.json',QUAL/'maker-sources.json',

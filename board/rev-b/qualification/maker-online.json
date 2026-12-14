@@ -54,5 +54,21 @@
   "observed": "2026-12-14",
   "fact_sha256": "c295328ebef0f88d9faa47fc44858f5b0588560c0a93b1bbeca395ad417ebb65",
   "source_sha256": null
+ },
+ "bat-package": {
+  "url": "https://assets.nexperia.com/documents/package-information/SOD123F.pdf",
+  "section": "Nexperia SOD123F 27 May 2022, pp2–3, figures 1–2",
+  "fact": "Span 3.4–3.6 mm. Body width 1.5–1.7 mm. Reflow copper outside span 4 mm.",
+  "observed": "2026-12-14",
+  "fact_sha256": "5c83f37a2960cf4c6f2e8a0f1427a66b61b2a805dbc198a60b76ba35166ddc7a",
+  "source_sha256": null
+ },
+ "bat-carrier": {
+  "url": "https://assets.nexperia.com/documents/packing-information/SOD123F_115.pdf",
+  "section": "Nexperia SOD123F_115 rev 2 8 Feb 2021 pp1–2 table 1, figure 2",
+  "fact": "115, 180 mm reel, 8 mm tape, 3000. Cathode in quadrants Q1 and Q2.",
+  "observed": "2026-12-14",
+  "fact_sha256": "9bea01e071017fee9b11e8f1dac2ed1592f2ad831a6a52c60f2b055840a13b9c",
+  "source_sha256": null
  }
 }

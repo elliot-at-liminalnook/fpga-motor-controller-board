@@ -1,5 +1,7 @@
 # Revision B · authorized 72-hour implementation
 
+**Active work on December 14.** Use [the physical board plan](#physical-board-run) and [qualification scope](#component-qualification-for-every-ordering-code) below. Deliver the held manufacturing package by 19:48 UTC. Reserve 15:48–19:48 UTC for stabilization, retests, exports, archive verification and documentation. The initial 72-hour allocation below records the earlier architecture implementation.
+
 **Start condition.** The owner authorized immediate implementation after planning. Use [provisional architecture choices](DECISIONS.md#owner-review) with uncertainty labels. No further start command required. Confirm local inputs and allowed operations. A new run still does not authorize purchase, fabrication, external distribution, programming or powered work.
 
 **Build or buy.** Within hours 0–4, screen the [moteus-n1](docs/rev-b/COST.md#should-we-build-the-heavy-controller) against the same heavy motion and power profile. At hour 18 identify which requirement justifies custom H. If none is established, defer H layout and use its remaining time for P, single-axis CAN message timing, missing capability reporting and shared protection tests. Keep the failed A cases and H model as references. Treat unknown commercial behavior as unverified. No hardware purchase is implied.
@@ -127,3 +129,7 @@ On `bffa57f7`, [385 local supply pairs](board/rev-b/qualification/SUPPLIES.md) p
 ### The FPGA sockets need a separate mechanical decision
 
 PCB `741df113` clears all 120 [restricted areas beneath the contacts](board/rev-b/qualification/SOCKETS.md). Recheck the Gerber artwork, contact loads and all board-specific evidence with this layout. The two rigid pairs remain on hold under Hirose's mounting guidance. Confirm alignment, support, paste transfer and contact heating before retaining this mounting method.
+
+### More space beside the reference and visible polarity marks
+
+At 09:49 UTC, PCB `e6318867` passed KiCad design rules and schematic comparison after the [R1333 move and new top legend](board/rev-b/qualification/MOLD.md). Preserve the earlier `741df113` geometry as a comparison case. Regenerate copper, field, analog, thermal and manufacturing evidence on the new board. Recheck the 13 tools, all part applications, [current sharing in the full brake bank](board/rev-b/qualification/BANK.md) and the final ZIP. Retain the owner’s [follow-on simulation](ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) after this package.

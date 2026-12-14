@@ -431,7 +431,7 @@ def window(c):
     # Any open upstream of pin 5 leaves the pull-down on the trip side.
     t('IMON',['AMPS:5',(14.67,20.25),(15.09,20.67),(15.09,22.26),
               (14.875,22.475),'FAIL'],.23)
-    exit_pin(c,'FAIL:2',17.345,24.87,.26,.5,.22)
+    exit_pin(c,'FAIL:2',17.345,24.87,.26,.5,.22,steps=[(16.525,24.05)])
     exit_pin(c,'MID',6.275,16.7,.2,.5,.22)
     exit_pin(c,'AMPS:7',14.36,21.55,.2,.5,.22)
     t('IHI',[(6.275,16.7),(11.125,21.55),(14.36,21.55)],.21,BOT)

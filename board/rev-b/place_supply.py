@@ -142,7 +142,8 @@ def window(c):
     # Keep the reference between the windows and away from the entry divider.
     for j,k in enumerate(['UP','MID','LOW','IS','IF']):
         p(k,7.1,15.7+2*j,180 if k in ('LOW','IF') else 0)
-    p('FAIL',15.7,24.05)
+    # Balance clearance to the LM2901 and the LM4050 including TI's mold limits.
+    p('FAIL',15.7,23.55)
 
 
 def thermal(c):

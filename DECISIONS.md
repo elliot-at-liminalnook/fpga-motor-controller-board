@@ -1,5 +1,7 @@
 # Revision B decision record
 
+**D-B13 · engineering, December 14.** [Move R1333 by 0.50 mm](board/rev-b/qualification/MOLD.md) to include TI’s molding allowance. Print the signs for every polarized capacitor and label all 14 wire connections. Verify their meaning on the exported legend. Keep both brake paths and the 100 µF parts pending [stop duty and frequency-dependent heating data](board/rev-b/qualification/BANK.md). The 110 µF alternative is a cost comparison only.
+
 **December 14 · Keep the five module inputs under review.** Imposing a 1 A load and unknown contact mismatch leaves [little voltage margin for balancing resistors](board/rev-b/qualification/SOCKET-POWER.md). No five-resistor option was fitted. Confirm the actual module load and input range before changing the design. The fault objective is safe loss of drive and support transfer when a contact opens.
 
 **December 14 · Keep other signals out from under the FPGA contacts.** Hirose reserves part of the board beneath each spring contact. [The revised routing](board/rev-b/qualification/SOCKETS.md) keeps that area free without changing the pinout. Retain the module for offline review only. Two mating pairs on rigid boards conflict with Hirose’s guidance. Require a demonstrated seating and support solution or change the mounting design.

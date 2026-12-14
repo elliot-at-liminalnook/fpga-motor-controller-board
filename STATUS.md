@@ -1,5 +1,7 @@
 # Project state · December 14, 2026
 
+**PCB `e6318867` passes KiCad layout and schematic checks.** The [clearance correction](board/rev-b/qualification/MOLD.md) moves R1333 by 0.50 mm and adds polarity marks and terminal labels. Regenerate board-specific evidence and the manufacturing package on this revision. The [brake bank study](board/rev-b/qualification/BANK.md) found a risk with mixed-age capacitor replacements. Keep the engineering hold.
+
 **The [module contact study](board/rev-b/qualification/SOCKET-POWER.md) flags current imbalance.** A single favorable contact can carry 0.685 A in a 1 A load case. Check the actual contact resistances and module load against the 0.30 A rating. The revised [JST envelope comparison](board/rev-b/qualification/ALIGNMENT.md) covers ten connectors with a corrected 7.3 mm reference height.
 
 **PCB `741df113` clears all 120 [Hirose contact areas](board/rev-b/qualification/SOCKETS.md).** The earlier manufacturing file contained 11 overlaps and two edge contacts. Keep the two rigid socket pairs on mechanical hold. Rebuild the board-specific evidence before using the revised layout.

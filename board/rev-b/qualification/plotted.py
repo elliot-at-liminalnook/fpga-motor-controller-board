@@ -31,6 +31,7 @@ def project(folder):
 def read_plots(board,folder):
     from mask_plot import compare
     from socket_plot import Window
+    import legend_plot
     web=project(folder)
     sockets=Window()
     flashes=[]
@@ -50,15 +51,21 @@ def read_plots(board,folder):
         files[path.name]=digest(path)
         drills_found.extend(drills(path.read_text().splitlines(),kind=='PTH'))
     holes=component_holes(board,drills_found)
+    silk=folder/'fabrication'/f'{BASE}-F_Silkscreen.gbr'
+    files[silk.name]=digest(silk)
+    legends=legend_plot.check(board,next((folder/'source').rglob(BOARD.name)),silk)
     contacts=sockets.check(board,rows(OUT/'live'/'socket-pattern.csv'))
-    return {'plotted-pads':flashes,'plotted-mask':windows,'plotted-holes':holes,'plotted-sockets':contacts},files
+    return {'plotted-pads':flashes,'plotted-mask':windows,'plotted-holes':holes,'plotted-sockets':contacts,'plotted-legend':legends},files
 
 
 def overview(tables):
     flashes,windows,holes=[tables['plotted-'+t] for t in ('pads','mask','holes')]
     sockets=tables['plotted-sockets']
     need(len(sockets)==120 and all(str(r['conflict'])=='False' for r in sockets),'DF40 in plot')
-    return dict(DF40_minimum_um=min(1000.*float(r['clearance_mm']) for r in sockets),
+    legend=tables['plotted-legend']
+    return dict(legend=Counter(r['kind'] for r in legend),
+                label_strokes=sum(int(r['strokes']) for r in legend if r['kind']=='label'),
+                DF40_minimum_um=min(1000.*float(r['clearance_mm']) for r in sockets),
                 DF40_max_delta_um=max(float(r['delta_um']) for r in sockets),
                 flashes=Counter(r['layer'] for r in flashes),
                 openings=Counter(r['layer'] for r in windows),
@@ -72,7 +79,7 @@ def overview(tables):
 
 
 def provenance():
-    names=['plotted','inventory','cam_dimensions','mask_plot','part_evidence','socket_pattern','socket_plot']
+    names=['plotted','inventory','cam_dimensions','mask_plot','part_evidence','socket_pattern','socket_plot','legend_plot']
     files=[HERE/(s+'.py') for s in names]+[DESIGN/'manufacturing/cam.py',BOARD.with_suffix('.kicad_pro')]
     files.extend(OUT/'live'/name for name in ('socket-pattern.csv','socket-pattern.json'))
     return {str(k.relative_to(ROOT)):digest(k) for k in files}
@@ -110,6 +117,7 @@ def inspect(e,archive):
     e.art={}
     e.shapes={}
     e.plot_paths=[]
+    e.legend={}
     if archive is None:
         return
     dest=location(archive)
@@ -118,7 +126,7 @@ def inspect(e,archive):
     need(seal['pcb']==e.rev and seal['archive_sha256']==digest(archive)
          and seal['source_sha256']==digest(e.base/'board.json')
          and seal['inputs']==provenance(),'Stale artwork measurement')
-    required={'plotted-'+k+'.csv' for k in ('pads','mask','holes','sockets')}
+    required={'plotted-'+k+'.csv' for k in ('pads','mask','holes','sockets','legend')}
     sets(required,seal['files'],'Measured files')
     result={}
     for name,h in seal['files'].items():
@@ -126,6 +134,7 @@ def inspect(e,archive):
         verify_sha(path,h)
         result[path.stem]=rows(path)
     need(overview(result)==seal['measurements'],'Plot count readback')
+    e.legend=grouped(result['plotted-legend'],'ref')
     positions=grouped(result['plotted-mask'],'ref')
     sets(e.board,positions,'Plotted mask references')
     pads=grouped(result['plotted-pads'],'ref')

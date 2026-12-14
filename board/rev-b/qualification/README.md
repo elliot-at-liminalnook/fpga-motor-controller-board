@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**Use PCB `e6318867` after the [voltage reference clearance correction](MOLD.md).** Keep the terminal markings, packing checks, population and actual extracted archive tied to this revision. Older results below explain the changes.
+
 **[Brake current concentrates in an unmatched capacitor](BANK.md).** The 16-position study found 4.36 A in one mixed-age case. Keep the fitted part under review. Compare the actual frequency range with the manufacturer's heating limits.
 
 **The [packing and dimension checks](CARRIERS.md) cover all 37 TI codes.** Corrected dimensions at 12 positions leave the terminal study unchanged. Confirm the actual carrier at six order codes.
@@ -76,6 +78,9 @@ Run these commands from `board/rev-b` with freshly generated schematic, board an
   python3 -B qualification/toll.py
   python3 -B qualification/device_audit.py
   python3 -B qualification/envelope.py
+  python3 -B qualification/mold.py
+  python3 -B qualification/legend_plot.py
+  python3 -B qualification/header_fit.py
   python3 -B qualification/alignment.py
   python3 -B qualification/corner_fit.py
   python3 -B qualification/corner_layout.py

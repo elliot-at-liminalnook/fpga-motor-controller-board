@@ -8,6 +8,7 @@ from dataclasses import asdict,dataclass
 from itertools import combinations
 import json
 import math
+from mold import extent
 from inventory import BOARD,OUT,digest,table,write
 
 W,H=294.,242.
@@ -68,10 +69,8 @@ def dimensions(devices,ti,chips):
     yield from ((k,(d['envelope_mm'],d['center_offset_mm'],d['envelope_scope']))
                 for k,d in devices['devices'].items())
     for k,v in ti['devices'].items():
-        d=v['dimensions']
-        extent=max(d['lead_span_x_mm'][1],d['body_x_mm'][1])
-        yield k,((extent,d['body_y_mm'][1],d['max_height_mm']),(0.,0.),
-                 v['package']+' envelope including leads. Check flash and board stand-off.')
+        xyz,note=extent(v)
+        yield k,(xyz,(0.,0.),note)
     for k,v in chips.items():
         yield k,(tuple(v['dims_mm'][dim][1] for dim in 'LWT'),(0.,0.),
                  'Order drawing upper L, W and T. Excludes fillets.')

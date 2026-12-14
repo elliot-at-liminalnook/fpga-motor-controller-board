@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**Include [molding limits and label checks](board/rev-b/qualification/MOLD.md) in the component audit.** Run the placement test with the previous R1333 location as a negative example. Check signs, signal names and component marks in the actual unpacked artwork. Include [all sixteen capacitors](board/rev-b/qualification/BANK.md) and at least one unmatched replacement in brake heating studies.
+
 **Run [motor replay and delay checks](board/rev-b/independent/MOTOR.md) and [support logic mutation tests](board/rev-b/independent/MUTATION.md)** whenever control timing or protection changes. Report every surviving mutation separately from assertion hits. Only an equivalence proof with a working negative control can close a surviving change. Preserve the delay failures in the ordinary secondary report.
 
 **Check [terminal overlap](board/rev-b/qualification/ALIGNMENT.md) after a change to the footprint, component order or process.** Distinguish a zero mathematical lower bound from a geometric example of separation. Keep both separate from a measured open joint.
