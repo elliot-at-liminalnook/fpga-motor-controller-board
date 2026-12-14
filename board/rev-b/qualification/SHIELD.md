@@ -30,8 +30,8 @@ Run these commands from `board/rev-b` after building the board inventory and fil
 
 ~~~sh
 source geometry_env.sh
-python3 -B qualification/tests_shield.py
-python3 -B qualification/shield.py
+python3 -B qualification/tests_shield_contact.py
+python3 -B qualification/shield_contact.py
 python3 -B qualification/plotted.py --archive "$ZIP"
 ~~~
 

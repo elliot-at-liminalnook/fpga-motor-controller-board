@@ -2,7 +2,7 @@
 from copy import deepcopy
 import unittest
 import shapely as s
-import shield as sch
+import shield_contact as sch
 from shield_plot import measure
 
 

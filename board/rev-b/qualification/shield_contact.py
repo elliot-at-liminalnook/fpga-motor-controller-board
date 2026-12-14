@@ -146,7 +146,7 @@ def run(folder):
         table(dst,trial)
         files[dst.name]=digest(dst)
     least=min(near,key=lambda n:n['trial_mm'])
-    inputs.extend([source,BOARD,CACHE,DESIGN/'fields/metal.py',HERE/'shield.py'])
+    inputs.extend([source,BOARD,CACHE,DESIGN/'fields/metal.py',HERE/'shield_contact.py'])
     write(folder/'shield.json',dict(board_sha256=c.header['sha256'],files=files,references=refs,
               inputs={str(p.relative_to(ROOT)):digest(p) for p in inputs},first=near[0],
               proposal=least,window_mm=CLEAN.bounds,relief_mm=RELIEF.bounds,cap=CAP,jack=JACK,

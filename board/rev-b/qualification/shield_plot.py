@@ -2,7 +2,7 @@
 import shapely as s
 
 from part_evidence import need
-from shield import CLEAN,WINDOW
+from shield_contact import CLEAN,WINDOW
 from socket_plot import Window
 
 

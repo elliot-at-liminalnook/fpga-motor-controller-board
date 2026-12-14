@@ -106,7 +106,7 @@ def overview(tables):
 
 
 def provenance():
-    names=['plotted','inventory','cam_dimensions','mask_plot','part_evidence','socket_pattern','socket_plot','legend_plot','shield','shield_plot','ethernet_art','ethernet_lands','ethernet_plot','lead_plot','lead_pose','lead_position','adjacent_review','adjacent_pose','alignment','ti']
+    names=['plotted','inventory','cam_dimensions','mask_plot','part_evidence','socket_pattern','socket_plot','legend_plot','shield_contact','shield_plot','ethernet_art','ethernet_lands','ethernet_plot','lead_plot','lead_pose','lead_position','adjacent_review','adjacent_pose','alignment','ti']
     files=[HERE/(s+'.py') for s in names]+[DESIGN/'manufacturing/cam.py',BOARD.with_suffix('.kicad_pro')]
     files.extend(OUT/'live'/name for name in ('socket-pattern.csv','socket-pattern.json','shield-layers.csv','shield.json','ethernet-lands.json','ethernet-lands.csv','lead-worst.csv','lead-poses.json'))
     return {str(k.relative_to(ROOT)):digest(k) for k in files}
