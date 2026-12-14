@@ -2,7 +2,7 @@
 
 **Keep the timing and current limits open.** A synthetic 48 V motor reached 61.41 A while changing from +30 to −30 A with 100 µs of delay. That exceeds the 60 A study point. The key measurement is time from sensing current to applying the new average voltage. The FPGA clock rate alone cannot answer that question.
 
-This run records PCB `bffa57f7`. It uses the [Revision B control profiles](../../../revb/profiles.json) and [paired FPGA design](../../../revb/rtl/pair.sv). It does not simulate that PCB’s analog electronics. The [integrated moving motor demonstration](../../../ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) remains queued.
+The repeat on `e6318867` supersedes the `bffa57f7` run. It uses the [Revision B control profiles](../../../revb/profiles.json) and [paired FPGA design](../../../revb/rtl/pair.sv). It does not simulate that PCB’s analog electronics. The [integrated moving motor demonstration](../../../ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) remains queued.
 
 ## The independent winding calculation reproduces 48 locked-rotor windows
 

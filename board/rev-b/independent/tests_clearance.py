@@ -1,11 +1,11 @@
 """Reject false agreements and unsafe package layouts."""
-from unittest import TestCase
+import unittest
 from zipfile import ZipInfo
 from case_clearance import compare
 from cq_runtime import validate_entry
 
 
-class Solids(TestCase):
+class Solids(unittest.TestCase):
     primary=dict(board_sha256='board',positions=['U1','C2'],checks=[dict(left='U1',right='C2',mm=.25)])
     cad=dict(board_sha256='board',count=2,separations=[['U1','C2',.25]])
 
@@ -31,3 +31,7 @@ class Solids(TestCase):
         link.external_attr=0o120777<<16
         with self.assertRaises(ValueError):
             validate_entry(link,{'OCP'})
+
+
+if __name__=='__main__':
+    unittest.main()

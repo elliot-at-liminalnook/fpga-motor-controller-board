@@ -1,8 +1,10 @@
-# A 4 mm move clears the Ethernet opening
+# The closest modeled bodies are 0.500 mm apart
 
-**The new [JST drawing check](../qualification/ALIGNMENT.md#the-jst-plugs-stand-73-mm-high-in-the-reference-drawing) corrects the mated top-entry reference height from 7.9 to 7.3 mm.** Use the new envelopes for PCB `741df113`. Keep the 15 mm insertion spaces and verify cables separately.
+**Keep R1333 at the revised location on PCB `e631886711e3`.** Its clearance to U1301 is 0.730 mm after including molding allowances. The closest nominal pair is now C906 and C908. The [lead and solder checks](../qualification/LEADS.md) answer a different question. Two bodies can clear each other while a lead misses the solder print.
 
-**Keep J2401 at its new location and check the case before accepting a panel.** Board `7cf915ddb1ef53346ec36cd5e9f12f9f4bba0facf24a311f92f055698d37e8bf` cleared all modeled bodies. It leaves only 0.075 mm per side at the smallest recommended opening. No case or harness has been selected.
+**The new [JST drawing check](../qualification/ALIGNMENT.md#the-jst-plugs-stand-73-mm-high-in-the-reference-drawing) corrects the mated top-entry reference height from 7.9 to 7.3 mm.** The present model also allows 1.65 mm at both unmated module sockets. Keep the 15 mm insertion spaces and verify cables separately.
+
+**Keep J2401 at its new location and check the case before accepting a panel.** The corrected jack position from `7cf915dd` also clears the flat panel on `e6318867`. It leaves only 0.075 mm per side at the smallest recommended opening. No case or harness has been selected.
 
 ## The previous jack position put the panel through the board
 
@@ -11,19 +13,19 @@ The [Würth 7499010121A drawing](https://www.we-online.com/components/products/d
 | Board | Lip overhang | Gap to panel | Intersection with the board |
 |---|---:|---:|---:|
 | 687ca4dd position reproduced on the same outline | −0.41 mm | −2.44 mm | 54.4 mm³ |
-| 7cf915dd | 3.59 mm | 1.56 mm | 0 mm³ |
+| 7cf915dd and e6318867 | 3.59 mm | 1.56 mm | 0 mm³ |
 
 A trial with 0.25 mm lip error, 0.10 mm panel setback error and 0.10 mm each of hole and board edge error leaves 1.01 mm along the plug axis. The last two are assumptions. Registration across the opening is more sensitive. Shifting the cutout sideways by 0.10 mm clips the jack by 0.345 mm³. Dropping the opening 0.20 mm clips 0.818 mm³. Specify the opening with actual alignment, board thickness, assembly sag, shielding, spring tabs and latch access before making a case.
 
 We moved the protection device and its short connections with the jack. The routed transmit and receive pairs measure 27.916 and 29.773 mm respectively. Each pair matches internally. The return scan found ground at 42,705 sample points. The changed line length still requires the [signal check](SI.md).
 
-## The smallest nominal space between components is 0.480 mm
+## Allow for mounting post and connector movement
 
-The [analytic check](../qualification/envelope.py) uses [manufacturer dimensions](../qualification/README.md), the saved board coordinates, center offsets and assembly rotations. It evaluated both populations of R2304. The larger one includes 1,131 components from 145 order codes. Of 743,590 pairs, 62,964 occupy opposite faces and eight intentionally mate. We compared 1,054 distances with [CadQuery](solid_run.py) including nearest neighbors, small gaps and cooling hardware. The maximum difference was 4.8 × 10⁻⁹ mm against a 0.00001 mm numerical allowance for rounded coordinates and solid geometry. Both methods share the dimension inputs.
+The [analytic check](../qualification/envelope.py) uses [manufacturer dimensions](../qualification/README.md), the saved board coordinates, center offsets and assembly rotations. It evaluated both populations of R2304. The larger one includes 1,131 components from 145 order codes. Of 743,590 pairs, 62,964 occupy opposite faces and eight intentionally mate. We compared 1,055 distances with [CadQuery](solid_run.py) including nearest neighbors, small gaps and cooling hardware. The maximum difference was 5.0 × 10⁻⁹ mm against a 0.00001 mm numerical allowance for rounded coordinates and solid geometry. Both methods share the dimension inputs.
 
 | Potential interference | Closest objects | Model gap |
 |---|---|---:|
-| Two parts | R1333 and U1301 | 0.480 mm |
+| Two parts | C906 and C908 | 0.500 mm |
 | Carrier mounting post and module socket | H1 and J2501 | 0.525 mm |
 | Module and neighboring part | Module and R2622 | 0.650 mm |
 | Rear cooling strip and wire tail | J101 or J401 | 3.550 mm |
