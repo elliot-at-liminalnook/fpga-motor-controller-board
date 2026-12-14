@@ -30,8 +30,9 @@ Run these commands from `board/rev-b` with freshly generated schematic, board an
   python3 -B qualification/rail_caps.py
   python3 -B qualification/ti_audit.py
   python3 -B qualification/module_audit.py
+  python3 -B qualification/stencil.py
   python3 -B -m unittest discover -s qualification -p 'tests_*.py'
 )
 ~~~
 
-Read `out/qualification/live/reconciliation.json` first. The [pad comparison](LANDS.md) uses 82 maker sheets for 847 placements. The [voltage correction](BIAS.md) covers all 308 X7R capacitor uses. The [TI package and connection checks](TI.md) cover 37 codes and 1,673 pins. The [module audit](MODULE.md) links both physical sockets to the Sipeed and Gowin pin lists. Read the pin-level exceptions and printing limits before considering an assembly process. All evidence here is calculated or read from drawings. Real parts and process tolerances remain untested.
+Read `out/qualification/live/reconciliation.json` first. The [pad comparison](LANDS.md) uses 82 maker sheets for 847 placements. The [voltage correction](BIAS.md) covers all 308 X7R capacitor uses. The [TI package and connection checks](TI.md) cover 37 codes and 1,673 pins. The [module audit](MODULE.md) links both physical sockets to the Sipeed and Gowin pin lists. The [print study](PRINT.md) checks the entire stencil. Read the pin-level exceptions and printing limits before considering an assembly process. All evidence here is calculated or read from drawings. Real parts and process tolerances remain untested.

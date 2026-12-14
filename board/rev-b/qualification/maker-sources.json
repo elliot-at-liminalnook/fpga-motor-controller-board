@@ -43,7 +43,7 @@
   "path": "docs/datasheets/hirose_df40.pdf",
   "url": "https://www.hirose.com/en/product/series/DF40",
   "revision": "DF40 series Jan 2025",
-  "pages": "4–6 specifications and packaging, 8 DF40C 60DS receptacle, 16 tape",
+  "pages": "4–6 specifications and packaging, 8 DF40C 60DS receptacle, 16 tape, 21 foil and board flatness",
   "provenance": "Manufacturer",
   "sha256": "07c0175a0133f222ef252702c53f04b91e3035957ce0c7b39d540e4941c6207a"
  },
@@ -67,7 +67,7 @@
   "path": "docs/datasheets/panasonic_erjp.pdf",
   "url": "https://industrial.panasonic.com/cdbs/www-data/pdf/RDO0000/AOA0000C331.pdf",
   "revision": "ERJ-P 2026-03-28",
-  "pages": "1–2 model, dimensions and rating, 3–6 overload and pulse curves",
+  "pages": "1–2 model and rating, 3 derating, 4 dimensions and pulse curves, 5 overload",
   "provenance": "Manufacturer",
   "sha256": "ae9046912bbabace1851da64039cd4d426063ac0a4a9827eae52ae5fa04903ec"
  },
