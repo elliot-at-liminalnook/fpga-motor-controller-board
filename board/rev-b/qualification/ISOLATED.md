@@ -2,7 +2,7 @@
 
 **Keep all six floating supplies on hold.** Each phase has a small local power supply that moves with the motor terminal voltage. Its regulator supplies both a current sensor and a separate overload detector. If the regulator shorts from input to output, its input capacitor alone stores enough charge to push the sensor above its 6.5 V absolute rating. A driver shutdown cannot interrupt this transfer.
 
-These are calculations on PCB `bffa57f7`. No fault has been applied to hardware. All voltages here use the local return. The [logic supply fault](CUTOFF.md) has a different cause and timing.
+These are calculations on PCB `741df113`. The affected circuits match PCB `bffa57f7`. No fault has been applied to hardware. All voltages here use the local return. The [logic supply fault](CUTOFF.md) has a different cause and timing.
 
 ## Trace one phase from the drawing to the fault
 
@@ -34,13 +34,40 @@ The divider calculation combines ±0.1% resistors, opposing 25 ppm/K drift and t
 
 The [load model](../fields/rail_budget.py) also changes gate charge and sensing demand between rows. The second row exceeds 150 °C using 52.3 °C/W from the reference board. The achieved efficiency, local temperature and board heat path need evidence. Neither duty is a product limit. See [both motor stages and cooling](../fields/COOLING.md).
 
+## An extra 3.3 V stage gives time to contain a fault
+
+**Retain the extra stage as a candidate only.** The idealized charge calculation increases the time available to protect U105. Startup current, regulator response to the actual pulse and protection during loss of its output still need evidence. It would add four components on each phase, 24 across the board. Only the regulator is a new ordering code.
+
+For the A-U example leave U106 and C133 on U104's output. Feed a TPS70933DBVR through a 33 Ω RC0603FR-0733RL and a 1 µF CC0603KRX7R8BB105 at its input. Leave enable open as TI specifies. Supply only the floating side of U105 from that second output with C129 and a 4.7 µF CC0805KKX7R6BB475. All five other phases have the same supply connections. Keep the 18 MHz clock. TI gives modulator characteristics through 20 MHz at 3.0–3.6 V in [SBAS734D pp8–9](https://www.ti.com/lit/ds/symlink/amc1306m05.pdf#page=8). Confirm performance at the lower supply.
+
+| Calculated condition | Result | Limit of the comparison |
+|---|---:|---|
+| 8.5 mA sensor plus 0.35 mA regulator allowance at 4.75 V | 4.452 V at the second input | Above the 4.3 V line test minimum, below the 4.8 V load test point |
+| Stacked accuracy, line and load allowances | 3.207–3.393 V output | Different test conditions. This is an estimate |
+| Output capacitors with voltage dependence, 10% low initial value, 15% temperature and 10% aging allowances | 2.722 µF minimum in this scenario | Check the 1.5–47 µF stability range and 0–0.2 Ω series resistance over life |
+| 5.25 V applied suddenly to a discharged input | 162.3 mA through the 33 Ω part | Above U104's 100 mA output rating. The high charge estimate needs at least 305 µs at the assumed current budget |
+| U104 short with 15.64 V available | Second-stage loss rises from 19.2 to 111.2 mW | 108.6 °C estimated junction at 85 °C ambient using 212.1 °C/W. Check local heat and actual fault duration |
+| Second-stage input-to-output short with U104 healthy | 4.42–5.25 V to the sensor at the stated loads | Check modulator precision and alarm behavior during transfer |
+
+[TI TPS709, SBVS186H, pp3–5, 13–15 and Addendum p4](https://www.ti.com/lit/ds/symlink/tps709.pdf) gives the pin functions, operating conditions, stability guidance and ordering code. The copy used has SHA-256 `8ac3e060d3902febc8f87c9bdd4ce8948f3d18d9d0a9ef723b343802cce67163`. Electrical table limits use −40 to 85 °C ambient.
+
+**The extra stage alone does not prove protection.** For an instantaneous rise to 15.64 V and a starting output of 3.393 V, a pessimistic direct transfer needs at least 7.15 µs to reach 5.5 V and 11.72 µs to reach 6.5 V in this model. A separate 25 V scenario reduces those times to 4.05 and 6.64 µs. The [charge calculation](sensor_filter.py) transfers all available input capacitor charge down to the starting output voltage immediately. It limits the remaining charge by the minimum series resistance and ignores the load. This assumes monotone charging without inductive boost or alternate current paths. Confirm the actual input step, parasitics, transient rejection, current limit, reference and shutdown. A dead second stage may leave U106 powered while U105 sends invalid data. The digital path must detect that loss independently.
+
 ## Reproduce the calculation
 
 Run from `board/rev-b` after the [component checks](README.md) produce the current inventory, source hashes, TI checks and bias curves.
 
 ~~~sh
-python3 -B qualification/tests_isolated.py -v
-python3 -B qualification/isolated.py
+(
+  set -e
+  source geometry_env.sh
+  export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+  python3 -B qualification/tests_isolated.py -v
+  python3 -B qualification/isolated.py
+  # For the unfitted option, put the hash-checked TI PDF in out/sheets/recheck/tps709.pdf.
+  python3 -B qualification/tests_sensor_filter.py -v
+  python3 -B qualification/sensor_filter.py
+)
 ~~~
 
-The files in `out/qualification/live` include `isolated.json` with source and result hashes, `isolated-supply.csv` for 216 voltage and heat comparisons, `sensor-charge.csv` and `sensor-short.csv`. The [TI source register](ti-sources.json) identifies the exact copies. Keep this result open until a protective circuit or supported fault response covers both the stored charge and the sustained path.
+The separate `out/qualification/sensor-option` directory contains 9 part combinations, 54 charge cases and a source manifest. The files in `out/qualification/live` include `isolated.json` with source and result hashes, `isolated-supply.csv` for 216 voltage and heat comparisons, `sensor-charge.csv` and `sensor-short.csv`. The [TI source register](ti-sources.json) identifies the exact copies. Keep this result open until a protective circuit or supported fault response covers both the stored charge and the sustained path.
