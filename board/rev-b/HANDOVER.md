@@ -1,5 +1,7 @@
 # Revision B remains on engineering hold
 
+**December 14, 04:32 UTC.** Use `bffa57f7` for the next field tests and manufacturing export. It fixes the two [command masks](qualification/PERMISSION.md). Regenerate the switching and thermal evidence after the copper change. Keep the grant-without-drive counterexample in the external support tests.
+
 **Next after the current deliverables.** The owner queued [the end-to-end motor test bench](../../ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) at 00:32 UTC. Start with the final package hashes and the two independent command and feedback pin traces. No schedule change. The scope and acceptance tests are in the roadmap. Keep the current dimensional review and exports first.
 
 **December 14 update.** Include [the complete component review](../../REV-B-PLAN.md#component-qualification-for-every-ordering-code). Owner deadline now December 14 at 19:48 UTC after one extension. The 01:48 UTC session refresh covers the extension. Reserve 15:48–19:48 UTC for final verification, exports, archive checks and documentation. Rebuild the report against the final PCB and extracted manufacturing ZIP, retaining raw per-reference and per-use evidence. Confirm the exact end time in the live instructions before continuing.

@@ -1,5 +1,7 @@
 # A broken amplifier connection now requests a shutdown
 
+**Stopping the switches can remove holding torque.** The [permission wiring test](../qualification/PERMISSION.md) on `bffa57f7` found 694 ways a single break can interrupt a command downstream of the authorization signal. Require independent evidence of support before a load transfer.
+
 **Keep the 51.1 kΩ pull-down and the six LM2901B comparators.** The earlier circuit could report a healthy branch after its current amplifier disconnected. A separate problem left little voltage margin for detecting a fault. Both affect the two motors together.
 
 The tests use the [dual H board](../kicad/RevB-H.kicad_pcb) with SHA-256 prefix `576fcf2ebf49`. The [later temperature board](TEMPERATURE.md) at `b85b2ac658ee` also passed the same current and logic checks. The component limits and package checks are in the [source register](../datasheet-log.md#a-stronger-low-signal-gives-the-shutdown-logic-more-margin). The circuit monitors the current in this board's battery branch. The system still needs independent total pack supervision.

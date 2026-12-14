@@ -1,5 +1,7 @@
 # Revision B · dual H physical design
 
+**PCB `bffa57f7` fixes 72 [single breaks that could leave an input floating](qualification/PERMISSION.md).** The two command masks now pass through their receivers before the default resistors. The grant output can still stay high after loss of drive. Keep the independent mechanical support hold.
+
 **Engineering hold.** The December 13 owner request prioritizes a complete dual-motor PCB and a local manufacturing review package. The high-power variant is first because it exercises all six switching legs, high-current conductors, independent trips, support interfaces and cooling. Reference input is [c7ab9fd](../../revb/RESULT.md). The earlier single-leg drawing in the ignored coupon directory is a different design study.
 
 Use the [plan](../../REV-B-PLAN.md#physical-board-run), [requirements](../../REQUIREMENTS.md), [audit](../../docs/rev-b/AUDIT.md) and [release gates](../../VERIFICATION.md). Measured current, temperature, stopping and isolation claims require real evidence. Do not submit files to any supplier, order, fabricate, program or energize.

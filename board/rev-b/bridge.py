@@ -110,7 +110,8 @@ def phase(b):
         off.extend([(raw,slow,hold),(hold,'BLOCK_B',l('DIS'+other))])
     quad(b,'AND','08',on)
     quad(b,'OR','32',off)
-    # Prevent a cut in either mask conductor from granting permission.
+    # Route the two inputs before this pull on each mask. See qualification/PERMISSION.md.
+    # An isolated input must keep its default. The grant signal cannot detect a cut.
     b.r('PDA','47K','ALLOW_A',G)
     b.r('PUB','47K','BLOCK_B',V)
     b.r('PDE','47K','DRIVER_EN',G)

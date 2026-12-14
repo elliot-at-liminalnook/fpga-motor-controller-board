@@ -1,5 +1,7 @@
 # Project state · December 14, 2026
 
+**PCB `bffa57f7` removes 72 unsafe [open-circuit cases](board/rev-b/qualification/PERMISSION.md).** All 804 single breaks leave defined input levels in the static model. Electrical, layout and assembly inventory checks passed. In 694 cases the controller could still authorize motion with incomplete drive. Load transfer and power-loss support remain on hold.
+
 **Active priority** — [Revision B physical design](board/rev-b/README.md) through the [manufacturing package](REV-B-PLAN.md#physical-board-run). The earlier checkpoint below describes the model and single-leg study. No physical work is authorized.
 
 **PCB `7cf915dd` moves the Ethernet jack 4 mm.** [CadQuery and the dimensional check](board/rev-b/independent/CLEARANCE.md) agree on 1,054 distances. The old position put the suggested panel through the board. The new one clears by 1.56 mm. The 1,220-solid fitted STEP reopened and five deliberate collisions were detected. The lateral fit, harness and [stencil process](board/rev-b/qualification/PRINT.md) remain open.

@@ -115,3 +115,7 @@ Reproduce failures before editing the source. Rerun the checks that depend on a 
 ### The clearance check forced one layout correction
 
 On December 14 at 04:01 UTC the [CadQuery run](board/rev-b/independent/CLEARANCE.md) confirmed a 4 mm jack move clears the proposed panel. Use PCB `7cf915dd` for updated switching, thermal, signal, qualification and archive checks. Preserve the fitted STEP as planning geometry only. The offset cutout and the [printing trial](board/rev-b/qualification/PRINT.md) still need mechanical and assembly confirmation.
+
+### The single-break test changed both command masks
+
+PCB `bffa57f7` supersedes `7cf915dd`. Use its [open-circuit regression](board/rev-b/qualification/PERMISSION.md), both local supply models and the matching copper for all remaining analyses. Repeat all six phase and both brake cases before packaging. Keep the external support hold and the grant-without-drive case for the integrated motor bench.

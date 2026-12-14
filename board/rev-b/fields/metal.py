@@ -84,8 +84,12 @@ class Cache:
                 a=self.nets[name]
                 def geom(key):
                     return s.from_wkb(z.read(f"{a['id']}/{key}.wkb"))
-                yield Metal(name,[geom(i) for i in range(6)],a['barrels'],
-                            {p:geom(p) for p in a['pads']},a['tracks'])
+                # A trial may remove a trace or alter which layers carry a
+                # via. Give each read fresh records, including the nested
+                # list of flashed layers. Never mutate the source manifest.
+                barrels=[[*b[:-1],b[-1].copy()] for b in a['barrels']]
+                yield Metal(name,[geom(i) for i in range(6)],barrels,
+                            {p:geom(p) for p in a['pads']},[v.copy() for v in a['tracks']])
 
 
 def patches(ps):

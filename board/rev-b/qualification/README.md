@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**PCB `bffa57f7` retains 145 component order codes and 1,131 component positions.** The [permission wiring](PERMISSION.md) now keeps the default resistor with an isolated input. Keep the external load support requirement.
+
 **Engineering evidence only.** The acceptance unit is a manufacturer plus its complete order code. Count distinct uses of the same part separately when the circuit changes the relevant voltage, current, timing, cooling or mounting conditions. The [owner scope](../../../REV-B-PLAN.md#component-qualification-for-every-ordering-code) includes the extracted archive. A checked circuit model or catalog match cannot authorize operation.
 
 ## The revised board clears a flat Ethernet panel
@@ -51,6 +53,7 @@ Run these commands from `board/rev-b` with freshly generated schematic, board an
   python3 -B qualification/module_audit.py
   python3 -B qualification/stencil.py
   python3 -B fields/metal.py
+  python3 -B qualification/disconnect.py
   python3 -B qualification/toll.py
   python3 -B qualification/device_audit.py
   python3 -B qualification/envelope.py
