@@ -23,7 +23,7 @@ COMMANDS=[
     'revc.formal_run witness','revc.witness','revc.probe',
     'revc.advance','revc.formal_run window','revc.pulses',
     'revc.formal_run speedmath','revc.integrated','revc.compute','revc.balance',
-    'revc.m4run','revc.m4drive','revc.aperture','revc.m4zero','revc.residual',
+    'revc.native edges','revc.m4run','revc.m4drive','revc.aperture','revc.m4zero','revc.residual',
     'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint','revc.tactile','revc.transfer',
 ]
 

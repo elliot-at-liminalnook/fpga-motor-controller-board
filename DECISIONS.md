@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C26 · engineering, December 14.** Separate speed estimation from capture validation. The [processor fixture](docs/rev-c/CAPTURE.md) reported a fault at 0.1 rad/s. Keep the five-millisecond estimator limit and high-speed timing veto. The new stage identifies slow intervals without delivering an invalid estimate.
+
 **D-C25 · engineering, December 14.** Require independent substantiation before subtracting a learned zero. [A false preload](docs/rev-c/ZERO.md) induced 98.224 mA on a zero request with no diagnostic. A shorted winding can carry current under slow movement long after the expected settling time. Leave the physical method open.
 
 **D-C24 · engineering, December 14.** Keep one local motor processor as a challenger. The [executed calculation](docs/rev-c/PROCESSOR.md) met the ideal stationary means on P, arm and H. A poorly timed window reversed a small request. [Seven simultaneous groups](docs/rev-c/SAMPLING.md) cover more switching phases than six, and cost less time than fourteen. Full trigger, wiring and processor deadlines are open.

@@ -173,3 +173,5 @@ Run `python3 -B -m revc.balance` for the [signed meter experiment](../docs/rev-c
 Run `python3 -B -m revc.m4run`, `python3 -B -m revc.m4drive` and `python3 -B -m revc.aperture` in sequence. See [processor and verified tool inputs](../docs/rev-c/PROCESSOR.md) and [the sample clock study](../docs/rev-c/SAMPLING.md). The emulator needs the locally cached signed packages. Only `python3 -B -m revc.arm_tools --prepare` fetches them when missing. The normal check works offline.
 
 Then run `python3 -B -m revc.m4zero` and `python3 -B -m revc.residual` for [calibration and passive winding decay](../docs/rev-c/ZERO.md). Reproducing the hidden current exercises a known failure.
+
+Run `python3 -B -m revc.native edges` for [encoder timestamps](../docs/rev-c/CAPTURE.md), including counter rollover, exact timing boundaries and invalid readings.

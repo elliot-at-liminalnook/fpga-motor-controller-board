@@ -50,6 +50,8 @@ Keep the [Arm comparison](../docs/rev-c/PROCESSOR.md) separate from the FPGA. Se
 
 Recheck [zero current](../docs/rev-c/ZERO.md) before any proposed learning or restart. The fixture's permission flags have no hardware evidence. Test thermal drift and mechanical creep separately. A balanced hidden preload passed all five channels.
 
+Use the [captured edge history](../docs/rev-c/CAPTURE.md) for low-speed comparisons. Preserve the former raw-period failure, fast missing-edge detection and missed slow freezes. Verify real peripheral capacity before crediting the timestamp buffer.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

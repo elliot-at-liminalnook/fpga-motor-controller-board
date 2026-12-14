@@ -1,0 +1,24 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "bad_examples": 13,
+    "checks": 53785,
+    "regular_streams": 108,
+    "slow": 3342,
+    "snapshots": 17259,
+    "usable": 624
+  },
+  "sources": {
+    "revc/m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+    "revc/m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+    "revc/test/edges.cpp": "c4abccc6eb3872b0f95368199aac8621b01cd0234aa77acc3e7d0aa39d69f0a2"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

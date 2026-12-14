@@ -8,6 +8,7 @@ from . import circuit,analog
 CXX=('g++','-O2','-std=c++17','-Wall','-Wextra','-Werror')
 PERMIT=('plant/permission.hpp','plant/permission.inc')
 SUITES={'flux': ('test/flux.cpp','plant/flux.hpp','plant/charge.hpp'),
+        'edges': ('test/edges.cpp','m4/step.c','m4/edges.h'),
         'transfer': ('test/transfer.cpp','plant/transfer.hpp','plant/servo.hpp'),
         'servo': ('test/servo.cpp','plant/servo.hpp','plant/link.hpp'),
         'loadcell': ('test/loadcell.cpp','plant/loadcell.hpp'),

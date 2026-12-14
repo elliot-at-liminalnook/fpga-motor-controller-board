@@ -52,6 +52,8 @@ The [Arm calculation](docs/rev-c/PROCESSOR.md) ran in a moving electrical simula
 
 The [calibration study](docs/rev-c/ZERO.md) reproduced 98.224 mA of unwanted current after a false zero. In 42 passive decay cases the settling time depended on winding, circuit state and motion. Physical qualification remains open.
 
+The [encoder acquisition study](docs/rev-c/CAPTURE.md) reproduced a false stop during gentle motion. The native replacement accepted 108 test sequences and rejected 13 damaged ones. Hardware delivery, independent observation and support remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
