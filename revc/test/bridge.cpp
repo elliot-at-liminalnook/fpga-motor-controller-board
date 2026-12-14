@@ -20,7 +20,10 @@ struct Trial {
     }
     double delay(unsigned raw,unsigned expected,bool a=true,bool b=false,bool w=true) {
         for(int j=0;j<5000/dt;j++)
-            if (apply(raw,a,b,w)==expected) return j*dt;
+            if (apply(raw,a,b,w)==expected) {
+                CHECK(bridge.moves.count==1);
+                return j*dt+bridge.moves.edges[0].at;
+            }
         std::exit(7);
     }
 };
@@ -29,9 +32,9 @@ double gate_on(int n) {
     double on=t.delay(8,8);
     double rc=-1000*std::log(1.-t.bridge.opt.rise);
     double a=rc+t.bridge.opt.driver_ns+sites[0][1].on[1];
-    CHECK(std::abs(on-a)<1.6*t.dt);
+    CHECK(std::abs(on-a)<1.e-7);
     double off=t.delay(0,0);
-    CHECK(std::abs(off-t.bridge.opt.driver_ns-sites[0][1].off[1])<t.dt);
+    CHECK(std::abs(off-t.bridge.opt.driver_ns-sites[0][1].off[1])<1.e-7);
     return on;
 }
 int main(){
@@ -65,7 +68,7 @@ int main(){
     sensor.bridge.opt.corner=2;
     CHECK(sensor.bridge.read(sensor.phase,sensor.mv,sensor.dt)==3);
     double a=gate_on(1),b=gate_on(2),c=gate_on(4),d=gate_on(32);
-    CHECK(std::abs(d-a)<30);
+    CHECK(std::abs(d-a)<1.e-7);
     std::printf("{\"turn_on_ns\":[%.7g,%.7g,%.7g,%.7g],\"independent_inhibits\":%u,"
                 "\"rejected_short_pulses\":12,\"comparator_ns\":%.7g,"
                 "\"earliest_trips_at_60_A\":true,\"nominal_trips_at_60_A\":false}\n",

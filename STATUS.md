@@ -4,7 +4,7 @@
 
 **[Revision C](REV-C-PLAN.md) started December 14 at 17:27 UTC.** Use the next 24 hours for competing architectures and a shared FPGA, circuit and motor simulator. Preserve the held designs. No new PCB or manufacturing target.
 
-The [C test platform](revc/README.md) exercised both sets of PWM outputs from real control logic after a modeled stop test and fresh commands. Read the [coverage](docs/rev-c/INTEGRATION.md), [wiring](docs/rev-c/BOUNDARY.md) and [brake monitoring limits](docs/rev-c/PERMISSION.md). This is software evidence. No design has been selected.
+The [C test platform](revc/README.md) now drives two simulated motors with the archived control logic. [Motion and fault tests](docs/rev-c/CLOSED.md) exposed undetected reversed motor leads, coherent frozen positions and excessive current delay. [Live motulator feedback](docs/rev-c/PARTNER.md) reproduced the moving load response. Read the [coverage](docs/rev-c/INTEGRATION.md), [wiring](docs/rev-c/BOUNDARY.md) and [brake monitoring limits](docs/rev-c/PERMISSION.md). This is software evidence. No design has been selected.
 
 ## December 14 findings and earlier build notes
 

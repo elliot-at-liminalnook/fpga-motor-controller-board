@@ -1,0 +1,200 @@
+{
+  "actual_change_rad_s": -0.039848737,
+  "case": {
+    "alter_us": 6000,
+    "event": "reverse",
+    "periods": 200
+  },
+  "checks": [
+    [
+      {
+        "numpy": "2.5.5",
+        "python": "3.14.10",
+        "scipy": "1.18.1",
+        "tqdm": "4.70.1"
+      },
+      10000
+    ],
+    [
+      {
+        "numpy": "2.5.5",
+        "python": "3.14.10",
+        "scipy": "1.18.1",
+        "tqdm": "4.70.1"
+      },
+      20000
+    ],
+    [
+      {
+        "numpy": "2.5.5",
+        "python": "3.14.10",
+        "scipy": "1.18.1",
+        "tqdm": "4.70.1"
+      },
+      40000
+    ],
+    [
+      {
+        "numpy": "2.5.5",
+        "python": "3.14.10",
+        "scipy": "1.18.1",
+        "tqdm": "4.70.1"
+      },
+      10000
+    ]
+  ],
+  "models": [
+    {
+      "flags": [
+        "-Wno-WIDTH",
+        "-CFLAGS",
+        "-DCOUPLED -DEXCHANGE_TICKS=36"
+      ],
+      "sources": {
+        "fpga/dual/rtl/foc_core2.v": "0878856a3a7a5978f3d3eaa191f725d30bb6b4044735948c57faee1969d53e6f",
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revb/rtl/pair.sv": "cbb35c3b4bd2013eb8beef36d0294ca79ab7e3844b5afacd99508c3e728851d5",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/coupled.hpp": "277dbb2ed172008ee8234f5486d41a6fdae9402e25a41455874d5f4738d39b5d",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "21b63a1c22d296390b6b496698f2350e732960856ace11033f6f1f93cacba0b9",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/plant/trial.hpp": "7ab5ff5f09d2eb79dc5a6030f76483e3f802c9bc73d128fdfbae9dd9447aa87d",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/machine.sv": "5625cde2e47dc5e03e9451bda0b6688f152a553c9df835e5bfedcb4f6da88da5",
+        "revc/rtl/node.sv": "b464245e0c1ee58b6c57e55630afd3a88b9d912810a85d38f09d6e2df4141c2c",
+        "revc/rtl/serial.sv": "13ab7e9d753c720e7952d602fe2d7fd151b8744ce21235b9751dde87ed20fd91",
+        "revc/tools/coupler.py": "31b45d228730f465e13f7f79e00af88021b687970e24b2610b73cd5112df0fdf",
+        "revc/tools/trial.cpp": "de06fe12bf722f1490a9780afe7c85a3b4d0dd7c5500d311dd5703df48189889"
+      },
+      "versions": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "flags": [
+        "-Wno-WIDTH",
+        "-CFLAGS",
+        "-DCOUPLED -DEXCHANGE_TICKS=18"
+      ],
+      "sources": {
+        "fpga/dual/rtl/foc_core2.v": "0878856a3a7a5978f3d3eaa191f725d30bb6b4044735948c57faee1969d53e6f",
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revb/rtl/pair.sv": "cbb35c3b4bd2013eb8beef36d0294ca79ab7e3844b5afacd99508c3e728851d5",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/coupled.hpp": "277dbb2ed172008ee8234f5486d41a6fdae9402e25a41455874d5f4738d39b5d",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "21b63a1c22d296390b6b496698f2350e732960856ace11033f6f1f93cacba0b9",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/plant/trial.hpp": "7ab5ff5f09d2eb79dc5a6030f76483e3f802c9bc73d128fdfbae9dd9447aa87d",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/machine.sv": "5625cde2e47dc5e03e9451bda0b6688f152a553c9df835e5bfedcb4f6da88da5",
+        "revc/rtl/node.sv": "b464245e0c1ee58b6c57e55630afd3a88b9d912810a85d38f09d6e2df4141c2c",
+        "revc/rtl/serial.sv": "13ab7e9d753c720e7952d602fe2d7fd151b8744ce21235b9751dde87ed20fd91",
+        "revc/tools/coupler.py": "31b45d228730f465e13f7f79e00af88021b687970e24b2610b73cd5112df0fdf",
+        "revc/tools/trial.cpp": "de06fe12bf722f1490a9780afe7c85a3b4d0dd7c5500d311dd5703df48189889"
+      },
+      "versions": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "flags": [
+        "-Wno-WIDTH",
+        "-CFLAGS",
+        "-DCOUPLED -DEXCHANGE_TICKS=9"
+      ],
+      "sources": {
+        "fpga/dual/rtl/foc_core2.v": "0878856a3a7a5978f3d3eaa191f725d30bb6b4044735948c57faee1969d53e6f",
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revb/rtl/pair.sv": "cbb35c3b4bd2013eb8beef36d0294ca79ab7e3844b5afacd99508c3e728851d5",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/coupled.hpp": "277dbb2ed172008ee8234f5486d41a6fdae9402e25a41455874d5f4738d39b5d",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "21b63a1c22d296390b6b496698f2350e732960856ace11033f6f1f93cacba0b9",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/plant/trial.hpp": "7ab5ff5f09d2eb79dc5a6030f76483e3f802c9bc73d128fdfbae9dd9447aa87d",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/machine.sv": "5625cde2e47dc5e03e9451bda0b6688f152a553c9df835e5bfedcb4f6da88da5",
+        "revc/rtl/node.sv": "b464245e0c1ee58b6c57e55630afd3a88b9d912810a85d38f09d6e2df4141c2c",
+        "revc/rtl/serial.sv": "13ab7e9d753c720e7952d602fe2d7fd151b8744ce21235b9751dde87ed20fd91",
+        "revc/tools/coupler.py": "31b45d228730f465e13f7f79e00af88021b687970e24b2610b73cd5112df0fdf",
+        "revc/tools/trial.cpp": "de06fe12bf722f1490a9780afe7c85a3b4d0dd7c5500d311dd5703df48189889"
+      },
+      "versions": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    }
+  ],
+  "predicted_change_rad_s": -0.04,
+  "provenance": {
+    "dependencies": [
+      {
+        "name": "python-tqdm",
+        "sha256": "92c4b146a00e268855373e9c93e974d162ae5b580d37a3a138f36ca8d8ae581b",
+        "signer": "262A58EC6C51F7EA395B2E2DFDC3040B92ACA748",
+        "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/python-tqdm-4.70.1-1-any.pkg.tar.zst",
+        "version": "4.70.1-1"
+      }
+    ],
+    "isolation": "156f4d7eca88ff9720f6f020e82e19ea3ba527e004699951bcc1501edb8ae692",
+    "motulator": {
+      "authors": "Aalto Electric Drives",
+      "commit": "9bd7eb1cb258334ce7fd6c4976a884aa613288a6",
+      "git_tree": "f195b016f13acede74d1eed87e5ca7c586ff156d",
+      "github_verification": "valid",
+      "license": "MIT",
+      "notices": {
+        "LICENSE": "58c19672e810156320c4a022542006fb35cd8ecedb27b6d5a3698fb6882a162f"
+      },
+      "sha256": "2abb55f4df90d24d66728b8949cc60d26dd52bd27359325cd6adeeb17288be10",
+      "url": "https://github.com/Aalto-Electric-Drives/motulator",
+      "version": "v0.9.0"
+    },
+    "worker": "31b45d228730f465e13f7f79e00af88021b687970e24b2610b73cd5112df0fdf"
+  },
+  "runner": "13390900283126c2e22e660b6376aa6bc6aba3b18b00361880a7299c635f5dad",
+  "source": "a404393fbbc2c2ceab452f7f5893512c8c782c11f2bb7a492a459bb56f9f7f97"
+}

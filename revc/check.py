@@ -12,6 +12,7 @@ COMMANDS=[
     'unittest discover -s revc/test',
     'revc.build acquisition','revc.native permission','revc.model',
     'revc.native motor','revc.native charge','revc.native bridge',
+    'revc.baseline','revc.partner_check',
 ]
 
 

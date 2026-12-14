@@ -174,53 +174,53 @@ struct Motor {
         for(int k=0;k<3;k++) emf[k]=bemf*q[k];
         if (p.pole_C>0.) midpoint=charge_step(gates,volts,dt);
         else {
-        Leg l[3];
-        double center=0.;
-        for(int k=0;k<3;k++) {
-            bool hi=gates&(8<<k);
-            bool off=!hi && !(gates&(1<<k));
-            all=all&&!off;
-            double r=path_R+(off?p.diode_R:p.switch_R);
-            double rail=hi?volts:0;
-            l[k]={(react-r*.5)*i[k]-emf[k],react+r*.5,
-                  off?-p.diode_V:rail,off?volts+p.diode_V:rail,off};
-            center+=(l[k].d+rail);
-        }
-        center=all ? center/3. : star(l);
-        dc_A=0;
-        double residual=0.;
-        for(int k=0;k<3;k++) {
-            double old=i[k];
-            const Leg& b=l[k];
-            double next=b.out(center);
-            if (std::abs(next)<1e-13) next=0;
-            bool floating=b.off && next==0;
-            double im=midpoint[k]=.5*(next+old);
-            i[k]=next;
-            residual+=next;
-            double i2dt=im*im*dt;
-            double u=emf[k]+p.R*im+react*(next-old);
-            winding_v[k]=u;
-            terminal[k]=center+u+(p.shunt_R+p.wire_R)*im;
-            if (floating) {
-                // Last fractional step to zero. Record the entire ambiguous
-                // source work independently instead of counting it as heat.
-                ++floating_steps;
-                e.floating-=terminal[k]*im*dt;
-            } else if (b.off) {
-                if (next<0) dc_A+=im;
-                e.diode+=p.diode_R*i2dt+p.diode_V*std::abs(im)*dt;
-            } else {
-                if (gates&(8<<k)) dc_A+=im;
-                e.bridge+=p.switch_R*i2dt;
+            Leg l[3];
+            double center=0.;
+            for(int k=0;k<3;k++) {
+                bool hi=gates&(8<<k);
+                bool off=!hi && !(gates&(1<<k));
+                all=all&&!off;
+                double r=path_R+(off?p.diode_R:p.switch_R);
+                double rail=hi?volts:0;
+                l[k]={(react-r*.5)*i[k]-emf[k],react+r*.5,
+                      off?-p.diode_V:rail,off?volts+p.diode_V:rail,off};
+                center+=(l[k].d+rail);
             }
-            e.winding+=p.R*i2dt;
-            e.shunt+=p.shunt_R*i2dt;
-            e.wire+=p.wire_R*i2dt;
-        }
-        kcl=std::max(kcl,std::abs(residual));
-        if (std::abs(residual)>1e-7 || !std::isfinite(dc_A))
-            throw std::logic_error("star current does not balance");
+            center=all ? center/3. : star(l);
+            dc_A=0;
+            double residual=0.;
+            for(int k=0;k<3;k++) {
+                double old=i[k];
+                const Leg& b=l[k];
+                double next=b.out(center);
+                if (std::abs(next)<1e-13) next=0;
+                bool floating=b.off && next==0;
+                double im=midpoint[k]=.5*(next+old);
+                i[k]=next;
+                residual+=next;
+                double i2dt=im*im*dt;
+                double u=emf[k]+p.R*im+react*(next-old);
+                winding_v[k]=u;
+                terminal[k]=center+u+(p.shunt_R+p.wire_R)*im;
+                if (floating) {
+                    // Last fractional step to zero. Record the entire ambiguous
+                    // source work independently instead of counting it as heat.
+                    ++floating_steps;
+                    e.floating-=terminal[k]*im*dt;
+                } else if (b.off) {
+                    if (next<0) dc_A+=im;
+                    e.diode+=p.diode_R*i2dt+p.diode_V*std::abs(im)*dt;
+                } else {
+                    if (gates&(8<<k)) dc_A+=im;
+                    e.bridge+=p.switch_R*i2dt;
+                }
+                e.winding+=p.R*i2dt;
+                e.shunt+=p.shunt_R*i2dt;
+                e.wire+=p.wire_R*i2dt;
+            }
+            kcl=std::max(kcl,std::abs(residual));
+            if (std::abs(residual)>1e-7 || !std::isfinite(dc_A))
+                throw std::logic_error("star current does not balance");
         }
         e.dc+=volts*dc_A*dt;
         id=(2./3.)*dot(midpoint,d); iq=(2./3.)*dot(midpoint,q);

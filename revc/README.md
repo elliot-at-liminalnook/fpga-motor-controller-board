@@ -45,3 +45,11 @@ python3 -B -m revc.native bridge
 ~~~
 
 The archived timing, gain and protection tables supply assumptions. `python3 -B -m revc.analog --record` refreshes the [reduction](evidence/analog.json) and [lookup table](plant/sites.hpp). Use `--record` on individual native checks only after reviewing changed behavior.
+
+## Reproduce motion and missed faults
+
+- `python3 -B -m revc.trials` runs a 20 ms moving pair and prints the local raw trace directory.
+- `python3 -B -m revc.baseline` runs the [motion and precision regressions](../docs/rev-c/CLOSED.md). Check [the event table](evidence/events.csv) and [small-current table](evidence/small.csv). An escaped case remains open.
+- `python3 -B -m revc.partner_check` checks [live motulator feedback](../docs/rev-c/PARTNER.md) on both channels. It uses the previously vetted, pinned upstream checkout and package cache. `python3 -B -m revc.coupled` runs one 10 ms trial. No upstream source or tool needs to change.
+
+Each full regression reruns the simulation. Use `--record` after reviewing changes to an expected report. Keep the [handover](HANDOVER.md) current when changing the comparison.
