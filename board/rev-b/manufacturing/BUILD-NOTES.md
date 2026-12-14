@@ -1,0 +1,39 @@
+# @HOLD@
+
+**Keep this controller on hold.** This package describes the dual high-power design at board SHA-256 `@BOARD@`. The design has no verified continuous current, boost duration, switching limit or unpowered load-holding capability. No fabrication, purchases, external distribution, assembly, programming or powered work.
+
+## Check the stack and exposed copper before any release
+
+The board measures 294 × 242 mm. Coordinates start at its upper left when viewed from the component side. The profile is rectangular. Six 35 µm copper layers alternate with 0.10 / 0.40 / 0.39 / 0.40 / 0.10 mm of FR-4 laminate. This adds to 1.60 mm before coatings. The project models electroless nickel and immersion gold finish. Thickness, plating, etch tolerance, dielectric properties, surface finish, panelization and flatness need process confirmation.
+
+| Item | Drawing input or assumption | Still open |
+|---|---|---|
+| Lines and spacing | Minimum 0.15 mm each, copper to board edge 0.50 mm | Check final copper after etch |
+| Plated vias | 0.45 mm minimum diameter, 0.20 mm minimum hole, 0.125 mm minimum annular width | Confirm drill tolerance, registration and finished wall thickness. The current model uses 25 µm walls |
+| Hole clearance | 0.25 mm to copper and 0.35 mm between holes in the rule set | Check the finished process and exceptions against the job |
+| Solder mask | 0.025 mm global expansion, 0.075 mm minimum web, local exceptions and tented vias on both sides | Retain actual apertures. Confirm registration and solder loss near vias |
+| Ethernet pairs | 100 Ω differential design target | Check actual dielectric and conductor cross section, launches and reference gaps |
+| Single-ended clock | 50 Ω design target | Compare transitions, source termination and coupling to sensor lines |
+
+The layer order runs from F.Cu through In1.Cu, In2.Cu, In3.Cu and In4.Cu to B.Cu. Check `verification/stack-mm.csv`, the job file and all six copper images together. Mask, paste and legends are separate. Some back layers may contain no features. Keep empty layers identifiable. Drill maps and the mechanical drawing supplement the plated and unplated machine files. Do not mirror the submitted data or apply a second origin shift.
+
+## Match parts to the front assembly
+
+- The component bill lists 145 full order codes across 1,131 locations. **Fit 1,130 and omit R2304.** R2304 is an optional 120 Ω CAN termination. It has pads but no paste. The 14 wire connections, 12 test lands and 20 mechanical holes require no component order. External items including the field-programmable gate array module, external resistors, safety system, cables, mounting hardware and cooling hardware are separate.
+- The two KiCad placement files include 1,131 and 1,130 component positions. Use `RevB-H-fitted.csv` for the intended population and `RevB-H-all.csv` for review. These include the Ethernet jack, which has through-hole contacts. Its assembly process differs from the surface parts. The placement origin can differ from the body centre.
+- In the drawing index and `placement.csv`, X increases right and Y down. KiCad position exports use negative Y below the origin. Rotations are KiCad angles viewed from the top. Confirm the translation from each tape pocket and nozzle rotation to actual pin 1. Do not treat the assembly drawing as a stencil.
+- Check U2401 corner placement, U2402 ground construction and both J2501/J2502 socket orientations against the exact packages. A 100 µm uniform stencil has almost no modeled margin at the four U2401 corner openings. The large thermal contacts also need a solder volume and voiding study. No stencil process has been approved.
+- Use `gate-inspection.csv` for the 36 turn-on, turn-off and gate-capacitor sites. An incorrect 3.3 nF gate capacitor or open turn-off path can damage a transistor. Check feeder identity, solder and value separately. Check all 16 transistor drain contacts, shunt sense connections, bulk capacitor polarity, diode markings, exposed pads and intentionally unused pins.
+- Maintain an insulated thermal path under both motor stages. The rear copper can carry battery voltage. Use the two contact envelopes in the mechanical drawing for clearance review only. Solder mask is insufficient as the sole insulator. Keep the chassis contact within 6 mm diameter at each of 16 mounting locations. Reserve H1 through H4 for nonconductive module registration. Check jack projection, mating cables, lead cutback and wire strain relief with the actual enclosure.
+
+## Protection still requires independent evidence
+
+- A fault through the 3.3 V regulator can overvoltage the controller module. A logic stop cannot protect an overstressed supply. Verify independent isolation and real fault energy.
+- Gate switching, fault detection, power changes, braking and cooling use models. Verify the alarm path with the real supply, wiring, actual motors and component tolerances before specifying operating limits. The bulk capacitor ripple and damping resistor pulse limits are open.
+- A hanging joint needs support independent of electrical drive. The two channels share power, stop and control hardware. Loss of supply or permission can remove both torques. Preserve the startup test, deliberate restart, fuse, precharge, energy absorption, supervision and fault isolation requirements.
+- The FPGA contact table describes proposed wiring. It is not a boot image or an authorization to load the module. The companion report distinguishes tested logic from the outstanding integrated board, circuit and motor simulation.
+- Keep the separate archive readback and component reports with this file. They include known differences, assumptions and missing checks. A clean geometry comparison alone cannot close the engineering hold.
+
+## Source and attribution
+
+KiCad 10 opens the local project and custom libraries in `source/`. Standard footprints are embedded on the board. Library editing also requires KiCad's standard footprint libraries. KiCad library contributors provide [the official library data under CC BY-SA 4.0 with an exception for electronic designs](https://www.kicad.org/libraries/license/). Preserve the project license. The companion evidence identifies the external tools, authors, versions, licenses and changes. This local archive contains no solver binaries or manufacturer data sheets.

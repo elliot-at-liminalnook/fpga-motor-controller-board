@@ -1,5 +1,7 @@
 # Revision B remains on engineering hold
 
+**December 14, 06:22 UTC.** The first [complete manufacturing ZIP](manufacturing/README.md) for `bffa57f7` matched every electrical reference, pad, part and placement after extraction. Rehearsal digest starts `bc01f0802262`. Rebuild in the reserved window. Repeat the independent ZIP comparison and the final component report against the same bytes. Retain the [gate omission fault](qualification/SWITCHING.md) and [sensor coupling flags](independent/SI.md). No engineering release.
+
 **December 14, 05:47 UTC.** [The control comparison](independent/MOTOR.md) reproduces slow response with extra delay. Retain both timing failures. The [support tests and proof](independent/MUTATION.md) account for all 255 injected changes. All 13 secondary adapters have now run on B designs. Their results expire on input changes. Rebuild and check the current report before packaging.
 
 **December 14, 05:26 UTC.** Review [the Ethernet and socket alignment sensitivity](qualification/ALIGNMENT.md) during assembly planning. Keep TI's exact example as the reference. The outward pad proposal remains a numerical comparison only. Include the shorted regulator, independent mechanical support and unresolved assembly holds in the readback report.

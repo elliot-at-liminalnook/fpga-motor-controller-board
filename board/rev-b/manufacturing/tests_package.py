@@ -1,0 +1,88 @@
+"""Failure injection for final assembly files. Requires current local qualification."""
+from collections import Counter
+from copy import deepcopy
+import csv
+from pathlib import Path
+import shutil
+import tempfile
+import unittest
+from unittest.mock import patch
+
+import package as p
+from package import cam,drawings,inv
+
+
+class Printed(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.board=p.read(p.LIVE/'board.json')
+        cls.geom=p.checked_inputs(cam.sha(cam.BOARD))
+        cls.rows=p.layout(cls.board,cls.geom)
+
+    def setUp(self):
+        t=tempfile.TemporaryDirectory()
+        self.addCleanup(t.cleanup)
+        self.root=Path(t.name)
+
+    def test_wrong_outline_and_copper(self):
+        src=p.inv.SRC
+        pcb=self.root/cam.BOARD.name
+        shutil.copyfile(src/'RevB-H.kicad_pro',self.root/'RevB-H.kicad_pro')
+        self.assertEqual(len(p.stack(src)),11)
+        text=cam.BOARD.read_text()
+        for old,new in [('(end 294 242)','(end 294 243)'),('(thickness 0.035)','(thickness 0.018)'),
+                        ('(pad_to_mask_clearance 0.025)','(pad_to_mask_clearance 0.005)')]:
+            self.assertIn(old,text)
+            pcb.write_text(text.replace(old,new,1))
+            with self.assertRaises(ValueError):
+                p.stack(self.root)
+
+    def test_all_codes_and_variants(self):
+        groups,n=p.order(p.ELECTRICAL)
+        self.assertEqual(n,145)
+        self.assertEqual(sum(int(r['Quantity']) for r in groups['lands-only.csv']),26)
+        self.assertEqual(sum(int(r['Quantity']) for r in groups['component-bom.csv']),1131)
+        lines=inv.rows(p.ELECTRICAL/'parts.csv')
+        for change in [dict(Fit='Fit'),dict(Quantity='3'),dict(Manufacturer='')]:
+            bad=[dict(r,**change) if 'R2304' in r['References'].split() else r for r in lines]
+            inv.table(self.root/'parts.csv',bad)
+            with self.assertRaises(ValueError):
+                p.order(self.root)
+
+    def test_orientation_and_identity(self):
+        self.assertEqual(Counter(x['action'] for x in self.rows),
+                         dict(fit=1130,omit=1,wire=14,test=12,mount=20))
+        t=next(v for v in self.rows if v['ref']=='R2304')
+        self.assertEqual((t['zone'],t['page'],t['action']),('D3',13,'omit'))
+        for change in [dict(side='bottom'),dict(dnp=True),dict(mpn='other'),dict(pads=[]),dict(x=-.001)]:
+            with self.assertRaises(ValueError):
+                drawings.make_index(dict(self.board,C101=dict(self.board['C101'],**change)),self.geom)
+        wrong=deepcopy(self.board['H1'])
+        wrong['pads'][0]['drill']=[1.9,1.9]
+        with self.assertRaisesRegex(ValueError,'mounting geometry'):
+            p.layout(dict(self.board,H1=wrong),self.geom)
+
+    def test_mislabelled_drawing(self):
+        pth=self.root/'index.csv'
+        drawings.site_table(pth,self.rows)
+        p.check_csv(pth,self.rows)
+        for patchfield in [dict(page=14),dict(pin1_net='other'),dict(degrees=3.5),dict(x_mm=0.)]:
+            rows=[dict(x,**patchfield) if x['ref']=='C101' else x for x in self.rows]
+            drawings.site_table(pth,rows)
+            with self.assertRaisesRegex(ValueError,'index.csv'):
+                p.check_csv(pth,self.rows)
+
+    def test_pdf_requires_labels(self):
+        drawings.build(self.root,self.board,self.geom,cam.sha(cam.BOARD))
+        image=self.root/'assembly.pdf'
+        self.assertEqual(p.count_pdf(image,17),17)
+        with self.assertRaisesRegex(ValueError,'sheet count'):
+            p.count_pdf(image,16)
+        (self.root/'drawings').mkdir()
+        with patch.object(p,'count_pdf'),patch.object(p.subprocess,'check_output',return_value=b'\x0c'*17):
+            with self.assertRaisesRegex(ValueError,'Missing assembly'):
+                p.pages(self.root,self.rows)
+
+
+if __name__=='__main__':
+    unittest.main()
