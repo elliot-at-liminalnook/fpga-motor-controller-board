@@ -66,3 +66,9 @@ Run `python3 -B -m revc.commercial` to check the [published-data comparison](../
 ## Check individual switch temperatures
 
 Run `python3 -B -m revc.junction` for the [transistor and active limit comparison](../docs/rev-c/JUNCTION.md). The [thermal solver](thermal.py) uses NumPy and SciPy. The [result record](evidence/junction.json) identifies exact versions. Run `python3 -B -m unittest revc.test.test_thermal` to check heat balance, one- and two-node analytical solutions, switch losses and derating. The [pinned reference](reference/mjbots/README.md) describes the separate numerical extraction.
+
+## Compare wiring and use a shared power budget
+
+- `python3 -B -m revc.harness` checks the [wiring study](../docs/rev-c/WIRING.md), individual routes, out-of-range cases and signed power flow.
+- `python3 -B -m revc.dispatch` checks [static and adaptive power allocation](../docs/rev-c/ALLOCATION.md). This is an offline planner with no permission to energize anything.
+- `python3 -B -m unittest revc.test.test_feed revc.test.test_dispatch` checks analytic voltage drop, missing capacity, supply collapse, current signs, shared loads and command priorities.

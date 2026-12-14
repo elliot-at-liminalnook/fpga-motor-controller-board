@@ -1,0 +1,45 @@
+study,layout,axes,gear,cells,mix,length_m,h,reason
+job mix,central,24,8,8,heavy,1.35,8.0,No screened wire size at 313.66058597241397 A
+job mix,regional_star,24,8,8,heavy,1.35,8.0,No screened wire size at 308.6875243568966 A
+job mix,regional_bus,24,8,8,heavy,1.35,8.0,No screened wire size at 308.6875243568966 A
+job mix,local_star,24,8,8,heavy,1.35,8.0,No screened wire size at 307.2248591758621 A
+job mix,local_bus,24,8,8,heavy,1.35,8.0,No screened wire size at 307.22485917586204 A
+voltage,central,48,8,6,thirds,1.35,8.0,No screened wire size at 322.04484727908056 A
+voltage,regional_star,48,8,6,thirds,1.35,8.0,No screened wire size at 313.5234693452874 A
+voltage,regional_bus,48,8,6,thirds,1.35,8.0,No screened wire size at 313.52346934528737 A
+voltage,local_star,48,8,6,thirds,1.35,8.0,No screened wire size at 311.0171817177012 A
+voltage,local_bus,48,8,6,thirds,1.35,8.0,No screened wire size at 311.01718171770113 A
+same frequency,central,48,8,6,thirds,1.35,8.0,No screened wire size at 324.65657141701143 A
+same frequency,regional_star,48,8,6,thirds,1.35,8.0,No screened wire size at 316.13519348321836 A
+same frequency,regional_bus,48,8,6,thirds,1.35,8.0,No screened wire size at 316.1351934832185 A
+same frequency,local_star,48,8,6,thirds,1.35,8.0,No screened wire size at 313.62890585563224 A
+same frequency,local_bus,48,8,6,thirds,1.35,8.0,No screened wire size at 313.6289058556322 A
+air,central,48,8,8,thirds,1.35,4.0,No screened wire size at 238.48145414436783 A
+air,regional_star,48,8,8,thirds,1.35,4.0,No screened wire size at 234.91136856988516 A
+air,regional_bus,48,8,8,thirds,1.35,4.0,No screened wire size at 234.911368569885 A
+air,local_star,48,8,8,thirds,1.35,4.0,No screened wire size at 233.86134340091965 A
+air,local_bus,48,8,8,thirds,1.35,4.0,No screened wire size at 233.86134340091957 A
+job mix,central,48,8,8,half,1.35,8.0,No screened wire size at 318.45693098206925 A
+job mix,regional_star,48,8,8,half,1.35,8.0,No screened wire size at 313.22242096172425 A
+job mix,regional_bus,48,8,8,half,1.35,8.0,No screened wire size at 313.22242096172414 A
+job mix,local_star,48,8,8,half,1.35,8.0,No screened wire size at 311.68285919103465 A
+job mix,local_bus,48,8,8,half,1.35,8.0,No screened wire size at 311.6828591910344 A
+job mix,central,48,8,8,heavy,1.35,8.0,No screened wire size at 627.321171944828 A
+job mix,regional_star,48,8,8,heavy,1.35,8.0,No screened wire size at 617.3750487137931 A
+job mix,regional_bus,48,8,8,heavy,1.35,8.0,No screened wire size at 617.3750487137931 A
+job mix,local_star,48,8,8,heavy,1.35,8.0,No screened wire size at 614.4497183517237 A
+job mix,local_bus,48,8,8,heavy,1.35,8.0,No screened wire size at 614.4497183517242 A
+ripple screen,central,48,8,8,thirds,1.35,8.0,No screened wire size at 304.85004371071005 A
+ripple screen,regional_star,48,8,8,thirds,1.35,8.0,No screened wire size at 310.62228334513003 A
+ripple screen,regional_bus,48,8,8,thirds,1.35,8.0,No screened wire size at 310.62228334513003 A
+ripple screen,local_star,48,8,8,thirds,1.35,8.0,No screened wire size at 308.1489731863279 A
+ripple screen,local_bus,48,8,8,thirds,1.35,8.0,No screened wire size at 308.1489731863279 A
+air,central,48,12,8,thirds,1.35,4.0,No screened wire size at 214.92426830917205 A
+air,regional_star,48,12,8,thirds,1.35,4.0,No screened wire size at 221.78290276200843 A
+air,local_star,48,12,8,thirds,1.35,4.0,No screened wire size at 220.8118465587417 A
+air,local_bus,48,12,8,thirds,1.35,4.0,No screened wire size at 220.81184655874173 A
+job mix,central,48,12,8,heavy,1.35,8.0,No screened wire size at 556.2762640551725 A
+job mix,regional_star,48,12,8,heavy,1.35,8.0,No screened wire size at 545.5705712689653 A
+job mix,regional_bus,48,12,8,heavy,1.35,8.0,No screened wire size at 545.5705712689656 A
+job mix,local_star,48,12,8,heavy,1.35,8.0,No screened wire size at 542.421838096552 A
+job mix,local_bus,48,12,8,heavy,1.35,8.0,No screened wire size at 542.4218380965519 A

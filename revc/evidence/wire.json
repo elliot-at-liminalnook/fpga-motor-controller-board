@@ -1,0 +1,32 @@
+{
+  "baseline": {
+    "ambient": 40.0,
+    "axes": 24,
+    "cells": 8,
+    "contact": 1.0,
+    "drop_target": 0.05,
+    "equal_drop": true,
+    "fixed_hz": 0,
+    "gear": 8,
+    "group": "thirds",
+    "h": 8.0,
+    "length": 1.35,
+    "oversize": 0,
+    "ripple": 1.0,
+    "trunk": 0.25,
+    "wire": 80.0
+  },
+  "covered": 396,
+  "events": 90,
+  "scope": "Radial DC only, no power or ampacity approval",
+  "sources": {
+    "actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "commercial.py": "c171c4da7bee8d2c6daca493ddc684c689c71ce4e94644c9f726be6af4312eea",
+    "conductors.csv": "de4433a71723ddd84c4bdecbccd7e9686f83a4a5cb73a982a6478d29c24e3d68",
+    "feed.py": "ae263653d5bfa4a12524be52d89fc32ffe6edebb1f80b8198cd3f9ad92c05c81",
+    "harness.py": "dcd07ab4d02a8bceebea7480a04859a0bacedb66fab782799d347dea9d5e2ff8",
+    "points.json": "441f8251267c8be1432854266c7ad354c422419f448ab559af171f6672edf15a",
+    "profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c"
+  },
+  "unsupported": 44
+}

@@ -2,6 +2,10 @@
 
 **The first controller test drove both simulated motors and exposed three missed faults.** Read the [common trials](../docs/rev-c/TRIALS.md), [entry commands](README.md), [fault results](evidence/events.csv) and [precision results](evidence/small.csv). The [owner's plan](../REV-C-PLAN.md) sets the order of work. No board or design is selected. No physical work, purchasing, programming or external release is authorized. A and B remain frozen. The [B closeout](../board/rev-b/HANDOVER.md) preserves the existing review packages, later evidence and unresolved issues.
 
+## Compare choices on a common machine
+
+The [architectures](../docs/rev-c/CANDIDATES.md) include purchased and custom drives, a central pair and a regional bank. Use the [actuator screen](../docs/rev-c/ACTUATOR.md), [commercial benchmark](../docs/rev-c/COMMERCIAL.md) and [stationary transistor limits](../docs/rev-c/JUNCTION.md) together. The x1 12 V fan model at 33.6 V, 15 kHz and 40 °C starts trimming a warm 60 A stationary pulse at 156 ms in the detailed comparison. The [estimated wiring](../docs/rev-c/WIRING.md) favors short phase cables with the assumed reach. The [supply planner](../docs/rev-c/ALLOCATION.md) shows substantial benefit from sharing unused capacity. Keep the installed cost and direct enforcement questions open.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
