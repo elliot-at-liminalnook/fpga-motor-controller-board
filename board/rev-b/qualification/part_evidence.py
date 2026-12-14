@@ -149,6 +149,8 @@ class Sources:
         self.other=read(folder/'devices.json')
         self.chips=read(folder/'chip-sources.json')
         self.family=index(rows(folder/'chip-families.csv'),'code')
+        self.available=read(HERE/'order-observations.json')
+        need(set(self.available)<=self.family.keys(),'Missing listed passive')
         self.sheets={r['sha256']:r for r in (q.get('land_source') for q in self.chips.values()) if r}
         from order_families import YBOOKS
         for k,(sha,url,revision) in YBOOKS.items():
@@ -176,7 +178,10 @@ class Sources:
                 verify_sha(file,r['sha256'])
                 self.checked.add((file,r['sha256']))
             sha=r['sha256']
-            fact=''
+            fact=r.get('fact_sha256','')
+            if fact:
+                need(r['sha256']==r['source_sha256'] and hashlib.sha256(r['fact'].encode()).hexdigest()==fact,
+                     'Document or description changed '+key)
         else:
             sha=r.get('source_sha256') or ''
             fact=r['fact_sha256']
@@ -196,8 +201,12 @@ class Sources:
         order=self.sheets[fam['family_sha256']]
         need(order['url']==fam['family_url'],'Unexpected family source '+k)
         self.add(k,'Ordering and dimensions',order,fam['family_pages'])
+        if k in self.available:
+            self.add(k,'Supplier listing',self.available[k])
         if spec.get('land_source'):
             self.add(k,'Land pattern',spec['land_source'])
+            if k=='C1206C102KGRACTU':
+                self.add(k,'Coating and cleaning access',spec['land_source'],'23, Application Guide')
         info=(str(spec['nominal'])+' '+spec['unit']+' ±'+spec['tolerance']+' '+str(spec['coefficient'])+
               '. Temperature °C '+str(spec['temperature_C'])+'.')
         if spec['DC_limit_V'] is not None:
@@ -233,9 +242,14 @@ class Sources:
         need(spec['mpn']==k,'Order identity changed')
         for pos,source in enumerate(spec['sources']):
             row=self.other['files'][source]
-            self.add(k,'Device sheet' if not pos else 'Supplement',row,spec['pages'] if not pos else '')
+            locator=spec['pages'] if not pos else ''
+            if k=='B40910A0107M100' and not pos:
+                locator+=', 10 polarity marking and tape'
+            self.add(k,'Device sheet' if not pos else 'Supplement',row,locator)
         for web in spec['web']:
-            self.add(k,'Current product check',self.other['online'][web])
+            row=self.other['online'][web]
+            need(row==read(HERE/'maker-online.json')[web],'Superseded document '+web)
+            self.add(k,'Current product check',row)
         pending=spec['partial_identity']
         self.parts[k]=dict(kind='Device',maker=spec['maker'],identity=PARTIAL if pending else VERIFIED,
             order=spec['order_key'],package=spec['package'],limits=spec['ratings'],

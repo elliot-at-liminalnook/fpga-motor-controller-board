@@ -1,5 +1,7 @@
 # Revision B component qualification
 
+**[C2412 needs a cleaning and coating review](SHIELD.md).** The 1.85 mm gap between pads hides a 0.4205 mm gap between the shield fill and ground. Keep the mask intact until the assembly process is confirmed.
+
 **The [60 A objective needs a trip and calibration check](SHUNTS.md).** The two solder joints and board copper change the voltage seen by both detectors. A single gain adjustment at room temperature can miss the proposed accuracy even before converter drift.
 
 **The [jack holes agree with Würth's drawing](FIT.md).** A 0.05 mm lateral shift and 0.25° yaw can consume the panel margin. The ten smaller flexible capacitors need the wider gap. Check the [gate diode mask openings](MOLD.md#keep-the-diode-stencil-and-verify-mask-registration) with the proposed assembly process.

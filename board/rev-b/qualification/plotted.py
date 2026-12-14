@@ -34,6 +34,12 @@ def read_plots(board,folder):
     import legend_plot
     web=project(folder)
     sockets=Window()
+    from shield_plot import ShieldPlot
+    shield=ShieldPlot()
+    def top(*args):
+        sockets.add(*args)
+        shield.metal['F'].add(*args)
+    callbacks={'F_Cu':top,'B_Cu':shield.metal['B'].add}
     flashes=[]
     windows=[]
     drills_found=[]
@@ -41,9 +47,10 @@ def read_plots(board,folder):
     for layer in FORMATS:
         path=folder/'fabrication'/f'{BASE}-{layer}.gbr'
         files[path.name]=digest(path)
-        f,c=plot(path.read_text().splitlines(),layer,record=sockets.add if layer=='F_Cu' else None)
+        f,c=plot(path.read_text().splitlines(),layer,record=callbacks.get(layer))
         if layer.endswith('Mask'):
             windows.extend(compare(board,layer,c,web))
+            shield.record(layer,c)
         else:
             flashes.extend(component_flashes(board,layer,f))
     for kind in ('PTH','NPTH'):
@@ -55,7 +62,8 @@ def read_plots(board,folder):
     files[silk.name]=digest(silk)
     legends=legend_plot.check(board,next((folder/'source').rglob(BOARD.name)),silk)
     contacts=sockets.check(board,rows(OUT/'live'/'socket-pattern.csv'))
-    return {'plotted-pads':flashes,'plotted-mask':windows,'plotted-holes':holes,'plotted-sockets':contacts,'plotted-legend':legends},files
+    protect=shield.verify(rows(OUT/'live'/'shield-layers.csv'))
+    return {'plotted-shield':protect,'plotted-pads':flashes,'plotted-mask':windows,'plotted-holes':holes,'plotted-sockets':contacts,'plotted-legend':legends},files
 
 
 def overview(tables):
@@ -63,7 +71,12 @@ def overview(tables):
     sockets=tables['plotted-sockets']
     need(len(sockets)==120 and all(str(r['conflict'])=='False' for r in sockets),'DF40 in plot')
     legend=tables['plotted-legend']
-    return dict(legend=Counter(r['kind'] for r in legend),
+    shield=tables['plotted-shield']
+    need([r['layer'] for r in shield]==['F.Cu','B.Cu'] and
+         all(abs(float(r['change_um']))<=10.01 and float(r['mask_distance_mm'])>0. for r in shield),
+         'Missing or incorrect shield artwork')
+    return dict(shield_gap_mm=min(float(r['plot_gap_mm']) for r in shield),
+                shield_max_change_um=max(abs(float(r['change_um'])) for r in shield),legend=Counter(r['kind'] for r in legend),
                 label_strokes=sum(int(r['strokes']) for r in legend if r['kind']=='label'),
                 DF40_minimum_um=min(1000.*float(r['clearance_mm']) for r in sockets),
                 DF40_max_delta_um=max(float(r['delta_um']) for r in sockets),
@@ -79,9 +92,9 @@ def overview(tables):
 
 
 def provenance():
-    names=['plotted','inventory','cam_dimensions','mask_plot','part_evidence','socket_pattern','socket_plot','legend_plot']
+    names=['plotted','inventory','cam_dimensions','mask_plot','part_evidence','socket_pattern','socket_plot','legend_plot','shield','shield_plot']
     files=[HERE/(s+'.py') for s in names]+[DESIGN/'manufacturing/cam.py',BOARD.with_suffix('.kicad_pro')]
-    files.extend(OUT/'live'/name for name in ('socket-pattern.csv','socket-pattern.json'))
+    files.extend(OUT/'live'/name for name in ('socket-pattern.csv','socket-pattern.json','shield-layers.csv','shield.json'))
     return {str(k.relative_to(ROOT)):digest(k) for k in files}
 
 
@@ -126,7 +139,7 @@ def inspect(e,archive):
     need(seal['pcb']==e.rev and seal['archive_sha256']==digest(archive)
          and seal['source_sha256']==digest(e.base/'board.json')
          and seal['inputs']==provenance(),'Stale artwork measurement')
-    required={'plotted-'+k+'.csv' for k in ('pads','mask','holes','sockets','legend')}
+    required={'plotted-'+k+'.csv' for k in ('pads','mask','holes','sockets','legend','shield')}
     sets(required,seal['files'],'Measured files')
     result={}
     for name,h in seal['files'].items():
@@ -135,6 +148,7 @@ def inspect(e,archive):
         result[path.stem]=rows(path)
     need(overview(result)==seal['measurements'],'Plot count readback')
     e.legend=grouped(result['plotted-legend'],'ref')
+    e.shield_plot=result['plotted-shield']
     positions=grouped(result['plotted-mask'],'ref')
     sets(e.board,positions,'Plotted mask references')
     pads=grouped(result['plotted-pads'],'ref')

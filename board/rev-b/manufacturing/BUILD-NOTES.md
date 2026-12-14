@@ -26,6 +26,10 @@ The layer order runs from F.Cu through In1.Cu, In2.Cu, In3.Cu and In4.Cu to B.Cu
 - Use `gate-inspection.csv` for the 36 turn-on, turn-off and gate-capacitor sites. An incorrect 3.3 nF gate capacitor or open turn-off path can damage a transistor. Check feeder identity, solder and value separately. Check all 16 transistor drain contacts, shunt sense connections, bulk capacitor polarity, diode markings, exposed pads and intentionally unused pins.
 - Maintain an insulated thermal path under both motor stages. The rear copper can carry battery voltage. Use the two contact envelopes in the mechanical drawing for clearance review only. Solder mask is insufficient as the sole insulator. Keep the chassis contact within 6 mm diameter at each of 16 mounting locations. Reserve H1 through H4 for nonconductive module registration. Check jack projection, mating cables, lead cutback and wire strain relief with the actual enclosure.
 
+## Resolve the cleaning process under C2412
+
+Keep the current copper and solder mask together. The Ethernet shield copper runs beneath the 2 kV capacitor on both faces. A fabrication change to cut a cleaning slot or to expose this area would affect the copper or expose the shield near ground. [KEMET C1010 p23](https://yageogroup.com/content/datasheet/asset/file/KEM_C1010_X7R_HV_SMD#page=23) recommends cleaning access and a compatible protective coating. Confirm flux removal, solder ball inspection, coating and connector masking. Review a local copper change if the process needs more space. The capacitor's voltage marking provides no insulation rating for this assembly.
+
 ## Protection still requires independent evidence
 
 - A fault through the 3.3 V regulator can overvoltage the controller module. A logic stop cannot protect an overstressed supply. Verify independent isolation and real fault energy.

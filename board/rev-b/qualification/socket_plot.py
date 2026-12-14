@@ -25,14 +25,16 @@ def pad(location,aperture):
 
 
 class Window:
-    def __init__(self):
+    def __init__(self,bounds=(183.,110.,201.,132.)):
         self.traces=defaultdict(list)
-        self.rectangle=s.box(183.,110.,201.,132.)
+        self.bounds=bounds
+        self.rectangle=s.box(*bounds)
 
     def add(self,net,kind,a,points):
         x,y=zip(*points)
         limit=max(a.w,a.h)/2 if a else 0.
-        if max(x)+limit<183 or min(x)-limit>201 or max(y)+limit<110 or min(y)-limit>132:
+        left,top,right,bottom=self.bounds
+        if max(x)+limit<left or min(x)-limit>right or max(y)+limit<top or min(y)-limit>bottom:
             return
         if kind=='draw':
             need(a.shape=='CIRCLE' and len(points)==2,'Unexpected track')
@@ -49,7 +51,7 @@ class Window:
             need(g.is_valid and g.area>0,'Top fill damaged')
         piece=g.intersection(self.rectangle)
         if not piece.is_empty:
-            need(bool(net),'Unassigned top copper over module')
+            need(bool(net),'Unassigned copper in inspected region')
             self.traces[net].append(piece)
 
     def metals(self):
