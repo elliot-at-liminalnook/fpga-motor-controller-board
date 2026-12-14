@@ -117,13 +117,28 @@ struct Motor {
         double path=p.R+p.wire_R+p.shunt_R;
         ChargeLeg l[3];
         ChargeLeg::Point point[3];
+        dc_A=0.;
         for(int k=0;k<3;k++) {
             int state=(gates&(1<<k))?-1:((gates&(8<<k))?1:0);
+            if(!state) {
+                // The lumped rail can change between calls. An open pole
+                // above the new upper diode clamp returns its excess charge
+                // before the free-ramp solve. Account for the diode drop and
+                // voltage mismatch independently, even if it then floats.
+                double v=std::clamp(caps.v[k],-p.diode_V,volts+p.diode_V);
+                double delta=caps.v[k]-v;
+                if(delta!=0.) {
+                    double q=p.pole_C*delta;
+                    if(delta>0.) dc_A-=q/dt;
+                    e.diode+=p.diode_V*std::abs(q);
+                    e.charge+=.5*delta*q;
+                    caps.v[k]=v;
+                }
+            }
             l[k]={react*i[k]-emf[k],react+path+(state?p.switch_R:0.),caps.v[k],
                   volts,p.diode_V,p.pole_C/dt,state};
         }
         double center=caps.solve(l,point);
-        dc_A=0;
         Triple mid;
         double residual=0.;
         for(int k=0;k<3;k++) {

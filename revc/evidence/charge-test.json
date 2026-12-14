@@ -19,12 +19,13 @@
     ],
     "iterations": 3,
     "loss_J": 0.0024304,
+    "rail_kcl_A": 5.95968e-13,
     "worst_step_energy_J": 5.42101e-20
   },
   "sources": {
     "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
-    "revc/plant/motor.hpp": "21b63a1c22d296390b6b496698f2350e732960856ace11033f6f1f93cacba0b9",
-    "revc/test/charge.cpp": "5eb16ec662a8b230bade9d0287687ecf1e6ac9d2befb294e1a7bf9707d7b46cd"
+    "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+    "revc/test/charge.cpp": "b8814b19b93a1b6b0e7a2f7a4706de35a23990bdceeeb749e9af10fcacfc7982"
   },
   "version": "g++ (GCC) 16.2.1 20260810"
 }

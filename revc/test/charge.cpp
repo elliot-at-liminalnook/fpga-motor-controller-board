@@ -60,9 +60,35 @@ Motor forcing(int n) {
     CHECK(m.kcl<1.e-10);
     return m;
 }
+double falling_bus() {
+    // All three open poles were at the old upper clamp. A uniform drop
+    // cannot produce differential motor current. All excess charge goes
+    // to the bus and no extra energy is available to the neutral.
+    Motor m;
+    m.p.mode=Spec::CLAMP; m.p.pole_C=C;
+    m.caps.v={48.8,48.8,48.8};
+    double before=m.field();
+    m.step(0,28.,0.,step);
+    double q=3.*C*20.;
+    CHECK(maxabs(m.i)<1e-11 && m.kcl<1e-12);
+    CHECK(std::abs(m.e.dc+28.*q)<1.e-16);
+    CHECK(std::abs(m.e.diode-.8*q)<1.e-16);
+    CHECK(std::abs(m.e.charge-10.*q)<1.e-16);
+    CHECK(std::abs(m.balance(before))<1.e-16);
+    // Repeated falling and rising rails, including poles that change
+    // conduction state during the same step.
+    for(int k=0;k<20000;++k) {
+        int j=k%1800;
+        auto gates=j<494?7:j<520?0:j<734?14:j<800?0:j<1580?56:0;
+        m.step(gates,29.+4.*std::sin(k*.05),0.,step);
+    }
+    CHECK(m.kcl<1e-10 && std::abs(m.balance(before))<1e-10);
+    return m.kcl;
+}
 int main(){
     auto a=ring(1),b=ring(2),c=ring(4);
     CHECK(a<.001 && b<.27*a && c<.27*b);
+    double bus_error=falling_bus();
     double err=work(); CHECK(err<1.e-16);
     auto x=forcing(1),y=forcing(2),z=forcing(4);
     double diff=std::abs(x.iq-z.iq);
@@ -70,6 +96,6 @@ int main(){
     std::printf("{\"free_ring_error_A\":[%.6g,%.6g,%.6g],\"clamp_points\":10005,"
                 "\"worst_step_energy_J\":%.6g,\"forced_balance_J\":%.6g,"
                 "\"forced_delta_A\":%.6g,\"forced_current_A\":%.6g,"
-                "\"loss_J\":%.6g,\"iterations\":%u}\n",a,b,c,err,std::abs(x.balance()),
-                diff,x.iq,x.e.total_losses(),x.caps.iterations);
+                "\"loss_J\":%.6g,\"iterations\":%u,\"rail_kcl_A\":%.6g}\n",a,b,c,err,std::abs(x.balance()),
+                diff,x.iq,x.e.total_losses(),x.caps.iterations,bus_error);
 }

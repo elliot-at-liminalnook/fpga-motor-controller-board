@@ -25,7 +25,7 @@
   },
   "sources": {
     "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
-    "revc/plant/motor.hpp": "21b63a1c22d296390b6b496698f2350e732960856ace11033f6f1f93cacba0b9",
+    "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
     "revc/test/motor.cpp": "f05349951d5fa2b76e119365fe5395b8c6f74e58b63e1eed9ab04dd3f1bed170"
   },
   "version": "g++ (GCC) 16.2.1 20260810"
