@@ -1,0 +1,62 @@
+{
+  "assumed_gain_error": 0.01,
+  "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+  "flags": [
+    "-Wno-WIDTH"
+  ],
+  "inputs": {
+    "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+    "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+    "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+    "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+    "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+    "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+    "revc/out/variants/56feb5505e8fe7a5ad/acquisition.sv": "56feb5505e8fe7a5add755936a610b2cae1b29245fd40a64ecc2acf0b1f7928b",
+    "revc/out/variants/6d3b37a7d7e44af542/pair.sv": "6d3b37a7d7e44af542694142e255e3c995df04b09c66e421df4bad43cd68fb46",
+    "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+    "revc/out/variants/7490910a9397f4641c/machine.sv": "7490910a9397f4641cac3d53956da8e23a9b29453b088c65e36a664ae63a9220",
+    "revc/out/variants/b37abea8cd871fb251/frame_pwm.sv": "b37abea8cd871fb2513ba7441b551939e5e155d72c01a28ddfc2381122c993db",
+    "revc/out/variants/c30699db35d5505b68/node.sv": "c30699db35d5505b6814909e8403f0839e68c3511f4bf4e99344353a124e6519",
+    "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+    "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+    "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+    "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+    "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+    "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+    "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+    "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+    "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+    "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+    "revc/plant/witness.hpp": "3dce3d9655609f4f3a748cc07dde632b304d0e26e3f83fb1c3fc83aa49c11566",
+    "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+    "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+    "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+    "revc/rtl/scale3.sv": "8cd6784877d6fa34f80fe386bcdb49e1f22c2a20b172cddd70d66e636a1605be",
+    "revc/rtl/witness.sv": "49475142c434127f1bf529e5d7c22ceec87e66f8bd2ec45173e1b29cb8d02f39",
+    "revc/tools/balance.cpp": "d2972da727feb92df618b6cd19e3b28e0f7a6a3c70471ba683d786820d015961"
+  },
+  "link_F": 0.00047,
+  "observed": "f0211d829f14bd666ccd08e4db184aaef14f2640243850e2398448c2161e731c",
+  "offset_fraction": 0.0005,
+  "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+  "record": "b83d76086cb301688e7e4fe5673a6ea2bf6f00140c93dab6edc51742cd75c322",
+  "script": "8cf41cf05eb322fce79df959867bd06c69781faf862dd0b2052a0b0eedbb8e44",
+  "spec": {
+    "ceiling": 60,
+    "distribute": true,
+    "mult": 3,
+    "name": "balance",
+    "silicon": false,
+    "wide": true
+  },
+  "stimulus": "8a1ab5d9879a861ff6a62bd53d700ed06e8bcec099e197535c23eae4145e11aa",
+  "tools": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  },
+  "uncertain_delta_V": 0.1
+}

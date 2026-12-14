@@ -163,3 +163,7 @@ Run `python3 -B -m revc.formal_run speedmath` for the exact flag and pulse math.
 ## Account for the cost of both motor calculations
 
 Run `python3 -B -m revc.compute` for [dual-motor placement](../docs/rev-c/COMPUTE.md). It uses the same verified Yosys and nextpnr caches as the monitor tests. This serial run takes several minutes per Gowin placement. The original slow variants must still fail the clock target. The scenario uses artificial register access and pin assignments. No hardware image is produced.
+
+## Check power and phase-current consistency
+
+Run `python3 -B -m revc.balance` for the [signed meter experiment](../docs/rev-c/METER.md). The model reads both motor bridges during the same run. It scores diagnostics separately from physical current shutdown. Check `out/balance/instants.txt` for unrounded frame records. Use `--record` only to save a new, reviewed result.

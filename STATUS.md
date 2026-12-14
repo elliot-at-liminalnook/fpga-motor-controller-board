@@ -46,6 +46,8 @@ The [combined two-axis replay](docs/rev-c/COMBINED.md) matched all 24,444,000 ou
 
 The [programmable logic timing study](docs/rev-c/COMPUTE.md) reports 57.63–61.64 MHz on five optimized ECP5 placements at a 36 MHz target. The alternate device lacks reported multiplier capture paths. Neither test includes final I/O or a full system implementation.
 
+The [power balance replay](docs/rev-c/METER.md) found a case where a pair reading of +0.012 A masked almost 6 A flowing each way. The proposed per-motor diagnostic catches 29 of 38 scale faults at 200 µs averaging with the assumed uncertainties. Smaller holding currents can escape.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

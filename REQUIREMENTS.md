@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Revision C derived test for SEN2, SAF2 and ELE3.** Challenge [branch metering](docs/rev-c/METER.md) with incorrect phase scales on one and two axes, simultaneous braking and draw, stationary holding, capacitor current and sensor uncertainty. Distinguish a diagnostic signal from an independently acting cutoff.
+
 **Revision C timing comparison for CTL1, SEN3 and REP1.** Compare the [implemented two-axis datapath](docs/rev-c/COMPUTE.md) with monitor and trace access present. Check timing paths through each arithmetic result. Report internal frequency, unreported paths, unconstrained interfaces and work still on the processor separately.
 
 **Revision C derived test for CTL1, SEN3 and SAF2.** Run the [two integrated axes](docs/rev-c/COMBINED.md) with all monitors present. Compare the clock-by-clock actuator outputs of arithmetic alternatives. Require reachable counterexamples for boundary, carry and high-digit errors. Exercise shared measurement faults, swapped outputs, lost commands and the companion motor.

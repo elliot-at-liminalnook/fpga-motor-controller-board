@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C23 · engineering, December 14.** Use [signed DC current](docs/rev-c/METER.md) for allocation and an additional consistency check. Compare a per-motor meter against one shared by the pair. Two phase-scale errors can leave a nearly correct shared reading. Preserve separate calibration, phase sensing and the physical veto.
+
 **D-C22 · engineering, December 14.** Use optimized ECP5 timing for the programmable logic comparison. The original division paths exceeded 27.78 ns. Five [optimized placements](docs/rev-c/COMPUTE.md) met that internal target. The Gowin timing report omits multiplier result paths, so its higher frequency cannot establish that it is faster. Keep both real-device and external timing gates open.
 
 **D-C21 · engineering, December 14.** Retain the [exact arithmetic substitutions](docs/rev-c/COMBINED.md) as candidates. They preserve the overrange threshold and the three- and five-cycle pulse calculations. The shared scale error still doubles delivered current. Changing switching frequency alone did little to reduce the peak with swapped pins.

@@ -44,6 +44,8 @@ The [combined controller](../docs/rev-c/COMBINED.md) now contains both motion an
 
 The [dual-drive timing study](../docs/rev-c/COMPUTE.md) fixes two overlong calculations in generated versions. Keep all original failures reproducible. Include the extra processor and the external sensor paths when comparing cost. Do not credit the Gowin multiplier timing.
 
+Use the [power comparison](../docs/rev-c/METER.md) when placing sensors. Keep H_cancel and H_small. A single upstream meter cannot replace independent current verification. The capacitor terms are hypothetical and require physical timing tests.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
