@@ -1,0 +1,34 @@
+{
+  "commit": "dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5",
+  "equal_mix": {
+    "24": {
+      "n1": {
+        "grams": 1081.6,
+        "usd": 3632.0
+      },
+      "x1": {
+        "grams": 802.4,
+        "usd": 3448.0
+      }
+    },
+    "48": {
+      "n1": {
+        "grams": 2163.2,
+        "usd": 6880.0
+      },
+      "x1": {
+        "grams": 1604.8,
+        "usd": 6832.0
+      }
+    }
+  },
+  "inputs": {
+    "catalog.csv": "6efb9bfe8b072ad8e7024fc7d36c2f1cac253e842839ae27d6788f7d64abce05",
+    "commercial.py": "c171c4da7bee8d2c6daca493ddc684c689c71ce4e94644c9f726be6af4312eea",
+    "points.json": "441f8251267c8be1432854266c7ad354c422419f448ab559af171f6672edf15a",
+    "profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c"
+  },
+  "reviewed": "2026-12-14",
+  "rows": 780,
+  "scope": "Controller board-temperature and electrical power screens only. Junction and duty open."
+}

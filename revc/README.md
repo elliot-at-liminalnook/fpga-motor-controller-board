@@ -53,3 +53,7 @@ The archived timing, gain and protection tables supply assumptions. `python3 -B 
 - `python3 -B -m revc.partner_check` checks [live motulator feedback](../docs/rev-c/PARTNER.md) on both channels. It uses the previously vetted, pinned upstream checkout and package cache. `python3 -B -m revc.coupled` runs one 10 ms trial. No upstream source or tool needs to change.
 
 Each full regression reruns the simulation. Use `--record` after reviewing changes to an expected report. Keep the [handover](HANDOVER.md) current when changing the comparison.
+
+## Compare the commercial references
+
+Run `python3 -B -m revc.commercial` to check the [published-data comparison](../docs/rev-c/COMMERCIAL.md), [table](evidence/commercial.csv) and [price and input record](evidence/commercial.json). The default check uses small [pinned inputs](reference/mjbots/README.md). It needs no network or third-party firmware. The optional source extraction reproduces those data independently of the controller calculator. Use `--record` only after inspecting changes.

@@ -1,0 +1,11 @@
+product,currency,price_1,price_10,price_40,price_100,base_g,source
+moteus-c1,USD,69,65,65,61,8.9,https://mjbots.com/products/moteus-c1
+moteus-n1,USD,149,139,139,129,14.6,https://mjbots.com/products/moteus-n1
+moteus-x1,USD,175,165,165,155,23.7,https://mjbots.com/products/moteus-x1
+x1-12V-fan,USD,32,,,,44,https://mjbots.com/products/moteus-cooling-fan?variant=44989344940193
+n1-5V-fan,USD,29,,,,44,https://mjbots.com/products/moteus-cooling-fan?variant=44989344612513
+x1-plate,USD,29,,,21,20.1,https://mjbots.com/products/moteus-x1-heat-spreader
+ODrive-Pro,USD,229,219,214,209,34,https://shop.odriverobotics.com/products/odrive-pro
+ODrive-S1,USD,149,147,145,143,35,https://shop.odriverobotics.com/products/odrive-s1
+ODrive-fan,USD,28,,,,,https://shop.odriverobotics.com/products/heatsink-and-fan-for-odrive-pro
+VESC-6-MkVI,GBP,185,,,,,https://trampaboards.com/vesc-6-mkvi-the-amazing-trampa-vesc-6-mkvi--gives-maximum-power-original-p-27536.html

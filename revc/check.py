@@ -9,7 +9,7 @@ import sys
 from .held import HERE,ROOT,need
 
 COMMANDS=[
-    'unittest discover -s revc/test',
+    'unittest discover -s revc/test','revc.commercial',
     'revc.build acquisition','revc.native permission','revc.model',
     'revc.native motor','revc.native charge','revc.native bridge',
     'revc.baseline','revc.partner_check',
@@ -18,7 +18,7 @@ COMMANDS=[
 
 def documents():
     runpy.run_path(str(ROOT/'docs/rev-b/check.py'))['documents']()
-    parts=[*HERE.glob('*.md'),*(ROOT/'docs/rev-c').glob('*.md')]
+    parts=[*HERE.glob('*.md'),*(HERE/'reference').rglob('*.md'),*(ROOT/'docs/rev-c').glob('*.md')]
     n=0
     for p in parts:
         s=p.read_text()
