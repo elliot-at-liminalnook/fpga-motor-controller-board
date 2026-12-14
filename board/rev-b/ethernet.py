@@ -125,14 +125,20 @@ def rmii(c):
                               (233.65,127.65),(236.75,130.75),'STR4',
                               (242.6,130.75),(249.5,123.85),'PHY:2'])]
     lengths={}
-    first_lengths={'RX_D1':65.617,'RX_D0':62.305,'CRS_DV':59.643,'RX_ER':60.304,
-                   'TX_D0':61.088,'TX_D1':60.134,'TX_EN':60.353,'CLK50':62.405}
     for j,(name,n,lane,tail) in enumerate(routes):
         start=p.coord(*p.pin('J1',n))
         sy=123.05+.17*j
         assert sy>lane
         line=[start,(start[0],sy),(start[0]+sy-lane,lane)]
         source=p.signal('J1',n)
+        # Measure to the real resistor and PHY contacts. Moving a pad
+        # changes the target and/or the free length of its route.
+        if source!=name:
+            assert source==name+'_SRC'
+            anchor=c.pin(name)
+            if name!='MDC':
+                x=203.14-(j-5)*1.04
+                line.extend([(x,lane),(x+anchor[1]-lane,anchor[1])])
         # Add two shallow parallel jogs to the short receive lines. Two
         # diagonals per jog replace the same straight horizontal distance.
         unit=2*(math.sqrt(2)-1)
@@ -140,12 +146,13 @@ def rmii(c):
             y={'RX_D0':119.4,'CRS_DV':121.15,'RX_ER':123.75}[name]
             x={'RX_D0':211.75,'CRS_DV':210.65,'RX_ER':209.70}[name]
             line.extend([(x,lane),(x+y-lane,y)])
-            h=(first_lengths['RX_D1']-first_lengths[name])/(2*unit)
+            if name!='RX_D0':
+                tail=tail[2:]
+            h=(lengths['RX_D1']-measure(c,line+tail))/(2*unit)
+            assert h>0.
             for centre in (217.2,226.8):
                 line.extend([(centre-.55-h,y),(centre-.55,y+h),
                              (centre+.55,y+h),(centre+.55+h,y)])
-            if name!='RX_D0':
-                tail=tail[2:]
         if name in ('TX_D0','TX_D1','TX_EN','CLK50'):
             x={'TX_D0':209.25,'TX_D1':210.3,'TX_EN':211.50,'CLK50':212.26}[name]
             y1,y2=tail[0][1],tail[1][1]
@@ -154,15 +161,14 @@ def rmii(c):
                 line+=tail[:2]
                 tail=tail[2:]
                 y1,y2=tail[0][1],tail[1][1]
-            target=65.617 if name=='CLK50' else 63.45
-            y=y2+(target-first_lengths[name])/unit
+            target=lengths['RX_D1'] if name=='CLK50' else 63.45
+            ends=[name,name+':2'] if source!=name else []
+            base=[(x,y1),(x+y2-y1,y2),(stop,y2),*tail[2:]]
+            plain=measure(c,line+ends+base)
+            y=y2+(target-plain)/unit
+            assert y>=y2>=y1 and stop-y+y2>x+y-y1
             tail=[(x,y1),(x+y-y1,y),(stop-y+y2,y),(stop,y2),*tail[2:]]
         if source!=name:
-            assert source==name+'_SRC'
-            anchor=c.pin(name)
-            if name!='MDC':
-                x=203.14-(j-5)*1.04
-                line.extend([(x,lane),(x+anchor[1]-lane,anchor[1])])
             l1=wire(c,source,line+[name])
             lengths[name]=l1+math.dist(anchor,c.pin(name,2))+wire(c,name,[name+':2',*tail])
         else:

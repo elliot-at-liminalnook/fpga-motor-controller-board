@@ -142,10 +142,12 @@ The [socket wiring](sockets.py) leaves the area under the module clear. It uses 
 
 | Trace group | Paths | Length between pad centers | Vias |
 | --- | ---: | ---: | ---: |
-| Network chip to jack, transmit | 2 | 23.854 mm | 0 |
-| Network chip to jack, receive | 2 | 25.710 mm | 0 |
+| Network chip to jack, transmit | 2 | 23.916 mm | 0 |
+| Network chip to jack, receive | 2 | 25.773 mm | 0 |
 | FPGA transmit to network chip | 3 | 63.450 mm | 0 |
-| Receive and 50 MHz clock to FPGA | 5 | 65.617 mm | 0 |
+| Receive and 50 MHz clock to FPGA | 5 | 65.680 mm | 0 |
+
+On PCB `2b3b2ac82c0eac128a84165e3b2f706b2111746111d6acc449b69e7609072247` the [tuning calculation](ethernet.py) uses the actual terminal coordinates. The manufacturer's contact update had left a 0.06278 mm mismatch when the tuning used the old lengths. The [test](tests_ports.py) moves individual terminals to catch a return to fixed values. The saved board passed with zero missing references at 41,745 sample points. Distinguish the small artwork limit from a receiver timing specification.
 
 The [trace check](signal_audit.py) reads the saved board. It adds the terminal spacing once for each series resistor. It requires less than 0.01 mm difference within each group for this artwork. It also checks the center and both edges against the nearest ground plane at 0.05 mm intervals, except within 1.4 mm of the jack's signal holes. This caught a gap under the management clock. Moving the adjacent data via cleared it. This geometric check does not model component delay or crosstalk.
 

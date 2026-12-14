@@ -4,6 +4,8 @@
 
 The [run plan](../../../REV-B-PLAN.md#independent-checks-now-lead-steps-5-and-6) prioritizes KiPI, KiCad Thermal Sim and kicad-fab-check, followed by kisi, PyPEEC and PCB Thermal Lab. The [additional scope](../../../REV-B-PLAN.md#add-the-first-board-risk-checks-to-the-same-run) adds seven checks for first-board risks. Only local, isolated runs count as evidence. Report each comparison as pass, disagreement, failed execution, unsupported or skipped. A stale result is skipped. Each pass applies only to the stated scope.
 
+The [independent signal study](SI.md) compares controlled lines and actual pad transitions, and flags potential coupling at clock, current and thermal inputs.
+
 [The two heating models](THERMAL.md) flag overheating at 30 A per motor with both cooling options. They disagree about warm-up. This blocks timing claims.
 
 [The footprint check](ORIENTATION.md) found the Ethernet connector hole spacing and four kinds of solder or contact geometry to review. It covers all custom footprints.
@@ -46,6 +48,8 @@ From the repository root, run these additional setup steps only when the local c
 cd board/rev-b/independent
 python3 -B arch_runtime.py --fetch
 python3 -B arch_runtime.py --fetch node-packages.txt
+python3 -B kisi_runtime.py --fetch
+python3 -B tests_si.py
 python3 -B nix_runtime.py --fetch xyce-runtime.json
 python3 -B tests_extended.py
 ```

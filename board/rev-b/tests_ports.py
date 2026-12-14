@@ -124,6 +124,32 @@ class Interfaces(unittest.TestCase):
         self.assertEqual(findings(b,'magnetics')['items_not_allowed'],1)
 
 
+    def test_measure_tuning_at_endpoints(self):
+        # The RMQ24 footprint correction changed one set of pad centers
+        # by 0.0625 mm. A table of old lengths left TX_D0 and RX_D0 short.
+        from place_ports import ethernet
+        from ethernet import rmii
+        from layout import xy
+        import math
+        for delta in (0.,.0625):
+            board=Layout()
+            module(Cell(board,'SOM',X,Y))
+            c=Cell(board,'ETH')
+            ethernet(c)
+            pad=board.pad('ETH.PHY',23)
+            x,y=xy(pad.GetPosition())
+            pad.SetPosition(pt(x+delta,y))
+            rmii(c)
+            for nets in (('TX_D0','TX_D1','TX_EN'),('CLK50','RX_D0','RX_D1','RX_ER','CRS_DV')):
+                lengths=[]
+                for k in nets:
+                    total=sum(t.GetLength() for t in board.pcb.GetTracks()
+                              if t.GetNetname() in (k,k+'_SRC'))/1.e6
+                    if k.startswith('TX'):
+                        total+=math.dist(c.pin(k,1),c.pin(k,2))
+                    lengths.append(total)
+                self.assertLess(max(lengths)-min(lengths),.01,lengths)
+
     def test_clock_return_gap(self):
         from signal_audit import ground
         from layout import rect,drc,k,G1

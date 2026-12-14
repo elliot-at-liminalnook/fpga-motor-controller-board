@@ -1,0 +1,45 @@
+# Where traces change impedance or couple into a neighbor
+
+**The Ethernet routes are close to target on average. The sensors need a separate interference check.** These are calculations on filled board `2b3b2ac82c0eac128a84165e3b2f706b2111746111d6acc449b69e7609072247`. They are not measurements, bit error rates or a supplier stack approval.
+
+## Ethernet and clock
+
+The primary [two-dimensional model](../microstrip.py) and the independent [kisi adapter](case_si.py) use 35 µm copper, 100 µm dielectric with relative permittivity 4.3 and 10 µm mask at 3.6. A straight 30 mm pair uses 150 µm traces with 450 µm edge clearance, and a single line uses 160 µm. Both have one solid adjacent plane. Primary and independent results are 99.97 / 99.66 Ω differential and 49.82 / 49.93 Ω single-ended. Allow 3% difference in the uniform test for field grid, boundary and mask model differences. Doubling the width gave 33.62 / 33.60 Ω. Removing the return plane made the field impedance unavailable as expected.
+
+| Line | Length, mm | Mean, Ω | Local range, Ω | Within 5% of target | No reference, mm |
+|---|---:|---:|---:|---:|---:|
+| Transmit + | 23.916 | 99.63 | 80.72–109.54 | 87.4% | 1.010 |
+| Transmit − | 23.916 | 99.34 | 80.38–103.03 | 89.5% | 0.956 |
+| Receive + | 25.773 | 99.19 | 80.38–106.04 | 88.6% | 0.924 |
+| Receive − | 25.773 | 99.31 | 80.72–106.04 | 88.5% | 0.942 |
+| 50 MHz clock | 65.680 | 49.52 | 17.37–54.71 | 95.5% | 0 |
+
+The [primary readback](../signal_audit.py) sampled the three lines across each routed strip every 50 µm. The earlier U2401 contact correction had left the transmit lines 62.8 µm apart in total length. The revised routing measures from the new pad centers. All 41,745 sampled points had a return. The primary test excludes the 1.4 mm radius at each jack pin. The independent missing sections all start at those pins and lie within this transition. Treat their impedance as unknown. The 5% mean comparison is a sensitivity test against the uniform model. Independent lengths must agree within 5 µm, half the artwork skew limit.
+
+The segments more than 10% from target account for 1.355 mm on each pair member and 1.525 mm on the clock. The two 0.565 mm pair sections pass through the protection contacts at U2402. The last 0.225 mm enters U2401. The low clock section runs about 0.95 mm through the R2408 strap pad, starting 52.67 mm from J2502.51. Clock strap parasitics are estimated. Keep the connector and shunt load in a future three-dimensional or measured check. Do not narrow the solder lands just to change the local result.
+
+## Coupling screening
+
+A 1 ns assumed edge gave six digital and five analog flags. The figures sum all same-layer neighbors in each direction, as a percentage of aggressor swing. The named neighbor contributes the largest amount. The 1% guide is for prioritizing investigation. A digital receiver's voltage and timing margins and an analog receiver's filtering determine the actual consequence.
+
+| Observed signal | Largest neighbor | Near end | Far end |
+|---|---|---:|---:|
+| AU_SD | AV_SD | 2.38% | 1.75% |
+| SCAN_CLK | SCAN_LOAD | 2.00% | 0.99% |
+| AV_SD | AU_SD | 1.45% | 1.05% |
+| B_SSI | A_SSI | 1.17% | 0.51% |
+| AU_MCLK | AU_PWML | 1.13% | 0.85% |
+| AV_MCLK | AV_PWML | 1.05% | 0.75% |
+| AU_TEMP | AU_SD | 2.85% | 1.66% |
+| AV_TEMP | AU_TEMP | 1.67% | 1.17% |
+| BW_TEMP | D1_PRESENT | 1.58% | 1.33% |
+| BV_TEMP | BW_BIAS_BAD | 1.57% | 0.86% |
+| BU_TEMP | SCAN_Q4 | 1.28% | 1.15% |
+
+The digital scan covered 20 victims including two differential pairs. The analog scan reported 31 victim rows. All 163 and 142 requested coupling sections were present or solved within the time budget. The upstream model uses formulas for some secondary contributions. A low score on this scan does not resolve capacitive pickup from power planes, common return noise, cable coupling or magnetic pickup from switching loops.
+
+## Reproduce
+
+Run `board/rev-b/independent/run.sh si` and `python3 -B board/rev-b/independent/tests_si.py`. The report gives field coverage, omitted victims, direction, exceptions by distance, row method, broadside flags and input hashes. `disagreement` retains local and coupling findings even when the mean agrees. Unsupported sections stay out of a field pass. The [scripted controls](line_inputs.py) use the board's stack and a separate pinless test geometry.
+
+The adapter invokes the unmodified [kisi 0.3.4 CLI](https://github.com/riehlies/kisi/tree/4984c3ea1a0e977fd771ae4f1fc799ff4a766421) by David Riehl and contributors, GPL-3.0-only, with [Henrik Forstén’s field solver](https://github.com/Ttl/js_2d_fields/tree/b5ea9eba00cfbb5435ff26242f271300f8f39601). See [upstream notices and dependency modifications](https://github.com/riehlies/kisi/blob/4984c3ea1a0e977fd771ae4f1fc799ff4a766421/UPSTREAM.md), the [source lock](sources.json) and [Node packages](node-packages.txt). Verify the GitHub asset SHA-256 before execution. No CLI bundle, Node runtime or upstream source is redistributed.
