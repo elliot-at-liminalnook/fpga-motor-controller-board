@@ -1,5 +1,7 @@
 # The 60 A burst still needs a measured trip window
 
+**[Test each phase between calibration temperatures](TRIM.md).** The two-temperature correction brings the contact model inside the proposed accuracy. A curved converter offset can still hide a 117 mA zero error.
+
 **Check both shunt shapes during calibration.** [Bourns N1732, revised 29 August 2019](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/329/N1732_Rev.pdf#page=1) shows the factory can trim one edge or cut both edges symmetrically. Page 2 lists CSS2H-2512R-L500F. Bourns keeps the electrical rating. The copper calculation below holds the shunt element at its stated resistance. It cannot predict the local temperature field of either cut. Preserve the lot and trim shape with the four-terminal calibration records.
 
 **Keep the 300 Ω reference resistors and the current hold.** In the reference joint model a true 60 A produces the voltage expected from 63.69–63.93 A through an ideal 500 µΩ shunt. One tolerance combination trips at 56.24 A. Raising the threshold risks switching more current during a fault. No single reference value covers both 60 A operation and the previous 72 A switching study across these assumptions.
