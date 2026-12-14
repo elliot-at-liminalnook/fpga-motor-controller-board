@@ -151,3 +151,5 @@ Run `python3 -B -m revc.native servo` and `python3 -B -m revc.joint` for the [tw
 Run `python3 -B -m revc.tactile` for [37 force replays and a timing sweep](../docs/rev-c/INTERACTION.md). Use `python3 -B -m unittest revc.test.test_tactile` to cross-check the timing calculation and reject malformed inputs.
 
 Run `python3 -B -m revc.native transfer` before `python3 -B -m revc.transfer` for the [weight transfer and failure tests](../docs/rev-c/TRANSFER.md). The second command writes 49 traces to `revc/out/transfer`. Each frame is 50 µs, time stamps use 36 MHz ticks, angles use radians and the traces retain every fifth frame. The modeled switch acts on a mechanical fixture only.
+
+Run `python3 -B -m revc.native flux`, `python3 -B -m revc.saturation` and `python3 -B -m revc.margin` in order for the [saturation study](../docs/rev-c/SATURATION.md). The second command replays winding voltage with pinned motulator in a network-isolated work area. The [threshold sweep](evidence/margins.csv) compares simultaneous residual and pulse errors. Run `python3 -B -m unittest revc.test.test_saturation revc.test.test_margins` for quick numerical checks and incomplete-input tests.

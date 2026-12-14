@@ -1,0 +1,25 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "energy_error_J": 1.16997694199e-07,
+    "iterations": 4,
+    "peak_flux_error_Vs": 6.18506626779e-15,
+    "radius_error_A": 7.73034371138e-10,
+    "slope_relative": 1.61042417029e-10,
+    "steps": 226800,
+    "sum_A": 1.70530256582e-12
+  },
+  "sources": {
+    "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "revc/plant/flux.hpp": "6d9ff6a84eba4ea907575fd8eeabc137aa7370f9cf5b17e4f53ff9297b0667d1",
+    "revc/test/flux.cpp": "07adf2354e2b6b6ae37ba035da96e758d7400f853f76d1bba17f27f6c3a0226f"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

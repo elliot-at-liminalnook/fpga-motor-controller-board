@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C19 · engineering, December 14.** Keep [winding saturation](docs/rev-c/SATURATION.md) in overload trials. At 50.4 V and 60 kHz one severe example reached 72.82 A after a writer fault. Dropping demand from 60 to 50 A left the fault peak at 72.83 A. First reduce sensing error or choose a suitable winding. Extra series inductors carry heat, cost and saturation risk.
+
 **D-C18 · engineering, December 14.** Test [the load on both sides of a transfer](docs/rev-c/TRANSFER.md). Continuous comparison caught three false readings that final checks accepted. Even both readings together missed a load removed 50 µs before release. A short powered hold helped when the extra measurements failed. Preserve the hard veto, manual restart and independent mechanical support.
 
 **D-C17 · engineering, December 14.** Carry a [direct contact sensor option](docs/rev-c/INTERACTION.md) for tactile tasks. Internal torque reached the simulated heavy threshold 9.70 ms after a push with play. A contact sensor reached it in 0.12 ms. Control approach energy before contact since overload can defeat active yielding.

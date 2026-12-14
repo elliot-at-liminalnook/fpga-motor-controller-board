@@ -38,6 +38,8 @@ A [matched force replay](docs/rev-c/INTERACTION.md) changed duty within 450 µs 
 
 The [brake handoff](docs/rev-c/TRANSFER.md) used load measurements to reduce the simulated imbalance from 9.32 to 0.020 N·m after unloading. A change during sensing delay escaped. With the brake open a power failure allowed 17.50° of travel. A broken shaft allowed 20.30°. No release output or real support has been qualified.
 
+The [nonlinear motor test](docs/rev-c/SATURATION.md) ran 83,520 fault injections including repeated settings and resolutions. Two solvers agreed to within 0.42 mA on the refined replay. With a severe assumed loss of inductance, a 50 A command or 100 kHz switching still allowed faults above 72 A. The real magnetic curve, sense error and response remain unverified.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

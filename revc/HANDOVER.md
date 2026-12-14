@@ -36,6 +36,8 @@ Use the [force replay](../docs/rev-c/INTERACTION.md) to distinguish fast sensing
 
 In the [49 load transfers and faults](../docs/rev-c/TRANSFER.md), checking each side continuously prevented three false openings. A late change of payload, common sensor scaling, delayed braking, lost power and transmission failure remain open. Keep a mechanical path that carries the load while the brake is open.
 
+Keep the [saturation and detector comparison](../docs/rev-c/SATURATION.md) alongside the linear trial. Compare the two senses of error even after finding a setting. A threshold can improve fault protection and still clip normal motion. Recheck direct short protection separately.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
