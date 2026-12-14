@@ -1,5 +1,7 @@
 # Current distribution in the Revision B copper
 
+[The cooling comparison](COOLING.md) uses the six copper layers and all 1,131 component locations. It compares additional contact strips, forced airflow and fewer switching events in a hold.
+
 **Move all six motor wires closer to their current-sensing resistors.** In the single-phase trial this saved 0.67 W on each wire path carrying 60 A. A second change to the copper on the switch side reduced the hottest square there by 26% or more. Both changes keep the number of plated holes constant. This is an electrical model of the board at a uniform 100 °C. No temperature or operating-time rating follows from it.
 
 See [the switching loops](LOOPS.md) for fast current changes, capacitor sharing and the circuit model for voltage spikes.
