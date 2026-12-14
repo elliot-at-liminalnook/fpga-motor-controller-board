@@ -128,6 +128,14 @@ class Placement(unittest.TestCase):
                     ('SENSA.CRX',245.8,92.2,180),('SENSA.TD',249.45,92.4,180),
                     ('SENSA.ADC',220.85,96.75),('SENSA.CDP',222.45,100,-90)]:
             b.place(*rec)
+        # Restore the long ink marks in this old failure. The live jack
+        # now protrudes through the panel and its two marks end earlier.
+        from layout import k,xy
+        tips=[s for s in b.placed['ETH.J'].GraphicalItems()
+              if s.GetLayer()==k.F_SilkS and xy(s.GetEnd())[0]>290.]
+        self.assertEqual(len(tips),2)
+        for s in tips:
+            s.SetEnd(pt(294.75,xy(s.GetEnd())[1]))
         r=drc(b.output(OUT/'proof-ports'),show=0)
         types=Counter(v['type'] for v in r['violations'])
         self.assertEqual(types['courtyards_overlap'],6)

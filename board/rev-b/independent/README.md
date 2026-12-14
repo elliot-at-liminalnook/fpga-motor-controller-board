@@ -10,6 +10,8 @@ The [independent signal study](SI.md) compares controlled lines and actual pad t
 
 [The two heating models](THERMAL.md) flag overheating at 30 A per motor with both cooling options. They disagree about warm-up. This blocks timing claims.
 
+[The CadQuery fit check](CLEARANCE.md) caught a panel collision at the Ethernet jack. Run it after the [package checks](../qualification/README.md). It exports and reopens a fitted STEP model for space planning.
+
 [The footprint check](ORIENTATION.md) found the Ethernet connector hole spacing and four kinds of solder or contact geometry to review. It covers all custom footprints.
 
 Two circuit solvers [reproduced the voltage spikes and fault input problem](XYCE.md). Six [FPGA proofs](FORMAL.md) cover command exclusion, vetoes, restart, expiry, support and recorder isolation.

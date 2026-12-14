@@ -36,6 +36,23 @@ class Printing(unittest.TestCase):
         self.assertAlmostEqual(dots[0]['area_mm2'],math.pi/4.)
         self.assertAlmostEqual(dots[0]['ratio_125um'],2.)
 
+    def test_regulator_recess(self):
+        refs='U902 C906 C907 C908 L902 R903 R904 C905 L901'.split()
+        a,idx,shapes=aperture_set(self.sample(*refs))
+        trial=alternate(a,idx,shapes)[0][0]
+        self.assertTrue(trial['overlap'])
+        group=alternate(a,idx,shapes,group=True)[0][0]
+        self.assertFalse(group['overlap'])
+        self.assertEqual(group['nearest'],'C905')
+        self.assertAlmostEqual(group['remaining_mm'],.23)
+        self.assertEqual(a[idx['U902'][0]]['alternate_um'],95)
+        self.assertEqual(a[idx['U902'][0]]['grouped_um'],100)
+        other=self.sample(*refs)
+        for p in other['C905']['pads']:
+            p['x']+=.25
+        a,idx,shapes=aperture_set(other)
+        self.assertTrue(alternate(a,idx,shapes,group=True)[0][0]['overlap'])
+
     def test_rounding_matters(self):
         corner=next(p for p in self.sample('U2401')['U2401']['pads'] if p['pin']=='6')
         self.assertFalse(print_risk(metrics(corner),100))

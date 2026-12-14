@@ -135,7 +135,8 @@ def jack():
     out.append(mark(-1.3,0))
     for y in (-3.74,12.63):
         line('F.SilkS',(-5.85,y),(4.3,y),.12)
-        line('F.SilkS',(7.4,y),(19.75,y),.12)
+        # End before the board edge. The jack projects through the panel.
+        line('F.SilkS',(7.4,y),(15.4,y),.12)
     line('F.SilkS',(-5.85,-3.74),(-5.85,12.63),.12)
     def hole(number,x,y,dia,land):
         kind='np_thru_hole' if number=='' else 'thru_hole'

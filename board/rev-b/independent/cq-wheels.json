@@ -1,0 +1,79 @@
+[
+  {
+    "name": "cadquery-ocp",
+    "version": "7.9.3.1.1",
+    "filename": "cadquery_ocp-7.9.3.1.1-cp314-cp314-manylinux_2_31_x86_64.whl",
+    "sha256": "90bd856454f4d2df2829523f69c21e6e0c4d58d4349ec9c603ac11b1474c5486",
+    "size": 67917572,
+    "url": "https://files.pythonhosted.org/packages/fd/af/ce059bea32a624ec3c21b894c37e2c5ed1a03f2e4f8a6be99efb486be376/cadquery_ocp-7.9.3.1.1-cp314-cp314-manylinux_2_31_x86_64.whl",
+    "requires": [
+      "cadquery-ocp-proxy==7.9.3.1.1",
+      "vtk==9.6.2"
+    ],
+    "index_sha256": "b370db6070bf0637007726523b69b019aebdf7aff57d223eb4f69c7d643a9904",
+    "author": "Bernhard Walter, CadQuery/OCP contributors",
+    "upstream": "https://github.com/CadQuery/OCP",
+    "license": "Apache-2.0 bindings, OCCT under LGPL-2.1 with OCCT exception",
+    "index": "https://pypi.org/pypi/cadquery-ocp/7.9.3.1.1/json"
+  },
+  {
+    "name": "cadquery-ocp-proxy",
+    "version": "7.9.3.1.1",
+    "filename": "cadquery_ocp_proxy-7.9.3.1.1-py3-none-any.whl",
+    "sha256": "ca4164ec4b54956d9fc3e68c67d555b5486cb963c2f71e18df005ba16b921c91",
+    "size": 3322,
+    "url": "https://files.pythonhosted.org/packages/30/c0/04e9363a99fee892de2776820e3dcf04f8825b6edc9580efe3416c9465a7/cadquery_ocp_proxy-7.9.3.1.1-py3-none-any.whl",
+    "requires": [],
+    "index_sha256": "a77a6389005c38a76aa056aa3f247f416815aff4a9880849cfefaeb018bba56b",
+    "author": "Bernhard Walter",
+    "upstream": "https://pypi.org/project/cadquery-ocp-proxy/",
+    "license": "Apache-2.0",
+    "index": "https://pypi.org/pypi/cadquery-ocp-proxy/7.9.3.1.1/json"
+  },
+  {
+    "name": "multimethod",
+    "version": "1.12",
+    "filename": "multimethod-1.12-py3-none-any.whl",
+    "sha256": "fd0c473c43558908d97cc06e4d68e8f69202f167db46f7b4e4058893e7dbdf60",
+    "size": 10646,
+    "url": "https://files.pythonhosted.org/packages/af/98/cff14d53a2f2f67d7fe8a4e235a383ee71aba6a1da12aeea24b325d0c72a/multimethod-1.12-py3-none-any.whl",
+    "requires": [],
+    "index_sha256": "5bc9a13340a61cdb75bc6d1719fd96bd4bcec2395681e2001562faabaecae138",
+    "author": "Aric Coady",
+    "upstream": "https://github.com/coady/multimethod",
+    "license": "Apache-2.0",
+    "index": "https://pypi.org/pypi/multimethod/1.12/json"
+  },
+  {
+    "name": "runtype",
+    "version": "0.5.3",
+    "filename": "runtype-0.5.3-py3-none-any.whl",
+    "sha256": "ea8cc6828217ebfda5c159dce969e832efd865a09d6ad1fc993f5bf5e1a627ee",
+    "size": 31944,
+    "url": "https://files.pythonhosted.org/packages/80/db/879902580d720925092c86eaab2ceee7493e2fadbb5b718f54289b04d277/runtype-0.5.3-py3-none-any.whl",
+    "requires": [],
+    "index_sha256": "ddda308b3198103a17a36aed4fee433d8491b0db66190dbbab5fb8c5579a5ff9",
+    "author": "Erez Shinan",
+    "upstream": "https://github.com/erezsh/runtype",
+    "license": "MIT",
+    "index": "https://pypi.org/pypi/runtype/0.5.3/json"
+  },
+  {
+    "name": "vtk",
+    "version": "9.6.2",
+    "filename": "vtk-9.6.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "sha256": "5f64288a71b313251300bc798458848aabbfd241230546ce75af90b8e099f14b",
+    "size": 146043416,
+    "url": "https://files.pythonhosted.org/packages/bb/84/80465e452292a219e4b72bded477cee155f9ec44b856e3a877e0f95eba54/vtk-9.6.2-cp314-cp314-manylinux2014_x86_64.manylinux_2_17_x86_64.whl",
+    "requires": [
+      "matplotlib>=2.0.0",
+      "numpy>=1.9; extra == \"numpy\"",
+      "wslink>=1.0.4; extra == \"web\""
+    ],
+    "index_sha256": "52e207de78e64a43284635be4be3791165889aa057cfeeec86c917998cbbf43d",
+    "author": "Kitware and VTK contributors",
+    "upstream": "https://vtk.org/",
+    "license": "BSD-3-Clause and bundled notices",
+    "index": "https://pypi.org/pypi/vtk/9.6.2/json"
+  }
+]

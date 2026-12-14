@@ -111,3 +111,7 @@ Reproduce failures before editing the source. Rerun the checks that depend on a 
 ### Next phase after the package
 
 **Queued by the owner, December 14 at 00:32 UTC.** Continue manufacturer dimensional verification, all-part qualification, the existing independent checks and the manufacturing package. Start [the closed-loop motor test bench](ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) once those deliverables are complete. Preserve the project and session deadlines and the last four hours. If this window ends first, carry the complete test plan and the final design hashes to the next window. The queued work has no current pass credit.
+
+### The clearance check forced one layout correction
+
+On December 14 at 04:01 UTC the [CadQuery run](board/rev-b/independent/CLEARANCE.md) confirmed a 4 mm jack move clears the proposed panel. Use PCB `7cf915dd` for updated switching, thermal, signal, qualification and archive checks. Preserve the fitted STEP as planning geometry only. The offset cutout and the [printing trial](board/rev-b/qualification/PRINT.md) still need mechanical and assembly confirmation.

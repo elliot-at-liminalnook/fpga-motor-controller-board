@@ -1,5 +1,7 @@
 # Revision B decision record
 
+**December 14 · Leave room for a panel at J2401.** The original jack position blocked a flat case wall. Move the jack and protection device 4 mm toward the edge. The matched lines grow by 4 mm. Keep the 294 mm outline and both cooling strips. This preserves a case option with [explicit registration limits](board/rev-b/independent/CLEARANCE.md). It does not commit the robot to an enclosure.
+
 [Power and protection](revb/RECOVERY.md) · Owner direction on December 13 covers offline bug fixes and optimization until 08:00 EST. Investigate local damping, independent inhibition and continuous mechanical support. Component choices remain provisional.
 
 ## Owner review

@@ -2,6 +2,8 @@
 
 **Active priority** — [Revision B physical design](board/rev-b/README.md) through the [manufacturing package](REV-B-PLAN.md#physical-board-run). The earlier checkpoint below describes the model and single-leg study. No physical work is authorized.
 
+**PCB `7cf915dd` moves the Ethernet jack 4 mm.** [CadQuery and the dimensional check](board/rev-b/independent/CLEARANCE.md) agree on 1,054 distances. The old position put the suggested panel through the board. The new one clears by 1.56 mm. The 1,220-solid fitted STEP reopened and five deliberate collisions were detected. The lateral fit, harness and [stencil process](board/rev-b/qualification/PRINT.md) remain open.
+
 **PCB `687ca4dd` uses two [standard feedback values](board/rev-b/qualification/LOGIC.md).** It passed 100 board tests, 70 qualification tests and 20 power and sensor tests. The schematic, solder clearance and filled layout pass. The comparison covers 145 component codes. The startup estimate peaks at 2.817 A. A rising regulator fault could still put 3.520 V on an FPGA bank before the motor stop trips. The module supply stays connected. Preserve that fault for review.
 
 **PCB `44287182` adds [a delayed logic supply](board/rev-b/qualification/LOGIC.md).** The 5 V demand estimate fell from 3.47 A to 2.83 A under the high startup load. All 100 board regressions, 70 component tests and 20 related supply and sensor tests passed. The [passive checks](board/rev-b/qualification/STRESS.md) now compare two manufacturer sources for every small resistor and ceramic capacitor.

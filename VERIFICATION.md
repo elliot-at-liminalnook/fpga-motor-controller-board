@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**Require a fresh [mechanical comparison](board/rev-b/independent/CLEARANCE.md) after changes to packages or placement.** Compare the two populations, thermal interfaces and panel against independent solid geometry. Reopen the fitted STEP. Preserve the five collision examples and the [stencil step failure](board/rev-b/qualification/PRINT.md).
+
 [Requirements](REQUIREMENTS.md) give the target numbers and [risk register](docs/rev-b/AUDIT.md) gives the A counterexamples. **No B gate is signed off.** Numeric planning scripts only test their equations and fixtures. A passing replay of a failure confirms that the test still detects it.
 
 ```text

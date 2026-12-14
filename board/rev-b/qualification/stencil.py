@@ -137,8 +137,22 @@ def neighbors(a,groups,shapes):
                        thin_side_screen_mm=round(rule,5),remaining_mm=round(gap-rule,6))
 
 
-def alternate(a,groups,shapes):
-    """Retain Hirose's nominal 120 µm. Ask about two 95 µm reliefs on the PHY.
+def thin_region(a,groups,shapes,obstacles,ref,members,t):
+    import shapely as sh
+    xmin,ymin,xmax,ymax=sh.total_bounds([shapes[k] for r in members for k in groups[r]])
+    d=.036*(120-t)
+    rect=sh.box(xmin-d,ymin-d,xmax+d,ymax+d)
+    nearby=obstacles.query(rect,predicate='dwithin',distance=10.)
+    distance,pin=min((rect.distance(shapes[j]),j) for j in nearby if a[j]['ref'] not in members)
+    return dict(ref=ref,includes=' '.join(sorted(members)),thickness_um=t,
+                left_mm=round(xmin-d,6),top_mm=round(ymin-d,6),
+                right_mm=round(xmax+d,6),bottom_mm=round(ymax+d,6),nearest=a[pin]['ref'],
+                remaining_mm=round(distance,6),overlap=bool(rect.intersects(shapes[pin])))
+
+
+def alternate(a,groups,shapes,group=False):
+    """Screen local recesses with a 120 µm main foil. Keep the 95 µm comparison.
+
 
     Calculate optimistic rectangular local windows and how near the remaining
     deposits are. The critical distance is to the rectangle, not only the pins.
@@ -148,19 +162,15 @@ def alternate(a,groups,shapes):
     regions=[]
     sockets='DF40C-60DS-0.4V(51)'
     challenge=[]
+    supply={'U902','C906','C907','C908','L902','R903','R904'} if group else set()
+    if supply:
+        regions.append(thin_region(a,groups,shapes,obstacles,'U902',supply,100))
     for ref,indices in groups.items():
         item=a[indices[0]]
         thin=item['mpn'] in FINE-{sockets}
-        if thin:
-            xmin,ymin,xmax,ymax=sh.total_bounds([shapes[k] for k in indices])
-            d=.036*(120-95)
-            rect=sh.box(xmin-d,ymin-d,xmax+d,ymax+d)
-            nearby=obstacles.query(rect,predicate='dwithin',distance=10.)
-            distance,pin=min((rect.distance(shapes[j]),j) for j in nearby if a[j]['ref']!=ref)
-            regions.append(dict(ref=ref,thickness_um=95,left_mm=round(xmin-d,6),top_mm=round(ymin-d,6),
-                     right_mm=round(xmax+d,6),bottom_mm=round(ymax+d,6),nearest=a[pin]['ref'],
-                     remaining_mm=round(distance,6),overlap=bool(rect.intersects(shapes[pin]))))
-        t=95 if thin else 120
+        t=100 if ref in supply else 95 if thin else 120
+        if thin and ref not in supply:
+            regions.append(thin_region(a,groups,shapes,obstacles,ref,{ref},t))
         for i in indices:
             row=a[i]
             target=None
@@ -168,8 +178,11 @@ def alternate(a,groups,shapes):
                 target=row['area_mm2']*.2
             elif row['mpn']==sockets:
                 target=.2*.7*.8*.12
-            row.update(alternate_um=t,alternate_ratio=row[f'ratio_{t}um'],
-                       alternate_mm3=round(row['area_mm2']*t/1000,8),drawing_mm3=target,
+            label='grouped' if group else 'alternate'
+            row[label+'_um']=t
+            row[label+'_ratio']=row[f'ratio_{t}um']
+            row[label+'_mm3']=round(row['area_mm2']*t/1000,8)
+            row.update(drawing_mm3=target,
                        short_volume_mm3=None if target is None else round(target-row['area_mm2']*t/1000,8))
             if print_risk(row,t):
                 challenge.append(row['ref'])
@@ -196,13 +209,17 @@ def run(folder):
     steps=list(neighbors(a,groups,shapes))
     alternate_regions,alternate_risks=alternate(a,groups,shapes)
     table(folder/'alternate-steps.csv',alternate_regions)
+    grouped,risks=alternate(a,groups,shapes,group=True)
+    table(folder/'grouped-steps.csv',grouped)
     totals={t:sum(print_risk(item,t) for item in a) for t in THICKNESS}
     tightest=min(x['min_limit_um'] for x in parts)
     limits=[item for item in a if item['limit_um']==tightest]
     hirose=json.loads((HERE/'maker-sources.json').read_text())['hirose_df40']
     checked_file(hirose)
     result=dict(board_sha256=report['board_sha256'],sources=[PRINT,LJ,tdk,hirose],
-        alternate_at_risk=alternate_risks,
+        alternate_at_risk=alternate_risks,grouped_at_risk=risks,
+        alternate_collisions=[r['nearest'] for r in alternate_regions if r['overlap']],
+        grouped_collisions=[r['nearest'] for r in grouped if r['overlap']],
         alternate_cap_gap_mm3=round(sum(row['short_volume_mm3'] for row in a if row['mpn']==TDK),6),printed=len(parts),openings=len(a),
         max_nominal_um=limits[0]['limit_um'],tightest_refs=sorted({v['ref'] for v in limits}),
         challenging=totals,unprinted=[r for r,f in board.items() if r not in groups and not f['no_bom']

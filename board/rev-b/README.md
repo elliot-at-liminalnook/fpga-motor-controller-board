@@ -4,6 +4,8 @@
 
 Use the [plan](../../REV-B-PLAN.md#physical-board-run), [requirements](../../REQUIREMENTS.md), [audit](../../docs/rev-b/AUDIT.md) and [release gates](../../VERIFICATION.md). Measured current, temperature, stopping and isolation claims require real evidence. Do not submit files to any supplier, order, fabricate, program or energize.
 
+**PCB `7cf915dd` fits the proposed panel.** See [the clearance results and STEP model](independent/CLEARANCE.md) for post, socket, connector and rear strip clearances. Recheck the [printing process](qualification/PRINT.md) before assembly.
+
 **Use the corrected solder check.** On the December 14 board it caught 19 vias that the original distance test missed. [See the before and after clearances](qualification/SOLDER.md). Earlier reports that used the original check cannot establish compliance.
 
 [The footprint comparison](independent/ORIENTATION.md) corrected the Ethernet jack shield spacing, two regulators, Ethernet chip and 16 power transistor stencils. Review the mixed solder-volume demands before assembly.

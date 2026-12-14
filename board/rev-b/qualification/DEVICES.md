@@ -1,5 +1,7 @@
 # All 639 contacts on the remaining 27 part numbers agree with the wiring plan
 
+On PCB `7cf915dd` the pin, orientation and land checks passed again. [The clearance comparison](../independent/CLEARANCE.md) also checks all 27 body types with the rest of the board. Moving the Ethernet jack 4 mm toward the edge cleared the proposed front panel. Confirm the cutout alignment with the intended housing.
+
 PCB `161302fec85f4fd3def8f3c4bf55e32ddfb5f7359682350d2b69f738db0fd7cd` passed the [device checks](device_audit.py) at 137 positions. These include 58 intentionally open contacts. The largest change was to [how the board exposes copper and deposits solder under the power switches](TOLL.md). The pin check cannot establish how hot those switches will run or whether a supplier can print that pattern reliably.
 
 ## The coverage includes the parts with special connections

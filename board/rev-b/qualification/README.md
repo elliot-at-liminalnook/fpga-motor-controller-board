@@ -2,6 +2,10 @@
 
 **Engineering evidence only.** The acceptance unit is a manufacturer plus its complete order code. Count distinct uses of the same part separately when the circuit changes the relevant voltage, current, timing, cooling or mounting conditions. The [owner scope](../../../REV-B-PLAN.md#component-qualification-for-every-ordering-code) includes the extracted archive. A checked circuit model or catalog match cannot authorize operation.
 
+## The revised board clears a flat Ethernet panel
+
+PCB `7cf915ddb1ef53346ec36cd5e9f12f9f4bba0facf24a311f92f055698d37e8bf` retains the inventory below. The [body check](../independent/CLEARANCE.md) covers all 145 codes. Keep the jack alignment, plug access and [solder process](PRINT.md) open until the case and assembly process are specified.
+
 ## Standard resistor values cut the total to 145 ordering codes
 
 PCB `687ca4ddcd1b0acab962263c9b998e04c72c53663b7dbc3fa5b5fd90e2778937` passed the source comparison at all 1,157 electrical references. The 1,177 board positions include 20 mounting holes. The 1,131 components comprise 1,130 fitted parts and R2304 left open. The 4,054 named or connected pads map to 4,053 symbol pins. The 26 test and wire lands account for the two other codes in the parts list. The [logic supply check](LOGIC.md) uses two resistor values already on the board. Check availability of C911 at 130 pF.
@@ -49,8 +53,10 @@ Run these commands from `board/rev-b` with freshly generated schematic, board an
   python3 -B fields/metal.py
   python3 -B qualification/toll.py
   python3 -B qualification/device_audit.py
+  python3 -B qualification/envelope.py
+  independent/run.sh clearance
   python3 -B -m unittest discover -s qualification -p 'tests_*.py'
 )
 ~~~
 
-Read `out/qualification/live/reconciliation.json` first. The [pad comparison](LANDS.md) uses 82 maker sheets for 847 placements. The [voltage correction](BIAS.md) covers all 308 X7R capacitor uses. The [TI package and connection checks](TI.md) cover 37 codes and 1,673 pins. The [27 remaining device codes](DEVICES.md) account for 639 more contacts. The [module audit](MODULE.md) links both physical sockets to the Sipeed and Gowin pin lists. The [print study](PRINT.md) checks the entire stencil. The [power transistor check](TOLL.md) reads Infineon's drawing vectors and compares the actual copper. Read the pin-level exceptions and printing limits before considering an assembly process. All evidence here is calculated or read from drawings. Real parts and process tolerances remain untested.
+Read `out/qualification/live/reconciliation.json` first. The [pad comparison](LANDS.md) now uses 81 maker sheets for 854 placements. The [voltage correction](BIAS.md) covers all 310 X7R capacitor uses. The [TI package and connection checks](TI.md) cover 37 codes and 1,681 pins. The [27 remaining device codes](DEVICES.md) account for 639 more contacts. The [module audit](MODULE.md) links both physical sockets to the Sipeed and Gowin pin lists. The [print study](PRINT.md) checks the entire stencil. The [power transistor check](TOLL.md) reads Infineon's drawing vectors and compares the actual copper. Read the pin-level exceptions and printing limits before considering an assembly process. All evidence here is calculated or read from drawings. Real parts and process tolerances remain untested.
