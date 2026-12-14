@@ -71,6 +71,28 @@ def clarke():
     yield Check('clarke_inputs',body,'foc_core2','prove',10,'PASS','smtbmc z3')
 
 
+def witness():
+    body=(HERE/'rtl/witness.sv').read_text()+'\n'+(FORM/'witness.sv').read_text()
+    for key,top,old,new in (
+        ('width','compare_proof','wire signed [16:0] delta','wire signed [15:0] delta'),
+        ('sign','sum_proof','+$signed(current[2])','-$signed(current[2])'),
+        ('clear','witness_proof','fault<=fault|observed','fault<=observed'),
+        ('valid','witness_proof','!valid || (primed','(primed')):
+        yield Check('witness_'+key,change(body,old,new),top,'bmc',7,'FAIL')
+    yield Check('witness_reach',body,'witness_proof','cover',8)
+    yield Check('witness_distance',body,'compare_proof','prove',4,'PASS','smtbmc z3')
+    # Partition by three current sign bits. Every 48-bit word falls in
+    # exactly one bin. Negative fixtures retain the unrestricted top.
+    for k in range(8):
+        ports="input wire [47:0] primary);"
+        parts=[]
+        for j in (2,1,0):
+            parts.extend([f"1'b{(k>>j)&1}",f"bits[{j*15+14}:{j*15}]"])
+        top="input wire [44:0] bits);\n    wire [47:0] primary={"+','.join(parts)+"};"
+        yield Check('witness_sum'+str(k),change(body,ports,top),'sum_proof','prove',3)
+    yield Check('witness_latch',body,'witness_proof','prove',6)
+
+
 def lane():
     body=(HERE/'rtl/allowance.sv').read_text()+'\n'+(FORM/'lane.sv').read_text()
     yield Check('lane_reset_conflict',change(body,'blocked<=revoke;','blocked<=0;'),
@@ -166,7 +188,7 @@ def verify(record=False,group='allowances',only=''):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--record',action='store_true')
-    ap.add_argument('group',choices=['allowances','lane','guard','clarke'],nargs='?',default='allowances')
+    ap.add_argument('group',choices=['allowances','lane','guard','clarke','witness'],nargs='?',default='allowances')
     ap.add_argument('--only',default='')
     a=ap.parse_args()
     verify(a.record,a.group,a.only)

@@ -24,6 +24,8 @@ The [overload intervals](../docs/rev-c/CURRENT.md) favor a separate comparator o
 
 The [running detector experiment](../docs/rev-c/WATCH.md) compares three frequencies for the low-inductance load. Carry forward 60 and 100 kHz. The 72 A boundary is numerically unresolved with a sustained 25 mV shift at high speed. Losing the sensor defeats this path.
 
+The [three current ranges](../docs/rev-c/PRECISION.md) exposed a silent doubling of delivered current. The [two-sensor comparison](../docs/rev-c/WITNESS.md) catches the separate gain fault. Keep the shared gain, wrong lead order and stale-value failures. Sampling at the wrong times can also stop healthy drives.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

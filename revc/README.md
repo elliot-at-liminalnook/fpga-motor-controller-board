@@ -131,3 +131,7 @@ Run `python3 -B -m revc.native hall` to check the response against known steps a
 ## Check three current ranges on the same drive
 
 Run `python3 -B -m revc.precision` for the [finger, arm and heavy-joint tests](../docs/rev-c/PRECISION.md). These reuse the C control loop with a separate profile and a speed fixture. Keep the half-gain case and the incorrect ratio. They test different ways a plausible signal can be wrong.
+
+## Check the backup current measurements
+
+Run `python3 -B -m revc.formal_run witness` for the digital proofs and then `python3 -B -m revc.witness` for [two measurement paths](../docs/rev-c/WITNESS.md). The harness retains missed and nuisance cases. It executes the digital comparison with an ideal transfer of the separate converter result.
