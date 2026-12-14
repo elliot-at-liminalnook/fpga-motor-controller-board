@@ -48,6 +48,7 @@ Keep the current copper and solder mask together. The Ethernet shield copper run
 
 ## Protection still requires independent evidence
 
+- The U1501 reset supervisor has only 1.56 mV of modeled release margin in the limiting idle case. Check supply ripple, load during reset, clock startup and the controller pin configuration. The running voltage check alone cannot verify startup.
 - A fault through the 3.3 V regulator can overvoltage the controller module. A logic stop cannot protect an overstressed supply. Verify independent isolation and real fault energy.
 - Gate switching, fault detection, power changes, braking and cooling use models. Verify the alarm path with the real supply, wiring, actual motors and component tolerances before specifying operating limits. The bulk capacitor ripple and damping resistor pulse limits are open.
 - A hanging joint needs support independent of electrical drive. The two channels share power, stop and control hardware. Loss of supply or permission can remove both torques. Preserve the startup test, deliberate restart, fuse, precharge, energy absorption, supervision and fault isolation requirements.

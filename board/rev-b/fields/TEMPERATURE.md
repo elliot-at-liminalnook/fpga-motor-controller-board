@@ -34,6 +34,10 @@ At an actual 100 °C the nominal divider produces 291.78 mV. A 0.86 mV sampling 
 
 A 3.465 V divider with two equal 10 kΩ resistors dissipates 0.300 mW in the sensor. Using TDK's approximate 3 mW/K dissipation gives 0.10 °C self-heating in that fixture. The sensor’s location and thermal lag limit what it can detect during fast overloads. Verify pulse stress separately.
 
+## A data transition can consume the static cold margin
+
+The current board `e631886711e3` shows at least 37.67 mV of cold margin, 40.49 mV of open-sensor margin and 252.77 mV of short-circuit margin in 684 static fitted cases. Those margins exclude nearby switching signals. The [longer data pattern at U1401](TEMP-NOISE.md) crosses the simulated threshold by 10.09 mV on motor A. The response to these sub-nanosecond excursions is unverified.
+
 ## The revised divider separates broken sensors from cold sensors
 
 The 590 kΩ tap and 3.32 kΩ detector give at least **37.69 mV** between the coldest normal signal tested and the open-sensor threshold. All six legs also detect a short and an open with a converter pin forced to either supply. This table uses PCB SHA-256 prefix `b85b2ac658ee` and 0.05 mm local mesh spacing. Positive margins pass the stated static case.

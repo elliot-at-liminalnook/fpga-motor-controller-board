@@ -1,5 +1,7 @@
 # Delay the 3.3 V supply until the 5 V rail can support it
 
+**Include the [separate U1501 release check](STARTUP.md).** The charging study below checks the upstream load. At the supervisor the installed divider can leave only 1.6 mV of modeled margin to the high reset release threshold. Check ripple and the actual startup loads before accepting this choice.
+
 **Choose TPS628303KRZER with a separate start detector.** The [original U902 circuit](BIAS.md) exceeds the output capacitor range in the [TLV62569P data sheet](https://www.ti.com/lit/ds/symlink/tlv62569.pdf#page=10). Changing the regulator alone can still overload its 5 V source at startup. With the detector and standard resistors, the worst estimated demand falls from 3.46 A to 2.82 A. U901 is a 3 A part. This justifies the extra hardware and a controlled startup test. It cannot establish stability or a safe physical operating limit.
 
 The comparison starts from PCB `161302fec85f4fd3def8f3c4bf55e32ddfb5f7359682350d2b69f738db0fd7cd`. To reproduce it, run `python3 -B qualification/logic_supply.py` after the [bias check](README.md). The [test](tests_logic_supply.py) also models the original capacitor values on later boards. See the [manufacturer register](../datasheet-log.md#33-v-regulator-replacement-study-december-14).

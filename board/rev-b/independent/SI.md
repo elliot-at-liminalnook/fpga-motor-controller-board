@@ -1,6 +1,6 @@
 # Where traces change impedance or couple into a neighbor
 
-**The Ethernet routes are close to target on average. The sensors need a separate interference check.** These are calculations on filled board `bffa57f7f86e10740a33228b5a2e2b6531dd28a28ba09faefbe9628e4e7d7adf`. They are not measurements, bit error rates or a supplier stack approval.
+**The Ethernet routes are close to target on average. The sensors need a separate interference check.** These are calculations on filled board `e631886711e3396d03088405a5d8bb518c564e266311212975fcb70307b5f1b6`. They are not measurements, bit error rates or a supplier stack approval.
 
 ## Ethernet and clock
 
@@ -17,6 +17,10 @@ The primary [two-dimensional model](../microstrip.py) and the independent [kisi 
 The [primary readback](../signal_audit.py) sampled the three lines across each routed strip every 50 µm. The earlier U2401 contact correction had left the transmit lines 62.8 µm apart in total length. The revised routing measures from the new pad centers. Moving J2401 for [panel clearance](CLEARANCE.md) added 4.000 mm to each pair member. All 42,705 sampled points had a return. The primary test excludes the 1.4 mm radius at each jack pin. The independent missing sections all start at those pins and lie within this transition. Treat their impedance as unknown. The 5% mean comparison is a sensitivity test against the uniform model. Independent lengths must agree within 5 µm, half the artwork skew limit.
 
 The segments more than 10% from target account for 1.355 mm on each pair member and 1.525 mm on the clock. The two 0.565 mm pair sections pass through the protection contacts at U2402. The last 0.225 mm enters U2401. The low clock section runs about 0.95 mm through the R2408 strap pad, starting 52.67 mm from J2502.51. Clock strap parasitics are estimated. Keep the connector and shunt load in a future three-dimensional or measured check. Do not narrow the solder lands just to change the local result.
+
+## A trace beside the temperature input may cause a false shutdown
+
+**Check the motor A phase U temperature signal at U1401 pin 6.** The [routed pickup model](../fields/TEMP-NOISE.md) follows the largest analog flag from this scan. A four-bit trial leaves 0.032 mV in one cold case. A separate study with a finer line model and up to 64 prior bits crosses the threshold by 10.09 mV in its limiting case. That history spends 0.378 ns in total above the threshold. Check how the comparator responds and whether the modulator can produce the pattern. A real interruption remains unverified.
 
 ## Coupling screening
 
