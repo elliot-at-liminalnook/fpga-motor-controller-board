@@ -1,6 +1,6 @@
 # Revision C will compare architectures before choosing one
 
-**Start after the Revision B checkpoint.** The owner authorized a 24-hour architecture study in this main thread on December 14 at 13:25 UTC. If B closes at 19:48 UTC, the study runs until December 15 at 19:48 UTC. At intake the session limit was December 15 at 01:48:06 UTC. Check the actual runtime at each handoff. Carry forward unfinished work if it stops earlier. Preserve the elapsed and remaining allocation. This window sets no layout or manufacturing deadline.
+**Start after the Revision B checkpoint.** The owner authorized a 24-hour architecture study in this main thread on December 14 at 13:25 UTC. If B closes at 19:48 UTC, the study runs until December 15 at 19:48 UTC. On December 14 at 13:48 UTC the runtime extended to December 15 at 13:48:09 UTC. That covers B and the first 18 hours of C. Check for a further extension at handoff. Carry forward unfinished work if it stops earlier. Preserve the elapsed and remaining allocation. This window sets no layout or manufacturing deadline.
 
 ## The decision must earn an implementation
 

@@ -1,6 +1,6 @@
 # Revision B remains on engineering hold
 
-**December 14 at 13:25 UTC. Finish B, then start [Revision C](../../REV-C-PLAN.md) in this thread.** Complete qualification against the exported archive and preserve the engineering hold. Limit new B investigations to defects that affect the checkpoint. Reserve 15:48–19:48 UTC for the final retests, exports, independent readback and documentation. Use the integrated motor simulation to compare alternatives during C. At intake the runtime covered about six of C’s requested 24 hours. Recheck the actual limit before handoff.
+**December 14 at 13:25 UTC. Finish B, then start [Revision C](../../REV-C-PLAN.md) in this thread.** Complete qualification against the exported archive and preserve the engineering hold. Limit new B investigations to defects that affect the checkpoint. Reserve 15:48–19:48 UTC for the final retests, exports, independent readback and documentation. Use the integrated motor simulation to compare alternatives during C. The 13:48 UTC refresh covers about 18 of C’s requested 24 hours, through December 15 at 13:48:09 UTC. Recheck the actual limit before handoff.
 
 **December 14, 13:00 UTC. Preserve the [neighboring pad trials](qualification/NEIGHBORS.md) with the final archive.** All 145 order codes are covered. Sampled placements on U2401, U2402 and the six isolated converters can reach two printed nets. The 20 µm trial is a sensitivity comparison. It does not establish process capability. Complete the six-phase comparison, local reset sense and pulse checks. Retain the manufacturing hold.
 
