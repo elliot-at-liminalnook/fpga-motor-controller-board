@@ -28,6 +28,8 @@ The [three ranges](docs/rev-c/PRECISION.md) produced changes of 4.88–4.97 mA f
 
 A [separate digital current check](docs/rev-c/WITNESS.md) stopped the same hidden doubling on the heavy axis at 6.88 A peak winding current. Its arithmetic and reset behavior have formal evidence. Shared gain error, swapped motor leads and apparently fresh frozen feedback remain risks. Slow or poorly timed sampling stopped healthy motors in six trials.
 
+The [direction study](docs/rev-c/DIRECTION.md) rejected all five incorrect lead orders on all three virtual joints when tested at two electrical positions. A 32-count veto did not prevent the light fixture coasting to 51 counts. The physical commissioning gate stays closed.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

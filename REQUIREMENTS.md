@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Revision C derived test for CTL3, SEN1 and SAF2.** Verify [all six winding orders](docs/rev-c/DIRECTION.md) independently of current feedback. Reject insufficient motion and test both signs at two positions. A stationary load, a swapped lead and a stale reading need distinct evidence. Stopping the command cannot establish a travel limit.
+
 **Revision C derived test for SAF2 and ELE1.** Compare normal winding peaks and [wrong switching commands with a live heartbeat](docs/rev-c/WATCH.md) from matched waveforms. Require separate evidence for switching interference, ramp delay, current sensor loss and direct shorts. No modeled response grants a hardware rating.
 
 **Revision C derived test for ELE1, SEN3 and CTL1.** Verify the signed range of all intermediate arithmetic, including the [phase difference](docs/rev-c/ARITHMETIC.md). Compare the command as received, as limited, and against independently evaluated current for both signs. Include stationary angles with maximum phase current and the [earliest protection threshold](docs/rev-c/CARRIER.md). This changes no operating limit.

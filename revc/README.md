@@ -135,3 +135,7 @@ Run `python3 -B -m revc.precision` for the [finger, arm and heavy-joint tests](.
 ## Check the backup current measurements
 
 Run `python3 -B -m revc.formal_run witness` for the digital proofs and then `python3 -B -m revc.witness` for [two measurement paths](../docs/rev-c/WITNESS.md). The harness retains missed and nuisance cases. It executes the digital comparison with an ideal transfer of the separate converter result.
+
+## Challenge motor lead order
+
+Run `python3 -B -m revc.probe` for the [two-position direction experiment](../docs/rev-c/DIRECTION.md). This uses the monitored controller on a free simulated shaft and a disposable winding mapping. The check includes insufficient motion, travel cutoff and missing encoder evidence. Ending a pulse does not stop all motion.

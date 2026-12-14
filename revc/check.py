@@ -19,7 +19,7 @@ COMMANDS=[
     'revc.baseline','revc.partner_check','revc.rotation','revc.schedule','revc.tracking',
     'revc.clarke','revc.formal_run clarke','revc.frames','revc.sweep','revc.trip',
     'revc.native hall','revc.duty','revc.watch','revc.precision',
-    'revc.formal_run witness','revc.witness',
+    'revc.formal_run witness','revc.witness','revc.probe',
 ]
 
 

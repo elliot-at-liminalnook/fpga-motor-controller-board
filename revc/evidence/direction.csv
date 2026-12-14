@@ -1,0 +1,58 @@
+test,at_zero,at_90,both,max_travel_mrad,largest_A,largest_mJ,moving_at_end_rad_s,A0,B0,A90,B90
+P_reference_UVW,True,True,True,2.1061763,0.19834614,0.86063414,0.46039512,consistent,consistent,consistent,consistent
+P_reference_UWV,False,True,False,2.0997148,0.19834578,0.85971919,0.45697854,reversed,reversed,consistent,consistent
+P_reference_VUW,True,False,False,1.1048586,0.20067736,0.80953423,0.24949539,consistent,consistent,reversed,reversed
+P_reference_VWU,False,False,False,1.0506661,0.20048537,0.80684774,0.22961459,reversed,reversed,reversed,reversed
+P_reference_WUV,False,False,False,1.0600389,0.20051897,0.80697858,0.23147554,reversed,reversed,reversed,reversed
+P_reference_WVU,True,False,False,1.0930088,0.20041168,0.80938998,0.24716616,consistent,consistent,reversed,reversed
+P_clamped_UVW,False,False,False,0.0,0.20128214,0.78926304,0.0,too little motion,too little motion,too little motion,too little motion
+P_hidden_swap_UWV,False,False,False,0.0,0.20128214,0.78926304,0.0,too little motion,too little motion,too little motion,too little motion
+P_high_mass_UVW,False,False,False,0.53031897,0.20072529,0.80717327,0.11610466,too little motion,too little motion,too little motion,too little motion
+P_low_mass_UVW,False,False,False,4.923174,0.19724449,0.75464892,0.90936726,travel veto,travel veto,travel veto,travel veto
+P_low_current_UVW,False,False,False,0.52801122,0.050494385,0.66719994,0.11498552,too little motion,too little motion,too little motion,too little motion
+P_stale_joint_UVW,False,False,False,2.1061763,0.19834614,0.86063414,0.46039512,too little motion,consistent,too little motion,consistent
+P_stale_rotor_UVW,False,False,False,2.1061546,0.19859001,0.86051192,0.4601397,too little motion,consistent,too little motion,consistent
+P_stale_both_UVW,False,False,False,2.1061546,0.19859001,0.86051192,0.4601397,too little motion,consistent,too little motion,consistent
+P_reverse_input_UVW,False,False,False,2.1043018,0.19834616,0.86051709,0.46014464,interrupt,interrupt,interrupt,interrupt
+P_refined_UVW,True,True,True,2.1058625,0.1983501,0.86058326,0.46033337,consistent,consistent,consistent,consistent
+P_opposed_UVW,False,False,False,3.8408374,0.20046219,0.85043749,0.82294376,travel veto,travel veto,travel veto,travel veto
+P_helped_swap_UWV,False,False,False,5.2547275,0.20117268,0.73754908,1.0964458,travel veto,travel veto,travel veto,travel veto
+P_lossy_UVW,True,True,True,1.0812092,0.20014392,0.82729942,0.16035335,consistent,consistent,consistent,consistent
+arm_reference_UVW,True,True,True,2.0218891,1.0194118,8.2351085,0.15817666,consistent,consistent,consistent,consistent
+arm_reference_UWV,False,True,False,2.018072,1.0204294,8.2234042,0.15735796,reversed,reversed,consistent,consistent
+arm_reference_VUW,True,False,False,1.0535563,1.0212936,7.6869633,0.084812307,consistent,consistent,reversed,reversed
+arm_reference_VWU,False,False,False,1.0085229,1.0203633,7.6744644,0.078980134,reversed,reversed,reversed,reversed
+arm_reference_WUV,False,False,False,1.0203248,1.0202806,7.6775825,0.079773908,reversed,reversed,reversed,reversed
+arm_reference_WVU,True,False,False,1.0415273,1.0205371,7.6982357,0.083959658,consistent,consistent,reversed,reversed
+arm_clamped_UVW,False,False,False,0.0,1.021482,7.4923427,0.0,too little motion,too little motion,too little motion,too little motion
+arm_hidden_swap_UWV,False,False,False,0.0,1.021482,7.4923427,0.0,too little motion,too little motion,too little motion,too little motion
+arm_high_mass_UVW,False,False,False,0.50649208,1.0212176,7.678861,0.039623019,too little motion,too little motion,too little motion,too little motion
+arm_low_mass_UVW,False,False,False,4.7861039,1.0145745,7.0650285,0.31066233,travel veto,travel veto,travel veto,travel veto
+arm_low_current_UVW,False,False,False,0.50767605,0.27096179,4.1108285,0.039718499,too little motion,too little motion,too little motion,too little motion
+arm_stale_joint_UVW,False,False,False,2.0218891,1.0194118,8.2351085,0.15817666,too little motion,consistent,too little motion,consistent
+arm_stale_rotor_UVW,False,False,False,2.0224606,1.02228,8.2527315,0.15812115,too little motion,consistent,too little motion,consistent
+arm_stale_both_UVW,False,False,False,2.0224606,1.02228,8.2527315,0.15812115,too little motion,consistent,too little motion,consistent
+arm_reverse_input_UVW,False,False,False,2.0202622,1.0191861,8.2234098,0.15805215,reversed,consistent,reversed,consistent
+arm_refined_UVW,True,True,True,2.0219082,1.0190602,8.2350176,0.15817699,consistent,consistent,consistent,consistent
+arm_opposed_UVW,False,False,False,3.650752,1.0185099,8.0524257,0.27570845,travel veto,travel veto,travel veto,travel veto
+arm_helped_swap_UWV,False,False,False,4.9950481,1.0205981,6.9842357,0.36631717,travel veto,travel veto,travel veto,travel veto
+arm_lossy_UVW,True,True,True,1.5734861,1.0207676,8.0755231,0.10793212,consistent,consistent,consistent,consistent
+H_reference_UVW,True,True,True,2.020758,3.1754948,31.405578,0.18308389,consistent,consistent,consistent,consistent
+H_reference_UWV,False,True,False,2.0169602,3.1826069,31.363305,0.18215784,reversed,reversed,consistent,consistent
+H_reference_VUW,True,False,False,1.0511876,3.1808796,28.838606,0.097988368,consistent,consistent,reversed,reversed
+H_reference_VWU,False,False,False,1.0084249,3.1969227,28.741805,0.091295769,reversed,reversed,reversed,reversed
+H_reference_WUV,False,False,False,1.0181085,3.1847318,28.755156,0.092203841,reversed,reversed,reversed,reversed
+H_reference_WVU,True,False,False,1.039265,3.1808497,28.851448,0.096995114,consistent,consistent,reversed,reversed
+H_clamped_UVW,False,False,False,0.0,3.1548434,27.859299,0.0,too little motion,too little motion,too little motion,too little motion
+H_hidden_swap_UWV,False,False,False,0.0,3.1548434,27.859299,0.0,too little motion,too little motion,too little motion,too little motion
+H_high_mass_UVW,False,False,False,0.50702442,3.1544801,28.759716,0.045940209,too little motion,too little motion,too little motion,too little motion
+H_low_mass_UVW,False,False,False,4.7708301,3.1615657,27.541733,0.36000598,travel veto,travel veto,travel veto,travel veto
+H_low_current_UVW,False,False,False,0.50533816,0.88311606,20.647182,0.045776676,too little motion,too little motion,too little motion,too little motion
+H_stale_joint_UVW,False,False,False,2.020758,3.1754948,31.405578,0.18308389,too little motion,consistent,too little motion,consistent
+H_stale_rotor_UVW,False,False,False,2.0206868,3.1693516,31.43372,0.18299286,too little motion,consistent,too little motion,consistent
+H_stale_both_UVW,False,False,False,2.0206868,3.1693516,31.43372,0.18299286,too little motion,consistent,too little motion,consistent
+H_reverse_input_UVW,False,False,False,2.0199399,3.1902268,31.373699,0.1830047,reversed,consistent,reversed,consistent
+H_refined_UVW,True,True,True,2.0208116,3.1791658,31.405011,0.18308797,consistent,consistent,consistent,consistent
+H_opposed_UVW,False,False,False,3.6531749,3.1719307,31.241838,0.32012877,travel veto,travel veto,travel veto,travel veto
+H_helped_swap_UWV,False,False,False,4.9996521,3.1670072,27.232732,0.42561436,travel veto,travel veto,travel veto,travel veto
+H_lossy_UVW,True,True,True,1.5153999,3.1838903,30.551493,0.11790959,consistent,consistent,consistent,consistent

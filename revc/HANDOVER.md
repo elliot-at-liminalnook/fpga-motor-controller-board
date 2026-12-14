@@ -26,6 +26,8 @@ The [running detector experiment](../docs/rev-c/WATCH.md) compares three frequen
 
 The [three current ranges](../docs/rev-c/PRECISION.md) exposed a silent doubling of delivered current. The [two-sensor comparison](../docs/rev-c/WITNESS.md) catches the separate gain fault. Keep the shared gain, wrong lead order and stale-value failures. Sampling at the wrong times can also stop healthy drives.
 
+The [two-pose direction test](../docs/rev-c/DIRECTION.md) separates five wrong lead orders in simulation. No drive has established actual travel containment. Use the output and rotor separately, particularly with a flexible mechanical connection.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
