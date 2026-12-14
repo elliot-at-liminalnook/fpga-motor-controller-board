@@ -1,0 +1,8 @@
+{
+  "inputs": {
+    "actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "island.py": "d7e36ce7aa19b31c3224b05f4f275616b3e7b2d34896b0c6309878a1a5b9dcf6",
+    "profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c"
+  },
+  "scope": "Necessary context is a passive isolated three-wire bridge after bounded gate veto. Sufficient voltage screen only. Local bus, no stray switching spikes."
+}

@@ -101,5 +101,5 @@ def isolate(args,work,ro,timeout=180,env=None):
     job=sp.run([*cmd,'--',*args],env={'PATH':'/usr/bin'},capture_output=True,
                stdin=sp.DEVNULL,timeout=timeout,text=True)
     if job.returncode:
-        raise RuntimeError(f'Isolated job failed {job.returncode}\n{job.stdout[-500:]}\n{job.stderr[-1800:]}')
+        raise RuntimeError(f'Isolated job failed {job.returncode}\n{job.stdout[:2400]}\n{job.stdout[-500:]}\n{job.stderr[-1800:]}')
     return job

@@ -80,3 +80,7 @@ Run `python3 -B -m revc.grants`, `python3 -B -m revc.formal_run allowances` and 
 ## Separate holding from emergency braking
 
 Run `python3 -B -m revc.support` then `python3 -B -m revc.fall` for the [mechanical trials](../docs/rev-c/SUPPORT.md). Add `--local` to the first command to validate the manufacturer PDFs in the local cache. The second command compiles a separate mechanical model and checks work, peak travel and step refinement. The motor brake loses its load when the connection breaks. No physical holding capability is established.
+
+## Check a disconnected drive
+
+Run `python3 -B -m revc.island`, `python3 -B -m revc.coast` and `python3 -B -m revc.coast_spice` in order for [passive charging after the switches turn off](../docs/rev-c/ISLAND.md). The last command uses the system ngspice, verified Xyce source and signed serial runtime from the offline cache. Missing tools, incomplete runs, changed software and changed results fail the check. The application limits remain open.

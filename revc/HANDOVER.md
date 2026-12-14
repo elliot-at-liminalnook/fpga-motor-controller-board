@@ -8,6 +8,8 @@ The [architectures](../docs/rev-c/CANDIDATES.md) include purchased and custom dr
 
 The [brake model](../docs/rev-c/SUPPORT.md) separates stationary holding from catching a moving load. Both motor-side brakes let the joint fall after a shaft break. The two direct examples held the separated static load only when already engaged. No candidate has verified independent support. Retain the per-axis release power, weight and controller interface as system costs.
 
+The [isolated-rail check](../docs/rev-c/ISLAND.md) includes independent ngspice and Xyce comparisons. A fixed 48 rad/s test can charge an eight-cell branch above 60 V with all gates disabled. Keep fast local voltage protection, a physically supported external speed range or a qualified local energy path. Recheck transistor voltage separately.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

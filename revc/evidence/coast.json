@@ -1,0 +1,28 @@
+{
+  "dt_ns": [
+    100,
+    50,
+    25
+  ],
+  "inputs": {
+    "actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "coast.py": "dde2d2a3e9a12f0a9a5337f42dda298fb580e6e5c2ce208b1ffc6ed68aa0076d",
+    "island.py": "d7e36ce7aa19b31c3224b05f4f275616b3e7b2d34896b0c6309878a1a5b9dcf6",
+    "profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c"
+  },
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "scope": "Prescribed speed, isolated capacitor, passive bridge after worst imposed delay rise.",
+  "sources": {
+    "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "revc/plant/motor.hpp": "21b63a1c22d296390b6b496698f2350e732960856ace11033f6f1f93cacba0b9",
+    "revc/tools/coast.cpp": "93e0934d2ecf797d9b343d0d4a6269ad2b31efd1da9782a6563850542cfda71f"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

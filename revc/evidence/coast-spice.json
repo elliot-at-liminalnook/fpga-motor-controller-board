@@ -1,0 +1,702 @@
+{
+  "inputs": {
+    "coast.csv": "93b7db29d8634ef304e2fd6aa003755c1a99851f4f161cce1397644004dcc1d5",
+    "coast.py": "dde2d2a3e9a12f0a9a5337f42dda298fb580e6e5c2ce208b1ffc6ed68aa0076d",
+    "coast_spice.py": "9ab4a70d6c83c3dd5963afb25dd91055c66daf94e2753b977fb8609d7edda5bc",
+    "island.py": "d7e36ce7aa19b31c3224b05f4f275616b3e7b2d34896b0c6309878a1a5b9dcf6",
+    "spice.py": "0b939e1735c24ed5a230f0aaa48d1683eb492bb2960f1a5b1d6ea267279e7b5b",
+    "upstream.py": "d4ff24eede4119f475db3483f929253ea1a13cb027ab83433fce389cb02508eb"
+  },
+  "scope": "Circuit solver rail agreement in an isolated motor test. No interconnect spikes.",
+  "tests": [
+    {
+      "case": "H12_8_two0",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "d5afdd496aed04e776d545042b3909fdb36b88af09eb61c9154c6251a677491b",
+          "solver": "ngspice",
+          "steps": 7368,
+          "warnings": []
+        },
+        {
+          "sha256": "2391da283fd3806a4978eaebda6c459570d90f14ce165d1a12a7b1b2003546f4",
+          "solver": "xyce",
+          "steps": 7590,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_two0",
+      "diode": "exponential",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "35a1585a90b49b912f4fc8f037fd70ae8f4be9f5415a85ee306408199ec38c40",
+          "solver": "ngspice",
+          "steps": 7471,
+          "warnings": []
+        },
+        {
+          "sha256": "c3915e058dc9b72eaa1b428130058b3f7bfc8dc2c55b26ca83b8995bb3aafaf0",
+          "solver": "xyce",
+          "steps": 8141,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_drive0",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "9566e85235bb6aee1539f7f4c5185a033c3ae0941ee722f26466c8ab0829cd3d",
+          "solver": "ngspice",
+          "steps": 7563,
+          "warnings": []
+        },
+        {
+          "sha256": "581ad461663401175a4dc1e9c70602765955b734cc1294e3112bc3b1ad7d30c4",
+          "solver": "xyce",
+          "steps": 9843,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_drive0",
+      "diode": "exponential",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "84be60acdb036595b46ebeca0a925c487d08beea120f6f8de54d9405d1a86e3d",
+          "solver": "ngspice",
+          "steps": 8014,
+          "warnings": []
+        },
+        {
+          "sha256": "2cbc6e5e14dbe6c3d0f13e18080e1ada5043ec8b93800479e715d5ed610e43a8",
+          "solver": "xyce",
+          "steps": 10643,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_regen0",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "0e8952ab7cf05a431996d00655cbce23ae5ecd92a5a665513a8de1da2c8b099b",
+          "solver": "ngspice",
+          "steps": 7759,
+          "warnings": []
+        },
+        {
+          "sha256": "048c91863fa68a9a382cd39a7b111e1554b76c201ad9702b6440c3bec06525e2",
+          "solver": "xyce",
+          "steps": 7937,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_regen0",
+      "diode": "exponential",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "071a8c591ac1070168bb203b9c10868cb3a85009f5b315884ba3cda9837311b7",
+          "solver": "ngspice",
+          "steps": 7871,
+          "warnings": []
+        },
+        {
+          "sha256": "fc8e3daae067546f08df90c14574a9efe8c142b7314624a359802669d024a048",
+          "solver": "xyce",
+          "steps": 8621,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H8_8_two0",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "f562616bb0fed102c73e0a894428ed061606bf949ae1bf173c0466588cf92ceb",
+          "solver": "ngspice",
+          "steps": 7895,
+          "warnings": []
+        },
+        {
+          "sha256": "ddd0767fcd639f884328c2d7e8700dcf9596e471a66516f1a0bf9c36ee150464",
+          "solver": "xyce",
+          "steps": 8538,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H8_8_two0",
+      "diode": "exponential",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "3921fe5ae7309f78d21bd82c13cd1e0aad3807d2b2f7a186bdfdc064dd95973f",
+          "solver": "ngspice",
+          "steps": 7821,
+          "warnings": []
+        },
+        {
+          "sha256": "3c8467b38f872b818d7046ee697250f978368a70a3cfe55840cd5ab26b1ec481",
+          "solver": "xyce",
+          "steps": 9209,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_680",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "87b5adcedf2943de16e711eb86abfa56aec6700c8bbde0bd9c0edf99678874c8",
+          "solver": "ngspice",
+          "steps": 7346,
+          "warnings": []
+        },
+        {
+          "sha256": "538fcc48e3f628d1146edf3b92d68d7249c3b8da6ebe0ac0167240b15f56e284",
+          "solver": "xyce",
+          "steps": 7354,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_680",
+      "diode": "exponential",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "83391fd556dc5bed2c1aacf7867f7b850d6cbe6af45585358901114dc35447eb",
+          "solver": "ngspice",
+          "steps": 7489,
+          "warnings": []
+        },
+        {
+          "sha256": "2389c3c7c5914584e3c51e3350455c5a356d0039c0434eb4e5f2edef29642dec",
+          "solver": "xyce",
+          "steps": 7881,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_delay20",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "67f526f3b23b4f7ebe1096b3fadad99c79ff82ecf9851a9b18709250c0f76ec9",
+          "solver": "ngspice",
+          "steps": 7405,
+          "warnings": []
+        },
+        {
+          "sha256": "dfc6cd5e039ce6eaf916387ae910a15dd9b409283777eeed55449368138b9798",
+          "solver": "xyce",
+          "steps": 7909,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_delay20",
+      "diode": "exponential",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "726670df085b39fd8e78eccb1e532eef1d671f8717ed5b9956e23b13b903243e",
+          "solver": "ngspice",
+          "steps": 7815,
+          "warnings": []
+        },
+        {
+          "sha256": "35f5d6601a11dc6c07da4b9c6d64f80ee8275faf3245548fa087a9f551f1b0cf",
+          "solver": "xyce",
+          "steps": 8541,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_extra",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "2a9e2634ea04bc4e8ae8b66bf8bbc6a42076e506213ed2aca2196dba4feafefd",
+          "solver": "ngspice",
+          "steps": 4497,
+          "warnings": []
+        },
+        {
+          "sha256": "c2d04c1436676c2fba38aaa8b435e9212c4a0500ff2e13573b86fb99691b22d9",
+          "solver": "xyce",
+          "steps": 2947,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_extra",
+      "diode": "exponential",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "13e94a0b97d1b7f1efedf011d4a3e8447d6bb1e5a9c4b462123ad414734a62e4",
+          "solver": "ngspice",
+          "steps": 4455,
+          "warnings": []
+        },
+        {
+          "sha256": "50c6090c28de0ebad86d1c1457dca3ca9f6222b0ed1500ac90aba942836ceb81",
+          "solver": "xyce",
+          "steps": 3100,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "arm8_8_two0",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "c31a94fd275c3c6c67538f73148732184a87f72cf63852afc7cbdc85e609f7f8",
+          "solver": "ngspice",
+          "steps": 7098,
+          "warnings": []
+        },
+        {
+          "sha256": "b4f6d9bf0ab92aee4614dfcbcd6dd048f6c279b18b3e00cd67418a72e81f3fcf",
+          "solver": "xyce",
+          "steps": 8717,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "arm8_8_two0",
+      "diode": "exponential",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "e14aaed126f58d10de53a167575c057a7b0e284cc6c95caa5ab45bd2ec3e3ffe",
+          "solver": "ngspice",
+          "steps": 6844,
+          "warnings": []
+        },
+        {
+          "sha256": "cc5e197a647b1ccd81ded1fa7a1805a5dd5d6c7ba62ea78d30555457dee63dc6",
+          "solver": "xyce",
+          "steps": 9307,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "P10_8_two0",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "531e42f18dfd7677759c20e1d2437176b55d4faf73c77614ecea3030763a4c73",
+          "solver": "ngspice",
+          "steps": 4093,
+          "warnings": []
+        },
+        {
+          "sha256": "934a43cf3bb8a89b02d072d21646dde30d18860b03c8d01c998eada0c45dbf77",
+          "solver": "xyce",
+          "steps": 4237,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "P10_8_two0",
+      "diode": "exponential",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "1807a269cbdeb036b3d5c62e41c384c50127bf002dec5c9264dafd42a18c087f",
+          "solver": "ngspice",
+          "steps": 4090,
+          "warnings": []
+        },
+        {
+          "sha256": "7e3fad7a4cfefd2464e9100d280f1354bbc8be711a3e38e873b8c443b95649e1",
+          "solver": "xyce",
+          "steps": 4363,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_10_two0",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "5524fed54e0e0258df744a2137e6820941b1b8d7f511642ad899f95e71e2e84f",
+          "solver": "ngspice",
+          "steps": 7717,
+          "warnings": []
+        },
+        {
+          "sha256": "fae4655e7c22528da88f6a2feed4de391e07d611e76b118ae559719ca9eb29c1",
+          "solver": "xyce",
+          "steps": 8707,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_10_two0",
+      "diode": "exponential",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "909ae89b8f3454e9bee77eced85901bd3334e9a131d0f93c4d075dc0707a75bb",
+          "solver": "ngspice",
+          "steps": 8014,
+          "warnings": []
+        },
+        {
+          "sha256": "b0a58c7f679182de6c204a7981e018122f2bafe5e97621ab06a94973e0c9386f",
+          "solver": "xyce",
+          "steps": 9348,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_12_two0",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "22ca6a703493d0fb206bb375a0509a7bab6871b4ecca68f617c11792dc54513b",
+          "solver": "ngspice",
+          "steps": 8203,
+          "warnings": []
+        },
+        {
+          "sha256": "d04c116146069d4f614bfc568c2a94af7eb20fa433ad1c7309c44a717af952a5",
+          "solver": "xyce",
+          "steps": 9387,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_12_two0",
+      "diode": "exponential",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "bf273ee70a158517ad8eb0a227aee24820c07ecdb443926ec214fbc9cabd5236",
+          "solver": "ngspice",
+          "steps": 8077,
+          "warnings": []
+        },
+        {
+          "sha256": "aa318226349aee57bde18f6c851e14688b63aafa7f42a075fcb3b40f1b2aed91",
+          "solver": "xyce",
+          "steps": 10097,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "spin_4.0_33.6",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "9de5f33464fe9d099da6acf0becb22da511ae9c0412747636fcdea0bb8a999ce",
+          "solver": "ngspice",
+          "steps": 98395,
+          "warnings": []
+        },
+        {
+          "sha256": "eeb84e2a64f54d95bb39d721ed330a310a3963bd0722b06434f8b3ed0d70e7c2",
+          "solver": "xyce",
+          "steps": 58666,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "spin_4.0_33.6",
+      "diode": "exponential",
+      "max_step_ns": 100,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "6ebd10e223c5f130d2375605ffc8265d63e16f9c46dd0830a28fcec3589a93df",
+          "solver": "ngspice",
+          "steps": 75940,
+          "warnings": []
+        },
+        {
+          "sha256": "c9d488e5b69c9286cfacd643a4fd6e6f2a1bf432e22f46867be4ee62cfed7580",
+          "solver": "xyce",
+          "steps": 59268,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_two0",
+      "diode": "linear",
+      "max_step_ns": 50,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "dfa61634bf6354fbda0ec624e6a76b74bd7f31a0739a7e8004a8dfe66164ca85",
+          "solver": "ngspice",
+          "steps": 7225,
+          "warnings": []
+        },
+        {
+          "sha256": "9f5da804bf24f55f9bf89b79b402efd156f02375802b584fe8f9a27716de6fe4",
+          "solver": "xyce",
+          "steps": 8340,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_two0",
+      "diode": "linear",
+      "max_step_ns": 25,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "7bffe3f32679c12d02893be98e1b9bb6fce4b98d56407a833d971d4e26a87340",
+          "solver": "ngspice",
+          "steps": 8655,
+          "warnings": []
+        },
+        {
+          "sha256": "ad2f0bfb44df4b6028cf7fcee71bc4fdaa1c5acf25468566cf86d99bc54ec296",
+          "solver": "xyce",
+          "steps": 10037,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "P10_8_two0",
+      "diode": "linear",
+      "max_step_ns": 50,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "3aa0e78d0cf7bb61c6962e6ba52c908f490d784a75194e20421d073da1b7ebdc",
+          "solver": "ngspice",
+          "steps": 8062,
+          "warnings": []
+        },
+        {
+          "sha256": "ce4e22d1ec0c6177f653ceefd9ab25b0920916d540d8d6fe325a04c19c9c9be1",
+          "solver": "xyce",
+          "steps": 8029,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "P10_8_two0",
+      "diode": "linear",
+      "max_step_ns": 25,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "28d97f0f9b0d7aed12146a7b9749a1830b1f5803e8b18b103d60ae4049caff84",
+          "solver": "ngspice",
+          "steps": 16070,
+          "warnings": []
+        },
+        {
+          "sha256": "82771936e23ba3f45defca40435943429ca5fa35c789f5de734e2e320e1e2170",
+          "solver": "xyce",
+          "steps": 16033,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "spin_4.0_33.6",
+      "diode": "linear",
+      "max_step_ns": 50,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "982d3eac5eaf8da9fb9b7534dbd6fa049600833cdfa1f8b1fa46536608dd4498",
+          "solver": "ngspice",
+          "steps": 112874,
+          "warnings": []
+        },
+        {
+          "sha256": "d5df7e48424a876ac92d6a2231bb3aba1f18af6c5c95d6e72268244bd946942a",
+          "solver": "xyce",
+          "steps": 93112,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "spin_4.0_33.6",
+      "diode": "linear",
+      "max_step_ns": 25,
+      "phase_nF": 2.0,
+      "runs": [
+        {
+          "sha256": "4f27aa6eb869ff3044271cf057714256a4eef459ad939c49f29af12e20ed94b2",
+          "solver": "ngspice",
+          "steps": 172570,
+          "warnings": []
+        },
+        {
+          "sha256": "4c7e1c1d6a9bc5fa1d38e55dd12c549ebd773661ab548cb6e462ab88c3d02488",
+          "solver": "xyce",
+          "steps": 164890,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_two0",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 0.5,
+      "runs": [
+        {
+          "sha256": "5998fbe06d3e9177044f6fb271ab0f48d5e74d166f808b5b9db37b206deb7a94",
+          "solver": "ngspice",
+          "steps": 15216,
+          "warnings": []
+        },
+        {
+          "sha256": "e0197ae67d5bee47d5449921193ef648f2d398de85fc1232790c1a4273e350e9",
+          "solver": "xyce",
+          "steps": 14183,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_two0",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 5.0,
+      "runs": [
+        {
+          "sha256": "d4201103899d964ce41d643c3103eee7ba145951b342ab1ecb6ec8dbfa6ed5c9",
+          "solver": "ngspice",
+          "steps": 4516,
+          "warnings": []
+        },
+        {
+          "sha256": "a1e64fac078f6690ece82dcc78505876a6bd43436ff0648f2d2a89b8525edb35",
+          "solver": "xyce",
+          "steps": 5092,
+          "warnings": []
+        }
+      ]
+    },
+    {
+      "case": "H12_8_two0",
+      "diode": "linear",
+      "max_step_ns": 100,
+      "phase_nF": 10.0,
+      "runs": [
+        {
+          "sha256": "310584396dcc733d643ba7ed995742d21a40861ff0226a316ba57b62a33f5fc8",
+          "solver": "ngspice",
+          "steps": 3414,
+          "warnings": []
+        },
+        {
+          "sha256": "3445c6019f9345ef40dc58276e980a6cbe8ddc9b4d14098b8da22a572e6d9c55",
+          "solver": "xyce",
+          "steps": 3855,
+          "warnings": []
+        }
+      ]
+    }
+  ],
+  "tools": {
+    "exe": "/nix/store/xmcdxf82pwjly2chykywmqw6aryf8jwp-xyce-7.10.0/bin/Xyce",
+    "ngspice": {
+      "contributors": "ngspice team and Berkeley",
+      "license": "Berkeley and component notices in the ngspice distribution",
+      "package": "ngspice 47-1",
+      "sha256": "3e0f126c93dc66ac2b80ac3043eba5c57b0ee545aa323cdc06f59b3d86f6a70e",
+      "upstream": "https://ngspice.sourceforge.io/"
+    },
+    "nix_pins": {
+      "nix_runtime.py": "c5d42eab7a0d5a183e5a2cbe3e7180ca7d6bead853410317a6648fcd3a24ed0c",
+      "provenance.py": "63b5fad11876f3933b48b93360b810c4201a7212dc76c12a1fc45084104afe36",
+      "xyce-runtime.json": "577d9c47ef8d7ce629755296c76c29fe314e5a2cf5b56654a12c1acdd286057a"
+    },
+    "packages": 17,
+    "xyce": {
+      "authors": "National Technology & Engineering Solutions of Sandia, LLC and Xyce contributors",
+      "commit": "a592a42ae7472151d1c8e3bca0ca62d27476f2f3",
+      "git_tree": "36a2f69ed8a0731e879c86636ed5b308b4f3f7ee",
+      "github_verification": "unsigned",
+      "license": "GPL-3.0-or-later",
+      "notices": {
+        "COPYING": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      "sha256": "db520c6376f8acda00ea87fae62da9af355b4e62448ef3aa947259a96d5cd882",
+      "url": "https://github.com/Xyce/Xyce",
+      "version": "Release-7.10.0"
+    }
+  }
+}
