@@ -51,3 +51,7 @@ The tests reject zero charging current, invalid delay, extrapolated heat transfe
 - The seeded SALib runs use 8,192 base samples against 2,048, first and total Sobol indices and 100 bootstrap resamples. Largest index change 0.003, largest 95% half interval below 0.03. The Ishigami analytical benchmark missed by at most 0.0027. Limits of 0.04, 0.06 and 0.02 respectively distinguish dominant inputs. Treat close rankings as ties.
 
 The [local report](README.md#run-locally) records hashes, quantiles, first and total indices, sample checks and comparison errors. Preserve superseded runs as historical results. No measured distribution has been established.
+
+## Charging resistor and larger filter on the board
+
+On PCB `b87a0743` the [revised circuit](../fields/DETECTOR.md) changes the dominant input. The assumed turn-on output voltage between 13.0 and 16.1 V has total index **0.433**. Across the new component ranges the 5th, median and 95th percentile threshold times were 1.34, 1.61 and 1.95 µs. The maximum change in an index across the two sample sizes was 0.001. Keep the previous network as a negative control. Measure the output waveform and local bias at the driver as well as the clamp charge. The old and new distributions use different component limits and must not be used to predict a change in failure rate.

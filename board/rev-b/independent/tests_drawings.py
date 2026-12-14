@@ -6,6 +6,17 @@ from case_orientation import compare_socket
 
 
 class Drawings(unittest.TestCase):
+    def test_cathode(self):
+        lands=pattern('D_SOD-323_Vishay')['pads']
+        # The stock 0.60 x 0.45 mm pad is narrower than the maker land.
+        for n,d in [('1',-1.),('2',1.)]:
+            x,y,w,h=lands[n]
+            self.assertAlmostEqual(x,1.20*d)
+            self.assertAlmostEqual(y,0.)
+            self.assertEqual(h,.6)
+            self.assertEqual(w,.8)
+            self.assertGreater(w*h,.60*.45)
+
     def test_shield_clips(self):
         shield=[(x,y) for n,x,y,d in pattern('RJ45_Wuerth')['drill'] if n=='SH']
         self.assertAlmostEqual(math.dist(*shield),16.)

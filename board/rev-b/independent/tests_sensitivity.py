@@ -2,7 +2,7 @@
 import math
 import unittest
 import numpy as np
-from sensitivity_models import assess,detect,loop,projected
+from sensitivity_models import assess,detect,loop,projected,assisted
 
 
 class Controls(unittest.TestCase):
@@ -17,6 +17,13 @@ class Controls(unittest.TestCase):
         row[6]=-.5
         with self.assertRaises(ValueError):
             detect(np.array([row]))
+
+    def test_external_path(self):
+        values=np.array([[48.,6.,6.,1.,330.,.5,0.,9.15,1000.,3900.,15.275,400.]])
+        self.assertAlmostEqual(assisted(values)[0],1.43952931718,8)
+        values[0,9]=0.
+        with self.assertRaises(ValueError):
+            assisted(values)
 
     def test_one_more_sample(self):
         cfg=dict(hz=20000,scale=519,kp=1285,ki=1333,span=80)

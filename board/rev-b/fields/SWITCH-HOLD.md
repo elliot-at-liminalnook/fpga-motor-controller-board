@@ -1,6 +1,8 @@
-# Keep the gate and protection network on hold
+# Historical gate and protection checkpoint at 75b745b
 
-**The current 51 Ω gate circuit still has a fault-sensing pin voltage problem.** The owner redirected work to independent verification on December 13. The retained design at `75b745b` still has both clamp diodes on the driver side of the 1 kΩ resistor. The alternate diode connections and split capacitor have not been routed. Do not substitute them in assembly. This checkpoint preserves the completed results and outstanding checks.
+**For the retained detector see [the routed revision](DETECTOR.md).** It replaces the diode, moves both clamps and adds an output feed and larger filter. The earlier failure below remains a regression test.
+
+**At this checkpoint the 51 Ω gate circuit had a fault-sensing pin voltage problem.** The owner redirected work to independent verification on December 13. The retained design at `75b745b` still has both clamp diodes on the driver side of the 1 kΩ resistor. The alternate diode connections and split capacitor have not been routed. Do not substitute them in assembly. This checkpoint preserves the completed results and outstanding checks.
 
 [Xyce independently reproduced](../independent/XYCE.md) the voltage problem with the same circuit assumptions. Check both solver decks again after any change.
 

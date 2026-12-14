@@ -1,6 +1,7 @@
 """Run unmodified KiCad Chirality on the embedded footprints in a private namespace."""
 import copy
 import json
+import re
 from collections import Counter
 from pathlib import Path
 import sys
@@ -123,7 +124,16 @@ def compare(fp,req):
         miss.append('electrolytic polarity')
     if name=='TO-277A' and (pins(1,2,3)!=['A1','A2','K'] or nets(1,2)!=['GND','GND']):
         miss.append('cathode tab')
-    if name=='D_SOD-123F' and pins(1,2)!=['K','A']:
+    if name=='D_SOD-323_Vishay':
+        # A-U high device faces the link, low faces its own phase.
+        key=field(fp,'Function')
+        if not re.fullmatch('[AB][UVW]\\.DS[HL]',key):
+            miss.append('unknown sense diode')
+        elif nets(1,2)!=['LINK' if key[-1]=='H' else key[:2]+'_SW',key[:2]+'_DA'+key[-1]]:
+            miss.append('drain diode reversed')
+        if field(fp,'MPN')!='BAV21WS-E3-08':
+            miss.append('wrong diode variant')
+    if name in ('D_SOD-123F','D_SOD-323_Vishay') and pins(1,2)!=['K','A']:
         miss.append('cathode band')
     if name=='SOT-23' and pins(1,3)!=['A','K']:
         miss.append('Zener polarity')
@@ -145,6 +155,12 @@ def planted(fps):
         fp=fixture(name,transform)
         req=pattern(fp.lib_id.split(':')[-1])
         result[key]=not orientation(fp,req) and bool(compare(fp,req)['errors'])
+    fp=fixture('D_SOD-323_Vishay',lambda x,y:(x,y))
+    pads=sorted(kc.children(fp.node,'pad'),key=lambda p:str(p[1]))
+    a,b=[kc.first_child(p,'net') for p in pads]
+    a[1],b[1]=b[1],a[1]
+    errs=compare(fp,pattern('D_SOD-323_Vishay'))['errors']
+    result['drain diode reversed']='drain diode reversed' in errs
     fp=fixture('RTE0016',lambda x,y:(x,y))
     ep=next(p for p in kc.children(fp.node,'pad') if str(p[1])=='17')
     kc.first_child(ep,'size')[1]=1.30

@@ -95,9 +95,9 @@ def run(job):
     if not counts or not custom or sum(counts.values())+sum(out['other'].values())!=out['total']:
         raise ValueError('Missing placement coverage')
     job.data['populations']=dict(compared=counts,excluded=out['other'])
-    job.case('Negative controls','pass' if len(controls)==6 and all(controls.values()) else 'disagreement',
-             'Mirror, rotation, reversed row, altered ground pad, swapped sockets and gate short. '
-             f'{sum(controls.values())} of 6 caught.',controls=controls)
+    job.case('Negative controls','pass' if len(controls)==7 and all(controls.values()) else 'disagreement',
+             'Mirror, rotation, reversed row, altered ground pad, swapped sockets, reversed drain diode and gate short. '
+             f'{sum(controls.values())} of 7 caught.',controls=controls)
     rows=[q for q in checks if q['orientation'] is not None]
     wrong=[q['ref'] for q in rows if not q['orientation']]
     job.case('Chirality','pass' if rows and not wrong else 'disagreement',

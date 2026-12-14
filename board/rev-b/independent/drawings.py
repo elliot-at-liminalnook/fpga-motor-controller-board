@@ -26,6 +26,7 @@ TWO_ROWS={
 
 # Overall pad span, inside gap and pad height.
 TWO_PADS={
+    'D_SOD-323_Vishay':(3.2,1.6,.6,'revb/bav21ws-auto:1,4'),
     'SRP1265A':(14.2,8.,5.,'srp1265a:1'),
     'L_Bourns_SRR1208':(14.,6.,7.,'bourns_srr1208:1'),
     'L_Bourns_SRP4020TA':(5.2,2.2,2.4,'srp4020ta:1'),
@@ -151,7 +152,7 @@ def pattern(name):
         reference='onsemi_bzx84c:1,2'
         notes.append('Pin order and pin 1 only. KiCad generic lands.')
     elif name.startswith('D_SOD-123F'):
-        reference='Nexperia BAS21H p2 and BAT54H p1 (online)'
+        reference='Nexperia BAT54H p1 (online)'
         orientation='row'
         notes.append('Check the band at 1. No solder area comparison.')
     elif any(name.startswith(k) for k in TWO_PADS):

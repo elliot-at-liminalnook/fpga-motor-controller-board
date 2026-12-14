@@ -315,7 +315,7 @@ python3 -B centre.py --inventory
 
 ## All 12 phase switches now have local gate capacitors
 
-**Keep the gate network on [engineering hold](fields/SWITCH-HOLD.md).** The fault detector can see excess negative voltage. The retained design still uses the original clamp connections.
+**Keep the gate network on engineering hold.** [The earlier design](fields/SWITCH-HOLD.md) exceeded the fault input limit. [The routed correction](fields/DETECTOR.md) at all twelve switches changes the drain diode, puts both clamps across the 1 kΩ isolating resistor from the input and uses a 3.9 kΩ resistor from the switch driver with 330 pF filtering. Recheck before any part substitution. Loss of power, short-circuit energy and the effect of an open charging resistor remain unresolved.
 
 The [resistor comparison](fields/SWITCH-TRIAL.md) led to a 51 Ω charge resistor, 3.3 Ω discharge resistor and a 3.3 nF capacitor for each gate. A 10 kΩ discharge resistor remains beside each capacitor. The choice adds 12 small components, one capacitor order code, and 60 track segments without extra vias or another placement side. It raises the [estimated 48 V input power](fields/POWER.md#auxiliary-power-affects-cooling-and-startup) by 0.46 W at 20 kHz.
 

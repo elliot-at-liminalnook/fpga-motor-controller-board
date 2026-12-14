@@ -40,6 +40,30 @@ class CircuitChecks(unittest.TestCase):
                 self.assertEqual(part('GX').mpn,'CC0603JRNPO9BN332')
                 self.assertEqual(part('GS').value,'10K')
 
+    def test_clamps_behind_detector_resistor(self):
+        c=circuit()
+        for leg in LEGS:
+            for side in 'HL':
+                def item(stem):
+                    return c.parts[leg+'.'+stem+side]
+                def pair(stem,a=1,b=2):
+                    return [item(stem).net(a),item(stem).net(b)]
+                drv=item('DRV')
+                pin,source=pair('DRV',2,3)
+                drain=item('Q').net(9)
+                anode=item('DS').net(2)
+                self.assertEqual(len(set([drain,anode,pin,source])),4)
+                self.assertEqual(pair('DS'),[drain,anode])
+                self.assertEqual(pair('BLK'),[pin,source])
+                self.assertEqual(pair('DES'),[pin,anode])
+                self.assertEqual(pair('NEG'),[anode,source])
+                self.assertEqual(pair('Z',3,1),[anode,source])
+                self.assertEqual(pair('AUX'),[drv.net(4),anode])
+                for k,pn in [('DS','BAV21WS-E3-08'),('AUX','RC0805FR-073K9L'),
+                             ('BLK','CC0603JRNPO9BN331'),('DES','RC0603FR-071KL')]:
+                    self.assertEqual(item(k).mpn,pn)
+                    self.assertFalse(item(k).dnp)
+
     def test_guard_clocks(self):
         c=circuit()
         for name in 'AB':

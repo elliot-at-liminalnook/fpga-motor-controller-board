@@ -79,8 +79,14 @@ def high(case):
     # Allow a further 0.5 to 1 mA for the desaturation circuit and
     # unmodeled drive load. Do not assume that all of it is chip heat.
     drive=iq+gate_avg+pick(.0005,.001)
-    upper=drive+.5*bias/val('GSH')
-    lower=drive-gate_avg+low_gate+.5*line/val('GSL')
+    # OUTH feeds the anode when on. Use a 0 V anode at 50% duty,
+    # and test an individual continuously asserted side at -0.5 V
+    # and -1% resistance as a deliberately simultaneous rail stress.
+    assert val('AUXH')==val('AUXL')==3900.
+    def auxiliary(v):
+        return pick(.5*v,(v+.5)/.99)/val('AUXH')
+    upper=drive+.5*bias/val('GSH')+auxiliary(bias)
+    lower=drive-gate_avg+low_gate+.5*line/val('GSL')+auxiliary(line)
     demand=upper+sensor+bias_feedback
     output=bias*demand
     eta=pick(.30,.22)
@@ -90,7 +96,8 @@ def high(case):
     return dict(bias_V=bias,mod_A=mod,comp_A=trip,reg_ground_A=reg,load_A=sensor,
                 reg_input_V=input_V,reg_W=ldo,limit_W=r*sensor**2,gate_A=gate_avg,
                 low_gate_A=low_gate,upper_A=upper,lower_A=lower,local_A=demand,bias_W=output,
-                input_W=source,input_A=source/line,converter_W=source-output)
+                input_W=source,input_A=source/line,converter_W=source-output,
+                charge_H_A=auxiliary(bias),charge_L_A=auxiliary(line))
 
 
 @dataclass
@@ -225,6 +232,7 @@ def hand():
     # 110 nC plus 3.3 nF at 15.275 V, then 20 kHz. Also test the
     # intrinsic charge alone and 12.4 mA into 68 Ω as before.
     h=high(0)
+    assert math.isclose(h['charge_H_A'],.00195833333333,abs_tol=1.e-12)
     assert math.isclose(h['gate_A'],.00320815,abs_tol=1.e-12)
     assert math.isclose(h['gate_A']-3.3e-9*h['bias_V']*20000,.0022,abs_tol=1.e-12)
     assert math.isclose(high(1)['gate_A'],.009117115,abs_tol=1.e-12)

@@ -8,6 +8,8 @@ CHARGING={
     'zener_pF':(24.,130.),'clamp_pF':(2.,10.),'layout_pF':(2.,12.),
     'diode_pF':(.3,5.),'external_pF':(20.9,23.1),'current_mA':(.43,.57),
     'leakage_mA':(-.10,.10),'threshold_V':(8.5,9.8),'series_ohm':(990.,1010.)}
+FITTED=dict(CHARGING,diode_pF=(.3,1.5),external_pF=(313.5,346.5),
+            pull_ohm=(3861.,3939.),drive_V=(13.,16.1),reset_ohm=(250.,600.))
 MOTOR={
     'inductance_uH':(12.8,19.2),'resistance_mohm':(29.25,48.75),
     'bus_V':(36.,50.4),'sense_gain':(.98,1.02)}
@@ -41,6 +43,52 @@ def detect(x,remote=True):
         a=np.where(under,t,a)
         b=np.where(under,b,t)
     return (200.+.5*(a+b))*.001
+
+
+def assisted(x):
+    """Time to a sustained high drain trip with a step at the gate driver's OUTH.
+
+    Solve the two real poles explicitly. OUTH begins charging the remote
+    capacitance during the 200 ns leading blank, while the reset sink is on.
+    """
+    z,clamp,layout,diode,blank,charge,extra,target,series,pull,drive,reset=x.T
+    c=layout+blank
+    d=z+clamp+diode
+    if np.any(np.minimum.reduce([c,d,charge+extra,series,pull,drive,reset])<=0.):
+        raise ValueError('Nonpositive detector condition')
+    g=1.e3/series
+    h=1.e3/pull
+
+    def response(sink,amp,pin,anode):
+        a,b=(g+sink)/c,-g/c
+        f,j=-g/d,(g+h)/d
+        diff=np.hypot(a-j,2.*np.sqrt(b*f))
+        slow=(a+j-diff)*.5
+        fast=slow+diff
+        determinant=(g+sink)*(g+h)-g*g
+        p=((g+h)*amp+g*h*drive)/determinant
+        q=(g*amp+(g+sink)*h*drive)/determinant
+        u,v=pin-p,anode-q
+        k=((a-slow)*u+b*v)/diff
+        l=(f*u+(j-slow)*v)/diff
+
+        def elapsed(t):
+            xslow=np.exp(-slow*t)
+            xfast=np.exp(-fast*t)
+            return p+(u-k)*xslow+k*xfast,q+(v-l)*xslow+l*xfast
+        return elapsed
+
+    start=response(1.e3/reset,0.,0.,0.)(200.)
+    active=response(0.,charge+extra,*start)
+    left,right=np.zeros_like(target),np.full_like(target,10000.)
+    if np.any(start[0]>=target) or np.any(active(right)[0]<target):
+        raise ValueError('No bracket for detector threshold')
+    for _ in range(38):
+        mid=.5*(left+right)
+        before=active(mid)[0]<target
+        left=np.where(before,mid,left)
+        right=np.where(before,right,mid)
+    return (.5*(left+right)+200.)*.001
 
 
 def loop(x,config,delay):
@@ -109,6 +157,8 @@ def columns(samples,model,table):
         return dict(control=Ishigami.evaluate(samples))
     if model=='detector':
         return dict(local_us=detect(samples,False),remote_us=detect(samples))
+    if model=='assisted':
+        return dict(fitted_us=assisted(samples))
     if model=='motor':
         return {f'{k}_{n}clock':arr for n in (1,2)
                for k,arr in loop(samples,table['motor'],n).items() if k in ('margin_deg','overshoot_pct')}
@@ -121,7 +171,7 @@ def columns(samples,model,table):
 
 def models():
     return dict(ishigami={n:(-math.pi,math.pi) for n in 'xyz'},detector=CHARGING,
-                motor=MOTOR,sink=THERMAL,frame=dict(THERMAL,cooling_K_W=(1.5,2.5)))
+                motor=MOTOR,sink=THERMAL,frame=dict(THERMAL,cooling_K_W=(1.5,2.5)),assisted=FITTED)
 
 
 def assess(small,full,confidence):

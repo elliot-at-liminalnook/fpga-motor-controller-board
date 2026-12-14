@@ -43,6 +43,8 @@ Change a decision by recording the requirement, measured or modeled reason, coun
 
 **D-B5 · engineering selection.** Start with [dual H](board/rev-b/README.md), where thermal and switching constraints make real placement essential. P remains the precision design track. A different sensing range or alternate power stage needs separate qualification.
 
+**D-B9 · engineering.** Incorporate [the revised fault circuit](board/rev-b/fields/DETECTOR.md) on all twelve phase switches. The input stays within its voltage limits in the powered switching study and charges faster in late cases. Accept twelve more first-side resistors, a new diode footprint and 0.89 W estimated additional study load for this prototype. An open charging resistor severely delays detection. Preserve the independent shutdown and the holds for fault survival and power loss.
+
 **D-B8 · engineering.** Use [manufacturer drawings](board/rev-b/independent/ORIENTATION.md) for the jack mounting holes, Ethernet chip, regulator thermal pad and power transistor stencil. A 0.20 mm pitch error exceeded the jack tolerance. The former stencil allowed 68% more nominal paste under each of 16 power devices than the family's example. Keep the separate source traces and qualify the stencil and cooling contact as a system. Any foil steps, extra printing or selective deposition need process and cost review.
 
 **D-B7 · owner, December 13.** Prioritize mistakes that could prevent the first board from working. Add [seven checks](REV-B-PLAN.md#add-the-first-board-risk-checks-to-the-same-run) to the six in D-B6. Start with a second circuit solver, logic proofs, footprint drawings and parameter sensitivity. Reserve the last four hours for the package. No change to physical authorization.

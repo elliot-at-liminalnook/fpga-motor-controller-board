@@ -41,3 +41,7 @@ Other failures planted in disposable data include a mirror, a 180° turn that pr
 - Vishay V10P10 pp1 and 4, SiTime SiT1602B pp2 and 11, Nexperia BAS21H p2, BAT54H p1 and onsemi BZX84C. Only terminal order and polarity are tested on the small generic diode lands.
 
 Consult the assembly process review before accepting any stencil. TDK suggests 200 µm paste at the capacitor feet, and TI examples use 100 or 125 µm foils. One unqualified uniform thickness cannot establish solder volume across these cases. Confirm local steps or supplemental deposition, registration, minimum web, paste release, void acceptance and inspection access with an assembler before release.
+
+## Drain diode revision
+
+On PCB `b87a0743` the 12 new SOD-323 positions use the [Vishay drawing](../datasheet-log.md#changing-all-twelve-phase-fault-circuits--december-13). Seven negative controls included a reversed drain diode. The run covered 246 of 1,169 positions including 219 from all 33 custom types. In that population 242 received orientation checks, including 172 winding checks. The remainder of the board still needs assembly review. The solder process hold and physical fit checks remain.

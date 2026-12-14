@@ -79,9 +79,11 @@ def bulk(b,tag,high=P,low=G):
 
 
 def diode(b,tag,k,a,fast=False):
-    pn = 'BAS21H' if fast else 'BAT54H'
-    return b.add(tag,'D',pn,'Nexperia',pn+',115',DC,
-                 pn+(' p2 table 2' if fast else ' p1 table 2')+', SOD123F bar at pin 1','Ka Aa',[k,a])
+    if fast:
+        return b.add(tag,'D','BAV21WS','Vishay','BAV21WS-E3-08','bh:D_SOD-323_Vishay',
+                     'Vishay 86453 pp1,4 SOD-323 bar at pin 1','Ka Aa',[k,a])
+    return b.add(tag,'D','BAT54H','Nexperia','BAT54H,115',DC,
+                 'BAT54H p1 table 2, SOD123F bar at pin 1','Ka Aa',[k,a])
 
 
 def zener(b,tag,k,a):

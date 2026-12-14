@@ -1,6 +1,6 @@
-# Two circuit solvers reproduce the detector problem
+# Two circuit solvers reproduce the detector problem and the revision
 
-At revision `75b745b` the **fault detector input goes below its −0.30 V limit during ordinary switching** in both circuit models. Moving the two clamps to the far side of the series resistor improves the simulated voltage. That change still needs a routed board and a fault-energy check. Matching answers give confidence in the calculation. Both programs share the device assumptions and cannot establish the real voltage.
+At revision `75b745b` the **fault detector input goes below its −0.30 V limit during ordinary switching** in both circuit models. Moving the two clamps to the far side of the series resistor improves the simulated voltage. The [later board](../fields/DETECTOR.md) incorporates that change with more input capacitance and a separate charging path. Fault energy remains unresolved. Matching answers give confidence in the calculation. Both programs share the device assumptions and cannot establish the real voltage.
 
 Run `board/rev-b/independent/run.sh xyce` on a board with current [loop results](../fields/LOOPS.md). The [adapter](case_xyce.py) generates paired decks for ngspice and [Sandia Xyce 7.10.0](https://github.com/Xyce/Xyce/tree/a592a42ae7472151d1c8e3bca0ca62d27476f2f3). It rejects a mismatched board, unfinished trace, missing signal or failed analytical check. See [source and runtime](README.md#dependencies-and-credit). No device models from a proprietary simulator are used.
 
@@ -26,8 +26,16 @@ The 72 A case steps the DC current to its operating point before switching. Both
 
 ## Detector and brake startup
 
-The same drain waveform drives both detector tests to separate protection differences from switching differences. At +60 A and 50.4 V both solvers give −0.3568 V with the installed clamps and −0.0837 V with both moved. Over 17 cases per circuit the minima are −0.5283 V and −0.1466 V respectively. The longest constant-drain times to fault threshold are 5.550 and 5.432 µs **before the driver turns off**. A 50 ns pulse filter is a model assumption. The fastest credible short circuit and the energy the switch can survive remain open.
+The same drain waveform drives both detector tests to separate protection differences from switching differences. At +60 A and 50.4 V both solvers give −0.3568 V with the original clamps and −0.0837 V with both moved. Over 17 cases per circuit the minima are −0.5283 V and −0.1466 V respectively. The longest constant-drain times to fault threshold are 5.550 and 5.432 µs **before the driver turns off**. A 50 ns pulse filter is a model assumption. The fastest credible short circuit and the energy the switch can survive remain open.
 
 Compare voltages within 10 mV, starting bias within 0.2 mV, crossings within 2 ns or 0.1%, and require identical limit classifications. The fixed-drain test must match the two-capacitor equation within 1 ns or 0.1%. A forced zero starting voltage would erase the initial bias, so both simulators solve DC first.
 
 Both solvers reproduced the former false brake command up to 182.61 µs at 50.4 V and zero such time on the revised circuit. Both brake banks still request braking at 60 V. The 12 tests include a 2 ms ramp and a fast 68.57 µs startup at 50.4 V. Width must agree within 0.5 µs, gate within 30 mV and reference within 3 mV. Four rail charging tests must match capacitance times voltage divided by current plus half a 1 ns edge within 2 ns. These 61 transients per solver include the diode control. The charging bounds omit feedback loops, soft start and simultaneous load steps. Keep regulator startup and stability on hold.
+
+The [two-way comparison](../fields/DETECTOR.md#loading-the-driver-and-drain-simultaneously) adds 32 Xyce transients on the routed revision. Ten of those also have valid ngspice waveforms. Time-step failures remain explicit on the other 22.
+
+## After the detector change
+
+PCB `b87a0743d13848011d38e78845f9bf5dfd2d467dfabee22b2637a0dfba19bb9d`, same tests as above, plus 17 paired tests on the revised circuit and eight power-loss cases. The 86 comparisons include the diffusion control. In the same order as the first table the ngspice and Xyce peaks were 76.40 / 76.36, 86.13 / 86.11, 238.35 / 238.43, 126.87 / 126.93 and 81.31 / 81.29 V. Regulator power-up comparisons use charge and prescribed ramp models. They exclude regulator feedback dynamics and cannot establish stability.
+
+At the revised input both programs give −0.0371 V in the ordinary case, a minimum of −0.0934 V and a longest stationary threshold delay of 2.608 µs in the paired set. See [the wider sweep](../fields/DETECTOR.md). The unpowered pin voltage exceeds 0.30 V for both the intentionally high injected current and the former higher capacitance in a fast step. The programs must agree within 5 mV on pin peaks and the maximum external gate voltage and give identical absolute limit classifications. Xyce initially stalled on the 10 ns edge with tolerances 10⁻⁶ and 10⁻¹². The standard detector settings of 10⁻⁵ and 10⁻⁸ finished all eight cases, within the same acceptance criteria. A halved maximum step in ngspice independently checks peak sampling.

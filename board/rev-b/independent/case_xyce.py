@@ -23,8 +23,8 @@ EDGE_NAMES=('normal','sharp','old','loose','weak')
 def inputs():
     fields=('metal loads sheets loops division loop_basis winding_spice induction rail_result '
             'rail_budget guard_screen brake_spice inrush device edge_deck edge_measure edge_sweep '
-            'drive_cases desat trip_spice trip_study').split()
-    return [HERE/'xyce_batch.py',HERE/'nix_runtime.py',LOCK,ART/'metal.zip',
+            'drive_cases desat boost_screen detect_fitted detect_joint fault_supply trip_spice trip_study').split()
+    return [HERE/'xyce_batch.py',HERE/'xyce_joint.py',HERE/'nix_runtime.py',LOCK,ART/'metal.zip',
             *[ART/'loops'/n/'AU.json' for n in ['eddy','eddy_tall']],
             *[F/(k+'.py') for k in fields],
             *[DESIGN/(k+'.py') for k in ('bridge design buck supply link module safety feedback network catalog').split()]]
@@ -82,7 +82,7 @@ def load_csv(folder,columns,end):
     return a.T
 
 
-def batch(job,env,names):
+def batch(job,env,names,*,separate=False):
     print('Simulating',len(names),'matched Xyce transients, starting with',names[0],flush=True)
     try:
         launch(job.tool,['/adapter/xyce_batch.py',*names],job.work,directory='/work',
@@ -93,7 +93,9 @@ def batch(job,env,names):
         raise RuntimeError((job.work/'log.txt').read_text().splitlines()[-1]) from None
     for name in names:
         folder=job.work/name
-        job.retain(*[folder/k for k in ('input.cir','run.log','wave.dat','xyce.cir','xyce.log','xyce.cir.csv')])
+        job.retain(*[folder/k for k in ('input.cir','xyce.cir','xyce.log','xyce.cir.csv')])
+        if not separate:
+            job.retain(folder/'run.log',folder/'wave.dat')
 
 
 def verdict(ok):
@@ -281,24 +283,29 @@ def switching(job,env):
 
 
 def detector(job,env,switches):
-    from desat import corners,analyse,check_parts
+    from desat import corners,analyse,check_parts,output
+    from detect_fitted import actual,estimate
     from edge_measure import edges
     import numpy as np
-    check_parts()
+    fitted=check_parts()
     items={}
     cols='v(drain) v(des) v(sense) i(Vtest) i(Vsink) v(active)'.split()
-    def include(key,case,t,v,start,fall,stationary=False):
+    def include(key,case,t,v,start,fall,stationary=False,drive=None):
         folder=job.work/key
-        reference=analyse(case,t,v,start,fall,folder,steady=stationary)
+        reference=analyse(case,t,v,start,fall,folder,steady=stationary,drive=drive)
         deck=(folder/'input.cir').read_text()
         x=translate(deck,cols,1.e-5,1.e-8)
         x=re.sub(r'(?m)^\.tran 0\.5n (\S+) 0 0\.5n$',r'.tran 0.25n \1 0 0.25n',x)
         (folder/'xyce.cir').write_text(x)
         items[key]=(reference,case,start,fall,float(t[-1]),stationary)
-    for topology in ('local','remote'):
+    def make(key,topology):
+        if topology=='fitted':
+            return actual(key,fitted)
+        return replace(corners()[key],remote='' if topology=='local' else 'NZ')
+    for topology in ('local','remote','fitted'):
         for corner in ('study','early','hot'):
-            case=replace(corners()[corner],remote='' if topology=='local' else 'NZ')
-            end=100.+case.flat()+200.
+            case=make(corner,topology)
+            end=100.+(estimate(case) if case.assist else case.flat())+200.
             include(topology+'_fixed_'+corner,case,[0.,end],[60.3,60.3],100.,end+50.,True)
         for pol in ('p','n'):
             for name,which,examples in [('normal','idle',('study','cold','coupling')),
@@ -309,9 +316,10 @@ def detector(job,env,switches):
                 active=which=='active'
                 when=(p.start,p.fall) if active else (p.stop+500.,p.stop+1000.)
                 for example in examples:
-                    c=replace(corners()[example],remote='' if topology=='local' else 'NZ')
+                    c=make(example,topology)
                     key='_'.join((topology,pol,name,which,example))
-                    include(key,c,w['t'],w[(p.first if active else p.other)+'v'],*when)
+                    tag=p.first if active else p.other
+                    include(key,c,w['t'],w[tag+'v'],*when,drive=output(p,w,tag) if c.assist else None)
     batch(job,env,list(items))
     values={}
     for key,(p,c,start,fall,end,fixed) in items.items():
@@ -334,11 +342,13 @@ def detector(job,env,switches):
             mismatches.append('starting pin voltage')
         if (q['minV']<-.30)!=(p['minV']<-.30) or (q['above_ns']>=50.)!=(p['above_ns']>=50.):
             mismatches.append('detector limit classification')
-        if fixed and max(abs(x['crosses_ns']-c.split()) for x in (p,q))>max(1.,c.split()*.001):
+        exact=estimate(c) if fixed else None
+        if fixed and max(abs(x['crosses_ns']-exact) for x in (p,q))>max(1.,exact*.001):
             mismatches.append('two-capacitor solution')
         values[key]=dict(ngspice={k:float(p[k]) for k in q},xyce=q,case=asdict(c),
-                         failed=mismatches,analytic_ns=c.split() if fixed else None)
-    for code,title in [('local','Clamps at the pin'),('remote','Clamps beyond 1 kΩ')]:
+                         failed=mismatches,analytic_ns=exact)
+    for code,title in [('local','Control. Clamps at the pin'),('remote','Control. Clamps beyond 1 kΩ'),
+                       ('fitted','Board. 3.9 kΩ charge path, 330 pF, BAV21WS')]:
         selected={k:v for k,v in values.items() if k.startswith(code)}
         study=selected[code+'_p_normal_idle_study']
         low=min(v[t]['minV'] for v in selected.values() for t in ('ngspice','xyce'))
@@ -373,6 +383,9 @@ def run(job):
     ramps(job,env)
     switches=switching(job,env)
     detector(job,env,switches)
+    unpowered(job,env)
+    from xyce_joint import combined
+    combined(job,env)
 
 
 
@@ -428,3 +441,43 @@ quit
              ngspice=a,xyce=b)
     if not ok:
         raise ValueError('Transit charge calibration failed')
+
+def unpowered(job,env):
+    """Compare fast back-drive, a slow ramp and hot leakage at zero supply."""
+    from fault_supply import powerless
+    from desat import check_parts
+    from boost_screen import candidate
+    from detect_fitted import actual
+    cols=['v(des)','v(sense)','v(gate)']
+    items={}
+    fitted=check_parts()
+    for version,case in [('before',candidate('cold',*fitted)),('fitted',actual('cold',fitted))]:
+        for name,rise,leak in [('step',10.,0.),('slow',1.e6,0.),('leak',1.e5,15.),('extreme',1.e5,100.)]:
+            key='inactive_'+version+'_'+name
+            folder=job.work/key
+            d=powerless(case,rise,folder,leak_uA=leak)
+            # Use the same settings as the other detector runs. At tighter
+            # settings Xyce 7.10 is unable to advance through the 10 ns edge.
+            translated=translate((folder/'input.cir').read_text(),cols,1.e-5,1.e-8)
+            (folder/'xyce.cir').write_text(translated)
+            items[key]=(d,(60100.+2*rise)*1.e-9)
+    batch(job,env,list(items))
+    paired={}
+    for key,(ref,end) in items.items():
+        _,pin,_,gate=load_csv(job.work/key,cols,end)
+        q=dict(low_V=float(min(pin)),high_V=float(max(pin)),gateMax_V=float(max(gate)))
+        delta=max(abs(q[k]-ref[k]) for k in q)
+        flag=q['high_V']>.30 or q['low_V']<-.30
+        ok=delta<.005 and flag==(ref['above'] or ref['below'])
+        paired[key]=dict(ngspice=ref,xyce=q,max_error_V=delta,same=bool(ok))
+    bad=[key for key,v in paired.items() if not v['same']]
+    expected=[paired['inactive_'+suffix]['xyce']['high_V'] for suffix in
+              ('before_step','fitted_step','fitted_slow','fitted_leak','fitted_extreme')]
+    okay=not bad and min(expected[0],expected[4])>.3
+    job.case('VDD absent. Diode capacitance and injected current',verdict(okay),
+             f'Both solvers use a free external gate with no internal clamp. 60.3 V in 10 ns, '
+             f'5 pF vs 1.5 pF gives {expected[0]:.3f} vs {expected[1]:.3f} V in Xyce. '
+             f'1 ms ramp {expected[2]:.3f} V. 100 µs ramp with 15 and 100 µA gives '
+             f'{expected[3]:.3f} and {expected[4]:.3f} V. The last stress exceeds 0.30 V. '
+             f'{len(bad)} differences beyond 5 mV or opposite limit classifications. '
+             'These cases omit Miller injection.',rows=paired)

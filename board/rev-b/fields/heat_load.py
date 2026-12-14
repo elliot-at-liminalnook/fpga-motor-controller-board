@@ -141,6 +141,13 @@ def auxiliary():
                 loads[k+'OC']+=5*h['comp_A']
                 loads[k+'MOD']+=5*h['mod_A']
                 loads[k+'DRVH']+=h['bias_W']-h['reg_W']-h['limit_W']-5*(h['comp_A']+h['mod_A'])
+                extra=h['charge_H_A']*h['bias_V']
+                loads[k+'DRVH']-=extra
+                loads[k+'AUXH']+=extra
+            elif key.endswith('.DRVL') and rail=='DRV15':
+                extra=high(0)['charge_L_A']*v
+                loads[key]+=power-extra
+                loads[key[:3]+'AUXL']+=extra
             elif key=='ETH.BEAD':
                 loads['ETH.PHY']+=power
             else:

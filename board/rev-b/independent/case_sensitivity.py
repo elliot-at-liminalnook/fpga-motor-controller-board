@@ -17,7 +17,7 @@ METHOD=('SALib by Takuya Iwanaga, Will Usher, Jon Herman and contributors. Unmod
 
 
 def inputs():
-    files='desat plate plate_solve heat_load mapping metal loads sheets rail_budget edge_deck edge_sweep drive_cases'
+    files='desat boost_screen detect_fitted plate plate_solve heat_load mapping metal loads sheets rail_budget edge_deck edge_sweep drive_cases'
     return [HERE/'sensitivity_models.py',HERE/'sensitivity_basis.py',*dep(PYTHON),
             *[FIELDS/(n+'.py') for n in files.split()],
             *[DESIGN/(n+'.py') for n in 'design bridge catalog'.split()],
@@ -31,8 +31,9 @@ def detector_check():
     import numpy as np
     from dataclasses import replace
     from desat import check_parts,corners
-    from sensitivity_models import detect
-    check_parts()
+    from sensitivity_models import detect,assisted
+    from detect_fitted import actual, estimate
+    values=check_parts()
     result=[]
     for name,case in corners().items():
         if name=='only':
@@ -44,6 +45,14 @@ def detector_check():
             got=float(1000.*detect(vector,bool(far))[0])
             check=d.split()
             result.append(dict(name=name,placement=far or 'local',primary_ns=check,
+                         study_ns=got,error_ns=abs(got-check)))
+        if name!='start':
+            d=actual(name,values)
+            vector=np.array([[d.zener,d.bat,d.wiring,d.sense,d.external,d.current,
+                              d.extra,d.threshold,d.series,d.assist,d.high,d.discharge]])
+            got=float(1000.*assisted(vector)[0])
+            check=estimate(d)
+            result.append(dict(name=name,placement='fitted',primary_ns=check,
                          study_ns=got,error_ns=abs(got-check)))
     return result
 
@@ -116,7 +125,7 @@ def run(job):
                job.work,env=environment(),run_python=False,mounts=packages,output=job.log,timeout=300)
     job.retain(results)
     out=read(results)
-    if len(out)!=11 or len(set(k.split('_')[0] for k in out))!=5:
+    if len(out)!=12 or len(set(k.split('_')[0] for k in out))!=6 or 'assisted_fitted_us' not in out:
         raise ValueError('Missing sensitivity output')
     for name,v in out.items():
         okay=v['N']==8192 and v['change']<.04 and v['half']<.06

@@ -39,6 +39,8 @@ class Detector:
     negative_r:float=1.4
     zvolts:float=11.90
     initial:float=0.
+    assist:float=0.     # ohms from OUTH to drain diode anode. Zero omits the path.
+    high:float=15.275  # OUTH for step tests
     remote:str=''  # N = negative and Z = positive at diode side of Riso
 
     @property
@@ -83,7 +85,7 @@ class Detector:
         # Treat injected leakage as present during charging only. BAT54H
         # uses the pulse-voltage envelope near 0.1, 1 and 10 mA at 25 C.
         # The zener model is a positive overvoltage guard, not a precision
-        # representation near its knee. BAS21H forward drop and transit
+        # representation near its knee. Sense diode forward drop and transit
         # are estimates. Vary each junction charge explicitly.
         t=start+self.charge_start
         assert self.remote in ('','N','Z','NZ')
@@ -116,6 +118,7 @@ class Detector:
 
 def check_parts():
     c=model()
+    load=None
     for leg in LEGS:
         for side in 'HL':
             def item(key):
@@ -126,11 +129,19 @@ def check_parts():
             pin,com=pins('DRV',2,3)
             assert com==ref==item('DRV').net(8)
             assert item('DRV').mpn=='UCC21750DWR'
-            assert pins('DS',1,2)==[d,item('DES').net(2)] and item('DS').mpn=='BAS21H,115'
-            assert pins('BLK',1,2)==pins('NEG',1,2)==pins('Z',3,1)==[pin,ref]
+            a=item('DES').net(2)
+            assert len({d,ref,pin,a,item('DRV').net(4)})==5
+            assert pins('DS',1,2)==[d,a] and item('DS').mpn=='BAV21WS-E3-08'
+            assert pins('BLK',1,2)==[pin,ref] and pins('NEG',1,2)==pins('Z',3,1)==[a,ref]
+            assert pins('AUX',1,2)==[item('DRV').net(4),a]
             assert item('DES').net(1)==pin and item('DES').value=='1K'
             assert item('Z').mpn=='BZX84C12LT1G' and item('NEG').mpn=='BAT54H,115'
-            assert item('BLK').value=='22p 50V C0G'
+            assert all(not item(k).dnp for k in ('DRV','DS','NEG','Z','BLK','DES','AUX'))
+            actual=(number(item('AUX').value),round(number(item('BLK').value)*1.e12,5))
+            assert load is None or actual==load
+            load=actual
+    assert load==(3900.,330.)
+    return load
 
 
 def corners():
@@ -148,15 +159,15 @@ def corners():
                 cold=replace(early,sense=5.,transit=75.,negative=1.e-8))
 
 
-def drain_trace(t,v):
+def drain_trace(t,v,source='Vds drain 0'):
     # Preserve adaptive steps and extrema before the last step. Ngspice limits
     # line length. PWL uses continuation lines rather than external files.
     assert len(t)==len(v) and len(t)>=2
     if np.ptp(v)==0.:
-        return [f'Vds drain 0 {v[0]:.14g}']
+        return [f'{source} {v[0]:.14g}']
     # Hold the last value beyond the analysis stop without an extra
     # break exactly at the boundary. The final interval is tiny.
-    rows=['Vds drain 0 PWL(']
+    rows=[source+' PWL(']
     for k in range(0,len(t)-1,6):
         j=min(k+6,len(t)-1)
         rows.append('+ '+' '.join(f'{x:.15g}n {y:.13g}' for x,y in zip(t[k:j],v[k:j])))
@@ -165,7 +176,36 @@ def drain_trace(t,v):
     return rows
 
 
-def analyse(case,t,v,start,fall,path,*,step=.5,method='gear',steady=False):
+def auxiliary(case,t,start,fall,drive):
+    """Resistor injected at the drain diode anode, behind the isolator."""
+    if case.assist==0.:
+        assert drive is None
+        return []
+    assert case.assist>0. and case.remote=='NZ'
+    cards=[f'Raux outh sense {case.assist:.12g}']
+    source='Vout outh 0'
+    if drive is not None:
+        return cards+drain_trace(t,drive,source)
+    if start>=t[-1]:
+        return cards+[source+' 0']
+    assert start>0. and fall>start+.1
+    return cards+[f'{source} PWL(0 0 {start-.01}n 0 {start+.01}n {case.high} '
+                  f'{fall-.01}n {case.high} {fall+.01}n 0)']
+
+
+def output(p,w,tag):
+    # For pulses without the explicit output-pin model, reconstruct the
+    # source drive across the external resistor from the recorded port.
+    # The disabled high pin follows the gate through its series resistor.
+    if p.pin_clips or p.pin_pf or not p.phase:
+        raise ValueError('Use measured driver pin')
+    u=w['outON'+tag]
+    v=(15.275 if tag=='H' else 15.39)*p.bias
+    g=w['cmd']**2*(3.-2.*w['cmd']) if tag==p.first else 0.
+    return u+p.on*(g/(p.on+2.5*p.drive)+1.e-7)*(v-u)
+
+
+def analyse(case,t,v,start,fall,path,*,step=.5,method='gear',steady=False,drive=None):
     # Relative reference is the driver command edge. The off-state input
     # remains clamped for the entire trace if start lies beyond the trace.
     end=float(t[-1])
@@ -175,7 +215,7 @@ def analyse(case,t,v,start,fall,path,*,step=.5,method='gear',steady=False):
         assert steady and case.charge_start==0 and start==0
     # For fault tests the applied drain is constant.
     cards=['Driven DESAT, current in mA and charge in pC',
-           *drain_trace(t,v),*case.cards(start,fall,v[0]),
+           *drain_trace(t,v),*case.cards(start,fall,v[0]),*auxiliary(case,t,start,fall,drive),
            f'.options klu method={method} maxord=2 itl4=150 reltol=1e-6 abstol=5e-12 vntol=1e-8',
            f'.tran {step}n {end:.13g}n 0 {step}n'+(' uic' if case.initial else ''),
            '.control','set noaskquit','set wr_singlescale','set numdgt=15','run',
@@ -210,7 +250,7 @@ def analyse(case,t,v,start,fall,path,*,step=.5,method='gear',steady=False):
 
 
 def fault_grid():
-    """Hold the drain high indefinitely. Bound detection, not survival."""
+    """Historical local-clamp control on current copper. Hold the drain high."""
     check_parts()
     results=[]
     sha=digest()
@@ -237,6 +277,7 @@ def fault_grid():
                     singleCap_ns=p.flat(),predicted_ns=p.split(),detected_ns=simulated,error_ns=err,
                     to90_ns=simulated+300.,min_for875_pF=p.reserve(875.),**d))
     write(ROOT/'constant.csv',results)
+    print('Control only, local clamps and original values')
     print('Threshold ns at 22pF',[(r['case'],round(r['detected_ns'],2))
                                    for r in results if r['external_nom_pF']==22.])
     print('Constant drain',len(results),'max ns and charge %',
@@ -274,6 +315,7 @@ def swept(command,v,tag,cases,sha,*,alternate=False):
 
 
 def moving():
+    print('Control only, local clamps and original values')
     from drive_cases import first
     check_parts()
     sha=digest()

@@ -61,13 +61,15 @@ Budget the **whole controller**, including the six floating supplies and the mod
 |---|---:|---:|
 | 3.288 V output | 0.403 A | 0.756 A |
 | 5 V output including 3.288 V input | 1.094 A | 2.398 A |
-| 15.39 V output including 5 V input | 0.861 A | 2.007 A |
+| 15.39 V output including 5 V input | 0.912 A | 2.143 A |
 | 12.09 V brake and monitor supply | 0.022 A | 0.042 A |
-| Total auxiliary draw at 48 V | 16.00 W | 40.04 W |
-| Loss in one floating converter | 0.753 W | 1.957 W |
+| Total auxiliary draw at 48 V | 16.89 W | 42.64 W |
+| Loss in one floating converter | 0.823 W | 2.178 W |
 | Loss in one local 5 V linear regulator | 0.127 W | 0.200 W |
 
 The total includes the bleeder and estimated external sensor draw. It excludes traction and braking. Do not add the nested rows to it. The 15 V converter uses an assumed efficiency of 88% or 80%. The floating supplies use 30% or 22%. TI's efficiency graphs describe a different secondary voltage. Check input power, temperature and the safe operating area at each location. The high case puts enough heat into the converters to make it unsuitable as a continuous rating.
+
+The [detector change](DETECTOR.md) on PCB `b87a0743` adds about 0.89 W in the study and 2.60 W in the high case. Each 3.9 kΩ feed draws 1.96 to 1.97 mA averaged at half duty with its diode anode taken as 0 V. The high case budgets a continuous −0.5 V anode and minimum resistance on each side to challenge each rail separately. Simultaneous full duty of both switches in one leg is forbidden. The table includes that deliberately excessive sum for a supply stress check. The spatial model assigns the resistor heat to its own pads.
 
 The [new gate capacitors](SWITCH-TRIAL.md) add 0.457 W and 1.349 W to the two 48 V totals compared with `64414c7`. At 20 kHz the intrinsic 110 nC assumption draws 2.2 mA. The added 3.3 nF draws another 1.008 mA at 15.275 V. The higher case includes 5% more capacitance. Neither total includes driver current from unmodeled internal clamp activity.
 

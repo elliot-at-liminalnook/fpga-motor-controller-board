@@ -47,9 +47,12 @@ def phase(b):
         b.cap('CD'+s,'2u2',V,G)
         b.r('DES'+s,'1K',p('DES'),p('DA'))
         diode(b,'DS'+s,drain,p('DA'),fast=True)
-        diode(b,'NEG'+s,p('DES'),src)
-        zener(b,'Z'+s,p('DES'),src)
-        b.cap('BLK'+s,'22p',p('DES'),src)
+        diode(b,'NEG'+s,p('DA'),src)
+        zener(b,'Z'+s,p('DA'),src)
+        b.cap('BLK'+s,'330p',p('DES'),src)
+    # Additional charge starts at the driver output, before the gate resistor.
+    for s in 'HL':
+        b.r('AUX'+s,'3K9',l('ON'+s),l('DA'+s),'0805')
     b.page('bias',f'{b.name}  /  Floating gate supply',
            'The high switch has a continuously powered local supply, including at zero speed. The lower switch uses DRV15.',
            'PG sinks when healthy. Any missing converter must prevent arming. The barrier only serves circuit operation.')

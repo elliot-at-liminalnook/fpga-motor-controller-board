@@ -76,6 +76,7 @@ Use the fitted order code to look up a maker sheet. The SHA-256 hashes identify 
 | [RC0805FR-0715RL](https://yageogroup.com/download/specsheet/RC0805FR-0715RL) | 2026-12-13 | 57648b4949238dae5bfa87e3f4e10fc961fa6fe47db9ad3eb204084a26b7a16d |
 | [RC0805FR-07316KL](https://yageogroup.com/download/specsheet/RC0805FR-07316KL) | 2026-12-13 | 12da0b2ff4ae610f8297b8571c4cd6ab98e7ebc18433f24b046fa564f3e22cfb |
 | [RC0805FR-0733RL](https://yageogroup.com/download/specsheet/RC0805FR-0733RL) | 2026-12-13 | c31b42f5246bb13ed78bac458bae67fe88fa032a5a9e03771a32408a37c510cb |
+| [RC0805FR-073K9L](https://yageogroup.com/download/specsheet/RC0805FR-073K9L) | 2026-12-13 | e3417a71b8073f51c982fdc2cfc38c33774d817571015af893d830f67acb2053 |
 | [RC0805FR-073R3L](https://yageogroup.com/download/specsheet/RC0805FR-073R3L) | 2026-12-13 | e74cd2682b582b5585f9583564618b03df20f4b617ab2a6a2b34328de1f59a0c |
 | [RC0805FR-0743RL](https://yageogroup.com/download/specsheet/RC0805FR-0743RL) | 2026-12-13 | 45bf82a4b2d336d64eb6b0f7f55a89332e187679758b0709247b1b61fa2e6296 |
 | [RC0805FR-0747RL](https://yageogroup.com/download/specsheet/RC0805FR-0747RL) | 2026-12-13 | 9564ba56064319179f540b8f9ff4cf9e29fc9e720fe75588c369b16c8991d467 |
