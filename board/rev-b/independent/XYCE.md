@@ -1,5 +1,26 @@
 # Two circuit solvers reproduce the detector problem and the revision
 
+**The detector input stays inside the voltage screen in the completed simulations on board `e631886711e3`. The combined check still fails.** Twelve of the 32 coupled cases did not finish in ngspice. In three others, the calculated short pulses of diode current or charge disagree between solvers. The detectors, switch survival and support after power loss remain on hold.
+
+## The export candidate reproduces the original problem and the fix
+
+The test on motor A, phase U changes the detector while holding the imposed drain waveform fixed. At +60 A with a 50.4 V bus both solvers predict −0.357 V at the former input, outside its −0.30 V limit. They predict −0.037 V at the fitted input. Across the 17 fitted trials the lowest result is −0.0934 V. The longest delay to threshold with a fixed high drain is 2.608 µs. The delay excludes driver turnoff and the change in current during a physical fault.
+
+On the same board the ordinary ±60 A switching pair peaks at 76.39 V in ngspice and 76.37 V in Xyce. The older 15 Ω gate network under its 60.3 V stress exceeds 239 V in both. This comparison checks a particular A-U circuit and the solver translation. The six-position [assembly comparison](../qualification/SWITCHING.md) varies the individual parasitic paths and missing components.
+
+| Coupled detector model | Xyce finished | ngspice finished | Paired results within bands | Paired disagreements | Largest switch peak difference in completed pairs |
+|---|---:|---:|---:|---:|---:|
+| External capacitance | 32 | 20 | 17 | 3 | 0.117 V |
+| Junction capacitance | 32 | 31 | 24 | 7 | 0.139 V |
+
+The external-capacitance disagreements all involve abrupt recovery. All three miss the charge comparison. The negative-current 4 nH pair also misses the terminal current comparison. Moving the capacitance changes peak voltage by at most 0.014 V in Xyce. That small change does not establish reliable diode current. The two model versions cross 20 individual comparison bands. Keep the failed trials visible.
+
+The time refinement completed three pairs at each of 100, 50 and 25 ps. It found ten solver or resolution differences. At 25 ps net charge differs by up to 0.0006 nC, while absolute charge differs by up to 0.3441 nC. Opposing errors can cancel in net charge. Keep the checks in each direction.
+
+**Power loss can still violate a limit.** With the driver off and a 60.3 V edge in 10 ns, 5 pF and 1.5 pF cases give 0.676 V and 0.205 V respectively in Xyce. Applied leakage of 100 µA during a 100 µs ramp gives 1.235 V. The solvers agree within 5 mV. Voltage-dependent capacitance, actual hot leakage and motor-induced gate coupling remain unverified. See [the fault cases](../fields/DETECTOR.md#driver-supply-missing).
+
+## Earlier revisions establish the comparison method
+
 At revision `75b745b` the **fault detector input goes below its −0.30 V limit during ordinary switching** in both circuit models. Moving the two clamps to the far side of the series resistor improves the simulated voltage. The [later board](../fields/DETECTOR.md) incorporates that change with more input capacitance and a separate charging path. Fault energy remains unresolved. Matching answers give confidence in the calculation. Both programs share the device assumptions and cannot establish the real voltage.
 
 Run `board/rev-b/independent/run.sh xyce` on a board with current [loop results](../fields/LOOPS.md). The [adapter](case_xyce.py) generates paired decks for ngspice and [Sandia Xyce 7.10.0](https://github.com/Xyce/Xyce/tree/a592a42ae7472151d1c8e3bca0ca62d27476f2f3). It rejects a mismatched board, unfinished trace, missing signal or failed analytical check. See [source and runtime](README.md#dependencies-and-credit). No device models from a proprietary simulator are used.

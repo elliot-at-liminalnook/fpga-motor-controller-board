@@ -62,6 +62,12 @@ The primary CSV files are under `out/fields/desaturation` in `fitted` and `unpow
 
 ## Loading the driver and drain simultaneously
 
+**The [paired results for `e6318867`](../independent/XYCE.md) cover 20 of the 32 external-capacitance cases.** Three of those pairs disagree. The solver comparison table in the checkpoint keeps missing ngspice values blank. The lack of an observed error in a single-solver trial cannot resolve a missing comparison.
+
+A [numerical diagnostic](joint_stability.py) kept the circuit fixed and changed integration only. It used four 4 nH cases at 100 ps, including one that succeeded with the original settings. All 16 attempts stopped on a time-step error. This diagnostic adds no successful cases. Reproduce after the primary run with `python3 -B fields/joint_stability.py`. It returns a failure and saves `out/fields/desaturation/integration/probe-gear-limit-trap-euler-100.json`. The separate [detector reference proposal](joint_ports.py) and [port transformations](wiring_ports.py) are unexecuted drafts, excluded from qualification.
+
+### Earlier board
+
 The first [ngspice experiment](detect_joint.py) completed 10 of 32 attempts on `b87a0743`. It returned a time-step failure for 22 despite smaller steps and changes in integration method. Run `python3 -B fields/detect_joint.py` to reproduce that incomplete sweep. Do not use truncated traces. The separate [Xyce integration](../independent/xyce_joint.py) completed all 32 when it approached the starting freewheel current gradually during the DC solve. The pulse current itself is constant. The ten paired checks agreed within 1% or 0.25 V on switch peaks, 2% or 1 µJ on integrated channel energy, 10 mV on input minima and 25 mV on input maxima. The other 22 are single-solver evidence. They remain outside the paired result.
 
 The circuit uses the same two transistors and their own floating sources, 5 pF assumed on the driver pins, the two charging networks and 0, 4 and 12 nH nominal lead scenarios. The Zener branch gets twice the nominal inductance, the diode and negative clamp one times, each with 80 mΩ. Those are sensitivity inputs. Thirty pulses use the current-loop impedance frozen at 10 MHz, including both polarities. Two ordinary cases use the full frequency-dependent network and zero lead inductance. Current balance must stay within 1 mA and the freewheel state within 2 mA and 1 mV. Both one-way and two-way checks force the gate command throughout the pulse.
