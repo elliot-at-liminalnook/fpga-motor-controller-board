@@ -2,7 +2,7 @@
 
 **Keep the sixteen 100 µF parts for review. Qualify replacements as a bank.** In all 128 trials where one capacitor had lower internal resistance than the others, it carried the most alternating current. Moving it to the opposite end of the board did little to help. A single replacement among aged parts deserves a specific heating test.
 
-The simulation covers Revision B PCB SHA-256 `741df1133e7f577c87cf4b777e89aa6c614deb6d1db007c5f99534ed1c9955b6`. The battery starts at 50.4 V and accepts no returned energy. The two independent brakes dissipate energy from the motors. The measured performance of this assembly remains unknown.
+The simulation covers Revision B PCB SHA-256 `e631886711e3396d03088405a5d8bb518c564e266311212975fcb70307b5f1b6`. The battery starts at 50.4 V and accepts no returned energy. The two independent brakes dissipate energy from the motors. The measured performance of this assembly remains unknown.
 
 ## The most important ripple occurs below 10 kHz
 
@@ -24,6 +24,12 @@ For the two mixed-age scenarios, the replacement carried 3.51–4.36 A across al
 The [TDK rating](https://product.tdk.com/en/search/capacitor/aluminum-electrolytic/hybrid-polymer/info?part_no=B40910A0107M100) of 3.2 A applies at 100 kHz and 125 °C. The 22 mΩ maximum equivalent series resistance (ESR) applies at 100 kHz and 20 °C. **Neither point establishes allowable ripple here.** The model holds ESR constant. The 11 mΩ example tests sensitivity. The 56 µF and 44 mΩ example combines a low starting capacitance with the useful-life changes on page 3 of the TDK sheet. It does not predict a service life or a likely population.
 
 Get impedance, permissible ripple and heating data across the actual frequency and temperature range. Combine the brake spectrum with [motor switching](SWITCHING.md) and verify temperatures during repeated stops. A single nominal rating cannot settle the replacement policy.
+
+## The June 2026 drawing confirms the installed size
+
+[The newer TDK sheet](https://www.tdk-electronics.tdk.com/inf/20/30/db/aec/b40910.pdf#page=5) matches the January 2025 values for both candidates. The [comparison](bank_choices.py) checks the 80 V row, 100 suffix, body dimensions, weight, tape pocket and reel count. Page 9 leaves the 135 °C ripple column empty on both 80 V parts. Page 3 limits the 135 °C life condition to 25–63 V parts. The series title alone cannot extend the installed rating.
+
+The current sheet recommends 0.20 mm of paste on page 5. Its page 11 reflow profiles permit one cycle at a 260 °C peak or two at 245 °C under the stated time limits. Confirm the actual profile and [stencil thickness](PRINT.md) for the complete assembly. Page 10 changes the number of 400-piece reels per shipping carton from five to six. The 100 µF electrical row and 13.8 mm tape pocket depth stay the same.
 
 ## Both capacitor choices need the same lands
 

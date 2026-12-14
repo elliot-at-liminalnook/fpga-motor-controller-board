@@ -150,6 +150,19 @@ def run(folder):
     # Independent of the previous 3.8 mm body estimate. Confirm both
     # dimension pairs from Figure 4 in the legacy manufacturer drawing.
     foot=other['files']['nex-bat54h']
+    latest=other['online']['bat-current']
+    package=other['online']['bat-package']
+    reel=other['online']['bat-carrier']
+    inputs.extend(ROOT/p['path'] for p in (latest,package,reel))
+    a=' '.join(maker_page(latest,4).split())
+    b=' '.join(maker_page(package,2).split())
+    c=' '.join(maker_page(reel,1).split())
+    need('3.6 2.7 3.4 2.5' in a and '1.7 1.2 1.5 1.0' in a and
+         '1.2 0.70 0.25 2.7 1.7 3.6 0.55' in b and '1.0 0.55 0.10 2.5 1.5 3.4 0.35' in b and
+         'SOD123F 115 115 or X 180 x 8 3000' in c,'Nexperia package or reel mismatch')
+    marking=' '.join(maker_page(latest,2).split())
+    need('BAT54H AG' in marking and 'BAT54H v.4 20241008' in ' '.join(maker_page(latest,6).split()),
+         'Wrong diode marking or revision')
     text=' '.join(maker_page(foot,4).split())
     need('3.6 2.7 3.4 2.5' in text and '1.7 1.2 1.5 1.0' in text,'Check SOD123F span')
     inputs.append(ROOT/foot['path'])
@@ -160,8 +173,8 @@ def run(folder):
     for code,info,page,draw,method,xyz,add,note in [
         ('2EDN8534FXTMA1',t,28,'PG-DSO-8 Fig 24','Manual',
          (6.20,round(4.93+.05+2*.25,6),1.73),(.25,.25),'Note 1. Leads extend beyond the 3.99 mm maximum molded width.'),
-        ('BAT54H,115',foot,4,'SOD123F Fig 4','PDF dimensions',
-         (3.60,1.70,1.20),(0.,0.),'Both editions show 3.4–3.6 mm between the outer lead tips.')]:
+        ('BAT54H,115',latest,4,'SOD123F Fig 4','PDF dimensions',
+         (3.60,1.70,1.20),(0.,0.),'The legacy drawing, current data sheet and separate package sheet agree on the 3.4–3.6 mm span.')]:
         part=other['devices'][code]
         need(tuple(part['envelope_mm'])==xyz,'Wrong package size '+code)
         out.append(dict(mpn=code,package=part['package'],drawing=draw,page=page,

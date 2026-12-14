@@ -108,7 +108,7 @@
   "url": "https://s3.amazonaws.com/snapeda/datasheet/7499010121A_Wurth_Electronics.pdf",
   "revision": "Würth 003.001 2024-07-26",
   "pages": "1–2 drilling, internal magnetics, LED and scale",
-  "provenance": "Würth drawing on SnapEDA. Compare the official drawing and PCN.",
+  "provenance": "Würth drawing on SnapEDA. Identical SHA-256 to the direct manufacturer download on 2026-12-14.",
   "sha256": "c3d3cf5970ebc9220be9a747e9ed9080dce678e53b7c8692cb7fec1129503224"
  },
  "bav21ws-auto": {
@@ -238,5 +238,13 @@
   "pages": "8, OptiMOS 6 200 V order table, SP005562939",
   "provenance": "Manufacturer. Identical bytes from infineon.com and infineon.cn.",
   "sha256": "0a07f1ed9a6032e49cfb0e47ee477c6753068e2ec35e52e48fc26b15fdc3abd0"
+ },
+ "aim-rel22": {
+  "path": "docs/datasheets/revb/AIM-REL22.pdf",
+  "url": "https://www.aimsolder.com/wp-content/uploads/rel22_lead_free_solder_alloy_tds.pdf",
+  "revision": "AIM Solder REL22 data sheet. PDF metadata 2025-08-11",
+  "pages": "1 electrical resistivity, SAC305 comparison column. Material assumption only.",
+  "provenance": "Manufacturer. Applies only to a trial solder model.",
+  "sha256": "02ea573da7172e8935b6c0bab8b2490bd888ea5f4b5a36d6fe18d7a280e9bf62"
  }
 }

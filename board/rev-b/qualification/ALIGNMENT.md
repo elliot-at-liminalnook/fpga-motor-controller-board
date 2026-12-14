@@ -1,8 +1,10 @@
 # The Ethernet corner pads and FPGA sockets need assembly evidence
 
-**Keep the manufacturer's pad patterns on PCB `741df113` pending a process comparison.** All 3,900 modeled contacts overlap exposed copper when centered. At 0.05 mm translation and 0.5° rotation, the test cannot establish contact on the four corner pins of Ethernet chip U2401. Three carry supply or data. The two FPGA sockets also lose the calculated margin to the solder paste in that study. This is an assembly hold.
+**Keep the manufacturer's pad patterns on PCB `e6318867` pending a process comparison.** All 3,900 modeled contacts overlap exposed copper when centered. At 0.05 mm translation and 0.5° rotation, the test cannot establish contact on the four corner pins of Ethernet chip U2401. Three carry supply or data. The two FPGA sockets also lose the calculated margin to the solder paste in that study. This is an assembly hold.
 
 ## Ten wider-spaced capacitors retain a contact patch
+
+[Check the side overhang and opposite solder deposit](FIT.md) on all 34 KEMET flexible capacitors. The same study reports the 16 Ethernet jack holes and enclosure fit.
 
 The [KEMET spacing change](LANDS.md) preserves a 0.25 × 0.95 mm rectangle at each end under the loose placement scenario. This covers C111, C211, C311, C411, C511, C611, C708, C807, C1103 and C1203. These ten use C0805J104K1RACAUTO. The check assumes conductive material across the minimum width of the component at the shortest underside termination. It cannot establish wetting, side coverage, bending strain or a process yield.
 
@@ -80,7 +82,7 @@ Use these additional assumptions when reading `terminal-fit.csv`.
 | 14 shunt sense connections | Each sense trace joins the main land over 0.050 × 0.300 mm on one copper layer. They use no separate solder. | Check [measurement error](../fields/README.md) with current in the hot shunt. |
 | Two split terminals on L801 | The full centered end envelope retains 0.178 mm to the inner window under the loose trial. | Check the split surfaces and solder volume. |
 
-The [JST catalog](https://www.jst-mfg.com/product/index.php?lang=2&series=105) gives land positions for a top-entry part. Turn the mounting view through 180° to match the board. The detailed BM08 drawing link returned HTTP 403 in this environment. The center test assumes each lead lands at the recommended pad center. [Bourns SRR1208, page 1](https://www.bourns.com/data/global/pdfs/SRR1208.pdf#page=1) gives 5.0 ±0.2 mm across both tabs together. The individual contact widths remain unknown. The two unnumbered locating holes on J2401 use the [separate jack comparison](DEVICES.md).
+The [JST catalog](https://www.jst-mfg.com/product/index.php?lang=2&series=105) gives land positions for a top-entry part. Turn the mounting view through 180° to match the board. The detailed BM08 drawing requires a separate agreement and contact information. This study uses only the public assembly drawing. The center test assumes each lead lands at the recommended pad center. [Bourns SRR1208, page 1](https://www.bourns.com/data/global/pdfs/SRR1208.pdf#page=1) gives 5.0 ±0.2 mm across both tabs together. The individual contact widths remain unknown. The two unnumbered locating holes on J2401 use the [separate jack comparison](DEVICES.md).
 
 ## The JST plugs stand 7.3 mm high in the reference drawing
 

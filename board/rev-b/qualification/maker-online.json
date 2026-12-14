@@ -17,11 +17,15 @@
  },
  "bat-current": {
   "url": "https://assets.nexperia.com/documents/data-sheet/BAT54H.pdf",
-  "section": "Nexperia rev 4 2024-10-08, pp1–2, 4–6",
+  "section": "1 Table 2 polarity, 2 Tables 3–5 package, code and limits, 4 Fig 4 outline, 5 stencil, 6 Table 8 history",
   "fact": "Pad 1 cathode, 2 anode. Reflow pitch 2.8 mm. Commercial qualification.",
   "observed": "2026-12-14",
   "fact_sha256": "27ef5c47566a00b432b7bbe7a3915f8341a948bdf0c2f1fc93723f97f32656f3",
-  "source_sha256": null
+  "source_sha256": "3b7856e29d2fbe6713716ba8076f249ea94b5b79210989571cd0e68d6d2c03ff",
+  "path": "docs/datasheets/revb/BAT54H-v4.pdf",
+  "revision": "Nexperia BAT54H v.4, 2024-10-08",
+  "sha256": "3b7856e29d2fbe6713716ba8076f249ea94b5b79210989571cd0e68d6d2c03ff",
+  "provenance": "Manufacturer"
  },
  "murata-order": {
   "url": "https://www.murata.com/en-eu/api/pdfdownloadapi?cate=cgsubChipFerriBead&partno=BLM21PG221SN1D",
@@ -33,11 +37,15 @@
  },
  "b40910-current": {
   "url": "https://www.tdk-electronics.tdk.com/inf/20/30/db/aec/b40910.pdf",
-  "section": "TDK June 2026, p9",
+  "section": "3 rating conditions, 5 vibration design and paste, 9 voltage and suffix, 10 marking and reel, 11 reflow",
   "fact": "B40910A0107M***, 100 µF, 10 by 12.8 mm vibration version, 0.022 ohm, 3.2 A.",
   "observed": "2026-12-14",
   "fact_sha256": "6542658af97ea31c79b8f34939cad8339086f8bbec65f2792802da5532452fc1",
-  "source_sha256": null
+  "source_sha256": "2ee03e3a4265686a4fdf3d00442c212526d53e9ed0d19d5a1a34b5614b7b720b",
+  "path": "docs/datasheets/revb/B40910-June26.pdf",
+  "revision": "TDK B40910, June 2026",
+  "sha256": "2ee03e3a4265686a4fdf3d00442c212526d53e9ed0d19d5a1a34b5614b7b720b",
+  "provenance": "Manufacturer"
  },
  "we-current": {
   "url": "https://www.we-online.com/components/products/datasheet/7499010121A.pdf",
@@ -45,7 +53,11 @@
   "fact": "7499010121A, holes, internal termination to pin 8 and two shield tabs.",
   "observed": "2026-12-14",
   "fact_sha256": "065033f6fdc865c087ab6f11996f290f40bb1cdfe2c85460d3623e0b50db294b",
-  "source_sha256": null
+  "source_sha256": "c3d3cf5970ebc9220be9a747e9ed9080dce678e53b7c8692cb7fec1129503224",
+  "path": "docs/datasheets/revb/W7499010121A-drawing.pdf",
+  "revision": "Würth 003.001, 2024-07-26",
+  "sha256": "c3d3cf5970ebc9220be9a747e9ed9080dce678e53b7c8692cb7fec1129503224",
+  "provenance": "Würth. Both downloads are byte-identical."
  },
  "df40-guide": {
   "url": "https://www.hirose.com/en/product/p/CL0684-4004-6-51/documents?path=%2Fapi%2Fv1%2Fproducts%2FCL0684-4004-6-51%2Fdocuments%2Fitems%2Fa9ab3174-51e4-49b5-b833-0f870ed96c22%2Fcontent%3Flang%3DEN",
@@ -57,18 +69,26 @@
  },
  "bat-package": {
   "url": "https://assets.nexperia.com/documents/package-information/SOD123F.pdf",
-  "section": "Nexperia SOD123F 27 May 2022, pp2–3, figures 1–2",
+  "section": "2 Fig 1 outline, 3 Fig 2 land, mask and reflow print",
   "fact": "Span 3.4–3.6 mm. Body width 1.5–1.7 mm. Reflow copper outside span 4 mm.",
   "observed": "2026-12-14",
   "fact_sha256": "5c83f37a2960cf4c6f2e8a0f1427a66b61b2a805dbc198a60b76ba35166ddc7a",
-  "source_sha256": null
+  "source_sha256": "f979650d3572bcee84d230f4f72a9bfff72a64fd05efa88ed6febde11e9468fe",
+  "path": "docs/datasheets/revb/SOD123F.pdf",
+  "revision": "Nexperia, 2022-05-27",
+  "sha256": "f979650d3572bcee84d230f4f72a9bfff72a64fd05efa88ed6febde11e9468fe",
+  "provenance": "Manufacturer"
  },
  "bat-carrier": {
   "url": "https://assets.nexperia.com/documents/packing-information/SOD123F_115.pdf",
-  "section": "Nexperia SOD123F_115 rev 2 8 Feb 2021 pp1–2 table 1, figure 2",
+  "section": "1 Table 1 quantity and packing code, 2 Fig 2 orientation",
   "fact": "115, 180 mm reel, 8 mm tape, 3000. Cathode in quadrants Q1 and Q2.",
   "observed": "2026-12-14",
   "fact_sha256": "9bea01e071017fee9b11e8f1dac2ed1592f2ad831a6a52c60f2b055840a13b9c",
-  "source_sha256": null
+  "source_sha256": "e7158229c642e7c1bb05d797acc93a0698594f61ea5da077b0c6a74feb1b8201",
+  "path": "docs/datasheets/revb/SOD123F-115.pdf",
+  "revision": "Nexperia SOD123F_115 rev 2, 2021-02-08",
+  "sha256": "e7158229c642e7c1bb05d797acc93a0698594f61ea5da077b0c6a74feb1b8201",
+  "provenance": "Manufacturer"
  }
 }

@@ -14,15 +14,18 @@ Use **3%** for loss, mean drop and both endpoint drops. The original 0.14 to 0.0
 
 ## Both calculations support keeping the extra copper
 
-**KiPI predicts a saving of 1.021 W at 60 A.** The primary calculation predicts 1.022 W. The largest current still passes through a 0.30 mm via next to the battery shunt. Current sharing, wall thickness and local cooling there deserve attention in physical validation.
+**The updated board saves about 1 W in the positive supply path at 60 A.** Relative to the first board, KiPI predicts 1.016 W less loss. The primary calculation gives a 1.017 W reduction. The largest current still passes through a 0.30 mm via next to the battery shunt. Current sharing, wall thickness and local cooling there deserve attention in physical validation.
 
 | Revision | Loss, primary / KiPI (W) | Mean drop (mV) | Busiest via (A) | Matching vias | Difference across all vias |
 |---|---:|---:|---:|---:|---:|
 | e9a2514 | 6.7688 / 6.7902 | 112.813 / 113.171 | 4.960 / 4.924 | 505 | 1.10% |
 | 291d5ee | 5.7463 / 5.7691 | 95.772 / 96.151 | 3.837 / 3.783 | 611 | 1.23% |
 | 75b745b | 5.7463 / 5.7691 | 95.772 / 96.151 | 3.837 / 3.783 | 611 | 1.23% |
+| e6318867 | 5.7518 / 5.7746 | 95.864 / 96.244 | 3.837 / 3.783 | 611 | 1.23% |
 
-The two later boards have different hashes. Their calculated losses agree to the precision shown. On `75b745b`, the A-W drop is 100.067 / 100.474 mV and the B-U drop is 91.477 / 91.828 mV. The largest difference in via current is 0.0533 A at (31.65, 121.00) mm. Both solvers identify this via as the busiest. The earlier maximum was at (31.62, 120.40) mm. The raw records identify the board and list every via.
+The row for `e6318867` identifies PCB SHA-256 `e631886711e3396d03088405a5d8bb518c564e266311212975fcb70307b5f1b6`. The A-W endpoint drops 100.179 / 100.588 mV and the B-U endpoint drops 91.548 / 91.900 mV. The largest via difference remains 0.0533 A at (31.65, 121.00) mm. The last refinements change total power by 1.11% and 0.29% respectively. Both methods start at the load side of R1001. They exclude the solder and the resistance of R1001 itself.
+
+The two historical boards `291d5ee` and `75b745b` have different hashes. Their calculated losses agree to the precision shown. On `75b745b`, the A-W drop is 100.067 / 100.474 mV and the B-U drop is 91.477 / 91.828 mV. The largest difference in via current is 0.0533 A at (31.65, 121.00) mm. Both solvers identify this via as the busiest. The earlier maximum was at (31.62, 120.40) mm. The raw records identify the board and list every via.
 
 ### Two apparent islands come from decimal coordinates
 

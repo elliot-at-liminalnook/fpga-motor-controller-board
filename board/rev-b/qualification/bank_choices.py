@@ -27,8 +27,14 @@ def documents(path):
     outline,order,reel=map(page,[5,9,10])
     need('100 = for vibration resistant design' in order and
          any('80 V DC' in r for r in order),'Wrong B40910 suffix or voltage')
+    # The June 2026 page has an explicit empty 135 °C column for
+    # 80 V. The earlier copy leaves a blank cell. Neither specifies
+    # a 135 °C rating on this part.
+    missing=' –' if any(s.endswith('9 6/26') for s in order) else ''
+    if missing:
+        need(any('125 °C1) 135 °C1)' in s for s in order),'Temperature columns')
     for code,(cap,esr,rated,h,g,pocket,count) in CANDIDATES.items():
-        matched=f'{cap:g} 10 x {h-.3:.1f} | 10 x {h:.1f} {esr:.3f} {rated:.1f} {code[:-3]}***'
+        matched=f'{cap:g} 10 x {h-.3:.1f} | 10 x {h:.1f} {esr:.3f} {rated:.1f}{missing} {code[:-3]}***'
         need(matched in order and f'10 {h} {g}' in outline,'Different TDK characteristics '+code)
         need(any(f'{pocket} {count} ' in s for s in reel),'Check carrier '+code)
 
@@ -83,9 +89,13 @@ def run():
     path=ROOT/read(HERE/'maker-sources.json')['tdk_b40910']['path']
     verify_sha(path,'8823bcdeaf30bc9437b85aa94916347ce8de74d6332075a94296057146174e3c')
     documents(path)
+    latest=read(HERE/'maker-online.json')['b40910-current']
+    current=ROOT/latest['path']
+    verify_sha(current,latest['source_sha256'])
+    documents(current)
     population(read(LIVE/'board.json'))
     mounted=[orientation(p) for ref,p in sorted(read(LIVE/'board.json').items()) if p['mpn']==CAN]
-    inputs=[LIVE/'board.json',path,HERE/'maker-sources.json',Path(__file__).resolve(),LIVE/'bank-spectrum.json']
+    inputs=[LIVE/'board.json',path,current,HERE/'maker-online.json',HERE/'maker-sources.json',Path(__file__).resolve(),LIVE/'bank-spectrum.json']
     for key,sha in read(LIVE/'bank-spectrum.json')['inputs'].items():
         source=(HERE if key.endswith('.py') else LIVE)/key
         verify_sha(source,sha)
@@ -115,7 +125,7 @@ def run():
         table(LIVE/f,row)
     need(board==digest(BOARD),'Board changed')
     write(LIVE/'bank-choices.json',dict(board_sha256=board,inputs={str(p.relative_to(ROOT)):digest(p) for p in inputs},
-          files={f:digest(LIVE/f) for f in output},ratings=CANDIDATES,source='TDK B40910 Jan 2025 pp. 5, 9, 10',
+          files={f:digest(LIVE/f) for f in output},ratings=CANDIDATES,source='TDK B40910 Jan 2025 and June 2026 pp. 5, 9, 10',
           scope='Separate unfitted whole-bank comparison. Excludes switching frequency ripple, fit and pulse qualification.'))
 
 

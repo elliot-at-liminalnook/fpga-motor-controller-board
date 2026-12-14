@@ -24,10 +24,10 @@ def add(code,maker,pkg,land,value,files,locator,anchor,key,xyz,note,rating,*,web
 
 
 add('CSS2H-2512R-L500F','Bourns','2512 R, Cu-Mn','Shunt_Bourns','0.5m 1%',
-    'bourns_css2h-2512','1 order, 2 outline and sense points, 3 terminal derating, 4 pulses',
+    'bourns_css2h-2512 aim-rel22','1 order, 2 outline and sense points, 3 terminal derating, 4 pulse curves omit 0.5 mΩ',
     'CSS2H-2512R-L500x','L500 = 0.50 mΩ. F = ±1%. No E mini-reel suffix.',
     (6.50,3.25,1.21),'6.35 ±0.15 × 3.05 ±0.20. H max 1.21 at L500.',
-    '6 W to 70 °C terminal, linear to zero at 170 °C. ±100 ppm/K. Pulse graph depends on time.')
+    '6 W to 70 °C terminal, linear to zero at 170 °C. ±100 ppm/K. No 0.5 mΩ pulse graph on p4.')
 # Inductance at stated test frequency, tolerance, max winding resistance,
 # thermal rms rating and saturation (a drop in inductance, not an absolute limit).
 INDUCTORS={
@@ -157,8 +157,14 @@ def sources():
     if 'ipt067n20nm6atma1sp005562939pg-hsof-8' not in raw['infineon-npi-2024-03-ja']:
         raise ValueError('Missing exact Infineon ordering code or changed package')
     for name,e in online.items():
-        if hashlib.sha256(e['fact'].encode()).hexdigest()!=e['fact_sha256'] or e['source_sha256'] is not None:
-            raise ValueError('Web-only facts need original recheck '+name)
+        if hashlib.sha256(e['fact'].encode()).hexdigest()!=e['fact_sha256']:
+            raise ValueError('Changed observation '+name)
+        if 'path' in e:
+            checked_file(e)
+            if e['source_sha256']!=e['sha256'] or not e['revision']:
+                raise ValueError('Different document behind observation '+name)
+        elif e['source_sha256'] is not None:
+            raise ValueError('A web note is not a source file '+name)
     for code,d in DEVICES.items():
         if any(k not in maker for k in d['sources']) or any(k not in online for k in d['web']):
             raise ValueError('Missing source '+code)

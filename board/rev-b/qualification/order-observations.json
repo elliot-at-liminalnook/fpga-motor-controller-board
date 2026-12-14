@@ -1,0 +1,11 @@
+{
+ "CC0603JRNPO9BN131": {
+  "url": "https://www.digikey.com/en/products/detail/yageo/CC0603JRNPO9BN131/5883605",
+  "section": "Manufacturer part number, product attributes and packaging",
+  "fact": "DigiKey lists Yageo CC0603JRNPO9BN131, 130 pF ±5%, 50 V NP0, 0603. Reel identifier 311-3963-2-ND. This supports orderability only.",
+  "observed": "2026-12-14",
+  "fact_sha256": "2822cf01cc85b6024b5bfd5b36557c9ebbe451d9826758eb35c70dd705c86c21",
+  "source_sha256": null,
+  "provenance": "Distributor listing. Recheck the delivered reel and manufacturer documentation."
+ }
+}

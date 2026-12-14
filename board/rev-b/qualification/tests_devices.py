@@ -109,3 +109,7 @@ class Drawings(unittest.TestCase):
             f=copy.deepcopy(self.board[ref])
             f['deg']+=180
             self.assertIn('mounted center',self.geometry(f)['geometry_error'])
+
+
+if __name__=='__main__':
+    unittest.main()
