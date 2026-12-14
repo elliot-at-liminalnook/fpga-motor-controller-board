@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Revision C derived test for CTL1, SEN1 and SAF2.** Check [velocity-based correction](docs/rev-c/ROTORS.md) at representative acceleration as well as forced motion. Corrupt pulse spacing and direction. Freeze both angles while valid data tags continue. Check startup and slow motion separately from established speed.
+
 **Revision C derived test for SAF2 and CTL1.** Recheck [current protection with nonlinear motor flux](docs/rev-c/SATURATION.md) from normal effort through the fault peak. Check unwanted shutdown and late protection separately. A lower software command cannot replace independent shutdown.
 
 **Revision C derived test for SAF3.** [Transfer weight](docs/rev-c/TRANSFER.md) before opening a joint brake. Inject a change of payload during release, a weak or slow brake, misleading feedback, complete power loss and a broken drive train. A powered handoff needs an independent support path through the whole interval.

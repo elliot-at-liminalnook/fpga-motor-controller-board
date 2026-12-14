@@ -1,0 +1,18 @@
+{
+  "result": {
+    "comparisons": 1536,
+    "faults": 12,
+    "latency": 48,
+    "ticks": 18752504
+  },
+  "sources": {
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+    "revc/test/advance.cpp": "d65edfb23bdd995f2e1e7286ec094e97a1cf0092fbecbfc06f939d7d52cd38c0"
+  },
+  "versions": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  }
+}

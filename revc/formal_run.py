@@ -100,6 +100,20 @@ def lane():
     yield Check('lane_check',body,'lane_check','prove',5,'PASS','smtbmc z3')
 
 
+def window():
+    p=(HERE/'rtl/pulse_window.sv').read_text()
+    assertions=(FORM/'window.svh').read_text()
+    def instrument(text):return change(text,'endmodule',assertions+'\nendmodule')
+    for label,old,new in (
+        ('timeout','late || (change!=0','(change!=0'),
+        ('reverse','!step || turnover || early','!step || early'),
+        ('sticky','fault<=1;', 'fault<=1; else fault<=0;'),
+        ('bound','span<=15360','span<15360'),
+        ('width','{2\'b0,c};',"15'd0;")):
+        yield Check('window_'+label,instrument(change(p,old,new)),'pulse_window','bmc',4,'FAIL')
+    yield Check('window_transition',instrument(p),'pulse_window','prove',4,'PASS','smtbmc z3')
+
+
 def guard():
     body=(HERE/'rtl/pulse_guard.sv').read_text()+'\n'+(FORM/'guard.sv').read_text()
     for key,old,new in (
@@ -188,7 +202,7 @@ def verify(record=False,group='allowances',only=''):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--record',action='store_true')
-    ap.add_argument('group',choices=['allowances','lane','guard','clarke','witness'],nargs='?',default='allowances')
+    ap.add_argument('group',choices=['allowances','lane','guard','clarke','witness','window'],nargs='?',default='allowances')
     ap.add_argument('--only',default='')
     a=ap.parse_args()
     verify(a.record,a.group,a.only)

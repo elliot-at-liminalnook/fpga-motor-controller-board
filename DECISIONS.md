@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C20 · engineering, December 14.** Keep the [pulse timing veto](docs/rev-c/ROTORS.md) for further comparison. Use whole encoder lines to estimate generated voltage if enabling that correction. At rapid reversal the correction helped. At a representative 100 rad/s², tracking worsened slightly. Reversing the encoder produced 57.66 A without the timing veto. Retain early and low-speed misses as blockers.
+
 **D-C19 · engineering, December 14.** Keep [winding saturation](docs/rev-c/SATURATION.md) in overload trials. At 50.4 V and 60 kHz one severe example reached 72.82 A after a writer fault. Dropping demand from 60 to 50 A left the fault peak at 72.83 A. First reduce sensing error or choose a suitable winding. Extra series inductors carry heat, cost and saturation risk.
 
 **D-C18 · engineering, December 14.** Test [the load on both sides of a transfer](docs/rev-c/TRANSFER.md). Continuous comparison caught three false readings that final checks accepted. Even both readings together missed a load removed 50 µs before release. A short powered hold helped when the extra measurements failed. Preserve the hard veto, manual restart and independent mechanical support.

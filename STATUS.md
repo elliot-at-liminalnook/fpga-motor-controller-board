@@ -40,6 +40,8 @@ The [brake handoff](docs/rev-c/TRANSFER.md) used load measurements to reduce the
 
 The [nonlinear motor test](docs/rev-c/SATURATION.md) ran 83,520 fault injections including repeated settings and resolutions. Two solvers agreed to within 0.42 mA on the refined replay. With a severe assumed loss of inductance, a 50 A command or 100 kHz switching still allowed faults above 72 A. The real magnetic curve, sense error and response remain unverified.
 
+The [motion check](docs/rev-c/ROTORS.md) caught or backed up 108 injected faults at the heavy fixture's 12 rad/s operating point. The latest observed switch-off occurred at 32.03 µs. Slow or early motion can still escape. Calculated voltage correction improved a fast reversal and worsened current tracking at the representative acceleration.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

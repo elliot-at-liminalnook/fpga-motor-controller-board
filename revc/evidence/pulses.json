@@ -1,0 +1,4543 @@
+{
+  "groups": [
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "70ef26d457436321d4447e466ac35d7e2ce4be12de8734c6b034a69309234d82",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "stop",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "stop",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "word",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "word",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.2,
+            "steps": 1,
+            "tag": "ratio20",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.45,
+            "steps": 1,
+            "tag": "ratio45",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.6,
+            "steps": 1,
+            "tag": "ratio60",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.8,
+            "steps": 1,
+            "tag": "ratio180",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.8,
+            "steps": 1,
+            "tag": "plus",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.8,
+            "steps": 1,
+            "tag": "minus",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "02419ef7e41ddbaab3c63b7cee6bc4497828b8c521dba6fd97535ae672ecd694",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "b085232022b07c53c8991e509ae84a69ebefb607e591412a67c6f7a3266851f0",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "88404cf367eecb5f00bf0cb676ac877fd7ed99eefecc7023d4fe9a76da1303e6",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "a63aca6c50f03ff69a9de08a881a1dede535512246d8eb044f8522538b0cfecf",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "8dfe0e6bda8d73202541872f22fbe5aeeafb1dd771b80b0fe1e4747ad7b13ee2",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "0a78514cf95da1b760f4284b7dfe26b006e27a21640c9fe652a352198d9fedfd",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "cfab1456205847c355e453c4478fd5b872caf49b6394a27e95e6c28b34687927",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "7d83bdee4a25cb6aa1d71a5e6997ec1ae4becbfb4b24199b0e281bb392be06c8",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "30a3aaf4300e6a7fa66ac5100a08416a616962c5707592ef1e21692fc9fb2d25",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "d33bd0c495baf82d59880720ea02dd725b818d67fa708cb40bdb41f9aab4a704",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "45030dd69c3b560a5852b25b8ecb66301dac1d0bed9a896752a483ec1f65c9c2",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "72a07eeeb199e461b719a5aee37e118155baf422f833061a14e5e98ffc6969bf",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "5a9a17046f4bfabd320c92bef633082dce760fb5fb4e65f1c6da9629c1b3fc95",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "d178bb17daf6b298473d50be9f6a088479606131e9a0ac1869d4e9db9bebbfae",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "rotor",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_rotor",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "clean_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "c414f4766e6ea8fe73f176a785e0bb4da5ca29222c7306a9b470a687d8fdb1ad",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "50445dda9a87f33f97fb599f89e4841b74a57c2727b940601c2266be2d46987b",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "long_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 179,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 437,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 888,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1333,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": -0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "short_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 1.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "plus_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 865,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 1.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "plus_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 1.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "plus_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": -1.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "minus_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 865,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": -1.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "minus_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": -1.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "minus_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "99249aed8f314922b66aa4ef546e46797f68f3d4f327bfdb1c1c437fbe1857cc",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "a7a6acf9279fec97b8fd79313dcb909f9d671741cee8cf0b0e92f0400517e035",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 1.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "plus_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 865,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 1.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "plus_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 1.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "plus_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": -1.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "minus_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 865,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": -1.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "minus_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": -1.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "minus_reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.1,
+            "steps": 1,
+            "tag": "window10_none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.1,
+            "steps": 1,
+            "tag": "window10_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.1,
+            "steps": 1,
+            "tag": "window10_none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.1,
+            "steps": 1,
+            "tag": "window10_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.2,
+            "steps": 1,
+            "tag": "window20_none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.2,
+            "steps": 1,
+            "tag": "window20_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.2,
+            "steps": 1,
+            "tag": "window20_none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.2,
+            "steps": 1,
+            "tag": "window20_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "a93f1c97e803ebbf661f4315176e613fcce900416ccf6df4518d8ef61ccb507d",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "b1c2af50764da5dbcd08abc8dc8779737b5f88cb342478bd710408496437adbd",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.33,
+            "steps": 1,
+            "tag": "window33_none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.33,
+            "steps": 1,
+            "tag": "window33_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.33,
+            "steps": 1,
+            "tag": "window33_none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.33,
+            "steps": 1,
+            "tag": "window33_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.45,
+            "steps": 1,
+            "tag": "window45_none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.45,
+            "steps": 1,
+            "tag": "window45_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.45,
+            "steps": 1,
+            "tag": "window45_none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 0.45,
+            "steps": 1,
+            "tag": "window45_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "window100_none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "window100_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "window100_none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "window100_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.8,
+            "steps": 1,
+            "tag": "window180_none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.8,
+            "steps": 1,
+            "tag": "window180_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "dc23d1e06a1f3b200a398c5eb870e90537cbc2393e902464e15b12a952592e7c",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "139c3e48c33ee9bcb4840ff8ce3705a4353efd648875066d437d96c3c4cbd55d",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.8,
+            "steps": 1,
+            "tag": "window180_none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.8,
+            "steps": 1,
+            "tag": "window180_both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "P",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "P",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "P",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "P",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "P",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "P",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "arm",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "arm",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "arm",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "arm",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "none",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "arm",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "both",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 15360,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "reverse",
+            "method": 19,
+            "motor": "arm",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "reverse",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "45c9779ae5dcc5b6be788fd26a0181bdf47e3cf9267b50466e8d3c57817386a4",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "6afe01e40111faf331734730dc98b1ed326c7d0dec04862a61a62dff8626b46e",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": -85,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "early",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": -75,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "early",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": -70,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "early",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": -60,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "early",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": -50,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "early",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": -40,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "early",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": -30,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "early",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": -10,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "early",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "ordinary00",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "ordinary03",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 1.0,
+            "fault": "none",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "ordinary10",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 1.0,
+            "fault": "none",
+            "method": 0,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "ordinary13",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "ordinary00",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "ordinary03",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "5967264d9fb115a781355774f55998719ce9ea02768d321db78b8ea14ec33d0b",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    },
+    {
+      "code": "69fa39a80891f2ca85a01bfa4f436153b7d15f08657351ba8e9b250dbb6c3a58",
+      "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+      "flags": [
+        "-Wno-WIDTH"
+      ],
+      "inputs": {
+        "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+        "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+        "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+        "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+        "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+        "revc/out/variants/3d943d1e0726d63120/pair.sv": "3d943d1e0726d63120af970bebc1ed30db5203d11263c73867beffde5eb1cd43",
+        "revc/out/variants/497142e006968c4c53/machine.sv": "497142e006968c4c53291aa81db454d3730928ee6c962f3e9c958129c2b1af01",
+        "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+        "revc/out/variants/85c3f977cea2f8fe12/node.sv": "85c3f977cea2f8fe128b8c67e7a819bc812a04a1fe3d45f1f03a01e0877aa8d2",
+        "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+        "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+        "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+        "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+        "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+        "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+        "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+        "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+        "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+        "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+        "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+        "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+        "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+        "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+        "revc/tools/pulse.cpp": "1398c2b1f10cffb31d7407f6461f48dd31e100bbff1f5c8b42a463ff4c003abf"
+      },
+      "observed": "a53ac26dd0df26a1e93a201bfabc2447bb9b2c567b0f36bea555405e3cbbf219",
+      "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+      "source": "1b5ecc5593166e475fd3ad82ebcc666c826114a983a714b60694174cacd6bbc7",
+      "spec": {
+        "ceiling": 60,
+        "distribute": true,
+        "mult": 2,
+        "name": "speedwatch",
+        "silicon": false,
+        "wide": true
+      },
+      "stimuli": [
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 1.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "ordinary10",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.3,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 1.0,
+            "fault": "none",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 1,
+            "tag": "ordinary13",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 0,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 4,
+            "tag": "finer",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 800,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 4,
+            "tag": "finer",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        },
+        {
+          "edge": 1764,
+          "limit": 6800,
+          "phase": 0.0,
+          "shift": 0,
+          "t": {
+            "angle": 0.0,
+            "duty": 0.0,
+            "fault": "both",
+            "method": 19,
+            "motor": "H",
+            "ramp": 60,
+            "ratio": 1.0,
+            "speed": 1.0,
+            "steps": 4,
+            "tag": "finer",
+            "uneven": 0.0,
+            "wait": 90
+          }
+        }
+      ],
+      "stimulus": "88d960cb61ea880da43a33dbb3d39f93d583f46d5220102f97f181cf05206b62",
+      "tools": {
+        "g++": "g++ (GCC) 16.2.1 20260810",
+        "make": "GNU Make 4.4.1",
+        "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+      }
+    }
+  ],
+  "original": "11f1a2368cc16c5cfd641a8c965ea3b880d8199d996b6cac62f9828e9f7d902e"
+}

@@ -1,0 +1,123 @@
+{
+  "proofs": [
+    {
+      "depth": 4,
+      "expected": "FAIL",
+      "mode": "bmc",
+      "name": "window_timeout",
+      "result": "FAIL",
+      "settings": "b9ebf697eb7d1bdf70bed33761d1d94411a36b24029574f15ef7b7f72f71d6fa",
+      "subject": "ffe5c36d8f202a85af530e329921617845a6475324276646e3c412d21d536517",
+      "witnesses": 1
+    },
+    {
+      "depth": 4,
+      "expected": "FAIL",
+      "mode": "bmc",
+      "name": "window_reverse",
+      "result": "FAIL",
+      "settings": "b9ebf697eb7d1bdf70bed33761d1d94411a36b24029574f15ef7b7f72f71d6fa",
+      "subject": "d910088b361e7494dd8a828557f6de79a5af5f65db376c42ae4a4af8f9a3dadb",
+      "witnesses": 1
+    },
+    {
+      "depth": 4,
+      "expected": "FAIL",
+      "mode": "bmc",
+      "name": "window_sticky",
+      "result": "FAIL",
+      "settings": "b9ebf697eb7d1bdf70bed33761d1d94411a36b24029574f15ef7b7f72f71d6fa",
+      "subject": "f16da80611ea45673bc2b05791ee0eddf1e9f76fc35f5841f0d70dbd2e6da75a",
+      "witnesses": 1
+    },
+    {
+      "depth": 4,
+      "expected": "FAIL",
+      "mode": "bmc",
+      "name": "window_bound",
+      "result": "FAIL",
+      "settings": "b9ebf697eb7d1bdf70bed33761d1d94411a36b24029574f15ef7b7f72f71d6fa",
+      "subject": "9b18a658efc3094f810ab07602e8f1c98d3144d7749f3514a900804e3254cb87",
+      "witnesses": 1
+    },
+    {
+      "depth": 4,
+      "expected": "FAIL",
+      "mode": "bmc",
+      "name": "window_width",
+      "result": "FAIL",
+      "settings": "b9ebf697eb7d1bdf70bed33761d1d94411a36b24029574f15ef7b7f72f71d6fa",
+      "subject": "44e6f58a331496dd212d7beac382f6fe18c74797c999d40aafea458d32406313",
+      "witnesses": 1
+    },
+    {
+      "depth": null,
+      "expected": "PASS",
+      "mode": "prove",
+      "name": "window_transition",
+      "result": "PASS",
+      "settings": "bb6bffa7928e1ca3dfdb0906770e4885285c283ce38368a22e9ef8acb94698e8",
+      "subject": "b93166a37a7c72880aca3ad64338820e3c59fcef0a8e332388b50d2370c70829",
+      "witnesses": 0
+    }
+  ],
+  "tools": {
+    "adapter": "e55dd942a9fb66a847c52709cbc94c6e65d0d2ba4beccf876086d060cd6bbd40",
+    "packages": [
+      {
+        "name": "abc",
+        "sha256": "7f8528fda4a21aa45da4a7ded9be68a28aeece82fd61042b99202bb224e7e393",
+        "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+        "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/abc-0.0.0.20260511-1-x86_64.pkg.tar.zst",
+        "version": "0.0.0.20260511-1"
+      },
+      {
+        "name": "yosys",
+        "sha256": "7e2665d1c7a375022b93b5e651994d99efd96b0221225df0245d153f35e24842",
+        "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+        "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/yosys-0.66-1-x86_64.pkg.tar.zst",
+        "version": "0.66-1"
+      },
+      {
+        "name": "z3",
+        "sha256": "c0d7cca33ba0e94426679d8d26361c53e589f6b80b36ae6d0722d30e45a44221",
+        "signer": "E240B57E2C4630BA768E2F26FC1B547C8D8172C8",
+        "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/z3-4.16.0-1-x86_64.pkg.tar.zst",
+        "version": "4.16.0-1"
+      },
+      {
+        "name": "iverilog",
+        "sha256": "e011bc1b9a359345ebe763081430a6a962065ba3b41e985b8ff9edee5c7f92e7",
+        "signer": "05C7775A9E8B977407FE08E69D4C5AA15426DA0A",
+        "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/iverilog-13.0-1-x86_64.pkg.tar.zst",
+        "version": "13.0-1"
+      },
+      {
+        "name": "python-click",
+        "sha256": "57ee5e51828ea4e664199a7eccab3535bfd3c510d4cf2fdcdd28b80f9e7c9d43",
+        "signer": "E240B57E2C4630BA768E2F26FC1B547C8D8172C8",
+        "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/python-click-8.5.1-1-any.pkg.tar.zst",
+        "version": "8.5.1-1"
+      }
+    ],
+    "sby": {
+      "authors": "Claire Xenia Wolf and YosysHQ contributors",
+      "commit": "b21f778333efc1e7c33fe22b56d43f87e4f759d4",
+      "git_tree": "02a38412f053e607caff195a2f1cde38450a80e6",
+      "github_verification": "valid",
+      "license": "ISC",
+      "notices": {
+        "COPYING": "8c4da1cb5c73984bc4fe4c254c3e5d0d8c70a7c22468d5271751494b314aea57"
+      },
+      "sha256": "1234a9a80094e2b1cb59801ffa179688131ebc171bd862c5e5f97787784e2b84",
+      "url": "https://github.com/YosysHQ/sby",
+      "version": "b21f778333ef"
+    },
+    "versions": [
+      "Yosys 0.66 (git sha1 86f2ddebc-dirty, g++ 16.1.1 -march=x86-64 -mtune=generic -O2 -fno-plt -fexceptions -fstack-clash-protection -fcf-protection -fno-omit-frame-pointer -mno-omit-leaf-frame-pointer -ffile-prefix-map=/build/yosys/src=/usr/src/debug/yosys -fPIC -O3) [startdir/yosys at makepkg]",
+      "======== ABC command line \"version\"",
+      "UC Berkeley, ABC 1.01 (compiled Jun 19 2026 19:18:10)",
+      "Z3 version 4.16.0 - 64 bit"
+    ]
+  }
+}
