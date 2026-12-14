@@ -2,6 +2,8 @@
 
 **Active priority** — [Revision B physical design](board/rev-b/README.md) through the [manufacturing package](REV-B-PLAN.md#physical-board-run). The earlier checkpoint below describes the model and single-leg study. No physical work is authorized.
 
+**PCB `161302fe` corrects [32 misplaced solder deposits and the transistor mask](board/rev-b/qualification/TOLL.md).** All 800 transistor apertures match the drawing. Filled copper covers all 48 exposed areas. The [latest device checks](board/rev-b/qualification/DEVICES.md) matched 639 contacts. All 69 board tests and 54 component tests passed. The electrical load review and final archive checks remain open. Repeat switching and thermal calculations on this revision.
+
 **The [TI package review](board/rev-b/qualification/TI.md)** at `7d23bca` checks all 37 TI codes in 139 positions. The revised Ethernet stencil passed the geometric checks. Keep the printing process on hold. The [switching loop cross-check](board/rev-b/independent/LOOP.md) passed on the earlier capacitor revision. Remaining maker and archive checks continue.
 
 **Earlier component review.** [PCB 8cd909eb](board/rev-b/qualification/LANDS.md) corrects 47 capacitor land patterns. All 68 placement, routing, connector, grid and component regressions passed. The live board matches all 1,149 schematic references. The [voltage-dependent capacitor check](board/rev-b/qualification/BIAS.md) identifies a new logic regulator stability question. Verify the distributed load and gate supplies before relying on ideal startup estimates. The final archive remains a separate check.
