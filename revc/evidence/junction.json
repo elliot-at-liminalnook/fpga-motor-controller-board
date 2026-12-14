@@ -1,0 +1,15 @@
+{
+  "commit": "dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5",
+  "inputs": {
+    "commercial.py": "c171c4da7bee8d2c6daca493ddc684c689c71ce4e94644c9f726be6af4312eea",
+    "heat.json": "302242507159f385910c815eacacfeb61c591c1d61f7a8d5770a7952eb13c6c9",
+    "junction.py": "2e96bd38f58c41ff3b9a2309e8c044bf6e6cfe237f29fb7923488edb376f0cfc",
+    "points.json": "441f8251267c8be1432854266c7ad354c422419f448ab559af171f6672edf15a",
+    "profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "thermal.py": "2d892dab3f7dd22b33f0e94b917752a0528cf51073d05a814e1c4f27fba3141e"
+  },
+  "numpy": "2.5.5",
+  "rows": 227,
+  "scipy": "1.18.1",
+  "scope": "Analytical models of temperature response, no hardware or firmware executed"
+}

@@ -14,3 +14,13 @@ The [extraction script](../../tools/reference.py) verifies the public Git tree a
 | mj-LICENSE | [License](https://raw.githubusercontent.com/mjbots/moteus/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/LICENSE) |
 
 Recalculate the derived table with `--record` only after checking the hash and changes. The archived Git tree hash is for the exact received bytes. A future formatting change in that public response requires review even if every Git blob still matches.
+
+## Extra data for stationary and moving estimates
+
+The [derived heat data](heat.json) preserve three numerical networks, with converted loss coefficients and thermal conductances. The [extractor](../../tools/hot_reference.py) checks the original data and three additional Git blobs. Use `python3 -B -m revc.tools.hot_reference --folder PATH` with the first table and the additional public files below to verify it. The [network solver](../../thermal.py) and [applied comparison](../../junction.py) are independent implementations. The upstream terms described above also apply to these transformed inputs.
+
+| Local file | Public source |
+|---|---|
+| mj-moteus_hw.h | [Family codes](https://github.com/mjbots/moteus/blob/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/fw/moteus_hw.h#L26-L30) |
+| mj-bldc_servo_structs.h | [Configuration](https://github.com/mjbots/moteus/blob/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/fw/bldc_servo_structs.h#L539-L560) |
+| mj-bldc_servo_control.h | [Temperature-dependent current limit](https://github.com/mjbots/moteus/blob/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/fw/bldc_servo_control.h#L1000-L1032) |

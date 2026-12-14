@@ -62,3 +62,7 @@ Run `python3 -B -m revc.commercial` to check the [published-data comparison](../
 
 - `python3 -B -m revc.actuator` reproduces the [job and drivetrain screens](../docs/rev-c/ACTUATOR.md). Check the motor torque at unchanged current as well as the current needed to restore torque.
 - `python3 -B -m revc.catalog_motor` checks the [five catalog examples](reference/motors.csv). Use `--local` to verify the archived PDFs against the [source record](../docs/rev-c/datasheet-log.md).
+
+## Check individual switch temperatures
+
+Run `python3 -B -m revc.junction` for the [transistor and active limit comparison](../docs/rev-c/JUNCTION.md). The [thermal solver](thermal.py) uses NumPy and SciPy. The [result record](evidence/junction.json) identifies exact versions. Run `python3 -B -m unittest revc.test.test_thermal` to check heat balance, one- and two-node analytical solutions, switch losses and derating. The [pinned reference](reference/mjbots/README.md) describes the separate numerical extraction.

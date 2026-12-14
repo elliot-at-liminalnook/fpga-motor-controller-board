@@ -9,7 +9,7 @@ import sys
 from .held import HERE,ROOT,need
 
 COMMANDS=[
-    'unittest discover -s revc/test','revc.commercial','revc.actuator','revc.catalog_motor',
+    'unittest discover -s revc/test','revc.commercial','revc.actuator','revc.catalog_motor','revc.junction',
     'revc.build acquisition','revc.native permission','revc.model',
     'revc.native motor','revc.native charge','revc.native bridge',
     'revc.baseline','revc.partner_check',
