@@ -73,8 +73,13 @@ class Pulses(unittest.TestCase):
 
     def test_brake_banks_have_distinct_cases(self):
         for leg in ('D1','D2'):
-            selected={(k,hz,'brakes') for k,p in brakes() if p.leg==leg for hz in (1000,5000)}
-            self.assertEqual(len(selected),32)
+            selected={(k,hz,'brakes') for k,p in brakes() if p.leg==leg for hz in (1000,5000,9500)}
+            for k,p in brakes():
+                if p.leg==leg:
+                    for name,hz,_ in selected:
+                        if name==k:
+                            self.assertLessEqual(p.stop*hz,1.e9)
+            self.assertEqual(len(selected),48)
             self.assertEqual(selected,expected_cases(leg))
             sample=[dict(ref='C1101',leg=leg,case=k,rate_Hz=hz,batch=b) for k,hz,b in selected]
             sample[0]['rate_Hz']=2500

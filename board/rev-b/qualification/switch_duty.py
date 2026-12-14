@@ -207,10 +207,11 @@ def matched(rows,drives):
 def expected_cases(leg):
     """List the matrix separately so a missing stimulus fails coverage."""
     if leg in ('D1','D2'):
-        # 16 pulses per brake bank, each repeated at two rates.
+        # Aged and mismatched cases approach 9 kHz. Retain the original two rates.
+        # The longest trace spans 105.1 µs, so 9.5 kHz still fits the entire event.
         return {(f'{leg}_{load}_{v}_{nh}',hz,'brakes')
                 for load in ('base','low') for v in ('52.0','60.3')
-                for nh in (50,500,2000,10000) for hz in (1000,5000)}
+                for nh in (50,500,2000,10000) for hz in (1000,5000,9500)}
     if leg not in ('AU','AV','AW','BU','BV','BW'):
         raise ValueError('Unexpected phase or brake')
     matrix=set()
@@ -271,7 +272,7 @@ def inspect_gates(parts,rev):
                 record={k:part[k] for k in ('ref','maker','mpn','value','function','side','x','y','deg')}
                 rows.append(dict(board_sha256=rev,**record,gate=leg+'_G'+side,
                           concern=concern,control='Check feeder code, value and both solder joints.',
-                          scope='A-U fault model. Same role on other legs requires separate validation.',
+                          scope='The site study opens each gate capacitor. Open resistors and shorts require separate validation.',
                           inspection='unverified'))
     if len(rows)!=36 or len({r['ref'] for r in rows})!=36:
         raise ValueError('Incomplete phase gate inspection list')
@@ -299,7 +300,7 @@ def run(folder):
             branches=sources(p)
             assert solved['PCB']==sha
             reference=(p.bus==50.4 and abs(p.amp)<=30.) if p.phase else (p.bus==52. and p.dump==.90)
-            for rate in ((20000,40000) if p.phase else (1000,5000)):
+            for rate in ((20000,40000) if p.phase else (1000,5000,9500)):
                 for t in fitted(p.leg,p):
                     role=p.leg+'.'+t.key
                     actual=parts[role]
@@ -312,7 +313,7 @@ def run(folder):
                     result.append(dict(**source,**dose(t,p,solved,branches,rate)))
     summary=summarize(result)
     assert len(summary)==132
-    assert len(result)==2*(60*20+32*6+20*20)
+    assert len(result)==2*(60*20+20*20)+3*32*6
     flags=Counter(f for q in summary for f in q['all_flags'].split(' / ') if f)
     onset=Counter(f for q in summary for f in q['reference_flags'].split(' / ') if f)
     table(folder/'switch-cases.csv',result)
@@ -321,7 +322,7 @@ def run(folder):
     write(folder/'switch-duty.json',dict(board_sha256=sha,files=sources_used,refs=len(summary),
         evidence={k+'.csv':digest(folder/(k+'.csv')) for k in outputs},
         codes=len({q['mpn'] for q in summary}),uses=len(result),flags=flags,reference_flags=onset,
-        scope='Finite pulses. Phase 20 kHz and 40 kHz, braking 1 kHz and 5 kHz. No credit for the unsimulated interval.'))
+        scope='Finite pulses. Phase 20 kHz and 40 kHz, braking 1 kHz, 5 kHz and 9.5 kHz. No credit for the unsimulated interval.'))
     print(len(summary),'devices',len(result),'finite waveform comparisons')
     print('Reference flags by device',onset)
     print('All flags by device',flags)

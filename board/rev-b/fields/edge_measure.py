@@ -165,7 +165,7 @@ def measure(p,w):
                 v=w['vGX'+tag]
                 j=w['iGX'+tag]
                 info['GX'+tag+'_vpk']=abs(v).max()
-                info['GX'+tag+'_chargeError_nC']=abs(np.trapezoid(j,t)+p.extra_nf*(v[-1]-v[0]))
+                info['GX'+tag+'_chargeError_nC']=abs(np.trapezoid(j,t)+p.gate_components(tag)[0]*(v[-1]-v[0]))
     if not p.phase:
         # Both driver paths exit through one brake gate resistor. Add
         # currents before squaring, including their overlap at each edge.

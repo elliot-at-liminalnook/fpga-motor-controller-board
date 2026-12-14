@@ -82,6 +82,12 @@ class Pulse:
     def stop(self):
         return self.fall+self.tail
 
+    def gate_components(self,side):
+        """Capacitance in nF and series resistance in ohms at this gate."""
+        if side not in ('H','L'):
+            raise ValueError('Unknown transistor')
+        return self.extra_nf,1.e8 if getattr(self,'missing','')==side else self.extra_ohm
+
     def verify(self):
         parts=model().parts
         assert self.backend in ['auto','klu','sparse']
@@ -252,9 +258,10 @@ def build(p):
     if p.extra_nf:
         assert p.phase and net.get('gate_caps') and p.extra_nf>0 and p.extra_ohm>0.
         for tag,(dr,src) in SIDES.items():
-            resistance=1.e8 if getattr(p,'missing','')==tag else p.extra_ohm
+            capacitance,resistance=p.gate_components(tag)
+            assert capacitance>0. and resistance>0.
             ends['GX'+tag]=('gx'+tag,'pad'+tag)
-            deck.extend([f'Cgx{tag} {src} gxr{tag} {p.extra_nf}n',
+            deck.extend([f'Cgx{tag} {src} gxr{tag} {capacitance}n',
                          f'Rgx{tag} gxr{tag} gx{tag} {resistance}'])
             vec['vGX'+tag]=f'v(gxr{tag},{src})'.replace(',0)',')')
     deck+=copper(net,ends)
