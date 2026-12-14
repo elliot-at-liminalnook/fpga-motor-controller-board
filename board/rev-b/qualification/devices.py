@@ -51,10 +51,10 @@ for code,land,value,doc,pages,extent,body in [
         f'{isat:g} A at {drop}% inductance loss. Upper temperature {temp} °C including rise.')
 
 add('DF40C-60DS-0.4V(51)','Hirose','DF40C receptacle','Hirose_DF40',None,
-    'hirose_df40 som_52300_schematic som_52300_dimension som_dxf footprint gowin_ug985e',
+    'hirose_df40 som_52300_schematic som_52300_dimension som_dxf footprint gowin_ug985e hirose',
     '5 ratings, 6 order, 8 top view, 16 tape, 21 mask. Sipeed pp2, 3, 5 and Gowin pp12–18',
     'DF40C-60DS-0.4V(##)','C without retention tabs. 60 contacts. DS receptacle. (51) embossed reel of 5000.',
-    (14.8,3.58,1.60),'14.6 ±0.2 × 3.38 ±0.2. D 1.45 ±0.15. 1.5 nominal stacking height.',
+    (14.8,3.58,1.65),'14.6 ±0.2 × 3.38 ±0.2. Catalog D 1.45 ±0.15. Use 1.45 ±0.20 for clearance from reference drawing EDC3-311352-00. Confirm applicable limit. Mated height 1.5 ±0.15.',
     '0.3 A per contact, 50 V. −55 to 85 °C including current heating. Board bow ≤0.02 mm at center.',
     web='df40-guide')
 for n,length in [(4,8.25),(6,10.75),(8,13.25),(12,18.25)]:
@@ -136,7 +136,7 @@ add('2EDN8534FXTMA1','Infineon','PG-DSO-8','Infineon_PG-DSO-8','2EDN8534FXTMA1',
     (6.20,5.48,1.73),'Body up to 3.99 × 4.98. Include 0.25 per end beyond the body under p28 note 1. Span ≤6.20. Lead 0.35–0.49 wide before any dambar protrusion, 0.41–0.89 long.',
     '4.5–20 V subject to lockout. Turn on ≤8.6 V, turn off ≥6.5 V. Inputs rise by 2.3 V and fall by 1 V. Supply absolute 22 V. Junction 150 °C max.')
 add('IPT067N20NM6ATMA1','Infineon','PG-HSOF-8','PG_HSOF8','200V TOLL',
-    'ipt067n20nm6-en HSOF8-1 infineon-npi-2024-03-ja','1 terminals, 3–5 limits, 6–9 curves, 10 outline. PG-HSOF-8-1 p1',
+    'ipt067n20nm6-en HSOF8-1 infineon-npi-2024-03-ja drawing step','1 terminals, 3–5 limits, 6–9 curves, 10 outline. PG-HSOF-8-1 p1',
     'IPT067N20NM6','ATMA1 matches SP005562939 in March 2024 order table p8. Confirm reel quantity and finish at release.',
     (11.88,10.10,2.4),'Span 11.48–11.88. Body depth 10.28–10.58. Max height 2.4. Allow for uncertain placement center in mechanical review.',
     'Drain 200 V and gate ±20 V absolute. At 25 °C and 126 A, on-resistance ≤6.7 mΩ at 10 V or 6.2 mΩ at 15 V. Gate charge 71 nC typical, 107 nC max at 100 V, 50 A and 10 V gate. Junction 175 °C max.',
@@ -147,6 +147,10 @@ def sources():
     from ti import checked_file
     here=Path(__file__).resolve().parent
     maker=json.loads((here/'maker-sources.json').read_text())
+    detail=json.loads((here/'step-sources.json').read_text())
+    if maker.keys() & detail.keys():
+        raise ValueError('Duplicate dimensional source')
+    maker.update(detail)
     online=json.loads((here/'maker-online.json').read_text())
     raw={}
     for name,meta in maker.items():

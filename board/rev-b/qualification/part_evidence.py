@@ -242,6 +242,9 @@ class Sources:
 
     def remaining(self,k):
         spec=self.other['devices'][k]
+        for name,data in read(HERE/'step-sources.json').items():
+            if name in spec['sources']:
+                need(self.other['files'].get(name)==data,'Different dimensional evidence '+k)
         need(spec['mpn']==k,'Order identity changed')
         for pos,source in enumerate(spec['sources']):
             row=self.other['files'][source]
@@ -262,7 +265,8 @@ class Sources:
             need(record==read(HERE/'maker-online.json')[source],'Updated packing sheet '+k)
             self.add(k,'Packaging reference',record,item.location)
         elif k!=TOLL:
-            self.add(k,'Packaging reference',self.other['files'][spec['sources'][0]],item.location)
+            name='hirose' if k=='DF40C-60DS-0.4V(51)' else spec['sources'][0]
+            self.add(k,'Packaging reference',self.other['files'][name],item.location)
         if k==TOLL:
             self.add(k,'Power switch tape',docs['toll'])
             self.add(k,'Power switch reel size',docs['switch-reel'])

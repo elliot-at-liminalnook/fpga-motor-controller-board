@@ -46,8 +46,10 @@ def register():
              (7.1,7.8,3.3),(.1,.1,.1)),
         'SRP4020TA-R47M':Pack('p3',3000,12,8,'Confirm height and 4.4 mm cavity at the seated plane.',
              (4.4,5.,2.3),(.1,.1,.1)),
-        'DF40C-60DS-0.4V(51)':Pack('pp8,16, 1.5 mm receptacle',5000,24,8,
-             'Embossed tape. Check the contact face and carrier orientation before mating.'),
+        'DF40C-60DS-0.4V(51)':Pack('EDC3-311352-00 pp1–2 section F–F, 60DS',5000,24,8,
+             'Embossed tape. Use the 1.65 mm reference body limit. The catalog value is 1.60 mm. '
+             'Cavity 4.6 × 14.9 mm is reference only. Confirm depth and orientation.',
+             (4.6,14.9,1.65),(None,None,.15)),
         **{f'BM{n:02d}B-GHS-TBT(LF)(SN)':Pack('pp3,6 top entry',2500,None,None,
              'Embossed tape with suction cover. Use the top-entry drawing for the selected pin count.')
            for n in (4,6,8,12)},
@@ -174,7 +176,7 @@ def run(folder):
     extra=read(REGISTER)
     other=ROOT/extra['toll']['path']
     verify_sha(other,extra['toll']['sha256'])
-    inputs={source,actual,REGISTER,HERE/'other_packing.py',other}
+    inputs={source,actual,REGISTER,HERE/'other_packing.py',other,HERE/'step-sources.json'}
     by_code=defaultdict(list)
     for p in inventory.values():
         if p['mpn'] in book:
@@ -184,7 +186,7 @@ def run(folder):
     placement=[]
     for code,pack in sorted(packs.items()):
         spec=book[code]
-        for doc in [d['files'][spec['sources'][0]],*[d['online'][n] for n in spec['web']]]:
+        for doc in [*[d['files'][k] for k in spec['sources']],*[d['online'][n] for n in spec['web']]]:
             if 'path' in doc:
                 path=ROOT/doc['path']
                 verify_sha(path,doc['sha256'])

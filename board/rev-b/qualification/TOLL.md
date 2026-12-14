@@ -1,5 +1,7 @@
 # Move two deposits per power transistor and expose the correct tab area
 
+**The [supplier solid check](CONTACTS.md) changes the contact calculation.** The earlier flat strip included a recess at each toe. The corrected strips fit on the lowest metal of all eight leads. All 800 paste openings touch modeled metal in projection. Keep solder voids, heat transfer and actual joints open.
+
 **The earlier stencil printed solder where the tab narrows.** This affected all 16 IPT067N20NM6ATMA1 positions, including the four brake devices. PCB `161302fe` moves 32 round openings, changes the solder mask and widens the common source connection between pins 2 and 3 on the twelve phase devices. Whatever the board orientation, the gate is pin 1.
 
 ## The earlier test repeated the board error

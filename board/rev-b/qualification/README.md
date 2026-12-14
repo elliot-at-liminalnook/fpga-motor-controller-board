@@ -1,6 +1,8 @@
 # Revision B component qualification
 
-**[Packing checks](PACKING.md) cover all 145 order codes.** Confirm two reel discrepancies and the supply format for U2103. The drawing comparison flags 64 positions for feeder review. Keep the [cleaning process under C2412](SHIELD.md) open.
+**[Check 128 recessed transistor leads and both module sockets](CONTACTS.md).** CadQuery read 24 solids from the supplier model. The old check counted empty space at each tip. The corrected comparison still finds contact under the loose placement assumptions. J2501 pin 52 can miss the paste in a separate trial.
+
+**[Packing checks](PACKING.md) cover all 145 order codes.** Confirm two reel discrepancies and the supply format for U2103. The drawing comparison flags 66 positions for feeder review. Keep the [cleaning process under C2412](SHIELD.md) open.
 
 **[C2412 needs a cleaning and coating review](SHIELD.md).** The 1.85 mm gap between pads hides a 0.4205 mm gap between the shield fill and ground. Keep the mask intact until the assembly process is confirmed.
 

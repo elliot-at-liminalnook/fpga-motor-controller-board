@@ -60,13 +60,13 @@ Run the [qualification sequence](README.md). Review `terminal-fit.csv`, `termina
 
 ## The added 391 contacts retain overlap under the stated assumptions
 
-**The smallest added contact with paste has a calculated 0.0432 mm² patch in the loose scenario.** It belongs to a Vishay BAV21WS detector diode, including D101. The 128 power transistor leads retain at least 0.294 mm² each. For a drain tab the 0.391 mm² result describes one common region inside one circular stencil hole. The [full tab check](TOLL.md) checks the pattern separately. The numbers describe possible overlap before solder melts.
+**The smallest added contact with paste has a calculated 0.0432 mm² patch in the loose scenario.** It belongs to a Vishay BAV21WS detector diode, including D101. The 128 power transistor leads retain at least 0.1971 mm² each after [excluding the toe recess](CONTACTS.md). For a drain tab the 0.391 mm² result describes one common region inside one circular stencil hole. The [full tab check](TOLL.md) checks the pattern separately. The numbers describe possible overlap before solder melts.
 
 The [terminal model](terminal_shapes.py) uses dimensions from the [device sources](maker-sources.json). It treats the lead row, shifted stencil and mask as separate shapes. A rectangular contact must fit inside all three for a positive result. For larger tabs the program chooses a single continuous region and inscribes a rectangle in each circular opening. It never fills a gap between openings. [Tests](tests_alignment.py) compare bounds against rotated polygons and plant reversed pins, a missing paste pattern, a smaller pickup, an offset anchor and a wrong drill.
 
 Use these additional assumptions when reading `terminal-fit.csv`.
 
-- Infineon power switch, page 10. Center the package on the full span H. At the leads use the smaller b2 width and L4 depth. Assume a 5 × 7 mm inner drain area. Confirm the pickup reference and actual exposed tab.
+- Infineon power switch, page 10. Center the package on the full span H. At the leads skip 0.33 mm at the recessed tip and retain an inner strip 0.42 mm wide. The original reading of b2 included the recess. Assume a 5 × 7 mm inner drain area. Confirm the pickup reference and actual exposed tab.
 - TDK link capacitor, page 5. Assume a 1 mm square of contact inward from each lead tip. Two support surfaces on each end still require solder. The drawing recommends 0.2 mm paste thickness. Resolve the [stencil conflict](PRINT.md) before assembly.
 - SiTime oscillator, page 11. Use an inner 0.18 × 0.60 mm contact rectangle near the flat end. Verify the setback and curvature. Vishay V10P10, page 4. Assume each small lead gives 0.50 mm of width and use a 3 mm square inside the large tab.
 - For rectangular chip ends, assume the minimum underside depth across the smaller stated width. For formed leads, inspect the foot angle, standoff and coplanarity. A flat drawing alone cannot establish them.

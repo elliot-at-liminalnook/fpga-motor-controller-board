@@ -92,8 +92,12 @@ def additional(code,n):
         if pin==9:
             return Strip('power tab',(5.,),(3.5,),5.,7.,1,1,'xy',
                 'Infineon p10. Conditional 5 × 7 mm inner rectangle of 6.55 × 7.50 mm main tab. Verify datum and mold flash.')
-        return longitudinal(-1,(pin-4.5)*1.20,(5.74,5.94),1.,.42,'x','power lead',
-               'Infineon p10. Center on H, use L4 and narrower b2 at each toe. Check mold flash and package datum.')
+        # PG-HSOF-8-1 reference outline and STEP show a recess in the
+        # middle of the toe. b2 describes that recess. Move the usable
+        # rectangle past .23 plus the drawing's .10 general tolerance.
+        # Retain the original .42 width inside the .70 minimum lead.
+        return longitudinal(-1,(pin-4.5)*1.20,(5.74-.33,5.94-.33),1.-.33,.42,'x','power lead',
+               'Infineon p10 and PG-HSOF-8-1 bottom view. Center on H. Skip the first 0.33 mm of L4 for the toe recess. Confirm flash, recess and pickup datum.')
     if code=='V10P10-M3/86A':
         if pin==3:
             return Strip('rectifier tab',(3.,),(1.5,),3.,3.,1,1,'xy',

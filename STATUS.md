@@ -1,5 +1,7 @@
 # Project state · December 14, 2026
 
+**All 128 [transistor leads](board/rev-b/qualification/CONTACTS.md) retain modeled overlap after excluding the recessed tips.** A separate socket trial found a 2.67 µm gap to paste at a 5 V lead. The 1,220-solid assembly model now allows 1.65 mm height for the two unmated sockets. Keep the joint and mating checks open.
+
 **Confirm the [supply format](board/rev-b/qualification/PACKING.md) for the controller on PCB `e6318867`.** Yageo gives conflicting reel counts for 38 capacitors. A Bourns tape length disagrees with its pitch and quantity. The [shield clearance](board/rev-b/qualification/SHIELD.md) under C2412 also needs a cleaning and insulation decision.
 
 **The 60 A phase peak remains unverified on PCB `e6318867`.** The [assembled shunt model](board/rev-b/qualification/SHUNTS.md) gives 56.24–71.71 A for a hot reference case into the motor. A single resistor cannot fit every assumed trip inside the earlier 60–72 A comparison. The 72 A case describes simulation coverage. Keep both current directions and short-circuit delay on hold.

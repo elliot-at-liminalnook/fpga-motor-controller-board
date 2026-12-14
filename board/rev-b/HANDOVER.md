@@ -1,5 +1,7 @@
 # Revision B remains on engineering hold
 
+**December 14, 12:00 UTC. Use the [corrected transistor and socket checks](qualification/CONTACTS.md).** Regenerate the native thermal grid independently of the KiCad Thermal Sim job directory. The A-U 10 MHz inductance check passed on `e6318867`. The coupled detector run solved 20 of 32 external cases, with 12 step failures. Keep these separate from one-way tests and the alternative diode model.
+
 **December 14, 11:39 UTC. Keep the [packing discrepancies](qualification/PACKING.md) and [C2412 cleaning constraint](qualification/SHIELD.md) visible.** The order-specific check now covers all 1,131 component sites. Confirm the final plots and 19 checks per position on the new archive. Keep the final four hours reserved. Continue the [integrated bench](../../ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) only after delivery.
 
 **December 14, 10:57 UTC. Keep PCB `e6318867` and the 300 Ω references on hold.** [The assembled shunt sensitivity](qualification/SHUNTS.md) can conflict with the 60 A objective. The copper solve now covers seven resistors, 224 paired cases and 1,740 threshold cases. The [panel and capacitor review](qualification/FIT.md) identifies a separate alignment limit. Finish the calibration and switching studies across all six phases. Follow the reserved 15:48–19:48 UTC window for the held package and readback. The [end-to-end bench](../../ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) follows the package.

@@ -1,5 +1,7 @@
 # The FPGA sockets clear the copper check but need a mounting decision
 
+**J2501 pin 52 can miss the print while touching copper.** The [direct foot comparison](CONTACTS.md#a-5-v-socket-pin-can-touch-copper-and-miss-the-print) reproduces the gap and quantifies a tighter placement example. Use 1.65 mm for unmated clearance until the supplier confirms the controlling drawing.
+
 **Keep J2501 and J2502 on hold.** The Tang Primer 25K module plugs into two 60-contact sockets on the same rigid carrier. Hirose advises splitting one side of a two-connector assembly. A correct pad pattern cannot guarantee that both pairs will line up. Misalignment can stress the joints or interrupt power and feedback on both motor channels.
 
 ## PCB 741df113 removes 13 conflicts at the inner contacts

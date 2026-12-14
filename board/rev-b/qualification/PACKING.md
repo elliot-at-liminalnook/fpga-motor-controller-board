@@ -8,11 +8,11 @@
 | Bourns SRR1208-680YL | [Page 2](https://www.bourns.com/docs/product-datasheets/srr1208.pdf) gives 400 at 20 mm pitch, or 8,000 mm. The drawing labels the component run 11,200 mm. | Check the actual carrier length, indexing and count for L801. |
 | Microchip 25LC256-I/SN | The order string lacks the T reel suffix. | Keep the supply format for U2103 unverified. Obtain the packing designation before setting up the feeder. |
 
-## Check 64 parts at the height where they sit in the tape
+## Check 66 parts at the height where they sit in the tape
 
 A pocket is the shaped recess that carries one part through a placement machine. Clearance depends on height because the pocket tapers. A small or negative number in this screen means the assembler needs a cross-section. A package drawing can include plastic above the narrow part of the pocket.
 
-The [TI screen](CARRIERS.md) flagged 26 placements across six codes using nominal pockets. Six more codes add 38 placements. The table compares the short side of the maximum package with the printed pocket width. The last column subtracts the published pocket tolerance, where available.
+The [TI screen](CARRIERS.md) flagged 26 placements across six codes using nominal pockets. Seven more codes add 40 placements. The table compares the short side of the maximum package with the printed pocket width. The last column subtracts the published pocket tolerance, where available.
 
 | Part | Count | Nominal spare, mm | Minimum spare, mm |
 |---|---:|---:|---:|
@@ -22,6 +22,9 @@ The [TI screen](CARRIERS.md) flagged 26 placements across six codes using nomina
 | BLM21PG221SN1D ferrite bead | 1 | 0 | −0.10 |
 | D1WEL1206MR330F-T5 resistor | 6 | +0.15 | −0.05 |
 | SRP4020TA-R47M inductor | 1 | +0.09 | −0.01 |
+| DF40C-60DS-0.4V(51) socket | 2 | +1.02 | unknown |
+
+For the two FPGA sockets the issue is depth. [Hirose EDC3-311352-00](https://s3.amazonaws.com/snapeda/datasheet/DF40C-40DS-04V-51-_Hirose_Electric.pdf) includes the exact 60DS row on both sheets. Section F–F gives 1.65 ±0.15 mm inside the tape. The maximum socket height on sheet 1 reaches 1.65 mm. The catalog gives 1.60 mm. Confirm which limit applies, the actual seated height and the cover film. The small difference alone does not prove a feeding problem.
 
 For the brake driver, excluding the allowed extra plastic changes −0.28 to +0.22 mm. For the capacitor, the 11.2 mm tab span lies at a different height. A separate check must cover it. For the diode, the depth can reach zero spare too. The other two dimensions and missing tolerances appear in `other-carriers.csv`.
 

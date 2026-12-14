@@ -1,0 +1,23 @@
+{
+ "step": {
+  "path": "docs/datasheets/revb/pg-hsof-8-1.stp",
+  "url": "https://www.infineon.cn/assets/row/public/packages/73/3d_model/infineon-pg-hsof-8-1-3d-02-stp-package-en.stp",
+  "revision": "Infineon PG-HSOF-8-1 3D 02, AutoCAD Mechanical 2024-04-01",
+  "section": "One AP214 assembly, solids 40–63 and mounting planes. See the material declaration for the fitted order.",
+  "sha256": "d0c2344fb6436e2777a7888e3b197c41325e58d1d6c9f5ba04db51bfc538d6d4"
+ },
+ "drawing": {
+  "path": "docs/datasheets/revb/pg-hsof-8-1-outline.pdf",
+  "url": "https://www.infineon.cn/assets/row/public/packages/73/package_outline_download/infineon-pg-hsof-8-1-spo-pdf-package-en.pdf",
+  "revision": "Infineon PG-HSOF-8-1 outline, PDF modified 2024-07-24",
+  "section": "p. 1 top and bottom, side and bottom view, projection method 1, general tolerances",
+  "sha256": "67b0f7c81eb318dcf16088d3d059b7c76a804b4291d86bca3678cf12c5470910"
+ },
+ "hirose": {
+  "path": "docs/datasheets/revb/df40c-ds-51-EDC3-311352-00.pdf",
+  "url": "https://s3.amazonaws.com/snapeda/datasheet/DF40C-40DS-04V-51-_Hirose_Electric.pdf",
+  "sha256": "69c36a325a19bed17795d68b6fb47dd7c81517c56e801e6957fc767ee59198cf",
+  "revision": "Hirose EDC3-311352-00 rev 6, DIS-H-00004431 dated 2018-11-19. Reference drawing via SnapEDA",
+  "section": "p. 1 DF40C-60DS-0.4V(51) CL684-4004-6-51, A–A, engagement, note 1 and land pattern. p. 2 60DS row, sections E–E and F–F."
+ }
+}
