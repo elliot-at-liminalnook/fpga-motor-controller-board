@@ -14,6 +14,8 @@ The [active disconnection tests](../docs/rev-c/REJECTION.md) run executed motor 
 
 The [response tests](../docs/rev-c/RESPONSE.md) favor coefficients calculated with a credible voltage and resistance estimate. A 120 µs feedback delay escaped the controller and produced about 58% overshoot on an incremental current change. The simulation uses known values. It still needs independent freshness checks, real estimates and a test of changes during motion.
 
+The [six power stages](../docs/rev-c/STAGES.md) favor discrete EPC2361 for the heavy trial and a cheaper integrated bridge for a light load. The bare-board thermal prediction missed by up to 11.6 K. Verify switching stress, interlock, stale measurements, gate supply and per-branch protection before counting the benefit.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

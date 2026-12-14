@@ -1,0 +1,17 @@
+sink,kHz,Arms,interpolated_K,measurement
+no,50,20.0,38.0,case
+no,50,21.213203,43.095454,case
+no,50,25.0,59.0,case
+no,50,42.426407,outside,case
+no,100,20.0,61.285714,case
+no,100,21.213203,66.831787,case
+no,100,25.0,outside,case
+no,100,42.426407,outside,case
+yes,50,20.0,26.901961,base
+yes,50,21.213203,29.452463,base
+yes,50,25.0,40.169811,base
+yes,50,42.426407,outside,base
+yes,100,20.0,38.068966,base
+yes,100,21.213203,41.082199,base
+yes,100,25.0,51.0,base
+yes,100,42.426407,outside,base

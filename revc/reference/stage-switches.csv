@@ -1,0 +1,6 @@
+part,file,gate_V,Id_A,R_mohm,Rmax_mohm,factor125_graph,Qg_nC,Qgmax_nC,Qgd_nC,Qoss_nC,Qrr_nC
+CSD19532Q5B,csd19532q5b.pdf,10,17,4,4.9,1.75,48,62,8.7,128,249
+CSD19536KTT,csd19536ktt.pdf,10,100,2,2.4,1.70,118,153,17,335,548
+LMG2100R044RARR,lmg2100r044.pdf,5,16,4.35,5.85,1.55,7.3,9.3,0.7,27.5,0
+EPC2302,epc2302.pdf,5,50,1.4,1.8,1.77,23,29,2.3,85,0
+EPC2361,epc2361.pdf,5,50,0.75,1,1.64,28,34,3.8,90,0

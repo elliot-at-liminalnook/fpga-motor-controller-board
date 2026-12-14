@@ -107,3 +107,7 @@ Run `python3 -B -m revc.rotation` to check the [measurement timing experiment](.
 ## Check current-loop response with separate models
 
 Run `python3 -B -m revc.schedule` and then `python3 -B -m revc.tracking`. The [response study](../docs/rev-c/RESPONSE.md) covers a linear comparison of 1,512 operating points and 40 executed axis tests with 39 frequencies each. Gain inputs in the adjusted experiment are explicit per-run assumptions. Preserve the failures on delayed feedback, unchanged tuning and return to zero.
+
+## Compare silicon, integrated GaN and discrete GaN
+
+Run `python3 -B -m revc.stage` for the [power-stage screen](../docs/rev-c/STAGES.md), including the known discrepancy against [EPC's thermal plot](evidence/epc9194-prediction.csv). Add `--local` to authenticate the exact cached manufacturer files against the [source record](reference/stage-sources.csv). An ordinary run checks calculations and recorded inputs without requiring the PDF cache.

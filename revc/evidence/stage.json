@@ -1,0 +1,38 @@
+{
+  "angular_convergence_max_W": 3.8763e-05,
+  "costs": {
+    "gan23": [
+      68.4,
+      35.9196
+    ],
+    "gan36": [
+      68.52,
+      36.1806
+    ],
+    "integrated": [
+      23.43,
+      15.3219
+    ],
+    "large": [
+      40.61,
+      20.1212
+    ],
+    "small": [
+      25.31,
+      12.254
+    ],
+    "twin": [
+      45.23,
+      21.218
+    ]
+  },
+  "inputs": {
+    "epc9194-fig10.csv": "d67e25e33ae98a2cab9232d9f134474a413ba939b547da18e45d9873fd489ff7",
+    "profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "stage-prices.csv": "d99ee19f293591f48ce2bbc52ec88156d5f0975a145e84d8abd38faa3e927e1e",
+    "stage-sources.csv": "6b41cd0c4703dae37f83ae2e7054e2a108b0cdb76587c1c40fe8873dea8e2239",
+    "stage-switches.csv": "08642cd88f6bdb3f28cb8a340a0805db735131f5a1f4f6041dfcabc09217713d",
+    "stage.py": "c33a79664e100bf1a9e82dc70ba074e38a84f720ce103fa9b5cc2a7a8196a20a"
+  },
+  "local_source_checks": "Use --local to verify PDF digests"
+}

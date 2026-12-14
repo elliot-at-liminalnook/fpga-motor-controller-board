@@ -14,6 +14,8 @@ The [rotation test](docs/rev-c/ROTATION.md) found 0.358 A of braking at zero com
 
 [Matched tuning](docs/rev-c/RESPONSE.md) improved a simulated warm winding from 264 Hz to 1,415 Hz. A delay fault still escaped detection with more than 50% overshoot. Fixed gains, changes with load, zero return and stale samples remain design issues.
 
+The [power-stage comparison](docs/rev-c/STAGES.md) estimates 3.35 W per motor in the discrete EPC2361 bridge at 30 A peak, 48 V and 40 kHz. The lower-price integrated option gives 10.09 W. Both still need interlocks and thermal evidence. A related bare-board reference test ran up to 11.6 K hotter than predicted.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

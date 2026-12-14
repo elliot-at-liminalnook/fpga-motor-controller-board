@@ -34,3 +34,19 @@ The Bourns single-pulse plot places an energy limit on one event. The data sheet
 |---|---|---|
 | [Bourns PWR263S-35, revision 12/20](https://www.bourns.com/docs/Product-Datasheets/pwr263s-35.pdf) | p. 1 selection table, power and voltage, p. 3 energy graph and overload limit | bourns-35.pdf `338200053f5b3979e2cd6f3057ddfec78deccb05bbbf4f5d7b8871f2dc35c7d0` |
 | [Bourns high-pulse resistor application note, December 2023](https://www.bourns.com/docs/technical-documents/technical-library/fixed-resistors/application-notes/bourns_high_pulse_resistor_appnote.pdf) | p. 5 figure 6 single-pulse example | bourns-pulse.pdf `6b9c8313765a9031c6d50069f23fa5c139f853f59831ab21eeb6c1d55cdd8249` |
+
+## Switching loss and protection depend on the whole bridge
+
+The alternatives use different input logic, gate power and cooling paths. The [source table](../../revc/reference/stage-sources.csv) binds the December 14, 2026 comparison to these files. Two Infineon IPT015N10N5 family document requests returned empty responses. Their ratings remain unverified and contribute nothing to this comparison.
+
+| Document | Location and use | C cache filename and SHA-256 |
+|---|---|---|
+| [TI DRV8353, SLVSDY6A, June 2019](https://www.ti.com/lit/ds/symlink/drv8353.pdf) | pp. 10–16 pin limits, drive, thermal data and delays. pp. 30, 35–37 interlock. pp. 68–71 and 76 gate current and supply losses | drv8353.pdf `8bb3a1d29ec9ea079d0ef452a2a0c614511f37575756b11a03646d8a82ed758c` |
+| [TI CSD19536KTT, SLPS540C, May 2025](https://www.ti.com/lit/ds/symlink/csd19536ktt.pdf) | pp. 1, 3 ratings, losses, thermal data and charge at 100 A. p. 5 resistance versus temperature | csd19536ktt.pdf `19e1a9660fac8577743f40acc2cdc791539afd5232bbc1fc350e15fec735d78d` |
+| [TI CSD19532Q5B, SLPS414B, May 2017](https://www.ti.com/lit/ds/symlink/csd19532q5b.pdf) | pp. 1, 3 ratings, thermal data, losses and charge at 17 A. p. 6 figure 8 resistance versus temperature | csd19532q5b.pdf `353ce937cff0b719e730010829720d25c2ece3637ed92fb7ad8cc370438559d1` |
+| [TI LMG2100R044, SNOSDF9B, March 2024](https://www.ti.com/lit/ds/symlink/lmg2100r044.pdf) | pp. 4–7 limits, losses, timing and temperature. pp. 12, 14 table 7-3 input states. p. 17 equation 5 switching loss | lmg2100r044.pdf `87ffe77f5078689ff23052f22d17b3976f106c3a56fce2e38eb5d1966605f245` |
+| [EPC2302, April 29, 2026](https://epc-co.com/epc/Portals/0/epc/documents/datasheets/epc2302_datasheet.pdf) | pp. 1–2 ratings, charges and resistance at 50 A. Figures 8–9 reverse conduction and hot resistance. p. 7 thermal interface and p. 10 package | epc2302.pdf `c77d265a098910385c9a4d334223316eea85d4b9d6ad93da5858a3b790495f0b` |
+| [EPC2361, July 20, 2026](https://epc-co.com/epc/Portals/0/epc/documents/datasheets/EPC2361_datasheet.pdf) | pp. 1–3 ratings, charges and resistance at 50 A. Figures 8–9 reverse conduction and hot resistance. pp. 5 and 10 top surface connection | epc2361.pdf `dfd5f61b9406a5a7e9cb5816f0853f6c5cea632e47b782cd7c57c64638cafb58` |
+| [TI LMG1210, SNOSD12D, January 2019](https://www.ti.com/lit/ds/symlink/lmg1210.pdf) | pp. 4–7 bootstrap voltage, current and delay. pp. 13–18 negative switching node, independent control and bootstrap sizing | lmg1210.pdf `bf61f8480388e65d8bd8865db921f56bcdf2f00d869ad9881e3940848b7e352a` |
+| [EPC9194 demonstration board, 2023](https://epc-co.com/epc/portals/0/epc/documents/guides/EPC9194_qsg.pdf) | pp. 2–4 operating envelope and current protection. p. 11 figures 10–12 measured temperatures on another design | epc9194.pdf `cab9d2f1f41cb4176fb0db80f41dbd71b886a1debceea050c9f871de5799bd61` |
+| [EPC AN030, 2024](https://epc-co.com/epc/Portals/0/epc/documents/application-notes/AN030%20Hard%20Switching%20Losses%20Calculation.pdf) | pp. 1–2 switching assumptions. pp. 5–6 equations 16–20 output charge, reverse recovery and drive energy | epc_an030.pdf `5fd005b2c17dcf3e6615c253e4477d02cd1fe1cab8c6b370acc368730fd9233f` |
