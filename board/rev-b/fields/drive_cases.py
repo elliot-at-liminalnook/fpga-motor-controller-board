@@ -96,6 +96,36 @@ def accuracy():
             yield key+'_'+suffix,replace(p,**kw)
 
 
+def locations():
+    """Both signs on each leg, using that leg's routed drive and bypass.
+
+    g_nominal is a fixed current distribution. Keep the primary induced
+    current model on AU and compare the same pulses before extrapolating.
+    Do not relabel the strong-driver sensitivity as normal service.
+    """
+    from metal import LEGS
+    for leg in LEGS:
+        for sign,s in (('p',1.),('n',-1.)):
+            for amp in (15,30,60):
+                nominal=series(s*amp)['normal']
+                yield f'{leg}_{sign}{amp}',replace(nominal,leg=leg,board='g_nominal')
+            for key in ('sharp','loose'):
+                trial=series(s*60.)[key]
+                yield f'{leg}_{sign}_{key}',replace(trial,leg=leg,board='g_nominal')
+
+
+def coupling():
+    """Use the exact same terminals, magnetic grid and drive for the A-U pair.
+
+    eddy includes induced redistribution and g_trial holds the sheet currents
+    fixed. The strong-drive trial uses nominal heights in both simulations.
+    """
+    for name,case in locations():
+        if name.startswith('AU_'):
+            for board in ('g_trial','eddy'):
+                yield f'{name}_{board}',replace(case,board=board)
+
+
 def brakes():
     # Switching of the low side into the series external braking load.
     # Vary lead inductance without relying on an ideal resistor transient.
@@ -113,7 +143,7 @@ def brakes():
 
 def main():
     parser=argparse.ArgumentParser()
-    parser.add_argument('batch',choices=('first','driver','accuracy','brakes','assembly'))
+    parser.add_argument('batch',choices=('first','driver','accuracy','brakes','assembly','locations','coupling'))
     parser.add_argument('--resume',action='store_true')
     args=parser.parse_args()
     execute('fit_'+args.batch,globals()[args.batch](),resume=args.resume)

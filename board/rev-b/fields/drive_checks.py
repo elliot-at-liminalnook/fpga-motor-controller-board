@@ -6,8 +6,8 @@ import argparse
 import numpy as np
 
 from metal import digest,FOLDER,LEGS
-from drive_cases import first,driver,brakes,accuracy,assembly
-from edge_sweep import WORK,records
+from drive_cases import first,driver,brakes,accuracy,assembly,locations,coupling
+from edge_sweep import WORK,records,reuse
 
 
 def fetch(batch):
@@ -21,7 +21,13 @@ def fetch(batch):
         label=row['name']
         assert row['PCB']==rev and row['status']=='computed',label
         p=expected[label]
-        for key,value in records(p).items():
+        prompt=records(p)
+        evidence=reuse(WORK/('fit_'+batch)/label,p,prompt)
+        if evidence is None:
+            raise ValueError('Missing or stale switching evidence for '+label)
+        if any(row.get(key)!=str(value) for key,value in evidence.items()):
+            raise ValueError('Batch disagrees with the original waveform result for '+label)
+        for key,value in prompt.items():
             # Backend is the solver that completed, not the auto request.
             if key!='backend':
                 assert row[key]==str(value),(label,key,value,row[key])

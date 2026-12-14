@@ -1,13 +1,18 @@
 """Repeat and audit a switching study on one saved PCB and component set."""
 import argparse
 import csv
+from hashlib import sha256
 import json
+import shutil
+import subprocess
+from functools import lru_cache
 from pathlib import Path
 import time
 from dataclasses import replace,asdict
 import numpy as np
 
 from edge_measure import Pulse,Transistor,WORK,run,winding,measure
+from edge_deck import build,attempts,solve_deck
 
 
 def records(p):
@@ -30,10 +35,70 @@ def write(path,rows):
     new.replace(path)
 
 
+def digest(path):
+    import hashlib
+    with Path(path).open('rb') as f:
+        return hashlib.file_digest(f,'sha256').hexdigest()
+
+
+@lru_cache(maxsize=1)
+def implementation():
+    names=('edge_measure.py','edge_deck.py','winding_spice.py','edge_sweep.py','device.py')
+    return dict(ngspice=digest(shutil.which('ngspice')),
+                **{n:digest(Path(__file__).with_name(n)) for n in names})
+
+
+def provenance(target,p,report):
+    # Check the actual requested deck including the magnetic coefficients
+    # and successful solver settings. The PCB hash alone misses model edits.
+    step=report['step_ns']
+    backend=report['backend']
+    assert list(attempts(p)).index((backend,step))==report['retries']
+    text=solve_deck(build(p)[0],p,backend,step)
+    assert (target/'input.cir').read_text()==text
+    payload={n:digest(target/n) for n in ('input.cir','run.log','wave.dat')}
+    stats=json.dumps(report,allow_nan=False,sort_keys=True)
+    return dict(code=implementation(),files=payload,stats=sha256(stats.encode()).hexdigest())
+
+
+def reuse(target,p,prompt):
+    try:
+        record=json.loads((target/'result.json').read_text())
+        if (record['prompt']==prompt and not (target/'error.txt').exists()
+                and record['proof']==provenance(target,p,record['stats'])):
+            return record['stats']
+    except (OSError,AssertionError,ValueError,TypeError,KeyError):
+        pass
+    return None
+
+
+def compute(target,p,prompt,resume):
+    if resume:
+        report=reuse(target,p,prompt)
+        if report is not None:
+            return report
+    final=target/'result.json'
+    if final.exists():
+        final.replace(target/'earlier-result.json')
+    w=run(p,target)
+    report=measure(p,w)
+    proof=provenance(target,p,report)
+    temp=target/'pending.json'
+    temp.write_text(json.dumps(dict(prompt=prompt,stats=report,proof=proof),indent=2,
+                              sort_keys=True,allow_nan=False)+'\n')
+    if (target/'error.txt').is_file():
+        (target/'error.txt').replace(target/'earlier-failure.txt')
+    temp.replace(final)
+    return report
+
+
 def execute(prefix,cases,*,resume=False):
     assert prefix.isidentifier()
     folder=WORK/prefix
     folder.mkdir(parents=True,exist_ok=True)
+    batch=WORK/(prefix+'.csv')
+    if batch.exists():
+        batch.replace(folder/'earlier-batch.csv')
     stamp=time.monotonic()
     rows=[]
     for name,p in cases:
@@ -43,17 +108,7 @@ def execute(prefix,cases,*,resume=False):
         target=folder/name
         target.mkdir(parents=True,exist_ok=True)
         try:
-            if resume and (target/'result.json').exists():
-                old=json.loads((target/'result.json').read_text())
-                assert old['prompt']==prompt
-                report=old['stats']
-            else:
-                w=run(p,target)
-                report=measure(p,w)
-                (target/'result.json').write_text(json.dumps(dict(prompt=prompt,stats=report),indent=2,
-                                                             sort_keys=True,allow_nan=False)+'\n')
-            if (target/'error.txt').is_file():
-                (target/'error.txt').rename(target/'earlier-failure.txt')
+            report=compute(target,p,prompt,resume)
             row.update(report)
             row['status']='computed'
             print(name,report['backend'],'V, idle V/A, reverse A, active µJ, on ns, max energy/charge %',
@@ -61,7 +116,7 @@ def execute(prefix,cases,*,resume=False):
                             report['stepExcess_uJ'],report['on10_ns'],
                             max(report['activeEnergyError_pct'],report['idleEnergyError_pct']),
                             report['capError_pct']],4),flush=True)
-        except (RuntimeError,ArithmeticError,AssertionError) as exc:
+        except (RuntimeError,ArithmeticError,AssertionError,subprocess.TimeoutExpired) as exc:
             row['status']='failed'
             (target/'error.txt').write_text(repr(exc)+'\n')
             print(name,'FAILED',str(exc)[-230:],flush=True)

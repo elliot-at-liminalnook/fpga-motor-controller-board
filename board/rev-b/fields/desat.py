@@ -12,7 +12,7 @@ import numpy as np
 
 from winding_spice import run_spice
 from edge_measure import edges
-from edge_sweep import write
+from edge_sweep import write,records,reuse
 from drive_cases import series,fitted
 from edge_deck import WORK,model,build,run
 from metal import FOLDER,LEGS,digest
@@ -288,8 +288,8 @@ def reference(name,p):
     """Use the archived switching samples only with identical source cards."""
     save=WORK/'fit_first'/name
     deck,items,c,r=build(p)
-    text=(save/'input.cir').read_text()
-    assert text.replace('.options klu method=', '.options method=')==deck
+    if reuse(save,p,records(p)) is None:
+        raise ValueError('Missing or stale drain waveform for '+name)
     wave=np.loadtxt(save/'wave.dat',ndmin=2)
     values=dict(zip(['t',*items],wave.T,strict=True))
     values['t']*=1.e9

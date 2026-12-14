@@ -1,5 +1,11 @@
 # The extra positive feed saves about 1 W in the 60 A snapshot
 
+## Both current solvers confirm the saving on the retained board
+
+**On PCB `bffa57f7f86e10740a33228b5a2e2b6531dd28a28ba09faefbe9628e4e7d7adf`, the extra feed still saves 1.02 W.** At 30 A each to A-W and B-U, the primary calculation gives 5.7518 W and 95.864 mV. [KiPI](../independent/case_feed.py) gives 5.7746 W and 96.244 mV. The peak current through a plated interlayer hole was 3.837 and 3.783 A. We matched 611 holes, with a largest individual difference of 0.0533 A. The return adds 2.3333 W in the primary calculation. These are instantaneous electrical losses at an assumed uniform 100 °C. Rotor position and motor duty change the heating.
+
+The direct comparison repeats the two historical boards below and the current board separately with `independent/run.sh feed`. It also checks an analytical strip and two holes and rejects a cut trace. The current primary study predicts 11.483 W for 60 A to A-W alone, 17.044 W for 120 A returning to the two brakes and 15.600 W for 60 A returning to the second brake across the board. Use the [full bank study](../qualification/README.md) for a braking waveform.
+
 **Keep the parallel copper, the extra plated holes and the wider clearance around the screws.** The updated path lowers modeled loss by 15% between the battery current sensor and the far pair of motor switches. It needs no new copper layer, connector or assembly step.
 
 The design adds 106 plated holes and about 7.5 g of copper per board. The actual drilling price and finished mass need confirmation. Keep the metal cooling surface electrically insulated. The back of this board carries battery voltage.

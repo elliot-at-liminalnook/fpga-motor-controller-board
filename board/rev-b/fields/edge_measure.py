@@ -72,7 +72,7 @@ def measure(p,w):
               reverse_nC=np.trapezoid(np.maximum(0.,-w[b+'diode'][on]),t[on]),
               clampA=max(abs(w['iCL'+b])) if p.phase else 0.,
               settledA=np.mean(w[a+'channel'][stable]),settledV=np.mean(w[a+'v'][stable]),
-              maxKCLA=residual,step_ns=p.step,method=p.method,backend=w['backend'],
+              maxKCLA=residual,step_ns=w['step_ns'],method=p.method,backend=w['backend'],
               reltol=p.reltol,retries=w['retries'],n=len(t))
     for tag,label in [(a,'active'),(b,'idle')]:
         ch,diode,gate,err,den=device_power(p,w,tag)
@@ -86,6 +86,13 @@ def measure(p,w):
             info['stepExcess_uJ']=info[label+'Channel_uJ']-np.mean(ch[stable])*p.width*.001
             info['turnOff_uJ']=np.trapezoid(ch[~on],t[~on])*.001
         info[label+'Slew_V_ns']=max(abs(np.diff(w[tag+'v'])/np.diff(t)))
+        for key in ('fet','diode','channel'):
+            current=w[tag+key]
+            info[tag+key+'_I2us']=np.trapezoid(current**2,t)*.001
+            info[tag+key+'_peakA']=abs(current).max()
+        info[tag+'gate_minV']=w[tag+'gate'].min()
+        info[tag+'gate_maxV']=w[tag+'gate'].max()
+        info[tag+'v_minV']=w[tag+'v'].min()
     first_high=edges(w[a+'gate'],t,p.power.threshold)
     last_low=edges(w[a+'gate'],t,p.power.threshold,False)
     low_one=edges(w[a+'gate'],t,1.,False)
@@ -127,6 +134,8 @@ def measure(p,w):
         imbalance.append(abs(delta+c*(v[-1]-v[0]))/max(1.,np.trapezoid(abs(j),t)))
         info[tag+'_peakA']=max(abs(j))
         info[tag+'_peakV']=max(abs(v))
+        info[tag+'_minV']=v.min()
+        info[tag+'_charge_nC']=delta
         info[tag+'_uJ']=np.trapezoid(j*j,t)*r*1.e-6
         info[tag+'_I2us']=np.trapezoid(j*j,t)*.001
     info['capError_pct']=100*max(imbalance)
@@ -158,6 +167,13 @@ def measure(p,w):
                 info['GX'+tag+'_vpk']=abs(v).max()
                 info['GX'+tag+'_chargeError_nC']=abs(np.trapezoid(j,t)+p.extra_nf*(v[-1]-v[0]))
     if not p.phase:
+        # Both driver paths exit through one brake gate resistor. Add
+        # currents before squaring, including their overlap at each edge.
+        # A^2 ns × 0.001 = A^2 µs, and A^2 µs × ohm = µJ.
+        j=w['iON']+w['iOFF']
+        info['RG_I2us']=np.trapezoid(j*j,t)*.001
+        info['RG_peakA']=max(abs(j))
+        info['RG_uJ']=p.dump_drive*info['RG_I2us']
         info['loadI']=max(w['dump'])
         j=w['dump']
         info['load_uJ']=p.dump*np.trapezoid(j*j,t)*.001

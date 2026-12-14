@@ -274,12 +274,32 @@ def build(p):
     return '\n'.join(deck),vec,cap,res
 
 
+def attempts(p):
+    """Retry only timestep failures. Keep equations and all tolerances fixed."""
+    if p.backend!='auto':
+        yield p.backend,p.step
+    else:
+        for factor in (1,2,4):
+            for backend in ('sparse','klu'):
+                yield backend,p.step/factor
+
+
+def solve_deck(deck,p,backend,step):
+    if (backend,step) not in attempts(p):
+        raise ValueError('Unrequested solver or timestep')
+    original=f'.tran {p.step}n {p.stop}n 0 {p.step}n'
+    if deck.count(original)!=1 or deck.count('.options method=')!=1:
+        raise ValueError('Unexpected analysis directive')
+    text=deck.replace(original,f'.tran {step}n {p.stop}n 0 {step}n')
+    return text.replace('.options method=', '.options klu method=') if backend=='klu' else text
+
+
 def run(p,path):
     t=time.monotonic()
     deck,vec,c,r=build(p)
     failures=[]
-    for backend in (['sparse','klu'] if p.backend=='auto' else [p.backend]):
-        text=deck.replace('.options method=', '.options klu method=') if backend=='klu' else deck
+    for backend,step in attempts(p):
+        text=solve_deck(deck,p,backend,step)
         try:
             raw=run_spice(text,path)
             break
@@ -287,14 +307,17 @@ def run(p,path):
             if 'timestep too small' not in str(e).lower() or p.backend!='auto':
                 raise
             failures.append(str(e))
-            (Path(path)/f'failed-{backend}.log').write_bytes((Path(path)/'run.log').read_bytes())
+            tag=f'failed-{backend}-{step:g}ns'
+            (Path(path)/(tag+'.cir')).write_text(text)
+            (Path(path)/(tag+'.log')).write_bytes((Path(path)/'run.log').read_bytes())
     else:
-        raise RuntimeError('Both matrix solvers failed. '+' '.join(failures))
+        raise RuntimeError('All timestep attempts failed. '+' '.join(failures))
     wave=dict(zip(['t',*vec],raw.T,strict=True))
     wave['t']*=1.e9
     assert abs(wave['t'][-1]-p.stop)<1.e-5
     wave['backend']=backend
     wave['retries']=len(failures)
+    wave['step_ns']=step
     wave['runtime']=time.monotonic()-t
     wave['r_mOhm']=r
     wave['c_nF']=c
