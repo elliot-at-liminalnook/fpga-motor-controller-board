@@ -1,0 +1,655 @@
+{
+  "archive_sha256": "00381bf9d8ec8c7447da411b55bab3c8e160624ffb09b37a10941b5be3a26e93",
+  "board_sha256": "e631886711e3396d03088405a5d8bb518c564e266311212975fcb70307b5f1b6",
+  "checkpoint_sha256": "ee066499d410472d3a0d38c2bf21b45935e8e919d3682d9b62e8363a4b626c67",
+  "contacts": 4053,
+  "explicit_device_pins": 1192,
+  "explicit_devices": 260,
+  "export_revision": "fba1162a5c1467694ce5810fc52523cfffa56d95",
+  "inputs": {
+    "CHECKPOINT.json": "62caf1180a6280f07d91441447f555362aa9bed48d0d983801543ccedc96162a",
+    "assembly/connections.csv": "2ad413c05a879fbc35361152aafa1f4e2c746ef4b6d77ed430671e065b40ab31",
+    "assembly/module-pins.csv": "a95593926a1f04ba6d8ade1fda173e575211b7c2d81fac622469f8151a27035f",
+    "assembly/netlist.xml": "bb41c04ede14d0cc26000d7d1d291760f2eb0878a704fe496304c75e95c9ded0",
+    "assembly/scan-order.csv": "052ef61ea819bcf69476dd6ac57d4f645f66eabc066c56f02f038bf9670b3264",
+    "fpga/dual/rtl/foc_core2.v": "0878856a3a7a5978f3d3eaa191f725d30bb6b4044735948c57faee1969d53e6f",
+    "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+    "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+    "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+    "qualification/evidence/module-check.csv": "f1d9707a3152cea90cb310693627af1cb61ca49b01f90c69baef915f563ea76b",
+    "qualification/evidence/module-check.json": "cb1bb430142f3124bcc41568869d26df07d3ca90f589c70dbe2f56ed0978487b",
+    "qualification/pins.csv": "89b812502a8fa98de1346121be55067cfa3e2cb432573c03a53c462fed2724b0",
+    "revb/evidence/sensor-routes.json": "6007d3ac2e38e1afab88d821855102a0d0868138ca150517edaba67e7d21d859",
+    "revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+    "revb/rtl/event.sv": "74f4bf96a9e26ef04004bf61e3b1e249258587d7ead1e3cc88da26c24597fdb3",
+    "revb/rtl/loaded_pair.sv": "1ec534931b74f0024001cbe41263636024dbba74d143fa3d60426d758d665cb3",
+    "revb/rtl/pair.sv": "cbb35c3b4bd2013eb8beef36d0294ca79ab7e3844b5afacd99508c3e728851d5",
+    "revb/rtl/support_guard.sv": "4ef86876073d939b9c56a5a51f9d75754778e66580483d8bd466d36929b4ec42",
+    "revc/reference/held-locations.cst.txt": "6f18ece01c603a628fe4b64b3f1b4f459213d30b953381f8d2d68f482fa1a294",
+    "source/RevB-H.kicad_pcb": "e631886711e3396d03088405a5d8bb518c564e266311212975fcb70307b5f1b6"
+  },
+  "logic_map": "d133958f697ad744435f99a1849ccbea8e8804addef3d447a2518eac44143bf6",
+  "named_pads": 4054,
+  "parts_and_lands": 1157,
+  "ports": {
+    "ARM_REQ": {
+      "ball": "A1",
+      "bank": 5,
+      "direction": "output",
+      "manufacturer_page": 12,
+      "net": "MOD_ARM_REQ",
+      "pin": "J2501.11",
+      "role": "restart"
+    },
+    "AU_PWMH": {
+      "ball": "L2",
+      "bank": 2,
+      "direction": "output",
+      "manufacturer_page": 14,
+      "net": "AU_PWMH_SRC",
+      "pin": "J2501.6",
+      "role": "bridge"
+    },
+    "AU_PWML": {
+      "ball": "L1",
+      "bank": 2,
+      "direction": "output",
+      "manufacturer_page": 14,
+      "net": "AU_PWML_SRC",
+      "pin": "J2501.8",
+      "role": "bridge"
+    },
+    "AU_SD": {
+      "ball": "K1",
+      "bank": 2,
+      "direction": "input",
+      "manufacturer_page": 14,
+      "net": "AU_SD",
+      "pin": "J2501.10",
+      "role": "current"
+    },
+    "AV_PWMH": {
+      "ball": "K2",
+      "bank": 2,
+      "direction": "output",
+      "manufacturer_page": 14,
+      "net": "AV_PWMH_SRC",
+      "pin": "J2501.12",
+      "role": "bridge"
+    },
+    "AV_PWML": {
+      "ball": "J4",
+      "bank": 2,
+      "direction": "output",
+      "manufacturer_page": 14,
+      "net": "AV_PWML_SRC",
+      "pin": "J2501.14",
+      "role": "bridge"
+    },
+    "AV_SD": {
+      "ball": "K4",
+      "bank": 2,
+      "direction": "input",
+      "manufacturer_page": 14,
+      "net": "AV_SD",
+      "pin": "J2501.16",
+      "role": "current"
+    },
+    "AW_PWMH": {
+      "ball": "G2",
+      "bank": 2,
+      "direction": "output",
+      "manufacturer_page": 14,
+      "net": "AW_PWMH_SRC",
+      "pin": "J2501.18",
+      "role": "bridge"
+    },
+    "AW_PWML": {
+      "ball": "G1",
+      "bank": 2,
+      "direction": "output",
+      "manufacturer_page": 14,
+      "net": "AW_PWML_SRC",
+      "pin": "J2501.20",
+      "role": "bridge"
+    },
+    "AW_SD": {
+      "ball": "L4",
+      "bank": 2,
+      "direction": "input",
+      "manufacturer_page": 14,
+      "net": "AW_SD",
+      "pin": "J2501.22",
+      "role": "current"
+    },
+    "A_ADC_N": {
+      "ball": "L6",
+      "bank": 7,
+      "direction": "output",
+      "manufacturer_page": 15,
+      "net": "A_ADC_N",
+      "pin": "J2502.30",
+      "role": "monitor"
+    },
+    "A_CLOSED": {
+      "ball": "L7",
+      "bank": 7,
+      "direction": "input",
+      "manufacturer_page": 15,
+      "net": "READ_A_CLOSED",
+      "pin": "J2502.38",
+      "role": "restart"
+    },
+    "A_ENC_A": {
+      "ball": "L3",
+      "bank": 2,
+      "direction": "input",
+      "manufacturer_page": 15,
+      "net": "A_ENC_A",
+      "pin": "J2501.24",
+      "role": "rotor"
+    },
+    "A_ENC_B": {
+      "ball": "J1",
+      "bank": 2,
+      "direction": "input",
+      "manufacturer_page": 15,
+      "net": "A_ENC_B",
+      "pin": "J2501.26",
+      "role": "rotor"
+    },
+    "A_ENC_D": {
+      "ball": "G4",
+      "bank": 3,
+      "direction": "input",
+      "manufacturer_page": 13,
+      "net": "A_ENC_D",
+      "pin": "J2501.30",
+      "role": "joint"
+    },
+    "A_ENC_Z": {
+      "ball": "J2",
+      "bank": 2,
+      "direction": "input",
+      "manufacturer_page": 15,
+      "net": "A_ENC_Z",
+      "pin": "J2501.28",
+      "role": "index"
+    },
+    "A_LIVE": {
+      "ball": "F2",
+      "bank": 5,
+      "direction": "output",
+      "manufacturer_page": 12,
+      "net": "MOD_A_LIVE",
+      "pin": "J2501.7",
+      "role": "watchdog"
+    },
+    "A_MON_IN": {
+      "ball": "H2",
+      "bank": 3,
+      "direction": "input",
+      "manufacturer_page": 13,
+      "net": "A_MON_IN",
+      "pin": "J2501.36",
+      "role": "monitor"
+    },
+    "A_PUSH": {
+      "ball": "L11",
+      "bank": 7,
+      "direction": "input",
+      "manufacturer_page": 15,
+      "net": "READ_A_PUSH",
+      "pin": "J2502.48",
+      "role": "restart"
+    },
+    "A_REL_CMD": {
+      "ball": "B3",
+      "bank": 4,
+      "direction": "output",
+      "manufacturer_page": 13,
+      "net": "MOD_A_REL_CMD",
+      "pin": "J2502.19",
+      "role": "support"
+    },
+    "A_SSI": {
+      "ball": "H4",
+      "bank": 3,
+      "direction": "output",
+      "manufacturer_page": 13,
+      "net": "A_SSI",
+      "pin": "J2501.32",
+      "role": "encoder_clock"
+    },
+    "BOTH_OK": {
+      "ball": "K11",
+      "bank": 7,
+      "direction": "input",
+      "manufacturer_page": 15,
+      "net": "READ_BOTH_OK",
+      "pin": "J2502.46",
+      "role": "restart"
+    },
+    "BU_PWMH": {
+      "ball": "K8",
+      "bank": 0,
+      "direction": "output",
+      "manufacturer_page": 16,
+      "net": "BU_PWMH_SRC",
+      "pin": "J2502.9",
+      "role": "bridge"
+    },
+    "BU_PWML": {
+      "ball": "K5",
+      "bank": 1,
+      "direction": "output",
+      "manufacturer_page": 16,
+      "net": "BU_PWML_SRC",
+      "pin": "J2502.10",
+      "role": "bridge"
+    },
+    "BU_SD": {
+      "ball": "F7",
+      "bank": 0,
+      "direction": "input",
+      "manufacturer_page": 16,
+      "net": "BU_SD",
+      "pin": "J2502.11",
+      "role": "current"
+    },
+    "BV_PWMH": {
+      "ball": "J5",
+      "bank": 1,
+      "direction": "output",
+      "manufacturer_page": 16,
+      "net": "BV_PWMH_SRC",
+      "pin": "J2502.6",
+      "role": "bridge"
+    },
+    "BV_PWML": {
+      "ball": "J8",
+      "bank": 0,
+      "direction": "output",
+      "manufacturer_page": 16,
+      "net": "BV_PWML_SRC",
+      "pin": "J2502.7",
+      "role": "bridge"
+    },
+    "BV_SD": {
+      "ball": "L5",
+      "bank": 1,
+      "direction": "input",
+      "manufacturer_page": 16,
+      "net": "BV_SD",
+      "pin": "J2502.8",
+      "role": "current"
+    },
+    "BW_PWMH": {
+      "ball": "L9",
+      "bank": 0,
+      "direction": "output",
+      "manufacturer_page": 16,
+      "net": "BW_PWMH_SRC",
+      "pin": "J2502.3",
+      "role": "bridge"
+    },
+    "BW_PWML": {
+      "ball": "H5",
+      "bank": 1,
+      "direction": "output",
+      "manufacturer_page": 16,
+      "net": "BW_PWML_SRC",
+      "pin": "J2502.4",
+      "role": "bridge"
+    },
+    "BW_SD": {
+      "ball": "K9",
+      "bank": 0,
+      "direction": "input",
+      "manufacturer_page": 16,
+      "net": "BW_SD",
+      "pin": "J2502.5",
+      "role": "current"
+    },
+    "B_ADC_N": {
+      "ball": "K6",
+      "bank": 7,
+      "direction": "output",
+      "manufacturer_page": 15,
+      "net": "B_ADC_N",
+      "pin": "J2502.32",
+      "role": "monitor"
+    },
+    "B_CLOSED": {
+      "ball": "L8",
+      "bank": 7,
+      "direction": "input",
+      "manufacturer_page": 15,
+      "net": "READ_B_CLOSED",
+      "pin": "J2502.40",
+      "role": "restart"
+    },
+    "B_ENC_A": {
+      "ball": "H8",
+      "bank": 1,
+      "direction": "input",
+      "manufacturer_page": 16,
+      "net": "B_ENC_A",
+      "pin": "J2502.12",
+      "role": "rotor"
+    },
+    "B_ENC_B": {
+      "ball": "F6",
+      "bank": 0,
+      "direction": "input",
+      "manufacturer_page": 16,
+      "net": "B_ENC_B",
+      "pin": "J2502.13",
+      "role": "rotor"
+    },
+    "B_ENC_D": {
+      "ball": "G7",
+      "bank": 1,
+      "direction": "input",
+      "manufacturer_page": 16,
+      "net": "B_ENC_D",
+      "pin": "J2502.16",
+      "role": "joint"
+    },
+    "B_ENC_Z": {
+      "ball": "H7",
+      "bank": 1,
+      "direction": "input",
+      "manufacturer_page": 16,
+      "net": "B_ENC_Z",
+      "pin": "J2502.14",
+      "role": "index"
+    },
+    "B_LIVE": {
+      "ball": "F1",
+      "bank": 5,
+      "direction": "output",
+      "manufacturer_page": 12,
+      "net": "MOD_B_LIVE",
+      "pin": "J2501.9",
+      "role": "watchdog"
+    },
+    "B_MON_IN": {
+      "ball": "B11",
+      "bank": 6,
+      "direction": "input",
+      "manufacturer_page": 13,
+      "net": "B_MON_IN",
+      "pin": "J2502.55",
+      "role": "monitor"
+    },
+    "B_PUSH": {
+      "ball": "E11",
+      "bank": 6,
+      "direction": "input",
+      "manufacturer_page": 13,
+      "net": "READ_B_PUSH",
+      "pin": "J2502.52",
+      "role": "restart"
+    },
+    "B_REL_CMD": {
+      "ball": "C3",
+      "bank": 4,
+      "direction": "output",
+      "manufacturer_page": 13,
+      "net": "MOD_B_REL_CMD",
+      "pin": "J2502.21",
+      "role": "support"
+    },
+    "B_SSI": {
+      "ball": "G8",
+      "bank": 1,
+      "direction": "output",
+      "manufacturer_page": 16,
+      "net": "B_SSI",
+      "pin": "J2502.18",
+      "role": "encoder_clock"
+    },
+    "CAL_N": {
+      "ball": "K7",
+      "bank": 7,
+      "direction": "output",
+      "manufacturer_page": 15,
+      "net": "CAL_N",
+      "pin": "J2502.34",
+      "role": "calibration"
+    },
+    "CAN_RX": {
+      "ball": "J7",
+      "bank": 7,
+      "direction": "input",
+      "manufacturer_page": 15,
+      "net": "CAN_RX",
+      "pin": "J2502.36",
+      "role": "can"
+    },
+    "CAN_TX": {
+      "ball": "A10",
+      "bank": 6,
+      "direction": "output",
+      "manufacturer_page": 13,
+      "net": "CAN_TX",
+      "pin": "J2502.58",
+      "role": "can"
+    },
+    "CLK50": {
+      "ball": "C11",
+      "bank": 6,
+      "direction": "input",
+      "manufacturer_page": 14,
+      "net": "CLK50",
+      "pin": "J2502.51",
+      "role": "ethernet"
+    },
+    "CRS_DV": {
+      "ball": "H10",
+      "bank": 7,
+      "direction": "input",
+      "manufacturer_page": 16,
+      "net": "CRS_DV",
+      "pin": "J2502.39",
+      "role": "ethernet"
+    },
+    "GRANTED": {
+      "ball": "K10",
+      "bank": 7,
+      "direction": "input",
+      "manufacturer_page": 15,
+      "net": "READ_GRANTED",
+      "pin": "J2502.44",
+      "role": "restart"
+    },
+    "MDC_SRC": {
+      "ball": "J11",
+      "bank": 7,
+      "direction": "output",
+      "manufacturer_page": 15,
+      "net": "MDC_SRC",
+      "pin": "J2502.33",
+      "role": "ethernet"
+    },
+    "MDIO": {
+      "ball": "B10",
+      "bank": 6,
+      "direction": "bidirectional",
+      "manufacturer_page": 13,
+      "net": "MDIO",
+      "pin": "J2502.57",
+      "role": "ethernet"
+    },
+    "MON_CLK_SRC": {
+      "ball": "F5",
+      "bank": 1,
+      "direction": "output",
+      "manufacturer_page": 16,
+      "net": "MON_CLK_SRC",
+      "pin": "J2502.20",
+      "role": "monitor"
+    },
+    "MON_DATA_SRC": {
+      "ball": "G5",
+      "bank": 1,
+      "direction": "output",
+      "manufacturer_page": 16,
+      "net": "MON_DATA_SRC",
+      "pin": "J2502.22",
+      "role": "monitor"
+    },
+    "POR_OK": {
+      "ball": "E10",
+      "bank": 6,
+      "direction": "input",
+      "manufacturer_page": 14,
+      "net": "READ_POR_OK",
+      "pin": "J2502.54",
+      "role": "restart"
+    },
+    "RX_D0": {
+      "ball": "H11",
+      "bank": 7,
+      "direction": "input",
+      "manufacturer_page": 16,
+      "net": "RX_D0",
+      "pin": "J2502.37",
+      "role": "ethernet"
+    },
+    "RX_D1": {
+      "ball": "J10",
+      "bank": 7,
+      "direction": "input",
+      "manufacturer_page": 15,
+      "net": "RX_D1",
+      "pin": "J2502.35",
+      "role": "ethernet"
+    },
+    "RX_ER": {
+      "ball": "G11",
+      "bank": 7,
+      "direction": "input",
+      "manufacturer_page": 17,
+      "net": "RX_ER",
+      "pin": "J2502.41",
+      "role": "ethernet"
+    },
+    "SAMPLE_CLK": {
+      "ball": "H1",
+      "bank": 3,
+      "direction": "output",
+      "manufacturer_page": 13,
+      "net": "SAMPLE_CLK",
+      "pin": "J2501.34",
+      "role": "current_clock"
+    },
+    "SCAN_CLK_SRC": {
+      "ball": "E3",
+      "bank": 4,
+      "direction": "output",
+      "manufacturer_page": 13,
+      "net": "MOD_SCAN_CLK_SRC",
+      "pin": "J2502.23",
+      "role": "diagnostics"
+    },
+    "SCAN_IN": {
+      "ball": "C10",
+      "bank": 6,
+      "direction": "input",
+      "manufacturer_page": 14,
+      "net": "SCAN_IN",
+      "pin": "J2502.53",
+      "role": "diagnostics"
+    },
+    "SCAN_LOAD_SRC": {
+      "ball": "A11",
+      "bank": 6,
+      "direction": "output",
+      "manufacturer_page": 13,
+      "net": "SCAN_LOAD_SRC",
+      "pin": "J2502.56",
+      "role": "diagnostics"
+    },
+    "TX_D0_SRC": {
+      "ball": "G10",
+      "bank": 7,
+      "direction": "output",
+      "manufacturer_page": 17,
+      "net": "TX_D0_SRC",
+      "pin": "J2502.43",
+      "role": "ethernet"
+    },
+    "TX_D1_SRC": {
+      "ball": "D11",
+      "bank": 6,
+      "direction": "output",
+      "manufacturer_page": 14,
+      "net": "TX_D1_SRC",
+      "pin": "J2502.47",
+      "role": "ethernet"
+    },
+    "TX_EN_SRC": {
+      "ball": "D10",
+      "bank": 6,
+      "direction": "output",
+      "manufacturer_page": 14,
+      "net": "TX_EN_SRC",
+      "pin": "J2502.49",
+      "role": "ethernet"
+    },
+    "WAITING": {
+      "ball": "L10",
+      "bank": 7,
+      "direction": "input",
+      "manufacturer_page": 15,
+      "net": "READ_WAITING",
+      "pin": "J2502.42",
+      "role": "restart"
+    }
+  },
+  "scan_bit_order": [
+    "PWM_IDLE",
+    "B_TOKEN",
+    "A_TOKEN",
+    "B_LIFE",
+    "A_LIFE",
+    "D2_PRESENT",
+    "D1_PRESENT",
+    "BRAKE_RAIL_OK",
+    "CURRENT_OK",
+    "HOT_OK",
+    "VOLT_OK",
+    "LOGIC_OK",
+    "REG_OK",
+    "AUX_OK",
+    "PG33",
+    "PG12",
+    "SECURED",
+    "CFG_READY",
+    "BW_BIAS_BAD",
+    "BV_BIAS_BAD",
+    "BU_BIAS_BAD",
+    "AW_BIAS_BAD",
+    "AV_BIAS_BAD",
+    "AU_BIAS_BAD",
+    "B_RUN",
+    "B_WD_OK",
+    "B_EXTERNAL",
+    "B_HELD",
+    "B_AUX_PWR_OK",
+    "B_PH_OK",
+    "B_DRV_OK",
+    "B_READY",
+    "A_RUN",
+    "A_WD_OK",
+    "A_EXTERNAL",
+    "A_HELD",
+    "A_AUX_PWR_OK",
+    "A_PH_OK",
+    "A_DRV_OK",
+    "A_READY"
+  ]
+}
