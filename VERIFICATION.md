@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**December 14 closeout.** Use the [Revision B handover](board/rev-b/HANDOVER.md) to identify the only retained review pair for this checkpoint. The later retests apply to the same PCB. The owner ended B before the proposed re-export. No new ZIP was made or tested. The sealed evidence and the later live comparisons have different input histories. Keep every release gate open.
+
 **Use both the [component audit](board/rev-b/qualification/REPORT.md) and the [archive comparison](board/rev-b/manufacturing/README.md).** The component audit checks all 19 questions at each installed or optional component position. The independent artwork test must pass on the exact inner manufacturing ZIP. Verify the outer checkpoint separately. Keep the overall result open for unresolved tests even if all files match.
 
 **Regenerate the application checks when the circuit, part or layout changes.** The [lead pose](board/rev-b/qualification/LEADS.md) and [printed artwork](board/rev-b/qualification/ETHERNET.md) checks use actual copper, mask and paste. Preserve the [reset release margin](board/rev-b/qualification/STARTUP.md), [signed comparator disturbance](board/rev-b/fields/TEMP-NOISE.md), [all six switching locations](board/rev-b/qualification/SWITCHING.md) and [both cooling cases](board/rev-b/fields/COOLING.md) with the corresponding part evidence. A failure of the circuit solver is an unresolved case.

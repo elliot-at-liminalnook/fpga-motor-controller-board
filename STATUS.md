@@ -1,8 +1,8 @@
 # Project state · December 14, 2026
 
-**The owner requested a held Revision B checkpoint followed by [Revision C](REV-C-PLAN.md).** Complete the existing component report and manufacturing review by 19:48 UTC. The 24-hour architecture comparison then incorporates the integrated motor simulation. No C layout is committed.
+**Revision B closed early on engineering hold at the owner's request.** The [Revision B handover](board/rev-b/HANDOVER.md) identifies the preserved manufacturing ZIP, outer review, component report, exact hashes and unfinished verification. No replacement package was generated after the last retests. Do not fabricate or operate this board.
 
-**Use the [B handover](board/rev-b/HANDOVER.md) for the current board and open risks.** The routed two-motor design has 1,177 positions, including 145 distinct order codes. The [component audit](board/rev-b/qualification/REPORT.md) checks what each placement does. The [archive comparison](board/rev-b/manufacturing/README.md) checks what the exporter delivered. Both are required. Keep the board on engineering hold.
+**[Revision C](REV-C-PLAN.md) starts December 14 at 17:27 UTC.** Use the next 24 hours for competing architectures and a shared FPGA, circuit and motor simulator. Preserve the held designs. No new PCB or manufacturing target.
 
 ## December 14 findings and earlier build notes
 

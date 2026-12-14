@@ -1,6 +1,6 @@
 # Roadmap by evidence gate
 
-**Deliver the [board and component qualification](REV-B-PLAN.md#component-qualification-for-every-ordering-code) first.** Then use [Revision C’s 24-hour exploration](REV-C-PLAN.md) to compare architectures from first principles. Build the [end-to-end motor test bench](#test-the-actual-fpga-and-board-as-one-machine) as a shared evaluation tool. The owner set this sequence on December 14 at 13:25 UTC.
+**[Revision C](REV-C-PLAN.md) is active.** The owner stopped B early. Preserve the [review package](board/rev-b/HANDOVER.md) on engineering hold. Use the integrated simulation below to compare genuinely different architectures. No C layout or manufacturing commitment.
 
 1. **Planning complete.** Use [provisional choices](DECISIONS.md#owner-review). Preserve the reproducible A reference and its failed tests.
 2. **Authorized · [72-hour run](REV-B-PLAN.md).** Prove the common actuator contract on two motor models, compare P and H sensing, resolve bridge stress or document the failing envelope, demonstrate two-axis recording under load, and produce a design checkpoint. Do not promise two completed layouts.

@@ -1,5 +1,7 @@
 # Revision B decision record
 
+**D-C2 · owner, December 14 at 17:25 UTC.** Close B within ten minutes and begin [Revision C](REV-C-PLAN.md) in the same thread. Retain the [Revision B handover](board/rev-b/HANDOVER.md), existing package, source, outstanding failures and later working results. Stop B investigation and exports. This supersedes the previous B closeout schedule. No hardware work is authorized.
+
 **D-B15 · engineering, December 14.** Retain the 3.3 nF gate parts and check their identities, positions and joints individually. In the [six-phase study](board/rev-b/qualification/SWITCHING.md) removing the driven capacitor at +72 A and 60.3 V roughly doubled the predicted peak and permitted substantial current through the idle switch. The [static current thresholds](board/rev-b/qualification/SHUNTS.md) motivated intact 80 A and 100 A pulse tests. Neither test raised the operating limit or demonstrated a safe stop. Retain the [fault detector disagreements](board/rev-b/fields/DETECTOR.md) and [temperature-dependent calibration results](board/rev-b/qualification/TRIM.md).
 
 **D-B14 · engineering, December 14.** Keep the six 300 Ω reference parts. The [two-sided trip calculation](board/rev-b/qualification/SHUNTS.md) rules out solving the assumed 60–72 A conflict with one different resistor. Characterize the actual soldered shunt voltage, calibration over temperature and shutdown delay. Check higher currents separately. An accuracy correction in software cannot move a hardware trip.

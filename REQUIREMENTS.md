@@ -1,5 +1,7 @@
 # Revision B requirements and evidence contract
 
+**Owner override, December 14 at 17:25 UTC.** Preserve the [Revision B handover](board/rev-b/HANDOVER.md) and package on engineering hold. Skip remaining B work and begin [Revision C](REV-C-PLAN.md) within ten minutes. Keep the 24-hour architecture and integrated simulation objective. No physical work or release is authorized.
+
 **Evidence for SEN3 and the H current proposal.** Keep the [assembled measurement path](board/rev-b/qualification/SHUNTS.md) separate from the independent analog trip. Compare both current directions, switch paths and a temperature outside the calibration data. Report the threshold and delay separately. The 60 A burst objective, 72 A stress case and later sensitivity trials carry no physical rating.
 
 [Power and protection](revb/RECOVERY.md) · The December 13 follow-up retains the holding requirement and existing release gates. One degree of travel, 18 N·m braking and 66/69 A trip points are test inputs only.

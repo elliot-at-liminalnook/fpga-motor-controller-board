@@ -1,6 +1,8 @@
 # Revision C will compare architectures before choosing one
 
-**Start after the Revision B checkpoint.** The owner authorized a 24-hour architecture study in this main thread on December 14 at 13:25 UTC. If B closes at 19:48 UTC, the study runs until December 15 at 19:48 UTC. On December 14 at 13:48 UTC the runtime extended to December 15 at 13:48:09 UTC. That covers B and the first 18 hours of C. Check for a further extension at handoff. Carry forward unfinished work if it stops earlier. Preserve the elapsed and remaining allocation. This window sets no layout or manufacturing deadline.
+**Active from December 14, 2026 at 17:27 UTC through December 15 at 17:27 UTC.** The owner moved the start forward at 17:25 UTC and stopped the earlier B schedule. Preserve the [Revision B handover](board/rev-b/HANDOVER.md). Work in this one thread. This is an architecture study with an integrated simulation platform. It has no layout or manufacturing deadline.
+
+The current runtime ends December 15 at 13:48:09 UTC. That leaves 3 hours 39 minutes of the requested window outside the current runtime unless it refreshes. Keep a usable checkpoint before that limit. Run through the owner's cutoff if the runtime allows.
 
 ## The decision must earn an implementation
 
