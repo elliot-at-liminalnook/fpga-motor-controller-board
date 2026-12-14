@@ -214,5 +214,21 @@
   "pages": "Socket pad indices in mounting view",
   "provenance": "Manufacturer",
   "sha256": "9c671592607feb27e1c0782feddb83e5608e0c81bbfc4e9958cdeb51a151b6c7"
+ },
+ "gowin_ug985e": {
+  "path": "docs/datasheets/gowin_ug985e.pdf",
+  "url": "https://cdn.gowinsemi.com.cn/UG985E.pdf",
+  "revision": "UG985-1.9.5E 2026-09-20",
+  "pages": "12–18 MG121N pin list including shared balls",
+  "sha256": "b4a868383b3785ef67113a72cbae8285df808680136bfed7017787c284a00795",
+  "provenance": "Manufacturer"
+ },
+ "som_dxf": {
+  "path": "docs/datasheets/sipeed_tang_primer_25k/som_52300_dimension.dxf",
+  "url": "https://dl.sipeed.com/fileList/TANG/Primer_25K/04_Mechanical_drawing",
+  "revision": "52300 drawing",
+  "pages": "Two views, eight 3.4 drawing unit hole radii, scale 4 to 1",
+  "sha256": "4659cad82f6726cac29793882136053d1ff47e8d8bf623247b9de91b2d56130e",
+  "provenance": "Manufacturer"
  }
 }

@@ -1,0 +1,50 @@
+{
+ "ipt-opn": {
+  "url": "https://www.infineon.com/part/IPT067N20NM6",
+  "section": "Infineon ordering table",
+  "fact": "IPT067N20NM6ATMA1, PG-HSOF-8, tape and reel, 2000, MSL 1. Check finish against assembly process.",
+  "observed": "2026-12-14",
+  "fact_sha256": "06aecf2478831525aa8cffe8d28ffa577794e3cbc34100a55e8457da3d6e57e1",
+  "source_sha256": null
+ },
+ "bat-115": {
+  "url": "https://www.nexperia.com/chemical-content/BAT54H.html",
+  "section": "Nexperia product material declaration",
+  "fact": "BAT54H,115, 12NC 934059278115, SOD123F.",
+  "observed": "2026-12-14",
+  "fact_sha256": "e01bc9eb6ea017385015b7c13b3df2dd6aa39758a58cacb8a2acc1f6588a1d28",
+  "source_sha256": null
+ },
+ "bat-current": {
+  "url": "https://assets.nexperia.com/documents/data-sheet/BAT54H.pdf",
+  "section": "Nexperia rev 4 2024-10-08, pp1–2, 4–6",
+  "fact": "Pad 1 cathode, 2 anode. Reflow pitch 2.8 mm. Commercial qualification.",
+  "observed": "2026-12-14",
+  "fact_sha256": "27ef5c47566a00b432b7bbe7a3915f8341a948bdf0c2f1fc93723f97f32656f3",
+  "source_sha256": null
+ },
+ "murata-order": {
+  "url": "https://www.murata.com/en-eu/api/pdfdownloadapi?cate=cgsubChipFerriBead&partno=BLM21PG221SN1D",
+  "section": "Murata 2025-08-21, p1",
+  "fact": "BLM21PG221SN1D. D specifies 4000 parts per 180 mm paper reel.",
+  "observed": "2026-12-14",
+  "fact_sha256": "ee8a60f67d99314ad279045cf4645b5f5131c3d5f50e8eef686bf7c3a7fa659a",
+  "source_sha256": null
+ },
+ "b40910-current": {
+  "url": "https://www.tdk-electronics.tdk.com/inf/20/30/db/aec/b40910.pdf",
+  "section": "TDK June 2026, p9",
+  "fact": "B40910A0107M***, 100 µF, 10 by 12.8 mm vibration version, 0.022 ohm, 3.2 A.",
+  "observed": "2026-12-14",
+  "fact_sha256": "6542658af97ea31c79b8f34939cad8339086f8bbec65f2792802da5532452fc1",
+  "source_sha256": null
+ },
+ "we-current": {
+  "url": "https://www.we-online.com/components/products/datasheet/7499010121A.pdf",
+  "section": "Würth 003.001, pp1–2",
+  "fact": "7499010121A, holes, internal termination to pin 8 and two shield tabs.",
+  "observed": "2026-12-14",
+  "fact_sha256": "065033f6fdc865c087ab6f11996f290f40bb1cdfe2c85460d3623e0b50db294b",
+  "source_sha256": null
+ }
+}
