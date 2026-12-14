@@ -89,10 +89,48 @@ class Printed(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,'index.csv'):
                 p.check_csv(pth,self.rows)
 
+    def test_pin_one_stays_outside_the_lettering(self):
+        # D604 was clipped on the initial drawing. Check both orientations.
+        for mark_x in (-1.2,1.2):
+            offset,width,size=drawings.label_space(2.85,1.5,(mark_x,0.))
+            self.assertLess(offset*mark_x,0)
+            self.assertGreaterEqual(abs(mark_x-offset)-width*.5,.29999)
+            self.assertGreater(width,2.)
+            self.assertLessEqual(abs(offset)+width*.5,2.85*.426)
+        self.assertEqual(drawings.label_space(2.85,1.5,None)[0],0.)
+        self.assertEqual(sum(drawings.tiny(r) for r in self.rows),28)
+
+    def test_actual_pdf_detects_covered_or_displaced_pin_one(self):
+        pdf=self.root/'assembly.pdf'
+        drawings.build(self.root,self.board,self.geom,cam.sha(cam.BOARD))
+        result=p.printed_labels.labels(pdf,self.rows)
+        self.assertEqual(result['printed_pin1'],230)
+        self.assertGreater(result['min_dot_label_gap_mm'],0.)
+        moved=[dict(r,pin1_x_mm=r['pin1_x_mm']+.08) if r['ref']=='U902' else r for r in self.rows]
+        with self.assertRaisesRegex(ValueError,'Wrong pin 1 mark at U902'):
+            p.printed_labels.labels(pdf,moved)
+
+        # Restore the original centred lettering at D604, leaving the
+        # underlying index and board untouched. Text counts alone miss this.
+        original=drawings.body
+        def centered(c,r,*args):
+            if r['ref']=='D604':
+                with patch.object(drawings,'label_space',lambda w,h,_:(0.,.85*w,min(1.2,.63*h))):
+                    return original(c,r,*args)
+            return original(c,r,*args)
+        with patch.object(drawings,'body',centered):
+            drawings.build(self.root,self.board,self.geom,cam.sha(cam.BOARD))
+        with self.assertRaisesRegex(ValueError,'Label D604 overlaps pin 1 at D604'):
+            p.printed_labels.labels(pdf,self.rows)
+
     def test_pdf_requires_labels(self):
         drawings.build(self.root,self.board,self.geom,cam.sha(cam.BOARD))
         image=self.root/'assembly.pdf'
         self.assertEqual(p.count_pdf(image,17),17)
+        text=p.subprocess.check_output(['pdftotext','-raw',image,'-']).decode().split('\f')
+        for row in self.rows:
+            n=text[row['page']-1].split().count(row['ref'])
+            self.assertEqual(n,2 if drawings.tiny(row) else 1,row['ref'])
         with self.assertRaisesRegex(ValueError,'sheet count'):
             p.count_pdf(image,16)
         (self.root/'drawings').mkdir()

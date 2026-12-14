@@ -133,6 +133,31 @@ def frame(c,rev,title,subtitle,n,total):
     text(c,406,286,f'{n:02d}   /   {total:02d}',3.45,INK,True,1.)
 
 
+def tiny(r):
+    """Show a larger key when the body leaves under 1.45 mm for the label."""
+    return max(float(r['body_w_mm']),float(r['body_h_mm']))<1.45
+
+
+def label_space(w,h,mark):
+    """Return the offset and width in the reading direction, after rotation."""
+    extent=w*.425
+    size=min(1.2,.63*h)
+    if mark is None:
+        return 0.,extent*2,size
+    x,y=mark
+    if h>w:
+        raise ValueError('Use label axes')
+    # Keep the ink clear of a 0.16 mm dot plus its rim. Reserve 0.30 mm
+    # from the dot centre. The character height stays within the font size.
+    if abs(y)>=.30+size*.5 or abs(x)>=extent+.30:
+        return 0.,extent*2,size
+    inside=abs(x)-.30
+    if inside+extent<=0:
+        raise ValueError('No room for the reference and pin 1')
+    offset=math.copysign((extent-inside)*.5,-x)
+    return offset,inside+extent,size
+
+
 def body(c,r,detail=False,active=True):
     role=r['action']
     x,y,w,h=(r['body_'+k+'_mm'] for k in 'xywh')
@@ -154,8 +179,10 @@ def body(c,r,detail=False,active=True):
         c.move_to(a+w,b)
         c.line_to(a,b+h)
         style(c,None,'#db8b7a',.07)
+    mark=None
     if detail and role in ('fit','omit') and (large or key.startswith('C') and w*h>50.):
         dot(c,r['pin1_x_mm'],r['pin1_y_mm'],.16,RED,PLAIN,.035)
+        mark=(r['pin1_x_mm']-x,r['pin1_y_mm']-y)
     if not detail:
         return
     c.save()
@@ -163,8 +190,11 @@ def body(c,r,detail=False,active=True):
     if h>w:
         c.rotate(-.5*math.pi)
         w,h=h,w
+        if mark is not None:
+            mark=(-mark[1],mark[0])
     # Body labels locate parts, they are never copper or silkscreen.
-    text(c,0,0,key,min(1.2,.63*h),edge,True,.5,w*.85)
+    offset,extent,size=label_space(w,h,mark)
+    text(c,offset,0,key,size,edge,True,.5,extent)
     c.restore()
 
 
@@ -261,6 +291,19 @@ def grid(c,rows,rev,i,j):
         text(c,391,105+16*t,str(count),4.4,INK if count else SLATE,True,.5)
         word={'fit':'fitted','omit':'omitted','wire':'wire posts','test':'test pads','mount':'holes'}[kind]
         text(c,391,111+16*t,word,3.05,SLATE,align=.5)
+    small=sorted((r for r in chosen if tiny(r)),key=lambda r:(r['y_mm'],r['x_mm']))
+    if len(small)>9:
+        raise ValueError('Revise small label key for cell '+zone)
+    if small:
+        rect(c,374,185,43,61,'#f0f6f8')
+        text(c,395.5,190,'Small parts  /  mm',3.,INK,True,.5)
+        for pos,label in [(381,'Ref'),(396,'X'),(409,'Y')]:
+            text(c,pos,196,label,2.7,SLATE,True,.5)
+        for z,r in enumerate(small):
+            level=202+5*z
+            text(c,381,level,r['ref'],2.7,INK,True,.5,12.)
+            for pos,k in [(396,'x_mm'),(409,'y_mm')]:
+                text(c,pos,level,format(r[k],'.3f').rstrip('0').rstrip('.'),2.7,INK,False,.5,12.)
     text(c,391,253,'See index',3.,INK,True,.5)
     text(c,391,259,'for centres',3.,SLATE,align=.5)
     c.show_page()

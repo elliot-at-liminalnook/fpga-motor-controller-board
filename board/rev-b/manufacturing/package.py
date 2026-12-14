@@ -12,6 +12,7 @@ import tempfile
 
 import cam
 import assembly_maps as drawings
+import printed_labels
 
 sys.path.insert(0,str(cam.DESIGN/'qualification'))
 import inventory as inv
@@ -116,14 +117,17 @@ def pages(root,rows):
     for name,want in counts.items():
         count_pdf(drawing/name,want)
     pages=subprocess.check_output(['pdftotext','-raw',drawing/'assembly.pdf','-'],timeout=90).decode().split('\f')
-    names=[set(p.split()) for p in pages]
-    missing=[x['ref'] for x in rows if x['ref'] not in names[int(x['page'])-1]]
+    names=[Counter(p.split()) for p in pages]
+    # The right-hand key is an additional copy of the smallest references.
+    # Its presence alone cannot cover a missing label inside the drawing.
+    missing=[x['ref'] for x in rows if names[int(x['page'])-1][x['ref']]!=1+int(drawings.tiny(x))]
     require(not missing,'Missing assembly labels '+str(missing[:8]))
     ck=[r.name for r in drawing.glob('*.pdf') if r.name not in counts]
     require(len(ck)==2 and all(any(t in s for s in ck) for t in ('-NPTH','-PTH')),'Missing drill maps')
     for name in ck:
         count_pdf(drawing/name,1)
-    return dict(pdf_pages=counts,drill_maps=sorted(ck),assembly_labels=len(rows))
+    return dict(pdf_pages=counts,drill_maps=sorted(ck),assembly_labels=len(rows),
+                **printed_labels.labels(drawing/'assembly.pdf',rows))
 
 
 def check_csv(path,expected):
