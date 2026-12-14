@@ -18,6 +18,8 @@ The [six power stages](../docs/rev-c/STAGES.md) favor discrete EPC2361 for the h
 
 The [signed arithmetic proof](../docs/rev-c/ARITHMETIC.md) fixes an intermediate clip at 46.19 A in generated C variants. Require the 17-bit difference. The [carrier experiment](../docs/rev-c/CARRIER.md) measures accepted and limited current separately. A 60 A ramp works at nominal trip with the proposed 40 kHz timing, but still trips the early detector. A 120 µs delay escapes. Keep those cases and all existing limits.
 
+The [ringing screen](../docs/rev-c/RINGING.md) favors investigating a shorter loop with adjustable transitions before adding damping. It needs a nonlinear device and driver model. A published reference waveform differs by up to 5 V. Keep voltage stress and independent shutdown as separate checks.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

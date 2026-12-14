@@ -115,3 +115,7 @@ Run `python3 -B -m revc.stage` for the [power-stage screen](../docs/rev-c/STAGES
 ## Check full current range and carrier frequency
 
 Run `python3 -B -m revc.clarke` and `python3 -B -m revc.formal_run clarke` for [signed arithmetic](../docs/rev-c/ARITHMETIC.md). Run `python3 -B -m revc.frames` and then `python3 -B -m revc.sweep` for the [two-motor comparison](../docs/rev-c/CARRIER.md). The control loop stays at 20 kHz. The power carrier changes separately. The corrected digital transform still has an early overload case and does not detect all stale samples.
+
+## Challenge the voltage spike model with independent measurements
+
+Run `python3 -B -m revc.ring` and then `python3 -B -m revc.edge_reference` for the [switching study](../docs/rev-c/RINGING.md). Add `--local` to verify the originals and, on the second command, extract the plotted times again. A disagreement at 30 A is retained. The circuit solvers see the same linear model. The manufacturer plots are from separate devices on other boards.

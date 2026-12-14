@@ -18,6 +18,8 @@ The [power-stage comparison](docs/rev-c/STAGES.md) estimates 3.35 W per motor in
 
 The [full-current test](docs/rev-c/ARITHMETIC.md) found a 60 A input could read as 46.18 A even with perfect sensors. A wider subtraction restored the reading in C. The [40 kHz simulated bridge](docs/rev-c/CARRIER.md) sustained a short 60 A ramp at the nominal cutoff. The early cutoff and a lower-inductance case still tripped.
 
+The [switching study](docs/rev-c/RINGING.md) reproduced linear transients in two circuit solvers. Its first peak still differs by up to 5 V from EPC2361 measurements on another board. Switching qualification remains open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
