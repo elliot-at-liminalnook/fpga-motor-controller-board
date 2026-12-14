@@ -1,5 +1,28 @@
 # The return path changes the predicted switching voltage
 
+**Two solvers agree on the full loop to 0.03% on the current board. Carry a wider range for heating.** On PCB `bffa57f7f86e10740a33228b5a2e2b6531dd28a28ba09faefbe9628e4e7d7adf`, the [primary model](../fields/LOOPS.md) and the independent PyPEEC adapter differ by 11.13% on resistance with induced currents. Both results include the capacitor losses. These are numerical estimates.
+
+## The loaded loop measures 6.49 nH in both models
+
+For motor A, phase U, the 10 MHz port includes all seven returns in parallel. The 7.515 nH entry in the primary winding matrix describes the first ceramic path with the other ports open. Use the full matrix to predict switching.
+
+| Solver and mesh | Fixed paths, nH | Fixed paths, mΩ | Induced currents, nH | Induced currents, mΩ |
+|---|---:|---:|---:|---:|
+| Primary 0.160 mm | 13.041 | 3.000 | 6.411 | 11.840 |
+| Primary 0.125 mm | 13.111 | 2.992 | 6.446 | 12.425 |
+| Primary 0.100 mm | 13.204 | 2.977 | 6.488 | 11.530 |
+| PyPEEC 0.160 mm | 13.095 | 3.046 | 6.525 | 9.950 |
+| PyPEEC 0.130 mm | 13.233 | 2.990 | 6.486 | 10.247 |
+| PyPEEC 0.130 mm shifted by half a cell | 13.211 | 3.002 | 6.505 | 10.467 |
+
+The half-cell shift changed the independent loaded inductance by 0.28% and resistance by 2.14%. The last primary refinement changed resistance by 7.76%. The greatest difference in current through one return between the finest unshifted models was 0.0141 A per applied ampere. All comparisons meet the [existing criteria](#criteria-protect-against-material-changes).
+
+At exactly 10 MHz, 1 A root mean square (RMS) dissipates 10.25–11.53 mW in this network. At 10 A RMS it dissipates 1.025–1.153 W. These are sensitivity examples using current squared times resistance. The actual switching current has many frequencies. Applying this resistance to the motor phase current would misstate loss.
+
+## Earlier board comparisons
+
+The first study established the need for a finer mesh.
+
 **Letting current circulate in nearby copper roughly halves the effective inductance of the A-U loop at 10 MHz.** This changes the voltage estimate as motor A’s U phase switches. Both numerical methods show the same direction and a similar magnitude. They share assumptions about the components and via currents. Keep the [voltage and fault detector holds](../fields/SWITCH-HOLD.md) open.
 
 ## A finer mesh resolved most of the disagreement in inductance

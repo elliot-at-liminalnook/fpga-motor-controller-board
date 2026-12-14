@@ -1,5 +1,7 @@
 # The six copper layers change how the switches draw current
 
+**The latest [independent comparison](../independent/LOOP.md) gives 6.488 nH here and 6.486 nH with PyPEEC** for the full A-U loop at 10 MHz on PCB `bffa57f7`. Resistance with induced currents differs by 11.13%. Keep that spread in the loss review. The single-capacitor matrix entry is 7.515 nH. The main comparison below records the earlier board.
+
 **Use both return-current models for switching tests.** At 10 MHz the motor A, phase U power loop looks like 13.27 nH if each layer keeps its direct-current pattern. Allowing circulating currents in the six foils gives 6.45 nH. Treating each capacitor as an independent path gives only 1.20 nH in that second model. The shared return explains why adding four capacitors cannot divide the entire inductance by four.
 
 I used the filled [Revision B board](../kicad/RevB-H.kicad_pcb) at `a9c3e2b`, SHA-256 `b85b2ac658eec771278500666536790e98eea450fa42649df61ae4aea01d24d3`. These are model results. They do not set a safe current, voltage or switching speed.
