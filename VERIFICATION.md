@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**Check processor arithmetic, sample timing and sensor zero separately.** Repeat the [executed processor](docs/rev-c/PROCESSOR.md), [holdout](docs/rev-c/SAMPLING.md) and [false calibration](docs/rev-c/ZERO.md) after changing the control law, converter clock, angle estimation or motor. A count of executed instructions cannot close a real-time deadline.
+
 **Preserve the complete control path.** Repeat the [clock-by-clock comparison](docs/rev-c/COMBINED.md) for changes to current filtering, arithmetic, pulse timing, motion or shutdown. Separate formal arithmetic equivalence from the timed replay of the motor. Examine shared sensor errors and both axes after a local fault, including the full command timeout.
 
 **A missing source can leave an energized drive.** Repeat [powered braking in simulation](docs/rev-c/REJECTION.md) and [passive charging](docs/rev-c/ISLAND.md) after changes to peak current, motor, gearing, speed, local energy storage, brake or turn-off. Check disconnection, trapped line energy, actual current, overspeed and lost clock separately.

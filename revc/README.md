@@ -167,3 +167,9 @@ Run `python3 -B -m revc.compute` for [dual-motor placement](../docs/rev-c/COMPUT
 ## Check power and phase-current consistency
 
 Run `python3 -B -m revc.balance` for the [signed meter experiment](../docs/rev-c/METER.md). The model reads both motor bridges during the same run. It scores diagnostics separately from physical current shutdown. Check `out/balance/instants.txt` for unrounded frame records. Use `--record` only to save a new, reviewed result.
+
+## Execute one motor processor in the loop
+
+Run `python3 -B -m revc.m4run`, `python3 -B -m revc.m4drive` and `python3 -B -m revc.aperture` in sequence. See [processor and verified tool inputs](../docs/rev-c/PROCESSOR.md) and [the sample clock study](../docs/rev-c/SAMPLING.md). The emulator needs the locally cached signed packages. Only `python3 -B -m revc.arm_tools --prepare` fetches them when missing. The normal check works offline.
+
+Then run `python3 -B -m revc.m4zero` and `python3 -B -m revc.residual` for [calibration and passive winding decay](../docs/rev-c/ZERO.md). Reproducing the hidden current exercises a known failure.

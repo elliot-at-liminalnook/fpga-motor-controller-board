@@ -1,5 +1,9 @@
 # Motor controller decision record
 
+**D-C25 · engineering, December 14.** Require independent substantiation before subtracting a learned zero. [A false preload](docs/rev-c/ZERO.md) induced 98.224 mA on a zero request with no diagnostic. A shorted winding can carry current under slow movement long after the expected settling time. Leave the physical method open.
+
+**D-C24 · engineering, December 14.** Keep one local motor processor as a challenger. The [executed calculation](docs/rev-c/PROCESSOR.md) met the ideal stationary means on P, arm and H. A poorly timed window reversed a small request. [Seven simultaneous groups](docs/rev-c/SAMPLING.md) cover more switching phases than six, and cost less time than fourteen. Full trigger, wiring and processor deadlines are open.
+
 **D-C23 · engineering, December 14.** Use [signed DC current](docs/rev-c/METER.md) for allocation and an additional consistency check. Compare a per-motor meter against one shared by the pair. Two phase-scale errors can leave a nearly correct shared reading. Preserve separate calibration, phase sensing and the physical veto.
 
 **D-C22 · engineering, December 14.** Use optimized ECP5 timing for the programmable logic comparison. The original division paths exceeded 27.78 ns. Five [optimized placements](docs/rev-c/COMPUTE.md) met that internal target. The Gowin timing report omits multiplier result paths, so its higher frequency cannot establish that it is faster. Keep both real-device and external timing gates open.

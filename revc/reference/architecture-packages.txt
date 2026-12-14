@@ -1,0 +1,3 @@
+clang 23.1.7-1 004081ad8901a03b0f21f04f46d6302de764f69f3e575e8c68057b4e4de9de28 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/clang-23.1.7-1-x86_64.pkg.tar.zst 24111164 2191B89431BAC0A8B96DE93D244740D17C7FD0EC
+arm-none-eabi-binutils 2.47-1 b494d4e01cc35c4bcef8522c28d32a9b086460f1037eaaa7a046f2c378d0d7d1 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/arm-none-eabi-binutils-2.47-1-x86_64.pkg.tar.zst 2407761 8E1992167465DB5FB045557CB02854ED753E0F1F
+unicorn 2.1.4-2 180f27f750034545e158191ff28c19ff56dc56fc803cbe2b40b7abd91b2283d3 https://fastly.mirror.pkgbuild.com/extra/os/x86_64/unicorn-2.1.4-2-x86_64.pkg.tar.zst 3493216 E499C79F53C96A54E572FEE1C06086337C50773E

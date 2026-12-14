@@ -1,5 +1,9 @@
 # Motor controller requirements and evidence contract
 
+**C offset learning, provisional.** Establish inhibited output, independent support, negligible movement and negligible winding current before accepting current offsets. Reject stale or invalid calibration. Require evidence for each physical condition and the drift interval. Preserve the [balanced false-zero test](docs/rev-c/ZERO.md).
+
+**C processor comparison, provisional.** A measured or bounded deadline must cover conversion, coherent sensor capture, memory traffic, calculation and pulse update. Require consistent signs at low commands with switching interference, drift and missing edges. Use the same physical scoring as for programmable logic. See [processor trials](docs/rev-c/PROCESSOR.md) and [sampling conditions](docs/rev-c/SAMPLING.md).
+
 **Revision C derived test for SEN2, SAF2 and ELE3.** Challenge [branch metering](docs/rev-c/METER.md) with incorrect phase scales on one and two axes, simultaneous braking and draw, stationary holding, capacitor current and sensor uncertainty. Distinguish a diagnostic signal from an independently acting cutoff.
 
 **Revision C timing comparison for CTL1, SEN3 and REP1.** Compare the [implemented two-axis datapath](docs/rev-c/COMPUTE.md) with monitor and trace access present. Check timing paths through each arithmetic result. Report internal frequency, unreported paths, unconstrained interfaces and work still on the processor separately.

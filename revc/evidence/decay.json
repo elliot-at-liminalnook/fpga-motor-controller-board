@@ -1,0 +1,20 @@
+{
+  "driver": "20b8e3dcc1a651aa3dd886b97481a86214268cde14d6e5ae7c297c464ee8d520",
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "raw": "a8a88527affba252858253ab48d1551e479d6ef7eef98a057f3c474d8c4da6cc",
+  "report": "feefbdeb52272d2a9859b6da823dcbad5f2e1f4f46f006d2e9f45f370d81bd10",
+  "sources": {
+    "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+    "revc/tools/residual.cpp": "af5aa3dcb68b7078a721f2358e2509089747a7e0cbf7566856fb3ed14684a076"
+  },
+  "stimulus": "ca3385c4f736228986b5b419fec70f75f47914972d50b876fac966a2ffebd1a5",
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

@@ -26,6 +26,8 @@ The initial [motion tests](docs/rev-c/CLOSED.md), [power screen](docs/rev-c/STAG
 3. Compare costs, wiring, heat, common failures, serviceability and sensitivity to the inputs that could reverse the choice. Keep the fault injections reproducible.
 4. Reserve the end of the study for reruns, independent review, the interactive traces, coverage matrix and owner decision. Stop at 17:27 UTC.
 
+The [two-axis programmable logic](docs/rev-c/COMBINED.md) and [per-motor processor](docs/rev-c/PROCESSOR.md) now have executable control calculations. Compare actual timing coverage, motion, [offset learning](docs/rev-c/ZERO.md), interface failures and total installed cost before choosing. The [converter timing comparison](docs/rev-c/SAMPLING.md) retains a third processor option with unexecuted digital filters.
+
 ## Keep the checkpoint intact
 
 Use the [B handover](board/rev-b/HANDOVER.md), [requirements](REQUIREMENTS.md) and [decisions](DECISIONS.md) as evidence. Keep the B package, results, failed cases, source hashes and attribution together. Keep A frozen. Run heavy jobs serially. Retain all physical and release holds. No purchases, fabrication, external distribution, hardware programming or powered work.

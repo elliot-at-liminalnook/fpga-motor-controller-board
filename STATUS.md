@@ -48,6 +48,10 @@ The [programmable logic timing study](docs/rev-c/COMPUTE.md) reports 57.63–61.
 
 The [power balance replay](docs/rev-c/METER.md) found a case where a pair reading of +0.012 A masked almost 6 A flowing each way. The proposed per-motor diagnostic catches 29 of 38 scale faults at 200 µs averaging with the assumed uncertainties. Smaller holding currents can escape.
 
+The [Arm calculation](docs/rev-c/PROCESSOR.md) ran in a moving electrical simulation. [Sampling position](docs/rev-c/SAMPLING.md) reversed a +50 mA command in one trial. A better schedule passed 30 nominal holdout cases but missed six with a one-code bias. The emulator establishes arithmetic execution only.
+
+The [calibration study](docs/rev-c/ZERO.md) reproduced 98.224 mA of unwanted current after a false zero. In 42 passive decay cases the settling time depended on winding, circuit state and motion. Physical qualification remains open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

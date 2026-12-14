@@ -46,6 +46,10 @@ The [dual-drive timing study](../docs/rev-c/COMPUTE.md) fixes two overlong calcu
 
 Use the [power comparison](../docs/rev-c/METER.md) when placing sensors. Keep H_cancel and H_small. A single upstream meter cannot replace independent current verification. The capacitor terms are hypothetical and require physical timing tests.
 
+Keep the [Arm comparison](../docs/rev-c/PROCESSOR.md) separate from the FPGA. Seven groups per 50 µs with a 10 µs shift leave 2,228 CPU clocks after modeled conversion. Verify transfer, sensor input, pin assignment and real workload. Preserve H_common and P_freeze as missed faults. Compare against the two-axis candidate at matched speed and acceleration.
+
+Recheck [zero current](../docs/rev-c/ZERO.md) before any proposed learning or restart. The fixture's permission flags have no hardware evidence. Test thermal drift and mechanical creep separately. A balanced hidden preload passed all five channels.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
