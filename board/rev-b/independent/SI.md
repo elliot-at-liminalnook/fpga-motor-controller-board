@@ -42,6 +42,21 @@ A 1 ns assumed edge gave six digital and five analog flags. The figures sum all 
 
 The digital scan covered 20 victims including two differential pairs. The analog scan reported 31 victim rows. All 163 and 141 requested coupling sections were present or solved within the time budget. The upstream model uses formulas for some secondary contributions. A low score on this scan does not resolve capacitive pickup from power planes, common return noise, cable coupling or magnetic pickup from switching loops.
 
+## Four other digital traces cross gaps in the ground plane
+
+The [ground check](../clock_audit.py) sampled the trace center and both edges at intervals up to 0.05 mm. It excluded the region within 0.65 mm around each trace's own via. The twelve phase current clock and data lines and `SAMPLE_CLK` had ground under all three points at 40,824 stations. The check requires this coverage on those thirteen signals. Four other signals have local gaps.
+
+| Signal | Total length with ground missing under center | Total length with ground missing at any of the three points |
+|---|---:|---:|
+| SCAN_CLK | 0.6670 mm | 4.7586 mm |
+| MON_CLK | 0 | 0.4500 mm |
+| A_SSI | 0 | 1.2886 mm |
+| B_SSI | 0.7307 mm | 0.8283 mm |
+
+The two length columns overlap. A missing reference can force return current to take a longer path. The scan clock and the encoder clock for motor B merit a return-path review. These lengths alone cannot predict timing or data errors. Keep the independent coupling disagreement open.
+
+From `board/rev-b`, run `python3 -B clock_audit.py physical --step .05` in the [geometry environment](../geometry_env.sh). The December 14 run produced `out/physical/clock-inspection.csv` with SHA-256 `daf9b5823420502ceb6f355b9963e141c9d25c2487fcd980db84d6161ed34f93`. Coordinates are in `clock-gaps.csv` beside it.
+
 ## Reproduce
 
 Run `board/rev-b/independent/run.sh si` and `python3 -B board/rev-b/independent/tests_si.py`. The report gives field coverage, omitted victims, direction, exceptions by distance, row method, broadside flags and input hashes. `disagreement` retains local and coupling findings even when the mean agrees. Unsupported sections stay out of a field pass. The [scripted controls](line_inputs.py) use the board's stack and a separate pinless test geometry.
