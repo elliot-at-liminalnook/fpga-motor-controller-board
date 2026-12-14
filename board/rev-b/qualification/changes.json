@@ -1,0 +1,687 @@
+{
+ "16266": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/365/FPCN16266.pdf",
+  "date": "2009-06-08",
+  "pages": "1",
+  "orders": {
+   "BZX84C12LT1G": 10
+  },
+  "topic": "Assembly",
+  "fact": "The manufacturer replaced gold with copper bond wire. Confirm repetitive pulse capability separately.",
+  "maker": "onsemi",
+  "path": "docs/datasheets/revb/changes/FPCN16266.pdf",
+  "sha256": "2076696f81cbb57d39237ce84e4e2a417c9f938735b6836f0b1214b4a7ed2da3",
+  "provenance": "onsemi via DigiKey"
+ },
+ "20161102000": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2539/PCN20161102000.pdf",
+  "date": "2016-11-28",
+  "pages": "1",
+  "orders": {
+   "SN74LVC1G123DCTR": 2
+  },
+  "topic": "Assembly",
+  "fact": "TI added HANA Thailand as an assembly and test site. Check the lot and body marking for both watchdogs.",
+  "path": "docs/datasheets/revb/changes/PCN20161102000.pdf",
+  "sha256": "09fb1ad9f686bf0b75f7f0bd8ad6ff357a8f271542363817e7685dd69e92e109",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20170801002": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2085/PCN20170801002.pdf",
+  "date": "2017-08-07",
+  "pages": "1",
+  "orders": {
+   "AMC1306M05DWVR": 2
+  },
+  "topic": "Data sheet",
+  "fact": "SBAS734A released the M05 part for production. Use SBAS734D for the 50 mV input variant and its offset limits.",
+  "path": "docs/datasheets/revb/changes/PCN20170801002.pdf",
+  "sha256": "f423173355d0e5f6aef831eaf21a9a8b136626b85eabad35127841e8cae54756",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20191003000": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/331/PCN20191003000.pdf",
+  "date": "2019-10-08",
+  "pages": "1",
+  "orders": {
+   "TLV9064IPWR": 1
+  },
+  "topic": "Data sheet",
+  "fact": "SBOS839J clarified grounding on packages with a thermal pad. The 14-pin PW body here has no center contact.",
+  "path": "docs/datasheets/revb/changes/PCN20191003000.pdf",
+  "sha256": "21f40c846f8245993fec446136eb8acd8ab3a5fe522f610cc0f13a195eb12b74",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20200728001.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/499/PCN20200728001.1.pdf",
+  "date": "2020-07-30",
+  "pages": "1",
+  "orders": {
+   "ADS7038IRTER": 2
+  },
+  "topic": "Die",
+  "fact": "TI changed the silicon from B to C to improve root mean square accuracy. Check the lot before using that function. This board needs channel samples.",
+  "path": "docs/datasheets/revb/changes/PCN20200728001.1.pdf",
+  "sha256": "73822699959f1c987e5f643de432fcd689072f497b0ea6e08164151a8fd4de00",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20201217000.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5339/PCN20201217000.1.pdf",
+  "date": "2020-12-18",
+  "pages": "1",
+  "orders": {
+   "LM2903BIDR": 1
+  },
+  "topic": "Assembly",
+  "fact": "TI added Malaysia as an assembly and test site. TI reports the same package construction.",
+  "path": "docs/datasheets/revb/changes/PCN20201217000.1.pdf",
+  "sha256": "60fa2bb00c88992f6114807bc50bf47ba8f3cd581dcc03e6fc680e96eed313ef",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20210112002": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5341/PCNPCN20210112002.pdf",
+  "date": "2021-02-10",
+  "pages": "1",
+  "orders": {
+   "AM26LV32EIPWR": 1
+  },
+  "topic": "Data sheet",
+  "fact": "SLLS849D removed the defined receiver state for shorted or terminated inputs. With the fitted 120 Ω resistor a disconnected cable can give an ambiguous position. Verify continuity independently.",
+  "path": "docs/datasheets/revb/changes/PCNPCN20210112002.pdf",
+  "sha256": "2e01aacc000ed8f6d1cd7602e784369a12ee94c9148456a744c1c757767ec516",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20210611001": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5339/PCN20210611001.pdf",
+  "date": "2021-06-18",
+  "pages": "1",
+  "orders": {
+   "REF3425IDBVR": 1
+  },
+  "topic": "Data sheet",
+  "fact": "SBAS804F corrected DBV thermal figures and added second-cycle thermal hysteresis data. Use the G revision and check drift over temperature.",
+  "path": "docs/datasheets/revb/changes/PCN20210611001.pdf",
+  "sha256": "50060b6244d62d48693f0957b360550576d6a57816e5989090c72f71ae2a86f2",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20211123002.0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4912/PCN20211123002.pdf",
+  "date": "2022-02-22",
+  "pages": "56",
+  "orders": {
+   "SN74HCS165PWR": 6,
+   "SN74HCS74PWR": 13,
+   "SN74HCS27PWR": 14,
+   "SN74HCS21PWR": 15,
+   "INA240A1PWR": 19,
+   "SN74HCS11PWR": 30,
+   "SN74LVC244APWR": 39,
+   "SN74HCS32PWR": 48
+  },
+  "topic": "Marking",
+  "fact": "TI replaced its logo with letters and removed the environmental code where present. Use the functional code and orientation feature during inspection.",
+  "path": "docs/datasheets/revb/changes/PCN20211123002.pdf",
+  "sha256": "a1f6649f3f25054e38d169449c6dadb557f94b6e4c223bfb4a0ebdc200dea939",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20221219002.1B": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4886/PCN20221219002.1B.pdf",
+  "date": "2023-04-05",
+  "pages": "1",
+  "orders": {
+   "TPD4E05U06DQAR": 2
+  },
+  "topic": "Assembly",
+  "fact": "TI added Chengdu as an assembly option. The retraction names TPD4E02B04DQAR. Check which ground-pad construction arrives for the E05.",
+  "path": "docs/datasheets/revb/changes/PCN20221219002.1B.pdf",
+  "sha256": "109a953d9a224933bca4094b238e8ebed8e6089c6cfcc1172afe29c67c9ad91e",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20230313001.0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4905/PCN20230313001.0.pdf",
+  "date": "2023-03-20",
+  "pages": "1",
+  "orders": {
+   "TPS3808G33DBVR": 1
+  },
+  "topic": "Data sheet",
+  "fact": "SBVS050M changed threshold notes and thermal information. Check both delay settings against SBVS050N.",
+  "path": "docs/datasheets/revb/changes/PCN20230313001.0.pdf",
+  "sha256": "66df251dbc84c305fcd51b1bc4aa724a0c4705ce69c1a765659ec8b7c50f9e89",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20230327005.1A": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5546/PCN20230327005.1A.pdf",
+  "date": "2023-08-23",
+  "pages": "1",
+  "orders": {
+   "TPS3700DDCR": 2
+  },
+  "topic": "Assembly",
+  "fact": "Group 1 allows multiple assembly sites and either NiPdAu or matte tin. The group 2 retractions exclude this row.",
+  "path": "docs/datasheets/revb/changes/PCN20230327005.1A.pdf",
+  "sha256": "fff49701c0bea73aa13a634958405b6bd9fdf565b2acc7b58ad02d9703cf9355",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20230328009.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4913/PCN20230328009.1.pdf",
+  "date": "2023-03-29",
+  "pages": "1",
+  "orders": {
+   "SN74LVC1G123DCTR": 2
+  },
+  "topic": "Assembly",
+  "fact": "TI added HFTFAT for assembly and test. The construction table includes both gold and copper bond wires.",
+  "path": "docs/datasheets/revb/changes/PCN20230328009.1.pdf",
+  "sha256": "d915061d00940a3ab58cd26f2bcfffda9f5297b83a7ddc37a3344f41064765b7",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20230517004.3": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5377/PCN20230517004.3.pdf",
+  "date": "2023-05-23",
+  "pages": "1",
+  "orders": {
+   "AM26LV32EIPWR": 1
+  },
+  "topic": "Replacement",
+  "fact": "TI lists the board order as the replacement for the discontinued AM26LV32EIPWR-P. Keep the exact suffix on the bill of materials.",
+  "path": "docs/datasheets/revb/changes/PCN20230517004.3.pdf",
+  "sha256": "52d05f25164046e2f02c60e554260c490302926cbb9ff078671d05da276b2ad7",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20230518001.0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5352/PCN20230518001.0.pdf",
+  "date": "2023-05-18",
+  "pages": "1",
+  "orders": {
+   "UCC21750DWR": 2
+  },
+  "topic": "Marking",
+  "fact": "TI replaced the pin 1 stripe with a dot and the logo with letters. Check the top view and the package mark on all 12 isolated drivers.",
+  "path": "docs/datasheets/revb/changes/PCN20230518001.0.pdf",
+  "sha256": "b7cc36ee9cfc014a21116217882be1cb30ff4a0dd06a5af334c8a80feeb69b15",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20230814006.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5543/PCN20230814006.1.pdf",
+  "date": "2023-08-14",
+  "pages": "1, 2",
+  "orders": {
+   "AM26LV32EIPWR": 3
+  },
+  "topic": "Die",
+  "fact": "TI added RFAB, changed the die and updated SLLS849D to E. Table 8-1 in E still leaves the center band undefined.",
+  "path": "docs/datasheets/revb/changes/PCN20230814006.1.pdf",
+  "sha256": "e5851d958d6a329fd700fdc74828a3ac788dfc57e07c222d7354f7f0a7ec9787",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20231127004.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5731/PCN20231127004.1.pdf",
+  "date": "2023-11-27",
+  "pages": "1",
+  "orders": {
+   "ISO1042DWR": 1,
+   "UCC21750DWR": 1
+  },
+  "topic": "Assembly",
+  "fact": "TI qualified an additional copper bond wire option. Retain the specified isolation and timing limits. Trace both lots.",
+  "path": "docs/datasheets/revb/changes/PCN20231127004.1.pdf",
+  "sha256": "afa59a73ba691324bc227c54a6860e2653f9343f9496c38b0d786cab88dc25c9",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20231213001.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5781/PCN20231213001.1.pdf",
+  "date": "2023-12-21",
+  "pages": "1, 2",
+  "orders": {
+   "LM5013DDAR": 2
+  },
+  "topic": "Assembly",
+  "fact": "Five assembly sources and two lead finishes appear under the same order. Obtain an underside drawing for the actual site before selecting stencil volume.",
+  "path": "docs/datasheets/revb/changes/PCN20231213001.1.pdf",
+  "sha256": "e6fe5159ccf21655a954a93049fd488cf296e3fd609abd3de81d2d31122d0eb1",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20240203000.0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5858/PCN_20240203000.0.pdf",
+  "date": "2024-02-05",
+  "pages": "1",
+  "orders": {
+   "ESD2CAN24DBZRQ1": 6,
+   "REF3425IDBVR": 40,
+   "TLV76050DBZR": 67,
+   "TPD2E007DCKR": 74,
+   "TPD4E1U06DBVR": 74,
+   "TPS2553DBVR": 76,
+   "TPS3700DDCR": 77,
+   "TPS3808G33DBVR": 79,
+   "TPS62933DRLR": 85
+  },
+  "topic": "Marking",
+  "fact": "A stripe or dot can identify pin 1 on this order. Inspect against the top view. Retain both marking examples in the inspection program.",
+  "path": "docs/datasheets/revb/changes/PCN_20240203000.0.pdf",
+  "sha256": "8e8615150fd7151c10e99ab3fb2d51d4c1d79d8240f449c182128908abf7fcdb",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20240301002.3A": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6065/PDN20240301002.3A.pdf",
+  "date": "2024-03-04",
+  "pages": "2, 3",
+  "orders": {
+   "UCC21750DWR": 3
+  },
+  "topic": "Replacement",
+  "fact": "TI lists the board order as the replacement for UCC21750DW. The reel suffix R distinguishes this order from the discontinued tube.",
+  "path": "docs/datasheets/revb/changes/PDN20240301002.3A.pdf",
+  "sha256": "a6ec12fcfc9ea6979b51a55bf5b40002ab9910581bc90cd81a7f1f718f43649f",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20240409000.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6153/PCN20240409000.1.pdf",
+  "date": "2024-04-10",
+  "pages": "1, 2",
+  "orders": {
+   "LM5164DDAR": 2
+  },
+  "topic": "Underside",
+  "fact": "TI links the smaller thermal pad to ASESH (ASH) and the larger one to FMX (MEX). Read the assembly-site code and verify pad dimensions before selecting the stencil.",
+  "path": "docs/datasheets/revb/changes/PCN20240409000.1.pdf",
+  "sha256": "53dcc731c8b751863cfa50b7dd06350525ac3c467acdc23c5828aa7668958516",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20240429005.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6166/PCN20240429005.1.pdf",
+  "date": "2024-04-30",
+  "pages": "1, 3",
+  "orders": {
+   "AM26LV31EIPWR": 5
+  },
+  "topic": "Die",
+  "fact": "TI added RFAB and changed the die and SLLS848B to C. Use version C for encoder clock drive and delay.",
+  "path": "docs/datasheets/revb/changes/PCN20240429005.1.pdf",
+  "sha256": "df7f2fae221fe9a11ebbce4fdf3758d0805769eb24c477126e1f2130d1e1cc4d",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20240610001.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6257/296_PCN20240610000.1.pdf",
+  "date": "2024-06-11",
+  "pages": "1, 2",
+  "orders": {
+   "AMC1306M05DWVR": 2
+  },
+  "topic": "Assembly",
+  "fact": "Group 2 adds MLA, copper wires and revised markings. Check the TI letters and orientation on the exact reel.",
+  "path": "docs/datasheets/revb/changes/296_PCN20240610000.1.pdf",
+  "sha256": "93cc0380185c9503ad88f24ffcddfa4d8228a70c9c6e8a7d66974bd1af8ae30c",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20240729000.0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6349/PCN20240729000.0.pdf",
+  "date": "2024-07-31",
+  "pages": "1",
+  "orders": {
+   "TLV9064IPWR": 1
+  },
+  "topic": "Data sheet",
+  "fact": "The package addition in SBOS839K concerns TLV9062S. Continue using the 14-pin PW drawing for this quad.",
+  "path": "docs/datasheets/revb/changes/PCN20240729000.0.pdf",
+  "sha256": "97d829ce46b61bc8e649b3f91c15bc076ae25e10ab36dc32627eeff17c3208c2",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20241021001.0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6448/PCN20241021001.0.pdf",
+  "date": "2024-10-23",
+  "pages": "1",
+  "orders": {
+   "ADS7038IRTER": 1
+  },
+  "topic": "Data sheet",
+  "fact": "SBAS979C adds the faster H variant and updates the serial timing diagram. Use the standard speed rating for this order.",
+  "path": "docs/datasheets/revb/changes/PCN20241021001.0.pdf",
+  "sha256": "64920fd6fa1b2357fd63b8a38f5575c725d01b87b765a6d19b2163edec02fdae",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20250124000.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6535/PCN20250124000.1.pdf",
+  "date": "2025-01-24",
+  "pages": "1",
+  "orders": {
+   "SN74HCS11PWR": 3,
+   "SN74HCS14PWR": 3,
+   "SN74HCS165PWR": 3,
+   "SN74HCS21PWR": 3,
+   "SN74HCS27PWR": 3,
+   "SN74HCS32PWR": 3,
+   "SN74HCS74PWR": 3
+  },
+  "topic": "Assembly",
+  "fact": "TI qualified more PW assembly sites. The site table includes NiPdAu and matte tin lead finishes. Check lot and solder process.",
+  "path": "docs/datasheets/revb/changes/PCN20250124000.1.pdf",
+  "sha256": "9fb5feecb4688076686fce4eadf1da22b8da901fc89d1a09575a24bf021e96ee",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20250203002.0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/1160/PCN20250203002.0.pdf",
+  "date": "2025-02-14",
+  "pages": "2",
+  "orders": {
+   "AMC23C12DWVR": 4
+  },
+  "topic": "Data sheet",
+  "fact": "SBASAB2B corrects the headline reference current tolerance to ±1% and revises delay versus overdrive plots. The trip calculation uses 99–101 µA. A typical plot cannot bound shutdown latency.",
+  "path": "docs/datasheets/revb/changes/PCN20250203002.0.pdf",
+  "sha256": "4bef7395db9c73b7f034d9604692a14a9551d85fa0aecd71e580d466c01d33aa",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20250225005.0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6631/PCN20250225005.0.pdf",
+  "date": "2025-03-05",
+  "pages": "1",
+  "orders": {
+   "DP83825IRMQR": 1
+  },
+  "topic": "Data sheet",
+  "fact": "SNLS638B calls for the digital supply to start before or together with the analog supply. Check reset release after the oscillator stabilizes.",
+  "path": "docs/datasheets/revb/changes/PCN20250225005.0.pdf",
+  "sha256": "8fac0956c922a9cf18d63be850df5c7f03fc8a29ae4208d79d7db2e4cad0bdbe",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20250225006.0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6630/PCN20250225006.0.pdf",
+  "date": "2025-03-05",
+  "pages": "1",
+  "orders": {
+   "LM2903BIDR": 1
+  },
+  "topic": "Data sheet",
+  "fact": "SLCS005AG removed legacy graphs and updated the internal schematic. Use the B grade curves and limits.",
+  "path": "docs/datasheets/revb/changes/PCN20250225006.0.pdf",
+  "sha256": "4be586db173444a320ecda7df050dac3acf7457b69fcc404202cfc39d016222d",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20250505000.0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6822/PCN20250505000.0.pdf",
+  "date": "2025-05-05",
+  "pages": "1",
+  "orders": {
+   "DP83825IRMQR": 1
+  },
+  "topic": "Data sheet",
+  "fact": "A second notice covers the same A to B transition. Check the register access sequence and startup constraints in SNLS638C.",
+  "path": "docs/datasheets/revb/changes/PCN20250505000.0.pdf",
+  "sha256": "a9318144e964573154ce80ee7d718c7141395b1fa6901392928c1c8beed84a0a",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20250722000.0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7161/PCN20250722000.0.pdf",
+  "date": "2025-07-23",
+  "pages": "1",
+  "orders": {
+   "LM2901BIPWR": 2
+  },
+  "topic": "Data sheet",
+  "fact": "SLCS006Z corrects revision history and a duplicate graph. Keep the updated thermal information and verify rejection of short sensor disturbances separately.",
+  "path": "docs/datasheets/revb/changes/PCN20250722000.0.pdf",
+  "sha256": "d60e38fdfe38d48713a56b4c3a2ea6612dc115328590d38d9db18fba0b129919",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20251009001.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8891/PCN20251009001.1.pdf",
+  "date": "2026-01-15",
+  "pages": "1, 2",
+  "orders": {
+   "LM2903BIDR": 2
+  },
+  "topic": "Die",
+  "fact": "TI added RFAB and changed die thickness and the data sheet to SLCS005AH. Check delay and offsets on the actual lot.",
+  "path": "docs/datasheets/revb/changes/PCN20251009001.1.pdf",
+  "sha256": "61e87d257600267ab7c6a40f21e95af9b1f4b0f7b8c2b944ef49c481cc4ea609",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20251014000.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8266/PCN20251014000.1.pdf",
+  "date": "2025-10-14",
+  "pages": "13",
+  "orders": {
+   "TPD4E05U06DQAR": 3,
+   "ADS7038IRTER": 8
+  },
+  "topic": "Finish",
+  "fact": "TI qualified matte tin as an alternative to NiPdAu. Check wetting and paste transfer on both leadless footprints.",
+  "path": "docs/datasheets/revb/changes/PCN20251014000.1.pdf",
+  "sha256": "e850aa3bc4019c1ad7d10d7ba0abdbcfac4f3072131002631edf648461306cf6",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20251016000.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7728/PCN20251016000.1.pdf",
+  "date": "2025-10-16",
+  "pages": "1",
+  "orders": {
+   "TLV9064IPWR": 2,
+   "SN74HCS08PWR": 4
+  },
+  "topic": "Assembly",
+  "fact": "TI added Melaka and Chengdu with matte tin finish. Trace the package lot before assembly.",
+  "path": "docs/datasheets/revb/changes/PCN20251016000.1.pdf",
+  "sha256": "5d1b2ba8de02665601a3eba6e787178cecb45caa40f014fbf231713c7e7421bd",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20251017000.1A": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8882/PCN20251017000.1A.pdf",
+  "date": "2026-01-08",
+  "pages": "1",
+  "orders": {
+   "SN74LVC244APWR": 2
+  },
+  "topic": "Die",
+  "fact": "TI added RFAB and changed the die and bond wire. Revision A corrects the die revision. Check the selected source against the timing model.",
+  "path": "docs/datasheets/revb/changes/PCN20251017000.1A.pdf",
+  "sha256": "01670276aacbd68e691a23a457ba8e854a101ef90e1e5205eab4cf9665347810",
+  "maker": "Texas Instruments",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20181004002.1": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/884/PCN20181004002.1.pdf",
+  "date": "2018-10-11",
+  "pages": "1",
+  "orders": {
+   "LM4050AEM3-2.5/NOPB": 2
+  },
+  "topic": "Wafer",
+  "fact": "TI transferred this reference from GFAB to SFAB. Check full accuracy over the actual temperature range.",
+  "maker": "Texas Instruments",
+  "path": "docs/datasheets/revb/changes/PCN20181004002.1.pdf",
+  "sha256": "ce99cd9bc0e266129b1410a3424ba0bb7616c7a2c59cf12abea5aa32e32e4a9b",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "20181205001.0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/714/PCN20181205001.pdf",
+  "date": "2019-01-07",
+  "pages": "21",
+  "orders": {
+   "LM4050AEM3-2.5/NOPB": 6,
+   "TLV76050DBZR": 16
+  },
+  "topic": "Marking",
+  "fact": "TI added a pin 1 dot. Check the terminal drawing as well as the mark, especially on earlier stock.",
+  "maker": "Texas Instruments",
+  "path": "docs/datasheets/revb/changes/PCN20181205001.pdf",
+  "sha256": "f058432712e5e0b6edd1cd463ab9918861312d4427cb90da658100a44b3955f5",
+  "provenance": "Texas Instruments via DigiKey"
+ },
+ "PCN-DD-030-2024-REV-0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6387/PCN-DD-030-2024-REV-0.pdf",
+  "date": "2024-10-01",
+  "pages": "1, 8",
+  "orders": {
+   "V10P10-M3/86A": 8
+  },
+  "topic": "Wafer",
+  "fact": "Group 4 adds an 8-inch wafer option with new top metal. Verify transient and thermal performance on the diode actually supplied.",
+  "maker": "Vishay",
+  "path": "docs/datasheets/revb/changes/PCN-DD-030-2024-REV-0.pdf",
+  "sha256": "c2f1b5d72b56e72605ff0233a9d4f24f0bba5721b7395e8828e577ba996d144c",
+  "provenance": "Vishay via DigiKey"
+ },
+ "PCN-DD-002-2025-REV-0": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6795/PCN-DD-002-2025-REV-0.pdf",
+  "date": "2025-04-22",
+  "pages": "1, 7",
+  "orders": {
+   "BAV21WS-E3-08": 7
+  },
+  "topic": "Assembly",
+  "fact": "The row for this diode specifies a switch to AuPdCu bond wire under the same code. Verify detector pulse performance on the actual lot.",
+  "maker": "Vishay",
+  "path": "docs/datasheets/revb/changes/PCN-DD-002-2025-REV-0.pdf",
+  "sha256": "07e42cb6cb3d0454898384c4660341a9ddd52741d26bdf627f56b1a62e828706",
+  "provenance": "Vishay via DigiKey"
+ },
+ "FPCN22769XB": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/451/FPCN22769XB.pdf",
+  "date": "2020-04-07",
+  "pages": "1",
+  "orders": {
+   "BZX84C12LT1G": 3
+  },
+  "topic": "Assembly",
+  "fact": "The Leshan site added E500 LL as a mold option. Retain the maximum SOT-23 outline for clearance.",
+  "maker": "onsemi",
+  "path": "docs/datasheets/revb/changes/FPCN22769XB.pdf",
+  "sha256": "8e42fe56d389140d3a70ab7ec80a47bfe9a91e931c5956eac1081e97f74c7f62",
+  "provenance": "onsemi via DigiKey"
+ },
+ "FPCN22006X": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2081/FPCN22006X.pdf",
+  "date": "2017-10-31",
+  "pages": "1",
+  "orders": {
+   "BZX84C12LT1G": 5
+  },
+  "topic": "Wafer",
+  "fact": "The supplier added Niigata as a wafer source. Confirm the Zener clamp curve for the actual lot.",
+  "maker": "onsemi",
+  "path": "docs/datasheets/revb/changes/FPCN22006X.pdf",
+  "sha256": "63f5dd7c7b9640dce6734f82fe5572678e0b2250550bf0d25669da5cdd60deb1",
+  "provenance": "onsemi via DigiKey"
+ },
+ "043/22": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/4050/043-22.pdf",
+  "date": "2022-07-13",
+  "pages": "2",
+  "orders": {
+   "2EDN8534FXTMA1": 7
+  },
+  "topic": "Tape",
+  "fact": "Infineon added CP38 cover tape as an alternative to CP33. Check feeder setup on the actual reel.",
+  "maker": "Infineon",
+  "path": "docs/datasheets/revb/changes/043-22.pdf",
+  "sha256": "d1dc3d1caba48df8c1fafa5cc75d1e3099de93b9c0505bfeb6265d995d0c4936",
+  "provenance": "Infineon via DigiKey"
+ },
+ "IC209914": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2758/IC209914_11-Dec-2020.pdf",
+  "date": "2020-12-11",
+  "pages": "1",
+  "orders": {
+   "SRP1265A-330M": 2,
+   "SRP4020TA-R47M": 3,
+   "SRP7028A-6R8M": 4
+  },
+  "topic": "Marking",
+  "fact": "Bourns changed the marking ink. The visible font and color stay the same. Verify inductance using the value code.",
+  "maker": "Bourns",
+  "path": "docs/datasheets/revb/changes/IC209914_11-Dec-2020.pdf",
+  "sha256": "752787b5082b73507eb860b3c829ca47381557a6a27f6bf62b4e13b0903531cd",
+  "provenance": "Bourns via DigiKey"
+ },
+ "N1732": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/329/N1732_Rev.pdf",
+  "date": "2019-08-29",
+  "pages": "1",
+  "orders": {
+   "CSS2H-2512R-L500F": 2
+  },
+  "topic": "Resistance trim",
+  "fact": "The current shunt can have a cut on one edge or both. The resistance rating is unchanged. Check heating and pickup on both shapes.",
+  "maker": "Bourns",
+  "path": "docs/datasheets/revb/changes/N1732_Rev.pdf",
+  "sha256": "44a322dda64c3111f77b968ee3a77720e7bec549ac9691f9eb8bc1740e4d9b6f",
+  "provenance": "Bourns via DigiKey"
+ },
+ "CENO-26IRKP103": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/7129/CENO-26IRKP103-Final.pdf",
+  "date": "2025-06-09",
+  "pages": "1",
+  "orders": {
+   "25LC256-I/SN": 4
+  },
+  "topic": "Assembly",
+  "fact": "Microchip qualified copper wire with palladium and gold coating and QMI519 die attach for this SOIC memory.",
+  "maker": "Microchip",
+  "path": "docs/datasheets/revb/changes/CENO-26IRKP103-Final.pdf",
+  "sha256": "3da724ddf3418ad3d69a14a97848a11e13b692feefe2b14841e236bff9321e34",
+  "provenance": "Microchip via DigiKey"
+ },
+ "JAON-27SYLL740": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/2107/JAON-27SYLL740-Final.pdf",
+  "date": "2017-01-12",
+  "pages": "1",
+  "orders": {
+   "25LC256-I/SN": 4
+  },
+  "topic": "Wafer",
+  "fact": "Microchip added a 35.8K process at FAB 5. Validate data retention through the expected write life and temperature.",
+  "maker": "Microchip",
+  "path": "docs/datasheets/revb/changes/JAON-27SYLL740-Final.pdf",
+  "sha256": "a2709a3c1600becec982b8b51937dcfe99575ff0246c19dbf830f0463a5042f0",
+  "provenance": "Microchip via DigiKey"
+ },
+ "SYST-14BXGY893": {
+  "url": "https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5339/SYST-14BXGY893.pdf",
+  "date": "2021-07-23",
+  "pages": "1",
+  "orders": {
+   "25LC256-I/SN": 3
+  },
+  "topic": "Data sheet",
+  "fact": "The update includes a revised SOIC package drawing. Check the SN outline and the eight actual leads against the current sheet.",
+  "maker": "Microchip",
+  "path": "docs/datasheets/revb/changes/SYST-14BXGY893.pdf",
+  "sha256": "12e94121203f3618c2b90ae2cf768ceda1da001b9f38a9c8926a0747a7b19232",
+  "provenance": "Microchip via DigiKey"
+ }
+}

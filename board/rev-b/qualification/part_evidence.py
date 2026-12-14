@@ -163,6 +163,15 @@ class Sources:
             self.texas(code)
         for code in self.other['devices']:
             self.remaining(code)
+        self.changes=read(HERE/'changes.json')
+        for name,item in self.changes.items():
+            for code,page in item['orders'].items():
+                need(code in self.parts and self.parts[code]['maker']==item['maker'],
+                     'Notice has wrong supplier or suffix '+name+' '+code)
+                rev=dict(item,revision=name+' dated '+item['date'])
+                self.add(code,'Change notice. '+item['topic'],rev,
+                         f"PDF p. {page} order row, pp. {item['pages']} change details")
+                self.items[-1]['observation']=item['fact']
         unique([r['source_id'] for r in self.items],'source identifier')
 
     def add(self,code,typ,r,where=''):

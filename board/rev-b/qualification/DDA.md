@@ -1,5 +1,11 @@
 # Confirm both regulator undersides before choosing a stencil
 
+**The actual U801 lot can resolve the two pad sizes.** [TI notice 20240409000.1](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/6153/PCN20240409000.1.pdf#page=1) maps the smaller pad to ASESH and the larger pad to FMX. Page 2 lists LM5164DDAR in group 1. Read the **assembly** origin on the package label. ASH means Shanghai and MEX means Aguascalientes. Verify the lot against the corresponding drawing. The chip fabrication site alone cannot identify the underside.
+
+On PCB `e6318867`, [the site calculation](notices.py) matches all eight independent minimum and maximum spans to the two drawings. With the smaller ASESH pad and 127 µm foil the ideal center volume is 1.16991 mm³ against 0.94488 mm³. With the larger FMX pad and 125 µm foil both volumes are 1.15148 mm³. Archive evidence appears in `regulator-sites.csv`. Actual paste transfer, package tilt and heat transfer remain open.
+
+[TI notice 20231213001.1](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/5781/PCN20231213001.1.pdf#page=1) covers LM5013DDAR at U701. Five assembly options appear in the construction table. It gives no equivalent pad dimensions by site. Keep U701 on hold independently.
+
 **U701 and U801 match the newer TI layout drawing. Keep both on assembly and thermal hold.** The older drawing in each data sheet shows a smaller metal pad beneath the chip. The same board opening would deposit 23.8% more center paste than that drawing's 127 µm example. This could lift the package or push solder outwards. Neither the order code nor nominal print volume establishes the actual joint.
 
 The [LM5013DDAR data sheet](https://www.ti.com/lit/ds/symlink/lm5013.pdf#page=32) gives the older construction on pages 32–34 and the newer one on pages 35–37. The [LM5164DDAR data sheet](https://www.ti.com/lit/ds/symlink/lm5164.pdf#page=28) gives them on pages 31–33 and 28–30 respectively. Both [order pages](https://www.ti.com/product/LM5013/part-details/LM5013DDAR) for [these regulators](https://www.ti.com/product/LM5164/part-details/LM5164DDAR) link to a [generic family view](https://www.ti.com/lit/ml/mpds092f/mpds092f.pdf). Confirm the underside drawing with TI for the actual assembly site and lot.

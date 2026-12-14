@@ -27,6 +27,12 @@ The layer order runs from F.Cu through In1.Cu, In2.Cu, In3.Cu and In4.Cu to B.Cu
 - Use `gate-inspection.csv` for the 36 turn-on, turn-off and gate-capacitor sites. An incorrect 3.3 nF gate capacitor or open turn-off path can damage a transistor. Check feeder identity, solder and value separately. Check all 16 transistor drain contacts, shunt sense connections, bulk capacitor polarity, diode markings, exposed pads and intentionally unused pins.
 - Maintain an insulated thermal path under both motor stages. The rear copper can carry battery voltage. Use the two contact envelopes in the mechanical drawing for clearance review only. Solder mask is insufficient as the sole insulator. Keep the chassis contact within 6 mm diameter at each of 16 mounting locations. Reserve H1 through H4 for nonconductive module registration. Check jack projection, mating cables, lead cutback and wire strain relief with the actual enclosure.
 
+## Check the assembly lot before choosing the stencil or inspection program
+
+- At U801, TI notice 20240409000.1 links assembly code ASH to a 1.65–2.40 × 2.65–3.10 mm thermal pad and MEX to a 2.11–2.71 × 2.80–3.40 mm pad. The opening matches the MEX example. At 127 µm foil the board gives 23.8% more center paste than the ASH example. Verify the underside on the lot. Keep the stencil on hold.
+- At U701, TI notice 20231213001.1 lists several assembly sites. Obtain the applicable underside drawing. The U801 site mapping applies only to LM5164DDAR.
+- Inspect top views for both stripe and dot pin 1 markings. TI notice 20240203000.0 covers ESD2CAN24DBZRQ1, REF3425IDBVR, TLV76050DBZR, TPD2E007DCKR, TPD4E1U06DBVR, TPS2553DBVR, TPS3700DDCR, TPS3808G33DBVR and TPS62933DRLR. TI also changed the UCC21750DWR pin 1 stripe to a dot in notice 20230518001.0. Verify orientation against the numbered contacts.
+
 ## Confirm the supply format before feeder setup
 
 - Confirm the reel count for CC1210KKX7R8BB226. The individual sheet gives 1,000 while the family footnote gives 500. Fit 38 per board.
