@@ -19,6 +19,10 @@
 
 An [extended power loss replay](docs/rev-c/CUT-SCAN.md) found another 67.48 mm of hand movement in the worst slow-brake example. Replaying all 14,952 starts through 300 ms mattered because some first peaks came before the end of the original window. Require motion and load evidence through settling. No brake design earned release.
 
+## Verification record
+
+The [command table](revc/evidence/study-replay.csv) records the revision and time of each of 268 reproduced outcomes. Fourteen logs cover the initial 210 commands, added comparisons and selected replays. The final unit suite ran 800 tests. The [handover](revc/HANDOVER.md) and [receipt procedure](revc/README.md#check-what-ran-on-december-15) identify the exact boundaries and remaining checks. Reproduced counterexamples remain engineering failures. No gate closed.
+
 ## Original scope and time record
 
 The owner set the 24-hour study from December 14, 2026 at 17:27 UTC through December 15 at 17:27 UTC. The final 70 minutes covered independent readback, regression checks, the decision and handover. The runtime window covered the study. The following entries preserve the plan and the choices made along the way. They do not extend the time budget or authorize a board.

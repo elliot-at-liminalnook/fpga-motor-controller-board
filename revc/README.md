@@ -2,6 +2,18 @@
 
 **This is a local simulation and architecture study.** Use the [study plan](../REV-C-PLAN.md), [requirements](../REQUIREMENTS.md) and [test contract](../docs/rev-c/TRIALS.md). The [held dual controller](../board/rev-b/HANDOVER.md) supplies one test article. No new PCB, purchase or hardware operation is authorized. All power limits remain open.
 
+## Check what ran on December 15
+
+**All 268 listed commands reproduced their recorded outcomes across 14 serial logs.** The final unit suite ran 800 tests without skips. A reproduced outcome can include a missed fault, an unsuccessful solver case or a performance target the design missed. Use the [requirement matrix](../docs/rev-c/COVERAGE.md) to judge engineering readiness.
+
+[Result by command and revision](evidence/study-replay.csv) · [Recorded output](evidence/study-output.txt) · [File hashes and history](evidence/study-replay.json) · [Receipt checker](receipt.py)
+
+1. Run `python3 -B -m revc.receipt` in the checkout to check the 1,647 tracked study files against the fingerprints, parse the transcript and compare it with the command table. The set covers the tracked files in `revc` and `docs/rev-c` except these entry notes, the handover and the three receipt files. The record stores separate hashes for the transcript and table.
+2. Run `python3 -B -m revc.receipt --history` with the Git history present. This additionally checks the logged revisions, frozen design tree at `85b6ae5`, append-only list of commands and the replays required after reviewer changes. Neither check needs the local scratch logs. The transcript removes workstation paths and trailing spaces. It retains the original log names and hashes.
+3. To repeat the engineering work, use the serial suite below. It requires the original inputs. A transcript verifies consistency with retained evidence. It cannot attest to the physical models, detect all newly introduced dependencies or substitute for fresh execution.
+
+The first log at `a8ad32a` covered 210 commands. The later logs added comparisons, repeated key mechanical and cost runs and retested the reports. The 300 ms power cuts ran at `a50eeec`. The final 12 commands at `b489837` included the unit tests, original logic trace readback, three offline browser reviews, requirement mapping and independent score checks. Recorded command time totals 4 hours 55 minutes including repeats. This was an incremental replay across commits.
+
 ## Choose the evidence you need
 
 Open the [decision](../docs/rev-c/index.html), [moving arm and costs](../docs/rev-c/decision.html) or [programmable logic and power traces](../docs/rev-c/review.html) locally. The [handover](HANDOVER.md) identifies the first three comparisons to preserve. The [test boundaries](../docs/rev-c/BOUNDARIES.md) distinguish executed logic, emulated processor code and physical models.

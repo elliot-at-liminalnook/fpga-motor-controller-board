@@ -12,11 +12,15 @@
 - **Cost.** A [24-motor electrical installation](docs/rev-c/INSTALLED-CHOICE.md) costs an estimated $9,913 with individual processors, $10,879 with paired programmable logic and $11,591 with purchased drives and assumed adapters. A purchased option can win at low production volume. None has proven independent shutdown.
 - **Limits.** No candidate qualifies for the 30 A continuous or 60 A peak heavy-drive goals. The [support timing scan](docs/rev-c/CUT-SCAN.md) found 33.53 mm of hand travel with fast engagement and 228.67 mm within 300 ms with slow engagement. The first 120 ms missed 67.48 mm of the latter movement. The [matrix](docs/rev-c/COVERAGE.md) records 12 requirements with counterexamples, eight with partial evidence and one deferred. All ten release gates remain open.
 
+## The regression record includes the failures
+
+The [incremental replay](revc/evidence/study-replay.csv) covers all 268 listed commands across 14 recorded logs. The final checks at `b489837` included 800 unit tests without skips. The [transcript](revc/evidence/study-output.txt) retains known failures. Check the [receipt](revc/README.md#check-what-ran-on-december-15) against 1,647 tracked files. The [browser review](docs/rev-c/REVIEW.md) covers both digital motion and the later emulated arm as separate experiments.
+
 ## Earlier boards stay frozen
 
 **Revision B closed early on engineering hold at the owner's request.** The [Revision B handover](board/rev-b/HANDOVER.md) identifies the preserved manufacturing ZIP, outer review, component report, exact hashes and unfinished verification. No replacement package was generated after the last retests. Do not fabricate or operate this board.
 
-The [Revision C window](REV-C-PLAN.md) runs from December 14 at 17:27 UTC to December 15 at 17:27 UTC. The tracked hardware and earlier software match the B closeout at `85b6ae5`. All 258 listed files in the local closeout directory matched their stored SHA-256 fingerprints on December 15. This confirms preservation only.
+The [Revision C window](REV-C-PLAN.md) spans December 14 at 17:27 UTC to December 15 at 17:27 UTC. The tracked hardware and earlier software match the B closeout at `85b6ae5`. All 258 listed files in the local closeout directory matched their stored SHA-256 fingerprints on December 15. This confirms preservation only.
 
 ## Revision C experiment log in chronological order
 

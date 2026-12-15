@@ -4,6 +4,8 @@
 
 **Use matching force tests.** The [shortlist readback](docs/rev-c/SHORTLIST.md) checks 217,600 frames from the two control paths. Evaluate the torque at the load against the reference and keep missed faults separate from normal tracking. Check the [decision views](docs/rev-c/REVIEW.md) after changing any motion, power, price or command record.
 
+**Verify the [recorded C results](revc/evidence/study-replay.csv).** Run `python3 -B -m revc.receipt --history` with the study history available. The [receipt](revc/README.md#check-what-ran-on-december-15) checks the source and evidence tree plus the incremental transcript. Run the serial suite for fresh simulation evidence. Preserve tests with deliberate faults and unresolved results.
+
 **Keep a local correction distinct from a queued target.** Run `python3 -B -m revc.link_latency` and `python3 -B -m revc.command_fit` for the [scheduled response](docs/rev-c/REACTION.md) and [format conflict](docs/rev-c/COMMAND-FIT.md). Require a real retreat, a false command and a frozen sensor in the same integrated test before granting fast response or independent permission credit.
 
 **Preserve the loaded arm and placement comparisons.** Check frame-start enable, the next stop decision, force peaks and saved pose separately. Recalculate energy, travel and price from the stored data with `python3 -B -m revc.reconcile`. Verify the [arm viewer](docs/rev-c/decision.html) with `revc.studio` and `revc.studio_probe`, then the [reader](docs/rev-c/index.html) with `revc.book` and `revc.book_probe`. Run each as a Python module. Missing browser or trace inputs leave those checks incomplete.

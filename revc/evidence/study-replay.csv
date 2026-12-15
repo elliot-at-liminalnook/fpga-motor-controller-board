@@ -1,0 +1,269 @@
+index,command,log,revision,start_utc,elapsed_s,outcome
+1,unittest discover -s revc/test,finalC.log,b489837e3fb5fb86e076195fbbf9f3026ccf5903,2026-12-15T17:24:00+00:00,20.34,reproduced
+2,revc.commercial,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:13:47+00:00,0.08,reproduced
+3,revc.actuator,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:13:48+00:00,0.2,reproduced
+4,revc.catalog_motor,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:13:48+00:00,0.06,reproduced
+5,revc.junction,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:13:48+00:00,6.08,reproduced
+6,revc.stage,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:13:54+00:00,0.58,reproduced
+7,revc.ring,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:13:54+00:00,32.96,reproduced
+8,revc.edge_reference,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:14:27+00:00,0.24,reproduced
+9,revc.transistor --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:14:28+00:00,2.71,reproduced
+10,revc.edge_fit --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:14:30+00:00,56.01,reproduced
+11,revc.ripple_plot --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:15:26+00:00,1.54,reproduced
+12,revc.probe_response --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:15:28+00:00,11.65,reproduced
+13,revc.driver_curve --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:15:40+00:00,1.51,reproduced
+14,revc.reference_driver --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:15:41+00:00,45.16,reproduced
+15,revc.gate_grid --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:16:26+00:00,155.37,reproduced
+16,revc.gate_choices --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:19:02+00:00,639.56,reproduced
+17,revc.gate_result,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:29:41+00:00,0.27,reproduced
+18,revc.refresh --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:29:41+00:00,4.83,reproduced
+19,revc.edge_map --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:29:46+00:00,511.2,reproduced
+20,revc.edge_probe --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:38:17+00:00,26.34,reproduced
+21,revc.edge_check --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:38:44+00:00,842.41,reproduced
+22,revc.edge_start --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:52:46+00:00,9.19,reproduced
+23,revc.edge_settle --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:52:55+00:00,155.26,reproduced
+24,revc.edge_final,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:55:31+00:00,0.28,reproduced
+25,revc.edge_boundary --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:55:31+00:00,44.56,reproduced
+26,revc.heat_map,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:56:16+00:00,1.27,reproduced
+27,revc.edge_trade --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T10:56:17+00:00,599.29,reproduced
+28,revc.trade_restore --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:06:16+00:00,2.96,reproduced
+29,revc.rail_form --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:06:19+00:00,36.65,reproduced
+30,revc.edge_trade_check --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:06:56+00:00,982.32,reproduced
+31,revc.trade_retry --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:23:18+00:00,6.0,reproduced
+32,revc.trade_result,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:23:24+00:00,0.54,reproduced
+33,revc.trade_mix,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:23:25+00:00,0.89,reproduced
+34,revc.harness,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:23:25+00:00,0.82,reproduced
+35,revc.dispatch,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:23:26+00:00,3.12,reproduced
+36,revc.grants,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:23:29+00:00,0.41,reproduced
+37,revc.support,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:23:30+00:00,0.19,reproduced
+38,revc.fall,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:23:30+00:00,1.22,reproduced
+39,revc.island,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:23:31+00:00,0.12,reproduced
+40,revc.coast,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:23:31+00:00,0.86,reproduced
+41,revc.coast_spice,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:23:32+00:00,25.71,reproduced
+42,revc.native supply,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:23:58+00:00,0.25,reproduced
+43,revc.reject,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:23:58+00:00,23.32,reproduced
+44,revc.stall,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:24:21+00:00,70.2,reproduced
+45,revc.guard,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:25:32+00:00,0.42,reproduced
+46,revc.formal_run guard,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:25:32+00:00,3.83,reproduced
+47,revc.placement,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:25:36+00:00,8.76,reproduced
+48,revc.formal_run allowances,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:25:45+00:00,3.13,reproduced
+49,revc.formal_run lane,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:25:48+00:00,1.36,reproduced
+50,revc.build acquisition,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:25:49+00:00,0.39,reproduced
+51,revc.native permission,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:25:50+00:00,0.29,reproduced
+52,revc.model,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:25:50+00:00,1.05,reproduced
+53,revc.native motor,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:25:51+00:00,0.32,reproduced
+54,revc.native charge,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:25:51+00:00,0.28,reproduced
+55,revc.native bridge,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:25:52+00:00,0.3,reproduced
+56,revc.baseline,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:25:52+00:00,45.76,reproduced
+57,revc.partner_check,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:26:38+00:00,14.62,reproduced
+58,revc.rotation,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:26:52+00:00,81.22,reproduced
+59,revc.schedule,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:28:13+00:00,0.61,reproduced
+60,revc.tracking,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:28:14+00:00,84.42,reproduced
+61,revc.clarke,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:29:38+00:00,0.45,reproduced
+62,revc.formal_run clarke,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:29:39+00:00,44.76,reproduced
+63,revc.frames,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:30:24+00:00,1.37,reproduced
+64,revc.sweep,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:30:25+00:00,96.42,reproduced
+65,revc.trip,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:32:01+00:00,0.09,reproduced
+66,revc.native hall,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:32:02+00:00,0.25,reproduced
+67,revc.duty,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:32:02+00:00,31.81,reproduced
+68,revc.watch,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:32:34+00:00,95.03,reproduced
+69,revc.native flux,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:34:09+00:00,0.3,reproduced
+70,revc.saturation,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:34:09+00:00,166.91,reproduced
+71,revc.margin,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:36:56+00:00,0.05,reproduced
+72,revc.precision,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:36:56+00:00,76.52,reproduced
+73,revc.formal_run witness,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:38:12+00:00,55.56,reproduced
+74,revc.witness,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:39:08+00:00,96.82,reproduced
+75,revc.probe,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:40:45+00:00,97.04,reproduced
+76,revc.advance,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:42:22+00:00,161.55,reproduced
+77,revc.formal_run window,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:45:03+00:00,2.44,reproduced
+78,revc.pulses,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:45:06+00:00,147.63,reproduced
+79,revc.formal_run speedmath,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:47:33+00:00,3.19,reproduced
+80,revc.integrated,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:47:37+00:00,87.44,reproduced
+81,revc.compute,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T11:49:04+00:00,1133.01,reproduced
+82,revc.balance,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:07:57+00:00,59.25,reproduced
+83,revc.native edges,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:08:56+00:00,0.25,reproduced
+84,revc.native pairing,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:08:57+00:00,0.3,reproduced
+85,revc.resource_fit,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:08:57+00:00,0.22,reproduced
+86,revc.m4run,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:08:57+00:00,1.14,reproduced
+87,revc.m4drive,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:08:58+00:00,15.63,reproduced
+88,revc.aperture,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:09:14+00:00,37.13,reproduced
+89,revc.m4zero,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:09:51+00:00,22.45,reproduced
+90,revc.residual,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:10:13+00:00,1.38,reproduced
+91,revc.arearun,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:10:15+00:00,31.25,reproduced
+92,revc.reversal,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:10:46+00:00,0.31,reproduced
+93,revc.accel,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:10:46+00:00,39.31,reproduced
+94,revc.native angle_guard,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:11:26+00:00,0.28,reproduced
+95,revc.angle_limits,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:11:26+00:00,0.1,reproduced
+96,revc.guarded,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:11:26+00:00,77.39,reproduced
+97,revc.native curvature,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:12:44+00:00,0.25,reproduced
+98,revc.curve_bound,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:12:44+00:00,1.63,reproduced
+99,revc.curve_guard,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:12:45+00:00,78.13,reproduced
+100,revc.native tracker,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:14:04+00:00,0.25,reproduced
+101,revc.ratefit,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:14:04+00:00,102.62,reproduced
+102,revc.native biss,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:15:46+00:00,0.29,reproduced
+103,revc.readhead,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:15:47+00:00,76.52,reproduced
+104,revc.encoder_link,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:17:03+00:00,0.31,reproduced
+105,revc.subpulse,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:17:04+00:00,144.81,reproduced
+106,revc.timer_room,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:19:28+00:00,0.05,reproduced
+107,revc.loop_gain,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:19:28+00:00,139.77,reproduced
+108,revc.loop_roots,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:21:48+00:00,0.36,reproduced
+109,revc.late_pulse,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:21:49+00:00,74.69,reproduced
+110,revc.pulse_marker,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:23:03+00:00,117.23,reproduced
+111,revc.marker_limit,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:25:00+00:00,0.48,reproduced
+112,revc.width_report,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:25:01+00:00,199.69,reproduced
+113,revc.native inline,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:28:21+00:00,0.26,reproduced
+114,revc.native effort,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:28:21+00:00,0.27,reproduced
+115,revc.effort,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:28:21+00:00,1.28,reproduced
+116,revc.delivery,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:28:22+00:00,7.06,reproduced
+117,revc.trim,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:28:29+00:00,0.34,reproduced
+118,revc.formal_run effort,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:28:30+00:00,86.82,reproduced
+119,revc.acquired,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:29:57+00:00,10.2,reproduced
+120,revc.service,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:30:07+00:00,2.2,reproduced
+121,revc.earlier,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:30:09+00:00,15.19,reproduced
+122,revc.dyno,confirm132.log,9190e5028bdf21ea582992f54d008be6dea2db7a,2026-12-15T17:11:26+00:00,154.02,reproduced
+123,revc.quiet,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:32:59+00:00,0.8,reproduced
+124,revc.kelvin,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:33:00+00:00,37.66,reproduced
+125,revc.frontend,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:33:38+00:00,60.65,reproduced
+126,revc.sensing,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:34:39+00:00,92.85,reproduced
+127,revc.phase,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:36:11+00:00,82.86,reproduced
+128,revc.joined,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:37:34+00:00,50.89,reproduced
+129,revc.reach,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:38:25+00:00,23.38,reproduced
+130,revc.extrema,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:38:49+00:00,48.49,reproduced
+131,revc.hall_response,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:39:37+00:00,0.37,reproduced
+132,revc.magnetic,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:39:37+00:00,50.8,reproduced
+133,revc.magnetic_test,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:40:28+00:00,76.85,reproduced
+134,revc.still,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:41:45+00:00,94.57,reproduced
+135,revc.native banks,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:43:20+00:00,2.3,reproduced
+136,revc.banks,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:43:22+00:00,7.86,reproduced
+137,revc.referee,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:43:30+00:00,243.61,reproduced
+138,revc.sentry,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:47:33+00:00,182.01,reproduced
+139,revc.exchange,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:50:35+00:00,115.96,reproduced
+140,revc.burst,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:52:31+00:00,0.06,reproduced
+141,revc.native packed,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:52:31+00:00,2.4,reproduced
+142,revc.alignment,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:52:34+00:00,166.49,reproduced
+143,revc.epoch,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:55:20+00:00,0.27,reproduced
+144,revc.width_budget,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:55:21+00:00,2.76,reproduced
+145,revc.staged,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:55:23+00:00,143.3,reproduced
+146,revc.capture_budget,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:57:47+00:00,5.31,reproduced
+147,revc.quick_capture,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T12:57:52+00:00,150.25,reproduced
+148,revc.monitor_mux,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:00:22+00:00,0.13,reproduced
+149,revc.messages,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:00:22+00:00,0.08,reproduced
+150,revc.route,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:00:22+00:00,0.25,reproduced
+151,revc.queue_faults,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:00:23+00:00,1.78,reproduced
+152,revc.network_clock,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:00:24+00:00,1.33,reproduced
+153,revc.bus_time,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:00:26+00:00,0.11,reproduced
+154,revc.bus_edge,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:00:26+00:00,0.29,reproduced
+155,revc.fleet,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:00:26+00:00,0.36,reproduced
+156,revc.intention,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:00:27+00:00,1.51,reproduced
+157,revc.batches,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:00:28+00:00,18.4,reproduced
+158,revc.intent_budget,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:00:46+00:00,0.37,reproduced
+159,revc.native permit,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:00:47+00:00,0.25,reproduced
+160,revc.dual_input,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:00:47+00:00,82.29,reproduced
+161,revc.request_report,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:02:09+00:00,106.51,reproduced
+162,revc.request_budget,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:03:56+00:00,0.3,reproduced
+163,revc.combined_fit --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:03:56+00:00,0.95,reproduced
+164,revc.native discipline,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:03:57+00:00,0.25,reproduced
+165,revc.synchrony,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:03:57+00:00,52.17,reproduced
+166,revc.clock_paths,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:04:50+00:00,0.06,reproduced
+167,revc.paced,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:04:50+00:00,157.97,reproduced
+168,revc.capped,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:07:28+00:00,52.79,reproduced
+169,revc.observed,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:08:20+00:00,226.95,reproduced
+170,revc.repeat_pins --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:12:07+00:00,0.31,reproduced
+171,revc.repeat,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:12:08+00:00,45.22,reproduced
+172,revc.formal_run repeat,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:12:53+00:00,1.76,reproduced
+173,revc.repeat_fit,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:12:55+00:00,33.86,reproduced
+174,revc.formal_run relock,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:13:29+00:00,42.45,reproduced
+175,revc.mutations,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:14:11+00:00,45.89,reproduced
+176,revc.flight,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:14:57+00:00,5.31,reproduced
+177,revc.forensics,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:15:02+00:00,113.13,reproduced
+178,revc.commission,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:16:55+00:00,0.67,reproduced
+179,revc.identify,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:16:56+00:00,3.76,reproduced
+180,revc.tuned,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:17:00+00:00,132.5,reproduced
+181,revc.anticipate,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:19:12+00:00,67.09,reproduced
+182,revc.increment,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:20:19+00:00,47.63,reproduced
+183,revc.shaped,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:21:07+00:00,146.54,reproduced
+184,revc.lead_limits,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:23:33+00:00,81.5,reproduced
+185,revc.orient,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:24:55+00:00,2.47,reproduced
+186,revc.pack_edges --local,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:24:57+00:00,350.39,reproduced
+187,revc.drive_heat,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:30:48+00:00,1.54,reproduced
+188,revc.bus_pulses,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:30:49+00:00,2.64,reproduced
+189,revc.supply_trace,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:30:52+00:00,16.47,reproduced
+190,revc.reservoir,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:31:08+00:00,0.3,reproduced
+191,revc.link_filter,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:31:09+00:00,0.81,reproduced
+192,revc.sharing,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:31:10+00:00,1.0,reproduced
+193,revc.can_model,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:31:11+00:00,3.78,reproduced
+194,revc.buyer_rates,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:31:14+00:00,17.29,reproduced
+195,revc.installed_power,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:31:32+00:00,23.4,reproduced
+196,revc.distribution,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:31:55+00:00,4.86,reproduced
+197,revc.economics,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:32:00+00:00,2.63,reproduced
+198,revc.rail_choice,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:32:03+00:00,19.95,reproduced
+199,revc.stiffness,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:32:23+00:00,0.1,reproduced
+200,revc.native servo,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:32:23+00:00,0.29,reproduced
+201,revc.native loadcell,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:32:23+00:00,0.26,reproduced
+202,revc.native transfer,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:32:23+00:00,0.26,reproduced
+203,revc.joint,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:32:23+00:00,264.98,reproduced
+204,revc.tactile,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:36:48+00:00,246.07,reproduced
+205,revc.transfer,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:40:54+00:00,282.28,reproduced
+206,revc.formal_run ratio,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:45:37+00:00,3.48,reproduced
+207,revc.gearbox,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:45:40+00:00,318.03,reproduced
+208,revc.native friction,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:50:58+00:00,0.26,reproduced
+209,revc.hold_position,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:50:59+00:00,403.42,reproduced
+210,revc.containment,study-a8ad32a.log,a8ad32af9b6b2684886a4d54a7fd67173bed9036,2026-12-15T13:57:42+00:00,8.04,reproduced
+211,revc.review --require-traces,finalC.log,b489837e3fb5fb86e076195fbbf9f3026ccf5903,2026-12-15T17:24:21+00:00,4.47,reproduced
+212,revc.view_probe,finalC.log,b489837e3fb5fb86e076195fbbf9f3026ccf5903,2026-12-15T17:24:25+00:00,7.56,reproduced
+213,revc.assessment,finalC.log,b489837e3fb5fb86e076195fbbf9f3026ccf5903,2026-12-15T17:24:33+00:00,0.07,reproduced
+214,revc.cell_curves,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T13:59:47+00:00,0.53,reproduced
+215,revc.source_window,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T13:59:47+00:00,0.12,reproduced
+216,revc.influence,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T13:59:47+00:00,2.89,reproduced
+217,revc.cutoff_room,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T13:59:50+00:00,0.58,reproduced
+218,revc.voltage_veto --local,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T13:59:51+00:00,0.74,reproduced
+219,revc.load_path --local,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T13:59:52+00:00,0.54,reproduced
+220,revc.installed_support,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T13:59:52+00:00,2.63,reproduced
+221,revc.work_mix,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T13:59:55+00:00,6.17,reproduced
+222,revc.contact_heat --local,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:01+00:00,2.13,reproduced
+223,revc.repeat_heat,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:03+00:00,2.83,reproduced
+224,revc.winding_cycle,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:06+00:00,7.17,reproduced
+225,revc.cycle_mean,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:13+00:00,2.2,reproduced
+226,revc.buyer_interface --local,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:15+00:00,0.24,reproduced
+227,revc.buyer_motion,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:15+00:00,0.67,reproduced
+228,revc.coast_room,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:16+00:00,0.77,reproduced
+229,revc.brake_interface --local,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:17+00:00,0.41,reproduced
+230,revc.zero_codes --local,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:17+00:00,0.3,reproduced
+231,revc.sample_window,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:18+00:00,2.06,reproduced
+232,revc.turn_voltage --local,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:20+00:00,1.78,reproduced
+233,revc.pulse_carry,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:21+00:00,1.41,reproduced
+234,revc.robot_bill,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:23+00:00,3.18,reproduced
+235,revc.feed_stop,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:26+00:00,3.03,reproduced
+236,revc.trip_pair --local,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:29+00:00,1.72,reproduced
+237,revc.catch_path --local,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:31+00:00,2.26,reproduced
+238,revc.limb_budget,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:33+00:00,1.46,reproduced
+239,revc.balance_arm --local,append108.log,3266f3e7d1ee29c3783ae7e2f34a874531843dea,2026-12-15T14:00:35+00:00,1.37,reproduced
+240,revc.route_budget,after111.log,c505919abdcc2f9bf1031778f51f67473dc45157,2026-12-15T14:11:35+00:00,20.84,reproduced
+241,revc.full_output,after111.log,c505919abdcc2f9bf1031778f51f67473dc45157,2026-12-15T14:11:56+00:00,2.55,reproduced
+242,revc.count_drive,after111.log,c505919abdcc2f9bf1031778f51f67473dc45157,2026-12-15T14:11:58+00:00,191.98,reproduced
+243,revc.arm_trial,after112.log,a4d8beff8fafe3056bfb8db609e1c1ede61a370f,2026-12-15T14:17:50+00:00,131.49,reproduced
+244,revc.arm_trip,after114.log,34b9c9f97e90af7b340dba576fa6b098d5fbd22c,2026-12-15T14:25:14+00:00,116.49,reproduced
+245,revc.arm_capture,after114.log,34b9c9f97e90af7b340dba576fa6b098d5fbd22c,2026-12-15T14:27:10+00:00,159.05,reproduced
+246,revc.sample_time,after116.log,88bd3f7c73b5ff96c2c54f91bf296255fe42f060,2026-12-15T14:43:51+00:00,227.12,reproduced
+247,revc.arm_witness,after116.log,88bd3f7c73b5ff96c2c54f91bf296255fe42f060,2026-12-15T14:47:39+00:00,188.98,reproduced
+248,revc.hot_path,after120.log,e67d09731f3044fbeca0ed2fe2dc1edb25f80267,2026-12-15T15:00:28+00:00,140.77,reproduced
+249,revc.speed_limit,after120.log,e67d09731f3044fbeca0ed2fe2dc1edb25f80267,2026-12-15T15:02:49+00:00,120.26,reproduced
+250,revc.shaft_word,after120.log,e67d09731f3044fbeca0ed2fe2dc1edb25f80267,2026-12-15T15:04:49+00:00,149.55,reproduced
+251,revc.contact_stop,after120.log,e67d09731f3044fbeca0ed2fe2dc1edb25f80267,2026-12-15T15:07:19+00:00,131.61,reproduced
+252,revc.flex_arm,after125.log,1d7180ffce7890c3cf6c108d595188daee25b4f3,2026-12-15T15:34:59+00:00,319.78,reproduced
+253,revc.arm_loss,after125.log,1d7180ffce7890c3cf6c108d595188daee25b4f3,2026-12-15T15:40:19+00:00,330.12,reproduced
+254,revc.cut_scan,confirm132.log,9190e5028bdf21ea582992f54d008be6dea2db7a,2026-12-15T17:14:01+00:00,32.66,reproduced
+255,revc.routed_arm,confirm132.log,9190e5028bdf21ea582992f54d008be6dea2db7a,2026-12-15T17:14:33+00:00,201.3,reproduced
+256,revc.approach,confirm132.log,9190e5028bdf21ea582992f54d008be6dea2db7a,2026-12-15T17:17:54+00:00,193.59,reproduced
+257,revc.installed_choice,confirm132.log,9190e5028bdf21ea582992f54d008be6dea2db7a,2026-12-15T17:21:08+00:00,2.82,reproduced
+258,revc.progress,after127.log,0e3207399af5b6e4e5c751ace7844c67f90d0b1b,2026-12-15T16:10:04+00:00,498.87,reproduced
+259,revc.studio,finalC.log,b489837e3fb5fb86e076195fbbf9f3026ccf5903,2026-12-15T17:24:33+00:00,1.69,reproduced
+260,revc.studio_probe,finalC.log,b489837e3fb5fb86e076195fbbf9f3026ccf5903,2026-12-15T17:24:34+00:00,7.49,reproduced
+261,revc.book,finalC.log,b489837e3fb5fb86e076195fbbf9f3026ccf5903,2026-12-15T17:24:42+00:00,0.32,reproduced
+262,revc.book_probe,finalC.log,b489837e3fb5fb86e076195fbbf9f3026ccf5903,2026-12-15T17:24:42+00:00,5.07,reproduced
+263,revc.reconcile,finalC.log,b489837e3fb5fb86e076195fbbf9f3026ccf5903,2026-12-15T17:24:47+00:00,1.02,reproduced
+264,revc.operating_audit,after129.log,a76f193a0f7d04c6b6f2d1a62ba1ebe0f570b6e4,2026-12-15T16:32:13+00:00,300.17,reproduced
+265,revc.link_latency,finalC.log,b489837e3fb5fb86e076195fbbf9f3026ccf5903,2026-12-15T17:24:48+00:00,0.87,reproduced
+266,revc.command_fit,finalC.log,b489837e3fb5fb86e076195fbbf9f3026ccf5903,2026-12-15T17:24:49+00:00,1.0,reproduced
+267,revc.shortlist,finalC.log,b489837e3fb5fb86e076195fbbf9f3026ccf5903,2026-12-15T17:24:50+00:00,0.53,reproduced
+268,revc.horizon,after134.log,a50eeecec8b08f9572d3548403d9db6b73fdf877,2026-12-15T17:22:32+00:00,71.63,reproduced

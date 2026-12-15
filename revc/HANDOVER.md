@@ -6,6 +6,10 @@
 
 The owner set a [24-hour architecture study](../REV-C-PLAN.md) ending December 15, 2026 at 17:27 UTC. Preserve the B closeout at `85b6ae5`, including its [two held archives and unfinished checks](../board/rev-b/HANDOVER.md). Leave A frozen. No C board, external distribution, fabrication, purchases, hardware programming or powered work. Keep heavy jobs serial.
 
+## Confirm the checkpoint before changing a model
+
+Run `python3 -B -m revc.receipt --history` from the repository root at this checkpoint. The [command record](evidence/study-replay.csv) covers 268 commands across 14 logs, including 800 tests in the last unit suite. The [replay instructions](README.md#check-what-ran-on-december-15) distinguish checking archived results from rerunning the simulations. Preserve these original inputs when comparing a replacement design.
+
 ## The first decision depends on three tests
 
 1. **Can a healthy motor start?** Run `python3 -B -m revc.command_fit`. Inspect [the first shoulder request](../docs/rev-c/decision.html#permission/start_shoulder). The ordinary lift changes by 101 reporting steps. At most three can fit the independent reference. The arm holds each request for ten 50 µs updates. The monitor expects a smooth ramp through all twenty. Preserve both originals.
