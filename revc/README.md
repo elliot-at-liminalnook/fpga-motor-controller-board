@@ -249,3 +249,5 @@ Run `python3 -B -m revc.combined_fit --local` with the [pinned local publisher f
 Run `python3 -B -m revc.native discipline`, `python3 -B -m revc.synchrony` and `python3 -B -m revc.clock_paths` after the fleet comparison. See [timing assumptions and results](../docs/rev-c/SYNCHRONY.md). The million-epoch queue runs use fixed point event times and host execution.
 
 Run `python3 -B -m revc.paced` for [variable-period capture and motor control](../docs/rev-c/PACED.md). The emulated reader checks scheduled spacing against the time the fixture actually advanced.
+
+Run `python3 -B -m revc.capped` then `python3 -B -m revc.observed` to [check fine pulses against the independent monitor](../docs/rev-c/EDGE-COVERAGE.md).

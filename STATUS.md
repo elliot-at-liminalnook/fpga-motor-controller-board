@@ -120,6 +120,8 @@ The [clock trials](docs/rev-c/SYNCHRONY.md) ran a million periods each with 24 a
 
 The [scheduled encoder check](docs/rev-c/PACED.md) accepted all 288 healthy runs and caught 60 timing errors. At a 50 mA heavy-drive request, steady current error still reached 50.66 mA.
 
+The [fine-timer experiment](docs/rev-c/EDGE-COVERAGE.md) reduced the 50 mA heavy-drive shunt error from 38.27 to 15.57 mA on average. The separately executed pulse check missed every change confined to the third cycle. No hardware timing credit.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

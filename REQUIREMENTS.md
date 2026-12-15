@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Clock corrections and pulse coverage, proposed.** Bound the bias from scheduled corrections in the independent pulse check. Test the first, second and third cycles separately, including repeated stale values, missing edges, timing drift and deadline contention. The [first-cycle comparison](docs/rev-c/EDGE-COVERAGE.md) leaves later cycles open.
+
 **Scheduled timing, proposed.** Compare each motion interval with its previously scheduled period. Reject invalid schedule words, disagreement and stale position changes. Preserve the exact boundary across counter wrap. Test [actual time changes](docs/rev-c/PACED.md) in both current paths and the independent monitor.
 
 **Derived V7 timing check.** Preserve [separate event times](docs/rev-c/SYNCHRONY.md) for computation, pulse loading and current and position sampling. Qualify the time source, test delay asymmetry, preserve the raw counter generations and block coordinated moves on loss of clock confidence. Verify the effect of timing corrections on protection and torque.

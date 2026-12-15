@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C60 · engineering, December 15 UTC.** Test eight changes per millisecond with sixteen subdivisions per motor clock. The [corrected schedule](docs/rev-c/EDGE-COVERAGE.md) kept both networks within their time allowance and improved heavy-drive precision. The first pulse alone missed every third-cycle substitution. Preserve that negative control.
+
 **D-C59 · engineering, December 15 UTC.** The old fixed-period check stopped 12 healthy motors under synchronization. [Carry the scheduled period](docs/rev-c/PACED.md) into both the buffer boundary and the encoder time check. Keep an independent check of actual elapsed clocks. Common corruption and physical timing remain open.
 
 **D-C58 · engineering, December 15 UTC.** Offset the six-sample drive relative to seven samples by 244 processor clocks for [clock experiments](docs/rev-c/SYNCHRONY.md). Starting them together missed the final-sample bound under opposing clock errors. Conditional timing fits one million epochs each at 24 and 48 axes. Ordinary switch forwarding provides no precision guarantee.

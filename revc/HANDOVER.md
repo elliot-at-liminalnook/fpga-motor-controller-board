@@ -118,6 +118,8 @@ Use the [per-axis packet and queue](../docs/rev-c/COMMANDS.md) for the transport
 
 Keep [both clock and encoder boundaries](../docs/rev-c/PACED.md) aligned. The 32-update monitor estimate also moves under timing correction. Check the actual output pulses and deadline margins.
 
+Use the [eight-change correction](../docs/rev-c/EDGE-COVERAGE.md) for the motor processor comparison. Sixteen changes can corrupt its 32-period estimate. Do not rely on the first pulse for protection against later-cycle faults.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
