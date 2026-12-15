@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C88 · engineering, December 15 UTC.** Compare separate support paths on loaded joints before accepting a motor-only brake. [Two loaded brakes](docs/rev-c/LOAD-PATH.md) can survive loss of either in a static model. Their capacity depends on preload, stiffness and release of elastic energy. Exclude devices that the manufacturer restricts from the intended service. Nothing here qualifies a physical support.
+
 **D-C87 · engineering, December 15 UTC.** Carry an independent comparator and reference into the [shutdown study](docs/rev-c/VOLTAGE-VETO.md). The 24-drive challenge leaves about 0.44 V on both sides of its operating window. The separate circuit could spend $2.65 to $5.29 more per drive before losing the estimated capacitor advantage. Do not book those savings until ramp response and disturbance levels are known.
 
 **D-C86 · engineering, December 15 UTC.** Use 5 µs as a proposed shutdown comparison on nine cells. Keep the [original and combined estimates](docs/rev-c/CUTOFF-ROOM.md) side by side. The latter accounts for noncoincident peak voltage and current. Both reject a 43.5 V, 10 µs disconnect with six active parts at 12 rad/s. Twice that speed needs eleven in both screens.

@@ -1,0 +1,48 @@
+{
+  "inputs": {
+    "revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "revc/load_path.py": "865564bd3f5806dab528ae67e0a10fc83687916a934d024b29caa30de32f833f",
+    "revc/reference/brakes.csv": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef",
+    "revc/support.py": "58e56ad59389ef866faf630dddbfb49a1de1512f7c0ff5f3d391a76355e516a1"
+  },
+  "sources": {
+    "kpm": [
+      "Kendrion PM Line, 17 November 2025 p9",
+      "https://www.kendrion.com/en/productfinder/group/product?cHash=17cc24196b1637f421bd966ca1c74d40&tx_avsite_directdownload%5Baction%5D=directDownload&tx_avsite_directdownload%5Bcontroller%5D=Download&tx_avsite_directdownload%5Bdownloadfile%5D=1547&type=1646138079",
+      "4bb5629d4cad83665980c45c179fead08078beebf6f27e67d4af8c1542401d3b"
+    ],
+    "kpmops": [
+      "BA 86 611..H00, 13 September 2021 pp9,35,37-38",
+      "https://www.kendrion.com/en/productfinder/group/product?cHash=b3bb4913bcdcfcd310323b3f212012f4&tx_avsite_directdownload%5Baction%5D=directDownload&tx_avsite_directdownload%5Bcontroller%5D=Download&tx_avsite_directdownload%5Bdownloadfile%5D=1080&type=1646138079",
+      "20c323140612b4a30e6ff3071090445ab5d2b4f27348933c5b34cc13852df7f8"
+    ],
+    "mayr-8980": [
+      "See support sources in datasheet-log.md",
+      "",
+      "dc3f68be8f11b4ef16c389e8177fdf43be803cbf97cd049cd709865df4cfb3f4"
+    ],
+    "mayr-8981": [
+      "See support sources in datasheet-log.md",
+      "",
+      "2659aa7161921795633809f8bcea0b64e9058699fb420001f98ba9c06af3c078"
+    ],
+    "mayr-static": [
+      "See support sources in datasheet-log.md",
+      "",
+      "dada4ef99dd46b9672f90def89c8f64b3ced1a5a64c844a2c3e3fdf60e9f701f"
+    ],
+    "ringsIR": [
+      "RINGSPANN IR, p1",
+      "https://static-files.ringspann.com/Datasheet-IR-843.pdf",
+      "63d1013178e87b699a46db28fe16d33c2c2cbc051b7c607ac15d3ab4fb5418e5"
+    ]
+  },
+  "tables": {
+    "alternate": "465122a802c60e8b2e576045dd62d158c53c62009dbca688c9c32030f7bfb3cc",
+    "catch": "5bd3b2c85effb6b3496b7a10b99784e24ef898f6420982490b5991e4815df61a",
+    "holding": "d3afbdab815537198c860be53eb805cee3617ffaf01e019660c7ed5b3378de34",
+    "moving": "3450ac85d3964aec76c562bcf9e4c42a115426a880118439a235b80abf28eb6b",
+    "sharing": "a0e83da260de97e1d7771f4eb054c32165ac1cd1f7b65a29c694e1815ce4af18",
+    "tolerance": "4fe25f4061ca8ae5520bcb6272cbcd1d0aba4515d64557f689e4f446a0349eb3"
+  }
+}
