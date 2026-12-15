@@ -387,3 +387,5 @@ Run `python3 -B -m revc.flex_arm` to replay [74 compliant-arm cases](../docs/rev
 Run `python3 -B -m revc.arm_loss` for [58 two-drive shutdown cases](../docs/rev-c/ARM-LOSS.md), including three resolutions, separated shafts and ineffective brakes. Reproduction keeps the failed comparison visible.
 
 Run `python3 -B -m revc.cut_scan` for the [14-scenario failure sweep](../docs/rev-c/CUT-SCAN.md). It needs both the recorded shaft starts and the powered motion profiles.
+
+Run `python3 -B -m revc.routed_arm` for [equal routes, spring motion and connection sensitivity](../docs/rev-c/ROUTED-ARM.md). It reconciles all 24 drive branches and the change in fixed mass.

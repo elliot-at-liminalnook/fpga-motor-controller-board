@@ -248,6 +248,8 @@ The [six-coordinate shutdown cases](docs/rev-c/ARM-LOSS.md) now start from execu
 
 The [shutdown scan](docs/rev-c/CUT-SCAN.md) covers 14,952 timings and failure combinations. Holding the starting state fixed reproduced all 58 integrated cut distances within 0.074 mm. The earlier sensitivity arose mainly before the cut.
 
+The [matched installation](docs/rev-c/ROUTED-ARM.md) puts the proposed nearby drives at $9,913 and 11.50 kg with shared feeds. Separate feeds give $9,917 and 11.85 kg. These partial estimates exclude physical brakes, actuators and additional support transmissions.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

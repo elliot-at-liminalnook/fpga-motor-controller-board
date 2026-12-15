@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C installed comparison.** Match route lengths, conductor sizes, supply constraints and carried mass across candidates. Compare [installed and moving mass](docs/rev-c/ROUTED-ARM.md) separately. Keep loss of coordination distinct from independently enforced battery and branch limits.
+
 **C cutoff timing.** Check failures across the full stroke and use identical starting states when reducing model fidelity. Preserve observed maxima separately for hand, joints and supports. [A finite scan](docs/rev-c/CUT-SCAN.md) provides examples rather than a guaranteed bound.
 
 **C motion through shutdown.** Simulate removal of both drives from actual moving and held states. Track both shaft failures and brake failures. Report absolute hand travel, shaft speed, energy and residual joint motion. Preserve the [failed 1 mm refinement comparison](docs/rev-c/ARM-LOSS.md).

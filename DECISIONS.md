@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C124 · engineering, December 15 UTC.** Favor individual processors near the shoulder. [Matching the wire inventory](docs/rev-c/ROUTED-ARM.md) gave 7.90 J versus 14.38 J with controllers on the motors. Separate regional feeds add about $4 and 349 g for 24 drives. Retain the shared-gateway failure and validate contact resistance.
+
 **D-C123 · engineering, December 15 UTC.** Carry the lighter shoulder backup as a challenger. [Scanning loss of power](docs/rev-c/CUT-SCAN.md) reduced the largest sampled hand travel from 33.5 to 28.6 mm in the intact case. With broken main shafts it increased peak elbow travel. Size both supports together.
 
 **D-C122 · engineering, December 15 UTC.** Keep independent mechanical support. [On loss of both drives](docs/rev-c/ARM-LOSS.md), the hand moved 33.3 mm while lowering and 5.2 mm from a nearly stationary upper hold. Compare a size 80 backup at 20 to 1 with the size 90 at 10 to 1. Neither is qualified.
