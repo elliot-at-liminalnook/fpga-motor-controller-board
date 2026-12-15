@@ -240,6 +240,8 @@ Carry the [raw shaft check](../docs/rev-c/SHAFT-WORD.md) and last delivered word
 
 Retain [contact timing](../docs/rev-c/CONTACT-STOP.md), sensor saturation and the lost-contact case. Carry the speed comparison to a compliant transmission. A smaller withdrawal already limited the first peak as much as a larger one in the fast approach.
 
+Start future closed-loop joint comparisons with [flexible transmissions](../docs/rev-c/FLEX-ARM.md). Use the joint-speed trial as a baseline. Retain false stops, the extra-clearance comparison, energy and the actual hand response.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

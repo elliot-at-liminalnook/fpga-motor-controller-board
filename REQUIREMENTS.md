@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C transmission evidence.** Check independent motor and output motion, backlash, energy and contact reactions with realistic delays. Keep the [gear twist counterexamples](docs/rev-c/FLEX-ARM.md) when comparing position and speed feedback. A close match in a rigid simulation cannot qualify the observer.
+
 **C unexpected contact.** Compare first impact, sustained push and withdrawal with uncertain contact location, stiffness, load and detection time. Test dead, biased and saturated readings. The [simulated force levels](docs/rev-c/CONTACT-STOP.md) confer no human safety rating.
 
 **C position integrity.** Check raw rotor position and joint continuity alongside electrical angle. Establish starting range, turn count and orientation independently. Score motion using only the words available at each deadline. Preserve [ambiguous starts](docs/rev-c/SHAFT-WORD.md) and both sensors reversed as failure tests.

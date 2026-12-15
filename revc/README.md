@@ -381,3 +381,5 @@ Run `python3 -B -m revc.speed_limit` to replay [voltage saturation and externall
 Run `python3 -B -m revc.shaft_word` for [98 raw position and continuity trials](../docs/rev-c/SHAFT-WORD.md). The position law uses the last delivered sensor reading.
 
 Run `python3 -B -m revc.contact_stop` for [50 hand contact comparisons](../docs/rev-c/CONTACT-STOP.md). The host runs the contact task and the two processor models close their current loops.
+
+Run `python3 -B -m revc.flex_arm` to replay [74 compliant-arm cases](../docs/rev-c/FLEX-ARM.md). The processor sees actual simulated rotor and joint samples on independent paths.

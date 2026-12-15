@@ -242,6 +242,8 @@ The [mechanical comparison](docs/rev-c/SHAFT-WORD.md) detects the previously mis
 
 The [contact trials](docs/rev-c/CONTACT-STOP.md) reduced the 97 ms rigid-arm peak from 117 N to 64 N. Slowing the same travel gave 33 N. Stiffer contact reached 177 N with a sensor reading capped at 50 N.
 
+The [flexible-arm experiment](docs/rev-c/FLEX-ARM.md) retired the assumption that gear deflection only changes sensing. The same reversal that cut impact to 65 N tripped the shoulder. Slower approach gave 8.84 N without a trip. The 68 ms free move used the full position tolerance.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
