@@ -429,11 +429,13 @@
       "identities": {
         "docs/rev-c/CUTOFF-ROOM.md": "ee883a0c5b9cdadb202b61aeb52c00edefd524f0882856c30e729f93b4e9f895",
         "docs/rev-c/DISTRIBUTION.md": "7bd04f256fb2b4be973f0291910deaea0b352757d2a1021621b52de8c0c5ac3d",
+        "docs/rev-c/FEED-STOP.md": "4610d5bd37eae84bd3d5f44ebda44f9254aab14935d4d4dc6f0d9692023c1143",
         "docs/rev-c/ISLAND.md": "64396ce56656668e225ff74d27a8ff7f21b085949e8522fbe006c10c1ff0d5e9",
         "docs/rev-c/REJECTION.md": "b05369792a949dcc0537226381acd10026b8774de1565d78e31f30a532b8ce36",
         "docs/rev-c/VOLTAGE-VETO.md": "ebd4e832f25b292fe3d90476db273f2c3b3f7709adfdab302bac4092796a8cfc",
         "revc/evidence/cutoff-room.json": "ede3c8bb8e61512cf040c6a5da3b517a0444b940f72c1cbd2298e420bc02d61a",
         "revc/evidence/distribution.json": "c4a91f453dbd4d9930973d6f24e6b1e7834f10e3e2f5bb1fd92c84b25ede96bf",
+        "revc/evidence/feed-stop.json": "384179b47c7b8e31510156e63d20856f0c958adc225c0ec8ba9525b82c125eea",
         "revc/evidence/island.json": "517fbe4ea48e9162020ea884519eafd459bdfd4964395cbb0d66e282e4d145f7",
         "revc/evidence/reject.json": "0848fd78e6e9872e6d3cbe7b164f7e2396b9c985741e7a154b8cbf3447e1736d",
         "revc/evidence/voltage-veto.json": "684d457c8bcf3ab71587ff8b7ba4489ee9c97b41bac189ea07e0e3ff21e69f35"
@@ -448,14 +450,16 @@
         "island",
         "distribution",
         "cutoff-room",
-        "voltage-veto"
+        "voltage-veto",
+        "feed-stop"
       ],
       "reports": [
         "REJECTION",
         "ISLAND",
         "DISTRIBUTION",
         "CUTOFF-ROOM",
-        "VOLTAGE-VETO"
+        "VOLTAGE-VETO",
+        "FEED-STOP"
       ],
       "state": "Counterexample"
     },
@@ -937,5 +941,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "ae312e8c59b03170f753c04d2feac9722499a43d91b4f76c097f16e8416428d8"
+  "script": "62501b02795e5c1b844e57bb50aeca119d050604396f8ad95daf18a856daae77"
 }

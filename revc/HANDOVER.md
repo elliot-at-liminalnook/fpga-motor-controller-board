@@ -206,6 +206,8 @@ Test the [saved pulse remainder](../docs/rev-c/PULSE-CARRY.md) under current fee
 
 Use the [revised drive and support budgets](../docs/rev-c/ROBOT-BILL.md) for nine cells and 12 to 1. Preserve the eight-cell economics experiment. Commercial input ratings leave the ten-cell 55 V challenge open. Obtain actual mass distribution and external interface costs.
 
+Use [the feed study](../docs/rev-c/FEED-STOP.md) to distinguish drive voltage from contact stress. Determine instantaneous branch current and both polarities of current interruption before relying on a local detector.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

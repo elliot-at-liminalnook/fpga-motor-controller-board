@@ -208,6 +208,8 @@ The [native pulse generator](docs/rev-c/PULSE-CARRY.md) improved both current ra
 
 The [installed comparison](docs/rev-c/ROBOT-BILL.md) now includes a second coil circuit on every loaded axis, a central processor variant, the latest supply and capacitance choices and explicit pricing omissions. These changes push the ten-cell 8 to 1 regional demand above its 142.5 A allocation.
 
+[Supply wire energy](docs/rev-c/FEED-STOP.md) leaves 0.443 V of local voltage margin for the nine-cell example with the assumed 24.33 A branch current. Two additional capacitors per heavy joint restore 0.303 V under doubled current and longer interference. Wire current and switch voltage remain unverified.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

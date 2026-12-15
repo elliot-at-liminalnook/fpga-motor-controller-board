@@ -1,0 +1,43 @@
+{
+  "excluded": [
+    "reverse wire after stop",
+    "contacts and arc dynamics",
+    "active source above allowance",
+    "actual line current bound",
+    "coil release energy",
+    "high-frequency switching peaks"
+  ],
+  "inputs": {
+    "actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "cutoff_room.py": "659f585a4099e820598a6862d60872809566ec9e60172ef5bcf72295c94485fe",
+    "evidence/cutoff-inventory.csv": "e788caec57d676f2311fd5389d47220b985a053d4f56f2135c4fb6f432b8f14f",
+    "evidence/installed-power.json": "4c5564d0497b735a3cd3295d0f0eb70ebfe231ee433b31df396ef7fa671ce026",
+    "evidence/rail-choice-supply.csv": "ae78ce260754ef1b18a0e800c0fa2411ea4f997a3e7e999908aa7718dcf82925",
+    "evidence/robot-bill.json": "b24b7332dcec8e5882f09defbef57d5ca190848a47ed8a81929bd5a4976bc918",
+    "evidence/voltage-veto.json": "684d457c8bcf3ab71587ff8b7ba4489ee9c97b41bac189ea07e0e3ff21e69f35",
+    "feed_stop.py": "b2bd9fb83d68afc307a9d56244e7305db2372929df6ca0ec79e09e6e297b533a",
+    "installed_power.py": "7d11d5bd3cdc20acb0fb32134bb36171143d76e9543b698a2f04dc13efa6b8ef",
+    "island.py": "d7e36ce7aa19b31c3224b05f4f275616b3e7b2d34896b0c6309878a1a5b9dcf6",
+    "reservoir.py": "b260c92b6fe2532ff79a5d55bdab0c458d0d4f4b4f57e09bcf72658d9c5460ff",
+    "robot_bill.py": "da62b7a01c688f1848a95bf8bdeb07ecd2716424c04c9a3a08fd7243ce281e55",
+    "voltage_veto.py": "53fa3b1ae6f22ffcdb248e5e64a9b9704f9a082f06a2c254a06689cbaae83aea"
+  },
+  "tables": {
+    "axes": {
+      "rows": 1170,
+      "sha256": "3e4773bc0eced8fa1da98edd5e38cebd50f263a744c9803645587a725892b2b6"
+    },
+    "combined": {
+      "rows": 60,
+      "sha256": "aaf7e21e20a103edf9fbcc891a12f9ac01c5962bd0a9e0da1f989cfe288892c7"
+    },
+    "grid": {
+      "rows": 750,
+      "sha256": "e88ff96bfed826ad5a653599acd422447251d672a0c6d3a9b3cf630dd9725812"
+    },
+    "windows": {
+      "rows": 390,
+      "sha256": "2f3a7b2f14c4b0c4bd551f32c1d2b28feb6253a81c6132bec182ec3e7f1785ed"
+    }
+  }
+}

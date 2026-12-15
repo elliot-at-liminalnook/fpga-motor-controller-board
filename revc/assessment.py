@@ -60,7 +60,7 @@ ITEMS = (
     Assessment('ELE3', 'Counterexample', 'Handle returned energy',
         'The 33.6 V disconnect reached 52.30 V without a veto. With a 2 Ω sink it stayed below 36 V while the drives remained enabled.',
         'Demonstrate fuse coordination, precharge, a separate source indication and bounded energy when a sink or upstream path fails.',
-        'REJECTION ISLAND DISTRIBUTION CUTOFF-ROOM VOLTAGE-VETO', 'reject island distribution cutoff-room voltage-veto'),
+        'REJECTION ISLAND DISTRIBUTION CUTOFF-ROOM VOLTAGE-VETO FEED-STOP', 'reject island distribution cutoff-room voltage-veto feed-stop'),
     Assessment('ELE4', 'Counterexample', 'Measure power and allocate it',
         'The grant protocol retains old capacity until release is confirmed. A shared meter can miss equal and opposite current errors.',
         'Verify signed battery and branch measurements including delay, saturation and lost returns. Test real enforcement of each grant.',
