@@ -192,3 +192,7 @@ Run `inverse` to compare the corrected motion calculation with two archived file
 ## Compare backing shapes and initial impact
 
 Run `python3 -B -m revc.force.profiles` to reproduce the [support study](../../docs/rev-c/force/GRADED.md) including the slow reference calculations and the development sweep. Run `python3 -B -m revc.force.face_trial` for the fixed-seed comparison on additional cases. Run `python3 -B -m revc.force.sensitivity_hold` for three earlier failures under changes of integration rate, sensor noise and drive model. The two shape simulations write detailed rows under `revc/out/force` as well as checking the tracked summaries.
+
+## Distinguish a pressure change from drift
+
+Run `python3 -B -m revc.force.delicate` for [small adjustments](../../docs/rev-c/force/ADJUSTMENT.md) before, during and after the squeeze. The three separate no-change replays share all earlier inputs. Each cell returns an estimated and an actual result. Use `delicate.replay` to inspect one trial. Individual scores are in `revc/out/force/trim_levels_all.csv`.
