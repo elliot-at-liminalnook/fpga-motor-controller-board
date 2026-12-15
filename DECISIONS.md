@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C44 · engineering, December 15 UTC.** Keep the four-interval rotor speed estimate as a baseline. The [speed comparison](docs/rev-c/RATE.md) cut a 238 mA peak to 154 mA in the heavy reversal but raised the largest one-millisecond average from 50 to 66 mA for the same tuning. Test pulse resolution before adding more filtering. Keep acceleration tracking available for fast motion.
+
 **D-C43 · engineering, December 15 UTC.** Test the [six-interval motion history](docs/rev-c/CURVATURE.md) with a separate reference. Both sensors freezing together at 0.4 rad/s now request a stop in 100 µs. Keep the ±2 µs timing counterexample and the reversal of current with both sensors half an electrical turn wrong. The additional instructions exhausted the provisional seven-group 24 µs budget.
 
 **D-C42 · engineering, December 15 UTC.** Carry adjustable gate resistance and a short current loop forward in the [heavy stage comparison](docs/rev-c/DAMPING.md). Under the 60 V cold disturbance, reducing shared return inductance alone raised the peak from 100.67 to 119.30 V. With the original path, changing the gate resistor from 3.3 to 4.7 Ω brought it to 92.22 V. The modeled hot 60 A cost rose about 0.60 W. Recheck both on identical geometry. The optional damping parts can earn their cost if the duty or measured stress warrants them.

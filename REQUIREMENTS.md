@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Speed estimate (C study).** Judge motion correction by error during small commands, reversals, fixed speed and load. Preserve the one-millisecond and single-update errors and processor reserve together. See the [paired trials](docs/rev-c/RATE.md).
+
 **Motion checks (C study).** Test slow freezes and reversals as well as large angle jumps. Validate the [proposed change limits](docs/rev-c/CURVATURE.md) against actual gearing, update timing, shock, interpolation and calibration. Verify electrical zero and direction at startup against an independent physical reference. A plausible history cannot rule out a shared static error.
 
 **Switching alternatives (C study).** Compare the full commutation path, gate return, floating supply and damping parts under the same current and duty. A shorter power loop can increase a different stress. Keep [solver convergence, circuit margins and energy loss](docs/rev-c/DAMPING.md) separate. Confirm the bus, driver, charging diode, pulse current and repetitive voltage independently.

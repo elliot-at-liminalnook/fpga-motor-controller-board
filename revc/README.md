@@ -217,3 +217,5 @@ Run `python3 -B -m revc.accel`, `python3 -B -m revc.native angle_guard`, `python
 The [damping study](../docs/rev-c/DAMPING.md#reproduce-the-numerical-comparisons) lists seven serial commands in dependency order. The circuit tests require the local model. Both solver versions and the equivalent floating-source check must match before using the heat comparison.
 
 After the original guard tests, run the [history comparison](../docs/rev-c/CURVATURE.md#reproduce-the-bound-and-the-controller-comparison) in order. Regenerate local traces with the verified commands if they are missing.
+
+The [rate filter comparison](../docs/rev-c/RATE.md) needs the original guard trace, then `python3 -B -m revc.native tracker` and `python3 -B -m revc.ratefit`.

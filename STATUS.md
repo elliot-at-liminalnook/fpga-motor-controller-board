@@ -88,6 +88,8 @@ An [incorrect rotor reading](docs/rev-c/ACCELERATION.md) produced 51.85 A at zer
 
 [Slow motion](docs/rev-c/CURVATURE.md) · The compiled monitor caught 47 of 56 fault injections across three policies, up from 42, with one extra stop when timing alternated by ±2 µs. The two remaining misses with both checks started with a common wrong angle.
 
+[Speed estimation](docs/rev-c/RATE.md) · Nine compiled configurations completed 162 tests. All retained the moving fault stops and missed shared startup error. The 16-bit zero effort reversal still missed the proposed 20 mA one-millisecond target with every estimator.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

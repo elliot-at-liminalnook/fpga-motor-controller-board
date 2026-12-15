@@ -86,6 +86,8 @@ Read [the damping comparison](../docs/rev-c/DAMPING.md) before choosing a gate o
 
 The [longer motion history](../docs/rev-c/CURVATURE.md) needs real sensor timing and independent alignment. Run the guard replay before the enhanced emulation. Both startup counterexamples still apply. The reported 100 µs is a software decision interval.
 
+[Rate filter results](../docs/rev-c/RATE.md) isolate the encoder algorithm with the first guard. Additional filtering can reduce peaks but consumes timing margin. Keep the 50 mA at rest and moving tests as separate comparisons.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

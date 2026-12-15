@@ -1,0 +1,22 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "frames": 179200,
+    "invalid": 5,
+    "max_phase_counts": 0.00379492,
+    "max_rate_counts": 0.00058399,
+    "wraps": 1536
+  },
+  "sources": {
+    "revc/m4/tracker.h": "3e3f9d1d6876155ef12a69fc81b57d58b6aadf912772d546cc87b80a253b9b69",
+    "revc/test/tracker.cpp": "305df63993bf1f2cedc70d55ef6a915399db289e7813d63c681bb5bd2ff1a0cc"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}
