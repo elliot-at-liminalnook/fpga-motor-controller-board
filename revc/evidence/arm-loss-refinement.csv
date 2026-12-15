@@ -1,0 +1,5 @@
+case,coarse_mm,fine_mm,finer_mm,delta_mm,change_mm,first,second,uncertainty,dv_h,dv_e,initial_drop_J
+base_lowering,33.269772,33.414898,33.308889,0.145126,0.106009,within,within,within example,0.055855,0.21089109,0.0042509
+base_broken,52.049476,52.131528,52.025123,0.082052,0.106405,within,within,within example,0.055855,0.21089109,0.0042509
+light_lowering,28.330534,27.606429,28.418143,0.724105,0.811714,within,within,within example,0.0375195,0.08379103,0.00449036
+light_broken,40.307009,38.547652,40.373954,1.759357,1.826302,outside,outside,unresolved,0.0375195,0.08379103,0.00449036

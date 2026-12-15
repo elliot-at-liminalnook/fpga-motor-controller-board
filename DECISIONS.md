@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C122 · engineering, December 15 UTC.** Keep independent mechanical support. [On loss of both drives](docs/rev-c/ARM-LOSS.md), the hand moved 33.3 mm while lowering and 5.2 mm from a nearly stationary upper hold. Compare a size 80 backup at 20 to 1 with the size 90 at 10 to 1. Neither is qualified.
+
 **D-C121 · engineering, December 15 UTC.** Use joint position and compare speed sources on a loaded transmission. [The compliant model](docs/rev-c/FLEX-ARM.md) favors joint speed for ordinary motion and shows that shaft feedback can avoid one false stop under extra play. Preserve limits and test support during withdrawal.
 
 **D-C120 · engineering, December 15 UTC.** Pair a deliberately slow approach with a local response where contact is possible. [A 3 mm retreat](docs/rev-c/CONTACT-STOP.md) cut the first simulated 117 N peak to 64 N. The same stroke planned over 150 ms instead of 97 ms reached 33 N. Keep sensor quality, stopping behavior and actual force open.

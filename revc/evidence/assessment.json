@@ -239,6 +239,7 @@
       ],
       "identities": {
         "docs/rev-c/ARM-CAPTURE.md": "d0e869a48c94200674b73816ccfbd71f5524b445fe7799fabd2db83bf0263164",
+        "docs/rev-c/ARM-LOSS.md": "15e9aef72edada0bf89fca41abcf8a01401247660683c1e532c10a542ff75b3f",
         "docs/rev-c/ARM-TRIAL.md": "92159337bca6d26c08a514d4f0f8bb154f1701e19e15f2863c70835b1d9d58cc",
         "docs/rev-c/ARM-TRIP.md": "67b4b568b3b64285178eeeb48f7eff7fea8986d8b2c0571fd5e0ddde3f998038",
         "docs/rev-c/ARM-WITNESS.md": "fda0e4bcb7f7f2c6ff1cd4c7f11f2e75b8434e17c85292e220967e7dbefe1af7",
@@ -255,6 +256,7 @@
         "docs/rev-c/SPEED-LIMIT.md": "1c73ed048e9dd573f56b4da684af99189a083184ed159e5b7e3cf36cdae6a886",
         "docs/rev-c/TURN-VOLTAGE.md": "22739f891e0f976428fa9416159fd7a94c52105b692484cf5b874e889f5d5d63",
         "revc/evidence/arm-capture.json": "b8853057088144767ea85ed96ba608c6be49f28b6f800619708f34216e51d890",
+        "revc/evidence/arm-loss.json": "357f3c2a9e6ac5d3104d0674c5b94a8672ba3c2a5bb8f3c2a77c75fa9ba0dc2a",
         "revc/evidence/arm-trial.json": "d08dc0fefdb0be18b5821d8c0c8f16fc81c46dabc40492c3f9979b5d4a6db03e",
         "revc/evidence/arm-trip.json": "b6f45e35e58ffe71b9cd40022c04d2cd4b77820b66e89c447c4b12cf92e6f38e",
         "revc/evidence/arm-witness.json": "2b8a4d43c0bc076d6af29ec3db9333a169d4e157e64b473ccbeb62538a896663",
@@ -292,7 +294,8 @@
         "speed-limit",
         "shaft-word",
         "contact-stop",
-        "flex-arm"
+        "flex-arm",
+        "arm-loss"
       ],
       "reports": [
         "MOTION",
@@ -310,7 +313,8 @@
         "SPEED-LIMIT",
         "SHAFT-WORD",
         "CONTACT-STOP",
-        "FLEX-ARM"
+        "FLEX-ARM",
+        "ARM-LOSS"
       ],
       "state": "Counterexample"
     },
@@ -1017,5 +1021,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "44a7226fa193ac227bd3b74d8d8efedc17cd040eab889da9aebb4ce57c6a0b14"
+  "script": "d4d4b42720539639a9f166b5748e993564477ed1a88c1e4031cd582de474e50e"
 }

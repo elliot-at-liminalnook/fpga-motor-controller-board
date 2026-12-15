@@ -244,6 +244,8 @@ The [contact trials](docs/rev-c/CONTACT-STOP.md) reduced the 97 ms rigid-arm pea
 
 The [flexible-arm experiment](docs/rev-c/FLEX-ARM.md) retired the assumption that gear deflection only changes sensing. The same reversal that cut impact to 65 N tripped the shoulder. Slower approach gave 8.84 N without a trip. The 68 ms free move used the full position tolerance.
 
+The [six-coordinate shutdown cases](docs/rev-c/ARM-LOSS.md) now start from executed loop states on a moving arm. The hand moved 33.3 mm in a descent and 52.0 mm if both primary paths separated. The alternate backup still fails a 1 mm numerical sensitivity check.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

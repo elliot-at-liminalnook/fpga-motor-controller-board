@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C motion through shutdown.** Simulate removal of both drives from actual moving and held states. Track both shaft failures and brake failures. Report absolute hand travel, shaft speed, energy and residual joint motion. Preserve the [failed 1 mm refinement comparison](docs/rev-c/ARM-LOSS.md).
+
 **C transmission evidence.** Check independent motor and output motion, backlash, energy and contact reactions with realistic delays. Keep the [gear twist counterexamples](docs/rev-c/FLEX-ARM.md) when comparing position and speed feedback. A close match in a rigid simulation cannot qualify the observer.
 
 **C unexpected contact.** Compare first impact, sustained push and withdrawal with uncertain contact location, stiffness, load and detection time. Test dead, biased and saturated readings. The [simulated force levels](docs/rev-c/CONTACT-STOP.md) confer no human safety rating.

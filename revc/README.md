@@ -383,3 +383,5 @@ Run `python3 -B -m revc.shaft_word` for [98 raw position and continuity trials](
 Run `python3 -B -m revc.contact_stop` for [50 hand contact comparisons](../docs/rev-c/CONTACT-STOP.md). The host runs the contact task and the two processor models close their current loops.
 
 Run `python3 -B -m revc.flex_arm` to replay [74 compliant-arm cases](../docs/rev-c/FLEX-ARM.md). The processor sees actual simulated rotor and joint samples on independent paths.
+
+Run `python3 -B -m revc.arm_loss` for [58 two-drive shutdown cases](../docs/rev-c/ARM-LOSS.md), including three resolutions, separated shafts and ineffective brakes. Reproduction keeps the failed comparison visible.

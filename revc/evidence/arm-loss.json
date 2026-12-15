@@ -1,0 +1,487 @@
+{
+  "brakes": {
+    "document": "2659aa7161921795633809f8bcea0b64e9058699fb420001f98ba9c06af3c078",
+    "pages": [
+      3,
+      15,
+      16,
+      18
+    ],
+    "parameters": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef",
+    "source": "https://new.mayr.com/produkte/dokumentationen/bremsen/roba-servostop-cobot/b.8981.en_23-11-2023.pdf"
+  },
+  "build": {
+    "base": {
+      "adapted": {
+        "m4/carry.h": "3e7e63a870db894eae48e63fc837e6a70ec2c58134eb17161b0748846fa65fe5",
+        "m4/execute.hpp": "6beafc6fa440e501af483764a926c300efb3dc2fe02dcbeb64c2ebf6177dd28b",
+        "m4/live.cpp": "98e7e40307340e9cd3217c183942b7bad57ef7db066e5c7571408c5e8710d679",
+        "m4/step.c": "5bfa0b6ce7b04a4b2237a22ffad035b5c97c303872c6c41bd41d88610e4b2ecf"
+      },
+      "assembly": "02a3ce24c2840d5d57a05798080dbdc0c2e37031340e4a40df3eac6f63e6fedf",
+      "code_hash": "579dcc537b1a0390eccc90434f72b1aafca5bce6f2fdea2861c9c0dce78b148f",
+      "compile": [
+        "clang-23",
+        "--target=thumbv7em-none-eabi",
+        "-mcpu=cortex-m4",
+        "-mthumb",
+        "-mfpu=fpv4-sp-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "-mllvm",
+        "-arm-restrict-it"
+      ],
+      "decode": "d3e9ad4bbe11110defe09793d9116b92b9fb94dc425f77e960711f88c67f5f6a",
+      "function_bytes": 3572,
+      "libraries": {
+        "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+        "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+      },
+      "native": [
+        "g++",
+        "-B/usr/bin/",
+        "-std=c++17",
+        "-ffp-contract=off",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/arch/usr/include",
+        "-L/arch/usr/lib"
+      ],
+      "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+      "recipe": "4cdc9292d04aa036451e2be3f1e40f5774ee1277e50a5a09c47845f24d117007",
+      "shared_objects": [
+        "ld-linux-x86-64.so.2",
+        "libLLVM.so.23.1",
+        "libc.so.6",
+        "libclang-cpp.so.23.1",
+        "libdebuginfod.so.1",
+        "libm.so.6",
+        "libstdc++.so.6",
+        "libzstd.so.1"
+      ],
+      "sources": {
+        "m4/angle_guard.h": "b344d7912f17363767f5b480b0f25d38cd2c3490d77830189ac059e97793577e",
+        "m4/arm_trial.cpp": "97b56da5ce0f92a3620e66a6180ecdd7bbc947c54e78321134fbe7d71910adfa",
+        "m4/assemble.c": "4764fbdd57d89e2eca0cc0f85afc88757002d0083c2757d453f1e33fbcbde9dd",
+        "m4/carry.h": "fef79f8ca784a0e0d9c8ff7196b6f8434a136e9cb82618163dbc62739796434f",
+        "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
+        "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+        "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+        "m4/fraction.c": "33c49244f3cad24da8eaa18f03ee5ef2881fe6f1aa5f400ed5d72e21cfcb2950",
+        "m4/frame_jump.h": "e6e2ddecbfbfcb21653547c5ca96f4c8cfaad36a6b31c2fab370bb5f4e3f58e1",
+        "m4/front.hpp": "7438179a52b5f81612c73a4ed75e83ef2a70fa4ecead7cae0ec1f96d2d15a562",
+        "m4/limb_capture.hpp": "361f7eb26a763b9c98419fd9eb2f005cac2289e75a32adde7849e7ed76268d67",
+        "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+        "m4/load_check.h": "23f6d099fde6047701826a84c5f3e11ceec6704d90308f4bab15a5bb2b10725c",
+        "m4/pairing.h": "ffaf76bffa9a5deda9fee6ef5751779df1c2beddffbeb2e497195889e20217d0",
+        "m4/phase_veto.hpp": "11d22f10fff1629ffe6203c25fdaff89f9d29eb2d8d287c0f69f3de78da99308",
+        "m4/sampled.hpp": "1b1adb5890d0d26baa5405ddc6f32a953b95cc61ce6cd825ecdf7c4b5badfd28",
+        "m4/shaft_check.h": "3ffc7944ce431f05273607263c7ed1068475b6125b9307b0fe178fa2046cd516",
+        "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+        "m4/stream.hpp": "2e23d03a290d3dbbbb6d470729bba4585a4e5f819379743242c777562f13515c",
+        "m4/trace_cost.hpp": "4fd6f0021f1b11a0ec5d522b2d587b9e8dcddcbc3d0032946d01cf1cdd3dbbc0",
+        "m4/witness.hpp": "0702020fd9df27c114b8d2b760d60121aaa0313e3ecb6d5f40b497d751cc9767",
+        "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "plant/flex_arm.hpp": "fb5cb88ed428fb2a54a855fa288ccc8239ef62b448b4b57aded31d07bc37269b",
+        "plant/friction.hpp": "5805670473ffea14ac43778e3f69c0a1f1103d694757557747b6cacebd08e48a",
+        "plant/hand_stop.hpp": "ff9a2c00968f0753d9de258e788bd44a8fe94825d62fccdb3067780aed28435c",
+        "plant/inline.hpp": "b6bb2936f05862ce8728f3d962bc7769eb2dae1fdf5a04c8900fc96d02f9baf8",
+        "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "plant/serial_arm.hpp": "064a8a8f7a1f7b6bdb065d50e3b9e8ec0a9f5458232c4027d61c189bfd542ff2",
+        "plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea"
+      },
+      "table": "0cc6a92ad9aa155b08b48b83f22a91c1c95d631332cd4364536399d1104a188c",
+      "tools": {
+        "clang-23": "clang version 23.1.7",
+        "gcc": "gcc (GCC) 16.2.1 20260810",
+        "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+        "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+      }
+    },
+    "collector": {
+      "assembly": "38f8bd1b90eb719f80a0cf482d82ea32803c963da2f4a42eaa8e8a6ae37b88c4",
+      "code_hash": "b38d551522e764f93b6ebd8a462db5858f95b4735a0ad1eb5f4a28e979140f64",
+      "function_bytes": 1064,
+      "timing": "b1a1cf60ea4301f2d6b7cec3e4d3278b61e241a0f7de806234825913280238e6"
+    },
+    "core": {
+      "asm": "d3218aef83b3d3dd85990f709184a618a28d08960299c60679eab84bdefcdcf1",
+      "code": "159025fa601bd5e9ba62bcb97e1392c1abbe300a5f894c5312c7ec45b735dbc7",
+      "cost": "05ecf631bb72bf50229d64fe1649c1395ade35116713bbb191791ac159b238b5",
+      "flags": [
+        "clang-23",
+        "--target=thumbv7em-none-eabi",
+        "-mcpu=cortex-m4",
+        "-mthumb",
+        "-mfpu=fpv4-sp-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "-mllvm",
+        "-arm-restrict-it"
+      ],
+      "kind": "change",
+      "size": 4088,
+      "step": "6826dd94b5e2cf444f446375352fba3555fe612e97a9ee80125917a58b13351e"
+    },
+    "inputs": {
+      "m4/arm_trial.cpp": "bec5208720f96f03945caa2d2bd6ed7234b25605a8315e20db4ad0176e9aae97",
+      "m4/carry.h": "3e7e63a870db894eae48e63fc837e6a70ec2c58134eb17161b0748846fa65fe5",
+      "m4/execute.hpp": "102c5e01ad8abd53794bedd01f0d0c406654a09453ba6d9ddd810e6c5667d7ce",
+      "m4/live.cpp": "6aa4fdf07ee9ffc9acb580957af76983cc95c8b5d7222c8ad798a293bd62ae32",
+      "m4/step.c": "6826dd94b5e2cf444f446375352fba3555fe612e97a9ee80125917a58b13351e",
+      "m4/witness.hpp": "37ed9915e3415eaf9188f980fc61b6f3b5862200a5e1eb74ab092349264ea558"
+    }
+  },
+  "calls": 1367920,
+  "cases": 58,
+  "inputs": {
+    "arm_loss.py": "d9b73ee60cfec13aa639278be75d0c3b933505a50915ce444eec26ffe8912d98",
+    "arm_trial.py": "d35e1cc1f502fe5bce51079f8444886c069b35c78a6db3c09bf364fd6859516a",
+    "arm_witness.py": "3a2714d21e1c2276c1e991f48b4916e4841d1ec9434d9c686e5b32741c00a183",
+    "catch_path.py": "9f913f78d3bb43126a3b2fa356ee772515c34f5ceba951e80164668abc943152",
+    "contact_stop.py": "be152b6bb83f82c53f171c5f8fe9d263f02dbb838349a46327c3974c5948cd79",
+    "flex_arm.py": "f9fe376cb017e45aa74a4584f02d3e08c7f41bd4fcdfde1a8b02dd21244c5c7f",
+    "limb_budget.py": "ff51890a5d15493f884f29181972c76e2de9c602a24e15fb1b5d40a9c6eb245a",
+    "shaft_word.py": "1cbfcffcc9f861c488da211c78d0e958421e8db780da1c55b606001aae44ded6",
+    "support.py": "58e56ad59389ef866faf630dddbfb49a1de1512f7c0ff5f3d391a76355e516a1"
+  },
+  "packets": [
+    {
+      "ids": [
+        "base_level",
+        "base_lifting",
+        "base_top"
+      ],
+      "load": "2ddd62df803838944e5089914caf9f0b51b7a044d1540a91420385193f2ee25b",
+      "mechanical": "1e1115281afd230b7ad6f1574488d72d23294f244e8fc1c9bd3494f0fc1cecfd",
+      "raw": "5cbf32ac46b4bddcefbb3af41cf76c2e00f86d58c8eaf0089eff858f5129cc7b",
+      "sensors": "8ce648889a3f09cefaeae93cee37b4fcd3a53c4877df6812b241e9933650eb45",
+      "stimulus": "ca0d5573ac1ff3695df11af0bb7aecd4866ee3c78eeec171e90d05de69d63b59",
+      "touch": "bbf47fa09f4429032ecc93583ee9394a4e2d216a190ff8c8933b3eae67909cb2",
+      "veto": "b0c8f95793d4521f9a71b4a57dc33c28ccf861ab6817c8cbaadbafc177c964eb"
+    },
+    {
+      "ids": [
+        "base_lowering",
+        "base_broken",
+        "base_shoulder"
+      ],
+      "load": "9fbe1ea4821b8ed9f2ce4226a65038866742f1ec52d5ff0d56b93941017e224c",
+      "mechanical": "0e48a01fbd94c3e2aa1c8fbcf8cca3561cd9f208281cda462dc3676263ed0839",
+      "raw": "d28c1f3cd948e36fde7a473f4c0563d57cf8e3979e90311603a78484e2588231",
+      "sensors": "9a0b399da9908cfdbe7d637b852cea1a4ae67a7144f1ba31124abf63cd4fc54f",
+      "stimulus": "2c0647e5bdae41596d629c548c2f57869de3563af4601eaa073d1d1ca7927c9b",
+      "touch": "be69f523a9fb692b91e7bacb07263a0b7d3d8bfb6f2992aaa56c95b4cb9be6b0",
+      "veto": "a09eafc20945b7f88bad039ed1a8ce0346e13e11cde7cee36ef73f041cc9fc0b"
+    },
+    {
+      "ids": [
+        "base_elbow",
+        "base_backup",
+        "base_both_main"
+      ],
+      "load": "355d887a2fd7f59a94d9c87031481852d79d1270582ef0147a18ac51bec236ec",
+      "mechanical": "7f06313b5808e251b6edc4504c53690c1a1c343bae8a2fedff8256095464adf0",
+      "raw": "8872df8a1eff82be17228fe79b4bbec9e9350b9816c4c501d775a3be8e3446df",
+      "sensors": "52b443a7f0120f155e841b218df1e04a2f3dd44831d71ff2c999506f6e3c7ccb",
+      "stimulus": "1b8b695590f2626f8ba24822fe09ad24d61a2545ce63b58e0ede9bf4b623899e",
+      "touch": "23455c8646edeb1a10f667509a8e19eda822fe2f6e403721efd9bdaf5be2f603",
+      "veto": "8c877dddf664c6e1c7ee6303314e16ef07f71bab0e01834c6c124e9de6ad0bd3"
+    },
+    {
+      "ids": [
+        "base_both_back",
+        "base_open",
+        "base_slow"
+      ],
+      "load": "6e258ade56d017288e78b392b62ce4f78ca7c70600c09fce6b8b971c1d9d08e7",
+      "mechanical": "da8c810c1b6161f5db3b9fc94f2f7bbac7a00e75447204a2a4eef9a2577e2d16",
+      "raw": "531385f157d99088856665bc2d85eae35cf5b09415a62729a7e1bf65701df49f",
+      "sensors": "af46c8c77d2066fc7bccd229608b6df5e80bdf6bb7eed13b2ec4e28a63c8fb47",
+      "stimulus": "5d7eb1b966d8e7be2d043511e0294ef9cfbed6c5c43bf726fc670dae1a3c2762",
+      "touch": "0a0d3d7ed8a8570a74001dad9487cbce3d7b7c1fb98bd503396d2189cfb76d0f",
+      "veto": "e58dfd9c27bbc06ab8d6069ca697189590f3bf8512f654393a27ebc935da743f"
+    },
+    {
+      "ids": [
+        "base_late",
+        "base_broken_late",
+        "base_more"
+      ],
+      "load": "865fa72b845deca7008b08f47954af58201de2d8ded69c5c26d40cfab8588698",
+      "mechanical": "3c4697d9958eb85e5be57fd6439cdd9ee22f26eee05e6022ed1c94ab19c57353",
+      "raw": "30d7d9a1f610d162a3269401914d9313ad8bae5438aa00cfbc33b55201a03969",
+      "sensors": "7c8d6394dca01904c06dd049a287a3aa2137c422180d0f06a866ee8526aed9eb",
+      "stimulus": "fa399f302615c33191853d38842e8ef93518c04cbd6a3e95103aee12884a8d7c",
+      "touch": "225ca16436e7e5b7830bcc09407fa6a945750b53271608831738cfde3ef1d6ad",
+      "veto": "c360861d9ae6c096d5e1756cc6ea267ea38891ecbf628809d92093b1e5db4680"
+    },
+    {
+      "ids": [
+        "base_instant",
+        "base_weak",
+        "base_spring"
+      ],
+      "load": "ef7a0c239fe3ad5a4d04fb37f0f535f4133032ccbfeebd8ba7604888eae62473",
+      "mechanical": "84b1a03d58a45bec890ae2b08ad817a296b7c83bc60b229bc73542254a60b60c",
+      "raw": "0aebc588374faedd75cdd9a6ad55e55176dd9f9881863d3089d470a6f954e67a",
+      "sensors": "be8734b3e72a7f8f0292479230709f3db92b81db4de528821790834711300ffb",
+      "stimulus": "57882c7fda5510b1169ecb2a25369b24e28fbac3b2fcfee2e1afaba84627df6c",
+      "touch": "344d97bfcc77ca12e0d44a728d5838d1f01ba3237c61233e1aeb49537879d68f",
+      "veto": "7739fb5ebb0fc872c7f864e82c36d2fa43aaa2241cc53c1ef72d78de10032e95"
+    },
+    {
+      "ids": [
+        "base_loose",
+        "base_extra",
+        "base_near"
+      ],
+      "load": "282b37f9d1b11ea558a3f35e92040f1eb8a8a7688d3087404375692f32560336",
+      "mechanical": "6ae021f1dab5cfd663bb6ca3fdb90ade42174d8777912f01a09fb3c2ce3f44ce",
+      "raw": "fb020b7a58939952b7ee27aaa3b7604093797ca94973def31ee2346b4ee9dd3f",
+      "sensors": "5e6386b83e05d5f5342c06a48e860dc2b7902df99bccc6974114951035f14fe8",
+      "stimulus": "438c05063719eebc371d1847198167b922994fbb036174ea03074e4491c19d46",
+      "touch": "2234e4cb21edbacb593a6b332297ac7603548b44e5bf94bfc172ea44c9f37160",
+      "veto": "7482b3e39141196122750357a3c08d7bb60d1377a8661570aab99686df89d650"
+    },
+    {
+      "ids": [
+        "base_remote",
+        "base_fine",
+        "base_fine_broken"
+      ],
+      "load": "3dbb788affeb4490e2ff8a5d61816abe40301327b87b33237a1a87f64154bfdd",
+      "mechanical": "30b25e1ff632304e63ec9f2efe0ec84f7822a3a90d03a7cde3829ed47b5e3a9f",
+      "raw": "d62d7340e3f97d47368435ef2ac920d4f2f438db3592f4f8bc56887454515bc3",
+      "sensors": "37012e7d8fe3db3d3b44ce57e2043bc028085a1e0e35093ac68976588f880bbe",
+      "stimulus": "3c169f245a5c6e2339a540be4b98ead039bf867ec2039a72212f0edd1ce52c19",
+      "touch": "8bd1bdc0203cd26417d6f39be84c36d5053121e92f8cf8b76bfcdbe4c1c03e2e",
+      "veto": "fc3d71618ba13f5c01db83c3c49a6535828ca657f73f614dc2db53e8da6717e5"
+    },
+    {
+      "ids": [
+        "light_level",
+        "light_lifting",
+        "light_top"
+      ],
+      "load": "52df5f2c4a8f8590dadfa38797143cf7d01ec82ab4776a3ef87071ffc5d307de",
+      "mechanical": "48c47732a2e2654698704ca9a3d7f3b00aa1def27142b184cf90a4eb295dfaa1",
+      "raw": "515e63e7d9b03e4e787657f9c55cc6225649eb3b38e33a5670bfc39e9365be11",
+      "sensors": "b072f1c3bab39b48ce883e1dce8eb2059560cce11d2faf41b050afe77585f13f",
+      "stimulus": "ec8500521237d2c0a866d256c15d74695f5434dcdd07fd72781749f67c00cd47",
+      "touch": "94faea3efd5a0ef3b843055e3bb001822fa3e809b0fc8562ac00b3903d070dae",
+      "veto": "26698baf3677ca7015ea615caf73d6aa65b7d57e5f38cab9d53981962f2ef268"
+    },
+    {
+      "ids": [
+        "light_lowering",
+        "light_broken",
+        "light_shoulder"
+      ],
+      "load": "867c16bf58923d07ca05f8acb99b8dca09114bdd54458ae2b1abd79f5084b5c1",
+      "mechanical": "01d1ce674cf280a5cdcaf44adc75f325b2fb068cf61af1e69b1179e1bee0197c",
+      "raw": "d380793dd6984a0170044e52c1c7577cc4073c2382719d2b019622ae7585deb8",
+      "sensors": "5b260538dd35b80ed09387afcf9d31bd80218f4dd91c44b3102348aafc5d706c",
+      "stimulus": "75f24b4ad55428e999960b287262609e6fc54d34730ec9c3b202aa89cbdb64be",
+      "touch": "aaa532eb030334730891d4b5683e0a441cf409658f62817ba702570233bb3295",
+      "veto": "ee7433acf6b7cbfd1beda163d98e5190843d6ded6c9453c20adb5d4789e88bef"
+    },
+    {
+      "ids": [
+        "light_elbow",
+        "light_backup",
+        "light_both_main"
+      ],
+      "load": "a7a268673952cfcb9487f456b6b544189fb0099babdaabe98a3ec2f5abf332b8",
+      "mechanical": "05b906a14d14ce2b6c23c4c957898b0501daa84f87d7d422e1814c0085c6a3a3",
+      "raw": "76c50595527778ee701398697f14c077a82ac295febf4604b6b245b69eb45f90",
+      "sensors": "d81e523891e7db8c6270c5dac6d017d457d72726c5021ba97a24c56a6a28a802",
+      "stimulus": "206614327134a5dbfa511cc25763ce2176f5cf9225addd2399ba6a810f790373",
+      "touch": "b49e9c42da9c78ccb2f541c90fcaea240170b55e3fa47391eeb30b37cf8bc5cb",
+      "veto": "28ab615d14de9aa2fa4a17fee8d52e31a5c7d3a6b0c4dbbf7700e6070cde4311"
+    },
+    {
+      "ids": [
+        "light_both_back",
+        "light_open",
+        "light_slow"
+      ],
+      "load": "f6d0baf8b25b620b07baecbb6db2a78366bd03684f042a0afc51c2533bf5b936",
+      "mechanical": "af51d3315865f40ac8d68d5100934fe2ecd049135cb4cb598daaae3b4615985f",
+      "raw": "5f32fd7ddac3fdcc0a8107121eda2e72ef4e6ad2f1d184b71e939c317be653a2",
+      "sensors": "b0a4d6c20bc335a784fef814ada3f6825df454332a2bc337906ba0ee1320007d",
+      "stimulus": "a84b21b27d43a0aad47142426a712d77b965908d4624da912ad108a50b13f781",
+      "touch": "49a6baed36cc4c0a89e60539ec94494fbf2b632f320659f48cc4681b12370f38",
+      "veto": "b3b026f1f66dfa9120f89e529ead90737f84fa8aeaf34f5c0324b82b04a97fa3"
+    },
+    {
+      "ids": [
+        "light_late",
+        "light_broken_late",
+        "light_more"
+      ],
+      "load": "8030a3f71b3e9bdd7a69ed627e21a95141f73e1d43cf29ca3960f9bdf0771a15",
+      "mechanical": "b8c7c45f8a5b98bcdd6957d511737c93dc81520e69cacc0c1ad90641c661f900",
+      "raw": "559d0b440820f1e940318da27627498aaec13d351374b5b49396f199eddf0365",
+      "sensors": "651e0225acc3060d2d1dbe22cddc885bce68fca5b351c7323c17b037d74fc7db",
+      "stimulus": "25f83a69470d8ab7bc8a251a87e01b11abcefd093cff430a290bf8f8adf75c29",
+      "touch": "b2834ec88f679e989c007c5c4aa51ef842eb4e3ea98fc6d436422bd4baadb1ed",
+      "veto": "e4e494c1658a1e75fdfb4a90306f1f26264c65a6c600e993e92cbdbaad775517"
+    },
+    {
+      "ids": [
+        "light_instant",
+        "light_weak",
+        "light_spring"
+      ],
+      "load": "9aa02921442825794906ac05883f450187b90f520e0a67c354c18893ec9e1a7a",
+      "mechanical": "8d627830b6540be7b0fd56983cb49d0242f2e8fb8c57d15e2682eb04d5690256",
+      "raw": "57dd7e9fd87e1a62d29c722e60cf12918012bf8abbda9028d38d1f9040ba6bf9",
+      "sensors": "25ab4644cb59d067070d725e6d585e7dbe0311eed14e1364630f8885e35d719f",
+      "stimulus": "0f9960dd88a016fa98d7320b7467b727da8456f02ab1d2bb5debd47d36fd637e",
+      "touch": "1f94f96020efeded7a877c2a89e423b05684354d9eb12d1285dce57767aae012",
+      "veto": "3074984f4be68299246131c9271bf2a4f63eae253e7eead4336fc468cfea2b17"
+    },
+    {
+      "ids": [
+        "light_loose",
+        "light_extra",
+        "light_near"
+      ],
+      "load": "9c8fe1cbf306d48859a59edf63ac3a19b216a769dbac08087bd0beced4cb0a6f",
+      "mechanical": "4b9960d392054ca793c83fe30694081375dfaeb9f5e0de24eef5ade6dd1ba0de",
+      "raw": "bfbf8fd6e3b291c0126d8f43b3a95d831d76c6a865ee2ed6720d650bf12a4e74",
+      "sensors": "ff97ad7cbb2226bb84fa395503183046ba1f32e38244dad00f4f65f440cd5693",
+      "stimulus": "b2cc9c306fa3a442a8c23a0fa962abbbd0c2a089f33b1af5b39a4cbf121f36a5",
+      "touch": "6142d4a4fa1c3031c660e504b12e878ed4fcc629fe380410f71024431d042bba",
+      "veto": "4ad5261d564af6a90e4c9566317d0a4a6c0100a698d56d79b4cd21bde801ab3e"
+    },
+    {
+      "ids": [
+        "light_remote",
+        "light_fine",
+        "light_fine_broken"
+      ],
+      "load": "bcb3a32fe3f339a3e54794b74a42b34674429c7cca9368575a50a39a75debb49",
+      "mechanical": "eed60873dc901d4aa0c925ec9315eb66ac80e162370918473bbd4f7b1f881751",
+      "raw": "4cc5772767490d84cc90934e3f29a877dabda88e6d8224ae5c7d810be7d30bd3",
+      "sensors": "39b108304af6281149735628fc54e5f70edc21c4786fc9fb4cc19114a2f6be31",
+      "stimulus": "489b0e188d4640eadc40f862d94da02162c2c43a22ac1f7332c530617503d6ed",
+      "touch": "72f00ee3ce9ff16cb6ec267064cde8f4ad203294141b2ecf0bed95582fb4fc2b",
+      "veto": "9c4670c9485349e86a3b6bc493107c5e5e6949bdf83d9bd50c09517012e96a46"
+    },
+    {
+      "ids": [
+        "base_finest",
+        "base_finest_broken",
+        "light_finest"
+      ],
+      "load": "571dd2f37375d26cb5533b883100aeac8ce367d8ace7f7f57adc7cf0d4f51f97",
+      "mechanical": "01afd2f79e0eb6a7424ff14109880a94045401ec42f3e5ca3e401e40eb97b099",
+      "raw": "1c7d494d9bcb96ab3ec5cc168342425baba7cdd2cf0437d9aa1ccd49fec2c643",
+      "sensors": "51a411330681a8cb88e65b1c7a3a144c312c3c4a7b838b81cff9b2ea68ed6886",
+      "stimulus": "139666f4cc678ff14723dc2c7624a70163c2f8008082d0bf6d1b7fbff33d400b",
+      "touch": "0f11e81689e7acb93eb474ac20768250cc5057f372c3c296d47e6affd4c03f91",
+      "veto": "657e3d478b1f05ea8c4c2591906cd5075dcd433465600817b813fa597cc40387"
+    },
+    {
+      "ids": [
+        "light_finest_broken",
+        "held_missing",
+        "held_main"
+      ],
+      "load": "075ab639d5c63fdc4c84a75774f15739ff3e13698b390909c78a04ec2532d1e9",
+      "mechanical": "80545df91ba556a04c82237510e882cf18abce5b1b6f4eaab047e5032a4ac9c9",
+      "raw": "3680f98d04e2f7e960db886b93ee10bf70b799ca0ea207d4a58137e5f5a3e252",
+      "sensors": "3dbb7db453a2742bc159b9a02f86e0c37aea82dfffb80abdcde018bedad4fccc",
+      "stimulus": "dfa299da7b7c69ce68d764e07374a9480010035f1bf1ce310a6cff6066010a94",
+      "touch": "0de9c0f615219f3568a435cd3044f9a768c0b5f81c19e261c29cc292d4c1afe6",
+      "veto": "9f3504829f8d5ca9f7622bc66a778180671714d4e202841d45c83c16232d8c98"
+    },
+    {
+      "ids": [
+        "held_fast",
+        "held_late",
+        "long_up"
+      ],
+      "load": "65ade198975bbfd53388fe22f12b771a46fdc02e5394087735daed7adb1856c4",
+      "mechanical": "66054b8d2b72539e2d03887c41e54d935cec79a7a55768c0428d125c45837962",
+      "raw": "7a1b9102cc930870f7d8ee9560e52916c1c4952d70322b5fa8b969e54801b59e",
+      "sensors": "ce34b9a53fad65b50309758a5d441ebe5d132f9357c6bc0303d5bf89e58bea6d",
+      "stimulus": "730b705509d992fc70bf3745e842595ca7a87db14bab47c149e244d374a864e9",
+      "touch": "8b5430c58612ed1f0e730de401be2d1dd34ef86ad9300ca5496dc32cc22c6d9c",
+      "veto": "577db1f1d733a0adf7a828e9fac79abbd067d23d4545849c7cd9c37d8646039d"
+    },
+    {
+      "ids": [
+        "long_down"
+      ],
+      "load": "de535b81db2e0780b9911e230b2aea7ec8d6b296fba92c9076d029846a727d20",
+      "mechanical": "edf0196327c2157f97b03d6d2907d985d1b3461b50708a79c3174096eeb42552",
+      "raw": "c9bd2c8b6bc49398ebf52045e0ccc3bb08537efe931db6bfa311217034b20de2",
+      "sensors": "7224b12ce589906d7931d0f097c36d6f7fc76577e7c717c7413824e9c8f087dc",
+      "stimulus": "ddd76151fd4e88a1e1e6c3b9ec795777d2d6fd7a1fce52fadaee4dbe00deffce",
+      "touch": "d3d417c29b838c6109cb34255d89fcad0f0da289b4573418607d6be328639cda",
+      "veto": "0e289df974742077b81d3c7978170a80d9257101c427a0e6295b022d7d975c7c"
+    }
+  ],
+  "reference": {
+    "options": [
+      "g++",
+      "-O2",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "reference": "501 matrix states, spring step, braking work and separated shaft",
+    "sources": {
+      "revc/plant/flex_arm.hpp": "fb5cb88ed428fb2a54a855fa288ccc8239ef62b448b4b57aded31d07bc37269b",
+      "revc/plant/friction.hpp": "5805670473ffea14ac43778e3f69c0a1f1103d694757557747b6cacebd08e48a",
+      "revc/plant/serial_arm.hpp": "064a8a8f7a1f7b6bdb065d50e3b9e8ec0a9f5458232c4027d61c189bfd542ff2",
+      "revc/plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea",
+      "revc/test/flex_arm.cpp": "4bf6d94d3b72b5e06a53f931039e3f3c7619834038040a52cb95dc3c80bc6e7c"
+    },
+    "version": "g++ (GCC) 16.2.1 20260810"
+  },
+  "refinement": {
+    "length": 4,
+    "sha256": "06e70e3ba49b028e240db095447d3bf86c1a1d5db96d2a51bed197a048a15aac"
+  },
+  "results": {
+    "length": 58,
+    "sha256": "91fb41a203e73e8e9496832fc62fcf3005c61911fa14d027fce8361288b5c465"
+  },
+  "states": {
+    "length": 58,
+    "sha256": "a80d612bba7f23947c6c7dedd8625e41574524d0cc8a2ecc5a9a11e84d05d500"
+  },
+  "traces": {
+    "length": 12261,
+    "sha256": "dc376afc658579b71c70ab07c02620962e805880b8dc14b5aac412f91a12eb94"
+  }
+}
