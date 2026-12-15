@@ -33,8 +33,11 @@ def specimen(i,skin,seed=SEED,style="mechanics",stage=CENTER):
     w=fixture(i,stage,style,seed)
     p=variety(seed)[i]
     gap=(.21+1.49*p[0])*1.e-3
-    for j,key in enumerate(("face_mass","face_spring","face_knee","face_stiff","face_dash","face_curve")):
+    for j,key in enumerate(("face_mass","face_spring","face_knee","face_stiff","face_dash","face_curve","face_web")):
         if key in skin: w[key]=skin[key]*(.8+.4*p[j+1])
+    if "face_span" in skin: w["face_span"]=skin["face_span"]*(.95+.10*p[8])
+    for key in ("face_ramp","face_visc"):
+        if key in skin: w[key]=skin[key]
     return gap,w
 
 

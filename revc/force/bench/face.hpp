@@ -12,6 +12,45 @@ struct Face {
 
     // Discrete derivative of the two elastic energies. Avoid
     // subtracting adjacent potentials near zero travel.
+    static double extension(double shift,double length,double span) {
+        return sq(shift)/(length+span);
+    }
+    double web_energy(double x) const {
+        if(!w.face_web) return 0.;
+        double l=w.face_span;
+        double u=extension(x,std::sqrt(sq(l)+sq(x)),l);
+        return w.face_web*sq(l*u);
+    }
+    // An optional parallel support has a uniform distribution of
+    // closing distances. Integrate the linear springs in the engaged
+    // portion. A zero width retains the original single spring.
+    static double difference(double a,double b,double d) {
+        double u=max(0.,a), v=max(0.,b);
+        if(!u && !v) return 0.;
+        double duty=(u && v) ? 1. : (v-u)/d;
+        return duty*(sq(u)+u*v+sq(v));
+    }
+    double backing(double a,double b,double d) const {
+        double r=w.face_ramp;
+        if(!r) {
+            double l=max(0.,a), h=max(0.,b);
+            if(!l && !h) return 0.;
+            double fraction=(l && h) ? 1. : (h-l)/d;
+            return w.face_stiff*.5*(l+h)*fraction;
+        }
+        return w.face_stiff/(6.*r)*(difference(a,b,d)-difference(a-r,b-r,d));
+    }
+    double stored(double shift) const {
+        double u=max(0.,shift-w.face_knee);
+        if(!w.face_ramp) return .5*w.face_stiff*sq(u);
+        double v=max(0.,u-w.face_ramp);
+        return w.face_stiff/(6.*w.face_ramp)*(u*sq(u)-v*sq(v));
+    }
+    double viscous(double shift,double relative) const {
+        if(!w.face_visc) return 0.;
+        double a=shift-w.face_knee, d=h*relative;
+        return max(-1.,w.face_visc*relative)*backing(a,a+d,d);
+    }
     double tension(double shift,double relative) const {
         const double a=shift, d=h*relative, b=a+d;
         double mean=.5*(a+b);
@@ -24,19 +63,28 @@ struct Face {
                        (abs(b)*b*b-abs(a)*a*a)/(3.*d));
             pressure+=.5*w.face_curve*x;
         }
+        if(w.face_web) {
+            // The spokes lengthen from L to sqrt(L^2+x^2). A linear
+            // pre-tension term is in face_spring. This difference
+            // quotient integrates the remaining stored energy exactly.
+            double l=w.face_span;
+            double r=std::sqrt(sq(l)+sq(a)), t=std::sqrt(sq(l)+sq(b));
+            double da=extension(a,r,l), db=extension(b,t,l);
+            pressure+=w.face_web*sq(l)*(da+db)*(a+b)/(r+t);
+        }
         if(w.face_stiff) {
-            double l=max(0.,a-w.face_knee), r=max(0.,b-w.face_knee);
-            if(l || r) {
-                double fraction=(l && r) ? 1. : (r-l)/d;
-                pressure+=w.face_stiff*.5*(l+r)*fraction;
-            }
+            double extra=backing(a-w.face_knee,b-w.face_knee,d);
+            pressure+=extra*max(0.,1.+w.face_visc*relative);
         }
         return pressure;
     }
     double energy(double y) const {
         double d=y-z;
-        return .5*(w.face_mass*sq(speed)+w.face_spring*sq(d)
-                   +w.face_stiff*sq(max(0.,d-w.face_knee))
+        if(!w.face_web && !w.face_ramp)
+            return .5*(w.face_mass*sq(speed)+w.face_spring*sq(d)
+                       +w.face_stiff*sq(max(0.,d-w.face_knee))
+                       +w.face_curve/3.*abs(d)*sq(d));
+        return web_energy(d)+stored(d)+.5*(w.face_mass*sq(speed)+w.face_spring*sq(d)
                    +w.face_curve/3.*abs(d)*sq(d));
     }
 

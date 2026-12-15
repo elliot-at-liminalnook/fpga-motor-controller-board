@@ -161,3 +161,24 @@ Use `coating.Layer.inputs()` as world parameters with zero relaxation weights. T
 ## Inspect the plate and backing
 
 Run `python3 -B -m revc.force.spokes` for two calculations of strip extension. Run `python3 -B -m revc.force.plate` for the [support and tipping study](../../docs/rev-c/force/PLATE.md). `plate.static` returns lateral displacement, centre travel and angle times plate radius in metres, the internal forces and the smallest eigenvalue of the local stiffness. The last quantity is a local equilibrium check.
+
+## Squeeze gently, strongly and gently again
+
+Use `python3 -B -m revc.force.NAME` in this order. Keep the [cycle](../../docs/rev-c/force/GRIP.md) separate from `switched`, which owns the older `transition.csv` evidence.
+
+1. `transition` checks nine changes against the first mechanism. It writes individual rows to `revc/out/force/grip_cycle.csv`.
+2. `grip_drive` compares motor reduction and the travel predictor with equal requests.
+3. `grip_search` replays the training search on a small set of earlier cases. Individual scores go to `revc/out/force/grip_search_all.csv`. The final row of `evidence/grip_search.csv` supplies the settings used by the next test.
+4. `grip_panel` compares the settings and alternatives on new cases. Individual results go to `revc/out/force/grip_panel_all.csv`.
+5. `grip_edges` reads the selected examples, reconstructs the score and reruns difficult cases with smaller time steps and explicit electrical switching.
+
+Use the following in Python to replay one row. Inspect `request`, `estimated` and `actual` in newtons. The field `peak` gives the highest substep. `planned` gives the extra reference speed in m/s. `probe` gives encoder travel in metres from the light-load threshold.
+
+```python
+from revc.force.grip_panel import selected
+from revc.force.transition import PANEL, cycle, measure
+
+settings = selected()
+trace = cycle(3, seed=PANEL, **settings)
+print(measure(trace, settings["plan"]))
+```

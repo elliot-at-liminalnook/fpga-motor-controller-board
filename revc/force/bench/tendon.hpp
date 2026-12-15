@@ -186,6 +186,7 @@ struct Joint {
             double check=pad.press(face.z-surface+.5*h*f,lost);
             require(abs(elastic-check)<2.e-9*(1.+abs(check)),"contact iteration");
             double energy=h*w.face_dash*sq(b-f);
+            if(w.face_visc) energy+=h*(b-f)*face.viscous(y-face.z,b-f);
             face.dissipated+=energy;
             face.speed=2.*f-face.speed;
             face.z+=h*f;

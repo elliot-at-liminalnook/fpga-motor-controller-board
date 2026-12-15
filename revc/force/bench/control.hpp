@@ -1,6 +1,7 @@
 #pragma once
 #include "base.hpp"
 #include "sensors.hpp"
+#include "travel.hpp"
 
 // Compile the original C function untouched in its own namespace. The
 // alternate build uses the previously checked fractional PWM remainder.
@@ -91,6 +92,7 @@ inline double alpha(double time) {return time>0. ? -std::expm1(-dt/time) : 1.;}
 struct Feedback {
     const Loop& c;
     Map table;
+    Planner travel;
     double current=0., trim=0., est=0., memory=0., orientation=0., last=0.;
     double old_angle=0., position=0., velocity=0., first=0., braking=0.;
     double last_force=0., previous_q=0.;
@@ -100,7 +102,7 @@ struct Feedback {
     unsigned next=0;
     std::array<double,129> queue{};
     Feedback(const Loop& controller, Map learned)
-        : c(controller), table(learned), est(c.initial),
+        : c(controller), table(learned), travel(c), est(c.initial),
           a_angle(alpha(c.smoothing)), a_force(alpha(1./(tau*c.force_hz))),
           obs(alpha(1./(tau*c.bandwidth))), lead(alpha(1./(tau*c.rate_hz))), a_slow(alpha(1./(tau*c.boost_hz))),
           a_drift(c.follow_hz ? alpha(1./(tau*c.follow_hz)) : 0.) {
@@ -165,7 +167,8 @@ struct Feedback {
         if(c.command==3.) {
             // Shift a virtual spring in response to the measured pressure.
             // Actual motion unwinds the spring, even during sensor delay.
-            double error=valid ? request-est : 0.;
+            if(c.plan) travel.apply(request,valid && !withdraw,est,position,speed_limit);
+            double error=valid ? (c.plan ? travel.match : request)-est : 0.;
             double rate=c.integrate*error;
             if(speed_limit) {
                 double limit=c.anchor*speed_limit;
@@ -189,6 +192,7 @@ struct Feedback {
                 double limit=c.anchor*c.follow_speed;
                 drift=clamp(drift+a_drift*(retreat/dt-drift),-limit,limit);
                 double share=c.follow_above ? clamp(abs(est)/c.follow_above-1.,0.,1.) : 1.;
+                if(c.plan_pause) share*=max(0.,1.-abs(travel.speed)/c.plan_pause);
                 rate+=c.follow_share*share*drift;
                 if(speed_limit) {
                     double max_rate=c.anchor*speed_limit;
@@ -217,6 +221,11 @@ struct Feedback {
                     extra_speed=max(0.,approach*allowed-max(v,0.));
                     rate+=c.anchor*extra_speed;
                 }
+            }
+            if(c.plan) {
+                double max_rate=c.anchor*speed_limit;
+                rate=clamp(rate+c.anchor*travel.speed,-max_rate,max_rate);
+                desired+=c.plan_drag*c.damping*travel.speed;
             }
             double next_force=memory-retreat+dt*rate;
             double available=c.cap*c.factor;

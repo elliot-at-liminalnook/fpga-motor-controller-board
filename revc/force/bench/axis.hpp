@@ -58,6 +58,7 @@ struct Axis {
         int steps=int(c.samples*w.refine);
         p.largest=0.;
         if(p.edges.active) p.edges.begin(drive);
+        double minimum=1.e20, free_fraction=0.;
         double peak=0., mean=0., charge=0., joint=0., dry=0., stopped_time=0., layer=0.;
         for(int k=0;k<steps;++k) {
             p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),u.surface,u.external,
@@ -72,6 +73,8 @@ struct Axis {
             stopped_time+=p.joint.stick;
             mean+=p.actual;
             peak=max(peak,p.actual);
+            minimum=min(minimum,p.actual);
+            if(!p.actual) free_fraction+=1.;
             charge+=p.q;
         }
         Trace y{};
@@ -87,6 +90,7 @@ struct Axis {
         }
         y.request=u.target; y.estimated=control.est; y.sensed=sensed;
         y.actual=mean/steps; y.peak=peak;
+        y.least=minimum; y.free_fraction=free_fraction/steps;
         y.carrier=p.joint.y; y.carrier_speed=p.joint.u;
         y.inward=layer/steps; y.layer_J=p.joint.face.dissipated;
         y.finger=w.face_mass ? p.joint.face.z : y.carrier;
@@ -97,6 +101,7 @@ struct Axis {
         y.indicated=control.orientation; y.magnet=p.magnetic;
         y.trim=control.trim; y.amps=amps; y.q=charge/steps;
         y.extra_speed=control.extra_speed;
+        y.planned=control.travel.speed; y.scale=control.travel.scale; y.probe=control.travel.span_x;
         y.q_adc=drive.q; y.d_adc=drive.d;
         y.pu=drive.pwm[0]; y.pv=drive.pwm[1]; y.pw=drive.pwm[2];
         y.max_amp=p.largest; y.heat=p.heat; y.source=p.dc; y.work=p.work;

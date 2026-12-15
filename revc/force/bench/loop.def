@@ -61,3 +61,22 @@ FIELD(seek_below, 0.04)  // N, stop adding this contribution above the limit
 FIELD(retreat, 0.)        // m/s, shift the reference toward the initial position
 FIELD(clearance, 0.)      // m, extra opening beyond the initial position
 FIELD(return_hz, 21.)     // Hz, taper while returning
+
+// Optional displacement estimate for a planned, already loaded move.
+FIELD(plan, 0.)           // fraction of predicted speed to add
+FIELD(plan_surface, .0014) // metres at one newton
+FIELD(plan_hz, 100.)      // velocity smoothing in Hz
+FIELD(plan_face, 1.)      // contribution of the low force spring
+FIELD(plan_slew, 125.)    // N/s, ignore unscheduled steps
+FIELD(plan_drag, 0.)      // fraction of active damping on predicted speed
+FIELD(plan_fit, 0.)       // Hz, adapt the stroke estimate during loaded motion
+FIELD(plan_span, 19.)     // Hz, compare recent displacement to modeled change
+FIELD(plan_lag, 0.)       // s, match request used for error to sensor delay
+FIELD(plan_release, 1.)   // multiplier for the yielding surface during unload
+FIELD(plan_web, 0.)       // N/m^3, estimate held by controller
+FIELD(plan_linear, 25.)   // N/m, pre-tension contribution
+FIELD(plan_stop, 0.)        // m, expected secondary support clearance
+FIELD(plan_support, 0.)     // N/m, estimated final backing stiffness
+FIELD(plan_ramp, 0.)        // m, estimated range of secondary clearances
+FIELD(plan_light, 0.)       // gain for initial compliance measurement
+FIELD(plan_pause, 0.)       // m/s, fade following during planned travel

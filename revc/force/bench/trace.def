@@ -4,6 +4,8 @@ FIELD(estimated, 0.)
 FIELD(sensed, 0.)
 FIELD(actual, 0.)
 FIELD(peak, 0.)
+FIELD(least, 0.)           // smallest contact reaction at a substep
+FIELD(free_fraction, 0.)   // fraction of substeps with zero force
 FIELD(x, 0.)
 FIELD(v, 0.)
 FIELD(theta, 0.)
@@ -47,3 +49,6 @@ FIELD(carrier_speed, 0.)  // its velocity
 FIELD(inward, 0.)         // force through the compliant outer layer
 FIELD(layer_J, 0.)        // energy dissipated in that layer
 FIELD(extra_speed, 0.)     // m/s from the explicit approach or withdrawal rule
+FIELD(planned, 0.)         // proposed motion in m/s from force history
+FIELD(scale, 0.)           // inferred compliance scale
+FIELD(probe, 0.)           // measured travel on light contact in m

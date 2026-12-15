@@ -110,6 +110,9 @@ inline void check(const World& w, const Loop& c) {
             !(w.indenter || w.film || w.elasticity)),"coating parameters");
     require(w.face_mass>=0. && w.face_dash>=0. && w.face_spring>=0.
          && w.face_knee>=0. && w.face_stiff>=0. && w.face_curve>=0.
+         && w.face_web>=0. && w.face_span>=0. && ((w.face_web>0.)==(w.face_span>0.))
+         && (!w.face_web || (w.face_mass>0. && !w.face_curve))
+         && w.face_visc>=0. && w.face_ramp>=0. && (!(w.face_visc || w.face_ramp) || w.face_stiff>0.)
          && (w.face_mass ? (w.face_spring>0. && w.series>0.) :
              !(w.face_spring || w.face_knee || w.face_stiff || w.face_dash || w.face_curve)),
          "contact layer");
@@ -145,6 +148,16 @@ inline void check(const World& w, const Loop& c) {
          "map prediction");
     require(whole(c.command,0,3) && !(c.command==2. && c.damper==3.) && c.smoothing>=0. && whole(c.delay,0,128)
          && c.force_hz>0. && c.push>=0. && c.integrate>=0., "feedback");
+    require(c.plan>=0. && c.plan<=2. && c.plan_hz>0. && c.plan_surface>=0.
+         && c.plan_surface<=.02 && c.plan_face>=0. && c.plan_face<=2.
+         && c.plan_stop>=0. && c.plan_ramp>=0. && c.plan_support>=0.
+         && (!c.plan_support || (c.plan_web && c.plan_ramp && c.plan_stop))
+         && c.plan_light>=0. && c.plan_light<=2. && c.plan_pause>=0.
+         && c.plan_web>=0. && c.plan_linear>0.
+         && c.plan_fit>=0. && c.plan_fit<=500. && c.plan_span>0.
+         && c.plan_lag>=0. && c.plan_lag<=.005 && c.plan_release>=0.
+         && c.plan_release<=2. && c.plan_slew>0. && c.plan_drag>=0. && c.plan_drag<=1.
+         && (!c.plan || (c.command==3. && c.velocity_limit>0.)), "travel estimate");
     require(c.seek>=0. && c.retreat>=0. && c.clearance>=0. && c.return_hz>0.
          && c.seek_scale>0. && c.seek_hz>0. && c.seek_below>0.
          && (!(c.seek || c.retreat) || (c.command==3. && c.damper==4.

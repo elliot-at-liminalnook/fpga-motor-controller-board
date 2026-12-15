@@ -101,3 +101,9 @@ FIELD(contact_law, 0.)     // 1 bonded nu=.49, 2 bonded nu=.50, 3 sliding backin
 FIELD(indenter, 0.)        // relative radius of curvature in m
 FIELD(film, 0.)            // normal thickness, m
 FIELD(elasticity, 0.)      // Young's modulus in Pa
+
+// Exact axial stretch of symmetric pre-tensioned spokes.
+FIELD(face_span, 0.)       // m, horizontal free length at rest
+FIELD(face_web, 0.)        // N/m^3, initial cubic term above the linear force
+FIELD(face_ramp, 0.)       // m, distribution width of support clearances
+FIELD(face_visc, 0.)       // s/m, dissipation per unit support load
