@@ -1,0 +1,115 @@
+{
+  "code": {
+    "assembly": "72703a369cca16782921222fbbc726f5e14cb19ff48f95c2cc758cbeeeaa3e5e",
+    "candidate": {
+      "ABI": "9760ebee1faaa7c106f801ed2f246a54512c6a6cedcff00cf3b8f3c731827320",
+      "disassembly": "aa7663b506ffb8a6906d2d93a378d0c71dd7b1df806d67eb113244b44ad7e46f",
+      "object": "32b184d530d6fba660e30a638e74a7a3f5b317884808e4ea9938e3ddd81ef035",
+      "size": 2936,
+      "step": "137752e043822216c54bf76a9e4d0497b34631009cc95184dbebdce9e6c5d6a1"
+    },
+    "capture": {
+      "assembly": "3a156c67fc1500227cacb768666a9d8c67b11f4da73f539f29a420c0a98cc490",
+      "code_hash": "ad01dc9faa5f25be1791a603876e8ac911934b96e0e402e7896e7e513cc7d841",
+      "function_bytes": 518
+    },
+    "code_hash": "103596b998a19c3d6a958be8ce6831abe6473cf7347a92fb8ab1c6c0291461fc",
+    "compile": [
+      "clang-23",
+      "--target=thumbv7em-none-eabi",
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfpu=fpv4-sp-d16",
+      "-mfloat-abi=hard",
+      "-std=c11",
+      "-O3",
+      "-ffp-contract=off",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-nostdinc",
+      "-Werror",
+      "-Wall",
+      "-Wextra",
+      "-c"
+    ],
+    "function_bytes": 2516,
+    "host": {
+      "dyno.cpp": "388bc3618f368ef591d7d9fbfad4618e415c455693bddba343c91377ebdd7b96",
+      "live.cpp": "cb2190f31f729ca387389b69ef7119eeadb502565de80b6e7bd5b257274c69ab"
+    },
+    "libraries": {
+      "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+      "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+    },
+    "native": [
+      "g++",
+      "-B/usr/bin/",
+      "-std=c++17",
+      "-ffp-contract=off",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/arch/usr/include",
+      "-L/arch/usr/lib"
+    ],
+    "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+    "shared_objects": [
+      "ld-linux-x86-64.so.2",
+      "libLLVM.so.23.1",
+      "libc.so.6",
+      "libclang-cpp.so.23.1",
+      "libdebuginfod.so.1",
+      "libm.so.6",
+      "libstdc++.so.6",
+      "libzstd.so.1"
+    ],
+    "sources": {
+      "m4/collect.c": "2510e4e8c41820841ea4c78186f39b709a4383e9f328ef09f2753066bae765f6",
+      "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
+      "m4/dyno.cpp": "939adb119a323ed712fcdceb284c4270769deb4973cb49ff5f346bf96407231c",
+      "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+      "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+      "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+      "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+      "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+      "plant/dynamometer.hpp": "c593f8463054bcf75fc152945e8e5e7477cdbc6619a488ba3a1c91066d14d82c",
+      "plant/effort.hpp": "0e14d70afef92308fda731733dd6085754215f9aee80744f8fc1ffd1ab26798f",
+      "plant/link.hpp": "45fe9b72a89d455b6a2d92b038d142216608de23f2a9fb7c11d6d6f218569109",
+      "plant/loadcell.hpp": "f26ae29a8320e0b2de43ed50410dbbd59443ddc3a5e65b7b96c47134eb3442bf",
+      "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+      "plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea",
+      "plant/torque_guard.hpp": "a73023bd097d42b546491b253f8a3d94ebba9edfa3d10cef1037d6881ff78301",
+      "plant/trim.hpp": "f36ac019caba88c281e3c511ac41a4470532f287873952875d92b005bee18daa"
+    },
+    "tools": {
+      "clang-23": "clang version 23.1.7",
+      "gcc": "gcc (GCC) 16.2.1 20260810",
+      "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+      "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+    }
+  },
+  "fixture": "e874820ecad4ee8a1021811f8e77822071f4eff4952a13e8c6669d8b42f4bf0c",
+  "groups": [
+    {
+      "input": "ec158f6bca930d8951136643a7d4301c03d954d153ba3d370250bf41f973c076",
+      "output": "e34be58a477422831ccb849a88e57d4a21b0bba0cb9b9db9b8d916693591ce61"
+    },
+    {
+      "input": "30d9431b50374a76b546554754e055bce0a06c2a3ca1d45c699c3ebb271b5a31",
+      "output": "04eede54c062de35bb4e9966ea1e71c6c5774aaf5d18207f3c91dbddf97df5fe"
+    },
+    {
+      "input": "302674cd900a660720a60623924fe34c5163dfc29860c21684c1da0782cb7c11",
+      "output": "d870bd097d1ae9ba73a4d3c0fda4d480974d3c62c6d6a8353bbcd379fee520d2"
+    },
+    {
+      "input": "5b5fba0fe47a3f4f20919f0c4a4a1b716410f427fb37e010f7ec335c377452cd",
+      "output": "6d8e1fe8dfdae1e4891a32a46c4d9ea0977b1d9482ed194f279aa9e88b2a1b67"
+    }
+  ],
+  "kernel": "0ab9d1f91d7fb22880074ae7d9cfd7e4e39dfdcaa89ede57dbcb36102ac744aa",
+  "method": "84eb0714614c014db4d129b498899252ffcf9b804b1be54b2a7c1e0b09028467"
+}

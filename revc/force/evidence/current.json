@@ -1,0 +1,87 @@
+{
+  "code": {
+    "assembly": "72703a369cca16782921222fbbc726f5e14cb19ff48f95c2cc758cbeeeaa3e5e",
+    "capture": {
+      "assembly": "3a156c67fc1500227cacb768666a9d8c67b11f4da73f539f29a420c0a98cc490",
+      "code_hash": "ad01dc9faa5f25be1791a603876e8ac911934b96e0e402e7896e7e513cc7d841",
+      "function_bytes": 518
+    },
+    "code_hash": "103596b998a19c3d6a958be8ce6831abe6473cf7347a92fb8ab1c6c0291461fc",
+    "compile": [
+      "clang-23",
+      "--target=thumbv7em-none-eabi",
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfpu=fpv4-sp-d16",
+      "-mfloat-abi=hard",
+      "-std=c11",
+      "-O3",
+      "-ffp-contract=off",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-nostdinc",
+      "-Werror",
+      "-Wall",
+      "-Wextra",
+      "-c"
+    ],
+    "function_bytes": 2516,
+    "libraries": {
+      "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+      "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+    },
+    "long_host": "cb2190f31f729ca387389b69ef7119eeadb502565de80b6e7bd5b257274c69ab",
+    "native": [
+      "g++",
+      "-B/usr/bin/",
+      "-std=c++17",
+      "-ffp-contract=off",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/arch/usr/include",
+      "-L/arch/usr/lib"
+    ],
+    "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+    "shared_objects": [
+      "ld-linux-x86-64.so.2",
+      "libLLVM.so.23.1",
+      "libc.so.6",
+      "libclang-cpp.so.23.1",
+      "libdebuginfod.so.1",
+      "libm.so.6",
+      "libstdc++.so.6",
+      "libzstd.so.1"
+    ],
+    "sources": {
+      "m4/collect.c": "2510e4e8c41820841ea4c78186f39b709a4383e9f328ef09f2753066bae765f6",
+      "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
+      "m4/dyno.cpp": "939adb119a323ed712fcdceb284c4270769deb4973cb49ff5f346bf96407231c",
+      "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+      "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+      "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+      "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+      "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+      "plant/dynamometer.hpp": "c593f8463054bcf75fc152945e8e5e7477cdbc6619a488ba3a1c91066d14d82c",
+      "plant/effort.hpp": "0e14d70afef92308fda731733dd6085754215f9aee80744f8fc1ffd1ab26798f",
+      "plant/link.hpp": "45fe9b72a89d455b6a2d92b038d142216608de23f2a9fb7c11d6d6f218569109",
+      "plant/loadcell.hpp": "f26ae29a8320e0b2de43ed50410dbbd59443ddc3a5e65b7b96c47134eb3442bf",
+      "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+      "plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea",
+      "plant/torque_guard.hpp": "a73023bd097d42b546491b253f8a3d94ebba9edfa3d10cef1037d6881ff78301",
+      "plant/trim.hpp": "f36ac019caba88c281e3c511ac41a4470532f287873952875d92b005bee18daa"
+    },
+    "stimulus": "d20454e8ab37b5f6e6f2a78b9583cac6ed5a6f8971cdd179a799626744263dbc",
+    "tools": {
+      "clang-23": "clang version 23.1.7",
+      "gcc": "gcc (GCC) 16.2.1 20260810",
+      "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+      "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+    }
+  },
+  "method": "d1951f5df091577d0a7849adefb4687f7c73ca80d4377bc230d0cf960380b983",
+  "raw": "9171e4508a66e1686746c919f8964ca181d2c81c8bef8054bc49b5d53613d34d"
+}

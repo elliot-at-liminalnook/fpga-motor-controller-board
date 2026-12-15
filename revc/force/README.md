@@ -27,3 +27,14 @@ The original receipt covers the files tracked at `e33eba8`. It deliberately reje
 Run `python3 -B -m revc.force.metrology --fetch` once to retrieve the public ZIP directly from NIST if absent. Check it offline afterward with `python3 -B -m revc.force.metrology`. The [source log](../../docs/rev-c/force/SOURCES.md) gives hashes and editions. The [analysis](../../docs/rev-c/force/METROLOGY.md) distinguishes the original measurements from our statistics. No public data files are committed.
 
 Run `python3 -B -m unittest discover -s revc/force/tests -t .` for analytical tests and deliberately broken inputs. `--record` on an experiment replaces its reference tables. Do not use it to check outcomes.
+
+## Test current conversion and friction compensation
+
+Run after the clamp tests. The [diagnosis](../../docs/rev-c/force/CURRENT.md) explains why a successful run can contain excessive force. These experiments use temporary copies of the [Arm fixtures](../m4/), the original package and tool checks and no device access. Only `modulator` changes the emulated current control function. Its C arithmetic is compiled for both Cortex-M4 emulation and native comparison. The edge code changes only the outer task on the host and varies friction independently of the controller.
+
+```sh
+python3 -B -m revc.force.current
+python3 -B -m revc.force.sampling
+python3 -B -m revc.force.modulator
+python3 -B -m revc.force.edges
+```
