@@ -1,0 +1,124 @@
+{
+  "citations": [
+    [
+      "Texas Instruments",
+      "https://www.ti.com/lit/ds/symlink/lmg1210.pdf",
+      "SNOSD12D pp. 5\u20139"
+    ],
+    [
+      "uPI Semiconductor",
+      "https://www.upi-semi.com/wp-content/uploads/2022/01/uP1966E-DS-P0100.pdf",
+      "DS-P0100 pp. 8\u20139"
+    ]
+  ],
+  "harness": "0b939e1735c24ed5a230f0aaa48d1683eb492bb2960f1a5b1d6ea267279e7b5b",
+  "ngxyce": {
+    "exe": "/nix/store/xmcdxf82pwjly2chykywmqw6aryf8jwp-xyce-7.10.0/bin/Xyce",
+    "ngspice": {
+      "contributors": "ngspice team and Berkeley",
+      "license": "Berkeley and component notices in the ngspice distribution",
+      "package": "ngspice 47-1",
+      "sha256": "3e0f126c93dc66ac2b80ac3043eba5c57b0ee545aa323cdc06f59b3d86f6a70e",
+      "upstream": "https://ngspice.sourceforge.io/"
+    },
+    "nix_pins": {
+      "nix_runtime.py": "c5d42eab7a0d5a183e5a2cbe3e7180ca7d6bead853410317a6648fcd3a24ed0c",
+      "provenance.py": "63b5fad11876f3933b48b93360b810c4201a7212dc76c12a1fc45084104afe36",
+      "xyce-runtime.json": "577d9c47ef8d7ce629755296c76c29fe314e5a2cf5b56654a12c1acdd286057a"
+    },
+    "packages": 17,
+    "xyce": {
+      "authors": "National Technology & Engineering Solutions of Sandia, LLC and Xyce contributors",
+      "commit": "a592a42ae7472151d1c8e3bca0ca62d27476f2f3",
+      "git_tree": "36a2f69ed8a0731e879c86636ed5b308b4f3f7ee",
+      "github_verification": "unsigned",
+      "license": "GPL-3.0-or-later",
+      "notices": {
+        "COPYING": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      "sha256": "db520c6376f8acda00ea87fae62da9af355b4e62448ef3aa947259a96d5cd882",
+      "url": "https://github.com/Xyce/Xyce",
+      "version": "Release-7.10.0"
+    }
+  },
+  "paths": {
+    "ti": [
+      {
+        "saturation": 1.335191071787663,
+        "slope": 0.05862746884437876,
+        "voltage": 0.9932499666257081
+      },
+      {
+        "saturation": 2.6645310681179306,
+        "slope": 0.1629502048973588,
+        "voltage": 1.138749385713573
+      }
+    ],
+    "upi": [
+      {
+        "saturation": 1.7533282172306612,
+        "slope": 0.0,
+        "voltage": 1.193305737160096
+      },
+      {
+        "saturation": 3.833933722712135,
+        "slope": 0.0,
+        "voltage": 1.5248394109740182
+      }
+    ]
+  },
+  "simulations": [
+    {
+      "sha256": "95bc6ed91a8f16fbe7a71ca426082ee72ab028ef5ead22dc211c377bcbcb95a7",
+      "solver": "ngspice",
+      "steps": 3080,
+      "warnings": []
+    },
+    {
+      "sha256": "c86378e9263d05979ff6afec702e2d36b0a9c4747362eb69f791411dd6b000e6",
+      "solver": "xyce",
+      "steps": 3308,
+      "warnings": []
+    },
+    {
+      "sha256": "c03df01c10d7dc45f117dee1c36a61afe03f8a713d2731c86f697d5046d8dd85",
+      "solver": "ngspice",
+      "steps": 3016,
+      "warnings": []
+    },
+    {
+      "sha256": "10856eae10b082f6669073b9dc32ab4be6c0939f7b26457848c39c5a28535493",
+      "solver": "xyce",
+      "steps": 3211,
+      "warnings": []
+    },
+    {
+      "sha256": "1dc402df47f674b9a826b58de9b13b07e36188a004b144803500c1595b22820d",
+      "solver": "ngspice",
+      "steps": 3080,
+      "warnings": []
+    },
+    {
+      "sha256": "9ae3d64844c683be777d507e05a7d73140248d8a579b07d88b12c6495f491ed6",
+      "solver": "xyce",
+      "steps": 3312,
+      "warnings": []
+    },
+    {
+      "sha256": "b7bf5acbe14f6963f52b23b2567368bf21148b5f50c0d105d034306efc8e0c4b",
+      "solver": "ngspice",
+      "steps": 3018,
+      "warnings": []
+    },
+    {
+      "sha256": "c2bea933cde2109cfa5210153aa6e08b2c988f7e255ad87263d89aa82b6a638e",
+      "solver": "xyce",
+      "steps": 3647,
+      "warnings": []
+    }
+  ],
+  "source": "1f51511530dfc01a58b07e677066efb69cf9b68586d88313862824ca7bd93c91",
+  "ti_pdf": "bf61f8480388e65d8bd8865db921f56bcdf2f00d869ad9881e3940848b7e352a",
+  "upi_pdf": "c67fcfe8cf88a6a3ebeeb8ec124d4bba1ed67e2dd727b1a70535d8bf1e0a80f7",
+  "values": "daf8afdaa95f0b2c9f231c820b6a9b348d9b8440bfe4ab447f5cf0942a9ad831"
+}

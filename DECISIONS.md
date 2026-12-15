@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C37 · engineering, December 15 UTC.** Keep the existing ten-clock handoff in the motion fixture. [Both switching directions](docs/rev-c/GATES.md) must inform any proposed change in gate resistance or timing. A 10 ns example with higher resistance reduced the voltage peak but increased simultaneous current and loss. Only one of six [manufacturer waveforms](docs/rev-c/TRANSISTOR.md) met the revised comparison criteria.
+
 **D-C36 · engineering, December 15 UTC.** Use the existing message edge first for [monitor alignment](docs/rev-c/ALIGNMENT.md). Keep an independent timeout. Combine the range tests while summing and evaluate all three monitor routines in fast memory. A dedicated timing wire reduced displacement but gave no additional fault coverage in the comparison. Check actual timer routing and throughput before accepting either arrangement.
 
 **D-C35 · engineering, December 15 UTC.** Use six 12-bit transfers with an explicit 32-bit count and the 0x3D65 polynomial as the [monitor comparison](docs/rev-c/EXCHANGE.md). A shorter message missed one session mismatch. Processing raw samples after arrival missed 27,947 deadlines for the stronger code under the slow estimate. Compute local totals early. Retain recovery controls and the separate hardware veto.

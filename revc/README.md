@@ -203,3 +203,5 @@ Run `python3 -B -m revc.referee` for the [independent current checks](../docs/re
 Run `python3 -B -m revc.exchange` followed by `python3 -B -m revc.burst`. The [message comparison](../docs/rev-c/EXCHANGE.md) covers both emulated processors, then a separate controller and receiver queue model. Keep the sequential timing misses and startup ambiguity as negative controls. Only the calculations run in the emulators.
 
 Run `python3 -B -m revc.native packed`, `python3 -B -m revc.alignment` and `python3 -B -m revc.epoch` to exercise [current summation and continuous monitoring](../docs/rev-c/ALIGNMENT.md), including arithmetic equivalence, clock mismatch and missing reports.
+
+Run the [nonlinear comparison](../docs/rev-c/TRANSISTOR.md) and [driver checks](../docs/rev-c/GATES.md) in order. `revc.check` requires the cached original EPC2361 model, EPC90156 guide, LMG1210 and uP1966E PDFs for this group. Use the [source log](../docs/rev-c/datasheet-log.md) for the hashes, sources and terms. Individual checks without `--local` report a skip if the required input is absent.

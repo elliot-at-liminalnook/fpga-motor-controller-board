@@ -72,6 +72,8 @@ The [current report](../docs/rev-c/EXCHANGE.md) now runs from the banked control
 
 Use [continuous timing](../docs/rev-c/ALIGNMENT.md) for the two-processor option. Test actual timer routing, simultaneous captures and latched expiry. Reserve fast memory for all three routines before assuming the monitor fits. The shared calibration errors remain open.
 
+Read [the reference mismatch](../docs/rev-c/TRANSISTOR.md) and [both switch directions](../docs/rev-c/GATES.md). Keep the verified local input files private. Do not infer a voltage margin from convergence. Assess gate timing, bias loss, negative phase voltage and heating jointly.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

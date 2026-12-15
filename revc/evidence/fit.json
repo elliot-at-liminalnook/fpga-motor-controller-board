@@ -1,0 +1,208 @@
+{
+  "calibration_failures": [],
+  "guide": "39b01188fd8ac6875842473e7c6bc32bfd18f427c2c82e98e32983f3e82e29b5",
+  "limits": {
+    "decay_ns": 0.03,
+    "period_ns": 0.2,
+    "swing_V": 1.0,
+    "width_ns": 0.5
+  },
+  "recipes": {
+    "commutate.py": "0cde58ab46c131a25c103a8c3a0ca5b20997b28823e7948cfdf122d8a22d5ffa",
+    "edge_fit.py": "47dc940fc39f7247f59017544a577114d0b921982a38ccdb2db066801b878e78",
+    "edge_reference.py": "c953e81447cfcbbc96bcb401a7f95e156d6656d3bde5bf5f3247dd07e8952474",
+    "spice.py": "0b939e1735c24ed5a230f0aaa48d1683eb492bb2960f1a5b1d6ea267279e7b5b",
+    "transistor.py": "815faf37b6427d5e64ba2b93071ba32c8fb6de93c4fd97e277e548b07c87d82b"
+  },
+  "reference": "357509b83eacb7cabf64d885f368af8ea238d95d8752d5a576e6c186c97df7dc",
+  "refinement": [
+    {
+      "sha256": "d3222a813e6dd801b18c3fa6258b804d05130016d79001e9e6f06c75e4591356",
+      "solver": "ngspice",
+      "steps": 4511,
+      "warnings": []
+    },
+    {
+      "sha256": "1541ffc6563d06a7be4f4f7766fd9b3be0745dba513b65395c3b63481a08073b",
+      "solver": "ngspice",
+      "steps": 8478,
+      "warnings": []
+    },
+    {
+      "sha256": "797faf279a626e06c9c4f057fad792ad39bb08642610ddbf8e8fcec7d2558af9",
+      "solver": "xyce",
+      "steps": 4488,
+      "warnings": []
+    },
+    {
+      "sha256": "4c8f7deacf1635b8c3be60b316a18380251f40a27ed7a8150796cc40789d5752",
+      "solver": "xyce",
+      "steps": 8428,
+      "warnings": []
+    },
+    {
+      "sha256": "d2ed1cf94fe76263f00056dd915acc3c5e6cc8115d9839c81ab4babe30d10102",
+      "solver": "ngspice",
+      "steps": 4516,
+      "warnings": []
+    },
+    {
+      "sha256": "4bef58d34f21ebc9984475a8373a0406aa265dcd105f52e2d41790a2c0d42f1b",
+      "solver": "ngspice",
+      "steps": 8475,
+      "warnings": []
+    },
+    {
+      "sha256": "abc1044865dda836e2e69567e30f0aeb9b64db7b069e53ceea716efec7448326",
+      "solver": "xyce",
+      "steps": 4379,
+      "warnings": []
+    },
+    {
+      "sha256": "a67a27996876157921c38f4a1d94ebd9bb50f19b51ee65228ba7209230e34cbf",
+      "solver": "xyce",
+      "steps": 8427,
+      "warnings": []
+    },
+    {
+      "sha256": "58f1290dbd65eb310932237b4f74a206c7c38769b28be53c6aa98ca84a6e2d72",
+      "solver": "ngspice",
+      "steps": 4547,
+      "warnings": []
+    },
+    {
+      "sha256": "aed97ebcf1abbb0dc316c217ffaf21b1cdda6e309cbba0544ec1a1bc082606d3",
+      "solver": "ngspice",
+      "steps": 8495,
+      "warnings": []
+    },
+    {
+      "sha256": "e1e098c12a96bc9e274252c563bdda1a9727bb373f7c481d1af1abf4d250b6f7",
+      "solver": "xyce",
+      "steps": 4555,
+      "warnings": []
+    },
+    {
+      "sha256": "d5323b6b3aa7b79f95d44709fd0f905f392a99e2d6c44ad023eb255f7704b704",
+      "solver": "xyce",
+      "steps": 8424,
+      "warnings": []
+    },
+    {
+      "sha256": "5e32b93c5e9c3a5dacac33add6ebd1a949c08391bf6482cc5dbfe829bc30d4ba",
+      "solver": "ngspice",
+      "steps": 4486,
+      "warnings": []
+    },
+    {
+      "sha256": "f4218d3eb21e6710a938dfea8ae7abbb71702b4fc5b76947e27cd752f25fad1f",
+      "solver": "ngspice",
+      "steps": 8472,
+      "warnings": []
+    },
+    {
+      "sha256": "82b07e4114dd3e349b6e5a03021ea87a0baf1361218bcfbdbf13f688a04ed608",
+      "solver": "xyce",
+      "steps": 4323,
+      "warnings": []
+    },
+    {
+      "sha256": "65a1bc52205702c53c870b200d41aea3f8bf88f9c045cedb17d16f3b63914299",
+      "solver": "xyce",
+      "steps": 8428,
+      "warnings": []
+    },
+    {
+      "sha256": "0fa6161e5536323d022bb6d62f9536c84f991372de5029c80d181f8808be19a0",
+      "solver": "ngspice",
+      "steps": 4519,
+      "warnings": []
+    },
+    {
+      "sha256": "8502ecb21c9070e14524edf551396c9d33fb5aa0e8c80e8fcbca0ac297b4cb1b",
+      "solver": "ngspice",
+      "steps": 8484,
+      "warnings": []
+    },
+    {
+      "sha256": "19aab94cd76571d0834a076aedf132243728c995d93985933e91301d8b390df5",
+      "solver": "xyce",
+      "steps": 4543,
+      "warnings": []
+    },
+    {
+      "sha256": "7d7274eca803ea12440ed895fcac161cbee98d020f0c47f85f97a42078ede387",
+      "solver": "xyce",
+      "steps": 8424,
+      "warnings": []
+    },
+    {
+      "sha256": "e318cf17a7b166321633dc89a6b2bd08d7887f1fa0fafab419484fa157a1f92c",
+      "solver": "ngspice",
+      "steps": 4469,
+      "warnings": []
+    },
+    {
+      "sha256": "841c081a97dde392ff3dc22832ae706950e4b2d6987df6543eeea5d757313c9f",
+      "solver": "ngspice",
+      "steps": 8468,
+      "warnings": []
+    },
+    {
+      "sha256": "5c9580ec0c9e59f9a6e9b78a65753b5593c71a818e3708312bc961ea02de1d2c",
+      "solver": "xyce",
+      "steps": 4307,
+      "warnings": []
+    },
+    {
+      "sha256": "2f4015415adba3dffefad03b68917c93b92c3dff49646e96cd4be2c3b59e0edc",
+      "solver": "xyce",
+      "steps": 8437,
+      "warnings": []
+    }
+  ],
+  "reports": {
+    "fit-comparison": "a936bc080ad3060838014843ce62739fd734fbf494c2d60922d6384640ae1a64",
+    "fit-reference": "b4b839e05801e64204a9e744d4ecf5118b7d8c20151f12ebac6232fded55b7cf",
+    "fit-sweep": "3343b72a70b6ac3108223d902535cea9bec2537a4b90abc7f2184158263c7fa1"
+  },
+  "selection": 82,
+  "source": {
+    "changes": "Parameter evaluation and behavioral charge translation. No deck distribution.",
+    "lines_SHA256": "d0a349cb3c8b20eb02b040f5a605a846c1478196a6b38f95a0a779e503398b99",
+    "model": "EPC2361 TSPICE 1.00 (03/07/2024)",
+    "operators": "2664ae4eaef7e914f95aa087be4bffc39201ab16aaa076f28eec048bb3d1ddbb",
+    "origin": "Public model text via EPC product page. Normalized lines, not publisher binary.",
+    "owner": "Efficient Power Conversion Corporation, all rights reserved",
+    "url": "https://epc-co.com/epc/documents/spice-files/TSPICE/EPC2361_V0_TSPICE.sp"
+  },
+  "upstream": {
+    "exe": "/nix/store/xmcdxf82pwjly2chykywmqw6aryf8jwp-xyce-7.10.0/bin/Xyce",
+    "ngspice": {
+      "contributors": "ngspice team and Berkeley",
+      "license": "Berkeley and component notices in the ngspice distribution",
+      "package": "ngspice 47-1",
+      "sha256": "3e0f126c93dc66ac2b80ac3043eba5c57b0ee545aa323cdc06f59b3d86f6a70e",
+      "upstream": "https://ngspice.sourceforge.io/"
+    },
+    "nix_pins": {
+      "nix_runtime.py": "c5d42eab7a0d5a183e5a2cbe3e7180ca7d6bead853410317a6648fcd3a24ed0c",
+      "provenance.py": "63b5fad11876f3933b48b93360b810c4201a7212dc76c12a1fc45084104afe36",
+      "xyce-runtime.json": "577d9c47ef8d7ce629755296c76c29fe314e5a2cf5b56654a12c1acdd286057a"
+    },
+    "packages": 17,
+    "xyce": {
+      "authors": "National Technology & Engineering Solutions of Sandia, LLC and Xyce contributors",
+      "commit": "a592a42ae7472151d1c8e3bca0ca62d27476f2f3",
+      "git_tree": "36a2f69ed8a0731e879c86636ed5b308b4f3f7ee",
+      "github_verification": "unsigned",
+      "license": "GPL-3.0-or-later",
+      "notices": {
+        "COPYING": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      "sha256": "db520c6376f8acda00ea87fae62da9af355b4e62448ef3aa947259a96d5cd882",
+      "url": "https://github.com/Xyce/Xyce",
+      "version": "Release-7.10.0"
+    }
+  }
+}

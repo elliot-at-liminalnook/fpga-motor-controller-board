@@ -31,7 +31,7 @@ The damping branch sits across the blocked device in the electrical model. With 
 
 ## Published switch measurements expose a model error
 
-[EPC90156, figures 12–14](https://epc-co.com/epc/Portals/0/epc/documents/guides/EPC90156_qsg.pdf) shows the same EPC2361 transistor in a 48 to 12 V converter with a different driver, 2.2 µH inductor, 250 kHz switching and 10 ns dead time. The chart's currents are load averages. They do not give the instantaneous switching current. We [read the plotted lines](../../revc/edge_reference.py) from the original six scope images, using the division markings, excluding axes, estimating the central line by darkness and fitting a decaying sinusoid to the first 23 ns after each rising peak. These are approximations of EPC's measurements. The project has no oscilloscope data of its own.
+[EPC90156, figures 12–14](https://epc-co.com/epc/Portals/0/epc/documents/guides/EPC90156_qsg.pdf) shows the same EPC2361 transistor in a 48 to 12 V converter with a different driver, 2.2 µH inductor, 250 kHz switching and 10 ns dead time. The chart labels state load averages. The later [transistor study](TRANSISTOR.md) estimates event currents from the plotted ramps. We [read the plotted lines](../../revc/edge_reference.py) from the original six scope images, using the division markings, excluding axes, estimating the central line by darkness and fitting a decaying sinusoid to the first 23 ns after each rising peak. These are approximations of EPC's measurements. The project has no oscilloscope data of its own.
 
 | Load | Observed time from 10% to 90% | Oscillation period | Observed overshoot | Simple model | Extra current fitted at 0 A |
 |---|---:|---:|---:|---:|---:|
@@ -43,7 +43,7 @@ Using the zero-load ringing period and decay with 1.019 nF gives **0.42 nH and 6
 
 The [opposite edge](../../revc/reference/epc90156-times.csv) changes shape appreciably with load. It takes about 8.3 ns at zero average load and 4.7 ns at 30 A. Use different rise and fall parameters in a future driver model. In the [EPC9194 motor plot](https://epc-co.com/epc/portals/0/epc/documents/guides/EPC9194_qsg.pdf) an approximate 5–6 ns period implies 0.63–0.91 nH if the mode sees 1 nF. The plot title and caption disagree on peak current. That example uses EPC2302 and supplies only a scale check.
 
-The [EPC2361 product page](https://epc-co.com/epc/products/gan-fets-and-ics/epc2361) links a manufacturer PSpice model. Its text endpoint returned HTTP 403. No vendor model ran. The missing nonlinear capacitances, actual commutation current, gate circuit, common source inductance and driver response can all change the peak. The reference plots carry more weight than a calculated peak for those boards.
+The [EPC2361 product page](https://epc-co.com/epc/products/gan-fets-and-ics/epc2361) links a manufacturer PSpice model. Its text endpoint returned HTTP 403 during the linear study. The [nonlinear comparison](TRANSISTOR.md) later used EPC’s separate TSPICE model. The actual switching current, gate circuit, common source inductance and driver response can all change the peak. The reference plots carry more weight than a calculated peak for those boards.
 
 ## Two frequencies must reproduce the same inductance
 

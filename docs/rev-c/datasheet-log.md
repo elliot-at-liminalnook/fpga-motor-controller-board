@@ -209,3 +209,11 @@ Use the same local files and SHA-256 values as the processor and serial studies 
 - [TI SLASEX6C, pp. 2, 26 and 32–34](https://www.ti.com/lit/ds/symlink/mspm0g3507.pdf#page=26) gives MSPM0G3507 memory size, clock limits, wait states, oscillator conditions and phase-locked loop limits. The uncorrected 32 MHz tolerance has conditions that exclude the running loop.
 - [TI SLAZ742H, pp. 9–11 and 27–33](https://www.ti.com/lit/er/slaz742h/slaz742h.pdf#page=30) describes memory errata, SYSOSC_ERR_04 and SYSPLL_ERR_01. Its ±3% oscillator issue motivates a stress sweep. The sweep does not establish a guarantee on oscillator accuracy.
 - [TI SLAU846G, pp. 19, 248–251, 503, 509, 512 and 1483–1484](https://www.ti.com/lit/ug/slau846g/slau846g.pdf#page=248) provides the oscillator divider equations, calibration selection, static memory access, executable memory partition and minimum select setup.
+
+## Gate-driver curves and measurement response
+
+The following files extend the [switch model](#keep-the-epc2361-model-separate-from-its-published-typical-characteristics). The original driver and transistor PDF hashes appear above.
+
+- [TI LMG1210 SNOSD12D, January 2019](https://www.ti.com/lit/ds/symlink/lmg1210.pdf#page=8), Figures 1–2 on p. 8 for current versus output voltage, Figures 11–12 on p. 9 for temperature dependence. Tables on pp. 4–7 for driver pin limits, supply, current, loaded timing, delay and startup.
+- [uPI Semiconductor uP1966E DS-P0100](https://www.upi-semi.com/wp-content/uploads/2022/01/uP1966E-DS-P0100.pdf#page=8), pp. 6, 8–9 for matched delay, output resistance and 3 nF times. The model assumes 10% to 90% for these transition times. The document does not specify those endpoints.
+- [EPC90156 guide](https://epc-co.com/epc/Portals/0/epc/documents/guides/EPC90156_qsg.pdf#page=6), p. 6 for probe alternatives and pp. 9–10 for the five-cycle current overviews. [Tektronix 51W-26151-10, December 2, 2022](https://download.tek.com/datasheet/TPP1000-500_Datasheet_51W2615110.pdf#page=2), pp. 1–3 for TPP1000 bandwidth, input capacitance and tip compatibility. File tpp1000.pdf SHA-256 `f02245e2e1eb201c98548c47f456f11de4ee04feff0581f170d853a17f529ac3`. EPC lists this as an example. Its actual test chain remains unknown.

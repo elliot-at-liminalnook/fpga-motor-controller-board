@@ -1,0 +1,15 @@
+{
+  "data": "6119f5187a351c7c4d1bf704456c679e20b1fa1c6d1a7935dc1841499c5b9be4",
+  "executable": "7b88018f4531d960c3773ae0f453e8c86cd7b5163a3421d6f35145ef158e2aa8",
+  "method": "Magenta centroid and robust fit to two straight ramps. 10 A/div over ten divisions.",
+  "objects": [
+    4,
+    6,
+    12
+  ],
+  "source": "39b01188fd8ac6875842473e7c6bc32bfd18f427c2c82e98e32983f3e82e29b5",
+  "upstream": {
+    "edge_fit.py": "47dc940fc39f7247f59017544a577114d0b921982a38ccdb2db066801b878e78",
+    "edge_reference.py": "c953e81447cfcbbc96bcb401a7f95e156d6656d3bde5bf5f3247dd07e8952474"
+  }
+}

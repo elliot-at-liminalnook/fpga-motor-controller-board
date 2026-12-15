@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C switching evidence.** Separate channel overlap, capacitive charging, driver output voltage, transistor gate voltage and energy. Compare both edges at either current sign and near zero. Distinguish repetitive transient allowances from ordinary use. The [reference comparison](docs/rev-c/TRANSISTOR.md) constrains claims of voltage and loss accuracy.
+
 **C timing challenge.** Carry unfinished computation into subsequent updates. Test the complete reaction deadline, sample identity, physical clock validity, capture expiry, queue and buffer reuse under independent clock errors. Keep a timeout that works when data and software progress both stop. The [crossed-clock requirements](docs/rev-c/ALIGNMENT.md) remain proposals.
 
 **C engineering check for monitor communication.** Test full sequence rollover, restart with stale data, message corruption, report age, mismatched measurements, queue occupancy and both processing deadlines. Compare motor pulses and simulated shutdown with and without added reporting. The [six-transfer proposal](docs/rev-c/EXCHANGE.md) has no physical acceptance.
