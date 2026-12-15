@@ -35,6 +35,8 @@ struct Axis {
         int j=frames++;
         require(abs(u.target)<1.e5 && abs(u.current)<1000.
              && u.supply>=0. && u.supply<5. && abs(u.external)<1.e5, "test command");
+        require(whole(u.withdraw,0,1) && (!u.withdraw || (c.retreat>0. && u.target==0.)),
+                "withdrawal needs explicit zero target and rate");
         if(!j) p.baseline=p.energy(u.surface);
         else if(was_surface!=u.surface) p.work+=p.energy(was_surface)-p.energy(u.surface);
         was_surface=u.surface;
@@ -42,7 +44,7 @@ struct Axis {
         // Read prior deliveries before any physics for this interval.
         double angle=encoder.read(j,p.angle());
         double sensed=pad.value;
-        double amps=control.apply(u.target,angle,sensed,pad.samples>0,transient)+u.current;
+        double amps=control.apply(u.target,angle,sensed,pad.samples>0,transient,u.withdraw!=0.)+u.current;
         require(std::isfinite(amps) && abs(amps)<2000., "current request");
         Drive drive{};
         if(!p.ideal) drive=inner.execute(inner.prepare(adc,j,amps,control.orientation));
@@ -56,12 +58,14 @@ struct Axis {
         int steps=int(c.samples*w.refine);
         p.largest=0.;
         if(p.edges.active) p.edges.begin(drive);
-        double peak=0., mean=0., charge=0., joint=0., dry=0., stopped_time=0.;
+        double peak=0., mean=0., charge=0., joint=0., dry=0., stopped_time=0., layer=0.;
         for(int k=0;k<steps;++k) {
             p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),u.surface,u.external,
                       adc,k%int(w.refine),k);
             double t=j*dt+(k+1)*p.h;
-            double reading=w.sense_link ? p.joint.transfer : p.actual+w.tip_mass*p.joint.acceleration;
+            double base=w.face_mass ? p.joint.face.transfer : p.actual;
+            layer+=base;
+            double reading=w.sense_link ? p.joint.transfer : base+w.tip_mass*p.joint.acceleration;
             pad.clock(t,p.h,reading,u.fault);
             joint+=p.joint.transfer;
             dry+=p.joint.friction;
@@ -83,11 +87,16 @@ struct Axis {
         }
         y.request=u.target; y.estimated=control.est; y.sensed=sensed;
         y.actual=mean/steps; y.peak=peak;
-        y.finger=p.joint.y; y.speed=p.joint.u; y.joint=joint/steps;
+        y.carrier=p.joint.y; y.carrier_speed=p.joint.u;
+        y.inward=layer/steps; y.layer_J=p.joint.face.dissipated;
+        y.finger=w.face_mass ? p.joint.face.z : y.carrier;
+        y.speed=w.face_mass ? p.joint.face.speed : y.carrier_speed;
+        y.joint=joint/steps;
         y.resistance=dry/steps; y.drag_J=p.joint.dissipated; y.stuck=stopped_time/steps;
         y.x=p.x; y.v=p.v; y.theta=p.angle(); y.encoder=angle;
         y.indicated=control.orientation; y.magnet=p.magnetic;
         y.trim=control.trim; y.amps=amps; y.q=charge/steps;
+        y.extra_speed=control.extra_speed;
         y.q_adc=drive.q; y.d_adc=drive.d;
         y.pu=drive.pwm[0]; y.pv=drive.pwm[1]; y.pw=drive.pwm[2];
         y.max_amp=p.largest; y.heat=p.heat; y.source=p.dc; y.work=p.work;

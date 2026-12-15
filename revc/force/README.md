@@ -143,3 +143,7 @@ python3 -B -m revc.force.segments
 ```
 
 Omit `--fetch` to run offline. The [slip review](../../docs/rev-c/force/SLIP.md) distinguishes the camera labels and motion proxy. Grouping and threshold changes need a new independent evaluation. The exploration writes its individual decisions under `revc/out/force/segments-grip.csv`. The original comparison uses the frozen thresholds recorded in `evidence/slip.csv`.
+
+## Approach and open
+
+Run `impact`, `encounter`, `backoff` and `approach_stress` in order with `python3 -B -m revc.force.NAME`. [First contact and release](../../docs/rev-c/force/ENCOUNTER.md) explains force, speed and travel limits. The same-named CSVs in `revc/out/force` hold individual dynamic cases. A nonzero `face_mass` adds a compliant moving surface. The trace separates carrier, surface, transmitted force, sensor, estimate and actual contact. Use `withdraw=1` only with a zero force request and a controller that permits opening. The original zero-pressure mode stays available.

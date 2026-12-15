@@ -52,3 +52,12 @@ FIELD(follow_hz, 0.)        // cut-off for following sustained motion
 FIELD(follow_speed, 0.002)  // m/s, clamp the contribution from motion
 FIELD(follow_above, 0.)    // N, fade in following from here to twice this load
 FIELD(follow_share, 1.)    // fraction of sustained motion added to the reference
+
+// Optional approach and withdrawal tasks for the moving reference.
+FIELD(seek, 0.)           // m/s, faster closure below requested light load
+FIELD(seek_scale, 0.01)   // N, full speed error scale
+FIELD(seek_hz, 90.)      // Hz short filter on the force error
+FIELD(seek_below, 0.04)  // N, stop adding this contribution above the limit
+FIELD(retreat, 0.)        // m/s, shift the reference toward the initial position
+FIELD(clearance, 0.)      // m, extra opening beyond the initial position
+FIELD(return_hz, 21.)     // Hz, taper while returning

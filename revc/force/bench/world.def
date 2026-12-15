@@ -85,3 +85,12 @@ FIELD(sense_link, 0.)         // 0 pad, 1 series load
 FIELD(pre, 0.)             // largest micro-slip displacement at zero load, m
 FIELD(hard_share, 0.)      // dry share that still requires true breakaway
 FIELD(curve, 0.)           // change in linear stiffness per metre of travel
+
+// Optional light contact plate on a second compliant layer. Motion is
+// relative to the heavy distal link. Compression stiffens this layer.
+FIELD(face_mass, 0.)       // kg, additional mass
+FIELD(face_spring, 0.)     // N/m, around zero indentation
+FIELD(face_dash, 0.)       // N s/m
+FIELD(face_knee, 0.)       // m, extra compression before second spring
+FIELD(face_stiff, 0.)      // N/m in addition after knee
+FIELD(face_curve, 0.)      // N/m^2, increase of tangent stiffness per m

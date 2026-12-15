@@ -1,5 +1,6 @@
 #pragma once
 #include "base.hpp"
+#include "face.hpp"
 
 namespace touch {
 // Rigid dry friction. Over a short interval with fixed applied force,
@@ -87,12 +88,13 @@ struct Joint {
     const bool split, active;
     const double h, hm, hd, half;
     MicroSlip micro;
+    Face face;
     double y, u, acceleration=0., transfer=0., friction=0., dissipated=0., stick=0.;
     Joint(const World& world, double step, double total)
       : w(world), split(w.series>0.),
         active(split || w.dry || w.per_load || w.output_dry), h(step),
         hm(h/(split ? w.inertia*sq(w.ratio/w.radius) : total)),
-        hd(split ? h/w.load_mass : 0.), half(.5*w.gap), micro(w),
+        hd(split ? h/w.load_mass : 0.), half(.5*w.gap), micro(w), face(w,h),
         y(w.x0-w.extension), u(w.v0-w.relative) {}
 
     // Signed distance outside the slack interval, continuous at the edges.
@@ -102,7 +104,7 @@ struct Joint {
     double energy(double motor) const {
         if(!split) return micro.stored;
         double offset=outside(motor-y,half);
-        return micro.stored+.5*(w.load_mass*sq(u)+w.series*sq(offset)
+        return (w.face_mass ? face.energy(y) : 0.)+micro.stored+.5*(w.load_mass*sq(u)+w.series*sq(offset)
                    +w.progressive*sq(outside(offset,w.knee))
                    +w.curve/3.*abs(offset)*sq(offset));
     }
@@ -140,13 +142,22 @@ struct Joint {
     // Determine average velocities together, so the spring exerts equal
     // and opposite force, and back EMF uses the same motion as the rotor.
     Travel advance(double x,double v,double motor,double electrical,double external,
-                   double elastic,double& actual,double& lost,double& work) {
-        double a=v, b=u, viscous=0., restoring=0.;
+                   double elastic,double& actual,double& lost,double& work,Pad& pad,double surface) {
+        double a=v, b=u, viscous=0., restoring=0., f=face.speed;
         Travel rotor{}, finger{};
         bool released=false, distal=false;
         for(int j=0;;++j) {
             require(j<48,"transmission needs shorter integration");
-            actual=max(0.,elastic*(1.+w.dissipation*b));
+            double g=f;
+            double reaction;
+            if(w.face_mass) {
+                elastic=face.reaction(pad,face.z-surface+.5*h*f);
+                actual=max(0.,elastic*(1.+w.dissipation*f));
+                reaction=face.transfer=face.tension(y-face.z,b-f);
+                g=face.speed+.5*h/w.face_mass*(reaction-actual);
+            } else {
+                reaction=actual=max(0.,elastic*(1.+w.dissipation*b));
+            }
             transfer=split ? force(x-y,a-b,viscous) : actual+external;
             double bound=w.dry+w.per_load*abs(transfer);
             if(w.pre) {
@@ -155,8 +166,12 @@ struct Joint {
             }
             if(!split) bound+=w.output_dry;
             rotor=slide(w,v,hm,motor-transfer-restoring-(w.viscous+electrical)*a,bound,released);
-            finger=split ? slide(w,u,hd,transfer-actual-external,w.output_dry,distal) : rotor;
+            finger=split ? slide(w,u,hd,transfer-reaction-external,w.output_dry,distal) : rotor;
             double diff=max(abs(rotor.mean-a),abs(finger.mean-b));
+            if(w.face_mass) {
+                diff=max(diff,abs(g-f));
+                f=g;
+            }
             a=rotor.mean;
             b=finger.mean;
             if(diff<2.e-13) break;
@@ -167,7 +182,16 @@ struct Joint {
         friction=restoring+rotor.dry+(split ? finger.dry : 0.);
         dissipated+=h*dry;
         stick=rotor.stationary;
-        lost+=h*(w.viscous*sq(a)+(actual-elastic)*b+viscous+dry);
+        if(w.face_mass) {
+            double check=pad.press(face.z-surface+.5*h*f,lost);
+            require(abs(elastic-check)<2.e-9*(1.+abs(check)),"contact iteration");
+            double energy=h*w.face_dash*sq(b-f);
+            face.dissipated+=energy;
+            face.speed=2.*f-face.speed;
+            face.z+=h*f;
+            lost+=energy;
+        }
+        lost+=h*(w.viscous*sq(a)+(actual-elastic)*(w.face_mass ? f : b)+viscous+dry);
         work+=external*h*b;
         acceleration=(finger.end-u)/h;
         y+=h*b;

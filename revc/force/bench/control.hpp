@@ -95,6 +95,7 @@ struct Feedback {
     double old_angle=0., position=0., velocity=0., first=0., braking=0.;
     double last_force=0., previous_q=0.;
     double correction=0., filtered=0., slope=0., slow=0., drift=0.;
+    double opening=0., approach=0., extra_speed=0.;
     const double a_angle, a_force, obs, lead, a_slow, a_drift;
     unsigned next=0;
     std::array<double,129> queue{};
@@ -149,7 +150,7 @@ struct Feedback {
             braking+=c.lead*slope;
         }
     }
-    double apply(double request, double raw, double newton, bool valid, double transient=0.) {
+    double apply(double request, double raw, double newton, bool valid, double transient=0., bool withdraw=false) {
         double speed_limit=transient ? transient : c.velocity_limit;
         if(!next) orientation=last=raw;
         last += std::remainder(raw-last,tau);
@@ -157,6 +158,7 @@ struct Feedback {
         if(valid) est += a_force*(newton-est);
         double previous=position;
         observe(newton,valid);
+        if(!next) opening=position;
         double map_angle = c.tracked ? c.kinematic*(position+c.aim*velocity) : orientation;
         trim = c.cog*table(map_angle);
         double desired = request-braking;
@@ -191,6 +193,29 @@ struct Feedback {
                 if(speed_limit) {
                     double max_rate=c.anchor*speed_limit;
                     rate=clamp(rate,-max_rate,max_rate);
+                }
+            }
+            // A zero-pressure target does not guarantee separation.
+            // Withdrawal shifts the virtual anchor to its original encoder
+            // reading minus clearance. It never reads the physical gap.
+            extra_speed=0.;
+            if(withdraw) {
+                const double reference=previous+memory/c.anchor;
+                double distance=opening-c.clearance-reference;
+                extra_speed=clamp(tau*c.return_hz*distance,-c.retreat,c.retreat);
+                rate=c.anchor*extra_speed;
+                drift=slow=approach=push=0.;
+                desired=-braking;
+            } else if(c.seek && valid) {
+                double delta=clamp(error/c.seek_scale,-1.,1.);
+                approach+=alpha(1./(tau*c.seek_hz))*(delta-approach);
+                if(request>0. && request<=c.seek_below) {
+                    double allowed=min(speed_limit,c.seek);
+                    double v=rate/c.anchor;
+                    // Accelerate the reference in free space without
+                    // increasing pressure feedback in the inner loops.
+                    extra_speed=max(0.,approach*allowed-max(v,0.));
+                    rate+=c.anchor*extra_speed;
                 }
             }
             double next_force=memory-retreat+dt*rate;

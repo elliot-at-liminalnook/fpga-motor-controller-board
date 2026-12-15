@@ -105,6 +105,11 @@ inline void check(const World& w, const Loop& c) {
     require(w.radius>0. && w.ratio>0. && w.inertia>0. && w.load_mass>=0.
          && w.viscous>=0. && w.pad>0. && w.dissipation>=0.
          && w.power>=.25 && w.power<=1., "mechanics");
+    require(w.face_mass>=0. && w.face_dash>=0. && w.face_spring>=0.
+         && w.face_knee>=0. && w.face_stiff>=0. && w.face_curve>=0.
+         && (w.face_mass ? (w.face_spring>0. && w.series>0.) :
+             !(w.face_spring || w.face_knee || w.face_stiff || w.face_dash || w.face_curve)),
+         "contact layer");
     require(w.pre>=0. && (w.pre==0. || w.dry>0.)
          && w.hard_share>=0. && w.hard_share<1. && (w.pre>0. || w.hard_share==0.),
          "pre-sliding resistance");
@@ -137,6 +142,11 @@ inline void check(const World& w, const Loop& c) {
          "map prediction");
     require(whole(c.command,0,3) && !(c.command==2. && c.damper==3.) && c.smoothing>=0. && whole(c.delay,0,128)
          && c.force_hz>0. && c.push>=0. && c.integrate>=0., "feedback");
+    require(c.seek>=0. && c.retreat>=0. && c.clearance>=0. && c.return_hz>0.
+         && c.seek_scale>0. && c.seek_hz>0. && c.seek_below>0.
+         && (!(c.seek || c.retreat) || (c.command==3. && c.damper==4.
+             && c.velocity_limit>=max(c.seek,c.retreat) && c.anchor>0.)),
+         "approach settings");
     require(c.follow_hz>=0. && c.follow_above>=0. && c.follow_speed>0.
          && c.follow_share>=0. && c.follow_share<=1. && (!c.follow_hz || c.command==3.),
          "follower settings");

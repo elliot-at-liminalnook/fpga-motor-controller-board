@@ -5,3 +5,4 @@ FIELD(external, 0.)       // resisting disturbance at the finger, N
 FIELD(supply, 1.)         // multiplier of bus voltage
 FIELD(fault, 0.)          // injected error in the force sensor, N
 FIELD(current, 0.)        // extra command after the local force law in A
+FIELD(withdraw, 0.)       // 1 explicit return toward initial encoder position

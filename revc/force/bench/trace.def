@@ -42,3 +42,8 @@ FIELD(joint, 0.)          // load through the series element
 FIELD(resistance, 0.)     // signed mean dry resistance
 FIELD(drag_J, 0.)         // cumulative loss from dry resistance
 FIELD(stuck, 0.)          // stationary fraction of each motor frame
+FIELD(carrier, 0.)        // position of the heavy distal link
+FIELD(carrier_speed, 0.)  // its velocity
+FIELD(inward, 0.)         // force through the compliant outer layer
+FIELD(layer_J, 0.)        // energy dissipated in that layer
+FIELD(extra_speed, 0.)     // m/s from the explicit approach or withdrawal rule

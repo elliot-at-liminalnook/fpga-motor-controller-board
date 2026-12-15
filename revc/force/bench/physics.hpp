@@ -45,7 +45,7 @@ struct Plant {
     double angle() const {return w.theta+ratio*x;}
     double electrical(double rotor) const {return w.poles*rotor+w.commutation;}
     double energy(double surface) const {
-        double delta=joint.y-surface;
+        double delta=(w.face_mass ? joint.face.z : joint.y)-surface;
         double mechanical=joint.split ? .5*w.inertia*sq(ratio*v)+joint.energy(x) : .5*mass*sq(v)+joint.energy(x);
         return mechanical + w.magnet*potential.physical(angle())
              + pad.energy(delta)
@@ -86,10 +86,10 @@ struct Plant {
             largest=edges.largest;
         }
         double touch=joint.split ? joint.y+.5*h*joint.u : mid;
-        double elastic=pad.press(touch-surface,loss);
+        double elastic=w.face_mass ? 0. : pad.press(touch-surface,loss);
         double rate, final_speed;
         if(joint.active) {
-            auto motion=joint.advance(x,v,magnetic+flux_force,bemf,load,elastic,actual,loss,work);
+            auto motion=joint.advance(x,v,magnetic+flux_force,bemf,load,elastic,actual,loss,work,pad,surface);
             rate=motion.mean;
             final_speed=motion.end;
         } else {
