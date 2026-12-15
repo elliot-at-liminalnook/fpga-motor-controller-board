@@ -142,6 +142,12 @@ The [short correction](docs/rev-c/LEAD.md) reduced error across all 56 peak-load
 
 The [stand-alone rotor check](docs/rev-c/ORIENTATION.md) processed 31,114 words and probes. The separate current calculation detected 141 wrong channel maps. Neither validates wiring. The moving drive still assumes seven pole pairs.
 
+The [battery switching model](docs/rev-c/RAIL-POWER.md) recovered a warned starting point without changing the circuit. At 23.2 V and 30 A the custom bridge and series conductors leave 5.67 W for additional electronics and cooling to break even with the x1 and its fan. Actual installed losses and fault stress remain open.
+
+The [capacitor screen](docs/rev-c/BUS-PULSES.md) checked 192 electrical conditions and 70 emulated processor trials. It changes the parts count and stored energy. Bank life and fault survival remain open.
+
+The [individual current check](docs/rev-c/SHARING.md) found 61 of 252 modeled imbalances above even the full single-unit reference while the total looked acceptable. The related Panasonic P model confirms the mechanism under unequal mounting. Exact V-suffix behavior and physical layout remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

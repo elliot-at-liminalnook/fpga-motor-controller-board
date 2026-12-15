@@ -140,6 +140,12 @@ Use [the reference correction](../docs/rev-c/LEAD.md) to separate the cost of la
 
 Before expanding the motor range, see [angle calibration](../docs/rev-c/ORIENTATION.md). Connect the new phase transform to speed, both monitors and profile identity together. Keep an independent direction and current reference. No powered calibration is authorized.
 
+Use the [seven-voltage loss surface](../docs/rev-c/RAIL-POWER.md) within 22–46 V and ±60 A at the stated hot operating point. Do not extrapolate to cold faults. Repeat measurements with the complete controller and its actual cooling.
+
+Use [pulse results](../docs/rev-c/BUS-PULSES.md) as the initial inventory. The 12 to 1 heavy comparison needs less normal current. Keep the same fault current until an independent limit earns a reduction.
+
+Keep the [balanced feeder and unequal capacitor trials](../docs/rev-c/SHARING.md) when comparing electronics packaging. Preserve the P versus V model caveat. Inspect the true current per unit and the bypass resonance independently of aggregate bank current.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

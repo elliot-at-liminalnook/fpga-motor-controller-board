@@ -1,0 +1,17 @@
+{
+  "methods": {
+    "bus_pulses.py": "d4d0c9e030da9fe7101fe8d2667e2072482b8755b76276ab885800c7b0d27391",
+    "evidence/reservoir.csv": "a42d9f6efe59ec3d694f836e9192a7a3189f9efe432df0448e2af105fa16898d",
+    "evidence/supply-bin.csv": "a17baaa94834c5b0baf88b2326259d0466bba2a511f622134a24899994cda978",
+    "link_filter.py": "e9d39200dd5dd88d5b970711d7424dc4a05e519819271f3140df70c57c4b0d27",
+    "reference/capacitors.csv": "89381772ab659c8a325b94395a133178fa5fdc0be37a5ec0eee064e342494999",
+    "reservoir.py": "b260c92b6fe2532ff79a5d55bdab0c458d0d4f4b4f57e09bcf72658d9c5460ff",
+    "sharing.py": "69fa830746a629bf2e2064f51da63c88a483b7d1d8bee0e9b7d0691f6b450239"
+  },
+  "numpy": "2.5.5",
+  "tables": [
+    "9afc67e2e3881e375875b6d6506afa3cba5d94a5a2c28ea38056c3384e61b627",
+    "0046724992192675db98d2e3891ec84da00e67dc6c57fc4183b9d08856f3916c",
+    "b01367efc9ffbeb377f64a0b6588d4c05c7c221bc3e46c79ff329387364e2b05"
+  ]
+}

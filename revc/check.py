@@ -55,6 +55,8 @@ COMMANDS=[
     'revc.capped','revc.observed','revc.repeat_pins --local','revc.repeat','revc.formal_run repeat',
     'revc.repeat_fit','revc.formal_run relock','revc.mutations','revc.flight','revc.forensics','revc.commission','revc.identify','revc.tuned',
     'revc.anticipate','revc.increment','revc.shaped','revc.lead_limits','revc.orient',
+    'revc.pack_edges --local','revc.drive_heat','revc.bus_pulses','revc.supply_trace',
+    'revc.reservoir','revc.link_filter','revc.sharing','revc.can_model',
     'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint','revc.tactile','revc.transfer',
 ]
 

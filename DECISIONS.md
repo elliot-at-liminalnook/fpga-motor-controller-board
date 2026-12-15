@@ -1,5 +1,11 @@
 # Motor controller decision record
 
+**D-C73 · engineering, December 15 UTC.** Compare electrically balanced mounting first. [Unequal lead inductance](docs/rev-c/SHARING.md) drove one unit to 4.76 A with a 3.5 A reference and 4.08 A after adding a sixth. A quarter-period timer offset helps a shared feeder for synchronized motors. No permanent phase or safety credit is assumed.
+
+**D-C72 · engineering, December 15 UTC.** Carry both leaded FS and smaller hybrid storage into the [installed comparison](docs/rev-c/BUS-PULSES.md). The lower indexed parts price raises volume and precharge energy. The simulated heavy joint needs five FS units for the repeated current where one suffices in the isolated energy calculation.
+
+**D-C71 · engineering, December 15 UTC.** Use the [matched supply loss map](docs/rev-c/RAIL-POWER.md) for the heavy bridge comparison. At 23.2 V the nonlinear simulation raises the 60 A estimate from 9.51 to 12.04 W. A further 11.88 W comes from the proposed sensors and assumed copper. The cost of that second path needs to remain visible alongside its fault coverage.
+
 **D-C70 · engineering, December 15 UTC.** Retain a separate physical direction reference. [The synthetic calibration](docs/rev-c/ORIENTATION.md) rejected 450 bad conditions, yet reversing the complete reference remained indistinguishable from a good motor. Changing the angle decoder alone leaves the running speed calculation fixed at seven pole pairs.
 
 **D-C69 · engineering, December 15 UTC.** Use one period of command correction as the first setting to evaluate. [The step comparison](docs/rev-c/LEAD.md) cuts the worst time to 90% from 300 to 200 µs with little change to overshoot. A gain of 1.5 follows every high-current comparison better than the original and increases peak overshoot. Preserve the original drive as a control.

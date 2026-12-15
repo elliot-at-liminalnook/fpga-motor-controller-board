@@ -1,0 +1,120 @@
+{
+  "archive": "baa45d29e64fe471a6d78fc06e5d6ada7f8e505c409d1bca6d09479abb325374",
+  "at_Hz": 280220.562166675,
+  "bypass": {
+    "large": [
+      22.0,
+      1.5,
+      1.0
+    ],
+    "lossy": [
+      4.7,
+      30.0,
+      1.0
+    ],
+    "medium": [
+      4.7,
+      1.5,
+      1.0
+    ],
+    "none": null,
+    "small": [
+      1.0,
+      1.5,
+      1.0
+    ]
+  },
+  "classification_changes": 0,
+  "files": {
+    "bus_pulses.py": "d4d0c9e030da9fe7101fe8d2667e2072482b8755b76276ab885800c7b0d27391",
+    "can_model.py": "afa3dbd1f93e7e228314a75ce57ac933bfd9a22aa463534ba3246091b302624d",
+    "link_filter.py": "e9d39200dd5dd88d5b970711d7424dc4a05e519819271f3140df70c57c4b0d27",
+    "reference/capacitors.csv": "89381772ab659c8a325b94395a133178fa5fdc0be37a5ec0eee064e342494999",
+    "reservoir.py": "b260c92b6fe2532ff79a5d55bdab0c458d0d4f4b4f57e09bcf72658d9c5460ff",
+    "sharing.py": "69fa830746a629bf2e2064f51da63c88a483b7d1d8bee0e9b7d0691f6b450239"
+  },
+  "largest_relative": 0.0008657157970435017,
+  "leads": {
+    "balanced long": [
+      [
+        3.0,
+        16.0
+      ],
+      [
+        3.0,
+        16.0
+      ]
+    ],
+    "equal": [
+      [
+        0.5,
+        1.0
+      ],
+      [
+        0.5,
+        1.0
+      ]
+    ],
+    "unequal L": [
+      [
+        0.5,
+        1.0
+      ],
+      [
+        0.5,
+        16.0
+      ]
+    ],
+    "unequal R": [
+      [
+        0.5,
+        1.0
+      ],
+      [
+        3.0,
+        1.0
+      ]
+    ],
+    "unequal both": [
+      [
+        0.5,
+        1.0
+      ],
+      [
+        3.0,
+        16.0
+      ]
+    ]
+  },
+  "max_delta_A": 0.0015271999999999508,
+  "model": "EEHZS1J151P",
+  "numpy": "2.5.5",
+  "source": {
+    ".lib": "7d2983a6dc24a2ba3dbcfc9f3ce85dce5dfd841b9337a588398056100c7d0184",
+    "_series.s2p": "31d6d949098ce1c375ace88faf7361c9a3a62237174915759ac82188ab9ec168"
+  },
+  "tables": [
+    "c19cd22fa278c551894d64e551bbf3a04c488c691d37221483e248ee371bf088",
+    "078235a6f726d363c977b74bac57b521158af439ec1867e55c9ff1cc81f45b12"
+  ],
+  "vendor": "Copyright (C) Panasonic Industry",
+  "wire": {
+    "branch": [
+      500.0,
+      5.0
+    ],
+    "long": [
+      1500.0,
+      20.0
+    ],
+    "short": [
+      50.0,
+      5.0
+    ],
+    "very short": [
+      10.0,
+      1.0
+    ]
+  },
+  "worst_60k_to_1MHz": 0.0008657157970435017
+}

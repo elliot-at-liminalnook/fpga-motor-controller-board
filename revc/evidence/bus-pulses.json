@@ -1,0 +1,11 @@
+{
+  "methods": {
+    "../revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "bus_pulses.py": "d4d0c9e030da9fe7101fe8d2667e2072482b8755b76276ab885800c7b0d27391",
+    "drive_heat.py": "2cfea406678a3808dcaa6111541616e4b1f9f551799ce48f922797f70eadb5f4"
+  },
+  "numpy": "2.5.5",
+  "omitted": [],
+  "table": "3149ec08cc18f5c86c232eb11ab0fb803335ce759adccdef798f8ae49d6f1180"
+}

@@ -1,0 +1,23 @@
+{
+  "grids": "76510bea23c8e96a31671c57d85e3b697c606a6e4a4d7001cbd2a9b9a9f58b66",
+  "measures": [
+    "d66ca5d70e5b0ac9af3a16c0c0fc0958e81b3a5e7047bb01b5069f48ef127a0e",
+    "4fda47c32e008208ec2c2f81e951e4f1488a8a5dc1824b63d8751551efc3a250",
+    "60bb72866a5a5f9439edbc60bd7b4dceab0e0408968d748b8c25c35b34e22377"
+  ],
+  "published": "441f8251267c8be1432854266c7ad354c422419f448ab559af171f6672edf15a",
+  "review": [],
+  "software": {
+    "../revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "commercial.py": "c171c4da7bee8d2c6daca493ddc684c689c71ce4e94644c9f726be6af4312eea",
+    "drive_heat.py": "2cfea406678a3808dcaa6111541616e4b1f9f551799ce48f922797f70eadb5f4",
+    "gate_result.py": "826650a3580ac9b84bd1d39313fad810b779858efaf88e0d9c989b1e40635166",
+    "heat_map.py": "057eed7844f21dcee8f49425b67eead71c26b8350bf9cefbfdf7e6835248d99b",
+    "reference/stage-switches.csv": "08642cd88f6bdb3f28cb8a340a0805db735131f5a1f4f6041dfcabc09217713d",
+    "stage.py": "c33a79664e100bf1a9e82dc70ba074e38a84f720ce103fa9b5cc2a7a8196a20a"
+  },
+  "tools": {
+    "numpy": "2.5.5",
+    "scipy": "1.18.1"
+  }
+}

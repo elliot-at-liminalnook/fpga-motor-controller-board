@@ -271,3 +271,11 @@ Run `python3 -B -m revc.anticipate` then `python3 -B -m revc.increment` for the 
 Run `python3 -B -m revc.shaped` then `python3 -B -m revc.lead_limits` for the [short reference correction](../docs/rev-c/LEAD.md) and peak comparison. Reproduce the preceding gain comparison first.
 
 Run `python3 -B -m revc.orient` after identification for [magnetic alignment, reference reversals and current channel order](../docs/rev-c/ORIENTATION.md).
+
+## Count repeated pulses and idle power
+
+Run `python3 -B -m revc.pack_edges --local` with the existing EPC model then `python3 -B -m revc.drive_heat` for the [matched-voltage switching and heat comparison](../docs/rev-c/RAIL-POWER.md). The first command runs ngspice and Xyce serially. A rejected solver start remains in the evidence.
+
+Run `python3 -B -m revc.bus_pulses`, `python3 -B -m revc.supply_trace` and `python3 -B -m revc.reservoir` in order. The [pulse and storage calculations](../docs/rev-c/BUS-PULSES.md) check a published formula, integrate the switching model and compare the emulated processor logs before and after instrumentation.
+
+Run `python3 -B -m revc.link_filter`, `python3 -B -m revc.sharing` and `python3 -B -m revc.can_model` for the [branch comparison](../docs/rev-c/SHARING.md). The last command requires the unmodified local [Panasonic data ZIP](../docs/rev-c/datasheet-log.md). All eight commands accept `--record` after reviewing the source differences. The default is an offline comparison. Run `python3 -B -m unittest revc.test.test_drive_heat revc.test.test_bus_pulses revc.test.test_reservoir` for deliberately corrupted tables, hand calculations, direct timing and independent circuit checks.

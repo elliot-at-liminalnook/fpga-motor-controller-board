@@ -1,0 +1,15 @@
+{
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sources": {
+    "bus_pulses.py": "d4d0c9e030da9fe7101fe8d2667e2072482b8755b76276ab885800c7b0d27391",
+    "evidence/reservoir.csv": "a42d9f6efe59ec3d694f836e9192a7a3189f9efe432df0448e2af105fa16898d",
+    "link_filter.py": "e9d39200dd5dd88d5b970711d7424dc4a05e519819271f3140df70c57c4b0d27",
+    "reference/capacitors.csv": "89381772ab659c8a325b94395a133178fa5fdc0be37a5ec0eee064e342494999",
+    "reservoir.py": "b260c92b6fe2532ff79a5d55bdab0c458d0d4f4b4f57e09bcf72658d9c5460ff"
+  },
+  "tables": [
+    "9b8fafa601ccd3ce799ec7a3bc0c2af72d801ac200fd08d39204b84b101bd195",
+    "500dcf2f74c4ed154b0088f01cd67d2c971f58a298d957c95522a0ca23043042"
+  ]
+}

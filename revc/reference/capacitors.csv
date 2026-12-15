@@ -1,0 +1,5 @@
+code,part,uF,limit_V,min_fraction,diameter_mm,length_mm,spec_mohm,property,ripple_A,temperature_C,rate_factor_at_60k,method,file,sha256
+FS,EEU-FS1J102,1000,63,0.8,16,25,24,impedance,2.988,105,0.98,lower 10 kHz value,panafs.pdf,47edda249cd12ee81a30f0ba5a486db109a1fb07a42062d221fe2a6b5f4a432c
+ZT,EEH-ZT1J820V,82,63,0.8,10,10.5,25,ESR,2.8,125,0.9,50 to 100 kHz,panazt.pdf,4a8e5c39ccc98f501a5a55746850cac248cf525dd8b98dffa40b04bb9e75c303
+ZS,EEH-ZS1J151V,150,63,0.8,10,16.8,15,ESR,3.5,125,0.9,50 to 100 kHz,panazs.pdf,664ae95317e2b6ce36e62a1beae970d34918c436cedf0e52e1c194e81a60aeb9
+ZL,EEH-ZL1J221V,220,63,0.8,10,16.8,12,ESR,5,125,0.9,50 to 100 kHz,panazl.pdf,50e573cc3229478dcbe60dafd9cdf687b50a7f411a859c3d1c6ec2070967b0b8

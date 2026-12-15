@@ -1,5 +1,11 @@
 # Motor controller requirements and evidence contract
 
+**C verification proposal.** Preserve individual capacitor and cable currents, including [frequency dependence and unequal paths](docs/rev-c/SHARING.md). Shared timing cannot reduce per-drive fault obligations. Verify local bypass impedance and transistor stress together before changing the protection or cooling budget.
+
+**C proposed verification.** Size per-drive energy storage against both [disconnection and repeated pulses](docs/rev-c/BUS-PULSES.md). Account for effective capacitance at the low limit, energy at the high limit and ripple during ordinary operation, boost and braking. No continuous or peak rating follows from a single simulated interval.
+
+**C model comparison.** Compare the complete heavy drive at zero current, typical load and boost across the proposed battery range. Include the separate sense paths, conductor resistance and conversion losses when translating [switching loss](docs/rev-c/RAIL-POWER.md) to an installed budget. Keep a separate electrical stress assessment.
+
 **C commissioning proposal · December 15.** Bind pole count, electrical zero, phase order, current sign, gear ratio and positive output direction to the actual motor and independent fixture. [Orientation cases](docs/rev-c/ORIENTATION.md) separate evidence from open-circuit rotation and current injection. Every consumer of the angle must agree on the scale.
 
 **C control proposal · December 15.** Compare command tracking, settling and instantaneous phase stress on each drive. Require unclipped and voltage-limited tests, independent command checks, restart behavior and execution timing before adopting the [reference correction](docs/rev-c/LEAD.md). The peak current request does not specify the hardware trip level.

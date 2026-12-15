@@ -1,0 +1,15 @@
+{
+  "files": {
+    "evidence/bus-pulses.json": "653384b5a44b709f41a5631dcb17fad558bb3d70b78771f18f45eeebc5d14802",
+    "evidence/supply-pulses.json": "762f8d657f0ec9effbc7be72a5f940718f00d6b2d9dbdb55274afaec07c64507",
+    "island.py": "d7e36ce7aa19b31c3224b05f4f275616b3e7b2d34896b0c6309878a1a5b9dcf6",
+    "pricing.py": "5a06b084db42d3a265716297331654d7871079a37c29dedc3a40100d59fa6cd2",
+    "reference/capacitors.csv": "89381772ab659c8a325b94395a133178fa5fdc0be37a5ec0eee064e342494999",
+    "reference/interface-prices.csv": "15d77768e1fb7fd2fb1a449ba7539a1805afa9c3ad38db538ba5bfd8e701d18b",
+    "reservoir.py": "b260c92b6fe2532ff79a5d55bdab0c458d0d4f4b4f57e09bcf72658d9c5460ff"
+  },
+  "tables": [
+    "a42d9f6efe59ec3d694f836e9192a7a3189f9efe432df0448e2af105fa16898d",
+    "da2534364a0f69acf0d79c3b283892d7769fd8d7845ea37c282f0e98cc2992ec"
+  ]
+}
