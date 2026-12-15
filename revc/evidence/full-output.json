@@ -1,0 +1,52 @@
+{
+  "files": {
+    "hardware": {
+      "rows": 9,
+      "sha256": "c406f615921c856df5cbac23777f16609c7a58c78b4901dd66142abaedfb3a3a"
+    },
+    "loads": {
+      "rows": 525,
+      "sha256": "5c53cc1e6d15228c1080f8fcebf5e12d73bbce9fb06d2dd4e4e677b7ed9923ff"
+    }
+  },
+  "inputs": {
+    "drive_heat.py": "2cfea406678a3808dcaa6111541616e4b1f9f551799ce48f922797f70eadb5f4",
+    "evidence/robot-bill.json": "b24b7332dcec8e5882f09defbef57d5ca190848a47ed8a81929bd5a4976bc918",
+    "evidence/route-budget.json": "bf7b9ae6144a27f02a28d47052b2efabcbba006b6db291c77d9e8f87f3129f8b",
+    "feed.py": "ae263653d5bfa4a12524be52d89fc32ffe6edebb1f80b8198cd3f9ad92c05c81",
+    "full_output.py": "1acce3ce1f4fd6ae912cc94d5f2061eec4e9f1a4f531e7ea93f5724e627a291d",
+    "harness.py": "dcd07ab4d02a8bceebea7480a04859a0bacedb66fab782799d347dea9d5e2ff8",
+    "installed_power.py": "7d11d5bd3cdc20acb0fb32134bb36171143d76e9543b698a2f04dc13efa6b8ef",
+    "robot_bill.py": "da62b7a01c688f1848a95bf8bdeb07ecd2716424c04c9a3a08fd7243ce281e55",
+    "route_budget.py": "485e276b1ce48f6bd949238e3596ad07868e29819f06b601dac15b662352caa2"
+  },
+  "omissions": [
+    {
+      "axes": 48,
+      "contact_scale": 1.0,
+      "layout": "central-mcu",
+      "reason": "No screened wire size at 325.69191187534517 A",
+      "run_m": 0.7,
+      "series": 9,
+      "wire_cooling_W_m2K": 8.0
+    },
+    {
+      "axes": 48,
+      "contact_scale": 1.0,
+      "layout": "region",
+      "reason": "No screened wire size at 319.7119663952601 A",
+      "run_m": 0.7,
+      "series": 9,
+      "wire_cooling_W_m2K": 8.0
+    },
+    {
+      "axes": 48,
+      "contact_scale": 1.0,
+      "layout": "local",
+      "reason": "No screened wire size at 318.8687097051209 A",
+      "run_m": 0.7,
+      "series": 9,
+      "wire_cooling_W_m2K": 8.0
+    }
+  ]
+}

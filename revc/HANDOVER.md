@@ -218,6 +218,8 @@ Check body posture, payload range, attachment forces and both release directions
 
 Use [motor-specific paths](../docs/rev-c/ROUTE-BUDGET.md) as a check on the original common 1.35 m comparison. Keep the 142.5 A example distinct from the 0.125 A accounting step. Verify range before changing that step.
 
+The [full output cases](../docs/rev-c/FULL-OUTPUT.md) keep the 30 and 60 A goals visible. Check the other joints’ speed and demand before assuming the robot can fund simultaneous peaks. Retain the three unsupported trunk cases.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

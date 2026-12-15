@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C110 · engineering, December 15 UTC.** Use [demand-dependent allocation](docs/rev-c/FULL-OUTPUT.md). At the example source floor the moving robot can fund one heavy 60 A demand. Two are possible if other joints hold. The 30 A cable case increases mass and price and still needs terminal and cooling verification.
+
 **D-C109 · engineering, December 15 UTC.** The [cabinet study](docs/rev-c/ROUTE-BUDGET.md) keeps centralized electronics viable. With 70 cm to the limb, enlarging eight elbow phase cable sets by one size brought the budget to 142.25 A. Nearby cards still save about 2 kg and keep power switches away from the moving tips.
 
 **D-C108 · engineering, December 15 UTC.** Consider [passive gravity assistance](docs/rev-c/BALANCE-ARM.md) on a near-upright robot. The illustrated empty-arm setting cuts the initial shoulder current with 500 g from 41.00 to 30.76 A. A 30° tilt made the released empty tip rise. Give it no holding credit.

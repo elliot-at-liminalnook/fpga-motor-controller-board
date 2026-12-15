@@ -220,6 +220,8 @@ The [gravity-assist model](docs/rev-c/BALANCE-ARM.md) trades 11.69 J stored in t
 
 The [equal routes](docs/rev-c/ROUTE-BUDGET.md) favor cards near the limb base at $9,891 and 10.92 kg for the 24-axis drive system. The 70 cm cabinet version can fit the example by switching the elbow leads to 1 mm². Supply reserve and physical wire capacity remain open.
 
+The [whole-robot peak comparison](docs/rev-c/FULL-OUTPUT.md) needs 168.5 A upstream for two 60 A requests with the others moving, versus 113.5 A with the rest holding. Three of twelve cable designs had no listed single-trunk solution under the simultaneous sizing assumptions.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

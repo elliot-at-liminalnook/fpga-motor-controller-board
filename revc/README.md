@@ -359,3 +359,5 @@ Run `python3 -B -m revc.limb_budget` for [installed mass, torque and initial acc
 Run `python3 -B -m revc.balance_arm --local` to check the two-link spring equations, moving inertia and counterweights against the [gravity comparison](../docs/rev-c/BALANCE-ARM.md). See the [source log](../docs/rev-c/datasheet-log.md#the-counterbalance-principle-applies-to-a-different-mechanism) for the optional reference hash check.
 
 Run `python3 -B -m revc.route_budget` for the [placement study](../docs/rev-c/ROUTE-BUDGET.md). It reconciles the original wiring totals, resizes power and service cable and separates rounding cost from voltage loss.
+
+Run `python3 -B -m revc.full_output` to reproduce [the 30 A conductor and 60 A demand comparisons](../docs/rev-c/FULL-OUTPUT.md). The result does not qualify hardware.
