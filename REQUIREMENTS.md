@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C timing audit.** Preserve the actual [force reversal and receiver tests](docs/rev-c/REACTION.md). Check when a new event can change the command, actual switching and hand force separately. Test local two-joint corrections with the independent direction check active. Keep the 1 kHz network and 2 kHz local response as separate proposals.
+
 **C placement audit.** Recheck the [placement choice](docs/rev-c/OPERATING-AUDIT.md) at the actual assumed drive voltages. Compare completed motions, trip cause and remaining position margin. Suppress energy rankings for incomplete moves.
 
 **C decision audit.** Independently recover delivered energy, current precision, the first stopped update, force timing, peak brake displacement, split supply budgets and installed price from the [recorded outcomes](docs/rev-c/FINDINGS.md). Keep the drive state at frame start separate from the decision made for the next update.

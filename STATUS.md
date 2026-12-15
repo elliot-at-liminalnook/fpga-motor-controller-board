@@ -260,6 +260,8 @@ The [decision audit](docs/rev-c/FINDINGS.md) checked 18 source tables. The separ
 
 Across [six voltage and winding pairs](docs/rev-c/OPERATING-AUDIT.md), the fixed shoulder arrangement won the ordinary lift on energy. The 68 ms move left no shaft margin and the motor-mounted arm lost the shoulder in every comparison.
 
+The [reaction audit](docs/rev-c/REACTION.md) found a legitimate contact reversal between network points. Give the arm local authority to respond within independent limits. How the monitor distinguishes that retreat from an erroneous reversal remains open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

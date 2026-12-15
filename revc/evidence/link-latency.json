@@ -1,0 +1,100 @@
+{
+  "budget": {
+    "command_us": 282,
+    "complete_us": 492,
+    "min_elbow_clocks": 374,
+    "min_shoulder_clocks": 378,
+    "monitor_us": 879,
+    "state_us": 324
+  },
+  "inputs": {
+    "approach-results": {
+      "rows": 40,
+      "sha256": "38c3b028f89eeb2d77aad24b52855f8dcfa953dfe1b4781298b8309982012674"
+    },
+    "approach-traces": {
+      "rows": 14494,
+      "sha256": "9eed47efbe56b31b05e678aef850334b7552f9f8a3faf44ec8eea19f4ab229d7"
+    },
+    "fleet-motion": {
+      "rows": 1200,
+      "sha256": "070ea750a7a4e5eb83003016373befe7efbbac35dbbab7433314b892e21ee055"
+    },
+    "intent-budget": {
+      "rows": 336,
+      "sha256": "b2c879efdff5454fc78b06ed1d39fffe58504957770cc56165c0e17607809dae"
+    },
+    "operating-audit-results": {
+      "rows": 66,
+      "sha256": "e8a692a45ca3e034fc7d62e1284ec0d42f5c45f9f28203bb72b72446d994bffe"
+    },
+    "progress-results": {
+      "rows": 96,
+      "sha256": "394cfe47c7e42ebd354f2e5606541e50d556d8a79ca32aa036dfc24c6f83ab86"
+    },
+    "progress-traces": {
+      "rows": 21664,
+      "sha256": "47afb79b87f72f7542c80cec043732c773dd72fe36c0caae73bb534d2b6289c0"
+    },
+    "routed-arm-results": {
+      "rows": 42,
+      "sha256": "1054a57cd86b808589e98555cfeac5f363eda1ba48e1529d39f8bac6d0808023"
+    },
+    "routed-arm-traces": {
+      "rows": 12083,
+      "sha256": "e95a8f6f1f119622178525480f66b493ecfeea72e43eba99612fe6e8b63c581f"
+    }
+  },
+  "receiver": {
+    "executed": {
+      "encoder": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+      "inputs": "de708d7d3b2f76529677c4277d913f1160b52a1eec78d0ebbdf8705b1e948729",
+      "options": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "program": "ae2e466809ca3ae606a0e137ce64f148357d72bb2cb180199209f6c6a149c3b1",
+      "samples": 16343,
+      "sources": {
+        "revc/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+        "revc/network/route.hpp": "86022b2b281cc6f19f65e30b1c2f17f31c29b4b403d16ec077fb79c2183b8db7",
+        "revc/test/route.cpp": "2e7e41947c23f34b358cd2c7e4609950739162d0cabb74d4b77879e10dd0be7d"
+      },
+      "trace": "8c54a31bf61ce3b73e58139a6a09e4d6d028c971e3ec078eaf4f85e3996e0051",
+      "version": "g++ (GCC) 16.2.1 20260810"
+    },
+    "rejections": {
+      "half": "early",
+      "late": "late",
+      "replace": "order"
+    }
+  },
+  "source": {
+    "contact_stop.py": "be152b6bb83f82c53f171c5f8fe9d263f02dbb838349a46327c3974c5948cd79",
+    "flex_arm.py": "f9fe376cb017e45aa74a4584f02d3e08c7f41bd4fcdfde1a8b02dd21244c5c7f",
+    "link_latency.py": "fb5e49be98aa07b0662c949e8208c6ce52e5179c20de1cb8d6515ec7013203f1",
+    "m0/intention.c": "e5f27095b032f1bdb49fe5cf34a9c0676d0d06af5b32dede1457aed2821166d4",
+    "m4/arm_trial.cpp": "97b56da5ce0f92a3620e66a6180ecdd7bbc947c54e78321134fbe7d71910adfa",
+    "plant/hand_stop.hpp": "ff9a2c00968f0753d9de258e788bd44a8fe94825d62fccdb3067780aed28435c",
+    "progress.py": "7780d2a8e58360cb712eb06f01f5bf3cfdd5fb6cbcdf71ac945e5af092d1bb9f",
+    "reconcile.py": "6bf77089209581e477692101aca0dd384594c778005c24aeca172ab42f4f24bf"
+  },
+  "tables": {
+    "events": {
+      "rows": 23,
+      "sha256": "0fdfcf07d9908a8cd25c83d86418e03e4f08013d73a96c5c7fdcda37cd9728a2"
+    },
+    "queue": {
+      "rows": 60,
+      "sha256": "39b08693faf8d20af611a8a29f136efb28256165bd571e56e69c5734bdd0c704"
+    },
+    "requests": {
+      "rows": 82,
+      "sha256": "ccf30f903443c0d7a4f4b4bd20e2abbb6c3295f863a168ec2fe7719cad516cab"
+    }
+  }
+}

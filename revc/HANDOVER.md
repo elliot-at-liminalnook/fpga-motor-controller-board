@@ -258,6 +258,8 @@ Use [the audit](../docs/rev-c/FINDINGS.md) to check the arithmetic and interpret
 
 Preserve the [operating comparison](../docs/rev-c/OPERATING-AUDIT.md) at 24.795, 26.1 and 37.8 V and both shoulder inductances. No case proves physical voltage, thermal or power-loss performance.
 
+**Test [the contact reversal](../docs/rev-c/REACTION.md) locally.** At 139.50 ms, `region_touch` changed the requested shoulder current from +3.73 to −22.52 A. Verify the position task, independent permission and timed queues together. Retain stale measurements and a deliberately inverted request.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

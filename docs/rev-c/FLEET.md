@@ -1,6 +1,6 @@
 # Keep motor control local and compare two ways to synchronize it
 
-**Advance a regional gateway serving four individual motor processors.** Compare a dedicated Ethernet switch with an EtherCAT line. Both fit the 48-motor traffic model under the stated conditions. The switch gives more time for processing. EtherCAT offers a common hardware clock and needs fewer long data cables. Neither has demonstrated 5 µs synchronization here. The [common trials](TRIALS.md) still require independent stop, power and mechanical support.
+**Advance a regional gateway serving four individual motor processors.** Compare a dedicated Ethernet switch with an EtherCAT line. Both fit the 48-motor traffic model under the stated conditions. The switch gives more time for processing. EtherCAT offers a common hardware clock and needs fewer long data cables. Neither has demonstrated 5 µs synchronization here. The [common trials](TRIALS.md) still require independent stop, power and mechanical support. Reserve fast corrections for the limb. The [reaction audit](REACTION.md) separates planned commands from unexpected contact.
 
 ## Count the return traffic as well as commands
 

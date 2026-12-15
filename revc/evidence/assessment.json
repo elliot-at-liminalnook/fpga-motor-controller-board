@@ -1,5 +1,5 @@
 {
-  "boundaries": "5a05aa128c568bf85bcc7f4c48c2b87a25c39c96e9b412c5fd11e91998956b66",
+  "boundaries": "4cd6788439a19a930f056b4c88b5db577034db6793fef1ff498fbcc3a40fa4d7",
   "checks": {
     "clarke.csv": "18fec65fbf388175b7b4ab8c98017e423d3cffb5441d34e44804a6108a776f6b",
     "clock-mutations.csv": "6c2ecd6aada9de0d188c1e15309318fa3135ef852263cd05ad279d3f07865e23",
@@ -207,7 +207,7 @@
         "V7"
       ],
       "identities": {
-        "docs/rev-c/FLEET.md": "7db64b58ee9ebe4ce4813cf678347a023821d7a029d75ddd9f8cdbd5d3a24589",
+        "docs/rev-c/FLEET.md": "e84885b6a6730213fc63dbb10884e26bd8233e571c1df5ffee4e958f3ad06eb5",
         "docs/rev-c/PACED.md": "fd1baadc2f0ecff6bd7466bb3ec1f97c6f25e36d388952509f0a055bd5009dd0",
         "docs/rev-c/SYNCHRONY.md": "9f0d722ae99d4bbffbab8a31a307dd915b6d891c5340bf728352cb016e0a5548",
         "revc/evidence/fleet.json": "bb15f833311ce6ce517b2dfe3be0e8ad4d2cdda70a92d953550fd7dc702b23b0",
@@ -217,7 +217,7 @@
       "key": "COM1",
       "kind": "O",
       "missing": "Demonstrate timestamp acquisition, delivery, group commit, discovery and recovery on real links with independent clock references.",
-      "observation": "The staggered schedule kept pulse updates within 4.004 \u00b5s in the 24-axis model and 3.974 \u00b5s at 48 axes over one million epochs each.",
+      "observation": "Staggered six- and seven-group sampling kept updates within 4.004 \u00b5s at 24 axes and 3.974 \u00b5s at 48 over one million epochs each. The arm uses two six-group drives.",
       "question": "Move 24 or 48 axes together",
       "records": [
         "synchrony",
@@ -300,22 +300,26 @@
       "identities": {
         "docs/rev-c/COMMANDS.md": "980863e6eb03e6a4b78606ddca44705f4f24d37599b4b35ba0bcd1353ea24bbc",
         "docs/rev-c/INTERACTION.md": "a0904de1127f9c6267674aa790883751608fe462342151a3ec9351bcbae3c40b",
+        "docs/rev-c/REACTION.md": "e72efdb97b8f01f1f3309edcfc9b9a5392b320d5b96b61fb6e56ae1ced3f12ba",
         "docs/rev-c/TWO-COMMANDS.md": "c9794c16d839e9ff57cde206b549402b056e744bedcc43e7baeea6fcd91a51dd",
         "revc/evidence/dual-input.json": "b8058ad2e560ec611eb153780ca2448c600bd62e928fa5e9597b7b076a58bc5c",
         "revc/evidence/interaction.json": "fdc4d4c37c13429ea0e1998960b790b3fca72ed34bf61fcbbbc932af153d4270",
+        "revc/evidence/link-latency.json": "166e72389f1793fa7796f91c1c98d589491b658dd301b6b7f75709e136dda82a",
         "revc/evidence/route.json": "e918b6b6d2c9f79d4f5b8f4176920bf8c63aac38391234ac67978de161689717"
       },
       "key": "CTL2",
       "kind": "O",
       "missing": "Verify multi-axis interpolation, acceleration and speed limits, braking and contact under worst admitted communication and task delays.",
-      "observation": "Local queues and separate command expiry ran through timestamp rollover. The contact response varied with load and sensor location.",
+      "observation": "Each queue survived timestamp rollover. In separate timing tests, a scheduled round trip took 2.05\u20133.00 ms to begin changing the torque reference.",
       "question": "Schedule a motion",
       "records": [
+        "link-latency",
         "dual-input",
         "route",
         "interaction"
       ],
       "reports": [
+        "REACTION",
         "TWO-COMMANDS",
         "COMMANDS",
         "INTERACTION"
@@ -1071,5 +1075,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "22a6d75e3c28caa3d706b294dd9b7d33bade6539eaf88a280a655289d01770f4"
+  "script": "8f0eb6afcc8c448961adae8cdb8c5a162ef2b029d04c8a22ed6605cddda63efd"
 }
