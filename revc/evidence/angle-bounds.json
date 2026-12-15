@@ -1,0 +1,33 @@
+{
+  "frame_s": 5e-05,
+  "guard": "b344d7912f17363767f5b480b0f25d38cd2c3490d77830189ac059e97793577e",
+  "impulse": "890dd0d5a5fdcc377082bfa082cea8cf34d1b69c1207e125e634f95d4b87b4ae",
+  "limits": "976a00e3d72eee7e87a9b4db7e6d81c83659eabb99be9f5a2b44c9550fd8bf8f",
+  "model": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+  "parameters": {
+    "J": 0.2,
+    "Kt": 0.08,
+    "L_uH": 16.0,
+    "R": 0.039,
+    "Ron": 0.00123,
+    "delay_ns": 14,
+    "delay_us": 0,
+    "drop": 2.5,
+    "eff": 0.9,
+    "gain": 1.0,
+    "gear": 8,
+    "gear10": 0,
+    "ki": 1225,
+    "kp": 1099,
+    "nF": 3.6,
+    "noise": 0.0,
+    "offset": 0.0,
+    "peak": 60,
+    "shunt": 0.0005,
+    "span": 80,
+    "steps": 1,
+    "volts": 48,
+    "wire": 0.001
+  },
+  "script": "df3154b64b91a3cabbb2f834389650859f226ec48712fa6e88e1e9643cfad9af"
+}

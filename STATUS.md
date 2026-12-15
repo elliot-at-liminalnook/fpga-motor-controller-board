@@ -82,6 +82,8 @@ The [nonlinear switching maps](docs/rev-c/SWITCH-MAP.md) resolved 515 of 516 sim
 
 The [emulated current loop with nonlinear switch timing](docs/rev-c/EDGE-CONTROL.md) averaged 59.997 A for a 60 A command at 12 rad/s. A 6 ms externally forced reversal produced 3.84 A during a zero command. All four shared sensor gain faults doubled the simulated current without a stop.
 
+An [incorrect rotor reading](docs/rev-c/ACCELERATION.md) produced 51.85 A at zero command. A [separate software check](docs/rev-c/POSITION-GUARD.md) cut that simulated event to 39 mA. A shared half-turn electrical error still reversed a +15 A request, even with two readings.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

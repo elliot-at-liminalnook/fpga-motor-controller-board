@@ -1,0 +1,22 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "checks": 5148705,
+    "data_errors": 11,
+    "reference": 36864,
+    "rejected": 1064982,
+    "relative": 1507328
+  },
+  "sources": {
+    "revc/m4/angle_guard.h": "b344d7912f17363767f5b480b0f25d38cd2c3490d77830189ac059e97793577e",
+    "revc/test/angle_guard.cpp": "027998cb42b9d992aa3b7dd4d70d05a2950e35f4f5d1a8663ab0194a538b2ff0"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

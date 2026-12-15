@@ -1,0 +1,87 @@
+{
+  "assembly": "72703a369cca16782921222fbbc726f5e14cb19ff48f95c2cc758cbeeeaa3e5e",
+  "capture": {
+    "assembly": "3a156c67fc1500227cacb768666a9d8c67b11f4da73f539f29a420c0a98cc490",
+    "code_hash": "ad01dc9faa5f25be1791a603876e8ac911934b96e0e402e7896e7e513cc7d841",
+    "function_bytes": 518
+  },
+  "code_hash": "103596b998a19c3d6a958be8ce6831abe6473cf7347a92fb8ab1c6c0291461fc",
+  "compile": [
+    "clang-23",
+    "--target=thumbv7em-none-eabi",
+    "-mcpu=cortex-m4",
+    "-mthumb",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-std=c11",
+    "-O3",
+    "-ffp-contract=off",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-nostdinc",
+    "-Werror",
+    "-Wall",
+    "-Wextra",
+    "-c"
+  ],
+  "function_bytes": 2516,
+  "inputs": "749047f62ed691ae6a4a4fad68493745eb7a3e1983ea1cc1d0bed02f2478a5ff",
+  "inputs_manifest": "903d793e1663d69958d0984d193ec0607e9c913216b1a1e8809096804f4c6c74",
+  "libraries": {
+    "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+    "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+  },
+  "native": [
+    "g++",
+    "-B/usr/bin/",
+    "-std=c++17",
+    "-ffp-contract=off",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/arch/usr/include",
+    "-L/arch/usr/lib"
+  ],
+  "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+  "result": "a3eeae4db0b535b0d2f58e67dbd44acaa65660ed1644f0014ff9785929ed001b",
+  "scripts": {
+    "accel.py": "862f7d52939eea03f736fa10adc8c0b0068d5ce9980e8d560b12943f3c8d3cd7",
+    "acquired.py": "5bbaa815e0bb1ff0653290e237916f9efc9c00755ae07b77d49d586a08d091bd",
+    "arearun.py": "b081895e8f2f68e507cf813265382e11cbbb6a9b8fd77b44b0ed125b510c3641",
+    "reversal.py": "2be00d6d1e9d8fbf059efefcf7eca2ec70f4724024effa3399f69f6ed28d6c8e"
+  },
+  "shared_objects": [
+    "ld-linux-x86-64.so.2",
+    "libLLVM.so.23.1",
+    "libc.so.6",
+    "libclang-cpp.so.23.1",
+    "libdebuginfod.so.1",
+    "libm.so.6",
+    "libstdc++.so.6",
+    "libzstd.so.1"
+  ],
+  "sources": {
+    "m4/accel.cpp": "466c70b6678cc1d736cd16e360b3c06b9a68ea310c560b3188ce69f1125f134d",
+    "m4/accel_fixture.hpp": "bf3775e72874633c9acb4aa017a84265a1b3f7ba026ff850b47faa2fca9ab6ee",
+    "m4/area.cpp": "6ecea4129ff7fede465439b0feed3694e6650e6ff5fe9e39942ccb8512db34bd",
+    "m4/collect.c": "2510e4e8c41820841ea4c78186f39b709a4383e9f328ef09f2753066bae765f6",
+    "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
+    "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+    "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+    "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+    "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+    "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d"
+  },
+  "tools": {
+    "clang-23": "clang version 23.1.7",
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+    "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+  },
+  "traces": "8d535fa5837cb5c5dab6be23b5ffa548337de36194370c3284f888c47529b6f3",
+  "waveforms": "d1fc991a0f6805b93509e40d3de52b3eee5ec83a13657571d5a48e8361e03651"
+}

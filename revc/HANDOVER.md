@@ -80,6 +80,8 @@ Use the [signed switching maps](../docs/rev-c/SWITCH-MAP.md) for timing and [bri
 
 Run the [reduced switching plant](../docs/rev-c/EDGE-CONTROL.md) with the emulated current routine. Keep the full 154-case screen including 32 fault cases, 16 numerical cross-checks and the mixed-interval reversal results. A half reading shared by the primary and secondary channels still bypasses the veto.
 
+Keep the [motion and timing tests](../docs/rev-c/ACCELERATION.md) and [115 angle checks](../docs/rev-c/POSITION-GUARD.md). The second sensor is an idealized motor pickup. Keep the shared phase error, slow double freeze and timing-induced stops in the regression. The angle veto executes on the main processor.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

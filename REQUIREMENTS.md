@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C position integrity.** Bound angle error and sample age separately. Test a motion freeze and a coherent wrong reference at startup. Check commanded direction against an independently established physical reference. Preserve the [shared calibration failure](docs/rev-c/POSITION-GUARD.md) and the [motion comparison](docs/rev-c/ACCELERATION.md).
+
 **C dynamic current.** Score changes of speed separately from settled tracking. Include peak, response duration and a moving mean. Check the mechanical effort required by imposed motion before treating it as normal. Keep common calibration faults in the [closed-loop regression](docs/rev-c/EDGE-CONTROL.md).
 
 **C power comparison.** Include near-zero current and braking when checking switching stress. Check losses at a fixed joint angle, during rotation and at peak current. Keep uncertain numerical results out of accepted heat tables. The [voltage](docs/rev-c/SWITCH-MAP.md) and [heat](docs/rev-c/HEAT-MAP.md) comparisons describe the proposed cases.

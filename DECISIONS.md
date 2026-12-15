@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C41 · engineering, December 15 UTC.** Use a 16-bit motor angle as an experimental reference, subject to calibration, resolution, latency and integrity tests. At 150 rad/s² the [worst one-millisecond current](docs/rev-c/ACCELERATION.md) fell from 336 mA with timed edges to 50 mA in the ideal 16-bit position test. The [first validity check](docs/rev-c/POSITION-GUARD.md) rejected the large false step but missed a shared startup error and a slow double freeze. Evaluate agreement with an independent rotor pickup before accepting its cost.
+
 **D-C40 · engineering, December 15 UTC.** Keep the original four [forced reversal misses](docs/rev-c/EDGE-CONTROL.md) and separate the imposed ramp from the outgoing steady speed. The heavy load would require 800 N m to generate that motion. Use it as a disturbance test. Test practical acceleration before trading encoder hardware for a better transient.
 
 **D-C39 · engineering, December 15 UTC.** Test gate drive at low current before accepting a voltage margin. The [60 V disturbance](docs/rev-c/SWITCH-MAP.md) reached 100.67 V at −0.5 A. The excursion is small compared with the error against published waveforms. Keep transient and ordinary limits separate. Budget the [hot 60 A bridge](docs/rev-c/HEAT-MAP.md) using 13.64 W in the nominal 48 V simulation and challenge that estimate with bias droop and stationary heat concentration.
