@@ -1,6 +1,6 @@
 # The worst power cut hits while the arm is lowering
 
-**Allow for several centimetres of motion even when all modeled brakes work.** On the 40 cm arm, the largest sampled hand displacement after shutdown was 33.5 mm. The quicker shoulder backup reduced it to 28.6 mm. A simultaneous break in the two main transmissions combined with 11 ms before coil interruption raised these to 65.7 and 54.1 mm. Use these examples to compare mechanisms. Required travel remains unknown.
+**The time it takes for a brake to apply changes the result dramatically.** With a 3 ms delay and the faster coil response, the hand on the 40 cm arm moved up to 33.53 mm after shutdown. The alternate shoulder backup reduced this to 28.64 mm. With the slower coil response the original configuration reached 161.19 mm within 120 ms and could keep moving. These are model results. The allowable travel for the robot is still unknown.
 
 ## Which failure changes the choice?
 
@@ -16,7 +16,11 @@ Each [row of the comparison](../../revc/evidence/cut-scan-peaks.csv) uses 1,068 
 | Both backup brakes fail | 37.04 mm | 37.16 mm |
 | Slower coil switching example | 161.19 mm | 135.90 mm |
 
-The last row includes motion still in progress at 120 ms. Each column's largest hand displacements occurred between 188.05 and 190.80 ms into the original move. The worst elbow movement with intact brakes came during lifting, around 70 ms. Checking only the time with most hand movement would miss it.
+**The slow case only gives a lower bound on travel.** It changes all four coil responses. For example, the main shoulder brake reaches 10% and 90% of its modeled resisting torque at 27 and 39 ms with the faster response. The corresponding slow times are 123 and 183 ms. Even the 10% point falls beyond the 120 ms window. The [model](../../revc/flex_arm.py) multiplies each [tabulated time](../../revc/reference/brakes.csv) by 1.2 and adds the 3 ms interruption delay. Those assumptions need verification on the actual release circuit.
+
+In [1,698 of 14,952 trials](../../revc/evidence/cut-scan-grid.csv) the greatest recorded displacement first occurred at the last sample. The [interactive comparison](decision.html#loss/base_lowering) now identifies the affected design at each cut time. This includes 925 original and 259 alternate trials with slow coils. The remaining 514 involve failed brakes or broken shafts. An earlier peak does not guarantee that later movement stays below it.
+
+Each column's largest hand displacements occurred between 188.05 and 190.80 ms into the original move. The worst elbow movement with intact brakes came during lifting, around 70 ms. Checking only the time with most hand movement would miss it.
 
 In the separated case the quicker shoulder backup reduced peak hand displacement but the largest elbow motion increased from 5.44° to 6.70°. Peak spring torque on the main shoulder path reached 78.8 N·m in one intact run. Support selection must consider joint travel, shaft and attachment loads and room around the entire arm. Low brake work alone cannot establish these.
 

@@ -2,6 +2,8 @@
 
 **All ten gates remain open.** Use the [C requirement matrix](docs/rev-c/COVERAGE.md) and [independent readback](docs/rev-c/FINDINGS.md) together. Run `python3 -B -m revc.check` from the project root with heavy jobs serialized. Keep the earlier A and B results frozen. Follow the [scope and dependency notes](revc/README.md).
 
+**Use matching force tests.** The [shortlist readback](docs/rev-c/SHORTLIST.md) checks 217,600 frames from the two control paths. Evaluate the torque at the load against the reference and keep missed faults separate from normal tracking. Check the [decision views](docs/rev-c/REVIEW.md) after changing any motion, power, price or command record.
+
 **Keep a local correction distinct from a queued target.** Run `python3 -B -m revc.link_latency` and `python3 -B -m revc.command_fit` for the [scheduled response](docs/rev-c/REACTION.md) and [format conflict](docs/rev-c/COMMAND-FIT.md). Require a real retreat, a false command and a frozen sensor in the same integrated test before granting fast response or independent permission credit.
 
 **Preserve the loaded arm and placement comparisons.** Check frame-start enable, the next stop decision, force peaks and saved pose separately. Recalculate energy, travel and price from the stored data with `python3 -B -m revc.reconcile`. Verify the [arm viewer](docs/rev-c/decision.html) with `revc.studio` and `revc.studio_probe`, then the [reader](docs/rev-c/index.html) with `revc.book` and `revc.book_probe`. Run each as a Python module. Missing browser or trace inputs leave those checks incomplete.
@@ -21,6 +23,10 @@
 **Revision C evidence.** Run `python3 -B -m revc.check` for the [integrated tests](revc/README.md). The [motion report](docs/rev-c/CLOSED.md) ties observed faults to the FPGA and discrete circuitry. The [second solver](docs/rev-c/PARTNER.md) checks the motor equations with live feedback. A reproduced fault is an unresolved engineering finding. The [C handover](revc/HANDOVER.md) lists the next decisions. Nothing here closes a physical gate.
 
 **Shared power.** Check [per-branch reservations](docs/rev-c/RESERVATIONS.md) on all changes to limit or session logic. Keep separate budgets for draw and return. Require the six deliberately faulty versions to produce counterexamples and four working scenarios to remain reachable. Separate the accounting proof from current sensing and independent enforcement.
+
+## Historical Revision B procedures
+
+The owner stopped B on December 14. Preserve the following checks for reference. During C, use only the documentation entry of the earlier checker through `revc.check`. Do not run the B builds or regenerate its evidence.
 
 **December 14 closeout.** Use the [Revision B handover](board/rev-b/HANDOVER.md) to identify the only retained review pair for this checkpoint. The later retests apply to the same PCB. The owner ended B before the proposed re-export. No new ZIP was made or tested. The sealed evidence and the later live comparisons have different input histories. Keep every release gate open.
 

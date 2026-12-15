@@ -106,6 +106,17 @@
             const rows=data.sweep[mode];
             check(Math.max(...rows.map(r=>r[cutIndex]))===Math.max(...rows.flat()),'Worst cut');
             check(cutMode===mode,'Interruption navigation');
+            for(const idx of [cutIndex,0,27,131,704,708,1067]){
+                event('cut',idx,'input');
+                const note=get('cut-note').textContent;
+                const censored=data.atEnd[mode].some(row=>row[idx]==='1');
+                check(censored===note.includes('last sample'),'End of cut record');
+                check(note.includes('within 120 ms'),'Explicit duration');
+            }
+            if(mode==='spare_failed'){
+                event('cut',76,'input');
+                check(get('cut-note').textContent.includes('below 0.01 mm'),'Distinct rounded travel');
+            }
             fit();
         }
         hit('pages','joint');

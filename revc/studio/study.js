@@ -319,10 +319,13 @@ function updateCut(value){
     sweepPlot.render(cutIndex);
     const [a,b]=data.sweep[cutMode].map(series=>series[cutIndex]);
     const worst=data.sweep[cutMode].map(values=>Math.max(...values));
-    const effect=Math.abs(a-b)<.005?'Both results round to the same distance.':
-        `The alternate backup allows ${num(Math.abs(a-b),2)} mm ${a>b?'less':'more'} motion here.`;
-    say('cut-note',effect+` Across all 1,068 cut times the largest distances are ${num(worst[0],2)} mm for the original and ${num(worst[1],2)} mm for the alternate.`+
-        (cutMode==='slow'?' Motion can continue beyond this window.':'')+
+    const diff=Math.abs(Math.round(a*10000)-Math.round(b*10000))/10000;
+    const effect=diff<.01?'The modeled difference is below 0.01 mm.':
+        `The alternate backup shows ${num(diff,2)} mm ${a>b?'less':'more'} travel in this window.`;
+    const [base,alt]=data.atEnd[cutMode].map(flags=>flags[cutIndex]==='1');
+    const label=base&&alt?'Both designs reach':base?'The original reaches':'The alternate reaches';
+    const warning=base||alt?label+' maximum recorded travel at the last sample. The hand could move farther. ':'';
+    say('cut-note',warning+effect+` Across all 1,068 cuts, the largest distances within 120 ms are ${num(worst[0],2)} mm for the original and ${num(worst[1],2)} mm for the alternate.`+
         (cutMode==='severed'?' The alternate increases peak elbow travel from 5.44° to 6.70°.':''));
 }
 function loadSweep(key){

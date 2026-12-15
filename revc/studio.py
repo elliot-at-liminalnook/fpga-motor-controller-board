@@ -176,23 +176,28 @@ def streams(inputs):
     return groups
 
 
-def scan(inputs):
+def scan(inputs,at_end=None):
     rows=read('cut-scan-grid',inputs)
     peaks=read('cut-scan-peaks',inputs)
     data={}
     for label in SCANS:
         grid=[]
+        limits=[]
         for prefix in ('base','light'):
             tag=prefix+'_'+label
             r=[s for s in rows if s['case']==tag]
             expected=[s for s in peaks if s['case']==tag and s['metric']=='hand_motion_mm']
             need(len(r)==1068 and len(expected)==1 and
                  all(abs(t['at_ms']-12.05-j*.25)<1.e-6 for j,t in enumerate(r)),'Scan timestamps')
+            need(all(t['window_ms']==120 and 0<=t['peak_after_ms']<=120 for t in r),
+                 'Bad observation window')
+            limits.append(''.join('1' if t['peak_after_ms']==t['window_ms'] else '0' for t in r))
             actual=max(r,key=lambda s:s['hand_motion_mm'])
             need((expected[0]['time_ms'],expected[0]['maximum'])==
                  (actual['at_ms'],actual['hand_motion_mm']),'Wrong maximum')
             grid.append([round(t['hand_motion_mm'],4) for t in r])
         data[label]=grid
+        if at_end is not None:at_end[label]=limits
     need(len(rows)==len(data)*2136,'Missing shutdown group')
     return data
 
@@ -340,7 +345,9 @@ def destinations(records):
 def assemble():
     inputs={}
     groups=streams(inputs)
-    records=dict(arm=ARMS,speed=SPEED,groups=groups,sweep=scan(inputs),permission=permission(inputs),joint=joints(inputs),
+    at_end={}
+    records=dict(arm=ARMS,speed=SPEED,groups=groups,sweep=scan(inputs,at_end),atEnd=at_end,
+        permission=permission(inputs),joint=joints(inputs),
         hardware=read('routed-arm-inventory',inputs),contacts=read('routed-arm-contacts',inputs),
         refinement=read('arm-loss-refinement',inputs),agreement=read('cut-scan-agreement',inputs),
         search=read('approach-results',inputs),orders=orders(inputs))

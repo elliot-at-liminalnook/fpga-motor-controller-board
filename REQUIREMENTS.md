@@ -1,5 +1,11 @@
 # Motor controller requirements and evidence contract
 
+**Use the [21 requirements](#trace-register) and [current evidence](docs/rev-c/COVERAGE.md) together.** The owner's constraints include manual restart, an independent stop and load support through power loss. Keep 30 A continuous and 60 A peak per heavy drive as goals. The [recommended architecture](docs/rev-c/DECISION.md) has no verified current rating. Every release gate remains open.
+
+**Revision C study boundary.** The owner stopped [B](board/rev-b/HANDOVER.md) on December 14 and requested architecture and simulation only. Grouping four drives, operating near the limb base, the nine-group supply, gearing, timing, motor examples, cost and order volumes are engineering proposals or assumptions. They are open to challenge. The owner has not authorized a C board or hardware operation.
+
+## Revision C tests and evidence, newest first
+
 **C fine torque for CTL1.** Check torque at the load under a steady force, small changes, reversal and compliance. Retain [both signs, stopped cases and shared sensor errors](docs/rev-c/SHORTLIST.md). Compare mean offset, amplitude, timing and total error. Electrical resolution cannot establish fingertip precision. Price new control and protection requirements on every candidate that needs them.
 
 **C independent permission for CTL2.** Preserve the [torque format counterexample](docs/rev-c/COMMAND-FIT.md). Require independent evidence for a legitimate local retreat and for blocking a corrupted command under the same plan. Cross-check the first millisecond of an ordinary lift before comparing faster motions. Never widen a tolerance to make a test pass.
@@ -246,6 +252,8 @@
 
 **Owner override, December 14 at 17:25 UTC.** Preserve the [Revision B handover](board/rev-b/HANDOVER.md) and package on engineering hold. Skip remaining B work and begin [Revision C](REV-C-PLAN.md) within ten minutes. Keep the 24-hour architecture and integrated simulation objective. No physical work or release is authorized.
 
+## What the requirement codes mean
+
 **Evidence for SEN3 and the H current proposal.** Keep the [assembled measurement path](board/rev-b/qualification/SHUNTS.md) separate from the independent analog trip. Compare both current directions, switch paths and a temperature outside the calibration data. Report the threshold and delay separately. The 60 A burst objective, 72 A stress case and later sensitivity trials carry no physical rating.
 
 [Power and protection](revb/RECOVERY.md) · The December 13 follow-up retains the holding requirement and existing release gates. One degree of travel, 18 N·m braking and 66/69 A trip points are test inputs only.
@@ -309,6 +317,8 @@ Keep goals separate from hard device constraints and from the [operating hypothe
 Owner inputs required for release include joint torque and accuracy by task, allowable speed and travel, burst duty, pack limits, ambient and cooling, sensor ranges and actual mechanical support. [Review decisions](DECISIONS.md#owner-review) collect the choices.
 
 ## Physical board deliverables
+
+The following entries preserve the earlier objectives. The December 14 stop instruction superseded the B manufacturing schedule. Preserve the [existing checkpoint and unfinished checks](board/rev-b/HANDOVER.md).
 
 **Owner direction, December 13 · FAB1, REP1, ELE1–4, SAF1–4 and SEN1–3.** Implement the [two-axis PCB](board/rev-b/README.md) through all [six physical design stages](REV-B-PLAN.md#physical-board-run). Report schematic, placement, copper, model, export and release state separately under V1–V10. Preserve the existing limits, failed examples and physical holds. The files are for local owner review.
 

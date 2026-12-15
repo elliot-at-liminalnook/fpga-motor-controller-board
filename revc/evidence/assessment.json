@@ -734,7 +734,7 @@
         "docs/rev-c/INFLUENCE.md": "389faa331af769bad88c5822f4fb80afaf0f996be01f099eb406a7aed243bb71",
         "docs/rev-c/PARTNER.md": "6ec93e171ebd258c2b99e8515d32c127575e08c82c52d0cde0bce0abe99f871a",
         "docs/rev-c/RELOCK.md": "c8970095c54ec01942b0a3c8759c6f8299d9f30f716ac889e38ac742c25db140",
-        "docs/rev-c/REVIEW.md": "347918eac8a91f2f842d79bb9e4765a6a3b6aaec20e2bd5a68370f37d1cb213f",
+        "docs/rev-c/REVIEW.md": "b82ecf379bfdc251c233ae31cf5292ccaee6b5023ed5b26ab5cc730e31f96db0",
         "revc/evidence/clock-mutations.json": "8f145635c97622bbe3030db3b64f5cc3ba477cdc4c28fd3b41fff9ea077b1b69",
         "revc/evidence/formal-relock.json": "0f99bae4dfacb8f58700e39af4c483480cd103336d604b71ea6cf774657c44bc",
         "revc/evidence/gate-choices.json": "e3d35ae67010f43e2418285dcb39708e3afd69e280844d9e8c706c467863775b",
@@ -742,7 +742,7 @@
         "revc/evidence/partner.json": "b8ed01690587c3a55fb804485d969f00cf3be583822a75862b6f701fb551630a",
         "revc/evidence/reconcile.json": "26a588c6dc0c6aec00b339847385a68bbc9d3b5575d4d1aa63fec9c7266ffb5c",
         "revc/evidence/review.json": "f45f0a909c8f48a9f9c95bb3363df6c65f94e059217617bc91734196efe35d5f",
-        "revc/evidence/studio.json": "bd6fc90c637511f763c855468b296a378dfa2778cfbe8b375070c5d72f857b8e"
+        "revc/evidence/studio.json": "6b8e6e593bcfdabc08786bec1b8eb6da9d9c267f9eeaeb67e530d02adb3e3a91"
       },
       "key": "REP1",
       "kind": "E",
@@ -867,7 +867,7 @@
         "docs/rev-c/CATCH-PATH.md": "05446c31c7c1d3211bfd140cb056493156d4635f4b5d93b93573b36535aa7b86",
         "docs/rev-c/COAST-ROOM.md": "659ab497d2f579d7fd3c57653fc615c724275361244279b26567273fe5594c4e",
         "docs/rev-c/CONTAINMENT.md": "c89eecbad875f09be495a66c4a8dc84a840bb2dff0eedde5a9eda62259ed6693",
-        "docs/rev-c/CUT-SCAN.md": "32e4ba3258a5f6fab166da5949ec5fd98aa118a80628fd9414d647735a690cec",
+        "docs/rev-c/CUT-SCAN.md": "0f0493598131da886d25633b9702409eef86d5a8810b918ca8fbb6d86116b773",
         "docs/rev-c/LOAD-PATH.md": "e95a3fe0d2c8ba87174da0802ebc021620dcc82a0dd3f35fe2366e5eaafcd6cf",
         "docs/rev-c/SUPPORT.md": "a09133dcc0e8c3654d663a8a9fd81101c47bb6b0b0bf19c8fac7202ec04cefce",
         "docs/rev-c/TRANSFER.md": "a3a677bc82a33d34a2a516ff6a7ad70f35ed820c56d39ac17c1781e0d064c776",
@@ -885,7 +885,7 @@
       "key": "SAF3",
       "kind": "O",
       "missing": "Require load-side support and verify its load path after a break. Establish travel, force and holding duration through rest.",
-      "observation": "On a 40 cm arm, intact brakes allowed 33.53 mm of hand movement in the timing scan. A faster backup reduced it to 28.64 mm. One separated-shaft case failed the 1 mm numerical check.",
+      "observation": "On a 40 cm arm, the hand traveled 33.53 mm with fast brake engagement and up to 161.19 mm in 120 ms with slow coils. One separated-shaft case failed the 1 mm numerical check.",
       "question": "Hold without power",
       "records": [
         "transfer",
@@ -1093,5 +1093,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "c76f0cd8fb14e5d97ae9ae1c17ab948feba00fd5c58074bcee55a4c0862c2ed3"
+  "script": "31f7ddfc3b33d092127552ea0aa1f419fdcb5b6f6de00e10cbedd06596341052"
 }

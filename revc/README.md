@@ -1,8 +1,24 @@
-# Revision C compares ways to drive the same robot
+# Reproduce the Revision C architecture study
 
 **This is a local simulation and architecture study.** Use the [study plan](../REV-C-PLAN.md), [requirements](../REQUIREMENTS.md) and [test contract](../docs/rev-c/TRIALS.md). The [held dual controller](../board/rev-b/HANDOVER.md) supplies one test article. No new PCB, purchase or hardware operation is authorized. All power limits remain open.
 
-Run `python3 -B -m revc.check` from the repository root for the [serial recorded checks](check.py). This command never regenerates expected results.
+## Choose the evidence you need
+
+Open the [decision](../docs/rev-c/index.html), [moving arm and costs](../docs/rev-c/decision.html) or [programmable logic and power traces](../docs/rev-c/review.html) locally. The [handover](HANDOVER.md) identifies the first three comparisons to preserve. The [test boundaries](../docs/rev-c/BOUNDARIES.md) distinguish executed logic, emulated processor code and physical models.
+
+Run the following from the repository root. Keep the repository, original local test article and vetted tool caches separate. No command here operates physical hardware.
+
+| Purpose | Command | Scope |
+|---|---|---|
+| Verify the documents | `python3 -B -c 'from revc.check import documents; documents()'` | Checks local links and literal output names. It uses only the document portion of the B checker. |
+| Check traceability | `python3 -B -m revc.assessment` | Compares the 21 requirements and ten gates against fixed reports and selected fault outcomes. |
+| Recheck the conflict | `python3 -B -m revc.command_fit` | Tests the current reporting and independent ramp calculation on saved motion requests. |
+| Verify the arm, torque and price views | `python3 -B -m revc.studio` | Rebuilds the offline page in memory from the tracked tables. |
+| Verify the logic recordings | `python3 -B -m revc.review` | Checks stored data. Add `--require-traces` to repeat the comparison with locally generated full traces. |
+| Check the full reader | `python3 -B -m revc.book` | Compares all chapters, links, navigation and generated page bytes. |
+| Replay the studies | `python3 -B -m revc.check` | Runs the [serial checks](check.py) including unit tests, solvers, compilers, original trace comparison and browser checks. It never regenerates expected results. |
+
+The full suite takes hours on this workstation. It needs the [frozen archive](../board/rev-b/HANDOVER.md), exact source inputs, local compiler and simulation environments, cached manufacturer documents and models. A fresh checkout alone lacks these dependencies. The [source log](../docs/rev-c/datasheet-log.md) records the manufacturer references. Read each section below for individual commands, tool provenance and comparison tolerances. Keep version mismatches and missing evidence visible.
 
 ## Evidence rules
 

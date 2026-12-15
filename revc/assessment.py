@@ -42,7 +42,7 @@ ITEMS = (
         'Bound the independent trip with shorted switches, lost rails and a frozen writer. Check a wrong pulse repeated every cycle.',
         'CLOCK REPEAT DAMPING BUYER-INTERFACE CURRENT WATCH TRIP-PAIR ARM-TRIP', 'stall formal-guard repeat trade-verify buyer-interface trip watch trip-pair arm-trip'),
     Assessment('SAF3', 'Counterexample', 'Hold without power',
-        'On a 40 cm arm, intact brakes allowed 33.53 mm of hand movement in the timing scan. A faster backup reduced it to 28.64 mm. One separated-shaft case failed the 1 mm numerical check.',
+        'On a 40 cm arm, the hand traveled 33.53 mm with fast brake engagement and up to 161.19 mm in 120 ms with slow coils. One separated-shaft case failed the 1 mm numerical check.',
         'Require load-side support and verify its load path after a break. Establish travel, force and holding duration through rest.',
         'TRANSFER SUPPORT CONTAINMENT LOAD-PATH COAST-ROOM BRAKE-INTERFACE CATCH-PATH BALANCE-ARM ARM-LOSS CUT-SCAN', 'transfer support containment load-path coast-room brake-interface catch-path balance-arm arm-loss cut-scan'),
     Assessment('SAF4', 'Partial', 'Lose one command',

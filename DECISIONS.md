@@ -1,5 +1,11 @@
 # Motor controller decision record
 
+**D-C133 · engineering recommendation, December 15 UTC.** Advance one processor per motor near the base of the limb in simulation. Use a gateway for four where common loss is acceptable. The [placement trials](docs/rev-c/OPERATING-AUDIT.md) support keeping the drive mass stationary. The [matched load tests](docs/rev-c/SHORTLIST.md) give little reason to pay a premium for paired logic unless the processor misses deadlines. A purchased solution remains attractive at low volumes if it can stop independently. Resolve [who can change a command](docs/rev-c/COMMAND-FIT.md) before going further. All [ten gates](docs/rev-c/COVERAGE.md) remain open.
+
+[Owner scope](REV-C-PLAN.md) · [Full rationale](docs/rev-c/DECISION.md) · [Unresolved decisions](revc/HANDOVER.md) · [Historical B choices](#owner-review)
+
+## Revision C decisions, newest first
+
 **D-C132 · engineering, December 15 UTC.** The [matched test stand](docs/rev-c/SHORTLIST.md) gave 51.03% error on the processor and 50.72% on paired logic under heavy preload. A spring raised both above 122%. Neither followed a tiny 50 Hz finger adjustment. Keep one processor per motor as the lower installed cost starting point. At 57 robots, only $0.32 per motor remains after the assumed extra development cost. An additional $20 per motor moves the crossover to 79 robots.
 
 **D-C131 · engineering, December 15 UTC.** The [torque monitor](docs/rev-c/COMMAND-FIT.md) and the arm’s local requests cannot operate together unchanged. Of 22,626 complete axis intervals, 20,849 admitted no matching one-millisecond ramp. Keep independent permission. Require a combined motion and authority experiment before fixing the compute architecture.
@@ -262,6 +268,10 @@
 
 **D-C2 · owner, December 14 at 17:25 UTC.** Close B within ten minutes and begin [Revision C](REV-C-PLAN.md) in the same thread. Retain the [Revision B handover](board/rev-b/HANDOVER.md), existing package, source, outstanding failures and later working results. Stop B investigation and exports. This supersedes the previous B closeout schedule. No hardware work is authorized.
 
+## Earlier Revision B decisions
+
+The owner halted the physical design phase. The records below describe that work and the original scheduling request for C. D-C2 superseded the timing in D-C1.
+
 **D-B15 · engineering, December 14.** Retain the 3.3 nF gate parts and check their identities, positions and joints individually. In the [six-phase study](board/rev-b/qualification/SWITCHING.md) removing the driven capacitor at +72 A and 60.3 V roughly doubled the predicted peak and permitted substantial current through the idle switch. The [static current thresholds](board/rev-b/qualification/SHUNTS.md) motivated intact 80 A and 100 A pulse tests. Neither test raised the operating limit or demonstrated a safe stop. Retain the [fault detector disagreements](board/rev-b/fields/DETECTOR.md) and [temperature-dependent calibration results](board/rev-b/qualification/TRIM.md).
 
 **D-B14 · engineering, December 14.** Keep the six 300 Ω reference parts. The [two-sided trip calculation](board/rev-b/qualification/SHUNTS.md) rules out solving the assumed 60–72 A conflict with one different resistor. Characterize the actual soldered shunt voltage, calibration over temperature and shutdown delay. Check higher currents separately. An accuracy correction in software cannot move a hardware trip.
@@ -285,6 +295,8 @@
 [Power and protection](revb/RECOVERY.md) · Owner direction on December 13 covers offline bug fixes and optimization until 08:00 EST. Investigate local damping, independent inhibition and continuous mechanical support. Component choices remain provisional.
 
 ## Owner review
+
+These choices document the earlier B work. The owner stopped B on December 14 at 17:25 UTC. The [C decision](docs/rev-c/DECISION.md) supersedes its architecture proposal for future comparisons. Preserve all earlier safety holds.
 
 **December 12, 2026 ET. The owner authorized autonomous Revision B implementation after planning.** Use provisional defaults for unspecified inputs. Hardware work and release remain prohibited. These are the decisions that would change the next allocation of engineering time. Suggested defaults remain proposals.
 

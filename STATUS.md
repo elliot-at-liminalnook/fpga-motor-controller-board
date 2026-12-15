@@ -1,8 +1,26 @@
 # Project state · December 15, 2026 UTC
 
+**Revision C recommends one controller per motor near the fixed end of the limb. Keep hardware on hold.** A shared gateway schedules four drives. Each drive should regulate its motor and stop independently. Support loads mechanically when torque disappears. This study produced a [design recommendation](docs/rev-c/DECISION.md) and a [reusable simulation platform](revc/README.md). There is no Revision C board.
+
+[Read the study offline](docs/rev-c/index.html) · [See the arm and cost comparison](docs/rev-c/decision.html) · [Inspect both digital motor channels](docs/rev-c/review.html) · [Start the next session](revc/HANDOVER.md)
+
+## What matters for the decision
+
+- **First obstacle.** The [independent command check](docs/rev-c/COMMAND-FIT.md) expects a smooth change. The arm makes faster local corrections. Their disagreement starts in the first millisecond of the ordinary lift. The next experiment needs to allow a real retreat and catch a false reversal under the same plan.
+- **Placement.** A [simulated 40 cm arm](docs/rev-c/ROUTED-ARM.md) used 7.90 J per lift and return with the drives near the shoulder, 8.95 J with a cabinet and 14.38 J with motor-mounted drives. The motor-mounted version moved another 761 g on the arm. The [repeat trials](docs/rev-c/OPERATING-AUDIT.md) kept the same ranking.
+- **Precision.** The [two controller paths](docs/rev-c/SHORTLIST.md) had similar torque error on the loaded heavy joint. Both missed tiny finger adjustments. The model is sensitive to the transmission and load.
+- **Cost.** A [24-motor electrical installation](docs/rev-c/INSTALLED-CHOICE.md) costs an estimated $9,913 with individual processors, $10,879 with paired programmable logic and $11,591 with purchased drives and assumed adapters. A purchased option can win at low production volume. None has proven independent shutdown.
+- **Limits.** No candidate qualifies for the 30 A continuous or 60 A peak heavy-drive goals. The [support timing scan](docs/rev-c/CUT-SCAN.md) found 33.53 mm of hand travel with fast engagement and 161.19 mm within 120 ms with slow engagement. The [matrix](docs/rev-c/COVERAGE.md) records 12 requirements with counterexamples, eight with partial evidence and one deferred. All ten release gates remain open.
+
+## Earlier boards stay frozen
+
 **Revision B closed early on engineering hold at the owner's request.** The [Revision B handover](board/rev-b/HANDOVER.md) identifies the preserved manufacturing ZIP, outer review, component report, exact hashes and unfinished verification. No replacement package was generated after the last retests. Do not fabricate or operate this board.
 
-**[Revision C](REV-C-PLAN.md) started December 14 at 17:27 UTC.** Use the next 24 hours for competing architectures and a shared FPGA, circuit and motor simulator. Preserve the held designs. No new PCB or manufacturing target.
+The [Revision C window](REV-C-PLAN.md) runs from December 14 at 17:27 UTC to December 15 at 17:27 UTC. The tracked hardware and earlier software match the B closeout at `85b6ae5`. All 258 listed files in the local closeout directory matched their stored SHA-256 fingerprints on December 15. This confirms preservation only.
+
+## Revision C experiment log in chronological order
+
+The entries below record what was known at the time of each test. Read the [current decision](docs/rev-c/DECISION.md) for the matching configurations and exclusions.
 
 The [C test platform](revc/README.md) now drives two simulated motors with the archived control logic. [Motion and fault tests](docs/rev-c/CLOSED.md) exposed undetected reversed motor leads, coherent frozen positions and excessive current delay. [Live motulator feedback](docs/rev-c/PARTNER.md) reproduced the moving load response. Read the [coverage](docs/rev-c/INTEGRATION.md), [wiring](docs/rev-c/BOUNDARY.md) and [brake monitoring limits](docs/rev-c/PERMISSION.md). This is software evidence. No design has been selected.
 
@@ -267,6 +285,8 @@ The [independent torque ramp](docs/rev-c/COMMAND-FIT.md) would reject the first 
 The [test stand audit](docs/rev-c/SHORTLIST.md) recovered the torque statistics from 217,600 recorded frames. The [joint comparison](docs/rev-c/decision.html#joint/H_preloaded) shows ten paired cases. A spring changed tracking more than the choice of controller. The [cost comparison](docs/rev-c/decision.html#layout/region) now includes extra custom hardware per motor.
 
 ## December 14 findings and earlier build notes
+
+The remaining entries describe earlier work on B. The owner stopped that work, including the outstanding re-export. Keep the studies and original failure cases for comparison.
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
 

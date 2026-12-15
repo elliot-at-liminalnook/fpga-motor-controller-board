@@ -71,6 +71,24 @@ class Studio(unittest.TestCase):
         self.assertAlmostEqual(max(mesh['both'][0]),33.53,places=2)
         self.assertAlmostEqual(max(mesh['severed'][1]),40.82,places=2)
 
+    def test_warning_when_largest_displacement_is_last(self):
+        flags={}
+        grid=s.scan({},flags)
+        self.assertEqual(set(flags),set(grid))
+        for name,counts in [('both',(0,0)),('slow',(925,259)),('failed',(266,33)),
+                            ('severed',(121,21)),('severed_late',(69,4))]:
+            self.assertEqual(tuple(row.count('1') for row in flags[name]),counts)
+        for k,peak in enumerate((161.19,135.90)):
+            a=grid['slow'][k]
+            self.assertAlmostEqual(max(a),peak,places=2)
+            self.assertEqual(flags['slow'][k][a.index(max(a))],'1')
+        before=s.read
+        def truncated(name,meta):
+            values=before(name,meta)
+            if name=='cut-scan-grid':values[0]['window_ms']=60
+            return values
+        with patch.object(s,'read',truncated),self.assertRaises(Mismatch):s.scan({})
+
     def test_cost_pairs(self):
         quotes=s.orders({})
         self.assertEqual((len(quotes),sum(map(len,quotes.values()))),(18,1800))

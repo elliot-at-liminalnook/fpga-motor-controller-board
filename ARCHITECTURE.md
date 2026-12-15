@@ -6,6 +6,8 @@
 
 **Keep motion planning and independent permission distinct.** A [feedback round trip](docs/rev-c/REACTION.md) through the regular schedule cannot reproduce the local contact response. The [torque monitor](docs/rev-c/COMMAND-FIT.md) expects smooth ramps and would reject the first millisecond of the simulated lift. A viable implementation needs independently bounded local corrections. Keep the fast trip and mechanical support in either design.
 
+**Keep the chip choice open.** On the [same load](docs/rev-c/SHORTLIST.md), a processor followed the requested torque almost as well as paired programmable logic. The lightest touch remained unreliable with both. Compare the complete timing and sensing paths before choosing silicon. A [purchased drive](docs/rev-c/BUYER-INTERFACE.md) needs the same evidence for stopping independently.
+
 ## Proposed Revision B architecture
 
 **The rest of this document preserves the B proposal.** The owner stopped B on [engineering hold](board/rev-b/HANDOVER.md). The two-motor board and single-motor reference prices below describe earlier options.

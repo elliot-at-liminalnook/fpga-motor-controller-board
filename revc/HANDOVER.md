@@ -1,8 +1,31 @@
-# Revision C compares architectures with a shared motor experiment
+# Start with the first millisecond of the lift
 
-**The first controller test drove both simulated motors and exposed three missed faults.** Read the [common trials](../docs/rev-c/TRIALS.md), [entry commands](README.md), [fault results](evidence/events.csv) and [precision results](evidence/small.csv). The [owner's plan](../REV-C-PLAN.md) sets the order of work. No board or design is selected. No physical work, purchasing, programming or external release is authorized. A and B remain frozen. The [B closeout](../board/rev-b/HANDOVER.md) preserves the existing review packages, later evidence and unresolved issues.
+**Keep one processor per motor near the limb base as the leading experiment. Resolve command permission before starting any board.** The arm controller asks for legitimate changes the independent check would reject. This is a demonstrated conflict between two simulated interfaces. The arm never operated with that check enforcing its decisions.
 
-## Compare choices on a common machine
+[Decision](../docs/rev-c/DECISION.md) · [Interactive comparison](../docs/rev-c/decision.html) · [Executed blocks and shortcuts](../docs/rev-c/BOUNDARIES.md) · [Ten open gates](../docs/rev-c/COVERAGE.md) · [Replay guide](README.md)
+
+The owner set a [24-hour architecture study](../REV-C-PLAN.md) ending December 15, 2026 at 17:27 UTC. Preserve the B closeout at `85b6ae5`, including its [two held archives and unfinished checks](../board/rev-b/HANDOVER.md). Leave A frozen. No C board, external distribution, fabrication, purchases, hardware programming or powered work. Keep heavy jobs serial.
+
+## The first decision depends on three tests
+
+1. **Can a healthy motor start?** Run `python3 -B -m revc.command_fit`. Inspect [the first shoulder request](../docs/rev-c/decision.html#permission/start_shoulder). The ordinary lift changes by 101 reporting steps. At most three can fit the independent reference. The arm holds each request for ten 50 µs updates. The monitor expects a smooth ramp through all twenty. Preserve both originals.
+2. **Can the shoulder back away?** Run `python3 -B -m revc.link_latency`. Replay [the recorded withdrawal](../docs/rev-c/decision.html#permission/wall_shoulder) from `region_touch` at 139.50 ms. It changes from +3.73 to −22.52 A. The [scheduled network](../docs/rev-c/REACTION.md) took 2.05–3.00 ms to begin returning a changed reference. It cannot justify that immediate local correction.
+3. **Can the observer reject the same reversal when nothing is there?** In a future integrated experiment, hold the timed plan fixed. Use unobstructed motion, actual simulated contact, a sign error after calculation, a frozen force reading, simultaneous calibration error, an expired message and a stalled controller. Check independent sensor evidence, allowed effort and direction, command age, emitted pulses, hand force, load support and manual restart. Reject any solution that depends on the motor authorizing its own output or loosening a threshold until the test passes.
+
+The [request format analysis](../docs/rev-c/COMMAND-FIT.md) and its [counterexamples](evidence/command-fit-events.csv) define the comparison. A separate controller can improve timing, but it needs an independently justified request in either architecture.
+
+## Four constraints can still rule the design out
+
+| Question | Evidence to retain | Next deciding observation |
+|---|---|---|
+| Can a fault exceed the electrical limit? | [Reversed angles](../docs/rev-c/ARM-TRIP.md) escaped near rest. One upper estimate left 27 mA under the provisional 72 A comparison. A [forced motor](../docs/rev-c/SPEED-LIMIT.md) returned power even after shutdown. | Test the chosen winding, protection, independent interruption and path for rejected energy together. Neither heavy current target is qualified. |
+| Can a loaded joint lose support? | The [cut scan](../docs/rev-c/CUT-SCAN.md) reached 33.53 mm with fast coil response. The slow case reached 161.19 mm within 120 ms. A [broken-shaft test](../docs/rev-c/ARM-LOSS.md) failed numerical refinement. | Establish permissible travel and shock. Include the real brake delay, independent transmission, joint play, passive current and sensitivity to the state at power loss. |
+| Can the hand deliver a small change in force? | Both [controllers](../docs/rev-c/SHORTLIST.md) missed the small adjustment. A [one-turn starting error](../docs/rev-c/SHAFT-WORD.md) left 136 mm of hand error. | Verify initial position and the output load independently. Include temperature, sensing delay and backlash. Avoid carrying results between gear ratios. |
+| Does the preferred drive earn its cost? | [Cost and placement](../docs/rev-c/INSTALLED-CHOICE.md) depend on arm mass, duty, order volume and the commercial adapter. | Compare installed prices for identical protection. Reopen purchased drives if they can stop independently. Reopen paired programmable logic if the complete local processor misses deadlines. |
+
+## Experiment notes in chronological order
+
+The [initial test](../docs/rev-c/CLOSED.md) drove both simulated motors and exposed three missed faults. Keep the [common trials](../docs/rev-c/TRIALS.md), [event data](evidence/events.csv) and [precision results](evidence/small.csv) as references. The entries below preserve how the alternatives changed during the study.
 
 The [architectures](../docs/rev-c/CANDIDATES.md) include purchased and custom drives, a central pair and a regional bank. Use the [actuator screen](../docs/rev-c/ACTUATOR.md), [commercial benchmark](../docs/rev-c/COMMERCIAL.md) and [stationary transistor limits](../docs/rev-c/JUNCTION.md) together. The x1 12 V fan model at 33.6 V, 15 kHz and 40 °C starts trimming a warm 60 A stationary pulse at 156 ms in the detailed comparison. The [estimated wiring](../docs/rev-c/WIRING.md) favors short phase cables with the assumed reach. The [supply planner](../docs/rev-c/ALLOCATION.md) shows substantial benefit from sharing unused capacity. Keep the installed cost and direct enforcement questions open.
 
@@ -264,12 +287,12 @@ Preserve the [operating comparison](../docs/rev-c/OPERATING-AUDIT.md) at 24.795,
 
 Retain the [load torque comparison](../docs/rev-c/SHORTLIST.md) when pricing improved sensing or allowing a processor change. The light fixed-stand stop and the simultaneous wrong sensor readings must remain visible. Check the exact loop at the selected voltage and gearing before using a comparison from the test stand.
 
-## Continue from the current experiment
+## Original test plan retained for comparison
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
 
 1. Preserve phase reversal, frozen feedback and sensing delay as permanent regression cases. Separate detection by the bench from containment by hardware or the controller. Test independent motor feedback, arithmetic defects, power loss, support, contact and high-current uncertainty.
 2. Quantify competing single-axis, paired and regional designs on the same robot jobs. Compare installed wiring, actuator sensing, thermal management, independent stops and brake energy. Include commercial products where comparable data exists. Use real circuit simulations on questions that can change the choice. Give implementation credit only to executed blocks.
-3. Before closing, deliver a reviewed comparison, interactive traces, assumption and evidence records, a recommendation with reversal tests and the most valuable missing measurements. Keep limits, unknowns and protections conspicuous. The [roadmap](../ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) defines expected integration coverage.
+3. Use the [reviewed comparison](../docs/rev-c/DECISION.md), interactive traces, assumption and evidence records, reversal tests and outstanding measurement needs. Keep limits, unknowns and protections conspicuous. The [roadmap](../ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine) defines expected integration coverage.
 
 Run heavy jobs serially. Keep outputs under `revc/out` and small reproducible evidence under `revc/evidence`. Do not run the held board workflows. The checks in [check.py](check.py) use the historical documentation check alone. Do not reset other edits in the shared workspace.

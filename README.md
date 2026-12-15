@@ -8,12 +8,13 @@
 
 New to motor control? [Start with a cup and a robot hand](docs/rev-c/GUIDE.md). To check the evidence, read the [test boundaries](docs/rev-c/BOUNDARIES.md), [independent audit](docs/rev-c/FINDINGS.md), [replay instructions](revc/README.md) and [handover](revc/HANDOVER.md).
 
-Use [status](STATUS.md) for current results. The [Revision B comparison](docs/rev-b/review.html) is historical. The goal is precise interaction from delicate grasps to strong actuation. Use the [five provisional defaults](DECISIONS.md#owner-review) until better inputs are available.
+Use [status](STATUS.md) for current results. The [Revision B comparison](docs/rev-b/review.html) is historical. The goal is precise interaction from delicate grasps to strong actuation. The [five earlier defaults](DECISIONS.md#owner-review) belong to B. Use the [Revision C comparisons](docs/rev-c/SHORTLIST.md) to challenge the current proposal.
 
 | Need | Read |
 |---|---|
 | Product and scope | [Vision](PRODUCT-VISION.md) · [Requirements](REQUIREMENTS.md) · [Decision record](DECISIONS.md) |
-| Historical B design | [Architecture](ARCHITECTURE.md) · [Torque](docs/rev-b/TORQUE.md) · [Power](docs/rev-b/POWER.md) · [Network and recording](docs/rev-b/NETWORK.md) · [Cost](docs/rev-b/COST.md) |
+| Revision C | [Architecture](ARCHITECTURE.md) · [Command conflict](docs/rev-c/COMMAND-FIT.md) · [Requirements and evidence](docs/rev-c/COVERAGE.md) |
+| Historical B design | [Earlier architecture](ARCHITECTURE.md#proposed-revision-b-architecture) · [Torque](docs/rev-b/TORQUE.md) · [Power](docs/rev-b/POWER.md) · [Network and recording](docs/rev-b/NETWORK.md) · [Cost](docs/rev-b/COST.md) |
 | Evidence | [A audit](docs/rev-b/AUDIT.md) · [A reproduction](docs/rev-b/BASELINE.md) · [Verification](VERIFICATION.md) |
 | Next work | [Roadmap](ROADMAP.md) · [Earlier B plan](REV-B-PLAN.md) · [Agent guidance](AGENTS.md) |
 

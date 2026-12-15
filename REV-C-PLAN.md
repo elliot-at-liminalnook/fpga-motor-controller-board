@@ -1,8 +1,23 @@
-# Revision C will compare architectures before choosing one
+# Revision C recommends a separate controller per motor near the limb base
 
-**Active from December 14, 2026 at 17:27 UTC through December 15 at 17:27 UTC.** The owner moved the start forward at 17:25 UTC and stopped the earlier B schedule. Preserve the [Revision B handover](board/rev-b/HANDOVER.md). Work in this one thread. This is an architecture study with an integrated simulation platform. It has no layout or manufacturing deadline.
+**Keep the design at the architecture stage.** The [decision](docs/rev-c/DECISION.md) favors a replaceable drive for each joint. A gateway can serve four drives if losing that group is tolerable. The independent torque check would reject the first millisecond of an ordinary lift. The [next experiment](revc/HANDOVER.md) must reconcile the two control methods before a hardware commitment.
 
-The December 14 runtime refresh at 19:57 UTC covers the entire study. End the 24-hour study at the owner's cutoff on December 15 at 17:27 UTC. Reserve time within that window to rerun the serial checks and deliver the recommendation.
+[Read the study](docs/rev-c/index.html) · [Compare the motion and cost](docs/rev-c/decision.html) · [Inspect the FPGA loop](docs/rev-c/review.html) · [Check the requirements](docs/rev-c/COVERAGE.md) · [Reproduce the evidence](revc/README.md)
+
+## What the study established
+
+| Objective | Result | What could change the recommendation |
+|---|---|---|
+| Compare architectures | The [13 installations](docs/rev-c/INSTALLED-CHOICE.md) include distributed and central processors, paired programmable logic, purchased drives and mixed designs. The stationary shoulder used about 45% less drive energy per ordinary lift and return than motor-mounted drives. | Use the actual moving mass, cable routes and duty cycle. A lighter arm reduced the energy advantage. |
+| Check precision | [Both controllers](docs/rev-c/SHORTLIST.md) struggled with the smallest change in effort at the load. The spring changed tracking more than the controller did. | Use the intended transmission and calibrated output force. Move to paired logic if local processing misses deadlines. |
+| Check protection | The [monitor conflict](docs/rev-c/COMMAND-FIT.md), [unexpected braking](docs/rev-c/SPEED-LIMIT.md) and [travel after power loss](docs/rev-c/CUT-SCAN.md) prevent implementation credit. | Resolve local correction authority, electrical interruption and independent support together. |
+| Test the integrated machine | The [bench](docs/rev-c/BOUNDARIES.md) runs two digital controllers with switched motor models. The moving arm uses emulated processor code. Real component behavior and several interfaces remain unverified. | Replay the actual combined implementation and inject both single and common failures. |
+| Challenge cost | A custom 24-drive installation saves an estimated $1,678 before development. An additional $20 per motor moves the assumed development recovery point from 57 to 79 robots. | Establish the cost of independent stop and feedback on both designs, production volume and development effort. |
+| Preserve earlier work | The owner stopped B at 17:25 UTC on December 14. The [B checkpoint](board/rev-b/HANDOVER.md) closed at 17:26 UTC. A and B stay on engineering hold. | No release follows from this study. |
+
+## Original scope and time record
+
+The owner set the 24-hour study from December 14, 2026 at 17:27 UTC through December 15 at 17:27 UTC. The final 70 minutes covered independent readback, regression checks, the decision and handover. The runtime window covered the study. The following entries preserve the plan and the choices made along the way. They do not extend the time budget or authorize a board.
 
 ## Compare the same robot jobs
 
