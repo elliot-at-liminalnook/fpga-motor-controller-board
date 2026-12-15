@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C132 · engineering, December 15 UTC.** The [matched test stand](docs/rev-c/SHORTLIST.md) gave 51.03% error on the processor and 50.72% on paired logic under heavy preload. A spring raised both above 122%. Neither followed a tiny 50 Hz finger adjustment. Keep one processor per motor as the lower installed cost starting point. At 57 robots, only $0.32 per motor remains after the assumed extra development cost. An additional $20 per motor moves the crossover to 79 robots.
+
 **D-C131 · engineering, December 15 UTC.** The [torque monitor](docs/rev-c/COMMAND-FIT.md) and the arm’s local requests cannot operate together unchanged. Of 22,626 complete axis intervals, 20,849 admitted no matching one-millisecond ramp. Keep independent permission. Require a combined motion and authority experiment before fixing the compute architecture.
 
 **D-C130 · engineering, December 15 UTC.** Keep the fast two-joint response near the arm. In [60 queue cases](docs/rev-c/REACTION.md), returning a new event through the regular network schedule took 2.05–3.00 ms to begin changing a torque reference. Seven stored withdrawals had already peaked by their corresponding times. Recheck legitimate reversals and corrupted sign changes together. No new force prediction follows from the queue test.

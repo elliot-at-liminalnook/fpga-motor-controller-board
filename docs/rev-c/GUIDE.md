@@ -34,6 +34,8 @@ An **encoder** reports position. A motor encoder tracks the rotor so the control
 
 **Contact response** is the action the controller takes when it detects touch. In the [barrier test](APPROACH.md) it asks the arm to back away 3 mm. Force can continue rising briefly while the arm slows. Contact speed, gear play and sensor delay all matter.
 
+**Torque tracking** tells us how closely the turning effort at a joint follows a request. Imagine gently squeezing the cup a little harder, then easing off. The effort can change too little or arrive too late. The [comparison](decision.html#joint/P_small) shows both effects with a simulated test stand.
+
 **Limits** restrict current, speed, temperature, travel and available power. A **watchdog** checks that work continues on time. A controller can keep sending healthy-looking messages while repeating the wrong motor pulse. The [pulse monitor](REPEAT.md) checks the electrical commands themselves.
 
 ## What if a message or the power disappears?

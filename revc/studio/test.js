@@ -108,6 +108,23 @@
             check(cutMode===mode,'Interruption navigation');
             fit();
         }
+        hit('pages','joint');
+        check(!get('response').hidden && get('replay').hidden && get('permission').hidden,'Joint view');
+        check(data.joint.length===10 && get('joint-choice').options.length===10,'Torque trials');
+        for(const trial of data.joint){
+            event('joint-choice',trial.id,'change');
+            check(joint.id===trial.id && get('joint/'+trial.id)?.hidden,'Routed torque test');
+            const [a,b]=jointPlots;
+            check(a.axes.y(0)===b.axes.y(0) && a.axes.y(1)===b.axes.y(1),'Common torque scale');
+            for(const i of [0,100,212,399]){
+                event('joint-cursor',i,'input');
+                check(a.index===i && b.index===i,'Both cursors move');
+                check(get('joint-position').textContent===num((i+.5)*.05,3)+' ms','Matched timestamps');
+                check(a.series[1][1][i]===b.series[1][1][i],'Same request');
+            }
+            check(get('joint-scores').textContent.includes(num(trial.result.arm_tracking_error_pct,1)+'%'),'Tracking error');
+            resize();fit();
+        }
         hit('pages','permission');
         check(!get('permission').hidden && get('replay').hidden && get('installation').hidden,'Permission view');
         check(data.permission.length===8 && get('permission-select').options.length===8,'Permission examples');
@@ -156,6 +173,15 @@
                 'Adapter price removed twice');
             event('volume',1,'input');fit();
         }
+        event('home','region','change');event('market','buy','change');event('count',24,'change');
+        get('adapter-reset').click();event('effort',100000,'input');
+        for(const [added,expected] of [[0,57],[.5,58],[5,62],[20,79],[30,97],[32,null]]){
+            event('hardware-extra',added,'input');get('threshold').click();
+            check(expected===null?found.startsWith('No order'):Number(get('volume').value)===expected,'Hardware premium');
+            check(Math.abs(quotation(100).complete-quotation(100).home-1000-added*24)<1e-5,'Increment per motor');
+            fit();
+        }
+        event('hardware-extra',0,'input');
         event('effort',0,'input');
         check(quotation(1).complete===quotation(1).home,'Zero development');
         event('adapter',300,'input');

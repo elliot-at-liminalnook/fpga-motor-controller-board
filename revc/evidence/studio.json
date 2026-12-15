@@ -70,6 +70,14 @@
       "rows": 12083,
       "sha256": "e95a8f6f1f119622178525480f66b493ecfeea72e43eba99612fe6e8b63c581f"
     },
+    "shortlist-cycles": {
+      "rows": 4000,
+      "sha256": "fa6f835f21f951bfc7304d33db28d19f06ea360a7acd613e0f7ef80b154a9c5a"
+    },
+    "shortlist-force": {
+      "rows": 34,
+      "sha256": "5c97c1ccdda3a88206b18a900f86d7c6fa4e9f3e5c4c1fb48a9cf72b3ffb18a0"
+    },
     "speed-limit-results": {
       "rows": 161,
       "sha256": "f910c12e47e8f1ce25023a7119a534e047be85b38c08fe8b7d20d70dc5a09ffa"
@@ -80,6 +88,7 @@
     }
   },
   "launcher": "5d5dc27741a577e7ac36d457f69696cb6e09e66a06dd10445ec25bbf352e62c4",
+  "loads": 10,
   "order": {
     "impact": [
       "fast_24",
@@ -135,18 +144,19 @@
   "probe": "5ce29e8c86f5d872b8bbdd92a0b87550c97430a4b747582e0e91c419999d4507",
   "quotes": 1800,
   "recordings": 42,
-  "revision": "f53f5861523ec0dc2e7079be298d6d9a02b390d53a7e306321671e31619190bf",
+  "revision": "291919b51b49331f55e57fe5cca4044b4cbe82809f2193d6022b68bc5c51522b",
   "samples": 43479,
-  "script": "2b5dda0ff9f474ac267290cc9d97fe5bac8e707e350fd03949dc35dd93085b33",
-  "sha256": "d4d97af28bc7b60f6814d98958286a48040286590242d5bfdbabeab342ceacc7",
+  "script": "c99715626d1b62ef4cda2e3cd6a95f94af6fb51c3f9c7425c501583ec5699deb",
+  "sha256": "803672c13451002e001190eb9140c3301a67a5511db9fc2b2aeff64c796779b1",
   "template": {
-    "market.js": "18801f48f5317508a9476079461a96bc0772619fb713cd45e958ae71cc7460c9",
+    "joint.js": "bb5dd5de61582355623915d5eb08c2bbf0a0b6dd5fa825b254ae2a313c0e4008",
+    "market.js": "8b6996104f6835bbcb7d0f375a14da6267527f62078c4c15a9fe1fd445283080",
     "motion.js": "18804e55400f6d840145ea152d8f3a4ce6ad9a50ff0ebbf7e769bff7bccb73d0",
-    "page.html": "9ac0723a623fc656bb2fcafe931de7e07deba20c0a3df4720683fa4b15d36613",
+    "page.html": "c6e13e3fd67a75407c71bf38292382c43237634e395b35537f8dfdc8cc4612a6",
     "permission.js": "e5d8ca3cf8393002fb3c1608d62bcfd21c98eb5b25d302f64cde58232bc14338",
-    "plots.js": "c4c2e2cae2dfb354449978725de960a02c09fd82146aea5ed9565932ef35b72e",
-    "study.js": "6d0852d774eb06533947931d0059a45abec4994efc9d5ef57d3df242b4a0f93c",
-    "style.css": "9a1cee11dbfa996da5e261d176df336ebe5f65737621adf6ebe7bf3177b9b4da",
-    "test.js": "4614fb553f79b2ff87d34eb3fc5bd0a63bbf713f3cd21be10de52f2d19123f95"
+    "plots.js": "98f0efade3d14fa536da91063f4ee6aef3fe897e0f40888b8af634ab8076e02b",
+    "study.js": "14686fe915ea874678c65aea2c446234d9f34112daa228f12e643668decbbc0f",
+    "style.css": "500c38a2638386082389762f937607150dc6a8fac48c7c6151e33a572b350448",
+    "test.js": "cd046d06ed76ee177fcc01faa993e38f8b17baace5100be35631441277fc0717"
   }
 }

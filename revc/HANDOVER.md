@@ -262,6 +262,8 @@ Preserve the [operating comparison](../docs/rev-c/OPERATING-AUDIT.md) at 24.795,
 
 **Keep the [permission conflict](../docs/rev-c/COMMAND-FIT.md) open.** The torque-mode decoder cannot accept the arm’s legitimate ten-frame steps. A second copy of the local output cannot independently establish intent. Repeat the ordinary start, contact and a corrupt reversal. Require the independent electrical trip in every case.
 
+Retain the [load torque comparison](../docs/rev-c/SHORTLIST.md) when pricing improved sensing or allowing a processor change. The light fixed-stand stop and the simultaneous wrong sensor readings must remain visible. Check the exact loop at the selected voltage and gearing before using a comparison from the test stand.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

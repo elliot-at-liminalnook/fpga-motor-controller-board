@@ -17,6 +17,13 @@ const sections={
         refs:[['APPROACH','40 contact trials'],['PROGRESS','96 backup trials'],['ROUTED-ARM','Arm configuration'],['CONTACT-STOP','Earlier rigid arm']],
         table:'approach-results'
     },
+    joint:{
+        nav:'Joint torque',title:'Can the joint follow a changing request?',
+        intro:'The motor pushes against a test stand. The dashed line shows the requested change from a steady load, repeated 50 times a second. Compare a processor with a field-programmable gate array (FPGA).',
+        scope:'Each plot aligns and averages four cycles of simulated load torque on the first motor. The two controllers switch at 60 kHz and update current at 20 kHz. A simulated outer task sends a new request every half millisecond. Torque at the stand comes from the mechanical model. Amplitude compares the size of the 50 Hz response with the request. Negative phase means the response is late. Mean offset shows how far the average torque misses the steady load. Scores use all four cycles before averaging. This fixture uses different gearing and voltage from the moving arm.',
+        refs:[['SHORTLIST','Compare the finalists'],['DYNO','How the joint test works'],['EFFORT','Mechanical resonance'],['AUTHORITY','Limits on force feedback']],
+        table:'shortlist-force'
+    },
     permission:{
         nav:'Command check',title:'Why would a good move trigger a stop?',
         intro:'The arm changes its request twice per millisecond. The independent monitor expects a gradual change over that same time. Try the ordinary lift, then compare jumps of three and four steps.',
@@ -449,9 +456,11 @@ function route(key,id){
         `<a href="../../revc/evidence/${info.table}.csv">Recorded results</a>`;
     get('installation').hidden=page!=='layout';
     get('sweep').hidden=page!=='loss';
-    get('replay').hidden=page==='layout' || page==='permission';
+    get('replay').hidden=['layout','permission','joint'].includes(page);
+    get('response').hidden=page!=='joint';
     get('permission').hidden=page!=='permission';
     if(page==='permission'){loadPermission(id);return;}
+    if(page==='joint'){loadJoint(id);return;}
     if(page==='layout'){
         layout(slots.some(v=>v[0]===id)?id:locationKey);
         say('announcement',info.title);
@@ -466,11 +475,12 @@ function route(key,id){
 }
 function go(key,id=''){
     route(key,id);
-    const path=page+'/'+(page==='layout'?locationKey:page==='permission'?example.id:clip.id);
+    const path=page+'/'+(page==='layout'?locationKey:page==='permission'?example.id:page==='joint'?joint.id:clip.id);
     history.replaceState(null,'','#'+path);
 }
 function resize(){
     if(page==='permission'){drawPermission(fitAt);return;}
+    if(page==='joint'){jointPlots.forEach(p=>p.resize());return;}
     if(page==='layout'){topology();return;}
     scenery();
     for(const track of tracks)track.resize();
@@ -484,6 +494,7 @@ function report(message){
 function start(){
     configureBudget();
     configurePermission();
+    configureJoint();
     choose(get('pages'),Object.entries(sections).map(([k,v])=>[k,v.nav]),go);
     choose(get('hardware'),slots,id=>go('layout',id));
     choose(get('failures'),situations,loadSweep);

@@ -1,0 +1,42 @@
+{
+  "frames": 217600,
+  "helpers": "6bf77089209581e477692101aca0dd384594c778005c24aeca172ab42f4f24bf",
+  "outputs": {
+    "cycles": {
+      "rows": 4000,
+      "sha256": "fa6f835f21f951bfc7304d33db28d19f06ea360a7acd613e0f7ef80b154a9c5a"
+    },
+    "force": {
+      "rows": 34,
+      "sha256": "5c97c1ccdda3a88206b18a900f86d7c6fa4e9f3e5c4c1fb48a9cf72b3ffb18a0"
+    },
+    "prices": {
+      "rows": 200,
+      "sha256": "44b1afe9ea1889fe47942002874b5cf6a4bfee4e68fc4849e1fae009b43010d5"
+    },
+    "thresholds": {
+      "rows": 22,
+      "sha256": "a7fb26c325247590ea656331ec624ccca304038f92e44707ab34aa58476230df"
+    }
+  },
+  "program": "3fc9100905a5c7b73b1e57add00689154274fdcb2084b9385d0c6c5d56064516",
+  "sources": {
+    "dyno-arm": {
+      "rows": 34,
+      "sha256": "f3ab38e91cb126dd1d1ffd60aa935175575b8168e1d89bde9bfd37bd16db70de"
+    },
+    "dyno-arm_manifest": "8ae8f6bc83a5c5238e87d96f478056f4efb8d9f545d75d3a9924bd559634894b",
+    "dyno-arm_raw": "ba5fd321653cdb35f9bf1562f22bdb86e25811811b7ff1db4bfc988affbaefbf",
+    "dyno-fpga": {
+      "rows": 34,
+      "sha256": "36cf73c07d04d737f8c1cb9fcc36a5fa9760b72fed2ac24a04d89d6f2cb06e78"
+    },
+    "dyno-fpga_manifest": "6c2bb81d1f66158070ef6fd8cbd45d104f7197fc106c72a1560ed521de26202b",
+    "dyno-fpga_raw": "227d36ba1571f9931e2ab7bbf4fe0a8dc5cb92c7a6686161cd122bd0e35031bf",
+    "installed-choice-programs": {
+      "rows": 1800,
+      "sha256": "c148be650c5d2e7452a2ea99efeae4d9993707c28b9086d7ec0b4fc5f263b860"
+    },
+    "profile": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c"
+  }
+}

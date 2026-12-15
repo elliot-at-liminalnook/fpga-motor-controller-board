@@ -116,6 +116,7 @@ class Track {
             min=Math.min(min,...values);
             max=Math.max(max,...values);
         }
+        if(this.options.extent)[min,max]=this.options.extent;
         const {lo,hi,ticks}=scaleLabels(min,max);
         const label=n=>Number(n.toFixed(3)).toString().replace('-','−');
         const x0=Math.ceil(Math.max(28,...ticks.map(n=>ctx.measureText(label(n)).width+7)));
@@ -140,7 +141,7 @@ class Track {
             line(p,y0,p,y1,color('line'),.7);
             if(this.options.last){
                 ctx.textAlign=j===0?'left':j===divisions?'right':'center';
-                ctx.fillText(num(t,j===0?2:1)+(j===divisions?' ms':''),p,y1+13);
+                ctx.fillText(num(t,this.options.places??(j===0?2:1))+(j===divisions?' ms':''),p,y1+13);
             }
         }
         if(this.options.event>=t0 && this.options.event<=t1){

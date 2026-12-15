@@ -73,6 +73,7 @@
       <div class="expenses">
         <label for="volume">Number of robots</label><input type="range" min="1" max="100" value="1" id="volume"><output for="volume" id="volume-read"></output>
         <label for="effort">Extra development</label><input type="range" min="0" max="300000" step="1000" value="100000" id="effort"><output for="effort" id="effort-read"></output>
+        <label for="hardware-extra">Extra custom cost per motor</label><input type="range" min="0" max="100" step="0.5" value="0" id="hardware-extra"><output for="hardware-extra" id="hardware-read"></output>
         <label for="adapter">Adapter per motor</label><input type="range" min="0" max="300" step="0.01" value="0" id="adapter"><output for="adapter" id="adapter-read"></output>
       </div>
       <div class="stack">
@@ -95,6 +96,28 @@
       <button type="button" id="worst">Find largest</button>
     </div>
     <p id="cut-note" aria-live="polite"></p>
+  </section>
+  <section id="response" hidden aria-label="Compare the processor with the FPGA">
+    <div class="stack permits">
+      <label for="joint-choice">Load and motion</label>
+      <select id="joint-choice"></select>
+    </div>
+    <div class="fit-box">
+      <div class="fit-panel">
+        <div id="joint-plots"></div>
+        <div class="fit-control">
+          <label id="joint-position" for="joint-cursor"></label>
+          <input type="range" id="joint-cursor" min="0" max="399" value="100" step="1">
+        </div>
+      </div>
+      <div class="fit-info">
+        <p id="joint-spec"></p>
+        <h2 id="joint-title"></h2>
+        <p id="joint-note"></p>
+        <div id="joint-scores"></div>
+      </div>
+    </div>
+    <p class="note" id="joint-baseline">Error compares simulated torque with the request, including timing, offset and distortion. Zero is perfect. Holding the baseline exactly while ignoring the changing request gives 100% error.</p>
   </section>
   <section id="permission" hidden aria-label="Compare a motor request and the independent reference">
     <div class="stack permits">

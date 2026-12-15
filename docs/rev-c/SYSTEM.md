@@ -20,7 +20,7 @@
 
 **Approach speed matters.** In the [slow approach](APPROACH.md), a force reading triggered withdrawal at a 24 mm wall. The peak was 8.95 N. When the force signal failed, the [joint-motion check](PROGRESS.md) reduced a 70.79 N peak to 21.26 N. It also stopped some unobstructed moves. These simulations set no human contact limit.
 
-[Compare the contact recordings](decision.html#impact/slow_24) · [See the requested reversal](decision.html#permission/wall_shoulder) · [Review force estimation](FORCE.md)
+[Compare the contact recordings](decision.html#impact/slow_24) · [See the requested reversal](decision.html#permission/wall_shoulder) · [Review force estimation](FORCE.md) · [Compare the processor and FPGA under the same load](SHORTLIST.md)
 
 ## Lose communication
 

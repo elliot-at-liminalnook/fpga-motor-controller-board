@@ -264,6 +264,8 @@ The [reaction audit](docs/rev-c/REACTION.md) found a legitimate contact reversal
 
 The [independent torque ramp](docs/rev-c/COMMAND-FIT.md) would reject the first millisecond of the ordinary arm lift. The command format conflict moves CTL2 to counterexample. All ten gates remain open.
 
+The [test stand audit](docs/rev-c/SHORTLIST.md) recovered the torque statistics from 217,600 recorded frames. The [joint comparison](docs/rev-c/decision.html#joint/H_preloaded) shows ten paired cases. A spring changed tracking more than the choice of controller. The [cost comparison](docs/rev-c/decision.html#layout/region) now includes extra custom hardware per motor.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

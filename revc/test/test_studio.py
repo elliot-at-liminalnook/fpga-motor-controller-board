@@ -150,8 +150,31 @@ class Studio(unittest.TestCase):
             return data
         with patch.object(s,'read',mismatch),self.assertRaises(Mismatch):s.permission({})
 
+    def test_torque_comparison(self):
+        trials=s.joints({})
+        self.assertEqual(len(trials),10)
+        self.assertEqual(sum(len(x['points']) for x in trials),4000)
+        before=s.read
+        for column,delta in [('ms',.05),('goal_Nm',-.01),('fpga_Nm',-.02),('arm_Nm',.05)]:
+            def mismatch(name,meta):
+                data=before(name,meta)
+                if name=='shortlist-cycles':
+                    next(row for row in data if row['case']=='P_small')[column]+=delta
+                return data
+            with patch.object(s,'read',mismatch),self.assertRaises(Mismatch):s.joints({})
+
+    def test_wrong_torque_summary(self):
+        before=s.read
+        for key in ('arm_mean_offset_Nm','fpga_tone_error_pct','arm_tracking_error_pct'):
+            def mismatch(name,meta):
+                data=before(name,meta)
+                if name=='shortlist-force':
+                    next(row for row in data if row['case']=='H_preloaded')[key]+=.1
+                return data
+            with patch.object(s,'read',mismatch),self.assertRaises(Mismatch):s.joints({})
+
     def test_trial_destinations(self):
-        data=dict(groups={'pick':[{'id':'one'}]},hardware=[],permission=[])
+        data=dict(groups={'pick':[{'id':'one'}]},hardware=[],permission=[],joint=[])
         self.assertIn('id="pick/one"',s.destinations(data))
         data['groups']['pick'].append({'id':'one'})
         with self.assertRaises(Mismatch):s.destinations(data)

@@ -12,7 +12,7 @@ from .baseline import save
 ASSETS=HERE/'studio'
 DEST=ROOT/'docs/rev-c/decision.html'
 META=EVIDENCE/'studio.json'
-FILES=('page.html','style.css','plots.js','motion.js','market.js','permission.js','study.js','test.js')
+FILES=('page.html','style.css','plots.js','motion.js','market.js','permission.js','joint.js','study.js','test.js')
 ARMS=('ms','h','e','z','goal','force','seen','hi','ei','hq','eq','onh','one','ph','pe','power','bh','be','planX','planZ')
 SPEED=('ms','speed','volts','ask','i','source','peak','on')
 PROGRESS=(
@@ -277,9 +277,59 @@ def permission(inputs):
     return trials
 
 
+JOINTS=(('H_preloaded','Heavy · working against a load'),
+        ('H_spring','Heavy · springy load'),
+        ('H_play','Heavy · loose gears'),
+        ('H_small','Heavy · tiny change'),
+        ('H_rigid','Heavy · ideal gears'),
+        ('arm_preloaded','Intermediate · under load'),
+        ('arm_small','Intermediate · tiny change'),
+        ('arm_rigid','Intermediate · ideal gears'),
+        ('P_preloaded','Finger · under load'),
+        ('P_small','Finger · tiny change'))
+
+
+def joints(inputs):
+    summary=read('shortlist-force',inputs)
+    traces=read('shortlist-cycles',inputs)
+    need(len(summary)==34 and len(traces)==4000,'Joint trial coverage')
+    groups=[]
+    for name,title in JOINTS:
+        case,=[q for q in summary if q['case']==name and q['axis']==0]
+        samples=[s for s in traces if s['case']==name]
+        need(case['comparable']=='True' and case['fpga_state']==case['arm_state']=='running'
+             and len(samples)==400,'Incomplete joint test')
+        for j,row in enumerate(samples):
+            expected=case['amplitude_Nm']*math.sin(math.pi*(j+.5)/200.)
+            need(abs(row['ms']-(j+.5)/20)<1.e-8 and abs(row['goal_Nm']-expected)<5.1e-8,
+                 'Wrong joint reference or timestamp')
+        for key in ('fpga','arm'):
+            values=[s[key+'_Nm'] for s in samples]
+            offset=case[key+'_mean_offset_Nm']
+            amplitude=case['amplitude_Nm']
+            need(amplitude>0 and abs(sum(values)/400.-offset)<1.e-7,'Wrong mean torque')
+            rms=case[key+'_rms_Nm']
+            phase_error=case[key+'_tone_error_pct']*.01
+            residual=case[key+'_residual_Nm']
+            need(abs(math.hypot(offset,amplitude*phase_error/math.sqrt(2),residual)-rms)<3.e-6
+                 and abs(100*math.sqrt(2.)*rms/amplitude-case[key+'_tracking_error_pct'])<.001,
+                 'Wrong total torque error')
+            angle=math.radians(case[key+'_angle_deg'])
+            peak=case['amplitude_Nm']*case[key+'_gain']
+            sin=sum(v*math.sin(math.pi*(j+.5)/200.) for j,v in enumerate(values))/200.
+            cos=sum(v*math.cos(math.pi*(j+.5)/200.) for j,v in enumerate(values))/200.
+            need(abs(sin-peak*math.cos(angle))<3.e-6 and abs(cos-peak*math.sin(angle))<3.e-6
+                 and abs(math.hypot(sin-amplitude,cos)/amplitude-phase_error)<3.e-6,
+                 'Wrong joint gain or phase')
+        groups.append(dict(id=name,name=title,result=case,
+               points=[[s[k] for k in ('ms','goal_Nm','arm_Nm','fpga_Nm')] for s in samples]))
+    return groups
+
+
 def destinations(records):
     names={k:[x['id'] for x in v] for k,v in records['groups'].items()}
     names['layout']=[a['layout'] for a in records['hardware']]
+    names['joint']=[a['id'] for a in records['joint']]
     names['permission']=[a['id'] for a in records['permission']]
     routes=[k+'/'+v for k,group in names.items() for v in group]
     need(len(routes)==len(set(routes)) and all(re.fullmatch('[a-z0-9_-]+/[a-zA-Z0-9_-]+',a)
@@ -290,7 +340,7 @@ def destinations(records):
 def assemble():
     inputs={}
     groups=streams(inputs)
-    records=dict(arm=ARMS,speed=SPEED,groups=groups,sweep=scan(inputs),permission=permission(inputs),
+    records=dict(arm=ARMS,speed=SPEED,groups=groups,sweep=scan(inputs),permission=permission(inputs),joint=joints(inputs),
         hardware=read('routed-arm-inventory',inputs),contacts=read('routed-arm-contacts',inputs),
         refinement=read('arm-loss-refinement',inputs),agreement=read('cut-scan-agreement',inputs),
         search=read('approach-results',inputs),orders=orders(inputs))
@@ -302,7 +352,7 @@ def assemble():
     files={s:(ASSETS/s).read_text() for s in FILES}
     html=files['page.html']
     for label,data in (('DATA',encode(records)),('DESTINATIONS',destinations(records)),('STYLE',files['style.css']),
-              ('PROGRAM','\n'.join(files[k] for k in ('plots.js','motion.js','market.js','permission.js','study.js')))):
+              ('PROGRAM','\n'.join(files[k] for k in ('plots.js','motion.js','market.js','permission.js','joint.js','study.js')))):
         key='<!--'+label+'-->'
         need(html.count(key)==1 and '</script>' not in data,'Unsafe template insertion')
         html=html.replace(key,data)
@@ -312,7 +362,7 @@ def assemble():
              script=digest(HERE/'studio.py'),probe=digest(HERE/'studio_probe.py'),
              launcher=digest(HERE/'view_probe.py'),quotes=sum(len(values) for values in records['orders'].values()),
              sha256=data_hash(html.encode()),recordings=sum(map(len,groups.values())),
-             examples=len(records['permission']),samples=total,cut_trials=2136*len(SCANS),order={k:[e['id'] for e in v] for k,v in groups.items()})
+             examples=len(records['permission']),loads=len(records['joint']),samples=total,cut_trials=2136*len(SCANS),order={k:[e['id'] for e in v] for k,v in groups.items()})
     return html,receipt
 
 

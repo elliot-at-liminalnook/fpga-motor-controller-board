@@ -16,6 +16,12 @@ The example uses a 40 cm arm with four finger drives, a 97 ms rise, two driven j
 
 A light arm with one finger narrowed the energy difference to 2.66 versus 3.64 J. Real mass distribution, motor selection and duty can change the result. Preserve the motor-mounted option for simpler mechanisms.
 
+## Why give each motor its own processor?
+
+The [matched joint tests](SHORTLIST.md) gave the processor and paired programmable logic almost the same result on the loaded heavy joint. The difference in tracking error was 0.3 percentage points. A springy load increased the processor’s error by 71.5 points. Both controllers missed a [tiny fingertip adjustment](decision.html#joint/P_small). These simulations point to the transmission, force measurement and feedback as the next places to look for better precision.
+
+Separate processors save an estimated $40 per motor on the first 24-drive installation. A control processor fault also affects fewer axes directly. Keep paired logic as the alternative if a processor cannot meet the timing requirements with all services active. The [test limits](BOUNDARIES.md) explain which functions actually ran.
+
 ## What each part should do
 
 | Part | Job | Consequence if it fails |
@@ -55,7 +61,7 @@ These examples use assumed loads, feedback, stiffness, contact and temperature. 
 
 The [matched comparison](INSTALLED-CHOICE.md) uses eight light, eight intermediate and eight heavy drives. At the assumed 1,791 W of joint output, the nearby processors draw 2,798 W and the motor-mounted processors draw 2,788 W. A 10 W steady difference and a 6.47 J difference per simulated arm cycle describe different jobs. The actual mix of holding, moving and impacts can change the ranking.
 
-The purchased estimate includes $158.41 per motor of extra interfaces. At **$88.49** the recurring costs tie for one 24-motor robot. If building also costs $100,000 more up front, the custom option first recovers that difference at **57 robots** under the assumed price breaks. At that volume its margin across the whole order is only $434. Use the [cost controls](decision.html#layout/region) to test a different volume. No supplier quoted these totals.
+The purchased estimate includes $158.41 per motor of extra interfaces. At **$88.49** the recurring costs tie for one 24-motor robot. If building also costs $100,000 more up front, the custom option first recovers that difference at **57 robots** under the assumed price breaks. At that volume its margin across the whole order is only $434. Just $20 in [additional custom hardware](SHORTLIST.md) per motor moves recovery to 79 robots. Use the [cost controls](decision.html#layout/region) to test a different volume. No supplier quoted these totals.
 
 The partial subtotal for the nearby design is $19,452 and 57.94 kg. It includes 17.36 kg of brake bodies without their price. A $50 difference on each of 32 brakes changes the bill by $1,600. Structure, extra gearing and remaining pack hardware are outside the subtotal. We need actual mounting and support choices before treating the estimate as a robot budget.
 
