@@ -1,0 +1,243 @@
+{
+  "choices": [
+    {
+      "fast": false,
+      "filter_hz": 0.0,
+      "mode": {
+        "apply_us": 100.0,
+        "bleed": 30.0,
+        "damper": 0.0,
+        "hz": 2000,
+        "ki_hz": 0.0,
+        "kp": 0.0,
+        "method": "angle",
+        "point": "link",
+        "sense_us": 300.0,
+        "tuning": 175.0,
+        "velocity": 600.0
+      },
+      "name": "direct"
+    },
+    {
+      "fast": false,
+      "filter_hz": 90.0,
+      "mode": {
+        "apply_us": 100.0,
+        "bleed": 30.0,
+        "damper": 0.0,
+        "hz": 2000,
+        "ki_hz": 0.0,
+        "kp": 0.0,
+        "method": "angle",
+        "point": "link",
+        "sense_us": 300.0,
+        "tuning": 175.0,
+        "velocity": 600.0
+      },
+      "name": "soft_command"
+    },
+    {
+      "fast": false,
+      "filter_hz": 0.0,
+      "mode": {
+        "apply_us": 100.0,
+        "bleed": 5.0,
+        "damper": 0.0,
+        "hz": 2000,
+        "ki_hz": 5.0,
+        "kp": 0.05,
+        "method": "angle",
+        "point": "link",
+        "sense_us": 300.0,
+        "tuning": 175.0,
+        "velocity": 1000.0
+      },
+      "name": "force"
+    },
+    {
+      "fast": false,
+      "filter_hz": 0.0,
+      "mode": {
+        "apply_us": 100.0,
+        "bleed": 5.0,
+        "damper": 0.5,
+        "hz": 2000,
+        "ki_hz": 5.0,
+        "kp": 0.05,
+        "method": "angle",
+        "point": "link",
+        "sense_us": 300.0,
+        "tuning": 175.0,
+        "velocity": 1000.0
+      },
+      "name": "angle"
+    },
+    {
+      "fast": true,
+      "filter_hz": 0.0,
+      "mode": {
+        "apply_us": 100.0,
+        "bleed": 5.0,
+        "damper": 0.5,
+        "hz": 2000,
+        "ki_hz": 5.0,
+        "kp": 0.05,
+        "method": "angle",
+        "point": "link",
+        "sense_us": 300.0,
+        "tuning": 175.0,
+        "velocity": 1000.0
+      },
+      "name": "rapid"
+    },
+    {
+      "fast": false,
+      "filter_hz": 0.0,
+      "mode": {
+        "apply_us": 100.0,
+        "bleed": 5.0,
+        "damper": 0.5,
+        "hz": 2000,
+        "ki_hz": 5.0,
+        "kp": 0.05,
+        "method": "twist",
+        "point": "link",
+        "sense_us": 300.0,
+        "tuning": 175.0,
+        "velocity": 1000.0
+      },
+      "name": "deflection"
+    },
+    {
+      "fast": false,
+      "filter_hz": 0.0,
+      "mode": {
+        "apply_us": 100.0,
+        "bleed": 5.0,
+        "damper": 0.5,
+        "hz": 2000,
+        "ki_hz": 5.0,
+        "kp": 0.05,
+        "method": "balance",
+        "point": "link",
+        "sense_us": 300.0,
+        "tuning": 175.0,
+        "velocity": 1000.0
+      },
+      "name": "inferred"
+    },
+    {
+      "fast": false,
+      "filter_hz": 0.0,
+      "mode": {
+        "apply_us": 100.0,
+        "bleed": 5.0,
+        "damper": 0.5,
+        "hz": 2000,
+        "ki_hz": 5.0,
+        "kp": 0.05,
+        "method": "wash",
+        "point": "link",
+        "sense_us": 300.0,
+        "tuning": 175.0,
+        "velocity": 1000.0
+      },
+      "name": "inferred_ac"
+    },
+    {
+      "fast": false,
+      "filter_hz": 0.0,
+      "mode": {
+        "apply_us": 100.0,
+        "bleed": 5.0,
+        "damper": 0.5,
+        "hz": 2000,
+        "ki_hz": 5.0,
+        "kp": 0.05,
+        "method": "wash",
+        "point": "reaction",
+        "sense_us": 300.0,
+        "tuning": 175.0,
+        "velocity": 1000.0
+      },
+      "name": "reaction_ac"
+    },
+    {
+      "fast": false,
+      "filter_hz": 0.0,
+      "mode": {
+        "apply_us": 1200.0,
+        "bleed": 5.0,
+        "damper": 0.5,
+        "hz": 1000,
+        "ki_hz": 5.0,
+        "kp": 0.05,
+        "method": "wash",
+        "point": "link",
+        "sense_us": 300.0,
+        "tuning": 175.0,
+        "velocity": 1000.0
+      },
+      "name": "host_ac"
+    },
+    {
+      "fast": false,
+      "filter_hz": 0.0,
+      "mode": {
+        "apply_us": 1200.0,
+        "bleed": 5.0,
+        "damper": 0.5,
+        "hz": 1000,
+        "ki_hz": 5.0,
+        "kp": 0.05,
+        "method": "angle",
+        "point": "link",
+        "sense_us": 300.0,
+        "tuning": 175.0,
+        "velocity": 1000.0
+      },
+      "name": "remote_angle"
+    },
+    {
+      "fast": true,
+      "filter_hz": 0.0,
+      "mode": {
+        "apply_us": 1200.0,
+        "bleed": 5.0,
+        "damper": 0.5,
+        "hz": 1000,
+        "ki_hz": 5.0,
+        "kp": 0.05,
+        "method": "angle",
+        "point": "link",
+        "sense_us": 300.0,
+        "tuning": 175.0,
+        "velocity": 1000.0
+      },
+      "name": "rapid_remote"
+    }
+  ],
+  "numpy": "2.5.5",
+  "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+  "python": "3.14.10",
+  "reference": {
+    "damping": 0.12,
+    "fixture": 0.0,
+    "fixture_damping": 0.25,
+    "link_hz": 175.0,
+    "load": 1.0,
+    "motor_hz": 1000.0,
+    "rotor": 1.0
+  },
+  "results": {
+    "effort": "27e135339b6662892e3ffac2b3771b8c9f977bbaba62376ba8da8f246d1047ab",
+    "effort-counts": "bfcbdcbed52362949317512c9cd9ba6bb4559bc2a04aa9e1db9263b210e6cdc1",
+    "effort-screen": "4f8bbf58459bc4a1ccf5f885a0aab3242438cbbcb50255dabaa2b0a6a75e37e3"
+  },
+  "scipy": "1.18.1",
+  "sources": {
+    "effort.py": "1845ee746c67c64a31a45211e6856bfafd66dbbb330f5f8e7bcec8c5f02ebc27",
+    "elastic.py": "e6e6415923b08112c74417572d45b128952adf1aed2bd8458127bcd9e98f7349",
+    "ranges.py": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672"
+  }
+}

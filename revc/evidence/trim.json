@@ -1,0 +1,20 @@
+{
+  "accepted": 663168,
+  "inputs": {
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/plant/trim.hpp": "f36ac019caba88c281e3c511ac41a4470532f287873952875d92b005bee18daa",
+    "revc/rtl/effort_check.sv": "c6c82f06ddaa7577a9719267791897398a805b498b13517f424a2226dcdcaf51",
+    "revc/test/effort_check.cpp": "ecb3b0d9dad9023d4a7eb62d5d10502ccd0088af61c0aa9426acaa8f7323f584"
+  },
+  "issuer": "18f837e1c7ee5e91152691fd5ce281271ebe86271a33a2ba408f9143fe4c593a",
+  "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+  "raw": "a9194fe8574a4448b393067ec31a1dcd4c0880f7b3fdb3ae2984c5af7bfe954b",
+  "rejected": 1384847,
+  "report": "a2899dbd455d24a7a1305223df1b2ba64b4c4b2c612cedbde268030cd24a07c7",
+  "tools": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  },
+  "words": 2048015
+}

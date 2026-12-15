@@ -177,3 +177,7 @@ Then run `python3 -B -m revc.m4zero` and `python3 -B -m revc.residual` for [cali
 Run `python3 -B -m revc.native edges` for [encoder timestamps](../docs/rev-c/CAPTURE.md), including counter rollover, exact timing boundaries and invalid readings.
 
 `python3 -B -m revc.resource_fit --local` rereads the [pinned ST tables](../docs/rev-c/TIMERS.md). Without `--local` the capacity test reports missing publisher files separately. `python3 -B -m revc.native pairing` compares the timed reader against independent count histories. `python3 -B -m revc.native inline` checks the current amplifier calculation. `python3 -B -m revc.native effort` checks the mechanical balance and force correction limits. These are native model tests.
+
+## Check load response and force correction
+
+Run `python3 -B -m revc.effort` for the sampled linear comparison, then `python3 -B -m revc.delivery` for the [mechanical and sensing trials](../docs/rev-c/EFFORT.md). Use `python3 -B -m revc.trim` and `python3 -B -m revc.formal_run effort` for the [standalone digital check](../docs/rev-c/AUTHORITY.md). The proof covers the predicate and its latch under an initial reset. The mechanical tests model the inner current response.

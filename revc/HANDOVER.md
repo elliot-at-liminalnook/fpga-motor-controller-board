@@ -54,6 +54,8 @@ Use the [captured edge history](../docs/rev-c/CAPTURE.md) for low-speed comparis
 
 Retain the [timed encoder transfer](../docs/rev-c/TIMERS.md) as an architecture hypothesis. Preserve unequal transfer positions, wraparound, common freezes and the one-count ambiguity. The timer feedback path, buffer overrun reporting and input timing are unconfirmed.
 
+Keep the [joint response](../docs/rev-c/EFFORT.md) and [authority](../docs/rev-c/AUTHORITY.md) studies together. A local force loop can still amplify resonance and lose small commands. Retain the reversed signal, shared scale error, dual freeze, compliance and observer nuisance trips. Check which commands reach the actual digital logic.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

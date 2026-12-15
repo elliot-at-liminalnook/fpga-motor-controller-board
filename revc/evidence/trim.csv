@@ -1,0 +1,4 @@
+motor,profile,cap,base_words,upper_cases,naive_stop,fixed_stop,maximum_cut,maximum_error_numerator,step_mA,torque_quantum_mNm
+P,0,20480,65536,40961,18432,0,1,6,0.24414062,0.048828125
+arm,1,24576,65536,49153,19660,0,1,6,1.2207031,0.48828125
+H,2,24576,65536,49153,22116,0,1,8,2.4414062,1.5625

@@ -1,4 +1,4 @@
-# Project state · December 14, 2026
+# Project state · December 15, 2026 UTC
 
 **Revision B closed early on engineering hold at the owner's request.** The [Revision B handover](board/rev-b/HANDOVER.md) identifies the preserved manufacturing ZIP, outer review, component report, exact hashes and unfinished verification. No replacement package was generated after the last retests. Do not fabricate or operate this board.
 
@@ -55,6 +55,8 @@ The [calibration study](docs/rev-c/ZERO.md) reproduced 98.224 mA of unwanted cur
 The [encoder acquisition study](docs/rev-c/CAPTURE.md) reproduced a false stop during gentle motion. The native replacement accepted 108 test sequences and rejected 13 damaged ones. Hardware delivery, independent observation and support remain open.
 
 The [one-axis processor assignment](docs/rev-c/TIMERS.md) matched 26 pin functions and 11 transfer requests in ST's tables. The reader handled 1,641,552 synthetic snapshots and caught 18 damaged inputs. A common freeze and a one-count midpoint change escaped. Physical timing remains unknown.
+
+The [joint response study](docs/rev-c/EFFORT.md) found a 4.42× peak near 164 Hz in the fixed-output reference. Gear play turned a 3.456 N·m reversal into a 28.44 N·m peak. The [bounded correction](docs/rev-c/AUTHORITY.md) caught the modeled sign fault but missed shared scaling. Rounding after limiting caused 60,208 nuisance rejections. Recomputing the limit in transmitted units removed all of them in the test.
 
 ## December 14 findings and earlier build notes
 

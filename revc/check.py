@@ -25,6 +25,7 @@ COMMANDS=[
     'revc.formal_run speedmath','revc.integrated','revc.compute','revc.balance',
     'revc.native edges','revc.native pairing','revc.resource_fit','revc.m4run','revc.m4drive','revc.aperture','revc.m4zero','revc.residual',
     'revc.native inline','revc.native effort',
+    'revc.effort','revc.delivery','revc.trim','revc.formal_run effort',
     'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint','revc.tactile','revc.transfer',
 ]
 

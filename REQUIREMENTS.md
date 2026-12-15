@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C force correction, derived from CTL1, SEN2 and SAF2.** Compare [measured load response](docs/rev-c/EFFORT.md), distortion and motion at the joint across command levels and contact stiffness. Verify correction sign, magnitude and [bounds after encoding](docs/rev-c/AUTHORITY.md). Include faults that change multiple indications together. Do not authorize extra effort from an implausible reading.
+
 **C processor resources, derived from SEN1 and SEN3.** Check [simultaneous sensor assignments and timer transfers](docs/rev-c/TIMERS.md) against the exact package, peripheral matrix and errata. Test data arriving on either side of the control cutoff, including buffer rollover and a common freeze.
 
 **C encoder timing, derived.** Verify motion both slower and faster than the speed-estimator window. Keep fault checks for impossible motion, missing frames, bad time order and short periods. Test coherent freezes separately against independent motion. See [encoder capture](docs/rev-c/CAPTURE.md).

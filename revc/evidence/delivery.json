@@ -1,0 +1,34 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+  "raw": "73aff0405862033f63e19fa7d445110cf53ad33f87262069ee466b4a5a0aac2b",
+  "reports": {
+    "delivery": "65d70cad884f6e94d282b00b134135f795f46c7f1f257875a82b2d35f9f28e5f",
+    "delivery-fault": "a702928dded7b1fdbf64b4037aa642dad767ead1e0530aeee030d00b662a3790",
+    "delivery-linear": "ef0d76ebc514efe8ccabd193c71d460daa324801bb28dd9a37924dd2be5e5ef5",
+    "delivery-mesh": "bea4a4fc2311fdb4b664327da3ab512a6cbf3cbf65e8bb500f894d9ed25c3979"
+  },
+  "scripts": {
+    "delivery.py": "540b50c6fd655267e6df0dbf73b162e7d4ecbd419f951fbd620c68047c1b87f4",
+    "effort.py": "1845ee746c67c64a31a45211e6856bfafd66dbbb330f5f8e7bcec8c5f02ebc27",
+    "elastic.py": "e6e6415923b08112c74417572d45b128952adf1aed2bd8458127bcd9e98f7349",
+    "ranges.py": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672"
+  },
+  "sources": {
+    "revc/plant/effort.hpp": "0e14d70afef92308fda731733dd6085754215f9aee80744f8fc1ffd1ab26798f",
+    "revc/plant/link.hpp": "45fe9b72a89d455b6a2d92b038d142216608de23f2a9fb7c11d6d6f218569109",
+    "revc/plant/loadcell.hpp": "f26ae29a8320e0b2de43ed50410dbbd59443ddc3a5e65b7b96c47134eb3442bf",
+    "revc/plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea",
+    "revc/plant/torque_guard.hpp": "a73023bd097d42b546491b253f8a3d94ebba9edfa3d10cef1037d6881ff78301",
+    "revc/tools/effort.cpp": "66c555a75974246645544f4201645ae562440a237dd786f97a67265432f2589f"
+  },
+  "stimulus": "17ebf095380936c982c8c0a2b9332e517f02da4045749dd24974ca5fdb7aba07",
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

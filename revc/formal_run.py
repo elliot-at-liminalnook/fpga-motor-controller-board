@@ -165,6 +165,21 @@ def guard():
     yield Check('guard_width',full,'guard_width','prove',12,'PASS','smtbmc z3')
 
 
+def effort():
+    body=(HERE/'rtl/effort_check.sv').read_text()+'\n'+(FORM/'effort.sv').read_text()
+    for key,old,new in (
+        ('sign','correct_sign && weighted','weighted'),
+        ('wrap','wire [18:0] weighted','wire [17:0] weighted'),
+        ('foreign','command_id!=target_id || !sane','!sane'),
+        ('stale','!fresh || command_id','command_id'),
+        ('uncap','y<=limit_word &&',"1'b1 &&"),
+        ('reset','if(reset)latched<=0;', "if(reset || fresh)latched<=0;"),
+    ):
+        yield Check('effort_'+key,change(body,old,new),'effort_proof','bmc',5,'FAIL')
+    yield Check('effort_reach',body,'effort_proof','cover',6)
+    yield Check('effort_valid',body,'effort_proof','prove',5,'PASS','smtbmc z3')
+
+
 def allowances():
     body=(HERE/'rtl/allowance.sv').read_text()+'\n'+(FORM/'allowance.sv').read_text()
     # Mutations exist only inside the temporary subject passed to the solver.
@@ -237,7 +252,7 @@ def verify(record=False,group='allowances',only=''):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--record',action='store_true')
-    ap.add_argument('group',choices=['allowances','lane','guard','clarke','witness','window','speedmath'],nargs='?',default='allowances')
+    ap.add_argument('group',choices=['allowances','lane','guard','clarke','witness','window','speedmath','effort'],nargs='?',default='allowances')
     ap.add_argument('--only',default='')
     a=ap.parse_args()
     verify(a.record,a.group,a.only)

@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C28 · engineering, December 15 UTC.** Keep a local, bounded force correction as a [test candidate](docs/rev-c/AUTHORITY.md). Unrestricted correction reached 60 A after a reversed reading in the heavy simulation. Limit the encoded command and retain independent physical support. [Damping](docs/rev-c/EFFORT.md) needs measured mechanical and sensor parameters before selection.
+
 **D-C27 · engineering, December 15 UTC.** Keep separate position and time captures for the [processor comparison](docs/rev-c/TIMERS.md). One request cannot serve both active transfers. A viable pin allocation still needs proof of capture timing and independent motion evidence.
 
 **D-C26 · engineering, December 14.** Separate speed estimation from capture validation. The [processor fixture](docs/rev-c/CAPTURE.md) reported a fault at 0.1 rad/s. Keep the five-millisecond estimator limit and high-speed timing veto. The new stage identifies slow intervals without delivering an invalid estimate.
