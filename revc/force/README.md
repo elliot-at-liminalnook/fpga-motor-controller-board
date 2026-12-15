@@ -46,3 +46,7 @@ Run `python3 -B -m revc.force.scales`. The [comparison](../../docs/rev-c/force/S
 ## Test motion compensation on a recorded wrist
 
 Run `python3 -B -m revc.force.wrist --fetch` once with network access. It retrieves only missing CSV files from the named Zenodo record and checks the [digest pins](evidence/wrist_inputs.csv). Run `python3 -B -m revc.force.wrist` and then `python3 -B -m revc.force.wrist_pair` offline. These [new estimates and injections](../../docs/rev-c/force/WRIST.md) use [Skrede’s data under CC BY 4.0](../../docs/rev-c/force/SOURCES.md#recorded-motion-pressure-and-slip). The three trials test the estimator. Only the third contains a manual tool push. No reference measurement exists for that push.
+
+## Test magnetic resting points
+
+Run `python3 -B -m revc.force.cogging --fetch` once to retrieve the [original PNG](../../docs/rev-c/force/SOURCES.md#magnetic-detents-and-angle-sensing) and check the digitization with Pillow. The fit and dynamics runs need only the saved [spectrum](evidence/harmonics.csv), NumPy and SciPy. Run `python3 -B -m revc.force.detent` for the calibration and static steps. Run `python3 -B -m revc.force.snap` to check [dynamic jumps](../../docs/rev-c/force/DETENT.md) with a separate continuous-time integration.
