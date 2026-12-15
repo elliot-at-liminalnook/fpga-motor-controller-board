@@ -1,0 +1,221 @@
+{
+  "frames": 16000,
+  "method": "538681c45a2ebed6fd424576c6584e8d831959c962c955aee1c3c5621f5f9f23",
+  "reference": "e33eba855e7ae453f21943923248a005e11f2fbf",
+  "runs": {
+    "arm": {
+      "code": {
+        "assembly": "72703a369cca16782921222fbbc726f5e14cb19ff48f95c2cc758cbeeeaa3e5e",
+        "capture": {
+          "assembly": "3a156c67fc1500227cacb768666a9d8c67b11f4da73f539f29a420c0a98cc490",
+          "code_hash": "ad01dc9faa5f25be1791a603876e8ac911934b96e0e402e7896e7e513cc7d841",
+          "function_bytes": 518
+        },
+        "code_hash": "103596b998a19c3d6a958be8ce6831abe6473cf7347a92fb8ab1c6c0291461fc",
+        "compile": [
+          "clang-23",
+          "--target=thumbv7em-none-eabi",
+          "-mcpu=cortex-m4",
+          "-mthumb",
+          "-mfpu=fpv4-sp-d16",
+          "-mfloat-abi=hard",
+          "-std=c11",
+          "-O3",
+          "-ffp-contract=off",
+          "-ffreestanding",
+          "-fno-builtin",
+          "-fno-unwind-tables",
+          "-fno-asynchronous-unwind-tables",
+          "-nostdinc",
+          "-Werror",
+          "-Wall",
+          "-Wextra",
+          "-c"
+        ],
+        "function_bytes": 2516,
+        "libraries": {
+          "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+          "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+        },
+        "long_host": "cb2190f31f729ca387389b69ef7119eeadb502565de80b6e7bd5b257274c69ab",
+        "native": [
+          "g++",
+          "-B/usr/bin/",
+          "-std=c++17",
+          "-ffp-contract=off",
+          "-O2",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-I/arch/usr/include",
+          "-L/arch/usr/lib"
+        ],
+        "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+        "shared_objects": [
+          "ld-linux-x86-64.so.2",
+          "libLLVM.so.23.1",
+          "libc.so.6",
+          "libclang-cpp.so.23.1",
+          "libdebuginfod.so.1",
+          "libm.so.6",
+          "libstdc++.so.6",
+          "libzstd.so.1"
+        ],
+        "sources": {
+          "m4/collect.c": "2510e4e8c41820841ea4c78186f39b709a4383e9f328ef09f2753066bae765f6",
+          "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
+          "m4/dyno.cpp": "939adb119a323ed712fcdceb284c4270769deb4973cb49ff5f346bf96407231c",
+          "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+          "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+          "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+          "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+          "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+          "plant/dynamometer.hpp": "c593f8463054bcf75fc152945e8e5e7477cdbc6619a488ba3a1c91066d14d82c",
+          "plant/effort.hpp": "0e14d70afef92308fda731733dd6085754215f9aee80744f8fc1ffd1ab26798f",
+          "plant/link.hpp": "45fe9b72a89d455b6a2d92b038d142216608de23f2a9fb7c11d6d6f218569109",
+          "plant/loadcell.hpp": "f26ae29a8320e0b2de43ed50410dbbd59443ddc3a5e65b7b96c47134eb3442bf",
+          "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+          "plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea",
+          "plant/torque_guard.hpp": "a73023bd097d42b546491b253f8a3d94ebba9edfa3d10cef1037d6881ff78301",
+          "plant/trim.hpp": "f36ac019caba88c281e3c511ac41a4470532f287873952875d92b005bee18daa"
+        },
+        "stimulus": "9d7309ec692e7d2738922b6432865651de47f083601af10cf61663a3550605ae",
+        "tools": {
+          "clang-23": "clang version 23.1.7",
+          "gcc": "gcc (GCC) 16.2.1 20260810",
+          "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+          "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+        }
+      },
+      "count": 96000,
+      "trace": "804886cfb059d05f4e7bc8d35a8eb997329767a7013eae82c678c79ab961aeb2"
+    },
+    "fpga": {
+      "code": {
+        "driver": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+        "flags": [
+          "-Wno-WIDTH"
+        ],
+        "inputs": {
+          "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+          "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+          "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+          "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+          "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+          "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+          "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+          "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+          "revc/out/variants/56feb5505e8fe7a5ad/acquisition.sv": "56feb5505e8fe7a5add755936a610b2cae1b29245fd40a64ecc2acf0b1f7928b",
+          "revc/out/variants/6d3b37a7d7e44af542/pair.sv": "6d3b37a7d7e44af542694142e255e3c995df04b09c66e421df4bad43cd68fb46",
+          "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+          "revc/out/variants/7490910a9397f4641c/machine.sv": "7490910a9397f4641cac3d53956da8e23a9b29453b088c65e36a664ae63a9220",
+          "revc/out/variants/b37abea8cd871fb251/frame_pwm.sv": "b37abea8cd871fb2513ba7441b551939e5e155d72c01a28ddfc2381122c993db",
+          "revc/out/variants/c30699db35d5505b68/node.sv": "c30699db35d5505b6814909e8403f0839e68c3511f4bf4e99344353a124e6519",
+          "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+          "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+          "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+          "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+          "revc/plant/dynamometer.hpp": "c593f8463054bcf75fc152945e8e5e7477cdbc6619a488ba3a1c91066d14d82c",
+          "revc/plant/effort.hpp": "0e14d70afef92308fda731733dd6085754215f9aee80744f8fc1ffd1ab26798f",
+          "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+          "revc/plant/link.hpp": "45fe9b72a89d455b6a2d92b038d142216608de23f2a9fb7c11d6d6f218569109",
+          "revc/plant/loadcell.hpp": "f26ae29a8320e0b2de43ed50410dbbd59443ddc3a5e65b7b96c47134eb3442bf",
+          "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+          "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+          "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+          "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+          "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+          "revc/plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea",
+          "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+          "revc/plant/torque_guard.hpp": "a73023bd097d42b546491b253f8a3d94ebba9edfa3d10cef1037d6881ff78301",
+          "revc/plant/trim.hpp": "f36ac019caba88c281e3c511ac41a4470532f287873952875d92b005bee18daa",
+          "revc/plant/witness.hpp": "3dce3d9655609f4f3a748cc07dde632b304d0e26e3f83fb1c3fc83aa49c11566",
+          "revc/rtl/advance.sv": "22748b3666c2b7e0ec573964fb5cf02c7ca91313ee322714778205ebc171c98e",
+          "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+          "revc/rtl/pulse_window.sv": "1eca2987ddbdb859d3dbd397b92ac1fd91f016a8bc212b78d65fd74f27394873",
+          "revc/rtl/scale3.sv": "8cd6784877d6fa34f80fe386bcdb49e1f22c2a20b172cddd70d66e636a1605be",
+          "revc/rtl/witness.sv": "49475142c434127f1bf529e5d7c22ceec87e66f8bd2ec45173e1b29cb8d02f39",
+          "revc/tools/dyno.cpp": "3e389978633d4ff6624f73c1016557309933e9bcd69dbbab9a18d06838968b33"
+        },
+        "load_driver": "40c777c8a4102f4fb437a9fe41058a8b981496a426d5ca2b4686136b31762775",
+        "observed": "e024bbd7e419d6e8983b1a90b3dac5d03c1cbf814b5c3bc4c52a6771d98645e6",
+        "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+        "protocol": [
+          {
+            "amplitude": 0.0025,
+            "drag": 0.0,
+            "event": "ok",
+            "force": true,
+            "frames": 16000,
+            "gap": 0.0,
+            "guard": 7,
+            "hz": 50,
+            "label": "small",
+            "loss": true,
+            "motor": "P",
+            "polarity": 1,
+            "refinement": 1,
+            "silent": false,
+            "stage": 2000,
+            "wall": 0.0,
+            "weight": 0.5
+          },
+          {
+            "amplitude": 0.0025,
+            "drag": 0.0,
+            "event": "ok",
+            "force": true,
+            "frames": 16000,
+            "gap": 0.0,
+            "guard": 7,
+            "hz": 50,
+            "label": "null",
+            "loss": true,
+            "motor": "P",
+            "polarity": 0,
+            "refinement": 1,
+            "silent": false,
+            "stage": 2000,
+            "wall": 0.0,
+            "weight": 0.5
+          },
+          {
+            "amplitude": 0.0025,
+            "drag": 0.0,
+            "event": "ok",
+            "force": true,
+            "frames": 16000,
+            "gap": 0.0,
+            "guard": 7,
+            "hz": 50,
+            "label": "inverse",
+            "loss": true,
+            "motor": "P",
+            "polarity": -1,
+            "refinement": 1,
+            "silent": false,
+            "stage": 2000,
+            "wall": 0.0,
+            "weight": 0.5
+          }
+        ],
+        "spec": {
+          "ceiling": 60,
+          "distribute": true,
+          "mult": 3,
+          "name": "composite",
+          "silicon": false,
+          "wide": true
+        },
+        "stimulus": "0f8cd97c7e5c750d62e1f88ddef7eb149150e05955739ed7231053d0fdf4bf2d",
+        "tools": {
+          "g++": "g++ (GCC) 16.2.1 20260810",
+          "make": "GNU Make 4.4.1",
+          "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+        }
+      },
+      "count": 96000,
+      "trace": "e024bbd7e419d6e8983b1a90b3dac5d03c1cbf814b5c3bc4c52a6771d98645e6"
+    }
+  }
+}
