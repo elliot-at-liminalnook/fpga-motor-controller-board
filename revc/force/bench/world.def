@@ -31,6 +31,11 @@ FIELD(read_us, 100.)       // measurement propagation
 FIELD(rate, 10000.)
 FIELD(sigma_deg, 0.06)
 FIELD(angle_bias, 0.)      // encoder shift in degrees
+FIELD(hyst_deg, 0.)         // clockwise to counter-clockwise angular difference
+FIELD(hyst_span, 0.)        // motion in degrees for a smooth memory time constant, 0 for play
+FIELD(angle_rho, 0.)        // correlation between successive acquired errors
+FIELD(stray_per_A, 0.)      // interfering field / reference field per A of phase U
+FIELD(stray_direction, 0.)  // direction of interfering field, radians
 FIELD(shape_deg, 0.25)
 FIELD(third_deg, 0.05)
 FIELD(adc_gain, 1.)

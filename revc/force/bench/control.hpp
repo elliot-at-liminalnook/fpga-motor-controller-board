@@ -98,15 +98,36 @@ struct Feedback {
     double last_force=0., previous_q=0.;
     double correction=0., filtered=0., slope=0., slow=0., drift=0.;
     double opening=0., approach=0., extra_speed=0.;
-    const double a_angle, a_force, obs, lead, a_slow, a_drift;
+    double follow=0., yielding=0., baseline_x=0., baseline_d=0.;
+    const double a_angle, a_force, obs, lead, a_slow, a_drift, a_yield;
     unsigned next=0;
     std::array<double,129> queue{};
     Feedback(const Loop& controller, Map learned)
         : c(controller), table(learned), travel(c), est(c.initial),
           a_angle(alpha(c.smoothing)), a_force(alpha(1./(tau*c.force_hz))),
           obs(alpha(1./(tau*c.bandwidth))), lead(alpha(1./(tau*c.rate_hz))), a_slow(alpha(1./(tau*c.boost_hz))),
-          a_drift(c.follow_hz ? alpha(1./(tau*c.follow_hz)) : 0.) {
+          a_drift(c.follow_hz ? alpha(1./(tau*c.follow_hz)) : 0.), a_yield(alpha(c.follow_time)) {
         queue.fill(c.initial/c.factor);
+    }
+    double gate(bool valid) {
+        // Continuous motion under constant load can indicate creep.
+        // Pressure alone is ambiguous. Estimate recent motion, with
+        // the option of subtracting expected elastic travel.
+        if(c.follow_gate==2.)
+            return clamp((travel.scale-c.follow_compliance)*10.,0.,1.);
+        double d=c.follow_gate==3. ? travel.length(max(0.,est),true) : 0.;
+        if(!valid || est<=c.follow_above || abs(travel.speed)>.25*c.plan_pause) {
+            baseline_x=position;
+            baseline_d=d;
+            yielding=0.;
+            return 0.;
+        }
+        double dx=position-baseline_x;
+        double dd=d-baseline_d;
+        baseline_x+=a_yield*dx;
+        baseline_d+=a_yield*dd;
+        yielding+=a_yield*(dx-travel.scale*dd-yielding);
+        return clamp(abs(yielding)/c.follow_motion-.5,0.,1.);
     }
     void observe(double force, bool valid) {
         if(!next) {
@@ -193,7 +214,9 @@ struct Feedback {
                 drift=clamp(drift+a_drift*(retreat/dt-drift),-limit,limit);
                 double share=c.follow_above ? clamp(abs(est)/c.follow_above-1.,0.,1.) : 1.;
                 if(c.plan_pause) share*=max(0.,1.-abs(travel.speed)/c.plan_pause);
-                rate+=c.follow_share*share*drift;
+                if(c.follow_gate) share*=gate(valid && !withdraw);
+                follow=withdraw ? 0. : c.follow_share*share;
+                rate+=follow*drift;
                 if(speed_limit) {
                     double max_rate=c.anchor*speed_limit;
                     rate=clamp(rate,-max_rate,max_rate);

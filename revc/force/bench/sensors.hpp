@@ -10,6 +10,34 @@ struct Encoder {
     unsigned next = 0;
     double previous_time = -1.e9;
     double reading = 0.;
+    double magnetic = 0., prior = 0., jitter = 0., current_error = 0.;
+    double advance(double a,double phase_u) {
+        double x=a;
+        if(w.stray_per_A!=0.) {
+            double ratio=w.stray_per_A*phase_u;
+            // Superposition in the plane of rotation, relative to the
+            // mounted magnet. Coupling is a separate fault assumption.
+            double d=w.stray_direction-a;
+            double r=1.+ratio*std::cos(d), s=ratio*std::sin(d);
+            require(sq(r)+sq(s)>.25,"inadequate angle field");
+            x+=std::atan2(s,r);
+        }
+        if(w.hyst_deg>0.) {
+            const double e=.5*w.hyst_deg*rad;
+            const double dx=x-prior;
+            if(next) {
+                if(!w.hyst_span) magnetic=clamp(magnetic-dx,-e,e);
+                else if(dx!=0.) {
+                    const double branch=-std::copysign(e,dx);
+                    magnetic+=-std::expm1(-abs(dx)/(rad*w.hyst_span))*(branch-magnetic);
+                }
+            }
+            prior=x;
+            x+=magnetic;
+        }
+        current_error=x-a;
+        return x;
+    }
     explicit Encoder(const World& world)
         : noise(world.seed,0xf321a87du), w(world) {
         for(int j=0;j<104;++j) history[103-j] =
@@ -18,8 +46,8 @@ struct Encoder {
 
     // Acquisition at the specified rate with a constant propagation delay.
     // The controller sees only the newest completed conversion.
-    double read(int k, double angle) {
-        history[next%104] = angle;
+    double read(int k, double angle,double phase_u=0.) {
+        history[next%104] = advance(angle,phase_u);
         double now = k*dt;
         double available = std::floor(now*w.rate+1.e-10)/w.rate;
         if(available>previous_time) {
@@ -28,8 +56,12 @@ struct Encoder {
             require(age+1<104, "encoder history overflow");
             double x = history[(next+104-age)%104];
             x += (ago-age)*(history[(next+103-age)%104]-x);
+            double white=noise.unit();
+            if(next && w.angle_rho)
+                jitter=w.angle_rho*jitter+std::sqrt(1.-sq(w.angle_rho))*white;
+            else jitter=white;
             double error = rad*(w.angle_bias+w.shape_deg*std::sin(2*x+.45)
-                           +w.third_deg*std::sin(3*x-.31)+w.sigma_deg*noise.unit());
+                           +w.third_deg*std::sin(3*x-.31)+w.sigma_deg*jitter);
             double step = tau/std::ldexp(1.,int(w.bits));
             reading = std::nearbyint((x+error)/step)*step;
             previous_time = available;

@@ -10,6 +10,7 @@ FIELD(x, 0.)
 FIELD(v, 0.)
 FIELD(theta, 0.)
 FIELD(encoder, 0.)
+FIELD(angle_shift, 0.)  // field and direction errors in rad before delay, evaluator only
 FIELD(indicated, 0.)
 FIELD(magnet, 0.)
 FIELD(trim, 0.)
@@ -51,4 +52,6 @@ FIELD(layer_J, 0.)        // energy dissipated in that layer
 FIELD(extra_speed, 0.)     // m/s from the explicit approach or withdrawal rule
 FIELD(planned, 0.)         // proposed motion in m/s from force history
 FIELD(scale, 0.)           // inferred compliance scale
+FIELD(follow, 0.)         // applied fraction of sustained motion
+FIELD(yielding, 0.)       // estimated drift displacement in m
 FIELD(probe, 0.)           // measured travel on light contact in m

@@ -196,3 +196,12 @@ Run `python3 -B -m revc.force.profiles` to reproduce the [support study](../../d
 ## Distinguish a pressure change from drift
 
 Run `python3 -B -m revc.force.delicate` for [small adjustments](../../docs/rev-c/force/ADJUSTMENT.md) before, during and after the squeeze. The three separate no-change replays share all earlier inputs. Each cell returns an estimated and an actual result. Use `delicate.replay` to inspect one trial. Individual scores are in `revc/out/force/trim_levels_all.csv`.
+
+## Separate motion, friction and angle quality
+
+Run `python3 -B -m revc.force.NAME`. The [motion study](../../docs/rev-c/force/FOLLOW.md) uses four successive tests.
+
+1. `observer` compares rules for following a yielding surface. Use `observer.read` for the signals in a single movement.
+2. `angle` separates guide resistance, motor-angle noise and damping delay on 10.5 N fixtures.
+3. `adaptive` runs new cases with all three paired changes and full opening. To see the miss on the local angle path, use `delicate.replay(4,seed=adaptive.SEED,**dict(adaptive.comparisons())["local10"])`.
+4. `reversal` adds two directional memory models, correlated error and motor current influence. `reversal.trial` reports directional and field shift before sensor delay. The controller sees only delayed, quantized angle.

@@ -131,6 +131,9 @@ inline void check(const World& w, const Loop& c) {
          && abs(w.ripple)<.8, "winding");
     require(whole(w.bits,4,24) && w.read_us>=0. && w.read_us<=5000.
          && w.rate>=500. && w.rate<=fs && w.sigma_deg>=0., "encoder");
+    require(w.hyst_deg>=0. && w.hyst_deg<=90. && w.hyst_span>=0.
+         && (!w.hyst_span || w.hyst_deg) && abs(w.angle_rho)<1.
+         && abs(w.stray_per_A)<=1., "angle uncertainty");
     require(w.range_N>0. && w.signal_uV>0. && w.noise_uV>=0.
          && w.link_us>=0. && w.link_us<138. && w.tip_mass>=0.
          && w.tip_mass<=w.load_mass && w.lag_us>=0. && w.dither>=0., "acquisition");
@@ -165,6 +168,11 @@ inline void check(const World& w, const Loop& c) {
          && (!(c.seek || c.retreat) || (c.command==3. && c.damper==4.
              && c.velocity_limit>=max(c.seek,c.retreat) && c.anchor>0.)),
          "approach settings");
+    require(whole(c.follow_gate,0,3) && c.follow_motion>=0. && c.follow_time>0.
+         && c.follow_compliance>0. && c.follow_compliance<=2.
+         && (!c.follow_gate || (c.follow_hz && c.plan && c.plan_pause>0.))
+         && (!(c.follow_gate==1 || c.follow_gate==3) || c.follow_motion>0.),
+         "motion gate settings");
     require(c.follow_hz>=0. && c.follow_above>=0. && c.follow_speed>0.
          && c.follow_share>=0. && c.follow_share<=1. && (!c.follow_hz || c.command==3.),
          "follower settings");

@@ -51,6 +51,10 @@ FIELD(boost_below, 0.)      // N, taper boost between this load and twice it
 FIELD(follow_hz, 0.)        // cut-off for following sustained motion
 FIELD(follow_speed, 0.002)  // m/s, clamp the contribution from motion
 FIELD(follow_above, 0.)    // N, fade in following from here to twice this load
+FIELD(follow_motion, 0.)  // m of unplanned movement for half following
+FIELD(follow_time, .025)  // s for a local travel estimate
+FIELD(follow_gate, 0.)    // 1 for loaded motion, 2 compliance, 3 residual motion
+FIELD(follow_compliance, .78) // travel ratio, width .10 above this
 FIELD(follow_share, 1.)    // fraction of sustained motion added to the reference
 
 // Optional approach and withdrawal tasks for the moving reference.
