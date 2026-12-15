@@ -373,3 +373,5 @@ Run `python3 -B -m revc.arm_capture` for [two-axis capture and current feedback]
 Run `python3 -B -m revc.sample_time` to compare [processor timing, sensing and low-voltage motion](../docs/rev-c/SAMPLE-TIME.md) on three motor types.
 
 Run `python3 -B -m revc.arm_witness` for [92 coupled position and intent tests](../docs/rev-c/ARM-WITNESS.md).
+
+Run `python3 -B -m revc.hot_path` for [312 voltage-integral and timing tests](../docs/rev-c/HOT-PATH.md). The current and voltage grid comes from the previously verified local circuit traces.

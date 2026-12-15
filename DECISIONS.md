@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C117 · engineering, December 15 UTC.** Keep adjustable phase between pulses and measurement. The [hot bridge](docs/rev-c/HOT-PATH.md) needed a shift of 35.71 ns from the timing that worked on the simple plant. All twelve forced low-voltage misses remain.
+
 **D-C116 · engineering, December 15 UTC.** An [executed load-position check](docs/rev-c/ARM-WITNESS.md) catches both near-rest reversals but misses a whole electrical turn and two shared errors. Keep mechanical angle information and independent support. Five fast shoulder trials trip with plausible displacement examples.
 
 **D-C115 · engineering, December 15 UTC.** Try six conversion groups on the elbow. This frees 550 clocks in the [matched low-current tests](docs/rev-c/SAMPLE-TIME.md). Retain two-clock phase trim for evaluation on the heavy motor. Both settings leave uncontrolled braking near 39 A with a fast motor at low voltage.

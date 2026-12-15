@@ -243,6 +243,7 @@
         "docs/rev-c/ARM-TRIP.md": "67b4b568b3b64285178eeeb48f7eff7fea8986d8b2c0571fd5e0ddde3f998038",
         "docs/rev-c/ARM-WITNESS.md": "fda0e4bcb7f7f2c6ff1cd4c7f11f2e75b8434e17c85292e220967e7dbefe1af7",
         "docs/rev-c/COUNT-DRIVE.md": "45ce9bdc6f94cde2a03efe1f57394c242546936f05a3f2b70339278cc5f42f96",
+        "docs/rev-c/HOT-PATH.md": "da7a998a3f89579d99ff8bee0ba268ce272636522651c2d2de86f53b051027d1",
         "docs/rev-c/MOTION.md": "28134fe93a85ed8cd7c2061862cf283557d83e46798cb9f042e1d333cc0f3b00",
         "docs/rev-c/PROCESSOR.md": "786ee82af49a67e43cb9d23676ceac0c82cf301e92dd37bc89498d2ebf4ddd18",
         "docs/rev-c/PULSE-CARRY.md": "c00151e2450df5683bb1e4a26abfe2c4c8411b4bd6cf414be754ed00bf4e4a17",
@@ -254,6 +255,7 @@
         "revc/evidence/arm-trip.json": "b6f45e35e58ffe71b9cd40022c04d2cd4b77820b66e89c447c4b12cf92e6f38e",
         "revc/evidence/arm-witness.json": "2b8a4d43c0bc076d6af29ec3db9333a169d4e157e64b473ccbeb62538a896663",
         "revc/evidence/count-drive.json": "4b824aa6f3440b42896bca423e130b5db138a6368544a50e5c55c46b6fc2ae9e",
+        "revc/evidence/hot-path.json": "446a1c8793c13a979d2f0b3ac0fc0786c0f021142266aec4184aa878f9db5f34",
         "revc/evidence/m4drive.json": "3d89433d9debaf60a1708a5ed679d3a58f0768aff4e142ee4df9668c16f92cd1",
         "revc/evidence/motion.json": "e8d6c31ed0aab57f93e0cdc0f78178c91915fdd1aa823ca78eb4e0aba8e881f4",
         "revc/evidence/pulse-carry.json": "5b1b428fc3a6c345c0c1c5710d0bcbeeb756b05785ca0ff28362b80ffac0817b",
@@ -277,7 +279,8 @@
         "arm-trip",
         "arm-capture",
         "sample-time",
-        "arm-witness"
+        "arm-witness",
+        "hot-path"
       ],
       "reports": [
         "MOTION",
@@ -290,7 +293,8 @@
         "ARM-TRIP",
         "ARM-CAPTURE",
         "SAMPLE-TIME",
-        "ARM-WITNESS"
+        "ARM-WITNESS",
+        "HOT-PATH"
       ],
       "state": "Counterexample"
     },
@@ -997,5 +1001,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "1580f8718710ca067d7ecd2a65633424444b05d09a013215db09532a16114108"
+  "script": "840e6d7abd20b0a332441de4bd2fcc2f6b0a9e90ef9300db535ad80a00485532"
 }

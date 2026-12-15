@@ -234,6 +234,8 @@ Both emulated readers and current calculations [ran on the coupled arm](docs/rev
 
 The [joint sensor comparison](docs/rev-c/ARM-WITNESS.md) stopped a near-rest reversal after 12.55 ms. The arm moved farther without independent support. The revised sampling times leave 489 and 485 clocks with the additional checks in the nominal motion.
 
+The [hot-switch test](docs/rev-c/HOT-PATH.md) missed 27 of 48 otherwise achievable small requests with the earlier timing. Retiming restored 48 of 48 in the model. Removing another 10 ns caused a miss in the separate delay tests.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
