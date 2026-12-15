@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Proposed C check for old outputs.** Compare actual pulse edges with the intended update. Exercise one phase, all phases, repeated patterns and voltage limiting. Account for reference jitter separately from pulse timing errors. Preserve the independent current trip. See the [monitor trials](docs/rev-c/PULSE-MONITOR.md).
+
 **Actuation freshness (C proposal).** Verify when all three phases actually adopt their pulse values. Include persistent one-period delay, isolated omissions, wrong motor constants and sensor offsets in the [gain comparison](docs/rev-c/CORRECTION.md). Test the status source separately from the controller response to a simulated flag.
 
 **Pulse resolution (C study).** Include duty quantization, phase-dependent delay, simultaneous updates and calibration in the processor comparison. Preserve the angle and timing guard results. [Counter range alone](docs/rev-c/PULSE-TIMING.md) cannot establish the electrical output.

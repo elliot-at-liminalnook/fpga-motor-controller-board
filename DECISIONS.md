@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C48 · engineering, December 15 UTC.** Use a common shift to expose missed outputs in tests. Keep a separate phase check under evaluation. A 16-update delay repeated the same shift and escaped in three [motor trials](docs/rev-c/PULSE-MONITOR.md). Moving the shift after voltage limiting corrected a false rejection mechanism.
+
 **D-C47 · engineering, December 15 UTC.** Use 0.52 as a [provisional comparison](docs/rev-c/CORRECTION.md) for the simulated heavy winding with fine pulses. The worst one-millisecond error fell from 28.5 to 13.8 mA for +50 mA in one reversal. Twelve of 29 additional challenges still exceeded their respective limits. With half the nominal inductance and every pulse one period late, a 50 mA request produced 49.3 A before the modeled trip. Retain 0.31 and independent shutdown.
 
 **D-C46 · engineering, December 15 UTC.** Keep fine pulse placement for the heavy motor. In the [50 mA reversal](docs/rev-c/PULSE-TIMING.md), 16 subdivisions of a 168 MHz clock reduced missed one-millisecond windows from 212 to seven. Four through 32 subdivisions all left the first seven misses. Use 16 as a working point pending timing, reliability and cost comparisons.

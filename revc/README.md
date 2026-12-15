@@ -225,3 +225,5 @@ After the motion check run the [receiver comparisons](../docs/rev-c/BISS.md#repr
 Run `python3 -B -m revc.subpulse` and `python3 -B -m revc.timer_room` after the readhead comparison. [Pulse timing](../docs/rev-c/PULSE-TIMING.md) distinguishes edge resolution from accuracy and active timer contents.
 
 Run the [gain and delay comparisons](../docs/rev-c/CORRECTION.md#reproduce-the-gain-and-delay-comparisons) after pulse timing. The gain grid fixes controller constants before changing the motor. The independent linear model and the switching trials have different scope.
+
+Run the [pulse monitor checks](../docs/rev-c/PULSE-MONITOR.md#reproduce-the-comparison) after the gain trials. The clipping regression exercises the old order and the corrected one.

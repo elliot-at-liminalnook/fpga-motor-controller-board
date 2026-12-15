@@ -96,6 +96,8 @@ An [incorrect rotor reading](docs/rev-c/ACCELERATION.md) produced 51.85 A at zer
 
 [Current correction](docs/rev-c/CORRECTION.md) · The compiled loop met the proposed small-command average in one heavy reversal. A fixed converter offset, angle ripple and pulse delay still caused failures. A separate linear model identified every modeled trip across 75 matched cases and nine other risks.
 
+The [pulse pattern](docs/rev-c/PULSE-MONITOR.md) detected 57 of 63 changes with no stops in 88 controls. Three 800 µs delays escaped and crossed 72 A in simulation. The corrected voltage limiter preserved the intended timing in 123,360 arithmetic checks. A jittery interval reference can still cause false stops.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
