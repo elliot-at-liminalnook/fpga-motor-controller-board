@@ -56,7 +56,7 @@ ITEMS = (
     Assessment('ELE2', 'Partial', 'Choose a source window',
         'In the revised 24-motor, nine-cell case with other heavy drives moving at 20 A, two 40 A requests reserve 138.75 A. Two 60 A requests reserve 168.5 A, beyond the 142.5 A budget.',
         'Bound source voltage under load, wiring drop and disconnect overshoot for each motor and brake combination.',
-        'RAIL-CHOICE RAIL-POWER SOURCE-WINDOW INSTALLED-SUPPORT WORK-MIX FULL-OUTPUT ROUTED-ARM', 'rail-choice rail-power cell-curves source-window installed-support work-mix full-output routed-arm'),
+        'RAIL-CHOICE RAIL-POWER SOURCE-WINDOW INSTALLED-SUPPORT WORK-MIX FULL-OUTPUT ROUTED-ARM OPERATING-AUDIT', 'rail-choice rail-power cell-curves source-window installed-support work-mix full-output routed-arm operating-audit'),
     Assessment('ELE3', 'Counterexample', 'Handle returned energy',
         'An eight-cell disconnect reached 52.30 V without a veto. In a separate nine-cell test, the motor returned 180 W with switches off at 30 rad/s.',
         'Demonstrate fuse coordination, precharge, a separate source indication and bounded energy when a sink or upstream path fails.',

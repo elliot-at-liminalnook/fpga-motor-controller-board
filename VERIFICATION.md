@@ -1,5 +1,9 @@
 # Verification and acceptance
 
+**All ten gates remain open.** Use the [C requirement matrix](docs/rev-c/COVERAGE.md) and [independent readback](docs/rev-c/FINDINGS.md) together. Run `python3 -B -m revc.check` from the project root with heavy jobs serialized. Keep the earlier A and B results frozen. Follow the [scope and dependency notes](revc/README.md).
+
+**Preserve the loaded arm and placement comparisons.** Check frame-start enable, the next stop decision, force peaks and saved pose separately. Recalculate energy, travel and price from the stored data with `python3 -B -m revc.reconcile`. Verify the [arm viewer](docs/rev-c/decision.html) with `revc.studio` and `revc.studio_probe`, then the [reader](docs/rev-c/index.html) with `revc.book` and `revc.book_probe`. Run each as a Python module. Missing browser or trace inputs leave those checks incomplete.
+
 **Check the [C review](docs/rev-c/review.html) against its inputs.** Replay the named studies first. Run `python3 -B -m revc.review --require-traces` and `python3 -B -m revc.view_probe` as described in [the trace guide](docs/rev-c/REVIEW.md). Account for every deliberately failed case. A successful replay confirms the recorded behavior, including any unsafe response.
 
 **Check all three cycles.** Reproduce the [first-pulse comparison](docs/rev-c/EDGE-COVERAGE.md), [independent repetition check](docs/rev-c/REPEAT.md) and [clock qualification tests](docs/rev-c/RELOCK.md) when changing motor timing or startup. Keep a deliberately wrong first, later and consistently repeated command. Require a fresh manual restart after loss of permission. Formal equivalence covers sampled logic under stated reset conditions. Keep clock loss, missing edges, independent veto and the complete timer-to-driver path open for hardware validation.

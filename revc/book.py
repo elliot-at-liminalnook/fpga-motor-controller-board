@@ -14,11 +14,19 @@ VIEW=HERE/'book'
 DEST=DOCS/'index.html'
 META=EVIDENCE/'book.json'
 E=html.escape
-ASSETS=('page.html','style.css','reader.js','test.js')
+ASSETS=('page.html','style.css','reader.js','test.js','parts.svg')
+PARTS={
+    'Robot computer':'computer','Shared gateway':'gateway','Motor controller':'drive',
+    'Hand':'grip','Force sensor':'sensor','Motion controller':'drive','Network link':'link',
+    'Load support':'support','Battery supervisor':'battery','Branch monitor':'monitor',
+    'Independent monitor':'monitor','Power switches':'bridge','Moving joint':'joint',
+    'Energy sink':'sink','Power branch':'branch','Mechanical brakes':'support','Loaded arm':'joint',
+    'Stop circuit':'stop','Operator':'operator'}
+
 # Each source has one home. The cross-links retain the original chapter anchors.
 CONTENTS=(
-    ('Start here','DECISION GUIDE REVIEW COVERAGE FINDINGS BOUNDARIES TRIALS CANDIDATES'),
-    ('The moving arm','ROUTED-ARM FLEX-ARM ARM-LOSS CUT-SCAN APPROACH PROGRESS CONTACT-STOP ARM-TRIAL ARM-TRIP ARM-CAPTURE ARM-WITNESS SHAFT-WORD LIMB-BUDGET BALANCE-ARM'),
+    ('Start here','DECISION SYSTEM GUIDE REVIEW COVERAGE FINDINGS BOUNDARIES TRIALS CANDIDATES'),
+    ('The moving arm','ROUTED-ARM OPERATING-AUDIT FLEX-ARM ARM-LOSS CUT-SCAN APPROACH PROGRESS CONTACT-STOP ARM-TRIAL ARM-TRIP ARM-CAPTURE ARM-WITNESS SHAFT-WORD LIMB-BUDGET BALANCE-ARM'),
     ('Cost and placement','INSTALLED-CHOICE ROBOT-BILL ROUTE-BUDGET FULL-OUTPUT ECONOMICS INSTALLED-POWER INSTALLED-SUPPORT SERVICE WORK-MIX CONTAINMENT WIRING'),
     ('Buying a controller','COMMERCIAL BUYER-INTERFACE BUYER-MOTION BUYER-RATES JUNCTION'),
     ('Protection and support','PERMISSION CURRENT TRIP-PAIR CLOCK WATCH REPEAT PULSE-CAPTURE PULSE-MONITOR PULSE-TIMING VOLTAGE-VETO FEED-STOP LOAD-PATH TRANSFER CATCH-PATH BRAKE-INTERFACE SUPPORT COAST-ROOM'),
@@ -137,6 +145,9 @@ class Audit(HTMLParser):
             self.ids.add(key)
         if tag=='a':
             self.refs.append(fields['href'])
+        if tag=='use':
+            need(fields['href'].startswith('#part-'),'Illustration reference')
+            self.refs.append(fields['href'])
         if tag=='article':
             self.chapters.append(fields['id'])
         need(tag not in ('iframe','img','form','base','embed','object') and 'src' not in fields,
@@ -158,6 +169,36 @@ def sources():
     return docs
 
 
+def system_story(pieces):
+    # Draw the same three stages that appear in each source list. Map by
+    # label so reordered scenarios cannot inherit the previous illustration.
+    intro,*entries=''.join(pieces).split('<h2 ')
+    need(len(entries)==8,'System examples')
+    controls=['<div class="switcher"><label for="scenario">What happens?</label>',
+              '<select id="scenario">']
+    pages=[]
+    seen=set()
+    for item in entries:
+        heading,rest=item.split('</h2>',1)
+        name,title=heading.split('>',1)
+        ref=name.split('"')[1]
+        need(re.fullmatch('system--[a-z0-9-]+',ref) and ref not in seen,'Scenario anchor')
+        seen.add(ref)
+        controls.append(f'<option value="{ref}">{title}</option>')
+        need(rest.count('<li>')==3 and rest.count('<ol start="1">')==1,'Three system stages')
+        def icon(group):
+            label=group[1]
+            need(label in PARTS,'Unrecognized system role '+label)
+            return ('<li><svg class="part" viewBox="0 0 100 74" aria-hidden="true">'
+                    f'<use href="#part-{PARTS[label]}"/></svg><div><strong>{label}</strong>')
+        diagram,hits=re.subn(r'<li><strong>([^<]+)</strong>',icon,rest)
+        need(hits==3,'Missing illustrated role')
+        diagram=diagram.replace('</li>','</div></li>')
+        pages.append(f'<section class="example" aria-labelledby="{ref}"><h2 {heading}</h2>{diagram}</section>')
+    controls.append('</select></div>')
+    return [intro,*controls,'<div id="scenarios" aria-live="polite">',*pages,'</div>']
+
+
 def assemble():
     docs=sources()
     nav,articles=[],[]
@@ -169,12 +210,13 @@ def assemble():
             short=key.lower()
             nav.append(f'<a href="#{short}" data-slug="{short}">'+E(title)+'</a>')
             pieces=list(blocks(source,key))
+            if key=='SYSTEM':pieces=system_story(pieces)
             articles.append(f'<article id="{short}" data-group="{E(category)}">'+
                 f'<div class="folio"><span>{E(category)}</span><a href="{key}.md">Source text</a></div>'+
                 f'<h1 tabindex="-1">{inline(title,key)}</h1>\n'+'\n'.join(pieces)+'</article>')
         nav.append('</section>')
     template=(VIEW/'page.html').read_text()
-    fields={'STYLE':(VIEW/'style.css').read_text(),'READER':(VIEW/'reader.js').read_text(),
+    fields={'PARTS':(VIEW/'parts.svg').read_text(),'STYLE':(VIEW/'style.css').read_text(),'READER':(VIEW/'reader.js').read_text(),
             'ARTICLES':'\n'.join(articles),'LIST':'\n'.join(nav),'COUNT':str(len(docs))}
     for name,v in fields.items():
         token='<!--'+name+'-->'

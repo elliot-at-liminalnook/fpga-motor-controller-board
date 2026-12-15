@@ -2,7 +2,7 @@
 
 **Think of picking up a cup.** The robot computer chooses where the hand should go. Each motor controller has to deliver the right effort and react quickly if something unexpected happens. A separate protection circuit needs to stop dangerous electrical behavior even if the computer freezes. Holding a load through power loss needs a mechanical solution.
 
-[Choose an architecture](DECISION.md) · [Watch a lift](decision.html) · [Watch the motor logic](review.html)
+[Choose an architecture](DECISION.md) · [Follow a command or fault](SYSTEM.md) · [Watch a lift](decision.html) · [Watch the motor logic](review.html)
 
 ## What lives where?
 

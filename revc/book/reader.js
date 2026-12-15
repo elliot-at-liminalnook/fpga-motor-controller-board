@@ -11,6 +11,17 @@ const reader=(()=>{
     const index=pages.map(el=>normalize(el.id+' '+el.dataset.group+' '+el.textContent));
     const narrow=matchMedia('(max-width:850px)');
     let current=-1;
+    const selector=by('scenario');
+    const scenarios=Array.from(by('scenarios').children);
+    function explain(id){
+        const visible=scenarios.find(s=>s.getAttribute('aria-labelledby')===id)||scenarios[0];
+        for(const el of scenarios)el.hidden=el!==visible;
+        selector.value=visible.getAttribute('aria-labelledby');
+    }
+    selector.addEventListener('change',()=>{
+        explain(selector.value);
+        history.replaceState(null,'','#'+selector.value);
+    });
     function open(value){
         const expanded=value && narrow.matches;
         sidebar.classList.toggle('open',expanded);
@@ -76,8 +87,9 @@ const reader=(()=>{
             by('identity').textContent='Simulation inputs and results · Chapter '+(current+1)+' of '+pages.length+
                 ' · '+page.id.toUpperCase()+' · Local study, December 2026';
         }
+        if(page.id==='system')explain(key);
         if(moveFocus)page.querySelector('h1').focus({preventScroll:true});
-        if(anchor && anchor!==page && page.contains(anchor)){
+        if(page.id!=='system' && anchor && anchor!==page && page.contains(anchor)){
             anchor.scrollIntoView({block:'start'});
         }else scrollTo(0,0);
         showCurrent();
@@ -85,6 +97,7 @@ const reader=(()=>{
     function fail(error){
         document.documentElement.classList.remove('ready');
         for(const p of pages)p.hidden=false;
+        for(const p of scenarios)p.hidden=false;
         open(false);
         by('error').hidden=false;
         by('error').textContent='Search could not start. Read the chapters below. '+error.message;

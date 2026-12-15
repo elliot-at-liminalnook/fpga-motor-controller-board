@@ -4,13 +4,15 @@
 
 This is a recommendation for the next design experiment. Revision C has no circuit board. The [earlier boards](../../board/rev-b/HANDOVER.md) and all [release gates](COVERAGE.md) remain on hold. The [plain-English guide](GUIDE.md) explains the terms.
 
-[Explore the arm and cost](decision.html) · [Explore the FPGA and circuit tests](review.html) · [Check the math](FINDINGS.md) · [See which interfaces ran](BOUNDARIES.md) · [Reproduce the evidence](../../revc/README.md)
+[Follow one command or fault](SYSTEM.md) · [Explore the arm and cost](decision.html) · [Explore the FPGA and circuit tests](review.html) · [Check the math](FINDINGS.md) · [See which interfaces ran](BOUNDARIES.md) · [Reproduce the evidence](../../revc/README.md)
 
 ## Why I would keep the electronics off the moving arm
 
 A robot can weigh less overall and still spend more energy lifting a hand. In the [matched installation](ROUTED-ARM.md), moving the cards onto the motors saved 150 g across 24 drives. It put 761 g more on this particular moving arm. The estimated electrical energy of the same lift, pause and return rose from 7.90 J to 14.38 J. The shorter 68 ms rise tripped the shoulder and left the hand 133 mm off target. A cabinet worked but used 8.95 J on the ordinary motion and added 2.31 kg to the installed drives.
 
-The example uses a 40 cm arm with four finger drives, a 97 ms rise, two driven joints and a stiff 26.1 V source. A light arm with one finger narrowed the energy difference to 2.66 versus 3.64 J. Real mass distribution, motor selection and duty can change the result. Preserve the motor-mounted option for simpler mechanisms.
+The example uses a 40 cm arm with four finger drives, a 97 ms rise, two driven joints and a stiff 26.1 V source. The [operating audit](OPERATING-AUDIT.md) varied voltage and winding inductance. The nearby placement saved 44.5–45.1% of drive energy on the ordinary lift across all six pairs. Both fixed placements used the entire position-disagreement allowance at 68 ms. Treat the fast motion as a stress case.
+
+A light arm with one finger narrowed the energy difference to 2.66 versus 3.64 J. Real mass distribution, motor selection and duty can change the result. Preserve the motor-mounted option for simpler mechanisms.
 
 ## What each part should do
 
@@ -23,7 +25,7 @@ The example uses a 40 cm arm with four finger drives, a 97 ms rise, two driven j
 | Power system | Measure current at the pack and branches, assign limits, protect wiring and absorb braking energy. | A turning motor can keep a disconnected supply live. Check both sides of the disconnect. |
 | Mechanical support | Carry a suspended load when torque disappears. Provide a path around a broken drive shaft if its loss would drop the load. | Brake travel and shock matter even when the brake can hold the final static weight. |
 
-The [network study](FLEET.md) and [failure groups](CONTAINMENT.md) describe why this division matters. The proposed motor processor is a 168 MHz microcontroller. A field-programmable gate array (FPGA) is a chip whose internal circuits can be configured for precise parallel timing. The tests support keeping compact independent timing logic in contention. They do not establish the final chip, wiring, part count or timing closure.
+The [network study](FLEET.md) and [failure groups](CONTAINMENT.md) describe why this division matters. The proposed motor processor is a 168 MHz microcontroller. The command model sends a trajectory point each millisecond. The arm model supplies two position corrections per millisecond from a simulated host. Placing those corrections close enough to both joints, and surviving the loss of either, remains an integration task. A field-programmable gate array (FPGA) is a chip whose internal circuits can be configured for precise parallel timing. The tests support keeping compact independent timing logic in contention. They do not establish the final chip, wiring, part count or timing closure.
 
 ## What the robot can ask for
 
@@ -67,7 +69,7 @@ The [n1 comparison](COMMERCIAL.md) makes sense for an intermediate joint. Its ad
 | Feedback | Use differential rotor position for commutation and a separate absolute reading after the gears. Require an independent starting reference. Use a force sensor where actual force matters. | The [starting angle test](SHAFT-WORD.md) missed a whole motor turn and left a 136 mm hand error. A third source of position information or a different mechanism may be necessary. |
 | Current control | Start with a 20 kHz field-oriented control loop and 60 kHz switching. Carry fractional timing forward and align measurements to switching. Keep the [magnetic sensor](MAGNETIC.md) alternative. | A change of just 10 nanoseconds caused an error in the [hot switch test](HOT-PATH.md). Prefer whichever acquisition path meets error and drift limits across temperature and load. |
 | Compute | Give each motor a processor. Keep separate logic for timing and protection. Reserve distinct counters for motor motion and network time. | The [timer conflict](COMBINED-PINS.md) has a proposed reassignment. If the complete processor misses deadlines with all services active, compare [paired logic](COMBINED.md) again and separate indispensable supports. |
-| Communications | Use a switched Ethernet link per group of four. Give motor traffic priority. Keep independent stop authority. | The [48-motor schedule](FLEET.md) used 492 µs for the full modeled stream. EtherCAT with independent local transfers used 776 µs. Neither demonstrates the proposed 5 µs synchronization. Measure timing and failure containment before choosing. |
+| Communications | Use a switched Ethernet link per group of four. Give motor traffic priority. Keep independent stop authority. | The [48-motor schedule](FLEET.md) used 492 µs for the full modeled stream. EtherCAT with independent local transfers used 776 µs. A [separate simulation](SYNCHRONY.md) kept the spread under 5 µs using staggered sampling. The real controller, network and clock still need one combined test. |
 | Supply and gearing | Compare nine series groups, 26.1–37.8 V at the source, with 12-to-1 heavy gearing. Meter signed current at the source and branches. | Actual low voltage, backlash, winding inductance, manual movement or high speed could favor [other gearing](GEARBOX.md) or a [different source](RAIL-CHOICE.md). Test the voltage at the drive. |
 | Thermal limits | Track heat in each drive and winding. Reduce effort after heavy use while maintaining a separate absolute shutdown. | A [repeated pulse model](REPEAT-HEAT.md) can rank cooling options. Only measured heating, cooling and sensor error can justify a recovery rule. |
 

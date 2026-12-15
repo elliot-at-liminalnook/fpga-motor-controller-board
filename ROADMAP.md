@@ -1,9 +1,9 @@
 # Roadmap by evidence gate
 
-**[Revision C](REV-C-PLAN.md) is active.** The owner stopped B early. Preserve the [review package](board/rev-b/HANDOVER.md) on engineering hold. Use the integrated simulation below to compare genuinely different architectures. No C layout or manufacturing commitment.
+**[Revision C](REV-C-PLAN.md) recommends a [single-motor drive at the limb base](docs/rev-c/DECISION.md).** The next decision depends on the stop path, support travel, measured loads and installed cost. Preserve the [B review package](board/rev-b/HANDOVER.md) on engineering hold. There is no C layout or manufacturing commitment.
 
 1. **Preserve the checkpoints.** The owner stopped the [earlier B run](REV-B-PLAN.md). Keep both held designs, their failed cases and their archives unchanged.
-2. **Compare architectures in C.** Review the [moving motors](docs/rev-c/review.html), [test boundaries](docs/rev-c/BOUNDARIES.md) and [coverage matrix](docs/rev-c/COVERAGE.md). Compare a commercial system, motor-mounted drives, regional electronics and central pairs before allocating implementation work.
+2. **Challenge the recommendation.** Start with the [interactive comparison](docs/rev-c/decision.html), [test boundaries](docs/rev-c/BOUNDARIES.md) and [coverage matrix](docs/rev-c/COVERAGE.md). Keep a commercial alternative if it can stop independently. Reconsider paired logic if one processor per motor misses its complete timing budget.
 3. **Electrical feasibility.** Require a reproducible driver and current chain, branch fault containment, credible thermal and cost budgets, clock and timing closure. If high power is blocked, proceed only with separately justified low-energy design work. Keep the H failure visible.
 4. **Separately authorized physical characterization.** Correlate component models, instrumented joint loads, production stack and timing. Validate P on a finger and H on a supported limb or wheel surrogate. Establish ratings only from evidence. Release each variant independently.
 5. **Robot validation.** Demonstrate scheduled 24 then 48 axes, shared power, correlated stops, fault containment, mixed hardware discovery, field recordings and replay. Compare the marginal cost of a third range using observed arm loads.
@@ -13,7 +13,7 @@ No milestone authorizes orders, external distribution, fabrication, programming 
 
 ## Test the actual FPGA and board as one machine
 
-**Queued by the owner, December 14, 00:32 UTC, now part of Revision C.** After the manufacturing review package and component qualification, command the actual field-programmable gate array (FPGA) implementation and observe a moving simulated motor through the final Revision B circuit. Judge the response independently against [the requirements](REQUIREMENTS.md). Separate circuit runs and a software controller do not complete this test.
+**The [C simulation platform](revc/README.md) executes the field-programmable gate array (FPGA) in a closed loop with modeled switches, sensor signals and mechanics.** The [B pin audit](docs/rev-c/BOUNDARY.md) and [motor replays](docs/rev-c/review.html) establish part of the owner's integrated test objective. The [later arm](docs/rev-c/decision.html) uses two emulated motor processors. Neither run establishes the complete physical behavior of a final circuit. The remaining tests below are acceptance criteria for a future design. Keep B frozen.
 
 ### Prove what connects before closing the loop
 

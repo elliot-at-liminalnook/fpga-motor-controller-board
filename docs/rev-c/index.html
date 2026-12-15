@@ -136,9 +136,171 @@ footer a{max-width:45%}
     tr{break-inside:avoid}
 }
 
+/* Each illustration is an enhancement to the ordered list in SYSTEM.md. */
+.library{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#system{container-type:inline-size}
+.switcher{display:none;align-items:center;flex-wrap:wrap;gap:8px 18px;padding-top:24px}
+.ready .switcher{display:flex}
+#scenario{font:inherit;font-weight:600;color:var(--accent);background:var(--side);padding:9px 16px;
+    border-radius:8px;border:1px solid var(--rule);min-width:0;max-width:100%;cursor:pointer;min-height:44px}
+#scenario:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.ready .example h2{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.example ol{list-style:none;counter-reset:step;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:clamp(18px,4cqw,48px);padding:0;line-height:1.46;margin:24px auto 26px}
+.example li{position:relative;counter-increment:step;margin:0;font-size:15px}
+.example li strong{display:block;margin:12px 0 6px;color:var(--ink);font-size:16px}
+.example li strong:before{content:counter(step) "  ";white-space:pre;color:var(--accent);font-variant-numeric:tabular-nums}
+.example li:not(:last-child):after{content:"";position:absolute;
+    height:14px;top:43px;left:calc(50% + 70px);width:calc(100% + clamp(18px,4cqw,48px) - 140px);
+    background:var(--accent);clip-path:polygon(0 44%,calc(100% - 9px) 44%,calc(100% - 9px) 7%,100% 50%,calc(100% - 9px) 93%,calc(100% - 9px) 56%,0 56%)}
+.example ol+p{border-top:1px solid var(--rule);padding-top:20px}
+.part{display:block;fill:none;stroke:var(--ink);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;
+    width:135px;height:100px;margin:auto}
+.face{fill:var(--paper)}
+.depth{fill:color-mix(in srgb,var(--ink) 9%,var(--paper))}
+.faint{stroke:color-mix(in srgb,var(--ink) 55%,var(--paper));stroke-width:1}
+.core{fill:color-mix(in srgb,var(--accent) 20%,var(--paper));stroke:var(--accent)}
+.signal{stroke:var(--accent);stroke-width:2.8}
+.accent-arm{stroke:color-mix(in srgb,var(--accent) 48%,var(--paper))}
+.pin{stroke:var(--accent);fill:var(--accent)}
+.warn{stroke:var(--warm);stroke-width:2.6}
+.button-face{stroke:var(--warm);fill:color-mix(in srgb,var(--warm) 70%,var(--paper))}
+.shine{stroke:var(--paper);stroke-width:2}
+@container (max-width:580px){
+    #scenario{width:100%}
+    .example ol{grid-template-columns:1fr;gap:29px}
+    .example li{display:grid;grid-template-columns:min(28%,105px) 1fr;gap:16px;align-items:start}
+    .example li strong{margin-top:0}
+    .part{margin-block:auto;width:100%;height:auto}
+    .example li:not(:last-child):after{width:12px;left:calc(min(14%,52.5px) - 6px);
+        height:28px;top:100%;clip-path:polygon(44% 0,56% 0,56% 74%,100% 74%,50% 100%,0 74%,44% 74%)}
+}
+@media print{
+    .ready .switcher{display:none}
+    .ready .example h2{position:static;height:auto;width:auto;clip-path:none}
+    .example{break-inside:avoid}
+}
+
 </style>
 </head>
 <body>
+<svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" aria-hidden="true" class="library">
+<defs>
+<g id="part-cpu">
+    <rect x="35" y="26" width="30" height="28" rx="3" class="core"/>
+    <path d="M40 21v5m7-5v5m7-5v5m7-5v5M40 54v5m7-5v5m7-5v5m7-5v5M30 32h5m-5 8h5m-5 8h5M65 32h5m-5 8h5m-5 8h5"/>
+    <circle cx="41" cy="32" r="1.3" class="pin"/>
+</g>
+<g id="part-shell">
+    <rect x="10" y="12" width="80" height="55" rx="6" class="depth"/>
+    <rect x="10" y="9" width="80" height="55" rx="6" class="face"/>
+    <path d="M14 16h6m-3-3v6m63-3h6m-3-3v6M14 57h6m-3-3v6m63-3h6m-3-3v6" class="faint"/>
+</g>
+<g id="part-computer">
+    <path d="M43 52l-3 10H30q-4 0-4 4h48q0-4-4-4H60l-3-10" class="depth"/>
+    <rect x="7" y="8" width="86" height="47" rx="5" class="depth"/>
+    <rect x="7" y="6" width="86" height="46" rx="5" class="face"/>
+    <path d="M16 42h68M17 41V15" class="faint"/>
+    <path d="M21 38C32 38 33 20 47 20H59C70 20 72 36 80 36" class="signal"/>
+    <g class="pin"><circle cx="21" cy="38" r="2.8"/><circle cx="47" cy="20" r="2.8"/><circle cx="59" cy="20" r="2.8"/><circle cx="80" cy="36" r="2.8"/></g>
+</g>
+<g id="part-gateway">
+    <path d="M12 27l12-12h57l9 12v24l-8 6H16l-4-6z" class="depth"/>
+    <rect x="10" y="27" width="80" height="32" rx="3" class="face"/>
+    <path d="M19 27l7-8H79l6 8M33 22h21m5 0h5" class="faint"/>
+    <path d="M17 36h12v13H17zM35 36h12v13H35zM53 36h12v13H53zM71 36h12v13H71z" class="core"/>
+    <path d="M20 54h6m12 0h6m12 0h6m12 0h6" class="signal"/>
+</g>
+<g id="part-drive">
+    <use href="#part-shell"/>
+    <use href="#part-cpu" transform="translate(-8 0)"/>
+    <path d="M33 21v-5h18v5M22 33H15v13h7M40 58h19V47h7M62 32V19h5" class="signal"/>
+    <path d="M68 17h7v10h-7zM68 31h7v10h-7zM68 45h7v10h-7z" class="depth"/>
+</g>
+<g id="part-grip">
+    <path d="M9 9h12v12h11l12-8h27v8H48l-10 9v12l11 10h22v8H44l-12-9H21v12H9z" class="depth"/>
+    <rect x="19" y="19" width="17" height="34" rx="5" class="face"/>
+    <circle cx="27" cy="36" r="4"/>
+    <rect x="55" y="22" width="30" height="29" rx="7" class="core"/>
+    <path d="M60 16h9M60 56h9" class="warn"/>
+</g>
+<g id="part-sensor">
+    <path d="M14 60h72v6H14zM19 26h62v6H19z" class="depth"/>
+    <path d="M23 32v10h50v8H23v10h55V32z" class="face"/>
+    <rect x="41" y="34" width="16" height="7" rx="1" class="core"/>
+    <path d="M41 37h-8l-8-9H9M50 4v16m-6-6 6 6 6-6" class="signal"/>
+</g>
+<g id="part-link">
+    <path d="M4 36h16M80 36h16" stroke-width="5"/>
+    <path d="M19 28h9v-4h13v24H28v-4h-9zM81 28h-9v-4H59v24h13v-4h9z" class="face"/>
+    <path d="M33 29v14m33-14v14" class="faint"/>
+    <path d="M43 13l14 44M57 13L43 57" class="warn"/>
+</g>
+<g id="part-support">
+    <path d="M12 59h76v9H12z" class="depth"/>
+    <path d="M16 58l7-18 9 18M68 58l9-18 7 18" class="face"/>
+    <circle cx="50" cy="32" r="25" class="face"/>
+    <circle cx="50" cy="32" r="18" class="depth"/>
+    <path d="M18 32h21l5-5h12l5 5h21" class="signal"/>
+    <circle cx="50" cy="32" r="6" class="core"/>
+</g>
+<g id="part-battery">
+    <rect x="18" y="11" width="13" height="8" rx="2" class="depth"/>
+    <rect x="69" y="11" width="13" height="8" rx="2" class="depth"/>
+    <rect x="10" y="17" width="80" height="45" rx="6" class="face"/>
+    <path d="M17 27h10m-5-5v10m51-5h10" class="signal"/>
+    <path d="M21 40h58v13H21z" class="depth"/>
+    <path d="M26 43h9v7h-9zM40 43h9v7h-9zM54 43h9v7h-9z" class="pin"/>
+</g>
+<g id="part-monitor">
+    <use href="#part-shell"/>
+    <path d="M23 22h54v27H23z" class="depth"/>
+    <path d="M27 42h6l4-10 6 12 5-17 6 16 4-6h6l4-6 5 4" class="signal"/>
+    <path d="M38 56h7m8 0h7" class="faint"/>
+</g>
+<g id="part-bridge">
+    <use href="#part-shell"/>
+    <path d="M24 17h52M24 57h52M29 17v40M50 17v40M71 17v40" class="faint"/>
+    <path d="M23 21h12v12H23zM44 21h12v12H44zM65 21h12v12H65zM23 41h12v12H23zM44 41h12v12H44zM65 41h12v12H65z" class="core"/>
+    <path d="M29 37h9m12 0h9m12 0h9" class="signal"/>
+</g>
+<g id="part-joint">
+    <path d="M11 64h40m-26 0 4-20m8 20-2-20" stroke-width="3"/>
+    <path d="M30 45L49 13 86 32" stroke-width="12"/>
+    <path d="M30 45L49 13 86 32" stroke-width="8" class="accent-arm"/>
+    <circle cx="30" cy="45" r="10" class="face"/><circle cx="30" cy="45" r="4" class="core"/>
+    <circle cx="49" cy="13" r="8" class="face"/><circle cx="49" cy="13" r="3" class="core"/>
+    <path d="M86 32l-4 10" class="signal"/>
+    <rect x="72" y="41" width="20" height="17" rx="3" class="depth"/>
+</g>
+<g id="part-sink">
+    <path d="M10 21h80v31H10z" class="face"/>
+    <path d="M15 29v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15m7-15v15" class="faint"/>
+    <path d="M19 52v9H7M81 52v9h11M32 16c-6-5 5-6 0-12m18 12c-6-5 5-6 0-12m18 12c-6-5 5-6 0-12" class="warn"/>
+</g>
+<g id="part-branch">
+    <path d="M10 36h20M70 36h20" stroke-width="4"/>
+    <rect x="10" y="10" width="80" height="52" rx="5" class="face"/>
+    <circle cx="26" cy="39" r="6" class="core"/>
+    <circle cx="74" cy="39" r="6" class="core"/>
+    <path d="M10 39h10m60 0h10" class="signal"/>
+    <path d="M31 36l34-16" stroke-width="4" class="warn"/>
+</g>
+<g id="part-stop">
+    <path d="M22 43h56v23H22z" class="depth"/>
+    <ellipse cx="50" cy="43" rx="28" ry="7" class="face"/>
+    <path d="M40 28h20v13q-10 6-20 0z" class="depth"/>
+    <rect x="24" y="10" width="52" height="21" rx="6" class="button-face"/>
+    <path d="M32 16h32" class="shine"/>
+</g>
+<g id="part-operator">
+    <circle cx="50" cy="21" r="14" class="face"/>
+    <path d="M40 36v7q-22 3-22 20h64q-1-18-22-20v-7" class="face"/>
+    <path d="M40 43l10 9 10-9" class="signal"/>
+</g>
+</defs>
+</svg>
+
 <a class="skip" href="#content">Skip to chapter</a>
 <header>
     <div class="brand">
@@ -161,13 +323,14 @@ footer a{max-width:45%}
 <div id="spread">
     <aside id="left" aria-label="Study chapters">
         <div class="tools">
-            <label for="search">Search 161 chapters</label>
+            <label for="search">Search 163 chapters</label>
             <div class="input"><input id="search" type="search" placeholder="Find a term or result" autocapitalize="none" autocomplete="off" spellcheck="false"><kbd>/</kbd></div>
             <div id="matches" aria-live="polite"></div>
         </div>
         <nav aria-label="Chapter list" id="catalog">
             <section><h2>Start here</h2>
 <a href="#decision" data-slug="decision">Put one controller per motor near the base of the limb</a>
+<a href="#system" data-slug="system">How the robot moves and what can stop it</a>
 <a href="#guide" data-slug="guide">How a robot decides when to move and when to stop</a>
 <a href="#review" data-slug="review">Watch the controller stop while the joint keeps moving</a>
 <a href="#coverage" data-slug="coverage">Ten release gates remain open</a>
@@ -178,6 +341,7 @@ footer a{max-width:45%}
 </section>
 <section><h2>The moving arm</h2>
 <a href="#routed-arm" data-slug="routed-arm">Put the drive cards at the base of this arm</a>
+<a href="#operating-audit" data-slug="operating-audit">The placement result holds across six electrical conditions</a>
 <a href="#flex-arm" data-slug="flex-arm">Real gear twist can look like a position fault</a>
 <a href="#arm-loss" data-slug="arm-loss">Both brakes can engage and the hand can still move several centimetres</a>
 <a href="#cut-scan" data-slug="cut-scan">The worst power cut hits while the arm is lowering</a>
@@ -361,10 +525,11 @@ footer a{max-width:45%}
         <article id="decision" data-group="Start here"><div class="folio"><span>Start here</span><a href="DECISION.md">Source text</a></div><h1 tabindex="-1">Put one controller per motor near the base of the limb</h1>
 <p><strong>Develop the nearby, replaceable drive first. Keep a purchased drive as the cost benchmark and paired programmable logic as the timing alternative.</strong> Put four drives by a gateway that schedules commands, with a processor for each motor. Give each drive a way to stop switching independently. Give each weight-bearing joint a mechanical way to support its load if the drive or its shaft fails.</p>
 <p>This is a recommendation for the next design experiment. Revision C has no circuit board. The <a href="../../board/rev-b/HANDOVER.md">earlier boards</a> and all <a href="#coverage">release gates</a> remain on hold. The <a href="#guide">plain-English guide</a> explains the terms.</p>
-<p><a href="decision.html">Explore the arm and cost</a> · <a href="review.html">Explore the FPGA and circuit tests</a> · <a href="#findings">Check the math</a> · <a href="#boundaries">See which interfaces ran</a> · <a href="../../revc/README.md">Reproduce the evidence</a></p>
+<p><a href="#system">Follow one command or fault</a> · <a href="decision.html">Explore the arm and cost</a> · <a href="review.html">Explore the FPGA and circuit tests</a> · <a href="#findings">Check the math</a> · <a href="#boundaries">See which interfaces ran</a> · <a href="../../revc/README.md">Reproduce the evidence</a></p>
 <h2 id="decision--why-i-would-keep-the-electronics-off-the-moving-arm">Why I would keep the electronics off the moving arm</h2>
 <p>A robot can weigh less overall and still spend more energy lifting a hand. In the <a href="#routed-arm">matched installation</a>, moving the cards onto the motors saved 150 g across 24 drives. It put 761 g more on this particular moving arm. The estimated electrical energy of the same lift, pause and return rose from 7.90 J to 14.38 J. The shorter 68 ms rise tripped the shoulder and left the hand 133 mm off target. A cabinet worked but used 8.95 J on the ordinary motion and added 2.31 kg to the installed drives.</p>
-<p>The example uses a 40 cm arm with four finger drives, a 97 ms rise, two driven joints and a stiff 26.1 V source. A light arm with one finger narrowed the energy difference to 2.66 versus 3.64 J. Real mass distribution, motor selection and duty can change the result. Preserve the motor-mounted option for simpler mechanisms.</p>
+<p>The example uses a 40 cm arm with four finger drives, a 97 ms rise, two driven joints and a stiff 26.1 V source. The <a href="#operating-audit">operating audit</a> varied voltage and winding inductance. The nearby placement saved 44.5–45.1% of drive energy on the ordinary lift across all six pairs. Both fixed placements used the entire position-disagreement allowance at 68 ms. Treat the fast motion as a stress case.</p>
+<p>A light arm with one finger narrowed the energy difference to 2.66 versus 3.64 J. Real mass distribution, motor selection and duty can change the result. Preserve the motor-mounted option for simpler mechanisms.</p>
 <h2 id="decision--what-each-part-should-do">What each part should do</h2>
 <div class="table" tabindex="0"><table><thead><tr><th scope="col">Part</th><th scope="col">Job</th><th scope="col">Consequence if it fails</th></tr></thead><tbody>
 <tr><th scope="row">Robot computer</th><td>Plan the motion, balance and interaction of the whole robot. Send short, timed commands.</td><td>Replace stale intent with a joint-specific response. A support joint needs a controlled transfer to independent support.</td></tr>
@@ -374,7 +539,7 @@ footer a{max-width:45%}
 <tr><th scope="row">Power system</th><td>Measure current at the pack and branches, assign limits, protect wiring and absorb braking energy.</td><td>A turning motor can keep a disconnected supply live. Check both sides of the disconnect.</td></tr>
 <tr><th scope="row">Mechanical support</th><td>Carry a suspended load when torque disappears. Provide a path around a broken drive shaft if its loss would drop the load.</td><td>Brake travel and shock matter even when the brake can hold the final static weight.</td></tr>
 </tbody></table></div>
-<p>The <a href="#fleet">network study</a> and <a href="#containment">failure groups</a> describe why this division matters. The proposed motor processor is a 168 MHz microcontroller. A field-programmable gate array (FPGA) is a chip whose internal circuits can be configured for precise parallel timing. The tests support keeping compact independent timing logic in contention. They do not establish the final chip, wiring, part count or timing closure.</p>
+<p>The <a href="#fleet">network study</a> and <a href="#containment">failure groups</a> describe why this division matters. The proposed motor processor is a 168 MHz microcontroller. The command model sends a trajectory point each millisecond. The arm model supplies two position corrections per millisecond from a simulated host. Placing those corrections close enough to both joints, and surviving the loss of either, remains an integration task. A field-programmable gate array (FPGA) is a chip whose internal circuits can be configured for precise parallel timing. The tests support keeping compact independent timing logic in contention. They do not establish the final chip, wiring, part count or timing closure.</p>
 <h2 id="decision--what-the-robot-can-ask-for">What the robot can ask for</h2>
 <p>Keep the <a href="../../REQUIREMENTS.md">owner&#x27;s current goals</a> of 30 A continuous and 60 A peak on the heavy drive. The simulations use phase amplitude. Motor current, battery current and joint torque are different quantities. The 12-to-1 gearbox can produce the example effort with 40 A where an 8-to-1 gearbox needs 60 A, subject to actual losses and speed. Neither gearing proves the 60 A hardware goal.</p>
 <ul>
@@ -405,7 +570,7 @@ footer a{max-width:45%}
 <tr><th scope="row">Feedback</th><td>Use differential rotor position for commutation and a separate absolute reading after the gears. Require an independent starting reference. Use a force sensor where actual force matters.</td><td>The <a href="#shaft-word">starting angle test</a> missed a whole motor turn and left a 136 mm hand error. A third source of position information or a different mechanism may be necessary.</td></tr>
 <tr><th scope="row">Current control</th><td>Start with a 20 kHz field-oriented control loop and 60 kHz switching. Carry fractional timing forward and align measurements to switching. Keep the <a href="#magnetic">magnetic sensor</a> alternative.</td><td>A change of just 10 nanoseconds caused an error in the <a href="#hot-path">hot switch test</a>. Prefer whichever acquisition path meets error and drift limits across temperature and load.</td></tr>
 <tr><th scope="row">Compute</th><td>Give each motor a processor. Keep separate logic for timing and protection. Reserve distinct counters for motor motion and network time.</td><td>The <a href="#combined-pins">timer conflict</a> has a proposed reassignment. If the complete processor misses deadlines with all services active, compare <a href="#combined">paired logic</a> again and separate indispensable supports.</td></tr>
-<tr><th scope="row">Communications</th><td>Use a switched Ethernet link per group of four. Give motor traffic priority. Keep independent stop authority.</td><td>The <a href="#fleet">48-motor schedule</a> used 492 µs for the full modeled stream. EtherCAT with independent local transfers used 776 µs. Neither demonstrates the proposed 5 µs synchronization. Measure timing and failure containment before choosing.</td></tr>
+<tr><th scope="row">Communications</th><td>Use a switched Ethernet link per group of four. Give motor traffic priority. Keep independent stop authority.</td><td>The <a href="#fleet">48-motor schedule</a> used 492 µs for the full modeled stream. EtherCAT with independent local transfers used 776 µs. A <a href="#synchrony">separate simulation</a> kept the spread under 5 µs using staggered sampling. The real controller, network and clock still need one combined test.</td></tr>
 <tr><th scope="row">Supply and gearing</th><td>Compare nine series groups, 26.1–37.8 V at the source, with 12-to-1 heavy gearing. Meter signed current at the source and branches.</td><td>Actual low voltage, backlash, winding inductance, manual movement or high speed could favor <a href="#gearbox">other gearing</a> or a <a href="#rail-choice">different source</a>. Test the voltage at the drive.</td></tr>
 <tr><th scope="row">Thermal limits</th><td>Track heat in each drive and winding. Reduce effort after heavy use while maintaining a separate absolute shutdown.</td><td>A <a href="#repeat-heat">repeated pulse model</a> can rank cooling options. Only measured heating, cooling and sensor error can justify a recovery rule.</td></tr>
 </tbody></table></div>
@@ -425,9 +590,32 @@ footer a{max-width:45%}
 <li><strong>Match the actual robot and production volume.</strong> Supply the duty cycle, inertia, contact task, cable routes, cooling surface, independent support and expected quantity. Price the missing interfaces and support. Compare the commercial and custom finalists on the same jobs again.</li>
 </ol>
 <p>Under a separate future hardware authorization, the highest-value measurements would be winding inductance under load, switch and detector timing, true fault current and voltage, brake travel and shock, thermal response and calibrated output torque. No physical measurements were made in this study.</p></article>
+<article id="system" data-group="Start here"><div class="folio"><span>Start here</span><a href="SYSTEM.md">Source text</a></div><h1 tabindex="-1">How the robot moves and what can stop it</h1>
+<p><strong>The robot plans a move. Each motor controller delivers its part. Separate electrical and mechanical protections must still work if control fails.</strong> Follow a signal through the proposed architecture. Each example draws on a specific experiment. No single run tested the entire system.</p>
+<div class="switcher"><label for="scenario">What happens?</label>
+<select id="scenario">
+<option value="system--lift-the-arm">Lift the arm</option>
+<option value="system--touch-an-object">Touch an object</option>
+<option value="system--lose-communication">Lose communication</option>
+<option value="system--demand-more-power">Demand more power</option>
+<option value="system--freeze-a-controller">Freeze a controller</option>
+<option value="system--turn-a-disabled-motor">Turn a disabled motor</option>
+<option value="system--lose-power-under-load">Lose power under load</option>
+<option value="system--restart-after-a-fault">Restart after a fault</option>
+</select></div>
+<div id="scenarios" aria-live="polite">
+<section class="example" aria-labelledby="system--lift-the-arm"><h2 id="system--lift-the-arm">Lift the arm</h2><ol start="1"><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-computer"/></svg><div><strong>Robot computer</strong> Sends a short piece of the intended motion with the time it should happen. A motor needs the next point in advance to move smoothly.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-gateway"/></svg><div><strong>Shared gateway</strong> Schedules traffic for up to four independent motor processors. The motors keep separate command histories and expiration times.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-drive"/></svg><div><strong>Motor controller</strong> Reads the rotor and the joint. Adjusts three winding currents to produce turning effort. Sends the new state back to the motion controller.</div></li></ol><p><strong>The local loop must finish on time.</strong> The <a href="#fleet">network model</a> sends a new point every millisecond. The <a href="#flex-arm">arm simulation</a> calculates position corrections every half millisecond and motor current every 50 microseconds. The proposed product needs to execute the fast corrections locally. The arm experiment supplied the two-joint correction from a simulated host. Running both schedules together with the actual electronics remains open.</p><p><a href="decision.html">Watch the lift</a> · <a href="#synchrony">Check clock alignment</a></p></section>
+<section class="example" aria-labelledby="system--touch-an-object"><h2 id="system--touch-an-object">Touch an object</h2><ol start="1"><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-grip"/></svg><div><strong>Hand</strong> Meets a surface sooner than planned. Motor current alone cannot tell how hard the hand is pressing.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-sensor"/></svg><div><strong>Force sensor</strong> Reports force at the hand. The trial reads it twice per millisecond. A reading that stays at zero can hide a sustained push.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-drive"/></svg><div><strong>Motion controller</strong> Requests a small retreat. A separate calculation checks joint movement for signs that the hand is stuck.</div></li></ol><p><strong>Approach speed matters.</strong> In the <a href="#approach">slow approach</a>, a force reading triggered withdrawal at a 24 mm wall. The peak was 8.95 N. When the force signal failed, the <a href="#progress">joint-motion check</a> reduced a 70.79 N peak to 21.26 N. It also stopped some unobstructed moves. These simulations set no human contact limit.</p><p><a href="decision.html">Compare the contact recordings</a> · <a href="#force">Review force estimation</a></p></section>
+<section class="example" aria-labelledby="system--lose-communication"><h2 id="system--lose-communication">Lose communication</h2><ol start="1"><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-link"/></svg><div><strong>Network link</strong> Stops delivering new targets to one drive. A status packet or a power allowance gives it no new motion command.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-drive"/></svg><div><strong>Motor controller</strong> Checks how old its command is. Starts the configured response when the last usable target expires.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-support"/></svg><div><strong>Load support</strong> Must take the weight of a suspended joint. A free wheel may need a different response. An electrical stop takes precedence.</div></li></ol><p><strong>A shared failure needs its own plan.</strong> In the <a href="#commands">queue test</a> the first motor’s target expired at 11 ms. The second motor kept its own commands through 24.5 ms. Losing a gateway can interrupt the whole group. Keep mutually essential supports on different paths. This test checked the queue, with no load transfer.</p><p><a href="#containment">Inspect shared failures</a> · <a href="../../REQUIREMENTS.md#trace-register">Read the requirements</a></p></section>
+<section class="example" aria-labelledby="system--demand-more-power"><h2 id="system--demand-more-power">Demand more power</h2><ol start="1"><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-battery"/></svg><div><strong>Battery supervisor</strong> Measures current into and out of the battery. Assigns a budget to each power path.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-monitor"/></svg><div><strong>Branch monitor</strong> Checks its own draw. Returning energy from another motor can make the battery total look fine during a branch overload.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-drive"/></svg><div><strong>Motor controller</strong> Reduces its request when the approved power or temperature margin falls. Independent hardware must interrupt an electrical fault.</div></li></ol><p><strong>The total can hide an overload.</strong> In the <a href="#installed-choice">48-motor example</a>, two heavy requests needed a combined 282 A. Sharing them evenly used 141 A on each supply. Putting both on one side raised that side to 168.5 A against its own 142.5 A budget. The calculated load exceeded the budget even without reservation margins.</p><p><a href="#full-output">Check simultaneous effort</a> · <a href="#meter">Follow the energy meter</a></p></section>
+<section class="example" aria-labelledby="system--freeze-a-controller"><h2 id="system--freeze-a-controller">Freeze a controller</h2><ol start="1"><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-drive"/></svg><div><strong>Motor controller</strong> Can keep sending the same switch command while another part still reports a healthy clock.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-monitor"/></svg><div><strong>Independent monitor</strong> Checks timing, actual pulses and electrical current. Any missing permission must prevent another switch command.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-bridge"/></svg><div><strong>Power switches</strong> Can stop actively driving the windings. A shorted transistor may still conduct, so the branch needs independent interruption.</div></li></ol><p><strong>Different checks catch different faults.</strong> One <a href="#repeat">pulse comparison</a> caught all 1,242 single-cycle changes but missed all 207 changes repeated identically across three cycles. An independent check against the requested pulse addresses a different error. A damaged power switch is beyond both digital checks.</p><p><a href="review.html">See the clock failure</a> · <a href="#arm-trip">Check the cutoff delay</a></p></section>
+<section class="example" aria-labelledby="system--turn-a-disabled-motor"><h2 id="system--turn-a-disabled-motor">Turn a disabled motor</h2><ol start="1"><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-joint"/></svg><div><strong>Moving joint</strong> Drives the motor from outside. The motor acts as a generator.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-bridge"/></svg><div><strong>Power switches</strong> Can pass current through passive paths even with every command off.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-sink"/></svg><div><strong>Energy sink</strong> Must accept returning current locally or through the shared power system. A full or disconnected battery may be unable to take it.</div></li></ol><p><strong>Removing permission does not remove stored energy.</strong> At 30 radians per second at the joint, the <a href="#speed-limit">forced-motion model</a> returned about 180 W after shutdown. That test imposed the speed and provided somewhere for the electricity to go. It left real battery and cable behavior open.</p><p><a href="#rejection">Trace the supply cut</a> · <a href="#feed-stop">Check the disconnect stress</a></p></section>
+<section class="example" aria-labelledby="system--lose-power-under-load"><h2 id="system--lose-power-under-load">Lose power under load</h2><ol start="1"><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-branch"/></svg><div><strong>Power branch</strong> Loses drive permission or supply. The controller can no longer promise holding torque.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-support"/></svg><div><strong>Mechanical brakes</strong> Take time to engage. Elasticity and gear play allow motion even once a shaft stops.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-joint"/></svg><div><strong>Loaded arm</strong> Needs support that still reaches the joint if the main shaft breaks. A second brake on that same failed shaft could be useless.</div></li></ol><p><strong>Stopping the shaft can still leave centimetres of motion.</strong> The <a href="#cut-scan">cut timing study</a> found up to 33.53 mm of hand movement with the original brakes. One broken-shaft model also failed a numerical sensitivity check. No experiment established a safe drop distance.</p><p><a href="#arm-loss">Compare the brake paths</a> · <a href="#load-path">Check the support mechanism</a></p></section>
+<section class="example" aria-labelledby="system--restart-after-a-fault"><h2 id="system--restart-after-a-fault">Restart after a fault</h2><ol start="1"><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-stop"/></svg><div><strong>Stop circuit</strong> Keeps permission withdrawn through a reset. Checks that the stop mechanism works before allowing restart.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-operator"/></svg><div><strong>Operator</strong> Resolves the cause and deliberately requests a new start. A held button or a returning network signal must not restart a motor.</div></li><li><svg class="part" viewBox="0 0 100 74" aria-hidden="true"><use href="#part-drive"/></svg><div><strong>Motor controller</strong> Needs a valid starting position, healthy feedback, available power and a fresh command. Confirm load support before transferring weight.</div></li></ol><p><strong>A valid-looking angle can still be wrong.</strong> A <a href="#shaft-word">simulated starting error</a> of one motor turn let the hand miss its target by 136 mm. The <a href="#permission">startup tests</a> check specific electrical conditions. They cannot establish that a mechanical load is secure.</p><p><a href="#integration">Inspect startup coverage</a> · <a href="#coverage">Review the held gates</a></p></section>
+</div></article>
 <article id="guide" data-group="Start here"><div class="folio"><span>Start here</span><a href="GUIDE.md">Source text</a></div><h1 tabindex="-1">How a robot decides when to move and when to stop</h1>
 <p><strong>Think of picking up a cup.</strong> The robot computer chooses where the hand should go. Each motor controller has to deliver the right effort and react quickly if something unexpected happens. A separate protection circuit needs to stop dangerous electrical behavior even if the computer freezes. Holding a load through power loss needs a mechanical solution.</p>
-<p><a href="#decision">Choose an architecture</a> · <a href="decision.html">Watch a lift</a> · <a href="review.html">Watch the motor logic</a></p>
+<p><a href="#decision">Choose an architecture</a> · <a href="#system">Follow a command or fault</a> · <a href="decision.html">Watch a lift</a> · <a href="review.html">Watch the motor logic</a></p>
 <h2 id="guide--what-lives-where">What lives where?</h2>
 <div class="table" tabindex="0"><table><thead><tr><th scope="col">Term</th><th scope="col">Meaning on the robot</th></tr></thead><tbody>
 <tr><th scope="row">Axis</th><td>One independently driven movement, such as bending the elbow. The tests use one motor for each axis.</td></tr>
@@ -513,7 +701,7 @@ footer a{max-width:45%}
 <tr><th scope="row"><strong>SAF3 · Hold without power</strong><br>Owner · V4<br><a href="#transfer">Transfer</a> · <a href="#support">Support</a> · <a href="#containment">Containment</a> · <a href="#load-path">Load path</a> · <a href="#coast-room">Coast room</a> · <a href="#brake-interface">Brake interface</a> · <a href="#catch-path">Catch path</a> · <a href="#balance-arm">Balance arm</a> · <a href="#arm-loss">Arm loss</a> · <a href="#cut-scan">Cut scan</a></th><td><strong>Counterexample</strong><br>On a 40 cm arm, intact brakes allowed 33.53 mm of hand movement in the timing scan. A faster backup reduced it to 28.64 mm. One separated-shaft case failed the 1 mm numerical check.</td><td>Require load-side support and verify its load path after a break. Establish travel, force and holding duration through rest.</td></tr>
 <tr><th scope="row"><strong>SAF4 · Lose one command</strong><br>Owner · V1, V4, V7<br><a href="#commands">Commands</a> · <a href="#hold-position">Hold position</a> · <a href="#reservations">Reservations</a></th><td><strong>Partial</strong><br>With the first missed renewal at 90 ms, A expired at 94.5 ms. B still received updates.</td><td>Prove the selected coast, stop or support policy per task under simultaneous feedback and supply failures.</td></tr>
 <tr><th scope="row"><strong>ELE1 · Sustain 30 A and reach 60 A</strong><br>Owner · V3<br><a href="#processor">Processor</a> · <a href="#buyer-rates">Buyer rates</a> · <a href="#installed-power">Installed power</a> · <a href="#contact-heat">Contact heat</a> · <a href="#repeat-heat">Repeat heat</a> · <a href="#buyer-motion">Buyer motion</a> · <a href="#full-output">Full output</a></th><td><strong>Counterexample</strong><br>The heavy processor trial averaged 60.078 A at speed and peaked at 61.77 A in one winding. A warm x1 model reduced a stationary 60 A request.</td><td>Declare burst length and repetition. Test both axes at thermal equilibrium, hot restart and loss of cooling. Preserve the 60 A target when comparing a 40 A gear option.</td></tr>
-<tr><th scope="row"><strong>ELE2 · Choose a source window</strong><br>Objective · V2, V3<br><a href="#rail-choice">Rail choice</a> · <a href="#rail-power">Rail power</a> · <a href="#source-window">Source window</a> · <a href="#installed-support">Installed support</a> · <a href="#work-mix">Work mix</a> · <a href="#full-output">Full output</a> · <a href="#routed-arm">Routed arm</a></th><td><strong>Partial</strong><br>In the revised 24-motor, nine-cell case with other heavy drives moving at 20 A, two 40 A requests reserve 138.75 A. Two 60 A requests reserve 168.5 A, beyond the 142.5 A budget.</td><td>Bound source voltage under load, wiring drop and disconnect overshoot for each motor and brake combination.</td></tr>
+<tr><th scope="row"><strong>ELE2 · Choose a source window</strong><br>Objective · V2, V3<br><a href="#rail-choice">Rail choice</a> · <a href="#rail-power">Rail power</a> · <a href="#source-window">Source window</a> · <a href="#installed-support">Installed support</a> · <a href="#work-mix">Work mix</a> · <a href="#full-output">Full output</a> · <a href="#routed-arm">Routed arm</a> · <a href="#operating-audit">Operating audit</a></th><td><strong>Partial</strong><br>In the revised 24-motor, nine-cell case with other heavy drives moving at 20 A, two 40 A requests reserve 138.75 A. Two 60 A requests reserve 168.5 A, beyond the 142.5 A budget.</td><td>Bound source voltage under load, wiring drop and disconnect overshoot for each motor and brake combination.</td></tr>
 <tr><th scope="row"><strong>ELE3 · Handle returned energy</strong><br>Owner · V2, V4<br><a href="#rejection">Rejection</a> · <a href="#island">Island</a> · <a href="#distribution">Distribution</a> · <a href="#cutoff-room">Cutoff room</a> · <a href="#voltage-veto">Voltage veto</a> · <a href="#feed-stop">Feed stop</a> · <a href="#speed-limit">Speed limit</a></th><td><strong>Counterexample</strong><br>An eight-cell disconnect reached 52.30 V without a veto. In a separate nine-cell test, the motor returned 180 W with switches off at 30 rad/s.</td><td>Demonstrate fuse coordination, precharge, a separate source indication and bounded energy when a sink or upstream path fails.</td></tr>
 <tr><th scope="row"><strong>ELE4 · Measure power and allocate it</strong><br>Derived · V4<br><a href="#meter">Meter</a> · <a href="#reservations">Reservations</a> · <a href="#allocation">Allocation</a> · <a href="#installed-choice">Installed choice</a></th><td><strong>Counterexample</strong><br>The grant protocol retains old capacity until release is confirmed. Two sets of 24 drives can reserve the same total of 282 A while overloading one supply by 26 A.</td><td>Verify signed battery and branch measurements including delay, saturation and lost returns. Test real enforcement of each grant.</td></tr>
 </tbody></table></div>
@@ -698,6 +886,26 @@ footer a{max-width:45%}
 </tbody></table></div>
 <p>The simultaneous maxima exceed the proposed supply capacity. This stress case tests loss of coordination. The final column caps each path at the lesser of its downstream demand and 142.5 A. It assumes nonnegative, enforced branch draws without credit for energy returned elsewhere. A net battery current limit by itself cannot enforce every downstream bound during braking. Keep the independent power and thermal holds. The wire screen omits connector heating, bends, fault interruption and localized installation effects.</p>
 <p>Run <code>python3 -B -m revc.routed_arm</code>. The <a href="../../revc/evidence/routed-arm.json">manifest</a> covers 42 arm runs, 885,600 emulated functions and 32 connection cases. Independently walking each path to the source recovers the nominal wire demands and drops within 10⁻⁹ A and V. Halving the motion step changed ordinary peak error by less than 0.007 mm and net energy by less than 0.024 J. <a href="../../revc/evidence/routed-arm-traces.csv">Selected traces</a> include contact, lowering and the fast failure.</p></article>
+<article id="operating-audit" data-group="The moving arm"><div class="folio"><span>The moving arm</span><a href="OPERATING-AUDIT.md">Source text</a></div><h1 tabindex="-1">The placement result holds across six electrical conditions</h1>
+<p><strong>Keep the controllers near the shoulder on the four-finger arm. Treat the fast move as a stress test.</strong> In every comparison the nearby drives used 44.5–45.1% less energy than motor-mounted drives for the 97 ms lift and return. Every 68 ms lift with controllers on the motors stopped the shoulder. The other placements completed that faster move with no remaining allowance for extra shaft disagreement.</p>
+<h2 id="operating-audit--compare-the-same-motion-at-the-drive-terminals">Compare the same motion at the drive terminals</h2>
+<p>The <a href="../../revc/operating_audit.py">replay</a> uses the existing <a href="#routed-arm">24-drive wiring and mechanical inventory</a>. It repeats the ordinary and fast lifts across three voltages and two fixed values of shoulder winding inductance. Each electrical condition uses the same arm, load and control code at all three placements.</p>
+<div class="table" tabindex="0"><table><thead><tr><th scope="col">Drive supply</th><th scope="col">Shoulder inductance</th><th scope="col">Nearby</th><th scope="col">Cabinet</th><th scope="col">On motors</th><th scope="col">Saving near shoulder</th></tr></thead><tbody>
+<tr><th scope="row">24.795 V</th><td>8.8 µH</td><td>7.90 J</td><td>8.90 J</td><td>14.33 J</td><td>44.87%</td></tr>
+<tr><th scope="row">24.795 V</th><td>16 µH</td><td>7.92 J</td><td>8.92 J</td><td>14.35 J</td><td>44.80%</td></tr>
+<tr><th scope="row">26.1 V</th><td>8.8 µH</td><td>7.91 J</td><td>8.90 J</td><td>14.41 J</td><td>45.11%</td></tr>
+<tr><th scope="row">26.1 V</th><td>16 µH</td><td>7.90 J</td><td>8.95 J</td><td>14.38 J</td><td>45.03%</td></tr>
+<tr><th scope="row">37.8 V</th><td>8.8 µH</td><td>8.02 J</td><td>9.02 J</td><td>14.53 J</td><td>44.82%</td></tr>
+<tr><th scope="row">37.8 V</th><td>16 µH</td><td>8.02 J</td><td>9.04 J</td><td>14.45 J</td><td>44.51%</td></tr>
+</tbody></table></div>
+<p>Energy covers both motors and their electrical drive paths over 279 ms including holding and returning. The nearby arm’s maximum position error was 1.326–1.347 mm. The motor-mounted arm had slightly smaller error at 1.289–1.315 mm. These are example trajectories. A different payload or a different number of finger drives changes the comparison.</p>
+<p>The lowest voltage represents a 5% drop from 26.1 V. The highest is an example fully charged source. Inductance controls how quickly winding current can change. The smaller value tests a 45% reduction from 16 µH. The supply is stiff and can absorb returning energy. The test does not model a real battery, a rail transient, continuously varying magnetic saturation or the separate <a href="#hot-path">hot switch timing</a>.</p>
+<h2 id="operating-audit--the-faster-lift-leaves-no-position-margin">The faster lift leaves no position margin</h2>
+<p>At the base and in the cabinet, the peak discrepancy reached exactly the 2,548-count allowance on every ordinary-step fast move. With electronics at the motors, the shoulder requested shutdown during the update ending at 26.60 ms in all six. The final hand error was 133.36–133.68 mm. Comparing the energy of unfinished moves would reward a drive for stopping. The <a href="../../revc/evidence/operating-audit-groups.csv">group results</a> leave those savings blank.</p>
+<p>The faster runs used a 60 A current request ceiling. The largest shoulder winding peak was 61.46 A across the three locations. Substituting the <a href="#arm-trip">earliest modeled current cutoff</a> for the latest one changed no completion outcome. Neither threshold proves protection at 60 A. At 24.795 V and 16 µH the interrupted motor-mounted move returned as much as 20.00 A averaged over one 50 µs frame. That is the combined drive current. The model assumes the supply can accept it.</p>
+<h2 id="operating-audit--the-audit-retains-all-66-runs">The audit retains all 66 runs</h2>
+<p>Run <code>python3 -B -m revc.operating_audit</code> and <code>python3 -B -m unittest revc.test.test_operating_audit</code>. The <a href="../../revc/evidence/operating-audit.json">manifest</a> records 1,278,240 emulated processor calls in 36 comparisons, 18 early trigger checks and 12 smaller-step replays. The first export attempt lacked the force column required by the shared program. The corrected runs populate it and a regression checks the interface.</p>
+<p>The <a href="../../revc/evidence/operating-audit-results.csv">individual runs</a> recompute arm reach by rotating both links and integrate signed supply current on every frame. The limits for consistency are 0.0001 mm and 0.00001 J. At the nearby placement, halving the integration step changed peak error by at most 0.023 mm and energy by at most 0.041 J. The prior comparison thresholds are 0.10 mm and 0.15 J, with unchanged stop times. This checks numerical sensitivity in the arm model. It leaves force accuracy, actual gear stiffness and heating open.</p></article>
 <article id="flex-arm" data-group="The moving arm"><div class="folio"><span>The moving arm</span><a href="FLEX-ARM.md">Source text</a></div><h1 tabindex="-1">Real gear twist can look like a position fault</h1>
 <p><strong>Use the joint sensor for position and start with its speed estimate. Keep the motor reading as an independent check.</strong> The flexible shoulder and elbow completed the 97 ms move using 8.42 J. Substituting motor speed for joint speed cost 1.03 J and increased peak hand error. With extra gear play the original speed estimate tripped the shoulder and the motor estimate completed the move. The best choice depends on the mechanical assembly.</p>
 <h2 id="flex-arm--the-plant-now-separates-six-moving-parts">The plant now separates six moving parts</h2>
@@ -5661,6 +5869,17 @@ const reader=(()=>{
     const index=pages.map(el=>normalize(el.id+' '+el.dataset.group+' '+el.textContent));
     const narrow=matchMedia('(max-width:850px)');
     let current=-1;
+    const selector=by('scenario');
+    const scenarios=Array.from(by('scenarios').children);
+    function explain(id){
+        const visible=scenarios.find(s=>s.getAttribute('aria-labelledby')===id)||scenarios[0];
+        for(const el of scenarios)el.hidden=el!==visible;
+        selector.value=visible.getAttribute('aria-labelledby');
+    }
+    selector.addEventListener('change',()=>{
+        explain(selector.value);
+        history.replaceState(null,'','#'+selector.value);
+    });
     function open(value){
         const expanded=value && narrow.matches;
         sidebar.classList.toggle('open',expanded);
@@ -5726,8 +5945,9 @@ const reader=(()=>{
             by('identity').textContent='Simulation inputs and results · Chapter '+(current+1)+' of '+pages.length+
                 ' · '+page.id.toUpperCase()+' · Local study, December 2026';
         }
+        if(page.id==='system')explain(key);
         if(moveFocus)page.querySelector('h1').focus({preventScroll:true});
-        if(anchor && anchor!==page && page.contains(anchor)){
+        if(page.id!=='system' && anchor && anchor!==page && page.contains(anchor)){
             anchor.scrollIntoView({block:'start'});
         }else scrollTo(0,0);
         showCurrent();
@@ -5735,6 +5955,7 @@ const reader=(()=>{
     function fail(error){
         document.documentElement.classList.remove('ready');
         for(const p of pages)p.hidden=false;
+        for(const p of scenarios)p.hidden=false;
         open(false);
         by('error').hidden=false;
         by('error').textContent='Search could not start. Read the chapters below. '+error.message;

@@ -41,6 +41,24 @@
             fit();
         }
         check(by('forward').hidden,'Last chapter');
+        goto('system');
+        const selector=by('scenario');
+        check(selector.options.length===8,'Scenario inventory');
+        for(const opt of selector.options){
+            selector.value=opt.value;selector.dispatchEvent(new Event('change'));
+            check(location.hash==='#'+opt.value && !by(opt.value).parentElement.hidden,'Switch scenario');
+            check(document.querySelectorAll('.example:not([hidden])').length===1,'One visible scenario');
+            goto('guide');goto(opt.value);
+            check(selector.value===opt.value,'Scenario deep link');
+            const pictures=by(opt.value).parentElement.querySelectorAll('.part');
+            check(pictures.length===3,'Illustrated steps');
+            for(const s of pictures){
+                const box=s.getBBox();
+                check(box.width>=50 && box.x>=-1 && box.x+box.width<=101 &&
+                    box.height>25 && box.y>=-1 && box.y+box.height<=75,'Missing or cropped illustration');
+            }
+            fit();
+        }
         const chapter=by('progress'),section=chapter.querySelector('h2');
         goto(section.id);
         check(!chapter.hidden && section.getBoundingClientRect().top>=document.querySelector('header').clientHeight-1,

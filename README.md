@@ -1,10 +1,12 @@
 # Open robotics actuator controller
 
+**[Revision C recommends one controller per motor near the limb base](docs/rev-c/DECISION.md).** Four drives share a timed gateway. Keep independent electrical shutdown and load support. The proposed architecture is a simulation result. No new circuit board has been designed or qualified.
+
+[Read the study offline](docs/rev-c/index.html) · [Watch the arm and compare costs](docs/rev-c/decision.html) · [Inspect the FPGA trials](docs/rev-c/review.html) · [See open risks](docs/rev-c/COVERAGE.md)
+
 **Revision B has a [routed dual-motor board](board/rev-b/README.md) on engineering hold.** Use the [handover](board/rev-b/HANDOVER.md) to find the current design, [component review](board/rev-b/qualification/REPORT.md) and manufacturing evidence. The [logic studies](revb/RESULT.md) cover individual functions. No hardware has been qualified.
 
-**[Revision C](REV-C-PLAN.md) compares architectures before a new board.** Start with the [interactive motor review](docs/rev-c/review.html), [coverage matrix](docs/rev-c/COVERAGE.md) and [test boundaries](docs/rev-c/BOUNDARIES.md). Use the [C replay instructions](revc/README.md) for the simulations.
-
-New to motor control? [Start with a cup and a robot hand](docs/rev-b/GUIDE.md).
+New to motor control? [Start with a cup and a robot hand](docs/rev-c/GUIDE.md). To check the evidence, read the [test boundaries](docs/rev-c/BOUNDARIES.md), [independent audit](docs/rev-c/FINDINGS.md), [replay instructions](revc/README.md) and [handover](revc/HANDOVER.md).
 
 Use [status](STATUS.md) for current results. The [Revision B comparison](docs/rev-b/review.html) is historical. The goal is precise interaction from delicate grasps to strong actuation. Use the [five provisional defaults](DECISIONS.md#owner-review) until better inputs are available.
 

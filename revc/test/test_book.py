@@ -66,6 +66,14 @@ class Reader(unittest.TestCase):
                     source.replace('| Signal |','| Signal | Extra |')):
             with self.assertRaises(Mismatch):list(b.blocks(bad,'GUIDE'))
 
+    def test_scenario_bindings(self):
+        source=b.sources()['SYSTEM'].read_text()
+        panels=b.system_story(list(b.blocks(source,'SYSTEM')))
+        self.assertEqual(''.join(panels).count('<use href="#part-'),24)
+        for bad in (source.replace('**Hand**','**Missing object**'),source.replace('1. ','- '),
+                    source.replace('## Restart after a fault','## Lift the arm')):
+            with self.assertRaises(Mismatch):b.system_story(list(b.blocks(bad,'SYSTEM')))
+
     def test_reject_broken_edition(self):
         doc='<article id="test"><a href="#test">Test</a></article>'
         with patch.object(b,'ORDER',['TEST']):

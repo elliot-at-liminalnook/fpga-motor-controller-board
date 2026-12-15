@@ -411,6 +411,7 @@
       "identities": {
         "docs/rev-c/FULL-OUTPUT.md": "596a53b641ed6931ea371dd28702c23e08393118b60fca8eaa272d3a86034fa9",
         "docs/rev-c/INSTALLED-SUPPORT.md": "ed5d3c277169dbf8bd0a7fee82be3ff53f868b2687defb38a5c2aeea990a1949",
+        "docs/rev-c/OPERATING-AUDIT.md": "1b0defd664a5d831b918b2cb239d03e4e86b12be51cc4ed827c71bb246bcc944",
         "docs/rev-c/RAIL-CHOICE.md": "5c3a14f69a098570e6297a2e506e108c75a3d147c2d5da48aeaab6a27f5e7c54",
         "docs/rev-c/RAIL-POWER.md": "cf38b41f97695d67adbc34132afd3ca5ff0978047022e3766d4e23e6e9fad2c9",
         "docs/rev-c/ROUTED-ARM.md": "beb1f6cad9340b9f99e59c736f209120bfd952a65457533163e1cfb84a0f7bfd",
@@ -419,6 +420,7 @@
         "revc/evidence/cell-curves.json": "76c4fa50fd1fadb57ca8db3b3688ed85bb762fa32780c701557c7756fe8ec723",
         "revc/evidence/full-output.json": "f07c826112546e794a2294a85899b570d4babe117dece30c5af538cae632b2ba",
         "revc/evidence/installed-support.json": "308187d325729ea24f1caa16675fbd98723f48d57d6a630e93e0ecbcf1d69a8a",
+        "revc/evidence/operating-audit.json": "7d9860bab7daa3f31799ab888f32739b7e72f285a3fa98960f1cda46e79746b3",
         "revc/evidence/rail-choice.json": "7b0422f06904d283ef128d4fba6be68e0c0d42a8c2c7722ddaa8afda2b7be4ec",
         "revc/evidence/rail-power.json": "861d09556189d5f47237be43626e4753018d782573d3b5fcde1d6e54fa52e4d5",
         "revc/evidence/routed-arm.json": "66e2dab422dc88285a8fb25f98170f69a1ee99e18e66bf009dfc90759cfdb0d0",
@@ -438,7 +440,8 @@
         "installed-support",
         "work-mix",
         "full-output",
-        "routed-arm"
+        "routed-arm",
+        "operating-audit"
       ],
       "reports": [
         "RAIL-CHOICE",
@@ -447,7 +450,8 @@
         "INSTALLED-SUPPORT",
         "WORK-MIX",
         "FULL-OUTPUT",
-        "ROUTED-ARM"
+        "ROUTED-ARM",
+        "OPERATING-AUDIT"
       ],
       "state": "Partial"
     },
@@ -1067,5 +1071,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "6ba869b845403eca2b60cc6c42f159a8537e14384363dde935fd20c088a01567"
+  "script": "22a6d75e3c28caa3d706b294dd9b7d33bade6539eaf88a280a655289d01770f4"
 }
