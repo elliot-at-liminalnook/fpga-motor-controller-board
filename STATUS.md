@@ -228,6 +228,8 @@ The [coupled arm](docs/rev-c/ARM-TRIAL.md) used 8.36 J for the regional 97 ms li
 
 The [executed angle check](docs/rev-c/ARM-TRIP.md) rejected 12 of 14 reversals immediately. Both near-rest failures stayed active. The higher current comparator with 440 ns modeled delay reached 70.65 A in the ten-case stress set. Its calculated margin to 72 A is only 27 mA at the assumed worst slope.
 
+Both emulated readers and current calculations [ran on the coupled arm](docs/rev-c/ARM-CAPTURE.md). The original peak error of 163 mm fell to 0.87 mm on a valid move. A 64-clock delay still stops the elbow. Existing errors shared across sensor paths remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

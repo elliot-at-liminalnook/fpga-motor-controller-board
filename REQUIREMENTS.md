@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C encoder and processor integration.** Reproduce valid slow motion and corrupt captures through both [executed reader and current tasks](docs/rev-c/ARM-CAPTURE.md). Account for overload at each drive. Keep missing fast edges distinct from legitimate long intervals.
+
 **C stop comparison.** Test the first and last plausible current thresholds, delayed shutdown, valid peaks and both signs of angle error. Keep an explicit [near-rest test](docs/rev-c/ARM-TRIP.md) and separate evidence of correct direction at startup.
 
 **C coupled motion trial.** Score the hand and both joints together. Vary placement, contact, supply, current limits and shared information. Inject single-drive failures while the other is moving. [Modeled loads and positions](docs/rev-c/ARM-TRIAL.md) are proposals.

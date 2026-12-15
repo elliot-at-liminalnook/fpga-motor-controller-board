@@ -238,6 +238,7 @@
         "V6"
       ],
       "identities": {
+        "docs/rev-c/ARM-CAPTURE.md": "d0e869a48c94200674b73816ccfbd71f5524b445fe7799fabd2db83bf0263164",
         "docs/rev-c/ARM-TRIAL.md": "92159337bca6d26c08a514d4f0f8bb154f1701e19e15f2863c70835b1d9d58cc",
         "docs/rev-c/ARM-TRIP.md": "67b4b568b3b64285178eeeb48f7eff7fea8986d8b2c0571fd5e0ddde3f998038",
         "docs/rev-c/COUNT-DRIVE.md": "45ce9bdc6f94cde2a03efe1f57394c242546936f05a3f2b70339278cc5f42f96",
@@ -246,6 +247,7 @@
         "docs/rev-c/PULSE-CARRY.md": "c00151e2450df5683bb1e4a26abfe2c4c8411b4bd6cf414be754ed00bf4e4a17",
         "docs/rev-c/RESPONSE.md": "2c1780b00fb6a814a1b00ebb52f61a233d184a0beb6f5d63d3b6f3a44bc7f42b",
         "docs/rev-c/TURN-VOLTAGE.md": "22739f891e0f976428fa9416159fd7a94c52105b692484cf5b874e889f5d5d63",
+        "revc/evidence/arm-capture.json": "b8853057088144767ea85ed96ba608c6be49f28b6f800619708f34216e51d890",
         "revc/evidence/arm-trial.json": "d08dc0fefdb0be18b5821d8c0c8f16fc81c46dabc40492c3f9979b5d4a6db03e",
         "revc/evidence/arm-trip.json": "b6f45e35e58ffe71b9cd40022c04d2cd4b77820b66e89c447c4b12cf92e6f38e",
         "revc/evidence/count-drive.json": "4b824aa6f3440b42896bca423e130b5db138a6368544a50e5c55c46b6fc2ae9e",
@@ -268,7 +270,8 @@
         "pulse-carry",
         "count-drive",
         "arm-trial",
-        "arm-trip"
+        "arm-trip",
+        "arm-capture"
       ],
       "reports": [
         "MOTION",
@@ -278,7 +281,8 @@
         "PULSE-CARRY",
         "COUNT-DRIVE",
         "ARM-TRIAL",
-        "ARM-TRIP"
+        "ARM-TRIP",
+        "ARM-CAPTURE"
       ],
       "state": "Counterexample"
     },
@@ -985,5 +989,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "1ce6f1219827271fccecc422315004bc4f3adb5febfa59b7f2c42f0d5855a730"
+  "script": "8b8df9c551d0e2c5d35f795759d3c4316d6b8caab8a0669eb1a3c772adb5c1c3"
 }

@@ -367,3 +367,5 @@ Run `python3 -B -m revc.count_drive` for the [feedback comparison](../docs/rev-c
 Run `python3 -B -m revc.arm_trial` for [63 coupled arm tests](../docs/rev-c/ARM-TRIAL.md) with two processor emulators and switching drives. The full-run table includes peaks the sampled display may miss.
 
 Run `python3 -B -m revc.arm_trip` to compare [126 arm fault and current-limit cases](../docs/rev-c/ARM-TRIP.md) with temporary builds of three controller versions.
+
+Run `python3 -B -m revc.arm_capture` for [two-axis capture and current feedback](../docs/rev-c/ARM-CAPTURE.md), with routed timer data, modeled sensing and 12 corrupt input streams.
