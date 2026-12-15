@@ -341,3 +341,5 @@ Run `python3 -B -m revc.brake_interface --local` and `python3 -B -m unittest rev
 Run `python3 -B -m revc.zero_codes --local` with the [pinned sources](reference/mjbots/README.md) for the [stationary zero comparison](../docs/rev-c/ZERO-CODES.md). The tests cross-check the multinomial probabilities, projection and conversions.
 
 Run `python3 -B -m revc.sample_window` for [command repetition and multi-sample current reconstruction](../docs/rev-c/SAMPLE-WINDOW.md).
+
+Run `python3 -B -m revc.turn_voltage --local` for the [timer and rotating voltage comparison](../docs/rev-c/TURN-VOLTAGE.md). Include `fw/moteus.cc` as described in the [source notes](reference/mjbots/README.md).

@@ -1,0 +1,60 @@
+{
+  "angles": 1458,
+  "authors": "mjbots Robotic Systems, LLC and contributors",
+  "bus_V": 37.8,
+  "cases": {
+    "correct_timer": [
+      "second",
+      1.0,
+      true
+    ],
+    "high_speed": [
+      "second",
+      1.05,
+      false
+    ],
+    "inverse": [
+      "exact",
+      1.0,
+      false
+    ],
+    "low_speed": [
+      "second",
+      0.95,
+      false
+    ],
+    "plain": [
+      "none",
+      1.0,
+      false
+    ],
+    "polynomial": [
+      "second",
+      1.0,
+      false
+    ],
+    "timer": [
+      "none",
+      1.0,
+      true
+    ]
+  },
+  "clock_sha256": "62977c31c51f22a85962625894759f09cdf0ce4e7f709b3310cee2216439e9bb",
+  "commit": "dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5",
+  "inputs": {
+    "revc/evidence/sample-window.json": "c78327ed5735b0caa9cc1ddfac51e14fc0900925bedfb811379df9899acab20e",
+    "revc/evidence/zero-codes.json": "5dbc70dedfd18470d80346d5c47de736cc2abbe29fd288ca56196eaa62619b76",
+    "revc/m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+    "revc/sample_window.py": "6bb38b6723f33a44ec29a350012e480d7111a8d79d6edec02b228274ab375cfe",
+    "revc/turn_voltage.py": "fdf41df23d28386f29057db933729f7b4b27c5c54fa7de7423321a36a471608c",
+    "revc/zero_codes.py": "9da47233ea832d3cd64e5acdb4b6a0b2093cca33a26e418dc72dc27319bd70d2"
+  },
+  "license": "Apache-2.0",
+  "scope": "Calculated timing using source constants. No firmware operation.",
+  "source": "https://github.com/mjbots/moteus",
+  "tables": {
+    "groups": "9452ae7d1c1aca29515c40ad366920d3bff685cfe79264ea96c81fadf7d189f0",
+    "mesh": "3a018d946b688f41715deacbb8401591e65fb79ee0357206e059e0f34d03164d",
+    "sweep": "2e2c4d5ca274df705e416cfce3da49c1e8fec7d7e3502f533fe20ae8c84503ba"
+  }
+}

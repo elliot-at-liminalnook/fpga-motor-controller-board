@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C101 · engineering, December 15 UTC.** Keep the [rotation correction](docs/rev-c/TURN-VOLTAGE.md) for an integrated trial. In ideal moving heavy examples it removed 58 mean misses out of 108 with integer timer counts. At rest the same calculation leaves a 50 mA request at zero with the custom rounding rule. Keep independent limits and stop priority.
+
 **D-C100 · engineering, December 15 UTC.** Retain the [multiple-sample observer](docs/rev-c/SAMPLE-WINDOW.md) as a diagnostic. A 60 kHz carrier with 20 kHz updates produces 35.09 mA in a 50 mA example at 12 rad/s. Treating each pulse as freshly updated gave 48.7 mA. Unknown sensor timing still limits reconstruction.
 
 **D-C99 · engineering, December 15 UTC.** Preserve [fractional zero readings](docs/rev-c/ZERO-CODES.md). At 90° one count low in 256 readings can change a subsequent reported zero to −53.71 mA on the x1 or n1 scale. Preserving the fraction gives −0.21 mA. This finding is conditional on inputs and published source. The real noise distribution is unknown.

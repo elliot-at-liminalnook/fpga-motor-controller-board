@@ -202,6 +202,8 @@ The [stationary comparison](docs/rev-c/ZERO-CODES.md) found a calibration intera
 
 The [control interval comparison](docs/rev-c/SAMPLE-WINDOW.md) separates delivered current and reader bias across custom, c1, n1 and x1 timing. Reconstruction helps in the ideal case. A 24 ns error still causes misses on the heavy drive.
 
+The [pulse voltage trial](docs/rev-c/TURN-VOLTAGE.md) integrated timer transitions and exposed 11 misclassifications from a coarse angle sweep. The proposed correction improves the moving heavy model. Stationary and light-joint errors persist.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
