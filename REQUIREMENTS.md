@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Proposed C service test.** Compare [24 and 48 motors](docs/rev-c/FLEET.md) under the same motion and recording rates. Track application, state return and optional recording deadlines separately. Retain signed motor intent where direction monitoring is claimed. Battery allowances alone cannot provide it.
+
 **Proposed C bus check.** Budget [individual frame limits](docs/rev-c/BUS-TIMING.md) and actual bit rates. Require a fixed-rate hardware timebase and independent timeout for ambiguous epochs. Verify transmitter echo and remote reception separately. No connector, transceiver or clock has passed a harness test.
 
 **Proposed C coordination test.** Keep each joint’s deadline independent. Apply expiry before a simultaneous incoming target. Test a moving gap separately from a missing stationary point. Schedule the [single-axis command](docs/rev-c/COMMANDS.md) 2 ms ahead and test a 950 µs delivery budget. These numbers are provisional.

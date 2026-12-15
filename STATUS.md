@@ -106,6 +106,8 @@ The [command receiver](docs/rev-c/COMMANDS.md) ran 24,530 host ticks across 70 s
 
 The [frame bounds](docs/rev-c/BUS-TIMING.md) reserve 135.4 µs per 48-byte transfer at 1/5 Mbps. A 48-pin monitor avoids sharing boot pins in the tested mapping. A compensated echo can fit while a remote receiver has less than 8 ns of estimated margin. Include cable and startup checks before accepting the link.
 
+The [fleet comparison](docs/rev-c/FLEET.md) exercised 1,200 motion schedules, 594 power schedules and 4,000 queue variations. Overlapping the local recorder and EtherCAT interface reduced a modeled 1,117 µs cycle to 776 µs. Timing, capacity under failure and independent signed intent remain unverified on hardware.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

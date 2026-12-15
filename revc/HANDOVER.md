@@ -104,6 +104,8 @@ Use the [per-axis packet and queue](../docs/rev-c/COMMANDS.md) for the transport
 
 [D-C52](../docs/rev-c/BUS-TIMING.md) tested clock alternatives and bus times. Use [frame bounds](evidence/bus-time.csv), keep TIM3 for fixed-rate timestamps and keep separate monitor clocks. Check the 48-pin mapping, startup, echo and worst harness before approving 5 Mbps. A whole counter wrap can pass unnoticed after an outage.
 
+[D-C53](../docs/rev-c/FLEET.md) compares direct, switched and EtherCAT arrangements with independent battery service. Use the [timing inputs](evidence/fleet.json) for follow-up tests. Signed intent was an input in the earlier observer. Grouping can save time but still needs independent authority, freshness and failure tests. Keep communication and power-support outages distinct.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
