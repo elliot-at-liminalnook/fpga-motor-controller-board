@@ -258,6 +258,8 @@ The [96 motion checks](docs/rev-c/PROGRESS.md) show why position alone cannot es
 
 The [decision audit](docs/rev-c/FINDINGS.md) checked 18 source tables. The separate energy integration agreed within 0.49% over 12 movements. It preserved the 1 mm sensitivity failure for separated shafts.
 
+Across [six voltage and winding pairs](docs/rev-c/OPERATING-AUDIT.md), the fixed shoulder arrangement won the ordinary lift on energy. The 68 ms move left no shaft margin and the motor-mounted arm lost the shoulder in every comparison.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

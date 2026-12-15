@@ -397,3 +397,5 @@ Run `python3 -B -m revc.installed_choice` to reproduce the [13 wiring and price 
 Run `python3 -B -m revc.progress` to test the [motion check](../docs/rev-c/PROGRESS.md) with delayed or missing force readings, missed barriers and false stops. The 96 runs include 16 saved traces.
 
 Run `python3 -B -m revc.reconcile` for a [readback of the decision evidence](../docs/rev-c/FINDINGS.md). Recreate the [interactive arm and cost comparison](../docs/rev-c/decision.html) with `python3 -B -m revc.studio --record` only after investigating changed inputs. Verify with `python3 -B -m revc.studio` and `python3 -B -m revc.studio_probe`. Rebuild the [local reader](../docs/rev-c/index.html) last, after `revc.assessment` and all chapter edits, using `python3 -B -m revc.book --record`. Then verify it with `python3 -B -m revc.book` and `python3 -B -m revc.book_probe`.
+
+Run `python3 -B -m revc.operating_audit` for the [66-run placement replay](../docs/rev-c/OPERATING-AUDIT.md) across the assumed voltage range and shoulder inductance endpoints.

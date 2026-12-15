@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C129 · engineering, December 15 UTC.** The [66 placement replays](docs/rev-c/OPERATING-AUDIT.md) support the stationary shoulder arrangement. It used 44.5–45.1% less energy than the motor-mounted arrangement for an equal 97 ms rise and return. Keep the faster case outside established capability. Both fixed placements reached the shaft threshold in all six electrical conditions.
+
 **D-C128 · engineering, December 15 UTC.** Use a [separate readback](docs/rev-c/FINDINGS.md) for each decision that depends on saved samples. Comparing force with the end of the frame understated a 50 µs peak by as much as 1.225 N. The arm review now distinguishes the peak, delayed reading, stop command and first saved disabled state. Saved-current integration preserved the energy ranking across installations.
 
 **D-C127 · engineering, December 15 UTC.** Keep [joint progress](docs/rev-c/PROGRESS.md) as a diagnostic alongside force sensing. A 70% threshold reduced the peak from 70.79 to 21.26 N with a dead force reading. It withdrew on two free moves and missed contact during deceleration. The same host and joint words serve both functions.

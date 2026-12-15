@@ -256,6 +256,8 @@ Preserve both [motion thresholds](../docs/rev-c/PROGRESS.md) and the silent forc
 
 Use [the audit](../docs/rev-c/FINDINGS.md) to check the arithmetic and interpretation after every change. On the fast motor-mounted lift, the frame ending at 26.60 ms requests a stop. The first saved disabled frame ends at 26.80 ms. The gap does not measure delay.
 
+Preserve the [operating comparison](../docs/rev-c/OPERATING-AUDIT.md) at 24.795, 26.1 and 37.8 V and both shoulder inductances. No case proves physical voltage, thermal or power-loss performance.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

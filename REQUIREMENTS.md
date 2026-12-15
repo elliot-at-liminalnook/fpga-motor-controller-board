@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C placement audit.** Recheck the [placement choice](docs/rev-c/OPERATING-AUDIT.md) at the actual assumed drive voltages. Compare completed motions, trip cause and remaining position margin. Suppress energy rankings for incomplete moves.
+
 **C decision audit.** Independently recover delivered energy, current precision, the first stopped update, force timing, peak brake displacement, split supply budgets and installed price from the [recorded outcomes](docs/rev-c/FINDINGS.md). Keep the drive state at frame start separate from the decision made for the next update.
 
 **C failed contact sensing.** Challenge [joint progress](docs/rev-c/PROGRESS.md) with hidden walls, changing payload and no obstacle. Count missed contacts, residual force and false withdrawals separately.
