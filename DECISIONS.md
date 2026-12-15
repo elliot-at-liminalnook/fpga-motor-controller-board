@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F3 · engineering experiment, December 15 UTC.** Pair each change with an [otherwise identical replay](docs/rev-c/force/ADJUSTMENT.md) to distinguish deliberate action from drift. Keep both mean and every-frame errors. Test larger cable guides together with [motor angle quality](docs/rev-c/force/FOLLOW.md). Use a small-reversal test with the motor carrying current before accepting a sensor. The graded face is a candidate for centred contact only. Preserve the [off-centre failure](docs/rev-c/force/GRADED.md) and the 8 mm travel screen.
+
 **D-F2 · engineering experiment, December 15 UTC.** Compare a lightweight suspended face with a rigid mount and test at least two sensor depths on the same load cycle. The [first hit](docs/rev-c/force/LAYER.md) can beat feedback. Keep it separate from the [strong hold](docs/rev-c/force/PLACEMENT.md) and [slip measurement](docs/rev-c/force/SLIP.md). Preserve explicit opening after the force reaches zero. Calibration and gravity remain conditions on every claim.
 
 **D-F1 · owner, December 15 at 18:21:53 UTC.** Start a [24-hour investigation](FORCE-PLAN.md) ending December 16 at 18:21:53 UTC. Reopen sensing, mechanics, control, current acquisition and compute choices against the prior results. Retain the control monitor counterexample and all release restrictions. Evaluate the installed cost of the complete mechanism.

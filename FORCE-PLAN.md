@@ -29,3 +29,9 @@ Move effort between experiments when results warrant it. Preserve the review win
 - The [original controller replay](docs/rev-c/force/CLAMP.md) and [current study](docs/rev-c/force/CURRENT.md) preserve the electrical comparison. The [test library](revc/force/README.md) records the commands and data sources.
 - The [suspension](docs/rev-c/force/SPRING.md) and [coated surface](docs/rev-c/force/LAYER.md) merit a common low-force, high-force and release test. Keep true contact force separate from the signal used to control it.
 - The [two-finger experiments](docs/rev-c/force/OPPOSED.md), [support test](docs/rev-c/force/SUPPORT.md) and [slip records](docs/rev-c/force/SLIP.md) separate normal-force accuracy, available traction, detection and successful recovery. Future comparisons need all four.
+
+## Evidence through the strong grip comparison
+
+- The [grip cycle](docs/rev-c/force/GRIP.md), [higher forces](docs/rev-c/force/STRENGTH.md) and [graded support](docs/rev-c/force/GRADED.md) separate motion range, contact geometry, current, heat and pressure precision. Reuse the contact-height and tipping counterexamples.
+- The [paired tests](docs/rev-c/force/ADJUSTMENT.md) challenge small pressure changes before, during and after a strong grip. [Using angle and pressure together](docs/rev-c/force/FOLLOW.md) helped. The comparison exposed dependence on the motor sensor's behaviour under direction changes and noise that persists across samples.
+- Next, separate actual calibration drift from dynamic error and test alternatives to relying on angle near rest. Preserve time for comparisons with the original drive logic, the arm, the independent command monitor, installed cost and final review.
