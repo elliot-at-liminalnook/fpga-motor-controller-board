@@ -52,7 +52,7 @@ ITEMS = (
     Assessment('ELE1', 'Counterexample', 'Sustain 30 A and reach 60 A',
         'The heavy processor trial averaged 60.078 A at speed and peaked at 61.77 A in one winding. A warm x1 model reduced a stationary 60 A request.',
         'Declare burst length and repetition. Test both axes at thermal equilibrium, hot restart and loss of cooling. Preserve the 60 A target when comparing a 40 A gear option.',
-        'PROCESSOR BUYER-RATES INSTALLED-POWER CONTACT-HEAT', 'm4drive buyer-rates installed-power contact-heat'),
+        'PROCESSOR BUYER-RATES INSTALLED-POWER CONTACT-HEAT REPEAT-HEAT', 'm4drive buyer-rates installed-power contact-heat repeat-heat'),
     Assessment('ELE2', 'Partial', 'Choose a source window',
         'The 24-motor nine-cell case reserved 133.25 A of 142.5 A for two urgent movements with 12-to-1 gears. Adding second support paths raised that to 139.25 A.',
         'Bound source voltage under load, wiring drop and disconnect overshoot for each motor and brake combination.',

@@ -182,6 +182,8 @@ Use [the workload comparison](../docs/rev-c/WORK-MIX.md) for relative duty sensi
 
 Keep the [two thermal boundaries](../docs/rev-c/CONTACT-HEAT.md) separate. The common plate model estimates required spreading resistance. Verify actual temperature, electrical isolation, pad contact and neighboring loads before using the pulse duty.
 
+The [repeat study](../docs/rev-c/REPEAT-HEAT.md) extends the commercial check to all three sizes. Before using a fan or sink allowance, check its actual mounting, input power, shared air and failure mode.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

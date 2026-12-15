@@ -315,3 +315,5 @@ Run `python3 -B -m revc.installed_support` after the supply and load-path studie
 Run `python3 -B -m revc.work_mix` to compare the [state-dependent current draws](../docs/rev-c/WORK-MIX.md) against the cell and brake data.
 
 Run `python3 -B -m revc.contact_heat --local` for the [cooling comparison](../docs/rev-c/CONTACT-HEAT.md). In `docs/datasheets/revc` keep `epc2361.pdf`, `epc2361th.pdf`, `tgp6000.pdf` and `tsp3500.pdf` from [these sources](../docs/rev-c/datasheet-log.md#switch-temperature-depends-on-the-mounting-surface). Omitting `--local` skips the PDF checks.
+
+Run `python3 -B -m revc.repeat_heat` to reproduce [stationary commercial duty](../docs/rev-c/REPEAT-HEAT.md) with the pinned [mjbots data](reference/mjbots/README.md).

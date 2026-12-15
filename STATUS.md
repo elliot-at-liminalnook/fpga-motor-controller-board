@@ -184,6 +184,8 @@ The [motion and standing examples](docs/rev-c/WORK-MIX.md) couple the current at
 
 The [shared cooling estimate](docs/rev-c/CONTACT-HEAT.md) needs at most 7.41 K/W through the board to the example plate on a 60 A, 200 ms request every ten seconds. Repetition every half second cuts this to 4.76 K/W. No cooling design is qualified.
 
+The [commercial thermal model](docs/rev-c/REPEAT-HEAT.md) rejects 24 starting conditions and 27 repeated demands. A cooled x1 clears the 40 A case at 37.8 V in 40 °C air. The 60 A case with the same 12 V fan fails.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

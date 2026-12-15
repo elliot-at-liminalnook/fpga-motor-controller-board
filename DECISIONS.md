@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C92 · engineering, December 15 UTC.** Keep the cooled x1 as the [reference heavy drive](docs/rev-c/REPEAT-HEAT.md). Count the c1 light controller's cooling and the demands on the arm separately. The n1 at 10 A has little margin on a two-second, 30 A pulse cycle.
+
 **D-C91 · engineering, December 15 UTC.** Retain a board heat path at the proposed 30 to 60 A stationary test. The [insulated top alone](docs/rev-c/CONTACT-HEAT.md) would need a plate below 45 °C in the 200 ms example. Require a verified electrical barrier at the source-connected top.
 
 **D-C90 · engineering, December 15 UTC.** Keep nine cells with 12 to 1 and ten with 8 to 1 as competing cases. The [moving example](docs/rev-c/WORK-MIX.md) gave them essentially the same useful time. Ten with 12 to 1 retained the most charge for movement and needs a higher-voltage protection comparison.
