@@ -116,7 +116,7 @@ struct Feedback {
             // Two or three identical real poles at zero nominal drag.
             // Predict by measured impulse, then correct position and drift.
             double effort=c.factor*(previous_q-trim);
-            double dv=dt*(effort-(valid ? force : est)-c.drag*velocity)/c.mass;
+            double dv=dt*(effort-c.portion*(valid ? force : est)-c.drag*velocity)/c.mass;
             dv+=correction*dt;
             if(!next) dv=0.;
             position+=dt*(velocity+.5*dv);
@@ -153,11 +153,30 @@ struct Feedback {
         last += std::remainder(raw-last,tau);
         orientation += a_angle*(last-orientation);
         if(valid) est += a_force*(newton-est);
+        double previous=position;
         observe(newton,valid);
         double map_angle = c.tracked ? c.kinematic*(position+c.aim*velocity) : orientation;
         trim = c.cog*table(map_angle);
         double desired = request-braking;
-        if(c.command!=0. && valid) {
+        if(c.command==3.) {
+            // Shift a virtual spring in response to the measured pressure.
+            // Actual motion unwinds the spring, even during sensor delay.
+            double error=valid ? request-est : 0.;
+            double rate=c.integrate*error;
+            if(c.velocity_limit) {
+                double limit=c.anchor*c.velocity_limit;
+                rate=clamp(rate,-limit,limit);
+            }
+            double push=rate*c.push/c.integrate;
+            double retreat=next ? c.anchor*(position-previous) : 0.;
+            double next_force=memory-retreat+dt*rate;
+            double available=c.cap*c.factor;
+            if(c.effort_limit) available=min(available,c.effort_limit);
+            double limited=desired+push+next_force+c.factor*trim;
+            if(abs(limited)>c.cap*c.factor && limited*rate>0.) next_force-=dt*rate;
+            memory=clamp(next_force,-available,available);
+            desired+=memory+push;
+        } else if(c.command!=0. && valid) {
             double err = request-est;
             double rate = c.integrate*err;
             double dynamic = 0.;

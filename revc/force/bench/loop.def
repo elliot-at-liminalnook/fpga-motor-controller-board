@@ -37,3 +37,9 @@ FIELD(rate_hz, 400.)     // two poles on pad force rate
 FIELD(aim, 0.)           // map angle extrapolation interval in seconds
 FIELD(tracked, 0.)       // 1 selects estimated position for magnetic map
 FIELD(balance_fraction, 1.)  // fraction of the momentum correction
+
+// Outer force loop can move an internal spring anchor at a finite speed.
+FIELD(anchor, 0.)            // N/m, motor-space restoring stiffness
+FIELD(velocity_limit, 0.)    // m/s, zero disables the limit
+FIELD(effort_limit, 0.)      // N, maximum absolute spring force
+FIELD(portion, 1.)           // sensor force used by the motion estimator

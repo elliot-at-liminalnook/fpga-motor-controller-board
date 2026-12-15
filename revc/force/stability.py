@@ -1,6 +1,6 @@
 """Independent linear stability calculation for a sustained push.
 
-Linearize the contact, rigid transmission, balanced windings, motion
+Linearize the contact, transmission, balanced windings, motion
 estimator, filters and sampled controller. Multiply the state transitions
 over a whole repeating sensor schedule. Keep timing aliasing visible.
 No new plant trajectories or outputs from the nonlinear bench are used.
@@ -71,10 +71,22 @@ def interval(w,c,k,mag_slope=0.):
     ratio=w.ratio/w.radius
     mass=w.load_mass+w.inertia*ratio*ratio
     thrust=w.kt*ratio
-    # State vector [position, velocity, q current, sensor current, volts].
-    a=np.zeros((5,5))
+    # Add the distal position and velocity after [position, velocity,
+    # q current, sensor current, volts] in the two-mass problem. Use
+    # the tangent of a taut linear spring while sliding. No slack,
+    # pre-sliding or velocity-dependent dry resistance in this check.
+    a=np.zeros((7,7)) if w.series else np.zeros((5,5))
     a[0,1]=1.
-    a[1,:3]=np.array([mag_slope-k,-w.viscous,thrust])/mass
+    if w.series:
+        motor=w.inertia*ratio*ratio
+        spring=np.array([w.series,w.transfer,0.,0.,0.,-w.series,-w.transfer])
+        a[1]=-spring/motor
+        a[1,:3]+=np.array([mag_slope,-w.viscous,thrust])/motor
+        a[5,6]=1.
+        a[6]=spring/w.load_mass
+        a[6,5]-=k/w.load_mass
+    else:
+        a[1,:3]=np.array([mag_slope-k,-w.viscous,thrust])/mass
     a[2,1:3]=np.array([-thrust/1.5,-(w.r+w.feed)])/w.l
     a[2,4]=1./w.l
     if w.lag_us>0.:
@@ -97,7 +109,7 @@ def interval(w,c,k,mag_slope=0.):
 
 def schedule(world,law,stiffness,mag_slope=0.):
     w,c=SimpleNamespace(**(WORLD|world)),SimpleNamespace(**(LOOP|law))
-    need(c.command in (1,2) and c.damper==4 and c.voltage==0.
+    need(c.command in (1,2,3) and c.damper==4 and c.voltage==0.
          and c.drive in (1,2) and c.advance==1 and not c.delay,
          "law outside lifted model")
     need(stiffness>0.,"positive elastic tangent required")
@@ -108,16 +120,27 @@ def schedule(world,law,stiffness,mag_slope=0.):
     enc,pad=weights(w.rate,w.read_us,w.link_us)
     # Algebraic rows encode one basis response per column. Only current
     # and previous input signals enter a controller transition.
-    state=np.eye(DIM)
+    need((not w.tip_mass or (w.series and not w.sense_link)) and not w.dissipation and not w.progressive
+         and not w.dry and not w.per_load and not w.output_dry and not w.gap
+         and not w.g1 and not w.g2 and not w.g3,"use a local linear sliding state")
+    scale_vector=np.r_[SCALE,.001,.1,np.ones(PAST-1)] if w.series else SCALE
+    state=np.eye(len(scale_vector))
     history=state[:PAST]
     x=history[0]
-    v,i,filtered,adc,extra,qprev,integral,f,pos,vel,bias,low,slope,z=state[PAST:]
+    v,i,filtered,adc,extra,qprev,integral,f,pos,vel,bias,low,slope,z=state[PAST:DIM]
+    if w.series:
+        y,u=state[DIM:DIM+2]
+        link=w.series*(x-y)+w.transfer*(v-u)
+        value0=link if w.sense_link else y*stiffness
+        if w.tip_mass:
+            value0+=w.tip_mass*(link-y*stiffness)/w.load_mass
+        measured=np.vstack((value0,state[DIM+2:]))
     frames=[]
     for e_weights,p_weights in zip(enc,pad,strict=True):
         observed=e_weights@history*(w.ratio/w.radius/c.kinematic)
-        force=(p_weights@history)*(stiffness*w.gain)
+        force=(p_weights@measured)*w.gain if w.series else (p_weights@history)*(stiffness*w.gain)
         sensed=f+fl*(force-f)
-        accel=(qprev*c.factor-force-c.drag*vel)/c.mass+bias
+        accel=(qprev*c.factor-c.portion*force-c.drag*vel)/c.mass+bias
         estimate=pos+H*vel+.5*H*H*accel
         residual=observed-estimate
         newpos=estimate+(1.-(1.-alpha)**3)*residual
@@ -129,17 +152,22 @@ def schedule(world,law,stiffness,mag_slope=0.):
         scale=c.balance_fraction if c.command==2 else 0.
         omega=c.integrate/(1.+c.push)
         outer=z-H*(c.integrate*sensed+scale*omega*(brake+(c.drag-omega*c.mass)*newvel))
+        if c.command==3:
+            outer-=c.anchor*(newpos-pos)
         request=outer-c.push*sensed-brake-scale*omega*c.mass*newvel
         err=request/c.factor-adc
         inner=integral+c.strength*c.r*err
         volts=(inner+c.strength*c.r/math.expm1(H*c.r/c.l)*err)*(w.bus/c.bus)
-        source=np.array([x,v,i,filtered,volts])
+        source=np.array([x,v,i,filtered,volts,y,u] if w.series else [x,v,i,filtered,volts])
         arrivals=samples@source
         value=(extra+arrivals[:-1].sum(0))/c.samples
         x1,v1,i1,s1=finish[:4]@source
         after=np.vstack((x1,history[:-1],v1,i1,s1,value,arrivals[-1],
                          adc,inner,sensed,newpos,newvel,newbias,slow,rate,outer))
-        frames.append(after*SCALE[None,:]/SCALE[:,None])
+        if w.series:
+            y1,u1=finish[5:7]@source
+            after=np.vstack((after,y1,u1,measured[:-1]))
+        frames.append(after*scale_vector[None,:]/scale_vector[:,None])
     return np.asarray(frames)
 
 

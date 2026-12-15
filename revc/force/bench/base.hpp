@@ -135,7 +135,10 @@ inline void check(const World& w, const Loop& c) {
     require(whole(c.tracked,0,1) && (!c.tracked || c.damper==2. || c.damper==4.)
          && abs(c.aim)<=.01 && c.balance_fraction>=0. && c.balance_fraction<=1.,
          "map prediction");
-    require(whole(c.command,0,2) && !(c.command==2. && c.damper==3.) && c.smoothing>=0. && whole(c.delay,0,128)
+    require(whole(c.command,0,3) && !(c.command==2. && c.damper==3.) && c.smoothing>=0. && whole(c.delay,0,128)
          && c.force_hz>0. && c.push>=0. && c.integrate>=0., "feedback");
+    require(c.portion>=0. && c.portion<=1. && c.velocity_limit>=0. && c.effort_limit>=0.
+         && (c.command==3. ? (c.damper==4. && c.anchor>0. && c.integrate>0.) :
+             (!c.anchor && !c.velocity_limit && !c.effort_limit)), "anchor settings");
 }
 } // namespace touch
