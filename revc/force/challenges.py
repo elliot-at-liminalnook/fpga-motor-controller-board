@@ -15,7 +15,7 @@ CONDITIONS=("matched","five","ten","twentyfive","fifty","offset","miss","heavy",
          "different","oily","stiff","sticky","blind","frozen","network","slow","slick","soft")
 
 
-def changes(key,item,t):
+def changes(key,item,t,at=.8):
     p={}
     s={}
     v={}
@@ -38,14 +38,14 @@ def changes(key,item,t):
     elif key=="slick":
         # The main contact suddenly loses 45 percent of its grip after
         # departure. Both patches change with it. No advance warning.
-        v.update(mu_a=item.mus[0]*np.where(t<.8,1.,.55),mu_b=item.mus[1]*np.where(t<.8,1.,.55))
+        v.update(mu_a=item.mus[0]*np.where(t<at,1.,.55),mu_b=item.mus[1]*np.where(t<at,1.,.55))
     elif key=="soft": p.update(stiffness=450.)
     else: raise ValueError(key)
     return item.replace_pad(**p),s,v
 
 
-def scenario(item,key,mode,preload=1.,duration=1.25,refine=1,extra=None,**kwargs):
-    item,s,v=changes(key,item,time(duration))
+def scenario(item,key,mode,preload=1.,duration=1.25,refine=1,extra=None,at=.8,**kwargs):
+    item,s,v=changes(key,item,time(duration),at)
     g=pickup(item,mode,preload,duration,refine,tactile=s|(extra or {}),motion=v,**kwargs)
     return g,grade(item,g,mode)
 

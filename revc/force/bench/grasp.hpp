@@ -39,13 +39,15 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
         }
         p.surface+=object.midpoint();
         r.surface-=object.midpoint();
-        Trace l=left.step(p),h=right.step(r);
+        const double transient=pilot.allowance(j);
+        Trace l=left.step(p,transient),h=right.step(r,transient);
         auto state=object.move(trajectory,l.actual,h.actual,l.work+h.work);
+        state.active_speed=transient;
         steering.report(state);
         steering.receive(l,h,cl,cr);
         if(mode.arm) {
             pilot.report(state);
-            pilot.receive(meter.observe(j+1,state));
+            pilot.receive(meter.observe(j+1,state,l.sensed,h.sensed));
         }
         store(l,no,output+j*no);
         store(h,no,output+(n+j)*no);

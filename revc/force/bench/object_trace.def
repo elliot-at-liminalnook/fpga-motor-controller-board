@@ -51,3 +51,17 @@ FIELD(lost, 0.)             // sample timeout
 FIELD(separation, 0.)       // m half difference of observed motor advances
 FIELD(split_N, 0.)          // N decrease for left, increase for right
 FIELD(grip_goal, 0.)        // N same target before position correction
+FIELD(total_press, 0.)      // N averaged pressure read from normal sensors
+FIELD(trial_count, 0.)
+FIELD(checking, 0.)
+FIELD(duplicate, 0.)
+FIELD(weighed, 0.)          // N estimated weight at departure
+FIELD(anticipated, 0.)      // N predicted upward reaction
+FIELD(alarm, 0.)            // 1 deficit, 2 excess travel, 3 coincident
+FIELD(corrections, 0.)
+FIELD(rejected, 0.)
+FIELD(yield_m, 0.)          // m down from the intended stationary pose
+FIELD(catch_on, 0.)         // s clock of the first pressure correction
+FIELD(active_speed, 0.)     // m/s optional shift-rate request, zero outside catch
+FIELD(shortfall, 0.)        // m/s deficit inferred from missing impulse
+FIELD(observable, 0.)       // load rise resolvable at the selected sampling interval

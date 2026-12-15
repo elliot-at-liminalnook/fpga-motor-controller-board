@@ -149,7 +149,8 @@ struct Feedback {
             braking+=c.lead*slope;
         }
     }
-    double apply(double request, double raw, double newton, bool valid) {
+    double apply(double request, double raw, double newton, bool valid, double transient=0.) {
+        double speed_limit=transient ? transient : c.velocity_limit;
         if(!next) orientation=last=raw;
         last += std::remainder(raw-last,tau);
         orientation += a_angle*(last-orientation);
@@ -164,8 +165,8 @@ struct Feedback {
             // Actual motion unwinds the spring, even during sensor delay.
             double error=valid ? request-est : 0.;
             double rate=c.integrate*error;
-            if(c.velocity_limit) {
-                double limit=c.anchor*c.velocity_limit;
+            if(speed_limit) {
+                double limit=c.anchor*speed_limit;
                 rate=clamp(rate,-limit,limit);
             }
             double push=rate*c.push/c.integrate;
@@ -176,8 +177,8 @@ struct Feedback {
                 slow+=a_slow*(clamp(error,-c.boost_error,c.boost_error)-slow);
                 double gain=c.boost_below ? clamp(2.-abs(est)/c.boost_below,0.,1.) : 1.;
                 rate+=gain*c.boost*c.integrate*slow;
-                if(c.velocity_limit) {
-                    double limit=c.anchor*c.velocity_limit;
+                if(speed_limit) {
+                    double limit=c.anchor*speed_limit;
                     rate=clamp(rate,-limit,limit);
                 }
             }
@@ -187,8 +188,8 @@ struct Feedback {
                 drift=clamp(drift+a_drift*(retreat/dt-drift),-limit,limit);
                 double share=c.follow_above ? clamp(abs(est)/c.follow_above-1.,0.,1.) : 1.;
                 rate+=c.follow_share*share*drift;
-                if(c.velocity_limit) {
-                    double max_rate=c.anchor*c.velocity_limit;
+                if(speed_limit) {
+                    double max_rate=c.anchor*speed_limit;
                     rate=clamp(rate,-max_rate,max_rate);
                 }
             }

@@ -121,3 +121,11 @@ Run these modules in sequence with `python3 -B -m revc.force.NAME`.
 - `opposed` checks [equal force and differential motion](../../docs/rev-c/force/OPPOSED.md) with two normal drives and a freely translating object. `balance_search` replays the gain screen and fresh cases.
 - `pickup_study` compares [eight grip controllers](../../docs/rev-c/force/PICKUP.md). `challenges` breaks the matched sensor, material and motion assumptions. The compact trial table and summaries live under `evidence`. The complete conditions, grades and challenge records are written to `revc/out/force/pickup*.csv`.
 - In Python, pass a pair of `Finger` records and the two schedules to `pinch.simulate`. Supply `routine` for the control law and `tactile` for the independent instrumentation. `pickup.pickup` builds both from an example. A returned `Grip` contains two axes with separate command, estimate and actual force. Its `block` trace includes true slip, height, pressure, delayed readings and the controller's decision. `stage` is 0 for initial squeeze, 1 for loading, 2 for detected departure, 3 for upward travel, 4 for hold and −1 for an aborted lift. Abort here describes the simulated arm motion only.
+
+## Distinguish a lift from a slide
+
+Run in order with `python3 -B -m revc.force.NAME`. [Support and failure modes](../../docs/rev-c/force/SUPPORT.md) explains the scores.
+
+- `arrest` compares a sliding block with a closed-form stop and sweeps response rates.
+- `catch` tests the active squeeze and first responses. `qualification` revisits failed cases, adds slow slide detection and tests 18 conditions. `departure` tests the revised plateau decision and a fresh set. These include known drops. Use `revc/out/force/{reaction,recovery,departure}.csv` for individual cases.
+- `catch.score` returns post-event statistics. `challenges.scenario` returns both recorded drives and block truth for the same conditions. Reproduce the fresh set with `example(index,868312)`, `VERIFY` from `departure`, `at=1.` and `duration=1.45`. Choose `matched` or `slick`. The latter changes both friction coefficients without signaling the controller.

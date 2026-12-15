@@ -31,7 +31,7 @@ struct Axis {
        : w(world), c(law), p(w,c,magnet,potential), encoder(w),
          adc(w,c,p.i,p.h), pad(w,c), control(c,learned), inner(c) {}
     Axis(const Axis&)=delete;
-    Trace step(Frame u) {
+    Trace step(Frame u,double transient=0.) {
         int j=frames++;
         require(abs(u.target)<1.e5 && abs(u.current)<1000.
              && u.supply>=0. && u.supply<5. && abs(u.external)<1.e5, "test command");
@@ -42,7 +42,7 @@ struct Axis {
         // Read prior deliveries before any physics for this interval.
         double angle=encoder.read(j,p.angle());
         double sensed=pad.value;
-        double amps=control.apply(u.target,angle,sensed,pad.samples>0)+u.current;
+        double amps=control.apply(u.target,angle,sensed,pad.samples>0,transient)+u.current;
         require(std::isfinite(amps) && abs(amps)<2000., "current request");
         Drive drive{};
         if(!p.ideal) drive=inner.execute(inner.prepare(adc,j,amps,control.orientation));

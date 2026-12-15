@@ -1,5 +1,5 @@
 // Bounded upward motion trial. A zero arm setting replays the input path.
-FIELD(arm, 0.)              // 1 optical, 2 load plateau, 3 timed
+FIELD(arm, 0.)              // 1 optical, 2 load plateau, 3 timed, 4 pressure test alone
 FIELD(style, 0.)            // 0 constant, 1 fixed friction, 2 small patch
 FIELD(start, 0.18)          // s start after establishing the initial grip
 FIELD(up, 0.02)             // m target hand height
@@ -31,3 +31,37 @@ FIELD(viscosity, 0.)        // N s/m opposing relative velocity
 FIELD(center_hz, 42.)       // position filter
 FIELD(balance_fraction, 0.12) // maximum split divided by pressure
 FIELD(balance_limit, 0.18)  // N maximum split per finger
+// Additional experiments. An active test asks if a small bounded squeeze
+// can still raise the carried load during slow upward travel.
+FIELD(test, 0.)             // 1 also require a load test to certify departure
+FIELD(test_wait, 0.026)     // s minimum pressure test
+FIELD(test_step, 0.16)      // fractional increase in grip
+FIELD(flat, 0.17)           // fraction of best loading slope for plateau
+FIELD(noise, 0.016)         // N minimum detectable load change
+FIELD(verify, 0.07)         // fractional load growth to reject the plateau
+FIELD(freeze, 0.)           // s identical samples before withdrawal, 0 disables
+FIELD(rescue, 0.)           // 1 load loss, 2 relative travel, 3 either
+FIELD(deficit, 0.18)        // detected fractional loss of expected shear
+FIELD(min_time, 0.003)      // s persistent deficit before action
+FIELD(motion, 0.00017)      // m measured movement beyond previous extension
+FIELD(catch_step, 1.5)      // factor for movement alone
+FIELD(catch_limit, 2.)      // max cumulative increase above pre-event grip
+FIELD(catch_rise, 185.)     // N/s schedule during emergency grip
+FIELD(catch_gain, 1.12)     // spare grip on measured capacity
+FIELD(repeat, 0.05)         // s time to observe result before next action
+FIELD(refit, 0.)            // s to refine force after the first deficit
+FIELD(learn, 0.)            // s time constant to correct estimated weight in hold
+FIELD(yield_speed, 0.)      // m/s optional authorized downward hand response
+FIELD(yield_delay, 0.002)   // s travel command delivery
+FIELD(yield_accel, 0.008)   // s accelerate downwards
+FIELD(yield_brake, 0.038)   // s slow downward motion
+FIELD(recover, 0.14)        // s return hand to prior altitude
+FIELD(sprint, 0.)           // m/s time-limited shift rate of the normal reference
+FIELD(sprint_time, 0.032)   // s duration after a detected loss
+FIELD(impulse, 0.)          // m/s accumulated velocity deficit to trigger
+FIELD(tolerance, 0.024)    // fraction of supported load ignored in this integral
+FIELD(catch_tau, 0.)        // s smooth the approach to a higher force target
+FIELD(cap_rate, 0.)         // s high-force slew taper above 5 N
+FIELD(lock_time, 0.)        // s after trajectory until weight learning closes
+FIELD(slope_check, 0.)      // require weak growth after testing for support
+FIELD(confidence, 0.)       // minimum early loading rise in units of noise
