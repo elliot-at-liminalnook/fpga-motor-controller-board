@@ -1,5 +1,5 @@
 {
-  "boundaries": "4cd6788439a19a930f056b4c88b5db577034db6793fef1ff498fbcc3a40fa4d7",
+  "boundaries": "d33f1749224c7ad8cbbb5e9a40b838c326f5da62ac72d6bd9a710cc5a60a5952",
   "checks": {
     "clarke.csv": "18fec65fbf388175b7b4ab8c98017e423d3cffb5441d34e44804a6108a776f6b",
     "clock-mutations.csv": "6c2ecd6aada9de0d188c1e15309318fa3135ef852263cd05ad279d3f07865e23",
@@ -298,33 +298,41 @@
         "V7"
       ],
       "identities": {
+        "docs/rev-c/COMMAND-FIT.md": "08e8f4b3ae9a6c823fba2d236c5217c8c8fd1f4fa922cb850d70364f02fa17e9",
         "docs/rev-c/COMMANDS.md": "980863e6eb03e6a4b78606ddca44705f4f24d37599b4b35ba0bcd1353ea24bbc",
         "docs/rev-c/INTERACTION.md": "a0904de1127f9c6267674aa790883751608fe462342151a3ec9351bcbae3c40b",
-        "docs/rev-c/REACTION.md": "e72efdb97b8f01f1f3309edcfc9b9a5392b320d5b96b61fb6e56ae1ced3f12ba",
+        "docs/rev-c/REACTION.md": "89ba71448154856ff64eecbee2e125d49084548b15ce9daea72e6b53b937118b",
+        "docs/rev-c/REQUEST-REPORT.md": "5d237d50ab9a67b287c0d720b4752d2d225cd93a0320fc2f2fdac6db40ba26ae",
         "docs/rev-c/TWO-COMMANDS.md": "c9794c16d839e9ff57cde206b549402b056e744bedcc43e7baeea6fcd91a51dd",
+        "revc/evidence/command-fit.json": "59d180864dc5acc00cf5f14b40b2e52ae8e715ec9f00258cb17ed28d9c818e8c",
         "revc/evidence/dual-input.json": "b8058ad2e560ec611eb153780ca2448c600bd62e928fa5e9597b7b076a58bc5c",
         "revc/evidence/interaction.json": "fdc4d4c37c13429ea0e1998960b790b3fca72ed34bf61fcbbbc932af153d4270",
         "revc/evidence/link-latency.json": "166e72389f1793fa7796f91c1c98d589491b658dd301b6b7f75709e136dda82a",
+        "revc/evidence/request-report.json": "6992770913c4d8661f9e1ea10f87e18dc0075368963881c1dd682d24476a7fe1",
         "revc/evidence/route.json": "e918b6b6d2c9f79d4f5b8f4176920bf8c63aac38391234ac67978de161689717"
       },
       "key": "CTL2",
       "kind": "O",
-      "missing": "Verify multi-axis interpolation, acceleration and speed limits, braking and contact under worst admitted communication and task delays.",
-      "observation": "Each queue survived timestamp rollover. In separate timing tests, a scheduled round trip took 2.05\u20133.00 ms to begin changing the torque reference.",
+      "missing": "Check fast local correction and independent authority together. Include contact, a corrupted sign, braking, interpolation bounds and communication loss.",
+      "observation": "The first millisecond of a normal lift cannot pass the independent torque ramp check. A scheduled round trip took 2.05\u20133.00 ms to start changing the reference.",
       "question": "Schedule a motion",
       "records": [
+        "command-fit",
         "link-latency",
+        "request-report",
         "dual-input",
         "route",
         "interaction"
       ],
       "reports": [
+        "COMMAND-FIT",
         "REACTION",
+        "REQUEST-REPORT",
         "TWO-COMMANDS",
         "COMMANDS",
         "INTERACTION"
       ],
-      "state": "Partial"
+      "state": "Counterexample"
     },
     "CTL3": {
       "behavior": "Automatic motor identification and calibration with bounded excitation, abort and explicit commissioning authorization.",
@@ -711,7 +719,7 @@
         "V10"
       ],
       "identities": {
-        "docs/rev-c/FINDINGS.md": "a4257d24e8f9417577a88fa0c6fe125eed690eeb37a65fdb58e7184b991f2941",
+        "docs/rev-c/FINDINGS.md": "156b3860465cb7b9c43a9a091c55292260caca9cdceb3e948b3c89d023603539",
         "docs/rev-c/GATE-RANGE.md": "459c7041d1a6edbfeb2dff204c12c4837e93933cf1c8ca8fc7e3644d0a632946",
         "docs/rev-c/INFLUENCE.md": "389faa331af769bad88c5822f4fb80afaf0f996be01f099eb406a7aed243bb71",
         "docs/rev-c/PARTNER.md": "6ec93e171ebd258c2b99e8515d32c127575e08c82c52d0cde0bce0abe99f871a",
@@ -1075,5 +1083,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "8f0eb6afcc8c448961adae8cdb8c5a162ef2b029d04c8a22ed6605cddda63efd"
+  "script": "4cbbaab86426c3030973a7ed8dcbc05b3ebc76bf00cc70c5ef217affc565b016"
 }

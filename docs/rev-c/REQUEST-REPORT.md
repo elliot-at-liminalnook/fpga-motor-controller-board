@@ -2,6 +2,8 @@
 
 **Use a signed request as an extra check in torque mode.** The separate processor can compare the request that entered the motor controller with the one it received independently. Keep the sensor and pulse checks. A controller that reports the right number while using the wrong one can still fool this comparison.
 
+**Keep this comparison specific to torque mode.** The [arm compatibility test](COMMAND-FIT.md) found that the local position controller can request legitimate changes which this monitor must reject. The results below assume matching torque ramps.
+
 ## One extra word changes what the monitor can see
 
 The [motor program](../../revc/m4/share_request.h) reports the current it used after limiting. It rounds to one eighth of a converter count. The [receiving program](../../revc/m0/request_stage.c) compares that integer with its own [interpolated reference](INTENT.md). Allow one unit for independent rounding of the endpoints and intermediate values. One unit represents 0.671 mA on the precision joint, 3.05 mA on the arm and 6.10 mA on the heavy drive. This tolerance applies to digital commands. Actual current carries more uncertainty.

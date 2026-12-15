@@ -262,6 +262,8 @@ Across [six voltage and winding pairs](docs/rev-c/OPERATING-AUDIT.md), the fixed
 
 The [reaction audit](docs/rev-c/REACTION.md) found a legitimate contact reversal between network points. Give the arm local authority to respond within independent limits. How the monitor distinguishes that retreat from an erroneous reversal remains open.
 
+The [independent torque ramp](docs/rev-c/COMMAND-FIT.md) would reject the first millisecond of the ordinary arm lift. The command format conflict moves CTL2 to counterexample. All ten gates remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

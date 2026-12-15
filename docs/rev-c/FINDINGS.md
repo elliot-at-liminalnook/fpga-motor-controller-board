@@ -4,6 +4,8 @@
 
 [Decision](DECISION.md) · [Input hashes and outcomes](../../revc/evidence/reconcile.json) · [Recalculated energy](../../revc/evidence/reconcile-motion.csv) · [Deliberately broken inputs](../../revc/test/test_reconcile.py)
 
+**A separate audit found incompatible command formats.** The [timed queue](REACTION.md) takes too long to explain some recorded reactions. The [torque check](COMMAND-FIT.md) would reject even ordinary arm requests. Preserve both results when comparing architectures.
+
 ## Independent energy integration keeps the same winner
 
 The 97 ms lift and return had the same ordering after integrating recorded input current at 26.1 V. The largest relative difference over all 12 movements was 0.482% after rounding upward. The difference between the two closest ordinary lifts exceeded 13% of the lower value.

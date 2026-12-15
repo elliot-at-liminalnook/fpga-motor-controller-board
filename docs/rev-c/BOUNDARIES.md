@@ -16,6 +16,8 @@ The original digital test article clips requests at 30 A. A 60 A trial uses a ge
 
 **The [arm review](decision.html) executes motor software in an emulator.** It uses a separate instance for each motor. The [capture calculation](ARM-CAPTURE.md) and [current calculation](PROCESSOR.md) execute compiled instructions. The host mechanics, position controller, supply, task schedule, switch transitions, sensor transfer, independent shutdown and brakes use models. See the [flexible arm](FLEX-ARM.md) and [cable inventory](ROUTED-ARM.md). The [FPGA review](review.html) uses the logic path above. Neither path includes a complete production electronics design.
 
+**One interface is incompatible.** The [signed torque comparison](COMMAND-FIT.md) rejects the pattern of requests stored in the arm recordings. The arm model uses a local witness of its own request. The separate monitor expects independently authorized ramps. No combined arm trial demonstrated operation with that monitor.
+
 A comparison uses the same installed functions and loading assumptions where stated. The fast FPGA clock tests, processor timing tests, commercial specifications, mechanical tests and isolated circuit simulations cover different configurations. A strong result on one path cannot fill a missing test on another.
 
 ## Each shortcut has a consequence and an exit test

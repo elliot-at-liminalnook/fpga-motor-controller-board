@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C independent permission for CTL2.** Preserve the [torque format counterexample](docs/rev-c/COMMAND-FIT.md). Require independent evidence for a legitimate local retreat and for blocking a corrupted command under the same plan. Cross-check the first millisecond of an ordinary lift before comparing faster motions. Never widen a tolerance to make a test pass.
+
 **C timing audit.** Preserve the actual [force reversal and receiver tests](docs/rev-c/REACTION.md). Check when a new event can change the command, actual switching and hand force separately. Test local two-joint corrections with the independent direction check active. Keep the 1 kHz network and 2 kHz local response as separate proposals.
 
 **C placement audit.** Recheck the [placement choice](docs/rev-c/OPERATING-AUDIT.md) at the actual assumed drive voltages. Compare completed motions, trip cause and remaining position margin. Suppress energy rankings for incomplete moves.

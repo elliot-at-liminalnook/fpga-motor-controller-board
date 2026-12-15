@@ -260,6 +260,8 @@ Preserve the [operating comparison](../docs/rev-c/OPERATING-AUDIT.md) at 24.795,
 
 **Test [the contact reversal](../docs/rev-c/REACTION.md) locally.** At 139.50 ms, `region_touch` changed the requested shoulder current from +3.73 to −22.52 A. Verify the position task, independent permission and timed queues together. Retain stale measurements and a deliberately inverted request.
 
+**Keep the [permission conflict](../docs/rev-c/COMMAND-FIT.md) open.** The torque-mode decoder cannot accept the arm’s legitimate ten-frame steps. A second copy of the local output cannot independently establish intent. Repeat the ordinary start, contact and a corrupt reversal. Require the independent electrical trip in every case.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

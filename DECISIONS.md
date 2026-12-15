@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C131 · engineering, December 15 UTC.** The [torque monitor](docs/rev-c/COMMAND-FIT.md) and the arm’s local requests cannot operate together unchanged. Of 22,626 complete axis intervals, 20,849 admitted no matching one-millisecond ramp. Keep independent permission. Require a combined motion and authority experiment before fixing the compute architecture.
+
 **D-C130 · engineering, December 15 UTC.** Keep the fast two-joint response near the arm. In [60 queue cases](docs/rev-c/REACTION.md), returning a new event through the regular network schedule took 2.05–3.00 ms to begin changing a torque reference. Seven stored withdrawals had already peaked by their corresponding times. Recheck legitimate reversals and corrupted sign changes together. No new force prediction follows from the queue test.
 
 **D-C129 · engineering, December 15 UTC.** The [66 placement replays](docs/rev-c/OPERATING-AUDIT.md) support the stationary shoulder arrangement. It used 44.5–45.1% less energy than the motor-mounted arrangement for an equal 97 ms rise and return. Keep the faster case outside established capability. Both fixed placements reached the shaft threshold in all six electrical conditions.

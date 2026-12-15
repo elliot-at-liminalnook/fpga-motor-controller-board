@@ -403,3 +403,7 @@ Run `python3 -B -m revc.operating_audit` for the [66-run placement replay](../do
 ## Check whether feedback can arrive in time
 
 Run `python3 -B -m revc.link_latency`. The [queue audit](../docs/rev-c/REACTION.md) executes the existing C++ receiver for 20 event times and three paths, plus three rejected corrections. It reads 41 arm recordings separately. A reference change, a current reversal and a hand reaction occur at different times. No delayed plant or local permission path is simulated by this command.
+
+## Check the torque and motion interfaces against each other
+
+Run `python3 -B -m revc.command_fit` and `python3 -B -m unittest revc.test.test_command_fit`. The [interface check](../docs/rev-c/COMMAND-FIT.md) compiles native versions of the original report and permission functions in `revc/out`. It reuses saved arm requests. A successful replay reproduces the conflict. It leaves the joint experiment with both paths connected open.

@@ -8,7 +8,7 @@
 2. **Shared gateway** Schedules traffic for up to four independent motor processors. The motors keep separate command histories and expiration times.
 3. **Motor controller** Reads the rotor and the joint. Adjusts three winding currents to produce turning effort. Sends the new state back to the motion controller.
 
-**The local loop must finish on time.** The [network model](FLEET.md) sends a new point every millisecond. The [arm simulation](FLEX-ARM.md) calculates position corrections every half millisecond and motor current every 50 microseconds. The proposed product needs to execute the fast corrections locally. The arm experiment supplied the two-joint correction from a simulated host. A [round trip](REACTION.md) on the regular schedule took 2.05–3.00 ms just to begin changing the reference. The local correction and its independent check still need a combined test.
+**The local loop must finish on time.** The [network model](FLEET.md) sends a new point every millisecond. The [arm simulation](FLEX-ARM.md) calculates position corrections every half millisecond and motor current every 50 microseconds. The proposed product needs to execute the fast corrections locally. The arm experiment supplied the two-joint correction from a simulated host. A [round trip](REACTION.md) on the regular schedule took 2.05–3.00 ms just to begin changing the reference. The [independent check](COMMAND-FIT.md) expects a smoother command than the arm actually sends. That would stop an ordinary lift.
 
 [Watch the lift](decision.html) · [Check clock alignment](SYNCHRONY.md)
 

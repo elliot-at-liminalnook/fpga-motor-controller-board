@@ -42,7 +42,7 @@ The [request comparison](../../revc/evidence/link-latency-requests.csv) covers b
 
 ## Prove that an independent check can allow a legitimate retreat
 
-**The missing test is a local correction with the independent monitor active.** The separate [permission receiver](INTENT.md) checks a one-millisecond ramp. With one retry its estimated completion was 878.2 µs. That fits the scheduled point in this comparison. It does not explain how an unexpected local reversal earns permission. Simply accepting a changed sign could conceal the [wrong-direction fault](TWO-COMMANDS.md).
+**The [interface test](COMMAND-FIT.md) shows that the independent torque monitor cannot accept these corrections unchanged.** The separate [permission receiver](INTENT.md) checks a one-millisecond ramp. With one retry its estimated completion was 878.2 µs. That fits the scheduled point in this comparison. It does not explain how an unexpected local reversal earns permission. Simply accepting a changed sign could conceal the [wrong-direction fault](TWO-COMMANDS.md).
 
 1. Execute the two-joint position and contact calculation locally in a simulation. Use delivered sensor words and timed network points. Keep expiry, power limits, hard stop and mechanical support independent.
 2. Test a genuine retreat, the same reversal inserted by corrupting the command, a frozen force signal, asymmetric packet loss and a gateway failure. Record what evidence permits each local change and which circuit can veto it.

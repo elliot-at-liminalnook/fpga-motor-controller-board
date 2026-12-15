@@ -4,6 +4,8 @@
 
 [Read the architecture study](docs/rev-c/index.html) · [Watch the simulated arm](docs/rev-c/decision.html) · [See the digital implementation](docs/rev-c/BOUNDARIES.md) · [Learn the terms](docs/rev-c/GUIDE.md)
 
+**Keep motion planning and independent permission distinct.** A [feedback round trip](docs/rev-c/REACTION.md) through the regular schedule cannot reproduce the local contact response. The [torque monitor](docs/rev-c/COMMAND-FIT.md) expects smooth ramps and would reject the first millisecond of the simulated lift. A viable implementation needs independently bounded local corrections. Keep the fast trip and mechanical support in either design.
+
 ## Proposed Revision B architecture
 
 **The rest of this document preserves the B proposal.** The owner stopped B on [engineering hold](board/rev-b/HANDOVER.md). The two-motor board and single-motor reference prices below describe earlier options.
