@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C gate supply.** Compare charging over repeated cycles and during startup at both signs of phase current. Require evidence for actual floating supply voltage, readiness, pin excursions, repetitive diode stress and a restart without unintended motion. The [charge comparison](docs/rev-c/REFRESH.md) supplies proposed test points.
+
 **C switching evidence.** Separate channel overlap, capacitive charging, driver output voltage, transistor gate voltage and energy. Compare both edges at either current sign and near zero. Distinguish repetitive transient allowances from ordinary use. The [reference comparison](docs/rev-c/TRANSISTOR.md) constrains claims of voltage and loss accuracy.
 
 **C timing challenge.** Carry unfinished computation into subsequent updates. Test the complete reaction deadline, sample identity, physical clock validity, capture expiry, queue and buffer reuse under independent clock errors. Keep a timeout that works when data and software progress both stop. The [crossed-clock requirements](docs/rev-c/ALIGNMENT.md) remain proposals.

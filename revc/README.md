@@ -205,3 +205,5 @@ Run `python3 -B -m revc.exchange` followed by `python3 -B -m revc.burst`. The [m
 Run `python3 -B -m revc.native packed`, `python3 -B -m revc.alignment` and `python3 -B -m revc.epoch` to exercise [current summation and continuous monitoring](../docs/rev-c/ALIGNMENT.md), including arithmetic equivalence, clock mismatch and missing reports.
 
 Run the [nonlinear comparison](../docs/rev-c/TRANSISTOR.md) and [driver checks](../docs/rev-c/GATES.md) in order. `revc.check` requires the cached original EPC2361 model, EPC90156 guide, LMG1210 and uP1966E PDFs for this group. Use the [source log](../docs/rev-c/datasheet-log.md) for the hashes, sources and terms. Individual checks without `--local` report a skip if the required input is absent.
+
+Run `python3 -B -m revc.gate_choices --local`, `python3 -B -m revc.gate_result` and `python3 -B -m revc.refresh --local` for the [gate tolerance](../docs/rev-c/GATE-RANGE.md) and [startup and recharge](../docs/rev-c/REFRESH.md) studies. The first two share the pinned transistor and driver inputs. The last requires the local driver, evaluation guide and transistor PDFs. The Nexperia readings have a pinned transcription only.

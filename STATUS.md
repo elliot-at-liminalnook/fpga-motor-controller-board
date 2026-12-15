@@ -76,6 +76,8 @@ The [continuous monitor timing check](docs/rev-c/ALIGNMENT.md) exposed a backlog
 
 The [nonlinear EPC2361 model](docs/rev-c/TRANSISTOR.md) agreed with both solvers in standalone charge tests. Only one of six measured reference transitions matched all timing and voltage screens. The [driver sweep](docs/rev-c/GATES.md) exposed a simulated pin excursion below −0.5 V and excessive simultaneous conduction with short delays. Voltage, heat and timing remain on hold.
 
+The [390 gate tests](docs/rev-c/GATE-RANGE.md) found 13 output-pin violations, one with a simultaneous 104.92 V transistor peak during a 60 V disturbance. Both solvers agreed on 35 refined comparisons. An [upper driver supply](docs/rev-c/REFRESH.md) can also fail to start or maintain voltage in the model. All 32 independent numerical comparisons agreed. Diode, capacitor, gate and switching measurements remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -1,0 +1,19 @@
+scenario,ohm,ticks,nominal_ns,complete,usable,pin,gate,voltage,transient,slope,ampere,no_flag,high_V,voltage_case,low_V,low_case,overlap_A,overlap_case,maximum_charge_nC,switch_uJ,switch_case
+operation,1.5,10,59.52381,30,30,4,0,0,0,0,0.0,26,93.989508,long 0 A,-0.92135263,long 0 A,0.00014934635,short 30 A,0.00053990543,20.412506,low_supply 30 A
+operation,2.2,10,59.52381,30,30,1,0,0,0,0,0.0,29,86.750329,long 0 A,-0.55649247,long 0 A,0.00025007121,short -30 A,0.001058343,21.686179,low_supply 30 A
+operation,3.3,10,59.52381,30,30,0,0,0,0,0,0.0,30,77.869072,long 0 A,-0.27208404,long 0 A,0.00095452961,short -30 A,0.0042435187,23.771574,low_supply 30 A
+operation,4.7,10,59.52381,30,30,0,0,0,0,0,0.0,30,69.993999,long 0 A,-0.17558031,long -30 A,0.0088459077,short -30 A,0.041368607,26.43533,low_supply 30 A
+operation,2.2,6,35.714286,30,30,0,0,0,0,0,0.0,30,86.76077,long 0 A,-0.49112445,long 0 A,0.0044684227,short -30 A,0.016146934,18.827033,low_supply 30 A
+operation,3.3,8,47.619048,30,30,0,0,0,0,0,0.0,30,77.882634,long 0 A,-0.24581866,long 0 A,0.0045964437,short -30 A,0.019647175,22.33441,low_supply 30 A
+peak,1.5,10,59.52381,20,20,4,0,0,0,0,0.0,16,78.20492,static -60 A,-0.52430139,long -60 A,0.0001236833,short -60 A,0.00051450505,48.972592,low_supply 60 A
+peak,2.2,10,59.52381,20,20,0,0,0,0,0,0.0,20,74.871571,long -60 A,-0.42097022,long -60 A,0.00027514071,short -60 A,0.0011025909,53.205914,low_supply 60 A
+peak,3.3,10,59.52381,20,20,0,0,0,0,0,0.0,20,70.168848,long -60 A,-0.31831161,long -60 A,0.0010505875,short -60 A,0.0045986546,60.160108,low_supply 60 A
+peak,4.7,10,59.52381,20,20,0,0,0,0,0,0.0,20,67.331692,long -60 A,-0.23280867,long -60 A,0.0078950975,short -60 A,0.038421128,69.036134,low_supply 60 A
+peak,2.2,6,35.714286,20,20,0,0,0,0,0,0.0,20,74.577208,long -60 A,-0.42097022,long -60 A,0.0029071238,short -60 A,0.01116128,46.758341,low_supply 60 A
+peak,3.3,8,47.619048,20,20,0,0,0,0,0,0.0,20,70.079198,long -60 A,-0.31831161,long -60 A,0.0041377718,short -60 A,0.017065565,56.924729,low_supply 60 A
+branch disturbance,1.5,10,59.52381,15,15,3,0,1,0,0,0.0,12,104.92141,brake_long 0 A,-0.97152946,brake_long 0 A,0.00014679756,brake_short -30 A,0.00060761847,40.99922,brake_long -60 A
+branch disturbance,2.2,10,59.52381,15,15,1,0,0,0,0,0.0,14,96.167272,brake_long 0 A,-0.55401037,brake_long 0 A,0.00030696857,brake_short -60 A,0.001273954,45.753466,brake_long -60 A
+branch disturbance,3.3,10,59.52381,15,15,0,0,0,0,0,0.0,15,86.49461,brake_long 0 A,-0.33071273,brake_long -60 A,0.0011328825,brake_short -60 A,0.0053913259,52.666813,brake_long -60 A
+branch disturbance,4.7,10,59.52381,15,15,0,0,0,0,0,0.0,15,78.669326,brake_long 0 A,-0.23722506,brake_long -60 A,0.0096898618,brake_short -30 A,0.048566044,59.946142,brake_long -60 A
+branch disturbance,2.2,6,35.714286,15,15,0,0,0,0,0,0.0,15,96.155585,brake_long 0 A,-0.48856048,brake_long 0 A,0.0044887389,brake_short -30 A,0.019098126,39.160464,brake_long -60 A
+branch disturbance,3.3,8,47.619048,15,15,0,0,0,0,0,0.0,15,86.486394,brake_long 0 A,-0.33071273,brake_long -60 A,0.0050246203,brake_short -30 A,0.022611851,49.362023,brake_long -60 A

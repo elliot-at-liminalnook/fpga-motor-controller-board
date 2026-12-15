@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C38 · engineering, December 15 UTC.** Carry 3.3 Ω and 4.7 Ω into the [refined switching study](docs/rev-c/GATE-RANGE.md). Preserve the 92% maximum duty in the processor fixture. Compare a local 4.95 V supply floor and larger diode against the [original example](docs/rev-c/REFRESH.md). No gate hardware or operating limits have been selected.
+
 **D-C37 · engineering, December 15 UTC.** Keep the existing ten-clock handoff in the motion fixture. [Both switching directions](docs/rev-c/GATES.md) must inform any proposed change in gate resistance or timing. A 10 ns example with higher resistance reduced the voltage peak but increased simultaneous current and loss. Only one of six [manufacturer waveforms](docs/rev-c/TRANSISTOR.md) met the revised comparison criteria.
 
 **D-C36 · engineering, December 15 UTC.** Use the existing message edge first for [monitor alignment](docs/rev-c/ALIGNMENT.md). Keep an independent timeout. Combine the range tests while summing and evaluate all three monitor routines in fast memory. A dedicated timing wire reduced displacement but gave no additional fault coverage in the comparison. Check actual timer routing and throughput before accepting either arrangement.

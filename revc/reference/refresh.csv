@@ -1,0 +1,9 @@
+part,revision,page,mA,typical_mV,upper_mV,conditions,url
+BAT46WJ,2022-10-01,4,0.1,175,200,pulsed 25 C ambient,https://assets.nexperia.com/documents/data-sheet/BAT46WJ.pdf
+BAT46WJ,2022-10-01,4,10,315,350,pulsed 25 C ambient,https://assets.nexperia.com/documents/data-sheet/BAT46WJ.pdf
+BAT46WJ,2022-10-01,4,50,415,475,pulsed 25 C ambient,https://assets.nexperia.com/documents/data-sheet/BAT46WJ.pdf
+BAT46WJ,2022-10-01,4,250,710,850,pulsed 25 C ambient,https://assets.nexperia.com/documents/data-sheet/BAT46WJ.pdf
+PMEG10010ELR-Q,2022-11-16,4,100,505,565,pulsed 25 C junction,https://assets.nexperia.com/documents/data-sheet/PMEG10010ELR-Q.pdf
+PMEG10010ELR-Q,2022-11-16,4,500,640,710,pulsed 25 C junction,https://assets.nexperia.com/documents/data-sheet/PMEG10010ELR-Q.pdf
+PMEG10010ELR-Q,2022-11-16,4,700,675,740,pulsed 25 C junction,https://assets.nexperia.com/documents/data-sheet/PMEG10010ELR-Q.pdf
+PMEG10010ELR-Q,2022-11-16,4,1000,710,770,pulsed 25 C junction,https://assets.nexperia.com/documents/data-sheet/PMEG10010ELR-Q.pdf

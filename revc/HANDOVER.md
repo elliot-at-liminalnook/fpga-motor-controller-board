@@ -74,6 +74,8 @@ Use [continuous timing](../docs/rev-c/ALIGNMENT.md) for the two-processor option
 
 Read [the reference mismatch](../docs/rev-c/TRANSISTOR.md) and [both switch directions](../docs/rev-c/GATES.md). Keep the verified local input files private. Do not infer a voltage margin from convergence. Assess gate timing, bias loss, negative phase voltage and heating jointly.
 
+Use [the reconciled gate study](../docs/rev-c/GATE-RANGE.md) for candidate handoffs. The first sweep left 24 settling questions. All 35 selected cases agreed after refinement in both solvers. Include the [charging limits](../docs/rev-c/REFRESH.md) in any timing comparison. Verify recharge and startup separately from the control processor's duty limit. The numerical evidence cannot qualify a real floating supply.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

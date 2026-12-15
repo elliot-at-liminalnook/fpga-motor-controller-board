@@ -1,0 +1,141 @@
+{
+  "evidence": {
+    "refresh-grid": "54a864fc9bd48c100be4795be267aba6b2a34b095c29ed7d9c07d557002cb308",
+    "refresh-margin": "e14287a53a6c96df1d55229ae6cf46e82922709882cc35da41b98de2d94cfce0",
+    "refresh-solver": "ce307cc318be9f78b75d30f68792833c688b86253126eae0f4905f975711d411",
+    "refresh-start": "1d78ba805841063d105efbc3019a995730023c97a165754b25fda6c3e87b636d"
+  },
+  "inputs": {
+    "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+    "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+    "reference/refresh.csv": "bbbb9adf6fab1c599aeda294b66f3e94a530aac9823583fe3988b6d378c6ff6e",
+    "refresh.py": "dc4f30682834bddde15c18aa8671ab478ce6bbbb5694e70c02f3292bbfead3ef",
+    "spice.py": "0b939e1735c24ed5a230f0aaa48d1683eb492bb2960f1a5b1d6ea267279e7b5b"
+  },
+  "pdf": {
+    "epc2361": "dfd5f61b9406a5a7e9cb5816f0853f6c5cea632e47b782cd7c57c64638cafb58",
+    "lmg1210": "bf61f8480388e65d8bd8865db921f56bcdf2f00d869ad9881e3940848b7e352a",
+    "snvu572": "33e54f1e6f345950039292508e07c49f72535ad57343c4764188c61c4e71cfc1"
+  },
+  "profiles": [
+    {
+      "back_mA": 0.002,
+      "bias_mA": 0.52,
+      "diode_nC": 1.0,
+      "dynamics_nC": 0.5,
+      "gate_nC": 28.0,
+      "hot_mohm": 1.5,
+      "leak_mA": 0.15,
+      "lost_ns": 25.0,
+      "name": "reference",
+      "path_ohm": 0.5,
+      "ticks": 10,
+      "upper": false,
+      "vdd": 5.0
+    },
+    {
+      "back_mA": 0.002,
+      "bias_mA": 0.52,
+      "diode_nC": 1.0,
+      "dynamics_nC": 0.5,
+      "gate_nC": 28.0,
+      "hot_mohm": 1.5,
+      "leak_mA": 0.15,
+      "lost_ns": 25.0,
+      "name": "low rail",
+      "path_ohm": 0.5,
+      "ticks": 10,
+      "upper": false,
+      "vdd": 4.75
+    },
+    {
+      "back_mA": 0.002,
+      "bias_mA": 0.52,
+      "diode_nC": 1.0,
+      "dynamics_nC": 0.5,
+      "gate_nC": 28.0,
+      "hot_mohm": 1.5,
+      "leak_mA": 9.0,
+      "lost_ns": 25.0,
+      "name": "gate leak",
+      "path_ohm": 0.5,
+      "ticks": 10,
+      "upper": false,
+      "vdd": 5.0
+    },
+    {
+      "back_mA": 0.5,
+      "bias_mA": 0.85,
+      "diode_nC": 3.0,
+      "dynamics_nC": 0.7,
+      "gate_nC": 34.0,
+      "hot_mohm": 2.0,
+      "leak_mA": 9.0,
+      "lost_ns": 53.0,
+      "name": "combined",
+      "path_ohm": 0.7,
+      "ticks": 10,
+      "upper": true,
+      "vdd": 4.75
+    },
+    {
+      "back_mA": 0.5,
+      "bias_mA": 0.85,
+      "diode_nC": 3.0,
+      "dynamics_nC": 0.7,
+      "gate_nC": 34.0,
+      "hot_mohm": 2.0,
+      "leak_mA": 9.0,
+      "lost_ns": 53.0,
+      "name": "regulated",
+      "path_ohm": 0.7,
+      "ticks": 10,
+      "upper": true,
+      "vdd": 4.95
+    },
+    {
+      "back_mA": 0.002,
+      "bias_mA": 0.52,
+      "diode_nC": 1.0,
+      "dynamics_nC": 0.5,
+      "gate_nC": 28.0,
+      "hot_mohm": 2.0,
+      "leak_mA": 0.15,
+      "lost_ns": 25.0,
+      "name": "upper rail",
+      "path_ohm": 0.5,
+      "ticks": 10,
+      "upper": false,
+      "vdd": 5.25
+    }
+  ],
+  "solvers": {
+    "exe": "/nix/store/xmcdxf82pwjly2chykywmqw6aryf8jwp-xyce-7.10.0/bin/Xyce",
+    "ngspice": {
+      "contributors": "ngspice team and Berkeley",
+      "license": "Berkeley and component notices in the ngspice distribution",
+      "package": "ngspice 47-1",
+      "sha256": "3e0f126c93dc66ac2b80ac3043eba5c57b0ee545aa323cdc06f59b3d86f6a70e",
+      "upstream": "https://ngspice.sourceforge.io/"
+    },
+    "nix_pins": {
+      "nix_runtime.py": "c5d42eab7a0d5a183e5a2cbe3e7180ca7d6bead853410317a6648fcd3a24ed0c",
+      "provenance.py": "63b5fad11876f3933b48b93360b810c4201a7212dc76c12a1fc45084104afe36",
+      "xyce-runtime.json": "577d9c47ef8d7ce629755296c76c29fe314e5a2cf5b56654a12c1acdd286057a"
+    },
+    "packages": 17,
+    "xyce": {
+      "authors": "National Technology & Engineering Solutions of Sandia, LLC and Xyce contributors",
+      "commit": "a592a42ae7472151d1c8e3bca0ca62d27476f2f3",
+      "git_tree": "36a2f69ed8a0731e879c86636ed5b308b4f3f7ee",
+      "github_verification": "unsigned",
+      "license": "GPL-3.0-or-later",
+      "notices": {
+        "COPYING": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      "sha256": "db520c6376f8acda00ea87fae62da9af355b4e62448ef3aa947259a96d5cd882",
+      "url": "https://github.com/Xyce/Xyce",
+      "version": "Release-7.10.0"
+    }
+  }
+}
