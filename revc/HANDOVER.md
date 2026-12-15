@@ -172,6 +172,8 @@ Rebuild [the uncertainty comparison](../docs/rev-c/INFLUENCE.md) from the record
 
 Check [disconnect headroom](../docs/rev-c/CUTOFF-ROOM.md) at the capacitor, including delays. Distinguish the terminal measurement, external current, and internally stored energy. The combined estimate preserves the original comparison and does not waive the sharing or switching limits.
 
+Start from [the voltage detector comparison](../docs/rev-c/VOLTAGE-VETO.md) for a local cut. The comparator and reference use assumed ramp, filter and terminal error bounds. Test single faults in the sensed path, reference, supply and output latch. Preserve separate branch and support checks.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

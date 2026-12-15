@@ -174,6 +174,8 @@ An [offline SALib comparison](docs/rev-c/INFLUENCE.md) evaluated 15 engineering 
 
 The [refined voltage bound](docs/rev-c/CUTOFF-ROOM.md) covers 468 stored trajectories and 29 matching solver pairs. It moves 37 cases across the study budget. The 43.5 V, 10 µs heavy case still reaches a sufficient estimate of 50.09 V against a 50 V budget. No physical cutoff has been verified.
 
+The [voltage cutoff comparison](docs/rev-c/VOLTAGE-VETO.md) checks 5,400 settings. A 100 ns disturbance case fits five common settings for one nine-cell option. The 300 ns case leaves none. No device has a verified in-system turn-off delay.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

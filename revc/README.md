@@ -305,3 +305,5 @@ Run `python3 -B -m revc.cell_curves` and `python3 -B -m revc.source_window` for 
 Run `python3 -B -m revc.influence` after the loaded source study for [global sensitivity](../docs/rev-c/INFLUENCE.md). This needs the verified cached SALib tree, the signed `python-packages.txt` archive set and `bwrap`. The script fails if any source identity, reference, analytical control or result changes. No fetch or installation occurs.
 
 Run `python3 -B -m revc.cutoff_room` for the [combined disconnect bound](../docs/rev-c/CUTOFF-ROOM.md). It reads existing time-domain and circuit tables. Use the original coast scripts to regenerate those simulations.
+
+Run `python3 -B -m revc.voltage_veto --local` to compare [independent voltage detectors](../docs/rev-c/VOLTAGE-VETO.md). Place the [four TI sheets](../docs/rev-c/datasheet-log.md#voltage-cutoff-depends-on-the-input-direction-and-test-level) in `docs/datasheets/revc` as `tlv3202.pdf`, `ref34.pdf`, `tlv4041.pdf` and `tps3701.pdf`. The script verifies hashes. Without `--local` it labels document validation skipped.

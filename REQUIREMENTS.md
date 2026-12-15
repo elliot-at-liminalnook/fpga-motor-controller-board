@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C voltage decision.** Check [both nuisance trips and late shutdown](docs/rev-c/VOLTAGE-VETO.md) using the correct input direction, overdrive, supply and loading. Preserve the independent inhibit, startup qualification, measured noise and complete turn-off tests.
+
 **C disconnect evidence.** Retain [both winding-energy bounds](docs/rev-c/CUTOFF-ROOM.md) and the lost-source simulations. Specify whether a threshold applies to the internal capacitor or the sensed terminals. Verify the full cutoff delay, individual switching stress and external energy paths separately.
 
 **C uncertainty study.** Compare [uncertainty contributions](docs/rev-c/INFLUENCE.md) with fixed reference cases and endpoint combinations. Treat ranges as explicit engineering assumptions. Record numerical convergence and model limitations separately.

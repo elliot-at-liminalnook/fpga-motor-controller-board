@@ -1,0 +1,73 @@
+{
+  "detectors": {
+    "TLV4051R1": {
+      "bias_nA": 5.0,
+      "delay_us": 0.36,
+      "error_mV": 12.0,
+      "od_mV": 100.0,
+      "ref": 1.2,
+      "supply": 3.3,
+      "timing": "typical, bias allowance assumed"
+    },
+    "TPS3701": {
+      "bias_nA": 25.0,
+      "delay_us": 28.1,
+      "error_mV": 3.0,
+      "od_mV": 10.0,
+      "ref": 0.4,
+      "supply": 24.0,
+      "timing": "typical, rising input at 24 V"
+    },
+    "separate": {
+      "bias_nA": 5.0,
+      "delay_us": 0.055,
+      "error_mV": 14.2,
+      "od_mV": 20.0,
+      "ref": 2.5,
+      "supply": 5.0,
+      "timing": "table delay with assumed ramp response"
+    }
+  },
+  "inputs": {
+    "revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "revc/actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "revc/cutoff_room.py": "659f585a4099e820598a6862d60872809566ec9e60172ef5bcf72295c94485fe",
+    "revc/evidence/rail-choice-storage.csv": "2e220201b3158f4f181618df73b578a80890f8f763d66032633de3bee4bf5694",
+    "revc/evidence/rail-choice-supply.csv": "ae78ce260754ef1b18a0e800c0fa2411ea4f997a3e7e999908aa7718dcf82925",
+    "revc/island.py": "d7e36ce7aa19b31c3224b05f4f275616b3e7b2d34896b0c6309878a1a5b9dcf6",
+    "revc/pricing.py": "5a06b084db42d3a265716297331654d7871079a37c29dedc3a40100d59fa6cd2",
+    "revc/reference/capacitors.csv": "89381772ab659c8a325b94395a133178fa5fdc0be37a5ec0eee064e342494999",
+    "revc/reference/interface-prices.csv": "15d77768e1fb7fd2fb1a449ba7539a1805afa9c3ad38db538ba5bfd8e701d18b",
+    "revc/reservoir.py": "b260c92b6fe2532ff79a5d55bdab0c458d0d4f4b4f57e09bcf72658d9c5460ff",
+    "revc/source_window.py": "16e0f5e90ef18629e34ed9f90ecfdcfca56e759955e6e46ec1071dea8a27f132",
+    "revc/voltage_veto.py": "53fa3b1ae6f22ffcdb248e5e64a9b9704f9a082f06a2c254a06689cbaae83aea"
+  },
+  "source": {
+    "ref34": {
+      "drawing": "SBAS804G pp6-7",
+      "sha256": "dae4f764918995a93cba6cf43b8cbd55852d28e9961fd38cdb532fd6f1f619a6",
+      "source": "https://www.ti.com/lit/ds/symlink/ref34.pdf"
+    },
+    "tlv3202": {
+      "drawing": "SBOS561C p5",
+      "sha256": "c906e41a02f11b40b9b2f748623dda778bc170d94a3cac9a4d402ee7cb9bfaf2",
+      "source": "https://www.ti.com/lit/ds/symlink/tlv3202.pdf"
+    },
+    "tlv4041": {
+      "drawing": "SNVSB04C pp2,6-7,14-17",
+      "sha256": "e93186cbdd27f092635a4a100d7d11fade6bf962901a1255dc657e44b42132e3",
+      "source": "https://www.ti.com/lit/ds/symlink/tlv4041.pdf"
+    },
+    "tps3701": {
+      "drawing": "SBVS240C pp5-6",
+      "sha256": "27c94a6c3a243bf539e98942d26f0bd9ed979c5775c12cf86b7c1a8c3d7d9560",
+      "source": "https://www.ti.com/lit/ds/symlink/tps3701.pdf"
+    }
+  },
+  "tables": {
+    "added": "3cbe1f75bc70b1d1cedb5410e5b140988d5e9ec08747e54c656adac71b9725e8",
+    "fixed": "6685348068b56e4a7faf5a0f60383eb347a5d6a1766d1cce9c0e6d64ff11b2ef",
+    "search": "b6504b1b0345eb06535ddb1da8eb66344958e31e211917a062952a41621d7a2b",
+    "sweep": "cd8a490f865eef6bf6fe8b94cd72deb45e93da18e7988416df51106dbccbf11f"
+  }
+}

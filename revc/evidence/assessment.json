@@ -403,10 +403,12 @@
         "docs/rev-c/DISTRIBUTION.md": "7bd04f256fb2b4be973f0291910deaea0b352757d2a1021621b52de8c0c5ac3d",
         "docs/rev-c/ISLAND.md": "64396ce56656668e225ff74d27a8ff7f21b085949e8522fbe006c10c1ff0d5e9",
         "docs/rev-c/REJECTION.md": "b05369792a949dcc0537226381acd10026b8774de1565d78e31f30a532b8ce36",
+        "docs/rev-c/VOLTAGE-VETO.md": "ebd4e832f25b292fe3d90476db273f2c3b3f7709adfdab302bac4092796a8cfc",
         "revc/evidence/cutoff-room.json": "ede3c8bb8e61512cf040c6a5da3b517a0444b940f72c1cbd2298e420bc02d61a",
         "revc/evidence/distribution.json": "c4a91f453dbd4d9930973d6f24e6b1e7834f10e3e2f5bb1fd92c84b25ede96bf",
         "revc/evidence/island.json": "517fbe4ea48e9162020ea884519eafd459bdfd4964395cbb0d66e282e4d145f7",
-        "revc/evidence/reject.json": "0848fd78e6e9872e6d3cbe7b164f7e2396b9c985741e7a154b8cbf3447e1736d"
+        "revc/evidence/reject.json": "0848fd78e6e9872e6d3cbe7b164f7e2396b9c985741e7a154b8cbf3447e1736d",
+        "revc/evidence/voltage-veto.json": "684d457c8bcf3ab71587ff8b7ba4489ee9c97b41bac189ea07e0e3ff21e69f35"
       },
       "key": "ELE3",
       "kind": "O",
@@ -417,13 +419,15 @@
         "reject",
         "island",
         "distribution",
-        "cutoff-room"
+        "cutoff-room",
+        "voltage-veto"
       ],
       "reports": [
         "REJECTION",
         "ISLAND",
         "DISTRIBUTION",
-        "CUTOFF-ROOM"
+        "CUTOFF-ROOM",
+        "VOLTAGE-VETO"
       ],
       "state": "Counterexample"
     },
@@ -865,5 +869,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "e138a90e8bd303caf17e2f0b09b87840e7658c99f207e9032738fb896522cef6"
+  "script": "a74a7c7ad97dafa5811d8797e7eb6fcb986945cd447c3f0b997e66bbce27f2b2"
 }
