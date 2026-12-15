@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C transfer integrity.** Treat the converter count snapshot and posting the next pulse as separate deadlines. Keep the [bank and corruption tests](docs/rev-c/BANKS.md), a full fresh-window check, sensor plausibility and a separate stop path. Preserve the known blind spot when plausible data and status agree.
+
 **C current validation.** Score the mean error at multiple stationary angles separately from the change in current, low-frequency ripple and a moving mean over a revolution. Test feedback choices on both [published sensor response models](docs/rev-c/MAGNETIC.md). Retain [all calibrated timing failures](docs/rev-c/EXTREMA.md) and [heated still cases](docs/rev-c/STILL.md).
 
 **C combined-path evidence.** Repeat timing and motion together after changing the sensor, converter window or encoder service. Identify an unintended braking current separately from a missed deadline. Keep [the high-speed failures](docs/rev-c/JOINED.md) and state the initial shaft angle in motion checks.

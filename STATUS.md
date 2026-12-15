@@ -66,6 +66,8 @@ The [current sensor comparison](docs/rev-c/NOISE.md) favors a second shunt on th
 
 [Magnetic feedback](docs/rev-c/MAGNETIC.md) met 56 calibrated means in seven-group motion tests but [temperature drift](docs/rev-c/STILL.md) missed 54 of 72 heavy stationary cases across magnetic variants. A [shunt timing correction](docs/rev-c/EXTREMA.md) reduced sensitivity to the filter without eliminating misses. Neither path resolves shared measurement faults.
 
+The [processor buffer trial](docs/rev-c/BANKS.md) reproduced the reference motor calculations and caught 2,190 injected corruptions. All ten plausible zero substitutions escaped. Twenty groups leave little time to inspect transfer counts.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

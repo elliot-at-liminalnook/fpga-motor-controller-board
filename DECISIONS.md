@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C33 · engineering, December 15 UTC.** Use separate circular buffers per converter as a processor trial. Read aligned pairs for even sample counts. The [buffer tests](docs/rev-c/BANKS.md) preserved all 12,800 controller updates. Twenty samples met the modeled pulse deadline but only 68 clocks remained before the next sample. Prefer the seven-group magnetic schedule for further tests pending timing evidence.
+
 **D-C32 · engineering, December 15 UTC.** Compare shunt and magnetic control with identical current commands, capture and switching. The [periodic calculation](docs/rev-c/EXTREMA.md) reduced 40 misses to 6 in the initial shunt sweep. [Magnetic feedback](docs/rev-c/MAGNETIC.md) passed new moving cases with seven groups but [drift at rest](docs/rev-c/STILL.md) favored the shunt. Do not transfer a success from one operating condition to another or change the feedback source without testing the transition.
 
 **D-C31 · engineering, December 15 UTC.** Advance the six-group, 60 kHz processor for comparison. Under the same [capture and sensing test](docs/rev-c/JOINED.md) its worst modeled timing margin was 1,091 clocks and its largest small-command mean error in the 24 motion cases was 8.46 mA. At 100 kHz a 47.74 rad/s zero command led to 0.315 A of braking. Keep 100 kHz as a separate option where winding peaks justify better sensing.

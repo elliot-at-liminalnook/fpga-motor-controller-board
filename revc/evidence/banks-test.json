@@ -1,0 +1,23 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "flags": 1440,
+    "ignored_lane_errors": 251543548,
+    "matched_pairs": 4294967296,
+    "valid_pairs": 16760836,
+    "windows": 36000,
+    "wrong_half_detected": 36000
+  },
+  "sources": {
+    "revc/m4/bank.h": "78f52be37a3ff3a9103fe41f99517bdb9294e70f77bf12ea3a52ca515e789767",
+    "revc/test/banks.cpp": "59cab53fc1a03663c5d07921142778ea7945c1392302961d45312d41bfa9532b"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

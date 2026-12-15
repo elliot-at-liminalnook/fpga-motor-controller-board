@@ -32,7 +32,7 @@ The [400 cases](../../revc/evidence/magnetic.csv) run compiled encoder and curre
 | 20, advanced 12 µs | 20 | 20 | −58 | Current estimate improved, calculation ran late |
 | 20, advanced 14.5 µs | 0 | 0 | 362 | Same phases, one group earlier |
 
-The [timing results](../../revc/evidence/magnetic-screen.csv) assume the converter readings are already arranged for the processor. Additional checks are needed on actual memory transfer, application scheduling and timing. The 20-group option delivers 4 MB/s of 16-bit data per axis versus 1.4 MB/s with seven.
+The [timing results](../../revc/evidence/magnetic-screen.csv) assume the converter readings are already arranged for the processor. The [buffer comparison](BANKS.md) now tests separate converter streams. Hardware transfer, application scheduling and physical timing remain open. The 20-group option delivers 4 MB/s of 16-bit data per axis versus 1.4 MB/s with seven.
 
 ## Motion alone does not settle the question
 

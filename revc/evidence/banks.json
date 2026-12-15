@@ -1,0 +1,175 @@
+{
+  "assembly": "72703a369cca16782921222fbbc726f5e14cb19ff48f95c2cc758cbeeeaa3e5e",
+  "clocks": {
+    "collect": {
+      "assembly": "38f8bd1b90eb719f80a0cf482d82ea32803c963da2f4a42eaa8e8a6ae37b88c4",
+      "costs": "b1a1cf60ea4301f2d6b7cec3e4d3278b61e241a0f7de806234825913280238e6"
+    },
+    "step": {
+      "assembly": "72703a369cca16782921222fbbc726f5e14cb19ff48f95c2cc758cbeeeaa3e5e",
+      "costs": "467c3f55bb8e051eb67f2c16c59048b1c6c7c23df434a9accb1a7cbb7fd69f14"
+    }
+  },
+  "code_hash": "103596b998a19c3d6a958be8ce6831abe6473cf7347a92fb8ab1c6c0291461fc",
+  "compile": [
+    "clang-23",
+    "--target=thumbv7em-none-eabi",
+    "-mcpu=cortex-m4",
+    "-mthumb",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-std=c11",
+    "-O3",
+    "-ffp-contract=off",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-nostdinc",
+    "-Werror",
+    "-Wall",
+    "-Wextra",
+    "-c"
+  ],
+  "delay": "3daed6d9046b0c4eaf846a95abc7cbc7726781e71ed5bdc45dd70999c8388a2b",
+  "function_bytes": 2516,
+  "groups": {
+    "20": {
+      "programs": {
+        "packed": {
+          "assembly": "68be2804d0913f6a47ece45c852e042082579f9faaa0d6339ac3d54b92285519",
+          "bytes": 1964,
+          "costs": "001ac83642905837297c3370a2498d4c91dafa366e3315ed127b8d51ca0f5f8d",
+          "sha256": "5dc6287b8a106a52dd6c244daee5726ced806d8421cf91a1cad3d3a6da9b241a",
+          "source": "376732395b60ef4cc0519b7d6e26eb60a5290e44ef899a45482eeb17ce80131e"
+        },
+        "scalar": {
+          "assembly": "3c8d2afbdc8ab69a861f86b22c02e41bd68a20a00e43d3bca70aad586f26dd16",
+          "bytes": 2112,
+          "costs": "da6c2298522eb927c8bb07402da1a06611fda300b87380fee6c7a28486ea07ce",
+          "sha256": "35024f45aafa59b158170e8e8c8676996ed21353aca2cdcc35eabbe738c4df40",
+          "source": "f38a9f0d241185ad7610a13b44c6853cc5934a9444a4415d139b4b299f9bbc59"
+        }
+      },
+      "stimulus": "1c4a3965869c193bbd54ad07d78b1c86cf3752006af2ff7eef25fc1ab40a1bbf",
+      "trace": "f1ace9ff6296abaac21b92622bbfe07d4c9144b02925d7ce905cec3d845b4219"
+    },
+    "6": {
+      "programs": {
+        "packed": {
+          "assembly": "619d3c172dddd963aa6fc619187bbc0162269049c387118cc4c9f21a50ef98a1",
+          "bytes": 2216,
+          "costs": "deb0b7fbe6da974bc653232ae1199465fe84a330df156356377a43ff366f3d5e",
+          "sha256": "afbe95bc27f0a0b967844962f705d8ac724739b56e4bdaa5425159c458d18015",
+          "source": "43313a7d7de00d374548af1023a29b7607239a139f85b0dcf2b9060ec270a54b"
+        },
+        "scalar": {
+          "assembly": "2a21b3597afc1aa0b23d6d75c9f05905ebb59961fc4f9d826336367db5e9893e",
+          "bytes": 2252,
+          "costs": "5b78e1a9b28ca4bb05da219d1ed8acd202ae8a112aa5ca699dea3bc542cec567",
+          "sha256": "7fa1a2f412292ceb8b46976ad9102474ec0dfb744664ca9fdd4bff33ce4def58",
+          "source": "f61f14427fa311799fc50001f55258433bb9ff0f87ea501ea670030062c5588b"
+        }
+      },
+      "stimulus": "4072068b19ece736c230cd4e78cca2ffce70f13acdcd7427962dc565461a6545",
+      "trace": "602887492b3b26fb5bb641d7ce0e0e291cdad86da2f9c873105344ef94686939"
+    },
+    "7": {
+      "programs": {
+        "packed": {
+          "assembly": "30a91df4343f8a88212d3434215d9402f5055e3b07d2a07b934921a23f028c3a",
+          "bytes": 2320,
+          "costs": "10dc443533d4bccef5918102436bd78dbe1649efe19dab8e025e4a475484f347",
+          "sha256": "06f630940f9b67c9fbe131108b3423f9ca403e8f8f891d417b01f9db25b43478",
+          "source": "4b5ea901fedddeb0a402097308069710d4680f7719038a8f8990db76364b5914"
+        },
+        "scalar": {
+          "assembly": "51425ba81706c7510134aedd1ab538632def93ce682553baa12ab04406943836",
+          "bytes": 2320,
+          "costs": "10dc443533d4bccef5918102436bd78dbe1649efe19dab8e025e4a475484f347",
+          "sha256": "06f630940f9b67c9fbe131108b3423f9ca403e8f8f891d417b01f9db25b43478",
+          "source": "b1014f773f08052b411fa930ea39e70528bf0c1d18385c63300f2fcfa95b6249"
+        }
+      },
+      "stimulus": "8686975c7aa3c131f00fbb30709c15d3c79efe0c804d0ecf8c957beee58af9ea",
+      "trace": "88e488c9fba07e9d62ddf32187c7209666f5045603b39fd4218b82a1150dd61e"
+    }
+  },
+  "inputs": {
+    "acquired.py": "5bbaa815e0bb1ff0653290e237916f9efc9c00755ae07b77d49d586a08d091bd",
+    "banks.py": "70ab02855c4b09bb8d536587db2a71becc5a127076bede674f09aff01eb8fd97",
+    "earlier.py": "c96e985ced5e2cb88852cd231c88d39873bc8e0b06f5c57bba321037d438acef",
+    "frontend.py": "2551509e54dd99ce40b56a717f485ddde308f9f73ffda5bd2f2d5ec44a9291a1",
+    "joined.py": "4a627494eb1471f237270cafb1c8fb207930148ffc99e772cc03e3b96c786298",
+    "m4drive.py": "3809cda919489ddc49f8ad60394dba407516643658ef084ab2315f76177a718a",
+    "m4run.py": "a1e264955ee401bd188c16b661455c41b3abc4cf78168bfb4d2e0af895862629",
+    "magnetic.py": "e39d65909b50a129246c1ff6a002888c916ff77f142b3c54c3ade418f330c337",
+    "quiet.py": "dab2c1a6f0c13b89bc4ee5483a19f75fe3c3fdf73c13fc1dbfa23318df966756",
+    "ranges.py": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+    "sensing.py": "fd666af884bfb8f748a3d8fe3110891b463c0d6fb49b49ffc3683e0fc963dc8a",
+    "service.py": "d3e9ad4bbe11110defe09793d9116b92b9fb94dc425f77e960711f88c67f5f6a",
+    "stage.py": "c33a79664e100bf1a9e82dc70ba074e38a84f720ce103fa9b5cc2a7a8196a20a"
+  },
+  "libraries": {
+    "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+    "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+  },
+  "native": [
+    "g++",
+    "-B/usr/bin/",
+    "-std=c++17",
+    "-ffp-contract=off",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/arch/usr/include",
+    "-L/arch/usr/lib"
+  ],
+  "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+  "phase": 96,
+  "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+  "reader": {
+    "assembly": "38f8bd1b90eb719f80a0cf482d82ea32803c963da2f4a42eaa8e8a6ae37b88c4",
+    "code_hash": "b38d551522e764f93b6ebd8a462db5858f95b4735a0ad1eb5f4a28e979140f64",
+    "function_bytes": 1064
+  },
+  "readings": "dd114f0744662718e5244fa7b8ba43f6db258875d1dcab3afc5cc44728ccc456",
+  "report": "ac8b33337fe88f0a01381de552cc6d382895e226ff91fafa113970d0f9c772fd",
+  "shared_objects": [
+    "ld-linux-x86-64.so.2",
+    "libLLVM.so.23.1",
+    "libc.so.6",
+    "libclang-cpp.so.23.1",
+    "libdebuginfod.so.1",
+    "libm.so.6",
+    "libstdc++.so.6",
+    "libzstd.so.1"
+  ],
+  "sources": {
+    "m4/assemble.c": "4764fbdd57d89e2eca0cc0f85afc88757002d0083c2757d453f1e33fbcbde9dd",
+    "m4/bank.h": "78f52be37a3ff3a9103fe41f99517bdb9294e70f77bf12ea3a52ca515e789767",
+    "m4/bank_test.hpp": "41eaf6a5110c4ff0cf1a60b4f749995fc4c826bb9da66c53856e423ea209a41c",
+    "m4/banks.cpp": "e9de8497cab3d476d73f8c530c1e1e95f95b3c0c8a9e0abaa4b973f47242dea8",
+    "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
+    "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+    "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+    "m4/front.hpp": "7438179a52b5f81612c73a4ed75e83ef2a70fa4ecead7cae0ec1f96d2d15a562",
+    "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+    "m4/magnetic.hpp": "647e60b75848d5c16f1a48811195664cedeeab778c724624505aaf98b92e663e",
+    "m4/pairing.h": "ffaf76bffa9a5deda9fee6ef5751779df1c2beddffbeb2e497195889e20217d0",
+    "m4/sampled.hpp": "1b1adb5890d0d26baa5405ddc6f32a953b95cc61ce6cd825ecdf7c4b5badfd28",
+    "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+    "m4/stream.hpp": "2e23d03a290d3dbbbb6d470729bba4585a4e5f819379743242c777562f13515c",
+    "m4/trace_cost.hpp": "4fd6f0021f1b11a0ec5d522b2d587b9e8dcddcbc3d0032946d01cf1cdd3dbbc0",
+    "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "plant/inline.hpp": "b6bb2936f05862ce8728f3d962bc7769eb2dae1fdf5a04c8900fc96d02f9baf8",
+    "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d"
+  },
+  "tools": {
+    "clang-23": "clang version 23.1.7",
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+    "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+  }
+}
