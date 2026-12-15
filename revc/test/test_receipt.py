@@ -1,4 +1,5 @@
 import unittest
+from unittest.mock import patch
 from tempfile import TemporaryDirectory
 from pathlib import Path
 
@@ -51,3 +52,38 @@ class Report(unittest.TestCase):
                         after.replace('return 1','return 0'),after.replace("'brakes'","'base'")]:
             with self.assertRaises(Mismatch):r.compatibility(before,changed,['base'])
         with self.assertRaises(Mismatch):r.compatibility(before,after,['brakes'])
+
+    def test_transcript(self):
+        with TemporaryDirectory() as tmp:
+            p=Path(tmp)/'run.log'
+            p.write_text(data(unit='Proof logs '+str(r.WORK)+'/proof-copy  \n'))
+            text=r.transcript([p])
+            self.assertNotIn(str(r.WORK),text)
+            self.assertIn('revc/out/proof-copy\n',text)
+            parts=list(r.unpack(text))
+            self.assertEqual(len(parts),1)
+            self.assertEqual(parts[0][:2],(p.name,r.digest(p)))
+            self.assertEqual(r.parse(parts[0][2]),r.parse(p.read_text()))
+            for altered in ('',text.replace('run.log','../bad.log'),
+                            text.replace('>> ','/tmp/'),text.replace('Check log','List')):
+                with self.assertRaises(Mismatch):list(r.unpack(altered))
+            for bad in ('/home/private/file','/tmp/user',r.MARKER+'junk'):
+                p.write_text(data(unit=bad+'\n'))
+                with self.assertRaises(Mismatch):r.transcript([p])
+
+    def test_readback_timing(self):
+        with TemporaryDirectory() as tmp:
+            a,b=Path(tmp)/'unit.log',Path(tmp)/'run.log'
+            a.write_text(data(r.check.COMMANDS[0],'Ran 3 tests in 1.7s\nOK\n'))
+            with patch.object(r.check,'COMMANDS',[r.check.COMMANDS[0],'revc.commercial']):
+                b.write_text(data())
+                with self.assertRaisesRegex(Mismatch,'overlap'):r.summary([a,b])
+                b.write_text(data().replace('13:37','13:38'))
+                text=r.transcript([a,b])
+                stages,rows=r.summary([a,b])
+                self.assertEqual(r.report(r.unpack(text)),(stages,rows))
+                self.assertEqual(stages[0]['tests'],[3])
+                self.assertEqual(rows[1]['log'],'run.log')
+                with self.assertRaisesRegex(Mismatch,'overlap'):r.summary([b,a])
+                with self.assertRaisesRegex(Mismatch,'Repeated'):r.report(r.unpack(text+text))
+                with self.assertRaises(Mismatch):r.report(r.unpack(text+'Failed capture\n'))

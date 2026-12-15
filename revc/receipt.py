@@ -8,6 +8,7 @@ import ast
 import csv
 from datetime import datetime
 import json
+import math
 import re
 import subprocess as sp
 
@@ -17,6 +18,8 @@ from .baseline import tab,save
 
 META = EVIDENCE/'study-replay.json'
 TABLE = EVIDENCE/'study-replay.csv'
+TRANSCRIPT = EVIDENCE/'study-output.txt'
+MARKER = '==== Check log '
 DONE = 'All recorded outcomes reproduced. Unresolved engineering findings remain on hold.'
 
 
@@ -26,6 +29,7 @@ def parse(content):
     units,rows,count,command,started = [],[],None,None,None
     done = unit_ok = False
     for line in lines[1:]:
+        need(not done or not line.strip() or line=='Final exit 0','Extra output after summary')
         if line.startswith('>> '):
             need(not command and not started and not done,'Unfinished command')
             command = line[3:]
@@ -40,6 +44,7 @@ def parse(content):
         elif re.match(r'Reproduced \d+ in ',line):
             match = re.fullmatch(r'Reproduced (\d+) in (\d+(?:\.\d+)?) s',line)
             need(started and command and match and int(match[1])==len(rows)+1,'Missing outcome')
+            need(math.isfinite(float(match[2])),'Non-finite duration')
             rows.append((command,started,float(match[2])))
             started = command = None
         elif line.startswith('Ran ') and command==check.COMMANDS[0]:
@@ -100,6 +105,13 @@ def history(logs,rows):
         ('revc/studio_probe.py','revc.studio_probe'),
         ('revc/evidence/studio.json','revc.studio'),
         ('docs/rev-c/decision.html','revc.studio'),
+        ('revc/book/','revc.book'),
+        ('revc/book.py','revc.book'),
+        ('revc/book_probe.py','revc.book_probe'),
+        ('revc/evidence/book.json','revc.book'),
+        ('docs/rev-c/index.html','revc.book'),
+        ('revc/test/test_book.py',check.COMMANDS[0]),
+        ('revc/test/test_studio.py',check.COMMANDS[0]),
         ('revc/test/test_receipt.py',check.COMMANDS[0]))
     owners={k['command']:k['revision'] for k in rows}
     def git(*args):
@@ -108,7 +120,7 @@ def history(logs,rows):
         return {p for p in git('diff','--name-only','--no-renames','--diff-filter=MDT',rev,
               '--','revc','docs/rev-c').splitlines() if not p.endswith('.md') and
               p not in ('revc/check.py','revc/receipt.py','revc/evidence/study-replay.csv',
-                        'revc/evidence/study-replay.json')}
+                        'revc/evidence/study-replay.json','revc/evidence/study-output.txt')}
     stages=[]
     altered={}
     for path in logs:
@@ -118,6 +130,12 @@ def history(logs,rows):
         altered[revision]=changed(revision)
         stages.append(dict(log=path.name,revision=revision,commands_at_revision=count,
                            reviewer_changes=sorted(altered[revision])))
+    # A later addition to the test suite or chapter inventory must also run.
+    for cmd,scope in ((check.COMMANDS[0],('revc/test','revc/receipt.py')),
+                      ('revc.book',('docs/rev-c','revc/book','revc/book.py','revc/book_probe.py')),
+                      ('revc.assessment',('revc/assessment.py','docs/rev-c/COVERAGE.md'))):
+        need(not git('diff','--name-only','--no-renames',owners[cmd],'--',*scope),
+             'Rerun after final source changes '+cmd)
     for rev,changes in altered.items():
         for name in changes:
             links=[cmd for path,cmd in tracked if name==path or path.endswith('/') and name.startswith(path)]
@@ -130,26 +148,64 @@ def history(logs,rows):
 
 def files():
     def included(p):
-        return p.suffix!='.md' and p not in (META,TABLE)
+        return p not in (META,TABLE,TRANSCRIPT,ROOT/'revc/README.md',ROOT/'revc/HANDOVER.md')
     names = sp.check_output(['git','ls-files','-z','--','revc','docs/rev-c'],cwd=ROOT).decode().split('\0')
     return {name:digest(ROOT/name) for name in names if name and included(ROOT/name)}
 
 
+def clean(content):
+    """Remove local output directories and trailing spaces only."""
+    text='\n'.join(s.rstrip() for s in content.replace(str(WORK)+'/','revc/out/').splitlines())+'\n'
+    need(MARKER not in text and not re.search(r'/(home|tmp|var|root|usr)/',text),
+         'Review path or reserved marker in transcript')
+    return text
+
+
+def transcript(logs):
+    pieces=[]
+    for log in logs:
+        need(re.fullmatch(r'[A-Za-z0-9_.-]+\.log',log.name),'Unexpected log name')
+        text=log.read_text()
+        sanitized=clean(text)
+        need(parse(text)==parse(sanitized),'Cleaning changed result')
+        pieces.append(MARKER+log.name+' '+digest(log)+'\n'+sanitized)
+    return ''.join(pieces)
+
+
+def unpack(text):
+    header,*parts=text.split(MARKER)
+    need(not header and parts,'Invalid transcript')
+    for item in parts:
+        key,_,body=item.partition('\n')
+        match=re.fullmatch(r'([A-Za-z0-9_.-]+\.log) ([a-f0-9]{64})',key)
+        need(match and body==clean(body),'Invalid transcript header or bytes')
+        yield match[1],match[2],body
+
+
 def summary(logs):
-    need(len(logs)==len(set(logs)),'Repeated logs')
+    return report((path.name,digest(path),path.read_text()) for path in logs)
+
+
+def report(entries):
+    names=set()
     last = None
     outcome,stages = {},[]
     allowed = set(check.COMMANDS)
     need(len(allowed)==len(check.COMMANDS),'Duplicate command definition')
-    for log in logs:
-        revision,rows,units = parse(log.read_text())
+    for name,fingerprint,content in entries:
+        need(name not in names,'Repeated logs')
+        names.add(name)
+        revision,rows,units = parse(content)
         for cmd,start,seconds in rows:
             need(cmd in allowed,'Retired or missing command '+cmd)
             when = datetime.fromisoformat(start)
-            need(last is None or when>=last,'Run order')
-            last = when
-            outcome[cmd] = (log.name,revision,start,seconds)
-        stages.append(dict(log=log.name,revision=revision,sha256=digest(log),
+            # Starts omit fractional seconds. Durations round to 0.01 s.
+            if last is not None:
+                prior,elapsed=last
+                need(when>=prior and (when-prior).total_seconds()+1.005>=elapsed,'Run order or overlap')
+            last = (when,seconds)
+            outcome[cmd] = (name,revision,start,seconds)
+        stages.append(dict(log=name,revision=revision,sha256=fingerprint,
             start_utc=rows[0][1],tests=units,commands=len(rows),seconds=round(sum(r[2] for r in rows),2)))
     need(allowed==set(outcome),'Missing command results '+str(sorted(allowed-set(outcome))))
     return stages,[dict(index=i,command=cmd,log=outcome[cmd][0],revision=outcome[cmd][1],
@@ -163,15 +219,24 @@ def verify(logs=(),record=False):
         need(all(p.parent==WORK and p.suffix=='.log' for p in paths),'Use direct log names')
         stages,rows = summary(paths)
         body = tab(rows)
+        text = transcript(paths)
+        need(report(unpack(text))==(stages,rows),'Transcript changed before save')
         data = dict(stages=stages,history=history(paths,rows),commands=len(rows),
+                    transcript=data_hash(text.encode()),
                     table=data_hash(body.encode()),files=files())
         need(all(path.is_file() for path in paths),'Lost replay logs')
+        save(TRANSCRIPT,text,record)
         save(TABLE,body,record)
         save(META,canonical(data),record)
     else:
         need(not record,'Supply reviewed logs to record a replay')
     note = json.loads(META.read_text())
     need(note['files']==files() and note['table']==digest(TABLE),'Run inputs or output changed')
+    need(note['transcript']==digest(TRANSCRIPT),'Recorded transcript changed')
+    observed,results=report(unpack(TRANSCRIPT.read_text()))
+    order=[(x['log'],x['revision']) for x in observed]
+    need(observed==note['stages'] and tab(results)==TABLE.read_text() and
+         order==[(x['log'],x['revision']) for x in note['history']],'Transcript disagrees with summary')
     with TABLE.open() as fp:rows = list(csv.DictReader(fp))
     need(note['commands']==len(check.COMMANDS) and [x['command'] for x in rows]==check.COMMANDS
          and all(x['outcome']=='reproduced' for x in rows),'Command coverage changed')
