@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C116 · engineering, December 15 UTC.** An [executed load-position check](docs/rev-c/ARM-WITNESS.md) catches both near-rest reversals but misses a whole electrical turn and two shared errors. Keep mechanical angle information and independent support. Five fast shoulder trials trip with plausible displacement examples.
+
 **D-C115 · engineering, December 15 UTC.** Try six conversion groups on the elbow. This frees 550 clocks in the [matched low-current tests](docs/rev-c/SAMPLE-TIME.md). Retain two-clock phase trim for evaluation on the heavy motor. Both settings leave uncontrolled braking near 39 A with a fast motor at low voltage.
 
 **D-C114 · engineering, December 15 UTC.** Use the validated capture routine before calculating speed. The [coupled simulation](docs/rev-c/ARM-CAPTURE.md) removes a false elbow stop. Retain the angle guard and review the 31-clock busy margin. A corrected speed estimate can keep wrong-direction current below the trip level.

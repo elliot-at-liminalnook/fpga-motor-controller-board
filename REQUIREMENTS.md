@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C position and intent comparison.** Match the time of the rotor and load samples. Test gear displacement, complete turns, common sign errors and false data age. A duplicate current request earns credit only for a [change after the copy](docs/rev-c/ARM-WITNESS.md).
+
 **C voltage-limited motion.** Include a driven joint under [low voltage at high speed](docs/rev-c/SAMPLE-TIME.md) in every speed claim. Preserve zero-command current, direction, timing margin, transient and mean errors separately.
 
 **C encoder and processor integration.** Reproduce valid slow motion and corrupt captures through both [executed reader and current tasks](docs/rev-c/ARM-CAPTURE.md). Account for overload at each drive. Keep missing fast edges distinct from legitimate long intervals.

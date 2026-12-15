@@ -232,6 +232,8 @@ Both emulated readers and current calculations [ran on the coupled arm](docs/rev
 
 [Timing and voltage trials](docs/rev-c/SAMPLE-TIME.md) gave the elbow 577 spare clocks. Forcing the heavy joint to 24 rad/s at 26.1 V produced 38.85 A against motion on a zero request. All twelve such cases missed on both timings.
 
+The [joint sensor comparison](docs/rev-c/ARM-WITNESS.md) stopped a near-rest reversal after 12.55 ms. The arm moved farther without independent support. The revised sampling times leave 489 and 485 clocks with the additional checks in the nominal motion.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -371,3 +371,5 @@ Run `python3 -B -m revc.arm_trip` to compare [126 arm fault and current-limit ca
 Run `python3 -B -m revc.arm_capture` for [two-axis capture and current feedback](../docs/rev-c/ARM-CAPTURE.md), with routed timer data, modeled sensing and 12 corrupt input streams.
 
 Run `python3 -B -m revc.sample_time` to compare [processor timing, sensing and low-voltage motion](../docs/rev-c/SAMPLE-TIME.md) on three motor types.
+
+Run `python3 -B -m revc.arm_witness` for [92 coupled position and intent tests](../docs/rev-c/ARM-WITNESS.md).
