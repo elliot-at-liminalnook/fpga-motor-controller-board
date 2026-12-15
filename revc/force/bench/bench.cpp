@@ -50,10 +50,11 @@ void run(const World& w, const Loop& c, int n, int ni, const double* stimuli,
         // predict the behavior of an open bridge or sliding load.
         int steps=int(c.samples*w.refine);
         p.largest=0.;
+        if(p.edges.active) p.edges.begin(drive);
         double peak=0., mean=0., charge=0.;
         for(int k=0;k<steps;++k) {
             p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),u.surface,u.external,
-                      adc,k%int(w.refine));
+                      adc,k%int(w.refine),k);
             double t=j*dt+(k+1)*p.h;
             pad.clock(t,p.h,p.actual+w.tip_mass*p.accel,u.fault);
             mean+=p.actual;
@@ -61,6 +62,16 @@ void run(const World& w, const Loop& c, int n, int ni, const double* stimuli,
             charge+=p.q;
         }
         Trace y{};
+        if(p.edges.active) {
+            const auto& e=p.edges;
+            e.verify();
+            y.close_samples=e.near;
+            y.edge_margin_ns=e.closest*1.e9;
+            y.charge_J=e.charge;
+            y.diode_J=e.diode;
+            y.field_J=e.motor.field();
+            y.current_pp=e.high-e.low;
+        }
         y.request=u.target; y.estimated=control.est; y.sensed=sensed;
         y.actual=mean/steps; y.peak=peak;
         y.x=p.x; y.v=p.v; y.theta=p.angle(); y.encoder=angle;

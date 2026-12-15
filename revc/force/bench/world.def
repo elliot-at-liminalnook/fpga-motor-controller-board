@@ -47,3 +47,22 @@ FIELD(link_us, 20.)        // converter output to force task
 FIELD(tip_mass, 0.)        // portion of load mass beyond the sensing point
 FIELD(seed, 1337.)
 FIELD(refine, 1.)          // integration subintervals per ADC period
+
+// Fraction of the instantaneous contact stiffness that relaxes in each mode.
+FIELD(g1, 0.)
+FIELD(g2, 0.)
+FIELD(g3, 0.)
+FIELD(t1, 0.005)
+FIELD(t2, 0.1)
+FIELD(t3, 1.5)
+
+// Optional phase-domain cross-check with the inherited Revision C plant.
+FIELD(switched, 0.)
+FIELD(pole_nf, 1.)        // total charge-equivalent pair capacitance
+FIELD(switch_r, 0.0053)
+FIELD(diode, 0.8)
+FIELD(prop_ns, 14.)
+FIELD(skew_ns, 0.)        // common shift of U falling transition only
+FIELD(edge_steps, 1.)
+FIELD(aperture_ns, 100.)  // report samples this close to switching
+FIELD(sample_phase, 0.5)   // fraction of ADC interval for switched model only

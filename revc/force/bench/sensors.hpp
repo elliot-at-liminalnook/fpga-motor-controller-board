@@ -75,6 +75,18 @@ struct CurrentSense {
         if(2*step+2==int(w.refine)) sample(w.lag_us>0. ? filtered : endpoint);
     }
 
+    void follow(Vector start, Vector end, double interval) {
+        // Exact filtered endpoint for a linear current ramp in a gate state.
+        if(w.lag_us==0.) {
+            filtered=end;
+            return;
+        }
+        double z=interval/(w.lag_us*1.e-6);
+        double a=-std::expm1(-z);
+        double b=z<1.e-5 ? z*(.5-z/6.) : 1.-a/z;
+        filtered=filtered+(start-filtered)*a+(end-start)*b;
+    }
+
     template<class In>
     void take(In& out) const {
         unsigned start = next - unsigned(c.samples+c.advance);

@@ -1,6 +1,8 @@
 #pragma once
 #include "base.hpp"
 #include "control.hpp"
+#include "pad.hpp"
+#include "switch.hpp"
 
 namespace touch {
 // For a constant voltage over h, i(t)=i(0)+delta*(1-exp(-Rt/L)).
@@ -24,8 +26,10 @@ struct Plant {
     const double ratio, mass, h, resistance, drop;
     const bool ideal;
     const Relax rc;
+    Pad pad;
     double x,v;
     Vector i;
+    Switched edges;
     double heat=0., dc=0., work=0., loss=0.;
     double baseline=0., actual=0., q=0., magnetic=0., accel=0., largest=0.;
 
@@ -34,22 +38,16 @@ struct Plant {
           mass(w.load_mass+w.inertia*ratio*ratio),
           h(dt/(c.samples*w.refine)), resistance(w.r+w.feed),
           drop(w.dead*c.carrier*fs), ideal(c.drive==0.), rc(h*resistance/w.l),
-          x(w.x0),v(w.v0),i(Vector::axis(electrical(w.theta+ratio*x))*w.i0) {}
+          pad(w,h), x(w.x0),v(w.v0),i(Vector::axis(electrical(w.theta+ratio*x))*w.i0), edges(w,c,i) {}
 
     double angle() const {return w.theta+ratio*x;}
     double electrical(double rotor) const {return w.poles*rotor+w.commutation;}
-    double force(double delta) const {
-        if(delta<=0.) return 0.;
-        double d=delta/w.pad;
-        if(w.power==1.) return d;
-        if(w.power==.4) return d*d*std::sqrt(d);
-        return std::pow(d,1./w.power);
-    }
     double energy(double surface) const {
         double delta=x-surface;
         return .5*mass*sq(v) + w.magnet*potential.physical(angle())
-             + delta*force(delta)*w.power/(1.+w.power)
-             + (ideal ? 0. : .75*w.l*i.norm2());
+             + pad.energy(delta)
+             + (ideal ? 0. : .75*w.l*i.norm2())
+             + (edges.active ? edges.motor.caps.field(edges.motor.p.pole_C) : 0.);
     }
 
     // The phase voltage error here is an averaged dead-time sensitivity
@@ -62,7 +60,7 @@ struct Plant {
     }
 
     void advance(Vector raw, double bus, double desired, double surface,
-                 double load, CurrentSense& adc, int part) {
+                 double load, CurrentSense& adc, int part, int index) {
         double mid = x+.5*h*v;
         double rotor = w.theta+ratio*mid;
         double angle = electrical(rotor);
@@ -75,7 +73,16 @@ struct Plant {
         Vector start = u*(1./resistance)-i;
         double flux_force = ideal ? k*desired : k*axis.dot(i+start*rc.mean);
         double bemf = ideal ? 0. : k*k*rc.mean/(1.5*resistance);
-        double elastic = force(mid-surface);
+        if(edges.active) {
+            double predicted=v+.5*h*accel;
+            q=edges.segment(bus,adc,part,index,h,index*h,ratio*predicted,
+                            electrical(w.theta+ratio*x),w.kt*multiplier);
+            flux_force=k*q;
+            bemf=0.;
+            i=edges.winding();
+            largest=edges.largest;
+        }
+        double elastic = pad.press(mid-surface,loss);
         double motor = magnetic+flux_force-load;
         double m = 2.*mass/h;
         double rate = (m*v+motor-elastic)/(m+w.viscous+bemf+elastic*w.dissipation);
@@ -86,7 +93,16 @@ struct Plant {
         }
 
         double step=h*rate;
-        if(ideal) {
+        if(edges.active) {
+            const auto& energy=edges.motor.e;
+            dc=energy.dc;
+            loss+=energy.electric_losses()-energy.winding+energy.floating;
+            heat+=energy.winding;
+            edges.charge+=energy.charge;
+            edges.diode+=energy.diode;
+            edges.motor.e={};
+            edges.motor.e.dc=dc;
+        } else if(ideal) {
             i=axis*desired;
             q=desired;
             dc+=k*desired*step;

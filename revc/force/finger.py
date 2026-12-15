@@ -45,6 +45,7 @@ def sources():
     return {str(x.relative_to(ROOT)): digest(x) for x in sorted([
         *(p for p in SRC.iterdir() if p.is_file()),
         M4/"step.c", M4/"execute.hpp", HERE.parent/"plant/loadcell.hpp",
+        HERE.parent/"plant/motor.hpp", HERE.parent/"plant/charge.hpp",
         HERE/"carry.inc", HERE/"modulator.py", HERE/"emulate.py", Path(__file__),
     ])}
 

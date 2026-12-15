@@ -99,6 +99,8 @@ struct Vector {
 };
 
 inline void check(const World& w, const Loop& c) {
+    require(w.sample_phase>=0. && w.sample_phase<1. && (w.switched!=0. || w.sample_phase==.5),
+            "sample phase");
     require(whole(w.seed,0.,4294967295.) && whole(w.refine,1,48), "seed or refinement");
     require(w.radius>0. && w.ratio>0. && w.inertia>0. && w.load_mass>=0.
          && w.viscous>=0. && w.pad>0. && w.dissipation>=0.
@@ -121,6 +123,9 @@ inline void check(const World& w, const Loop& c) {
          && whole(c.damper,0,4) && c.lead>=0. && c.rate_hz>0. && c.damping>=0. && c.kinematic>0.
          && c.bandwidth>=1. && c.bandwidth<=2000. && c.mass>0. && c.drag>=0.,
          "damping settings");
+    require(whole(c.tracked,0,1) && (!c.tracked || c.damper==2. || c.damper==4.)
+         && abs(c.aim)<=.01 && c.balance_fraction>=0. && c.balance_fraction<=1.,
+         "map prediction");
     require(whole(c.command,0,2) && !(c.command==2. && c.damper==3.) && c.smoothing>=0. && whole(c.delay,0,128)
          && c.force_hz>0. && c.push>=0. && c.integrate>=0., "feedback");
 }

@@ -63,3 +63,17 @@ print(measure(trace))
 ```
 
 Each row spans 50 μs. Commands and sensor observations are available at the start. Contact force and current are interval averages. The peak column takes the highest force substep. Position, speed and cumulative work are end values. [Physical settings](bench/world.def) and [controller assumptions](bench/loop.def) are separate. See [external inputs](bench/input.def) and [record columns](bench/trace.def). Quantities use SI units unless specified.
+
+## Screen changing materials, tuning and electrical timing
+
+Run the following in sequence. The [contact study](../../docs/rev-c/force/RELAXATION.md) checks numerical integration against a separate quadrature and a published figure. The [tuning results](../../docs/rev-c/force/REJECTION.md) include two deliberately preserved failures. Replaying the search takes several minutes. The later commands read the saved candidates and can run without repeating that search.
+
+```sh
+python3 -B -m revc.force.relax
+nice -n 12 python3 -B -m revc.force.search
+python3 -B -m revc.force.unseen
+python3 -B -m revc.force.stability
+python3 -B -m revc.force.switched
+```
+
+`unseen` writes individual stress cases to `revc/out/force/unseen-all.csv`. The stability test examines small errors in sustained contact. The switching test uses the original three-phase winding and pole charge functions. It records sampling distance from switching edges, contact loss and energy convergence. The reduced model does not simulate individual switch transitions. Keep its midpoint current sampling convention when switching detail is off.

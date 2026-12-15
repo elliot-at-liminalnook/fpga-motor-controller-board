@@ -154,7 +154,8 @@ struct Feedback {
         orientation += a_angle*(last-orientation);
         if(valid) est += a_force*(newton-est);
         observe(newton,valid);
-        trim = c.cog*table(orientation);
+        double map_angle = c.tracked ? c.kinematic*(position+c.aim*velocity) : orientation;
+        trim = c.cog*table(map_angle);
         double desired = request-braking;
         if(c.command!=0. && valid) {
             double err = request-est;
@@ -165,8 +166,8 @@ struct Feedback {
                 // as if it were a sustained force bias. Estimate the unknown
                 // opposing force from momentum without differentiating v.
                 double w=c.integrate/(1.+c.push);
-                rate-=w*(braking+(c.drag-w*c.mass)*velocity);
-                dynamic=w*c.mass*velocity;
+                rate-=c.balance_fraction*w*(braking+(c.drag-w*c.mass)*velocity);
+                dynamic=c.balance_fraction*w*c.mass*velocity;
             }
             double tentative = memory+dt*rate;
             double limited = (desired+c.push*err+tentative-dynamic)/c.factor+trim;

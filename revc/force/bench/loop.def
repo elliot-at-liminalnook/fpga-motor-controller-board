@@ -33,3 +33,7 @@ FIELD(drag, 1.)          // N s/m, assumed in fused estimator only
 
 FIELD(lead, 0.)          // lead compensation of pad force in seconds
 FIELD(rate_hz, 400.)     // two poles on pad force rate
+
+FIELD(aim, 0.)           // map angle extrapolation interval in seconds
+FIELD(tracked, 0.)       // 1 selects estimated position for magnetic map
+FIELD(balance_fraction, 1.)  // fraction of the momentum correction

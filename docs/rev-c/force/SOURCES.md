@@ -91,3 +91,28 @@ Sensor results below come from the authors’ apparatus. All reviewed December 1
 | [D. Weir et al., Measuring and Increasing Z-Width](https://peshkin.mech.northwestern.edu/publications/2008_Weir_ActiveDamping.pdf) | 2008, pp. 4–7, Figs. 6–11. Analog subtraction of winding resistance and inductance effects to estimate velocity. Measured increase in renderable virtual stiffness. | weir.pdf `d7102e8b769be5a18ae225719b6e0182dc8e1e9cf2951823e54a697f2e9082e8` |
 | [D. Zurlo et al., Collision Detection and Contact Point Estimation](https://www.diag.uniroma1.it/~labrob/pub/papers/ICRA23_Collision_Neura.pdf) | ICRA 2023, pp. 2–6. Energy and momentum tests with threshold bands, real collaborative arm, external validation. Position and motor current leave sensitivity to friction, temperature and drive hysteresis. | neura.pdf `6055b2d32d4cde322b6e48f9a11838fb28ea6c35d3ea74e923084a978b35d19c` |
 | [Interaction force control review, IEEJ](https://doi.org/10.1541/ieejjia.20250556) | 2026, public abstract. Comparison of direct sensing, elasticity and low-impedance estimation. Used for context only. | Public HTML abstract |
+
+## Contact depends on time and past loading
+
+| Primary source | Evidence used | File and SHA-256 |
+|---|---|---|
+| [J. Wu et al., Medical Engineering & Physics 25](https://stacks.cdc.gov/view/cdc/199627/cdc_199627_DS1.pdf) · [DOI](https://doi.org/10.1016/S1350-4533\(03\)00035-3) | 2003, pp. 399–405, equations 4, 6, 8, Fig. 4. Separate tests of 2 mm and 3 mm compression. The authors exclude impact prediction by the tissue model. | howvis.pdf `69467ef14e42e4366f31f10731a5563608d83b5d9c313f513a1dc44bdd1b6885` |
+| [D. Pawluk and R. Howe, Dynamic Contact of the Human Fingerpad Against a Flat Surface](https://bpb-us-e1.wpmucdn.com/sites.harvard.edu/dist/1/512/files/2024/05/Dynamic-Contact-of-the-Human-Fingerpad-Against-a-Flat-Surface.pdf) | 1999, Table 1 p. 5, means across five subjects in 0–2 N protocol. Transcribed decay rates in inverse seconds. Rounded weights sum to 0.99. | howflat.pdf `2e273fcdaaf8ae7a0f355542ed0740098b21e60026184f2c576935ef467ca437` |
+| [J. Case, E. White and R. Kramer, Soft Material Characterization](https://www.eng.yale.edu/faboratory/publications/journal/2015/Case%20et%20al.%20-%202015%20-%20Soft%20Material%20Characterization%20for%20Robotic%20Applications.pdf) | 2015, Figs. 6–8. Silicone tensile tests show initial softening, history and long-term relaxation. Their tension parameters do not specify compression of an installed pad. | elastomer.pdf `413fc5cf8bc0248c6e91e6e7e878145ae096c39c4b1c24ac90890f7418cf99f7` |
+
+## Tendons, bearings and low-resistance devices
+
+| Primary source | Evidence used | File and SHA-256 |
+|---|---|---|
+| [3D Systems Phantom device comparison](https://www.3dsystems.com/sites/default/files/2026-01/3d-systems-phantom-haptics-one-4pager-letter-web.pdf) · [Touch X](https://www.3dsystems.com/haptics-devices/touch-x) | 2026, p. 4. Touch X, 35 g apparent mass and about 0.06 N backdrive friction. Nominal 7.9 N maximum, 1.75 N sustained for 24 h at orthogonal arms. The Premium devices list 0.04 and 0.20 N backdrive friction. No tolerance for stationary force control follows. | phantom.pdf `96371d67e71afc96b432bfd96ef943ee5988c0768c705ef92797b0c950987104` |
+| [P. Kumar et al., PACT](https://arxiv.org/abs/2611.05302) | 2026 preprint. Tables II–IV and force validation, equations 28–32. Eight modeled postures, one experimental test posture. Effective transmission coefficients reflect several errors. | pact.pdf `d3f416899aa1223b5c903667857eccc299e8406f545856f70ce12daf3da97282` |
+| [G. Torres-Charry and J. Gómez-Mendoza](https://www.mdpi.com/2075-4442/10/5/100) | Lubricants 2022, 10, 100. Tables 2 and 6–8, discussion of load, bearing fit and drive friction. Different hardware scale. | cable.pdf `b252aa9d23b1d7c4004d68d3431842cb181a8554a2057b550fa7f7653a0bdc53` |
+| [A.-M. Ifrim and I. Oncioiu](https://doi.org/10.3390/app16031220) | Applied Sciences 2026, Tables 1–2 and §4.3. Bench stiffness 18,000–92,000 N/m. The authors limited test excitations. The joint geometry and forces differ from a finger. | cablek.pdf `70a898be5dcfd5e60a0a1e369f818ac8b60b69d7bd6c56406ce040ce5a4fdb87` |
+
+## Switching a small motor
+
+| Primary source | Parameters and boundaries | Local document and SHA-256 |
+|---|---|---|
+| [Texas Instruments CSD17577Q3A](https://www.ti.com/lit/ds/symlink/csd17577q3a.pdf) | SLPS515A revised Jan 2016, p. 3. Typical 6 nC output charge to 15 V, 208 pF at 15 V. Typical on resistance 5.3 mΩ at 4.5 V, 10 A. Diode voltage 0.8 V typical at 16 A. Values from separate tests. | csd17577q3a.pdf `e8843577698240bf28a940f4ec37c7f73fc72956a4b41376511539f91203b298` |
+| [Texas Instruments CSD17308Q3](https://www.ti.com/lit/ds/symlink/csd17308q3.pdf) | SLPS262C revised Dec 2019, p. 3. Typical 7.4 nC output charge to 13 V. 280 pF at 15 V and typical 9.4 mΩ at 4.5 V, 10 A. | csd17308q3.pdf `8be74e36edc0d28d609e68790860d91d8b66eb3f4052763edd2e6efef8dcb10e` |
+| [Texas Instruments DRV8316C](https://www.ti.com/lit/ds/symlink/drv8316c.pdf) | SLVSH07, Dec 2022 pp. 12 and 34. At 24 V and 200 V/μs setting, dead time 500 ns typical, 750 ns maximum. Minimum output pulse 600 ns. Driver senses transistor gate state. No timing equivalence to the modeled 41 ns gap. | drv8316c.pdf `fa6fd2e30c7e823544ce6014160c8af53e5808367f56027da2d050ba162a9443` |
