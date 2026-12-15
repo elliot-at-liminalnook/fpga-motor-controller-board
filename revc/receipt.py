@@ -19,6 +19,8 @@ from .baseline import tab,save
 META = EVIDENCE/'study-replay.json'
 TABLE = EVIDENCE/'study-replay.csv'
 TRANSCRIPT = EVIDENCE/'study-output.txt'
+FROZEN = '85b6ae50ac738fc63d0069875225cc1e16c5317b'
+HELD_PATHS = ('board','fpga','revb','docs/rev-b')
 MARKER = '==== Check log '
 DONE = 'All recorded outcomes reproduced. Unresolved engineering findings remain on hold.'
 
@@ -86,6 +88,17 @@ def compatibility(old,now,ran):
 
 
 def history(logs,rows):
+    return revision_history(((p.name,digest(p),p.read_text()) for p in logs),rows)
+
+
+def late_changes(names):
+    """Only the receipt and its two entry documents can follow the final check."""
+    exempt={str(p.relative_to(ROOT)) for p in (META,TABLE,TRANSCRIPT)}
+    exempt.update(('revc/README.md','revc/HANDOVER.md'))
+    return sorted(set(names)-exempt)
+
+
+def revision_history(entries,rows):
     """Catch changes to old simulation inputs when using incremental logs.
 
     Documentation, reviewer code, receipts and the append-only runner have
@@ -123,13 +136,22 @@ def history(logs,rows):
                         'revc/evidence/study-replay.json','revc/evidence/study-output.txt')}
     stages=[]
     altered={}
-    for path in logs:
-        revision,entries,_=parse(path.read_text())
-        git('merge-base','--is-ancestor',revision,'HEAD')
-        count=compatibility(git('show',revision+':revc/check.py'),current,[k[0] for k in entries])
+    previous=FROZEN
+    for name,_,content in entries:
+        revision,commands,_=parse(content)
+        git('merge-base','--is-ancestor',previous,revision)
+        previous=revision
+        need(not git('diff','--name-only',FROZEN,revision,'--',*HELD_PATHS),'Frozen design changed at '+revision)
+        count=compatibility(git('show',revision+':revc/check.py'),current,[k[0] for k in commands])
         altered[revision]=changed(revision)
-        stages.append(dict(log=path.name,revision=revision,commands_at_revision=count,
+        stages.append(dict(log=name,revision=revision,commands_at_revision=count,
                            reviewer_changes=sorted(altered[revision])))
+    git('merge-base','--is-ancestor',previous,'HEAD')
+    need(not git('diff','--name-only',FROZEN,'--',*HELD_PATHS),'Held files differ from the checkpoint')
+    changes=git('diff','--name-only','--no-renames',previous,'--','revc','docs/rev-c').splitlines()
+    changes.extend(git('ls-files','--others','--exclude-standard','--','revc','docs/rev-c').splitlines())
+    later=late_changes(changes)
+    need(not later,'Changes after last replay '+repr(later[:3]))
     # A later addition to the test suite or chapter inventory must also run.
     for cmd,scope in ((check.COMMANDS[0],('revc/test','revc/receipt.py')),
                       ('revc.book',('docs/rev-c','revc/book','revc/book.py','revc/book_probe.py')),
@@ -213,7 +235,7 @@ def report(entries):
                for i,cmd in enumerate(check.COMMANDS,1)]
 
 
-def verify(logs=(),record=False):
+def verify(logs=(),record=False,check_history=False):
     if logs:
         paths = [WORK/x for x in logs]
         need(all(p.parent==WORK and p.suffix=='.log' for p in paths),'Use direct log names')
@@ -237,6 +259,10 @@ def verify(logs=(),record=False):
     order=[(x['log'],x['revision']) for x in observed]
     need(observed==note['stages'] and tab(results)==TABLE.read_text() and
          order==[(x['log'],x['revision']) for x in note['history']],'Transcript disagrees with summary')
+    if check_history:
+        derived=revision_history(unpack(TRANSCRIPT.read_text()),results)
+        need(derived==note['history'],'Repository history disagrees with the transcript')
+        print(len(derived),'log revisions checked against Git and the frozen designs at',FROZEN[:7])
     with TABLE.open() as fp:rows = list(csv.DictReader(fp))
     need(note['commands']==len(check.COMMANDS) and [x['command'] for x in rows]==check.COMMANDS
          and all(x['outcome']=='reproduced' for x in rows),'Command coverage changed')
@@ -246,5 +272,7 @@ def verify(logs=(),record=False):
 if __name__=='__main__':
     ap = argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--record',action='store_true')
+    ap.add_argument('--history',dest='check_history',action='store_true',
+                    help='Recheck the committed transcript against full Git history without the original logs.')
     ap.add_argument('logs',nargs='*')
     verify(**vars(ap.parse_args()))

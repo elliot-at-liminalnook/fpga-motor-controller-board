@@ -71,6 +71,14 @@ class Report(unittest.TestCase):
                 p.write_text(data(unit=bad+'\n'))
                 with self.assertRaises(Mismatch):r.transcript([p])
 
+    def test_unreplayed_change(self):
+        after=['revc/README.md','revc/HANDOVER.md','revc/evidence/study-output.txt',
+               'revc/evidence/study-replay.csv','revc/evidence/study-replay.json']
+        self.assertEqual(r.late_changes(after),[])
+        for changed in ('revc/plant/motor.hpp','revc/check.py','revc/evidence/command-fit-cases.csv',
+                        'revc/studio/market.js','docs/rev-c/SHORTLIST.md','revc/receipt.py'):
+            self.assertEqual(r.late_changes(after+[changed]),[changed])
+
     def test_readback_timing(self):
         with TemporaryDirectory() as tmp:
             a,b=Path(tmp)/'unit.log',Path(tmp)/'run.log'
