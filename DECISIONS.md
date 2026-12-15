@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C45 · engineering, December 15 UTC.** Carry a short [differential position link](docs/rev-c/BISS.md) into the distributed comparison. An 18-bit BiSS C read at 2.625 MHz fits the modeled single-axis schedule. Real extrapolation, link timing, packet padding and calibration still need verification. The local chip alternative needs differential conversion for remote use.
+
 **D-C44 · engineering, December 15 UTC.** Keep the four-interval rotor speed estimate as a baseline. The [speed comparison](docs/rev-c/RATE.md) cut a 238 mA peak to 154 mA in the heavy reversal but raised the largest one-millisecond average from 50 to 66 mA for the same tuning. Test pulse resolution before adding more filtering. Keep acceleration tracking available for fast motion.
 
 **D-C43 · engineering, December 15 UTC.** Test the [six-interval motion history](docs/rev-c/CURVATURE.md) with a separate reference. Both sensors freezing together at 0.4 rad/s now request a stop in 100 µs. Keep the ±2 µs timing counterexample and the reversal of current with both sensors half an electrical turn wrong. The additional instructions exhausted the provisional seven-group 24 µs budget.

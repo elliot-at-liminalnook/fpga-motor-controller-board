@@ -90,6 +90,8 @@ An [incorrect rotor reading](docs/rev-c/ACCELERATION.md) produced 51.85 A at zer
 
 [Speed estimation](docs/rev-c/RATE.md) · Nine compiled configurations completed 162 tests. All retained the moving fault stops and missed shared startup error. The 16-bit zero effort reversal still missed the proposed 20 mA one-millisecond target with every estimator.
 
+[Position link](docs/rev-c/BISS.md) · Three reference messages matched. The compiled decoder and motion check ran 336,000 frames. Of 35 three-bit patterns that passed the decoder, 31 caused a motion veto. Three slipped small angle changes through and one changed a warning only. Six premature stops with a held reading highlight the importance of internal sensor timing.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

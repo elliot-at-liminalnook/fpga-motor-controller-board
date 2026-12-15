@@ -1,0 +1,23 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "detected": 18437,
+    "invalid_status": 524288,
+    "missed_single_double": 0,
+    "missed_three_bit": 35,
+    "positions_status": 1048576,
+    "warning_only": 262144
+  },
+  "sources": {
+    "revc/m4/biss.h": "a1927b620ff5c2999ae69a1b3656c8654339e36183262bdc14afe360482eca2d",
+    "revc/test/biss.cpp": "2b333b64d9ed8f90ed22a918ba9168cd6b8020830f82578fd56256c527b45315"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

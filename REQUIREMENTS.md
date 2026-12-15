@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Differential position verification (C proposal).** Verify the measurement cadence, timing of the angle, newest valid word, calibration and both link directions. Check all status flags, startup, repeated data, noise, direction reversal and alignment to the independent sensor. A [valid frame](docs/rev-c/BISS.md) can still carry the wrong position.
+
 **Speed estimate (C study).** Judge motion correction by error during small commands, reversals, fixed speed and load. Preserve the one-millisecond and single-update errors and processor reserve together. See the [paired trials](docs/rev-c/RATE.md).
 
 **Motion checks (C study).** Test slow freezes and reversals as well as large angle jumps. Validate the [proposed change limits](docs/rev-c/CURVATURE.md) against actual gearing, update timing, shock, interpolation and calibration. Verify electrical zero and direction at startup against an independent physical reference. A plausible history cannot rule out a shared static error.

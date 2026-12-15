@@ -219,3 +219,5 @@ The [damping study](../docs/rev-c/DAMPING.md#reproduce-the-numerical-comparisons
 After the original guard tests, run the [history comparison](../docs/rev-c/CURVATURE.md#reproduce-the-bound-and-the-controller-comparison) in order. Regenerate local traces with the verified commands if they are missing.
 
 The [rate filter comparison](../docs/rev-c/RATE.md) needs the original guard trace, then `python3 -B -m revc.native tracker` and `python3 -B -m revc.ratefit`.
+
+After the motion check run the [receiver comparisons](../docs/rev-c/BISS.md#reproduce-the-checks) in order. The native bit-pattern test, Arm decoder test and timing budget use distinct evidence files.

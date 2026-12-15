@@ -88,6 +88,8 @@ The [longer motion history](../docs/rev-c/CURVATURE.md) needs real sensor timing
 
 [Rate filter results](../docs/rev-c/RATE.md) isolate the encoder algorithm with the first guard. Additional filtering can reduce peaks but consumes timing margin. Keep the 50 mA at rest and moving tests as separate comparisons.
 
+[Receiver checks](../docs/rev-c/BISS.md) combine actual decoder and regulator instructions. The cable, clocks, extrapolation and reference are models. Compare shorter links, confirm warning handling, and do not infer independent observations from the request rate. Preserve both the silent small changes and startup reversal.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
