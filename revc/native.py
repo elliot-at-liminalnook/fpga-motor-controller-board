@@ -7,7 +7,8 @@ from . import circuit,analog
 
 CXX=('g++','-O2','-std=c++17','-Wall','-Wextra','-Werror')
 PERMIT=('plant/permission.hpp','plant/permission.inc')
-SUITES={'angle_guard': ('test/angle_guard.cpp','m4/angle_guard.h'),
+SUITES={'curvature': ('test/curvature.cpp','m4/curvature.h','m4/angle_guard.h'),
+        'angle_guard': ('test/angle_guard.cpp','m4/angle_guard.h'),
         'flux': ('test/flux.cpp','plant/flux.hpp','plant/charge.hpp'),
         'inline': ('test/inline.cpp','plant/inline.hpp'),
         'banks': ('test/banks.cpp','m4/bank.h'),

@@ -86,6 +86,8 @@ An [incorrect rotor reading](docs/rev-c/ACCELERATION.md) produced 51.85 A at zer
 
 [Power comparison](docs/rev-c/DAMPING.md) · The two circuit solvers resolved all 525 new switching points with selective retries. Four cases with the shortest supply loop alone still put the driver pin below −0.5 V. The 119.30 V case also threatens the upper charging diode. Neither solver validates an unbuilt power stage.
 
+[Slow motion](docs/rev-c/CURVATURE.md) · The compiled monitor caught 47 of 56 fault injections across three policies, up from 42, with one extra stop when timing alternated by ±2 µs. The two remaining misses with both checks started with a common wrong angle.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

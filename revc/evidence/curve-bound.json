@@ -1,0 +1,15 @@
+{
+  "bounds": {
+    "cut_rate": 93.541203,
+    "high": 3.1233059,
+    "low": 0.88965015,
+    "max_rate": 1467.2622,
+    "slow_rad_s": 3.218359
+  },
+  "changes": 14,
+  "guard": "80272ef4665ebfa79bb023c27333cc55751f5ef84aaea3fe4c6a3f250a0ec7a9",
+  "initial": "4fd0c24c2fd7c8380810a5b61ae19150020bef7e9fb62912a2e40af6a114b617",
+  "motion": "000016d9d7c30691365354212e389f9059fc1edf899c86316aa2322cde7fe718",
+  "source": "b2ba64a1ae4890948d986830923258ac6db568e9e1c991d23d75793b11c95d5c",
+  "traces": "a06f11f6b5fcee5f7c985dd5c9d8adde78da8a116e56d7af5a6c47e45c6f93fb"
+}

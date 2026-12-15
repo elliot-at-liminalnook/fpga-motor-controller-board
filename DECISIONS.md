@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C43 · engineering, December 15 UTC.** Test the [six-interval motion history](docs/rev-c/CURVATURE.md) with a separate reference. Both sensors freezing together at 0.4 rad/s now request a stop in 100 µs. Keep the ±2 µs timing counterexample and the reversal of current with both sensors half an electrical turn wrong. The additional instructions exhausted the provisional seven-group 24 µs budget.
+
 **D-C42 · engineering, December 15 UTC.** Carry adjustable gate resistance and a short current loop forward in the [heavy stage comparison](docs/rev-c/DAMPING.md). Under the 60 V cold disturbance, reducing shared return inductance alone raised the peak from 100.67 to 119.30 V. With the original path, changing the gate resistor from 3.3 to 4.7 Ω brought it to 92.22 V. The modeled hot 60 A cost rose about 0.60 W. Recheck both on identical geometry. The optional damping parts can earn their cost if the duty or measured stress warrants them.
 
 **D-C41 · engineering, December 15 UTC.** Use a 16-bit motor angle as an experimental reference, subject to calibration, resolution, latency and integrity tests. At 150 rad/s² the [worst one-millisecond current](docs/rev-c/ACCELERATION.md) fell from 336 mA with timed edges to 50 mA in the ideal 16-bit position test. The [first validity check](docs/rev-c/POSITION-GUARD.md) rejected the large false step but missed a shared startup error and a slow double freeze. Evaluate agreement with an independent rotor pickup before accepting its cost.

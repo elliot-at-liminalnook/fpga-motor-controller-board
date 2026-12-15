@@ -33,6 +33,7 @@ COMMANDS=[
     'revc.formal_run speedmath','revc.integrated','revc.compute','revc.balance',
     'revc.native edges','revc.native pairing','revc.resource_fit','revc.m4run','revc.m4drive','revc.aperture','revc.m4zero','revc.residual',
     'revc.arearun','revc.reversal','revc.accel','revc.native angle_guard','revc.angle_limits','revc.guarded',
+    'revc.native curvature','revc.curve_bound','revc.curve_guard',
     'revc.native inline','revc.native effort',
     'revc.effort','revc.delivery','revc.trim','revc.formal_run effort',
     'revc.acquired','revc.service','revc.earlier','revc.dyno',

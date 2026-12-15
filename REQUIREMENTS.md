@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Motion checks (C study).** Test slow freezes and reversals as well as large angle jumps. Validate the [proposed change limits](docs/rev-c/CURVATURE.md) against actual gearing, update timing, shock, interpolation and calibration. Verify electrical zero and direction at startup against an independent physical reference. A plausible history cannot rule out a shared static error.
+
 **Switching alternatives (C study).** Compare the full commutation path, gate return, floating supply and damping parts under the same current and duty. A shorter power loop can increase a different stress. Keep [solver convergence, circuit margins and energy loss](docs/rev-c/DAMPING.md) separate. Confirm the bus, driver, charging diode, pulse current and repetitive voltage independently.
 
 **C position integrity.** Bound angle error and sample age separately. Test a motion freeze and a coherent wrong reference at startup. Check commanded direction against an independently established physical reference. Preserve the [shared calibration failure](docs/rev-c/POSITION-GUARD.md) and the [motion comparison](docs/rev-c/ACCELERATION.md).

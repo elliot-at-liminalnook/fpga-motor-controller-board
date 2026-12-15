@@ -215,3 +215,5 @@ Run `python3 -B -m revc.arearun` then `python3 -B -m revc.reversal` to [apply th
 Run `python3 -B -m revc.accel`, `python3 -B -m revc.native angle_guard`, `python3 -B -m revc.angle_limits` and `python3 -B -m revc.guarded` for the [encoder response](../docs/rev-c/ACCELERATION.md) and [position checks](../docs/rev-c/POSITION-GUARD.md). The guard test checks its bypassed motion against the original acceleration trace.
 
 The [damping study](../docs/rev-c/DAMPING.md#reproduce-the-numerical-comparisons) lists seven serial commands in dependency order. The circuit tests require the local model. Both solver versions and the equivalent floating-source check must match before using the heat comparison.
+
+After the original guard tests, run the [history comparison](../docs/rev-c/CURVATURE.md#reproduce-the-bound-and-the-controller-comparison) in order. Regenerate local traces with the verified commands if they are missing.
