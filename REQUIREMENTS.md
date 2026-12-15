@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C stop comparison.** Test the first and last plausible current thresholds, delayed shutdown, valid peaks and both signs of angle error. Keep an explicit [near-rest test](docs/rev-c/ARM-TRIP.md) and separate evidence of correct direction at startup.
+
 **C coupled motion trial.** Score the hand and both joints together. Vary placement, contact, supply, current limits and shared information. Inject single-drive failures while the other is moving. [Modeled loads and positions](docs/rev-c/ARM-TRIAL.md) are proposals.
 
 **SEN3 and CTL1 timing.** Preserve the [generic and selected sampling phases](docs/rev-c/COUNT-DRIVE.md) on the same winding. Judge the controller by actual simulated current and reported current separately. Test timer alignment, speed, converter delay and short averages with feedback enabled.

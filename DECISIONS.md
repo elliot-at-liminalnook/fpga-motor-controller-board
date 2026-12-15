@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C113 · engineering, December 15 UTC.** Check angle changes before applying the next update. The [arm reversals](docs/rev-c/ARM-TRIP.md) expose two near-rest misses and a 72.85 A peak with the original channel. A lower hardware setting cuts both valid 60 A tests short. Retain the independent current and load-support requirements.
+
 **D-C112 · engineering, December 15 UTC.** Compare planned joint accelerations before requiring live cross-axis corrections. In the [two-drive test](docs/rev-c/ARM-TRIAL.md) the two choices give 0.537 and 0.538 mm typical hand error. Keep the slow encoder trip, contact force and angle fault as counterexamples.
 
 **D-C111 · engineering, December 15 UTC.** Use the [aligned schedule](docs/rev-c/COUNT-DRIVE.md) in new heavy trials. A generic fixture missed 36 of 36 moving mean targets. Aligning with the earlier six-reading schedule left three misses, all at 24 rad/s. Retaining fractions reduced short-window variation. No gain in effective current resolution is assured.

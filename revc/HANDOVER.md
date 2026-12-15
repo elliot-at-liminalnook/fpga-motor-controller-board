@@ -224,6 +224,8 @@ Keep the earlier 6,356-clock reading as a [failed comparison](../docs/rev-c/COUN
 
 The [two-motor runner](../docs/rev-c/ARM-TRIAL.md) exercises a real processor current function on each drive and a simulated position task. Preserve the slow interval stop at frame 698, shoulder angle excursion to 72.28 A, undetected command reversal and 120 N wall contact as regression cases.
 
+Keep the [arm reversal comparison](../docs/rev-c/ARM-TRIP.md) with the original channel intact. The guard belongs in the processor input path. It cannot establish direction near rest or detect a shared gain failure.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

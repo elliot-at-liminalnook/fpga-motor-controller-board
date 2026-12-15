@@ -80,7 +80,7 @@ ITEMS = (
     Assessment('CTL1', 'Counterexample', 'Control motion and interaction',
         'Two FPGA-driven joints moved and reversed. The high-load test reached the current clamp. A late sensor in a separate test produced a response 2.89 times the request.',
         'Compare independent torque, position and velocity references across modes, with the selected processor, time delays and mechanical load.',
-        'MOTION RESPONSE PROCESSOR TURN-VOLTAGE PULSE-CARRY COUNT-DRIVE ARM-TRIAL', 'motion response m4drive turn-voltage pulse-carry count-drive arm-trial'),
+        'MOTION RESPONSE PROCESSOR TURN-VOLTAGE PULSE-CARRY COUNT-DRIVE ARM-TRIAL ARM-TRIP', 'motion response m4drive turn-voltage pulse-carry count-drive arm-trial arm-trip'),
     Assessment('CTL2', 'Partial', 'Schedule a motion',
         'Local queues and separate command expiry ran through timestamp rollover. The contact response varied with load and sensor location.',
         'Verify multi-axis interpolation, acceleration and speed limits, braking and contact under worst admitted communication and task delays.',

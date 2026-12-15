@@ -226,6 +226,8 @@ The [closed-loop timing comparison](docs/rev-c/COUNT-DRIVE.md) ran 988,872 proce
 
 The [coupled arm](docs/rev-c/ARM-TRIAL.md) used 8.36 J for the regional 97 ms lift and return, compared with 14.32 J on the motors. An unfiltered speed interval stopped a healthy elbow. The peak hand error reached 163 mm.
 
+The [executed angle check](docs/rev-c/ARM-TRIP.md) rejected 12 of 14 reversals immediately. Both near-rest failures stayed active. The higher current comparator with 440 ns modeled delay reached 70.65 A in the ten-case stress set. Its calculated margin to 72 A is only 27 mA at the assumed worst slope.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
