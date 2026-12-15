@@ -248,6 +248,8 @@ Use the [cut scan](../docs/rev-c/CUT-SCAN.md) for timing comparisons. Worst hand
 
 Use the [matched route comparison](../docs/rev-c/ROUTED-ARM.md) for drive costs and moving energy. Distinguish the earlier 5 cm card placement. Compare independently supplied joints where loss of a regional feed matters. Connector and cooling validation remain open.
 
+[The uncertain contact trial](../docs/rev-c/APPROACH.md) exposed the need for a separate jam check. Keep the silent force signal, extra play and fast trip sensitivity in future comparisons.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C125 · engineering, December 15 UTC.** Separate free motion from [contact search](docs/rev-c/APPROACH.md). A slow search reached all five obstacles. A missing reading allowed 70.79 N. Keep the shaft check and require independent evidence that a prolonged push will end.
+
 **D-C124 · engineering, December 15 UTC.** Favor individual processors near the shoulder. [Matching the wire inventory](docs/rev-c/ROUTED-ARM.md) gave 7.90 J versus 14.38 J with controllers on the motors. Separate regional feeds add about $4 and 349 g for 24 drives. Retain the shared-gateway failure and validate contact resistance.
 
 **D-C123 · engineering, December 15 UTC.** Carry the lighter shoulder backup as a challenger. [Scanning loss of power](docs/rev-c/CUT-SCAN.md) reduced the largest sampled hand travel from 33.5 to 28.6 mm in the intact case. With broken main shafts it increased peak elbow travel. Size both supports together.

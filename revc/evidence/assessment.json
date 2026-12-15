@@ -238,6 +238,7 @@
         "V6"
       ],
       "identities": {
+        "docs/rev-c/APPROACH.md": "19faf952e2fe8c90c675b2fef39cd13cacc6e10887a73dfb2794ebf309fd8f2f",
         "docs/rev-c/ARM-CAPTURE.md": "d0e869a48c94200674b73816ccfbd71f5524b445fe7799fabd2db83bf0263164",
         "docs/rev-c/ARM-LOSS.md": "15e9aef72edada0bf89fca41abcf8a01401247660683c1e532c10a542ff75b3f",
         "docs/rev-c/ARM-TRIAL.md": "92159337bca6d26c08a514d4f0f8bb154f1701e19e15f2863c70835b1d9d58cc",
@@ -257,6 +258,7 @@
         "docs/rev-c/SHAFT-WORD.md": "3f157b72f822da5ba65a67f52d4b453f0a8b4dae6caad57857490cb5cea4a5c4",
         "docs/rev-c/SPEED-LIMIT.md": "1c73ed048e9dd573f56b4da684af99189a083184ed159e5b7e3cf36cdae6a886",
         "docs/rev-c/TURN-VOLTAGE.md": "22739f891e0f976428fa9416159fd7a94c52105b692484cf5b874e889f5d5d63",
+        "revc/evidence/approach.json": "3eefc244809669ad230250e4ba54ec2649bdd133ef1d1d65f27f72ee205e2538",
         "revc/evidence/arm-capture.json": "b8853057088144767ea85ed96ba608c6be49f28b6f800619708f34216e51d890",
         "revc/evidence/arm-loss.json": "357f3c2a9e6ac5d3104d0674c5b94a8672ba3c2a5bb8f3c2a77c75fa9ba0dc2a",
         "revc/evidence/arm-trial.json": "d08dc0fefdb0be18b5821d8c0c8f16fc81c46dabc40492c3f9979b5d4a6db03e",
@@ -301,7 +303,8 @@
         "flex-arm",
         "arm-loss",
         "cut-scan",
-        "routed-arm"
+        "routed-arm",
+        "approach"
       ],
       "reports": [
         "MOTION",
@@ -322,7 +325,8 @@
         "FLEX-ARM",
         "ARM-LOSS",
         "CUT-SCAN",
-        "ROUTED-ARM"
+        "ROUTED-ARM",
+        "APPROACH"
       ],
       "state": "Counterexample"
     },
@@ -1029,5 +1033,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "e4e5974ab2f6c66fb97c16f03c8e05974a1db9cb181740933d4f195067f6dd27"
+  "script": "b4309a5ff1df14271c6772e5f2344b12b50ac19195fe3b4c1aabec375066b712"
 }

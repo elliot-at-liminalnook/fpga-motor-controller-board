@@ -389,3 +389,5 @@ Run `python3 -B -m revc.arm_loss` for [58 two-drive shutdown cases](../docs/rev-
 Run `python3 -B -m revc.cut_scan` for the [14-scenario failure sweep](../docs/rev-c/CUT-SCAN.md). It needs both the recorded shaft starts and the powered motion profiles.
 
 Run `python3 -B -m revc.routed_arm` for [equal routes, spring motion and connection sensitivity](../docs/rev-c/ROUTED-ARM.md). It reconciles all 24 drive branches and the change in fixed mass.
+
+Run `python3 -B -m revc.approach` to repeat the [40 contact searches](../docs/rev-c/APPROACH.md) with the actual two emulated motor routines and modeled host feedback.

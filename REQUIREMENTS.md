@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C contact trial.** Compare the same approach across unknown contact positions. Preserve measured-signal delay, clipping, a stuck reading and [mechanism changes](docs/rev-c/APPROACH.md). A low simulated peak alone cannot authorize contact.
+
 **C installed comparison.** Match route lengths, conductor sizes, supply constraints and carried mass across candidates. Compare [installed and moving mass](docs/rev-c/ROUTED-ARM.md) separately. Keep loss of coordination distinct from independently enforced battery and branch limits.
 
 **C cutoff timing.** Check failures across the full stroke and use identical starting states when reducing model fidelity. Preserve observed maxima separately for hand, joints and supports. [A finite scan](docs/rev-c/CUT-SCAN.md) provides examples rather than a guaranteed bound.
