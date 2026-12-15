@@ -42,3 +42,7 @@ python3 -B -m revc.force.edges
 ## Calculate force, placement and impact scales
 
 Run `python3 -B -m revc.force.scales`. The [comparison](../../docs/rev-c/force/SCALES.md) uses separate manufacturer ratings and published human contact fits. The [tests](tests/test_scales.py) use independent numerical integration to check the passive impact reference.
+
+## Test motion compensation on a recorded wrist
+
+Run `python3 -B -m revc.force.wrist --fetch` once with network access. It retrieves only missing CSV files from the named Zenodo record and checks the [digest pins](evidence/wrist_inputs.csv). Run `python3 -B -m revc.force.wrist` and then `python3 -B -m revc.force.wrist_pair` offline. These [new estimates and injections](../../docs/rev-c/force/WRIST.md) use [Skrede’s data under CC BY 4.0](../../docs/rev-c/force/SOURCES.md#recorded-motion-pressure-and-slip). The three trials test the estimator. Only the third contains a manual tool push. No reference measurement exists for that push.

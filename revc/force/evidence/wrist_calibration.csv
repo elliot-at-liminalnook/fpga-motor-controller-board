@@ -1,0 +1,2 @@
+mass_kg,cx_mm,cy_mm,cz_mm,implied_gravity_m_s2,physical_rms_N,held_pose_rms_N,row_rms_m_s2,column_rms_m_s2,lag_fit_us,metadata_N,fit_N
+0.932308057,0.279171202,0.0544387445,43.8959602,9.82085004,0.149809679,0.107650695,0.128907096,13.8507819,6500,1.24600314,1.08020123
