@@ -116,6 +116,8 @@ The [signed request check](docs/rev-c/REQUEST-REPORT.md) caught 63 of 63 isolate
 
 The [processor resource check](docs/rev-c/COMBINED-PINS.md) separates network time and position, avoids five pins implicated in reference noise and checks ST's conflicting trigger descriptions. Including a second timing capture takes all 16 data-transfer channels.
 
+The [clock trials](docs/rev-c/SYNCHRONY.md) ran a million periods each with 24 and 48 motor queues. The largest nominal event spread was 4.004 µs under an assumed ±1.2 µs marker error. The loaded network needs a protected time interval or a different timing path. Real correction, capture spread and joint response remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

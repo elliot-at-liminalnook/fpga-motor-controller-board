@@ -1,0 +1,15 @@
+{
+  "cases": 56,
+  "hashes": [
+    "9452c5245c1b56060809bcf5ac1e25ea297934250fc0f5208c4d340ba37b92b9",
+    "3723a653feac0d94e0010605166236f719d3d101d10daa651a39e04c783ba249"
+  ],
+  "max_ns": 1200,
+  "payload": 96,
+  "setup": {
+    "clock_paths.py": "c876f0e1e28d748ffa3f3398e9cafa6812ba09532a67e53c9ac6f71f6c283248",
+    "evidence/fleet-motion.csv": "070ea750a7a4e5eb83003016373befe7efbbac35dbbab7433314b892e21ee055",
+    "evidence/synchrony.json": "f784dc9087891908978bb9782b9572ea998ade0112a1fd31b1216afcdd1fadbb",
+    "transport.py": "7818c3f8a3c228796ed8464ed058cd61861c14bd624466fd79a5ecade96d1083"
+  }
+}

@@ -114,6 +114,8 @@ Use the [per-axis packet and queue](../docs/rev-c/COMMANDS.md) for the transport
 
 [D-C57](../docs/rev-c/COMBINED-PINS.md) combines the interface proposals before assigning processor credit. Use timer 4 for the shaft and timer 3 for CAN time. Preserve the five quiet pins, capture limits and the verified header definition. Combined register programming, startup and physical transfers remain open.
 
+[D-C58](../docs/rev-c/SYNCHRONY.md) covers 72 million accepted commands on modeled clocks. Test actual timing corrections against the motor, sampling and observer before relying on the conditional spread. Preserve no-clock tests and the packet asymmetry case.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

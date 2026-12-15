@@ -1,0 +1,20 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "injected": 14,
+    "offsets": 3003,
+    "rollover_and_limit_edges": 2
+  },
+  "sources": {
+    "revc/network/discipline.hpp": "794f0e1a9b58e4c901ed644037278885faddaf79fcd61810a32f3286abc28a73",
+    "revc/test/discipline.cpp": "149f9e78e23aac3c991e3e2dc875cdb6dfa3bc9b7aed40e01cb81b53ec633c28"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

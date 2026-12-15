@@ -245,3 +245,5 @@ Run `python3 -B -m revc.native permit` and `python3 -B -m revc.dual_input` after
 Run `python3 -B -m revc.request_report` and `python3 -B -m revc.request_budget` for [signed requests](../docs/rev-c/REQUEST-REPORT.md) after the paired input and 112-bit capture baselines. Keep all three report lengths versioned.
 
 Run `python3 -B -m revc.combined_fit --local` with the [pinned local publisher files](../docs/rev-c/datasheet-log.md#the-combined-interface-uses-all-four-serial-ports). It tests the [combined roles](../docs/rev-c/COMBINED-PINS.md) and the ADC trigger example from the manual.
+
+Run `python3 -B -m revc.native discipline`, `python3 -B -m revc.synchrony` and `python3 -B -m revc.clock_paths` after the fleet comparison. See [timing assumptions and results](../docs/rev-c/SYNCHRONY.md). The million-epoch queue runs use fixed point event times and host execution.

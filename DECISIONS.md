@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C58 · engineering, December 15 UTC.** Offset the six-sample drive relative to seven samples by 244 processor clocks for [clock experiments](docs/rev-c/SYNCHRONY.md). Starting them together missed the final-sample bound under opposing clock errors. Conditional timing fits one million epochs each at 24 and 48 axes. Ordinary switch forwarding provides no precision guarantee.
+
 **D-C57 · engineering, December 15 UTC.** Move incremental position to timer 4 and leave timer 3 for time. Keep the [37-role mapping](docs/rev-c/COMBINED-PINS.md) as a candidate. Reserve five pins against reference disturbance. Avoid the conflicting ADC trigger example. A transmit-only monitor report leaves room for one extra timing measurement.
 
 **D-C56 · engineering, December 15 UTC.** Carry the signed request in a new 128-bit report for torque-mode comparison. [All 63 previous isolated reversals](docs/rev-c/REQUEST-REPORT.md) triggered a stop, with no change to the 48 ordinary cases. False reports and matching mistakes can still pass. The tightest estimated monitor reserve fell to 47 clocks.

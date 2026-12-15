@@ -1,0 +1,237 @@
+{
+  "hashes": [
+    "168d462e28da24224374c5ecc4f2d39dd027b72695d2e2dc0928cdebd8281494",
+    "9f23df44127093f34d6ad8b399868b142d78c388933d03bb685cdf116fa5bea9",
+    "30e7378ec5dffcce68cd20c06f159f5b0e42e3b1cab11047bb190174c898c5b0",
+    "c6de00a22b8ec75eab5f2167197ef08869d50b1ca77f435192284568216cd4ec"
+  ],
+  "optimum": {
+    "angle": 144,
+    "application": 244,
+    "boundary": 244,
+    "centre": 144,
+    "difference": 244,
+    "first": 44,
+    "last": 244,
+    "maximum": 244
+  },
+  "program": {
+    "options": [
+      "g++",
+      "-O2",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-O3"
+    ],
+    "sources": {
+      "revc/network/discipline.hpp": "794f0e1a9b58e4c901ed644037278885faddaf79fcd61810a32f3286abc28a73",
+      "revc/network/epochs.cpp": "eeab149731a98a304187d897c1b7ee306a046088d33f859f0e9ce1d42fbdb5b6",
+      "revc/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+      "revc/network/route.hpp": "86022b2b281cc6f19f65e30b1c2f17f31c29b4b403d16ec077fb79c2183b8db7"
+    },
+    "version": "g++ (GCC) 16.2.1 20260810"
+  },
+  "sources": {
+    "evidence/combined-fit.json": "ce5b72365e2700af51229c117a18769b1e73ce661208b17af332c7384b85b29e",
+    "evidence/combined-trigger.csv": "c7b46acaa647afed84449010bb24821626a41f95080df1970a5255675987c8d6",
+    "evidence/fleet-motion.csv": "070ea750a7a4e5eb83003016373befe7efbbac35dbbab7433314b892e21ee055",
+    "messages.py": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+    "synchrony.py": "ccb38130acb6fee051eaa71c2f0c44f4c93b86de0816968f5035ea28d797d818"
+  },
+  "trials": [
+    {
+      "adjusted": 4033433,
+      "applied": 0,
+      "args": [
+        "48",
+        "20000",
+        "6452026",
+        "0",
+        "0",
+        "750",
+        "350",
+        "100",
+        "1",
+        "261288",
+        "416792"
+      ],
+      "commands": 0,
+      "hash": "4d1443759bcb10ed0ad6b34d3db2491512cc3bc6474c63a7e39cdc35ef2a0e20",
+      "minimum_lead_us": 2000,
+      "outside": 0,
+      "test": "same_start",
+      "updates": 0,
+      "wraps": 48
+    },
+    {
+      "adjusted": 4033433,
+      "applied": 0,
+      "args": [
+        "48",
+        "20000",
+        "6452026",
+        "1",
+        "0",
+        "750",
+        "350",
+        "100",
+        "1",
+        "261288",
+        "416792"
+      ],
+      "commands": 0,
+      "hash": "9a65c9d9bd9ed7fa1343fb6d07adadcf4a89df4f2cf26452d3c394b81c3279b3",
+      "minimum_lead_us": 2000,
+      "outside": 0,
+      "test": "split_start",
+      "updates": 0,
+      "wraps": 48
+    },
+    {
+      "adjusted": 4033433,
+      "applied": 0,
+      "args": [
+        "48",
+        "20000",
+        "6452026",
+        "0",
+        "1",
+        "750",
+        "350",
+        "100",
+        "1",
+        "261288",
+        "416792"
+      ],
+      "commands": 0,
+      "hash": "34d99b196fe037accc85986b57df0d82b646c462395567cd20ea87f6410f22a3",
+      "minimum_lead_us": 2000,
+      "outside": 0,
+      "test": "seven_groups",
+      "updates": 0,
+      "wraps": 48
+    },
+    {
+      "adjusted": 15267926,
+      "applied": 0,
+      "args": [
+        "48",
+        "20000",
+        "6452026",
+        "1",
+        "0",
+        "750",
+        "350",
+        "100",
+        "2",
+        "261288",
+        "416792"
+      ],
+      "commands": 0,
+      "hash": "447654d0b0bc206f390952bed2da98636091cead917aa73d1bf46babd26f8819",
+      "minimum_lead_us": 2000,
+      "outside": 0,
+      "test": "moving_bound",
+      "updates": 0,
+      "wraps": 48
+    },
+    {
+      "adjusted": 217050881,
+      "applied": 23999952,
+      "args": [
+        "24",
+        "1000000",
+        "6452050",
+        "1",
+        "0",
+        "750",
+        "350",
+        "100",
+        "0",
+        "261288",
+        "403448"
+      ],
+      "commands": 24000000,
+      "hash": "20ae7e5c48326016577d991607a0d2127b3ef512f4c786d85c0b821e99860cf2",
+      "minimum_lead_us": 1550,
+      "outside": 0,
+      "test": "fleet_24",
+      "updates": 480000000,
+      "wraps": 960
+    },
+    {
+      "adjusted": 434312907,
+      "applied": 47999904,
+      "args": [
+        "48",
+        "1000000",
+        "6452074",
+        "1",
+        "0",
+        "750",
+        "350",
+        "100",
+        "0",
+        "261288",
+        "416792"
+      ],
+      "commands": 48000000,
+      "hash": "13690c62286d006549a2eb02f8bae79c8146849685c13f8da61d9d260523e0eb",
+      "minimum_lead_us": 1550,
+      "outside": 0,
+      "test": "fleet_48",
+      "updates": 960000000,
+      "wraps": 1920
+    },
+    {
+      "adjusted": 13261137,
+      "applied": 2399904,
+      "args": [
+        "48",
+        "50000",
+        "6452026",
+        "1",
+        "0",
+        "250",
+        "150",
+        "100",
+        "0",
+        "261288",
+        "416792"
+      ],
+      "commands": 2400000,
+      "hash": "b97acf2eb2291ffddf908ce3032c35062332317a61e8f8cf9e728b48e9839b19",
+      "minimum_lead_us": 1550,
+      "outside": 0,
+      "test": "both_edges",
+      "updates": 48000000,
+      "wraps": 96
+    },
+    {
+      "adjusted": 7069527,
+      "applied": 2399904,
+      "args": [
+        "48",
+        "50000",
+        "6452026",
+        "1",
+        "0",
+        "50",
+        "50",
+        "50",
+        "0",
+        "261288",
+        "416792"
+      ],
+      "commands": 2400000,
+      "hash": "08c1a5b3613ec3ce53b694696ffdad7048c7482879a55f6f39de507e67e4e639",
+      "minimum_lead_us": 1550,
+      "outside": 0,
+      "test": "short_clock",
+      "updates": 48000000,
+      "wraps": 96
+    }
+  ]
+}
