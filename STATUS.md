@@ -114,6 +114,8 @@ The [two-command test](docs/rev-c/TWO-COMMANDS.md) joined the motion queue, perm
 
 The [signed request check](docs/rev-c/REQUEST-REPORT.md) caught 63 of 63 isolated sign errors from the earlier run and all eight injected after the queue. The estimated 47-clock monitor reserve still needs a hardware timing test. False small reports, coherent errors and a six-bit example escaped.
 
+The [processor resource check](docs/rev-c/COMBINED-PINS.md) separates network time and position, avoids five pins implicated in reference noise and checks ST's conflicting trigger descriptions. Including a second timing capture takes all 16 data-transfer channels.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

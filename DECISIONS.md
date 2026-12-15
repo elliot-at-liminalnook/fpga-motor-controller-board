@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C57 · engineering, December 15 UTC.** Move incremental position to timer 4 and leave timer 3 for time. Keep the [37-role mapping](docs/rev-c/COMBINED-PINS.md) as a candidate. Reserve five pins against reference disturbance. Avoid the conflicting ADC trigger example. A transmit-only monitor report leaves room for one extra timing measurement.
+
 **D-C56 · engineering, December 15 UTC.** Carry the signed request in a new 128-bit report for torque-mode comparison. [All 63 previous isolated reversals](docs/rev-c/REQUEST-REPORT.md) triggered a stop, with no change to the 48 ordinary cases. False reports and matching mistakes can still pass. The tightest estimated monitor reserve fell to 47 clocks.
 
 **D-C55 · engineering, December 15 UTC.** Feed the same stop back into both receivers. The [two-command test](docs/rev-c/TWO-COMMANDS.md) reproduced post-stop admissions in four deliberate omissions. A separate sensor alone missed 14 of 32 sign reversals spanning the four jobs. Test a direct comparison of requested current against separate permission and retain the analog checks.

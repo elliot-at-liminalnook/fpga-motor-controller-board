@@ -1,0 +1,57 @@
+{
+  "no_readback": 15,
+  "pins": 37,
+  "quiet": [
+    "PB10",
+    "PB11",
+    "PB13",
+    "PB14",
+    "PD14"
+  ],
+  "reserved": [
+    "PA13",
+    "PA14",
+    "PB4",
+    "PB6",
+    "PB8",
+    "PF0",
+    "PF1"
+  ],
+  "sample_source": "HRTIM A compare 3, timer clock /4",
+  "sources": {
+    "code": "ac922ac8bc144c0fa126d2f8b871452cb9f961721f62c215469f0f6ee34f2e78",
+    "ds": "b018e20dbe34b63a43e49365518b186ef0e0e8e899deeabc1c9f53a3a10c1add",
+    "errata": "b94cdbe0a62a214fc7078be8f8e5987ef4c9b26423eee1982074b30e3864790b",
+    "header": "e7e5851721452c415c627e233d0a617b72ba891718a4f12a495b20dee25d82b0",
+    "new": "aa174aa4b59951a38ed53b0966abd20de5b9d7f1de6eeb9ce4b8e90cea35d6af",
+    "original": "3d86f3c1583368ea411f1259a8ea2a87a225e1b0527d87111fb18183b1c7580e",
+    "reference": "b37b6bc22f254bedf419779a4d20a29d07179595b1cc19470afa0fe32400ebbb",
+    "rm": "7f8c15bc667c46614e2c5ad0341b9eaa20e8d417f21b819b9f2dde7dfe1ae564"
+  },
+  "tables": [
+    "a6b423158283790c6c0b0e6631b5b63c61d65feab06af2d9a0dbd4fb8d9e7738",
+    "c7b46acaa647afed84449010bb24821626a41f95080df1970a5255675987c8d6",
+    "55dcebddafc76c72b12db776ac4221b14fb10f89fa2d47026317bbb27ed91073"
+  ],
+  "transfers": {
+    "ADC1": 5,
+    "ADC2": 36,
+    "ADC3": 37,
+    "ADC4": 38,
+    "ADC5": 39,
+    "SPI1_RX": 10,
+    "SPI1_TX": 11,
+    "SPI2_TX": 13,
+    "SPI3_RX": 14,
+    "SPI3_TX": 15,
+    "SPI4_RX": 106,
+    "SPI4_TX": 107,
+    "TIM2_CH1": 56,
+    "TIM2_CH3": 58,
+    "TIM2_CH4": 59,
+    "TIM4_CH3": 69
+  },
+  "trigger": 2048,
+  "variant": "STM32G474VET6",
+  "with_readback": 16
+}
