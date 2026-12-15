@@ -8,4 +8,4 @@ Our product is a general-purpose actuator controller for balancing wheels, arms,
 
 Success means predictable small torque changes in both directions, substantial short-term effort, transparent limits and a usable recording when something goes wrong. Establish what the joint actually delivered with instrumentation. Treat current-derived torque as an estimate. A powered controller alone cannot hold an unpowered limb. No human-safety claim follows from simulation.
 
-[Requirements](REQUIREMENTS.md) distinguish these goals from proposed numbers. [Decisions](DECISIONS.md) explains why two ranges currently lead. The owner has authorized engineering implementation. Hardware remains on hold.
+[Requirements](REQUIREMENTS.md) distinguish these goals from proposed numbers. The [Revision C study](REV-C-PLAN.md) reopens the number of hardware variants, the electronics location, the platform and the sensing choices. The owner authorized architecture work and simulation. Earlier boards and all physical work remain on hold.

@@ -2,8 +2,8 @@
 
 **[Revision C](REV-C-PLAN.md) is active.** The owner stopped B early. Preserve the [review package](board/rev-b/HANDOVER.md) on engineering hold. Use the integrated simulation below to compare genuinely different architectures. No C layout or manufacturing commitment.
 
-1. **Planning complete.** Use [provisional choices](DECISIONS.md#owner-review). Preserve the reproducible A reference and its failed tests.
-2. **Authorized · [72-hour run](REV-B-PLAN.md).** Prove the common actuator contract on two motor models, compare P and H sensing, resolve bridge stress or document the failing envelope, demonstrate two-axis recording under load, and produce a design checkpoint. Do not promise two completed layouts.
+1. **Preserve the checkpoints.** The owner stopped the [earlier B run](REV-B-PLAN.md). Keep both held designs, their failed cases and their archives unchanged.
+2. **Compare architectures in C.** Review the [moving motors](docs/rev-c/review.html), [test boundaries](docs/rev-c/BOUNDARIES.md) and [coverage matrix](docs/rev-c/COVERAGE.md). Compare a commercial system, motor-mounted drives, regional electronics and central pairs before allocating implementation work.
 3. **Electrical feasibility.** Require a reproducible driver and current chain, branch fault containment, credible thermal and cost budgets, clock and timing closure. If high power is blocked, proceed only with separately justified low-energy design work. Keep the H failure visible.
 4. **Separately authorized physical characterization.** Correlate component models, instrumented joint loads, production stack and timing. Validate P on a finger and H on a supported limb or wheel surrogate. Establish ratings only from evidence. Release each variant independently.
 5. **Robot validation.** Demonstrate scheduled 24 then 48 axes, shared power, correlated stops, fault containment, mixed hardware discovery, field recordings and replay. Compare the marginal cost of a third range using observed arm loads.

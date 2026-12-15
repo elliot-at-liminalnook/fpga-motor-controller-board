@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C83 · engineering, December 15 UTC.** Preserve the [distinction between test detection and drive shutdown](docs/rev-c/BOUNDARIES.md). A passing regression can reproduce a missed fault. Check simulated motion, sensor signs, shutdown times, narrow arithmetic and mutation outcomes independently of the text labels.
+
 **D-C82 · engineering, December 15 UTC.** Keep [the interactive review](docs/rev-c/review.html) local. Its time controls select real recorded samples. Show the free joint separately from the externally driven supply test so an electrical stop cannot be mistaken for physical support.
 
 **D-C81 · engineering, December 15 UTC.** Place cooperating support axes on separate [power and command groups](docs/rev-c/CONTAINMENT.md). Two independent sections remove a shared outage under the modeled assignment. At 24 motors they add about $557 in the nine-cell, higher-ratio case before source changes. Keep a common stop and independent mechanical support.

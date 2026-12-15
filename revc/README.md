@@ -297,3 +297,5 @@ Run `python3 -B -m revc.native friction` and `python3 -B -m revc.hold_position` 
 Run `python3 -B -m revc.containment` to compare [shared failures and independently sized feeds](../docs/rev-c/CONTAINMENT.md). Run `python3 -B -u -m revc.check --keep-going` to attempt the complete list serially. It fails on any failed command even when later commands succeed. The default still stops at the first failure.
 
 Use [the local review](../docs/rev-c/review.html) and [reproduction guide](../docs/rev-c/REVIEW.md) for motion, supply, cost and common failures. Run `python3 -B -m revc.review --require-traces` and `python3 -B -m revc.view_probe` after the original simulations. The browser check uses an isolated headless Chromium profile. The initial test used Chromium 159.0.8154.58 on Arch Linux. The page is self-contained.
+
+Run `python3 -B -m revc.assessment` for the [requirement matrix](../docs/rev-c/COVERAGE.md) and selected fault regressions. It verifies gate assignments, evidence identities, differences between digital estimates and physical model states, and mutation counts. It cannot authorize release.

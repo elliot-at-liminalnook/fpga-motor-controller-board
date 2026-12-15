@@ -2,22 +2,20 @@
 
 **Revision B has a [routed dual-motor board](board/rev-b/README.md) on engineering hold.** Use the [handover](board/rev-b/HANDOVER.md) to find the current design, [component review](board/rev-b/qualification/REPORT.md) and manufacturing evidence. The [logic studies](revb/RESULT.md) cover individual functions. No hardware has been qualified.
 
-[Revision C](REV-C-PLAN.md) follows the held B checkpoint. Its first decision is which architecture deserves implementation.
+**[Revision C](REV-C-PLAN.md) compares architectures before a new board.** Start with the [interactive motor review](docs/rev-c/review.html), [coverage matrix](docs/rev-c/COVERAGE.md) and [test boundaries](docs/rev-c/BOUNDARIES.md). Use the [C replay instructions](revc/README.md) for the simulations.
 
 New to motor control? [Start with a cup and a robot hand](docs/rev-b/GUIDE.md).
 
-Start with [status](STATUS.md) or the [interactive design comparison](docs/rev-b/review.html) opened locally. The goal is precise interaction from delicate grasps to strong actuation. Use the [five provisional defaults](DECISIONS.md#owner-review) until better inputs are available.
+Use [status](STATUS.md) for current results. The [Revision B comparison](docs/rev-b/review.html) is historical. The goal is precise interaction from delicate grasps to strong actuation. Use the [five provisional defaults](DECISIONS.md#owner-review) until better inputs are available.
 
 | Need | Read |
 |---|---|
 | Product and scope | [Vision](PRODUCT-VISION.md) · [Requirements](REQUIREMENTS.md) · [Decision record](DECISIONS.md) |
-| Design | [Architecture](ARCHITECTURE.md) · [Torque](docs/rev-b/TORQUE.md) · [Power](docs/rev-b/POWER.md) · [Network and recording](docs/rev-b/NETWORK.md) · [Cost](docs/rev-b/COST.md) |
+| Historical B design | [Architecture](ARCHITECTURE.md) · [Torque](docs/rev-b/TORQUE.md) · [Power](docs/rev-b/POWER.md) · [Network and recording](docs/rev-b/NETWORK.md) · [Cost](docs/rev-b/COST.md) |
 | Evidence | [A audit](docs/rev-b/AUDIT.md) · [A reproduction](docs/rev-b/BASELINE.md) · [Verification](VERIFICATION.md) |
-| Next work | [Roadmap](ROADMAP.md) · [72-hour proposal](REV-B-PLAN.md) · [Agent guidance](AGENTS.md) |
+| Next work | [Roadmap](ROADMAP.md) · [Earlier B plan](REV-B-PLAN.md) · [Agent guidance](AGENTS.md) |
 
-Run `python3 -B docs/rev-b/reader.py` to build the local reading copy. Open `board/rev-b/out/Handbook.html` for the guide and `Compare.html` beside it for the interactive examples.
-
-Run `python3 -B docs/rev-b/check.py` for planning checks. The existing `make check` tests A and historical projects and has [known failures](board/dual/REGRESSION.md).
+Preserve the historical reading copy and checks with B. Run `python3 -B -c 'from revc.check import documents; documents()'` to check the links without rerunning earlier engineering. The existing `make check` tests A and historical projects and has [known failures](board/dual/REGRESSION.md).
 
 ## Historical tools and lessons
 

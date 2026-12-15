@@ -1,0 +1,855 @@
+{
+  "boundaries": "84e3f6497c588c93d9e5168117add0da3aebcc48f22b39bff90b0d2424b3f985",
+  "checks": {
+    "clarke.csv": "18fec65fbf388175b7b4ab8c98017e423d3cffb5441d34e44804a6108a776f6b",
+    "clock-mutations.csv": "6c2ecd6aada9de0d188c1e15309318fa3135ef852263cd05ad279d3f07865e23",
+    "events.csv": "5cf49ecf28d30cd9d5b3a39ed312442be6a64b064086c8c711bf43923d9d353c",
+    "sweep.csv": "9888f43908715e83efa488bd191f5b4238048df23236f6624d29e7bbcfe1a402"
+  },
+  "gates": {
+    "V1": {
+      "items": [
+        "SAF1",
+        "SAF2",
+        "SAF4",
+        "REC2"
+      ],
+      "name": "hardware permission and reset",
+      "needed": "Demonstrate the independent stop chain through unpowered logic, reset, held restart and failed output hardware.",
+      "state": "Open"
+    },
+    "V10": {
+      "items": [
+        "REP1",
+        "FUT1"
+      ],
+      "name": "reproducibility and scope",
+      "needed": "Reproduce the dated suite and explain every omission. Preserve historical counterexamples and keep physical work gated separately.",
+      "state": "Open"
+    },
+    "V2": {
+      "items": [
+        "SAF2",
+        "ELE2",
+        "ELE3",
+        "SEN3"
+      ],
+      "name": "power electronics and acquisition",
+      "needed": "Validate actual switching voltage and current, gate and driver limits and independent trip paths against component variation and measurement error.",
+      "state": "Open"
+    },
+    "V3": {
+      "items": [
+        "ELE1",
+        "ELE2",
+        "SEN2"
+      ],
+      "name": "continuous and burst envelope",
+      "needed": "Establish steady temperature, peak duration, repetition, fan loss and derating with the selected motor, mounting and wiring.",
+      "state": "Open"
+    },
+    "V4": {
+      "items": [
+        "SAF3",
+        "SAF4",
+        "ELE3",
+        "ELE4"
+      ],
+      "name": "energy, link loss and mechanics",
+      "needed": "Account for every joule through a supply interruption. Bound the joint motion through rest and prove holding with power absent.",
+      "state": "Open"
+    },
+    "V5": {
+      "items": [
+        "SEN1",
+        "SEN2",
+        "CTL3",
+        "EXT1"
+      ],
+      "name": "identity and feedback",
+      "needed": "Check motor identity, direction, absolute angle and load sensing against independent physical references, including silent cable failures.",
+      "state": "Open"
+    },
+    "V6": {
+      "items": [
+        "SEN2",
+        "SEN3",
+        "CTL1",
+        "CTL2",
+        "CTL3"
+      ],
+      "name": "precision and dynamics",
+      "needed": "Measure bidirectional small changes, stability, delay and force under load across noise, production variation and temperature.",
+      "state": "Open"
+    },
+    "V7": {
+      "items": [
+        "COM1",
+        "CTL2",
+        "SAF4"
+      ],
+      "name": "communication and synchronized motion",
+      "needed": "Demonstrate bounded scheduling and safe link loss with actual clocks, cables, queue failures and simultaneous diagnostic traffic.",
+      "state": "Open"
+    },
+    "V8": {
+      "items": [
+        "REC1",
+        "REC2"
+      ],
+      "name": "recorder independence",
+      "needed": "Prove non-interference using the integrated memory and interrupt schedule. Show loss reporting and replay through fault and recovery.",
+      "state": "Open"
+    },
+    "V9": {
+      "items": [
+        "EXT1",
+        "FAB1"
+      ],
+      "name": "manufacture and compute",
+      "needed": "Close all timing and resource margins together. A schematic, PCB, qualified parts and checked assembly would require a later engineering phase.",
+      "state": "Open"
+    }
+  },
+  "history": {
+    "R01": {
+      "gates": [
+        "V2"
+      ],
+      "name": "bridge and driver",
+      "rank": "P0"
+    },
+    "R02": {
+      "gates": [
+        "V1",
+        "V2",
+        "V6"
+      ],
+      "name": "current and false authority",
+      "rank": "P0"
+    },
+    "R03": {
+      "gates": [
+        "V4"
+      ],
+      "name": "energy and braking",
+      "rank": "P0"
+    },
+    "R04": {
+      "gates": [
+        "V1",
+        "V4"
+      ],
+      "name": "pack and recovery",
+      "rank": "P0"
+    },
+    "R05": {
+      "gates": [
+        "V1"
+      ],
+      "name": "shutdown and diagnostics",
+      "rank": "P0"
+    },
+    "R06": {
+      "gates": [
+        "V4",
+        "V5"
+      ],
+      "name": "unsupported limb",
+      "rank": "P0"
+    },
+    "R07": {
+      "gates": [
+        "V3"
+      ],
+      "name": "stationary heat",
+      "rank": "P0"
+    },
+    "R08": {
+      "gates": [
+        "V7",
+        "V9"
+      ],
+      "name": "electrical timing",
+      "rank": "P1"
+    },
+    "R09": {
+      "gates": [
+        "V9"
+      ],
+      "name": "manufacturing and spreading",
+      "rank": "P1"
+    },
+    "R10": {
+      "gates": [
+        "V2",
+        "V5",
+        "V6",
+        "V10"
+      ],
+      "name": "identification, power quality and precision",
+      "rank": "P1"
+    },
+    "R11": {
+      "gates": [
+        "V7",
+        "V8"
+      ],
+      "name": "new network and recording",
+      "rank": "P1"
+    }
+  },
+  "requirements": {
+    "COM1": {
+      "behavior": "Coordinate 24\u201348 axes over synchronized buses. Hardware timestamps, scheduled execution, simultaneous snapshots, versioned binary discovery.",
+      "boundary": "Ports, timebases and bounded queues",
+      "gates": [
+        "V7"
+      ],
+      "identities": {
+        "docs/rev-c/FLEET.md": "7db64b58ee9ebe4ce4813cf678347a023821d7a029d75ddd9f8cdbd5d3a24589",
+        "docs/rev-c/PACED.md": "fd1baadc2f0ecff6bd7466bb3ec1f97c6f25e36d388952509f0a055bd5009dd0",
+        "docs/rev-c/SYNCHRONY.md": "9f0d722ae99d4bbffbab8a31a307dd915b6d891c5340bf728352cb016e0a5548",
+        "revc/evidence/fleet.json": "bb15f833311ce6ce517b2dfe3be0e8ad4d2cdda70a92d953550fd7dc702b23b0",
+        "revc/evidence/paced.json": "db587333cf41fa2e6ee3c7b90c9c56b51f2e76b043392d9e529492923e6eaf2a",
+        "revc/evidence/synchrony.json": "f784dc9087891908978bb9782b9572ea998ade0112a1fd31b1216afcdd1fadbb"
+      },
+      "key": "COM1",
+      "kind": "O",
+      "missing": "Demonstrate timestamp acquisition, delivery, group commit, discovery and recovery on real links with independent clock references.",
+      "observation": "The staggered schedule kept pulse updates within 4.004 \u00b5s in the 24-axis model and 3.974 \u00b5s at 48 axes over one million epochs each.",
+      "question": "Move 24 or 48 axes together",
+      "records": [
+        "synchrony",
+        "fleet",
+        "paced"
+      ],
+      "reports": [
+        "SYNCHRONY",
+        "FLEET",
+        "PACED"
+      ],
+      "state": "Partial"
+    },
+    "CTL1": {
+      "behavior": "Local field-oriented control, torque, velocity, position, and combined impedance with independent targets, stiffness, damping and feedforward.",
+      "boundary": "Dedicated deterministic execution",
+      "gates": [
+        "V6"
+      ],
+      "identities": {
+        "docs/rev-c/MOTION.md": "28134fe93a85ed8cd7c2061862cf283557d83e46798cb9f042e1d333cc0f3b00",
+        "docs/rev-c/PROCESSOR.md": "786ee82af49a67e43cb9d23676ceac0c82cf301e92dd37bc89498d2ebf4ddd18",
+        "docs/rev-c/RESPONSE.md": "2c1780b00fb6a814a1b00ebb52f61a233d184a0beb6f5d63d3b6f3a44bc7f42b",
+        "revc/evidence/m4drive.json": "3d89433d9debaf60a1708a5ed679d3a58f0768aff4e142ee4df9668c16f92cd1",
+        "revc/evidence/motion.json": "e8d6c31ed0aab57f93e0cdc0f78178c91915fdd1aa823ca78eb4e0aba8e881f4",
+        "revc/evidence/response.json": "1faea2fd91c7ccc35b8f01ef963461c2b88d4110475a332c8332d1f9bed7b5a4"
+      },
+      "key": "CTL1",
+      "kind": "O",
+      "missing": "Compare independent torque, position and velocity references across modes, with the selected processor, time delays and mechanical load.",
+      "observation": "Two FPGA-driven joints moved and reversed. The high-load test reached the current clamp. A late sensor in a separate test produced a response 2.89 times the request.",
+      "question": "Control motion and interaction",
+      "records": [
+        "motion",
+        "response",
+        "m4drive"
+      ],
+      "reports": [
+        "MOTION",
+        "RESPONSE",
+        "PROCESSOR"
+      ],
+      "state": "Counterexample"
+    },
+    "CTL2": {
+      "behavior": "Timestamped trajectories with interpolation, torque, speed and acceleration limits and fast local disturbance response.",
+      "boundary": "Buffers and profile bounds",
+      "gates": [
+        "V6",
+        "V7"
+      ],
+      "identities": {
+        "docs/rev-c/COMMANDS.md": "980863e6eb03e6a4b78606ddca44705f4f24d37599b4b35ba0bcd1353ea24bbc",
+        "docs/rev-c/INTERACTION.md": "a0904de1127f9c6267674aa790883751608fe462342151a3ec9351bcbae3c40b",
+        "docs/rev-c/TWO-COMMANDS.md": "c9794c16d839e9ff57cde206b549402b056e744bedcc43e7baeea6fcd91a51dd",
+        "revc/evidence/dual-input.json": "b8058ad2e560ec611eb153780ca2448c600bd62e928fa5e9597b7b076a58bc5c",
+        "revc/evidence/interaction.json": "fdc4d4c37c13429ea0e1998960b790b3fca72ed34bf61fcbbbc932af153d4270",
+        "revc/evidence/route.json": "e918b6b6d2c9f79d4f5b8f4176920bf8c63aac38391234ac67978de161689717"
+      },
+      "key": "CTL2",
+      "kind": "O",
+      "missing": "Verify multi-axis interpolation, acceleration and speed limits, braking and contact under worst admitted communication and task delays.",
+      "observation": "Local queues and separate command expiry ran through timestamp rollover. The contact response varied with load and sensor location.",
+      "question": "Schedule a motion",
+      "records": [
+        "dual-input",
+        "route",
+        "interaction"
+      ],
+      "reports": [
+        "TWO-COMMANDS",
+        "COMMANDS",
+        "INTERACTION"
+      ],
+      "state": "Partial"
+    },
+    "CTL3": {
+      "behavior": "Automatic motor identification and calibration with bounded excitation, abort and explicit commissioning authorization.",
+      "boundary": "Fixture time and nonvolatile storage",
+      "gates": [
+        "V5",
+        "V6"
+      ],
+      "identities": {
+        "docs/rev-c/IDENTIFICATION.md": "2da84d2a5c017bbd4369e943c9306b8f480bfa86f6abb9ab997c4618327d4188",
+        "docs/rev-c/ORIENTATION.md": "26c648f46f8372a5d62ce6059841f74d21531227c7d3b2a908dccf3e41e5cc77",
+        "docs/rev-c/TUNED.md": "d2fc2a7925690f21deb9ee3c73b4f3437698be756db843d72a37fab6b9a3d48c",
+        "revc/evidence/identification.json": "c8a7f01be6e8af5ad56b536cc000d4a2b1309e1dcf93ff761f1a88a4e002e193",
+        "revc/evidence/orientation.json": "79e16522583cd69ef9b22ead13ede8fc96606b004cbacfb8ed58538ac59aa0a8",
+        "revc/evidence/tuned.json": "7cf1cf5b697bfd6ed9afce9593f6da9c5b9a14d547307c6906e31e80a1d443a3"
+      },
+      "key": "CTL3",
+      "kind": "O",
+      "missing": "Demonstrate permission, motion bounds, interruption, rollback protection and diagnosis of wrong winding or sensor identity.",
+      "observation": "Individual voltage references kept 1,440 simulated resistance estimates within 1.67%. Sharing a calibration table missed by up to 17.26%.",
+      "question": "Identify and calibrate",
+      "records": [
+        "identification",
+        "tuned",
+        "orientation"
+      ],
+      "reports": [
+        "IDENTIFICATION",
+        "TUNED",
+        "ORIENTATION"
+      ],
+      "state": "Counterexample"
+    },
+    "ELE1": {
+      "behavior": "H design targets 30 A continuous and 60 A peak per motor. Permit thermal reduction. Quantify simultaneous duty.",
+      "boundary": "Cooling and copper dominate. No minimum burst duration ratified here",
+      "gates": [
+        "V3"
+      ],
+      "identities": {
+        "docs/rev-c/BUYER-RATES.md": "74d1770254c9302040d6ddd00ec2bc7cdc19414a3136e599b9476ef55ce06b40",
+        "docs/rev-c/INSTALLED-POWER.md": "33f5788b423d7985f4ff5d36734a8d5b99f5bc3e1c3251628f9ed4fcc8406c31",
+        "docs/rev-c/PROCESSOR.md": "786ee82af49a67e43cb9d23676ceac0c82cf301e92dd37bc89498d2ebf4ddd18",
+        "revc/evidence/buyer-rates.json": "d84cc377b4db646c568a2c646321ac7ca0d8d4333c135d465f800c8e6c45c7a7",
+        "revc/evidence/installed-power.json": "4c5564d0497b735a3cd3295d0f0eb70ebfe231ee433b31df396ef7fa671ce026",
+        "revc/evidence/m4drive.json": "3d89433d9debaf60a1708a5ed679d3a58f0768aff4e142ee4df9668c16f92cd1"
+      },
+      "key": "ELE1",
+      "kind": "O",
+      "missing": "Declare burst length and repetition. Test both axes at thermal equilibrium, hot restart and loss of cooling. Preserve the 60 A target when comparing a 40 A gear option.",
+      "observation": "The heavy processor trial averaged 60.078 A at speed and peaked at 61.77 A in one winding. A warm x1 model reduced a stationary 60 A request.",
+      "question": "Sustain 30 A and reach 60 A",
+      "records": [
+        "m4drive",
+        "buyer-rates",
+        "installed-power"
+      ],
+      "reports": [
+        "PROCESSOR",
+        "BUYER-RATES",
+        "INSTALLED-POWER"
+      ],
+      "state": "Counterexample"
+    },
+    "ELE2": {
+      "behavior": "Broader voltage range, lower-current precision and higher H capability. Each board declares its own envelope.",
+      "boundary": "Extra voltage classes require requalification",
+      "gates": [
+        "V2",
+        "V3"
+      ],
+      "identities": {
+        "docs/rev-c/RAIL-CHOICE.md": "2341ac75f6aa6f8b23fe578dcf83cb644347c3e70e9076855266642d45af527f",
+        "docs/rev-c/RAIL-POWER.md": "cf38b41f97695d67adbc34132afd3ca5ff0978047022e3766d4e23e6e9fad2c9",
+        "revc/evidence/rail-choice.json": "7b0422f06904d283ef128d4fba6be68e0c0d42a8c2c7722ddaa8afda2b7be4ec",
+        "revc/evidence/rail-power.json": "861d09556189d5f47237be43626e4753018d782573d3b5fcde1d6e54fa52e4d5"
+      },
+      "key": "ELE2",
+      "kind": "G",
+      "missing": "Bound source voltage under load, wiring drop and disconnect overshoot for each motor and brake combination.",
+      "observation": "The 24-motor nine-cell case reserved 133.25 A of 142.5 A for two urgent movements with 12-to-1 gears. The 8-to-1 version needed 152.75 A.",
+      "question": "Choose a source window",
+      "records": [
+        "rail-choice",
+        "rail-power"
+      ],
+      "reports": [
+        "RAIL-CHOICE",
+        "RAIL-POWER"
+      ],
+      "state": "Partial"
+    },
+    "ELE3": {
+      "behavior": "Battery fuse, protection, precharge, regenerative management and configurable external braking. Consider shared infrastructure.",
+      "boundary": "Pack fault rating, pulse energy and loss of branch return",
+      "gates": [
+        "V2",
+        "V4"
+      ],
+      "identities": {
+        "docs/rev-c/DISTRIBUTION.md": "7bd04f256fb2b4be973f0291910deaea0b352757d2a1021621b52de8c0c5ac3d",
+        "docs/rev-c/ISLAND.md": "64396ce56656668e225ff74d27a8ff7f21b085949e8522fbe006c10c1ff0d5e9",
+        "docs/rev-c/REJECTION.md": "b05369792a949dcc0537226381acd10026b8774de1565d78e31f30a532b8ce36",
+        "revc/evidence/distribution.json": "c4a91f453dbd4d9930973d6f24e6b1e7834f10e3e2f5bb1fd92c84b25ede96bf",
+        "revc/evidence/island.json": "517fbe4ea48e9162020ea884519eafd459bdfd4964395cbb0d66e282e4d145f7",
+        "revc/evidence/reject.json": "0848fd78e6e9872e6d3cbe7b164f7e2396b9c985741e7a154b8cbf3447e1736d"
+      },
+      "key": "ELE3",
+      "kind": "O",
+      "missing": "Demonstrate fuse coordination, precharge, a separate source indication and bounded energy when a sink or upstream path fails.",
+      "observation": "The 33.6 V disconnect reached 52.30 V without a veto. With a 2 \u03a9 sink it stayed below 36 V while the drives remained enabled.",
+      "question": "Handle returned energy",
+      "records": [
+        "reject",
+        "island",
+        "distribution"
+      ],
+      "reports": [
+        "REJECTION",
+        "ISLAND",
+        "DISTRIBUTION"
+      ],
+      "state": "Counterexample"
+    },
+    "ELE4": {
+      "behavior": "Direct signed pack and branch electrical power plus local energy accounting. No assumed charge acceptance.",
+      "boundary": "Calibrated V/I paths, timing and independent isolation",
+      "gates": [
+        "V4"
+      ],
+      "identities": {
+        "docs/rev-c/ALLOCATION.md": "7971f17f7abceef0a8de24d5838c22f4d85278740a002f0935a8acc7e1fa268f",
+        "docs/rev-c/METER.md": "61d86927cd8c4355db91bf9bf63da5d01d4ebbdba7c29c28045d99c2250f1295",
+        "docs/rev-c/RESERVATIONS.md": "0abbfdb79dba1164674180a9d4876e69064b5d621161e852e9e433f965810cfc",
+        "revc/evidence/formal-allowances.json": "4bc4988538eeb7d9e6b980e40759b202404f667abc08b54515a3944d5fc52269",
+        "revc/evidence/grant-budget.json": "94f928b133e0c3568f27f3bf590db21fb0484dcafdaeacd92e1211b145b38f7b",
+        "revc/evidence/phase-power.json": "eb08025e4d7f800cacf9f4878898dfb71467012ce75ace06b92406bf917bc700"
+      },
+      "key": "ELE4",
+      "kind": "E",
+      "missing": "Verify signed battery and branch measurements including delay, saturation and lost returns. Test real enforcement of each grant.",
+      "observation": "The grant protocol retains old capacity until release is confirmed. A shared meter can miss equal and opposite current errors.",
+      "question": "Measure power and allocate it",
+      "records": [
+        "phase-power",
+        "formal-allowances",
+        "grant-budget"
+      ],
+      "reports": [
+        "METER",
+        "RESERVATIONS",
+        "ALLOCATION"
+      ],
+      "state": "Counterexample"
+    },
+    "EXT1": {
+      "behavior": "Actuator identity, calibration and revision detection. Reserved analog, digital, sensor and communication expansion and compute headroom.",
+      "boundary": "Pin, power and resource reserves, optional population",
+      "gates": [
+        "V5",
+        "V9"
+      ],
+      "identities": {
+        "docs/rev-c/COMBINED-PINS.md": "b4c9777a6f1bdf43d20fb3caa2543b6bdfa195ae3e6d4b44349228021c994107",
+        "docs/rev-c/COMMISSION.md": "9e17df8b3fc9eec1a5bf32e154b4ef3812e2ea61c26f274bdf93f4667b7b116a",
+        "docs/rev-c/COMPUTE.md": "011930f5b36c517d2496f656118623728d5897bd599748cd16d1342af1627544",
+        "revc/evidence/combined-fit.json": "ce5b72365e2700af51229c117a18769b1e73ce661208b17af332c7384b85b29e",
+        "revc/evidence/commission.json": "ccbbc65487a89c4248f7b57e4354316edca59800e090d841f50a7e29137c9013",
+        "revc/evidence/compute.json": "6af26be9660921f6164b5c05a6551916f35a4449f3391359cbb95a187f4e43cc"
+      },
+      "key": "EXT1",
+      "kind": "O",
+      "missing": "Keep identity and calibration independent. Budget memory, input power, expansion, analog references and worst-case processing time together.",
+      "observation": "The reassigned STM32G474VET6 example fits 37 roles after separating motor counts from network time.",
+      "question": "Identify hardware and leave room",
+      "records": [
+        "combined-fit",
+        "commission",
+        "compute"
+      ],
+      "reports": [
+        "COMBINED-PINS",
+        "COMMISSION",
+        "COMPUTE"
+      ],
+      "state": "Partial"
+    },
+    "FAB1": {
+      "behavior": "Maximize useful performance per installed dollar, availability and manufacturability. Flexible outline, central mounting.",
+      "boundary": "Estimate complete harness, service and failure containment",
+      "gates": [
+        "V9"
+      ],
+      "identities": {
+        "docs/rev-c/CONTAINMENT.md": "c89eecbad875f09be495a66c4a8dc84a840bb2dff0eedde5a9eda62259ed6693",
+        "docs/rev-c/ECONOMICS.md": "6968bc7e1a9c715dc1203486f80385787dba15e7ca44aae54b4e451676f8ad07",
+        "docs/rev-c/WIRING.md": "a525860ba444b6a1d3028daf83aad2eeb27df4a5ff175c8e5ffa00a08d16f4a1",
+        "revc/evidence/containment.json": "f765c8e09039624cd68a9c327a2a18bf2dde644cc5426df106ac361dcdada308",
+        "revc/evidence/economics.json": "f4b9f1353805358925bf7229803b402fb66997778d5991a6f6168c7e1df67bd9",
+        "revc/evidence/wire.json": "0f6a7d02ee8a21a79fcd395fad4dc154cc82bf7dbf33add8abfb0bcb7195fd56"
+      },
+      "key": "FAB1",
+      "kind": "G",
+      "missing": "Quote the actual interfaces, assembly, cooling, harness, service and test process. Recheck volume, sourcing and development cost.",
+      "observation": "The regional estimate is $8,608 for one 24-axis robot. The reference purchase case is $10,285 before common sensors and brakes.",
+      "question": "Compare installed systems",
+      "records": [
+        "economics",
+        "containment",
+        "wire"
+      ],
+      "reports": [
+        "ECONOMICS",
+        "CONTAINMENT",
+        "WIRING"
+      ],
+      "state": "Partial"
+    },
+    "FUT1": {
+      "behavior": "Learned limits, general onboard programming, neural execution, extensive SDK, ROS 2, commercial and automated layout systems.",
+      "boundary": "No baseline resource dependency",
+      "gates": [
+        "V10"
+      ],
+      "identities": {
+        "docs/rev-c/TRIALS.md": "5e9e4382ef91e494b1dcc34409fbc30196c32146069483412d50607e1f0f69f5"
+      },
+      "key": "FUT1",
+      "kind": "F",
+      "missing": "Reopen only with a concrete task, resource budget and evidence that extension code cannot bypass protection.",
+      "observation": "The first design does not require learned limits, a neural processor or a general programming environment.",
+      "question": "Optional later features",
+      "records": [],
+      "reports": [
+        "TRIALS"
+      ],
+      "state": "Deferred"
+    },
+    "REC1": {
+      "behavior": "Configurable streaming and circular history, fault and manual triggers, pre/post data, snapshot, background transfer and explicit clear. Count and report loss. Replay events.",
+      "boundary": "On-chip reserve, optional external storage",
+      "gates": [
+        "V8"
+      ],
+      "identities": {
+        "docs/rev-c/RECORDER.md": "11407160ca9bac2bc061b58d6b12d485ffadaf202bfbb5b942081b8ae559077e",
+        "docs/rev-c/REPLAY.md": "ee0d7f7f4a74269be4939efe52a21818cc295d28d5f214231885c5a03a75606b",
+        "revc/evidence/flight.json": "868aa8f8ab982ec2a18e69dc322298ecb0ca51628a6545716616c0b98729976f",
+        "revc/evidence/forensics.json": "1f0c39864d7afe1654ed9130f0f4a10d528b6d544eacd68f240a924427855167"
+      },
+      "key": "REC1",
+      "kind": "O",
+      "missing": "Demonstrate asynchronous triggers, loss accounting, corrupt chunks, persistent event identity and capture of all three switching cycles.",
+      "observation": "A 100 ms event held 150 records before the trigger and 50 after it. One blocked stream dropped 216 reports while retaining the event.",
+      "question": "Retain a fault recording",
+      "records": [
+        "flight",
+        "forensics"
+      ],
+      "reports": [
+        "RECORDER",
+        "REPLAY"
+      ],
+      "state": "Partial"
+    },
+    "REC2": {
+      "behavior": "No diagnostic activity can stall control, alter protection or delay shutdown. Continue acquisition through transfer within admitted capacity.",
+      "boundary": "One-way observation and independent queues",
+      "gates": [
+        "V1",
+        "V8"
+      ],
+      "identities": {
+        "docs/rev-c/RECORDER.md": "11407160ca9bac2bc061b58d6b12d485ffadaf202bfbb5b942081b8ae559077e",
+        "docs/rev-c/REPLAY.md": "ee0d7f7f4a74269be4939efe52a21818cc295d28d5f214231885c5a03a75606b",
+        "revc/evidence/flight.json": "868aa8f8ab982ec2a18e69dc322298ecb0ca51628a6545716616c0b98729976f",
+        "revc/evidence/forensics.json": "1f0c39864d7afe1654ed9130f0f4a10d528b6d544eacd68f240a924427855167"
+      },
+      "key": "REC2",
+      "kind": "E",
+      "missing": "Bound bus contention and memory arbitration in the final implementation. Prove that the failure recorder cannot stall control or shutdown.",
+      "observation": "Matched simulated runs kept the same tested switch times with the reader disabled, blocked or failed.",
+      "question": "Keep logging independent",
+      "records": [
+        "forensics",
+        "flight"
+      ],
+      "reports": [
+        "REPLAY",
+        "RECORDER"
+      ],
+      "state": "Partial"
+    },
+    "REP1": {
+      "behavior": "Repeatable open engineering, immutable A reference, independent oracles and retained failures.",
+      "boundary": "Test infrastructure and versioned evidence",
+      "gates": [
+        "V10"
+      ],
+      "identities": {
+        "docs/rev-c/GATE-RANGE.md": "459c7041d1a6edbfeb2dff204c12c4837e93933cf1c8ca8fc7e3644d0a632946",
+        "docs/rev-c/PARTNER.md": "6ec93e171ebd258c2b99e8515d32c127575e08c82c52d0cde0bce0abe99f871a",
+        "docs/rev-c/RELOCK.md": "c8970095c54ec01942b0a3c8759c6f8299d9f30f716ac889e38ac742c25db140",
+        "docs/rev-c/REVIEW.md": "080fd4165cff71f72461bd39056027c04598d5453d4190805baa109914a682d9",
+        "revc/evidence/clock-mutations.json": "8f145635c97622bbe3030db3b64f5cc3ba477cdc4c28fd3b41fff9ea077b1b69",
+        "revc/evidence/formal-relock.json": "0f99bae4dfacb8f58700e39af4c483480cd103336d604b71ea6cf774657c44bc",
+        "revc/evidence/gate-choices.json": "e3d35ae67010f43e2418285dcb39708e3afd69e280844d9e8c706c467863775b",
+        "revc/evidence/partner.json": "b8ed01690587c3a55fb804485d969f00cf3be583822a75862b6f701fb551630a",
+        "revc/evidence/review.json": "4375681e0d255df071f1499d21fe41f522e348d6ba940110cffb8b4e7385df2c"
+      },
+      "key": "REP1",
+      "kind": "E",
+      "missing": "Require a complete replay log, pin dependencies and account for each omitted or inconclusive case. Keep the frozen baselines unchanged.",
+      "observation": "The review compares original samples and source digests. Independent motor integration, circuit solvers, block proofs and fault mutations cover distinct questions.",
+      "question": "Reproduce the evidence",
+      "records": [
+        "review",
+        "partner",
+        "formal-relock",
+        "gate-choices",
+        "clock-mutations"
+      ],
+      "reports": [
+        "REVIEW",
+        "PARTNER",
+        "RELOCK",
+        "GATE-RANGE"
+      ],
+      "state": "Partial"
+    },
+    "SAF1": {
+      "behavior": "Startup stop test, latched hardware inhibition, manual restart and fresh command after release. No automatic restart on reset or cooling.",
+      "boundary": "Independent paths and proof circuit",
+      "gates": [
+        "V1"
+      ],
+      "identities": {
+        "docs/rev-c/COMMISSION.md": "9e17df8b3fc9eec1a5bf32e154b4ef3812e2ea61c26f274bdf93f4667b7b116a",
+        "docs/rev-c/PERMISSION.md": "146ec7798f10a2b4170978f709116094bf48c0675aeaa48edb2874099c0a7169",
+        "docs/rev-c/RELOCK.md": "c8970095c54ec01942b0a3c8759c6f8299d9f30f716ac889e38ac742c25db140",
+        "revc/evidence/commission.json": "ccbbc65487a89c4248f7b57e4354316edca59800e090d841f50a7e29137c9013",
+        "revc/evidence/formal-relock.json": "0f99bae4dfacb8f58700e39af4c483480cd103336d604b71ea6cf774657c44bc",
+        "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34"
+      },
+      "key": "SAF1",
+      "kind": "O",
+      "missing": "Establish trusted restart state and a physical stop test. Check removal of each fault without a restart.",
+      "observation": "The queue rejected 16,724 invalid starts. Four complete rollbacks restored an old command.",
+      "question": "Start and restart",
+      "records": [
+        "permission",
+        "commission",
+        "formal-relock"
+      ],
+      "reports": [
+        "PERMISSION",
+        "COMMISSION",
+        "RELOCK"
+      ],
+      "state": "Counterexample"
+    },
+    "SAF2": {
+      "behavior": "Limit phase and supply stress even without FPGA, communications, correct software, a functioning regulator or reliable feedback. Detect persistent faults.",
+      "boundary": "Comparator, latch, independent watchdog, fuse and isolation",
+      "gates": [
+        "V1",
+        "V2"
+      ],
+      "identities": {
+        "docs/rev-c/CLOCK.md": "260c38e230e8d5b19cee44b01dcc9ace5280a312f3c6c69a184374fe1a7f6adf",
+        "docs/rev-c/DAMPING.md": "c85e6a16da240f2dd7661746c260c9045a97056b43ea59c60b9f6834d609148f",
+        "docs/rev-c/REPEAT.md": "1cfb70dcd652aa16034d7c8ac8251e2dabf6a8456322b09cdd0182c49aa632cb",
+        "revc/evidence/formal-guard.json": "d3a2b42c2c3595555e46e85b167b89c47fe2242c45175039ad7f296e48b1616e",
+        "revc/evidence/repeat.json": "59c1c9c0afd66a1f36d7752f1e3bdc3b545f611ec3733f73cd7059b77310c3ae",
+        "revc/evidence/stall.json": "41c70bff9045d1783dd7f0194e13c39ed5aa4f4c22a252cfee73b4bda977301c",
+        "revc/evidence/trade-verify.json": "fb6657cc5cfbcb9f8bd3ec8a587d7856beb0c539e9faff3ca477d2e4ac0d910b"
+      },
+      "key": "SAF2",
+      "kind": "E",
+      "missing": "Bound the independent trip with shorted switches, lost rails and a frozen writer. Check a wrong pulse repeated every cycle.",
+      "observation": "A stopped clock exceeded 72 A in 476 of 7,200 freezes with the original response. A modeled 1 \u00b5s veto avoided these excursions.",
+      "question": "Stop independently",
+      "records": [
+        "stall",
+        "formal-guard",
+        "repeat",
+        "trade-verify"
+      ],
+      "reports": [
+        "CLOCK",
+        "REPEAT",
+        "DAMPING"
+      ],
+      "state": "Counterexample"
+    },
+    "SAF3": {
+      "behavior": "Loaded joints require holding through power loss. Independent support before torque disappears.",
+      "boundary": "Mechanical brake, counterbalance or equivalent",
+      "gates": [
+        "V4"
+      ],
+      "identities": {
+        "docs/rev-c/CONTAINMENT.md": "c89eecbad875f09be495a66c4a8dc84a840bb2dff0eedde5a9eda62259ed6693",
+        "docs/rev-c/SUPPORT.md": "a09133dcc0e8c3654d663a8a9fd81101c47bb6b0b0bf19c8fac7202ec04cefce",
+        "docs/rev-c/TRANSFER.md": "a3a677bc82a33d34a2a516ff6a7ad70f35ed820c56d39ac17c1781e0d064c776",
+        "revc/evidence/containment.json": "f765c8e09039624cd68a9c327a2a18bf2dde644cc5426df106ac361dcdada308",
+        "revc/evidence/support.json": "57e63ced18748654bdc1decb4fc0de71b5198da7633ecda7a3f6abd3458d9d05",
+        "revc/evidence/transfer.json": "39d6b7aad47b380d24cddceec4cf06357d632dd572dbf779731573046920bafd"
+      },
+      "key": "SAF3",
+      "kind": "O",
+      "missing": "Require load-side support and verify its load path after a break. Establish travel, force and holding duration through rest.",
+      "observation": "Measured handoff in the simulation reduced a 9.32 N\u00b7m error to 0.020 N\u00b7m. It could not keep the joint up after a power cut.",
+      "question": "Hold without power",
+      "records": [
+        "transfer",
+        "support",
+        "containment"
+      ],
+      "reports": [
+        "TRANSFER",
+        "SUPPORT",
+        "CONTAINMENT"
+      ],
+      "state": "Counterexample"
+    },
+    "SAF4": {
+      "behavior": "Select link-loss behavior in software per actuator subject to higher-priority stops, feedback and residual energy.",
+      "boundary": "Local state and supervision",
+      "gates": [
+        "V1",
+        "V4",
+        "V7"
+      ],
+      "identities": {
+        "docs/rev-c/COMMANDS.md": "980863e6eb03e6a4b78606ddca44705f4f24d37599b4b35ba0bcd1353ea24bbc",
+        "docs/rev-c/HOLD-POSITION.md": "33c903ea770477e594653052ddce97ac0581401242430184077478633d164ade",
+        "docs/rev-c/RESERVATIONS.md": "0abbfdb79dba1164674180a9d4876e69064b5d621161e852e9e433f965810cfc",
+        "revc/evidence/allowance.json": "0a3e8449429055c979223ac4f4a0054504097a6305bf6cd6e5105f2cb7b7c9b1",
+        "revc/evidence/hold-position.json": "6c8b5826eb992147aeda5a7f83a202ba5f6e9f4d895c1d1d4a2ecf16ccd6726a",
+        "revc/evidence/route.json": "e918b6b6d2c9f79d4f5b8f4176920bf8c63aac38391234ac67978de161689717"
+      },
+      "key": "SAF4",
+      "kind": "O",
+      "missing": "Prove the selected coast, stop or support policy per task under simultaneous feedback and supply failures.",
+      "observation": "With the first missed renewal at 90 ms, A expired at 94.5 ms. B still received updates.",
+      "question": "Lose one command",
+      "records": [
+        "route",
+        "hold-position",
+        "allowance"
+      ],
+      "reports": [
+        "COMMANDS",
+        "HOLD-POSITION",
+        "RESERVATIONS"
+      ],
+      "state": "Partial"
+    },
+    "SEN1": {
+      "behavior": "Differential incremental, absolute, motor and output encoders per actuator. Detect implausibility and disagreement.",
+      "boundary": "Two independent acquisition paths per axis",
+      "gates": [
+        "V5"
+      ],
+      "identities": {
+        "docs/rev-c/BOUNDARY.md": "11ccf86a7556f8caefb92ad51d668ff96fa307a2126af8473652cf413c70a3b2",
+        "docs/rev-c/GEARBOX.md": "9f6232d50c3fb7a646cdbde1da4e705200c2a8493783f84d333149eab97c4b00",
+        "docs/rev-c/ORIENTATION.md": "26c648f46f8372a5d62ce6059841f74d21531227c7d3b2a908dccf3e41e5cc77",
+        "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+        "revc/evidence/formal-ratio.json": "139fcd82e627a18bcef768d702affcaa60be7962caca761d9545dd7b7652d9f4",
+        "revc/evidence/gearbox.json": "a81263e25a367d0d8a6e7770cde79201ef262c9f6bf13e61cc7157ec4cc5e4a2",
+        "revc/evidence/orientation.json": "79e16522583cd69ef9b22ead13ede8fc96606b004cbacfb8ed58538ac59aa0a8"
+      },
+      "key": "SEN1",
+      "kind": "O",
+      "missing": "Check lead order and the installed ratio independently. Prove differential levels, absolute position, stationary cable loss and clock alignment.",
+      "observation": "A wrong 8-to-1 setting on a 12-to-1 mechanism tripped on the full stroke. It escaped during a 0.23\u00b0 stroke.",
+      "question": "Know the joint angle",
+      "records": [
+        "article",
+        "orientation",
+        "formal-ratio",
+        "gearbox"
+      ],
+      "reports": [
+        "BOUNDARY",
+        "ORIENTATION",
+        "GEARBOX"
+      ],
+      "state": "Counterexample"
+    },
+    "SEN2": {
+      "behavior": "Temperature, current and power diagnostics, standardized external torque or force feedback. Distinguish measured and estimated signals.",
+      "boundary": "Additional converter and timestamped sensor interfaces",
+      "gates": [
+        "V3",
+        "V5",
+        "V6"
+      ],
+      "identities": {
+        "docs/rev-c/FORCE.md": "96fddb343f337be7afeea33c92383a13ededea5ca3ee2f45ed473d6500ecb4f0",
+        "docs/rev-c/GEARBOX.md": "9f6232d50c3fb7a646cdbde1da4e705200c2a8493783f84d333149eab97c4b00",
+        "docs/rev-c/INTERACTION.md": "a0904de1127f9c6267674aa790883751608fe462342151a3ec9351bcbae3c40b",
+        "revc/evidence/gearbox.json": "a81263e25a367d0d8a6e7770cde79201ef262c9f6bf13e61cc7157ec4cc5e4a2",
+        "revc/evidence/interaction.json": "fdc4d4c37c13429ea0e1998960b790b3fca72ed34bf61fcbbbc932af153d4270",
+        "revc/evidence/stiffness.json": "57536003cb26550672c276211575964d6049073fc954f93e111cadb09a74cb32"
+      },
+      "key": "SEN2",
+      "kind": "O",
+      "missing": "Validate a tip force reference, bandwidth, drift, saturation fallback, winding temperature and power telemetry together.",
+      "observation": "A tip sensor changed the first drive pulse within 450 \u00b5s in one task. The hard impact exceeded the sensor range on both gear options.",
+      "question": "Know what the joint applies",
+      "records": [
+        "interaction",
+        "stiffness",
+        "gearbox"
+      ],
+      "reports": [
+        "INTERACTION",
+        "FORCE",
+        "GEARBOX"
+      ],
+      "state": "Counterexample"
+    },
+    "SEN3": {
+      "behavior": "Acquire three phase samples simultaneously with qualified aperture, settling and overrange behavior. Protection stays effective through clipping.",
+      "boundary": "Three parallel channels and independent trip sensing",
+      "gates": [
+        "V2",
+        "V6"
+      ],
+      "identities": {
+        "docs/rev-c/EXTREMA.md": "4998327fb0db8234437cf4a1e194f1cec5b4e964b382f5871556fe4f15e2d929",
+        "docs/rev-c/STILL.md": "8287d8e64724fa7b9948f6f25fbe51f56ab7d22f1a6860c7f205031d9de1484a",
+        "docs/rev-c/TRIGGER.md": "d7adec68d636634fbb1f1b1faf63946da8d01887a24923514e60cc43daec7163",
+        "revc/evidence/extrema.json": "528981b8bda8a608d96aa1a70c930f62947b9381d64fef484fb95d380fb086aa",
+        "revc/evidence/phase.json": "c236cc12cfe9e89a0700999a0235ccd859b5fe72b2ea53a0c01669ae43bad72a",
+        "revc/evidence/still.json": "9df87538cff9fef31e959cf4aed03534e11e6e25bb509934b8bfff879fb210f5"
+      },
+      "key": "SEN3",
+      "kind": "E",
+      "missing": "Measure the mounted shunt and amplifier response, converter alignment, drift, clipping and independent trip delay.",
+      "observation": "Changing the modeled heavy-drive sample timing by 24 ns increased a 5.44 mA worst mean error to 27.11 mA.",
+      "question": "Sample all phases",
+      "records": [
+        "phase",
+        "extrema",
+        "still"
+      ],
+      "reports": [
+        "TRIGGER",
+        "EXTREMA",
+        "STILL"
+      ],
+      "state": "Counterexample"
+    }
+  },
+  "script": "aeb98374f5aecc5896bdc0a5587c9ee8fb79a9a311d494d03197f356d4dcd9b2"
+}

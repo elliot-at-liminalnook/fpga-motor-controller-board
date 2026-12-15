@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C assessment.** Keep every [requirement and historical risk](docs/rev-c/COVERAGE.md) mapped to evidence and an open gate. Use [explicit fixture boundaries](docs/rev-c/BOUNDARIES.md) and physical outcomes when checking the six seeded defects.
+
 **C review evidence.** Bind the [interactive study](docs/rev-c/REVIEW.md) to original recording hashes and score tables. Show permission, command, winding current and mechanical response separately. Preserve failures and identify any skipped reproduction.
 
 **C failure comparison.** Map indispensable supports to each [power, permission and command path](docs/rev-c/CONTAINMENT.md). Count shared outages and lost capacity when splitting feeds. Preserve external support through a common stop and separate treatment of stale commands.

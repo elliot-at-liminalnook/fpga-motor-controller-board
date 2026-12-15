@@ -1,5 +1,7 @@
 # Proposed Revision B architecture
 
+**Historical proposal.** The owner stopped this revision on [engineering hold](board/rev-b/HANDOVER.md). Use the [Revision C study](REV-C-PLAN.md), [interactive comparison](docs/rev-c/review.html) and [open gates](docs/rev-c/COVERAGE.md) for current work.
+
 [What has been implemented and tested](revb/RESULT.md) · [Small-current response](revb/CONTROL.md)
 
 ## What I recommend

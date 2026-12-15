@@ -164,6 +164,8 @@ Use [service interruption mapping](../docs/rev-c/CONTAINMENT.md) to assign suppo
 
 Start a review with [the trace guide](../docs/rev-c/REVIEW.md). The full serial command now ends with original sample and browser checks. A readback without raw files reports its skipped resampling. Preserve the investigation of the oversized early plots and their clipping test.
 
+Run [the coverage checker](assessment.py) with `python3 -B -m revc.assessment`. Its technical conclusions need review when an input or comparison changes. Read the [simulation boundaries](../docs/rev-c/BOUNDARIES.md) before reusing any result.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

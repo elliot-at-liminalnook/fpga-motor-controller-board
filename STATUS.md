@@ -166,6 +166,8 @@ The [service interruption study](docs/rev-c/CONTAINMENT.md) compares 12 arrangem
 
 The [interactive study](docs/rev-c/review.html) covers 29 motion and 13 supply recordings. [Original data and browser checks](docs/rev-c/REVIEW.md) reproduced the selected samples, negative current peaks, stops and cost comparisons. The physical risks remain open.
 
+The [coverage matrix](docs/rev-c/COVERAGE.md) maps all 21 requirements, 11 historical risks and ten open gates. [The test boundary](docs/rev-c/BOUNDARIES.md) documents which controller and motor participated in each experiment.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
