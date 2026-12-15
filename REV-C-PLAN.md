@@ -28,6 +28,12 @@ The initial [motion tests](docs/rev-c/CLOSED.md), [power screen](docs/rev-c/STAG
 
 The [two-axis programmable logic](docs/rev-c/COMBINED.md) and [per-motor processor](docs/rev-c/PROCESSOR.md) now have executable control calculations. Compare actual timing coverage, motion, [offset learning](docs/rev-c/ZERO.md), interface failures and total installed cost before choosing. The [converter timing comparison](docs/rev-c/SAMPLING.md) retains a third processor option with unexecuted digital filters.
 
+## Midpoint check on December 15 at 05:27 UTC
+
+The control trial now has an executable [dual programmable-logic path](docs/rev-c/COMBINED.md), a separate [motor processor](docs/rev-c/PROCESSOR.md) and a [monitor that checks when each pulse arrived](docs/rev-c/PULSE-CAPTURE.md). A correct software update can still produce old electrical outputs. Retain the independent trip, power-loss support and startup checks. The six-bit report substitution, small timing bias and shared calibration failures remain useful discriminators.
+
+Use the second half to compare scheduled communication at 24 and 48 axes, common failure domains, recording, commissioning and total installed economics. Carry the real logic and simulated shortcuts into an interactive trace review and the coverage matrix. Include the commercial option and state the measurements that could change the recommendation. Begin the serial regression early enough to diagnose failures and repeat affected tests before the 17:27 UTC close. Leave A and B frozen.
+
 ## Keep the checkpoint intact
 
 Use the [B handover](board/rev-b/HANDOVER.md), [requirements](REQUIREMENTS.md) and [decisions](DECISIONS.md) as evidence. Keep the B package, results, failed cases, source hashes and attribution together. Keep A frozen. Run heavy jobs serially. Retain all physical and release holds. No purchases, fabrication, external distribution, hardware programming or powered work.

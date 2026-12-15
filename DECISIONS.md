@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C50 · engineering, December 15 UTC.** Prefer [separate snapshots](docs/rev-c/PULSE-CAPTURE.md) and the faster monitor calculation for further work. A 512-byte CRC table and removing diagnostic maxima saved 112 clocks. Continuous counters avoid relying on a documented restart behavior. Real peripheral timing and boot behavior could still rule out the 32-pin part.
+
 **D-C49 · engineering, December 15 UTC.** Prefer checking a changing command on all three phases in the next timing trial. The [combined check](docs/rev-c/WIDTH-REPORT.md) caught 66 of 66 seeded changes against 46 without the shift. A 4 µs arrival delay missed half the pulse deadlines. Test a split decoder.
 
 **D-C48 · engineering, December 15 UTC.** Use a common shift to expose missed outputs in tests. Keep a separate phase check under evaluation. A 16-update delay repeated the same shift and escaped in three [motor trials](docs/rev-c/PULSE-MONITOR.md). Moving the shift after voltage limiting corrected a false rejection mechanism.

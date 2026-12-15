@@ -39,7 +39,7 @@ COMMANDS=[
     'revc.subpulse','revc.timer_room',
     'revc.loop_gain','revc.loop_roots','revc.late_pulse',
     'revc.pulse_marker','revc.marker_limit',
-    'revc.width_report','revc.width_budget',
+    'revc.width_report',
     'revc.native inline','revc.native effort',
     'revc.effort','revc.delivery','revc.trim','revc.formal_run effort',
     'revc.acquired','revc.service','revc.earlier','revc.dyno',
@@ -47,6 +47,7 @@ COMMANDS=[
     'revc.hall_response','revc.magnetic','revc.magnetic_test','revc.still',
     'revc.native banks','revc.banks','revc.referee','revc.sentry','revc.exchange','revc.burst',
     'revc.native packed','revc.alignment','revc.epoch',
+    'revc.width_budget','revc.staged','revc.capture_budget','revc.quick_capture','revc.monitor_mux',
     'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint','revc.tactile','revc.transfer',
 ]
 

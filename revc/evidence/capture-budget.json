@@ -1,0 +1,9 @@
+{
+  "sources": {
+    "capture_budget.py": "3fbf3843c764c6f2eb7a16ed1cd791d48ee44b75f82c50abd96d8d43d306d7e7",
+    "evidence/alignment.json": "87c9d89cbc2f2198036345d27a1376d9fb9bbbe2e740e3f0d9451946348b4639",
+    "evidence/staged.json": "2ad3590ed5b1f2c2d27e473e31b883dec2baf880ddee2b0d3408a943cb832d40",
+    "width_budget.py": "c220c924aa2935a33eded33fd081a1491fab7511217bddc81b5e94f2e647a7e5"
+  },
+  "table": "35d20e15de228bc3d9a2d25b67ce0ebbf09b42ab884fb1f34e08bc61839dc67c"
+}

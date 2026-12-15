@@ -1,0 +1,25 @@
+{
+  "boot": [
+    1,
+    2,
+    14,
+    15
+  ],
+  "input": "9a4accdea8276d51977f60e16774d02764fed07988fe3265b302a20d68c3ebbd",
+  "manual_transcription": {
+    "mspm0g3507": "e34570a2550fb8056a28d5a05bd911568e4f740e6e437574ffbaf2b9537956d0",
+    "slau846g": "09020850c0826dad96466058f9dadfa2aa9f35283c88f5b7a767a08ade471bdf",
+    "slaz742h": "140901042026bfaee5bf002c24f51146eb10a876c7cab43b090d9f490414fff8"
+  },
+  "program": "98f81f9470f7d0b671c3445d555375f5ef1eaa6a5476b883bd9a4c155a0a8e41",
+  "reserved": [
+    3,
+    4,
+    5,
+    22,
+    28,
+    29,
+    32
+  ],
+  "table": "f28959cda2657c5e40ca7abbd80cd54e87fd18d68e65aef315cc3b47ac8e8eb2"
+}

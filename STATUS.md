@@ -100,6 +100,8 @@ The [pulse pattern](docs/rev-c/PULSE-MONITOR.md) detected 57 of 63 changes with 
 
 The [width report comparison](docs/rev-c/WIDTH-REPORT.md) stopped 64 of 66 injections by the next update and two later. No control stopped. The combined schedule is an estimate with 37 monitor clocks to spare at 2 µs added delay. Serial delivery, stable time reference and physical veto remain open.
 
+The [faster monitor](docs/rev-c/PULSE-CAPTURE.md) matched all 515,200 simulated updates. The 4 µs stress met the modeled copy, decision and buffer deadlines. The 6 µs stress lost capture margin in 4,647 cases. A separate sensor comparison, physical shutdown and real capture timing still need verification.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -229,3 +229,5 @@ Run the [gain and delay comparisons](../docs/rev-c/CORRECTION.md#reproduce-the-g
 Run the [pulse monitor checks](../docs/rev-c/PULSE-MONITOR.md#reproduce-the-comparison) after the gain trials. The clipping regression exercises the old order and the corrected one.
 
 Run the [individual pulse checks](../docs/rev-c/WIDTH-REPORT.md#reproduce-both-schedules) after alignment and marker runs. The scheduling calculation consumes the exact alignment logs in `out`.
+
+Run the [split capture and timing checks](../docs/rev-c/PULSE-CAPTURE.md#reproduce-the-capture-and-timing-results) after reproducing the alignment and per-phase report trials. Full scans need local traces from those earlier stages.
