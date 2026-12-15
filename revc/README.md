@@ -221,3 +221,5 @@ After the original guard tests, run the [history comparison](../docs/rev-c/CURVA
 The [rate filter comparison](../docs/rev-c/RATE.md) needs the original guard trace, then `python3 -B -m revc.native tracker` and `python3 -B -m revc.ratefit`.
 
 After the motion check run the [receiver comparisons](../docs/rev-c/BISS.md#reproduce-the-checks) in order. The native bit-pattern test, Arm decoder test and timing budget use distinct evidence files.
+
+Run `python3 -B -m revc.subpulse` and `python3 -B -m revc.timer_room` after the readhead comparison. [Pulse timing](../docs/rev-c/PULSE-TIMING.md) distinguishes edge resolution from accuracy and active timer contents.

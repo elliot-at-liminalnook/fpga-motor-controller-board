@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C46 · engineering, December 15 UTC.** Keep fine pulse placement for the heavy motor. In the [50 mA reversal](docs/rev-c/PULSE-TIMING.md), 16 subdivisions of a 168 MHz clock reduced missed one-millisecond windows from 212 to seven. Four through 32 subdivisions all left the first seven misses. Use 16 as a working point pending timing, reliability and cost comparisons.
+
 **D-C45 · engineering, December 15 UTC.** Carry a short [differential position link](docs/rev-c/BISS.md) into the distributed comparison. An 18-bit BiSS C read at 2.625 MHz fits the modeled single-axis schedule. Real extrapolation, link timing, packet padding and calibration still need verification. The local chip alternative needs differential conversion for remote use.
 
 **D-C44 · engineering, December 15 UTC.** Keep the four-interval rotor speed estimate as a baseline. The [speed comparison](docs/rev-c/RATE.md) cut a 238 mA peak to 154 mA in the heavy reversal but raised the largest one-millisecond average from 50 to 66 mA for the same tuning. Test pulse resolution before adding more filtering. Keep acceleration tracking available for fast motion.

@@ -92,6 +92,8 @@ An [incorrect rotor reading](docs/rev-c/ACCELERATION.md) produced 51.85 A at zer
 
 [Position link](docs/rev-c/BISS.md) · Three reference messages matched. The compiled decoder and motion check ran 336,000 frames. Of 35 three-bit patterns that passed the decoder, 31 caused a motion veto. Three slipped small angle changes through and one changed a warning only. Six premature stops with a held reading highlight the importance of internal sensor timing.
 
+[Pulse timing](docs/rev-c/PULSE-TIMING.md) · The compiled regulator and receiver ran 184 comparisons. Fine pulse placement reduced error on small commands. The model still missed the start of the reversal, and a few nanoseconds of relative edge error changed the result. Timer loading and physical delays remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

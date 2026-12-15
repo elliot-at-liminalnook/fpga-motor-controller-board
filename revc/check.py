@@ -36,6 +36,7 @@ COMMANDS=[
     'revc.native curvature','revc.curve_bound','revc.curve_guard',
     'revc.native tracker','revc.ratefit',
     'revc.native biss','revc.readhead','revc.encoder_link',
+    'revc.subpulse','revc.timer_room',
     'revc.native inline','revc.native effort',
     'revc.effort','revc.delivery','revc.trim','revc.formal_run effort',
     'revc.acquired','revc.service','revc.earlier','revc.dyno',

@@ -1,0 +1,130 @@
+{
+  "bytes": 2616,
+  "capture": {
+    "assembly": "3a156c67fc1500227cacb768666a9d8c67b11f4da73f539f29a420c0a98cc490",
+    "code_hash": "ad01dc9faa5f25be1791a603876e8ac911934b96e0e402e7896e7e513cc7d841",
+    "function_bytes": 518
+  },
+  "code_hash": "cafbb72c73cc4301c171accd2279e21fdfe647aa327906545d61ed6b5dbc1881",
+  "comparisons": 20,
+  "compile": [
+    "clang-23",
+    "--target=thumbv7em-none-eabi",
+    "-mcpu=cortex-m4",
+    "-mthumb",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-std=c11",
+    "-O3",
+    "-ffp-contract=off",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-nostdinc",
+    "-Werror",
+    "-Wall",
+    "-Wextra",
+    "-c"
+  ],
+  "curve": "d1fc991a0f6805b93509e40d3de52b3eee5ec83a13657571d5a48e8361e03651",
+  "decoder": {
+    "bytes": 594,
+    "text": "6fec27fcd032259eb5ec98c3aecd4b107dd1d4b8530c431bae8dc5d51ac12cc1",
+    "timing": {
+      "guard": {
+        "assembly": "682d891db3e473c28b890e7b0d459b784e8f718883ef68903154d771295a48b0",
+        "cost": "bc58a95ba00f0cf6f9d9843ce4a8600aa7f1717ca7299df88c8946e91620cc06"
+      },
+      "step": {
+        "assembly": "902580663f7458e4e1eda115c2f7568cd567d7f1ef9936cc63ffebaf5ab9a26c",
+        "cost": "a2a9e550466bce2598b54ba5d8bc75370dcc575273f2a00a6c959eb31639e006"
+      }
+    }
+  },
+  "files": {
+    "evidence/readhead.json": "096b25f7337f1b214e3a309358eb33763a0eae46446116d194b532e674fa6880",
+    "readhead.py": "f591c73fd1fd3c8aab4b4c22d174a3718ef660dd02036bb146b198d63b4ceb19",
+    "reversal.py": "2be00d6d1e9d8fbf059efefcf7eca2ec70f4724024effa3399f69f6ed28d6c8e",
+    "subpulse.py": "bbcfd99882180ea7aa6b9efcb41756643616d356e37698112693d5081248d3aa"
+  },
+  "libraries": {
+    "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+    "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+  },
+  "native": [
+    "g++",
+    "-B/usr/bin/",
+    "-std=c++17",
+    "-ffp-contract=off",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/arch/usr/include",
+    "-L/arch/usr/lib"
+  ],
+  "original_assembly": "72703a369cca16782921222fbbc726f5e14cb19ff48f95c2cc758cbeeeaa3e5e",
+  "original_code_hash": "103596b998a19c3d6a958be8ce6831abe6473cf7347a92fb8ab1c6c0291461fc",
+  "original_decoder": {
+    "bytes": 594,
+    "text": "6fec27fcd032259eb5ec98c3aecd4b107dd1d4b8530c431bae8dc5d51ac12cc1",
+    "timing": {
+      "guard": {
+        "assembly": "682d891db3e473c28b890e7b0d459b784e8f718883ef68903154d771295a48b0",
+        "cost": "bc58a95ba00f0cf6f9d9843ce4a8600aa7f1717ca7299df88c8946e91620cc06"
+      },
+      "step": {
+        "assembly": "72703a369cca16782921222fbbc726f5e14cb19ff48f95c2cc758cbeeeaa3e5e",
+        "cost": "467c3f55bb8e051eb67f2c16c59048b1c6c7c23df434a9accb1a7cbb7fd69f14"
+      }
+    }
+  },
+  "original_function_bytes": 2516,
+  "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+  "patches": {
+    "execute.hpp": "9174009e7cfe625115f74aafcd8d769a7018ce327fa9c066a68c5442b0a3d0f6",
+    "live.cpp": "ad9df102f988094e4edf644e888ea71ace714996b8a611857db5e7b604c4c029",
+    "read_fixture.cpp": "160a43414b2b06fd6e8e85fdd601a9d5d9541ebc927e54875942a391941ba8ff",
+    "step.c": "77248226fe5c46d4ee314cb8f89eefe0e763d024e4a93a43c1e80fbedb953a81"
+  },
+  "shared_objects": [
+    "ld-linux-x86-64.so.2",
+    "libLLVM.so.23.1",
+    "libc.so.6",
+    "libclang-cpp.so.23.1",
+    "libdebuginfod.so.1",
+    "libm.so.6",
+    "libstdc++.so.6",
+    "libzstd.so.1"
+  ],
+  "sources": {
+    "m4/accel_fixture.hpp": "bf3775e72874633c9acb4aa017a84265a1b3f7ba026ff850b47faa2fca9ab6ee",
+    "m4/angle_guard.c": "94ba63630be6ebcf14a559129b9000a74640c3cd20b0a30b24cc0b1fa44356b2",
+    "m4/angle_guard.h": "b344d7912f17363767f5b480b0f25d38cd2c3490d77830189ac059e97793577e",
+    "m4/area.cpp": "6ecea4129ff7fede465439b0feed3694e6650e6ff5fe9e39942ccb8512db34bd",
+    "m4/biss.h": "a1927b620ff5c2999ae69a1b3656c8654339e36183262bdc14afe360482eca2d",
+    "m4/collect.c": "2510e4e8c41820841ea4c78186f39b709a4383e9f328ef09f2753066bae765f6",
+    "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
+    "m4/curvature.h": "80272ef4665ebfa79bb023c27333cc55751f5ef84aaea3fe4c6a3f250a0ec7a9",
+    "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+    "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+    "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+    "m4/read_fixture.cpp": "23bf902a51670a7cb2491327db98127f6922bea53d12779705e58e5cafc8c0bc",
+    "m4/readhead.c": "a0287982c545fb4f191413c18a02ffc0a13f88f4d5bb8b88c5aa631ac95bb5cd",
+    "m4/readhead.h": "5cbc988f4c60c80282db91c1fe91b9412ba6c04ff62a916eefdcf52079a15f98",
+    "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+    "m4/trace_cost.hpp": "4fd6f0021f1b11a0ec5d522b2d587b9e8dcddcbc3d0032946d01cf1cdd3dbbc0",
+    "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d"
+  },
+  "stimulus": "408bcc98bae1eadb4ff4549750c8b6a4106d2593489d0dcbd2964b67684f3b3c",
+  "table": "1c415bae9a78fcdabefbeed8c9878e451bc73af88a05032ed9c479edf0c8c739",
+  "tools": {
+    "clang-23": "clang version 23.1.7",
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+    "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+  },
+  "trace": "dccd6e7643774f0547560e81e6e8ec70276ec89657bc646508d32632e818a3dd"
+}
