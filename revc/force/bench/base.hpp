@@ -105,6 +105,9 @@ inline void check(const World& w, const Loop& c) {
     require(w.radius>0. && w.ratio>0. && w.inertia>0. && w.load_mass>=0.
          && w.viscous>=0. && w.pad>0. && w.dissipation>=0.
          && w.power>=.25 && w.power<=1., "mechanics");
+    require(whole(w.contact_law,0,3) && (w.contact_law ?
+            (w.indenter>0. && w.film>0. && w.elasticity>0. && !w.g1 && !w.g2 && !w.g3) :
+            !(w.indenter || w.film || w.elasticity)),"coating parameters");
     require(w.face_mass>=0. && w.face_dash>=0. && w.face_spring>=0.
          && w.face_knee>=0. && w.face_stiff>=0. && w.face_curve>=0.
          && (w.face_mass ? (w.face_spring>0. && w.series>0.) :

@@ -147,3 +147,13 @@ Omit `--fetch` to run offline. The [slip review](../../docs/rev-c/force/SLIP.md)
 ## Approach and open
 
 Run `impact`, `encounter`, `backoff` and `approach_stress` in order with `python3 -B -m revc.force.NAME`. [First contact and release](../../docs/rev-c/force/ENCOUNTER.md) explains force, speed and travel limits. The same-named CSVs in `revc/out/force` hold individual dynamic cases. A nonzero `face_mass` adds a compliant moving surface. The trace separates carrier, surface, transmitted force, sensor, estimate and actual contact. Use `withdraw=1` only with a zero force request and a controller that permits opening. The original zero-pressure mode stays available.
+
+## Test the coated surface
+
+Use [the thin-layer model](../../docs/rev-c/force/LAYER.md) for first contact with a rounded rigid object. Use `python3 -B -m revc.force.NAME` in this order.
+
+1. `forsbach --fetch` verifies a pinned public archive and compares independent flat-punch results. Omit `--fetch` after initial setup.
+2. `coating` regenerates ring solutions and checks the pressure and energy tables that ship with the simulator. It has no reference archive dependency.
+3. `landing` tests sensor position, backing, approach and release. `collision` challenges the best candidate with other assumptions and switching. Individual rows go to `revc/out/force`. Call `collision.guarded(6,"thin")` for the missed first hit.
+
+Use `coating.Layer.inputs()` as world parameters with zero relaxation weights. The coating replaces the object indentation law. A nonzero face mass adds a separate suspension. Keep large-deformation results out of the accepted range.

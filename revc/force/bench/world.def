@@ -94,3 +94,10 @@ FIELD(face_dash, 0.)       // N s/m
 FIELD(face_knee, 0.)       // m, extra compression before second spring
 FIELD(face_stiff, 0.)      // N/m in addition after knee
 FIELD(face_curve, 0.)      // N/m^2, increase of tangent stiffness per m
+
+// Optional axisymmetric contact law, replacing pad and
+// power only for a rounded object on an elastic coating.
+FIELD(contact_law, 0.)     // 1 bonded nu=.49, 2 bonded nu=.50, 3 sliding backing
+FIELD(indenter, 0.)        // relative radius of curvature in m
+FIELD(film, 0.)            // normal thickness, m
+FIELD(elasticity, 0.)      // Young's modulus in Pa

@@ -1,16 +1,18 @@
 #pragma once
 #include "base.hpp"
+#include "coating.hpp"
 
 // Quasi-linear viscoelasticity. Each branch relaxes toward the current
 // elastic force. Retain the pad's recessed free surface after separation.
 namespace touch {
 struct Pad {
     const World& w;
+    const layer::Coating coating;
     const std::array<double,3> weights, times;
     std::array<double,3> z{}, a{}, b{};
     const bool memory;
     Pad(const World& world, double h) :
-        w(world), weights{w.g1,w.g2,w.g3}, times{w.t1,w.t2,w.t3},
+        w(world), coating(w), weights{w.g1,w.g2,w.g3}, times{w.t1,w.t2,w.t3},
         memory(w.g1+w.g2+w.g3>0.) {
         require(w.g1>=0. && w.g2>=0. && w.g3>=0. && w.g1+w.g2+w.g3<1.,
                 "non-passive relaxation");
@@ -22,6 +24,7 @@ struct Pad {
     }
     double force(double x) const {
         if(x<=0.) return 0.;
+        if(w.contact_law) return coating.response(x);
         double d=x/w.pad;
         if(w.power==1.) return d;
         if(w.power==.4) return d*d*std::sqrt(d);
@@ -32,6 +35,7 @@ struct Pad {
     }
     double free_load() const {return w.g1*z[0]+w.g2*z[1]+w.g3*z[2];}
     double energy(double x) const {
+        if(w.contact_law) return coating.response(x,true);
         double ratio=w.power/(1.+w.power);
         if(!memory) return x*force(x)*w.power/(1.+w.power);
         // Convex spring energy relative to the unloaded strain of each
