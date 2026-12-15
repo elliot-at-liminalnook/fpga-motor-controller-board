@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C74 · engineering, December 15 UTC.** Use 15 kHz for the purchased comparisons except 17 kHz on the heavy 8 to 1 ten-cell example. The [rate test](docs/rev-c/BUYER-RATES.md) recovers a 30 A hold at 42 V in 40 °C air. The warm 60 A stationary request is trimmed after 21 ms. Keep the separate 20 kHz results as sensitivity evidence.
+
 **D-C73 · engineering, December 15 UTC.** Compare electrically balanced mounting first. [Unequal lead inductance](docs/rev-c/SHARING.md) drove one unit to 4.76 A with a 3.5 A reference and 4.08 A after adding a sixth. A quarter-period timer offset helps a shared feeder for synchronized motors. No permanent phase or safety credit is assumed.
 
 **D-C72 · engineering, December 15 UTC.** Carry both leaded FS and smaller hybrid storage into the [installed comparison](docs/rev-c/BUS-PULSES.md). The lower indexed parts price raises volume and precharge energy. The simulated heavy joint needs five FS units for the repeated current where one suffices in the isolated energy calculation.

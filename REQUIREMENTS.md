@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C purchase comparison.** Evaluate a fixed switching rate against both the moving electrical requirement and the starting hold. Test a warm stationary pulse separately. Preserve [the three scores](docs/rev-c/BUYER-RATES.md) even if only one fails.
+
 **C verification proposal.** Preserve individual capacitor and cable currents, including [frequency dependence and unequal paths](docs/rev-c/SHARING.md). Shared timing cannot reduce per-drive fault obligations. Verify local bypass impedance and transistor stress together before changing the protection or cooling budget.
 
 **C proposed verification.** Size per-drive energy storage against both [disconnection and repeated pulses](docs/rev-c/BUS-PULSES.md). Account for effective capacitance at the low limit, energy at the high limit and ripple during ordinary operation, boost and braking. No continuous or peak rating follows from a single simulated interval.

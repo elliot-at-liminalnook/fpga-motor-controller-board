@@ -1,0 +1,26 @@
+{
+  "grids": "6bf9cc1942d118655eb8dc716398a74316b2e44e1debaebfaa814e1e2e629a54",
+  "numpy": "2.5.5",
+  "origin": "dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5",
+  "scipy": "1.18.1",
+  "source": {
+    "../revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "buyer_rates.py": "404bb028559a28bd5b7b5434af0ef64c681d1bcfe8a76ec5cf7d8fbc1db0dfeb",
+    "commercial.py": "c171c4da7bee8d2c6daca493ddc684c689c71ce4e94644c9f726be6af4312eea",
+    "harness.py": "dcd07ab4d02a8bceebea7480a04859a0bacedb66fab782799d347dea9d5e2ff8",
+    "junction.py": "2e96bd38f58c41ff3b9a2309e8c044bf6e6cfe237f29fb7923488edb376f0cfc",
+    "population.py": "1a764ca98ad16d466f387e410831b468942c3a4c0a10df907541a86b6f39d432",
+    "reference/conductors.csv": "de4433a71723ddd84c4bdecbccd7e9686f83a4a5cb73a982a6478d29c24e3d68",
+    "reference/mjbots/heat.json": "302242507159f385910c815eacacfeb61c591c1d61f7a8d5770a7952eb13c6c9",
+    "reference/mjbots/points.json": "441f8251267c8be1432854266c7ad354c422419f448ab559af171f6672edf15a",
+    "thermal.py": "2d892dab3f7dd22b33f0e94b917752a0528cf51073d05a814e1c4f27fba3141e"
+  },
+  "tables": [
+    "f490dce7fc23363bb4c5996fd5aea1f0aad561cd24bc27d17fbd29376a7592a4",
+    "3ae8a42ad175e179549ea5f4c370c842220e6f6455b75c7908c3796be0fce832",
+    "540cd04742e81b5e85d02221c47beeb519004cfb1a00782a74396ede1ae120e8",
+    "f5dfa64de71b5aaf54cc2688c2603852a1cf8c1cee4e2cd724f437ce89304234"
+  ],
+  "trials": 5490
+}

@@ -148,6 +148,8 @@ The [capacitor screen](docs/rev-c/BUS-PULSES.md) checked 192 electrical conditio
 
 The [individual current check](docs/rev-c/SHARING.md) found 61 of 252 modeled imbalances above even the full single-unit reference while the total looked acceptable. The related Panasonic P model confirms the mechanism under unequal mounting. Exact V-suffix behavior and physical layout remain open.
 
+The [commercial rate comparison](docs/rev-c/BUYER-RATES.md) finds a narrow operating window for the x1 on ten cells. The eight-cell full-pack example delays thermal trimming from 21 to 155 ms on the original gear. At 12 to 1 the corresponding lower-current job fits the 200 ms screen.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
