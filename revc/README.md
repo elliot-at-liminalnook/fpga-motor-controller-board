@@ -319,3 +319,5 @@ Run `python3 -B -m revc.contact_heat --local` for the [cooling comparison](../do
 Run `python3 -B -m revc.repeat_heat` to reproduce [stationary commercial duty](../docs/rev-c/REPEAT-HEAT.md) with the pinned [mjbots data](reference/mjbots/README.md).
 
 Run `python3 -B -m revc.winding_cycle` for [rotating current and sampling errors](../docs/rev-c/WINDING-CYCLE.md).
+
+Run `python3 -B -m revc.cycle_mean` for the [two-reading estimate](../docs/rev-c/CYCLE-MEAN.md) and parameter sweeps.

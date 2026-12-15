@@ -188,6 +188,8 @@ The [commercial thermal model](docs/rev-c/REPEAT-HEAT.md) rejects 24 starting co
 
 The [rotating winding study](docs/rev-c/WINDING-CYCLE.md) includes 288 installed cases. In a matched comparison, 36 requests exceed voltage headroom and a 42 V stress reaches 73.20 A. This calculation has no feedback controller.
 
+The [cycle integral](docs/rev-c/CYCLE-MEAN.md) matches independent winding integration for the ideal machine. The combined input-error case misses 20 of 32 small commands at 15 kHz and none at 60 kHz. An uncorrected 24 ns delay causes ten misses at each rate.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

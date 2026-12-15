@@ -1,0 +1,202 @@
+{
+  "inputs": {
+    "revc/actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "revc/cycle_mean.py": "2f3f4bd88f203db8d89c41357f05860d43d6139602b3c6f727ab22bc53836be4",
+    "revc/evidence/load-path.json": "355efbb7d73f472d8056dcbfe85f322c29ee8ab92a566b3182f3345a6d2daebe",
+    "revc/evidence/path-alternate.csv": "465122a802c60e8b2e576045dd62d158c53c62009dbca688c9c32030f7bfb3cc",
+    "revc/evidence/rail-choice-storage.csv": "2e220201b3158f4f181618df73b578a80890f8f763d66032633de3bee4bf5694",
+    "revc/evidence/rail-choice-supply.csv": "ae78ce260754ef1b18a0e800c0fa2411ea4f997a3e7e999908aa7718dcf82925",
+    "revc/evidence/rail-choice.json": "7b0422f06904d283ef128d4fba6be68e0c0d42a8c2c7722ddaa8afda2b7be4ec",
+    "revc/evidence/winding-cycle.json": "de40c8a8ee1dd1c2c6281f3d816e2e64bcc68ad628d62ce5ee34b927d7674558",
+    "revc/feed.py": "ae263653d5bfa4a12524be52d89fc32ffe6edebb1f80b8198cd3f9ad92c05c81",
+    "revc/installed_support.py": "7a030c76392c7976d2412a45a36bc71f4731447ac6294af2900527e7c2594038",
+    "revc/source_window.py": "16e0f5e90ef18629e34ed9f90ecfdcfca56e759955e6e46ec1071dea8a27f132",
+    "revc/winding_cycle.py": "37ea9279ca4f78178e6ec807cc89ff35c805ed226ed336966c408eb8e8a37808"
+  },
+  "tables": {
+    "observations": "e63cb2a6d3417c142107fcfeb726b6550c8f0a92d9414cf8b811aafe32b7ed00",
+    "sweep": "d3c76e70285fe79b02b54ea640f0ef2f59ad9e4aeb66c61f4997792c74f76ddf"
+  },
+  "trials": {
+    "adc": {
+      "L": 1.0,
+      "R": 1.0,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": 0.0,
+      "speed": 1.0,
+      "step_A": 0.048828125,
+      "timer_ns": 0.0
+    },
+    "combined": {
+      "L": 1.1,
+      "R": 0.8,
+      "V": 0.98,
+      "known_ns": 0.0,
+      "shift_ns": 5.9523809523809526,
+      "speed": 1.05,
+      "step_A": 0.048828125,
+      "timer_ns": 5.9523809523809526
+    },
+    "early": {
+      "L": 1.0,
+      "R": 1.0,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": -24.0,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "exact": {
+      "L": 1.0,
+      "R": 1.0,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": 0.0,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "fast": {
+      "L": 1.0,
+      "R": 1.0,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": 0.0,
+      "speed": 1.05,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "fourth": {
+      "L": 1.0,
+      "R": 1.0,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": 0.0,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "high_L": {
+      "L": 1.1,
+      "R": 1.0,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": 0.0,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "high_R": {
+      "L": 1.0,
+      "R": 1.2,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": 0.0,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "high_V": {
+      "L": 1.0,
+      "R": 1.0,
+      "V": 1.02,
+      "known_ns": 0.0,
+      "shift_ns": 0.0,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "known_late": {
+      "L": 1.0,
+      "R": 1.0,
+      "V": 1.0,
+      "known_ns": 24.0,
+      "shift_ns": 24.0,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "late": {
+      "L": 1.0,
+      "R": 1.0,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": 24.0,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "low_L": {
+      "L": 0.9,
+      "R": 1.0,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": 0.0,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "low_R": {
+      "L": 1.0,
+      "R": 0.8,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": 0.0,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "low_V": {
+      "L": 1.0,
+      "R": 1.0,
+      "V": 0.98,
+      "known_ns": 0.0,
+      "shift_ns": 0.0,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "one_tick": {
+      "L": 1.0,
+      "R": 1.0,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": 5.9523809523809526,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "second": {
+      "L": 1.0,
+      "R": 1.0,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": 0.0,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "slow": {
+      "L": 1.0,
+      "R": 1.0,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": 0.0,
+      "speed": 0.95,
+      "step_A": 0.0,
+      "timer_ns": 0.0
+    },
+    "width_tick": {
+      "L": 1.0,
+      "R": 1.0,
+      "V": 1.0,
+      "known_ns": 0.0,
+      "shift_ns": 0.0,
+      "speed": 1.0,
+      "step_A": 0.0,
+      "timer_ns": 5.9523809523809526
+    }
+  }
+}

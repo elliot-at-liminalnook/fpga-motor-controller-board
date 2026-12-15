@@ -76,7 +76,7 @@ ITEMS = (
     Assessment('SEN3', 'Counterexample', 'Sample all phases',
         'Changing the modeled heavy-drive sample timing by 24 ns increased a 5.44 mA worst mean error to 27.11 mA.',
         'Measure the mounted shunt and amplifier response, converter alignment, drift, clipping and independent trip delay.',
-        'TRIGGER EXTREMA STILL WINDING-CYCLE', 'phase extrema still winding-cycle'),
+        'TRIGGER EXTREMA STILL WINDING-CYCLE CYCLE-MEAN', 'phase extrema still winding-cycle cycle-mean'),
     Assessment('CTL1', 'Counterexample', 'Control motion and interaction',
         'Two FPGA-driven joints moved and reversed. The high-load test reached the current clamp. A late sensor in a separate test produced a response 2.89 times the request.',
         'Compare independent torque, position and velocity references across modes, with the selected processor, time delays and mechanical load.',

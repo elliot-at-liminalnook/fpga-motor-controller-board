@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Estimate of delivered current · engineering comparison.** Check the [integral over an applied pulse](docs/rev-c/CYCLE-MEAN.md) against independent winding currents. An average over the previous cycle has latency. Require a separate current cutoff and detect stale or inconsistent pulse information.
+
 **Current ripple · comparison.** Record winding peak, torque-producing mean, sample bias and loss under [matched switching conditions](docs/rev-c/WINDING-CYCLE.md). Separate the command from delivered current and a hypothetical estimator from any specific firmware.
 
 **Commercial thermal comparison · derived test.** Check the [starting hold, repeated requests and cooling failure](docs/rev-c/REPEAT-HEAT.md) for all three joint sizes. A temperature estimate using an imposed current after a limit violation serves only to reject the demand.
