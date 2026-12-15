@@ -1,6 +1,6 @@
 # Seven well-spaced readings beat fourteen in the holdout
 
-**Advance the five-converter processor with seven simultaneous groups every 50 µs for further tests.** The group count determines which points on each switching waveform the processor sees. At 60 kHz, six groups saw only two distinct positions. The processor estimated +48.7 mA while the simulated windings delivered **−143.3 mA** on a +50 mA command. This error reverses a gentle interaction.
+**Seven simultaneous groups every 50 µs led this idealized comparison.** Adding the [amplifier's output hold](INLINE.md) later reversed a command. Use the [synchronized comparison](TRIGGER.md) for the next heavy-joint test. The group count determines which points on each switching waveform the processor sees. At 60 kHz, six groups saw only two distinct positions. The processor estimated +48.7 mA while the simulated windings delivered **−143.3 mA** on a +50 mA command. This error reverses a gentle interaction.
 
 ## Vary timing before paying for a faster converter
 

@@ -58,6 +58,8 @@ Keep the [joint response](../docs/rev-c/EFFORT.md) and [authority](../docs/rev-c
 
 Use the [running reader tests](../docs/rev-c/SERVICE.md) when budgeting the processor. Distinguish deliberately extreme ramps from robot acceleration. The [matched force traces](../docs/rev-c/DYNO.md) preserve the silent final write, shared scaled readings and a legitimate deflection that trips the FPGA. The processor bypasses that check in direct mode. Neither candidate can yet support a load safely on this evidence.
 
+Carry [the measured-path model](../docs/rev-c/INLINE.md), [backup noise](../docs/rev-c/NOISE.md) and [timing holdouts](../docs/rev-c/TRIGGER.md) together. Compare six groups at 60 kHz against ten at 100 kHz on H. Test the full capture deadline and keep the common half-gain failure. The shunt's actual transfer inductance is unknown.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

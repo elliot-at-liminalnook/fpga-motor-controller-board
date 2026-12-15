@@ -1,0 +1,14 @@
+{
+  "draws": {
+    "over": 32745,
+    "seed": 124964,
+    "stops": 319,
+    "tested_phase_windows": 2048000,
+    "trials": 512
+  },
+  "note": "Illustrative white noise over a constant input. Not observed incidence.",
+  "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+  "readings": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+  "report": "239b350e697a98d6a3f7e7a7a981fd77967b3be3c41097406ca2b231edbeed41",
+  "runner": "dab2c1a6f0c13b89bc4ee5483a19f75fe3c3fdf73c13fc1dbfa23318df966756"
+}

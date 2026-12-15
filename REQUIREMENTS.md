@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C sensing evidence.** For each range, separate the actual winding peak, rotating mean, apparent current, low-frequency noise and delivered joint force. Include amplifier hold, transfer inductance, trigger timing, common calibration errors and false trips in the comparison. Preserve [the failure cases](docs/rev-c/TRIGGER.md). The filter and sampling choices are engineering trials.
+
 **C integration, derived from SEN1, SAF1, SAF4 and CTL1.** Budget the [executed encoder reader](docs/rev-c/SERVICE.md) and current calculation together. Verify the final pulse on each axis when the local task [withdraws a command](docs/rev-c/DYNO.md). Include a silent command source, an explicit disable, and a delayed processor.
 
 **C force correction, derived from CTL1, SEN2 and SAF2.** Compare [measured load response](docs/rev-c/EFFORT.md), distortion and motion at the joint across command levels and contact stiffness. Verify correction sign, magnitude and [bounds after encoding](docs/rev-c/AUTHORITY.md). Include faults that change multiple indications together. Do not authorize extra effort from an implausible reading.

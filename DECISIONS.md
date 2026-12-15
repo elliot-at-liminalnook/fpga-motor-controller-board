@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C30 · engineering, December 15 UTC.** Trial a second shunt for the light joint and six synchronized groups per 50 µs on the heavy drive. The [noise screen](docs/rev-c/NOISE.md) found 9 false stops in 16 simulated magnetic-sensor idle runs. The [amplifier hold](docs/rev-c/INLINE.md) reversed a −50 mA request with seven groups. The [new timing](docs/rev-c/TRIGGER.md) still missed with one tick of shift, imperfect filtering or an incorrect response time. Keep independent analog protection and the common gain failure open.
+
 **D-C29 · engineering, December 15 UTC.** Process encoder records [at the current window midpoint](docs/rev-c/SERVICE.md) while the converters finish. Keep the 5 ms command timeout for a separate source-loss test. A local task fault must also [write the disable explicitly](docs/rev-c/DYNO.md). Silent withdrawal lost 4.95 ms. The revised supervisor removed this delay in the executable comparison.
 
 **D-C28 · engineering, December 15 UTC.** Keep a local, bounded force correction as a [test candidate](docs/rev-c/AUTHORITY.md). Unrestricted correction reached 60 A after a reversed reading in the heavy simulation. Limit the encoded command and retain independent physical support. [Damping](docs/rev-c/EFFORT.md) needs measured mechanical and sensor parameters before selection.

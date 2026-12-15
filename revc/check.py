@@ -27,6 +27,7 @@ COMMANDS=[
     'revc.native inline','revc.native effort',
     'revc.effort','revc.delivery','revc.trim','revc.formal_run effort',
     'revc.acquired','revc.service','revc.earlier','revc.dyno',
+    'revc.quiet','revc.kelvin','revc.frontend','revc.sensing','revc.phase',
     'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint','revc.tactile','revc.transfer',
 ]
 

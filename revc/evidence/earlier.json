@@ -52,7 +52,7 @@
   },
   "recipes": {
     "acquired.py": "5bbaa815e0bb1ff0653290e237916f9efc9c00755ae07b77d49d586a08d091bd",
-    "earlier.py": "03c2596d33ce99eafb19a433d660acd0eeae066b72fdc4a877228266d3df620b",
+    "earlier.py": "c96e985ced5e2cb88852cd231c88d39873bc8e0b06f5c57bba321037d438acef",
     "m4drive.py": "3809cda919489ddc49f8ad60394dba407516643658ef084ab2315f76177a718a",
     "m4run.py": "a1e264955ee401bd188c16b661455c41b3abc4cf78168bfb4d2e0af895862629",
     "service.py": "d3e9ad4bbe11110defe09793d9116b92b9fb94dc425f77e960711f88c67f5f6a"
@@ -73,12 +73,13 @@
   "sources": {
     "m4/assemble.c": "4764fbdd57d89e2eca0cc0f85afc88757002d0083c2757d453f1e33fbcbde9dd",
     "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
-    "m4/earlier.cpp": "6a4ddeb27542eee3606a6bbc1cbcca4c0d4fbbd295959f67003229310848e87f",
+    "m4/earlier.cpp": "234611f5f3f6fa3b5b1c83b39623e1f99ad7e46234f5cb22c09ea74d2703736c",
     "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
     "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
     "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
     "m4/pairing.h": "ffaf76bffa9a5deda9fee6ef5751779df1c2beddffbeb2e497195889e20217d0",
     "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+    "m4/stream.hpp": "8741b0624bdf4417a31058f41c35a920cb15e1535f9628c477787c101bb2c701",
     "m4/trace_cost.hpp": "4fd6f0021f1b11a0ec5d522b2d587b9e8dcddcbc3d0032946d01cf1cdd3dbbc0",
     "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
     "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d"

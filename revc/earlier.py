@@ -7,7 +7,7 @@ from . import m4run,m4drive,acquired,service,ranges
 from .held import need,HERE,WORK,EVIDENCE,canonical,digest,data_hash
 from .baseline import tab,save,rounded
 
-EXT=(*m4drive.BASE,'m4/live.cpp','m4/trace_cost.hpp','m4/edges.h','m4/pairing.h',
+EXT=(*m4drive.BASE,'m4/live.cpp','m4/stream.hpp','m4/trace_cost.hpp','m4/edges.h','m4/pairing.h',
      'm4/collector.hpp','m4/assemble.c')
 COLUMNS=('frame q peak estimate stop active inhibit direct paired period age records different uncertain '
          'check state cut capture_n capture_usual capture_busy control_n control_usual control_busy '
@@ -42,10 +42,10 @@ def run(cases):
     return results,info,text
 
 
-def margin(cut,service_ticks,current,stall=0):
+def margin(cut,service_ticks,current,stall=0,last=service.LAST):
     # The current calculation must await both completed transfers.
     capture=cut+service.COST_START+service_ticks
-    converted=service.LAST+service.COST_START
+    converted=last+service.COST_START
     return 8400-service.RESERVED-max(capture,converted)-current-stall
 
 
@@ -71,8 +71,15 @@ class Test:
         primary=replace(self.run,label=self.name[len(self.run.motor)+1:]).line().strip()
         return f'{primary} {int(self.earlier)} {self.event} {self.stamps} {self.counts} {self.start} {self.accel}\n'
 
-    def read(self,data):
+    @property
+    def last(self):
+        # Convert the independently computed post-conversion clock budget
+        # back to the instant at which the final sample left tracking.
+        return m4drive.TICKS-self.run.slack-13*4
+
+    def read(self,data,retain=None):
         t=self.run
+        last=self.last
         rows=[]
         for k in range(t.frames):
             name,*values=next(data).split()
@@ -83,14 +90,15 @@ class Test:
                 s=r['capture_'+cost]
                 u=r['control_'+cost]
                 need(s>=r['capture_n']>0 and u>=r['control_n']>0,'Trace cost')
-                r['spare_'+cost]=margin(r['cut'],s,u,r['stall'])
-                r['late_'+cost]=margin(service.LAST,s,u,r['stall'])
+                r['spare_'+cost]=margin(r['cut'],s,u,r['stall'],last)
+                r['late_'+cost]=margin(last,s,u,r['stall'],last)
             need(not r['kill'] or r['spare_busy']<0,'Deadline inconsistency')
             diff=abs(math.remainder(r['direct']-r['paired'],65536.))
             r['difference']=0 if r['state']>=4 else diff/112.
             if not (t.test=='freeze' and k>=t.origin):
                 need(r['difference']<=1.,'Position disagrees beyond capture clock '+self.name+' '+str(k))
             rows.append(r)
+        if retain is not None:retain.extend(rows)
         def first(check):return next((i for i,r in enumerate(rows) if check(r)),-1)
         stop=first(lambda r:r['stop'] or r['inhibit'])
         if stop>=0:need(not any(r['active'] for r in rows[stop+1:]),'Resumed after fault')

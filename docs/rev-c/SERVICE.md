@@ -44,3 +44,5 @@ The [30 paired comparisons](../../revc/evidence/earlier-matched.csv) apply the o
 The last row uses a 3 ms imposed ramp. The load need not be capable of accelerating that quickly. At 12 rad/s and 30 A the revised mean was 29.995 A. At 24 rad/s and 15 A it was 15.010 A. Both assume idealized current readings. Small mean errors can conceal large transient interactions. The [68 separate capture trials](../../revc/evidence/acquired.csv) also exercise counter rollover, five invalid input types and slow motion at 0.1 rad/s.
 
 Rebuild with `python3 -B -m revc.acquired`, `python3 -B -m revc.service` and `python3 -B -m revc.earlier`. Measure actual transfer completion and controller latency under recording, communication and interrupt load before using these budgets. The separate force trial uses a validated single edge stream. It does not include this paired transfer model.
+
+The [amplifier tests](INLINE.md) exposed errors under seven spread groups. The [new trigger candidates](TRIGGER.md) use six or ten groups. Recheck the processor schedule for each change in sensing.
