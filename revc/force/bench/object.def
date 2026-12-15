@@ -1,0 +1,11 @@
+// Two opposing finger axes, positive motor travel toward the object.
+FIELD(mass, 0.165)          // kg
+FIELD(weight, 9.80665)      // m/s^2, also allows horizontal fixture tests
+FIELD(height, 0.)          // m above rigid support
+FIELD(velocity, 0.)        // m/s upward
+FIELD(translation, 0.)     // free horizontal translation between opposing pads
+FIELD(center, 0.)          // m toward right
+FIELD(lateral, 0.)         // m/s toward right
+FIELD(viscous, 0.)         // N s/m of lateral drag
+FIELD(refine, 1.)          // split vertical propagation within a force frame
+FIELD(isolated, 0.)        // override normal loads for mechanics-only tests

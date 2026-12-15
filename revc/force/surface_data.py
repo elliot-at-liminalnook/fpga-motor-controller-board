@@ -49,24 +49,33 @@ def local_data(entry,fetch=False,folder=LOCATION):
     return dst
 
 
-def table(data):
+def properties(data):
     # MATLAB level 5 table. Extract the first complete numeric substream
     # inside the workspace. Treat it strictly as data, never as code.
     root=loadmat(io.BytesIO(data),simplify_cells=True)
-    raw=root["__function_workspace__"].tobytes()
+    raw=memoryview(root["__function_workspace__"].ravel())
     need(raw[:4]==b"\x00\x01IM" and raw[8:12]==b"\x0e\0\0\0","wrong MATLAB encoding")
     end=16+int.from_bytes(raw[12:16],"little")
     need(16<end<=len(raw),"short table")
-    content=loadmat(io.BytesIO(data[:128]+raw[8:end]),simplify_cells=True)
+    stream=io.BytesIO()
+    stream.write(data[:128])
+    stream.write(raw[8:end])
+    stream.seek(0)
+    content=loadmat(stream,simplify_cells=True)
     wrapper=content["__function_workspace__"][0,0].MCOS
-    properties=wrapper[wrapper.dtype.names[-1]][0]
-    need(properties[4]==91 and properties[6]==39,"metadata dimensions")
-    q=dict(zip(properties[7],properties[2],strict=True))
+    return wrapper[wrapper.dtype.names[-1]][0]
+
+
+def table(data):
+    fields=properties(data)
+    need(fields[4]==91 and fields[6]==39,"metadata dimensions")
+    q=dict(zip(fields[7],fields[2],strict=True))
     valid=q["isInvalid"]==0
     need(valid.shape==(91,40) and np.all(np.sum(valid,axis=1)==q["NbTrials"])
          and np.all((q["isVoid"]==0)==valid.any(axis=1)),"trial mask")
     return {k:q[k] for k in ("isInvalid","TargetNF","Material_num","Material_str",
-            "uStatFwd","uDynFwd","uStatBwd","uDynBwd","fwdIdx","uStatFwdIdx","Direction_str")}
+            "uStatFwd","uDynFwd","uStatBwd","uDynBwd","fwdIdx","uStatFwdIdx","Direction_str",
+            "FileNameUCL","ProtocolType","NbTrials")}
 
 
 def trials(q,material):

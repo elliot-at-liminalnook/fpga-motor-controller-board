@@ -75,6 +75,7 @@ def library():
             checksum.write_text(digest(obj))
     lib = ct.CDLL(str(obj))
     fn = lib.simulate
+    fn.library_path = str(obj)
     fn.restype = ct.c_int
     fn.argtypes = [ct.c_int, ARRAY, ct.c_int, ARRAY, ct.c_int,
                     ct.c_int, ARRAY, ct.c_int, ARRAY, ct.c_int, ARRAY,

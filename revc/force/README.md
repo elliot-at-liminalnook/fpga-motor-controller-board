@@ -107,3 +107,9 @@ nice -n 14 python3 -B -m revc.force.reserve
 ## Replay public lift and friction data
 
 Run `python3 -B -m revc.force.human --fetch` and `python3 -B -m revc.force.surface_data --fetch` once for the [human benchmarks](../../docs/rev-c/force/HUMAN.md). Omit `--fetch` for offline replay. The first command requests compressed byte ranges from the official Figshare service and checks the original ZIP member checksums and our SHA-256 pins. The second validates the Zenodo file and reads numerical fields from its nested MATLAB table using SciPy. Both skip unrelated records and require no upstream code. [Sources, attribution and limits](../../docs/rev-c/force/SOURCES.md#grip-and-slip-data).
+
+## Test the grip during lift
+
+1. Run `python3 -B -m revc.force.traction --fetch` once, then omit `--fetch`. The 13 original MATLAB files require about 830 MB under the ignored local source directory. The script checks file sizes, MD5 and SHA-256, reproduces the [loading shapes and friction estimates](../../docs/rev-c/force/TRACTION.md) and writes individual trial estimates to `revc/out/force/traction-all.csv`.
+2. Run `python3 -B -m revc.force.transfer` to reproduce the [lift comparison](../../docs/rev-c/force/TRANSFER.md). It uses fixed model coefficients and requires no raw records. The first test isolates the vertical mechanics and checks the analytical threshold. The second runs both normal axes and the moving block. The script compares the results with the committed evidence. Use `--record` only for an intentional revision after examining differences.
+3. Run `python3 -B -m unittest discover -s revc/force/tests -t .`. The tests include deliberately different hidden signals after the prediction cutoff. They also compare the contact simulator with the measured normalized curve and the independent elastic-sphere solution.

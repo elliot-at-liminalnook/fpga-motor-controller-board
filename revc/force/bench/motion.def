@@ -1,0 +1,8 @@
+// Prescribed movement and loads, hidden from both local force controllers.
+FIELD(lift, 0.)             // m arm height change from start, end of this frame
+FIELD(down, 0.)             // N added to the object's gravitational load
+FIELD(side, 0.)             // N toward right applied to the object
+FIELD(mu_a, 0.6)
+FIELD(mu_b, 0.6)
+FIELD(load_a, 0.)           // N for isolated shear test only
+FIELD(load_b, 0.)
