@@ -186,6 +186,8 @@ The [shared cooling estimate](docs/rev-c/CONTACT-HEAT.md) needs at most 7.41 K/W
 
 The [commercial thermal model](docs/rev-c/REPEAT-HEAT.md) rejects 24 starting conditions and 27 repeated demands. A cooled x1 clears the 40 A case at 37.8 V in 40 °C air. The 60 A case with the same 12 V fan fails.
 
+The [rotating winding study](docs/rev-c/WINDING-CYCLE.md) includes 288 installed cases. In a matched comparison, 36 requests exceed voltage headroom and a 42 V stress reaches 73.20 A. This calculation has no feedback controller.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

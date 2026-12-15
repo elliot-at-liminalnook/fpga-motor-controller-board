@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Current ripple · comparison.** Record winding peak, torque-producing mean, sample bias and loss under [matched switching conditions](docs/rev-c/WINDING-CYCLE.md). Separate the command from delivered current and a hypothetical estimator from any specific firmware.
+
 **Commercial thermal comparison · derived test.** Check the [starting hold, repeated requests and cooling failure](docs/rev-c/REPEAT-HEAT.md) for all three joint sizes. A temperature estimate using an imposed current after a limit violation serves only to reject the demand.
 
 **Cooling path · derived test.** Budget for the time and location of the heaviest switch losses under [combined use](docs/rev-c/CONTACT-HEAT.md). Separate isolation, board temperature, shared cooling and loss of local contact. The pad and cooler examples have no qualification credit.

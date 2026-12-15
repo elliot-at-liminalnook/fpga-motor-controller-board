@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C93 · engineering, December 15 UTC.** Carry the [rotating sign and peak tests](docs/rev-c/WINDING-CYCLE.md) into the switching-rate comparison. A 15 kHz example reported negative torque-producing current from two ideal readings when the actual mean was positive. A separate low-inductance trial crossed 72 A at twice the reference speed.
+
 **D-C92 · engineering, December 15 UTC.** Keep the cooled x1 as the [reference heavy drive](docs/rev-c/REPEAT-HEAT.md). Count the c1 light controller's cooling and the demands on the arm separately. The n1 at 10 A has little margin on a two-second, 30 A pulse cycle.
 
 **D-C91 · engineering, December 15 UTC.** Retain a board heat path at the proposed 30 to 60 A stationary test. The [insulated top alone](docs/rev-c/CONTACT-HEAT.md) would need a plate below 45 °C in the 200 ms example. Require a verified electrical barrier at the source-connected top.

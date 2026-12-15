@@ -184,6 +184,8 @@ Keep the [two thermal boundaries](../docs/rev-c/CONTACT-HEAT.md) separate. The c
 
 The [repeat study](../docs/rev-c/REPEAT-HEAT.md) extends the commercial check to all three sizes. Before using a fan or sink allowance, check its actual mounting, input power, shared air and failure mode.
 
+Keep [the rotating current solver](../docs/rev-c/WINDING-CYCLE.md) as a separate test of PWM rate and sample timing. Its current projection can be checked analytically. Preserve the 15 kHz sign error and the 42 V peak.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
