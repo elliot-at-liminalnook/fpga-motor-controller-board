@@ -250,6 +250,8 @@ Use the [matched route comparison](../docs/rev-c/ROUTED-ARM.md) for drive costs 
 
 [The uncertain contact trial](../docs/rev-c/APPROACH.md) exposed the need for a separate jam check. Keep the silent force signal, extra play and fast trip sensitivity in future comparisons.
 
+Use the [13 matching installations](../docs/rev-c/INSTALLED-CHOICE.md) for current price and supply comparisons. Reserve each 24-drive group separately. $100,000 of extra development and 57 robots are sensitivity inputs and results.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

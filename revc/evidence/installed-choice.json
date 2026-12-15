@@ -1,0 +1,27 @@
+{
+  "files": {
+    "balances": {
+      "rows": 9,
+      "sha256": "f367f047d540db1106e12ebe0a167eed538c855aa2c85e1fcaf9270169e581b4"
+    },
+    "designs": {
+      "rows": 39,
+      "sha256": "7d95dd0ea244af42307f80f6744d55f53e11853a47dcc8e4851230a5ea162927"
+    },
+    "programs": {
+      "rows": 1800,
+      "sha256": "c148be650c5d2e7452a2ea99efeae4d9993707c28b9086d7ec0b4fc5f263b860"
+    }
+  },
+  "inputs": {
+    "economics.py": "88c91e93333ef21899c2226e5173cf1ab1cec41258198765a90bc7edaf4f32cf",
+    "evidence/full-output.json": "f07c826112546e794a2294a85899b570d4babe117dece30c5af538cae632b2ba",
+    "evidence/robot-bill.json": "b24b7332dcec8e5882f09defbef57d5ca190848a47ed8a81929bd5a4976bc918",
+    "evidence/routed-arm-inventory.csv": "33657fbef7be3ed1091a0858247b2b967b0f1363e4dbdb3602bbe20f08737721",
+    "full_output.py": "1acce3ce1f4fd6ae912cc94d5f2061eec4e9f1a4f531e7ea93f5724e627a291d",
+    "installed_choice.py": "2a69cd063d21b6273f3425c4d935751c912c64a6ae601c254198ead78c347b90",
+    "installed_power.py": "7d11d5bd3cdc20acb0fb32134bb36171143d76e9543b698a2f04dc13efa6b8ef",
+    "robot_bill.py": "da62b7a01c688f1848a95bf8bdeb07ecd2716424c04c9a3a08fd7243ce281e55",
+    "route_budget.py": "485e276b1ce48f6bd949238e3596ad07868e29819f06b601dac15b662352caa2"
+  }
+}

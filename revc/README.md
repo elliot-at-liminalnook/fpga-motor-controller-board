@@ -391,3 +391,5 @@ Run `python3 -B -m revc.cut_scan` for the [14-scenario failure sweep](../docs/re
 Run `python3 -B -m revc.routed_arm` for [equal routes, spring motion and connection sensitivity](../docs/rev-c/ROUTED-ARM.md). It reconciles all 24 drive branches and the change in fixed mass.
 
 Run `python3 -B -m revc.approach` to repeat the [40 contact searches](../docs/rev-c/APPROACH.md) with the actual two emulated motor routines and modeled host feedback.
+
+Run `python3 -B -m revc.installed_choice` to reproduce the [13 wiring and price alternatives](../docs/rev-c/INSTALLED-CHOICE.md), separately fed regions and 1,800 order comparisons.

@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C126 · engineering, December 15 UTC.** Compare nearby drives against the [same nine-cell installation](docs/rev-c/INSTALLED-CHOICE.md). At 24 motors a complete purchased interface under $88.49 each can erase the recurring advantage. A divided 48-axis installation must schedule demand by supply path.
+
 **D-C125 · engineering, December 15 UTC.** Separate free motion from [contact search](docs/rev-c/APPROACH.md). A slow search reached all five obstacles. A missing reading allowed 70.79 N. Keep the shaft check and require independent evidence that a prolonged push will end.
 
 **D-C124 · engineering, December 15 UTC.** Favor individual processors near the shoulder. [Matching the wire inventory](docs/rev-c/ROUTED-ARM.md) gave 7.90 J versus 14.38 J with controllers on the motors. Separate regional feeds add about $4 and 349 g for 24 drives. Retain the shared-gateway failure and validate contact resistance.

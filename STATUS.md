@@ -252,6 +252,8 @@ The [matched installation](docs/rev-c/ROUTED-ARM.md) puts the proposed nearby dr
 
 [Searching for contact](docs/rev-c/APPROACH.md) at 0.12 m/s kept all five simulated peaks below 9.4 N. A zero reading hid a 70.79 N push. Numerical resolution changed one faster trip.
 
+[Wiring and installed cost](docs/rev-c/INSTALLED-CHOICE.md) now compare 13 alternatives at three order sizes. On two sources a 282 A total reservation fits or fails depending on which joints request it.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
