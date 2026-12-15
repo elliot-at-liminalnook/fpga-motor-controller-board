@@ -112,7 +112,7 @@ ITEMS = (
     Assessment('REP1', 'Partial', 'Reproduce the evidence',
         'The review compares original samples and source digests. Independent motor integration, circuit solvers, block proofs and fault mutations cover distinct questions.',
         'Require a complete replay log, pin dependencies and account for each omitted or inconclusive case. Keep the frozen baselines unchanged.',
-        'REVIEW PARTNER RELOCK GATE-RANGE', 'review partner formal-relock gate-choices clock-mutations'),
+        'REVIEW PARTNER RELOCK GATE-RANGE INFLUENCE', 'review partner formal-relock gate-choices clock-mutations influence'),
     Assessment('FUT1', 'Deferred', 'Optional later features',
         'The first design does not require learned limits, a neural processor or a general programming environment.',
         'Reopen only with a concrete task, resource budget and evidence that extension code cannot bypass protection.',

@@ -600,12 +600,14 @@
       ],
       "identities": {
         "docs/rev-c/GATE-RANGE.md": "459c7041d1a6edbfeb2dff204c12c4837e93933cf1c8ca8fc7e3644d0a632946",
+        "docs/rev-c/INFLUENCE.md": "389faa331af769bad88c5822f4fb80afaf0f996be01f099eb406a7aed243bb71",
         "docs/rev-c/PARTNER.md": "6ec93e171ebd258c2b99e8515d32c127575e08c82c52d0cde0bce0abe99f871a",
         "docs/rev-c/RELOCK.md": "c8970095c54ec01942b0a3c8759c6f8299d9f30f716ac889e38ac742c25db140",
         "docs/rev-c/REVIEW.md": "080fd4165cff71f72461bd39056027c04598d5453d4190805baa109914a682d9",
         "revc/evidence/clock-mutations.json": "8f145635c97622bbe3030db3b64f5cc3ba477cdc4c28fd3b41fff9ea077b1b69",
         "revc/evidence/formal-relock.json": "0f99bae4dfacb8f58700e39af4c483480cd103336d604b71ea6cf774657c44bc",
         "revc/evidence/gate-choices.json": "e3d35ae67010f43e2418285dcb39708e3afd69e280844d9e8c706c467863775b",
+        "revc/evidence/influence.json": "0f95cc79a3c2ff739903408eece0f15532cbc7ee6b58b781d4e8c4b065cd0a07",
         "revc/evidence/partner.json": "b8ed01690587c3a55fb804485d969f00cf3be583822a75862b6f701fb551630a",
         "revc/evidence/review.json": "4375681e0d255df071f1499d21fe41f522e348d6ba940110cffb8b4e7385df2c"
       },
@@ -619,13 +621,15 @@
         "partner",
         "formal-relock",
         "gate-choices",
-        "clock-mutations"
+        "clock-mutations",
+        "influence"
       ],
       "reports": [
         "REVIEW",
         "PARTNER",
         "RELOCK",
-        "GATE-RANGE"
+        "GATE-RANGE",
+        "INFLUENCE"
       ],
       "state": "Partial"
     },
@@ -857,5 +861,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "46ce5790ba6d0c32e708fa51b15035d851ecfdffd3b7035e22bedc51927d3dc8"
+  "script": "7f5abd3b69cc99175516a986dfe7250b96e4ba42d49bae743c4210362f66e8ee"
 }

@@ -170,6 +170,8 @@ The [coverage matrix](docs/rev-c/COVERAGE.md) maps all 21 requirements, 11 histo
 
 The [source voltage comparison](docs/rev-c/SOURCE-WINDOW.md) includes 186 readings and 576 loaded scenarios. For nine cells with 12 to 1, both example curves gave about 602 Wh to the voltage threshold at a constant 133.25 A reservation. A separate step estimate disagreed on one eight-cell grant. No battery rating or operating time follows.
 
+An [offline SALib comparison](docs/rev-c/INFLUENCE.md) evaluated 15 engineering cases and an analytical control. Nine cells with 12 to 1 retain good commercial stationary temperature margin but lose 0.49 V of disconnect margin in a late-trip case at 12 rad/s. All rankings depend on the stated ranges.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
