@@ -2,7 +2,7 @@
 
 **Advance the individual motor processor near the shoulder. Keep a commercial alternative in the comparison.** The estimated recurring advantage of building a custom drive disappears if the purchased option can deliver each missing interface below $88.49 per motor. Even at the higher reference adapter cost, a $100,000 development difference takes about 57 robots with 24 motors to recover. The commercial option still needs an independently verifiable way to stop.
 
-[Compare adapter and development costs](decision.html) · [All 39 installation estimates](../../revc/evidence/installed-choice-designs.csv) · [All 1,800 order comparisons](../../revc/evidence/installed-choice-programs.csv)
+[Compare adapter and development costs](decision.html#layout/region) · [All 39 installation estimates](../../revc/evidence/installed-choice-designs.csv) · [All 1,800 order comparisons](../../revc/evidence/installed-choice-programs.csv)
 
 ## Compare 13 designs on equal wiring
 

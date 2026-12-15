@@ -11,6 +11,7 @@
 </style>
 </head>
 <body>
+<!--DESTINATIONS-->
 <header>
   <div class="frame top">
     <div class="logo">
@@ -94,6 +95,32 @@
       <button type="button" id="worst">Find largest</button>
     </div>
     <p id="cut-note" aria-live="polite"></p>
+  </section>
+  <section id="permission" hidden aria-label="Compare a motor request and the independent reference">
+    <div class="stack permits">
+      <label for="permission-select">Compare requests</label>
+      <select id="permission-select"></select>
+    </div>
+    <div class="fit-box">
+      <div class="fit-panel">
+        <div id="fit-legend"><span><i class="key"></i>Motor request</span><span><i class="key ramp"></i>Closest allowed ramp</span></div>
+        <svg id="fit-plot" role="img" aria-label="Twenty updates in one millisecond"></svg>
+        <div class="fit-control">
+          <label id="fit-position" for="fit-cursor"></label>
+          <input type="range" id="fit-cursor" min="0" max="19" step="1" value="10">
+          <button type="button" id="fit-worst">Largest gap</button>
+        </div>
+        <p id="fit-readout" aria-live="polite"></p>
+      </div>
+      <div class="fit-info">
+        <p id="fit-scope"></p>
+        <h2 id="fit-verdict"></h2>
+        <p id="fit-change"></p>
+        <p id="fit-note"></p>
+        <a href="index.html#command-fit">Why the monitor rejects a good lift ↗</a>
+      </div>
+    </div>
+    <p class="note" id="fit-method"></p>
   </section>
   <section id="sources">
     <h2>How to read this test</h2>

@@ -1,5 +1,6 @@
 {
   "cut_trials": 14952,
+  "examples": 8,
   "inputs": {
     "approach-results": {
       "rows": 40,
@@ -20,6 +21,14 @@
     "arm-loss-traces": {
       "rows": 12261,
       "sha256": "dc376afc658579b71c70ab07c02620962e805880b8dc14b5aac412f91a12eb94"
+    },
+    "command-fit-cases": {
+      "rows": 82,
+      "sha256": "de07667f2b9661a6fbfce36e3de57832711bc9f1f4c3afe2b7f2da7f5d902fea"
+    },
+    "command-fit-events": {
+      "rows": 46,
+      "sha256": "324d41f4464a42adf5cad0a782cc1e4187f29929562b45f57ba5ec953ac66ef3"
     },
     "cut-scan-agreement": {
       "rows": 58,
@@ -126,17 +135,18 @@
   "probe": "5ce29e8c86f5d872b8bbdd92a0b87550c97430a4b747582e0e91c419999d4507",
   "quotes": 1800,
   "recordings": 42,
-  "revision": "9e1a232fac3911f1f2403166699f0bf9726003ebca5eee142a5485b5bc8f46da",
+  "revision": "f53f5861523ec0dc2e7079be298d6d9a02b390d53a7e306321671e31619190bf",
   "samples": 43479,
-  "script": "36b036fc4e7e5ccb84334da5279ccab57ea0ea33ead9562d78c78f2ae5e2bc66",
-  "sha256": "fd2cdbcb11dd437c302951d38c38c1c31af093dbf8406d9e4aef9acb9dca4262",
+  "script": "2b5dda0ff9f474ac267290cc9d97fe5bac8e707e350fd03949dc35dd93085b33",
+  "sha256": "d4d97af28bc7b60f6814d98958286a48040286590242d5bfdbabeab342ceacc7",
   "template": {
     "market.js": "18801f48f5317508a9476079461a96bc0772619fb713cd45e958ae71cc7460c9",
     "motion.js": "18804e55400f6d840145ea152d8f3a4ce6ad9a50ff0ebbf7e769bff7bccb73d0",
-    "page.html": "87cc3abcc3be9b0770d43e191b133bc0fb976062611cd0df1b251bd26cdbfe82",
+    "page.html": "9ac0723a623fc656bb2fcafe931de7e07deba20c0a3df4720683fa4b15d36613",
+    "permission.js": "e5d8ca3cf8393002fb3c1608d62bcfd21c98eb5b25d302f64cde58232bc14338",
     "plots.js": "c4c2e2cae2dfb354449978725de960a02c09fd82146aea5ed9565932ef35b72e",
-    "study.js": "48f9eb528396ce724859f295b87610771e1fc33bae2694df809b18db97ed1c62",
-    "style.css": "5f5a560c4a745920b8c7e39d7a98aeefb483bf27fa52ed384f049a4bb4f51dba",
-    "test.js": "5600a87cfbf6d5b4bebb5c4111304a0d9431dcbb9c04c645192ed4bf029ce08a"
+    "study.js": "6d0852d774eb06533947931d0059a45abec4994efc9d5ef57d3df242b4a0f93c",
+    "style.css": "9a1cee11dbfa996da5e261d176df336ebe5f65737621adf6ebe7bf3177b9b4da",
+    "test.js": "4614fb553f79b2ff87d34eb3fc5bd0a63bbf713f3cd21be10de52f2d19123f95"
   }
 }

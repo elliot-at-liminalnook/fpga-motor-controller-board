@@ -298,7 +298,7 @@
         "V7"
       ],
       "identities": {
-        "docs/rev-c/COMMAND-FIT.md": "08e8f4b3ae9a6c823fba2d236c5217c8c8fd1f4fa922cb850d70364f02fa17e9",
+        "docs/rev-c/COMMAND-FIT.md": "ead4940a8472a42ba814b1ca50166589a946a2e8a23d99aba889a901151fd4f5",
         "docs/rev-c/COMMANDS.md": "980863e6eb03e6a4b78606ddca44705f4f24d37599b4b35ba0bcd1353ea24bbc",
         "docs/rev-c/INTERACTION.md": "a0904de1127f9c6267674aa790883751608fe462342151a3ec9351bcbae3c40b",
         "docs/rev-c/REACTION.md": "89ba71448154856ff64eecbee2e125d49084548b15ce9daea72e6b53b937118b",
@@ -523,7 +523,7 @@
       ],
       "identities": {
         "docs/rev-c/ALLOCATION.md": "7971f17f7abceef0a8de24d5838c22f4d85278740a002f0935a8acc7e1fa268f",
-        "docs/rev-c/INSTALLED-CHOICE.md": "1a3da72e1d0d5d726eb01a7b8b66cabfe3cb001f843976928a05f78a78588b48",
+        "docs/rev-c/INSTALLED-CHOICE.md": "60586cee6009dd4e56a009c55787bcb1b5a59e33b402d26c9d3f9bd672313ccd",
         "docs/rev-c/METER.md": "61d86927cd8c4355db91bf9bf63da5d01d4ebbdba7c29c28045d99c2250f1295",
         "docs/rev-c/RESERVATIONS.md": "0abbfdb79dba1164674180a9d4876e69064b5d621161e852e9e433f965810cfc",
         "revc/evidence/formal-allowances.json": "4bc4988538eeb7d9e6b980e40759b202404f667abc08b54515a3944d5fc52269",
@@ -592,7 +592,7 @@
         "docs/rev-c/BUYER-INTERFACE.md": "a7caac068ad07232fae880ab64e3092d5f7d389791ffc3eb02d637a330784076",
         "docs/rev-c/CONTAINMENT.md": "c89eecbad875f09be495a66c4a8dc84a840bb2dff0eedde5a9eda62259ed6693",
         "docs/rev-c/ECONOMICS.md": "6968bc7e1a9c715dc1203486f80385787dba15e7ca44aae54b4e451676f8ad07",
-        "docs/rev-c/INSTALLED-CHOICE.md": "1a3da72e1d0d5d726eb01a7b8b66cabfe3cb001f843976928a05f78a78588b48",
+        "docs/rev-c/INSTALLED-CHOICE.md": "60586cee6009dd4e56a009c55787bcb1b5a59e33b402d26c9d3f9bd672313ccd",
         "docs/rev-c/LIMB-BUDGET.md": "2da3a23ef0b49467a4d1aa448a49f92f8eee0c533d4ac1f406dca7723590972a",
         "docs/rev-c/ROBOT-BILL.md": "9788410b379f54aa79d0a8a81d0015bab673c25dd519ec35e0ee7c3987bce044",
         "docs/rev-c/ROUTE-BUDGET.md": "a2c1f655ab1a2fa7c99cfbef0e2d8851a857c77f8ecef53a58cd362e34d33cd9",
@@ -719,12 +719,12 @@
         "V10"
       ],
       "identities": {
-        "docs/rev-c/FINDINGS.md": "156b3860465cb7b9c43a9a091c55292260caca9cdceb3e948b3c89d023603539",
+        "docs/rev-c/FINDINGS.md": "a45b9d037bde691a884aac1fc2013dbcdfc73773be81887f947a6b1c5491283c",
         "docs/rev-c/GATE-RANGE.md": "459c7041d1a6edbfeb2dff204c12c4837e93933cf1c8ca8fc7e3644d0a632946",
         "docs/rev-c/INFLUENCE.md": "389faa331af769bad88c5822f4fb80afaf0f996be01f099eb406a7aed243bb71",
         "docs/rev-c/PARTNER.md": "6ec93e171ebd258c2b99e8515d32c127575e08c82c52d0cde0bce0abe99f871a",
         "docs/rev-c/RELOCK.md": "c8970095c54ec01942b0a3c8759c6f8299d9f30f716ac889e38ac742c25db140",
-        "docs/rev-c/REVIEW.md": "829206c44ad19b45c93687590a2ee8af06cc68fb22c7c6effba7fb32be8db688",
+        "docs/rev-c/REVIEW.md": "e118d97ed41cd510c717268f14d5cf95d75a76b8d623a71f5997ab2fe941c36d",
         "revc/evidence/clock-mutations.json": "8f145635c97622bbe3030db3b64f5cc3ba477cdc4c28fd3b41fff9ea077b1b69",
         "revc/evidence/formal-relock.json": "0f99bae4dfacb8f58700e39af4c483480cd103336d604b71ea6cf774657c44bc",
         "revc/evidence/gate-choices.json": "e3d35ae67010f43e2418285dcb39708e3afd69e280844d9e8c706c467863775b",
@@ -732,7 +732,7 @@
         "revc/evidence/partner.json": "b8ed01690587c3a55fb804485d969f00cf3be583822a75862b6f701fb551630a",
         "revc/evidence/reconcile.json": "26a588c6dc0c6aec00b339847385a68bbc9d3b5575d4d1aa63fec9c7266ffb5c",
         "revc/evidence/review.json": "f45f0a909c8f48a9f9c95bb3363df6c65f94e059217617bc91734196efe35d5f",
-        "revc/evidence/studio.json": "296a80e4979edf05ab34ef8b6171a4f1ba7a8db1af2ade71ce8d7b2641115fe6"
+        "revc/evidence/studio.json": "95c537efb8ede7112811c5e41d84d65d256c9d7db7905b3123d4466274358983"
       },
       "key": "REP1",
       "kind": "E",
@@ -991,7 +991,7 @@
         "docs/rev-c/FORCE.md": "96fddb343f337be7afeea33c92383a13ededea5ca3ee2f45ed473d6500ecb4f0",
         "docs/rev-c/GEARBOX.md": "9f6232d50c3fb7a646cdbde1da4e705200c2a8493783f84d333149eab97c4b00",
         "docs/rev-c/INTERACTION.md": "a0904de1127f9c6267674aa790883751608fe462342151a3ec9351bcbae3c40b",
-        "docs/rev-c/PROGRESS.md": "b6b0099f4654cf8ce1cafbfd060009b31528feed52fd36bedd8aa2ed96edaf3b",
+        "docs/rev-c/PROGRESS.md": "860926796d7d8d6762bf7478a30fa7f26d32d165e4785ef6d40e8500f79d5eb5",
         "revc/evidence/approach.json": "3eefc244809669ad230250e4ba54ec2649bdd133ef1d1d65f27f72ee205e2538",
         "revc/evidence/contact-stop.json": "a126c3fcc739aac9344eb103633e87717c1edd365c1963321731b9000ae94b06",
         "revc/evidence/gearbox.json": "a81263e25a367d0d8a6e7770cde79201ef262c9f6bf13e61cc7157ec4cc5e4a2",

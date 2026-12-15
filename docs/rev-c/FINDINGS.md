@@ -18,7 +18,7 @@ The 97 ms lift and return had the same ordering after integrating recorded input
 
 Add the signed supply currents of the two controllers. Multiply by the supply voltage and integrate between consecutive frame midpoints using straight lines. Include half a frame at each end. For example, 3 A for 0.30 ms gives 0.02349 J. The check allows 1% for missing intermediate samples. It preserves a 45.03% saving against the motor-mounted arm. The [mechanical inventory](ROUTED-ARM.md) accounts for the 761 g moving mass difference.
 
-The [fast lift](decision.html) issues a stop in the update ending at 26.60 ms. It still shows a driven shoulder because enable was sampled at the start of that update. The stop applies to the next pulse group. The first saved disabled frame ends at 26.80 ms. The viewer now identifies these events separately and checks that the drive stays off. The 0.20 ms gap in the saved points cannot measure stop latency.
+The [fast lift](decision.html#motion/local_fast) issues a stop in the update ending at 26.60 ms. It still shows a driven shoulder because enable was sampled at the start of that update. The stop applies to the next pulse group. The first saved disabled frame ends at 26.80 ms. The viewer now identifies these events separately and checks that the drive stays off. The 0.20 ms gap in the saved points cannot measure stop latency.
 
 ## Force and position have different time labels
 

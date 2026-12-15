@@ -17,6 +17,13 @@ const sections={
         refs:[['APPROACH','40 contact trials'],['PROGRESS','96 backup trials'],['ROUTED-ARM','Arm configuration'],['CONTACT-STOP','Earlier rigid arm']],
         table:'approach-results'
     },
+    permission:{
+        nav:'Command check',title:'Why would a good move trigger a stop?',
+        intro:'The arm changes its request twice per millisecond. The independent monitor expects a gradual change over that same time. Try the ordinary lift, then compare jumps of three and four steps.',
+        scope:'This comparison uses the reported request, before the current in the motor changes. One reporting step represents about 6.10 mA at the shoulder and 3.05 mA at the elbow. The fitted ramp can start and end anywhere within ±9,830 steps and change by up to 2,400 steps in a millisecond. It shows what the existing torque monitor could accept in a single interval. It does not predict the time of shutdown.',
+        refs:[['COMMAND-FIT','Decoder and limits'],['REACTION','The network delay'],['REQUEST-REPORT','Request format'],['ARM-WITNESS','Arm protection']],
+        table:'command-fit-cases'
+    },
     loss:{
         nav:'Power loss',title:'How far does the hand move after shutdown?',
         intro:'Both motors lose drive together. Each joint has two brakes on separate shafts. Follow the hand after the cut, then move the cutoff through the full stroke below.',
@@ -442,7 +449,9 @@ function route(key,id){
         `<a href="../../revc/evidence/${info.table}.csv">Recorded results</a>`;
     get('installation').hidden=page!=='layout';
     get('sweep').hidden=page!=='loss';
-    get('replay').hidden=page==='layout';
+    get('replay').hidden=page==='layout' || page==='permission';
+    get('permission').hidden=page!=='permission';
+    if(page==='permission'){loadPermission(id);return;}
     if(page==='layout'){
         layout(slots.some(v=>v[0]===id)?id:locationKey);
         say('announcement',info.title);
@@ -457,10 +466,11 @@ function route(key,id){
 }
 function go(key,id=''){
     route(key,id);
-    const path=page+'/'+(page==='layout'?locationKey:clip.id);
+    const path=page+'/'+(page==='layout'?locationKey:page==='permission'?example.id:clip.id);
     history.replaceState(null,'','#'+path);
 }
 function resize(){
+    if(page==='permission'){drawPermission(fitAt);return;}
     if(page==='layout'){topology();return;}
     scenery();
     for(const track of tracks)track.resize();
@@ -473,6 +483,7 @@ function report(message){
 }
 function start(){
     configureBudget();
+    configurePermission();
     choose(get('pages'),Object.entries(sections).map(([k,v])=>[k,v.nav]),go);
     choose(get('hardware'),slots,id=>go('layout',id));
     choose(get('failures'),situations,loadSweep);
@@ -483,7 +494,7 @@ function start(){
     get('time').oninput=e=>seek(Number(e.target.value));
     get('next').onclick=()=>seek(current+1);
     get('prev').onclick=()=>seek(current-1);
-    get('trace-more').ontoggle=()=>details(points[current]);
+    get('trace-more').ontoggle=()=>{if(!get('replay').hidden)details(points[current]);};
     window.addEventListener('resize',resize);
     window.addEventListener('beforeprint',resize);
     window.addEventListener('afterprint',resize);

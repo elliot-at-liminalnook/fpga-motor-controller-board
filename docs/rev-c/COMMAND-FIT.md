@@ -2,6 +2,8 @@
 
 **The two programs cannot run together unchanged.** One tells the motor how much current to use every half millisecond. The other expects a smooth change over a full millisecond. Both programs did useful work in their separate tests. Together they disagree during the first millisecond of an ordinary lift.
 
+[Inspect the first 20 updates](decision.html#permission/start_shoulder) · [Compare the contact case](decision.html#permission/wall_shoulder) · [Try a small change that fits](decision.html#permission/step3)
+
 Keep the independent check. Resolve how a joint can make fast corrections under a slower plan before spending money on a circuit board.
 
 ## The first disagreement needs no fault
@@ -35,6 +37,12 @@ The [earlier arm witness](ARM-WITNESS.md) saw a second copy of the same local re
 2. For each difference, run the [actual ramp calculation](../../revc/m0/intention.c). Check all 20 transitions, including the step to the next endpoint. Translating both endpoints by the same amount translates the entire ramp. The greatest single change is 1,311. Each report can lie one step either side of its own reference. That gives the 1,313 figure.
 3. For ten identical reports to pass, their first and last references must be at most two steps apart. Across all possible ten-sample windows this requires the endpoints of the whole ramp to differ by six steps or fewer. When the first ten reports start with the ramp, the limit is five.
 4. Under that constraint, the largest change in the reference at any update is one step. Including the two reporting allowances gives three. The check also tries every possible matching start and end for both halves of each recorded interval. It even lets neighboring intervals choose their endpoints independently. Enforcing continuity could only remove matches.
+
+## Even the closest ramp misses the first lift by 45 steps
+
+The [interactive comparison](decision.html#permission/start_shoulder) tries every permitted endpoint change from −2,400 to +2,400 steps, with endpoints within ±9,830. For each change it finds the starting value that minimizes the largest difference. A monotone ramp is farthest from a constant request at one of the two ends of each half. This leaves four samples to check. The midpoint of the largest and smallest offsets gives the best start. Try both neighboring integers and keep the start within range.
+
+The ordinary shoulder change needs a tolerance of at least 45 steps. The [wall example](decision.html#permission/wall_shoulder) needs at least 2,091. The actual tolerance is one. The optimized ramps even allow a negative initial value for the startup example. This deliberately gives the comparison more freedom than an actual first command. Keep the existing tolerance. The [tests](../../revc/test/test_studio.py) compare the optimization against every pair of endpoints for a smaller model.
 
 ## Check the interface before choosing the processor
 

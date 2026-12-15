@@ -4,6 +4,7 @@ import csv
 import io
 import json
 import math
+import re
 
 from .held import HERE,ROOT,EVIDENCE,need,digest,data_hash,canonical
 from .baseline import save
@@ -11,7 +12,7 @@ from .baseline import save
 ASSETS=HERE/'studio'
 DEST=ROOT/'docs/rev-c/decision.html'
 META=EVIDENCE/'studio.json'
-FILES=('page.html','style.css','plots.js','motion.js','market.js','study.js','test.js')
+FILES=('page.html','style.css','plots.js','motion.js','market.js','permission.js','study.js','test.js')
 ARMS=('ms','h','e','z','goal','force','seen','hi','ei','hq','eq','onh','one','ph','pe','power','bh','be','planX','planZ')
 SPEED=('ms','speed','volts','ask','i','source','peak','on')
 PROGRESS=(
@@ -212,10 +213,84 @@ def orders(inputs):
     return quotes
 
 
+def best_ramp(a,b,cap=9830,change=2400):
+    """Minimize the worst integer error on one isolated millisecond.
+
+    For each permitted slope, the farthest points of two constant half
+    intervals are among the first and last samples of each half. Center
+    their offsets on the closest legal starting code. Break ties by total
+    error, then the smaller change and then the lower initial magnitude.
+    """
+    need(all(type(x) is int for x in (a,b,cap,change)) and max(abs(a),abs(b))<=cap and
+         0<change<=2*cap<=26214,'Ramp comparison limits')
+    best=None
+    for d in range(-change,change+1):
+        def offset(k):
+            value=(abs(d)*k+10)//20
+            return -value if d<0 else value
+        residual=(a,a-offset(9),b-offset(10),b-offset(19))
+        lo,hi=min(residual),max(residual)
+        left,right=max(-cap,-cap-d),min(cap,cap-d)
+        for start in {min(right,max(left,(lo+hi+j)//2)) for j in (0,1)}:
+            peak=max(hi-start,start-lo)
+            if best and peak>best[0]:continue
+            values=[start+offset(i) for i in range(20)]
+            errors=[abs(x-(a if i<10 else b)) for i,x in enumerate(values)]
+            need(peak==max(errors),'Ramp extrema')
+            candidate=peak,sum(errors),abs(d),abs(start),d,start,values
+            if best is None or candidate<best:best=candidate
+    return dict(worst=best[0],authorized=best[-1],end=best[-2]+best[-3])
+
+
+def permission(inputs):
+    cases=read('command-fit-cases',inputs)
+    events=read('command-fit-events',inputs)
+    traces=read('routed-arm-traces',inputs)
+    def units(i,span):return round(i/1.e6*13107.2/span)
+    trials=[]
+    for key,tag,title in [('start','region_normal','Ordinary lift'),('wall','region_touch','Unexpected wall'),
+                          ('backup','slow_blind_70','Silent force sensor')]:
+        for axis,span in [('H',80),('arm',40)]:
+            case,=[r for r in cases if r['case']==tag and r['axis']==axis]
+            if key=='start':
+                raw=[next(x[axis+'_request_uA'] for x in traces if x['case']==tag and x['ms']==v)
+                     for v in (.05,.55)]
+                a,b=(units(x,span) for x in raw)
+                time=.5
+                need(case['first_incompatible_ms']==0 and a==0 and b==(101 if span==80 else 81),
+                     'Startup reports changed')
+            else:
+                r,=[q for q in events if q['case']==tag and q['axis']==axis]
+                raw=[r['prior_uA'],r['requested_uA']]
+                a,b=r['previous_code'],r['new_code']
+                time=r['trigger_us']/1000.
+                need(time%1==.5 and [a,b]==[units(x,span) for x in raw] and r['step']==abs(a-b)
+                     and r['old_code_status']==64,'Published step does not match reporting scale')
+            joint='shoulder' if span==80 else 'elbow'
+            item=best_ramp(a,b)
+            need(item['worst']>1,'Recheck example')
+            trials.append(dict(id=key+'_'+joint,name=title+' · '+joint,study=tag,
+                trigger=time,a=a,b=b,amps=[v/1.e6 for v in raw],**item))
+    for change in (3,4):
+        trials.append(dict(id='step'+str(change),name='Example · '+str(change)+' steps',study=None,
+            trigger=.5,a=0,b=change,amps=None,**best_ramp(0,change)))
+    return trials
+
+
+def destinations(records):
+    names={k:[x['id'] for x in v] for k,v in records['groups'].items()}
+    names['layout']=[a['layout'] for a in records['hardware']]
+    names['permission']=[a['id'] for a in records['permission']]
+    routes=[k+'/'+v for k,group in names.items() for v in group]
+    need(len(routes)==len(set(routes)) and all(re.fullmatch('[a-z0-9_-]+/[a-zA-Z0-9_-]+',a)
+                                               for a in routes),'Invalid trial link')
+    return '\n'.join(f'<span hidden id="{a}"></span>' for a in routes)
+
+
 def assemble():
     inputs={}
     groups=streams(inputs)
-    records=dict(arm=ARMS,speed=SPEED,groups=groups,sweep=scan(inputs),
+    records=dict(arm=ARMS,speed=SPEED,groups=groups,sweep=scan(inputs),permission=permission(inputs),
         hardware=read('routed-arm-inventory',inputs),contacts=read('routed-arm-contacts',inputs),
         refinement=read('arm-loss-refinement',inputs),agreement=read('cut-scan-agreement',inputs),
         search=read('approach-results',inputs),orders=orders(inputs))
@@ -226,8 +301,8 @@ def assemble():
     total=sum(len(z['points']) for group in groups.values() for z in group)
     files={s:(ASSETS/s).read_text() for s in FILES}
     html=files['page.html']
-    for label,data in (('DATA',encode(records)),('STYLE',files['style.css']),
-              ('PROGRAM','\n'.join(files[k] for k in ('plots.js','motion.js','market.js','study.js')))):
+    for label,data in (('DATA',encode(records)),('DESTINATIONS',destinations(records)),('STYLE',files['style.css']),
+              ('PROGRAM','\n'.join(files[k] for k in ('plots.js','motion.js','market.js','permission.js','study.js')))):
         key='<!--'+label+'-->'
         need(html.count(key)==1 and '</script>' not in data,'Unsafe template insertion')
         html=html.replace(key,data)
@@ -237,7 +312,7 @@ def assemble():
              script=digest(HERE/'studio.py'),probe=digest(HERE/'studio_probe.py'),
              launcher=digest(HERE/'view_probe.py'),quotes=sum(len(values) for values in records['orders'].values()),
              sha256=data_hash(html.encode()),recordings=sum(map(len,groups.values())),
-             samples=total,cut_trials=2136*len(SCANS),order={k:[e['id'] for e in v] for k,v in groups.items()})
+             examples=len(records['permission']),samples=total,cut_trials=2136*len(SCANS),order={k:[e['id'] for e in v] for k,v in groups.items()})
     return html,receipt
 
 

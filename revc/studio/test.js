@@ -39,7 +39,7 @@
             check(group.length===get('trial').options.length,'Selector coverage');
             for(const item of group){
                 event('trial',item.id,'change');
-                check(clip.id===item.id && page===section,'Clip navigation');
+                check(clip.id===item.id && page===section && get(section+'/'+item.id)?.hidden,'Clip navigation');
                 check(get('figures').childElementCount===4,'Result cards');
                 check(!/undefined|Infinity|NaN/.test(get('figures').textContent+get('reason').textContent),'Non-finite result');
                 check(points.length===item.points.length && tracks.length===3,'Series');
@@ -108,10 +108,28 @@
             check(cutMode===mode,'Interruption navigation');
             fit();
         }
+        hit('pages','permission');
+        check(!get('permission').hidden && get('replay').hidden && get('installation').hidden,'Permission view');
+        check(data.permission.length===8 && get('permission-select').options.length===8,'Permission examples');
+        for(const sample of data.permission){
+            event('permission-select',sample.id,'change');
+            check(sample.id===example.id && get('permission/'+sample.id)?.hidden,'Permission routing');
+            check(get('fit-verdict').classList.contains('ok')===(sample.id==='step3'),'Permission result');
+            for(let i=0;i<20;i++){
+                event('fit-cursor',i,'input');
+                check(fitAt===i && get('fit-position').textContent.endsWith(' '+(i+1)+'/20'),'Readout');
+                check(get('fit-readout').textContent.startsWith('Motor '+num(i<10?sample.a:sample.b,0)),'Motor steps');
+            }
+            get('fit-worst').click();
+            check(Math.abs(sample.authorized[fitAt]-(fitAt<10?sample.a:sample.b))===sample.worst,'Worst sample');
+            resize();fit();
+        }
+        route('permission','bogus');
+        check(example.id==='start_shoulder' && example.worst===45,'Default permission case');
         hit('pages','layout');
         for(const [key] of slots){
             hit('hardware',key);
-            check(locationKey===key && get('connection').options.length===8,'Wiring coverage');
+            check(locationKey===key && get('layout/'+key)?.hidden && get('connection').options.length===8,'Wiring coverage');
             for(const option of get('connection').options){
                 event('connection',option.value,'change');
                 const row=data.contacts.find(r=>r.layout===key && r.contact_factor===Number(option.value));

@@ -2,7 +2,7 @@
 
 **Develop the nearby, replaceable drive first. Keep a purchased drive as the cost benchmark and paired programmable logic as the timing alternative.** Put four drives by a gateway that schedules commands, with a processor for each motor. Give each drive a way to stop switching independently. Give each weight-bearing joint a mechanical way to support its load if the drive or its shaft fails.
 
-**Resolve the [command conflict](COMMAND-FIT.md) first.** The independent torque check would reject the first millisecond of the ordinary lift. It expects a smooth ramp while the arm makes quick local corrections. Keep the protection. Test which controller can authorize a real retreat and still block an erroneous reversal.
+**Resolve the [command conflict](COMMAND-FIT.md) first.** The independent torque check would reject the first millisecond of the ordinary lift. It expects a smooth ramp while the arm makes quick local corrections. [Compare the requests](decision.html#permission/start_shoulder) and keep the protection. Test which controller can authorize a real retreat and still block an erroneous reversal.
 
 This is a recommendation for the next design experiment. Revision C has no circuit board. The [earlier boards](../../board/rev-b/HANDOVER.md) and all [release gates](COVERAGE.md) remain on hold. The [plain-English guide](GUIDE.md) explains the terms.
 
@@ -55,7 +55,7 @@ These examples use assumed loads, feedback, stiffness, contact and temperature. 
 
 The [matched comparison](INSTALLED-CHOICE.md) uses eight light, eight intermediate and eight heavy drives. At the assumed 1,791 W of joint output, the nearby processors draw 2,798 W and the motor-mounted processors draw 2,788 W. A 10 W steady difference and a 6.47 J difference per simulated arm cycle describe different jobs. The actual mix of holding, moving and impacts can change the ranking.
 
-The purchased estimate includes $158.41 per motor of extra interfaces. At **$88.49** the recurring costs tie for one 24-motor robot. If building also costs $100,000 more up front, the custom option first recovers that difference at **57 robots** under the assumed price breaks. At that volume its margin across the whole order is only $434. Use the [cost controls](decision.html) to test a different volume. No supplier quoted these totals.
+The purchased estimate includes $158.41 per motor of extra interfaces. At **$88.49** the recurring costs tie for one 24-motor robot. If building also costs $100,000 more up front, the custom option first recovers that difference at **57 robots** under the assumed price breaks. At that volume its margin across the whole order is only $434. Use the [cost controls](decision.html#layout/region) to test a different volume. No supplier quoted these totals.
 
 The partial subtotal for the nearby design is $19,452 and 57.94 kg. It includes 17.36 kg of brake bodies without their price. A $50 difference on each of 32 brakes changes the bill by $1,600. Structure, extra gearing and remaining pack hardware are outside the subtotal. We need actual mounting and support choices before treating the estimate as a robot budget.
 

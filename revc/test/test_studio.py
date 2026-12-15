@@ -112,3 +112,48 @@ class Studio(unittest.TestCase):
         self.assertNotIn('</script>',s.encode('</script><script>'))
         self.assertIn("default-src 'none'",doc)
         with self.assertRaises(ValueError):s.encode(math.nan)
+
+    def test_best_permission_ramp(self):
+        # Compare the optimized search with all 121 endpoint pairs at small scale.
+        def score(a,b,u,v):
+            d=v-u
+            return max(abs((a if i<10 else b)-(u+(1 if d>=0 else -1)*
+                       ((abs(d)*i+10)//20))) for i in range(20))
+        for a in range(-5,6):
+            for b in range(-5,6):
+                best=s.best_ramp(a,b,cap=5,change=10)
+                error=min(score(a,b,u,v) for u in range(-5,6) for v in range(-5,6))
+                self.assertEqual(best['worst'],error,(a,b))
+                self.assertEqual(score(a,b,best['authorized'][0],best['end']),error)
+        for args in ((9831,0),(0,-9831),(0,0,3,7)):
+            with self.assertRaises(Mismatch):s.best_ramp(*args)
+
+    def test_permission_examples(self):
+        rows=s.permission({})
+        by={r['id']:r for r in rows}
+        self.assertEqual(len(by),8)
+        self.assertEqual([by[k]['worst'] for k in ('start_shoulder','wall_shoulder','step3','step4')],
+                         [45,2091,1,2])
+        for row in rows:
+            self.assertEqual(row['trigger']%1,.5)
+            q=row['authorized']
+            delta=row['end']-q[0]
+            self.assertLessEqual(abs(delta),2400)
+            self.assertEqual(len(q),20)
+            self.assertEqual(max(abs(x-(row['a'] if j<10 else row['b'])) for j,x in enumerate(q)),
+                             row['worst'])
+        before=s.read
+        def mismatch(name,meta):
+            data=before(name,meta)
+            if name=='command-fit-events':
+                next(q for q in data if q['case']=='region_touch')['step']-=1
+            return data
+        with patch.object(s,'read',mismatch),self.assertRaises(Mismatch):s.permission({})
+
+    def test_trial_destinations(self):
+        data=dict(groups={'pick':[{'id':'one'}]},hardware=[],permission=[])
+        self.assertIn('id="pick/one"',s.destinations(data))
+        data['groups']['pick'].append({'id':'one'})
+        with self.assertRaises(Mismatch):s.destinations(data)
+        data['groups']['pick'][1]['id']='"><script>'
+        with self.assertRaises(Mismatch):s.destinations(data)

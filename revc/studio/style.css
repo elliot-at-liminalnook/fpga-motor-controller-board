@@ -238,3 +238,32 @@ caption{padding-top:11px;font-size:16px;font-weight:600;text-align:left}
   .expenses label[for=effort],.expenses label[for=adapter]{margin-top:10px}
   #budget .stack button{padding:8px}
 }
+
+/* The reference is an independent numerical fit, separate from the recorded motion. */
+.permits {margin:12px 0 18px;font-weight:600}
+.fit-box {display:grid;grid-template-columns:minmax(0,1.85fr) minmax(260px,1fr);gap:clamp(16px,3vw,40px);align-items:center}
+.fit-panel {background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px;min-width:0}
+#fit-legend,.fit-control {display:flex;align-items:center;flex-wrap:wrap;gap:5px 20px}
+#fit-legend {font-size:14px;font-weight:600}
+#fit-legend .ramp {border-top:3px dashed var(--purple)}
+#fit-plot {width:100%;height:268px;user-select:none;font-size:12px}
+#fit-plot text {fill:var(--muted)}
+#fit-cursor {min-width:96px;flex:1}
+.fit-control {font-size:14px;font-weight:550;gap:6px 12px;font-variant-numeric:tabular-nums}
+#fit-position {width:116px}
+#fit-readout {padding-top:11px;font-variant-numeric:tabular-nums;font-size:14px}
+#fit-scope {color:var(--muted);font-size:14px;font-weight:550;margin-bottom:5px}
+#fit-verdict {font-size:clamp(20px,2.25vw,28px);text-wrap:balance;color:var(--alert)}
+#fit-verdict.ok {color:var(--accent)}
+#fit-change,#fit-note {margin:13px 0;max-width:58ch}
+#fit-method {margin:18px 0 0;font-size:14px;max-width:98ch}
+@media(max-width:840px){.fit-box {grid-template-columns:1fr}}
+@media(max-width:500px){
+    .fit-panel{padding:11px}
+    #fit-cursor{order:3;flex-basis:100%}
+    .fit-control{justify-content:space-between}
+    #fit-position{width:auto}
+    #fit-plot{height:223px}
+    #fit-legend{font-size:13px}
+    #fit-worst{font-size:13px;padding-inline:10px}
+}

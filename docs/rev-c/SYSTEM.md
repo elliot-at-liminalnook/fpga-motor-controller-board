@@ -10,7 +10,7 @@
 
 **The local loop must finish on time.** The [network model](FLEET.md) sends a new point every millisecond. The [arm simulation](FLEX-ARM.md) calculates position corrections every half millisecond and motor current every 50 microseconds. The proposed product needs to execute the fast corrections locally. The arm experiment supplied the two-joint correction from a simulated host. A [round trip](REACTION.md) on the regular schedule took 2.05–3.00 ms just to begin changing the reference. The [independent check](COMMAND-FIT.md) expects a smoother command than the arm actually sends. That would stop an ordinary lift.
 
-[Watch the lift](decision.html) · [Check clock alignment](SYNCHRONY.md)
+[Watch the lift](decision.html#motion/region_normal) · [Compare the requests](decision.html#permission/start_shoulder) · [Check clock alignment](SYNCHRONY.md)
 
 ## Touch an object
 
@@ -20,7 +20,7 @@
 
 **Approach speed matters.** In the [slow approach](APPROACH.md), a force reading triggered withdrawal at a 24 mm wall. The peak was 8.95 N. When the force signal failed, the [joint-motion check](PROGRESS.md) reduced a 70.79 N peak to 21.26 N. It also stopped some unobstructed moves. These simulations set no human contact limit.
 
-[Compare the contact recordings](decision.html) · [Review force estimation](FORCE.md)
+[Compare the contact recordings](decision.html#impact/slow_24) · [See the requested reversal](decision.html#permission/wall_shoulder) · [Review force estimation](FORCE.md)
 
 ## Lose communication
 
@@ -60,7 +60,7 @@
 
 **Removing permission does not remove stored energy.** At 30 radians per second at the joint, the [forced-motion model](SPEED-LIMIT.md) returned about 180 W after shutdown. That test imposed the speed and provided somewhere for the electricity to go. It left real battery and cable behavior open.
 
-[Trace the supply cut](REJECTION.md) · [Check the disconnect stress](FEED-STOP.md)
+[Watch forced motion](decision.html#speed/fixed_30_four) · [Trace the supply cut](REJECTION.md) · [Check the disconnect stress](FEED-STOP.md)
 
 ## Lose power under load
 
@@ -70,7 +70,7 @@
 
 **Stopping the shaft can still leave centimetres of motion.** The [cut timing study](CUT-SCAN.md) found up to 33.53 mm of hand movement with the original brakes. One broken-shaft model also failed a numerical sensitivity check. No experiment established a safe drop distance.
 
-[Compare the brake paths](ARM-LOSS.md) · [Check the support mechanism](LOAD-PATH.md)
+[Watch the hand drop](decision.html#loss/base_lowering) · [Compare the brake paths](ARM-LOSS.md) · [Check the support mechanism](LOAD-PATH.md)
 
 ## Restart after a fault
 
