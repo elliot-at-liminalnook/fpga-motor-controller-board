@@ -76,6 +76,8 @@ Read [the reference mismatch](../docs/rev-c/TRANSISTOR.md) and [both switch dire
 
 Use [the reconciled gate study](../docs/rev-c/GATE-RANGE.md) for candidate handoffs. The first sweep left 24 settling questions. All 35 selected cases agreed after refinement in both solvers. Include the [charging limits](../docs/rev-c/REFRESH.md) in any timing comparison. Verify recharge and startup separately from the control processor's duty limit. The numerical evidence cannot qualify a real floating supply.
 
+Use the [signed switching maps](../docs/rev-c/SWITCH-MAP.md) for timing and [bridge loss](../docs/rev-c/HEAT-MAP.md). All 285 heat points have usable solutions. Preserve the −5 A voltage boundary and the cold negative driver pin failures even though two [slope alarms](../docs/rev-c/TIMESTEP.md) disappeared after refinement. Verify the device model against physical edges before crediting any margin.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

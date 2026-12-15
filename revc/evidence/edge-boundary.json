@@ -1,0 +1,55 @@
+{
+  "cases": "49b57cfb89dfb684398a6a79f549603e8cfd3543da63e3f0b63d30a9968754a4",
+  "device": {
+    "changes": "Parameter evaluation and behavioral charge translation. No deck distribution.",
+    "lines_SHA256": "d0a349cb3c8b20eb02b040f5a605a846c1478196a6b38f95a0a779e503398b99",
+    "model": "EPC2361 TSPICE 1.00 (03/07/2024)",
+    "operators": "2664ae4eaef7e914f95aa087be4bffc39201ab16aaa076f28eec048bb3d1ddbb",
+    "origin": "Public model text via EPC product page. Normalized lines, not publisher binary.",
+    "owner": "Efficient Power Conversion Corporation, all rights reserved",
+    "url": "https://epc-co.com/epc/documents/spice-files/TSPICE/EPC2361_V0_TSPICE.sp"
+  },
+  "driver": "70bf6209cf593249288fdc63b77a0f36d0f8331053dc00d65def0da9f317197b",
+  "parent": "24e7860237e86fe08ed292b1225065ba4dc4bad7e71bd2fcfc95d3933a95690c",
+  "profile": "959771fb90bf45bb629652988834c4261cf0e4109db0f74ca35163f252450837",
+  "review": "48946698c0bb11a3f83fc3ac133c5b17aa473afe46124cd366c7e816929ac609",
+  "software": {
+    "commutate.py": "0cde58ab46c131a25c103a8c3a0ca5b20997b28823e7948cfdf122d8a22d5ffa",
+    "driven.py": "9ca8734bc8e9e24ec50ef993aaa3f66ecbc016f63412630938b575d2a43f8718",
+    "driver_curve.py": "1f51511530dfc01a58b07e677066efb69cf9b68586d88313862824ca7bd93c91",
+    "event_pair.py": "6a25f3d477b82c1ed2d9cbba1e932075bb832c32758d773f33aa3965ac5e7932",
+    "gate_grid.py": "e6bb115d722802a1d6427db632abf57e304ddc9f0909438909b117b474500006",
+    "spice.py": "0b939e1735c24ed5a230f0aaa48d1683eb492bb2960f1a5b1d6ea267279e7b5b",
+    "transistor.py": "815faf37b6427d5e64ba2b93071ba32c8fb6de93c4fd97e277e548b07c87d82b"
+  },
+  "solvers": {
+    "exe": "/nix/store/xmcdxf82pwjly2chykywmqw6aryf8jwp-xyce-7.10.0/bin/Xyce",
+    "ngspice": {
+      "contributors": "ngspice team and Berkeley",
+      "license": "Berkeley and component notices in the ngspice distribution",
+      "package": "ngspice 47-1",
+      "sha256": "3e0f126c93dc66ac2b80ac3043eba5c57b0ee545aa323cdc06f59b3d86f6a70e",
+      "upstream": "https://ngspice.sourceforge.io/"
+    },
+    "nix_pins": {
+      "nix_runtime.py": "c5d42eab7a0d5a183e5a2cbe3e7180ca7d6bead853410317a6648fcd3a24ed0c",
+      "provenance.py": "63b5fad11876f3933b48b93360b810c4201a7212dc76c12a1fc45084104afe36",
+      "xyce-runtime.json": "577d9c47ef8d7ce629755296c76c29fe314e5a2cf5b56654a12c1acdd286057a"
+    },
+    "packages": 17,
+    "xyce": {
+      "authors": "National Technology & Engineering Solutions of Sandia, LLC and Xyce contributors",
+      "commit": "a592a42ae7472151d1c8e3bca0ca62d27476f2f3",
+      "git_tree": "36a2f69ed8a0731e879c86636ed5b308b4f3f7ee",
+      "github_verification": "unsigned",
+      "license": "GPL-3.0-or-later",
+      "notices": {
+        "COPYING": "8ceb4b9ee5adedde47b31e975c1d90c73ad27b6b165a1dcd80c7c545eb65b903"
+      },
+      "sha256": "db520c6376f8acda00ea87fae62da9af355b4e62448ef3aa947259a96d5cd882",
+      "url": "https://github.com/Xyce/Xyce",
+      "version": "Release-7.10.0"
+    }
+  },
+  "validation": "662b1951edaee2d1cbb0df7034ef430c229ca24390b9242cee573c8e0f1a7d16"
+}

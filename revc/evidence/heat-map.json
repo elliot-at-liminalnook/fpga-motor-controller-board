@@ -1,0 +1,28 @@
+{
+  "comparisons": 375,
+  "first_order": {
+    "dead_ns": 55.555556,
+    "devices": 6,
+    "driver": "LMG1210RVRR",
+    "drivers": 3,
+    "edge_ns": 5.0,
+    "parallel": 1,
+    "part": "EPC2361",
+    "reverse_V": 2.5
+  },
+  "interpolation": "50a9c3db8415f6af9dc1c029dc2ae41ddbad249522386219632b4eebe9b220a3",
+  "max_delta_W": 8.881784197001252e-16,
+  "numpy": "2.5.5",
+  "scipy": "1.18.1",
+  "sources": {
+    "edge_final.py": "661651c10bfb64c8fa9e86db453753e218b54d18117cd78f51a630b4c4040db8",
+    "event_pair.py": "6a25f3d477b82c1ed2d9cbba1e932075bb832c32758d773f33aa3965ac5e7932",
+    "evidence/edge-check.json": "1d5e719f5655f0da32ffe8275c0ddf0f1818b58078604f2fddc81bb75536fca4",
+    "evidence/edge-map.json": "7625c4ae5a76d62c82382d785f60dcb7a732c042a41fe16e1c75fb5b916d7db1",
+    "evidence/edge-settle.json": "84a590e2f1a483fd2b8e54a8d1178078c9514ec501f64772fcac25fd586cb72e",
+    "heat_map.py": "057eed7844f21dcee8f49425b67eead71c26b8350bf9cefbfdf7e6835248d99b",
+    "reference/stage-switches.csv": "08642cd88f6bdb3f28cb8a340a0805db735131f5a1f4f6041dfcabc09217713d",
+    "stage.py": "c33a79664e100bf1a9e82dc70ba074e38a84f720ce103fa9b5cc2a7a8196a20a"
+  },
+  "sweep": "125b4a5fe8f8539b2f1e8bfb035c41ce007974a06e4a5d54da5459b6111ff3f1"
+}

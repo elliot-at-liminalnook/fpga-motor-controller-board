@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C39 · engineering, December 15 UTC.** Test gate drive at low current before accepting a voltage margin. The [60 V disturbance](docs/rev-c/SWITCH-MAP.md) reached 100.67 V at −0.5 A. The excursion is small compared with the error against published waveforms. Keep transient and ordinary limits separate. Budget the [hot 60 A bridge](docs/rev-c/HEAT-MAP.md) using 13.64 W in the nominal 48 V simulation and challenge that estimate with bias droop and stationary heat concentration.
+
 **D-C38 · engineering, December 15 UTC.** Carry 3.3 Ω and 4.7 Ω into the [refined switching study](docs/rev-c/GATE-RANGE.md). Preserve the 92% maximum duty in the processor fixture. Compare a local 4.95 V supply floor and larger diode against the [original example](docs/rev-c/REFRESH.md). No gate hardware or operating limits have been selected.
 
 **D-C37 · engineering, December 15 UTC.** Keep the existing ten-clock handoff in the motion fixture. [Both switching directions](docs/rev-c/GATES.md) must inform any proposed change in gate resistance or timing. A 10 ns example with higher resistance reduced the voltage peak but increased simultaneous current and loss. Only one of six [manufacturer waveforms](docs/rev-c/TRANSISTOR.md) met the revised comparison criteria.

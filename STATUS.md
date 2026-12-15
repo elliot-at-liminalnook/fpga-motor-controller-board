@@ -78,6 +78,8 @@ The [nonlinear EPC2361 model](docs/rev-c/TRANSISTOR.md) agreed with both solvers
 
 The [390 gate tests](docs/rev-c/GATE-RANGE.md) found 13 output-pin violations, one with a simultaneous 104.92 V transistor peak during a 60 V disturbance. Both solvers agreed on 35 refined comparisons. An [upper driver supply](docs/rev-c/REFRESH.md) can also fail to start or maintain voltage in the model. All 32 independent numerical comparisons agreed. Diode, capacitor, gate and switching measurements remain open.
 
+The [nonlinear switching maps](docs/rev-c/SWITCH-MAP.md) resolved 515 of 516 simulated cases. A 60 V disturbance produced a maximum of 100.67 V near zero current. The [hot 60 A estimate](docs/rev-c/HEAT-MAP.md) rose from 10.90 W to 13.64 W at 60 kHz. No repetitive voltage, thermal rating or layout is qualified.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

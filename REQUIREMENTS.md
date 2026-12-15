@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C power comparison.** Include near-zero current and braking when checking switching stress. Check losses at a fixed joint angle, during rotation and at peak current. Keep uncertain numerical results out of accepted heat tables. The [voltage](docs/rev-c/SWITCH-MAP.md) and [heat](docs/rev-c/HEAT-MAP.md) comparisons describe the proposed cases.
+
 **C gate supply.** Compare charging over repeated cycles and during startup at both signs of phase current. Require evidence for actual floating supply voltage, readiness, pin excursions, repetitive diode stress and a restart without unintended motion. The [charge comparison](docs/rev-c/REFRESH.md) supplies proposed test points.
 
 **C switching evidence.** Separate channel overlap, capacitive charging, driver output voltage, transistor gate voltage and energy. Compare both edges at either current sign and near zero. Distinguish repetitive transient allowances from ordinary use. The [reference comparison](docs/rev-c/TRANSISTOR.md) constrains claims of voltage and loss accuracy.
