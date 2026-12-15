@@ -170,6 +170,8 @@ Use [the loaded voltage screen](../docs/rev-c/SOURCE-WINDOW.md) to separate the 
 
 Rebuild [the uncertainty comparison](../docs/rev-c/INFLUENCE.md) from the recorded source, drive, gearbox and heat tables. Keep the ordinary and externally driven disconnect cases separate. Do not infer field probabilities from these ranges.
 
+Check [disconnect headroom](../docs/rev-c/CUTOFF-ROOM.md) at the capacitor, including delays. Distinguish the terminal measurement, external current, and internally stored energy. The combined estimate preserves the original comparison and does not waive the sharing or switching limits.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

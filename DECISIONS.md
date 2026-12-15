@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C86 · engineering, December 15 UTC.** Use 5 µs as a proposed shutdown comparison on nine cells. Keep the [original and combined estimates](docs/rev-c/CUTOFF-ROOM.md) side by side. The latter accounts for noncoincident peak voltage and current. Both reject a 43.5 V, 10 µs disconnect with six active parts at 12 rad/s. Twice that speed needs eleven in both screens.
+
 **D-C85 · engineering, December 15 UTC.** Use the [sensitivity results](docs/rev-c/INFLUENCE.md) to prioritize the effective voltage trip, remaining capacitance and forced speed for local energy containment. Measure joint inertia under rapid acceleration and gravity load for slower moves. Temperature has a larger influence on the commercial hold estimate than modest changes in phase resistance.
 
 **D-C84 · engineering, December 15 UTC.** Keep nine cells with 12 to 1 and ten with 8 to 1 in the [loaded source comparison](docs/rev-c/SOURCE-WINDOW.md). In both cases the two urgent requests fit through about 4 Ah per cell in the five-parallel example. The original eight-cell, 8 to 1 reference loses its allowance near 1.4 Ah. This is a sensitivity estimate. Cell choice and verified source guarantees remain open.

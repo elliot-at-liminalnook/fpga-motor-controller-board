@@ -172,6 +172,8 @@ The [source voltage comparison](docs/rev-c/SOURCE-WINDOW.md) includes 186 readin
 
 An [offline SALib comparison](docs/rev-c/INFLUENCE.md) evaluated 15 engineering cases and an analytical control. Nine cells with 12 to 1 retain good commercial stationary temperature margin but lose 0.49 V of disconnect margin in a late-trip case at 12 rad/s. All rankings depend on the stated ranges.
 
+The [refined voltage bound](docs/rev-c/CUTOFF-ROOM.md) covers 468 stored trajectories and 29 matching solver pairs. It moves 37 cases across the study budget. The 43.5 V, 10 µs heavy case still reaches a sufficient estimate of 50.09 V against a 50 V budget. No physical cutoff has been verified.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -1,0 +1,22 @@
+{
+  "inputs": {
+    "revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "revc/actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "revc/coast.py": "dde2d2a3e9a12f0a9a5337f42dda298fb580e6e5c2ce208b1ffc6ed68aa0076d",
+    "revc/cutoff_room.py": "659f585a4099e820598a6862d60872809566ec9e60172ef5bcf72295c94485fe",
+    "revc/evidence/coast-spice.csv": "6756cdd6744acaa3511eb418ae816d2d294824d34f7dd7bc38e425b9878367af",
+    "revc/evidence/coast.csv": "93b7db29d8634ef304e2fd6aa003755c1a99851f4f161cce1397644004dcc1d5",
+    "revc/evidence/rail-choice-storage.csv": "2e220201b3158f4f181618df73b578a80890f8f763d66032633de3bee4bf5694",
+    "revc/island.py": "d7e36ce7aa19b31c3224b05f4f275616b3e7b2d34896b0c6309878a1a5b9dcf6",
+    "revc/pricing.py": "5a06b084db42d3a265716297331654d7871079a37c29dedc3a40100d59fa6cd2",
+    "revc/reference/capacitors.csv": "89381772ab659c8a325b94395a133178fa5fdc0be37a5ec0eee064e342494999",
+    "revc/reference/interface-prices.csv": "15d77768e1fb7fd2fb1a449ba7539a1805afa9c3ad38db538ba5bfd8e701d18b",
+    "revc/reservoir.py": "b260c92b6fe2532ff79a5d55bdab0c458d0d4f4b4f57e09bcf72658d9c5460ff",
+    "revc/source_window.py": "16e0f5e90ef18629e34ed9f90ecfdcfca56e759955e6e46ec1071dea8a27f132"
+  },
+  "tables": {
+    "inventory": "e788caec57d676f2311fd5389d47220b985a053d4f56f2135c4fb6f432b8f14f",
+    "margin": "eec7907181da4b410bee065328ebcc365ef295f8c8a50abcf3e3933d4ce0ca72",
+    "replay": "fa551d3746dd33cf996ae9485eff59175b469ee4ffd385685ea85f3a8a6e584a"
+  }
+}

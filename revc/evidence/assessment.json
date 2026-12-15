@@ -399,9 +399,11 @@
         "V4"
       ],
       "identities": {
+        "docs/rev-c/CUTOFF-ROOM.md": "ee883a0c5b9cdadb202b61aeb52c00edefd524f0882856c30e729f93b4e9f895",
         "docs/rev-c/DISTRIBUTION.md": "7bd04f256fb2b4be973f0291910deaea0b352757d2a1021621b52de8c0c5ac3d",
         "docs/rev-c/ISLAND.md": "64396ce56656668e225ff74d27a8ff7f21b085949e8522fbe006c10c1ff0d5e9",
         "docs/rev-c/REJECTION.md": "b05369792a949dcc0537226381acd10026b8774de1565d78e31f30a532b8ce36",
+        "revc/evidence/cutoff-room.json": "ede3c8bb8e61512cf040c6a5da3b517a0444b940f72c1cbd2298e420bc02d61a",
         "revc/evidence/distribution.json": "c4a91f453dbd4d9930973d6f24e6b1e7834f10e3e2f5bb1fd92c84b25ede96bf",
         "revc/evidence/island.json": "517fbe4ea48e9162020ea884519eafd459bdfd4964395cbb0d66e282e4d145f7",
         "revc/evidence/reject.json": "0848fd78e6e9872e6d3cbe7b164f7e2396b9c985741e7a154b8cbf3447e1736d"
@@ -414,12 +416,14 @@
       "records": [
         "reject",
         "island",
-        "distribution"
+        "distribution",
+        "cutoff-room"
       ],
       "reports": [
         "REJECTION",
         "ISLAND",
-        "DISTRIBUTION"
+        "DISTRIBUTION",
+        "CUTOFF-ROOM"
       ],
       "state": "Counterexample"
     },
@@ -861,5 +865,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "7f5abd3b69cc99175516a986dfe7250b96e4ba42d49bae743c4210362f66e8ee"
+  "script": "e138a90e8bd303caf17e2f0b09b87840e7658c99f207e9032738fb896522cef6"
 }

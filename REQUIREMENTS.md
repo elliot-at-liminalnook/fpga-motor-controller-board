@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C disconnect evidence.** Retain [both winding-energy bounds](docs/rev-c/CUTOFF-ROOM.md) and the lost-source simulations. Specify whether a threshold applies to the internal capacitor or the sensed terminals. Verify the full cutoff delay, individual switching stress and external energy paths separately.
+
 **C uncertainty study.** Compare [uncertainty contributions](docs/rev-c/INFLUENCE.md) with fixed reference cases and endpoint combinations. Treat ranges as explicit engineering assumptions. Record numerical convergence and model limitations separately.
 
 **C source comparison.** Evaluate [loaded voltage before admitting simultaneous moves](docs/rev-c/SOURCE-WINDOW.md) over a range of discharge conditions. Keep missing curve coverage, uncertain pulse response and brake voltage explicit. Separate demand reservations from expected duty and runtime.
