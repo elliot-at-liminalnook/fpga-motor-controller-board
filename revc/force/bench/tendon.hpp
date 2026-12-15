@@ -1,0 +1,171 @@
+#pragma once
+#include "base.hpp"
+
+namespace touch {
+// Rigid dry friction. Over a short interval with fixed applied force,
+// integrate both sides of a reversal, including a possible stop. The
+// returned average speed, final speed and dissipated work are distinct.
+struct Travel {
+    double mean, end, dry, power, stationary;
+};
+inline Travel slide(const World& w, double v, double h_over_m, double f, double limit,
+                    bool& released) {
+    if(!limit) return {v+.5*h_over_m*f,v+h_over_m*f,0.,0.,double(!v && !f)};
+    // The instantaneous drop at breakaway has two possible solutions
+    // inside the static interval. After crossing the static limit do
+    // not re-enter stick just because motion reduced viscous effort in
+    // a later iteration of this same substep.
+    double threshold=limit*((released && !w.stribeck) ? w.sliding : 1.);
+    if(!v && abs(f)<=threshold) return {0.,0.,f,0.,1.};
+    if(!v) released=true;
+    double fraction=w.sliding;
+    if(w.stribeck) fraction+=(1.-fraction)*std::exp(-sq(v/w.stribeck));
+    double rubbing=std::copysign(fraction*limit,v ? v : f);
+    double end=v+h_over_m*(f-rubbing);
+    if(!v || v*end>=0.) {
+        double mean=.5*(v+end);
+        return {mean,end,rubbing,rubbing*mean,0.};
+    }
+    double stop=v/(v-end);
+    double before=.5*v*stop;
+    if(abs(f)<=threshold)
+        return {before,0.,stop*rubbing+(1.-stop)*f,before*rubbing,1.-stop};
+    released=true;
+    double opposite=std::copysign((w.stribeck ? 1. : w.sliding)*limit,f);
+    end=h_over_m*(1.-stop)*(f-opposite);
+    double after=.5*end*(1.-stop);
+    return {before+after,end,stop*rubbing+(1.-stop)*opposite,
+            before*rubbing+after*opposite,0.};
+}
+
+// Four elastic sliders retain direction and turning points. Relative
+// yield distances and load shares follow the shape in Boegli et al.,
+// ACC 2012 Table I. This is a passive Maxwell slip alternative. It has
+// neither their sliding relaxation law nor a fit to a finger bearing.
+struct MicroSlip {
+    std::array<double,4> k{}, f{}, limit{}, next{};
+    double stored=0., loss=0.;
+    explicit MicroSlip(const World& w) {
+        constexpr double weights[]={.067,.056,.047,.83};
+        constexpr double slopes[]={12.,2.5,.71,.79};
+        if(w.pre) for(int j=0;j<4;++j) {
+            limit[j]=weights[j]*(1.-w.hard_share);
+            k[j]=(1.-w.hard_share)*w.dry/w.pre*weights[3]*slopes[j]/slopes[3];
+        }
+    }
+    double predict(double dx, double normal) {
+        double total=0.;
+        loss=0.;
+        for(int j=0;j<4;++j) {
+            double cap=limit[j]*normal;
+            double start=clamp(f[j],-cap,cap);
+            // Falling normal force can only remove stored energy.
+            if(start!=f[j]) loss+=.5*(sq(f[j])-sq(start))/k[j];
+            double trial=start+k[j]*dx;
+            double end=clamp(trial,-cap,cap);
+            next[j]=end;
+            double elastic=1.;
+            if(end!=trial && dx) {
+                elastic=clamp((end-start)/(k[j]*dx),0.,1.);
+                loss+=cap*abs(dx)*(1.-elastic);
+            }
+            total+=.5*(start+end)*elastic+end*(1.-elastic);
+        }
+        return total;
+    }
+    void commit() {
+        stored=0.;
+        for(int j=0;j<4;++j) {
+            f[j]=next[j];
+            stored+=.5*sq(f[j])/k[j];
+        }
+    }
+};
+
+struct Joint {
+    const World& w;
+    const bool split, active;
+    const double h, hm, hd, half;
+    MicroSlip micro;
+    double y, u, acceleration=0., transfer=0., friction=0., dissipated=0., stick=0.;
+    Joint(const World& world, double step, double total)
+      : w(world), split(w.series>0.),
+        active(split || w.dry || w.per_load || w.output_dry), h(step),
+        hm(h/(split ? w.inertia*sq(w.ratio/w.radius) : total)),
+        hd(split ? h/w.load_mass : 0.), half(.5*w.gap), micro(w),
+        y(w.x0-w.extension), u(w.v0-w.relative) {}
+
+    // Signed distance outside the slack interval, continuous at the edges.
+    static double outside(double x,double width) {
+        return x-clamp(x,-width,width);
+    }
+    double energy(double motor) const {
+        if(!split) return micro.stored;
+        double offset=outside(motor-y,half);
+        return micro.stored+.5*(w.load_mass*sq(u)+w.series*sq(offset)
+                   +w.progressive*sq(outside(offset,w.knee)));
+    }
+
+    // The discrete gradient of a tension-only quadratic spring equals
+    // its average force along a straight step, including a gap crossing.
+    static double average(double a,double b,double slope) {
+        return .5*(a+b)*slope;
+    }
+    double force(double offset,double rate,double& viscous) const {
+        double a=outside(offset,half), b=outside(offset+h*rate,half);
+        double duty=1.;
+        if(half) {
+            if(!a && !b) return viscous=0.;
+            if(a*b<=0. && rate) duty=clamp((b-a)/(h*rate),0.,1.);
+        }
+        double spring=w.series*average(a,b,duty);
+        if(w.progressive) {
+            double c=outside(offset,half+w.knee), d=outside(offset+h*rate,half+w.knee);
+            double ratio=(c*d<=0. && rate) ? clamp((d-c)/(h*rate),0.,1.) : 1.;
+            spring+=w.progressive*average(c,d,ratio);
+        }
+        double result=spring+w.transfer*rate*duty;
+        if(half && a*b>=0. && result*spring<0.) result=0.;
+        viscous=(result-spring)*rate;
+        return result;
+    }
+
+    // Determine average velocities together, so the spring exerts equal
+    // and opposite force, and back EMF uses the same motion as the rotor.
+    Travel advance(double x,double v,double motor,double electrical,double external,
+                   double elastic,double& actual,double& lost,double& work) {
+        double a=v, b=u, viscous=0., restoring=0.;
+        Travel rotor{}, finger{};
+        bool released=false, distal=false;
+        for(int j=0;;++j) {
+            require(j<48,"transmission needs shorter integration");
+            actual=max(0.,elastic*(1.+w.dissipation*b));
+            transfer=split ? force(x-y,a-b,viscous) : actual+external;
+            double bound=w.dry+w.per_load*abs(transfer);
+            if(w.pre) {
+                restoring=micro.predict(h*a,bound);
+                bound*=w.hard_share;
+            }
+            if(!split) bound+=w.output_dry;
+            rotor=slide(w,v,hm,motor-transfer-restoring-(w.viscous+electrical)*a,bound,released);
+            finger=split ? slide(w,u,hd,transfer-actual-external,w.output_dry,distal) : rotor;
+            double diff=max(abs(rotor.mean-a),abs(finger.mean-b));
+            a=rotor.mean;
+            b=finger.mean;
+            if(diff<2.e-13) break;
+        }
+        if(w.pre) micro.commit();
+        double dry=rotor.power+(split ? finger.power : 0.)+micro.loss/h;
+        require(viscous>=-1.e-10 && dry>=-1.e-10,"active transmission");
+        friction=restoring+rotor.dry+(split ? finger.dry : 0.);
+        dissipated+=h*dry;
+        stick=rotor.stationary;
+        lost+=h*(w.viscous*sq(a)+(actual-elastic)*b+viscous+dry);
+        work+=external*h*b;
+        acceleration=(finger.end-u)/h;
+        y+=h*b;
+        u=finger.end;
+        return rotor;
+    }
+};
+} // namespace touch

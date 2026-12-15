@@ -36,3 +36,9 @@ FIELD(diode_J, 0.)
 FIELD(field_J, 0.)
 FIELD(current_pp, 0.)
 FIELD(edge_margin_ns, 0.)
+FIELD(finger, 0.)         // position of distal mass
+FIELD(speed, 0.)          // speed of distal mass
+FIELD(joint, 0.)          // load through the series element
+FIELD(resistance, 0.)     // signed mean dry resistance
+FIELD(drag_J, 0.)         // cumulative loss from dry resistance
+FIELD(stuck, 0.)          // stationary fraction of each motor frame

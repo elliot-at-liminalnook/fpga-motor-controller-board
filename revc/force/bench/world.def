@@ -66,3 +66,21 @@ FIELD(skew_ns, 0.)        // common shift of U falling transition only
 FIELD(edge_steps, 1.)
 FIELD(aperture_ns, 100.)  // report samples this close to switching
 FIELD(sample_phase, 0.5)   // fraction of ADC interval for switched model only
+
+// Two coordinates in metres at the pad. Zero series stiffness locks them
+// together for the original one-mass cases. The motor sees the input side.
+FIELD(series, 0.)         // N/m after taking up the free motion
+FIELD(gap, 0.)            // total dead band in metres, centered about zero
+FIELD(transfer, 0.)       // N s/m between moving ends
+FIELD(progressive, 0.)    // extra N/m after knee
+FIELD(knee, 0.)           // deflection beyond gap before higher stiffness
+FIELD(extension, 0.)      // initial motor travel relative to output
+FIELD(relative, 0.)       // initial speed of motor relative to output
+FIELD(dry, 0.)            // input dry resistance in N at no transmitted load
+FIELD(per_load, 0.)       // input dry resistance per N of transmitted load
+FIELD(output_dry, 0.)     // output joint dry resistance in N
+FIELD(sliding, 1.)        // kinetic to static friction ratio
+FIELD(stribeck, 0.)       // m/s over which friction falls with speed
+FIELD(sense_link, 0.)         // 0 pad, 1 series load
+FIELD(pre, 0.)             // largest micro-slip displacement at zero load, m
+FIELD(hard_share, 0.)      // dry share that still requires true breakaway

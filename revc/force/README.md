@@ -77,3 +77,7 @@ python3 -B -m revc.force.switched
 ```
 
 `unseen` writes individual stress cases to `revc/out/force/unseen-all.csv`. The stability test examines small errors in sustained contact. The switching test uses the original three-phase winding and pole charge functions. It records sampling distance from switching edges, contact loss and energy convergence. The reduced model does not simulate individual switch transitions. Keep its midpoint current sampling convention when switching detail is off.
+
+## Compare transmissions
+
+Run `python3 -B -m revc.force.routing` for the [routing study](../../docs/rev-c/force/ROUTING.md). The individual comparisons are in `revc/out/force/routing-all.csv`. In the traces, `x` and `v` follow the motor reflected to the fingertip. `finger` and `speed` describe the actual output mass. `stuck` measures time at exactly zero input speed. A compliant bearing may barely move without ever registering a full stop. Preserve the [friction fit discrepancies](evidence/pulleys.csv).

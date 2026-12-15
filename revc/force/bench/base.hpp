@@ -105,6 +105,15 @@ inline void check(const World& w, const Loop& c) {
     require(w.radius>0. && w.ratio>0. && w.inertia>0. && w.load_mass>=0.
          && w.viscous>=0. && w.pad>0. && w.dissipation>=0.
          && w.power>=.25 && w.power<=1., "mechanics");
+    require(w.pre>=0. && (w.pre==0. || w.dry>0.)
+         && w.hard_share>=0. && w.hard_share<1. && (w.pre>0. || w.hard_share==0.),
+         "pre-sliding resistance");
+    require(w.series>=0. && w.gap>=0. && w.transfer>=0. && w.progressive>=0.
+         && w.knee>=0. && w.dry>=0. && w.output_dry>=0. && w.per_load>=0.
+         && w.sliding>=0. && w.sliding<=1. && w.stribeck>=0. && whole(w.sense_link,0,1)
+         && (w.series>0. ? w.load_mass>0. :
+          !(w.sense_link || w.gap || w.transfer || w.progressive || w.knee || w.extension || w.relative)),
+         "transmission");
     require(w.bus>0. && whole(w.poles,1,100) && w.kt>0. && w.r>0.
          && w.feed>=0. && w.l>0. && w.dead>=0. && w.corner>0.
          && abs(w.ripple)<.8, "winding");

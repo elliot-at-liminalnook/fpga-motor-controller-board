@@ -3,6 +3,7 @@
 #include "control.hpp"
 #include "pad.hpp"
 #include "switch.hpp"
+#include "tendon.hpp"
 
 namespace touch {
 // For a constant voltage over h, i(t)=i(0)+delta*(1-exp(-Rt/L)).
@@ -27,6 +28,7 @@ struct Plant {
     const bool ideal;
     const Relax rc;
     Pad pad;
+    Joint joint;
     double x,v;
     Vector i;
     Switched edges;
@@ -38,13 +40,14 @@ struct Plant {
           mass(w.load_mass+w.inertia*ratio*ratio),
           h(dt/(c.samples*w.refine)), resistance(w.r+w.feed),
           drop(w.dead*c.carrier*fs), ideal(c.drive==0.), rc(h*resistance/w.l),
-          pad(w,h), x(w.x0),v(w.v0),i(Vector::axis(electrical(w.theta+ratio*x))*w.i0), edges(w,c,i) {}
+          pad(w,h), joint(w,h,mass), x(w.x0),v(w.v0),i(Vector::axis(electrical(w.theta+ratio*x))*w.i0), edges(w,c,i) {}
 
     double angle() const {return w.theta+ratio*x;}
     double electrical(double rotor) const {return w.poles*rotor+w.commutation;}
     double energy(double surface) const {
-        double delta=x-surface;
-        return .5*mass*sq(v) + w.magnet*potential.physical(angle())
+        double delta=joint.y-surface;
+        double mechanical=joint.split ? .5*w.inertia*sq(ratio*v)+joint.energy(x) : .5*mass*sq(v)+joint.energy(x);
+        return mechanical + w.magnet*potential.physical(angle())
              + pad.energy(delta)
              + (ideal ? 0. : .75*w.l*i.norm2())
              + (edges.active ? edges.motor.caps.field(edges.motor.p.pole_C) : 0.);
@@ -82,14 +85,23 @@ struct Plant {
             i=edges.winding();
             largest=edges.largest;
         }
-        double elastic = pad.press(mid-surface,loss);
-        double motor = magnetic+flux_force-load;
-        double m = 2.*mass/h;
-        double rate = (m*v+motor-elastic)/(m+w.viscous+bemf+elastic*w.dissipation);
-        actual = elastic*(1.+w.dissipation*rate);
-        if(actual<0.) {
-            rate=(m*v+motor)/(m+w.viscous+bemf);
-            actual=0.;
+        double touch=joint.split ? joint.y+.5*h*joint.u : mid;
+        double elastic=pad.press(touch-surface,loss);
+        double rate, final_speed;
+        if(joint.active) {
+            auto motion=joint.advance(x,v,magnetic+flux_force,bemf,load,elastic,actual,loss,work);
+            rate=motion.mean;
+            final_speed=motion.end;
+        } else {
+            double motor = magnetic+flux_force-load;
+            double m = 2.*mass/h;
+            rate = (m*v+motor-elastic)/(m+w.viscous+bemf+elastic*w.dissipation);
+            actual = elastic*(1.+w.dissipation*rate);
+            if(actual<0.) {
+                rate=(m*v+motor)/(m+w.viscous+bemf);
+                actual=0.;
+            }
+            final_speed=2.*rate-v;
         }
 
         double step=h*rate;
@@ -122,11 +134,19 @@ struct Plant {
             adc.clock(sample,i,part);
         }
         for(double phase:i.phases()) largest=max(largest,abs(phase));
-        loss+=(w.viscous*rate+(actual-elastic))*step;
-        work+=load*step;
         x+=step;
-        accel=2.*(rate-v)/h;
-        v=2.*rate-v;
+        if(joint.active) accel=(final_speed-v)/h;
+        else {
+            loss+=(w.viscous*rate+(actual-elastic))*step;
+            work+=load*step;
+            accel=2.*(rate-v)/h;
+            joint.y=x;
+            joint.u=final_speed;
+            joint.acceleration=accel;
+            joint.transfer=actual+load;
+            joint.stick=double(!v && !final_speed);
+        }
+        v=final_speed;
     }
 };
 } // namespace touch

@@ -51,12 +51,16 @@ void run(const World& w, const Loop& c, int n, int ni, const double* stimuli,
         int steps=int(c.samples*w.refine);
         p.largest=0.;
         if(p.edges.active) p.edges.begin(drive);
-        double peak=0., mean=0., charge=0.;
+        double peak=0., mean=0., charge=0., joint=0., dry=0., stopped_time=0.;
         for(int k=0;k<steps;++k) {
             p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),u.surface,u.external,
                       adc,k%int(w.refine),k);
             double t=j*dt+(k+1)*p.h;
-            pad.clock(t,p.h,p.actual+w.tip_mass*p.accel,u.fault);
+            double reading=w.sense_link ? p.joint.transfer : p.actual+w.tip_mass*p.joint.acceleration;
+            pad.clock(t,p.h,reading,u.fault);
+            joint+=p.joint.transfer;
+            dry+=p.joint.friction;
+            stopped_time+=p.joint.stick;
             mean+=p.actual;
             peak=max(peak,p.actual);
             charge+=p.q;
@@ -74,6 +78,8 @@ void run(const World& w, const Loop& c, int n, int ni, const double* stimuli,
         }
         y.request=u.target; y.estimated=control.est; y.sensed=sensed;
         y.actual=mean/steps; y.peak=peak;
+        y.finger=p.joint.y; y.speed=p.joint.u; y.joint=joint/steps;
+        y.resistance=dry/steps; y.drag_J=p.joint.dissipated; y.stuck=stopped_time/steps;
         y.x=p.x; y.v=p.v; y.theta=p.angle(); y.encoder=angle;
         y.indicated=control.orientation; y.magnet=p.magnetic;
         y.trim=control.trim; y.amps=amps; y.q=charge/steps;
