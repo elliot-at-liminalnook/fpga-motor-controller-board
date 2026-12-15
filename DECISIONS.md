@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C34 · engineering, December 15 UTC.** Carry the [second processor](docs/rev-c/SENTRY.md) as an installed cost on higher-consequence axes. Its [separate current check](docs/rev-c/REFEREE.md) contained false zero buffers and some shared digital failures. The analog midpoint must be measured and the phase sums compared before rounding. An incorrect direction or common scale from startup still fooled both readers. Require independent commissioning and retain direct turn-off and physical support.
+
 **D-C33 · engineering, December 15 UTC.** Use separate circular buffers per converter as a processor trial. Read aligned pairs for even sample counts. The [buffer tests](docs/rev-c/BANKS.md) preserved all 12,800 controller updates. Twenty samples met the modeled pulse deadline but only 68 clocks remained before the next sample. Prefer the seven-group magnetic schedule for further tests pending timing evidence.
 
 **D-C32 · engineering, December 15 UTC.** Compare shunt and magnetic control with identical current commands, capture and switching. The [periodic calculation](docs/rev-c/EXTREMA.md) reduced 40 misses to 6 in the initial shunt sweep. [Magnetic feedback](docs/rev-c/MAGNETIC.md) passed new moving cases with seven groups but [drift at rest](docs/rev-c/STILL.md) favored the shunt. Do not transfer a success from one operating condition to another or change the feedback source without testing the transition.

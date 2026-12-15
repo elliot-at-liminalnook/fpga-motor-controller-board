@@ -68,6 +68,8 @@ The [current sensor comparison](docs/rev-c/NOISE.md) favors a second shunt on th
 
 The [processor buffer trial](docs/rev-c/BANKS.md) reproduced the reference motor calculations and caught 2,190 injected corruptions. All ten plausible zero substitutions escaped. Twenty groups leave little time to inspect transfer counts.
 
+The [independent reader](docs/rev-c/REFEREE.md) reduced the modeled heavy winding peak from 72.59 A to 39.34 A for a sustained false zero with a 100 µs veto. [Armv6-M replay](docs/rev-c/SENTRY.md) found and corrected a 50 µs delay from rounding. A shared reversal before startup escaped both readers.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

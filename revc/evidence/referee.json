@@ -1,0 +1,376 @@
+{
+  "assembly": "72703a369cca16782921222fbbc726f5e14cb19ff48f95c2cc758cbeeeaa3e5e",
+  "code_hash": "103596b998a19c3d6a958be8ce6831abe6473cf7347a92fb8ab1c6c0291461fc",
+  "compile": [
+    "clang-23",
+    "--target=thumbv7em-none-eabi",
+    "-mcpu=cortex-m4",
+    "-mthumb",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-std=c11",
+    "-O3",
+    "-ffp-contract=off",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-nostdinc",
+    "-Werror",
+    "-Wall",
+    "-Wextra",
+    "-c"
+  ],
+  "function_bytes": 2516,
+  "input_output": [
+    {
+      "index": 0,
+      "stimulus": "744229ae089c9a2b0f2000c7c213a1b7ca2ee3493c344de79cd24bfde8ac5f64",
+      "trajectory": "441921e55df0175381025f491b62b1823fdc93dcf73d9b2327d957282e64620b",
+      "trials": 48
+    },
+    {
+      "index": 48,
+      "stimulus": "4496600ccf34e5e1b192961f040669dea6326d28ef438ec175768960e6fa8a5d",
+      "trajectory": "c472d569b33c3c915acf656aef58fc255aa99c9eb052608cbd56376c2ba3db4b",
+      "trials": 48
+    },
+    {
+      "index": 96,
+      "stimulus": "71bf07de3d99204a63c3cff5914e4db15e71c692fba125656ca1480bbf9d2b00",
+      "trajectory": "bb942fdf8de94964d61586da6999a7854ae82482d2ebb271d1e5903f56ddb320",
+      "trials": 48
+    },
+    {
+      "index": 144,
+      "stimulus": "0d486aa8fde036d8de34bf00bbdb8e2e1866c8fbcb78e0cd594ccab61ffdf680",
+      "trajectory": "2311ea28ab9d69e325056f679421c46d0f7c0a87ecaf1c89c8f7ec78a6b0893a",
+      "trials": 48
+    },
+    {
+      "index": 192,
+      "stimulus": "31ed75823bfc0686695dffcbdd73dff448d0e4877fc3f4f5e7e5fd219296f161",
+      "trajectory": "41494cd9f5018d634e979f394d2e01607b785d708cdf85e2c4c7e4bace8ad9c6",
+      "trials": 48
+    },
+    {
+      "index": 240,
+      "stimulus": "7748048e2c27cebec502f98aa2661e066539cd1060482ea97d1019ab28b2e2b2",
+      "trajectory": "54bf081796e84c9e306c814e2422366a6da47c0747135b1ad3aefc77ab47edbb",
+      "trials": 48
+    },
+    {
+      "index": 288,
+      "stimulus": "22db48cfacec4ebfaf02977da7cae76db44a249e6d81ef3ce87c114323360263",
+      "trajectory": "b4dcfe02feb671d415150339cd7ba10f16175e16aba346baa72d7b34c56af869",
+      "trials": 48
+    },
+    {
+      "index": 336,
+      "stimulus": "86451c9e6a5f67a8966cc61ae3ac0e9663f1ff9d7b9566b38315f4a05fa8afa0",
+      "trajectory": "a4556b28bd0c1003edd390ae87952dd50d08c5b50708b83eeccf664f1e51b0dc",
+      "trials": 48
+    },
+    {
+      "index": 384,
+      "stimulus": "7b97843991a1663c94e493eaae9525de4150c5b2204dbfe1213dfdaf1c95d38f",
+      "trajectory": "61e651e87c2bb489723ad37d0dbe2efec8205b8e2b8c6efd352a2a2623ff2f2c",
+      "trials": 48
+    },
+    {
+      "index": 432,
+      "stimulus": "097752ff22d8fe7023db99fc33a6547f4efc0d1bf93d7320f981a23002abde1f",
+      "trajectory": "b8c99c590dcfb2c137a03ba19acdc0052bd44f3d0e31ccf8ab080e985f04c42d",
+      "trials": 48
+    },
+    {
+      "index": 480,
+      "stimulus": "93cc90e12fa33d3d20c03ba9da44b34e6363a89aff3e7fde127d528aaba0e07e",
+      "trajectory": "ab8037f0ce789e75b0add618a45bc30d81fc2364a643b8a8582f554c37e55d22",
+      "trials": 48
+    },
+    {
+      "index": 528,
+      "stimulus": "25265c008a9c5484998885cc4ef0e6867492167439f54878124f8f895d9b9abf",
+      "trajectory": "13e0c08add95518a90230b1ce36fc999a260ced1f658068f134b17a709e70e7a",
+      "trials": 48
+    },
+    {
+      "index": 576,
+      "stimulus": "37ebe225e72fe07f6fa0da8874075da2784fd008a17ba303aa91f9fc15215885",
+      "trajectory": "855dcb86b7bca44517672ee48ca4650625c6388edf0b95e1b255ebe7cb21936d",
+      "trials": 48
+    },
+    {
+      "index": 624,
+      "stimulus": "5016babb4e20200427a2ff8540765f2581364f748292582ba7b216aa437e8f91",
+      "trajectory": "a5279d1a14af38e5cfbc6ad8224400132c0f522d4cb23010dc9ee71f3e92c025",
+      "trials": 48
+    },
+    {
+      "index": 672,
+      "stimulus": "ad9cfca024d533d9a0ce143a4ea6f1e13c0acde4b6a48d5cf750fe50a0900903",
+      "trajectory": "3f110b2589b29aa917b4019eb64f9c90914d5ca886431e393dd5fbb9b1f83014",
+      "trials": 48
+    },
+    {
+      "index": 720,
+      "stimulus": "fd559dca085c41f0feb2db972129f047e6772e943920503fa4552ff68915597e",
+      "trajectory": "a17e86a7bd5a15c5fd2cfc32d8c9bb27e9cd204607ec771e0a9c4cf93445722e",
+      "trials": 48
+    },
+    {
+      "index": 768,
+      "stimulus": "dd295972d2b1fdcf8fc4bae32f0b0095a741f1163c63376979e74bcdaaf0357e",
+      "trajectory": "5a08ecd539c22e1d8f012684f38640f6c70fb28574fc778f429af83d6791a206",
+      "trials": 48
+    },
+    {
+      "index": 816,
+      "stimulus": "9d2b7be1a22f7067540e16ee814138a825823e6e9d68e0f0d0038c85f65a22d1",
+      "trajectory": "5a9f7383639fe5267fd7cd968f06e29c5c773ec5761ceb1548241aae77ab1c45",
+      "trials": 48
+    },
+    {
+      "index": 864,
+      "stimulus": "6976efa855335f7927917b6015dbb2e513eee94011e5a4b76fc286fbe73cad20",
+      "trajectory": "f85aa8a0a174745b7cfa138e72a0e1bff701a8d30e7b42cffc93d92cab88a69a",
+      "trials": 48
+    },
+    {
+      "index": 912,
+      "stimulus": "1f380722d0602ceaea77d010dad68a3457ed39c7aa8f91754a464de4880bd6b3",
+      "trajectory": "9f6e3216d84e787d13a6df7652840ac229103c15bf8c48aa7198b0c2b63f7fd2",
+      "trials": 48
+    },
+    {
+      "index": 960,
+      "stimulus": "7c8a19a590cbc74141d772b268fe9016d8cec3bdcd9bce26baac0ce408324a64",
+      "trajectory": "9acb9b4843782115dd2c5220a14620a96b0e57e5fa910efda3541bcab9d83da0",
+      "trials": 48
+    },
+    {
+      "index": 1008,
+      "stimulus": "0c771133c31aaa1a93be34c05598ef23d56cfe9605be5bc2be7151740f6d34b2",
+      "trajectory": "15d3752201179449a7f37e4f4b3c662929bf92d1f867ce5bee699c77f465655c",
+      "trials": 48
+    },
+    {
+      "index": 1056,
+      "stimulus": "b73d2efaec625065f3816a39d892cdd2a53daaa356cc28df867339b6ba3aa723",
+      "trajectory": "bc489a5a73c9fab4b81fedca558d04cc529a9ee26db1d05ba220515985229a96",
+      "trials": 48
+    },
+    {
+      "index": 1104,
+      "stimulus": "c7912caf697da1b0737fe4c83799c3fa988404775dc734936192a1656100b8d2",
+      "trajectory": "9c1083a2c7b19008e6806a9d633fc03c55dc9d2b7ff35af97e5822943b6c516c",
+      "trials": 48
+    },
+    {
+      "index": 1152,
+      "stimulus": "96b03c3ddce84faaaa10919057fdb3b0fd09af12cdc5143920331a9f006719d8",
+      "trajectory": "df7d8e92d5c53ef8e61deed27574e2514e42624deea9c24a19d09f12a01b62e2",
+      "trials": 48
+    },
+    {
+      "index": 1200,
+      "stimulus": "4bae0433cf8fd5395da8359424f3578129f9ac0525e7ca394e80798e87545388",
+      "trajectory": "22796cc8f958e6bedd19dc7332369d14ea4fca6fa64da772f118bb0611cea35c",
+      "trials": 48
+    },
+    {
+      "index": 1248,
+      "stimulus": "3e8da197953dff63e2b52c21640b6a36721242f9724018e4eaaae799456a83bb",
+      "trajectory": "07b4f024e1e88784ce683779fa75ea216faa15d9aac92bdb1d6cac4d5ddf0dfe",
+      "trials": 48
+    },
+    {
+      "index": 1296,
+      "stimulus": "df164610469dd03c49f78f357680dcf0a4ddf5d24719af962179be21e75658f4",
+      "trajectory": "9ac23ea1be1bbd75f56e6103e49bf0be7f98b7561710cf405358967b428fcb07",
+      "trials": 48
+    },
+    {
+      "index": 1344,
+      "stimulus": "25dbc9bec88d481aee631522092ca3a70fcc18a3d3ec7224ba68f3ce50259252",
+      "trajectory": "63b78085a486b1bdfcba372622900b36b24812c9281aedb03df67a33d62d8403",
+      "trials": 48
+    },
+    {
+      "index": 1392,
+      "stimulus": "1ce801875ad3c8eb94d9ca658d076ecfa6139983bf3b3afa3fc9870f3ac4be67",
+      "trajectory": "6f7540fdb276b8b6073ee26a9f5eacbde5041681959066fc55d09345600a3c15",
+      "trials": 48
+    },
+    {
+      "index": 1440,
+      "stimulus": "612603b541fc0a639883a8ff193bd28536f5515662e8f66cefeff98f90de4bda",
+      "trajectory": "ea399de1b18fc4d96db8284439035867e59f1c1befa690048e455ea6434540ce",
+      "trials": 48
+    },
+    {
+      "index": 1488,
+      "stimulus": "49b5db2162693ad6d11f0d119fcf270cbdc877a0718648a8b478cc73a8e9b728",
+      "trajectory": "31c27493cd39f7bea988c2f470c63e125b0cd3d3df16a89f1a5bf6d11d99ffa0",
+      "trials": 48
+    },
+    {
+      "index": 1536,
+      "stimulus": "f2c6b941a710b21a365a5d77ac6ed0a30ab6a0f84166dda94012e826d4ac4ad2",
+      "trajectory": "fa4b5842f5587583caa06f4d7a3e754c4cfbeadd94ad33a4780ae711138372a9",
+      "trials": 48
+    },
+    {
+      "index": 1584,
+      "stimulus": "aa245200d67806079bfc8cc4d0d56ea8324d2564bbc58ada4c11904e39a615bf",
+      "trajectory": "c672119e4c49c82245389d13c87bc967a7eae893a5358437d83da6d84328e9f5",
+      "trials": 48
+    },
+    {
+      "index": 1632,
+      "stimulus": "17e9c25d589f8ace1789360658a539603d7494fe6043beec5867bf810dc9fc1c",
+      "trajectory": "0fb954c8fc324e47101c139ee3a2943b53b2c302d60a864c6b5ad29e28104e09",
+      "trials": 48
+    },
+    {
+      "index": 1680,
+      "stimulus": "59e772e6d0afa63a1bd848dcd9caef906924a910c37a772d86506759152bdaa8",
+      "trajectory": "03d3ef0a3dbb9616c0abc07d0aa221bda722fe9e04650ea8e6a6b5cb669b57bb",
+      "trials": 48
+    },
+    {
+      "index": 1728,
+      "stimulus": "8664523c7b877e6fe01f48feff17cea798cb1b9ddd928e1c620acdceabf5d55c",
+      "trajectory": "f7783e072fb0186299763868f224858a80a91c4526d6dda86af627a0576e638e",
+      "trials": 48
+    },
+    {
+      "index": 1776,
+      "stimulus": "37f59a35ac9281721664216bd9e1130d17aee302f318865cdda2585589f059d9",
+      "trajectory": "af1b19437fecfef4be61c194903a4478f5dc2104809e7ffdf797281332714aa8",
+      "trials": 48
+    },
+    {
+      "index": 1824,
+      "stimulus": "43f174e47c4129cc41c5eeef6605f9125db3f43d6dfb5c5a25e47154e7bda057",
+      "trajectory": "589e5b4a78f959ae7d873143023b422b258a5db4b47c5e9a379331b421288d90",
+      "trials": 48
+    },
+    {
+      "index": 1872,
+      "stimulus": "a2828385b42d9392ea69cacd48fec47418c60e87c84133d1cb242e1bb66e8f92",
+      "trajectory": "b39b610541e3a6133ca91e17651cc24be75f244dbf21341bd16e4bc258012239",
+      "trials": 48
+    }
+  ],
+  "layout": [
+    "name",
+    "frame",
+    "active",
+    "stop",
+    "hard",
+    "applied",
+    "winding",
+    "peak",
+    "estimate",
+    "grant",
+    "u",
+    "v",
+    "x",
+    "y",
+    "count",
+    "valid",
+    "amplitude",
+    "q",
+    "d",
+    "warning",
+    "immediate",
+    "latched",
+    "datum",
+    "jitter"
+  ],
+  "libraries": {
+    "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+    "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+  },
+  "native": [
+    "g++",
+    "-B/usr/bin/",
+    "-std=c++17",
+    "-ffp-contract=off",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/arch/usr/include",
+    "-L/arch/usr/lib"
+  ],
+  "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+  "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+  "reader": {
+    "assembly": "38f8bd1b90eb719f80a0cf482d82ea32803c963da2f4a42eaa8e8a6ae37b88c4",
+    "code_hash": "b38d551522e764f93b6ebd8a462db5858f95b4735a0ad1eb5f4a28e979140f64",
+    "function_bytes": 1064
+  },
+  "recipes": {
+    "acquired.py": "5bbaa815e0bb1ff0653290e237916f9efc9c00755ae07b77d49d586a08d091bd",
+    "earlier.py": "c96e985ced5e2cb88852cd231c88d39873bc8e0b06f5c57bba321037d438acef",
+    "frontend.py": "2551509e54dd99ce40b56a717f485ddde308f9f73ffda5bd2f2d5ec44a9291a1",
+    "joined.py": "4a627494eb1471f237270cafb1c8fb207930148ffc99e772cc03e3b96c786298",
+    "m4drive.py": "3809cda919489ddc49f8ad60394dba407516643658ef084ab2315f76177a718a",
+    "m4run.py": "a1e264955ee401bd188c16b661455c41b3abc4cf78168bfb4d2e0af895862629",
+    "magnetic.py": "e39d65909b50a129246c1ff6a002888c916ff77f142b3c54c3ade418f330c337",
+    "phase.py": "7370458f5932be16f6e56fa49d3a1e9fbb87a75059d6fb298984b8adfa0cbaa4",
+    "quiet.py": "dab2c1a6f0c13b89bc4ee5483a19f75fe3c3fdf73c13fc1dbfa23318df966756",
+    "ranges.py": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+    "referee.py": "a97c7dcca509cea065b72b9b40b9964efab6156fb868fb61e7c67b942d046737",
+    "sensing.py": "fd666af884bfb8f748a3d8fe3110891b463c0d6fb49b49ffc3683e0fc963dc8a",
+    "service.py": "d3e9ad4bbe11110defe09793d9116b92b9fb94dc425f77e960711f88c67f5f6a",
+    "stage.py": "c33a79664e100bf1a9e82dc70ba074e38a84f720ce103fa9b5cc2a7a8196a20a"
+  },
+  "reports": {
+    "referee": "e6afea54b218ff6d2c05559919a95a7a29c462c92e67ecb908ad24f17225dde4",
+    "referee-summary": "a3199fac38cd0a8eb90c61a545ec92ff4e5c6008ae0f2bce9ab0a385e76f772a"
+  },
+  "response": "dd114f0744662718e5244fa7b8ba43f6db258875d1dcab3afc5cc44728ccc456",
+  "shared_objects": [
+    "ld-linux-x86-64.so.2",
+    "libLLVM.so.23.1",
+    "libc.so.6",
+    "libclang-cpp.so.23.1",
+    "libdebuginfod.so.1",
+    "libm.so.6",
+    "libstdc++.so.6",
+    "libzstd.so.1"
+  ],
+  "sources": {
+    "m4/assemble.c": "4764fbdd57d89e2eca0cc0f85afc88757002d0083c2757d453f1e33fbcbde9dd",
+    "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
+    "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+    "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+    "m4/front.hpp": "7438179a52b5f81612c73a4ed75e83ef2a70fa4ecead7cae0ec1f96d2d15a562",
+    "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+    "m4/magnetic.hpp": "647e60b75848d5c16f1a48811195664cedeeab778c724624505aaf98b92e663e",
+    "m4/pairing.h": "ffaf76bffa9a5deda9fee6ef5751779df1c2beddffbeb2e497195889e20217d0",
+    "m4/referee.cpp": "6a5237b7558c9f4bc05031d30205ca31270f842a8b37b143217454a4da388a65",
+    "m4/referee.hpp": "a94e09020c80f4b20bcc1f5bd0e74e095f423f45e6b673bbde14843c44c5160e",
+    "m4/sampled.hpp": "1b1adb5890d0d26baa5405ddc6f32a953b95cc61ce6cd825ecdf7c4b5badfd28",
+    "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+    "m4/stream.hpp": "2e23d03a290d3dbbbb6d470729bba4585a4e5f819379743242c777562f13515c",
+    "m4/trace_cost.hpp": "4fd6f0021f1b11a0ec5d522b2d587b9e8dcddcbc3d0032946d01cf1cdd3dbbc0",
+    "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "plant/inline.hpp": "b6bb2936f05862ce8728f3d962bc7769eb2dae1fdf5a04c8900fc96d02f9baf8",
+    "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d"
+  },
+  "timing": {
+    "collect": "b1a1cf60ea4301f2d6b7cec3e4d3278b61e241a0f7de806234825913280238e6",
+    "step": "467c3f55bb8e051eb67f2c16c59048b1c6c7c23df434a9accb1a7cbb7fd69f14"
+  },
+  "tools": {
+    "clang-23": "clang version 23.1.7",
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+    "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+  }
+}

@@ -29,7 +29,7 @@ COMMANDS=[
     'revc.acquired','revc.service','revc.earlier','revc.dyno',
     'revc.quiet','revc.kelvin','revc.frontend','revc.sensing','revc.phase','revc.joined','revc.reach','revc.extrema',
     'revc.hall_response','revc.magnetic','revc.magnetic_test','revc.still',
-    'revc.native banks','revc.banks',
+    'revc.native banks','revc.banks','revc.referee','revc.sentry',
     'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint','revc.tactile','revc.transfer',
 ]
 

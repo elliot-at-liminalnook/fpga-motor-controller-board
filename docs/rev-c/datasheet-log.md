@@ -183,3 +183,12 @@ The [EPC90156 measurements](https://epc-co.com/epc/Portals/0/epc/documents/guide
 ## Converter storage needs separate event flags
 
 [STMicroelectronics RM0440 Rev 9](https://www.st.com/resource/en/reference_manual/dm00355726-stm32g4-series-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf#page=397), pp. 397, 401–405, 407–414, describes per-stream priority, increment, circular operation, half transfer, completion, transfer errors and remaining count. [ES0430 Rev 10](https://www.st.com/resource/en/errata_sheet/dm00500968-stm32g471xx473xx474xx483xx484xx-device-errata-stmicroelectronics.pdf#page=10), §§2.2.6, 2.3.1 and 2.4.1–4, covers the first write after reset, coincident global clear and error, and request multiplexer restrictions. Both hashes are in [the timer records](#the-processor-comparison-needs-a-complete-timer-path).
+
+## A second processor needs its own zero measurement
+
+**Use [TI's MSPM0G3507SRHBR](https://www.ti.com/product/MSPM0G3507/part-details/MSPM0G3507SRHBR) as a timing and interface candidate.** The [independent current trial](REFEREE.md) tests repeated measurements and reference drift. Neither chip availability nor electrical independence has been demonstrated. Read on December 15, 2026. Both files came from TI.
+
+| Document | Scope used | Local name and SHA-256 |
+|---|---|---|
+| [SLASEX6C, October 2025](https://www.ti.com/lit/ds/symlink/mspm0g3507.pdf) | Pages 1–3, 6, 11–12, 15, 19–20 and 23–24 identify the part, channels, timers, serial interfaces and voltage reference. Pages 39–40 cover converter speed, input loading, errors and measurement conditions. Pages 52 and 69 describe the processor and encoder timer. | mspm0g3507.pdf `e34570a2550fb8056a28d5a05bd911568e4f740e6e437574ffbaf2b9537956d0` |
+| [SLAZ742H, August 2026](https://www.ti.com/lit/er/slaz742h/slaz742h.pdf) | Pages 1–3, 6–7 and 12 include ADC_ERR_05, ADC_ERR_06 and DMA_ERR_01. Pages 24–27, 33–34 and 38–39 cover further serial peripheral, timer and voltage reference issues. Use the release-specific hardware revisions when reviewing mitigations. | slaz742h.pdf `140901042026bfaee5bf002c24f51146eb10a876c7cab43b090d9f490414fff8` |
