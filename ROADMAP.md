@@ -1,5 +1,7 @@
 # Roadmap by evidence gate
 
+**Current priority is [precision force control](FORCE-PLAN.md).** Compare the independent response at the fingertip and arm, investigate the conflicting command checks and establish the next decision from matched trials. Keep the earlier results as references.
+
 **[Revision C](REV-C-PLAN.md) recommends a [single-motor drive at the limb base](docs/rev-c/DECISION.md).** The next decision depends on the stop path, support travel, measured loads and installed cost. Preserve the [B review package](board/rev-b/HANDOVER.md) on engineering hold. There is no C layout or manufacturing commitment.
 
 1. **Preserve the checkpoints.** The owner stopped the [earlier B run](REV-B-PLAN.md). Keep both held designs, their failed cases and their archives unchanged.

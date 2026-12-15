@@ -1,5 +1,7 @@
 # Project state · December 15, 2026 UTC
 
+**Active work is [precision force control](FORCE-PLAN.md).** The owner set a new research and simulation window from December 15 at 18:21:53 UTC through December 16 at 18:21:53 UTC. The prior study below is the baseline at `e33eba8`. No physical work is authorized.
+
 **Revision C recommends one controller per motor near the fixed end of the limb. Keep hardware on hold.** A shared gateway schedules four drives. Each drive should regulate its motor and stop independently. Support loads mechanically when torque disappears. This study produced a [design recommendation](docs/rev-c/DECISION.md) and a [reusable simulation platform](revc/README.md). There is no Revision C board.
 
 [Read the study offline](docs/rev-c/index.html) · [See the arm and cost comparison](docs/rev-c/decision.html) · [Inspect both digital motor channels](docs/rev-c/review.html) · [Start the next session](revc/HANDOVER.md)

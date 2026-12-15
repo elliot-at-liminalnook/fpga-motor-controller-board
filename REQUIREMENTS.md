@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Owner direction, December 15 · CTL1, CTL2, SEN1–3, SAF1–4, FAB1 and REP1.** Investigate [precision force control](FORCE-PLAN.md) from December 15, 2026 at 18:21:53 UTC through December 16 at 18:21:53 UTC. Test whether one gram-force or smaller changes are repeatable at the fingertip. Determine performance through strong grip, slip, contact, unloading, drift and faults. Preserve independent shutdown. No numeric force specification or hardware change is approved.
+
 **Use the [21 requirements](#trace-register) and [current evidence](docs/rev-c/COVERAGE.md) together.** The owner's constraints include manual restart, an independent stop and load support through power loss. Keep 30 A continuous and 60 A peak per heavy drive as goals. The [recommended architecture](docs/rev-c/DECISION.md) has no verified current rating. Every release gate remains open.
 
 **Revision C study boundary.** The owner stopped [B](board/rev-b/HANDOVER.md) on December 14 and requested architecture and simulation only. Grouping four drives, operating near the limb base, the nine-group supply, gearing, timing, motor examples, cost and order volumes are engineering proposals or assumptions. They are open to challenge. The owner has not authorized a C board or hardware operation.

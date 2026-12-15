@@ -1,5 +1,7 @@
 # Revision C recommends a separate controller per motor near the limb base
 
+**The follow-up [precision force study](FORCE-PLAN.md) is active.** It runs from December 15 at 18:21:53 UTC to December 16 at 18:21:53 UTC. The architecture study below is the preserved comparison.
+
 **Keep the design at the architecture stage.** The [decision](docs/rev-c/DECISION.md) favors a replaceable drive for each joint. A gateway can serve four drives if losing that group is tolerable. The independent torque check would reject the first millisecond of an ordinary lift. The [next experiment](revc/HANDOVER.md) must reconcile the two control methods before a hardware commitment.
 
 [Read the study](docs/rev-c/index.html) · [Compare the motion and cost](docs/rev-c/decision.html) · [Inspect the FPGA loop](docs/rev-c/review.html) · [Check the requirements](docs/rev-c/COVERAGE.md) · [Reproduce the evidence](revc/README.md)

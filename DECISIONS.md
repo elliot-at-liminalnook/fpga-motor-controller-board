@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F1 · owner, December 15 at 18:21:53 UTC.** Start a [24-hour investigation](FORCE-PLAN.md) ending December 16 at 18:21:53 UTC. Reopen sensing, mechanics, control, current acquisition and compute choices against the prior results. Retain the control monitor counterexample and all release restrictions. Evaluate the installed cost of the complete mechanism.
+
 **D-C133 · engineering recommendation, December 15 UTC.** Advance one processor per motor near the base of the limb in simulation. Use a gateway for four where common loss is acceptable. The [placement trials](docs/rev-c/OPERATING-AUDIT.md) support keeping the drive mass stationary. The [matched load tests](docs/rev-c/SHORTLIST.md) give little reason to pay a premium for paired logic unless the processor misses deadlines. A purchased solution remains attractive at low volumes if it can stop independently. Resolve [who can change a command](docs/rev-c/COMMAND-FIT.md) before going further. All [ten gates](docs/rev-c/COVERAGE.md) remain open.
 
 [Owner scope](REV-C-PLAN.md) · [Full rationale](docs/rev-c/DECISION.md) · [Unresolved decisions](revc/HANDOVER.md) · [Historical B choices](#owner-review)

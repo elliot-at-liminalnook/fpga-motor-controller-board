@@ -1,0 +1,25 @@
+# Can one finger control a gram of force and still grip hard?
+
+**Find the strongest result that survives an independent force measurement in simulation.** The owner authorized this study from December 15, 2026 at 18:21:53 UTC through December 16 at 18:21:53 UTC. Work in the same thread. The [Revision C study](REV-C-PLAN.md) at `e33eba8` supplies the initial comparisons. It has no verified force rating. One gram-force is a research question.
+
+The [requirements](REQUIREMENTS.md#trace-register) and [ten open gates](VERIFICATION.md) still apply. No board development, purchases, fabrication, external distribution, hardware programming or powered work. Preserve earlier designs, archives, failures and license notices. Use verified, compatible open-source tools. Run intensive work serially.
+
+## What would count as progress?
+
+1. Compare actual force at the simulated object with the request and the controller’s estimate. Separate a small change on a large preload from applying a very small absolute force. Report the effective lever arm, bandwidth, observation time, load and uncertainty. Compare steady accuracy, repeatability, ripple, delay, overshoot and failure incidence under explicit test conditions.
+2. Challenge the [small torque result](docs/rev-c/SHORTLIST.md) on the same voltages, motors, sensing, gearing and timing. Identify which changes come from control and which require different hardware. Revisit the assumptions using manufacturer and research evidence.
+3. Test fragile and strong grasps, object stiffness, slow and fast contact, unloading and slip. Preserve delayed, biased, damaged and misleading sensors. Keep a separate view of the arm and its larger moving energy.
+4. Test [legitimate local correction and corrupted commands](docs/rev-c/COMMAND-FIT.md) under the same plan. Keep independent protection, restart and unpowered support requirements. A perfect observer in a simulator earns no implementation credit.
+5. Compare installed costs including sensing, cables, transmission, computing, calibration, assembly and protection. Keep missing prices and unmeasured parameters visible. Identify which measurements would reverse the recommendation.
+
+## Time allocation
+
+| UTC window | First priority |
+|---|---|
+| December 15, 18:21:53–21:00 | Replay the prior controllers. Audit the force scale and the sources of error. Establish evidence from research and independent calculations. |
+| 21:00–December 16, 03:00 | Build and validate the fingertip and contact experiments. Compare sensing, transmissions, motors and controllers on common trials. |
+| 03:00–09:00 | Optimize the strongest ideas. Challenge the gains with unseen cases, model changes, stronger grip, slip and release. |
+| 09:00–14:30 | Integrate promising strategies with the electrical and digital paths. Resolve or bound command and protection conflicts. Test the arm. Compare installed cost. |
+| 14:30–18:21:53 | Reserve time for independent replay, numerical convergence, failure review, the interactive report, recommendations and handover. |
+
+Move effort between experiments when results warrant it. Preserve the review window. Keep the new source in `revc/force`, the review in `docs/rev-c/force` and scratch files in `revc/out/force`. Report executed logic, physical models, analytical constraints, publicly measured performance and unverified extrapolations separately.
