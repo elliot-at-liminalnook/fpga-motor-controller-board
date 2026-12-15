@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C115 · engineering, December 15 UTC.** Try six conversion groups on the elbow. This frees 550 clocks in the [matched low-current tests](docs/rev-c/SAMPLE-TIME.md). Retain two-clock phase trim for evaluation on the heavy motor. Both settings leave uncontrolled braking near 39 A with a fast motor at low voltage.
+
 **D-C114 · engineering, December 15 UTC.** Use the validated capture routine before calculating speed. The [coupled simulation](docs/rev-c/ARM-CAPTURE.md) removes a false elbow stop. Retain the angle guard and review the 31-clock busy margin. A corrected speed estimate can keep wrong-direction current below the trip level.
 
 **D-C113 · engineering, December 15 UTC.** Check angle changes before applying the next update. The [arm reversals](docs/rev-c/ARM-TRIP.md) expose two near-rest misses and a 72.85 A peak with the original channel. A lower hardware setting cuts both valid 60 A tests short. Retain the independent current and load-support requirements.

@@ -63,7 +63,7 @@ COMMANDS=[
     'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint','revc.tactile','revc.transfer',
     'revc.formal_run ratio','revc.gearbox','revc.native friction','revc.hold_position','revc.containment',
     'revc.review --require-traces','revc.view_probe','revc.assessment','revc.cell_curves','revc.source_window','revc.influence','revc.cutoff_room','revc.voltage_veto --local','revc.load_path --local','revc.installed_support','revc.work_mix','revc.contact_heat --local','revc.repeat_heat','revc.winding_cycle','revc.cycle_mean','revc.buyer_interface --local','revc.buyer_motion','revc.coast_room','revc.brake_interface --local',
-    'revc.zero_codes --local','revc.sample_window','revc.turn_voltage --local','revc.pulse_carry','revc.robot_bill','revc.feed_stop','revc.trip_pair --local','revc.catch_path --local','revc.limb_budget','revc.balance_arm --local','revc.route_budget','revc.full_output','revc.count_drive','revc.arm_trial','revc.arm_trip','revc.arm_capture',
+    'revc.zero_codes --local','revc.sample_window','revc.turn_voltage --local','revc.pulse_carry','revc.robot_bill','revc.feed_stop','revc.trip_pair --local','revc.catch_path --local','revc.limb_budget','revc.balance_arm --local','revc.route_budget','revc.full_output','revc.count_drive','revc.arm_trial','revc.arm_trip','revc.arm_capture','revc.sample_time',
 ]
 
 

@@ -228,6 +228,8 @@ Keep the [arm reversal comparison](../docs/rev-c/ARM-TRIP.md) with the original 
 
 Use [arm capture](../docs/rev-c/ARM-CAPTURE.md) to replay the slow elbow defect, corrupted sensor records and a deadline veto. Check both peak current and signed tracking error. Preserve independent startup checks.
 
+Use [six groups](../docs/rev-c/SAMPLE-TIME.md) as a trial schedule. Keep all twelve low-voltage misses, sensor delay sensitivity and uncompensated shunt failures in view. Check supply, motion and current together before any speed claim.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

@@ -230,6 +230,8 @@ The [executed angle check](docs/rev-c/ARM-TRIP.md) rejected 12 of 14 reversals i
 
 Both emulated readers and current calculations [ran on the coupled arm](docs/rev-c/ARM-CAPTURE.md). The original peak error of 163 mm fell to 0.87 mm on a valid move. A 64-clock delay still stops the elbow. Existing errors shared across sensor paths remain open.
 
+[Timing and voltage trials](docs/rev-c/SAMPLE-TIME.md) gave the elbow 577 spare clocks. Forcing the heavy joint to 24 rad/s at 26.1 V produced 38.85 A against motion on a zero request. All twelve such cases missed on both timings.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
