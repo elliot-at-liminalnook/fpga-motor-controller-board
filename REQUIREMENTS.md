@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**FAB1 and SAF3 comparison.** [Price both control paths](docs/rev-c/ROBOT-BILL.md) when comparing load-bearing systems. Include their power, wiring, testing and cooling. Separate unquoted mechanics from electronic costs and flag study voltages above published device input ranges.
+
 **CTL1 precision comparison.** Test [ordered timer requests](docs/rev-c/PULSE-CARRY.md) under both stationary and rotating loads. Preserve pulse guards and clear every saved remainder on loss of permission. Report short-term variation alongside average error.
 
 **CTL1 and ELE1 comparison.** Evaluate the [voltage actually delivered](docs/rev-c/TURN-VOLTAGE.md) after pulse rounding and minimum duty constraints. Include stationary positions. Test angular convergence at timer transitions.

@@ -345,3 +345,5 @@ Run `python3 -B -m revc.sample_window` for [command repetition and multi-sample 
 Run `python3 -B -m revc.turn_voltage --local` for the [timer and rotating voltage comparison](../docs/rev-c/TURN-VOLTAGE.md). Include `fw/moteus.cc` as described in the [source notes](reference/mjbots/README.md).
 
 Run `python3 -B -m revc.pulse_carry` for [fractional timer sequences](../docs/rev-c/PULSE-CARRY.md). The isolated native C build enables undefined-behavior checks. `python3 -B -m unittest revc.test.test_pulse_carry` also checks unequal pulses by direct winding integration.
+
+Run `python3 -B -m revc.robot_bill` for the [revised drive system estimate](../docs/rev-c/ROBOT-BILL.md), input range conflicts and reference price checks.

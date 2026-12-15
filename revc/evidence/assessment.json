@@ -532,28 +532,32 @@
         "docs/rev-c/BUYER-INTERFACE.md": "a7caac068ad07232fae880ab64e3092d5f7d389791ffc3eb02d637a330784076",
         "docs/rev-c/CONTAINMENT.md": "c89eecbad875f09be495a66c4a8dc84a840bb2dff0eedde5a9eda62259ed6693",
         "docs/rev-c/ECONOMICS.md": "6968bc7e1a9c715dc1203486f80385787dba15e7ca44aae54b4e451676f8ad07",
+        "docs/rev-c/ROBOT-BILL.md": "9788410b379f54aa79d0a8a81d0015bab673c25dd519ec35e0ee7c3987bce044",
         "docs/rev-c/WIRING.md": "a525860ba444b6a1d3028daf83aad2eeb27df4a5ff175c8e5ffa00a08d16f4a1",
         "revc/evidence/buyer-interface.json": "b313b00744c5811142e7ba6ed6bd96b201c6483c73d01a5976bbb0ba2d655e49",
         "revc/evidence/containment.json": "f765c8e09039624cd68a9c327a2a18bf2dde644cc5426df106ac361dcdada308",
         "revc/evidence/economics.json": "f4b9f1353805358925bf7229803b402fb66997778d5991a6f6168c7e1df67bd9",
+        "revc/evidence/robot-bill.json": "b24b7332dcec8e5882f09defbef57d5ca190848a47ed8a81929bd5a4976bc918",
         "revc/evidence/wire.json": "0f6a7d02ee8a21a79fcd395fad4dc154cc82bf7dbf33add8abfb0bcb7195fd56"
       },
       "key": "FAB1",
       "kind": "G",
       "missing": "Quote the actual interfaces, assembly, cooling, harness, service and test process. Recheck volume, sourcing and development cost.",
-      "observation": "The regional estimate is $8,608 for one 24-axis robot. The reference purchase case is $10,285 before common sensors and brakes.",
+      "observation": "With two brake control paths and the nine-cell example, one 24-axis drive installation costs an estimated $9,913 regional or $11,584 purchased. Brake bodies and sensors cost extra.",
       "question": "Compare installed systems",
       "records": [
         "economics",
         "containment",
         "wire",
-        "buyer-interface"
+        "buyer-interface",
+        "robot-bill"
       ],
       "reports": [
         "ECONOMICS",
         "CONTAINMENT",
         "WIRING",
-        "BUYER-INTERFACE"
+        "BUYER-INTERFACE",
+        "ROBOT-BILL"
       ],
       "state": "Partial"
     },
@@ -933,5 +937,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "03df43d921dcfcf08ab240ec809f607ae69437e7027227c3da36a15bae6a3a4a"
+  "script": "ae312e8c59b03170f753c04d2feac9722499a43d91b4f76c097f16e8416428d8"
 }

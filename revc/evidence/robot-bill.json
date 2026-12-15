@@ -1,0 +1,52 @@
+{
+  "cell_URL": "https://www.18650batterystore.com/products/molicel-p45b",
+  "cell_USD": 7.99,
+  "cell_max_g": 70,
+  "estimate_excludes": [
+    "pack hardware",
+    "brake quotation, second transmission and mounting",
+    "structures and mechanical interface",
+    "additional active cooling",
+    "development, integration and proof of independence"
+  ],
+  "inputs": {
+    "revc/buyer_motion.py": "11a2779a9dcbee071f58f6131a46143c0931bcb346d4bfcb148013a9bcccf30f",
+    "revc/cell_curves.py": "7b068f7cec7e5e96151237009058cd4e300bf2004b27793b10d9f85a71990401",
+    "revc/economics.py": "88c91e93333ef21899c2226e5173cf1ab1cec41258198765a90bc7edaf4f32cf",
+    "revc/evidence/cell-curves.json": "76c4fa50fd1fadb57ca8db3b3688ed85bb762fa32780c701557c7756fe8ec723",
+    "revc/evidence/cutoff-inventory.csv": "e788caec57d676f2311fd5389d47220b985a053d4f56f2135c4fb6f432b8f14f",
+    "revc/evidence/economics.json": "f4b9f1353805358925bf7229803b402fb66997778d5991a6f6168c7e1df67bd9",
+    "revc/evidence/installed-support-motion.csv": "f4b2ed97d2a1d6a8cf6db2c2f6d8e6b70d44a8038e9c6f1050f6ce062a9ba95d",
+    "revc/harness.py": "dcd07ab4d02a8bceebea7480a04859a0bacedb66fab782799d347dea9d5e2ff8",
+    "revc/installed_power.py": "7d11d5bd3cdc20acb0fb32134bb36171143d76e9543b698a2f04dc13efa6b8ef",
+    "revc/installed_support.py": "7a030c76392c7976d2412a45a36bc71f4731447ac6294af2900527e7c2594038",
+    "revc/population.py": "1a764ca98ad16d466f387e410831b468942c3a4c0a10df907541a86b6f39d432",
+    "revc/rail_choice.py": "4d32bffaf9c3ee99ea4ddf9161ffdf6ba5496f943d7e8ee0b648e7dd58388b36",
+    "revc/reference/assembly-counts.csv": "0598ec47fc1aa53cf71368ef4bfba20832bc70afa52a76630c9bf2ee5a1ce3ab",
+    "revc/reference/brakes.csv": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef",
+    "revc/reference/catalog.csv": "6efb9bfe8b072ad8e7024fc7d36c2f1cac253e842839ae27d6788f7d64abce05",
+    "revc/reference/cost-blocks.csv": "ebac9e80b8d5a09d3c9239881348e0e17e57d05cca4444b2c87a525104e0d181",
+    "revc/reference/install-budgets.csv": "2cad89f7c2f37f377173bdc278df0bb654ca01b38d61bcc4c75cef01af49c5ee",
+    "revc/robot_bill.py": "da62b7a01c688f1848a95bf8bdeb07ecd2716424c04c9a3a08fd7243ce281e55",
+    "revc/workshop.py": "22cfe7bcc5bd2266d48a0d9b684252e67c6dd4506cca3a85f60687dcb47582ef"
+  },
+  "models": {
+    "c1": "https://mjbots.com/products/moteus-c1",
+    "n1": "https://mjbots.com/products/moteus-n1",
+    "x1": "https://mjbots.com/products/moteus-x1"
+  },
+  "price_status": "USD example listed out of stock, December 15 2026. No pack quote.",
+  "purchased_max_V": {
+    "c1": 51.0,
+    "n1": 54.0,
+    "x1": 54.0
+  },
+  "secondary_ctrl_each_W": 1.5,
+  "tables": {
+    "cases": "bf275d046d0ab072e60a8725129d5982e6bfb1dde1438eacf2e4495a5e1e2ab9",
+    "development": "c04031813bf44311ee42107439c2106ea0cee2ec158878e5e44b7f771b881adc",
+    "legacy": "a9770b7231dd995a28589e0408fc454b198892624ba0c3087ed2a8c4f542352c",
+    "power": "f442d4c5a916b38e55bf1619d6af5987f8a1bc21bac3f36aa9ad78639446b3b3",
+    "sensitivity": "c8a20ce22d80f9db04dbe0fc003e9131bd000b371d8d88c5f23a64a05b36db38"
+  }
+}

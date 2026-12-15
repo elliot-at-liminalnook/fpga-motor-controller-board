@@ -206,6 +206,8 @@ The [pulse voltage trial](docs/rev-c/TURN-VOLTAGE.md) integrated timer transitio
 
 The [native pulse generator](docs/rev-c/PULSE-CARRY.md) improved both current ranges without raising clock speed. The mean still conceals up to 112 mA of error in one 50 µs interval on the simpler version. Hardware timing remains open.
 
+The [installed comparison](docs/rev-c/ROBOT-BILL.md) now includes a second coil circuit on every loaded axis, a central processor variant, the latest supply and capacitance choices and explicit pricing omissions. These changes push the ten-cell 8 to 1 regional demand above its 142.5 A allocation.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

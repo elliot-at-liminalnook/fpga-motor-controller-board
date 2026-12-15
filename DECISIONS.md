@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C103 · engineering, December 15 UTC.** Compare a regional processor with motor-mounted processors and purchased drives on the [same installed basis](docs/rev-c/ROBOT-BILL.md). The first two cost $9,913 and $9,960 for the example drive system. The purchased option costs $11,584 with adapters. The mechanical brakes add 17.36 kg and lack a firm price. Require independent support evidence before taking cost credit.
+
 **D-C102 · engineering, December 15 UTC.** Prefer [one saved remainder per phase](docs/rev-c/PULSE-CARRY.md) for the next processor trial. Native C restored all 42 missed means on 90 examples in a linear model. Varying the middle of three pulses cut the worst 1 ms error from 17.01 to 6.36 mA. That alternative needs new transfer and independent monitoring evidence.
 
 **D-C101 · engineering, December 15 UTC.** Keep the [rotation correction](docs/rev-c/TURN-VOLTAGE.md) for an integrated trial. In ideal moving heavy examples it removed 58 mean misses out of 108 with integer timer counts. At rest the same calculation leaves a 50 mA request at zero with the custom rounding rule. Keep independent limits and stop priority.

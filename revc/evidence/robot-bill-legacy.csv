@@ -1,0 +1,9 @@
+name,axes,series,gear,scene,allowance,extra_W,comparison_V,published_V,outside_input_range,run_W,wire_g,booked_A
+region,24,9,8,earlier,0,0.0,50.0,,,3074.4584,1792.0,158.5
+region,24,9,12,earlier,0,0.0,50.0,,,2807.6771,1391.8,139.25
+region,24,10,8,earlier,0,0.0,55.0,,,3075.8883,1658.8,142.25
+region,24,10,12,earlier,0,0.0,55.0,,,2804.5525,1342.4,124.75
+buy,24,9,8,earlier,0,0.0,50.0,51.0,0,3084.3673,1501.4,156.25
+buy,24,9,12,earlier,0,0.0,50.0,51.0,0,2802.4152,1297.2,137.0
+buy,24,10,8,earlier,0,0.0,55.0,51.0,1,3096.918,1324.0,142.25
+buy,24,10,12,earlier,0,0.0,55.0,51.0,1,2807.7281,1157.8,124.5

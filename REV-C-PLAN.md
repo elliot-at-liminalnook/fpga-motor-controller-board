@@ -46,6 +46,12 @@ The [installed cost](docs/rev-c/ECONOMICS.md), [supply choice](docs/rev-c/RAIL-C
 
 The serial replay of commit `a8ad32a` started at 10:13:37 UTC. The local log is `revc/out/study-a8ad32a.log`. Check every result, including expected findings that disqualify a design. Finish the interactive trace review, coverage and decision record while the checks run. Account for changes since that commit in the final check. Stop the study at 17:27 UTC.
 
+## December 15 at 13:01 UTC
+
+The [installed comparison](docs/rev-c/ROBOT-BILL.md) puts nearby and motor-mounted processors within $47 on the 24-axis example. The [new timer implementation](docs/rev-c/PULSE-CARRY.md) recovers small commanded means in an ideal model. The [source audit](docs/rev-c/BUYER-INTERFACE.md), [calibration example](docs/rev-c/ZERO-CODES.md) and [brake timing](docs/rev-c/BRAKE-INTERFACE.md) leave important protection and behavior questions.
+
+Use the remaining comparison time to resolve which assumptions separate the finalists. Include the added mass of the support hardware, command transport, the choice between nine and ten series groups at the same gear ratio, thermal paths and a decision that could reverse with new evidence. Preserve the full serial run. Replay every additional command and current test after it finishes. Keep the interactive evidence labeled by its actual configuration. Stop at 17:27 UTC.
+
 ## Keep the checkpoint intact
 
 Use the [B handover](board/rev-b/HANDOVER.md), [requirements](REQUIREMENTS.md) and [decisions](DECISIONS.md) as evidence. Keep the B package, results, failed cases, source hashes and attribution together. Keep A frozen. Run heavy jobs serially. Retain all physical and release holds. No purchases, fabrication, external distribution, hardware programming or powered work.
