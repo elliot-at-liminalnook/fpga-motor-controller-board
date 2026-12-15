@@ -180,6 +180,8 @@ One [two-path example](docs/rev-c/LOAD-PATH.md) covers the parked heavy load but
 
 The [installed support calculation](docs/rev-c/INSTALLED-SUPPORT.md) adds 151 W in ordinary motion for the 16 second supports. It reproduces the 24 prior supply cases. Mechanical load growth and release driver limits remain open.
 
+The [motion and standing examples](docs/rev-c/WORK-MIX.md) couple the current at the robot to the loaded cell voltage. Of 288 cases, 12 lack reserve even at the first chart point. The time estimates cannot establish runtime or pulse capability.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

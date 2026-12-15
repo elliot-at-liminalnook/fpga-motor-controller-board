@@ -1,0 +1,38 @@
+{
+  "duties": {
+    "assist": {
+      "brake": 0.2,
+      "exchange": 0.05,
+      "help": 0.02,
+      "hold": 0.1,
+      "idle": 0.05,
+      "run": 0.58
+    },
+    "move": {
+      "brake": 0.2,
+      "exchange": 0.05,
+      "hold": 0.1,
+      "idle": 0.05,
+      "run": 0.6
+    },
+    "stand": {
+      "brake": 0.05,
+      "hold": 0.55,
+      "idle": 0.2,
+      "run": 0.2
+    }
+  },
+  "inputs": {
+    "evidence/cell-curves.csv": "e889c79094596d83a3dfb274bde6ed4e6d213be2eff32e79be41f3d5194780a1",
+    "evidence/cell-curves.json": "76c4fa50fd1fadb57ca8db3b3688ed85bb762fa32780c701557c7756fe8ec723",
+    "evidence/installed-support.json": "308187d325729ea24f1caa16675fbd98723f48d57d6a630e93e0ecbcf1d69a8a",
+    "installed_support.py": "7a030c76392c7976d2412a45a36bc71f4731447ac6294af2900527e7c2594038",
+    "source_window.py": "16e0f5e90ef18629e34ed9f90ecfdcfca56e759955e6e46ec1071dea8a27f132",
+    "work_mix.py": "8843c779375c61201067b3b3df0fe0b8270821f1259a684ea9d10d04c498edca"
+  },
+  "tables": {
+    "bounds": "7763d82ef5afde2e1acd1ce2524d0049d67217f0328b1efef6f1d0dc83a6fbe9",
+    "mesh": "f8bbc14a9cbf688556e484ac94327921cc23b40b560ae21b70f8458e4317af56",
+    "points": "36bb8ecf594d4d8e57f8ac845d64ac496d80221e124681daf85becadb333be01"
+  }
+}

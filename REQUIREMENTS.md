@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Battery duty comparison · proposal.** Keep the promises of joint effort, available charge, actual power drawn and physical operating time distinct. The [time fractions](docs/rev-c/WORK-MIX.md) are engineering examples until a task record replaces them.
+
 **Second support paths · engineering comparison.** Account for all brake coils, voltage at the drivers and current during load transfer. Keep the [one- and two-path examples](docs/rev-c/INSTALLED-SUPPORT.md) separate. The number of indispensable joints remains a robot input.
 
 **C loaded-joint comparison.** For [two holding paths](docs/rev-c/LOAD-PATH.md), test each break, the actual share of load at rest and energy released by the failed path. Separate moving stops, remaining static capacity, post-fault displacement and the cost per indispensable joint.

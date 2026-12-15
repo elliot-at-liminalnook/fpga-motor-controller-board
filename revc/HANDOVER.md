@@ -178,6 +178,8 @@ Keep [both loaded paths](../docs/rev-c/LOAD-PATH.md) separate from the single ha
 
 Use the [support variants](../docs/rev-c/INSTALLED-SUPPORT.md) before treating a supply reservation as sufficient. The 133.25 A example assumes motor brakes only. The stronger pair on heavy and arm jobs uses 139.25 A.
 
+Use [the workload comparison](../docs/rev-c/WORK-MIX.md) for relative duty sensitivity. A 200 ms request every ten seconds is a test input. Require separate temperature and protection evidence.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

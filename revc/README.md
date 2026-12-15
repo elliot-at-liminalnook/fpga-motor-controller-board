@@ -311,3 +311,5 @@ Run `python3 -B -m revc.voltage_veto --local` to compare [independent voltage de
 Run `python3 -B -m revc.load_path --local` after the [brake study](../docs/rev-c/SUPPORT.md) for the [two-path model](../docs/rev-c/LOAD-PATH.md). It needs the three Mayr documents plus `kpm.pdf`, `kpmops.pdf` and `ringsIR.pdf` from the [source log](../docs/rev-c/datasheet-log.md#a-holding-brake-can-be-unsuitable-for-independent-protection) under `docs/datasheets/revc`. Without `--local` the sheet check is skipped.
 
 Run `python3 -B -m revc.installed_support` after the supply and load-path studies for the [brake power comparison](../docs/rev-c/INSTALLED-SUPPORT.md).
+
+Run `python3 -B -m revc.work_mix` to compare the [state-dependent current draws](../docs/rev-c/WORK-MIX.md) against the cell and brake data.

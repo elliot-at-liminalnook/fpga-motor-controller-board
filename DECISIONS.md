@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C90 · engineering, December 15 UTC.** Keep nine cells with 12 to 1 and ten with 8 to 1 as competing cases. The [moving example](docs/rev-c/WORK-MIX.md) gave them essentially the same useful time. Ten with 12 to 1 retained the most charge for movement and needs a higher-voltage protection comparison.
+
 **D-C89 · engineering, December 15 UTC.** Carry brake power into the [supply selection](docs/rev-c/INSTALLED-SUPPORT.md). A second path at 16 joints leaves 3.25 A unallocated for the nine-cell, 12 to 1 example at two urgent requests. Grouping releases saves current and still needs adequate voltage.
 
 **D-C88 · engineering, December 15 UTC.** Compare separate support paths on loaded joints before accepting a motor-only brake. [Two loaded brakes](docs/rev-c/LOAD-PATH.md) can survive loss of either in a static model. Their capacity depends on preload, stiffness and release of elastic energy. Exclude devices that the manufacturer restricts from the intended service. Nothing here qualifies a physical support.
