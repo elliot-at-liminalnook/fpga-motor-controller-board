@@ -154,6 +154,8 @@ Use the [explicit branch example](../docs/rev-c/DISTRIBUTION.md) for cost and wi
 
 The [installed economics](../docs/rev-c/ECONOMICS.md) cover 288 cases. Preserve separate estimates for the missing commercial interface and extra custom development. Verify availability, overhead, common support and manufacturing yield before relying on the price ranking.
 
+Recheck the [nine-cell option](../docs/rev-c/RAIL-CHOICE.md) at the joint. Use 26.1–37.8 V at the source, 12 to 1 heavy gearing and the 20/40 A job. Keep the 30/60 A drive trial separate. The 50 V local budget is beyond the 46 V switching study.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

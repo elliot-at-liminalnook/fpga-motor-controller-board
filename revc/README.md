@@ -287,3 +287,5 @@ Run `python3 -B -m revc.installed_power` to reproduce the [installed power and w
 Run `python3 -B -m revc.distribution` for [switch count, wire sizing and brake release](../docs/rev-c/DISTRIBUTION.md). Run `python3 -B -m unittest revc.test.test_distribution` for checks on parallel conductance, installed quantities and open versus release load.
 
 Run `python3 -B -m revc.economics` after `revc.distribution`. The [cost model](../docs/rev-c/ECONOMICS.md) uses recorded price tiers, estimated circuit blocks, assembly charges and installation services. The [inputs and digests](evidence/economics.json) cover 288 installation cases and nine cost tables.
+
+Run `python3 -B -m revc.rail_choice` after economics. The [voltage windows](../docs/rev-c/RAIL-CHOICE.md) add nine cells and charge or discharge restrictions, 196 disconnect cases and 32 matched thermal comparisons. These are simulation proposals.

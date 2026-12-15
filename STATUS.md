@@ -156,6 +156,8 @@ The [distribution comparison](docs/rev-c/DISTRIBUTION.md) raises the 24-axis reg
 
 The [installed comparison](docs/rev-c/ECONOMICS.md) estimates $8,608 for a first 24-motor regional control system versus $10,285 bought with reference adapters. A lower adapter cost, volume, actual requirements or additional development changes the decision. No estimate is a hardware quote.
 
+A [nine-cell, 12 to 1 comparison](docs/rev-c/RAIL-CHOICE.md) reserves 133.25 A of a trial 142.5 A and completes the lower-current x1 pulse. The higher speed increases generated voltage during a disconnect. The thermal result is conditional on the motor, gear, ambient and fan.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

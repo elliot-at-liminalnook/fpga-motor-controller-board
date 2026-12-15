@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C supply comparison.** Test the [same urgent movements and brake pull](docs/rev-c/RAIL-CHOICE.md) through the permitted source range. Separate terminal voltage during a loaded interval, fault trip, local terminal budget and individual switch stress. Preserve the higher-current controller case when changing gearing.
+
 **C cost comparison.** Compare the [same installed functions](docs/rev-c/ECONOMICS.md) on bought and custom drives. Include gateway, independent monitoring, storage, wiring, cooling, commissioning, volume, spares and development differences. Price an absent function separately and withhold performance credit until verified.
 
 **C derived comparison.** Preserve [separate branch and brake-release power budgets](docs/rev-c/DISTRIBUTION.md). Model both directions of isolation, switching losses during interruption and the load transfer before granting physical protection credit. Keep measured fuse and short-circuit verification open.

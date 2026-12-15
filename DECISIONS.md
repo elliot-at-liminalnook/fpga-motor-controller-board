@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C78 · engineering, December 15 UTC.** Add [nine series cells and a 12 to 1 heavy drive](docs/rev-c/RAIL-CHOICE.md) to the test shortlist. They reserve both boosts at low supply and leave 1.82 V above 24 V during simulated brake release. The motion, gear, real source, disconnection and switch stress gates remain open. Keep the earlier eight-cell, 8 to 1 reference.
+
 **D-C77 · engineering, December 15 UTC.** Use a four-motor regional processor group as the [cost reference](docs/rev-c/ECONOMICS.md). Its estimated $57 saving over mounting a processor at each motor is too small to decide the topology. The break-even external adapter for purchased drives costs $84.53 per axis on the first 24-motor robot. A purchased option remains important for small runs. Validate the added functions independently.
 
 **D-C76 · engineering, December 15 UTC.** Price the [5 mΩ heavy path hypothesis](docs/rev-c/DISTRIBUTION.md) alongside the earlier 2 mΩ allowance. Carry the cost of branch meters, isolation and the 24 V brake release converter. The simulation does not qualify either function.
