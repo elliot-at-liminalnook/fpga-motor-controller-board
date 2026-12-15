@@ -182,6 +182,8 @@ The [installed support calculation](docs/rev-c/INSTALLED-SUPPORT.md) adds 151 W 
 
 The [motion and standing examples](docs/rev-c/WORK-MIX.md) couple the current at the robot to the loaded cell voltage. Of 288 cases, 12 lack reserve even at the first chart point. The time estimates cannot establish runtime or pulse capability.
 
+The [shared cooling estimate](docs/rev-c/CONTACT-HEAT.md) needs at most 7.41 K/W through the board to the example plate on a 60 A, 200 ms request every ten seconds. Repetition every half second cuts this to 4.76 K/W. No cooling design is qualified.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

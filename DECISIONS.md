@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C91 · engineering, December 15 UTC.** Retain a board heat path at the proposed 30 to 60 A stationary test. The [insulated top alone](docs/rev-c/CONTACT-HEAT.md) would need a plate below 45 °C in the 200 ms example. Require a verified electrical barrier at the source-connected top.
+
 **D-C90 · engineering, December 15 UTC.** Keep nine cells with 12 to 1 and ten with 8 to 1 as competing cases. The [moving example](docs/rev-c/WORK-MIX.md) gave them essentially the same useful time. Ten with 12 to 1 retained the most charge for movement and needs a higher-voltage protection comparison.
 
 **D-C89 · engineering, December 15 UTC.** Carry brake power into the [supply selection](docs/rev-c/INSTALLED-SUPPORT.md). A second path at 16 joints leaves 3.25 A unallocated for the nine-cell, 12 to 1 example at two urgent requests. Grouping releases saves current and still needs adequate voltage.
