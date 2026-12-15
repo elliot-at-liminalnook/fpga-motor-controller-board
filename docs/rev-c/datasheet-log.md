@@ -360,3 +360,12 @@ The [load path comparison](LOAD-PATH.md) retains the Mayr data and rejects two a
 | [Henkel, BERGQUIST SIL PAD TSP 3500](https://datasheets.tdx.henkel.com/BERGQUIST-SIL-PAD-TSP-3500-en_GL.pdf), November 2018 | p. 1. Use the area-normalized fixture impedance for 0.254 mm at 10–200 psi. Exclude the separate TO-220 package table. Use the [NIST pressure table](https://www.nist.gov/pml/owm/metric-si/unit-conversion/pressure-and-gas-flow-unit-conversions) for 1 psi = 6,894.757 Pa. The sheet's “psi x 145” line has the conversion direction reversed. | `tsp3500.pdf` `dcdc2b2277186165cc1f2197f0342aef5a4b5720c6db0e8e26c35bc5c0343d38` |
 
 The [script](../../revc/contact_heat.py) confirms all 12 thermal network coefficients from the PDF text. It checks each hand reading against blue pixels at 125 dots per inch. Horizontal ticks span six decades, from one microsecond to one second. In the board plot the x coordinates run from 129 to 904. A rise of 1 K corresponds to 303 pixels above y = 725. For the top plot the values are 125–903 and 1,912 pixels per kelvin above y = 727. Use the median within five pixels of the expected time, allowing 0.005 K rounding and three pixels of marker uncertainty. The check uses the manufacturer's own simulation. No hardware measurements were made here. The example interface pressures are test conditions, with permissible force on a real assembly still unknown.
+
+## The published x1 and c1 use different gate drivers
+
+The [interface comparison](BUYER-INTERFACE.md) checks both original PDF hashes before accepting the board audit. Texas Instruments specifies the pin order, truth table and small-step settling time. These are distinct from the timing margins set by the controller software.
+
+| Document | Sections used | Local file and SHA-256 |
+|---|---|---|
+| [TI DRV8353, SLVSDY6A, June 2019](https://www.ti.com/lit/ds/symlink/drv8353.pdf) | pp. 6–7 pins, 14 settling, 16 threshold, 30 table 2, 51–52 sense protection | `drv8353.pdf` `8bb3a1d29ec9ea079d0ef452a2a0c614511f37575756b11a03646d8a82ed758c` |
+| [TI DRV8323, SLVSDJ3D, March 2022](https://www.ti.com/lit/ds/symlink/drv8323.pdf) | p. 9 pins, 16 settling, 18 threshold, 32 table 8-3, 49–50 sense protection | `drv8323.pdf` `1f0e4231093b6bc299f814b345c3aa51d705a9518b296b138b90d2649735f484` |

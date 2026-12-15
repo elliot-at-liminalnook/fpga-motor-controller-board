@@ -24,3 +24,12 @@ The [derived heat data](heat.json) preserve three numerical networks, with conve
 | mj-moteus_hw.h | [Family codes](https://github.com/mjbots/moteus/blob/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/fw/moteus_hw.h#L26-L30) |
 | mj-bldc_servo_structs.h | [Configuration](https://github.com/mjbots/moteus/blob/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/fw/bldc_servo_structs.h#L539-L560) |
 | mj-bldc_servo_control.h | [Temperature-dependent current limit](https://github.com/mjbots/moteus/blob/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/fw/bldc_servo_control.h#L1000-L1032) |
+
+## Check the x1 and c1 board contacts and default family settings
+
+The [interface check](../../buyer_interface.py) requires the original tree, three existing text files named `mj-moteus_hw.h`, `mj-bldc_servo_structs.h` and `mj-bldc_servo_control.h`, plus the following [pinned upstream files](https://github.com/mjbots/moteus/tree/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5). Under `revc/out/public/pinned/` keep the upstream directories intact.
+
+- `hw/x1/r1/moteus_x1.kicad_pcb`, `hw/c1/r1.2/moteus_c1.kicad_pcb` and `hw/n1/DESIGN.md`
+- `fw/bldc_servo.cc`, `fw/moteus_hw.cc`, `fw/drv8323.cc`, `fw/drv8323.h` and `fw/math.h`
+
+The [local audit](../../evidence/buyer-interface.json) stores derived facts, SHA-256 hashes and the commit. The program compares each length and Git blob identifier against the pinned tree, including equality of the two revision paths with their current board paths. Keep the [TI sheets](../../../docs/rev-c/datasheet-log.md) separately. No vendor board, executable, modified firmware or PDF is distributed here.

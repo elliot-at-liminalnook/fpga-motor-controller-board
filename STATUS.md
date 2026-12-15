@@ -190,6 +190,8 @@ The [rotating winding study](docs/rev-c/WINDING-CYCLE.md) includes 288 installed
 
 The [cycle integral](docs/rev-c/CYCLE-MEAN.md) matches independent winding integration for the ideal machine. The combined input-error case misses 20 of 32 small commands at 15 kHz and none at 60 kHz. An uncorrected 24 ns delay causes ten misses at each rate.
 
+The [published board audit](docs/rev-c/BUYER-INTERFACE.md) found no exposed independent control of the x1 or c1 gate driver. The n1 board remains unverified. Use the actual gain-dependent voltage limit for the commercial comparison.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

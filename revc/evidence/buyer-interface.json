@@ -1,0 +1,449 @@
+{
+  "analysis": "Read-only design data and reset defaults. No vendor code executed.",
+  "boards": {
+    "c1": {
+      "direct_external_driver_control": false,
+      "driver": "DRV8323SRTAR",
+      "pcb": "hw/c1/r1.2/moteus_c1.kicad_pcb",
+      "phases": {
+        "A": {
+          "adc": 3,
+          "code": "CSSH0805FT2L00",
+          "command": "PA0",
+          "filter_ns": 22,
+          "observation": "PB1",
+          "shunt": "R6",
+          "terminal": "X1"
+        },
+        "B": {
+          "adc": 2,
+          "code": "CSSH0805FT2L00",
+          "command": "PA1",
+          "filter_ns": 22,
+          "observation": "PA6",
+          "shunt": "R9",
+          "terminal": "X2"
+        },
+        "C": {
+          "adc": 1,
+          "code": "CSSH0805FT2L00",
+          "command": "PA2",
+          "filter_ns": 22,
+          "observation": "PA3",
+          "shunt": "R12",
+          "terminal": "X3"
+        }
+      },
+      "processor": "U3",
+      "stop_and_fault": {
+        "DRV8323_FAULT": [
+          [
+            "R3",
+            "2",
+            ""
+          ],
+          [
+            "U3",
+            "26",
+            "PB13"
+          ],
+          [
+            "U4",
+            "25",
+            "FAULT_N"
+          ]
+        ],
+        "MOTOR_ENABLE": [
+          [
+            "U3",
+            "3",
+            "PC14-OSC32_IN"
+          ],
+          [
+            "U4",
+            "30",
+            "ENABLE"
+          ]
+        ],
+        "MOTOR_HIZ": [
+          [
+            "U3",
+            "4",
+            "PC15-OSC32_OUT"
+          ],
+          [
+            "U4",
+            "35",
+            "INLA"
+          ],
+          [
+            "U4",
+            "37",
+            "INLB"
+          ],
+          [
+            "U4",
+            "39",
+            "INLC"
+          ]
+        ]
+      }
+    },
+    "x1": {
+      "direct_external_driver_control": false,
+      "driver": "DRV8353SRTAR",
+      "pcb": "hw/x1/r1/moteus_x1.kicad_pcb",
+      "phases": {
+        "A": {
+          "adc": 3,
+          "code": "WSLF2512L5000FEA",
+          "command": "PA0",
+          "filter_ns": 22,
+          "observation": "PB1",
+          "shunt": "R14",
+          "terminal": "X1"
+        },
+        "B": {
+          "adc": 2,
+          "code": "WSLF2512L5000FEA",
+          "command": "PA1",
+          "filter_ns": 22,
+          "observation": "PA6",
+          "shunt": "R15",
+          "terminal": "X2"
+        },
+        "C": {
+          "adc": 1,
+          "code": "WSLF2512L5000FEA",
+          "command": "PA2",
+          "filter_ns": 22,
+          "observation": "PA3",
+          "shunt": "R16",
+          "terminal": "X3"
+        }
+      },
+      "processor": "U4",
+      "stop_and_fault": {
+        "DRV8323_FAULT": [
+          [
+            "R13",
+            "2",
+            ""
+          ],
+          [
+            "U4",
+            "26",
+            "PB13"
+          ],
+          [
+            "U5",
+            "26",
+            "FAULT_N"
+          ]
+        ],
+        "MOTOR_ENABLE": [
+          [
+            "U4",
+            "3",
+            "PC14-OSC32_IN"
+          ],
+          [
+            "U5",
+            "31",
+            "ENABLE"
+          ]
+        ],
+        "MOTOR_HIZ": [
+          [
+            "U4",
+            "4",
+            "PC15-OSC32_OUT"
+          ],
+          [
+            "U5",
+            "33",
+            "INLA"
+          ],
+          [
+            "U5",
+            "35",
+            "INLB"
+          ],
+          [
+            "U5",
+            "37",
+            "INLC"
+          ]
+        ]
+      }
+    }
+  },
+  "commit": "dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5",
+  "datasheets": {
+    "drv8323": "1f0e4231093b6bc299f814b345c3aa51d705a9518b296b138b90d2649735f484",
+    "drv8353": "8bb3a1d29ec9ea079d0ef452a2a0c614511f37575756b11a03646d8a82ed758c"
+  },
+  "defaults": [
+    {
+      "configured_A": 100,
+      "example_sense_mV_72A": 36.0,
+      "fraction": 0.88,
+      "gain": 20,
+      "interrupt_Hz": 20000,
+      "mA_per_code": 80.56640625,
+      "max_A": 100,
+      "min_duty": 0.060000000000000005,
+      "model": "n1",
+      "phase_V_per_bus_V": 0.5080680000000001,
+      "rate_Hz": 20000,
+      "sense_ceiling_A": 132.99999999999997,
+      "settle_us": 1.5,
+      "shunt_mohm": 0.5
+    },
+    {
+      "configured_A": 20,
+      "example_sense_mV_72A": 144.0,
+      "fraction": 0.8200000000000001,
+      "gain": 20,
+      "interrupt_Hz": 30000,
+      "mA_per_code": 20.1416015625,
+      "max_A": 20,
+      "min_duty": 0.09,
+      "model": "c1",
+      "phase_V_per_bus_V": 0.47342700000000004,
+      "rate_Hz": 30000,
+      "sense_ceiling_A": 33.24999999999999,
+      "settle_us": 1.5,
+      "shunt_mohm": 2.0
+    },
+    {
+      "configured_A": 120,
+      "example_sense_mV_72A": 36.0,
+      "fraction": 0.91,
+      "gain": 20,
+      "interrupt_Hz": 15000,
+      "mA_per_code": 80.56640625,
+      "max_A": 120,
+      "min_duty": 0.045,
+      "model": "x1",
+      "phase_V_per_bus_V": 0.5253885,
+      "rate_Hz": 15000,
+      "sense_ceiling_A": 132.99999999999997,
+      "settle_us": 1.5,
+      "shunt_mohm": 0.5
+    }
+  ],
+  "gain_examples": [
+    {
+      "configured_A": 100,
+      "example_sense_mV_72A": 36.0,
+      "fraction": 0.94,
+      "gain": 5,
+      "interrupt_Hz": 20000,
+      "mA_per_code": 322.265625,
+      "max_A": 100,
+      "min_duty": 0.030000000000000002,
+      "model": "n1",
+      "phase_V_per_bus_V": 0.542709,
+      "rate_Hz": 20000,
+      "sense_ceiling_A": 531.9999999999999,
+      "settle_us": 0.75,
+      "shunt_mohm": 0.5
+    },
+    {
+      "configured_A": 100,
+      "example_sense_mV_72A": 36.0,
+      "fraction": 0.92,
+      "gain": 10,
+      "interrupt_Hz": 20000,
+      "mA_per_code": 161.1328125,
+      "max_A": 100,
+      "min_duty": 0.04,
+      "model": "n1",
+      "phase_V_per_bus_V": 0.531162,
+      "rate_Hz": 20000,
+      "sense_ceiling_A": 265.99999999999994,
+      "settle_us": 1.0,
+      "shunt_mohm": 0.5
+    },
+    {
+      "configured_A": 100,
+      "example_sense_mV_72A": 36.0,
+      "fraction": 0.88,
+      "gain": 20,
+      "interrupt_Hz": 20000,
+      "mA_per_code": 80.56640625,
+      "max_A": 100,
+      "min_duty": 0.060000000000000005,
+      "model": "n1",
+      "phase_V_per_bus_V": 0.5080680000000001,
+      "rate_Hz": 20000,
+      "sense_ceiling_A": 132.99999999999997,
+      "settle_us": 1.5,
+      "shunt_mohm": 0.5
+    },
+    {
+      "configured_A": 100,
+      "example_sense_mV_72A": 36.0,
+      "fraction": 0.8,
+      "gain": 40,
+      "interrupt_Hz": 20000,
+      "mA_per_code": 40.283203125,
+      "max_A": 66.49999999999999,
+      "min_duty": 0.09999999999999999,
+      "model": "n1",
+      "phase_V_per_bus_V": 0.46188000000000007,
+      "rate_Hz": 20000,
+      "sense_ceiling_A": 66.49999999999999,
+      "settle_us": 2.5,
+      "shunt_mohm": 0.5
+    },
+    {
+      "configured_A": 20,
+      "example_sense_mV_72A": 144.0,
+      "fraction": 0.91,
+      "gain": 5,
+      "interrupt_Hz": 30000,
+      "mA_per_code": 80.56640625,
+      "max_A": 20,
+      "min_duty": 0.045,
+      "model": "c1",
+      "phase_V_per_bus_V": 0.5253885,
+      "rate_Hz": 30000,
+      "sense_ceiling_A": 132.99999999999997,
+      "settle_us": 0.75,
+      "shunt_mohm": 2.0
+    },
+    {
+      "configured_A": 20,
+      "example_sense_mV_72A": 144.0,
+      "fraction": 0.88,
+      "gain": 10,
+      "interrupt_Hz": 30000,
+      "mA_per_code": 40.283203125,
+      "max_A": 20,
+      "min_duty": 0.06,
+      "model": "c1",
+      "phase_V_per_bus_V": 0.5080680000000001,
+      "rate_Hz": 30000,
+      "sense_ceiling_A": 66.49999999999999,
+      "settle_us": 1.0,
+      "shunt_mohm": 2.0
+    },
+    {
+      "configured_A": 20,
+      "example_sense_mV_72A": 144.0,
+      "fraction": 0.8200000000000001,
+      "gain": 20,
+      "interrupt_Hz": 30000,
+      "mA_per_code": 20.1416015625,
+      "max_A": 20,
+      "min_duty": 0.09,
+      "model": "c1",
+      "phase_V_per_bus_V": 0.47342700000000004,
+      "rate_Hz": 30000,
+      "sense_ceiling_A": 33.24999999999999,
+      "settle_us": 1.5,
+      "shunt_mohm": 2.0
+    },
+    {
+      "configured_A": 20,
+      "example_sense_mV_72A": 144.0,
+      "fraction": 0.7,
+      "gain": 40,
+      "interrupt_Hz": 30000,
+      "mA_per_code": 10.07080078125,
+      "max_A": 16.624999999999996,
+      "min_duty": 0.15,
+      "model": "c1",
+      "phase_V_per_bus_V": 0.404145,
+      "rate_Hz": 30000,
+      "sense_ceiling_A": 16.624999999999996,
+      "settle_us": 2.5,
+      "shunt_mohm": 2.0
+    },
+    {
+      "configured_A": 120,
+      "example_sense_mV_72A": 36.0,
+      "fraction": 0.955,
+      "gain": 5,
+      "interrupt_Hz": 15000,
+      "mA_per_code": 322.265625,
+      "max_A": 120,
+      "min_duty": 0.0225,
+      "model": "x1",
+      "phase_V_per_bus_V": 0.55136925,
+      "rate_Hz": 15000,
+      "sense_ceiling_A": 531.9999999999999,
+      "settle_us": 0.75,
+      "shunt_mohm": 0.5
+    },
+    {
+      "configured_A": 120,
+      "example_sense_mV_72A": 36.0,
+      "fraction": 0.94,
+      "gain": 10,
+      "interrupt_Hz": 15000,
+      "mA_per_code": 161.1328125,
+      "max_A": 120,
+      "min_duty": 0.03,
+      "model": "x1",
+      "phase_V_per_bus_V": 0.542709,
+      "rate_Hz": 15000,
+      "sense_ceiling_A": 265.99999999999994,
+      "settle_us": 1.0,
+      "shunt_mohm": 0.5
+    },
+    {
+      "configured_A": 120,
+      "example_sense_mV_72A": 36.0,
+      "fraction": 0.91,
+      "gain": 20,
+      "interrupt_Hz": 15000,
+      "mA_per_code": 80.56640625,
+      "max_A": 120,
+      "min_duty": 0.045,
+      "model": "x1",
+      "phase_V_per_bus_V": 0.5253885,
+      "rate_Hz": 15000,
+      "sense_ceiling_A": 132.99999999999997,
+      "settle_us": 1.5,
+      "shunt_mohm": 0.5
+    },
+    {
+      "configured_A": 120,
+      "example_sense_mV_72A": 36.0,
+      "fraction": 0.85,
+      "gain": 40,
+      "interrupt_Hz": 15000,
+      "mA_per_code": 40.283203125,
+      "max_A": 66.49999999999999,
+      "min_duty": 0.075,
+      "model": "x1",
+      "phase_V_per_bus_V": 0.4907475,
+      "rate_Hz": 15000,
+      "sense_ceiling_A": 66.49999999999999,
+      "settle_us": 2.5,
+      "shunt_mohm": 0.5
+    }
+  ],
+  "inputs": {
+    "fw/bldc_servo.cc": "e19dd9c467b801848c217f11e2b3a1b9221193f5f314054b00d2a8d1c45bd352",
+    "fw/bldc_servo_control.h": "3135939cead6db81e647fe0d2e425783f917267df61c2e44c9a6f774615eb21e",
+    "fw/bldc_servo_structs.h": "08db735a861690547e9e2b714f657cd484a5cd694ba6f5f089847b362ced6330",
+    "fw/drv8323.cc": "5d0507150ca109ef77d1c3b416a2979b8b4481bdaa6538b033075ccd3b72aee4",
+    "fw/drv8323.h": "8a39cd67c49ad5eb04b7799c6ac45ab86ac097711a956d65395a3fc16d715581",
+    "fw/math.h": "42da479fc74179aa1cdda891141ce2354793c0b8c16085a0b0a4189ef6668d1b",
+    "fw/moteus_hw.cc": "e3132107241a1be83159d9060a0c428f2f5fbebf4422f6da3698311fb5047bf3",
+    "fw/moteus_hw.h": "611a679868cbf9761b8b90d0e29ecb9a333b311d1be37ea04a10fff9249f147a",
+    "hw/c1/r1.2/moteus_c1.kicad_pcb": "55009c8c05b55c7ac7426857832b37bf56279c9bd3b4f886e3262a0a83804c27",
+    "hw/n1/DESIGN.md": "61378cee042478b0efa421f2a7ce339f17a3a5352ee2ce0e75720e372765681e",
+    "hw/x1/r1/moteus_x1.kicad_pcb": "a8057496b5cce8b57f831cf9bfbefd62e4eaf840334eb2237f5800a77dfe6242"
+  },
+  "license": "Apache-2.0",
+  "n1": "pin notes only, no PCB in snapshot",
+  "project": "mjbots Robotic Systems, LLC and contributors",
+  "script": "d2562faf77d35404847e2e968c75ac5f7276d0dafb66a5836be35cf7299090cb",
+  "source": "https://github.com/mjbots/moteus",
+  "tree": "90f347cb25e2c052267887e1bb80a350e4126252fa6b8f7320dcd61a5a75b83f"
+}

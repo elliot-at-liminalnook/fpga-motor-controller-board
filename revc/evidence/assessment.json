@@ -517,9 +517,11 @@
         "V9"
       ],
       "identities": {
+        "docs/rev-c/BUYER-INTERFACE.md": "a7caac068ad07232fae880ab64e3092d5f7d389791ffc3eb02d637a330784076",
         "docs/rev-c/CONTAINMENT.md": "c89eecbad875f09be495a66c4a8dc84a840bb2dff0eedde5a9eda62259ed6693",
         "docs/rev-c/ECONOMICS.md": "6968bc7e1a9c715dc1203486f80385787dba15e7ca44aae54b4e451676f8ad07",
         "docs/rev-c/WIRING.md": "a525860ba444b6a1d3028daf83aad2eeb27df4a5ff175c8e5ffa00a08d16f4a1",
+        "revc/evidence/buyer-interface.json": "1e1c191f06f9edff1c7d737b4089d18eab6b1bfa099b0c472de79f049ce36cc8",
         "revc/evidence/containment.json": "f765c8e09039624cd68a9c327a2a18bf2dde644cc5426df106ac361dcdada308",
         "revc/evidence/economics.json": "f4b9f1353805358925bf7229803b402fb66997778d5991a6f6168c7e1df67bd9",
         "revc/evidence/wire.json": "0f6a7d02ee8a21a79fcd395fad4dc154cc82bf7dbf33add8abfb0bcb7195fd56"
@@ -532,12 +534,14 @@
       "records": [
         "economics",
         "containment",
-        "wire"
+        "wire",
+        "buyer-interface"
       ],
       "reports": [
         "ECONOMICS",
         "CONTAINMENT",
-        "WIRING"
+        "WIRING",
+        "BUYER-INTERFACE"
       ],
       "state": "Partial"
     },
@@ -696,9 +700,11 @@
         "V2"
       ],
       "identities": {
+        "docs/rev-c/BUYER-INTERFACE.md": "a7caac068ad07232fae880ab64e3092d5f7d389791ffc3eb02d637a330784076",
         "docs/rev-c/CLOCK.md": "260c38e230e8d5b19cee44b01dcc9ace5280a312f3c6c69a184374fe1a7f6adf",
         "docs/rev-c/DAMPING.md": "c85e6a16da240f2dd7661746c260c9045a97056b43ea59c60b9f6834d609148f",
         "docs/rev-c/REPEAT.md": "1cfb70dcd652aa16034d7c8ac8251e2dabf6a8456322b09cdd0182c49aa632cb",
+        "revc/evidence/buyer-interface.json": "1e1c191f06f9edff1c7d737b4089d18eab6b1bfa099b0c472de79f049ce36cc8",
         "revc/evidence/formal-guard.json": "d3a2b42c2c3595555e46e85b167b89c47fe2242c45175039ad7f296e48b1616e",
         "revc/evidence/repeat.json": "59c1c9c0afd66a1f36d7752f1e3bdc3b545f611ec3733f73cd7059b77310c3ae",
         "revc/evidence/stall.json": "41c70bff9045d1783dd7f0194e13c39ed5aa4f4c22a252cfee73b4bda977301c",
@@ -713,12 +719,14 @@
         "stall",
         "formal-guard",
         "repeat",
-        "trade-verify"
+        "trade-verify",
+        "buyer-interface"
       ],
       "reports": [
         "CLOCK",
         "REPEAT",
-        "DAMPING"
+        "DAMPING",
+        "BUYER-INTERFACE"
       ],
       "state": "Counterexample"
     },
@@ -897,5 +905,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "9a020253cbb829d6332c38be8338393774cf12803f1d0c8bd322bac55f7ad801"
+  "script": "e0b2792ca1da5e53da3425ab1336ec9ce9237b1a70e5aece7c730b9c5847fbd7"
 }

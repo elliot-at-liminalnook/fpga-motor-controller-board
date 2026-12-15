@@ -321,3 +321,7 @@ Run `python3 -B -m revc.repeat_heat` to reproduce [stationary commercial duty](.
 Run `python3 -B -m revc.winding_cycle` for [rotating current and sampling errors](../docs/rev-c/WINDING-CYCLE.md).
 
 Run `python3 -B -m revc.cycle_mean` for the [two-reading estimate](../docs/rev-c/CYCLE-MEAN.md) and parameter sweeps.
+
+## Test whether the bought drive exposes a separate stop
+
+Run `python3 -B -m revc.buyer_interface --local` with [the published originals](reference/mjbots/README.md). The [interface audit](../docs/rev-c/BUYER-INTERFACE.md) matches board pad assignments, controller pins, default timing and gain. Run `python3 -B -m unittest revc.test.test_buyer_interface` for nine checks, including five deliberate substitutions in memory.

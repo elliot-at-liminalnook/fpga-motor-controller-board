@@ -188,6 +188,8 @@ Keep [the rotating current solver](../docs/rev-c/WINDING-CYCLE.md) as a separate
 
 The [new endpoint calculation](../docs/rev-c/CYCLE-MEAN.md) needs real pulse timing and a calibrated sensor. Compare rates against thermal constraints and keep real converter delays and duty changes in the verification plan.
 
+The [commercial audit](../docs/rev-c/BUYER-INTERFACE.md) requires a demonstrated stop path before the adapter can receive safety credit. Apply the corrected voltage calculation to historical 0.60 µs cases. Keep reset software, actual unit settings and independent hardware action distinct.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

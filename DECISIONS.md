@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C95 · engineering, December 15 UTC.** The published x1 r1 and c1 r1.2 give an external adapter no pad on either direct driver control. Keep the [commercial interface](docs/rev-c/BUYER-INTERFACE.md) conditional. Correct earlier voltage estimates for the firmware's 1.50 µs default settling interval. A c1 reading changes by 20.14 mA per code and an x1 reading by 80.57 mA. These are conversion scales.
+
 **D-C94 · engineering, December 15 UTC.** Keep the [endpoint estimator](docs/rev-c/CYCLE-MEAN.md) for the sensor comparison. Known pulse widths can recover the average despite a changing current. A 10% error in inductance can reverse the reported sign in the 15 kHz example. Preserve timing and model uncertainty tests.
 
 **D-C93 · engineering, December 15 UTC.** Carry the [rotating sign and peak tests](docs/rev-c/WINDING-CYCLE.md) into the switching-rate comparison. A 15 kHz example reported negative torque-producing current from two ideal readings when the actual mean was positive. A separate low-inductance trial crossed 72 A at twice the reference speed.
