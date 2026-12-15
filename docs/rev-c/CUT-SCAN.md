@@ -1,0 +1,39 @@
+# The worst power cut hits while the arm is lowering
+
+**Allow for several centimetres of motion even when all modeled brakes work.** On the 40 cm arm, the largest sampled hand displacement after shutdown was 33.5 mm. The quicker shoulder backup reduced it to 28.6 mm. A simultaneous break in the two main transmissions combined with 11 ms before coil interruption raised these to 65.7 and 54.1 mm. Use these examples to compare mechanisms. Required travel remains unknown.
+
+## Which failure changes the choice?
+
+Each [row of the comparison](../../revc/evidence/cut-scan-peaks.csv) uses 1,068 possible cut times spaced by 0.25 ms, from 12.05 through 278.80 ms. The [powered configuration](FLEX-ARM.md) retains the backup rotor inertia of each design. Each run starts with both joint angles and velocities plus the positions and speeds of four shafts. Track the hand for 120 ms after loss of drive.
+
+| Condition | Size 90 through 10 to 1 | Size 80 through 20 to 1 |
+|---|---:|---:|
+| All four brakes work, 3 ms delay | 33.53 mm | 28.64 mm |
+| Same, 11 ms delay | 43.39 mm | 37.63 mm |
+| Both main brakes fail | 48.85 mm | 37.42 mm |
+| Both main shafts separate | 52.37 mm | 40.82 mm |
+| Both main shafts separate, 11 ms delay | 65.66 mm | 54.13 mm |
+| Both backup brakes fail | 37.04 mm | 37.16 mm |
+| Slower coil switching example | 161.19 mm | 135.90 mm |
+
+The last row includes motion still in progress at 120 ms. Each column's largest hand displacements occurred between 188.05 and 190.80 ms into the original move. The worst elbow movement with intact brakes came during lifting, around 70 ms. Checking only the time with most hand movement would miss it.
+
+In the separated case the quicker shoulder backup reduced peak hand displacement but the largest elbow motion increased from 5.44° to 6.70°. Peak spring torque on the main shoulder path reached 78.8 N·m in one intact run. Support selection must consider joint travel, shaft and attachment loads and room around the entire arm. Low brake work alone cannot establish these.
+
+## The earlier sensitivity comes mainly from the powered run
+
+The [58 exact starts](../../revc/evidence/cut-scan-agreement.csv) replay the [electrical shutdown experiment](ARM-LOSS.md) from its last state before drive loss. Remove all powered torque immediately and omit the brief passive winding current. The largest change in hand displacement was 0.074 mm against a 1 mm comparison threshold. This supports using the mechanical approximation for these starts and this supply behavior.
+
+| Alternate shoulder backup with both primary paths separated | Initial shoulder speed | Initial elbow speed | Integrated trial | Mechanical replay from that state |
+|---|---:|---:|---:|---:|
+| Original step | −1.517 rad/s | −0.908 rad/s | 40.31 mm | 40.31 mm |
+| Half step | −1.479 rad/s | −0.992 rad/s | 38.55 mm | 38.55 mm |
+| Quarter step | −1.516 rad/s | −0.923 rad/s | 40.37 mm | 40.39 mm |
+
+Holding the starting state fixed reduced disagreement to less than 0.02 mm for these three cases. Switching, sensor quantization and controller history before the cut can change that state. The integrated 1 mm test remains failed. Do not use submillimetre differences to rank these mechanisms.
+
+## Coverage and limits
+
+Run `python3 -B -m revc.cut_scan`. The [program](../../revc/cut_scan.py) compares 14,952 [post-cut trajectories](../../revc/evidence/cut-scan-grid.csv) across 14 scenarios. It integrates at 4 µs and records peaks every 20 µs. It repeats the 58 comparison states and the observed maxima of 14 measures in each scenario at 1 µs. The grid's maximum energy residual was 2.64 mJ. The largest change in hand displacement at the selected maxima was 0.330 mm against a 0.5 mm numerical allowance. A finer search may find a different maximum. This is a finite set of cut times.
+
+The [test](../../revc/test/test_cut_scan.py) checks a 1 ms free fall against initial gravity acceleration and rejects a swap between shoulder speed and elbow position. Every trial checks its initial stored energy against the powered model within 0.5 µJ. The [manifest](../../revc/evidence/cut-scan.json) binds each batch to the previous recordings. This replay shares mechanical equations with the integrated trial. It cannot independently qualify the spring model, gear fracture, brake response or a real stop.

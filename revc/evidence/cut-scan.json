@@ -1,0 +1,210 @@
+{
+  "agreement": {
+    "length": 58,
+    "sha256": "8c5ab71a89f214a0c476a401d3e27ffda7035e4f5c5f802c754c2e2ac1a7c9dd"
+  },
+  "calls": 0,
+  "cases": 15216,
+  "compiler": {
+    "options": [
+      "g++",
+      "-O2",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-ffp-contract=off"
+    ],
+    "sources": {
+      "revc/plant/cut_scan.cpp": "936d90f12646a42bb4ddfea4366d311eb9cbdc7aa6daea5eafe92653a32b7fa7",
+      "revc/plant/flex_arm.hpp": "fb5cb88ed428fb2a54a855fa288ccc8239ef62b448b4b57aded31d07bc37269b",
+      "revc/plant/friction.hpp": "5805670473ffea14ac43778e3f69c0a1f1103d694757557747b6cacebd08e48a",
+      "revc/plant/serial_arm.hpp": "064a8a8f7a1f7b6bdb065d50e3b9e8ec0a9f5458232c4027d61c189bfd542ff2",
+      "revc/plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea"
+    },
+    "version": "g++ (GCC) 16.2.1 20260810"
+  },
+  "grid": {
+    "length": 14952,
+    "sha256": "bbfc8f430a097979d234f77845be348a107c3ccff1cdadc6267e29b13da6f149"
+  },
+  "inputs": {
+    "arm_loss.py": "d9b73ee60cfec13aa639278be75d0c3b933505a50915ce444eec26ffe8912d98",
+    "cut_scan.py": "a309a4a27675b7b01f0f32736e3c753d97136426532bd959d6bc4771f4f5a72d",
+    "evidence/arm-loss-results.csv": "91fb41a203e73e8e9496832fc62fcf3005c61911fa14d027fce8361288b5c465",
+    "evidence/arm-loss-states.csv": "a80d612bba7f23947c6c7dedd8625e41574524d0cc8a2ecc5a9a11e84d05d500",
+    "evidence/flex-arm-traces.csv": "d7f1bd3bccd07e2ddbc261f49c6fd3e1955679cf3a1b60d1e91c916521aa1f17",
+    "flex_arm.py": "f9fe376cb017e45aa74a4584f02d3e08c7f41bd4fcdfde1a8b02dd21244c5c7f",
+    "reference/brakes.csv": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef"
+  },
+  "packets": [
+    {
+      "cases": 116,
+      "inputs": "eb01dba619bc8de80b121034aea16b9bebb4ce2957d103fc548feedeffb94f18",
+      "results": "020fb4fd76cbea56c2307b63dd9be28f70c7bbe51f015f69134fad4647badebc"
+    },
+    {
+      "cases": 1068,
+      "inputs": "ebbf0ac704a2bd896228d00e429d52a09e7126998740ba947124a8e2efc1f073",
+      "results": "09c603059b6231a894109e7176c7637de4adbedba096b9d3d5492dcbdd21348d"
+    },
+    {
+      "cases": 12,
+      "inputs": "a131a010d5e4e6ef3db80a6276314e815e9845fa07ff2f428c4cbcb344efd96a",
+      "results": "2a11fec29c7fa2fa9bab4c0496ef0f3b5dfaa6e79fa18d19a6421ea70c6feb59"
+    },
+    {
+      "cases": 1068,
+      "inputs": "38daa3c7c90c88bbfdeba76e5ed7d99a2d286903c1862c4741635e2d0888c07f",
+      "results": "b98de80330d2297a8d87b7622631a08c82b5b346108446a09d36fbea5f71ab6a"
+    },
+    {
+      "cases": 11,
+      "inputs": "4d53827c67cf04f4a2cffbc838dfbbbc407131b4357c1002d70542417f147e07",
+      "results": "7178b02ee39dcf4e2f3d9f57ff38778df9efda20943e15badba02e1f4859e776"
+    },
+    {
+      "cases": 1068,
+      "inputs": "65cecbfd97c21d8cf7003a3b042dc315d6a8808e2834e023abf251e8f0cce2df",
+      "results": "44a6698f937dc7ff30fb630b29720a8347ae5a75a8475280c60e3dcc85500ae0"
+    },
+    {
+      "cases": 10,
+      "inputs": "00b92ee1808a5d6a95b5b5174c6e12baf5b78930f267fc49cd4181af8268612f",
+      "results": "b4f2a885732429a39a07c1c144b893b1e28163d415ec867d9f0bd0f238dbdc0a"
+    },
+    {
+      "cases": 1068,
+      "inputs": "b4ce4cb27ee5d27bee4e730e2a81c06e82e9a38deb6ef6b819d9ad54dcbd2728",
+      "results": "da4aff2db4c612f31c7a1865755cba697ebd66b3cc31f54ea1ae83adf9e3e1d4"
+    },
+    {
+      "cases": 8,
+      "inputs": "5c4b73733a5698349cab89826669c50565c66e6970d1af6df0f7ed170d6a8a4b",
+      "results": "bd2ae1798616f4ac12667e601f41a55f74d9dc9387fb6a162a48c1c0a11fc0fa"
+    },
+    {
+      "cases": 1068,
+      "inputs": "88be2d0b87308d5a76783f502b6a6bb2199e67259ac3c528c33082a1528b4f98",
+      "results": "945413574cdc9870c3d7c3aba095ddf7e9942858deee7038cb039696faa0c790"
+    },
+    {
+      "cases": 9,
+      "inputs": "ab68fb091b72a2fa053c40570119d9c73c2b4b8e75bf9223920597176df7a095",
+      "results": "cabd14fb5ca7bb3d87fd99beb610e7dd412575648bd2606f1bf2bcf93c5854f8"
+    },
+    {
+      "cases": 1068,
+      "inputs": "abe92b128c5966113971d64a401ea7b3802f83c9d81bd1efcb772166c650841a",
+      "results": "9933af9a291aa816dc0d8b242ba63a7a6a217ef23660e4c989e4b23409c89be6"
+    },
+    {
+      "cases": 12,
+      "inputs": "6bae5783f82614f5aac424616932a6c8d7ae67a21bd869a0690b6d52f027811a",
+      "results": "3d26918ecc417d2b987471bac343628210aa876b9f0ea94aa7fc533ab8bc08d6"
+    },
+    {
+      "cases": 1068,
+      "inputs": "dfb43a6d93b58e69ea75abf50a3ffbe34f1fc7b10b2b247cc91f15378e07c9f0",
+      "results": "370aebdfbb3a1ee5687faffe208eb2ecf2adde014f71783c43d1208a8902c9b5"
+    },
+    {
+      "cases": 10,
+      "inputs": "b0564709ee660fc02c36ffa5878e1dad2c856cf1577bf1933e55717ea6bcabb8",
+      "results": "138918bc6edf9c5ca19a548c4d278df12c9f3b69aad53a3743deacc4137f68b0"
+    },
+    {
+      "cases": 1068,
+      "inputs": "b8380e407093748f3b6ab1809ad7c8abdb67c42705cfa17bfbd64cf1f5b3382b",
+      "results": "5810298b10d09f893dc021f1650feee9df70885fe5bd9d5ea8fcff43bfccfebb"
+    },
+    {
+      "cases": 10,
+      "inputs": "e07aedbc9cde5b2cd144427ac54e4107bab6b09077f055d3431858b04c3ada95",
+      "results": "abfa36bfc30b2520ad46ea2552405031c2f796cc53f9af4c3496b826f423f1fa"
+    },
+    {
+      "cases": 1068,
+      "inputs": "eaff546bcbb7d39e316ec0150cc536f2af521cdbb59810510840331f79ad29f8",
+      "results": "e849256831a3ac37991b0be5ca64e778d7e3564735a4c8417c1a7438c9326f20"
+    },
+    {
+      "cases": 12,
+      "inputs": "3405c64f547672030a3538ed339477b145d35eb03cbbdfc8441509f92a2e04b4",
+      "results": "44ac86ce60d7b4f2e040d152a0da9e3f898d2f1ff5d2eeb58b0b32904022b61e"
+    },
+    {
+      "cases": 1068,
+      "inputs": "cc9ae44f42ee232bad95f6833ebc94ed212ccbb7b56fd4aa2909622bbe5cbe4c",
+      "results": "c1520033dc002ce8fb2468cba33d74281962025fa143133baf51b732dc423c97"
+    },
+    {
+      "cases": 12,
+      "inputs": "a8eecd4850c439631484d8c6309af3e3b5b2fb37c2c82647a0e05edece5ce55b",
+      "results": "db53192861f1ad53ad3d6de0c7acdecfbfbb1a16a72f7330cc30c60f44b92db1"
+    },
+    {
+      "cases": 1068,
+      "inputs": "dd9540dfe223626bb6c4af0d555ed16bbb1977c33ea37be0a6a619df09997016",
+      "results": "5c7a9c72cfe56f093bbc18002ed802b251cca696f02673ec9878236e9835a220"
+    },
+    {
+      "cases": 11,
+      "inputs": "e33c58bdf73234293bd38eac9384e38c14029485619fef9764feb40e3de90174",
+      "results": "859b9cd22c9b3eafa50e2d0c5495f03b4495354e2a0fbc204817713137f27930"
+    },
+    {
+      "cases": 1068,
+      "inputs": "a206438126d245c468842863c49b67c5999f5abeb02c36305386914e73eec322",
+      "results": "2dbd6a9ccc061bb8ce5137c4216d2c1f4ebdcc6a40ba5c392f54e05128fc62e0"
+    },
+    {
+      "cases": 10,
+      "inputs": "3bea985272449b8c8b2b3d9f4d1c1d2e89466abb183508b6798977ef0462e35f",
+      "results": "74abc70931078a4f9ca4e19a399a15a3cc2e2d385f9df6e1e01104ed48adc9b3"
+    },
+    {
+      "cases": 1068,
+      "inputs": "25087bffc12d3cf16dd774451acdf41e0ee973e5e0b1d937c188977b7b43f80c",
+      "results": "a0b97744028d51ea8066be8285f2cadf52db3c6308b6417f2d2ada6fe9d63756"
+    },
+    {
+      "cases": 10,
+      "inputs": "2c7fa4e8948bf59c846c8b1bad554ece8359e8a743959043b172fc4d5244ead1",
+      "results": "8af66cc8859c2ae03349ba5c65102584c87374926716faa0ef0207457e260bf0"
+    },
+    {
+      "cases": 1068,
+      "inputs": "04a37055dd79361631d91b1d2a92c81ed13264427893cec524fb2bb64cce98f3",
+      "results": "31ab8dee8bfb5d9e80e5d34f688a160eac6bba02f679e4626561728743f700f8"
+    },
+    {
+      "cases": 11,
+      "inputs": "98ce4a30eff0f7b273908965b8fcbd7a5550eb053da533a2adbade273fa1f177",
+      "results": "f2f18178383b66ded993eb258c10aa6e672000a71715052036627d8f2be8e39a"
+    }
+  ],
+  "peaks": {
+    "length": 196,
+    "sha256": "2d4587190058243b0771e3ec2c48bdfc35a809e31acfe92fc73d27d65f6df924"
+  },
+  "reference": {
+    "options": [
+      "g++",
+      "-O2",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "reference": "501 matrix states, spring step, braking work and separated shaft",
+    "sources": {
+      "revc/plant/flex_arm.hpp": "fb5cb88ed428fb2a54a855fa288ccc8239ef62b448b4b57aded31d07bc37269b",
+      "revc/plant/friction.hpp": "5805670473ffea14ac43778e3f69c0a1f1103d694757557747b6cacebd08e48a",
+      "revc/plant/serial_arm.hpp": "064a8a8f7a1f7b6bdb065d50e3b9e8ec0a9f5458232c4027d61c189bfd542ff2",
+      "revc/plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea",
+      "revc/test/flex_arm.cpp": "4bf6d94d3b72b5e06a53f931039e3f3c7619834038040a52cb95dc3c80bc6e7c"
+    },
+    "version": "g++ (GCC) 16.2.1 20260810"
+  }
+}

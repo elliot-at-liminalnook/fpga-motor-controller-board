@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C123 · engineering, December 15 UTC.** Carry the lighter shoulder backup as a challenger. [Scanning loss of power](docs/rev-c/CUT-SCAN.md) reduced the largest sampled hand travel from 33.5 to 28.6 mm in the intact case. With broken main shafts it increased peak elbow travel. Size both supports together.
+
 **D-C122 · engineering, December 15 UTC.** Keep independent mechanical support. [On loss of both drives](docs/rev-c/ARM-LOSS.md), the hand moved 33.3 mm while lowering and 5.2 mm from a nearly stationary upper hold. Compare a size 80 backup at 20 to 1 with the size 90 at 10 to 1. Neither is qualified.
 
 **D-C121 · engineering, December 15 UTC.** Use joint position and compare speed sources on a loaded transmission. [The compliant model](docs/rev-c/FLEX-ARM.md) favors joint speed for ordinary motion and shows that shaft feedback can avoid one false stop under extra play. Preserve limits and test support during withdrawal.

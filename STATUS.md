@@ -246,6 +246,8 @@ The [flexible-arm experiment](docs/rev-c/FLEX-ARM.md) retired the assumption tha
 
 The [six-coordinate shutdown cases](docs/rev-c/ARM-LOSS.md) now start from executed loop states on a moving arm. The hand moved 33.3 mm in a descent and 52.0 mm if both primary paths separated. The alternate backup still fails a 1 mm numerical sensitivity check.
 
+The [shutdown scan](docs/rev-c/CUT-SCAN.md) covers 14,952 timings and failure combinations. Holding the starting state fixed reproduced all 58 integrated cut distances within 0.074 mm. The earlier sensitivity arose mainly before the cut.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

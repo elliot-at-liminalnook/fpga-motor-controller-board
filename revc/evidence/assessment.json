@@ -245,6 +245,7 @@
         "docs/rev-c/ARM-WITNESS.md": "fda0e4bcb7f7f2c6ff1cd4c7f11f2e75b8434e17c85292e220967e7dbefe1af7",
         "docs/rev-c/CONTACT-STOP.md": "d2cd67847feadadd9d963dc1ea70e959e609c7ded0d05e212c2262e0fd370bbe",
         "docs/rev-c/COUNT-DRIVE.md": "45ce9bdc6f94cde2a03efe1f57394c242546936f05a3f2b70339278cc5f42f96",
+        "docs/rev-c/CUT-SCAN.md": "32e4ba3258a5f6fab166da5949ec5fd98aa118a80628fd9414d647735a690cec",
         "docs/rev-c/FLEX-ARM.md": "60840cda50c14ea149d4b9d323a6d52dca5c5718064508464964e9c612b1f801",
         "docs/rev-c/HOT-PATH.md": "da64ef177d0534bdba711cf5ff025a7374eda9e254cf540f7a90d7c4aa7b39c4",
         "docs/rev-c/MOTION.md": "28134fe93a85ed8cd7c2061862cf283557d83e46798cb9f042e1d333cc0f3b00",
@@ -262,6 +263,7 @@
         "revc/evidence/arm-witness.json": "2b8a4d43c0bc076d6af29ec3db9333a169d4e157e64b473ccbeb62538a896663",
         "revc/evidence/contact-stop.json": "a126c3fcc739aac9344eb103633e87717c1edd365c1963321731b9000ae94b06",
         "revc/evidence/count-drive.json": "4b824aa6f3440b42896bca423e130b5db138a6368544a50e5c55c46b6fc2ae9e",
+        "revc/evidence/cut-scan.json": "792880d711fab716fea8237c28426b9e8d8a41a568b3439ce9a75a2411ba22b7",
         "revc/evidence/flex-arm.json": "674b140fdd6cea14833460e7126e619902f02ff587f632f9b081b23b16a07981",
         "revc/evidence/hot-path.json": "446a1c8793c13a979d2f0b3ac0fc0786c0f021142266aec4184aa878f9db5f34",
         "revc/evidence/m4drive.json": "3d89433d9debaf60a1708a5ed679d3a58f0768aff4e142ee4df9668c16f92cd1",
@@ -295,7 +297,8 @@
         "shaft-word",
         "contact-stop",
         "flex-arm",
-        "arm-loss"
+        "arm-loss",
+        "cut-scan"
       ],
       "reports": [
         "MOTION",
@@ -314,7 +317,8 @@
         "SHAFT-WORD",
         "CONTACT-STOP",
         "FLEX-ARM",
-        "ARM-LOSS"
+        "ARM-LOSS",
+        "CUT-SCAN"
       ],
       "state": "Counterexample"
     },
@@ -1021,5 +1025,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "d4d4b42720539639a9f166b5748e993564477ed1a88c1e4031cd582de474e50e"
+  "script": "502ff53765128921e62f12edd8669f380ee6992bd72f43a3b6b57e6ce358197e"
 }
