@@ -126,6 +126,8 @@ Keep the [clock recovery regression](../docs/rev-c/RELOCK.md), MCY selector chec
 
 Use the [recorder test](../docs/rev-c/RECORDER.md) before changing trace instrumentation. Both unrestricted negative controls are deliberate. Test actual drive outputs with different reader behavior. Keep recording off the late control path.
 
+The [100 ms drive trial](../docs/rev-c/REPLAY.md) closes the digital pulse replay cases under simulated isolation. Keep 105 packet slots for an export and protect session uniqueness. Test shared memory and the actual monitor capture path before claiming V8.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

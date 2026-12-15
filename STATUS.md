@@ -128,6 +128,8 @@ The [clock qualifier](docs/rev-c/RELOCK.md) now waits for all 16 full intervals.
 
 [Recorder](docs/rev-c/RECORDER.md) retained the same frozen incident through 788 blocked or 820 failed deliveries. Fixed a stale clear across successive faults. Four instrumentation modes agree over 59,517 calls with the revised build. Transfer and timing isolation remain open.
 
+[Recorder on the moving drive](docs/rev-c/REPLAY.md) matched gate activity and shutdown timing across 80 simulations and 100 ms snapshots. All 30 detected incidents replayed in isolation and six interference mutations changed the trace. The independent checker still needs physical integration.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**REC1–2 replay scope.** The [100 ms trace](docs/rev-c/REPLAY.md) needs an additional incident record to reproduce a pulse veto. Check missing, partial and damaged transfers. Compare the complete simulated gate sequence against an absent writer. Keep the monitor independent of export progress.
+
 **REC1–2 evidence proposal.** Keep [two local banks and a live queue](docs/rev-c/RECORDER.md). Count drops and mark incomplete captures. Advance the event number for every newly active cause. Require it along with the session and snapshot number before an idle clear. Volatile history has no power-loss guarantee.
 
 **Clock recovery, proposed.** Require [16 complete in-range intervals](docs/rev-c/RELOCK.md) after a detected clock gap on the independent checker candidate. The first returning edge only starts the next interval. Preserve manual restart and prior qualification. Handle a stopped monitor clock independently.

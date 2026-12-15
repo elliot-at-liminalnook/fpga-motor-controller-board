@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C64 · engineering, December 15 UTC.** Preserve exact inputs to the [pulse comparison](docs/rev-c/REPLAY.md) beside the local sample history. Replayed all 30 fault captures. All four third-cycle cases escaped in each reader mode. An every-cycle checker remains necessary for that fault. The model separates memory spaces and leaves arbitration open.
+
 **D-C63 · engineering, December 15 UTC.** Keep the [two-bank recorder](docs/rev-c/RECORDER.md) in an early slot. The original acknowledgment could erase an unseen second cause. The corrected event number closes that sequence. Restrict conditional instruction groups for this routine and compare memory tracing modes after finding two emulator discrepancies.
 
 **D-C62 · engineering, December 15 UTC.** The first returning edge counted as one completed interval in the initial candidate. [Requalify after 16 actual valid intervals](docs/rev-c/RELOCK.md). The history-based proof rejects the original behavior. Record mutation survivors separately from detected changes.
