@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C106 · engineering, December 15 UTC.** Reopen the 15° catch comparison. [Transmission flex and brake rotor speed](docs/rev-c/CATCH-PATH.md) raise the size 100 at 10 to 1, 11 ms example to 22.74°. Evaluate higher backup ratios and shorter delay alongside structural support. No path is qualified.
+
 **D-C105 · engineering, December 15 UTC.** Keep the [60 A phase target](docs/rev-c/TRIP-PAIR.md) open. None of 443 divider pairs fit a 63 A winding peak with the stressed 8.8 µH motor and 500 ns sensor delay. Carry the smaller motion case and the higher-current electrical case separately.
 
 **D-C104 · engineering, December 15 UTC.** Compare both [sides of a disconnection](docs/rev-c/FEED-STOP.md). Doubling the assumed branch current eliminated every tested detector setting with the baseline storage. Budget the option of more storage and require a demonstrated current path at each interruption.

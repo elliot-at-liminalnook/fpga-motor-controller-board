@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**SAF3 evidence.** Include [flexible backup transmission motion](docs/rev-c/CATCH-PATH.md), rotor inertia, speed, lost motion and attachment forces when comparing power-loss support. Keep the parked and moving cases distinct.
+
 **SAF2 and ELE1 evidence.** Evaluate [both absolute current thresholds](docs/rev-c/TRIP-PAIR.md) over reference, divider, delay and winding tolerances. Keep the 60 A hardware test separate from a lower-current movement.
 
 **ELE3 evidence.** Trace [wire current during disconnection](docs/rev-c/FEED-STOP.md). Separate the voltage across the interrupter from the drive bank and switch voltages. Retain the current bound and source assumptions associated with each result.

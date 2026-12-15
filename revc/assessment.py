@@ -44,7 +44,7 @@ ITEMS = (
     Assessment('SAF3', 'Counterexample', 'Hold without power',
         'Measured handoff in the simulation reduced a 9.32 N·m error to 0.020 N·m. It could not keep the joint up after a power cut.',
         'Require load-side support and verify its load path after a break. Establish travel, force and holding duration through rest.',
-        'TRANSFER SUPPORT CONTAINMENT LOAD-PATH COAST-ROOM BRAKE-INTERFACE', 'transfer support containment load-path coast-room brake-interface'),
+        'TRANSFER SUPPORT CONTAINMENT LOAD-PATH COAST-ROOM BRAKE-INTERFACE CATCH-PATH', 'transfer support containment load-path coast-room brake-interface catch-path'),
     Assessment('SAF4', 'Partial', 'Lose one command',
         'With the first missed renewal at 90 ms, A expired at 94.5 ms. B still received updates.',
         'Prove the selected coast, stop or support policy per task under simultaneous feedback and supply failures.',

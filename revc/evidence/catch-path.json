@@ -1,0 +1,44 @@
+{
+  "convergence_limits": {
+    "change_Nm": 0.05,
+    "change_deg": 0.001,
+    "change_rpm": 0.1,
+    "error_uJ": 5.0
+  },
+  "device": {
+    "pages": [
+      15,
+      16,
+      18
+    ],
+    "sha256": "2659aa7161921795633809f8bcea0b64e9058699fb420001f98ba9c06af3c078",
+    "source": "https://new.mayr.com/produkte/dokumentationen/bremsen/roba-servostop-cobot/b.8981.en_23-11-2023.pdf"
+  },
+  "inputs": {
+    "catch_path.py": "9f913f78d3bb43126a3b2fa356ee772515c34f5ceba951e80164668abc943152",
+    "coast_room.py": "4dde062492f4c0884a9db3bacdb59b18d6e1cb7aaea628e917b13402dc9ec807",
+    "evidence/coast-room-cuts.csv": "631b8aaa95b805a0503d890db2fdd4e7e3a91b1c33ab41bab3f2d33a32a32f55",
+    "evidence/hold-position.json": "6c8b5826eb992147aeda5a7f83a202ba5f6e9f4d895c1d1d4a2ecf16ccd6726a",
+    "hold_position.py": "a76cabe81bd197ab25bee0179c95e35c38059aba68d6e594bfd1baf1848c967f",
+    "load_path.py": "865564bd3f5806dab528ae67e0a10fc83687916a934d024b29caa30de32f833f",
+    "reference/brakes.csv": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef",
+    "support.py": "58e56ad59389ef866faf630dddbfb49a1de1512f7c0ff5f3d391a76355e516a1"
+  },
+  "limits": [
+    "no powered retest with added inertia",
+    "no transmission model for normal work",
+    "unknown measured torque over speed",
+    "structural capacity and load sharing unresolved"
+  ],
+  "recovered": 4,
+  "tables": {
+    "grid": {
+      "rows": 336,
+      "sha256": "9e33053efa3c8a6d809578a0064f461ea933dd4320678bf1738f87ee7dc6b1ee"
+    },
+    "motion": {
+      "rows": 24,
+      "sha256": "e4eba5e02d4eaf38cf1bf7966b1e4b2cde8920b94d2b3c9c443a5fbc7ed94634"
+    }
+  }
+}

@@ -212,6 +212,8 @@ The [installed comparison](docs/rev-c/ROBOT-BILL.md) now includes a second coil 
 
 The [bipolar trip study](docs/rev-c/TRIP-PAIR.md) leaves 0.65 mV on the nine-cell 63 A trial with 150 ns sensing. At 500 ns none fit the stressed motor. A 16 µH assumption changes the result. The 60 A requirement remains unresolved.
 
+A [flexible transmission](docs/rev-c/CATCH-PATH.md) moves the slower stroke outside 15° in all 28 flexible 11 ms cases. The earlier fixed allowance needs independent evidence. A size 80 at 20 to 1 leaves a conditional 14.09° at 3 ms.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
