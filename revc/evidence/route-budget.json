@@ -1,0 +1,34 @@
+{
+  "files": {
+    "reach": {
+      "rows": 101,
+      "sha256": "fca0ef393d74b10462ebb0a5fddd0a40b6a1c52e01bb96be54c96d75460428d0"
+    },
+    "reference": {
+      "rows": 4,
+      "sha256": "3406558ef7875124cb025a5855e6f65e46a9e029dd2f6d0eaeb96bcb6e8f91be"
+    },
+    "systems": {
+      "rows": 68,
+      "sha256": "a81392e88c8cde92f1136d7e1dba71de7470d19ad2ae656af44966b17d94f322"
+    },
+    "wires": {
+      "rows": 8,
+      "sha256": "f3a0a2f9909d2ec6bed3ca0babe82a398c16f4f5fb59a83c55b0628eb082e2cc"
+    }
+  },
+  "gaps": [],
+  "inputs": {
+    "economics.py": "88c91e93333ef21899c2226e5173cf1ab1cec41258198765a90bc7edaf4f32cf",
+    "evidence/robot-bill.json": "b24b7332dcec8e5882f09defbef57d5ca190848a47ed8a81929bd5a4976bc918",
+    "feed.py": "ae263653d5bfa4a12524be52d89fc32ffe6edebb1f80b8198cd3f9ad92c05c81",
+    "harness.py": "dcd07ab4d02a8bceebea7480a04859a0bacedb66fab782799d347dea9d5e2ff8",
+    "installed_power.py": "7d11d5bd3cdc20acb0fb32134bb36171143d76e9543b698a2f04dc13efa6b8ef",
+    "rail_choice.py": "4d32bffaf9c3ee99ea4ddf9161ffdf6ba5496f943d7e8ee0b648e7dd58388b36",
+    "reference/conductors.csv": "de4433a71723ddd84c4bdecbccd7e9686f83a4a5cb73a982a6478d29c24e3d68",
+    "reference/install-budgets.csv": "2cad89f7c2f37f377173bdc278df0bb654ca01b38d61bcc4c75cef01af49c5ee",
+    "robot_bill.py": "da62b7a01c688f1848a95bf8bdeb07ecd2716424c04c9a3a08fd7243ce281e55",
+    "route_budget.py": "485e276b1ce48f6bd949238e3596ad07868e29819f06b601dac15b662352caa2",
+    "rtl/allowance.sv": "9e50273bc126b94ca0bd79ba9cb48bb98475071546150d9743313be999219496"
+  }
+}

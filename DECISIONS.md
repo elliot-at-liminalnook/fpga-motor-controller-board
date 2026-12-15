@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C109 · engineering, December 15 UTC.** The [cabinet study](docs/rev-c/ROUTE-BUDGET.md) keeps centralized electronics viable. With 70 cm to the limb, enlarging eight elbow phase cable sets by one size brought the budget to 142.25 A. Nearby cards still save about 2 kg and keep power switches away from the moving tips.
+
 **D-C108 · engineering, December 15 UTC.** Consider [passive gravity assistance](docs/rev-c/BALANCE-ARM.md) on a near-upright robot. The illustrated empty-arm setting cuts the initial shoulder current with 500 g from 41.00 to 30.76 A. A 30° tilt made the released empty tip rise. Give it no holding credit.
 
 **D-C107 · engineering, December 15 UTC.** Prefer cards near the body of a [loaded arm](docs/rev-c/LIMB-BUDGET.md) when wiring allows. The 40 cm four-finger lift takes an estimated 33.27 A on the regional layout and 42.35 A with cards at the motors. Whole-robot mass alone misses this difference.

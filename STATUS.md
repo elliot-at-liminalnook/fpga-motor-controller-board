@@ -218,6 +218,8 @@ The [limb estimate](docs/rev-c/LIMB-BUDGET.md) exceeds the old 0.18 kg·m² shou
 
 The [gravity-assist model](docs/rev-c/BALANCE-ARM.md) trades 11.69 J stored in the regional example springs at horizontal empty-arm balance for lower winding losses. The released fingertip can rise or fall. A moving arm continued 35.94 mm vertically in 50 ms despite exact balance.
 
+The [equal routes](docs/rev-c/ROUTE-BUDGET.md) favor cards near the limb base at $9,891 and 10.92 kg for the 24-axis drive system. The 70 cm cabinet version can fit the example by switching the elbow leads to 1 mm². Supply reserve and physical wire capacity remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

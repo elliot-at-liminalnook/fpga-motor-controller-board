@@ -108,7 +108,7 @@ ITEMS = (
     Assessment('FAB1', 'Partial', 'Compare installed systems',
         'With two brake control paths and the nine-cell example, one 24-axis drive installation costs an estimated $9,913 regional or $11,584 purchased. Brake bodies and sensors cost extra.',
         'Quote the actual interfaces, assembly, cooling, harness, service and test process. Recheck volume, sourcing and development cost.',
-        'ECONOMICS CONTAINMENT WIRING BUYER-INTERFACE ROBOT-BILL LIMB-BUDGET', 'economics containment wire buyer-interface robot-bill limb-budget'),
+        'ECONOMICS CONTAINMENT WIRING BUYER-INTERFACE ROBOT-BILL LIMB-BUDGET ROUTE-BUDGET', 'economics containment wire buyer-interface robot-bill limb-budget route-budget'),
     Assessment('REP1', 'Partial', 'Reproduce the evidence',
         'The review compares original samples and source digests. Independent motor integration, circuit solvers, block proofs and fault mutations cover distinct questions.',
         'Require a complete replay log, pin dependencies and account for each omitted or inconclusive case. Keep the frozen baselines unchanged.',

@@ -538,12 +538,14 @@
         "docs/rev-c/ECONOMICS.md": "6968bc7e1a9c715dc1203486f80385787dba15e7ca44aae54b4e451676f8ad07",
         "docs/rev-c/LIMB-BUDGET.md": "2da3a23ef0b49467a4d1aa448a49f92f8eee0c533d4ac1f406dca7723590972a",
         "docs/rev-c/ROBOT-BILL.md": "9788410b379f54aa79d0a8a81d0015bab673c25dd519ec35e0ee7c3987bce044",
+        "docs/rev-c/ROUTE-BUDGET.md": "ff0cdf7128fb4ff760ae7ab4e1c55daae8f2254257f03cf06f80d2124227d821",
         "docs/rev-c/WIRING.md": "a525860ba444b6a1d3028daf83aad2eeb27df4a5ff175c8e5ffa00a08d16f4a1",
         "revc/evidence/buyer-interface.json": "b313b00744c5811142e7ba6ed6bd96b201c6483c73d01a5976bbb0ba2d655e49",
         "revc/evidence/containment.json": "f765c8e09039624cd68a9c327a2a18bf2dde644cc5426df106ac361dcdada308",
         "revc/evidence/economics.json": "f4b9f1353805358925bf7229803b402fb66997778d5991a6f6168c7e1df67bd9",
         "revc/evidence/limb-budget.json": "c8afe6dfe550b83149aa70d7f261bcf27ceda3644dbed284c01a0f8b5b377c9a",
         "revc/evidence/robot-bill.json": "b24b7332dcec8e5882f09defbef57d5ca190848a47ed8a81929bd5a4976bc918",
+        "revc/evidence/route-budget.json": "bf7b9ae6144a27f02a28d47052b2efabcbba006b6db291c77d9e8f87f3129f8b",
         "revc/evidence/wire.json": "0f6a7d02ee8a21a79fcd395fad4dc154cc82bf7dbf33add8abfb0bcb7195fd56"
       },
       "key": "FAB1",
@@ -557,7 +559,8 @@
         "wire",
         "buyer-interface",
         "robot-bill",
-        "limb-budget"
+        "limb-budget",
+        "route-budget"
       ],
       "reports": [
         "ECONOMICS",
@@ -565,7 +568,8 @@
         "WIRING",
         "BUYER-INTERFACE",
         "ROBOT-BILL",
-        "LIMB-BUDGET"
+        "LIMB-BUDGET",
+        "ROUTE-BUDGET"
       ],
       "state": "Partial"
     },
@@ -965,5 +969,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "bc00d9672255ccdc29d4352d9632c6d2a85ba80f2dfdd3366fc823fa8565f530"
+  "script": "0209bd360dc19e3bef8c3963057a864033c2f8860ac0a343c11be28755171ff0"
 }

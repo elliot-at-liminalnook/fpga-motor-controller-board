@@ -216,6 +216,8 @@ Carry [the limb mass allocation](../docs/rev-c/LIMB-BUDGET.md) into a moving two
 
 Check body posture, payload range, attachment forces and both release directions before using [gravity assistance](../docs/rev-c/BALANCE-ARM.md). Keep both support paths. The model leaves actual packaging, friction and the spring failure transient unresolved.
 
+Use [motor-specific paths](../docs/rev-c/ROUTE-BUDGET.md) as a check on the original common 1.35 m comparison. Keep the 142.5 A example distinct from the 0.125 A accounting step. Verify range before changing that step.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
