@@ -164,6 +164,8 @@ A [bounded gearbox correction](docs/rev-c/HOLD-POSITION.md) brought the number o
 
 The [service interruption study](docs/rev-c/CONTAINMENT.md) compares 12 arrangements. Loss of one permission port can stop four individually controlled motors. Two independent sections, with separated partners, remove that shared dependence under the stated assumptions. Both mechanical support and fault isolation are unverified.
 
+The [interactive study](docs/rev-c/review.html) covers 29 motion and 13 supply recordings. [Original data and browser checks](docs/rev-c/REVIEW.md) reproduced the selected samples, negative current peaks, stops and cost comparisons. The physical risks remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

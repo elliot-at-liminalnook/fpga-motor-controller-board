@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Revision C · Motor controller study</title>
+<style>
+<!--STYLE-->
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap mast">
+    <div class="brand"><svg aria-hidden="true" viewBox="0 0 42 29" width="42" height="29">
+      <path d="M1 15H7L13 2L22 27L28 15H41" stroke="var(--teal)" stroke-width="3.3" stroke-linejoin="round" fill="none"/>
+      <path d="M26 3H36V10" stroke="var(--gold)" stroke-width="3.3" fill="none"/>
+    </svg>Motor controller <span>Revision C</span></div>
+    <div class="hold">Engineering hold · Simulation only</div>
+  </div>
+  <nav class="wrap" aria-label="Study views">
+    <button type="button" data-view="motion" aria-pressed="true">Joint motion</button>
+    <button type="button" data-view="power" aria-pressed="false">Supply loss</button>
+    <button type="button" data-view="cost" aria-pressed="false">Build or buy</button>
+    <button type="button" data-view="loss" aria-pressed="false">Shared failures</button>
+    <button type="button" data-view="scope" aria-pressed="false">What ran</button>
+  </nav>
+</header>
+<main class="wrap">
+  <noscript>Enable local JavaScript for playback. Read the <a href="GEARBOX.md">motion study</a> and <a href="REJECTION.md">power study</a> directly for the results.</noscript>
+  <div id="error" role="alert" hidden></div>
+  <section id="bench">
+    <div class="intro">
+      <div aria-live="polite"><h1 id="title"></h1><p id="finding"></p></div>
+      <label class="select"><span id="trial-label">Motion test</span><select id="trial"></select></label>
+    </div>
+    <div id="facts" class="facts"></div>
+    <div class="bench">
+      <div class="panel plant">
+        <div class="row spread"><h2 id="plant-title"></h2><button id="scale" type="button" class="small" aria-pressed="true">Enlarge swing</button></div>
+        <div id="scene"></div>
+        <div id="readings"></div>
+        <div class="detail"><h3 id="detail-title"></h3><p id="detail"></p><button type="button" id="other" class="link"></button></div>
+      </div>
+      <div class="panel scope">
+        <div class="row spread">
+          <div class="row" aria-label="Signal source">
+            <div class="switch" id="axes">
+              <button id="a" type="button" aria-pressed="true">A</button>
+              <button id="b" type="button" aria-pressed="false">B</button>
+            </div>
+            <select id="signals" aria-label="Signals"></select>
+          </div>
+          <div class="switch">
+            <button id="full" type="button" aria-pressed="true">Full run</button>
+            <button id="close" type="button" aria-pressed="false">Zoom in</button>
+          </div>
+        </div>
+        <div id="graphs"></div>
+        <div class="playback">
+          <div class="row">
+            <button id="play" type="button" class="main">Play</button>
+            <button id="prev" type="button" aria-label="Previous recorded sample">‹</button>
+            <button id="next" type="button" aria-label="Next recorded sample">›</button>
+            <select id="speed" aria-label="Playback duration for a full run">
+              <option value="12">12 s replay</option>
+              <option value="4">4 s replay</option>
+              <option value="40">40 s replay</option>
+            </select>
+            <output id="stamp" for="cursor"></output>
+          </div>
+          <input type="range" id="cursor" min="0" max="1" step="1" value="0" aria-label="Time in the complete recording">
+          <div class="row" id="jumps"></div>
+        </div>
+        <p id="explain" class="small"></p>
+      </div>
+    </div>
+    <details>
+      <summary>How to read this recording</summary>
+      <div id="method"></div>
+    </details>
+  </section>
+  <section id="cost-panel" hidden>
+    <div class="intro">
+      <div><h1>How much can the missing interface cost?</h1>
+      <p>Compare a commercial drive with a custom controller under the same installation assumptions. Move the adapter price to find where the cost ranking changes.</p></div>
+    </div>
+    <div id="price-choices" class="settings"></div>
+    <div class="comparison">
+      <div class="panel">
+        <h2 id="price-title">Installed control system per robot</h2>
+        <p id="price-scope" class="small"></p>
+        <div id="bars"></div>
+      </div>
+      <div class="panel side">
+        <h2>Price of one adapter</h2>
+        <div class="row spread"><label for="adapter">Per purchased motor</label><output for="adapter" id="adapter-value"></output></div>
+        <input type="range" id="adapter" min="0" max="250" step="0.01">
+        <div class="row"><button id="estimate" type="button">Use estimate</button><button id="tie" type="button">Match custom cost</button></div>
+        <div id="price-result" aria-live="polite"></div>
+        <p>The adapter pays for missing measurements, current checks, independent shutdown, energy storage and brake control. A lower price needs a credible way to deliver the same functions.</p>
+      </div>
+    </div>
+    <details open>
+      <summary>What the prices include</summary>
+      <p id="common"></p>
+      <p>These scenarios include cables, mounting, shared power control, cooling, data links, assembly, testing and installation labor. Price changes leave the reference mass fixed. Motor and gearbox cost, battery, structure and product development stay outside this ranking. The cost grid covers eight and ten cells. Use the separate <a href="RAIL-CHOICE.md">nine-cell study</a> for its operating limits.</p>
+      <p>Commercial examples use moteus c1 and x1 units with the modeled additions. No drive has demonstrated all the required protective functions. Read the <a href="ECONOMICS.md">cost model</a>, <a href="BUYER-RATES.md">drive limitations</a> and <a href="../../revc/evidence/economics-robots.csv">source estimates</a>.</p>
+    </details>
+  </section>
+  <section id="loss-panel" hidden>
+    <div class="intro"><div><h1>Which joints can fail together?</h1><p>Two joints may need to support each other. Changing their wiring can change how often a single failure removes both. Counts show which failures matter. Their probability is unknown.</p></div></div>
+    <div id="loss-choices" class="settings"></div>
+    <div class="comparison">
+      <div class="panel">
+        <h2 id="loss-title">Single failures affecting both halves of a support pair</h2>
+        <p class="small">One square per distinct set of affected motors. Several component failures can affect the same set.</p>
+        <div id="masks"></div>
+        <p id="loss-note"></p>
+      </div>
+      <div class="panel side">
+        <h2>Two urgent heavy joints</h2>
+        <p>For the separate nine-cell, 12-to-1 supply study, each needs 40 A of motor phase current. Spare supply capacity in one section cannot reach the other.</p>
+        <div id="supply-options"></div>
+        <div id="supply-cost"></div>
+      </div>
+    </div>
+    <details open><summary>What remains shared</summary>
+      <p>Each synthetic support pair consists of two heavy or two arm joints. Neighboring pairs occupy consecutive slots. Separated pairs occupy slots halfway around the list. Motor count and electronics stay fixed.</p>
+      <p>A global stop still withdraws torque from every motor. Losing the planner interrupts all new commands. Both are excluded from the counts. Mechanical support, separate energy sources, wiring independence and interruption of a real short still need evidence.</p>
+      <p>See <a href="CONTAINMENT.md">failure grouping</a>, <a href="SUPPORT.md">unpowered support</a>, <a href="RESERVATIONS.md">power requests</a> and the <a href="../../revc/evidence/containment-groups.csv">recorded counts</a>.</p>
+    </details>
+  </section>
+  <section id="scope-panel" hidden>
+    <div class="intro"><div><h1>What the simulations establish</h1>
+      <p>The tests execute control logic against modeled motors and electronics. Each view answers a different question. No physical board or robot took part.</p></div></div>
+    <div class="report panel">
+      <h2>Joint motion</h2>
+      <p>Verilator executes the field-programmable gate array (FPGA) logic that receives encoder data, checks angle and current, regulates current and issues switch commands. A simulated local software task sends current targets every 0.5 ms. Two moving loads, compliant gears, windings and switch timing close the loop. See <a href="MOTION.md">motion</a>, <a href="GEARBOX.md">gear ratios</a>, <a href="HOLD-POSITION.md">friction</a> and the <a href="COMBINED-PINS.md">signal boundary</a>.</p>
+      <p>Alignment, initial permission, some conversion and sensor behavior, power and support conditions come from the fixture. The motor and output angles in the animation are simulated physical states. The trial does not execute the proposed regional processor firmware or a purchased drive.</p>
+      <h2>Supply loss</h2>
+      <p>A separate logic and circuit test imposes speed on two motors and disconnects a modeled supply. It records switch state, terminal voltage, phase current and protection response. It does not predict the final position of a free joint. Read the <a href="REJECTION.md">disconnect tests</a>, <a href="ISLAND.md">passive current study</a> and <a href="DAMPING.md">switching spikes</a>.</p>
+      <h2>Cost and failures</h2>
+      <p>The <a href="ECONOMICS.md">cost scenarios</a> and <a href="CONTAINMENT.md">failure groups</a> compare designs before layout. They use assumed prices, bills of materials and synthetic limb assignments. No option has a measured failure rate, qualified support, proven cooling path or complete timing closure.</p>
+      <h2>Rebuild the review</h2>
+      <p>See <a href="../../revc/README.md">replay instructions</a>, <a href="../../revc/evidence/review.json">source identities</a>, <a href="INTEGRATION.md">integration coverage</a> and <a href="../../VERIFICATION.md">release gates</a>. The preserved A and B boards remain on hold.</p>
+    </div>
+  </section>
+</main>
+<footer class="wrap row spread"><span id="identity"></span><span>Offline study · No fabrication or operation authorized</span></footer>
+<!--DATA-->
+<script>
+'use strict';
+<!--CHARTS-->
+<!--APP-->
+</script>
+</body>
+</html>

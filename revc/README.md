@@ -295,3 +295,5 @@ Run `python3 -B -m revc.formal_run ratio` then `python3 -B -m revc.gearbox` for 
 Run `python3 -B -m revc.native friction` and `python3 -B -m revc.hold_position` after `revc.gearbox`. The [loaded stop tests](../docs/rev-c/HOLD-POSITION.md) cover the paired motion, static torque limits and counterexamples.
 
 Run `python3 -B -m revc.containment` to compare [shared failures and independently sized feeds](../docs/rev-c/CONTAINMENT.md). Run `python3 -B -u -m revc.check --keep-going` to attempt the complete list serially. It fails on any failed command even when later commands succeed. The default still stops at the first failure.
+
+Use [the local review](../docs/rev-c/review.html) and [reproduction guide](../docs/rev-c/REVIEW.md) for motion, supply, cost and common failures. Run `python3 -B -m revc.review --require-traces` and `python3 -B -m revc.view_probe` after the original simulations. The browser check uses an isolated headless Chromium profile. The initial test used Chromium 159.0.8154.58 on Arch Linux. The page is self-contained.

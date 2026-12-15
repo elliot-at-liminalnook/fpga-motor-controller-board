@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C review evidence.** Bind the [interactive study](docs/rev-c/REVIEW.md) to original recording hashes and score tables. Show permission, command, winding current and mechanical response separately. Preserve failures and identify any skipped reproduction.
+
 **C failure comparison.** Map indispensable supports to each [power, permission and command path](docs/rev-c/CONTAINMENT.md). Count shared outages and lost capacity when splitting feeds. Preserve external support through a common stop and separate treatment of stale commands.
 
 **C powered position trial.** Judge [gearbox compensation](docs/rev-c/HOLD-POSITION.md) by output position and transmitted torque under both signs of load error. Preserve command expiry, current and contact limits and independent support.

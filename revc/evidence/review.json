@@ -1,0 +1,326 @@
+{
+  "clips": {
+    "motion": {
+      "H_free": {
+        "samples": 475,
+        "sha256": "906c8ccb7d1d8f1edc07db4948243c12105859755641b6f57a553cdd484fab08",
+        "source": "b30fece285e25ee1bc3d00a4d4c210b92fc4b3a9490afd2c77c795d7113a7aee"
+      },
+      "H_wall": {
+        "samples": 520,
+        "sha256": "7d93399ecc1a8d171bb1d8de85e529e3cd98d010fd04ae81e411dc0877bd4dce",
+        "source": "dfc4dbc2879f6c721ac4abef9ced0a7392738cb7c4459707bf9bd5f1daba94ea"
+      },
+      "P_free": {
+        "samples": 480,
+        "sha256": "1ca125b721e6a4eaadef356c0387b80099819610f47b199bca22b23e45d7850c",
+        "source": "8a0b0ee753c39323e94411c6228022104bf070630428f05d9902de027933239d"
+      },
+      "P_wall": {
+        "samples": 521,
+        "sha256": "49717c4681b1453ea4fcc3c8115aabc5c68b264a307c306215ade1a168f39e0a",
+        "source": "d6433bf0f64741f79462546dd6296fd15cb8a04ea01592ce41b8e3192bdc8079"
+      },
+      "arm_free": {
+        "samples": 474,
+        "sha256": "0bcb5e79ce246d70531886b1a25e59392e44eb8426f9f28c28ab047f0c63ec26",
+        "source": "4370dcb383a452223a857ddd9444560c4dde1342e618dfcc3f0500c7c128c374"
+      },
+      "arm_wall": {
+        "samples": 522,
+        "sha256": "42119c0a7b9cd652c4e9900495a1e80bfef15a772d3205dd9f84e157b3d5740a",
+        "source": "e17a953861967f85cf6a343f836b87ff9fd30ba03f50cb2501f2bc4aaf9da2b6"
+      },
+      "g12_disconnect": {
+        "samples": 296,
+        "sha256": "2c9814647120656cac575f30725122ef425e93a8f82eb502cdeb6dd3ead613ae",
+        "source": "d5bad60e6016dc5b8647020496753b2e37f20255060dc1150cdafc347ac3f244"
+      },
+      "g12_disturbance": {
+        "samples": 330,
+        "sha256": "b7f4545e41a9c5c8d3a8ded509a38501fa36417ca87788ba614ad7cb16195b43",
+        "source": "01130d271125009ca717c761495b8a64753f0f178c42024f49f409f34db58a70"
+      },
+      "g12_disturbance_no_feedback": {
+        "samples": 329,
+        "sha256": "4edb05d667d59442ce4c82ac897289f10d8c26aac5fb9344011337f93ffe5a71",
+        "source": "522b648f5052d55ade941ed87a5e130a3d6e6bf7d10e545dc9ed69da597c6249"
+      },
+      "g12_free": {
+        "samples": 461,
+        "sha256": "f03be987fb61c1ef59c6cf42ab920e0434df980fb3cf9e90ff7d37d1d2766348",
+        "source": "03384e0604360acebfdebcf37ae43cb72cc9bcc6de44b522ac65780a67dcbd69"
+      },
+      "g12_gravity": {
+        "samples": 472,
+        "sha256": "51e389a3c1a1727a2e2cc34307ff1c7abf7faafb1e9ecc83db13d6297a9ec46c",
+        "source": "0f8ee267d9864b44a44dc27209c974a7203f9096162a914d2dc490feda0f62b7"
+      },
+      "g12_gravity_b1000": {
+        "samples": 472,
+        "sha256": "5a306960bcc8250e0b68e1da845b6d2b5c5409246bc6d1911b6aaf7c0904edad",
+        "source": "93d2941c760197cfa8fa6de4c65f8c5f033ac8a8da2d08eb831e1e958603137b"
+      },
+      "g12_hard": {
+        "samples": 543,
+        "sha256": "a357cdc47d3eee5318d873683d403dafd0fbc41721f0c578456a38996d9b9486",
+        "source": "662782b5e42347eb27a1d2cc023f00e7a7e92aeeded4375e39409f15f6673ac7"
+      },
+      "g12_hot": {
+        "samples": 463,
+        "sha256": "8656d299d614df63e6a49936843eaf1069570986eb622cea6d0ecf8494a4c7c2",
+        "source": "e65d8f863d4030e3f0b4589c54c1c06f38dd67c2c93e3dc50ebba3b9a1e68fe7"
+      },
+      "g12_lost_b1000": {
+        "samples": 345,
+        "sha256": "dc096a1066c23dca493b5ed1a999c53da9144e337480013a41a89bfb837cbc27",
+        "source": "efcc56551b7e74951d63746c71ae075c9ea62a0fe79ae78a9ea30ab7966b77c4"
+      },
+      "g12_play15": {
+        "samples": 276,
+        "sha256": "3041471f6e60bae6ca665f234e9c377476e8c6fbc8010b1b27c9948f1891ee5c",
+        "source": "eae18a5bd46bf6b5694a27a96a8adc840f6291af329dc46be3b5f32964ff034e"
+      },
+      "g12_power": {
+        "samples": 257,
+        "sha256": "bfcc1850c46b6037e91c4cead48ec9bfc9ff36db5ec09f257e68d9cd46fe1558",
+        "source": "757076a97ecd599902ee51cccc53219b75e993da78b83ab75f2fbfd1f2301e88"
+      },
+      "g12_slow_wall": {
+        "samples": 792,
+        "sha256": "2faa0430a7028424e56aa02750886ef9ca94424909da1dac736a84ba03e845d0",
+        "source": "e12ef3e409ed060471e382c5c23b41331e307d1bc4c14fe57def12594b5d7bf6"
+      },
+      "g12_tiny_wrong": {
+        "samples": 462,
+        "sha256": "540e8f03476c36946554cec6aa380a1de14f37918147bb046beb06d201dcefca",
+        "source": "647cf0b7bf7e189a2f67668afc9a8fc48384bc9272be9cf3a8e35462f41a9e33"
+      },
+      "g12_wall": {
+        "samples": 504,
+        "sha256": "a441153f9d54cc37ac432fa718d28b0958a38e714471c67285b9b001258de665",
+        "source": "bf9445419c6a0166ce253f036ecc5c872d410ab25970966eee2ce7ffc92881c0"
+      },
+      "g12_wrong": {
+        "samples": 196,
+        "sha256": "7403d836bb3a2e1318519db3d6f4764171e1568838490725b132960111479b98",
+        "source": "8b1a7284932ec920db1adbf3ed604135415482772920b42c2ee6cd87f87b0472"
+      },
+      "g8_free": {
+        "samples": 462,
+        "sha256": "fa744a1aff1fe38e2030571cde2b7b815d3b3c880c72fa5a064bc463edf594d4",
+        "source": "baeea2647a2c15fc9957825c404150b6bdb540904438711a7a8fa6ec6efd73c0"
+      },
+      "g8_gravity": {
+        "samples": 470,
+        "sha256": "4cc2ab10939ec4bf484ff5d87e3cdee4cb82616e5093560698475b2970fdc30e",
+        "source": "d83625110cb80d982d66ad36237bcb6a8963d8e96c62c7593fc0b8bf5ed8c9de"
+      },
+      "g8_gravity_b1000": {
+        "samples": 475,
+        "sha256": "3a7b7f5ba1a215e33c08992c7dd5e5cefa2e4ce83902655d502bc26330d32928",
+        "source": "cb46cd96be82551c92cb7132b21812d9b9a9de8920b974d3b392ce5b5db1f573"
+      },
+      "g8_hard": {
+        "samples": 510,
+        "sha256": "ef5fd6355f91ddb17a3647eb4246527ed847536d2e2c6854fd1c0242acc347fb",
+        "source": "1c7a1ec78e7fc68930e1b76221a93d8993126b111f8a295fe2f2fdcafb53b3a3"
+      },
+      "g8_low_eta_b0": {
+        "samples": 468,
+        "sha256": "8b5e1d162c5ea1d546f093eb85323974af36b3f279093db54ae9b0dec27040cd",
+        "source": "84f7ec93af7b9eb4bd187686d909fae75ff4c88b20e78c168a6acf9533886ce0"
+      },
+      "g8_low_eta_b1000": {
+        "samples": 467,
+        "sha256": "7a8ca0cec93c8bb19f92ef5b8571280a938fb9b47b2dd60deae819dafd967613",
+        "source": "cfe0d43917d94ab98eb1395883fd2f6cb0b0951900f36ef4623299d46e2a74aa"
+      },
+      "g8_play15": {
+        "samples": 245,
+        "sha256": "c218369861802c8f1f342704202e75f5ef3ac6dbee763b6159351c8ec37754f5",
+        "source": "d6a1470b39a2aa66e36587562bd55d944bf273ad4a266d2a22dcbfc7a021b833"
+      },
+      "g8_wall": {
+        "samples": 506,
+        "sha256": "d91f49f985c786dba72a6cd00bb0f9caec8cfe9d6d4d14ebcc50dcd067c8876b",
+        "source": "aa12e9f77233276b6db2f26fcb9fff078dab7699f3c96200861b27c2b4b97012"
+      }
+    },
+    "power": {
+      "absent": {
+        "samples": 2950,
+        "sha256": "de55cb24cf9b379f2c8900068f6dc99c48c128e05aabb8f41c788561bb35efbe",
+        "source": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455"
+      },
+      "braking_settled": {
+        "samples": 737,
+        "sha256": "3f5c43376ff6589a3d99f63f9233d654330abdebfeedfa0aa271eb7fc02ce837",
+        "source": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455"
+      },
+      "drive": {
+        "samples": 2950,
+        "sha256": "ad9155d9e096c156266322b21dd13475811026099e7247a609d16fea99657986",
+        "source": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455"
+      },
+      "driving_settled": {
+        "samples": 737,
+        "sha256": "291d6b2a7ba18154bb36a87d716fb5a192fa09273fbe376b497e39b0e8b6d534",
+        "source": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455"
+      },
+      "passive": {
+        "samples": 2950,
+        "sha256": "30e8e69fddcfdc351d460dd44208dfa51b0637f427426b54ab8df7f059e6daf4",
+        "source": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455"
+      },
+      "pilot": {
+        "samples": 1475,
+        "sha256": "eb1ffa63852c672308b293b5c8784106d74db09fce1a12e7f26b59df701c6127",
+        "source": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455"
+      },
+      "reserve": {
+        "samples": 2950,
+        "sha256": "2724392b709fa0cf1092c636d8fc93519bbd9180df89fc5621f33d4c36b56243",
+        "source": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455"
+      },
+      "shunt": {
+        "samples": 2950,
+        "sha256": "c6f3ff09ba58d48b9138d5a78d338716c8fcfe78e964a9d657e32dba95bf2158",
+        "source": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455"
+      },
+      "shunt_welded": {
+        "samples": 1150,
+        "sha256": "b6082c71014ce3bd899f7f50364d4a53882bed3b70a7878016514c39dd1fe55e",
+        "source": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455"
+      },
+      "stopped_clock": {
+        "samples": 2950,
+        "sha256": "afedbaa342aa18c029e9b6b6f7222a11c0675751fa6f89872e7faafc19714ec7",
+        "source": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455"
+      },
+      "unreported_interruption": {
+        "samples": 1475,
+        "sha256": "860837335b4e64b815b6777be7b3151c2e58d1a4a1c98241e5f9c51cf7eb1988",
+        "source": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455"
+      },
+      "weak": {
+        "samples": 1475,
+        "sha256": "45b232068fa62c80376d9d3f88b59060d1dd36272a6121acd8dc9d4fdb1cbc83",
+        "source": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455"
+      },
+      "zero_settled": {
+        "samples": 737,
+        "sha256": "a70f6fe3396bb1f8d3ef1419c9c4f9cad308e230b0b6315e9436f8a36fa6473b",
+        "source": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455"
+      }
+    }
+  },
+  "data_sha256": "2044107c583899979f24903e0a2eacc1e1f4d3b295fc75e4e97f922089d1791f",
+  "html_sha256": "abfd13eaa4fafb9b970f81bd7762478d17a8e185b94f208b1e412b0d7ae33fbe",
+  "inputs": {
+    "fpga/dual/rtl/foc_core2.v": "0878856a3a7a5978f3d3eaa191f725d30bb6b4044735948c57faee1969d53e6f",
+    "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
+    "fpga/trial/rtl/pwm3.v": "e9106ff126903087d72830f5c53da96f95ac0fbad871b0620109f5c56c94952d",
+    "fpga/trial/rtl/sin1024.hex": "6f68f32afdf43cb8cbe6ff7bf4db155282d8ebf8783b94ebf690a5cd0d137060",
+    "revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "revb/rtl/correction.sv": "cda66f75c82cb4e2b5ca74c142c319395835afe360729ae801eb73a8d572f955",
+    "revb/rtl/pair.sv": "cbb35c3b4bd2013eb8beef36d0294ca79ab7e3844b5afacd99508c3e728851d5",
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/commercial.py": "c171c4da7bee8d2c6daca493ddc684c689c71ce4e94644c9f726be6af4312eea",
+    "revc/containment.py": "623a0327ffac02119e4e3e07f17828437b2428288f43502eafe6775df5d00f2a",
+    "revc/distribution.py": "f2b206c9c31e265706665129ee0e18838e162bbdf92633fdb64a70add66be451",
+    "revc/drive_heat.py": "2cfea406678a3808dcaa6111541616e4b1f9f551799ce48f922797f70eadb5f4",
+    "revc/economics.py": "88c91e93333ef21899c2226e5173cf1ab1cec41258198765a90bc7edaf4f32cf",
+    "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
+    "revc/evidence/containment-groups.csv": "e0fe04a2316c1368be73af63160df7c673c49ceca881beebbc0f1fbfff080d9b",
+    "revc/evidence/containment-power.csv": "5ebf6ed6735b836c88f55d0e57e248a3878a27ecc43fdda88bb65cf1ebcd4a3a",
+    "revc/evidence/containment.json": "f765c8e09039624cd68a9c327a2a18bf2dde644cc5426df106ac361dcdada308",
+    "revc/evidence/distribution-reference.csv": "aefccde349894f73fac4a19cca09ecd7b0691d916aad8cdfc1cae37d04afbc01",
+    "revc/evidence/economics-robots.csv": "856e0e7a3a0ebe1d8749cc88844b0749333a35782149c6a9cceeebff716162a0",
+    "revc/evidence/economics.json": "f4b9f1353805358925bf7229803b402fb66997778d5991a6f6168c7e1df67bd9",
+    "revc/evidence/formal-ratio.json": "139fcd82e627a18bcef768d702affcaa60be7962caca761d9545dd7b7652d9f4",
+    "revc/evidence/friction-test.json": "2f33328eb537937b0eb2d74972fef93760fdd74797f732ef0850fd1323918c71",
+    "revc/evidence/gearbox-motion.csv": "98cebea69aa6da66e27f0c6f3f184c31f71b93c6c0e2b0bd4c6163334473fea1",
+    "revc/evidence/gearbox.json": "a81263e25a367d0d8a6e7770cde79201ef262c9f6bf13e61cc7157ec4cc5e4a2",
+    "revc/evidence/hold-position-trial.csv": "5bd5a8d2c9226b4f3b53a313deff69f735daa5d2dd1b5a6c3c3bbf6ffd89473f",
+    "revc/evidence/hold-position.json": "6c8b5826eb992147aeda5a7f83a202ba5f6e9f4d895c1d1d4a2ecf16ccd6726a",
+    "revc/evidence/motion.csv": "872fd22e4e6ec82224f379a243b768b885bebc984343f3a91a89cf9a11f8679c",
+    "revc/evidence/motion.json": "e8d6c31ed0aab57f93e0cdc0f78178c91915fdd1aa823ca78eb4e0aba8e881f4",
+    "revc/evidence/permission.json": "4b91e5c2d12698f8dd83fb06ecb3ae5d2ad75a3f67ac09c9061593376c50df34",
+    "revc/evidence/pins.json": "30cc6a3a4d1ba95448e5e35e8cdeabd6fb79a32db6bac142ac8323ae6af1c71a",
+    "revc/evidence/rail-choice.json": "7b0422f06904d283ef128d4fba6be68e0c0d42a8c2c7722ddaa8afda2b7be4ec",
+    "revc/evidence/reject-trace.csv": "2c44a68363a129e2e20b22703788c9c77e5bab4e27f0a896660dfdbb4a3b7455",
+    "revc/evidence/reject.csv": "9f10ae5eb48b1ab0b50228a9afb23938d78e8aa0f70696f60f6bc96b35dc3e96",
+    "revc/evidence/reject.json": "0848fd78e6e9872e6d3cbe7b164f7e2396b9c985741e7a154b8cbf3447e1736d",
+    "revc/evidence/reservoir.csv": "a42d9f6efe59ec3d694f836e9192a7a3189f9efe432df0448e2af105fa16898d",
+    "revc/gearbox.py": "d000db94c592ac1727112363a0a8be400c73dfc00f5c8ea1efdefebfa559a2ec",
+    "revc/harness.py": "dcd07ab4d02a8bceebea7480a04859a0bacedb66fab782799d347dea9d5e2ff8",
+    "revc/hold_position.py": "a76cabe81bd197ab25bee0179c95e35c38059aba68d6e594bfd1baf1848c967f",
+    "revc/installed_power.py": "7d11d5bd3cdc20acb0fb32134bb36171143d76e9543b698a2f04dc13efa6b8ef",
+    "revc/joint.py": "5af94d3a5144edb28abbe8143616091bc2c069a3e2d6065b3218dfd1b2cc4ab4",
+    "revc/out/variants/032a581daddd073d6c/node.sv": "032a581daddd073d6c6f2f4093eac542966cadcc5138a4c5a7307a989da64651",
+    "revc/out/variants/2765c9083df810ccc7/machine.sv": "2765c9083df810ccc744cc50fd9c8cb45c7f131cdfa157d8809063af66f2453b",
+    "revc/out/variants/2f84dbb8f8b02b9090/pair.sv": "2f84dbb8f8b02b9090faec988a77cfff149dce73b28590bb412b80863de4b606",
+    "revc/out/variants/6a58ed716b0d012080/serial.sv": "6a58ed716b0d01208064d723da0363242ddb1f95fc79e20189d2d78a833a9488",
+    "revc/out/variants/6ecb81cf3f2d3b98e4/serial.sv": "6ecb81cf3f2d3b98e42f3adec4663f4670cd26d8287f8d35428ce685f564fc7b",
+    "revc/out/variants/7fe633cc39dbf29035/tactile.cpp": "7fe633cc39dbf290350da12b931abbc1a81b3e004885b0d7d48547f9f71c23bd",
+    "revc/out/variants/8d92fe65080f13cfc9/tactile.cpp": "8d92fe65080f13cfc943f3190778e208440b8eb843227c1a2e5ee8bb159f2ea9",
+    "revc/out/variants/a2cbbb9a84537ab744/machine.sv": "a2cbbb9a84537ab744c7b79cfe2f3929edde9eeb83e6463147010cc468b6c118",
+    "revc/out/variants/c206d4a775323270e3/node.sv": "c206d4a775323270e31060621b203570d5ee2e8465df0060136d942fbca9d0cf",
+    "revc/out/variants/c705e731665f122b13/foc_core2.v": "c705e731665f122b13767911e6db1ca07d097a5a238140f2e24cd3cc71412c42",
+    "revc/plant/articulation.hpp": "54aec34a93b6def04990b241938a5aa10f8d259989c8bc8cccc771bf7a005211",
+    "revc/plant/bridge.hpp": "ea86feb0d4339ae28406f9170a3a00dcff590e5f8b43eabf695e589980a930e1",
+    "revc/plant/carrier.hpp": "5b1744ef5c0e9ecdb8e611c7168e7a338e908d839838e71322d50ae9fc0ea95c",
+    "revc/plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "revc/plant/friction.hpp": "5805670473ffea14ac43778e3f69c0a1f1103d694757557747b6cacebd08e48a",
+    "revc/plant/lab.hpp": "270a894106c73ee8629b726130636f426b77abaac7a3e95c5dad733aaad18862",
+    "revc/plant/link.hpp": "45fe9b72a89d455b6a2d92b038d142216608de23f2a9fb7c11d6d6f218569109",
+    "revc/plant/loadcell.hpp": "f26ae29a8320e0b2de43ed50410dbbd59443ddc3a5e65b7b96c47134eb3442bf",
+    "revc/plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+    "revc/plant/permission.hpp": "10dcbb46d06756997cd1f36d75313535d22000ff23f14bc4ca5a7e92095d6c4c",
+    "revc/plant/permission.inc": "1018290cf7850f9ef60290805095b2024d262eaf5797d7e1b784153d6bfcb6fb",
+    "revc/plant/pins.hpp": "5d00e5cbd9b42c896c88ec6e7bb4cde1c66ad7220f98436cdcf23411acd83c83",
+    "revc/plant/range.hpp": "aa28d5c4aa02f5534476cb0092d233879b743f60879ad5c77cdfa6e02c4ebc38",
+    "revc/plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea",
+    "revc/plant/sites.hpp": "6dd6fa928b6d01033624ccfc1b2a692dfcb54c6e550c3c2fd693d36829687a4e",
+    "revc/plant/supply.hpp": "0fd774e1494b4fc56a2baf8b45e97a960c79a78059a19f6bebd186ea47f354e8",
+    "revc/plant/witness.hpp": "3dce3d9655609f4f3a748cc07dde632b304d0e26e3f83fb1c3fc83aa49c11566",
+    "revc/population.py": "1a764ca98ad16d466f387e410831b468942c3a4c0a10df907541a86b6f39d432",
+    "revc/pricing.py": "5a06b084db42d3a265716297331654d7871079a37c29dedc3a40100d59fa6cd2",
+    "revc/rail_choice.py": "4d32bffaf9c3ee99ea4ddf9161ffdf6ba5496f943d7e8ee0b648e7dd58388b36",
+    "revc/reference/assembly-counts.csv": "0598ec47fc1aa53cf71368ef4bfba20832bc70afa52a76630c9bf2ee5a1ce3ab",
+    "revc/reference/assembly-prices.csv": "8e700132c0a0f0db110fabc70c3aaa1c99fbee7639147d7e7b9347ef8ea40d2d",
+    "revc/reference/brakes.csv": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef",
+    "revc/reference/catalog.csv": "6efb9bfe8b072ad8e7024fc7d36c2f1cac253e842839ae27d6788f7d64abce05",
+    "revc/reference/conductors.csv": "de4433a71723ddd84c4bdecbccd7e9686f83a4a5cb73a982a6478d29c24e3d68",
+    "revc/reference/cost-blocks.csv": "ebac9e80b8d5a09d3c9239881348e0e17e57d05cca4444b2c87a525104e0d181",
+    "revc/reference/install-budgets.csv": "2cad89f7c2f37f377173bdc278df0bb654ca01b38d61bcc4c75cef01af49c5ee",
+    "revc/reference/interface-prices.csv": "15d77768e1fb7fd2fb1a449ba7539a1805afa9c3ad38db538ba5bfd8e701d18b",
+    "revc/reject.py": "c7c8aabdbb4652dfa95d7b9f8cf4c99e5e05d38d99f6f68a5b813561a8c08b87",
+    "revc/rtl/acquisition.sv": "5a3d64710e8fdb0e05a942198c76d9e5f7f09bac6ae402b83882248f8cac1c82",
+    "revc/rtl/frame_pwm.sv": "98f7281154e69036a822de0d6871b201041434ff8f63cc3661eb27ef7d6ee926",
+    "revc/rtl/machine.sv": "5625cde2e47dc5e03e9451bda0b6688f152a553c9df835e5bfedcb4f6da88da5",
+    "revc/rtl/node.sv": "b464245e0c1ee58b6c57e55630afd3a88b9d912810a85d38f09d6e2df4141c2c",
+    "revc/rtl/period.sv": "573f4f3b01b45754448d284a6664bc1dfeaae19b5e82bd01c2a01f45925866d6",
+    "revc/rtl/ratio.sv": "2405a39d5797bc6f67e572bf9714ac44175ea566b28c4ac8c2eeb4c021fde53e",
+    "revc/rtl/serial.sv": "13ab7e9d753c720e7952d602fe2d7fd151b8744ce21235b9751dde87ed20fd91",
+    "revc/rtl/witness.sv": "49475142c434127f1bf529e5d7c22ceec87e66f8bd2ec45173e1b29cb8d02f39",
+    "revc/tactile.py": "7a346b79101e3ed23da678b874456f94e25e2e3d10314bad75e5eb31abecd991",
+    "revc/tools/joint.cpp": "baa8fb167dd41cf34b210b8adf7f8445708f81894c2751330ee647b5cd541072",
+    "revc/tools/movement.hpp": "4f35e8ca50d9a990215c5eab878764e45c0c29509a7abadda4836ab59b0176f9",
+    "revc/tools/reject.cpp": "2a804306a49393ae1a579f86256aa258c24e91a80271dce7bc9414588cafa1d9",
+    "revc/tools/tactile.cpp": "9e751608219e88f966e9bbc6ae2cf92338a4476466c125c537f9aa4befbdaa6c",
+    "revc/tune.py": "2f6317e2318eee46e5f3a53702ec0a367c6c8a844303cfbbaad952151ab3ce80",
+    "revc/variants.py": "8bc6c16c4094bd3168cf0975214dbc9e1c840a022225d1c26ffb16fd4fa248b1",
+    "revc/witness.py": "06dd78b74cdfc6e0beac9d83a582da553cae1a728f66b1687d7874260dcb2106",
+    "revc/workshop.py": "22cfe7bcc5bd2266d48a0d9b684252e67c6dd4506cca3a85f60687dcb47582ef"
+  },
+  "renderer": {
+    "revc/review.py": "7e6d1eac6e28e3ecae7e5bc9724a24020726ec4426bcaa390ce1b111c4d0f033",
+    "revc/view/charts.js": "79692b5a9dca385cc1077dec04c0ed85e5d4ebf49abd01c2a94c20ee85a79eab",
+    "revc/view/layout.html": "e532028ff49ad1b7122a64ef9326fee71c9b2045cef25c01ce54dd3b9c012f16",
+    "revc/view/review.css": "bdd6abf1fde7b08c2e2f72ce1506c246f7c053915d5ab13b726ecea5ad4f9cc7",
+    "revc/view/review.js": "65fd0989cae75a5d45106509b3bf0ee706c14aa027f96f1688b986ea3be46f30"
+  },
+  "revision": "a8ad32af9b6b2684886a4d54a7fd67173bed9036"
+}

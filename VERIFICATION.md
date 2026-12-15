@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**Check the [C review](docs/rev-c/review.html) against its inputs.** Replay the named studies first. Run `python3 -B -m revc.review --require-traces` and `python3 -B -m revc.view_probe` as described in [the trace guide](docs/rev-c/REVIEW.md). Account for every deliberately failed case. A successful replay confirms the recorded behavior, including any unsafe response.
+
 **Check all three cycles.** Reproduce the [first-pulse comparison](docs/rev-c/EDGE-COVERAGE.md), [independent repetition check](docs/rev-c/REPEAT.md) and [clock qualification tests](docs/rev-c/RELOCK.md) when changing motor timing or startup. Keep a deliberately wrong first, later and consistently repeated command. Require a fresh manual restart after loss of permission. Formal equivalence covers sampled logic under stated reset conditions. Keep clock loss, missing edges, independent veto and the complete timer-to-driver path open for hardware validation.
 
 **Check processor arithmetic, sample timing and sensor zero separately.** Repeat the [executed processor](docs/rev-c/PROCESSOR.md), [holdout](docs/rev-c/SAMPLING.md) and [false calibration](docs/rev-c/ZERO.md) after changing the control law, converter clock, angle estimation or motor. A count of executed instructions cannot close a real-time deadline.

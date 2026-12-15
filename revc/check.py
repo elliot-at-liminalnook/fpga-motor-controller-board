@@ -62,6 +62,7 @@ COMMANDS=[
     'revc.reservoir','revc.link_filter','revc.sharing','revc.can_model','revc.buyer_rates','revc.installed_power','revc.distribution','revc.economics','revc.rail_choice',
     'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint','revc.tactile','revc.transfer',
     'revc.formal_run ratio','revc.gearbox','revc.native friction','revc.hold_position','revc.containment',
+    'revc.review --require-traces','revc.view_probe',
 ]
 
 
