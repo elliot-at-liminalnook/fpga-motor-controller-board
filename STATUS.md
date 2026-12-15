@@ -196,6 +196,8 @@ The [speed check](docs/rev-c/BUYER-MOTION.md) confirms the normal 12 rad/s job u
 
 The [clearance checks](docs/rev-c/COAST-ROOM.md) cover 54,532 axis states. The slower stroke fits the example 15° room under the specified assumptions. A tight hold still needs a separate supported state.
 
+The [brake interface comparison](docs/rev-c/BRAKE-INTERFACE.md) identifies a possible slow shutdown after a single fault. The 15° trial needs a different response or more space. Include cycle heating, timing tolerance and two separately monitored release paths.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -1,0 +1,29 @@
+{
+  "inputs": {
+    "brake_interface.py": "b7b59889df4df8de9f524c67d93462e77ff560da2b9de6d597f0bf0158a40fbd",
+    "coast_room.py": "4dde062492f4c0884a9db3bacdb59b18d6e1cb7aaea628e917b13402dc9ec807",
+    "evidence/coast-room-cuts.csv": "631b8aaa95b805a0503d890db2fdd4e7e3a91b1c33ab41bab3f2d33a32a32f55",
+    "evidence/coast-room.json": "a78f136e0f7e13d28265cba0e4a43a71f6b2ff9b19a102ffc7718f1892064370",
+    "reference/brakes.csv": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef",
+    "support.py": "58e56ad59389ef866faf630dddbfb49a1de1512f7c0ff5f3d391a76355e516a1"
+  },
+  "papers": {
+    "mayr-8981": "2659aa7161921795633809f8bcea0b64e9058699fb420001f98ba9c06af3c078",
+    "roba-dc": "85c0be0954ed0fb43a8ea58c478d5702ce079f0b1531f7143639a40f96cadfb6",
+    "roba-sbc": "5fc79fbed030df3fecdfae4589308a8c0591d6b16c11ace4bf893cdd06bf0c80"
+  },
+  "tables": {
+    "coils": {
+      "rows": 7,
+      "sha256": "051dad3efed76f911657fcdd52039128b09d63e92da9020c117282391730414f"
+    },
+    "response": {
+      "rows": 360,
+      "sha256": "80f8f77c647be6d91a1ee1f668a46d2e90317d2e60b5f3255722cc4517316dc7"
+    },
+    "slow": {
+      "rows": 18,
+      "sha256": "91f485f5c59b0b7411a444a7e806c933b3a40a64fbc08fbd714e8bc25f0ec13a"
+    }
+  }
+}

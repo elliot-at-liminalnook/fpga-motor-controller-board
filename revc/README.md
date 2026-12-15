@@ -333,3 +333,7 @@ Run `python3 -B -m revc.buyer_motion` and `python3 -B -m unittest revc.test.test
 ## Check interruption anywhere in the recorded loaded moves
 
 Use `python3 -B -m revc.coast_room` after the held-motion traces and Mayr document are present. Run `python3 -B -m unittest revc.test.test_coast_room` for the independent numerical check. The [motion study](../docs/rev-c/COAST-ROOM.md) retains its conditional assumptions.
+
+## Include the circuit between the stop decision and the supporting torque
+
+Run `python3 -B -m revc.brake_interface --local` and `python3 -B -m unittest revc.test.test_brake_interface` for the [brake comparison](../docs/rev-c/BRAKE-INTERFACE.md). The original manufacturer files must match the [source log](../docs/rev-c/datasheet-log.md#coil-control-changes-the-stopping-time).

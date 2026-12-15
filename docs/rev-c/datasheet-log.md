@@ -369,3 +369,14 @@ The [interface comparison](BUYER-INTERFACE.md) checks both original PDF hashes b
 |---|---|---|
 | [TI DRV8353, SLVSDY6A, June 2019](https://www.ti.com/lit/ds/symlink/drv8353.pdf) | pp. 6–7 pins, 14 settling, 16 threshold, 30 table 2, 51–52 sense protection | `drv8353.pdf` `8bb3a1d29ec9ea079d0ef452a2a0c614511f37575756b11a03646d8a82ed758c` |
 | [TI DRV8323, SLVSDJ3D, March 2022](https://www.ti.com/lit/ds/symlink/drv8323.pdf) | p. 9 pins, 16 settling, 18 threshold, 32 table 8-3, 49–50 sense protection | `drv8323.pdf` `1f0e4231093b6bc299f814b345c3aa51d705a9518b296b138b90d2649735f484` |
+
+## Coil control changes the stopping time
+
+The [brake interface comparison](BRAKE-INTERFACE.md) reuses the [Cobot manual](https://www.mayr.com/produkte/dokumentationen/bremsen/roba-servostop-cobot/b.8981.en_23-11-2023.pdf) with the identical SHA-256 as the earlier Mayr copy. Check pages 15, 18 and 19–22. Confirm voltage, allowable pulse duration, cycle power, switching conditions and the freewheeling delay together.
+
+| Document | Sections used | Local file and SHA-256 |
+|---|---|---|
+| [Mayr ROBA SBCplus B.021100.2.EN](https://www.mayr.com/produkte/dokumentationen/elektrische-komponenten/roba-sbcplus/b.021100.2.en.pdf), 13 February 2023, includes Pilz PNOZ s50 1002194-EN-09 | PDF pp. 2–3 for module limits. Embedded manual pp. 16–17, 20, 25, 52, 68–71 for fault response, configuration, drive limits, delay and mass. Printed page n of that manual appears on PDF page n+1. | `roba-sbc.pdf` `5fc79fbed030df3fecdfae4589308a8c0591d6b16c11ace4bf893cdd06bf0c80` |
+| [Mayr DC modules K.001.V04.EN](https://www.mayr.com/produkte/dokumentationen/elektrische-komponenten/gleichspannungsmodule/k.001.v04.en.pdf) | p. 9, 018.100.2 ratings, pulse choices and restrictions | `roba-dc.pdf` `85c0be0954ed0fb43a8ea58c478d5702ce079f0b1531f7143639a40f96cadfb6` |
+
+The embedded Pilz manual required reading the rendered pages. Its extracted text is unreliable. Reconcile the cover and appendix ratings with the vendor for the exact configuration. Neither controller is a qualified component in this study.

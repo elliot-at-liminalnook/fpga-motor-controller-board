@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**SAF3 and SAF1 evidence.** Include both the normal and faulted brake-control paths, coil heating, release pulses and interrupted restarts. The [controller examples](docs/rev-c/BRAKE-INTERFACE.md) supply no guaranteed limits for this mechanism. Never delay a stop to obey a release timer.
+
 **SAF3 and CTL2 evidence.** Compare available travel to the energy and stopping response throughout a loaded move. Count shaft breaks separately from supply cuts and keep a test for the established support at rest. The [clearance study](docs/rev-c/COAST-ROOM.md) treats 15° and added work as trial conditions.
 
 **ELE1 motion comparison.** Report the limits from current sensing, applied voltage, power transfer and speed control separately. A candidate for optional double speed must also cover the earlier working load at its stated thermal condition. The [commercial speed screen](docs/rev-c/BUYER-MOTION.md) does not establish a rating.
