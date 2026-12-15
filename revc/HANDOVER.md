@@ -152,6 +152,8 @@ Use [complete load and sizing results](../docs/rev-c/INSTALLED-POWER.md) for ins
 
 Use the [explicit branch example](../docs/rev-c/DISTRIBUTION.md) for cost and wiring. The 48-axis simultaneous brake release exceeds the illustrative 142.5 A allowance. No claim of a qualified current interrupter, brake or power source follows.
 
+The [installed economics](../docs/rev-c/ECONOMICS.md) cover 288 cases. Preserve separate estimates for the missing commercial interface and extra custom development. Verify availability, overhead, common support and manufacturing yield before relying on the price ranking.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

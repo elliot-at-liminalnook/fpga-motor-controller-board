@@ -285,3 +285,5 @@ Run `python3 -B -m revc.buyer_rates` for the [stationary and moving-power ranges
 Run `python3 -B -m revc.installed_power` to reproduce the [installed power and wiring comparison](../docs/rev-c/INSTALLED-POWER.md). The [tests](test/test_installed_power.py) include brute force cable selection, an undersized prior reference, signed recovery, independent pulse integration and a check for duplicated series heating.
 
 Run `python3 -B -m revc.distribution` for [switch count, wire sizing and brake release](../docs/rev-c/DISTRIBUTION.md). Run `python3 -B -m unittest revc.test.test_distribution` for checks on parallel conductance, installed quantities and open versus release load.
+
+Run `python3 -B -m revc.economics` after `revc.distribution`. The [cost model](../docs/rev-c/ECONOMICS.md) uses recorded price tiers, estimated circuit blocks, assembly charges and installation services. The [inputs and digests](evidence/economics.json) cover 288 installation cases and nine cost tables.

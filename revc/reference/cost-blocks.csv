@@ -1,0 +1,15 @@
+block,cm2,parts_g,placements,feeders,joints,hand,xray,USD,test_minutes,assumed_scope
+watch,12,4,52,16,136,2,1,6,2,Reference supply clocks nonvolatile settings latch fast fault channels and gate veto
+entry,14,7,30,10,86,6,1,12,2,Branch fuse disconnect drive energy control and inrush provision
+services,10,5,48,13,144,5,1,10,2,Bus conversion auxiliary rails signed metering passives and independent authority
+feedback,9,4,42,13,118,4,0,7,2,Differential receivers load and temperature interface plus external protection
+brake,6,3,19,7,50,2,1,6,1,Local coil switching and sensing without release converter
+protection,5,2,21,8,57,0,0,4,1,Window thresholds interlock and diverse current feedback passives
+local,12,5,53,16,139,3,0,7,3,Pulse and sampling peripherals reference decoupling debug and motion link
+power-light,13,6,34,10,87,3,0,6,2,Three integrated power stages surrounding parts and sense passives
+power-heavy,23,10,62,13,153,3,0,10,3,Six discrete power switches gate network bypass and sense passives
+isolated,16,7,48,16,135,4,3,13,3,Isolated converter supplies signal interface debug and pair connector
+adapter,5,4,11,5,27,4,0,5,2,Adapter to finished controller plus health and stop interface allowance
+gateway,23,11,79,20,209,8,1,14,4,Local link conversion Ethernet magnetics clock RAM rail and interconnect
+logic,20,7,66,14,176,4,1,9,4,Paired FPGA auxiliary rails oscillator flash and two power connectors
+line,6,4,17,6,46,6,0,5,1,Extra line port magnetics and interface passives

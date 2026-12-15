@@ -154,6 +154,8 @@ The [installed robot model](docs/rev-c/INSTALLED-POWER.md) includes protection l
 
 The [distribution comparison](docs/rev-c/DISTRIBUTION.md) raises the 24-axis regional wire estimate to 1.96 kg. Releasing 16 example brake coils together requires an estimated 917 W at their converters. Their open-state load is 101 W.
 
+The [installed comparison](docs/rev-c/ECONOMICS.md) estimates $8,608 for a first 24-motor regional control system versus $10,285 bought with reference adapters. A lower adapter cost, volume, actual requirements or additional development changes the decision. No estimate is a hardware quote.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

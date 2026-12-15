@@ -1,0 +1,49 @@
+{
+  "assumptions": {
+    "area_scale": 1.0,
+    "arm_price_scale": 1.0,
+    "board_g_cm2": 0.34,
+    "board_per_cm2": 0.1,
+    "buy_storage": true,
+    "completion": 0.0,
+    "good": 0.95,
+    "labor_hour": 45.0,
+    "omitted_scale": 1.0,
+    "part_scale": 1.0,
+    "purchase_scale": 1.0,
+    "service_scale": 1.0,
+    "side_count": 1,
+    "spare_kits": 0,
+    "vendor_safety": false
+  },
+  "inputs": {
+    "commercial.py": "c171c4da7bee8d2c6daca493ddc684c689c71ce4e94644c9f726be6af4312eea",
+    "distribution.py": "f2b206c9c31e265706665129ee0e18838e162bbdf92633fdb64a70add66be451",
+    "economics.py": "88c91e93333ef21899c2226e5173cf1ab1cec41258198765a90bc7edaf4f32cf",
+    "evidence/distribution-reference.csv": "aefccde349894f73fac4a19cca09ecd7b0691d916aad8cdfc1cae37d04afbc01",
+    "evidence/reservoir.csv": "a42d9f6efe59ec3d694f836e9192a7a3189f9efe432df0448e2af105fa16898d",
+    "harness.py": "dcd07ab4d02a8bceebea7480a04859a0bacedb66fab782799d347dea9d5e2ff8",
+    "installed_power.py": "7d11d5bd3cdc20acb0fb32134bb36171143d76e9543b698a2f04dc13efa6b8ef",
+    "population.py": "1a764ca98ad16d466f387e410831b468942c3a4c0a10df907541a86b6f39d432",
+    "pricing.py": "5a06b084db42d3a265716297331654d7871079a37c29dedc3a40100d59fa6cd2",
+    "reference/assembly-counts.csv": "0598ec47fc1aa53cf71368ef4bfba20832bc70afa52a76630c9bf2ee5a1ce3ab",
+    "reference/assembly-prices.csv": "8e700132c0a0f0db110fabc70c3aaa1c99fbee7639147d7e7b9347ef8ea40d2d",
+    "reference/brakes.csv": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef",
+    "reference/catalog.csv": "6efb9bfe8b072ad8e7024fc7d36c2f1cac253e842839ae27d6788f7d64abce05",
+    "reference/cost-blocks.csv": "ebac9e80b8d5a09d3c9239881348e0e17e57d05cca4444b2c87a525104e0d181",
+    "reference/install-budgets.csv": "2cad89f7c2f37f377173bdc278df0bb654ca01b38d61bcc4c75cef01af49c5ee",
+    "reference/interface-prices.csv": "15d77768e1fb7fd2fb1a449ba7539a1805afa9c3ad38db538ba5bfd8e701d18b",
+    "workshop.py": "22cfe7bcc5bd2266d48a0d9b684252e67c6dd4506cca3a85f60687dcb47582ef"
+  },
+  "tables": {
+    "boards": "292bdc2cc34a714efd28fe741a78a129a6f08438f5b269e2a4171562db393453",
+    "development": "6332cfc984268938664c83197007dd2afe8206b8d733c3dc0a3d454498be1b72",
+    "finished": "d27d95591c5571397b3ccdb5692452a6713e7f35f5a85e858572c700e197af61",
+    "parts": "bc455f9dee6b213e74fb6333dd8c7f26aaeb2cc65098d653cafdfe53bbf97e03",
+    "robots": "856e0e7a3a0ebe1d8749cc88844b0749333a35782149c6a9cceeebff716162a0",
+    "sensitivity": "6f989a967cd4d7c49c53c4d809b26bdea3046ed17c7220ec24cd9223f4a9282a",
+    "services": "48d4ce1acfb2818036516ddf9841b0418c8666afdf3e72dd1ead0df4ba6449e9",
+    "side": "a9fdfef5862e2a3a416c522c1b0871820a37725c52a011b31bd0e033a93c49e4",
+    "yield": "81a1e9e2d502f570fa6b6d66cd25085c3858a6c7fc5767be4f249fafdce373e2"
+  }
+}

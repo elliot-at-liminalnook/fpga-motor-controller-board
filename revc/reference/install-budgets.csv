@@ -1,0 +1,38 @@
+item,USD,grams,basis
+DC pair,3.19,5.4,XT60H retail size proxy per interface
+motor pair,4.99,8,MR60 price proxy with assumed mass
+main ends,45,140,Main trunk terminations
+regional ends,14,34,Two ends and region distribution terminations
+sensor loom,7,47,Cost per metre for three measurement channels and temperature
+coil lead,2,17,Cost per metre for brake pair
+signal ends,11,19,Sensor brake and monitor mating hardware per joint
+motion pair,4,24,CAN FD or serial link per metre
+safety pair,4,24,Independent stop and power messages per metre
+industrial patch,5,35,Data uplink cost per metre
+data ends,4,13,Per uplink
+logic carrier,8,25,Four short links and hardware per group
+switch fixed,28,95,Shared dedicated switched network
+switch port,8,11,Installed edge port including uplink
+line port,40,65,Separate master interface
+authority port,16,23,Independent power and stop port per four drives
+supply supervision,120,300,Independent primary monitor and supervisor
+main control,180,620,Main current meter fuse contactor and precharge allowance per 24
+sink,180,600,Shared return switch resistor cooling and enclosure per 24
+release converter,13,27,Additional pulse power capacity per supported axis
+attachment,5,17,Mounts fasteners and insulation per controller
+plate P,4,15,Custom frame interface
+plate arm,7,25,Custom frame interface
+plate H,16,65,Custom spreader to frame
+position,45,38,Motor and output sensing per joint
+load P,60,20,External load sensor and attachment
+load arm,95,55,External load sensor and attachment
+load H,150,95,External load sensor and attachment
+motor brake arm,100,260,Cobot 60 mass and illustrative price
+motor brake H,160,520,Cobot 80 mass and illustrative price
+direct brake arm,160,670,Cobot 90 mass and illustrative price
+direct brake H,350,2660,Classic 120 mass and illustrative price
+base P,70,150,Unspecified motor and reduction scenario
+base arm,220,950,Unspecified motor and reduction scenario
+base H,380,1800,Unspecified motor and reduction scenario
+battery,500,4000,Common unqualified energy source budget per 24
+host,300,450,Common unqualified host and power conversion

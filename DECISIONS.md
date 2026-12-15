@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C77 · engineering, December 15 UTC.** Use a four-motor regional processor group as the [cost reference](docs/rev-c/ECONOMICS.md). Its estimated $57 saving over mounting a processor at each motor is too small to decide the topology. The break-even external adapter for purchased drives costs $84.53 per axis on the first 24-motor robot. A purchased option remains important for small runs. Validate the added functions independently.
+
 **D-C76 · engineering, December 15 UTC.** Price the [5 mΩ heavy path hypothesis](docs/rev-c/DISTRIBUTION.md) alongside the earlier 2 mΩ allowance. Carry the cost of branch meters, isolation and the 24 V brake release converter. The simulation does not qualify either function.
 
 **D-C75 · engineering, December 15 UTC.** The [complete power calculation](docs/rev-c/INSTALLED-POWER.md) reduces the apparent bridge advantage. Custom regional and commercial options differ by under 5 W on a 2.9 kW example. Reassess gearing, support and wire length first. Do not choose a drive or a battery on a small loss estimate.
