@@ -265,3 +265,9 @@ Run `python3 -B -m revc.commission` for [boot and calibration recovery](../docs/
 Run `python3 -B -m revc.identify` for [stationary motor identification](../docs/rev-c/IDENTIFICATION.md). The estimator assumes synchronized external instrumentation. It separates individual unit effects and variation after calibration.
 
 Run `python3 -B -m revc.tuned` after identification to compare [seven settings](../docs/rev-c/TUNED.md) across four drive paths and five electrical conditions.
+
+Run `python3 -B -m revc.anticipate` then `python3 -B -m revc.increment` for the [gain comparison](../docs/rev-c/ANTICIPATION.md). The second command bypasses the network for two abrupt changes per test.
+
+Run `python3 -B -m revc.shaped` then `python3 -B -m revc.lead_limits` for the [short reference correction](../docs/rev-c/LEAD.md) and peak comparison. Reproduce the preceding gain comparison first.
+
+Run `python3 -B -m revc.orient` after identification for [magnetic alignment, reference reversals and current channel order](../docs/rev-c/ORIENTATION.md).

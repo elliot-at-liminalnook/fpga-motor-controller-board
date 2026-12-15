@@ -34,6 +34,12 @@ The control trial now has an executable [dual programmable-logic path](docs/rev-
 
 Use the second half to compare scheduled communication at 24 and 48 axes, common failure domains, recording, commissioning and total installed economics. Carry the real logic and simulated shortcuts into an interactive trace review and the coverage matrix. Include the commercial option and state the measurements that could change the recommendation. Begin the serial regression early enough to diagnose failures and repeat affected tests before the 17:27 UTC close. Leave A and B frozen.
 
+## December 15 at 08:39 UTC
+
+The [fleet schedule](docs/rev-c/FLEET.md), [fault recordings](docs/rev-c/REPLAY.md), [commissioning recovery](docs/rev-c/COMMISSION.md), [angle calibration](docs/rev-c/ORIENTATION.md) and [ramp tests](docs/rev-c/LEAD.md) now expose several failure modes and practical limits. The circuits, sensor interfaces and mechanical support still have open conditions. No candidate has passed a complete product test.
+
+Finish the installed cost and service comparison next. Start the long serial regression by 11:00 UTC. In parallel with its low-interaction runs, assemble the trace review, test coverage, recommendation and reversal criteria. Budget the rest of the window for discrepancies and reproducibility. Keep the 17:27 UTC stop.
+
 ## Keep the checkpoint intact
 
 Use the [B handover](board/rev-b/HANDOVER.md), [requirements](REQUIREMENTS.md) and [decisions](DECISIONS.md) as evidence. Keep the B package, results, failed cases, source hashes and attribution together. Keep A frozen. Run heavy jobs serially. Retain all physical and release holds. No purchases, fabrication, external distribution, hardware programming or powered work.

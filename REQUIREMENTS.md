@@ -1,5 +1,11 @@
 # Motor controller requirements and evidence contract
 
+**C commissioning proposal · December 15.** Bind pole count, electrical zero, phase order, current sign, gear ratio and positive output direction to the actual motor and independent fixture. [Orientation cases](docs/rev-c/ORIENTATION.md) separate evidence from open-circuit rotation and current injection. Every consumer of the angle must agree on the scale.
+
+**C control proposal · December 15.** Compare command tracking, settling and instantaneous phase stress on each drive. Require unclipped and voltage-limited tests, independent command checks, restart behavior and execution timing before adopting the [reference correction](docs/rev-c/LEAD.md). The peak current request does not specify the hardware trip level.
+
+**CTL1 performance proposal.** Compare [steady tracking, moving error and post-change settling](docs/rev-c/ANTICIPATION.md) separately. Preserve independent command tests when a component fixture bypasses interpolation. Do not infer torque response from winding current.
+
 **CTL3 identification scope.** Require independent support, bounds and explicit authorization. The [stationary test](docs/rev-c/IDENTIFICATION.md) models up to 6.21 N·m at the heavy output. Compare a reusable voltage reference with per-unit correction. A good fit residual cannot establish a valid motor.
 
 **EXT1, CTL3 and SAF1 proposal.** Bind the [calibration](docs/rev-c/COMMISSION.md) to the recognized equipment and approved generation. Require fresh restart authority after reset. A credible loss of all trusted records requires independent recovery. A valid older copy alone cannot grant torque.

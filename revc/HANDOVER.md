@@ -134,6 +134,12 @@ Use [boot checks](../docs/rev-c/COMMISSION.md) for calibration recovery. The ind
 
 The [moving calibration comparison](../docs/rev-c/TUNED.md) uses an independent plant parameter stream. Keep correctly calibrated motor values even where another choice wins on a smooth ramp.
 
+[Anticipation](../docs/rev-c/ANTICIPATION.md) links the linear calculation, normal drive and separate step tests. Only the component steps override the two signed references. They cannot establish network behavior.
+
+Use [the reference correction](../docs/rev-c/LEAD.md) to separate the cost of lag from sensor limits. Test gain 1 first. The changes run in disposable builds. Check saturation, command resets and real execution margins before adopting them.
+
+Before expanding the motor range, see [angle calibration](../docs/rev-c/ORIENTATION.md). Connect the new phase transform to speed, both monitors and profile identity together. Keep an independent direction and current reference. No powered calibration is authorized.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

@@ -1,5 +1,11 @@
 # Motor controller decision record
 
+**D-C70 · engineering, December 15 UTC.** Retain a separate physical direction reference. [The synthetic calibration](docs/rev-c/ORIENTATION.md) rejected 450 bad conditions, yet reversing the complete reference remained indistinguishable from a good motor. Changing the angle decoder alone leaves the running speed calculation fixed at seven pole pairs.
+
+**D-C69 · engineering, December 15 UTC.** Use one period of command correction as the first setting to evaluate. [The step comparison](docs/rev-c/LEAD.md) cuts the worst time to 90% from 300 to 200 µs with little change to overshoot. A gain of 1.5 follows every high-current comparison better than the original and increases peak overshoot. Preserve the original drive as a control.
+
+**D-C68 · engineering, December 15 UTC.** The [resistive feedforward comparison](docs/rev-c/ANTICIPATION.md) improved 37 of 40 ramps but delayed settling on all paths. On P, the worst step extended from 350 to 1,600 µs. Test a change in command shape while preserving the feedback and permission checks.
+
 **D-C67 · engineering, December 15 UTC.** Separate [motor data from current-loop tuning](docs/rev-c/TUNED.md). More aggressive feedback made a biased resistance look better on 38 of 40 moving jobs. Preserve accurate calibration and check step overshoot and phase margin independently.
 
 **D-C66 · engineering, December 15 UTC.** Carry [per-drive correction on a shared fixture](docs/rev-c/IDENTIFICATION.md) as a commissioning candidate. Worst fitted resistance error was 1.67% using separate per-unit tables versus 17.26% for a common table with voltage and timing scaling. Keep support, bounded excitation and independent checks.

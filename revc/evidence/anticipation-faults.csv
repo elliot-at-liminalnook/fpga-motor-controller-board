@@ -1,0 +1,13 @@
+name,path,A,speed_rad_s,clock,fault,at,seen,veto,off,after,max_width_ticks,max_sum_ticks,margin_ticks,peak_A,positive_A,negative_A,plateau_rms_A,plateau_peak_A,monitor_cost,report_cost,motor_cost
+P_P_authority_lag_wide_240_work_0.25_ok_1_3_spread_work_0.25_38.0_trimmed_early_ok_7_1_1_1,P,2,0.50005454,lag,wide,240,240,240,241,1,7.8988281,20.812909,185,2.0153315,,,,,376,608,1472
+P_P_authority_lag_missing_240_work_0.25_ok_1_3_spread_work_0.25_38.0_trimmed_early_ok_7_1_1_1,P,2,0.50005454,lag,missing,240,240,240,241,1,2.0691592,20.812909,185,2.0153315,,,,,373,608,1472
+P_P_authority_lag_third_240_work_0.25_ok_1_3_spread_work_0.25_38.0_trimmed_early_ok_7_1_1_1,P,2,0.50005454,lag,third,240,839,-1,-1,,2.1354167,20.812909,182,2.0153315,2.0174667,-2.0137875,0.017177105,0.03332607,373,608,1474
+arm_arm_authority_lag_wide_240_work_0.25_ok_1_3_spread_work_0.25_38.0_trimmed_early_ok_7_1_1_1,arm,10,1.2501364,lag,wide,240,240,240,241,1,7.5898698,20.812909,185,9.9994342,,,,,376,608,1472
+arm_arm_authority_lag_missing_240_work_0.25_ok_1_3_spread_work_0.25_38.0_trimmed_early_ok_7_1_1_1,arm,10,1.2501364,lag,missing,240,240,240,241,1,2.0942634,20.812909,185,9.9994342,,,,,373,608,1472
+arm_arm_authority_lag_third_240_work_0.25_ok_1_3_spread_work_0.25_38.0_trimmed_early_ok_7_1_1_1,arm,10,1.2501364,lag,third,240,839,-1,-1,,2.1754501,20.812909,182,10.158397,10.030841,-10.011657,0.02968599,0.091161842,373,608,1474
+H_H6_authority_lag_wide_240_work_0.25_ok_1_3_8_work_0.25_38.0_trimmed_early_ok_7_1_1_1,H6,30,2.999993,lag,wide,240,240,240,241,1,7.4353906,20.812909,733,29.49089,,,,,376,608,1412
+H_H6_authority_lag_missing_240_work_0.25_ok_1_3_8_work_0.25_38.0_trimmed_early_ok_7_1_1_1,H6,30,2.999993,lag,missing,240,240,240,241,1,1.9363839,20.812909,733,29.49089,,,,,373,608,1412
+H_H6_authority_lag_third_240_work_0.25_ok_1_3_8_work_0.25_38.0_trimmed_early_ok_7_1_1_1,H6,30,2.999993,lag,third,240,839,-1,-1,,2.0039062,20.812909,730,30.062083,30.038037,-30.019838,0.041763874,0.14538178,373,608,1414
+H_H7_authority_lag_wide_240_work_0.25_ok_1_7_tone_work_0.25_38.0_early_ok_7_1_1_1,H7,30,2.999993,lag,wide,240,240,240,241,1,7.8967708,20.812909,185,29.481029,,,,,376,608,1472
+H_H7_authority_lag_missing_240_work_0.25_ok_1_7_tone_work_0.25_38.0_early_ok_7_1_1_1,H7,30,2.999993,lag,missing,240,240,240,241,1,1.9674479,20.812909,185,29.481029,,,,,373,608,1472
+H_H7_authority_lag_third_240_work_0.25_ok_1_7_tone_work_0.25_38.0_early_ok_7_1_1_1,H7,30,2.999993,lag,third,240,839,-1,-1,,2.0824219,20.812909,182,30.076852,30.044389,-30.03308,0.051744113,0.14732275,373,608,1474

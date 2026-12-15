@@ -136,6 +136,12 @@ The [clock qualifier](docs/rev-c/RELOCK.md) now waits for all 16 full intervals.
 
 [Identified gains](docs/rev-c/TUNED.md) reproduced the exact-parameter drive within 5.06 mA of whole-command root mean square error in 40 comparisons. A wrong resistance often tracked ramps better. Challenge the tuning separately.
 
+[Moving and abrupt current changes](docs/rev-c/ANTICIPATION.md) exposed a tradeoff. Adding expected resistive voltage reduced ramp error but prolonged settling. All 192 steps remained within the overshoot screen.
+
+The [short correction](docs/rev-c/LEAD.md) reduced error across all 56 peak-load pairs. H6 reached 61.63 A on a 60 A command. A fault on the third pulse still escaped the first-pulse monitor in all 12 trials.
+
+The [stand-alone rotor check](docs/rev-c/ORIENTATION.md) processed 31,114 words and probes. The separate current calculation detected 141 wrong channel maps. Neither validates wiring. The moving drive still assumes seven pole pairs.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
