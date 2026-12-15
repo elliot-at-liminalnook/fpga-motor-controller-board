@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Actuation freshness (C proposal).** Verify when all three phases actually adopt their pulse values. Include persistent one-period delay, isolated omissions, wrong motor constants and sensor offsets in the [gain comparison](docs/rev-c/CORRECTION.md). Test the status source separately from the controller response to a simulated flag.
+
 **Pulse resolution (C study).** Include duty quantization, phase-dependent delay, simultaneous updates and calibration in the processor comparison. Preserve the angle and timing guard results. [Counter range alone](docs/rev-c/PULSE-TIMING.md) cannot establish the electrical output.
 
 **Differential position verification (C proposal).** Verify the measurement cadence, timing of the angle, newest valid word, calibration and both link directions. Check all status flags, startup, repeated data, noise, direction reversal and alignment to the independent sensor. A [valid frame](docs/rev-c/BISS.md) can still carry the wrong position.

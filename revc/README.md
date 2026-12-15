@@ -223,3 +223,5 @@ The [rate filter comparison](../docs/rev-c/RATE.md) needs the original guard tra
 After the motion check run the [receiver comparisons](../docs/rev-c/BISS.md#reproduce-the-checks) in order. The native bit-pattern test, Arm decoder test and timing budget use distinct evidence files.
 
 Run `python3 -B -m revc.subpulse` and `python3 -B -m revc.timer_room` after the readhead comparison. [Pulse timing](../docs/rev-c/PULSE-TIMING.md) distinguishes edge resolution from accuracy and active timer contents.
+
+Run the [gain and delay comparisons](../docs/rev-c/CORRECTION.md#reproduce-the-gain-and-delay-comparisons) after pulse timing. The gain grid fixes controller constants before changing the motor. The independent linear model and the switching trials have different scope.

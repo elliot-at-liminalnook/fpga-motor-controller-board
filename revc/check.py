@@ -37,6 +37,7 @@ COMMANDS=[
     'revc.native tracker','revc.ratefit',
     'revc.native biss','revc.readhead','revc.encoder_link',
     'revc.subpulse','revc.timer_room',
+    'revc.loop_gain','revc.loop_roots','revc.late_pulse',
     'revc.native inline','revc.native effort',
     'revc.effort','revc.delivery','revc.trim','revc.formal_run effort',
     'revc.acquired','revc.service','revc.earlier','revc.dyno',

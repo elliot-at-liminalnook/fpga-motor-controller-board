@@ -94,6 +94,8 @@ An [incorrect rotor reading](docs/rev-c/ACCELERATION.md) produced 51.85 A at zer
 
 [Pulse timing](docs/rev-c/PULSE-TIMING.md) · The compiled regulator and receiver ran 184 comparisons. Fine pulse placement reduced error on small commands. The model still missed the start of the reversal, and a few nanoseconds of relative edge error changed the result. Timer loading and physical delays remain open.
 
+[Current correction](docs/rev-c/CORRECTION.md) · The compiled loop met the proposed small-command average in one heavy reversal. A fixed converter offset, angle ripple and pulse delay still caused failures. A separate linear model identified every modeled trip across 75 matched cases and nine other risks.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
