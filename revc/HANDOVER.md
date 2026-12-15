@@ -124,6 +124,8 @@ Compare the [one- and two-motor repetition monitors](../docs/rev-c/REPEAT.md). U
 
 Keep the [clock recovery regression](../docs/rev-c/RELOCK.md), MCY selector checks and post-reset equivalence test. The monitor still needs its own loss-of-clock response.
 
+Use the [recorder test](../docs/rev-c/RECORDER.md) before changing trace instrumentation. Both unrestricted negative controls are deliberate. Test actual drive outputs with different reader behavior. Keep recording off the late control path.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

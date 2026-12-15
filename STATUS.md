@@ -126,6 +126,8 @@ The [external timing checker](docs/rev-c/REPEAT.md) cut the longest missing-puls
 
 The [clock qualifier](docs/rev-c/RELOCK.md) now waits for all 16 full intervals. Tests detected 229/255 clock changes. Formal checks found the remaining 26 equivalent at the sampled output after three initial reset samples.
 
+[Recorder](docs/rev-c/RECORDER.md) retained the same frozen incident through 788 blocked or 820 failed deliveries. Fixed a stale clear across successive faults. Four instrumentation modes agree over 59,517 calls with the revised build. Transfer and timing isolation remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

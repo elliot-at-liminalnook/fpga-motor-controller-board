@@ -1,0 +1,164 @@
+{
+  "busy": 485,
+  "bytes": 8852,
+  "calls": 59517,
+  "clear_trial": "7523fc8481124a2325ac3cfb871834948e38b6089a5ebd1b2fc0031cbea93214",
+  "costs": "3d89b0335333396d03b725b9147d5a9bce5d914e4d06a26686136294d2a333f5",
+  "legacy": {
+    "combined_discrepancy": [
+      "step 1 tick 2 flags 2 code 0",
+      "at byte 108 got 1 expected 0",
+      "at byte 4 got 16 expected 0"
+    ],
+    "costs": "ee59e967e6bdc3c4f9cddba4dc8a67d48bbfa3fc155ae292421902be91af3b7e",
+    "probe": "3f3407e18083c7684d0f7aaff5d9239d14b23eef77dd41af9d006b26d87d5cba",
+    "recorder": {
+      "args": [
+        "clang-23",
+        "--target=thumbv7em-none-eabi",
+        "-mcpu=cortex-m4",
+        "-mthumb",
+        "-mfpu=fpv4-sp-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c"
+      ],
+      "assembly": "a041b2722a28f6dd9d74a35ea07c70bbd2eece565b3f8b3aa10e410d17e8fac7",
+      "bytes": 894,
+      "code": "b4ac2ab589b4cd2b38227930601f562649921d048c1ecd67dde2d151bfe30320",
+      "source": "d2cd7ac47562df82da8fc3744883acca9acd59c24c296275eee5d39efd3b9490"
+    },
+    "second": "a433ce30fa546570305993e876e72be76ec657855f046e9dbc7a477bcb1b2cd7",
+    "stale": [
+      4,
+      0,
+      1,
+      0,
+      0
+    ],
+    "write_discrepancy": [
+      "step 147 tick 4294965908 flags 98 code 0",
+      "at byte 92 got 65 expected 64"
+    ]
+  },
+  "libraries": {
+    "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+    "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+  },
+  "malformed": 16,
+  "nominal": 357,
+  "output": "3e0d17a876c7d67f81bc973f707f15b2406ed441893ff336787a6598eeee815d",
+  "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+  "read": "3e0d17a876c7d67f81bc973f707f15b2406ed441893ff336787a6598eeee815d",
+  "recorder": {
+    "args": [
+      "clang-23",
+      "--target=thumbv7em-none-eabi",
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfpu=fpv4-sp-d16",
+      "-mfloat-abi=hard",
+      "-std=c11",
+      "-O3",
+      "-ffp-contract=off",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-nostdinc",
+      "-Werror",
+      "-Wall",
+      "-Wextra",
+      "-c",
+      "-mllvm",
+      "-arm-restrict-it"
+    ],
+    "assembly": "285a76a120e9c2a3ac6e05bccc784711fc0bf3cb140e2056c9ae488018c60117",
+    "bytes": 950,
+    "code": "9c2372452287a86e73fcceb05021f13048778abf5c2217564d1d10f778bf3dfc",
+    "source": "0a43c9c15859eec373f4fa47b8267e0b3cfb570cee0259af02d50933fc57850f"
+  },
+  "shared_objects": [
+    "ld-linux-x86-64.so.2",
+    "libLLVM.so.23.1",
+    "libc.so.6",
+    "libclang-cpp.so.23.1",
+    "libdebuginfod.so.1",
+    "libm.so.6",
+    "libstdc++.so.6",
+    "libzstd.so.1"
+  ],
+  "sources": {
+    "earlier.py": "c96e985ced5e2cb88852cd231c88d39873bc8e0b06f5c57bba321037d438acef",
+    "exchange.py": "805b7928b43cee51ac70622af0f53466d1218e112ece6030f3b810ea9583d3b5",
+    "flight.py": "a01a724be7059ed2e1f1115e6fa1541a3f93b67a5a0dd68b7106b1cb247ea4a4",
+    "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+    "m4/log_trial.cpp": "51de172c750282c517f806261ab7ade9c7bb544e8e751a942451709545dddd7d",
+    "m4/record.c": "0a43c9c15859eec373f4fa47b8267e0b3cfb570cee0259af02d50933fc57850f",
+    "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+    "m4/tap.hpp": "c01c93f8231ab1e427cd36c1070b12957a56e91083068d54eca98b93074c4dae",
+    "m4/trace_cost.hpp": "4fd6f0021f1b11a0ec5d522b2d587b9e8dcddcbc3d0032946d01cf1cdd3dbbc0",
+    "service.py": "d3e9ad4bbe11110defe09793d9116b92b9fb94dc425f77e960711f88c67f5f6a"
+  },
+  "stack": 36,
+  "stale": [
+    2,
+    2,
+    2,
+    1,
+    3
+  ],
+  "stimulus": "5c86b131153c7f1cce8b51ead94a9fd751abba8e21e0142544038950fc0b024d",
+  "tables": [
+    "b2d7720af41d2697925d29022b1262dd0dfe89d747be5bfefcb8f0a4fcc2571e",
+    "cbf48a7d0cd12069842f8fbf2434bc9e1be8e70ab711b2d18650720c1683083c"
+  ],
+  "tools": {
+    "clang-23": "clang version 23.1.7",
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+    "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+  },
+  "unrestricted": {
+    "costs": "eef20e3ca4bfcd79f5f474534ddb4acc03c4af28f79acdd433022cf0e59ccb4f",
+    "recorder": {
+      "args": [
+        "clang-23",
+        "--target=thumbv7em-none-eabi",
+        "-mcpu=cortex-m4",
+        "-mthumb",
+        "-mfpu=fpv4-sp-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c"
+      ],
+      "assembly": "ab3fc99e0fc2cfe7cbda4a22a7ca077d54863564d8d64f054ac7d29da030575e",
+      "bytes": 918,
+      "code": "bd2b24190c53901e1cc35bec5b0138d36005a17cb07a125b1e5d1eb5dabb9852",
+      "source": "0a43c9c15859eec373f4fa47b8267e0b3cfb570cee0259af02d50933fc57850f"
+    },
+    "unwatched": "32569fe86b51e29dce6629b7eb7d19c93fb7df03188a366b128f73bdf1a99174"
+  },
+  "unwatched": "1caed6cbb87e2d11e2eaf65c30d3d59331fa9627742669f3f0be262ddb53c930",
+  "write": "3e0d17a876c7d67f81bc973f707f15b2406ed441893ff336787a6598eeee815d"
+}

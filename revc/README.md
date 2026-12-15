@@ -255,3 +255,5 @@ Run `python3 -B -m revc.capped` then `python3 -B -m revc.observed` to [check fin
 Use `python3 -B -m revc.repeat_pins --local`, `python3 -B -m revc.repeat`, `python3 -B -m revc.formal_run repeat` and `python3 -B -m revc.repeat_fit` for the [independent timing veto](../docs/rev-c/REPEAT.md).
 
 Use `python3 -B -m revc.formal_run relock` and `python3 -B -m revc.mutations` for [clock recovery and MCY mutation testing](../docs/rev-c/RELOCK.md). The MCY run uses the signed local package cache and preserved upstream source with no new download.
+
+Run `python3 -B -m revc.flight` for the [two-bank recorder](../docs/rev-c/RECORDER.md). Two earlier instrumentation failures and an acknowledgment defect are required negative controls. The corrected Thumb build must agree with independent history and all four memory tracing modes.

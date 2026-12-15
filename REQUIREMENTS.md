@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**REC1–2 evidence proposal.** Keep [two local banks and a live queue](docs/rev-c/RECORDER.md). Count drops and mark incomplete captures. Advance the event number for every newly active cause. Require it along with the session and snapshot number before an idle clear. Volatile history has no power-loss guarantee.
+
 **Clock recovery, proposed.** Require [16 complete in-range intervals](docs/rev-c/RELOCK.md) after a detected clock gap on the independent checker candidate. The first returning edge only starts the next interval. Preserve manual restart and prior qualification. Handle a stopped monitor clock independently.
 
 **Separate switching checks, proposed.** Compare the first pulse with its report and check [each repeated cycle](docs/rev-c/REPEAT.md), the low command and the transition gap separately. Preserve external inhibition on loss of any required check. Keep wiring, clock, power and support failures independent wherever simultaneous loss could drop a load.
