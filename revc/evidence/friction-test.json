@@ -1,0 +1,20 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "checked": 16040,
+    "rejected": 3
+  },
+  "sources": {
+    "revc/plant/friction.hpp": "5805670473ffea14ac43778e3f69c0a1f1103d694757557747b6cacebd08e48a",
+    "revc/plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea",
+    "revc/test/friction.cpp": "4e275e52b092bd3431854986bdc3cc8445e5e2adc23cfe2f0ca09713b8ab2799"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

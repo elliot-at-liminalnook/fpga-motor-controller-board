@@ -289,3 +289,5 @@ Run `python3 -B -m revc.distribution` for [switch count, wire sizing and brake r
 Run `python3 -B -m revc.economics` after `revc.distribution`. The [cost model](../docs/rev-c/ECONOMICS.md) uses recorded price tiers, estimated circuit blocks, assembly charges and installation services. The [inputs and digests](evidence/economics.json) cover 288 installation cases and nine cost tables.
 
 Run `python3 -B -m revc.rail_choice` after economics. The [voltage windows](../docs/rev-c/RAIL-CHOICE.md) add nine cells and charge or discharge restrictions, 196 disconnect cases and 32 matched thermal comparisons. These are simulation proposals.
+
+Run `python3 -B -m revc.formal_run ratio` then `python3 -B -m revc.gearbox` for the [proof, mutations and 51 mirrored motion scenarios](../docs/rev-c/GEARBOX.md). See [test identities](evidence/gearbox.json) for the original and generated sources. Both clocks and mechanics run locally.

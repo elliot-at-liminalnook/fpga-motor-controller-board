@@ -158,6 +158,8 @@ The [installed comparison](docs/rev-c/ECONOMICS.md) estimates $8,608 for a first
 
 A [nine-cell, 12 to 1 comparison](docs/rev-c/RAIL-CHOICE.md) reserves 133.25 A of a trial 142.5 A and completes the lower-current x1 pulse. The higher speed increases generated voltage during a disconnect. The thermal result is conditional on the motor, gear, ambient and fan.
 
+The [three-ratio comparator](docs/rev-c/GEARBOX.md) passed the arithmetic proof and caught all three injected arithmetic faults. Both gear configurations missed a wrong ratio on a small move. The higher reduction cut net unloaded energy from 5.73 to 3.46 J. A hard simulated collision still exceeded 200 N·m.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

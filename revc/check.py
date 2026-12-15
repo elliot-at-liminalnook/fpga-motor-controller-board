@@ -1,6 +1,9 @@
 """Serial, offline checks. Never start a build on a frozen revision."""
 from pathlib import Path
 import ast
+import argparse
+from datetime import datetime, timezone
+from time import monotonic
 import os
 import re
 import runpy
@@ -58,6 +61,7 @@ COMMANDS=[
     'revc.pack_edges --local','revc.drive_heat','revc.bus_pulses','revc.supply_trace',
     'revc.reservoir','revc.link_filter','revc.sharing','revc.can_model','revc.buyer_rates','revc.installed_power','revc.distribution','revc.economics','revc.rail_choice',
     'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint','revc.tactile','revc.transfer',
+    'revc.formal_run ratio','revc.gearbox','revc.native friction','revc.hold_position','revc.containment',
 ]
 
 
@@ -102,14 +106,30 @@ def documents():
     print('PASS',len(parts),'C documents and',n,'local references',flush=True)
 
 
-def run():
+def run(keep_going=False):
     env=dict(os.environ,OPENBLAS_NUM_THREADS='1',OMP_NUM_THREADS='1',MPLBACKEND='Agg')
     documents()
-    for cmd in COMMANDS:
+    need(len(COMMANDS)==len(set(COMMANDS)) and COMMANDS,'Duplicate or absent check')
+    failed=[]
+    for index,cmd in enumerate(COMMANDS,1):
+        wall=datetime.now(timezone.utc).isoformat(timespec='seconds')
         print('>>',cmd,flush=True)
-        sp.run([sys.executable,'-B','-m',*cmd.split()],cwd=ROOT,check=True,env=env)
+        print('Started',index,'of',len(COMMANDS),wall,flush=True)
+        start=monotonic()
+        try:
+            sp.run([sys.executable,'-B','-m',*cmd.split()],cwd=ROOT,check=True,env=env)
+        except sp.CalledProcessError as err:
+            failed.append(cmd)
+            print('Failed',index,'code',err.returncode,'after',round(monotonic()-start,2),'s',flush=True)
+            if not keep_going:raise
+        else:
+            print('Reproduced',index,'in',round(monotonic()-start,2),'s',flush=True)
+    need(not failed,'Checks requiring investigation '+repr(failed))
     print('All recorded outcomes reproduced. Unresolved engineering findings remain on hold.')
 
 
 if __name__=='__main__':
-    run()
+    p=argparse.ArgumentParser(description=__doc__)
+    p.add_argument('--keep-going',action='store_true',
+                   help='Try all commands serially and fail the run if any check fails.')
+    run(p.parse_args().keep_going)

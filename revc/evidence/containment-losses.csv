@@ -1,0 +1,1121 @@
+name,axes,sections,assignment,source,scope,effect,parts,max_axes,max_loaded,max_pairs,examples_with_both,example_id,example_mask
+buy,24,1,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+buy,24,1,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy,24,1,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+buy,24,1,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+buy,24,1,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+buy,24,1,neighbors,host link,supply,commands,1,24,16,8,1,0,0xffffff
+buy,24,1,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy,24,1,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+buy,24,1,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy,24,1,neighbors,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+buy,24,1,neighbors,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+buy,24,1,neighbors,switch,supply,commands,1,24,16,8,1,0,0xffffff
+buy,24,1,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+buy,24,1,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy,24,1,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+buy,24,1,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+buy,24,1,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+buy,24,1,opposite,host link,supply,commands,1,24,16,8,1,0,0xffffff
+buy,24,1,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy,24,1,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+buy,24,1,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy,24,1,opposite,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+buy,24,1,opposite,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+buy,24,1,opposite,switch,supply,commands,1,24,16,8,1,0,0xffffff
+buy,24,2,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+buy,24,2,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy,24,2,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+buy,24,2,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+buy,24,2,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+buy,24,2,neighbors,host link,supply,commands,2,12,8,4,2,0,0xfff
+buy,24,2,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy,24,2,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+buy,24,2,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy,24,2,neighbors,power supervisor,supply,torque,2,12,8,4,2,0,0xfff
+buy,24,2,neighbors,supply path,supply,torque,2,12,8,4,2,0,0xfff
+buy,24,2,neighbors,switch,supply,commands,2,12,8,4,2,0,0xfff
+buy,24,2,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+buy,24,2,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy,24,2,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+buy,24,2,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+buy,24,2,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+buy,24,2,opposite,host link,supply,commands,2,12,8,0,0,0,0xfff
+buy,24,2,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy,24,2,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+buy,24,2,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy,24,2,opposite,power supervisor,supply,torque,2,12,8,0,0,0,0xfff
+buy,24,2,opposite,supply path,supply,torque,2,12,8,0,0,0,0xfff
+buy,24,2,opposite,switch,supply,commands,2,12,8,0,0,0,0xfff
+buy,48,1,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+buy,48,1,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy,48,1,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+buy,48,1,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+buy,48,1,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+buy,48,1,neighbors,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy,48,1,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy,48,1,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+buy,48,1,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy,48,1,neighbors,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy,48,1,neighbors,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy,48,1,neighbors,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy,48,1,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+buy,48,1,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy,48,1,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+buy,48,1,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+buy,48,1,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+buy,48,1,opposite,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy,48,1,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy,48,1,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+buy,48,1,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy,48,1,opposite,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy,48,1,opposite,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy,48,1,opposite,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy,48,2,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+buy,48,2,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy,48,2,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+buy,48,2,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+buy,48,2,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+buy,48,2,neighbors,host link,supply,commands,2,24,16,8,2,0,0xffffff
+buy,48,2,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy,48,2,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+buy,48,2,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy,48,2,neighbors,power supervisor,supply,torque,2,24,16,8,2,0,0xffffff
+buy,48,2,neighbors,supply path,supply,torque,2,24,16,8,2,0,0xffffff
+buy,48,2,neighbors,switch,supply,commands,2,24,16,8,2,0,0xffffff
+buy,48,2,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+buy,48,2,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy,48,2,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+buy,48,2,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+buy,48,2,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+buy,48,2,opposite,host link,supply,commands,2,24,16,0,0,0,0xffffff
+buy,48,2,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy,48,2,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+buy,48,2,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy,48,2,opposite,power supervisor,supply,torque,2,24,16,0,0,0,0xffffff
+buy,48,2,opposite,supply path,supply,torque,2,24,16,0,0,0,0xffffff
+buy,48,2,opposite,switch,supply,commands,2,24,16,0,0,0,0xffffff
+buy-n1,24,1,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+buy-n1,24,1,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy-n1,24,1,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+buy-n1,24,1,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+buy-n1,24,1,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+buy-n1,24,1,neighbors,host link,supply,commands,1,24,16,8,1,0,0xffffff
+buy-n1,24,1,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy-n1,24,1,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+buy-n1,24,1,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy-n1,24,1,neighbors,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+buy-n1,24,1,neighbors,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+buy-n1,24,1,neighbors,switch,supply,commands,1,24,16,8,1,0,0xffffff
+buy-n1,24,1,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+buy-n1,24,1,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy-n1,24,1,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+buy-n1,24,1,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+buy-n1,24,1,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+buy-n1,24,1,opposite,host link,supply,commands,1,24,16,8,1,0,0xffffff
+buy-n1,24,1,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy-n1,24,1,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+buy-n1,24,1,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy-n1,24,1,opposite,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+buy-n1,24,1,opposite,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+buy-n1,24,1,opposite,switch,supply,commands,1,24,16,8,1,0,0xffffff
+buy-n1,24,2,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+buy-n1,24,2,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy-n1,24,2,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+buy-n1,24,2,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+buy-n1,24,2,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+buy-n1,24,2,neighbors,host link,supply,commands,2,12,8,4,2,0,0xfff
+buy-n1,24,2,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy-n1,24,2,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+buy-n1,24,2,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy-n1,24,2,neighbors,power supervisor,supply,torque,2,12,8,4,2,0,0xfff
+buy-n1,24,2,neighbors,supply path,supply,torque,2,12,8,4,2,0,0xfff
+buy-n1,24,2,neighbors,switch,supply,commands,2,12,8,4,2,0,0xfff
+buy-n1,24,2,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+buy-n1,24,2,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy-n1,24,2,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+buy-n1,24,2,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+buy-n1,24,2,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+buy-n1,24,2,opposite,host link,supply,commands,2,12,8,0,0,0,0xfff
+buy-n1,24,2,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy-n1,24,2,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+buy-n1,24,2,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy-n1,24,2,opposite,power supervisor,supply,torque,2,12,8,0,0,0,0xfff
+buy-n1,24,2,opposite,supply path,supply,torque,2,12,8,0,0,0,0xfff
+buy-n1,24,2,opposite,switch,supply,commands,2,12,8,0,0,0,0xfff
+buy-n1,48,1,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+buy-n1,48,1,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,1,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+buy-n1,48,1,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+buy-n1,48,1,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+buy-n1,48,1,neighbors,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,1,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy-n1,48,1,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+buy-n1,48,1,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,1,neighbors,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,1,neighbors,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,1,neighbors,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,1,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+buy-n1,48,1,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,1,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+buy-n1,48,1,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+buy-n1,48,1,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+buy-n1,48,1,opposite,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,1,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy-n1,48,1,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+buy-n1,48,1,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,1,opposite,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,1,opposite,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,1,opposite,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,2,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+buy-n1,48,2,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,2,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+buy-n1,48,2,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+buy-n1,48,2,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+buy-n1,48,2,neighbors,host link,supply,commands,2,24,16,8,2,0,0xffffff
+buy-n1,48,2,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy-n1,48,2,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+buy-n1,48,2,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,2,neighbors,power supervisor,supply,torque,2,24,16,8,2,0,0xffffff
+buy-n1,48,2,neighbors,supply path,supply,torque,2,24,16,8,2,0,0xffffff
+buy-n1,48,2,neighbors,switch,supply,commands,2,24,16,8,2,0,0xffffff
+buy-n1,48,2,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+buy-n1,48,2,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,2,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+buy-n1,48,2,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+buy-n1,48,2,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+buy-n1,48,2,opposite,host link,supply,commands,2,24,16,0,0,0,0xffffff
+buy-n1,48,2,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy-n1,48,2,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+buy-n1,48,2,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy-n1,48,2,opposite,power supervisor,supply,torque,2,24,16,0,0,0,0xffffff
+buy-n1,48,2,opposite,supply path,supply,torque,2,24,16,0,0,0,0xffffff
+buy-n1,48,2,opposite,switch,supply,commands,2,24,16,0,0,0,0xffffff
+buy-near,24,1,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+buy-near,24,1,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy-near,24,1,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+buy-near,24,1,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+buy-near,24,1,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+buy-near,24,1,neighbors,host link,supply,commands,1,24,16,8,1,0,0xffffff
+buy-near,24,1,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy-near,24,1,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+buy-near,24,1,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy-near,24,1,neighbors,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+buy-near,24,1,neighbors,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+buy-near,24,1,neighbors,switch,supply,commands,1,24,16,8,1,0,0xffffff
+buy-near,24,1,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+buy-near,24,1,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy-near,24,1,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+buy-near,24,1,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+buy-near,24,1,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+buy-near,24,1,opposite,host link,supply,commands,1,24,16,8,1,0,0xffffff
+buy-near,24,1,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy-near,24,1,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+buy-near,24,1,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy-near,24,1,opposite,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+buy-near,24,1,opposite,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+buy-near,24,1,opposite,switch,supply,commands,1,24,16,8,1,0,0xffffff
+buy-near,24,2,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+buy-near,24,2,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy-near,24,2,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+buy-near,24,2,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+buy-near,24,2,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+buy-near,24,2,neighbors,host link,supply,commands,2,12,8,4,2,0,0xfff
+buy-near,24,2,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy-near,24,2,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+buy-near,24,2,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy-near,24,2,neighbors,power supervisor,supply,torque,2,12,8,4,2,0,0xfff
+buy-near,24,2,neighbors,supply path,supply,torque,2,12,8,4,2,0,0xfff
+buy-near,24,2,neighbors,switch,supply,commands,2,12,8,4,2,0,0xfff
+buy-near,24,2,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+buy-near,24,2,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy-near,24,2,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+buy-near,24,2,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+buy-near,24,2,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+buy-near,24,2,opposite,host link,supply,commands,2,12,8,0,0,0,0xfff
+buy-near,24,2,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy-near,24,2,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+buy-near,24,2,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy-near,24,2,opposite,power supervisor,supply,torque,2,12,8,0,0,0,0xfff
+buy-near,24,2,opposite,supply path,supply,torque,2,12,8,0,0,0,0xfff
+buy-near,24,2,opposite,switch,supply,commands,2,12,8,0,0,0,0xfff
+buy-near,48,1,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+buy-near,48,1,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,1,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+buy-near,48,1,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+buy-near,48,1,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+buy-near,48,1,neighbors,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,1,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy-near,48,1,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+buy-near,48,1,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,1,neighbors,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,1,neighbors,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,1,neighbors,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,1,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+buy-near,48,1,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,1,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+buy-near,48,1,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+buy-near,48,1,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+buy-near,48,1,opposite,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,1,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy-near,48,1,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+buy-near,48,1,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,1,opposite,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,1,opposite,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,1,opposite,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,2,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+buy-near,48,2,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,2,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+buy-near,48,2,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+buy-near,48,2,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+buy-near,48,2,neighbors,host link,supply,commands,2,24,16,8,2,0,0xffffff
+buy-near,48,2,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy-near,48,2,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+buy-near,48,2,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,2,neighbors,power supervisor,supply,torque,2,24,16,8,2,0,0xffffff
+buy-near,48,2,neighbors,supply path,supply,torque,2,24,16,8,2,0,0xffffff
+buy-near,48,2,neighbors,switch,supply,commands,2,24,16,8,2,0,0xffffff
+buy-near,48,2,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+buy-near,48,2,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,2,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+buy-near,48,2,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+buy-near,48,2,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+buy-near,48,2,opposite,host link,supply,commands,2,24,16,0,0,0,0xffffff
+buy-near,48,2,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy-near,48,2,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+buy-near,48,2,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy-near,48,2,opposite,power supervisor,supply,torque,2,24,16,0,0,0,0xffffff
+buy-near,48,2,opposite,supply path,supply,torque,2,24,16,0,0,0,0xffffff
+buy-near,48,2,opposite,switch,supply,commands,2,24,16,0,0,0,0xffffff
+heavy-only,24,1,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+heavy-only,24,1,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+heavy-only,24,1,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+heavy-only,24,1,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+heavy-only,24,1,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+heavy-only,24,1,neighbors,host link,supply,commands,1,24,16,8,1,0,0xffffff
+heavy-only,24,1,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+heavy-only,24,1,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+heavy-only,24,1,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+heavy-only,24,1,neighbors,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+heavy-only,24,1,neighbors,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+heavy-only,24,1,neighbors,switch,supply,commands,1,24,16,8,1,0,0xffffff
+heavy-only,24,1,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+heavy-only,24,1,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+heavy-only,24,1,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+heavy-only,24,1,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+heavy-only,24,1,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+heavy-only,24,1,opposite,host link,supply,commands,1,24,16,8,1,0,0xffffff
+heavy-only,24,1,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+heavy-only,24,1,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+heavy-only,24,1,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+heavy-only,24,1,opposite,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+heavy-only,24,1,opposite,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+heavy-only,24,1,opposite,switch,supply,commands,1,24,16,8,1,0,0xffffff
+heavy-only,24,2,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+heavy-only,24,2,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+heavy-only,24,2,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+heavy-only,24,2,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+heavy-only,24,2,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+heavy-only,24,2,neighbors,host link,supply,commands,2,12,8,4,2,0,0xfff
+heavy-only,24,2,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+heavy-only,24,2,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+heavy-only,24,2,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+heavy-only,24,2,neighbors,power supervisor,supply,torque,2,12,8,4,2,0,0xfff
+heavy-only,24,2,neighbors,supply path,supply,torque,2,12,8,4,2,0,0xfff
+heavy-only,24,2,neighbors,switch,supply,commands,2,12,8,4,2,0,0xfff
+heavy-only,24,2,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+heavy-only,24,2,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+heavy-only,24,2,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+heavy-only,24,2,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+heavy-only,24,2,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+heavy-only,24,2,opposite,host link,supply,commands,2,12,8,0,0,0,0xfff
+heavy-only,24,2,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+heavy-only,24,2,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+heavy-only,24,2,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+heavy-only,24,2,opposite,power supervisor,supply,torque,2,12,8,0,0,0,0xfff
+heavy-only,24,2,opposite,supply path,supply,torque,2,12,8,0,0,0,0xfff
+heavy-only,24,2,opposite,switch,supply,commands,2,12,8,0,0,0,0xfff
+heavy-only,48,1,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+heavy-only,48,1,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,1,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+heavy-only,48,1,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+heavy-only,48,1,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+heavy-only,48,1,neighbors,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,1,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+heavy-only,48,1,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+heavy-only,48,1,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,1,neighbors,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,1,neighbors,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,1,neighbors,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,1,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+heavy-only,48,1,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,1,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+heavy-only,48,1,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+heavy-only,48,1,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+heavy-only,48,1,opposite,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,1,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+heavy-only,48,1,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+heavy-only,48,1,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,1,opposite,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,1,opposite,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,1,opposite,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,2,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+heavy-only,48,2,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,2,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+heavy-only,48,2,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+heavy-only,48,2,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+heavy-only,48,2,neighbors,host link,supply,commands,2,24,16,8,2,0,0xffffff
+heavy-only,48,2,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+heavy-only,48,2,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+heavy-only,48,2,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,2,neighbors,power supervisor,supply,torque,2,24,16,8,2,0,0xffffff
+heavy-only,48,2,neighbors,supply path,supply,torque,2,24,16,8,2,0,0xffffff
+heavy-only,48,2,neighbors,switch,supply,commands,2,24,16,8,2,0,0xffffff
+heavy-only,48,2,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+heavy-only,48,2,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,2,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+heavy-only,48,2,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+heavy-only,48,2,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+heavy-only,48,2,opposite,host link,supply,commands,2,24,16,0,0,0,0xffffff
+heavy-only,48,2,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+heavy-only,48,2,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+heavy-only,48,2,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+heavy-only,48,2,opposite,power supervisor,supply,torque,2,24,16,0,0,0,0xffffff
+heavy-only,48,2,opposite,supply path,supply,torque,2,24,16,0,0,0,0xffffff
+heavy-only,48,2,opposite,switch,supply,commands,2,24,16,0,0,0,0xffffff
+buy-small,24,1,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+buy-small,24,1,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy-small,24,1,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+buy-small,24,1,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+buy-small,24,1,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+buy-small,24,1,neighbors,host link,supply,commands,1,24,16,8,1,0,0xffffff
+buy-small,24,1,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy-small,24,1,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+buy-small,24,1,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy-small,24,1,neighbors,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+buy-small,24,1,neighbors,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+buy-small,24,1,neighbors,switch,supply,commands,1,24,16,8,1,0,0xffffff
+buy-small,24,1,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+buy-small,24,1,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy-small,24,1,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+buy-small,24,1,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+buy-small,24,1,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+buy-small,24,1,opposite,host link,supply,commands,1,24,16,8,1,0,0xffffff
+buy-small,24,1,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy-small,24,1,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+buy-small,24,1,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy-small,24,1,opposite,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+buy-small,24,1,opposite,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+buy-small,24,1,opposite,switch,supply,commands,1,24,16,8,1,0,0xffffff
+buy-small,24,2,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+buy-small,24,2,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy-small,24,2,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+buy-small,24,2,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+buy-small,24,2,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+buy-small,24,2,neighbors,host link,supply,commands,2,12,8,4,2,0,0xfff
+buy-small,24,2,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy-small,24,2,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+buy-small,24,2,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy-small,24,2,neighbors,power supervisor,supply,torque,2,12,8,4,2,0,0xfff
+buy-small,24,2,neighbors,supply path,supply,torque,2,12,8,4,2,0,0xfff
+buy-small,24,2,neighbors,switch,supply,commands,2,12,8,4,2,0,0xfff
+buy-small,24,2,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+buy-small,24,2,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+buy-small,24,2,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+buy-small,24,2,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+buy-small,24,2,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+buy-small,24,2,opposite,host link,supply,commands,2,12,8,0,0,0,0xfff
+buy-small,24,2,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+buy-small,24,2,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+buy-small,24,2,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+buy-small,24,2,opposite,power supervisor,supply,torque,2,12,8,0,0,0,0xfff
+buy-small,24,2,opposite,supply path,supply,torque,2,12,8,0,0,0,0xfff
+buy-small,24,2,opposite,switch,supply,commands,2,12,8,0,0,0,0xfff
+buy-small,48,1,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+buy-small,48,1,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,1,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+buy-small,48,1,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+buy-small,48,1,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+buy-small,48,1,neighbors,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,1,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy-small,48,1,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+buy-small,48,1,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,1,neighbors,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,1,neighbors,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,1,neighbors,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,1,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+buy-small,48,1,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,1,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+buy-small,48,1,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+buy-small,48,1,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+buy-small,48,1,opposite,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,1,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy-small,48,1,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+buy-small,48,1,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,1,opposite,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,1,opposite,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,1,opposite,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,2,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+buy-small,48,2,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,2,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+buy-small,48,2,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+buy-small,48,2,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+buy-small,48,2,neighbors,host link,supply,commands,2,24,16,8,2,0,0xffffff
+buy-small,48,2,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy-small,48,2,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+buy-small,48,2,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,2,neighbors,power supervisor,supply,torque,2,24,16,8,2,0,0xffffff
+buy-small,48,2,neighbors,supply path,supply,torque,2,24,16,8,2,0,0xffffff
+buy-small,48,2,neighbors,switch,supply,commands,2,24,16,8,2,0,0xffffff
+buy-small,48,2,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+buy-small,48,2,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,2,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+buy-small,48,2,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+buy-small,48,2,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+buy-small,48,2,opposite,host link,supply,commands,2,24,16,0,0,0,0xffffff
+buy-small,48,2,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+buy-small,48,2,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+buy-small,48,2,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+buy-small,48,2,opposite,power supervisor,supply,torque,2,24,16,0,0,0,0xffffff
+buy-small,48,2,opposite,supply path,supply,torque,2,24,16,0,0,0,0xffffff
+buy-small,48,2,opposite,switch,supply,commands,2,24,16,0,0,0,0xffffff
+local,24,1,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+local,24,1,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+local,24,1,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+local,24,1,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+local,24,1,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+local,24,1,neighbors,host link,supply,commands,1,24,16,8,1,0,0xffffff
+local,24,1,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+local,24,1,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+local,24,1,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+local,24,1,neighbors,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+local,24,1,neighbors,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+local,24,1,neighbors,switch,supply,commands,1,24,16,8,1,0,0xffffff
+local,24,1,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+local,24,1,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+local,24,1,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+local,24,1,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+local,24,1,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+local,24,1,opposite,host link,supply,commands,1,24,16,8,1,0,0xffffff
+local,24,1,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+local,24,1,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+local,24,1,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+local,24,1,opposite,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+local,24,1,opposite,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+local,24,1,opposite,switch,supply,commands,1,24,16,8,1,0,0xffffff
+local,24,2,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+local,24,2,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+local,24,2,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+local,24,2,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+local,24,2,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+local,24,2,neighbors,host link,supply,commands,2,12,8,4,2,0,0xfff
+local,24,2,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+local,24,2,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+local,24,2,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+local,24,2,neighbors,power supervisor,supply,torque,2,12,8,4,2,0,0xfff
+local,24,2,neighbors,supply path,supply,torque,2,12,8,4,2,0,0xfff
+local,24,2,neighbors,switch,supply,commands,2,12,8,4,2,0,0xfff
+local,24,2,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+local,24,2,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+local,24,2,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+local,24,2,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+local,24,2,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+local,24,2,opposite,host link,supply,commands,2,12,8,0,0,0,0xfff
+local,24,2,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+local,24,2,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+local,24,2,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+local,24,2,opposite,power supervisor,supply,torque,2,12,8,0,0,0,0xfff
+local,24,2,opposite,supply path,supply,torque,2,12,8,0,0,0,0xfff
+local,24,2,opposite,switch,supply,commands,2,12,8,0,0,0,0xfff
+local,48,1,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+local,48,1,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+local,48,1,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+local,48,1,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+local,48,1,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+local,48,1,neighbors,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+local,48,1,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+local,48,1,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+local,48,1,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+local,48,1,neighbors,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+local,48,1,neighbors,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+local,48,1,neighbors,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+local,48,1,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+local,48,1,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+local,48,1,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+local,48,1,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+local,48,1,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+local,48,1,opposite,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+local,48,1,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+local,48,1,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+local,48,1,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+local,48,1,opposite,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+local,48,1,opposite,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+local,48,1,opposite,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+local,48,2,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+local,48,2,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+local,48,2,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+local,48,2,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+local,48,2,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+local,48,2,neighbors,host link,supply,commands,2,24,16,8,2,0,0xffffff
+local,48,2,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+local,48,2,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+local,48,2,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+local,48,2,neighbors,power supervisor,supply,torque,2,24,16,8,2,0,0xffffff
+local,48,2,neighbors,supply path,supply,torque,2,24,16,8,2,0,0xffffff
+local,48,2,neighbors,switch,supply,commands,2,24,16,8,2,0,0xffffff
+local,48,2,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+local,48,2,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+local,48,2,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+local,48,2,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+local,48,2,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+local,48,2,opposite,host link,supply,commands,2,24,16,0,0,0,0xffffff
+local,48,2,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+local,48,2,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+local,48,2,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+local,48,2,opposite,power supervisor,supply,torque,2,24,16,0,0,0,0xffffff
+local,48,2,opposite,supply path,supply,torque,2,24,16,0,0,0,0xffffff
+local,48,2,opposite,switch,supply,commands,2,24,16,0,0,0,0xffffff
+local-star,24,1,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+local-star,24,1,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+local-star,24,1,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+local-star,24,1,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+local-star,24,1,neighbors,host link,supply,commands,1,24,16,8,1,0,0xffffff
+local-star,24,1,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+local-star,24,1,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+local-star,24,1,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+local-star,24,1,neighbors,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+local-star,24,1,neighbors,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+local-star,24,1,neighbors,switch,supply,commands,1,24,16,8,1,0,0xffffff
+local-star,24,1,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+local-star,24,1,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+local-star,24,1,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+local-star,24,1,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+local-star,24,1,opposite,host link,supply,commands,1,24,16,8,1,0,0xffffff
+local-star,24,1,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+local-star,24,1,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+local-star,24,1,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+local-star,24,1,opposite,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+local-star,24,1,opposite,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+local-star,24,1,opposite,switch,supply,commands,1,24,16,8,1,0,0xffffff
+local-star,24,2,neighbors,CAN segment,regional,commands,12,2,2,1,2,0,0x3
+local-star,24,2,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+local-star,24,2,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+local-star,24,2,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+local-star,24,2,neighbors,host link,supply,commands,2,12,8,4,2,0,0xfff
+local-star,24,2,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+local-star,24,2,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+local-star,24,2,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+local-star,24,2,neighbors,power supervisor,supply,torque,2,12,8,4,2,0,0xfff
+local-star,24,2,neighbors,supply path,supply,torque,2,12,8,4,2,0,0xfff
+local-star,24,2,neighbors,switch,supply,commands,2,12,8,4,2,0,0xfff
+local-star,24,2,opposite,CAN segment,regional,commands,12,2,2,0,0,0,0x3
+local-star,24,2,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+local-star,24,2,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+local-star,24,2,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+local-star,24,2,opposite,host link,supply,commands,2,12,8,0,0,0,0xfff
+local-star,24,2,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+local-star,24,2,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+local-star,24,2,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+local-star,24,2,opposite,power supervisor,supply,torque,2,12,8,0,0,0,0xfff
+local-star,24,2,opposite,supply path,supply,torque,2,12,8,0,0,0,0xfff
+local-star,24,2,opposite,switch,supply,commands,2,12,8,0,0,0,0xfff
+local-star,48,1,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+local-star,48,1,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+local-star,48,1,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+local-star,48,1,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+local-star,48,1,neighbors,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+local-star,48,1,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+local-star,48,1,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+local-star,48,1,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+local-star,48,1,neighbors,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+local-star,48,1,neighbors,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+local-star,48,1,neighbors,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+local-star,48,1,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+local-star,48,1,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+local-star,48,1,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+local-star,48,1,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+local-star,48,1,opposite,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+local-star,48,1,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+local-star,48,1,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+local-star,48,1,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+local-star,48,1,opposite,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+local-star,48,1,opposite,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+local-star,48,1,opposite,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+local-star,48,2,neighbors,CAN segment,regional,commands,24,2,2,1,4,0,0x3
+local-star,48,2,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+local-star,48,2,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+local-star,48,2,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+local-star,48,2,neighbors,host link,supply,commands,2,24,16,8,2,0,0xffffff
+local-star,48,2,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+local-star,48,2,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+local-star,48,2,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+local-star,48,2,neighbors,power supervisor,supply,torque,2,24,16,8,2,0,0xffffff
+local-star,48,2,neighbors,supply path,supply,torque,2,24,16,8,2,0,0xffffff
+local-star,48,2,neighbors,switch,supply,commands,2,24,16,8,2,0,0xffffff
+local-star,48,2,opposite,CAN segment,regional,commands,24,2,2,0,0,0,0x3
+local-star,48,2,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+local-star,48,2,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+local-star,48,2,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+local-star,48,2,opposite,host link,supply,commands,2,24,16,0,0,0,0xffffff
+local-star,48,2,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+local-star,48,2,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+local-star,48,2,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+local-star,48,2,opposite,power supervisor,supply,torque,2,24,16,0,0,0,0xffffff
+local-star,48,2,opposite,supply path,supply,torque,2,24,16,0,0,0,0xffffff
+local-star,48,2,opposite,switch,supply,commands,2,24,16,0,0,0,0xffffff
+region,24,1,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+region,24,1,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+region,24,1,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+region,24,1,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+region,24,1,neighbors,host link,supply,commands,1,24,16,8,1,0,0xffffff
+region,24,1,neighbors,local serial,regional,commands,6,4,3,1,2,0,0xf
+region,24,1,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+region,24,1,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+region,24,1,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+region,24,1,neighbors,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+region,24,1,neighbors,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+region,24,1,neighbors,switch,supply,commands,1,24,16,8,1,0,0xffffff
+region,24,1,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+region,24,1,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+region,24,1,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+region,24,1,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+region,24,1,opposite,host link,supply,commands,1,24,16,8,1,0,0xffffff
+region,24,1,opposite,local serial,regional,commands,6,4,3,0,0,0,0xf
+region,24,1,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+region,24,1,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+region,24,1,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+region,24,1,opposite,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+region,24,1,opposite,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+region,24,1,opposite,switch,supply,commands,1,24,16,8,1,0,0xffffff
+region,24,2,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+region,24,2,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+region,24,2,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+region,24,2,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+region,24,2,neighbors,host link,supply,commands,2,12,8,4,2,0,0xfff
+region,24,2,neighbors,local serial,regional,commands,6,4,3,1,2,0,0xf
+region,24,2,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+region,24,2,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+region,24,2,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+region,24,2,neighbors,power supervisor,supply,torque,2,12,8,4,2,0,0xfff
+region,24,2,neighbors,supply path,supply,torque,2,12,8,4,2,0,0xfff
+region,24,2,neighbors,switch,supply,commands,2,12,8,4,2,0,0xfff
+region,24,2,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+region,24,2,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+region,24,2,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+region,24,2,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+region,24,2,opposite,host link,supply,commands,2,12,8,0,0,0,0xfff
+region,24,2,opposite,local serial,regional,commands,6,4,3,0,0,0,0xf
+region,24,2,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+region,24,2,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+region,24,2,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+region,24,2,opposite,power supervisor,supply,torque,2,12,8,0,0,0,0xfff
+region,24,2,opposite,supply path,supply,torque,2,12,8,0,0,0,0xfff
+region,24,2,opposite,switch,supply,commands,2,12,8,0,0,0,0xfff
+region,48,1,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+region,48,1,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+region,48,1,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+region,48,1,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+region,48,1,neighbors,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+region,48,1,neighbors,local serial,regional,commands,12,4,3,1,4,0,0xf
+region,48,1,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+region,48,1,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+region,48,1,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+region,48,1,neighbors,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+region,48,1,neighbors,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+region,48,1,neighbors,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+region,48,1,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+region,48,1,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+region,48,1,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+region,48,1,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+region,48,1,opposite,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+region,48,1,opposite,local serial,regional,commands,12,4,3,0,0,0,0xf
+region,48,1,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+region,48,1,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+region,48,1,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+region,48,1,opposite,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+region,48,1,opposite,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+region,48,1,opposite,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+region,48,2,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+region,48,2,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+region,48,2,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+region,48,2,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+region,48,2,neighbors,host link,supply,commands,2,24,16,8,2,0,0xffffff
+region,48,2,neighbors,local serial,regional,commands,12,4,3,1,4,0,0xf
+region,48,2,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+region,48,2,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+region,48,2,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+region,48,2,neighbors,power supervisor,supply,torque,2,24,16,8,2,0,0xffffff
+region,48,2,neighbors,supply path,supply,torque,2,24,16,8,2,0,0xffffff
+region,48,2,neighbors,switch,supply,commands,2,24,16,8,2,0,0xffffff
+region,48,2,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+region,48,2,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+region,48,2,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+region,48,2,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+region,48,2,opposite,host link,supply,commands,2,24,16,0,0,0,0xffffff
+region,48,2,opposite,local serial,regional,commands,12,4,3,0,0,0,0xf
+region,48,2,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+region,48,2,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+region,48,2,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+region,48,2,opposite,power supervisor,supply,torque,2,24,16,0,0,0,0xffffff
+region,48,2,opposite,supply path,supply,torque,2,24,16,0,0,0,0xffffff
+region,48,2,opposite,switch,supply,commands,2,24,16,0,0,0,0xffffff
+region-star,24,1,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+region-star,24,1,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+region-star,24,1,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+region-star,24,1,neighbors,host link,supply,commands,1,24,16,8,1,0,0xffffff
+region-star,24,1,neighbors,local serial,regional,commands,6,4,3,1,2,0,0xf
+region-star,24,1,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+region-star,24,1,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+region-star,24,1,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+region-star,24,1,neighbors,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+region-star,24,1,neighbors,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+region-star,24,1,neighbors,switch,supply,commands,1,24,16,8,1,0,0xffffff
+region-star,24,1,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+region-star,24,1,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+region-star,24,1,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+region-star,24,1,opposite,host link,supply,commands,1,24,16,8,1,0,0xffffff
+region-star,24,1,opposite,local serial,regional,commands,6,4,3,0,0,0,0xf
+region-star,24,1,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+region-star,24,1,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+region-star,24,1,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+region-star,24,1,opposite,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+region-star,24,1,opposite,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+region-star,24,1,opposite,switch,supply,commands,1,24,16,8,1,0,0xffffff
+region-star,24,2,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+region-star,24,2,neighbors,data cable,regional,commands,6,4,3,1,2,0,0xf
+region-star,24,2,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+region-star,24,2,neighbors,host link,supply,commands,2,12,8,4,2,0,0xfff
+region-star,24,2,neighbors,local serial,regional,commands,6,4,3,1,2,0,0xf
+region-star,24,2,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+region-star,24,2,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+region-star,24,2,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+region-star,24,2,neighbors,power supervisor,supply,torque,2,12,8,4,2,0,0xfff
+region-star,24,2,neighbors,supply path,supply,torque,2,12,8,4,2,0,0xfff
+region-star,24,2,neighbors,switch,supply,commands,2,12,8,4,2,0,0xfff
+region-star,24,2,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+region-star,24,2,opposite,data cable,regional,commands,6,4,3,0,0,0,0xf
+region-star,24,2,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+region-star,24,2,opposite,host link,supply,commands,2,12,8,0,0,0,0xfff
+region-star,24,2,opposite,local serial,regional,commands,6,4,3,0,0,0,0xf
+region-star,24,2,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+region-star,24,2,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+region-star,24,2,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+region-star,24,2,opposite,power supervisor,supply,torque,2,12,8,0,0,0,0xfff
+region-star,24,2,opposite,supply path,supply,torque,2,12,8,0,0,0,0xfff
+region-star,24,2,opposite,switch,supply,commands,2,12,8,0,0,0,0xfff
+region-star,48,1,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+region-star,48,1,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+region-star,48,1,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+region-star,48,1,neighbors,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+region-star,48,1,neighbors,local serial,regional,commands,12,4,3,1,4,0,0xf
+region-star,48,1,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+region-star,48,1,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+region-star,48,1,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+region-star,48,1,neighbors,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+region-star,48,1,neighbors,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+region-star,48,1,neighbors,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+region-star,48,1,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+region-star,48,1,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+region-star,48,1,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+region-star,48,1,opposite,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+region-star,48,1,opposite,local serial,regional,commands,12,4,3,0,0,0,0xf
+region-star,48,1,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+region-star,48,1,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+region-star,48,1,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+region-star,48,1,opposite,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+region-star,48,1,opposite,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+region-star,48,1,opposite,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+region-star,48,2,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+region-star,48,2,neighbors,data cable,regional,commands,12,4,3,1,4,0,0xf
+region-star,48,2,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+region-star,48,2,neighbors,host link,supply,commands,2,24,16,8,2,0,0xffffff
+region-star,48,2,neighbors,local serial,regional,commands,12,4,3,1,4,0,0xf
+region-star,48,2,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+region-star,48,2,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+region-star,48,2,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+region-star,48,2,neighbors,power supervisor,supply,torque,2,24,16,8,2,0,0xffffff
+region-star,48,2,neighbors,supply path,supply,torque,2,24,16,8,2,0,0xffffff
+region-star,48,2,neighbors,switch,supply,commands,2,24,16,8,2,0,0xffffff
+region-star,48,2,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+region-star,48,2,opposite,data cable,regional,commands,12,4,3,0,0,0,0xf
+region-star,48,2,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+region-star,48,2,opposite,host link,supply,commands,2,24,16,0,0,0,0xffffff
+region-star,48,2,opposite,local serial,regional,commands,12,4,3,0,0,0,0xf
+region-star,48,2,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+region-star,48,2,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+region-star,48,2,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+region-star,48,2,opposite,power supervisor,supply,torque,2,24,16,0,0,0,0xffffff
+region-star,48,2,opposite,supply path,supply,torque,2,24,16,0,0,0,0xffffff
+region-star,48,2,opposite,switch,supply,commands,2,24,16,0,0,0,0xffffff
+line,24,1,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+line,24,1,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+line,24,1,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+line,24,1,neighbors,host link,supply,commands,1,24,16,8,1,0,0xffffff
+line,24,1,neighbors,line break,regional,commands,6,24,16,8,5,0,0xffffff
+line,24,1,neighbors,local serial,regional,commands,6,4,3,1,2,0,0xf
+line,24,1,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+line,24,1,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+line,24,1,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+line,24,1,neighbors,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+line,24,1,neighbors,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+line,24,1,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+line,24,1,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+line,24,1,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+line,24,1,opposite,host link,supply,commands,1,24,16,8,1,0,0xffffff
+line,24,1,opposite,line break,regional,commands,6,24,16,8,3,0,0xffffff
+line,24,1,opposite,local serial,regional,commands,6,4,3,0,0,0,0xf
+line,24,1,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+line,24,1,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+line,24,1,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+line,24,1,opposite,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+line,24,1,opposite,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+line,24,2,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+line,24,2,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+line,24,2,neighbors,gateway,regional,commands,6,4,3,1,2,0,0xf
+line,24,2,neighbors,host link,supply,commands,2,12,8,4,2,0,0xfff
+line,24,2,neighbors,line break,regional,commands,6,12,8,4,4,0,0xfff
+line,24,2,neighbors,local serial,regional,commands,6,4,3,1,2,0,0xf
+line,24,2,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+line,24,2,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+line,24,2,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+line,24,2,neighbors,power supervisor,supply,torque,2,12,8,4,2,0,0xfff
+line,24,2,neighbors,supply path,supply,torque,2,12,8,4,2,0,0xfff
+line,24,2,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+line,24,2,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+line,24,2,opposite,gateway,regional,commands,6,4,3,0,0,0,0xf
+line,24,2,opposite,host link,supply,commands,2,12,8,0,0,0,0xfff
+line,24,2,opposite,line break,regional,commands,6,12,8,0,0,0,0xfff
+line,24,2,opposite,local serial,regional,commands,6,4,3,0,0,0,0xf
+line,24,2,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+line,24,2,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+line,24,2,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+line,24,2,opposite,power supervisor,supply,torque,2,12,8,0,0,0,0xfff
+line,24,2,opposite,supply path,supply,torque,2,12,8,0,0,0,0xfff
+line,48,1,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+line,48,1,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+line,48,1,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+line,48,1,neighbors,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+line,48,1,neighbors,line break,regional,commands,12,48,32,16,11,0,0xffffffffffff
+line,48,1,neighbors,local serial,regional,commands,12,4,3,1,4,0,0xf
+line,48,1,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+line,48,1,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+line,48,1,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+line,48,1,neighbors,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+line,48,1,neighbors,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+line,48,1,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+line,48,1,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+line,48,1,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+line,48,1,opposite,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+line,48,1,opposite,line break,regional,commands,12,48,32,16,6,0,0xffffffffffff
+line,48,1,opposite,local serial,regional,commands,12,4,3,0,0,0,0xf
+line,48,1,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+line,48,1,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+line,48,1,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+line,48,1,opposite,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+line,48,1,opposite,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+line,48,2,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+line,48,2,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+line,48,2,neighbors,gateway,regional,commands,12,4,3,1,4,0,0xf
+line,48,2,neighbors,host link,supply,commands,2,24,16,8,2,0,0xffffff
+line,48,2,neighbors,line break,regional,commands,12,24,16,8,10,0,0xffffff
+line,48,2,neighbors,local serial,regional,commands,12,4,3,1,4,0,0xf
+line,48,2,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+line,48,2,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+line,48,2,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+line,48,2,neighbors,power supervisor,supply,torque,2,24,16,8,2,0,0xffffff
+line,48,2,neighbors,supply path,supply,torque,2,24,16,8,2,0,0xffffff
+line,48,2,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+line,48,2,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+line,48,2,opposite,gateway,regional,commands,12,4,3,0,0,0,0xf
+line,48,2,opposite,host link,supply,commands,2,24,16,0,0,0,0xffffff
+line,48,2,opposite,line break,regional,commands,12,24,16,0,0,0,0xffffff
+line,48,2,opposite,local serial,regional,commands,12,4,3,0,0,0,0xf
+line,48,2,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+line,48,2,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+line,48,2,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+line,48,2,opposite,power supervisor,supply,torque,2,24,16,0,0,0,0xffffff
+line,48,2,opposite,supply path,supply,torque,2,24,16,0,0,0,0xffffff
+pair,24,1,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+pair,24,1,neighbors,data cable,regional,commands,12,2,2,1,2,0,0x3
+pair,24,1,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+pair,24,1,neighbors,gateway,regional,commands,12,2,2,1,2,0,0x3
+pair,24,1,neighbors,host link,supply,commands,1,24,16,8,1,0,0xffffff
+pair,24,1,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+pair,24,1,neighbors,pair logic,regional,torque,12,2,2,1,2,0,0x3
+pair,24,1,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+pair,24,1,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+pair,24,1,neighbors,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+pair,24,1,neighbors,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+pair,24,1,neighbors,switch,supply,commands,1,24,16,8,1,0,0xffffff
+pair,24,1,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+pair,24,1,opposite,data cable,regional,commands,12,2,2,0,0,0,0x3
+pair,24,1,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+pair,24,1,opposite,gateway,regional,commands,12,2,2,0,0,0,0x3
+pair,24,1,opposite,host link,supply,commands,1,24,16,8,1,0,0xffffff
+pair,24,1,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+pair,24,1,opposite,pair logic,regional,torque,12,2,2,0,0,0,0x3
+pair,24,1,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+pair,24,1,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+pair,24,1,opposite,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+pair,24,1,opposite,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+pair,24,1,opposite,switch,supply,commands,1,24,16,8,1,0,0xffffff
+pair,24,2,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+pair,24,2,neighbors,data cable,regional,commands,12,2,2,1,2,0,0x3
+pair,24,2,neighbors,four-axis supply,regional,torque,6,4,3,1,2,0,0xf
+pair,24,2,neighbors,gateway,regional,commands,12,2,2,1,2,0,0x3
+pair,24,2,neighbors,host link,supply,commands,2,12,8,4,2,0,0xfff
+pair,24,2,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+pair,24,2,neighbors,pair logic,regional,torque,12,2,2,1,2,0,0x3
+pair,24,2,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+pair,24,2,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+pair,24,2,neighbors,power supervisor,supply,torque,2,12,8,4,2,0,0xfff
+pair,24,2,neighbors,supply path,supply,torque,2,12,8,4,2,0,0xfff
+pair,24,2,neighbors,switch,supply,commands,2,12,8,4,2,0,0xfff
+pair,24,2,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+pair,24,2,opposite,data cable,regional,commands,12,2,2,0,0,0,0x3
+pair,24,2,opposite,four-axis supply,regional,torque,6,4,3,0,0,0,0xf
+pair,24,2,opposite,gateway,regional,commands,12,2,2,0,0,0,0x3
+pair,24,2,opposite,host link,supply,commands,2,12,8,0,0,0,0xfff
+pair,24,2,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+pair,24,2,opposite,pair logic,regional,torque,12,2,2,0,0,0,0x3
+pair,24,2,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+pair,24,2,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+pair,24,2,opposite,power supervisor,supply,torque,2,12,8,0,0,0,0xfff
+pair,24,2,opposite,supply path,supply,torque,2,12,8,0,0,0,0xfff
+pair,24,2,opposite,switch,supply,commands,2,12,8,0,0,0,0xfff
+pair,48,1,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+pair,48,1,neighbors,data cable,regional,commands,24,2,2,1,4,0,0x3
+pair,48,1,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+pair,48,1,neighbors,gateway,regional,commands,24,2,2,1,4,0,0x3
+pair,48,1,neighbors,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+pair,48,1,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+pair,48,1,neighbors,pair logic,regional,torque,24,2,2,1,4,0,0x3
+pair,48,1,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+pair,48,1,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+pair,48,1,neighbors,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+pair,48,1,neighbors,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+pair,48,1,neighbors,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+pair,48,1,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+pair,48,1,opposite,data cable,regional,commands,24,2,2,0,0,0,0x3
+pair,48,1,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+pair,48,1,opposite,gateway,regional,commands,24,2,2,0,0,0,0x3
+pair,48,1,opposite,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+pair,48,1,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+pair,48,1,opposite,pair logic,regional,torque,24,2,2,0,0,0,0x3
+pair,48,1,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+pair,48,1,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+pair,48,1,opposite,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+pair,48,1,opposite,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+pair,48,1,opposite,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+pair,48,2,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+pair,48,2,neighbors,data cable,regional,commands,24,2,2,1,4,0,0x3
+pair,48,2,neighbors,four-axis supply,regional,torque,12,4,3,1,4,0,0xf
+pair,48,2,neighbors,gateway,regional,commands,24,2,2,1,4,0,0x3
+pair,48,2,neighbors,host link,supply,commands,2,24,16,8,2,0,0xffffff
+pair,48,2,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+pair,48,2,neighbors,pair logic,regional,torque,24,2,2,1,4,0,0x3
+pair,48,2,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+pair,48,2,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+pair,48,2,neighbors,power supervisor,supply,torque,2,24,16,8,2,0,0xffffff
+pair,48,2,neighbors,supply path,supply,torque,2,24,16,8,2,0,0xffffff
+pair,48,2,neighbors,switch,supply,commands,2,24,16,8,2,0,0xffffff
+pair,48,2,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+pair,48,2,opposite,data cable,regional,commands,24,2,2,0,0,0,0x3
+pair,48,2,opposite,four-axis supply,regional,torque,12,4,3,0,0,0,0xf
+pair,48,2,opposite,gateway,regional,commands,24,2,2,0,0,0,0x3
+pair,48,2,opposite,host link,supply,commands,2,24,16,0,0,0,0xffffff
+pair,48,2,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+pair,48,2,opposite,pair logic,regional,torque,24,2,2,0,0,0,0x3
+pair,48,2,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+pair,48,2,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+pair,48,2,opposite,power supervisor,supply,torque,2,24,16,0,0,0,0xffffff
+pair,48,2,opposite,supply path,supply,torque,2,24,16,0,0,0,0xffffff
+pair,48,2,opposite,switch,supply,commands,2,24,16,0,0,0,0xffffff
+central,24,1,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+central,24,1,neighbors,data cable,regional,commands,12,2,2,1,2,0,0x3
+central,24,1,neighbors,gateway,regional,commands,12,2,2,1,2,0,0x3
+central,24,1,neighbors,host link,supply,commands,1,24,16,8,1,0,0xffffff
+central,24,1,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+central,24,1,neighbors,pair logic,regional,torque,12,2,2,1,2,0,0x3
+central,24,1,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+central,24,1,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+central,24,1,neighbors,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+central,24,1,neighbors,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+central,24,1,neighbors,switch,supply,commands,1,24,16,8,1,0,0xffffff
+central,24,1,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+central,24,1,opposite,data cable,regional,commands,12,2,2,0,0,0,0x3
+central,24,1,opposite,gateway,regional,commands,12,2,2,0,0,0,0x3
+central,24,1,opposite,host link,supply,commands,1,24,16,8,1,0,0xffffff
+central,24,1,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+central,24,1,opposite,pair logic,regional,torque,12,2,2,0,0,0,0x3
+central,24,1,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+central,24,1,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+central,24,1,opposite,power supervisor,supply,torque,1,24,16,8,1,0,0xffffff
+central,24,1,opposite,supply path,supply,torque,1,24,16,8,1,0,0xffffff
+central,24,1,opposite,switch,supply,commands,1,24,16,8,1,0,0xffffff
+central,24,2,neighbors,common stop,system,torque,1,24,16,8,1,0,0xffffff
+central,24,2,neighbors,data cable,regional,commands,12,2,2,1,2,0,0x3
+central,24,2,neighbors,gateway,regional,commands,12,2,2,1,2,0,0x3
+central,24,2,neighbors,host link,supply,commands,2,12,8,4,2,0,0xfff
+central,24,2,neighbors,motor branch,axis,torque,24,1,1,0,0,0,0x1
+central,24,2,neighbors,pair logic,regional,torque,12,2,2,1,2,0,0x3
+central,24,2,neighbors,permission port,regional,torque,6,4,3,1,2,0,0xf
+central,24,2,neighbors,planner,system,commands,1,24,16,8,1,0,0xffffff
+central,24,2,neighbors,power supervisor,supply,torque,2,12,8,4,2,0,0xfff
+central,24,2,neighbors,supply path,supply,torque,2,12,8,4,2,0,0xfff
+central,24,2,neighbors,switch,supply,commands,2,12,8,4,2,0,0xfff
+central,24,2,opposite,common stop,system,torque,1,24,16,8,1,0,0xffffff
+central,24,2,opposite,data cable,regional,commands,12,2,2,0,0,0,0x3
+central,24,2,opposite,gateway,regional,commands,12,2,2,0,0,0,0x3
+central,24,2,opposite,host link,supply,commands,2,12,8,0,0,0,0xfff
+central,24,2,opposite,motor branch,axis,torque,24,1,1,0,0,0,0x1
+central,24,2,opposite,pair logic,regional,torque,12,2,2,0,0,0,0x3
+central,24,2,opposite,permission port,regional,torque,6,4,3,0,0,0,0xf
+central,24,2,opposite,planner,system,commands,1,24,16,8,1,0,0xffffff
+central,24,2,opposite,power supervisor,supply,torque,2,12,8,0,0,0,0xfff
+central,24,2,opposite,supply path,supply,torque,2,12,8,0,0,0,0xfff
+central,24,2,opposite,switch,supply,commands,2,12,8,0,0,0,0xfff
+central,48,1,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+central,48,1,neighbors,data cable,regional,commands,24,2,2,1,4,0,0x3
+central,48,1,neighbors,gateway,regional,commands,24,2,2,1,4,0,0x3
+central,48,1,neighbors,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+central,48,1,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+central,48,1,neighbors,pair logic,regional,torque,24,2,2,1,4,0,0x3
+central,48,1,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+central,48,1,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+central,48,1,neighbors,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+central,48,1,neighbors,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+central,48,1,neighbors,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+central,48,1,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+central,48,1,opposite,data cable,regional,commands,24,2,2,0,0,0,0x3
+central,48,1,opposite,gateway,regional,commands,24,2,2,0,0,0,0x3
+central,48,1,opposite,host link,supply,commands,1,48,32,16,1,0,0xffffffffffff
+central,48,1,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+central,48,1,opposite,pair logic,regional,torque,24,2,2,0,0,0,0x3
+central,48,1,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+central,48,1,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+central,48,1,opposite,power supervisor,supply,torque,1,48,32,16,1,0,0xffffffffffff
+central,48,1,opposite,supply path,supply,torque,1,48,32,16,1,0,0xffffffffffff
+central,48,1,opposite,switch,supply,commands,1,48,32,16,1,0,0xffffffffffff
+central,48,2,neighbors,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+central,48,2,neighbors,data cable,regional,commands,24,2,2,1,4,0,0x3
+central,48,2,neighbors,gateway,regional,commands,24,2,2,1,4,0,0x3
+central,48,2,neighbors,host link,supply,commands,2,24,16,8,2,0,0xffffff
+central,48,2,neighbors,motor branch,axis,torque,48,1,1,0,0,0,0x1
+central,48,2,neighbors,pair logic,regional,torque,24,2,2,1,4,0,0x3
+central,48,2,neighbors,permission port,regional,torque,12,4,3,1,4,0,0xf
+central,48,2,neighbors,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+central,48,2,neighbors,power supervisor,supply,torque,2,24,16,8,2,0,0xffffff
+central,48,2,neighbors,supply path,supply,torque,2,24,16,8,2,0,0xffffff
+central,48,2,neighbors,switch,supply,commands,2,24,16,8,2,0,0xffffff
+central,48,2,opposite,common stop,system,torque,1,48,32,16,1,0,0xffffffffffff
+central,48,2,opposite,data cable,regional,commands,24,2,2,0,0,0,0x3
+central,48,2,opposite,gateway,regional,commands,24,2,2,0,0,0,0x3
+central,48,2,opposite,host link,supply,commands,2,24,16,0,0,0,0xffffff
+central,48,2,opposite,motor branch,axis,torque,48,1,1,0,0,0,0x1
+central,48,2,opposite,pair logic,regional,torque,24,2,2,0,0,0,0x3
+central,48,2,opposite,permission port,regional,torque,12,4,3,0,0,0,0xf
+central,48,2,opposite,planner,system,commands,1,48,32,16,1,0,0xffffffffffff
+central,48,2,opposite,power supervisor,supply,torque,2,24,16,0,0,0,0xffffff
+central,48,2,opposite,supply path,supply,torque,2,24,16,0,0,0,0xffffff
+central,48,2,opposite,switch,supply,commands,2,24,16,0,0,0,0xffffff

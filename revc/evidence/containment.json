@@ -1,0 +1,18 @@
+{
+  "sources": {
+    "containment.py": "623a0327ffac02119e4e3e07f17828437b2428288f43502eafe6775df5d00f2a",
+    "distribution.py": "f2b206c9c31e265706665129ee0e18838e162bbdf92633fdb64a70add66be451",
+    "economics.py": "88c91e93333ef21899c2226e5173cf1ab1cec41258198765a90bc7edaf4f32cf",
+    "evidence/rail-choice.json": "7b0422f06904d283ef128d4fba6be68e0c0d42a8c2c7722ddaa8afda2b7be4ec",
+    "harness.py": "dcd07ab4d02a8bceebea7480a04859a0bacedb66fab782799d347dea9d5e2ff8",
+    "installed_power.py": "7d11d5bd3cdc20acb0fb32134bb36171143d76e9543b698a2f04dc13efa6b8ef",
+    "population.py": "1a764ca98ad16d466f387e410831b468942c3a4c0a10df907541a86b6f39d432",
+    "rail_choice.py": "4d32bffaf9c3ee99ea4ddf9161ffdf6ba5496f943d7e8ee0b648e7dd58388b36",
+    "reference/install-budgets.csv": "2cad89f7c2f37f377173bdc278df0bb654ca01b38d61bcc4c75cef01af49c5ee"
+  },
+  "tables": {
+    "groups": "e0fe04a2316c1368be73af63160df7c673c49ceca881beebbc0f1fbfff080d9b",
+    "losses": "30b20ad6682f72529278f923564393d0e6209867e07fbd0a6f39e80d65d4b74d",
+    "power": "5ebf6ed6735b836c88f55d0e57e248a3878a27ecc43fdda88bb65cf1ebcd4a3a"
+  }
+}

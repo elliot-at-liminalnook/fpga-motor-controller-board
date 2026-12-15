@@ -154,7 +154,9 @@ Use the [explicit branch example](../docs/rev-c/DISTRIBUTION.md) for cost and wi
 
 The [installed economics](../docs/rev-c/ECONOMICS.md) cover 288 cases. Preserve separate estimates for the missing commercial interface and extra custom development. Verify availability, overhead, common support and manufacturing yield before relying on the price ranking.
 
-Recheck the [nine-cell option](../docs/rev-c/RAIL-CHOICE.md) at the joint. Use 26.1–37.8 V at the source, 12 to 1 heavy gearing and the 20/40 A job. Keep the 30/60 A drive trial separate. The 50 V local budget is beyond the 46 V switching study.
+Recheck the [nine-cell option](../docs/rev-c/RAIL-CHOICE.md) at the joint. Use 26.1–37.8 V at the source, 12 to 1 heavy gearing and the 20/40 A job. Keep the 30/60 A drive trial separate. The 50 V local budget is beyond the 46 V installed loss grid. Repeat the separate [switching stress test](../docs/rev-c/DAMPING.md) for the actual loop.
+
+Replay the [matched gearing tests](../docs/rev-c/GEARBOX.md) before moving beyond the supply comparison. The same rotor and a higher reduction cost more reflected inertia. Test both working ratios with realistic gear play and an independent support. The dashboard can use the raw records under `revc/out/gearbox`.
 
 ## Continue from the current experiment
 

@@ -212,6 +212,16 @@ def effort():
     yield Check('effort_valid',body,'effort_proof','prove',5,'PASS','smtbmc z3')
 
 
+def ratio():
+    body=(HERE/'rtl/ratio.sv').read_text()+'\n'+(FORM/'ratio.sv').read_text()
+    for key,old,new in (('wrong','position[13:0],2\'b0','position[14:0],1\'b0'),
+                        ('boundary','> 16\'sd364','>= 16\'sd364'),
+                        ('invalid','assign apart=(ten && twelve) ||','assign apart=')):
+        yield Check('ratio_'+key,change(body,old,new),'ratio_proof','bmc',2,'FAIL')
+    yield Check('ratio_reach',body,'ratio_proof','cover',2)
+    yield Check('ratio_all',body,'ratio_proof','prove',2,'PASS','smtbmc z3')
+
+
 def allowances():
     body=(HERE/'rtl/allowance.sv').read_text()+'\n'+(FORM/'allowance.sv').read_text()
     # Mutations exist only inside the temporary subject passed to the solver.
@@ -284,7 +294,7 @@ def verify(record=False,group='allowances',only=''):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--record',action='store_true')
-    ap.add_argument('group',choices=['allowances','lane','guard','clarke','witness','window','speedmath','effort','repeat','relock'],nargs='?',default='allowances')
+    ap.add_argument('group',choices=['allowances','lane','guard','clarke','witness','window','speedmath','effort','repeat','relock','ratio'],nargs='?',default='allowances')
     ap.add_argument('--only',default='')
     a=ap.parse_args()
     verify(a.record,a.group,a.only)
