@@ -103,3 +103,7 @@ nice -n 14 python3 -B -m revc.force.reserve
 ```
 
 [Continuous stiffness and blank trials](../../docs/rev-c/force/SPRING.md) explains the independent replay, 45 ms windows and travel exclusions. Use `revc/out/force/{hunt,reserve,counterfactual,persistence}-all.csv` for the individual results. The search reruns the best candidates on progressively more cases. Training rows with fewer than the required tasks have incomplete scores. The first of the last four rows in `evidence/control_search.csv` drives the fresh validation. Changing the training or evaluation set requires a new reserve sample.
+
+## Replay public lift and friction data
+
+Run `python3 -B -m revc.force.human --fetch` and `python3 -B -m revc.force.surface_data --fetch` once for the [human benchmarks](../../docs/rev-c/force/HUMAN.md). Omit `--fetch` for offline replay. The first command requests compressed byte ranges from the official Figshare service and checks the original ZIP member checksums and our SHA-256 pins. The second validates the Zenodo file and reads numerical fields from its nested MATLAB table using SciPy. Both skip unrelated records and require no upstream code. [Sources, attribution and limits](../../docs/rev-c/force/SOURCES.md#grip-and-slip-data).
