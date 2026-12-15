@@ -30,6 +30,7 @@ COMMANDS=[
     'revc.quiet','revc.kelvin','revc.frontend','revc.sensing','revc.phase','revc.joined','revc.reach','revc.extrema',
     'revc.hall_response','revc.magnetic','revc.magnetic_test','revc.still',
     'revc.native banks','revc.banks','revc.referee','revc.sentry','revc.exchange','revc.burst',
+    'revc.native packed','revc.alignment','revc.epoch',
     'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint','revc.tactile','revc.transfer',
 ]
 

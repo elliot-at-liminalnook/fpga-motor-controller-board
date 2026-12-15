@@ -10,6 +10,7 @@ PERMIT=('plant/permission.hpp','plant/permission.inc')
 SUITES={'flux': ('test/flux.cpp','plant/flux.hpp','plant/charge.hpp'),
         'inline': ('test/inline.cpp','plant/inline.hpp'),
         'banks': ('test/banks.cpp','m4/bank.h'),
+        'packed': ('test/packed.cpp','m0/packed.c'),
         'effort': ('test/effort.cpp','plant/effort.hpp','plant/link.hpp','plant/loadcell.hpp',
                    'plant/servo.hpp','plant/torque_guard.hpp'),
         'pairing': ('test/pairing.cpp','m4/pairing.h','m4/edges.h'),

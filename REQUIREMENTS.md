@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C timing challenge.** Carry unfinished computation into subsequent updates. Test the complete reaction deadline, sample identity, physical clock validity, capture expiry, queue and buffer reuse under independent clock errors. Keep a timeout that works when data and software progress both stop. The [crossed-clock requirements](docs/rev-c/ALIGNMENT.md) remain proposals.
+
 **C engineering check for monitor communication.** Test full sequence rollover, restart with stale data, message corruption, report age, mismatched measurements, queue occupancy and both processing deadlines. Compare motor pulses and simulated shutdown with and without added reporting. The [six-transfer proposal](docs/rev-c/EXCHANGE.md) has no physical acceptance.
 
 **C engineering check for plausible readings.** Challenge every shared reference, angle and current report. Compare the independent conversion, granted effort and actual motor response. Test both an abrupt fault and common errors present at startup. Keep a separate fast stop and mechanical support. The [proposed monitor thresholds](docs/rev-c/REFEREE.md) are study conditions.

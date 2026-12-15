@@ -1,0 +1,38 @@
+{
+  "cases": 168,
+  "extra_intervals": 269,
+  "inputs": {
+    "alignment.py": "3b4b93505d611ef464f5a513db709df3a540a78c22bc5a384058c84cfeb837e7",
+    "epoch.py": "b19cc09ec483e28d822b468ff7b75eed8272ec47f908e4bf5548fd076a9c96d8"
+  },
+  "results": "1ebeecd495f12565c3ac85fa1a9853b4480cf5239967bffd7c13881c66cfdacb",
+  "windows": [
+    {
+      "advance_3pct": 0,
+      "earliest_accepted_us": 6.8254533,
+      "error": -0.03,
+      "if_no_marker_us": 53.350515,
+      "if_no_report_us": 7.9852471,
+      "lower_us": 49.764486,
+      "upper_us": 53.337185
+    },
+    {
+      "advance_3pct": 1,
+      "earliest_accepted_us": 6.6206897,
+      "error": 0.0,
+      "if_no_marker_us": 51.75,
+      "if_no_report_us": 7.7456897,
+      "lower_us": 48.271552,
+      "upper_us": 51.737069
+    },
+    {
+      "advance_3pct": 1,
+      "earliest_accepted_us": 6.427854,
+      "error": 0.03,
+      "if_no_marker_us": 50.242718,
+      "if_no_report_us": 7.520087,
+      "lower_us": 46.865584,
+      "upper_us": 50.230164
+    }
+  ]
+}

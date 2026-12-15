@@ -201,3 +201,5 @@ Run `python3 -B -m revc.referee` for the [independent current checks](../docs/re
 ## Send and independently check phase reports
 
 Run `python3 -B -m revc.exchange` followed by `python3 -B -m revc.burst`. The [message comparison](../docs/rev-c/EXCHANGE.md) covers both emulated processors, then a separate controller and receiver queue model. Keep the sequential timing misses and startup ambiguity as negative controls. Only the calculations run in the emulators.
+
+Run `python3 -B -m revc.native packed`, `python3 -B -m revc.alignment` and `python3 -B -m revc.epoch` to exercise [current summation and continuous monitoring](../docs/rev-c/ALIGNMENT.md), including arithmetic equivalence, clock mismatch and missing reports.

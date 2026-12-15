@@ -201,3 +201,11 @@ The [EPC90156 measurements](https://epc-co.com/epc/Portals/0/epc/documents/guide
 - [TI SLASEX6C](https://www.ti.com/lit/ds/symlink/mspm0g3507.pdf#page=48), pp. 48–49 and 68. Serial clock and input timing, peripheral frame widths and buffer capacity. [TI SLAZ742H](https://www.ti.com/lit/er/slaz742h/slaz742h.pdf#page=24), pp. 24–27. Check SPI_ERR_01, 03, 04, 05 and 10 before assigning hardware credit to the serial path.
 - [ST DS12288 Rev 6](https://www.st.com/resource/en/datasheet/stm32g474re.pdf#page=43), pp. 43, 171–174. Data sizes, clock, setup, hold and stated test loads. [ST RM0440 Rev 9](https://www.st.com/resource/en/reference_manual/dm00355726-stm32g4-series-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf#page=1839), pp. 1839, 1843–1845 and 1849. Queue capacity, packing and transmit service threshold. See earlier entries for these file hashes.
 - [Philip Koopman, Carnegie Mellon University](https://users.ece.cmu.edu/~koopman/crc/hd6.html) identifies the degree-sixteen polynomial with lower bits 0x3D65. The project independently enumerates short errors and verifies its own serialization and initial state. No code, lookup table or complete protocol was taken from the reference.
+
+## Check both clocks before trusting their agreement
+
+Use the same local files and SHA-256 values as the processor and serial studies above. None of these documents guarantees the complete timing path.
+
+- [TI SLASEX6C, pp. 2, 26 and 32–34](https://www.ti.com/lit/ds/symlink/mspm0g3507.pdf#page=26) gives MSPM0G3507 memory size, clock limits, wait states, oscillator conditions and phase-locked loop limits. The uncorrected 32 MHz tolerance has conditions that exclude the running loop.
+- [TI SLAZ742H, pp. 9–11 and 27–33](https://www.ti.com/lit/er/slaz742h/slaz742h.pdf#page=30) describes memory errata, SYSOSC_ERR_04 and SYSPLL_ERR_01. Its ±3% oscillator issue motivates a stress sweep. The sweep does not establish a guarantee on oscillator accuracy.
+- [TI SLAU846G, pp. 19, 248–251, 503, 509, 512 and 1483–1484](https://www.ti.com/lit/ug/slau846g/slau846g.pdf#page=248) provides the oscillator divider equations, calibration selection, static memory access, executable memory partition and minimum select setup.

@@ -2,6 +2,8 @@
 
 **Carry a 72-bit current report in six 12-bit transfers for the next comparison.** Both processors supported the arithmetic in emulation. The full message count removed one restart ambiguity. Starting the local measurement early restored the monitor's deadline. The motor processor has only 1.36 µs of modeled time left in the tightest case. The physical communication route and stop circuit remain unverified.
 
+The [crossed-clock replay](ALIGNMENT.md) adds unfinished work from the previous update, changes the memory placement proposal and revises the serial age check. Use that calculation for continuous operation. The figures below describe a single update at the nominal clocks.
+
 ## The motor result has to survive the added communication work
 
 The [combined trial](../../revc/m4/exchange.cpp) executes the [banked current regulator](BANKS.md) with an added report, the encoder reader, a separate decoder and the [independent current check](SENTRY.md). Its 760 cases cover 215,600 control updates. The original control function drives the simulated bridge. The banked function executes against the same samples and must match every output and history value, including the actual pulse lengths and stops. The monitor receives the banked function's real output and controls the additional veto.

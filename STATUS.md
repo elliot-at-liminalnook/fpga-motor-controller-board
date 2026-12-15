@@ -72,6 +72,8 @@ The [independent reader](docs/rev-c/REFEREE.md) reduced the modeled heavy windin
 
 The [two-processor communication trial](docs/rev-c/EXCHANGE.md) covered 215,600 updates and found a restart ambiguity, an escaped six-bit change and a missed processing deadline. The six-transfer proposal fixed the injected restart case and has 229 main clocks left in the tightest timing calculation. Check physical arrival and reset behavior.
 
+The [continuous monitor timing check](docs/rev-c/ALIGNMENT.md) exposed a backlog in a slower clock scenario. Revised summation reduced missed deadlines from 72,626 to zero at one extra clock per instruction and literal. At two extra clocks the schedule still failed. The emulated age limits and the separate timer contract detected early and late arrivals. Both clocks can agree on the wrong frequency.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

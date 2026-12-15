@@ -1,0 +1,504 @@
+{
+  "assembly": "72703a369cca16782921222fbbc726f5e14cb19ff48f95c2cc758cbeeeaa3e5e",
+  "code_hash": "103596b998a19c3d6a958be8ce6831abe6473cf7347a92fb8ab1c6c0291461fc",
+  "columns": [
+    "name",
+    "frame",
+    "active",
+    "stop",
+    "hard",
+    "applied",
+    "winding",
+    "peak",
+    "estimate",
+    "grant",
+    "u",
+    "v",
+    "x",
+    "y",
+    "count",
+    "valid",
+    "amplitude",
+    "q",
+    "d",
+    "warning",
+    "immediate",
+    "latched",
+    "datum",
+    "jitter",
+    "soft",
+    "trip",
+    "off",
+    "u8",
+    "v8",
+    "d8",
+    "q8",
+    "amplitude2",
+    "op",
+    "words",
+    "literals",
+    "jumps",
+    "ordinary",
+    "busy",
+    "slow",
+    "sent_lo",
+    "sent_hi",
+    "sent_top",
+    "low",
+    "high",
+    "top",
+    "elapsed",
+    "error",
+    "mid",
+    "last",
+    "acquisition",
+    "tx_ops",
+    "tx_ordinary",
+    "tx_busy",
+    "decode",
+    "decode_busy",
+    "decode_slow",
+    "latest_busy",
+    "latest_slow",
+    "reduce_busy",
+    "reduce_slow",
+    "standard_busy",
+    "standard_slow",
+    "total_data"
+  ],
+  "compile": [
+    "clang-23",
+    "--target=thumbv7em-none-eabi",
+    "-mcpu=cortex-m4",
+    "-mthumb",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-std=c11",
+    "-O3",
+    "-ffp-contract=off",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-nostdinc",
+    "-Werror",
+    "-Wall",
+    "-Wextra",
+    "-c"
+  ],
+  "components": {
+    "collect": {
+      "assembly": "38f8bd1b90eb719f80a0cf482d82ea32803c963da2f4a42eaa8e8a6ae37b88c4",
+      "costs": "b1a1cf60ea4301f2d6b7cec3e4d3278b61e241a0f7de806234825913280238e6"
+    },
+    "decode": "fbf5476ceac7fd8b4f319646423394ad9ed5b9205e769a6a5ecb81a7f02ebdb9",
+    "driver": "e1c6c75de36364adfc5932e11f3490b4f9d5cc67d90bcbe0fe8767c6eaa1b9e4",
+    "earlier": {
+      "args": [
+        "clang-23",
+        "--target=thumbv6m-none-eabi",
+        "-mcpu=cortex-m0plus",
+        "-mthumb",
+        "-mfloat-abi=soft",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c"
+      ],
+      "assembly": "f4ec5dfcc619663f32740ec623a9c10f5799a925fe60430ef41c1990d026291d",
+      "bytes": 1172,
+      "code": "0893ede199afdefcef01527b39ae50bff8857fc8acdbc9c744c369cc98ba6a3d",
+      "source": "a23b2a47b72ac361dfff23aced735af6f2c541d67266b37536387c170b7e9890"
+    },
+    "header": "4efefabe52af7a3d380613bf43b982159d56d820e3fe15bc47b08d635899958f",
+    "monitor": {
+      "args": [
+        "clang-23",
+        "--target=thumbv6m-none-eabi",
+        "-mcpu=cortex-m0plus",
+        "-mthumb",
+        "-mfloat-abi=soft",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c"
+      ],
+      "assembly": "33eca33f5feaaeeb7f070bd90341c6a6abceb34fd6e8d658eb4025fb0e76870c",
+      "bytes": 1324,
+      "code": "f82e3b552ed3d28691824d4fb816d69d3cb52c3c8155e2183c5796ed8a35a6e8",
+      "source": "d11b79c8f97912bf9c0f55fb119170d4e69d9c401494b212912c8efd0ac61358"
+    },
+    "packed": {
+      "args": [
+        "clang-23",
+        "--target=thumbv6m-none-eabi",
+        "-mcpu=cortex-m0plus",
+        "-mthumb",
+        "-mfloat-abi=soft",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c"
+      ],
+      "assembly": "b4f95df84c1d03eb23a6d2a87d07ae2dafd0cf20443eb4ac6bfb2612482eb52f",
+      "bytes": 908,
+      "code": "b738af9267c662bbe44ff396affef5d8890cfee03c743bc684dfa2febc589a88",
+      "source": "7a8d4883e8b39b840b893a9d9687885d328c2add6eeb29a4acd40e5406e4a620"
+    },
+    "reader": {
+      "assembly": "38f8bd1b90eb719f80a0cf482d82ea32803c963da2f4a42eaa8e8a6ae37b88c4",
+      "code_hash": "b38d551522e764f93b6ebd8a462db5858f95b4735a0ad1eb5f4a28e979140f64",
+      "function_bytes": 1064
+    },
+    "receiver": {
+      "args": [
+        "clang-23",
+        "--target=thumbv6m-none-eabi",
+        "-mcpu=cortex-m0plus",
+        "-mthumb",
+        "-mfloat-abi=soft",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c"
+      ],
+      "assembly": "2da0d63e16350195970b0376b57109e5e5c6aa2c95a844143d33b093cb1f998c",
+      "bytes": 444,
+      "code": "a1c7be798aa429e50de73399bed7903d7600f606b8f2bb99344167d594dfc794",
+      "source": "fbf5476ceac7fd8b4f319646423394ad9ed5b9205e769a6a5ecb81a7f02ebdb9"
+    },
+    "step": {
+      "assembly": "72703a369cca16782921222fbbc726f5e14cb19ff48f95c2cc758cbeeeaa3e5e",
+      "costs": "467c3f55bb8e051eb67f2c16c59048b1c6c7c23df434a9accb1a7cbb7fd69f14"
+    }
+  },
+  "function_bytes": 2516,
+  "libraries": {
+    "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+    "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+  },
+  "logs": [
+    {
+      "cases": 15,
+      "group": "align-6-wire72_-30000_100",
+      "inputs": "e1f52dde0f8025350ae20b453eafa032421ceaddc864577d39cc85aef29e184c",
+      "trace": "a5d51d28325c7ae31cb5bb85c6119d0b4e7f2a16241e35ec5422173e80f86015"
+    },
+    {
+      "cases": 15,
+      "group": "align-6-wire72_0_0",
+      "inputs": "0e07b58d57fa418c39c159fdf7ea2b57ae46a9bfa0b9083714b6119a3a6a6905",
+      "trace": "e659374c1b67875e619dde00c9dffc91f0a3b0ca810b01185d8e72e5887a852e"
+    },
+    {
+      "cases": 15,
+      "group": "align-6-wire72_30000_-100",
+      "inputs": "17306d0335f984cba666bcd1340380c43fa755ad63ff4a53dfe5cef850caefcf",
+      "trace": "431dbcb5e7e5e150ce6b4168192eee83fd9e45f5b40ed4fb3fab23ecd0d2b096"
+    },
+    {
+      "cases": 15,
+      "group": "align-6-wire74_-30000_100",
+      "inputs": "7c18295ebe7d9e365163b5e6721ee9abee9b66eafb9137cd1f169e102c68e663",
+      "trace": "cd452a6dd3da9887a342120a8c7d7b89e137ecf4e717092468f5aaa69e966e50"
+    },
+    {
+      "cases": 15,
+      "group": "align-6-wire74_0_0",
+      "inputs": "431437b136fba572109f2593c69d8bf2400786ffd6232401ae41b3c5b34e9415",
+      "trace": "a1504ac01a366ce341b3b043d36b3255b422b8bfa3823beff5742188e1258c8f"
+    },
+    {
+      "cases": 15,
+      "group": "align-6-wire74_30000_-100",
+      "inputs": "7cbe40fd6e3a7f95d8f99df90efacc3091ff99c5299e2b64937d6d5e2053aa20",
+      "trace": "bc8bf768830e31d80b436c76ba22d87e02bff641e237b6c19c41aa3a2c9d7879"
+    },
+    {
+      "cases": 15,
+      "group": "align-6-select72_-30000_100",
+      "inputs": "6da52487c066d5924fa99b164a9270760cb3b4724aa64e18ddb122632de3cdea",
+      "trace": "5a26ddd28d1ae26384948df946d8b14cb63732439a32d314d516aef166d9640b"
+    },
+    {
+      "cases": 15,
+      "group": "align-6-select72_0_0",
+      "inputs": "7e1d2c4649be61b6890fc0aefe8b1bd5feab34d719b3c8bdd172669095ba29f3",
+      "trace": "5494696d9dd2ec1b6e7f9a3fb7bcc4b5febe2a883eb8cf6cfcd4094c0b7641bc"
+    },
+    {
+      "cases": 15,
+      "group": "align-6-select72_30000_-100",
+      "inputs": "f55546e24e28fedd39ec4ab67abd538bbb460e12f31bbed7d43e950fb1c8268a",
+      "trace": "66a815670d1542c51ba5acf6c9ea2c44b1dc1af6a45fc5df683d89612faaa432"
+    },
+    {
+      "cases": 15,
+      "group": "align-6-select74_-30000_100",
+      "inputs": "919a65502fece7cbbca097a5805fa50a06995d4b6ff72d48bd0860775e41a8f1",
+      "trace": "26a8d8819a1634d6e970211b72eaa03782bd8cf4f9541580b2efa8a7344a2df1"
+    },
+    {
+      "cases": 15,
+      "group": "align-6-select74_0_0",
+      "inputs": "aa51f6e440d19c6c12b060d98b27c89d18ad41add3569a9f734a23d9f8128cbd",
+      "trace": "17fc7fbcd75ce38b5126146c4fd8fc9809612f1d699bd0371ff43cea32343b52"
+    },
+    {
+      "cases": 15,
+      "group": "align-6-select74_30000_-100",
+      "inputs": "928c286403f6a287b23a1eca5397bd1212b201e8d92eec4396305690f88b52ae",
+      "trace": "98643924497936992b81435f467b585439a48e4722a64e91284173eace17c470"
+    },
+    {
+      "cases": 45,
+      "group": "align-7-wire72_-30000_100",
+      "inputs": "80ccb043118869ccead72677a55764a1acdc8854f9f304b78080326f5031f178",
+      "trace": "a299ef23118d617204fb05298252ef3a8f1228b01140e8953eed77fb0aa27f98"
+    },
+    {
+      "cases": 45,
+      "group": "align-7-wire72_0_0",
+      "inputs": "8ef872997088cd66cc2399830dad28dcfc006a01cdcd90049bfca7bf42afe2c1",
+      "trace": "c475e89e156c31bd3def9051fcd4db16918edb12b44051bb4e87470c4c76a276"
+    },
+    {
+      "cases": 45,
+      "group": "align-7-wire72_30000_-100",
+      "inputs": "9973264f3a4c8d150212d8d9166bfcac410f896272146c12c229dfd0ac81aff7",
+      "trace": "894ef2e86ad5b2d3717c6b479298c7f1b477b0e68117583530c016d6b471b487"
+    },
+    {
+      "cases": 45,
+      "group": "align-7-wire74_-30000_100",
+      "inputs": "870f78101855537b43431c6f5dcd6b066ea0df18988be1d9fb7026779bfe21ab",
+      "trace": "68bf326d0288e0e8ff74efb25069d46625a61aaf871062661a86a5b06b278728"
+    },
+    {
+      "cases": 45,
+      "group": "align-7-wire74_0_0",
+      "inputs": "a28a327807bd3cefaad9072d5fd3cfecb8e2b6eabc338d1e2fdb0f31ce9c5b81",
+      "trace": "f4c5744e2cc95e731894faef70964282b33218a42e70e5ed04a03f43fc6b7449"
+    },
+    {
+      "cases": 45,
+      "group": "align-7-wire74_30000_-100",
+      "inputs": "b2b73434459d3d7be5f47c3983ecef39378e5b62cba49277d4519ff87c92d6d5",
+      "trace": "817bb86e86a288c217b0e3c3c9ba27c4f0fa245196fcc7a584bf500092b2b507"
+    },
+    {
+      "cases": 45,
+      "group": "align-7-select72_-30000_100",
+      "inputs": "0647d24ce5e26305bed33dc32eedb0365b07127b19d46196c570f48ce65abeb8",
+      "trace": "24acfe8998c6cfe1e10bf34301c49633c09a74ed9fe6801a31401506d0530c43"
+    },
+    {
+      "cases": 45,
+      "group": "align-7-select72_0_0",
+      "inputs": "1849c977d664b9f62a6827b408fd5d676884a3f97bf071dfd5d8af4fa96837c4",
+      "trace": "4d937ed6818093720c3d3ee10b1c626ace8906bf0cbbfa4dc7ed37abc656d765"
+    },
+    {
+      "cases": 45,
+      "group": "align-7-select72_30000_-100",
+      "inputs": "dfa854c03eb5be0396021656cbce7d2524a7e755c5fc979c3fb04035fe23ead5",
+      "trace": "43813d8d2a977f6408429ccd715a2ba67222c82a781510a43d68761bf5360354"
+    },
+    {
+      "cases": 45,
+      "group": "align-7-select74_-30000_100",
+      "inputs": "b9777b3566a06c90fdf5cc7ffcadc17c7fe82ddc1d4c194d90de33a5f6da584e",
+      "trace": "fc935fd5ff74345d7bd2858066129c0d6020212f7861d1ce53fb7b4d72855c73"
+    },
+    {
+      "cases": 45,
+      "group": "align-7-select74_0_0",
+      "inputs": "5dff99c349afb091e98b8c24446bca51965ee1cdbe4261379c009e38fe0d1d62",
+      "trace": "583bb074d26f7d82910de99335340f11e65fe5d90c44654aab4dd94423a0ac5f"
+    },
+    {
+      "cases": 45,
+      "group": "align-7-select74_30000_-100",
+      "inputs": "14f91fc7e48d8a591c65bfbb4cee52e79b62dfd19e9be6c70695074392ddbc81",
+      "trace": "c2ba5015008638e1be65fabf838622800bba18f84f3929c34301950073ecefab"
+    }
+  ],
+  "motor": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+  "native": [
+    "g++",
+    "-B/usr/bin/",
+    "-std=c++17",
+    "-ffp-contract=off",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/arch/usr/include",
+    "-L/arch/usr/lib"
+  ],
+  "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+  "pair_test": "aee5a445e56d29f0ddae82b437f9e4f13512ac20185002205b14405b164f8095",
+  "reports": {
+    "align-periods": "ed6cf39acb0713b5a8b690dcac2f753d9a0021ff8beaa52b5986bffa63659e9b",
+    "align-summary": "b61cbea1aaa36d44714489c4a71356efbf4dc66a2e96da67ee4b5d776d3efb8b",
+    "alignment": "c274d87cf60931c341f40e2fc1c6e5bb2bf18f80226335fb14c6ced143eb18c1"
+  },
+  "response": "dd114f0744662718e5244fa7b8ba43f6db258875d1dcab3afc5cc44728ccc456",
+  "routines": {
+    "acquired.py": "5bbaa815e0bb1ff0653290e237916f9efc9c00755ae07b77d49d586a08d091bd",
+    "alignment.py": "3b4b93505d611ef464f5a513db709df3a540a78c22bc5a384058c84cfeb837e7",
+    "arm_tools.py": "1f7f35d8d89f0de95e69758ee27924fc48c0a04f66ee8f509b8ddb9ee765609c",
+    "banks.py": "70ab02855c4b09bb8d536587db2a71becc5a127076bede674f09aff01eb8fd97",
+    "earlier.py": "c96e985ced5e2cb88852cd231c88d39873bc8e0b06f5c57bba321037d438acef",
+    "exchange.py": "805b7928b43cee51ac70622af0f53466d1218e112ece6030f3b810ea9583d3b5",
+    "frontend.py": "2551509e54dd99ce40b56a717f485ddde308f9f73ffda5bd2f2d5ec44a9291a1",
+    "joined.py": "4a627494eb1471f237270cafb1c8fb207930148ffc99e772cc03e3b96c786298",
+    "m4drive.py": "3809cda919489ddc49f8ad60394dba407516643658ef084ab2315f76177a718a",
+    "m4run.py": "a1e264955ee401bd188c16b661455c41b3abc4cf78168bfb4d2e0af895862629",
+    "magnetic.py": "e39d65909b50a129246c1ff6a002888c916ff77f142b3c54c3ade418f330c337",
+    "quiet.py": "dab2c1a6f0c13b89bc4ee5483a19f75fe3c3fdf73c13fc1dbfa23318df966756",
+    "ranges.py": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+    "referee.py": "a97c7dcca509cea065b72b9b40b9964efab6156fb868fb61e7c67b942d046737",
+    "sensing.py": "fd666af884bfb8f748a3d8fe3110891b463c0d6fb49b49ffc3683e0fc963dc8a",
+    "sentry.py": "d3a138baf57721159fe0de6f21f65e0168812cb117c1a24a77fc4b42bcf315b1",
+    "service.py": "d3e9ad4bbe11110defe09793d9116b92b9fb94dc425f77e960711f88c67f5f6a",
+    "stage.py": "c33a79664e100bf1a9e82dc70ba074e38a84f720ce103fa9b5cc2a7a8196a20a"
+  },
+  "send": {
+    "6": {
+      "args": [
+        "clang-23",
+        "--target=thumbv7em-none-eabi",
+        "-mcpu=cortex-m4",
+        "-mthumb",
+        "-mfpu=fpv4-sp-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c"
+      ],
+      "assembly": "bcbaf7d08d1b14bf58d1d57c1f18c20eb20534e98af56650d9befcda4ccc9d6c",
+      "bytes": 2456,
+      "code": "ecf1e44f3e64f34dd2bfcff893a2abd5a9142117673266fcbf9f587c5ecc237e",
+      "costs": "a4798e818d93cfb2bfa79a3b41260cea429bd5a6b518c315321001cb62e2f4d5",
+      "source": "459473fbfa2881b7e95eb37cabfb6aca2d177b26c9202449d7ef967d1a9990ff",
+      "table": "2b8ca804b875473bfc5f8ea908b0866a5b1180ba40d47fccaaa7957a2c69eb8a"
+    },
+    "7": {
+      "args": [
+        "clang-23",
+        "--target=thumbv7em-none-eabi",
+        "-mcpu=cortex-m4",
+        "-mthumb",
+        "-mfpu=fpv4-sp-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c"
+      ],
+      "assembly": "8864df7e2707e6483bf128443db2bc48b3444739c1fb205ffc0a2514eac20845",
+      "bytes": 2600,
+      "code": "8ba669dcc1ce7230fbcd1760fa6dbd5718230707bce7f1f27c0e7c5dd2235b1a",
+      "costs": "c07a7d95fe1b6740968986ce8866a9057171c7a761478cb6d826a9f148f6a2f2",
+      "source": "4e91abdbe0aac9768643d20116f67122d24ddbed31d3c392e53b3fd11289bad0",
+      "table": "2b8ca804b875473bfc5f8ea908b0866a5b1180ba40d47fccaaa7957a2c69eb8a"
+    }
+  },
+  "shared_objects": [
+    "ld-linux-x86-64.so.2",
+    "libLLVM.so.23.1",
+    "libc.so.6",
+    "libclang-cpp.so.23.1",
+    "libdebuginfod.so.1",
+    "libm.so.6",
+    "libstdc++.so.6",
+    "libzstd.so.1"
+  ],
+  "sources": {
+    "m0/decode.c": "bc6f686928c15796baa0932ab2aa8318bd67c262ea883b88e28353485374d215",
+    "m0/packed.c": "7a8d4883e8b39b840b893a9d9687885d328c2add6eeb29a4acd40e5406e4a620",
+    "m0/processor.hpp": "dcf68518159ca27bef6bad58580233f4be99c009d742da80dc2726df09dacb43",
+    "m0/reduce.c": "a23b2a47b72ac361dfff23aced735af6f2c541d67266b37536387c170b7e9890",
+    "m0/serial.hpp": "cdb9636bbae51bb337c88350ec97a2324b4ee8080cc17f37414513052f808190",
+    "m0/watch.c": "3d40c40c929a4b5d1fabf62ebb3b80dcb7d44d64b0bc5e1c79662d74a743105e",
+    "m4/aligned.hpp": "e12b5f8066ec4d0bf73323a717c0ec4fdfb7ac715903b4ae81dc1866bfc6b3fa",
+    "m4/assemble.c": "4764fbdd57d89e2eca0cc0f85afc88757002d0083c2757d453f1e33fbcbde9dd",
+    "m4/bank.h": "78f52be37a3ff3a9103fe41f99517bdb9294e70f77bf12ea3a52ca515e789767",
+    "m4/bank_test.hpp": "41eaf6a5110c4ff0cf1a60b4f749995fc4c826bb9da66c53856e423ea209a41c",
+    "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
+    "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+    "m4/exchange.cpp": "16787b12724034677cdbcd909cb85b4e7242fd38bafeaab7ca2fa2b1a71206cb",
+    "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+    "m4/front.hpp": "7438179a52b5f81612c73a4ed75e83ef2a70fa4ecead7cae0ec1f96d2d15a562",
+    "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+    "m4/magnetic.hpp": "647e60b75848d5c16f1a48811195664cedeeab778c724624505aaf98b92e663e",
+    "m4/pairing.h": "ffaf76bffa9a5deda9fee6ef5751779df1c2beddffbeb2e497195889e20217d0",
+    "m4/referee.cpp": "6a5237b7558c9f4bc05031d30205ca31270f842a8b37b143217454a4da388a65",
+    "m4/referee.hpp": "a94e09020c80f4b20bcc1f5bd0e74e095f423f45e6b673bbde14843c44c5160e",
+    "m4/sampled.hpp": "1b1adb5890d0d26baa5405ddc6f32a953b95cc61ce6cd825ecdf7c4b5badfd28",
+    "m4/send.h": "bdab9cf740fbfad8324d36a7354361c3e504e8be60bbda8206c19a1cb4a27378",
+    "m4/sentry.cpp": "14f2da60a31273b895be7f310fef374c2fdd8dd6b8f1ee63a654a317e4fec6a0",
+    "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+    "m4/stream.hpp": "2e23d03a290d3dbbbb6d470729bba4585a4e5f819379743242c777562f13515c",
+    "m4/trace_cost.hpp": "4fd6f0021f1b11a0ec5d522b2d587b9e8dcddcbc3d0032946d01cf1cdd3dbbc0",
+    "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "plant/inline.hpp": "b6bb2936f05862ce8728f3d962bc7769eb2dae1fdf5a04c8900fc96d02f9baf8",
+    "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d"
+  },
+  "tools": {
+    "clang-23": "clang version 23.1.7",
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+    "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+  }
+}

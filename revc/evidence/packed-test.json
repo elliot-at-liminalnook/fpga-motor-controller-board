@@ -1,0 +1,23 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "checked": 4294967296,
+    "mismatch": 0,
+    "rejected": 11125,
+    "upper_lane_escapes": 251543548,
+    "valid": 16760836,
+    "windows": 10000
+  },
+  "sources": {
+    "revc/m0/packed.c": "7a8d4883e8b39b840b893a9d9687885d328c2add6eeb29a4acd40e5406e4a620",
+    "revc/test/packed.cpp": "86df5c0d18e1b084b79cf71e6ef4aa3417809ec46f7ada1c55d3ca4cda81294a"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

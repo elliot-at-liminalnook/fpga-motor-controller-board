@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C36 · engineering, December 15 UTC.** Use the existing message edge first for [monitor alignment](docs/rev-c/ALIGNMENT.md). Keep an independent timeout. Combine the range tests while summing and evaluate all three monitor routines in fast memory. A dedicated timing wire reduced displacement but gave no additional fault coverage in the comparison. Check actual timer routing and throughput before accepting either arrangement.
+
 **D-C35 · engineering, December 15 UTC.** Use six 12-bit transfers with an explicit 32-bit count and the 0x3D65 polynomial as the [monitor comparison](docs/rev-c/EXCHANGE.md). A shorter message missed one session mismatch. Processing raw samples after arrival missed 27,947 deadlines for the stronger code under the slow estimate. Compute local totals early. Retain recovery controls and the separate hardware veto.
 
 **D-C34 · engineering, December 15 UTC.** Carry the [second processor](docs/rev-c/SENTRY.md) as an installed cost on higher-consequence axes. Its [separate current check](docs/rev-c/REFEREE.md) contained false zero buffers and some shared digital failures. The analog midpoint must be measured and the phase sums compared before rounding. An incorrect direction or common scale from startup still fooled both readers. Require independent commissioning and retain direct turn-off and physical support.

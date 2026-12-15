@@ -1,0 +1,43 @@
+case,period,tests,reason,stop_from_first,authorized
+ok,3733,4,normal,-1,1
+ok,3867,4,normal,-1,1
+ok,4001,4,normal,-1,1
+bad clock,3733,4,clock,0,0
+bad clock,3867,4,clock,0,0
+bad clock,4001,4,clock,0,0
+early,3733,4,early marker,7465,0
+early,3867,4,early marker,7599,0
+early,4001,4,early marker,7733,0
+late,3733,4,no marker,7735,0
+late,3867,4,no marker,7869,0
+late,4001,4,no marker,8003,0
+missing,3733,4,no marker,7735,0
+missing,3867,4,no marker,7869,0
+missing,4001,4,no marker,8003,0
+wrapped stall,3733,4,no marker,7735,0
+wrapped stall,3867,4,no marker,7869,0
+wrapped stall,4001,4,no marker,8003,0
+marker twice,3733,4,overlap,7467,0
+marker twice,3867,4,overlap,7735,0
+marker twice,4001,4,overlap,8003,0
+no data,3733,4,no report,8065,0
+no data,3867,4,no report,8333,0
+no data,4001,4,no report,8601,0
+premature,3733,4,early report,7977,0
+premature,3867,4,early report,8245,0
+premature,4001,4,early report,8513,0
+delayed,3733,4,no report,8065,0
+delayed,3867,4,no report,8333,0
+delayed,4001,4,no report,8601,0
+stale,3733,4,wrong data,8014,0
+stale,3867,4,wrong data,8282,0
+stale,4001,4,wrong data,8550,0
+invalid,3733,4,wrong data,8014,0
+invalid,3867,4,wrong data,8282,0
+invalid,4001,4,wrong data,8550,0
+report twice,3733,4,duplicate,8015,0
+report twice,3867,4,duplicate,8283,0
+report twice,4001,4,duplicate,8551,0
+clock lost,3733,4,clock,8015,0
+clock lost,3867,4,clock,8283,0
+clock lost,4001,4,clock,8551,0
