@@ -22,6 +22,12 @@ int main() {
         double e=cover.stored(b+w.face_knee);
         std::printf("substep %.17g %.17g %.17g %.17g\n",a,b,r,e);
     }
+    for(double step : {-1.e-14,-1.e-11,1.e-14,1.e-11}) {
+        double a=w.face_ramp-.47*step;
+        double b=a+step;
+        double residual=cover.backing(a,b,step)-w.face_stiff*(.5*(a+b)-.75*w.face_ramp);
+        std::printf("cross %.17g %.17g\n",step,residual);
+    }
     for(double ratio : {.99999999999,1.,1.00000000001}) {
         double x=c.plan_stop;
         double force=ratio*x*(c.plan_linear+x*x*c.plan_web);

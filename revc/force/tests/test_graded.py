@@ -13,6 +13,8 @@ from revc.held import Mismatch
 from ..finger import run,schedule,balance
 from ..grip_drive import FACE,TRAVEL
 from ..inverse import archived,issue
+from ..profiles import TUNING,setup,STAGES
+from ..strength import replay
 from ..plate import Support,balance as reaction
 
 
@@ -83,6 +85,18 @@ class GradedTest(unittest.TestCase):
                 f=s.normal(z)
                 d=reaction((0.,z,0.),s,f,0.,0.,4096,8,True)
                 self.assertLess(max(abs(d["residual"])),.0001)
+
+    def test_almost_static_through_full_engagement(self):
+        # A tiny step that straddles full support should approach the
+        # tangent to the last linear branch from either direction.
+        values=[float(row.split()[-1]) for row in self.rows if row.startswith("cross")]
+        self.assertEqual(len(values),4)
+        self.assertLess(max(map(abs,values)),2.e-13)
+        q=setup(10.5,STAGES["shaped"])
+        y,w=replay(0,q,TUNING)
+        self.assertEqual(w["refine"],1)
+        self.assertGreater(max(y.carrier-y.finger),w["face_knee"]+w["face_ramp"])
+        self.assertLess(max(abs(balance(y))),1.e-8)
 
     def test_free_release_work(self):
         for visc in (0.,.8):
