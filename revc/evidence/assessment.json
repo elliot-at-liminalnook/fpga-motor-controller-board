@@ -886,6 +886,7 @@
       "identities": {
         "docs/rev-c/CYCLE-MEAN.md": "02b94bbb3257f29bbe526e1c1d4bf927ea14b9966bfa55c77e74112fafd3f436",
         "docs/rev-c/EXTREMA.md": "4998327fb0db8234437cf4a1e194f1cec5b4e964b382f5871556fe4f15e2d929",
+        "docs/rev-c/SAMPLE-WINDOW.md": "eea6a94355f4829eac3806e5ff8c4a6435e4f028be845a3fc14365033b785720",
         "docs/rev-c/STILL.md": "8287d8e64724fa7b9948f6f25fbe51f56ab7d22f1a6860c7f205031d9de1484a",
         "docs/rev-c/TRIGGER.md": "d7adec68d636634fbb1f1b1faf63946da8d01887a24923514e60cc43daec7163",
         "docs/rev-c/WINDING-CYCLE.md": "a3c932975d79e0c5e85ebabee87664d0142983d4a3737134fdad37cd3f85bf74",
@@ -893,6 +894,7 @@
         "revc/evidence/cycle-mean.json": "e09cf477140d1af7da60970733629c39bfd1f7fb27b466b07a29d7aa0e52363b",
         "revc/evidence/extrema.json": "528981b8bda8a608d96aa1a70c930f62947b9381d64fef484fb95d380fb086aa",
         "revc/evidence/phase.json": "c236cc12cfe9e89a0700999a0235ccd859b5fe72b2ea53a0c01669ae43bad72a",
+        "revc/evidence/sample-window.json": "c78327ed5735b0caa9cc1ddfac51e14fc0900925bedfb811379df9899acab20e",
         "revc/evidence/still.json": "9df87538cff9fef31e959cf4aed03534e11e6e25bb509934b8bfff879fb210f5",
         "revc/evidence/winding-cycle.json": "de40c8a8ee1dd1c2c6281f3d816e2e64bcc68ad628d62ce5ee34b927d7674558",
         "revc/evidence/zero-codes.json": "5dbc70dedfd18470d80346d5c47de736cc2abbe29fd288ca56196eaa62619b76"
@@ -908,7 +910,8 @@
         "still",
         "winding-cycle",
         "cycle-mean",
-        "zero-codes"
+        "zero-codes",
+        "sample-window"
       ],
       "reports": [
         "TRIGGER",
@@ -916,10 +919,11 @@
         "STILL",
         "WINDING-CYCLE",
         "CYCLE-MEAN",
-        "ZERO-CODES"
+        "ZERO-CODES",
+        "SAMPLE-WINDOW"
       ],
       "state": "Counterexample"
     }
   },
-  "script": "89d7cf8edbdcb45e7fb91619754d73b176d6113432f9ef0c8e5bb13053e1bab7"
+  "script": "8ee8b05d7cebcb00d9cafcd4ea5c54c67008a61338dc0bf148022cdeb3cbafd6"
 }

@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**SEN3 and CTL1 evidence.** Compare [whole control intervals](docs/rev-c/SAMPLE-WINDOW.md) including repeated pulses between commands and samples inherited from an earlier update. Score the delivered effort and the sensor error separately.
+
 **SEN3 evidence.** Check the reference retained after calibration, including negative fractional offsets. Compare the expected mean across restarts with short-term variation while holding still. Use [one low reading](docs/rev-c/ZERO-CODES.md) as a regression on both current ranges.
 
 **SAF3 and SAF1 evidence.** Include both the normal and faulted brake-control paths, coil heating, release pulses and interrupted restarts. The [controller examples](docs/rev-c/BRAKE-INTERFACE.md) supply no guaranteed limits for this mechanism. Never delay a stop to obey a release timer.

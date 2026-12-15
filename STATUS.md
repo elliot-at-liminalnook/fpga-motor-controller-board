@@ -200,6 +200,8 @@ The [brake interface comparison](docs/rev-c/BRAKE-INTERFACE.md) identifies a pos
 
 The [stationary comparison](docs/rev-c/ZERO-CODES.md) found a calibration interaction on the published commercial arithmetic. The custom fixture already retains fractions. At centered codes with no noise even the higher c1 gain can miss a 5 mA change.
 
+The [control interval comparison](docs/rev-c/SAMPLE-WINDOW.md) separates delivered current and reader bias across custom, c1, n1 and x1 timing. Reconstruction helps in the ideal case. A 24 ns error still causes misses on the heavy drive.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

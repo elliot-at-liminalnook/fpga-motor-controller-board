@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C100 · engineering, December 15 UTC.** Retain the [multiple-sample observer](docs/rev-c/SAMPLE-WINDOW.md) as a diagnostic. A 60 kHz carrier with 20 kHz updates produces 35.09 mA in a 50 mA example at 12 rad/s. Treating each pulse as freshly updated gave 48.7 mA. Unknown sensor timing still limits reconstruction.
+
 **D-C99 · engineering, December 15 UTC.** Preserve [fractional zero readings](docs/rev-c/ZERO-CODES.md). At 90° one count low in 256 readings can change a subsequent reported zero to −53.71 mA on the x1 or n1 scale. Preserving the fraction gives −0.21 mA. This finding is conditional on inputs and published source. The real noise distribution is unknown.
 
 **D-C98 · engineering, December 15 UTC.** Reject direct substitution of a [catalog brake controller](docs/rev-c/BRAKE-INTERFACE.md) without end-to-end timing evidence. The 7 and 8 ms example controller delays both exceed 6.62 ms of room in one size 90 trial. A failed pole can enforce slow shutdown. The 140 ms release estimate omits heating from repeated restarts.
