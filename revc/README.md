@@ -261,3 +261,7 @@ Run `python3 -B -m revc.flight` for the [two-bank recorder](../docs/rev-c/RECORD
 Run `python3 -B -m revc.forensics` to exercise the [100 ms recorder in a moving drive](../docs/rev-c/REPLAY.md). This is a serial 86-drive check including six deliberately damaged variants. The recovered pulse inputs are replayed in a second process.
 
 Run `python3 -B -m revc.commission` for [boot and calibration recovery](../docs/rev-c/COMMISSION.md) through the command queue. It models receipt persistence, equipment tags and proof inputs. No real memory is written.
+
+Run `python3 -B -m revc.identify` for [stationary motor identification](../docs/rev-c/IDENTIFICATION.md). The estimator assumes synchronized external instrumentation. It separates individual unit effects and variation after calibration.
+
+Run `python3 -B -m revc.tuned` after identification to compare [seven settings](../docs/rev-c/TUNED.md) across four drive paths and five electrical conditions.

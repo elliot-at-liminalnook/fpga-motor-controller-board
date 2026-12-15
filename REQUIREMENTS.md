@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**CTL3 identification scope.** Require independent support, bounds and explicit authorization. The [stationary test](docs/rev-c/IDENTIFICATION.md) models up to 6.21 N·m at the heavy output. Compare a reusable voltage reference with per-unit correction. A good fit residual cannot establish a valid motor.
+
 **EXT1, CTL3 and SAF1 proposal.** Bind the [calibration](docs/rev-c/COMMISSION.md) to the recognized equipment and approved generation. Require fresh restart authority after reset. A credible loss of all trusted records requires independent recovery. A valid older copy alone cannot grant torque.
 
 **REC1–2 replay scope.** The [100 ms trace](docs/rev-c/REPLAY.md) needs an additional incident record to reproduce a pulse veto. Check missing, partial and damaged transfers. Compare the complete simulated gate sequence against an absent writer. Keep the monitor independent of export progress.

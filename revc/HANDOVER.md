@@ -130,6 +130,10 @@ The [100 ms drive trial](../docs/rev-c/REPLAY.md) closes the digital pulse repla
 
 Use [boot checks](../docs/rev-c/COMMISSION.md) for calibration recovery. The independent supervisor needs durable, separate state. Four common rollbacks remain undetectable. Keep electrical identification and physical proof separate from stored identity.
 
+[Identification](../docs/rev-c/IDENTIFICATION.md) uses a simulated fixture with voltage accuracy and synchronization still unmeasured. Preserve the held-out segments, separate reference and power balance, including energy introduced by external motion.
+
+The [moving calibration comparison](../docs/rev-c/TUNED.md) uses an independent plant parameter stream. Keep correctly calibrated motor values even where another choice wins on a smooth ramp.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

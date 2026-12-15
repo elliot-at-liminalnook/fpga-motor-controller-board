@@ -299,3 +299,7 @@ Reviewed December 15 UTC. The [independent schedule monitor](REPEAT.md) uses an 
 
 - [ST DS12288 revision 6, pp. 66 and 73](https://www.st.com/resource/en/datasheet/stm32g474re.pdf#page=66) lists the clock output on PA8 alternate function zero and the second input of converter 5 on PA9. The latter also has a USB Type-C function. Use LQFP100 leads 69 and 70.
 - [ST RM0440 revision 9, pp. 255, 282 and 289–290](https://www.st.com/resource/en/reference_manual/dm00355726-stm32g4-series-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf#page=289) defines the dead-battery option, clock selection, divisor and possible truncated cycles. The experiment reads the previously verified local copy. The remote PDF reader did not retrieve the manual on this recheck. Preserve the prior [device errata review](#the-combined-interface-uses-all-four-serial-ports).
+
+## Measure drive error outside the controller
+
+Reviewed December 15, 2026 UTC. NXP Semiconductors [AN12214, revision 1, January 20, 2022, §§5.1.1–5.1.3, pp. 15–16](https://cache.nxp.com/docs/en/application-note/AN12214.pdf#page=15) characterizes the inverter separately and uses a known reference for voltage correction. Its motor identification procedures differ from the [Revision C experiment](IDENTIFICATION.md). The local reference copy `docs/datasheets/revc/nxp12214.pdf` has SHA-256 `d6b6c44665334e9cab5cd9e2ba87e769cecf14f0c7f578f259642e9fed5b6821`. No NXP software or example parameters enter the numerical trial.

@@ -1,5 +1,9 @@
 # Motor controller decision record
 
+**D-C67 · engineering, December 15 UTC.** Separate [motor data from current-loop tuning](docs/rev-c/TUNED.md). More aggressive feedback made a biased resistance look better on 38 of 40 moving jobs. Preserve accurate calibration and check step overshoot and phase margin independently.
+
+**D-C66 · engineering, December 15 UTC.** Carry [per-drive correction on a shared fixture](docs/rev-c/IDENTIFICATION.md) as a commissioning candidate. Worst fitted resistance error was 1.67% using separate per-unit tables versus 17.26% for a common table with voltage and timing scaling. Keep support, bounded excitation and independent checks.
+
 **D-C65 · engineering, December 15 UTC.** Rejected automatic fallback to the newest readable [calibration](docs/rev-c/COMMISSION.md). The accepted copy was lost in 8,192 fault injections. Compare the complete commissioned image and an independently retained session. Rolling back all references still fools the queue.
 
 **D-C64 · engineering, December 15 UTC.** Preserve exact inputs to the [pulse comparison](docs/rev-c/REPLAY.md) beside the local sample history. Replayed all 30 fault captures. All four third-cycle cases escaped in each reader mode. An every-cycle checker remains necessary for that fault. The model separates memory spaces and leaves arbitration open.

@@ -132,6 +132,10 @@ The [clock qualifier](docs/rev-c/RELOCK.md) now waits for all 16 full intervals.
 
 [Boot and calibration](docs/rev-c/COMMISSION.md) exercised 27,016 cases at the command boundary. Independent receipts caught host rollback. Four common rollbacks across all witnesses still authorized an old reference. No physical proof or memory has been validated.
 
+[Electrical identification](docs/rev-c/IDENTIFICATION.md) compared 10,080 fits on the switching plant. A class-wide correction missed unreported unit differences. Six abort scenarios per motor stop numerical excitation. No actual test energy or support is approved.
+
+[Identified gains](docs/rev-c/TUNED.md) reproduced the exact-parameter drive within 5.06 mA of whole-command root mean square error in 40 comparisons. A wrong resistance often tracked ramps better. Challenge the tuning separately.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
