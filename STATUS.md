@@ -98,6 +98,8 @@ An [incorrect rotor reading](docs/rev-c/ACCELERATION.md) produced 51.85 A at zer
 
 The [pulse pattern](docs/rev-c/PULSE-MONITOR.md) detected 57 of 63 changes with no stops in 88 controls. Three 800 µs delays escaped and crossed 72 A in simulation. The corrected voltage limiter preserved the intended timing in 123,360 arithmetic checks. A jittery interval reference can still cause false stops.
 
+The [width report comparison](docs/rev-c/WIDTH-REPORT.md) stopped 64 of 66 injections by the next update and two later. No control stopped. The combined schedule is an estimate with 37 monitor clocks to spare at 2 µs added delay. Serial delivery, stable time reference and physical veto remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

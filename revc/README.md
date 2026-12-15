@@ -227,3 +227,5 @@ Run `python3 -B -m revc.subpulse` and `python3 -B -m revc.timer_room` after the 
 Run the [gain and delay comparisons](../docs/rev-c/CORRECTION.md#reproduce-the-gain-and-delay-comparisons) after pulse timing. The gain grid fixes controller constants before changing the motor. The independent linear model and the switching trials have different scope.
 
 Run the [pulse monitor checks](../docs/rev-c/PULSE-MONITOR.md#reproduce-the-comparison) after the gain trials. The clipping regression exercises the old order and the corrected one.
+
+Run the [individual pulse checks](../docs/rev-c/WIDTH-REPORT.md#reproduce-both-schedules) after alignment and marker runs. The scheduling calculation consumes the exact alignment logs in `out`.

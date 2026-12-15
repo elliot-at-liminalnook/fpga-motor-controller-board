@@ -96,6 +96,8 @@ Use [fine duty resolution](../docs/rev-c/PULSE-TIMING.md) in the heavy compariso
 
 Keep the [timing pattern](../docs/rev-c/PULSE-MONITOR.md) after voltage limiting. Test per-phase width reports against all 63 seeded changes. A 16-step repeat aliases. Use a measured stable interval or bound the timing error of a clock tracker before trusting either approach.
 
+Use the [width report](../docs/rev-c/WIDTH-REPORT.md) with the pilot shift as the next test case. Keep the six-bit substitution. The first-update check, independent current comparison, stable time reference, local timeout and timely veto need separate coverage. The old serial age gate rejects every longer message.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

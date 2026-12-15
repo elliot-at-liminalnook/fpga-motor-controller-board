@@ -1,0 +1,11 @@
+{
+  "sources": {
+    "alignment.py": "3b4b93505d611ef464f5a513db709df3a540a78c22bc5a384058c84cfeb837e7",
+    "evidence/alignment.json": "87c9d89cbc2f2198036345d27a1376d9fb9bbbe2e740e3f0d9451946348b4639",
+    "evidence/pulse-marker.json": "5c06b6c24c03de00309bf936a646ea27890bbe29526b2f4d9c3646cb5de054f0",
+    "evidence/width-report.json": "d3b3dc2532e1e5caf825e3a1738df2deef9d877a4114c56f8c498cf5fdf1c002",
+    "exchange.py": "805b7928b43cee51ac70622af0f53466d1218e112ece6030f3b810ea9583d3b5",
+    "width_budget.py": "c220c924aa2935a33eded33fd081a1491fab7511217bddc81b5e94f2e647a7e5"
+  },
+  "table": "d2eb00b896e9ebb8210d4e8853d64fa97d4e0cfe8e5b6eee3aace28d3d57756d"
+}

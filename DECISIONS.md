@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C49 · engineering, December 15 UTC.** Prefer checking a changing command on all three phases in the next timing trial. The [combined check](docs/rev-c/WIDTH-REPORT.md) caught 66 of 66 seeded changes against 46 without the shift. A 4 µs arrival delay missed half the pulse deadlines. Test a split decoder.
+
 **D-C48 · engineering, December 15 UTC.** Use a common shift to expose missed outputs in tests. Keep a separate phase check under evaluation. A 16-update delay repeated the same shift and escaped in three [motor trials](docs/rev-c/PULSE-MONITOR.md). Moving the shift after voltage limiting corrected a false rejection mechanism.
 
 **D-C47 · engineering, December 15 UTC.** Use 0.52 as a [provisional comparison](docs/rev-c/CORRECTION.md) for the simulated heavy winding with fine pulses. The worst one-millisecond error fell from 28.5 to 13.8 mA for +50 mA in one reversal. Twelve of 29 additional challenges still exceeded their respective limits. With half the nominal inductance and every pulse one period late, a 50 mA request produced 49.3 A before the modeled trip. Retain 0.31 and independent shutdown.

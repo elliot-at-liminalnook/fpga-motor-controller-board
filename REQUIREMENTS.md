@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Proposed C pulse report.** Compare the three individual widths even when their extremes match. Include an independent current comparison and protect the report's age, length, integrity and session. Check the pulse decision before the regulator's last sample. The [112-bit experiment](docs/rev-c/WIDTH-REPORT.md) uses a different time window than the earlier 72-bit report.
+
 **Proposed C check for old outputs.** Compare actual pulse edges with the intended update. Exercise one phase, all phases, repeated patterns and voltage limiting. Account for reference jitter separately from pulse timing errors. Preserve the independent current trip. See the [monitor trials](docs/rev-c/PULSE-MONITOR.md).
 
 **Actuation freshness (C proposal).** Verify when all three phases actually adopt their pulse values. Include persistent one-period delay, isolated omissions, wrong motor constants and sensor offsets in the [gain comparison](docs/rev-c/CORRECTION.md). Test the status source separately from the controller response to a simulated flag.

@@ -39,6 +39,7 @@ COMMANDS=[
     'revc.subpulse','revc.timer_room',
     'revc.loop_gain','revc.loop_roots','revc.late_pulse',
     'revc.pulse_marker','revc.marker_limit',
+    'revc.width_report','revc.width_budget',
     'revc.native inline','revc.native effort',
     'revc.effort','revc.delivery','revc.trim','revc.formal_run effort',
     'revc.acquired','revc.service','revc.earlier','revc.dyno',
