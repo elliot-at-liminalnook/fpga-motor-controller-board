@@ -425,3 +425,7 @@ Run `python3 -B -m revc.link_latency`. The [queue audit](../docs/rev-c/REACTION.
 Run `python3 -B -m revc.command_fit` and `python3 -B -m unittest revc.test.test_command_fit`. The [interface check](../docs/rev-c/COMMAND-FIT.md) compiles native versions of the original report and permission functions in `revc/out`. It reuses saved arm requests. A successful replay reproduces the conflict. It leaves the joint experiment with both paths connected open.
 
 Run `python3 -B -m revc.shortlist` after `revc.dyno` and `revc.installed_choice`. The [joint and price comparison](../docs/rev-c/SHORTLIST.md) checks both original output files against their hashes. It verifies the continuous reference, offset, amplitude, phase and root mean square error, keeps stop records separate and prices the unresolved hardware at each order size. Rebuild the [joint and cost views](../docs/rev-c/decision.html#joint/H_preloaded) only after reviewing the regenerated tables.
+
+## Follow motion beyond the original power-cut window
+
+Run `python3 -B -m revc.horizon` after `revc.cut_scan`. The [longer replay](../docs/rev-c/CUT-SCAN.md) changes only the time for which the hand is observed. It uses the existing mechanical solver at 4 µs and repeats the largest hand excursion in each group at 1 µs. The [interactive sweep](../docs/rev-c/decision.html#loss/base_lowering) keeps the selected cut when the window changes.

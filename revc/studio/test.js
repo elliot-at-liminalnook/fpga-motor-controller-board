@@ -106,6 +106,13 @@
             const rows=data.sweep[mode];
             check(Math.max(...rows.map(r=>r[cutIndex]))===Math.max(...rows.flat()),'Worst cut');
             check(cutMode===mode,'Interruption navigation');
+            const prior=cutIndex;
+            event('cut-window','300','change');
+            check(cutIndex===prior && get('cut-note').textContent.includes('within 300 ms'),'Same time, longer window');
+            get('worst').click();
+            check(Math.max(...cutReadings().map(r=>r[cutIndex]))===Math.max(...data.extended[mode].flat()),
+                'Largest displacement after 300 ms');
+            fit();event('cut-window','120','change');
             for(const idx of [cutIndex,0,27,131,704,708,1067]){
                 event('cut',idx,'input');
                 const note=get('cut-note').textContent;

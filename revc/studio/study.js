@@ -310,6 +310,8 @@ const situations=[
     ['severed','Main shafts break'],['severed_late','Break + delay'],
     ['spare_failed','Backups fail'],['slow','Slow brakes']
 ];
+function cutWindow(){return Number(get('cut-window').value);}
+function cutReadings(){return (cutWindow()===300?data.extended:data.sweep)[cutMode];}
 function updateCut(value){
     cutIndex=clamp(value,0,1067);
     get('cut').value=String(cutIndex);
@@ -317,15 +319,17 @@ function updateCut(value){
     get('cut').setAttribute('aria-valuetext',stampText);
     say('cut-label','Cut at '+stampText);
     sweepPlot.render(cutIndex);
-    const [a,b]=data.sweep[cutMode].map(series=>series[cutIndex]);
-    const worst=data.sweep[cutMode].map(values=>Math.max(...values));
+    const [a,b]=cutReadings().map(series=>series[cutIndex]);
+    const worst=cutReadings().map(values=>Math.max(...values));
     const diff=Math.abs(Math.round(a*10000)-Math.round(b*10000))/10000;
     const effect=diff<.01?'The modeled difference is below 0.01 mm.':
         `The alternate backup shows ${num(diff,2)} mm ${a>b?'less':'more'} travel in this window.`;
-    const [base,alt]=data.atEnd[cutMode].map(flags=>flags[cutIndex]==='1');
+    const [base,alt]=(cutWindow()===300?data.extendedEnd:data.atEnd)[cutMode].map(flags=>flags[cutIndex]==='1');
     const label=base&&alt?'Both designs reach':base?'The original reaches':'The alternate reaches';
     const warning=base||alt?label+' maximum recorded travel at the last sample. The hand could move farther. ':'';
-    say('cut-note',warning+effect+` Across all 1,068 cuts, the largest distances within 120 ms are ${num(worst[0],2)} mm for the original and ${num(worst[1],2)} mm for the alternate.`+
+    const extra=data.extended[cutMode].map((series,i)=>series[cutIndex]-data.sweep[cutMode][i][cutIndex]);
+    const longer=Math.max(...extra)<.01?'':' At this cut, continuing to 300 ms adds '+num(extra[0],2)+' mm for the original and '+num(extra[1],2)+' mm for the alternate.';
+    say('cut-note',warning+effect+longer+` Across all 1,068 cuts, the largest distances within ${cutWindow()} ms are ${num(worst[0],2)} mm for the original and ${num(worst[1],2)} mm for the alternate.`+
         (cutMode==='severed'?' The alternate increases peak elbow travel from 5.44° to 6.70°.':''));
 }
 function loadSweep(key){
@@ -333,7 +337,7 @@ function loadSweep(key){
     mark(get('failures'),key);
     const parent=get('envelope');
     erase(parent);
-    const [a,b]=data.sweep[key];
+    const [a,b]=cutReadings();
     const t=a.map((_,i)=>12.05+.25*i);
     get('cut').max=String(a.length-1);
     sweepPlot=new Track(parent,t,[['Original · 10 to 1',a],['Alternate · 20 to 1',b]],'mm',
@@ -341,7 +345,7 @@ function loadSweep(key){
     updateCut(cutIndex);
 }
 function selectWorst(){
-    const [a,b]=data.sweep[cutMode];
+    const [a,b]=cutReadings();
     const envelope=a.map((x,i)=>Math.max(x,b[i]));
     updateCut(envelope.indexOf(Math.max(...envelope)));
 }
@@ -503,6 +507,7 @@ function start(){
     choose(get('failures'),situations,loadSweep);
     get('trial').onchange=e=>go(page,e.target.value);
     get('cut').oninput=e=>updateCut(Number(e.target.value));
+    get('cut-window').onchange=()=>loadSweep(cutMode);
     get('worst').onclick=selectWorst;
     get('play').onclick=play;
     get('time').oninput=e=>seek(Number(e.target.value));

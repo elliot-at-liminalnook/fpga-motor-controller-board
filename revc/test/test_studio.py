@@ -89,6 +89,15 @@ class Studio(unittest.TestCase):
             return values
         with patch.object(s,'read',truncated),self.assertRaises(Mismatch):s.scan({})
 
+    def test_longer_window_has_same_cuts(self):
+        quick=s.scan({})
+        full,ends=s.extended_scan({},quick)
+        self.assertEqual(set(quick),set(full))
+        self.assertGreater(max(full['slow'][0]),max(quick['slow'][0])+60.)
+        self.assertEqual(len(ends['slow'][0]),1068)
+        quick['slow'][0][0]+=1.
+        with self.assertRaises(Mismatch):s.extended_scan({},quick)
+
     def test_cost_pairs(self):
         quotes=s.orders({})
         self.assertEqual((len(quotes),sum(map(len,quotes.values()))),(18,1800))

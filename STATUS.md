@@ -10,7 +10,7 @@
 - **Placement.** A [simulated 40 cm arm](docs/rev-c/ROUTED-ARM.md) used 7.90 J per lift and return with the drives near the shoulder, 8.95 J with a cabinet and 14.38 J with motor-mounted drives. The motor-mounted version moved another 761 g on the arm. The [repeat trials](docs/rev-c/OPERATING-AUDIT.md) kept the same ranking.
 - **Precision.** The [two controller paths](docs/rev-c/SHORTLIST.md) had similar torque error on the loaded heavy joint. Both missed tiny finger adjustments. The model is sensitive to the transmission and load.
 - **Cost.** A [24-motor electrical installation](docs/rev-c/INSTALLED-CHOICE.md) costs an estimated $9,913 with individual processors, $10,879 with paired programmable logic and $11,591 with purchased drives and assumed adapters. A purchased option can win at low production volume. None has proven independent shutdown.
-- **Limits.** No candidate qualifies for the 30 A continuous or 60 A peak heavy-drive goals. The [support timing scan](docs/rev-c/CUT-SCAN.md) found 33.53 mm of hand travel with fast engagement and 161.19 mm within 120 ms with slow engagement. The [matrix](docs/rev-c/COVERAGE.md) records 12 requirements with counterexamples, eight with partial evidence and one deferred. All ten release gates remain open.
+- **Limits.** No candidate qualifies for the 30 A continuous or 60 A peak heavy-drive goals. The [support timing scan](docs/rev-c/CUT-SCAN.md) found 33.53 mm of hand travel with fast engagement and 228.67 mm within 300 ms with slow engagement. The first 120 ms missed 67.48 mm of the latter movement. The [matrix](docs/rev-c/COVERAGE.md) records 12 requirements with counterexamples, eight with partial evidence and one deferred. All ten release gates remain open.
 
 ## Earlier boards stay frozen
 

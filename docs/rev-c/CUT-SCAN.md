@@ -1,8 +1,30 @@
 # The worst power cut hits while the arm is lowering
 
-**The time it takes for a brake to apply changes the result dramatically.** With a 3 ms delay and the faster coil response, the hand on the 40 cm arm moved up to 33.53 mm after shutdown. The alternate shoulder backup reduced this to 28.64 mm. With the slower coil response the original configuration reached 161.19 mm within 120 ms and could keep moving. These are model results. The allowable travel for the robot is still unknown.
+**The time it takes for a brake to apply changes the result dramatically.** With a 3 ms delay and the faster coil response, the hand on the 40 cm arm moved up to 33.53 mm after shutdown. The alternate shoulder backup reduced this to 28.64 mm. With the slower coil response the original configuration reached 161.19 mm within 120 ms and 228.67 mm within 300 ms. These are model results. The allowable travel for the robot is still unknown.
 
-## Which failure changes the choice?
+## A short recording hid another 67 mm of motion
+
+**Use the 300 ms comparison when judging support.** The hand reached its largest recorded displacement 171.46 ms after a cut during lowering. A 120 ms recording missed the peak by 67.48 mm. Neither duration establishes a safe stopping distance.
+
+[Compare both windows](decision.html#loss/base_lowering) · [Read the 14 summaries](../../revc/evidence/horizon-summary.csv) · [Inspect every start](../../revc/evidence/horizon-grid.csv)
+
+| Peak hand travel within 300 ms | Original shoulder backup | Alternate shoulder backup |
+|---|---:|---:|
+| Fast coils, 3 ms delay | 33.53 mm | 28.64 mm |
+| Fast coils, 11 ms delay | 43.39 mm | 37.63 mm |
+| Both main brakes fail | 49.18 mm | 37.59 mm |
+| Both main shafts separate | 52.59 mm | 41.00 mm |
+| Both main shafts separate, 11 ms delay | 65.87 mm | 54.30 mm |
+| Both backup brakes fail | 37.04 mm | 37.16 mm |
+| Slow coils, 3 ms delay | 228.67 mm | 137.79 mm |
+
+The [extended run](../../revc/horizon.py) repeated all 14,952 starts with the same state, step and mechanics. In 4,098 the largest displacement first appeared after 120 ms. In 1,091 it increased by more than 1 mm. All 1,091 used slow coils. In 43 of them the first peak came before the end of the short record. Looking only at trials that peaked on their final sample would miss those 43.
+
+**The 300 ms scan also has a boundary.** With the alternate backup, broken shafts and an 11 ms delay, the cut at 155.30 ms reached 23.40 mm on the final sample. A later peak remains possible. No model establishes the space, shock loads or allowable travel of a real robot.
+
+Run `python3 -B -m revc.horizon` after `revc.cut_scan`. Each replay checks that extending time preserves the earlier peak or increases it at a later instant. Reducing the integration step from 4 µs to 1 µs at each of 14 largest hand excursions changed the result by at most 0.047 mm, below the earlier 0.5 mm numerical comparison. The [record](../../revc/evidence/horizon.json) identifies the solver and inputs. The [tests](../../revc/test/test_horizon.py) reject changed initial states, shrinking maxima and inconsistent refinement. The same solver runs both windows, so agreement cannot validate the underlying brake model.
+
+## What the original 120 ms window showed
 
 Each [row of the comparison](../../revc/evidence/cut-scan-peaks.csv) uses 1,068 possible cut times spaced by 0.25 ms, from 12.05 through 278.80 ms. The [powered configuration](FLEX-ARM.md) retains the backup rotor inertia of each design. Each run starts with both joint angles and velocities plus the positions and speeds of four shafts. Track the hand for 120 ms after loss of drive.
 
@@ -36,7 +58,7 @@ The [58 exact starts](../../revc/evidence/cut-scan-agreement.csv) replay the [el
 
 Holding the starting state fixed reduced disagreement to less than 0.02 mm for these three cases. Switching, sensor quantization and controller history before the cut can change that state. The integrated 1 mm test remains failed. Do not use submillimetre differences to rank these mechanisms.
 
-## Coverage and limits
+## Coverage and limits of the 120 ms scan
 
 Run `python3 -B -m revc.cut_scan`. The [program](../../revc/cut_scan.py) compares 14,952 [post-cut trajectories](../../revc/evidence/cut-scan-grid.csv) across 14 scenarios. It integrates at 4 µs and records peaks every 20 µs. It repeats the 58 comparison states and the observed maxima of 14 measures in each scenario at 1 µs. The grid's maximum energy residual was 2.64 mJ. The largest change in hand displacement at the selected maxima was 0.330 mm against a 0.5 mm numerical allowance. A finer search may find a different maximum. This is a finite set of cut times.
 

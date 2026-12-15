@@ -15,6 +15,10 @@
 | Challenge cost | A custom 24-drive installation saves an estimated $1,678 before development. An additional $20 per motor moves the assumed development recovery point from 57 to 79 robots. | Establish the cost of independent stop and feedback on both designs, production volume and development effort. |
 | Preserve earlier work | The owner stopped B at 17:25 UTC on December 14. The [B checkpoint](board/rev-b/HANDOVER.md) closed at 17:26 UTC. A and B stay on engineering hold. | No release follows from this study. |
 
+## One result changed in final review
+
+An [extended power loss replay](docs/rev-c/CUT-SCAN.md) found another 67.48 mm of hand movement in the worst slow-brake example. Replaying all 14,952 starts through 300 ms mattered because some first peaks came before the end of the original window. Require motion and load evidence through settling. No brake design earned release.
+
 ## Original scope and time record
 
 The owner set the 24-hour study from December 14, 2026 at 17:27 UTC through December 15 at 17:27 UTC. The final 70 minutes covered independent readback, regression checks, the decision and handover. The runtime window covered the study. The following entries preserve the plan and the choices made along the way. They do not extend the time budget or authorize a board.

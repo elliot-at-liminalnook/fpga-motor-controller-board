@@ -88,7 +88,11 @@
   </section>
   <section id="sweep" hidden aria-label="Move the power interruption through time">
     <h2>When would the hand move farthest?</h2>
-    <p class="blurb">Each point starts from a different instant in one 279 ms motion. It shows the greatest distance the hand travels in the next 120 ms. The faster replay omits the brief winding current after shutoff.</p>
+    <p class="blurb">Each point starts from a different instant in one 279 ms motion. It shows the greatest distance from the hand’s starting position after the cut. Compare the first 120 ms with a longer observation of the same event. These mechanical replays omit the brief winding current after shutoff.</p>
+    <div class="stack permits">
+      <label for="cut-window">Time after the cut</label>
+      <select id="cut-window"><option value="120">120 ms</option><option value="300">300 ms</option></select>
+    </div>
     <div class="chooser" id="failures"></div>
     <div id="envelope"></div>
     <div class="cutcontrol">

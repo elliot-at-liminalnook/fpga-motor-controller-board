@@ -6,6 +6,8 @@
 
 ## Revision C tests and evidence, newest first
 
+**C support through settling for SAF3.** Preserve [matched 120 and 300 ms records](docs/rev-c/CUT-SCAN.md). Check travel, shock and continued support until rest under faults, including delayed engagement and broken shafts. Treat the end of an observation window as a limit on the evidence.
+
 **C fine torque for CTL1.** Check torque at the load under a steady force, small changes, reversal and compliance. Retain [both signs, stopped cases and shared sensor errors](docs/rev-c/SHORTLIST.md). Compare mean offset, amplitude, timing and total error. Electrical resolution cannot establish fingertip precision. Price new control and protection requirements on every candidate that needs them.
 
 **C independent permission for CTL2.** Preserve the [torque format counterexample](docs/rev-c/COMMAND-FIT.md). Require independent evidence for a legitimate local retreat and for blocking a corrupted command under the same plan. Cross-check the first millisecond of an ordinary lift before comparing faster motions. Never widen a tolerance to make a test pass.

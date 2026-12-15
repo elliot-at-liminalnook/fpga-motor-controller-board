@@ -734,7 +734,7 @@
         "docs/rev-c/INFLUENCE.md": "389faa331af769bad88c5822f4fb80afaf0f996be01f099eb406a7aed243bb71",
         "docs/rev-c/PARTNER.md": "6ec93e171ebd258c2b99e8515d32c127575e08c82c52d0cde0bce0abe99f871a",
         "docs/rev-c/RELOCK.md": "c8970095c54ec01942b0a3c8759c6f8299d9f30f716ac889e38ac742c25db140",
-        "docs/rev-c/REVIEW.md": "b82ecf379bfdc251c233ae31cf5292ccaee6b5023ed5b26ab5cc730e31f96db0",
+        "docs/rev-c/REVIEW.md": "84779582074c7f2fec51fd44247d227408fa2c51913e5546a5896a508d189779",
         "revc/evidence/clock-mutations.json": "8f145635c97622bbe3030db3b64f5cc3ba477cdc4c28fd3b41fff9ea077b1b69",
         "revc/evidence/formal-relock.json": "0f99bae4dfacb8f58700e39af4c483480cd103336d604b71ea6cf774657c44bc",
         "revc/evidence/gate-choices.json": "e3d35ae67010f43e2418285dcb39708e3afd69e280844d9e8c706c467863775b",
@@ -742,7 +742,7 @@
         "revc/evidence/partner.json": "b8ed01690587c3a55fb804485d969f00cf3be583822a75862b6f701fb551630a",
         "revc/evidence/reconcile.json": "26a588c6dc0c6aec00b339847385a68bbc9d3b5575d4d1aa63fec9c7266ffb5c",
         "revc/evidence/review.json": "f45f0a909c8f48a9f9c95bb3363df6c65f94e059217617bc91734196efe35d5f",
-        "revc/evidence/studio.json": "6b8e6e593bcfdabc08786bec1b8eb6da9d9c267f9eeaeb67e530d02adb3e3a91"
+        "revc/evidence/studio.json": "a0dcfa45a9800c8ad4b889629df0f8900f68dba3bc9ac69fa2fa9df8b4ecdb24"
       },
       "key": "REP1",
       "kind": "E",
@@ -867,7 +867,7 @@
         "docs/rev-c/CATCH-PATH.md": "05446c31c7c1d3211bfd140cb056493156d4635f4b5d93b93573b36535aa7b86",
         "docs/rev-c/COAST-ROOM.md": "659ab497d2f579d7fd3c57653fc615c724275361244279b26567273fe5594c4e",
         "docs/rev-c/CONTAINMENT.md": "c89eecbad875f09be495a66c4a8dc84a840bb2dff0eedde5a9eda62259ed6693",
-        "docs/rev-c/CUT-SCAN.md": "0f0493598131da886d25633b9702409eef86d5a8810b918ca8fbb6d86116b773",
+        "docs/rev-c/CUT-SCAN.md": "4360c65088cee24dc4e22af431f66ab34c30afe0f243b4624095dc0fbb6d5116",
         "docs/rev-c/LOAD-PATH.md": "e95a3fe0d2c8ba87174da0802ebc021620dcc82a0dd3f35fe2366e5eaafcd6cf",
         "docs/rev-c/SUPPORT.md": "a09133dcc0e8c3654d663a8a9fd81101c47bb6b0b0bf19c8fac7202ec04cefce",
         "docs/rev-c/TRANSFER.md": "a3a677bc82a33d34a2a516ff6a7ad70f35ed820c56d39ac17c1781e0d064c776",
@@ -878,6 +878,7 @@
         "revc/evidence/coast-room.json": "a78f136e0f7e13d28265cba0e4a43a71f6b2ff9b19a102ffc7718f1892064370",
         "revc/evidence/containment.json": "f765c8e09039624cd68a9c327a2a18bf2dde644cc5426df106ac361dcdada308",
         "revc/evidence/cut-scan.json": "792880d711fab716fea8237c28426b9e8d8a41a568b3439ce9a75a2411ba22b7",
+        "revc/evidence/horizon.json": "5dd723e59a849f6320f381bf1ab52959915eb3d19bcd52ea586879b2c78965b8",
         "revc/evidence/load-path.json": "355efbb7d73f472d8056dcbfe85f322c29ee8ab92a566b3182f3345a6d2daebe",
         "revc/evidence/support.json": "57e63ced18748654bdc1decb4fc0de71b5198da7633ecda7a3f6abd3458d9d05",
         "revc/evidence/transfer.json": "39d6b7aad47b380d24cddceec4cf06357d632dd572dbf779731573046920bafd"
@@ -885,7 +886,7 @@
       "key": "SAF3",
       "kind": "O",
       "missing": "Require load-side support and verify its load path after a break. Establish travel, force and holding duration through rest.",
-      "observation": "On a 40 cm arm, the hand traveled 33.53 mm with fast brake engagement and up to 161.19 mm in 120 ms with slow coils. One separated-shaft case failed the 1 mm numerical check.",
+      "observation": "On a 40 cm arm, the hand traveled 33.53 mm with fast brake engagement and up to 228.67 mm in 300 ms with slow coils. One separated-shaft case failed the 1 mm numerical check.",
       "question": "Hold without power",
       "records": [
         "transfer",
@@ -897,7 +898,8 @@
         "catch-path",
         "balance-arm",
         "arm-loss",
-        "cut-scan"
+        "cut-scan",
+        "horizon"
       ],
       "reports": [
         "TRANSFER",
@@ -1093,5 +1095,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "31f7ddfc3b33d092127552ea0aa1f419fdcb5b6f6de00e10cbedd06596341052"
+  "script": "3771b7e513f9ea1e987e48b901823943487373d94a4ee099ee4e043fc85526bf"
 }

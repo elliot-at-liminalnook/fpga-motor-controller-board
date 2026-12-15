@@ -42,6 +42,14 @@
       "rows": 196,
       "sha256": "2d4587190058243b0771e3ec2c48bdfc35a809e31acfe92fc73d27d65f6df924"
     },
+    "horizon-grid": {
+      "rows": 14952,
+      "sha256": "44006b9c2219500bbe3a482c61e79b3b41e6a686e5243a4bec2650dbd31fee9c"
+    },
+    "horizon-summary": {
+      "rows": 14,
+      "sha256": "221906184a930064a1117b668275c43da4c61e6b5ea14caa1ac21bfd399b1a59"
+    },
     "installed-choice-programs": {
       "rows": 1800,
       "sha256": "c148be650c5d2e7452a2ea99efeae4d9993707c28b9086d7ec0b4fc5f263b860"
@@ -144,19 +152,19 @@
   "probe": "5ce29e8c86f5d872b8bbdd92a0b87550c97430a4b747582e0e91c419999d4507",
   "quotes": 1800,
   "recordings": 42,
-  "revision": "291919b51b49331f55e57fe5cca4044b4cbe82809f2193d6022b68bc5c51522b",
+  "revision": "f6d2bbf32ef66cb93f20fd76211395298f4caab69e1b5ed861116ef8f6758bf6",
   "samples": 43479,
-  "script": "66ce876fca4bca836231878437116501023a5728cb69a12ea323172bf4e3c540",
-  "sha256": "c44261f2f9e84046f9e758a248295fe47bdad1943395ffae3afc02f544aa6ecb",
+  "script": "b8d98a289b5feea37c536ac79f7616f5b91f5fc7aa8e8ea25de660c6967d9da8",
+  "sha256": "486e35ae9b3e772217d7db95e62f8a0cb55284a0ec919fe6225a26fd4893f6a2",
   "template": {
     "joint.js": "bb5dd5de61582355623915d5eb08c2bbf0a0b6dd5fa825b254ae2a313c0e4008",
     "market.js": "8b6996104f6835bbcb7d0f375a14da6267527f62078c4c15a9fe1fd445283080",
     "motion.js": "18804e55400f6d840145ea152d8f3a4ce6ad9a50ff0ebbf7e769bff7bccb73d0",
-    "page.html": "c6e13e3fd67a75407c71bf38292382c43237634e395b35537f8dfdc8cc4612a6",
+    "page.html": "e1651f881aa7de16562d5beb9313880fd4369f1a7ae6c8420c495d51f51776dd",
     "permission.js": "e5d8ca3cf8393002fb3c1608d62bcfd21c98eb5b25d302f64cde58232bc14338",
     "plots.js": "98f0efade3d14fa536da91063f4ee6aef3fe897e0f40888b8af634ab8076e02b",
-    "study.js": "440bdef2502e77fa906086413c293f5da8fc5e82561e6aa45d5c3459790e479e",
+    "study.js": "4e36d64ee0c9b4a929ad5b12ed48071092cbb2e26bf6fc55050fe0ebcfdf1dc5",
     "style.css": "500c38a2638386082389762f937607150dc6a8fac48c7c6151e33a572b350448",
-    "test.js": "93bb61e5302ef6e20d064f2cfcaade570f33697744f66dd757a67769f1897d40"
+    "test.js": "8a7d837ade9567bce8f07df06f354336f8ad401621a962493f552abe0f44a3c4"
   }
 }

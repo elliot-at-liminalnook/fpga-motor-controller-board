@@ -6,6 +6,8 @@
 
 ## Revision C decisions, newest first
 
+**D-C134 · power loss readback, December 15 UTC.** Preserve the [300 ms comparison](docs/rev-c/CUT-SCAN.md). The worst slow-coil movement rose from 161.19 to 228.67 mm. In 43 cases an early peak hid more than 1 mm of additional movement after the short window. Require evidence through settling. Neither modeled brake path qualifies a loaded joint.
+
 **D-C132 · engineering, December 15 UTC.** The [matched test stand](docs/rev-c/SHORTLIST.md) gave 51.03% error on the processor and 50.72% on paired logic under heavy preload. A spring raised both above 122%. Neither followed a tiny 50 Hz finger adjustment. Keep one processor per motor as the lower installed cost starting point. At 57 robots, only $0.32 per motor remains after the assumed extra development cost. An additional $20 per motor moves the crossover to 79 robots.
 
 **D-C131 · engineering, December 15 UTC.** The [torque monitor](docs/rev-c/COMMAND-FIT.md) and the arm’s local requests cannot operate together unchanged. Of 22,626 complete axis intervals, 20,849 admitted no matching one-millisecond ramp. Keep independent permission. Require a combined motion and authority experiment before fixing the compute architecture.

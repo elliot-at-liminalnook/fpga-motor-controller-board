@@ -202,6 +202,31 @@ def scan(inputs,at_end=None):
     return data
 
 
+def extended_scan(inputs,early):
+    records=read('horizon-grid',inputs)
+    totals=read('horizon-summary',inputs)
+    need(len(records)==14952 and len(totals)==14,'Longer window inventory')
+    out={}
+    endings={}
+    for label in SCANS:
+        out[label]=[]
+        endings[label]=[]
+        for i,prefix in enumerate(('base','light')):
+            tag=prefix+'_'+label
+            grid=[x for x in records if x['case']==tag]
+            summary,=[x for x in totals if x['case']==tag]
+            need(len(grid)==1068 and all(abs(row['at_ms']-12.05-j*.25)<1.e-6 and
+                 round(row['first_mm'],4)==early[label][i][j] and
+                 row['extended_mm']>=row['first_mm'] and 0<=row['extended_peak_ms']<=300
+                 for j,row in enumerate(grid)), 'Different initial cuts or shorter movement')
+            largest=max(grid,key=lambda x:x['extended_mm'])
+            need((largest['at_ms'],largest['extended_mm'])==(summary['cut_ms'],summary['long_max_mm']),
+                 'Wrong extended maximum')
+            out[label].append([round(r['extended_mm'],4) for r in grid])
+            endings[label].append(''.join('1' if r['extended_peak_ms']==300. else '0' for r in grid))
+    return out,endings
+
+
 def orders(inputs):
     table=read('installed-choice-programs',inputs)
     quotes={}
@@ -351,6 +376,7 @@ def assemble():
         hardware=read('routed-arm-inventory',inputs),contacts=read('routed-arm-contacts',inputs),
         refinement=read('arm-loss-refinement',inputs),agreement=read('cut-scan-agreement',inputs),
         search=read('approach-results',inputs),orders=orders(inputs))
+    records['extended'],records['extendedEnd']=extended_scan(inputs,records['sweep'])
     need(len(records['hardware'])==4 and len(records['contacts'])==32 and
          len(records['agreement'])==58 and len(records['search'])==40,'Report coverage')
     source=data_hash(canonical(inputs).encode())

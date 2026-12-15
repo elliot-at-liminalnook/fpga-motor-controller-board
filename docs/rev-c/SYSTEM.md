@@ -68,7 +68,7 @@
 2. **Mechanical brakes** Take time to engage. Elasticity and gear play allow motion even once a shaft stops.
 3. **Loaded arm** Needs support that still reaches the joint if the main shaft breaks. A second brake on that same failed shaft could be useless.
 
-**Stopping the shaft can still leave centimetres of motion.** In the [cut timing study](CUT-SCAN.md) the hand moved up to 33.53 mm with the original brakes and faster coil response. Slower engagement let it move 161.19 mm in the first 120 ms. Motion could continue after that. One broken-shaft model also failed a numerical sensitivity check. No experiment established a safe drop distance.
+**Stopping the shaft can still leave centimetres of motion.** In the [cut timing study](CUT-SCAN.md) the hand moved up to 33.53 mm with the original brakes and faster coil response. Slower engagement let it move 161.19 mm in the first 120 ms. Extending the recording revealed 228.67 mm at 171.46 ms. One broken-shaft model also failed a numerical sensitivity check. No experiment established a safe drop distance.
 
 [Watch the hand drop](decision.html#loss/base_lowering) · [Compare the brake paths](ARM-LOSS.md) · [Check the support mechanism](LOAD-PATH.md)
 
