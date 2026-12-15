@@ -254,6 +254,8 @@ The [matched installation](docs/rev-c/ROUTED-ARM.md) puts the proposed nearby dr
 
 [Wiring and installed cost](docs/rev-c/INSTALLED-CHOICE.md) now compare 13 alternatives at three order sizes. On two sources a 282 A total reservation fits or fails depending on which joints request it.
 
+The [96 motion checks](docs/rev-c/PROGRESS.md) show why position alone cannot establish contact. In the slow search the earlier alarm missed a late wall and triggered twice in nine free moves.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

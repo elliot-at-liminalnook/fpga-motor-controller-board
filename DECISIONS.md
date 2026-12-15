@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C127 · engineering, December 15 UTC.** Keep [joint progress](docs/rev-c/PROGRESS.md) as a diagnostic alongside force sensing. A 70% threshold reduced the peak from 70.79 to 21.26 N with a dead force reading. It withdrew on two free moves and missed contact during deceleration. The same host and joint words serve both functions.
+
 **D-C126 · engineering, December 15 UTC.** Compare nearby drives against the [same nine-cell installation](docs/rev-c/INSTALLED-CHOICE.md). At 24 motors a complete purchased interface under $88.49 each can erase the recurring advantage. A divided 48-axis installation must schedule demand by supply path.
 
 **D-C125 · engineering, December 15 UTC.** Separate free motion from [contact search](docs/rev-c/APPROACH.md). A slow search reached all five obstacles. A missing reading allowed 70.79 N. Keep the shaft check and require independent evidence that a prolonged push will end.

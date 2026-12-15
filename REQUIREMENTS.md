@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C failed contact sensing.** Challenge [joint progress](docs/rev-c/PROGRESS.md) with hidden walls, changing payload and no obstacle. Count missed contacts, residual force and false withdrawals separately.
+
 **C installation comparison.** [Use equal routes](docs/rev-c/INSTALLED-CHOICE.md) and count extra engineering, interface and support costs separately. Enforce the current budget at each independent supply. Retain the 48-motor unbalanced case.
 
 **C contact trial.** Compare the same approach across unknown contact positions. Preserve measured-signal delay, clipping, a stuck reading and [mechanism changes](docs/rev-c/APPROACH.md). A low simulated peak alone cannot authorize contact.
