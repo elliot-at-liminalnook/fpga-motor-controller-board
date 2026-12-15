@@ -1,5 +1,7 @@
 # An intermediate x1 switching rate restores a 30 A hold under narrow conditions
 
+The [corrected voltage check](BUYER-MOTION.md) uses the published amplifier timing. It preserves the normal-load results here and changes the optional speed comparison.
+
 **Keep the commercial drive as a serious alternative.** With a full ten-cell pack, changing the modeled moteus-x1 from 20 to 17 kHz recovers the steady 30 A hold and enough power for motion at speed. At that setting the current limit cuts a 60 A stationary request after 21 ms. A heavier reduction that needs 20 A to hold and 40 A to boost changes the result much more. Whether that gear can meet the [interaction requirements](EFFORT.md) remains open.
 
 ## The same drive has to carry weight and move quickly

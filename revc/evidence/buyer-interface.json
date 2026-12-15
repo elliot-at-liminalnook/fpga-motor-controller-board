@@ -430,6 +430,7 @@
   "inputs": {
     "fw/bldc_servo.cc": "e19dd9c467b801848c217f11e2b3a1b9221193f5f314054b00d2a8d1c45bd352",
     "fw/bldc_servo_control.h": "3135939cead6db81e647fe0d2e425783f917267df61c2e44c9a6f774615eb21e",
+    "fw/bldc_servo_position.h": "d24a06576cb3ad497baf451bc82e0bb0dbe87b3a41022be3abb0419be7d70358",
     "fw/bldc_servo_structs.h": "08db735a861690547e9e2b714f657cd484a5cd694ba6f5f089847b362ced6330",
     "fw/drv8323.cc": "5d0507150ca109ef77d1c3b416a2979b8b4481bdaa6538b033075ccd3b72aee4",
     "fw/drv8323.h": "8a39cd67c49ad5eb04b7799c6ac45ab86ac097711a956d65395a3fc16d715581",
@@ -443,7 +444,7 @@
   "license": "Apache-2.0",
   "n1": "pin notes only, no PCB in snapshot",
   "project": "mjbots Robotic Systems, LLC and contributors",
-  "script": "d2562faf77d35404847e2e968c75ac5f7276d0dafb66a5836be35cf7299090cb",
+  "script": "e1acfa901bc0f2816b8a6c83fafc7348cf0ca894850391c904def3756959f327",
   "source": "https://github.com/mjbots/moteus",
   "tree": "90f347cb25e2c052267887e1bb80a350e4126252fa6b8f7320dcd61a5a75b83f"
 }

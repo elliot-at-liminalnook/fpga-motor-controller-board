@@ -1,0 +1,39 @@
+{
+  "archived": {
+    "buyer-heavy": "f5dfa64de71b5aaf54cc2688c2603852a1cf8c1cee4e2cd724f437ce89304234",
+    "buyer-pulse": "3ae8a42ad175e179549ea5f4c370c842220e6f6455b75c7908c3796be0fce832",
+    "buyer-windows": "f490dce7fc23363bb4c5996fd5aea1f0aad561cd24bc27d17fbd29376a7592a4",
+    "commercial": "1bf493693a78688f60a4c0cf703078a86d2b144bf36e7654ba41e310b3646b9c",
+    "installed-loads": "8c1577155590d048cdc49f3d632fae78d6f1669d9aafa1a55f612ac284e406cb",
+    "rail-choice-commercial": "a870388e0c19ee14b85e5c934c3ec8ec0a83ac08ae124e511613ec1a72e00936"
+  },
+  "inputs": {
+    "../revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "buyer_interface.py": "e1acfa901bc0f2816b8a6c83fafc7348cf0ca894850391c904def3756959f327",
+    "buyer_motion.py": "11a2779a9dcbee071f58f6131a46143c0931bcb346d4bfcb148013a9bcccf30f",
+    "buyer_rates.py": "404bb028559a28bd5b7b5434af0ef64c681d1bcfe8a76ec5cf7d8fbc1db0dfeb",
+    "commercial.py": "c171c4da7bee8d2c6daca493ddc684c689c71ce4e94644c9f726be6af4312eea",
+    "evidence/buyer-interface.json": "b313b00744c5811142e7ba6ed6bd96b201c6483c73d01a5976bbb0ba2d655e49",
+    "harness.py": "dcd07ab4d02a8bceebea7480a04859a0bacedb66fab782799d347dea9d5e2ff8",
+    "junction.py": "2e96bd38f58c41ff3b9a2309e8c044bf6e6cfe237f29fb7923488edb376f0cfc",
+    "rail_choice.py": "4d32bffaf9c3ee99ea4ddf9161ffdf6ba5496f943d7e8ee0b648e7dd58388b36",
+    "reference/conductors.csv": "de4433a71723ddd84c4bdecbccd7e9686f83a4a5cb73a982a6478d29c24e3d68",
+    "reference/mjbots/points.json": "441f8251267c8be1432854266c7ad354c422419f448ab559af171f6672edf15a"
+  },
+  "reference": "dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5",
+  "results": {
+    "best": {
+      "rows": 216,
+      "sha256": "38715525c9ecb84825709459f40c865f45e5e1245cfd6d901eaba713f4cb9dd2"
+    },
+    "history": {
+      "rows": 6,
+      "sha256": "e2ddfca4a1191b68c0656b44d0b7d2a5a35f4b4b888762dea8e7e4f25ee0355b"
+    },
+    "sweep": {
+      "rows": 732,
+      "sha256": "6dc9f8d3451cb47b4e45048b02afa4944d6668464eef84dd88d742c9edc660f4"
+    }
+  }
+}

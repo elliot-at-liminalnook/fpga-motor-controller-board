@@ -325,3 +325,7 @@ Run `python3 -B -m revc.cycle_mean` for the [two-reading estimate](../docs/rev-c
 ## Test whether the bought drive exposes a separate stop
 
 Run `python3 -B -m revc.buyer_interface --local` with [the published originals](reference/mjbots/README.md). The [interface audit](../docs/rev-c/BUYER-INTERFACE.md) matches board pad assignments, controller pins, default timing and gain. Run `python3 -B -m unittest revc.test.test_buyer_interface` for nine checks, including five deliberate substitutions in memory.
+
+## Bound speed from the available voltage and permitted power
+
+Run `python3 -B -m revc.buyer_motion` and `python3 -B -m unittest revc.test.test_buyer_motion`. The [comparison](../docs/rev-c/BUYER-MOTION.md) uses corrected amplifier timing, fixed rates, motor-terminal power and a separately checked position command limit.

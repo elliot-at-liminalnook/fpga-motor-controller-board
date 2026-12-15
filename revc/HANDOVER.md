@@ -190,6 +190,8 @@ The [new endpoint calculation](../docs/rev-c/CYCLE-MEAN.md) needs real pulse tim
 
 The [commercial audit](../docs/rev-c/BUYER-INTERFACE.md) requires a demonstrated stop path before the adapter can receive safety credit. Apply the corrected voltage calculation to historical 0.60 µs cases. Keep reset software, actual unit settings and independent hardware action distinct.
 
+Use the [corrected motion table](../docs/rev-c/BUYER-MOTION.md) for commercial headroom. Its 17.55 rad/s result at 40 A across nine cells and a 12 to 1 gear is conditional. The voltage-only screen preserves the earlier normal-load choices.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

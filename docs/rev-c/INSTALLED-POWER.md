@@ -1,5 +1,7 @@
 # Gearing changes the battery load more than the controller does
 
+The [corrected voltage check](BUYER-MOTION.md) uses the published amplifier timing. It preserves the normal-load results here and changes the optional speed comparison.
+
 **Compare the 12 to 1 heavy joint first if it can meet the robot's speed, precision and backdrive needs.** In the simulated 24-axis robot it saved 269 W during steady motion. Moving the custom electronics from a nearby group to each motor saved another 20 W on the original gear. Changing between the regional custom system and the purchased drives changed the estimate by just 5 W. Extra control power or cooling can reverse that last result.
 
 ## Most of the energy goes through the motor

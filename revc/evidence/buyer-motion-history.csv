@@ -1,0 +1,7 @@
+source,archived_rows,tested,line_at_min,hz_at_min,prior_there_V,corrected_min_V,largest_reduction_V,sign_changes,method
+commercial,780,780,236,30000,10.024436,8.1837451,1.8406914,0,voltage only
+buyer-heavy,732,732,550,30000,3.5473181,1.1116868,2.4356313,0,voltage only
+buyer-pulse,120,120,100,20000,4.0135202,2.5386173,1.4749029,0,voltage only
+buyer-windows,90,5490,76,30000,3.5473181,1.1116868,2.4356313,0,voltage only
+rail-choice-commercial,32,32,8,17000,4.9531525,3.7886506,1.1645019,0,voltage only
+installed-loads,1728,576,337,15000,4.8837487,3.8574537,1.0395365,0,lower bound

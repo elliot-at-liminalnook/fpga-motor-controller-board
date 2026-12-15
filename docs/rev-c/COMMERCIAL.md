@@ -1,5 +1,7 @@
 # The x1 is the stronger buying alternative for heavy joints
 
+The [corrected voltage check](BUYER-MOTION.md) uses the published amplifier timing. It preserves the normal-load results here and changes the optional speed comparison.
+
 **Compare a custom power drive with a cooled moteus-x1. Use a c1 as the low-power comparison.** The n1 is attractive at $149, but the manufacturer's model does not support 30 A steady on the example 48 V bus with the listed cooling. The x1 can meet the modeled board-temperature and power checks together if we change the switching frequency or supply. The [individual transistor comparison](JUNCTION.md) narrows that result considerably for a stationary joint. There is still no proof of joint precision, switching margin, motor temperature or safe loaded shutdown.
 
 ## Current and speed have to occur together

@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**ELE1 motion comparison.** Report the limits from current sensing, applied voltage, power transfer and speed control separately. A candidate for optional double speed must also cover the earlier working load at its stated thermal condition. The [commercial speed screen](docs/rev-c/BUYER-MOTION.md) does not establish a rating.
+
 **SAF2 and ELE1 evidence.** Trace the exact switching permission and current feedback contacts on any purchased drive. Preserve the processor-free stop test, including local stored energy. Use the configured amplifier timing when estimating speed and conversion range. The [moteus comparison](docs/rev-c/BUYER-INTERFACE.md) covers two published boards and three software families.
 
 **Estimate of delivered current · engineering comparison.** Check the [integral over an applied pulse](docs/rev-c/CYCLE-MEAN.md) against independent winding currents. An average over the previous cycle has latency. Require a separate current cutoff and detect stale or inconsistent pulse information.

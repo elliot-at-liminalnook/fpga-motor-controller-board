@@ -11,7 +11,7 @@ from .tools.reference import LOC, REV, TREE
 
 BOARDS = {'x1': 'hw/x1/r1/moteus_x1.kicad_pcb',
           'c1': 'hw/c1/r1.2/moteus_c1.kicad_pcb'}
-FW = ('bldc_servo.cc', 'drv8323.h', 'drv8323.cc', 'moteus_hw.cc', 'math.h')
+FW = ('bldc_servo.cc', 'drv8323.h', 'drv8323.cc', 'moteus_hw.cc', 'math.h', 'bldc_servo_position.h')
 LEGACY = ('moteus_hw.h', 'bldc_servo_structs.h', 'bldc_servo_control.h')
 OUTPUT = EVIDENCE / 'buyer-interface.json'
 SHEETS = {'drv8323': '1f0e4231093b6bc299f814b345c3aa51d705a9518b296b138b90d2649735f484',
@@ -206,6 +206,12 @@ def firmware(files):
          'min_pwm=current_sample_time/(0.5f/static_cast<float>(pwm_rate_hz));' in b and
          'max_pwm=1.0f-min_pwm;' in b and 'max_voltage_ratio=((max_pwm-0.5f)*2.0f);' in b and
          'kSvpwmRatio=1.1547f;' in body('math.h'), 'Revisit circular voltage limit')
+    need('structFieldWeakeningConfig{boolenable=false;' in body('bldc_servo_structs.h')
+         and '0.57735f*60.0f/self().motor_.Kv;' in b
+         and 'self().rate_config_.max_voltage_ratio*0.5f/v_per_hz_' in b
+         and 'returnself().status_.motor_base_velocity;' in b
+         and 'status->control_velocity=status->motor_max_velocity;' in body('bldc_servo_position.h'),
+         'Revisit position velocity limit')
     need('adc_scale_=3.3f/(4096.0f*config_.current_sense_ohm*motor_driver_->i_gain());' in a
          and 'kSensableCurrentMargin=0.95f;' in a and
          '0.5f*(3.3f-0.5f)/static_cast<float>(config_.csa_gain)' in body('drv8323.cc'),

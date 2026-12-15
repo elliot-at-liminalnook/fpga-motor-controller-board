@@ -192,6 +192,8 @@ The [cycle integral](docs/rev-c/CYCLE-MEAN.md) matches independent winding integ
 
 The [published board audit](docs/rev-c/BUYER-INTERFACE.md) found no exposed independent control of the x1 or c1 gate driver. The n1 board remains unverified. Use the actual gain-dependent voltage limit for the commercial comparison.
 
+The [speed check](docs/rev-c/BUYER-MOTION.md) confirms the normal 12 rad/s job under the corrected sensing allowance. Doubling speed on nine cells at 60 A fails the electrical screen at default gain.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

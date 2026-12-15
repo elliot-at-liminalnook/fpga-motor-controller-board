@@ -333,11 +333,13 @@
         "V3"
       ],
       "identities": {
-        "docs/rev-c/BUYER-RATES.md": "74d1770254c9302040d6ddd00ec2bc7cdc19414a3136e599b9476ef55ce06b40",
+        "docs/rev-c/BUYER-MOTION.md": "0e734e3f4ab6ce10e80e5abbcd04921e97e0b79c6bc8eed0124589900c1dbd3d",
+        "docs/rev-c/BUYER-RATES.md": "440e24a1bdece808cc16c92dfc9fb946af3ecab33d8956836efa7258bf44e288",
         "docs/rev-c/CONTACT-HEAT.md": "541c8a2c9b4c1c4e027b752943297ef8292ae55d0646ea74ffdd294e7c71d6b1",
-        "docs/rev-c/INSTALLED-POWER.md": "33f5788b423d7985f4ff5d36734a8d5b99f5bc3e1c3251628f9ed4fcc8406c31",
+        "docs/rev-c/INSTALLED-POWER.md": "2700de34788b4a8a2009b7d8b7579d395e1f4e3d83523cb63e95a6cf10e40a56",
         "docs/rev-c/PROCESSOR.md": "786ee82af49a67e43cb9d23676ceac0c82cf301e92dd37bc89498d2ebf4ddd18",
         "docs/rev-c/REPEAT-HEAT.md": "142319b20377b9611e58313fe86b1b00c937280c7fb3b9a91e3feb200dac36cb",
+        "revc/evidence/buyer-motion.json": "75754f91c5ca90f2b7aa7d5579ce9befe9cd208f1bd92b47c2c5c4495de6d1eb",
         "revc/evidence/buyer-rates.json": "d84cc377b4db646c568a2c646321ac7ca0d8d4333c135d465f800c8e6c45c7a7",
         "revc/evidence/contact-heat.json": "5d050a0601e198a48d74810be4ef0b6c7e16a732799397b51061c39a532fc41e",
         "revc/evidence/installed-power.json": "4c5564d0497b735a3cd3295d0f0eb70ebfe231ee433b31df396ef7fa671ce026",
@@ -354,14 +356,16 @@
         "buyer-rates",
         "installed-power",
         "contact-heat",
-        "repeat-heat"
+        "repeat-heat",
+        "buyer-motion"
       ],
       "reports": [
         "PROCESSOR",
         "BUYER-RATES",
         "INSTALLED-POWER",
         "CONTACT-HEAT",
-        "REPEAT-HEAT"
+        "REPEAT-HEAT",
+        "BUYER-MOTION"
       ],
       "state": "Counterexample"
     },
@@ -374,7 +378,7 @@
       ],
       "identities": {
         "docs/rev-c/INSTALLED-SUPPORT.md": "ed5d3c277169dbf8bd0a7fee82be3ff53f868b2687defb38a5c2aeea990a1949",
-        "docs/rev-c/RAIL-CHOICE.md": "2341ac75f6aa6f8b23fe578dcf83cb644347c3e70e9076855266642d45af527f",
+        "docs/rev-c/RAIL-CHOICE.md": "5c3a14f69a098570e6297a2e506e108c75a3d147c2d5da48aeaab6a27f5e7c54",
         "docs/rev-c/RAIL-POWER.md": "cf38b41f97695d67adbc34132afd3ca5ff0978047022e3766d4e23e6e9fad2c9",
         "docs/rev-c/SOURCE-WINDOW.md": "8713c4561f5d406824a0e0a9452d701fe19b3ccfa33290d901b968f5cca214fc",
         "docs/rev-c/WORK-MIX.md": "3f69da2ccb32335e3c34b7ad87eb9b8cbefcca680da93b47c714cfcca6c83623",
@@ -521,7 +525,7 @@
         "docs/rev-c/CONTAINMENT.md": "c89eecbad875f09be495a66c4a8dc84a840bb2dff0eedde5a9eda62259ed6693",
         "docs/rev-c/ECONOMICS.md": "6968bc7e1a9c715dc1203486f80385787dba15e7ca44aae54b4e451676f8ad07",
         "docs/rev-c/WIRING.md": "a525860ba444b6a1d3028daf83aad2eeb27df4a5ff175c8e5ffa00a08d16f4a1",
-        "revc/evidence/buyer-interface.json": "1e1c191f06f9edff1c7d737b4089d18eab6b1bfa099b0c472de79f049ce36cc8",
+        "revc/evidence/buyer-interface.json": "b313b00744c5811142e7ba6ed6bd96b201c6483c73d01a5976bbb0ba2d655e49",
         "revc/evidence/containment.json": "f765c8e09039624cd68a9c327a2a18bf2dde644cc5426df106ac361dcdada308",
         "revc/evidence/economics.json": "f4b9f1353805358925bf7229803b402fb66997778d5991a6f6168c7e1df67bd9",
         "revc/evidence/wire.json": "0f6a7d02ee8a21a79fcd395fad4dc154cc82bf7dbf33add8abfb0bcb7195fd56"
@@ -704,7 +708,7 @@
         "docs/rev-c/CLOCK.md": "260c38e230e8d5b19cee44b01dcc9ace5280a312f3c6c69a184374fe1a7f6adf",
         "docs/rev-c/DAMPING.md": "c85e6a16da240f2dd7661746c260c9045a97056b43ea59c60b9f6834d609148f",
         "docs/rev-c/REPEAT.md": "1cfb70dcd652aa16034d7c8ac8251e2dabf6a8456322b09cdd0182c49aa632cb",
-        "revc/evidence/buyer-interface.json": "1e1c191f06f9edff1c7d737b4089d18eab6b1bfa099b0c472de79f049ce36cc8",
+        "revc/evidence/buyer-interface.json": "b313b00744c5811142e7ba6ed6bd96b201c6483c73d01a5976bbb0ba2d655e49",
         "revc/evidence/formal-guard.json": "d3a2b42c2c3595555e46e85b167b89c47fe2242c45175039ad7f296e48b1616e",
         "revc/evidence/repeat.json": "59c1c9c0afd66a1f36d7752f1e3bdc3b545f611ec3733f73cd7059b77310c3ae",
         "revc/evidence/stall.json": "41c70bff9045d1783dd7f0194e13c39ed5aa4f4c22a252cfee73b4bda977301c",
@@ -905,5 +909,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "e0b2792ca1da5e53da3425ab1336ec9ce9237b1a70e5aece7c730b9c5847fbd7"
+  "script": "1947a13b30cb31f4a96c0ba384167390ba66c958985b5c111b7dab874e4abbf6"
 }

@@ -1,5 +1,7 @@
 # Nine cells and the higher reduction deserve a common motion test
 
+The [corrected voltage check](BUYER-MOTION.md) uses the published amplifier timing. It preserves the normal-load results here and changes the optional speed comparison.
+
 **Test a nine-cell source with a 12 to 1 heavy drive against the original eight-cell, 8 to 1 reference.** In the 24-motor example the new combination covers the two urgent movements, gives extra voltage for brake release and leaves the cooled commercial drive in contention. Its weakness is sensitivity to mechanical drag, inertia and the voltage rise after a disconnect. Retain a separate 30 A steady and 60 A peak controller test.
 
 ## The needed battery current depends on how the robot makes torque
