@@ -2,6 +2,8 @@
 
 **Active work is [precision force control](FORCE-PLAN.md).** The owner set a new research and simulation window from December 15 at 18:21:53 UTC through December 16 at 18:21:53 UTC. The prior study below is the baseline at `e33eba8`. No physical work is authorized.
 
+The [force experiments](revc/force/README.md) now include a measured slip dataset, two driven fingers, active lifting and a [coated fingertip model](docs/rev-c/force/LAYER.md). Fresh one gram-force contacts completed in 64/64 calibrated simulations and 42/64 with sensor gain and zero variation. The thin, stiff case hid the initial blow. Strong grip, recovery, protection and installed cost still need a common evaluation. No hardware performance follows from these counts.
+
 **Revision C recommends one controller per motor near the fixed end of the limb. Keep hardware on hold.** A shared gateway schedules four drives. Each drive should regulate its motor and stop independently. Support loads mechanically when torque disappears. This study produced a [design recommendation](docs/rev-c/DECISION.md) and a [reusable simulation platform](revc/README.md). There is no Revision C board.
 
 [Read the study offline](docs/rev-c/index.html) · [See the arm and cost comparison](docs/rev-c/decision.html) · [Inspect both digital motor channels](docs/rev-c/review.html) · [Start the next session](revc/HANDOVER.md)

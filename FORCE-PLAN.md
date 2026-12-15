@@ -23,3 +23,9 @@ The [requirements](REQUIREMENTS.md#trace-register) and [ten open gates](VERIFICA
 | 14:30–18:21:53 | Reserve time for independent replay, numerical convergence, failure review, the interactive report, recommendations and handover. |
 
 Move effort between experiments when results warrant it. Preserve the review window. Keep the new source in `revc/force`, the review in `docs/rev-c/force` and scratch files in `revc/out/force`. Report executed logic, physical models, analytical constraints, publicly measured performance and unverified extrapolations separately.
+
+## Evidence through the first contact comparison
+
+- The [original controller replay](docs/rev-c/force/CLAMP.md) and [current study](docs/rev-c/force/CURRENT.md) preserve the electrical comparison. The [test library](revc/force/README.md) records the commands and data sources.
+- The [suspension](docs/rev-c/force/SPRING.md) and [coated surface](docs/rev-c/force/LAYER.md) merit a common low-force, high-force and release test. Keep true contact force separate from the signal used to control it.
+- The [two-finger experiments](docs/rev-c/force/OPPOSED.md), [support test](docs/rev-c/force/SUPPORT.md) and [slip records](docs/rev-c/force/SLIP.md) separate normal-force accuracy, available traction, detection and successful recovery. Future comparisons need all four.
