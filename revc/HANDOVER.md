@@ -56,6 +56,8 @@ Retain the [timed encoder transfer](../docs/rev-c/TIMERS.md) as an architecture 
 
 Keep the [joint response](../docs/rev-c/EFFORT.md) and [authority](../docs/rev-c/AUTHORITY.md) studies together. A local force loop can still amplify resonance and lose small commands. Retain the reversed signal, shared scale error, dual freeze, compliance and observer nuisance trips. Check which commands reach the actual digital logic.
 
+Use the [running reader tests](../docs/rev-c/SERVICE.md) when budgeting the processor. Distinguish deliberately extreme ramps from robot acceleration. The [matched force traces](../docs/rev-c/DYNO.md) preserve the silent final write, shared scaled readings and a legitimate deflection that trips the FPGA. The processor bypasses that check in direct mode. Neither candidate can yet support a load safely on this evidence.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

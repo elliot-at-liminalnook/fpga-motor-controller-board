@@ -58,6 +58,8 @@ The [one-axis processor assignment](docs/rev-c/TIMERS.md) matched 26 pin functio
 
 The [joint response study](docs/rev-c/EFFORT.md) found a 4.42× peak near 164 Hz in the fixed-output reference. Gear play turned a 3.456 N·m reversal into a 28.44 N·m peak. The [bounded correction](docs/rev-c/AUTHORITY.md) caught the modeled sign fault but missed shared scaling. Rounding after limiting caused 60,208 nuisance rejections. Recomputing the limit in transmitted units removed all of them in the test.
 
+[Earlier encoder processing](docs/rev-c/SERVICE.md) eliminated all 6,056 serialized timing misses in 32,100 running frames under the stated clock model. In the [integrated force trial](docs/rev-c/DYNO.md) the explicit stop fixed a 4.95 ms delay. The light joint still trips a deflection limit, and both controllers missed the same shared force error.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -36,7 +36,20 @@ struct Controller {
         return state*(2./4294967296.)-1.;
     }
 };
+struct Circuit;
+struct Coupling {
+    virtual ~Coupling()=default;
+    virtual bool imposed() const=0;
+    virtual void prepared(Circuit&)=0;
+    virtual void motion(Circuit&,double)=0;
+    virtual void pulse(unsigned,int)=0;
+    virtual void convert(Circuit&,unsigned) {}
+    virtual void sample(Circuit&,unsigned)=0;
+    virtual void begin(Circuit&,int)=0;
+    virtual bool report(Circuit&,int,double,double)=0;
+};
 struct Circuit {
+    Coupling* coupling=nullptr;
     std::string name,test;
     Motor motor;
     Controller ctrl;
@@ -67,6 +80,9 @@ struct Circuit {
             --counted;
         }
         times[counted++]=ticks*frame+std::lround((at+fraction*duration)/tick);
+        // A captured transition can only be visible on or after its edge.
+        if(coupling)coupling->pulse(ticks*frame+
+            unsigned(std::ceil((at+fraction*duration)/tick-1.e-8)),n);
         previous=n;
     }
     bool broken=false;
@@ -161,9 +177,10 @@ struct Circuit {
         double r=std::clamp((frame+(local+.5*duration)/frame_s-27.)/60.,0.,1.);
         if(test=="reversal" && frame>=origin)
             r=1.-2.*std::clamp((frame+(local+.5*duration)/frame_s-origin)/120.,0.,1.);
-        motor.joint.w=speed*r;
+        if(!coupling || coupling->imposed())motor.joint.w=speed*r;
         double prior=motor.theta();
         motor.step(gate,voltage,0.,duration);
+        if(coupling)coupling->motion(*this,duration);
         if(ctrl.feed==2)crossing(prior,motor.theta(),frame,local,duration);
         for(int k=0;k<5;k++) {
             int j=k%3;
@@ -196,6 +213,7 @@ struct Circuit {
             double raw=2048.+x+c.noise*c.random()+(!k?c.bias:0.);
             in.raw[sample_index][k]=std::clamp(std::lround(raw),0l,4095l);
         }
+        if(coupling)coupling->convert(*this,sample_index);
         ++stats.conversions;
         if(sample_index+1!=c.cfg.n)return;
         in.angle=unsigned(std::lround(c.oriented))&65535;
@@ -222,16 +240,20 @@ struct Circuit {
             ramp=1.-2.*std::clamp((frame-origin+1.)/50.,0.,1.);
         if(test=="step")ramp=frame>=origin;
         in.request_uA=std::lround(1.e6*ramp*request);
+        if(coupling)coupling->sample(*this,ticks*frame+
+            4*std::lround((sample_index+.5)*ticks/(4.*c.cfg.n))-c.shift);
         c.instructions=cpu.compare(c.cfg,in,c.hist,c.next);
         if(c.next.stop && c.bad<0)c.bad=frame;
     }
     void run(Cortex& cpu) {
         initialize(cpu);
+        if(coupling) {coupling->prepared(*this);cpu.setup(ctrl.cfg);}
         const double dt=frame_s/(1800.*oversample);
         for(int j=0;j<frames;j++) {
             Stats stats;
             active=ctrl.bad<0 && !ctrl.analog;
             broken=j>=origin;
+            if(coupling)coupling->begin(*this,j);
             if(!active)gate=0;
             else require(gate==56,"missing high switch");
             auto events=schedule();
@@ -256,6 +278,7 @@ struct Circuit {
             }
             require(edge==events.size() && stats.conversions==ctrl.cfg.n,"lost event");
             for(int k=0;k<3;k++)ctrl.pending[k]=ctrl.next.pulse[k];
+            if(coupling && coupling->report(*this,j,stats.q,stats.peak))continue;
             std::cout<<name<<" "<<j<<" "<<stats.q<<" "<<stats.d<<" "<<stats.q2
                      <<" "<<stats.dc<<" "<<stats.peak<<" "<<ctrl.next.q<<" "<<ctrl.next.d
                      <<" "<<ctrl.instructions<<" "<<ctrl.next.stop<<" "<<ctrl.analog
@@ -265,6 +288,7 @@ struct Circuit {
     }
 };
 
+#ifndef M4_EXTERNAL_LOAD
 int main() {
     Cortex cpu("function.text");
     std::cout<<std::setprecision(12);
@@ -274,3 +298,4 @@ int main() {
         rig.run(cpu);
     }
 }
+#endif

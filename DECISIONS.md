@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C29 · engineering, December 15 UTC.** Process encoder records [at the current window midpoint](docs/rev-c/SERVICE.md) while the converters finish. Keep the 5 ms command timeout for a separate source-loss test. A local task fault must also [write the disable explicitly](docs/rev-c/DYNO.md). Silent withdrawal lost 4.95 ms. The revised supervisor removed this delay in the executable comparison.
+
 **D-C28 · engineering, December 15 UTC.** Keep a local, bounded force correction as a [test candidate](docs/rev-c/AUTHORITY.md). Unrestricted correction reached 60 A after a reversed reading in the heavy simulation. Limit the encoded command and retain independent physical support. [Damping](docs/rev-c/EFFORT.md) needs measured mechanical and sensor parameters before selection.
 
 **D-C27 · engineering, December 15 UTC.** Keep separate position and time captures for the [processor comparison](docs/rev-c/TIMERS.md). One request cannot serve both active transfers. A viable pin allocation still needs proof of capture timing and independent motion evidence.

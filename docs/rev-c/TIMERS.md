@@ -1,6 +1,6 @@
 # One processor has enough peripheral functions for the test
 
-**The STM32G474VET6 has room for the proposed fast inputs and outputs.** The [26 roles](../../revc/reference/processor-roles.csv) and eleven transfers use distinct resources in the 100-pin package. This makes an active processor at each motor plausible. The [input timing](SAMPLING.md), analog behavior and response deadlines still determine whether it is useful. The assignments test capacity only.
+**The STM32G474VET6 has room for the proposed fast inputs and outputs.** The [26 roles](../../revc/reference/processor-roles.csv) and eleven transfers use distinct resources in the 100-pin package. This makes an active processor at each motor plausible. The [input timing](SAMPLING.md), analog behavior and response deadlines still determine whether it is useful. The assignments test capacity only. The [executed reader](SERVICE.md) subsequently missed its proposed deadline in the original task order. Starting capture processing at the current window midpoint avoided that failure in the moving test.
 
 ## A common pin choice would lose the fifth fast input
 

@@ -181,3 +181,7 @@ Run `python3 -B -m revc.native edges` for [encoder timestamps](../docs/rev-c/CAP
 ## Check load response and force correction
 
 Run `python3 -B -m revc.effort` for the sampled linear comparison, then `python3 -B -m revc.delivery` for the [mechanical and sensing trials](../docs/rev-c/EFFORT.md). Use `python3 -B -m revc.trim` and `python3 -B -m revc.formal_run effort` for the [standalone digital check](../docs/rev-c/AUTHORITY.md). The proof covers the predicate and its latch under an initial reset. The mechanical tests model the inner current response.
+
+## Run both current calculations under a force task
+
+Use `python3 -B -m revc.acquired`, `python3 -B -m revc.service` and `python3 -B -m revc.earlier` for [encoder timing](../docs/rev-c/SERVICE.md). Run `python3 -B -m revc.dyno` for the [joint comparison](../docs/rev-c/DYNO.md). It writes one text trace per controller in `revc/out`. The header order follows `FIELDS` in [dyno.py](dyno.py) after the case name. A stopped row describes the whole trial including the stop. The output reaction is a plant quantity. The input reading comes from a simulated shaft transducer.

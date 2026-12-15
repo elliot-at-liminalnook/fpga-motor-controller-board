@@ -143,4 +143,23 @@ The following sources cover peripheral support and instruction timing. The [reso
 |---|---|---|
 | [STMicroelectronics RM0440 Rev 9, March 2025](https://www.st.com/resource/en/reference_manual/dm00355726-stm32g4-series-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf) | pp. 75, 379 and 381 device category, timer links and converter triggers. pp. 419–421 and 425 direct memory access channels and request sharing. pp. 1291–1293, 1317, 1334–1337, 1351–1353 and 1368 quadrature timer, encoder clock and capture trigger. pp. 1371–1375, 1378–1382 and 1389–1394 capture, overrun and register widths | rm0440.pdf `7f8c15bc667c46614e2c5ad0341b9eaa20e8d417f21b819b9f2dde7dfe1ae564` |
 | [STMicroelectronics DS12288 Rev 6](https://www.st.com/resource/en/datasheet/stm32g474re.pdf) and [ES0430 Rev 10](https://www.st.com/resource/en/errata_sheet/dm00500968-stm32g471xx473xx474xx483xx484xx-device-errata-stmicroelectronics.pdf) | DS pp. 35, 57–69, 73–77, 141–142. Timer width, LQFP100 assignment, function numbers, analog input class. ES pp. 10–12, 16–18. Transfer errors, concurrent conversions and prescalers | stm32g474re.pdf and stg474err.pdf as above |
-| [Arm Cortex-M4 Technical Reference Manual r0p1, 100166_0001_04, May 2020](https://documentation-service.arm.com/static/5fce431be167456a35b36ade) | pp. 30–33 Table 3-1, zero wait state instruction timing, load overlap and branch refill. pp. 67–68 floating point timing and dependency effects | armm4.pdf `7415b77eeff5d0bfa1f8f43eb4fe3e97b22b34fe76baed21d0b791f3a238eb94` |
+| [Arm Cortex-M4 Technical Reference Manual r0p1, 100166_0001_04, May 2020](https://documentation-service.arm.com/static/5fce431be167456a35b36ade) | pp. 30–34 Table 3-1, zero wait state instruction timing, load overlap and branch refill. pp. 67–68 floating point timing and dependency effects | armm4.pdf `7415b77eeff5d0bfa1f8f43eb4fe3e97b22b34fe76baed21d0b791f3a238eb94` |
+
+## A backup current measurement can trip on its own noise
+
+The [Hall and primary amplifier data](#a-fast-current-change-can-imitate-extra-winding-current) set the baseline. Add the following alternatives at the light joint. All noise densities are typical values. The comparisons use ideal bandwidth models and separate gain and offset disturbances. They do not establish a probability of failure in use.
+
+| Source | Evidence used | C cache filename and SHA-256 |
+|---|---|---|
+| [TI INA240, SBOS662C, December 2021](https://www.ti.com/lit/ds/symlink/ina240.pdf) | pp. 1, 5, 27. INA240A2PWR, 50 V/V, 40 nV/√Hz, 400 kHz, maximum input offset 25 µV, drift 250 nV/K, gain error 0.2%, common mode −4 to 80 V | ina240.pdf `a9f6c81d224a1a2df49c2f0843a3aad4c5a4383ad562780e4e62ae9ca5f3d3be` |
+| [TI TMCS1123, SBOSA24D, May 2026](https://www.ti.com/lit/ds/symlink/tmcs1123.pdf) | pp. 3, 8–9, 40. TMCS1123B5AQDVGR at 3.3 V, 150 mV/A, 0.7 mΩ typical, 170 µA/√Hz and 250 kHz | tmcs1123.pdf `66bab03ec907cb658ebf1b379dff4bdc75dffe13ffab3acd8247fc3faee70cce` |
+
+## Keep the EPC2361 model separate from its published typical characteristics
+
+[Efficient Power Conversion Corporation's product page](https://epc-co.com/epc/products/gan-fets-and-ics/epc2361) supplies the [EPC2361 TSPICE model](https://epc-co.com/epc/documents/spice-files/TSPICE/EPC2361_V0_TSPICE.sp), version 1.00 dated 03/07/2024. Copyright Efficient Power Conversion Corporation. All rights reserved. The project uses the model locally. Neither its source nor a converted deck is included in the repository. The [July 2026 data sheet](https://epc-co.com/epc/Portals/0/epc/documents/datasheets/EPC2361_datasheet.pdf) pp. 1–3 supplies separate comparison data.
+
+Direct command-line requests returned HTTP 403. The model link on the publisher's page returned all 57 lines of plain text through the research browser. Removing its line numbers and using Unix newlines gave the local file `epc2361-v0.sp` with SHA-256 `e7249d0e9ce98a4e69c3bbd1ee646a2625f1fede4468ac60215abd43b00d8698`. This identifies a text transcription. It does not authenticate the publisher's original bytes. The reader checks the hash of normalized nonempty lines and a separate hash excluding whitespace. It accepts only numerical expressions in this model and never includes arbitrary simulator commands.
+
+## Both circuit solvers accept nonlinear charge
+
+The simulator adapter evaluates the manufacturer's signed charge expressions and supplies charge to each solver. Temperature enters the device parameters before simulation. See [ngspice 47 manual](https://ngspice.sourceforge.io/docs/ngspice-47-manual.pdf), section 3.3.9, pp. 83–84, SHA-256 `6be9ad36be99dc3234dc44464cce6a38ba2e98266539dda5bae3212752e036ca` for ng47.pdf. See the [Sandia Xyce 7.10 Reference Guide](https://xyce.sandia.gov/download/2068/?tmstv=1754510749), SAND2025-05993, May 2025, pp. 188–189, SHA-256 `eba031cc061ce5034e5faa8870527490122fc508c58be010a9b0157a766bf254` for xyce710.pdf.

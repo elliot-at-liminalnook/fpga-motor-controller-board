@@ -1,6 +1,6 @@
 # Slow encoder motion caused a false processor shutdown
 
-**Use separate indications for incomplete speed information and invalid encoder data.** In the original [processor comparison](PROCESSOR.md), four legitimate intervals over five milliseconds set the same fault as a broken timer. A small movement of a supporting joint could remove powered effort. Independent load support remains essential.
+**Use separate indications for incomplete speed information and invalid encoder data.** In the original [processor comparison](PROCESSOR.md), four legitimate intervals over five milliseconds set the same fault as a broken timer. A small movement of a supporting joint could remove powered effort. Independent load support remains essential. The [processor replay](SERVICE.md) now uses the revised reader in motion. It retains missed common freezes and the original slow-speed failure.
 
 ## The five-millisecond limit applies to a speed correction
 
