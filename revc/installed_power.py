@@ -9,7 +9,7 @@ from itertools import product
 import numpy as np
 
 from . import actuator as ac, commercial as shop, drive_heat as dh, stage
-from . import harness as h, population as pop, reservoir, island
+from . import harness as h, population as pop, reservoir
 from .held import HERE, EVIDENCE, digest, need, canonical, data_hash
 from .baseline import rounded, save, tab
 
@@ -33,6 +33,9 @@ class Overhead:
     # For a bought drive, no additional capacitor heat until an external
     # path is known. Sensitivity case charges the full pulse a second time.
     external:bool=False
+
+    def branch_ohms(self,k):
+        return self.isolator_mohm*.001
 
     def __post_init__(self):
         need(min(asdict(self).values())>=0. and 0.<self.coil_efficiency<=1.,'Overhead')
@@ -221,12 +224,17 @@ def shared_power(system,a):
     return switch+a.central_W
 
 
+def series(setting,n,a):
+    need(n>0,'Head and branch boundary')
+    return [a.pack_mohm*.001]+[0.]*(n-1)+[a.branch_ohms(h.LABEL[k]) for k in setting.jobs]
+
+
 def solve(system,tree,dc,phases,setting,event,v,a=NORMAL,assistance=None):
     devices=loads(system,phases,event,a,setting,assistance)
     root=shared_power(system,a)
     n=len(dc)-system.axes
     fixed=[root]+[0.]*(n-1)
-    protected=[a.pack_mohm*.001]+[0.]*(n-1)+[a.isolator_mohm*.001]*system.axes
+    protected=series(setting,n,a)
     r=[2.*e.R(setting)+q for e,q in zip(dc,protected,strict=True)]
     def evaluate(voltages):
         local={}
@@ -390,7 +398,7 @@ def sized(system,a=NORMAL,burst='all',ripple=1.):
     setting=replace(system.wire,ripple=ripple)
     tree,dc,phases=h.groups(system.plan.layout,setting)
     steady,peak=feeders(system,setting,tree,phases,a,{'all':system.axes,'two':2}[burst])
-    fixed=[a.pack_mohm*.001]+[0.]*(len(dc)-system.axes-1)+[a.isolator_mohm*.001]*system.axes
+    fixed=series(setting,len(dc)-system.axes,a)
     fitted,drop=minimum(tree,setting,dc,fixed,steady,peak)
     return Wiring(tree,fitted,phases,setting,steady,peak,drop)
 

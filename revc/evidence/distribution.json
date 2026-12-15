@@ -1,0 +1,29 @@
+{
+  "fuse_mohm": {
+    "H": 1.0,
+    "P": 3.0,
+    "arm": 2.0
+  },
+  "inputs": {
+    "distribution.py": "f2b206c9c31e265706665129ee0e18838e162bbdf92633fdb64a70add66be451",
+    "evidence/installed-power.json": "4c5564d0497b735a3cd3295d0f0eb70ebfe231ee433b31df396ef7fa671ce026",
+    "installed_power.py": "7d11d5bd3cdc20acb0fb32134bb36171143d76e9543b698a2f04dc13efa6b8ef",
+    "population.py": "1a764ca98ad16d466f387e410831b468942c3a4c0a10df907541a86b6f39d432",
+    "pricing.py": "5a06b084db42d3a265716297331654d7871079a37c29dedc3a40100d59fa6cd2",
+    "reference/assembly-prices.csv": "8e700132c0a0f0db110fabc70c3aaa1c99fbee7639147d7e7b9347ef8ea40d2d",
+    "reference/brakes.csv": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef",
+    "reference/stage-switches.csv": "08642cd88f6bdb3f28cb8a340a0805db735131f5a1f4f6041dfcabc09217713d",
+    "stage.py": "c33a79664e100bf1a9e82dc70ba074e38a84f720ce103fa9b5cc2a7a8196a20a"
+  },
+  "shunt_mohm": {
+    "H": 0.5,
+    "P": 3.0,
+    "arm": 1.0
+  },
+  "tables": {
+    "excluded": "2da9fdde22e1b2a03f1e995625de4307d9e8d0a869dffe0bb86fdd264acc13e9",
+    "pull": "1d2288ac242e884a893f7549cf409fd2de818c4be3651841a54c045c487b7904",
+    "reference": "aefccde349894f73fac4a19cca09ecd7b0691d916aad8cdfc1cae37d04afbc01",
+    "switches": "a2e1e1a24b50369553da54c9c9b6e9dcf92d4013540c4e5aeb910a7631359cb9"
+  }
+}

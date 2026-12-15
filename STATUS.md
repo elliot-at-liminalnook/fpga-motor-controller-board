@@ -152,6 +152,8 @@ The [commercial rate comparison](docs/rev-c/BUYER-RATES.md) finds a narrow opera
 
 The [installed robot model](docs/rev-c/INSTALLED-POWER.md) includes protection losses, wiring, control and open brake coils. At 23.2 V the 24-axis regional example needs 126 A while moving. A 142.5 A dispatch allowance leaves 38 A per urgent 8 to 1 joint in the rounded contract. Seven larger cable cases are unresolved.
 
+The [distribution comparison](docs/rev-c/DISTRIBUTION.md) raises the 24-axis regional wire estimate to 1.96 kg. Releasing 16 example brake coils together requires an estimated 917 W at their converters. Their open-state load is 101 W.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C76 · engineering, December 15 UTC.** Price the [5 mΩ heavy path hypothesis](docs/rev-c/DISTRIBUTION.md) alongside the earlier 2 mΩ allowance. Carry the cost of branch meters, isolation and the 24 V brake release converter. The simulation does not qualify either function.
+
 **D-C75 · engineering, December 15 UTC.** The [complete power calculation](docs/rev-c/INSTALLED-POWER.md) reduces the apparent bridge advantage. Custom regional and commercial options differ by under 5 W on a 2.9 kW example. Reassess gearing, support and wire length first. Do not choose a drive or a battery on a small loss estimate.
 
 **D-C74 · engineering, December 15 UTC.** Use 15 kHz for the purchased comparisons except 17 kHz on the heavy 8 to 1 ten-cell example. The [rate test](docs/rev-c/BUYER-RATES.md) recovers a 30 A hold at 42 V in 40 °C air. The warm 60 A stationary request is trimmed after 21 ms. Keep the separate 20 kHz results as sensitivity evidence.

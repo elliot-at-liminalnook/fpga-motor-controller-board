@@ -283,3 +283,5 @@ Run `python3 -B -m revc.link_filter`, `python3 -B -m revc.sharing` and `python3 
 Run `python3 -B -m revc.buyer_rates` for the [stationary and moving-power ranges](../docs/rev-c/BUYER-RATES.md). Run `python3 -B -m unittest revc.test.test_buyer_rates` to check a prior coupled thermal result with zero added lead, the independent power calculation and invalid configurations.
 
 Run `python3 -B -m revc.installed_power` to reproduce the [installed power and wiring comparison](../docs/rev-c/INSTALLED-POWER.md). The [tests](test/test_installed_power.py) include brute force cable selection, an undersized prior reference, signed recovery, independent pulse integration and a check for duplicated series heating.
+
+Run `python3 -B -m revc.distribution` for [switch count, wire sizing and brake release](../docs/rev-c/DISTRIBUTION.md). Run `python3 -B -m unittest revc.test.test_distribution` for checks on parallel conductance, installed quantities and open versus release load.
