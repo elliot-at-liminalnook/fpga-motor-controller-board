@@ -1,0 +1,669 @@
+{
+  "build": {
+    "base": {
+      "adapted": {
+        "m4/carry.h": "3e7e63a870db894eae48e63fc837e6a70ec2c58134eb17161b0748846fa65fe5",
+        "m4/execute.hpp": "6beafc6fa440e501af483764a926c300efb3dc2fe02dcbeb64c2ebf6177dd28b",
+        "m4/live.cpp": "98e7e40307340e9cd3217c183942b7bad57ef7db066e5c7571408c5e8710d679",
+        "m4/step.c": "5bfa0b6ce7b04a4b2237a22ffad035b5c97c303872c6c41bd41d88610e4b2ecf"
+      },
+      "assembly": "02a3ce24c2840d5d57a05798080dbdc0c2e37031340e4a40df3eac6f63e6fedf",
+      "code_hash": "579dcc537b1a0390eccc90434f72b1aafca5bce6f2fdea2861c9c0dce78b148f",
+      "compile": [
+        "clang-23",
+        "--target=thumbv7em-none-eabi",
+        "-mcpu=cortex-m4",
+        "-mthumb",
+        "-mfpu=fpv4-sp-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "-mllvm",
+        "-arm-restrict-it"
+      ],
+      "decode": "d3e9ad4bbe11110defe09793d9116b92b9fb94dc425f77e960711f88c67f5f6a",
+      "function_bytes": 3572,
+      "libraries": {
+        "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+        "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+      },
+      "native": [
+        "g++",
+        "-B/usr/bin/",
+        "-std=c++17",
+        "-ffp-contract=off",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/arch/usr/include",
+        "-L/arch/usr/lib"
+      ],
+      "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+      "recipe": "4cdc9292d04aa036451e2be3f1e40f5774ee1277e50a5a09c47845f24d117007",
+      "shared_objects": [
+        "ld-linux-x86-64.so.2",
+        "libLLVM.so.23.1",
+        "libc.so.6",
+        "libclang-cpp.so.23.1",
+        "libdebuginfod.so.1",
+        "libm.so.6",
+        "libstdc++.so.6",
+        "libzstd.so.1"
+      ],
+      "sources": {
+        "m4/angle_guard.h": "b344d7912f17363767f5b480b0f25d38cd2c3490d77830189ac059e97793577e",
+        "m4/assemble.c": "4764fbdd57d89e2eca0cc0f85afc88757002d0083c2757d453f1e33fbcbde9dd",
+        "m4/authority.h": "60e631e59ecc3103b68b051a2c08f994dda623a2f9cfd26baee3c3d5213dcce9",
+        "m4/carry.h": "fef79f8ca784a0e0d9c8ff7196b6f8434a136e9cb82618163dbc62739796434f",
+        "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
+        "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+        "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+        "m4/fraction.c": "33c49244f3cad24da8eaa18f03ee5ef2881fe6f1aa5f400ed5d72e21cfcb2950",
+        "m4/frame_jump.h": "e6e2ddecbfbfcb21653547c5ca96f4c8cfaad36a6b31c2fab370bb5f4e3f58e1",
+        "m4/front.hpp": "7438179a52b5f81612c73a4ed75e83ef2a70fa4ecead7cae0ec1f96d2d15a562",
+        "m4/limb_capture.hpp": "361f7eb26a763b9c98419fd9eb2f005cac2289e75a32adde7849e7ed76268d67",
+        "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+        "m4/pairing.h": "ffaf76bffa9a5deda9fee6ef5751779df1c2beddffbeb2e497195889e20217d0",
+        "m4/phase_veto.hpp": "11d22f10fff1629ffe6203c25fdaff89f9d29eb2d8d287c0f69f3de78da99308",
+        "m4/sample_time.cpp": "669bb83a3279273de5ee6ae1e554dc12e1c5af4caced03a7f7adedbebc982202",
+        "m4/sampled.hpp": "1b1adb5890d0d26baa5405ddc6f32a953b95cc61ce6cd825ecdf7c4b5badfd28",
+        "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+        "m4/stream.hpp": "2e23d03a290d3dbbbb6d470729bba4585a4e5f819379743242c777562f13515c",
+        "m4/trace_cost.hpp": "4fd6f0021f1b11a0ec5d522b2d587b9e8dcddcbc3d0032946d01cf1cdd3dbbc0",
+        "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "plant/friction.hpp": "5805670473ffea14ac43778e3f69c0a1f1103d694757557747b6cacebd08e48a",
+        "plant/inline.hpp": "b6bb2936f05862ce8728f3d962bc7769eb2dae1fdf5a04c8900fc96d02f9baf8",
+        "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "plant/serial_arm.hpp": "064a8a8f7a1f7b6bdb065d50e3b9e8ec0a9f5458232c4027d61c189bfd542ff2",
+        "plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea"
+      },
+      "table": "0cc6a92ad9aa155b08b48b83f22a91c1c95d631332cd4364536399d1104a188c",
+      "tools": {
+        "clang-23": "clang version 23.1.7",
+        "gcc": "gcc (GCC) 16.2.1 20260810",
+        "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+        "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+      }
+    },
+    "collector": {
+      "assembly": "38f8bd1b90eb719f80a0cf482d82ea32803c963da2f4a42eaa8e8a6ae37b88c4",
+      "code_hash": "b38d551522e764f93b6ebd8a462db5858f95b4735a0ad1eb5f4a28e979140f64",
+      "function_bytes": 1064,
+      "timing": "b1a1cf60ea4301f2d6b7cec3e4d3278b61e241a0f7de806234825913280238e6"
+    },
+    "core": {
+      "asm": "9ed3aa5ee32f6a0e1bf83b1b1e41720a06e55797815d7143238f3af956960bd3",
+      "code": "8800c7e27279704b0523cd60de440bf51e568c8d74f98f0ce2fb506d74c31d50",
+      "cost": "d8acf94b8932e737fa1c1cff6311c9040198e5447db97d682437bb1d70285f3e",
+      "flags": [
+        "clang-23",
+        "--target=thumbv7em-none-eabi",
+        "-mcpu=cortex-m4",
+        "-mthumb",
+        "-mfpu=fpv4-sp-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "-mllvm",
+        "-arm-restrict-it"
+      ],
+      "kind": "change",
+      "size": 3804,
+      "step": "359ffea04ace50036081e56e253ff988bb1ddb36d071cd9e1f0bc8a4b431da42"
+    },
+    "inputs": {
+      "m4/carry.h": "3e7e63a870db894eae48e63fc837e6a70ec2c58134eb17161b0748846fa65fe5",
+      "m4/execute.hpp": "33286aed363b786d5eb671d748c986446136daf037f81af050bdb7bbc12ae943",
+      "m4/live.cpp": "365af27ea5a53caab775438a72d6954a53726f872167c41964997be4c0df284d",
+      "m4/sample_time.cpp": "99c17d3dcdb372e55a55718af83095dcab708314fe883a754ed2cc2baac4b64a",
+      "m4/step.c": "359ffea04ace50036081e56e253ff988bb1ddb36d071cd9e1f0bc8a4b431da42"
+    }
+  },
+  "cases": 161,
+  "files": {
+    "results": {
+      "rows": 161,
+      "sha256": "f910c12e47e8f1ce25023a7119a534e047be85b38c08fe8b7d20d70dc5a09ffa"
+    },
+    "traces": {
+      "rows": 3496,
+      "sha256": "141117ce63bca0e1ca67a3154b745b28394c40e92e23f9088163c872026a552a"
+    }
+  },
+  "inputs": {
+    "arm_bench.py": "657e58e411aff2905bc5004f8a414c9656313074fcf66017331d5069675e8e28",
+    "arm_capture.py": "2f1b73f4d585a6126ef09839583217b7a71da0e2e6629ed562984da34772762a",
+    "evidence/sample-time-trials.csv": "9b9d723b434ca7ad02670e053e3dfd6bd32293a50df86dcc04b756f73f56dd7a",
+    "sample_time.py": "ec5e90da5341bcaeb9567b0e485d5eea0d3cb41daddc63ac29c6d413a2d82d13",
+    "speed_limit.py": "9e933aeb1d0bfb011ab325d029b8dd67b4ff59e9bbc9c5f8ace75d3e1cc7ea0d"
+  },
+  "packets": [
+    {
+      "authority": "c998c6e3e1b47092fc2a5c61ce4472fb43212b9470ddf28275aef07013a9fb98",
+      "cases": [
+        "H_fixed_12_control_carry",
+        "H_fixed_12_first_carry",
+        "H_fixed_12_four_carry",
+        "H_fixed_12_memory_carry"
+      ],
+      "raw": "0f5898da6f00623e496446f9755a92d1048b94a65c66dfb097775b8fa2d399fd",
+      "stimulus": "ede135411f04f55cb4163890ca445b105bc887e9ab4d00876aabc7332679b63d",
+      "stream": "63a700ca996bcfc641e96b327a16186aca23c96168a439af71826393fcb011a2"
+    },
+    {
+      "authority": "9d9ce37cafd8749fe934a491ca1d9f9e37726082f5b129f6e4971cf56534a150",
+      "cases": [
+        "H_fixed_18_control_carry",
+        "H_fixed_18_first_carry",
+        "H_fixed_18_four_carry",
+        "H_fixed_18_memory_carry"
+      ],
+      "raw": "c82a8efbfc131a3b9034be4e95cbb5b8b7228d7b671e6ef5405a93b0becebf54",
+      "stimulus": "5db745303dd86a0bf49b1b50d323e986a910be071ee6e210bc00f54dcfaf907f",
+      "stream": "5f54ecb42834271c6a7220d8b11c22bc20b49fb5facf1feb47640f8023db0e42"
+    },
+    {
+      "authority": "ad56588b89ebb5f8054c3ddf30452929f348e0e0d3a161cd07cf42dcfdb8ab7c",
+      "cases": [
+        "H_fixed_20_control_carry",
+        "H_fixed_20_first_carry",
+        "H_fixed_20_four_carry",
+        "H_fixed_20_memory_carry"
+      ],
+      "raw": "e72c1b6979af7327705f20057ce4cd78cedee6b6f3102ea7ac9af89fa36a40b4",
+      "stimulus": "95ea341d4b6d6d12e80fdaff7ab6100e10a078a57d4bacbe2284105e17acf4dd",
+      "stream": "278087f55f97dba4fa6b3e4124bd4c0a33fffe0eb9f2cc7f1e485f0da11fad7e"
+    },
+    {
+      "authority": "2afb4cadf058b6eefeaf4d815cfd990807a6b8f0ccdd3364dcc83b8aceba0862",
+      "cases": [
+        "H_fixed_21_control_carry",
+        "H_fixed_21_first_carry",
+        "H_fixed_21_four_carry",
+        "H_fixed_21_memory_carry"
+      ],
+      "raw": "b1397ea1621ba8a1cd2304c868c43479a0e2a91297da200023cdeda88e8d9070",
+      "stimulus": "ec18062f900c33bdb5bbbc4b58c7ff13c39440be3943c485758816ea1c6734d1",
+      "stream": "17493620bd786e61e0d20891ee6b4509c80058da1b78dc362eab4733476baa01"
+    },
+    {
+      "authority": "5e4a4afaab405e84bb0e535efafa81e95c55bd8f169c984aeeec531a0ea4399d",
+      "cases": [
+        "H_fixed_24_control_carry",
+        "H_fixed_24_first_carry",
+        "H_fixed_24_four_carry",
+        "H_fixed_24_memory_carry"
+      ],
+      "raw": "e2e0b7b65aff1326cf6a89d2066004298716c967cf0c1d46d28cca2d8b823fcc",
+      "stimulus": "b889343803ed72346ab83478af7c8f0608d5a4a78258a235aeacf2d43493849f",
+      "stream": "2dd1ad97288feed58bb3f264eeb979c33f3beb9635eaf8b7825260ba94cfe963"
+    },
+    {
+      "authority": "561513069c04c18b4eb5619ca508216a013c1a496daa57d94e7c14b83a3f10f6",
+      "cases": [
+        "H_fixed_30_control_carry",
+        "H_fixed_30_first_carry",
+        "H_fixed_30_four_carry",
+        "H_fixed_30_memory_carry"
+      ],
+      "raw": "265a7ca62042f8fa456f04ce4767766e8d1964d2443a9c362c501a13728e2311",
+      "stimulus": "77cbab4aefec1182980ad75df23ce82c97ea6a6e2d76217f27cbbf800ea31481",
+      "stream": "18351a58a4c04ea069ac71c8d4db0dcdc0fd401433e59b4f2245966feb54142a"
+    },
+    {
+      "authority": "db62172730d15e6fc74609cda498b19481ea7b71930ec724743e7946e3d79555",
+      "cases": [
+        "H_fixed_34_control_carry",
+        "H_fixed_34_first_carry",
+        "H_fixed_34_four_carry",
+        "H_fixed_34_memory_carry"
+      ],
+      "raw": "d6c9835d3c2ddebb0def10c1d0b6150dff1341e014c03d52bccf4187dd2b8819",
+      "stimulus": "a70064a66a530588dd363cc0a8d56a115854f88ea3bd8d02700d15663c327dbf",
+      "stream": "0bd76dd34d186f117bdaf88842c0aa90d86602cd2e53a4720b862ac890b98f50"
+    },
+    {
+      "authority": "b81073a3c124e32bd8a4335ccb502c09f3285776983fe68b0584d5e348f4df9a",
+      "cases": [
+        "H_work_12_-20_control_carry",
+        "H_work_12_-20_four_carry",
+        "H_work_12_20_control_carry",
+        "H_work_12_20_four_carry"
+      ],
+      "raw": "735ac1c07b9a6ad143968f4180e4b115a9af0bd0e8f576e8e61d77c87ba5b12e",
+      "stimulus": "14a1df5cf0b39c45c11f9cb877d04f03874f65c49c142cbc3722b078115651cc",
+      "stream": "dc1d83542db3fdac8696c52c8af03aa90bbd74621107ff50e5b0413271bb5bfb"
+    },
+    {
+      "authority": "a1c1bb41b8f2bb6d19e6f883b3c9a81aab55b12b409692a7a075c7c823aaf9ca",
+      "cases": [
+        "H_work_12_40_control_carry",
+        "H_work_12_40_four_carry",
+        "H_work_12_60_control_carry",
+        "H_work_12_60_four_carry"
+      ],
+      "raw": "7cf21b6265a6caacce4d75d024f8e5c7f03c17d81a37e422f57dea3b155f240b",
+      "stimulus": "783677512f44d0042b670fa23bfe8e26d3b572c866c25bf4b98a5849429abfa1",
+      "stream": "13ecb789fb88274831686b01d69caaa207d342e76bfcd28aae1ba8ae6c0c6b92"
+    },
+    {
+      "authority": "1f9872a3c630f0cdd1de9a862a87d52ff2dc14d09a094d3d7cfce2e35fb6e534",
+      "cases": [
+        "H_work_16_-20_control_carry",
+        "H_work_16_-20_four_carry",
+        "H_work_16_20_control_carry",
+        "H_work_16_20_four_carry"
+      ],
+      "raw": "09cc32af238e4b97465bfb17ed9dff6168a4940d989dcecea8eefbc93391ea39",
+      "stimulus": "372a13320f7bb3d80daa59c25aab6b46f40f21e48f588a7713f23e846c2a25cf",
+      "stream": "93462fc56a06f45baee7c1b7bf2dfe24003a83954c8c02287267fdcf24d0f234"
+    },
+    {
+      "authority": "4668d539d7d909998b9acb7f5cf015a9e1faff6987a4983ea730ba4c504df077",
+      "cases": [
+        "H_work_16_40_control_carry",
+        "H_work_16_40_four_carry",
+        "H_work_16_60_control_carry",
+        "H_work_16_60_four_carry"
+      ],
+      "raw": "6bd3009d42be532caebcacdfc8c181e1648dee7e54b356cf9cd9fe6b7ae0592b",
+      "stimulus": "4e0b803e2cc6dcae94da203ab334e74a0f366bfb7a829d406889f96ea1e3c3c0",
+      "stream": "45044b73d7aaa5906a7aae2bcdc86ccdaa68d0aca7e903324af5435d348eeb82"
+    },
+    {
+      "authority": "ee405a22aeab9c97d9eaea8aa8d37e1c0bf07da45e1751faa147e82b74a95bac",
+      "cases": [
+        "H_work_18_-20_control_carry",
+        "H_work_18_-20_four_carry",
+        "H_work_18_20_control_carry",
+        "H_work_18_20_four_carry"
+      ],
+      "raw": "9e88aaba4e3e76e5734d7b7768eb89471c77a65e00f2b5050114de5942ce864f",
+      "stimulus": "4a0753e299e952a4d4ad59aac222d54285045fc6ae4c39737b9680c113829219",
+      "stream": "c0714f99b20dfe0b62aaa4f23d52a3ed38a17f8d6254ae31b91660044e7750d0"
+    },
+    {
+      "authority": "43b01b115a505237baa8d9770b1bbdfc286427206e29623d5e710f3e055e5c99",
+      "cases": [
+        "H_work_18_40_control_carry",
+        "H_work_18_40_four_carry",
+        "H_work_18_60_control_carry",
+        "H_work_18_60_four_carry"
+      ],
+      "raw": "32f559f68c49c43b8e53b2621695e4c68153ad1b4c3721e4eda4b56dc17b221d",
+      "stimulus": "e18429a885d41e5be2b47f9b127741e9d70f3feeafd37fc225fe5b4975b52b3c",
+      "stream": "8a4fb09a053dff41086614cc7f9b52da4fdf7ed962271534ceccaccbcbaf628a"
+    },
+    {
+      "authority": "ac2fac177ee0922cded22e563abe0ca5fa28a77757e45d0e550c4bf459c0e647",
+      "cases": [
+        "H_step_12_control_carry",
+        "H_step_12_first_carry",
+        "H_step_12_four_carry",
+        "H_step_12_memory_carry"
+      ],
+      "raw": "440b08540d277074b204df7fd2eccc95aa7d13b42fcf9f393821153c145de95d",
+      "stimulus": "6a4b71f31d5b7afb79dfdeb706b200b3463e7190ead1ae0da07f8453ecf463c1",
+      "stream": "133b40929a162d6d44678fa8a76cdf82f93bb0c9c26b028ba42a0a97f6268e90"
+    },
+    {
+      "authority": "821d9c842f412d244ba21322329fa544cd3f9492ca61b2b7d3b5a9c524028405",
+      "cases": [
+        "H_step_18_control_carry",
+        "H_step_18_first_carry",
+        "H_step_18_four_carry",
+        "H_step_18_memory_carry"
+      ],
+      "raw": "cc641ca25f9dfe3fe96670ac6d0eb691aaa387c9231b403ea6254f001852ed8e",
+      "stimulus": "90f98d994e23d8a51d196cc21583a1e8e5f63dbeab1cf59ba8c3dcbbd415f735",
+      "stream": "f53a246600e75033884f5e169d4f7fbdfd1b45c10fdf6047015345b027076822"
+    },
+    {
+      "authority": "3e250113b6689d188cb801f70e263e6d5629407a00a78b94bb95d6df42dbcad5",
+      "cases": [
+        "H_step_24_control_carry",
+        "H_step_24_first_carry",
+        "H_step_24_four_carry",
+        "H_step_24_memory_carry"
+      ],
+      "raw": "0615aed738b5c8df7e58ea5969b79278c856290d1edf2bbe56dc04cd27673411",
+      "stimulus": "9a6d3d0eb5bd6065f2401129f584dfdab87a1e02ce677dad7235d61a777d5715",
+      "stream": "b93ec168090f6f3073598397f4a77c0347451133ea0e5fb21d2162d2beabdefd"
+    },
+    {
+      "authority": "a8852b40d52e2a6fb1e032962f4c5974bdb358869b2f774e08d20ebfdbe501bf",
+      "cases": [
+        "H_step_12_age1_carry",
+        "H_step_24_age1_carry",
+        "H_step_12_age4_carry",
+        "H_step_24_age4_carry"
+      ],
+      "raw": "189c5fec3a70ba9bddde06924926a11b14146b8b32704763807fbaa652974f91",
+      "stimulus": "5c40de0fb795b37e00158520929a53a68e113fde3364fdc2018d07ddd7f2458f",
+      "stream": "c1e669fa64847d030d9b0f823fdc31cec4c276754d1a58f874e7869863bbf17d"
+    },
+    {
+      "authority": "fe64a67fc794297d160f66727a6ecc81470bded8bf3cdcd26a43e792a9c945c3",
+      "cases": [
+        "H_step_12_late_carry",
+        "H_step_24_late_carry",
+        "H_step_12_age5000_carry",
+        "H_step_24_age5000_carry"
+      ],
+      "raw": "0e8561bc534191151fd4b3216a058cd1ec0cc8b3a151aadb061973e1f897b969",
+      "stimulus": "5c339c71a85ff7e17b51dd994b6952fd4e97558c094ea865d29bfc82a8879954",
+      "stream": "6062679b43084a034878935c6a070adda81a676d253cc4a9646199a8f37b6a70"
+    },
+    {
+      "authority": "67f89582855e828e2ef954eb9af3ff557b798eb885cb70b2384adb3650549bc7",
+      "cases": [
+        "H_joint0_carry",
+        "H_joint1_carry",
+        "H_joint2_carry",
+        "H_joint3_carry"
+      ],
+      "raw": "dfde4e2d889c69285d7f33322eabc1d9026d10c6ed255a3e7ce7caac4c564fe8",
+      "stimulus": "83c41c557c15f5f72a672226b212950313b1dc57a3be378ae2e69bd2eb5ca2e8",
+      "stream": "50172e6c89f3b87b931f82c888ffcccbf9b59791270bd6edef3122c1f357a4b2"
+    },
+    {
+      "authority": "6f74ff73aed204353b62b7bdbc9b9a32945442b01be2152017cb092f957b1c97",
+      "cases": [
+        "H_joint4_carry",
+        "H_joint5_carry",
+        "H_joint6_carry",
+        "H_joint7_carry"
+      ],
+      "raw": "eea2381aae330030bc3f23c04f258b3905a87112e1c3114a8ba13318117a1197",
+      "stimulus": "674bc5f7c06cedcc06a7bb7beacd218b09fd6a01f4e14ce68436da952b200504",
+      "stream": "1f33e2dfaed7c9e364b9e4b843b73b71e8eae185e60c38e48bbd35bf28e8ad68"
+    },
+    {
+      "authority": "273785bcafefd3e5ea221664d664cf7c2d3fc614f80ae431206a96fa6738b693",
+      "cases": [
+        "H_joint8_carry",
+        "H_joint9_carry",
+        "H_joint10_carry",
+        "H_joint11_carry"
+      ],
+      "raw": "4f70a04f93615b69d7d73dd1dd05b676034cb19e17e6277c1a814d9748457d23",
+      "stimulus": "b70a75bdae1f45b72e3c73679c785b2b6cedeabdd146361be171940e30454953",
+      "stream": "b7b6a41f67321ef2f354b45a0a6a39a48c68668adbe3f0b16b257ffd6f1698cd"
+    },
+    {
+      "authority": "742f5f56d0851114759952c121fd74d4c50dbeb0c95ebc555d0e38556db4b7de",
+      "cases": [
+        "H_joint12_carry",
+        "H_joint13_carry",
+        "H_joint14_carry",
+        "H_joint15_carry"
+      ],
+      "raw": "ab36385719af845dd24b94bd8e90c046b4fe62a2b8ece0c4a19a1663e01e16e0",
+      "stimulus": "98adeb9756a0f149c4243307fbf23ef51f1a300c3a4713cff78378d8a1b62eb1",
+      "stream": "3a3a3a80111d5ffd5bf748cef568c6b7065dad6653112ef8a63f83aeede5f9df"
+    },
+    {
+      "authority": "29c5a7e90bd9daf2841dcefe753f904661df809e3174fb2c2160e1a4ec0e2a0c",
+      "cases": [
+        "H_joint16_carry",
+        "H_joint17_carry",
+        "H_joint18_carry",
+        "H_joint19_carry"
+      ],
+      "raw": "fc2ea8845c05a6c4bed25a983c6386640e447755c436cccbae07209c8b381046",
+      "stimulus": "72f28fef9970f7aa19ddd0e49bd5dac4c334c3e38f2e2c844a472b93b3da4f8a",
+      "stream": "4e3974d5b40c5e0c8a340c146175dfc0c7025a42d9505245b671ad41f1ee23dd"
+    },
+    {
+      "authority": "6a91fc9a05910569e394a1ab271c24848804fd6c8723ca87405742a8c7bd6c0c",
+      "cases": [
+        "H_joint20_carry",
+        "H_joint21_carry",
+        "H_joint22_carry",
+        "H_joint23_carry"
+      ],
+      "raw": "6f39122a20682fd227aa7944acdb3c5ec0f21655d72c6950096066e4405f54cf",
+      "stimulus": "a5cb7f8389562371cc5335693e92c9475ed2ba0f6766c5a05748f286b563bba9",
+      "stream": "1f97e336a0982cdcfaf9ed9f81d3271a9d3d5c7654cded52c470d2420b704726"
+    },
+    {
+      "authority": "02a53b20c7a313f935a358aae5242df965678705a1647efd189523215490c330",
+      "cases": [
+        "H_nominal0_carry",
+        "H_nominal1_carry",
+        "H_nominal2_carry",
+        "H_nominal3_carry"
+      ],
+      "raw": "e8e550e68bcc6b1a8fcb3203d7440e1d1b0a4612b79bcf5f9471297607d5c171",
+      "stimulus": "c6eb1962042550ac06035ffd41b9d0ae552fa762deefc6b69b02e97381afa9fd",
+      "stream": "8a88895d93d966343523e0ebbd40d8bf13fb0c1ee0c8e36e08008724e0465e85"
+    },
+    {
+      "authority": "4d534266dfb0ff9e9f3a6209cdeb9d55b6e19e0cc3352494698209958959ba72",
+      "cases": [
+        "H_nominal4_carry",
+        "H_nominal5_carry",
+        "H_nominal6_carry",
+        "H_nominal7_carry"
+      ],
+      "raw": "c5bdeaec41151fad3fbbb06f20b843d9c072a896c6857138a33416be8ecaf996",
+      "stimulus": "0c3a41232bda1ec29d242f3650ce6d814862c05d5af2ae64fe6105481b6660e9",
+      "stream": "c43178ee8ef2d163402f8437c56313df1627f0f431ab9570582719e1d4a8b0dd"
+    },
+    {
+      "authority": "1578baebb358404e4190ae38751fabbab789dd7c7aa56b728568bac57c0368d5",
+      "cases": [
+        "H_nominal8_carry",
+        "H_nominal9_carry",
+        "H_nominal10_carry",
+        "H_nominal11_carry"
+      ],
+      "raw": "acca5511797a480d068d702311addeb2f9a0591e66fbf861087a0afacaf47e7d",
+      "stimulus": "c94c9f79731cd41bd182b1d0c6ea52bd2302e3c39871dac5b0eb359da4457ee6",
+      "stream": "22f317475fd7030b08449ad238b15aee71c7c7609dc23ed56a5bd3610dc3562d"
+    },
+    {
+      "authority": "1263e25629267911bf40fcad0c393356372fb847e5ce295bb3bfa151f66cf381",
+      "cases": [
+        "H_nominal12_carry",
+        "H_nominal13_carry",
+        "H_nominal14_carry",
+        "H_nominal15_carry"
+      ],
+      "raw": "ce945ae26d3b2b22c9e8f9780c88dff2e38e9d4cc2553b59c59a12585e217af6",
+      "stimulus": "cda6b9b3423efa634a0caf7ccb9289d14d71d7325ecc7541767b59cd401e8da4",
+      "stream": "55a44d54b21e85806b4201ef26295ed6cf2fda7b797166f0eae1525e1b6f4385"
+    },
+    {
+      "authority": "6af0d25c92dccbfede43c53a0355a6b7da822107b6000ceea1852b64e0b3a5f9",
+      "cases": [
+        "H_nominal16_carry",
+        "H_nominal17_carry",
+        "H_nominal18_carry",
+        "H_nominal19_carry"
+      ],
+      "raw": "abf32d19cec7643ee8980e1bc2ddcd53a8de762b83b9ebce7642f2ae1fcbcb9b",
+      "stimulus": "b08a17b2e96f01c8e579cca5b8a844c5778c9acba572e7b255870277d1823c46",
+      "stream": "864ca22769314af62d409a8918c1b606de376398754ff11a19488716d0a5a117"
+    },
+    {
+      "authority": "8440518b35af694e7c7e834250311527805484bebeb7dea1fed23487ea783693",
+      "cases": [
+        "H_nominal20_carry",
+        "H_nominal21_carry",
+        "H_nominal22_carry",
+        "H_nominal23_carry"
+      ],
+      "raw": "155b474d5422e4601c0b2c246dcc92364d8708eee3d59ff58c7450e8ebf0eda6",
+      "stimulus": "df7236fbd6e69d5b8c1c43ecb17c8ae544334d153925c0000eaa654239ecb4ea",
+      "stream": "1e97d4febfe57fb8a37ae3ba948aa249f1c0c89055d6b8e141d908643f641fdb"
+    },
+    {
+      "authority": "ff305829ea0263f7d058246d04d8edbfbf84ef44ed37d3a1b8bc6004c743253c",
+      "cases": [
+        "H_reflect0_carry",
+        "H_reflect1_carry",
+        "H_reflect2_carry",
+        "H_reflect3_carry"
+      ],
+      "raw": "55f24103f2140362ca8908c25c97615e3440d740c6b2a3c13000fa73ff49f6a7",
+      "stimulus": "74d20b2f7b81c011a80d32324e12e306c0cd5ca2ba4f0a2436c0ff37b783723d",
+      "stream": "3e48aa0d5cda9653bb086f8de6007f4224779bfbf3421c10376589a5ef8f9f17"
+    },
+    {
+      "authority": "f8d62e982c75e7da09511bdd5b9032f71457c57ed87eaeef452e1132d7f2f48f",
+      "cases": [
+        "H_reflect4_carry",
+        "H_reflect5_carry",
+        "H_reflect6_carry",
+        "H_reflect7_carry"
+      ],
+      "raw": "cfa6cb33bb47343a4fd00b0d160ce71f4989612aa218b9dd059d98f93a7438f9",
+      "stimulus": "d4d2654829c39ca2aaff40130e0beff660de6a2f7a9500c8a366a01cd776403d",
+      "stream": "6750f2c8abb246bf667eac1d10bcd385b0b1d18493dbc43fbce8806ed802ea08"
+    },
+    {
+      "authority": "4329b22191d13ca7bf2d10acbf4de88dd8e3bd1cf25c7c1e72d8b54e967ccd84",
+      "cases": [
+        "H_bound0_carry",
+        "H_bound1_carry",
+        "H_bound2_carry",
+        "H_bound3_carry"
+      ],
+      "raw": "a31d2dba5bdd433d940a7e0b6b252985781f7a29592aef01fd7c390070870284",
+      "stimulus": "dedfa44aa7c3c43f86f8b9bfdb001b47917ee12fd1a5c9d8502acad0055a8f72",
+      "stream": "dc46330f01e879d72f7485b040579640b63ee7a238960cd9b1ccb81d657ea1eb"
+    },
+    {
+      "authority": "ce36ec854bed66befb3c17bff44be46208a7b8f5348b2c999d14c278e7065dd5",
+      "cases": [
+        "H_bound4_carry",
+        "H_bound5_carry",
+        "H_bound6_carry",
+        "H_bound7_carry"
+      ],
+      "raw": "ac65fb2c16a420bf420e021a13e425958a2ae0fa88d1f0399dd870f80fa25da1",
+      "stimulus": "b919d9c75c02d7b542bc26cb6df737ffe0d2756c50d2466a065ea9a3fcc1f13a",
+      "stream": "ffaa7567d347b5775e50effe4e296aed38ff26d1988224a5e01ada5fd12a8492"
+    },
+    {
+      "authority": "30d37c77042ed6b4a737a28ece2c999e85e8bc7199fd01e619517786e3df91ae",
+      "cases": [
+        "H_bound8_carry",
+        "H_bound9_carry",
+        "H_bound10_carry",
+        "H_bound11_carry"
+      ],
+      "raw": "4ae9d4d8f8d0c832eddd7f6628d69907e99299d92c5a7d409352231ef5a1123f",
+      "stimulus": "4899bb5813e3b0865b4735cbbfe3957bb1194c59f47d91eef7b92e7e23fe6f47",
+      "stream": "163e8b3e07545e14d088ef4255fc76ce36ddc14fd9272f43c39fed4dabb1cbe9"
+    },
+    {
+      "authority": "a86e99c4140429421d49037e90004930ab906a7359ca67e0b589f6efbaa320ec",
+      "cases": [
+        "H_bound12_carry",
+        "H_bound13_carry",
+        "H_bound14_carry",
+        "H_bound15_carry"
+      ],
+      "raw": "1529e33c3c0c4c69d89e6c12e12655caafbf05eab9c34de57129024aac7655f7",
+      "stimulus": "b84caf01953d3365d2b0f9591856bab2551882cac04c93a36a8137ae191b4718",
+      "stream": "e322fe38c715f0fc828b13c111c63cbc69ffad1f65e7be66667ff783dabd667e"
+    },
+    {
+      "authority": "55936030b505cec3a475b23ff1db10281c000a73aede73719eefc30f97391495",
+      "cases": [
+        "H_bound16_carry",
+        "H_bound17_carry",
+        "H_bound18_carry",
+        "H_bound19_carry"
+      ],
+      "raw": "c0aa783c02c3cec502b88924b271376886dba04373e2fbd02d23cc8af0c97ec3",
+      "stimulus": "4bcd4e4a07121a626c59ff708926ccd85aff548c105c409c71630e552f64632c",
+      "stream": "b98a1ff040e05eccd5775e34baf7f679d4e64786fb7d0c280c0fff3924bbb76f"
+    },
+    {
+      "authority": "ea58ec2a414c1bad06e0304f7bf1c36f5fbc3c05c5dd1a1333592e77d4eddfc1",
+      "cases": [
+        "H_bound20_carry",
+        "H_bound21_carry",
+        "H_bound22_carry",
+        "H_bound23_carry"
+      ],
+      "raw": "f89d82a70dd933cb0b6ce44f163ee17e33b1d1dc7be23663889d040fa0c7e605",
+      "stimulus": "ab3353647765031e381acd34247f9bdf24e871e01dc78a07d6c165bddeed1fc2",
+      "stream": "ec7d668c729c8d4b01f8d520f11cc6aad42f0cb7eed37205e36b6786452f2ab2"
+    },
+    {
+      "authority": "1a3a76bc52ea403dcf4c0dbb66c8a48a0767da7cda6db32aa7779b5b15f06fab",
+      "cases": [
+        "H_bound24_carry",
+        "H_bound25_carry",
+        "H_bound26_carry",
+        "H_fine24_carry"
+      ],
+      "raw": "093d4163e6d2c52cd0e5dfe67f0a873bfa0b492ada11cb4364c6e3bfbef538dd",
+      "stimulus": "c62ef88d2ab641909167b3f411da34de1c5a86e8f0f3e8018eff4e4360886bc5",
+      "stream": "76a26425e3d2f926a9e966a328eefaceb3d1419169ebf591659c0e6fa6e1a1f7"
+    },
+    {
+      "authority": "9a68ad5aafee9b2bb04d2743f6e64ccbe7cee885a9866d3ed6d5533bc6ea51da",
+      "cases": [
+        "H_fine30_carry",
+        "H_slower_carry",
+        "H_quicker_carry",
+        "H_other_phase_carry"
+      ],
+      "raw": "5f274557c88766367630711deeba6d60250f56ad58cb52c0f9004b69c79869ac",
+      "stimulus": "5c455597c69ba9e9cd537d222c3023bec9baca4f209250b4a65126d88beccaa9",
+      "stream": "1273203cd67e51ce8d4796b6d2a06fe0d5137b916b691e0784439b75b0556475"
+    },
+    {
+      "authority": "50e2418c27bca33285d82ce6341e01922cc9e9eda2f6cf16271eb9b144dcddb4",
+      "cases": [
+        "H_other_seed_carry"
+      ],
+      "raw": "85255febc472f9b924450512a2b7d40f7f4b2b379048303bd693889a2f0b06b7",
+      "stimulus": "3912286c8c815fa3947539f60a42cbda7c7c36f47752e047faf9cfa170bfc45e",
+      "stream": "deafc803fdb648f9432c88b8cbc1fc13f8a406edfe274eda1b79503ec53db17c"
+    }
+  ],
+  "unit": {
+    "observed": "65536 clipping histories and invalid settings",
+    "options": [
+      "g++",
+      "-O2",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "sources": {
+      "revc/m4/authority.h": "60e631e59ecc3103b68b051a2c08f994dda623a2f9cfd26baee3c3d5213dcce9",
+      "revc/test/authority.cpp": "aab04b9dd785e03ade407b0a8cf5a9b85d88bed4ac1cb6c72df7eb40deae79ca"
+    },
+    "version": "g++ (GCC) 16.2.1 20260810"
+  },
+  "updates": 701732
+}

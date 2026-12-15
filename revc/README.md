@@ -375,3 +375,5 @@ Run `python3 -B -m revc.sample_time` to compare [processor timing, sensing and l
 Run `python3 -B -m revc.arm_witness` for [92 coupled position and intent tests](../docs/rev-c/ARM-WITNESS.md).
 
 Run `python3 -B -m revc.hot_path` for [312 voltage-integral and timing tests](../docs/rev-c/HOT-PATH.md). The current and voltage grid comes from the previously verified local circuit traces.
+
+Run `python3 -B -m revc.speed_limit` to replay [voltage saturation and externally driven motion](../docs/rev-c/SPEED-LIMIT.md). It checks 161 speed, current, timing and supply combinations.

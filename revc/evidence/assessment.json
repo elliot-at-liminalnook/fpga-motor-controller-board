@@ -243,12 +243,13 @@
         "docs/rev-c/ARM-TRIP.md": "67b4b568b3b64285178eeeb48f7eff7fea8986d8b2c0571fd5e0ddde3f998038",
         "docs/rev-c/ARM-WITNESS.md": "fda0e4bcb7f7f2c6ff1cd4c7f11f2e75b8434e17c85292e220967e7dbefe1af7",
         "docs/rev-c/COUNT-DRIVE.md": "45ce9bdc6f94cde2a03efe1f57394c242546936f05a3f2b70339278cc5f42f96",
-        "docs/rev-c/HOT-PATH.md": "da7a998a3f89579d99ff8bee0ba268ce272636522651c2d2de86f53b051027d1",
+        "docs/rev-c/HOT-PATH.md": "da64ef177d0534bdba711cf5ff025a7374eda9e254cf540f7a90d7c4aa7b39c4",
         "docs/rev-c/MOTION.md": "28134fe93a85ed8cd7c2061862cf283557d83e46798cb9f042e1d333cc0f3b00",
         "docs/rev-c/PROCESSOR.md": "786ee82af49a67e43cb9d23676ceac0c82cf301e92dd37bc89498d2ebf4ddd18",
         "docs/rev-c/PULSE-CARRY.md": "c00151e2450df5683bb1e4a26abfe2c4c8411b4bd6cf414be754ed00bf4e4a17",
         "docs/rev-c/RESPONSE.md": "2c1780b00fb6a814a1b00ebb52f61a233d184a0beb6f5d63d3b6f3a44bc7f42b",
         "docs/rev-c/SAMPLE-TIME.md": "5e4d4d62e9a72f62aff3d2e4fb988ce423c55f57ad378d6228a2ae933b444a3a",
+        "docs/rev-c/SPEED-LIMIT.md": "1c73ed048e9dd573f56b4da684af99189a083184ed159e5b7e3cf36cdae6a886",
         "docs/rev-c/TURN-VOLTAGE.md": "22739f891e0f976428fa9416159fd7a94c52105b692484cf5b874e889f5d5d63",
         "revc/evidence/arm-capture.json": "b8853057088144767ea85ed96ba608c6be49f28b6f800619708f34216e51d890",
         "revc/evidence/arm-trial.json": "d08dc0fefdb0be18b5821d8c0c8f16fc81c46dabc40492c3f9979b5d4a6db03e",
@@ -261,6 +262,7 @@
         "revc/evidence/pulse-carry.json": "5b1b428fc3a6c345c0c1c5710d0bcbeeb756b05785ca0ff28362b80ffac0817b",
         "revc/evidence/response.json": "1faea2fd91c7ccc35b8f01ef963461c2b88d4110475a332c8332d1f9bed7b5a4",
         "revc/evidence/sample-time.json": "e977d85d163f49f61a49c7ff06400142b78bd5cb5e090c76ea66027363e90477",
+        "revc/evidence/speed-limit.json": "d1b25b9c74a93c2682c4d5a52431c8472bc8bf8cd316f54477f8032e89504101",
         "revc/evidence/turn-voltage.json": "be6496ed7173101068570a0130324f4792795aefb582906ea7bc164ab045ce30"
       },
       "key": "CTL1",
@@ -280,7 +282,8 @@
         "arm-capture",
         "sample-time",
         "arm-witness",
-        "hot-path"
+        "hot-path",
+        "speed-limit"
       ],
       "reports": [
         "MOTION",
@@ -294,7 +297,8 @@
         "ARM-CAPTURE",
         "SAMPLE-TIME",
         "ARM-WITNESS",
-        "HOT-PATH"
+        "HOT-PATH",
+        "SPEED-LIMIT"
       ],
       "state": "Counterexample"
     },
@@ -1001,5 +1005,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "840e6d7abd20b0a332441de4bd2fcc2f6b0a9e90ef9300db535ad80a00485532"
+  "script": "880d9e8f983b6219019ee7cadb1ea1ec3efe0aa8621a37955018c4fb48985a2a"
 }

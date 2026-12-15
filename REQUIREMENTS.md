@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C speed and force evidence.** Predict voltage demand from gear ratio, direction, load and measured supply. Check pushed joints, stale voltage and energy return after shutdown. Limit planned speed dynamically while preserving independent current, energy and support protection. [Clip counts](docs/rev-c/SPEED-LIMIT.md) remain experimental.
+
 **C switch and sensor timing.** Compare [integrated transistor waveforms](docs/rev-c/HOT-PATH.md) with fixed-delay switching under identical motor commands. Qualify timing against actual hardware delay, pickup, load and temperature before relying on a small current claim.
 
 **C position and intent comparison.** Match the time of the rotor and load samples. Test gear displacement, complete turns, common sign errors and false data age. A duplicate current request earns credit only for a [change after the copy](docs/rev-c/ARM-WITNESS.md).

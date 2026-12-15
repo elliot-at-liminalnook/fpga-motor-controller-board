@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C118 · engineering, December 15 UTC.** Use a voltage-dependent motion envelope. At 26.1 V the shoulder delivered 60 A at 12 rad/s during the short trial. Repeated voltage saturation exposed 39 A braking at 24 rad/s on a zero request. [Early stopping](docs/rev-c/SPEED-LIMIT.md) helped there but left 180 W of passive generation at 30 rad/s.
+
 **D-C117 · engineering, December 15 UTC.** Keep adjustable phase between pulses and measurement. The [hot bridge](docs/rev-c/HOT-PATH.md) needed a shift of 35.71 ns from the timing that worked on the simple plant. All twelve forced low-voltage misses remain.
 
 **D-C116 · engineering, December 15 UTC.** An [executed load-position check](docs/rev-c/ARM-WITNESS.md) catches both near-rest reversals but misses a whole electrical turn and two shared errors. Keep mechanical angle information and independent support. Five fast shoulder trials trip with plausible displacement examples.

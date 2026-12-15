@@ -234,6 +234,8 @@ Retain [the joint sensor failures](../docs/rev-c/ARM-WITNESS.md), including one 
 
 [Use both switching models](../docs/rev-c/HOT-PATH.md) to check timing. Keep the error at low bus voltage and twice reference speed in the results. A single simulated optimum does not establish the physical delay.
 
+Use [speed limits](../docs/rev-c/SPEED-LIMIT.md) with the actual battery, load, gearing and returned energy. Keep the 37.8 to 26.1 V step and pushed-joint cases. A stop still needs a load support plan.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
