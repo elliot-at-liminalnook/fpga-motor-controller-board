@@ -1,0 +1,127 @@
+#pragma once
+#include <algorithm>
+#include <array>
+#include <cmath>
+#include <cstdint>
+#include <cstring>
+#include <stdexcept>
+#include <type_traits>
+
+namespace touch {
+using std::abs;
+using std::max;
+using std::min;
+using std::clamp;
+static constexpr double tau = 6.28318530717958647692;
+static constexpr double rad = tau/360., dt = .00005, fs = 2.e4;
+static constexpr double codes = 1638.4, root3 = 1.7320508075688772935;
+inline void require(bool flag, const char* reason) {
+    if(!flag) throw std::invalid_argument(reason);
+}
+inline double sq(double x) { return x*x; }
+inline bool whole(double x, double lo, double hi) {
+    return x>=lo && x<=hi && x==std::floor(x);
+}
+
+#define FIELD(name, default_value) double name;
+struct World {
+#include "world.def"
+};
+struct Loop {
+#include "loop.def"
+};
+struct Frame {
+#include "input.def"
+};
+struct Trace {
+#include "trace.def"
+};
+#undef FIELD
+
+// A table contains one whole revolution without a duplicate endpoint.
+struct Map {
+    const double* y;
+    int n;
+    // Periodic four-point Lagrange interpolation in the physical model.
+    // Keep ordinary linear interpolation in the implemented controller.
+    double physical(double angle) const {
+        double x = angle/tau;
+        double p = (x-std::floor(x))*n;
+        int j = min(int(p), n-1);
+        double t = p-j;
+        int a = j-1<0 ? n-1 : j-1;
+        int b = j+1<n ? j+1 : 0;
+        int c = b+1<n ? b+1 : 0;
+        return ((2.-t)*(1.-t)*((1.+t)*y[j]*3.-t*y[a]) +
+                t*(1.+t)*((2.-t)*y[b]*3.-(1.-t)*y[c]))/6.;
+    }
+    double operator()(double angle) const {
+        double x = angle/tau;
+        double p = (x-std::floor(x))*n;
+        int j = min(int(p), n-1);
+        return y[j] + (p-j)*(y[(j+1)%n]-y[j]);
+    }
+};
+
+// Separate streams avoid changing the encoder errors when the number
+// of current readings changes. Twelve centered draws have variance one.
+struct Noise {
+    uint32_t seed;
+    explicit Noise(double key, uint32_t id) : seed(uint32_t(key) ^ id) {
+        if(!seed) seed = 0x37bedc19u;
+        for(int i=0;i<8;++i) uniform();
+    }
+    double uniform() {
+        seed ^= seed<<13;
+        seed ^= seed>>17;
+        seed ^= seed<<5;
+        return (double(seed)+.5)/4294967296.-.5;
+    }
+    double unit() {
+        double a = 0.;
+        for(int j=0;j<12;++j) a += uniform();
+        return a;
+    }
+};
+
+struct Vector {
+    double a=0., b=0.;
+    Vector operator+(Vector v) const { return {a+v.a,b+v.b}; }
+    Vector operator-(Vector v) const { return {a-v.a,b-v.b}; }
+    Vector operator*(double x) const { return {a*x,b*x}; }
+    double dot(Vector v) const { return a*v.a+b*v.b; }
+    double norm2() const { return dot(*this); }
+    std::array<double,3> phases() const { return {a, .5*(root3*b-a), -.5*(root3*b+a)}; }
+    static Vector axis(double rotor) { return {-std::sin(rotor), std::cos(rotor)}; }
+    static Vector neutral(double u, double v, double w) {
+        return {(2*u-v-w)/3.,(v-w)/root3};
+    }
+};
+
+inline void check(const World& w, const Loop& c) {
+    require(whole(w.seed,0.,4294967295.) && whole(w.refine,1,48), "seed or refinement");
+    require(w.radius>0. && w.ratio>0. && w.inertia>0. && w.load_mass>=0.
+         && w.viscous>=0. && w.pad>0. && w.dissipation>=0.
+         && w.power>=.25 && w.power<=1., "mechanics");
+    require(w.bus>0. && whole(w.poles,1,100) && w.kt>0. && w.r>0.
+         && w.feed>=0. && w.l>0. && w.dead>=0. && w.corner>0.
+         && abs(w.ripple)<.8, "winding");
+    require(whole(w.bits,4,24) && w.read_us>=0. && w.read_us<=5000.
+         && w.rate>=500. && w.rate<=fs && w.sigma_deg>=0., "encoder");
+    require(w.range_N>0. && w.signal_uV>0. && w.noise_uV>=0.
+         && w.link_us>=0. && w.link_us<138. && w.tip_mass>=0.
+         && w.tip_mass<=w.load_mass && w.lag_us>=0. && w.dither>=0., "acquisition");
+    require(c.factor>0. && c.kt>0. && c.bus>0. && whole(c.poles,1,100)
+         && c.cap>0. && c.span>c.cap && c.span<1000.
+         && c.r>0. && c.l>0. && c.strength>0. && c.strength<=1., "current law");
+    require(whole(c.samples,3,20) && 8400%(4*int(c.samples))==0
+         && whole(c.advance,0,c.samples-1) && whole(c.carrier,1,10)
+         && 4200%int(c.carrier)==0 && whole(c.drive,0,2), "timing");
+    require((c.voltage==0. || (c.drive!=0. && c.voltage>=.5 && c.voltage<=2.))
+         && whole(c.damper,0,4) && c.lead>=0. && c.rate_hz>0. && c.damping>=0. && c.kinematic>0.
+         && c.bandwidth>=1. && c.bandwidth<=2000. && c.mass>0. && c.drag>=0.,
+         "damping settings");
+    require(whole(c.command,0,2) && !(c.command==2. && c.damper==3.) && c.smoothing>=0. && whole(c.delay,0,128)
+         && c.force_hz>0. && c.push>=0. && c.integrate>=0., "feedback");
+}
+} // namespace touch

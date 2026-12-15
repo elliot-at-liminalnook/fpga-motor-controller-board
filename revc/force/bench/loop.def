@@ -1,0 +1,35 @@
+// Calibrated constants, controller choices and limits in SI.
+FIELD(factor, 3.76102857142857)  // expected N/A
+FIELD(bus, 12.)
+FIELD(kt, 0.032909)
+FIELD(poles, 7.)
+FIELD(span, 8.)
+FIELD(cap, 6.)
+FIELD(r, 0.790)
+FIELD(l, 0.000165)
+FIELD(strength, 0.38)
+FIELD(samples, 6.)        // group size per electrical update
+FIELD(advance, 1.)        // number of sample periods reserved to compute
+FIELD(carrier, 3.)        // PWM periods per electrical update
+FIELD(drive, 1.)          // 0 ideal q current, 1 original, 2 pulse carry
+FIELD(command, 0.)        // 0 feedforward, 1 PI, 2 force balance
+FIELD(initial, 0.)        // preload established prior to simulated step, N
+FIELD(cog, 0.)            // fractional gain on the learned map
+FIELD(smoothing, 0.)      // angle low pass time constant in s
+FIELD(delay, 0.)          // extra delay in whole 50 us updates
+FIELD(origin, 0.)         // electrical orientation offset for current measurement
+FIELD(push, 0.)           // proportional force feedback
+FIELD(integrate, 0.)      // integral force feedback per second
+FIELD(force_hz, 200.)     // additional filtering of the received force
+
+// Damping options. Motor angle sensing is independent of pad force.
+FIELD(voltage, 0.)       // >0 selects virtual resistance / nominal resistance
+FIELD(damper, 0.)        // 0 off, 1 filtered position, 2 fused, 3 force slope, 4 fused with bias
+FIELD(damping, 0.)       // N s/m, or seconds in mode 3
+FIELD(kinematic, 114.28571428571429)  // rotor radians per metre
+FIELD(bandwidth, 55.)    // Hz
+FIELD(mass, 0.04161)
+FIELD(drag, 1.)          // N s/m, assumed in fused estimator only
+
+FIELD(lead, 0.)          // lead compensation of pad force in seconds
+FIELD(rate_hz, 400.)     // two poles on pad force rate

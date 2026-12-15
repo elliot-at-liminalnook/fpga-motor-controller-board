@@ -1,0 +1,7 @@
+// One row is held for a 50 us frame.
+FIELD(target, 0.)         // force command in N
+FIELD(surface, 0.)        // initial surface position in m
+FIELD(external, 0.)       // resisting disturbance at the finger, N
+FIELD(supply, 1.)         // multiplier of bus voltage
+FIELD(fault, 0.)          // injected error in the force sensor, N
+FIELD(current, 0.)        // extra command after the local force law in A

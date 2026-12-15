@@ -1,0 +1,116 @@
+#pragma once
+#include "base.hpp"
+#include "control.hpp"
+
+namespace touch {
+// For a constant voltage over h, i(t)=i(0)+delta*(1-exp(-Rt/L)).
+// The last two factors give mean and mean square of that multiplier.
+struct Relax {
+    double end, mid, mean, square;
+    explicit Relax(double z) :
+        end(-std::expm1(-z)), mid(-std::expm1(-.5*z)), mean(1.-end/z),
+        square(1.-end*(1.+.5*end)/z) {
+        require(z>1.e-6 && z<50., "current time resolution");
+        if(z<.002) {
+            mean = z*(.5+z*(-1./6.+z*(1./24.-z/120.)));
+            square = z*z*(1./3.+z*(-.25+z*(7./60.-z/24.)));
+        }
+    }
+};
+
+struct Plant {
+    const World& w;
+    Map shape, potential;
+    const double ratio, mass, h, resistance, drop;
+    const bool ideal;
+    const Relax rc;
+    double x,v;
+    Vector i;
+    double heat=0., dc=0., work=0., loss=0.;
+    double baseline=0., actual=0., q=0., magnetic=0., accel=0., largest=0.;
+
+    Plant(const World& world, const Loop& c, Map cog, Map integral)
+        : w(world), shape(cog), potential(integral), ratio(w.ratio/w.radius),
+          mass(w.load_mass+w.inertia*ratio*ratio),
+          h(dt/(c.samples*w.refine)), resistance(w.r+w.feed),
+          drop(w.dead*c.carrier*fs), ideal(c.drive==0.), rc(h*resistance/w.l),
+          x(w.x0),v(w.v0),i(Vector::axis(electrical(w.theta+ratio*x))*w.i0) {}
+
+    double angle() const {return w.theta+ratio*x;}
+    double electrical(double rotor) const {return w.poles*rotor+w.commutation;}
+    double force(double delta) const {
+        if(delta<=0.) return 0.;
+        double d=delta/w.pad;
+        if(w.power==1.) return d;
+        if(w.power==.4) return d*d*std::sqrt(d);
+        return std::pow(d,1./w.power);
+    }
+    double energy(double surface) const {
+        double delta=x-surface;
+        return .5*mass*sq(v) + w.magnet*potential.physical(angle())
+             + delta*force(delta)*w.power/(1.+w.power)
+             + (ideal ? 0. : .75*w.l*i.norm2());
+    }
+
+    // The phase voltage error here is an averaged dead-time sensitivity
+    // model. Near a current reversal it must be compared with switched legs.
+    Vector error(double bus) const {
+        if(!drop) return {};
+        auto p=i.phases();
+        for(auto& amp:p) amp=bus*drop*clamp(amp/w.corner,-1.,1.);
+        return Vector::neutral(p[0],p[1],p[2]);
+    }
+
+    void advance(Vector raw, double bus, double desired, double surface,
+                 double load, CurrentSense& adc, int part) {
+        double mid = x+.5*h*v;
+        double rotor = w.theta+ratio*mid;
+        double angle = electrical(rotor);
+        double multiplier = 1.+w.ripple*std::cos(6*angle+w.phase);
+        double k = w.kt*ratio*multiplier;
+        Vector axis = Vector::axis(angle);
+        magnetic = w.magnet*shape.physical(rotor)*ratio;
+        Vector err = error(bus);
+        Vector u = raw-err;
+        Vector start = u*(1./resistance)-i;
+        double flux_force = ideal ? k*desired : k*axis.dot(i+start*rc.mean);
+        double bemf = ideal ? 0. : k*k*rc.mean/(1.5*resistance);
+        double elastic = force(mid-surface);
+        double motor = magnetic+flux_force-load;
+        double m = 2.*mass/h;
+        double rate = (m*v+motor-elastic)/(m+w.viscous+bemf+elastic*w.dissipation);
+        actual = elastic*(1.+w.dissipation*rate);
+        if(actual<0.) {
+            rate=(m*v+motor)/(m+w.viscous+bemf);
+            actual=0.;
+        }
+
+        double step=h*rate;
+        if(ideal) {
+            i=axis*desired;
+            q=desired;
+            dc+=k*desired*step;
+            adc.clock(i,i,part);
+        } else {
+            // Back EMF and motor work share the same instantaneous speed
+            // and torque constant, including the selected load ripple.
+            Vector delta=start-axis*(k*rate/(1.5*resistance));
+            Vector average=i+delta*rc.mean;
+            double integral=1.5*h*(i.norm2()+2.*rc.mean*i.dot(delta)+rc.square*delta.norm2());
+            heat+=w.r*integral;
+            loss+=w.feed*integral+1.5*h*err.dot(average);
+            dc+=1.5*h*raw.dot(average);
+            q=average.dot(axis);
+            Vector sample=i+delta*rc.mid;
+            i=i+delta*rc.end;
+            adc.clock(sample,i,part);
+        }
+        for(double phase:i.phases()) largest=max(largest,abs(phase));
+        loss+=(w.viscous*rate+(actual-elastic))*step;
+        work+=load*step;
+        x+=step;
+        accel=2.*(rate-v)/h;
+        v=2.*rate-v;
+    }
+};
+} // namespace touch

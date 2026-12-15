@@ -1,0 +1,131 @@
+#pragma once
+#include "base.hpp"
+#include "../../plant/loadcell.hpp"
+
+namespace touch {
+struct Encoder {
+    Noise noise;
+    const World& w;
+    std::array<double,104> history{};
+    unsigned next = 0;
+    double previous_time = -1.e9;
+    double reading = 0.;
+    explicit Encoder(const World& world)
+        : noise(world.seed,0xf321a87du), w(world) {
+        for(int j=0;j<104;++j) history[103-j] =
+            w.theta+w.ratio/w.radius*(w.x0-dt*(1+j)*w.v0);
+    }
+
+    // Acquisition at the specified rate with a constant propagation delay.
+    // The controller sees only the newest completed conversion.
+    double read(int k, double angle) {
+        history[next%104] = angle;
+        double now = k*dt;
+        double available = std::floor(now*w.rate+1.e-10)/w.rate;
+        if(available>previous_time) {
+            double ago = max(0.,(now-available+w.read_us*1.e-6)/dt);
+            int age = int(ago);
+            require(age+1<104, "encoder history overflow");
+            double x = history[(next+104-age)%104];
+            x += (ago-age)*(history[(next+103-age)%104]-x);
+            double error = rad*(w.angle_bias+w.shape_deg*std::sin(2*x+.45)
+                           +w.third_deg*std::sin(3*x-.31)+w.sigma_deg*noise.unit());
+            double step = tau/std::ldexp(1.,int(w.bits));
+            reading = std::nearbyint((x+error)/step)*step;
+            previous_time = available;
+        }
+        ++next;
+        return reading;
+    }
+};
+
+struct CurrentSense {
+    const World& w;
+    const Loop& c;
+    Noise noise;
+    Vector filtered{};
+    double lag;
+    std::array<std::array<unsigned short,5>,40> codes_buffer{};
+    unsigned next=0;
+    CurrentSense(const World& world, const Loop& loop, Vector start, double h)
+        : w(world), c(loop), noise(w.seed,0x3319ac78u), filtered(start),
+          lag(w.lag_us>0. ? std::exp(-h/(w.lag_us*1.e-6)) : 0.) {
+        for(int j=0;j<40;++j) sample(start);
+    }
+
+    void sample(Vector amps) {
+        auto phases = amps.phases();
+        auto& row = codes_buffer[next++%40];
+        for(int j=0;j<5;++j) {
+            double scaled = phases[j%3]*(j<3 ? w.adc_gain : w.witness_gain)
+                          + (j==0 ? w.offset : 0.);
+            double code = scaled*(codes/c.span)+2048.+w.dither*2.*noise.uniform();
+            row[j] = static_cast<unsigned short>(std::round(clamp(code,0.,4095.)));
+        }
+    }
+
+    // Exact step response at the end of a subinterval to its midpoint value.
+    void clock(Vector average, Vector endpoint, int step) {
+        Vector mid = average;
+        if(w.lag_us>0.) {
+            mid = average + (filtered-average)*std::sqrt(lag);
+            filtered = average+(filtered-average)*lag;
+        }
+        if(2*step+1==int(w.refine)) sample(mid);
+        if(2*step+2==int(w.refine)) sample(w.lag_us>0. ? filtered : endpoint);
+    }
+
+    template<class In>
+    void take(In& out) const {
+        unsigned start = next - unsigned(c.samples+c.advance);
+        for(unsigned j=0;j<unsigned(c.samples);++j) {
+            auto& row = codes_buffer[(start+j)%40];
+            for(int k=0;k<5;++k) out.raw[j][k] = row[k];
+        }
+    }
+};
+
+struct PadSense {
+    const World& w;
+    strain::Filter filter;
+    Noise noise;
+    uint32_t acc = 0;
+    const unsigned denominator;
+    double value=0., pending=0., arrival=1.e10;
+    int samples=0;
+    bool overload=false;
+
+    PadSense(const World& world, const Loop& c)
+        : w(world), noise(w.seed,0x7e27a8c5u),
+          denominator(unsigned(fs*c.samples*w.refine)) {}
+
+    void clock(double end, double h, double force, double disturbance) {
+        // Physical overload is retained separately from front-end clipping.
+        overload |= abs(force)>w.range_N;
+        double x = w.gain*force+w.zero+disturbance;
+        acc+=921600;
+        while(acc>=denominator) {
+            acc-=denominator;
+            double t = end-h*acc/921600.;
+            deliver(t);
+            double out;
+            if(filter.push(x,out)) {
+                double uV = out*w.signal_uV/w.range_N+w.noise_uV*noise.unit();
+                overload |= abs(uV)>34375.;
+                double lsb = 5.e6/(128.*8388608.);
+                pending = std::nearbyint(clamp(uV,-34375.,34375.)/lsb)*lsb
+                         *w.range_N/w.signal_uV;
+                arrival = t+w.link_us*1.e-6;
+            }
+        }
+        deliver(end);
+    }
+    void deliver(double now) {
+        if(arrival<=now+1.e-14) {
+            ++samples;
+            value = pending;
+            arrival = 1.e10;
+        }
+    }
+};
+} // namespace touch

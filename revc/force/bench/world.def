@@ -1,0 +1,49 @@
+// Physical assumptions in SI. Changes here are invisible to the controller.
+// Defaults describe a deliberately simple GL30-like plant on a 35 mm pad.
+FIELD(radius, 0.035)
+FIELD(ratio, 4.)
+FIELD(inertia, 2.42e-6)
+FIELD(load_mass, 0.010)
+FIELD(viscous, 8.)
+FIELD(magnet, 1.)
+FIELD(theta, 0.)           // rotor angle at zero displacement in radians
+FIELD(commutation, 0.)     // electrical zero in radians
+FIELD(x0, 0.)
+FIELD(v0, 0.)
+FIELD(i0, 0.)              // q-axis at time zero for preloaded tests only
+FIELD(pad, 0.00157)        // deflection at 1 N
+FIELD(power, 0.40)         // deflection exponent
+FIELD(dissipation, 0.)     // Hunt-Crossley relative damping, s/m
+
+FIELD(bus, 12.)
+FIELD(poles, 7.)
+FIELD(kt, 0.032909)
+FIELD(r, 0.765)            // resistance per winding
+FIELD(feed, 0.025)         // leads, shunt, driver in series with each phase
+FIELD(l, 0.000165)
+FIELD(dead, 0.)            // effective dead time per cycle in seconds
+FIELD(corner, 0.035)       // smooth change of polarity around zero current
+FIELD(ripple, 0.)          // fractional torque constant ripple
+FIELD(phase, 0.)           // ripple phase in radians
+
+FIELD(bits, 14.)
+FIELD(read_us, 100.)       // measurement propagation
+FIELD(rate, 10000.)
+FIELD(sigma_deg, 0.06)
+FIELD(angle_bias, 0.)      // encoder shift in degrees
+FIELD(shape_deg, 0.25)
+FIELD(third_deg, 0.05)
+FIELD(adc_gain, 1.)
+FIELD(witness_gain, 1.)
+FIELD(dither, 0.5)         // ADC counts ±uniform
+FIELD(offset, 0.)         // analog bias in amperes on channel U
+FIELD(lag_us, 0.)          // optional current transducer group delay
+FIELD(range_N, 49.03325)
+FIELD(signal_uV, 5000.)
+FIELD(noise_uV, 0.37)
+FIELD(gain, 1.)
+FIELD(zero, 0.)            // force equivalent in N
+FIELD(link_us, 20.)        // converter output to force task
+FIELD(tip_mass, 0.)        // portion of load mass beyond the sensing point
+FIELD(seed, 1337.)
+FIELD(refine, 1.)          // integration subintervals per ADC period

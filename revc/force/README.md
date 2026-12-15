@@ -50,3 +50,16 @@ Run `python3 -B -m revc.force.wrist --fetch` once with network access. It retrie
 ## Test magnetic resting points
 
 Run `python3 -B -m revc.force.cogging --fetch` once to retrieve the [original PNG](../../docs/rev-c/force/SOURCES.md#magnetic-detents-and-angle-sensing) and check the digitization with Pillow. The fit and dynamics runs need only the saved [spectrum](evidence/harmonics.csv), NumPy and SciPy. Run `python3 -B -m revc.force.detent` for the calibration and static steps. Run `python3 -B -m revc.force.snap` to check [dynamic jumps](../../docs/rev-c/force/DETENT.md) with a separate continuous-time integration.
+
+## Drive the moving finger
+
+Run `python3 -B -m revc.force.touch` for the [initial contact comparison](../../docs/rev-c/force/TOUCH.md). The [Python interface](finger.py) compiles the local [C++ bench](bench/bench.cpp) and Revision C’s current step with GCC. It uses the existing NumPy and SciPy environment. Native execution gives a fast arithmetic comparison. It does not establish embedded timing. Temporary builds use the local input digests, flags and compiler version in a subdirectory of `revc/out/force/native`.
+
+```python
+from revc.force.finger import run
+from revc.force.touch import start, measure, JOBS, OBS
+trace = run(start(), JOBS["light"], OBS)
+print(measure(trace))
+```
+
+Each row spans 50 μs. Commands and sensor observations are available at the start. Contact force and current are interval averages. The peak column takes the highest force substep. Position, speed and cumulative work are end values. [Physical settings](bench/world.def) and [controller assumptions](bench/loop.def) are separate. See [external inputs](bench/input.def) and [record columns](bench/trace.def). Quantities use SI units unless specified.
