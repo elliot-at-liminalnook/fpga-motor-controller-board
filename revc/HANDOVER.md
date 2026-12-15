@@ -148,6 +148,8 @@ Keep the [balanced feeder and unequal capacitor trials](../docs/rev-c/SHARING.md
 
 Use [matched commercial rates](../docs/rev-c/BUYER-RATES.md) from the [installation map](population.py). The ten-cell example conflicts with the local voltage budget and trims an extended stationary pulse. Controller and mechanical tests remain separate.
 
+Use [complete load and sizing results](../docs/rev-c/INSTALLED-POWER.md) for installed comparisons. The voltage, wire, support and electronics costs change the earlier isolated power numbers. Test the coil release surge and full return sink separately.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

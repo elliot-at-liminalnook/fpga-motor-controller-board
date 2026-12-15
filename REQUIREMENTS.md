@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C installed comparison.** Apply the [same motor tasks and local service loads](docs/rev-c/INSTALLED-POWER.md) across designs. Recheck signed branch current, steady heat and available voltage with the support and control loads. Price wire sized for general peak use separately from an enforceable limit on simultaneous motion.
+
 **C purchase comparison.** Evaluate a fixed switching rate against both the moving electrical requirement and the starting hold. Test a warm stationary pulse separately. Preserve [the three scores](docs/rev-c/BUYER-RATES.md) even if only one fails.
 
 **C verification proposal.** Preserve individual capacitor and cable currents, including [frequency dependence and unequal paths](docs/rev-c/SHARING.md). Shared timing cannot reduce per-drive fault obligations. Verify local bypass impedance and transistor stress together before changing the protection or cooling budget.

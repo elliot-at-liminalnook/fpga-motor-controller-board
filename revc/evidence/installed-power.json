@@ -1,0 +1,171 @@
+{
+  "duty": {
+    "active idle": {
+      "idle": 1.0
+    },
+    "continuous": {
+      "run": 1.0
+    },
+    "holding": {
+      "hold": 1.0
+    },
+    "move": {
+      "brake": 0.2,
+      "exchange": 0.05,
+      "hold": 0.1,
+      "idle": 0.05,
+      "run": 0.6
+    },
+    "stand": {
+      "brake": 0.05,
+      "hold": 0.55,
+      "idle": 0.2,
+      "run": 0.2
+    }
+  },
+  "files": {
+    "../revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "actuator.py": "b428d7281d4a55c1db988116e95469adeb7092ed41fb1e7a9453fc5a93058b72",
+    "commercial.py": "c171c4da7bee8d2c6daca493ddc684c689c71ce4e94644c9f726be6af4312eea",
+    "drive_heat.py": "2cfea406678a3808dcaa6111541616e4b1f9f551799ce48f922797f70eadb5f4",
+    "evidence/buyer-rates.json": "d84cc377b4db646c568a2c646321ac7ca0d8d4333c135d465f800c8e6c45c7a7",
+    "evidence/pack-edges.json": "76510bea23c8e96a31671c57d85e3b697c606a6e4a4d7001cbd2a9b9a9f58b66",
+    "evidence/reservoir.csv": "a42d9f6efe59ec3d694f836e9192a7a3189f9efe432df0448e2af105fa16898d",
+    "feed.py": "ae263653d5bfa4a12524be52d89fc32ffe6edebb1f80b8198cd3f9ad92c05c81",
+    "harness.py": "dcd07ab4d02a8bceebea7480a04859a0bacedb66fab782799d347dea9d5e2ff8",
+    "installed_power.py": "38b70b0cec5b86ea5379d04f7c628753c68d1bd068115b5587d8522bddc036b1",
+    "population.py": "1a764ca98ad16d466f387e410831b468942c3a4c0a10df907541a86b6f39d432",
+    "reference/brakes.csv": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef",
+    "reference/capacitors.csv": "89381772ab659c8a325b94395a133178fa5fdc0be37a5ec0eee064e342494999",
+    "reference/conductors.csv": "de4433a71723ddd84c4bdecbccd7e9686f83a4a5cb73a982a6478d29c24e3d68",
+    "reference/mjbots/points.json": "441f8251267c8be1432854266c7ad354c422419f448ab559af171f6672edf15a",
+    "reference/stage-switches.csv": "08642cd88f6bdb3f28cb8a340a0805db735131f5a1f4f6041dfcabc09217713d",
+    "reservoir.py": "b260c92b6fe2532ff79a5d55bdab0c458d0d4f4b4f57e09bcf72658d9c5460ff",
+    "stage.py": "c33a79664e100bf1a9e82dc70ba074e38a84f720ce103fa9b5cc2a7a8196a20a"
+  },
+  "numpy": "2.5.5",
+  "power": {
+    "active cooling": {
+      "central_W": 6.0,
+      "coil_efficiency": 0.9,
+      "external": false,
+      "extra_cooling_W": 1.25,
+      "gateway_W": 2.4,
+      "isolator_mohm": 2.0,
+      "line_extra_W": 1.0,
+      "pack_mohm": 0.15,
+      "port_W": 0.45,
+      "processor_W": 1.25,
+      "programmable_W": 2.5,
+      "purchased_interface_W": 0.0,
+      "safety_and_sensors_W": 1.5,
+      "switch_core_W": 3.0
+    },
+    "base": {
+      "central_W": 6.0,
+      "coil_efficiency": 0.9,
+      "external": false,
+      "extra_cooling_W": 0.0,
+      "gateway_W": 2.4,
+      "isolator_mohm": 2.0,
+      "line_extra_W": 1.0,
+      "pack_mohm": 0.15,
+      "port_W": 0.45,
+      "processor_W": 1.25,
+      "programmable_W": 2.5,
+      "purchased_interface_W": 0.0,
+      "safety_and_sensors_W": 1.5,
+      "switch_core_W": 3.0
+    },
+    "extra adapter": {
+      "central_W": 6.0,
+      "coil_efficiency": 0.9,
+      "external": true,
+      "extra_cooling_W": 0.0,
+      "gateway_W": 2.4,
+      "isolator_mohm": 2.0,
+      "line_extra_W": 1.0,
+      "pack_mohm": 0.15,
+      "port_W": 0.45,
+      "processor_W": 1.25,
+      "programmable_W": 2.5,
+      "purchased_interface_W": 1.0,
+      "safety_and_sensors_W": 1.5,
+      "switch_core_W": 3.0
+    },
+    "high auxiliary": {
+      "central_W": 6.0,
+      "coil_efficiency": 0.9,
+      "external": false,
+      "extra_cooling_W": 0.0,
+      "gateway_W": 2.4,
+      "isolator_mohm": 2.0,
+      "line_extra_W": 1.0,
+      "pack_mohm": 0.15,
+      "port_W": 0.45,
+      "processor_W": 3.0,
+      "programmable_W": 5.0,
+      "purchased_interface_W": 0.0,
+      "safety_and_sensors_W": 1.5,
+      "switch_core_W": 3.0
+    },
+    "ideal distribution parts": {
+      "central_W": 6.0,
+      "coil_efficiency": 0.9,
+      "external": false,
+      "extra_cooling_W": 0.0,
+      "gateway_W": 2.4,
+      "isolator_mohm": 0.0,
+      "line_extra_W": 1.0,
+      "pack_mohm": 0.0,
+      "port_W": 0.45,
+      "processor_W": 1.25,
+      "programmable_W": 2.5,
+      "purchased_interface_W": 0.0,
+      "safety_and_sensors_W": 1.5,
+      "switch_core_W": 3.0
+    },
+    "less efficient coils": {
+      "central_W": 6.0,
+      "coil_efficiency": 0.75,
+      "external": false,
+      "extra_cooling_W": 0.0,
+      "gateway_W": 2.4,
+      "isolator_mohm": 2.0,
+      "line_extra_W": 1.0,
+      "pack_mohm": 0.15,
+      "port_W": 0.45,
+      "processor_W": 1.25,
+      "programmable_W": 2.5,
+      "purchased_interface_W": 0.0,
+      "safety_and_sensors_W": 1.5,
+      "switch_core_W": 3.0
+    },
+    "lossy switches": {
+      "central_W": 6.0,
+      "coil_efficiency": 0.9,
+      "external": false,
+      "extra_cooling_W": 0.0,
+      "gateway_W": 2.4,
+      "isolator_mohm": 5.0,
+      "line_extra_W": 1.0,
+      "pack_mohm": 0.35,
+      "port_W": 0.45,
+      "processor_W": 1.25,
+      "programmable_W": 2.5,
+      "purchased_interface_W": 0.0,
+      "safety_and_sensors_W": 1.5,
+      "switch_core_W": 3.0
+    }
+  },
+  "tables": {
+    "allowance": "aa7c0a143aaeca0f9c0feb19d9df7e08239cf26759bd77dd1200e89eaa79544d",
+    "duty": "0f222d3ab683d88b3288da0fee86ac3ef890b4993ebe08492f205c7cd62aa94b",
+    "events": "a445da1541eff6b307e3f50ddbd73af7c4373cfbb151c6e7f5424bbd3255abcb",
+    "interpolation": "aacd8dc669fa13a6129dee58cd31c9dd30ebf02c385e4901c2233946adb33c6c",
+    "loads": "8c1577155590d048cdc49f3d632fae78d6f1669d9aafa1a55f612ac284e406cb",
+    "sizing": "4bd020009236665d12b6b2deab587c455e46535337e706585df81269516b41a1",
+    "unsupported": "236c546949404b28216bf7c51f2421442b06a2fc3d8fce9251bb2cbf3ee35a47",
+    "variations": "a67763edd06350016b6d8097a796f19495ed92eb757112cf32f102b2a6152a2e"
+  }
+}

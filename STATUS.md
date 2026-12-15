@@ -150,6 +150,8 @@ The [individual current check](docs/rev-c/SHARING.md) found 61 of 252 modeled im
 
 The [commercial rate comparison](docs/rev-c/BUYER-RATES.md) finds a narrow operating window for the x1 on ten cells. The eight-cell full-pack example delays thermal trimming from 21 to 155 ms on the original gear. At 12 to 1 the corresponding lower-current job fits the 200 ms screen.
 
+The [installed robot model](docs/rev-c/INSTALLED-POWER.md) includes protection losses, wiring, control and open brake coils. At 23.2 V the 24-axis regional example needs 126 A while moving. A 142.5 A dispatch allowance leaves 38 A per urgent 8 to 1 joint in the rounded contract. Seven larger cable cases are unresolved.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
