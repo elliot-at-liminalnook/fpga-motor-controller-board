@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**SAF3 and CTL2 evidence.** Compare available travel to the energy and stopping response throughout a loaded move. Count shaft breaks separately from supply cuts and keep a test for the established support at rest. The [clearance study](docs/rev-c/COAST-ROOM.md) treats 15° and added work as trial conditions.
+
 **ELE1 motion comparison.** Report the limits from current sensing, applied voltage, power transfer and speed control separately. A candidate for optional double speed must also cover the earlier working load at its stated thermal condition. The [commercial speed screen](docs/rev-c/BUYER-MOTION.md) does not establish a rating.
 
 **SAF2 and ELE1 evidence.** Trace the exact switching permission and current feedback contacts on any purchased drive. Preserve the processor-free stop test, including local stored energy. Use the configured amplifier timing when estimating speed and conversion range. The [moteus comparison](docs/rev-c/BUYER-INTERFACE.md) covers two published boards and three software families.

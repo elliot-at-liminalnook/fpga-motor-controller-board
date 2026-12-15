@@ -741,10 +741,12 @@
         "V4"
       ],
       "identities": {
+        "docs/rev-c/COAST-ROOM.md": "659ab497d2f579d7fd3c57653fc615c724275361244279b26567273fe5594c4e",
         "docs/rev-c/CONTAINMENT.md": "c89eecbad875f09be495a66c4a8dc84a840bb2dff0eedde5a9eda62259ed6693",
         "docs/rev-c/LOAD-PATH.md": "e95a3fe0d2c8ba87174da0802ebc021620dcc82a0dd3f35fe2366e5eaafcd6cf",
         "docs/rev-c/SUPPORT.md": "a09133dcc0e8c3654d663a8a9fd81101c47bb6b0b0bf19c8fac7202ec04cefce",
         "docs/rev-c/TRANSFER.md": "a3a677bc82a33d34a2a516ff6a7ad70f35ed820c56d39ac17c1781e0d064c776",
+        "revc/evidence/coast-room.json": "a78f136e0f7e13d28265cba0e4a43a71f6b2ff9b19a102ffc7718f1892064370",
         "revc/evidence/containment.json": "f765c8e09039624cd68a9c327a2a18bf2dde644cc5426df106ac361dcdada308",
         "revc/evidence/load-path.json": "355efbb7d73f472d8056dcbfe85f322c29ee8ab92a566b3182f3345a6d2daebe",
         "revc/evidence/support.json": "57e63ced18748654bdc1decb4fc0de71b5198da7633ecda7a3f6abd3458d9d05",
@@ -759,13 +761,15 @@
         "transfer",
         "support",
         "containment",
-        "load-path"
+        "load-path",
+        "coast-room"
       ],
       "reports": [
         "TRANSFER",
         "SUPPORT",
         "CONTAINMENT",
-        "LOAD-PATH"
+        "LOAD-PATH",
+        "COAST-ROOM"
       ],
       "state": "Counterexample"
     },
@@ -909,5 +913,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "1947a13b30cb31f4a96c0ba384167390ba66c958985b5c111b7dab874e4abbf6"
+  "script": "0ea2c20d286ba29e5ce11595d2df25250c48543cafcd47d33d7c98c556017955"
 }

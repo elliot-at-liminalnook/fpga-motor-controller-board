@@ -192,6 +192,8 @@ The [commercial audit](../docs/rev-c/BUYER-INTERFACE.md) requires a demonstrated
 
 Use the [corrected motion table](../docs/rev-c/BUYER-MOTION.md) for commercial headroom. Its 17.55 rad/s result at 40 A across nine cells and a 12 to 1 gear is conditional. The voltage-only screen preserves the earlier normal-load choices.
 
+The [power-loss calculation](../docs/rev-c/COAST-ROOM.md) includes motor and joint energy. Verify the time until real resisting torque, free travel under load, maximum residual work, friction and independent mounting before using it to schedule motion.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

@@ -1,0 +1,121 @@
+catch,mode,available_deg,load_Nm,resisting_Nm,delay_ms,rise_ms,allowance_deg,energy_limit_J,reserve_J,inertia_kgm2,speed_rad_s,check
+90x10_mean,separated,1.0,17.28,37.8,18.75,12.5,0.33,,0.0,0.1835992,,outside even at rest
+90x10_mean,intact,1.0,17.28,37.8,18.75,12.5,0.33,,0.0,0.2285992,,outside even at rest
+90x10_mean,intact_with_reserve,1.0,17.28,37.8,18.75,12.5,0.33,,0.1,0.2285992,,outside even at rest
+90x10_mean,separated,5.0,17.28,37.8,18.75,12.5,0.33,0.016068719,0.0,0.1835992,0.41837934,proxy within first band
+90x10_mean,intact,5.0,17.28,37.8,18.75,12.5,0.33,0.016068719,0.0,0.2285992,0.37494561,proxy within first band
+90x10_mean,intact_with_reserve,5.0,17.28,37.8,18.75,12.5,0.33,0.016068719,0.1,0.2285992,,outside even at rest
+90x10_mean,separated,10.0,17.28,37.8,18.75,12.5,0.33,0.34795783,0.0,0.1835992,1.9468967,proxy within first band
+90x10_mean,intact,10.0,17.28,37.8,18.75,12.5,0.33,0.34795783,0.0,0.2285992,1.7447811,proxy within first band
+90x10_mean,intact_with_reserve,10.0,17.28,37.8,18.75,12.5,0.33,0.34795783,0.1,0.2285992,1.4728773,proxy within first band
+90x10_mean,separated,15.0,17.28,37.8,18.75,12.5,0.33,0.94104715,0.0,0.1835992,3.2017344,proxy within first band
+90x10_mean,intact,15.0,17.28,37.8,18.75,12.5,0.33,0.94104715,0.0,0.2285992,2.8693487,proxy within first band
+90x10_mean,intact_with_reserve,15.0,17.28,37.8,18.75,12.5,0.33,0.94104715,0.1,0.2285992,2.7126129,proxy within first band
+90x10_mean,separated,30.0,17.28,37.8,18.75,12.5,0.33,3.4868664,0.0,0.1835992,6.1630722,proxy within first band
+90x10_mean,intact,30.0,17.28,37.8,18.75,12.5,0.33,3.4868664,0.0,0.2285992,5.5232576,proxy within first band
+90x10_mean,intact_with_reserve,30.0,17.28,37.8,18.75,12.5,0.33,3.4868664,0.1,0.2285992,5.4434805,proxy within first band
+90x10_mean,separated,60.0,17.28,37.8,18.75,12.5,0.33,10.101538,0.0,0.1835992,10.489948,proxy within first band
+90x10_mean,intact,60.0,17.28,37.8,18.75,12.5,0.33,10.101538,0.0,0.2285992,9.4009424,proxy within first band
+90x10_mean,intact_with_reserve,60.0,17.28,37.8,18.75,12.5,0.33,10.101538,0.1,0.2285992,9.3542944,proxy within first band
+90x10_mean,separated,90.0,17.28,37.8,18.75,12.5,0.33,17.630839,0.0,0.1835992,13.858496,proxy within first band
+90x10_mean,intact,90.0,17.28,37.8,18.75,12.5,0.33,17.630839,0.0,0.2285992,12.419787,proxy within first band
+90x10_mean,intact_with_reserve,90.0,17.28,37.8,18.75,12.5,0.33,17.630839,0.1,0.2285992,12.384515,proxy within first band
+90x10_mean,separated,120.0,17.28,37.8,18.75,12.5,0.33,25.648638,0.0,0.1835992,16.715207,speed unresolved
+90x10_mean,intact,120.0,17.28,37.8,18.75,12.5,0.33,25.648638,0.0,0.2285992,14.97993,speed unresolved
+90x10_mean,intact_with_reserve,120.0,17.28,37.8,18.75,12.5,0.33,25.648638,0.1,0.2285992,14.9507,speed unresolved
+90x10_late,separated,1.0,17.28,37.8,25.5,15.0,0.33,,0.0,0.1835992,,outside even at rest
+90x10_late,intact,1.0,17.28,37.8,25.5,15.0,0.33,,0.0,0.2285992,,outside even at rest
+90x10_late,intact_with_reserve,1.0,17.28,37.8,25.5,15.0,0.33,,0.1,0.2285992,,outside even at rest
+90x10_late,separated,5.0,17.28,37.8,25.5,15.0,0.33,,0.0,0.1835992,,outside even at rest
+90x10_late,intact,5.0,17.28,37.8,25.5,15.0,0.33,,0.0,0.2285992,,outside even at rest
+90x10_late,intact_with_reserve,5.0,17.28,37.8,25.5,15.0,0.33,,0.1,0.2285992,,outside even at rest
+90x10_late,separated,10.0,17.28,37.8,25.5,15.0,0.33,0.092078674,0.0,0.1835992,1.0015189,proxy within first band
+90x10_late,intact,10.0,17.28,37.8,25.5,15.0,0.33,0.092078674,0.0,0.2285992,0.89754694,proxy within first band
+90x10_late,intact_with_reserve,10.0,17.28,37.8,25.5,15.0,0.33,0.092078674,0.1,0.2285992,,outside even at rest
+90x10_late,separated,15.0,17.28,37.8,25.5,15.0,0.33,0.4271087,0.0,0.1835992,2.1569934,proxy within first band
+90x10_late,intact,15.0,17.28,37.8,25.5,15.0,0.33,0.4271087,0.0,0.2285992,1.9330668,proxy within first band
+90x10_late,intact_with_reserve,15.0,17.28,37.8,25.5,15.0,0.33,0.4271087,0.1,0.2285992,1.6917013,proxy within first band
+90x10_late,separated,30.0,17.28,37.8,25.5,15.0,0.33,2.2624294,0.0,0.1835992,4.9644041,proxy within first band
+90x10_late,intact,30.0,17.28,37.8,25.5,15.0,0.33,2.2624294,0.0,0.2285992,4.4490283,proxy within first band
+90x10_late,intact_with_reserve,30.0,17.28,37.8,25.5,15.0,0.33,2.2624294,0.1,0.2285992,4.349593,proxy within first band
+90x10_late,separated,60.0,17.28,37.8,25.5,15.0,0.33,7.7130928,0.0,0.1835992,9.1662961,proxy within first band
+90x10_late,intact,60.0,17.28,37.8,25.5,15.0,0.33,7.7130928,0.0,0.2285992,8.2147041,proxy within first band
+90x10_late,intact_with_reserve,60.0,17.28,37.8,25.5,15.0,0.33,7.7130928,0.1,0.2285992,8.1612787,proxy within first band
+90x10_late,separated,90.0,17.28,37.8,25.5,15.0,0.33,14.288069,0.0,0.1835992,12.475742,proxy within first band
+90x10_late,intact,90.0,17.28,37.8,25.5,15.0,0.33,14.288069,0.0,0.2285992,11.180582,proxy within first band
+90x10_late,intact_with_reserve,90.0,17.28,37.8,25.5,15.0,0.33,14.288069,0.1,0.2285992,11.141388,proxy within first band
+90x10_late,separated,120.0,17.28,37.8,25.5,15.0,0.33,21.478958,0.0,0.1835992,15.296293,proxy within first band
+90x10_late,intact,120.0,17.28,37.8,25.5,15.0,0.33,21.478958,0.0,0.2285992,13.70832,proxy within first band
+90x10_late,intact_with_reserve,120.0,17.28,37.8,25.5,15.0,0.33,21.478958,0.1,0.2285992,13.676372,proxy within first band
+80x12_late,separated,1.0,17.28,30.24,20.25,7.5,0.33,,0.0,0.1836877,,outside even at rest
+80x12_late,intact,1.0,17.28,30.24,20.25,7.5,0.33,,0.0,0.2286877,,outside even at rest
+80x12_late,intact_with_reserve,1.0,17.28,30.24,20.25,7.5,0.33,,0.1,0.2286877,,outside even at rest
+80x12_late,separated,5.0,17.28,30.24,20.25,7.5,0.33,0.0021352663,0.0,0.1836877,0.15247582,proxy within first band
+80x12_late,intact,5.0,17.28,30.24,20.25,7.5,0.33,0.0021352663,0.0,0.2286877,0.13665314,proxy within first band
+80x12_late,intact_with_reserve,5.0,17.28,30.24,20.25,7.5,0.33,0.0021352663,0.1,0.2286877,,outside even at rest
+80x12_late,separated,10.0,17.28,30.24,20.25,7.5,0.33,0.19010397,0.0,0.1836877,1.4387011,proxy within first band
+80x12_late,intact,10.0,17.28,30.24,20.25,7.5,0.33,0.19010397,0.0,0.2286877,1.2894045,proxy within first band
+80x12_late,intact_with_reserve,10.0,17.28,30.24,20.25,7.5,0.33,0.19010397,0.1,0.2286877,0.88769867,proxy within first band
+80x12_late,separated,15.0,17.28,30.24,20.25,7.5,0.33,0.56210608,0.0,0.1836877,2.4739112,proxy within first band
+80x12_late,intact,15.0,17.28,30.24,20.25,7.5,0.33,0.56210608,0.0,0.2286877,2.2171891,proxy within first band
+80x12_late,intact_with_reserve,15.0,17.28,30.24,20.25,7.5,0.33,0.56210608,0.1,0.2286877,2.0103165,proxy within first band
+80x12_late,separated,30.0,17.28,30.24,20.25,7.5,0.33,2.1892856,0.0,0.1836877,4.8823193,proxy within first band
+80x12_late,intact,30.0,17.28,30.24,20.25,7.5,0.33,2.1892856,0.0,0.2286877,4.3756725,proxy within first band
+80x12_late,intact_with_reserve,30.0,17.28,30.24,20.25,7.5,0.33,2.1892856,0.1,0.2286877,4.2745707,proxy within first band
+80x12_late,separated,60.0,17.28,30.24,20.25,7.5,0.33,6.423337,0.0,0.1836877,8.3628695,proxy within first band
+80x12_late,intact,60.0,17.28,30.24,20.25,7.5,0.33,6.423337,0.0,0.2286877,7.49504,proxy within first band
+80x12_late,intact_with_reserve,60.0,17.28,30.24,20.25,7.5,0.33,6.423337,0.1,0.2286877,7.4364689,proxy within first band
+80x12_late,separated,90.0,17.28,30.24,20.25,7.5,0.33,11.23253,0.0,0.1836877,11.058947,proxy within first band
+80x12_late,intact,90.0,17.28,30.24,20.25,7.5,0.33,11.23253,0.0,0.2286877,9.9113405,proxy within first band
+80x12_late,intact_with_reserve,90.0,17.28,30.24,20.25,7.5,0.33,11.23253,0.1,0.2286877,9.8671229,proxy within first band
+80x12_late,separated,120.0,17.28,30.24,20.25,7.5,0.33,16.345569,0.0,0.1836877,13.340589,speed unresolved
+80x12_late,intact,120.0,17.28,30.24,20.25,7.5,0.33,16.345569,0.0,0.2286877,11.956212,speed unresolved
+80x12_late,intact_with_reserve,120.0,17.28,30.24,20.25,7.5,0.33,16.345569,0.1,0.2286877,11.919583,speed unresolved
+100x10_late,separated,1.0,17.28,56.7,25.5,15.0,0.33,,0.0,0.1857081,,outside even at rest
+100x10_late,intact,1.0,17.28,56.7,25.5,15.0,0.33,,0.0,0.2307081,,outside even at rest
+100x10_late,intact_with_reserve,1.0,17.28,56.7,25.5,15.0,0.33,,0.1,0.2307081,,outside even at rest
+100x10_late,separated,5.0,17.28,56.7,25.5,15.0,0.33,0.00024877752,0.0,0.1857081,0.051761296,proxy within first band
+100x10_late,intact,5.0,17.28,56.7,25.5,15.0,0.33,0.00024877752,0.0,0.2307081,0.046439672,proxy within first band
+100x10_late,intact_with_reserve,5.0,17.28,56.7,25.5,15.0,0.33,0.00024877752,0.1,0.2307081,,outside even at rest
+100x10_late,separated,10.0,17.28,56.7,25.5,15.0,0.33,0.27398688,0.0,0.1857081,1.7177678,proxy within first band
+100x10_late,intact,10.0,17.28,56.7,25.5,15.0,0.33,0.27398688,0.0,0.2307081,1.5411626,proxy within first band
+100x10_late,intact_with_reserve,10.0,17.28,56.7,25.5,15.0,0.33,0.27398688,0.1,0.2307081,1.2281229,proxy within first band
+100x10_late,separated,15.0,17.28,56.7,25.5,15.0,0.33,0.93803589,0.0,0.1857081,3.1784055,proxy within first band
+100x10_late,intact,15.0,17.28,56.7,25.5,15.0,0.33,0.93803589,0.0,0.2307081,2.8516308,proxy within first band
+100x10_late,intact_with_reserve,15.0,17.28,56.7,25.5,15.0,0.33,0.93803589,0.1,0.2307081,2.6953483,proxy within first band
+100x10_late,separated,30.0,17.28,56.7,25.5,15.0,0.33,4.3261931,0.0,0.1857081,6.8257837,proxy within first band
+100x10_late,intact,30.0,17.28,56.7,25.5,15.0,0.33,4.3261931,0.0,0.2307081,6.1240189,proxy within first band
+100x10_late,intact_with_reserve,30.0,17.28,56.7,25.5,15.0,0.33,4.3261931,0.1,0.2307081,6.0528267,proxy within first band
+100x10_late,separated,60.0,17.28,56.7,25.5,15.0,0.33,14.329425,0.0,0.1857081,12.422642,proxy within first band
+100x10_late,intact,60.0,17.28,56.7,25.5,15.0,0.33,14.329425,0.0,0.2307081,11.145459,proxy within first band
+100x10_late,intact_with_reserve,60.0,17.28,56.7,25.5,15.0,0.33,14.329425,0.1,0.2307081,11.106501,proxy within first band
+100x10_late,separated,90.0,17.28,56.7,25.5,15.0,0.33,26.482843,0.0,0.1857081,16.888142,speed unresolved
+100x10_late,intact,90.0,17.28,56.7,25.5,15.0,0.33,26.482843,0.0,0.2307081,15.151858,speed unresolved
+100x10_late,intact_with_reserve,90.0,17.28,56.7,25.5,15.0,0.33,26.482843,0.1,0.2307081,15.123224,speed unresolved
+100x10_late,separated,120.0,17.28,56.7,25.5,15.0,0.33,39.848269,0.0,0.1857081,20.715924,speed unresolved
+100x10_late,intact,120.0,17.28,56.7,25.5,15.0,0.33,39.848269,0.0,0.2307081,18.586102,speed unresolved
+100x10_late,intact_with_reserve,120.0,17.28,56.7,25.5,15.0,0.33,39.848269,0.1,0.2307081,18.562766,speed unresolved
+hypothetical,separated,1.0,17.28,55.0,2.0,4.0,0.15,0.16800597,0.0,0.18,1.3662844,no device
+hypothetical,intact,1.0,17.28,55.0,2.0,4.0,0.15,0.16800597,0.0,0.225,1.2220419,no device
+hypothetical,intact_with_reserve,1.0,17.28,55.0,2.0,4.0,0.15,0.16800597,0.1,0.225,0.77749437,no device
+hypothetical,separated,5.0,17.28,55.0,2.0,4.0,0.15,2.0515666,0.0,0.18,4.7744303,no device
+hypothetical,intact,5.0,17.28,55.0,2.0,4.0,0.15,2.0515666,0.0,0.225,4.2703803,no device
+hypothetical,intact_with_reserve,5.0,17.28,55.0,2.0,4.0,0.15,2.0515666,0.1,0.225,4.1650041,no device
+hypothetical,separated,10.0,17.28,55.0,2.0,4.0,0.15,4.7888471,0.0,0.18,7.2944782,no device
+hypothetical,intact,10.0,17.28,55.0,2.0,4.0,0.15,4.7888471,0.0,0.225,6.5243796,no device
+hypothetical,intact_with_reserve,10.0,17.28,55.0,2.0,4.0,0.15,4.7888471,0.1,0.225,6.4558997,no device
+hypothetical,separated,15.0,17.28,55.0,2.0,4.0,0.15,7.6562015,0.0,0.18,9.2232806,no device
+hypothetical,intact,15.0,17.28,55.0,2.0,4.0,0.15,7.6562015,0.0,0.225,8.249553,no device
+hypothetical,intact_with_reserve,15.0,17.28,55.0,2.0,4.0,0.15,7.6562015,0.1,0.225,8.1955009,no device
+hypothetical,separated,30.0,17.28,55.0,2.0,4.0,0.15,16.574835,0.0,0.18,13.570734,no device
+hypothetical,intact,30.0,17.28,55.0,2.0,4.0,0.15,16.574835,0.0,0.225,12.138034,no device
+hypothetical,intact_with_reserve,30.0,17.28,55.0,2.0,4.0,0.15,16.574835,0.1,0.225,12.101362,no device
+hypothetical,separated,60.0,17.28,55.0,2.0,4.0,0.15,34.973713,0.0,0.18,19.712859,no device
+hypothetical,intact,60.0,17.28,55.0,2.0,4.0,0.15,34.973713,0.0,0.225,17.631717,no device
+hypothetical,intact_with_reserve,60.0,17.28,55.0,2.0,4.0,0.15,34.973713,0.1,0.225,17.606492,no device
+hypothetical,separated,90.0,17.28,55.0,2.0,4.0,0.15,53.687429,0.0,0.18,24.423902,no device
+hypothetical,intact,90.0,17.28,55.0,2.0,4.0,0.15,53.687429,0.0,0.225,21.845402,no device
+hypothetical,intact_with_reserve,90.0,17.28,55.0,2.0,4.0,0.15,53.687429,0.1,0.225,21.825048,no device
+hypothetical,separated,120.0,17.28,55.0,2.0,4.0,0.15,72.563971,0.0,0.18,28.39483,no device
+hypothetical,intact,120.0,17.28,55.0,2.0,4.0,0.15,72.563971,0.0,0.225,25.397108,no device
+hypothetical,intact_with_reserve,120.0,17.28,55.0,2.0,4.0,0.15,72.563971,0.1,0.225,25.379602,no device

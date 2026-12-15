@@ -1,0 +1,32 @@
+{
+  "inputs": {
+    "../revb/profiles.json": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+    "coast_room.py": "4dde062492f4c0884a9db3bacdb59b18d6e1cb7aaea628e917b13402dc9ec807",
+    "evidence/hold-position.json": "6c8b5826eb992147aeda5a7f83a202ba5f6e9f4d895c1d1d4a2ecf16ccd6726a",
+    "gearbox.py": "d000db94c592ac1727112363a0a8be400c73dfc00f5c8ea1efdefebfa559a2ec",
+    "hold_position.py": "a76cabe81bd197ab25bee0179c95e35c38059aba68d6e594bfd1baf1848c967f",
+    "joint.py": "5af94d3a5144edb28abbe8143616091bc2c069a3e2d6065b3218dfd1b2cc4ab4",
+    "plant/articulation.hpp": "54aec34a93b6def04990b241938a5aa10f8d259989c8bc8cccc771bf7a005211",
+    "plant/link.hpp": "45fe9b72a89d455b6a2d92b038d142216608de23f2a9fb7c11d6d6f218569109",
+    "reference/brakes.csv": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef",
+    "support.py": "58e56ad59389ef866faf630dddbfb49a1de1512f7c0ff5f3d391a76355e516a1",
+    "tools/movement.hpp": "4f35e8ca50d9a990215c5eab878764e45c0c29509a7abadda4836ab59b0176f9"
+  },
+  "instrument": "Analytical replay of recorded 50 us states, no brake in the moving loop",
+  "samples": 54532,
+  "source": "2659aa7161921795633809f8bcea0b64e9058699fb420001f98ba9c06af3c078",
+  "studies": {
+    "cuts": {
+      "rows": 180,
+      "sha256": "631b8aaa95b805a0503d890db2fdd4e7e3a91b1c33ab41bab3f2d33a32a32f55"
+    },
+    "inverse": {
+      "rows": 120,
+      "sha256": "bae1d59efbba00d71ea15f6a4f4f680a79fb799751b56298e8af7d01b49fad61"
+    },
+    "rigid": {
+      "rows": 60,
+      "sha256": "118ad67ce2b45ee5eca475cc288b81fa773d70be82c96d055066a58649f93062"
+    }
+  }
+}

@@ -329,3 +329,7 @@ Run `python3 -B -m revc.buyer_interface --local` with [the published originals](
 ## Bound speed from the available voltage and permitted power
 
 Run `python3 -B -m revc.buyer_motion` and `python3 -B -m unittest revc.test.test_buyer_motion`. The [comparison](../docs/rev-c/BUYER-MOTION.md) uses corrected amplifier timing, fixed rates, motor-terminal power and a separately checked position command limit.
+
+## Check interruption anywhere in the recorded loaded moves
+
+Use `python3 -B -m revc.coast_room` after the held-motion traces and Mayr document are present. Run `python3 -B -m unittest revc.test.test_coast_room` for the independent numerical check. The [motion study](../docs/rev-c/COAST-ROOM.md) retains its conditional assumptions.
