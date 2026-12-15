@@ -1,0 +1,15 @@
+{
+  "attempts": [
+    {
+      "index": 409,
+      "issue": "",
+      "options": "Initial",
+      "solver": "ngspice",
+      "step_ps": 12.5
+    }
+  ],
+  "inputs": "fb6657cc5cfbcb9f8bd3ec8a587d7856beb0c539e9faff3ca477d2e4ac0d910b",
+  "results": "ab985e1d9286c04cb4ac4574afef198b5eea7720dfcd8eb0e85cff9d6e12beb9",
+  "startup": "61e6bfd13a05108125f35c634664d4878650d5b17825b58f97da424d56e768a6",
+  "unrecovered": []
+}

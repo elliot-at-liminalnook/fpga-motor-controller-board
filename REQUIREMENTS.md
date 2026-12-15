@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Switching alternatives (C study).** Compare the full commutation path, gate return, floating supply and damping parts under the same current and duty. A shorter power loop can increase a different stress. Keep [solver convergence, circuit margins and energy loss](docs/rev-c/DAMPING.md) separate. Confirm the bus, driver, charging diode, pulse current and repetitive voltage independently.
+
 **C position integrity.** Bound angle error and sample age separately. Test a motion freeze and a coherent wrong reference at startup. Check commanded direction against an independently established physical reference. Preserve the [shared calibration failure](docs/rev-c/POSITION-GUARD.md) and the [motion comparison](docs/rev-c/ACCELERATION.md).
 
 **C dynamic current.** Score changes of speed separately from settled tracking. Include peak, response duration and a moving mean. Check the mechanical effort required by imposed motion before treating it as normal. Keep common calibration faults in the [closed-loop regression](docs/rev-c/EDGE-CONTROL.md).

@@ -17,6 +17,8 @@ COMMANDS=[
     'revc.gate_grid --local','revc.gate_choices --local','revc.gate_result','revc.refresh --local',
     'revc.edge_map --local','revc.edge_probe --local','revc.edge_check --local','revc.edge_start --local',
     'revc.edge_settle --local','revc.edge_final','revc.edge_boundary --local','revc.heat_map',
+    'revc.edge_trade --local','revc.trade_restore --local','revc.rail_form --local',
+    'revc.edge_trade_check --local','revc.trade_retry --local','revc.trade_result','revc.trade_mix',
     'revc.harness','revc.dispatch','revc.grants','revc.support','revc.fall',
     'revc.island','revc.coast','revc.coast_spice','revc.native supply','revc.reject',
     'revc.stall','revc.guard','revc.formal_run guard','revc.placement',

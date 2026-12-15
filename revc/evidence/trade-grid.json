@@ -1,0 +1,15 @@
+{
+  "grid": "522a222dfa11e2d1ec3ccfaa3de1fb872007550dbb0692e1cb62231649ebd161",
+  "raw": "0bbc8b24930d094ad62cfe1f33116c9874fa4c823f18de19c0745ad02e6fa715",
+  "recipe": "5b2e1ac8e3fc652a687771e8c8e9c7fb143eb6db0b7b662066b05100e0b56b3b",
+  "retries": [
+    {
+      "amp": -65.0,
+      "index": 60,
+      "profile": "hotRC",
+      "solver": "xyce",
+      "state": "complete",
+      "step_ps": 25.0
+    }
+  ]
+}

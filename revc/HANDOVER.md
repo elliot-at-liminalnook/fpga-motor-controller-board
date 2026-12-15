@@ -82,6 +82,8 @@ Run the [reduced switching plant](../docs/rev-c/EDGE-CONTROL.md) with the emulat
 
 Keep the [motion and timing tests](../docs/rev-c/ACCELERATION.md) and [115 angle checks](../docs/rev-c/POSITION-GUARD.md). The second sensor is an idealized motor pickup. Keep the shared phase error, slow double freeze and timing-induced stops in the regression. The angle veto executes on the main processor.
 
+Read [the damping comparison](../docs/rev-c/DAMPING.md) before choosing a gate or return path. Retain the 4.7 Ω and 3.3 Ω cases, the 119.30 V return-path counterexample, the initialization failures, and the effect of real enabled time on damping losses. Reevaluate braked voltage and the charging path together.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

@@ -1,0 +1,16 @@
+{
+  "crossings_A": [
+    [
+      33.0,
+      33.5
+    ]
+  ],
+  "curve": "d5d03a42391ab94cd2736142eaeb2fe842cfa2368fba5d8658fe8669575a3f82",
+  "duty": "b2569ad191ae2092ae70aea9b18e4db632c7d471ce10f374cfa9b65d0073fb3a",
+  "positions": 720,
+  "recipe": "b187cf984df8c0fec0dbeecf7e168b84eb4d838b90da2a567ba7719dd409df57",
+  "source": "12d9033b21d9d77d434d6fe61e45c3998f186c41941c297303184bba0842fa82",
+  "speed": 12.0,
+  "switching_Hz": 60000.0,
+  "temperature_C": 125.0
+}

@@ -84,6 +84,8 @@ The [emulated current loop with nonlinear switch timing](docs/rev-c/EDGE-CONTROL
 
 An [incorrect rotor reading](docs/rev-c/ACCELERATION.md) produced 51.85 A at zero command. A [separate software check](docs/rev-c/POSITION-GUARD.md) cut that simulated event to 39 mA. A shared half-turn electrical error still reversed a +15 A request, even with two readings.
 
+[Power comparison](docs/rev-c/DAMPING.md) · The two circuit solvers resolved all 525 new switching points with selective retries. Four cases with the shortest supply loop alone still put the driver pin below −0.5 V. The 119.30 V case also threatens the upper charging diode. Neither solver validates an unbuilt power stage.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -1,0 +1,32 @@
+{
+  "comparisons": {
+    "bridge_uJ": 0.04,
+    "down_ns": 0.08,
+    "drain_V": 0.25,
+    "gmax_V": 0.01,
+    "gmin_V": 0.01,
+    "half_ns_V_ns": 0.5,
+    "hb_max_V": 0.25,
+    "mean_60k_mV": 0.35,
+    "peak_channel_A": 0.15,
+    "pin_min_V": 0.01,
+    "shared_peak_A": 0.15,
+    "snub_peak_A": 0.05,
+    "snub_uJ": 0.04,
+    "up_ns": 0.08,
+    "upper_gate_nC": 0.05
+  },
+  "input_scans": "fb6657cc5cfbcb9f8bd3ec8a587d7856beb0c539e9faff3ca477d2e4ac0d910b",
+  "numerical": "4c3f6d3ac17a3d1e1470b1f964432c223f432f193d47288ce5015dc5feb160b8",
+  "original": "84a590e2f1a483fd2b8e54a8d1178078c9514ec501f64772fcac25fd586cb72e",
+  "reader": "5ce919be4d8ef604714888972482a42e9ac259d625a48f6ce587f8a5a8a8b08e",
+  "retry": "55f980b58123cce60415e5ada34bde1a2a02bb1d58a0b983d4a2dd5a8c0b68a4",
+  "tables": {
+    "trade-limits": "d5c2a1f9fb2ea7c69b189be8bc8ccbd5b83772fcc6949a3fda5ea13a81b86b36",
+    "trade-loss": "27038c0a9c1ba3b39599a7a752dcdaaf59ad251ad91673360c80f53c26e9481a",
+    "trade-resolution": "0132278406eb0eb191c98be58b00424c1119556ea282a0fe6b94267326c7b869"
+  },
+  "temperature": "057eed7844f21dcee8f49425b67eead71c26b8350bf9cefbfdf7e6835248d99b",
+  "thermal_missing": [],
+  "unresolved": []
+}
