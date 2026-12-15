@@ -25,6 +25,7 @@ class Support:
     ramp: float=.00035    # largest gap minus smallest
     stiffness: float=24000.
     depth: float=.002     # assumed compressible height
+    order: int=2          # backing force exponent until full contact
     profile: int=1        # +1 closes centre first, -1 closes rim first
     cover: float=.0006    # contact point above rigid plate
     count: int=8
@@ -33,10 +34,13 @@ class Support:
     def __post_init__(self):
         need(self.web.radius>self.radius>0. and self.ramp>0. and self.gap>=0.
              and self.stiffness>=0. and self.profile in (1,-1) and self.count>=4
-             and self.spacing>=0. and self.depth>0. and self.cover>=0.,"load path")
+             and self.order in (2,4) and self.spacing>=0. and self.depth>0. and self.cover>=0.,"load path")
 
     def at(self,z):
         v=max(0.,z-self.gap)
+        if self.order==4:
+            if v>=self.ramp: return self.stiffness*(v-.75*self.ramp)
+            return self.stiffness*v*(v/self.ramp)**3/4.
         if v>=self.ramp: return self.stiffness*(v-.5*self.ramp)
         return .5*self.stiffness*v*v/self.ramp
 
@@ -47,7 +51,8 @@ class Support:
         return brentq(lambda z:self.normal(z)-force,0.,4.*self.web.length,xtol=1.e-15)
 
     def inputs(self):
-        return self.web.inputs()|dict(face_stiff=self.stiffness,face_knee=self.gap,face_ramp=self.ramp)
+        return self.web.inputs()|dict(face_stiff=self.stiffness,face_knee=self.gap,face_ramp=self.ramp,
+                                    face_grade=float(self.order==4))
 
 
 @lru_cache(maxsize=24)
@@ -58,7 +63,8 @@ def cells(s,n,m):
     angle=(np.arange(m)+.5)*2.*np.pi/m
     x=s.radius*np.sqrt(u[:,None])*np.cos(angle)[None,:]
     y=s.radius*np.sqrt(u[:,None])*np.sin(angle)[None,:]
-    gap=s.gap+s.ramp*(u if s.profile==1 else 1.-u)
+    fraction=u if s.profile==1 else 1.-u
+    gap=s.gap+s.ramp*(np.cbrt(fraction) if s.order==4 else fraction)
     angle=2.*np.pi*np.arange(s.count)/s.count
     return x,y,gap[:,None],np.cos(angle),np.sin(angle)
 

@@ -17,6 +17,33 @@ struct Planner {
         span(-std::expm1(-tau*dt*c.plan_span)),
         lag(dt/(c.plan_lag+dt)) {}
 
+    double graded(double f,double rest) const {
+        // Invert a nominal slope and cubic with a rising graded
+        // foundation. Physical motion uses a different stretch law.
+        // Both isolated estimates give upper bounds. The total
+        // reaction is increasing and convex in compression.
+        double r=c.plan_ramp, k=c.plan_support;
+        bool graded=c.plan_grade==1.;
+        double step=graded ? (rest>=.25*r*k ? rest/k+.75*r :
+                               r*std::sqrt(std::sqrt(4.*rest/(r*k)))) :
+                             (rest>=.5*r*k ? rest/k+.5*r :
+                               std::sqrt(2.*rest*r/k));
+        double x=min(c.plan_stop+step,c.plan_stop+rest/
+                       (c.plan_linear+3.*c.plan_web*sq(c.plan_stop)));
+        for(int j=0;j<6;++j) {
+            double u=max(0.,x-c.plan_stop);
+            double z=u/r;
+            double fraction=graded ? z*sq(z) : z;
+            double scale=graded ? .25 : .5;
+            double force=k*(u<r ? scale*u*fraction : u-(1.-scale)*r);
+            double slope=k*min(1.,fraction);
+            double q=c.plan_web*sq(x);
+            double diff=x*(c.plan_linear+q)+force-f;
+            x-=diff/(c.plan_linear+3.*q+slope);
+        }
+        return x;
+    }
+
     double length(double f,bool rise) const {
         // Approximate a progressive cord, two-rate suspension and
         // uncertain yielding surface. Model parameters are controller
@@ -32,6 +59,7 @@ struct Planner {
                 double k=c.plan_stop, slope=c.plan_web*sq(k);
                 double rest=f-k*(c.plan_linear+slope);
                 if(rest>0.) {
+                    if(c.plan_grade) return d+c.plan_face*graded(f,rest)+load;
                     // Local tangent and quadratic support model, continued
                     // beyond its designed range as a feedforward estimate.
                     double a=c.plan_linear+3.*slope;
@@ -41,7 +69,9 @@ struct Planner {
                 }
             }
             double q=std::sqrt(c.plan_linear/(3.*c.plan_web));
-            double x=2.*q*std::sinh(std::asinh(f/(2.*c.plan_linear*q))/3.);
+            // For B*x^3+A*x=f use x=2*q*sinh(u), q^2=A/(3B).
+            // The triple-angle identity gives sinh(3u)=3f/(2Aq).
+            double x=2.*q*std::sinh(std::asinh(3.*f/(2.*c.plan_linear*q))/3.);
             return d+c.plan_face*x+load;
         }
         return d+firm+c.plan_face*light+load;

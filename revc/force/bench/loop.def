@@ -79,4 +79,5 @@ FIELD(plan_stop, 0.)        // m, expected secondary support clearance
 FIELD(plan_support, 0.)     // N/m, estimated final backing stiffness
 FIELD(plan_ramp, 0.)        // m, estimated range of secondary clearances
 FIELD(plan_light, 0.)       // gain for initial compliance measurement
+FIELD(plan_grade, 0.)       // 1 graded, 2 full uniform support model
 FIELD(plan_pause, 0.)       // m/s, fade following during planned travel

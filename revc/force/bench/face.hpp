@@ -30,8 +30,26 @@ struct Face {
         double duty=(u && v) ? 1. : (v-u)/d;
         return duty*(sq(u)+u*v+sq(v));
     }
+    // A graded backing has contact area proportional to the cube of
+    // travel up to full contact. Mean spring force within one step is
+    // the integral of the fourth power up to the last closing height
+    // and of a straight line after it. Either velocity sign can cross
+    // both boundaries. The polynomial form also handles rest.
+    static double fourth(double a,double b,double d,double r) {
+        if(a<=0. && b<=0.) return 0.;
+        if(a>=r && b>=r) return .5*(a+b)-.75*r;
+        double lo=min(a,b), hi=max(a,b);
+        double u=max(0.,lo), v=min(r,hi);
+        double share=lo>=0. && hi<=r ? 1. : (v-u)/abs(d);
+        double x=u/r,y=v/r;
+        double partial=(sq(sq(x))+sq(x)*sq(y)+sq(sq(y)))+x*y*(sq(x)+sq(y));
+        double result=.05*r*share*partial;
+        if(hi>r) result+=(hi-r)/abs(d)*(.5*hi-.25*r);
+        return result;
+    }
     double backing(double a,double b,double d) const {
         double r=w.face_ramp;
+        if(w.face_grade) return w.face_stiff*fourth(a,b,d,r);
         if(!r) {
             double l=max(0.,a), h=max(0.,b);
             if(!l && !h) return 0.;
@@ -43,6 +61,12 @@ struct Face {
     double stored(double shift) const {
         double u=max(0.,shift-w.face_knee);
         if(!w.face_ramp) return .5*w.face_stiff*sq(u);
+        if(w.face_grade) {
+            double r=w.face_ramp;
+            double v=min(u,r);
+            double tail=max(0.,u-r);
+            return w.face_stiff*(.05*sq(v)*sq(v/r)*(v/r)+tail*(.25*r+.5*tail));
+        }
         double v=max(0.,u-w.face_ramp);
         return w.face_stiff/(6.*w.face_ramp)*(u*sq(u)-v*sq(v));
     }

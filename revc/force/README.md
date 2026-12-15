@@ -186,3 +186,5 @@ print(measure(trace, settings["plan"]))
 ## Check a stronger grip
 
 Run `strength`, `power_check` and `stronger` in order using `python3 -B -m revc.force.NAME`. [Force, travel, heating and friction](../../docs/rev-c/force/STRENGTH.md) describes the cases. Keep the individual file `revc/out/force/strong_individual.csv` until the second command has replayed the extreme traces. In Python select one record from `strength.designs()`, pass its `design()` result to `strength.replay(index, settings)` and keep both the trace and world parameters. The return value `refine` in the world is the actual integration subdivision, including retries.
+
+Run `inverse` to compare the corrected motion calculation with two archived files from `6d8bd16` under `history`. The files record the original gains and 64 trials with a known faulty formula. The script checks their hashes. Run `load_gains` after `grip_search` and `stronger` to compare the alternative controllers on fresh fixtures. Preserve the historical comparison if future tuning changes.

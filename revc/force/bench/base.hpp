@@ -112,6 +112,7 @@ inline void check(const World& w, const Loop& c) {
          && w.face_knee>=0. && w.face_stiff>=0. && w.face_curve>=0.
          && w.face_web>=0. && w.face_span>=0. && ((w.face_web>0.)==(w.face_span>0.))
          && (!w.face_web || (w.face_mass>0. && !w.face_curve))
+         && whole(w.face_grade,0,1) && (!w.face_grade || w.face_ramp>0.)
          && w.face_visc>=0. && w.face_ramp>=0. && (!(w.face_visc || w.face_ramp) || w.face_stiff>0.)
          && (w.face_mass ? (w.face_spring>0. && w.series>0.) :
              !(w.face_spring || w.face_knee || w.face_stiff || w.face_dash || w.face_curve)),
@@ -152,6 +153,7 @@ inline void check(const World& w, const Loop& c) {
          && c.plan_surface<=.02 && c.plan_face>=0. && c.plan_face<=2.
          && c.plan_stop>=0. && c.plan_ramp>=0. && c.plan_support>=0.
          && (!c.plan_support || (c.plan_web && c.plan_ramp && c.plan_stop))
+         && whole(c.plan_grade,0,2) && (!c.plan_grade || c.plan_support)
          && c.plan_light>=0. && c.plan_light<=2. && c.plan_pause>=0.
          && c.plan_web>=0. && c.plan_linear>0.
          && c.plan_fit>=0. && c.plan_fit<=500. && c.plan_span>0.

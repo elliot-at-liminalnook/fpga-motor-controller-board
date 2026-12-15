@@ -46,32 +46,49 @@ The [full trials](../../../revc/force/evidence/strong_grasp.csv) retain the earl
 
 | Target | Range | Backing | Force | Force and travel | 0.5% and travel | Max travel | Power | Late error |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
-| 4 N | 7.65 N | Earlier | 24 | 24 | 24 | 6.75 mm | 0.36 W | 0.18 gf |
-| 4 N | 29.42 N | Earlier | 24 | 24 | 24 | 6.75 mm | 0.37 W | 0.18 gf |
-| 4 N | 29.42 N | Stiffer | 23 | 23 | 24 | 6.56 mm | 0.38 W | 0.23 gf |
-| 10.5 N | 29.42 N | Earlier | 19 | 12 | 16 | 12.13 mm | 2.54 W | 0.75 gf |
-| 10.5 N | 29.42 N | Stiffer | 18 | 11 | 16 | 11.78 mm | 2.58 W | 0.90 gf |
-| 10.5 N | 49.03 N | Stiffer | 17 | 10 | 16 | 11.78 mm | 2.59 W | 0.63 gf |
-| 20 N | 29.42 N | Stiffer | 16 | 0 | 1 | 18.50 mm | 9.41 W | 3.16 gf |
-| 31.4 N | 49.03 N | Stiffer | 15 | 0 | 0 | 26.09 mm | 23.38 W | 8.11 gf |
+| 4 N | 7.65 N | Earlier | 23 | 23 | 24 | 6.75 mm | 0.36 W | 0.22 gf |
+| 4 N | 29.42 N | Earlier | 24 | 24 | 24 | 6.75 mm | 0.37 W | 0.19 gf |
+| 4 N | 29.42 N | Stiffer | 23 | 23 | 24 | 6.56 mm | 0.38 W | 0.21 gf |
+| 10.5 N | 29.42 N | Earlier | 19 | 12 | 16 | 12.13 mm | 2.53 W | 0.62 gf |
+| 10.5 N | 29.42 N | Stiffer | 18 | 11 | 16 | 11.78 mm | 2.58 W | 0.77 gf |
+| 10.5 N | 49.03 N | Stiffer | 18 | 11 | 16 | 11.78 mm | 2.59 W | 0.63 gf |
+| 20 N | 29.42 N | Stiffer | 16 | 0 | 1 | 18.50 mm | 9.41 W | 3.44 gf |
+| 31.4 N | 49.03 N | Stiffer | 16 | 0 | 0 | 26.09 mm | 23.39 W | 8.82 gf |
 
-On the [2 N/mm fixture](../../../revc/force/evidence/strong_spring.csv), the object alone moves 5.25 mm at 10.5 N. All eight such trials exceed 8 mm. The code allows motion beyond the screen to show the shortfall. A hard travel stop could alter the force entirely. The stiffer backing brings peak central compression down from 33.7% to 9.5% at 10.5 N. It also raises the 95th percentile error while tightening, from 4.14 to 7.66 gf.
+On the [2 N/mm fixture](../../../revc/force/evidence/strong_spring.csv), the object alone moves 5.25 mm at 10.5 N. All eight such trials exceed 8 mm. The code allows motion beyond the screen to show the shortfall. A hard travel stop could alter the force entirely. The stiffer backing brings peak central compression down from 33.7% to 9.5% at 10.5 N. It also raises the 95th percentile error while tightening, from 3.94 to 6.48 gf.
 
 ## Averages hide unstable pressure
 
-**Case 23, the same drive on the hardest fixture, has the largest late error at every test pressure with the stronger backing.** At 31.4 N the mean error is only 0.087 gf. The largest error is 12.82 gf. The actual force swings 25.25 gf peak to peak while the fingertip travels just 8.25 µm. A fourfold shorter integration step gives a 12.41 gf maximum. Explicit switching gives 11.52 gf. Earlier at 4 N the strict decision can change with numerical refinement, from a 0.286 gf miss to 0.141 gf success and back to 0.282 gf with switching. Do not rely on a marginal count. See [power and refinement](../../../revc/force/evidence/strong_check.csv).
+**Two cases on the hardest fixture, 11 and 23, account for the largest late pressure errors.** In case 23 at 31.4 N the mean error is only 0.042 gf. The largest error is 12.41 gf. The actual force swings 24.66 gf peak to peak while the fingertip travels just 8.06 µm. A fourfold shorter integration step gives an 11.96 gf maximum. Explicit switching gives 11.13 gf.
+
+At 4 N, case 23 changes with numerical refinement from a 0.297 gf miss to 0.122 gf success and back to 0.337 gf with switching. Case 11 at 10.5 N on the stiffer backing gives 0.837, 0.149 and 0.603 gf in the same sequence. Do not rely on a marginal count. See [power and refinement](../../../revc/force/evidence/strong_check.csv).
 
 The guide model loses about 55 mN of friction at the transition into sliding at 31.4 N. Over part of the transition the slope of resistance versus speed reaches −229 N s/m, large relative to the 79 N s/m active damping. The nominal resistance still dissipates power. This slope describes incremental motion and cannot establish stability by itself.
 
 | [Isolated change in case 23](../../../revc/force/evidence/strong_friction.csv) | Largest late 31.4 N error |
 |---|---:|
-| Original | 12.82 gf |
-| Remove angle and force readout noise, 20-bit angle | 10.66 gf |
-| Halve the resistance | 6.36 gf |
-| Keep dry resistance constant during sliding | 4.15 gf |
-| Remove dry resistance | 1.37 gf |
-| Raise error integration from 2,486 to 7,300 per second | 141.20 gf |
-| Reduce integration to 1,100 per second | 0.87 gf |
+| Original | 12.41 gf |
+| Remove angle and force readout noise, 20-bit angle | 11.02 gf |
+| Halve the resistance | 6.99 gf |
+| Keep dry resistance constant during sliding | 5.98 gf |
+| Remove dry resistance | 1.29 gf |
+| Raise error integration from 2,486 to 7,300 per second | 141.22 gf |
+| Reduce integration to 1,100 per second | 1.01 gf |
 | Reduce integration to 1,000, increase damping and holding stiffness and disable slow motion following | 0.11 gf |
 
 The last setting leaves the motor stationary in the scoring window. Dry friction can keep the reading steady while preventing a new adjustment. Test small commanded changes independently. The [seven sets of settings](../../../revc/force/evidence/strong_gains.csv) use eight development cases, including case 23. They have no independent validation credit.
+
+## More immediate feedback controls the oscillation
+
+**Increase the correction that reacts directly to pressure. Reduce the correction that accumulates over time.** The `pressure` setting also removes slow following and increases active damping. Another setting, `calm`, cuts the accumulated correction in half again. That helps a difficult steady hold and makes some pressure ramps worse.
+
+The [new comparison](../../../revc/force/evidence/load_gains.csv) uses 24 more motor and drive cases at each pressure, seed 109621. It uses the same springs, stiffer backing and sensor ranges as the 29.42 N tests, switching to 49.03 N for the 31.4 N load only. Each count checks the strict strong hold. The errors are the 95th percentile of the largest late errors.
+
+| Force | Earlier passes | Revised passes | Earlier error | Revised error | Revised passes including travel |
+|---|---:|---:|---:|---:|---:|
+| 4 N | 23 | 23 | 0.23 gf | 0.20 gf | 23 |
+| 10.5 N | 18 | 22 | 0.50 gf | 0.28 gf | 14 |
+| 20 N | 13 | 22 | 2.03 gf | 0.27 gf | 1 |
+| 31.4 N | 12 | 20 | 16.53 gf | 0.44 gf | 0 |
+
+At 31.4 N the earlier law reached 32.57 N in one case. The revised law reached at most 31.42 N. The `calm` alternative has slightly lower late error at 0.37 gf but gives 15.53 gf of rising error against 6.50 gf for the revised law. This comparison uses the [corrected travel calculation](GRIP.md#a-separate-calculation-found-a-jump-in-the-motion-command). A calibrated strong hold is still only one part of useful dexterity.
