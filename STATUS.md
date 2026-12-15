@@ -118,6 +118,8 @@ The [processor resource check](docs/rev-c/COMBINED-PINS.md) separates network ti
 
 The [clock trials](docs/rev-c/SYNCHRONY.md) ran a million periods each with 24 and 48 motor queues. The largest nominal event spread was 4.004 µs under an assumed ±1.2 µs marker error. The loaded network needs a protected time interval or a different timing path. Real correction, capture spread and joint response remain open.
 
+The [scheduled encoder check](docs/rev-c/PACED.md) accepted all 288 healthy runs and caught 60 timing errors. At a 50 mA heavy-drive request, steady current error still reached 50.66 mA.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

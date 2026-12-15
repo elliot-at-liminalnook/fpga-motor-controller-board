@@ -116,6 +116,8 @@ Use the [per-axis packet and queue](../docs/rev-c/COMMANDS.md) for the transport
 
 [D-C58](../docs/rev-c/SYNCHRONY.md) covers 72 million accepted commands on modeled clocks. Test actual timing corrections against the motor, sampling and observer before relying on the conditional spread. Preserve no-clock tests and the packet asymmetry case.
 
+Keep [both clock and encoder boundaries](../docs/rev-c/PACED.md) aligned. The 32-update monitor estimate also moves under timing correction. Check the actual output pulses and deadline margins.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

@@ -247,3 +247,5 @@ Run `python3 -B -m revc.request_report` and `python3 -B -m revc.request_budget` 
 Run `python3 -B -m revc.combined_fit --local` with the [pinned local publisher files](../docs/rev-c/datasheet-log.md#the-combined-interface-uses-all-four-serial-ports). It tests the [combined roles](../docs/rev-c/COMBINED-PINS.md) and the ADC trigger example from the manual.
 
 Run `python3 -B -m revc.native discipline`, `python3 -B -m revc.synchrony` and `python3 -B -m revc.clock_paths` after the fleet comparison. See [timing assumptions and results](../docs/rev-c/SYNCHRONY.md). The million-epoch queue runs use fixed point event times and host execution.
+
+Run `python3 -B -m revc.paced` for [variable-period capture and motor control](../docs/rev-c/PACED.md). The emulated reader checks scheduled spacing against the time the fixture actually advanced.

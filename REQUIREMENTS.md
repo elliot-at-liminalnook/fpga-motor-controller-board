@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Scheduled timing, proposed.** Compare each motion interval with its previously scheduled period. Reject invalid schedule words, disagreement and stale position changes. Preserve the exact boundary across counter wrap. Test [actual time changes](docs/rev-c/PACED.md) in both current paths and the independent monitor.
+
 **Derived V7 timing check.** Preserve [separate event times](docs/rev-c/SYNCHRONY.md) for computation, pulse loading and current and position sampling. Qualify the time source, test delay asymmetry, preserve the raw counter generations and block coordinated moves on loss of clock confidence. Verify the effect of timing corrections on protection and torque.
 
 **Combined interface check for SEN1, SEN2, COM1 and REC2.** Reconcile the [simultaneous assignments](docs/rev-c/COMBINED-PINS.md) before relying on a device-level result. Include transfer contention, real capture times, reference disturbance, power-up levels, diagnostic traffic and the distinction between absolute shaft and output feedback.

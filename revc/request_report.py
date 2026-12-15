@@ -92,14 +92,16 @@ def patch(root,alias):
 
 
 @contextmanager
-def build():
+def build(*,variant=None,extra=()):
+    inputs=DATA+tuple(extra)
     with arm_tools.runtime() as (wd,tool,info):
-        info.update(geometry=geometry(),source={f:digest(HERE/f) for f in DATA})
-        for name in DATA:
+        info.update(geometry=geometry(),source={f:digest(HERE/f) for f in inputs})
+        for name in inputs:
             (wd/name).parent.mkdir(exist_ok=True,parents=True)
             (wd/name).write_bytes((HERE/name).read_bytes())
         patch(wd,info['geometry']['alias'])
-        info['compiled_inputs']={f:digest(wd/f) for f in (*DATA,'m0/request_cpu.hpp')}
+        if variant is not None:variant(wd)
+        info['compiled_inputs']={f:digest(wd/f) for f in (*inputs,'m0/request_cpu.hpp')}
         info['controller']=ex.single(wd,tool,'function','m4/step.c','current_step',m4run.THUMB)
         info['reader']=acquired.compile_collector(wd,tool,'m4/assemble.c')
         for name,output in [('function','step'),('collect','collect')]:
@@ -136,12 +138,12 @@ def wire_feed(t,f):
     return wire
 
 
-def run(jobs):
-    with build() as (wd,tool,info):
+def run(jobs,*,variant=None,extra=(),encode=d.trial_text,decode=extract):
+    with build(variant=variant,extra=extra) as (wd,tool,info):
         info['blocks']=[]
         for i in range(0,len(jobs),10):
             group=jobs[i:i+10]
-            text=''.join(d.trial_text(t,e) for t,e in group)
+            text=''.join(encode(t,e) for t,e in group)
             wire=b''.join(wire_feed(t,e) for t,e in group)
             (wd/'jobs').write_text(text)
             (wd/'traffic').write_bytes(wire)
@@ -149,7 +151,7 @@ def run(jobs):
             info['blocks'].append(dict(stimulus=data_hash(text.encode()),frames=data_hash(wire),
                                      response=data_hash(result.encode())))
             lines=iter(result.splitlines())
-            for t,f in group:yield t,f,extract(t,lines),info
+            for t,f in group:yield t,f,decode(t,lines),info
             need(next(lines,None) is None,'Trailing report rows')
 
 EXERCISES={'flip_word':8,'previous_word':4,'short_wire':1,'slow_wire':1,'report_status':1,

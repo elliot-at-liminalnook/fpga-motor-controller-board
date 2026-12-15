@@ -51,7 +51,7 @@ COMMANDS=[
     'revc.messages','revc.route','revc.queue_faults','revc.network_clock','revc.bus_time','revc.bus_edge','revc.fleet',
     'revc.intention','revc.batches','revc.intent_budget','revc.native permit','revc.dual_input',
     'revc.request_report','revc.request_budget','revc.combined_fit --local',
-    'revc.native discipline','revc.synchrony','revc.clock_paths',
+    'revc.native discipline','revc.synchrony','revc.clock_paths','revc.paced',
     'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint','revc.tactile','revc.transfer',
 ]
 
