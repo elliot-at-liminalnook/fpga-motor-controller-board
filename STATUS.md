@@ -122,6 +122,10 @@ The [scheduled encoder check](docs/rev-c/PACED.md) accepted all 288 healthy runs
 
 The [fine-timer experiment](docs/rev-c/EDGE-COVERAGE.md) reduced the 50 mA heavy-drive shunt error from 38.27 to 15.57 mA on average. The separately executed pulse check missed every change confined to the third cycle. No hardware timing credit.
 
+The [external timing checker](docs/rev-c/REPEAT.md) cut the longest missing-pulse response from 49.48 to 7.81 µs. Two channels occupy 741/1,280 logic cells and met the internal 96 MHz target on 20 placements. Eighteen retained the extra time reserve. Pin timing remains open.
+
+The [clock qualifier](docs/rev-c/RELOCK.md) now waits for all 16 full intervals. Tests detected 229/255 clock changes. Formal checks found the remaining 26 equivalent at the sampled output after three initial reset samples.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -292,3 +292,10 @@ The [time study](SYNCHRONY.md) uses the following references, reviewed December 
 
 - Texas Instruments [SNLA116A, April 2013, pp. 2–3](https://www.ti.com/lit/an/snla116a/snla116a.pdf#page=2) gives the four-timestamp clock offset and explains variable queue delays. Local `snla116a.pdf` has SHA-256 `42a01f0f74d9e77f5f34162306d75847d7106922bb99b98e58ade38944a2699b`. The concrete message lengths and switch service times in our study are hypotheses.
 - Beckhoff [EtherCAT distributed clocks, introduction and synchronization](https://infosys.beckhoff.com/content/1033/ethercatsystem/2469118347.html) describes reference selection, delay compensation and continuous correction. Microchip [LAN9252, section 12.2](https://ww1.microchip.com/downloads/aemDocuments/documents/UNG/ProductDocuments/DataSheets/LAN9252-Data-Sheet-DS00001909.pdf#page=197) describes the multiplexed timing and capture pins. The quoted 100 ns concerns the configured EtherCAT system. It excludes our proposed local distribution and motor application.
+
+## Forward the processor clock without giving up a fast converter
+
+Reviewed December 15 UTC. The [independent schedule monitor](REPEAT.md) uses an alternate pin arrangement. The [source check](../../revc/evidence/repeat-pins.json) records the document hashes.
+
+- [ST DS12288 revision 6, pp. 66 and 73](https://www.st.com/resource/en/datasheet/stm32g474re.pdf#page=66) lists the clock output on PA8 alternate function zero and the second input of converter 5 on PA9. The latter also has a USB Type-C function. Use LQFP100 leads 69 and 70.
+- [ST RM0440 revision 9, pp. 255, 282 and 289–290](https://www.st.com/resource/en/reference_manual/dm00355726-stm32g4-series-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf#page=289) defines the dead-battery option, clock selection, divisor and possible truncated cycles. The experiment reads the previously verified local copy. The remote PDF reader did not retrieve the manual on this recheck. Preserve the prior [device errata review](#the-combined-interface-uses-all-four-serial-ports).

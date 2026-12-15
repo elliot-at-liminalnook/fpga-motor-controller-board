@@ -1,0 +1,49 @@
+{
+  "builds": [
+    {
+      "command": "read_verilog -sv repeat_clock.sv repeat_guard.sv; synth_ice40 -top repeat_guard -json map.json; check -assert",
+      "netlist": "34bb560b3917e789108cf6c0ce5bc87e874388b182be9589ee2d22e8369a04d9"
+    },
+    {
+      "command": "read_verilog -sv -DCOMPACT repeat_clock.sv repeat_guard.sv repeat_short.sv; synth_ice40 -top repeat_guard -json map.json; check -assert",
+      "netlist": "6e23fa94a831460f36dc2fb456cc1a84fb8f595df5870db2741a9d994f651c6b"
+    },
+    {
+      "command": "read_verilog -sv -DCOMPACT repeat_clock.sv repeat_guard.sv repeat_short.sv repeat_two.sv; synth_ice40 -top repeat_two -json map.json; check -assert",
+      "netlist": "14423d382663abf3ac4f90222b3f6d58c470159ec3a6f52bc8c904bf639607e8"
+    }
+  ],
+  "sources": {
+    "placement.py": "a03c05fdd91d09b2aeb3a992c4b63f97b197fcb78b5e6aa31e57736d77c64558",
+    "repeat_fit.py": "d535e40954b1f415136cca120579a624aaa840696760e6df50e7ee76f2153858",
+    "rtl/repeat_clock.sv": "cfd2920b80c057358b0d2b766fdd599e2da1efb0fa9781e4445d178944fee517",
+    "rtl/repeat_guard.sv": "0f06a9e6693280275e791b432c6a0cd7ce5b3249d76d864225e4af40453495c6",
+    "rtl/repeat_short.sv": "08c313a7ce3273e57cf7e222a94c8845763e1cb1a6cf5cc821bac92054b733d4",
+    "rtl/repeat_two.sv": "f9aba294cac14ab4a7264e2a1be9dd8d8d8c134e6a762741b9151aed2a316e1c"
+  },
+  "table": "7df1c149c1b413c3024248c67c017635cdb9650414361b79ab3e6184d697cf01",
+  "tool": {
+    "changes": "None",
+    "credit": "YosysHQ, Claire Wolf, David Shah and contributors. iCE40 via Project IceStorm.",
+    "license": "ISC",
+    "packages": [
+      {
+        "name": "abc",
+        "sha256": "7f8528fda4a21aa45da4a7ded9be68a28aeece82fd61042b99202bb224e7e393",
+        "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+        "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/abc-0.0.0.20260511-1-x86_64.pkg.tar.zst",
+        "version": "0.0.0.20260511-1"
+      },
+      {
+        "name": "yosys",
+        "sha256": "7e2665d1c7a375022b93b5e651994d99efd96b0221225df0245d153f35e24842",
+        "signer": "B5971F2C5C10A9A08C60030F786C63F330D7CB92",
+        "url": "https://fastly.mirror.pkgbuild.com/extra/os/x86_64/yosys-0.66-1-x86_64.pkg.tar.zst",
+        "version": "0.66-1"
+      }
+    ],
+    "pins": "5ac128a673e66fca4df2dfd4e9281e7b36d6ab7056b4c5b9fb5d1b1f05bb2a6a",
+    "upstream": "https://github.com/YosysHQ/nextpnr",
+    "version": "\"nextpnr-ice40\" -- Next Generation Place and Route (Version 0.11.1)"
+  }
+}

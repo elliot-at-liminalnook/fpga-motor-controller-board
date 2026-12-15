@@ -120,6 +120,10 @@ Keep [both clock and encoder boundaries](../docs/rev-c/PACED.md) aligned. The 32
 
 Use the [eight-change correction](../docs/rev-c/EDGE-COVERAGE.md) for the motor processor comparison. Sixteen changes can corrupt its 32-period estimate. Do not rely on the first pulse for protection against later-cycle faults.
 
+Compare the [one- and two-motor repetition monitors](../docs/rev-c/REPEAT.md). Use the alternate 38-role pin list for the clocked version. Keep the shared package and clock in the failure-domain analysis.
+
+Keep the [clock recovery regression](../docs/rev-c/RELOCK.md), MCY selector checks and post-reset equivalence test. The monitor still needs its own loss-of-clock response.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

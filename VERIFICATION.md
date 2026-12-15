@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**Check all three cycles.** Reproduce the [first-pulse comparison](docs/rev-c/EDGE-COVERAGE.md), [independent repetition check](docs/rev-c/REPEAT.md) and [clock qualification tests](docs/rev-c/RELOCK.md) when changing motor timing or startup. Keep a deliberately wrong first, later and consistently repeated command. Require a fresh manual restart after loss of permission. Formal equivalence covers sampled logic under stated reset conditions. Keep clock loss, missing edges, independent veto and the complete timer-to-driver path open for hardware validation.
+
 **Check processor arithmetic, sample timing and sensor zero separately.** Repeat the [executed processor](docs/rev-c/PROCESSOR.md), [holdout](docs/rev-c/SAMPLING.md) and [false calibration](docs/rev-c/ZERO.md) after changing the control law, converter clock, angle estimation or motor. A count of executed instructions cannot close a real-time deadline.
 
 **Preserve the complete control path.** Repeat the [clock-by-clock comparison](docs/rev-c/COMBINED.md) for changes to current filtering, arithmetic, pulse timing, motion or shutdown. Separate formal arithmetic equivalence from the timed replay of the motor. Examine shared sensor errors and both axes after a local fault, including the full command timeout.

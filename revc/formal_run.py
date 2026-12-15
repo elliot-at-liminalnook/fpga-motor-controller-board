@@ -165,6 +165,38 @@ def guard():
     yield Check('guard_width',full,'guard_width','prove',12,'PASS','smtbmc z3')
 
 
+def relock():
+    src=(HERE/'rtl/repeat_clock.sv').read_text()
+    ref=(FORM/'relock.sv').read_text()
+    bad=change(src,'(age<2 || age>=6)','age<2')
+    yield Check('relock_old',bad+ref,'relock','bmc',82,'FAIL')
+    yield Check('relock_qualified',src+ref,'relock','cover',85)
+    yield Check('relock_match',src+ref,'relock','prove')
+
+
+def repeat():
+    main=(HERE/'rtl/repeat_guard.sv').read_text()
+    slow=main.split('`ifndef COMPACT\n')[1].split('`endif')[0]
+    other=(HERE/'rtl/repeat_short.sv').read_text()
+    def exposed(src,name,state):
+        raw=change(src,'    output reg fault',
+              '    output reg fault, output wire [10:0] age, output wire [1:0] records')
+        raw=change(raw,'endmodule',f'    assign age={state};assign records=seen;\nendmodule')
+        return change(raw,'module repeat_edge','module '+name)
+    equality=exposed(slow,'ordinary','gap')+exposed(other,'offset','phase')+(FORM/'repeat.sv').read_text()
+    for k,a,b in [('bias',"11'd446","11'd445"),('marker','seen!=3 || arrival',"1'b0")]:
+        first=exposed(slow,'ordinary','gap')
+        mixed=first+change(exposed(other,'offset','phase'),a,b)+(FORM/'repeat.sv').read_text()
+        yield Check('repeat_'+k,mixed,'repeat_proof','bmc',8,'FAIL')
+    yield Check('repeat_cover',equality,'repeat_proof','cover',9)
+    yield Check('repeat_equivalence',equality,'repeat_proof','prove',7,'PASS','smtbmc z3')
+    auth=(FORM/'repeat_auth.svh').read_text()
+    top=(HERE/'rtl/repeat_clock.sv').read_text()+other+'\n`define COMPACT\n'+main
+    top=change(top,'    assign reason={fail,|pair_error,|edge_error};',
+                    auth+'\n    assign reason={fail,|pair_error,|edge_error};')
+    yield Check('repeat_auth',top,'repeat_guard','prove',9,'PASS','smtbmc z3')
+
+
 def effort():
     body=(HERE/'rtl/effort_check.sv').read_text()+'\n'+(FORM/'effort.sv').read_text()
     for key,old,new in (
@@ -252,7 +284,7 @@ def verify(record=False,group='allowances',only=''):
 if __name__=='__main__':
     ap=argparse.ArgumentParser(description=__doc__)
     ap.add_argument('--record',action='store_true')
-    ap.add_argument('group',choices=['allowances','lane','guard','clarke','witness','window','speedmath','effort'],nargs='?',default='allowances')
+    ap.add_argument('group',choices=['allowances','lane','guard','clarke','witness','window','speedmath','effort','repeat','relock'],nargs='?',default='allowances')
     ap.add_argument('--only',default='')
     a=ap.parse_args()
     verify(a.record,a.group,a.only)

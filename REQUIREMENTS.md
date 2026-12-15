@@ -1,5 +1,9 @@
 # Motor controller requirements and evidence contract
 
+**Clock recovery, proposed.** Require [16 complete in-range intervals](docs/rev-c/RELOCK.md) after a detected clock gap on the independent checker candidate. The first returning edge only starts the next interval. Preserve manual restart and prior qualification. Handle a stopped monitor clock independently.
+
+**Separate switching checks, proposed.** Compare the first pulse with its report and check [each repeated cycle](docs/rev-c/REPEAT.md), the low command and the transition gap separately. Preserve external inhibition on loss of any required check. Keep wiring, clock, power and support failures independent wherever simultaneous loss could drop a load.
+
 **Clock corrections and pulse coverage, proposed.** Bound the bias from scheduled corrections in the independent pulse check. Test the first, second and third cycles separately, including repeated stale values, missing edges, timing drift and deadline contention. The [first-cycle comparison](docs/rev-c/EDGE-COVERAGE.md) leaves later cycles open.
 
 **Scheduled timing, proposed.** Compare each motion interval with its previously scheduled period. Reject invalid schedule words, disagreement and stale position changes. Preserve the exact boundary across counter wrap. Test [actual time changes](docs/rev-c/PACED.md) in both current paths and the independent monitor.

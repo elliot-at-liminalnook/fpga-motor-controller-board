@@ -1,0 +1,18 @@
+{
+  "division": 16,
+  "forwarded_MHz": 10.5,
+  "reference": {
+    "device": "b018e20dbe34b63a43e49365518b186ef0e0e8e899deeabc1c9f53a3a10c1add",
+    "manual": "7f8c15bc667c46614e2c5ad0341b9eaa20e8d417f21b819b9f2dde7dfe1ae564"
+  },
+  "role_count": 38,
+  "sources": {
+    "combined_fit.py": "ac922ac8bc144c0fa126d2f8b871452cb9f961721f62c215469f0f6ee34f2e78",
+    "evidence/combined-fit.json": "ce5b72365e2700af51229c117a18769b1e73ce661208b17af332c7384b85b29e",
+    "evidence/combined-pins.csv": "a6b423158283790c6c0b0e6631b5b63c61d65feab06af2d9a0dbd4fb8d9e7738",
+    "repeat_pins.py": "957f9b8df04d1c5775db27013d1e5e02040a48918a1d6a8c755deb973b0e00d8",
+    "resource_fit.py": "3d86f3c1583368ea411f1259a8ea2a87a225e1b0527d87111fb18183b1c7580e"
+  },
+  "table": "bfb195849b9c7423ffb9f1a9268d1bed37b6c005346c6f7766143b1d37e62ed1",
+  "timer_MHz": 168
+}

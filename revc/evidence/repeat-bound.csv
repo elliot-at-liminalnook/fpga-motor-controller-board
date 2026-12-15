@@ -1,0 +1,6 @@
+event,drive_clocks,edge_error_ns,change,first,last
+forwarded,8,6,0,3,6
+inactive,10,6,0,4,7
+repeat,2800,6,0,1598,1602
+last,2800,6,4,1596,1604
+marker,8400,100,4,4777,4823

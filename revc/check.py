@@ -52,7 +52,8 @@ COMMANDS=[
     'revc.intention','revc.batches','revc.intent_budget','revc.native permit','revc.dual_input',
     'revc.request_report','revc.request_budget','revc.combined_fit --local',
     'revc.native discipline','revc.synchrony','revc.clock_paths','revc.paced',
-    'revc.capped','revc.observed',
+    'revc.capped','revc.observed','revc.repeat_pins --local','revc.repeat','revc.formal_run repeat',
+    'revc.repeat_fit','revc.formal_run relock','revc.mutations',
     'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint','revc.tactile','revc.transfer',
 ]
 

@@ -251,3 +251,7 @@ Run `python3 -B -m revc.native discipline`, `python3 -B -m revc.synchrony` and `
 Run `python3 -B -m revc.paced` for [variable-period capture and motor control](../docs/rev-c/PACED.md). The emulated reader checks scheduled spacing against the time the fixture actually advanced.
 
 Run `python3 -B -m revc.capped` then `python3 -B -m revc.observed` to [check fine pulses against the independent monitor](../docs/rev-c/EDGE-COVERAGE.md).
+
+Use `python3 -B -m revc.repeat_pins --local`, `python3 -B -m revc.repeat`, `python3 -B -m revc.formal_run repeat` and `python3 -B -m revc.repeat_fit` for the [independent timing veto](../docs/rev-c/REPEAT.md).
+
+Use `python3 -B -m revc.formal_run relock` and `python3 -B -m revc.mutations` for [clock recovery and MCY mutation testing](../docs/rev-c/RELOCK.md). The MCY run uses the signed local package cache and preserved upstream source with no new download.

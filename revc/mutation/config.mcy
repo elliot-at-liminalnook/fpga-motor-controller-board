@@ -1,0 +1,23 @@
+[options]
+size 256
+seed 4261512
+tags ORIGINAL NORMAL HAZARD BOUNDARY SURVIVED
+
+[script]
+read -sv repeat_clock.sv
+prep -top repeat_clock
+
+[files]
+repeat_clock.sv
+drive.cpp
+
+[logic]
+tag(result("probe"))
+
+[report]
+print("Clock", tags("ORIGINAL"), tags("NORMAL"), tags("HAZARD"), tags("BOUNDARY"), tags("SURVIVED"))
+
+[test probe]
+maxbatchsize 512
+expect ORIGINAL NORMAL HAZARD BOUNDARY SURVIVED
+run python3 -B /work/grade.py

@@ -1,0 +1,69 @@
+{
+  "models": [
+    {
+      "flags": [
+        "-DCOMPACT",
+        "-DCOUNT_ONLY"
+      ],
+      "result": "4a9773b3c73971d934584efcadc6c782024abadffb7e384d065a7f7ad8a5dfba",
+      "sources": {
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/rtl/repeat_clock.sv": "cfd2920b80c057358b0d2b766fdd599e2da1efb0fa9781e4445d178944fee517",
+        "revc/rtl/repeat_guard.sv": "0f06a9e6693280275e791b432c6a0cd7ce5b3249d76d864225e4af40453495c6",
+        "revc/rtl/repeat_short.sv": "08c313a7ce3273e57cf7e222a94c8845763e1cb1a6cf5cc821bac92054b733d4",
+        "revc/test/repeat.cpp": "9071fb7dde8f1ff0926bccf9c32a0bed115d72121095e65b75307bf070c45a81"
+      }
+    },
+    {
+      "flags": [],
+      "result": "8a7358a25942587fe4c6c7c6b0e045bda2c282e8696b7a34399c0cdd54209ea2",
+      "sources": {
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/rtl/repeat_clock.sv": "cfd2920b80c057358b0d2b766fdd599e2da1efb0fa9781e4445d178944fee517",
+        "revc/rtl/repeat_guard.sv": "0f06a9e6693280275e791b432c6a0cd7ce5b3249d76d864225e4af40453495c6",
+        "revc/test/repeat.cpp": "9071fb7dde8f1ff0926bccf9c32a0bed115d72121095e65b75307bf070c45a81"
+      }
+    },
+    {
+      "flags": [
+        "-DCOMPACT"
+      ],
+      "result": "8a7358a25942587fe4c6c7c6b0e045bda2c282e8696b7a34399c0cdd54209ea2",
+      "sources": {
+        "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+        "revc/rtl/repeat_clock.sv": "cfd2920b80c057358b0d2b766fdd599e2da1efb0fa9781e4445d178944fee517",
+        "revc/rtl/repeat_guard.sv": "0f06a9e6693280275e791b432c6a0cd7ce5b3249d76d864225e4af40453495c6",
+        "revc/rtl/repeat_short.sv": "08c313a7ce3273e57cf7e222a94c8845763e1cb1a6cf5cc821bac92054b733d4",
+        "revc/test/repeat.cpp": "9071fb7dde8f1ff0926bccf9c32a0bed115d72121095e65b75307bf070c45a81"
+      }
+    }
+  ],
+  "replay": {
+    "inputs": {
+      "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+      "revc/rtl/repeat_clock.sv": "cfd2920b80c057358b0d2b766fdd599e2da1efb0fa9781e4445d178944fee517",
+      "revc/rtl/repeat_guard.sv": "0f06a9e6693280275e791b432c6a0cd7ce5b3249d76d864225e4af40453495c6",
+      "revc/rtl/repeat_short.sv": "08c313a7ce3273e57cf7e222a94c8845763e1cb1a6cf5cc821bac92054b733d4",
+      "revc/rtl/repeat_two.sv": "f9aba294cac14ab4a7264e2a1be9dd8d8d8c134e6a762741b9151aed2a316e1c",
+      "revc/test/repeat_two.cpp": "d2744878b597bf0bc15d929fc7e3e4c3a944ae1625efb482807de53e017ec442"
+    },
+    "options": [
+      "-DCOMPACT"
+    ],
+    "original": "3c8c52649cc68adbebea09ef8a057f11e60fe8a480a18f37c86069356fde5669",
+    "result": "26743dcdec5f13d76bfe1784fb232a35247f5eee915a8633377c2409f964225b",
+    "tracks": "24f14ca2350405b8ae926bd44ef16348037132cacc86957111b511a1d4c49b0b"
+  },
+  "script": "6b221aac915c902f72eec0518f187c66ff0d25e034be08e43d40996d51028165",
+  "tables": [
+    "d7d7ba3597e1cdd1f6c03ea82f3ae9f95df2a253adb702621e67ad24c3e619d3",
+    "f1c73fcaa41dde1b93d5f2b7ee310dc56ca265d2469fc242a1240db664425f87",
+    "f33db36473c0dea928ba96ceecf507648384eebe48343ede384d592b5b04dbf9",
+    "88374e8361d63162c68e18c3832e559da0dca8fbd4fea1995a221a00be88cf49"
+  ],
+  "tools": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  }
+}

@@ -1,5 +1,9 @@
 # Motor controller decision record
 
+**D-C62 · engineering, December 15 UTC.** The first returning edge counted as one completed interval in the initial candidate. [Requalify after 16 actual valid intervals](docs/rev-c/RELOCK.md). The history-based proof rejects the original behavior. Record mutation survivors separately from detected changes.
+
+**D-C61 · engineering, December 15 UTC.** Compare a shared HX1K timing checker for two motors. It caught all 1,242 isolated 95 ns width changes and missed 207 coherent changes. Keep the [separate command comparison](docs/rev-c/REPEAT.md). Sharing halves the logic-device count and adds a common failure domain. Move the converter 5 input to PA9 to expose the system clock on PA8 for the trial.
+
 **D-C60 · engineering, December 15 UTC.** Test eight changes per millisecond with sixteen subdivisions per motor clock. The [corrected schedule](docs/rev-c/EDGE-COVERAGE.md) kept both networks within their time allowance and improved heavy-drive precision. The first pulse alone missed every third-cycle substitution. Preserve that negative control.
 
 **D-C59 · engineering, December 15 UTC.** The old fixed-period check stopped 12 healthy motors under synchronization. [Carry the scheduled period](docs/rev-c/PACED.md) into both the buffer boundary and the encoder time check. Keep an independent check of actual elapsed clocks. Common corruption and physical timing remain open.
