@@ -1,5 +1,9 @@
 # Motor controller decision record
 
+**D-C81 · engineering, December 15 UTC.** Place cooperating support axes on separate [power and command groups](docs/rev-c/CONTAINMENT.md). Two independent sections remove a shared outage under the modeled assignment. At 24 motors they add about $557 in the nine-cell, higher-ratio case before source changes. Keep a common stop and independent mechanical support.
+
+**D-C80 · engineering, December 15 UTC.** Retain the 1 mrad [friction transition](docs/rev-c/HOLD-POSITION.md) as a tested option. It improved final error on 28 of 32 loaded outputs. The force variation improved on only 18. Recheck short holds and gear parameter errors before choosing it.
+
 **D-C79 · engineering, December 15 UTC.** Keep a 12 to 1 comparison for a low-play heavy joint and retain 8 to 1 where clearance or speed matters. [Executed two-axis motion](docs/rev-c/GEARBOX.md) reduced energy at the higher reduction, yet 0.15° of modeled play tripped that drive. Preserve the existing disagreement threshold. The comparison cannot validate the ratio at short travel.
 
 **D-C78 · engineering, December 15 UTC.** Add [nine series cells and a 12 to 1 heavy drive](docs/rev-c/RAIL-CHOICE.md) to the test shortlist. They reserve both boosts at low supply and leave 1.82 V above 24 V during simulated brake release. The motion, gear, real source, disconnection and switch stress gates remain open. Keep the earlier eight-cell, 8 to 1 reference.

@@ -291,3 +291,7 @@ Run `python3 -B -m revc.economics` after `revc.distribution`. The [cost model](.
 Run `python3 -B -m revc.rail_choice` after economics. The [voltage windows](../docs/rev-c/RAIL-CHOICE.md) add nine cells and charge or discharge restrictions, 196 disconnect cases and 32 matched thermal comparisons. These are simulation proposals.
 
 Run `python3 -B -m revc.formal_run ratio` then `python3 -B -m revc.gearbox` for the [proof, mutations and 51 mirrored motion scenarios](../docs/rev-c/GEARBOX.md). See [test identities](evidence/gearbox.json) for the original and generated sources. Both clocks and mechanics run locally.
+
+Run `python3 -B -m revc.native friction` and `python3 -B -m revc.hold_position` after `revc.gearbox`. The [loaded stop tests](../docs/rev-c/HOLD-POSITION.md) cover the paired motion, static torque limits and counterexamples.
+
+Run `python3 -B -m revc.containment` to compare [shared failures and independently sized feeds](../docs/rev-c/CONTAINMENT.md). Run `python3 -B -u -m revc.check --keep-going` to attempt the complete list serially. It fails on any failed command even when later commands succeed. The default still stops at the first failure.

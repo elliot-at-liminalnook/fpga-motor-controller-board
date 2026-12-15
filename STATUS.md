@@ -160,6 +160,10 @@ A [nine-cell, 12 to 1 comparison](docs/rev-c/RAIL-CHOICE.md) reserves 133.25 A o
 
 The [three-ratio comparator](docs/rev-c/GEARBOX.md) passed the arithmetic proof and caught all three injected arithmetic faults. Both gear configurations missed a wrong ratio on a small move. The higher reduction cut net unloaded energy from 5.73 to 3.46 J. A hard simulated collision still exceeded 200 N·m.
 
+A [bounded gearbox correction](docs/rev-c/HOLD-POSITION.md) brought the number of loaded outputs settling on time from 14 to 24 of 32 in simulation. Torque variation can increase. Independent physical support and extended drift tests remain open.
+
+The [service interruption study](docs/rev-c/CONTAINMENT.md) compares 12 arrangements. Loss of one permission port can stop four individually controlled motors. Two independent sections, with separated partners, remove that shared dependence under the stated assumptions. Both mechanical support and fault isolation are unverified.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

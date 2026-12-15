@@ -40,6 +40,12 @@ The [fleet schedule](docs/rev-c/FLEET.md), [fault recordings](docs/rev-c/REPLAY.
 
 Finish the installed cost and service comparison next. Start the long serial regression by 11:00 UTC. In parallel with its low-interaction runs, assemble the trace review, test coverage, recommendation and reversal criteria. Budget the rest of the window for discrepancies and reproducibility. Keep the 17:27 UTC stop.
 
+## December 15 at 10:13 UTC
+
+The [installed cost](docs/rev-c/ECONOMICS.md), [supply choice](docs/rev-c/RAIL-CHOICE.md), [gearbox](docs/rev-c/GEARBOX.md), [loaded hold](docs/rev-c/HOLD-POSITION.md) and [shared failures](docs/rev-c/CONTAINMENT.md) now have quantitative comparisons. Nine cells and a 12 to 1 reduction warrant investigation. Slower motion, a commercial controller or two separate supplies can each change that judgment.
+
+The serial replay of commit `a8ad32a` started at 10:13:37 UTC. The local log is `revc/out/study-a8ad32a.log`. Check every result, including expected findings that disqualify a design. Finish the interactive trace review, coverage and decision record while the checks run. Account for changes since that commit in the final check. Stop the study at 17:27 UTC.
+
 ## Keep the checkpoint intact
 
 Use the [B handover](board/rev-b/HANDOVER.md), [requirements](REQUIREMENTS.md) and [decisions](DECISIONS.md) as evidence. Keep the B package, results, failed cases, source hashes and attribution together. Keep A frozen. Run heavy jobs serially. Retain all physical and release holds. No purchases, fabrication, external distribution, hardware programming or powered work.

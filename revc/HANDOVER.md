@@ -158,6 +158,10 @@ Recheck the [nine-cell option](../docs/rev-c/RAIL-CHOICE.md) at the joint. Use 2
 
 Replay the [matched gearing tests](../docs/rev-c/GEARBOX.md) before moving beyond the supply comparison. The same rotor and a higher reduction cost more reflected inertia. Test both working ratios with realistic gear play and an independent support. The dashboard can use the raw records under `revc/out/gearbox`.
 
+Compare [powered position correction](../docs/rev-c/HOLD-POSITION.md) with the unchanged task. A lower position error can hide more force variation. Preserve the load underestimate and lost-renewal cases.
+
+Use [service interruption mapping](../docs/rev-c/CONTAINMENT.md) to assign supporting pairs before fixing topology. Two independent feeds can strand usable power on the quieter side. Separate loss of new commands from immediate loss of torque.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

@@ -1,5 +1,9 @@
 # Motor controller requirements and evidence contract
 
+**C failure comparison.** Map indispensable supports to each [power, permission and command path](docs/rev-c/CONTAINMENT.md). Count shared outages and lost capacity when splitting feeds. Preserve external support through a common stop and separate treatment of stale commands.
+
+**C powered position trial.** Judge [gearbox compensation](docs/rev-c/HOLD-POSITION.md) by output position and transmitted torque under both signs of load error. Preserve command expiry, current and contact limits and independent support.
+
 **C joint comparison.** Keep the [same rotor and moving load](docs/rev-c/GEARBOX.md) when comparing reductions. Check the installed ratio independently of small commanded movements. Count the maximum travel after lost torque, gear play, sensor saturation and the impact of contact at speed.
 
 **C supply comparison.** Test the [same urgent movements and brake pull](docs/rev-c/RAIL-CHOICE.md) through the permitted source range. Separate terminal voltage during a loaded interval, fault trip, local terminal budget and individual switch stress. Preserve the higher-current controller case when changing gearing.
