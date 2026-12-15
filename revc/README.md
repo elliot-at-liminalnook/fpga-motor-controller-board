@@ -1,5 +1,7 @@
 # Reproduce the Revision C architecture study
 
+**The [force study](force/README.md) extends this checkpoint.** On the extended branch run `python3 -B -m revc.force.baseline` for the archived file check. The receipt and full commands below refer to the original `e33eba8` tree.
+
 **This is a local simulation and architecture study.** Use the [study plan](../REV-C-PLAN.md), [requirements](../REQUIREMENTS.md) and [test contract](../docs/rev-c/TRIALS.md). The [held dual controller](../board/rev-b/HANDOVER.md) supplies one test article. No new PCB, purchase or hardware operation is authorized. All power limits remain open.
 
 ## Check what ran on December 15

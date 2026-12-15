@@ -1,5 +1,7 @@
 # Start with the first millisecond of the lift
 
+**Current work follows the [precision force plan](../FORCE-PLAN.md).** Use the [new checks](force/README.md) for this branch. The earlier recommendations and receipt below describe the checkpoint at `e33eba8`. The [extended clamp test](../docs/rev-c/force/CLAMP.md) separates settling from the response to small adjustments.
+
 **Keep one processor per motor near the limb base as the leading experiment. Resolve command permission before starting any board.** The arm controller asks for legitimate changes the independent check would reject. This is a demonstrated conflict between two simulated interfaces. The arm never operated with that check enforcing its decisions.
 
 [Decision](../docs/rev-c/DECISION.md) · [Interactive comparison](../docs/rev-c/decision.html) · [Executed blocks and shortcuts](../docs/rev-c/BOUNDARIES.md) · [Ten open gates](../docs/rev-c/COVERAGE.md) · [Replay guide](README.md)
