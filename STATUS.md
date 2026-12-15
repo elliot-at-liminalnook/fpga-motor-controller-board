@@ -54,6 +54,8 @@ The [calibration study](docs/rev-c/ZERO.md) reproduced 98.224 mA of unwanted cur
 
 The [encoder acquisition study](docs/rev-c/CAPTURE.md) reproduced a false stop during gentle motion. The native replacement accepted 108 test sequences and rejected 13 damaged ones. Hardware delivery, independent observation and support remain open.
 
+The [one-axis processor assignment](docs/rev-c/TIMERS.md) matched 26 pin functions and 11 transfer requests in ST's tables. The reader handled 1,641,552 synthetic snapshots and caught 18 damaged inputs. A common freeze and a one-count midpoint change escaped. Physical timing remains unknown.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

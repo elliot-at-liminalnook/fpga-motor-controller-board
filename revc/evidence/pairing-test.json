@@ -1,0 +1,23 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "detected": 18,
+    "missed": 2,
+    "read_overlap": 17384,
+    "separate_heads": 89040,
+    "snapshots": 1641552
+  },
+  "sources": {
+    "revc/m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+    "revc/m4/pairing.h": "ffaf76bffa9a5deda9fee6ef5751779df1c2beddffbeb2e497195889e20217d0",
+    "revc/test/pairing.cpp": "b29a3f3ebc7473807c780752b54fefe8202fde82e3f641875f1a123a2f4594a6"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C processor resources, derived from SEN1 and SEN3.** Check [simultaneous sensor assignments and timer transfers](docs/rev-c/TIMERS.md) against the exact package, peripheral matrix and errata. Test data arriving on either side of the control cutoff, including buffer rollover and a common freeze.
+
 **C encoder timing, derived.** Verify motion both slower and faster than the speed-estimator window. Keep fault checks for impossible motion, missing frames, bad time order and short periods. Test coherent freezes separately against independent motion. See [encoder capture](docs/rev-c/CAPTURE.md).
 
 **C offset learning, provisional.** Establish inhibited output, independent support, negligible movement and negligible winding current before accepting current offsets. Reject stale or invalid calibration. Require evidence for each physical condition and the drift interval. Preserve the [balanced false-zero test](docs/rev-c/ZERO.md).

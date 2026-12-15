@@ -1,0 +1,19 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "comparisons": 2444,
+    "max_A": 3.63798e-11
+  },
+  "sources": {
+    "revc/plant/inline.hpp": "b6bb2936f05862ce8728f3d962bc7769eb2dae1fdf5a04c8900fc96d02f9baf8",
+    "revc/test/inline.cpp": "ac09449b5175b4d920dbc936061f909f5a21f98974d86e51d7287d32a7114ea0"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

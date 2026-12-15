@@ -112,3 +112,35 @@ These primary documents set the digital timing and converter comparisons. Obtain
 | [Texas Instruments SPRSP61C, December 2023](https://www.ti.com/lit/ds/symlink/tms320f280039c.pdf) | F280039CSPZ, pp. 1, 3, 9 CPU, ADC, PWM and filter channels. p. 89 clock bounds. pp. 159–160 filter capability and asynchronous clock-to-data limits. PDF p. 263 PZ orderable part | tms320f280039c.pdf `c9f41b1092f6635ffd360a5dfdc769e8ab80b599b0045311932e5fd1807fabdc` |
 | [Texas Instruments SPRZ496E, August 2026](https://www.ti.com/lit/er/sprz496e/sprz496e.pdf) | Silicon revision 0. pp. 11–12 stale measurements and conversion interrupts. pp. 38–39 changes to filter settings and consecutive register writes | f28003err.pdf `e90e81d95706e31babe4598605fd6274ed39272719b04c33c88e2859b50f5f6f` |
 | [Texas Instruments AMC1306M05, SBAS734D](https://www.ti.com/lit/ds/symlink/amc1306m05.pdf) | p. 12, §6.11, 15 pF load, rising clock to earliest data change and latest valid data | amc1306m05.pdf `8516d55d290034b8c2996a9b97b1d9fb1c16647e91b7dddc35dfc87bafd939aa` |
+
+## Independent robots show why torque needs an output reference
+
+These papers document other actuators. They guide the choice of tests. None supplies a friction value, control gain or performance limit for this robot. The local research copies are excluded from the repository.
+
+| Source | Experimental observation | C cache filename and SHA-256 |
+|---|---|---|
+| [Wensing et al., IEEE Transactions on Robotics, 2017, author proof](https://www.mit.edu/~pwensing/Papers/Wensing_et_al-2017-TRO.pdf) | PDF p. 10, Fig. 11 and Table I. A 100 N step with 20 kHz current control yielded 0.875 ms winding-current rise time and 3.38 ms foot-force rise time. Their estimated bandwidths were 400 and 103.7 Hz | wensing2017.pdf `839c9d00d293c638494e612e9e4e88d4c704a636a171a0804f59be575ebdf3f4` |
+| [Yu et al., arXiv 2004.00467 v1, April 2020](https://arxiv.org/abs/2004.00467v1) | PDF pp. 7–8, Figs. 11–12. Torque sweeps at 10, 15 and 20 N·m gave bandwidths of 57.8, 59.3 and 62.4 Hz. Separate back-drive test near 0.4 N·m at 1 Hz | qddhip.pdf `e459ea42d70b256f4494399952dc87b72b18b949056441365ed4a824cc448601` |
+| [Gealy et al., arXiv 1904.03815 v2, April 2019](https://arxiv.org/abs/1904.03815v2) | PDF p. 5, static torque hysteresis and Fig. 6c. The authors attributed 0.47 N·m of the measured 0.89 N·m per belt transmission to the motor's magnetic detent torque | qddarm.pdf `84068e884f00fb053bac913facadd5f5d901b5a2b3055d92095c7320a630c2da` |
+
+## A fast current change can imitate extra winding current
+
+The voltage sense leads see some fraction of the part and connection inductance. The Bourns package figures give interesting test scales. Neither the sign nor the magnitude of the transfer to the sense pair is established. A filtered result assumes a buffered differential input with known gain.
+
+| Source | Values or conditions used | C cache filename and SHA-256 |
+|---|---|---|
+| [Bourns CSS2H-3920, Rev. 12/26](https://www.bourns.com/docs/product-datasheets/css2h-3920.pdf) | pp. 1–2, 4. CSS2H-3920K-3L00F 3 mΩ, 5 W, below 5 nH. CSS2H-3920R-1L00F 1 mΩ, 8 W and CSS2H-3920R-L500F 0.5 mΩ, 9 W, both below 3 nH. All ±1%. Including copper, 75 ppm/K for this K part and 100 ppm/K for these R parts. Power ratings use terminal temperature at 70 °C | css2h3920.pdf `4e36b3476cc8242e3f8266160085f76721ed3d1ca957917758c96eefa366e8fc` |
+| [Texas Instruments INA241A, SBOSA30D](https://www.ti.com/lit/ds/symlink/ina241a.pdf) | pp. 5–7, 16 and PDF p. 28. INA241A3IDGKR gain 50 V/V, gain accuracy specified between 50 mV and supply minus 200 mV, 10 µV offset and 100 nV/K drift maxima, 39 nV/√Hz and 1.1 MHz typical. The 1 µs output hold and subsequent response to close transitions need waveform tests | ina241a.pdf as above |
+| [Texas Instruments TMCS1133, SBOSAG0E](https://www.ti.com/lit/ds/symlink/tmcs1133.pdf) | pp. 3, 8–9 and PDF p. 38. TMCS1133B5AQDVGR at 3.3 V ±10.3 A, 150 mV/A. TMCS1133A2AQDVGR and TMCS1133A1AQDVGR at 5 V ±48 and ±96 A, 50 and 25 mV/A. These output ranges do not qualify current through the package. Input noise density 130 µA/√Hz typical | tmcs1133.pdf as above |
+
+[Analog Devices' electronic load article, part 2, Fig. 5](https://www.analog.com/en/resources/technical-articles/optimizing-the-electronic-load-for-highcurrent-lowvoltage-power-supplies-part-2.html) motivates matching a filter's time constant to inductance divided by resistance. Its circuit also illustrates why a real network's gain needs checking. No publisher model or copied circuit is used.
+
+## The processor comparison needs a complete timer path
+
+The following sources cover peripheral support and instruction timing. The [resource screen](../../revc/resource_fit.py) reads selected tables directly from the two pinned ST files. The cycle estimates use executions on an instruction emulator. Actual device latency is unknown.
+
+| Source | Evidence used | C cache filename and SHA-256 |
+|---|---|---|
+| [STMicroelectronics RM0440 Rev 9, March 2025](https://www.st.com/resource/en/reference_manual/dm00355726-stm32g4-series-advanced-arm-based-32-bit-mcus-stmicroelectronics.pdf) | pp. 75, 379 and 381 device category, timer links and converter triggers. pp. 419–421 and 425 direct memory access channels and request sharing. pp. 1291–1293, 1317, 1334–1337, 1351–1353 and 1368 quadrature timer, encoder clock and capture trigger. pp. 1371–1375, 1378–1382 and 1389–1394 capture, overrun and register widths | rm0440.pdf `7f8c15bc667c46614e2c5ad0341b9eaa20e8d417f21b819b9f2dde7dfe1ae564` |
+| [STMicroelectronics DS12288 Rev 6](https://www.st.com/resource/en/datasheet/stm32g474re.pdf) and [ES0430 Rev 10](https://www.st.com/resource/en/errata_sheet/dm00500968-stm32g471xx473xx474xx483xx484xx-device-errata-stmicroelectronics.pdf) | DS pp. 35, 57–69, 73–77, 141–142. Timer width, LQFP100 assignment, function numbers, analog input class. ES pp. 10–12, 16–18. Transfer errors, concurrent conversions and prescalers | stm32g474re.pdf and stg474err.pdf as above |
+| [Arm Cortex-M4 Technical Reference Manual r0p1, 100166_0001_04, May 2020](https://documentation-service.arm.com/static/5fce431be167456a35b36ade) | pp. 30–33 Table 3-1, zero wait state instruction timing, load overlap and branch refill. pp. 67–68 floating point timing and dependency effects | armm4.pdf `7415b77eeff5d0bfa1f8f43eb4fe3e97b22b34fe76baed21d0b791f3a238eb94` |

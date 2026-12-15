@@ -1,0 +1,23 @@
+{
+  "checked": "table capacity only",
+  "clocks": "b0a883d4f41414491ce8417352aab5c8fc7edcf29745e35e008755104016a862",
+  "manual": "7f8c15bc667c46614e2c5ad0341b9eaa20e8d417f21b819b9f2dde7dfe1ae564",
+  "package": "b018e20dbe34b63a43e49365518b186ef0e0e8e899deeabc1c9f53a3a10c1add",
+  "pins": "b37b6bc22f254bedf419779a4d20a29d07179595b1cc19470afa0fe32400ebbb",
+  "program": "3d86f3c1583368ea411f1259a8ea2a87a225e1b0527d87111fb18183b1c7580e",
+  "requests": {
+    "ADC1": 5,
+    "ADC2": 36,
+    "ADC3": 37,
+    "ADC4": 38,
+    "ADC5": 39,
+    "SPI1_RX": 10,
+    "SPI1_TX": 11,
+    "SPI4_RX": 106,
+    "SPI4_TX": 107,
+    "TIM2_CH1": 56,
+    "TIM3_CH3": 63
+  },
+  "roles": 26,
+  "variant": "STM32G474VET6"
+}

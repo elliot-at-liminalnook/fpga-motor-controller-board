@@ -175,3 +175,5 @@ Run `python3 -B -m revc.m4run`, `python3 -B -m revc.m4drive` and `python3 -B -m 
 Then run `python3 -B -m revc.m4zero` and `python3 -B -m revc.residual` for [calibration and passive winding decay](../docs/rev-c/ZERO.md). Reproducing the hidden current exercises a known failure.
 
 Run `python3 -B -m revc.native edges` for [encoder timestamps](../docs/rev-c/CAPTURE.md), including counter rollover, exact timing boundaries and invalid readings.
+
+`python3 -B -m revc.resource_fit --local` rereads the [pinned ST tables](../docs/rev-c/TIMERS.md). Without `--local` the capacity test reports missing publisher files separately. `python3 -B -m revc.native pairing` compares the timed reader against independent count histories. `python3 -B -m revc.native inline` checks the current amplifier calculation. `python3 -B -m revc.native effort` checks the mechanical balance and force correction limits. These are native model tests.

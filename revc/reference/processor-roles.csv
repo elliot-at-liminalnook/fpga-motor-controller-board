@@ -1,0 +1,27 @@
+role,signal,port,lead,mode,table,alternate,notes
+Shunt U,ADC1_IN1,PA0,20,analog,59,,common fast trigger
+Shunt V,ADC2_IN2,PA1,21,analog,59,,common fast trigger
+Shunt W,ADC3_IN3,PE13,44,analog,62,,common fast trigger
+Hall U,ADC4_IN1,PE14,45,analog,62,,common fast trigger
+Hall V,ADC5_IN1,PA8,69,analog,66,,common fast trigger
+Phase U high,TIM1_CH1,PE9,40,2,62,77,independent shutdown remains external
+Phase U low,TIM1_CH1N,PB13,52,6,63,74,independent shutdown remains external
+Phase V high,TIM1_CH2,PA9,70,6,66,73,independent shutdown remains external
+Phase V low,TIM1_CH2N,PB14,53,6,63,74,independent shutdown remains external
+Phase W high,TIM1_CH3,PA10,71,6,66,73,independent shutdown remains external
+Phase W low,TIM1_CH3N,PB15,54,4,64,74,independent shutdown remains external
+Timer inhibition,TIM1_BKIN,PB12,51,6,63,74,monitor only
+Second inhibition,TIM1_BKIN2,PA11,72,12,66,73,monitor only
+Rotor A,TIM3_CH1,PC6,65,2,64,75,after receiver
+Rotor B,TIM3_CH2,PC7,66,2,65,75,after receiver
+Rotor Z,TIM3_ETR,PD2,84,2,69,76,index integration open
+Output select,SPI1_NSS,PA4,26,5,60,73,waveform unverified
+Output clock,SPI1_SCK,PA5,27,5,60,73,waveform unverified
+Output receive,SPI1_MISO,PA6,28,5,60,73,waveform unverified
+Output transmit,SPI1_MOSI,PA7,29,5,60,73,waveform unverified
+Force select,SPI4_NSS,PE3,2,5,57,77,waveform unverified
+Force clock,SPI4_SCK,PE2,1,5,57,77,waveform unverified
+Force receive,SPI4_MISO,PE5,4,5,57,77,waveform unverified
+Force transmit,SPI4_MOSI,PE6,5,5,57,77,waveform unverified
+Field bus in,FDCAN1_RX,PD0,82,9,68,76,transceiver separate
+Field bus out,FDCAN1_TX,PD1,83,9,69,76,transceiver separate

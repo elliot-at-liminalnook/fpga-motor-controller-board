@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C27 · engineering, December 15 UTC.** Keep separate position and time captures for the [processor comparison](docs/rev-c/TIMERS.md). One request cannot serve both active transfers. A viable pin allocation still needs proof of capture timing and independent motion evidence.
+
 **D-C26 · engineering, December 14.** Separate speed estimation from capture validation. The [processor fixture](docs/rev-c/CAPTURE.md) reported a fault at 0.1 rad/s. Keep the five-millisecond estimator limit and high-speed timing veto. The new stage identifies slow intervals without delivering an invalid estimate.
 
 **D-C25 · engineering, December 14.** Require independent substantiation before subtracting a learned zero. [A false preload](docs/rev-c/ZERO.md) induced 98.224 mA on a zero request with no diagnostic. A shorted winding can carry current under slow movement long after the expected settling time. Leave the physical method open.
