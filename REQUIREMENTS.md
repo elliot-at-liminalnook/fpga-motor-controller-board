@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C combined-path evidence.** Repeat timing and motion together after changing the sensor, converter window or encoder service. Identify an unintended braking current separately from a missed deadline. Keep [the high-speed failures](docs/rev-c/JOINED.md) and state the initial shaft angle in motion checks.
+
 **C sensing evidence.** For each range, separate the actual winding peak, rotating mean, apparent current, low-frequency noise and delivered joint force. Include amplifier hold, transfer inductance, trigger timing, common calibration errors and false trips in the comparison. Preserve [the failure cases](docs/rev-c/TRIGGER.md). The filter and sampling choices are engineering trials.
 
 **C integration, derived from SEN1, SAF1, SAF4 and CTL1.** Budget the [executed encoder reader](docs/rev-c/SERVICE.md) and current calculation together. Verify the final pulse on each axis when the local task [withdraws a command](docs/rev-c/DYNO.md). Include a silent command source, an explicit disable, and a delayed processor.

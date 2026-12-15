@@ -1,0 +1,17 @@
+case,base,fine,change_mA,peak_A,inside
+H_base_3_8_zero_4.0_45.0_trimmed_early_ok,mean-in,mean-in,-0.7423267,-0.000477,0
+H_base_3_8_work_4.0_45.0_trimmed_early_ok,mean-in,mean-in,4.554,0.00203,0
+H_live_3_8_zero_4.0_45.0_trimmed_early_ok,mean-in,mean-in,-0.7423267,-0.000477,0
+H_live_3_8_work_4.0_45.0_trimmed_early_ok,mean-in,mean-in,4.554,0.00203,0
+H_short_3_8_zero_4.0_45.0_trimmed_early_ok,mean-in,mean-in,-0.7423267,-0.000477,0
+H_short_3_8_work_4.0_45.0_trimmed_early_ok,mean-in,mean-in,4.554,0.00203,0
+H_freeze_3_8_zero_4.0_45.0_trimmed_early_ok,mean-out,mean-out,-5.640611,-0.000477,0
+H_freeze_3_8_work_4.0_45.0_trimmed_early_ok,mean-in,mean-in,6.597,0.00192,0
+H_base_5_9_zero_4.0_45.0_trimmed_early_ok,mean-out,mean-out,3.31467,-0.000638,-10
+H_base_5_9_work_4.0_45.0_trimmed_early_ok,mean-out,mean-out,14.611,-0.000157,0
+H_live_5_9_zero_4.0_45.0_trimmed_early_ok,mean-in,mean-in,-0.18091,-0.000638,0
+H_live_5_9_work_4.0_45.0_trimmed_early_ok,mean-in,mean-in,-0.441,-0.000343,0
+H_short_5_9_zero_4.0_45.0_trimmed_early_ok,mean-in,mean-in,-0.185171,-0.000638,0
+H_short_5_9_work_4.0_45.0_trimmed_early_ok,mean-in,mean-in,-11.92,-0.000379,0
+H_freeze_5_9_zero_4.0_45.0_trimmed_early_ok,mean-out,mean-out,0.61563,-0.000638,0
+H_freeze_5_9_work_4.0_45.0_trimmed_early_ok,mean-out,mean-out,-2.755,-0.000365,0

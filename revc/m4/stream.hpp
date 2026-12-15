@@ -22,7 +22,7 @@ struct Earlier: Coupling {
     std::string injection;
     TraceCost::Window acquisition{};
     Earlier(Collector& a,TraceCost& x,TraceCost& y):capture(a),receiver(x),controller(y) {}
-    double acceleration=0.,elapsed=0.;
+    double acceleration=0.,elapsed=0.,initial_position=0.;
     bool imposed() const override {return acceleration==0.;}
     void motion(Circuit& c,double dt) override {
         if(!acceleration)return;
@@ -36,6 +36,7 @@ struct Earlier: Coupling {
               which<=1 && stamp_limit>=150 && count_limit>=150 &&
               stamp_limit<=240 && count_limit<=240,"timing inputs");
         early=which;
+        initial_position=c.motor.joint.q;
         midpoint=unsigned(std::lround(ticks/2-c.ctrl.shift-c.ctrl.tau/tick));
         const unsigned n=c.ctrl.cfg.n;
         require(n>=3 && n<=20 && c.ctrl.feed==2 &&
@@ -114,8 +115,13 @@ struct Earlier: Coupling {
     bool report(Circuit& c,int k,double current,double peak) override {
         auto& h=c.ctrl;
         if(acceleration>0. && k+1==c.frames) {
-            double expected=c.speed*((c.frames-27)*frame_s-.5*std::abs(c.speed)/acceleration);
-            require(std::abs(c.motor.joint.q-expected)<1.e-6 && c.motor.joint.w==c.speed,
+            double duration=(c.frames-27)*frame_s;
+            double ramp=std::min(duration,std::abs(c.speed)/acceleration);
+            bool complete=duration>std::abs(c.speed)/acceleration;
+            double target=complete?c.speed:std::copysign(ramp*acceleration,c.speed);
+            double expected=initial_position+target*(duration-.5*ramp);
+            bool settled=complete?c.motor.joint.w==c.speed:std::abs(c.motor.joint.w-target)<1.e-8;
+            require(std::abs(c.motor.joint.q-expected)<1.e-6 && settled,
                     "imposed acceleration trajectory");
         }
         auto control=controller.finish(h.instructions);

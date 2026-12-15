@@ -60,6 +60,8 @@ Use the [running reader tests](../docs/rev-c/SERVICE.md) when budgeting the proc
 
 Carry [the measured-path model](../docs/rev-c/INLINE.md), [backup noise](../docs/rev-c/NOISE.md) and [timing holdouts](../docs/rev-c/TRIGGER.md) together. Compare six groups at 60 kHz against ten at 100 kHz on H. Test the full capture deadline and keep the common half-gain failure. The shunt's actual transfer inductance is unknown.
 
+Use [the combined Arm fixture](../docs/rev-c/JOINED.md) for proposed sensor changes. At 47.74 rad/s the held readings explain most of the 100 kHz braking in the model. Keep the unknown filter transfer and rearming under short pulses in scope.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

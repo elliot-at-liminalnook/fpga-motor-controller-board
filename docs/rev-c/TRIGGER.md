@@ -32,3 +32,5 @@ A further 15 cases per frequency use a 70° start, speeds through 39 rad/s and u
 The time between the final conversion and next update is about 2,716 processor clocks for six groups or 2,432 for ten, after 13 converter clocks. The [earlier encoder trial](SERVICE.md) used seven groups. These time budgets alone cannot show that the full application meets its deadline.
 
 Run `python3 -B -m revc.phase` to repeat selection and challenge in that order. The [manifest](../../revc/evidence/phase.json) includes the code and raw response hashes. Keep the missed cases when evaluating other sensors.
+
+The [combined processor test](JOINED.md) now executes both paths with those timings. At high speed the held readings affect the 100 kHz case more strongly.

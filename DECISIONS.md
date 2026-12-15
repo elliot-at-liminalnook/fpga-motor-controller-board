@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C31 · engineering, December 15 UTC.** Advance the six-group, 60 kHz processor for comparison. Under the same [capture and sensing test](docs/rev-c/JOINED.md) its worst modeled timing margin was 1,091 clocks and its largest small-command mean error in the 24 motion cases was 8.46 mA. At 100 kHz a 47.74 rad/s zero command led to 0.315 A of braking. Keep 100 kHz as a separate option where winding peaks justify better sensing.
+
 **D-C30 · engineering, December 15 UTC.** Trial a second shunt for the light joint and six synchronized groups per 50 µs on the heavy drive. The [noise screen](docs/rev-c/NOISE.md) found 9 false stops in 16 simulated magnetic-sensor idle runs. The [amplifier hold](docs/rev-c/INLINE.md) reversed a −50 mA request with seven groups. The [new timing](docs/rev-c/TRIGGER.md) still missed with one tick of shift, imperfect filtering or an incorrect response time. Keep independent analog protection and the common gain failure open.
 
 **D-C29 · engineering, December 15 UTC.** Process encoder records [at the current window midpoint](docs/rev-c/SERVICE.md) while the converters finish. Keep the 5 ms command timeout for a separate source-loss test. A local task fault must also [write the disable explicitly](docs/rev-c/DYNO.md). Silent withdrawal lost 4.95 ms. The revised supervisor removed this delay in the executable comparison.

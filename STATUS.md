@@ -62,6 +62,8 @@ The [joint response study](docs/rev-c/EFFORT.md) found a 4.42× peak near 164 Hz
 
 The [current sensor comparison](docs/rev-c/NOISE.md) favors a second shunt on the light job. A [delayed reading](docs/rev-c/INLINE.md) reversed a small request on the heavy job. [Trigger changes](docs/rev-c/TRIGGER.md) restored the nominal mean, with misses under a 24 ns shift or filter mismatch. Both 60 A trials exceeded the provisional 62 A winding peak boundary.
 
+[The combined sensor and encoder test](docs/rev-c/JOINED.md) reproduced 129,570 updates without a modeled deadline miss outside the injected failures. At 47.74 rad/s the 100 kHz option braked on zero demand. Both switching rates still missed a shared gain error.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
