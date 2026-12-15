@@ -49,6 +49,7 @@ COMMANDS=[
     'revc.native packed','revc.alignment','revc.epoch',
     'revc.width_budget','revc.staged','revc.capture_budget','revc.quick_capture','revc.monitor_mux',
     'revc.messages','revc.route','revc.queue_faults','revc.network_clock','revc.bus_time','revc.bus_edge','revc.fleet',
+    'revc.intention','revc.batches','revc.intent_budget',
     'revc.stiffness','revc.native servo','revc.native loadcell','revc.native transfer','revc.joint','revc.tactile','revc.transfer',
 ]
 

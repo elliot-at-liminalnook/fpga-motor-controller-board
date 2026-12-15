@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Proposed C direction check.** In torque mode bind an independent signed current reference to its motor, calibration, clock and session. Check every group member before publication. Reject stale history without extending permission. Preserve [coherent reversals and late sensor delivery](docs/rev-c/INTENT.md) as failure cases. A checksum cannot establish authorized intent.
+
 **Proposed C service test.** Compare [24 and 48 motors](docs/rev-c/FLEET.md) under the same motion and recording rates. Track application, state return and optional recording deadlines separately. Retain signed motor intent where direction monitoring is claimed. Battery allowances alone cannot provide it.
 
 **Proposed C bus check.** Budget [individual frame limits](docs/rev-c/BUS-TIMING.md) and actual bit rates. Require a fixed-rate hardware timebase and independent timeout for ambiguous epochs. Verify transmitter echo and remote reception separately. No connector, transceiver or clock has passed a harness test.

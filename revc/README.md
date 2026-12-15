@@ -237,3 +237,5 @@ Run the [message, queue and mutation checks](../docs/rev-c/COMMANDS.md#reproduce
 Run `python3 -B -m revc.network_clock`, `python3 -B -m revc.bus_time` and `python3 -B -m revc.bus_edge` for the [clock, pin, frame and edge calculations](../docs/rev-c/BUS-TIMING.md). The clock replay needs the recorded pulse workloads. No bus hardware is exercised.
 
 Run `python3 -B -m revc.fleet` for the [24- and 48-motor schedules](../docs/rev-c/FLEET.md). Separate [motion](evidence/fleet-motion.csv), [power](evidence/fleet-power.csv) and [commercial service](evidence/fleet-native.csv). The formulas budget simulated queues and transfers, without protocol hardware.
+
+After `revc.alignment` and the capture results, run `python3 -B -m revc.intention`, `python3 -B -m revc.batches`, then `python3 -B -m revc.intent_budget`. See [signed current and monitor slots](../docs/rev-c/INTENT.md) for the test boundaries.

@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C54 · engineering, December 15 UTC.** Test a separate four-motor current reference and reduce register spills in the monitor. The [processor study](docs/rev-c/INTENT.md) estimates completion by 878 µs under one retry and two preemptible slots. A shared wrong source can still reverse a drive. The estimator does not cover spring contact or battery service.
+
 **D-C53 · engineering, December 15 UTC.** Advance switched Ethernet with four local serial drives and compare EtherCAT with separate serial engines. The [fleet trial](docs/rev-c/FLEET.md) leaves 508 and 224 µs respectively at 48 motors under isolated conditions. Keep the commercial estimate separate. Provide an independent path for intended motor direction and test its membership before relying on grouped messages.
 
 **D-C52 · engineering, December 15 UTC.** Screen two motors per 1/5 Mbps CAN FD motion link. Try separate 30 MHz clocks and a 48-pin monitor. The [bus timing check](docs/rev-c/BUS-TIMING.md) found a pin conflict on the 32-pin device and a variable timestamp unit on the motor processor. Keep the hardware selection open until a loaded harness and startup test establish margin.

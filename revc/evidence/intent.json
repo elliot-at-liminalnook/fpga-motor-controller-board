@@ -1,0 +1,159 @@
+{
+  "checks": "3948f6164d64bcb0bc5c477d1a5fe4c2bd857fb94e76f3d60ac70e93f8979534",
+  "code": {
+    "args": [
+      "clang-23",
+      "--target=thumbv6m-none-eabi",
+      "-mcpu=cortex-m0plus",
+      "-mthumb",
+      "-mfloat-abi=soft",
+      "-std=c11",
+      "-O3",
+      "-ffp-contract=off",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-nostdinc",
+      "-Werror",
+      "-Wall",
+      "-Wextra",
+      "-c"
+    ],
+    "assembly": "89270482b6d52310bf31a314399f7d5a1991beb224e76d33017eb5c9f53a89b7",
+    "bytes": 2476,
+    "code": "3c6d9489ad7eb355632276356a7affb9e8e2989ec1c52fd81073b9ed9b7fe2d9",
+    "source": "bbab3d3dc0526561995c9ba770e0ce20c13dc3ee86ea2412bb2942ff2a7da173"
+  },
+  "counterpart": "7818c3f8a3c228796ed8464ed058cd61861c14bd624466fd79a5ecade96d1083",
+  "counts": {
+    "arrival": [
+      4,
+      7
+    ],
+    "bad_configuration": [
+      0,
+      9
+    ],
+    "bad_history": [
+      0,
+      8
+    ],
+    "bit_flip": [
+      0,
+      384
+    ],
+    "coherent_reversal": [
+      4,
+      0
+    ],
+    "different_session_or_map": [
+      0,
+      4
+    ],
+    "duplicate_or_reserved": [
+      0,
+      20
+    ],
+    "header": [
+      0,
+      10
+    ],
+    "length": [
+      0,
+      51
+    ],
+    "magnitude": [
+      8,
+      8
+    ],
+    "peripheral": [
+      0,
+      32
+    ],
+    "ramp": [
+      1200,
+      0
+    ],
+    "rate": [
+      8,
+      8
+    ],
+    "sequence": [
+      0,
+      4
+    ],
+    "session_edge": [
+      5,
+      1
+    ],
+    "signed_extreme": [
+      0,
+      8
+    ],
+    "target": [
+      0,
+      6
+    ],
+    "valid": [
+      1,
+      0
+    ],
+    "wrong_member": [
+      0,
+      8
+    ]
+  },
+  "entries": 1798,
+  "host": [
+    "g++",
+    "-B/usr/bin/",
+    "-std=c++17",
+    "-ffp-contract=off",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/arch/usr/include",
+    "-L/arch/usr/lib"
+  ],
+  "libraries": {
+    "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+    "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+  },
+  "method": "98376271809c1ecc632447fe46341b4f44c327593de8b0ebc48c343dc4d86daf",
+  "on_bus_ns": 135400,
+  "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+  "peaks": {
+    "busy": 2458,
+    "instructions": 1379,
+    "literals": 7,
+    "ordinary": 1945,
+    "redirects": 89,
+    "slow": 3842,
+    "words": 456
+  },
+  "shared_objects": [
+    "ld-linux-x86-64.so.2",
+    "libLLVM.so.23.1",
+    "libc.so.6",
+    "libclang-cpp.so.23.1",
+    "libdebuginfod.so.1",
+    "libm.so.6",
+    "libstdc++.so.6",
+    "libzstd.so.1"
+  ],
+  "sources": {
+    "intention.c": "bbab3d3dc0526561995c9ba770e0ce20c13dc3ee86ea2412bb2942ff2a7da173",
+    "processor.hpp": "dcf68518159ca27bef6bad58580233f4be99c009d742da80dc2726df09dacb43",
+    "test_intention.cpp": "7955921f73457f341c02541bad91d129032ebffbb39c543f2d528cdc950f4fa5",
+    "watch.c": "3d40c40c929a4b5d1fabf62ebb3b80dcb7d44d64b0bc5e1c79662d74a743105e"
+  },
+  "test_inputs": "fc08901020cdb8150eeaffdcfdde98d6f92a46a6aec958ad8cb6ce609501493a",
+  "tools": {
+    "clang-23": "clang version 23.1.7",
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+    "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+  }
+}

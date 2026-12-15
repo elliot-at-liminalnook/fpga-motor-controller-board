@@ -106,6 +106,8 @@ Use the [per-axis packet and queue](../docs/rev-c/COMMANDS.md) for the transport
 
 [D-C53](../docs/rev-c/FLEET.md) compares direct, switched and EtherCAT arrangements with independent battery service. Use the [timing inputs](evidence/fleet.json) for follow-up tests. Signed intent was an input in the earlier observer. Grouping can save time but still needs independent authority, freshness and failure tests. Keep communication and power-support outages distinct.
 
+[D-C54](../docs/rev-c/INTENT.md) adds [compiled permission checks](m0/intention.c) and 20 interpolated references per 1 ms torque target. Use the [processor timing estimates](evidence/intent-budget.json) with the 48-pin monitor. Guard the tables from partial publication. A coherent reversal at both inputs remains possible.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
