@@ -64,6 +64,8 @@ The [current sensor comparison](docs/rev-c/NOISE.md) favors a second shunt on th
 
 [The combined sensor and encoder test](docs/rev-c/JOINED.md) reproduced 129,570 updates without a modeled deadline miss outside the injected failures. At 47.74 rad/s the 100 kHz option braked on zero demand. Both switching rates still missed a shared gain error.
 
+[Magnetic feedback](docs/rev-c/MAGNETIC.md) met 56 calibrated means in seven-group motion tests but [temperature drift](docs/rev-c/STILL.md) missed 54 of 72 heavy stationary cases across magnetic variants. A [shunt timing correction](docs/rev-c/EXTREMA.md) reduced sensitivity to the filter without eliminating misses. Neither path resolves shared measurement faults.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

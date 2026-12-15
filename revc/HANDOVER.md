@@ -62,6 +62,8 @@ Carry [the measured-path model](../docs/rev-c/INLINE.md), [backup noise](../docs
 
 Use [the combined Arm fixture](../docs/rev-c/JOINED.md) for proposed sensor changes. At 47.74 rad/s the held readings explain most of the 100 kHz braking in the model. Keep the unknown filter transfer and rearming under short pulses in scope.
 
+Retain [the periodic shunt analysis](../docs/rev-c/EXTREMA.md), [magnetic alternative](../docs/rev-c/MAGNETIC.md) and [fixed-angle challenge](../docs/rev-c/STILL.md). A good response to a 50 mA change can coexist with 40 mA constant bias. Evaluate actual transfer memory, independent protection, reference drift and common failures before advancing.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

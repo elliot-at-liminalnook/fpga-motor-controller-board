@@ -1,0 +1,13 @@
+case,first,second,change_mA,change_peak_A
+H_refine1_7_step_neg_1.0_93.0_early_ok,mean-in,mean-in,-0.811435,-0.000911
+H_refine1_7_step_work_1.0_93.0_early_ok,mean-in,mean-in,0.725,-0.000132
+H_refine1_7_step_peak_1.0_93.0_early_ok,mean-in,mean-in,0.849,0.000566
+H_refine1_7_tone_neg_1.0_93.0_early_ok,mean-in,mean-in,-0.398718,-0.000873
+H_refine1_7_tone_work_1.0_93.0_early_ok,mean-in,mean-in,-2.568,-0.000127
+H_refine1_7_tone_peak_1.0_93.0_early_ok,mean-in,mean-in,0.348,0.004922
+H_refine1_20early_step_neg_1.0_93.0_early_ok,mean-in,mean-in,-0.452184,-0.0008638
+H_refine1_20early_step_work_1.0_93.0_early_ok,mean-in,mean-in,0.613,-0.000112
+H_refine1_20early_step_peak_1.0_93.0_early_ok,mean-in,mean-in,-1.159,0.000557
+H_refine1_20early_tone_neg_1.0_93.0_early_ok,mean-in,mean-in,2.646374,-0.0008908
+H_refine1_20early_tone_work_1.0_93.0_early_ok,mean-in,mean-in,0.324,-0.000113
+H_refine1_20early_tone_peak_1.0_93.0_early_ok,mean-in,mean-in,0.135,0.000496

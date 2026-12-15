@@ -1,0 +1,37 @@
+{
+  "assumptions": "2551509e54dd99ce40b56a717f485ddde308f9f73ffda5bd2f2d5ec44a9291a1",
+  "figures": [
+    "6-7",
+    "6-8",
+    "6-11",
+    "6-12"
+  ],
+  "input": "2a5d4408fae0a705495db52f34a8f2451ec6cd3674a5274ebb0a96639dcd92dd",
+  "model": "ae7d312e7696df26a4323c23edce81649a742aaca0a5ecd763b86941d07ae5b8",
+  "page": 11,
+  "paths": {
+    "fall": [
+      467,
+      480,
+      481
+    ],
+    "magnitude": [
+      525,
+      584
+    ],
+    "phase": [
+      586,
+      645
+    ],
+    "rise": [
+      434,
+      447,
+      448
+    ]
+  },
+  "reports": {
+    "hall-frequencies": "f9edfb847cf1e05df473514392f288e5f7cb3bf06eef04ceb508a8bdc2ed08fe",
+    "hall-response": "dd114f0744662718e5244fa7b8ba43f6db258875d1dcab3afc5cc44728ccc456"
+  },
+  "tool": "pdftocairo version 26.12.0"
+}

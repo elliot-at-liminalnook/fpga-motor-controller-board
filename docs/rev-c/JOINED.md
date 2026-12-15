@@ -37,3 +37,5 @@ The [group comparison](../../revc/evidence/reach-groups.csv) supports a causal r
 The [16 step refinements](../../revc/evidence/reach-steps.csv) preserved the grades at +47.74 rad/s. Shrinking the electrical integration step from 27.78 to 6.94 ns changed the mean by up to 14.61 mA, the peak by up to 2.03 mA and the number of readings in a hold by ten. The near-threshold passes need more evidence. The large braking bias persisted.
 
 Run `python3 -B -m revc.joined` and `python3 -B -m revc.reach`. The [combined manifest](../../revc/evidence/joined.json) and [speed manifest](../../revc/evidence/reach.json) include source, instruction and trajectory hashes. The acceleration check includes the initial shaft position. An earlier version incorrectly assumed all ramps started at zero angle. The original seven-group reference results reproduced after the fix.
+
+The [shunt timing correction](EXTREMA.md) and [magnetic primary](MAGNETIC.md) challenge the zero-inductance assumption in different ways. The [stationary comparison](STILL.md) measures bias remaining after a 60 K change.

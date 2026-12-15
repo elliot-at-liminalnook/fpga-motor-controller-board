@@ -1,0 +1,7 @@
+case,base,fine,delta_mA,delta_peak_A
+H_step1_0.5_0.8_3_0_neg_-1.0_17.0_trimmed_early_ok,mean-in,mean-in,1.180278,-0.000935
+H_step1_0.5_0.8_3_0_neg_2.5_17.0_trimmed_early_ok,mean-in,mean-in,2.728116,-0.0006691
+H_step1_1.0_1.2_3_15_neg_-1.0_17.0_trimmed_early_ok,mean-in,mean-in,-1.281463,-0.000935
+H_step1_1.0_1.2_3_15_neg_2.5_17.0_trimmed_early_ok,mean-out,mean-out,1.111282,-0.0006854
+H_step1_2.9_0.8_3_3_neg_-1.0_17.0_trimmed_early_ok,mean-in,mean-in,0.975905,-0.0009107
+H_step1_2.9_0.8_3_3_neg_2.5_17.0_trimmed_early_ok,mean-out,mean-out,0.677335,-0.0006756

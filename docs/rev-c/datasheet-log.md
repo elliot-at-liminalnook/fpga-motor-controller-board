@@ -163,3 +163,19 @@ Direct command-line requests returned HTTP 403. The model link on the publisher'
 ## Both circuit solvers accept nonlinear charge
 
 The simulator adapter evaluates the manufacturer's signed charge expressions and supplies charge to each solver. Temperature enters the device parameters before simulation. See [ngspice 47 manual](https://ngspice.sourceforge.io/docs/ngspice-47-manual.pdf), section 3.3.9, pp. 83–84, SHA-256 `6be9ad36be99dc3234dc44464cce6a38ba2e98266539dda5bae3212752e036ca` for ng47.pdf. See the [Sandia Xyce 7.10 Reference Guide](https://xyce.sandia.gov/download/2068/?tmstv=1754510749), SAND2025-05993, May 2025, pp. 188–189, SHA-256 `eba031cc061ce5034e5faa8870527490122fc508c58be010a9b0157a766bf254` for xyce710.pdf.
+
+## The reference board and driver use different dead-time guidance
+
+The [EPC90156 measurements](https://epc-co.com/epc/Portals/0/epc/documents/guides/EPC90156_qsg.pdf#page=9) specify 10 ns in Table 2. The driver's manufacturer recommends at least 30 ns between input commands in its own example. Keep the published waveform case separate from a candidate drive. The public schematic contains interactive metadata. Only static text and rendered pages were used.
+
+| Source | Evidence used | C cache filename and SHA-256 |
+|---|---|---|
+| [EPC90156 schematic, March 2024](https://epc-co.com/epc/Portals/0/epc/documents/schematics/EPC90156_Schematic.pdf) | Power stage sheet 2, Revision 1.0, R80 and R82 at 1 Ω, R81 and R83 at 0.47 Ω, optional diodes empty, seven 220 nF capacitors. Sheets 3 and 5 show a 5 V regulator, zero-ohm supply link beside an empty diode, a 4.7 V label, synchronous bootstrap and 100 nF capacitor C81. Voltage at the gate supply under load is uncertain. | epc156ckt.pdf `8108acdec84306bbe9b0a075f3e2b89b9fe022daec2ec1fc9bbbde388ca09b0b` |
+| [uPI Semiconductor uP1966E DS-P0100, May 2021](https://www.upi-semi.com/wp-content/uploads/2022/01/uP1966E-DS-P0100.pdf) | pp. 1, 5, 7–9. uP1966EFBB, separate output paths, 30 ns dead-time guidance, absolute phase and bootstrap limits, output resistance and transition times | up1966e.pdf `c67fcfe8cf88a6a3ebeeb8ec124d4bba1ed67e2dd727b1a70535d8bf1e0a80f7` |
+| [EPC-hosted uPI uP1966E DS-F0000](https://epc-co.com/epc/Portals/0/epc/documents/datasheets/uP1966E_datasheet.pdf) | pp. 5 and 7–8. Same 30 ns recommendation. At 5 V, 25 °C and 500 mA the typical resistances are 0.7 Ω source and 0.4 Ω sink. At 3 nF the typical rise and fall times are 8 and 4 ns. Delay mismatch up to 6 ns | up1966e_epc.pdf `82d82a017f2e2b002289d94a8dadd7c1b4eebc7773221b4371543a42e68850ce` |
+
+## The voltage taps and the dynamic current response require separate evidence
+
+[Isabellenhütte BVR, September 12, 2024, pp. 1–3](https://www.isabellenhuette.com/hubfs/Files/Data-sheets/BVR.pdf) gives four contacts, an inductance below 3 nH and a BVR-Z-R0005-1.0 option. Its 0.5 mΩ element lists ±20 ppm/K from 20 to 60 °C, 8 K/W internal thermal resistance and 5 W at 100 °C. This does not specify the assembled transfer inductance. Local file `bvr.pdf` has SHA-256 `9857aba14c3a37060c6c890a8e827d0edc115edb7efd1439101042e5ac47123b`.
+
+[Texas Instruments TMCS1133, SBOSAG0E, May 2026, p. 11](https://www.ti.com/lit/ds/symlink/tmcs1133.pdf#page=11) contains Figures 6-7 and 6-8 for frequency response and Figures 6-11 and 6-12 for step response. See pp. 8–9 for gain, noise, offset and timing conditions and p. 17 for transient definitions and the common-mode test. The [source manifest](../../revc/reference/current-sources.csv) pins the original PDF. Only derived fit coefficients, error statistics and selected scale checks are retained. No figure or vendor model is redistributed.

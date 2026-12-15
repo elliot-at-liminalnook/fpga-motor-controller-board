@@ -189,3 +189,5 @@ Use `python3 -B -m revc.acquired`, `python3 -B -m revc.service` and `python3 -B 
 Run `python3 -B -m revc.quiet`, `python3 -B -m revc.kelvin`, `python3 -B -m revc.frontend`, `python3 -B -m revc.sensing` and `python3 -B -m revc.phase` in sequence. The [noise screen](../docs/rev-c/NOISE.md) separates analytical and seeded estimates. The [inline circuit](../docs/rev-c/INLINE.md) and [trigger tests](../docs/rev-c/TRIGGER.md) preserve the failed cases and raw stimulus hashes.
 
 `python3 -B -m revc.joined` executes both Arm functions with the switched sensors. `python3 -B -m revc.reach` changes the assumed response and repeats the faster motion. The [combined report](../docs/rev-c/JOINED.md) covers both.
+
+Run `python3 -B -m revc.extrema` for [shunt timing](../docs/rev-c/EXTREMA.md). Run `python3 -B -m revc.hall_response --local` for the pinned TI plot readback, then `python3 -B -m revc.magnetic`, `python3 -B -m revc.magnetic_test` and `python3 -B -m revc.still`. Compare the [magnetic trials](../docs/rev-c/MAGNETIC.md) with [stationary drift](../docs/rev-c/STILL.md).

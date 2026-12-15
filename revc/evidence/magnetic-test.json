@@ -1,0 +1,182 @@
+{
+  "assembly": "72703a369cca16782921222fbbc726f5e14cb19ff48f95c2cc758cbeeeaa3e5e",
+  "code_hash": "103596b998a19c3d6a958be8ce6831abe6473cf7347a92fb8ab1c6c0291461fc",
+  "compile": [
+    "clang-23",
+    "--target=thumbv7em-none-eabi",
+    "-mcpu=cortex-m4",
+    "-mthumb",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-std=c11",
+    "-O3",
+    "-ffp-contract=off",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-nostdinc",
+    "-Werror",
+    "-Wall",
+    "-Wextra",
+    "-c"
+  ],
+  "function_bytes": 2516,
+  "input_output": [
+    {
+      "index": 0,
+      "stimulus": "b9ac3d9c132fa97563b1b497740c92ca94515a7d7ec170294d5877dc039a3ee7",
+      "trajectory": "773a136844907530a07b13483c85c59d1dc54a4c09e55b69dfc00817f142c956",
+      "trials": 48
+    },
+    {
+      "index": 48,
+      "stimulus": "63b3aa4bdea0759305a78d999a7632d50581533510c38fbb121613fe6d40ea1a",
+      "trajectory": "0a75ae4f99911d8c641878f11454d3b13410277ef5ccf563ab79afc48266485a",
+      "trials": 48
+    },
+    {
+      "index": 96,
+      "stimulus": "c51dc27810c4f84b17a3ee01d95067ed8f428d92f50e0ea3392c46486a6d0e69",
+      "trajectory": "cab6b946bf53aea6ea8c042f045ba541d294980178fa82c3a8bc910fdfb2ed26",
+      "trials": 48
+    },
+    {
+      "index": 144,
+      "stimulus": "d4adb019643e1aaef867f70301f1bb7b27c29dee74506658e4ae35cc9d67deb6",
+      "trajectory": "4e51b9447de51953304d7145fb23278a96b0e6f31c44b438fa0932e3d76fadeb",
+      "trials": 48
+    },
+    {
+      "index": 192,
+      "stimulus": "b4b8c782348ad93328dcf627505cc806ec630065128b773802ec16e90f5e98b8",
+      "trajectory": "2fb7937951bbb11f17706620c397a1c8636b475119f970972feb0ceaca3e7d6a",
+      "trials": 48
+    },
+    {
+      "index": 240,
+      "stimulus": "29fc4bf50083ad9055f17abf64942d0e0be83742459666ec0ba6bdfdde7bb666",
+      "trajectory": "317a76b923bb039408e8a8643ca7c93d206b8fd40c2732ceeec1472e4c896c81",
+      "trials": 48
+    },
+    {
+      "index": 288,
+      "stimulus": "ea2de65dfba6d8c79d582cf11706468537689cf967911f2a3c49bcc9a77e1827",
+      "trajectory": "9e71c0ecbdebff4e209e25134da231dfd48f450a0d59ba6b33ba6a59ba6e2fc8",
+      "trials": 48
+    },
+    {
+      "index": 336,
+      "stimulus": "7855381aed4de6b30402104b85b2c9338fce659d025a18fc66b0a450c7bd8ad1",
+      "trajectory": "bfc17f31dee1c69c28404083d464f240682fd120a6b808ec45bbac06ee01f083",
+      "trials": 48
+    },
+    {
+      "index": 384,
+      "stimulus": "a543525463aaed5bc1cf647caee67f7be596c3243482a0821e82f4d91721520d",
+      "trajectory": "7ffbdbc3b61a794190f48d7466523573e2204e45ea3b1af2baa78c78c00edbab",
+      "trials": 48
+    },
+    {
+      "index": 432,
+      "stimulus": "902392f2b8d1930d394bab35914cdfa86a839284642105b8b6092164ff9ec989",
+      "trajectory": "ce8f6b3e696732899c6d10c076c0dea70507f2b0567258de258e22f2113cb104",
+      "trials": 48
+    },
+    {
+      "index": 480,
+      "stimulus": "a0d1223d3e1704cb3fe7e3f7518fa842be363f9b78cb3f74a9cdbbf14879ee51",
+      "trajectory": "20b84ba8d1793f707d911f524c3165f62927282bb66dbebee2c21e09ecea08d4",
+      "trials": 48
+    },
+    {
+      "index": 528,
+      "stimulus": "25c98cfdb51171515e32991447731fc43c265a8aeb30eb0e103bdd7b4e799f25",
+      "trajectory": "a7d8e6af1ea9079d6d1b0c6522929eeeb9011e090e440146e6cdc122fe368dc4",
+      "trials": 8
+    }
+  ],
+  "libraries": {
+    "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+    "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+  },
+  "native": [
+    "g++",
+    "-B/usr/bin/",
+    "-std=c++17",
+    "-ffp-contract=off",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/arch/usr/include",
+    "-L/arch/usr/lib"
+  ],
+  "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+  "profiles": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+  "reader": {
+    "assembly": "38f8bd1b90eb719f80a0cf482d82ea32803c963da2f4a42eaa8e8a6ae37b88c4",
+    "code_hash": "b38d551522e764f93b6ebd8a462db5858f95b4735a0ad1eb5f4a28e979140f64",
+    "function_bytes": 1064
+  },
+  "recipes": {
+    "acquired.py": "5bbaa815e0bb1ff0653290e237916f9efc9c00755ae07b77d49d586a08d091bd",
+    "earlier.py": "c96e985ced5e2cb88852cd231c88d39873bc8e0b06f5c57bba321037d438acef",
+    "frontend.py": "2551509e54dd99ce40b56a717f485ddde308f9f73ffda5bd2f2d5ec44a9291a1",
+    "joined.py": "4a627494eb1471f237270cafb1c8fb207930148ffc99e772cc03e3b96c786298",
+    "m4drive.py": "3809cda919489ddc49f8ad60394dba407516643658ef084ab2315f76177a718a",
+    "m4run.py": "a1e264955ee401bd188c16b661455c41b3abc4cf78168bfb4d2e0af895862629",
+    "magnetic.py": "e39d65909b50a129246c1ff6a002888c916ff77f142b3c54c3ade418f330c337",
+    "magnetic_test.py": "6b3cf5d36dc693dac0cad0afafd1bdadf7bdf030da78d14c316a6d3583464449",
+    "phase.py": "7370458f5932be16f6e56fa49d3a1e9fbb87a75059d6fb298984b8adfa0cbaa4",
+    "quiet.py": "dab2c1a6f0c13b89bc4ee5483a19f75fe3c3fdf73c13fc1dbfa23318df966756",
+    "ranges.py": "17d13942cddeaa0a56773c28f90a5a9e2c6600dbb7149cd5e4d810536a88b672",
+    "sensing.py": "fd666af884bfb8f748a3d8fe3110891b463c0d6fb49b49ffc3683e0fc963dc8a",
+    "service.py": "d3e9ad4bbe11110defe09793d9116b92b9fb94dc425f77e960711f88c67f5f6a",
+    "stage.py": "c33a79664e100bf1a9e82dc70ba074e38a84f720ce103fa9b5cc2a7a8196a20a"
+  },
+  "reports": {
+    "magnetic-groups": "cdef2e174d42d1d26fcd3d056a046763d9dd76f59408f2f1c440e7e25c050803",
+    "magnetic-refinement": "60135e1717af7a95294bcf569491982ced09c021b160ac5568bda5fff960d9f7",
+    "magnetic-test": "24f16e9754c0249401d10cfcdd7ffd3327a658a97b3a0fe04a65f688cd59564e"
+  },
+  "response": "dd114f0744662718e5244fa7b8ba43f6db258875d1dcab3afc5cc44728ccc456",
+  "shared_objects": [
+    "ld-linux-x86-64.so.2",
+    "libLLVM.so.23.1",
+    "libc.so.6",
+    "libclang-cpp.so.23.1",
+    "libdebuginfod.so.1",
+    "libm.so.6",
+    "libstdc++.so.6",
+    "libzstd.so.1"
+  ],
+  "sources": {
+    "m4/assemble.c": "4764fbdd57d89e2eca0cc0f85afc88757002d0083c2757d453f1e33fbcbde9dd",
+    "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
+    "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+    "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+    "m4/front.hpp": "7438179a52b5f81612c73a4ed75e83ef2a70fa4ecead7cae0ec1f96d2d15a562",
+    "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+    "m4/magnetic.cpp": "411e4de12aaa341074d852381e7ab8015ba27edfc81812cb8fa68cd0314fc63c",
+    "m4/magnetic.hpp": "647e60b75848d5c16f1a48811195664cedeeab778c724624505aaf98b92e663e",
+    "m4/pairing.h": "ffaf76bffa9a5deda9fee6ef5751779df1c2beddffbeb2e497195889e20217d0",
+    "m4/sampled.hpp": "1b1adb5890d0d26baa5405ddc6f32a953b95cc61ce6cd825ecdf7c4b5badfd28",
+    "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+    "m4/stream.hpp": "2e23d03a290d3dbbbb6d470729bba4585a4e5f819379743242c777562f13515c",
+    "m4/trace_cost.hpp": "4fd6f0021f1b11a0ec5d522b2d587b9e8dcddcbc3d0032946d01cf1cdd3dbbc0",
+    "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+    "plant/inline.hpp": "b6bb2936f05862ce8728f3d962bc7769eb2dae1fdf5a04c8900fc96d02f9baf8",
+    "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d"
+  },
+  "timing": {
+    "collect": "b1a1cf60ea4301f2d6b7cec3e4d3278b61e241a0f7de806234825913280238e6",
+    "step": "467c3f55bb8e051eb67f2c16c59048b1c6c7c23df434a9accb1a7cbb7fd69f14"
+  },
+  "tools": {
+    "clang-23": "clang version 23.1.7",
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+    "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+  }
+}

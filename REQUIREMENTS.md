@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C current validation.** Score the mean error at multiple stationary angles separately from the change in current, low-frequency ripple and a moving mean over a revolution. Test feedback choices on both [published sensor response models](docs/rev-c/MAGNETIC.md). Retain [all calibrated timing failures](docs/rev-c/EXTREMA.md) and [heated still cases](docs/rev-c/STILL.md).
+
 **C combined-path evidence.** Repeat timing and motion together after changing the sensor, converter window or encoder service. Identify an unintended braking current separately from a missed deadline. Keep [the high-speed failures](docs/rev-c/JOINED.md) and state the initial shaft angle in motion checks.
 
 **C sensing evidence.** For each range, separate the actual winding peak, rotating mean, apparent current, low-frequency noise and delivered joint force. Include amplifier hold, transfer inductance, trigger timing, common calibration errors and false trips in the comparison. Preserve [the failure cases](docs/rev-c/TRIGGER.md). The filter and sampling choices are engineering trials.

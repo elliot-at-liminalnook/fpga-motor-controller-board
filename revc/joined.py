@@ -7,7 +7,7 @@ from . import frontend as f, phase, sensing, earlier, ranges, m4run, acquired, s
 from .held import need,HERE,WORK,EVIDENCE,digest,canonical,data_hash
 from .baseline import tab,save,rounded
 
-EXTRA=tuple(dict.fromkeys((*f.EXTRA,*earlier.EXT)))
+EXTRA=tuple(dict.fromkeys((*f.EXTRA,*earlier.EXT,'m4/sampled.hpp')))
 
 
 @dataclass(frozen=True)
