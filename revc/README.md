@@ -337,3 +337,5 @@ Use `python3 -B -m revc.coast_room` after the held-motion traces and Mayr docume
 ## Include the circuit between the stop decision and the supporting torque
 
 Run `python3 -B -m revc.brake_interface --local` and `python3 -B -m unittest revc.test.test_brake_interface` for the [brake comparison](../docs/rev-c/BRAKE-INTERFACE.md). The original manufacturer files must match the [source log](../docs/rev-c/datasheet-log.md#coil-control-changes-the-stopping-time).
+
+Run `python3 -B -m revc.zero_codes --local` with the [pinned sources](reference/mjbots/README.md) for the [stationary zero comparison](../docs/rev-c/ZERO-CODES.md). The tests cross-check the multinomial probabilities, projection and conversions.

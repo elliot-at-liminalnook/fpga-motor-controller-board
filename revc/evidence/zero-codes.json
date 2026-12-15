@@ -1,0 +1,130 @@
+{
+  "authors": "mjbots Robotic Systems, LLC and contributors",
+  "axes": [
+    {
+      "gain": 20,
+      "groups": 1,
+      "job": "P",
+      "model": "c1",
+      "step": 20.1416015625,
+      "switching": 30000,
+      "update": 30000
+    },
+    {
+      "gain": 40,
+      "groups": 1,
+      "job": "P",
+      "model": "c1",
+      "step": 10.07080078125,
+      "switching": 30000,
+      "update": 30000
+    },
+    {
+      "gain": 50,
+      "groups": 7,
+      "job": "P",
+      "model": "custom",
+      "step": 5.37109375,
+      "switching": 60000,
+      "update": 20000
+    },
+    {
+      "gain": 20,
+      "groups": 1,
+      "job": "H",
+      "model": "x1",
+      "step": 80.56640625,
+      "switching": 15000,
+      "update": 15000
+    },
+    {
+      "gain": 40,
+      "groups": 1,
+      "job": "H",
+      "model": "x1",
+      "step": 40.283203125,
+      "switching": 15000,
+      "update": 15000
+    },
+    {
+      "gain": 20,
+      "groups": 1,
+      "job": "H",
+      "model": "n1",
+      "step": 80.56640625,
+      "switching": 20000,
+      "update": 20000
+    },
+    {
+      "gain": 40,
+      "groups": 1,
+      "job": "H",
+      "model": "n1",
+      "step": 40.283203125,
+      "switching": 20000,
+      "update": 20000
+    },
+    {
+      "gain": 50,
+      "groups": 6,
+      "job": "H",
+      "model": "custom",
+      "step": 48.828125,
+      "switching": 60000,
+      "update": 20000
+    }
+  ],
+  "commit": "dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5",
+  "count": 256,
+  "inputs": {
+    "revc/buyer_interface.py": "e1acfa901bc0f2816b8a6c83fafc7348cf0ca894850391c904def3756959f327",
+    "revc/evidence/buyer-interface.json": "b313b00744c5811142e7ba6ed6bd96b201c6483c73d01a5976bbb0ba2d655e49",
+    "revc/frontend.py": "2551509e54dd99ce40b56a717f485ddde308f9f73ffda5bd2f2d5ec44a9291a1",
+    "revc/m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+    "revc/m4zero.py": "7d849c3c78adfc9a56b8f8da23e237e50837e63c79ae399cf75e561efef251d0",
+    "revc/zero_codes.py": "9da47233ea832d3cd64e5acdb4b6a0b2093cca33a26e418dc72dc27319bd70d2"
+  },
+  "license": "Apache-2.0",
+  "measured": false,
+  "offsets": {
+    "center": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "common": [
+      0.375,
+      0.375,
+      0.375
+    ],
+    "near": [
+      -0.00390625,
+      0.0,
+      0.0
+    ],
+    "shift": [
+      0.375,
+      0.0,
+      -0.25
+    ]
+  },
+  "scope": "Published arithmetic compared by independent calculation. No firmware execution.",
+  "source": "https://github.com/mjbots/moteus",
+  "tables": {
+    "example": "fe9bb242f76f7384dc051ce98f6ef2e2840eea637cfacb484df5d9d881a325f6",
+    "trials": "89e1b9d47a3d37cd18d2e0889022c8c3df1000a646017a1fdac45ab0eb8a4b01"
+  },
+  "tree": "90f347cb25e2c052267887e1bb80a350e4126252fa6b8f7320dcd61a5a75b83f",
+  "upstream": {
+    "fw/bldc_servo.cc": "e19dd9c467b801848c217f11e2b3a1b9221193f5f314054b00d2a8d1c45bd352",
+    "fw/bldc_servo_control.h": "3135939cead6db81e647fe0d2e425783f917267df61c2e44c9a6f774615eb21e",
+    "fw/bldc_servo_position.h": "d24a06576cb3ad497baf451bc82e0bb0dbe87b3a41022be3abb0419be7d70358",
+    "fw/bldc_servo_structs.h": "08db735a861690547e9e2b714f657cd484a5cd694ba6f5f089847b362ced6330",
+    "fw/drv8323.cc": "5d0507150ca109ef77d1c3b416a2979b8b4481bdaa6538b033075ccd3b72aee4",
+    "fw/drv8323.h": "8a39cd67c49ad5eb04b7799c6ac45ab86ac097711a956d65395a3fc16d715581",
+    "fw/foc.h": "ed8f863c4849cf2a6e1e7262ad2c3a5f936491100c296b2abae2fe5da7518eaa",
+    "fw/math.h": "42da479fc74179aa1cdda891141ce2354793c0b8c16085a0b0a4189ef6668d1b",
+    "fw/moteus_hw.cc": "e3132107241a1be83159d9060a0c428f2f5fbebf4422f6da3698311fb5047bf3",
+    "fw/moteus_hw.h": "611a679868cbf9761b8b90d0e29ecb9a333b311d1be37ea04a10fff9249f147a"
+  }
+}

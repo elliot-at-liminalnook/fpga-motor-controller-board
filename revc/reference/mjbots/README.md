@@ -33,3 +33,5 @@ The [interface check](../../buyer_interface.py) requires the original tree, thre
 - `fw/bldc_servo.cc`, `fw/moteus_hw.cc`, `fw/drv8323.cc`, `fw/drv8323.h`, `fw/math.h` and `fw/bldc_servo_position.h`
 
 The [local audit](../../evidence/buyer-interface.json) stores derived facts, SHA-256 hashes and the commit. The program compares each length and Git blob identifier against the pinned tree, including equality of the two revision paths with their current board paths. Keep the [TI sheets](../../../docs/rev-c/datasheet-log.md) separately. No vendor board, executable, modified firmware or PDF is distributed here.
+
+For the [zero calculation](../../zero_codes.py), include [fw/foc.h](https://github.com/mjbots/moteus/blob/dfd74db65ce33b8e8a7bd9c37afc32e2ed7a1fe5/fw/foc.h) under the same pinned tree. The [calibration audit](../../evidence/zero-codes.json) adds the transformation hash. The numerical experiments are independent calculations of current estimates. They do not run or modify the vendor code.

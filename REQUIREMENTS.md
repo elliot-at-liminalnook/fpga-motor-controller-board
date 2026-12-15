@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**SEN3 evidence.** Check the reference retained after calibration, including negative fractional offsets. Compare the expected mean across restarts with short-term variation while holding still. Use [one low reading](docs/rev-c/ZERO-CODES.md) as a regression on both current ranges.
+
 **SAF3 and SAF1 evidence.** Include both the normal and faulted brake-control paths, coil heating, release pulses and interrupted restarts. The [controller examples](docs/rev-c/BRAKE-INTERFACE.md) supply no guaranteed limits for this mechanism. Never delay a stop to obey a release timer.
 
 **SAF3 and CTL2 evidence.** Compare available travel to the energy and stopping response throughout a loaded move. Count shaft breaks separately from supply cuts and keep a test for the established support at rest. The [clearance study](docs/rev-c/COAST-ROOM.md) treats 15° and added work as trial conditions.

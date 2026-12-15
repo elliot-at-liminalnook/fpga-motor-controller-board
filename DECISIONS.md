@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C99 · engineering, December 15 UTC.** Preserve [fractional zero readings](docs/rev-c/ZERO-CODES.md). At 90° one count low in 256 readings can change a subsequent reported zero to −53.71 mA on the x1 or n1 scale. Preserving the fraction gives −0.21 mA. This finding is conditional on inputs and published source. The real noise distribution is unknown.
+
 **D-C98 · engineering, December 15 UTC.** Reject direct substitution of a [catalog brake controller](docs/rev-c/BRAKE-INTERFACE.md) without end-to-end timing evidence. The 7 and 8 ms example controller delays both exceed 6.62 ms of room in one size 90 trial. A failed pole can enforce slow shutdown. The 140 ms release estimate omits heating from repeated restarts.
 
 **D-C97 · engineering, December 15 UTC.** Require a motion-specific [clearance calculation](docs/rev-c/COAST-ROOM.md) in the proposed architecture. On the loaded 12 to 1 example, extending a stroke from 68 to 97 ms reduces a conditional power-loss travel bound from 17.21° to 13.06°. An additional 0.10 J leaves only 1.16 ms of extra delay within the example 15° allowance. Mechanical support and the coil response remain unverified.

@@ -198,6 +198,8 @@ The [clearance checks](docs/rev-c/COAST-ROOM.md) cover 54,532 axis states. The s
 
 The [brake interface comparison](docs/rev-c/BRAKE-INTERFACE.md) identifies a possible slow shutdown after a single fault. The 15° trial needs a different response or more space. Include cycle heating, timing tolerance and two separately monitored release paths.
 
+The [stationary comparison](docs/rev-c/ZERO-CODES.md) found a calibration interaction on the published commercial arithmetic. The custom fixture already retains fractions. At centered codes with no noise even the higher c1 gain can miss a 5 mA change.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

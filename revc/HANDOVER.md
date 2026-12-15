@@ -196,6 +196,8 @@ The [power-loss calculation](../docs/rev-c/COAST-ROOM.md) includes motor and joi
 
 Read the [brake interface check](../docs/rev-c/BRAKE-INTERFACE.md) before using any closing time. Resolve the single-pole slow response, conflicting module limits, pulse tolerance, coil off time and load path. Keep module cost and mass outside earlier figures until the architecture includes them.
 
+Retain the [integer calibration example](../docs/rev-c/ZERO-CODES.md) for purchased drives. Check against the actual source revision and use a separate reference for winding current. A test with one fewer count and a symmetric noise test exercise different failure mechanisms.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
