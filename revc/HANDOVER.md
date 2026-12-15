@@ -222,6 +222,8 @@ The [full output cases](../docs/rev-c/FULL-OUTPUT.md) keep the 30 and 60 A goals
 
 Keep the earlier 6,356-clock reading as a [failed comparison](../docs/rev-c/COUNT-DRIVE.md). Take the last heavy sample at clock 5,632 for the selected timing trial. Check the missing transfer cost, actual sensor response, fast remaining misses and shared half-gain escape.
 
+The [two-motor runner](../docs/rev-c/ARM-TRIAL.md) exercises a real processor current function on each drive and a simulated position task. Preserve the slow interval stop at frame 698, shoulder angle excursion to 72.28 A, undetected command reversal and 120 N wall contact as regression cases.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

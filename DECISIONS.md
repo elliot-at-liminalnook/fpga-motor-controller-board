@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C112 · engineering, December 15 UTC.** Compare planned joint accelerations before requiring live cross-axis corrections. In the [two-drive test](docs/rev-c/ARM-TRIAL.md) the two choices give 0.537 and 0.538 mm typical hand error. Keep the slow encoder trip, contact force and angle fault as counterexamples.
+
 **D-C111 · engineering, December 15 UTC.** Use the [aligned schedule](docs/rev-c/COUNT-DRIVE.md) in new heavy trials. A generic fixture missed 36 of 36 moving mean targets. Aligning with the earlier six-reading schedule left three misses, all at 24 rad/s. Retaining fractions reduced short-window variation. No gain in effective current resolution is assured.
 
 **D-C110 · engineering, December 15 UTC.** Use [demand-dependent allocation](docs/rev-c/FULL-OUTPUT.md). At the example source floor the moving robot can fund one heavy 60 A demand. Two are possible if other joints hold. The 30 A cable case increases mass and price and still needs terminal and cooling verification.

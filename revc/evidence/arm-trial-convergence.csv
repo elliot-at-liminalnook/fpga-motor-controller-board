@@ -1,0 +1,4 @@
+coarse,fine,same_stop,tip_peak_mm,tip_rms_mm,tip_end_mm,force_N,net_J,H_peak_A,arm_peak_A,H_stop,arm_stop
+region_4_2,nominal_fine,1,0.00028567,6.41e-05,0.00139029,0.0,0.0076643,0.038479,0.006925,0,0
+touch2500,obstacle_fine,1,0.0004198,0.0003659,0.00261183,0.003196,0.002193,0.038479,0.006925,0,0
+H_common,escape_fine,1,0.0016943,0.00063951,0.0006946,0.0,7.62e-05,0.373033,0.006925,0,0

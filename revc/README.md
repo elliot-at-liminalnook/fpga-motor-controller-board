@@ -363,3 +363,5 @@ Run `python3 -B -m revc.route_budget` for the [placement study](../docs/rev-c/RO
 Run `python3 -B -m revc.full_output` to reproduce [the 30 A conductor and 60 A demand comparisons](../docs/rev-c/FULL-OUTPUT.md). The result does not qualify hardware.
 
 Run `python3 -B -m revc.count_drive` for the [feedback comparison](../docs/rev-c/COUNT-DRIVE.md) of ordinary, saved and three-pulse integer timing, including the failed initial reading schedule, the corrected phase and the timing sensitivities.
+
+Run `python3 -B -m revc.arm_trial` for [63 coupled arm tests](../docs/rev-c/ARM-TRIAL.md) with two processor emulators and switching drives. The full-run table includes peaks the sampled display may miss.

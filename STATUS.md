@@ -224,6 +224,8 @@ The [whole-robot peak comparison](docs/rev-c/FULL-OUTPUT.md) needs 168.5 A upstr
 
 The [closed-loop timing comparison](docs/rev-c/COUNT-DRIVE.md) ran 988,872 processor calls. In one zero-command test, matching the earlier sampling schedule and sensor lag reduced a 290 mA error to 4.28 mA. Three faster cases still missed with each pulse method.
 
+The [coupled arm](docs/rev-c/ARM-TRIAL.md) used 8.36 J for the regional 97 ms lift and return, compared with 14.32 J on the motors. An unfiltered speed interval stopped a healthy elbow. The peak hand error reached 163 mm.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

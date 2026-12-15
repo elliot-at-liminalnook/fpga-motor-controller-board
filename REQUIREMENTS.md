@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C coupled motion trial.** Score the hand and both joints together. Vary placement, contact, supply, current limits and shared information. Inject single-drive failures while the other is moving. [Modeled loads and positions](docs/rev-c/ARM-TRIAL.md) are proposals.
+
 **SEN3 and CTL1 timing.** Preserve the [generic and selected sampling phases](docs/rev-c/COUNT-DRIVE.md) on the same winding. Judge the controller by actual simulated current and reported current separately. Test timer alignment, speed, converter delay and short averages with feedback enabled.
 
 **ELE1 simultaneous output.** Retain 30 A continuous and 60 A peak per heavy controller. [Quantify the operating mix](docs/rev-c/FULL-OUTPUT.md) required to support those currents. Separate steady conductor temperature, source reservations and terminal voltage from the controller and motor limits.
