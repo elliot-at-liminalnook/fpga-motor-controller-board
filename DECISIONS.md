@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C52 · engineering, December 15 UTC.** Screen two motors per 1/5 Mbps CAN FD motion link. Try separate 30 MHz clocks and a 48-pin monitor. The [bus timing check](docs/rev-c/BUS-TIMING.md) found a pin conflict on the 32-pin device and a variable timestamp unit on the motor processor. Keep the hardware selection open until a loaded harness and startup test establish margin.
+
 **D-C51 · engineering, December 15 UTC.** Use [separate motor queues](docs/rev-c/COMMANDS.md). Preserve complete timestamps and session numbers, acknowledge the last applied command and identify the source of reported torque. Start interpolation relative to the next scheduled point after a gap. Block a command exactly at expiry. All nine seeded software faults were detected.
 
 **D-C50 · engineering, December 15 UTC.** Prefer [separate snapshots](docs/rev-c/PULSE-CAPTURE.md) and the faster monitor calculation for further work. A 512-byte CRC table and removing diagnostic maxima saved 112 clocks. Continuous counters avoid relying on a documented restart behavior. Real peripheral timing and boot behavior could still rule out the 32-pin part.

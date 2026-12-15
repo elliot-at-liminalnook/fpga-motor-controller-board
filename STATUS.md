@@ -104,6 +104,8 @@ The [faster monitor](docs/rev-c/PULSE-CAPTURE.md) matched all 515,200 simulated 
 
 The [command receiver](docs/rev-c/COMMANDS.md) ran 24,530 host ticks across 70 scenarios. One motor timed out without stopping its active neighbor. Two decoders rejected 2,060 bad messages. Actual delivery and synchronized output still need tests.
 
+The [frame bounds](docs/rev-c/BUS-TIMING.md) reserve 135.4 µs per 48-byte transfer at 1/5 Mbps. A 48-pin monitor avoids sharing boot pins in the tested mapping. A compensated echo can fit while a remote receiver has less than 8 ns of estimated margin. Include cable and startup checks before accepting the link.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

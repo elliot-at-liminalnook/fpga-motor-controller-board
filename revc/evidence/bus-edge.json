@@ -1,0 +1,93 @@
+{
+  "chosen_for_study": [
+    {
+      "MHz": 30,
+      "echo_margin_ns": 30.0,
+      "local_early_ns": 30.0,
+      "local_late_ns": 56.666667,
+      "offset_ns": 133.33333,
+      "part": "TCAN1044AVDRQ1",
+      "raw_echo_ns": -76.666667,
+      "remote_early_ns": 19.6,
+      "remote_late_ns": 17.933333,
+      "remote_margin_ns": 17.933333,
+      "remote_max_ns": 215,
+      "remote_min_ns": 120,
+      "sample": "2/3",
+      "sample_ns": 133.33333,
+      "static60V_headroom_V": -2,
+      "sum_ticks": 11,
+      "tdco": 4,
+      "tick_ns": 33.333333
+    },
+    {
+      "MHz": 40,
+      "echo_margin_ns": 40.0,
+      "local_early_ns": 55.0,
+      "local_late_ns": 40.0,
+      "offset_ns": 150.0,
+      "part": "TCAN1044AVDRQ1",
+      "raw_echo_ns": -85.0,
+      "remote_early_ns": 19.6,
+      "remote_late_ns": 34.6,
+      "remote_margin_ns": 19.6,
+      "remote_max_ns": 215,
+      "remote_min_ns": 120,
+      "sample": "5/8",
+      "sample_ns": 125.0,
+      "static60V_headroom_V": -2,
+      "sum_ticks": 15,
+      "tdco": 6,
+      "tick_ns": 25.0
+    },
+    {
+      "MHz": 30,
+      "echo_margin_ns": 20.0,
+      "local_early_ns": 20.0,
+      "local_late_ns": 46.666667,
+      "offset_ns": 133.33333,
+      "part": "TCAN1042HGVDRQ1",
+      "raw_echo_ns": -41.666667,
+      "remote_early_ns": 9.6,
+      "remote_late_ns": 7.9333333,
+      "remote_margin_ns": 7.9333333,
+      "remote_max_ns": 225,
+      "remote_min_ns": 110,
+      "sample": "2/3",
+      "sample_ns": 133.33333,
+      "static60V_headroom_V": 10,
+      "sum_ticks": 9,
+      "tdco": 4,
+      "tick_ns": 33.333333
+    },
+    {
+      "MHz": 40,
+      "echo_margin_ns": 30.0,
+      "local_early_ns": 45.0,
+      "local_late_ns": 30.0,
+      "offset_ns": 150.0,
+      "part": "TCAN1042HGVDRQ1",
+      "raw_echo_ns": -50.0,
+      "remote_early_ns": 9.6,
+      "remote_late_ns": 24.6,
+      "remote_margin_ns": 9.6,
+      "remote_max_ns": 225,
+      "remote_min_ns": 110,
+      "sample": "5/8",
+      "sample_ns": 125.0,
+      "static60V_headroom_V": 10,
+      "sum_ticks": 13,
+      "tdco": 6,
+      "tick_ns": 25.0
+    }
+  ],
+  "documents": {
+    "TCAN1042HGVDRQ1": "594092614f8a40eeb6db6eb965c2d02549d55746a491ec6e9ba462d0ef8da463",
+    "TCAN1044AVDRQ1": "772463ba2db13b7d56722516300abe846c982aeb315b8e3726e60df13de306e1"
+  },
+  "sources": {
+    "bus_edge.py": "81ee9c8bd8823212019a7ecfbabff1d1deba1c5cafe9aedb36794a3195307347",
+    "network_clock.py": "b20a44e9dab11a0b4822c41f1ae5ab9b6759a044d258ebeab26bad8f9dc23546"
+  },
+  "table": "a1bdf0bb46f9c43fef69f3867b7b726fcf68b3972cecb3d2965db728ce42b8ae"
+}

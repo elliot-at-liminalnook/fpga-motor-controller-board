@@ -233,3 +233,5 @@ Run the [individual pulse checks](../docs/rev-c/WIDTH-REPORT.md#reproduce-both-s
 Run the [split capture and timing checks](../docs/rev-c/PULSE-CAPTURE.md#reproduce-the-capture-and-timing-results) after reproducing the alignment and per-phase report trials. Full scans need local traces from those earlier stages.
 
 Run the [message, queue and mutation checks](../docs/rev-c/COMMANDS.md#reproduce-the-receiver-and-the-deliberately-broken-versions) on the host. The protocol supplies scheduled references. No device is connected.
+
+Run `python3 -B -m revc.network_clock`, `python3 -B -m revc.bus_time` and `python3 -B -m revc.bus_edge` for the [clock, pin, frame and edge calculations](../docs/rev-c/BUS-TIMING.md). The clock replay needs the recorded pulse workloads. No bus hardware is exercised.

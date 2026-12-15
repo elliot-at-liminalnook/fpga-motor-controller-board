@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Proposed C bus check.** Budget [individual frame limits](docs/rev-c/BUS-TIMING.md) and actual bit rates. Require a fixed-rate hardware timebase and independent timeout for ambiguous epochs. Verify transmitter echo and remote reception separately. No connector, transceiver or clock has passed a harness test.
+
 **Proposed C coordination test.** Keep each joint’s deadline independent. Apply expiry before a simultaneous incoming target. Test a moving gap separately from a missing stationary point. Schedule the [single-axis command](docs/rev-c/COMMANDS.md) 2 ms ahead and test a 950 µs delivery budget. These numbers are provisional.
 
 **Proposed C timing gate.** Verify capture storage before reuse, separate from the pulse and current deadlines. Include a stopped timebase, status flags, clock slew, startup and rollover. Preserve the [lost-edge regression](docs/rev-c/PULSE-CAPTURE.md). The 4 µs delivery stress remains an estimate.
