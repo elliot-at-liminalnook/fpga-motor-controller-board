@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**CTL1 precision comparison.** Test [ordered timer requests](docs/rev-c/PULSE-CARRY.md) under both stationary and rotating loads. Preserve pulse guards and clear every saved remainder on loss of permission. Report short-term variation alongside average error.
+
 **CTL1 and ELE1 comparison.** Evaluate the [voltage actually delivered](docs/rev-c/TURN-VOLTAGE.md) after pulse rounding and minimum duty constraints. Include stationary positions. Test angular convergence at timer transitions.
 
 **SEN3 and CTL1 evidence.** Compare [whole control intervals](docs/rev-c/SAMPLE-WINDOW.md) including repeated pulses between commands and samples inherited from an earlier update. Score the delivered effort and the sensor error separately.

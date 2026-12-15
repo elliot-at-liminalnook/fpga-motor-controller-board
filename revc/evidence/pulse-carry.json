@@ -1,0 +1,39 @@
+{
+  "bus_V": 37.8,
+  "compiled": {
+    "compiler": "gcc (GCC) 16.2.1 20260810",
+    "flags": [
+      "gcc",
+      "-std=c11",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-fno-strict-aliasing",
+      "-fsanitize=undefined",
+      "-fno-sanitize-recover=undefined",
+      "carry_test.c",
+      "-o",
+      "calculate"
+    ],
+    "response": "a20eaabd57395d097eb55a9f6bf76aad1f72b82b240676e81ca1407937751771",
+    "result": "8192 remainder cases, 180 resets, 288000 applied sequences",
+    "stimuli": "e0ab17c9372d8b542c4b1a5cf983dc344c9aaebdf986d0c5397c9c07d1f5f79a"
+  },
+  "count": 1400,
+  "frames": 1600,
+  "inputs": {
+    "revc/evidence/turn-voltage.json": "be6496ed7173101068570a0130324f4792795aefb582906ea7bc164ab045ce30",
+    "revc/m4/carry.h": "fef79f8ca784a0e0d9c8ff7196b6f8434a136e9cb82618163dbc62739796434f",
+    "revc/m4/carry_test.c": "c3bc109fda306889c3ac2b6a3a4e436b9aa6c795972f9d27475b5ab6ab2818ac",
+    "revc/pulse_carry.py": "d9af24154bea627b02a817736e18b763b956b29a1a58d4c59540597ef5b9ca61",
+    "revc/turn_voltage.py": "fdf41df23d28386f29057db933729f7b4b27c5c54fa7de7423321a36a471608c",
+    "revc/upstream.py": "d4ff24eede4119f475db3483f929253ea1a13cb027ab83433fce389cb02508eb"
+  },
+  "tables": {
+    "groups": "3fda6d2a33fe0d591265e1b690b9c0ab677c264f914d386ec36e41edf40bffb7",
+    "sweep": "c77ba88bcc9d75a23678cbec6683afaacc14298df1431e5cade3662b14b6a539"
+  },
+  "unit": 4096,
+  "window": 1000
+}

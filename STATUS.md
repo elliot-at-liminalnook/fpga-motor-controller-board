@@ -204,6 +204,8 @@ The [control interval comparison](docs/rev-c/SAMPLE-WINDOW.md) separates deliver
 
 The [pulse voltage trial](docs/rev-c/TURN-VOLTAGE.md) integrated timer transitions and exposed 11 misclassifications from a coarse angle sweep. The proposed correction improves the moving heavy model. Stationary and light-joint errors persist.
 
+The [native pulse generator](docs/rev-c/PULSE-CARRY.md) improved both current ranges without raising clock speed. The mean still conceals up to 112 mA of error in one 50 µs interval on the simpler version. Hardware timing remains open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

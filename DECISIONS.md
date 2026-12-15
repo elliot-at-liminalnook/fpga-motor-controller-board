@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C102 · engineering, December 15 UTC.** Prefer [one saved remainder per phase](docs/rev-c/PULSE-CARRY.md) for the next processor trial. Native C restored all 42 missed means on 90 examples in a linear model. Varying the middle of three pulses cut the worst 1 ms error from 17.01 to 6.36 mA. That alternative needs new transfer and independent monitoring evidence.
+
 **D-C101 · engineering, December 15 UTC.** Keep the [rotation correction](docs/rev-c/TURN-VOLTAGE.md) for an integrated trial. In ideal moving heavy examples it removed 58 mean misses out of 108 with integer timer counts. At rest the same calculation leaves a 50 mA request at zero with the custom rounding rule. Keep independent limits and stop priority.
 
 **D-C100 · engineering, December 15 UTC.** Retain the [multiple-sample observer](docs/rev-c/SAMPLE-WINDOW.md) as a diagnostic. A 60 kHz carrier with 20 kHz updates produces 35.09 mA in a 50 mA example at 12 rad/s. Treating each pulse as freshly updated gave 48.7 mA. Unknown sensor timing still limits reconstruction.

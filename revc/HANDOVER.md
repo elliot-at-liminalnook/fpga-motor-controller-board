@@ -202,6 +202,8 @@ Use [whole control intervals](../docs/rev-c/SAMPLE-WINDOW.md) for moving compari
 
 Use [timer threshold integration](../docs/rev-c/TURN-VOLTAGE.md) for angular comparisons. Correct pulse area before carrying residuals. Keep actual time-ordered results separate from means over starting angle.
 
+Test the [saved pulse remainder](../docs/rev-c/PULSE-CARRY.md) under current feedback and the normal trip path. Independent prefix sums catch a lost change. Equal pulse values leave freshness open.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

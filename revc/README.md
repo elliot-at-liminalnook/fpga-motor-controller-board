@@ -343,3 +343,5 @@ Run `python3 -B -m revc.zero_codes --local` with the [pinned sources](reference/
 Run `python3 -B -m revc.sample_window` for [command repetition and multi-sample current reconstruction](../docs/rev-c/SAMPLE-WINDOW.md).
 
 Run `python3 -B -m revc.turn_voltage --local` for the [timer and rotating voltage comparison](../docs/rev-c/TURN-VOLTAGE.md). Include `fw/moteus.cc` as described in the [source notes](reference/mjbots/README.md).
+
+Run `python3 -B -m revc.pulse_carry` for [fractional timer sequences](../docs/rev-c/PULSE-CARRY.md). The isolated native C build enables undefined-behavior checks. `python3 -B -m unittest revc.test.test_pulse_carry` also checks unequal pulses by direct winding integration.
