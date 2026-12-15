@@ -722,13 +722,19 @@
       "identities": {
         "docs/rev-c/BUYER-INTERFACE.md": "a7caac068ad07232fae880ab64e3092d5f7d389791ffc3eb02d637a330784076",
         "docs/rev-c/CLOCK.md": "260c38e230e8d5b19cee44b01dcc9ace5280a312f3c6c69a184374fe1a7f6adf",
+        "docs/rev-c/CURRENT.md": "a80abe345c0e0a113aea4b22b7344cbc5fd5022c1a15b2951f160c5569c5f97f",
         "docs/rev-c/DAMPING.md": "c85e6a16da240f2dd7661746c260c9045a97056b43ea59c60b9f6834d609148f",
         "docs/rev-c/REPEAT.md": "1cfb70dcd652aa16034d7c8ac8251e2dabf6a8456322b09cdd0182c49aa632cb",
+        "docs/rev-c/TRIP-PAIR.md": "44b3b40dcfac6289ad123cef9854e54366284a71c9c82b32f29cab5c111569d0",
+        "docs/rev-c/WATCH.md": "0d17f93c8d8c1fcf0847790e4b49118a0d411ea1bd6568cd1425a584ae915179",
         "revc/evidence/buyer-interface.json": "b313b00744c5811142e7ba6ed6bd96b201c6483c73d01a5976bbb0ba2d655e49",
         "revc/evidence/formal-guard.json": "d3a2b42c2c3595555e46e85b167b89c47fe2242c45175039ad7f296e48b1616e",
         "revc/evidence/repeat.json": "59c1c9c0afd66a1f36d7752f1e3bdc3b545f611ec3733f73cd7059b77310c3ae",
         "revc/evidence/stall.json": "41c70bff9045d1783dd7f0194e13c39ed5aa4f4c22a252cfee73b4bda977301c",
-        "revc/evidence/trade-verify.json": "fb6657cc5cfbcb9f8bd3ec8a587d7856beb0c539e9faff3ca477d2e4ac0d910b"
+        "revc/evidence/trade-verify.json": "fb6657cc5cfbcb9f8bd3ec8a587d7856beb0c539e9faff3ca477d2e4ac0d910b",
+        "revc/evidence/trip-pair.json": "a4b3e066cc01c8ec72cdf98fc9eb00e2607f4b626ded99b0d73c202dd6a0960c",
+        "revc/evidence/trip.json": "8c3c7cc82aa8d7abf0b70f6f12f497748e2b4478bf2bbd4ac53686050dee5cad",
+        "revc/evidence/watch.json": "a70e055ea7a0367fb63f8ec1aa9d1ba09cc4391b9ac98a59fa1ad864f2e61249"
       },
       "key": "SAF2",
       "kind": "E",
@@ -740,13 +746,19 @@
         "formal-guard",
         "repeat",
         "trade-verify",
-        "buyer-interface"
+        "buyer-interface",
+        "trip",
+        "watch",
+        "trip-pair"
       ],
       "reports": [
         "CLOCK",
         "REPEAT",
         "DAMPING",
-        "BUYER-INTERFACE"
+        "BUYER-INTERFACE",
+        "CURRENT",
+        "WATCH",
+        "TRIP-PAIR"
       ],
       "state": "Counterexample"
     },
@@ -941,5 +953,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "62501b02795e5c1b844e57bb50aeca119d050604396f8ad95daf18a856daae77"
+  "script": "47bb8540d31764bf127949bc8f9485ea434c4377987b5cf7e08d6e92eede80b0"
 }

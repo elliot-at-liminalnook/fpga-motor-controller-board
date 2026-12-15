@@ -210,6 +210,8 @@ The [installed comparison](docs/rev-c/ROBOT-BILL.md) now includes a second coil 
 
 [Supply wire energy](docs/rev-c/FEED-STOP.md) leaves 0.443 V of local voltage margin for the nine-cell example with the assumed 24.33 A branch current. Two additional capacitors per heavy joint restore 0.303 V under doubled current and longer interference. Wire current and switch voltage remain unverified.
 
+The [bipolar trip study](docs/rev-c/TRIP-PAIR.md) leaves 0.65 mV on the nine-cell 63 A trial with 150 ns sensing. At 500 ns none fit the stressed motor. A 16 µH assumption changes the result. The 60 A requirement remains unresolved.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

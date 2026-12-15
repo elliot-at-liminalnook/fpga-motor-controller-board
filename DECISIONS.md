@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C105 · engineering, December 15 UTC.** Keep the [60 A phase target](docs/rev-c/TRIP-PAIR.md) open. None of 443 divider pairs fit a 63 A winding peak with the stressed 8.8 µH motor and 500 ns sensor delay. Carry the smaller motion case and the higher-current electrical case separately.
+
 **D-C104 · engineering, December 15 UTC.** Compare both [sides of a disconnection](docs/rev-c/FEED-STOP.md). Doubling the assumed branch current eliminated every tested detector setting with the baseline storage. Budget the option of more storage and require a demonstrated current path at each interruption.
 
 **D-C103 · engineering, December 15 UTC.** Compare a regional processor with motor-mounted processors and purchased drives on the [same installed basis](docs/rev-c/ROBOT-BILL.md). The first two cost $9,913 and $9,960 for the example drive system. The purchased option costs $11,584 with adapters. The mechanical brakes add 17.36 kg and lack a firm price. Require independent support evidence before taking cost credit.

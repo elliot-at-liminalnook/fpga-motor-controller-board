@@ -40,7 +40,7 @@ ITEMS = (
     Assessment('SAF2', 'Counterexample', 'Stop independently',
         'A stopped clock exceeded 72 A in 476 of 7,200 freezes with the original response. A modeled 1 µs veto avoided these excursions.',
         'Bound the independent trip with shorted switches, lost rails and a frozen writer. Check a wrong pulse repeated every cycle.',
-        'CLOCK REPEAT DAMPING BUYER-INTERFACE', 'stall formal-guard repeat trade-verify buyer-interface'),
+        'CLOCK REPEAT DAMPING BUYER-INTERFACE CURRENT WATCH TRIP-PAIR', 'stall formal-guard repeat trade-verify buyer-interface trip watch trip-pair'),
     Assessment('SAF3', 'Counterexample', 'Hold without power',
         'Measured handoff in the simulation reduced a 9.32 N·m error to 0.020 N·m. It could not keep the joint up after a power cut.',
         'Require load-side support and verify its load path after a break. Establish travel, force and holding duration through rest.',

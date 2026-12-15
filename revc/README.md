@@ -349,3 +349,5 @@ Run `python3 -B -m revc.pulse_carry` for [fractional timer sequences](../docs/re
 Run `python3 -B -m revc.robot_bill` for the [revised drive system estimate](../docs/rev-c/ROBOT-BILL.md), input range conflicts and reference price checks.
 
 Run `python3 -B -m revc.feed_stop` to compare [interruption and local storage](../docs/rev-c/FEED-STOP.md). The independent examples run with `python3 -B -m unittest revc.test.test_feed_stop`.
+
+Run `python3 -B -m revc.trip_pair --local` for [two-sided current and voltage protection](../docs/rev-c/TRIP-PAIR.md). Recheck with `python3 -B -m unittest revc.test.test_trip_pair`.

@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**SAF2 and ELE1 evidence.** Evaluate [both absolute current thresholds](docs/rev-c/TRIP-PAIR.md) over reference, divider, delay and winding tolerances. Keep the 60 A hardware test separate from a lower-current movement.
+
 **ELE3 evidence.** Trace [wire current during disconnection](docs/rev-c/FEED-STOP.md). Separate the voltage across the interrupter from the drive bank and switch voltages. Retain the current bound and source assumptions associated with each result.
 
 **FAB1 and SAF3 comparison.** [Price both control paths](docs/rev-c/ROBOT-BILL.md) when comparing load-bearing systems. Include their power, wiring, testing and cooling. Separate unquoted mechanics from electronic costs and flag study voltages above published device input ranges.

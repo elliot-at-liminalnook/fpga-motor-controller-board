@@ -1,0 +1,51 @@
+{
+  "documents": {
+    "ref34": {
+      "sha256": "dae4f764918995a93cba6cf43b8cbd55852d28e9961fd38cdb532fd6f1f619a6",
+      "source": "SBAS804G pp6-7",
+      "url": "https://www.ti.com/lit/ds/symlink/ref34.pdf"
+    },
+    "tlv3202": {
+      "sha256": "c906e41a02f11b40b9b2f748623dda778bc170d94a3cac9a4d402ee7cb9bfaf2",
+      "source": "SBOS561C p5",
+      "url": "https://www.ti.com/lit/ds/symlink/tlv3202.pdf"
+    },
+    "tmcs1133": {
+      "sha256": "2a5d4408fae0a705495db52f34a8f2451ec6cd3674a5274ebb0a96639dcd92dd",
+      "source": "TI TMCS1133, SBOSAG0E, May 2026 pp3,8\u20139,23\u201324",
+      "url": "https://www.ti.com/lit/ds/symlink/tmcs1133.pdf"
+    }
+  },
+  "exclusions": [
+    "sensor failure",
+    "fault without a winding",
+    "actual propagation and edge response",
+    "common-mode coupling",
+    "release and restart"
+  ],
+  "inputs": {
+    "evidence/feed-stop.json": "384179b47c7b8e31510156e63d20856f0c958adc225c0ec8ba9525b82c125eea",
+    "evidence/gearbox-motion.csv": "98cebea69aa6da66e27f0c6f3f184c31f71b93c6c0e2b0bd4c6163334473fea1",
+    "evidence/watch.csv": "822c8e24c82415b1b3d46d1532475e95fd3cc738c6c00a21289823c31d3a9180",
+    "feed_stop.py": "b2bd9fb83d68afc307a9d56244e7305db2372929df6ca0ec79e09e6e297b533a",
+    "reference/current-sources.csv": "e4e0a184fe2a4f106f5cad20adcf9d364a99fedc6cd5cbf670ba890e6ed39c50",
+    "robot_bill.py": "da62b7a01c688f1848a95bf8bdeb07ecd2716424c04c9a3a08fd7243ce281e55",
+    "trip.py": "d33c9c672bda074a5c976eca44651968cde76d900f82974d0a0e46f42941c19f",
+    "trip_pair.py": "1ca0b022329544bb4e1c02ac1a0ba22df1fb3b36a14baf6fb6eb3aec56bb1535",
+    "voltage_veto.py": "53fa3b1ae6f22ffcdb248e5e64a9b9704f9a082f06a2c254a06689cbaae83aea"
+  },
+  "tables": {
+    "current-voltage": {
+      "rows": 48,
+      "sha256": "8aad5ee339ded4d6d3b2d77e0418d0a08183eda19845c7479619babf94592b4c"
+    },
+    "limits": {
+      "rows": 3000,
+      "sha256": "e2b1e98162bc2970139c70eef5b088d5bf3c705c888fa990ad5d87f433eb6696"
+    },
+    "peaks": {
+      "rows": 5,
+      "sha256": "2b0848d7b6f6d1c7a70ce6d0f87efa8effd579f62e365b0521fb85c0062dfcd3"
+    }
+  }
+}

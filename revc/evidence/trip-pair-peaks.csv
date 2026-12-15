@@ -1,0 +1,6 @@
+source,job,Hz,peak_A,comparison_A,faults
+watch,rotating,40000,64.331731,65,528
+watch,rotating,60000,62.990124,63,528
+watch,rotating,100000,61.837543,62,528
+gearbox,trajectory40,,40.908675,41,
+gearbox,trajectory60,,49.953657,50,
