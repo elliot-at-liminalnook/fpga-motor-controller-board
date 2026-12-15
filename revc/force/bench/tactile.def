@@ -1,0 +1,23 @@
+// Trial conditions, inaccessible to the controller. Each reading covers
+// one completed interval. Gains are scalar and faults are applied in SI.
+FIELD(sample, 20.)          // number of 50 us frames per tactile delivery
+FIELD(wait, 2.)             // delay in tactile intervals after accumulation
+FIELD(flow, 8.)             // number of tactile intervals per optical reading
+FIELD(seed, 430.)           // deterministic realizations
+FIELD(whole_std, 0.003)     // N RMS, shear on one finger
+FIELD(zone_std, 0.001)      // N RMS, each small patch reading
+FIELD(normal_scale, 1.)     // scale of local patch normal
+FIELD(shear_scale, 1.)      // scale of local patch shear
+FIELD(total_scale, 1.)      // scale of whole-finger shear
+FIELD(normal_leak, 0.)      // N shear seen per N of patch normal
+FIELD(patch_leak, 0.)       // N shear seen per N of total tangential load
+FIELD(preload, 0.)          // N common additive patch normal error
+FIELD(zero, 0.)             // N additive patch shear error
+FIELD(scale, 1.)            // optical indicated distance per actual distance
+FIELD(pitch, 8e-6)          // m optical displacement resolution
+FIELD(sigma, 6e-6)          // m independent reading error
+FIELD(rate, 0.)             // m/s optical origin drift
+FIELD(cut, 100.)            // s first unavailable reading
+FIELD(blind, 100.)          // s optical tracking freezes with valid packets
+FIELD(seized, 100.)         // s both tactile pads freeze with valid packets
+FIELD(combined, 0.)         // 1 use only whole-pad force channels

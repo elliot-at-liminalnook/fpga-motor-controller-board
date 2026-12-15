@@ -28,3 +28,26 @@ FIELD(side_loss_J, 0.)
 FIELD(side_work_J, 0.)
 FIELD(motion_J, 0.)
 FIELD(iterations, 0.)
+FIELD(normal_a, 0.)        // N true normal on the first patch
+FIELD(normal_b, 0.)
+FIELD(strip_a, 0.)         // N true shear on the first patch
+FIELD(strip_b, 0.)
+FIELD(stage, 0.)            // 0 start, 1 explore, 2 rise anticipated, 3 rise, 4 hold, -1 aborted
+FIELD(taken, 0.)            // timestamp s of last received sample
+FIELD(fresh, 0.)            // sensor packet count
+FIELD(indicated, 0.)        // m estimated vertical object motion
+FIELD(read_shear_a, 0.)     // N filtered tactile signals
+FIELD(read_shear_b, 0.)
+FIELD(read_zone_a, 0.)
+FIELD(read_zone_b, 0.)
+FIELD(read_normal_a, 0.)
+FIELD(read_normal_b, 0.)
+FIELD(bound_a, 0.)          // ratio inferred from the small patch or fixed prior
+FIELD(bound_b, 0.)
+FIELD(wanted, 0.)           // N highest inferred carrying requirement
+FIELD(clipped, 0.)          // reaching the specified ceiling
+FIELD(missing, 0.)          // missing patch pressure
+FIELD(lost, 0.)             // sample timeout
+FIELD(separation, 0.)       // m half difference of observed motor advances
+FIELD(split_N, 0.)          // N decrease for left, increase for right
+FIELD(grip_goal, 0.)        // N same target before position correction

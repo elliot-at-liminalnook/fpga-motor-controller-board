@@ -146,3 +146,14 @@ Reviewed December 15, 2026. [New statistics and contradictions](HUMAN.md). All a
 
 - The 13 additional files from [Delhaye et al., Zenodo 4818439](https://doi.org/10.5281/zenodo.4818439) share the [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) attribution above. [Sizes, original MD5 and local SHA-256](../../../revc/force/evidence/skin_inputs.csv). Our transformations use mechanical channels only. We align full-slip indices, resample at fixed displacements, normalize, fit response curves and evaluate out-of-group errors. The script downloads original data directly from the publisher on request.
 - D. Li, D. Botto, C. Xu and M. Gola, [International Journal of Mechanical Sciences 180, 105671](https://doi.org/10.1016/j.ijmecsci.2020.105671), 2020. [Institutional manuscript](https://iris.polito.it/retrieve/handle/11583/2833352/372496#page=15), §3.1 Eq. 9, monotonic tangential load on elastic spheres. We invert and normalize the equation and implement parallel sliding elements independently. Local `mindlin.pdf` SHA-256 `e95496df7daefaad029e43b10036e82b01389bebf2a21e020ba5d8118a136a75`.
+
+## Slip instruments
+
+Reviewed December 15, 2026. We use published operating details and independent equations. None of the commercial hardware or controller code is part of the implementation.
+
+| Publication or hardware | Evidence and scope | Local name and SHA-256 |
+|---|---|---|
+| W. Chen et al., [Tactile Sensors for Friction Estimation and Incipient Slip Detection](https://doi.org/10.1109/JSEN.2018.2868340) | 2018 review, Figs. 12–13 and discussion of the bias in global force ratios. [UCD manuscript](https://researchrepository.ucd.ie/server/api/core/bitstreams/4e4feb88-3d53-462c-bf9f-772d47213a8a/content). | `slipreview.pdf` `22b362609c73db2335f44cdc79cd2d941dd01bec06cec95380b547e7afd21ff6` |
+| H. Khamis et al., [PapillArray design and prototype validation](https://contactile.com/wp-content/uploads/2022/01/KhamisEtAl2017_PapillArray_ProofOfConcept_preprint.pdf) | Preprint §3.1 and design rationale. Multiple pillars can unload at different times. Our two spring zones use different parameters and control. | `papillary.pdf` `cbe3546a1f497cf185af11b397693a7a667d161cf33b7d70be569d8975a27cad` |
+| Contactile, [PapillArray Tactile Sensor v2.0](https://contactile.com/wp-content/uploads/2021/12/PTS_2.0_SPEC_DEC21.pdf) | December 2021, pp. 8–9 Tables 4.1–2, temperature caveat and rate. Check v1 separately. | `contactile.pdf` `b33f0073774ef34ac826355b63589943e13687c7afa23f9c2f2bd4ccd0715e5f` |
+| G. A. Waltersson and Y. Karayiannidis, [Perception, Control and Hardware for In-Hand Slip-Aware Object Manipulation](https://arxiv.org/abs/2410.19660) | Fig. 10 and §7.8. Three mouse sensors, resolution, sampling and failure with curvature. The comparison uses a single synthetic reading. | `glide.pdf` `876764304378ba291c2c378ad66d78fb00f5b729d221b2c9bf07ed1de9ff6673` |

@@ -1,0 +1,33 @@
+// Bounded upward motion trial. A zero arm setting replays the input path.
+FIELD(arm, 0.)              // 1 optical, 2 load plateau, 3 timed
+FIELD(style, 0.)            // 0 constant, 1 fixed friction, 2 small patch
+FIELD(start, 0.18)          // s start after establishing the initial grip
+FIELD(up, 0.02)             // m target hand height
+FIELD(explore, 0.004)       // m/s initial approach speed
+FIELD(ease, 0.015)          // s transition to that speed
+FIELD(distance, 0.0001)    // m minimum movement for optical detection
+FIELD(timed, 0.0006)        // m fixed transfer distance
+FIELD(stroke, 0.002)        // m maximum movement before confirmed pickup
+FIELD(continuation, 0.32)  // s trajectory duration after detection
+FIELD(settle, 0.01)         // s extra pause before the next movement
+FIELD(limit, 8.)            // N maximum request per normal axis
+FIELD(rise, 75.)            // N/s maximum growth in force request
+FIELD(prior, 0.4)           // assumed friction for fixed policy
+FIELD(fallback, 0.22)       // assumed friction if the patch fails
+FIELD(min_zone, 0.045)      // N minimum valid patch pressing force
+FIELD(reserve, 1.28)        // multiplicative, desired load margin
+FIELD(offset, 0.003)        // N one-sided measurement allowance
+FIELD(band, 90.)            // Hz tactile first order low-pass
+FIELD(slack, 0.020)         // s slope observation window
+FIELD(mindelta, 0.03)       // N change over window for plateau
+FIELD(lowest, 0.08)         // N total shear needed to consider lift
+FIELD(predict, 0.)          // s project recent load trend forward
+FIELD(shutdown, 0.012)      // s maximum observed sample age
+// Optional differential coordination between two axes with equal targets.
+// This reads only delivered encoder signals and prior motion estimates.
+FIELD(common, 0.)           // use only the common part of the follower
+FIELD(center, 0.)           // N/m corrective grip per half travel difference
+FIELD(viscosity, 0.)        // N s/m opposing relative velocity
+FIELD(center_hz, 42.)       // position filter
+FIELD(balance_fraction, 0.12) // maximum split divided by pressure
+FIELD(balance_limit, 0.18)  // N maximum split per finger

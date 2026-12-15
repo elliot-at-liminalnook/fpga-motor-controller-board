@@ -15,6 +15,9 @@ from ..held import need
 SHEAR,OBJECT,MOTION,STATE=map(schema,("shear","object","motion","object_trace"))
 
 
+TACTILE,ROUTINE=map(schema,("tactile","routine"))
+
+
 class Finger(NamedTuple):
     world: dict
     law: dict
@@ -38,7 +41,7 @@ def compiled():
     fn.restype=ct.c_int
     I=ct.c_int
     fn.argtypes=[I,ARRAY,I,ARRAY,I,ARRAY,I,I,ARRAY,I,ARRAY,
-                 I,ARRAY,I,ARRAY,I,ARRAY,I,ARRAY,ct.c_char_p,ct.c_uint]
+                 I,ARRAY,I,ARRAY,I,ARRAY,I,ARRAY,I,ARRAY,I,ARRAY,ct.c_char_p,ct.c_uint]
     return fn
 
 
@@ -56,7 +59,7 @@ def unpack(y,frame):
     return y.view([(k,"f8") for k in frame]).reshape(-1).view(np.recarray)
 
 
-def simulate(left,right,motion,object_config=None,actuation=None):
+def simulate(left,right,motion,object_config=None,actuation=None,routine=None,tactile=None):
     fn=compiled()
     move=np.require(motion,dtype=float,requirements=["C","A"])
     need(move.ndim==2 and move.shape[1]==len(MOTION) and 0<len(move)<=2_000_000,
@@ -79,7 +82,9 @@ def simulate(left,right,motion,object_config=None,actuation=None):
     z=np.empty((n,len(STATE)))
     reason=ct.create_string_buffer(256)
     status=fn(len(WORLD),w,len(LOOP),c,t.shape[2],t,n,len(INPUT),x,len(TRACE),y,
-              len(SHEAR),s,len(OBJECT),cross,len(MOTION),move,len(STATE),z,
+              len(SHEAR),s,len(OBJECT),cross,len(MOTION),move,
+              len(TACTILE),parameters(TACTILE,tactile),len(ROUTINE),parameters(ROUTINE,routine),
+              len(STATE),z,
               reason,len(reason))
     need(status==0,reason.value.decode())
     return Grip(unpack(y[0],TRACE),unpack(y[1],TRACE),unpack(z,STATE))

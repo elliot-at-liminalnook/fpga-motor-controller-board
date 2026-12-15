@@ -14,6 +14,7 @@ struct Shear {
 struct Response {
     double force=0., heat=0., energy=0.;
     double first=0., last=0., slipped=0., early=0.;
+    double small_normal=0., small_shear=0.;
 };
 
 class Skin {
@@ -23,7 +24,7 @@ class Skin {
     };
     std::array<Spring,6> current{}, next{};
     int n=0;
-    double kinetic,drag;
+    double kinetic,drag,probe;
 
     void add(double threshold,double stiffness,double limit) {
         require(n<6 && threshold>0. && stiffness>0. && limit>=0., "contact partitions");
@@ -56,6 +57,7 @@ public:
                 add(travel[i],a.stiffness*weight,weight);
             }
         }
+        probe=a.kind==2. ? a.share : current[0].fraction;
         next=current;
     }
 
@@ -63,7 +65,7 @@ public:
     // No commitment until the object equation has also converged.
     Response predict(double distance,double normal,double mu,double h) {
         require(normal>=0. && mu>=0. && mu<=5. && h>0.,"invalid friction input");
-        double limit=normal*mu,capacity=0.,unused=0.;
+        double limit=normal*mu,capacity=0.,unused=0.,available=0.;
         Response out;
         int direction=(distance>0.)-(distance<0.);
         for(int i=0;i<n;++i) {
@@ -91,6 +93,11 @@ public:
             end.x=end.f/state.k;
             capacity+=full;
             unused+=max(0.,cap-abs(average));
+            if(!i) {
+                out.small_normal=normal*probe;
+                out.small_shear=average;
+                available=unused;
+            }
             out.energy+=.5*end.f*end.x;
             out.heat+=average*distance-.5*(end.f*end.x-state.f*state.x);
             if(i==0) out.early=full ? distance-(end.x-state.x) : 0.;
@@ -99,6 +106,7 @@ public:
         }
         double damp=clamp(drag*distance/h,-unused,unused);
         out.force+=damp;
+        if(unused>0.) out.small_shear+=damp*(available/unused);
         out.heat+=damp*distance;
         out.first=next[0].x;
         out.last=next[n-1].x;

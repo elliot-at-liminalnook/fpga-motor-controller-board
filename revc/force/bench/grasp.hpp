@@ -1,11 +1,12 @@
 #pragma once
 #include "axis.hpp"
-#include "object.hpp"
+#include "coordinate.hpp"
 
 namespace touch {
 inline void assembly(int nw,const double* world,int nc,const double* loop,
         int nt,const double* maps,int n,int ni,const double* input,int no,double* output,
         int ns,const double* skin,int nb,const double* body,int nm,const double* path,
+        int nsensor,const double* sensor,int nr,const double* rule,
         int nq,double* capture) {
     require(nt>=512 && nt<=1048576 && n>0 && n<=2000000, "grasp dimensions");
     require(nq==int(sizeof(Capture)/sizeof(double)) && no==int(sizeof(Trace)/sizeof(double)),
@@ -20,10 +21,18 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
     Axis left(wl,cl,{maps,nt},{maps+nt,nt},{maps+2*nt,nt});
     Axis right(wr,cr,{maps+3*nt,nt},{maps+4*nt,nt},{maps+5*nt,nt});
     const double* other=input+n*ni;
+    const auto settings=unpack<Tactile>(sensor,nsensor);
+    const auto mode=unpack<Routine>(rule,nr);
+    require(!(mode.arm && o.isolated),"pickup needs physical grip");
+    Instruments meter(settings);
+    Pickup pilot(mode);
+    Opposed steering(mode);
     const auto init_l=unpack<Frame>(input,ni),init_r=unpack<Frame>(other,ni);
     for(int j=0;j<n;++j) {
         Frame p=unpack<Frame>(input+j*ni,ni),r=unpack<Frame>(other+j*ni,ni);
-        const Motion trajectory=unpack<Motion>(path+j*nm,nm);
+        Motion trajectory=unpack<Motion>(path+j*nm,nm);
+        pilot.frame(j,p,r,trajectory);
+        steering.steer(p,r,left.control,right.control);
         if(o.translation) {
             require(!p.external && !r.external &&
                 p.surface==init_l.surface && r.surface==init_r.surface,"free block needs fixed thickness");
@@ -32,6 +41,12 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
         r.surface-=object.midpoint();
         Trace l=left.step(p),h=right.step(r);
         auto state=object.move(trajectory,l.actual,h.actual,l.work+h.work);
+        steering.report(state);
+        steering.receive(l,h,cl,cr);
+        if(mode.arm) {
+            pilot.report(state);
+            pilot.receive(meter.observe(j+1,state));
+        }
         store(l,no,output+j*no);
         store(h,no,output+(n+j)*no);
         double* dst=capture+j*nq;
@@ -44,10 +59,11 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
 extern "C" int grasp(int nw,const double* world,int nc,const double* loop,
         int nt,const double* maps,int n,int ni,const double* input,int no,double* output,
         int ns,const double* skin,int nb,const double* body,int nm,const double* path,
+        int nsensor,const double* sensor,int nr,const double* rule,
         int nq,double* capture,char* reason,unsigned limit) {
     try {
         touch::assembly(nw,world,nc,loop,nt,maps,n,ni,input,no,output,ns,skin,
-                        nb,body,nm,path,nq,capture);
+                        nb,body,nm,path,nsensor,sensor,nr,rule,nq,capture);
         return 0;
     } catch(const std::exception& e) {
         std::snprintf(reason,limit,"%s",e.what());

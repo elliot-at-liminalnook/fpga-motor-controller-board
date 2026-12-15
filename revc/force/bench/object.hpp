@@ -74,6 +74,10 @@ class Block {
         b.commit();
         q.shear_a+=sa.force/o.refine;
         q.shear_b+=sb.force/o.refine;
+        q.normal_a+=sa.small_normal/o.refine;
+        q.normal_b+=sb.small_normal/o.refine;
+        q.strip_a+=sa.small_shear/o.refine;
+        q.strip_b+=sb.small_shear/o.refine;
         q.slip_a+=sa.slipped;
         q.slip_b+=sb.slipped;
         q.partial_a+=sa.early;
@@ -103,6 +107,7 @@ public:
         q.ona=o.isolated ? z.load_a : left;
         q.onb=o.isolated ? z.load_b : right;
         q.floor=q.shear_a=q.shear_b=q.iterations=0.;
+        q.normal_a=q.normal_b=q.strip_a=q.strip_b=0.;
         double step=(z.lift-lift)/o.refine;
         for(int j=0;j<int(o.refine);++j) vertical(z,step);
         if(o.translation) {
