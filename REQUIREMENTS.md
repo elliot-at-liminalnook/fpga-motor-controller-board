@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C engineering check for monitor communication.** Test full sequence rollover, restart with stale data, message corruption, report age, mismatched measurements, queue occupancy and both processing deadlines. Compare motor pulses and simulated shutdown with and without added reporting. The [six-transfer proposal](docs/rev-c/EXCHANGE.md) has no physical acceptance.
+
 **C engineering check for plausible readings.** Challenge every shared reference, angle and current report. Compare the independent conversion, granted effort and actual motor response. Test both an abrupt fault and common errors present at startup. Keep a separate fast stop and mechanical support. The [proposed monitor thresholds](docs/rev-c/REFEREE.md) are study conditions.
 
 **C transfer integrity.** Treat the converter count snapshot and posting the next pulse as separate deadlines. Keep the [bank and corruption tests](docs/rev-c/BANKS.md), a full fresh-window check, sensor plausibility and a separate stop path. Preserve the known blind spot when plausible data and status agree.

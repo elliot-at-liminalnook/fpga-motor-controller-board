@@ -1,0 +1,14 @@
+{
+  "deadline": 13440,
+  "files": {
+    "burst": "caebf5a91d72277c35a0e8233194f35ddf1a541efcce5a03c25ff0418bf50a49",
+    "burst-delay": "631d713987fb536d2990f750702588da642d40cb216f3548b9c922c9c4292601"
+  },
+  "lead": 160,
+  "program": "3f18f32eddf4e4af9c09e16227e0d9b9cbae445862d5ad6440a63a305c5685f6",
+  "rx": 21,
+  "serial": 160,
+  "tick_MHz": 1680,
+  "trail": 160,
+  "tx": 10
+}

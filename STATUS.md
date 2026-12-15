@@ -70,6 +70,8 @@ The [processor buffer trial](docs/rev-c/BANKS.md) reproduced the reference motor
 
 The [independent reader](docs/rev-c/REFEREE.md) reduced the modeled heavy winding peak from 72.59 A to 39.34 A for a sustained false zero with a 100 µs veto. [Armv6-M replay](docs/rev-c/SENTRY.md) found and corrected a 50 µs delay from rounding. A shared reversal before startup escaped both readers.
 
+The [two-processor communication trial](docs/rev-c/EXCHANGE.md) covered 215,600 updates and found a restart ambiguity, an escaped six-bit change and a missed processing deadline. The six-transfer proposal fixed the injected restart case and has 229 main clocks left in the tightest timing calculation. Check physical arrival and reset behavior.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

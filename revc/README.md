@@ -197,3 +197,7 @@ Run `python3 -B -m revc.extrema` for [shunt timing](../docs/rev-c/EXTREMA.md). R
 ## Check measurements outside the motor controller
 
 Run `python3 -B -m revc.referee` for the [independent current checks](../docs/rev-c/REFEREE.md) and `python3 -B -m revc.sentry` for [the compiled reader](../docs/rev-c/SENTRY.md). The same pinned compilers and emulator as the current calculation run isolated Armv6-M functions. The first check includes comparator sweeps, reference drift and fault response. The second executes six integer builds and retains one legacy rounding delay. Read the common calibration escapes before relying on either result.
+
+## Send and independently check phase reports
+
+Run `python3 -B -m revc.exchange` followed by `python3 -B -m revc.burst`. The [message comparison](../docs/rev-c/EXCHANGE.md) covers both emulated processors, then a separate controller and receiver queue model. Keep the sequential timing misses and startup ambiguity as negative controls. Only the calculations run in the emulators.

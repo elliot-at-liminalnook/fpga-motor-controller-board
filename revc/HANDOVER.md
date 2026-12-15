@@ -68,6 +68,8 @@ Use [the direct buffer benchmark](../docs/rev-c/BANKS.md) alongside [combined se
 
 The [separate processor test](../docs/rev-c/SENTRY.md) now executes the monitor and controller together. Compare the [false-zero and direction results](../docs/rev-c/REFEREE.md) with real communication costs. Preserve the eight stationary common-error escapes and the ordinary acceleration controls alongside the stress cases.
 
+The [current report](../docs/rev-c/EXCHANGE.md) now runs from the banked controller into an independent decoded veto. Preserve the slow read-after-arrival failure, missed six-bit case and repeated-session caveat. Validate the clock and queue separately.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.
