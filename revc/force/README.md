@@ -157,3 +157,7 @@ Use [the thin-layer model](../../docs/rev-c/force/LAYER.md) for first contact wi
 3. `landing` tests sensor position, backing, approach and release. `collision` challenges the best candidate with other assumptions and switching. Individual rows go to `revc/out/force`. Call `collision.guarded(6,"thin")` for the missed first hit.
 
 Use `coating.Layer.inputs()` as world parameters with zero relaxation weights. The coating replaces the object indentation law. A nonzero face mass adds a separate suspension. Keep large-deformation results out of the accepted range.
+
+## Inspect the plate and backing
+
+Run `python3 -B -m revc.force.spokes` for two calculations of strip extension. Run `python3 -B -m revc.force.plate` for the [support and tipping study](../../docs/rev-c/force/PLATE.md). `plate.static` returns lateral displacement, centre travel and angle times plate radius in metres, the internal forces and the smallest eigenvalue of the local stiffness. The last quantity is a local equilibrium check.
