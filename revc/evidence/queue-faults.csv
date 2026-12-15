@@ -1,0 +1,10 @@
+mutation,case,diagnostic,first_difference_us,changed_samples,changed_enable,first_enable_difference_us
+ignore_stop,stop_3000,Output retained stop_3000,3000,221,221,3000
+reuse_epoch,restart_old,Output retained restart_old,7050,140,60,10000
+wrong_joint,shared_1,Packet priority,1250,352,271,11000
+late_boundary,edge_window,Horizon off by one,2950,81,20,6000
+no_curve_limit,bound_acceleration,Limits,2250,95,20,6000
+forget_gap,drop_3_0,Early or late motion,8050,490,59,8050
+late_expiry,skip_2,Early or late motion,7000,121,121,7000
+skip_interpolation,stationary_gap,Jump over missing knot,5050,19,0,
+state_renews,shared_1,Output retained shared_1,11000,271,271,11000

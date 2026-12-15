@@ -100,6 +100,8 @@ Use the [width report](../docs/rev-c/WIDTH-REPORT.md) with the pilot shift as th
 
 The [split capture study](../docs/rev-c/PULSE-CAPTURE.md) crossed both counter rollovers. Preserve a 32-interval reference and separate copy deadlines. The faster program is a model candidate. Retain the small phase bias that took 7.25 ms to stop, six-bit current substitution and missing register checks.
 
+Use the [per-axis packet and queue](../docs/rev-c/COMMANDS.md) for the transport comparison. Four queue slots, 1 kHz targets and a 2 ms lookahead leave 950 µs for end-to-end delivery before jitter. Verify actual execution and recorder isolation separately. Retain all nine deliberately broken versions.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

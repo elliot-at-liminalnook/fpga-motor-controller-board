@@ -1,0 +1,216 @@
+{
+  "changes": {
+    "forget_gap": {
+      "encoder": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+      "inputs": "85b85d3b990283fb87166ff56f0cf0be004dd216f686963ebcd134feed57b170",
+      "options": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "program": "ae2e466809ca3ae606a0e137ce64f148357d72bb2cb180199209f6c6a149c3b1",
+      "samples": 24530,
+      "sources": {
+        "revc/out/link-mutations/7b294d2ee9cbdda0/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+        "revc/out/link-mutations/7b294d2ee9cbdda0/network/route.hpp": "85aef675418eb3a3a0e870ab277dd9cdef9a7a6f1667fc1c3068cfcfe78047df",
+        "revc/out/link-mutations/7b294d2ee9cbdda0/test/route.cpp": "2e7e41947c23f34b358cd2c7e4609950739162d0cabb74d4b77879e10dd0be7d"
+      },
+      "trace": "79ae50267efef8e522fbaea72d718fa1d880c0b1d9db453a449abb98f145d4e6",
+      "version": "g++ (GCC) 16.2.1 20260810"
+    },
+    "ignore_stop": {
+      "encoder": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+      "inputs": "85b85d3b990283fb87166ff56f0cf0be004dd216f686963ebcd134feed57b170",
+      "options": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "program": "ae2e466809ca3ae606a0e137ce64f148357d72bb2cb180199209f6c6a149c3b1",
+      "samples": 24530,
+      "sources": {
+        "revc/out/link-mutations/360fca41e22c8757/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+        "revc/out/link-mutations/360fca41e22c8757/network/route.hpp": "c3f30aaf09271e624d5a7edfb932f4bdbd936e373b9f2f66943c573ae11a5f75",
+        "revc/out/link-mutations/360fca41e22c8757/test/route.cpp": "2e7e41947c23f34b358cd2c7e4609950739162d0cabb74d4b77879e10dd0be7d"
+      },
+      "trace": "4462637bd241d05d078f1384ae944eb6d87c95a4ca65dd401daa6c6c9ae29a65",
+      "version": "g++ (GCC) 16.2.1 20260810"
+    },
+    "late_boundary": {
+      "encoder": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+      "inputs": "85b85d3b990283fb87166ff56f0cf0be004dd216f686963ebcd134feed57b170",
+      "options": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "program": "ae2e466809ca3ae606a0e137ce64f148357d72bb2cb180199209f6c6a149c3b1",
+      "samples": 24530,
+      "sources": {
+        "revc/out/link-mutations/574570c3c6781f5c/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+        "revc/out/link-mutations/574570c3c6781f5c/network/route.hpp": "70cd7a047d511a9dba3098aa4734713fc4fad9455525a81f8eec59d233bfc02a",
+        "revc/out/link-mutations/574570c3c6781f5c/test/route.cpp": "2e7e41947c23f34b358cd2c7e4609950739162d0cabb74d4b77879e10dd0be7d"
+      },
+      "trace": "279322e4ecc079263de488dad5abfddde89613a7d96362c09aa16b676349c983",
+      "version": "g++ (GCC) 16.2.1 20260810"
+    },
+    "late_expiry": {
+      "encoder": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+      "inputs": "85b85d3b990283fb87166ff56f0cf0be004dd216f686963ebcd134feed57b170",
+      "options": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "program": "ae2e466809ca3ae606a0e137ce64f148357d72bb2cb180199209f6c6a149c3b1",
+      "samples": 24530,
+      "sources": {
+        "revc/out/link-mutations/aaca694f159ebb79/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+        "revc/out/link-mutations/aaca694f159ebb79/network/route.hpp": "002360969ed8ff04037d15173b6643d5e5e511df792136fbb99eef1c12919586",
+        "revc/out/link-mutations/aaca694f159ebb79/test/route.cpp": "2e7e41947c23f34b358cd2c7e4609950739162d0cabb74d4b77879e10dd0be7d"
+      },
+      "trace": "310b4288c90a4fe458ae2e84236aab4261afd29db0e814c8e19041349b319944",
+      "version": "g++ (GCC) 16.2.1 20260810"
+    },
+    "no_curve_limit": {
+      "encoder": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+      "inputs": "85b85d3b990283fb87166ff56f0cf0be004dd216f686963ebcd134feed57b170",
+      "options": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "program": "ae2e466809ca3ae606a0e137ce64f148357d72bb2cb180199209f6c6a149c3b1",
+      "samples": 24530,
+      "sources": {
+        "revc/out/link-mutations/4b2d463db1ba90a9/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+        "revc/out/link-mutations/4b2d463db1ba90a9/network/route.hpp": "0248e909fdce1dc2dfaa1199e5efc1ff0db0b83ac02e359a132e004a0309a483",
+        "revc/out/link-mutations/4b2d463db1ba90a9/test/route.cpp": "2e7e41947c23f34b358cd2c7e4609950739162d0cabb74d4b77879e10dd0be7d"
+      },
+      "trace": "807331860ed9457c8d1128ba56eed2ada4a26ade6dbf33ab7f42ae86e8e294d6",
+      "version": "g++ (GCC) 16.2.1 20260810"
+    },
+    "reuse_epoch": {
+      "encoder": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+      "inputs": "85b85d3b990283fb87166ff56f0cf0be004dd216f686963ebcd134feed57b170",
+      "options": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "program": "ae2e466809ca3ae606a0e137ce64f148357d72bb2cb180199209f6c6a149c3b1",
+      "samples": 24530,
+      "sources": {
+        "revc/out/link-mutations/1c36d52bacd39921/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+        "revc/out/link-mutations/1c36d52bacd39921/network/route.hpp": "4f9cd99b5e6e43079f333dc9036e0eda926fd4590b56bd909a767fde13193a03",
+        "revc/out/link-mutations/1c36d52bacd39921/test/route.cpp": "2e7e41947c23f34b358cd2c7e4609950739162d0cabb74d4b77879e10dd0be7d"
+      },
+      "trace": "637b2ee00ed6b43c1098ab6e44d4c5148af50f3c44b5d4109c4455689e2d08be",
+      "version": "g++ (GCC) 16.2.1 20260810"
+    },
+    "skip_interpolation": {
+      "encoder": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+      "inputs": "85b85d3b990283fb87166ff56f0cf0be004dd216f686963ebcd134feed57b170",
+      "options": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "program": "ae2e466809ca3ae606a0e137ce64f148357d72bb2cb180199209f6c6a149c3b1",
+      "samples": 24530,
+      "sources": {
+        "revc/out/link-mutations/dc77da122d2345f7/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+        "revc/out/link-mutations/dc77da122d2345f7/network/route.hpp": "eea0c53e46e6821d038aa4353ac5db75f6a8b9b82f604ba1622ba10f408ee4d9",
+        "revc/out/link-mutations/dc77da122d2345f7/test/route.cpp": "2e7e41947c23f34b358cd2c7e4609950739162d0cabb74d4b77879e10dd0be7d"
+      },
+      "trace": "96f5717835ee1c8920c0bb3b8cefc228a1fc90a9aacdbde5baecaa7b026f18d0",
+      "version": "g++ (GCC) 16.2.1 20260810"
+    },
+    "state_renews": {
+      "encoder": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+      "inputs": "85b85d3b990283fb87166ff56f0cf0be004dd216f686963ebcd134feed57b170",
+      "options": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "program": "ae2e466809ca3ae606a0e137ce64f148357d72bb2cb180199209f6c6a149c3b1",
+      "samples": 24530,
+      "sources": {
+        "revc/out/link-mutations/ede2149141c37163/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+        "revc/out/link-mutations/ede2149141c37163/network/route.hpp": "3593da6989d5350f02fb99b755c6f889eeb2c1b835eb4e66cbb96ee786b49e49",
+        "revc/out/link-mutations/ede2149141c37163/test/route.cpp": "2e7e41947c23f34b358cd2c7e4609950739162d0cabb74d4b77879e10dd0be7d"
+      },
+      "trace": "4fa293e57a72ce7a1483058b30e88ad9254e169ad45ede7e5285ef2727e9beb3",
+      "version": "g++ (GCC) 16.2.1 20260810"
+    },
+    "wrong_joint": {
+      "encoder": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+      "inputs": "85b85d3b990283fb87166ff56f0cf0be004dd216f686963ebcd134feed57b170",
+      "options": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror"
+      ],
+      "program": "ae2e466809ca3ae606a0e137ce64f148357d72bb2cb180199209f6c6a149c3b1",
+      "samples": 24530,
+      "sources": {
+        "revc/out/link-mutations/e19757a4dd9b381d/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+        "revc/out/link-mutations/e19757a4dd9b381d/network/route.hpp": "3c7c516daf1fb3ac2aa815e0fdc3debb8c9aa31b6b5d7abd0eb06cd20bb7d04f",
+        "revc/out/link-mutations/e19757a4dd9b381d/test/route.cpp": "2e7e41947c23f34b358cd2c7e4609950739162d0cabb74d4b77879e10dd0be7d"
+      },
+      "trace": "15236f3e16bacc8fe75e64d16a0b08de535231e824393ec0da940c18d1378492",
+      "version": "g++ (GCC) 16.2.1 20260810"
+    }
+  },
+  "program": "3ec681aa46c6f3adbb717c10d8a22c73cc221164670466a845f416ca9789ccd4",
+  "reference": {
+    "encoder": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+    "inputs": "85b85d3b990283fb87166ff56f0cf0be004dd216f686963ebcd134feed57b170",
+    "options": [
+      "g++",
+      "-O2",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror"
+    ],
+    "program": "ae2e466809ca3ae606a0e137ce64f148357d72bb2cb180199209f6c6a149c3b1",
+    "samples": 24530,
+    "sources": {
+      "revc/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+      "revc/network/route.hpp": "86022b2b281cc6f19f65e30b1c2f17f31c29b4b403d16ec077fb79c2183b8db7",
+      "revc/test/route.cpp": "2e7e41947c23f34b358cd2c7e4609950739162d0cabb74d4b77879e10dd0be7d"
+    },
+    "trace": "98ad7408d1e724d81fdd571e9d3b9421547553e94ce2e2dcb6a955c7bb9709a4",
+    "version": "g++ (GCC) 16.2.1 20260810"
+  },
+  "table": "c343d8c95b24b9e8bba51942b07293b70eb354131747862f0f8fd503b63e1ee7"
+}

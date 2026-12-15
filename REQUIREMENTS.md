@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Proposed C coordination test.** Keep each joint’s deadline independent. Apply expiry before a simultaneous incoming target. Test a moving gap separately from a missing stationary point. Schedule the [single-axis command](docs/rev-c/COMMANDS.md) 2 ms ahead and test a 950 µs delivery budget. These numbers are provisional.
+
 **Proposed C timing gate.** Verify capture storage before reuse, separate from the pulse and current deadlines. Include a stopped timebase, status flags, clock slew, startup and rollover. Preserve the [lost-edge regression](docs/rev-c/PULSE-CAPTURE.md). The 4 µs delivery stress remains an estimate.
 
 **Proposed C pulse report.** Compare the three individual widths even when their extremes match. Include an independent current comparison and protect the report's age, length, integrity and session. Check the pulse decision before the regulator's last sample. The [112-bit experiment](docs/rev-c/WIDTH-REPORT.md) uses a different time window than the earlier 72-bit report.

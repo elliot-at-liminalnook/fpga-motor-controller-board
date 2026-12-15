@@ -231,3 +231,5 @@ Run the [pulse monitor checks](../docs/rev-c/PULSE-MONITOR.md#reproduce-the-comp
 Run the [individual pulse checks](../docs/rev-c/WIDTH-REPORT.md#reproduce-both-schedules) after alignment and marker runs. The scheduling calculation consumes the exact alignment logs in `out`.
 
 Run the [split capture and timing checks](../docs/rev-c/PULSE-CAPTURE.md#reproduce-the-capture-and-timing-results) after reproducing the alignment and per-phase report trials. Full scans need local traces from those earlier stages.
+
+Run the [message, queue and mutation checks](../docs/rev-c/COMMANDS.md#reproduce-the-receiver-and-the-deliberately-broken-versions) on the host. The protocol supplies scheduled references. No device is connected.

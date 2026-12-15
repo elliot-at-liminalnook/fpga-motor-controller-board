@@ -102,6 +102,8 @@ The [width report comparison](docs/rev-c/WIDTH-REPORT.md) stopped 64 of 66 injec
 
 The [faster monitor](docs/rev-c/PULSE-CAPTURE.md) matched all 515,200 simulated updates. The 4 µs stress met the modeled copy, decision and buffer deadlines. The 6 µs stress lost capture margin in 4,647 cases. A separate sensor comparison, physical shutdown and real capture timing still need verification.
 
+The [command receiver](docs/rev-c/COMMANDS.md) ran 24,530 host ticks across 70 scenarios. One motor timed out without stopping its active neighbor. Two decoders rejected 2,060 bad messages. Actual delivery and synchronized output still need tests.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

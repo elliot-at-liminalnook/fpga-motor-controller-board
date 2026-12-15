@@ -1,0 +1,35 @@
+{
+  "decisions": {
+    "authority": 62,
+    "early": 6,
+    "epoch": 6,
+    "integrity": 4,
+    "late": 1,
+    "ok": 309,
+    "order": 17,
+    "path": 5,
+    "range": 6,
+    "type": 118
+  },
+  "encoder": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+  "inputs": "85b85d3b990283fb87166ff56f0cf0be004dd216f686963ebcd134feed57b170",
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "program": "ae2e466809ca3ae606a0e137ce64f148357d72bb2cb180199209f6c6a149c3b1",
+  "review": "6184e14fc22fbcd66878d1573734fa9253719567fd747b4e35875053df2355db",
+  "samples": 24530,
+  "sources": {
+    "revc/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+    "revc/network/route.hpp": "86022b2b281cc6f19f65e30b1c2f17f31c29b4b403d16ec077fb79c2183b8db7",
+    "revc/test/route.cpp": "2e7e41947c23f34b358cd2c7e4609950739162d0cabb74d4b77879e10dd0be7d"
+  },
+  "table": "4917d299a8e03493f37aa6f823d46ed8f021e8c9add6f70782d2587c955b6e4a",
+  "trace": "98ad7408d1e724d81fdd571e9d3b9421547553e94ce2e2dcb6a955c7bb9709a4",
+  "version": "g++ (GCC) 16.2.1 20260810"
+}
