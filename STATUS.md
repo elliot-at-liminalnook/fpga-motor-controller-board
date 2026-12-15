@@ -80,6 +80,8 @@ The [390 gate tests](docs/rev-c/GATE-RANGE.md) found 13 output-pin violations, o
 
 The [nonlinear switching maps](docs/rev-c/SWITCH-MAP.md) resolved 515 of 516 simulated cases. A 60 V disturbance produced a maximum of 100.67 V near zero current. The [hot 60 A estimate](docs/rev-c/HEAT-MAP.md) rose from 10.90 W to 13.64 W at 60 kHz. No repetitive voltage, thermal rating or layout is qualified.
 
+The [emulated current loop with nonlinear switch timing](docs/rev-c/EDGE-CONTROL.md) averaged 59.997 A for a 60 A command at 12 rad/s. A 6 ms externally forced reversal produced 3.84 A during a zero command. All four shared sensor gain faults doubled the simulated current without a stop.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

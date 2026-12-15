@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C40 · engineering, December 15 UTC.** Keep the original four [forced reversal misses](docs/rev-c/EDGE-CONTROL.md) and separate the imposed ramp from the outgoing steady speed. The heavy load would require 800 N m to generate that motion. Use it as a disturbance test. Test practical acceleration before trading encoder hardware for a better transient.
+
 **D-C39 · engineering, December 15 UTC.** Test gate drive at low current before accepting a voltage margin. The [60 V disturbance](docs/rev-c/SWITCH-MAP.md) reached 100.67 V at −0.5 A. The excursion is small compared with the error against published waveforms. Keep transient and ordinary limits separate. Budget the [hot 60 A bridge](docs/rev-c/HEAT-MAP.md) using 13.64 W in the nominal 48 V simulation and challenge that estimate with bias droop and stationary heat concentration.
 
 **D-C38 · engineering, December 15 UTC.** Carry 3.3 Ω and 4.7 Ω into the [refined switching study](docs/rev-c/GATE-RANGE.md). Preserve the 92% maximum duty in the processor fixture. Compare a local 4.95 V supply floor and larger diode against the [original example](docs/rev-c/REFRESH.md). No gate hardware or operating limits have been selected.

@@ -78,6 +78,8 @@ Use [the reconciled gate study](../docs/rev-c/GATE-RANGE.md) for candidate hando
 
 Use the [signed switching maps](../docs/rev-c/SWITCH-MAP.md) for timing and [bridge loss](../docs/rev-c/HEAT-MAP.md). All 285 heat points have usable solutions. Preserve the −5 A voltage boundary and the cold negative driver pin failures even though two [slope alarms](../docs/rev-c/TIMESTEP.md) disappeared after refinement. Verify the device model against physical edges before crediting any margin.
 
+Run the [reduced switching plant](../docs/rev-c/EDGE-CONTROL.md) with the emulated current routine. Keep the full 154-case screen including 32 fault cases, 16 numerical cross-checks and the mixed-interval reversal results. A half reading shared by the primary and secondary channels still bypasses the veto.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

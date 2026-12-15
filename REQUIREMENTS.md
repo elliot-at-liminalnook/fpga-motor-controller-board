@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C dynamic current.** Score changes of speed separately from settled tracking. Include peak, response duration and a moving mean. Check the mechanical effort required by imposed motion before treating it as normal. Keep common calibration faults in the [closed-loop regression](docs/rev-c/EDGE-CONTROL.md).
+
 **C power comparison.** Include near-zero current and braking when checking switching stress. Check losses at a fixed joint angle, during rotation and at peak current. Keep uncertain numerical results out of accepted heat tables. The [voltage](docs/rev-c/SWITCH-MAP.md) and [heat](docs/rev-c/HEAT-MAP.md) comparisons describe the proposed cases.
 
 **C gate supply.** Compare charging over repeated cycles and during startup at both signs of phase current. Require evidence for actual floating supply voltage, readiness, pin excursions, repetitive diode stress and a restart without unintended motion. The [charge comparison](docs/rev-c/REFRESH.md) supplies proposed test points.

@@ -209,3 +209,5 @@ Run the [nonlinear comparison](../docs/rev-c/TRANSISTOR.md) and [driver checks](
 Run `python3 -B -m revc.gate_choices --local`, `python3 -B -m revc.gate_result` and `python3 -B -m revc.refresh --local` for the [gate tolerance](../docs/rev-c/GATE-RANGE.md) and [startup and recharge](../docs/rev-c/REFRESH.md) studies. The first two share the pinned transistor and driver inputs. The last requires the local driver, evaluation guide and transistor PDFs. The Nexperia readings have a pinned transcription only.
 
 Follow the [switching sequence](../docs/rev-c/SWITCH-MAP.md#reproduce-the-evidence-in-order), then run `python3 -B -m revc.heat_map`. The source model stays in the local cache. The signed voltage integrals and energy estimates share the [numerical checks](../docs/rev-c/TIMESTEP.md).
+
+Run `python3 -B -m revc.arearun` then `python3 -B -m revc.reversal` to [apply the switching maps to a moving motor](../docs/rev-c/EDGE-CONTROL.md). The second command needs the fresh, hash-checked trace from the first. Both commands use C inputs only.
