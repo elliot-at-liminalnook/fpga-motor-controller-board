@@ -14,7 +14,7 @@ CELL=struct.Struct('<BBh')
 BINDING=struct.Struct('<QII I 4I 4i 4i')
 EVENT=struct.Struct('<IIQQI4i48s')
 HEADER='ready reject instructions words literals redirects ordinary busy slow'.split()
-FILES=('processor.hpp','watch.c','intention.c','test_intention.cpp')
+FILES=('processor.hpp','watch.c','intention.c','intent_cpu.hpp','test_intention.cpp')
 ZERO=(0,)*4
 PERMIT=0x26
 

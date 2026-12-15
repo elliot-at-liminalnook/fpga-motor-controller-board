@@ -108,6 +108,8 @@ Use the [per-axis packet and queue](../docs/rev-c/COMMANDS.md) for the transport
 
 [D-C54](../docs/rev-c/INTENT.md) adds [compiled permission checks](m0/intention.c) and 20 interpolated references per 1 ms torque target. Use the [processor timing estimates](evidence/intent-budget.json) with the 48-pin monitor. Guard the tables from partial publication. A coherent reversal at both inputs remains possible.
 
+[D-C55](../docs/rev-c/TWO-COMMANDS.md) runs 199 torque-mode trials. Use the selected traces in the review. Keep current, pulse and request checks distinct. The time grids are ideal. Maintain separate evidence for non-torque modes and loss of support.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

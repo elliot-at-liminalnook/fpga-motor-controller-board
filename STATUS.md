@@ -110,6 +110,8 @@ The [fleet comparison](docs/rev-c/FLEET.md) exercised 1,200 motion schedules, 59
 
 The [direction receiver](docs/rev-c/INTENT.md) refused 384 single-bit changes and accepted four coherent reversals. Faster sample summation saved up to 507 clocks per scan in the worst-cost comparison and reproduced 21,680 motor updates. The budget still fails at 6 µs peripheral delay or high interruption cost.
 
+The [two-command test](docs/rev-c/TWO-COMMANDS.md) joined the motion queue, permission channel, compiled controller, separate monitor and winding model. No false stops in 48 baseline trials. At a reversed 1 A, three of 32 heavy-drive trials escaped. All four coherent wrong signs escaped.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

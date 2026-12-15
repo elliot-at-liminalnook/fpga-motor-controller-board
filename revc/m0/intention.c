@@ -1,3 +1,5 @@
+#ifndef REVC_INTENTION_C
+#define REVC_INTENTION_C
 // Offline candidate for the monitor CPU. Receive only signed current
 // references for torque mode. A battery message cannot pass this decoder.
 typedef struct {
@@ -75,3 +77,4 @@ void intention(const Delivery* d,Proposal* out,const Binding* b) {
     out->reject=0;
     out->ready=d->sequence;
 }
+#endif

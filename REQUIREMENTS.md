@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Proposed torque-mode cross-check.** The [two-command experiment](docs/rev-c/TWO-COMMANDS.md) needs separate checks for the requested current, the applied pulses and measured phase currents. Inhibit queue publication on a common stop. Include small wrong signs, asymmetric packet loss, rounding at the threshold and two plausible but wrong inputs. An unsupported joint still needs a mechanical response.
+
 **Proposed C direction check.** In torque mode bind an independent signed current reference to its motor, calibration, clock and session. Check every group member before publication. Reject stale history without extending permission. Preserve [coherent reversals and late sensor delivery](docs/rev-c/INTENT.md) as failure cases. A checksum cannot establish authorized intent.
 
 **Proposed C service test.** Compare [24 and 48 motors](docs/rev-c/FLEET.md) under the same motion and recording rates. Track application, state return and optional recording deadlines separately. Retain signed motor intent where direction monitoring is claimed. Battery allowances alone cannot provide it.

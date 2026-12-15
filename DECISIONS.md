@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C55 · engineering, December 15 UTC.** Feed the same stop back into both receivers. The [two-command test](docs/rev-c/TWO-COMMANDS.md) reproduced post-stop admissions in four deliberate omissions. A separate sensor alone missed 14 of 32 sign reversals spanning the four jobs. Test a direct comparison of requested current against separate permission and retain the analog checks.
+
 **D-C54 · engineering, December 15 UTC.** Test a separate four-motor current reference and reduce register spills in the monitor. The [processor study](docs/rev-c/INTENT.md) estimates completion by 878 µs under one retry and two preemptible slots. A shared wrong source can still reverse a drive. The estimator does not cover spring contact or battery service.
 
 **D-C53 · engineering, December 15 UTC.** Advance switched Ethernet with four local serial drives and compare EtherCAT with separate serial engines. The [fleet trial](docs/rev-c/FLEET.md) leaves 508 and 224 µs respectively at 48 motors under isolated conditions. Keep the commercial estimate separate. Provide an independent path for intended motor direction and test its membership before relying on grouped messages.

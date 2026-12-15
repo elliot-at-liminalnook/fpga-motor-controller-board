@@ -7,7 +7,8 @@ from . import circuit,analog
 
 CXX=('g++','-O2','-std=c++17','-Wall','-Wextra','-Werror')
 PERMIT=('plant/permission.hpp','plant/permission.inc')
-SUITES={'biss': ('test/biss.cpp','m4/biss.h'),
+SUITES={'permit': ('test/permit.cpp','network/permit.hpp','network/message.hpp','network/route.hpp','m0/intention.c'),
+        'biss': ('test/biss.cpp','m4/biss.h'),
         'tracker': ('test/tracker.cpp','m4/tracker.h'),
         'curvature': ('test/curvature.cpp','m4/curvature.h','m4/angle_guard.h'),
         'angle_guard': ('test/angle_guard.cpp','m4/angle_guard.h'),

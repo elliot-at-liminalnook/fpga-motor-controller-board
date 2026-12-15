@@ -239,3 +239,5 @@ Run `python3 -B -m revc.network_clock`, `python3 -B -m revc.bus_time` and `pytho
 Run `python3 -B -m revc.fleet` for the [24- and 48-motor schedules](../docs/rev-c/FLEET.md). Separate [motion](evidence/fleet-motion.csv), [power](evidence/fleet-power.csv) and [commercial service](evidence/fleet-native.csv). The formulas budget simulated queues and transfers, without protocol hardware.
 
 After `revc.alignment` and the capture results, run `python3 -B -m revc.intention`, `python3 -B -m revc.batches`, then `python3 -B -m revc.intent_budget`. See [signed current and monitor slots](../docs/rev-c/INTENT.md) for the test boundaries.
+
+Run `python3 -B -m revc.native permit` and `python3 -B -m revc.dual_input` after the intent receiver. The [two-command test](../docs/rev-c/TWO-COMMANDS.md) exercises the actual emulated calculations, host queues and modeled motor across a time rollover. The 42 ms traces assume ideal clock agreement.

@@ -1,0 +1,24 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "result": {
+    "bad_epochs": 5,
+    "on_time_points": 102,
+    "rejected_publications": 4,
+    "valid_ticks": 2020
+  },
+  "sources": {
+    "revc/m0/intention.c": "e5f27095b032f1bdb49fe5cf34a9c0676d0d06af5b32dede1457aed2821166d4",
+    "revc/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+    "revc/network/permit.hpp": "d5e93af8c11889430544f8aebc94bc4758dd87386ee1b0af5c70c363f497fb5a",
+    "revc/network/route.hpp": "86022b2b281cc6f19f65e30b1c2f17f31c29b4b403d16ec077fb79c2183b8db7",
+    "revc/test/permit.cpp": "6fb336037c38bad0a8a2c6b379e10a24ebdd43c1e82fc88f112f7dd8c3d79b18"
+  },
+  "version": "g++ (GCC) 16.2.1 20260810"
+}
