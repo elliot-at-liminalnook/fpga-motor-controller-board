@@ -222,6 +222,8 @@ The [equal routes](docs/rev-c/ROUTE-BUDGET.md) favor cards near the limb base at
 
 The [whole-robot peak comparison](docs/rev-c/FULL-OUTPUT.md) needs 168.5 A upstream for two 60 A requests with the others moving, versus 113.5 A with the rest holding. Three of twelve cable designs had no listed single-trunk solution under the simultaneous sizing assumptions.
 
+The [closed-loop timing comparison](docs/rev-c/COUNT-DRIVE.md) ran 988,872 processor calls. In one zero-command test, matching the earlier sampling schedule and sensor lag reduced a 290 mA error to 4.28 mA. Three faster cases still missed with each pulse method.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

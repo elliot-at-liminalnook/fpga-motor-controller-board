@@ -361,3 +361,5 @@ Run `python3 -B -m revc.balance_arm --local` to check the two-link spring equati
 Run `python3 -B -m revc.route_budget` for the [placement study](../docs/rev-c/ROUTE-BUDGET.md). It reconciles the original wiring totals, resizes power and service cable and separates rounding cost from voltage loss.
 
 Run `python3 -B -m revc.full_output` to reproduce [the 30 A conductor and 60 A demand comparisons](../docs/rev-c/FULL-OUTPUT.md). The result does not qualify hardware.
+
+Run `python3 -B -m revc.count_drive` for the [feedback comparison](../docs/rev-c/COUNT-DRIVE.md) of ordinary, saved and three-pulse integer timing, including the failed initial reading schedule, the corrected phase and the timing sensitivities.

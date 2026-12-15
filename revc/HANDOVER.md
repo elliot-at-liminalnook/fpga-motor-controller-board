@@ -220,6 +220,8 @@ Use [motor-specific paths](../docs/rev-c/ROUTE-BUDGET.md) as a check on the orig
 
 The [full output cases](../docs/rev-c/FULL-OUTPUT.md) keep the 30 and 60 A goals visible. Check the other joints’ speed and demand before assuming the robot can fund simultaneous peaks. Retain the three unsupported trunk cases.
 
+Keep the earlier 6,356-clock reading as a [failed comparison](../docs/rev-c/COUNT-DRIVE.md). Take the last heavy sample at clock 5,632 for the selected timing trial. Check the missing transfer cost, actual sensor response, fast remaining misses and shared half-gain escape.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**SEN3 and CTL1 timing.** Preserve the [generic and selected sampling phases](docs/rev-c/COUNT-DRIVE.md) on the same winding. Judge the controller by actual simulated current and reported current separately. Test timer alignment, speed, converter delay and short averages with feedback enabled.
+
 **ELE1 simultaneous output.** Retain 30 A continuous and 60 A peak per heavy controller. [Quantify the operating mix](docs/rev-c/FULL-OUTPUT.md) required to support those currents. Separate steady conductor temperature, source reservations and terminal voltage from the controller and motor limits.
 
 **FAB1 cable comparison.** Compare [equal routes per motor](docs/rev-c/ROUTE-BUDGET.md), with the full signal and brake wiring. Check the actual current draw, demand envelope and rounding allowance separately. A software allocation cannot establish cable capacity.
