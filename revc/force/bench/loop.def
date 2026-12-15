@@ -12,7 +12,7 @@ FIELD(samples, 6.)        // group size per electrical update
 FIELD(advance, 1.)        // number of sample periods reserved to compute
 FIELD(carrier, 3.)        // PWM periods per electrical update
 FIELD(drive, 1.)          // 0 ideal q current, 1 original, 2 pulse carry
-FIELD(command, 0.)        // 0 feedforward, 1 PI, 2 force balance
+FIELD(command, 0.)        // 0 feedforward, 1 PI, 2 force balance, 3 moving reference
 FIELD(initial, 0.)        // preload established prior to simulated step, N
 FIELD(cog, 0.)            // fractional gain on the learned map
 FIELD(smoothing, 0.)      // angle low pass time constant in s
@@ -43,3 +43,12 @@ FIELD(anchor, 0.)            // N/m, motor-space restoring stiffness
 FIELD(velocity_limit, 0.)    // m/s, zero disables the limit
 FIELD(effort_limit, 0.)      // N, maximum absolute spring force
 FIELD(portion, 1.)           // sensor force used by the motion estimator
+FIELD(boost, 0.)             // additional gain on slow pressure errors
+FIELD(boost_hz, 10.)         // boost filter
+FIELD(boost_error, 0.015)    // N, limit stored error to prevent windup
+FIELD(soften, 0.)            // apply the velocity limit to feedforward too
+FIELD(boost_below, 0.)      // N, taper boost between this load and twice it
+FIELD(follow_hz, 0.)        // cut-off for following sustained motion
+FIELD(follow_speed, 0.002)  // m/s, clamp the contribution from motion
+FIELD(follow_above, 0.)    // N, fade in following from here to twice this load
+FIELD(follow_share, 1.)    // fraction of sustained motion added to the reference

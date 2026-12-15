@@ -91,3 +91,15 @@ python3 -B -m revc.force.campaign
 ```
 
 The [response and placement checks](../../docs/rev-c/force/PLACEMENT.md) compare independent sinusoidal calculations, repeating digital clocks and physical simulations. The [spring and sensor trials](../../docs/rev-c/force/CAMPAIGN.md) vary stiffness, play, friction and sensing on a new population. Individual records are in `revc/out/force/{placement,campaign}-all.csv`. Preserve the pressure swings in cases 5 and 29 when changing control algorithms.
+
+## Check whether tuning helps on new objects
+
+Run these serially. The search takes several minutes on this workstation.
+
+```sh
+python3 -B -m revc.force.persistence
+nice -n 14 python3 -B -m revc.force.hunt
+nice -n 14 python3 -B -m revc.force.reserve
+```
+
+[Continuous stiffness and blank trials](../../docs/rev-c/force/SPRING.md) explains the independent replay, 45 ms windows and travel exclusions. Use `revc/out/force/{hunt,reserve,counterfactual,persistence}-all.csv` for the individual results. The search reruns the best candidates on progressively more cases. Training rows with fewer than the required tasks have incomplete scores. The first of the last four rows in `evidence/control_search.csv` drives the fresh validation. Changing the training or evaluation set requires a new reserve sample.

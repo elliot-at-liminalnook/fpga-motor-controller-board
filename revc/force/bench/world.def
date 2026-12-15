@@ -84,3 +84,4 @@ FIELD(stribeck, 0.)       // m/s over which friction falls with speed
 FIELD(sense_link, 0.)         // 0 pad, 1 series load
 FIELD(pre, 0.)             // largest micro-slip displacement at zero load, m
 FIELD(hard_share, 0.)      // dry share that still requires true breakaway
+FIELD(curve, 0.)           // change in linear stiffness per metre of travel

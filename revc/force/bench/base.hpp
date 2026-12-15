@@ -108,11 +108,11 @@ inline void check(const World& w, const Loop& c) {
     require(w.pre>=0. && (w.pre==0. || w.dry>0.)
          && w.hard_share>=0. && w.hard_share<1. && (w.pre>0. || w.hard_share==0.),
          "pre-sliding resistance");
-    require(w.series>=0. && w.gap>=0. && w.transfer>=0. && w.progressive>=0.
+    require(w.series>=0. && w.curve>=0. && w.gap>=0. && w.transfer>=0. && w.progressive>=0.
          && w.knee>=0. && w.dry>=0. && w.output_dry>=0. && w.per_load>=0.
          && w.sliding>=0. && w.sliding<=1. && w.stribeck>=0. && whole(w.sense_link,0,1)
          && (w.series>0. ? w.load_mass>0. :
-          !(w.sense_link || w.gap || w.transfer || w.progressive || w.knee || w.extension || w.relative)),
+          !(w.sense_link || w.curve || w.gap || w.transfer || w.progressive || w.knee || w.extension || w.relative)),
          "transmission");
     require(w.bus>0. && whole(w.poles,1,100) && w.kt>0. && w.r>0.
          && w.feed>=0. && w.l>0. && w.dead>=0. && w.corner>0.
@@ -137,6 +137,11 @@ inline void check(const World& w, const Loop& c) {
          "map prediction");
     require(whole(c.command,0,3) && !(c.command==2. && c.damper==3.) && c.smoothing>=0. && whole(c.delay,0,128)
          && c.force_hz>0. && c.push>=0. && c.integrate>=0., "feedback");
+    require(c.follow_hz>=0. && c.follow_above>=0. && c.follow_speed>0.
+         && c.follow_share>=0. && c.follow_share<=1. && (!c.follow_hz || c.command==3.),
+         "follower settings");
+    require(c.boost>=0. && c.boost_below>=0. && c.boost_hz>0. && c.boost_error>0. && whole(c.soften,0,1)
+         && ((!c.boost && !c.soften) || c.command==3.),"slow correction settings");
     require(c.portion>=0. && c.portion<=1. && c.velocity_limit>=0. && c.effort_limit>=0.
          && (c.command==3. ? (c.damper==4. && c.anchor>0. && c.integrate>0.) :
              (!c.anchor && !c.velocity_limit && !c.effort_limit)), "anchor settings");

@@ -103,7 +103,8 @@ struct Joint {
         if(!split) return micro.stored;
         double offset=outside(motor-y,half);
         return micro.stored+.5*(w.load_mass*sq(u)+w.series*sq(offset)
-                   +w.progressive*sq(outside(offset,w.knee)));
+                   +w.progressive*sq(outside(offset,w.knee))
+                   +w.curve/3.*abs(offset)*sq(offset));
     }
 
     // The discrete gradient of a tension-only quadratic spring equals
@@ -119,6 +120,12 @@ struct Joint {
             if(a*b<=0. && rate) duty=clamp((b-a)/(h*rate),0.,1.);
         }
         double spring=w.series*average(a,b,duty);
+        if(w.curve) {
+            // F = curve * x |x| / 2. Integrate over a full step,
+            // including direction changes, without subtracting cubes.
+            double sign=a*b<0. ? (abs(b)-abs(a))/(b-a) : std::copysign(1.,a+b);
+            spring+=w.curve/6.*sign*duty*(sq(a)+abs(a*b)+sq(b));
+        }
         if(w.progressive) {
             double c=outside(offset,half+w.knee), d=outside(offset+h*rate,half+w.knee);
             double ratio=(c*d<=0. && rate) ? clamp((d-c)/(h*rate),0.,1.) : 1.;

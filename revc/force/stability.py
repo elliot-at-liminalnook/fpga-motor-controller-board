@@ -109,6 +109,9 @@ def interval(w,c,k,mag_slope=0.):
 
 def schedule(world,law,stiffness,mag_slope=0.):
     w,c=SimpleNamespace(**(WORLD|world)),SimpleNamespace(**(LOOP|law))
+    need(not (c.boost_below and c.boost) and not (c.follow_above and c.follow_hz)
+         and 0.<=c.follow_share<=1. and (c.command==3 or not (c.follow_hz or c.boost)),
+         "use a fixed local gain")
     need(c.command in (1,2,3) and c.damper==4 and c.voltage==0.
          and c.drive in (1,2) and c.advance==1 and not c.delay,
          "law outside lifted model")
@@ -120,10 +123,14 @@ def schedule(world,law,stiffness,mag_slope=0.):
     enc,pad=weights(w.rate,w.read_us,w.link_us)
     # Algebraic rows encode one basis response per column. Only current
     # and previous input signals enter a controller transition.
-    need((not w.tip_mass or (w.series and not w.sense_link)) and not w.dissipation and not w.progressive
+    need((not w.tip_mass or (w.series and not w.sense_link)) and not w.dissipation and not w.curve and not w.progressive
          and not w.dry and not w.per_load and not w.output_dry and not w.gap
          and not w.g1 and not w.g2 and not w.g3,"use a local linear sliding state")
     scale_vector=np.r_[SCALE,.001,.1,np.ones(PAST-1)] if w.series else SCALE
+    if c.boost:
+        scale_vector=np.r_[scale_vector,1.]
+    if c.follow_hz:
+        scale_vector=np.r_[scale_vector,1.]
     state=np.eye(len(scale_vector))
     history=state[:PAST]
     x=history[0]
@@ -134,7 +141,7 @@ def schedule(world,law,stiffness,mag_slope=0.):
         value0=link if w.sense_link else y*stiffness
         if w.tip_mass:
             value0+=w.tip_mass*(link-y*stiffness)/w.load_mass
-        measured=np.vstack((value0,state[DIM+2:]))
+        measured=np.vstack((value0,state[DIM+2:DIM+1+PAST]))
     frames=[]
     for e_weights,p_weights in zip(enc,pad,strict=True):
         observed=e_weights@history*(w.ratio/w.radius/c.kinematic)
@@ -154,6 +161,13 @@ def schedule(world,law,stiffness,mag_slope=0.):
         outer=z-H*(c.integrate*sensed+scale*omega*(brake+(c.drag-omega*c.mass)*newvel))
         if c.command==3:
             outer-=c.anchor*(newpos-pos)
+        if c.boost:
+            past=state[-2 if c.follow_hz else -1]
+            delayed=past+response(c.boost_hz)*(sensed-past)
+            outer-=H*c.integrate*c.boost*delayed
+        if c.follow_hz:
+            change=state[-1]+response(c.follow_hz)*(c.anchor*(newpos-pos)-state[-1])
+            outer+=c.follow_share*change
         request=outer-c.push*sensed-brake-scale*omega*c.mass*newvel
         err=request/c.factor-adc
         inner=integral+c.strength*c.r*err
@@ -167,6 +181,10 @@ def schedule(world,law,stiffness,mag_slope=0.):
         if w.series:
             y1,u1=finish[5:7]@source
             after=np.vstack((after,y1,u1,measured[:-1]))
+        if c.boost:
+            after=np.vstack((after,delayed))
+        if c.follow_hz:
+            after=np.vstack((after,change))
         frames.append(after*scale_vector[None,:]/scale_vector[:,None])
     return np.asarray(frames)
 

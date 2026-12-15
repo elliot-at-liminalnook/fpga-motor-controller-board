@@ -94,14 +94,15 @@ struct Feedback {
     double current=0., trim=0., est=0., memory=0., orientation=0., last=0.;
     double old_angle=0., position=0., velocity=0., first=0., braking=0.;
     double last_force=0., previous_q=0.;
-    double correction=0., filtered=0., slope=0.;
-    const double a_angle, a_force, obs, lead;
+    double correction=0., filtered=0., slope=0., slow=0., drift=0.;
+    const double a_angle, a_force, obs, lead, a_slow, a_drift;
     unsigned next=0;
     std::array<double,129> queue{};
     Feedback(const Loop& controller, Map learned)
         : c(controller), table(learned), est(c.initial),
           a_angle(alpha(c.smoothing)), a_force(alpha(1./(tau*c.force_hz))),
-          obs(alpha(1./(tau*c.bandwidth))), lead(alpha(1./(tau*c.rate_hz))) {
+          obs(alpha(1./(tau*c.bandwidth))), lead(alpha(1./(tau*c.rate_hz))), a_slow(alpha(1./(tau*c.boost_hz))),
+          a_drift(c.follow_hz ? alpha(1./(tau*c.follow_hz)) : 0.) {
         queue.fill(c.initial/c.factor);
     }
     void observe(double force, bool valid) {
@@ -168,7 +169,29 @@ struct Feedback {
                 rate=clamp(rate,-limit,limit);
             }
             double push=rate*c.push/c.integrate;
+            if(c.soften) desired=est+rate/c.integrate-braking;
+            if(c.boost) {
+                // Boost pressure errors that persist, retaining only
+                // a small bounded contribution from a large command.
+                slow+=a_slow*(clamp(error,-c.boost_error,c.boost_error)-slow);
+                double gain=c.boost_below ? clamp(2.-abs(est)/c.boost_below,0.,1.) : 1.;
+                rate+=gain*c.boost*c.integrate*slow;
+                if(c.velocity_limit) {
+                    double limit=c.anchor*c.velocity_limit;
+                    rate=clamp(rate,-limit,limit);
+                }
+            }
             double retreat=next ? c.anchor*(position-previous) : 0.;
+            if(c.follow_hz) {
+                double limit=c.anchor*c.follow_speed;
+                drift=clamp(drift+a_drift*(retreat/dt-drift),-limit,limit);
+                double share=c.follow_above ? clamp(abs(est)/c.follow_above-1.,0.,1.) : 1.;
+                rate+=c.follow_share*share*drift;
+                if(c.velocity_limit) {
+                    double max_rate=c.anchor*c.velocity_limit;
+                    rate=clamp(rate,-max_rate,max_rate);
+                }
+            }
             double next_force=memory-retreat+dt*rate;
             double available=c.cap*c.factor;
             if(c.effort_limit) available=min(available,c.effort_limit);

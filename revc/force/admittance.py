@@ -27,13 +27,16 @@ ANCHOR = OBS | dict(command=3.,anchor=17500.,integrate=2500.,push=1.,lead=0.,
 
 def load(world):
     w=SimpleNamespace(**(WORLD|world))
-    need(not (w.gap or w.progressive or w.sense_link or (w.tip_mass and not w.series)
+    need(not (w.gap or w.curve or w.progressive or w.sense_link or (w.tip_mass and not w.series)
               or w.per_load or w.output_dry or w.dry),"assume sliding linear drive")
     return w
 
 
 def control(law):
     c=SimpleNamespace(**(LOOP|law))
+    need(not (c.boost_below and c.boost) and not (c.follow_above and c.follow_hz)
+         and 0.<=c.follow_share<=1. and (c.command==3 or not (c.follow_hz or c.boost)),
+         "use a fixed local gain")
     need(c.command in (1,2,3) and c.damper==4 and c.drive!=0.
          and c.voltage==0. and c.advance==1 and c.delay==0,
          "unsupported small-signal controller")
@@ -117,7 +120,11 @@ def endpoint(hz,world,law, mag_slope=0.):
     velocity=c.damping*(1.+scale*omega*integ)
     velocity+=scale*omega*(c.mass+(c.drag-omega*c.mass)*integ)
     position=c.anchor if c.command==3 else 0.
+    if c.follow_hz:
+        position*=1.-c.follow_share*pole(c.follow_hz,p)
     correction=c.push+c.integrate*integ
+    if c.boost:
+        correction+=c.boost*c.integrate*integ*pole(c.boost_hz,p)
     rate=c.lead*pole(c.rate_hz,p)**2*(1.-p)/H
     measured=correction*pole(c.force_hz,p)+rate*(1.+scale*omega*integ)
     bias=vp*velocity+dp*position
