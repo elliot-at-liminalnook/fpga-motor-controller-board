@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C108 · engineering, December 15 UTC.** Consider [passive gravity assistance](docs/rev-c/BALANCE-ARM.md) on a near-upright robot. The illustrated empty-arm setting cuts the initial shoulder current with 500 g from 41.00 to 30.76 A. A 30° tilt made the released empty tip rise. Give it no holding credit.
+
 **D-C107 · engineering, December 15 UTC.** Prefer cards near the body of a [loaded arm](docs/rev-c/LIMB-BUDGET.md) when wiring allows. The 40 cm four-finger lift takes an estimated 33.27 A on the regional layout and 42.35 A with cards at the motors. Whole-robot mass alone misses this difference.
 
 **D-C106 · engineering, December 15 UTC.** Reopen the 15° catch comparison. [Transmission flex and brake rotor speed](docs/rev-c/CATCH-PATH.md) raise the size 100 at 10 to 1, 11 ms example to 22.74°. Evaluate higher backup ratios and shorter delay alongside structural support. No path is qualified.

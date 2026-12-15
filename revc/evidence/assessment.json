@@ -773,6 +773,7 @@
         "V4"
       ],
       "identities": {
+        "docs/rev-c/BALANCE-ARM.md": "a0eaccaa377604b031e429c8748ddc5024d1f4b875a0b97e4ddb1ea53c238d46",
         "docs/rev-c/BRAKE-INTERFACE.md": "2336a0e3649c4e8a282bbf3605a02b5a936e9d8f98bae4deb86911080539b188",
         "docs/rev-c/CATCH-PATH.md": "05446c31c7c1d3211bfd140cb056493156d4635f4b5d93b93573b36535aa7b86",
         "docs/rev-c/COAST-ROOM.md": "659ab497d2f579d7fd3c57653fc615c724275361244279b26567273fe5594c4e",
@@ -780,6 +781,7 @@
         "docs/rev-c/LOAD-PATH.md": "e95a3fe0d2c8ba87174da0802ebc021620dcc82a0dd3f35fe2366e5eaafcd6cf",
         "docs/rev-c/SUPPORT.md": "a09133dcc0e8c3654d663a8a9fd81101c47bb6b0b0bf19c8fac7202ec04cefce",
         "docs/rev-c/TRANSFER.md": "a3a677bc82a33d34a2a516ff6a7ad70f35ed820c56d39ac17c1781e0d064c776",
+        "revc/evidence/balance-arm.json": "0e3bf5d1a11e87b47d21073813d379a7c80bb41837a538093a7c2551572ce70d",
         "revc/evidence/brake-interface.json": "964094c9910c3914e429e8f3fef32fd18e2c40c66122e09630ac2feeb86861cf",
         "revc/evidence/catch-path.json": "cdcba67515f01aa4d3e2e4307657ea8c9d91fb8caa8f9500289afd0681ad7e92",
         "revc/evidence/coast-room.json": "a78f136e0f7e13d28265cba0e4a43a71f6b2ff9b19a102ffc7718f1892064370",
@@ -800,7 +802,8 @@
         "load-path",
         "coast-room",
         "brake-interface",
-        "catch-path"
+        "catch-path",
+        "balance-arm"
       ],
       "reports": [
         "TRANSFER",
@@ -809,7 +812,8 @@
         "LOAD-PATH",
         "COAST-ROOM",
         "BRAKE-INTERFACE",
-        "CATCH-PATH"
+        "CATCH-PATH",
+        "BALANCE-ARM"
       ],
       "state": "Counterexample"
     },
@@ -961,5 +965,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "a66bc59e8e7364cef4486f3e34d203b2f677ae7aa7dc9ee5a90acaa6d5934942"
+  "script": "bc00d9672255ccdc29d4352d9632c6d2a85ba80f2dfdd3366fc823fa8565f530"
 }

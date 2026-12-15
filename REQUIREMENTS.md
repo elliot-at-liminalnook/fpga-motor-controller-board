@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**SAF3 gravity assistance.** Test [counterbalance forces](docs/rev-c/BALANCE-ARM.md) in both directions over tilt, payload, spring error and mechanical failure. Count the moving mass, stored energy and change in acceleration current. Preserve the independent hold and catch paths.
+
 **FAB1 and CTL1 comparison.** Reconcile [moving mass](docs/rev-c/LIMB-BUDGET.md) against the installed system. Include cable location, rotor inertia, motion of the other joints and the actual lever arms in an application-specific comparison.
 
 **SAF3 evidence.** Include [flexible backup transmission motion](docs/rev-c/CATCH-PATH.md), rotor inertia, speed, lost motion and attachment forces when comparing power-loss support. Keep the parked and moving cases distinct.

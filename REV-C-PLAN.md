@@ -52,6 +52,12 @@ The [installed comparison](docs/rev-c/ROBOT-BILL.md) puts nearby and motor-mount
 
 Use the remaining comparison time to resolve which assumptions separate the finalists. Include the added mass of the support hardware, command transport, the choice between nine and ten series groups at the same gear ratio, thermal paths and a decision that could reverse with new evidence. Preserve the full serial run. Replay every additional command and current test after it finishes. Keep the interactive evidence labeled by its actual configuration. Stop at 17:27 UTC.
 
+## December 15 at 13:40 UTC
+
+The [supply fault](docs/rev-c/FEED-STOP.md), [two current limits](docs/rev-c/TRIP-PAIR.md) and [support motion](docs/rev-c/CATCH-PATH.md) leave separate open constraints. A nearby controller needs less acceleration torque in the [installed arm example](docs/rev-c/LIMB-BUDGET.md). The example challenges the earlier assumption that link inertia can stay fixed while electronics move outward.
+
+Compare saved timer fractions under actual current feedback. Use the same installed mass in a moving two-joint model. Check contact, brownout and loss of one controller before recommending how to group the axes. These tests extend the simulator and retain the earlier control comparisons. Reserve at least the final 70 minutes for the independent audit, replay results, decision, interactive review and handover. Stop at 17:27 UTC with all release holds intact.
+
 ## Keep the checkpoint intact
 
 Use the [B handover](board/rev-b/HANDOVER.md), [requirements](REQUIREMENTS.md) and [decisions](DECISIONS.md) as evidence. Keep the B package, results, failed cases, source hashes and attribution together. Keep A frozen. Run heavy jobs serially. Retain all physical and release holds. No purchases, fabrication, external distribution, hardware programming or powered work.

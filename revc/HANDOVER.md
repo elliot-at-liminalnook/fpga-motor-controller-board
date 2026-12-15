@@ -214,6 +214,8 @@ Carry the [backup transmission calculation](../docs/rev-c/CATCH-PATH.md) into th
 
 Carry [the limb mass allocation](../docs/rev-c/LIMB-BUDGET.md) into a moving two-joint comparison. The illustrative 40 cm arm cannot be inferred from the earlier 17.28 N·m single-joint example.
 
+Check body posture, payload range, attachment forces and both release directions before using [gravity assistance](../docs/rev-c/BALANCE-ARM.md). Keep both support paths. The model leaves actual packaging, friction and the spring failure transient unresolved.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

@@ -216,6 +216,8 @@ A [flexible transmission](docs/rev-c/CATCH-PATH.md) moves the slower stroke outs
 
 The [limb estimate](docs/rev-c/LIMB-BUDGET.md) exceeds the old 0.18 kg·m² shoulder inertia before electronics in one four-finger placement. Keep the older load fixture and test actual simultaneous motion separately.
 
+The [gravity-assist model](docs/rev-c/BALANCE-ARM.md) trades 11.69 J stored in the regional example springs at horizontal empty-arm balance for lower winding losses. The released fingertip can rise or fall. A moving arm continued 35.94 mm vertically in 50 ms despite exact balance.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

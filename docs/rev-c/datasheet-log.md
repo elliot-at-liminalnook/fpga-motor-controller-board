@@ -380,3 +380,7 @@ The [brake interface comparison](BRAKE-INTERFACE.md) reuses the [Cobot manual](h
 | [Mayr DC modules K.001.V04.EN](https://www.mayr.com/produkte/dokumentationen/elektrische-komponenten/gleichspannungsmodule/k.001.v04.en.pdf) | p. 9, 018.100.2 ratings, pulse choices and restrictions | `roba-dc.pdf` `85c0be0954ed0fb43a8ea58c478d5702ce079f0b1531f7143639a40f96cadfb6` |
 
 The embedded Pilz manual required reading the rendered pages. Its extracted text is unreliable. Reconcile the cover and appendix ratings with the vendor for the exact configuration. Neither controller is a qualified component in this study.
+
+## The counterbalance principle applies to a different mechanism
+
+S. Briot and V. Arakelian, [IFToMM World Congress 2015, OS13-038](https://pagesperso.ls2n.fr/~briot-s/PubliConf/BriotArakelian_IFToMM2015.pdf#page=3), page 3, Figure 2 and sections II C.1–2 compare gravity potential with the potential of counterweights and zero-free-length springs. The [two-link model](BALANCE-ARM.md) derives separate equations and uses illustrative dimensions. The authors do not specify the robot's parts. Cache as `briot2015.pdf`, SHA-256 `374afe2e92afaba95e93a69aedc30c2bdb2a37b5d0360e6cbd8e44e07dd064f9`.

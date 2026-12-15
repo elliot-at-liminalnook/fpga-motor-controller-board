@@ -1,0 +1,28 @@
+{
+  "files": {
+    "bounds": {
+      "rows": 14,
+      "sha256": "8782f3483d8e337c44c18254e0e1173cf84f61809b68c3133b2f379577b84751"
+    },
+    "conditions": {
+      "rows": 48,
+      "sha256": "4c615b061cda725478b2f17507e205e171a2a998e90b0ef69a144b44f1c48056"
+    },
+    "motion": {
+      "rows": 26,
+      "sha256": "e32a590db37e5c31976ce4806c491ba11e4c247b433436fc3526f36a8fae5ff9"
+    },
+    "weight": {
+      "rows": 8,
+      "sha256": "44dc9df50702d9039f0f0ee64230708d90a47a1fc2238fad72a709f3f9e21d15"
+    }
+  },
+  "inputs": {
+    "balance_arm.py": "285c0a54aab06d1a1432d1c124a2dffd0e7722d49ad1784a13c8b32a3b2be79e",
+    "evidence/limb-budget.json": "c8afe6dfe550b83149aa70d7f261bcf27ceda3644dbed284c01a0f8b5b377c9a",
+    "limb_budget.py": "ff51890a5d15493f884f29181972c76e2de9c602a24e15fb1b5d40a9c6eb245a"
+  },
+  "method": "https://pagesperso.ls2n.fr/~briot-s/PubliConf/BriotArakelian_IFToMM2015.pdf",
+  "section": "II C.1 and C.2, p. 3, Fig. 2",
+  "sha256": "374afe2e92afaba95e93a69aedc30c2bdb2a37b5d0360e6cbd8e44e07dd064f9"
+}
