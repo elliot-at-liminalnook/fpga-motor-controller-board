@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C decision audit.** Independently recover delivered energy, current precision, the first stopped update, force timing, peak brake displacement, split supply budgets and installed price from the [recorded outcomes](docs/rev-c/FINDINGS.md). Keep the drive state at frame start separate from the decision made for the next update.
+
 **C failed contact sensing.** Challenge [joint progress](docs/rev-c/PROGRESS.md) with hidden walls, changing payload and no obstacle. Count missed contacts, residual force and false withdrawals separately.
 
 **C installation comparison.** [Use equal routes](docs/rev-c/INSTALLED-CHOICE.md) and count extra engineering, interface and support costs separately. Enforce the current budget at each independent supply. Retain the 48-motor unbalanced case.

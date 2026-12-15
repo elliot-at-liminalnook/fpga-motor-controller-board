@@ -1,0 +1,247 @@
+{
+  "checks": {
+    "approach": {
+      "cases": 13,
+      "endpoint_N": 1.224754,
+      "endpoint_case": "sweep_rigid",
+      "endpoint_ms": 156.3,
+      "frame_N": 0.0005879,
+      "intervals": 14481
+    },
+    "braking": {
+      "epochs": 14952,
+      "extrema": 196,
+      "groups": {
+        "base_both": {
+          "arm_motion_deg": 1.2288534,
+          "hand_motion_mm": 33.527628
+        },
+        "base_failed": {
+          "arm_motion_deg": 3.3936429,
+          "hand_motion_mm": 48.84517
+        },
+        "base_late": {
+          "arm_motion_deg": 1.6949561,
+          "hand_motion_mm": 43.391018
+        },
+        "base_severed": {
+          "arm_motion_deg": 5.4447973,
+          "hand_motion_mm": 52.371589
+        },
+        "base_severed_late": {
+          "arm_motion_deg": 5.846445,
+          "hand_motion_mm": 65.664162
+        },
+        "base_slow": {
+          "arm_motion_deg": 4.823976,
+          "hand_motion_mm": 161.19047
+        },
+        "base_spare_failed": {
+          "arm_motion_deg": 1.3403041,
+          "hand_motion_mm": 37.035048
+        },
+        "light_both": {
+          "arm_motion_deg": 1.168044,
+          "hand_motion_mm": 28.63593
+        },
+        "light_failed": {
+          "arm_motion_deg": 4.6761129,
+          "hand_motion_mm": 37.41792
+        },
+        "light_late": {
+          "arm_motion_deg": 1.6461814,
+          "hand_motion_mm": 37.630465
+        },
+        "light_severed": {
+          "arm_motion_deg": 6.7007644,
+          "hand_motion_mm": 40.81811
+        },
+        "light_severed_late": {
+          "arm_motion_deg": 8.0937408,
+          "hand_motion_mm": 54.125553
+        },
+        "light_slow": {
+          "arm_motion_deg": 4.5406059,
+          "hand_motion_mm": 135.89859
+        },
+        "light_spare_failed": {
+          "arm_motion_deg": 1.3261853,
+          "hand_motion_mm": 37.159579
+        }
+      },
+      "max_restart_error_mm": 0.073853,
+      "unresolved": [
+        "light_broken"
+      ]
+    },
+    "budgets": {
+      "crossing_USD": [
+        -1387.5318,
+        433.85645
+      ],
+      "interface_tie_USD": 88.4908,
+      "nearby_USD": 9912.8523,
+      "partial_USD": 19452.402,
+      "partial_kg": 57.936775,
+      "purchased_USD": 11590.91,
+      "recovery": {
+        "pair/buy-n1/24": null,
+        "pair/buy-n1/48": 54,
+        "pair/buy-near/24": null,
+        "pair/buy-near/48": 55,
+        "pair/buy/24": null,
+        "pair/buy/48": 56,
+        "region-star/buy-n1/24": 57,
+        "region-star/buy-n1/48": 29,
+        "region-star/buy-near/24": 57,
+        "region-star/buy-near/48": 29,
+        "region-star/buy/24": 57,
+        "region-star/buy/48": 29,
+        "region/buy-n1/24": 57,
+        "region/buy-n1/48": 29,
+        "region/buy-near/24": 57,
+        "region/buy-near/48": 29,
+        "region/buy/24": 57,
+        "region/buy/48": 29
+      },
+      "saving_USD": 1678.06
+    },
+    "motion": {
+      "cabinet_J": 8.9460352,
+      "end_error_mm": 133.37324,
+      "extra_moving_g": 760.62,
+      "motor_J": 14.378278,
+      "nearby_J": 7.9039122,
+      "saving_pct": 45.0288,
+      "stop_ms": 26.6
+    },
+    "precision": {
+      "hot": {
+        "inside": 21,
+        "max_error_mA": 56.73466,
+        "wrong_sign": 2
+      },
+      "tuned": {
+        "inside": 48,
+        "max_error_mA": 7.581683,
+        "wrong_sign": 0
+      }
+    },
+    "progress": {
+      "cases": 16,
+      "endpoint_N": 0.755678,
+      "endpoint_case": "fast_blind",
+      "endpoint_ms": 92.3,
+      "frame_N": 0.0016906,
+      "intervals": 21648
+    },
+    "supplies": {
+      "all_30_A": 161.5,
+      "all_30_solved_A": 154.27312,
+      "hidden_overloads": 2,
+      "one_60_A": 141.0,
+      "two_40_A": 138.75,
+      "two_60_A": 168.5,
+      "two_60_holding_A": 113.5,
+      "two_60_solved_A": 161.49881
+    },
+    "trip": {
+      "high": {
+        "bound_A": 71.973436,
+        "stops": 7,
+        "worst_A": 70.645243
+      },
+      "late": {
+        "bound_A": 73.968224,
+        "stops": 7,
+        "worst_A": 71.46713
+      },
+      "lower": {
+        "bound_A": 66.539727,
+        "stops": 7,
+        "worst_A": 64.166595
+      },
+      "old": {
+        "bound_A": null,
+        "stops": 7,
+        "worst_A": 72.848658
+      }
+    }
+  },
+  "inputs": {
+    "approach-results": {
+      "rows": 40,
+      "sha256": "38c3b028f89eeb2d77aad24b52855f8dcfa953dfe1b4781298b8309982012674"
+    },
+    "approach-traces": {
+      "rows": 14494,
+      "sha256": "9eed47efbe56b31b05e678aef850334b7552f9f8a3faf44ec8eea19f4ab229d7"
+    },
+    "arm-loss-refinement": {
+      "rows": 4,
+      "sha256": "06e70e3ba49b028e240db095447d3bf86c1a1d5db96d2a51bed197a048a15aac"
+    },
+    "arm-trip": {
+      "rows": 126,
+      "sha256": "7333a24d2fc75418d258f64bcee6bd01027704f5d9d7201f3cbacb3437f1e8d0"
+    },
+    "cut-scan-agreement": {
+      "rows": 58,
+      "sha256": "8c5ab71a89f214a0c476a401d3e27ffda7035e4f5c5f802c754c2e2ac1a7c9dd"
+    },
+    "cut-scan-grid": {
+      "rows": 14952,
+      "sha256": "bbfc8f430a097979d234f77845be348a107c3ccff1cdadc6267e29b13da6f149"
+    },
+    "cut-scan-peaks": {
+      "rows": 196,
+      "sha256": "2d4587190058243b0771e3ec2c48bdfc35a809e31acfe92fc73d27d65f6df924"
+    },
+    "full-output-loads": {
+      "rows": 525,
+      "sha256": "5c53cc1e6d15228c1080f8fcebf5e12d73bbce9fb06d2dd4e4e677b7ed9923ff"
+    },
+    "hot-path-pairs": {
+      "rows": 154,
+      "sha256": "63621f4311fdcebe3bae15be9f34dcea55313f483ce55d86182149cbb349ae57"
+    },
+    "hot-path-trials": {
+      "rows": 312,
+      "sha256": "8f4ed9f0f3bebfa9299031dccded644d6e531a5a7178c30fddc03afbe7f0ee75"
+    },
+    "installed-choice-balances": {
+      "rows": 9,
+      "sha256": "f367f047d540db1106e12ebe0a167eed538c855aa2c85e1fcaf9270169e581b4"
+    },
+    "installed-choice-designs": {
+      "rows": 39,
+      "sha256": "7d95dd0ea244af42307f80f6744d55f53e11853a47dcc8e4851230a5ea162927"
+    },
+    "installed-choice-programs": {
+      "rows": 1800,
+      "sha256": "c148be650c5d2e7452a2ea99efeae4d9993707c28b9086d7ec0b4fc5f263b860"
+    },
+    "progress-results": {
+      "rows": 96,
+      "sha256": "394cfe47c7e42ebd354f2e5606541e50d556d8a79ca32aa036dfc24c6f83ab86"
+    },
+    "progress-traces": {
+      "rows": 21664,
+      "sha256": "47afb79b87f72f7542c80cec043732c773dd72fe36c0caae73bb534d2b6289c0"
+    },
+    "routed-arm-inventory": {
+      "rows": 4,
+      "sha256": "33657fbef7be3ed1091a0858247b2b967b0f1363e4dbdb3602bbe20f08737721"
+    },
+    "routed-arm-results": {
+      "rows": 42,
+      "sha256": "1054a57cd86b808589e98555cfeac5f363eda1ba48e1529d39f8bac6d0808023"
+    },
+    "routed-arm-traces": {
+      "rows": 12083,
+      "sha256": "e95a8f6f1f119622178525480f66b493ecfeea72e43eba99612fe6e8b63c581f"
+    }
+  },
+  "motion_table": "1e7984ef982c0e5485a0a58f46555aaaffb6a49744c53997452eb7e7eeb43b46",
+  "source": "6bf77089209581e477692101aca0dd384594c778005c24aeca172ab42f4f24bf"
+}

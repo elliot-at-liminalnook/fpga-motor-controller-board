@@ -42,3 +42,12 @@ class Report(unittest.TestCase):
             with self.assertRaises(Mismatch):r.summary([p,p])
             p.write_text(data('revc.never_ran'))
             with self.assertRaises(Mismatch):r.summary([p])
+
+    def test_incremental_runner(self):
+        before="COMMANDS=['base','motor']\ndef run(): return 1\n"
+        after=before.replace("'motor'","'motor','brakes'")
+        self.assertEqual(r.compatibility(before,after,['motor']),2)
+        for changed in [after.replace("'motor',",""),after.replace("'base'","'nominal'"),
+                        after.replace('return 1','return 0'),after.replace("'brakes'","'base'")]:
+            with self.assertRaises(Mismatch):r.compatibility(before,changed,['base'])
+        with self.assertRaises(Mismatch):r.compatibility(before,after,['brakes'])

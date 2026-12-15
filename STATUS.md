@@ -256,6 +256,8 @@ The [matched installation](docs/rev-c/ROUTED-ARM.md) puts the proposed nearby dr
 
 The [96 motion checks](docs/rev-c/PROGRESS.md) show why position alone cannot establish contact. In the slow search the earlier alarm missed a late wall and triggered twice in nine free moves.
 
+The [decision audit](docs/rev-c/FINDINGS.md) checked 18 source tables. The separate energy integration agreed within 0.49% over 12 movements. It preserved the 1 mm sensitivity failure for separated shafts.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -4,6 +4,7 @@ A successful run reproduces outcomes. It never clears an engineering failure.
 This tool does not invoke the simulations or claim that a log authenticates itself.
 """
 import argparse
+import ast
 import csv
 from datetime import datetime
 import json
@@ -59,6 +60,74 @@ def parse(content):
     return lines[0],rows,units
 
 
+def runner(text):
+    """Separate append-only command inventory from the code that ran each command."""
+    doc=ast.parse(text)
+    key,=[k for k in doc.body if isinstance(k,ast.Assign) and len(k.targets)==1 and
+          isinstance(k.targets[0],ast.Name) and k.targets[0].id=='COMMANDS']
+    lines=ast.literal_eval(key.value)
+    need(type(lines) is list and len(lines)==len(set(lines)) and all(type(v) is str for v in lines),
+         'Invalid replay inventory')
+    doc.body.remove(key)
+    return lines,ast.dump(doc)
+
+
+def compatibility(old,now,ran):
+    before,body=runner(old)
+    after,current=runner(now)
+    need(body==current and before==after[:len(before)],'Runner changed beyond an append')
+    need(set(ran)<=set(before),'Command absent from declared source')
+    return len(before)
+
+
+def history(logs,rows):
+    """Catch changes to old simulation inputs when using incremental logs.
+
+    Documentation, reviewer code, receipts and the append-only runner have
+    their own rechecks. Refuse to carry other changed sources or data across.
+    A new dependency or dynamically selected file still needs manual review.
+    """
+    current=(ROOT/'revc/check.py').read_text()
+    tracked=(
+        ('revc/assessment.py','revc.assessment'),
+        ('revc/evidence/assessment.json','revc.assessment'),
+        ('revc/view_probe.py','revc.view_probe'),
+        ('revc/view/','revc.review --require-traces'),
+        ('revc/evidence/review.json','revc.review --require-traces'),
+        ('docs/rev-c/review.html','revc.review --require-traces'),
+        ('revc/studio/','revc.studio'),
+        ('revc/studio.py','revc.studio'),
+        ('revc/studio_probe.py','revc.studio_probe'),
+        ('revc/evidence/studio.json','revc.studio'),
+        ('docs/rev-c/decision.html','revc.studio'),
+        ('revc/test/test_receipt.py',check.COMMANDS[0]))
+    owners={k['command']:k['revision'] for k in rows}
+    def git(*args):
+        return sp.check_output(['git',*args],cwd=ROOT,text=True)
+    def changed(rev):
+        return {p for p in git('diff','--name-only','--no-renames','--diff-filter=MDT',rev,
+              '--','revc','docs/rev-c').splitlines() if not p.endswith('.md') and
+              p not in ('revc/check.py','revc/receipt.py','revc/evidence/study-replay.csv',
+                        'revc/evidence/study-replay.json')}
+    stages=[]
+    altered={}
+    for path in logs:
+        revision,entries,_=parse(path.read_text())
+        git('merge-base','--is-ancestor',revision,'HEAD')
+        count=compatibility(git('show',revision+':revc/check.py'),current,[k[0] for k in entries])
+        altered[revision]=changed(revision)
+        stages.append(dict(log=path.name,revision=revision,commands_at_revision=count,
+                           reviewer_changes=sorted(altered[revision])))
+    for rev,changes in altered.items():
+        for name in changes:
+            links=[cmd for path,cmd in tracked if name==path or path.endswith('/') and name.startswith(path)]
+            need(len(links)==1 and links[0] in owners,'Changed simulation or unrecognized dependency '+name)
+            last=owners[links[0]]
+            need(name not in altered[last] and git('ls-tree','-r','--name-only',last,'--',name).strip()==name,
+                 'Missing final replay after changing '+name)
+    return stages
+
+
 def files():
     def included(p):
         return p.suffix!='.md' and p not in (META,TABLE)
@@ -94,7 +163,8 @@ def verify(logs=(),record=False):
         need(all(p.parent==WORK and p.suffix=='.log' for p in paths),'Use direct log names')
         stages,rows = summary(paths)
         body = tab(rows)
-        data = dict(stages=stages,commands=len(rows),table=data_hash(body.encode()),files=files())
+        data = dict(stages=stages,history=history(paths,rows),commands=len(rows),
+                    table=data_hash(body.encode()),files=files())
         need(all(path.is_file() for path in paths),'Lost replay logs')
         save(TABLE,body,record)
         save(META,canonical(data),record)

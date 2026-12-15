@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Revision C · Motor controller study</title>
+<title>Revision C · FPGA and supply trials</title>
 <style>
 :root{
   --bg:#f5f6f5;--surface:#fff;--text:#152a36;--muted:#4e6371;--line:#d5dfe2;--tint:#edf2f3;
@@ -192,7 +192,7 @@ code{font-size:.875em;overflow-wrap:anywhere}
       <path d="M1 15H7L13 2L22 27L28 15H41" stroke="var(--teal)" stroke-width="3.3" stroke-linejoin="round" fill="none"/>
       <path d="M26 3H36V10" stroke="var(--gold)" stroke-width="3.3" fill="none"/>
     </svg>Motor controller <span>Revision C</span></div>
-    <div class="hold">Engineering hold · Simulation only</div>
+    <div class="hold"><a href="decision.html">Arm and wiring study</a> · Simulation only · Engineering hold</div>
   </div>
   <nav class="wrap" aria-label="Study views">
     <button type="button" data-view="motion" aria-pressed="true">Joint motion</button>
@@ -259,7 +259,7 @@ code{font-size:.875em;overflow-wrap:anywhere}
   <section id="cost-panel" hidden>
     <div class="intro">
       <div><h1>How much can the missing interface cost?</h1>
-      <p>Compare a commercial drive with a custom controller under the same installation assumptions. Move the adapter price to find where the cost ranking changes.</p></div>
+      <p>This earlier comparison uses eight cell groups and one brake per loaded joint. Move the adapter price to find where the cost ranking changes. See the <a href="decision.html#layout">nine-group installation</a> for the later design.</p></div>
     </div>
     <div id="price-choices" class="settings"></div>
     <div class="comparison">

@@ -216,7 +216,7 @@
     }
   },
   "data_sha256": "2044107c583899979f24903e0a2eacc1e1f4d3b295fc75e4e97f922089d1791f",
-  "html_sha256": "abfd13eaa4fafb9b970f81bd7762478d17a8e185b94f208b1e412b0d7ae33fbe",
+  "html_sha256": "71c31bf1019d10a4a1ef125b7b0f9fcc05e300230500b126da6ce1bd0aa7ace5",
   "inputs": {
     "fpga/dual/rtl/foc_core2.v": "0878856a3a7a5978f3d3eaa191f725d30bb6b4044735948c57faee1969d53e6f",
     "fpga/dual/rtl/mul_dsp.v": "976c5d3f48459a66a4fef1c2de2e00de844a8a4cd56a70f579fb9b227c7ae188",
@@ -318,7 +318,7 @@
   "renderer": {
     "revc/review.py": "7e6d1eac6e28e3ecae7e5bc9724a24020726ec4426bcaa390ce1b111c4d0f033",
     "revc/view/charts.js": "79692b5a9dca385cc1077dec04c0ed85e5d4ebf49abd01c2a94c20ee85a79eab",
-    "revc/view/layout.html": "e532028ff49ad1b7122a64ef9326fee71c9b2045cef25c01ce54dd3b9c012f16",
+    "revc/view/layout.html": "78771e6f3a695c93d4f201311519285a016f53e5204cb087329b32af693f986a",
     "revc/view/review.css": "bdd6abf1fde7b08c2e2f72ce1506c246f7c053915d5ab13b726ecea5ad4f9cc7",
     "revc/view/review.js": "65fd0989cae75a5d45106509b3bf0ee706c14aa027f96f1688b986ea3be46f30"
   },

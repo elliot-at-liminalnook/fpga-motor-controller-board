@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Inside the arm · Revision C</title>
+<style>
+<!--STYLE-->
+</style>
+</head>
+<body>
+<header>
+  <div class="frame top">
+    <div class="logo">
+      <svg viewBox="0 0 40 30" width="40" height="30" aria-hidden="true">
+        <path d="M2 27H19M10 26V20L19 7L34 16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="5"/>
+        <g fill="var(--paper)" stroke="currentColor" stroke-width="3"><circle cx="10" cy="20" r="5"/><circle cx="19" cy="7" r="5"/></g>
+        <circle fill="var(--accent)" cx="34" cy="16" r="5"/>
+      </svg>
+      <span>Inside the arm</span><span class="revision">Revision C</span>
+    </div>
+    <div class="toplinks"><a href="index.html#decision">Decision report</a><a href="review.html">FPGA trials ↗</a></div>
+  </div>
+  <nav class="frame" aria-label="Study sections" id="pages"></nav>
+</header>
+<main class="frame">
+  <div id="error" role="alert" hidden></div>
+  <p class="eyebrow"><span></span>Offline simulation · Engineering hold</p>
+  <h1 id="title"></h1>
+  <p id="intro" class="lead"></p>
+  <section id="replay" aria-label="Recorded experiment">
+    <div class="command">
+      <label for="trial" id="trial-label">Experiment</label>
+      <select id="trial"></select>
+      <div id="moments" aria-label="Jump to a recorded moment"></div>
+    </div>
+    <div class="instrument">
+      <div class="scene">
+        <div class="banner"><strong id="viewname"></strong><span id="state"></span></div>
+        <svg id="machine" role="img" aria-label="Simulated arm and motion reference"></svg>
+        <div id="scene-labels"></div>
+      </div>
+      <div id="tracks" aria-label="Waveforms at the selected time"></div>
+    </div>
+    <div class="playbar">
+      <button type="button" id="play"><span id="play-label">Play</span></button>
+      <button type="button" class="step" id="prev" aria-label="Previous sample">‹</button>
+      <button type="button" class="step" id="next" aria-label="Next sample">›</button>
+      <label class="clock" for="time" id="timestamp"></label>
+      <input id="time" type="range" min="0" max="1" step="1" value="0" aria-label="Replay time">
+      <span class="rate">Slowed 30×</span>
+    </div>
+    <div class="observation">
+      <div><h2 id="point"></h2><p id="reason"></p></div>
+      <dl id="figures"></dl>
+    </div>
+    <details id="trace-more"><summary>Signals at this instant</summary><div id="measure"></div></details>
+  </section>
+  <section id="installation" hidden aria-label="Compare installations">
+    <div class="chooser" id="hardware"></div>
+    <div class="comparison" id="cost"></div>
+    <section id="budget" aria-label="Compare a custom controller with a purchased drive">
+      <h2>When does building our own cost less?</h2>
+      <p class="blurb">A purchased drive still needs independent shutdown, sensors and power management. The adapter price allows for those functions. Whether an adapter can deliver them remains open.</p>
+      <div class="markets">
+        <label>Custom drive<select id="home"></select></label>
+        <label>Purchased drive<select id="market"></select></label>
+        <label>Motors per robot<select id="count"><option value="24">24</option><option value="48">48 · two sets of 24</option></select></label>
+      </div>
+      <div class="expenses">
+        <label for="volume">Number of robots</label><input type="range" min="1" max="100" value="1" id="volume"><output for="volume" id="volume-read"></output>
+        <label for="effort">Extra development</label><input type="range" min="0" max="300000" step="1000" value="100000" id="effort"><output for="effort" id="effort-read"></output>
+        <label for="adapter">Adapter per motor</label><input type="range" min="0" max="300" step="0.01" value="0" id="adapter"><output for="adapter" id="adapter-read"></output>
+      </div>
+      <div class="stack">
+        <button type="button" id="adapter-reset">Use model price</button>
+        <button type="button" id="threshold">Find break-even volume</button>
+      </div>
+      <div id="per-robot"></div>
+      <p id="verdict" aria-live="polite"></p>
+      <p class="method" id="price-note"></p>
+    </section>
+    <div id="wiring"></div>
+  </section>
+  <section id="sweep" hidden aria-label="Move the power interruption through time">
+    <h2>When would the hand move farthest?</h2>
+    <p class="blurb">Each point starts from a different instant in one 279 ms motion. It shows the greatest distance the hand travels in the next 120 ms. The faster replay omits the brief winding current after shutoff.</p>
+    <div class="chooser" id="failures"></div>
+    <div id="envelope"></div>
+    <div class="cutcontrol">
+      <label id="cut-label" for="cut"></label><input type="range" id="cut" min="0" max="1" step="1" value="0">
+      <button type="button" id="worst">Find largest</button>
+    </div>
+    <p id="cut-note" aria-live="polite"></p>
+  </section>
+  <section id="sources">
+    <h2>How to read this test</h2>
+    <p id="boundaries"></p><div id="links"></div>
+  </section>
+  <p class="visually-hidden" id="announcement" aria-live="polite"></p>
+</main>
+<footer class="frame"><span id="identity"></span><span>Simulation only · No hardware release</span></footer>
+<noscript>This local review needs JavaScript. Read the decision report for the same findings.</noscript>
+<script type="application/json" id="recordings"><!--DATA--></script>
+<script>
+<!--PROGRAM-->
+</script>
+</body>
+</html>

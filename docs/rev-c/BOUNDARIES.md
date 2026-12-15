@@ -12,6 +12,12 @@
 
 The original digital test article clips requests at 30 A. A 60 A trial uses a generated change to the arithmetic and request ceiling. The [control comparison](CARRIER.md) keeps the original clamp as a reference. The [preserved B design](../../board/rev-b/HANDOVER.md) and its failures remain unchanged. The simulator has no physical support mechanism and drives no device.
 
+## The later processor experiments use a different path
+
+**The [arm review](decision.html) executes motor software in an emulator.** It uses a separate instance for each motor. The [capture calculation](ARM-CAPTURE.md) and [current calculation](PROCESSOR.md) execute compiled instructions. The host mechanics, position controller, supply, task schedule, switch transitions, sensor transfer, independent shutdown and brakes use models. See the [flexible arm](FLEX-ARM.md) and [cable inventory](ROUTED-ARM.md). The [FPGA review](review.html) uses the logic path above. Neither path includes a complete production electronics design.
+
+A comparison uses the same installed functions and loading assumptions where stated. The fast FPGA clock tests, processor timing tests, commercial specifications, mechanical tests and isolated circuit simulations cover different configurations. A strong result on one path cannot fill a missing test on another.
+
 ## Each shortcut has a consequence and an exit test
 
 | Boundary | What ran or was substituted | Test needed before giving the complete system credit |

@@ -1,0 +1,142 @@
+{
+  "cut_trials": 14952,
+  "inputs": {
+    "approach-results": {
+      "rows": 40,
+      "sha256": "38c3b028f89eeb2d77aad24b52855f8dcfa953dfe1b4781298b8309982012674"
+    },
+    "approach-traces": {
+      "rows": 14494,
+      "sha256": "9eed47efbe56b31b05e678aef850334b7552f9f8a3faf44ec8eea19f4ab229d7"
+    },
+    "arm-loss-refinement": {
+      "rows": 4,
+      "sha256": "06e70e3ba49b028e240db095447d3bf86c1a1d5db96d2a51bed197a048a15aac"
+    },
+    "arm-loss-results": {
+      "rows": 58,
+      "sha256": "91fb41a203e73e8e9496832fc62fcf3005c61911fa14d027fce8361288b5c465"
+    },
+    "arm-loss-traces": {
+      "rows": 12261,
+      "sha256": "dc376afc658579b71c70ab07c02620962e805880b8dc14b5aac412f91a12eb94"
+    },
+    "cut-scan-agreement": {
+      "rows": 58,
+      "sha256": "8c5ab71a89f214a0c476a401d3e27ffda7035e4f5c5f802c754c2e2ac1a7c9dd"
+    },
+    "cut-scan-grid": {
+      "rows": 14952,
+      "sha256": "bbfc8f430a097979d234f77845be348a107c3ccff1cdadc6267e29b13da6f149"
+    },
+    "cut-scan-peaks": {
+      "rows": 196,
+      "sha256": "2d4587190058243b0771e3ec2c48bdfc35a809e31acfe92fc73d27d65f6df924"
+    },
+    "installed-choice-programs": {
+      "rows": 1800,
+      "sha256": "c148be650c5d2e7452a2ea99efeae4d9993707c28b9086d7ec0b4fc5f263b860"
+    },
+    "progress-results": {
+      "rows": 96,
+      "sha256": "394cfe47c7e42ebd354f2e5606541e50d556d8a79ca32aa036dfc24c6f83ab86"
+    },
+    "progress-traces": {
+      "rows": 21664,
+      "sha256": "47afb79b87f72f7542c80cec043732c773dd72fe36c0caae73bb534d2b6289c0"
+    },
+    "routed-arm-contacts": {
+      "rows": 32,
+      "sha256": "5ba758c7d2e588e33aa3ff7939caa73f8a495d8377a7b70d1fea1f754d961fcd"
+    },
+    "routed-arm-inventory": {
+      "rows": 4,
+      "sha256": "33657fbef7be3ed1091a0858247b2b967b0f1363e4dbdb3602bbe20f08737721"
+    },
+    "routed-arm-results": {
+      "rows": 42,
+      "sha256": "1054a57cd86b808589e98555cfeac5f363eda1ba48e1529d39f8bac6d0808023"
+    },
+    "routed-arm-traces": {
+      "rows": 12083,
+      "sha256": "e95a8f6f1f119622178525480f66b493ecfeea72e43eba99612fe6e8b63c581f"
+    },
+    "speed-limit-results": {
+      "rows": 161,
+      "sha256": "f910c12e47e8f1ce25023a7119a534e047be85b38c08fe8b7d20d70dc5a09ffa"
+    },
+    "speed-limit-traces": {
+      "rows": 3496,
+      "sha256": "141117ce63bca0e1ca67a3154b745b28394c40e92e23f9088163c872026a552a"
+    }
+  },
+  "launcher": "5d5dc27741a577e7ac36d457f69696cb6e09e66a06dd10445ec25bbf352e62c4",
+  "order": {
+    "impact": [
+      "fast_24",
+      "short_24",
+      "short_30",
+      "sweep_24",
+      "slow_24",
+      "sweep_12",
+      "sweep_36",
+      "slow_36",
+      "sweep_slow_sensor",
+      "sweep_rigid",
+      "sweep_missing",
+      "slow_old",
+      "slow_blind",
+      "slow_blind_70",
+      "sweep_blind_70",
+      "slow_loaded_70",
+      "slow_soft",
+      "slow_end",
+      "slow_free_heavy_70",
+      "fast_blind"
+    ],
+    "loss": [
+      "base_lowering",
+      "light_lowering",
+      "base_lifting",
+      "base_top",
+      "base_late",
+      "base_broken",
+      "light_broken",
+      "base_slow",
+      "base_open"
+    ],
+    "motion": [
+      "region_normal",
+      "central-mcu_normal",
+      "local_normal",
+      "region_fast",
+      "local_fast",
+      "central-mcu_fast"
+    ],
+    "speed": [
+      "fixed_24_control",
+      "fixed_24_four",
+      "fixed_30_four",
+      "step_24_control",
+      "step_24_four",
+      "step_24_late",
+      "work_12_60_four"
+    ]
+  },
+  "probe": "5ce29e8c86f5d872b8bbdd92a0b87550c97430a4b747582e0e91c419999d4507",
+  "quotes": 1800,
+  "recordings": 42,
+  "revision": "9e1a232fac3911f1f2403166699f0bf9726003ebca5eee142a5485b5bc8f46da",
+  "samples": 43479,
+  "script": "36b036fc4e7e5ccb84334da5279ccab57ea0ea33ead9562d78c78f2ae5e2bc66",
+  "sha256": "fd2cdbcb11dd437c302951d38c38c1c31af093dbf8406d9e4aef9acb9dca4262",
+  "template": {
+    "market.js": "18801f48f5317508a9476079461a96bc0772619fb713cd45e958ae71cc7460c9",
+    "motion.js": "18804e55400f6d840145ea152d8f3a4ce6ad9a50ff0ebbf7e769bff7bccb73d0",
+    "page.html": "87cc3abcc3be9b0770d43e191b133bc0fb976062611cd0df1b251bd26cdbfe82",
+    "plots.js": "c4c2e2cae2dfb354449978725de960a02c09fd82146aea5ed9565932ef35b72e",
+    "study.js": "48f9eb528396ce724859f295b87610771e1fc33bae2694df809b18db97ed1c62",
+    "style.css": "5f5a560c4a745920b8c7e39d7a98aeefb483bf27fa52ed384f049a4bb4f51dba",
+    "test.js": "5600a87cfbf6d5b4bebb5c4111304a0d9431dcbb9c04c645192ed4bf029ce08a"
+  }
+}

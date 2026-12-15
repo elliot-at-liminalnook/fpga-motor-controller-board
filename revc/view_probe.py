@@ -4,6 +4,7 @@ from pathlib import Path
 import shutil
 import subprocess as sp
 import tempfile
+from urllib.parse import quote
 
 from .review import HERE, VIEW, DEST, check
 
@@ -17,18 +18,59 @@ def launch(width, height, dark=False, route='', capture=None, test=False, execut
         if test:
             path = root / 'test.html'
             script = (VIEW / 'test.js').read_text()
+            script += """\nif(innerWidth!==WIDTH)document.getElementById('test-result').textContent=
+                'Wrong CSS viewport '+innerWidth;""".replace('WIDTH',str(width))
             path.write_text(DEST.read_text().replace('</body>', '<script>'+script+'</script></body>'))
+        # Headless Chrome may floor a top-level window at 500 CSS pixels.
+        # Give the actual document a fixed-width viewport instead. Report
+        # the child's assertions and on-screen width, even for plain previews.
+        if width<500:
+            content=path.read_text()
+            payload="""<script>
+            window.addEventListener('load',()=>{
+                const status=document.getElementById('test-result');
+                const problem=document.getElementById('error');
+                parent.postMessage({
+                    width:innerWidth,height:innerHeight,
+                    running:document.getElementById('identity')?.textContent||'',
+                    error:problem?.hidden?'':problem?.textContent||'Missing error signal',
+                    result:status?.textContent||''
+                },'*');
+            });
+            </script></body>"""
+            child=root/'child.html'
+            child.write_text(content.replace('</body>',payload))
+            path=root/'viewport.html'
+            path.write_text("""<!doctype html><html><head><meta charset="utf-8">
+                <style>body{margin:0;background:#808080;overflow:hidden}iframe{border:0;display:block}</style>
+                </head><body>
+                <div id="error" role="alert">Waiting for viewport</div>
+                <div hidden><span id="identity"></span><output id="test-result"></output></div>
+                <script>
+                addEventListener('message',e=>{
+                  if(e.source!==document.querySelector('iframe').contentWindow)return;
+                  const d=e.data, error=document.getElementById('error');
+                  error.textContent=d.error||(d.width!==WIDTH||d.height!==HEIGHT?
+                    'Wrong viewport '+d.width+' by '+d.height:'');
+                  if(!error.textContent)error.hidden=true;
+                  document.getElementById('identity').textContent=d.running;
+                  document.getElementById('test-result').textContent=d.result;
+                });
+                </script>
+                <iframe width="WIDTH" height="HEIGHT" src="child.html#ROUTE"></iframe>
+                </body></html>""".replace('WIDTH',str(width)).replace('HEIGHT',str(height))
+                     .replace('ROUTE',quote(route)))
         args = [exe, '--headless', '--no-first-run', '--no-default-browser-check',
                 '--disable-background-networking', '--disable-sync', '--disable-component-update',
                 '--disable-extensions', '--disable-gpu', '--disable-crash-reporter',
-                '--disable-features=Translate', '--host-resolver-rules=MAP * ~NOTFOUND',
+                '--disable-features=Translate', '--run-all-compositor-stages-before-draw', '--host-resolver-rules=MAP * ~NOTFOUND',
                 '--user-data-dir='+str(root/'profile'), '--force-device-scale-factor=1',
                 f'--window-size={width},{height}', '--dump-dom']
         if dark:
             args.append('--force-dark-mode')
         if capture:
             args.append('--screenshot='+str(capture.resolve()))
-        if test:
+        if test or width<500:
             args.append('--virtual-time-budget=1800')
         finished = sp.run(args+[path.as_uri()+'#'+route], cwd=root, timeout=60,
                           capture_output=True, text=True)

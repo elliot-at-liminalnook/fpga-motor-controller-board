@@ -1,5 +1,5 @@
 {
-  "boundaries": "84e3f6497c588c93d9e5168117add0da3aebcc48f22b39bff90b0d2424b3f985",
+  "boundaries": "5a05aa128c568bf85bcc7f4c48c2b87a25c39c96e9b412c5fd11e91998956b66",
   "checks": {
     "clarke.csv": "18fec65fbf388175b7b4ab8c98017e423d3cffb5441d34e44804a6108a776f6b",
     "clock-mutations.csv": "6c2ecd6aada9de0d188c1e15309318fa3135ef852263cd05ad279d3f07865e23",
@@ -238,51 +238,31 @@
         "V6"
       ],
       "identities": {
-        "docs/rev-c/APPROACH.md": "19faf952e2fe8c90c675b2fef39cd13cacc6e10887a73dfb2794ebf309fd8f2f",
-        "docs/rev-c/ARM-CAPTURE.md": "d0e869a48c94200674b73816ccfbd71f5524b445fe7799fabd2db83bf0263164",
-        "docs/rev-c/ARM-LOSS.md": "15e9aef72edada0bf89fca41abcf8a01401247660683c1e532c10a542ff75b3f",
         "docs/rev-c/ARM-TRIAL.md": "92159337bca6d26c08a514d4f0f8bb154f1701e19e15f2863c70835b1d9d58cc",
-        "docs/rev-c/ARM-TRIP.md": "67b4b568b3b64285178eeeb48f7eff7fea8986d8b2c0571fd5e0ddde3f998038",
-        "docs/rev-c/ARM-WITNESS.md": "fda0e4bcb7f7f2c6ff1cd4c7f11f2e75b8434e17c85292e220967e7dbefe1af7",
-        "docs/rev-c/CONTACT-STOP.md": "d2cd67847feadadd9d963dc1ea70e959e609c7ded0d05e212c2262e0fd370bbe",
         "docs/rev-c/COUNT-DRIVE.md": "45ce9bdc6f94cde2a03efe1f57394c242546936f05a3f2b70339278cc5f42f96",
-        "docs/rev-c/CUT-SCAN.md": "32e4ba3258a5f6fab166da5949ec5fd98aa118a80628fd9414d647735a690cec",
         "docs/rev-c/FLEX-ARM.md": "60840cda50c14ea149d4b9d323a6d52dca5c5718064508464964e9c612b1f801",
-        "docs/rev-c/HOT-PATH.md": "da64ef177d0534bdba711cf5ff025a7374eda9e254cf540f7a90d7c4aa7b39c4",
         "docs/rev-c/MOTION.md": "28134fe93a85ed8cd7c2061862cf283557d83e46798cb9f042e1d333cc0f3b00",
         "docs/rev-c/PROCESSOR.md": "786ee82af49a67e43cb9d23676ceac0c82cf301e92dd37bc89498d2ebf4ddd18",
         "docs/rev-c/PULSE-CARRY.md": "c00151e2450df5683bb1e4a26abfe2c4c8411b4bd6cf414be754ed00bf4e4a17",
         "docs/rev-c/RESPONSE.md": "2c1780b00fb6a814a1b00ebb52f61a233d184a0beb6f5d63d3b6f3a44bc7f42b",
-        "docs/rev-c/ROUTED-ARM.md": "a0ac36fc7792298b84513c8995ad636f19aaf1462b2b31fe73d208c34a140e23",
-        "docs/rev-c/SAMPLE-TIME.md": "5e4d4d62e9a72f62aff3d2e4fb988ce423c55f57ad378d6228a2ae933b444a3a",
-        "docs/rev-c/SHAFT-WORD.md": "3f157b72f822da5ba65a67f52d4b453f0a8b4dae6caad57857490cb5cea4a5c4",
+        "docs/rev-c/ROUTED-ARM.md": "beb1f6cad9340b9f99e59c736f209120bfd952a65457533163e1cfb84a0f7bfd",
         "docs/rev-c/SPEED-LIMIT.md": "1c73ed048e9dd573f56b4da684af99189a083184ed159e5b7e3cf36cdae6a886",
         "docs/rev-c/TURN-VOLTAGE.md": "22739f891e0f976428fa9416159fd7a94c52105b692484cf5b874e889f5d5d63",
-        "revc/evidence/approach.json": "3eefc244809669ad230250e4ba54ec2649bdd133ef1d1d65f27f72ee205e2538",
-        "revc/evidence/arm-capture.json": "b8853057088144767ea85ed96ba608c6be49f28b6f800619708f34216e51d890",
-        "revc/evidence/arm-loss.json": "357f3c2a9e6ac5d3104d0674c5b94a8672ba3c2a5bb8f3c2a77c75fa9ba0dc2a",
         "revc/evidence/arm-trial.json": "d08dc0fefdb0be18b5821d8c0c8f16fc81c46dabc40492c3f9979b5d4a6db03e",
-        "revc/evidence/arm-trip.json": "b6f45e35e58ffe71b9cd40022c04d2cd4b77820b66e89c447c4b12cf92e6f38e",
-        "revc/evidence/arm-witness.json": "2b8a4d43c0bc076d6af29ec3db9333a169d4e157e64b473ccbeb62538a896663",
-        "revc/evidence/contact-stop.json": "a126c3fcc739aac9344eb103633e87717c1edd365c1963321731b9000ae94b06",
         "revc/evidence/count-drive.json": "4b824aa6f3440b42896bca423e130b5db138a6368544a50e5c55c46b6fc2ae9e",
-        "revc/evidence/cut-scan.json": "792880d711fab716fea8237c28426b9e8d8a41a568b3439ce9a75a2411ba22b7",
         "revc/evidence/flex-arm.json": "674b140fdd6cea14833460e7126e619902f02ff587f632f9b081b23b16a07981",
-        "revc/evidence/hot-path.json": "446a1c8793c13a979d2f0b3ac0fc0786c0f021142266aec4184aa878f9db5f34",
         "revc/evidence/m4drive.json": "3d89433d9debaf60a1708a5ed679d3a58f0768aff4e142ee4df9668c16f92cd1",
         "revc/evidence/motion.json": "e8d6c31ed0aab57f93e0cdc0f78178c91915fdd1aa823ca78eb4e0aba8e881f4",
         "revc/evidence/pulse-carry.json": "5b1b428fc3a6c345c0c1c5710d0bcbeeb756b05785ca0ff28362b80ffac0817b",
         "revc/evidence/response.json": "1faea2fd91c7ccc35b8f01ef963461c2b88d4110475a332c8332d1f9bed7b5a4",
         "revc/evidence/routed-arm.json": "66e2dab422dc88285a8fb25f98170f69a1ee99e18e66bf009dfc90759cfdb0d0",
-        "revc/evidence/sample-time.json": "e977d85d163f49f61a49c7ff06400142b78bd5cb5e090c76ea66027363e90477",
-        "revc/evidence/shaft-word.json": "12aa052a2b455c48bb0d1bbe5fd8654244ac9df3e5761fa89127f071da4b3539",
         "revc/evidence/speed-limit.json": "d1b25b9c74a93c2682c4d5a52431c8472bc8bf8cd316f54477f8032e89504101",
         "revc/evidence/turn-voltage.json": "be6496ed7173101068570a0130324f4792795aefb582906ea7bc164ab045ce30"
       },
       "key": "CTL1",
       "kind": "O",
       "missing": "Compare independent torque, position and velocity references across modes, with the selected processor, time delays and mechanical load.",
-      "observation": "Two FPGA-driven joints moved and reversed. The high-load test reached the current clamp. A late sensor in a separate test produced a response 2.89 times the request.",
+      "observation": "Two FPGA-driven joints moved and reversed. A separate emulated processor pair achieved 1.33 mm peak hand error on the 97 ms lift. Moving the drives onto the arm tripped the shoulder on the 68 ms lift.",
       "question": "Control motion and interaction",
       "records": [
         "motion",
@@ -292,19 +272,9 @@
         "pulse-carry",
         "count-drive",
         "arm-trial",
-        "arm-trip",
-        "arm-capture",
-        "sample-time",
-        "arm-witness",
-        "hot-path",
         "speed-limit",
-        "shaft-word",
-        "contact-stop",
         "flex-arm",
-        "arm-loss",
-        "cut-scan",
-        "routed-arm",
-        "approach"
+        "routed-arm"
       ],
       "reports": [
         "MOTION",
@@ -314,19 +284,9 @@
         "PULSE-CARRY",
         "COUNT-DRIVE",
         "ARM-TRIAL",
-        "ARM-TRIP",
-        "ARM-CAPTURE",
-        "SAMPLE-TIME",
-        "ARM-WITNESS",
-        "HOT-PATH",
         "SPEED-LIMIT",
-        "SHAFT-WORD",
-        "CONTACT-STOP",
         "FLEX-ARM",
-        "ARM-LOSS",
-        "CUT-SCAN",
-        "ROUTED-ARM",
-        "APPROACH"
+        "ROUTED-ARM"
       ],
       "state": "Counterexample"
     },
@@ -449,22 +409,26 @@
         "V3"
       ],
       "identities": {
+        "docs/rev-c/FULL-OUTPUT.md": "596a53b641ed6931ea371dd28702c23e08393118b60fca8eaa272d3a86034fa9",
         "docs/rev-c/INSTALLED-SUPPORT.md": "ed5d3c277169dbf8bd0a7fee82be3ff53f868b2687defb38a5c2aeea990a1949",
         "docs/rev-c/RAIL-CHOICE.md": "5c3a14f69a098570e6297a2e506e108c75a3d147c2d5da48aeaab6a27f5e7c54",
         "docs/rev-c/RAIL-POWER.md": "cf38b41f97695d67adbc34132afd3ca5ff0978047022e3766d4e23e6e9fad2c9",
+        "docs/rev-c/ROUTED-ARM.md": "beb1f6cad9340b9f99e59c736f209120bfd952a65457533163e1cfb84a0f7bfd",
         "docs/rev-c/SOURCE-WINDOW.md": "8713c4561f5d406824a0e0a9452d701fe19b3ccfa33290d901b968f5cca214fc",
         "docs/rev-c/WORK-MIX.md": "3f69da2ccb32335e3c34b7ad87eb9b8cbefcca680da93b47c714cfcca6c83623",
         "revc/evidence/cell-curves.json": "76c4fa50fd1fadb57ca8db3b3688ed85bb762fa32780c701557c7756fe8ec723",
+        "revc/evidence/full-output.json": "f07c826112546e794a2294a85899b570d4babe117dece30c5af538cae632b2ba",
         "revc/evidence/installed-support.json": "308187d325729ea24f1caa16675fbd98723f48d57d6a630e93e0ecbcf1d69a8a",
         "revc/evidence/rail-choice.json": "7b0422f06904d283ef128d4fba6be68e0c0d42a8c2c7722ddaa8afda2b7be4ec",
         "revc/evidence/rail-power.json": "861d09556189d5f47237be43626e4753018d782573d3b5fcde1d6e54fa52e4d5",
+        "revc/evidence/routed-arm.json": "66e2dab422dc88285a8fb25f98170f69a1ee99e18e66bf009dfc90759cfdb0d0",
         "revc/evidence/source-window.json": "e89ca38de96d9b0d4e6951e77bdd183128cdaa4f45badaeefa512bd9787c829e",
         "revc/evidence/work-mix.json": "542dec6bc84212855a8231c23e58707e9eb85883aa6f3abf2f938e348c84d539"
       },
       "key": "ELE2",
       "kind": "G",
       "missing": "Bound source voltage under load, wiring drop and disconnect overshoot for each motor and brake combination.",
-      "observation": "The 24-motor nine-cell case reserved 133.25 A of 142.5 A for two urgent movements with 12-to-1 gears. Adding second support paths raised that to 139.25 A.",
+      "observation": "In the revised 24-motor, nine-cell case with other heavy drives moving at 20 A, two 40 A requests reserve 138.75 A. Two 60 A requests reserve 168.5 A, beyond the 142.5 A budget.",
       "question": "Choose a source window",
       "records": [
         "rail-choice",
@@ -472,14 +436,18 @@
         "cell-curves",
         "source-window",
         "installed-support",
-        "work-mix"
+        "work-mix",
+        "full-output",
+        "routed-arm"
       ],
       "reports": [
         "RAIL-CHOICE",
         "RAIL-POWER",
         "SOURCE-WINDOW",
         "INSTALLED-SUPPORT",
-        "WORK-MIX"
+        "WORK-MIX",
+        "FULL-OUTPUT",
+        "ROUTED-ARM"
       ],
       "state": "Partial"
     },
@@ -496,18 +464,20 @@
         "docs/rev-c/FEED-STOP.md": "4610d5bd37eae84bd3d5f44ebda44f9254aab14935d4d4dc6f0d9692023c1143",
         "docs/rev-c/ISLAND.md": "64396ce56656668e225ff74d27a8ff7f21b085949e8522fbe006c10c1ff0d5e9",
         "docs/rev-c/REJECTION.md": "b05369792a949dcc0537226381acd10026b8774de1565d78e31f30a532b8ce36",
+        "docs/rev-c/SPEED-LIMIT.md": "1c73ed048e9dd573f56b4da684af99189a083184ed159e5b7e3cf36cdae6a886",
         "docs/rev-c/VOLTAGE-VETO.md": "ebd4e832f25b292fe3d90476db273f2c3b3f7709adfdab302bac4092796a8cfc",
         "revc/evidence/cutoff-room.json": "ede3c8bb8e61512cf040c6a5da3b517a0444b940f72c1cbd2298e420bc02d61a",
         "revc/evidence/distribution.json": "c4a91f453dbd4d9930973d6f24e6b1e7834f10e3e2f5bb1fd92c84b25ede96bf",
         "revc/evidence/feed-stop.json": "384179b47c7b8e31510156e63d20856f0c958adc225c0ec8ba9525b82c125eea",
         "revc/evidence/island.json": "517fbe4ea48e9162020ea884519eafd459bdfd4964395cbb0d66e282e4d145f7",
         "revc/evidence/reject.json": "0848fd78e6e9872e6d3cbe7b164f7e2396b9c985741e7a154b8cbf3447e1736d",
+        "revc/evidence/speed-limit.json": "d1b25b9c74a93c2682c4d5a52431c8472bc8bf8cd316f54477f8032e89504101",
         "revc/evidence/voltage-veto.json": "684d457c8bcf3ab71587ff8b7ba4489ee9c97b41bac189ea07e0e3ff21e69f35"
       },
       "key": "ELE3",
       "kind": "O",
       "missing": "Demonstrate fuse coordination, precharge, a separate source indication and bounded energy when a sink or upstream path fails.",
-      "observation": "The 33.6 V disconnect reached 52.30 V without a veto. With a 2 \u03a9 sink it stayed below 36 V while the drives remained enabled.",
+      "observation": "An eight-cell disconnect reached 52.30 V without a veto. In a separate nine-cell test, the motor returned 180 W with switches off at 30 rad/s.",
       "question": "Handle returned energy",
       "records": [
         "reject",
@@ -515,7 +485,8 @@
         "distribution",
         "cutoff-room",
         "voltage-veto",
-        "feed-stop"
+        "feed-stop",
+        "speed-limit"
       ],
       "reports": [
         "REJECTION",
@@ -523,7 +494,8 @@
         "DISTRIBUTION",
         "CUTOFF-ROOM",
         "VOLTAGE-VETO",
-        "FEED-STOP"
+        "FEED-STOP",
+        "SPEED-LIMIT"
       ],
       "state": "Counterexample"
     },
@@ -535,26 +507,30 @@
       ],
       "identities": {
         "docs/rev-c/ALLOCATION.md": "7971f17f7abceef0a8de24d5838c22f4d85278740a002f0935a8acc7e1fa268f",
+        "docs/rev-c/INSTALLED-CHOICE.md": "1a3da72e1d0d5d726eb01a7b8b66cabfe3cb001f843976928a05f78a78588b48",
         "docs/rev-c/METER.md": "61d86927cd8c4355db91bf9bf63da5d01d4ebbdba7c29c28045d99c2250f1295",
         "docs/rev-c/RESERVATIONS.md": "0abbfdb79dba1164674180a9d4876e69064b5d621161e852e9e433f965810cfc",
         "revc/evidence/formal-allowances.json": "4bc4988538eeb7d9e6b980e40759b202404f667abc08b54515a3944d5fc52269",
         "revc/evidence/grant-budget.json": "94f928b133e0c3568f27f3bf590db21fb0484dcafdaeacd92e1211b145b38f7b",
+        "revc/evidence/installed-choice.json": "478e0415ea66433634f2332f126975dc018809173e00c332a5609653c3b80a43",
         "revc/evidence/phase-power.json": "eb08025e4d7f800cacf9f4878898dfb71467012ce75ace06b92406bf917bc700"
       },
       "key": "ELE4",
       "kind": "E",
       "missing": "Verify signed battery and branch measurements including delay, saturation and lost returns. Test real enforcement of each grant.",
-      "observation": "The grant protocol retains old capacity until release is confirmed. A shared meter can miss equal and opposite current errors.",
+      "observation": "The grant protocol retains old capacity until release is confirmed. Two sets of 24 drives can reserve the same total of 282 A while overloading one supply by 26 A.",
       "question": "Measure power and allocate it",
       "records": [
         "phase-power",
         "formal-allowances",
-        "grant-budget"
+        "grant-budget",
+        "installed-choice"
       ],
       "reports": [
         "METER",
         "RESERVATIONS",
-        "ALLOCATION"
+        "ALLOCATION",
+        "INSTALLED-CHOICE"
       ],
       "state": "Counterexample"
     },
@@ -600,22 +576,26 @@
         "docs/rev-c/BUYER-INTERFACE.md": "a7caac068ad07232fae880ab64e3092d5f7d389791ffc3eb02d637a330784076",
         "docs/rev-c/CONTAINMENT.md": "c89eecbad875f09be495a66c4a8dc84a840bb2dff0eedde5a9eda62259ed6693",
         "docs/rev-c/ECONOMICS.md": "6968bc7e1a9c715dc1203486f80385787dba15e7ca44aae54b4e451676f8ad07",
+        "docs/rev-c/INSTALLED-CHOICE.md": "1a3da72e1d0d5d726eb01a7b8b66cabfe3cb001f843976928a05f78a78588b48",
         "docs/rev-c/LIMB-BUDGET.md": "2da3a23ef0b49467a4d1aa448a49f92f8eee0c533d4ac1f406dca7723590972a",
         "docs/rev-c/ROBOT-BILL.md": "9788410b379f54aa79d0a8a81d0015bab673c25dd519ec35e0ee7c3987bce044",
         "docs/rev-c/ROUTE-BUDGET.md": "a2c1f655ab1a2fa7c99cfbef0e2d8851a857c77f8ecef53a58cd362e34d33cd9",
+        "docs/rev-c/ROUTED-ARM.md": "beb1f6cad9340b9f99e59c736f209120bfd952a65457533163e1cfb84a0f7bfd",
         "docs/rev-c/WIRING.md": "a525860ba444b6a1d3028daf83aad2eeb27df4a5ff175c8e5ffa00a08d16f4a1",
         "revc/evidence/buyer-interface.json": "b313b00744c5811142e7ba6ed6bd96b201c6483c73d01a5976bbb0ba2d655e49",
         "revc/evidence/containment.json": "f765c8e09039624cd68a9c327a2a18bf2dde644cc5426df106ac361dcdada308",
         "revc/evidence/economics.json": "f4b9f1353805358925bf7229803b402fb66997778d5991a6f6168c7e1df67bd9",
+        "revc/evidence/installed-choice.json": "478e0415ea66433634f2332f126975dc018809173e00c332a5609653c3b80a43",
         "revc/evidence/limb-budget.json": "c8afe6dfe550b83149aa70d7f261bcf27ceda3644dbed284c01a0f8b5b377c9a",
         "revc/evidence/robot-bill.json": "b24b7332dcec8e5882f09defbef57d5ca190848a47ed8a81929bd5a4976bc918",
         "revc/evidence/route-budget.json": "bf7b9ae6144a27f02a28d47052b2efabcbba006b6db291c77d9e8f87f3129f8b",
+        "revc/evidence/routed-arm.json": "66e2dab422dc88285a8fb25f98170f69a1ee99e18e66bf009dfc90759cfdb0d0",
         "revc/evidence/wire.json": "0f6a7d02ee8a21a79fcd395fad4dc154cc82bf7dbf33add8abfb0bcb7195fd56"
       },
       "key": "FAB1",
       "kind": "G",
       "missing": "Quote the actual interfaces, assembly, cooling, harness, service and test process. Recheck volume, sourcing and development cost.",
-      "observation": "With two brake control paths and the nine-cell example, one 24-axis drive installation costs an estimated $9,913 regional or $11,584 purchased. Brake bodies and sensors cost extra.",
+      "observation": "With equal cable routes, the 24-drive electrical installation costs an estimated $9,913 for nearby cards or $11,591 purchased. Brake bodies and sensors cost extra.",
       "question": "Compare installed systems",
       "records": [
         "economics",
@@ -624,7 +604,9 @@
         "buyer-interface",
         "robot-bill",
         "limb-budget",
-        "route-budget"
+        "route-budget",
+        "routed-arm",
+        "installed-choice"
       ],
       "reports": [
         "ECONOMICS",
@@ -633,7 +615,9 @@
         "BUYER-INTERFACE",
         "ROBOT-BILL",
         "LIMB-BUDGET",
-        "ROUTE-BUDGET"
+        "ROUTE-BUDGET",
+        "ROUTED-ARM",
+        "INSTALLED-CHOICE"
       ],
       "state": "Partial"
     },
@@ -719,17 +703,20 @@
         "V10"
       ],
       "identities": {
+        "docs/rev-c/FINDINGS.md": "a4257d24e8f9417577a88fa0c6fe125eed690eeb37a65fdb58e7184b991f2941",
         "docs/rev-c/GATE-RANGE.md": "459c7041d1a6edbfeb2dff204c12c4837e93933cf1c8ca8fc7e3644d0a632946",
         "docs/rev-c/INFLUENCE.md": "389faa331af769bad88c5822f4fb80afaf0f996be01f099eb406a7aed243bb71",
         "docs/rev-c/PARTNER.md": "6ec93e171ebd258c2b99e8515d32c127575e08c82c52d0cde0bce0abe99f871a",
         "docs/rev-c/RELOCK.md": "c8970095c54ec01942b0a3c8759c6f8299d9f30f716ac889e38ac742c25db140",
-        "docs/rev-c/REVIEW.md": "080fd4165cff71f72461bd39056027c04598d5453d4190805baa109914a682d9",
+        "docs/rev-c/REVIEW.md": "829206c44ad19b45c93687590a2ee8af06cc68fb22c7c6effba7fb32be8db688",
         "revc/evidence/clock-mutations.json": "8f145635c97622bbe3030db3b64f5cc3ba477cdc4c28fd3b41fff9ea077b1b69",
         "revc/evidence/formal-relock.json": "0f99bae4dfacb8f58700e39af4c483480cd103336d604b71ea6cf774657c44bc",
         "revc/evidence/gate-choices.json": "e3d35ae67010f43e2418285dcb39708e3afd69e280844d9e8c706c467863775b",
         "revc/evidence/influence.json": "0f95cc79a3c2ff739903408eece0f15532cbc7ee6b58b781d4e8c4b065cd0a07",
         "revc/evidence/partner.json": "b8ed01690587c3a55fb804485d969f00cf3be583822a75862b6f701fb551630a",
-        "revc/evidence/review.json": "4375681e0d255df071f1499d21fe41f522e348d6ba940110cffb8b4e7385df2c"
+        "revc/evidence/reconcile.json": "26a588c6dc0c6aec00b339847385a68bbc9d3b5575d4d1aa63fec9c7266ffb5c",
+        "revc/evidence/review.json": "f45f0a909c8f48a9f9c95bb3363df6c65f94e059217617bc91734196efe35d5f",
+        "revc/evidence/studio.json": "296a80e4979edf05ab34ef8b6171a4f1ba7a8db1af2ade71ce8d7b2641115fe6"
       },
       "key": "REP1",
       "kind": "E",
@@ -738,6 +725,8 @@
       "question": "Reproduce the evidence",
       "records": [
         "review",
+        "studio",
+        "reconcile",
         "partner",
         "formal-relock",
         "gate-choices",
@@ -746,6 +735,7 @@
       ],
       "reports": [
         "REVIEW",
+        "FINDINGS",
         "PARTNER",
         "RELOCK",
         "GATE-RANGE",
@@ -792,6 +782,7 @@
         "V2"
       ],
       "identities": {
+        "docs/rev-c/ARM-TRIP.md": "67b4b568b3b64285178eeeb48f7eff7fea8986d8b2c0571fd5e0ddde3f998038",
         "docs/rev-c/BUYER-INTERFACE.md": "a7caac068ad07232fae880ab64e3092d5f7d389791ffc3eb02d637a330784076",
         "docs/rev-c/CLOCK.md": "260c38e230e8d5b19cee44b01dcc9ace5280a312f3c6c69a184374fe1a7f6adf",
         "docs/rev-c/CURRENT.md": "a80abe345c0e0a113aea4b22b7344cbc5fd5022c1a15b2951f160c5569c5f97f",
@@ -799,6 +790,7 @@
         "docs/rev-c/REPEAT.md": "1cfb70dcd652aa16034d7c8ac8251e2dabf6a8456322b09cdd0182c49aa632cb",
         "docs/rev-c/TRIP-PAIR.md": "44b3b40dcfac6289ad123cef9854e54366284a71c9c82b32f29cab5c111569d0",
         "docs/rev-c/WATCH.md": "0d17f93c8d8c1fcf0847790e4b49118a0d411ea1bd6568cd1425a584ae915179",
+        "revc/evidence/arm-trip.json": "b6f45e35e58ffe71b9cd40022c04d2cd4b77820b66e89c447c4b12cf92e6f38e",
         "revc/evidence/buyer-interface.json": "b313b00744c5811142e7ba6ed6bd96b201c6483c73d01a5976bbb0ba2d655e49",
         "revc/evidence/formal-guard.json": "d3a2b42c2c3595555e46e85b167b89c47fe2242c45175039ad7f296e48b1616e",
         "revc/evidence/repeat.json": "59c1c9c0afd66a1f36d7752f1e3bdc3b545f611ec3733f73cd7059b77310c3ae",
@@ -811,7 +803,7 @@
       "key": "SAF2",
       "kind": "E",
       "missing": "Bound the independent trip with shorted switches, lost rails and a frozen writer. Check a wrong pulse repeated every cycle.",
-      "observation": "A stopped clock exceeded 72 A in 476 of 7,200 freezes with the original response. A modeled 1 \u00b5s veto avoided these excursions.",
+      "observation": "A modeled 1 \u00b5s veto stopped 476 excursions in 7,200 clock freezes. In a separate angle fault test, an earlier current trip reduced the worst peak from 72.85 to 70.65 A. Its calculated margin was only 27 mA.",
       "question": "Stop independently",
       "records": [
         "stall",
@@ -821,7 +813,8 @@
         "buyer-interface",
         "trip",
         "watch",
-        "trip-pair"
+        "trip-pair",
+        "arm-trip"
       ],
       "reports": [
         "CLOCK",
@@ -830,7 +823,8 @@
         "BUYER-INTERFACE",
         "CURRENT",
         "WATCH",
-        "TRIP-PAIR"
+        "TRIP-PAIR",
+        "ARM-TRIP"
       ],
       "state": "Counterexample"
     },
@@ -841,19 +835,23 @@
         "V4"
       ],
       "identities": {
+        "docs/rev-c/ARM-LOSS.md": "15e9aef72edada0bf89fca41abcf8a01401247660683c1e532c10a542ff75b3f",
         "docs/rev-c/BALANCE-ARM.md": "a0eaccaa377604b031e429c8748ddc5024d1f4b875a0b97e4ddb1ea53c238d46",
         "docs/rev-c/BRAKE-INTERFACE.md": "2336a0e3649c4e8a282bbf3605a02b5a936e9d8f98bae4deb86911080539b188",
         "docs/rev-c/CATCH-PATH.md": "05446c31c7c1d3211bfd140cb056493156d4635f4b5d93b93573b36535aa7b86",
         "docs/rev-c/COAST-ROOM.md": "659ab497d2f579d7fd3c57653fc615c724275361244279b26567273fe5594c4e",
         "docs/rev-c/CONTAINMENT.md": "c89eecbad875f09be495a66c4a8dc84a840bb2dff0eedde5a9eda62259ed6693",
+        "docs/rev-c/CUT-SCAN.md": "32e4ba3258a5f6fab166da5949ec5fd98aa118a80628fd9414d647735a690cec",
         "docs/rev-c/LOAD-PATH.md": "e95a3fe0d2c8ba87174da0802ebc021620dcc82a0dd3f35fe2366e5eaafcd6cf",
         "docs/rev-c/SUPPORT.md": "a09133dcc0e8c3654d663a8a9fd81101c47bb6b0b0bf19c8fac7202ec04cefce",
         "docs/rev-c/TRANSFER.md": "a3a677bc82a33d34a2a516ff6a7ad70f35ed820c56d39ac17c1781e0d064c776",
+        "revc/evidence/arm-loss.json": "357f3c2a9e6ac5d3104d0674c5b94a8672ba3c2a5bb8f3c2a77c75fa9ba0dc2a",
         "revc/evidence/balance-arm.json": "0e3bf5d1a11e87b47d21073813d379a7c80bb41837a538093a7c2551572ce70d",
         "revc/evidence/brake-interface.json": "964094c9910c3914e429e8f3fef32fd18e2c40c66122e09630ac2feeb86861cf",
         "revc/evidence/catch-path.json": "cdcba67515f01aa4d3e2e4307657ea8c9d91fb8caa8f9500289afd0681ad7e92",
         "revc/evidence/coast-room.json": "a78f136e0f7e13d28265cba0e4a43a71f6b2ff9b19a102ffc7718f1892064370",
         "revc/evidence/containment.json": "f765c8e09039624cd68a9c327a2a18bf2dde644cc5426df106ac361dcdada308",
+        "revc/evidence/cut-scan.json": "792880d711fab716fea8237c28426b9e8d8a41a568b3439ce9a75a2411ba22b7",
         "revc/evidence/load-path.json": "355efbb7d73f472d8056dcbfe85f322c29ee8ab92a566b3182f3345a6d2daebe",
         "revc/evidence/support.json": "57e63ced18748654bdc1decb4fc0de71b5198da7633ecda7a3f6abd3458d9d05",
         "revc/evidence/transfer.json": "39d6b7aad47b380d24cddceec4cf06357d632dd572dbf779731573046920bafd"
@@ -861,7 +859,7 @@
       "key": "SAF3",
       "kind": "O",
       "missing": "Require load-side support and verify its load path after a break. Establish travel, force and holding duration through rest.",
-      "observation": "Measured handoff in the simulation reduced a 9.32 N\u00b7m error to 0.020 N\u00b7m. It could not keep the joint up after a power cut.",
+      "observation": "On a 40 cm arm, intact brakes allowed 33.53 mm of hand movement in the timing scan. A faster backup reduced it to 28.64 mm. One separated-shaft case failed the 1 mm numerical check.",
       "question": "Hold without power",
       "records": [
         "transfer",
@@ -871,7 +869,9 @@
         "coast-room",
         "brake-interface",
         "catch-path",
-        "balance-arm"
+        "balance-arm",
+        "arm-loss",
+        "cut-scan"
       ],
       "reports": [
         "TRANSFER",
@@ -881,7 +881,9 @@
         "COAST-ROOM",
         "BRAKE-INTERFACE",
         "CATCH-PATH",
-        "BALANCE-ARM"
+        "BALANCE-ARM",
+        "ARM-LOSS",
+        "CUT-SCAN"
       ],
       "state": "Counterexample"
     },
@@ -925,29 +927,37 @@
         "V5"
       ],
       "identities": {
+        "docs/rev-c/ARM-WITNESS.md": "fda0e4bcb7f7f2c6ff1cd4c7f11f2e75b8434e17c85292e220967e7dbefe1af7",
         "docs/rev-c/BOUNDARY.md": "11ccf86a7556f8caefb92ad51d668ff96fa307a2126af8473652cf413c70a3b2",
         "docs/rev-c/GEARBOX.md": "9f6232d50c3fb7a646cdbde1da4e705200c2a8493783f84d333149eab97c4b00",
         "docs/rev-c/ORIENTATION.md": "26c648f46f8372a5d62ce6059841f74d21531227c7d3b2a908dccf3e41e5cc77",
+        "docs/rev-c/SHAFT-WORD.md": "3f157b72f822da5ba65a67f52d4b453f0a8b4dae6caad57857490cb5cea4a5c4",
+        "revc/evidence/arm-witness.json": "2b8a4d43c0bc076d6af29ec3db9333a169d4e157e64b473ccbeb62538a896663",
         "revc/evidence/article.json": "677f980c512483384b9a9e419d1e36a3596b8f5ab3bf3f85a582b45c8aa0e005",
         "revc/evidence/formal-ratio.json": "139fcd82e627a18bcef768d702affcaa60be7962caca761d9545dd7b7652d9f4",
         "revc/evidence/gearbox.json": "a81263e25a367d0d8a6e7770cde79201ef262c9f6bf13e61cc7157ec4cc5e4a2",
-        "revc/evidence/orientation.json": "79e16522583cd69ef9b22ead13ede8fc96606b004cbacfb8ed58538ac59aa0a8"
+        "revc/evidence/orientation.json": "79e16522583cd69ef9b22ead13ede8fc96606b004cbacfb8ed58538ac59aa0a8",
+        "revc/evidence/shaft-word.json": "12aa052a2b455c48bb0d1bbe5fd8654244ac9df3e5761fa89127f071da4b3539"
       },
       "key": "SEN1",
       "kind": "O",
       "missing": "Check lead order and the installed ratio independently. Prove differential levels, absolute position, stationary cable loss and clock alignment.",
-      "observation": "A wrong 8-to-1 setting on a 12-to-1 mechanism tripped on the full stroke. It escaped during a 0.23\u00b0 stroke.",
+      "observation": "The rotor count caught a full electrical turn of disagreement. One mechanical turn of error at startup escaped and moved the hand 136 mm off target.",
       "question": "Know the joint angle",
       "records": [
         "article",
         "orientation",
         "formal-ratio",
-        "gearbox"
+        "gearbox",
+        "arm-witness",
+        "shaft-word"
       ],
       "reports": [
         "BOUNDARY",
         "ORIENTATION",
-        "GEARBOX"
+        "GEARBOX",
+        "ARM-WITNESS",
+        "SHAFT-WORD"
       ],
       "state": "Counterexample"
     },
@@ -960,27 +970,39 @@
         "V6"
       ],
       "identities": {
+        "docs/rev-c/APPROACH.md": "19faf952e2fe8c90c675b2fef39cd13cacc6e10887a73dfb2794ebf309fd8f2f",
+        "docs/rev-c/CONTACT-STOP.md": "d2cd67847feadadd9d963dc1ea70e959e609c7ded0d05e212c2262e0fd370bbe",
         "docs/rev-c/FORCE.md": "96fddb343f337be7afeea33c92383a13ededea5ca3ee2f45ed473d6500ecb4f0",
         "docs/rev-c/GEARBOX.md": "9f6232d50c3fb7a646cdbde1da4e705200c2a8493783f84d333149eab97c4b00",
         "docs/rev-c/INTERACTION.md": "a0904de1127f9c6267674aa790883751608fe462342151a3ec9351bcbae3c40b",
+        "docs/rev-c/PROGRESS.md": "b6b0099f4654cf8ce1cafbfd060009b31528feed52fd36bedd8aa2ed96edaf3b",
+        "revc/evidence/approach.json": "3eefc244809669ad230250e4ba54ec2649bdd133ef1d1d65f27f72ee205e2538",
+        "revc/evidence/contact-stop.json": "a126c3fcc739aac9344eb103633e87717c1edd365c1963321731b9000ae94b06",
         "revc/evidence/gearbox.json": "a81263e25a367d0d8a6e7770cde79201ef262c9f6bf13e61cc7157ec4cc5e4a2",
         "revc/evidence/interaction.json": "fdc4d4c37c13429ea0e1998960b790b3fca72ed34bf61fcbbbc932af153d4270",
+        "revc/evidence/progress.json": "99828df3b91fd86181bf51815d6b33295ee78af1995c5857df38339e5581eab3",
         "revc/evidence/stiffness.json": "57536003cb26550672c276211575964d6049073fc954f93e111cadb09a74cb32"
       },
       "key": "SEN2",
       "kind": "O",
       "missing": "Validate a tip force reference, bandwidth, drift, saturation fallback, winding temperature and power telemetry together.",
-      "observation": "A tip sensor changed the first drive pulse within 450 \u00b5s in one task. The hard impact exceeded the sensor range on both gear options.",
+      "observation": "A silent force sensor allowed 70.79 N. Tracking joint progress reduced this peak to 21.26 N but stopped two unobstructed slow moves.",
       "question": "Know what the joint applies",
       "records": [
         "interaction",
         "stiffness",
-        "gearbox"
+        "gearbox",
+        "contact-stop",
+        "approach",
+        "progress"
       ],
       "reports": [
         "INTERACTION",
         "FORCE",
-        "GEARBOX"
+        "GEARBOX",
+        "CONTACT-STOP",
+        "APPROACH",
+        "PROGRESS"
       ],
       "state": "Counterexample"
     },
@@ -992,16 +1014,22 @@
         "V6"
       ],
       "identities": {
+        "docs/rev-c/ARM-CAPTURE.md": "d0e869a48c94200674b73816ccfbd71f5524b445fe7799fabd2db83bf0263164",
         "docs/rev-c/CYCLE-MEAN.md": "02b94bbb3257f29bbe526e1c1d4bf927ea14b9966bfa55c77e74112fafd3f436",
         "docs/rev-c/EXTREMA.md": "4998327fb0db8234437cf4a1e194f1cec5b4e964b382f5871556fe4f15e2d929",
+        "docs/rev-c/HOT-PATH.md": "da64ef177d0534bdba711cf5ff025a7374eda9e254cf540f7a90d7c4aa7b39c4",
+        "docs/rev-c/SAMPLE-TIME.md": "5e4d4d62e9a72f62aff3d2e4fb988ce423c55f57ad378d6228a2ae933b444a3a",
         "docs/rev-c/SAMPLE-WINDOW.md": "eea6a94355f4829eac3806e5ff8c4a6435e4f028be845a3fc14365033b785720",
         "docs/rev-c/STILL.md": "8287d8e64724fa7b9948f6f25fbe51f56ab7d22f1a6860c7f205031d9de1484a",
         "docs/rev-c/TRIGGER.md": "d7adec68d636634fbb1f1b1faf63946da8d01887a24923514e60cc43daec7163",
         "docs/rev-c/WINDING-CYCLE.md": "a3c932975d79e0c5e85ebabee87664d0142983d4a3737134fdad37cd3f85bf74",
         "docs/rev-c/ZERO-CODES.md": "3779a70042455bec054f3f7670585300b3025fa34197f95638b7a590c9bf4f09",
+        "revc/evidence/arm-capture.json": "b8853057088144767ea85ed96ba608c6be49f28b6f800619708f34216e51d890",
         "revc/evidence/cycle-mean.json": "e09cf477140d1af7da60970733629c39bfd1f7fb27b466b07a29d7aa0e52363b",
         "revc/evidence/extrema.json": "528981b8bda8a608d96aa1a70c930f62947b9381d64fef484fb95d380fb086aa",
+        "revc/evidence/hot-path.json": "446a1c8793c13a979d2f0b3ac0fc0786c0f021142266aec4184aa878f9db5f34",
         "revc/evidence/phase.json": "c236cc12cfe9e89a0700999a0235ccd859b5fe72b2ea53a0c01669ae43bad72a",
+        "revc/evidence/sample-time.json": "e977d85d163f49f61a49c7ff06400142b78bd5cb5e090c76ea66027363e90477",
         "revc/evidence/sample-window.json": "c78327ed5735b0caa9cc1ddfac51e14fc0900925bedfb811379df9899acab20e",
         "revc/evidence/still.json": "9df87538cff9fef31e959cf4aed03534e11e6e25bb509934b8bfff879fb210f5",
         "revc/evidence/winding-cycle.json": "de40c8a8ee1dd1c2c6281f3d816e2e64bcc68ad628d62ce5ee34b927d7674558",
@@ -1010,7 +1038,7 @@
       "key": "SEN3",
       "kind": "E",
       "missing": "Measure the mounted shunt and amplifier response, converter alignment, drift, clipping and independent trip delay.",
-      "observation": "Changing the modeled heavy-drive sample timing by 24 ns increased a 5.44 mA worst mean error to 27.11 mA.",
+      "observation": "With current-dependent hot switch delays, 27 of 48 small commands missed the error target. Moving the sample in the model restored all 48.",
       "question": "Sample all phases",
       "records": [
         "phase",
@@ -1019,7 +1047,10 @@
         "winding-cycle",
         "cycle-mean",
         "zero-codes",
-        "sample-window"
+        "sample-window",
+        "arm-capture",
+        "sample-time",
+        "hot-path"
       ],
       "reports": [
         "TRIGGER",
@@ -1028,10 +1059,13 @@
         "WINDING-CYCLE",
         "CYCLE-MEAN",
         "ZERO-CODES",
-        "SAMPLE-WINDOW"
+        "SAMPLE-WINDOW",
+        "ARM-CAPTURE",
+        "SAMPLE-TIME",
+        "HOT-PATH"
       ],
       "state": "Counterexample"
     }
   },
-  "script": "b4309a5ff1df14271c6772e5f2344b12b50ac19195fe3b4c1aabec375066b712"
+  "script": "6ba869b845403eca2b60cc6c42f159a8537e14384363dde935fd20c088a01567"
 }
