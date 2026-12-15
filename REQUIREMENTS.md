@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Proposed torque-mode monitor.** Compare [the reported signed current request](docs/rev-c/REQUEST-REPORT.md) to separate permission on each update. Expose missing commands even if the value is unchanged. Require separate evidence for dishonest or corrupted inputs, measurements, physical gate outputs and schedule margin.
+
 **Proposed torque-mode cross-check.** The [two-command experiment](docs/rev-c/TWO-COMMANDS.md) needs separate checks for the requested current, the applied pulses and measured phase currents. Inhibit queue publication on a common stop. Include small wrong signs, asymmetric packet loss, rounding at the threshold and two plausible but wrong inputs. An unsupported joint still needs a mechanical response.
 
 **Proposed C direction check.** In torque mode bind an independent signed current reference to its motor, calibration, clock and session. Check every group member before publication. Reject stale history without extending permission. Preserve [coherent reversals and late sensor delivery](docs/rev-c/INTENT.md) as failure cases. A checksum cannot establish authorized intent.

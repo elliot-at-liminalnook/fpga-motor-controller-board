@@ -1,0 +1,99 @@
+{
+  "arrival": [
+    949,
+    963
+  ],
+  "cases": 384,
+  "costs": {
+    "decision": 1131,
+    "edge": 382,
+    "processing": 2912,
+    "reduction": 548,
+    "report": 608,
+    "reserve": 62,
+    "transfer": 224
+  },
+  "drives": [
+    {
+      "executions": 64,
+      "failed_at_256": 0,
+      "failed_at_64": 0,
+      "maximum_control": 1462,
+      "minimum_margin": 198,
+      "motor": "P"
+    },
+    {
+      "executions": 64,
+      "failed_at_256": 0,
+      "failed_at_64": 0,
+      "maximum_control": 1457,
+      "minimum_margin": 203,
+      "motor": "arm"
+    },
+    {
+      "executions": 95,
+      "failed_at_256": 0,
+      "failed_at_64": 0,
+      "maximum_control": 1402,
+      "minimum_margin": 746,
+      "motor": "H6"
+    },
+    {
+      "executions": 64,
+      "failed_at_256": 0,
+      "failed_at_64": 0,
+      "maximum_control": 1457,
+      "minimum_margin": 203,
+      "motor": "H7"
+    }
+  ],
+  "sources": {
+    "evidence/intent-budget.json": "944f79acad2758b46719c6e95a4483cd951ffa30a46165fdfee99be5f88fa890",
+    "evidence/request-report.json": "67a9a2d205e718e016fa663d6097ed4d52bbf9ac46760cbd9ac700dd077e8d9b",
+    "intent_budget.py": "5c55a4c7d59f48a2c5516ac6e496a7e46839e8f07493ae2fa7ebbd4be9e122c7",
+    "request_budget.py": "6b20aa899c647e3c89295c8bed0de62f60d4389b72153c36e1dc97745f441acf",
+    "transport.py": "7818c3f8a3c228796ed8464ed058cd61861c14bd624466fd79a5ecade96d1083",
+    "width_budget.py": "c220c924aa2935a33eded33fd081a1491fab7511217bddc81b5e94f2e647a7e5"
+  },
+  "table": "ea0b933e3fd0fdbcd363c0a5fc64f9ea2af06f78e21f9ced51aef0a99fe3ede9",
+  "typical": {
+    "arrival": 51,
+    "arrival_ns": 368200,
+    "bank_ready": 575,
+    "bank_reuse": 2250,
+    "current": 263,
+    "decoder": 47,
+    "delay_us": 4.0,
+    "extra_decode": 0,
+    "extra_per_ms": 3740,
+    "fall_hold": 103,
+    "fall_ready": 148,
+    "finish_bound_ns": 878200,
+    "fits": 1,
+    "group": 4,
+    "max_interval": 3894,
+    "min_interval": 3856,
+    "preempt_cost": 96,
+    "processing": 3136,
+    "pulse": 253,
+    "rate": 5,
+    "reduce": 311,
+    "rise_hold": 176,
+    "rise_ready": 101,
+    "service_margin_ns": 66800,
+    "slot1": 215,
+    "slot1_begin": 730,
+    "slot2": 167,
+    "slot2_begin": 3593,
+    "slots": 2,
+    "stress": "retry",
+    "tightest": 47,
+    "usable": 382,
+    "valid": 1,
+    "wire_left_ns": 194200
+  },
+  "window": [
+    930,
+    990
+  ]
+}

@@ -112,6 +112,8 @@ The [direction receiver](docs/rev-c/INTENT.md) refused 384 single-bit changes an
 
 The [two-command test](docs/rev-c/TWO-COMMANDS.md) joined the motion queue, permission channel, compiled controller, separate monitor and winding model. No false stops in 48 baseline trials. At a reversed 1 A, three of 32 heavy-drive trials escaped. All four coherent wrong signs escaped.
 
+The [signed request check](docs/rev-c/REQUEST-REPORT.md) caught 63 of 63 isolated sign errors from the earlier run and all eight injected after the queue. The estimated 47-clock monitor reserve still needs a hardware timing test. False small reports, coherent errors and a six-bit example escaped.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

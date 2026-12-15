@@ -241,3 +241,5 @@ Run `python3 -B -m revc.fleet` for the [24- and 48-motor schedules](../docs/rev-
 After `revc.alignment` and the capture results, run `python3 -B -m revc.intention`, `python3 -B -m revc.batches`, then `python3 -B -m revc.intent_budget`. See [signed current and monitor slots](../docs/rev-c/INTENT.md) for the test boundaries.
 
 Run `python3 -B -m revc.native permit` and `python3 -B -m revc.dual_input` after the intent receiver. The [two-command test](../docs/rev-c/TWO-COMMANDS.md) exercises the actual emulated calculations, host queues and modeled motor across a time rollover. The 42 ms traces assume ideal clock agreement.
+
+Run `python3 -B -m revc.request_report` and `python3 -B -m revc.request_budget` for [signed requests](../docs/rev-c/REQUEST-REPORT.md) after the paired input and 112-bit capture baselines. Keep all three report lengths versioned.

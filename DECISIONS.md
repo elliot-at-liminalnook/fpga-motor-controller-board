@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C56 · engineering, December 15 UTC.** Carry the signed request in a new 128-bit report for torque-mode comparison. [All 63 previous isolated reversals](docs/rev-c/REQUEST-REPORT.md) triggered a stop, with no change to the 48 ordinary cases. False reports and matching mistakes can still pass. The tightest estimated monitor reserve fell to 47 clocks.
+
 **D-C55 · engineering, December 15 UTC.** Feed the same stop back into both receivers. The [two-command test](docs/rev-c/TWO-COMMANDS.md) reproduced post-stop admissions in four deliberate omissions. A separate sensor alone missed 14 of 32 sign reversals spanning the four jobs. Test a direct comparison of requested current against separate permission and retain the analog checks.
 
 **D-C54 · engineering, December 15 UTC.** Test a separate four-motor current reference and reduce register spills in the monitor. The [processor study](docs/rev-c/INTENT.md) estimates completion by 878 µs under one retry and two preemptible slots. A shared wrong source can still reverse a drive. The estimator does not cover spring contact or battery service.
