@@ -377,3 +377,5 @@ Run `python3 -B -m revc.arm_witness` for [92 coupled position and intent tests](
 Run `python3 -B -m revc.hot_path` for [312 voltage-integral and timing tests](../docs/rev-c/HOT-PATH.md). The current and voltage grid comes from the previously verified local circuit traces.
 
 Run `python3 -B -m revc.speed_limit` to replay [voltage saturation and externally driven motion](../docs/rev-c/SPEED-LIMIT.md). It checks 161 speed, current, timing and supply combinations.
+
+Run `python3 -B -m revc.shaft_word` for [98 raw position and continuity trials](../docs/rev-c/SHAFT-WORD.md). The position law uses the last delivered sensor reading.

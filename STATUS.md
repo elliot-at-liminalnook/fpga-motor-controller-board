@@ -238,6 +238,8 @@ The [hot-switch test](docs/rev-c/HOT-PATH.md) missed 27 of 48 otherwise achievab
 
 The [driven speed test](docs/rev-c/SPEED-LIMIT.md) traced unwanted braking to inadequate voltage. A modeled four-update latch helps at 24 rad/s. Passive generation remains at 30 rad/s, and a delayed voltage reading allowed 28.68 A at 12 rad/s without any clipping.
 
+The [mechanical comparison](docs/rev-c/SHAFT-WORD.md) detects the previously missed electrical cycle on both joints. A false starting position still escaped and the shoulder case missed by 136 mm. Using delayed joint feedback raised nominal hand error to 1.264 mm.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C119 · engineering, December 15 UTC.** Retain the unscaled shaft word. [Preserving position information](docs/rev-c/SHAFT-WORD.md) detected both injected electrical-cycle jumps. Velocity continuity caught later motor-turn errors. A first reading displaced by one motor turn remained plausible and moved the hand by over 100 mm relative to the target.
+
 **D-C118 · engineering, December 15 UTC.** Use a voltage-dependent motion envelope. At 26.1 V the shoulder delivered 60 A at 12 rad/s during the short trial. Repeated voltage saturation exposed 39 A braking at 24 rad/s on a zero request. [Early stopping](docs/rev-c/SPEED-LIMIT.md) helped there but left 180 W of passive generation at 30 rad/s.
 
 **D-C117 · engineering, December 15 UTC.** Keep adjustable phase between pulses and measurement. The [hot bridge](docs/rev-c/HOT-PATH.md) needed a shift of 35.71 ns from the timing that worked on the simple plant. All twelve forced low-voltage misses remain.

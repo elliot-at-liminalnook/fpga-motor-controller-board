@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C position integrity.** Check raw rotor position and joint continuity alongside electrical angle. Establish starting range, turn count and orientation independently. Score motion using only the words available at each deadline. Preserve [ambiguous starts](docs/rev-c/SHAFT-WORD.md) and both sensors reversed as failure tests.
+
 **C speed and force evidence.** Predict voltage demand from gear ratio, direction, load and measured supply. Check pushed joints, stale voltage and energy return after shutdown. Limit planned speed dynamically while preserving independent current, energy and support protection. [Clip counts](docs/rev-c/SPEED-LIMIT.md) remain experimental.
 
 **C switch and sensor timing.** Compare [integrated transistor waveforms](docs/rev-c/HOT-PATH.md) with fixed-delay switching under identical motor commands. Qualify timing against actual hardware delay, pickup, load and temperature before relying on a small current claim.

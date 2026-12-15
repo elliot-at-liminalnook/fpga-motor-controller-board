@@ -249,6 +249,7 @@
         "docs/rev-c/PULSE-CARRY.md": "c00151e2450df5683bb1e4a26abfe2c4c8411b4bd6cf414be754ed00bf4e4a17",
         "docs/rev-c/RESPONSE.md": "2c1780b00fb6a814a1b00ebb52f61a233d184a0beb6f5d63d3b6f3a44bc7f42b",
         "docs/rev-c/SAMPLE-TIME.md": "5e4d4d62e9a72f62aff3d2e4fb988ce423c55f57ad378d6228a2ae933b444a3a",
+        "docs/rev-c/SHAFT-WORD.md": "3f157b72f822da5ba65a67f52d4b453f0a8b4dae6caad57857490cb5cea4a5c4",
         "docs/rev-c/SPEED-LIMIT.md": "1c73ed048e9dd573f56b4da684af99189a083184ed159e5b7e3cf36cdae6a886",
         "docs/rev-c/TURN-VOLTAGE.md": "22739f891e0f976428fa9416159fd7a94c52105b692484cf5b874e889f5d5d63",
         "revc/evidence/arm-capture.json": "b8853057088144767ea85ed96ba608c6be49f28b6f800619708f34216e51d890",
@@ -262,6 +263,7 @@
         "revc/evidence/pulse-carry.json": "5b1b428fc3a6c345c0c1c5710d0bcbeeb756b05785ca0ff28362b80ffac0817b",
         "revc/evidence/response.json": "1faea2fd91c7ccc35b8f01ef963461c2b88d4110475a332c8332d1f9bed7b5a4",
         "revc/evidence/sample-time.json": "e977d85d163f49f61a49c7ff06400142b78bd5cb5e090c76ea66027363e90477",
+        "revc/evidence/shaft-word.json": "12aa052a2b455c48bb0d1bbe5fd8654244ac9df3e5761fa89127f071da4b3539",
         "revc/evidence/speed-limit.json": "d1b25b9c74a93c2682c4d5a52431c8472bc8bf8cd316f54477f8032e89504101",
         "revc/evidence/turn-voltage.json": "be6496ed7173101068570a0130324f4792795aefb582906ea7bc164ab045ce30"
       },
@@ -283,7 +285,8 @@
         "sample-time",
         "arm-witness",
         "hot-path",
-        "speed-limit"
+        "speed-limit",
+        "shaft-word"
       ],
       "reports": [
         "MOTION",
@@ -298,7 +301,8 @@
         "SAMPLE-TIME",
         "ARM-WITNESS",
         "HOT-PATH",
-        "SPEED-LIMIT"
+        "SPEED-LIMIT",
+        "SHAFT-WORD"
       ],
       "state": "Counterexample"
     },
@@ -1005,5 +1009,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "880d9e8f983b6219019ee7cadb1ea1ec3efe0aa8621a37955018c4fb48985a2a"
+  "script": "f6873d7798906bb347cd37876b3192dd3be5fc954f18f9393187c238e8899293"
 }
