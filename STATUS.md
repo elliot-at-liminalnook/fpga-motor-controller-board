@@ -240,6 +240,8 @@ The [driven speed test](docs/rev-c/SPEED-LIMIT.md) traced unwanted braking to in
 
 The [mechanical comparison](docs/rev-c/SHAFT-WORD.md) detects the previously missed electrical cycle on both joints. A false starting position still escaped and the shoulder case missed by 136 mm. Using delayed joint feedback raised nominal hand error to 1.264 mm.
 
+The [contact trials](docs/rev-c/CONTACT-STOP.md) reduced the 97 ms rigid-arm peak from 117 N to 64 N. Slowing the same travel gave 33 N. Stiffer contact reached 177 N with a sensor reading capped at 50 N.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

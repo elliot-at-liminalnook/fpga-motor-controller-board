@@ -379,3 +379,5 @@ Run `python3 -B -m revc.hot_path` for [312 voltage-integral and timing tests](..
 Run `python3 -B -m revc.speed_limit` to replay [voltage saturation and externally driven motion](../docs/rev-c/SPEED-LIMIT.md). It checks 161 speed, current, timing and supply combinations.
 
 Run `python3 -B -m revc.shaft_word` for [98 raw position and continuity trials](../docs/rev-c/SHAFT-WORD.md). The position law uses the last delivered sensor reading.
+
+Run `python3 -B -m revc.contact_stop` for [50 hand contact comparisons](../docs/rev-c/CONTACT-STOP.md). The host runs the contact task and the two processor models close their current loops.

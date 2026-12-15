@@ -238,6 +238,8 @@ Use [speed limits](../docs/rev-c/SPEED-LIMIT.md) with the actual battery, load, 
 
 Carry the [raw shaft check](../docs/rev-c/SHAFT-WORD.md) and last delivered word into future arm experiments. Keep ambiguous startup, common direction errors, false stops under deflection and unsupported motion open.
 
+Retain [contact timing](../docs/rev-c/CONTACT-STOP.md), sensor saturation and the lost-contact case. Carry the speed comparison to a compliant transmission. A smaller withdrawal already limited the first peak as much as a larger one in the fast approach.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

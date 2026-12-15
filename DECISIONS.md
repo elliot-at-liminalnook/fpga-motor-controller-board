@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C120 · engineering, December 15 UTC.** Pair a deliberately slow approach with a local response where contact is possible. [A 3 mm retreat](docs/rev-c/CONTACT-STOP.md) cut the first simulated 117 N peak to 64 N. The same stroke planned over 150 ms instead of 97 ms reached 33 N. Keep sensor quality, stopping behavior and actual force open.
+
 **D-C119 · engineering, December 15 UTC.** Retain the unscaled shaft word. [Preserving position information](docs/rev-c/SHAFT-WORD.md) detected both injected electrical-cycle jumps. Velocity continuity caught later motor-turn errors. A first reading displaced by one motor turn remained plausible and moved the hand by over 100 mm relative to the target.
 
 **D-C118 · engineering, December 15 UTC.** Use a voltage-dependent motion envelope. At 26.1 V the shoulder delivered 60 A at 12 rad/s during the short trial. Repeated voltage saturation exposed 39 A braking at 24 rad/s on a zero request. [Early stopping](docs/rev-c/SPEED-LIMIT.md) helped there but left 180 W of passive generation at 30 rad/s.
