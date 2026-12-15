@@ -38,3 +38,7 @@ python3 -B -m revc.force.sampling
 python3 -B -m revc.force.modulator
 python3 -B -m revc.force.edges
 ```
+
+## Calculate force, placement and impact scales
+
+Run `python3 -B -m revc.force.scales`. The [comparison](../../docs/rev-c/force/SCALES.md) uses separate manufacturer ratings and published human contact fits. The [tests](tests/test_scales.py) use independent numerical integration to check the passive impact reference.
