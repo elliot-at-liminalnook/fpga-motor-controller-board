@@ -309,3 +309,5 @@ Run `python3 -B -m revc.cutoff_room` for the [combined disconnect bound](../docs
 Run `python3 -B -m revc.voltage_veto --local` to compare [independent voltage detectors](../docs/rev-c/VOLTAGE-VETO.md). Place the [four TI sheets](../docs/rev-c/datasheet-log.md#voltage-cutoff-depends-on-the-input-direction-and-test-level) in `docs/datasheets/revc` as `tlv3202.pdf`, `ref34.pdf`, `tlv4041.pdf` and `tps3701.pdf`. The script verifies hashes. Without `--local` it labels document validation skipped.
 
 Run `python3 -B -m revc.load_path --local` after the [brake study](../docs/rev-c/SUPPORT.md) for the [two-path model](../docs/rev-c/LOAD-PATH.md). It needs the three Mayr documents plus `kpm.pdf`, `kpmops.pdf` and `ringsIR.pdf` from the [source log](../docs/rev-c/datasheet-log.md#a-holding-brake-can-be-unsuitable-for-independent-protection) under `docs/datasheets/revc`. Without `--local` the sheet check is skipped.
+
+Run `python3 -B -m revc.installed_support` after the supply and load-path studies for the [brake power comparison](../docs/rev-c/INSTALLED-SUPPORT.md).

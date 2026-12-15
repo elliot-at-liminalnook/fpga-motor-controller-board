@@ -178,6 +178,8 @@ The [voltage cutoff comparison](docs/rev-c/VOLTAGE-VETO.md) checks 5,400 setting
 
 One [two-path example](docs/rev-c/LOAD-PATH.md) covers the parked heavy load but allows 71.6° of travel in a separate moving interruption. Eight heavy and eight arm pairs would add 11.12 kg and 132 W over motor-only brakes before the second transmissions. Identify which joints truly need a separate path.
 
+The [installed support calculation](docs/rev-c/INSTALLED-SUPPORT.md) adds 151 W in ordinary motion for the 16 second supports. It reproduces the 24 prior supply cases. Mechanical load growth and release driver limits remain open.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Second support paths · engineering comparison.** Account for all brake coils, voltage at the drivers and current during load transfer. Keep the [one- and two-path examples](docs/rev-c/INSTALLED-SUPPORT.md) separate. The number of indispensable joints remains a robot input.
+
 **C loaded-joint comparison.** For [two holding paths](docs/rev-c/LOAD-PATH.md), test each break, the actual share of load at rest and energy released by the failed path. Separate moving stops, remaining static capacity, post-fault displacement and the cost per indispensable joint.
 
 **C voltage decision.** Check [both nuisance trips and late shutdown](docs/rev-c/VOLTAGE-VETO.md) using the correct input direction, overdrive, supply and loading. Preserve the independent inhibit, startup qualification, measured noise and complete turn-off tests.

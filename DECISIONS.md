@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C89 · engineering, December 15 UTC.** Carry brake power into the [supply selection](docs/rev-c/INSTALLED-SUPPORT.md). A second path at 16 joints leaves 3.25 A unallocated for the nine-cell, 12 to 1 example at two urgent requests. Grouping releases saves current and still needs adequate voltage.
+
 **D-C88 · engineering, December 15 UTC.** Compare separate support paths on loaded joints before accepting a motor-only brake. [Two loaded brakes](docs/rev-c/LOAD-PATH.md) can survive loss of either in a static model. Their capacity depends on preload, stiffness and release of elastic energy. Exclude devices that the manufacturer restricts from the intended service. Nothing here qualifies a physical support.
 
 **D-C87 · engineering, December 15 UTC.** Carry an independent comparator and reference into the [shutdown study](docs/rev-c/VOLTAGE-VETO.md). The 24-drive challenge leaves about 0.44 V on both sides of its operating window. The separate circuit could spend $2.65 to $5.29 more per drive before losing the estimated capacitor advantage. Do not book those savings until ramp response and disturbance levels are known.

@@ -365,10 +365,12 @@
         "V3"
       ],
       "identities": {
+        "docs/rev-c/INSTALLED-SUPPORT.md": "ed5d3c277169dbf8bd0a7fee82be3ff53f868b2687defb38a5c2aeea990a1949",
         "docs/rev-c/RAIL-CHOICE.md": "2341ac75f6aa6f8b23fe578dcf83cb644347c3e70e9076855266642d45af527f",
         "docs/rev-c/RAIL-POWER.md": "cf38b41f97695d67adbc34132afd3ca5ff0978047022e3766d4e23e6e9fad2c9",
         "docs/rev-c/SOURCE-WINDOW.md": "8713c4561f5d406824a0e0a9452d701fe19b3ccfa33290d901b968f5cca214fc",
         "revc/evidence/cell-curves.json": "76c4fa50fd1fadb57ca8db3b3688ed85bb762fa32780c701557c7756fe8ec723",
+        "revc/evidence/installed-support.json": "308187d325729ea24f1caa16675fbd98723f48d57d6a630e93e0ecbcf1d69a8a",
         "revc/evidence/rail-choice.json": "7b0422f06904d283ef128d4fba6be68e0c0d42a8c2c7722ddaa8afda2b7be4ec",
         "revc/evidence/rail-power.json": "861d09556189d5f47237be43626e4753018d782573d3b5fcde1d6e54fa52e4d5",
         "revc/evidence/source-window.json": "e89ca38de96d9b0d4e6951e77bdd183128cdaa4f45badaeefa512bd9787c829e"
@@ -376,18 +378,20 @@
       "key": "ELE2",
       "kind": "G",
       "missing": "Bound source voltage under load, wiring drop and disconnect overshoot for each motor and brake combination.",
-      "observation": "The 24-motor nine-cell case reserved 133.25 A of 142.5 A for two urgent movements with 12-to-1 gears. The 8-to-1 version needed 152.75 A.",
+      "observation": "The 24-motor nine-cell case reserved 133.25 A of 142.5 A for two urgent movements with 12-to-1 gears. Adding second support paths raised that to 139.25 A.",
       "question": "Choose a source window",
       "records": [
         "rail-choice",
         "rail-power",
         "cell-curves",
-        "source-window"
+        "source-window",
+        "installed-support"
       ],
       "reports": [
         "RAIL-CHOICE",
         "RAIL-POWER",
-        "SOURCE-WINDOW"
+        "SOURCE-WINDOW",
+        "INSTALLED-SUPPORT"
       ],
       "state": "Partial"
     },
@@ -873,5 +877,5 @@
       "state": "Counterexample"
     }
   },
-  "script": "cc1cb64d515cb519c048fcdd6761cc04db52cead25b58ad0ec22731c9954b269"
+  "script": "cfcfd22709f4ba6550b21d7620a04023f23ef09c43fba4ac415a31dc35370047"
 }
