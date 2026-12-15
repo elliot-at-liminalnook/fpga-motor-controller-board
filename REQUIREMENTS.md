@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**FAB1 and CTL1 comparison.** Reconcile [moving mass](docs/rev-c/LIMB-BUDGET.md) against the installed system. Include cable location, rotor inertia, motion of the other joints and the actual lever arms in an application-specific comparison.
+
 **SAF3 evidence.** Include [flexible backup transmission motion](docs/rev-c/CATCH-PATH.md), rotor inertia, speed, lost motion and attachment forces when comparing power-loss support. Keep the parked and moving cases distinct.
 
 **SAF2 and ELE1 evidence.** Evaluate [both absolute current thresholds](docs/rev-c/TRIP-PAIR.md) over reference, divider, delay and winding tolerances. Keep the 60 A hardware test separate from a lower-current movement.

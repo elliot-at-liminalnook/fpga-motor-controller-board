@@ -212,6 +212,8 @@ Measure the minimum loaded winding inductance and compare both directions of the
 
 Carry the [backup transmission calculation](../docs/rev-c/CATCH-PATH.md) into the next mechanical model. Check overspeed, preload, maximum force and the inertia of both brake rotors. Repeat powered motion with installed inertia.
 
+Carry [the limb mass allocation](../docs/rev-c/LIMB-BUDGET.md) into a moving two-joint comparison. The illustrative 40 cm arm cannot be inferred from the earlier 17.28 N·m single-joint example.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

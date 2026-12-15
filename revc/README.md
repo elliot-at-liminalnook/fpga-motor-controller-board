@@ -353,3 +353,5 @@ Run `python3 -B -m revc.feed_stop` to compare [interruption and local storage](.
 Run `python3 -B -m revc.trip_pair --local` for [two-sided current and voltage protection](../docs/rev-c/TRIP-PAIR.md). Recheck with `python3 -B -m unittest revc.test.test_trip_pair`.
 
 Run `python3 -B -m revc.catch_path --local` after the position trials for the [flexible backup comparison](../docs/rev-c/CATCH-PATH.md). Run `python3 -B -m unittest revc.test.test_catch_path` for the rigid limit, motion and speed checks.
+
+Run `python3 -B -m revc.limb_budget` for [installed mass, torque and initial acceleration](../docs/rev-c/LIMB-BUDGET.md), then `python3 -B -m unittest revc.test.test_limb_budget` for point-sum checks.

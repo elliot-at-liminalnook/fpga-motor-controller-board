@@ -1,0 +1,49 @@
+{
+  "excludes": [
+    "actual frame and transmission",
+    "acceleration at speed",
+    "misalignment",
+    "emergency catch",
+    "mechanical qualification"
+  ],
+  "gravity": 9.80665,
+  "held_torques": [
+    22.088557,
+    4.3125278
+  ],
+  "inputs": {
+    "catch_path.py": "9f913f78d3bb43126a3b2fa356ee772515c34f5ceba951e80164668abc943152",
+    "economics.py": "88c91e93333ef21899c2226e5173cf1ab1cec41258198765a90bc7edaf4f32cf",
+    "evidence/path-alternate.csv": "465122a802c60e8b2e576045dd62d158c53c62009dbca688c9c32030f7bfb3cc",
+    "evidence/robot-bill.json": "b24b7332dcec8e5882f09defbef57d5ca190848a47ed8a81929bd5a4976bc918",
+    "installed_power.py": "7d11d5bd3cdc20acb0fb32134bb36171143d76e9543b698a2f04dc13efa6b8ef",
+    "limb_budget.py": "ff51890a5d15493f884f29181972c76e2de9c602a24e15fb1b5d40a9c6eb245a",
+    "plant/articulation.hpp": "54aec34a93b6def04990b241938a5aa10f8d259989c8bc8cccc771bf7a005211",
+    "reference/brakes.csv": "13b1a3e8172e41fc9c16d1472cd1c33d241cd8442fb781e7241d3239e3c7ccef",
+    "reference/install-budgets.csv": "2cad89f7c2f37f377173bdc278df0bb654ca01b38d61bcc4c75cef01af49c5ee",
+    "robot_bill.py": "da62b7a01c688f1848a95bf8bdeb07ecd2716424c04c9a3a08fd7243ce281e55",
+    "workshop.py": "22cfe7bcc5bd2266d48a0d9b684252e67c6dd4506cca3a85f60687dcb47582ef"
+  },
+  "tables": {
+    "groups": {
+      "rows": 12,
+      "sha256": "dc680d99c9904ebee3053346ef77facd4428a6d677dae279ae2d460974dfd1ef"
+    },
+    "mass": {
+      "rows": 4,
+      "sha256": "37d29a73ac4e953f21175600032be912d7d15399c58fc67ffdd8b39536364ce6"
+    },
+    "moments": {
+      "rows": 135,
+      "sha256": "0f25d876f8aa0a9b9be3b91d336a72110ed32c21165f089cdd56f83acc9d98be"
+    },
+    "motion": {
+      "rows": 675,
+      "sha256": "127be1a208715909e97464c69ad71927432ac7672e7ae5dd25d1c0ff69cbedfa"
+    },
+    "slack": {
+      "rows": 135,
+      "sha256": "5944bf1adb561ce9a2a710298095568f2a4a46c8c81b3ee19822b9c3a1eaa133"
+    }
+  }
+}

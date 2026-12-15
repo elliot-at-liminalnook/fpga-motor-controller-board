@@ -214,6 +214,8 @@ The [bipolar trip study](docs/rev-c/TRIP-PAIR.md) leaves 0.65 mV on the nine-cel
 
 A [flexible transmission](docs/rev-c/CATCH-PATH.md) moves the slower stroke outside 15° in all 28 flexible 11 ms cases. The earlier fixed allowance needs independent evidence. A size 80 at 20 to 1 leaves a conditional 14.09° at 3 ms.
 
+The [limb estimate](docs/rev-c/LIMB-BUDGET.md) exceeds the old 0.18 kg·m² shoulder inertia before electronics in one four-finger placement. Keep the older load fixture and test actual simultaneous motion separately.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
