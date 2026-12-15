@@ -168,6 +168,8 @@ The [interactive study](docs/rev-c/review.html) covers 29 motion and 13 supply r
 
 The [coverage matrix](docs/rev-c/COVERAGE.md) maps all 21 requirements, 11 historical risks and ten open gates. [The test boundary](docs/rev-c/BOUNDARIES.md) documents which controller and motor participated in each experiment.
 
+The [source voltage comparison](docs/rev-c/SOURCE-WINDOW.md) includes 186 readings and 576 loaded scenarios. For nine cells with 12 to 1, both example curves gave about 602 Wh to the voltage threshold at a constant 133.25 A reservation. A separate step estimate disagreed on one eight-cell grant. No battery rating or operating time follows.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.

@@ -1,0 +1,16 @@
+{
+  "inputs": {
+    "cell_curves.py": "7b068f7cec7e5e96151237009058cd4e300bf2004b27793b10d9f85a71990401",
+    "evidence/cell-curves.csv": "e889c79094596d83a3dfb274bde6ed4e6d213be2eff32e79be41f3d5194780a1",
+    "evidence/cell-curves.json": "76c4fa50fd1fadb57ca8db3b3688ed85bb762fa32780c701557c7756fe8ec723",
+    "evidence/rail-choice-supply.csv": "ae78ce260754ef1b18a0e800c0fa2411ea4f997a3e7e999908aa7718dcf82925",
+    "evidence/rail-choice.json": "7b0422f06904d283ef128d4fba6be68e0c0d42a8c2c7722ddaa8afda2b7be4ec",
+    "source_window.py": "16e0f5e90ef18629e34ed9f90ecfdcfca56e759955e6e46ec1071dea8a27f132"
+  },
+  "tables": {
+    "omission": "a19f61ed9fcc2a084ec427e74405bc28525f9a744de9b6465d762bef92f978b3",
+    "spread": "fb3f9173ad7b31b953b1758b5d29a1d43ebce8b9324407db251be886c2bf9b36",
+    "step": "722da4289e7512b2c53011857236403775bc9ff46e9c34f9e0783aa64a7a9bda",
+    "work": "9b6bf3e87c313adc41a77ca52cf1703183ec51ebc28fc8e05c7804952fb80595"
+  }
+}

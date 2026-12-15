@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**C source comparison.** Evaluate [loaded voltage before admitting simultaneous moves](docs/rev-c/SOURCE-WINDOW.md) over a range of discharge conditions. Keep missing curve coverage, uncertain pulse response and brake voltage explicit. Separate demand reservations from expected duty and runtime.
+
 **C assessment.** Keep every [requirement and historical risk](docs/rev-c/COVERAGE.md) mapped to evidence and an open gate. Use [explicit fixture boundaries](docs/rev-c/BOUNDARIES.md) and physical outcomes when checking the six seeded defects.
 
 **C review evidence.** Bind the [interactive study](docs/rev-c/REVIEW.md) to original recording hashes and score tables. Show permission, command, winding current and mechanical response separately. Preserve failures and identify any skipped reproduction.

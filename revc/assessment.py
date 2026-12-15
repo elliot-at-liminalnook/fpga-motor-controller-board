@@ -56,7 +56,7 @@ ITEMS = (
     Assessment('ELE2', 'Partial', 'Choose a source window',
         'The 24-motor nine-cell case reserved 133.25 A of 142.5 A for two urgent movements with 12-to-1 gears. The 8-to-1 version needed 152.75 A.',
         'Bound source voltage under load, wiring drop and disconnect overshoot for each motor and brake combination.',
-        'RAIL-CHOICE RAIL-POWER', 'rail-choice rail-power'),
+        'RAIL-CHOICE RAIL-POWER SOURCE-WINDOW', 'rail-choice rail-power cell-curves source-window'),
     Assessment('ELE3', 'Counterexample', 'Handle returned energy',
         'The 33.6 V disconnect reached 52.30 V without a veto. With a 2 Ω sink it stayed below 36 V while the drives remained enabled.',
         'Demonstrate fuse coordination, precharge, a separate source indication and bounded energy when a sink or upstream path fails.',

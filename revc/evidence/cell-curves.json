@@ -1,0 +1,152 @@
+{
+  "digest": "e889c79094596d83a3dfb274bde6ed4e6d213be2eff32e79be41f3d5194780a1",
+  "plot": "page 1, Discharge Rate Characteristics",
+  "reference_read_V": 0.02,
+  "samples": 186,
+  "script": "7b068f7cec7e5e96151237009058cd4e300bf2004b27793b10d9f85a71990401",
+  "sources": {
+    "P45B": {
+      "amps": [
+        4.5,
+        10,
+        20,
+        30,
+        45
+      ],
+      "capacity_Ah": 4.5,
+      "color_limit": 70.0,
+      "dc_mohm_half": 15.0,
+      "discharge_A_at_cutoff": 45.0,
+      "index": 3,
+      "last_Ah": [
+        4.25,
+        4.25,
+        4.25,
+        4.25,
+        4.25
+      ],
+      "max_g": 70,
+      "palette": [
+        [
+          176,
+          40,
+          41
+        ],
+        [
+          83,
+          33,
+          77
+        ],
+        [
+          69,
+          165,
+          201
+        ],
+        [
+          196,
+          46,
+          191
+        ],
+        [
+          91,
+          64,
+          38
+        ]
+      ],
+      "pdf": "moli45",
+      "px_per_Ah": 90.45,
+      "px_per_V": 136.4,
+      "roi": [
+        75,
+        310,
+        431,
+        209
+      ],
+      "sha256": "54832eb1684991f097578f02dd9ecfc3ba49cbc8bea40beacd7103092b717e69",
+      "size": [
+        556,
+        362
+      ],
+      "top_V": 4.5,
+      "url": "https://www.molicel.com/wp-content/uploads/INR21700P45B_1.4_Product-Data-Sheet-of-INR-21700-P45B-80109.pdf",
+      "version": "1.4",
+      "x_zero": 57.85,
+      "y_ref": 41.93
+    },
+    "P50B": {
+      "amps": [
+        5,
+        10,
+        20,
+        30,
+        50,
+        60
+      ],
+      "capacity_Ah": 5.0,
+      "color_limit": 62.0,
+      "dc_mohm_half": 12.8,
+      "discharge_A_at_cutoff": 60.0,
+      "index": 1,
+      "last_Ah": [
+        4.4,
+        4.4,
+        4.4,
+        4.4,
+        2.5,
+        2.0
+      ],
+      "max_g": 71,
+      "palette": [
+        [
+          20,
+          20,
+          215
+        ],
+        [
+          20,
+          127,
+          122
+        ],
+        [
+          156,
+          153,
+          40
+        ],
+        [
+          133,
+          133,
+          133
+        ],
+        [
+          18,
+          105,
+          157
+        ],
+        [
+          240,
+          141,
+          26
+        ]
+      ],
+      "pdf": "moli50",
+      "px_per_Ah": 99.9,
+      "px_per_V": 153.52,
+      "roi": [
+        27,
+        282,
+        523,
+        180
+      ],
+      "sha256": "867a4873b71a7c5b758be83f8371daf5ca5cb624675ac85b405dc227504df20c",
+      "size": [
+        665,
+        372
+      ],
+      "top_V": 4.2,
+      "url": "https://www.molicel.com/wp-content/uploads/Product-Data-Sheet-of-INR-21700-P50B-80122.pdf",
+      "version": "1.1",
+      "x_zero": 75.0,
+      "y_ref": 23.52
+    }
+  }
+}

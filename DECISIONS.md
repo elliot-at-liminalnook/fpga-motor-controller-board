@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-C84 · engineering, December 15 UTC.** Keep nine cells with 12 to 1 and ten with 8 to 1 in the [loaded source comparison](docs/rev-c/SOURCE-WINDOW.md). In both cases the two urgent requests fit through about 4 Ah per cell in the five-parallel example. The original eight-cell, 8 to 1 reference loses its allowance near 1.4 Ah. This is a sensitivity estimate. Cell choice and verified source guarantees remain open.
+
 **D-C83 · engineering, December 15 UTC.** Preserve the [distinction between test detection and drive shutdown](docs/rev-c/BOUNDARIES.md). A passing regression can reproduce a missed fault. Check simulated motion, sensor signs, shutdown times, narrow arithmetic and mutation outcomes independently of the text labels.
 
 **D-C82 · engineering, December 15 UTC.** Keep [the interactive review](docs/rev-c/review.html) local. Its time controls select real recorded samples. Show the free joint separately from the externally driven supply test so an electrical stop cannot be mistaken for physical support.
