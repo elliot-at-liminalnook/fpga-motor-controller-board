@@ -259,3 +259,5 @@ Use `python3 -B -m revc.formal_run relock` and `python3 -B -m revc.mutations` fo
 Run `python3 -B -m revc.flight` for the [two-bank recorder](../docs/rev-c/RECORDER.md). Two earlier instrumentation failures and an acknowledgment defect are required negative controls. The corrected Thumb build must agree with independent history and all four memory tracing modes.
 
 Run `python3 -B -m revc.forensics` to exercise the [100 ms recorder in a moving drive](../docs/rev-c/REPLAY.md). This is a serial 86-drive check including six deliberately damaged variants. The recovered pulse inputs are replayed in a second process.
+
+Run `python3 -B -m revc.commission` for [boot and calibration recovery](../docs/rev-c/COMMISSION.md) through the command queue. It models receipt persistence, equipment tags and proof inputs. No real memory is written.

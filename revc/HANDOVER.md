@@ -128,6 +128,8 @@ Use the [recorder test](../docs/rev-c/RECORDER.md) before changing trace instrum
 
 The [100 ms drive trial](../docs/rev-c/REPLAY.md) closes the digital pulse replay cases under simulated isolation. Keep 105 packet slots for an export and protect session uniqueness. Test shared memory and the actual monitor capture path before claiming V8.
 
+Use [boot checks](../docs/rev-c/COMMISSION.md) for calibration recovery. The independent supervisor needs durable, separate state. Four common rollbacks remain undetectable. Keep electrical identification and physical proof separate from stored identity.
+
 ## Continue from the current experiment
 
 The [pin map](../docs/rev-c/BOUNDARY.md), [digital control](../docs/rev-c/INTEGRATION.md), [wired stop](../docs/rev-c/PERMISSION.md), [current receiver](../docs/rev-c/RECEIVERS.md) and [motor equations](../docs/rev-c/PLANT.md) define the common baseline. The free drive test has no loaded-joint support. The [test program](trials.py) uses the H profile and an ideal source. Treat every inferred electrical or mechanical value as an estimate.

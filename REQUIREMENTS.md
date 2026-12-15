@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**EXT1, CTL3 and SAF1 proposal.** Bind the [calibration](docs/rev-c/COMMISSION.md) to the recognized equipment and approved generation. Require fresh restart authority after reset. A credible loss of all trusted records requires independent recovery. A valid older copy alone cannot grant torque.
+
 **REC1–2 replay scope.** The [100 ms trace](docs/rev-c/REPLAY.md) needs an additional incident record to reproduce a pulse veto. Check missing, partial and damaged transfers. Compare the complete simulated gate sequence against an absent writer. Keep the monitor independent of export progress.
 
 **REC1–2 evidence proposal.** Keep [two local banks and a live queue](docs/rev-c/RECORDER.md). Count drops and mark incomplete captures. Advance the event number for every newly active cause. Require it along with the session and snapshot number before an idle clear. Volatile history has no power-loss guarantee.

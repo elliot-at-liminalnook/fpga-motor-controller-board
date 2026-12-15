@@ -1,0 +1,52 @@
+{
+  "options": [
+    "g++",
+    "-O2",
+    "-std=c++17",
+    "-Wall",
+    "-Wextra",
+    "-Werror"
+  ],
+  "parameters": "d41e53512320055d593c6160528e056d49121865a0881bd72ee65a154fc0216c",
+  "recipes": {
+    "commission.py": "d2c2e3bd03df99cf695f77052ddcc561d43fdec171ec12f8a0ad64542ce58954",
+    "messages.py": "96b0b49dd29c276f53e7864dbd5cbb040dbc587cd973513b0005750770c38747",
+    "stage.py": "c33a79664e100bf1a9e82dc70ba074e38a84f720ce103fa9b5cc2a7a8196a20a"
+  },
+  "runs": [
+    {
+      "inputs": "c1c75469ceb007d279dd9047ca71ef86f223834e4ae2522e185104f8bf065d90",
+      "path": "P",
+      "result": "5f215441be193c8a58b77cf886d4835fe3b7bacefb7cd71f023507fb30f54187"
+    },
+    {
+      "inputs": "3a553aa181452fe92cb81153d759af1d4f61afb68fb29cfbea7cc3f16fc45c12",
+      "path": "arm",
+      "result": "5f215441be193c8a58b77cf886d4835fe3b7bacefb7cd71f023507fb30f54187"
+    },
+    {
+      "inputs": "6bdc832f30bd2206f48cbc93b2ad470631fd0bb9bd3a52e35cdb63f4c790f89f",
+      "path": "H6",
+      "result": "5f215441be193c8a58b77cf886d4835fe3b7bacefb7cd71f023507fb30f54187"
+    },
+    {
+      "inputs": "2770361382d6cd37a52a4433f687fdeb7e4eeeb485a41fa3702811cf3f33284f",
+      "path": "H7",
+      "result": "5f215441be193c8a58b77cf886d4835fe3b7bacefb7cd71f023507fb30f54187"
+    }
+  ],
+  "sources": {
+    "revc/network/commission.hpp": "225c4d1a00983e4ef8f5a1f56b1585e5cf149667a4e544310953960dbade602d",
+    "revc/network/message.hpp": "9540eb48e4737a75eb44a0f550aa657d362d4c384a117113da3540dc4d2fa849",
+    "revc/network/route.hpp": "86022b2b281cc6f19f65e30b1c2f17f31c29b4b403d16ec077fb79c2183b8db7",
+    "revc/test/commission.cpp": "7c5df365b69b739440903c75d58d60cafddd8d903235e657e1867fab854f4125"
+  },
+  "summary": {
+    "block": 16724,
+    "escape": 4,
+    "run": 10268,
+    "stop": 20
+  },
+  "table": "98612affb8056874b165421841e05c1b88a29388849a5fd201059df25adef6c2",
+  "version": "g++ (GCC) 16.2.1 20260810"
+}

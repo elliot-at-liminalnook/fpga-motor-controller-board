@@ -130,6 +130,8 @@ The [clock qualifier](docs/rev-c/RELOCK.md) now waits for all 16 full intervals.
 
 [Recorder on the moving drive](docs/rev-c/REPLAY.md) matched gate activity and shutdown timing across 80 simulations and 100 ms snapshots. All 30 detected incidents replayed in isolation and six interference mutations changed the trace. The independent checker still needs physical integration.
 
+[Boot and calibration](docs/rev-c/COMMISSION.md) exercised 27,016 cases at the command boundary. Independent receipts caught host rollback. Four common rollbacks across all witnesses still authorized an old reference. No physical proof or memory has been validated.
+
 ## December 14 findings and earlier build notes
 
 Use the source hashes in each study. Earlier boards, counts and rehearsal exports below are historical.
