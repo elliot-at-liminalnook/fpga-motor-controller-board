@@ -593,3 +593,15 @@ python3 -B -m unittest revc.force.tests.test_appointment
 ```
 
 For individual replays pass `--only touch_boundary`, `--only touch_trigger` or `--only touch_spread` to the first command. All four tables have 50 µs frames. `arm_off` is the first command denial by the monitor. `trip` is the pressure tool's denial. Each trace records their separate timing. A missing `raise_ms` indicates that the tool omitted the pressure step and released.
+
+## Compare a position stop with a rate-sensitive stop
+
+The first command below consumes the hash-checked trajectories saved by `python3 -B -m revc.force.mount_flight`. The second includes the reaction at the arm. See [the signal challenges and rebound](../../docs/rev-c/force/INTERRUPTER.md).
+
+```sh
+python3 -B -m revc.force.beam_replay
+python3 -B -m revc.force.optical_arm
+python3 -B -m unittest revc.force.tests.test_interrupter
+```
+
+`ahead` marks a physically credible hold at injection. `veto` means that the optical limit alone requested the first stop. `veto_ms` reports the time of any first denial relative to injection. Negative values indicate a stop before that fault. `after_gf` includes all remaining motion from denial to the end. `max_back_um` and `over_um` distinguish compression past the soft surface travel and past the carriage travel. The proof of protection is still open.
