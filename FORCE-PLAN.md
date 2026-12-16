@@ -39,4 +39,10 @@ Move effort between experiments when results warrant it. Preserve the review win
 
 - The [moving support](docs/rev-c/force/MOTION.md) and [balanced return](docs/rev-c/force/RETURN.md) trials both expose acceleration errors. Check the mass that moves behind each sensor. Include return mass, spring forces and thermal drift in the installed comparison.
 - The [warm scale](docs/rev-c/force/WEIGHTS.md), [bending beam](docs/rev-c/force/BENDING.md) and [opposing pair](docs/rev-c/force/DIVIDER.md) tests separate direction, temperature, memory of previous loads and thermal expansion. Preserve unavailable readings, incorrect sign, zeroing under load and angular misalignment.
-- [Pulling while stepping](docs/rev-c/force/TRAVERSE.md) distinguishes a real force change from holding the right absolute level. Next, close the lateral mechanical path around a movable object. Bound the effect of the local surface direction. Reserve the experiments on the original drive logic, arm, independent command monitor and installed cost.
+- [Pulling while stepping](docs/rev-c/force/TRAVERSE.md) distinguishes a real force change from holding the right absolute level.
+
+## Evidence through a two-finger lift
+
+- [First contact](docs/rev-c/force/MEETING.md) with a free part needs separate recognition at both pads. Keep false detections from moving the sensor itself. Preserve the slow comparison and successful approach cases.
+- The [full lift](docs/rev-c/force/HOIST.md) exposed an unwanted motion command, slip at takeoff and unequal corrections during light touch. Require the same physical pair to pass before, during and after lifting, including release and travel. Separate failed readiness from force-control error.
+- [Gravity](docs/rev-c/force/PROJECTION.md) can make identical normal targets physically impossible. Next, challenge the full controller with inclined surfaces. Reserve the original drive logic, arm, independent command monitor, installed cost and final review.

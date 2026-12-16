@@ -1,6 +1,6 @@
 # The same hand can lift and make a one gram-force change
 
-**All 30 simulated lifts reached the height target and held the loaded adjustment on both fingers. Eighteen passed every test before, during and after the lift.** That required two changes. The motor controller needed to separate squeeze from centring, and the lifting motion needed to take up the weight gently.
+**All 30 new simulated pairs completed both delicate changes and a one gram-force adjustment while carrying a load after we limited the centring correction at light touch.** The first version passed 18 of 30 on the development set. The improvement also needed a change to compression planning and a gentle start to the lift.
 
 ## Test the complete grip
 
@@ -36,6 +36,16 @@ The [comparison](../../../revc/force/evidence/hoist.csv) keeps contact settings 
 The two-stage trials passed **30 of 30** for mean squeeze. Scoring both sides independently left 20 successes before the lift, 30 while carrying the object, and 19 afterward. Twelve different pairs missed at least one quarter-gram-force change. All carried 230 or 360 g objects. The separate pressures stayed close to their absolute targets, but the observed change on each side also has to be within 0.0625 gf of the requested 0.25 gf. Small motions of a heavier object matter at this scale.
 
 The loaded 95th percentile absolute error across all 45 ms scoring windows and both sides was 0.131 gf. The 95th percentile error of the change attributable to the command was 0.0631 gf. Median time for average pressure difference from the sham to stay within 25% of the 1 gf increment was 10.4 ms. The approach was far slower. There is no 10 ms claim for finding or gripping an object.
+
+## Use less force to centre a delicate contact
+
+The [revised controller](../../../revc/force/sharing.py) allows each side to move up to 2% away from the requested squeeze below 0.018 N. Previously that limit was 12%. At a one gram-force touch the smaller correction leaves more room for making the commanded quarter-gram change. The allowance returns smoothly to 12% by 0.12 N. The original 0.18 N cap and pressure ceiling still apply.
+
+- **Development set** — The revised law raised full-cycle passes from 18 to 30 of 30 on the same objects.
+- **New 30 pairs** — The wider law passed 19. The revised one [passed all 30](../../../revc/force/evidence/share.csv). The 95th percentile worst individual absolute error was 0.056 gf before, 0.156 gf under load and 0.0555 gf afterward. Median time to settle the paired average response to the one gram-force change was 9.93 ms. This measures a difference from a repeat with the same disturbances.
+- **A 0.20 N side push** — Both settings kept all ten objects aloft. Letting the centring limit grow with the load cut maximum motion from 0.797 to 0.583 mm compared with 2% throughout. The [mean force imbalance left after opposing the push](../../../revc/force/evidence/push.csv) reached 3.77 millinewtons with the rising limit and 0.93 millinewtons with the fixed limit. The object can still move while its net force is small.
+
+This result concerns the closing direction on vertical surfaces. [Tilt](PROJECTION.md) changes the physical task. Every simulator still uses synthetic stiffnesses, thermal variation, noise and a model of how the object slips. No finished fingertip has established this performance.
 
 ## Check the mechanical exchange
 

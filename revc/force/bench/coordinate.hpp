@@ -14,6 +14,8 @@ class Opposed {
     int frames=0;
 public:
     explicit Opposed(const Routine& c) : c(c),contact(c),alpha(1.-std::exp(-tau*dt*c.center_hz)) {
+        require(c.low_share>=0. && c.low_share<=c.balance_fraction && c.low_until>=0.
+                && c.high_from>c.low_until,"pressure allocation");
         require(whole(c.common_stroke,0,1) && whole(c.common,0,1) && c.center>=0. && c.viscosity>=0. && c.center_hz>0.
              && c.balance_fraction>=0. && c.balance_fraction<1. && c.balance_limit>=0.,
              "opposed force policy");
@@ -40,7 +42,14 @@ public:
         // follow motion. Local high-frequency dynamics remain separate.
         if(c.common) l.drift=r.drift=.5*(l.drift+r.drift);
         contact.set(a,b,l.est,r.est);
-        double room=min({c.balance_fraction*goal,c.balance_limit,c.limit-goal});
+        double fraction=c.balance_fraction;
+        if(c.low_share && goal<c.high_from) {
+            // Limit the disturbance from centring relative to the
+            // external task, leaving headroom for firmer manipulation.
+            double t=clamp((goal-c.low_until)/(c.high_from-c.low_until),0.,1.);
+            fraction=c.low_share+t*t*(3.-2.*t)*(fraction-c.low_share);
+        }
+        double room=min({fraction*goal,c.balance_limit,c.limit-goal});
         if(c.landing) room=contact.denied ? 0. : room*contact.shared;
         bias=clamp(c.center*filtered+c.viscosity*speed,-room,room);
         a.target-=bias;

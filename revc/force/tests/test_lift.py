@@ -150,3 +150,22 @@ class Lift(unittest.TestCase):
                 self.assertGreater(launch,.030)
                 self.assertGreater(max(abs(z.slip_a)),.008)
                 self.assertLess(z.height[-1],.010)
+
+    def test_proportional_limit_covers_the_entire_cycle(self):
+        from ..sharing import tune,CAP
+        s=tune(9,seed=3712246)
+        g=s.run()
+        a,b,z=g
+        goal=s.commands[0][:,0]
+        low=goal<=.018
+        self.assertLessEqual(max(abs(z.split_N[low])-goal[low]*CAP["low_share"]),1.e-12)
+        self.assertLessEqual(max(abs(z.split_N)-goal*.12),1.e-12)
+        self.assertLessEqual(max(abs(z.split_N)),.18)
+        self.assertFalse(z.denied[-1])
+        for m in s.moves[::2]:
+            check=causal(s,g,m,{})
+            self.assertTrue(check["bilateral"])
+            self.assertLess(check["worst_step_gf"],.0625)
+        denied=tune(9)
+        denied.rule["low_share"]=.13
+        with self.assertRaises(Mismatch): denied.run(5)

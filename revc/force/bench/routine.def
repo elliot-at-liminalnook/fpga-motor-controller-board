@@ -84,3 +84,6 @@ FIELD(wait_seek, 0.)       // search scale also while waiting for the opposite p
 FIELD(origin, 0.)          // take encoder baseline at the paired contact
 FIELD(entry_ff, 1.)        // m/s bound on predicted compression during initial approach
 FIELD(common_stroke, 0.)    // predict compression from shared squeeze only
+FIELD(low_share, 0.)        // optional lower fraction for light touch
+FIELD(low_until, .018)      // N stay at that fraction below this per finger
+FIELD(high_from, .12)       // N reach the configured fraction here
