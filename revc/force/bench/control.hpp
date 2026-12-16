@@ -10,16 +10,42 @@ namespace original {
 #include "../../m4/step.c"
 }
 namespace carried {
+#ifdef FORCE_M4
+#include "m4/execute.hpp"
+#else
 #include "carried.inc"
+#endif
 }
+#ifdef FORCE_CLOCKED
+#include "../logic/unit.hpp"
+#endif
 namespace touch {
 struct Drive {
     std::array<double,3> pwm{};
     double q=0., d=0.;
     unsigned stop=0;
+    double duty(unsigned cycle,unsigned phase) const {
+#ifdef FORCE_CLOCKED
+        if(distributed) return commands.at(cycle).at(phase);
+#else
+        (void)cycle;
+#endif
+        return pwm[phase];
+    }
+#ifdef FORCE_CLOCKED
+    bool distributed=false;
+    std::array<std::array<double,3>,5> commands{};
+#endif
 };
 struct CurrentControl {
     const Loop& c;
+#ifdef FORCE_CLOCKED
+    Clocked logic;
+#endif
+#ifdef FORCE_M4
+    carried::Cortex thumb{"function.text"};
+    inline static unsigned calls=0, peak_instructions=0;
+#endif
     original::Settings s{};
     original::History base{};
     double recent=0.;
@@ -27,6 +53,12 @@ struct CurrentControl {
     carried::History with_carry{};
 
     explicit CurrentControl(const Loop& tuning) : c(tuning) {
+#ifdef FORCE_CLOCKED
+        require(c.drive!=0. && whole(c.clarke_center,0,1) && whole(c.nearest,0,1),
+                "RTL needs a nonideal current loop and valid input options");
+#else
+        require(!c.clarke_center && !c.nearest,"these inputs require the clocked adapter");
+#endif
         s.span=c.span;
         s.units=c.span/(codes*c.samples);
         s.kp=c.strength*c.r/std::expm1(dt*c.r/c.l);
@@ -43,6 +75,14 @@ struct CurrentControl {
         // A noisy delayed absolute angle makes the raw speed derivative
         // unreliable. No speed feedforward or angle prediction here.
         for(int j=0;j<4096;++j) s.sine[j]=short(std::lround(std::sin(tau*j/4096.)*32767.));
+#ifdef FORCE_M4
+        require(c.drive==2. && c.droop==0. && c.voltage==0. && c.initial==0.,
+                "M4 loop needs fixed gains, no preload, pulse carry");
+        carried::Settings cfg;
+        static_assert(sizeof(cfg)==sizeof(s));
+        std::memcpy(&cfg,&s,sizeof(cfg));
+        thumb.setup(cfg);
+#endif
     }
 
     original::Measurements prepare(const CurrentSense& adc, unsigned epoch,
@@ -89,7 +129,13 @@ struct CurrentControl {
                           && sizeof(result)==sizeof(r));
             std::memcpy(&cfg,&s,sizeof(cfg));
             std::memcpy(&input,&in,sizeof(input));
+#ifdef FORCE_M4
+            unsigned used=thumb.compare(cfg,input,with_carry,r);
+            ++calls;
+            peak_instructions=std::max(peak_instructions,used);
+#else
             carried::current_step(&cfg,&input,&with_carry,&r);
+#endif
             std::memcpy(&result,&r,sizeof(result));
         } else {
             original::current_step(&s,&in,&base,&result);
@@ -108,6 +154,11 @@ struct CurrentControl {
         out.d=result.d;
         out.q=result.q;
         for(int j=0;j<3;++j) out.pwm[j]=double(result.pulse[j])/s.half;
+#ifdef FORCE_CLOCKED
+        // Keep the original input fault detector for an equal comparison.
+        // In the alternate binary only RTL outputs can drive the plant.
+        logic.run(c,s,in,out);
+#endif
         return out;
     }
 };

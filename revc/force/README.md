@@ -434,3 +434,23 @@ python3 -B -m unittest revc.force.tests.test_take_weight
 ```
 
 `take_weight.equip(4,2000.)` returns the test, estimated total stiffness in newtons per metre and the shared preliminary trajectory. Compare `OLD` with `plan(k,FILTER.meter.sigma)` through `result` on that same grip. The simulator checks that the early history is identical.
+
+## Reproduce both processor paths with moving fingers
+
+The [controller comparison](../../docs/rev-c/force/CLOCK.md) uses the pressure bench and the original [Revision C environments](../README.md). Run one command at a time. Each normally checks the saved results. Use the force unit tests to exercise the deliberately broken gate data, reversed phase inputs and the Fourier and fit checks.
+
+~~~sh
+python3 -B -m revc.force.core_oracle
+python3 -B -m revc.force.clock_pwm
+python3 -B -m revc.force.thumb_grip
+python3 -B -m revc.force.clock_lift
+python3 -B -m revc.force.clock_steps
+python3 -B -m revc.force.clock_limits
+python3 -B -m revc.force.clock_phase
+python3 -B -m revc.force.clock_calibrate
+~~~
+
+- `core_oracle` and `clock_pwm` compare clocked results with separately computed arithmetic and edge positions. Use `with revc.force.clocked.rtl():` around a supported force trial to use the FPGA current calculation. The compiled library and build description are in `out/force/logic` under `revc`.
+- `thumb_grip` needs the signed packages already cached for the Arm comparison. [The restricted runtime](../arm_tools.py) verifies and extracts the same compiler, binutils and Unicorn files. It runs the emulated isolated current function in the single or dual loop. `evidence/thumb_grip.json` records the compiled code, tools and input and output hashes. This test uses a fixed-gain controller with pulse carry.
+- `clock_lift` compares the [paired heavy lifts](../../docs/rev-c/force/TAKE_WEIGHT.md) to their clocked counterparts. `clock_steps` writes the long individual response table under `revc/out/force`. Its summaries and all paired changes are under `evidence`. `clock_limits` refines all four original disagreements. Keep both sides even when the conclusion changes.
+- `clock_phase` and `clock_calibrate` reproduce the [current measurement timing tests](../../docs/rev-c/force/TIMING.md). The full timing trial table lives under `revc/out/force`. The saved summary uses the equivalent current at an 8 to 1 ratio. Every case has a fixed shaft, so the equivalent gram-force describes a conversion of current, without a physical fingertip.

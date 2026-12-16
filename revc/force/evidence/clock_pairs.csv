@@ -1,0 +1,5 @@
+level_N,mu,n,lift_changed,adjust_changed,average_changed,both_changed,max_effect_gf,max_estimate_gf,max_individual_error_change_gf,max_pressure_peak_change_gf,max_slip_change_um,max_clearance_change_um,median_settle_delta_ms
+4.0,0.55,12,0,0,0,0,0.0219141,0.0217557,0.010507,0.015876981,0.08397,0.05,0.0
+4.0,0.5,12,0,0,0,0,0.0081296,0.0104198,0.0123821,0.029806305,0.034,0.013,-0.025
+4.5,0.5,12,0,0,0,0,0.0081762,0.0091783,0.0125316,0.032906242,1.089962e-11,0.002,0.0
+5.0,0.5,12,0,0,0,0,0.0199574,0.0110229,0.00941203,0.020598268,5.992335e-12,0.004,-0.05

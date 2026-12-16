@@ -31,12 +31,17 @@ class Grip(NamedTuple):
     block: np.recarray
 
 
-@lru_cache
 def compiled():
     single,_=library()
     # CDLL is retained by the bound single-axis function. Resolve the
     # second entry point from that same content-addressed library.
-    lib=ct.CDLL(single.library_path)
+    if hasattr(single,"grasp"):return single.grasp
+    return resolve(single.library_path)
+
+
+@lru_cache
+def resolve(binary):
+    lib=ct.CDLL(binary)
     fn=lib.grasp
     fn.restype=ct.c_int
     I=ct.c_int

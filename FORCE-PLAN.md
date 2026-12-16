@@ -60,6 +60,10 @@ The [smooth shock test](docs/rev-c/force/CUSHION.md) exposes an acceleration ove
 
 Keep the 80 Hz [sensor cancellation](docs/rev-c/force/OSCILLATION.md) and the [setdown after carrying](docs/rev-c/force/SETDOWN.md) among the failure cases. Compare sensing less mass and measuring acceleration. Separate visibility, actual tracking, planned motion and unannounced disturbances. Recheck any fast actuator against protection limits.
 
+## Test arithmetic and acquisition separately
+
+Keep the [clocked loops](docs/rev-c/force/CLOCK.md), [sample timing](docs/rev-c/force/TIMING.md) and deliberately wrong current polarity in coverage. A close processor comparison on a lift can miss failure near zero current.
+
 ## Require successful movement as well as a precise force change
 
 The [pressure and carry test](docs/rev-c/force/TAKE_WEIGHT.md) changed both pressures correctly during a failed lift. The [readout](docs/rev-c/force/HANDOFF.md) could support that same adjustment and fail to confirm weight transfer. Preserve the [false release](docs/rev-c/force/CHECK_SUPPORT.md) under a bad zero and the high-frequency failure due to inertia. Apply these distinctions to the comparison of controllers, the fault monitor, the cost estimate and the physical test priorities.

@@ -2,6 +2,8 @@
 
 **Active work is [precision force control](FORCE-PLAN.md).** The owner set a new research and simulation window from December 15 at 18:21:53 UTC through December 16 at 18:21:53 UTC. The prior study below is the baseline at `e33eba8`. No physical work is authorized.
 
+The [FPGA current calculation](docs/rev-c/force/CLOCK.md) changed none of 48 paired lift outcomes. Emulated Arm instructions and their host equivalent agreed for 1,012,000 calls. With shared current measurement error, the original FPGA transform gave the wrong current direction in 7 of 24 small commands. [Centred inputs and nearest angle](docs/rev-c/force/TIMING.md) eliminated those reversals in simulation. Real input timing, noise and actuator operation remain open.
+
 A [simulated pinch of a 360 g object](docs/rev-c/force/TAKE_WEIGHT.md) passed the one gram-force change test on both contacts in 48 of 48 cases. Only 38 met the lift and slip limits. At 4.5 N and friction 0.50, 12 of 12 met the lift test, 11 the average pressure test and just one the absolute pressure test on both sides. A [fast handoff check](docs/rev-c/force/CHECK_SUPPORT.md) mistook a heavy suspended object for a table. Keep the missing support and false zero tests.
 
 A [second winding in simulation](docs/rev-c/force/BALANCE.md) cut median error from 0.375 to 0.112 gram-force (gf) on rapid changes at 4 N. Twenty of 24 met the full comparison. A linear driver example kept 23 of 24 inside the light screen. Short startup errors, sliding friction and the 10.85 mm travel needed for a strong grip on a soft object remain open. The whole squeeze trials also expose the cost of speeding up the final return.

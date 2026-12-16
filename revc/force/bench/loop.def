@@ -11,6 +11,8 @@ FIELD(strength, 0.38)
 FIELD(samples, 6.)        // group size per electrical update
 FIELD(advance, 1.)        // number of sample periods reserved to compute
 FIELD(carrier, 3.)        // PWM periods per electrical update
+FIELD(clarke_center, 0.)   // RTL adapter only, subtract three-phase mean
+FIELD(nearest, 0.)        // RTL adapter only, pre-round the lookup angle
 FIELD(drive, 1.)          // 0 ideal q current, 1 original, 2 pulse carry
 FIELD(command, 0.)        // 0 feedforward, 1 PI, 2 force balance, 3 moving reference
 FIELD(initial, 0.)        // preload established prior to simulated step, N

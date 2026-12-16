@@ -41,6 +41,7 @@ FIELD(third_deg, 0.05)
 FIELD(adc_gain, 1.)
 FIELD(witness_gain, 1.)
 FIELD(dither, 0.5)         // ADC counts ±uniform
+FIELD(common_A, 0.)       // additive error of all five current channels, A
 FIELD(offset, 0.)         // analog bias in amperes on channel U
 FIELD(lag_us, 0.)          // optional current transducer group delay
 FIELD(range_N, 49.03325)

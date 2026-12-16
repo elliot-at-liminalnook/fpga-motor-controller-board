@@ -47,9 +47,16 @@ struct Switched {
         for(int cycle=0;cycle<int(c.carrier);++cycle) {
             double base=period*cycle+w.prop_ns*1.e-9;
             for(unsigned j=0;j<3;++j) {
-                double hi=.5*period*drive.pwm[j];
+                double hi=.5*period*drive.duty(cycle,j);
                 double down=base+hi+(j==0 ? w.skew_ns*1.e-9 : 0.);
                 double up=base+period-hi;
+#ifdef FORCE_CLOCKED
+                // External edges relative to the observed valley strobe.
+                // w.prop_ns is the additional driver latency. w.dead
+                // gives total effective blanking including digital time.
+                down+=2./36000000.;
+                up+=3./36000000.;
+#endif
                 require(down>period*cycle && down+w.dead<up && up+w.dead<period*(cycle+1),
                         "transition timing");
                 events[used++]={down,8u<<j,0};

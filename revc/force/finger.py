@@ -4,6 +4,8 @@ The world and controller are separate. The controller never receives
 true force, magnet harmonics or the actual dynamics of a test object.
 """
 import ctypes as ct
+from contextvars import ContextVar
+from contextlib import contextmanager
 from functools import lru_cache
 from pathlib import Path
 import re
@@ -50,8 +52,25 @@ def sources():
     ])}
 
 
-@lru_cache(maxsize=1)
+_engine=ContextVar("offline_force_library",default=None)
+
+
 def library():
+    active=_engine.get()
+    return active if active is not None else native_library()
+
+
+@contextmanager
+def select(binary):
+    token=_engine.set(binary)
+    try:
+        yield
+    finally:
+        _engine.reset(token)
+
+
+@lru_cache(maxsize=1)
+def native_library():
     info = dict(sources=sources(), compiler=sp.check_output(
         ["g++", "--version"], text=True).splitlines()[0], flags=OPTIONS)
     key = data_hash(canonical(info).encode())[:20]
@@ -73,6 +92,10 @@ def library():
             need(sources()==info["sources"], "sources changed while building")
             (here/"bench.so").replace(obj)
             checksum.write_text(digest(obj))
+    return interface(obj),info
+
+
+def interface(obj):
     lib = ct.CDLL(str(obj))
     fn = lib.simulate
     fn.library_path = str(obj)
@@ -80,7 +103,7 @@ def library():
     fn.argtypes = [ct.c_int, ARRAY, ct.c_int, ARRAY, ct.c_int,
                     ct.c_int, ARRAY, ct.c_int, ARRAY, ct.c_int, ARRAY,
                     ct.c_char_p, ct.c_uint]
-    return fn, info
+    return fn
 
 
 def parameters(base, actual):

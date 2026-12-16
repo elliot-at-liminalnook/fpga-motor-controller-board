@@ -1,5 +1,7 @@
 # Compare delivered pressure, load support and safe release
 
+**Compare both [executed current loops](../docs/rev-c/force/CLOCK.md) when changing sensors.** Preserve the [shared-offset reversal](../docs/rev-c/force/TIMING.md) and test unseen response times. Keep fault checks on raw data. The paired motor tests still model command service, analog inputs, force processing and contact.
+
 **Current work follows the [precision force plan](../FORCE-PLAN.md).** Use the [new checks](force/README.md) for this branch. The earlier recommendations and receipt below describe the checkpoint at `e33eba8`. The [extended clamp test](../docs/rev-c/force/CLAMP.md) separates settling from the response to small adjustments.
 
 Read the [loaded precision test](../docs/rev-c/force/TAKE_WEIGHT.md) before evaluating a pressure increase. All 48 trials could change pressure. Ten failed the lift or slip test. Run the [support challenge](../docs/rev-c/force/CHECK_SUPPORT.md) when changing release policy. Case 4 at 33.33 Hz opened on a suspended object. The sensors and moves remain simulated.

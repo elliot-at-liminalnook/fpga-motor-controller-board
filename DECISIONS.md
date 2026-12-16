@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F17 · engineering experiment, December 16 UTC.** Compare current controllers with [executed arithmetic and a moving load](docs/rev-c/force/CLOCK.md). Preserve raw phase and redundant samples for faults. Test subtraction of common offset before feedback and [learned timing](docs/rev-c/force/TIMING.md). A shared error reversed the smallest motor current in seven simulations. Processor choice still depends on measured timing, protection and total cost. No specific analog input or logic is approved.
+
 **D-F16 · engineering experiment, December 16 UTC.** Use a [gentler start to the lift](docs/rev-c/force/TAKE_WEIGHT.md) before asking for a higher grip force. Test the two choices separately. Include grip limits, vertical clearance, sag, slip and absolute pressure on each side when interpreting a precise change under load. A good estimate of contact stiffness cannot establish the available friction.
 
 **D-F15 · engineering experiment, December 16 UTC.** Use [different response times for carrying and opening](docs/rev-c/force/HANDOFF.md). Require affirmative evidence of external support before a planned release of a supported object. An abrupt zero shift fooled the weight check. A [fast test movement](docs/rev-c/force/CHECK_SUPPORT.md) confused inertia with a table. Retain both failures. A stationary powered grip cannot protect a load through power loss.

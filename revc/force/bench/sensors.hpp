@@ -91,7 +91,7 @@ struct CurrentSense {
         auto& row = codes_buffer[next++%40];
         for(int j=0;j<5;++j) {
             double scaled = phases[j%3]*(j<3 ? w.adc_gain : w.witness_gain)
-                          + (j==0 ? w.offset : 0.);
+                          + (j==0 ? w.offset : 0.) + w.common_A;
             double code = scaled*(codes/c.span)+2048.+w.dither*2.*noise.uniform();
             row[j] = static_cast<unsigned short>(std::round(clamp(code,0.,4095.)));
         }

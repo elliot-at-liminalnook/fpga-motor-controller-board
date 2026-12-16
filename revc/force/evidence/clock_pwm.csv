@@ -1,0 +1,2 @@
+top,frequencies,words,cycles,phases,changes,inhibit_offsets,corrected,minimum_high,minimum_low,blank_min,blank_max,longest_rise,common_ticks,line_error,first_low_ticks,second_low_ticks
+frame_pwm,1,901,2703,8109,32436,600,1296,45,47,2,2,581,3,0,2,3
