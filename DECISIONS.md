@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F13 · engineering experiment, December 16 UTC.** Compare a [second winding with two lever ratios](docs/rev-c/force/BALANCE.md) against the same fingertip with one motor. Separate first arrival, settling, transient pressure and release. Keep the simple actuator in contention for slower grips. Include amplifier bias, startup disturbance, linkage friction, full travel and installed power before judging the benefit of quick corrections. Preserve the independent shutdown and the sensor failure tests on both drives.
+
 **D-F12 · engineering experiment, December 16 UTC.** Require a [change of pressure after landing](docs/rev-c/force/GUIDERS.md) in future comparisons. A gentle initial touch masked a later 6.38 gf hit. Increasing the film radius and the depth of the backing kept all 24 varied contacts closed across that test. Only eleven met the tracking screen at a 7 mm bond radius. Use this combination to compare a single motor with a [second moving coil](docs/rev-c/force/VOICE.md). A broken guide can bring the hit back. Neither configuration has a physical rating.
 
 **D-F11 · engineering experiment, December 16 UTC.** For the [wide fingertip](docs/rev-c/force/ROCKING.md), retain the lower gain on sustained pressure error as a comparison. One support can strike after the finger first touches. Check at least the first 100 ms of real force and the last 45 ms of the hold. Keep separate tests for tipping, clearance, motion range and impact. The calibrated beam model omits the dynamic change of bending moment.

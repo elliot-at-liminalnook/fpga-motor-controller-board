@@ -244,3 +244,11 @@ FIELD(lace_x4, 0.)
 FIELD(lace_x5, 0.)
 FIELD(lace_x6, 0.)
 FIELD(lace_x7, 0.)
+FIELD(voice_span, 0.)    // m, displacement scale for nonlinear model
+FIELD(voice_shift, 0.)   // magnetic centre in fractions of span
+FIELD(voice_fade, 0.)    // dimensionless curvature of magnetic coupling
+FIELD(voice_cubic, 0.)   // relative increase of spring force at span
+FIELD(voice_slip, 0.)    // N, sliding resistance of guide
+FIELD(voice_stick, 0.)   // N/m, elastic slope before sliding
+FIELD(voice_inl, 0.)      // voltage amplitude of a static code error
+FIELD(voice_period, 0.)   // V per error cycle

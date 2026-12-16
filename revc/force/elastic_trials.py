@@ -37,8 +37,8 @@ def score(i,f,style,seed=SEED,side=False,**kw):
     return readback(i,f,style,seed,side,y,leg,parts)
 
 
-def readback(i,f,style,seed,side,y,leg,parts):
-    points=list(pairs(y,{},leg,parts))
+def readback(i,f,style,seed,side,y,leg,parts,points=None):
+    if points is None:points=list(pairs(y,{},leg,parts))
     r=complete(y,leg[1],leg[0])
     a,b,c=points
     step=all(x["step"] for x in points)

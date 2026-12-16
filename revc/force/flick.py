@@ -26,9 +26,10 @@ class Sequence:
     count:int=32
     amplitude:float=0.
     sharp:float=1.
+    grip:float=4.
 
     @property
-    def baseline(self):return GF if self.light else 4.
+    def baseline(self):return GF if self.light else self.grip
     @property
     def gf(self):return self.amplitude or (.25 if self.light else 1.)
 
@@ -93,7 +94,7 @@ SMALL=(PRIOR,Law("link",SPRING,2.),Law("pad",PLATE,.25),Law("sum",SUM,.46),
 
 
 def rig(i,task,law=PRIOR,seed=TRAIN,pad=RULE,loss=.14,refine=1,adapt=None):
-    meta,(moves,plan),(u,w,c,z)=article(i,4.,seed=seed)
+    meta,(moves,plan),(u,w,c,z)=article(i,task.grip,seed=seed)
     j=moves[0 if task.light else 1]["at"]
     curve,changes=task.draw()
     x=np.vstack((u[:j],np.repeat(u[j-1:j],len(curve),axis=0)))
@@ -103,7 +104,7 @@ def rig(i,task,law=PRIOR,seed=TRAIN,pad=RULE,loss=.14,refine=1,adapt=None):
     x[j:,0]+=curve
     ix=list(INPUT).index
     x[:,ix("temperature")],x[:,ix("thermometer")]=exposure(len(x),meta["device"])
-    t=Tone(load=4.)
+    t=Tone(load=task.grip)
     replace(LIGHT,refine=refine,loss=loss).apply(i,seed,t)(x,w,c,z,j)
     trial=x,w,c,z,meta
     EXTRA.apply(trial,t)

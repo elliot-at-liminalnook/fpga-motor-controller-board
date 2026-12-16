@@ -2,6 +2,8 @@
 
 **Active work is [precision force control](FORCE-PLAN.md).** The owner set a new research and simulation window from December 15 at 18:21:53 UTC through December 16 at 18:21:53 UTC. The prior study below is the baseline at `e33eba8`. No physical work is authorized.
 
+A [second winding in simulation](docs/rev-c/force/BALANCE.md) cut median error from 0.375 to 0.112 gram-force (gf) on rapid changes at 4 N. Twenty of 24 met the full comparison. A linear driver example kept 23 of 24 inside the light screen. Short startup errors, sliding friction and the 10.85 mm travel needed for a strong grip on a soft object remain open. The whole squeeze trials also expose the cost of speeding up the final return.
+
 A [change from 0.75 to 1.25 gf](docs/rev-c/force/GUIDERS.md) produced a 6.38 gf peak even after a good landing. The 7 mm film support with deeper backing kept contact on all 24 varied sequences and reached 1.71 gf at worst. Eleven passed the tracking screen. A [fixed second drive](docs/rev-c/force/VOICE.md) helped some firm grips and degraded others. These are simulated comparisons.
 
 The [wide pad](docs/rev-c/force/ROCKING.md) peaked 35 to 63 ms after touch when it hit its own backing in six overshoot cases. Lower gain cut the worst force on 48 fresh simulated devices in five conditions from 1.62 to 1.28 gram-force on a 1 gram-force request. One hold approached the error limit. The new model includes tilt about one axis and needs independent physical confirmation.

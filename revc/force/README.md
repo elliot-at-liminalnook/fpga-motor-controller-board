@@ -374,3 +374,21 @@ python3 -B -m unittest revc.force.tests.test_skirt
 ```
 
 `pretension.py` integrates the plate energies separately from the mechanical solver. The flange command cross-checks vertical movement with the Bessel solution and increases the angular model's radial resolution from 18 to 32 terms for comparison.
+
+### Compare two drives through a complete pressure cycle
+
+Run the following programs individually from the project root with one numerical thread. The [second drive study](../../docs/rev-c/force/BALANCE.md) describes the task, cost assumptions, failures and operating conditions. Every command operates on a simulated hand.
+
+```bash
+python3 -B -m revc.force.tandem
+python3 -B -m revc.force.linkage --screen
+python3 -B -m revc.force.linkage
+python3 -B -m revc.force.armature
+python3 -B -m revc.force.pressure_lap
+python3 -B -m revc.force.ease
+python3 -B -m revc.force.coil_driver
+python3 -B -m revc.force.coil_refine
+python3 -B -m unittest revc.force.tests.test_linkage revc.force.tests.test_install
+```
+
+The first two commands use the tuning cases at seed 44961401. The blind comparison uses 31201776. The separate return trial uses 87209615. To reproduce the dangerous short transient use `coil_driver.stage(2, FEATHER, PULSE)` and inspect `aux_current`, `corrected`, `request`, `peak`, `least` and `actual` from the first change at `rig[4]["start"]`. For a whole squeeze use `pressure_lap.replay(3, STRONG, "both")` and inspect the peak pressure error as well as the full travel. Retain the failures when comparing controllers.

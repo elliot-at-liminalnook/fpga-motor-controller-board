@@ -116,7 +116,7 @@ def locked(w,hz):
     independently of the time solver. No velocity iteration or sampling.
     """
     need(not (w["face_web"] or w["rim"] or w["curve"] or w["gap"] or w["dissipation"]
-              or w["face_stiff"]) and w["power"]==1.,"linear fixture")
+              or w["face_stiff"] or w["voice_slip"] or w["voice_fade"] or w["voice_cubic"]) and w["power"]==1.,"linear fixture")
     s=2j*np.pi*hz
     A=np.zeros((5,5),complex)
     A[:4,:4]=s*s*np.diag([w["load_mass"]-w["tip_mass"],w["tip_mass"],

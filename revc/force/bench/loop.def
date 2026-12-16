@@ -168,3 +168,8 @@ FIELD(fine_plan, 0.)     // residual fraction of planned macro compression
 FIELD(fine_steps, 1024.) // code count to positive full scale
 FIELD(fine_trip, .090)   // N, disarm until segment ends if estimate departs
 FIELD(fine_lag, 0.)      // extra output delay, in complete controller clocks
+FIELD(fine_learn, 0.)    // per-second update of coherent amplitude
+FIELD(fine_wait, 0.)     // frames of target history to align with pressure
+FIELD(fine_span, 0.)     // N, nominal range of a small correction
+FIELD(fine_touch, 0.)    // optional fixed V/N in segments beginning at <= 0.1 N
+FIELD(fine_roll, 0.)     // Hz, optional second filter on pressure error

@@ -98,7 +98,7 @@ struct Axis {
              || (!voice.type && !u.voice_V && !u.voice_fault),"secondary base motion or missing drive");
         require(abs(u.voice_V)<=12. && abs(u.voice_fault)<=12.,"secondary input range");
         double aux=stopped || u.withdraw ? 0. : u.voice_V+fine_drive;
-        voice.u=aux*w.voice_gain+u.voice_fault;
+        voice.u=voice.applied(aux,u.voice_fault);
         double aux_force=0.;
         double bus=w.bus*u.supply;
         Vector voltage=Vector::neutral(drive.pwm[0],drive.pwm[1],drive.pwm[2])*bus;
