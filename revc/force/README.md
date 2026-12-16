@@ -396,3 +396,15 @@ The first two commands use the tuning cases at seed 44961401. The blind comparis
 ### Try to disturb a grip with the second winding
 
 Run `python3 -B -m revc.force.interference` and `python3 -B -m unittest revc.force.tests.test_interference` from the project root. The [unexpected motion comparison](../../docs/rev-c/force/INTERFERENCE.md) fixes the 4 N request. Replay `interference.play(0, SMALL[0], RISK)` and inspect the force before the first change in surface height. One fast filter let the auxiliary loop excite itself in a still grip. Compare with `SOFT`. The pressure sensor stays in the loop. The simulated object alone knows the future motion.
+
+### Test the weight reading before opening
+
+[Handoff results](../../docs/rev-c/force/HANDOFF.md) compare the earlier 3 mN assumption with a one-axis noise calculation from the static sensor voltages. Rebuild from the project root with a single numerical thread. The first command solves the load cases afresh. The three following programs use explicitly rounded sensor inputs in `tap_lift.py` to keep the calibration and motion tests separate. Check those inputs against the new table if the readout changes.
+
+```bash
+python3 -B -m revc.force.side_budget
+python3 -B -m revc.force.tap_lift
+python3 -B -m revc.force.tap_lift --cap
+python3 -B -m revc.force.handoff
+python3 -B -m unittest revc.force.tests.test_handoff revc.force.tests.test_setdown
+```

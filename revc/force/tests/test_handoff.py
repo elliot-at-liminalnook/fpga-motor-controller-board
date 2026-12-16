@@ -20,6 +20,13 @@ class TwoTimeScales(unittest.TestCase):
             self.assertTrue(np.all((rho>0.) & (rho<.5)))
             np.testing.assert_allclose(std**2*(1.+rho)/2.,full**2)
 
+    def test_same_converter_uses_same_filter_at_every_tap(self):
+        for dt in (1.,2.,10.,40.,100.):
+            a=PRECISE.apply(np.zeros(7),np.ones(7),dt)
+            b=TAPS.apply(np.zeros(7),np.ones(7),dt)
+            np.testing.assert_array_equal(a,np.full(7,b[-1]))
+            self.assertGreater(min(b[:6]),4.*b[-1])
+
     def test_release_gate(self):
         q=Notice(True,False,False,.04,.014)
         self.assertTrue(q.accept())

@@ -88,12 +88,13 @@ def adjacent(kernel,decimation,n):
     return np.sqrt(1.+extra)
 
 
-def correlation(n):
+def correlation(n,all_precision=False):
     from functools import reduce
     # A third-order decimator on the auxiliary stream and an order-five
     # first stage decimating 64:1 followed by a 2:1 rectangular average.
     auxiliary=reduce(np.convolve,[np.ones(512)]*3)
     primary=np.convolve(reduce(np.convolve,[np.ones(64)]*5),np.r_[1.,np.zeros(63),1.])
+    if all_precision:return adjacent(primary,128,n)
     return np.r_[adjacent(auxiliary,512,n[:6]),adjacent(primary,128,n[6:])]
 
 
@@ -116,7 +117,7 @@ class Conversion:
     def apply(self,values,source,duration):
         n=np.maximum(1.,np.floor(duration*.001*self.sr))
         if self.overlap and duration:
-            factor=correlation(n)
+            factor=correlation(n,all_precision=self.aux==SIGMA)
         else:
             factor=np.ones(7)
         y=values+source*np.r_[np.full(6,self.aux),self.primary]*factor/np.sqrt(n)
