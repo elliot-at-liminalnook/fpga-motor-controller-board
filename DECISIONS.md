@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F38 · engineering experiment, December 16 UTC.** Track [rotation after pickup](docs/rev-c/force/FREE_LIFT.md). Perfect starting alignment passed 14 of 24 guided lifts and 9 of 24 when the guide released. A 1 mm mass offset caused up to 5.01 mm of slip. Test adjustments on both contacts and retain an independent transport screen.
+
 **D-F37 · engineering experiment, December 16 UTC.** Use the [earlier travel check](docs/rev-c/force/EXTENSION.md) for the dry probe comparison. It caught ten pre-existing half-scale defects without exceeding the proposed peak limit. It also rejected six previous 0.05 gf successes on replay, missed four smaller errors and missed five simultaneous errors in travel and force. Keep separate evidence of motion and hold quality.
 
 **D-F36 · engineering experiment, December 16 UTC.** Budget [time for the last fraction of a millimetre](docs/rev-c/force/TIMING_HOLD.md). Removing 60 ms from the 306 ms probe request cut the score from 16/16 to 2/16. None of 32 attempts to overlap the motions made contact. Keep the existing stop checks. Test a measured starting gap before trying to shorten the motion.
