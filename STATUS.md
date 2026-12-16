@@ -2,6 +2,8 @@
 
 **Active work is [precision force control](FORCE-PLAN.md).** The owner set a new research and simulation window from December 15 at 18:21:53 UTC through December 16 at 18:21:53 UTC. The prior study below is the baseline at `e33eba8`. No physical work is authorized.
 
+A [19 mm spring probe](docs/rev-c/force/SPAN.md) passed 48/48 initial 0.025 gram-force tests against curved, non-sticking objects. All 48 [flat 1 mm bonded contacts](docs/rev-c/force/FILM.md) failed on impact and still passed the steady hold. [Adhesion](docs/rev-c/force/TACK.md) and [moisture](docs/rev-c/force/WET.md) can hide a larger push. A proposal for [separate power isolation](docs/rev-c/force/ISOLATION.md) caught the missed voltage fault below. Current cutoff timing remains winding specific and unverified in hardware.
+
 A [thin guided fingertip](docs/rev-c/force/FOIL.md) and [paired test](docs/rev-c/force/RESOLUTION.md) delivered 0.025 gram-force changes around a 1 gram-force hold on all 40 simulated gradual surfaces with stationary contact. Only eight succeeded with moving contact. All eight abrupt interfaces failed the complete task. The [arm comparison](docs/rev-c/force/ON_ARM.md) still has early commands, a missed voltage fault and contact above 110 gram-force with two sensor faults.
 
 [Separating the tool](docs/rev-c/force/FLOAT.md) from the arm and [shaping shoulder braking](docs/rev-c/force/BRAKING.md) cut median peak force from 25.69 to 12.98 N in 32 new matched impacts on the same floating tool. All 32 revised stops cleared the obstacle. A delayed or missing sensor still let the tool press after retreat should have finished. The motion through the first millisecond hardly changed.

@@ -81,3 +81,7 @@ The [pressure and carry test](docs/rev-c/force/TAKE_WEIGHT.md) changed both pres
 ## Resolve the last fraction of a millimetre
 
 The [spring return](docs/rev-c/force/RETRACTION.md), [pressure check](docs/rev-c/force/WAIT.md), [independent stop](docs/rev-c/force/INTERRUPTER.md) and [arm integration](docs/rev-c/force/ON_ARM.md) put a moving coil at the end of an emulated reach. Keep the discontinuous first impact as a challenge to the apparent precision. Compare a [calibrated optical ratio](docs/rev-c/force/SHADOW.md) with a separate strain observation. Carry [rolling](docs/rev-c/force/ROLLING.md), [shear](docs/rev-c/force/FOIL.md) and a [matched unchanged command](docs/rev-c/force/RESOLUTION.md) into the recommendation.
+
+## Keep force, area and signed release in the acceptance test
+
+[Spring range](docs/rev-c/force/SPAN.md), the [paired winding](docs/rev-c/force/WINDING.md), [early impact](docs/rev-c/force/FILM.md) and [adhesion](docs/rev-c/force/TACK.md) changed the leading precision concept. Compare its complete installed cost and test the handoff from the arm. A small change at 1 gf, a first touch at 0.025 gf and support throughout a lift require different evidence. Keep [source interruption and thermal limits](docs/rev-c/force/ISOLATION.md) in that comparison.
