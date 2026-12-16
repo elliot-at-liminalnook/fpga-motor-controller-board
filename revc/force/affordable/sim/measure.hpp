@@ -60,9 +60,14 @@ struct Instruments {
     }
     void collect(int tick,const Frame& u,const Motor& m,Log& z) {
         double t=(tick+1)*dt;
-        if(t>=next) {
+        // The archived first trial advanced a floating deadline. Keep
+        // that irregular schedule reproducible. New tests use counts.
+        bool sample=r.regular ?
+            (std::floor((tick+1)*r.encoder_hz/fs)>std::floor(tick*r.encoder_hz/fs)) :
+            t>=next;
+        if(sample) {
             angle[tick%128]={t,encode(m.angle(),m.measured.a)};
-            do next+=1./r.encoder_hz; while(next<=t);
+            if(!r.regular) {do next+=1./r.encoder_hz; while(next<=t);}
         } else angle[tick%128]=angle[(tick+127)%128];
         Sample enc=angle[(tick+128-int(r.read_delay))%128];
         latest.angle=enc.value;

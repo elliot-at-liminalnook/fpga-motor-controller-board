@@ -19,8 +19,13 @@ struct Servo {
                 c.ki>=0. && c.max_I>0. && c.mpr>0. && c.newton_A>0. && c.bus>0. &&
                 whole(c.outer,1,100) && c.fc>0. && c.alpha>0. && c.alpha<=1. &&
                 c.max_speed>0. && c.integ_limit>0. && c.voltage_limit>0. &&
-                c.voltage_limit<=1. && c.slew>0.,"invalid estimates");
+                c.voltage_limit<=1. && c.slew>0. &&
+                c.dither>=0. && c.dither<=c.max_I && c.dither_hz>=0. &&
+                c.dither_hz<.5*fs && c.dither_end>c.dither_start &&
+                c.near_rate>0. && c.near_speed>0. && c.near_newton<c.far_newton,
+                "invalid estimates");
     }
+    #include "motion.inc"
     double estimate(const Readings& r) {
         return c.load_scale*(r.raw-c.tare-c.temp_gain*r.temperature-
                         c.cross*r.side)-c.tip*r.accel;
@@ -44,6 +49,7 @@ struct Servo {
             valid=true;
         }
         if(!valid) return;
+        if(c.mode>=3.) {shaped(u,elapsed);return;}
         double set=u.target,err=set-mean;
         double step=err*elapsed;
         double delta=clamp(c.kp*err,-c.kd*c.max_speed,c.kd*c.max_speed);
@@ -53,7 +59,7 @@ struct Servo {
             delta*=.20;
         }
         double target=set+delta+c.kd*velocity_ref+iv;
-        if(!u.opening && abs(target)<c.newton_A*c.max_I)
+        if(!u.opening && (c.mode<2. || mean>.004 || set>.060) && abs(target)<c.newton_A*c.max_I)
             iv=clamp(iv+c.ki*step,-c.integ_limit,c.integ_limit);
         if(u.opening) {
             iv=0.;
@@ -81,7 +87,13 @@ struct Servo {
         const Vector direct=Vector{axis.b,-axis.a};
         iq=r.phase.dot(axis);
         double direct_i=r.phase.dot(direct);
-        double set=clamp(wanted+u.correction,-c.max_I,c.max_I);
+        double vibration=0.;
+        if(c.dither && !u.opening && valid) {
+            double amp=c.dither*clamp((u.target-c.dither_start)/
+                                     (c.dither_end-c.dither_start),0.,1.);
+            vibration=amp*std::sin(tau*c.dither_hz*(tick*dt)+c.dither_rad);
+        }
+        double set=clamp(wanted+u.correction+vibration,-c.max_I,c.max_I);
         double err=set-iq;
         double limit=c.voltage_limit*(c.dc?1.:1./touch::root3);
         double bus=r.power>1.?r.power:c.bus;
@@ -103,7 +115,7 @@ struct Servo {
         }
         z.request=u.target;z.q_adc=iq;z.amps=set;z.estimated=mean;
         z.sensed=r.raw;z.feedback=demand;z.encoder=x;z.velocity=velocity;
-        z.desired_v=want_v;z.raw_angle=r.angle;z.available=valid;
+        z.desired_x=point;z.desired_v=want_v;z.raw_angle=r.angle;z.available=valid;
         z.estimate_age=valid ? tick*dt-previous_time : -1.;
         z.shear=r.side;
         return {(axis*q+direct*d)*(1./bus),!valid};

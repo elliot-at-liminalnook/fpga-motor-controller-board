@@ -51,3 +51,21 @@ def configuration(case,name="gm28"):
 def pulse(device,v=.3,duration=.05,gap=.10,**other):
     frames=finger.schedule(duration,current=v,surface=gap,**other)
     return run(device.modify(law={"mode":-1.}),frames)
+
+def shaped(c):
+    m=c.law["mass"]
+    k=24000. if c.law["dc"] else 16000.
+    return dict(mode=3,alpha=.090 if c.law["dc"] else .18,
+                kd=1.52*np.sqrt(k*m),reference_k=k,slew=370.,fc=170.,
+                omega=45. if c.law["dc"] else 85.,inertia_feed=.32)
+
+def staged(q):
+    return shaped(q)|dict(mode=4,omega=78. if q.law["dc"] else 95.,
+                          near_rate=60.,near_speed=.009)
+
+
+def respond(q,oscillate=False,angle=.30):
+    settings=staged(q)
+    if oscillate:
+        settings.update(dither=.112,dither_hz=239.,dither_rad=angle)
+    return q.modify(law=settings,rig=dict(regular=1))

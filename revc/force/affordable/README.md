@@ -49,3 +49,18 @@ python3 -B -m revc.force.affordable.leverage
 python3 -B -m revc.force.affordable.push
 python3 -B -m revc.force.affordable.share
 ```
+
+## Repeat the force-control experiments
+
+The [motor estimates](../../../docs/rev-c/force/affordable/DRIVES.md) and [bridge calculation](../../../docs/rev-c/force/affordable/BRIDGE.md) precede the [closed-loop tests](../../../docs/rev-c/force/affordable/HOLD.md). A local C++ build reuses the frozen reference motor, fingertip, current regulator and contact sources. New drives run through a separate electrical model. The first drive test deliberately reproduces the early failures. Compare files by default. Only use `--record` when creating new evidence, then inspect changes.
+
+```sh
+python3 -B -m revc.force.affordable.motors
+python3 -B -m revc.force.affordable.bridge
+python3 -B -m revc.force.affordable.control_group
+python3 -B -m revc.force.affordable.electrics
+python3 -B -m revc.force.affordable.first_drive
+python3 -B -m revc.force.affordable.approach
+python3 -B -m revc.force.affordable.tune_near
+python3 -B -m revc.force.affordable.oscillate
+```

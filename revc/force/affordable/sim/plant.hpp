@@ -37,7 +37,9 @@ struct Motor {
                 w.radius>0. && mass>0. && w.load_mass>0. && w.kt>0. &&
                 w.bus>0. && w.r>0. && w.l>0. && w.feed>=0. && r.detent>0. &&
                 r.steps>1 && whole(r.brushed,0,1) && r.hold_limit>0. &&
-                r.threshold>r.hold_limit && r.heat_j>0.,"invalid motor");
+                r.threshold>r.hold_limit && r.heat_j>0. && w.pre>=0. &&
+                (!w.pre || (w.dry>0. && w.hard_share>=0. && w.hard_share<1.)),
+                "invalid motor or elastic friction");
     }
     void trip(int cause) {
         if(!code) code=cause;
