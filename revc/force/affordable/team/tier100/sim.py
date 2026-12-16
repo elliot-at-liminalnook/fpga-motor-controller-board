@@ -75,3 +75,87 @@ COMMODITY_CELL = dict(memory=.0049, beta=1.005)
 
 DESIGNS["F4_fit0483_priced_commodity_cell"] = drive("micro", 10., 4096, cell=COMMODITY_CELL)
 DESIGNS["F5_fit0483_priced_d13p5_commodity_cell"] = drive("micro", 13.5, 4096, cell=COMMODITY_CELL)
+
+
+def plain_pivot(make, dry=.004):
+    """Remove the $1.50 steel flexure pivot: a plain printed pin pivot instead.
+    Modelled as candidate-only output friction 'dry' N at the pad (4 mN = the handover's
+    ball-bearing figure, an OPTIMISTIC lower bound for a plain printed pin; no measurement)
+    and the frozen bench's default return stiffness (guide_k 50 N/m, controller told 50)."""
+    def m(case, condition="bench"):
+        q, eng = make(case, condition)
+        return q.modify(world=dict(output_dry=dry, guide_k=50.), law=dict(guide=50.)), eng
+    return m
+
+
+DESIGNS["F6_fit0483_priced_plain_pivot"] = plain_pivot(DESIGNS["F1_fit0483_priced"])
+
+
+def indices(pop, start, n):
+    if pop == "transfer" and start < 160:
+        raise SystemExit("transfer indices 0-159 are spent; use >= 160")
+    if pop not in ("development", "train", "tune", "transfer"):
+        raise SystemExit("population not allowed: " + pop)
+    return list(range(start, start + n))
+
+
+def score(seed, i, local, design, make, condition):
+    case = J.sample(seed, i)
+    rows = []
+    try:
+        q, engine = make(case, condition)
+        err0 = ""
+    except Exception as e:
+        q, engine, err0 = None, None, "build: " + str(e)[:110]
+    for k in E.FAMILIES:
+        r, err = {}, err0
+        if not err:
+            try:
+                r = E._result(q, k, engine)
+            except Exception as e:
+                err = str(e)[:120]
+        rows.append(dict(design=design, condition=condition, device=local, index=i,
+                         material=case.material, family=k,
+                         success=int(r.get("success", 0)) if not err else 0,
+                         exception=err, trip=r.get("trip", ""), peak_N=r.get("peak_N", "")))
+    return rows
+
+
+def run(tag, pop, start, n, conds, names):
+    seed = J.POP[pop]
+    assert seed != FINAL_SEED
+    idx = indices(pop, start, n)
+    t0 = time.time()
+    rows = []
+    ref_conds = sorted({c if K.condition_world(K.lab.reference(J.sample(seed, 0)), c, "reference")
+                        else "bench" for c in conds}, key=K.CONDITIONS.index)
+    for c in ref_conds:
+        for loc, i in enumerate(idx):
+            rows += score(seed, i, loc, "reference", K.reference, c)
+    for c in conds:
+        if c not in ref_conds:
+            rows += [dict(r, condition=c) for r in rows
+                     if r["design"] == "reference" and r["condition"] == "bench"]
+    for d in names:
+        for c in conds:
+            for loc, i in enumerate(idx):
+                rows += score(seed, i, loc, d, DESIGNS[d], c)
+        print(f"{d} done {time.time() - t0:.0f} s", flush=True)
+    OUT.mkdir(parents=True, exist_ok=True)
+    save_csv(OUT / f"{tag}_rows.csv", rows)
+    rep = [E.compare(rows, d, c, len(idx)) for d in names for c in conds]
+    meta = dict(tag=tag, pop=pop, start=start, n=n, seconds=round(time.time() - t0),
+                label="simulation", results=rep)
+    (OUT / f"{tag}_report.json").write_text(json.dumps(meta, indent=1, default=float))
+    for r in rep:
+        print(f"{r['design']:26s} {r['condition']:8s} mean={r['mean']:.3f} "
+              f"ci=[{r['ci95'][0]:.3f},{r['ci95'][1]:.3f}] {r['verdict'][:12]} exc={r['exceptions']} "
+              + " ".join(f"F{k}:{v['retained']:.2f}({v['alt_successes']}/{v['ref_successes']})"
+                         for k, v in r["families"].items()), flush=True)
+    return rows, rep
+
+
+if __name__ == "__main__":
+    tag, pop, start, n, conds, names = sys.argv[1:7]
+    names = list(DESIGNS) if names == "all" else names.split(",")
+    run(tag, pop, int(start), int(n), conds.split(","), names)

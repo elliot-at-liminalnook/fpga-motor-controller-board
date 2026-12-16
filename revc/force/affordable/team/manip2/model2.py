@@ -42,6 +42,10 @@ class Finger2(Finger):
     k_pivot: float = 0.         # N/m grounded return stiffness at the pad
     slip_thr: float = 0.        # N, step slip detector threshold (0 = .03 + 6 rms)
     slip_win: int = 30          # ms, step slip detector window
+    reflex_ff: bool = False     # preload nominal friction into the loop on a slip alarm
+    reflex_to: float = 7.3      # N, reflex squeeze ceiling (manip: 7.3)
+    reflex_gain: float = 1.     # fraction of the estimated travel commanded by the position step
+    reflex: str = "force"       # force (manip's target ramp) | pos (position step, own compliance estimate)
 
 
 class Sim2(Sim):

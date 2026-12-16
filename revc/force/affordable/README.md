@@ -64,3 +64,34 @@ python3 -B -m revc.force.affordable.approach
 python3 -B -m revc.force.affordable.tune_near
 python3 -B -m revc.force.affordable.oscillate
 ```
+
+## Parallel study (2026-12-16)
+
+**Twelve investigators worked on the same question in parallel from 16:25 to 19:15 EST on December 16.** The [shared interface](team/README.md) lists ownership, populations, information rules and bench functions. The [report index](../../../docs/rev-c/force/affordable/team/README.md) gives each report's conclusion and its independent review. The [handover](../../../docs/rev-c/force/affordable/PARALLEL-RESEARCH-HANDOVER.md) gives the combined result. Every result is a simulation or calculation.
+
+### Use the job queue
+
+Two wrappers keep the workstation to one heavy job at a time.
+
+- `revc/force/affordable/team/run <cmd>` runs a light job: one thread, 3 GB of address space, a 120 s limit (`RTIMEOUT` overrides) and low priority.
+- `revc/force/affordable/team/q <cmd>` runs a heavy job behind a file lock. Use it for anything over 60 s, one core or 2 GB, and for C++ builds. `QTIMEOUT` (default 1800 s) and `QTHREADS` (default 4) override the limits. Waits, starts and exit codes go to `revc/out/affordable/team/queue.log`.
+
+### Run an investigator's tests
+
+Each investigator's checks compare simulations with hand calculations. Run them from the repository root, one slug at a time. Replace `<slug>` with `mech`, `motors`, `sensing`, `calib`, `learn`, `control`, `adversary`, `simaudit`, `econ`, `manip`, `embedded`, `wild`, `spread` or `final`.
+
+```sh
+revc/force/affordable/team/run python3 -B -m unittest discover -s revc/force/affordable/team/<slug> -p 'test_*.py' -t .
+```
+
+Some tests compile or reuse an investigator's own copy of the C++ bench under `revc/out/affordable/team/<slug>/`. If a light run times out, rerun the same command through `team/q`. The reviews record how many tests passed for each slug. These tests check the stated hand calculations and reproductions. They do not repeat the full population runs.
+
+### Repeat the final run
+
+The final run scores the six frozen candidates in [team/final](team/final/NOMINATION.md) once, on 128 device pairs whose seed derives from the freeze commit. Run it from the repository root:
+
+```sh
+revc/force/affordable/team/final/run_final.sh d1eea37268e6d24d068f19f23954c09b400c797d
+```
+
+The script refuses to run if any frozen path differs from that commit. It then runs `test_final` and queues `evaluate --pairs 128 --plan full --workers 4 --manip-n 128` through `team/q`. Results go to `revc/out/affordable/team/final/<commit>/report.json` and `manip.json`. The evaluator refuses to overwrite an existing `report.json`, so each commit is scored once. The pre-freeze estimate was about 17 minutes with four workers; the run on December 16 took 723 s.

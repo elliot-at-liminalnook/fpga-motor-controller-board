@@ -10,7 +10,7 @@ Jobs: sanity, main_gm28, main_n20, slip_n20, slip_gm28, stiff_n20, stiff_gm28, w
 Outputs: revc/out/affordable/team/indep2/<job>.json
 """
 from __future__ import annotations
-import json, sys, time
+import json, os, sys, time
 from dataclasses import replace
 from pathlib import Path
 import numpy as np
@@ -108,13 +108,12 @@ def plants_for(drive, objs, spread_seed, wear=1.0, out_dry=0., **over):
     """Plant per object with device spread on friction (x U(0.85,1.15), calculated assumption) and
     the controller calibrated to the pre-wear plant (declared station constants)."""
     base, lawkw, dither_N = DRIVES[drive]
-    rng = np.random.default_rng(spread_seed)
     plants, laws = [], []
-    for o in objs:
-        s = float(rng.uniform(.85, 1.15))
+    for j, o in enumerate(objs):
+        s = float(np.random.default_rng([spread_seed, o.get("idx", j)]).uniform(.85, 1.15))
         p = M.Plant(**base)
         p = replace(p, dry=p.dry * s, per_load=p.per_load * s, **CELL,
-                    **{k: v for k, v in o.items() if k != "law"})
+                    **{k: v for k, v in o.items() if k not in ("law", "idx")})
         law = M.nominal_law(p, **lawkw, dither=dither_N / p.NA)
         p = replace(p, dry=p.dry * wear, per_load=p.per_load * wear, out_dry=out_dry, **over)
         plants.append(p); laws.append(law)
@@ -165,9 +164,15 @@ def hold(P, L, groups):
 
 
 def run(drive, objs, arms=ARMS, families=("gram", "hold"), **kw):
+    # PART=i/m keeps objects with index % m == i (splits a job into light chunks; the object
+    # draw is unchanged, so chunks of one job together equal the whole job)
+    part = os.environ.get("PART")
+    if part:
+        i, m = map(int, part.split("/"))
+        objs = [dict(o, idx=j) for j, o in enumerate(objs) if j % m == i]
     P, L, tags = build(drive, objs, arms, **kw)
     g = len(arms); n = len(objs)
-    rows = [dict(arm=t, k=i % n, law=objs[i % n]["law"], pad=objs[i % n]["pad"],
+    rows = [dict(arm=t, k=objs[i % n].get("idx", i % n), law=objs[i % n]["law"], pad=objs[i % n]["pad"],
                  power=objs[i % n]["power"]) for i, t in enumerate(tags)]
     if "gram" in families:
         r = gram(P, L, g)
@@ -243,7 +248,10 @@ def _slip(drive, n):
     (request settles at 0.59 s; fit window 0.64-0.79 s). Same objects, relaxing laws only."""
     objs = objects(SEED_HELD, n, laws=("none", "exp", "prony"))
     out = {}
-    for d in (-5e-5, 2e-5, 5e-5, 1e-4):
+    vals = (-5e-5, 2e-5, 5e-5, 1e-4)
+    if os.environ.get("SLIP"):                      # SLIP=k runs only the k-th value (light chunk)
+        vals = (vals[int(os.environ["SLIP"])],)
+    for d in vals:
         out[f"{d * 1e6:+.0f}um"] = run(drive, objs, families=("gram",),
                                       plant_over=dict(slip_d=d, slip_t=.70, slip_T=.005))
     return out
@@ -298,11 +306,13 @@ def main():
         hsum = summarise(res, "hold_ok") if isinstance(res, list) else None
     except KeyError:
         pass
-    (OUT / f"{name}.json").write_text(json.dumps(dict(job=name, args=args, seconds=time.time() - t,
+    tag = name + ("" if not os.environ.get("PART") else "_part" + os.environ["PART"].replace("/", "of"))
+    tag += "" if not os.environ.get("SLIP") else "_slip" + os.environ["SLIP"]
+    (OUT / f"{tag}.json").write_text(json.dumps(dict(job=name, args=args, seconds=time.time() - t,
                                                       gram=summ, hold=hsum, rows=res),
                                                  default=_json, indent=1))
     print(json.dumps(dict(gram=summ, hold=hsum), indent=1))
-    print(f"{name}: {time.time() - t:.0f} s")
+    print(f"{tag}: {time.time() - t:.0f} s")
 
 
 if __name__ == "__main__":

@@ -233,6 +233,13 @@ def nominal_compliance(F, law: Law, tip=None, obj_pad=0.00157, obj_power=0.4):
     return cab + 1. / df + objc
 
 
+def hyst_step(state, f, r, w):
+    """Prandtl-Ishlinskii hysteresis: play operators of half-width r (state clipped to f +- r);
+    reading = f + sum(w * (f - state)). Saturated offset = sum(w r)."""
+    state = np.clip(state, f[:, None] - r, f[:, None] + r)
+    return state, f + (w * (f[:, None] - state)).sum(1)
+
+
 class Batch:
     """N parallel devices. plants: list of Plant; laws: list of Law."""
 
@@ -335,8 +342,7 @@ class Batch:
             # (bug fixed 17:05: an earlier version omitted output-side friction here)
             sensed = Fcontact + p['m_s'] * ay_prev
             if p['hyst'].any():
-                h_state = np.clip(h_state, sensed[:, None] - h_r, sensed[:, None] + h_r)
-                sensed = sensed + (h_w * (sensed[:, None] - h_state)).sum(1)
+                h_state, sensed = hyst_step(h_state, sensed, h_r, h_w)
             sensed = p['beta'] * sensed + p['bias']
             aa += a_aa * (sensed - aa)
             tick = (n % k_sens) == 0

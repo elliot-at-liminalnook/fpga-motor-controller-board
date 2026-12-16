@@ -41,3 +41,17 @@ V["pp_nodither"] = replace(V["pp_tilt"], name="pp_nodither", dither=0.)
 # own-signal only; reflex as manip's (to 7.3 N at 400 N/s)
 V["pp_tilt_det"] = replace(V["pp_tilt"], name="pp_tilt_det", slip="step")
 V["lead_tilt_det"] = replace(V["lead_tilt"], name="lead_tilt_det", slip="step")
+V["pp_tilt_ff"] = replace(V["pp_tilt_det"], name="pp_tilt_ff", reflex_ff=True)
+V["ref_fixed_det"] = V["ref_fixed"]          # shear reflex already (slip='shear')
+# tuned on development seed 3 (16 cases): reflex_to 7.0 N, 80 % of estimated travel
+V["pp_tilt_pos"] = replace(V["pp_tilt_det"], name="pp_tilt_pos", reflex="pos", reflex_to=7.0, reflex_gain=.8)
+V["pp_tilt_pos73"] = replace(V["pp_tilt_det"], name="pp_tilt_pos73", reflex="pos", reflex_to=7.3)
+# manip's existing development-tuned geared-drive law (manip/fingers.py GEAR_LAW:
+# ki 5, carry ramp 10 N/s, 0.3 N integrator deadband). Selected on development
+# seed 3 (64 cases) because the 2 kN/m spring overshoots 6 N in F6 with the
+# default law (pp_tilt F6 32/64 -> 62/64; tilt is not the cause: tilt 0 also 32/64).
+from ..manip.fingers import GEAR_LAW
+V["pp_tilt_gl"] = replace(V["pp_tilt"], name="pp_tilt_gl", **GEAR_LAW)
+V["pp_tilt_gl_det"] = replace(V["pp_tilt_gl"], name="pp_tilt_gl_det", slip="step")
+V["pp_tilt_gl_pos"] = replace(V["pp_tilt_gl_det"], name="pp_tilt_gl_pos", reflex="pos", reflex_to=7.0, reflex_gain=.8)
+V["lead_tilt_gl"] = replace(V["lead_tilt"], name="lead_tilt_gl", **GEAR_LAW)

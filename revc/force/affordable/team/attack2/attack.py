@@ -58,6 +58,7 @@ OVERLOAD_N = .936 * G       # Maximum Overload 936 g -> 9.179 N (calc)
 TC_ZERO = .039e-3 * G       # Temperature Effect on Zero 39 mg/degC -> 3.825e-4 N/K
 TC_SPAN = .039e-3 * G       # Temperature Effect on Span 39 mg/degC -> N/K at full scale
 CREEP_FS = 1.6e-3 * G / 3600. / CAP_N   # Creep 1.6 g/hr, taken AT FULL SCALE -> 1/s per N/N
+LSB_DEG = 360. / 16384.     # MT6701 14-bit count in motor degrees (Rev 1.9 p.1: 14-bit core)
 HYST_HALF = .00195          # Cell Hysteresis Max 390 mg -> half width 0.195 gf (as frozen CELL)
 
 
@@ -77,14 +78,21 @@ def tare(q, tare_in=None, ms=60):
     return float(np.mean(y.sensed[-n // 2:]))
 
 
-def make(case, imp=None):
-    """P_priced(case, 'bench') with an impairment dict (see module doc)."""
+def pre_tare(case, imp=None):
+    """Frozen P_priced construction up to (not including) the tare, impaired."""
     imp = imp or {}
     q = cable(K._leader_drive(case), K.SPRING_K, 0.)
     q = q.modify(world=dict(guide_k=K.PIVOT_K, output_dry=0.), law=dict(guide=K.PIVOT_K))
     q = q.modify(world=K.condition_world(q, "bench", "candidate"))
     if imp.get("rig") or imp.get("world"):
         q = q.modify(rig=imp.get("rig"), world=imp.get("world"))
+    return q
+
+
+def make(case, imp=None):
+    """P_priced(case, 'bench') with an impairment dict (see module doc)."""
+    imp = imp or {}
+    q = pre_tare(case, imp)
     if imp.get("tare", True):
         q = q.modify(law=dict(tare=tare(q, imp.get("tare_in"))))
     p = B.wrap(q, "sim").modify(law=K.RELAX | imp.get("law", {}))
@@ -244,16 +252,22 @@ def sets():
     # (f) encoder: MT6701 noise (sigma in MOTOR degrees, world sigma_deg) and a stuck
     # LSB (== 2-count quantizer up to a constant offset; see test_attack2.StuckLSB).
     res14 = 2 * np.pi / (16384. * 100.)    # frozen drive resolution, output rad/count
+    # MT6701 Rev 1.9 (2024.05) section 5 p.7: TN transient noise 0.01 deg rms typ (25 C,
+    # ABZ mode), INL +-1.0 typ / +-1.5 max deg, DNL +-0.02 deg, hysteresis 0.088 deg.
+    # INL modelled as the frozen first-harmonic shape term (world shape_deg, motor deg).
     S["f"] = {
         "f_noise0.02deg": dict(world=dict(sigma_deg=.02)),
+        "f_inl1.5deg": dict(world=dict(shape_deg=1.5)),
         "f_noise0.1deg": dict(world=dict(sigma_deg=.1)),
-        "f_stuckLSB": dict(rig=dict(resolution=2 * res14)),
-        "f_stuck2LSB": dict(rig=dict(resolution=4 * res14)),
+        # stuck LSB == 2-count quantizer on a grid shifted by half a count plus a
+        # constant 1-count offset (test_attack2.StuckLSB); angle_bias reproduces the shift.
+        "f_stuckLSB": dict(rig=dict(resolution=2 * res14), world=dict(angle_bias=-.5 * LSB_DEG)),
+        "f_stuck2LSB": dict(rig=dict(resolution=4 * res14), world=dict(angle_bias=-1.5 * LSB_DEG)),
     }
     # (g) 1 kSPS (force_period 20 frames of 50 us) + 2 ms latency (40 frames),
     # alone and with every other impairment at a mild level.
     lean = dict(force_period=20, latency=40)
-    mild = dict(rig=lean | TEMP | dict(resolution=2 * res14), world=dict(sigma_deg=.02),
+    mild = dict(rig=lean | TEMP | dict(resolution=2 * res14), world=dict(sigma_deg=.02, shape_deg=1.),
                 use_in=dict(temperature=5., base_accel=G * np.sin(np.radians(5.))),
                 tare_in=dict(temperature=0.), creep=10 * CREEP_FS,
                 fault0=rT * 1., rate=rT)
@@ -263,7 +277,48 @@ def sets():
         "g_lean_mild_all_neg": mild | dict(use_in=dict(temperature=-5.,
                                                        base_accel=-G * np.sin(np.radians(5.)))),
     }
+    # ---- candidate fixes (all priced or procedural; see ATTACK2.md) ----
+    S["fix"] = {
+        # thermometer next to the cell (priced NTC) + declared zero coefficient = listing value
+        "fix_a_stale+20_ntc": dict(rig=TEMP, use_in=dict(temperature=20., thermometer=20.),
+                                   law=dict(temp_gain=TC_ZERO)),
+        # same, but this unit's true zero coefficient is half the listing value
+        "fix_a_stale+20_ntc_unit0.5": dict(rig=dict(temp0=.5 * TC_ZERO, temp1=TC_SPAN),
+                                           use_in=dict(temperature=20., thermometer=20.),
+                                           law=dict(temp_gain=TC_ZERO)),
+        # accelerometer reading of the pose change; law tip = declared sensing-side mass
+        "fix_c_m5g_22deg_imu": dict(rig=dict(sensor_mass=.005), law=dict(tip=.005),
+                                    use_in=dict(base_accel=a22, reference_a=a22)),
+        "fix_c_m2g_90deg_imu": dict(use_in=dict(base_accel=G, reference_a=G)),
+    }
     return S
+
+
+def find(label):
+    for S in sets().values():
+        if label in S:
+            return S[label]
+    raise KeyError(label)
+
+
+def one(label, start, n):
+    path = OUT / f"{label}_{start}_{n}.csv"
+    if not path.is_file():
+        c.save_csv(path, score(label, find(label), start, n))
+    return path
+
+
+def merge(label, parts, start=START, n=N):
+    """Concatenate part files (start_i, n_i) into label_start_n with device renumbered."""
+    rows, off = [], 0
+    for s0, n0 in parts:
+        part = read(OUT / f"{label}_{s0}_{n0}.csv")
+        for r in part:
+            r["device"] += off
+        rows += part
+        off += n0
+    assert off == n
+    c.save_csv(OUT / f"{label}_{start}_{n}.csv", rows)
 
 
 def bridge_max(start=START, n=N):
@@ -318,7 +373,33 @@ if __name__ == "__main__":
     a.add_argument("--n", type=int, default=N)
     a.add_argument("--only", nargs="*")
     x = a.parse_args()
-    if x.set == "bridge":
+    if x.set == "one":
+        for lbl in x.only:
+            if lbl == "ref":
+                reference_rows(x.start, x.n)
+            else:
+                one(lbl, x.start, x.n)
+    elif x.set == "merge":
+        for lbl in x.only:
+            merge(lbl, [(160, 48), (208, 48)])
+    elif x.set == "report":
+        ref = read(OUT / f"ref_{START}_{N}.csv")
+        res = {}
+        for name, S in sets().items():
+            for lbl in S:
+                path = OUT / f"{lbl}_{START}_{N}.csv"
+                if not path.is_file():
+                    continue
+                rows = read(path)
+                d = summary(ref, rows, lbl)
+                f = d["families"]
+                res[lbl] = d
+                print(f"{lbl:28s} {d['mean']:.3f} [{d['ci95'][0]:.3f},{d['ci95'][1]:.3f}] {d['verdict'][:5]:5s}"
+                      f" first={d['first_to_fail']} " + " ".join(
+                          f"{k}:{f[str(k)]['retained']:.2f}({f[str(k)]['alt_successes']}/{f[str(k)]['ref_successes']})"
+                          for k in FAMILIES) + f" exc={d['exceptions']} trips={d['trips']} haz={d['new_peak_hazards']}")
+        (OUT / "summary_all.json").write_text(json.dumps(res, indent=1, default=str))
+    elif x.set == "bridge":
         bridge_max(x.start, x.n)
     else:
         for s in x.set.split(","):

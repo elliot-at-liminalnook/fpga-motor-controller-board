@@ -123,8 +123,34 @@ def _slip_detector(f):
             st.setdefault("t_alarm", np.full(sim.B, np.inf))
             st["t_alarm"] = np.where(new, t, st["t_alarm"])
             st["alarm"] |= new
+            if getattr(f, "reflex_ff", False):
+                # one-shot integrator preload = nominal transmission friction at the
+                # reflex squeeze (catalogue constants only: dry + per_load*F)
+                P = sim.P
+                ff = P["dry"] + P["per_load"] * f.reflex_to
+                ctl.integ = np.where(new[:, None], np.clip(ctl.integ + ff, -8., 8.), ctl.integ)
+        if getattr(f, "reflex", "force") == "pos" and Fh is not None:
+            # own-history compliance estimate during grip acquisition (motor travel
+            # per newton of own reading between 2.5 N and 4.5 N; priced signals only)
+            if t < T0:
+                m25 = (Fh >= 2.5) & ~st.setdefault("got25", np.zeros_like(Fh, bool))
+                st.setdefault("x25", np.zeros_like(Fh)); st["x25"] = np.where(m25, x, st["x25"]); st["got25"] |= m25
+                m45 = (Fh >= 4.5) & ~st.setdefault("got45", np.zeros_like(Fh, bool))
+                st.setdefault("x45", np.zeros_like(Fh)); st["x45"] = np.where(m45, x, st["x45"]); st["got45"] |= m45
+                st["comp"] = np.where(st["got45"], (st["x45"] - st["x25"]) / 2.0, 1. / 1000.)
+            new_a = st["alarm"] & ~st.setdefault("pos_done", np.zeros(sim.B, bool)) & ~st.setdefault("pos_on", np.zeros(sim.B, bool))
+            if new_a.any():
+                tgt = x + np.clip((f.reflex_to - Fh) * st.get("comp", 1e-3) * f.reflex_gain, 0., .004)
+                ctl.xhold = np.where(new_a[:, None], tgt, ctl.xhold)
+                ctl.mode = np.where(new_a[:, None], 2, ctl.mode)
+                st["pos_on"] |= new_a; st.setdefault("pos_t", np.zeros(sim.B)); st["pos_t"] = np.where(new_a, t, st["pos_t"])
+            back = st["pos_on"] & ((Fh.min(1) >= f.reflex_to - .3) | (t - st.get("pos_t", 0.) > .08))
+            if back.any():
+                ctl.mode = np.where(back[:, None], 0, ctl.mode)
+                ctl.integ = np.where(back[:, None], 0., ctl.integ)
+                st["pos_on"] &= ~back; st["pos_done"] |= back
         if st["alarm"].any():
-            reflex = np.minimum(7.3, np.maximum(ctl.Ft * 1.6, ctl.Ft + 2.))
+            reflex = np.minimum(getattr(f, "reflex_to", 7.3), np.maximum(ctl.Ft * 1.6, ctl.Ft + 2.))
             a = st["alarm"][:, None]
             ctl.Ft = np.where(a, np.minimum(reflex, ctl.Ft + 400. * CT), ctl.Ft)
             st["floor"] = np.where(a, ctl.Ft, st.get("floor", 0.))
@@ -410,12 +436,16 @@ def score7b(f, o, t_end_after=.6):
         onset = np.where(moved.any(0), t[np.argmax(moved, 0)], np.inf)
         al = r["alarm"]
         t_al = np.where(al.any(0), t[np.argmax(al, 0)], np.inf)
+        # manip2 convention: recovery = GROSS (plastic) slip rate below 1 mm/s from
+        # onset + 250 ms on (manip's |vz - vza| also counts elastic shear ringing)
+        prate = np.abs(np.gradient(pl, t, axis=0))
         slip_rate = np.abs(r["vz"] - r["vza"])
-        rec_ok = np.ones(sim.B, bool)
+        rec_ok = np.ones(sim.B, bool); rec_manip = np.ones(sim.B, bool)
         for b in range(sim.B):
             if np.isfinite(onset[b]):
                 after = t >= onset[b] + .25
-                rec_ok[b] = after.any() and slip_rate[after, b].max() < 1 * MM
+                rec_ok[b] = after.any() and prate[after, b].max() < 1 * MM
+                rec_manip[b] = after.any() and slip_rate[after, b].max() < 1 * MM
         slide = pl[-1] - base
         peak = r["N"].max(0).max(1)
         tail = t >= t[-1] - .2
@@ -424,7 +454,7 @@ def score7b(f, o, t_end_after=.6):
         succ = rec_ok & (slide <= 2 * MM) & (peak <= 7.5) & clear & alarm
         out[name] = dict(success=succ, alarm=alarm, onset=onset, t_alarm=t_al,
                          slide_mm=slide / MM, peak_N=peak, clear=clear, recovered=rec_ok,
-                         N_end=r["N"][-1].mean(1))
+                         rec_manip=rec_manip, N_end=r["N"][-1].mean(1))
     s, c = out["slip"], out["control"]
     ctrl_ok = ~c["alarm"] & (c["slide_mm"] <= 2.) & c["clear"]
     succ = s["success"] & ctrl_ok
@@ -436,7 +466,8 @@ def score7b(f, o, t_end_after=.6):
                 detected=s["alarm"], latency_ms=lat, onset_s=s["onset"], slide_mm=s["slide_mm"],
                 recovered=s["recovered"], clear=s["clear"], peak_N=s["peak_N"],
                 N_event=info["N_ev"], need_k_N=need_k, ratio=r_ev, feasible=feasible,
-                N_end=s["N_end"])
+                N_end=s["N_end"], recovered_manip_conv=s["rec_manip"],
+                success_manip_conv=s["success"] & s["rec_manip"] & ctrl_ok)
 
 
 SCORERS["7b"] = score7b
