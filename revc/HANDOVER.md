@@ -1,5 +1,7 @@
 # Compare delivered pressure, load support and safe release
 
+The [elbow study](../docs/rev-c/force/PERCUSSION.md) now supplies a physically different force observation. Preserve the 50 µs reconstruction miss and the finer replay, changed payload, omitted reserve torque and timing shift. The [additional veto](../docs/rev-c/force/EFFECT.md) sees the first contact only. Slower contact and a compliant moving surface deserve comparison before tightening the trial deadline. The [mass and pull estimator](../docs/rev-c/force/LOAD_OR_PULL.md) stays outside the control loop.
+
 The [new arm monitor](../docs/rev-c/force/PERMISSION.md) handles the historical incompatibility on the tested short moves. Preserve paired shutdown, sample identity, command reversals in clear air and real contact, missing observations and [late mechanical motion](../docs/rev-c/force/AFTER_TRIP.md). Challenge the shared data with physically diverse checks. A one-count sensor mismatch can change the computed current by amperes. The logic proof assumes an independent stop.
 
 The [moving current measurement comparison](../docs/rev-c/force/RECEIVER.md) uses physical units. Preserve the [input logic tests](../docs/rev-c/force/OFFSET.md) and the wrong-scale case. Use the 3.3 V reference setting on both processor paths when running this model. Check raw faults before compensation. The timing sweep assumes a slower response than the proposed input circuit.

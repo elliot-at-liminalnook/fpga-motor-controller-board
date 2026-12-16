@@ -487,3 +487,24 @@ python3 -B -m unittest revc.force.tests.test_policy
 - `policy_replay` checks all 41 archived trajectories, including the failures. Compare with the archived interpolation in `revc/evidence/command-fit-cases.csv`. The new calculations use `evidence/policy_plans.csv` and `evidence/policy_words.csv`. The latter saves the first report in each hold. The host checks each individual 50 µs report.
 - `policy_exec` checks the separate floating-point observer on emulated Arm instructions. Preserve the deliberately damaged inputs and the sensitivity to one count. `policy_gate --only exercise` tests the separate gate logic. `--only proof` includes bad fixtures whose expected proof result is failure.
 - `policy_fault` couples the host verdict to the existing brake model. See [time windows and limitations](../../docs/rev-c/force/AFTER_TRIP.md). The raw fault adapter runs in disposable copies. In `evidence/policy_fault.csv`, a delay of −1 records the uncoordinated case. Other values add that many 50 µs frames after the rejected report. `policy_rest` extends eight recordings through 500 ms after the common veto and confirms the earlier section is unchanged.
+
+## Reproduce the independent elbow observation
+
+The [output torque experiment](../../docs/rev-c/force/PERCUSSION.md) supplies a separate measurement for the [wrist load fit](../../docs/rev-c/force/LOAD_OR_PULL.md) and [first contact veto](../../docs/rev-c/force/EFFECT.md). Use the same tool environment as for the arm monitor. Keep these jobs serial.
+
+~~~sh
+python3 -B -m revc.force.percussion
+python3 -B -m revc.force.cargo
+python3 -B -m revc.force.elbow_convergence
+python3 -B -m revc.force.elbow_grid
+python3 -B -m revc.force.estimate_load
+python3 -B -m revc.force.elbow_guard
+python3 -B -m revc.force.elbow_cut
+python3 -B -m unittest revc.force.tests.test_elbow
+~~~
+
+The first two commands rebuild the instrumented raw signals under `revc/out/force/percussion`. Subsequent studies check input array hashes against the two receipts. The first 12 ms have an external fixture. Ignore that interval when checking force reconstruction. The convergence test changes the observation interval inside the same processor run.
+
+`elbow_grid` fits a separate set of six acceleration weights on the unloaded regional arm per simulated instrument. It scores changed movements without refitting except for explicitly changed installations. `estimate_load` performs the sensor-only fit before seeing the actual applied load or scoring the next six milliseconds. Compare fitted and true load histories in `estimate_traces.csv`.
+
+`elbow_guard` checks fixed point against floating point. The physical run in `elbow_cut` supplies codes up to the veto and requires an identical motion record up to that instant. It does not feed later readings from the uninterrupted reference to the stopped arm. Keep the failed and delayed stops in the comparison.

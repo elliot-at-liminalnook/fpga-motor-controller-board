@@ -2,6 +2,8 @@
 
 **Active work is [precision force control](FORCE-PLAN.md).** The owner set a new research and simulation window from December 15 at 18:21:53 UTC through December 16 at 18:21:53 UTC. The prior study below is the baseline at `e33eba8`. No physical work is authorized.
 
+An [independent elbow observation](docs/rev-c/force/PERCUSSION.md) caught 40 of 40 absent and 40 of 40 false hand contacts with fresh simulated instruments. After [cutting power](docs/rev-c/force/EFFECT.md), one fast collision still reached 102 N. In another test, 6 ms of movement separated a [250 g weight and a 1 N pull](docs/rev-c/force/LOAD_OR_PULL.md) with 95th percentile errors of 6.6 g and 0.054 N. Accuracy depends on rigid geometry, calibrated timing and changing acceleration.
+
 The [local command monitor](docs/rev-c/force/PERMISSION.md) accepted all 438,196 joint reports before the first stop in each of 41 arm simulations. It rejected a false retreat in free space but missed a shared false contact signal. [Following the stopped arm](docs/rev-c/force/AFTER_TRIP.md) through 500 ms showed a 1.85 mm maximum drop with fast brakes and 94.69 mm with slow ones in the same case. Wiring, real time, independence and physical support remain open.
 
 The [raw input tests](docs/rev-c/force/OFFSET.md) isolate a shared offset that reversed small motor commands. A separate 10% current scale error survived agreement between sensors. A [quieter current measurement](docs/rev-c/force/RECEIVER.md) brought simulated median fingertip error from 0.115 to 0.106 gf at 4 N. All seven model variants missed the same three 4 N and four 10.5 N tests on soft objects.

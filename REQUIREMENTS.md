@@ -8,6 +8,8 @@
 
 ## Revision C tests and evidence, newest first
 
+**Proposed arm sensing tests for CTL1 and CTL2.** Preserve [the same weight and an equivalent pull](docs/rev-c/force/LOAD_OR_PULL.md), the shared false and blind hand sensor, and [both interruption timings](docs/rev-c/force/EFFECT.md). Challenge sensor timing after calibration, vibration, load changes and backup transmission torque. Compare peak force and travel after the stop. A successful detection alone cannot demonstrate protection.
+
 **Proposed force study tests for CTL2 and SAF3.** Preserve the [same retreat with and without contact](docs/rev-c/force/PERMISSION.md). Compare current and its timing at each joint until either axis trips. Test a shared false observation and a one-count disagreement. Prove restart and expiry rules separately from the [duration and motion after shutdown](docs/rev-c/force/AFTER_TRIP.md). No numerical limit in these experiments is an owner requirement.
 
 **C support through settling for SAF3.** Preserve [matched 120 and 300 ms records](docs/rev-c/CUT-SCAN.md). Check travel, shock and continued support until rest under faults, including delayed engagement and broken shafts. Treat the end of an observation window as a limit on the evidence.

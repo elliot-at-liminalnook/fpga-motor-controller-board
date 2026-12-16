@@ -1,0 +1,58 @@
+{
+  "calibration": "region_normal",
+  "cases": [
+    "region_fast",
+    "region_brake",
+    "central-mcu_normal",
+    "region_touch",
+    "slow_24",
+    "slow_36",
+    "sweep_12",
+    "sweep_24",
+    "sweep_36",
+    "sweep_rigid",
+    "slow_rigid",
+    "fast_24",
+    "extras_flex",
+    "extras_soft",
+    "extras_fine",
+    "short_30",
+    "slow_free_load",
+    "slow_loaded",
+    "slow_free_heavy_70",
+    "slow_slow_sensor",
+    "sweep_slow_sensor",
+    "slow_blind",
+    "sweep_blind",
+    "fast_blind",
+    "slow_old",
+    "sweep_missing",
+    "slow_end",
+    "slow_soft",
+    "extras_other",
+    "air_shared_fake_2790_1",
+    "wall_both_blind_2790_1",
+    "wall_ok_2790_1",
+    "air_ok_2790_1"
+  ],
+  "devices": 40,
+  "inputs": {
+    "percussion.csv": "7547d9693fb28d1f8c434d9f0bcedd2386663fabcc88cf71ec5894fdb9da021f",
+    "percussion.json": "4066cb2a8574f286c619646c1512dd5b30ffb9a1e1849f8a0b58842a8e2753aa"
+  },
+  "latency": 2,
+  "seed": 883095,
+  "sources": {
+    "effect.c": "c0e8dc8b3d50db2bfb4fdb7f87b4384a27be8dca1dcb5cc7994df34f9686e700",
+    "effect.h": "846c26201473b0bd44b87de56c13f232aeb00bf4917d391785df7016d114064c"
+  },
+  "training": "empty reach",
+  "uncertain": [
+    "delay5",
+    "delay25",
+    "worse",
+    "bias",
+    "reserve"
+  ],
+  "wait_frames": 10
+}

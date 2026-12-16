@@ -1,0 +1,37 @@
+{
+  "cases": 35,
+  "inputs": {
+    "cargo.csv": "955b92f3cff30cff1e1a072a35ef85b8dd49df8428d680c895bf183ce0f3201e",
+    "cargo.json": "fed8533fc668ae56e0f12efb9291c92adbfd3c3fd2699966cfef5124e2cd7aa3",
+    "percussion.json": "4066cb2a8574f286c619646c1512dd5b30ffb9a1e1849f8a0b58842a8e2753aa"
+  },
+  "seed": 3970827,
+  "sensors": 64,
+  "times": [
+    [
+      "simple",
+      0.0195
+    ],
+    [
+      "single",
+      0.0195
+    ],
+    [
+      "elastic",
+      0.0195
+    ],
+    [
+      "simple",
+      0.0495
+    ],
+    [
+      "elastic",
+      0.0495
+    ],
+    [
+      "single_elastic",
+      0.0495
+    ]
+  ],
+  "training": "region_normal"
+}

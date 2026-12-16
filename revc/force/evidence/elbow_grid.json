@@ -1,0 +1,10 @@
+{
+  "calibration": "region_normal",
+  "inputs": {
+    "percussion.csv": "7547d9693fb28d1f8c434d9f0bcedd2386663fabcc88cf71ec5894fdb9da021f",
+    "percussion.json": "4066cb2a8574f286c619646c1512dd5b30ffb9a1e1849f8a0b58842a8e2753aa"
+  },
+  "n": 64,
+  "seed": 82810527,
+  "threshold": 1.0
+}
