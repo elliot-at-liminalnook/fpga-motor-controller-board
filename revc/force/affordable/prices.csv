@@ -1,0 +1,7 @@
+key,part,package,usd_breaks,availability,observed_utc,url
+"bridge","Phidgets 3132_0 780 g 45 mm","1","1:6 10:5.7 25:5.1 50:4.8 100:4.5","1000+","2026-12-16","https://www.phidgets.com/?prodid=223"
+"bridge58","Phidgets FRC4114_0 780 g 58 mm","1","1:7 10:6.65 25:5.95 50:5.6 100:5.25","601","2026-12-16","https://www.phidgets.com/?prodid=1192"
+"m04","Texas Instruments ADS131M04IPWR","1","1:7.14 10:5.487 25:5.0748 100:4.622 250:4.46968 500:4.21668 2000:3.84961","1175","2026-12-16","https://www.digikey.com/en/products/detail/texas-instruments/ADS131M04IPWR/10448283"
+"pre","Texas Instruments OPA2388IDR","1","1:3.84 10:2.894 25:2.6576 100:2.3982 250:2.27452 500:2.25676 2500:2.07385","3412","2026-12-16","https://www.digikey.com/en/products/detail/texas-instruments/OPA2388IDR/13237260"
+"a1220","Texas Instruments ADS1220IPWR","1","1:9.26 10:7.201 25:6.6852 100:6.1189 250:6.0022 2500:5.41068","979","2026-12-16","https://www.digikey.com/en/products/detail/texas-instruments/ADS1220IPWR/4307638"
+"nau","Nuvoton NAU7802SGI","1","1:2.07 10:1.526 48:1.31333 144:1.2109 288:1.1608 528:1.12432 1008:1.09167","143982","2026-12-16","https://www.digikey.com/en/products/detail/nuvoton-technology-corporation/NAU7802SGI/2769782"
