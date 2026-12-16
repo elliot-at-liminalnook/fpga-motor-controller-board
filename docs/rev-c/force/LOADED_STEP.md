@@ -2,7 +2,7 @@
 
 **Use 1 gram-force (gf) as the next target for a strong grip.** At 4.5 newtons per finger, all 24 simulated pairs using calibrated marks changed their squeeze by that amount in both directions within a 25% tolerance. Nineteen kept each finger within ±0.25 gf of the requested force as well. At a tenth of a gram-force only two passed. These results describe the model, with the [separate low-force probe](GLIDE.md) reserved for gentle first contact.
 
-[Try the size and timing controls](index.html#increments) · [Full trials](../../../revc/force/evidence/loaded_step.csv) · [Both directions](../../../revc/force/evidence/loaded_summary.csv) · [Direction readings](../../../revc/force/evidence/discern.csv)
+[Allow more settling time](SETTLING.md) · [Compare installed price](GRIP_PRICE.md) · [Try the size and timing controls](index.html#increments) · [Full trials](../../../revc/force/evidence/loaded_step.csv) · [Both directions](../../../revc/force/evidence/loaded_summary.csv) · [Direction readings](../../../revc/force/evidence/discern.csv)
 
 ## Fixed fingers often changed force more cleanly but missed the starting force
 
