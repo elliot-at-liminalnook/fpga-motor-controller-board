@@ -209,8 +209,8 @@ FIELD(rim_phase, 0.)       // rad, clocking of post array
 FIELD(rim_scale, 0.)       // fractional variation of opposing post stiffness
 
 // Additional electrodynamic transducer. Motor, carrier, foot and plate
-// are distinct coordinates. The four attachments are defined in voice.hpp.
-FIELD(voice, 0.)         // 1 frame, 2 spring, 3 reaction, 4 cap, 5 and 6 carried
+// are distinct coordinates. The attachments are defined in voice.hpp.
+FIELD(voice, 0.)         // 1 frame, 2 spring, 3 reaction, 4 cap, 5 and 6 carried, 7 sum
 FIELD(voice_ratio, 0.)   // ratio of coil displacement to relative movement
 FIELD(voice_kg, 0.)      // moving armature
 FIELD(voice_ohm, 0.)
@@ -222,3 +222,25 @@ FIELD(rod_k, 0.)         // N/m between lever and coil
 FIELD(rod_b, 0.)         // N s/m
 FIELD(voice_gain, 1.)    // realised terminal V per indicated V
 FIELD(voice_pad, 0.)     // optional second displacement ratio across cap
+
+// Four light compression springs between the existing eight posts.
+// A positive setup compresses a spring when the film is flat.
+FIELD(laces, 0.)       // radius, m
+FIELD(lace_phase, 0.) // clocking relative to x, radians
+FIELD(lace_k0, 0.)    // N/m, zero omits one spring
+FIELD(lace_k1, 0.)
+FIELD(lace_k2, 0.)
+FIELD(lace_k3, 0.)
+FIELD(lace_x0, 0.)    // m, initial compression or negative clearance
+FIELD(lace_x1, 0.)
+FIELD(lace_x2, 0.)
+FIELD(lace_x3, 0.)
+FIELD(lace_many, 0.)    // 1 for eight guides, 0 for four
+FIELD(lace_k4, 0.)
+FIELD(lace_k5, 0.)
+FIELD(lace_k6, 0.)
+FIELD(lace_k7, 0.)
+FIELD(lace_x4, 0.)
+FIELD(lace_x5, 0.)
+FIELD(lace_x6, 0.)
+FIELD(lace_x7, 0.)

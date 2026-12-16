@@ -123,3 +123,6 @@ FIELD(fine_scale, 0.)      // gain as determined by the controller
 FIELD(fine_full, 0.)       // clipped demand
 FIELD(fine_stroke, 0.)     // inferred travel per newton
 FIELD(fine_base, 0.)       // command at start of segment
+FIELD(lace_peak, 0.)      // largest guide spring force this frame in N
+FIELD(lace_travel, 0.)    // largest guide spring shortening this frame in m
+FIELD(lace_count, 0.)     // number of seated guide springs at frame end

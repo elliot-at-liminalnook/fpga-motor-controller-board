@@ -361,3 +361,16 @@ For the worst seating mismatch use `rocking.strike(23,6,refine=4)` and the same 
 ### Separate actuator and unexpected changes
 
 Run `python3 -B -m revc.force.voice`, `python3 -B -m revc.force.flick` and `python3 -B -m unittest revc.force.tests.test_voice` from the root in order. [Why the force path matters](../../docs/rev-c/force/VOICE.md) describes the independent oscillator calculation and its limitations. For the off-centre pressure spike use `flick.trace(2,flick.FEATHER)` with the default law and device seed. The returned model metadata gives the first command change in `start`. The pressure peak near frame 1247 of that segment is an internal impact. Inspect the frame peak as well as its mean. Calibration, the main current controller and sensing follow the same path as the full rocking simulation. Keep the motion of the base fixed for this extension.
+
+### Replay the tip under changing pressure
+
+Run these from the root with one numerical thread. [Edge support](../../docs/rev-c/force/GUIDERS.md) explains which change helped and which failure returned. For a single replay compare `skirt.setup(2,skirt.FEATHER,shape=None)` with the same call using `flange.EIGHT`. The second return value is the complete trace. Inspect `peak`, `least`, `post_peak`, `estimated` and `tilt`.
+
+```bash
+python3 -B -m revc.force.skirt
+python3 -B -m revc.force.flange
+python3 -B -m revc.force.toecheck
+python3 -B -m unittest revc.force.tests.test_skirt
+```
+
+`pretension.py` integrates the plate energies separately from the mechanical solver. The flange command cross-checks vertical movement with the Bessel solution and increases the angular model's radial resolution from 18 to 32 terms for comparison.

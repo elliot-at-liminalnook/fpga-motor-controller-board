@@ -2,6 +2,8 @@
 
 **Active work is [precision force control](FORCE-PLAN.md).** The owner set a new research and simulation window from December 15 at 18:21:53 UTC through December 16 at 18:21:53 UTC. The prior study below is the baseline at `e33eba8`. No physical work is authorized.
 
+A [change from 0.75 to 1.25 gf](docs/rev-c/force/GUIDERS.md) produced a 6.38 gf peak even after a good landing. The 7 mm film support with deeper backing kept contact on all 24 varied sequences and reached 1.71 gf at worst. Eleven passed the tracking screen. A [fixed second drive](docs/rev-c/force/VOICE.md) helped some firm grips and degraded others. These are simulated comparisons.
+
 The [wide pad](docs/rev-c/force/ROCKING.md) peaked 35 to 63 ms after touch when it hit its own backing in six overshoot cases. Lower gain cut the worst force on 48 fresh simulated devices in five conditions from 1.62 to 1.28 gram-force on a 1 gram-force request. One hold approached the error limit. The new model includes tilt about one axis and needs independent physical confirmation.
 
 A [vented two-stage contact](docs/rev-c/force/CUSHION.md) passed 18 of 18 simulated centred grips at 10.5 N with quarter gram-force adjustments during the light phases. Only 10 finished within the provisional 8 mm stroke. A 2 ms disturbance changed load by up to 9.20 gram-force. A [shifted contact](docs/rev-c/force/GUIDANCE.md), trapped air and clipped acceleration still challenge this design.

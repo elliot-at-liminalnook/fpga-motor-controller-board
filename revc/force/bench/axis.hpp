@@ -119,6 +119,7 @@ struct Axis {
         double bridge=0., apparent=0., dead_load=0., guide=0., face_mean=0.;
         auto& rim=p.joint.rim;
         rim.moment=rim.peak=rim.excursion=0.;
+        rim.strain=rim.thrust=0.;
         require(!w.rim || !(u.tangent || u.tangent_inc || u.offset_inc || u.spin || u.spin_rate),
             "rim uses fixed normal contact");
         face_mean=.5*rim.point();
@@ -215,6 +216,7 @@ struct Axis {
         y.moment=rim.moment/steps;
         y.rim_bound=rim.excursion;
         y.post_peak=rim.peak;
+        y.lace_peak=rim.thrust; y.lace_travel=rim.strain; y.lace_count=rim.attached;
         y.under=w.under_mass ? p.joint.under.z : p.joint.foot;
         y.under_speed=w.under_mass ? p.joint.under.speed : p.joint.heel;
         y.acc_clip=distal.clip;
