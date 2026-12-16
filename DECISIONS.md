@@ -1,5 +1,11 @@
 # Motor controller decision record
 
+**D-F35 · engineering experiment, December 16 UTC.** Use [lateral travel](docs/rev-c/force/ALIGNMENT.md) to separate object drift from tilt. Presenting the object again after this measurement improved the guided 4.5 N grip from 1/24 to 10/24. A two-count bias passed only one case despite accurate average pressure across all 24. Preserve measurement faults and compare rotation in air before relying on this fixture.
+
+**D-F34 · engineering experiment, December 16 UTC.** Keep a [smoother approach and stationary angle estimate](docs/rev-c/force/GLIDE.md). One older visit averaged 0.025007 gram-force during 80 ms while spending 42.85 ms off the surface. Preserve peak, continuous touch, release and [shared sensor faults](docs/rev-c/force/WATCH.md). A shared bad gain before contact evaded the first monitor.
+
+**D-F33 · engineering comparison, December 16 UTC.** Use the [same held Revision C command](docs/rev-c/force/COMMON.md) to compare the current implementations. Repetition and calibration cut the moving finger's late median error to 0.106 gram-force. The processor difference was smaller than the largest change under numerical refinement. Keep first-cycle error and unexpected contact separate from this result.
+
 **D-F32 · engineering limit, December 16 UTC.** Check [balance at both contacts](docs/rev-c/force/DISTRIBUTION.md) before specifying equal fingertip forces. Only 16 of 48 original load cases permit ±0.25 gram-force at both contacts in steady equilibrium with a guide. Just four permit it for a centred, freely turning object. Keep the original scores. Test reorientation or independent support before changing the accuracy target.
 
 **D-F31 · engineering estimate, December 16 UTC.** Compare a [lifting finger with mixed conversion](docs/rev-c/force/COST.md) first. The $93 premium for six high precision channels improved the stiffness estimate but left the fixed lift counts unchanged. Treat the $119 fast correction option and $485 separate probe as task-specific alternatives. Count assembly, calibration and the rest of the installed drive. No component has been selected.
