@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:; font-src 'none'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>One gram at a time · Precision force study</title>
+<style>/* REVIEW_STYLE */</style>
+</head>
+<body>
+<a class="skip" href="#replay">Skip to experiments</a>
+<header class="bar">
+  <div class="wrap">
+    <a href="#top" class="brand"><svg aria-hidden="true" width="34" height="32" viewBox="0 0 34 32">
+      <g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linejoin="round">
+        <path d="M12 3H7L2 8v13l5 5h5v-7H8V10h4M22 3h5l5 5v13l-5 5h-5v-7h4V10h-4"/>
+        <path d="M17 8v22" stroke-dasharray="2 4" opacity=".4"/>
+      </g><circle cx="17" cy="15" r="4" fill="var(--true)"/></svg>
+      <span>Force control</span>
+    </a>
+    <nav aria-label="Study"><a href="#replay">Replays</a><a href="#geometry">Grip physics</a><a href="#increments">Tiny steps</a><a href="#choices">Design</a><a href="#cost">Cost</a><a href="#evidence">Evidence</a></nav>
+    <span class="hold"><i></i>Simulation only</span>
+  </div>
+</header>
+<main class="wrap" id="top">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Robotics &nbsp;/&nbsp; Revision C &nbsp;·&nbsp; 16 Dec 2026</div>
+      <h1>One gram <em>at a time</em></h1>
+      <p>The simulated fingers adjusted their grip by one gram-force even when the object slipped. In a separate test of 24 lifts, <a href="#balance">adjusting finger height</a> raised the number that carried the block with accurate force from 2 to 19.</p>
+    </div>
+    <div class="punches">
+      <div class="eyebrow">The same 48 lift trials</div>
+      <div id="punch"></div>
+      <a href="#matrix">Inspect the individual lifts <span aria-hidden="true">↘</span></a>
+    </div>
+  </div>
+  <div id="failure" role="alert" hidden></div>
+  <noscript>Open this study in a browser with JavaScript enabled to explore the experiments. The <a href="FINDINGS.md">written findings</a> remain available offline.</noscript>
+  <section id="replay" class="stage" aria-labelledby="replayHeading">
+    <h2 class="visually" id="replayHeading">Explore a simulated grip</h2>
+    <div class="experiments" role="group" aria-label="Choose experiment" id="topics">
+      <button data-group="lift">Lift &amp; slip</button>
+      <button data-group="level">Balance</button>
+      <button data-group="cycle">Light to strong</button>
+      <button data-group="rapid">Fast changes</button>
+      <button data-group="probe">First touch</button>
+      <button data-group="wave">Revision C</button>
+    </div>
+    <div class="experiment" id="experiment">
+      <div class="setup">
+        <div><h2 id="expTitle"></h2><p id="expHint"></p></div>
+        <div id="selection" class="selects"></div>
+      </div>
+      <div class="scope">
+        <div class="instrument">
+          <div class="eyebrow" id="schematicTitle">Contact view</div>
+          <div id="machine" aria-hidden="true"></div>
+          <dl class="measures" id="readings"></dl>
+          <p class="micro" id="schemeNote"></p>
+        </div>
+        <div class="charts">
+          <div class="chartHead"><div id="views" class="seg" role="group" aria-label="Force view"></div>
+            <label class="estimate"><input id="estimateOn" type="checkbox" checked> Show estimate</label>
+            <label class="smallSelect" id="sideLabel"><span class="visually">Which finger</span><select id="side">
+              <option value="mean">Finger average</option><option value="left">Left finger</option><option value="right">Right finger</option>
+            </select></label>
+          </div>
+          <div id="traceLegend" class="legend"></div>
+          <div class="traces" id="traceArea">
+            <canvas id="signals" aria-label="Force and motion versus time. Move the time slider to inspect values." role="img"></canvas>
+          </div>
+          <div class="aux">
+            <label class="smallSelect"><span class="visually">Second chart</span><select id="second"></select></label>
+            <div class="legend" id="secondLegend"></div>
+          </div>
+        </div>
+      </div>
+      <div class="micro overlayNote" id="twinNote" hidden></div>
+      <div class="transport">
+        <button id="play" aria-label="Play selected interval"><span aria-hidden="true">▶</span> Play</button>
+        <input id="cursor" type="range" min="0" max="100" step="1" value="0" aria-label="Simulated time">
+        <span id="time" class="number"></span>
+        <label class="smallSelect"><span class="visually">Playback speed</span>
+          <select id="speed"><option value=".01">1/100×</option><option value=".05" selected>1/20×</option>
+            <option value=".25">1/4×</option><option value="1">1×</option></select></label>
+      </div>
+      <div class="rangebar">
+        <div class="seg" id="windows" role="group" aria-label="Time window"></div>
+        <button class="plain" id="zoom">Zoom at cursor</button>
+      </div>
+      <div class="explain"><div><strong id="outcome"></strong><span id="finding"></span></div>
+        <a id="traceNote" href="TAKE_WEIGHT.md">Experiment notes ↗</a></div>
+      <details class="method">
+        <summary>How to read this replay</summary>
+        <div class="cols">
+          <div><p id="method"></p><p id="methodExtra"></p></div>
+          <div><p>Each point covers 50 microseconds. The plot keeps fast changes when several samples share a pixel. Use the time slider’s arrow keys to move one sample. The lower chart can also compare two runs on the same clock. The mechanism is a schematic with exaggerated small movements.</p>
+            <p><strong>1 gram-force (gf)</strong> is the weight of a gram at standard gravity, about 9.81 millinewtons. A newton (N) equals about 102 gf. Force here means the push perpendicular to a contact.</p>
+            <p id="record"></p></div>
+        </div>
+      </details>
+    </div>
+    <div id="announcement" aria-live="polite" class="visually"></div>
+  </section>
+
+  <section id="matrix" class="chapter liftChapter">
+    <div class="heading"><div class="eyebrow">01 &nbsp; / &nbsp; The grip test</div>
+      <h2>Where the ten lifts went wrong</h2>
+      <p>Four conditions replay the same twelve devices. Each test includes a second run that leaves out the one gram-force step. Both runs must carry the object. Select a square to see what failed.</p>
+    </div>
+    <div class="two unequal">
+      <div>
+        <div id="matrixBar" class="seg" role="group" aria-label="Current controller"></div>
+        <div class="gridTrials" id="gridTrials"></div>
+        <div class="key"><span><i class="both">✓</i>Carried and accurate</span><span><i class="carried">≈</i>Carried, uneven force</span><span><i class="lost">×</i>Transport failed</span></div>
+        <p class="micro">Each column is a simulated hand and object. The 4 and 4.5 N lifts add 240 ms to the motion. The 5 N lift adds 120 ms. A lower friction coefficient (μ) means less grip.</p>
+      </div>
+      <div id="trialDetail" class="note" aria-live="polite"></div>
+    </div>
+    <p class="caption">The two current controllers produced the same transport and accuracy verdicts. The simulated drives share the same mechanical model. <a href="CLOCK.md">What the FPGA ran</a> · <a href="TAKE_WEIGHT.md">How we judged a lift</a></p>
+  </section>
+
+  <section id="geometry" class="chapter">
+    <div class="heading"><div class="eyebrow">02 &nbsp; / &nbsp; Static calculation</div>
+      <h2>What does one degree cost?</h2>
+      <p>When both sides of a block tilt together, gravity pushes harder against one finger. See whether two fingertips could apply the same force, even with perfect electronics.</p>
+    </div>
+    <div class="physics">
+      <div class="adjust">
+        <div class="seg" id="examples" role="group" aria-label="Geometry examples"></div>
+        <label>Object mass <output id="massV" for="mass"></output><input type="range" min="10" max="660" step="5" value="360" id="mass"></label>
+        <label>Face tilt <output id="angleV" for="angle"></output><input type="range" min="0" max="15" step=".01" value="1" id="angle"></label>
+        <label>Target per finger <output id="gripV" for="grip"></output><input type="range" min=".5" max="8" step=".05" value="4" id="grip"></label>
+        <label>Friction coefficient <output id="muV" for="mu"></output><input type="range" min=".2" max="1" step=".01" value=".55" id="mu"></label>
+      </div>
+      <div id="angles" class="sketch"></div>
+      <div class="answer" id="equilibrium" aria-live="polite"></div>
+    </div>
+    <details class="formula"><summary>Why changing the controller cannot remove this difference</summary>
+      <div class="cols">
+        <div><p>Imagine looking along a line perpendicular to the faces. Friction acts along the faces, so its contribution along that line is zero. The two pushes must differ by the part of the weight pointing along that line.</p>
+          <p class="equation">Best possible error ≥ mass in g × |sin(tilt)| / 2 &nbsp; gf</p></div>
+        <div><p>The calculation also checks traction and an 8 N horizontal drive limit. The two contact points are equally far from the centre and at the same height. Each supports half the weight. A sliding contact, a turning object or a third support changes the calculation.</p>
+          <a href="PROJECTION.md">Derivation</a> · <a href="DISTRIBUTION.md">What the 48 tilts allow</a> · <a href="ALIGNMENT.md">Reorientation trials</a></div>
+      </div>
+    </details>
+    <div class="observation" id="orientation"></div>
+    <details class="formula"><summary>Which alignment estimates help?</summary>
+      <div class="cols" id="turns"></div>
+    </details>
+    <section id="balance" class="activeTilt">
+      <div class="heading"><h3>What if the object can turn in your hand?</h3>
+        <p>The guide lets go 1 mm above the table. A small motor can move one finger up and the other down. Try changing the position of the weight inside the object.</p></div>
+      <div class="cols">
+        <div>
+          <div class="seg" id="centre" role="group" aria-label="Horizontal mass offset"></div>
+          <div id="postures"></div>
+        </div>
+        <div>
+          <label for="methodTilt">How to balance the grip</label>
+          <select id="methodTilt"></select>
+          <div class="observation" id="heldLevel" aria-live="polite"></div>
+          <p class="micro">Each group has the same 24 simulated objects at 4.5 N per finger with a friction coefficient of 0.50. Extra prices include one shared motor, sensors and labor per pair. They exclude the robot body and common power supply.</p>
+          <p><a href="#replay/level_search">Watch case 34</a> · <a href="FREE_LIFT.md">Free lift</a> · <a href="LEVEL.md">Moving fingers</a></p>
+        </div>
+      </div>
+      <details class="formula" id="textureScale">
+        <summary>Can we use the same motion to calibrate the surface readers?</summary>
+        <div class="cols">
+          <div>
+            <div class="seg" id="calPanel" role="group" aria-label="Surface reader test group"></div>
+            <div id="calibration" aria-live="polite"></div>
+          </div>
+          <div>
+            <p>During a light inspection, the fingers travel 3 mm along the block and return. Both optical readers should see the same distance. The controller uses that known motion to correct the scale and reset the origin on each side.</p>
+            <p>The bars count lifts meeting all the force and transport checks. Each comparison uses the same block before and after the reading error. The second group also changes internal weight distribution. <a href="FLOW_GAIN.md">Calibration and failures</a></p>
+          </div>
+        </div>
+      </details>
+    </section>
+    <section id="increments" class="activeTilt">
+      <div class="heading">
+        <h3>How small a change can you pick out?</h3>
+        <p>Imagine holding a block with 459 gf on each side. Try to tell apart three recordings. One asks for a little more, one a little less, and one makes no change. The observer knows when to look and the possible size.</p>
+      </div>
+      <div id="smallSize" class="seg" role="group" aria-label="Requested change per finger"></div>
+      <div class="selects">
+        <label>Mechanism<select id="smallDesign"></select></label>
+        <label>When to read the change<select id="observeAt"></select></label>
+      </div>
+      <div class="cols" aria-live="polite">
+        <div id="recognition"></div>
+        <div id="tinyResult"></div>
+      </div>
+      <p>With marks, <a href="SETTLING.md">waiting 200 ms longer</a> before a 0.1 gf change raised complete grips from 2 to 10 of 24. Only one of those ten held fluctuation within 0.05 gf. A <a href="LOADED_MOTION.md">25 µm wrist movement</a> also changed force after the wrist stopped.</p>
+      <p class="micro">Each score counts the same 24 objects. Reading the direction quickly and holding the exact force later are different tests. The right column always uses settled windows. <a href="LOADED_STEP.md">How we tested smaller steps</a></p>
+      <details class="formula" id="priceSensitivity">
+        <summary>When is the extra height motor worth its cost?</summary>
+        <p id="jobRequest"></p>
+        <div class="selects">
+          <label>Allowed error on each finger<select id="pressureBand"></select></label>
+          <label>Compare by<select id="compareBy"></select></label>
+        </div>
+        <div class="cols" aria-live="polite">
+          <div id="gripCosts"></div>
+          <div id="costReason"></div>
+        </div>
+        <p class="micro">This comparison changes only the absolute error allowance. The study above always uses ±0.25 gf. Estimates cover two lifting fingers and the indicated mechanism in a batch of four pairs. <a href="GRIP_PRICE.md">Check costs and limits</a></p>
+      </details>
+    </section>
+  </section>
+
+  <section id="choices" class="chapter">
+    <div class="heading"><div class="eyebrow">03 &nbsp; / &nbsp; Proposed design</div>
+      <h2>Give the finger and the probe different jobs</h2>
+      <p>Use a geared finger with force sensing at the pad for a strong grip. Add a small second drive for quick corrections if the task calls for it. Give the lightest touches a separate spring and moving coil.</p>
+    </div>
+    <div id="devices" role="group" aria-label="Design comparison" class="experiments"></div>
+    <div id="compare" class="compare"></div>
+    <div class="observation" id="reality"></div>
+    <details class="formula" id="prepare"><summary>How much can 3 ms of advance notice buy?</summary>
+      <p>A finger is already pressing with 4 N. A 50 Hz wave of ±2.04 gf is about to begin. Compare the first 20 ms on the same 12 simulated fingers with both starting directions. The processor runs the C current calculation on the host.</p>
+      <div class="seg" id="padScale" role="group" aria-label="Contact compliance coefficient"></div>
+      <div class="cols" aria-live="polite">
+        <div id="firstPeriod"></div>
+        <div id="prepay"></div>
+      </div>
+      <p class="micro">Softer and firmer multiply the model’s pad compliance coefficient by 1.25 and 0.80. Practice uses the original setting. This scheduled test gives no advance warning of an unexpected collision. <a href="OPENING.md">Inspect onset, faults and timing</a></p>
+    </details>
+  </section>
+
+  <section id="limits" class="chapter">
+    <div class="heading"><div class="eyebrow">04 &nbsp; / &nbsp; Independent protection</div>
+      <h2>The same reversal can be right or dangerous</h2>
+      <p>At 139.50 ms the arm could either continue or pull away. A second calculation uses its authorized plan and a contact reading to decide. Try changing the information it gets.</p>
+    </div>
+    <div id="faults" role="group" aria-label="Command check" class="seg"></div>
+    <div class="monitor">
+      <div>
+        <div class="flows" id="flows"></div>
+        <label class="eventTime">Time since decision <output for="elapsed" id="decisionTime"></output>
+          <input type="range" min="-10" max="40" step="1" value="0" id="elapsed"></label>
+        <p class="micro" id="actual"></p>
+      </div>
+      <div id="monitor" aria-live="polite"></div>
+    </div>
+    <p class="caption">Passing this check never authorizes operation. The monitor still depends on the validity of its inputs. <a href="PERMISSION.md">Monitor evidence</a> · <a href="AFTER_TRIP.md">After a stop</a> · <a href="ISOLATION.md">Power interruption</a></p>
+    <div class="observation" id="guardrail"></div>
+    <section id="twoFaults" class="activeTilt">
+      <div class="heading">
+        <h3>When the scale and the force sensor agree and both are wrong</h3>
+        <p>The probe loses half its force sensitivity in 20 ms. Its position scale also misses whole counts. The controller keeps pushing. Motion itself generates voltage in the coil, giving us another way to check travel.</p>
+      </div>
+      <div class="cols">
+        <div>
+          <div class="seg" id="faultPairs" role="group" aria-label="Probe arm"></div>
+          <div id="pairedBars"></div>
+          <p class="caption"><a href="#replay/travel_paired0">Watch arm 0 without the check</a> · <a href="#replay/coil_paired0">Watch the intervention</a></p>
+        </div>
+        <div>
+          <label for="sensorChoice">Try a different voltage reader in replay</label>
+          <select id="sensorChoice"></select>
+          <div id="faultCompare" class="observation" aria-live="polite"></div>
+        </div>
+      </div>
+      <p class="micro">The bars include motion after the drive stops. The voltage reader menu only rechecks earlier recordings. Nine joint faults here include related cases on five arms. A correctly timed warning comes after the fault begins and before the first excess. <a href="COIL_MOTION.md">Moving test</a> · <a href="COIL_DRIFT.md">Drift and limits</a></p>
+    </section>
+  </section>
+
+  <section id="cost" class="chapter">
+    <div class="heading"><div class="eyebrow">05 &nbsp; / &nbsp; Installed estimates in USD</div>
+      <h2>What the extra precision buys</h2>
+      <p>Price one powered hinge in a 24-axis system or a probe on an existing arm. The labor, custom parts and drive allocations are estimates. No supplier has quoted a finished finger.</p>
+    </div>
+    <div class="selects costControls">
+      <label>Equipment<select id="build"></select></label>
+      <label>Cost scenario<select id="rates"></select></label>
+    </div>
+    <div class="two" id="bill"></div>
+    <details class="formula">
+      <summary>What changes across a robot?</summary>
+      <div class="cols" id="whole"></div>
+    </details>
+    <p class="caption"><a href="COST.md">Read the assumptions</a> · <a href="../../../revc/force/shop.csv">Parts and labor</a> · <a href="../../../revc/force/evidence/shop_tasks.csv">Performance per dollar</a></p>
+  </section>
+
+  <section id="evidence" class="chapter">
+    <div class="heading"><div class="eyebrow">06 &nbsp; / &nbsp; Evidence &amp; next tests</div>
+      <h2>Where the model needs a real measurement</h2>
+      <p>All controller results here come from offline experiments. The external records below describe other people’s hands, robots and apparatus.</p>
+    </div>
+    <div class="two">
+      <div class="measured">
+        <div id="datasets" class="seg" role="group" aria-label="Measured records"></div>
+        <div id="measurement"></div>
+      </div>
+      <div class="note">
+        <h3>Three tests worth doing first</h3>
+        <ol>
+          <li><strong>Measure both fingertips independently.</strong> Compare the entire grip and an identical run without the small change. Record angle, sideways force and slip.</li>
+          <li><strong>Try the light probe on different surfaces.</strong> Check the first peak, sticking on release, drift and vibration using a second instrument underneath the object.</li>
+          <li><strong>Challenge the shutdown path separately.</strong> Measure detection, current decay, residual force and mechanical support when the drive loses power.</li>
+        </ol>
+        <p>These are future validation needs. All physical work remains on hold.</p>
+      </div>
+    </div>
+    <div class="reading">
+      <a class="action" href="FINDINGS.md">Read the engineering assessment ↗</a>
+      <a href="../../../revc/force/README.md">Reproduce the tests</a>
+      <a href="SOURCES.md">Research and attribution</a>
+    </div>
+    <details class="formula"><summary id="libraryTitle">Experiment library</summary><div id="library"></div></details>
+    <p class="micro" id="identity"></p>
+  </section>
+</main>
+<footer><div class="wrap">Offline research · 15–16 December 2026 <a href="#top">Back to top ↑</a></div></footer>
+<script id="findings" type="application/json">@@FINDINGS@@</script>
+<script id="replays" type="application/json">@@REPLAYS@@</script>
+<script>/* REVIEW_SCRIPT */</script>
+</body></html>

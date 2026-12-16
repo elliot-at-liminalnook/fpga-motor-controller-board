@@ -1,10 +1,24 @@
 # Verification and acceptance
 
-**All ten gates remain open.** Use the [C requirement matrix](docs/rev-c/COVERAGE.md) and [independent readback](docs/rev-c/FINDINGS.md) together. Run `python3 -B -m revc.check` from the project root with heavy jobs serialized. Keep the earlier A and B results frozen. Follow the [scope and dependency notes](revc/README.md).
+**All ten gates remain open.** Use the [C requirement matrix](docs/rev-c/COVERAGE.md) and [independent readback](docs/rev-c/FINDINGS.md) together. The command `python3 -B -m revc.check` applies to the original C checkpoint. Use the checks below on the extended branch. Run heavy jobs serially. Keep the earlier A and B results frozen. Follow the [scope and dependency notes](revc/README.md).
+
+**Check the force study separately on the extended branch.** Follow the [replay guide](revc/force/README.md) and [limitations](docs/rev-c/force/FINDINGS.md). From the root, set `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1`. Run the following serially.
+
+```sh
+python3 -B -m revc.force.baseline
+python3 -B -c 'from revc.check import documents; documents()'
+python3 -B -m unittest discover -s revc/force/tests -t .
+python3 -B -m revc.force.check_report
+python3 -B -m revc.force.screen_check
+```
+
+The [new-finger comparison](revc/force/README.md#check-the-longer-correction-on-another-set-of-fingers) separates a scheduled correction and its early force from unexpected contact. Preserve the original onset cases, all 37 periods, and both a correct and corrupted supervisor reference. A permitted average cannot replace the existing instantaneous protection checks.
+
+The baseline checks the preserved source and receipts. Unit tests include deliberately defective observations, independent calculations and selected reruns. The report checker reads embedded waveforms, hashes and local links. Browser checks use a disposable Chromium profile. Use the [full replay commands](revc/force/README.md#verify-the-offline-report) for fresh motion data. Keep the held designs untouched. A comparison against a reported value alone cannot verify the sensor or the force on the object.
 
 **Use matching force tests.** The [shortlist readback](docs/rev-c/SHORTLIST.md) checks 217,600 frames from the two control paths. Evaluate the torque at the load against the reference and keep missed faults separate from normal tracking. Check the [decision views](docs/rev-c/REVIEW.md) after changing any motion, power, price or command record.
 
-**Verify the [recorded C results](revc/evidence/study-replay.csv).** Run `python3 -B -m revc.receipt --history` with the study history available. The [receipt](revc/README.md#check-what-ran-on-december-15) checks the source and evidence tree plus the incremental transcript. Run the serial suite for fresh simulation evidence. Preserve tests with deliberate faults and unresolved results.
+**Verify the [recorded C results](revc/evidence/study-replay.csv).** At the original C checkpoint run `python3 -B -m revc.receipt --history` with the study history available. The [receipt](revc/README.md#check-what-ran-on-december-15) checks the source and evidence tree plus the incremental transcript. Run the serial suite for fresh simulation evidence. Preserve tests with deliberate faults and unresolved results.
 
 **Keep a local correction distinct from a queued target.** Run `python3 -B -m revc.link_latency` and `python3 -B -m revc.command_fit` for the [scheduled response](docs/rev-c/REACTION.md) and [format conflict](docs/rev-c/COMMAND-FIT.md). Require a real retreat, a false command and a frozen sensor in the same integrated test before granting fast response or independent permission credit.
 

@@ -4,6 +4,20 @@
 
 The [requirements](REQUIREMENTS.md#trace-register) and [ten open gates](VERIFICATION.md) still apply. No board development, purchases, fabrication, external distribution, hardware programming or powered work. Preserve earlier designs, archives, failures and license notices. Use verified, compatible open-source tools. Run intensive work serially.
 
+## The force-control investigation reached an architecture recommendation
+
+**Test two coordinated fingers with force sensing at the contacts. Use a separate soft probe for the lightest touch.** The [assessment](docs/rev-c/force/FINDINGS.md), [interactive recordings](docs/rev-c/force/index.html) and [rebuild guide](revc/force/README.md) are the deliverables for the December 15–16 window. The [handover](revc/HANDOVER.md) gives the next comparisons. All force results for this design are simulated.
+
+- On 24 centred 360 g blocks the [signed 1 gf changes](docs/rev-c/force/LOADED_STEP.md) worked at 4.5 N per finger with fixed heights. Requiring the absolute force within ±0.25 gf as well gave 2/24. [A height motor and calibrated marks](docs/rev-c/force/LEVEL.md) gave 19/24. Use [installed price versus task](docs/rev-c/force/GRIP_PRICE.md) to decide whether the extra mechanism is justified.
+- A [200 ms delay](docs/rev-c/force/SETTLING.md) improved the 0.1 gf result from 2 to 10 of 24 marked grips. Only one of those ten kept fluctuation within 0.05 gf in the judged windows. Preserve the [integration sensitivity](docs/rev-c/force/LOADED_STEP.md) and [losses before correction](docs/rev-c/force/OFFCENTRE.md).
+- A [dry probe](docs/rev-c/force/GLIDE.md) on 24 modeled arms held 0.025 gf for 80 ms. Flat, wet and adhering surfaces, power loss, drift and correlated sensor errors are counterexamples to any general rating.
+- Both [current implementations](docs/rev-c/force/COMMON.md) reached 0.106 gf median error late in the same learned waveform. A saved [steady correction](docs/rev-c/force/REPEAT_START.md) still missed every first period in the nominal retest. [Practicing the start](docs/rev-c/force/OPENING.md) reduced initial error. It exposed a reversal that the schedule gate missed in 56 injected cases. Preserve startup, active cancellation and independent contact authorization.
+- The [monitor](docs/rev-c/force/PERMISSION.md) handled 46 legitimate short reversals and rejected the two corresponding wrong reversals in air. Two shared bad measurements can still defeat agreement. All verification and hardware holds remain.
+
+The [scheduled preparation](docs/rev-c/force/OPENING.md) experiment reduced first-period RMS error to 0.129 gf on 12 Arm models. The [longer correction](docs/rev-c/force/index.html#prepare) then brought 11 through every period in both directions. It uses previous visits, a known plan and permission to act early. It cannot pre-empt an unknown contact. [Twelve additional fingers](revc/force/evidence/new_fingers.csv) tested the fixed procedure. Ten met the early limit and every period in both directions at nominal compliance. Two failed at all three contact settings.
+
+The rest of this document preserves the original questions and investigation sequence. The targets below are tests for the study.
+
 ## What would count as progress?
 
 1. Compare actual force at the simulated object with the request and the controller’s estimate. Separate a small change on a large preload from applying a very small absolute force. Report the effective lever arm, bandwidth, observation time, load and uncertainty. Compare steady accuracy, repeatability, ripple, delay, overshoot and failure incidence under explicit test conditions.

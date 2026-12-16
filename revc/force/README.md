@@ -4,7 +4,7 @@
 
 ## First establish the old reference
 
-Use the [Revision C environment](../README.md) including the signed Arm packages and the existing pinned Verilator tools. Run from the repository root. Keep computational work serial. New sources live here and in [the review directory](../../docs/rev-c/force/). Scratch data and large raw records stay in `revc/out/force`. Use Python with NumPy for the independent analysis.
+Use the [Revision C environment](../README.md) including the signed Arm packages and the existing pinned Verilator tools. Run from the repository root. Keep computational work serial. New sources live here and in [the review directory](../../docs/rev-c/force/). Scratch data and large raw records stay in `revc/out/force`. Use Python with NumPy and SciPy for the independent analysis. The [owner report](../../docs/rev-c/force/FINDINGS.md) links each result to a smaller study. The final section below checks the interactive version without rerunning the motion.
 
 ```sh
 export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
@@ -780,3 +780,157 @@ python3 -B -m unittest revc.force.tests.test_ruler revc.force.tests.test_shop
 Read `accepted` for the complete visit. The narrower score `strict_hold` omits arrival, peak and release. In `crossover.csv` a positive shift increases reported position. Motion check bit 262144 (decimal) vetoes a large change. `quieten.csv` varies transmission damping, scale spacing and acceleration correction. Each coupled visit stores one raw archive under `revc/out/force/<experiment>/<case>.npz`.
 
 The [cost study](../../docs/rev-c/force/COST.md) prices the rows in [shop.csv](shop.csv). [shop_tasks.csv](evidence/shop_tasks.csv) associates equipment allowances with the simulated tasks. Compare rows within one question. The [robot view](evidence/shop_whole.csv) adds only the change to the inherited installation. Fixture prices remain separate.
+
+## Separate wrist motion from fingertip force
+
+Build the costed probe with the existing Arm environment. Rebuild `probe_arm` and `quieten` above first when the scratch directory is empty. The [reach study](../../docs/rev-c/force/GLIDE.md) uses 290 and 350 ms reaches. [Timing controls](../../docs/rev-c/force/TIMING_HOLD.md) match the available touch time. The [surface monitor](../../docs/rev-c/force/WATCH.md) needs the original recordings before it can compare stops.
+
+```sh
+nice -n 12 python3 -B -m revc.force.mounted_count
+nice -n 12 python3 -B -m revc.force.glide
+python3 -B -m revc.force.residual
+nice -n 12 python3 -B -m revc.force.clock_check --sample
+python3 -B -m revc.force.surface_watch --review
+nice -n 12 python3 -B -m revc.force.surface_watch
+nice -n 12 python3 -B -m revc.force.timed_hold
+python3 -B -m unittest revc.force.tests.test_glide revc.force.tests.test_surface
+```
+
+Allow substantial time and several gigabytes for the coupled runs. The default commands run every visit. After an interruption `--resume` checks the build, stimulus and archive hashes before reusing completed visits. Do not use this option for a fresh replication. `--readback` on `timed_hold` only checks existing traces. Omit `--sample` on `clock_check` to reconstruct all 106 old clock comparisons. The sample covers cases 1, 5, 36 and 89 with and without a veto. The tables preserve the original qualification criteria even when the later monitor would have intervened.
+
+The [independent force calculation](residual.py) checks against motion over 50 µs intervals. It cannot recover individual mechanical impact peaks. Read `raw_max_gf` and `raw_min_gf` for instantaneous extrema in the final 80 ms, `peak_gf` for the whole visit, `delivered_gf` for the mean at the object and `seen_gf` for the controller's mean estimate. Count frames from zero. Controller action takes place before each mechanical interval. A value of −1 for the trip frame means no recorded trip.
+
+## Compare the same electrical demand and reorient a workpiece
+
+[The common command](../../docs/rev-c/force/COMMON.md) needs the original clamp records and both current controllers. [The orientation study](../../docs/rev-c/force/ALIGNMENT.md) uses the earlier closed-loop lift and the [static limit](../../docs/rev-c/force/DISTRIBUTION.md).
+
+```sh
+nice -n 12 python3 -B -m revc.force.common_command
+nice -n 12 python3 -B -m revc.force.alignment
+python3 -B -m unittest revc.force.tests.test_common_command revc.force.tests.test_alignment
+```
+
+In `common_command.csv`, use `pair_gain` for response to the requested variation, `null_gain` for background vibration, `rms_gf` for the error against the actual held positive command, and `smooth_gf` for the error against the smooth reference. In `repeat_pose.csv`, `allows` is a necessary condition for applying equal normal loads, `held` checks transport, `full_both` also checks absolute force and the two changes, and `complete` adds the preparatory visits.
+
+## Ask whether the scale and spring could both be wrong
+
+The [travel check](../../docs/rev-c/force/EXTENSION.md) reads measured position and force. The [electrical check](../../docs/rev-c/force/COIL_MOTION.md) also reads completed voltage intervals and current. Keep the original coupled arm traces above. The replay flags identify when additional monitors would intervene. Only the new coupled trials include the changed motion after intervention.
+
+```sh
+nice -n 12 python3 -B -m revc.force.extension --review
+nice -n 12 python3 -B -m revc.force.extension
+nice -n 12 python3 -B -m revc.force.coil_motion --review
+nice -n 12 python3 -B -m revc.force.coil_motion
+nice -n 12 python3 -B -m revc.force.coil_drift
+nice -n 12 python3 -B -m revc.force.terminal_sample
+nice -n 12 python3 -B -m revc.force.trend_trial
+python3 -B -m unittest revc.force.tests.test_extension revc.force.tests.test_coil_motion revc.force.tests.test_trend revc.force.tests.test_terminal_sample
+```
+
+Use `--source` on `terminal_sample` to check the local manufacturer PDF listed in [sources](../../docs/rev-c/force/SOURCES.md). The file is optional. The [converter and drift study](../../docs/rev-c/force/COIL_DRIFT.md) compares a fixed rule with trend subtraction on the same stored trajectories. A negative delay from injection means a premature warning. A value of −1 for an event frame means the event never occurred. The 26 additional closed loops use controlled voltage drift. They do not include the full converter model.
+
+## Turn a carried block and check smaller adjustments
+
+Run the [free lift](../../docs/rev-c/force/FREE_LIFT.md) after `alignment`. Keep `windings.csv` and the cost inputs from the mechanism study. The [rocking modes](../../docs/rev-c/force/GRIP_MODES.md) select gains for [moving the fingers in opposite directions](../../docs/rev-c/force/LEVEL.md). The later experiments retain the original histories as controls.
+
+```sh
+nice -n 12 python3 -B -m revc.force.free_lift
+nice -n 12 python3 -B -m revc.force.grip_modes
+nice -n 12 python3 -B -m revc.force.level_study
+python3 -B -m revc.force.level_cost
+nice -n 12 python3 -B -m revc.force.offcentre
+nice -n 12 python3 -B -m revc.force.flow_gain
+nice -n 12 python3 -B -m revc.force.loaded_step
+python3 -B -m revc.force.discern
+python3 -B -m unittest revc.force.tests.test_turning revc.force.tests.test_grip_modes revc.force.tests.test_level_study revc.force.tests.test_flow_gain revc.force.tests.test_loaded_step revc.force.tests.test_discern
+```
+
+Run these programs serially. They compile private copies of the test stand. For diagnosis, `--only 0` on `level_study`, `flow_gain` or `loaded_step` runs the first group. A full run compares the generated tables and receipts with the saved evidence. `--resume` reuses completed groups under the source and parameter hash after interruption. A fresh replication should omit this option.
+
+Read `held` for transport, `step` for the delivered change on both sides and `complete` for the full test. A controller running outside the valid angle range has a named failure, a zero verdict and blank motion metrics. [The inspection test](../../docs/rev-c/force/FLOW_GAIN.md) compares two optical scales. [The smaller changes](../../docs/rev-c/force/LOADED_STEP.md) distinguish an effect caused by the command, a change visible in one grasp and a force within the absolute tolerance.
+
+## Resolve close verdicts and disturb a loaded grip
+
+The [cost comparison](../../docs/rev-c/force/GRIP_PRICE.md) reads `level_cost` and the signed trials. It requires the published counts at ±0.25 gf before comparing alternative jobs. The [time-step study](../../docs/rev-c/force/LOADED_STEP.md) repeats three sensitive ±0.1 gf trials from `loaded_step`. The [settling comparison](../../docs/rev-c/force/SETTLING.md) tests holding a vertical reference and waiting another 200 ms. The [off-centre check](../../docs/rev-c/force/OFFCENTRE.md) compares adding pressure briefly to lifting more slowly. The [motion test](../../docs/rev-c/force/LOADED_MOTION.md) changes the arm path after the command. Run after `loaded_step` and `discern`.
+
+```sh
+python3 -B -m revc.force.grip_price
+python3 -B -m unittest revc.force.tests.test_grip_price
+nice -n 12 python3 -B -m revc.force.step_resolution
+nice -n 12 python3 -B -m revc.force.quiet_step
+nice -n 12 python3 -B -m revc.force.shift_check
+nice -n 12 python3 -B -m revc.force.loaded_motion
+nice -n 12 python3 -B -m revc.force.hold_timing
+python3 -B -m unittest revc.force.tests.test_hold_timing
+python3 -B -m unittest revc.force.tests.test_step_resolution revc.force.tests.test_quiet_step revc.force.tests.test_shift_check revc.force.tests.test_loaded_motion
+```
+
+[Check the waiting rule](../../docs/rev-c/force/SETTLING.md) on the `loaded_motion` objects using the same unperturbed histories. The decision observes only two consecutive 45 ms sensor windows before the command. The four timings are alternative visits to the same 12 simulated objects. The 400 ms deadline forces a choice even if the pressure still changes.
+
+Use `--only 0` for the first object on `quiet_step` or `--resume` to reuse completed trials with matching experiment hashes. Omit both for a new simulation. Every run uses the original contact, transport and scan limits. The motion detector reports 1 for increasing, −1 for decreasing, 0 for unchanged and 2 for an ambiguous pair. It uses no information about command size. The displacement columns compare a scene with and without the arm disturbance. The force adjustment columns compare scenes with and without the change in grip.
+
+## Test the first cycle and loss of permission
+
+Run after `common_command`. The [stored correction](../../docs/rev-c/force/REPEAT_START.md) uses simulation-only copies of both current benches. In the first stage, each copy must reproduce the earlier matched electrical and mechanical series. Each new test uses independently drawn hardware and a separate simulated noise stream after practice.
+
+```sh
+nice -n 12 python3 -B -m revc.force.repeat_transfer
+python3 -B -m unittest revc.force.tests.test_repeat_transfer
+```
+
+Score `first_gf` on the first 20 ms and `actual_rms_gf` on the final four cycles. An empty `settled_ms` indicates the last cycle still exceeded the RMS threshold. The `denied` and `at_difference` fields use 50 µs frames relative to waveform start. A negative index means that event was absent. Denial here removes only the learned correction. Test the main motion and the power path separately.
+
+### Learn the opening movement from prior observations
+
+The [first 80 ms](../../docs/rev-c/force/OPENING.md) have a separate learning test. Run it after `repeat_transfer`. The program builds temporary copies and uses a separate binary cache. The `--resume` option accepts saved trials only with matching input and trial hashes. Use `--explore` to run the Arm cases alone without recording the final tables. Combine it with `--only 0` to test one earlier fixture.
+
+```sh
+nice -n 12 python3 -B -m revc.force.opening
+python3 -B -m unittest revc.force.tests.test_opening
+```
+
+The first 400 samples have an independent calculation of the planned addition. The `reversed` trials deliberately invert that correction while preserving the original force command. The extra witness reads a simulated independent plan and only reports a mismatch. It has no authority over the simulated motor.
+
+The [additional preview trial](../../docs/rev-c/force/OPENING.md) needs the saved `opening` tables. It permits the Arm model to begin a bounded correction 3 ms before the scheduled pattern. Score the force at 4 N throughout those 3 ms and preserve the run with an altered request. The original comparison starts exactly on the requested frame. The preview simulation also checks the addition against a separate approved sequence through the first 20 ms. That version can veto the added contribution before the force controller acts. Run the independent and shared sign errors together.
+
+```sh
+nice -n 12 python3 -B -m revc.force.preview
+python3 -B -m unittest revc.force.tests.test_preview
+```
+
+Run the [longer correction](../../docs/rev-c/force/OPENING.md) after preview. It changes the trial memory from 1,600 to 4,000 samples in a temporary copy. Score all 37 periods separately and keep the failed periods.
+
+```sh
+nice -n 12 python3 -B -m revc.force.duration
+python3 -B -m unittest revc.force.tests.test_duration
+```
+
+### Check the longer correction on another set of fingers
+
+Run `new_fingers` after `duration`. The extended table, filter, timing and error thresholds stay fixed. Each new finger still gets six signed practice pairs at the nominal contact. The control uses a separately built copy without an early interval. The zero-contribution history of the new build must match that executable. Use the [original error definitions](../../docs/rev-c/force/OPENING.md) and keep the first interval separate from the 37-period score.
+
+```sh
+nice -n 12 python3 -B -m revc.force.new_fingers
+python3 -B -m unittest revc.force.tests.test_new_fingers
+```
+
+## Verify the offline report
+
+Open [the report](../../docs/rev-c/force/index.html) locally. All controls and plotted data work without a server. Keep adjacent notes and evidence in place for the links. The following checks require no experiment scratch files. The browser check runs Chromium headless and uses an isolated, temporary profile.
+
+```sh
+python3 -B -m revc.force.check_report
+python3 -B -m unittest revc.force.tests.test_report
+python3 -B -m revc.force.screen_check
+```
+
+The page stores the 20 kHz recordings directly. The checker decodes them against the channel receipts in `evidence/precision_*.json`. Each channel has separate hashes for the original double-precision values and the rounded display integers. The replay generator checks rounding to half of the least displayed unit before accepting the compressed series. Individual charts keep their own units. Enlarging a chart cannot increase the resolution of the source sensor.
+
+For a full comparison, rebuild the experiments above, including `common_command` and the coupled probes. Then run these two commands in order.
+
+```sh
+nice -n 12 python3 -B -m revc.force.replays
+python3 -B -m revc.force.report --fresh
+```
+
+This path recreates the motion and grip extracts, reads and checks the raw probe and common command signals, and requires the reconstructed page to match the committed page byte for byte. Use `--only` with `cycle`, `lift`, `rapid`, `wave`, `probe` or `level` to diagnose one recording family. After an intentional change to the notes or interface, update the page and its receipt with `python3 -B -m revc.force.report --record` and repeat all three offline checks. That edit command still verifies the old embedded recordings. Regenerate changed recordings from scratch and use `--record --fresh` only after reviewing the new evidence.

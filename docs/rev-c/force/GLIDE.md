@@ -4,6 +4,19 @@
 
 These are simulations of an upright, calibrated tool over a stationary, rounded, non-sticking surface. They establish a candidate for a bench experiment. The proposed motion assumes a stiff, well-damped arm. Uncontrolled motion, adhesion and several common sensor faults remain open.
 
+## The first peak can arrive before the controller declares a touch
+
+The [24 successful mounted trials](../../../revc/force/evidence/glide.csv) in the interval and fresh interval groups took 6.60 to 11.40 ms from first physical contact to a declared touch. The median was 8.55 ms. Compare four recordings on arm 9. Each time below starts at that run's first physical contact, with 0.05 ms between saved frames.
+
+| Arm 9 | Declared touch | Highest force | Time of highest force |
+|---|---:|---:|---:|
+| [Original reach with combined signals](index.html#replay/fused259) | 1.95 ms | 0.15169 gf | 0.60 ms |
+| [Original reach with interval feedback](index.html#replay/original_interval9) | 5.05 ms | 0.03699 gf | 1.25 ms |
+| [Smoother reach without interval feedback](index.html#replay/same_time9) | 6.75 ms | 0.02794 gf | 1.35 ms |
+| [Smoother reach with interval feedback](index.html#replay/interval9) | 8.80 ms | 0.02781 gf | 20.45 ms |
+
+The original peak arrived before the controller could act on the declaration. The revised approach left 11.65 ms between declaration and peak. Peak force fell by 82% even though detection took longer. Both motion and feedback changed between the first and last rows. Either intermediate intervention brought the peak under the ceiling here, before touch detection. Timing alone cannot attribute the improvement to action after detection. The original reach trials omit the additional witness used on the smoother approach.
+
 ## A quiet number can hide the loss of contact
 
 Arm 9 exposes what goes wrong. The two optical readings behind the tip sense the bend of its spring. The object also feels the suspension damping and the acceleration of the moving face. A sensor can miss most of that force. A second calculation reconstructs the contact load from the simulated motion. The [independent calculation](../../../revc/force/residual.py) uses spring deflection, the change in deflection and the change in face velocity.

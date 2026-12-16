@@ -1,0 +1,495 @@
+{
+  "payload": "fe99754e397e166b4c52d7bc1fb3064538ae6f1d179db3223235aa8b39e412ab",
+  "samples": [
+    {
+      "channels": {
+        "delivered": {
+          "raw": "9da54d03c0e22d6167a41950ac6e547d47801286185656566b78c04876543f30",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "106536030440eaa9586f7abc8215c3a25d84d67c8ddeb1f96313667662f4e629"
+        },
+        "motor": {
+          "raw": "5879949a36424a4a5efa317bc0d10850df6af0e3b4b95a697aef9a28b2fdb09b",
+          "scale": 100000,
+          "unit": "A",
+          "words": "2bd7d570a1053fb3a51acfd056afec0f66de8e603af3f052a6f5951525892d83"
+        },
+        "requested": {
+          "raw": "7aea5e79a3f9f0d86a6f4e551de79307f37a77a3610dcdd9e8f571a275f2d3f4",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "685e64725b4308bc6e4b839d5520cbc420787e4a1ede588a45c5788a6f09f3f8"
+        },
+        "sensed": {
+          "raw": "038086e9b1a7b3a443ccaea6d33e6d1e9db446f989a42c6e79f5b1540a37bb51",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "235ba4e46278bbea9d5df68df73369f0c8061b5b139e73bc74f299916c38bd6a"
+        }
+      },
+      "markers": {
+        "late": 13200,
+        "worst": 0
+      },
+      "n": 14800,
+      "name": "arm_clamp_-1_1",
+      "origin": {
+        "device": -1,
+        "gain": 3.931113654e-05,
+        "level": 4.0,
+        "logic": false,
+        "passed": 0,
+        "peak": 2.07613656,
+        "rms": 1.442566567,
+        "row": 2,
+        "setting": "clamp",
+        "sha": "8a763c5a1525839e5461f3381a995d0c48e8c989ee276ff1fed78fe8b6958db4",
+        "smooth": 1.442566845,
+        "source": "common_command"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "delivered": {
+          "raw": "e772e4069e8246f3c5f1ef9cd0a65aeae3d2a159c4f6d1b092c8bf6b3f276489",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "95709622dee48e6a1b7eaadbd0af8e18e6e21717cd3b4d6619bce958c9327bcb"
+        },
+        "motor": {
+          "raw": "91cfaf3a8746d9ff702ece09d3fea6e8ebebc8771d29156b4e42f4d7bcea0f95",
+          "scale": 100000,
+          "unit": "A",
+          "words": "f873808434500fb6f61f8919708925dfcc52903a7274befd0ba7836c77f6f4ea"
+        },
+        "requested": {
+          "raw": "0d4082652d4e9745bdfc7cc9ef1c190da10b58a17ccda60cea05f38064638cee",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "685e64725b4308bc6e4b839d5520cbc420787e4a1ede588a45c5788a6f09f3f8"
+        },
+        "sensed": {
+          "raw": "d3d147a8452a2d19d75a2d42d759d92e92cf49cce3a741238a86969f444869d2",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "f3113004f006723481ebefe6b2c5da95300bb94f26530791b448f3162da4cf3b"
+        }
+      },
+      "markers": {
+        "late": 13200,
+        "worst": 210
+      },
+      "n": 14800,
+      "name": "arm_direct_6_1",
+      "origin": {
+        "device": 6,
+        "gain": 1.529328926,
+        "level": 4.0,
+        "logic": false,
+        "passed": 0,
+        "peak": 2.299889967,
+        "rms": 1.527844864,
+        "row": 9,
+        "setting": "direct",
+        "sha": "8a763c5a1525839e5461f3381a995d0c48e8c989ee276ff1fed78fe8b6958db4",
+        "smooth": 1.639320596,
+        "source": "common_command"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "delivered": {
+          "raw": "2a3d9a65c23eb8863e7a966b2915d146e59b425da6dade6500b9ed8d71b66129",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "cfc6c193d5bd26db711440f5b3ad6c15f5f42a3283531055e9af38d27c4adbbe"
+        },
+        "motor": {
+          "raw": "b2d982fde6dfa71a7fd9795cd3a2d2ec0de6b8667abe8036b2992ac995974a25",
+          "scale": 100000,
+          "unit": "A",
+          "words": "89c73ce86464a7fb2e3b4d895e4942e7a166f9928131e3b79cc003d5fd43e737"
+        },
+        "requested": {
+          "raw": "0d4082652d4e9745bdfc7cc9ef1c190da10b58a17ccda60cea05f38064638cee",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "685e64725b4308bc6e4b839d5520cbc420787e4a1ede588a45c5788a6f09f3f8"
+        },
+        "sensed": {
+          "raw": "aa69b719bc80770adf5faf09a473a233b60ba80a35ee08c7f833ead1b76affd3",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "f932a2591ad3c5a900f4e45b89ee93705feebab4948d6124eccf0124920d84b1"
+        }
+      },
+      "markers": {
+        "late": 13200,
+        "worst": 420
+      },
+      "n": 14800,
+      "name": "arm_light_6_1",
+      "origin": {
+        "device": 6,
+        "gain": 0.9901181247,
+        "level": 4.0,
+        "logic": false,
+        "passed": 0,
+        "peak": 1.669527846,
+        "rms": 1.102066781,
+        "row": 24,
+        "setting": "light",
+        "sha": "8a763c5a1525839e5461f3381a995d0c48e8c989ee276ff1fed78fe8b6958db4",
+        "smooth": 1.20377046,
+        "source": "common_command"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "delivered": {
+          "raw": "dfeb2a70ce765b4451ccd5601efcdde604d301415bc78fdd59d1b7b3691087bf",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "16c52c3b1c9c7bf43bd393c75d5e5265d4d65c36396762a2f25600a199c0f3cc"
+        },
+        "motor": {
+          "raw": "7cf248f9805626410566550b59691cb5e2e83ac896e11db7e2e1becaf3f66876",
+          "scale": 100000,
+          "unit": "A",
+          "words": "48075b05ebe0d74fb5152c7faec168564cd3145b09c05a0c791768b0c07ab819"
+        },
+        "requested": {
+          "raw": "0d4082652d4e9745bdfc7cc9ef1c190da10b58a17ccda60cea05f38064638cee",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "685e64725b4308bc6e4b839d5520cbc420787e4a1ede588a45c5788a6f09f3f8"
+        },
+        "sensed": {
+          "raw": "da2d85e81c30529c0a2d41a94ad9c069ace095927799171836b57a997e486ab1",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "3f618d75f06d039f08f8df3ad65012764f5351ee74e2e7df3db1535e111fa5c8"
+        }
+      },
+      "markers": {
+        "late": 13200,
+        "worst": 420
+      },
+      "n": 14800,
+      "name": "arm_learning_6_1",
+      "origin": {
+        "device": 6,
+        "gain": 0.9976288986,
+        "level": 4.0,
+        "logic": false,
+        "passed": 1,
+        "peak": 0.2221517315,
+        "rms": 0.07914945957,
+        "row": 39,
+        "setting": "learning",
+        "sha": "8a763c5a1525839e5461f3381a995d0c48e8c989ee276ff1fed78fe8b6958db4",
+        "smooth": 0.1210655271,
+        "source": "common_command"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "delivered": {
+          "raw": "210dd17a01850ed3960ff2d39587b4a8815f8a08b70aea40d46ee49b3b86544d",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "dd29f44c32e1b4eff106604d22c1b93f8568e238e04070a81ad1b67658bbfe75"
+        },
+        "motor": {
+          "raw": "e8b68844c20ac2440c2cbaf8496b3ecf90d2a6e7f92d8f7f18e9e8a7ab76cd73",
+          "scale": 100000,
+          "unit": "A",
+          "words": "085384dba18b42f9e86cd24aa7e7a14fd2a95d109b45955a9a90865215637ef9"
+        },
+        "requested": {
+          "raw": "0d4082652d4e9745bdfc7cc9ef1c190da10b58a17ccda60cea05f38064638cee",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "685e64725b4308bc6e4b839d5520cbc420787e4a1ede588a45c5788a6f09f3f8"
+        },
+        "sensed": {
+          "raw": "c5a400b0a112a4570bda7012edbb88d0788264bcdf202fd37335760799f2c029",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "e085d995fe909e30a6d08268c39aaccc7413d0ee060c3e1c64215397150aa17e"
+        }
+      },
+      "markers": {
+        "late": 13200,
+        "worst": 420
+      },
+      "n": 14800,
+      "name": "arm_calibrated_6_1",
+      "origin": {
+        "device": 6,
+        "gain": 0.9979361696,
+        "level": 4.0,
+        "logic": false,
+        "passed": 1,
+        "peak": 0.2285323157,
+        "rms": 0.0821454358,
+        "row": 54,
+        "setting": "calibrated",
+        "sha": "8a763c5a1525839e5461f3381a995d0c48e8c989ee276ff1fed78fe8b6958db4",
+        "smooth": 0.1227339986,
+        "source": "common_command"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "delivered": {
+          "raw": "6d8132dda7ee1d25067ef695de87f807005de42bfeaa40bc447c1f1be75c7d2d",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "ca0af3ec360d7f32a23ee7525f1111ab89f46fa3daedb05a1042fc227b1fc5b8"
+        },
+        "motor": {
+          "raw": "54a53797c386c5c0338ce5774c1ec6ed10c222b7a37fae7b7bf3ae009830b458",
+          "scale": 100000,
+          "unit": "A",
+          "words": "d116eccd3ae1f7e5b83fc635fd863830f0b467a5fe6d9c2f89ebba17ca6cd9c3"
+        },
+        "requested": {
+          "raw": "7aea5e79a3f9f0d86a6f4e551de79307f37a77a3610dcdd9e8f571a275f2d3f4",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "685e64725b4308bc6e4b839d5520cbc420787e4a1ede588a45c5788a6f09f3f8"
+        },
+        "sensed": {
+          "raw": "9d001cd83b069a5a379f1da022f1c4e4594c35cf27c0b8ec88ea8f563b2fa395",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "f177a9fe696932866178572c3bf7a09f49f7f9e0d377133a232e9fad9bb5e1af"
+        }
+      },
+      "markers": {
+        "late": 13200,
+        "worst": 0
+      },
+      "n": 14800,
+      "name": "fpga_clamp_-1_1",
+      "origin": {
+        "device": -1,
+        "gain": 6.703200536e-05,
+        "level": 4.0,
+        "logic": true,
+        "passed": 0,
+        "peak": 2.089195783,
+        "rms": 1.443049271,
+        "row": 67,
+        "setting": "clamp",
+        "sha": "8a763c5a1525839e5461f3381a995d0c48e8c989ee276ff1fed78fe8b6958db4",
+        "smooth": 1.443057552,
+        "source": "common_command"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "delivered": {
+          "raw": "2c4f19eff1f10e8db3e48972883a42cfd3a37e5086bf56112781e6d98138c252",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "d75b3e9c20521c741519cc175ebc329be160cf69cd0638ef85380b2f812d7745"
+        },
+        "motor": {
+          "raw": "8a703d25ff489e61c3523b7a20a9006676e6f43974b92d3ec2ab3eed3e199323",
+          "scale": 100000,
+          "unit": "A",
+          "words": "f5046ac9976a4a3a60b8c15e34a705c5ed1b644ab24d9fad17702631663b91b0"
+        },
+        "requested": {
+          "raw": "0d4082652d4e9745bdfc7cc9ef1c190da10b58a17ccda60cea05f38064638cee",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "685e64725b4308bc6e4b839d5520cbc420787e4a1ede588a45c5788a6f09f3f8"
+        },
+        "sensed": {
+          "raw": "fdd5a750b01b45275c2033621e43e59464059d9395ffb5949672e3b79e9796e4",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "70c0fe8d6c9d51ae12c6e6172342521922c43c21f509f643ce978dcf6cfe7954"
+        }
+      },
+      "markers": {
+        "late": 13200,
+        "worst": 210
+      },
+      "n": 14800,
+      "name": "fpga_direct_6_1",
+      "origin": {
+        "device": 6,
+        "gain": 1.52854698,
+        "level": 4.0,
+        "logic": true,
+        "passed": 0,
+        "peak": 2.299680605,
+        "rms": 1.526856529,
+        "row": 74,
+        "setting": "direct",
+        "sha": "8a763c5a1525839e5461f3381a995d0c48e8c989ee276ff1fed78fe8b6958db4",
+        "smooth": 1.638344887,
+        "source": "common_command"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "delivered": {
+          "raw": "f2b46d927156cfa8fba43695c8fed8b1d1e78461ac6d048c54a605ebbe1e911e",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "ca0849823926e8754a79f9caf83d57ce7edc887ac8143063e8ce4414ea18d871"
+        },
+        "motor": {
+          "raw": "9edcf72f5d94d8f85d3b60f178c973c80c5577b1bd9d9c13e8b01efd1e85bfcb",
+          "scale": 100000,
+          "unit": "A",
+          "words": "5cf4e0ebe98c429e673cb8c2f33f4236fb8f3cd159a343d5f0a0b6720b0abd06"
+        },
+        "requested": {
+          "raw": "0d4082652d4e9745bdfc7cc9ef1c190da10b58a17ccda60cea05f38064638cee",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "685e64725b4308bc6e4b839d5520cbc420787e4a1ede588a45c5788a6f09f3f8"
+        },
+        "sensed": {
+          "raw": "b5b0f6a2b1bd47eeeceb38cea13a5f5e62adec84f6e6ad8e7f6a5acadabdf0eb",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "49858d23cd66cfcac324cd48abcb9ceb6b7715f3ffe515849a4e5c53f3d280f4"
+        }
+      },
+      "markers": {
+        "late": 13200,
+        "worst": 420
+      },
+      "n": 14800,
+      "name": "fpga_light_6_1",
+      "origin": {
+        "device": 6,
+        "gain": 0.9903265462,
+        "level": 4.0,
+        "logic": true,
+        "passed": 0,
+        "peak": 1.669007843,
+        "rms": 1.100869459,
+        "row": 89,
+        "setting": "light",
+        "sha": "8a763c5a1525839e5461f3381a995d0c48e8c989ee276ff1fed78fe8b6958db4",
+        "smooth": 1.2025963,
+        "source": "common_command"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "delivered": {
+          "raw": "112daec9e82af2d86ee4f59c494cd348898d142245d1da2b255182b301be0e34",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "c7835f2bad4950b60d8d04a8e68e59eb877ef6002022b2594d54291ba62eaca2"
+        },
+        "motor": {
+          "raw": "bf94bd5687c595bd04a1445f3a5326a99635ea13a0162217d0717402f8c0365d",
+          "scale": 100000,
+          "unit": "A",
+          "words": "13cf174944d96c378fdbeef12a748d8bb6550646411784ababdb3c48395f9116"
+        },
+        "requested": {
+          "raw": "0d4082652d4e9745bdfc7cc9ef1c190da10b58a17ccda60cea05f38064638cee",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "685e64725b4308bc6e4b839d5520cbc420787e4a1ede588a45c5788a6f09f3f8"
+        },
+        "sensed": {
+          "raw": "90cc982070061806282ac6989dedfa2996317308de63adc0eba8de95ca2bd61c",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "1bbd294ccd9f779d27f97d855fd6385b0f59173865740ef8db4590c30fd1ea4d"
+        }
+      },
+      "markers": {
+        "late": 13200,
+        "worst": 420
+      },
+      "n": 14800,
+      "name": "fpga_learning_6_1",
+      "origin": {
+        "device": 6,
+        "gain": 0.9976476115,
+        "level": 4.0,
+        "logic": true,
+        "passed": 1,
+        "peak": 0.2256751903,
+        "rms": 0.07959516542,
+        "row": 104,
+        "setting": "learning",
+        "sha": "8a763c5a1525839e5461f3381a995d0c48e8c989ee276ff1fed78fe8b6958db4",
+        "smooth": 0.121006418,
+        "source": "common_command"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "delivered": {
+          "raw": "b531824ad8c8208b003d495077224788738902cd338e3e318f383507e6a0240e",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "f90229e596878291c2da8d549eca46002f111faf0a1a0065e12b7d6b9230e214"
+        },
+        "motor": {
+          "raw": "5f2d276d0b8b9e08eb49a26bc89569907da2c1e5c43eec7a3938dcc04b2da146",
+          "scale": 100000,
+          "unit": "A",
+          "words": "7e301e507ad84956ea61ee04301b0e8daff4459fe0294ba3709f652819b6cd68"
+        },
+        "requested": {
+          "raw": "0d4082652d4e9745bdfc7cc9ef1c190da10b58a17ccda60cea05f38064638cee",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "685e64725b4308bc6e4b839d5520cbc420787e4a1ede588a45c5788a6f09f3f8"
+        },
+        "sensed": {
+          "raw": "ea9b1d1cd146a3ce72d019eb5ef6329e38ed212f18da49acf2dc713e5e4ad23c",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "3db391fcbca8015e77da4f2c5f24c8d7918947ad429a366e44599b6c476c84ba"
+        }
+      },
+      "markers": {
+        "late": 13200,
+        "worst": 420
+      },
+      "n": 14800,
+      "name": "fpga_calibrated_6_1",
+      "origin": {
+        "device": 6,
+        "gain": 0.9978030649,
+        "level": 4.0,
+        "logic": true,
+        "passed": 1,
+        "peak": 0.2297713762,
+        "rms": 0.08211094529,
+        "row": 119,
+        "setting": "calibrated",
+        "sha": "8a763c5a1525839e5461f3381a995d0c48e8c989ee276ff1fed78fe8b6958db4",
+        "smooth": 0.1224003864,
+        "source": "common_command"
+      },
+      "tick": 0.05
+    }
+  ]
+}

@@ -1,0 +1,1373 @@
+{
+  "payload": "ae73ca0e8f168f1fee37dfe5fa6a65f30a92cd233c80aeaf7d075bba86ebf2ff",
+  "samples": [
+    {
+      "channels": {
+        "coil": {
+          "raw": "d52a2f8275a5744d3269934e764b89436df77c26acbf80d60f55ffd1c3cf0822",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "d52a2f8275a5744d3269934e764b89436df77c26acbf80d60f55ffd1c3cf0822"
+        },
+        "delivered": {
+          "raw": "3f616660f097603fa13348fa8e59ab1f25fdaa017621e9710458edd36d8ab7ca",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "d2bbb40edacd9935cab767ff05bfda9a3bc796c67cd5e5637400e686420ea23a"
+        },
+        "high": {
+          "raw": "74514308419b801ab5321b776958750beb63b880393399a5ad10c97c61ea569c",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "e8eb7b38a8cd81010c750a851add7a0b3a4e8eecc7526a843a8c30c3fc7b427f"
+        },
+        "low": {
+          "raw": "b4658b9bae5496f93f6e6e678025292deb46e15ac24d8edef0ec1dd73b3031f4",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "0cddc79e654f4eac3e9b9f561472f5583ffc320ccb5242c894f4815f4e561303"
+        },
+        "motor": {
+          "raw": "83ead34178f8eaa7fffdae2af6a05e347d196403cfab56be9dfedb9aedcee921",
+          "scale": 100000,
+          "unit": "A",
+          "words": "2513b884ff3823832bef2992c1365fa35050dcb8056953f60a3fad40e4000e36"
+        },
+        "requested": {
+          "raw": "9e069e4a4a43f13e5a86b9c4cd74f4d2972b8d68b7e7fcda2a34cbdb8de0bafd",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "7033e00038bdb541797658cc62028f66dee7192ed257b8e9e9643c2152457115"
+        },
+        "sensed": {
+          "raw": "aafe75b974600be2976af094a2441853a226c8bb570916e2fd46387a0f74f557",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "e8aa8c1391f97dfc0fea22745a647853ca9e9a77d1f2a534ed317006baae49bf"
+        },
+        "travel": {
+          "raw": "187cec352df62ee2dc4767cd5c1ad68db2bdc9e0600e20f19fa256ae59e29a86",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "da1fc8f2a6b5c04f1328ce4f354e71361344ec6bb20f7dc6165f6917d7ddec82"
+        }
+      },
+      "markers": {
+        "worst": 207
+      },
+      "n": 11034,
+      "name": "light13_main",
+      "origin": {
+        "device": 13,
+        "inside": 1,
+        "level": 0.00980665,
+        "offset": 8800,
+        "peak": 0.38981136,
+        "rms": 0.10929841,
+        "row": 15,
+        "seed": 31201776,
+        "setting": "main",
+        "sha": "10e9e91e4815af180011f1bde5915a25b5f6a6a7cfa38a8d77c56a3fc58e8041",
+        "source": "balance_cases",
+        "step": 0.25,
+        "surface": "10000N/m",
+        "travel": 0.78983749,
+        "trigger": 0,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "38355bc546f2b7952dc0db60d4f9ab728bb9b1ae1f40d7f545e4f51fc86ec48f",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "fb284b49c42ac6de5ce868df2cd2406606b2c461606dbb8fcbcdb7043aa0f0cd"
+        },
+        "delivered": {
+          "raw": "3ef780c97b5788eb4f53c01e9d4c35360e33eb34cd86b7f9f92bc92e94c4599d",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "fe5aa2ed0d2756a6f10d070e60c9a02ba1bf0d0c55465e75049d69a29ad278b5"
+        },
+        "high": {
+          "raw": "d17c94e362d94994d1c996a07b29228958682951bc66bbf3633bf0a04ae525a5",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "0ab9b160811982c97e2e802f7a99bb8a4a62cc3e326606ded26e611abe8a8c30"
+        },
+        "low": {
+          "raw": "7cfbb30c67758ee92ecba0e2948941b7434d580ba7e2d10bb1cd32d077b4eaa8",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "4902d4643af6fc1abebd2cc4a09975a906c76230ae7f2536b9cd5315c7273c07"
+        },
+        "motor": {
+          "raw": "460176de5e6b177c3ba652c4e1582a5195de3ae56f0b80a3a50f302e288d3558",
+          "scale": 100000,
+          "unit": "A",
+          "words": "6a3c1da8330c47be0f20ee4e5da40bd19b51a56611700ae612171a4e891a0472"
+        },
+        "requested": {
+          "raw": "9e069e4a4a43f13e5a86b9c4cd74f4d2972b8d68b7e7fcda2a34cbdb8de0bafd",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "7033e00038bdb541797658cc62028f66dee7192ed257b8e9e9643c2152457115"
+        },
+        "sensed": {
+          "raw": "0e11e500b2a57e67ffa9857491b2a23c5ca866d0cd51890c1d374377b285242a",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "87eb677fdabe6c3222f602049ac7e794a5c67729d210c00726fa46fc9cb0107c"
+        },
+        "travel": {
+          "raw": "73016b60eabf90918ee81c7f8a07560c56f321e03788c46fbf376578b49f4f93",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "907a04da6bf0d95b427ee57bebe399727d0172d295a052b4b2bb8675f7b50a42"
+        }
+      },
+      "markers": {
+        "worst": 5721
+      },
+      "n": 11034,
+      "name": "light13_tracking",
+      "origin": {
+        "device": 13,
+        "inside": 1,
+        "level": 0.00980665,
+        "offset": 8800,
+        "peak": 0.52706298,
+        "rms": 0.043602311,
+        "row": 63,
+        "seed": 31201776,
+        "setting": "tracking",
+        "sha": "10e9e91e4815af180011f1bde5915a25b5f6a6a7cfa38a8d77c56a3fc58e8041",
+        "source": "balance_cases",
+        "step": 0.25,
+        "surface": "10000N/m",
+        "travel": 0.56683565,
+        "trigger": 0,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "9fd53d11f47741e88f50a109c44968646bb56cf98a9ab7aeab3bbc8819e88053",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "4b73e02bfe525d38d0a691564dd31936520b321d16e45933d18c8ff7ca595778"
+        },
+        "delivered": {
+          "raw": "fdcad45e05d5a8db039db3bf13db3ff59ab2678af133264fac13c8f5999f5310",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "0c6c087287afd1822fa35bd4d51772a465a2b7596d6bee5431338e8eb644f489"
+        },
+        "high": {
+          "raw": "3465a47fda054cb97c7d6fcc457c924f3c740997d8c7807692a1f14851110b06",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "4457ed8a179868ad499b2623a2fade1148936d1da269134a5c983295123083e4"
+        },
+        "low": {
+          "raw": "4103d98c3194b08a6f38856dd7b5fd0401cae9bed6dd4d9fa92a6269d237d8e2",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "7dad4dd4ef6b80da627bb9909d9cd5e1357240a96a2aff7c870e8aa7ba6559df"
+        },
+        "motor": {
+          "raw": "084cf6dbfa74759c013ef4730c01233b408a546bd5bbce3b04b88ef3fea0af36",
+          "scale": 100000,
+          "unit": "A",
+          "words": "cfbd745b7c3e9077f998bf5e40c8f293d0e15d816e1e6e2ab6c35a1c869e4850"
+        },
+        "requested": {
+          "raw": "9e069e4a4a43f13e5a86b9c4cd74f4d2972b8d68b7e7fcda2a34cbdb8de0bafd",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "7033e00038bdb541797658cc62028f66dee7192ed257b8e9e9643c2152457115"
+        },
+        "sensed": {
+          "raw": "ab9a977e71bf297fc68653ebe6903938d92730c2c774659efdcb171faa31b03e",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "586f7b2c42829b9d4a71f10538683ef6dc86e5b865202172b5ddf0ca81016458"
+        },
+        "travel": {
+          "raw": "7c8b6e5c8a51ee71ca2ccb8c1b89a8af4a90b2d818b6bdda53463d5b3d7b65dc",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "ec482c9547b95eb0cdeb20bab4215b2b218400a5e4f3e3f7e27d6ece32250550"
+        }
+      },
+      "markers": {
+        "worst": 5721
+      },
+      "n": 11034,
+      "name": "light13_trimmed",
+      "origin": {
+        "device": 13,
+        "inside": 1,
+        "level": 0.00980665,
+        "offset": 8800,
+        "peak": 0.30899712,
+        "rms": 0.060352973,
+        "row": 27,
+        "seed": 31201776,
+        "setting": "trimmed",
+        "sha": "2d5adb48dc6cf2adccf9aea0f2d6fed623446d2409743ae5f62dcc8d2170112b",
+        "source": "coil_driver_cases",
+        "step": 0.25,
+        "surface": "10000N/m",
+        "travel": 0.5637368,
+        "trigger": 1,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "d52a2f8275a5744d3269934e764b89436df77c26acbf80d60f55ffd1c3cf0822",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "d52a2f8275a5744d3269934e764b89436df77c26acbf80d60f55ffd1c3cf0822"
+        },
+        "delivered": {
+          "raw": "fb643204b68898265d7e8d31710624358b6eadef89a05c4b31e86fe1e73ac405",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "2262867a0ea57130ae854f43a15778da6fa069211a47cce381e662a0e8532a8c"
+        },
+        "high": {
+          "raw": "839428ce95bc0512f688326ffcb3763c0533ac2c6808837e9a0ed44690832fa7",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "5e0a23522716fc5079a1ec6061f76933fbd238d972abea1b6032fb7a688c8603"
+        },
+        "low": {
+          "raw": "e1fb0fead765ed6f7194757c48cb5ef3ec0ffc38ccccd5ea097e4b01fd0664b6",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "c8299c622d676ae078a8d6906d488ce9272b10612160f05c2c4fc768a8bee3bc"
+        },
+        "motor": {
+          "raw": "8a7baa90564d7b60cf2c0c2bdb39179382965d17c5206b465f4091f9f9320d18",
+          "scale": 100000,
+          "unit": "A",
+          "words": "390e52a4ed56131262b4dfc7434b2c445670da78013b253c076ed62574a0f46e"
+        },
+        "requested": {
+          "raw": "3ef846d873d96c9d80cbbbfb684255565fc4aac0e0d89c13f00a461a0911135d",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "dac5776459e9f1c9beb3a837837928377a0eac9b29fa2db4376752d89202b6b1"
+        },
+        "sensed": {
+          "raw": "6dd9430b79ea4cd412ed1e28b6b614ffd97d61dbed87e1b49637d5c8c17767fc",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "29e3bcfdbc66537adc28b54d0560a5a6fad38632d1cfa1272273c7771ccb569f"
+        },
+        "travel": {
+          "raw": "0d2739414b879278e43da6868771556e79578d1afb9c27b723d095244ba09f20",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "789e926032fbef8eb5b1287b2fb51f314702169cbbe44a6c184f2e09ff360bc2"
+        }
+      },
+      "markers": {
+        "worst": 5714
+      },
+      "n": 11034,
+      "name": "firm13_main",
+      "origin": {
+        "device": 13,
+        "inside": 1,
+        "level": 4.0,
+        "offset": 25800,
+        "peak": 2.0529804,
+        "rms": 0.37036605,
+        "row": 87,
+        "seed": 31201776,
+        "setting": "main",
+        "sha": "10e9e91e4815af180011f1bde5915a25b5f6a6a7cfa38a8d77c56a3fc58e8041",
+        "source": "balance_cases",
+        "step": 1.0,
+        "surface": "10000N/m",
+        "travel": 3.1607636,
+        "trigger": 0,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "efbff2aafe3bc39c95194751b4d857527af985971fc30613215c5d2d7ce43409",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "1ff31e8230bb5d313255af03849f602f59edcd19740a180bfe1333cb1e39b533"
+        },
+        "delivered": {
+          "raw": "ec322da924462f3e70c74c304dcc17e27d2b81bbc8fed22ca2fa8731cf353660",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "09d12778b7a441a9717cd03e3ad3d448c2738b4a65e46cecafb4ef71398f426b"
+        },
+        "high": {
+          "raw": "9718b7edaf1f349158c3bf3f7502b7f9fec9b0217919d86ec60dfc85575316c5",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "19a16261de46c3f61b7ff6a012d2ad8f843ae634a12344b4201da6c761d71502"
+        },
+        "low": {
+          "raw": "46d855031e2295485b1ada30050831e2a29454e171ce23f961d836129ed4b70d",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "b1e2465ae5ff13759d0bad07070da43ce29be991dbec97859c3ad0dcc28f6c01"
+        },
+        "motor": {
+          "raw": "38b4481f5a01c7872386537defe6b806b9c7d2466e0a5b7aabe77a2c1a17c227",
+          "scale": 100000,
+          "unit": "A",
+          "words": "eaf1d444885f0a4a8e3a3f930d0adc20c12bf2feaa3b84a7e49867a6650dc4be"
+        },
+        "requested": {
+          "raw": "3ef846d873d96c9d80cbbbfb684255565fc4aac0e0d89c13f00a461a0911135d",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "dac5776459e9f1c9beb3a837837928377a0eac9b29fa2db4376752d89202b6b1"
+        },
+        "sensed": {
+          "raw": "b9c5fe02e324b0a3fcda6f1e18933b8a2298884161385f37e17feeca9c892e2e",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "12eb5c18de36e81ddfbb39aca062be62610f1a4ddcbacf8474cec24e8916f851"
+        },
+        "travel": {
+          "raw": "92d65cf6f1e9994f78b6401fea10fbf7a188d48f25b02bde984fecfab9f8860c",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "89b61bb1ed9efbec7bd5a5c6d9523723167875dd4be3a35cee49a4eb92a3fd00"
+        }
+      },
+      "markers": {
+        "worst": 5707
+      },
+      "n": 11034,
+      "name": "firm13_tracking",
+      "origin": {
+        "device": 13,
+        "inside": 1,
+        "level": 4.0,
+        "offset": 25800,
+        "peak": 0.66134701,
+        "rms": 0.11458995,
+        "row": 135,
+        "seed": 31201776,
+        "setting": "tracking",
+        "sha": "10e9e91e4815af180011f1bde5915a25b5f6a6a7cfa38a8d77c56a3fc58e8041",
+        "source": "balance_cases",
+        "step": 1.0,
+        "surface": "10000N/m",
+        "travel": 3.1427482,
+        "trigger": 1,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "5a53d237aacdbe6e1bac979eddc10b73583d39298f996c8fb73f5650107bef41",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "85ad52803fc042e90bca4f1428429c5ea3854d34fe3bc19cec144ca3333d8d19"
+        },
+        "delivered": {
+          "raw": "62d542b772ec2c18c82458c3f1154d121325e7dc5cbe32ef5f31d52ff1edc687",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "4d007c24b0c993710b13dc226012f9768b4fcc6de4c90442a78fb5be7f2342f7"
+        },
+        "high": {
+          "raw": "3a2c6a3ec5feb9ef5c7ff3880c09de7a1cb100a30205be424d31c7e5eb699048",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "7527a2e43b56b9de8cc2b7ba74a7d008bd54d66ca2d13eb01181a6c2d992fb88"
+        },
+        "low": {
+          "raw": "32b5665375e23b1f450ca0e759075c785683a54b7cf4d2c686661ca1b026ae86",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "95aa16b022ef08925d503ca522dacd0d386e27c90aef88eeec10c781a96d4459"
+        },
+        "motor": {
+          "raw": "5b520eeefdeae29ee64c6acccdfc2378724710f894a1d63b36eeb8f273063603",
+          "scale": 100000,
+          "unit": "A",
+          "words": "1837a2bf34d92e3222a9164d61f40c5a2af627f0f0fcdd5fd3163f9538b76759"
+        },
+        "requested": {
+          "raw": "3ef846d873d96c9d80cbbbfb684255565fc4aac0e0d89c13f00a461a0911135d",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "dac5776459e9f1c9beb3a837837928377a0eac9b29fa2db4376752d89202b6b1"
+        },
+        "sensed": {
+          "raw": "c021ee5903313bd10798dd4a9ea5ac1bcd913807ea8ed2a1e19655e80c3e0298",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "da32cc5db1ee87b3b8d5a4f339993b9226bae40242967752e43b7705a779ea15"
+        },
+        "travel": {
+          "raw": "185925414f120d12fb6efee84a8382940c8ac087a059e755344021f721be131d",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "1326dece3f446728bf992eab18f221c61c11d0aa49feecec7dc475be94e452a9"
+        }
+      },
+      "markers": {
+        "worst": 5707
+      },
+      "n": 11034,
+      "name": "firm13_trimmed",
+      "origin": {
+        "device": 13,
+        "inside": 1,
+        "level": 4.0,
+        "offset": 25800,
+        "peak": 0.63220426,
+        "rms": 0.11863226,
+        "row": 123,
+        "seed": 31201776,
+        "setting": "trimmed",
+        "sha": "2d5adb48dc6cf2adccf9aea0f2d6fed623446d2409743ae5f62dcc8d2170112b",
+        "source": "coil_driver_cases",
+        "step": 1.0,
+        "surface": "10000N/m",
+        "travel": 3.1427339,
+        "trigger": 1,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "d52a2f8275a5744d3269934e764b89436df77c26acbf80d60f55ffd1c3cf0822",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "d52a2f8275a5744d3269934e764b89436df77c26acbf80d60f55ffd1c3cf0822"
+        },
+        "delivered": {
+          "raw": "fb2b05cc376596e5bb1d1b2a7457343e29c5cf1df58df03a14201d0c268283c1",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "be1249b87538881cd755df650e407dbe991e0a26b5a6303299eab7c730afc4e3"
+        },
+        "high": {
+          "raw": "855bedb243852cb58e2084ef15fe85249845fa53a07bf657b43d009b28c33c23",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "e725ea7fcfc9df063375af304810c531f8fcd676737d371359877d3bacd9b62c"
+        },
+        "low": {
+          "raw": "69180b317cf62b27046c15a6133503d13189615a86075c5e9989b9e340eb97cd",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "5ac5a6540b49d29064d28f9ee63d22426ce9b08d5ecf726b34847c687a87dd13"
+        },
+        "motor": {
+          "raw": "c1f8e066267a851bea14329b16c1f1347bfa195a56e764ab3e53295992495949",
+          "scale": 100000,
+          "unit": "A",
+          "words": "12b33781b8d2b6df0e1e7de75f479905be138401db4388d4eca55bd69d99c512"
+        },
+        "requested": {
+          "raw": "75a9ddce13ed2e9d7648fee450b69de4587ae1ad8f5fc505bdf05415d20f993e",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "8cbe6fa6da35b73e1f003e8ad6742d52c038e0e631becb14da31828c7c963c0f"
+        },
+        "sensed": {
+          "raw": "4eafa4101772964b23057899655aa4d993580e0ba577a2730fc24651d2b9bd13",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "20ece4703811e77b31e904a1d99b7ea2bf963b04273449ac1c6ae6312c021e81"
+        },
+        "travel": {
+          "raw": "fd8b3538e8d73a585bfabad850c2468bac9b74b5e7d0d00f8d73453d8d81d6da",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "c93732dcc200b0a84ece92a603622bce83506b1534c57cc7bad07d36f99745d8"
+        }
+      },
+      "markers": {
+        "worst": 5715
+      },
+      "n": 11034,
+      "name": "strong13_main",
+      "origin": {
+        "device": 13,
+        "inside": 1,
+        "level": 10.5,
+        "offset": 29200,
+        "peak": 2.1095396,
+        "rms": 0.34031498,
+        "row": 159,
+        "seed": 31201776,
+        "setting": "main",
+        "sha": "10e9e91e4815af180011f1bde5915a25b5f6a6a7cfa38a8d77c56a3fc58e8041",
+        "source": "balance_cases",
+        "step": 1.0,
+        "surface": "10000N/m",
+        "travel": 5.5780473,
+        "trigger": 0,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "f8704e9f22b3fe801905dcfa931a9f05636a584fc7f12c30a319a6b14891a518",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "436d1c0b7ab6f1ddd944800eb354d09da379b371ccfddfecfb2f6ee06911116e"
+        },
+        "delivered": {
+          "raw": "bc9ebd2c819673c414f6a7bf99a1c796b64a085b7dc9b7a49f8cf934b1d76f7d",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "4795e9897ddb657488f99efec344bff47362117d95d6413836ae8b7b3c292872"
+        },
+        "high": {
+          "raw": "49a1cb5d0db610abbdc63964cc3ce21dd5637008467a766d734df8d9dec5a365",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "0e59aadf61532117228f8ba13e9353713e8a2885c8a4e2ad2c9dcefb19cf6614"
+        },
+        "low": {
+          "raw": "b27208770c93ab07e42be0501e731ebaf66ea392bf598161d605c28504d2c093",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "13e68543e78616094bd86fe7a357a3cfd57cb257ea1e3c508fd89bd030c20d69"
+        },
+        "motor": {
+          "raw": "63850fdb21880dde5ee00117c5e0c93ea3abf36d14155b99e892758cf18527fa",
+          "scale": 100000,
+          "unit": "A",
+          "words": "fa9674061aa884bef5ab3d5d79a5322f7f9888d7f019d6b34dcb812b586089a6"
+        },
+        "requested": {
+          "raw": "75a9ddce13ed2e9d7648fee450b69de4587ae1ad8f5fc505bdf05415d20f993e",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "8cbe6fa6da35b73e1f003e8ad6742d52c038e0e631becb14da31828c7c963c0f"
+        },
+        "sensed": {
+          "raw": "b114667b66915340b6775e0be81151c4119154344cf595e094c9236e0b090fd8",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "a43c458b3c3fdb445099ea2baed40f361104c1aed4ecf79cf0c195179ce43502"
+        },
+        "travel": {
+          "raw": "0d37befc58d4de6ce7aeae2c6fc4f31a1041093aaaf349e3fc683d063f6607bd",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "dbc1d6e4c6fa5d323211e60a9cc2ce6c4ea2e53329c8d6b0cb77726d61284dc6"
+        }
+      },
+      "markers": {
+        "worst": 5706
+      },
+      "n": 11034,
+      "name": "strong13_tracking",
+      "origin": {
+        "device": 13,
+        "inside": 1,
+        "level": 10.5,
+        "offset": 29200,
+        "peak": 0.65802666,
+        "rms": 0.1118999,
+        "row": 207,
+        "seed": 31201776,
+        "setting": "tracking",
+        "sha": "10e9e91e4815af180011f1bde5915a25b5f6a6a7cfa38a8d77c56a3fc58e8041",
+        "source": "balance_cases",
+        "step": 1.0,
+        "surface": "10000N/m",
+        "travel": 5.5556219,
+        "trigger": 1,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "d6c0cbedb21d69966fd9c35416cb84c64760092f2db5d9f4068f07cf91070f9f",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "ddf2d5ba5047e93234401c3ab6fe27a4c457e47320d4d8545aa884bf575b50b9"
+        },
+        "delivered": {
+          "raw": "b61b4ac6f249ddaf9043969b8b4f6aa3307c792b258fbcf3d9546a2d93137af1",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "ee800024dd536831ccbc57e02eba1a86977d2625569e03846e9fd08aece9898d"
+        },
+        "high": {
+          "raw": "f1d9bc62ff809a96504705a2103ef3a10825b4f6937cf6d957116a8eec2941ca",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "6da7fa9a318d7f9f09623365c801b8b6845821ad6cf4d59798233eb56a448583"
+        },
+        "low": {
+          "raw": "969eda92e41e1302709609e0cc0b7b9e4b787778187f7a92319669eb0927dbe0",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "97a268c607bf60b9ce7f78b047a8970bfc70f1e902ba62e1ce0868a92091c6c2"
+        },
+        "motor": {
+          "raw": "3b24a30668b392a1af351a32a507e1ea6a467e09d80561b36336ea7a4853e50f",
+          "scale": 100000,
+          "unit": "A",
+          "words": "3eb4509d709c235ecb35d8bacefa8595a73883ed3c406b9f91474d24e8660edc"
+        },
+        "requested": {
+          "raw": "75a9ddce13ed2e9d7648fee450b69de4587ae1ad8f5fc505bdf05415d20f993e",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "8cbe6fa6da35b73e1f003e8ad6742d52c038e0e631becb14da31828c7c963c0f"
+        },
+        "sensed": {
+          "raw": "2c05a47fddcc8dc9619e4768532b8dd67b19dfb315115be6c8f375859820b482",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "f0aab86f8be0dc3a58c0e82789d1aefcb38374ad21aba60d142f3cecfcef0092"
+        },
+        "travel": {
+          "raw": "aaa4ba0657037d82fbec3894afe2b81a547bb38aad5918e81a56712a3a6222e0",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "d9018fcd6a7d3da58c94cc3167efc6ea30689bfc2b438235808385c9cb11951f"
+        }
+      },
+      "markers": {
+        "worst": 5706
+      },
+      "n": 11034,
+      "name": "strong13_trimmed",
+      "origin": {
+        "device": 13,
+        "inside": 1,
+        "level": 10.5,
+        "offset": 29200,
+        "peak": 0.65381951,
+        "rms": 0.11758139,
+        "row": 171,
+        "seed": 31201776,
+        "setting": "trimmed",
+        "sha": "2d5adb48dc6cf2adccf9aea0f2d6fed623446d2409743ae5f62dcc8d2170112b",
+        "source": "coil_driver_cases",
+        "step": 1.0,
+        "surface": "10000N/m",
+        "travel": 5.555637,
+        "trigger": 1,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "21cca4c097f5a38e6a5e83a9e1b0fc1f3d57e4922ffd2cec6885a9d004fb4095",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "21cca4c097f5a38e6a5e83a9e1b0fc1f3d57e4922ffd2cec6885a9d004fb4095"
+        },
+        "delivered": {
+          "raw": "3ae2551169a8d45e72db0287d40701a2235dee6e7cb5ee3dd4faede1ba895314",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "0f1888990ee9aee5e8a4ca133454a59c74427403508e0b1f3be29772841f435b"
+        },
+        "high": {
+          "raw": "af564541aed7150b592e75f99541e8cf8a4a6284c12017445d88e052e9d92028",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "1e40d942be2c9b1418bb1b09fe07f23b15e2f412144ef39fd892a3c222af06d6"
+        },
+        "low": {
+          "raw": "c94b361d71ab01312da58ee3362cd3605b2e97a19b4afd619c9927c480d148b6",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "ab7a137ae99c37ee3c259b94988f61dcd40700cfd2333199aef2a880b4cd133e"
+        },
+        "motor": {
+          "raw": "7ee4a5058825458f0b156029b574ee734deb4d972b5b023772942ac860969576",
+          "scale": 100000,
+          "unit": "A",
+          "words": "28a57e42172a695e3b27c8a882cc36925af7c0ff42ea22ae57eebdf5ea449806"
+        },
+        "requested": {
+          "raw": "8688c9a4b5114dab393e8763f9b10b9076682bd6bb1ec9107ec3bb723c2b6510",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "220e79cd93b69cdb8f6ba8c88fe895f04a122cac700c90f9883ce0ca2e3b8730"
+        },
+        "sensed": {
+          "raw": "584f2a36978388c67c501836c4b465d9a74ac65b40aa0b3f8e279b60fea54537",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "30946dd4154788ba93fc1aac751495b20657d173aa1d89c0cc8a882d9ff3d159"
+        },
+        "travel": {
+          "raw": "ee76d45f89b04310e947ef117c848fbdac3ad4b014e39858920a43d98e18739a",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "97cb2c593de0b5d26df38eb054a0df966d4d8da219b0b547ca8c71181181feab"
+        }
+      },
+      "markers": {
+        "worst": 3980
+      },
+      "n": 8751,
+      "name": "light3_main",
+      "origin": {
+        "device": 3,
+        "inside": 1,
+        "level": 0.00980665,
+        "offset": 8800,
+        "peak": 0.71763004,
+        "rms": 0.17992458,
+        "row": 5,
+        "seed": 31201776,
+        "setting": "main",
+        "sha": "10e9e91e4815af180011f1bde5915a25b5f6a6a7cfa38a8d77c56a3fc58e8041",
+        "source": "balance_cases",
+        "step": 0.25,
+        "surface": "2000N/m",
+        "travel": 1.707336,
+        "trigger": 0,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "ad0aab0c1d8f12edbdf96d69d03bce3d85b9de7d889486e5ef12bae8fd37f046",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "7c8d69b9067469737434e3747e7792cb0638b534aa477bd40ac8829301585756"
+        },
+        "delivered": {
+          "raw": "5990e3334db8977fae1c83e1a54df6701ca8562f75feae6a168ed42e69b211c1",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "f7b31632bf884400498ad493ff9b1446cff363722f4e280c390ba9efacc983a6"
+        },
+        "high": {
+          "raw": "40973ee9dc5e6880901382411d0fa9a7f64244b30af658321171fb40dbe58483",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "61740bc24b6ac98bf1b29c297c1a1e7539357a7ed5621127e0e0e45c47f8a993"
+        },
+        "low": {
+          "raw": "68c96d6c1f7c856523787ceefc267c8880e931bb9861234a858834a012a37355",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "3ae590e1729d773c48e05a46b783f8433f0302b57437539c557ce901bd8b047e"
+        },
+        "motor": {
+          "raw": "5ccccdafd73206c6968d85dbf0473ed939be20238c8740538fd91cc8756e4906",
+          "scale": 100000,
+          "unit": "A",
+          "words": "fda7db08331088c226156aa8bc0721966a92d384ccee427cd52af91d961ba9a6"
+        },
+        "requested": {
+          "raw": "8688c9a4b5114dab393e8763f9b10b9076682bd6bb1ec9107ec3bb723c2b6510",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "220e79cd93b69cdb8f6ba8c88fe895f04a122cac700c90f9883ce0ca2e3b8730"
+        },
+        "sensed": {
+          "raw": "23e2caf59aad3aced5010671181c0dd53c563622a9ab97445ff82fdbc1dbd6bc",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "b5b9b5d6a80082542a4163b116926eb778fe9043d63e1ddd3c53aa20a7a2d2c8"
+        },
+        "travel": {
+          "raw": "98030043808d40c4be90be1aec28dc628342fe38e5c9a02177a986cb89a89567",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "182e4ce2daaa945aaae3b5f058a1fbe89fc839e6047a7a76a2e3b739b882f79f"
+        }
+      },
+      "markers": {
+        "worst": 3904
+      },
+      "n": 8751,
+      "name": "light3_tracking",
+      "origin": {
+        "device": 3,
+        "inside": 1,
+        "level": 0.00980665,
+        "offset": 8800,
+        "peak": 0.41050945,
+        "rms": 0.076247962,
+        "row": 53,
+        "seed": 31201776,
+        "setting": "tracking",
+        "sha": "10e9e91e4815af180011f1bde5915a25b5f6a6a7cfa38a8d77c56a3fc58e8041",
+        "source": "balance_cases",
+        "step": 0.25,
+        "surface": "2000N/m",
+        "travel": 1.5913942,
+        "trigger": 1,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "9ed683ae080e63b13e4bb698b29aac2d6bd468cd035c5b8f1e4a3c44feca634a",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "b82f5251c9432aea0189a30354680d4f158b3d1d59e10b4a9623caeeddfd59be"
+        },
+        "delivered": {
+          "raw": "3d3949e2f0b75feeeb8246d9ee5ff325397c18b1ec919c4d78f5b3f54484429b",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "69bf777dbccf80a9ee9de0673b2fade8cf95d72df340bbd268acb7a69145be2e"
+        },
+        "high": {
+          "raw": "ea4dd3027720131eaff2713c644c422304e4f19e7882eef8d2a0f4aed01d2a8e",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "6d1030ecc7c00c67e391e22741a7ebd8332d01880a4b702a1e2e5b5b8c1b5542"
+        },
+        "low": {
+          "raw": "75bee84489a70b18c4cb0d7175c1a1eb72ecfddc20dfd1797d3e74db2f8d7c2f",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "751865d14339dd8e1d67abe59cfef318815c46c698d1c882beb69fe1b1b83e09"
+        },
+        "motor": {
+          "raw": "f0c1b511cbe95060c1bcd0f108de05d5b9f8e224421f672ee083e3665f8312db",
+          "scale": 100000,
+          "unit": "A",
+          "words": "b00e297d4309cfb9bdc0d53b610da621b95a876dce4eb1e23bcc82ac2eeeaa6b"
+        },
+        "requested": {
+          "raw": "8688c9a4b5114dab393e8763f9b10b9076682bd6bb1ec9107ec3bb723c2b6510",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "220e79cd93b69cdb8f6ba8c88fe895f04a122cac700c90f9883ce0ca2e3b8730"
+        },
+        "sensed": {
+          "raw": "e60316f01dd22bbd06cbfbc863912f4e1ad2b0b0052a6abcb44dc3afe79e85a1",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "123f9b02414ac13ae75cb4048ced9ee38a57777b7109f2375f1e98eeb7977996"
+        },
+        "travel": {
+          "raw": "c62ff82838e3f57d379f19d4c9152ffe8bdebe33a2b0c4cd71763e317eaec8d2",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "a2b4c556144dc3e41de71e3dae5bdc9d063d28a657e90fcf81905a5a9950af55"
+        }
+      },
+      "markers": {
+        "worst": 3905
+      },
+      "n": 8751,
+      "name": "light3_trimmed",
+      "origin": {
+        "device": 3,
+        "inside": 1,
+        "level": 0.00980665,
+        "offset": 8800,
+        "peak": 0.3752653,
+        "rms": 0.092850683,
+        "row": 17,
+        "seed": 31201776,
+        "setting": "trimmed",
+        "sha": "2d5adb48dc6cf2adccf9aea0f2d6fed623446d2409743ae5f62dcc8d2170112b",
+        "source": "coil_driver_cases",
+        "step": 0.25,
+        "surface": "2000N/m",
+        "travel": 1.5887678,
+        "trigger": 1,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "21cca4c097f5a38e6a5e83a9e1b0fc1f3d57e4922ffd2cec6885a9d004fb4095",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "21cca4c097f5a38e6a5e83a9e1b0fc1f3d57e4922ffd2cec6885a9d004fb4095"
+        },
+        "delivered": {
+          "raw": "9693f0faf810f01c286548cf4ff26554a3a8582bb6774df387ae3f7fe3f8f586",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "6ed62f3f28fceb0d8f49ee6469fa1f3dc8d19c14a798cc784d441f9cbd6fce19"
+        },
+        "high": {
+          "raw": "b15a43436801a09d59fc32574f9207299de6dde203e7a8fab7b57c07a5a0f91f",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "1225be5501d2431a610149f0c1edd73ef9fb8b2106906b5c63eff6366762d910"
+        },
+        "low": {
+          "raw": "6702cc72c16ecd4d4bd7f1c772e4ce34ed1058a835bc92d846a1b866dacb1603",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "5af4ac01f3f46de6892c898bf58dc2dc9921117833d7a724b89948cf3639091c"
+        },
+        "motor": {
+          "raw": "c10d78c7d6a64e80c425d4dab5f7985f4c82036c0137b47d63437d9fdf7e6858",
+          "scale": 100000,
+          "unit": "A",
+          "words": "6dde6192626ecac4e9d6d661c0717c3a6047e98c70133f355d51d70ca2d1fd5e"
+        },
+        "requested": {
+          "raw": "7e06e77716c1d1baef9f0c5a72108859bd73259a8e6857282508bea08ec26d7b",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "06b8735593f8e5ac518d16bdb21fdd9bb33212c967469f160c7cd5c725804680"
+        },
+        "sensed": {
+          "raw": "5e3705da8c50b7a5dcf24de72fc289ca534b47a33fe2e1444557c991dc49b0b2",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "37eec0d80932a679f42911c0a2dc33b6d6c4d2bd2b9703b8acebdfcc80c4e5c8"
+        },
+        "travel": {
+          "raw": "806cdeaf6768efeb35ef3881aefcaf55f9030670fc6586ce202cc174c3e43b32",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "fcb84ede11220615f06b42fcd5ddb64b8b83f12f656f9b3a48f4683b9ae00090"
+        }
+      },
+      "markers": {
+        "worst": 590
+      },
+      "n": 8751,
+      "name": "firm3_main",
+      "origin": {
+        "device": 3,
+        "inside": 1,
+        "level": 4.0,
+        "offset": 25800,
+        "peak": 2.0204899,
+        "rms": 0.49198987,
+        "row": 77,
+        "seed": 31201776,
+        "setting": "main",
+        "sha": "10e9e91e4815af180011f1bde5915a25b5f6a6a7cfa38a8d77c56a3fc58e8041",
+        "source": "balance_cases",
+        "step": 1.0,
+        "surface": "2000N/m",
+        "travel": 5.7807955,
+        "trigger": 0,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "4d161ad0ab86e2af9eb276982a2f5248086520b454e6b53f8dcdba2df2af2d99",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "c1c98c59abceed1eab48348df2d1fc7a9db3d2f3e5ed9f17e7a7e00d0dd6e606"
+        },
+        "delivered": {
+          "raw": "3bfd8df0ad72ee5df066dbffb3d71bcb98a68fb420363d4d73cd3060f4043c3b",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "970b3d673e2035021b48d742b24b59591f8c47d24e17696282e3810d8c9530c3"
+        },
+        "high": {
+          "raw": "8e7fd7441ef001830cb5e841d922d574b7bf36d8deb2e82be25d1a51d42398e8",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "6181e86e555a94f0b639fb0329ea83bb4c8a2d6132d06a03cb460d8757031b56"
+        },
+        "low": {
+          "raw": "3f049b0ad42cc7516959e6b084ae0b8b9783639a0410f064b78ff4a4123fc9c8",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "63895371a2e1b45c9027770d014e6ef77453480dc8945e9beb250cfeb6396fe8"
+        },
+        "motor": {
+          "raw": "e2355d97c961a5f72e56f66801a72f9e636c424cbd724412dc223ef1b20f3174",
+          "scale": 100000,
+          "unit": "A",
+          "words": "ca02e5c9955b3dff5d927b4ac15ecb194ed9dbe7af202a345c1da476df6105e7"
+        },
+        "requested": {
+          "raw": "7e06e77716c1d1baef9f0c5a72108859bd73259a8e6857282508bea08ec26d7b",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "06b8735593f8e5ac518d16bdb21fdd9bb33212c967469f160c7cd5c725804680"
+        },
+        "sensed": {
+          "raw": "ab9d1b32aafb9fe03f3cd41a9fbe38eee9eb29699766b2c156aa19f22b301e48",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "bb52012755c1bd12dc1f2c2c19e0bde4f3cfe2f35a4ca61e7ac333d656378c09"
+        },
+        "travel": {
+          "raw": "606dfedbf57dd33c4a815a095fa95015ed19ee3f1347e0880911674d3c5bdcb5",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "72d29943c80cc091f4ce0cebb0a347f444db2e90971f34cb5e50b4efd499c8dd"
+        }
+      },
+      "markers": {
+        "worst": 3980
+      },
+      "n": 8751,
+      "name": "firm3_tracking",
+      "origin": {
+        "device": 3,
+        "inside": 1,
+        "level": 4.0,
+        "offset": 25800,
+        "peak": 1.1588422,
+        "rms": 0.31308828,
+        "row": 125,
+        "seed": 31201776,
+        "setting": "tracking",
+        "sha": "10e9e91e4815af180011f1bde5915a25b5f6a6a7cfa38a8d77c56a3fc58e8041",
+        "source": "balance_cases",
+        "step": 1.0,
+        "surface": "2000N/m",
+        "travel": 5.7676195,
+        "trigger": 0,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "3647e4acd44a0a522f1606414e87f9732b74bc96b17207f3e35a6a4b6bcf5f4c",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "5454a37dc0fbc59269f3446b096521b488b1336d33e357a77b2d81b27ada5ae2"
+        },
+        "delivered": {
+          "raw": "9774ffa5be5df7b4743efd667f65d3102b0b11d6d67834c53e8de9ab9757c132",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "5fefbbbbda55a465e23593085db207808c876cddb53631c7b2d240e66201a6b8"
+        },
+        "high": {
+          "raw": "0cd0a720dbbae39bef32eb86c6fe3aa2ef0636fc77d690c5c3317607f75b618b",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "e2d3eb7df61dd181e1c61128000404de031dc74261210f60b1eb8f396ec216c2"
+        },
+        "low": {
+          "raw": "d5089d3c4f660ce6b7cf5d932493ca1deeb55841ba99a95321ec0fcd0a6849f8",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "36f1e5c77747979193c1fd01808fdee5d3bacb1bc67fef9f7c049b5f089b9ae0"
+        },
+        "motor": {
+          "raw": "098b2dea04882a5ce36e1a3d1fd541df07317b3ce858894b402e5a772b7e3eb3",
+          "scale": 100000,
+          "unit": "A",
+          "words": "0ca7422f4b48b2132eb12de76f287e5435b5f8dc7d781186faf52461a1da4cab"
+        },
+        "requested": {
+          "raw": "7e06e77716c1d1baef9f0c5a72108859bd73259a8e6857282508bea08ec26d7b",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "06b8735593f8e5ac518d16bdb21fdd9bb33212c967469f160c7cd5c725804680"
+        },
+        "sensed": {
+          "raw": "ca4dd0209f5fb5e94513332002ed3be0fe3878e1b25772a3e88ed20aa58b3fa4",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "5a7d6575bc2f052896dc45908649d8f8a4dd6be7af10639d567a7a51fede86b4"
+        },
+        "travel": {
+          "raw": "5963ca5f93d6f75d01dcf280ce7ecae534919cc010d23aed2b4cdca97210db26",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "4163ef15cb188311162b7dc501d92c02e2b162d4910a43630db7ba423c25bc8d"
+        }
+      },
+      "markers": {
+        "worst": 3980
+      },
+      "n": 8751,
+      "name": "firm3_trimmed",
+      "origin": {
+        "device": 3,
+        "inside": 1,
+        "level": 4.0,
+        "offset": 25800,
+        "peak": 1.1644539,
+        "rms": 0.31689518,
+        "row": 113,
+        "seed": 31201776,
+        "setting": "trimmed",
+        "sha": "2d5adb48dc6cf2adccf9aea0f2d6fed623446d2409743ae5f62dcc8d2170112b",
+        "source": "coil_driver_cases",
+        "step": 1.0,
+        "surface": "2000N/m",
+        "travel": 5.7676048,
+        "trigger": 0,
+        "usable": 1
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "21cca4c097f5a38e6a5e83a9e1b0fc1f3d57e4922ffd2cec6885a9d004fb4095",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "21cca4c097f5a38e6a5e83a9e1b0fc1f3d57e4922ffd2cec6885a9d004fb4095"
+        },
+        "delivered": {
+          "raw": "dd08d9fc6df67f3496c4168d007cd9af638f35476aba562732d50c54c6636622",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "11e7e625e9446c740eb28a1fe35be0d1c28b7b2af7abdb5fe5696d9840672ebf"
+        },
+        "high": {
+          "raw": "59cefe747ee69653b6d5b7574f33d575dc76f596f547639d3e53d3c9721eb071",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "aa7d6a5fbece222d6447a32d948ce5b517e10e76ae2b760141c1ea98b7bbb6be"
+        },
+        "low": {
+          "raw": "1630249156d56f8752b3d884418d52b865f4e5f957d58a8d7c0927ad9ff39f53",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "6dd1e14f1b66db30a5b8ba0815b5ea40d5b52f303ac7402009359019fd613743"
+        },
+        "motor": {
+          "raw": "20fa1b48373d308edb68b48c2f930abe292dc0280ff020edb45a2d78952892dc",
+          "scale": 100000,
+          "unit": "A",
+          "words": "04afa784cf283e95e7bdb0be8032d707bb1c6862897731e0baff6c2a44663be7"
+        },
+        "requested": {
+          "raw": "131339c73720827b592caa0bfa0c50a9e9b37b83a19794a759a4562996818ab9",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "999095b5cd13839ec2cf2e276f883ddecc35fc98e316da490481b5b96e15bdde"
+        },
+        "sensed": {
+          "raw": "824ee194d3f0cb34fb6d7af8a9bc5bdfa19c60c822f1b3916a279a611cb4939b",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "f0ead0ed96a48c847b3a97d01fc8a5d0082ff49fcaf5bef862a81ff51a21bb50"
+        },
+        "travel": {
+          "raw": "bb5d5204b0a46789fdf32bf81c952476d6c2ec19d250975967ec98eb6df60f6a",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "c5e6409de222dd323d44dff3669f1ab18638a503e68c44546e061a087f5a60ce"
+        }
+      },
+      "markers": {
+        "worst": 1890
+      },
+      "n": 8751,
+      "name": "strong3_main",
+      "origin": {
+        "device": 3,
+        "inside": 1,
+        "level": 10.5,
+        "offset": 29200,
+        "peak": 2.0459885,
+        "rms": 0.53597765,
+        "row": 149,
+        "seed": 31201776,
+        "setting": "main",
+        "sha": "10e9e91e4815af180011f1bde5915a25b5f6a6a7cfa38a8d77c56a3fc58e8041",
+        "source": "balance_cases",
+        "step": 1.0,
+        "surface": "2000N/m",
+        "travel": 10.660728,
+        "trigger": 0,
+        "usable": 0
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "487cb2f212e76e3e5cfb0e16f9948fc66ecb8ce836c3cc6a07c7010f13fe061f",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "55deafc0308ad48ab53e02df7ff58a14c9763d72456174564fe48233868e04fc"
+        },
+        "delivered": {
+          "raw": "d685af3b73a76c8224bc1e13eb2c92336d660cd774264e2ef03c329e1a92d0c5",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "b68d96bffc7159cf25724ed355f9c5d04b250613f23ffe13a4b3b3b35b86aae7"
+        },
+        "high": {
+          "raw": "0e317f079f0fbf1d4e60e8dffd1956092556b90d79a75b21e7de89854cb74e67",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "95038881e29f19c9a74c669702e37d7cb9a317c9d6fbafd79a0a8a03d3dec59a"
+        },
+        "low": {
+          "raw": "786d890baf461f4ca802cf05563561d9b10130b2d22e4b003761a397fde5e473",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "40392cc1ae975a5e1d41deef1b322e1bf8893a5a7e54f8e1a230f13483551011"
+        },
+        "motor": {
+          "raw": "b92fe01e06e0c026f46483a9587b5ad37dbd1d42de46d053c426a3d5d75271ac",
+          "scale": 100000,
+          "unit": "A",
+          "words": "59a6fb31729c37e4c5fd01db186b7c0f4f31dacf5b6637394920d9f36d51e912"
+        },
+        "requested": {
+          "raw": "131339c73720827b592caa0bfa0c50a9e9b37b83a19794a759a4562996818ab9",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "999095b5cd13839ec2cf2e276f883ddecc35fc98e316da490481b5b96e15bdde"
+        },
+        "sensed": {
+          "raw": "4ad12e71556208ab04c884d777c84c09b5f17c86165ca6379132e19e2124aa01",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "b27cd3e8747ac63d0a50b956a27059683df88a164809f3e988422fbe1462692d"
+        },
+        "travel": {
+          "raw": "6904496372a7211c53bf5e53377e25f7b623e2b383389da54032aff1a8214f7c",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "00cef2fe430192c8a00dd4b3b0f61eda94b008956d05fcdadbd22de8189b1f07"
+        }
+      },
+      "markers": {
+        "worst": 3965
+      },
+      "n": 8751,
+      "name": "strong3_tracking",
+      "origin": {
+        "device": 3,
+        "inside": 1,
+        "level": 10.5,
+        "offset": 29200,
+        "peak": 1.4279812,
+        "rms": 0.2825273,
+        "row": 197,
+        "seed": 31201776,
+        "setting": "tracking",
+        "sha": "10e9e91e4815af180011f1bde5915a25b5f6a6a7cfa38a8d77c56a3fc58e8041",
+        "source": "balance_cases",
+        "step": 1.0,
+        "surface": "2000N/m",
+        "travel": 10.643854,
+        "trigger": 0,
+        "usable": 0
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "coil": {
+          "raw": "11c039d58e812aef5d929817564a150e83ea4e7db697ae176de42a6fbc66cf99",
+          "scale": 1000,
+          "unit": "mA",
+          "words": "f33d7c1f220c5c4dc38d5fb7918ba6ae4dc51e3dc93abc4d4598ba07c56c861d"
+        },
+        "delivered": {
+          "raw": "09dc0f3426b434e3248a7be64bd74198878be78c3f8273cc0c6834b1963331bb",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "e29e4fba75b70e70284b0e2936686528598761ae1a019c91a874e76280063d79"
+        },
+        "high": {
+          "raw": "d6220d18fb90a9599267328e9d6e79db770989c1665bffc69978683281a6d805",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "5ef87763d9e67ebc63f730d24bf6137c1e06e5997f6c697df92704e19630dd20"
+        },
+        "low": {
+          "raw": "9ca0c02cdfec82d68b9af6dc28050e101d1382a991d89eefc5ab62d4b3a4ec0d",
+          "scale": 1000000,
+          "unit": "gf",
+          "words": "76024a629293094d105690bf89516b4c01bd644869808807e3a8229a39c78202"
+        },
+        "motor": {
+          "raw": "c677577b4150f17afd83430bea9f47451192e9fafa2d1721f599f1f5d3af8605",
+          "scale": 100000,
+          "unit": "A",
+          "words": "8c9c29fe8f021d075da2a423c5773c0b27ab6970e5924cda5e928b31605bd21e"
+        },
+        "requested": {
+          "raw": "131339c73720827b592caa0bfa0c50a9e9b37b83a19794a759a4562996818ab9",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "999095b5cd13839ec2cf2e276f883ddecc35fc98e316da490481b5b96e15bdde"
+        },
+        "sensed": {
+          "raw": "f370009716da9435a48528e4afac2d8cdf28e432c321c7a6d6579acc90ccf1d4",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "8ef9075b3d66ded04cf7518efecd8d62bcc32f6b061afff0870cb2c46be1554b"
+        },
+        "travel": {
+          "raw": "0356c2726d5b88ea625ddab96482dd62db5e438fc035efe2fd7dfb8cc5a4ff5c",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "aa2c69d35a0b8e01ff4d03356999d49b144502b32cea34375feaa778e275a209"
+        }
+      },
+      "markers": {
+        "worst": 3965
+      },
+      "n": 8751,
+      "name": "strong3_trimmed",
+      "origin": {
+        "device": 3,
+        "inside": 1,
+        "level": 10.5,
+        "offset": 29200,
+        "peak": 1.4554456,
+        "rms": 0.28844905,
+        "row": 161,
+        "seed": 31201776,
+        "setting": "trimmed",
+        "sha": "2d5adb48dc6cf2adccf9aea0f2d6fed623446d2409743ae5f62dcc8d2170112b",
+        "source": "coil_driver_cases",
+        "step": 1.0,
+        "surface": "2000N/m",
+        "travel": 10.64383,
+        "trigger": 0,
+        "usable": 0
+      },
+      "tick": 0.05
+    }
+  ]
+}

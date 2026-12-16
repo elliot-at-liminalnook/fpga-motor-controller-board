@@ -1,0 +1,107 @@
+{
+  "payload": "0b6a0e2b8eff56cd0d7e2f565055234c26442c6b1ef3ba5adeb689052946f4d3",
+  "samples": [
+    {
+      "channels": {
+        "arm": {
+          "raw": "9df9164bd9ab8f1452de2a82230d869c4ce644f2b4486ae17fa9d8f9100f82a7",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "07b31fa1e2f03687742916c6d656603ee22ed773c977365191667f0cf5f2fe4a"
+        },
+        "delivered": {
+          "raw": "1ea65c2adc320e315c8ee906b060e064c2ca5b14d3e294390dabced3300d9384",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "e57447d0cf1673cc96c7fc7dee07dbb1ee57b5557804f6620438735c72435b43"
+        },
+        "height": {
+          "raw": "0e6619b5f4dcfa01d72808a0a13e598bf2a9901ef84f3095066e9cf4feb19b5c",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "b793717e1c5badae5b326ef3578bb6593503bccda264bb3dcab138ccf9026b9a"
+        },
+        "motor": {
+          "raw": "413dcf291562c2a4ab7e0601bf30bfd5d99017503fd313a14dc44f8f988d8eea",
+          "scale": 100000,
+          "unit": "A",
+          "words": "7c1005cd021d047debefe7c795cca33560a2f3f921db9fefcc7c5fabf433493f"
+        },
+        "other": {
+          "raw": "989d62bc3674da11ed298e684e2f149271b6257f61cd63153f8edf56550557fd",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "25bcd1408b836076a3065f9d4af716158e784fa156a2fa076af6aa44cab64ea9"
+        },
+        "read_right": {
+          "raw": "2b11fa08655fa33f55dd5c5937442eae12e03fc86efd2cc81f8a3f504a0fd8fd",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "7f365e8c8b2981ca6dbfc02a86c720ba85619e5ca72ec196d92008afaace0421"
+        },
+        "requested": {
+          "raw": "334480bc00b239b8b23007bd78a9ce8dd18deada7caab63fac5013aad86be9c7",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "00916c1ba8110097c46f45a27f89581630af4a86c5466f32fba573527c586872"
+        },
+        "sensed": {
+          "raw": "53f4b60f413c37e265fbeb6ef2fe81cf6b9cde92b0870046bb61f4196dfc38d4",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "f7065d6905a2272f6a961ce8acf50ed44d9769e4abc8ee7473156804f5fd716b"
+        },
+        "travel": {
+          "raw": "e70d516bc97784e6a870ffc076a6a65664553afa087a588ce528f8b10740eebf",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "56e7d2be7950bcd1399d8af6545c004df2f70da09e609bc996212ae208559e05"
+        }
+      },
+      "markers": {
+        "after": 66200,
+        "afterEnd": 70200,
+        "before": 15400,
+        "beforeEnd": 19400,
+        "free": 74383,
+        "loaded": 38800,
+        "loadedEnd": 42800,
+        "touch": 5927
+      },
+      "n": 82200,
+      "name": "cycle",
+      "origin": {
+        "device": 4,
+        "entry": 296.35,
+        "first": 1.1682937,
+        "mass": 360.0,
+        "peak": 4.0141172,
+        "pulse": [
+          {
+            "left_gf": 0.24167194,
+            "place": "before",
+            "right_gf": 0.26533897,
+            "worst_side_gf": 0.095142469
+          },
+          {
+            "left_gf": 1.009703,
+            "place": "loaded",
+            "right_gf": 1.0268774,
+            "worst_side_gf": 0.16388528
+          },
+          {
+            "left_gf": 0.25440516,
+            "place": "after",
+            "right_gf": 0.25705396,
+            "worst_side_gf": 0.046030718
+          }
+        ],
+        "row": 6,
+        "seed": 5851843,
+        "sha": "1c9d71272a0d0d96e8c883b735364fbfcdf5561e78aac9085f78f1216c8c4a0d",
+        "source": "share"
+      },
+      "tick": 0.05
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # Open robotics actuator controller
 
+**[How gently can a strong hand grip?](docs/rev-c/force/index.html)** Replay the two fingers lifting a 360 g block, try smaller changes and watch a probe touch down with the force of a 25 mg weight. These are simulations. Read the [findings and failure cases](docs/rev-c/force/FINDINGS.md) or [repeat the comparisons](revc/force/README.md).
+
 **[Revision C recommends one controller per motor near the limb base](docs/rev-c/DECISION.md).** Four drives share a timed gateway. Keep independent electrical shutdown and load support. The proposed architecture is a simulation result. No new circuit board has been designed or qualified.
 
 [Read the study offline](docs/rev-c/index.html) · [Watch the arm and compare costs](docs/rev-c/decision.html) · [Inspect the FPGA trials](docs/rev-c/review.html) · [See open risks](docs/rev-c/COVERAGE.md)

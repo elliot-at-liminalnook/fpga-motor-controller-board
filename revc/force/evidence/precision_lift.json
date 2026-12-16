@@ -1,0 +1,1225 @@
+{
+  "payload": "c6e1484d35032fc7c4a228ccd4f20c6ae993b89824228f22eeffbd18b3012130",
+  "samples": [
+    {
+      "channels": {
+        "arm": {
+          "raw": "640e17864bf9f65eef04f694d59beadbb6fd3e0f55f8fefa6374e04535d1c7be",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "9ae3a7a9af9383c831c6a3c681a1e4d86681ae92922bba38cd4583204c217c23"
+        },
+        "caused": {
+          "raw": "4d3afe50c7be312ca910bb41566f19ded8f6331ee3705f13c52bf9a44464388b",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "19ded929ca5b0ca9138ea30ca1d8159ed46161888c604e3d5c84b79a7e93208f"
+        },
+        "caused_right": {
+          "raw": "b063685b1de9beaceb20cb4e613e6eedcd502fef31d840f829c3e0363a283d0f",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "f6b787e16a7d4be2ba4e5c6b5e095b4d7d6e3882e856ec9afc29be8622d2d877"
+        },
+        "change": {
+          "raw": "8bec80275b90c21e28cd031ae38cac00541b655c7819eaaef085e91fc221a951",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "2e1caea54c63da2ed890b17b770607044d7bd1df6d7d40c7242c4e2ef2b4f6fd"
+        },
+        "delivered": {
+          "raw": "d8dc83043d5990f0bb4d4b765eca3ad498b68ee326bf64eb5192fbfd7d03b3d1",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "8eb15e8fa876f5ba510716ab7ce839775a54945b8f8dfa34501d57d607c6418e"
+        },
+        "height": {
+          "raw": "064879325bdd1cf6952d6070315e83b17a93fc9891a92de2f73f0d41ebe48836",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "c0f04d1dcb38d628af677858a2d7b2cc0c0682ef40da4d488bf521b663a7fbc2"
+        },
+        "motor": {
+          "raw": "9f3105ac46954011f6bdad15a01c09fa458ff2c5fe276ffa9d7efb290eae86fb",
+          "scale": 100000,
+          "unit": "A",
+          "words": "45f5edbe9467e8c9de4537e0740dd74bd5edb73e641a5bc02b0a222ccbd23e29"
+        },
+        "observed": {
+          "raw": "da1bfd1d02dcfddbe146281a824b0abfd94490eeb63e776b3514b956917521ea",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "7d070a136fd9db4b27b8409e554016138dd19e23361760302930e95bc22bebef"
+        },
+        "observed_right": {
+          "raw": "ad839033eef56308f820938b51f88c7a63855abaa41e377f7dbb53b8790b9d28",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "f5d17f3bf7398a63a72b8b507dd1c7100e0076df98ec24b6247b688593bc9866"
+        },
+        "other": {
+          "raw": "2d8eb171eaff250e13e00abcaf7d6115e59c0bfe6c4b2122cae9dd8234d439c1",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "46b13daf418f22d15949e83cf6b4a076197c3ace9fb1f7e63e8178a03a2f58e7"
+        },
+        "read_right": {
+          "raw": "b6f28581620a89691bd4a26e485b10ce2547bbcb74521d4019f8f8b2bbd2b59b",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "6c45187aad5d0ed5d133462130873cdca859edfcc79e35f589e5aa7b34ad5ce7"
+        },
+        "requested": {
+          "raw": "bd7fb5fe340fdf3820ddd08306c0d381e04f573531619987a5f33874a99d5620",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "592622392dee2915ca7a2383358ef6906e1c6ac5f1157495e60161eb3f01c10d"
+        },
+        "sensed": {
+          "raw": "e7d6cf73e47751498f767ecea16b78c2104480abeaa4f1bb6a780b0264130780",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "76e78c1e4dbdc7dad9da9f41180c9f5407523f73a26196c3dedfc193e309637d"
+        },
+        "slip": {
+          "raw": "e410f3fd3ffb026d6b58139efb8b29d6bf3fa6af44df9abb5f5f0cd5204d1278",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "6020c368ab705edccc8a52afb618f2e49b498b79e640ce7a7ed24f7f1be2334a"
+        },
+        "travel": {
+          "raw": "e1b454a235f29cac5dd7fa748e667bc19415c60d3fbdb5c3a1fbb47399a6bc73",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "0367225f0368919a274bc8bf25b3df44b0afc1e362f5033d0ea18f3f4b224bd7"
+        }
+      },
+      "markers": {
+        "loaded": 15700,
+        "loadedEnd": 19700,
+        "moving": 400
+      },
+      "n": 23700,
+      "name": "lift54_50_40",
+      "origin": {
+        "absolute": 0.20991679,
+        "device": 54,
+        "extra": 240.0,
+        "full": 0,
+        "held": 0,
+        "left": 1.0202669490680742,
+        "level": 4.0,
+        "logic": false,
+        "mass": 360.0,
+        "minimum": 0.0,
+        "mu": 0.5,
+        "offset": 57000,
+        "peak": 4.0215541,
+        "right": 1.0274795770464993,
+        "row": 24,
+        "seed": 6479483,
+        "sha": "9bc45da8ba33d35f8b99387633e8a1c8c45ec589971aeea204b48a8494f64098",
+        "source": "take_precision_cases"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "arm": {
+          "raw": "640e17864bf9f65eef04f694d59beadbb6fd3e0f55f8fefa6374e04535d1c7be",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "9ae3a7a9af9383c831c6a3c681a1e4d86681ae92922bba38cd4583204c217c23"
+        },
+        "caused": {
+          "raw": "e5e735ee35e50a16a7a4a45dda8cbf5a9a2202b04e9f9d593d7b856596f8ea6e",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "9a1929f550d7f77a5a16c7beb1ec07697636770807f2974558b93702c3177536"
+        },
+        "caused_right": {
+          "raw": "ad538497396c9d736f0a6f71cb757b199da0a3b7fa57f4e9bbedccc06d239975",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "7818960547d5b8830deb2607f0fe48f6763be8260a6572d577969bface25996c"
+        },
+        "change": {
+          "raw": "8bec80275b90c21e28cd031ae38cac00541b655c7819eaaef085e91fc221a951",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "2e1caea54c63da2ed890b17b770607044d7bd1df6d7d40c7242c4e2ef2b4f6fd"
+        },
+        "delivered": {
+          "raw": "a6f955240cc0db455fdec452f47e3d5a736c90f2bf19c4a3ea2264cc37b16478",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "4fe7a6db7a72ffc5538c4621e7e5a7e23221a3a3c65d5e275c728b721678dd1c"
+        },
+        "height": {
+          "raw": "44f121aded736eb9c982715bfbc44ef28c6f0298570fe26a2ee9f3b851329f23",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "3518f709aea1386b45ac496bde5e722330c73df5acc8a348b5cf69570a790458"
+        },
+        "motor": {
+          "raw": "b398ccb441f991781c82965c9e945ab664a06bc557ffd9ea18074a82f5335e43",
+          "scale": 100000,
+          "unit": "A",
+          "words": "9e597ad0c0b1b2746e108dc9773b56c9002f8cb35f02d0d5b7468e9384a4b060"
+        },
+        "observed": {
+          "raw": "fd8009e87dc8179bce61e6b9cc8d782f8363bb18441d8575967781ca6ba153d8",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "ecb76dcfb36ec2ed2b8ca66e6f78dd3410cfa58e1b5730184fdaddf5b4bf3216"
+        },
+        "observed_right": {
+          "raw": "98fd5ab5fbdcac877b1e34757bb1d83483ea5d7f6f8bf34cd576e2a13ed3514e",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "01de63916ee364e663bafde9bec40811fa1f5063ea9ba83dbab5a92255cf7307"
+        },
+        "other": {
+          "raw": "9bd1d1bc84ab5b31b3fc7cac4f4d63b1b1f2f9e23a043c72d19567faa6167e85",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "84937abdba929349c44e1a6e2030a15f42326132409c20ae277c910ee215b5b5"
+        },
+        "read_right": {
+          "raw": "38d279f17d1a333475eba9f22aa3759ef06b4ec4e83e70767822d92aa480aca6",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "a1381358b50abd7b96e0093752b2cf593f94fece2fede1939d73514744b399e5"
+        },
+        "requested": {
+          "raw": "98d17d2d7473becfde0c9e40a30bd47b6e25e51d7ad214c8afba5012105d3e7c",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "4eed85164be9e20a518f32a223a488b927b31ea295d5003a9a745b407e933ef0"
+        },
+        "sensed": {
+          "raw": "8a75124d01234ae4138a249157166934e303784030a06a4e79b27e00c8748502",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "7172fb60ae01f6051bab74f868c3486e7080188714e1921b5b8067109806cac6"
+        },
+        "slip": {
+          "raw": "a781490e475976d88941c11881dfe746f65c997ea4c4b7d52f1cac37d1762323",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "d7344e62ed10c7622f6d6f09113c37a8992ad40b409fc9582e2b8a0eb5bd712e"
+        },
+        "travel": {
+          "raw": "fd7a98aa8bad522789d6c0597e2fbc265bb8184fe7141cb9a9936d14da2c837d",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "c600cb8b21050fd447e458acef0599d325e8fcff9e4219a8e5b9d58c870bb56b"
+        }
+      },
+      "markers": {
+        "loaded": 15700,
+        "loadedEnd": 19700,
+        "moving": 400
+      },
+      "n": 23700,
+      "name": "lift54_50_45",
+      "origin": {
+        "absolute": 0.19779995,
+        "device": 54,
+        "extra": 240.0,
+        "full": 1,
+        "held": 1,
+        "left": 0.9733491525748446,
+        "level": 4.5,
+        "logic": false,
+        "mass": 360.0,
+        "minimum": 19.200119148060132,
+        "mu": 0.5,
+        "offset": 57000,
+        "peak": 4.51195,
+        "right": 0.9887389959935113,
+        "row": 36,
+        "seed": 6479483,
+        "sha": "9bc45da8ba33d35f8b99387633e8a1c8c45ec589971aeea204b48a8494f64098",
+        "source": "take_precision_cases"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "arm": {
+          "raw": "640e17864bf9f65eef04f694d59beadbb6fd3e0f55f8fefa6374e04535d1c7be",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "9ae3a7a9af9383c831c6a3c681a1e4d86681ae92922bba38cd4583204c217c23"
+        },
+        "caused": {
+          "raw": "aa389193306de2eb23675a43d2a530fd24def0bf1d24e41e6fd6581788d3e103",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "7a5abae8da7f0a430a6998cf9cb86bca846972da6ea71de1da7324f8fab7e573"
+        },
+        "caused_right": {
+          "raw": "f6cb627ed9ca470254a217a636ae14117c130c3c7d464f41866db849f4020cec",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "d0d45d472986d45efb57d7bda1d4a0a3ff0a1f4a897c4286738036d91772f18d"
+        },
+        "change": {
+          "raw": "8bec80275b90c21e28cd031ae38cac00541b655c7819eaaef085e91fc221a951",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "2e1caea54c63da2ed890b17b770607044d7bd1df6d7d40c7242c4e2ef2b4f6fd"
+        },
+        "delivered": {
+          "raw": "59b769d9a0a85d39ba11e33e62c9528608cd46a245fba1015728f736f260968f",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "f4cc9a4f4461bdc32388b4c6ffaa21e0b78e8bccb2b3b4f8319b42bcc200c451"
+        },
+        "height": {
+          "raw": "53d3bc5fe52496029938b1de30ffdff34350282fddac0e3f250c14a9628ed867",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "385398dc1f2e80ff787d3b4ae3a30634c361ec1acaf36767540a47f88e33e2cf"
+        },
+        "motor": {
+          "raw": "aaec106d4f4cfc3fcbeb6983d0c9193fa66ab935360ddca51c15bb69180da673",
+          "scale": 100000,
+          "unit": "A",
+          "words": "21c110d0ab22da8a331d9ae03538674639c83069423775f2db62e3cede363574"
+        },
+        "observed": {
+          "raw": "0ff5f439ee2216433ef99d2c595048c6d3d44c8db1a9dce8f448e73a1d2791b9",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "7f658154a8ea6420063ddb94d134e09f38abda0df9c2e3c42982a92a64d5e91b"
+        },
+        "observed_right": {
+          "raw": "7a628baff61ceeff558e2f8814c64dfc0c70778c182a882df901d0cf30018eb8",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "d497876109e5c6e855b790c4e359b0fe257c01326d81824a4f7b8f7c1c928c9b"
+        },
+        "other": {
+          "raw": "7a1d56dde22acaa46e2a745ec95484f6eb2120f8a5acdc0d4bace53b0cecfd49",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "f8c0822b452b5a2ab81b07ad5946a81ed18f325b1d8d8556d60b62726d2333bd"
+        },
+        "read_right": {
+          "raw": "7d776af9f5f081844d92df0fe9debcd9e0804e25857f984a6f3543a794f1b510",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "7fe9259c323b5695a32d96b7119d82a6e838d5d67835a0bc6ce6f801c43a14b1"
+        },
+        "requested": {
+          "raw": "bd7fb5fe340fdf3820ddd08306c0d381e04f573531619987a5f33874a99d5620",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "592622392dee2915ca7a2383358ef6906e1c6ac5f1157495e60161eb3f01c10d"
+        },
+        "sensed": {
+          "raw": "e1b85bcfd48a4160c13809108195ba5e9ebba754c0a1ee00897103b9fea10b46",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "c32e931e64ad056c591c1bef009c5a419b93f96a5f9a21dd0c4c03ce108e13ad"
+        },
+        "slip": {
+          "raw": "601f0f18553b58097bb7e3cd3c4139b03c849de02b50feb8dd32ce4bdf9b0332",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "d7344e62ed10c7622f6d6f09113c37a8992ad40b409fc9582e2b8a0eb5bd712e"
+        },
+        "travel": {
+          "raw": "f34ef1a64a70ef17cc7d7197de3ba9010a41c2d1500385e4c84d700501928866",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "91af9088dae0f91a774bbfcd75f69b8ca72435c17b0ac078f91ed0c595a3a0da"
+        }
+      },
+      "markers": {
+        "loaded": 15700,
+        "loadedEnd": 19700,
+        "moving": 400
+      },
+      "n": 23700,
+      "name": "lift54_55_40",
+      "origin": {
+        "absolute": 0.16577241,
+        "device": 54,
+        "extra": 240.0,
+        "full": 1,
+        "held": 1,
+        "left": 0.9743969754531078,
+        "level": 4.0,
+        "logic": false,
+        "mass": 360.0,
+        "minimum": 19.197242355295895,
+        "mu": 0.55,
+        "offset": 57000,
+        "peak": 4.0215284,
+        "right": 0.953295485312045,
+        "row": 12,
+        "seed": 6479483,
+        "sha": "9bc45da8ba33d35f8b99387633e8a1c8c45ec589971aeea204b48a8494f64098",
+        "source": "take_precision_cases"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "arm": {
+          "raw": "2788f15a37dfe2982af29bec5b69e2fcb8a7beb4f3fac50ba20659cf474aa72f",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "5fc4522ebfcab50cd37954785380a65397ca8650056d36faa2b0765c981c0a0d"
+        },
+        "caused": {
+          "raw": "d1e17717988a9315349b7e7e0c87f55065051d9ab382f32025eafde54f231476",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "85e9410aa5d09de90c80e7f375df8d44276ea3381d377222319804f7000c2d6b"
+        },
+        "caused_right": {
+          "raw": "384283afc950340bcf2cbaa71966068e0c384196ec3a05d2ea936c99b257ef90",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "942b95cae8ed67e17082bea4109eb8ea0d4e01a2edd33883c054120aa656fd46"
+        },
+        "change": {
+          "raw": "5ae08eaaf50eefecf603a0ccd4f4d4d1e9ef8e2480baa26d43b9d56dcc734553",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "5743e774c49f19128307d3c15cd2d9a356c2de7a72334e096aab387a9918ce34"
+        },
+        "delivered": {
+          "raw": "ab262581ae92dbce7915a3f0e1dd8ccc10c6ca863506417a9ecab7c9cd9a3fc9",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "2e8e9067578cb560fb13f7a6af55249af13c93a64e175479a7bf5754e1055d80"
+        },
+        "height": {
+          "raw": "6c9b66f20aa9ec6827fa81c2d1e67f4ac7eabb7b490f923fd5743af23ad7a2c8",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "9d1fca9fe40555712a455df4f2cce67d0dc300836d62f9ec5cea8e924d474362"
+        },
+        "motor": {
+          "raw": "a2e145d0bb0522787ccc0c1c0d649619085a91fb7c51e02e2654bc9963cadfd2",
+          "scale": 100000,
+          "unit": "A",
+          "words": "929cf4fb7dadd8f78dbd3f7d93d4dd6511d0479b5243dea6c11a3b3e418379fa"
+        },
+        "observed": {
+          "raw": "303aa28999b3cba4c5b192ecd11871e6eaf7d08c190e78252896e02112726bce",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "8d4ade528b4929ed5a750b1b0feff6f64974703ee425a5a2ae594d0f96139920"
+        },
+        "observed_right": {
+          "raw": "ba7fecd6b72742c943ac7b4e4556a30716d0871b76aa55758b288b6c8f8c75b7",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "3f42d1a8792e2d93908b1dfb664a72a9653c82edc1bfd99dd64d86843465eefc"
+        },
+        "other": {
+          "raw": "bb2b1a398ea1e806f88b866d6cdc651fd58824eeafc7a8ad9033bf390890711a",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "7193a11047bdee738ad1cd07e9dbed9e26d34a5f95aaef2556ecccc291a3a686"
+        },
+        "read_right": {
+          "raw": "0cb472268181a8aa13985f6e6c9e4e6af1bd6ee6af3faef3098d5a7b0ddac4ce",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "df856c89c8b03ef58bf1d4d2e0abde636330fe1eababb31e9a052c83687bcc5e"
+        },
+        "requested": {
+          "raw": "e7533b7ef88b62977f59b2739ad1fd71cf60000fb8d56c4f9e979911294bec3a",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "999f970d7d75735115fc9df78929dbfa4edac9b4e18efaaad9cbf80591dbe868"
+        },
+        "sensed": {
+          "raw": "401a43583ca9ac15ab88cdab0da3ae65db3520564bcb504c07e2d6688ab3a7b3",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "a57aa4df47b5f0902e70867b9a2d37bed768dd98c427682044f17a9176dbf645"
+        },
+        "slip": {
+          "raw": "c926eabc6ae13e1f5cf1e7e1eff391d241b0ee2ca6f33927c57b6a7a88b51d42",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "a910c3873ceb9ab393154b5706d717b0ad5662dd7f1e8d2b276bd41ee45af3a2"
+        },
+        "travel": {
+          "raw": "62a031883767937fba192861d3f535bfb0a1554d6caa96f29f519a80487bc276",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "ec96a78ecb50f8d2250ff3bbbe695ec6100c7ee884b48e1f47ee653d4c61d269"
+        }
+      },
+      "markers": {
+        "loaded": 13300,
+        "loadedEnd": 17300,
+        "moving": 400
+      },
+      "n": 21300,
+      "name": "lift54_50_50",
+      "origin": {
+        "absolute": 0.29585439,
+        "device": 54,
+        "extra": 120.0,
+        "full": 0,
+        "held": 1,
+        "left": 1.0011300281141255,
+        "level": 5.0,
+        "logic": false,
+        "mass": 360.0,
+        "minimum": 19.20197013741816,
+        "mu": 0.5,
+        "offset": 57000,
+        "peak": 5.0124233,
+        "right": 1.0003818957301895,
+        "row": 48,
+        "seed": 6479483,
+        "sha": "9bc45da8ba33d35f8b99387633e8a1c8c45ec589971aeea204b48a8494f64098",
+        "source": "take_precision_cases"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "arm": {
+          "raw": "640e17864bf9f65eef04f694d59beadbb6fd3e0f55f8fefa6374e04535d1c7be",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "9ae3a7a9af9383c831c6a3c681a1e4d86681ae92922bba38cd4583204c217c23"
+        },
+        "caused": {
+          "raw": "4b225d4b1532a15e51e98031f4dc12da366da4ef997d493a2996b9b844466566",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "8b6c7e2cdd129819120953fa2e708149cb82c8ed16cfd41f778b8607a4c8f98b"
+        },
+        "caused_right": {
+          "raw": "3a52fbbf502385e00717ee52d3aa44efe9de7f64abe02d27bca17c0aed9588a3",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "d00d835809196d337df6eea3a3e8aa799653b2c1e15f3546331de0d4d58d9403"
+        },
+        "change": {
+          "raw": "8bec80275b90c21e28cd031ae38cac00541b655c7819eaaef085e91fc221a951",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "2e1caea54c63da2ed890b17b770607044d7bd1df6d7d40c7242c4e2ef2b4f6fd"
+        },
+        "delivered": {
+          "raw": "d38c0a76a1d680b020d122dd974c29d27491b018f3a4cddfcac337664a33ed18",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "bfbd4ea3542ab0e2b0735a64b864090b6e5821da1ea31602fbbe63d87011f589"
+        },
+        "height": {
+          "raw": "71083cdd0160337019d779db72b982894c9350cd60beee1f3c96a72326228ce2",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "4459ddc66fcdd28c9ec44198a6549edcd788ddec91fd782551873260501f3620"
+        },
+        "motor": {
+          "raw": "4dde29b780ef29d1060647f9634e5c39cde1c1138f51403e43de27792743a279",
+          "scale": 100000,
+          "unit": "A",
+          "words": "a664d11a69f09b56be051cd9616af61f8645f4d5f34b95758d3065c6af731b6d"
+        },
+        "observed": {
+          "raw": "25300334bfa15980003cc56581cf2ebf4c859a13ae20255bb62d2752ac5ef28a",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "d18a0ce8554ab679b23514b5bdbef89e14f924a27098a59c16cc786a37ba4083"
+        },
+        "observed_right": {
+          "raw": "9a4a91b80166dfe3b1dc28f33d822e3ccbb60ca753402584dac542e02c618ab2",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "b15d7bbf9bd103ba8a3581522c9b1015dcc6840e863f94534fbe0e10622082f3"
+        },
+        "other": {
+          "raw": "720578c6e11d2c45db231d107ad3af4a52bb74788e604cf3ed69e6afa960ecd3",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "0b227654cdce9806987b6d3cbc1a8a6cb9baa3ee693513d8e0b4282d60239c47"
+        },
+        "read_right": {
+          "raw": "4a06983dcb84e56660659466a8c342e7b810d1a61c8ad08567f223b601daf03e",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "00b55384126716fe1e6744425321df618bc355b48e5466b02a69970d78a9ad31"
+        },
+        "requested": {
+          "raw": "bd7fb5fe340fdf3820ddd08306c0d381e04f573531619987a5f33874a99d5620",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "592622392dee2915ca7a2383358ef6906e1c6ac5f1157495e60161eb3f01c10d"
+        },
+        "sensed": {
+          "raw": "92d5e94071b572fd2e5dbd8109627cd231bfe2e4266b973f6d13bd397524f625",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "1af7be533d49dac488eded160e225be59152550b730862ed65887d5e2755fa6f"
+        },
+        "slip": {
+          "raw": "d104f387a7b6c4dcd8cd7bb998a0befca4d587814d08a02dc42fa542e20ca8ab",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "9444bc7502ff99b0d998be3c5db2d28c3694c865fbe951366a2b6fa0224f4349"
+        },
+        "travel": {
+          "raw": "abbca16763c9b93953899c2a74b50133c4676d1ec01e013f656f6fa477018ce2",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "6f679bc32594d9c485586a8579fb2f403f1978c389406cf7db1f33206a648a6a"
+        }
+      },
+      "markers": {
+        "loaded": 15700,
+        "loadedEnd": 19700,
+        "moving": 400
+      },
+      "n": 23700,
+      "name": "lift4_50_40",
+      "origin": {
+        "absolute": 1.0874504,
+        "device": 4,
+        "extra": 240.0,
+        "full": 0,
+        "held": 0,
+        "left": 0.995765908549691,
+        "level": 4.0,
+        "logic": false,
+        "mass": 360.0,
+        "minimum": 0.0,
+        "mu": 0.5,
+        "offset": 57000,
+        "peak": 4.022687,
+        "right": 0.9952599149422621,
+        "row": 14,
+        "seed": 6479483,
+        "sha": "9bc45da8ba33d35f8b99387633e8a1c8c45ec589971aeea204b48a8494f64098",
+        "source": "take_precision_cases"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "arm": {
+          "raw": "640e17864bf9f65eef04f694d59beadbb6fd3e0f55f8fefa6374e04535d1c7be",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "9ae3a7a9af9383c831c6a3c681a1e4d86681ae92922bba38cd4583204c217c23"
+        },
+        "caused": {
+          "raw": "317d80e0ace1d576481efb059f9229f240cdbabccf2d5a9815087dca024b5011",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "aea98df350813b5f59be9b13401f132f85c452e7ece9075dcf586445cb1819e9"
+        },
+        "caused_right": {
+          "raw": "451d668fcfc30a54245b6fc8b81a8811d419e35f22a290f4b020ff6976d6a4d1",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "7bd5778dc25cc01a055ccc0d86cbcce27558298fcf8a7d9ac7ac03843b0cb796"
+        },
+        "change": {
+          "raw": "8bec80275b90c21e28cd031ae38cac00541b655c7819eaaef085e91fc221a951",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "2e1caea54c63da2ed890b17b770607044d7bd1df6d7d40c7242c4e2ef2b4f6fd"
+        },
+        "delivered": {
+          "raw": "3242a31e678af9a906d0ac9d538d075c2298c2f3dfc93b4626f7f3511bc50b5b",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "b2ac91904809654a0c9ad4440c1ca2c67859fa8211ec2a18867cadeca63cf3e7"
+        },
+        "height": {
+          "raw": "02d87597293a45fe53444d8d82ef92d1a6627c2469f642093d60b5b921c7febb",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "9245d7602cfeea9f57117a0f0f341c06a380e693638cd93ed5ada6fe24e59c52"
+        },
+        "motor": {
+          "raw": "d5fc634a3aab20780a97054187b67ef006bd7ecc4073e18f5f74d288ba200f66",
+          "scale": 100000,
+          "unit": "A",
+          "words": "6a9ea5c17a3fe90bc3b5328ac8df86dd203426a76429710db8f8393213e91cc4"
+        },
+        "observed": {
+          "raw": "8f751c242834bef848c4580427a8ee3ed1a0f1485343d604baba1d1ac67ff384",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "c352d13c0beb99026002cf3f8300f8f3d870b4cb2b4543fa37821e8ecc9cc20b"
+        },
+        "observed_right": {
+          "raw": "7ff564f47b8b8509a89fad1158ad236ad1142a8c17ac1073153ed7b1a99b8ef0",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "22ea32a946188493279723612a5743653956c16b28b22d2c0aa33bcbdf9d8b0a"
+        },
+        "other": {
+          "raw": "72ee00294afe56edd8e3a07bf615e151b0aa66f9a9e24a375edcc09ab515c4ca",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "e3c8ad08cbeff65099797edf8c872b45357a90c3582b5e7d2510a2580fa57e9c"
+        },
+        "read_right": {
+          "raw": "1b2d9418265a3a12d1df5fac4eba987f8e10e523d661a54903b88b51158b9f5f",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "4cfaa0bcaf11470a542d43b5d7b68232bd31efe38ce5e1ac2e2762c57cc4f9c1"
+        },
+        "requested": {
+          "raw": "98d17d2d7473becfde0c9e40a30bd47b6e25e51d7ad214c8afba5012105d3e7c",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "4eed85164be9e20a518f32a223a488b927b31ea295d5003a9a745b407e933ef0"
+        },
+        "sensed": {
+          "raw": "40c4aed397d781d465093b912410e4adcf1c1ebb46142f7527a085dbe14453dd",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "1f82e0a95a01814132eec556700059307c4d1c668dc2f504b77a97ec9e7602c6"
+        },
+        "slip": {
+          "raw": "0694bc468141468059fb175919d4d2d64a2ee3025225d7467644ae2d59d7cd2f",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "d7344e62ed10c7622f6d6f09113c37a8992ad40b409fc9582e2b8a0eb5bd712e"
+        },
+        "travel": {
+          "raw": "861d2532cbf6c680ed5a26a15ddcece6d810c7350967a7b83c1b7d6da001e1ac",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "97ac6fa6524525cdf9318b0a55e761872083fa67e49064a4f3e9ebe35f69b710"
+        }
+      },
+      "markers": {
+        "loaded": 15700,
+        "loadedEnd": 19700,
+        "moving": 400
+      },
+      "n": 23700,
+      "name": "lift4_50_45",
+      "origin": {
+        "absolute": 1.2631081,
+        "device": 4,
+        "extra": 240.0,
+        "full": 0,
+        "held": 1,
+        "left": 1.0019585616055173,
+        "level": 4.5,
+        "logic": false,
+        "mass": 360.0,
+        "minimum": 19.403122746463666,
+        "mu": 0.5,
+        "offset": 57000,
+        "peak": 4.5236913,
+        "right": 1.0030991848690285,
+        "row": 26,
+        "seed": 6479483,
+        "sha": "9bc45da8ba33d35f8b99387633e8a1c8c45ec589971aeea204b48a8494f64098",
+        "source": "take_precision_cases"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "arm": {
+          "raw": "640e17864bf9f65eef04f694d59beadbb6fd3e0f55f8fefa6374e04535d1c7be",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "9ae3a7a9af9383c831c6a3c681a1e4d86681ae92922bba38cd4583204c217c23"
+        },
+        "caused": {
+          "raw": "7dbe4ff7950585e49628d54dfa85c4b42daa4bc46136ab42578af77947a1049c",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "37664f619129cbd446b2dc3cfe8daca82a19a94e97404ad88d8660d768fe8717"
+        },
+        "caused_right": {
+          "raw": "2e953f6e11885669112154ed82984bdf70d6a5a07baeb567149d0670caff2747",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "3b0a316aba5c8335d0796d049e235b497d4faeca480af4e27fde7cff69da604e"
+        },
+        "change": {
+          "raw": "8bec80275b90c21e28cd031ae38cac00541b655c7819eaaef085e91fc221a951",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "2e1caea54c63da2ed890b17b770607044d7bd1df6d7d40c7242c4e2ef2b4f6fd"
+        },
+        "delivered": {
+          "raw": "3323677a59baacf51afa201d964e9748aa2f123d7dec5a20da7e6a4d9ea4888d",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "578c1764e4b1ab1bc3b1db78fd50108a24deb829e65669e2acf419df1d1b8467"
+        },
+        "height": {
+          "raw": "51b29867b06ef14743cd8f024b735794f008ef78078a0bd888ac6e4dbde8a5f3",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "811165de6cd077a8b87cde17a616f44406739f28885dbf75f6daa36aa03ba0e2"
+        },
+        "motor": {
+          "raw": "b20706c7eac90a82ebf145cc97375c9af13aacdbf175a5a88bc1f1e0cd7776cd",
+          "scale": 100000,
+          "unit": "A",
+          "words": "1ea232b3b6b46e94593454b302b6c8051bb4e20adb9f1054ec62fadda82840f8"
+        },
+        "observed": {
+          "raw": "0b5e145d75317da24eaea663d4b994ae18d49ac037262dbbfe4ad58f0ee2f63a",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "3a681f6dfa4507a000f621f68b525774f9b25a05543a52b4626dba73bc861d2f"
+        },
+        "observed_right": {
+          "raw": "6650e9e5cd2508c0494b3013036b77e6d0a70053b7510b8a605b7eefcca609aa",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "fc4b7fb8141f4cc7048f6a2dd6b82214b60b4b187e2f0cc4ef0dfb91152f1786"
+        },
+        "other": {
+          "raw": "cff873b32fa0f82a303f88bf69a13a83d1baf8ba32f61c2c8f43ab7a3b1e973b",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "03cbb91897432c8576fe9f5c751222b84e9bfb508ade53db3b9364592feac302"
+        },
+        "read_right": {
+          "raw": "d31972b5bead0ba8e28091527ee923a82a4cdc4a1d064e4d6fdcfa36540a55b7",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "fe4f791a770df8003b892532f9f8770f4d3021b4a05161bb2c730b8583764a2c"
+        },
+        "requested": {
+          "raw": "bd7fb5fe340fdf3820ddd08306c0d381e04f573531619987a5f33874a99d5620",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "592622392dee2915ca7a2383358ef6906e1c6ac5f1157495e60161eb3f01c10d"
+        },
+        "sensed": {
+          "raw": "88424c192af62ac17b993f4708e994e19f708a2f83f4fcfcbfe97132d21d2e2a",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "811cbda823e9c50d854c30bf08c2a76da71cdd8ad0c971bd217dde5dbfdd5f33"
+        },
+        "slip": {
+          "raw": "5ed073ca17c0a72d113d9e3e94e77add8230bd26479c558279db0124513bc3d1",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "d7344e62ed10c7622f6d6f09113c37a8992ad40b409fc9582e2b8a0eb5bd712e"
+        },
+        "travel": {
+          "raw": "5cb5e125febd8bb7c9d0a73d6064eaf72279b2cbda6bbfca14bd2fca20613810",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "587037cd281c791e1fd5b963764bd60c03b0f40d6654fb1de48c0f132c009d9d"
+        }
+      },
+      "markers": {
+        "loaded": 15700,
+        "loadedEnd": 19700,
+        "moving": 400
+      },
+      "n": 23700,
+      "name": "lift4_55_40",
+      "origin": {
+        "absolute": 1.2607527,
+        "device": 4,
+        "extra": 240.0,
+        "full": 0,
+        "held": 1,
+        "left": 1.00241759216921,
+        "level": 4.0,
+        "logic": false,
+        "mass": 360.0,
+        "minimum": 19.400412079002987,
+        "mu": 0.55,
+        "offset": 57000,
+        "peak": 4.0235402,
+        "right": 1.001856857687618,
+        "row": 2,
+        "seed": 6479483,
+        "sha": "9bc45da8ba33d35f8b99387633e8a1c8c45ec589971aeea204b48a8494f64098",
+        "source": "take_precision_cases"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "arm": {
+          "raw": "2788f15a37dfe2982af29bec5b69e2fcb8a7beb4f3fac50ba20659cf474aa72f",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "5fc4522ebfcab50cd37954785380a65397ca8650056d36faa2b0765c981c0a0d"
+        },
+        "caused": {
+          "raw": "2ee64ec869bee474359a9831c87a2d53c09249be29bb4d1d1f9b4158df398deb",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "20d209743033e4600635682275d02ace9e374d9fd011bfd4ec511d3c112d5134"
+        },
+        "caused_right": {
+          "raw": "8360e7e254d9845a32db158e0bc9e03c55ff6d913ff3b167db61e3d3e5c41285",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "6fe832a9f6364e183ffd536110748e8e7064bbe0f9c1462dfeba2a6c00a8135d"
+        },
+        "change": {
+          "raw": "5ae08eaaf50eefecf603a0ccd4f4d4d1e9ef8e2480baa26d43b9d56dcc734553",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "5743e774c49f19128307d3c15cd2d9a356c2de7a72334e096aab387a9918ce34"
+        },
+        "delivered": {
+          "raw": "bf379312af74fc184aee1c09c341d4c26529dc803f634ae59042d6b47006f04d",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "e50a020ab5253a5fdddd5da98fa389299f238af07e9573395fa91aa79f0e3aca"
+        },
+        "height": {
+          "raw": "effa83514470c8a45066c2ffb10e817712ecf4d0edea1647db12e5d906455146",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "4d3ec90b62a7ea64faabd90181790925ad91648f9e361cc190c9d9cf6eaae64c"
+        },
+        "motor": {
+          "raw": "35951a9f07ae3c18f0e4ed78d0cbf028c18154da5f7c68356f927719c01bbe58",
+          "scale": 100000,
+          "unit": "A",
+          "words": "9c7f57aded75dc61efb6b44b444fac777c8d54aa698d51b30e157214c5824b6f"
+        },
+        "observed": {
+          "raw": "a7eb4d38ad0b8afe951bebc72e9515de41cb4698b9eb042382baeb0d859b1d8d",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "0f8e98a9c540e4e9477991367abedee7f09ec032cd53f74449ee7d4918b1c6e7"
+        },
+        "observed_right": {
+          "raw": "c5b405131cdcdb1f80c4836d963e36825aa972bdf49b0fe30a3af7498047c879",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "5e6e85c0f4a233014a6501f4e3b7a271c7261b0e56f9edd0b1d1d11a76502860"
+        },
+        "other": {
+          "raw": "bfe4f4b67dc6f99d7f0b9d46f74dc67aca23326773da48bb1eb2f41a996573a1",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "bb274eb338197af3d51c1b201eddc57619c8cc149e0ca5e440d07524279a6eeb"
+        },
+        "read_right": {
+          "raw": "0236734f2a5ac0fa84ea8bd0b006d04960c10402f32f42e8963b60499c47e354",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "bdb113c9116bf8030dd56d9b941f5e15606f1bb1c81e5c0495b79c778ba0fdcb"
+        },
+        "requested": {
+          "raw": "e7533b7ef88b62977f59b2739ad1fd71cf60000fb8d56c4f9e979911294bec3a",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "999f970d7d75735115fc9df78929dbfa4edac9b4e18efaaad9cbf80591dbe868"
+        },
+        "sensed": {
+          "raw": "c778cc355fdf238fc25851580a5991d961dd9d04a196203c9fd91e197084b378",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "5ea5eb1f6d7986d02c2e9b841244be6ccaba818c12621626cd9c76db6d9ab8d0"
+        },
+        "slip": {
+          "raw": "3e82ad1df6947df5402eda84da81abcb05addd96e0e61d8cabd469f820a0ad21",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "a910c3873ceb9ab393154b5706d717b0ad5662dd7f1e8d2b276bd41ee45af3a2"
+        },
+        "travel": {
+          "raw": "6c38247a67cafea5b16ab57e2a6bc3f9d3ba9f5e5577f1d59111e338e31bf46c",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "7a3d9b1c53f237a9296815915b48595cb99d5573ffae45e6d14f62457a77173b"
+        }
+      },
+      "markers": {
+        "loaded": 13300,
+        "loadedEnd": 17300,
+        "moving": 400
+      },
+      "n": 21300,
+      "name": "lift4_50_50",
+      "origin": {
+        "absolute": 1.2527168,
+        "device": 4,
+        "extra": 120.0,
+        "full": 0,
+        "held": 1,
+        "left": 1.0011262680675268,
+        "level": 5.0,
+        "logic": false,
+        "mass": 360.0,
+        "minimum": 19.409788184203993,
+        "mu": 0.5,
+        "offset": 57000,
+        "peak": 5.0235665,
+        "right": 1.001033834524622,
+        "row": 38,
+        "seed": 6479483,
+        "sha": "9bc45da8ba33d35f8b99387633e8a1c8c45ec589971aeea204b48a8494f64098",
+        "source": "take_precision_cases"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "arm": {
+          "raw": "640e17864bf9f65eef04f694d59beadbb6fd3e0f55f8fefa6374e04535d1c7be",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "9ae3a7a9af9383c831c6a3c681a1e4d86681ae92922bba38cd4583204c217c23"
+        },
+        "caused": {
+          "raw": "4fd265a62cd610eb797e5be6ccf4f6877842c563e2835478c5b04e932ddcc6a2",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "e6db28bbee13aaef0e7a0501a7a216181aac37b37135bb940073916506eecb3d"
+        },
+        "caused_right": {
+          "raw": "81917bbc9dab6b6cd859626be17c49644c0df12570673021dd968565193ba310",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "d5e791b13d99c42d3fcbb258c78f7e0432615d650ea56845eec54013d3fb95ac"
+        },
+        "change": {
+          "raw": "8bec80275b90c21e28cd031ae38cac00541b655c7819eaaef085e91fc221a951",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "2e1caea54c63da2ed890b17b770607044d7bd1df6d7d40c7242c4e2ef2b4f6fd"
+        },
+        "delivered": {
+          "raw": "3b29aaa5fa39fd901d387427cd108d700c602faf93a40c1cc347d99d3b63813a",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "17175f360d19ed23a9b4a4e16484b4c8ec9964a1f2288ef853208b41c8d63aad"
+        },
+        "height": {
+          "raw": "aed7358c4fafd6edf7ecef6372f22310e504796ec0cf2fada5327dbacea32c3a",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "c1b24de1bdcec7e47c6e94549aa78c30619f6406447faf438dded653b9fccba4"
+        },
+        "motor": {
+          "raw": "3490f0d0c5d307aff5fe2ff74a09eb535edff566bbd4e049cf87c2c554387f01",
+          "scale": 100000,
+          "unit": "A",
+          "words": "960500247bf4c9bd39c763890e8d0535652b52eabef01d4c71399f59e8611056"
+        },
+        "observed": {
+          "raw": "6dd346fc8054fff00d095c6dbe70d6ad1f20b0d5fd0d8ab794cb1aee0f6e3382",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "0e7ddc8f2af66130e6d578357efabeed1ffaa083543e59de1a30441c1eca7051"
+        },
+        "observed_right": {
+          "raw": "f9943027b5cc94ac4a2ad9d3a58426881dd4fbf576d36c86fdd8c22c768f7a1d",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "d04d195883ff365458d35c0e9bb7207c89313ef86c2cac4aa78473c0531cd65d"
+        },
+        "other": {
+          "raw": "69775392cda3d1371cfabd520fda856402b36e711a0e1ea022cab3d638eb4c38",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "53495f75f0d30c7bd22a32ac4382f13bcf37ff8e5edff2b4220f4791daa11e93"
+        },
+        "read_right": {
+          "raw": "7913bcf04781d91d1a17f0dd289f4bba3b2c23d315d3a3470b6a4e36b0a66e83",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "3c7020f1dff03587a53e22c400b5e8d02e370127f220d9487c8312a214a8a7ff"
+        },
+        "requested": {
+          "raw": "bd7fb5fe340fdf3820ddd08306c0d381e04f573531619987a5f33874a99d5620",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "592622392dee2915ca7a2383358ef6906e1c6ac5f1157495e60161eb3f01c10d"
+        },
+        "sensed": {
+          "raw": "05062c381d055f5dc23e14dd05972341ac5377ecd058930cdd64bff144fbe53c",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "cf00e2a139a8294f262cb29281a00fde529311ccec64c89915f3d5748cf653d6"
+        },
+        "slip": {
+          "raw": "f441bf742f948767078371d2688902cdcfb3729717864ee8ec547555f007cbbb",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "8b00671c258bbdabbf8f9b6eca7c4ef914b88ded783a7cc72d6380f7c1b67d8c"
+        },
+        "travel": {
+          "raw": "c773b2f16b2e57c31b53a9bb4efff64961c323007dd89dd205587e6d3a2841e3",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "ff449a29b39c45e1ec34898187fda87ed1ed5bf02ead11d981fd65448c0ee61e"
+        }
+      },
+      "markers": {
+        "loaded": 15700,
+        "loadedEnd": 19700,
+        "moving": 400
+      },
+      "n": 23700,
+      "name": "rtl54_50_40",
+      "origin": {
+        "absolute": 0.21069676,
+        "device": 54,
+        "extra": 240.0,
+        "full": 0,
+        "held": 0,
+        "left": 1.0155067580035229,
+        "level": 4.0,
+        "logic": true,
+        "mass": 360.0,
+        "minimum": 0.0,
+        "mu": 0.5,
+        "offset": 57000,
+        "peak": 4.0214623,
+        "right": 1.025722381019622,
+        "row": 24,
+        "seed": 6479483,
+        "sha": "23835a64e801c916a568112197853b41c4b1722b1fd59c78755880b4eaaf0e39",
+        "source": "clock_lift_cases"
+      },
+      "tick": 0.05
+    },
+    {
+      "channels": {
+        "arm": {
+          "raw": "640e17864bf9f65eef04f694d59beadbb6fd3e0f55f8fefa6374e04535d1c7be",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "9ae3a7a9af9383c831c6a3c681a1e4d86681ae92922bba38cd4583204c217c23"
+        },
+        "caused": {
+          "raw": "262302ff8eb99e32fc4dcfcc69523814f918df5797a7af0c5bf363e08977bae1",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "d1139b149b776380b438996e55570d621f3c12cfe58514b0af7c9777a8656abf"
+        },
+        "caused_right": {
+          "raw": "795f07cb05c36adcbbafccd819044bfb89672b346f17113feeabfbb7c123e88b",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "30ba69086d6b418615505a242295b9deaa1df80974110697acaf2ab689ef8964"
+        },
+        "change": {
+          "raw": "8bec80275b90c21e28cd031ae38cac00541b655c7819eaaef085e91fc221a951",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "2e1caea54c63da2ed890b17b770607044d7bd1df6d7d40c7242c4e2ef2b4f6fd"
+        },
+        "delivered": {
+          "raw": "5fc9ede97bcd49fb7bc77abafc3051a719aeb765ea624b29e43cf2604dccd666",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "7c45a6c6e2e8a20b487d909ca920df03e48981c0c24565333df2461269df9dd6"
+        },
+        "height": {
+          "raw": "bb150ce60b8ecc7da834dadf70ee3e91d69ad50a887c2ee2b30d8be81f65c728",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "ba37d8414506dc15bbfe1ac74af9eeb1ecbbac4277b57cd6fd3d3962036fd77f"
+        },
+        "motor": {
+          "raw": "72d1d21c77785c5eb9bd627df0332bfde3a3d93c1d19db786a21d6dda3952254",
+          "scale": 100000,
+          "unit": "A",
+          "words": "3ebd5b9a66340b1d89dedc6211d3d3e2fe8e27741aac012b1b22bf3be4314069"
+        },
+        "observed": {
+          "raw": "4181b6e81d97ef511568da1a128ccee95db85f42fe7a52b72a6bae67c95eea4a",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "479d314a9876a2565e39b3429ed1da81dbf1491d07cae7dba8531a6fb2961cc8"
+        },
+        "observed_right": {
+          "raw": "cf2e37ac5ab10403a4ccf0c7fe37fef5a9fd5adaf06002d9da32ca1c6790adba",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "fae1f1e95faddb2191ae801d26f2c17c5c985fee4ff226f8ac2905b799508e9b"
+        },
+        "other": {
+          "raw": "83c3453e3db843d2e1c0616e505d314fd84df9a0c2400a2fb9261e264404d292",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "34c0ba3a29e490ec4582e8b6842a2ae3b5b9b25e2e816b11fb5251e372acab6c"
+        },
+        "read_right": {
+          "raw": "50902179a995d578146ac8fc9959247d22b6f2aa6958402d2af8869340cc7ead",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "8bcaae3abca98238e7ae2c15e73113df8642a5cc0af8992e9587af1860b4e6da"
+        },
+        "requested": {
+          "raw": "98d17d2d7473becfde0c9e40a30bd47b6e25e51d7ad214c8afba5012105d3e7c",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "4eed85164be9e20a518f32a223a488b927b31ea295d5003a9a745b407e933ef0"
+        },
+        "sensed": {
+          "raw": "1e46ea6ba98832f6209cee181b15926156a7ee6dc54f9c20256de91646e4aea5",
+          "scale": 100000,
+          "unit": "gf",
+          "words": "ad3831a37203094012141ea2442bd39f92cee644765a3cf89088fee34729ff55"
+        },
+        "slip": {
+          "raw": "df7532886b7a2c05857862fa04b7daa7ca77416e7a799942c759fcc6a2f259ef",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "d7344e62ed10c7622f6d6f09113c37a8992ad40b409fc9582e2b8a0eb5bd712e"
+        },
+        "travel": {
+          "raw": "1371d25fc7cba937f6bd67dc2391e3185cac7f666084a73d680cc7a98fd9b712",
+          "scale": 100000,
+          "unit": "mm",
+          "words": "1cce2327660e3990198c61a2e57455c99c03cd1e842205713c6ce49c0fc04303"
+        }
+      },
+      "markers": {
+        "loaded": 15700,
+        "loadedEnd": 19700,
+        "moving": 400
+      },
+      "n": 23700,
+      "name": "rtl54_50_45",
+      "origin": {
+        "absolute": 0.19769962,
+        "device": 54,
+        "extra": 240.0,
+        "full": 1,
+        "held": 1,
+        "left": 0.9730603926523452,
+        "level": 4.5,
+        "logic": true,
+        "mass": 360.0,
+        "minimum": 19.20011870673805,
+        "mu": 0.5,
+        "offset": 57000,
+        "peak": 4.5120007,
+        "right": 0.9862654701343784,
+        "row": 36,
+        "seed": 6479483,
+        "sha": "23835a64e801c916a568112197853b41c4b1722b1fd59c78755880b4eaaf0e39",
+        "source": "clock_lift_cases"
+      },
+      "tick": 0.05
+    }
+  ]
+}

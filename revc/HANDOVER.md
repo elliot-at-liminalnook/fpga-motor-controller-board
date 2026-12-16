@@ -1,4 +1,19 @@
-# Compare delivered pressure, load support and safe release
+# Start with actual force on both fingers and support through a stop
+
+**Keep one drive per motor and measure force at the object in the next comparison.** The [assessment](../docs/rev-c/force/FINDINGS.md) and [interactive report](../docs/rev-c/force/index.html) explain when a one gram-force change is feasible. This is a simulation recommendation. Keep Revision A, Revision B and the archived C study frozen. No board, purchase, physical operation or distribution is authorized.
+
+1. **Check what ran.** Follow [verification](../VERIFICATION.md) and the [replay guide](force/README.md) on the current checkout. The earlier C receipt below applies to `e33eba8`. The [force baseline](force/baseline.py) checks that original file set without running earlier designs. Keep one numerical job active at a time.
+2. **Challenge the grip.** Compare [fixed and moving fingers](../docs/rev-c/force/LEVEL.md) with the same object, support and time model. Check the [shifted load](../docs/rev-c/force/OFFCENTRE.md) and [optical gain](../docs/rev-c/force/FLOW_GAIN.md). Keep [both signs and the unchanged grip](../docs/rev-c/force/LOADED_STEP.md). Compare the [cost of absolute accuracy](../docs/rev-c/force/GRIP_PRICE.md). Include the [extra settling time](../docs/rev-c/force/SETTLING.md) and [unexpected wrist motion](../docs/rev-c/force/LOADED_MOTION.md). Require confirmation of placement before releasing the freely turning load. A successful change alone cannot prove transport or safe release.
+3. **Challenge the soft probe.** Reproduce [loss of contact at a good average](../docs/rev-c/force/GLIDE.md), [flat impact](../docs/rev-c/force/FILM.md), [pull on release](../docs/rev-c/force/TACK.md) and [two false sensors under drift](../docs/rev-c/force/COIL_DRIFT.md). The arm and contact models require independent reference measurements before a precision claim.
+4. **Keep permission and power independent.** Require a real correction, the same wrong correction in air, corrupt feedback, early and late commands, missing power and support after interruption. Reproduce [the cancellation at a zero crossing](../docs/rev-c/force/REPEAT_START.md) and the [wrong correction under a valid target](../docs/rev-c/force/OPENING.md). The [3 ms preview](../docs/rev-c/force/OPENING.md) blocked the early correction with a good reference. Retest shared bad plans, independent clocks, the remainder of the waveform and the physical power path. This check can inhibit only the additional contribution. The current comparison cannot rank the two chips on end-to-end timing or demonstrate protection.
+
+### Reproduce the observations before choosing electronics
+
+1. Read [what a gram-force means under load](../docs/rev-c/force/LOADED_STEP.md). The three 45 ms windows and paired controls answer different questions. Include the one decision at 0.1 gf that flipped twice under time-step refinement.
+2. Verify [practice and first-cycle accuracy](../docs/rev-c/force/OPENING.md) and both fault references. The 80 ms and 200 ms learned segments share a 3 ms early interval with a separate force limit. The supervisor ends its exact check at the end of period one. Cover later contributions before relying on it. In the [additional validation set](force/evidence/new_fingers.csv), reproduce fingers 0 and 9 first. Both failed across the entire compliance sweep. Finger 2 missed only the early peak criterion on the firmer surface.
+3. Review the [installed costs](../docs/rev-c/force/GRIP_PRICE.md) against the actual force allowed on each surface. The marks, second drive, calibration and workpiece handling matter. Include travel for compliant objects and unpowered support. There is no authorization to procure or operate a physical system.
+
+## Preserve these force tests
 
 The [elbow study](../docs/rev-c/force/PERCUSSION.md) now supplies a physically different force observation. Preserve the 50 µs reconstruction miss and the finer replay, changed payload, omitted reserve torque and timing shift. The [additional veto](../docs/rev-c/force/EFFECT.md) sees the first contact only. Slower contact and a compliant moving surface deserve comparison before tightening the trial deadline. The [mass and pull estimator](../docs/rev-c/force/LOAD_OR_PULL.md) stays outside the control loop.
 
@@ -8,11 +23,11 @@ The [moving current measurement comparison](../docs/rev-c/force/RECEIVER.md) use
 
 **Compare both [executed current loops](../docs/rev-c/force/CLOCK.md) when changing sensors.** Preserve the [shared-offset reversal](../docs/rev-c/force/TIMING.md) and test unseen response times. Keep fault checks on raw data. The paired motor tests still model command service, analog inputs, force processing and contact.
 
-**Current work follows the [precision force plan](../FORCE-PLAN.md).** Use the [new checks](force/README.md) for this branch. The earlier recommendations and receipt below describe the checkpoint at `e33eba8`. The [extended clamp test](../docs/rev-c/force/CLAMP.md) separates settling from the response to small adjustments.
+**The [precision force plan](../FORCE-PLAN.md) records the follow-up study.** Use the [new checks](force/README.md) for this branch. The earlier recommendations and receipt below describe the checkpoint at `e33eba8`. The [extended clamp test](../docs/rev-c/force/CLAMP.md) separates settling from the response to small adjustments.
 
 Read the [loaded precision test](../docs/rev-c/force/TAKE_WEIGHT.md) before evaluating a pressure increase. All 48 trials could change pressure. Ten failed the lift or slip test. Run the [support challenge](../docs/rev-c/force/CHECK_SUPPORT.md) when changing release policy. Case 4 at 33.33 Hz opened on a suspended object. The sensors and moves remain simulated.
 
-**Keep one processor per motor near the limb base as the leading experiment. Resolve command permission before starting any board.** The arm controller asks for legitimate changes the independent check would reject. This is a demonstrated conflict between two simulated interfaces. The arm never operated with that check enforcing its decisions.
+**The original C study below used an earlier command monitor.** Its ramp format conflicted with the arm controller. The later short-move experiment addressed that specific conflict. Extending it to an entire arm and a physically independent stop is still open.
 
 [Decision](../docs/rev-c/DECISION.md) · [Interactive comparison](../docs/rev-c/decision.html) · [Executed blocks and shortcuts](../docs/rev-c/BOUNDARIES.md) · [Ten open gates](../docs/rev-c/COVERAGE.md) · [Replay guide](README.md)
 

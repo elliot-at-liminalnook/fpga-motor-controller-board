@@ -1,8 +1,8 @@
 # Revision C recommends a separate controller per motor near the limb base
 
-**The follow-up [precision force study](FORCE-PLAN.md) is active.** It runs from December 15 at 18:21:53 UTC to December 16 at 18:21:53 UTC. The architecture study below is the preserved comparison.
+**The [precision follow-up](FORCE-PLAN.md) tests this recommendation at the object.** See the [results](docs/rev-c/force/FINDINGS.md), [replays](docs/rev-c/force/index.html) and [updated architecture](ARCHITECTURE.md#force-control-needs-a-measurement-after-the-last-rubbing-joint). The architecture study below preserves the original evidence.
 
-**Keep the design at the architecture stage.** The [decision](docs/rev-c/DECISION.md) favors a replaceable drive for each joint. A gateway can serve four drives if losing that group is tolerable. The independent torque check would reject the first millisecond of an ordinary lift. The [next experiment](revc/HANDOVER.md) must reconcile the two control methods before a hardware commitment.
+**Keep the design at the architecture stage.** The [decision](docs/rev-c/DECISION.md) favors a replaceable drive for each joint. A gateway can serve four drives if losing that group is tolerable. The independent torque check would reject the first millisecond of an ordinary lift. A [separate copy of the authorized plan](docs/rev-c/force/PERMISSION.md) handled the short contact moves in the follow-up study. Common faults and motion after shutdown remain open.
 
 [Read the study](docs/rev-c/index.html) · [Compare the motion and cost](docs/rev-c/decision.html) · [Inspect the FPGA loop](docs/rev-c/review.html) · [Check the requirements](docs/rev-c/COVERAGE.md) · [Reproduce the evidence](revc/README.md)
 
