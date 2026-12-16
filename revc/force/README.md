@@ -581,3 +581,15 @@ python3 -B -m unittest revc.force.tests.test_counterweight
 ```
 
 In these tables `max_gf` uses all mechanical steps. A positive `clearance_um` means the tip never touched the wall. `over_um` measures compression of the internal stop. `lifted` in the pressure tool files means the entire touch, increase, decrease and opening passed. It carries no payload claim. Refer to the [two-finger lift](../../docs/rev-c/force/TAKE_WEIGHT.md) for that test.
+
+## Time the step and challenge its permission
+
+Use the same arm emulator dependencies as for the [approach tests](../../docs/rev-c/force/FLIGHT.md). Compare the two time-only controls and the [sensor decision](../../docs/rev-c/force/WAIT.md).
+
+```sh
+python3 -B -m revc.force.wait_for_touch
+python3 -B -m revc.force.touch_late
+python3 -B -m unittest revc.force.tests.test_appointment
+```
+
+For individual replays pass `--only touch_boundary`, `--only touch_trigger` or `--only touch_spread` to the first command. All four tables have 50 µs frames. `arm_off` is the first command denial by the monitor. `trip` is the pressure tool's denial. Each trace records their separate timing. A missing `raise_ms` indicates that the tool omitted the pressure step and released.
