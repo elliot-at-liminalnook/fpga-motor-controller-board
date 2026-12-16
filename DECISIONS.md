@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F32 · engineering limit, December 16 UTC.** Check [balance at both contacts](docs/rev-c/force/DISTRIBUTION.md) before specifying equal fingertip forces. Only 16 of 48 original load cases permit ±0.25 gram-force at both contacts in steady equilibrium with a guide. Just four permit it for a centred, freely turning object. Keep the original scores. Test reorientation or independent support before changing the accuracy target.
+
 **D-F31 · engineering estimate, December 16 UTC.** Compare a [lifting finger with mixed conversion](docs/rev-c/force/COST.md) first. The $93 premium for six high precision channels improved the stiffness estimate but left the fixed lift counts unchanged. Treat the $119 fast correction option and $485 separate probe as task-specific alternatives. Count assembly, calibration and the rest of the installed drive. No component has been selected.
 
 **D-F30 · engineering experiment, December 16 UTC.** Evaluate [vibration at the contact](docs/rev-c/force/QUIET.md) even when the motor appears stationary. Keep the independent travel check. [Blending spring and carriage signals](docs/rev-c/force/RULER.md) preserved the force task in all 48 held-out trials with a single count error on a fixed stand but increased pressure when the sensor falsely reported zero. Preserve the unmodified signal for the monitor and challenge both shared and separate faults.
