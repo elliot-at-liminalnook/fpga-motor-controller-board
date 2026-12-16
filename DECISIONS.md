@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F45 · engineering experiment, December 16 UTC.** For [repeated finger motion](docs/rev-c/force/REPEAT_START.md), carry a signed sequence and expiry alongside any saved correction. Starting with other fingers’ average reduced first-period median error from 0.818 to 0.618 gf on the Arm model. All 16 still missed the 0.25 gf first-period test. Checking the sequence alone could allow the correction to continue for 0.5 ms after a stop at a zero crossing. The check cancels only the added waveform.
+
 **D-F44 · engineering experiment, December 16 UTC.** Treat [early slipping](docs/rev-c/force/OFFCENTRE.md) as a pickup problem. A 1 mm shift moved three simulated grips past the slip allowance before height correction started. More squeeze prevented gross slip in these cases, but could damage a delicate object. Retain the 4.5 N case that changed from 3.30 mm to 0.089 mm slip with a finer calculation. Apply the original limits at every resolution.
 
 **D-F43 · engineering experiment, December 16 UTC.** Use the [existing shape scan](docs/rev-c/force/FLOW_GAIN.md) as a scale check for surface motion. With one reader 10% low, correcting the two scales and origins improved the loaded test from 1/24 to 13/24 and from 2/12 to 7/12 on new objects. A further 3% change still lost grips by the precision test. Preserve calibrated marks as the fixture reference. The controller does not know whether an unfamiliar surface will track.

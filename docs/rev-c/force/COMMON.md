@@ -2,6 +2,8 @@
 
 **Both controller implementations recovered almost the entire 50 Hz variation at the object.** With a light instrument, an acceleration correction, a repeating command and calibration under motion, the median tracking error fell to about 0.106 gram-force (gf). The control program first had to learn the movement. During the first cycle it still missed by about 0.8 gf on average in the root mean square sense.
 
+A [fresh set of 16 devices](REPEAT_START.md) started with a saved correction. That halved typical settling time to 40 ms. None met the 0.25 gf RMS target in the first 20 ms.
+
 Use this design for a scheduled movement only. Do not assume it can avoid an unexpected impact. All results here are simulated.
 
 ## Match the actual command before comparing errors
