@@ -109,6 +109,7 @@ def interval(w,c,k,mag_slope=0.):
 
 def schedule(world,law,stiffness,mag_slope=0.):
     w,c=SimpleNamespace(**(WORLD|world)),SimpleNamespace(**(LOOP|law))
+    need(not c.cal_span,"use time model for fitted force channel")
     need(not c.rate_share and not c.droop, "use pressure_modes for firm-grip damping")
     need(not (c.boost_below and c.boost) and not (c.follow_above and c.follow_hz)
          and 0.<=c.follow_share<=1. and (c.command==3 or not (c.follow_hz or c.boost)),
@@ -124,6 +125,8 @@ def schedule(world,law,stiffness,mag_slope=0.):
     enc,pad=weights(w.rate,w.read_us,w.link_us)
     # Algebraic rows encode one basis response per column. Only current
     # and previous input signals enter a controller transition.
+    need(not (w.start_us or w.gauge_turn or w.gauge_fast or w.gauge_slow or w.gauge_curve or w.converter_curve
+         or w.gauge_zT or w.gauge_zT2 or w.gauge_gT),"use time model for nonideal bridge")
     need(not w.guide_k and not w.guide_b and not w.guide_read,"unsupported grounded guide")
     need((not w.tip_mass or (w.series and not w.sense_link)) and not w.dissipation and not w.curve and not w.progressive
          and not w.dry and not w.per_load and not w.output_dry and not w.gap

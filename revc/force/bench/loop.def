@@ -113,3 +113,24 @@ FIELD(sag_k, 600.)         // nominal N/m
 FIELD(sag_curve, 8.e5)     // nominal N/m²
 FIELD(time_lead, 0.)        // s of extrapolation of measured base acceleration
 FIELD(base_hz, 90.)         // Hz, two poles on rate of change
+
+// A fit from independent reference load readings, never from plant state.
+FIELD(cal_span, 0.)          // marked mechanical range, zero bypasses fit
+FIELD(cal_offset, 0.)        // centre unloaded indication, N
+FIELD(cal_gain, 1.)          // scale from two reference weights
+FIELD(cal_tare, 0.)          // known unloaded correction during use, N
+FIELD(cal_a0, 0.)            // N, constant residual
+FIELD(cal_a1, 0.)            // N, linear residual
+FIELD(cal_a2, 0.)            // N, quadratic
+FIELD(cal_a3, 0.)            // N, cubic
+FIELD(cal_b0, 0.)            // N, 10 K
+FIELD(cal_b1, 0.)            // N, 100 K²
+FIELD(cal_b2, 0.)            // N, temperature and span interaction
+FIELD(cal_d0, 0.)            // N, minor reversal features
+FIELD(cal_d1, 0.)
+FIELD(cal_d2, 0.)
+FIELD(cal_d3, 0.)
+FIELD(cal_r0, 0.)            // N, time-dependent features
+FIELD(cal_r1, 0.)
+FIELD(cal_r2, 0.)
+FIELD(cal_r3, 0.)

@@ -135,8 +135,19 @@ inline void check(const World& w, const Loop& c) {
          && (!w.hyst_span || w.hyst_deg) && abs(w.angle_rho)<1.
          && abs(w.stray_per_A)<=1., "angle uncertainty");
     require(w.range_N>0. && w.signal_uV>0. && w.noise_uV>=0.
+         && (!w.start_us || (w.start_us>=417. && w.start_us<50000.))
          && w.link_us>=0. && w.link_us<138. && w.tip_mass>=0.
          && w.tip_mass<=w.load_mass && w.lag_us>=0. && w.dither>=0., "acquisition");
+    require(abs(w.gauge_shape)<=1. && w.gauge_radius>=.001 && w.gauge_radius<=.22
+        && w.gauge_minor>=0. && w.gauge_minor<=1.
+        && w.gauge_t1>=.0001 && w.gauge_t2>=w.gauge_t1
+        && w.gauge_return>=.05 && w.gauge_return<=20.
+        && w.converter_wave>0. && w.converter_wave<=200.,"bridge dynamics");
+    require(c.cal_span>=0. && c.cal_span<=1.e4 && c.cal_gain>0. && c.cal_gain<=10.
+        && (c.cal_span || !(c.cal_tare || c.cal_offset || c.cal_gain!=1. ||
+        c.cal_a0 || c.cal_a1 || c.cal_a2 || c.cal_a3 || c.cal_b0 || c.cal_b1 || c.cal_b2 ||
+        c.cal_d0 || c.cal_d1 || c.cal_d2 || c.cal_d3 || c.cal_r0 || c.cal_r1 || c.cal_r2 || c.cal_r3)),
+        "bridge calibration");
     require(c.factor>0. && c.kt>0. && c.bus>0. && whole(c.poles,1,100)
          && c.cap>0. && c.span>c.cap && c.span<1000.
          && c.r>0. && c.l>0. && c.strength>0. && c.strength<=1., "current law");

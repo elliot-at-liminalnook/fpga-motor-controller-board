@@ -9,4 +9,6 @@ FIELD(base_accel, 0.)     // true support acceleration minus gravity, along clos
 FIELD(spin, 0.)           // signed turn rate perpendicular to sliding axis, rad/s, plant only
 FIELD(spin_rate, 0.)       // angular acceleration, plant only, rad/s²
 FIELD(reference_a, 0.)    // most recent accelerometer reading available to the servo
+FIELD(temperature, 0.)     // sensor temperature above calibration, K, plant only
+FIELD(thermometer, 0.)     // delivered local temperature difference, K
 FIELD(withdraw, 0.)       // 1 explicit return toward initial encoder position

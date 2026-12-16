@@ -122,3 +122,23 @@ FIELD(counter_dy, 0.)
 FIELD(guide_k, 0.)          // N/m, grounded return guide in carrier coordinates
 FIELD(guide_b, 0.)          // N s/m
 FIELD(guide_read, 0.)       // share of return forces routed through transducer
+
+// Bridge errors referred to mechanical input. Temperature is relative
+// to the calibration reference. Force amplitudes use newtons.
+FIELD(gauge_curve, 0.)       // peak departure from a straight line
+FIELD(gauge_shape, 0.)       // skew of the nonlinearity
+FIELD(gauge_turn, 0.)        // maximum distance between two branches
+FIELD(gauge_minor, .35)      // weight of shortest travel
+FIELD(gauge_radius, .08)    // principal reversal width as fraction of span
+FIELD(gauge_fast, 0.)        // eventual full load creep at short time scale
+FIELD(gauge_slow, 0.)        // additional creep at long scale
+FIELD(gauge_t1, .08)         // seconds loading
+FIELD(gauge_t2, 3.)
+FIELD(gauge_return, 1.)      // ratio of recovery to loading time
+FIELD(gauge_zT, 0.)          // N/K offset
+FIELD(gauge_zT2, 0.)         // N/K² offset
+FIELD(gauge_gT, 0.)          // fractional gain change per K
+FIELD(converter_curve, 0.)  // peak converter nonlinearity in µV
+FIELD(converter_wave, 8.)   // cycles across converter full range
+FIELD(converter_phase, 0.)  // radians
+FIELD(start_us, 0.)          // time to first settled conversion. Zero replays continuous-filter baseline

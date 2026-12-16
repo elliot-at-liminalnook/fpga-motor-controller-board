@@ -54,6 +54,8 @@ def face_load(w,z):
 
 def mechanics(w,f,k,drag=0.,restoring=0.):
     """Return state derivative and ideal force sensor, including its carried mass."""
+    need(not (w.start_us or w.gauge_turn or w.gauge_fast or w.gauge_slow or w.gauge_curve or w.converter_curve
+         or w.gauge_zT or w.gauge_zT2 or w.gauge_gT),"use time model for nonideal bridge")
     need(not w.guide_k and not w.guide_b and not w.guide_read,"grounded guide absent from local model")
     need(w.face_mass>0. and w.face_web and w.face_grade==1. and w.face_ramp>0.
          and w.face_curve==0. and w.series and not w.progressive and not w.sense_link
@@ -150,6 +152,7 @@ def transitions(load,law,scale,encoder_slope=1.):
     """
     c=SimpleNamespace(**(LOOP|law))
     w,f=load.w,load.f
+    need(not c.cal_span,"use time model for fitted force channel")
     need(c.command==3. and c.damper==4. and c.drive in (1.,2.) and c.advance==1
          and c.samples==6 and not c.delay and not c.voltage and not c.lead and not c.soften
          and (not c.boost or (c.boost_below and f>=2.*c.boost_below))

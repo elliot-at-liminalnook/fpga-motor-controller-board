@@ -1,5 +1,6 @@
 #pragma once
 #include "base.hpp"
+#include "strain.hpp"
 #include "../../plant/loadcell.hpp"
 
 namespace touch {
@@ -132,21 +133,33 @@ struct CurrentSense {
 struct PadSense {
     const World& w;
     strain::Filter filter;
+    BridgeMaterial material;
     Noise noise;
-    uint32_t acc = 0;
     const unsigned denominator;
+    int64_t acc=0;
+    int discard=0;
     double value=0., pending=0., arrival=1.e10;
     int samples=0;
     bool overload=false;
 
     PadSense(const World& world, const Loop& c)
-        : w(world), noise(w.seed,0x7e27a8c5u),
-          denominator(unsigned(fs*c.samples*w.refine)) {}
+        : w(world), material(w,dt/(c.samples*w.refine)), noise(w.seed,0x7e27a8c5u),
+          denominator(unsigned(fs*c.samples*w.refine)) {
+        if(w.start_us) {
+            // 380 input periods fill the two stages. The first
+            // aligned settled value is at 384 ticks. Center that
+            // conversion on the specified readiness time and keep
+            // the 128-tick output cadence thereafter.
+            static_assert(strain::Filter::width==380);
+            discard=2;
+            acc=-std::llround((w.start_us*.9216-384.)*denominator);
+        }
+    }
 
-    void clock(double end, double h, double force, double disturbance) {
+    void clock(double end, double h, double force, double disturbance, double temperature=0.) {
         // Physical overload is retained separately from front-end clipping.
         overload |= abs(force)>w.range_N;
-        double x = w.gain*force+w.zero+disturbance;
+        double x = w.gain*material.sense(force,temperature)+w.zero+disturbance;
         acc+=921600;
         while(acc>=denominator) {
             acc-=denominator;
@@ -154,7 +167,10 @@ struct PadSense {
             deliver(t);
             double out;
             if(filter.push(x,out)) {
+                if(discard) {--discard; continue;}
                 double uV = out*w.signal_uV/w.range_N+w.noise_uV*noise.unit();
+                if(w.converter_curve) uV+=w.converter_curve*
+                    std::sin(w.converter_phase+tau*w.converter_wave*out*w.signal_uV/(78125.*w.range_N));
                 overload |= abs(uV)>34375.;
                 double lsb = 5.e6/(128.*8388608.);
                 pending = std::nearbyint(clamp(uV,-34375.,34375.)/lsb)*lsb

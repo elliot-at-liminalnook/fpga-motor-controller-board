@@ -21,6 +21,7 @@ struct Axis {
     Encoder encoder;
     CurrentSense adc;
     PadSense pad;
+    ForceFit fit;
     Feedback control;
     CurrentControl inner;
     double was_surface=0.;
@@ -29,7 +30,7 @@ struct Axis {
 
     Axis(const World& world,const Loop& law,Map magnet,Map potential,Map learned)
        : w(world), c(law), p(w,c,magnet,potential), encoder(w),
-         adc(w,c,p.i,p.h), pad(w,c), control(c,learned), inner(c) {}
+         adc(w,c,p.i,p.h), pad(w,c), fit(c), control(c,learned), inner(c) {}
     Axis(const Axis&)=delete;
     Trace step(Frame u,double transient=0.) {
         int j=frames++;
@@ -45,7 +46,9 @@ struct Axis {
         double angle=encoder.read(j,p.angle(),p.i.a);
         double sensed=pad.value;
         control.support.update(u.reference_a,u.target);
-        double corrected=sensed-control.support.correction;
+        require(abs(u.temperature)<200. && abs(u.thermometer)<200.,"bridge temperature");
+        double calibrated=fit.observe(sensed,u.thermometer,pad.samples>0);
+        double corrected=calibrated-control.support.correction;
         double amps=control.apply(u.target,angle,corrected,pad.samples>0,transient,u.withdraw!=0.)+u.current;
         require(std::isfinite(amps) && abs(amps)<2000., "current request");
         Drive drive{};
@@ -87,7 +90,7 @@ struct Axis {
                 : p.joint.on_face+w.tip_mass*(u.base_accel-delta)-counter;
             apparent+=u.base_accel-delta;
             bridge+=reading;
-            pad.clock(t,p.h,reading,u.fault);
+            pad.clock(t,p.h,reading,u.fault,u.temperature);
             joint+=p.joint.transfer;
             dry+=p.joint.friction;
             stopped_time+=p.joint.stick;
@@ -112,6 +115,9 @@ struct Axis {
         y.request=u.target; y.estimated=control.est; y.sensed=sensed;
         y.apparent_accel=apparent/steps; y.guide=guide/steps;
         y.dead_load=dead_load/steps; y.counter_delta=w.opposed*change;
+        y.calibrated=calibrated;
+        y.memory_N=pad.material.turn; y.creep_N=pad.material.creep;
+        y.thermal_N=pad.material.thermal; y.shape_N=pad.material.shape;
         y.acceleration=control.support.accel; y.carry=control.support.force;
         y.sag_m=control.support.offset; y.bridge=bridge/steps; y.corrected=corrected;
         y.actual=mean/steps; y.peak=peak;

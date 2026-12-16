@@ -66,3 +66,8 @@ FIELD(sag_m, 0.)           // extra displacement to compensate flexure, m
 FIELD(dead_load, 0.)        // base contribution to the strain element, evaluator only, N
 FIELD(counter_delta, 0.)    // adjustment to drive load due to counter offset, N
 FIELD(guide, 0.)            // mean effort against grounded guide and output friction, N
+FIELD(memory_N, 0.)         // mechanical hysteresis at the sensor, N
+FIELD(creep_N, 0.)          // response remaining from previous loads, N
+FIELD(thermal_N, 0.)        // temperature contribution at sensor, N
+FIELD(shape_N, 0.)          // deviation from linear response at sensor, N
+FIELD(calibrated, 0.)       // measured force after fit, before base correction, N

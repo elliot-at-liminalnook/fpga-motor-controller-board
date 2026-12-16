@@ -27,6 +27,8 @@ ANCHOR = OBS | dict(command=3.,anchor=17500.,integrate=2500.,push=1.,lead=0.,
 
 def load(world):
     w=SimpleNamespace(**(WORLD|world))
+    need(not (w.start_us or w.gauge_turn or w.gauge_fast or w.gauge_slow or w.gauge_curve or w.converter_curve
+         or w.gauge_zT or w.gauge_zT2 or w.gauge_gT),"use time model for nonideal bridge")
     need(not w.guide_k and not w.guide_b and not w.guide_read,"unsupported grounded guide")
     need(not (w.gap or w.curve or w.progressive or w.sense_link or (w.tip_mass and not w.series)
               or w.per_load or w.output_dry or w.dry),"assume sliding linear drive")
@@ -35,6 +37,7 @@ def load(world):
 
 def control(law):
     c=SimpleNamespace(**(LOOP|law))
+    need(not c.cal_span,"use time model for fitted force channel")
     need(not c.rate_share and not c.droop, "use pressure_modes for firm-grip damping")
     need(not (c.boost_below and c.boost) and not (c.follow_above and c.follow_hz)
          and 0.<=c.follow_share<=1. and (c.command==3 or not (c.follow_hz or c.boost)),
