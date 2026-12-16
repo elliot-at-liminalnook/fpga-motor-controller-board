@@ -1,0 +1,202 @@
+{
+  "adc": "7352b44f82a9fefd5f9763a9e5929573140874cb503c958b3d489019f59605c6",
+  "calculation": {
+    "implementation": "e38532e3e4411cc4fc3c0fe2007bd619ab67cc207da00cb00c774af57dfb9edd",
+    "input_hashes": {
+      "extension": [
+        "9623fc0ef4f2f1f02ce0230718b62886eab48d6858b4c246968650230e6cf295",
+        "523f8def84a25041188dc2bd4d118e7ba55748dfcd22d0f6659fbc9971d4d9a0"
+      ],
+      "glide": [
+        "58a0b1a1350cfaf2509ded53bd325f8fad3f64fe0abbb5a699d4767aecf71611",
+        "46a4f1e59a877a0a95c68ac68a0927ef2f2b5c6d190456bf7807ee29cb3c0554"
+      ],
+      "mounted_count": [
+        "590410f5fb53bb8563d407ad25788a48eed055a99f8e559996aed289df789be1",
+        "6049323d6f48479c37a31325a9e5119e57a8e8ead851fbfe24dfc212b09902c6"
+      ],
+      "surface_watch": [
+        "0ebfcca6ff1205adacfffbcc3218bcb614d0838b6ddc0523fdff0362596d292f",
+        "0877ddfb59ecf78962a6c93dcf7ac37f76eec1a1e652ab89cde6330480480f09"
+      ],
+      "timed_hold": [
+        "9e1d666c68c73279445799a480798b175e2c7bb7ff16eaa20b8bb50823b0305e",
+        "eb296dc90668209761ebfebc903699854229dffd5e62b1af0579149c0338c7f2"
+      ]
+    },
+    "observer": "85eaea335f1ea714139ff5448b2cf45657e3db3cd1a04562b779024ec37ab3dd",
+    "original": [
+      "1a13e5d9c9ee37b03f3fefbc97afda30b3b46704cad9144c70895f4ef7d7a06e",
+      "d9c4467cbc7b1aed43976d743722e3b25ecdcd4152bd9ef4fa1e6489d0f8a998"
+    ],
+    "policy": {
+      "cap": 0.04,
+      "drifts": [
+        0.0,
+        -0.002,
+        0.002,
+        -0.005,
+        0.005
+      ],
+      "gap": 200,
+      "interval": 640,
+      "width": 256
+    },
+    "readback": "6634c580826013d163210ad5b5066e5f689504cf08b625913e29a7d9e99779ee"
+  },
+  "options": {
+    "bias_down": {
+      "bias": -0.0003,
+      "compensate": false,
+      "copper": true,
+      "f3": 15000.0,
+      "lag": 0,
+      "lsb": 0.5,
+      "phase": 47.0,
+      "remap": 0.0,
+      "separate": true,
+      "temp": 1.0
+    },
+    "bias_up": {
+      "bias": 0.0003,
+      "compensate": false,
+      "copper": true,
+      "f3": 15000.0,
+      "lag": 0,
+      "lsb": 0.5,
+      "phase": 47.0,
+      "remap": 0.0,
+      "separate": true,
+      "temp": 1.0
+    },
+    "cold": {
+      "bias": 0.0,
+      "compensate": false,
+      "copper": false,
+      "f3": 15000.0,
+      "lag": 0,
+      "lsb": 0.5,
+      "phase": 47.0,
+      "remap": 0.0,
+      "separate": false,
+      "temp": 0.0
+    },
+    "early": {
+      "bias": 0.0,
+      "compensate": false,
+      "copper": true,
+      "f3": 15000.0,
+      "lag": 0,
+      "lsb": 0.5,
+      "phase": 23.0,
+      "remap": 0.0,
+      "separate": false,
+      "temp": 1.0
+    },
+    "floating": {
+      "bias": 0.0,
+      "compensate": false,
+      "copper": true,
+      "f3": 15000.0,
+      "lag": 0,
+      "lsb": 0.5,
+      "phase": 47.0,
+      "remap": 0.0,
+      "separate": true,
+      "temp": 1.0
+    },
+    "late": {
+      "bias": 0.0,
+      "compensate": false,
+      "copper": true,
+      "f3": 15000.0,
+      "lag": 0,
+      "lsb": 0.5,
+      "phase": 47.0,
+      "remap": 0.0,
+      "separate": false,
+      "temp": 1.0
+    },
+    "late_word": {
+      "bias": 0.0,
+      "compensate": false,
+      "copper": true,
+      "f3": 15000.0,
+      "lag": 1,
+      "lsb": 0.5,
+      "phase": 47.0,
+      "remap": 0.0,
+      "separate": false,
+      "temp": 1.0
+    },
+    "lead": {
+      "bias": 0.0,
+      "compensate": false,
+      "copper": true,
+      "f3": 15000.0,
+      "lag": 0,
+      "lsb": 0.5,
+      "phase": 47.0,
+      "remap": 0.01,
+      "separate": true,
+      "temp": 1.0
+    },
+    "opposite": {
+      "bias": 0.0,
+      "compensate": false,
+      "copper": true,
+      "f3": 15000.0,
+      "lag": 0,
+      "lsb": -1.2,
+      "phase": 47.0,
+      "remap": 0.0,
+      "separate": true,
+      "temp": -5.0
+    },
+    "restored": {
+      "bias": 0.0,
+      "compensate": true,
+      "copper": true,
+      "f3": 15000.0,
+      "lag": 0,
+      "lsb": 0.5,
+      "phase": 23.0,
+      "remap": 0.0,
+      "separate": false,
+      "temp": 1.0
+    },
+    "slow": {
+      "bias": 0.0,
+      "compensate": true,
+      "copper": true,
+      "f3": 12000.0,
+      "lag": 0,
+      "lsb": 0.5,
+      "phase": 23.0,
+      "remap": 0.0,
+      "separate": false,
+      "temp": 1.0
+    },
+    "warm": {
+      "bias": 0.0,
+      "compensate": false,
+      "copper": true,
+      "f3": 15000.0,
+      "lag": 0,
+      "lsb": 1.2,
+      "phase": 47.0,
+      "remap": 0.0,
+      "separate": true,
+      "temp": 5.0
+    }
+  },
+  "program": "0401899f3e989aaff120eea2eea74875e5aee4df3bfe307cb6bff5777493e153",
+  "temperature_capacity": 1.1343480606969358,
+  "thermal": {
+    "revc.force.ironless": "da41af5f37acfc6931629901d1836cc6b8c246dee7f3164bb9ff6f51e7c2c147",
+    "revc.force.magnet_pair": "83c923ef3e3ea1b3124e2498ea21586aef182109d2c56d4a1371b07c3b4a02a4",
+    "revc.force.winding_check": "2b7661d06de3241fb46bb7a9909b2ac42d65d8f96e1768c8818fdda683a9ab0d",
+    "revc.force.winding_scan": "6b83ec15c6c1c2a4ca5a1e732c010923106b135adea424b8d06664c40c97e201"
+  },
+  "wire": "f027d0054998c2ed1cd9999ad6bec53d444d9808bbbf3d4faac7849f5bbb08a9"
+}

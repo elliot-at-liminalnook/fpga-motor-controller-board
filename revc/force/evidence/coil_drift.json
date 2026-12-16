@@ -1,0 +1,44 @@
+{
+  "implementation": "e38532e3e4411cc4fc3c0fe2007bd619ab67cc207da00cb00c774af57dfb9edd",
+  "input_hashes": {
+    "extension": [
+      "9623fc0ef4f2f1f02ce0230718b62886eab48d6858b4c246968650230e6cf295",
+      "523f8def84a25041188dc2bd4d118e7ba55748dfcd22d0f6659fbc9971d4d9a0"
+    ],
+    "glide": [
+      "58a0b1a1350cfaf2509ded53bd325f8fad3f64fe0abbb5a699d4767aecf71611",
+      "46a4f1e59a877a0a95c68ac68a0927ef2f2b5c6d190456bf7807ee29cb3c0554"
+    ],
+    "mounted_count": [
+      "590410f5fb53bb8563d407ad25788a48eed055a99f8e559996aed289df789be1",
+      "6049323d6f48479c37a31325a9e5119e57a8e8ead851fbfe24dfc212b09902c6"
+    ],
+    "surface_watch": [
+      "0ebfcca6ff1205adacfffbcc3218bcb614d0838b6ddc0523fdff0362596d292f",
+      "0877ddfb59ecf78962a6c93dcf7ac37f76eec1a1e652ab89cde6330480480f09"
+    ],
+    "timed_hold": [
+      "9e1d666c68c73279445799a480798b175e2c7bb7ff16eaa20b8bb50823b0305e",
+      "eb296dc90668209761ebfebc903699854229dffd5e62b1af0579149c0338c7f2"
+    ]
+  },
+  "observer": "85eaea335f1ea714139ff5448b2cf45657e3db3cd1a04562b779024ec37ab3dd",
+  "original": [
+    "1a13e5d9c9ee37b03f3fefbc97afda30b3b46704cad9144c70895f4ef7d7a06e",
+    "d9c4467cbc7b1aed43976d743722e3b25ecdcd4152bd9ef4fa1e6489d0f8a998"
+  ],
+  "policy": {
+    "cap": 0.04,
+    "drifts": [
+      0.0,
+      -0.002,
+      0.002,
+      -0.005,
+      0.005
+    ],
+    "gap": 200,
+    "interval": 640,
+    "width": 256
+  },
+  "readback": "6634c580826013d163210ad5b5066e5f689504cf08b625913e29a7d9e99779ee"
+}
