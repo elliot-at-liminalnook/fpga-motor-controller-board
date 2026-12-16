@@ -5,7 +5,7 @@ Uses saved results (rates_gm28_law_n8.json, rescale_n8.json); regenerate with
 rates.py and rescale.py. Pure calculations, no simulation in the test itself.
 """
 import json, math, unittest
-from .hand import tau, alpha_for, effective_damping
+from .hand import tau, alpha_for, effective_damping, split_margin_deg
 from .elab import OUT
 from . import cycles
 
@@ -100,6 +100,28 @@ class GlobalFixedPoint(unittest.TestCase):
         fa = json.loads((OUT / "falsealarm_n8.json").read_text())
         self.assertGreaterEqual(fa["fixed_saturations_per_update"]["24"]["outer"], 1.)
         self.assertLess(.0038 * 3.83e-4, 2 ** -16)
+
+
+class SplitRate(unittest.TestCase):
+    """Hand calc (hand.split_margin_deg): phase margin of the force-shaping
+    loop 90 - 95 rad/s x 1.5 T: 2 kHz 86, 1 kHz 82, 500 Hz 74, 250 Hz 57,
+    200 Hz 49, 100 Hz 8 degrees. Every split rate with margin >= 45 deg must
+    keep retention >= 0.9 in timing_split/slow_n8.json. The 100 Hz point
+    (8 deg) kept 0.93 in sim: the calc is conservative there (gap explained
+    by the 60 rad/s near-contact rate and the comp clamp)."""
+
+    def test_margin_predicts_sim(self):
+        sim = json.loads((OUT / "timing_split_n8.json").read_text()) | \
+            json.loads((OUT / "timing_slow_n8.json").read_text())
+        checked = 0
+        for name, d in sim.items():
+            if not name.startswith("split_force_") or "sensor" in name:
+                continue
+            hz = float(name.split("_")[2].rstrip("Hz"))
+            if split_margin_deg(hz) >= 45:
+                self.assertGreaterEqual(d["mean_retention"], .9, name)
+                checked += 1
+        self.assertGreaterEqual(checked, 5)
 
 
 if __name__ == "__main__":

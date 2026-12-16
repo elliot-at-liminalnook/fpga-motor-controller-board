@@ -20,7 +20,7 @@ ALLOW = {  # minutes of assembly per finger (ALLOWANCE), board/connector share $
     "hall_tmag_fast": (10, 1.0), "hall_tmag_avg": (10, 1.0), "hall_mlx_soft": (10, 1.0),
     "hall_mlx_x2_stop": (12, 1.0), "hall_tmag_x4": (12, 1.5), "optical_flexure": (10, 1.0),
     "fsr400": (5, 0.5), "magnetic_skin": (20, 1.5), "sensorless_gm28": (0, 0.0),
-    "hall_x2_no_hysteresis": (12, 1.0), "hall_x2_stiff": (12, 1.0),
+    "hall_x2_no_hysteresis": (12, 1.0), "hall_x2_stiff": (12, 1.0), "hall_x2_stiff_lowhyst": (12, 1.0), "bridge_cal": (15, 1.0),
 }
 STATION_MIN = 3.0  # minutes of shared calibration station per sensored finger (ALLOWANCE)
 

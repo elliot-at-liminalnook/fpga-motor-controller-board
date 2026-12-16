@@ -58,3 +58,14 @@ VARIANTS["cand_n20_rate"] = replace(VARIANTS["cand_n20_flex"], name="cand_n20_ra
 VARIANTS["cand_gimbal_soft"] = replace(VARIANTS["cand_gimbal_rate"], name="cand_gimbal_soft", pad=REF.pad)
 VARIANTS["cand_gimbal_soft2"] = replace(VARIANTS["cand_gimbal_soft"], name="cand_gimbal_soft2", force_rms=.002)
 VARIANTS["cand_n20_soft"] = replace(VARIANTS["cand_n20_rate"], name="cand_n20_soft", pad=REF.pad)
+
+# Integrator's 17:24 leading candidate, as far as this model can represent it:
+# N20 10:1 + 10:1 capstan (team/motors catalogue 'n20_10x10'), Phidgets-class bar cell
+# (sensing bridge_cal: 0.106 gf rms at 4 kHz ~ 1.0 mN; taken as 1 mN at 1 kHz,
+# 1 mN zero after free-air tare, 0.5% gain), no shear sensor. Dither is not modelled.
+LEAD_SENSOR = dict(force_rms=.001, force_bias=.001, force_gain=.005)
+VARIANTS["lead_plain"] = Finger(name="lead_plain", drive="n20_10x10", force="pad", shear=False,
+    current_rms=.0007, policy="fixed", grip=5.0, release="nominal", slip="none", **LEAD_SENSOR)
+VARIANTS["lead_plain_slow"] = replace(VARIANTS["lead_plain"], name="lead_plain_slow", **GEAR_LAW)
+VARIANTS["lead_tilt"] = replace(VARIANTS["lead_plain"], name="lead_tilt", tilt=.40, release="rate")
+VARIANTS["lead_tilt_slow"] = replace(VARIANTS["lead_tilt"], name="lead_tilt_slow", **GEAR_LAW)

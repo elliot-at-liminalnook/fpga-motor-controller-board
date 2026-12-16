@@ -57,6 +57,19 @@ def sweeps(name):
         for g in (0., .1, .3):
             for v in ("cand_gimbal", "cand_gimbal_rate", "ref"):
                 yield f"{v} relax_g={g}", (V[v], dict(relax_g=g)), (6, 9)
+    elif name == "f8_rate":
+        c = V["cand_gimbal_soft2"]
+        for per in (1, 2, 4, 8, 13):
+            for rms in (.001, .002):
+                yield f"soft contact rms={rms*1e3:.0f}mN period={per}ms", replace(c, period_ms=per, force_rms=rms), (8,)
+    elif name == "vib":
+        for amp in (0., .00005, .0001, .0002):
+            for v in ("ref", "lead_tilt", "cand_gimbal_soft2"):
+                yield f"{v} vib={amp*1e3:.2f}mm@12Hz", (V[v], dict(vib=amp)), (9,)
+    elif name == "sensorless8":
+        for thr in (.12, .08, .05, .03, .02):
+            for v in ("gm28_sl", "cand_gm28_sl"):
+                yield f"{v} effort_thr={thr}", replace(V[v], effort_thr=thr), (8,)
     elif name == "f7_grip":
         for grip in (3., 4., 5., 5.5):
             yield f"gm28_sl grip={grip}", replace(V["gm28_sl"], grip=grip), (6, 7)
@@ -68,7 +81,7 @@ def main():
     name = sys.argv[1]
     lo, hi = (int(sys.argv[2]), int(sys.argv[3])) if len(sys.argv) > 3 else (0, 999)
     o = objects(N)
-    ref = pickle.loads((OUT / "dev96_v1" / "ref.pkl").read_bytes())
+    ref = pickle.loads((OUT / "dev96_final" / "ref.pkl").read_bytes())
     rows = []
     for j, (label, f, fams) in enumerate(sweeps(name)):
         if not lo <= j < hi: continue
@@ -76,7 +89,9 @@ def main():
         drop = None; oo = o
         if isinstance(f, tuple):
             f, drop = f
-            if isinstance(drop, dict):
+            if isinstance(drop, dict) and "vib" in drop:
+                F.VIB = (drop["vib"], 12.); drop = None
+            elif isinstance(drop, dict):
                 oo = dict(o); rg = np.random.default_rng(5)
                 oo["relax_g"] = np.full((len(o["m"]), 2), drop["relax_g"])
                 oo["relax_tau"] = rg.uniform(.1, 1.5, (len(o["m"]), 1)) * np.ones((1, 2))

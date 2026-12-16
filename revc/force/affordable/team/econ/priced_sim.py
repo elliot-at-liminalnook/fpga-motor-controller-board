@@ -40,9 +40,9 @@ DITHER_N = 3.0   # motors 16:56: 5/6 One-gram at 3 N on rigid stick
 RIGID = dict(pre=0., hard_share=0.)   # motors' rigid-stick gear (no presliding)
 
 
-def drive(case, rig=None, tare=False, dither=DITHER_N, world=None):
-    after = dith(case, "n20_10x10", dither) if dither else None
-    q = D.make(case, "n20_10x10", rig=rig, after=after, world=world)
+def drive(case, rig=None, tare=False, dither=DITHER_N, world=None, name="n20_10x10"):
+    after = dith(case, name, dither) if dither else None
+    q = D.make(case, name, rig=rig, after=after, world=world)
     if tare:
         q = q.modify(law=dict(tare=A.free_air_tare(q)))
     return q
@@ -53,11 +53,12 @@ PIVOT_K = 150.     # N/m crossed-strip flexure pivot return stiffness at the pad
 BEARING_N = 0.008  # N dry friction at the pad from two small ball bearings (mech: 3-14 mN, assumed mu)
 
 
-def assembled(case, rig=CELL, spring=True, pivot=True, bearing=False, k=None):
+def assembled(case, rig=CELL, spring=True, pivot=True, bearing=False, k=None,
+              name="n20_10x10", dither=DITHER_N):
     """The priced n20_capstan_cell as far as the bench allows: priced drive,
     priced sensor with tare, linear series spring, flexure output pivot.
     The compliant face is still the reference's."""
-    q = drive(case, rig, True, world=RIGID)
+    q = drive(case, rig, True, world=RIGID, name=name, dither=dither)
     if spring:
         q = cable(q, k or SPRING_K, 0.)
     if pivot:
@@ -83,13 +84,35 @@ def spring_configs():
             for k in (1500., 2000., 4000.)}
 
 
+def geared_configs():
+    """Stock-encoder geared drives with dither ~1.4x band (motors 17:24), priced
+    as micro_lean / hpcb: load cell, linear spring, flexure pivot, no capstan."""
+    return {
+        "G FIT0483 100:1 stock encoder, dither 8 N, cell, spring, pivot (micro_lean)":
+            lambda k: assembled(k, name="micro", dither=8.),
+        "H Pololu 150:1 HPCB, dither 10 N, cell, spring, pivot":
+            lambda k: assembled(k, name="hpcb", dither=10.),
+    }
+
+
+def geared2_configs():
+    """As geared_configs with the 2 kN/m spring that scored best on config C."""
+    return {
+        "G2 FIT0483, dither 8 N, cell, 2 kN/m spring, pivot":
+            lambda k: assembled(k, name="micro", dither=8., k=2000.),
+        "H2 Pololu 150:1, dither 10 N, cell, 2 kN/m spring, pivot":
+            lambda k: assembled(k, name="hpcb", dither=10., k=2000.),
+    }
+
+
 def main(n=24, start=0, which="all"):
     out = OUT
     cases = c.devices("development", n, start)
     t0 = time.time()
     ref, rref = c.scorecard(c.reference, cases)
     rows, detail = [], [dict(config="reference") | r for r in rref]
-    todo = configs() if which == "all" else spring_configs()
+    todo = {"all": configs, "springs": spring_configs, "geared": geared_configs,
+            "geared2": geared2_configs}[which]()
     for name, make in todo.items():
         sc, rr = c.scorecard(make, cases)
         fam, mean = c.retention(ref, sc)

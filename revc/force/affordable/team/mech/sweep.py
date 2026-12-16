@@ -117,6 +117,30 @@ def variants(q, name):
         yield "gap600um", q.modify(world=dict(gap=6e-4), law=dict(takeup=6e-4))
         yield "lin3000", cable(q, 3000., 0.)
         yield "guide100", q.modify(world=dict(guide_k=100.), law=dict(guide=100.))
+    elif name == "linear":
+        # Finer scan of linear springs around the travel/resolution window.
+        yield "prog600", q
+        for k in (2000., 2500., 3000., 3500.):
+            yield f"lin{k:g}", cable(q, k, 0.)
+    elif name in ("arch", "arch2"):
+        # Candidate printed mechanisms on the gm28, all calibrated at a station:
+        # linear 3 kN/m catalogue spring (plant x1.1 off nominal, controller
+        # told the measured value), printed capstan eta 0.93, gap 100 um, motor
+        # friction x2. M1 = 2 ball bearings (4 mN), M2 = flexure hinge 60 N/m.
+        knom = 3000. if name == "arch" else 2000.
+        s3 = cable(q, knom, 0.)
+        ws = s3.device.world | s3.world
+        mech = dict(series=ws["series"] * 1.1, per_load=1 / .93 - 1, gap=1e-4, dry=w["dry"] * 2)
+        cal = dict(spring=knom * 1.1, traction=1 / .93 - 1, takeup=1e-4, coulomb=w["dry"] * 2)
+        yield "baseline_cheap", q
+        yield "M1_bearings", s3.modify(world=mech | dict(output_dry=0.004), law=cal)
+        yield "M2_flexure60", s3.modify(world=mech | dict(output_dry=0., guide_k=60.), law=cal | dict(guide=60.))
+        # Printed-plastic flexure: material hysteresis ~ eta*k*x ~ 11-18 mN (handcalc K), as a dead band.
+        yield "M2_printed_flexure60", s3.modify(world=mech | dict(output_dry=0.014, guide_k=60.), law=cal | dict(guide=60.))
+        dq = c.cheap(q.device, "gm28", dither=True)
+        d3 = cable(dq, knom, 0.)
+        yield "M1_bearings_dither", d3.modify(world=mech | dict(output_dry=0.004), law=cal)
+        yield "M1_bearings14_dither", d3.modify(world=mech | dict(output_dry=0.014), law=cal)
     elif name == "gain":
         # Force read from a spring deflection with an uncalibrated spring
         # rate: reading = (k_assumed / k_true)... modelled as sensor gain

@@ -1,10 +1,22 @@
-# Learning helps a little, calibration helps a lot, and nothing learned replaces a force sensor (Investigator 5, slug `learn`)
+# Learning helps a little, calibration helps a lot, nothing learned replaces a force sensor, and a two-parameter fit closes the One-gram gap (Investigator 5, slug `learn`)
 
-**Status: results v3, 17:30 EST 2026-12-16. All results are simulations of the frozen
-single-finger C++ bench (`lab.run`) unless labelled calculation, published or source
-price. No physical measurement exists. All closed-loop task success figures belong to
-other investigators. This report scores force estimates offline against the plant's
-true contact force.**
+**Status: results v5 (final), 18:05 EST 2026-12-16.** All results are simulations of the
+frozen single-finger C++ bench (`lab.run`), or of my copy of it, unless labelled
+calculation, published or source price. No physical measurement exists. The sections
+up to E2 score force estimates offline against the plant's true contact force. The
+closed-loop and relaxation sections score task success with the protocol's own
+grading (`jobs.grade`, `jobs.adjustments`) against the $805.02 reference on the same
+devices.
+
+**For the integrator, the most useful result is not learning.** It is a
+**per-contact relaxation predictor**: a 2-parameter first-order fit, made once per
+contact from the controller's own commanded velocity, then fed forward. On the
+leading candidate it matches the control investigator's creep term on One gram
+(development: 10/10 kept; tune: 11/13 kept, against 7/13 without either). Under
+plant friction wear ×1.2 it does not collapse as the creep term does (tune 48:
+24/26 against 9/26). At ×1.35 it also degrades (17/26). See
+[Relaxation predictor](#relaxation-predictor-for-one-gram-a-fit-not-a-network)
+and conclusion 10.
 
 ## Conclusion
 
@@ -55,6 +67,40 @@ true contact force.**
      gracefully. It also pulled a 1.25 N hold toward the trained 1 N plateau, adding
      a −0.07 N bias in the 0.5–2 N band.
 
+2b. **Closed loop confirms the order: calibration first, learning last.** This test
+    used a copy of the bench that runs the estimator inside the controller
+    (`team/learn/sim`), with families 1–5 and 10 on 24 development devices.
+    Retention against the $805.02 reference with the badly distorted cheap sensor:
+
+    | Arm | Retention | 95 % interval |
+    |---|---:|---:|
+    | Raw reading | 11.8 % | — |
+    | Per-device gain and tare (all the frozen controller can hold) | 34.7 % | 31–39 % |
+    | Per-device memory bank in the loop | **79.6 %** | 73–86 % |
+    | Bank + learned residual network in the loop | **75.3 %** | 71–79 % |
+    | Reference-quality bridge on the same motor | 95.8 % | — |
+
+    **The learned residual made the finger worse in the loop,** even though it
+    halved the offline error. Touch went from 21 to 23/24, but Fragile fell from
+    24 to 17/24: it moved the estimate near 0.1 N by +0.4–0.8 gf, so the controller
+    undershot the ±1 gf Fragile window.
+
+    **The cause is off-policy training.** The network learned from runs where the
+    controller closed the loop on the raw reading. Retrained on runs with the bank
+    estimator in the loop (on-policy, train devices only), it reached:
+
+    | On-policy residual vs bank | Value |
+    |---|---|
+    | Retention (development) | **82.6 %** [78.0–87.9] against 79.6 % |
+    | Successes | Touch 23, Fragile 24, Squeeze 18/20 |
+    | Paired difference | **+3.1 points, 95 % interval −3.1 to +9.5** |
+    | Tune devices (8, confirmation) | identical to the bank |
+
+    So learning's closed-loop contribution here is unresolved and at most a few
+    points. Weighting the loss toward light forces, an a-priori "task-aware" fix,
+    made it worse: 71.1 %, Fragile 12/24, and 4/8 on tune. One gram is lost in every cheap-sensor arm
+    (0–1 of 10 reference successes). Its ±0.25 gf steps sit far below this sensor's
+    1–5 gf hysteresis.
 6. **With a sensor of the quality the current candidates assume, learning has almost
    nothing left to do.** The modelled sensor has ±5 % gain spread and a tenth of the
    distortion above. The per-device bank reaches 0.0038 N contact RMS, with touch
@@ -99,13 +145,43 @@ true contact force.**
      beside fixturing. The station procedure needs a load and unload cycle and light
      steps, not a smarter learner.
 
+10. **A two-parameter per-contact fit fixes the One-gram relaxing-object gap, and is
+    more robust to friction wear than the creep integrator.** On the leading
+    candidate, development devices (One gram kept of reference successes):
+
+    | Arm | Nominal | Wear ×1.2 | Wear ×1.35 |
+    |---|---:|---:|---:|
+    | Neither | 8/10 | 8/10 | 7/10 |
+    | Relaxation predictor | **10/10** | **10/10** | **9/10** |
+    | Creep term | 10/10 | 2/10 | 2/10 |
+
+    It also keeps 10/10 with 4 mN output-hinge friction (creep 3/10), and with the
+    force reading 5 ms late (creep 3/10). **Qualification from tune 48:** at wear ×1.2
+    it keeps 24/26 and with hinge friction 23/26, but at wear ×1.35 only 17/26 (65 %,
+    below the floor; creep 8/26).
+
+    On tune (confirmation): none 7/13, relaxation predictor 11/13, creep term 11/13.
+    On the larger tune 48: none 15/26, predictor **24/26 (92 %)**, creep 21/26.
+    Retention was 0.930, 0.987 and 0.968. On development 64 the predictor keeps 28/29.
+    Every other family is unchanged. This is a physics-structured estimator, not a
+    learned network. Learning (offline) only told us the drift is close to one
+    exponential.
+
 **Recommendation for the integrated design.**
 
 - **Required:** keep a priced force sensor in the finger, and budget a per-device
   calibration with a structured memory model.
-- **Optional:** a small learned residual, under three conditions. It must sit on top
-  of that calibration. It must take no request input. It must be bounded, with a
-  fallback to the calibrated estimate.
+- **Adopt:** the relaxation predictor (`law.relax = 1`) in place of the creep term,
+  pending adversary's transfer check. It is 26 doubles of state and no new part.
+  It needs about 0.2 s of settled contact before a delicate adjustment.
+- **Optional, not recommended now:** a small learned residual. If used, it must:
+  - sit on top of that calibration;
+  - take no request input;
+  - be trained on-policy (data collected with it in the loop);
+  - be scored on task success;
+  - be bounded, with a fallback to the calibrated estimate.
+
+  Even then, its closed-loop gain was unresolved (+3 points, interval −3 to +9).
 - **For the price tiers:** do not count on learning to recover capability lost by
   deleting the sensor.
 
@@ -315,7 +391,240 @@ fixed at 0.01 for gm28h, which has no tune set.
 favours high force. Weight light forces in the station fit, or fit a separate
 light-force range.
 
-## Hand calculations and tests (`team/learn/test_learn.py`, 8 tests, all pass at 17:30)
+## Relaxation predictor for One gram (a fit, not a network)
+
+**Takeaway.** The One-gram failure on relaxing objects is predictable from about
+150 ms of the controller's own motion. Feeding that prediction forward recovers the
+reference's successes without the wear fragility of an integrator.
+
+**Mechanism (calculation, T10).** Mode 4 turns force error into velocity
+(`correction = omega·comp·error`). A relaxing object needs continued motion v(t) to
+keep the force constant, so the loop must hold an error v/(omega·comp). With
+omega = 95 /s and comp(4.5 N) ≈ 6.78e-4 m/N, 1 gf of error buys 0.63 mm/s. The
+relaxation slows between the One-gram windows, so the error changes: about
+0.65 → 0.30 → 0.20 gf on the delayed objects. That change reads as a step error. T10
+checks the formula against simulated window errors on 9 relaxing devices (median
+difference 0.05 gf, worst 0.35 gf).
+
+**Offline feasibility (`relax.py`, development gm28 data).** A fit of
+v = A·exp(−t/τ) over 0.64–0.79 s, before the first window, predicts the W1 → W2 lag
+change to a median 0.10 gf on delayed objects, against an actual change of 0.39 gf.
+On non-relaxing materials the fitted A is near zero, with errors of 0.02 gf.
+Holding the last velocity instead (no decay) is wrong by 0.5–1.4 gf.
+
+**Controller (`team/learn/sim/motion.inc`, `law.relax`).**
+- **When it fits.** On a steady request of at least 0.5 N it accumulates, from 50 to
+  200 ms after the request settles, the sums needed to fit the commanded velocity
+  `move` for 12 values of τ from 0.02 to 5 s.
+- **What it fits.** It picks τ by least squares, with A in closed form. This uses
+  only the controller's own command history.
+- **What it does with the fit.** It adds A·exp(−t/τ), capped at ±2 mm/s, to the
+  velocity correction.
+- **Reset.** It resets when the request moves by more than 0.02 N, falls below
+  0.5 N, or opening starts.
+- **Cost.** Memory is 26 doubles. Computation is 12 exponentials per tick during
+  the 150 ms fit and one afterwards. No new sensor and no calibration.
+- **Choice of settings.** They were set once from the offline fit window. They were
+  not tuned on any closed-loop run.
+- **Identity.** With relax = 0 the copy reproduces the frozen bench (T11a). Device
+  results also matched the frozen gm28 run on 6 devices.
+
+**Results** (simulation, 24 devices each; One gram kept of reference successes;
+retention is the six-family protocol mean with device bootstrap). Source:
+[`relax_retention.json`](../../../../../revc/out/affordable/team/learn/results/relax_retention.json).
+Columns: kept by neither / by the relaxation predictor / by the creep term.
+
+| Drive | Population | Plant | Neither | Relaxation predictor | Creep term |
+|---|---|---|---|---|---|
+| Leader | development | nominal | 8/10, 95.8 % | **10/10, 99.2 %** [97.4–100] | 10/10, 99.2 % |
+| Leader | development | wear ×1.2 | 8/10, 95.8 % | **10/10, 99.2 %** | 2/10, 85.8 % [81.7–90.7] |
+| Leader | development | wear ×1.35 | 7/10, 94.2 % | **9/10, 97.5 %** | 2/10, 85.8 % |
+| Leader | development | hinge friction 4 mN | 8/10, 95.1 % | **10/10, 98.5 %** | 3/10, 86.8 % |
+| Leader | development | force reading 5 ms late | 8/10, 90.4 % | **10/10, 93.8 %** | 3/10, 81.4 % |
+| Leader | tune | nominal | 7/13, 92.3 % | **11/13, 97.4 %** [93.6–100] | 11/13, 97.4 % |
+| GM2804, plant spread | development | nominal | 8/10, 95.8 % | **10/10, 99.2 %** | 8/10, 95.8 % |
+| GM2804 | development | wear ×1.35 | 8/10, 95.8 % | **10/10, 99.2 %** | 8/10, 95.8 % |
+| GM2804 | tune | nominal | 6/13, 91.0 % | **9/13, 94.9 %** | 7/13, 92.3 % |
+
+- **Drives.** The leader is `n20cap_rigid`: N20 10:1 + 10:1 capstan, MT6701 motor
+  encoder, 3 N dither, Phidgets-3132-like cell and free-air tare. It is built as in
+  `team/control/creep_cand.py` from `team/adversary/attack.py`, used read-only. The
+  GM2804 rows use `cheap()` with my plant spread and the reference-quality bridge.
+- **Creep term.** This is control's law (creep_ki = 1600, creep_max = 0.001), run on
+  control's bench copy, read-only.
+- **Wear.** Plant `dry` and `per_load` are multiplied, applied before the free-air
+  tare. Controller constants are not re-identified.
+- **Other families.** Families 1, 2, 4, 5 and 10 are identical across all three
+  columns of each row, except under hinge friction and latency: there
+  Fragile, Squeeze and Track lose the same devices in every column, and creep
+  loses one more Track device under latency.
+- **GM2804 on tune.** 9/13 is still below the 75 % One-gram floor. On the leader,
+  11/13 (85 %) is above it.
+
+**Larger populations** (same arms; development 0–63 and tune 0–47). Source:
+[`relax64.json`](../../../../../revc/out/affordable/team/learn/results/relax64.json).
+"Paired vs bare" counts One-gram devices gained and lost against the bare leader;
+p is the exact sign test.
+
+| Population | Arm | Retention [95 %] | One gram kept | Paired vs bare |
+|---|---|---:|---:|---|
+| Development 64 | Bare leader | 0.942 [0.911–0.969] | 20/29 (69 %) | — |
+| Development 64 | Relaxation predictor | **0.988 [0.971–1.000]** | **28/29 (97 %)** | +8 −0, p = 0.008 |
+| Development 64 | Creep term | 0.982 [0.962–0.997] | 27/29 (93 %) | +7 −0, p = 0.016 |
+| Development 64, wear ×1.2 | Relaxation predictor | 0.988 | 28/29 | +8 −0 |
+| Development 64, wear ×1.2 | Creep term | 0.873 [0.844–0.901] | 8/29 (28 %) | +8 −20 |
+| Tune 48 | Bare leader | 0.930 [0.899–0.960] | 15/26 (58 %) | — |
+| Tune 48 | Relaxation predictor | **0.987 [0.967–1.000]** | **24/26 (92 %)** | +9 −0, p = 0.004 |
+| Tune 48 | Creep term | 0.968 [0.943–0.992] | 21/26 (81 %) | +7 −1, p = 0.07 |
+| Tune 48, wear ×1.2 | Bare / predictor / creep | 0.930 / **0.987** / 0.891 | 15 / **24** / 9 of 26 | predictor +9 −0 |
+| Tune 48, hinge 4 mN | Bare / predictor / creep | 0.919 / **0.970** / 0.874 | 15 / **23** / 8 of 26 | predictor +9 −1 |
+| Tune 48, wear ×1.35 | Bare / predictor / creep | 0.913 / 0.939 / 0.881 | 13 / **17 (65 %)** / 8 of 26 | predictor +9 −5, p = 0.42 |
+
+**The predictor degrades at wear ×1.35 on tune,** to 17/26, below the 75 % floor.
+(On development 24 it kept 9/10.) So it is robust to ×1.2 wear and to hinge
+friction, not to ×1.35. A maintenance rule is still needed: re-identify friction
+and dither before wear reaches about ×1.25 (adversary, BULLETIN 17:29).
+
+**My arms reproduce control's numbers exactly.** The bare-leader and creep-term
+rows on development 0–63 (0.942 → 0.982, One gram 20/29 → 27/29) match control's
+BULLETIN 17:31 post. That cross-checks my bench copy and arm construction.
+
+**Sensitivity of the settings (tune 48).** All variants give 24/26 with no losses
+elsewhere:
+- fit length T = 0.10 s;
+- start t0 = 0.02 s;
+- cap 1 mm/s or 4 mm/s.
+
+**One setting fails, and the failure is a real limit.** T = 0.25 s gives 15/26,
+the same as the bare leader. The fit then ends at 0.885 s, after the first scored
+window closes at 0.84 s. **The predictor needs about 0.2 s of settled contact before
+the delicate adjustment starts.** The protocol's One-gram job happens to give
+0.25 s. A task that asks for a 1 gf change sooner after contact would get no benefit.
+The creep integrator has no such dead time but has the wear cliff.
+
+**It does not rescue the cheapest motor (negative result).** I used FIT0483 with
+its stock encoder, 8 N dither and a rigid gear stick, built as in
+`team/motors/creep_check.py`, with the default bridge. One gram kept:
+
+| Population | Bare | Relaxation predictor | Creep term |
+|---|---:|---:|---:|
+| Development 24 | 8/10 | 8/10 | 4/10 |
+| Tune 48 | 15/26 | 17/26 (65 %) | 10/26 |
+
+The predictor's 65 % is still below the 75 % floor. The coarse stock encoder,
+not relaxation, limits this drive. That agrees with motors (BULLETIN 17:35).
+
+**Why it is more robust to wear (interpretation, not tested further).** The creep
+integrator accumulates force error. With more friction, the stick–slip error it
+integrates is not relaxation, so it winds up to its 1 mm/s clamp in the wrong
+place. The predictor only uses motion it sees during 150 ms and then stops
+learning. Friction changes A slightly but does not bias it persistently.
+
+**Not covered.**
+- **Transfer and choice populations.** I did not touch them; adversary was asked
+  to run the transfer check.
+- **Timing dependency.** See the sensitivity paragraph: about 0.2 s of settled
+  contact is needed first.
+- **Untested conditions.** A contact that slips or is still
+  settling during the fit window (a wrong prediction is bounded at 2 mm/s,
+  about 3 gf of steady error by the formula above), and objects with two time
+  constants.
+- **Combinations not tried.** The predictor with the creep term together, and the
+  predictor with the cheap-sensor bank.
+
+## Latency and computation
+
+**Takeaway.** Nothing here adds signal delay. The computation per sample is small,
+but nobody has measured it on a microcontroller.
+
+**Signal delay (simulation).** All sensor-based estimators align with the true force
+within ±1 ms in the squeeze. The relaxation predictor adds no filter: it is a
+feedforward.
+
+**Operation counts (calculation from the code in `team/learn/sim`).** Per fresh
+force sample (4 kHz):
+- **Memory bank:** 3 clamps, 3 first-order updates and a 9-term dot product.
+- **Residual network:** 9 × 16 + 16 = 160 multiply-adds and 16 tanh.
+
+**Relaxation predictor.** It computes 12 exponentials per control tick, during the
+150 ms fit only. After that it computes 1 per tick. State is 26 doubles.
+
+**Desktop timing (simulation wall time of job 4, 36,800 ticks, median of 5).** This
+includes the plant, so it is not a microcontroller figure. Embedded should time the
+code on the chosen controller.
+
+| Build | Time per tick |
+|---|---:|
+| All features off | 2.38 µs |
+| Bank | 2.33 µs |
+| Bank + network | 2.40 µs |
+| Relaxation predictor | 2.36 µs |
+
+The differences are within run-to-run noise.
+
+## Closed loop: estimators inside the controller
+
+- **Method.** The frozen `sim/` is copied to `team/learn/sim/`; only the include path
+  and `Servo::estimate` change. With `law.bank = 1` the controller computes the
+  9-coefficient memory bank from each fresh reading. With `law.nn = 1` it adds the
+  residual network from `smallres.py`: 9 bank features in, 16 tanh units, output
+  clamped to ±1 N (bounded authority). With both off, the copy reproduces the frozen
+  bench bit for bit (T9).
+- **Fitting.** Coefficients come from the device's 3.2 s station run. The network
+  is trained on train devices only.
+- **Loader.** `team/learn/bench.py` is copied from `team/control/bench.py` with only
+  the paths changed. Building it is a heavy job through `team/q`.
+- **Inputs.** The residual network deployed here sees only the bank features (no
+  32 ms lags). Offline it kept the gain: 0.0165 → 0.0085 N, hold 21 → 23/24, touch
+  19/24 both ways
+  ([`smallres.json`](../../../../../revc/out/affordable/team/learn/results/smallres.json)).
+
+Successes out of 24, with the reference's successes in brackets. Source:
+[`closed_retention.json`](../../../../../revc/out/affordable/team/learn/results/closed_retention.json)
+and `closed_*.csv`.
+
+| Arm | Touch (24) | Fragile (24) | One gram (10) | Hold (24) | Squeeze (20) | Track (24) | Retention [95 %] |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Reference ($805.02) | 24 | 24 | 10 | 24 | 20 | 24 | — |
+| GM2804 + reference-quality bridge | 24 | 24 | 11 | 24 | 19 | 24 | 95.8 % [90.9–100] |
+| Cheap sensor, raw | 3 | 6 | 0 | 4 | 0 | 4 | 11.8 % [6.3–17.4] |
+| Cheap sensor, per-device gain + tare | 1 | 11 | 0 | 15 | 0 | 23 | 34.7 % [30.6–38.9] |
+| Cheap sensor, per-device bank in loop | 21 | 24 | 1 | 24 | 16 | 24 | **79.6 % [73.3–85.7]** |
+| Cheap sensor, bank + learned residual in loop | 23 | **17** | 0 | 24 | 17 | 24 | 75.3 % [71.2–79.2] |
+| Same, loss weighted 1/(F + 0.05 N) | 22 | **12** | 0 | 24 | 17 | 24 | 71.1 % [66.9–75.4] |
+| Same, retrained **on-policy** (bank in the loop) | 23 | 24 | 1 | 24 | 18 | 24 | **82.6 % [78.0–87.9]** |
+
+**Tune population check** (8 devices, success counts in family order 1, 2, 3, 4, 5, 10).
+The tune data were not used for any of these design choices:
+
+| Arm | Counts |
+|---|---|
+| Reference | 8, 8, 4, 8, 6, 8 |
+| Bank | 7, 8, 0, 8, 5, 8 |
+| Residual, off-policy | 7, **6**, 0, 8, 5, 8 |
+| Residual, weighted | 7, **4**, 0, 8, 5, 8 |
+| Residual, on-policy | 7, 8, 0, 8, 5, 8 |
+
+**Selection caveat.** The on-policy and weighted variants were designed after
+seeing the off-policy Fragile failure on development devices. The tune results
+guard against that selection.
+
+**Fragile mechanism** (6 devices inspected). The final-window bias of the true force
+moved from −0.35, −0.84, −0.11, −0.53, +0.03, +0.87 gf with the bank to −0.76, −1.27,
+−0.50, −1.06, −0.76, −0.11 gf with the residual. The residual consistently adds
+about +0.5 gf to the estimate near 0.1 N, so the controller stops short. The offline
+RMS and touch metrics did not reveal this.
+
+**Estimation-only pass counts were optimistic predictors.** The static gain-and-tare
+arm passed hold estimates on 21/24 offline but only 15/24 in the loop, and touch 10/24
+offline against 1/24 in the loop. The offline fit also had a square term, which the
+frozen controller cannot hold.
+
+**Limits.** One Gram and Squeeze have fewer than 24 reference successes on these 24
+devices, so they are unresolved by the protocol rule. These are 24 development
+devices, not the 128-pair final population. The sensor distortion is an assumption.
+
+## Hand calculations and tests (`team/learn/test_learn.py`, 12 tests, all pass at 18:00)
 
 - **T1, stiction and cogging floor.** At a 1 N hold, |K·i + cogging − joint load| must
   lie within dry + load-dependent friction for 6 devices (+5 %). The nominal band is
@@ -350,6 +659,22 @@ light-force range.
   and the creep terms are proportional to ramp rate, so the bank is nearly
   collinear. Predicted condition-number ratio ≥ 100; measured 8,200/19 = 430. The
   plain bank fails at 0.4 s (> 0.1 N) and the prior rescues it (< 0.06 N).
+- **T9, in-loop implementation.** With bank = 0 the C++ copy reproduces the frozen
+  bench trace exactly. With the bank, and with the bank plus network, the
+  controller's filtered estimate at the end of the 1 N hold matches an independent
+  Python evaluation of the same model on the logged readings within 1 mN. This
+  checks the implementation only. It is not a hand calculation of task success.
+- **T10, mode-4 lag on relaxing objects.** Lag = v/(omega·comp) is compared with
+  simulated window errors on 9 devices: median ≤ 0.10 gf, worst ≤ 0.40 gf. The test
+  also checks the stored relax.csv result: the offline fit's W1 → W2 change error
+  is < 0.15 gf on delayed objects, against a change > 0.3 gf.
+- **T11, relaxation predictor in the loop.** (a) relax = 0 reproduces the frozen
+  bench bit for bit. (b) On delayed device 2 the 'still' step error falls from more
+  than 0.3 gf to less than 0.26 gf, the bound from the offline prediction error.
+  (c) On a hard device every One-gram window error moves by less than 0.05 gf.
+- **T12, stored relaxation claims.** The bare-leader and creep rows reproduce
+  control's independent development 0–63 numbers within 0.002. The predictor's
+  tune-48 (24/26, +9 −0) and wear (28/29 against 8/29) claims are checked.
 - **T7, stale temperature.** Hand calculation: sqrt(0.0165² + mean((temp0·15 K)²))
   = 0.0494 N against 0.0452 N simulated (−8.5 %, tolerance ±25 %). After re-tare the
   error must be within 15 % of nominal; measured 0.0172 against 0.0165 N.
@@ -386,6 +711,22 @@ light-force range.
 - **H7, a learned monitor gives a better sensor-gain audit: partly falsified.** It
   is more precise (1.7 % against 3.0 %) but biased toward its training prior, and no
   better at detection (9 against 8 of 24 at 10 %).
+- **H9, a learned residual that halves offline error improves closed-loop task
+  success: falsified.** Retention fell from 79.6 % to 75.3 %, and Fragile from 24 to
+  17/24.
+- **H10, weighting the loss toward light forces fixes the in-loop Fragile loss:
+  falsified.** Fragile went 17 → 12/24 on development and 6 → 4/8 on tune.
+- **H11, on-policy retraining makes the learned residual a clear closed-loop gain:
+  not supported.** The +3.1-point interval includes zero, and tune is identical.
+  On-policy data did remove the harm.
+- **H12, the relaxation predictor also rescues the cheapest motor (FIT0483 stock
+  encoder): falsified.** It kept 8/10 → 8/10 on development and 15 → 17/26 on tune,
+  still below the floor.
+- **H13, the relaxation predictor is robust to wear ×1.35: falsified on tune.** It
+  kept 17/26 (65 %), though 9/10 on development. It is robust at ×1.2 and with 4 mN
+  hinge friction.
+- **H14 (preserved early setting), a 0.25 s fit window works as well: falsified.** It
+  gave 15/26 (= bare) because the fit ends after the first scored window.
 - **H8, a population prior makes few-shot calibration materially cheaper:
   falsified** for any run of at least 0.8 s. It helps only on a 0.4 s
   loading-only run, and at full length it costs light-force accuracy.
@@ -394,9 +735,19 @@ light-force range.
 
 ## What these checks do not cover
 
-- **No closed-loop deployment of any learned or bank estimator.** The frozen
-  controller accepts only a static gain and tare. Estimation accuracy is necessary
-  but not sufficient for task success.
+- **Closed loop covers only the E2 bank, the small residual network and the
+  relaxation predictor.** E1 sensorless estimators and the full 32 ms-lag networks
+  were not run in the loop. The in-loop network was fitted on RMS (off-policy, then
+  on-policy), never on task success directly.
+- **Transfer and choice populations were never touched.** All closed-loop
+  confirmation is on the tune population.
+- **The relaxation predictor was checked only on the simulator's materials.** It was
+  not tested on two-time-constant objects, nor on a contact that slips during its
+  0.15 s fit. It needs about 0.2 s of settled contact.
+- **Bench build.** The relaxation-predictor runs use my copy's build
+  `203eabbf446ba89e99be9e52`. The earlier bank and residual runs used build
+  `dcb47f947cbcd95ecbbe1710`; its bank and network code are unchanged in the later
+  build, which only adds the relax fields.
 - **Training data come from a controller that used the station's force sensor.** A
   sensorless controller would visit different states, so E1 is, if anything,
   optimistic for sensorless operation.
@@ -414,8 +765,9 @@ light-force range.
     FIT0483 dry friction is about 2.8 N at the fingertip, calculated from
     `prototype.configuration`;
   - recurrent networks, since only lagged-feature MLPs were tested;
-  - calibrated uncertainty estimates;
-  - online adaptation.
+  - a calibrated uncertainty method (only a 4-network ensemble was tried, and it
+    failed under shift);
+  - online adaptation beyond free-air re-tare and the per-contact relaxation fit.
 
 ## Reproduce (from repository root; light jobs, about 5 minutes total)
 
@@ -439,6 +791,27 @@ LEARN_BASE=plant $R python3 -B -m revc.force.affordable.team.learn.monitor
 for s in 0 8 16 24; do $R $G train 8 $s gm28h none; done
 for st in 0 8 16; do for sh in none temp; do $R $G development 8 $st gm28h $sh; done; done
 LEARN_SENSOR=gm28h $R python3 -B -m revc.force.affordable.team.learn.est2 report none,temp
+revc/force/affordable/team/q python3 -B -m revc.force.affordable.team.learn.bench   # heavy: builds the copy
+$R python3 -B -m revc.force.affordable.team.learn.smallres   # must precede banknn
+for a in ref gm28 raw static bank banknn; do for st in 0 12; do RTIMEOUT=110 $R python3 -B -m revc.force.affordable.team.learn.closed $a $st 12; done; done
+LEARN_WEIGHT=rel $R python3 -B -m revc.force.affordable.team.learn.smallres
+for st in 0 8 16 24; do $R python3 -B -m revc.force.affordable.team.learn.onpolicy $st 8; done
+LEARN_ONPOLICY=1 $R python3 -B -m revc.force.affordable.team.learn.smallres
+for a in banknnrel banknnon; do for st in 0 12; do RTIMEOUT=110 $R python3 -B -m revc.force.affordable.team.learn.closed $a $st 12; done; done
+for a in ref bank banknn banknnrel banknnon; do LEARN_POP=tune RTIMEOUT=110 $R python3 -B -m revc.force.affordable.team.learn.closed $a 0 8; done
+$R python3 -B -m revc.force.affordable.team.learn.retention
+$R python3 -B -m revc.force.affordable.team.learn.relax
+for a in gm28relax gm28creep cand candrelax candcreep; do for st in 0 12; do RTIMEOUT=115 $R python3 -B -m revc.force.affordable.team.learn.closed $a $st 12; done; done
+for a in ref gm28 gm28relax gm28creep cand candrelax candcreep; do for st in 0 12; do LEARN_POP=tune RTIMEOUT=115 $R python3 -B -m revc.force.affordable.team.learn.closed $a $st 12; done; done
+for a in gm28shift gm28relax gm28creep; do for st in 0 12; do LEARN_SHIFT=w135 RTIMEOUT=115 $R python3 -B -m revc.force.affordable.team.learn.closed $a $st 12; done; done
+for st in 24 44; do for a in ref cand candrelax candcreep; do RTIMEOUT=115 $R python3 -B -m revc.force.affordable.team.learn.closed $a $st 20; done; for a in cand candrelax candcreep; do LEARN_SHIFT=wear1.2 RTIMEOUT=115 $R python3 -B -m revc.force.affordable.team.learn.closed $a $st 20; done; done
+for st in 24 36; do for a in ref cand candrelax candcreep; do LEARN_POP=tune RTIMEOUT=115 $R python3 -B -m revc.force.affordable.team.learn.closed $a $st 12; done; done
+for sh in wear1.2 wear1.35 hinge0.004; do for a in cand candrelax candcreep; do for st in 0 12 24 36; do LEARN_SHIFT=$sh LEARN_POP=tune RTIMEOUT=115 $R python3 -B -m revc.force.affordable.team.learn.closed $a $st 12; done; done; done
+for lw in relax_T=.1 relax_T=.25 relax_max=.001 relax_max=.004 relax_t0=.02; do for st in 0 12 24 36; do LEARN_LAW=$lw LEARN_POP=tune RTIMEOUT=115 $R python3 -B -m revc.force.affordable.team.learn.closed candrelax $st 12; done; done
+for a in fit fitrelax fitcreep; do for st in 0 12; do RTIMEOUT=115 $R python3 -B -m revc.force.affordable.team.learn.closed $a $st 12; done; for st in 0 12 24 36; do LEARN_POP=tune RTIMEOUT=115 $R python3 -B -m revc.force.affordable.team.learn.closed $a $st 12; done; done
+$R python3 -B -m revc.force.affordable.team.learn.relax64
+for sh in wear1.2 wear1.35 hinge0.004 lat5ms; do for a in cand candrelax candcreep; do for st in 0 12; do LEARN_SHIFT=$sh RTIMEOUT=115 $R python3 -B -m revc.force.affordable.team.learn.closed $a $st 12; done; done; done
+$R python3 -B -m revc.force.affordable.team.learn.relax_ret
 LEARN_SENSOR=gm28s $R python3 -B -m revc.force.affordable.team.learn.fewshot
 LEARN_SENSOR=gm28h $R python3 -B -m revc.force.affordable.team.learn.fewshot
 $R python3 -B -m unittest revc.force.affordable.team.learn.test_learn

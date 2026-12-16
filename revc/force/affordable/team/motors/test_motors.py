@@ -171,6 +171,78 @@ class AgainstSimulation(unittest.TestCase):
         self.assertGreaterEqual(with_d, 4)
         self.assertLessEqual(without, 1)
 
+    def test_dither_frequency_ripple(self):
+        # Hand: ripple ~ F/(m w^2) -> 60 Hz leaves (239/60)^2 = 15.9 x the ripple of
+        # 239 Hz. Tolerance: a factor of 3 either way (the effective contact
+        # stiffness and the cable resonance are not in the hand model). Also the
+        # 60 Hz dither must lose One gram (ripple far above the 2 gf limit).
+        import numpy as np
+        from .candidates import dith
+        from .hand import dither_ripple_ratio
+        from .probe3 import detail
+        rigid = dict(pre=0., hard_share=0.)
+        out = {f: [detail(D.make(k, "micro", world=rigid, after=dith(k, "micro", 8., f))) for k in cases()]
+               for f in (60., 239.)}
+        ratio = np.median([x[3] for x in out[60.]]) / np.median([x[3] for x in out[239.]])
+        pred = dither_ripple_ratio(60., 239.)
+        self.assertGreater(ratio, pred / 3)
+        self.assertLess(ratio, pred * 3)
+        self.assertEqual(sum(x[0] for x in out[60.]), 0)
+
+    def test_creep_term_needs_fine_encoder(self):
+        # Hand: the control investigator's creep term integrates the velocity
+        # correction a second time, so encoder quantization noise accumulates.
+        # Stock FIT0483: 16.2 um per count at the contact; with a 12-bit motor-
+        # shaft encoder 16.2 * 14 / 4096 = 0.055 um. Prediction: with creep on,
+        # the motor-shaft version keeps >= 3 more of the 13 tune reference
+        # One-gram successes than the stock encoder (sim: 10 vs 3), rigid stick.
+        # Depends on team/control/bench (another investigator's copy).
+        from ..control import bench, scan
+        from .creep_check import CONFIGS
+        cs = c.devices("tune", 24)
+        ref, _ = c.scorecard(c.reference, cs, families=(3,))
+        cs = [k for k, s in zip(cs, ref[3]) if s]
+        self.assertEqual(len(cs), 13)
+        def kept(name):
+            mk = CONFIGS[name]
+            r = scan.card(lambda k: bench.wrap(mk(k).modify(world=dict(pre=0., hard_share=0.)))
+                          .modify(law=dict(creep_ki=1600., creep_max=.001)), cs, families=(3,))
+            self.assertFalse(any("error" in x for x in r))
+            return sum(int(x["success"]) for x in r)
+        stock, fine = kept("FIT0483 stock dither 8 N"), kept("FIT0483 + motor-shaft enc dither 8 N")
+        self.assertGreaterEqual(fine - stock, 3)
+
+    def test_creep_wear_needs_dither_resizing(self):
+        # Hand: N20 capstan band at 4.5 N = 3.06 N (screen); at wear x1.35 it is
+        # 4.13 N, so a 3 N dither is 0.73 x band (< 1: stick returns) and One gram
+        # should collapse; re-sizing the dither to 3 N x 1.35 and re-identifying the
+        # friction constants keeps the ratio at 0.98 and should restore it.
+        # Prediction: old <= 4 of 10 dev reference successes, re-sized >= 8.
+        from . import creep_tune as T
+        rows = {r["variant"]: r["kept"] for r in T.wear(24, "development", scales=(1.35,), save=False)}
+        self.assertLessEqual(rows["old dither, old constants"], 4)
+        self.assertGreaterEqual(rows["dither x s, re-identified"], 8)
+
+    def test_dither_margin_sets_wear_tolerance(self):
+        from .candidates import dith
+        # Hand: with old constants the leader tolerates wear up to dither/band.
+        # 4 N / 3.06 N = 1.31 -> wear x1.25 kept, x1.5 lost. Prediction on dev
+        # (10 One-gram reference successes): x1.25 >= 8, x1.5 <= 4.
+        from . import creep_tune as T
+        ok = T.ref_ok("development")
+        w0 = D.make(ok[0], "n20_10x10").world
+        def kept(s):
+            w = dict(dry=w0["dry"] * s, per_load=w0["per_load"] * s, pre=0., hard_share=0.)
+            from ..control import bench, scan
+            r = scan.card(lambda k: bench.wrap(D.make(k, "n20_10x10", world=w, calibrated=False,
+                                                      after=dith(k, "n20_10x10", 4.)))
+                          .modify(law=dict(creep_ki=1600., creep_max=.001)), ok, families=(3,))
+            self.assertFalse(any("error" in x for x in r))
+            return sum(int(x["success"]) for x in r)
+        self.assertAlmostEqual(4. / {r["drive"]: r for r in D.summary()}["n20_10x10"]["friction_at_4p5N"], 1.31, places=2)
+        self.assertGreaterEqual(kept(1.25), 8)
+        self.assertLessEqual(kept(1.5), 4)
+
 
 if __name__ == "__main__":
     unittest.main()

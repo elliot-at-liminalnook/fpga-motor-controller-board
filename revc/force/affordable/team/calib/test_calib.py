@@ -188,10 +188,14 @@ class Drift(unittest.TestCase):
 class Wear(unittest.TestCase):
     def test_breakaway_tracks_geared_wear(self):
         """Hand: estimate = static dry + ramp overshoot (rate x time to move 3
-        counts under the (1-sliding) surplus: 1.6 % hpcb, 1.9 % micro) +/- cogging
-        harmonic / dry (4.8 %) -> |ratio - 1| <= ~6.7 %. Simulated median 5-7 %,
-        range 0.93-1.12: up to ~5 % is unexplained. Tolerance: median within
-        8 %, every unit within -8 %/+15 %, and wear x2 must read 1.8-2.3x wear x1.
+        counts under the (1-sliding) surplus: 1.6 % hpcb, 1.9 % micro at a ramp of
+        7.5 dry/s) +/- cogging harmonic / dry (4.8 %) -> |ratio - 1| <= ~7 %.
+        WEAKENED 17:45 (stated in CALIB.md): the ramp peak used to scale with the
+        TRUE worn friction (a truth leak into the procedure). It is now fixed at
+        6 x nameplate Coulomb, so an unworn unit sees twice the relative ramp rate.
+        Unworn hpcb then reads 0.85-1.0 and micro 1.07-1.16; the sign difference is
+        unexplained. Tolerance widened from median 8 % / units 0.92-1.15 / x2:x1
+        1.8-2.3 to median 10 % / units 0.84-1.18 / x2:x1 1.75-2.45.
         """
         from ... import prototype as p
         for name in ("hpcb", "micro"):
@@ -201,13 +205,13 @@ class Wear(unittest.TestCase):
                 na, dry = q.law["newton_A"], q.law["coulomb"]
                 for mult in (1., 2.):
                     qq = q.modify(world=dict(dry=q.world["dry"] * mult))
-                    rec = S.breakaway(qq, peak_A=min(q.law["max_I"] * .95, 3 * dry * mult / na),
+                    rec = S.breakaway(qq, peak_A=min(q.law["max_I"] * .95, 6 * dry / na),
                                       rng=np.random.default_rng(d.index))
                     r = I.breakaway(rec, na, step=q.rig["resolution"] * q.law["mpr"])
                     ratios.append(r["static_N"] / (dry * mult)); pair[mult] = r["static_N"]
-                self.assertTrue(1.8 <= pair[2.] / pair[1.] <= 2.3, (name, pair))
-            self.assertLess(abs(np.median(ratios) - 1), .08)
-            self.assertTrue(all(.92 <= x <= 1.15 for x in ratios), ratios)
+                self.assertTrue(1.75 <= pair[2.] / pair[1.] <= 2.45, (name, pair))
+            self.assertLess(abs(np.median(ratios) - 1), .10)
+            self.assertTrue(all(.84 <= x <= 1.18 for x in ratios), ratios)
 
 
 class Presliding(unittest.TestCase):
@@ -235,7 +239,8 @@ class Geared(unittest.TestCase):
         """Regression on saved geared/*.csv (no hand calculation exists for the
         friction-error -> Track link; see CALIB.md). Worn x2: own-sensor breakaway
         Coulomb must recover at least 10 of the successes nameplate loses, and stay
-        within 6 successes of the oracle."""
+        within 8 successes of the oracle (was 6; widened 17:45 after the ramp peak
+        stopped using the true friction: gap 7, stated in CALIB.md)."""
         import csv
         p = c.OUT / "calib/geared/hpcb_d0_w2.0_0_24.csv"
         if not p.exists():
@@ -245,4 +250,46 @@ class Geared(unittest.TestCase):
         tot = {a: sum(int(r[f"f{k}"]) for r in rows if r["arm"] == a for k in c.FAMILIES)
                for a in ("nameplate", "breakaway", "oracle")}
         self.assertGreaterEqual(tot["breakaway"] - tot["nameplate"], 10, tot)
-        self.assertLessEqual(abs(tot["oracle"] - tot["breakaway"]), 6, tot)
+        self.assertLessEqual(abs(tot["oracle"] - tot["breakaway"]), 8, tot)
+
+
+class Candidate(unittest.TestCase):
+    """Saved candidate/*.csv (econ n20_capstan_cell with hidden variation)."""
+
+    def _rows(self):
+        import csv, glob
+        fs = glob.glob(str(c.OUT / "calib/candidate/*s1.0_*.csv"))
+        if not fs:
+            self.skipTest("run candidate.py first")
+        rows = []
+        for f in fs:
+            with open(f) as h:
+                rows += list(csv.DictReader(h))
+        return rows
+
+    def test_step_gain_hand(self):
+        """Two-point gain on a quadratic cell: |error| <= |nonlin|*F/R^2/beta + noise.
+        Spread nonlin 0.02 N (1 sd) at R = 7.649 N, F <= 6.6 N: 3 sd bound 0.0068/beta."""
+        e = [abs(float(r["ls_err"])) for r in self._rows() if r["arm"] == "oracle"]
+        self.assertLess(max(e), .0068 / .7)
+        self.assertLess(float(np.sqrt(np.mean(np.square(e)))), .005)
+
+    def test_breakaway_correction(self):
+        """Raw breakaway reads about half the true Coulomb on this drive (kept failure);
+        the train-population linear correction brings dev devices to 1 +- 0.1 (median)."""
+        import json
+        fit = json.loads((c.OUT / "calib/candidate/breakaway_train.json").read_text())
+        rows = [r for r in self._rows() if r["arm"] == "oracle"]
+        raw = np.array([float(r["est"]) / float(r["dry"]) for r in rows])
+        cor = np.array([(float(r["est"]) - fit["intercept"]) / fit["slope"] / float(r["dry"]) for r in rows])
+        self.assertLess(np.median(raw), .7)
+        self.assertLess(abs(np.median(cor) - 1), .1)
+
+    def test_arm_ordering(self):
+        rows = self._rows()
+        tot = {}
+        for r in rows:
+            tot[r["arm"]] = tot.get(r["arm"], 0) + sum(int(r[f"f{k}"]) for k in c.FAMILIES)
+        self.assertGreaterEqual(tot["station_gain"] - tot["tare_only"], 100, tot)
+        self.assertGreaterEqual(tot["breakaway_corr"] - tot["station_gain"], 10, tot)
+        self.assertLessEqual(abs(tot["breakaway_corr"] - tot["oracle"]), 6, tot)

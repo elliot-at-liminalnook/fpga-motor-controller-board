@@ -246,3 +246,57 @@ class WearBestCandidate(unittest.TestCase):
         self.assertEqual(c.family(make(()), 3)["success"], 1)
         self.assertEqual(c.family(make(("wear",)), 3)["success"], 0)
         self.assertEqual(c.family(make(("wear", "repair")), 3)["success"], 1)
+
+
+class ExceptionsAreNotFailures(unittest.TestCase):
+    """Planted violation: an invalid rig (latency beyond the bench limit of
+    100 ticks) raises in the simulator. common.scorecard scores that as six
+    ordinary failures; strict_scorecard must report six errors."""
+
+    def test_errors_counted(self):
+        bad = lambda d: c.cheap(d).modify(rig=dict(latency=1000))
+        out, rows, errors = A.strict_scorecard(bad, [dev0()])
+        self.assertEqual(errors, 6)
+        self.assertTrue(all(r["error"] for r in rows))
+        shared, _ = c.scorecard(bad, [dev0()])
+        self.assertEqual(sum(sum(v) for v in shared.values()), 0)  # silent in the shared helper
+
+
+class CreepTermWearCliff(unittest.TestCase):
+    """Control's type-2 creep term on the leading N20 capstan design (dev
+    device 3, 'index' material, One gram). Nominal passes; 20% more gear
+    friction (law not re-identified) sticks the gear and the step error
+    jumps to ~0.6 gf (fail); a 1.35x dither restores it. Calc: band 3.1 N
+    (motors) x1.2 = 3.7 N > 3 N dither; 4.05 N dither > 3.7 N."""
+
+    def run3(self, variant):
+        from ..control import bench as CB
+        from ..wild.trim import result
+        from . import creep as C
+        d = c.devices("development", 4)[3]
+        q = CB.wrap(C.frozen_candidate(d, variant)).modify(law=C.CREEP)
+        return result(q, 3, CB.engine)
+
+    def test_cliff(self):
+        self.assertEqual(self.run3("base")["success"], 1)
+        worn = self.run3("wear1.2")
+        self.assertEqual(worn["success"], 0)
+        self.assertGreater(worn["relative_gf"], .4)
+        self.assertEqual(self.run3("dith1.35w1.2")["success"], 1)
+
+
+class CreepTermLatency(unittest.TestCase):
+    """Late force readings with the creep term (dev device 4, 'thin', One
+    gram): 1 ms added latency passes, 5 ms fails with a step error above
+    0.4 gf. The plain gm28 bench tolerated 5 ms (SensorSweep)."""
+
+    def test_latency(self):
+        from ..control import bench as CB
+        from ..wild.trim import result
+        from . import creep as C
+        d = c.devices("development", 5)[4]
+        run = lambda v: result(CB.wrap(C.frozen_candidate(d, v)).modify(law=C.CREEP), 3, CB.engine)
+        self.assertEqual(run("lat1ms")["success"], 1)
+        late = run("lat5ms")
+        self.assertEqual(late["success"], 0)
+        self.assertGreater(late["relative_gf"], .4)

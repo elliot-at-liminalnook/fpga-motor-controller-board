@@ -29,6 +29,14 @@ class Ideas(unittest.TestCase):
         # saving = (11.9+2.03+60-8)/2 - 4 = 28.965
         self.assertAlmostEqual(I.differential_cost()["saving"], 28.965, places=3)
 
+    def test_trim_heat(self):
+        # 0.5 N / 0.475 N/A = 1.0526 A; P = 1.0526^2 * 4.12 = 4.565 W
+        d = I.trim_heat(0.5)
+        self.assertAlmostEqual(d["current_A"], 1.0526, places=3)
+        self.assertAlmostEqual(d["power_W"], 4.565, places=2)
+        # copper: 3.2 m * pi * (63.5 um)^2 * 8960 = 0.363 g
+        self.assertAlmostEqual(d["copper_g"], 0.363, places=2)
+
     def test_dual_range(self):
         # 0.002 N / 0.01 = 0.2 N low-stage range; single stage 0.002/5 = 0.04 %
         d = I.dual_range(0.01)

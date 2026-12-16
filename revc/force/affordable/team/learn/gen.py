@@ -41,7 +41,10 @@ SPREAD = dict(kt=("normal", .04), r=("normal", .05), dry=("lognormal", .30),
 # scale: controller's force sensor gain error 0.8 (actual = request/0.8);
 #   used to expose models that copy the request.
 SHIFTS = {"none": {}, "hot": dict(kt=1 - .0012 * 40, r=1 + .00393 * 40, viscous=.7),
-          "worn": dict(dry=2., per_load=2.), "stiff": dict(pad=.3), "scale": {}}
+          "worn": dict(dry=2., per_load=2.), "stiff": dict(pad=.3), "scale": {},
+          # w135: friction wear x1.35, the level at which adversary (BULLETIN 17:39)
+          # found the control creep term fragile.
+          "w135": dict(dry=1.35, per_load=1.35)}
 
 
 def spread(case, base):

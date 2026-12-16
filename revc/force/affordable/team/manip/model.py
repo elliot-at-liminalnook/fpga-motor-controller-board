@@ -64,12 +64,22 @@ class Finger:
     ramp: float = 60.            # N/s squeeze-request slew in carry
     deadband: float = 0.         # N: freeze integrator inside this error band
     stop_hold: bool = False      # zero current once the squeeze is reached (non-backdrivable gear)
+    effort_thr: float = 0.       # N, sensorless collision threshold (0 = 0.5*dry + 0.08)
+    period_ms: int = 1           # force-sensor output period (zero-order hold), ms
     place_thr: float = .15       # N, sensorless placement threshold (release='current')
     cost_note: str = ""
 
 
+def _drive(name):
+    """Frozen motors.drives(), else the motors investigator's catalogue (read-only)."""
+    ds = motors.drives()
+    if name in ds: return ds[name]
+    from ..motors import drives as team_drives      # team/motors/drives.py
+    return team_drives.catalogue()[name][0]
+
+
 def drive_params(f: Finger):
-    d = motors.drives()[f.drive]
+    d = _drive(f.drive)
     dc = d.pairs == 0
     k = d.kt / d.mpr
     dry = d.loss * k * (.52 if dc else .28)
@@ -229,7 +239,10 @@ class Sim:
         f, P = s.f, s.P
         r = s.rng
         val = s.N if f.force == "pad" else s.S
-        s.buf_f[s.ptr] = s.gain * val + s.bias + f.force_rms * r.standard_normal(val.shape)
+        s.tick = getattr(s, "tick", -1) + 1
+        if s.tick % f.period_ms == 0 or not hasattr(s, "held_f"):
+            s.held_f = s.gain * val + s.bias + f.force_rms * r.standard_normal(val.shape)
+        s.buf_f[s.ptr] = s.held_f
         s.buf_t[s.ptr] = s.T + f.shear_rms * r.standard_normal(val.shape)
         idx = (s.ptr - s.delay) % NBUF
         Fh = np.take_along_axis(s.buf_f, idx[None], 0)[0]

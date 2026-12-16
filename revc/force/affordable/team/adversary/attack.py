@@ -157,6 +157,27 @@ ASSEMBLED = {
     "n20cap_rigid": lambda d: _n20_capstan(d, True),
 }
 
+def strict_scorecard(make, cases, families=c.FAMILIES):
+    """Like common.scorecard but counts simulator exceptions separately
+    instead of silently scoring them as task failures (seen 17:22, when a
+    sibling bench was rebuilt mid-run and 96 runs raised)."""
+    out = {k: [] for k in families}
+    rows, errors = [], 0
+    for d in cases:
+        q = make(d)
+        for k in families:
+            try:
+                r = c.family(q, k)
+                s, err = int(r["success"]), ""
+            except Exception as e:
+                r, s, err = {}, 0, str(e)[:120]
+                errors += 1
+            out[k].append(s)
+            rows.append(dict(device=d.index, material=d.material, family=k, success=s,
+                             peak_N=r.get("peak_N", ""), trip=r.get("trip", ""), error=err))
+    return out, rows, errors
+
+
 MAKERS = {
     "baseline": lambda d: c.cheap(d),
     "spread": spread,
@@ -211,12 +232,12 @@ def run(exp, n=8, start=0):
         make = lambda d: sensor(d, exp.split(":", 1)[1], tare=True)
     else:
         make = MAKERS[exp]
-    alt, rows = c.scorecard(make, devs)
+    alt, rows, errors = strict_scorecard(make, devs)
     if pop == "transfer":  # withhold indices of the reserved population
         order = {d.index: start + i for i, d in enumerate(devs)}
         for r in rows + (rref or []):
             r["device"] = "T%02d" % order[r["device"]]
-    summary = dict(exp=exp, pop=pop, n=n, start=start, alt={k: int(sum(v)) for k, v in alt.items()},
+    summary = dict(exp=exp, pop=pop, n=n, start=start, errors=errors, alt={k: int(sum(v)) for k, v in alt.items()},
                    seconds=round(time.time() - t0, 1))
     if ref is not None:
         fam, mean = c.retention(ref, alt)

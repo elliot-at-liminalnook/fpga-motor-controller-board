@@ -64,5 +64,15 @@ def spread():
         print("friction x", s, "dither", f, "rigid" if pre == 0. else "inherited", ok, "of 6", flush=True)
 
 
+def freq():
+    """FIT0483 stock encoder, 8 N dither at 60-1000 Hz, rigid and inherited (One gram, 6 devices)."""
+    from .probe3 import detail
+    cases = [c.devices("development", 1, i)[0] for i in IDX]
+    for hz in (60., 120., 239., 500., 1000.):
+        for w, lab in ((dict(pre=0., hard_share=0.), "rigid"), (None, "inherited")):
+            ds = [detail(D.make(k, "micro", world=w, after=dith(k, "micro", 8., hz))) for k in cases]
+            print(hz, "Hz", lab, sum(x[0] for x in ds), "ripple gf", [round(x[3], 2) for x in ds], flush=True)
+
+
 if __name__ == "__main__":
-    {"hot": hot, "wear": wear, "spread": spread}[sys.argv[1]]()
+    {"hot": hot, "wear": wear, "spread": spread, "freq": freq}[sys.argv[1]]()

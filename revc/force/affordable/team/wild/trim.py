@@ -51,6 +51,7 @@ def micro(c, motor="micro", dither=False, trim=None, rig=None, world=None):
 
 
 BEST = dict(trim_max=.15, trim_ki=150., trim_band=.005, trim_handover=.7, trim_settle=.05, trim_step=.15, trim_floor=.5, trim_engage=.003, trim_wait=.15)
+BEST7 = BEST | dict(trim_max=.5, trim_handover=1., trim_ki=300., trim_floor=2.)
 
 
 def variants(motor="micro"):
@@ -65,6 +66,12 @@ def variants(motor="micro"):
     yield motor + "_fric3", lambda c: micro(c, motor, world=fr), wild
     yield motor + "_fric3_dither", lambda c: micro(c, motor, True, world=fr), wild
     yield motor + "_fric3_trim", lambda c: micro(c, motor, trim=BEST, world=fr), wild
+    # v7 (17:45, tuned on One-gram reference successes of development+tune
+    # only): larger authority, no hand-over to the macro, faster integral.
+    yield motor + "_trim7", lambda c: micro(c, motor, trim=BEST7), wild
+    yield motor + "_trim7_hi", lambda c: micro(c, motor, trim=BEST7, rig=dict(trim_gain=1.3)), wild
+    yield motor + "_trim7_lo", lambda c: micro(c, motor, trim=BEST7, rig=dict(trim_gain=.7, trim_tau=.001, trim_noise=.0002)), wild
+    yield motor + "_fric3_trim7", lambda c: micro(c, motor, trim=BEST7, world=fr), wild
     # Cheap sensor: values copied (16:53) from team/sensing/candidates.py
     # "hall_mlx_x2_stop" (two MLX90393 on a steel spring; sensing's calc and
     # assumptions) and its opposite-sign gain error.

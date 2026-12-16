@@ -197,6 +197,17 @@ def dither_ripple(Fd, m, k, hz):
     return k * Fd / (m * w * w - k)
 
 
+# ---------------------------- K. material hysteresis of a flexure hinge
+# A rate-independent material loss factor eta_m gives a hysteresis loop
+# whose half-width in force is about eta_m * k * x (k pad stiffness, x hinge
+# travel at the pad). It acts like a contact-side Coulomb dead band.
+# ASSUMED loss factors: spring steel ~1e-4, printed PLA/PETG ~0.03-0.05.
+
+
+def hinge_hysteresis(eta_m, k, x):
+    return eta_m * k * x
+
+
 def report():
     r = {}
     # A
@@ -268,6 +279,10 @@ def report():
     r["cross_pivot"] = [cross_pivot(t * 25.4e-6) for t in (2, 4, 6)]
     # J: gm28 cheap: 0.112 A x 11.316 N/A, law mass 0.2178 kg, tangent k ~2600 N/m at 4.5 N
     r["dither_ripple_N"] = dither_ripple(0.112 * 11.316, 0.2178, 2600., 239.)
+    # K: 60 N/m flexure, 6 mm pad travel
+    r["hinge_hysteresis_N"] = dict(steel=hinge_hysteresis(1e-4, 60., 6e-3),
+                                   printed_low=hinge_hysteresis(0.03, 60., 6e-3),
+                                   printed_high=hinge_hysteresis(0.05, 60., 6e-3))
     # G (ASSUMED mu and modulus; see MECH.md)
     r["capstan"] = dict(T0_mu0p1_3wraps_N=capstan_min_pretension(4.5 * 35 / 8., 0.1, 3),
                         T0_mu0p1_1wrap_N=capstan_min_pretension(4.5 * 35 / 8., 0.1, 1),

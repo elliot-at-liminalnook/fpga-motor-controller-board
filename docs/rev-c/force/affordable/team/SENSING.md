@@ -1,17 +1,19 @@
 # Which cheap sensor still lets a finger do the work? (Investigator 3, sensing)
 
-**Status: last update 17:20 EST 2026-12-16.** Every number is labelled: *sim* (frozen single-finger bench), *calc* (our calculation), *pub* (published measurement), *price* (source price with date). No physical measurement of any of these sensors in a finger exists.
+**Status: last update 17:42 EST 2026-12-16.** Every number is labelled: *sim* (frozen single-finger bench), *calc* (our calculation), *pub* (published measurement), *price* (source price with date). No physical measurement of any of these sensors in a finger exists.
 
 ## Conclusion
+
+**Headline: the minimum hardware for the six bench families is a contact-side force sensor with ≤1 % gain error, a free-air tare, ≤0.2 gf hysteresis, ≤0.1 % creep and ≤~1×10⁻⁴ N/√Hz noise; speed barely matters. A $12.62-parts strain-gauge bar meets it and keeps 89.7–92.3 % of reference successes; a $6.18 two-Hall spring keeps 84.8–90.6 % if its spring is nearly hysteresis-free; sensorless, FSR, HX711-rate and magnetic-skin options fail. No sensor fixes the One-gram family, which the controller loses.**
 
 1. **Every bench family (Touch, Fragile, One gram, Hold, Squeeze, Track) needs a force or deflection sensor at the contact.** Motor current plus encoder, even with a friction model and cogging map fitted per device on the scored data itself (optimistic), leaves 16–19 gf (gram-force) RMS (root-mean-square) error on the gm28 direct drive and 32–72 gf on geared motors (*sim*). The tasks need 0.5 gf (Touch), 1 gf (Fragile), 2.5 gf RMS (Track), 5 gf (Hold). Hand calculation: a stationary transmission holds any force within ±(dry friction + efficiency loss × force) = ±12.3 gf at 1 N on the gm28 without changing current (*calc*). The learn investigator reached the same floor with neural estimators (0.094 N best RMS, bulletin 16:51).
 2. **Converter speed is not the constraint; error *character* is.** Nothing is lost down to a 400 Hz sensor output with 5 ms extra latency, or with 3 gf quantization (*sim*). The decisive sensor properties, in order (*sim*, 24 devices, one at a time):
    - **gain error**: 3 % kills One gram, Hold, Squeeze and Track (0/24). Station calibration of gain to better than ~1 % is mandatory.
    - **zero error**: 0.5 gf kills Touch (24→3) and Squeeze (19→0). A free-air tare before each approach is mandatory (the adversary showed it works).
    - **creep** (slow relaxation after a load change): 0.1 % harmless, 0.3 % halves One gram, 1 % kills One gram and Squeeze.
-   - **hysteresis**: ±0.2 gf harmless, ±0.5 gf kills Squeeze (19→1).
+   - **hysteresis**: ±0.2 gf harmless for a fast, quiet bar reading, ±0.5 gf kills Squeeze (19→1); a slower, noisier Hall reading needs about ±0.1 gf.
    - **noise density** (noise per root hertz): equivalent to 0.003 N per 4 kHz sample harmless, 0.01 N mild loss, 0.03 N kills Touch, One gram, Squeeze.
-3. **Cheapest sensing that keeps the bench families as well as a strain-gauge bridge does: two Hall-effect sensors reading a stiff steel spring (~$5.66 parts, ~$18 installed allowance), if the spring has ≤0.2 gf hysteresis and ≤0.1 % creep and the gain is temperature-compensated to ~0.5 %.** On 72 development devices it retained 91.3 % [88.1, 94.1] of reference successes against 92.3 % [89.5, 95.0] for the $12.62-parts amplified strain-gauge bar (*sim*); against the bar itself it keeps 93.1 % [89.9, 95.9] (Squeeze 91 %, One gram 68 %). **Neither passes the protocol**: One gram, now resolved with 33 reference successes, is kept at only 58 % (bar) and 61 % (Hall), below the 75 % family floor. That loss is the controller's, not the sensor's (adversary, 17:04: delayed-relaxation materials), so the sensor choice cannot fix it. With the spring's compliance and tip mass modelled at 15 N/mm (the stiffness the 8 mm travel cap allows), the two-Hall design retains **90.0 % [86.7, 93.0]** (Squeeze 85 %, One gram 55 %), and 93.3 % [89.8, 96.2] of the bar's own successes. The three spring/temperature conditions are assumptions, not measurements: they are the experiment to do first on real hardware. The adversary found the same design at 90.2 % on 16 transfer devices, falling to 87.2 % with a 10 K uncompensated temperature change and 33.3 % with 20 K (bulletin 16:58).
+3. **Cheapest sensing that comes close to a strain-gauge bridge: two Hall-effect sensors reading a stiff steel spring (~$6.18 parts, ~$18.43 installed allowance) — but only if the spring's hysteresis is held to about ±0.1 gf, its 0.35 s creep to 0.1 %, and the gain is temperature-compensated to ~0.5 %. With the ±0.2 gf hysteresis first assumed it does not generalize.** On the 72 development devices the design was chosen on, it retained 90.0 % [86.7, 93.0] of reference successes against 92.3 % [89.5, 95.0] for the $12.62-parts amplified bar (*sim*). On 48 *tune* devices not used for that choice it fell to **82.6 % [78.3, 86.8]** against 89.7 % [86.8, 93.1] for the bar; Squeeze 68 % (below the 75 % floor) against 100 %. The decomposition on tune (Squeeze successes /48, bar 38): the 15 N/mm spring alone costs 4 through the 8 mm travel cap (34); ±0.2 gf spring hysteresis on the slower Hall reading costs another 6–8 (26–28); at ±0.1 gf it costs about 2 (31–32), close to zero hysteresis (32–33). Even the ±0.1 gf version retains only **84.8 % [81.1, 88.1]** on tune (Squeeze 82 %, One gram 27 % vs the bar's 38 %), about 5 points below the bar. **So the bar-class cell stays the leader sensor; the two-Hall spring is a conditional research lead that saves ~$6 of parts (~$9–25 installed) at a cost of ~2–7 retention points.** **Neither sensor passes the protocol**: One gram is kept at 58 % (bar) and 55 % (Hall) on 72 devices, below the 75 % family floor; that loss is the controller's on relaxing materials (adversary, 17:04), not the sensor's. The spring conditions are assumptions, not measurements: they are the experiment to do first on real hardware. The adversary found the ±0.2 gf version at 90.2 % on 16 transfer devices and 89.4 % on 48 transfer devices with an N20 capstan drive (Squeeze 70.7 %, bulletin 17:09), falling further with uncompensated temperature (−3 points per 10 K).
 4. **Ruled out for precision families:** HX711-class 80 samples/s converters (fails even as an optimistic bound: 34.7 % retention), force-sensing resistors (datasheet actuation ~0.2 N is above the 0.10 N Fragile target; 0 %), magnetic skins used as normal-force sensors (real-data error from SKINS.md gives 2.8 %), sensorless current (0 %). A single cheap Hall sensor (one TMAG5273, 32x averaging) reaches only 70 %.
 5. **Families 6–9 (not in the bench, *calc* + manip's model):** Lift and Slip can be passed by a fixed squeeze without a force sensor (manip, 16:49). Obstruction detection within 15 ms needs a contact sensor here: the soft cable makes force rise at only 12 N/s, so a 0.3–0.6 N current threshold takes 26–51 ms (*calc*). Let go needs a placement observable (manip: pad sensor + tilt 84/96, shear skin 96/96). A 3-axis Hall sensor gives shear for free in principle, but its normal reading is then corrupted by lateral magnet motion (below).
 
@@ -74,15 +76,15 @@ Hand calculation: gm28 dry friction 0.025 A × 11.32 N/A × 0.28 = 0.079 N, effi
 | Candidate | Parts $ | Retention [95 % CI] | Touch | Fragile | One gram (10 ref) | Hold | Squeeze (20 ref) | Track |
 |---|---:|---|---:|---:|---:|---:|---:|---:|
 | Strain-gauge bar + OPA2388 + ADS131M04 (`bridge_amp`) | 12.62 | **95.8 %** [90.9, 100] | 100 | 100 | 80 | 100 | 95 | 100 |
-| 2 × MLX90393 Hall, 5 N span + stop (`hall_mlx_x2_stop`) | 5.63 | **92.5 %** [86.7, 97.6] | 100 | 100 | 70 | 100 | 85 | 100 |
+| 2 × MLX90393 Hall, 5 N span + stop (`hall_mlx_x2_stop`) | 6.15 | **92.5 %** [86.7, 97.6] | 100 | 100 | 70 | 100 | 85 | 100 |
 | 4 × TMAG5273 Hall, 32x averaging (`hall_tmag_x4`) | 11.82 | 88.3 % [82.9, 93.5] | 100 | 100 | 70 | 100 | 60 | 100 |
-| 1 × MLX90393 Hall (`hall_mlx_soft`) | 3.10 | 85.8 % [78.9, 92.2] | 100 | 100 | 70 | 100 | 45 | 100 |
+| 1 × MLX90393 Hall (`hall_mlx_soft`) | 3.36 | 85.8 % [78.9, 92.2] | 100 | 100 | 70 | 100 | 45 | 100 |
 | Bar + NAU7802 at 320 samples/s | 8.57 | 79.6 % [69.3, 90.0] | 100 | 88 | 60 | 96 | 55 | 79 |
 | Reflective optical (TCRT5000) on flexure, assumed budget | 1.80 | 73.5 % [65.6, 81.0] | 71 | 100 | 40 | 100 | 30 | 100 |
 | 1 × TMAG5273 32x | 4.35 | 70.3 % [64.1, 76.1] | 75 | 92 | 30 | 100 | 25 | 100 |
 | 1 × TMAG5273 1x, 4 kHz | 4.35 | 54.3 % | 21 | 75 | 10 | 100 | 20 | 100 |
 | Bar + HX711, optimistic bound | 7.00 | 34.7 % | 92 | 75 | 0 | 33 | 0 | 8 |
-| Magnetic skin (normal force) | 13.15 | 2.8 % | 17 | 0 | 0 | 0 | 0 | 0 |
+| Magnetic skin (normal force) | 14.45 | 2.8 % | 17 | 0 | 0 | 0 | 0 | 0 |
 | FSR 400 | 8.70 | 0.0 % | 0 | 0 | 0 | 0 | 0 | 0 |
 | Sensorless gm28 (proxy) | 0 | 0.0 % | 0 | 0 | 0 | 0 | 0 | 0 |
 
@@ -97,6 +99,16 @@ One gram and Squeeze have fewer than 24 reference successes on 24 devices, so by
 | 2 × MLX90393, no hysteresis (devices 24–71) | 92.3 % [88.6, 95.5] | 57 % | 97 % | 95.0 % [91.7, 98.2] | 70 % / 100 % |
 | 4 × TMAG5273 | 86.7 % [83.0, 90.2] | 55 % | 65 % | 89.3 % [85.8, 92.6] | 68 % / 68 % |
 | **2 × MLX90393 on a 15 N/mm spring, compliance modelled (`hall_x2_stiff`)** | **90.0 % [86.7, 93.0]** | 55 % | 85 % | 93.3 % [89.8, 96.2] | 71 % / 89 % |
+| Bar with 0.5 % residual gain error, both signs (`bridge_cal`) | 92.3 % [89.5, 95.0] | 58 % | 96 % | identical to the bar | — |
+| Two-Hall stiff with ±0.1 gf spring hysteresis (`hall_x2_stiff_lowhyst`) | 90.6 % [87.3, 93.5] | 55 % | 89 % | — | — |
+
+On the 48 tune devices the same two leader specs give: bar with 0.5 % gain residual 89.7 % [86.8, 93.1] (identical to the perfect-gain bar); two-Hall ±0.1 gf 84.8 % [81.1, 88.1], Squeeze 82 %, One gram 27 %. File `candidates_tune_0_48_bridge_cal_hall_x2_stiff_lowhyst.csv`.
+
+**Squeeze decomposition (sim, 72 devices, `decompose.py`, successes /72, reference 55):** bar reading 53, and *all 19 failures are driven travel over the 8 mm cap*, not force errors; bar reading on the 15 N/mm spring 49 (23 over travel); Hall noise and rate without the spring 48 (9 miss the 0.5 gf gentle tail); Hall on the spring with zero spring hysteresis 49 (travel only); full design with ±0.2 gf hysteresis 47 (7–8 miss the tail); with ±0.1 gf hysteresis 49 for both gain signs (1 misses the tail), equal to zero hysteresis. So for the slower, noisier Hall reading the spring hysteresis must be **well below ±0.2 gf** (the bar tolerates ±0.2 gf), and Squeeze in this bench is mostly a travel problem of the soft cable.
+
+**Geared motor (sim, Pololu HPCB 150:1 model, 24 devices):** bar 81.8 % / with dither 86.8 %; two-Hall stiff 78.3 % / 85.0 %. The sensor difference is again Squeeze (85 % vs 70 %); One gram is set by the motor (10 % → 40 % with dither) for both sensors. File `crossmotor_hpcb_24.csv`.
+
+**Tune population (sim, 48 devices, not used to choose the design):** bar 89.7 % [86.8, 93.1]; stiff two-Hall (±0.2 gf) 82.6 % [78.3, 86.8], Squeeze 68 %, One gram 27 % vs bar 38 %; relative to the bar 86.4 % [81.2, 91.0]. Squeeze decomposition on tune (/48): bar 38, bar on spring 34, Hall without spring 32–35, Hall + spring with 0 / ±0.1 / ±0.2 gf hysteresis 32–33 / 31–32 / 26–28 (both gain signs). Files `candidates_tune_0_48.csv`, `decompose_squeeze_tune_48.csv`. **The development-population result overstated the Hall design by about 5 points; selection on one population and confirmation on another mattered.**
 
 On devices 24–47 alone, the stiff design's Squeeze (17/18 reference) equals the bar's (17) with or without spring hysteresis, and a bar-quality (low-noise) reading on the same 15 N/mm spring also gives 17: that 24-device subset cannot separate hysteresis, noise and travel. File `candidates_development_0_72_hall_x2_stiff.csv`.
 
@@ -106,7 +118,7 @@ The spring's hysteresis costs Squeeze; the Hall's noise density costs One gram. 
 
 | Family | Cheapest keeper | Parts $ | Note |
 |---|---|---:|---|
-| Touch | 1 × MLX90393 Hall | 3.10 | optical flexure keeps 71 % |
+| Touch | 1 × MLX90393 Hall | 3.36 | optical flexure keeps 71 % |
 | Fragile | optical flexure (assumed budget) | 1.80 | every Hall option keeps ≥75 % |
 | Hold | optical flexure; 1 × TMAG5273 at 4 kHz | 1.80 / 4.35 | tolerant of noise, intolerant of gain error |
 | Track | optical flexure | 1.80 | tolerant of noise; needs ≥400 Hz |
@@ -114,7 +126,7 @@ The spring's hysteresis costs Squeeze; the Hall's noise density costs One gram. 
 | One gram | none reach 90 %; bar 80 %, 2 × Hall 70 % | — | unresolved: reference has only 10 successes |
 | Lift, Slip | none needed in manip's model (fixed squeeze) | 0 | not in this bench |
 | Obstruction | contact sensor (calc: current-only takes 26–51 ms vs 15 ms) | ≥1.80 | not in this bench |
-| Let go | needs a placement observable (manip: pad sensor + tilt, or shear) | ≥3.10 | not in this bench |
+| Let go | needs a placement observable (manip: pad sensor + tilt, or shear) | ≥3.36 | not in this bench |
 
 **One-number spec (calc, test `EquivalentNoise`):** convert each candidate's noise to the 4 kHz per-sample noise with the same density, σ_eq = σ × √(4000 / f_out). The Hall/optical/bridge ranking by retention follows σ_eq exactly (Spearman ρ = −1): bridge 0.001 N, 2×MLX 0.0049, 4×TMAG 0.0085, 1×MLX 0.0103, optical 0.0127, 1×TMAG avg 0.017, 1×TMAG fast 0.029. Squeeze is kept only below about σ_eq = 0.005 N, i.e. 0.005/√2000 ≈ 1.1 × 10⁻⁴ N/√Hz.
 
@@ -151,11 +163,11 @@ Datasheets were downloaded today to `revc/out/affordable/team/sensing/datasheets
 | Option | Parts (source prices) | Board share (allowance) | Labour incl. 3 min station (allowance, $45/h) | Installed |
 |---|---:|---:|---:|---:|
 | Bridge + amplifier + ¼ ADS131M04 | 12.62 | 1.00 | 13.50 | **27.12** |
-| 2 × MLX90393 Hall on steel spring | 5.66 | 1.00 | 11.25 | **17.91** |
+| 2 × MLX90393 Hall on steel spring | 6.18 | 1.00 | 11.25 | **18.43** |
 | 4 × TMAG5273 Hall | 11.82 | 1.50 | 11.25 | 24.57 |
 | Sensorless | 0 | 0 | 0 | 0 |
 
-Prices: TMAG5273 $3.386 at 1–9, $2.6378 at 30+ (LCSC C3716049, read in a browser by econ 2026-12-16; my earlier search-snippet figure of $1.33 was wrong and is not used). K&J D21B-N52 magnet $0.168 each. MLX90393 $2.13, HX711 $0.50 and FSR 400 ~$8.50 are search-engine snippets: **unverified**. The econ investigator's full boundary (yield, 9 starts per 8, bring-up) gives +$18.36 for a Hall sensor and +$43.66 for a load cell on an N20 base (`revc/out/affordable/team/econ/sensing_increment.csv`); prefer those for tier decisions. At a $150 finger, sensing is 12–30 % of the budget.
+Prices: TMAG5273 $3.386 at 1–9, $2.6378 at 30+ (LCSC C3716049, read in a browser by econ 2026-12-16; my earlier search-snippet figure of $1.33 was wrong and is not used). K&J D21B-N52 magnet $0.168 each. MLX90393 $2.39 at 1 (LCSC C2649492, econ bulletin 17:01). HX711 $0.50 and FSR 400 ~$8.50 are search-engine snippets: **unverified**. The Hall rows charge only 3 station minutes, but a Hall spring needs a ~9-point curve (E5), so its station time is under-counted. The econ investigator's full boundary (yield, 9 starts per 8, bring-up) gives +$18.36 for a Hall sensor and +$43.66 for a load cell on an N20 base (`revc/out/affordable/team/econ/sensing_increment.csv`); prefer those for tier decisions. At a $150 finger, sensing is 12–30 % of the budget.
 
 ## Minimum sensing specification (what to buy or build)
 
@@ -166,7 +178,7 @@ Derived from E1 (*sim*, one field at a time, gm28 mode 4) and E5 (*calc*). A sen
 | Zero | tare in free air, in the pose of use, before each approach; drift during a task <0.2 gf | 0.5 gf zero error kills Touch, Squeeze |
 | Gain | within ~1 % after calibration and over temperature | 3 % kills four families; Hold needs <2 % |
 | Curve | multi-point station calibration for any spring-and-field sensor (≈9 loads) | E5 calibration calc |
-| Hysteresis | ≤ ±0.2 gf | ±0.5 gf kills Squeeze |
+| Hysteresis | ≤ ±0.2 gf for a bar-quality reading; ≤ ~±0.1 gf for the two-Hall reading | ±0.5 gf kills Squeeze; decomposition |
 | Creep (0.35 s) | ≤ 0.1 % of the load change | 0.3 % halves One gram |
 | Noise density | ≤ ~1 × 10⁻⁴ N/√Hz (0.005 N per sample at 4 kHz) | σ_eq ranking |
 | Output rate / latency | ≥ 400 Hz / ≤ 5 ms (bench outer loop stays 4 kHz) | no loss in E1 |
@@ -177,8 +189,8 @@ Derived from E1 (*sim*, one field at a time, gm28 mode 4) and E5 (*calc*). A sen
 
 | Sensing | Parts $ (source) | Installed $ (allowance) | Evidence | Status |
 |---|---:|---:|---|---|
-| A. 2 × MLX90393 + 1 × 1 mm N52 magnet on a 15 N/mm steel flexure, hard stop at 5 N, differential read | 5.66 (MLX unverified) | ~18 (econ full boundary +18.36) | 90.0 % [86.7, 93.0] on 72 dev devices (sim); adversary 90.2 % on 16 transfer | **recommended lead**, conditional on spring hysteresis, creep and temperature compensation |
-| B. Phidgets 3132_0 bar + OPA2388 + ¼ ADS131M04 | 12.62 | ~27 (econ +43.66) | 92.3 % [89.5, 95.0] (sim) | proven-in-model fallback; does not fit a 10 mm fingertip (BRIDGE.md) |
+| A. 2 × MLX90393 + 1 × 1 mm N52 magnet on a 15 N/mm steel flexure, hard stop at 5 N, differential read | 6.18 | ~18.43 (econ full boundary +18.36) | 90.0 % [86.7, 93.0] on 72 dev, **82.6 % [78.3, 86.8] on 48 tune** at ±0.2 gf hysteresis; ±0.1 gf: 90.6 % dev, 84.8 % [81.1, 88.1] tune (sim); adversary 89.4 % on 48 transfer | research lead only: ~5 points below the bar on tune even at ±0.1 gf; conditional on spring hysteresis, creep and temperature compensation |
+| B. Phidgets 3132_0 bar + OPA2388 + ¼ ADS131M04 | 12.62 | ~27 (econ +43.66) | 92.3 % [89.5, 95.0] dev 72, 89.7 % [86.8, 93.1] tune 48 (sim) | **safer choice** (integrator's leader uses it); does not fit a 10 mm fingertip (BRIDGE.md); its own compliance is NOT modelled (bench bar is rigid) |
 | C. 4 × TMAG5273 (cheapest verified Hall price) | 11.82 | ~25 | 86.7 % (sim) | dominated by A |
 | D. Sensorless (current + encoder) | 0 | 0 | 0 % on families 1–5, 10 (sim) | only for Lift/Slip-type work (manip) |
 
@@ -220,7 +232,8 @@ Derived from E1 (*sim*, one field at a time, gm28 mode 4) and E5 (*calc*). A sen
 - Log the six datasheets above in `board/datasheet-log.md` (this investigator may not write there).
 - The bench's jobs hold temperature constant and apply no side load, so `temp0`, `temp1`, `shear`, `offcenter` are untested by every team member's bench run; temperature and shear conclusions are calculations.
 - Squeeze in this bench fails mostly through the 8 mm driven-travel cap when any series compliance is added: worth a protocol note so that compliant designs are judged on purpose.
-- MLX90393 price is a search-engine snippet; please verify like TMAG5273 (econ found the snippet 2.5× low for that part).
+- Rule departures (CLAUDE.md): datasheets were stored in this investigator's scratch directory rather than `docs/datasheets/`, and not logged in `board/datasheet-log.md`, because the team rules restrict writes to owned paths. `make check` was not run (heavy and outside scope); `python3 -B -m unittest revc.force.affordable.team.sensing.test_sensing` passes (15 tests).
+- Hall station time: a ~9-point curve per finger, not the 3-minute gain-only allowance used here.
 
 ## Reproduce
 
@@ -235,6 +248,9 @@ $R/q python3 -B -m $S.candidates 24 0
 $R/q python3 -B -m $S.candidates 48 24 bridge_amp hall_mlx_x2_stop hall_x2_no_hysteresis hall_tmag_x4
 $R/q python3 -B -m $S.candidates 72 0 hall_x2_stiff --noref
 $R/q python3 -B -m $S.compliance 16
+$R/q python3 -B -m $S.crossmotor hpcb 24
+$R/q python3 -B -m $S.candidates 48 0 bridge_amp hall_x2_stiff --pop tune
+$R/run python3 -B -m $S.decompose; $R/run python3 -B -m $S.fusion
 $R/run python3 -B -m $S.hall; $R/run python3 -B -m $S.budget
 $R/run python3 -B -m $S.analyze revc/out/affordable/team/sensing/candidates_development_0_24.csv
 python3 -B -m unittest revc.force.affordable.team.sensing.test_sensing

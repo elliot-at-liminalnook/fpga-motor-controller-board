@@ -38,3 +38,13 @@ if __name__ == "__main__":
     for o in (5, 10, 20, 40, 80):
         print(o, 20000 / o, {k: round(v, 3) for k, v in effective_damping(outer=o).items()},
               "rescaled:", {k: round(v, 3) for k, v in effective_damping(outer=o, alpha=alpha_for(.18, 5, o)).items()})
+
+
+def split_margin_deg(force_hz, omega=95., outer_hz=4000.):
+    """Force-shaping loop as an integrator with gain ~omega (comp ~ 1/k, so
+    d(force)/dt ~ omega * error): crossover omega rad/s. Holding the shaped
+    velocity request for T = 1/force_hz adds ~1.5 T of delay (hold + update).
+    Phase margin = 90 deg - omega * 1.5 T (degrees). Conservative: the near
+    contact rate is 60 rad/s, and comp is clamped."""
+    T = 1. / force_hz
+    return 90. - math.degrees(omega * 1.5 * T)

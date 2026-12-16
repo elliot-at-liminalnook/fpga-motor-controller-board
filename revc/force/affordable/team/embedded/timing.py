@@ -30,7 +30,7 @@ def variants(which):
             yield f"lean10k_skip_{int(sp * 100)}pct", dict(law=dict(precision=2, inner_div=2, outer=2, force_div=5,
                                                               skip_prob=sp), rig=dict(force_period=20))
     if which in ("all", "slow"):
-        for fd in (20, 40, 80):
+        for fd in (20, 40):   # force_div is limited to 1..64 in EServo
             yield f"split_force_{4000 // fd}Hz", dict(law=dict(precision=1, force_div=fd))
     if which in ("all", "split"):
         for fd in (2, 4, 8, 16):

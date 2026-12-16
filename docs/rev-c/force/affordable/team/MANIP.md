@@ -1,6 +1,6 @@
 # Integrated manipulation: families 6–9 (investigator 10, `manip`)
 
-**Status 17:25 EST, 2026-12-16. All numbers are simulation (sim) in a NEW reduced-order
+**Status 17:55 EST, 2026-12-16. All numbers are simulation (sim) in a NEW reduced-order
 model or calculation (calc). There is no physical measurement of any design here.**
 
 ## Conclusion
@@ -9,14 +9,15 @@ model or calculation (calc). There is no physical measurement of any design here
    two-finger + object + table + vertical-arm simulation implementing PROTOCOL.md families
    6 Lift, 7 Slip recovery, 8 Obstruction and 9 Put down, with the matched controls
    (unchanged surface, open path, delayed support). 96 development cases run in ~20 s per
-   finger design on one core. Seven hand-calculation tests pass.
+   finger design on one core. Eight hand-calculation tests pass.
 2. **Lift (6) and slip recovery (7) are squeeze-margin tests, not sensing tests, under
    the protocol limits.** A fixed 5 N squeeze per side with **no force sensor and no shear
    sensor** (GM2804 gimbal, current only) keeps 100% (F6) and 96% (F7) of the reference's
    successes (sim, 96 cases). The reference's shear sensing and load-adaptive grip gains
    nothing here: a fixed-squeeze reference does as well (F6 92 vs 91, F7 76 vs 72 of 96).
-   Reason (calc): the protocol allows 6 N per side, while m g/(2μ) ≤ 5 N for 93% of the
-   100–360 g, μ 0.28–0.96 objects. The protocol has no crush limit for the lifted object,
+   Reason (calc): the protocol allows 6 N per side, while the static need
+   m g/(μ_L + μ_R) ≤ 5 N for 97% of the 96 development objects (98.4% of a 100,000 draw
+   of the 100–360 g, μ 0.28–0.96 population). The protocol has no crush limit for the lifted object,
    so gentleness is not rewarded in 6–7.
 3. **Put-down with delayed support (9) kills dead reckoning.** Releasing at the nominal
    table height drops the object in **96 of 96** delayed-support controls (impact
@@ -24,19 +25,40 @@ model or calculation (calc). There is no physical measurement of any design here
    the minimum hardware. Cheapest found: **tilt the fingers ~22° (self-tightening,
    c = tan θ = 0.40) so the carried load couples into the one normal-force sensor**, and
    detect the 30 ms step when the table takes the load. No shear sensor needed.
-4. **Obstruction (8) is a detection-threshold test** set by sensor noise × face compliance
-   × the contact-onset convention. The reference passes only 62/96 (latency 11–16 ms vs a
-   15 ms limit). Its score moves 30 → 62 → 94 → 96 of 96 as the "physical contact" onset
-   convention moves 1 → 2 → 5 → 10 mN. A 2× stiffer face (0.8 mm at 1 N) lets a 5 mN-rms
-   sensor pass 96/96 with a 0.08 N peak; 20 mN-rms sensors fail at the reference face.
-   Sensorless (motor current) detection fails 0/96 (35–40 ms).
-5. **Best candidate in this model:** `cand_gimbal_rate` = GM2804, one 5 mN-rms normal
-   force sensor (ASSUMED, pending SENSING.md), 0.8 mm face, 22° tilt, fixed 5 N squeeze,
-   30 ms step placement detector: **retention 0.993, 95% interval [0.982, 1.000]** on
-   families 6–9 (F6 92/96, F7 76, F8 96, F9 92). Second: N20-class 150:1 gearmotor with a
-   2.75 kN/m flexure sensor after the gearbox, **0.969 [0.945, 0.988]**, only with a slow
-   force law. **This is not a 90% match claim:** development cases only, a new unverified
-   model, families 1–5 and 10 not included, sensor numbers assumed.
+4. **Obstruction (8) needs reference-class force sensing.** It is a detection-threshold
+   test set by sensor noise, output period and delay against a contact that is soft at
+   first touch. At the reference's contact compliance the reference passes 62/96
+   (latency 11–16 ms vs a 15 ms limit); a 5 mN-rms sensor keeps only 16 of those (0.26);
+   a 2 mN-rms 1 kHz sensor passes 96/96. A 2 mN sensor needs an output period ≤ 2 ms
+   (4 ms: 81/96, 8 ms: 53/96, 13 ms: 40/96). Sensorless current detection fails 0/96
+   (35–40 ms). The score also depends on the protocol's contact-onset convention: the
+   reference passes 30/62/94/96 of 96 for onset 1/2/5/10 mN.
+5. **Best candidate in this model at equal contact:** `cand_gimbal_soft2` = GM2804, one
+   normal force sensor at 2 mN rms, 1 kHz, 1–4 ms delay (ASSUMED, pending SENSING.md),
+   ~22° finger tilt, fixed 5 N squeeze, 30 ms step placement detector, **no shear
+   sensor**: **retention 0.993, 95% interval [0.982, 1.000]** on families 6–9 (F6 92/96,
+   F7 76, F8 96, F9 92). With a 5 mN sensor: 0.808 [0.779, 0.836]. If the finger's own
+   face may be made 2× stiffer (0.8 mm at 1 N) than the soft contact law, 5 mN suffices
+   (0.993), but in the frozen bench that soft law describes the *test material*, so this
+   relief is probably not available (see Correction below). **This is not a 90% match
+   claim:** development cases only, a new unverified model, families 1–5 and 10 not
+   included, sensor numbers assumed.
+
+**Correction (17:25).** The contact law 1.57 mm at 1 N, exponent 0.40 that I called the
+"reference face" is `world.def` `pad`/`power`; in the frozen bench those are drawn per
+device as the contacted material, while the finger face is `face_*`. In this model the
+power-law term therefore stands for face + surface at first touch. Results that give the
+candidate a stiffer term than the reference (`cand_gimbal`, `cand_gimbal_rate`,
+`cand_n20_rate`, `ref_stiff`) are conditional on that softness being the finger's face.
+The equal-contact rows (`*_soft*`) are the primary result.
+
+6. **The integrator's 17:24 leading candidate fails family 9 as specified.** N20 10:1 +
+   10:1 capstan (team/motors `n20_10x10`), Phidgets-class cell (taken as 1 mN rms at
+   1 kHz), fixed 5 N squeeze, no shear sensor and no placement observable: F6 92/96,
+   F7 76, F8 96, **F9 0/96** (every delayed-support control drops the object), mean 6–9
+   retention 0.743. With ~22° finger tilt and the 30 ms step detector (no new part):
+   **0.982 [0.966, 0.995]** (F9 88/96). On a fresh development draw of 128 cases
+   (`--seed 1`): 0.740 vs **0.974 [0.957, 0.988]**; on relaxing surfaces 0.985.
 
 Read the limits in [What this model does not cover](#what-this-model-does-not-cover).
 
@@ -52,7 +74,7 @@ the time available. What *was* reused, read-only:
 |---|---|
 | Drive constants (kt, R, L, J, ratio, radius, efficiency, loss current, current limits, encoder counts) | `revc/force/affordable/motors.py` `drives()` (DRIVES.md) |
 | Transmission friction law: breakaway = loss·k·(0.52 DC / 0.28 BLDC) + (1/η − 1)·|load|, sliding 0.79/0.90 of breakaway, viscous remainder | `prototype.configuration()` |
-| Reference face: 1.57 mm deflection at 1 N, exponent 0.40 | `revc/force/bench/world.def` `pad`, `power` |
+| Contact law at first touch (face + surface, see Correction): 1.57 mm at 1 N, exponent 0.40 | `revc/force/bench/world.def` `pad`, `power` |
 | Reference bridge noise 3.6 mN rms (0.37 µV / 5000 µV × 49 N) | `world.def` `noise_uV`, `signal_uV`, `range_N` |
 | Object population: friction 0.28–0.96 (±6% per finger), kinetic/static 0.74–1, stiffness 2,200–8,800 N/m (±12%), 1–4 ms delay, shear noise 2–6 mN, 45% friction fall in flight | `docs/rev-c/force/PICKUP.md` (mass widened to the protocol's 100–360 g) |
 
@@ -92,6 +114,10 @@ finger separation) stops the free object drifting sideways between two force loo
 | 8 Obstruction | travel at 20 mm/s; obstacle 1–3 mm ahead, stiffness 2,200–8,800 N/m behind the same face; detect ≤ 15 ms after physical onset (**N > 2 mN, a convention**); peak < 1 N; contact zero from onset + 150 ms on | open path: ≥ 4 mm within 250 ms and no retreat |
 | 9 Put down | carried (≥ 18 mm at descent start); no early drop (impact speed ≤ 35 mm/s and ≤ 2 mm slide before placement); placement = table carries ≥ 90% of m g for 20 ms; within 500 ms both contacts at zero for ≥ 50 ms; no relift > 0.5 mm | delayed support: table lowered 4–8 mm (hidden) after lift-off; pass both |
 
+All sweep CSVs (`exp_*.csv`) were re-run at 17:45–17:52 with the final code; their
+`*_ret` columns compare against `dev96_final/ref.pkl` and are only meaningful for
+unchanged protocol settings (not for `f7_drop` rows other than 0.55).
+
 Retention = fraction of the reference's successes the alternative also completes, mean
 over the four families; 95% interval by resampling whole cases (2,000 draws).
 
@@ -115,11 +141,48 @@ cap 5.6 N) with a shear-drop slip reflex (to 7.3 N) and shear-drop placement det
 | hpcb_gear_t (same, ki 5 + 0.3 N deadband) | 91 | 75 | 0 | 0 | 0.490 |
 | hpcb_sea_t (+ 2 kN/m series spring) | 92 | 76 | 0 | 0 | 0.493 |
 | cand_gm28_sl (current only, 0.8 mm face, 15° tilt, current placement) | 92 | 76 | 0 | 84 | 0.721 [0.704, 0.737] |
-| **cand_gimbal_rate** | 92 | 76 | 96 | 92 | **0.993 [0.982, 1.0]** |
-| cand_n20_rate (hpcb + 2.75 kN/m flexure sensor, slow law, tilt, 0.8 mm face) | 88 | 81 | 90 | 92 | 0.969 [0.945, 0.988] |
+| cand_gimbal_rate (5 mN, 0.8 mm contact: conditional) | 92 | 76 | 96 | 92 | 0.993 [0.982, 1.0] |
+| cand_gimbal_soft (5 mN, equal contact) | 92 | 76 | 16 | 92 | 0.808 [0.779, 0.836] |
+| **cand_gimbal_soft2 (2 mN, equal contact)** | 92 | 76 | 96 | 92 | **0.993 [0.982, 1.0]** |
+| cand_n20_soft (5 mN after gearbox, equal contact) | 86 | 81 | 16 | 92 | 0.794 [0.765, 0.823] |
+| lead_plain (integrator 17:24 leader: n20_10x10, 1 mN cell, no placement observable) | 92 | 76 | 96 | **0** | 0.743 [0.732, 0.750] |
+| **lead_tilt** (same + 22° tilt + 30 ms step placement) | 92 | 76 | 96 | 88 | **0.982 [0.966, 0.995]** |
+| cand_n20_rate (hpcb + 2.75 kN/m flexure sensor, slow law, tilt, 0.8 mm contact: conditional) | 88 | 81 | 90 | 92 | 0.969 [0.945, 0.988] |
 
 The reference has ≥ 62 successes in every family (protocol minimum 24). Unconditioned
 successes are in the table; per-case values in `revc/out/affordable/team/manip/dev96_final/cases.csv`.
+
+Side effects and counts (sim): the reference squeezes 5.0 N median, peak ≤ 5.8 N in
+F6. In F7, 5 of 96 cases are inherently infeasible by calc (m g > 7.5 N × 0.55 × Σμ);
+every design fails them. In F9 the pads press the object into the table by 2.6 N median
+(p95 4.2 N) beyond its weight for the reference and the step-detector candidates, while
+placement is being detected; level-detector designs press harder (3.9–4.7 N median) and
+dead-reckoned release hits the table at 60–120 N peaks (dropped objects).
+
+**Stress population (relaxing surfaces, Prony g ~ U(0, 0.3), τ ~ U(0.1, 1.5) s,
+`stress_relax03`):** ref, ref_fixed and `cand_gimbal_soft2` are unchanged (0.993);
+`cand_gm28_sl` (current-level placement) falls 0.721 → 0.652 (F9 84 → 59);
+`cand_n20_soft` 0.794 → 0.808 (noise).
+
+**Fresh development draw (`fresh128_s1`, 128 new cases, seed 1, after selection):**
+ref 122/95/80/123 successes in F6–F9; `cand_gimbal_soft2` 0.986 [0.973, 0.997];
+`lead_tilt` 0.974 [0.957, 0.988]; `lead_plain` 0.740; `cand_gm28_sl` 0.722;
+`gm28_sl` 0.490. The ranking and every family-level conclusion reproduce.
+
+**Continuous object-level metrics** (`dev96_final/continuous.csv`, sim): objects lost
+(> 2 mm slide) after the 45% friction fall: ref 17, ref_fixed 14, candidates 15–16 of 96
+(a detector cannot beat a physically inadequate 7.5 N cap). Obstruction latency median /
+p95: ref 15/17 ms; 2 mN candidate 12/14 ms; leader (1 mN) 9/11 ms; 5 mN at equal contact
+17/19 ms; sensorless 23–39 ms. Obstruction peak force p95 stays ≤ 0.27 N for every design
+(limit 1 N): **the collision peak is never the binding limit; detection time is.**
+Delayed-support impact: 20 mm/s (the descent speed) with any placement observable,
+250–300 mm/s without one.
+
+**Arm vibration during put-down** (hidden, 12 Hz, `exp_vib_*.csv`): 0.05 and 0.1 mm
+amplitude change nothing for ref, `lead_tilt` or `cand_gimbal_soft2` (91/89–91/92 of 96).
+At 0.2 mm all three collapse (12, 6, 6) partly because the vibration velocity adds to the
+descent speed and trips my 35 mm/s "early drop" convention: no design-specific weakness
+found, but the convention is fragile.
 
 ### Do subsystem improvements reach the object? (sim)
 
@@ -127,10 +190,12 @@ successes are in the table; per-case values in `revc/out/affordable/team/manip/d
 |---|---|
 | Shear sensing + adaptive grip (ref vs ref_fixed) | F6 −1, F7 −4 (worse: lower squeeze needs the reflex to win); F9 ±1. No gain under this protocol. With a milder 30% friction fall the adaptive ref wins (89 vs 84); with 60% fixed wins (59 vs 56) (`exp_f7_drop.csv`). |
 | Force noise 20 → 5 mN (0.8 mm face) | F8 5 → 96. No effect on F6, F7. |
+| Force noise 5 → 2 mN at equal (soft) contact | F8 16 → 96. |
+| Sensor output period 1 → 2 → 4 → 8 → 13 ms (2 mN) | F8 96 → 95 → 81 → 53 → 40 (`exp_f8_rate.csv`). |
 | Face 1.57 → 0.8 mm at 1 N | F8: ref 62 → 96; 5 mN sensor 23 → 96. Peak rises 0.04 → 0.08 N (limit 1 N). |
 | Slow gear force law | F6 0 → 91 for the 150:1 gear with sensor after the gearbox. |
 | Series spring 20 → 2 kN/m on the gear | F6 0 → 19 at the default law; no effect once the law is slow (92 vs 91). Obstruction peak unchanged (0.15 N) because detection, not inertia, dominates. |
-| Finger tilt 0 → 0.15 → 0.27 → 0.40 → 0.58 (20 mN sensor, level detector) | F9 0 → 24 → 84 → 95 → 96 (`exp_f9_tilt_*.csv`). Sensorless current: best 78 at 0.27, falls to 26 at 0.58 (false placement). |
+| Finger tilt 0 → 0.15 → 0.27 → 0.40 → 0.58 (20 mN sensor, level detector) | F9 0 → 25 → 79 → 92 → 92 (`exp_f9_tilt_*.csv`). Sensorless current level detector: 0 → 40 → 86 → 92 → 93 — but it falls on relaxing surfaces (stress run 84 → 59 at c 0.27). |
 | Force-constant calibration error 2 → 10% (sensorless F6/F7) | No loss (92/74 → 92/76); peak 4.9 → 5.45 N median. |
 | Sensor gain error 1 → 5 → 10 → 20% (cand_gimbal) | F6 92 → 92 → 86 → 58 (squeeze over 6 N). Gain must be within ~5%. |
 
@@ -141,10 +206,9 @@ successes are in the table; per-case values in `revc/out/affordable/team/manip/d
 - **"Release can be dead-reckoned from the known table height."** Falsified by the
   delayed-support control: 0/96, every object dropped (calc and sim agree within 25%).
 - **"A level-change placement detector on a tilt-coupled force reading is enough."**
-  Falsified on relaxing surfaces: one Prony term g = 0.1 (τ 0.1–1.5 s) → 41/96,
-  g = 0.3 → 17/96, objects released mid-air at 0.36–0.65 m/s. The reference shear
-  detector is unaffected (96/96). Fixed by a 30 ms step detector: 92/96 at g 0, 0.1, 0.3
-  (`exp_relax_*.csv`).
+  Falsified on relaxing surfaces: one Prony term g = 0.1 (τ 0.1–1.5 s) → 37/96,
+  g = 0.3 → 13/96 (objects released mid-air). The reference shear detector is unaffected
+  (91/96). Fixed by a 30 ms step detector: 92/96 at g 0, 0.1, 0.3 (`exp_relax_*.csv`).
 - **"An integral force loop works on a non-backdrivable gear."** Default ki 30/s overshoots
   to 6.9 N median (stick-slip lurch, matching control's 16:45 FIT0483 finding) → F6 0/96.
   Halving gains or slowing the ramp alone did not fix it (0–21/96); ki 5/s + 0.3 N deadband
@@ -157,10 +221,17 @@ successes are in the table; per-case values in `revc/out/affordable/team/manip/d
 - **Sensorless obstruction detection** (effort rise or speed drop): gm28 35–40 ms, 0/96;
   150:1 gear spurious before contact and fails the open path.
 - **Reference with 1 mN onset convention**: 30/96 in F8.
+- **"A sensorless (current-only) GM2804 can pass obstruction with a lower effort
+  threshold."** At the reference contact compliance: 0–12/96 for thresholds 120–20 mN.
+  Only at the conditional stiffer contact and a 30 mN threshold does it reach 85/96, with
+  spurious retreats on 10/96 open paths, and this model has **no cogging** (the frozen
+  bench gives GM2804 ~0.19 N of cogging at the contact, `prototype.configuration`
+  `harmonic=.00072/mpr`), which would swamp a 30 mN threshold. Not credible
+  (`exp_sensorless8.csv`).
 
 ## Hand calculations and tests
 
-`python3 -B -m unittest revc.force.affordable.team.manip.test_manip` (7 tests, ~30 s):
+`python3 -B -m unittest revc.force.affordable.team.manip.test_manip` (8 tests, ~35 s):
 
 | Test | Hand formula | Tolerance and remaining gap |
 |---|---|---|
@@ -170,6 +241,7 @@ successes are in the table; per-case values in `revc/out/affordable/team/manip/d
 | open-path speed | 0.25 s × 20 mm/s minus 30 Hz loop lag | 4.7–5.1 mm |
 | dead-reckoned drop | v ≤ √(2 g (d − sag)) | 0.75 ≤ v_sim/v_hand ≤ 1.0; the 100 ms squeeze ramp lets kinetic friction brake the start |
 | obstruction latency | (δ(thr) − δ(2 mN))/v + delay + 1.5 samples | median within 2 ms |
+| tilt coupling | N − S = c m g/2 in a steady carry | 3 mN |
 | slip budget | holds iff m g ≤ 5 N · 0.55 · (μ_L + μ_R) | ≥ 90% agreement on lifted cases; disagreements within 8% of the boundary (calibration, friction, μ_k < μ_s) |
 
 ## What this model does not cover
@@ -197,14 +269,17 @@ successes are in the table; per-case values in `revc/out/affordable/team/manip/d
 
 | Candidate | Hardware change vs ref | 6–9 retention (sim, dev) | Price |
 |---|---|---|---|
-| cand_gimbal_rate | GM2804 direct cable, one normal force sensor ≤ 5 mN rms, 0.8 mm face, 22° finger tilt, no shear sensor | 0.993 [0.982, 1.0] | econ 16:46 "gimbal_lean" with a Phidgets-class cell: $154.81–$164.78 full boundary (calc, allowances) |
+| cand_gimbal_soft2 | GM2804 direct cable, one normal force sensor 2 mN rms at 1 kHz, 22° finger tilt, no shear sensor | 0.993 [0.982, 1.0]; 0.808 with a 5 mN sensor | econ 16:46 "gimbal_lean" with a Phidgets-class cell on a shared 24-bit ADC: $154.81–$164.78 full boundary (calc, allowances). Whether that cell reaches 2 mN rms at 1 kHz is unverified |
 | cand_n20_rate | 150:1 N20 gear, flexure sensor after gearbox, slow law, tilt, 0.8 mm face | 0.969 [0.945, 0.988] | econ 16:44: ~$127–$142 (calc). Mech/control: efficiency hurts families 1–5 |
+| lead_tilt | integrator leader (N20 10:1 + 10:1 capstan, MT6701, Phidgets-class cell, tare) + 22° tilt + step detector | 0.982 [0.966, 0.995]; fresh 0.974 | econ ~$161 load-cell variant (bulletin 17:10, calc); tilt adds no part |
 | cand_gm28_sl | GM2804, no force sensor, tilt, current placement | 0.721 (fails F8) | cheapest; fails the obstruction family |
 
 **Minimum hardware for 6–9 in this model:** a backdrivable or slowly-controlled drive
-that can hold 5 ± 0.5 N; one normal force reading per finger with ≤ ~5 mN rms at ~1 kHz
-(for F8, at a 0.8 mm face) or a stiffer face; and a placement observable (tilt coupling
-into that sensor, or a shear sensor). A shear sensor is not required.
+that can hold 5 ± 0.5 N (gain known to ~5%); one normal force reading per finger with
+≤ ~2 mN rms, ≤ 2 ms output period and ≤ 4 ms delay (needed only for F8; F6, F7 and F9
+work with 20 mN); and a placement observable (tilt coupling into that sensor with a
+step detector, or a shear sensor). A shear sensor is not required. Without the force
+sensor (current only) the best design reaches 0.72 (F8 fails).
 
 ## Reproduction
 
@@ -222,6 +297,13 @@ python3 -B -m revc.force.affordable.team.manip.experiments f7_grip
 python3 -B -m revc.force.affordable.team.manip.experiments f7_drop
 python3 -B -m revc.force.affordable.team.manip.experiments robust 0 7
 python3 -B -m revc.force.affordable.team.manip.experiments relax 0 9
+python3 -B -m revc.force.affordable.team.manip.experiments f8_rate
+python3 -B -m revc.force.affordable.team.manip.experiments vib 0 6     # and 6 12
+python3 -B -m revc.force.affordable.team.manip.experiments sensorless8
+python3 -B -m revc.force.affordable.team.manip.score --n 128 --seed 1 --variants ref lead_tilt --tag fresh128_s1
+python3 -B -m revc.force.affordable.team.manip.summarize dev96_final
+python3 -B -m revc.force.affordable.team.manip.score --n 96 --variants ref cand_gimbal_soft2 cand_gm28_sl --tag stress_relax03 --relax .3
+python3 -B -m revc.force.affordable.team.manip.score --n 96 --tag stress_relax03 --merge --relax .3
 python3 -B -m unittest revc.force.affordable.team.manip.test_manip
 ```
 

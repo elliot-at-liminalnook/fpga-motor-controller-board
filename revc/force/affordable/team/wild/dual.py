@@ -15,18 +15,24 @@ from .trim import micro, wild, score
 DEST = OUT / "wild" / "dual"
 
 
-def make(motor, memory, dual_N):
+def make(motor, memory, dual_N, beam_k=0.):
+    """beam_k > 0 adds the sensing investigator's LINEAR sensing-spring
+    compliance (team/sensing/compliance.beam) at every force: a pessimistic
+    stand-in for a soft low stage, which in reality goes stiff at its stop."""
     dither = motor == "micro"
     rig = dict(memory=memory)
     if dual_N:
         rig |= dict(dual_N=dual_N, dual_memory=memory / 5.0 * dual_N)
-    return lambda c: micro(c, motor, dither, rig=rig)
+    if not beam_k:
+        return lambda c: micro(c, motor, dither, rig=rig)
+    from ..sensing.compliance import beam
+    return lambda c: micro(c, motor, dither, rig=rig).modify(world=beam(c, beam_k))
 
 
-def main(motor, memory, dual_N, pop="development", n=24):
+def main(motor, memory, dual_N, pop="development", n=24, beam_k=0.):
     cases = devices(pop, n)
-    sc, rows = score(make(motor, memory, dual_N), wild, cases)
-    tag = f"{motor}_mem{memory:g}_dual{dual_N:g}_{pop}{n}"
+    sc, rows = score(make(motor, memory, dual_N, beam_k), wild, cases)
+    tag = f"{motor}_mem{memory:g}_dual{dual_N:g}{f'_beam{beam_k:g}' if beam_k else ''}_{pop}{n}"
     DEST.mkdir(parents=True, exist_ok=True)
     save_csv(DEST / f"{tag}.csv", rows)
     (DEST / f"{tag}.json").write_text(json.dumps(sc))
@@ -37,4 +43,5 @@ def main(motor, memory, dual_N, pop="development", n=24):
 
 if __name__ == "__main__":
     a = sys.argv[1:]
-    main(a[0], float(a[1]), float(a[2]), a[3] if len(a) > 3 else "development", int(a[4]) if len(a) > 4 else 24)
+    main(a[0], float(a[1]), float(a[2]), a[3] if len(a) > 3 else "development", int(a[4]) if len(a) > 4 else 24,
+         float(a[5]) if len(a) > 5 else 0.)

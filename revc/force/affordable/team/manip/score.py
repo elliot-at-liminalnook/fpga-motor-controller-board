@@ -13,8 +13,17 @@ from .fingers import VARIANTS
 OUT = Path(__file__).resolve().parents[5] / "revc/out/affordable/team/manip"
 
 
-def run(names, n, pop="development", fams=(6, 7, 8, 9), seed=0):
-    o = objects(n, seed=seed, pop=pop)
+def stressed(o, relax):
+    """Stress population: relaxing surfaces, Prony g ~ U(0, relax), tau ~ U(0.1, 1.5) s."""
+    if not relax: return o
+    o = dict(o); rg = np.random.default_rng([77, len(o["m"])])
+    o["relax_g"] = rg.uniform(0., relax, (len(o["m"]), 1)) * np.ones((1, 2))
+    o["relax_tau"] = rg.uniform(.1, 1.5, (len(o["m"]), 1)) * np.ones((1, 2))
+    return o
+
+
+def run(names, n, pop="development", fams=(6, 7, 8, 9), seed=0, relax=0.):
+    o = stressed(objects(n, seed=seed, pop=pop), relax)
     res = {}
     for v in names:
         res[v] = {}
@@ -61,12 +70,14 @@ def main():
     p.add_argument("--fams", nargs="+", type=int, default=[6, 7, 8, 9])
     p.add_argument("--tag", default="dev")
     p.add_argument("--merge", action="store_true", help="only merge saved variants")
+    p.add_argument("--relax", type=float, default=0., help="stress: max Prony fraction")
+    p.add_argument("--seed", type=int, default=0, help="fresh development draw")
     a = p.parse_args()
     assert a.pop in ("train", "tune", "development"), "optimizer populations only"
     d = OUT / a.tag; d.mkdir(parents=True, exist_ok=True)
-    o = objects(a.n, pop=a.pop)
+    o = objects(a.n, seed=a.seed, pop=a.pop)
     if not a.merge:
-        _, res = run(a.variants, a.n, a.pop, tuple(a.fams))
+        _, res = run(a.variants, a.n, a.pop, tuple(a.fams), seed=a.seed, relax=a.relax)
         for v in res:
             old = d / f"{v}.pkl"
             prev = pickle.loads(old.read_bytes()) if old.exists() else {}

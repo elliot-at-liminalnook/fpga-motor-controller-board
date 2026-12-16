@@ -4,6 +4,7 @@ Run: python3 -B -m unittest revc.force.affordable.team.learn.test_learn
 (light job, ~20 s). Tests T1-T2 run the frozen bench; T3-T4 are pure code;
 T5 checks stored development results against hand-calculated bounds.
 """
+import csv
 import json
 import unittest
 import numpy as np
@@ -215,3 +216,123 @@ class ShortCalibration(unittest.TestCase):
         g = {(r["prefix_s"], r["model"]): float(r["rms_contact"]) for r in rows}
         self.assertGreater(g["0.4", "bank"], .1)
         self.assertLess(g["0.4", "bank_eb"], .06)
+
+
+class CopyImplementsBank(unittest.TestCase):
+    """T9. The C++ copy (team/learn/sim, law bank/nn) computes the same estimate
+    as the Python bank and residual network. Independent check: apply the Python
+    bank (play operators and first-order lags at the 4 kHz force-sample rate) and
+    the Python network to the logged readings, then compare with the
+    controller's filtered estimate averaged over the last 50 ms of the 1 N hold
+    (the controller's 170 Hz mean filter has unit DC gain). Tolerance 1 mN.
+    Also: bank=0 reproduces the frozen bench trace bit for bit."""
+
+    def test_bank(self):
+        import json
+        from . import bench as B, closed as C
+        from ... import learn as L
+        cals = E.cal_of(E.load("development", "none", motor="gm28s"))
+        cs = c.devices("development", 1)[0]
+        frozen = lab.engine(gen.profile(cs, "gm28s"), 4)
+        copy = B.engine(B.wrap(gen.profile(cs, "gm28s")), 4)
+        self.assertTrue(np.array_equal(np.asarray(frozen.actual), np.asarray(copy.actual)))
+        for use_nn in (False, True):
+            law = C.bank_law(cs.index, cals) | (C.nn_law() if use_nn else {})
+            y = B.engine(B.wrap(gen.profile(cs, "gm28s")).modify(law=law), 4)
+            s = np.asarray(y.sensed)[4::5]            # one fresh reading per 5 ticks
+            k = 1. - np.exp(-1. / (4000 * np.array(E2.TAUS)))
+            pl = np.full(3, s[0]); lg = np.full(3, s[0]); out = np.empty_like(s)
+            w = [law[f"bk{i}"] for i in range(9)]
+            net = L.Head.load(json.loads((E.RES / "smallres_net.json").read_text())) if use_nn else None
+            for i, v in enumerate(s):
+                pl = np.clip(pl, v - np.array(E2.PLAYS), v + np.array(E2.PLAYS))
+                lg += k * (v - lg)
+                f = w[0] * v + w[1] * v * v + w[2] + np.dot(w[3:6], pl - v) + np.dot(w[6:9], lg - v)
+                if net is not None:
+                    x = np.r_[v, v * v, pl - v, lg - v, f]
+                    f += float(np.clip(net(x[None, :])[0, 0], -1., 1.))
+                out[i] = f
+            self.assertAlmostEqual(np.mean(np.asarray(y.estimated)[-1000:]), np.mean(out[-200:]),
+                                   delta=.001, msg=f"nn={use_nn}")
+
+
+class RelaxationLag(unittest.TestCase):
+    """T10. Hand calculation behind relax.py: mode-4 lag on a relaxing object is
+    v / (omega * comp) (motion.inc: correction = omega*comp*error; omega 95 /s,
+    comp(4.5 N) = 1/sqrt(k^2+2*curve*F)+... taken as 6.78e-4 m/N). Check it against
+    the simulated force error (request - true force) in the three One-gram
+    windows for the 9 relaxing-material development devices. Tolerance: median
+    |difference| <= 0.10 gf and worst <= 0.40 gf (filtering lag of the 20 ms mean
+    and the omega blend near 4.5 N are not modelled). Then the stored relax.csv
+    result: a first-order fit on 0.64-0.79 s predicts the W1->W2 lag change with
+    median error < 0.15 gf on delayed objects, against an actual change > 0.3 gf."""
+
+    def test_lag(self):
+        from . import relax as R
+        d = []
+        for t in E.load("development", "none"):
+            if t["job"] != 30 or t["mat"] not in ("delayed", "wu_a", "wu_b"):
+                continue
+            v = np.gradient(E.smooth(t["enc"], 39)) * E.HZ
+            for t1 in (.84, 1.04, 1.24):
+                w = R.win(t1)
+                lag = np.mean(v[w]) / (R.OMEGA * R.COMP) / R.GF
+                err = np.mean(t["request"][w] - t["force"][w]) / R.GF
+                d.append(abs(lag - err))
+        self.assertEqual(len(d), 27)
+        self.assertLessEqual(np.median(d), .10)
+        self.assertLessEqual(max(d), .40)
+        rows = list(csv.DictReader(open(E.RES / "relax.csv")))
+        dl = [r for r in rows if r["material"] == "delayed"]
+        self.assertGreater(np.median([abs(float(r["change_W1W2_gf"])) for r in dl]), .3)
+        self.assertLess(np.median([abs(float(r["prony_change_err_gf"])) for r in dl]), .15)
+
+
+class RelaxPredictorInLoop(unittest.TestCase):
+    """T11. The C++ relaxation predictor (team/learn/sim/motion.inc, law.relax).
+    (a) relax=0 reproduces the frozen bench bit for bit on One-gram (job 3).
+    (b) Hand calculation: with the predictor on, the remaining mode-4 lag in the
+    'still' window should be the offline first-order prediction error, which
+    relax.py gives as |W1..W3 error| <= 0.26 gf on relaxing objects (calc from
+    simulated commanded velocity), against 0.65-1.5 gf lag without it. So on the
+    delayed device 2 the 'still' step error must fall below 0.26 gf from > 0.3 gf.
+    (c) On a hard (non-relaxing) device the predictor changes every One-gram
+    window error by < 0.05 gf (the fitted A is near zero)."""
+
+    def test_relax(self):
+        from . import bench as B
+        from ... import jobs as j
+        cs = {d.index: d for d in c.devices("development", 6)}
+        q0 = gen.profile(cs[2], "gm28")
+        self.assertTrue(np.array_equal(np.asarray(lab.engine(q0, 3, 0).actual),
+                                       np.asarray(B.engine(B.wrap(q0), 3, 0).actual)))
+        res = {}
+        for dev in (2, 5):
+            for on in (0., 1.):
+                q = B.wrap(gen.profile(cs[dev], "gm28")).modify(law=dict(relax=on))
+                res[dev, on] = j.adjustments({s: B.engine(q, 3, s) for s in (0, 1, -1)})
+        self.assertGreater(abs(res[2, 0.]["still_gf"]), .3)
+        self.assertLess(abs(res[2, 1.]["still_gf"]), .26)
+        for k in ("still_gf", "up_gf", "down_gf"):
+            self.assertLess(abs(res[5, 1.][k] - res[5, 0.][k]), .05, k)
+
+
+class RelaxStoredResults(unittest.TestCase):
+    """T12. Stored claims in LEARN.md (relax64.json). The bare-leader and creep rows
+    must reproduce the control investigator's independent development 0-63 figures
+    (BULLETIN 17:31: 0.942 and 0.982, One gram 20/29 and 27/29) within 0.002; the
+    predictor's tune-48 and wear claims must hold as stated."""
+
+    def test_stored(self):
+        r = json.loads((E.RES / "relax64.json").read_text())
+        self.assertAlmostEqual(r["development:cand"]["mean"], .942, delta=.002)
+        self.assertAlmostEqual(r["development:candcreep"]["mean"], .982, delta=.002)
+        self.assertEqual(r["development:cand"]["one_gram_kept"], "20/29")
+        self.assertEqual(r["development:candcreep"]["one_gram_kept"], "27/29")
+        self.assertEqual(r["tune:candrelax"]["one_gram_kept"], "24/26")
+        self.assertTrue(r["tune:candrelax"]["vs_bare"].startswith("+9 -0"))
+        self.assertEqual(r["development/wear1.2:candrelax"]["one_gram_kept"], "28/29")
+        self.assertEqual(r["development/wear1.2:candcreep"]["one_gram_kept"], "8/29")
+        self.assertEqual(r["tune/wear1.2:candrelax"]["one_gram_kept"], "24/26")
+        self.assertEqual(r["tune/wear1.35:candrelax"]["one_gram_kept"], "17/26")   # the failure
+        self.assertEqual(r["tune/hinge0.004:candrelax"]["one_gram_kept"], "23/26")

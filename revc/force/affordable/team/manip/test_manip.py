@@ -92,6 +92,18 @@ class HandChecks(unittest.TestCase):
         hand = (dl(thr) - dl(F.ONSET)) / .020 * 1e3 + o["delay"][:, 0] + 1.5
         self.assertLess(abs(np.median(r["latency_ms"]) - np.median(hand)), 2., (np.median(r["latency_ms"]), np.median(hand)))
 
+    def test_tilt_coupling_static(self):
+        """Hand: with tilt coupling c the fingertip balance is S + c T = N, and in a
+        steady carry each pad carries T = m g / 2. So the contact force exceeds the
+        series-spring (after-gear) force by c m g / 2 (self-tightening).
+        Tolerance 3 mN (tip mass, residual motion)."""
+        m, c = .3, .4
+        o = one_object(m, .8, 5000.)
+        f = replace(VARIANTS["hpcb_gear_t"], tilt=c)
+        sim, r = F.carry(f, o)
+        self.assertTrue(np.allclose(sim.T, m * G / 2, atol=.003), sim.T)
+        self.assertTrue(np.allclose(sim.N - sim.S, c * m * G / 2, atol=.003), (sim.N - sim.S, c * m * G / 2))
+
     def test_slip_family_matches_friction_budget(self):
         """Hand: a fixed 5 N squeeze survives a 45% friction fall iff
         m g <= 5 N * 0.55 * (mu_L + mu_R). Population agreement >= 90% on 96 cases;

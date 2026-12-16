@@ -168,7 +168,7 @@ def obstruction(f: Finger, o, open_path=False, t_end=.40, v=.020):
     thr_f = .005 + 5 * f.force_rms      # after tare during the first 20 ms
     F0 = np.zeros((sim.B, 2)); n0 = 0
     P = sim.P
-    thr_e = .5 * P["dry"] + .08
+    thr_e = f.effort_thr or .5 * P["dry"] + .08
     n = int(round(t_end / DT))
     for k in range(n):
         t = k * DT
@@ -220,6 +220,7 @@ def score8(f, o):
 
 
 T_DOWN = T0 + T_LIFT + .3
+VIB = (0., 0.)       # (amplitude m, frequency Hz) of hidden arm vibration in family 9
 
 
 def _release(f, delayed):
@@ -253,6 +254,10 @@ def _release(f, delayed):
         vd = .020 * min(1., (t - T_DOWN) / .1)
         st["za"] = np.where(desc, np.maximum(st["za"] - vd * CT, -.012), st["za"])
         sim.za[:] = st["za"]; sim.vza[:] = np.where(desc & (st["za"] > -.012), -vd, 0.)
+        if VIB[0]:
+            # hidden arm vibration during the put-down (plant disturbance, not commanded)
+            w = 2 * np.pi * VIB[1]
+            sim.za += VIB[0] * np.sin(w * (t - T_DOWN)); sim.vza += VIB[0] * w * np.cos(w * (t - T_DOWN))
         armed = t >= T_DOWN + .15
         if f.release == "shear" and Th is not None:
             placed = Th.sum(1) < .3 * st["W"]
@@ -333,7 +338,10 @@ def release(f, o, delayed=False):
     # precondition "from a carried load": >= 18 mm when the descent starts
     carried = z[i0] >= .018
     succ = rel_ok & ~relift & ~early & carried
-    return dict(success=succ, carried=carried, released=rel_ok, relift=relift, early_drop=early,
+    # side effect: extra force pressing the object into the table (pads dragging it down
+    # before placement is detected), max over the trial after first touch
+    press = np.where(touch.any(0), (Nt * touch).max(0) - m * G, 0.)
+    return dict(success=succ, carried=carried, press_N=press, released=rel_ok, relift=relift, early_drop=early,
                 impact_mm_s=-np.minimum(v_imp, v_imp_prev) / MM, t_place=t_pl)
 
 
@@ -342,7 +350,8 @@ def score9(f, o):
     return dict(success=a["success"] & b["success"], nominal_pass=a["success"],
                 delayed_pass=b["success"], early_nominal=a["early_drop"],
                 early_delayed=b["early_drop"], released=a["released"] & b["released"],
-                relift=a["relift"] | b["relift"], impact_delayed=b["impact_mm_s"])
+                relift=a["relift"] | b["relift"], impact_delayed=b["impact_mm_s"],
+                press_N=np.maximum(a["press_N"], b["press_N"]))
 
 
 SCORERS = {6: score6, 7: score7, 8: score8, 9: score9}

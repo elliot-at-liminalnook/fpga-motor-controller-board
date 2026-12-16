@@ -25,7 +25,7 @@ def main(n=8):
             na, dry = q.law["newton_A"], q.law["coulomb"]
             for mult in (1., 1.5, 2.):
                 qq = q.modify(world=dict(dry=q.world["dry"] * mult))
-                rec = S.breakaway(qq, peak_A=min(q.law["max_I"] * .95, 3 * dry * mult / na),
+                rec = S.breakaway(qq, peak_A=min(q.law["max_I"] * .95, 6 * dry / na),
                                   rng=np.random.default_rng(a.index))
                 r = I.breakaway(rec, na, step=q.rig["resolution"] * q.law["mpr"])
                 rows.append(dict(motor=name, device=a.index, wear=mult, true_N=dry * mult,

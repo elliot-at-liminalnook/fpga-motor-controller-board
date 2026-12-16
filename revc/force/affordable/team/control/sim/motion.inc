@@ -2,7 +2,7 @@
 // not torque throughout an unknown gap. A nominal compression map
 // estimates how much spring motion the next change in force requires.
 double point=0.,last_request=0.,move=0.,feed=0.;
-double creep=0.,creep_ref=0.;  // control investigator: second integrator for relaxing objects (mode>=6 / creep_ki)
+double creep=0.,creep_ref=0.,creep_e=0.,creep_v=0.;  // control investigator: second integrator for relaxing objects (mode>=6 / creep_ki)
 
 double length(double f,double object) const {
     f=max(f,0.);
@@ -57,8 +57,26 @@ void shaped(const Intent& u,double elapsed) {
         // single integrator follows with a constant lag. Integrate the
         // velocity correction itself, only on a high steady request.
         if(set<c.creep_min || u.opening || abs(set-creep_ref)>c.creep_jump) {
-            creep=0.;creep_ref=set;
-        } else creep=clamp(creep+c.creep_ki*comp*error_f*elapsed,-c.creep_max,c.creep_max);
+            creep=0.;creep_ref=set;creep_e=0.;creep_v=0.;
+        } else {
+            // Optional anti-windup: integrate only small errors (a relaxation
+            // lag is sub-gram; a dead band or impact is not) and leak.
+            // creep_fc>0: integrate a slowly filtered error, so a persistent
+            // one-sign lag (relaxation) drives it but dead-band hunting averages out.
+            double e=error_f;
+            if(c.creep_fc) {creep_e+=-std::expm1(-tau*c.creep_fc*elapsed)*(error_f-creep_e);e=creep_e;}
+            // creep_vfc>0: relaxation gate. A relaxing object needs steady
+            // one-way motion; dead-band hunting averages to ~0. Integrate only
+            // while the slow mean of the commanded motion exceeds creep_vmin.
+            bool gate=true;
+            if(c.creep_vfc) {
+                creep_v+=-std::expm1(-tau*c.creep_vfc*elapsed)*(move-creep_v);
+                gate=abs(creep_v)>c.creep_vmin;
+            }
+            if(gate && (!c.creep_band || abs(error_f)<c.creep_band))
+                creep=clamp(creep+c.creep_ki*comp*e*elapsed,-c.creep_max,c.creep_max);
+            if(c.creep_leak) creep*=std::exp(-c.creep_leak*elapsed);
+        }
         correction+=creep;
     }
     double v_limit=mix*c.max_speed+(1.-mix)*c.near_speed;

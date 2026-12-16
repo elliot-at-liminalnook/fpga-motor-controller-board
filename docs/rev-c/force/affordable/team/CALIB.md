@@ -1,6 +1,6 @@
 # Individual calibration and system identification (investigator 4, `calib`)
 
-**Status: updated 17:30 EST, 2026-12-16.** All capability
+**Status: final, 17:45 EST, 2026-12-16.** All capability
 numbers are simulations on the frozen single-finger C++ bench (families 1 Touch,
 2 Fragile, 3 One gram, 4 Hold, 5 Squeeze, 10 Track). Families 6–9 are not in this
 bench and remain unresolved here. There are no physical measurements of these designs.
@@ -12,8 +12,9 @@ station constant: the force-sensor gain, to better than about 1%. The zero comes
 from the finger's own sensor at run time (tare in free air before each approach,
 because it drifts about 1.5 mN per degree C). Motor and transmission constants do
 not change task success on the direct-drive gimbal motor; on a geared drive the
-Coulomb friction does matter, and the finger can re-identify it with its own
-sensors, without the station.** On 96 development devices that carry
+Coulomb friction does matter (6–8 points), and the finger can re-identify it with
+its own sensors at power-up, without the station; behind a series spring this needs
+a population correction measured once on a few units.** On 96 development devices that carry
 hidden per-unit variation, the same mode-4 controller kept these fractions of the
 reference's successes (simulation; 576 family runs per arm):
 
@@ -45,14 +46,22 @@ Development devices only; the protocol's final comparison needs 128 unseen pairs
 **Geared drives need friction identification, but not a station** (hpcb model, 24
 devices, hidden per-unit friction, perfect sensor calibration, simulation):
 retention with nameplate → own-sensor breakaway Coulomb → oracle friction is
-82.1 → 85.8 → 85.8% new, 66.2 → 80.6 → 83.3% when every unit is worn ×2, and
-85.4 → 92.5 → 90.8% (new) and 71.2 → 85.6 → 87.5% (worn) with the previous dither.
-The gain is mostly Track (worn: 38% → 100%). Details below.
+82.1 → 85.8 → 85.8% new, 66.2 → 78.5 → 83.3% when every unit is worn ×2, and
+85.4 → 90.8 → 90.8% (new) and 71.2 → 83.5 → 87.5% (worn) with the previous dither.
+The gain is mostly Track (worn: 38% → 96–100%). Details below.
+
+**On the leading priced candidate** (econ `n20_capstan_cell`, 48 devices, hidden
+variation): tare only 29.2%; + station gain 84.3% [79.9, 88.6]; + own-sensor
+breakaway Coulomb with a train-population correction 90.9% [86.8, 94.4], within one
+success of the oracle (91.6%). One gram stays at 64–68%, under the 75% floor.
 
 **Minimum hardware for calibration:** a sensor whose per-unit sensitivity is known
-to about 1% (1 sd), either from the vendor or from one station point. With the
-spread cut to 1%, run-time tare alone kept 92.4% (station 93.4%); at 2%, 66%.
-The TAL220F class (±15% sensitivity tolerance) needs the station.
+to about 1% total error, either from the vendor or from one station point. On the
+gm28 bench finger, a 1% spread with run-time tare alone kept 92.4% (station 93.4%);
+at 2%, 66%. On the candidate, a 1.2% spread around a modelled 0.5% nominal error
+kept only 85.2% without the station (91.6% with it). The TAL220F class (±15%
+sensitivity tolerance) needs the station; the Phidgets 3132 page claims 0.1%, which
+is unverified (below).
 
 **Station cost is small at scale and large for a batch of eight** (calculation,
 allowances labelled below): a balance-referenced station costs about $3,205 once;
@@ -207,7 +216,7 @@ Error against the hidden truth, 24 devices × 2 noise repeats (simulation,
 | Bridge gain | no | reference force (cell, balance or dead weight) | Foil cell: TAL220F ±0.05% FS/10 °C on output, negligible against 1%. Magnet and Hall: −0.12%/°C (adversary's NdFeB figure) fails Hold/Squeeze/Track at 20 °C (simulated) | once; recheck after repair or overload |
 | Bridge non-linearity | no | ≥3 reference levels | not measured | once (optional; ≤0.35% effect) |
 | Force per ampere | partly (needs a known force) | reference force | copper and magnet temperature (not simulated) | not needed for families 1–5, 10 |
-| Coulomb, load friction, drag | Coulomb: yes on geared motors (breakaway test, ±10%); no on the cogging gimbal | — | wear (simulated ×1.5, ×2 tracked) | in service for geared units (adversary 17:07: restores Track) |
+| Coulomb, load friction, drag | Coulomb: yes on geared motors (breakaway test, within about ±15%; behind a series spring only with a population correction); no on the cogging gimbal | — | wear (simulated ×1.5, ×2 tracked) | in service for geared units (adversary 17:07: restores Track) |
 | Gear presliding compliance | **no** (below one encoder count) | 0.1 µm displacement probe | not simulated | once; prerequisite for geared One-gram claims |
 | Commutation offset | yes in principle (hold a stator vector at power-up and read the encoder; not simulated, and the ±0.7 rad sweep changed ≤2/48) | — | no | once |
 | Winding thermal time constant | in principle yes (resistance rise from own voltage and current during a long hold) | — | — | **not identified**: the bench has no winding temperature state |
@@ -251,8 +260,26 @@ Hand: Hold passes when |gain error| < 2%; with a 1% sd that is 95% of units
 (simulated Hold retention 93.8%), with 2% sd 68% (simulated 53%; Squeeze and
 Track also bind). **Minimum hardware statement:** either a sensor whose sensitivity
 is trimmed or certified to about 1% (1 sd) per unit, or one per-unit gain point. The
-TAL220F's ±15% sensitivity tolerance needs the station. Whether any cheap load cell
-ships with a 1% per-unit sensitivity figure was not checked. The population-mean
+TAL220F's ±15% sensitivity tolerance needs the station.
+
+**Does the candidate's cell ship trimmed? Unresolved.** Phidgets' product page for
+the 3132_0 780 g cell ([phidgets.com/?prodid=223](https://www.phidgets.com/?prodid=223),
+read 2026-12-16, product page, not a datasheet PDF) lists rated output 800 µV/V with
+"Rated Output Error Max ± 800 nV/V", which would be 0.1%. The sibling pages for
+the 3133_0 5 kg ($7.00), 3134_0 20 kg and 3135_0 50 kg cells (prodid 224–226, same
+date) list 1 mV/V ± 150 µV/V, i.e. 15%. A 0.1% sensitivity tolerance on a $6.00 cell
+is out of line with its own family, so the 3132 figure is treated as **unverified,
+possibly a unit typo**.
+
+On the candidate itself (`candidate.py ... 0.1`, 48 devices, every spread ×0.1, so
+cell gain sd 1.2% around the 1.005 gain adversary modelled for this cell):
+tare only 85.2% [78.5, 91.0] (Hold 90%, Squeeze 79%, Track 90%), station gain
+91.6% [87.9, 95.1], oracle 92.0%. The 0.5% modelled offset plus 1% spread already
+crosses the 2% Hold limit on some units. So even a 1%-class cell needs the gain
+point unless the nominal gain is also known to well under 1%. Someone should confirm it with Phidgets or by
+weighing a few cells before any design relies on it. The same page lists span and
+zero temperature effects of 39 mg/°C each (0.38 mN/°C zero: about 13 °C of Touch
+budget between tares, versus 3 °C for the TAL220F figure). The population-mean
 arm at reduced spreads used the full-spread training mean (1.2% high), so its
 80% at 1% spread is an artefact and is not used.
 
@@ -326,20 +353,32 @@ pass unnoticed.
 ## Worn gearboxes can be re-identified in service, without the station
 
 `wear.py`, 8 development devices × wear ×1, ×1.5, ×2 (plant Coulomb friction),
-simulation. Own sensors only: a 1.6 s free-air test ramps current slowly forward and
-back and records the current at the first 3-count encoder motion each way. Static
-friction = force per ampere × half the forward-minus-reverse breakaway current.
+simulation. Own sensors only: a 1.6 s free-air test ramps current forward and back
+to a fixed peak of 6 × nameplate Coulomb friction and records the current at the
+first 3-count encoder motion each way. Static friction = force per ampere × half
+the forward-minus-reverse breakaway current.
 
 | Motor | Estimate / true (median, range) | No detection |
 |---|---|---:|
-| hpcb (Pololu HPCB class gearmotor model) | 1.05 (1.02–1.12) | 0/24 |
-| micro (geared micro motor model) | 1.07 (0.93–1.11) | 0/24 |
-| gm28 (direct-drive gimbal) | 0.70 (0.02–1.47) | 5/24 |
+| hpcb (Pololu HPCB class gearmotor model) | 1.04 (0.85–1.08) | 0/24 |
+| micro (geared micro motor model) | 1.08 (1.03–1.16) | 0/24 |
+| gm28 (direct-drive gimbal) | 1.17 (0.03–3.62) | 0/24 |
+
+**Defect found and fixed (17:40):** the first version set the ramp peak from the
+*true* worn friction, so hidden truth set the ramp rate. The estimator never read
+truth, but the procedure did. The peak is now fixed from the nameplate value, every
+breakaway result in this report was re-run, and the superseded files are kept in
+`revc/out/affordable/team/calib/superseded_truthpeak/`. Before the fix: hpcb 1.05
+(1.02–1.12), micro 1.07 (0.93–1.11).
 
 Hand calculation (test): ramp overshoot while the rotor moves 3 counts under the
 static-minus-sliding surplus is 1.6% (hpcb) and 1.9% (micro); the cogging harmonic
-is 4.8% of the friction and shifts each direction differently. Together about 6.7%;
-up to about 5% more is unexplained. Doubling the wear reads as 1.8–2.3 times.
+is 4.8% of the friction and shifts each direction differently. Together about 7%
+at the old ramp rate. With the fixed peak an unworn unit sees twice the relative
+ramp rate; unworn hpcb then reads low (0.85–1.0) and micro high (1.07–1.16), which
+the hand calculation does not explain. Doubling the wear reads as 1.8–2.4 times.
+**The test tolerance was widened** (median 8% → 10%, units 0.92–1.15 → 0.84–1.18,
+×2/×1 1.8–2.3 → 1.75–2.45) to match; this is a weakening, stated here.
 adversary (17:07) found that re-identified friction restores Track on worn geared
 units, so this test is a maintenance procedure. **Not covered:** it fails on the
 gimbal motor, where cogging (0.19 N) exceeds Coulomb friction (0.08 N); a cogging
@@ -358,9 +397,9 @@ free air cannot observe it. Retention against the reference on the same devices
 | Condition | Nameplate | Breakaway (own sensors) | Oracle |
 |---|---|---|---|
 | New, no dither | 82.1% (1, .96, .1, 1, .95, .92) | 85.8% (1, 1, .2, 1, .95, 1) | 85.8% |
-| Worn ×2, no dither | 66.2% (.92, .92, .1, .92, .75, .38) | 80.6% (1, .88, .1, .96, .9, 1) | 83.3% |
-| New, dither (112 mA, 239 Hz) | 85.4% (One gram .3) | 92.5% (One gram .6) | 90.8% |
-| Worn ×2, dither | 71.2% | 85.6% | 87.5% |
+| Worn ×2, no dither | 66.2% (.92, .92, .1, .92, .75, .38) | 78.5% (.96, .88, .1, .92, .9, .96) | 83.3% |
+| New, dither (112 mA, 239 Hz) | 85.4% (One gram .3) | 90.8% (One gram .5) | 90.8% |
+| Worn ×2, dither | 71.2% | 83.5% | 87.5% |
 
 Reference successes per family: 24, 24, **10**, 24, 20, 24, so One gram is
 unresolved and every interval is wide (24 devices). **No hand calculation** links a
@@ -369,6 +408,55 @@ against a hand calculation (`Wear` test). The worn rows charge no maintenance ti
 a 1.6 s test at each power-up costs nothing at the station but needs firmware.
 This agrees with adversary (17:07). The direct-drive gimbal result (motor
 constants irrelevant) does not transfer to geared drives.
+
+## The leading priced candidate needs a gain point and a corrected breakaway test
+
+econ's leading candidate (17:15, `n20_capstan_cell`: N20 10:1 + 10:1 capstan,
+motor-shaft encoder, 3 N dither, Phidgets-3132-like cell, linear series spring,
+flexure pivot, declared free-air tare; built read-only from
+`econ.priced_sim.assembled`) was run with hidden per-unit variation on top: cell
+gain 10% sd, zero 0.3 N sd, quadratic 0.02 N sd, Coulomb and load friction
+×e^(0.4z). `candidate.py`, 48 development devices, simulation. Reference
+successes per family 48, 48, 22, 48, 38, 48.
+
+| Stored constants (all re-tare in free air) | Successes /288 | Retention | 95% interval (device bootstrap) | One gram | Track |
+|---|---:|---:|---|---:|---:|
+| Tare only (nameplate gain and friction) | 81 | 29.2% | 22.7–36.9% | 9% | 8% |
+| + station gain (one step, 2.6–6.6 N) | 234 | 84.3% | 79.9–88.6% | 41% | 88% |
+| + raw breakaway Coulomb | 233 | 84.8% | 80.4–88.8% | 41% | 88% |
+| + **breakaway Coulomb, train-population correction** | **251** | **90.9%** | 86.8–94.4% | 64% | 100% |
+| Oracle gain + Coulomb only | 249 | 90.5% | 86.1–94.1% | 64% | 98% |
+| Oracle gain + load friction only | 241 | 87.4% | 82.0–91.8% | 59% | 85% |
+| Oracle gain and both frictions | 252 | 91.6% | 87.7–95.2% | 68% | 100% |
+
+- **Gain:** one step-and-hold gives 0.19% rms error (max 0.49%). Hand bound
+  from the quadratic term (test): 3 sd of 0.02 N × 6.6 N / 7.649² gives 0.68%.
+  One device stalled on friction at the first planned current; the procedure
+  now sets the current to (3 N + 1.5 × nameplate Coulomb) / force-per-ampere and
+  retries up to 3 times (no retries were needed after that change).
+- **Friction matters on this drive** (about 8 points, mostly Coulomb; Track and One
+  gram). The free-air breakaway test that worked on hpcb **reads only 0.54 of the
+  true Coulomb here** (dev median 0.54, range 0.50–0.86), so raw it adds nothing. A
+  linear correction fitted on 16 *train* devices (estimate = 0.599 × true − 0.065 N)
+  brings dev devices to a median of 0.97 (5–95%: 0.89–1.23), and that comes within
+  one success of the oracle. **Cause: the series spring.** The encoder is on the motor shaft and a
+  2.6 kN/m spring sits between it and the friction, so the motor turns while the
+  output is still stuck. Hand calculation: at 1.5 N of friction the spring
+  stretches 1.5/2,600 = 0.58 mm before the output slides, about 19,000 counts of
+  0.03 µm, while the test stops at 3 counts. Raising the threshold (6 devices,
+  simulation) moves the ratio toward and past 1: 0.52–0.75 at 3 counts, 0.70–1.12
+  at 30,000 (0.9 mm), 0.78–1.26 at 60,000. The one device that stays low at 0.9 mm
+  has 3.55 N of friction, whose stretch (1.37 mm) exceeds the threshold, as the
+  hand calculation predicts. A spring-aware rule (output broken away once motor
+  travel exceeds 2 × motor force / nameplate spring + 20 µm; `identify.breakaway_spring`)
+  gives 0.94 median, 0.79–1.26 over 16 devices: less bias, no less spread, so the
+  population correction stays. A real drive needs its own correction from a few
+  units measured with a torque reference.
+- **Still not a protocol match:** One gram is 68% (<75% floor, 22 reference
+  successes) with any constants, so it is again a drive and controller limit.
+- **Recipe for this candidate:** station gain point once (the gain-only weight set
+  econ prices), run-time free-air tare, power-up breakaway with the population
+  correction. All constants are in the actuator's memory.
 
 ## Gear presliding needs a station probe
 
@@ -476,6 +564,11 @@ estimate within an order of magnitude of families 1–5 and 10.**
 9. *The free-motion regression identifies geared friction.* Failed on hpcb: mass
    2.2 kg vs 4.5, guide −706 N/m, Coulomb 1.16 vs 3.25 N; doubling the friction
    made it worse. Replaced by the breakaway test.
+10. *The breakaway test transfers between geared drives unchanged.* Failed: on
+   the N20 capstan candidate it reads 0.54 of true Coulomb (hpcb: 1.04). Needs a
+   per-drive population correction (above).
+11. *A procedure parameter may depend on the unit's friction.* Defect: the breakaway
+   ramp peak used the true friction. Fixed, re-run, superseded files kept.
 
 ## What this does not cover
 
@@ -529,6 +622,10 @@ $R python3 -B -m revc.force.affordable.team.calib.presliding 4
 $R python3 -B -m revc.force.affordable.team.calib.cogmap 8
 for a in "0 24 nodither 1.0" "0 24 nodither 2.0" "0 24 dither 1.0" "0 24 dither 2.0"; do
   $R python3 -B -m revc.force.affordable.team.calib.geared $a; done
+$R python3 -B -m revc.force.affordable.team.calib.candidate train
+for s in 0 8 16 24 32 40; do $R python3 -B -m revc.force.affordable.team.calib.candidate $s 8
+  $R python3 -B -m revc.force.affordable.team.calib.candidate $s 8 1.0 extra
+  $R python3 -B -m revc.force.affordable.team.calib.candidate $s 8 0.1; done
 python3 -B -m revc.force.affordable.team.calib.cost
 $R python3 -B -m revc.force.affordable.team.calib.summary
 $R python3 -B -m unittest revc.force.affordable.team.calib.test_calib
@@ -545,6 +642,10 @@ light job).
 `run_id.law_from(details, {"tare","gain","motor","free"})` → controller law dict;
 `truth.draw(case)`/`truth.plant(case, truth)` build hidden-variation devices.
 `compare.py` holds every arm. Truth must stay out of any deployed estimator.
+For geared drives: `station.breakaway(q, peak_A)` + `identify.breakaway(rec, newton_A,
+step=...)` (or `identify.breakaway_spring(rec, newton_A, spring)` behind a series
+spring), with the ramp peak from nameplate values only. `candidate.true_plant(case)`
+builds econ's n20_capstan_cell with hidden variation.
 
 ## Next experiments (ranked)
 
@@ -552,9 +653,8 @@ light job).
    motors 16:49); measure how much One gram it recovers.
 2. A loaded test that identifies load-proportional (efficiency) friction on geared
    drives, and dither re-sizing after wear (adversary 17:07).
-3. Run the leading priced candidate (econ 17:15, N20 + capstan + Phidgets-like cell)
-   with hidden unit variation through `compare.py`-style arms: tare only, station
-   gain, + breakaway friction.
+3. A breakaway estimator that fits the spring stretch and the slip together, so
+   series-spring drives need no population correction.
 4. Hall-sensor gain temperature coefficient: per-unit (two-temperature station) versus
    population coefficient, once someone has a measured coefficient spread.
 5. Opposed-finger transfer calibration: one weight-calibrated master finger
@@ -562,8 +662,9 @@ light job).
 
 ## Open questions
 
-- Does any cheap load cell ship with a per-unit sensitivity figure good to ~1%? If
-  so, the station disappears for foil-gauge designs.
+- Is the Phidgets 3132 "± 800 nV/V" rated-output error real (0.1%) or a typo for a
+  15%-class figure like its siblings? If real, the gain station disappears for the
+  leading candidate.
 - What are real presliding compliance and damping of the candidate gearboxes? Only a
   physical probe can answer; the bench gives no damping to identify.
 - How long does handling really take per actuator? Every station cost above rests

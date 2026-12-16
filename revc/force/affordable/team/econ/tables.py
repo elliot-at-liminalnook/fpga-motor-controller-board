@@ -9,7 +9,8 @@ from dataclasses import replace
 from . import cost
 
 ORDER = ["reference", "cheap_bench", "bench_cell", "gimbal_cell", "gimbal_lean",
-         "n20_capstan_cell", "n20_capstan_hall2", "roller_cell", "micro_cell",
+         "n20_capstan_cell", "n20_capstan_hall2", "hpcb_lean", "micro_lean_enc", "micro_lean", "n20_lean",
+         "roller_cell", "micro_cell",
          "n20_cell_enc", "n20_cell", "n20_cell_direct", "servo_cell", "n20_steel",
          "servo_hall", "n20_hall", "n20_cur", "xl330_cur", "servo_cur"]
 
@@ -89,9 +90,13 @@ EVIDENCE = {
     "bench_cell": "91.2% [87.7, 94.6], One gram 52% (adversary, 48 transfer)",
     "gimbal_cell": "cogging needs a map (motors)",
     "gimbal_lean": "cogging needs a map (motors)",
-    "n20_capstan_cell": "93.9% [90.4, 97.1], One gram 68% (adversary, 48 transfer)",
+    "n20_capstan_cell": "with creep term 96.05% [94.0, 97.9], all floors pass (adversary, 96 transfer)",
     "n20_capstan_hall2": "89.4% [85.7, 92.9], One gram 68%, Squeeze 71% (adversary, 48 transfer)",
     "roller_cell": "HOLD.md, with the reference sensor",
+    "micro_lean": "92.8% [87.0, 97.5] priced mechanics, 24 dev (econ); creep term cuts its One gram 8->4 (motors 17:35)",
+    "hpcb_lean": "90.6% [84.3, 95.7] priced mechanics, 24 dev (econ)",
+    "n20_lean": "proxy: Waveshare gearbox not modelled",
+    "micro_lean_enc": "FIT0483 + motor enc + 8 N dither + creep: One gram 8/8 rigid, 6/6 presliding of dev refs (motors 17:35)",
     "micro_cell": "FIT0483 0/8 tracking without friction compensation (simaudit)",
     "n20_cell_enc": "150:1 efficiency fails",
     "n20_cell": "150:1 class 88.9%, One gram 52% (adversary, 48 transfer)",
@@ -105,7 +110,7 @@ EVIDENCE = {
     "servo_cur": "sensorless fails",
 }
 KEY = ["reference", "cheap_bench", "bench_cell", "gimbal_lean", "n20_capstan_cell",
-       "n20_capstan_hall2", "n20_cell_direct", "servo_cell", "n20_cur", "servo_cur"]
+       "n20_capstan_hall2", "hpcb_lean", "micro_lean_enc", "micro_lean", "n20_lean", "n20_cur", "servo_cur"]
 
 
 def report_blocks():
@@ -120,7 +125,8 @@ def report_blocks():
                  f"({d['minutes']:.0f}) | {d['board_share']:.2f} | {d['robot_share']:.2f} | "
                  f"{d['station']:.2f} | {d['maintenance_per_year']:.2f} | {EVIDENCE[a]} |")
     cols = [("Original", "original"), ("Full", "full"), ("Gain st.", "full_gain_station"),
-            ("Dead-wt st.", "full_deadweight_station"), ("Batch 1", "full_batch1"),
+            ("Dead-wt st.", "full_deadweight_station"), ("No st.", "full_no_station"),
+            ("Batch 1", "full_batch1"),
             ("Batch 48", "full_batch48"), ("48/robot", "full_robot48"), ("8/robot", "full_robot8"),
             ("½ min", "full_labor_half"), ("2× min", "full_labor_double"),
             ("Yield 0.7", "full_yield70"), ("Station/8", "full_station8"),

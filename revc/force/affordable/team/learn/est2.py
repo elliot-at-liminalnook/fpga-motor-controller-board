@@ -47,13 +47,15 @@ _cache = {}
 
 
 def bank(t):
-    key = id(t["sensed"])
-    if key not in _cache:
-        s = t["sensed"]
+    # Cache keyed by array identity; the stored reference keeps the array alive
+    # so a recycled id can never return another trace's features.
+    s = t["sensed"]
+    hit = _cache.get(id(s))
+    if hit is None or hit[0] is not s:
         cols = [s, s * s, np.ones_like(s)]
         cols += [play(s, h) - s for h in PLAYS] + [lp(s, tau) - s for tau in TAUS]
-        _cache[key] = np.column_stack(cols)
-    return _cache[key]
+        hit = _cache[id(s)] = (s, np.column_stack(cols))
+    return hit[1]
 
 
 def static(t):

@@ -31,7 +31,7 @@ def run(start, n, dither=False, motor="hpcb", wear=1.0):
         q = q0.modify(world=dict(dry=dry, per_load=pl))
         na = q0.law["newton_A"]
         step = q0.rig["resolution"] * q0.world["ratio"] * q0.law["mpr"]
-        b = I.breakaway(S.breakaway(q, peak_A=min(q0.law["max_I"] * .95, 3 * dry / na),
+        b = I.breakaway(S.breakaway(q, peak_A=min(q0.law["max_I"] * .95, 6 * q0.law["coulomb"] / na),
                                     rng=np.random.default_rng(a.index)), na, step=step)
         arms = dict(nameplate=q, breakaway=q.modify(law=dict(coulomb=float(b["static_N"]))),
                     oracle=q.modify(law=dict(coulomb=dry, traction=pl)), reference=c.reference(a))

@@ -22,8 +22,8 @@ PRICES (source-price, 2026-12-16, batch of eight fingers): TMAG5273A1QDBVR
 $3.386 at 1-9, $2.6378 at 30+ (LCSC C3716049, read in a browser by the econ
 investigator, team/econ/prices.csv; an earlier search snippet of $1.33 was
 WRONG and is not used). Magnet: K&J D21B-N52 1/8 x 1/16 in disc, $1.68 per
-10-pack -> $0.168 (team/econ/prices.csv). MLX90393 $2.13 is a search-engine
-snippet of DigiKey MX/BR USD pages: UNVERIFIED. HX711 $0.50 and FSR400 ~$8.50
+10-pack -> $0.168 (team/econ/prices.csv). MLX90393 $2.39 at 1 (LCSC C2649492, econ bulletin 17:01; an earlier $2.13 figure was a search-engine
+snippet of DigiKey MX/BR USD pages). HX711 $0.50 and FSR400 ~$8.50
 are search snippets: UNVERIFIED. Spring steel, passives, optical sensor:
 ALLOWANCES.
 
@@ -83,7 +83,7 @@ CANDIDATES = {
     # 5. Softer 7.5 N/mm spring (1 mm at 7.5 N) with MLX90393 1.3 ms.
     "hall_mlx_soft": dict(
         rig=dict(force_rms=.46 * GF, force_period=26, latency=13, memory=.002, beta=.99),
-        cost_usd=dict(hall=2.13, magnet=0.168, spring_steel=0.50, passives=0.3),
+        cost_usd=dict(hall=2.39, magnet=0.168, spring_steel=0.50, passives=0.3),
         SOURCE="MLX90393 rev 012 Fig. 3 p.16: ~7.7 uT rms Z at 1.3 ms (read from plot). "
                "hall.py 1.0 mm deflection -> 0.46 gf (calc). $2.13 (DigiKey MX/BR USD via search "
                "2026-12-16). 1 mm compliance at the contact NOT modelled in the bench."),
@@ -108,7 +108,7 @@ CANDIDATES = {
     # 8. Magnetic skin, normal-force use (real-data result, SKINS.md).
     "magnetic_skin": dict(
         rig=dict(force_rms=.02, force_period=10, memory=.05, beta=.95, relax=.05),
-        cost_usd=dict(magnetometers=5 * 2.13, skin=2.0, passives=0.5),
+        cost_usd=dict(magnetometers=5 * 2.39, skin=2.0, passives=0.5),
         SOURCE="SKINS.md (real recorded data, Haskell CC BY 4.0): 14.98 gf RMS on a new skin "
                "after five-press calibration; 3.88 gf RMS for 0-20 gf steps. Split into noise "
                "0.02 N + hysteresis 0.05 N + gain 5 % is OUR ASSUMPTION reproducing ~15 gf RMS "
@@ -128,7 +128,7 @@ CANDIDATES = {
     "hall_mlx_x2_stop": dict(
         rig=dict(force_rms=.46 * (5 / 7.5) / 2**.5 * GF, force_period=26, latency=13,
                  memory=.002, beta=.995),
-        cost_usd=dict(hall=2 * 2.13, magnet=0.168, spring_steel=0.50, stop=0.2, passives=0.5),
+        cost_usd=dict(hall=2 * 2.39, magnet=0.168, spring_steel=0.50, stop=0.2, passives=0.5),
         SOURCE="hall.py scaling (calc): 0.46 gf x 5/7.5 / sqrt(2) = 0.22 gf per 1.3 ms. beta .995 "
                "ASSUMES temperature compensation of Br with the on-chip thermometer to 0.5 %."),
     # 11. Four TMAG5273 at 32x averaging (cheapest chip, sqrt(4) noise cut).
@@ -139,7 +139,7 @@ CANDIDATES = {
     # 12. Sensitivity check: hall_mlx_x2_stop with a perfectly elastic spring.
     "hall_x2_no_hysteresis": dict(
         rig=dict(force_rms=.46 * (5 / 7.5) / 2**.5 * GF, force_period=26, latency=13, beta=.995),
-        cost_usd=dict(hall=2 * 2.13, magnet=0.168, spring_steel=0.50, stop=0.2, passives=0.5),
+        cost_usd=dict(hall=2 * 2.39, magnet=0.168, spring_steel=0.50, stop=0.2, passives=0.5),
         SOURCE="As hall_mlx_x2_stop with memory 0: isolates the ASSUMED spring hysteresis."),
     # 13. hall_mlx_x2_stop made stiff enough for the 8 mm travel budget:
     # 15 N/mm (0.33 mm at 5 N), 1 x 1 mm magnet at ~1.4 mm (hall.py: 0.31 gf
@@ -148,10 +148,36 @@ CANDIDATES = {
     "hall_x2_stiff": dict(
         rig=dict(force_rms=.22 * GF, force_period=26, latency=13, memory=.002, beta=.995),
         beam_k=15000.,
-        cost_usd=dict(hall=2 * 2.13, magnet=0.20, spring_steel=0.50, stop=0.2, passives=0.5),
+        cost_usd=dict(hall=2 * 2.39, magnet=0.20, spring_steel=0.50, stop=0.2, passives=0.5),
         SOURCE="hall.design(0.33 mm, fmax 5 N, R .5 mm, L 1 mm, MLX 7.7 uT) = 0.309 gf (calc); "
                "1 mm magnet price ALLOWANCE $0.20; compliance 15 N/mm in the bench."),
+    # 14. Leader-spec Hall option: hall_x2_stiff with spring hysteresis held to
+    # +-0.1 gf (the requirement found by decompose.py; ASSUMED achievable).
+    "hall_x2_stiff_lowhyst": dict(
+        rig=dict(force_rms=.22 * GF, force_period=26, latency=13, memory=.001, beta=.995),
+        beam_k=15000.,
+        cost_usd=dict(hall=2 * 2.39, magnet=0.20, spring_steel=0.50, stop=0.2, passives=0.5),
+        SOURCE="hall_x2_stiff with memory 0.001 N (requirement, not a measurement)."),
+    # 15. Leader-spec bar: bridge_amp with a 0.5 % residual gain error after
+    # the station (or per-unit trim); run with flip=True as well.
+    "bridge_cal": dict(
+        rig=dict(force_rms=.00104, force_period=5, memory=.0019, nonlin=.0038, beta=.995),
+        cost_usd=dict(bar=6.00, preamp=3.84, adc_share=7.14 / 4, passives=1.0),
+        SOURCE="bridge_amp + beta 0.995: residual gain after calibration (ASSUMED 0.5 %)."),
 }
+
+
+def apply(q, name, flip=False):
+    """Profile -> Profile with candidate sensor `name` installed (rig fields and,
+    for spring designs, the sensing-spring compliance). Use on any drive's
+    profile, e.g. apply(common.cheap(case, "gm28"), "hall_x2_stiff").
+    flip=True applies the opposite-sign gain/zero error (test both)."""
+    from .compliance import beam
+    r = rig(name)
+    if flip:
+        r = flipped(r)
+    k = CANDIDATES[name].get("beam_k")
+    return q.modify(rig=r, world=beam(q.device, k) if k else None)
 
 
 def flipped(r):
@@ -170,13 +196,18 @@ def cost(name):
     return round(sum(CANDIDATES[name]["cost_usd"].values()), 2)
 
 
+def c_pops():
+    from .. import common as c
+    return c.OPTIMIZER_POPS
+
+
 def main(n=24, start=0, pop="development", names=None, no_ref=False):
     """Score each candidate on n devices; reference rows from the same devices."""
     import time
     from .. import common as c
     from .sweep import score, OUT
     from .compliance import beam
-    cases = c.devices(pop, n, start)
+    cases = c.devices(pop, n, start)  # pop may be train/tune/development only
     rows = [] if no_ref else score(c.reference, cases, "reference")
     for name in names or CANDIDATES:
         t = time.time()
@@ -198,5 +229,10 @@ if __name__ == "__main__":
     import sys
     a = sys.argv[1:]
     noref = "--noref" in a
+    pop = "development"
+    if "--pop" in a:
+        i = a.index("--pop"); pop = a[i + 1]; del a[i:i + 2]
+    assert pop in c_pops(), "optimizer populations only"
     a = [x for x in a if x != "--noref"]
-    main(int(a[0]) if a else 24, int(a[1]) if len(a) > 1 else 0, names=a[2:] or None, no_ref=noref)
+    main(int(a[0]) if a else 24, int(a[1]) if len(a) > 1 else 0, pop=pop, names=a[2:] or None,
+         no_ref=noref)

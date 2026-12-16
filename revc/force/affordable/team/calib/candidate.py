@@ -41,7 +41,33 @@ def true_plant(a, scale=1.0):
     return q0, q, rig, world
 
 
-def run(start, n, scale=1.0):
+def _train_fit():
+    import json
+    p = OUT / "candidate" / "breakaway_train.json"
+    return json.loads(p.read_text()) if p.exists() else None
+
+
+def train_fit(n=16):
+    """Population correction for the breakaway estimator, fitted on TRAIN devices
+    only (est = slope*dry + intercept). Writes candidate/breakaway_train.json."""
+    import json
+    rs = []
+    for a in c.devices("train", n):
+        q0, q, rig, world = true_plant(a)
+        na = q0.law["newton_A"]
+        step = q0.rig["resolution"] * q0.world["ratio"] * q0.law["mpr"]
+        b = I.breakaway(S.breakaway(q, peak_A=min(q0.law["max_I"] * .95, 6 * q0.law["coulomb"] / na),
+                                    rng=np.random.default_rng(a.index)), na, step=step)
+        rs.append((b["static_N"], world["dry"]))
+    rs = np.array(rs)
+    A, B = np.polyfit(rs[:, 1], rs[:, 0], 1)
+    out = dict(ratio=float(np.median(rs[:, 0] / rs[:, 1])), slope=float(A), intercept=float(B), n=n)
+    (OUT / "candidate").mkdir(parents=True, exist_ok=True)
+    (OUT / "candidate" / "breakaway_train.json").write_text(json.dumps(out, indent=1))
+    print(out)
+
+
+def run(start, n, scale=1.0, extra=False):
     rows = []
     t0 = time.time()
     for a in c.devices("development", n, start):
@@ -51,27 +77,45 @@ def run(start, n, scale=1.0):
         tare = A.free_air_tare(q)
         base = q.modify(law=dict(tare=tare))
         idle = I.tare(S.idle(q, rng=rng))
-        st = S.stop_steps(q, levels=(STEP_N / na,), rng=rng)
+        # Station operator retries at a higher current if the finger stalls on
+        # friction before the stop (reference reads < 0.5 N); at most 3 tries.
+        lvl = (STEP_N + 1.5 * q0.law["coulomb"]) / na
+        for tries in range(3):
+            st = S.stop_steps(q, levels=(min(lvl, .9 * q0.law["max_I"]),), rng=rng)
+            if st["ref_N"][0] > .5:
+                break
+            lvl *= 1.6
         gs = I.sensor_steps(st, idle["tare"])
         ls = float(gs["load_scale"])
         step = q0.rig["resolution"] * q0.world["ratio"] * q0.law["mpr"]
-        b = I.breakaway(S.breakaway(q, peak_A=min(q0.law["max_I"] * .95, 3 * world["dry"] / na), rng=rng),
+        b = I.breakaway(S.breakaway(q, peak_A=min(q0.law["max_I"] * .95, 6 * q0.law["coulomb"] / na), rng=rng),
                         na, step=step)
         true_ls = 1. / rig["beta"]
-        arms = dict(tare_only=base,
+        fit = _train_fit()
+        if extra:
+            arms = dict(breakaway_corr=base.modify(law=dict(
+                            load_scale=ls, coulomb=float((b["static_N"] - fit["intercept"]) / fit["slope"]))),
+                        oracle_coulomb=base.modify(law=dict(load_scale=true_ls, coulomb=world["dry"])),
+                        oracle_traction=base.modify(law=dict(load_scale=true_ls, traction=world["per_load"])))
+        else:
+          arms = dict(tare_only=base,
                     station_gain=base.modify(law=dict(load_scale=ls)),
                     gain_breakaway=base.modify(law=dict(load_scale=ls, coulomb=float(b["static_N"]))),
                     oracle=base.modify(law=dict(load_scale=true_ls, coulomb=world["dry"], traction=world["per_load"])),
                     reference=c.reference(a))
         for name, prof in arms.items():
             sc, _ = c.scorecard(lambda _a: prof, [a])
-            rows.append(dict(device=a.index, scale=scale, arm=name, beta=rig["beta"], ls_err=ls / true_ls - 1,
+            rows.append(dict(device=a.index, scale=scale, arm=name, tries=tries + 1, step_N=float(st["ref_N"][0]), beta=rig["beta"], ls_err=ls / true_ls - 1,
                              dry=world["dry"], est=b["static_N"],
                              **{f"f{k}": int(v[0]) for k, v in sc.items()}))
-        print(a.index, round(ls / true_ls - 1, 4), {r["arm"]: sum(r[f"f{k}"] for k in c.FAMILIES) for r in rows[-5:]},
+        print(a.index, round(ls / true_ls - 1, 4), {r["arm"]: sum(r[f"f{k}"] for k in c.FAMILIES) for r in rows[-len(arms):]},
               round(time.time() - t0, 1), flush=True)
-    c.save_csv(OUT / "candidate" / f"s{scale}_{start}_{n}.csv", rows)
+    c.save_csv(OUT / "candidate" / f"{'x' if extra else ''}s{scale}_{start}_{n}.csv", rows)
 
 
 if __name__ == "__main__":
-    run(int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else 1.0)
+    if sys.argv[1] == "train":
+        train_fit()
+    else:
+        run(int(sys.argv[1]), int(sys.argv[2]), float(sys.argv[3]) if len(sys.argv) > 3 else 1.0,
+            extra=len(sys.argv) > 4 and sys.argv[4] == "extra")

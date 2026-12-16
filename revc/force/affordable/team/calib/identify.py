@@ -146,3 +146,23 @@ def cogging(rec, guide=50., fmin=.3, order=DETENT):
     A, B = -cs * NA, -cc * NA
     return dict(wave=float(np.hypot(A, B)), wave_phase=float(np.arctan2(B, A)), wave_order=order,
                 span_rad=float(np.ptp(th[m])))
+
+
+def breakaway_spring(rec, newton_A, spring, margin=1.5, floor_m=20e-6):
+    """Breakaway through a SERIES SPRING (motor-side encoder).
+
+    With a spring of stiffness k between the motor encoder and the friction,
+    the encoder moves while the output is still stuck: x_m <= F_motor/k. The
+    output has broken away once x_m exceeds margin*F_motor/k + floor_m.
+    k is the design (nameplate) spring constant. Same forward/reverse halving.
+    """
+    t = rec["t"]; x = rec["pos"]; i = rec["i_set"]
+    n = len(t) // 4
+    def first(seg, sign):
+        x0 = x[seg][0]
+        F = np.abs(newton_A * i[seg])
+        k = np.flatnonzero(sign * (x[seg] - x0) > margin * F / spring + floor_m)
+        return i[seg][k[0]] if len(k) else np.nan
+    fwd = first(slice(0, n), +1)
+    rev = first(slice(2 * n, 3 * n), -1)
+    return dict(static_N=newton_A * (fwd - rev) / 2, i_fwd=fwd, i_rev=rev)

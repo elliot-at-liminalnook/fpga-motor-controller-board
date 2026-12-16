@@ -106,6 +106,17 @@ def dual_range(h, full_N=5.0, ok_memory_N=0.002):
     return dict(h=h, max_low_range_N=ok_memory_N / h, single_stage_h_needed=ok_memory_N / full_N)
 
 
+def trim_heat(force_N, BL=0.475, R=4.12, wire_m=3.2, d_mm=0.127, theta_KW=150.):
+    """Coil current, copper loss, adiabatic heating rate and steady rise.
+    BL, R, wire length from coil.py (calculation, wire data unverified);
+    copper density 8960 kg/m3 and c = 385 J/kg/K (handbook values);
+    theta_KW = 150 K/W free-air thermal resistance is an ASSUMPTION."""
+    i = force_N / BL
+    p = i * i * R
+    mass = wire_m * math.pi * (d_mm / 2e3) ** 2 * 8960.
+    return dict(current_A=i, power_W=p, copper_g=mass * 1e3, adiabatic_K_per_s=p / (mass * 385.), steady_rise_K=p * theta_KW)
+
+
 def run():
     rows = []
     def add(idea, kind, **d):
@@ -124,6 +135,8 @@ def run():
         add(f"differential cost sensor ${s:g}", "calculation(allowances)", **differential_cost(sensor=s))
     for kc in (2000., 8000., 20000.):
         add(f"open-loop trim kc={kc:g}", "calculation", transmissibility=trim_transmissibility(2600., kc))
+    for label, f in (("v6 rms max", .0717), ("v6 peak", .149), ("v7 rms max", .2835), ("v7 peak", .5)):
+        add(f"trim heat {label} {f} N", "calculation", **trim_heat(f))
     for h in (0.01, 0.003, 0.001):
         add(f"dual-range flexure h={h}", "calculation", **dual_range(h))
     save_csv(OUT / "wild" / "ideas.csv", rows)

@@ -118,6 +118,16 @@ class Candidates(unittest.TestCase):
         self.assertAlmostEqual(cost.design("n20_capstan_hall2", r)["total"], hand, delta=TOL)
         self.assertAlmostEqual(hand, 138.82, delta=TOL)
 
+    def test_micro_lean_full(self):
+        # FIT0483 11.90 + Phidgets 6 (9 < 10 break) + spring, pivot, print 1.5 each
+        # + pad 1 + fasteners 1 + combined harness 4; 65 minutes.
+        local = 9 * (11.9 + 6 + 1.5 + 1.5 + 1.5 + 1 + 1 + 4) / 8
+        labor = 65 * 9 / 8 * 0.75
+        board = (12 * 1.3752 + 3 * 5.6308 + 3 * 4.4135 + 36 + 36 + 3 * 2.22) / 24
+        hand = local + labor + board + 235 / 24 + 3.75 + (1295 + 270) / 80
+        self.assertAlmostEqual(cost.design("micro_lean", cost.FULL)["total"], hand, delta=TOL)
+        self.assertAlmostEqual(hand, 125.12, delta=TOL)
+
     def test_free_labor_floor_exceeds_25(self):
         # Even at zero labor every built design is above the $25 tier on the full boundary.
         free = replace(cost.FULL, hour=0.0)

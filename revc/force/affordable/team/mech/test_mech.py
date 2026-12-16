@@ -100,6 +100,23 @@ class Travel(unittest.TestCase):
             self.assertLess(abs(sim_mm - hand_mm) / hand_mm, 0.20, (k, sim_mm, hand_mm))
 
 
+class LinearSpringWindow(unittest.TestCase):
+    def test_travel_cap_predicts_squeeze_failures(self):
+        # Hand: travel = gap + object indentation + 0.5 mm face + 4.5 N / k per
+        # device. Simulation: Squeeze (family 5) driven travel with a linear
+        # 2 kN/m (nominal) spring on 16 development devices. Tolerances: hand
+        # within 15% of sim travel; every device with hand travel > 8.4 mm
+        # (cap + 5%) fails Squeeze in the sim.
+        from ...approach import result
+        for i, cs in enumerate(c.devices("development", 16)):
+            k = cs.world["series"] * 2000. / 600.
+            hand = 1e3 * (cs.gap + h.object_deflection(cs.world, 4.5) + 0.5e-3 + 4.5 / k)
+            r = result(cable(c.cheap(cs, "gm28"), 2000., 0.), 5)
+            self.assertLess(abs(r["travel_mm"] - hand) / r["travel_mm"], 0.15, (i, hand, r["travel_mm"]))
+            if hand > 8.4:
+                self.assertFalse(r["success"], (i, hand))
+
+
 class Backlash(unittest.TestCase):
     def test_single_mesh_mc_mean(self):
         # Mean of one mesh = j0 + ds (two uniform[0,ds] -> mean ds) + 0 (centre error symmetric).
@@ -184,3 +201,20 @@ class DitherHinge(unittest.TestCase):
             return sum(result(c.cheap(cs, dither=True).modify(world=dict(output_dry=f)), 3)["success"] for cs in ok)
         self.assertGreaterEqual(kept(0.02), 0.85 * len(ok))
         self.assertLessEqual(kept(0.0), 0.6 * len(ok))
+
+
+class FlexureMaterial(unittest.TestCase):
+    def test_steel_vs_printed_flexure_hinge(self):
+        # Hand (handcalc K + dead-band rule): steel hysteresis 0.04 mN << 1.2 mN
+        # keeps One-gram; printed 11-18 mN >> 1.2 mN loses it. Tolerance: steel
+        # keeps >= 70% of reference One-gram successes, printed <= 30%.
+        from ...approach import result
+        from . import sweep
+        self.assertLess(h.hinge_hysteresis(1e-4, 60., 6e-3), 0.0012 / 10)
+        self.assertGreater(h.hinge_hysteresis(0.03, 60., 6e-3), 0.0012 * 5)
+        cases = c.devices("development", 16)
+        ok = [cs for cs in cases if result(c.reference(cs), 3)["success"]]
+        def kept(label):
+            return sum(result(dict(sweep.variants(c.cheap(cs), "arch"))[label], 3)["success"] for cs in ok)
+        self.assertGreaterEqual(kept("M2_flexure60"), 0.7 * len(ok))
+        self.assertLessEqual(kept("M2_printed_flexure60"), 0.3 * len(ok))

@@ -324,6 +324,10 @@ SCENARIOS = {
     "full_free_labor": replace(FULL, hour=0.0),
     "full_gain_station": replace(FULL, station="gain", calib_min=5.0),
     "full_deadweight_station": replace(FULL, station="dead_weight", calib_min=6.2),
+    # Calib 17:17: if per-unit sensor gain is known to ~1% (vendor), run-time tare
+    # alone matches the station. Phidgets lists 3132 rated output 800 uV/V +- 800 nV/V
+    # (phidgets.com prodid=223, read 2026-12-16; unverified, no per-unit certificate).
+    "full_no_station": replace(FULL, station="none", calib_min=0.0),
     # A designed-for-assembly production case: larger batch and robot, long
     # station life, half the minutes, better yield. Not a forecast.
     "production": replace(FULL, batch=48, robot=48, station_units=800,

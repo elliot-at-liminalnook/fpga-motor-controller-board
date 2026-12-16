@@ -132,3 +132,10 @@ def voltage_headroom(max_I, r, feed, bus, r_scale=1.):
     ignored because precision families run at mm/s. Positive means the current
     loop never saturates, so a hot winding only costs heat, not control."""
     return bus - max_I * (r * r_scale + feed)
+
+
+def dither_ripple_ratio(f_low, f_high):
+    """Mass-dominated rotor: dither displacement x = F/(m (2 pi f)^2), so the
+    force ripple a dither leaves at the contact scales as 1/f^2. Returns the
+    predicted ripple ratio ripple(f_low)/ripple(f_high)."""
+    return (f_high / f_low) ** 2

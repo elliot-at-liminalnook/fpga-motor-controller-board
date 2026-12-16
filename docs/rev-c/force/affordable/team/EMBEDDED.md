@@ -267,6 +267,7 @@ the same per-family counts.
 | outer update jitter 0–50 / 0–100 / 0–200 µs | 0.958 each | One gram 3, 4, 3 | timing_jitter_n8 |
 | force shaping at 2 kHz / 1 kHz / 500 Hz / 250 Hz (position loop 4 kHz) | 0.958 each | One gram 4, 4, 3, 3 | timing_split_n8 |
 | force shaping 1 kHz + sensor 1 kSPS; 500 Hz + 500 SPS | 0.958 each | One gram 3 | " |
+| force shaping at 200 Hz / 100 Hz (position loop 4 kHz) | 0.958 / 0.931 | One gram 3 / 3, Squeeze 6 / 5 | timing_slow_n8 |
 | force sample 0.1 / 0.25 / 0.5 / 1 / 2 ms late | 0.958 each | One gram 4, 4, 3, 3, 3 | latency_n8 |
 | force sensor output 2 kSPS / 1 kSPS (law 4 kHz) | 0.958 | One gram 3 | " |
 | encoder data age 200 / 400 µs (default 100) | 0.958 | One gram 3 / 4 | " |
@@ -323,6 +324,21 @@ retune, which is not attempted here.
 7,200, 3,600 and 1,800 rad/s at 20, 10 and 5 kHz. That is 26.6×, 13.3× and 6.6×
 the position loop's 271 rad/s. The ≥5× cascade rule predicts no loss, and the
 sim agrees (`test_hand.CurrentLoopSeparation`).
+
+**Split-rate margin.** The force-shaping loop behaves like an integrator
+with gain ≈ omega = 95 rad/s, because comp ≈ 1/stiffness. Holding its output
+for T adds ~1.5 T of delay. Phase margin = 90° − 95 · 1.5 T:
+
+| shaping rate | 2 kHz | 1 kHz | 500 Hz | 250 Hz | 200 Hz | 100 Hz |
+|---|---|---|---|---|---|---|
+| margin | 86° | 82° | 74° | 57° | 49° | 8° |
+
+Every rate with margin ≥ 45° kept retention ≥ 0.9 in sim
+(`test_hand.SplitRate`). At 100 Hz the calc predicts near-instability, but sim
+kept 0.93 and lost only one Squeeze. The calc is conservative there,
+plausibly because of the lower near-contact rate (60 rad/s) and the comp
+clamp. (A 50 Hz attempt was rejected as an invalid parameter, force_div > 64,
+and is not a result.)
 
 **Gap: encoder delay.** The same damping model predicts only a 25° extra lag at
 1.6 ms (ζ_eff ≈ 0.48), yet the sim collapses to 0.10. A contact-loaded mode
@@ -527,7 +543,7 @@ Embedded bench (`precision.py` counts writes `opcounts.json`):
     revc/force/affordable/team/run python3 -B -m revc.force.affordable.team.embedded.precision identity 2
     revc/force/affordable/team/run python3 -B -m revc.force.affordable.team.embedded.precision counts
     revc/force/affordable/team/run python3 -B -m revc.force.affordable.team.embedded.precision score 8 native,f32,f32_naive_angle,q7.24,q11.20,q15.16
-    for w in inner jitter split skip; do revc/force/affordable/team/run python3 -B -m revc.force.affordable.team.embedded.timing 8 $w; done
+    for w in inner jitter split skip slow; do revc/force/affordable/team/run python3 -B -m revc.force.affordable.team.embedded.timing 8 $w; done
     revc/force/affordable/team/run python3 -B -m revc.force.affordable.team.embedded.lean 16 development
     revc/force/affordable/team/run python3 -B -m revc.force.affordable.team.embedded.lean 16 tune
     revc/force/affordable/team/run python3 -B -m revc.force.affordable.team.embedded.lean 8 development hpcb dither
@@ -543,7 +559,7 @@ Calculations:
     python3 -B -m revc.force.affordable.team.embedded.cycles
     python3 -B -m revc.force.affordable.team.embedded.hand
 
-Tests (21, all pass at 17:21):
+Tests (22, all pass at 17:27):
 
     revc/force/affordable/team/run python3 -B -m unittest revc.force.affordable.team.embedded.test_embedded revc.force.affordable.team.embedded.test_hand
 

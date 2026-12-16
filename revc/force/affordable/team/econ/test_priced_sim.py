@@ -11,7 +11,7 @@
    scales the reference's 600 N/m nominal), law spring 2600, pivot 150 N/m in both
    plant and law, no output friction. Hand: force per encoder count at the pad =
    2600 N/m x count length; must be below the 4.9 mN Touch tolerance (calib).
-5. If the 24-device run exists: retention recomputed by hand from the per-case
+5. For every 24-device run present (all, springs, geared): retention recomputed by hand from the per-case
    detail (reference AND candidate / reference, per family, then the mean over
    families with reference successes) matches the summary within 0.001.
 """
@@ -63,13 +63,16 @@ class PricedSim(unittest.TestCase):
         self.assertAlmostEqual(b.world["output_dry"], 0.008, delta=1e-12)
 
     def test_retention_by_hand(self):
-        summ = P.OUT / "priced_sim_24_0.csv"
-        det = P.OUT / "priced_sim_24_0_detail.csv"
-        if not summ.exists() or not det.exists():
+        files = [f for f in sorted(P.OUT.glob("priced_sim_24_0*.csv")) if "detail" not in f.name]
+        if not files:
             self.skipTest("24-device run not present")
-        rows = list(csv.DictReader(det.open()))
+        for summ in files:
+            self._check(summ, summ.with_name(summ.stem + "_detail.csv"))
+
+    def _check(self, summ, det):
+        rows = list(csv.DictReader(det.read_text().splitlines()))
         ref = {(r["device"], r["family"]): int(r["success"]) for r in rows if r["config"] == "reference"}
-        for s in csv.DictReader(summ.open()):
+        for s in csv.DictReader(summ.read_text().splitlines()):
             alt = {(r["device"], r["family"]): int(r["success"])
                    for r in rows if r["config"] == s["config"]}
             shares = []

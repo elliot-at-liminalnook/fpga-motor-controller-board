@@ -1,14 +1,14 @@
 # Mechanical architecture for an affordable finger (Investigator 1, `mech`)
 
-**Status: 17:30 EST 2026-12-16. Main results are in. The tune-population confirmation is queued (section 10).**
+**Status: 17:44 EST 2026-12-16. Main results are in and were confirmed on the tune population (section 10).**
 
 ## Conclusion
 
 **With a force sensor in the loop at the fingertip, the cheap motor's friction and backlash are almost invisible. What the contact feels is friction on the *contact side* of the series spring, chiefly the finger's own output hinge, together with transmission inefficiency and side loads on a deflection-type sensor.** Ranked by retained capability per dollar:
 
-1. **The finger's own output hinge is the decisive mechanical part, and the frozen bench silently idealizes it.** Without dither, output-hinge friction of 1–2 mN at the pad already removes some of the *$805 reference's own* One-gram successes (7 → 6 → 4 of 7, 16 devices). At 0.02 N the cheap gm28 finger loses One-gram completely. At 0.3 N it loses Track, and at 1 N nearly everything (0.09). Published ball-bearing friction (Koyo μ 0.0010–0.0015) under the ≈ 41 N capstan and contact load gives 3.5–5.3 mN (calculation), and a plain printed bushing ≈ 0.44 N (calculation, assumed μ). **Two working remedies:** (a) a crossed-strip steel *flexure* hinge with no Coulomb friction, pad stiffness ≤ about 50–100 N/m and about $1 of feeler stock; or (b) *motor dither*, which dissolves the dead band. With dither a small hinge friction actually **helps**: it filters the dither ripple (≈ 6.7 mN at the link, calculation). gm28 with dither scored One-gram 3/7 with a frictionless hinge and 8/7 with 20 mN of friction. The FIT0483 with dither tolerated only about 5 mN, because less ripple reaches its link (3.0 mN, calculation). **Hinge friction is therefore a design parameter to choose together with dither, and it is wrong to treat it only as a defect.** For the team's leading priced candidate (N20 + capstan, dither, Phidgets-like cell), a realistic bearing at 4 mN cost 0.010 retention (0.964 → 0.954). A pessimistic 14 mN cost 0.071 (One-gram 5/7), and a 150 N/m flexure cost 0.046 (Squeeze 10/14).
+1. **The finger's own output hinge is the decisive mechanical part, and the frozen bench silently idealizes it.** Without dither, output-hinge friction of 1–2 mN at the pad already removes some of the *$805 reference's own* One-gram successes (7 → 6 → 4 of 7, 16 devices). At 0.02 N the cheap gm28 finger loses One-gram completely. At 0.3 N it loses Track, and at 1 N nearly everything (0.09). Published ball-bearing friction (Koyo μ 0.0010–0.0015) under the ≈ 41 N capstan and contact load gives 3.5–5.3 mN (calculation), and a plain printed bushing ≈ 0.44 N (calculation, assumed μ). **Two working remedies:** (a) a crossed-strip steel *flexure* hinge with no Coulomb friction, pad stiffness ≤ about 50–100 N/m and about $1 of feeler stock; or (b) *motor dither*, which dissolves the dead band. With dither a small hinge friction actually **helps**: it filters the dither ripple (≈ 6.7 mN at the link, calculation). gm28 with dither scored One-gram 3/7 with a frictionless hinge and 8/7 with 20 mN of friction. The FIT0483 with dither tolerated only about 5 mN, because less ripple reaches its link (3.0 mN, calculation). **Hinge friction is therefore a design parameter to choose together with dither, and it is wrong to treat it only as a defect.** In a whole printed mechanism (section 11, 32 tune devices) both routes work: a steel flexure without dither scored 0.926, and a 14 mN bearing hinge with dither scored 0.935. A 4 mN bearing gets neither benefit (0.889–0.898). For the team's leading priced candidate (N20 + capstan, dither, Phidgets-like cell), a realistic bearing at 4 mN cost 0.010 retention (0.964 → 0.954). A pessimistic 14 mN cost 0.071 (One-gram 5/7), and a 150 N/m flexure cost 0.046 (Squeeze 10/14).
 2. **A backdrivable, efficient transmission (η ≥ 0.9; cable, capstan or a single stage).** At η = 0.8, calibrated retention fell to 0.92. At η = 0.5 it fell to 0.79, and a non-backdrivable drive (η ≤ 0.4) scored 0.58–0.73 and lost Squeeze. Choosing a cable over a worm or a long gear train costs no more money, only design effort.
-3. **A linear series spring of about 1.5–4 kN/m.** A cheap catalogue spring rated ±10% performs as well as the reference's progressive cable (0.93–0.96 against 0.96). Softer springs run out of the 8 mm travel (600 N/m: 0.67). Stiffer springs coarsen the force step per encoder count (12 kN/m: 0.84). Spring-rate errors from ×0.8 to ×1.6 left retention between 0.93 and 0.98 with no recalibration. This spring does **not** need individual calibration unless it is also the force sensor.
+3. **A linear series spring of about 2–3.5 kN/m.** A cheap catalogue spring rated ±10% performs at least as well as the reference's progressive cable: 0.976 against 0.964 on development, and on 32 tune devices **0.954 [0.917, 0.988] against 0.898** at a nominal 2 kN/m (≈ 2.3 kN/m as built). That is the largest single gain any mechanical change produced in this study, and the cause is not yet explained. The hand-calculated travel floor (2.75 kN/m) predicted this window. Softer springs run out of the 8 mm travel (600 N/m: 0.67). Stiffer springs coarsen the force step per encoder count (12 kN/m: 0.84). Spring-rate errors from ×0.8 to ×1.6 left retention between 0.93 and 0.98 with no recalibration. This spring does **not** need individual calibration unless it is also the force sensor.
 4. **A folded double-parallelogram guide wherever force is read from a flexure's deflection.** At sensing stiffness (2.6 kN/m) a single parallelogram reads 4.3% of F wrong per 1.8 N of side load. The double guide cuts this to 0.05%. Extra cost: four more feeler-gauge blades (≈ $1–2).
 5. **Precision gears and anti-backlash parts buy little, and a constant preload spring hurts.** (Most effects in this item are inside the 16-device bootstrap interval of the baseline, 0.906–1.0, so "little" means "not resolved".) Backlash up to 130 µm was invisible, and 300 µm cost 0.035. A printed two-stage spur train (Monte Carlo median 0.86 mm at the pad) would cost about 0.08–0.12. Motor-side dry friction from 0.02 N to 0.3 N changed nothing, and 1–3 N cost 0.02–0.07 when calibrated. The stick-slip ratio (kinetic/static 0.5–1.0) changed nothing.
 
@@ -149,11 +149,63 @@ Same sets on `cheap(case,"micro")` (bench dry 2.82 N at the pad, η 0.6, gap 130
 
 At 2.8 N of motor-side friction the gearbox's efficiency hardly changes the result. One-gram is limited by the friction itself, and dither is what restores it (1/7 → 6/7). Touch, Fragile, Hold, Squeeze and Track survive every variant except the extreme non-backdrivable nominal one. With dither the tolerable hinge friction for this motor is about 5 mN. Only 3.0 mN of dither ripple reaches its link (calculation J, using the large reflected mass of 3.87 kg).
 
-### 10. Confirmation on the `tune` population (pending, queued)
+### 10. Confirmation on the `tune` population (32 other devices, simulation)
+
+Reference successes on tune: Touch 32, Fragile 32, One-gram 18, Hold 32, Squeeze 25, Track 32 (`confirm_gm28_n32_tune.csv`).
+
+| variant (gm28 cheap) | tune ret. [95% CI] | One-gram kept | notes |
+|---|---:|---:|---|
+| base (progressive cable) | 0.898 [0.861, 0.937] | 7/18 (0.39) | One-gram already fails the 75% floor |
+| hinge 2 mN | 0.907 | 8/18 | no change for gm28 |
+| hinge 20 mN | 0.843 [0.833, 0.867] | 1/18 | **confirmed** |
+| η 0.5 calibrated | 0.831 [0.786, 0.878] | 3/18 | Squeeze 22/25, Track 30/32: **confirmed** |
+| backlash 600 µm | 0.861 [0.80, 0.917] | 7/18 | Squeeze 21/25, Touch 30/32: **confirmed** |
+| linear 3 kN/m | 0.926 [0.886, 0.963] | 10/18 (0.56) | better than progressive (also 0.976 on dev; see below) |
+| flexure hinge 100 N/m | 0.910 [0.867, 0.95] | 9/18 | acceptable |
+
+Reference One-gram with hinge friction on tune (`refout_tune32.csv`): 18 → 14 at 1 mN, 14 at 2 mN and 10 at 5 mN. The effect is weaker than on development (7 → 6 → 4 → 3) but has the same sign and order.
+
+**A plain linear spring at the travel-limited stiffness is at least as good as the progressive cable.** Development, 16 devices, nominal 2,000 / 2,500 / 3,000 / 3,500 N/m (device values ×1.14): 0.976 / 0.976 / 0.976 / 0.952, against 0.964 for the progressive cable; Squeeze 14/14 instead of 13/14. This window agrees with hand calculation B applied *per device* (`team/mech/travel_check.py`, test `LinearSpringWindow`). Hand travel at 4.5 N is within 15% of the simulated Squeeze travel on all 16 development devices. At 2 kN/m it flags only device 6 (9.7 mm hand, 9.3 mm sim), which fails in the sim. At 1.5 kN/m it flags 3 of the 5 devices that fail. The earlier single worst-case floor of 2.75 kN/m was conservative, because it combined the worst gap with the worst object. That combination does not occur on any of these devices. The stiff side of the window comes from the encoder-step argument (12 kN/m loses One-gram). **Tune, 32 devices (`linear_gm28_n32_tune.csv`):** progressive 0.898 [0.861, 0.937]; linear nominal 2,000 N/m **0.954 [0.917, 0.988]** (One-gram 13/18 kept, Squeeze 25/25); 2,500, 3,000 and 3,500 N/m all 0.926 [0.886, 0.963]. The lower bound at 2 kN/m clears 0.90 on this population, and One-gram (0.72) comes within reach of the 75% floor. *Partly explained (`team/mech/why_linear.py`, tune, One-gram only, 18 reference successes; `why_linear_tune32.csv`):*
+
+| plant spring | controller's spring constants | One-gram kept | median step error, gf |
+|---|---|---:|---:|
+| progressive | progressive (baseline) | 7 | 0.263 |
+| progressive | linear 2 kN/m (wrong) | 9 | 0.180 |
+| linear 2 kN/m | progressive (wrong) | 11 | 0.171 |
+| linear 2 kN/m | linear 2 kN/m | 13 | 0.123 |
+
+Both halves contribute. A linear spring in the plant helps even when the controller is given the wrong (progressive) constants. Linear constants in the controller help even on the progressive plant. The controller therefore seems better matched to a constant-rate spring, and a softer effective rate near 1 gf also helps. The encoder-step argument alone predicts too little (3.3 against 3.8 mN per count). The mechanism inside the controller is not identified. **Train, 32 devices (`linear_gm28_n32_train.csv`):** progressive 0.910 [0.865, 0.954]; linear nominal 2,000 / 2,500 / 3,000 / 3,500 N/m 0.938 / 0.948 / 0.948 / 0.912 (One-gram kept 0.62 / 0.69 / 0.69 / 0.50 of 16). On the FIT0483 model without dither (development 16, `linear_micro_n16.csv`) the linear spring restores Squeeze (13 → 15/14) but not One-gram (1/7), which is limited by the motor's own friction: 0.845 → 0.857. On all three gm28 populations a linear spring at 2–3 kN/m nominal beats the progressive cable by +0.01 to +0.06. Each gain alone is inside its 32-device interval, but the sign is the same on all three populations.
+
+### 11. Whole printed mechanisms (simulation, `arch` set, everything calibrated at a station)
+
+Common to all rows: linear catalogue spring at a nominal 3 kN/m, built 10% stiff and *measured*, so the controller knows it; printed capstan η = 0.93; 100 µm free play; motor friction ×2. Only the hinge and the dither differ.
+
+| variant | dev 16 | tune 32 | notes |
+|---|---:|---:|---|
+| cheap baseline (reference mechanics) | 0.964 [0.905, 1.0] | 0.898 [0.861, 0.937] | |
+| **M2: steel crossed-strip flexure hinge, 60 N/m** | **0.976 [0.926, 1.0]** | 0.907 [0.869, 0.944] | One-gram 8/7 dev, 8/18 kept tune |
+| M2 with a *printed plastic* flexure (hysteresis ≈ 14 mN dead band) | 0.833 | 0.870 [0.843, 0.906] | One-gram 0/7 dev, 4/18 tune |
+| M1: 2 ball bearings, 4 mN | 0.952 [0.889, 1.0] | 0.898 [0.861, 0.935] | One-gram 5/7 dev |
+| M1 + gm28 dither | 0.881 | 0.880 | dither ripple hurts One-gram |
+| M1, 14 mN, + dither | 0.905 | 0.907 | |
+
+The spring in this set ends up at about 3.8 kN/m (nominal 3 kN/m × 1.14 device × 1.1 build), above the best 2.3 kN/m found in section 10. A rerun at nominal 2 kN/m (`arch2`, `arch2_gm28_n16.csv`, `arch2_gm28_n32_tune.csv`) gave:
+
+| variant (2 kN/m nominal) | dev 16 | tune 32 |
+|---|---:|---:|
+| M2 steel flexure 60 N/m | 0.976 [0.926, 1.0] | **0.926 [0.886, 0.964]** |
+| M2 printed flexure | 0.833 | 0.852 [0.833, 0.880] |
+| M1 bearings 4 mN, no dither | 0.905 | 0.889 [0.853, 0.926] |
+| M1 bearings 4 mN + dither | 0.905 | 0.898 |
+| M1 bearings 14 mN + dither | 0.952 | **0.935 [0.896, 0.971]** |
+
+Both best variants beat the reference-mechanics cheap baseline on tune (0.898). The two routes to One-gram are a steel flexure without dither, or a bearing hinge *with enough friction to filter* the dither. A 4 mN bearing sits in between and gets neither benefit.
+
+*Hand calculation K (ASSUMED loss factors).* A flexure's material hysteresis behaves like a contact-side dead band of about η_m·k·x. For 60 N/m and 6 mm of pad travel that is 0.04 mN for spring steel (η_m ≈ 1e-4) and 11–18 mN for printed PLA or PETG (η_m ≈ 0.03–0.05). The printed row uses 14 mN as a Coulomb dead band, which only approximates rate-independent material hysteresis. **The flexure hinge must be metal.**
 
 ## Hand calculations (independent of the bench)
 
-Code: `team/mech/handcalc.py`. Output: `revc/out/affordable/team/mech/handcalc.json`. Tests: `team/mech/test_mech.py`, 11 tests, all pass (`run python3 -B -m unittest revc.force.affordable.team.mech.test_mech`, about 7 s).
+Code: `team/mech/handcalc.py`. Output: `revc/out/affordable/team/mech/handcalc.json`. Tests: `team/mech/test_mech.py`, 15 tests, all pass (`run python3 -B -m unittest revc.force.affordable.team.mech.test_mech`, about 25 s). Every test compares a hand calculation with the bench or a direct integration, using a stated tolerance.
 
 **A. Guided-blade side-load coupling.** Transverse stiffness of a guided pair is 12EI/L³. An axial load P adds about 1.2P/L, so a deflection reading gains a bias of 1.2·P·d/L. Face blades (2 × 0.002″, L = 18.8 mm) at 0.25 mm and 1.8 N: linear 2.93 gf, exact beam 2.89 gf, paused agent's elastica (`evidence/blades.csv`) 2.894 gf; agreement within 3% (test). In a folded double parallelogram with the same net stiffness, one stage carries +P and the other −P, so the first order cancels. At *face* stiffness (100 N/m) the residual is −0.07/−0.26/−0.85 gf at P = 0.5/1/1.8 N, against +0.81/+1.62/+2.89 gf for single blades, because the second-order term (1.2P/L)/k_stage is not small. At *sensing* stiffness (0.006″ × 19 mm, 2.62 kN/m) the residual is 0.05% of F against 4.3% for single blades, about 90× better (test ≥ 50×). The compressed stage buckles at 82 N, against 41 N for a single guide. A sliding guide adds μP directly: 18 gf at an assumed μ = 0.1 and 1.8 N.
 
@@ -169,7 +221,9 @@ Code: `team/mech/handcalc.py`. Output: `revc/out/affordable/team/mech/handcalc.j
 
 **G. Capstan.** No slip requires (T0 + T/2)/(T0 − T/2) ≤ e^{μθ}. For T = 19.7 N (4.5 N × 35 mm / 8 mm drum) and an assumed μ = 0.1, 3 wraps need T0 ≥ 13.4 N, and 1 wrap needs 32.4 N. Pinning the cable removes the slip condition. Steel cable 0.3 mm × 100 mm (assumed E = 200 GPa): 141 kN/m, more than 30 times the series spring, so cable stretch does not limit precision. **The pretension loads the output bearing (H), which is why a flexure hinge or a low-pretension pinned cable matters.**
 
-**H. Hinge friction** and **I. crossed-strip pivot**: see section 1.
+**H. Hinge friction** and **I. crossed-strip pivot**: see section 1. **J. Dither ripple at the link**: see section 7. **K. Flexure material hysteresis**: see section 11.
+
+**Simulation results with no dedicated hand-calculation test (documented gap):** the efficiency sweep (2, 9), the dry-friction sweep (3), the preload sweep (8), the spring-mismatch rows and the tolerance Monte Carlo and architecture rows (1, 11). Their mechanisms are argued in the text but not checked to a tolerance. The backlash sweep is checked only for its steady-push invariance (test `BacklashSteadyPush`, 2 mN).
 
 ## Failed hypotheses (preserved)
 
@@ -180,7 +234,8 @@ Code: `team/mech/handcalc.py`. Output: `revc/out/affordable/team/mech/handcalc.j
 5. **"A constant preload spring removes backlash losses."** At 300 µm, a 0.3 N preload lowered retention from 0.929 to 0.841.
 6. **"Hinge friction is always harmful."** With motor dither, 20 mN of hinge friction raised gm28 One-gram from 3/7 to 8/7.
 7. **"A stiffer series spring is always better for precision."** 12 kN/m lost One-gram (4/7) and Fragile (14/16) against 1.5–4 kN/m.
-8. **"A double parallelogram removes side-load coupling for any blade."** At the soft 100 N/m face it reduced coupling only 3–12×; the second-order residual was −0.85 gf at 1.8 N. It works (90×) only at sensing stiffness.
+8. **"Dither helps any mechanism."** On the gm28 M1 mechanism (4 mN bearings), dither lowered retention from 0.952 to 0.881 (One-gram 5/7 → 3/7 retained).
+9. **"A double parallelogram removes side-load coupling for any blade."** At the soft 100 N/m face it reduced coupling only 3–12×; the second-order residual was −0.85 gf at 1.8 N. It works (90×) only at sensing stiffness.
 
 ## Candidate mechanisms and parts cost (per finger, batch of 8)
 
@@ -192,7 +247,7 @@ Sources: prices in `revc/force/affordable/prices.csv` (checked 2026-12-16) and `
 | Ball-bearing hinge (reference) | 2 × MR126ZZ, $7.00 (shop.csv, listed) | 4 min | keeps 1, 2, 4, 5, 10; loses One-gram at ≥ 2 mN | sim |
 | Plain printed bushing hinge | ≈ $0.20 allowance | 2 min | **loses** Track and Fragile (≈ 0.44 N) | calc + sim: reject |
 | Cable/capstan drive, η ≥ 0.9 | reference budget $22 machined drum + $7 cable (shop.csv); printed drum ≈ $2 allowance; braided line about $0.13/m (search listing, 100 m $12.86) | 15–25 min | +0.24 to +0.38 vs η ≤ 0.4 | sim |
-| Linear catalogue series spring 1.5–4 kN/m (±10%) | ≈ $1 allowance (no quote) | 5 min | equals progressive cable; no calibration needed | sim |
+| Linear catalogue series spring 2–3.5 kN/m (±10%) | ≈ $1 allowance (no quote) | 5 min | equals or beats the progressive cable (+0.012 dev, +0.028 tune); no calibration needed | sim + travel calc |
 | Folded double-parallelogram sensing guide (8 × 0.006″ blades) | ≈ $2.25 (half a $4.50 feeler) | +15 min, $11 | Hold under 1.8 N side load (fail → pass) | calc + sim |
 | Precision or molded gears instead of printed | allowance | — | +0.05–0.08 vs printed | calc (MC) + sim |
 | Constant preload spring against backlash | ≈ $1 allowance | 5 min | **negative**: 0.929 → 0.841 at 0.3 N | sim: reject |
@@ -204,29 +259,55 @@ Mechanism cost is a minor part of the installed price, and **labour dominates it
 
 | Architecture | Parts | Labour | ≈ installed mech. $ | Capability evidence (sim) | Where it fails |
 |---|---:|---:|---:|---|---|
-| M1. Reference mechanics, printed: printed capstan drum + braided line, 2 × MR126ZZ ($7 listed) with pinned cable and low pretension, printed link and frame, linear catalogue spring 2–4 kN/m, reference-style face | ≈ $14 | ≈ 60 min, $45 | **≈ $59** | gm28: spring 0.93–0.96, η ≥ 0.9 0.964; hinge 4 mN: candidate 0.954 with dither | non-dithered One-gram if hinge friction > 1 mN |
-| M2. Flexure-hinge finger: as M1 but a crossed-strip 0.004″ steel hinge (≤ 50–100 N/m) instead of bearings | ≈ $8 | ≈ 70 min, $53 | **≈ $61** | guide 50 N/m: 0.964 (the bench default is exactly this case); keeps non-dithered One-gram | out-of-plane stiffness, fatigue, strip buckling unless loaded in tension (not modelled) |
+| M1. Reference mechanics, printed: printed capstan drum + braided line, 2 × MR126ZZ ($7 listed), printed link and frame, linear catalogue spring 2–3 kN/m, reference-style face; **with motor dither and a hinge friction of about 14 mN** (bearing preload or a seal) | ≈ $14 | ≈ 60 min, $45 | **≈ $59** | whole mechanism, calibrated, 14 mN + dither: dev 0.952, tune 0.935 [0.896, 0.971] (section 11) | 4 mN without enough ripple filtering: 0.889–0.898; non-dithered One-gram needs ≤ 1 mN |
+| M2. Flexure-hinge finger: as M1 but a crossed-strip 0.004″ **steel** hinge (≤ 50–100 N/m) instead of bearings | ≈ $8 | ≈ 70 min, $53 | **≈ $61** | whole mechanism, calibrated: 0.976 [0.926, 1.0] dev (section 11); keeps non-dithered One-gram; a printed-plastic hinge drops to 0.833 | out-of-plane stiffness, fatigue, strip buckling unless loaded in tension (not modelled) |
 | M3. M1 or M2 plus a folded double-parallelogram *sensing* guide for a deflection (Hall) force sensor | + ≈ $2.25 | + 15 min | **+ ≈ $14** | 1 N hold under 1.8 N side load: fails → passes (calc + sim) | needs individual gain calibration (spring ±10–45%) |
 | ✗ Printed two-stage spur gears + plain bushing hinge | ≈ $3 | 40 min | ≈ $33 | backlash ≈ 0.86 mm (MC) → ≈ 0.85; bushing 0.44 N → Track 0/16 | **rejected** |
 | ✗ Worm or other non-backdrivable drive | — | — | — | η ≤ 0.4: 0.58–0.73, Squeeze 0–6/14 | **rejected** |
 
 The about $60 mechanical share leaves roughly $90 of the $150 primary target for the motor, the force sensor, the drive electronics share and calibration (see econ). The $25 and $50 tiers cannot carry even this mechanism, given its labour allowance, unless assembly falls well below an hour. That is an economics question, not a mechanical one.
 
+## Ranked next experiments
+
+1. **Re-score every candidate *and the reference* with a realistic hinge** (`world.output_dry` 0.004 and 0.014 N), in the protocol's same-boundary rule. The adversary has started this (17:21): reference One-gram fell from 25 to 14 of 48, so the family becomes unresolved.
+2. **Model a crossed-strip pivot properly**: centre shift, out-of-plane and axial stiffness, and strip stress under the cable load. Then replace the `guide_k` proxy, and verify the stiffness constant against a compliant-mechanism text or a beam-FE script.
+3. **Families 6–9 with a deflection-type sensor**: put the side-load coupling 1.2·P·d/L (single guide) or the residual (double) into the manip model's sensor during lift and slip.
+4. **Co-tune dither and hinge friction**, scaled by the calculated ripple at the link, for each drive (gm28: 6.7 mN, FIT0483: 3.0 mN). Find the window on tune devices.
+5. **Direction-dependent (worm) friction model** to replace the symmetric `per_load` approximation, if a self-locking drive is ever reconsidered for a holding-only finger.
+6. **Physical check (owner, later):** measure the breakaway torque of an MR126ZZ hinge under a 40 N radial load and the hysteresis of a 0.004″ crossed-strip pivot. These two numbers decide between M1 and M2.
+
+## Open questions
+
+- Does any real ball-bearing hinge reach the ≤ 1 mN at the pad that non-dithered One-gram needs? Seal and grease drag are not in the Koyo coefficient.
+- Is One-gram (0.25 gf step) a meaningful capability given that it depends on a ≤ 1 mN hinge, which the $805 design may not have had physically?
+- Is the bench's 8 mm travel limit set by the test objects (2.5–6.5 mm indentation) or by the finger? It decides the minimum series stiffness.
+
+## Items for the integrator
+
+- **[INTEGRATOR]** The frozen bench's `output_dry = 0` is an idealization that favours every non-dithered design, the reference included. Decide whether the final comparison gives both sides a realistic hinge (my suggestion: 4 mN nominal and 14 mN pessimistic, ball bearings under about 41 N) or a flexure.
+- `cheap()` devices with index 4, 5, 11 and 12 inherit the reference's gear presliding (motors 16:56). My development rows include them.
+- My sweep code accepts only train, tune and development (assertion). No transfer or choice device was used.
+
 ## What these checks do not cover
 
 - The bench keeps the reference's in-line bridge force sensor. Every conclusion here assumes an equivalent in-loop force reading at the fingertip. Without one, motor-side friction is fully visible (D).
 - Families 6–9 are absent. Side-load coupling (A, section 6) was tested only by injecting a lateral force into a 1 N hold.
-- The flexure hinge is represented by a grounded linear spring (`guide_k`) with zero friction. Flexure hysteresis, creep (relevant for printed plastic), out-of-plane compliance and fatigue are not modelled. The cross-pivot stiffness constant is bracketed, not verified.
+- The flexure hinge is represented by a grounded linear spring (`guide_k`) with zero friction. Printed-plastic hysteresis is approximated as a Coulomb dead band (section 11). Creep, out-of-plane compliance, centre shift of a crossed-strip pivot and fatigue are not modelled. The cross-pivot stiffness constant is bracketed, not verified.
 - Friction is symmetric. Real worms are direction-dependent. Wear, temperature and lubrication are not modelled.
 - Bearing and bushing friction coefficients, process tolerances and the capstan μ are **assumptions**. There are no physical measurements.
-- 16 development devices. One-gram is unsupported (7 reference successes) and has no confidence intervals. Simaudit reports that geared One-gram margins under about 1 gf are not timestep-converged. The gm28 results here move by less than 0.03 gf.
+- Mostly 16 development devices, with key rows confirmed on 32 tune devices. One-gram is unsupported (7 and 18 reference successes). Bootstrap intervals are in `summary_ci.csv`. No transfer or choice devices were used. Simaudit reports that geared One-gram margins under about 1 gf are not timestep-converged. The gm28 results here move by less than 0.03 gf.
 
 ## Reproduce
 
 ```sh
-# sets: friction backlash efficiency series mismatch output sliding preload combo hingeflex mc mcwide gain
+# sets: friction backlash efficiency series linear mismatch output outdither sliding preload combo hingeflex mc mcwide arch confirm gain
+# optional 4th argument: population (development default; tune or train allowed)
 revc/force/affordable/team/q python3 -B -m revc.force.affordable.team.mech.sweep friction gm28 16
+revc/force/affordable/team/q python3 -B -m revc.force.affordable.team.mech.sweep confirm gm28 32 tune
 revc/force/affordable/team/run python3 -B -m revc.force.affordable.team.mech.refout 16
+revc/force/affordable/team/run python3 -B -m revc.force.affordable.team.mech.refout_tune
+revc/force/affordable/team/q python3 -B -m revc.force.affordable.team.mech.candidate_hinge 16
+revc/force/affordable/team/run python3 -B -m revc.force.affordable.team.mech.summarize
 revc/force/affordable/team/run python3 -B -m revc.force.affordable.team.mech.handcalc
 revc/force/affordable/team/run python3 -B -m revc.force.affordable.team.mech.sideload
 revc/force/affordable/team/run python3 -B -m unittest revc.force.affordable.team.mech.test_mech
