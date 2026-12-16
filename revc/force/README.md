@@ -641,3 +641,15 @@ python3 -B -m unittest revc.force.tests.test_shadow_arm
 ```
 
 For individual replays pass `--only shadow_bridge`, `--only shadow_arm` or `--only shadow_fault`. Only `reader=1` uses the optical signal for pressure. `valid_before` tests the previous 18 ms before the injected sample fault or frame 9200 for the other comparisons. `trip_delay_ms` uses that reference time. Use the respective grant times for authorization failures. The outer arm latch indicates a commanded retreat. Compare it with actual drive denial and measured contact in the simulation.
+
+## Test a thin guide and place the sensor
+
+The [steel guide study](../../docs/rev-c/force/FOIL.md) uses a static two-strip calculation and a separate moving simulation. The moving version uses the estimated mass, normal spring rate and resistance to tilt. It omits tangential loads.
+
+```sh
+python3 -B -m revc.force.foil_study
+python3 -B -m revc.force.foil_stage
+python3 -B -m unittest revc.force.tests.test_foil
+```
+
+`foil_cases.csv` uses centre calibration minus actual load for `centre_gf`. In `foil_stage.csv`, `axis` uses the edge reader algorithm with the sensor physically near the middle. The short reach group changes both speed and gap. Count the initial calibration rejections separately using `calibration.gate.raw_accepted` in the JSON records.
