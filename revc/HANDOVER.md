@@ -1,5 +1,7 @@
 # Compare delivered pressure, load support and safe release
 
+The [moving current measurement comparison](../docs/rev-c/force/RECEIVER.md) uses physical units. Preserve the [input logic tests](../docs/rev-c/force/OFFSET.md) and the wrong-scale case. Use the 3.3 V reference setting on both processor paths when running this model. Check raw faults before compensation. The timing sweep assumes a slower response than the proposed input circuit.
+
 **Compare both [executed current loops](../docs/rev-c/force/CLOCK.md) when changing sensors.** Preserve the [shared-offset reversal](../docs/rev-c/force/TIMING.md) and test unseen response times. Keep fault checks on raw data. The paired motor tests still model command service, analog inputs, force processing and contact.
 
 **Current work follows the [precision force plan](../FORCE-PLAN.md).** Use the [new checks](force/README.md) for this branch. The earlier recommendations and receipt below describe the checkpoint at `e33eba8`. The [extended clamp test](../docs/rev-c/force/CLAMP.md) separates settling from the response to small adjustments.

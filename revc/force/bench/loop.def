@@ -175,3 +175,6 @@ FIELD(fine_wait, 0.)     // frames of target history to align with pressure
 FIELD(fine_span, 0.)     // N, nominal range of a small correction
 FIELD(fine_touch, 0.)    // optional fixed V/N in segments beginning at <= 0.1 N
 FIELD(fine_roll, 0.)     // Hz, optional second filter on pressure error
+
+// Fixed 150 mV/A, 3.3 V ADC scale. Preserve the original 8 A bounds.
+FIELD(physical_adc, 0.)

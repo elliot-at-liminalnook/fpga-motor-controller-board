@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F18 · engineering experiment, December 16 UTC.** Use separate checks on [raw phase groups](docs/rev-c/force/OFFSET.md) ahead of offset removal. Carry the physical current scale through both implementations. A mismatched scale made both sensors agree while the simulated motor drew 10% too much. The [quieter shunt trial](docs/rev-c/force/RECEIVER.md) helped read current at 4 N. It left the same seven failed combinations of grip force and device. Keep the contact sensor and travel tests. No hardware selection.
+
 **D-F17 · engineering experiment, December 16 UTC.** Compare current controllers with [executed arithmetic and a moving load](docs/rev-c/force/CLOCK.md). Preserve raw phase and redundant samples for faults. Test subtraction of common offset before feedback and [learned timing](docs/rev-c/force/TIMING.md). A shared error reversed the smallest motor current in seven simulations. Processor choice still depends on measured timing, protection and total cost. No specific analog input or logic is approved.
 
 **D-F16 · engineering experiment, December 16 UTC.** Use a [gentler start to the lift](docs/rev-c/force/TAKE_WEIGHT.md) before asking for a higher grip force. Test the two choices separately. Include grip limits, vertical clearance, sag, slip and absolute pressure on each side when interpreting a precise change under load. A good estimate of contact stiffness cannot establish the available friction.

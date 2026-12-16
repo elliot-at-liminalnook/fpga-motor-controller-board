@@ -1,0 +1,169 @@
+{
+  "calls": [
+    {
+      "axes": 1,
+      "frames": 60800,
+      "peak_instructions": 693,
+      "request": "aee56f44589cb8596f47988e0112c359c861dbec4ae129a7b9b3699f023e9058",
+      "response": "44e44b2c63f3d1e441710fcbc000def4f370a445a4fcef27e4449f4705575bad"
+    },
+    {
+      "axes": 1,
+      "frames": 16800,
+      "peak_instructions": 693,
+      "request": "7186fb5b696777d8605f4322c0c251480274c5d984ecb7787c15477814de3594",
+      "response": "c18d19c3136bc07cab169f60c96039646f73ac6b244862e882efb3d4ea8fc3d7"
+    },
+    {
+      "axes": 1,
+      "frames": 33800,
+      "peak_instructions": 693,
+      "request": "8c2eb49e1da8f7de335eb7a4b757d42920d2e5660f37f63c02321be26e1c82fa",
+      "response": "fda948f32f07b8fbccf71145bf55ad0bdfa647e5cc37ca068cb7cc5404cd0c64"
+    },
+    {
+      "axes": 1,
+      "frames": 52800,
+      "peak_instructions": 693,
+      "request": "7cb1c84023e786478a5962f66e282c49d860e8882e947b215d239913e6df59b5",
+      "response": "eeb0067f34ae0830bcf6b7a57238c50103a7b6e6f50d8df1f5a835eebae2a303"
+    },
+    {
+      "axes": 1,
+      "frames": 60800,
+      "peak_instructions": 693,
+      "request": "166f7688ac03fbd0e9e06c93367d5171b5bc40f87fc7cd1c9cb84e88187a297c",
+      "response": "51f8658105307b536b07ebfcd8c62680aab5935bec195275475b63ec806967b4"
+    },
+    {
+      "axes": 1,
+      "frames": 16800,
+      "peak_instructions": 693,
+      "request": "600a3e98665a0c40f2c4bbcfad65b19f41e2d9c838d10f91aaffe8a8db0379bf",
+      "response": "0479dcb8227b7ab547be5b58c95db3894f6db4bb80c496d6a1526a0c0b4e16a2"
+    },
+    {
+      "axes": 1,
+      "frames": 33800,
+      "peak_instructions": 693,
+      "request": "9976cdfc652dfeedd96dcb4d5072edb749e5d55d5f1eb10922ae2a8eb2bfa250",
+      "response": "36b5b1fc7af83c022b9ad070a6456bfe8db3d9a891fcbd065684bec6c6808bf0"
+    },
+    {
+      "axes": 1,
+      "frames": 52800,
+      "peak_instructions": 693,
+      "request": "2dceb39deb670e9d7dda4a4febc1fe6ae66e988d79619cce6a21fea2d9d929e8",
+      "response": "784c2c59c297f52a413e37715ce665ad58cb46dec914d4b49b5df588af859588"
+    },
+    {
+      "axes": 1,
+      "frames": 67600,
+      "peak_instructions": 693,
+      "request": "2e96bdabbe09ff68c8dcd3e64cc6b79fdb29b496bc36928770236af4e945cf3a",
+      "response": "97ad77b25f862eb6b742772b6fe7d49e7de232673fe649806c799b84a890693c"
+    },
+    {
+      "axes": 1,
+      "frames": 16800,
+      "peak_instructions": 693,
+      "request": "d7e485d8351092a1b10816679507e2eb1136315b82475a1422916747e911a700",
+      "response": "9b904f0a98ed16d2b754cc77ac9d9beb9b167b755ead2c00c70aca251ff69988"
+    },
+    {
+      "axes": 1,
+      "frames": 37200,
+      "peak_instructions": 693,
+      "request": "3fc74b8325b4b799735bbf526d78a36cc82b763f98411386bf308e101875ee44",
+      "response": "dca127ed271022da58c89cb81af36ed6bc29024cd37abb215ec3ed5df7953dbe"
+    },
+    {
+      "axes": 1,
+      "frames": 59600,
+      "peak_instructions": 693,
+      "request": "090757070194d5d166519c6224469cac6f8afda1fe0fc686661fd272d35c41a6",
+      "response": "f2ff89b9d6bbc0a6b7ff9741c4d24de7b52cbdcb673c1bf334a8af2e51af8b4f"
+    },
+    {
+      "axes": 2,
+      "frames": 107200,
+      "peak_instructions": 693,
+      "request": "15714c3d494f571bfdca47503640f72001aa1404c76abc6df601d4fc0cd5bc0d",
+      "response": "8d6647ec8479f0481c52b286b66aacd0a58818d3f5dd4dc0b850f207d7f790db"
+    },
+    {
+      "axes": 2,
+      "frames": 72400,
+      "peak_instructions": 693,
+      "request": "a8731113eccdec534308ede1daca2e19942247115364caa93f27c21ce92958e6",
+      "response": "bb545a02c9b8344bffd51dffbd4be90b05bb7913f1c4de32718000024dad6d87"
+    },
+    {
+      "axes": 2,
+      "frames": 161400,
+      "peak_instructions": 693,
+      "request": "b99334f509d29a0b1fc2034d9b65a93a25e21fc589d2626375646f8a3569a067",
+      "response": "8f5f152f4c9a249d462bc42beada7ade5dd77724fa2e02db5cd9eb80d59b2aaa"
+    },
+    {
+      "axes": 2,
+      "frames": 161400,
+      "peak_instructions": 693,
+      "request": "7e3f66160017516770e0428a40b4eb20a25dac0d0f1e14ad2a896e96e3b03261",
+      "response": "e91ca8e7a1c5bb7faf51adf04464e7a6fd2cbadf7265830a3d42dc0c43f2fa31"
+    }
+  ],
+  "compiler": [
+    "clang-23",
+    "--target=thumbv7em-none-eabi",
+    "-mcpu=cortex-m4",
+    "-mthumb",
+    "-mfpu=fpv4-sp-d16",
+    "-mfloat-abi=hard",
+    "-std=c11",
+    "-O3",
+    "-ffp-contract=off",
+    "-ffreestanding",
+    "-fno-builtin",
+    "-fno-unwind-tables",
+    "-fno-asynchronous-unwind-tables",
+    "-nostdinc",
+    "-Werror",
+    "-Wall",
+    "-Wextra",
+    "-c"
+  ],
+  "host": [
+    "g++",
+    "-B/usr/bin/",
+    "-std=c++17",
+    "-ffp-contract=off",
+    "-O2",
+    "-Wall",
+    "-Wextra",
+    "-Werror",
+    "-I/arch/usr/include",
+    "-L/arch/usr/lib",
+    "-I.",
+    "-DFORCE_M4",
+    "-O3",
+    "thumb.cpp",
+    "-l:libunicorn.so.2",
+    "-o",
+    "experiment"
+  ],
+  "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+  "program": {
+    "ABI": "9760ebee1faaa7c106f801ed2f246a54512c6a6cedcff00cf3b8f3c731827320",
+    "disassembly": "aa7663b506ffb8a6906d2d93a378d0c71dd7b1df806d67eb113244b44ad7e46f",
+    "object": "32b184d530d6fba660e30a638e74a7a3f5b317884808e4ea9938e3ddd81ef035",
+    "size": 2936,
+    "step": "137752e043822216c54bf76a9e4d0497b34631009cc95184dbebdce9e6c5d6a1"
+  },
+  "tools": {
+    "clang-23": "clang version 23.1.7",
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+    "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+  }
+}

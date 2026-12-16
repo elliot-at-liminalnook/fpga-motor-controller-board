@@ -126,3 +126,9 @@ FIELD(fine_base, 0.)       // command at start of segment
 FIELD(lace_peak, 0.)      // largest guide spring force this frame in N
 FIELD(lace_travel, 0.)    // largest guide spring shortening this frame in m
 FIELD(lace_count, 0.)     // number of seated guide springs at frame end
+
+// Physical current sampling diagnostics, per 50 microsecond frame.
+FIELD(frozen_inputs, 0.)    // primary samples during a switching hold
+FIELD(over_range, 0.)      // readings beyond assumed linear range
+FIELD(peak_sensor_A, 0.)
+FIELD(current_fault, 0.)   // raw status from the two current calculators

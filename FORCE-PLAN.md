@@ -64,6 +64,8 @@ Keep the 80 Hz [sensor cancellation](docs/rev-c/force/OSCILLATION.md) and the [s
 
 Keep the [clocked loops](docs/rev-c/force/CLOCK.md), [sample timing](docs/rev-c/force/TIMING.md) and deliberately wrong current polarity in coverage. A close processor comparison on a lift can miss failure near zero current.
 
+Check the [0.150 V/A scale](docs/rev-c/force/RECEIVER.md) independently of agreement between channels. Compare [raw and compensated current](docs/rev-c/force/OFFSET.md). The pressure bench exposes whether a reduction in electrical noise justifies the added dissipation.
+
 ## Require successful movement as well as a precise force change
 
 The [pressure and carry test](docs/rev-c/force/TAKE_WEIGHT.md) changed both pressures correctly during a failed lift. The [readout](docs/rev-c/force/HANDOFF.md) could support that same adjustment and fail to confirm weight transfer. Preserve the [false release](docs/rev-c/force/CHECK_SUPPORT.md) under a bad zero and the high-frequency failure due to inertia. Apply these distinctions to the comparison of controllers, the fault monitor, the cost estimate and the physical test priorities.

@@ -253,3 +253,21 @@ FIELD(voice_slip, 0.)    // N, sliding resistance of guide
 FIELD(voice_stick, 0.)   // N/m, elastic slope before sliding
 FIELD(voice_inl, 0.)      // voltage amplitude of a static code error
 FIELD(voice_period, 0.)   // V per error cycle
+
+// Optional five-channel in-line current receiver. Use with pole charge.
+// These settings affect only the plant, not controller calibration.
+FIELD(inline_adc, 0.)
+FIELD(main_tau_ns, 145.)
+FIELD(spare_tau_ns, 398.)
+FIELD(main_lead_ns, 0.)    // transfer inductance / shunt resistance
+FIELD(spare_lead_ns, 0.)
+FIELD(main_pole_ns, 0.)    // conceptual differential compensation
+FIELD(spare_pole_ns, 0.)
+FIELD(main_hold, 1.)       // 0 none, 1 output hold, 2 internal freeze
+FIELD(main_noise_A, 0.)    // RMS per input reading
+FIELD(spare_noise_A, 0.)
+FIELD(adc_sd, 0.)          // RMS counts at the digitizer
+FIELD(channel_gain, 0.)    // independent +/- relative measurement gain
+FIELD(channel_tau, 0.)     // independent +/- fractional sensing pole
+FIELD(main_zero_A, 0.)     // independent +/- residual offsets
+FIELD(spare_zero_A, 0.)

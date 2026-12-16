@@ -50,9 +50,10 @@ def compile_logic():
     carry(folder)
     (folder/"m4/step.c").replace(folder/"carried.inc")
     cmd=["nice","-n","12","verilator","--cc","--exe","--build","-j","1",
-         "--top-module","foc_core2","--Mdir",str(folder),*OPTIONS,
+         "--top-module","force_current","--Mdir",str(folder),*OPTIONS,
          "-CFLAGS"," ".join(FLAGS),"-LDFLAGS","-shared -Wl,-Bsymbolic-functions -Wl,-z,defs",
-         "-o",artifact.name,str(core),str(HDL[6]),str(SOURCE/"entry.cpp")]
+         "-o",artifact.name,str(core),str(HDL[6]),str(SOURCE/"force_input.sv"),
+         str(SOURCE/"force_current.sv"),str(SOURCE/"entry.cpp")]
     log=folder/"build.log"
     with log.open("w") as f:
         job=sp.run(cmd,cwd=folder,env=build.environment(),stdout=f,stderr=sp.STDOUT,timeout=200)

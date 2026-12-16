@@ -52,6 +52,7 @@ struct Axis {
     Trace step(Frame u,double transient=0.,double search_scale=0.,double forecast=1.e5,
                double compression=-1.) {
         int j=frames++;
+        adc.receiver.begin();
         require(abs(u.target)<1.e5 && abs(u.current)<1000.
              && u.supply>=0. && u.supply<5. && abs(u.external)<1.e5, "test command");
         require(whole(u.withdraw,0,1) && (!u.withdraw || (c.retreat>0. && u.target==0.)),
@@ -202,6 +203,8 @@ struct Axis {
             y.field_J=e.motor.field();
             y.current_pp=e.high-e.low;
         }
+        y.frozen_inputs=adc.receiver.during; y.over_range=adc.receiver.outside;
+        y.peak_sensor_A=adc.receiver.peak; y.current_fault=drive.stop;
         y.angle_shift=encoder.current_error;
         y.adjustment=addition; y.repeat_error=repeat.amplitude;
         y.repeat_phase=repeat.lead; y.repeat_block=repeat.blocked;

@@ -454,3 +454,19 @@ python3 -B -m revc.force.clock_calibrate
 - `thumb_grip` needs the signed packages already cached for the Arm comparison. [The restricted runtime](../arm_tools.py) verifies and extracts the same compiler, binutils and Unicorn files. It runs the emulated isolated current function in the single or dual loop. `evidence/thumb_grip.json` records the compiled code, tools and input and output hashes. This test uses a fixed-gain controller with pulse carry.
 - `clock_lift` compares the [paired heavy lifts](../../docs/rev-c/force/TAKE_WEIGHT.md) to their clocked counterparts. `clock_steps` writes the long individual response table under `revc/out/force`. Its summaries and all paired changes are under `evidence`. `clock_limits` refines all four original disagreements. Keep both sides even when the conclusion changes.
 - `clock_phase` and `clock_calibrate` reproduce the [current measurement timing tests](../../docs/rev-c/force/TIMING.md). The full timing trial table lives under `revc/out/force`. The saved summary uses the equivalent current at an 8 to 1 ratio. Every case has a fixed shaft, so the equivalent gram-force describes a conversion of current, without a physical fingertip.
+
+### Check real-scale current inputs before crediting precision
+
+Run these after the processor tests. The [input logic tests](../../docs/rev-c/force/OFFSET.md) need Verilator and the verified formal tools from Revision C. The [moving receiver trials](../../docs/rev-c/force/RECEIVER.md) include both processor paths. Keep one heavy process active at a time.
+
+~~~sh
+python3 -B -m revc.force.clock_center
+python3 -B -m revc.force.clock_proof
+python3 -B -m revc.force.receiver
+python3 -B -m revc.force.receiver_motion
+python3 -B -m unittest revc.force.tests.test_receiver
+~~~
+
+- Use `clock_proof --only proof` for the control checks and mutations. Use `--only exercise` for signed arithmetic, timing, raw input, reset and malformed groups. Keep all failures that the unmodified proof expects on altered logic.
+- `thumb_grip` now records two views. Its original receipt covers the same columns in the same order. `thumb_receiver.json` adds the new diagnostics. Neither substitutes for the clocked input tests.
+- In `receiver_motion`, compare `run(3, FIRM, SMALL)` with `run(3, FIRM, FINE)` and `run(3, FIRM, LOGIC)`. Item four of each returned tuple is the time record. Use `request`, `corrected`, `actual`, `least` and `peak` for pressure in newtons and `q_adc` and `q` for input and actual current in amperes. The setup is item three. Element five of the setup gives `start` and `end` in controller updates.

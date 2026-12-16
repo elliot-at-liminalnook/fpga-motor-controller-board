@@ -90,7 +90,8 @@ struct Switched {
                 Vector initial=winding();
                 motor.step(gates,bus,0.,step);
                 Vector after=winding();
-                adc.follow(initial,after,step);
+                if(w.inline_adc) adc.receiver.advance(motor,gates,bus,step);
+                else adc.follow(initial,after,step);
                 largest=max(largest,drive::maxabs(motor.i));
                 integral+=step*motor.iq;
                 Vector axis=Vector::axis(motor.joint.q*motor.p.poles);

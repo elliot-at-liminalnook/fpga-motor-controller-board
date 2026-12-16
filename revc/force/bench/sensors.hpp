@@ -1,6 +1,7 @@
 #pragma once
 #include "base.hpp"
 #include "strain.hpp"
+#include "receiver.hpp"
 #include "../../plant/loadcell.hpp"
 
 namespace touch {
@@ -76,23 +77,28 @@ struct CurrentSense {
     const World& w;
     const Loop& c;
     Noise noise;
+    Receiver receiver;
     Vector filtered{};
     double lag;
     std::array<std::array<unsigned short,5>,40> codes_buffer{};
     unsigned next=0;
     CurrentSense(const World& world, const Loop& loop, Vector start, double h)
-        : w(world), c(loop), noise(w.seed,0x3319ac78u), filtered(start),
+        : w(world), c(loop), noise(w.seed,0x3319ac78u), receiver(w,start), filtered(start),
           lag(w.lag_us>0. ? std::exp(-h/(w.lag_us*1.e-6)) : 0.) {
         for(int j=0;j<40;++j) sample(start);
+        receiver.begin();
     }
 
     void sample(Vector amps) {
         auto phases = amps.phases();
         auto& row = codes_buffer[next++%40];
         for(int j=0;j<5;++j) {
-            double scaled = phases[j%3]*(j<3 ? w.adc_gain : w.witness_gain)
-                          + (j==0 ? w.offset : 0.) + w.common_A;
-            double code = scaled*(codes/c.span)+2048.+w.dither*2.*noise.uniform();
+            double factor=j<3 ? w.adc_gain : w.witness_gain;
+            double shift=j==0 ? w.offset : 0.;
+            double scaled=phases[j%3]*factor+shift+w.common_A;
+            double code=w.inline_adc ? receiver.code(j,factor,shift+w.common_A)
+                                     : scaled*(codes/c.span)+2048.;
+            code+=w.dither*2.*noise.uniform();
             row[j] = static_cast<unsigned short>(std::round(clamp(code,0.,4095.)));
         }
     }

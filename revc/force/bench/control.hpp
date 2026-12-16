@@ -60,7 +60,9 @@ struct CurrentControl {
         require(!c.clarke_center && !c.nearest,"these inputs require the clocked adapter");
 #endif
         s.span=c.span;
-        s.units=c.span/(codes*c.samples);
+        require(whole(c.physical_adc,0,1) && (!c.physical_adc || c.span==8.),
+                "physical ADC calibration");
+        s.units=(c.physical_adc ? 3.3/(4096.*.15) : c.span/codes)/c.samples;
         s.kp=c.strength*c.r/std::expm1(dt*c.r/c.l);
         s.ki=c.strength*c.r;
         if(c.voltage>0.) {

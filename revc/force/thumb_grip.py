@@ -61,7 +61,8 @@ def main(record):
         info=dict(program=build["code"],compiler=build["compile"],packages=build["packages"],
                   host=build["host"],tools=build["tools"],calls=r.history)
         save(EVIDENCE/"thumb_grip.csv",tab(rows),record)
-        save(EVIDENCE/"thumb_grip.json",canonical(info),record)
+        save(EVIDENCE/"thumb_grip.json",canonical(info|dict(calls=r.original)),False)
+        save(EVIDENCE/"thumb_receiver.json",canonical(info),record)
 
 
 if __name__=="__main__":

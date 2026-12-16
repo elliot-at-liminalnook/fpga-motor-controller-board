@@ -1,0 +1,29 @@
+{
+  "flags": [
+    "-Wno-WIDTH"
+  ],
+  "inputs": {
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/force/checks/sample.cpp": "1c9c949d2ce87fc2d75cd60bb63e4040aedebf1b9ec7a7d46bce0909f9a9d1db",
+    "revc/force/checks/sample_top.sv": "59b4f748e568ecd70df7ba8f8c6f685749714fce0e76855eec343cefd36f7df7",
+    "revc/force/logic/force_input.sv": "4574907d673d2d0b0b580eb966997fc76e4503069e534900a60505955f4f886a"
+  },
+  "pins": {
+    "verilator": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+    "verilator_bin": "bbfb523b6e1ad070f712201bfdc83c5ec4442a4246093ef11d72a41b4630f7c5"
+  },
+  "result": {
+    "angles": 131072,
+    "out_of_range": 149542,
+    "rails": 120,
+    "sticky": 270,
+    "timing": 118,
+    "values": 112602,
+    "witness": 32
+  },
+  "tools": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  }
+}

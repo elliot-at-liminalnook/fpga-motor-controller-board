@@ -5,6 +5,7 @@ No hardware peripheral, boot vector, ISR, or target image is generated.
 """
 from contextlib import contextmanager
 from pathlib import Path
+from hashlib import sha256
 import struct
 
 import numpy as np
@@ -22,6 +23,7 @@ class Runner:
         self.wd=wd
         self.tool=tool
         self.history=[]
+        self.original=[]
 
     def run(self,shape,inputs,outputs,reason):
         a,nw,nc,t,n,m,q,*_=shape
@@ -45,6 +47,21 @@ class Runner:
             for y in outputs:
                 need(y.dtype==np.float64 and y.flags.c_contiguous and
                      f.readinto(y)==y.nbytes and np.isfinite(y).all(),"Arm experiment output")
+        # Preserve the complete pre-receiver comparison as well. Strip only
+        # appended diagnostics and newly defaulted fields before hashing.
+        old_w=list(finger.WORLD).index("inline_adc")
+        old_c=list(finger.LOOP).index("physical_adc")
+        old_q=list(finger.TRACE).index("frozen_inputs")
+        w=inputs[0].reshape(a,-1)
+        c=inputs[1].reshape(a,-1)
+        if not np.any(w[:,old_w]) and not np.any(c[:,old_c]):
+            before=sha256(struct.pack("<13i",a,old_w,old_c,t,n,m,old_q,*shape[7:]))
+            for x in (w[:,:old_w],c[:,:old_c],*inputs[2:]):
+                before.update(np.ascontiguousarray(x))
+            after=sha256()
+            for x in (outputs[0][...,:old_q],*outputs[1:]):
+                after.update(np.ascontiguousarray(x))
+            self.original.append(self.history[-1]|dict(request=before.hexdigest(),response=after.hexdigest()))
         return 0
 
     def __call__(self,nw,w,nc,c,n,ni,x,no,y,nt,lookup,reason,limit):

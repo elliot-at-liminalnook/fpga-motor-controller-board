@@ -33,4 +33,6 @@ The [new challenge](../../../revc/force/evidence/clock_timing.csv) varied resist
 
 Bias is the mean indicated torque-producing current minus the mean winding current over the last 20 ms. Wrong direction uses the sign of the actual mean winding current after a positive request. Current is neither a force reading nor proof of rotation. The imposed offset is a challenge near one converter count. Its distribution is unknown. The [clocked comparison](CLOCK.md) explains why the original transform retained a shared error. Keep the unadjusted signals for fault detection.
 
+See the [raw input comparison](OFFSET.md) for separate tests of offset subtraction and angle rounding. The [physical scale and sensing model](RECEIVER.md) then puts those changes through a moving grip.
+
 This model uses simultaneous point samples, a common first-order sensor and bounded random variation before ideal rounding. It omits the input sampling capacitor, separate channel responses, common-mode transients, transfer inductance, motor saliency and changing speed. A physical reference would have to resolve the time average independently. The [heavy-joint timing test](../TRIGGER.md) already showed how the sensing path can defeat a nominal trigger.
