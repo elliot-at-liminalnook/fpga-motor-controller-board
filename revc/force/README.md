@@ -711,3 +711,16 @@ python3 -B -m unittest revc.force.tests.test_feather
 ```
 
 Select `--only feather_touch` or `--only feather_pose` for a partial replay. `strict_hold` uses every substep of the last 80 ms. `strict` also requires an acceptable approach, declaration and release. The new law uses force during the entire advance. The old controller remains available with zero response. Setting the law to zero and omitting the magnetic map must preserve the original mobile-pad traces.
+
+## Separate shutdown, drive interruption and current decay
+
+The [source isolation study](../../docs/rev-c/force/ISOLATION.md) keeps the arm and tool moving after a veto.
+
+```sh
+python3 -B -m revc.force.wrongway
+python3 -B -m revc.force.current_stop
+python3 -B -m revc.force.trip_separate
+python3 -B -m unittest revc.force.tests.test_wrongway revc.force.tests.test_current_stop
+```
+
+`trip_after_us` gives the first sampled veto. `zero_by_us` bounds the first frame end with zero voltage for all remaining frames. A source can turn off within a frame. `coil_A` preserves the peak between samples. A zero with the passive path still closed can generate current through motion.
