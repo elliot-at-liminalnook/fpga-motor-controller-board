@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F47 · engineering experiment, December 16 UTC.** Test [pickup duration before adding squeeze](docs/rev-c/force/OFFCENTRE.md) on fragile objects. In article 19 the slower motion cost 460 ms but prevented slip at 4.5 N on all three integration grids. The extra squeeze was unnecessary there. On article 49 slowing still missed the slip target. A temporary pressure increase carried it but exceeded the force error target. Neither choice earns a general load rating.
+
 **D-F46 · engineering experiment, December 16 UTC.** Classify the [fixed-finger 0.1 gf case on article 54](docs/rev-c/force/LOADED_STEP.md) as numerically unresolved. At 1×, 4×, 8× and 16× the original mechanical integration rate, its verdict was fail, pass, pass, fail. Keep the original grid counts for comparison and preserve the tighter reruns. On 34 the sensor would accept three runs that the physical model rejects.
 
 **D-F45 · engineering experiment, December 16 UTC.** For [repeated finger motion](docs/rev-c/force/REPEAT_START.md), carry a signed sequence and expiry alongside any saved correction. Starting with other fingers’ average reduced first-period median error from 0.818 to 0.618 gf on the Arm model. All 16 still missed the 0.25 gf first-period test. Checking the sequence alone could allow the correction to continue for 0.5 ms after a stop at a zero crossing. The check cancels only the added waveform.

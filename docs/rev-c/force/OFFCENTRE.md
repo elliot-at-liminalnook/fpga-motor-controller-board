@@ -29,3 +29,21 @@ The off-centre study includes 36 pairs of runs with and without the scheduled ch
 On article 29 at 4.5 N, fourfold mechanical refinement gave only 0.08935 mm of slip and the adjustable grip passed. At original resolution the same grip slid 3.298 mm. The [repeated comparison](../../../revc/force/tests/test_flow_gain.py) preserves that disagreement. The original two other failures persisted. Their first crossing times remained the same to one 50 µs sample, but the final distance for article 49 changed by 0.59 mm. A change in the onset of sliding can determine an entire trajectory.
 
 A physical evaluation would need an independent record of normal load, shear and motion at both contacts from before the table releases the weight. Include compliant and fragile objects that cannot accept a larger peak. No powered test is authorized.
+
+## A slower pickup can save a grip without adding pressure
+
+On article 19, lifting more slowly at 4.5 N prevented the loss at all three tested rates. Allowing an extra 0.25 N until the weight transferred also worked, even after removing it. Article 49 exposed the trade. The slower pickup kept accurate pressure while the object slipped. Extra pressure held the weight while missing the precision goal.
+
+| Marked article | 4.5 N, original motion | 4.5 N, slower | 4.75 N throughout | 4.75 N falling to 4.5 N |
+|---|---:|---:|---:|---:|
+| 19 | 0/3 | 3/3 | 3/3 | 3/3 |
+| 29 | 2/3 | 3/3 | 3/3 | 3/3 |
+| 49 | 0/3 | 0/3 | 0/3 | 0/3 |
+
+Each fraction counts the original, fourfold and eightfold mechanical integration rates meeting the **whole** grip test. The three simulations describe one article. Slower motion extends the lift by 460 ms. It starts height adjustment at 700 ms in place of 380 ms. The temporary increase tapers off smoothly from 440 to 590 ms. Its peak still reaches 4.802 N on article 49.
+
+- **Article 19.** Slower pickup limited peak force to 4.546 N. Slip fell below 0.001 µm. The maximum judged pressure error was 0.176 gf or less. The original movement still slipped 1.081 mm with sixteenfold refinement.
+- **Article 29.** Slower pickup kept slip between 89.16 and 89.19 µm. The original motion at sixteenfold refinement slipped 89.084 µm. The limit is 100 µm. The original coarse value above 3 mm does not predict the finer result.
+- **Article 49.** At eightfold refinement slower pickup missed the 100 µm limit by 0.356 µm. The coarse and fourfold results were 3,275 and 201 µm. Preserve the failures. A tiny change to this computation could reverse the last verdict. Under extra squeeze, slip fell below 0.001 µm but the largest pressure errors across the three rates reached 0.350 gf with continuous extra grip and 0.415 gf with temporary extra grip.
+
+The three 16× runs use only the original motion. At that rate article 49 slipped 704 µm. The other schedules have no 16× result. The [39 simulated pairs](../../../revc/force/evidence/shift_check.csv) include the unchanged-command controls. The [script](../../../revc/force/shift_check.py) verifies the earlier histories and keeps the same optical offsets when extending motion. [Checks](../../../revc/force/tests/test_shift_check.py) guard travel, timing, matched pickup and support requirements.
