@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F48 · engineering experiment, December 16 UTC.** Match [mechanism cost to the absolute error the job permits](docs/rev-c/force/GRIP_PRICE.md). A 1 gf relative change worked on all 24 centred loads with fixed heights. Demanding each side within ±0.25 gf brought the count down to two. Marks and a height drive raised that to 19. At ±3 gf the two catalogue estimates gave about the same qualifying cases per dollar. Keep the baseline acceptance and protection checks unchanged.
+
 **D-F47 · engineering experiment, December 16 UTC.** Test [pickup duration before adding squeeze](docs/rev-c/force/OFFCENTRE.md) on fragile objects. In article 19 the slower motion cost 460 ms but prevented slip at 4.5 N on all three integration grids. The extra squeeze was unnecessary there. On article 49 slowing still missed the slip target. A temporary pressure increase carried it but exceeded the force error target. Neither choice earns a general load rating.
 
 **D-F46 · engineering experiment, December 16 UTC.** Classify the [fixed-finger 0.1 gf case on article 54](docs/rev-c/force/LOADED_STEP.md) as numerically unresolved. At 1×, 4×, 8× and 16× the original mechanical integration rate, its verdict was fail, pass, pass, fail. Keep the original grid counts for comparison and preserve the tighter reruns. On 34 the sensor would accept three runs that the physical model rejects.
