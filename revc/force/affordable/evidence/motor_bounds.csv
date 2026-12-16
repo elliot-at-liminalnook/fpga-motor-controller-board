@@ -1,0 +1,4 @@
+name,mechanical_W,electric_W,conversion_ceiling_W,effective_R_ohm,exceeds_without_R,exceeds_with_R,min_current_no_loss_A,inferred_conversion_W
+micro,0.646978492,1.02,0.592258065,18.6157518,1,1,0.185706789,0.482004773
+dc25,0.821559989,3.0,2.4,3.03030303,0,0,0.171158331,2.24242424
+hpcb,0.73324229,2.64,2.04,17.2413793,0,0,0.079075149,1.80551724
