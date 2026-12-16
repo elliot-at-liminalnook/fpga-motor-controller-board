@@ -1,5 +1,7 @@
 # Motor controller requirements and evidence contract
 
+**Owner direction, December 16, 2026 · CTL1, CTL2, SEN1–3, SAF1–4, FAB1 and REP1.** Investigate whether an installed powered finger can retain 90% of the useful work of the $805 lifting reference at $150. Include $25 through $500, learning, individual calibration, wear, alternatives and open reproduction. Use the [predefined research test](docs/rev-c/force/affordable/PROTOCOL.md) and [24-hour scope](AFFORDABLE-PLAN.md). These numbers are questions. Preserve independent protection, manual restart and support after a stop. No physical operation or circuit board development.
+
 **Owner direction, December 15 · CTL1, CTL2, SEN1–3, SAF1–4, FAB1 and REP1.** Investigate [precision force control](FORCE-PLAN.md) from December 15, 2026 at 18:21:53 UTC through December 16 at 18:21:53 UTC. Test whether one gram-force or smaller changes are repeatable at the fingertip. Determine performance through strong grip, slip, contact, unloading, drift and faults. Preserve independent shutdown. No numeric force specification or hardware change is approved.
 
 **Use the [21 requirements](#trace-register) and [current evidence](docs/rev-c/COVERAGE.md) together.** The owner's constraints include manual restart, an independent stop and load support through power loss. Keep 30 A continuous and 60 A peak per heavy drive as goals. The [recommended architecture](docs/rev-c/DECISION.md) has no verified current rating. Every release gate remains open.

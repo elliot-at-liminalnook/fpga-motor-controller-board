@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-AF01 · owner direction and engineering test design, December 16, 2026.** Start the [affordability study](AFFORDABLE-PLAN.md) at 19:42:32 UTC for 24 hours. Compare the $805 lifting hinge with individually characterized lower-cost drives. [Before tuning](docs/rev-c/force/affordable/PROTOCOL.md), give ten tasks equal weight. Count the reference cases each design keeps. Show the worst family and absolute performance too. Price one installed hinge and the pair a lift needs. A protection failure stays visible regardless of score. Preserve the original circuits, studies and release holds.
+
 **D-F55 · engineering experiment, December 16 UTC.** Retain the [second group of twelve fingers](docs/rev-c/force/OPENING.md) as a separate comparison. Ten passed preparation and all 37 cycles at the original compliance. The worst cycle increased to 1.056 gf RMS despite a median first-period error of 0.124 gf. Require independent confirmation on each installation. Do not use this result to authorize an unannounced contact.
 
 **D-F54 · engineering experiment, December 16 UTC.** For [scheduled waveforms](docs/rev-c/force/OPENING.md), test the transition back to ordinary control. Extending the learned segment from 80 to 200 ms raised the 37-period count from 4 to 11 of 12 fingers in the Arm simulation. The first cycle stayed the same. Finger 8 still missed at the transition. Test this hypothesis on new fixtures before selecting the design.

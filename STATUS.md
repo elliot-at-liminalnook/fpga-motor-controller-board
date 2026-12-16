@@ -1,5 +1,7 @@
 # Project state · December 16, 2026 UTC
 
+**The [affordability study](AFFORDABLE-PLAN.md) started at 19:42:32 UTC on December 16.** The comparison ends at 19:42:32 UTC on December 17. The [test contract](docs/rev-c/force/affordable/PROTOCOL.md) counts the same work on the same objects. The $805 lifting hinge excludes the light probe and height adjustment. No low-cost result is established at entry.
+
 **A one gram-force change under load looks achievable in simulation. The force on each side still depends on the object.** See the [interactive study](docs/rev-c/force/index.html), [engineering assessment](docs/rev-c/force/FINDINGS.md) and [evidence guide](revc/force/README.md). The [precision investigation](FORCE-PLAN.md) extends the archived Revision C comparison at `e33eba8`. All ten gates remain open. No board, purchase or physical work is authorized.
 
 - **Loaded grip.** Adjusting the relative heights of the fingers raised [accurate lifts](docs/rev-c/force/LEVEL.md) from 2 to 19 on the same 24 marked 360 g blocks. Median worst error per lift fell from 2.593 to 0.180 gram-force (gf). All 24 made [a 1 gf increase and decrease](docs/rev-c/force/LOADED_STEP.md). Sixteen passed the complete test at half a gf. Only two did so at 0.1 gf. With [200 ms more settling time](docs/rev-c/force/SETTLING.md), ten passed at 0.1 gf. Only one of the ten limited force fluctuation to 0.05 gf. These tests end before placing the freely rotating object back on the table.

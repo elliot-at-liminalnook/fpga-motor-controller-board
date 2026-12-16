@@ -1,5 +1,7 @@
 # Start with actual force on both fingers and support through a stop
 
+**For the December 16–17 investigation, start at the [affordability plan](../AFFORDABLE-PLAN.md) and [test contract](../docs/rev-c/force/affordable/PROTOCOL.md).** Keep new experiments under [affordable](force/affordable/README.md) and the frozen studies unchanged. The baseline and physical holds below still apply.
+
 **Keep one drive per motor and measure force at the object in the next comparison.** The [assessment](../docs/rev-c/force/FINDINGS.md) and [interactive report](../docs/rev-c/force/index.html) explain when a one gram-force change is feasible. This is a simulation recommendation. Keep Revision A, Revision B and the archived C study frozen. No board, purchase, physical operation or distribution is authorized.
 
 1. **Check what ran.** Follow [verification](../VERIFICATION.md) and the [replay guide](force/README.md) on the current checkout. The earlier C receipt below applies to `e33eba8`. The [force baseline](force/baseline.py) checks that original file set without running earlier designs. Keep one numerical job active at a time.
