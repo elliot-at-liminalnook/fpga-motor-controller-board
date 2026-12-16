@@ -102,7 +102,11 @@ struct Axis {
         // Its base offset contributes with the opposite virtual work.
         double through=0., premass=0., influence=0.;
         double bridge=0., apparent=0., dead_load=0., guide=0., face_mean=0.;
-        face_mean=.5*p.joint.face.z;
+        auto& rim=p.joint.rim;
+        rim.moment=rim.peak=rim.excursion=0.;
+        require(!w.rim || !(u.tangent || u.tangent_inc || u.offset_inc || u.spin || u.spin_rate),
+            "rim uses fixed normal contact");
+        face_mean=.5*rim.point();
         const double change=(sq(u.spin)*w.counter_dx+u.spin_rate*w.counter_dy)/(1.+w.counter_arm);
         const double resistance=u.external+(w.load_mass-w.opposed)*u.base_accel+w.opposed*change;
         for(int k=0;k<steps;++k) {
@@ -139,7 +143,7 @@ struct Axis {
             p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),wall,back,
                       adc,k%int(w.refine),k);
             surface_work+=p.actual*p.joint.surface_rate*p.h;
-            face_mean+=p.joint.face.z*((k+1==steps) ? .5 : 1.);
+            face_mean+=rim.point()*((k+1==steps) ? .5 : 1.);
             double t=j*dt+(k+1)*p.h;
             if(w.foot_rate) {
                 const double specific=(p.joint.heel-before)/p.h+gravity/w.tip_mass;
@@ -189,6 +193,12 @@ struct Axis {
         y.dead_load=dead_load/steps; y.counter_delta=w.opposed*change;
         y.calibrated=calibrated;
         y.acc_foot=distal.value; y.acc_number=distal.out;
+        y.height=w.face_mass ? rim.point() : p.joint.y;
+        y.tilt=rim.displacement/w.rim_inner;
+        y.tilt_rate=rim.rate/w.rim_inner;
+        y.moment=rim.moment/steps;
+        y.rim_bound=rim.excursion;
+        y.post_peak=rim.peak;
         y.under=w.under_mass ? p.joint.under.z : p.joint.foot;
         y.under_speed=w.under_mass ? p.joint.under.speed : p.joint.heel;
         y.acc_clip=distal.clip;

@@ -197,3 +197,13 @@ FIELD(under_dash, 0.)     // N s/m
 FIELD(under_knee, 0.)     // m to start of load spring
 FIELD(under_stiff, 0.)    // N/m of load spring when engaged
 FIELD(under_visc, 0.)     // s/m, relative damping of load spring
+
+FIELD(rim, 0.)             // m, radius of eight individual supports
+FIELD(rim_inner, .0035)    // m, inner radius of membrane
+FIELD(rim_inertia, 0.)     // kg m², transverse moment about centre
+FIELD(rim_lever, 0.)       // m, fixed offset of a normal force
+FIELD(rim_first, 1.)       // tilt mode stiffness correction
+FIELD(rim_slope, 0.)       // m, difference from nominal gap at positive extreme
+FIELD(rim_pair, 0.)        // m, second harmonic of seat clearance
+FIELD(rim_phase, 0.)       // rad, clocking of post array
+FIELD(rim_scale, 0.)       // fractional variation of opposing post stiffness

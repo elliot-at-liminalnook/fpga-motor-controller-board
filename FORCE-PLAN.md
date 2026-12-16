@@ -56,4 +56,6 @@ Keep static trials and [motion under a reference weight](docs/rev-c/force/HARMON
 
 ## Rapid tracking must survive an external force check
 
+The [smooth shock test](docs/rev-c/force/CUSHION.md) exposes an acceleration overload that can vanish before the next delivered sample. The [rotating contact](docs/rev-c/force/ROCKING.md) hit its backing after first touch. Keep both true forces when comparing a second fast actuator. Include mechanical travel, mass, stroke limits, power and cost.
+
 Keep the 80 Hz [sensor cancellation](docs/rev-c/force/OSCILLATION.md) and the [setdown after carrying](docs/rev-c/force/SETDOWN.md) among the failure cases. Compare sensing less mass and measuring acceleration. Separate visibility, actual tracking, planned motion and unannounced disturbances. Recheck any fast actuator against protection limits.

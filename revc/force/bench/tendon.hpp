@@ -1,6 +1,6 @@
 #pragma once
 #include "base.hpp"
-#include "face.hpp"
+#include "rim.hpp"
 #include "cross.hpp"
 
 namespace touch {
@@ -90,6 +90,7 @@ struct Joint {
     const double h, hm, hd, half;
     MicroSlip micro;
     Face face;
+    Rim rim;
     static World guide_layer(World v) {
         v.face_mass=v.under_mass;
         v.face_spring=v.under_spring;
@@ -115,7 +116,7 @@ struct Joint {
         active(split || w.dry || w.per_load || w.output_dry), h(step),
         hm(h/(split ? w.inertia*sq(w.ratio/w.radius) : total)),
         hd(split ? h/(w.load_mass-(w.beam_k ? w.tip_mass : 0.)) : 0.), half(.5*w.gap), micro(w),
-        face(w,h),layer(guide_layer(w)),under(layer,h),flexible(w.beam_k>0.),section(w),
+        face(w,h),rim(w,face),layer(guide_layer(w)),under(layer,h),flexible(w.beam_k>0.),section(w),
         foot(w.x0-w.extension), heel(w.v0-w.relative),
         y(w.x0-w.extension), u(w.v0-w.relative) {}
 
@@ -126,8 +127,9 @@ struct Joint {
     double energy(double motor) const {
         if(!split) return micro.stored;
         double offset=outside(motor-y,half);
-        double distal=w.under_mass ? face.energy(under.z)+under.energy(foot) :
-                    w.face_mass ? face.energy(flexible ? foot : y) : 0.;
+        double base=w.under_mass ? under.z : flexible ? foot : y;
+        double distal=w.rim ? rim.energy(base-face.z) : w.face_mass ? face.energy(base) : 0.;
+        if(w.under_mass) distal+=under.energy(foot);
         double kinetic=w.load_mass*sq(u);
         if(flexible) {
             kinetic=(w.load_mass-w.tip_mass)*sq(u)+w.tip_mass*sq(heel);
@@ -173,19 +175,21 @@ struct Joint {
     Travel advance(double x,double v,double motor,double electrical,double external,
                    double elastic,double& actual,double& lost,double& work,Pad& pad,double surface) {
         double a=v, b=u, viscous=0., restoring=0., f=face.speed;
-        double d=heel, e=under.speed;
+        double d=heel, e=under.speed, angular=rim.rate;
         Travel rotor{}, finger{};
         bool released=false, distal=false;
         for(int j=0;;++j) {
             require(j<48,"transmission needs shorter integration");
-            double g=f, next=d, middle=e;
+            double g=f, next=d, middle=e, tilt=angular;
             double reaction;
             if(w.face_mass) {
-                elastic=face.reaction(pad,face.z-surface+.5*h*f);
-                actual=max(0.,elastic*(1.+w.dissipation*(f-surface_rate)));
-                reaction=face.transfer=w.under_mass ? face.tension(under.z-face.z,e-f) :
-                                       flexible ? face.tension(foot-face.z,d-f)
-                                                : face.tension(y-face.z,b-f);
+                double normal=f-rim.lever*angular;
+                elastic=face.reaction(pad,rim.point()-surface+.5*h*normal);
+                actual=max(0.,elastic*(1.+w.dissipation*(normal-surface_rate)));
+                double z=(w.under_mass ? under.z : flexible ? foot : y)-face.z;
+                double relative=(w.under_mass ? e : flexible ? d : b)-f;
+                reaction=face.transfer=w.rim ? rim.response(z,relative,angular) : face.tension(z,relative);
+                if(w.rim) tilt=rim.rate+.5*h/rim.mass*(rim.lever*actual-rim.restoring);
                 g=face.speed+.5*h/w.face_mass*(reaction-actual-on_face);
                 if(flexible) {
                     double spring=section.k*((y-foot-section.free)+.5*h*(b-d));
@@ -227,6 +231,7 @@ struct Joint {
             if(w.face_mass) {
                 diff=max(diff,abs(g-f));
                 f=g;
+                if(w.rim) {diff=max(diff,abs(tilt-angular)); angular=tilt;}
                 if(flexible) {diff=max(diff,abs(next-d)); d=next;}
                 if(w.under_mass) {diff=max(diff,abs(middle-e)); e=middle;}
             }
@@ -243,11 +248,11 @@ struct Joint {
         dissipated+=h*dry;
         stick=rotor.stationary;
         if(w.face_mass) {
-            double check=pad.press(face.z-surface+.5*h*f,lost);
+            double check=pad.press(rim.point()-surface+.5*h*(f-rim.lever*angular),lost);
             require(abs(elastic-check)<2.e-9*(1.+abs(check)),"contact iteration");
             double relative=(w.under_mass ? e : flexible ? d : b)-f;
-            double energy=h*w.face_dash*sq(relative);
-            if(w.face_visc)
+            double energy=w.rim ? h*rim.power : h*w.face_dash*sq(relative);
+            if(w.face_visc && !w.rim)
                 energy+=h*relative*face.viscous((w.under_mass ? under.z : flexible ? foot : y)-face.z,relative);
             if(w.under_mass) {
                 const double loss=h*(w.under_dash*sq(d-e)+(d-e)*under.viscous(foot-under.z,d-e));
@@ -268,12 +273,13 @@ struct Joint {
             face.dissipated+=energy;
             face.speed=2.*f-face.speed;
             face.z+=h*f;
+            if(w.rim) rim.commit((w.under_mass ? under.z : foot)-face.z,angular);
             work+=on_face*h*f;
             lost+=energy;
         }
         // Damping depends on indentation rate. Work across the external
         // port uses total contact force and the speed of the object.
-        lost+=h*(w.viscous*sq(a)+(actual-elastic)*(w.face_mass ? f-surface_rate : b)+viscous+dry);
+        lost+=h*(w.viscous*sq(a)+(actual-elastic)*(w.face_mass ? f-rim.lever*angular-surface_rate : b)+viscous+dry);
         if(surface_rate) work+=h*actual*surface_rate;
         work+=external*h*b;
         acceleration=(finger.end-u)/h;

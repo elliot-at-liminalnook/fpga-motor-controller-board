@@ -34,6 +34,10 @@ def slow(i=0,f=4.,style=STANDARD,seed=SEED,fit=EXTRA,instrument=LIGHT,change=Non
 
 def score(i,f,style,seed=SEED,side=False,**kw):
     y,leg,parts=slow(i,f,style,seed,side=side,**kw)
+    return readback(i,f,style,seed,side,y,leg,parts)
+
+
+def readback(i,f,style,seed,side,y,leg,parts):
     points=list(pairs(y,{},leg,parts))
     r=complete(y,leg[1],leg[0])
     a,b,c=points

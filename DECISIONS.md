@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F11 · engineering experiment, December 16 UTC.** For the [wide fingertip](docs/rev-c/force/ROCKING.md), retain the lower gain on sustained pressure error as a comparison. One support can strike after the finger first touches. Check at least the first 100 ms of real force and the last 45 ms of the hold. Keep separate tests for tipping, clearance, motion range and impact. The calibrated beam model omits the dynamic change of bending moment.
+
 **D-F10 · engineering experiment, December 16 UTC.** Keep a compliant surface in front of the force transducer. Measure the force where the second support engages and verify [venting](docs/rev-c/force/CUSHION.md). Separate dynamic shock, steady pressure and [tipping under an offset](docs/rev-c/force/GUIDANCE.md). A blocked vent or unobserved sensor overload can defeat a good centred result. Preserve both smooth and deliberately abrupt disturbances. No geometry selected.
 
 **D-F9 · engineering experiment, December 16 UTC.** Restrict [repeating corrections](docs/rev-c/force/HARMONY.md) to a planned task with an independently observable contact response. A small adjustment can amplify physical force near a sensor cancellation. Do not apply the learning rule automatically to [external vibration](docs/rev-c/force/WALL.md). Test the end of a disturbance, unexpected frequencies, rapid contact, measurement history and load-path alignment.

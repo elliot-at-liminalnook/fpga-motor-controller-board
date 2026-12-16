@@ -340,3 +340,20 @@ python3 -B -m revc.force.pulse --vent
 ```
 
 The original impact traces join frame positions by straight lines. Only `pulse` supplies the derivatives of the prescribed surface at each frame boundary for the smooth comparison. Use `y.surface_work` for integrated contact work, `y.acc_clip` for prefilter acceleration saturation and `y.acc_rail` for a delivered reading near the rail. A missing delivered warning can coexist with input saturation. A stored row of zeros under `held` or `task` documents a failed engineering screen even when the program reproduces it exactly.
+
+### Reproduce the second hit at the edge
+
+Use [the rocking study](../../docs/rev-c/force/ROCKING.md) to test the added rotational degree of freedom. The model requires a fixed normal contact point. The paired grasp with a moving block and tangential contact rejects this option. Use the force-study directory only for the new files.
+
+```sh
+python3 -B -m unittest revc.force.tests.test_offset
+python3 -B -m revc.force.offset
+python3 -B -m revc.force.offset --strong
+python3 -B -m revc.force.ring_test
+python3 -B -m revc.force.ring_test --new
+python3 -B -m revc.force.touch_gain
+python3 -B -m revc.force.touch_gain --cycle
+python3 -B -m revc.force.rocking
+```
+
+For the worst seating mismatch use `rocking.strike(23,6,refine=4)` and the same call with `boost=4.`. The first returned record is a summary. The second has time series for pressure request, estimate, measured point reaction in the plant, force on the busiest support, tilt and momentum. Read `y.height` for the point of contact and `y.finger` for the rigid centre.

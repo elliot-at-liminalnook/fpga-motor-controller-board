@@ -18,6 +18,7 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
     const auto cl=unpack<Loop>(loop,nc),cr=unpack<Loop>(loop+nc,nc);
     check(wl,cl);
     check(wr,cr);
+    require(!wl.rim && !wr.rim,"block with shear does not model a tilting contact");
     const Object o=unpack<Object>(body,nb);
     Block object(o,unpack<Shear>(skin,ns),unpack<Shear>(skin+ns,ns));
     object.left_face.apply(wl);

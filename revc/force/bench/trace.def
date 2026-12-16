@@ -98,3 +98,10 @@ FIELD(under, 0.)          // m, guided support position
 FIELD(under_speed, 0.)    // m/s of guided support
 FIELD(acc_clip, 0.)       // physical range crossed before filtering in this frame
 FIELD(surface_work, 0.)  // J, accumulated work by finger on translating surface
+
+FIELD(tilt, 0.)            // radians, additional rotation of contact plate
+FIELD(tilt_rate, 0.)       // radians per second
+FIELD(moment, 0.)          // N m, mean restoring moment from membrane and supports
+FIELD(height, 0.)          // m, point on face that touches the object
+FIELD(post_peak, 0.)       // N, maximum single support load in a frame
+FIELD(rim_bound, 0.)       // m, maximum membrane excursion in a frame

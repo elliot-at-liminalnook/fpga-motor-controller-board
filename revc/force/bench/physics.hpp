@@ -45,7 +45,7 @@ struct Plant {
     double angle() const {return w.theta+ratio*x;}
     double electrical(double rotor) const {return w.poles*rotor+w.commutation;}
     double energy(double surface) const {
-        double delta=(w.face_mass ? joint.face.z : joint.y)-surface;
+        double delta=(w.face_mass ? joint.rim.point() : joint.y)-surface;
         double mechanical=joint.split ? .5*w.inertia*sq(ratio*v)+joint.energy(x) : .5*mass*sq(v)+joint.energy(x);
         return mechanical + w.magnet*potential.physical(angle())
              + pad.energy(delta)

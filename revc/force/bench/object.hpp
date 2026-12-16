@@ -25,7 +25,7 @@ struct Plane {
     void apply(World& w) const {
         if(!s) return;
         require(w.face_mass && w.power==1. && !(w.g1 || w.g2 || w.g3) &&
-                !w.contact_law && !w.dissipation,"inclination needs a linear contact");
+                !w.contact_law && !w.skin && !w.dissipation,"inclination needs a linear contact");
         // Normal reaction projected onto horizontal is K*c²*(X+s/c*Z).
         w.pad/=c*c;
     }
