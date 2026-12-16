@@ -76,3 +76,8 @@ FIELD(foot_speed, 0.)        // velocity of that mass, m/s
 FIELD(beam_force, 0.)        // total force through physical measuring beam, N
 FIELD(beam_loss, 0.)         // dissipated energy of that mode, J
 FIELD(foot_load, 0.)         // inertial forcing on foot from moving base, N
+FIELD(sensitivity_N, 0.) // change from off-centre loading or shear in the contact beam
+FIELD(side_adjust, 0.)   // compensation from electrical readings, N
+FIELD(lateral_work, 0.)  // energy transferred to loading fixture, J
+FIELD(free_stroke, 0.)   // normal motion from shear alone, m
+FIELD(reaction_k, 0.)    // current stiffness of sensing beam, N/m

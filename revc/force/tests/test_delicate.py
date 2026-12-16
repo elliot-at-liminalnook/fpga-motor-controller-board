@@ -5,7 +5,7 @@ import numpy as np
 
 from revc.held import Mismatch
 from .. import GF
-from ..finger import TRACE,FS
+from ..finger import INPUT,TRACE,FS
 from ..strength import Test as PressureFixture
 from ..delicate import LABELS,compare,replay,sequence,totals
 
@@ -25,7 +25,7 @@ class AdjustmentTest(unittest.TestCase):
             self.assertAlmostEqual(u[a,0],base+GF*height)
             self.assertAlmostEqual(u[a+3999,0],base+GF*height)
             self.assertAlmostEqual(u[a+4000,0],base)
-        self.assertTrue(np.all(u[e:,-1]==1.))
+        self.assertTrue(np.all(u[e:,list(INPUT).index("withdraw")]==1.))
         with self.assertRaises(Mismatch): sequence(q,.001,steps=(1.,1.))
 
     def test_spontaneous_pressure_change_and_false_reading(self):

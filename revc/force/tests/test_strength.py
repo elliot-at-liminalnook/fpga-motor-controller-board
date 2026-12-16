@@ -4,7 +4,7 @@ import unittest
 import numpy as np
 
 from .. import GF
-from ..finger import FS
+from ..finger import INPUT,FS
 from ..strength import HARD,BRIDGES,designs,paths,trial,world,SEED
 
 
@@ -32,7 +32,7 @@ class StrengthTest(unittest.TestCase):
             self.assertLess(max(abs(np.diff(command[:end,0])))*FS,125.)
             self.assertEqual(command[end-1,0],GF)
             self.assertTrue(np.all(command[end:,0]==0.))
-            self.assertTrue(np.all(command[end:,-1]==1.))
+            self.assertTrue(np.all(command[end:,list(INPUT).index("withdraw")]==1.))
             self.assertEqual(q["extra"]["range_N"],BRIDGES[t.bridge]["range_N"])
             for i,k in enumerate((2000.,10000.,30000.)):
                 gap,w=world(i,q,SEED)

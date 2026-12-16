@@ -12,3 +12,8 @@ FIELD(reference_a, 0.)    // most recent accelerometer reading available to the 
 FIELD(temperature, 0.)     // sensor temperature above calibration, K, plant only
 FIELD(thermometer, 0.)     // delivered local temperature difference, K
 FIELD(withdraw, 0.)       // 1 explicit return toward initial encoder position
+FIELD(offset_mm, 0.)    // contact centre relative to the sensing beam, plant only
+FIELD(tangent, 0.)      // lateral load at the force pickup, N, plant only
+FIELD(side_read, 0.)    // delivered shear indication from a separate transducer, N
+FIELD(tangent_inc, 0.)   // N change over interval from external physical fixture
+FIELD(offset_inc, 0.)    // mm change over interval, plant only

@@ -134,3 +134,6 @@ FIELD(cal_r0, 0.)            // N, time-dependent features
 FIELD(cal_r1, 0.)
 FIELD(cal_r2, 0.)
 FIELD(cal_r3, 0.)
+FIELD(side_fit0, 0.)   // shear correction, N/N
+FIELD(side_fit1, 0.)   // N/N², shear times indicated compression
+FIELD(side_fit2, 0.)   // N/N², square of measured shear

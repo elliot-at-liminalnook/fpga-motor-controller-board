@@ -5,7 +5,7 @@ import numpy as np
 
 from revc.held import Mismatch
 from .. import GF
-from ..finger import run,schedule,balance,FS
+from ..finger import INPUT,run,schedule,balance,FS
 from ..transition import Cycle,cycle,measure,record_suite,DEVELOP
 from ..grip_drive import gear,TRAVEL,FLEX,FACE,MATCH
 from ..encounter import specimen
@@ -42,8 +42,8 @@ class GripCycleTest(unittest.TestCase):
         self.assertTrue(np.all(np.diff(x[a:b+1,0])>0.))
         self.assertTrue(np.all(np.diff(x[c:d+1,0])<0.))
         self.assertEqual(len(x),n)
-        self.assertFalse(np.any(x[:e,-1]))
-        self.assertTrue(np.all(x[e:,-1]))
+        self.assertFalse(np.any(x[:e,list(INPUT).index("withdraw")]))
+        self.assertTrue(np.all(x[e:,list(INPUT).index("withdraw")]))
         with self.assertRaises(Mismatch): Cycle(shape=0.).inputs(.001)
         with self.assertRaises(Mismatch): record_suite("transition",[],0,42,True)
 

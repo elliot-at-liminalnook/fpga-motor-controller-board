@@ -1,6 +1,7 @@
 #pragma once
 #include "base.hpp"
 #include "face.hpp"
+#include "cross.hpp"
 
 namespace touch {
 // Rigid dry friction. Over a short interval with fixed applied force,
@@ -92,6 +93,7 @@ struct Joint {
     // A finite stiffness resolves a second mass behind the light
     // surface. If absent, that mass moves with the carrier as before.
     const bool flexible;
+    Section section;
     double foot, heel, foot_load=0., beam_force=0., strain=0., beam_loss=0.;
     double on_face=0., guide=0.;
     double y, u, acceleration=0., transfer=0., friction=0., dissipated=0., stick=0.;
@@ -99,7 +101,7 @@ struct Joint {
       : w(world), split(w.series>0.),
         active(split || w.dry || w.per_load || w.output_dry), h(step),
         hm(h/(split ? w.inertia*sq(w.ratio/w.radius) : total)),
-        hd(split ? h/(w.load_mass-(w.beam_k ? w.tip_mass : 0.)) : 0.), half(.5*w.gap), micro(w), face(w,h), flexible(w.beam_k>0.),
+        hd(split ? h/(w.load_mass-(w.beam_k ? w.tip_mass : 0.)) : 0.), half(.5*w.gap), micro(w), face(w,h), flexible(w.beam_k>0.),section(w),
         foot(w.x0-w.extension), heel(w.v0-w.relative),
         y(w.x0-w.extension), u(w.v0-w.relative) {}
 
@@ -114,7 +116,7 @@ struct Joint {
         double kinetic=w.load_mass*sq(u);
         if(flexible) {
             kinetic=(w.load_mass-w.tip_mass)*sq(u)+w.tip_mass*sq(heel);
-            distal+=.5*w.beam_k*sq(y-foot);
+            distal+=section.energy(y-foot);
         }
         return distal+micro.stored+.5*(kinetic+w.guide_k*sq(y)+w.series*sq(offset)
                    +w.progressive*sq(outside(offset,w.knee))
@@ -170,7 +172,7 @@ struct Joint {
                                                 : face.tension(y-face.z,b-f);
                 g=face.speed+.5*h/w.face_mass*(reaction-actual-on_face);
                 if(flexible) {
-                    double spring=w.beam_k*((y-foot)+.5*h*(b-d));
+                    double spring=section.k*((y-foot-section.free)+.5*h*(b-d));
                     double dash=w.beam_b*(b-d);
                     beam_force=spring+dash;
                     strain=spring+w.beam_read_b*dash;

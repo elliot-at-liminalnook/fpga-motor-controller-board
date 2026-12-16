@@ -38,6 +38,10 @@ struct Axis {
              && u.supply>=0. && u.supply<5. && abs(u.external)<1.e5, "test command");
         require(whole(u.withdraw,0,1) && (!u.withdraw || (c.retreat>0. && u.target==0.)),
                 "withdrawal needs explicit zero target and rate");
+        auto& section=p.joint.section;
+        double prior=section.work;
+        section.set(u.offset_mm,u.tangent,p.joint.y-p.joint.foot,j!=0);
+        p.work+=section.work-prior;
         if(!j) p.baseline=p.energy(u.surface);
         else if(was_surface!=u.surface) p.work+=p.energy(was_surface)-p.energy(u.surface);
         was_surface=u.surface;
@@ -48,7 +52,9 @@ struct Axis {
         control.support.update(u.reference_a,u.target);
         require(abs(u.temperature)<200. && abs(u.thermometer)<200.,"bridge temperature");
         double calibrated=fit.observe(sensed,u.thermometer,pad.samples>0);
-        double corrected=calibrated-control.support.correction;
+        require(abs(u.side_read)<100.,"shear observation");
+        double adjust=pad.samples ? side_correction(c,calibrated,u.side_read) : 0.;
+        double corrected=calibrated+adjust-control.support.correction;
         double amps=control.apply(u.target,angle,corrected,pad.samples>0,transient,u.withdraw!=0.)+u.current;
         require(std::isfinite(amps) && abs(amps)<2000., "current request");
         Drive drive{};
@@ -71,11 +77,17 @@ struct Axis {
         require(abs(u.spin_rate)<1.e5,"angular acceleration");
         // A linked return mass travels -r times the carrier motion.
         // Its base offset contributes with the opposite virtual work.
-        double through=0., premass=0.;
+        double through=0., premass=0., influence=0.;
         double bridge=0., apparent=0., dead_load=0., guide=0.;
         const double change=(sq(u.spin)*w.counter_dx+u.spin_rate*w.counter_dy)/(1.+w.counter_arm);
         const double resistance=u.external+(w.load_mass-w.opposed)*u.base_accel+w.opposed*change;
         for(int k=0;k<steps;++k) {
+            if(u.tangent_inc || u.offset_inc) {
+                const double old=section.work, part=(k+.5)/steps;
+                section.set(u.offset_mm+part*u.offset_inc,u.tangent+part*u.tangent_inc,
+                    p.joint.y-p.joint.foot,true);
+                p.work+=section.work-old;
+            }
             double delta=sq(u.spin)*p.joint.y;
             p.joint.on_face=w.face_mass*(u.base_accel-sq(u.spin)*p.joint.face.z);
             double back=resistance-w.load_mass*delta;
@@ -98,7 +110,10 @@ struct Axis {
                 : p.joint.on_face+w.tip_mass*(u.base_accel-delta)-counter;
             apparent+=u.base_accel-delta;
             bridge+=reading;
-            pad.clock(t,p.h,reading,u.fault,u.temperature);
+            double bias=(section.x || section.q) ? section.error(reading) : 0.;
+            influence+=bias;
+            if(w.beam_k) pad.overload|=abs(p.joint.beam_force)>w.range_N;
+            pad.clock(t,p.h,reading+bias,u.fault,u.temperature);
             joint+=p.joint.transfer;
             dry+=p.joint.friction;
             stopped_time+=p.joint.stick;
@@ -124,6 +139,11 @@ struct Axis {
         y.apparent_accel=apparent/steps; y.guide=guide/steps;
         y.dead_load=dead_load/steps; y.counter_delta=w.opposed*change;
         y.calibrated=calibrated;
+        y.sensitivity_N=influence/steps;
+        y.side_adjust=adjust;
+        y.lateral_work=section.work;
+        y.free_stroke=section.free;
+        y.reaction_k=section.k;
         y.memory_N=pad.material.turn; y.creep_N=pad.material.creep;
         y.thermal_N=pad.material.thermal; y.shape_N=pad.material.shape;
         y.acceleration=control.support.accel; y.carry=control.support.force;

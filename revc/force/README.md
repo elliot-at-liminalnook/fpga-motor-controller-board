@@ -241,3 +241,9 @@ For [cross-axis loading](../../docs/rev-c/force/BENDING.md) and the [opposed-bea
 3. `relief` compares lever guidance, rigid pairs and flexible attachments. `opposition.equilibrate` and `compliant.solve_links` solve the entire platen with one shared force. Check the assembly and the two individual reactions.
 
 Use `python3 -B -m unittest revc.force.tests.test_bending revc.force.tests.test_instrument` for the force, displacement and energy checks. These 2D structural models test hypotheses about printed dimensions, loading, assembly and calibration. They are outside the controller code.
+
+Repeat the [sideways pull](../../docs/rev-c/force/TRAVERSE.md) with `python3 -B -m revc.force.NAME`.
+
+1. `reduce_beam` checks the compressed beam response against a finer mesh at new positions. `reciprocal` predicts and verifies its orthogonal displacement and stored energy.
+2. `traverse` scores 240 grips plus the three matched replays per grip. Use `traverse.compare(8,10.5)` to recover the trace, conditions, evaluator and model. See `revc/out/force/trim_side_all.csv` for individual trials.
+3. `stress_beam` challenges the loaded step. Use `stress_beam.cases` to recover the delay, alignment, reversal and missing channel experiments. See `revc/out/force/ablate_all.csv`. The trials that selectively remove a physical or electrical effect are diagnostic only.
