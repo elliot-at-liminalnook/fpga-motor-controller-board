@@ -63,3 +63,19 @@ The preview trial moved a second calculation into the force loop. Before the sim
 In 12 sign inversions with the correct independent reference, the gate removed the entire wrong contribution on the first affected frame. When we corrupted the reference in the same way the gate missed all 12. The median first-period RMS error fell from 2.017 gf with the shared error to 0.987 gf with the veto. Maximum instantaneous error still reached 2.100 gf after the veto. Earlier motion and load stored in the springs cannot disappear on demand.
 
 The two finer reruns reproduced both outcomes. A separate invalid target 1.75 ms before the nominal start also removed all further additions. [Regression tests](../../../revc/force/tests/test_preview.py) recompute combined RMS, compare the control histories and challenge both kinds of reference. The new check runs in the same process, uses a shared time origin and ends after the first period. It supplies no independent hardware protection.
+
+## A longer transition raised the full-wave score from four to eleven
+
+**Eleven of the same 12 Arm fingers tracked every cycle within 0.25 gf RMS in both directions.** The controller kept the same 3 ms preparation. It learned a 200 ms segment and tapered the correction over its second half. The previous segment lasted 80 ms with a 40 ms taper. The stored sequence grew from 1,600 to 4,000 frames. Both use six practice pairs. The early peak and first-period RMS were identical to the saved precision in all 72 comparisons.
+
+| Compliance coefficient | Pass every cycle with 80 ms memory | With 200 ms memory | Worst cycle with 200 ms |
+|---|---:|---:|---:|
+| 0.80× | 4/12 | 11/12 | 0.321 gf RMS |
+| 1.00× | 4/12 | 11/12 | 0.322 gf RMS |
+| 1.25× | 5/12 | 10/12 | 0.322 gf RMS |
+
+At nominal contact, finger 8 missed during periods 8–10. Its largest positive-start error occurred on period 9, 160–180 ms after waveform onset, while the extra correction was fading. On the softer contact, finger 4 also failed as late as period 36. Extending the correction alone cannot guarantee a good result. Keep the entire trace in the test.
+
+We selected this comparison after seeing the earlier failures. The same fixtures and practice noise streams support a matched comparison. Test new hardware, timing, loads and frequencies before predicting reliability. The longer table used the original integration grid and host-compiled current function only. The independent reference still checks just 23 ms.
+
+[All 37 periods for each signed test](../../../revc/force/evidence/duration.csv) · [Practice and fault trials](../../../revc/force/evidence/duration.json) · [Experiment](../../../revc/force/duration.py) · [Scoring checks](../../../revc/force/tests/test_duration.py)

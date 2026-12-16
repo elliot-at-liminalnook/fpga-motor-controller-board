@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F54 · engineering experiment, December 16 UTC.** For [scheduled waveforms](docs/rev-c/force/OPENING.md), test the transition back to ordinary control. Extending the learned segment from 80 to 200 ms raised the 37-period count from 4 to 11 of 12 fingers in the Arm simulation. The first cycle stayed the same. Finger 8 still missed at the transition. Test this hypothesis on new fixtures before selecting the design.
+
 **D-F53 · engineering experiment, December 16 UTC.** Allow [bounded preparation](docs/rev-c/force/OPENING.md) only in a scheduled, preauthorized pressure interval. Learning the previous 3 ms as well as the opening 80 ms brought median first-period RMS to 0.129 gf. All 12 Arm-model fingers passed both ways with preparation error counted. Only four sustained the score on all cycles. A separate reference vetoed 12 wrong additions before use. A shared bad reference missed all 12.
 
 **D-F52 · engineering experiment, December 16 UTC.** Keep the [extra waiting test](docs/rev-c/force/SETTLING.md) separate from force permission. Waiting 200 ms raised precise 0.1 gf changes from 3 to 5 of 12 additional grips. A threshold on two recent sensor windows gave five as well, with an average wait of 167 ms. Only four of nine apparently quiet grips succeeded. Do not use that reading as a guarantee of stable support.
