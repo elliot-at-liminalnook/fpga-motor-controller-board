@@ -132,3 +132,10 @@ FIELD(frozen_inputs, 0.)    // primary samples during a switching hold
 FIELD(over_range, 0.)      // readings beyond assumed linear range
 FIELD(peak_sensor_A, 0.)
 FIELD(current_fault, 0.)   // raw status from the two current calculators
+
+// Feedback only. The evaluator compares this estimate to past motion.
+FIELD(used_angle, 0.)
+FIELD(fit_rate, 0.)
+FIELD(angle_fault, 0.)
+FIELD(sent_A, 0.)        // after optional motion trim, before normal limiting
+FIELD(extra_A, 0.)       // incremental trim request

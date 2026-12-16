@@ -62,7 +62,8 @@ def main(record):
                   host=build["host"],tools=build["tools"],calls=r.history)
         save(EVIDENCE/"thumb_grip.csv",tab(rows),record)
         save(EVIDENCE/"thumb_grip.json",canonical(info|dict(calls=r.original)),False)
-        save(EVIDENCE/"thumb_receiver.json",canonical(info),record)
+        save(EVIDENCE/"thumb_receiver.json",canonical(info|dict(calls=r.receiver)),False)
+        save(EVIDENCE/"thumb_alignment.json",canonical(info),record)
 
 
 if __name__=="__main__":

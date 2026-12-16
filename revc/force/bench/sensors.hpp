@@ -11,6 +11,7 @@ struct Encoder {
     std::array<double,104> history{};
     unsigned next = 0;
     double previous_time = -1.e9;
+    bool delivered=false;
     double reading = 0.;
     double magnetic = 0., prior = 0., jitter = 0., current_error = 0.;
     double advance(double a,double phase_u) {
@@ -52,7 +53,8 @@ struct Encoder {
         history[next%104] = advance(angle,phase_u);
         double now = k*dt;
         double available = std::floor(now*w.rate+1.e-10)/w.rate;
-        if(available>previous_time) {
+        delivered=available>previous_time;
+        if(delivered) {
             double ago = max(0.,(now-available+w.read_us*1.e-6)/dt);
             int age = int(ago);
             require(age+1<104, "encoder history overflow");

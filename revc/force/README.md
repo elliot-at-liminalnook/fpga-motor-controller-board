@@ -508,3 +508,20 @@ The first two commands rebuild the instrumented raw signals under `revc/out/forc
 `elbow_grid` fits a separate set of six acceleration weights on the unloaded regional arm per simulated instrument. It scores changed movements without refitting except for explicitly changed installations. `estimate_load` performs the sensor-only fit before seeing the actual applied load or scoring the next six milliseconds. Compare fitted and true load histories in `estimate_traces.csv`.
 
 `elbow_guard` checks fixed point against floating point. The physical run in `elbow_cut` supplies codes up to the veto and requires an identical motion record up to that instant. It does not feed later readings from the uninterrupted reference to the stopped arm. Keep the failed and delayed stops in the comparison.
+
+## Reproduce rotation, contact instability and the planned alternative
+
+[Motor speed and timing](../../docs/rev-c/force/SPIN.md) explains the load and sensor assumptions. [Grip instability](../../docs/rev-c/force/RINGING.md) explains why the extra current correction is rejected. From the repository root run these jobs one at a time with the same tool environment as the clocked and Arm checks above.
+
+~~~sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+for test in ratings trigger aperture spin spin_control track_math tracking ringing hush intent spin_grip thumb_grip
+do
+    python3 -B -m revc.force."$test" || break
+done
+python3 -B -m unittest revc.force.tests.test_motion_current
+~~~
+
+- `spin` and `spin_control` write full dynamometer rows under `revc/out/force` and check grouped results in `evidence`. The default baseline has no angle extrapolation or extra feedback. The matched option requires the simulated conversion strobe. Changing the cadence without changing the receiver schedule must inhibit the drive. In hardware this would need a separate freshness check.
+- `track_math` solves an independent linear system. `tracking` checks the nonlinear current path, including emulated Arm arithmetic on selected cases. `ringing` preserves the diverging contact. `hush` reproduces the observation up to the intervention and removes only the extra correction. Its frozen-channel counterexample must remain. `intent` applies precomputed requests to a separate plant and tests unexpected contact. None of these outer algorithms runs on the FPGA.
+- `spin_grip` checks the original quiet cases before comparing 216 pressure trials. `thumb_grip` retains both earlier receipts. The third receipt, `thumb_alignment.json`, includes the appended settings and diagnostics. Changes to the physical input or the older results still invalidate the earlier comparisons.

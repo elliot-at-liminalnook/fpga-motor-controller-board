@@ -24,6 +24,7 @@ class Runner:
         self.tool=tool
         self.history=[]
         self.original=[]
+        self.receiver=[]
 
     def run(self,shape,inputs,outputs,reason):
         a,nw,nc,t,n,m,q,*_=shape
@@ -54,7 +55,19 @@ class Runner:
         old_q=list(finger.TRACE).index("frozen_inputs")
         w=inputs[0].reshape(a,-1)
         c=inputs[1].reshape(a,-1)
-        if not np.any(w[:,old_w]) and not np.any(c[:,old_c]):
+        nc2=list(finger.LOOP).index("phase_points")
+        nq2=list(finger.TRACE).index("used_angle")
+        tail=np.asarray(list(finger.LOOP.values())[nc2:])
+        prior=np.array_equal(c[:,nc2:],np.broadcast_to(tail,c[:,nc2:].shape))
+        if prior:
+            before=sha256(struct.pack("<13i",a,nw,nc2,t,n,m,nq2,*shape[7:]))
+            for x in (w,c[:,:nc2],*inputs[2:]):
+                before.update(np.ascontiguousarray(x))
+            after=sha256()
+            for x in (outputs[0][...,:nq2],*outputs[1:]):
+                after.update(np.ascontiguousarray(x))
+            self.receiver.append(self.history[-1]|dict(request=before.hexdigest(),response=after.hexdigest()))
+        if prior and not np.any(w[:,old_w]) and not np.any(c[:,old_c]):
             before=sha256(struct.pack("<13i",a,old_w,old_c,t,n,m,old_q,*shape[7:]))
             for x in (w[:,:old_w],c[:,:old_c],*inputs[2:]):
                 before.update(np.ascontiguousarray(x))

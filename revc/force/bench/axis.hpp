@@ -3,6 +3,7 @@
 #include "distal.hpp"
 #include "repeat.hpp"
 #include "fine.hpp"
+#include "alignment.hpp"
 #include <cstdio>
 
 namespace touch {
@@ -30,6 +31,8 @@ struct Axis {
     CurrentControl inner;
     Repeat repeat;
     Fine fine;
+    Alignment align;
+    Tracking track;
     double was_surface=0.,surface_work=0.;
     static double path(const Frame& u,double s) {
         if(s>=1.) return u.surface_inc;
@@ -45,7 +48,7 @@ struct Axis {
 
     Axis(const World& world,const Loop& law,Map magnet,Map potential,Map learned)
        : w(world), c(law), p(w,c,magnet,potential), encoder(w),
-         adc(w,c,p.i,p.h), pad(w,c), fit(c), distal(w,c,p.h), control(c,learned), inner(c), repeat(c), fine(c) {
+         adc(w,c,p.i,p.h), pad(w,c), fit(c), distal(w,c,p.h), control(c,learned), inner(c), repeat(c), fine(c), align(c),track(c) {
         require(!c.fine_gain || w.voice,"second actuator missing");
     }
     Axis(const Axis&)=delete;
@@ -90,10 +93,17 @@ struct Axis {
         double amps=control.apply(u.target+addition,angle,corrected,pad.samples>0,transient,u.withdraw!=0.,search_scale,forecast,compression)+u.current;
         require(std::isfinite(amps) && abs(amps)<2000., "current request");
         Drive drive{};
-        if(!p.ideal) drive=inner.execute(inner.prepare(adc,j,amps,control.orientation),
-                                 c.droop ? control.gain/c.rate_share : 0.);
+        double used=align.observe(c,control.orientation,encoder.delivered);
+        bool clear=stopped || u.withdraw || align.fault;
+        double sent=track.issue(c,amps,clear);
+        if(!p.ideal) {
+            auto packet=inner.prepare(adc,j,sent,used);
+            if(align.fault)packet.enable=0;
+            drive=inner.execute(packet,c.droop ? control.gain/c.rate_share : 0.);
+        }
         control.previous_q = p.ideal ? control.current : drive.q;
         stopped |= drive.stop;
+        track.close(drive.q,clear || stopped);
         auto& voice=p.joint.voice;
         require((voice.type && !u.base_accel && !u.spin && !u.spin_rate)
              || (!voice.type && !u.voice_V && !u.voice_fault),"secondary base motion or missing drive");
@@ -206,6 +216,9 @@ struct Axis {
         y.frozen_inputs=adc.receiver.during; y.over_range=adc.receiver.outside;
         y.peak_sensor_A=adc.receiver.peak; y.current_fault=drive.stop;
         y.angle_shift=encoder.current_error;
+        y.sent_A=sent;
+        y.extra_A=c.track_hz ? sent-clamp(amps,-c.cap,c.cap) : 0.;
+        y.used_angle=used; y.fit_rate=align.speed; y.angle_fault=align.fault;
         y.adjustment=addition; y.repeat_error=repeat.amplitude;
         y.repeat_phase=repeat.lead; y.repeat_block=repeat.blocked;
         y.request=u.target; y.estimated=control.est; y.sensed=sensed;

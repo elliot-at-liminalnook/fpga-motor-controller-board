@@ -74,8 +74,20 @@ struct CurrentControl {
         s.cap_A=c.cap;
         s.n=unsigned(c.samples);
         s.half=4200u/unsigned(c.carrier);
-        // A noisy delayed absolute angle makes the raw speed derivative
-        // unreliable. No speed feedforward or angle prediction here.
+        // The speed input is electrical angle counts accumulated over
+        // four frames. Fraction of the motor voltage and rotation to the
+        // next voltage centre are independent experiments. Off by default.
+        require(c.phase_speed>=0. && c.phase_speed<=1.2 &&
+                c.phase_apply>=0. && c.phase_apply<=150.,"rotating voltage");
+        if(c.phase_speed || c.phase_apply) {
+#ifdef FORCE_CLOCKED
+            require(false,"speed feedforward not in this FPGA path");
+#endif
+            require(c.drive==2 && c.phase_points>=2 && !c.droop && !c.voltage &&
+                    c.kt>0. && c.poles>0.,"speed estimator configuration");
+            s.ff_V=c.phase_speed*2./3.*c.kt*tau/(65536.*c.poles*4.*dt);
+            s.predict=c.phase_apply*1.e-6/(4.*dt);
+        }
         for(int j=0;j<4096;++j) s.sine[j]=short(std::lround(std::sin(tau*j/4096.)*32767.));
 #ifdef FORCE_M4
         require(c.drive==2. && c.droop==0. && c.voltage==0. && c.initial==0.,

@@ -178,3 +178,15 @@ FIELD(fine_roll, 0.)     // Hz, optional second filter on pressure error
 
 // Fixed 150 mV/A, 3.3 V ADC scale. Preserve the original 8 A bounds.
 FIELD(physical_adc, 0.)
+
+// Scheduled mechanical angle samples for the optional rotation estimate.
+FIELD(phase_points, 0.)   // 0 bypasses projection
+FIELD(phase_stride, 1.)   // updates per fresh encoder word
+FIELD(phase_us, 0.)       // delivery time less age of current centroid in us
+FIELD(phase_speed, 0.)    // fraction of model voltage per radian per second
+FIELD(phase_apply, 0.)    // rotate voltage by this additional time in us
+FIELD(phase_observer, 0.) // optional constant-acceleration state, tracking pole Hz
+FIELD(track_hz, 0.)       // slow trim of persistent measured current error
+FIELD(track_bound, .12)   // additional current budget in amperes
+FIELD(track_ms, 20.)      // leakage time constant
+FIELD(track_age, 0.)      // nominal response delay in samples
