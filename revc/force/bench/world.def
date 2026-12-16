@@ -164,3 +164,11 @@ FIELD(lateral3, 0.)
 FIELD(lateral4, 0.)
 FIELD(lateral5, 0.)
 FIELD(lateral6, 0.)
+// Derivative of the complementary energy at zero closing force.
+// Inputs are location (mm) and shear (N). Result in metres.
+FIELD(along0, 0.)
+FIELD(along1, 0.)
+FIELD(along2, 0.)
+FIELD(along3, 0.)
+FIELD(along4, 0.)
+FIELD(along5, 0.)

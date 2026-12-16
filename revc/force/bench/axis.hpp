@@ -32,7 +32,8 @@ struct Axis {
        : w(world), c(law), p(w,c,magnet,potential), encoder(w),
          adc(w,c,p.i,p.h), pad(w,c), fit(c), control(c,learned), inner(c) {}
     Axis(const Axis&)=delete;
-    Trace step(Frame u,double transient=0.) {
+    Trace step(Frame u,double transient=0.,double search_scale=0.,double forecast=1.e5,
+               double compression=-1.) {
         int j=frames++;
         require(abs(u.target)<1.e5 && abs(u.current)<1000.
              && u.supply>=0. && u.supply<5. && abs(u.external)<1.e5, "test command");
@@ -55,7 +56,7 @@ struct Axis {
         require(abs(u.side_read)<100.,"shear observation");
         double adjust=pad.samples ? side_correction(c,calibrated,u.side_read) : 0.;
         double corrected=calibrated+adjust-control.support.correction;
-        double amps=control.apply(u.target,angle,corrected,pad.samples>0,transient,u.withdraw!=0.)+u.current;
+        double amps=control.apply(u.target,angle,corrected,pad.samples>0,transient,u.withdraw!=0.,search_scale,forecast,compression)+u.current;
         require(std::isfinite(amps) && abs(amps)<2000., "current request");
         Drive drive{};
         if(!p.ideal) drive=inner.execute(inner.prepare(adc,j,amps,control.orientation),

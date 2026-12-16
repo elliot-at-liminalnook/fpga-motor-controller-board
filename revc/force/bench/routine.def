@@ -65,3 +65,22 @@ FIELD(cap_rate, 0.)         // s high-force slew taper above 5 N
 FIELD(lock_time, 0.)        // s after trajectory until weight learning closes
 FIELD(slope_check, 0.)      // require weak growth after testing for support
 FIELD(confidence, 0.)       // minimum early loading rise in units of noise
+// First contact with a free object. Newton and second units.
+FIELD(landing, 0.)         // enable a two-sided light approach
+FIELD(detect_N, .0016)      // sustained pressure suggesting contact
+FIELD(confirm_s, .0008)
+FIELD(gentle_N, .002)       // load held by the first side to touch
+FIELD(ease_s, .04)          // rise only after both have indicated contact
+FIELD(wait_s, .010)
+FIELD(entry_cap, .018)      // inhibit transition to strong grip on a missed contact
+FIELD(ready_N, .0049)       // both readings must first exceed this threshold
+FIELD(ready_s, .015)
+FIELD(probe_N, .0038)       // light exploration pressure
+FIELD(probe_scale, .003)    // pressure gap for full exploration speed
+FIELD(budget_Ns, 0.)        // require a minimum integral above detect_N
+FIELD(rendezvous_N, 0.)    // require current evidence on both sides before raising pressure
+FIELD(rendezvous_s, .004)
+FIELD(wait_seek, 0.)       // search scale also while waiting for the opposite pad
+FIELD(origin, 0.)          // take encoder baseline at the paired contact
+FIELD(entry_ff, 1.)        // m/s bound on predicted compression during initial approach
+FIELD(common_stroke, 0.)    // predict compression from shared squeeze only

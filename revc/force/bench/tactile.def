@@ -21,3 +21,6 @@ FIELD(cut, 100.)            // s first unavailable reading
 FIELD(blind, 100.)          // s optical tracking freezes with valid packets
 FIELD(seized, 100.)         // s both tactile pads freeze with valid packets
 FIELD(combined, 0.)         // 1 use only whole-pad force channels
+FIELD(bind, 0.)             // 1 apply shear to normal channel, 2 also return elastic motion
+FIELD(orient_a, 1.)         // instrument direction for a downward load
+FIELD(orient_b, 1.)

@@ -229,7 +229,8 @@ struct Feedback {
             braking+=c.lead*slope;
         }
     }
-    double apply(double request, double raw, double newton, bool valid, double transient=0., bool withdraw=false) {
+    double apply(double request, double raw, double newton, bool valid, double transient=0., bool withdraw=false,
+                 double search_scale=0.,double forecast=1.e5,double compression=-1.) {
         double speed_limit=transient ? transient : c.velocity_limit;
         if(!next) orientation=last=raw;
         last += std::remainder(raw-last,tau);
@@ -244,7 +245,7 @@ struct Feedback {
         if(c.command==3.) {
             // Shift a virtual spring in response to the measured pressure.
             // Actual motion unwinds the spring, even during sensor delay.
-            if(c.plan) travel.apply(request,valid && !withdraw,est,position,speed_limit);
+            if(c.plan) travel.apply(request,valid && !withdraw,est,position,min(speed_limit,forecast),compression);
             double integral=c.integrate, direct=c.push;
             if(c.rate_share) {
                 assist(newton,valid && !withdraw);
@@ -303,7 +304,7 @@ struct Feedback {
                 drift=slow=approach=push=0.;
                 desired=-braking;
             } else if(c.seek && valid) {
-                double delta=clamp(error/c.seek_scale,-1.,1.);
+                double delta=clamp(error/(search_scale ? search_scale : c.seek_scale),-1.,1.);
                 approach+=alpha(1./(tau*c.seek_hz))*(delta-approach);
                 if(request>0. && request<=c.seek_below) {
                     double allowed=min(speed_limit,c.seek);

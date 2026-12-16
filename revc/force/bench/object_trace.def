@@ -65,3 +65,17 @@ FIELD(catch_on, 0.)         // s clock of the first pressure correction
 FIELD(active_speed, 0.)     // m/s optional shift-rate request, zero outside catch
 FIELD(shortfall, 0.)        // m/s deficit inferred from missing impulse
 FIELD(observable, 0.)       // load rise resolvable at the selected sampling interval
+FIELD(applied_a, 0.)        // N lateral load applied to each bending instrument
+FIELD(applied_b, 0.)
+FIELD(side_a, 0.)           // N indicated shear delivered to each compensation law
+FIELD(side_b, 0.)
+FIELD(side_age, 0.)         // s age since end of the last completed reading, -1 until one arrives
+FIELD(bend_a, 0.)           // m sideways displacement, positive down
+FIELD(bend_b, 0.)
+FIELD(bend_J, 0.)           // J cumulative energy given by the object to the sensing sections
+FIELD(orthogonal_J, 0.)     // J additional stored energy for these sections
+FIELD(reciprocity_J, 0.)    // J residual of the two-way mechanical exchange
+FIELD(land_a, 0.)           // saw contact on left
+FIELD(land_b, 0.)
+FIELD(joined, 0.)           // fraction of the two-sided approach ramp
+FIELD(denied, 0.)           // lost permission to begin stronger grip

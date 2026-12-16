@@ -1,6 +1,6 @@
 #pragma once
 #include "axis.hpp"
-#include "coordinate.hpp"
+#include "link.hpp"
 
 namespace touch {
 inline void assembly(int nw,const double* world,int nc,const double* loop,
@@ -25,6 +25,9 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
     const auto mode=unpack<Routine>(rule,nr);
     require(!(mode.arm && o.isolated),"pickup needs physical grip");
     Instruments meter(settings);
+    require(whole(settings.bind,0.,2.) && !(settings.bind && o.isolated),"grasp feedback mode");
+    Link sensor_l(settings,wl,settings.orient_a),sensor_r(settings,wr,settings.orient_b);
+    int recent=0;
     Pickup pilot(mode);
     Opposed steering(mode);
     const auto init_l=unpack<Frame>(input,ni),init_r=unpack<Frame>(other,ni);
@@ -39,15 +42,51 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
         }
         p.surface+=object.midpoint();
         r.surface-=object.midpoint();
+        if(settings.bind) {
+            require(p.offset_mm==init_l.offset_mm && r.offset_mm==init_r.offset_mm,
+                    "two-way model needs fixed contact position on each beam");
+            sensor_l.drive(p);
+            sensor_r.drive(r);
+        }
         const double transient=pilot.allowance(j);
-        Trace l=left.step(p,transient),h=right.step(r,transient);
-        auto state=object.move(trajectory,l.actual,h.actual,l.work+h.work);
+        double cap=steering.forecast(),compression=steering.compression();
+        Trace l=left.step(p,transient,steering.scale(true),cap,compression);
+        Trace h=right.step(r,transient,steering.scale(false),cap,compression);
+        double a=0.,b=0.;
+        if(settings.bind) {
+            a=sensor_l.move(left,l);
+            b=sensor_r.move(right,h);
+        }
+        double port=l.lateral_work+h.lateral_work;
+        auto state=object.move(trajectory,l.actual,h.actual,l.work+h.work-port,a,b);
+        if(settings.bind) {
+            state.applied_a=p.tangent;
+            state.applied_b=r.tangent;
+            state.side_a=p.side_read;
+            state.side_b=r.side_read;
+            state.side_age=recent ? (j-recent)*dt : -1.;
+            sensor_l.load=state.shear_a;
+            sensor_r.load=state.shear_b;
+            state.bend_a=sensor_l.stroke;
+            state.bend_b=sensor_r.stroke;
+            state.orthogonal_J=sensor_l.stored+sensor_r.stored;
+            if(settings.bind==2.)
+                state.reciprocity_J=port+state.bend_J-state.orthogonal_J;
+        }
         state.active_speed=transient;
         steering.report(state);
         steering.receive(l,h,cl,cr);
-        if(mode.arm) {
-            pilot.report(state);
-            pilot.receive(meter.observe(j+1,state,l.corrected,h.corrected));
+        if(mode.arm || settings.bind) {
+            auto packet=meter.observe(j+1,state,l.corrected,h.corrected);
+            if(mode.arm) {
+                pilot.report(state);
+                pilot.receive(packet);
+            }
+            if(settings.bind && packet.tick) {
+                sensor_l.reading=packet.a.shear;
+                sensor_r.reading=packet.b.shear;
+                recent=packet.tick;
+            }
         }
         store(l,no,output+j*no);
         store(h,no,output+(n+j)*no);

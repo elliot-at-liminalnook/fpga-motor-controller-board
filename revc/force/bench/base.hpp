@@ -182,7 +182,8 @@ inline void check(const World& w, const Loop& c) {
     require(w.beam_k || !(w.lateral0 || w.lateral1 || w.lateral2 || w.lateral3 ||
         w.lateral4 || w.lateral5 || w.lateral6 || w.compliance0 || w.compliance1 ||
         w.compliance2 || w.compliance3 || w.compliance4 || w.compliance5 ||
-        w.stroke0 || w.stroke1 || w.stroke2 || w.stroke3),"lateral terms without a beam");
+        w.stroke0 || w.stroke1 || w.stroke2 || w.stroke3 || w.along0 || w.along1
+        || w.along2 || w.along3 || w.along4 || w.along5),"lateral terms without a beam");
     require(w.beam_k>=0. && w.beam_b>=0. && w.beam_read_b>=0. && w.beam_read_b<=1.
          && ((!w.beam_k && !w.beam_b && !w.beam_read_b) ||
              (w.beam_k && w.face_mass && w.series>0. && w.tip_mass>0. &&

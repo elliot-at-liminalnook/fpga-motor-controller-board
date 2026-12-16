@@ -77,10 +77,12 @@ struct Planner {
         return d+firm+c.plan_face*light+load;
     }
 
-    void apply(double force,bool active,double measured,double position,double limit) {
+    void apply(double force,bool active,double measured,double position,double limit,
+               double compression=-1.) {
         double f=max(0.,force);
         double old=prior;
-        prior=f;
+        const double stroke=compression<0. ? f : compression;
+        prior=stroke;
         if(!support || !active) match=force;
         else match+=lag*(force-match);
         if(c.plan_light) {
@@ -135,8 +137,8 @@ struct Planner {
         // Reject unscheduled steps. A missing reference cannot ask
         // this predictor to bridge more than one clock increment.
         double aim=0.;
-        if(abs(f-old)<=c.plan_slew*dt) {
-            aim=(length(f,f>old)-length(old,f>old))/dt;
+        if(abs(stroke-old)<=c.plan_slew*dt) {
+            aim=(length(stroke,stroke>old)-length(old,stroke>old))/dt;
         }
         aim=clamp(c.plan*scale*aim,-limit,limit);
         speed=clamp(speed+smooth*(aim-speed),-limit,limit);

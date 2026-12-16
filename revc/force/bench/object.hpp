@@ -28,7 +28,7 @@ class Block {
     double energy() const {
         return .5*m*v*v+m*o.weight*y+sa.energy+sb.energy;
     }
-    void vertical(const Motion& z,double step) {
+    void vertical(const Motion& z,double step,double drop_a,double drop_b) {
         const double weight=o.weight*m+z.down;
         double guess=step-h*v;
         double travel=0., next_v=0.;
@@ -39,8 +39,8 @@ class Block {
         int it=0;
         for(;;++it) {
             require(it<72,"vertical convergence");
-            sa=a.predict(guess,q.ona,z.mu_a,h);
-            sb=b.predict(guess,q.onb,z.mu_b,h);
+            sa=a.predict(guess-drop_a,q.ona,z.mu_a,h);
+            sb=b.predict(guess-drop_b,q.onb,z.mu_b,h);
             next_v=v+h*(sa.force+sb.force-weight)/m;
             travel=.5*h*(next_v+v);
             double back=step-max(-y,travel);
@@ -84,9 +84,10 @@ class Block {
         q.partial_b+=sb.early;
         q.heat_J+=sa.heat+sb.heat;
         q.arm_J+=up*step;
+        q.bend_J+=sa.force*drop_a+sb.force*drop_b;
         q.disturbance_J-=z.down*travel;
         q.vertical_J=energy()-stored0;
-        q.balance_J=q.arm_J+q.disturbance_J-q.heat_J-q.ground_J-q.vertical_J;
+        q.balance_J=q.arm_J+q.disturbance_J-q.heat_J-q.ground_J-q.vertical_J-q.bend_J;
     }
 
 public:
@@ -100,7 +101,8 @@ public:
         stored0=energy();
     }
     double midpoint() const { return x+.5*dt*u; }
-    Capture move(const Motion& z,double left,double right,double exchanged) {
+    Capture move(const Motion& z,double left,double right,double exchanged,
+                 double drop_a=0.,double drop_b=0.) {
         require(abs(z.lift)<100. && abs(z.side)<10000. && abs(z.down)<10000.
               && z.load_a>=0. && z.load_b>=0. && (o.translation || !z.side)
               && (o.isolated || !(z.load_a || z.load_b)), "object motion");
@@ -109,7 +111,7 @@ public:
         q.floor=q.shear_a=q.shear_b=q.iterations=0.;
         q.normal_a=q.normal_b=q.strip_a=q.strip_b=0.;
         double step=(z.lift-lift)/o.refine;
-        for(int j=0;j<int(o.refine);++j) vertical(z,step);
+        for(int j=0;j<int(o.refine);++j) vertical(z,step,drop_a/o.refine,drop_b/o.refine);
         if(o.translation) {
             double speed=(m*u+.5*dt*(left-right+z.side))/(m+.5*dt*o.viscous);
             double inc=dt*speed;
