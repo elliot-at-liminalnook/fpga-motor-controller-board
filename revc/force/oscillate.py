@@ -133,7 +133,11 @@ def signals(rig,t,ys):
     def peak(key): return max(np.max(abs(v[key])) for v in ys.values())
     def diff(key): return np.diff(active[key][j-1:])*FS
     a=w["tip_mass"]*diff("foot_speed")+w["face_mass"]*diff("speed")
-    residual=max(abs(point+a+active.foot_load[j:]-active.beam_force[j:]))
+    if w.get("under_mass"):
+        a+=w["under_mass"]*diff("under_speed")
+    if w.get("common_mass"):
+        a+=w["common_mass"]*(diff("foot_speed")+diff("under_speed" if w.get("under_mass") else "speed"))
+    residual=max(abs(point+a+active.dead_load[j:]-active.beam_force[j:]))
     if not np.any(active.dead_load[j:]):
         need(residual<1.e-7,"force, inertia and beam disagree")
     sign_ok=not (peak("over") or peak("digital"))

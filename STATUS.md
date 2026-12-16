@@ -2,6 +2,8 @@
 
 **Active work is [precision force control](FORCE-PLAN.md).** The owner set a new research and simulation window from December 15 at 18:21:53 UTC through December 16 at 18:21:53 UTC. The prior study below is the baseline at `e33eba8`. No physical work is authorized.
 
+A [vented two-stage contact](docs/rev-c/force/CUSHION.md) passed 18 of 18 simulated centred grips at 10.5 N with quarter gram-force adjustments during the light phases. Only 10 finished within the provisional 8 mm stroke. A 2 ms disturbance changed load by up to 9.20 gram-force. A [shifted contact](docs/rev-c/force/GUIDANCE.md), trapped air and clipped acceleration still challenge this design.
+
 With the [periodic servo](docs/rev-c/force/HARMONY.md), 18 new simulations at 50 Hz tracked a repeated ±0.5 gram-force change on a 4 N grip within 0.10 gram-force RMS after settling. The original heavy instrument let the same learning rule amplify a simulated command in the measurement blind spot. A [25 micrometre bump](docs/rev-c/force/WALL.md) lasting 2 ms produced errors up to 56 gram-force even with the lighter instrument.
 
 A [simulated spring and readout](docs/rev-c/force/TAPS.md) resolved a one gram-force change within 0.040 gram-force in 95% of 6,912 static cases with stable temperatures and filter overlap. One percent untracked excitation error produced a 311 gram-force sideways error at the same percentile. The simulated gauge assembly still needs independent drift, mounting and dynamic evidence.

@@ -312,3 +312,31 @@ These reproduce `harmony.csv`, `harmony_cases.csv`, `agitation.csv`, `agitation_
 ### An unannounced moving surface
 
 Run `python3 -B -m revc.force.unseen_motion` and repeat with `--step` to reproduce [object motion](../../docs/rev-c/force/WALL.md). The command checks `object_tone.csv` or `object_step.csv` and keeps the individual results under `revc/out/force` with suffix `_all.csv`. Run `python3 -B -m unittest revc.force.tests.test_unseen_motion` to compare the independent load and work integrals. A moving rigid boundary specifies its starting position in `surface` and continuous motion within the frame in `surface_inc`. The latter requires the two-stage fingertip with a moving face. With no increment the original simulation path remains stationary within the frame.
+
+### Test tilt and identify a false shock
+
+Run these from the repository root with one numerical thread. They check the [two-stage contact](../../docs/rev-c/force/CUSHION.md) and [guidance](../../docs/rev-c/force/GUIDANCE.md) data. The first group covers equilibrium, energy and differential equations. The second repeats the full controller trials including their negative cases.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B -m unittest revc.force.tests.test_cushion revc.force.tests.test_pulse
+for study in seating fold annulus rim
+do
+    python3 -B -m revc.force."$study" || exit 1
+done
+python3 -B -m revc.force.cushion
+python3 -B -m revc.force.cushion --loads
+for study in elastic_trials sleeve crown vent
+do
+    python3 -B -m revc.force."$study" || exit 1
+    python3 -B -m revc.force."$study" --strong || exit 1
+done
+python3 -B -m revc.force.elastic_trials --tones
+python3 -B -m revc.force.sleeve --impact
+python3 -B -m revc.force.vent --sealed
+python3 -B -m revc.force.pulse --refine
+python3 -B -m revc.force.pulse
+python3 -B -m revc.force.pulse --vent
+```
+
+The original impact traces join frame positions by straight lines. Only `pulse` supplies the derivatives of the prescribed surface at each frame boundary for the smooth comparison. Use `y.surface_work` for integrated contact work, `y.acc_clip` for prefilter acceleration saturation and `y.acc_rail` for a delivered reading near the rail. A missing delivered warning can coexist with input saturation. A stored row of zeros under `held` or `task` documents a failed engineering screen even when the program reproduces it exactly.

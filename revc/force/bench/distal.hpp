@@ -17,7 +17,7 @@ struct Distal {
     const double limit,lsb,gain,decay,white,roll;
     double state=0.,jitter=0.,peak=0.;
     double stamp=-1.,value=0.,recovered=0.,correction=0.;
-    bool rail=false,ready=false;
+    bool rail=false,ready=false,clip=false;
 
     Distal(const World& world, const Loop& policy, double h)
         : w(world),c(policy),noise(w.seed,0xa7454a3cu),
@@ -42,7 +42,9 @@ struct Distal {
     // sample at the requested phase and enqueue the quantized reading.
     void clock(double end,double h,double specific,bool lost) {
         peak=max(peak,abs(specific));
-        double input=clamp(w.foot_gain*specific+w.foot_bias,-limit,limit);
+        double raw=w.foot_gain*specific+w.foot_bias;
+        clip|=abs(raw)>limit;
+        double input=clamp(raw,-limit,limit);
         double next;
         while((next=(acquired+w.foot_phase)/w.foot_rate)<=end+1.e-14) {
             double t=clamp(next-(end-h),0.,h);
@@ -61,6 +63,7 @@ struct Distal {
 
     double observe(double now,double measured,double support) {
         peak=0.;
+        clip=false;
         if(!w.foot_rate) {
             recovered=measured-support;
             return recovered;

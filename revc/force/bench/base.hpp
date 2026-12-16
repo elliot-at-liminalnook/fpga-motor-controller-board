@@ -108,6 +108,13 @@ inline void check(const World& w, const Loop& c) {
     require(whole(w.contact_law,0,3) && (w.contact_law ?
             (w.indenter>0. && w.film>0. && w.elasticity>0. && !w.g1 && !w.g2 && !w.g3) :
             !(w.indenter || w.film || w.elasticity)),"coating parameters");
+    require(w.under_mass>=0. && w.under_spring>=0. && w.under_dash>=0.
+         && w.under_knee>=0. && w.under_stiff>=0. && w.under_visc>=0.
+         && (w.under_mass ? (w.beam_k && w.face_mass && w.under_spring && !w.skin)
+             : !(w.under_spring || w.under_dash || w.under_stiff || w.under_visc || w.under_knee)),
+            "guided support");
+    require(w.common_mass>=0. && (!w.common_mass || (w.beam_k &&
+        sq(w.common_mass)<(w.under_mass ? w.under_mass : w.face_mass)*w.tip_mass)), "tip mass matrix");
     require(w.face_mass>=0. && w.face_dash>=0. && w.face_spring>=0.
          && w.face_knee>=0. && w.face_stiff>=0. && w.face_curve>=0.
          && w.face_web>=0. && w.face_span>=0. && ((w.face_web>0.)==(w.face_span>0.))

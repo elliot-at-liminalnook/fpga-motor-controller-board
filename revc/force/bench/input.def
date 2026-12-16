@@ -21,3 +21,8 @@ FIELD(foot_extra, 0.)     // physical contribution to specific force at IMU, m/s
 FIELD(omit, 0.)           // drop accelerometer packets acquired during frame
 FIELD(repeat, 0.)         // enable a preconfigured periodic correction on this segment
 FIELD(surface_inc, 0.)    // continuous motion of a physical surface during this frame, m
+FIELD(smooth_wall, 0.)   // 1 for a fifth degree path within a frame
+FIELD(surface_v0, 0.)    // m/s, starting and ending surface velocity
+FIELD(surface_v1, 0.)
+FIELD(surface_a0, 0.)    // m/s², starting and ending surface acceleration
+FIELD(surface_a1, 0.)

@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F10 · engineering experiment, December 16 UTC.** Keep a compliant surface in front of the force transducer. Measure the force where the second support engages and verify [venting](docs/rev-c/force/CUSHION.md). Separate dynamic shock, steady pressure and [tipping under an offset](docs/rev-c/force/GUIDANCE.md). A blocked vent or unobserved sensor overload can defeat a good centred result. Preserve both smooth and deliberately abrupt disturbances. No geometry selected.
+
 **D-F9 · engineering experiment, December 16 UTC.** Restrict [repeating corrections](docs/rev-c/force/HARMONY.md) to a planned task with an independently observable contact response. A small adjustment can amplify physical force near a sensor cancellation. Do not apply the learning rule automatically to [external vibration](docs/rev-c/force/WALL.md). Test the end of a disturbance, unexpected frequencies, rapid contact, measurement history and load-path alignment.
 
 **D-F8 · engineering experiment, December 16 UTC.** A central post on a [light four-strip spring](docs/rev-c/force/HUB.md) and [two strings of eight gauges in total](docs/rev-c/force/TAPS.md) are worth testing against the simpler beam. Keep the main load as a direct differential voltage. Use secondary taps to account for location and lateral load. Qualify absolute force across contact shifts and temperature. Do not assume side force is precise enough for slip control. No sensor selected.

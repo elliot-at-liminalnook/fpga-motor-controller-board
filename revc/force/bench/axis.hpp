@@ -28,7 +28,16 @@ struct Axis {
     Feedback control;
     CurrentControl inner;
     Repeat repeat;
-    double was_surface=0.;
+    double was_surface=0.,surface_work=0.;
+    static double path(const Frame& u,double s) {
+        if(s>=1.) return u.surface_inc;
+        // Quintic Hermite. Derivatives are with respect to frame phase.
+        double v=dt*u.surface_v0, a=.5*dt*dt*u.surface_a0;
+        double x=u.surface_inc-v-a, dx=dt*u.surface_v1-v-2.*a,
+               ddx=dt*dt*u.surface_a1-2.*a;
+        double b=10.*x-4.*dx+.5*ddx,c=-15.*x+7.*dx-ddx,d=6.*x-3.*dx+.5*ddx;
+        return s*(v+s*(a+s*(b+s*(c+s*d))));
+    }
     unsigned stopped=0;
     int frames=0;
 
@@ -49,7 +58,11 @@ struct Axis {
         p.work+=section.work-prior;
         if(!j) p.baseline=p.energy(u.surface);
         else if(was_surface!=u.surface) p.work+=p.energy(was_surface)-p.energy(u.surface);
-        require(!u.surface_inc || w.face_mass>0., "continuous motion needs a contact face");
+        require(whole(u.smooth_wall,0,1) &&
+             ((u.smooth_wall || u.surface_inc) ? w.face_mass>0. : true) &&
+             (u.smooth_wall || !(u.surface_v0 || u.surface_v1 || u.surface_a0 || u.surface_a1)),
+             "continuous motion needs a contact face");
+        double offset=0.;
         was_surface=u.surface+u.surface_inc;
         p.joint.surface_rate=u.surface_inc*fs;
 
@@ -106,14 +119,30 @@ struct Axis {
                 back-=w.tip_mass*(u.base_accel-delta);
                 p.joint.foot_load=w.tip_mass*(u.base_accel-sq(u.spin)*p.joint.foot);
             }
+            const double gravity=p.joint.foot_load;
+            if(w.under_mass) {
+                const double under=u.base_accel-sq(u.spin)*p.joint.under.z;
+                p.joint.on_under=w.under_mass*under+w.common_mass*(u.base_accel-sq(u.spin)*p.joint.foot);
+                p.joint.foot_load+=w.common_mass*under;
+            } else if(w.common_mass) {
+                p.joint.on_face+=w.common_mass*(u.base_accel-sq(u.spin)*p.joint.foot);
+                p.joint.foot_load+=w.common_mass*(u.base_accel-sq(u.spin)*p.joint.face.z);
+            }
             const double before=p.joint.heel;
-            const double wall=u.surface+u.surface_inc*((k+.5)/steps);
+            double wall=u.surface+u.surface_inc*((k+.5)/steps);
+            if(u.smooth_wall) {
+                double z=path(u,double(k+1)/steps);
+                p.joint.surface_rate=(z-offset)/p.h;
+                wall=u.surface+.5*(offset+z);
+                offset=z;
+            }
             p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),wall,back,
                       adc,k%int(w.refine),k);
+            surface_work+=p.actual*p.joint.surface_rate*p.h;
             face_mean+=p.joint.face.z*((k+1==steps) ? .5 : 1.);
             double t=j*dt+(k+1)*p.h;
             if(w.foot_rate) {
-                const double specific=(p.joint.heel-before)/p.h+p.joint.foot_load/w.tip_mass;
+                const double specific=(p.joint.heel-before)/p.h+gravity/w.tip_mass;
                 distal.clock(t,p.h,specific+u.foot_extra,u.omit);
             }
             double base=w.face_mass ? p.joint.face.transfer : p.actual;
@@ -124,7 +153,7 @@ struct Axis {
             guide+=p.joint.guide;
             through+=p.joint.beam_force;
             premass+=p.joint.foot_load;
-            dead_load+=w.beam_k ? p.joint.on_face-p.joint.shear_x+p.joint.foot_load : w.sense_link ? resistance-u.external-w.load_mass*delta+p.joint.on_face
+            dead_load+=w.beam_k ? p.joint.on_face-p.joint.shear_x+p.joint.foot_load+p.joint.on_under : w.sense_link ? resistance-u.external-w.load_mass*delta+p.joint.on_face
                 : p.joint.on_face+w.tip_mass*(u.base_accel-delta)-counter;
             apparent+=u.base_accel-delta;
             bridge+=reading;
@@ -160,6 +189,9 @@ struct Axis {
         y.dead_load=dead_load/steps; y.counter_delta=w.opposed*change;
         y.calibrated=calibrated;
         y.acc_foot=distal.value; y.acc_number=distal.out;
+        y.under=w.under_mass ? p.joint.under.z : p.joint.foot;
+        y.under_speed=w.under_mass ? p.joint.under.speed : p.joint.heel;
+        y.acc_clip=distal.clip;
         y.acc_rail=distal.rail; y.acc_ready=distal.ready;
         y.acc_peak=distal.peak; y.recovered=distal.recovered;
         y.compensate=distal.correction;
@@ -172,6 +204,7 @@ struct Axis {
         y.thermal_N=pad.material.thermal; y.shape_N=pad.material.shape;
         y.acceleration=control.support.accel; y.carry=control.support.force;
         y.sag_m=control.support.offset; y.bridge=bridge/steps; y.corrected=corrected;
+        y.surface_work=surface_work;
         y.actual=mean/steps; y.peak=peak;
         y.least=minimum; y.free_fraction=free_fraction/steps;
         y.carrier=p.joint.y; y.carrier_speed=p.joint.u;

@@ -93,3 +93,8 @@ FIELD(repeat_error, 0.)   // N amplitude last completed cycle
 FIELD(repeat_phase, 0.)   // degrees of applied inverse model
 FIELD(repeat_block, 0.)   // periodic correction disarmed
 FIELD(face_mean, 0.)     // midpoint integral of face displacement divided by frame length, m
+
+FIELD(under, 0.)          // m, guided support position
+FIELD(under_speed, 0.)    // m/s of guided support
+FIELD(acc_clip, 0.)       // physical range crossed before filtering in this frame
+FIELD(surface_work, 0.)  // J, accumulated work by finger on translating surface

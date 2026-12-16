@@ -184,3 +184,16 @@ FIELD(foot_bias, 0.)      // m/s²
 FIELD(foot_noise, 0.)     // rms at each conversion, m/s²
 FIELD(foot_rho, 0.)       // lag-one correlation of output noise
 FIELD(gauge_path, 0.)     // material challenge, 1 distributed stops or 2 curved saturation
+FIELD(common_mass, 0.)    // kg off-diagonal term between moving beam end and outer face
+
+FIELD(skin, 0.)           // m of asymptotically closing extra skin travel
+FIELD(skin_turn, .015)    // force at half travel, N
+FIELD(skin_firm, 0.)      // additional high-load compliance, m/N
+
+// Optional guided support under a second, much lighter touch surface.
+FIELD(under_mass, 0.)     // kg diagonal in addition to the moving beam
+FIELD(under_spring, 0.)   // N/m of guide
+FIELD(under_dash, 0.)     // N s/m
+FIELD(under_knee, 0.)     // m to start of load spring
+FIELD(under_stiff, 0.)    // N/m of load spring when engaged
+FIELD(under_visc, 0.)     // s/m, relative damping of load spring

@@ -26,6 +26,7 @@ class Motion:
     catch: float=.10
     kind: str="sine"
     extra: float=0.
+    smooth: bool=False
     @property
     def tone(self): return Tone(int(self.rate),.02,self.load,settle=self.ahead+self.active+self.after)
     @property
@@ -68,6 +69,19 @@ def configure(i,m=Motion(),p=RAW,seed=SEED,a=MOVE,fit=EXTRA):
     need(not np.any(np.diff(x[k:,idx("surface")])), "fixed support before disturbance")
     x[k:,idx("surface")]+=offset[:-1]
     x[k:,idx("surface_inc")]+=np.diff(offset)
+    if m.smooth:
+        need(m.kind=="bump","only the quartic sine pulse has boundary derivatives")
+        j=slice(k+m.start,k+m.end)
+        rate=np.pi*FS/m.length
+        theta=np.linspace(0.,np.pi,m.length+1)
+        b=np.sin(theta)
+        amp=-m.scale*1.e-6
+        vel=4.*amp*rate*b**3*np.cos(theta)
+        acc=4.*amp*rate**2*(3.*b**2-4.*b**4)
+        x[j,idx("smooth_wall")]=1.
+        for prefix,value in (("surface_v",vel),("surface_a",acc)):
+            x[j,idx(prefix+"0")]=value[:-1]
+            x[j,idx(prefix+"1")]=value[1:]
     return rig
 
 
@@ -91,7 +105,7 @@ def evaluate(rig,y,m,p,a):
     f=(y.actual-m.load)/GF
     g=(y.corrected-m.load)/GF
     drive=x[:,list(INPUT).index("surface_inc")]
-    wall=np.cumsum(y.actual*drive)
+    wall=y.surface_work if m.smooth else np.cumsum(y.actual*drive)
     # No other external mechanical port is moving in this experiment.
     d=wall-y.work+y.work[k-1]
     last=b-m.tone.period if m.kind=="sine" else b

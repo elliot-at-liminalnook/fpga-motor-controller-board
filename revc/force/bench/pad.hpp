@@ -16,6 +16,9 @@ struct Pad {
         memory(w.g1+w.g2+w.g3>0.) {
         require(w.g1>=0. && w.g2>=0. && w.g3>=0. && w.g1+w.g2+w.g3<1.,
                 "non-passive relaxation");
+        require(w.skin>=0. && w.skin_turn>0. && w.skin_firm>=0. &&
+             (w.skin ? (!memory && w.power==1. && !w.contact_law) : !w.skin_firm),
+             "skin needs a linear target");
         for(int j=0;j<3;++j) {
             require(times[j]>=1.e-5, "pad time resolution");
             a[j]=-std::expm1(-h/times[j]);
@@ -25,17 +28,30 @@ struct Pad {
     double force(double x) const {
         if(x<=0.) return 0.;
         if(w.contact_law) return coating.response(x);
+        if(w.skin) {
+            double b=w.pad+w.skin_firm,p=w.skin_turn;
+            // x = b*f + skin*f/(f+p). Choose the positive root
+            // without subtracting two nearly equal floating values.
+            double l=b*p+w.skin-x;
+            double r=std::sqrt(l*l+4.*b*p*x);
+            return l>=0. ? 2.*p*x/(r+l) : (r-l)/(2.*b);
+        }
         double d=x/w.pad;
         if(w.power==1.) return d;
         if(w.power==.4) return d*d*std::sqrt(d);
         return std::pow(d,1./w.power);
     }
     double depth(double f) const {
+        if(w.skin && f>0.) return f*(w.pad+w.skin_firm+w.skin/(w.skin_turn+f));
         return f>0. ? w.pad*std::pow(f,w.power) : 0.;
     }
     double free_load() const {return w.g1*z[0]+w.g2*z[1]+w.g3*z[2];}
     double energy(double x) const {
         if(w.contact_law) return coating.response(x,true);
+        if(w.skin) {
+            double f=force(x), p=w.skin_turn;
+            return .5*(w.pad+w.skin_firm)*f*f+w.skin*p*(std::log1p(f/p)-f/(f+p));
+        }
         double ratio=w.power/(1.+w.power);
         if(!memory) return x*force(x)*w.power/(1.+w.power);
         // Convex spring energy relative to the unloaded strain of each
