@@ -1,6 +1,6 @@
 # The hand can feel a slope, but a tiny wrist motion can fool it
 
-**Use load changes to test a hypothesis about surface direction. Keep a separate way to check it.** On 18 simulated one-degree tapers, estimating each angle by touch brought completed lifts with accurate average squeeze from 5 to 16. Supplying the correct angles reached 17. In a second test, just one micrometre of unexpected height change made five of six heavy cases miss the target. All six estimates looked usable to the controller.
+**Use load changes to test a hypothesis about surface direction. [Measuring width at different heights](CALIPER.md) supplies a separate check.** On 18 simulated one-degree tapers, estimating each angle by touch brought completed lifts with accurate average squeeze from 5 to 16. Supplying the correct angles reached 17. In a second test, just one micrometre of unexpected height change made five of six heavy cases miss the target. All six estimates looked usable to the controller.
 
 ## Two load changes reveal how the surface bends
 
