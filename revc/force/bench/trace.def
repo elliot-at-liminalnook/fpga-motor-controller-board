@@ -105,3 +105,21 @@ FIELD(moment, 0.)          // N m, mean restoring moment from membrane and suppo
 FIELD(height, 0.)          // m, point on face that touches the object
 FIELD(post_peak, 0.)       // N, maximum single support load in a frame
 FIELD(rim_bound, 0.)       // m, maximum membrane excursion in a frame
+
+FIELD(aux_volts, 0.)       // command before output voltage error
+FIELD(aux_x, 0.)           // coil displacement relative to housing at end of frame, m
+FIELD(aux_speed, 0.)       // armature velocity in base coordinates, m/s
+FIELD(aux_current, 0.)     // A, end of frame
+FIELD(aux_source, 0.)      // J, cumulative input energy at secondary terminals
+FIELD(aux_heat, 0.)        // J, cumulative copper loss
+FIELD(aux_stroke, 0.)      // m, maximum absolute deflection across all steps so far
+FIELD(aux_peak, 0.)        // A, maximum absolute current so far
+FIELD(aux_rod, 0.)         // N, maximum absolute linkage force so far
+FIELD(aux_force, 0.)       // N, mean effort on driven coordinate
+
+FIELD(fine_ok, 0.)         // live adjustment allowed this frame
+FIELD(fine_block, 0.)      // inhibit latch for this segment
+FIELD(fine_scale, 0.)      // gain as determined by the controller
+FIELD(fine_full, 0.)       // clipped demand
+FIELD(fine_stroke, 0.)     // inferred travel per newton
+FIELD(fine_base, 0.)       // command at start of segment

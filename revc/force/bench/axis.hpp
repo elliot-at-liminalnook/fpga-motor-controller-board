@@ -2,6 +2,7 @@
 #include "physics.hpp"
 #include "distal.hpp"
 #include "repeat.hpp"
+#include "fine.hpp"
 #include <cstdio>
 
 namespace touch {
@@ -28,6 +29,7 @@ struct Axis {
     Feedback control;
     CurrentControl inner;
     Repeat repeat;
+    Fine fine;
     double was_surface=0.,surface_work=0.;
     static double path(const Frame& u,double s) {
         if(s>=1.) return u.surface_inc;
@@ -43,7 +45,9 @@ struct Axis {
 
     Axis(const World& world,const Loop& law,Map magnet,Map potential,Map learned)
        : w(world), c(law), p(w,c,magnet,potential), encoder(w),
-         adc(w,c,p.i,p.h), pad(w,c), fit(c), distal(w,c,p.h), control(c,learned), inner(c), repeat(c) {}
+         adc(w,c,p.i,p.h), pad(w,c), fit(c), distal(w,c,p.h), control(c,learned), inner(c), repeat(c), fine(c) {
+        require(!c.fine_gain || w.voice,"second actuator missing");
+    }
     Axis(const Axis&)=delete;
     Trace step(Frame u,double transient=0.,double search_scale=0.,double forecast=1.e5,
                double compression=-1.) {
@@ -78,6 +82,10 @@ struct Axis {
         double corrected=distal.observe(j*dt,calibrated+adjust,control.support.correction);
         double addition=repeat.adjust(u.repeat,u.target,corrected,
             pad.samples>0 && !stopped && (!c.belief || distal.ready) && !u.withdraw);
+        require(!u.fine || !(u.repeat || u.voice_V || compression>=0.),"conflicting trim modes");
+        double fine_drive=fine.execute(u.fine,u.target,corrected,control.last/c.kinematic,
+                    pad.samples>0 && !stopped && (!c.belief || distal.ready) && !u.withdraw);
+        if(fine.ready) compression=fine.zero+c.fine_plan*(u.target-fine.zero);
         double amps=control.apply(u.target+addition,angle,corrected,pad.samples>0,transient,u.withdraw!=0.,search_scale,forecast,compression)+u.current;
         require(std::isfinite(amps) && abs(amps)<2000., "current request");
         Drive drive{};
@@ -85,6 +93,13 @@ struct Axis {
                                  c.droop ? control.gain/c.rate_share : 0.);
         control.previous_q = p.ideal ? control.current : drive.q;
         stopped |= drive.stop;
+        auto& voice=p.joint.voice;
+        require((voice.type && !u.base_accel && !u.spin && !u.spin_rate)
+             || (!voice.type && !u.voice_V && !u.voice_fault),"secondary base motion or missing drive");
+        require(abs(u.voice_V)<=12. && abs(u.voice_fault)<=12.,"secondary input range");
+        double aux=stopped || u.withdraw ? 0. : u.voice_V+fine_drive;
+        voice.u=aux*w.voice_gain+u.voice_fault;
+        double aux_force=0.;
         double bus=w.bus*u.supply;
         Vector voltage=Vector::neutral(drive.pwm[0],drive.pwm[1],drive.pwm[2])*bus;
         // A digital stop withdraws the simulated command. This averaged
@@ -142,6 +157,7 @@ struct Axis {
             }
             p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),wall,back,
                       adc,k%int(w.refine),k);
+            if(voice.type) aux_force+=(voice.type==4 || voice.type==6 || voice.type==7) ? voice.force.cap : voice.force.y;
             surface_work+=p.actual*p.joint.surface_rate*p.h;
             face_mean+=rim.point()*((k+1==steps) ? .5 : 1.);
             double t=j*dt+(k+1)*p.h;
@@ -239,6 +255,26 @@ struct Axis {
         y.q_adc=drive.q; y.d_adc=drive.d;
         y.pu=drive.pwm[0]; y.pv=drive.pwm[1]; y.pw=drive.pwm[2];
         y.max_amp=p.largest; y.heat=p.heat; y.source=p.dc; y.work=p.work;
+        if(voice.type) {
+            y.fine_ok=fine.ready && !stopped;
+            y.fine_scale=fine.scale;
+            y.fine_base=fine.zero;
+            y.fine_block=fine.blocked;
+            y.fine_full=fine.full;
+            y.fine_stroke=fine.travel;
+            y.aux_volts=aux;
+            y.aux_x=voice.x;
+            y.aux_speed=voice.v;
+            y.aux_current=voice.i;
+            y.aux_source=voice.input;
+            y.aux_heat=voice.heat;
+            y.aux_stroke=voice.stroke;
+            y.aux_peak=voice.peak;
+            y.aux_rod=voice.load;
+            y.aux_force=aux_force/steps;
+            y.source+=voice.input;
+            y.heat+=voice.heat;
+        }
         y.energy=p.energy(was_surface)-p.baseline; y.loss=p.loss;
         y.velocity=control.velocity; y.braking=control.braking; y.memory=control.memory;
         y.digital=stopped; y.over=pad.overload; y.witness=pad.samples;

@@ -152,3 +152,19 @@ FIELD(period_bound, .035) // maximum size of the added local target in N
 FIELD(period_guard, .18)  // inhibit correction on large departures from intent
 FIELD(period_auto, 0.)    // adapt phase from measured fundamental
 FIELD(cal_path, 0.)       // Hz, optional path-dependent reversal estimate
+
+// Separate small changes from gross travel on an already held object.
+FIELD(fine_gain, 0.)     // assumed terminal volts per newton
+FIELD(fine_load, 0.)     // optional gain dependence on observed compliance
+FIELD(fine_bound, 0.)    // maximum absolute voltage
+FIELD(fine_ff, 1.)       // feed-forward weight
+FIELD(fine_filter, 1600.) // Hz, two-pole command filter
+FIELD(fine_vel, 0.)      // coefficient of first derivative in s, before filtering
+FIELD(fine_acc, 0.)      // coefficient of second derivative in s²
+FIELD(fine_p, 0.)        // feedback weight
+FIELD(fine_hz, 400.)     // Hz, feedback corner
+FIELD(fine_d, 0.)        // s, feedback lead
+FIELD(fine_plan, 0.)     // residual fraction of planned macro compression
+FIELD(fine_steps, 1024.) // code count to positive full scale
+FIELD(fine_trip, .090)   // N, disarm until segment ends if estimate departs
+FIELD(fine_lag, 0.)      // extra output delay, in complete controller clocks

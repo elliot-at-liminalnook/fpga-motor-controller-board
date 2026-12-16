@@ -207,3 +207,18 @@ FIELD(rim_slope, 0.)       // m, difference from nominal gap at positive extreme
 FIELD(rim_pair, 0.)        // m, second harmonic of seat clearance
 FIELD(rim_phase, 0.)       // rad, clocking of post array
 FIELD(rim_scale, 0.)       // fractional variation of opposing post stiffness
+
+// Additional electrodynamic transducer. Motor, carrier, foot and plate
+// are distinct coordinates. The four attachments are defined in voice.hpp.
+FIELD(voice, 0.)         // 1 frame, 2 spring, 3 reaction, 4 cap, 5 and 6 carried
+FIELD(voice_ratio, 0.)   // ratio of coil displacement to relative movement
+FIELD(voice_kg, 0.)      // moving armature
+FIELD(voice_ohm, 0.)
+FIELD(voice_H, 0.)
+FIELD(voice_BL, 0.)      // N/A and V s/m
+FIELD(voice_k, 0.)       // N/m
+FIELD(voice_b, 0.)       // N s/m
+FIELD(rod_k, 0.)         // N/m between lever and coil
+FIELD(rod_b, 0.)         // N s/m
+FIELD(voice_gain, 1.)    // realised terminal V per indicated V
+FIELD(voice_pad, 0.)     // optional second displacement ratio across cap

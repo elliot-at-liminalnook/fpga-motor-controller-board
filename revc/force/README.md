@@ -357,3 +357,7 @@ python3 -B -m revc.force.rocking
 ```
 
 For the worst seating mismatch use `rocking.strike(23,6,refine=4)` and the same call with `boost=4.`. The first returned record is a summary. The second has time series for pressure request, estimate, measured point reaction in the plant, force on the busiest support, tilt and momentum. Read `y.height` for the point of contact and `y.finger` for the rigid centre.
+
+### Separate actuator and unexpected changes
+
+Run `python3 -B -m revc.force.voice`, `python3 -B -m revc.force.flick` and `python3 -B -m unittest revc.force.tests.test_voice` from the root in order. [Why the force path matters](../../docs/rev-c/force/VOICE.md) describes the independent oscillator calculation and its limitations. For the off-centre pressure spike use `flick.trace(2,flick.FEATHER)` with the default law and device seed. The returned model metadata gives the first command change in `start`. The pressure peak near frame 1247 of that segment is an internal impact. Inspect the frame peak as well as its mean. Calibration, the main current controller and sensing follow the same path as the full rocking simulation. Keep the motion of the base fixed for this extension.

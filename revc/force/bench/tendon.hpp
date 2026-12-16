@@ -1,6 +1,7 @@
 #pragma once
 #include "base.hpp"
 #include "rim.hpp"
+#include "voice.hpp"
 #include "cross.hpp"
 
 namespace touch {
@@ -89,6 +90,7 @@ struct Joint {
     const bool split, active;
     const double h, hm, hd, half;
     MicroSlip micro;
+    Voice voice;
     Face face;
     Rim rim;
     static World guide_layer(World v) {
@@ -116,7 +118,7 @@ struct Joint {
         active(split || w.dry || w.per_load || w.output_dry), h(step),
         hm(h/(split ? w.inertia*sq(w.ratio/w.radius) : total)),
         hd(split ? h/(w.load_mass-(w.beam_k ? w.tip_mass : 0.)) : 0.), half(.5*w.gap), micro(w),
-        face(w,h),rim(w,face),layer(guide_layer(w)),under(layer,h),flexible(w.beam_k>0.),section(w),
+        voice(w,h),face(w,h),rim(w,face),layer(guide_layer(w)),under(layer,h),flexible(w.beam_k>0.),section(w),
         foot(w.x0-w.extension), heel(w.v0-w.relative),
         y(w.x0-w.extension), u(w.v0-w.relative) {}
 
@@ -135,6 +137,7 @@ struct Joint {
             kinetic=(w.load_mass-w.tip_mass)*sq(u)+w.tip_mass*sq(heel);
             distal+=section.energy(y-foot)+w.common_mass*heel*(w.under_mass ? under.speed : face.speed);
         }
+        if(voice.type) distal+=voice.energy();
         return distal+micro.stored+.5*(kinetic+w.guide_k*sq(y)+w.series*sq(offset)
                    +w.progressive*sq(outside(offset,w.knee))
                    +w.curve/3.*abs(offset)*sq(offset));
@@ -178,9 +181,12 @@ struct Joint {
         double d=heel, e=under.speed, angular=rim.rate;
         Travel rotor{}, finger{};
         bool released=false, distal=false;
+        if(voice.type) voice.prepare();
         for(int j=0;;++j) {
             require(j<48,"transmission needs shorter integration");
             double g=f, next=d, middle=e, tilt=angular;
+            if(voice.type) voice.predict(a,b,d,f);
+            const auto& extra=voice.force;
             double reaction;
             if(w.face_mass) {
                 double normal=f-rim.lever*angular;
@@ -190,7 +196,7 @@ struct Joint {
                 double relative=(w.under_mass ? e : flexible ? d : b)-f;
                 reaction=face.transfer=w.rim ? rim.response(z,relative,angular) : face.tension(z,relative);
                 if(w.rim) tilt=rim.rate+.5*h/rim.mass*(rim.lever*actual-rim.restoring);
-                g=face.speed+.5*h/w.face_mass*(reaction-actual-on_face);
+                g=face.speed+.5*h/w.face_mass*(reaction-actual-on_face+extra.cap);
                 if(flexible) {
                     double spring=section.k*((y-foot-section.free)+.5*h*(b-d));
                     double dash=w.beam_b*(b-d);
@@ -211,7 +217,7 @@ struct Joint {
                         double hub=beam_force-reaction-foot_load;
                         next=heel+.5*h*(w.face_mass*hub-w.common_mass*cap)/det;
                         g=face.speed+.5*h*(w.tip_mass*cap-w.common_mass*hub)/det;
-                    } else next=heel+.5*h/w.tip_mass*(beam_force-reaction-foot_load);
+                    } else next=heel+.5*h/w.tip_mass*(beam_force-reaction-foot_load+extra.foot);
                     reaction=beam_force;
                 }
             } else {
@@ -224,9 +230,9 @@ struct Joint {
                 bound*=w.hard_share;
             }
             if(!split) bound+=w.output_dry;
-            rotor=slide(w,v,hm,motor-transfer-restoring-(w.viscous+electrical)*a,bound,released);
+            rotor=slide(w,v,hm,motor-transfer-restoring-(w.viscous+electrical)*a+extra.x,bound,released);
             guide=w.guide_k*(y+.5*h*b)+w.guide_b*b;
-            finger=split ? slide(w,u,hd,transfer-reaction-external-guide,w.output_dry,distal) : rotor;
+            finger=split ? slide(w,u,hd,transfer-reaction-external-guide+extra.y,w.output_dry,distal) : rotor;
             double diff=max(abs(rotor.mean-a),abs(finger.mean-b));
             if(w.face_mass) {
                 diff=max(diff,abs(g-f));
@@ -239,6 +245,7 @@ struct Joint {
             b=finger.mean;
             if(diff<2.e-13) break;
         }
+        if(voice.type) voice.commit(lost);
         if(w.pre) micro.commit();
         if(split) guide+=finger.dry;
         if(w.guide_b) lost+=w.guide_b*h*sq(b);

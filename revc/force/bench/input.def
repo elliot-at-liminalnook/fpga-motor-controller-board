@@ -26,3 +26,6 @@ FIELD(surface_v0, 0.)    // m/s, starting and ending surface velocity
 FIELD(surface_v1, 0.)
 FIELD(surface_a0, 0.)    // m/s², starting and ending surface acceleration
 FIELD(surface_a1, 0.)
+FIELD(voice_V, 0.)       // secondary voltage injection for identification
+FIELD(voice_fault, 0.)   // extra V, plant only, including after a trip
+FIELD(fine, 0.)         // active small changes about the previous command
