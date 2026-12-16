@@ -525,3 +525,17 @@ python3 -B -m unittest revc.force.tests.test_motion_current
 - `spin` and `spin_control` write full dynamometer rows under `revc/out/force` and check grouped results in `evidence`. The default baseline has no angle extrapolation or extra feedback. The matched option requires the simulated conversion strobe. Changing the cadence without changing the receiver schedule must inhibit the drive. In hardware this would need a separate freshness check.
 - `track_math` solves an independent linear system. `tracking` checks the nonlinear current path, including emulated Arm arithmetic on selected cases. `ringing` preserves the diverging contact. `hush` reproduces the observation up to the intervention and removes only the extra correction. Its frozen-channel counterexample must remain. `intent` applies precomputed requests to a separate plant and tests unexpected contact. None of these outer algorithms runs on the FPGA.
 - `spin_grip` checks the original quiet cases before comparing 216 pressure trials. `thumb_grip` retains both earlier receipts. The third receipt, `thumb_alignment.json`, includes the appended settings and diagnostics. Changes to the physical input or the older results still invalidate the earlier comparisons.
+
+## Distinguish first contact, full travel and the shutdown
+
+[The floating tool](../../docs/rev-c/force/FLOAT.md) uses the coupled two-joint arm. Reproduce the reference and the changed mechanical contact separately. A second calculation of the free mass uses the measured approach speed from each simulated surface case. Run the following serially after the earlier percussion experiment.
+
+~~~sh
+python3 -B -m revc.force.wrist_stage
+python3 -B -m revc.force.wrist_grid --skins
+python3 -B -m revc.force.wrist_limit
+python3 -B -m revc.force.wrist_grid
+python3 -B -m unittest revc.force.tests.test_wrist_stage
+~~~
+
+The three coupled experiments cache complete 50 µs records under `revc/out/force/<experiment>/<case>.npz`. The surface name is `wrist_skins`. Each receipt checks the input line, generated source, raw solver output and individual arrays. The contact peak is a substep maximum. Divide `direct` by 0.00005 s for the frame average. `estimate` is the separate sampled observation. Inspect the stop, remaining pressure and clearance as well as the peak.
