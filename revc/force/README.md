@@ -747,3 +747,19 @@ python3 -B -m unittest revc.force.tests.test_drift
 ```
 
 Use `strict` for the entire approach, hold and clearance test, `strict_hold` for the final 80 ms alone. `hypothetical_um_s` is an analytical limit for a discontinuous damping law.
+
+## Compare spring range, contact shape and sticking
+
+Repeat [rounded and flat impacts](../../docs/rev-c/force/FILM.md), [longer sensing springs](../../docs/rev-c/force/SPAN.md) and [dry adhesion](../../docs/rev-c/force/TACK.md) from the repository root. Keep numerical jobs in sequence.
+
+```sh
+python3 -B -m revc.force.gel_trials
+python3 -B -m revc.force.span
+python3 -B -m revc.force.facearea
+python3 -B -m revc.force.replay_film
+python3 -B -m revc.force.tack
+python3 -B -m revc.force.tack_mesh
+python3 -B -m unittest revc.force.tests.test_gel revc.force.tests.test_adhesion
+```
+
+In `gel.csv`, `reference_full` is the complete direct-impact case on the same device. `ready` adds geometry to the strict hold. In `span.csv`, `accepted` also excludes either optical reading above its upper calibration limit. `ratio` is the nominal increase in motion per unit load. `facearea.csv` separates the wave estimate from integrated force. In `tack.csv`, use `limited` for the strictest compression and release screen and `net` for signed load. `tack_static.csv` includes intentionally mixed meshes. Use `tack_mesh.csv` for consistent equilibria.
