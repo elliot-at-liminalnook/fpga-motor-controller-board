@@ -102,3 +102,14 @@ FIELD(rate_creep, 0.)       // m, fade out on unplanned accumulated travel
 FIELD(droop, 0.)            // share of low-bandwidth current control in a steady grip
 FIELD(resist, 1.)           // virtual to nominal resistance, >=1
 FIELD(current_corner, 8.)   // Hz, integral gain / nominal resistance / (2 pi)
+
+FIELD(trim_mass, 0.)       // kg carried beyond the sensing point
+FIELD(carry_mass, 0.)      // kg supported in the drive coordinate
+FIELD(sag, 0.)             // multiplier of predicted change in spring length
+FIELD(sag_hz, 27.)         // bandwidth of commanded motion
+FIELD(trim_hz, 90.)        // reference acceleration filter
+FIELD(sag_speed, .008)     // m/s, limit on compensation
+FIELD(sag_k, 600.)         // nominal N/m
+FIELD(sag_curve, 8.e5)     // nominal N/m²
+FIELD(time_lead, 0.)        // s of extrapolation of measured base acceleration
+FIELD(base_hz, 90.)         // Hz, two poles on rate of change

@@ -168,6 +168,24 @@ inline void check(const World& w, const Loop& c) {
          && (!(c.seek || c.retreat) || (c.command==3. && c.damper==4.
              && c.velocity_limit>=max(c.seek,c.retreat) && c.anchor>0.)),
          "approach settings");
+    require(w.guide_k>=0. && w.guide_b>=0. && w.guide_read>=0. && w.guide_read<=1.
+         && (!(w.guide_k || w.guide_b || w.guide_read) || w.series>0.),"output guide");
+    require(w.opposed>=0. && w.opposed<=1.5*w.load_mass && w.opposed_tip>=0.
+         && w.opposed_tip<=w.opposed && w.opposed_tip<=1.5*w.tip_mass
+         && w.counter_arm>=0. && w.counter_arm<=6.
+         && abs(w.counter_dx)<=.2 && abs(w.counter_dy)<=.2
+         && (!w.opposed || (w.counter_arm>0. && w.series>0.
+             && w.opposed*w.counter_arm/(1.+w.counter_arm)<=w.load_mass
+             && w.opposed_tip*w.counter_arm/(1.+w.counter_arm)<=w.tip_mass)),
+          "opposed load");
+    require(c.time_lead>=0. && c.time_lead<=.01 && c.base_hz>=2. && c.base_hz<=1000.,
+         "acceleration lead");
+    require(abs(c.trim_mass)<=.2 && abs(c.carry_mass)<=.2
+        && (!c.carry_mass || c.command==3.)
+        && c.sag>=0. && c.sag<=2. && c.sag_speed>0. && c.sag_speed<=.05
+        && c.sag_k>0. && c.sag_curve>=0. && c.sag_hz>0. && c.trim_hz>0.
+        && (!c.sag || (c.command==3. && c.carry_mass && c.plan && c.sag_speed<=c.velocity_limit)),
+            "motion compensation");
     require(c.droop>=0. && c.droop<=1. && c.resist>=1. && c.resist<=3.
          && c.current_corner>0. && c.current_corner<=100.
          && (!c.droop || (c.rate_share>0. && c.drive!=0. && c.voltage==0.)),

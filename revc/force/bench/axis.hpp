@@ -44,7 +44,9 @@ struct Axis {
         // Read prior deliveries before any physics for this interval.
         double angle=encoder.read(j,p.angle(),p.i.a);
         double sensed=pad.value;
-        double amps=control.apply(u.target,angle,sensed,pad.samples>0,transient,u.withdraw!=0.)+u.current;
+        control.support.update(u.reference_a,u.target);
+        double corrected=sensed-control.support.correction;
+        double amps=control.apply(u.target,angle,corrected,pad.samples>0,transient,u.withdraw!=0.)+u.current;
         require(std::isfinite(amps) && abs(amps)<2000., "current request");
         Drive drive{};
         if(!p.ideal) drive=inner.execute(inner.prepare(adc,j,amps,control.orientation),
@@ -61,13 +63,30 @@ struct Axis {
         if(p.edges.active) p.edges.begin(drive);
         double minimum=1.e20, free_fraction=0.;
         double peak=0., mean=0., charge=0., joint=0., dry=0., stopped_time=0., layer=0.;
+        require(abs(u.base_accel)<=1000. && abs(u.reference_a)<=1000.,"base motion");
+        require(abs(u.spin)<1000.,"turn rate");
+        require(abs(u.spin_rate)<1.e5,"angular acceleration");
+        // A linked return mass travels -r times the carrier motion.
+        // Its base offset contributes with the opposite virtual work.
+        double bridge=0., apparent=0., dead_load=0., guide=0.;
+        const double change=(sq(u.spin)*w.counter_dx+u.spin_rate*w.counter_dy)/(1.+w.counter_arm);
+        const double resistance=u.external+(w.load_mass-w.opposed)*u.base_accel+w.opposed*change;
         for(int k=0;k<steps;++k) {
-            p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),u.surface,u.external,
+            double delta=sq(u.spin)*p.joint.y;
+            p.joint.on_face=w.face_mass*(u.base_accel-sq(u.spin)*p.joint.face.z);
+            p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),u.surface,resistance-w.load_mass*delta,
                       adc,k%int(w.refine),k);
             double t=j*dt+(k+1)*p.h;
             double base=w.face_mass ? p.joint.face.transfer : p.actual;
             layer+=base;
-            double reading=w.sense_link ? p.joint.transfer : base+w.tip_mass*p.joint.acceleration;
+            double counter=w.opposed_tip*(u.base_accel-change);
+            double reading=w.sense_link ? p.joint.transfer
+                : base+w.tip_mass*(p.joint.acceleration+(u.base_accel-delta))-counter+w.guide_read*p.joint.guide;
+            guide+=p.joint.guide;
+            dead_load+=w.sense_link ? resistance-u.external-w.load_mass*delta+p.joint.on_face
+                : p.joint.on_face+w.tip_mass*(u.base_accel-delta)-counter;
+            apparent+=u.base_accel-delta;
+            bridge+=reading;
             pad.clock(t,p.h,reading,u.fault);
             joint+=p.joint.transfer;
             dry+=p.joint.friction;
@@ -91,6 +110,10 @@ struct Axis {
         }
         y.angle_shift=encoder.current_error;
         y.request=u.target; y.estimated=control.est; y.sensed=sensed;
+        y.apparent_accel=apparent/steps; y.guide=guide/steps;
+        y.dead_load=dead_load/steps; y.counter_delta=w.opposed*change;
+        y.acceleration=control.support.accel; y.carry=control.support.force;
+        y.sag_m=control.support.offset; y.bridge=bridge/steps; y.corrected=corrected;
         y.actual=mean/steps; y.peak=peak;
         y.least=minimum; y.free_fraction=free_fraction/steps;
         y.carrier=p.joint.y; y.carrier_speed=p.joint.u;

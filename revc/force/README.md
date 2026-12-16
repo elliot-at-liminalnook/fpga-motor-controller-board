@@ -221,3 +221,10 @@ To replay the [friction and current regulation study](../../docs/rev-c/force/PRE
 2. `hold_dynamics` compares the three candidates in 768 nonlinear grips. Read the full rows in `revc/out/force/hold_dynamics.csv`.
 3. `preslide` checks six cases against linear growth and repeats four under explicit switching. Use `hold_dynamics.setup` to recover each schedule, fixture and controller.
 4. `supply_step` injects faults during case 43. Call `supply_step.change` for the complete response. Preserve the cases where the simulated current checks accept damaging force.
+
+To repeat the [moving hand tests](../../docs/rev-c/force/MOTION.md), use `python3 -B -m revc.force.NAME` in sequence.
+
+1. `motion` runs tilts, turns and vibration. The raw bridge channel is `sensed`. The control input after correction is `corrected`. Compare `request`, `estimated`, `actual` and the evaluator's `dead_load`. Only the evaluator can see `apparent_accel`.
+2. `mirror` compares sensor locations and [opposed masses](../../docs/rev-c/force/RETURN.md). Use `motion.experiment` for traces, `motion.result` for window metrics. Each sweep writes a detailed table in `revc/out/force` and checks its tracked summary.
+3. `guide` computes return-guide stiffness, bending and the buckling screen. `guided` checks the force path. A grounded spring ahead of the bridge can mimic contact.
+4. `carry_test` reruns on new fingers. It uses `carry_test.pairs` to omit exactly one commanded step in each independent replay. Inspect `revc/out/force/trim_moving_all.csv` for individual cases.

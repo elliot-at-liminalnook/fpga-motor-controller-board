@@ -124,6 +124,7 @@ def schedule(world,law,stiffness,mag_slope=0.):
     enc,pad=weights(w.rate,w.read_us,w.link_us)
     # Algebraic rows encode one basis response per column. Only current
     # and previous input signals enter a controller transition.
+    need(not w.guide_k and not w.guide_b and not w.guide_read,"unsupported grounded guide")
     need((not w.tip_mass or (w.series and not w.sense_link)) and not w.dissipation and not w.curve and not w.progressive
          and not w.dry and not w.per_load and not w.output_dry and not w.gap
          and not w.g1 and not w.g2 and not w.g3,"use a local linear sliding state")

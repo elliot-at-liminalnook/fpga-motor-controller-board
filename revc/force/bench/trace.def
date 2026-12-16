@@ -57,3 +57,12 @@ FIELD(yielding, 0.)       // estimated drift displacement in m
 FIELD(probe, 0.)           // measured travel on light contact in m
 FIELD(derived, 0.)          // inferred motion from pressure slope in m/s
 FIELD(portion, 0.)          // fraction of damping from the pressure slope
+FIELD(apparent_accel, 0.) // mean support acceleration at carrier, m/s², evaluator only
+FIELD(bridge, 0.)          // true mechanical force at strain element, N, evaluator only
+FIELD(corrected, 0.)       // indicated force after compensation and before servo filter
+FIELD(acceleration, 0.)    // processed measurement of support acceleration, m/s²
+FIELD(carry, 0.)           // predicted extra force through the drive, N
+FIELD(sag_m, 0.)           // extra displacement to compensate flexure, m
+FIELD(dead_load, 0.)        // base contribution to the strain element, evaluator only, N
+FIELD(counter_delta, 0.)    // adjustment to drive load due to counter offset, N
+FIELD(guide, 0.)            // mean effort against grounded guide and output friction, N

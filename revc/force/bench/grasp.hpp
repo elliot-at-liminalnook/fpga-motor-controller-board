@@ -47,7 +47,7 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
         steering.receive(l,h,cl,cr);
         if(mode.arm) {
             pilot.report(state);
-            pilot.receive(meter.observe(j+1,state,l.sensed,h.sensed));
+            pilot.receive(meter.observe(j+1,state,l.corrected,h.corrected));
         }
         store(l,no,output+j*no);
         store(h,no,output+(n+j)*no);

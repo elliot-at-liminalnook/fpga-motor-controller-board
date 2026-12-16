@@ -2,6 +2,7 @@
 #include "base.hpp"
 #include "sensors.hpp"
 #include "travel.hpp"
+#include "gravity.hpp"
 
 // Compile the original C function untouched in its own namespace. The
 // alternate build uses the previously checked fractional PWM remainder.
@@ -119,6 +120,7 @@ struct Feedback {
     const Loop& c;
     Map table;
     Planner travel;
+    BaseMotion support;
     double current=0., trim=0., est=0., memory=0., orientation=0., last=0.;
     double old_angle=0., position=0., velocity=0., first=0., braking=0.;
     double last_force=0., previous_q=0.;
@@ -131,7 +133,7 @@ struct Feedback {
     unsigned next=0;
     std::array<double,129> queue{};
     Feedback(const Loop& controller, Map learned)
-        : c(controller), table(learned), travel(c), est(c.initial),
+        : c(controller), table(learned), travel(c), support(c), est(c.initial),
           fast(alpha(1./(tau*c.rate_cutoff))), track(alpha(c.rate_slew)),
           a_angle(alpha(c.smoothing)), a_force(alpha(1./(tau*c.force_hz))),
           obs(alpha(1./(tau*c.bandwidth))), lead(alpha(1./(tau*c.rate_hz))), a_slow(alpha(1./(tau*c.boost_hz))),
@@ -278,7 +280,7 @@ struct Feedback {
             double retreat=next ? c.anchor*(position-previous) : 0.;
             if(c.follow_hz) {
                 double limit=c.anchor*c.follow_speed;
-                drift=clamp(drift+a_drift*(retreat/dt-drift),-limit,limit);
+                drift=clamp(drift+a_drift*(retreat/dt-c.anchor*support.speed-drift),-limit,limit);
                 double share=c.follow_above ? clamp(abs(est)/c.follow_above-1.,0.,1.) : 1.;
                 if(c.plan_pause) share*=max(0.,1.-abs(travel.speed)/c.plan_pause);
                 if(c.follow_gate) share*=gate(valid && !withdraw);
@@ -295,7 +297,7 @@ struct Feedback {
             extra_speed=0.;
             if(withdraw) {
                 const double reference=previous+memory/c.anchor;
-                double distance=opening-c.clearance-reference;
+                double distance=opening-c.clearance+support.offset-reference;
                 extra_speed=clamp(tau*c.return_hz*distance,-c.retreat,c.retreat);
                 rate=c.anchor*extra_speed;
                 drift=slow=approach=push=0.;
@@ -314,7 +316,11 @@ struct Feedback {
             }
             if(c.plan) {
                 double max_rate=c.anchor*speed_limit;
-                rate=clamp(rate+c.anchor*travel.speed,-max_rate,max_rate);
+                // The pressure-derived motion excludes carried load.
+                // Compensate only its angular complement. Bound the
+                // full commanded travel rate, including compensation.
+                double shift=support.speed*(1.-gain*c.rate_stroke);
+                rate=clamp(rate+c.anchor*travel.speed+c.anchor*shift,-max_rate,max_rate);
                 desired+=c.plan_drag*c.damping*travel.speed;
             }
             if(c.rate_share)
@@ -322,6 +328,7 @@ struct Feedback {
             double next_force=memory-retreat+dt*rate;
             double available=c.cap*c.factor;
             if(c.effort_limit) available=min(available,c.effort_limit);
+            desired+=support.force+(1.-gain)*c.damping*support.speed;
             double limited=desired+push+next_force+c.factor*trim;
             if(abs(limited)>c.cap*c.factor && limited*rate>0.) next_force-=dt*rate;
             memory=clamp(next_force,-available,available);

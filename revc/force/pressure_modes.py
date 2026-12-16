@@ -54,6 +54,7 @@ def face_load(w,z):
 
 def mechanics(w,f,k,drag=0.,restoring=0.):
     """Return state derivative and ideal force sensor, including its carried mass."""
+    need(not w.guide_k and not w.guide_b and not w.guide_read,"grounded guide absent from local model")
     need(w.face_mass>0. and w.face_web and w.face_grade==1. and w.face_ramp>0.
          and w.face_curve==0. and w.series and not w.progressive and not w.sense_link
          and not w.gap and w.lag_us>0. and w.transfer>0.,"taut graded support required")

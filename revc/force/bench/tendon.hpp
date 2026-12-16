@@ -89,6 +89,7 @@ struct Joint {
     const double h, hm, hd, half;
     MicroSlip micro;
     Face face;
+    double on_face=0., guide=0.;
     double y, u, acceleration=0., transfer=0., friction=0., dissipated=0., stick=0.;
     Joint(const World& world, double step, double total)
       : w(world), split(w.series>0.),
@@ -104,7 +105,7 @@ struct Joint {
     double energy(double motor) const {
         if(!split) return micro.stored;
         double offset=outside(motor-y,half);
-        return (w.face_mass ? face.energy(y) : 0.)+micro.stored+.5*(w.load_mass*sq(u)+w.series*sq(offset)
+        return (w.face_mass ? face.energy(y) : 0.)+micro.stored+.5*(w.load_mass*sq(u)+w.guide_k*sq(y)+w.series*sq(offset)
                    +w.progressive*sq(outside(offset,w.knee))
                    +w.curve/3.*abs(offset)*sq(offset));
     }
@@ -154,7 +155,7 @@ struct Joint {
                 elastic=face.reaction(pad,face.z-surface+.5*h*f);
                 actual=max(0.,elastic*(1.+w.dissipation*f));
                 reaction=face.transfer=face.tension(y-face.z,b-f);
-                g=face.speed+.5*h/w.face_mass*(reaction-actual);
+                g=face.speed+.5*h/w.face_mass*(reaction-actual-on_face);
             } else {
                 reaction=actual=max(0.,elastic*(1.+w.dissipation*b));
             }
@@ -166,7 +167,8 @@ struct Joint {
             }
             if(!split) bound+=w.output_dry;
             rotor=slide(w,v,hm,motor-transfer-restoring-(w.viscous+electrical)*a,bound,released);
-            finger=split ? slide(w,u,hd,transfer-reaction-external,w.output_dry,distal) : rotor;
+            guide=w.guide_k*(y+.5*h*b)+w.guide_b*b;
+            finger=split ? slide(w,u,hd,transfer-reaction-external-guide,w.output_dry,distal) : rotor;
             double diff=max(abs(rotor.mean-a),abs(finger.mean-b));
             if(w.face_mass) {
                 diff=max(diff,abs(g-f));
@@ -177,6 +179,8 @@ struct Joint {
             if(diff<2.e-13) break;
         }
         if(w.pre) micro.commit();
+        if(split) guide+=finger.dry;
+        if(w.guide_b) lost+=w.guide_b*h*sq(b);
         double dry=rotor.power+(split ? finger.power : 0.)+micro.loss/h;
         require(viscous>=-1.e-10 && dry>=-1.e-10,"active transmission");
         friction=restoring+rotor.dry+(split ? finger.dry : 0.);
@@ -190,6 +194,7 @@ struct Joint {
             face.dissipated+=energy;
             face.speed=2.*f-face.speed;
             face.z+=h*f;
+            work+=on_face*h*f;
             lost+=energy;
         }
         lost+=h*(w.viscous*sq(a)+(actual-elastic)*(w.face_mass ? f : b)+viscous+dry);

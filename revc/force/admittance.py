@@ -27,6 +27,7 @@ ANCHOR = OBS | dict(command=3.,anchor=17500.,integrate=2500.,push=1.,lead=0.,
 
 def load(world):
     w=SimpleNamespace(**(WORLD|world))
+    need(not w.guide_k and not w.guide_b and not w.guide_read,"unsupported grounded guide")
     need(not (w.gap or w.curve or w.progressive or w.sense_link or (w.tip_mass and not w.series)
               or w.per_load or w.output_dry or w.dry),"assume sliding linear drive")
     return w

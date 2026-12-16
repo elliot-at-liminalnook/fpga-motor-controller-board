@@ -113,3 +113,12 @@ FIELD(face_web, 0.)        // N/m^3, initial cubic term above the linear force
 FIELD(face_ramp, 0.)       // m, distribution width of support clearances
 FIELD(face_grade, 0.)      // 1 for a cubic engaged-area fraction
 FIELD(face_visc, 0.)       // s/m, dissipation per unit support load
+
+FIELD(opposed, 0.)         // subtract from generalized mass acted on by gravity, kg
+FIELD(opposed_tip, 0.)      // portion of opposed acting through the force bridge
+FIELD(counter_arm, 0.)      // counter stroke / carrier stroke, magnitudes
+FIELD(counter_dx, 0.)       // counterweight relative to carrier at zero stroke, m
+FIELD(counter_dy, 0.)
+FIELD(guide_k, 0.)          // N/m, grounded return guide in carrier coordinates
+FIELD(guide_b, 0.)          // N s/m
+FIELD(guide_read, 0.)       // share of return forces routed through transducer
