@@ -82,6 +82,7 @@ struct Original {
         z.heat=y.heat;z.source=y.source;z.work=y.work;z.energy=y.energy;z.loss=y.loss;
         z.joint=y.joint;z.resistance=y.resistance;z.amps=y.amps;z.q=y.q;z.q_adc=y.q_adc;
         z.raw_angle=y.encoder;z.shear=u.side_read;
+        z.foot=y.foot;z.behind=y.beam_force;z.stable=1.;
         return z;
     }
 };

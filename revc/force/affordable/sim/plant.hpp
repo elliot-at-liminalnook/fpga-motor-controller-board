@@ -10,11 +10,11 @@ struct Power {
 };
 
 struct Motor {
-    const World& w;
+    World w;  // A private copy. The pad stiffness changes under side load.
     const Rig& r;
     const bool dc;
     const int carrier,refine,ticks;
-    const double h,ratio,mass,R,phase,step;
+    const double h,ratio,mass,R,phase,step,pad_k;
     const touch::Relax rc;
     touch::Pad object;
     touch::Joint link;
@@ -22,17 +22,19 @@ struct Motor {
     Vector amps{},measured{};
     double heat=0.,loss=0.,work=0.,draw=0.,start=0.,last=0.,cog=0.;
     double copper=0.,budget=0.;
-    bool halt=false,first=true;
+    bool halt=false,first=true,buckled=false;
     int code=0;
     explicit Motor(const Program& p)
         : w(p.w),r(p.r),dc(bool(r.brushed)),carrier(int(r.carrier)),
           refine(int(w.refine)),ticks(carrier*refine),
           h(dt/ticks),ratio(w.ratio/w.radius),mass(w.inertia*sq(ratio)),
-          R(w.r+w.feed),phase(dc?1.:1.5),step(h*R/w.l),rc(step),
+          R(w.r+w.feed),phase(dc?1.:1.5),step(h*R/w.l),pad_k(w.face_spring),rc(step),
           object(w,h),link(w,h,mass+w.load_mass),x(w.x0),speed(w.v0) {
-        require(w.face_mass>0. && link.split && !w.beam_k && !w.under_mass &&
+        require(w.face_mass>0. && link.split && !w.under_mass &&
                 !w.common_mass && !w.rim && !w.voice && !w.switched,
                 "unsupported motor mechanics");
+        require(!w.beam_k || (w.beam_k>0. && w.beam_b>=0. && w.tip_mass>0. &&
+                w.tip_mass<w.load_mass),"unsupported bridge mass");
         require(whole(r.carrier,1,32) && whole(w.refine,1,24) && w.ratio>0. &&
                 w.radius>0. && mass>0. && w.load_mass>0. && w.kt>0. &&
                 w.bus>0. && w.r>0. && w.l>0. && w.feed>=0. && r.detent>0. &&
@@ -40,6 +42,29 @@ struct Motor {
                 r.threshold>r.hold_limit && r.heat_j>0. && w.pre>=0. &&
                 (!w.pre || (w.dry>0. && w.hard_share>=0. && w.hard_share<1.)),
                 "invalid motor or elastic friction");
+    }
+    Motor(const Motor&)=delete; // The suspension owns references to w.
+    void side(double load,double at) {
+        if(w.beam_k) {
+            auto& s=link.section;
+            double before=s.work;
+            s.set(at,load,link.y-link.foot,true);
+            work+=s.work-before;
+        }
+        if(r.axial_gain) {
+            // Total potential includes tension times shortening of the
+            // floating guide. Keep the old stiffness energy out of work.
+            double kp=pad_k+r.axial_gain*load;
+            if((r.compressive_limit && load<-r.compressive_limit) || kp<=0.) {
+                buckled=true;
+                trip(3);
+            }
+            if(!buckled) {
+                double pos=(w.beam_k ? link.foot : link.y)-link.face.z;
+                work+=.5*(w.face_spring-kp)*sq(pos);
+                w.face_spring=kp;
+            }
+        }
     }
     void trip(int cause) {
         if(!code) code=cause;
@@ -83,9 +108,14 @@ struct Motor {
         double bus=w.bus*u.supply;
         Vector raw=quantize(input.request,bus);
         z.voltage=dc ? raw.a*bus : std::sqrt(raw.norm2());
-        const double load=u.external+r.return_bias+w.load_mass*u.base_accel;
+        const double load=u.external+r.return_bias+
+                          (w.load_mass-(w.beam_k?w.tip_mass:0.))*u.base_accel;
         link.on_face=w.face_mass*u.base_accel;
+        if(w.beam_k) link.foot_load=w.tip_mass*u.base_accel;
         for(int k=0;k<ticks;++k) {
+            const double frac=(k+.5)/ticks;
+            if(r.axial_gain||w.beam_k)
+                side(u.tangent+u.tangent_inc*frac,u.offset_mm+u.offset_inc*frac);
             const bool disabled=halt||input.inhibited;
             const double pole=w.theta+ratio*(x+.5*h*speed);
             const double el=pole*w.poles+w.commutation;
@@ -134,8 +164,12 @@ struct Motor {
             z.actual+=actual/ticks;
             z.peak=max(z.peak,actual);
             z.least=min(z.least,actual);
-            z.bridge+=(link.face.transfer+
-                       r.sensor_mass*(link.acceleration+u.base_accel))/ticks;
+            const double bridge=w.beam_k ? link.strain : link.face.transfer+
+                       r.sensor_mass*(link.acceleration+u.base_accel);
+            z.bridge+=bridge/ticks;
+            z.surface_stage+=link.face.transfer/ticks;
+            z.behind+=(w.beam_k ? link.beam_force : bridge)/ticks;
+            if(w.beam_k && abs(link.beam_force)>r.sensor_range) z.over=1.;
             z.joint+=link.transfer/ticks;
             z.resistance+=link.friction/ticks;
             z.q+=axis.dot(avg)/ticks;
@@ -147,6 +181,11 @@ struct Motor {
         z.heat=heat;z.source=draw;z.loss=loss;z.work=work;
         z.energy=energy(last)-start;
         z.margin=r.heat_j-budget;
+        z.foot=w.beam_k ? link.foot : link.y;
+        z.bend=z.foot-link.face.z;
+        z.elastic=w.face_spring;
+        z.stable=!buckled;
+        z.shift=.5*r.axial_gain*sq(z.bend);
     }
 };
 } // namespace study

@@ -77,7 +77,7 @@ struct Instruments {
         latest.temperature=u.thermometer;
         latest.side=u.side_read;
         latest.accel=u.reference_a;
-        clipped|=(abs(z.bridge)>r.sensor_range);
+        clipped|=(abs(z.bridge)>r.sensor_range || z.over!=0.);
         // Bridge response includes a small closed hysteresis loop with
         // a 0.20 N reversal width and a slower relaxing term.
         const double f=z.bridge;

@@ -13,3 +13,18 @@ Engineering conservatism must be traceable to a requirement, physical constraint
 - Use open-source tools. Vet source, authenticity, dependencies and compatibility before installing. Run heavy jobs serially on this shared workstation. Preserve owner edits and unrelated sessions. Prefer independent calculations, manufacturer sources for parts, fault injection and explicit validation gates.
 - Record new owner direction in the root decision and requirement records, update status and preserve the affected tests. Keep the review page consistent with the analysis. No release by implication.
 - Use [the integrated FPGA, circuit and motor test plan](ROADMAP.md#test-the-actual-fpga-and-board-as-one-machine). Preserve independent pin and polarity checks, a list of simulated shortcuts and permanent fault injections whenever the board, logic or motor interface changes. Keep C models and test results in revc and docs/rev-c. Separate the executed logic from modeled interfaces. Never label an untested connection as verified.
+
+## Technical writing
+
+Apply these principles to all new and revised technical documentation, including generated reports, design notes, test summaries and handovers.
+
+1. **Lead with the conclusion.** Open each document and section with the answer or decision. Follow it with the evidence.
+2. **Be specific.** Name the component, test or revision. Give numbers, units, conditions and a baseline when they help the reader judge a result.
+3. **Write for one reader.** Assume a robotics builder learning power electronics unless the document has a different audience. Define unfamiliar terms and acronyms on first use.
+4. **Make one point at a time.** Give each sentence one job. Split a paragraph if it takes more than one line to summarize its main idea.
+5. **Use active voice.** Name the person, circuit, program or test responsible for the action.
+6. **Cut what the reader won’t miss.** Remove filler, repetition and vague qualifiers. Keep the evidence and limits needed to interpret the result.
+7. **State uncertainty once and precisely.** Say what the evidence establishes, what remains unknown and which test or measurement would resolve it.
+8. **Explain why each finding matters.** Connect it to a design choice, a consequence for the robot or a recommended next action.
+9. **Keep terminology consistent.** Use one name for each concept across prose, diagrams, tables and code references.
+10. **Make the document easy to scan.** Use headings that state findings, tables for comparisons and numbered steps for procedures.
