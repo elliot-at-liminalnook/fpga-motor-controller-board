@@ -675,3 +675,15 @@ python3 -B -m unittest revc.force.tests.test_pivot
 ```
 
 `stout` doubles the lid and upright thickness. `rate` changes the angular support alone and `mass` changes the translating mass and moment of inertia alone. Use `input.frame` and `input.other` in `pivot.json` for original and alternative physical estimates.
+
+## Check wrong motion and actual coil voltage
+
+[Monitor tests and timing](../../docs/rev-c/force/LISTEN.md) use two emulated joint drives, a host tip controller and independently scored loads.
+
+```sh
+python3 -B -m revc.force.listen
+python3 -B -m revc.force.listen_timing
+python3 -B -m unittest revc.force.tests.test_listen
+```
+
+Use `--only listen_fault` or `--only listen_press` on the first command to limit its scope. The output column `lifted` means the entire pressing task passed. Compare `reason` with `tail_V` and `after_final_A` to distinguish detection from continued drive. Positive `raise_frame` marks the first adjustment. Negative means the timing check never allowed it.
