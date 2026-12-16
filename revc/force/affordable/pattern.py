@@ -80,7 +80,7 @@ def shifted(c,model,kind,experiment):
         read=np.searchsorted(ix,np.arange(len(c.id)),side="right")-1
     else:
         read=ix
-    return pred[read],s.adjustment(raw,pred)[read]
+    return pred[read],s.adjustment(raw,pred,"old" if experiment=="old" else "new")[read]
 
 
 def run(stage,record):

@@ -53,3 +53,42 @@ class TestSkin(unittest.TestCase):
         self.assertAlmostEqual(a["same"],10.47,places=2)
         self.assertAlmostEqual(a["double"],29.17,places=2)
         self.assertGreater(a["thin"],a["double"])
+
+    def test_unpaid_channels(self):
+        from types import SimpleNamespace
+        field=np.ones((5,5,3))*4.
+        reg=lambda x:x[:,0:1]
+        for name,k in (("one",1),("three",3)):
+            field[:,k:]=np.nan
+            c=SimpleNamespace(sensor=s.Raw(np.array([1,0,0,0,0],bool),field))
+            y,aux=s.predictions(c,name,reg)
+            self.assertTrue(np.all(np.isfinite(y)))
+            self.assertIsNone(aux)
+            field[:]=4.
+
+    def test_friction_memory(self):
+        from .. import elastic_memory as m
+        x=np.array([0.,.1,.4,.6,.48,.38,.25,.18,0.])
+        z=m.play(x,np.r_[True,[False]*7,True],(.2,))[:,0]
+        np.testing.assert_allclose(z,[0.,.1,.2,.2,.08,-.02,-.15,-.2,0.],atol=1.e-14)
+
+    def test_sensor_repeat(self):
+        from .. import elastic_memory as m
+        phase=np.arange(35)
+        field=np.random.default_rng(417).normal(0.,.3,(35,5,3))
+        field[:,:,2]+=5.
+        a=s.Raw(phase%7==0,field)
+        b,ix=p.new_time(a,2)
+        for name in ("static","peak","spring","small"):
+            np.testing.assert_array_equal(m.features(a,name),m.features(b,name)[ix])
+            np.testing.assert_array_equal(m.features(a,name)[:19],m.features(s.Raw(a.reset[:19],field[:19]),name))
+
+    def test_old_baseline_reaches_correction(self):
+        from types import SimpleNamespace
+        field=np.ones((6,5,3))*4.
+        field[3:]*=1.20
+        raw=s.Raw(np.array([1,0,0,1,0,0],bool),field)
+        reg=lambda x:x[:,0:1]
+        y,aux=p.shifted(SimpleNamespace(sensor=raw),reg,"history_broad","old")
+        self.assertGreater(y[3],0.)
+        self.assertGreater(aux[3,1],0.)

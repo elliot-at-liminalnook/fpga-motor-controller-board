@@ -21,3 +21,18 @@ python3 -B -m unittest discover -s revc/force/affordable/tests -t .
 ```
 
 The slip fits rebuild all fold weights and compare the full output against stored files. Use `--record` only to create a new comparison after a deliberate change. Regression checks include finite differences of the neural loss, the analytic slope of a regularized linear fit, replay causality, a changed file, overlapping events and a warning exactly 50 ms after an onset. The input timestamps have nanosecond resolution. Round computed delay back to that resolution before including the endpoint.
+
+## Test a printed sensor against a real scale
+
+The [source notes](../../../docs/rev-c/force/affordable/SOURCES.md) identify the public magnetic skin data. Train on I75a–e from the first reader. Develop on d2 (the same d on a second reader) and f (a new skin). Before unsealing the remaining results, nominate the four-spring memory and five spatially distributed spherical calibration presses with one gain. Compare moving and stationary estimates with unchanged, duplicated and thinned deliveries. Estimate on I75g and K, then transfer I75g's calibration to its two later sessions. Do not treat three records from g as three independent skins. The query in the station comparison follows the first 48 programmed contacts. The selected calibration subset uses the positions the rig was asked to visit. It does not select by force, position error or a query observation.
+
+```sh
+python3 -B -m revc.force.affordable.skin develop
+python3 -B -m revc.force.affordable.pattern develop
+python3 -B -m revc.force.affordable.elastic_memory develop
+python3 -B -m revc.force.affordable.skin test
+python3 -B -m revc.force.affordable.pattern test
+python3 -B -m revc.force.affordable.elastic_memory test
+```
+
+The original development run exposed two interface defects. A discarded intermediate required five channels even in the smaller fits. A secondary residual read a fresh zero in the old-baseline challenge. Removing the intermediate reproduced the original force estimates. The corrected secondary comparison uses the same zero as its input. Tests remove channels and inject a baseline step.

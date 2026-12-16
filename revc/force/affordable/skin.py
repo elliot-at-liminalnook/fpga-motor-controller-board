@@ -179,8 +179,8 @@ def adapt(prior,changes,known,mask,method):
     raise ValueError(method)
 
 
-def adjustment(raw,pred):
-    p,_,_=displacement(raw)
+def adjustment(raw,pred,zero="new"):
+    p,_,_=displacement(raw,zero=zero)
     return np.column_stack((pred/100.,p*5.,(p-back(p,raw.reset,1)).sum(axis=1)*15.))
 
 
@@ -195,7 +195,9 @@ def calibrated(pred,changes,params):
 def predictions(c,mode,model,same_zero=True):
     raw_features=features(c.sensor,mode,"new" if same_zero else "old")
     pred=np.maximum(0.,model(raw_features)[:,0])
-    return pred,adjustment(c.sensor,pred)
+    if mode in ("one","three"):
+        return pred,None
+    return pred,adjustment(c.sensor,pred,"new" if same_zero else "old")
 
 
 def calibrate(c,pred,changes,shots,method):
