@@ -1,4 +1,4 @@
-# A $140–160 finger matched the $805 reference in simulation, if its force sensor sits at the contact
+# A $140–160 finger matched the $805 reference in simulation, if its force sensor sits at the contact and each unit is calibrated
 
 **Status: 2026-12-16, 19:00 EST. Simulation and calculation only; nothing here is a physical measurement.**
 A 12-investigator parallel study (16:25–19:15 EST) with independent reviewers produced the results
@@ -18,7 +18,8 @@ All hardware release gates stay open. No PCB, purchase, programming, fabrication
    hardest family, the ±1 gram-force adjustment at 4.5 N ("One gram"), kept 83.1% of the reference's
    130 successes. In absolute terms the cheap design completed One gram on 161 devices against the
    reference's 130. The [protocol](PROTOCOL.md) labels this a model match, not evidence that either
-   device is reliable enough to use.
+   device is reliable enough to use. The run gave every unit exact calibration constants; item 5 shows the
+   deployable recipe brings One gram to the edge of its floor.
 2. **The design costs $140–$159 per accepted hinge** in a batch of eight on the protocol's full
    boundary (econ calculation; labor, station and printed parts are allowances). The reference costs
    $923.23 on the same boundary. The design uses an N20 10:1 gearmotor ($27.45, Pololu 3071), a printed
@@ -46,7 +47,12 @@ All hardware release gates stay open. No PCB, purchase, programming, fabrication
    breakaway test for geared drives. Without the gain point, retention fell to about 30% under
    realistic sensor spread. Storing the constants in the actuator matters: a swapped calibration file
    performed as badly as no calibration. The frozen comparison gave every candidate ideal per-unit
-   constants (gain error +0.5%). The [spread attack](team/SPREAD.md) tests the real recipe.
+   constants (gain error +0.5%). **With realistic unit spread and only the priced recipe, the result
+   is borderline.** On 96 transfer devices the [spread attack](team/SPREAD.md) gave 94.0% [91.2, 96.5],
+   against 96.7% for the same devices with ideal constants. One gram kept 37 of 50 reference successes
+   (74%), one case under the 75% floor. Perfect identification of the same spread units scored 94.8%,
+   so the recipe loses only 0.8 points; the spread itself costs about 2 points. The spreads are calib's
+   assumed allowances, not measured N20, capstan or cell variation.
 6. **Real mechanics, both hazards and opportunities, were missing from the reference model.** The
    frozen bench gives both fingers a frictionless output hinge. Realistic ball-bearing friction
    (about 4 mN at the pad, a calculation from published bearing data) cut the reference's own One-gram

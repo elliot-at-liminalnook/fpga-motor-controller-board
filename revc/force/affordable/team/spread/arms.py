@@ -15,6 +15,10 @@ What this does (simulation only; nothing here is built or measured):
       gain_bk    + power-up breakaway Coulomb ID with the review's fixes, feeding
                  law coulomb AND dither scaled to the identified band
       gain_bk3   like gain_bk but dither fixed at the frozen 3 N
+      unit_oracle  varied plant with the TRUE drive and sensor constants (kt,
+                 newton_A, coulomb, traction, drag, phase_R, load_scale) and the
+                 dither scaled to the true band: what perfect identification of
+                 these fields would give (scoring only; not a deployable arm)
   * Scores families 1,2,3,4,5,10 against lab.reference on lab.engine, candidates
     on the frozen snapshot engine (team/final/bench.engine), with
     team/final/evaluate._result. Exceptions are recorded, never as failures.
@@ -37,7 +41,7 @@ from ..calib import truth as T, station as S, identify as I
 OUT = c.OUT / "spread"
 POP = "transfer"
 FAMILIES = (1, 2, 3, 4, 5, 10)
-ARMS = ("oracle", "tare", "gain", "gain_bk", "gain_bk3")
+ARMS = ("oracle", "tare", "gain", "gain_bk", "gain_bk3", "unit_oracle")
 STEP_N = 3.0            # station step force target at the tip (calib candidate.py)
 STROKE_M = 8e-3         # finger driven travel limit (PROTOCOL.md via CALIB-REVIEW)
 LOAD_BAND_N = 4.5       # motors' band = dry + per_load * 4.5 N
@@ -224,6 +228,12 @@ def build_arms(case):
                 gain_bk=finish(q, dict(load_scale=ls, coulomb=cou, dither=dith_A)),
                 gain_bk3=finish(q, dict(load_scale=ls, coulomb=cou)))
     w = q.device.world | q.world
+    na_t = w["kt"] / q.law["mpr"]
+    band_t = w["dry"] + w["per_load"] * LOAD_BAND_N
+    arms["unit_oracle"] = finish(q, dict(
+        load_scale=1. / (rig["beta"] + rig["nonlin"] / I.RANGE_N ** 2), kt=w["kt"], newton_A=na_t,
+        coulomb=w["dry"], traction=w["per_load"], drag=w["viscous"], phase_R=w["r"] + w["feed"],
+        dither=min(K.LEADER_DITHER_N * band_t / band_nom / na_t, .95 * q.law["max_I"])))
     # the gain the controller should store: 1/(true slope at 1 N incl. quadratic)
     beta, nl = rig["beta"], rig["nonlin"]
     slope1 = beta + nl / I.RANGE_N ** 2      # d(raw)/dF averaged 0..1 N
