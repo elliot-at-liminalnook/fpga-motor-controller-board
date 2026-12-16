@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F8 · engineering experiment, December 16 UTC.** A central post on a [light four-strip spring](docs/rev-c/force/HUB.md) and [two strings of eight gauges in total](docs/rev-c/force/TAPS.md) are worth testing against the simpler beam. Keep the main load as a direct differential voltage. Use secondary taps to account for location and lateral load. Qualify absolute force across contact shifts and temperature. Do not assume side force is precise enough for slip control. No sensor selected.
+
 **D-F7 · engineering experiment, December 16 UTC.** Measure contact force independently during oscillation. The [beam can cancel real changes](docs/rev-c/force/OSCILLATION.md) as the mass beyond it accelerates. Reduce that moving load, or [observe acceleration](docs/rev-c/force/DISTAL.md) and check orientation and delay. Keep separate limits for actual tracking and sensor error. The simulated unloaded mass fit cannot certify free space or override an overload.
 
 **D-F6 · engineering experiment, December 16 UTC.** Specify average squeeze, maximum individual load and load change separately. [Gravity on an incline](docs/rev-c/force/PROJECTION.md) can rule out equal pressure. Use the independent vertical reading and check contact direction. A [supported probe](docs/rev-c/force/PROBE.md) can help identify it, but 1 µm of hidden movement defeated that method on five of six heavy test cases. Keep an independent geometry check and a response to falsely fresh measurements on the open list.

@@ -276,3 +276,20 @@ Run `python3 -B -m revc.force.oscillate`, `python3 -B -m revc.force.anti_resonan
 See the [mass, acceleration and calibration study](../../docs/rev-c/force/DISTAL.md). Run `python3 -B -m revc.force.distal` followed by `python3 -B -m revc.force.tremor` and repeat the latter with `--more` for fresh damped contacts. These compare against `distal.csv`, `distal_examples.csv`, `tremor.csv` and `tremor_more.csv`. The original 420 trials are saved to `revc/out/force/distal_all.csv`. Compare `distal.take(6,a=distal.ADD)` with `distal.take(6,a=distal.USE)` for the same 80 Hz drive with and without feedback. Check `acc_ready` before using `recovered`. An unavailable acceleration falls back to the uncorrected signal. `acc_peak` is simulator truth only.
 
 Run `python3 -B -m revc.force.shake` and again with `--tune` to check `shake.csv`, `shake_cases.csv` and `shake_test.csv`. The second run saves its individual validation rows to `revc/out/force/shake_test.csv`. A touch can escape the fit even when it occurred on every trial. Test the signal chain and preserved failures with `python3 -B -m unittest revc.force.tests.test_distal revc.force.tests.test_shake`.
+
+### Sensing grip and side load
+
+Read [the central post comparison](../../docs/rev-c/force/HUB.md) and [the crossed gauge strings](../../docs/rev-c/force/TAPS.md). Run these individually from the root with one BLAS thread. The first four use the solid mechanics solver. The gap comparison consumes the checked post geometry. The final command recomputes the validation loads from scratch.
+
+```sh
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
+python3 -B -m revc.force.radial
+python3 -B -m revc.force.hub_read
+python3 -B -m revc.force.post --geometry
+python3 -B -m revc.force.post
+python3 -B -m revc.force.air_gap
+python3 -B -m revc.force.fingertip
+python3 -B -m unittest revc.force.tests.test_hub revc.force.tests.test_post revc.force.tests.test_taps
+```
+
+These check `radial.csv`, `hub_read.csv`, `post.csv`, `post_read.csv`, `air_gap.csv` and `fingertip.csv` under `evidence`. The final validation writes an intermediate NumPy file under `revc/out/force` for experimentation. The check never takes it as input. The separate holdout uses fresh trials, material variation and discretization within the same constitutive model. All estimates are static.

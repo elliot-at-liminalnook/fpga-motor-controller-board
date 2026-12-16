@@ -2,6 +2,8 @@
 
 **Active work is [precision force control](FORCE-PLAN.md).** The owner set a new research and simulation window from December 15 at 18:21:53 UTC through December 16 at 18:21:53 UTC. The prior study below is the baseline at `e33eba8`. No physical work is authorized.
 
+A [simulated spring and readout](docs/rev-c/force/TAPS.md) resolved a one gram-force change within 0.040 gram-force in 95% of 6,912 static cases with stable temperatures and filter overlap. One percent untracked excitation error produced a 311 gram-force sideways error at the same percentile. The simulated gauge assembly still needs independent drift, mounting and dynamic evidence.
+
 A simulated 80 Hz force change of 5.55 gram-force appeared as [only 0.052 at the scale](docs/rev-c/force/OSCILLATION.md). Accounting for [fingertip acceleration](docs/rev-c/force/DISTAL.md) recovered 5.47 in the same model. Tracking still lagged. The original loaded 50 Hz request, the sensor blind spot and the [transfer back to the table](docs/rev-c/force/SETDOWN.md) remain comparison cases.
 
 On [tilted contacts](docs/rev-c/force/INCLINE.md) a precise one gram-force change can still leave the starting pressure off by several grams-force. The [slope probe](docs/rev-c/force/PROBE.md) brought accurate average pressure from 5 to 16 of 18 simulated one-degree tapers. It requires a stationary support. No physical sensor has established this accuracy.

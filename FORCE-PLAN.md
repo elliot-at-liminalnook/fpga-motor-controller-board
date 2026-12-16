@@ -48,6 +48,10 @@ Move effort between experiments when results warrant it. Preserve the review win
 - The [full lift](docs/rev-c/force/HOIST.md) exposed an unwanted motion command, slip at takeoff and unequal corrections during light touch. Require the same physical pair to pass before, during and after lifting, including release and travel. Separate failed readiness from force-control error.
 - [Gravity](docs/rev-c/force/PROJECTION.md) can make identical normal targets physically impossible. The [moving inclined lift](docs/rev-c/force/INCLINE.md) confirms the difference. Challenge any pressure estimate with a [hidden change in height](docs/rev-c/force/PROBE.md) and frozen force data. [Measuring width](docs/rev-c/force/CALIPER.md) with a light stroke recovered all six new heavy cases with a hidden height error when combined with the squeeze. Prohibit claims of universal accuracy on unknown curved surfaces. Preserve the original drive logic, arm, independent command monitor, installed cost and final review in the comparison.
 
+## A precise change can start at the wrong force
+
+Keep the contact shifts, drift and independent shear estimates from the [spring](docs/rev-c/force/HUB.md) and [voltage tests](docs/rev-c/force/TAPS.md) in the sensing comparison. Carry the lateral uncertainty into grip control. Distinguish repeatability on a fixed contact from absolute load after a shift.
+
 ## Rapid tracking must survive an external force check
 
 Keep the 80 Hz [sensor cancellation](docs/rev-c/force/OSCILLATION.md) and the [setdown after carrying](docs/rev-c/force/SETDOWN.md) among the failure cases. Compare sensing less mass and measuring acceleration. Separate visibility, actual tracking, planned motion and unannounced disturbances. Recheck any fast actuator against protection limits.
