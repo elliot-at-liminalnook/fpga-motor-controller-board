@@ -90,3 +90,6 @@ FIELD(place_m, 0.)         // m added to vertical motion command
 FIELD(place_fault, 0.)     // observed stale or impossible vertical reading
 FIELD(place_done, 0.)      // inferred low load. The floor can still disagree.
 FIELD(place_weight, 0.)    // N estimate at the start of commanded descent
+FIELD(place_fast, 0.)   // N, estimated vertical load for velocity
+FIELD(place_slow, 0.)   // N, estimated vertical load for placement check
+FIELD(place_direct, 0.) // original raw ten millisecond criterion

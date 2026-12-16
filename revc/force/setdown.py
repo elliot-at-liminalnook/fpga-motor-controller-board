@@ -15,8 +15,8 @@ from .flight import witness
 from .reference import rounded
 
 
-def carry(i,seed):
-    s,e,g,data,est=observe(i,mixed(i,seed),seed,scan=plane.Scan())
+def carry(i,seed,adjust=None):
+    s,e,g,data,est=observe(i,mixed(i,seed),seed,scan=plane.Scan(),adjust=adjust)
     guess=est["both"] or est["aperture"]
     if guess:
         s.rule.update(normal_goal=1.,norm_first=e[-1]+80)
@@ -44,7 +44,7 @@ def insert(s,extra=.135):
     return start,land
 
 
-def check(s,strategy="touch",bias=0.,fault="",extra=.135,hold_um=80.):
+def prepare(s,strategy="touch",bias=0.,fault="",extra=.135,hold_um=80.):
     # Do not mutate the shared sensor or policy dictionaries between runs.
     s=replace(s,moves=[m.copy() for m in s.moves],rule=dict(s.rule),sensors=dict(s.sensors))
     start,land=insert(s,extra)
@@ -66,7 +66,17 @@ def check(s,strategy="touch",bias=0.,fault="",extra=.135,hold_um=80.):
     if fault in ("seized","cut"): s.sensors[fault]=start/FS
     elif fault=="sign": s.sensors["total_scale"]*=-1.
     else: need(not fault,"unknown fault")
+    return s,start,land
+
+
+def check(s,strategy="touch",bias=0.,fault="",extra=.135,hold_um=80.):
+    s,start,land=prepare(s,strategy,bias,fault,extra,hold_um)
     g=s.run()
+    return assess(s,start,land,g,strategy,bias,fault,extra)
+
+
+def assess(s,start,land,g,strategy,bias,fault,extra):
+    low,stop=s.plan.marks()[2:4]
     z=g.block
     x=witness(g,s)
     weight=s.block["mass"]*9.80665

@@ -104,3 +104,5 @@ FIELD(place_speed, .004)   // m/s speed ceiling
 FIELD(place_room, .00032)  // m travel ceiling
 FIELD(place_rest, .010)    // N target weight still on pads
 FIELD(weigh_at, 0.)        // weight averaging window in carriage
+FIELD(place_velocity_tau, 0.) // s, optional filtering of handoff speed request
+FIELD(place_check_tau, 0.)    // s, optional filtering of residual load for confirmation

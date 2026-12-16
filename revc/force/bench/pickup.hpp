@@ -45,14 +45,25 @@ class Instruments {
     Touch a,b,l,r;
     double delta=0.,pressure=0.;
 
-    Touch transducer(const Touch& x) {
+    double present=1.,previous=0.,za=0.,zb=0.;
+    Touch transducer(const Touch& x,double& old,double bias) {
         double n=x.press/s.sample, y=x.local/s.sample, t=x.shear/s.sample;
-        return {t*s.total_scale+force.unit()*s.whole_std,
+        double w=force.unit();
+        double u=present*w+previous*old;
+        old=w;
+        return {t*s.total_scale+u*s.whole_std+bias,
                 n*s.normal_scale+s.preload+force.unit()*s.zone_std,
                 y*s.shear_scale+s.zero+s.normal_leak*n+s.patch_leak*t+force.unit()*s.zone_std};
     }
 public:
     explicit Instruments(const Tactile& s) : s(s),force(s.seed,53243),optic(s.seed,9649) {
+        require(abs(s.whole_corr)<=.5,"adjacent shear readings");
+        if(s.whole_corr) {
+            present=std::sqrt(.5+.5*std::sqrt(1.-4.*sq(s.whole_corr)));
+            previous=s.whole_corr/present;
+            za=force.unit();
+            zb=force.unit();
+        }
         require(whole(s.sample,1,512) && whole(s.wait,0,128) && whole(s.flow,1,100)
                 && whole(s.seed,1,2147483647) && s.whole_std>=0. && s.zone_std>=0.
                 && s.sigma>=0. && s.pitch>=0. && s.cut>=0. && s.seized>=0.
@@ -65,8 +76,8 @@ public:
         if(tick%int(s.sample)) return {};
         const int index=tick/int(s.sample);
         if(tick*dt<s.seized) {
-            l=transducer(a);
-            r=transducer(b);
+            l=transducer(a,za,s.whole_a);
+            r=transducer(b,zb,s.whole_b);
         }
         a=b={};
         bool read=index%int(s.flow)==0;

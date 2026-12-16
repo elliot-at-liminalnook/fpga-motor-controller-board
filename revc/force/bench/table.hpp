@@ -9,8 +9,15 @@ class TableReturn {
     double z=0.,ready=0.,sum=0.,prev_l=0.,prev_r=0.,same=0.;
     int count=0;
     bool fault=false;
+    double fast=0.,slow=0.,direct=0.;
+    const double a,b;
+    static double weight(double time) {
+        require(time>=0. && time<=1.,"weight transfer filter time");
+        return time ? -std::expm1(-dt/time) : 1.;
+    }
 public:
-    explicit TableReturn(const Routine& rule):c(rule) {
+    explicit TableReturn(const Routine& rule):c(rule),
+        a(weight(rule.place_velocity_tau)),b(weight(rule.place_check_tau)) {
         require(!c.place_at || (whole(c.place_at,10000.,2000000.)
               && whole(c.place_until,c.place_at+1.,2000000.) && c.place_room>0.
               && whole(c.weigh_at,0.,c.place_at-800.) && c.place_ratio>0. && c.place_speed>0. && c.place_rest>=0.),
@@ -23,6 +30,11 @@ public:
         // the final correction. The hand then descends in 320 ms.
         // A longer approach supplies a separate window start.
         const int weigh=c.weigh_at ? int(c.weigh_at) : at-7600;
+        if(j>=weigh && j<c.place_until) {
+            if(j==weigh) fast=slow=l+r;
+            fast=c.place_velocity_tau ? fast+a*(l+r-fast) : l+r;
+            slow=c.place_check_tau ? slow+b*(l+r-slow) : l+r;
+        }
         if(j>=weigh && j<weigh+800) {
             sum+=l+r;
             ++count;
@@ -36,19 +48,23 @@ public:
         if(j>=at && j<c.place_until) {
             if(!count || sum/count<.035) fault=true;
             if(!fault) {
-                double e=l+r-c.place_rest;
+                double e=fast-c.place_rest;
                 double rate=clamp(-c.place_ratio*e,-c.place_speed,c.place_speed);
                 z+=rate*dt;
                 if(abs(z)>c.place_room) {
                     z=clamp(z,-c.place_room,c.place_room);
                     fault=true;
                 }
-                ready=abs(e)<.025 ? ready+dt : 0.;
+                direct=abs(l+r-c.place_rest)<.025 ? direct+dt : 0.;
+                ready=abs(slow-c.place_rest)<.025 ? ready+dt : 0.;
             }
         }
         p.lift+=z;
     }
     void report(Capture& q) const {
+        q.place_fast=fast;
+        q.place_slow=slow;
+        q.place_direct=!fault && direct>=.01;
         q.place_m=z;
         q.place_weight=count ? sum/count : 0.;
         q.place_fault=fault;

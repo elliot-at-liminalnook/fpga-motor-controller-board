@@ -44,7 +44,7 @@ def wire_state(wire,field,exc,lead):
     return sample(wire,field,exc=exc)
 
 
-def evaluate(grids,i,mode=MIX,fault="stable",form="six",exc=VOLTS):
+def evaluate(grids,i,mode=MIX,fault="stable",form="six",exc=VOLTS,*,local=False):
     a,b,d=validation()
     # New registrations. Independently vary the eight active grids.
     r=np.random.default_rng([FRESH,i])
@@ -106,6 +106,7 @@ def evaluate(grids,i,mode=MIX,fault="stable",form="six",exc=VOLTS):
     # The irregular physical cases and both endpoints of each step are
     # fixed across acquisition choices. The reported differences include
     # the finite duration of each independent voltage measurement.
+    if local:return new[:n]-z,H,b.answer
     noise=r.normal(size=new.shape)
     measured=mode.apply(new,noise,mode.ms)-z
     out=F(measured)

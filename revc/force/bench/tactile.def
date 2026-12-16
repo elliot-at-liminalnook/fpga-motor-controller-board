@@ -24,3 +24,6 @@ FIELD(combined, 0.)         // 1 use only whole-pad force channels
 FIELD(bind, 0.)             // 1 apply shear to normal channel, 2 also return elastic motion
 FIELD(orient_a, 1.)         // instrument direction for a downward load
 FIELD(orient_b, 1.)
+FIELD(whole_corr, 0.)      // lag-one correlation for averaged voltages
+FIELD(whole_a, 0.)         // N, persistent bias in left total shear reading
+FIELD(whole_b, 0.)         // N, persistent bias in right total shear reading
