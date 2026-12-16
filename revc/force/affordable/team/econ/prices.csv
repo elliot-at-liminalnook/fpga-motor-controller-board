@@ -1,0 +1,52 @@
+key,item,pack,breaks,kind,observed,url,note
+n20_hall,Waveshare DCGM-N20-12V-EN-200RPM N20 1:150 gearmotor with Hall encoder,1,1:6.99 10:6.59 50:6.39 100:6.31,source-price,2026-12-16,https://www.waveshare.com/dcgm-n20-12v-en-200rpm.htm,Fetched page price table. No torque constant or stall rating checked here
+pololu_mp50,Pololu 2365 50:1 Micro Metal Gearmotor MP 6V,1,1:23.95 5:22.03 25:20.27 100:18.65,source-price,2026-12-16,https://www.pololu.com/product/2365,Fetched page. No encoder included
+fit0483,DFRobot FIT0483 6 V 100:1 with encoder,1,1:11.9,integrator-price,2026-12-16,https://www.dfrobot.com/product-1433.html,Copied from revc/force/affordable/prices.csv
+gm2804_enc,iPower GM2804 gimbal BLDC with AS5048A,1,1:38.99,integrator-price,2026-12-16,https://shop.iflight.com/index.php?product_id=288&route=product%2Fproduct,Copied from revc/force/affordable/prices.csv
+rollercan,M5Stack U188 RollerCAN integrated BLDC module,1,1:43.90,integrator-price,2026-12-16,https://shop.m5stack.com/products/rollercan-unit-with-bldc-motor-stm32,Copied from revc/force/affordable/prices.csv. Needs independent stop (DRIVES.md)
+st3215,Waveshare/Feetech ST3215 12 V 30 kg.cm serial bus servo,1,1:21.99,source-price,2026-12-16,https://www.waveshare.com/st3215-servo.htm,Page shows $16.99-$21.99 across 7.4 V and 12 V variants. Upper end charged. No current feedback listed (position load speed voltage)
+xl330,ROBOTIS DYNAMIXEL XL330-M288-T,1,1:27.49,source-price,2026-12-16,https://www.robotis.us/dynamixel-xl330-m288-t/,Fetched regular price
+tmag5273,TI TMAG5273A1QDBVR 3-axis linear Hall I2C,1,1:3.386 10:2.917 30:2.6378 100:2.3554 500:2.2249 1000:2.1654,source-price,2026-12-16,https://www.lcsc.com/product-detail/C3716049.html,LCSC page in browser. Search-engine snippet had claimed $0.64 (wrong)
+as5600,ams AS5600-ASOM 12-bit magnetic angle,1,1:1.569 10:1.326 30:1.1921 100:1.04 500:0.8151 1000:0.7854,source-price,2026-12-16,https://www.lcsc.com/product-detail/C79815.html,LCSC reference price; out of stock when checked
+magnet_d21b,K&J D21B-N52 1/8 x 1/16 in disc magnet 10-pack,10,1:1.68 25:1.56 250:1.44,source-price,2026-12-16,https://www.kjmagnetics.com/d21b-n52-neodymium-disc-magnet,Price per pack of 10
+load_3132,Phidgets 3132_0 780 g bar load cell,1,1:6 10:5.7 25:5.1 50:4.8 100:4.5,integrator-price,2026-12-16,https://www.phidgets.com/?prodid=223,Copied from revc/force/affordable/prices.csv
+ads131m08,TI ADS131M08IPBSR 8-channel 24-bit ADC,1,1:4.4135 10:3.8404 30:3.5001 100:3.1549 500:2.9963 1000:2.9253,source-price,2026-12-16,https://www.lcsc.com/product-detail/C2862610.html,LCSC page in browser
+opa2388,TI OPA2388IDR dual op amp,1,1:3.84 10:2.894 25:2.6576 100:2.3982,integrator-price,2026-12-16,https://www.digikey.com/en/products/detail/texas-instruments/OPA2388IDR/13237260,Copied from revc/force/affordable/prices.csv
+drv8833,TI DRV8833PWPR dual H-bridge,1,1:1.5911 10:1.3752 30:1.2235 100:1.085 500:1.0207 1000:0.9959,source-price,2026-12-16,https://www.lcsc.com/product-detail/C50506.html,LCSC page in browser. Search snippet had claimed $0.64 (wrong)
+tmc6300,ADI/Trinamic TMC6300-LA-T 3-phase low-voltage driver,1,1:5.596 10:4.7883 30:4.3087 100:3.8224 500:3.5983 1000:3.4977,source-price,2026-12-16,https://www.lcsc.com/product-detail/C5274455.html,LCSC reference price; OUT OF STOCK when checked
+stm32g431,ST STM32G431CBU6 Cortex-M4 MCU,1,1:5.6308 10:4.9119 30:4.545 260:4.0541 520:3.8773 1040:3.8012,source-price,2026-12-16,https://www.lcsc.com/product-detail/C529356.html,LCSC page in browser
+mspm0,TI MSPM0G3507SPTR independent monitor MCU,1,1:2.22,integrator-price,2026-12-16,https://www.ti.com/product/MSPM0G3507/part-details/MSPM0G3507SPTR,From revc/reference/interface-prices.csv used by the reference
+bearing_mr126,AndyMark MR126ZZ bearing,1,1:3.50,integrator-price,2026-12-16,revc/force/shop.csv,Same bearing price the reference used
+board_fab,Custom 4-layer 8-channel driver board fabrication and SMT assembly per board,1,1:12,allowance,2026-12-16,,Allowance. Not quoted. Excludes chips priced separately
+board_nre,Per-order PCB setup stencil and extended-part fees,1,1:60,allowance,2026-12-16,https://jlcpcb.com/help/article/pcb-assembly-price,Allowance per order. Consistent with JLCPCB Standard PCBA fees read 2026-12-16: setup $25.56 single side; stencil $8.21; $1.53 per feeder; $0.0016 per joint. Bare PCB price not checked
+board_passives,Passives connectors and protection per channel on driver board,1,1:1.5,allowance,2026-12-16,,Allowance
+sensor_pcb,Small sensor board per hinge (Hall or bridge pickup) fabricated and assembled,1,1:1.5,allowance,2026-12-16,,Allowance
+harness,Cable and two connectors hinge to driver board,1,1:3,allowance,2026-12-16,,Allowance. Reference uses $9 local_cable
+psu,12 V 150 W enclosed supply per robot,1,1:35,allowance,2026-12-16,,Allowance. Not quoted
+cutoff,Independent power cutoff relay plus stop switch and supervisor per robot,1,1:60,allowance,2026-12-16,,Allowance. Protection design not verified
+host,Host computer share (single-board computer class) per robot,1,1:80,allowance,2026-12-16,,Allowance. Reference installation already counts its own controllers
+bus_adapter,Serial bus adapter plus power distribution for smart servos per 24 servos,1,1:15,allowance,2026-12-16,,Allowance
+print_part,FDM-printed finger link flexure and mounts per hinge (about 25 g filament plus machine time),1,1:1.5,allowance,2026-12-16,,Allowance: 25 g at about $20/kg plus $1 machine time
+steel_flexure,Laser-cut spring-steel flexure blade per hinge in a batch order,1,1:4,allowance,2026-12-16,,Allowance. Order minimum not included
+capstan_printed,Printed capstan drum and tendon anchor,1,1:1,allowance,2026-12-16,,Allowance
+capstan_machined,Machined capstan drum and driven sector,1,1:22,integrator-price,2026-12-16,revc/force/shop.csv,Reference budget value
+tendon,Dyneema line and crimps per hinge,1,1:0.5,allowance,2026-12-16,,Allowance
+fasteners,Screws pins and inserts per hinge,1,1:1,allowance,2026-12-16,,Allowance
+pad,Compliant fingertip pad (cast silicone) per hinge,1,1:1,allowance,2026-12-16,,Allowance. Reference guide is $19 budget
+bracket,Servo bracket and horn adaptor printed per hinge,1,1:1,allowance,2026-12-16,,Allowance
+ref_drive,Reference short antagonistic cable plus anchor (shop.csv drive),1,1:7,integrator-price,2026-12-16,revc/force/shop.csv,Budget value in the reference
+ref_frame,Reference finger link housing fasteners (shop.csv frame),1,1:21,integrator-price,2026-12-16,revc/force/shop.csv,Budget value in the reference
+ref_guide,Reference compliant fingertip cover and backing (shop.csv guide),1,1:19,integrator-price,2026-12-16,revc/force/shop.csv,Budget value in the reference
+ref_drive_sense,Reference current range and calibration path (shop.csv drive_sense),1,1:12,integrator-price,2026-12-16,revc/force/shop.csv,Budget value in the reference
+ref_local_cable,Reference extra conductors to local conversion (shop.csv local_cable),1,1:9,integrator-price,2026-12-16,revc/force/shop.csv,Budget value in the reference
+ref_normal,Reference custom 1.5 kg bridge and mounts (shop.csv normal),1,1:25,integrator-price,2026-12-16,revc/force/shop.csv,Budget value in the reference
+ref_ads1235,TI ADS1235IRHBT (shop.csv normal_adc),1,1:15.78,integrator-price,2026-12-16,revc/force/shop.csv,Listed value in the reference
+ref_tmp117,TI TMP117AIDRVR (shop.csv temperature),1,1:5.56,integrator-price,2026-12-16,revc/force/shop.csv,Listed value in the reference
+ref_package,Reference excitation filter interconnect (shop.csv package),1,1:17,integrator-price,2026-12-16,revc/force/shop.csv,Budget value in the reference
+ref_imu,TDK ICM-42688-P (shop.csv motion),1,1:4.86,integrator-price,2026-12-16,revc/force/shop.csv,Listed value in the reference
+ref_check,Reference overload and monitor interface (shop.csv check),1,1:12,integrator-price,2026-12-16,revc/force/shop.csv,Budget value in the reference
+magnet_diam,Diametrically magnetized disc magnet for a motor-shaft angle sensor,1,1:1,allowance,2026-12-16,,Allowance. Not quoted
+weights_m1,Rice Lake 195671 OIML class M1 weight set 500 g to 1 g,1,1:820,source-price,2026-12-16,https://www.ricelake.com/products/500-g-calibration-weight-sets-oiml-class-m1/,List price on the maker page
+gm2804_bare,iPower GM2804 gimbal BLDC without encoder,1,1:21.99,integrator-price,2026-12-16,https://shop.iflight.com/index.php?product_id=1153&route=product%2Fproduct,Copied from revc/force/affordable/prices.csv
+mt6701,MagnTek/Novosense MT6701CT-STD-R magnetic angle sensor,1,1:1.6427 10:1.3246 30:1.1883 100:1.0182 1000:0.897,source-price,2026-12-16,https://www.lcsc.com/product-detail/C3003196.html,LCSC reference price; OUT OF STOCK when checked. Resolution not verified against datasheet here
+harness_combined,One 8-conductor cable and two connectors for motor phases plus bridge,1,1:4,allowance,2026-12-16,,Allowance

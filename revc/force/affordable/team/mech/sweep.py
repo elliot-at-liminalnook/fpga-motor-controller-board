@@ -1,0 +1,157 @@
+"""Mechanical-imperfection sweeps on the frozen single-finger bench.
+
+Each variant starts from the previous agent's cheap controller on a cheap
+motor (`common.cheap`) and changes ONE mechanical property of the plant
+(world). "cal" variants also give the controller the true value of that
+property, as a calibration station would measure it. "nom" variants keep
+the controller at the catalogue value. Nothing else changes.
+
+Families scored: 1 Touch, 2 Fragile, 3 One gram, 4 Hold, 5 Squeeze, 10 Track.
+Retention is against the $805.02 reference on the same devices.
+
+Run: revc/force/affordable/team/q python3 -B -m revc.force.affordable.team.mech.sweep SET MOTOR N
+"""
+from __future__ import annotations
+import argparse, json, time
+from pathlib import Path
+import numpy as np
+from .. import common as c
+from ...approach import result
+from ...spring import cable
+
+OUT = c.OUT / "mech"
+
+
+def base(case, motor):
+    return c.cheap(case, motor)
+
+
+def variants(q, name):
+    """Yield (label, profile) for one mechanical set. q is the cheap profile."""
+    w = q.device.world | q.world
+    law = q.law
+    if name == "friction":
+        # Motor-side dry (Coulomb) resistance referred to the pad, in N.
+        for dry in (0.02, 0.08, 0.3, 1.0, 3.0):
+            yield f"dry{dry:g}_cal", q.modify(world=dict(dry=dry), law=dict(coulomb=dry))
+            yield f"dry{dry:g}_nom", q.modify(world=dict(dry=dry))
+    elif name == "efficiency":
+        # Load-proportional friction: per_load = 1/efficiency - 1.
+        # per_load >= 1 means the spring can never back-drive the motor.
+        for eta in (0.96, 0.8, 0.6, 0.5, 0.4, 0.25):
+            pl = 1. / eta - 1.
+            yield f"eta{eta:g}_cal", q.modify(world=dict(per_load=pl), law=dict(traction=pl))
+            yield f"eta{eta:g}_nom", q.modify(world=dict(per_load=pl))
+    elif name == "backlash":
+        # Total free play (dead band) at the pad, metres.
+        for gap in (8e-6, 5e-5, 1.3e-4, 3e-4, 6e-4, 1.2e-3):
+            yield f"gap{gap*1e6:g}um_cal", q.modify(world=dict(gap=gap), law=dict(takeup=gap))
+            yield f"gap{gap*1e6:g}um_nom", q.modify(world=dict(gap=gap))
+    elif name == "series":
+        yield "prog600", q
+        for k in (300., 600., 1500., 4000., 12000.):
+            yield f"lin{k:g}", cable(q, k, 0.)
+    elif name == "mismatch":
+        # Plant spring differs from the controller's design constant.
+        for s in (0.6, 0.8, 1.25, 1.6):
+            yield f"k_x{s:g}", q.modify(world=dict(series=w["series"] * s, curve=w["curve"] * s))
+    elif name == "output":
+        # Dry friction at the output hinge (after the series spring,
+        # inside the force-sensor loop).
+        for f in (0.0, 0.02, 0.1, 0.3, 1.0):
+            yield f"out{f:g}", q.modify(world=dict(output_dry=f))
+    elif name == "sliding":
+        # Static/kinetic friction ratio of the motor side (stick-slip).
+        for s in (1.0, 0.9, 0.7, 0.5):
+            yield f"slide{s:g}", q.modify(world=dict(sliding=s), law=dict())
+    elif name == "preload":
+        # Anti-backlash by a constant opening force on the finger link
+        # (e.g. a constant-force or long return spring). The drive then
+        # always pushes on one tooth flank. Gap 300 um, calibrated takeup.
+        for gap in (8e-6, 3e-4):
+            for bias in (0.0, 0.1, 0.3, 1.0):
+                yield f"gap{gap*1e6:g}_bias{bias:g}", q.modify(world=dict(gap=gap), law=dict(takeup=gap),
+                                                              rig=dict(return_bias=bias))
+    elif name == "hingeflex":
+        # Replace a rubbing output hinge by a flexure pivot: no friction,
+        # but a grounded return stiffness at the pad (world.guide_k,
+        # nominal 50 N/m). cal: controller's `guide` constant matches.
+        for kg in (50., 200., 500., 1500.):
+            yield f"guide{kg:g}_cal", q.modify(world=dict(guide_k=kg, output_dry=0.), law=dict(guide=kg))
+            yield f"guide{kg:g}_nom", q.modify(world=dict(guide_k=kg, output_dry=0.))
+    elif name == "gain":
+        # Force read from a spring deflection with an uncalibrated spring
+        # rate: reading = (k_assumed / k_true)... modelled as sensor gain
+        # error beta. Catalogue wire springs: +-10% rate (Lee Spring).
+        for b in (0.9, 0.95, 0.98, 1.0, 1.02, 1.05, 1.1):
+            yield f"beta{b:g}", q.modify(rig=dict(beta=b))
+    elif name == "combo":
+        # Worst plausible cheap printed gear train vs. preloaded one.
+        yield "base", q
+        yield "printed_gears", q.modify(world=dict(gap=3e-4, dry=w["dry"] * 3, per_load=1/0.6-1),
+                                        law=dict(takeup=3e-4, coulomb=w["dry"] * 3, traction=1/0.6-1))
+        yield "preloaded_gears", q.modify(world=dict(gap=8e-6, dry=w["dry"] * 3 + 0.3, per_load=1/0.6-1),
+                                          law=dict(takeup=8e-6, coulomb=w["dry"] * 3 + 0.3, traction=1/0.6-1))
+    else:
+        raise ValueError(name)
+
+
+def evaluate(make, cases):
+    out = {k: [] for k in c.FAMILIES}
+    rows = []
+    for cs in cases:
+        q = make(cs)
+        for k in c.FAMILIES:
+            try:
+                d = result(q, k)
+                s = int(d["success"])
+            except Exception as e:
+                d, s = {"error": str(e)[:100]}, 0
+            out[k].append(s)
+            rows.append(dict(device=cs.index, family=k, success=s,
+                             peak_N=d.get("peak_N", ""), travel_mm=d.get("travel_mm", ""),
+                             relative_gf=d.get("relative_gf", ""), ripple_gf=d.get("ripple_gf", ""),
+                             tail_gf=d.get("tail_worst_gf", ""), hold_peak_N=d.get("hold_peak_N", ""),
+                             track_rms_N=d.get("track_rms_N", ""), trip=d.get("trip", ""),
+                             error=d.get("error", "")))
+    return out, rows
+
+
+def reference_card(n):
+    path = OUT / f"reference_dev{n}.json"
+    if path.is_file():
+        return {int(k): v for k, v in json.loads(path.read_text()).items()}
+    ref, _ = evaluate(c.reference, c.devices("development", n))
+    OUT.mkdir(parents=True, exist_ok=True)
+    path.write_text(json.dumps(ref))
+    return ref
+
+
+def run(name, motor, n):
+    cases = c.devices("development", n)
+    ref = reference_card(n)
+    labels = [lab for lab, _ in variants(base(cases[0], motor), name)]
+    summary, rows = [], []
+    for lab in labels:
+        t = time.time()
+        def make(cs, lab=lab):
+            return dict(variants(base(cs, motor), name))[lab]
+        alt, r = evaluate(make, cases)
+        fam, mean = c.retention(ref, alt)
+        s = dict(set=name, motor=motor, variant=lab, n=n, retention=round(mean, 4),
+                 **{f"f{k}": f"{v['alt_successes']}/{v['ref_successes']}r{v['retained']:.2f}"
+                    for k, v in fam.items()}, seconds=round(time.time() - t, 1))
+        summary.append(s)
+        rows += [dict(variant=lab, motor=motor) | x for x in r]
+        print(s, flush=True)
+    c.save_csv(OUT / f"{name}_{motor}_n{n}.csv", summary)
+    c.save_csv(OUT / f"{name}_{motor}_n{n}_rows.csv", rows)
+
+
+if __name__ == "__main__":
+    a = argparse.ArgumentParser(description=__doc__)
+    a.add_argument("set")
+    a.add_argument("motor", default="gm28")
+    a.add_argument("n", type=int, default=16)
+    x = a.parse_args()
+    run(x.set, x.motor, x.n)

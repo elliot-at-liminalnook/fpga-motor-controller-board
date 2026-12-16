@@ -1,0 +1,86 @@
+"""Score finger variants on families 6-9 and compute retention vs 'ref'.
+
+python3 -B -m revc.force.affordable.team.manip.score --n 48 --variants ref gm28_sl ...
+Writes revc/out/affordable/team/manip/<tag>/{cases.csv,summary.json}.
+"""
+import argparse, json, pickle, time
+from pathlib import Path
+import numpy as np
+from .model import objects
+from .families import SCORERS
+from .fingers import VARIANTS
+
+OUT = Path(__file__).resolve().parents[5] / "revc/out/affordable/team/manip"
+
+
+def run(names, n, pop="development", fams=(6, 7, 8, 9), seed=0):
+    o = objects(n, seed=seed, pop=pop)
+    res = {}
+    for v in names:
+        res[v] = {}
+        for k in fams:
+            t = time.time()
+            res[v][k] = SCORERS[k](VARIANTS[v], o)
+            print(f"{v} F{k} {int(res[v][k]['success'].sum())}/{n} ({time.time()-t:.1f}s)", flush=True)
+    return o, res
+
+
+def retention(res, ref="ref"):
+    out = {}
+    for v in res:
+        fam = {}
+        for k in res[v]:
+            r = res[ref][k]["success"]; a = res[v][k]["success"]
+            n = int(r.sum())
+            fam[k] = dict(ref_successes=n, alt_successes=int(a.sum()),
+                          retained=float((r & a).sum() / n) if n else float("nan"),
+                          gains=int((a & ~r).sum()), supported=n >= 24, cases=len(r))
+        vals = [x["retained"] for x in fam.values() if x["ref_successes"]]
+        out[v] = dict(families=fam, mean_6to9=float(np.mean(vals)) if vals else float("nan"))
+    return out
+
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument("--n", type=int, default=48)
+    p.add_argument("--pop", default="development")
+    p.add_argument("--variants", nargs="+", default=list(VARIANTS))
+    p.add_argument("--fams", nargs="+", type=int, default=[6, 7, 8, 9])
+    p.add_argument("--tag", default="dev")
+    p.add_argument("--merge", action="store_true", help="only merge saved variants")
+    a = p.parse_args()
+    assert a.pop in ("train", "tune", "development"), "optimizer populations only"
+    d = OUT / a.tag; d.mkdir(parents=True, exist_ok=True)
+    o = objects(a.n, pop=a.pop)
+    if not a.merge:
+        _, res = run(a.variants, a.n, a.pop, tuple(a.fams))
+        for v in res:
+            old = d / f"{v}.pkl"
+            prev = pickle.loads(old.read_bytes()) if old.exists() else {}
+            prev.update(res[v]); old.write_bytes(pickle.dumps(prev))
+        return
+    res = {v.stem: pickle.loads(v.read_bytes()) for v in sorted(d.glob("*.pkl"))}
+    rows = []
+    for v in res:
+        for k in sorted(res[v]):
+            for b in range(a.n):
+                row = dict(variant=v, family=k, case=b, mass_g=round(o["m"][b] * 1e3, 1),
+                           mu=round(float(o["mu"][b].mean()), 3))
+                for key, val in res[v][k].items():
+                    x = np.asarray(val)[b]
+                    row[key] = int(x) if x.dtype == bool else round(float(x), 4)
+                rows.append(row)
+    keys = list(dict.fromkeys(k for r in rows for k in r))
+    with open(d / "cases.csv", "w") as fh:
+        fh.write(",".join(keys) + "\n")
+        for r in rows: fh.write(",".join(str(r.get(k, "")) for k in keys) + "\n")
+    summ = retention(res)
+    (d / "summary.json").write_text(json.dumps(dict(n=a.n, pop=a.pop, retention=summ), indent=1))
+    for v, s in summ.items():
+        print(f"{v:11s} mean={s['mean_6to9']:.3f} ",
+              " ".join(f"F{k}:{x['alt_successes']:2d}/{x['cases']} ret={x['retained']:.2f}"
+                       for k, x in sorted(s["families"].items())))
+
+
+if __name__ == "__main__":
+    main()
