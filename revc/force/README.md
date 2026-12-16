@@ -554,3 +554,18 @@ python3 -B -m unittest revc.force.tests.test_brake_path
 ~~~
 
 `brake_stress.variation` and `brake_clear.panel` reconstruct the underlying cases, including true and estimated payloads. The table `brake_read.csv` pairs the original and changed results. Rejection in the source tables counts a discrepancy in the signed current request up to the first stop. Other faults use the separate reason and trip fields.
+
+## Replay the moving-coil tool
+
+Rebuild the [pressure bench](../../docs/rev-c/force/STYLUS.md) and [moving arm](../../docs/rev-c/force/FLIGHT.md) in order. These programs check the committed data by default. Each command uses one computational job. Keep them serial.
+
+```sh
+python3 -B -m revc.force.stylus_panel
+python3 -B -m revc.force.stylus_confirm
+python3 -B -m revc.force.stylus_surface
+python3 -B -m revc.force.stylus_reference
+python3 -B -m revc.force.mount_flight
+python3 -B -m unittest revc.force.tests.test_stylus revc.force.tests.test_mount_flight
+```
+
+The first three programs build a local C++ fixture under `revc/out/native`. The fourth integrates selected applied-voltage records with SciPy DOP853. The fifth runs the two real emulated motor control programs with the host tool. Full signal arrays go under `revc/out/force` by suite and numeric case. A negative tool target is an opening request. Zero parks the carriage. In the saved signals, `force` is mean physical contact in newtons over 50 µs, `peak` the largest integration value in that interval, `indicated` the delivered gauge reading and `estimate` the filtered controller reading. A frame number of −1 denotes absence of that event.
