@@ -664,3 +664,14 @@ python3 -B -m unittest revc.force.tests.test_resolution
 ```
 
 Each case in `resolution.json` has 10 changes sharing one reference. Hashes cover the command, model and every saved signal. Selected full traces include the matched reference force in `revc/out/force/resolution/`. A summary row counts devices that pass both the upward-first and downward-first trials. Each trial includes the return.
+
+## Change the resistance to tipping
+
+[The cap comparison](../../docs/rev-c/force/PIVOT.md) repeats the moving increment cases with changes to the reader location, cap, assembly and crossing time. It includes two deliberately artificial separations of inertia and angular stiffness.
+
+```sh
+python3 -B -m revc.force.pivot
+python3 -B -m unittest revc.force.tests.test_pivot
+```
+
+`stout` doubles the lid and upright thickness. `rate` changes the angular support alone and `mass` changes the translating mass and moment of inertia alone. Use `input.frame` and `input.other` in `pivot.json` for original and alternative physical estimates.
