@@ -58,6 +58,12 @@ def nominal(case):
     return q.modify(world=dict(guide_k=K.PIVOT_K, output_dry=0.), law=dict(guide=K.PIVOT_K))
 
 
+# calib candidate.py's subset (sensor gain/zero/quadratic + Coulomb/load friction),
+# for comparison with CALIB.md's 29 % / 84 % / 91 % on the earlier candidate.
+SUBSET = ("beta", "bias", "nonlin", "dry", "per_load")
+ONLY = None   # None = every truth.SPREAD field that exists on this drive
+
+
 def draw(case, q0, scale=1.0):
     """calib truth.SPREAD drawn in truth.draw's order from the salted generator,
     applied relative to THIS candidate's values. Returns (world, rig) changes."""
@@ -66,6 +72,8 @@ def draw(case, q0, scale=1.0):
     world, rig = {}, {}
     for k, (kind, s) in T.SPREAD.items():
         z = g.standard_normal(); u = g.random()
+        if ONLY is not None and k not in ONLY:
+            continue
         if k in T.RIG_KEYS:
             v0 = {"beta": q0.rig.get("beta", 1.), "bias": q0.rig.get("bias", 0.),
                   "nonlin": q0.rig.get("nonlin", 0.)}[k]
@@ -304,7 +312,9 @@ def summarize(rows, infos):
     return out
 
 
-def main(start, n, workers):
+def main(start, n, workers, subset=False):
+    global ONLY
+    ONLY = SUBSET if subset else None
     seed = J.POP[POP]
     tasks = [(seed, i) for i in range(start, start + n)]
     t0 = time.time()
@@ -316,12 +326,13 @@ def main(start, n, workers):
     rows = [r for rr, _ in res for r in rr]
     infos = [inf for _, inf in res]
     OUT.mkdir(parents=True, exist_ok=True)
-    tag = f"{start}_{n}"
+    tag = f"{start}_{n}" + ("_subset" if subset else "")
     c.save_csv(OUT / f"rows_{tag}.csv", rows)
     c.save_csv(OUT / f"calib_{tag}.csv", infos)
     s = summarize(rows, infos)
     s["seconds"] = round(time.time() - t0, 1)
     s["build"] = B.build_hash("sim")
+    s["spread_fields"] = list(SUBSET) if subset else "all truth.SPREAD fields present (commutation skipped)"
     (OUT / f"summary_{tag}.json").write_text(json.dumps(s, indent=1, default=float))
     for a, v in s["arms"].items():
         print(f"{a:9s} {v['mean']:.3f} [{v['ci95'][0]:.3f},{v['ci95'][1]:.3f}] exc={v['exceptions']} " +
@@ -333,4 +344,5 @@ def main(start, n, workers):
 
 
 if __name__ == "__main__":
-    main(int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 1)
+    main(int(sys.argv[1]), int(sys.argv[2]), int(sys.argv[3]) if len(sys.argv) > 3 else 1,
+         subset=len(sys.argv) > 4 and sys.argv[4] == "subset")

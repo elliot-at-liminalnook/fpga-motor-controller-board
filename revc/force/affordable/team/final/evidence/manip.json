@@ -1,0 +1,108 @@
+{
+ "model": "manip reduced two-finger model (NEW, not the C++ bench)",
+ "seed": 862481500,
+ "namespace": "development",
+ "n": 128,
+ "variants": [
+  "ref",
+  "lead_tilt"
+ ],
+ "retention": {
+  "ref": {
+   "families": {
+    "6": {
+     "ref_successes": 121,
+     "alt_successes": 121,
+     "retained": 1.0,
+     "gains": 0,
+     "supported": true,
+     "cases": 128
+    },
+    "7": {
+     "ref_successes": 95,
+     "alt_successes": 95,
+     "retained": 1.0,
+     "gains": 0,
+     "supported": true,
+     "cases": 128
+    },
+    "8": {
+     "ref_successes": 82,
+     "alt_successes": 82,
+     "retained": 1.0,
+     "gains": 0,
+     "supported": true,
+     "cases": 128
+    },
+    "9": {
+     "ref_successes": 122,
+     "alt_successes": 122,
+     "retained": 1.0,
+     "gains": 0,
+     "supported": true,
+     "cases": 128
+    }
+   },
+   "mean_6to9": 1.0,
+   "ci95": [
+    1.0,
+    1.0
+   ]
+  },
+  "lead_tilt": {
+   "families": {
+    "6": {
+     "ref_successes": 121,
+     "alt_successes": 122,
+     "retained": 0.9917355371900827,
+     "gains": 2,
+     "supported": true,
+     "cases": 128
+    },
+    "7": {
+     "ref_successes": 95,
+     "alt_successes": 93,
+     "retained": 0.9157894736842105,
+     "gains": 6,
+     "supported": true,
+     "cases": 128
+    },
+    "8": {
+     "ref_successes": 82,
+     "alt_successes": 128,
+     "retained": 1.0,
+     "gains": 46,
+     "supported": true,
+     "cases": 128
+    },
+    "9": {
+     "ref_successes": 122,
+     "alt_successes": 115,
+     "retained": 0.9262295081967213,
+     "gains": 2,
+     "supported": true,
+     "cases": 128
+    }
+   },
+   "mean_6to9": 0.9584386297677536,
+   "ci95": [
+    0.9365203030509408,
+    0.9768604956988771
+   ]
+  }
+ },
+ "unconditioned": {
+  "ref": {
+   "6": 121,
+   "7": 95,
+   "8": 82,
+   "9": 122
+  },
+  "lead_tilt": {
+   "6": 122,
+   "7": 93,
+   "8": 128,
+   "9": 115
+  }
+ }
+}
