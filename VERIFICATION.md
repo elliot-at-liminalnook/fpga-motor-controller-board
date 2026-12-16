@@ -1,5 +1,7 @@
 # Verification and acceptance
 
+**The December 16 precision study passed its offline checks.** At `d7e9dff`, all 583 tests passed. The browser ran all 69 recordings at widths of 320 and 1,370 pixels and six at each intermediate width. The baseline matched 268 recorded outcomes and 1,647 files. A separate calculation from the signed grip trials reproduced 2, 19 and 13 complete lifts out of 24 for fixed heights, calibrated marks and surface texture respectively. These checks establish software consistency. Physical force accuracy and independent shutdown still need evidence.
+
 **All ten gates remain open.** Use the [C requirement matrix](docs/rev-c/COVERAGE.md) and [independent readback](docs/rev-c/FINDINGS.md) together. The command `python3 -B -m revc.check` applies to the original C checkpoint. Use the checks below on the extended branch. Run heavy jobs serially. Keep the earlier A and B results frozen. Follow the [scope and dependency notes](revc/README.md).
 
 **Check the force study separately on the extended branch.** Follow the [replay guide](revc/force/README.md) and [limitations](docs/rev-c/force/FINDINGS.md). From the root, set `OPENBLAS_NUM_THREADS=1` and `OMP_NUM_THREADS=1`. Run the following serially.
