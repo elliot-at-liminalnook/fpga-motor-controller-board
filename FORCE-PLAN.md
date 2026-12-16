@@ -85,3 +85,7 @@ The [spring return](docs/rev-c/force/RETRACTION.md), [pressure check](docs/rev-c
 ## Keep force, area and signed release in the acceptance test
 
 [Spring range](docs/rev-c/force/SPAN.md), the [paired winding](docs/rev-c/force/WINDING.md), [early impact](docs/rev-c/force/FILM.md) and [adhesion](docs/rev-c/force/TACK.md) changed the leading precision concept. Compare its complete installed cost and test the handoff from the arm. A small change at 1 gf, a first touch at 0.025 gf and support throughout a lift require different evidence. Keep [source interruption and thermal limits](docs/rev-c/force/ISOLATION.md) in that comparison.
+
+## Compare the assembled tool with its fixed stand
+
+The [installed cost](docs/rev-c/force/COST.md) and [travel sensor](docs/rev-c/force/RULER.md) set an 80 g upright case. Carry forward the [arm vibration](docs/rev-c/force/QUIET.md) and reader faults. Preserve the same absolute force, initial contact and release criteria for each mounting. Check residual motion at the wrist independently of motor commands.

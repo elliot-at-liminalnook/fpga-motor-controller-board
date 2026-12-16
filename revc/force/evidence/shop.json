@@ -1,0 +1,149 @@
+{
+  "assumptions": {
+    "base": {
+      "custom": 1.0,
+      "hour": 45.0,
+      "listed": 1.0,
+      "lot": 8,
+      "minutes": 1.0,
+      "yen_per_USD": 150.0,
+      "yield_fraction": 1.0
+    },
+    "cheap": {
+      "custom": 0.5,
+      "hour": 45.0,
+      "listed": 1.0,
+      "lot": 8,
+      "minutes": 1.0,
+      "yen_per_USD": 150.0,
+      "yield_fraction": 1.0
+    },
+    "dear": {
+      "custom": 2.0,
+      "hour": 45.0,
+      "listed": 1.0,
+      "lot": 8,
+      "minutes": 1.0,
+      "yen_per_USD": 150.0,
+      "yield_fraction": 1.0
+    },
+    "difficult": {
+      "custom": 2.0,
+      "hour": 45.0,
+      "listed": 1.25,
+      "lot": 8,
+      "minutes": 1.6,
+      "yen_per_USD": 150.0,
+      "yield_fraction": 0.8
+    },
+    "double_build": {
+      "custom": 1.0,
+      "hour": 45.0,
+      "listed": 1.0,
+      "lot": 8,
+      "minutes": 2.0,
+      "yen_per_USD": 150.0,
+      "yield_fraction": 1.0
+    },
+    "free_time": {
+      "custom": 1.0,
+      "hour": 0.0,
+      "listed": 1.0,
+      "lot": 8,
+      "minutes": 1.0,
+      "yen_per_USD": 150.0,
+      "yield_fraction": 1.0
+    },
+    "one": {
+      "custom": 1.0,
+      "hour": 45.0,
+      "listed": 1.0,
+      "lot": 1,
+      "minutes": 1.0,
+      "yen_per_USD": 150.0,
+      "yield_fraction": 1.0
+    },
+    "optimistic": {
+      "custom": 0.5,
+      "hour": 45.0,
+      "listed": 0.9,
+      "lot": 8,
+      "minutes": 0.6,
+      "yen_per_USD": 150.0,
+      "yield_fraction": 1.0
+    },
+    "pair": {
+      "custom": 1.0,
+      "hour": 45.0,
+      "listed": 1.0,
+      "lot": 2,
+      "minutes": 1.0,
+      "yen_per_USD": 150.0,
+      "yield_fraction": 1.0
+    },
+    "professional": {
+      "custom": 1.0,
+      "hour": 90.0,
+      "listed": 1.0,
+      "lot": 8,
+      "minutes": 1.0,
+      "yen_per_USD": 150.0,
+      "yield_fraction": 1.0
+    },
+    "retry": {
+      "custom": 1.0,
+      "hour": 45.0,
+      "listed": 1.0,
+      "lot": 8,
+      "minutes": 1.0,
+      "yen_per_USD": 150.0,
+      "yield_fraction": 0.8
+    },
+    "yen120": {
+      "custom": 1.0,
+      "hour": 45.0,
+      "listed": 1.0,
+      "lot": 8,
+      "minutes": 1.0,
+      "yen_per_USD": 120.0,
+      "yield_fraction": 1.0
+    },
+    "yen180": {
+      "custom": 1.0,
+      "hour": 45.0,
+      "listed": 1.0,
+      "lot": 8,
+      "minutes": 1.0,
+      "yen_per_USD": 180.0,
+      "yield_fraction": 1.0
+    }
+  },
+  "inputs": {
+    "assembled": "292bdc2cc34a714efd28fe741a78a129a6f08438f5b269e2a4171562db393453",
+    "bench": "0dd0633c861f6b071c8483d528eacdc68fd4d79d65fcf9fb9bd16a5baf5284c3",
+    "driver": "9114955bf36d983a7d1b6dc1b1f4b37af3a740eb4b3b0bd636c9de7aeaf2306c",
+    "grip": "ab58fa5c546660c3e133f6c4e0fc84de753ce10d462d8a742186161adb3dc981",
+    "hand": "2e94cfe02b3f3fa6967a27ccf0ee1b63b8817b72bc730c2d90102da4d925c69b",
+    "lines": "8059496172def9dc19e1853640fc768a34a011aed948cd60f633307c61957830",
+    "metal": "b2181569cb701840030b5fe0320c63c4563582e5a156364f23e10c98ff9c35b9",
+    "robot": "7d95dd0ea244af42307f80f6744d55f53e11853a47dcc8e4851230a5ea162927",
+    "scale": "1155cda8fbf0834b80f95d656d963baacd5dff4a463f084e24c0740f0b111f0f",
+    "service": "2cad89f7c2f37f377173bdc278df0bb654ca01b38d61bcc4c75cef01af49c5ee",
+    "signal": "15d77768e1fb7fd2fb1a449ba7539a1805afa9c3ad38db538ba5bfd8e701d18b"
+  },
+  "model": "1eb0bfff61a143d9f97254ec0fedd2879c330dca150ef561dc1d6f2d42bbb317",
+  "recipes": {
+    "catalogue": "probe commercial optical",
+    "compensate": "probe paired optical motion",
+    "dual": "hinge press side mixed fast",
+    "fast": "hinge press fast",
+    "field": "probe paired magnetic",
+    "lift": "hinge press side mixed",
+    "normal": "hinge press",
+    "precision": "hinge press side six",
+    "probe": "probe paired optical",
+    "reflect": "probe paired fine",
+    "small": "probe single optical",
+    "spread": "probe paired strip"
+  }
+}

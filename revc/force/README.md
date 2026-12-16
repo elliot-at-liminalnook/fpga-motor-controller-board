@@ -763,3 +763,20 @@ python3 -B -m unittest revc.force.tests.test_gel revc.force.tests.test_adhesion
 ```
 
 In `gel.csv`, `reference_full` is the complete direct-impact case on the same device. `ready` adds geometry to the strict hold. In `span.csv`, `accepted` also excludes either optical reading above its upper calibration limit. `ratio` is the nominal increase in motion per unit load. `facearea.csv` separates the wave estimate from integrated force. In `tack.csv`, use `limited` for the strictest compression and release screen and `net` for signed load. `tack_static.csv` includes intentionally mixed meshes. Use `tack_mesh.csv` for consistent equilibria.
+
+## Compare travel scales, mounting and installed cost
+
+Repeat the [travel readout](../../docs/rev-c/force/RULER.md) and [arm motion](../../docs/rev-c/force/QUIET.md) experiments in order. The two arm jobs run both joint current programs in emulation. Use the existing Arm environment. The fixed stand runs only host code. Inputs and raw output digests accompany each CSV.
+
+```sh
+python3 -B -m revc.force.ruler
+python3 -B -m revc.force.cross_trials
+python3 -B -m revc.force.probe_arm
+python3 -B -m revc.force.quieten
+python3 -B -m revc.force.shop
+python3 -B -m unittest revc.force.tests.test_ruler revc.force.tests.test_shop
+```
+
+Read `accepted` for the complete visit. The narrower score `strict_hold` omits arrival, peak and release. In `crossover.csv` a positive shift increases reported position. Motion check bit 262144 (decimal) vetoes a large change. `quieten.csv` varies transmission damping, scale spacing and acceleration correction. Each coupled visit stores one raw archive under `revc/out/force/<experiment>/<case>.npz`.
+
+The [cost study](../../docs/rev-c/force/COST.md) prices the rows in [shop.csv](shop.csv). [shop_tasks.csv](evidence/shop_tasks.csv) associates equipment allowances with the simulated tasks. Compare rows within one question. The [robot view](evidence/shop_whole.csv) adds only the change to the inherited installation. Fixture prices remain separate.

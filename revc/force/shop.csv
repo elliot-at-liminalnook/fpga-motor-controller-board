@@ -1,0 +1,67 @@
+kit,code,pack_amount,lot,use,grams,minutes,source,scope
+hinge,GL30,50.99,1,1,41,4,listed,GL30 KV290 at the palm. Constant and operating point disputed
+hinge,capstan,22,1,1,16,10,budget,Small drum and driven sector. Machine both and check runout
+hinge,bearings,3.50,1,2,2.72155,4,listed,Two AndyMark MR126ZZ at output joint. No efficiency credit
+hinge,drive,7,1,1,4,15,budget,Short antagonistic cable or strap plus anchor and tension setting
+hinge,frame,21,1,1,29,10,budget,Finger link plus housing plus fasteners
+hinge,guide,19,1,1,8,16,budget,Compliant fingertip cover and backing. Optional rollers excluded
+hinge,drive_sense,12,1,1,2,4,budget,Small current range and calibration path beyond common drive
+hinge,local_cable,9,1,1,6,10,budget,Extra conductors from moving sensors to local conversion
+hinge,angle_map,0,1,1,0,12,work,Index and characterize each angle map apart from drive installation
+press,normal,25,1,1,9,10,budget,Custom 1.5 kg range bridge and mounts. Retail 500 g TAL221 cannot substitute
+press,normal_adc,15.78,1,1,0.3,0,listed,ADS1235IRHBT readout for separate normal bridge
+press,temperature,5.56,1,1,0.1,0,listed,TMP117AIDRVR near force bridge
+press,package,17,1,1,7,12,budget,Excitation and filter plus interconnect and electronics assembly
+press,motion,4.86,1,1,0.1,0,listed,ICM-42688-P for motion sensing. Availability open
+press,check,12,1,1,4,8,budget,Separate overload and monitor interface beyond common hardware
+press,exercise,0,1,1,0,16,work,Calibration of zero span reversals and temperature checks
+side,frame_side,35,1,1,5,12,budget,Branched flexure plus travel stops and mount
+side,grid,7498,10,8,0.4,48,yen,KFGS nominal size. ¥7498 per ten. Leads trimmed. Weigh actual leads
+side,bond,12,1,1,1.5,24,budget,Adhesive plus wire bond and protection
+side,reference,19,1,1,6,15,budget,Low drift references and extra filtering plus local conversion assembly
+side,weights,0,1,1,0,40,work,Multiaxis loading and checking. No reference fixture included
+mixed,m06,9.56,1,1,0.3,0,listed,ADS131M06 six secondary readings
+mixed,midpoints,15.78,1,1,0.3,0,listed,ADS1235IRHBT precise midpoint comparison
+six,precise,15.78,1,6,1.8,0,listed,Six precision ADCs on secondary junctions
+six,parallel,16,1,1,3,10,budget,Additional power references routing and timing
+fast,W1,27.30,1,1,70,6,listed,Tang Band W1-2025SA. Use gross shipping mass as a proxy
+fast,linear,3.331,1,1,0.3,0,listed,ALM2402FQPWPRQ1 for helper only
+fast,DAC,3,1,1,0.2,0,listed,DAC60501MDGSR
+fast,leverage,25,1,1,12,22,budget,Two push rods plus lever pivots and alignment
+fast,drive_aux,21,1,1,10,12,budget,Power cooling fault disconnect interconnect and readback
+fast,learn,0,1,1,0,12,work,Match position and force factor and measure response
+probe,small,6.03,80,1,0.06,11,listed,Trinity 630112-2 assumed 80 sets per sheet before rejects
+probe,disk,14.88,100,1,0.04,8,listed,Trinity AL625-5 assumed 100 sets per sheet
+probe,carriage,26,1,1,12,18,budget,Machine carriage plus flexure guides. Match guide loads
+probe,return,16,1,1,6,12,budget,Preload damping and backing stops
+probe,shadows,1.25,1,2,0.5,8,listed,TCUT1350X01 dual light gates opposite each other
+probe,interrupt,1.13,1,1,0.3,4,listed,TCPT1350X01 independent travel check
+probe,flags,15,1,1,1,16,budget,Two matched shades plus independent veto flag and alignment
+probe,voltages,20,1,1,3,12,budget,Four matched optical readouts references and conversion
+probe,secondary,15.5,1,1,9,9,proxy,TAL221 500 g scale for rough reaction check. Cannot put entire cell on the face
+probe,bridge,15.78,1,1,0.3,0,listed,ADS1235IRHBT for coarse gauge
+probe,drive_probe,31,1,1,10,14,budget,Bipolar 5 V 0.82 A stage plus conversion and current readback
+probe,guard,27,1,1,6,14,budget,Separate switch cutoff current comparator terminal measurement and latches
+probe,logic,11.34,1,1,0.5,0,reference,STM32G474VET6 local servo processor allowance
+probe,witness,2.22,1,1,0.2,0,reference,MSPM0G3507SPTR separate monitor allowance
+probe,harness,23,1,1,13,16,budget,Support electronics wiring interface and vibration mount
+probe,verify,0,1,1,0,30,work,Instrument alignment nine loads travel characterization and fault checks
+paired,D63,1.27,1,2,5.1,7,listed,Two D63-N52 magnets with opposite orientation
+paired,dual_wire,12.83,185.928,10.3581841,3.15874509,25,proxy,AWG32 heavy build 610 ft reel. Length in metres
+paired,retainer,12,1,1,4,10,budget,Former insulation and opposed magnet restraint
+single,D66,2.27,1,1,5.09,4,listed,One D66-N52
+single,long_wire,12.83,185.928,15.4672761,4.71677102,24,proxy,AWG32 heavy build 610 ft reel. Length in metres
+single,former,9,1,1,3,8,budget,Former insulation and fastening
+commercial,LVCM,413.99,1,1,22.8,5,listed,LVCM-013-025-03M. Bare moving coil and body
+optical,EM2,45.25,1,1,3,8,listed,EM2-0-2000-N. Mass allowance
+optical,short_strip,31.24,1,1,0.1,8,listed,LIN-2000-1-N. No index
+optical,home,7,1,1,2,5,budget,Independent origin and count continuity checks
+strip,EM2_shared,45.25,1,1,3,8,listed,EM2-0-2000-N
+strip,long_strip,39.43,8,1,0.1,12,proxy,LIN-2000-10-N cut into eight lengths with waste
+strip,index,7,1,1,2,5,budget,Independent origin and count continuity checks
+fine,AEDR,41.26,1,1,0.5,9,listed,AEDR-9930EL-102. Verify order code and supply
+fine,pitch,26,1,1,2,14,budget,Custom 64 micrometre strip plus alignment and homing
+magnetic,AS5311,13.56,1,1,0.5,8,listed,AS5311-ATST. Lifecycle risk
+magnetic,poles,16,1,1,5,15,budget,Magnetic strip plus calibration and period count
+motion,acceleration,4.86,1,1,0.3,8,listed,ICM-42688-P. Availability open
+motion,interface,7,1,1,2,6,budget,Orientation calibration time alignment and interface
