@@ -687,3 +687,27 @@ python3 -B -m unittest revc.force.tests.test_listen
 ```
 
 Use `--only listen_fault` or `--only listen_press` on the first command to limit its scope. The output column `lifted` means the entire pressing task passed. Compare `reason` with `tail_V` and `after_final_A` to distinguish detection from continued drive. Positive `raise_frame` marks the first adjustment. Negative means the timing check never allowed it.
+
+## Compare a home-wound actuator and a commercial reference
+
+[Coil geometry, field checks and live pressure trials](../../docs/rev-c/force/WINDING.md) share a [heating and magnetic interference analysis](../../docs/rev-c/force/STRAY.md).
+
+```sh
+python3 -B -m revc.force.winding_scan
+python3 -B -m revc.force.winding_check
+python3 -B -m revc.force.wind_drive
+python3 -B -m unittest revc.force.tests.test_ironless
+```
+
+The search writes the full grid to `revc/out/force/winding_catalog.csv` and checks its digest. `windings.csv` retains the best variants per clearance and wire size. The drive trials use `winding_selected.csv` geometries derived from those rows. The `-map` controller only receives a nominal table. The `-mass` comparison keeps the earlier moving mass. Each successful guide calibration includes an unchanged command, two increases and two decreases. Review rejected calibrations in `wind_drive.json`.
+
+## Approach a fraction of a gram-force from a gap
+
+[Absolute touch and changing pose](../../docs/rev-c/force/FEATHER.md) retain the dry fixture and the original commercial winding model.
+
+```sh
+python3 -B -m revc.force.feather_study
+python3 -B -m unittest revc.force.tests.test_feather
+```
+
+Select `--only feather_touch` or `--only feather_pose` for a partial replay. `strict_hold` uses every substep of the last 80 ms. `strict` also requires an acceptable approach, declaration and release. The new law uses force during the entire advance. The old controller remains available with zero response. Setting the law to zero and omitting the magnetic map must preserve the original mobile-pad traces.
