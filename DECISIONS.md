@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F37 · engineering experiment, December 16 UTC.** Use the [earlier travel check](docs/rev-c/force/EXTENSION.md) for the dry probe comparison. It caught ten pre-existing half-scale defects without exceeding the proposed peak limit. It also rejected six previous 0.05 gf successes on replay, missed four smaller errors and missed five simultaneous errors in travel and force. Keep separate evidence of motion and hold quality.
+
 **D-F36 · engineering experiment, December 16 UTC.** Budget [time for the last fraction of a millimetre](docs/rev-c/force/TIMING_HOLD.md). Removing 60 ms from the 306 ms probe request cut the score from 16/16 to 2/16. None of 32 attempts to overlap the motions made contact. Keep the existing stop checks. Test a measured starting gap before trying to shorten the motion.
 
 **D-F35 · engineering experiment, December 16 UTC.** Use [lateral travel](docs/rev-c/force/ALIGNMENT.md) to separate object drift from tilt. Presenting the object again after this measurement improved the guided 4.5 N grip from 1/24 to 10/24. A two-count bias passed only one case despite accurate average pressure across all 24. Preserve measurement faults and compare rotation in air before relying on this fixture.
