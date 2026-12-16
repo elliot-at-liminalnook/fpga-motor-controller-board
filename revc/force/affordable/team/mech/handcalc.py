@@ -185,6 +185,18 @@ def cross_pivot(t, w=6e-3, L=10e-3, E=200e9, lever=0.035):
                 buckle_per_strip_N=4 * np.pi ** 2 * EI / L ** 2)
 
 
+# ------------------------------------- J. dither ripple reaching the hinge
+# A sinusoidal motor force of amplitude Fd at frequency f, far above the
+# motor-on-spring resonance, moves the motor x = Fd / (m w^2) and so
+# modulates the spring (hence the finger-link) force by k x. Hinge Coulomb
+# friction larger than this blocks the ripple from reaching the contact.
+
+
+def dither_ripple(Fd, m, k, hz):
+    w = 2 * np.pi * hz
+    return k * Fd / (m * w * w - k)
+
+
 def report():
     r = {}
     # A
@@ -246,9 +258,16 @@ def report():
     r["hinge_friction_N_at_pad"] = dict(radial_N=radial,
         plain_bushing_mu0p25_pin1p5mm=hinge_friction(0.25, radial, 1.5e-3),
         plain_bushing_mu0p25_at_1N_unloaded_cable=hinge_friction(0.25, 1.0, 1.5e-3),
-        ball_bearing_mu0p004_pin3mm=hinge_friction(0.004, radial, 3e-3))
+        ball_bearing_mu0p004_pin3mm=hinge_friction(0.004, radial, 3e-3),
+        # Published: deep groove ball bearing friction coefficient 0.0010-0.0015
+        # (Koyo bearing knowledge 8-4000), M = mu P d / 2, d = bore. MR126 bore
+        # 6 mm taken from the size code (not datasheet-checked). Seal/grease drag excluded.
+        koyo_mu0p001_bore6=hinge_friction(0.001, radial, 3e-3),
+        koyo_mu0p0015_bore6=hinge_friction(0.0015, radial, 3e-3))
     # I
     r["cross_pivot"] = [cross_pivot(t * 25.4e-6) for t in (2, 4, 6)]
+    # J: gm28 cheap: 0.112 A x 11.316 N/A, law mass 0.2178 kg, tangent k ~2600 N/m at 4.5 N
+    r["dither_ripple_N"] = dither_ripple(0.112 * 11.316, 0.2178, 2600., 239.)
     # G (ASSUMED mu and modulus; see MECH.md)
     r["capstan"] = dict(T0_mu0p1_3wraps_N=capstan_min_pretension(4.5 * 35 / 8., 0.1, 3),
                         T0_mu0p1_1wrap_N=capstan_min_pretension(4.5 * 35 / 8., 0.1, 1),

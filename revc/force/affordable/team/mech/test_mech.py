@@ -139,3 +139,48 @@ class OutputFriction(unittest.TestCase):
         high = sum(result(c.cheap(cs).modify(world=dict(output_dry=0.15)), 10)["success"] for cs in cases)
         self.assertGreaterEqual(low, 3)
         self.assertLessEqual(high, 1)
+
+
+class ReferenceHinge(unittest.TestCase):
+    def test_one_gram_dead_band(self):
+        # Hand: output-hinge friction F_out is a force dead band of width
+        # 2 F_out that every One-gram change must cross; failures start when
+        # 2 F_out ~ 0.25 gf, i.e. F_out ~ 1.2 mN. Tolerance factor 2: at
+        # 0.6 mN keep >= 3/4 of reference successes, at 5 mN keep <= 1/2.
+        from ...approach import result
+        cases = c.devices("development", 8)
+        base = [result(c.reference(cs), 3)["success"] for cs in cases]
+        idx = [i for i, s in enumerate(base) if s]
+        def kept(f):
+            return sum(result(c.reference(cases[i]).modify(world=dict(output_dry=f)), 3)["success"] for i in idx)
+        self.assertGreaterEqual(kept(0.0006), 0.75 * len(idx))
+        self.assertLessEqual(kept(0.005), 0.5 * len(idx))
+
+
+class BacklashSteadyPush(unittest.TestCase):
+    def test_backlash_invisible_while_force_keeps_its_sign(self):
+        # Hand: free play only matters when the transmitted force crosses
+        # zero. In a steady 1 N hold the drive stays on one flank, so the
+        # hold error with 1.2 mm of play must equal that with 8 um within
+        # 2 mN (noise), while Touch (force starts at zero) may differ.
+        from ...approach import result
+        for cs in c.devices("development", 2):
+            a = result(c.cheap(cs).modify(world=dict(gap=8e-6), law=dict(takeup=8e-6)), 4)
+            b = result(c.cheap(cs).modify(world=dict(gap=1.2e-3), law=dict(takeup=1.2e-3)), 4)
+            self.assertAlmostEqual(a["hold_mean_N"], b["hold_mean_N"], delta=0.002)
+
+
+class DitherHinge(unittest.TestCase):
+    def test_hinge_friction_above_ripple_blocks_dither(self):
+        # Hand (handcalc J): dither ripple at the finger link ~6.7 mN. Hinge
+        # friction well above it (20 mN, 3x) should restore >= 85% of the
+        # reference One-gram successes; zero friction should keep <= 60%.
+        # Tolerance: the factor 3 margin on each side of the threshold.
+        from ...approach import result
+        self.assertAlmostEqual(h.dither_ripple(0.112 * 11.316, 0.2178, 2600., 239.), 0.0067, delta=0.0007)
+        cases = c.devices("development", 16)
+        ok = [cs for cs in cases if result(c.reference(cs), 3)["success"]]
+        def kept(f):
+            return sum(result(c.cheap(cs, dither=True).modify(world=dict(output_dry=f)), 3)["success"] for cs in ok)
+        self.assertGreaterEqual(kept(0.02), 0.85 * len(ok))
+        self.assertLessEqual(kept(0.0), 0.6 * len(ok))

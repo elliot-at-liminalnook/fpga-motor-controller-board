@@ -12,6 +12,7 @@
 // describe adaptive pulse-width control for stiction; this is a variant.
 double imp_got=0.,imp_wlast=0.,imp_f=0.,imp_entry=0.,imp_still=0.,imp_last=0.,imp_before=0.,imp_req=0.;
 double imp_amp[2]={0.,0.},imp_w[2]={0.,0.};
+double imp_slope=0.,imp_idle_t=0.,imp_idle_f=0.,imp_since=0.;
 int imp_state=0,imp_count=0,imp_dir=0,imp_pulses=0;
 bool imp_on=false,imp_init=false;
 
@@ -36,6 +37,13 @@ void impulse(const Intent& u,double elapsed) {
     const double hold=c.imp_hold*set/c.newton_A;
     const double err=set-imp_f;
     double cur=hold;
+    imp_since+=elapsed;
+    // Drift (relaxation) estimate from idle intervals, when the gear is still.
+    const double pred=err-(c.imp_drift ? imp_slope*(c.imp_settle+imp_w[err>0]) : 0.);
+    if(c.imp_big>0. && imp_state==0 && abs(err)>c.imp_big) {
+        imp_idle_t=0.;imp_idle_f=imp_f;
+        return;                       // large error: leave the mode 4 demand in charge
+    }
     if(imp_state==1 || imp_state==4) { // firing (4 = second half of a split pulse)
         cur=hold+imp_dir*imp_amp[imp_dir>0];
         if(--imp_count<=0) {
@@ -50,9 +58,9 @@ void impulse(const Intent& u,double elapsed) {
         }
     } else if(imp_state==2) {          // settling, then learn
         if(--imp_count<=0) {
-            imp_state=0;
+            imp_state=0;imp_idle_t=0.;imp_idle_f=imp_f;
             const int k=imp_dir>0;
-            double got=(imp_f-imp_before)*imp_dir;   // signed toward request
+            double got=(imp_f-imp_before-(c.imp_drift ? imp_slope*imp_since : 0.))*imp_dir;
             imp_got=got;imp_wlast=imp_w[k];
             // Desired change of one pulse: a fraction of the error, capped so a
             // single correction cannot exceed imp_step (ripple budget).
@@ -68,9 +76,11 @@ void impulse(const Intent& u,double elapsed) {
                 imp_amp[k]=clamp(imp_amp[k],0.,c.max_I-abs(hold));
             }
         }
-    } else if(abs(err)>c.imp_band) {   // idle: fire on error
-        imp_dir=err>0?1:-1;
-        imp_before=imp_f;imp_req=err;
+    } else if(imp_idle_t+=elapsed, abs(pred)>c.imp_band) {  // idle: fire on (predicted) error
+        if(c.imp_drift && imp_idle_t>.004)
+            imp_slope+=c.imp_slope_gain*((imp_f-imp_idle_f)/imp_idle_t-imp_slope);
+        imp_dir=pred>0?1:-1;
+        imp_before=imp_f;imp_req=pred;imp_since=0.;
         imp_state=1;++imp_pulses;
         imp_count=max(1,int(std::lround(imp_w[imp_dir>0]/(c.imp_split?std::sqrt(2.):1.)/elapsed)));
         cur=hold+imp_dir*imp_amp[imp_dir>0];

@@ -1,24 +1,25 @@
-"""Diagnose the physics baseline: decompose motor force at standstill (truth signals)."""
+"""Diagnostics for the hand calculations (stiction+cogging band; cheap sensor at hold)."""
 import numpy as np
 from .. import common as c
 from ... import lab
 from . import gen
-case = c.devices("development", 1)[0]
-q = gen.profile(case)
-k = q.law["newton_A"]
-for job in (4, 5):
-    y = lab.engine(q, job)
-    n = len(y)
-    sl = slice(n - 8000, n - 400) if job == 4 else slice(0, n)
-    Fm = k * np.asarray(y.q)          # plant q-axis current (true mean)
-    print("job", job, "w", {kk: round(q.world[kk], 4) for kk in ("dry", "per_load", "viscous", "kt")})
-    for f in ("actual", "joint", "resistance", "x", "carrier", "finger", "v"):
-        a = np.asarray(getattr(y, f))[sl]
-        print(f"  {f:10s} mean {a.mean():.5f} std {a.std():.5f}")
-    print("  NA*q mean", Fm[sl].mean(), "NA*q_adc", (k*np.asarray(y.q_adc))[sl].mean(),
-          " torque/radius?", (np.asarray(y.torque)[sl]/q.world['radius']).mean())
-    a = np.asarray(y.actual); j = np.asarray(y.joint); r = np.asarray(y.resistance)
-    X = np.column_stack((Fm, np.asarray(y.x), np.ones(n)))
-    w, *_ = np.linalg.lstsq(X[sl], a[sl], rcond=None)
-    print("  fit actual~NA*q,x,1:", w, "rms", np.sqrt(np.mean((X[sl] @ w - a[sl])**2)))
-    print("  joint-actual mean", (j - a)[sl].mean(), " NA*q - joint mean", (Fm - j)[sl].mean())
+for case in c.devices("development", 6):
+    q = gen.profile(case)
+    y = lab.engine(q, 4)
+    sl = slice(len(y) - 8000, len(y))
+    w = q.world
+    ratio = w["ratio"] / w["radius"]
+    ang = w["theta"] if "theta" in w else case.world["theta"]
+    pole = ang + ratio * np.asarray(y.x)[sl]
+    cog = q.rig["harmonic"] * np.sin(q.rig["detent"] * pole + q.rig["cog_phase"])
+    fm = q.law["newton_A"] * np.asarray(y.q)[sl]
+    j = np.asarray(y.joint)[sl]
+    band = w["dry"] + w["per_load"] * j.mean()
+    print(case.index, "fm-j %.4f" % (fm - j).mean(), "fm+cog-j %.4f" % (fm + cog - j).mean(), "band %.4f" % band, "harm %.3f" % q.rig["harmonic"])
+    qs = gen.profile(case, "gm28s"); r = gen.sensor(case)
+    y = lab.engine(qs, 4)
+    f = np.asarray(y.bridge); s = np.asarray(y.sensed)
+    sl = slice(len(y) - 1000, len(y))
+    print("   sensed %.4f bridge %.4f  hand(+mem) %.4f hand(-mem) %.4f  min f last 0.8s %.4f max %.4f" % (
+        s[sl].mean(), f[sl].mean(), r["beta"]*f[sl].mean()+r["bias"]+r["nonlin"]*(f[sl].mean()/7.649)**2+r["memory"],
+        r["beta"]*f[sl].mean()+r["bias"]+r["nonlin"]*(f[sl].mean()/7.649)**2-r["memory"], f[-16000:].min(), f[-16000:].max()), r)

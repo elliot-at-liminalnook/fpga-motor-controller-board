@@ -79,6 +79,44 @@ def variants(q, name):
         for kg in (50., 200., 500., 1500.):
             yield f"guide{kg:g}_cal", q.modify(world=dict(guide_k=kg, output_dry=0.), law=dict(guide=kg))
             yield f"guide{kg:g}_nom", q.modify(world=dict(guide_k=kg, output_dry=0.))
+    elif name in ("mc", "mcwide"):
+        # Manufacturing-tolerance Monte Carlo of a cheap printed mechanism
+        # (ASSUMED ranges). One draw per device, seeded by device index,
+        # so cal and nom see the same physical part. mcwide doubles ranges.
+        wide = 2. if name == "mcwide" else 1.
+        rng = np.random.default_rng(1000 + q.device.index)
+        ks = rng.uniform(1 - 0.2 * wide, 1 + 0.25 * wide)          # catalogue/printed spring
+        dry = w["dry"] * rng.uniform(0.5, 1 + 2 * wide)             # drive Coulomb friction
+        eta = rng.uniform(0.9 - 0.05 * wide, 0.95)                  # cable/capstan or 1-stage gear
+        gap = rng.uniform(0., 2e-4 * wide)                          # free play at pad
+        out = rng.uniform(0.003, 0.01 * wide)                       # bearing hinge friction
+        pl = 1. / eta - 1.
+        world = dict(series=w["series"] * ks, curve=w["curve"] * ks, dry=dry, per_load=pl,
+                     gap=gap, output_dry=out)
+        yield "nom", q.modify(world=world)
+        cal = dict(spring=law["spring"] * ks, spring_curve=law["spring_curve"] * ks,
+                   coulomb=dry, traction=pl, takeup=gap)
+        yield "cal", q.modify(world=world, law=cal)
+        # Attribution: remove one imperfection at a time from the cal case.
+        yield "cal_out0", q.modify(world=world | dict(output_dry=0.), law=cal)
+        yield "cal_eta96", q.modify(world=world | dict(per_load=1 / .96 - 1), law=cal | dict(traction=1 / .96 - 1))
+        yield "cal_gap0", q.modify(world=world | dict(gap=8e-6), law=cal | dict(takeup=8e-6))
+        yield "cal_dry1x", q.modify(world=world | dict(dry=w["dry"]), law=cal | dict(coulomb=w["dry"]))
+    elif name == "outdither":
+        # Does motor dither (prototype.respond oscillate=True, 112 mA 239 Hz)
+        # dissolve the contact-side friction dead band?
+        dq = c.cheap(q.device, "gm28" if not law.get("dc") else "micro", dither=True)
+        for f in (0.0, 0.002, 0.005, 0.02, 0.1):
+            yield f"out{f:g}_dither", dq.modify(world=dict(output_dry=f))
+    elif name == "confirm":
+        # Key findings re-tested on another population (tune).
+        yield "base", q
+        yield "out0.002", q.modify(world=dict(output_dry=0.002))
+        yield "out0.02", q.modify(world=dict(output_dry=0.02))
+        yield "eta0.5_cal", q.modify(world=dict(per_load=1.), law=dict(traction=1.))
+        yield "gap600um", q.modify(world=dict(gap=6e-4), law=dict(takeup=6e-4))
+        yield "lin3000", cable(q, 3000., 0.)
+        yield "guide100", q.modify(world=dict(guide_k=100.), law=dict(guide=100.))
     elif name == "gain":
         # Force read from a spring deflection with an uncalibrated spring
         # rate: reading = (k_assumed / k_true)... modelled as sensor gain
@@ -117,19 +155,21 @@ def evaluate(make, cases):
     return out, rows
 
 
-def reference_card(n):
-    path = OUT / f"reference_dev{n}.json"
+def reference_card(n, pop="development"):
+    tag = "dev" if pop == "development" else pop
+    path = OUT / f"reference_{tag}{n}.json"
     if path.is_file():
         return {int(k): v for k, v in json.loads(path.read_text()).items()}
-    ref, _ = evaluate(c.reference, c.devices("development", n))
+    ref, _ = evaluate(c.reference, c.devices(pop, n))
     OUT.mkdir(parents=True, exist_ok=True)
     path.write_text(json.dumps(ref))
     return ref
 
 
-def run(name, motor, n):
-    cases = c.devices("development", n)
-    ref = reference_card(n)
+def run(name, motor, n, pop="development"):
+    assert pop in c.OPTIMIZER_POPS, "mech uses only train/tune/development"
+    cases = c.devices(pop, n)
+    ref = reference_card(n, pop)
     labels = [lab for lab, _ in variants(base(cases[0], motor), name)]
     summary, rows = [], []
     for lab in labels:
@@ -138,14 +178,17 @@ def run(name, motor, n):
             return dict(variants(base(cs, motor), name))[lab]
         alt, r = evaluate(make, cases)
         fam, mean = c.retention(ref, alt)
-        s = dict(set=name, motor=motor, variant=lab, n=n, retention=round(mean, 4),
+        lo, hi = c.bootstrap(ref, alt)
+        s = dict(set=name, motor=motor, pop=pop, variant=lab, n=n, retention=round(mean, 4),
+                 lo=round(float(lo), 3), hi=round(float(hi), 3),
                  **{f"f{k}": f"{v['alt_successes']}/{v['ref_successes']}r{v['retained']:.2f}"
                     for k, v in fam.items()}, seconds=round(time.time() - t, 1))
         summary.append(s)
         rows += [dict(variant=lab, motor=motor) | x for x in r]
         print(s, flush=True)
-    c.save_csv(OUT / f"{name}_{motor}_n{n}.csv", summary)
-    c.save_csv(OUT / f"{name}_{motor}_n{n}_rows.csv", rows)
+    tag = "" if pop == "development" else "_" + pop
+    c.save_csv(OUT / f"{name}_{motor}_n{n}{tag}.csv", summary)
+    c.save_csv(OUT / f"{name}_{motor}_n{n}{tag}_rows.csv", rows)
 
 
 if __name__ == "__main__":
@@ -153,5 +196,6 @@ if __name__ == "__main__":
     a.add_argument("set")
     a.add_argument("motor", default="gm28")
     a.add_argument("n", type=int, default=16)
+    a.add_argument("pop", nargs="?", default="development")
     x = a.parse_args()
-    run(x.set, x.motor, x.n)
+    run(x.set, x.motor, x.n, x.pop)

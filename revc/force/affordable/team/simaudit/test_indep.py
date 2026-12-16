@@ -93,6 +93,32 @@ class HandCalc(unittest.TestCase):
         b = I.evaluate(pl, families=("touch",), dt=12.5e-6)["touch"]["tail_gf"]
         self.assertLess(float(np.max(np.abs(a - b))), 0.05)
 
+    def test_stuck_output_reads_zero(self):
+        """Regression for a bug found 17:05: with the finger carrier held by 0.1 N output friction and
+        no contact, the force sensor must read zero (hand: no contact force, no acceleration), not the
+        cable tension scaled by the sensing-mass ratio. Tolerance 4 sigma of sensor noise."""
+        p = replace(I.Plant(), wall=1.0, out_dry=0.1)
+        b, F, rec = one(p, dict(fixed_I=0.0005), 0.2)   # cable pull < 0.1 N
+        self.assertLess(abs(float(np.mean(rec['Fs'][-2000:, 0]))), 4 * p.noise)
+        self.assertLess(abs(b.state['y'][0]), p.out_pre * 1.5)
+
+    def test_sensor_rate_tracking_delay_bound(self):
+        """Hand: tracking 0.1 N at 5 Hz with a pure delay tau gives RMS error 0.2*sin(pi*5*tau)/sqrt(2);
+        RMS <= 0.025 N needs tau <= 11.3 ms. Sample-and-hold (0.5/fs) plus an anti-alias pole at fs/4
+        (2/(pi*fs)) is about 1.14/fs: 14.2 ms at 80 SPS (must fail), 7.1 ms at 160 SPS (may pass).
+        The closed loop adds lag, so only the two ends are asserted on the gimbal motor."""
+        tau = lambda fs: 0.5 / fs + 2 / (np.pi * fs)
+        self.assertGreater(tau(80.), 0.0113)
+        self.assertLess(tau(160.), 0.0113)
+        pl, lw = [], []
+        for fs in (80., 160.):
+            for o in I.OBJECTS[3:7]:
+                pl.append(replace(I.Plant(**I.GM28), **o, fs_force=fs, f_aa=fs / 4))
+                lw.append(I.nominal_law(replace(I.Plant(**I.GM28), **o), **I.GM28_LAW))
+        ok = I.evaluate(pl, lw, families=("track",))["track"]["ok"]
+        self.assertEqual(int(ok[:4].sum()), 0)
+        self.assertEqual(int(ok[4:].sum()), 4)
+
 
 if __name__ == "__main__":
     unittest.main()

@@ -21,7 +21,7 @@ IDX = (2, 4, 5, 7, 11, 12)
 POINTS = {
     # Scale both friction terms together. scale 1 = GM2804 (0.267 N at 4.5 N).
     "fric": [(v, dict(dry=.0792 * v, per_load=.0417 * v), {}) for v in
-             (.001, .25, .5, 1., 2., 4., 8., 16., 32.)],
+             (.001, .25, 1., 4., 16., 32.)],
     "dry": [(v, dict(dry=v), {}) for v in (1e-4, .02, .08, .2, .5, 1., 2., 4.)],
     "per_load": [(v, dict(per_load=v), {}) for v in (0., .04, .1, .25, .5, .6, .75, .9, 1.)],
     "sliding": [(v, dict(dry=.3, sliding=v), {}) for v in (1., .95, .9, .79, .6, .4)],

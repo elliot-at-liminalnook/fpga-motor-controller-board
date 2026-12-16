@@ -53,6 +53,8 @@ class Plant:
     kinetic: float = 0.79     # kinetic/static
     vs: float = 0.001         # m/s Stribeck speed
     x_pre: float = 2e-6       # m presliding displacement at the static limit (LuGre sigma0)
+    out_dry: float = 0.0      # N static friction on the finger carrier (output side of the cable)
+    out_pre: float = 2e-6     # m presliding of the output friction
     zeta_b: float = 0.3       # bristle damping ratio
     viscous: float = 54.7     # N s/m
     # Cable
@@ -221,7 +223,11 @@ class Batch:
         tgt = np.broadcast_to(target.reshape(T, -1), (T, N))
         opening = np.zeros(T, bool) if opening is None else opening
         # plant state
-        xm = np.zeros(N); vm = np.zeros(N); z = np.zeros(N); i = np.zeros(N)
+        xm = np.zeros(N); vm = np.zeros(N); z = np.zeros(N); i = np.zeros(N); zo = np.zeros(N)
+        has_out = bool((p['out_dry'] > 0).any())
+        ay_prev = np.zeros(N)
+        so = np.maximum(p['out_dry'], 1e-9) / p['out_pre']
+        s1o = 2 * 0.3 * np.sqrt(so * p['m'])
         y = np.zeros(N); vy = np.zeros(N); q = np.zeros(N)
         dobj = np.zeros(N)
         sigma0 = (p['dry']) / p['x_pre']
@@ -267,8 +273,9 @@ class Batch:
             off = xm - y
             Fcab = cable(off, pn) + np.where(np.abs(off) > p['gap'] / 2, p['c_s'] * (vm - vy), 0.)
             # ---------------- sensor -------------------------------------------------------
-            ay_est = (Fcab - Fcontact - p['guide_k'] * y - p['guide_b'] * vy) / p['m']
-            sensed = Fcontact + p['m_s'] * ay_est + p['bias']
+            # inertial pickup uses the carrier's actual acceleration over the last step
+            # (bug fixed 17:05: an earlier version omitted output-side friction here)
+            sensed = Fcontact + p['m_s'] * ay_prev + p['bias']
             aa += a_aa * (sensed - aa)
             tick = (n % k_sens) == 0
             if tick.any():
@@ -341,7 +348,18 @@ class Batch:
             Ff = s0 * z + sigma1 * zdot + p['viscous'] * vm
             # ---------------- mechanics: semi-implicit Euler --------------------------------
             vm = vm + dt * (Fm - Ff - Fcab) / p['M']
-            vy = vy + dt * (Fcab - Fcontact - p['guide_k'] * y - p['guide_b'] * vy) / p['m']
+            Fo = 0.
+            if has_out:
+                go = np.maximum(p['out_dry'], 1e-9) * (p['kinetic'] + (1 - p['kinetic']) * np.exp(-(vy / p['vs']) ** 2))
+                zod = vy - so * np.abs(vy) * zo / go
+                Fo = np.where(p['out_dry'] > 0, so * zo + s1o * zod, 0.)
+            vy_old = vy
+            vy = vy + dt * (Fcab - Fcontact - p['guide_k'] * y - p['guide_b'] * vy - Fo) / p['m']
+            ay_prev = (vy - vy_old) / dt
+            if has_out:
+                zs = go * np.sign(vy) / so
+                ko = so * np.abs(vy) / go
+                zo = np.where(ko * dt > 1e-12, zs + (zo - zs) * np.exp(-ko * dt), zo + vy * dt)
             # exact bristle update for the new speed
             zss = gv * np.sign(vm) / s0
             kz = s0 * np.abs(vm) / gv
@@ -394,6 +412,20 @@ def score_track(F, target, dt):
     e = F[-k:] - target[-k:, None]
     r = np.sqrt(np.mean(e * e, axis=0)); w = np.max(np.abs(e), axis=0)
     return dict(ok=(r <= .025) & (w <= .075), rms_N=r, peak_N=w)
+
+
+def fragile_schedule(dt):
+    r = np.full(steps(.9, dt), .10)
+    r[steps(.5, dt):] = 0.
+    return r, r == 0.
+
+
+def score_fragile(F, peak, y_end, wall, dt):
+    end = steps(.5, dt); W = steps(.045, dt)
+    final = np.max(np.abs(F[end - W:end] - .10), axis=0)
+    clear = np.max(F[-steps(.05, dt):], axis=0)
+    ok = (final <= .01) & (peak < .15) & (clear == 0.) & (y_end < wall)
+    return dict(ok=ok, final_N=final, peak_N=peak, clear_N=clear)
 
 
 def score_hold(F, dt):
@@ -463,6 +495,11 @@ def evaluate(plants, laws=None, dt=25e-6, families=("touch", "hold", "gram"), cr
         b = Batch(plants, laws, dt)
         F, peak, _ = b.run(ramp_schedule(1.0, 1.0, dt))
         out["hold"] = score_hold(F, dt)
+    if "fragile" in families:
+        b = Batch(plants, laws, dt)
+        sch, op = fragile_schedule(dt)
+        F, peak, _ = b.run(sch, opening=op)
+        out["fragile"] = score_fragile(F, peak, b.state["y"], b.p["wall"], dt)
     if "track" in families:
         b = Batch(plants, laws, dt)
         sch = track_schedule(dt)

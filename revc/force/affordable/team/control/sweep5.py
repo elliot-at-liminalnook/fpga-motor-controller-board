@@ -8,10 +8,14 @@ n = int(sys.argv[1]); fams = tuple(int(x) for x in sys.argv[2].split(","))
 motors = sys.argv[3].split(","); grid = eval(sys.argv[4]); tag = sys.argv[5]
 base = eval(sys.argv[6]) if len(sys.argv) > 6 else {}
 pop = sys.argv[7] if len(sys.argv) > 7 else "development"
-cases = common.devices(pop, n)
-ref = {}
-for c in cases:   # reference pass per device for family 3 (cached by file would be nicer)
-    pass
+start = int(sys.argv[8]) if len(sys.argv) > 8 else 0
+cases = common.devices(pop, n, start)
+import csv
+ref = set()
+for fn in bench.OUT.glob(f"ref_[0-9]*.csv" if pop == 'development' else f"ref_{pop}_*.csv"):
+    for r in csv.DictReader(open(fn)):
+        if int(r["family"]) == 3 and int(float(r["success"])):
+            ref.add(int(r["device"]))
 rows = []
 t0 = time.time()
 keys = list(grid)
@@ -25,5 +29,6 @@ for vals in itertools.product(*grid.values()):
         med = lambda k: sorted(x.get(k, 99) for x in r)[len(r) // 2]
         print(m, dict(zip(keys, vals)), scan.summary(r), "rip_med %.2f rel_med %.2f holdW_med %.3f" % (
             med("ripple_gf"), med("relative_gf"), med("hold_heat_W")),
-            "pass_devs", [x["device"] for x in r if x["success"]], f"{time.time()-t0:.0f}s", flush=True)
+            "ret3 %d/%d" % (sum(1 for x in r if x["family"] == 3 and x["success"] and x["device"] in ref),
+                           sum(1 for x in r if x["family"] == 3 and x["device"] in ref)), f"{time.time()-t0:.0f}s", flush=True)
 common.save_csv(bench.OUT / f"{tag}.csv", rows)

@@ -30,7 +30,12 @@ DATA = c.OUT / "learn" / "data"
 RES = c.OUT / "learn" / "results"
 HZ = 2000.
 LAGS = (0, 1, 2, 4, 8, 16, 32, 64)          # blocks of 0.5 ms -> up to 32 ms
-BASE = ("iq", "icmd", "volt", "enc", "vel")
+import os
+# LEARN_BASE=plant drops the controller's command channels (icmd, volt), which in
+# station data were computed by a SENSOR-based controller (shortcut ablation).
+BASE = (("iq", "enc", "vel") if os.environ.get("LEARN_BASE") == "plant"
+        else ("iq", "icmd", "volt", "enc", "vel"))
+DETENT = 84.   # cogging periods per turn = LCM(12 slots, 14 poles), DRIVES.md GM2804 listing
 VS = .002                                   # m/s friction-sign smoothing (law friction_speed)
 
 
@@ -75,7 +80,9 @@ def physics(t):
     vs = smooth(v, 8)                                 # 4 ms causal mean
     acc = (vs - lag(vs, 8)) * HZ / 8.                 # causal, 4 ms backward difference
     s = np.tanh(vs / VS)
-    return np.column_stack((t["iq"], t["enc"], v, s, acc, t["iq"] * s, np.ones_like(v)))
+    a = t["ang"] * DETENT                           # absolute encoder angle x cogging order
+    return np.column_stack((t["iq"], t["enc"], v, s, acc, t["iq"] * s, np.ones_like(v),
+                            np.sin(a), np.cos(a), np.sin(2 * a), np.cos(2 * a)))
 
 
 def lagged(t, req=False):
@@ -85,6 +92,8 @@ def lagged(t, req=False):
         for k in LAGS:
             cols.append(lag(a, k))
     v = t["vel"]
+    a = t["ang"] * DETENT
+    cols += [np.sin(a), np.cos(a), np.sin(2 * a), np.cos(2 * a)]
     cols += [np.tanh(v / VS), np.tanh(lag(v, 8) / VS), np.abs(v),
              np.concatenate(([0.], np.diff(v))) * HZ / 100.]
     return np.column_stack(cols)
@@ -93,6 +102,7 @@ def lagged(t, req=False):
 def phys_nom(t, k):
     p = physics(t)
     iq, x, v, s, acc = p[:, 0], p[:, 1], p[:, 2], p[:, 3], p[:, 4]
+    # nameplate model has no cogging map (amplitude/phase unknown without a station)
     f = (k["NA"] * iq - k["guide"] * x - k["drag"] * v - k["coulomb"] * s - k["mass"] * acc)
     # load-dependent friction while moving: motor force = F (1 + traction*sign)
     return np.maximum(0., f / (1. + k["traction"] * s))
@@ -129,6 +139,13 @@ def window_stats(t, est):
         w = e[-n45:]
         out.update(touch_worst=float(np.max(np.abs(w))))
     if t["job"] == 5:
+        # Effective delay: shift (ms) that best aligns the estimate with truth
+        # during the 1 gf -> 4 N -> 1 gf squeeze (positive = estimate late).
+        cont = f > .005
+        lags_ = range(-10, 41)
+        errs = [np.mean((est[cont][d:] - f[cont][:len(f[cont]) - d]) ** 2) if d >= 0 else
+                np.mean((est[cont][:d] - f[cont][-d:]) ** 2) for d in lags_]
+        out["delay_ms"] = 1e3 * list(lags_)[int(np.argmin(errs))] / HZ
         top = np.argmax(t["request"])
         out.update(squeeze_err=float(np.mean(e[max(0, top - n45):top])))
     if t["job"] == 10:
@@ -157,6 +174,7 @@ def summarize(rows):
         touch_pass=f"{sum(x['touch_worst'] <= .5 * 0.00980665 for x in touch)}/{len(touch)}",
         touch_worst_med_gf=float(np.median([x["touch_worst"] for x in touch]) / .00980665) if touch else np.nan,
         squeeze_abs_med=float(np.median([abs(x["squeeze_err"]) for x in sq])) if sq else np.nan,
+        delay_med_ms=float(np.median([x["delay_ms"] for x in sq])) if sq else np.nan,
         track_rms_med=float(np.median([x["track_rms"] for x in tr])) if tr else np.nan,
         onset_delay_med_ms=float(np.nanmedian(lat)) if len(lat) else np.nan,
         onset_early=int(np.sum(lat < 0)), onset_missed=int(np.sum(np.isnan(lat))),
@@ -200,13 +218,20 @@ def deploy(models, cal, test, req=False):
     return out
 
 
-def evaluate(models, pop_traces, req=False, kinds=("rand", "job")):
+def cal_of(traces):
+    return {t["dev"]: t for t in traces if t["kind"] == "cal"}
+
+
+def evaluate(models, pop_traces, req=False, kinds=("rand", "job"), cals=None):
+    """cals: {dev: station trace}. Default: the device's own trace in the same
+    set. For shift tests pass the UNSHIFTED station trace (stale calibration)."""
     by = {}
     for t in pop_traces:
         by.setdefault(t["dev"], []).append(t)
+    cals = cals or cal_of(pop_traces)
     agg = {}
     for dev, ts in by.items():
-        cal = [t for t in ts if t["kind"] == "cal"][0]
+        cal = cals[dev]
         test = [t for t in ts if t["kind"] in kinds]
         for n, rows in deploy(models, cal, test, req).items():
             agg.setdefault(n, []).extend(rows)
@@ -240,16 +265,17 @@ def main(mode="report"):
     shifts = sys.argv[2].split(",") if len(sys.argv) > 2 else ["none"]
     m = fit_population(train, req, *SELECTED)
     texts = []
+    cals = cal_of(load("development", "none"))
     for sh in shifts:
         dev = load("development", sh)
-        r, agg = evaluate(m, dev, req)
-        name = f"dev_{sh}{'_req' if req else ''}"
+        r, agg = evaluate(m, dev, req, cals=cals)
+        name = f"dev_{sh}{'_req' if req else ''}{'_plant' if os.environ.get('LEARN_BASE') == 'plant' else ''}"
         (RES / f"{name}.json").write_text(json.dumps(r, indent=1))
         texts.append(table(r, name))
         print(texts[-1], flush=True)
         if sh == "none" and not req:
             per_mat(agg, name)
-    (RES / f"{mode}_{'_'.join(shifts)}.md").write_text("\n\n".join(texts) + "\n")
+    (RES / f"{mode}_{'_'.join(shifts)}{os.environ.get('LEARN_BASE', '')}.md").write_text("\n\n".join(texts) + "\n")
 
 
 def per_mat(agg, name):
@@ -264,7 +290,7 @@ def per_mat(agg, name):
     c.save_csv(RES / f"{name}_material.csv", rows)
 
 
-SELECTED = ((32, 16), 16)   # chosen on tune: lowest contact RMS (select.json)
+SELECTED = ((32, 16), 8)   # chosen on tune: lowest contact RMS (select.json, v2 with cogging inputs)
 
 if __name__ == "__main__":
     main(sys.argv[1] if len(sys.argv) > 1 else "report")

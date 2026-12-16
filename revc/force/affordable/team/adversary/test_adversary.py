@@ -169,3 +169,80 @@ class HonestyAudit(unittest.TestCase):
         for make in (c.cheap, c.reference, lambda x: A.sensor(x, "bias+2gf", tare=True)):
             self.assertEqual(H.audit(make, d), {})
         self.assertEqual(H.law_sensitivity(c.cheap, d), {})
+
+
+class ContactLocation(unittest.TestCase):
+    """Calc: joint-torque sensing reads F*(1 + d/35 mm). At d = 1 mm the
+    Hold loop settles at 1 N/(1 + 1/35) -> mean error -0.0278 N (limit 0.02).
+    Tolerance 15%. A tip cell (offcenter 0) is unaffected; a location estimate
+    within 0.5 mm restores Hold."""
+
+    def test_joint_torque_location_error(self):
+        from . import geometry as G
+        d = dev1()
+        q = c.cheap(d).modify(rig=dict(offcenter=1. / G.LEVER_MM))
+        r = G.family(q, 4, 1.)
+        want = 1. / (1. + 1. / 35.) - 1.
+        self.assertEqual(r["success"], 0)
+        self.assertAlmostEqual(r["hold_mean_N"], want, delta=.15 * abs(want))
+        self.assertEqual(G.family(c.cheap(d), 4, 3.)["success"], 1)
+        fixed = q.modify(law=dict(load_scale=35. / (35. + 3. + .5)))
+        self.assertEqual(G.family(fixed, 4, 3.)["success"], 1)
+
+
+class CantileverLocation(unittest.TestCase):
+    """Calc check by independent numeric integration (no bench): a cantilever
+    read at x_m with load at a >= x_m deflects F x_m^2 (3a - x_m)/(6EI), so the
+    reading changes 3/(3a - x_m) per unit a: 15%/mm at a = x_m = 10 mm.
+    Tolerance 1% relative."""
+
+    def test_sensitivity(self):
+        def deflection(a, xm, n=20000):
+            x = np.linspace(0., xm, n)
+            M = np.where(x < a, a - x, 0.)          # moment per unit F/EI
+            slope = np.concatenate(([0.], np.cumsum((M[1:] + M[:-1]) / 2 * np.diff(x))))
+            return float(np.sum((slope[1:] + slope[:-1]) / 2 * np.diff(x)))
+        a, xm, h = 10., 10., 1e-3
+        d0 = deflection(a, xm)
+        self.assertAlmostEqual(d0, xm**2 * (3 * a - xm) / 6, delta=.01 * d0)
+        sens = (deflection(a + h, xm) - deflection(a - h, xm)) / (2 * h) / d0
+        self.assertAlmostEqual(sens, 3 / (3 * a - xm), delta=.01 * sens)
+        self.assertAlmostEqual(sens, .15, delta=.0015)
+
+
+class DelayedMaterial(unittest.TestCase):
+    """Known answer (sim): on the relaxing 'delayed' material the reference
+    passes One gram and the cheap mode-4 finger fails by step error (0.31-0.52
+    gf on 6 of 6 transfer devices; limit 0.25 gf). Development device 2 is
+    'delayed' and shows the same split."""
+
+    def test_delayed_one_gram(self):
+        d = c.devices("development", 3)[2]
+        self.assertEqual(d.material, "delayed")
+        r, a = c.family(c.reference(d), 3), c.family(c.cheap(d), 3)
+        self.assertEqual((r["success"], a["success"]), (1, 0))
+        self.assertGreater(a["relative_gf"], .25)
+        self.assertLess(r["relative_gf"], .1)
+
+
+class WearBestCandidate(unittest.TestCase):
+    """Known answer (sim): N20 10:1 + 10:1 capstan (motors model, rigid stick,
+    dither 3 N) with a Phidgets-like cell passes One gram on development
+    device 3. Plant friction x1.5 with old constants fails it; re-identified
+    friction plus dither x1.5 restores it. 48 transfer devices: One gram
+    retention 68% -> 12% -> 68%."""
+
+    def test_wear_and_repair(self):
+        d = c.devices("development", 4)[3]
+        def make(flags):
+            q = A.ASSEMBLED["n20cap_rigid"](d).modify(rig=A.SENSOR["phidgets3132"])
+            q = q.modify(law=dict(tare=A.free_air_tare(q)))
+            if "wear" in flags:
+                q = q.modify(world=dict(dry=q.world["dry"] * 1.5, per_load=q.world["per_load"] * 1.5))
+            if "repair" in flags:
+                q = q.modify(law=dict(coulomb=q.world["dry"], traction=q.world["per_load"],
+                                      dither=min(q.law["dither"] * 1.5, .95 * q.law["max_I"])))
+            return q
+        self.assertEqual(c.family(make(()), 3)["success"], 1)
+        self.assertEqual(c.family(make(("wear",)), 3)["success"], 0)
+        self.assertEqual(c.family(make(("wear", "repair")), 3)["success"], 1)

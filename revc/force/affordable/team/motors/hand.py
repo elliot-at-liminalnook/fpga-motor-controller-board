@@ -125,3 +125,10 @@ def cogging_stiffness(force_amplitude, detent, mpr):
     controller's virtual spring (mode 4 reference_k = 16000 N/m for BLDC) the
     rotor can be held in cogging wells between force corrections."""
     return force_amplitude * detent / mpr
+
+
+def voltage_headroom(max_I, r, feed, bus, r_scale=1.):
+    """Bus voltage left at the current limit with a hot winding (V). Back-EMF is
+    ignored because precision families run at mm/s. Positive means the current
+    loop never saturates, so a hot winding only costs heat, not control."""
+    return bus - max_I * (r * r_scale + feed)

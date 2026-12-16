@@ -6,7 +6,8 @@ from . import scan
 
 scan.frozen()
 n, start = int(sys.argv[1]), int(sys.argv[2])
-cases = common.devices("development", n, start)
+import os
+cases = common.devices(os.environ.get("POP", "development"), n, start)
 rows = []
 t0 = time.time()
 for m in ("micro", "hpcb"):
@@ -15,4 +16,4 @@ for m in ("micro", "hpcb"):
         for x in r: x.update(motor=m, dither=int(d))
         rows += r
         print(m, d, scan.summary(r), "pass", [x["device"] for x in r if x["success"]], f"{time.time()-t0:.0f}s", flush=True)
-common.save_csv(scan.bench.OUT / f"dither_ref_{start}_{n}.csv", rows)
+common.save_csv(scan.bench.OUT / f"dither_ref_{os.environ.get('POP','development')}_{start}_{n}.csv", rows)

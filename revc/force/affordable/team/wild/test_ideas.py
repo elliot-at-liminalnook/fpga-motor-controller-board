@@ -29,6 +29,12 @@ class Ideas(unittest.TestCase):
         # saving = (11.9+2.03+60-8)/2 - 4 = 28.965
         self.assertAlmostEqual(I.differential_cost()["saving"], 28.965, places=3)
 
+    def test_dual_range(self):
+        # 0.002 N / 0.01 = 0.2 N low-stage range; single stage 0.002/5 = 0.04 %
+        d = I.dual_range(0.01)
+        self.assertAlmostEqual(d["max_low_range_N"], 0.2, places=9)
+        self.assertAlmostEqual(d["single_stage_h_needed"], 0.0004, places=9)
+
     def test_track_delay(self):
         # 2 sin(pi*5*0.035) * 0.1 / sqrt 2
         self.assertAlmostEqual(I.track_delay_error(0.035), 2 * math.sin(math.pi * .175) * .1 / math.sqrt(2), places=9)

@@ -34,6 +34,8 @@ GRID = {
     "beta": [.97, .9, .8, 1.1],                   # gain error
     "memory": [.002, .005, .01, .03, .1],         # hysteresis half width N
     "relax": [.01, .03, .1, .3],                  # creep/relaxation fraction
+    "relax_fine": [.001, .003],                   # added after relax=.01 failed
+    "memory_fine": [.0035],
     "nonlin": [.01, .03, .1],                     # N at full scale (x^2)
     "sensor_mass": [.005, .01, .02],              # kg moving on sensing side
 }
@@ -74,7 +76,8 @@ def run_param(param, n, pop="development"):
     for v in GRID[param]:
         tag = f"{param}={v}"
         t = time.time()
-        rows += score(lambda cs: profile(cs, None if v is None else param, v), cases, tag)
+        field = param.replace("_fine", "")
+        rows += score(lambda cs: profile(cs, None if v is None else field, v), cases, tag)
         ok = {k: sum(r["success"] for r in rows if r["tag"] == tag and r["family"] == k)
               for k in c.FAMILIES}
         print(tag, ok, f"{time.time()-t:.1f}s", flush=True)

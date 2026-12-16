@@ -37,7 +37,8 @@ def _dec(x):
 
 def _record(y, rng, station=True):
     out = dict(t=_dec(np.arange(len(y)) / HZ), raw=_dec(y.sensed),
-               i_meas=_dec(y.q_adc), i_set=_dec(y.amps), pos=_dec(y.encoder))
+               i_meas=_dec(y.q_adc), i_set=_dec(y.amps), pos=_dec(y.encoder),
+               angle=_dec(y.raw_angle))
     if station:
         f = y.actual + STATION_RMS_N * rng.standard_normal(len(y))
         out["ref_N"] = _dec(np.round(f / STATION_LSB_N) * STATION_LSB_N)
@@ -106,3 +107,16 @@ def stop_steps(q, levels=(.10, .25, .40), hold_s=1.0, avg_s=.4, stop_m=3e-4, rng
         ref.append(np.round(f / readability_N) * readability_N)
         raw.append(y.sensed[end - w:end].mean())
     return dict(ref_N=np.array(ref), raw=np.array(raw), seconds=len(cur) / HZ)
+
+
+def breakaway(q, peak_A, ramp_s=.4, rng=None):
+    """Free air, own sensors only: slow current ramp 0 -> +peak, back to 0,
+    0 -> -peak, back to 0. The identifier finds the current at first motion."""
+    rng = rng or np.random.default_rng(3)
+    n = int(ramp_s * HZ)
+    up = np.linspace(0, peak_A, n)
+    cur = np.r_[up, up[::-1], -up, -up[::-1]]
+    u = finger.schedule(len(cur) / HZ, surface=.05)
+    u[:, list(finger.INPUT).index("current")] = cur
+    y = lab.run(q.modify(law=INERT), u)
+    return _record(y, rng, station=False)

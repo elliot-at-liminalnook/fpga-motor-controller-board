@@ -141,6 +141,16 @@ CANDIDATES = {
         rig=dict(force_rms=.46 * (5 / 7.5) / 2**.5 * GF, force_period=26, latency=13, beta=.995),
         cost_usd=dict(hall=2 * 2.13, magnet=0.168, spring_steel=0.50, stop=0.2, passives=0.5),
         SOURCE="As hall_mlx_x2_stop with memory 0: isolates the ASSUMED spring hysteresis."),
+    # 13. hall_mlx_x2_stop made stiff enough for the 8 mm travel budget:
+    # 15 N/mm (0.33 mm at 5 N), 1 x 1 mm magnet at ~1.4 mm (hall.py: 0.31 gf
+    # per conversion at 1 N, /sqrt(2) for two sensors = 0.22 gf). The spring's
+    # compliance and the sensing-side tip mass ARE modelled (compliance.py).
+    "hall_x2_stiff": dict(
+        rig=dict(force_rms=.22 * GF, force_period=26, latency=13, memory=.002, beta=.995),
+        beam_k=15000.,
+        cost_usd=dict(hall=2 * 2.13, magnet=0.20, spring_steel=0.50, stop=0.2, passives=0.5),
+        SOURCE="hall.design(0.33 mm, fmax 5 N, R .5 mm, L 1 mm, MLX 7.7 uT) = 0.309 gf (calc); "
+               "1 mm magnet price ALLOWANCE $0.20; compliance 15 N/mm in the bench."),
 }
 
 
@@ -160,28 +170,33 @@ def cost(name):
     return round(sum(CANDIDATES[name]["cost_usd"].values()), 2)
 
 
-def main(n=24, start=0, pop="development", names=None):
+def main(n=24, start=0, pop="development", names=None, no_ref=False):
     """Score each candidate on n devices; reference rows from the same devices."""
     import time
     from .. import common as c
     from .sweep import score, OUT
+    from .compliance import beam
     cases = c.devices(pop, n, start)
-    rows = score(c.reference, cases, "reference")
+    rows = [] if no_ref else score(c.reference, cases, "reference")
     for name in names or CANDIDATES:
         t = time.time()
-        r = score(lambda cs: c.cheap(cs).modify(rig=rig(name)), cases, name)
+        k = CANDIDATES[name].get("beam_k")
+        mk = (lambda cs, rr: c.cheap(cs).modify(rig=rr, world=beam(cs, k) if k else None))
+        r = score(lambda cs: mk(cs, rig(name)), cases, name)
         rows += r
         ok = {k: sum(x["success"] for x in r if x["family"] == k) for k in c.FAMILIES}
         print(name, cost(name), ok, f"{time.time()-t:.1f}s", flush=True)
         if "beta" in CANDIDATES[name]["rig"] or "bias" in CANDIDATES[name]["rig"]:
-            r = score(lambda cs: c.cheap(cs).modify(rig=flipped(rig(name))), cases, name + "_flip")
+            r = score(lambda cs: mk(cs, flipped(rig(name))), cases, name + "_flip")
             rows += r
             print(name + "_flip", {k: sum(x["success"] for x in r if x["family"] == k)
                                    for k in c.FAMILIES}, flush=True)
-    c.save_csv(OUT / f"candidates_{pop}_{start}_{n}.csv", rows)
+    c.save_csv(OUT / f"candidates_{pop}_{start}_{n}{'_' + '_'.join(names) if no_ref else ''}.csv", rows)
 
 
 if __name__ == "__main__":
     import sys
     a = sys.argv[1:]
-    main(int(a[0]) if a else 24, int(a[1]) if len(a) > 1 else 0, names=a[2:] or None)
+    noref = "--noref" in a
+    a = [x for x in a if x != "--noref"]
+    main(int(a[0]) if a else 24, int(a[1]) if len(a) > 1 else 0, names=a[2:] or None, no_ref=noref)

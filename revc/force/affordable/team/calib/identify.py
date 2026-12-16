@@ -103,3 +103,46 @@ def sensor_steps(rec, idle_raw=None):
         F = np.r_[0., F]; r = np.r_[idle_raw, r]
     beta, bias = np.polyfit(F, r, 1)
     return dict(load_scale=1. / beta, tare=bias)
+
+
+def breakaway(rec, newton_A, counts=3, step=None):
+    """Static friction from the current at first encoder motion in each direction.
+
+    Motion threshold: `counts` encoder steps from the position at the start of
+    the leg (step = encoder resolution at the tip, m). Half the difference of
+    the forward and reverse breakaway currents cancels a constant offset
+    (current-sense zero, guide preload). Returns breakaway force at the tip.
+    """
+    t = rec["t"]; x = rec["pos"]; i = rec["i_set"]
+    step = step or np.min(np.diff(np.unique(np.round(x, 12)))) if step is None else step
+    n = len(t) // 4
+    def first(seg, sign):
+        x0 = x[seg][0]
+        k = np.flatnonzero(sign * (x[seg] - x0) > counts * step)
+        return i[seg][k[0]] if len(k) else np.nan
+    fwd = first(slice(0, n), +1)
+    rev = first(slice(2 * n, 3 * n), -1)
+    return dict(static_N=newton_A * (fwd - rev) / 2, offset_N=newton_A * (fwd + rev) / 2,
+                i_fwd=fwd, i_rev=rev)
+
+
+def cogging(rec, guide=50., fmin=.3, order=DETENT):
+    """Cogging map in ABSOLUTE encoder angle from a stop ramp.
+
+    Same joint LS as motor(), but the harmonic uses the raw encoder angle so the
+    map can be stored and replayed by a controller:
+        cog_tip_N(theta) = wave * sin(order*theta + wave_phase)
+    (force the motor sees added to its own; a feedforward subtracts it).
+    Only the angle range swept by the ramp is observed.
+    """
+    F = rec["ref_N"]; x = rec["pos"]; i = rec["i_set"]; s = rec["leg"]; th = rec["angle"]
+    m = (s != 0) & (F > fmin)
+    ph = order * th[m]
+    X = np.c_[F[m] + guide * x[m], s[m], s[m] * F[m], np.ones(m.sum()), np.sin(ph), np.cos(ph)]
+    coef, *_ = np.linalg.lstsq(X, i[m], rcond=None)
+    a1, _, _, _, cs, cc = coef
+    NA = 1. / a1
+    # NA*i = ... - cog  ->  cog = -(cs*sin + cc*cos)*NA = wave*sin(ph + phase)
+    A, B = -cs * NA, -cc * NA
+    return dict(wave=float(np.hypot(A, B)), wave_phase=float(np.arctan2(B, A)), wave_order=order,
+                span_rad=float(np.ptp(th[m])))

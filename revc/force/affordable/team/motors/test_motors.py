@@ -93,6 +93,84 @@ class AgainstSimulation(unittest.TestCase):
         d = D.catalogue()["gm28_cap5"][0]
         self.assertAlmostEqual(H.cogging_stiffness(.00072 / d.mpr, 84., d.mpr), 104709., delta=50.)
 
+    def test_dither_must_reach_band(self):
+        # Hand: with rigid stick (no presliding) a dither only keeps the rotor
+        # sliding if its force amplitude reaches the static band. GM2804 with
+        # friction x4: band at 4.5 N = 4*(0.0792 + 0.0417*4.5) = 1.07 N.
+        # Prediction: 0.3 N (< band/3) no rescue (<= 2/6); 1.2 N (>= band)
+        # rescue (>= 4/6). Gap: the rule ignores ripple, which limits light rotors.
+        band = H.friction_band(.0792 * 4, .0417 * 4, 4.5)
+        self.assertAlmostEqual(band, 1.067, places=3)
+        w = dict(dry=.0792 * 4, per_load=.0417 * 4, pre=0., hard_share=0.)
+        low = sum(result(S.make(k, world=w, dither=True, dither_N=.3), 3)["success"] for k in cases())
+        high = sum(result(S.make(k, world=w, dither=True, dither_N=1.2), 3)["success"] for k in cases())
+        self.assertLessEqual(low, 2)
+        self.assertGreaterEqual(high, 4)
+
+    def test_n20_capstan_reaches_ideal_motor_on_tune(self):
+        # Hand rule (test_dither_must_reach_band): rigid stick is linearized when
+        # the dither force reaches the band. N20 10:1 + 10:1 capstan band at
+        # 4.5 N = 3.06 N (screen). With 3 N dither it should reach the ideal-
+        # motor ceiling within one device on the tune population (13 devices
+        # where the reference passes); without dither it should be well below.
+        from .tune3 import ceiling
+        from .candidates import dith
+        row = {r["drive"]: r for r in D.summary()}["n20_10x10"]
+        self.assertAlmostEqual(row["friction_at_4p5N"], 3.055, places=2)
+        ok = [k for k in c.devices("tune", 24) if result(c.reference(k), 3)["success"]]
+        ideal = sum(ceiling(24, "tune"))
+        rigid = dict(pre=0., hard_share=0.)
+        dith3 = sum(result(D.make(k, "n20_10x10", world=rigid, after=dith(k, "n20_10x10", 3.)), 3)["success"]
+                    for k in ok)
+        bare = sum(result(D.make(k, "n20_10x10", world=rigid), 3)["success"] for k in ok)
+        self.assertGreaterEqual(dith3, ideal - 1)
+        self.assertLessEqual(bare, ideal - 3)
+
+    def test_geared_dither_band_rule(self):
+        # Same hand rule on a geared drive whose band exceeds the load: FIT0483
+        # model with a motor-shaft 12-bit encoder, band at 4.5 N = 2.82 + 0.667
+        # * 4.5 = 5.82 N (calculation). Rigid stick. Dither 3 N (0.5 band) must
+        # not rescue (<= 1/6); 8 N (1.4 band) must (>= 4/6).
+        from .candidates import dith
+        band = {r["drive"]: r for r in D.summary()}["micro"]["friction_at_4p5N"]
+        self.assertAlmostEqual(band, 5.82, places=1)
+        rigid = dict(pre=0., hard_share=0.)
+        n = {f: sum(result(D.make(k, "micro", motor_counts=4096, world=rigid,
+                                  after=dith(k, "micro", f)), 3)["success"] for k in cases())
+             for f in (3., 8.)}
+        self.assertLessEqual(n[3.], 1)
+        self.assertGreaterEqual(n[8.], 4)
+
+    def test_hot_winding_costs_heat_not_control(self):
+        # Hand: GM2804 at the 0.9 A limit with R x1.8 needs 0.9*(4.5*1.8+0.21)
+        # = 7.48 V < 10 V bus, so the current loop never saturates and the
+        # scorecard should not change with the controller left at cold R.
+        from .hand import voltage_headroom
+        from . import sweep as S
+        q = S.make(c.devices("development", 1)[0])
+        w = q.world
+        self.assertGreater(voltage_headroom(q.law["max_I"], w["r"], w["feed"], w["bus"], 1.8), 2.)
+        cs = c.devices("development", 4)
+        cold, _ = c.scorecard(lambda k: S.make(k, calibrated=False), cs)
+        hot, _ = c.scorecard(lambda k: S.make(k, world=dict(r=w["r"] * 1.8), calibrated=False), cs)
+        self.assertEqual({k: sum(v) for k, v in cold.items()}, {k: sum(v) for k, v in hot.items()})
+
+    def test_stock_geared_encoder_suffices_with_band_dither(self):
+        # Hand: the band rule (dither >= ~1.4 band) predicts the FIT0483 with its
+        # STOCK 14-count-per-motor-turn encoder (16.2 um at the contact, from the
+        # screen) passes One gram under rigid stick with an 8 N dither and fails
+        # without. The direct-drive encoder floor (test_encoder_quantum: 23 um ->
+        # 0/6) does NOT carry over; that gap is unexplained (see MOTORS.md 5).
+        from .candidates import dith
+        row = {r["drive"]: r for r in D.summary()}["micro"]
+        self.assertAlmostEqual(row["count_um"], 16.2, places=0)
+        rigid = dict(pre=0., hard_share=0.)
+        with_d = sum(result(D.make(k, "micro", world=rigid, after=dith(k, "micro", 8.)), 3)["success"]
+                     for k in cases())
+        without = sum(result(D.make(k, "micro", world=rigid), 3)["success"] for k in cases())
+        self.assertGreaterEqual(with_d, 4)
+        self.assertLessEqual(without, 1)
+
 
 if __name__ == "__main__":
     unittest.main()

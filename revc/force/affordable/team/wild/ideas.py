@@ -96,6 +96,16 @@ def trim_transmissibility(k_series, k_contact):
     return k_contact / (k_contact + k_series)
 
 
+def dual_range(h, full_N=5.0, ok_memory_N=0.002):
+    """Hysteresis of a flexure scales with the force it carries. A soft low
+    stage that bottoms on a hard stop at R_low carries at most R_low, so its
+    hysteresis band is about h*R_low however hard the finger squeezes.
+    The bench passes Squeeze with a 2 mN hysteresis band and loses it at 5 mN
+    (sensing sweep_memory: 19/24 -> 1/24). Largest low-stage range that keeps
+    the band at ok_memory_N, and the single-stage material requirement."""
+    return dict(h=h, max_low_range_N=ok_memory_N / h, single_stage_h_needed=ok_memory_N / full_N)
+
+
 def run():
     rows = []
     def add(idea, kind, **d):
@@ -114,6 +124,8 @@ def run():
         add(f"differential cost sensor ${s:g}", "calculation(allowances)", **differential_cost(sensor=s))
     for kc in (2000., 8000., 20000.):
         add(f"open-loop trim kc={kc:g}", "calculation", transmissibility=trim_transmissibility(2600., kc))
+    for h in (0.01, 0.003, 0.001):
+        add(f"dual-range flexure h={h}", "calculation", **dual_range(h))
     save_csv(OUT / "wild" / "ideas.csv", rows)
     for r in rows:
         print(r)

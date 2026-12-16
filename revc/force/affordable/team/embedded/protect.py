@@ -28,9 +28,9 @@ SCENARIOS = [
 ]
 
 
-def profile(c, fault=0, size=0., at=.9, protect=1, motor="gm28", law=None):
+def profile(c, fault=0, size=0., at=.9, protect=1, motor="gm28", law=None, rig=None):
     q = cheap(c, motor)
-    return q.modify(rig=dict(fault=fault, fault_size=size, fault_at=at),
+    return q.modify(rig=dict(fault=fault, fault_size=size, fault_at=at) | (rig or {}),
                     law=dict(protect=protect) | (law or {}))
 
 
@@ -61,18 +61,24 @@ def metrics(q, k, at):
 AT = {4: .9, 5: .65}   # inside the 1 N hold and the 4 N plateau
 
 
-def run(n=4, families=(4, 5)):
+def run(n=4, families=(4, 5), law=None, rig=None, tag=""):
     rows = []
     for c in devices("development", n):
         for k in families:
             for name, fault, size in SCENARIOS:
                 for prot in (0, 1):
-                    m = metrics(profile(c, fault, size, at=AT[k], protect=prot), k, AT[k])
+                    m = metrics(profile(c, fault, size, at=AT[k], protect=prot, law=law, rig=rig), k, AT[k])
                     rows.append(dict(device=c.index, family=k, scenario=name, protect=prot, **m))
                     print(json.dumps(rows[-1]), flush=True)
-    save_csv(DIR / f"protect_n{n}.csv", rows)
+    save_csv(DIR / f"protect_n{n}{tag}.csv", rows)
     return rows
 
 
 if __name__ == "__main__":
-    run(int(sys.argv[1]) if len(sys.argv) > 1 else 4)
+    n = int(sys.argv[1]) if len(sys.argv) > 1 else 4
+    if len(sys.argv) > 2 and sys.argv[2] == "lean":
+        from .lean import LEAN10K
+        law = {k: v for k, v in LEAN10K["law"].items() if k != "protect"}  # protect set per row
+        run(n, law=law | dict(agree_N=.93, implied_limit=9.33), rig=LEAN10K["rig"], tag="_lean10k")
+    else:
+        run(n)

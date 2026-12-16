@@ -29,3 +29,32 @@ VARIANTS = {
                        k_series=2000., policy="fixed", grip=5.0, release="nominal", slip="none",
                        **CHEAP_FORCE),
 }
+
+# Development-tuned gear law (exp_f6_gear: ki 30 overshoots to 6.9 N; ki 5 + 0.3 N
+# deadband holds 5 N). Kept separately so the failed default stays on record.
+GEAR_LAW = dict(ki=5., ramp=10., deadband=.3)
+VARIANTS["hpcb_gear_t"] = replace(VARIANTS["hpcb_gear"], name="hpcb_gear_t", **GEAR_LAW)
+VARIANTS["hpcb_sea_t"] = replace(VARIANTS["hpcb_sea"], name="hpcb_sea_t", **GEAR_LAW)
+
+# Candidate architectures (mechanics + sensing changed together). Sensor
+# numbers are ASSUMPTIONS pending SENSING.md: 5 mN rms after a 24-bit ADC,
+# 2 mN zero residual after a runtime tare, 1% gain after a station gain check.
+CAND_SENSOR = dict(force_rms=.005, force_bias=.002, force_gain=.01)
+STIFF_FACE = dict(pad=.0008)          # 2x stiffer face than the reference (F8 sweep)
+VARIANTS["cand_gimbal"] = Finger(name="cand_gimbal", drive="gm28", force="pad", shear=False,
+    tilt=.40, policy="fixed", grip=5.0, release="reading", slip="reading",
+    **CAND_SENSOR, **STIFF_FACE)
+VARIANTS["cand_n20_flex"] = Finger(name="cand_n20_flex", drive="hpcb", force="gear", shear=False,
+    current_rms=.0007, k_series=2750., tilt=.40, policy="fixed", grip=5.0, release="reading",
+    slip="none", **CAND_SENSOR, **STIFF_FACE, **GEAR_LAW)
+VARIANTS["cand_gm28_sl"] = Finger(name="cand_gm28_sl", drive="gm28", force="none", shear=False,
+    tilt=.27, policy="fixed", grip=5.0, release="current", slip="none", **STIFF_FACE)
+VARIANTS["ref_stiff"] = replace(REF, name="ref_stiff", **STIFF_FACE)
+VARIANTS["cand_gimbal_rate"] = replace(VARIANTS["cand_gimbal"], name="cand_gimbal_rate", release="rate")
+VARIANTS["cand_n20_rate"] = replace(VARIANTS["cand_n20_flex"], name="cand_n20_rate", release="rate")
+# Equal-contact versions: the soft power-law term may belong to the OBJECT (in the
+# frozen bench world.def 'pad'/'power' are per-device material values), so the
+# candidate may not be allowed a stiffer contact than the reference.
+VARIANTS["cand_gimbal_soft"] = replace(VARIANTS["cand_gimbal_rate"], name="cand_gimbal_soft", pad=REF.pad)
+VARIANTS["cand_gimbal_soft2"] = replace(VARIANTS["cand_gimbal_soft"], name="cand_gimbal_soft2", force_rms=.002)
+VARIANTS["cand_n20_soft"] = replace(VARIANTS["cand_n20_rate"], name="cand_n20_soft", pad=REF.pad)

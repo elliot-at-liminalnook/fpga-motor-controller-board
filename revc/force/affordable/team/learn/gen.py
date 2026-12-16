@@ -99,10 +99,18 @@ SENSOR = dict(beta=("uniform", .8, 1.2), bias=("normal", 0., .03),
 SENSOR_SHIFTS = {"temp": dict(temperature=15.), "aged": dict(memory=2., relax=2.)}
 
 
-def sensor(case, shift="none"):
+# E2b "good" sensor (ASSUMPTION, order of the candidates' sensors: hysteresis of
+# a few tenths of a gf as assumed for the Hall/steel-spring and load-cell
+# candidates on the bulletin): gain +-5 %, 1/10 of the distortions above.
+SENSOR_GOOD = dict(beta=("uniform", .95, 1.05), bias=("normal", 0., .01),
+                   nonlin=("normal", 0., .02), memory=("uniform", .0005, .003),
+                   relax=("uniform", .0, .01), temp0=("normal", 0., .0005))
+
+
+def sensor(case, shift="none", good=False):
     rng = np.random.default_rng([case.seed, case.index, 5151])
     r = {}
-    for k, (kind, a, b) in SENSOR.items():
+    for k, (kind, a, b) in (SENSOR_GOOD if good else SENSOR).items():
         r[k] = float(rng.uniform(a, b) if kind == "uniform" else rng.normal(a, b))
     for k, v in SENSOR_SHIFTS.get(shift, {}).items():
         if k in r:
@@ -111,11 +119,12 @@ def sensor(case, shift="none"):
 
 
 def profile(case, motor="gm28", shift="none", rng=None):
-    cheap_sensor = motor.endswith("s")
-    motor = motor.rstrip("s") if cheap_sensor else motor
+    cheap_sensor = motor.endswith("s") or motor.endswith("h")
+    good = motor.endswith("h")
+    motor = motor[:-1] if cheap_sensor else motor
     q = c.cheap(case, motor)
     if cheap_sensor:
-        q = q.modify(rig=sensor(case, shift))
+        q = q.modify(rig=sensor(case, shift, good))
     w = spread(case, q.world)
     sh = SHIFTS.get(shift, {})
     for k, v in sh.items():
@@ -128,6 +137,8 @@ def profile(case, motor="gm28", shift="none", rng=None):
         law = dict(load_scale=float(rng.uniform(.9, 1.1)))
     if shift == "scale":
         law = dict(load_scale=.8)
+    if shift.startswith("g") and shift[1:].isdigit():   # e.g. g095: wrong/drifted gain 0.95
+        law = dict(load_scale=int(shift[1:]) / 100.)
     return q.modify(world=w, law=law)
 
 
@@ -137,7 +148,7 @@ def summarize(y):
     def mean(a): return np.asarray(a[:n * BLOCK]).reshape(n, BLOCK).mean(1)
     return dict(request=last(y.request), sensed=last(y.sensed), estimated=last(y.estimated),
                 iq=mean(y.q_adc), icmd=last(y.amps), volt=mean(y.voltage),
-                enc=last(y.encoder), vel=last(y.velocity),
+                enc=last(y.encoder), vel=last(y.velocity), ang=last(y.raw_angle),
                 force=mean(y.actual), fmax=np.asarray(y.peak[:n * BLOCK]).reshape(n, BLOCK).max(1),
                 trip=np.asarray(y.digital[:n * BLOCK]).reshape(n, BLOCK).max(1))
 
@@ -147,7 +158,7 @@ def traces(case, motor, shift, training):
     rng = np.random.default_rng([case.seed, case.index, 99])
     vary = rng if training else None
     q = profile(case, motor, shift, vary)
-    temp = SENSOR_SHIFTS.get(shift, {}).get("temperature", 0.) if motor.endswith("s") else 0.
+    temp = SENSOR_SHIFTS.get(shift, {}).get("temperature", 0.) if motor[-1] in "sh" else 0.
     # Calibration excitation (the declared station procedure): fixed seed per
     # device index so every device sees a different but reproducible pattern.
     for r in range(2):
@@ -156,7 +167,7 @@ def traces(case, motor, shift, training):
                             withdraw=(tgt == 0.).astype(float) * (np.arange(len(tgt)) > 1000),
                             temperature=temp)
         yield ("cal" if r == 0 else "rand", 0, summarize(lab.run(q, u)))
-    temp = SENSOR_SHIFTS.get(shift, {}).get("temperature", 0.) if motor.endswith("s") else 0.
+    temp = SENSOR_SHIFTS.get(shift, {}).get("temperature", 0.) if motor[-1] in "sh" else 0.
     col = list(finger.INPUT).index("temperature")
 
     def go(job, ch=0):

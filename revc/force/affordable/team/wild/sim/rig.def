@@ -52,3 +52,8 @@ FIELD(compressive_limit,0.)
 FIELD(trim_tau,.0005)   // s, first-order lag of current driver and coil
 FIELD(trim_noise,0.)    // N rms white force noise per 50 us frame
 FIELD(trim_gain,1.)     // realised force / commanded force (BL error)
+// wild: dual-range force pickup. A soft low stage reads forces below dual_N
+// and bottoms on a stop above it; its hysteresis band is dual_memory (N) and
+// its loop width scales with its range. Above dual_N the main stage (memory) reads.
+FIELD(dual_N,0.)
+FIELD(dual_memory,0.)

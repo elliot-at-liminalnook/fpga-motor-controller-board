@@ -23,6 +23,12 @@ OUTER_WORST = dict(add=98, mul=108, div=23, sqrt=8, cmp=35, exp=3, tanh=1, cbrt=
 # 1 cmp per call), tanh by a rational approximation (~4 mul 3 add 1 div).
 OUTER_OPT = dict(add=60, mul=60, div=12, sqrt=3, cmp=33, exp=0, tanh=0, cbrt=0)
 
+# Lean schedule (sim-validated, lean.py: 16 dev devices retention 0.964 = native):
+# current loop 10 kHz, position/velocity part 5 kHz, force shaping 1 kHz.
+# Measured mean ops per 5 kHz outer call (fast part + 1/5 of shaping), and a
+# worst-case shaping call budgeted separately at 1 kHz.
+OUTER_LEAN_MEAN = dict(add=36.5, mul=31.9, div=8.4, sqrt=1.1, cmp=17.6, exp=1.4, tanh=1.0, cbrt=.25)
+
 # Supervisor per 50 us (Guard in sim/embedded.hpp): ~12 compares, 6 add, 4 mul.
 GUARD = dict(add=6, mul=4, cmp=12)
 
@@ -112,6 +118,16 @@ def finger_load(m, outer=OUTER_WORST, inner=INNER, f_in=20e3, f_out=4e3, extra=(
     return c
 
 
+def lean_load(m, extra=()):
+    """Cycles/s per finger on the lean schedule (supervisor stays at 20 kHz)."""
+    c = (step_cycles(INNER, m) + ISR) * 10e3 + (step_cycles(GUARD, m)) * 20e3
+    c += (step_cycles(OUTER_LEAN_MEAN, m) + ISR) * 5e3 + step_cycles(OUTER_WORST, m) * 1e3  # conservative: worst shaping call on top of the mean
+    for name in extra:
+        ops, f = ESTIMATORS[name]
+        c += step_cycles(ops, m) * f
+    return c
+
+
 def table():
     rows = []
     for name, m in MCU.items():
@@ -127,6 +143,15 @@ def table():
                                  fingers_per_mcu=math.floor(cap / load),
                                  usd_per_finger_1k=round(m["price_1k"] / max(1, math.floor(cap / load)), 2)
                                  if cap >= load else None))
+    for name, m in MCU.items():
+        for est in ((), ("observer_4state@4k", "slip_bandpass@4k", "mlp_16x32x32_relu@1k")):
+            load = lean_load(m, est)
+            cap = m["cores"] * m["clock"] * UTIL
+            rows.append(dict(mcu=name, law="lean_10k_5k_1k", estimators="+".join(est) or "none",
+                             inner_cyc=round(step_cycles(INNER, m)), outer_cyc=round(step_cycles(OUTER_LEAN_MEAN, m)),
+                             load_Mcyc_s=round(load / 1e6, 2), fingers_per_mcu=math.floor(cap / load),
+                             usd_per_finger_1k=round(m["price_1k"] / max(1, math.floor(cap / load)), 2)
+                             if cap >= load else None))
     return rows
 
 

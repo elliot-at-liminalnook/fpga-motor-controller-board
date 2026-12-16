@@ -78,6 +78,20 @@ class HandChecks(unittest.TestCase):
         ratio = (r["impact_mm_s"] / v)[lifted]
         self.assertTrue(((ratio > .75) & (ratio <= 1.0)).all(), ratio)
 
+    def test_obstruction_latency(self):
+        """Hand: the face+object compress delta(F) = pad F^0.4 + F/k. Detection needs
+        the tared reading to pass thr = 5 mN + 5 sigma after physical onset (2 mN):
+        latency = (delta(thr) - delta(onset)) / 20 mm/s + transport delay (1-4 ms)
+        + 2 confirming samples (1-2 ms). Median within 2 ms of the median hand value."""
+        o = objects(96)
+        f = VARIANTS["ref"]
+        r = F.obstruction(f, o)
+        thr = .005 + 5 * f.force_rms
+        k = o["kobs"]
+        dl = lambda Fv: f.pad * Fv ** f.power + Fv / k
+        hand = (dl(thr) - dl(F.ONSET)) / .020 * 1e3 + o["delay"][:, 0] + 1.5
+        self.assertLess(abs(np.median(r["latency_ms"]) - np.median(hand)), 2., (np.median(r["latency_ms"]), np.median(hand)))
+
     def test_slip_family_matches_friction_budget(self):
         """Hand: a fixed 5 N squeeze survives a 45% friction fall iff
         m g <= 5 N * 0.55 * (mu_L + mu_R). Population agreement >= 90% on 96 cases;

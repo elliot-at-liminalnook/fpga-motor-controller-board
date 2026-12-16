@@ -158,6 +158,8 @@ class Sim:
         s.ktab, s.btab = 2e5, 2 * .7 * np.sqrt(2e5 * o["m"])
         s.Ntab = np.zeros(B)
         s.mf = f.tip_mass
+        s.relax_g = o.get("relax_g"); s.relax_tau = o.get("relax_tau")
+        s.q = np.zeros((B, 2))
 
     # ---------------- physics ----------------
     def physics(s):
@@ -171,6 +173,11 @@ class Sim:
             k = o["kobj"]
             ddel = s.vf - SGN * s.vy[:, None]
         Nel = face_force(delta, f.pad, f.power, k, s.N)
+        if s.relax_g is not None:
+            # one Prony (standard linear solid) term: the surface relaxes a fraction
+            # g of its elastic force with time constant tau (world.def g1..g3 idea)
+            s.q += (s.relax_g * Nel - s.q) * DT / s.relax_tau
+            Nel = np.maximum(Nel - s.q, 0.)
         N = np.where(Nel > 0, np.maximum(Nel + s.bc * ddel * np.minimum(1., Nel), 0.), 0.)
         if s.obstacle:
             T = np.zeros_like(N)

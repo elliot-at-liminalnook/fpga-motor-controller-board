@@ -46,11 +46,13 @@ def worst_of(t, tag):
     return out
 
 
-def report(paths):
+def report(paths, ref="reference"):
     t = table(load(paths))
+    if ref != "reference":
+        t["reference"] = worst_of(t, ref)
     lines = []
     for tag in sorted(t):
-        if tag == "reference" or tag.endswith("_flip"):
+        if tag in ("reference", ref) or tag.endswith("_flip"):
             continue
         t2 = dict(t); t2["_w"] = worst_of(t, tag)
         R, A, n = matched(t2, "_w")
@@ -68,4 +70,8 @@ def report(paths):
 
 
 if __name__ == "__main__":
-    report(sys.argv[1:])
+    a = sys.argv[1:]
+    ref = "reference"
+    if "--ref" in a:
+        i = a.index("--ref"); ref = a[i + 1]; del a[i:i + 2]
+    report(a, ref)

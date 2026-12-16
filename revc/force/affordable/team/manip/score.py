@@ -40,6 +40,19 @@ def retention(res, ref="ref"):
     return out
 
 
+def bootstrap(res, v, ref="ref", reps=2000, seed=1):
+    """95% interval of mean 6-9 retention, resampling whole cases (object+device pair)."""
+    rng = np.random.default_rng(seed)
+    fams = sorted(res[ref]); n = len(res[ref][fams[0]]["success"])
+    R = {k: res[ref][k]["success"] for k in fams}; A = {k: res[v][k]["success"] for k in fams}
+    m = []
+    for _ in range(reps):
+        ix = rng.integers(0, n, n)
+        vals = [(R[k][ix] & A[k][ix]).sum() / max(R[k][ix].sum(), 1) for k in fams]
+        m.append(np.mean(vals))
+    return [float(x) for x in np.percentile(m, [2.5, 97.5])]
+
+
 def main():
     p = argparse.ArgumentParser()
     p.add_argument("--n", type=int, default=48)
@@ -75,9 +88,11 @@ def main():
         fh.write(",".join(keys) + "\n")
         for r in rows: fh.write(",".join(str(r.get(k, "")) for k in keys) + "\n")
     summ = retention(res)
+    for v in summ:
+        if all(k in res[v] for k in res["ref"]): summ[v]["ci95"] = bootstrap(res, v)
     (d / "summary.json").write_text(json.dumps(dict(n=a.n, pop=a.pop, retention=summ), indent=1))
     for v, s in summ.items():
-        print(f"{v:11s} mean={s['mean_6to9']:.3f} ",
+        print(f"{v:13s} mean={s['mean_6to9']:.3f} ci={np.round(s.get('ci95', [np.nan]*2), 3)}",
               " ".join(f"F{k}:{x['alt_successes']:2d}/{x['cases']} ret={x['retained']:.2f}"
                        for k, x in sorted(s["families"].items())))
 

@@ -131,12 +131,15 @@ struct Candidate {
     Noise trim_rng;
     double trim_i=0.,trim_cmd=0.,trim_force=0.,offload=0.;
     bool trim_on=false;
+    double anchor_target=0.,since=0.;
+    bool engaged=false;
     explicit Candidate(const Program& p)
        :motor(p),instruments(p),servo(p.law),trim_rng(p.w.seed,27181){
         const Law& c=p.law; const Rig& r=p.r;
         require(c.trim_max>=0. && c.trim_ki>=0. && c.trim_kp>=0. && r.trim_tau>0. &&
                 r.trim_noise>=0. && c.trim_offload>=0. && c.trim_band>=0. &&
-                c.trim_handover>0. && c.trim_handover<=1.,"invalid trim");
+                c.trim_handover>0. && c.trim_handover<=1. && c.trim_settle>=0. &&
+                c.trim_step>0. && c.trim_decay>0.,"invalid trim");
     }
     Log step(Frame u) {
         Log z{};
@@ -144,7 +147,17 @@ struct Candidate {
         const Rig& r=motor.r;
         const bool opening=u.withdraw!=0.;
         if(c.trim) {
-            const bool active=servo.valid && !opening && u.target>0. && servo.mean>c.trim_gate;
+            // Low-pass the request; a request far from its recent history is a
+            // new set point that the macro should reach before trim acts.
+            anchor_target+=-std::expm1(-dt/max(.25*c.trim_settle,1.e-4))*(u.target-anchor_target);
+            if(abs(u.target-anchor_target)>c.trim_step) since=0.;
+            else since+=dt;
+            const bool allowed=servo.valid && !opening && u.target>0. && servo.mean>c.trim_gate &&
+                              since>=c.trim_settle && u.target>=c.trim_floor;
+            if(!allowed) engaged=false;
+            else if(!c.trim_engage || abs(u.target-servo.mean)<c.trim_engage ||
+                    (c.trim_wait>0. && since>=c.trim_settle+c.trim_wait)) engaged=true;
+            const bool active=allowed && engaged;
             trim_on=active;
             if(active) {
                 double err=u.target-servo.mean;
@@ -153,7 +166,8 @@ struct Candidate {
                 // Optional slow hand-over of a persistent trim to the macro.
                 offload+=c.trim_offload*dt*(trim_cmd-0.);
             } else {
-                trim_i=0.; trim_cmd=0.; offload=0.;
+                // Release gradually so a set-point change does not jolt the finger.
+                trim_i=opening ? 0. : trim_i*std::exp(-dt/c.trim_decay); trim_cmd=trim_i; offload=0.;
             }
         }
         double macro_target=u.target+offload;
@@ -162,8 +176,9 @@ struct Candidate {
             // beyond the hand-over level, so gear stiction is left alone
             // while the trim can still do the job.
             double h=c.trim_handover*c.trim_max;
-            double e=u.target-servo.mean+(trim_cmd-clamp(trim_cmd,-h,h));
-            double e_macro=std::copysign(max(abs(e)-c.trim_band,0.),e);
+            double e=u.target-servo.mean;
+            double excess=trim_cmd-clamp(trim_cmd,-h,h);
+            double e_macro=std::copysign(max(abs(e)-c.trim_band,0.),e)+excess;
             macro_target=servo.mean+e_macro;
         }
         const Intent intent{macro_target,opening,u.current};

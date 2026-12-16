@@ -53,6 +53,11 @@ STATIONS = {
     # needs a reference; zero is a runtime tare. An M1 set is far better than 1%.
     "gain": dict(capital=820.0 + 150.0, prep_h=3.0,
                  source="Rice Lake M1 500 g-1 g set $820 (list, 2026-12-16) + $150 jig allowance + 3 h"),
+    # Calib (bulletin 16:57, calib/cost.py): one Kern 200 g M1 weight (RS UK 0920619,
+    # GBP47.29 at an assumed 1.27 USD/GBP = $60.06) + $25 printed gravity fixture + 4 h;
+    # about 6.2 min per unit including 10% re-runs. Gravity fixture friction not simulated.
+    "dead_weight": dict(capital=60.06 + 25.0, prep_h=4.0,
+                        source="calib dead-weight station: Kern 200 g M1 $60.06 + $25 fixture + 4 h"),
     "dynamic": dict(capital=2430.0 + 500.0 + 3000.0, prep_h=16.0,
                     source="original + $3,000 reference transducer allowance (unquoted)"),
 }
@@ -231,7 +236,8 @@ def reference(rates=ORIGINAL, yen=150.0):
 # ---------------------------------------------------------------- DIY cash
 
 DIY_SHIPPING = 10.0   # allowance per distinct vendor order
-DIY_STATION = 60.0    # allowance: kitchen-scale class reference plus printed jig and weights
+DIY_STATION = 60.06 + 25.0  # calib 16:57: Kern 200 g M1 weight (RS UK 0920619, GBP47.29 at an
+                             # assumed 1.27 USD/GBP) + $25 printed gravity fixture allowance
 
 
 def vendor(item):
@@ -317,6 +323,7 @@ SCENARIOS = {
     "full_allowance_double": replace(FULL, allowance=2.0),
     "full_free_labor": replace(FULL, hour=0.0),
     "full_gain_station": replace(FULL, station="gain", calib_min=5.0),
+    "full_deadweight_station": replace(FULL, station="dead_weight", calib_min=6.2),
     # A designed-for-assembly production case: larger batch and robot, long
     # station life, half the minutes, better yield. Not a forecast.
     "production": replace(FULL, batch=48, robot=48, station_units=800,
@@ -348,7 +355,7 @@ def minute_budget(arch, ceiling, rates=FULL):
     return (ceiling - fixed) / slope, fixed
 
 
-def uncertainty(arch, n=2000, seed=20261216):
+def uncertainty(arch, n=2000, seed=20261216, base=None):
     """Monte Carlo over allowances. Not a forecast: the spreads are stated guesses.
 
     labor minutes x lognormal(sigma 0.4), allowance prices x lognormal(sigma 0.4),
@@ -358,7 +365,7 @@ def uncertainty(arch, n=2000, seed=20261216):
     rng = random.Random(f"{seed}-{arch}")
     out = []
     for _ in range(n):
-        r = replace(FULL, labor=rng.lognormvariate(0, 0.4),
+        r = replace(base or FULL, labor=rng.lognormvariate(0, 0.4),
                     allowance=rng.lognormvariate(0, 0.4),
                     listed=rng.uniform(0.9, 1.25),
                     yield_fraction=rng.uniform(0.7, 0.97),
@@ -465,6 +472,12 @@ def main():
         w.writerows(inc)
     mc = [uncertainty(a) for a in ["reference"] + archs()]
     with (OUT / "uncertainty.csv").open("w", newline="") as f:
+        w = csv.DictWriter(f, fieldnames=list(mc[0]))
+        w.writeheader()
+        w.writerows(mc)
+    dw = SCENARIOS["full_deadweight_station"]
+    mc = [uncertainty(a, base=dw) for a in archs()]
+    with (OUT / "uncertainty_deadweight.csv").open("w", newline="") as f:
         w = csv.DictWriter(f, fieldnames=list(mc[0]))
         w.writeheader()
         w.writerows(mc)

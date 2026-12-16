@@ -2,6 +2,7 @@
 // not torque throughout an unknown gap. A nominal compression map
 // estimates how much spring motion the next change in force requires.
 double point=0.,last_request=0.,move=0.,feed=0.;
+double creep=0.,creep_ref=0.;  // control investigator: second integrator for relaxing objects (mode>=6 / creep_ki)
 
 double length(double f,double object) const {
     f=max(f,0.);
@@ -51,6 +52,15 @@ void shaped(const Intent& u,double elapsed) {
     }
     if(set<.020 && force<.02)
         correction=clamp(correction,-c.seek,c.seek);
+    if(c.creep_ki) {
+        // Type-2 action: a relaxing object is a ramp disturbance, which a
+        // single integrator follows with a constant lag. Integrate the
+        // velocity correction itself, only on a high steady request.
+        if(set<c.creep_min || u.opening || abs(set-creep_ref)>c.creep_jump) {
+            creep=0.;creep_ref=set;
+        } else creep=clamp(creep+c.creep_ki*comp*error_f*elapsed,-c.creep_max,c.creep_max);
+        correction+=creep;
+    }
     double v_limit=mix*c.max_speed+(1.-mix)*c.near_speed;
     double req=clamp(correction+feed,-v_limit,v_limit);
     if(u.opening) req=clamp((-point-.00016)*100.,-c.leave,c.leave);

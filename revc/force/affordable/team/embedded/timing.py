@@ -23,6 +23,20 @@ def variants(which):
     if which in ("all", "jitter"):
         for jt in (1, 2, 4):
             yield f"jitter_{jt * 50}us", dict(law=dict(precision=1, jitter_ticks=jt))
+    if which in ("all", "skip"):
+        for sp in (.01, .05, .2, .5):
+            yield f"skip_{int(sp * 100)}pct", dict(law=dict(precision=1, skip_prob=sp))
+        for sp in (.05, .2):
+            yield f"lean10k_skip_{int(sp * 100)}pct", dict(law=dict(precision=2, inner_div=2, outer=2, force_div=5,
+                                                              skip_prob=sp), rig=dict(force_period=20))
+    if which in ("all", "slow"):
+        for fd in (20, 40, 80):
+            yield f"split_force_{4000 // fd}Hz", dict(law=dict(precision=1, force_div=fd))
+    if which in ("all", "split"):
+        for fd in (2, 4, 8, 16):
+            yield f"split_force_{4000 // fd}Hz", dict(law=dict(precision=1, force_div=fd))
+        yield "split_force_1000Hz_sensor_1kHz", dict(law=dict(precision=1, force_div=4), rig=dict(force_period=20))
+        yield "split_force_500Hz_sensor_500Hz", dict(law=dict(precision=1, force_div=8), rig=dict(force_period=40))
     if which in ("all", "latency"):
         for lt in (2, 5, 10, 20):
             yield f"force_latency_{lt * 50}us", dict(rig=dict(latency=lt))

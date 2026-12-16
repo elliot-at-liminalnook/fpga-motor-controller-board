@@ -51,7 +51,8 @@ class Candidates(unittest.TestCase):
         self.assertAlmostEqual(cost.design("servo_cur", cost.ORIGINAL)["total"], hand, delta=TOL)
 
     def test_n20_hall_full(self):
-        per_start = 6.99 + 1.5 + 1 + 1 + 1 + 3 + 3.386 + 1.5   # magnets are a 10-pack
+        # bearings 2 x 3.50 (mech 16:49: keep output ball bearings); magnets are a 10-pack
+        per_start = 6.99 + 1.5 + 1 + 1 + 1 + 3 + 3.386 + 1.5 + 7
         local = (9 * per_start + 1.68) / 8
         labor = 55 * 9 / 8 * 0.75
         board = (12 * 1.3752 + 3 * 5.6308 + 3 * 12 + 24 * 1.5 + 3 * 2.22) / 24
@@ -59,7 +60,7 @@ class Candidates(unittest.TestCase):
         infra = (20 * 3 + 60) / 24 * 0.75
         station = (995 + 300 + 6 * 45) / 80
         hand = local + labor + board + robot + infra + station
-        self.assertAlmostEqual(hand, 106.19, delta=TOL)
+        self.assertAlmostEqual(hand, 114.06, delta=TOL)
         self.assertAlmostEqual(cost.design("n20_hall", cost.FULL)["total"], hand, delta=TOL)
 
     def test_cheap_bench_full(self):
@@ -76,7 +77,7 @@ class Candidates(unittest.TestCase):
         self.assertAlmostEqual(cost.design("cheap_bench", cost.FULL)["total"], hand, delta=TOL)
 
     def test_n20_cell_enc_gain_station(self):
-        per_start = 6.99 + 1.5 + 1 + 0.5 + 1 + 1 + 2 * 3 + 6 + 1.569 + 1 + 1.5
+        per_start = 6.99 + 1.5 + 1 + 0.5 + 1 + 1 + 2 * 3 + 6 + 1.569 + 1 + 1.5 + 7
         local = 9 * per_start / 8
         labor = (70 + 5) * 9 / 8 * 0.75
         board = (12 * 1.3752 + 3 * 4.4135 + 3 * 5.6308 + 36 + 36 + 3 * 2.22) / 24
@@ -84,16 +85,38 @@ class Candidates(unittest.TestCase):
         hand = local + labor + board + 235 / 24 + 3.75 + station
         r = replace(cost.FULL, station="gain", calib_min=5.0)
         self.assertAlmostEqual(cost.design("n20_cell_enc", r)["total"], hand, delta=TOL)
-        self.assertAlmostEqual(hand, 127.42, delta=TOL)
+        self.assertAlmostEqual(hand, 135.30, delta=TOL)
 
     def test_gimbal_lean_full(self):
-        per_start = 21.99 + 1.6427 + 1 + 1.5 + 1.5 + 1 + 0.5 + 2 * 3.5 + 1 + 1 + 4 + 6
+        # flexure pivot $1.5 replaces two $3.50 bearings (mech 17:05)
+        per_start = 21.99 + 1.6427 + 1 + 1.5 + 1.5 + 1 + 0.5 + 1.5 + 1 + 1 + 4 + 6 + 1.5  # + series spring
         local = 9 * per_start / 8
         labor = 80 * 9 / 8 * 0.75
         board = (24 * 4.7883 + 3 * 4.4135 + 6 * 5.6308 + 36 + 36 + 3 * 2.22) / 24
         hand = local + labor + board + 235 / 24 + 3.75 + (1295 + 270) / 80
         self.assertAlmostEqual(cost.design("gimbal_lean", cost.FULL)["total"], hand, delta=TOL)
-        self.assertAlmostEqual(hand, 164.78, delta=TOL)
+        self.assertAlmostEqual(hand, 160.28, delta=TOL)
+
+    def test_n20_capstan_hall2_full(self):
+        # Pololu 3071 at the 5+ break (9 starts); 18 MLX90393 at the 10+ break; one 10-pack of magnets.
+        per_start = (25.25 + 1.6427 + 1 + 1.5 + 1.5 + 1 + 0.5 + 1.5 + 1 + 1 + 4
+                     + 2 * 2.0163 + 1.5 + 1.5)   # pivot 1.5, spring 1.5, guide 1.5
+        local = (9 * per_start + 1.68) / 8
+        labor = 80 * 9 / 8 * 0.75
+        board = (12 * 1.3752 + 3 * 5.6308 + 36 + 36 + 3 * 2.22) / 24
+        hand = local + labor + board + 235 / 24 + 3.75 + (1295 + 270) / 80
+        d = cost.design("n20_capstan_hall2", cost.FULL)
+        self.assertAlmostEqual(d["parts_local"], local, delta=TOL)
+        self.assertAlmostEqual(d["total"], hand, delta=TOL)
+        self.assertAlmostEqual(hand, 158.27, delta=TOL)
+
+    def test_deadweight_station(self):
+        # Calib's DIY station: $85.06 capital + 4 h, 6.2 operator minutes instead of 10.
+        r = cost.SCENARIOS["full_deadweight_station"]
+        base = cost.design("n20_capstan_hall2", cost.FULL)["total"]
+        hand = base - (1295 + 270) / 80 + (85.06 + 180) / 80 - (10 - 6.2) * 9 / 8 * 0.75
+        self.assertAlmostEqual(cost.design("n20_capstan_hall2", r)["total"], hand, delta=TOL)
+        self.assertAlmostEqual(hand, 138.82, delta=TOL)
 
     def test_free_labor_floor_exceeds_25(self):
         # Even at zero labor every built design is above the $25 tier on the full boundary.
@@ -130,7 +153,8 @@ class Uncertainty(unittest.TestCase):
 class Quote(unittest.TestCase):
     def test_quote_matches_csv_design(self):
         hinge = {"n20_hall": 1, "print_part": 1, "capstan_printed": 1, "pad": 1,
-                 "fasteners": 1, "harness": 1, "tmag5273": 1, "magnet_d21b": 1, "sensor_pcb": 1}
+                 "fasteners": 1, "harness": 1, "tmag5273": 1, "magnet_d21b": 1, "sensor_pcb": 1,
+                 "bearing_mr126": 2}
         board = {"drv8833": 4, "stm32g431": 1, "board_fab": 1, "board_passives": 8, "mspm0": 1}
         q = cost.quote(hinge, board, minutes=45, calib=10)
         self.assertAlmostEqual(q["total"], cost.design("n20_hall")["total"], delta=1e-9)
@@ -139,7 +163,7 @@ class Quote(unittest.TestCase):
 class DIY(unittest.TestCase):
     def test_n20_hall_pair(self):
         # 3 starts (2 + 1 rejected), single-unit prices, 1 board (8 channels) with 5-board minimum.
-        hinge = 3 * (6.99 + 1.5 + 1 + 1 + 1 + 3 + 3.386 + 1.5) + 1.68
+        hinge = 3 * (6.99 + 1.5 + 1 + 1 + 1 + 3 + 3.386 + 1.5 + 7) + 1.68
         board = 4 * 1.5911 + 5.6308 + 5 * 12 + 8 * 1.5 + 2.22
         robot = 60 + 35 + 60
         d = cost.diy("n20_hall", 2)

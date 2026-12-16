@@ -34,13 +34,13 @@ struct EServo {
     N ii=0.,id=0.,wanted=0.,iv=0.,want_v=0.,last_f=0.,demand=0.,error=0.;
     N previous_time=-1.,near=0.;
     double anchor_raw=0.;
-    bool valid=false;
+    bool valid=false,anchored=false;
     N point=0.,last_request=0.,move=0.,feed=0.;
     explicit EServo(const Law& law):raw_law(law),c(convert(law)),
         h(dt*law.inner_div),lcg(std::uint64_t(law.jitter_seed)*6364136223846793005ull+1442695040888963407ull) {
         Servo check(law); // reuse the frozen validation
-        require(law.mode>=3. && whole(law.inner_div,1,8) && whole(law.jitter_ticks,0,64) &&
-                law.jitter_ticks<law.outer,"embedded servo supports modes 3-4");
+        require(law.mode>=3. && whole(law.force_div,1,64) && whole(law.inner_div,1,8) && whole(law.jitter_ticks,0,64) &&
+                law.jitter_ticks<law.outer && law.skip_prob>=0. && law.skip_prob<1.,"embedded servo supports modes 3-4");
     }
     int draw(int n) {
         lcg=lcg*6364136223846793005ull+1442695040888963407ull;
@@ -64,10 +64,20 @@ struct EServo {
         }
         return tendon+in+object*sqrt(f);
     }
+    // Split-rate option (force_div>1): the force-shaping part (comp, length(),
+    // correction, feed) runs every force_div outer updates; the reference
+    // integration and stiff position/velocity feedback run every outer update.
+    int slow=0;
+    N req_hold=0.;
     void shaped(const Intent& u,N elapsed) {
         N set=u.target;
         N force=max(0.,mean);
         N error_f=set-mean;
+        N mix=c.mode>=4. ? clamp((max(set,force)-c.near_newton)/
+                         (c.far_newton-c.near_newton),0.,1.) : N(1.);
+        if(slow==0) {
+        const N fast=elapsed;
+        elapsed=elapsed*c.force_div;
         N fmid=max(.001,.5*(set+force));
         N comp=1./sqrt(sq(c.spring)+2.*c.spring_curve*fmid)
                            +.50*c.model_d/sqrt(fmid);
@@ -80,8 +90,6 @@ struct EServo {
         desired=clamp(desired,-c.max_speed,c.max_speed);
         feed+=-expm1(-tau*c.rate_hz*elapsed)*(desired-feed);
         last_request=set;
-        N mix=c.mode>=4. ? clamp((max(set,force)-c.near_newton)/
-                         (c.far_newton-c.near_newton),0.,1.) : N(1.);
         N rate=mix*c.omega+(1.-mix)*c.near_rate;
         N correction=rate*comp*error_f;
         if(force<c.wall_start && set>0.) {
@@ -92,7 +100,11 @@ struct EServo {
         if(set<.020 && force<.02)
             correction=clamp(correction,-c.seek,c.seek);
         N v_limit=mix*c.max_speed+(1.-mix)*c.near_speed;
-        N req=clamp(correction+feed,-v_limit,v_limit);
+        req_hold=clamp(correction+feed,-v_limit,v_limit);
+        elapsed=fast;
+        }
+        if(++slow>=int(raw_law.force_div)) slow=0;
+        N req=req_hold;
         if(u.opening) req=clamp((-point-.00016)*100.,-c.leave,c.leave);
         N prev=move;
         move+=-expm1(-tau*c.approach_hz*elapsed)*(req-move);
@@ -118,11 +130,15 @@ struct EServo {
     void outer(const Readings& r,const Intent& u,int tick) {
         phase=1; count(CALL);
         // Encoder difference: integer counts in firmware, so optionally exact.
-        if(!tick) {anchor=r.angle; anchor_raw=r.angle;}
+        // First executed outer update anchors the encoder (the frozen servo
+        // uses tick==0, identical when the first update is not delayed).
+        const bool first=!anchored;
+        if(first) {anchor=r.angle; anchor_raw=r.angle; anchored=true;}
+        (void)tick;
         if(kind==0 || !raw_law.exact_angle) x=(N(r.angle)-anchor)*c.mpr;
         else x=N(r.angle-anchor_raw)*c.mpr;
         N elapsed=c.outer*h;
-        if(tick) velocity+=c.alpha*((x-previous)/elapsed-velocity);
+        if(!first) velocity+=c.alpha*((x-previous)/elapsed-velocity);
         previous=x;
         if(r.time_force<0.) {phase=0; return;}
         if(N(r.time_force)>previous_time) {
@@ -138,6 +154,9 @@ struct EServo {
     Power control(const Readings& r,const Intent& u,int tick,Log& z) {
         phase=0; count(CALL);
         if(update==0) pending=raw_law.jitter_ticks ? draw(int(raw_law.jitter_ticks)) : 0;
+        // Deadline miss: with probability skip_prob the scheduled outer
+        // update is dropped entirely (overloaded shared processor).
+        if(update==0 && raw_law.skip_prob>0. && draw(999)<int(raw_law.skip_prob*1000.)) pending=-1;
         if(pending==0) outer(r,u,tick);
         if(pending>=0) --pending;
         if(++update>=int(raw_law.outer)) update=0;
@@ -193,7 +212,7 @@ struct EServo {
 //  3 force sample stale              4 force sample jump / out of range
 //  5 force disagrees with current    6 force above limit (cutoff)
 //  7 permission withdrawn            8 current-implied force above limit
-//  9 force converter output frozen
+//  9 force converter output frozen   10 encoder code frozen
 // z.guard: 0 normal, 1 learner disabled, 2 fallback hold, 3 inhibited.
 struct Guard {
     const Law& c;
@@ -222,9 +241,15 @@ struct Guard {
         return learner_ok ? residual : (residual=0.);
     }
     // Returns the current override (NaN = no override) and inhibit flag.
+    double last_angle=0.,angle_same=0.;
     void observe(const Readings& r,double t,double wanted,bool permitted) {
         history[hpos]=wanted; hpos=(hpos+1)%int(history.size());
         if(!permitted) latch(3,7);
+        // A live encoder with >1 LSB of noise changes code within ~1 ms
+        // (sim: longest fault-free run 0.8 ms). Optional: enc_stuck_s>0.
+        angle_same=(t>0. && r.angle==last_angle) ? angle_same+dt : 0.;
+        last_angle=r.angle;
+        if(c.enc_stuck_s>0. && angle_same>c.enc_stuck_s) latch(3,10);
         if(r.time_force>=0.) {
             if(t-r.time_force>c.stale_s) latch(2,3);
             if(r.time_force>last_time) {
@@ -244,7 +269,7 @@ struct Guard {
         double implied=c.newton_A*iq_f;
         disagree=std::fabs(implied-sensed)>c.agree_N ? disagree+dt : 0.;
         if(disagree>c.agree_s) latch(2,5);
-        if(implied>1.5*c.force_limit) latch(3,8);
+        if(implied>c.implied_limit) latch(3,8);
     }
     double fallback() {
         if(state==2 && hold==0.) {
@@ -268,6 +293,8 @@ template<class S> struct ECandidate {
     bool permitted=true;
     double stuck_raw=0.,stuck_time=0.,frozen_angle=0.;
     bool restarted=false;
+    Power held{};
+    Log heldz{};
     explicit ECandidate(const Program& p)
        :prog(p),motor(p),instruments(p),servo(new S(p.law)),gp(new Guard(p.law)){}
     Readings faulted(Readings r,double t) {
@@ -314,7 +341,12 @@ template<class S> struct ECandidate {
         }
         if(protect) corr=guard().correction(corr);
         const Intent intent{u.target,u.withdraw!=0.,corr};
-        Power out=servo->control(r,intent,tick-tick0,z);
+        // Current loop decimation: the servo runs every inner_div frames and
+        // its bridge command is held in between (zero-order hold).
+        const int div=int(c.inner_div);
+        Power out;
+        if(div<=1 || (tick-tick0)%div==0) {out=servo->control(r,intent,tick-tick0,z); held=out; heldz=z;}
+        else {out=held; z=heldz;}
         if(protect) {
             Guard& g=guard();
             g.observe(r,t,servo_wanted(),allowed);

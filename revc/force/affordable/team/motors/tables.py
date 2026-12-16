@@ -37,6 +37,18 @@ def candidates(n=24):
         print(f"| {r['config']} | {r['retention']} | {r['min_family']} | {r['f1']} | {r['f2']} | {r['f3']} | {r['f4']} | {r['f5']} | {r['f10']} |")
 
 
+def both(n=24):
+    """Inherited presliding vs rigid stick, side by side (retention, One gram)."""
+    inh = {r["config"]: r for r in read(f"candidates_development{n}.csv") + read(f"candidates_development{n}_bigdither.csv")}
+    rig = {r["config"]: r for r in read(f"candidates_development{n}_pre0.csv")}
+    print("| Configuration | inherited retention | inherited One gram | rigid retention | rigid One gram | rigid min family | rigid Fragile / Hold / Squeeze / Track |")
+    print("|---|---:|---:|---:|---:|---:|---|")
+    for name in list(rig) + [k for k in inh if k not in rig]:
+        a, b = inh.get(name, {}), rig.get(name, {})
+        print(f"| {name} | {a.get('retention', '—')} | {a.get('f3', '—')} | {b.get('retention', '—')} | {b.get('f3', '—')} | "
+              f"{b.get('min_family', '—')} | {b.get('f2', '—')} / {b.get('f4', '—')} / {b.get('f5', '—')} / {b.get('f10', '—')} |")
+
+
 def screen():
     print("| Drive | USD (cited/assumed) | reflected kg | friction at 4.5 N, N | band/load | backlash um | um/count | peak N | copper W at 4.5 N fwd |")
     print("|---|---:|---:|---:|---:|---:|---:|---:|---:|")

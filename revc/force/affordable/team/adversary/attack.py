@@ -68,6 +68,28 @@ SENSOR = {
 }
 
 
+def _sensing_candidates():
+    """Import the sensing investigator's candidates read-only (no edits)."""
+    try:
+        from ..sensing.candidates import CANDIDATES
+    except Exception:  # their file may change during the session
+        return {}
+    out = {}
+    for k in ("hall_mlx_x2_stop", "hall_tmag_x4", "bridge_amp"):
+        if k in CANDIDATES:
+            r = dict(CANDIDATES[k]["rig"])
+            out["s_" + k] = r
+            b = r.get("beta", 1.)
+            # Uncompensated NdFeB Br (-0.12 %/K) after the station: dT 10 K, 20 K.
+            if k.startswith("hall"):
+                out["s_" + k + "_dT10"] = r | dict(beta=b - .012)
+                out["s_" + k + "_dT20"] = r | dict(beta=b - .024)
+    return out
+
+
+SENSOR.update(_sensing_candidates())
+
+
 @lru_cache
 def motor_means(n=48):
     """Population means of the reference motor fields over train devices."""
@@ -120,6 +142,21 @@ def sensor(case, name, tare=False):
     return q
 
 
+def _n20_capstan(d, rigid):
+    """econ 17:01 'n20_capstan_hall2' drive as modelled by motors (read-only
+    import): N20 10:1 + 10:1 capstan, MT6701 on motor shaft, dither 3 N."""
+    from ..motors import drives as D, candidates as MC
+    q = D.make(d, "n20_10x10", after=MC.dith(d, "n20_10x10", 3.))
+    if rigid:  # do not inherit the reference gear presliding (motors 16:56)
+        q = q.modify(world=dict(pre=0., hard_share=0.))
+    return q
+
+
+ASSEMBLED = {
+    "n20cap": lambda d: _n20_capstan(d, False),
+    "n20cap_rigid": lambda d: _n20_capstan(d, True),
+}
+
 MAKERS = {
     "baseline": lambda d: c.cheap(d),
     "spread": spread,
@@ -128,9 +165,9 @@ MAKERS = {
 }
 
 
-def run(exp, n=8):
+def run(exp, n=8, start=0):
     pop = "transfer" if exp.startswith("transfer") else "development"
-    devs = c.devices(pop, n)
+    devs = c.devices(pop, n, start)
     t0 = time.time()
     paired = exp in ("baseline", "transfer") or exp.startswith(("transfer:", "baseline:"))
     ref, rref = c.scorecard(c.reference, devs) if paired else (None, None)
@@ -142,7 +179,28 @@ def run(exp, n=8):
         sens = [f.split("=", 1)[1] for f in flags if f.startswith("sensor=")]
 
         def make(d):
-            q = c.cheap(d, parts[1], dither="dither" in flags)
+            q = (ASSEMBLED[parts[1]](d) if parts[1] in ASSEMBLED
+                 else c.cheap(d, parts[1], dither="dither" in flags))
+            for f in flags:  # wear=X: plant dry and load friction x X, law unchanged
+                if f.startswith("wear="):
+                    x = float(f.split("=", 1)[1])
+                    q = q.modify(world=dict(dry=q.world["dry"] * x,
+                                            per_load=q.world["per_load"] * x))
+            for f in flags:  # hinge=X: Coulomb friction at the output hinge, N at the pad
+                if f.startswith("hinge="):
+                    q = q.modify(world=dict(output_dry=float(f.split("=", 1)[1])))
+            if "spread" in flags:  # unit spread like the reference population, law nominal
+                m = multipliers(d)
+                w = {k: q.world[k] * m[k] for k in MOTOR if k in q.world}
+                if "sliding" in w:
+                    w["sliding"] = min(w["sliding"], 1.)
+                q = q.modify(world=w)
+            if "recal" in flags:  # station re-identifies friction after wear
+                q = q.modify(law=dict(coulomb=q.world["dry"], traction=q.world["per_load"]))
+            for f in flags:  # dscale=X: re-size the dither amplitude
+                if f.startswith("dscale="):
+                    q = q.modify(law=dict(dither=min(q.law["dither"] * float(f.split("=")[1]),
+                                                     .95 * q.law["max_I"])))
             if sens:  # impaired sensor, then the declared free-air tare
                 q = q.modify(rig=SENSOR[sens[0]])
                 q = q.modify(law=dict(tare=free_air_tare(q)))
@@ -155,18 +213,19 @@ def run(exp, n=8):
         make = MAKERS[exp]
     alt, rows = c.scorecard(make, devs)
     if pop == "transfer":  # withhold indices of the reserved population
-        order = {d.index: i for i, d in enumerate(devs)}
+        order = {d.index: start + i for i, d in enumerate(devs)}
         for r in rows + (rref or []):
             r["device"] = "T%02d" % order[r["device"]]
-    summary = dict(exp=exp, pop=pop, n=n, alt={k: int(sum(v)) for k, v in alt.items()},
+    summary = dict(exp=exp, pop=pop, n=n, start=start, alt={k: int(sum(v)) for k, v in alt.items()},
                    seconds=round(time.time() - t0, 1))
     if ref is not None:
         fam, mean = c.retention(ref, alt)
         summary.update(ref={k: int(sum(v)) for k, v in ref.items()},
                        retention=round(mean, 4),
                        per_family={k: round(v["retained"], 3) for k, v in fam.items()})
-        c.save_csv(OUT / f"{exp.replace(':', '_')}_ref.csv", rref)
-    c.save_csv(OUT / f"{exp.replace(':', '_')}.csv", rows)
+        c.save_csv(OUT / f"{exp.replace(':', '_')}{f'_s{start}' if start else ''}_ref.csv", rref)
+    tag = exp.replace(':', '_') + (f"_s{start}" if start else "")
+    c.save_csv(OUT / f"{tag}.csv", rows)
     with open(OUT / "summary.jsonl", "a") as f:
         f.write(json.dumps(summary) + "\n")
     print(json.dumps(summary))
@@ -175,4 +234,5 @@ def run(exp, n=8):
 
 if __name__ == "__main__":
     OUT.mkdir(parents=True, exist_ok=True)
-    run(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 8)
+    run(sys.argv[1], int(sys.argv[2]) if len(sys.argv) > 2 else 8,
+        int(sys.argv[3]) if len(sys.argv) > 3 else 0)

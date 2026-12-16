@@ -94,7 +94,15 @@ struct Servo {
                                      (c.dither_end-c.dither_start),0.,1.);
             vibration=amp*std::sin(tau*c.dither_hz*(tick*dt)+c.dither_rad);
         }
-        double set=clamp(wanted+u.correction+vibration,-c.max_I,c.max_I);
+        double cogff=0.;
+        if(c.wave) {
+            // Control investigator: optional cogging feedforward from a
+            // station-identified map. The plant adds harmonic*sin(detent*rotor
+            // + cog_phase) N at the contact; cancel it from the measured
+            // (delayed, quantized) rotor angle. wave in N at the contact.
+            cogff=-c.wave*std::sin(c.wave_order*r.angle+c.wave_phase)/c.newton_A;
+        }
+        double set=clamp(wanted+u.correction+vibration+cogff,-c.max_I,c.max_I);
         double err=set-iq;
         double limit=c.voltage_limit*(c.dc?1.:1./touch::root3);
         double bus=r.power>1.?r.power:c.bus;

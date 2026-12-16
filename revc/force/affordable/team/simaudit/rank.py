@@ -11,10 +11,10 @@ def load(motor, fam, dt=250):
 
 
 def table(motors=("micro", "gm28")):
-    data = {(m, f): load(m, f) for m in motors for f in ("touch", "hold", "gram")}
+    data = {(m, f): load(m, f) for m in motors for f in ("touch", "hold", "gram", "track")}
     cases = list(dict.fromkeys(r["case"] for r in data[(motors[0], "touch")]))
-    head = "| case | " + " | ".join(f"{m} touch | {m} hold | {m} one-gram | {m} median rel gf" for m in motors) + " |"
-    lines = [head, "|---|" + "---:|" * (4 * len(motors))]
+    head = "| case | " + " | ".join(f"{m} touch | {m} hold | {m} one-gram | {m} track | {m} median one-gram rel gf" for m in motors) + " |"
+    lines = [head, "|---|" + "---:|" * (5 * len(motors))]
     score = {}
     for c in cases:
         cells = []
@@ -22,11 +22,12 @@ def table(motors=("micro", "gm28")):
             t = [r for r in data[(m, "touch")] if r["case"] == c]
             h = [r for r in data[(m, "hold")] if r["case"] == c]
             g = [r for r in data[(m, "gram")] if r["case"] == c]
+            k = [r for r in data[(m, "track")] if r["case"] == c]
             ok = lambda rows, f: int(sum(float(r[f + "_ok"]) for r in rows))
             rel = float(np.median([float(r["gram_relative_gf"]) for r in g]))
-            cells += [str(ok(t, "touch")), str(ok(h, "hold")), str(ok(g, "gram")), f"{rel:.2f}"]
+            cells += [str(ok(t, "touch")), str(ok(h, "hold")), str(ok(g, "gram")), str(ok(k, "track")), f"{rel:.2f}"]
             score.setdefault(c, 0)
-            score[c] += ok(t, "touch") + ok(h, "hold") + ok(g, "gram")
+            score[c] += ok(t, "touch") + ok(h, "hold") + ok(g, "gram") + ok(k, "track")
         lines.append(f"| {c} | " + " | ".join(cells) + " |")
     return "\n".join(lines), score
 

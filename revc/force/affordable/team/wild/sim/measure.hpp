@@ -22,7 +22,7 @@ struct Instruments {
     Readings latest{};
     std::array<Sample,128> angle{},force{};
     int cycle=0;
-    double next=0.,a=0.,b=0.,c=0.,za=0.,zb=0.,zc=0.,returning=0.,relax=0.;
+    double next=0.,a=0.,b=0.,c=0.,za=0.,zb=0.,zc=0.,returning=0.,relax=0.,low_returning=0.;
     double white1=0.,white2=0.;
     bool clipped=false;
     Instruments(const Program& p):w(p.w),r(p.r),shaft(w.seed,19843),adc(w.seed,13456),
@@ -84,9 +84,16 @@ struct Instruments {
         returning=clamp(returning,f-.10,f+.10);
         relax+=dt/.35*(f-relax);
         double x=f/r.sensor_range;
+        double hysteresis=r.memory*(f-returning)*10.;
+        if(r.dual_N>0.) {
+            const double w2=std::min(.10,.5*r.dual_N);
+            const double fl=clamp(f,0.,r.dual_N);
+            low_returning=clamp(low_returning,fl-w2,fl+w2);
+            if(f<r.dual_N) hysteresis=r.dual_memory*(fl-low_returning)/w2;
+        }
         double raw=f*r.beta+r.bias+r.nonlin*x*x+r.temp0*u.temperature+
                 r.temp1*u.temperature*x+r.shear*u.tangent+r.offcenter*u.offset_mm*f+
-                r.memory*(f-returning)*10.+r.relax*(relax-f)+u.fault;
+                hysteresis+r.relax*(relax-f)+u.fault;
         // CIC at the controller frame rate with differential delay one.
         // Three cascaded running means prevent integrator overflow on
         // long runs. The first two noisy startup conversions are withheld.

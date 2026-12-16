@@ -52,5 +52,27 @@ def main(n=8):
             f.write(json.dumps(dict(exp="geometry", **s)) + "\n")
 
 
+def corrected(n=8, offsets=(3., -3.), errors=(0., .5, -.5, 1.)):
+    """Joint-torque sensing plus a contact-location estimate d_est = d + err
+    (e.g. from a tactile skin). The law rescales: load_scale = L/(L + d_est).
+    Calc: residual gain error = (d - d_est)/(L + d_est) ~ err/35."""
+    out = []
+    for off in offsets:
+        for err in errors:
+            tally = {k: 0 for k in c.FAMILIES}
+            for d in c.devices("development", n):
+                q = c.cheap(d).modify(rig=dict(offcenter=1. / LEVER_MM),
+                                      law=dict(load_scale=LEVER_MM / (LEVER_MM + off + err)))
+                for k in c.FAMILIES:
+                    tally[k] += family(q, k, off)["success"]
+            s = dict(exp="geometry_corrected", offset_mm=off, location_error_mm=err, alt=tally)
+            out.append(s)
+            print(json.dumps(s))
+    with open(OUT / "summary.jsonl", "a") as f:
+        for s in out:
+            f.write(json.dumps(s) + "\n")
+
+
 if __name__ == "__main__":
-    main()
+    import sys
+    corrected() if sys.argv[1:] == ["corrected"] else main()

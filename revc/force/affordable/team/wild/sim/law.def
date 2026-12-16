@@ -88,3 +88,9 @@ FIELD(trim_gate,.004)   // N, estimate needed before trim acts
 FIELD(trim_offload,0.)  // 1/s, rate at which the macro target absorbs the trim
 FIELD(trim_band,0.)     // N, macro ignores force errors smaller than this while trim is active
 FIELD(trim_handover,.5) // fraction of trim_max beyond which the macro absorbs trim
+FIELD(trim_settle,0.)   // s the request must stay within trim_step of its low-passed value (tau = settle/4) before trim acts
+FIELD(trim_step,.02)    // N, request change that counts as a new set point
+FIELD(trim_floor,0.)    // N, smallest request at which the trim may act
+FIELD(trim_decay,.02)   // s, time constant to release trim when not active
+FIELD(trim_engage,0.)   // N, trim starts only once |request - estimate| is below this (0 = no condition)
+FIELD(trim_wait,0.)     // s, engage anyway after this long in the allowed state (0 = never)

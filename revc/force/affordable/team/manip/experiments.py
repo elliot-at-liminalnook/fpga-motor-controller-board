@@ -42,6 +42,21 @@ def sweeps(name):
                              (5., 10., .3), (0., 20., 0.)):
             yield f"hpcb_gear ki={ki} ramp={ramp} db={db}", replace(h, ki=ki, ramp=ramp, deadband=db), (6, 7)
             yield f"hpcb_sea ki={ki} ramp={ramp} db={db}", replace(V["hpcb_sea"], ki=ki, ramp=ramp, deadband=db), (6, 7)
+    elif name == "robust":
+        for kc in (.02, .05, .10):
+            yield f"gm28_sl k_cal={kc}", replace(V["gm28_sl"], k_cal=kc), (6, 7)
+        for fr in (.02, .05, .10, .20):
+            yield f"cand_gimbal gain_rms={fr}", replace(V["cand_gimbal"], force_gain=fr), (6, 7, 9)
+        for d in (1, 2, 3, 4):
+            pass
+    elif name == "f7_drop":
+        for drop in (.70, .55, .40):
+            for v in ("ref", "ref_fixed", "cand_gimbal", "gm28_skin"):
+                yield f"{v} drop_to={drop}", (V[v], drop), (7,)
+    elif name == "relax":
+        for g in (0., .1, .3):
+            for v in ("cand_gimbal", "cand_gimbal_rate", "ref"):
+                yield f"{v} relax_g={g}", (V[v], dict(relax_g=g)), (6, 9)
     elif name == "f7_grip":
         for grip in (3., 4., 5., 5.5):
             yield f"gm28_sl grip={grip}", replace(V["gm28_sl"], grip=grip), (6, 7)
@@ -58,8 +73,17 @@ def main():
     for j, (label, f, fams) in enumerate(sweeps(name)):
         if not lo <= j < hi: continue
         row = dict(label=label)
+        drop = None; oo = o
+        if isinstance(f, tuple):
+            f, drop = f
+            if isinstance(drop, dict):
+                oo = dict(o); rg = np.random.default_rng(5)
+                oo["relax_g"] = np.full((len(o["m"]), 2), drop["relax_g"])
+                oo["relax_tau"] = rg.uniform(.1, 1.5, (len(o["m"]), 1)) * np.ones((1, 2))
+                if drop["relax_g"] == 0: oo.pop("relax_g"); oo.pop("relax_tau")
+                drop = None
         for k in fams:
-            r = F.SCORERS[k](f, o)
+            r = F.SCORERS[k](f, oo) if drop is None else F.score7(f, oo, drop=drop)
             a = r["success"]; rs = ref[k]["success"]
             row[f"F{k}"] = int(a.sum())
             row[f"F{k}_ret"] = round(float((a & rs).sum() / max(rs.sum(), 1)), 3)

@@ -93,16 +93,16 @@ def catalogue():
     # Drum radius chosen so 4.5 N at the contact needs about 0.3 A (design
     # rule from the band/load criterion, see MOTORS.md).
     kt = (6. - .15 * 4.) / (3300. * RPM * 10.)
-    for name, gear, eta_g, cap, usd in (("n20_10x10", 10., .79, 10., 16.95),
-                                         ("n20_30x3", 30., .70, 3., 16.95),
-                                         ("n20_10", 10., .79, 1., 16.95)):
+    for name, gear, eta_g, cap, usd in (("n20_10x10", 10., .79, 10., 26.45),
+                                         ("n20_30x3", 30., .70, 3., 26.45),
+                                         ("n20_10", 10., .79, 1., 26.45)):
         n = gear * cap
         eta = eta_g * (.95 if cap > 1 else 1.)
         r = max(.0015, kt * n * eta / 15.)
         out[name] = (m.Drive(name, 6., 4., .00025, kt, 5e-9, n, eta, r, 3300. * RPM / cap,
                              .15, .375, .75, 2 * pi / (16384. * n), 10.5 + (8. if cap > 1 else 0.)),
                      1.3e-4 if cap == 1 else 1.3e-4 / cap, usd + 1.5 + (4. if cap > 1 else 0.),
-                     "Pololu 6V HPCB table; price ASSUMED ~Pololu non-encoder N20 + $1.5 MT6701 + $4 capstan")
+                     "Pololu 6V HPCB table; Pololu #3061 10:1 HPCB $26.45 (1 pc; 22.39 at 25) cited; 30:1 price assumed equal; + $1.5 MT6701 + ASSUMED $4 capstan")
     return out
 
 

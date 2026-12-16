@@ -31,6 +31,12 @@ I = ct.c_int
 A = f.ARRAY
 
 RIG, LAW, READOUT = (lab.schema(SRC / (k + ".def")) for k in ("rig", "law", "readout"))
+# CONTROL_PIN=<build dir> pins an earlier library and the law.def copied beside it,
+# so experiments can continue while a rebuild waits in the heavy queue.
+import os
+PIN = os.environ.get("CONTROL_PIN")
+if PIN:
+    LAW = lab.schema(Path(PIN) / "law.def")
 
 
 @dataclass(frozen=True)
@@ -100,7 +106,7 @@ def build():
 
 @lru_cache
 def native():
-    obj, _ = library_path()
+    obj = Path(PIN) / "trial.so" if PIN else library_path()[0]
     check(obj.is_file(), "control bench not built; run bench.py through team/q")
     lib = ct.CDLL(str(obj))
     lib.trial.argtypes = [I, A, I, A, I, I, A, I, A, ct.c_char_p, ct.c_uint]

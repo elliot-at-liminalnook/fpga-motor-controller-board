@@ -98,3 +98,56 @@ if __name__ == "__main__":
                   r["chip"], r["deflection_mm"], r["k_N_per_mm"], r["gap_mm"], r["slope_mT_per_mm"],
                   r["noise_gf"], r["mean_45ms_gf"], r["drift_magnet_gf_per_C"],
                   r["drift_offset_gf_per_C"]))
+
+
+def dipole_bz(r, z):
+    """Normalized axial field of a point dipole at lateral offset r, height z."""
+    rho2 = r * r + z * z
+    return (2 * z * z - r * r) / rho2**2.5
+
+
+def shear_coupling(lateral_mm, gap_mm, field_mT=30., k_over_S_N_per_T=590.):
+    """Normal-force error (gf) from a lateral magnet shift (calc, dipole model).
+
+    A shear load moves the magnet sideways by lateral_mm; the on-axis Bz falls
+    by about 3 (r/z)^2 of itself. Converted to force with the spring/slope
+    ratio k/S of the chosen design (hall_mlx_soft ~590 N/T). Compensable with
+    the sensor's own Bx, By and a combined-load station calibration; the
+    uncompensated figure is reported.
+    """
+    z = gap_mm * 1e-3; r = lateral_mm * 1e-3
+    rel = 1 - dipole_bz(r, z) / dipole_bz(0., z)
+    return rel * field_mT * 1e-3 * k_over_S_N_per_T / 0.00980665, rel
+
+
+MU0 = 4e-7 * 3.141592653589793
+
+
+def wire_field_uT(current_A, distance_mm):
+    """Field of a long straight wire (Ampere's law), microtesla."""
+    return MU0 * current_A / (2 * 3.141592653589793 * distance_mm * 1e-3) * 1e6
+
+
+def pair_field_uT(current_A, spacing_mm, distance_mm):
+    """Far field of a go-and-return pair (2D line dipole): mu0 I s / (2 pi r^2)."""
+    return MU0 * current_A * spacing_mm * 1e-3 / (2 * 3.141592653589793 * (distance_mm * 1e-3) ** 2) * 1e6
+
+
+def field_to_gf(uT, k_over_S_N_per_T=590.):
+    return uT * 1e-6 * k_over_S_N_per_T / 0.00980665
+
+
+def calibration_error(deg, points, defl_mm=0.33, fmax=5.0, R=.5e-3, L=1e-3, bmax=.038):
+    """Worst relative force error (vs force, for F >= 0.05 N) and worst absolute error (gf)
+    after fitting F as a polynomial of field B through `points` equally spaced station
+    loads (calc; noise-free; the station force standard is assumed exact)."""
+    k = fmax / (defl_mm * 1e-3)
+    z0 = gap_for(bmax, R, L) + defl_mm * 1e-3          # gap at zero force
+    F = np.linspace(0, fmax, 2001)
+    B = field(z0 - F / k, R, L)
+    Fs = np.linspace(0, fmax, points)
+    Bs = field(z0 - Fs / k, R, L)
+    p = np.polyfit(Bs, Fs, deg)
+    e = np.polyval(p, B) - F
+    m = F >= .05
+    return float(np.max(np.abs(e[m]) / F[m])), float(np.max(np.abs(e)) / 0.00980665)

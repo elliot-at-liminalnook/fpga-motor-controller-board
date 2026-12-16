@@ -238,19 +238,32 @@ def _release(f, delayed):
                 st["W"] += Th.sum(1) * CT / .1
             st["za"][:] = sim.za
             sig = Fi if f.release == "current" else Fh
-            if sig is not None: st["F0"] = sig.copy()
-            if f.release in ("reading", "current"):
-                ctl.mode[:] = 2; ctl.xhold = x.copy()
+            if sig is not None and t >= T_DOWN - .05:   # baseline after the hold settles
+                st["F0"] = sig.copy() if st["F0"] is None else st["F0"] + (sig - st["F0"]) * .2
+            # switch to position hold 100 ms before descent (latched once), so the
+            # tilt-coupled reading responds to the change in carried load
+            if f.release in ("reading", "current", "rate") and t >= T_DOWN - .1 and not st.get("held"):
+                ctl.mode[:] = 2; ctl.xhold = x.copy(); st["held"] = True
             return True
         ph = st["phase"]
         # descend while phase 0
         desc = ph == 0
-        st["za"] = np.where(desc, np.maximum(st["za"] - .020 * CT, -.012), st["za"])
-        sim.za[:] = st["za"]; sim.vza[:] = np.where(desc & (st["za"] > -.012), -.020, 0.)
+        # descent speed ramps to 20 mm/s over 100 ms; detectors are blanked
+        # until 150 ms (own command history: the arm acceleration transient)
+        vd = .020 * min(1., (t - T_DOWN) / .1)
+        st["za"] = np.where(desc, np.maximum(st["za"] - vd * CT, -.012), st["za"])
+        sim.za[:] = st["za"]; sim.vza[:] = np.where(desc & (st["za"] > -.012), -vd, 0.)
+        armed = t >= T_DOWN + .15
         if f.release == "shear" and Th is not None:
             placed = Th.sum(1) < .3 * st["W"]
         elif f.release == "reading" and Fh is not None:
             placed = np.abs(Fh - st["F0"]).max(1) > .03 + 6 * f.force_rms
+        elif f.release == "rate" and Fh is not None:
+            # step detector: change over the last 30 ms, insensitive to slow
+            # surface relaxation or drift (tilt-coupled load transfer takes ~10 ms)
+            hist = st.setdefault("hist", [])
+            hist.append(Fh.copy()); del hist[:-31]
+            placed = np.abs(hist[-1] - hist[0]).max(1) > .03 + 6 * f.force_rms
         elif f.release == "current":
             # sensorless: motor-current force estimate under position hold;
             # threshold covers current noise (filtered over 1 ms) and
@@ -258,7 +271,7 @@ def _release(f, delayed):
             placed = np.abs(Fi - st["F0"]).max(1) > f.place_thr
         else:
             placed = st["za"] <= 0.
-        st["cnt"] = np.where(placed & desc, st["cnt"] + 1, 0)
+        st["cnt"] = np.where(placed & desc & armed, st["cnt"] + 1, 0)
         go = desc & ((st["cnt"] >= 3) | (st["za"] <= -.012 + 1e-9))
         st["t_rel"] = np.where(go, t, st["t_rel"]); ph[go] = 1
         # release: ramp squeeze down then open
@@ -272,7 +285,14 @@ def _release(f, delayed):
         ctl.mode = np.where(op[:, None], 1, ctl.mode)
         ctl.vref = np.where(op[:, None], -.030, ctl.vref)
         st["open_t"] += op * CT
-        stop = op & (st["open_t"] > .1)
+        # open until the own force reading shows separation (+50 ms), else a
+        # fixed 150 ms (4.5 mm); never beyond 250 ms (7.5 mm of travel)
+        if Fh is not None:
+            st.setdefault("free_t", np.zeros(B))
+            st["free_t"] = np.where(op & (Fh.max(1) < .03 + 3 * f.force_rms), st["free_t"] + CT, 0.)
+            stop = op & ((st["free_t"] > .05) | (st["open_t"] > .25))
+        else:
+            stop = op & (st["open_t"] > .15)
         ctl.vref = np.where(stop[:, None], 0., ctl.vref)
         return True
     return extra, table
@@ -310,8 +330,10 @@ def release(f, o, delayed=False):
         # early drop: lost support before the table carried it
         desc_slide = pl[ip, b] - pl[i0, b]
         early[b] = (min(v_imp[b], v_imp_prev[b]) < -.035) or desc_slide > 2 * MM
-    succ = rel_ok & ~relift & ~early
-    return dict(success=succ, released=rel_ok, relift=relift, early_drop=early,
+    # precondition "from a carried load": >= 18 mm when the descent starts
+    carried = z[i0] >= .018
+    succ = rel_ok & ~relift & ~early & carried
+    return dict(success=succ, carried=carried, released=rel_ok, relift=relift, early_drop=early,
                 impact_mm_s=-np.minimum(v_imp, v_imp_prev) / MM, t_place=t_pl)
 
 
