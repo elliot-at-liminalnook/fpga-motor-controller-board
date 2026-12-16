@@ -88,3 +88,8 @@ FIELD(acc_ready, 0.)      // valid and fresh delivery
 FIELD(acc_peak, 0.)       // largest absolute physical input to IMU this frame
 FIELD(recovered, 0.)      // force reconstructed for observation
 FIELD(compensate, 0.)     // applied correction, before force servo
+FIELD(adjustment, 0.)     // N assigned locally to periodic correction
+FIELD(repeat_error, 0.)   // N amplitude last completed cycle
+FIELD(repeat_phase, 0.)   // degrees of applied inverse model
+FIELD(repeat_block, 0.)   // periodic correction disarmed
+FIELD(face_mean, 0.)     // midpoint integral of face displacement divided by frame length, m

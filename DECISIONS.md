@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F9 · engineering experiment, December 16 UTC.** Restrict [repeating corrections](docs/rev-c/force/HARMONY.md) to a planned task with an independently observable contact response. A small adjustment can amplify physical force near a sensor cancellation. Do not apply the learning rule automatically to [external vibration](docs/rev-c/force/WALL.md). Test the end of a disturbance, unexpected frequencies, rapid contact, measurement history and load-path alignment.
+
 **D-F8 · engineering experiment, December 16 UTC.** A central post on a [light four-strip spring](docs/rev-c/force/HUB.md) and [two strings of eight gauges in total](docs/rev-c/force/TAPS.md) are worth testing against the simpler beam. Keep the main load as a direct differential voltage. Use secondary taps to account for location and lateral load. Qualify absolute force across contact shifts and temperature. Do not assume side force is precise enough for slip control. No sensor selected.
 
 **D-F7 · engineering experiment, December 16 UTC.** Measure contact force independently during oscillation. The [beam can cancel real changes](docs/rev-c/force/OSCILLATION.md) as the mass beyond it accelerates. Reduce that moving load, or [observe acceleration](docs/rev-c/force/DISTAL.md) and check orientation and delay. Keep separate limits for actual tracking and sensor error. The simulated unloaded mass fit cannot certify free space or override an overload.

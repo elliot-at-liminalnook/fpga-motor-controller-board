@@ -1,6 +1,7 @@
 #pragma once
 #include "physics.hpp"
 #include "distal.hpp"
+#include "repeat.hpp"
 #include <cstdio>
 
 namespace touch {
@@ -26,13 +27,14 @@ struct Axis {
     Distal distal;
     Feedback control;
     CurrentControl inner;
+    Repeat repeat;
     double was_surface=0.;
     unsigned stopped=0;
     int frames=0;
 
     Axis(const World& world,const Loop& law,Map magnet,Map potential,Map learned)
        : w(world), c(law), p(w,c,magnet,potential), encoder(w),
-         adc(w,c,p.i,p.h), pad(w,c), fit(c), distal(w,c,p.h), control(c,learned), inner(c) {}
+         adc(w,c,p.i,p.h), pad(w,c), fit(c), distal(w,c,p.h), control(c,learned), inner(c), repeat(c) {}
     Axis(const Axis&)=delete;
     Trace step(Frame u,double transient=0.,double search_scale=0.,double forecast=1.e5,
                double compression=-1.) {
@@ -47,7 +49,9 @@ struct Axis {
         p.work+=section.work-prior;
         if(!j) p.baseline=p.energy(u.surface);
         else if(was_surface!=u.surface) p.work+=p.energy(was_surface)-p.energy(u.surface);
-        was_surface=u.surface;
+        require(!u.surface_inc || w.face_mass>0., "continuous motion needs a contact face");
+        was_surface=u.surface+u.surface_inc;
+        p.joint.surface_rate=u.surface_inc*fs;
 
         // Read prior deliveries before any physics for this interval.
         double angle=encoder.read(j,p.angle(),p.i.a);
@@ -59,7 +63,9 @@ struct Axis {
         double adjust=pad.samples ? side_correction(c,calibrated,u.side_read) : 0.;
         require(whole(u.omit,0,1) && abs(u.foot_extra)<=1000., "motion in test input");
         double corrected=distal.observe(j*dt,calibrated+adjust,control.support.correction);
-        double amps=control.apply(u.target,angle,corrected,pad.samples>0,transient,u.withdraw!=0.,search_scale,forecast,compression)+u.current;
+        double addition=repeat.adjust(u.repeat,u.target,corrected,
+            pad.samples>0 && !stopped && (!c.belief || distal.ready) && !u.withdraw);
+        double amps=control.apply(u.target+addition,angle,corrected,pad.samples>0,transient,u.withdraw!=0.,search_scale,forecast,compression)+u.current;
         require(std::isfinite(amps) && abs(amps)<2000., "current request");
         Drive drive{};
         if(!p.ideal) drive=inner.execute(inner.prepare(adc,j,amps,control.orientation),
@@ -82,7 +88,8 @@ struct Axis {
         // A linked return mass travels -r times the carrier motion.
         // Its base offset contributes with the opposite virtual work.
         double through=0., premass=0., influence=0.;
-        double bridge=0., apparent=0., dead_load=0., guide=0.;
+        double bridge=0., apparent=0., dead_load=0., guide=0., face_mean=0.;
+        face_mean=.5*p.joint.face.z;
         const double change=(sq(u.spin)*w.counter_dx+u.spin_rate*w.counter_dy)/(1.+w.counter_arm);
         const double resistance=u.external+(w.load_mass-w.opposed)*u.base_accel+w.opposed*change;
         for(int k=0;k<steps;++k) {
@@ -100,8 +107,10 @@ struct Axis {
                 p.joint.foot_load=w.tip_mass*(u.base_accel-sq(u.spin)*p.joint.foot);
             }
             const double before=p.joint.heel;
-            p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),u.surface,back,
+            const double wall=u.surface+u.surface_inc*((k+.5)/steps);
+            p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),wall,back,
                       adc,k%int(w.refine),k);
+            face_mean+=p.joint.face.z*((k+1==steps) ? .5 : 1.);
             double t=j*dt+(k+1)*p.h;
             if(w.foot_rate) {
                 const double specific=(p.joint.heel-before)/p.h+p.joint.foot_load/w.tip_mass;
@@ -144,6 +153,8 @@ struct Axis {
             y.current_pp=e.high-e.low;
         }
         y.angle_shift=encoder.current_error;
+        y.adjustment=addition; y.repeat_error=repeat.amplitude;
+        y.repeat_phase=repeat.lead; y.repeat_block=repeat.blocked;
         y.request=u.target; y.estimated=control.est; y.sensed=sensed;
         y.apparent_accel=apparent/steps; y.guide=guide/steps;
         y.dead_load=dead_load/steps; y.counter_delta=w.opposed*change;
@@ -165,6 +176,7 @@ struct Axis {
         y.least=minimum; y.free_fraction=free_fraction/steps;
         y.carrier=p.joint.y; y.carrier_speed=p.joint.u;
         y.foot=w.beam_k ? p.joint.foot : p.joint.y;
+        y.face_mean=face_mean/steps;
         y.foot_speed=w.beam_k ? p.joint.heel : p.joint.u;
         y.beam_force=through/steps;
         y.foot_load=premass/steps;
@@ -184,7 +196,7 @@ struct Axis {
         y.q_adc=drive.q; y.d_adc=drive.d;
         y.pu=drive.pwm[0]; y.pv=drive.pwm[1]; y.pw=drive.pwm[2];
         y.max_amp=p.largest; y.heat=p.heat; y.source=p.dc; y.work=p.work;
-        y.energy=p.energy(u.surface)-p.baseline; y.loss=p.loss;
+        y.energy=p.energy(was_surface)-p.baseline; y.loss=p.loss;
         y.velocity=control.velocity; y.braking=control.braking; y.memory=control.memory;
         y.digital=stopped; y.over=pad.overload; y.witness=pad.samples;
         require(abs(p.x)<5. && abs(p.v)<1000. && p.largest<1000., "divergent state");

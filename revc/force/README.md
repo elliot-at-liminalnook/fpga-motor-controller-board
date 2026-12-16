@@ -293,3 +293,22 @@ python3 -B -m unittest revc.force.tests.test_hub revc.force.tests.test_post revc
 ```
 
 These check `radial.csv`, `hub_read.csv`, `post.csv`, `post_read.csv`, `air_gap.csv` and `fingertip.csv` under `evidence`. The final validation writes an intermediate NumPy file under `revc/out/force` for experimentation. The check never takes it as input. The separate holdout uses fresh trials, material variation and discretization within the same constitutive model. All estimates are static.
+
+### Learning a repeated grip
+
+See [periodic grip and moving calibration](../../docs/rev-c/force/HARMONY.md). Use a single BLAS thread and run the checks in sequence. Each uses the current native controller and checks its CSV outputs. They use the same averaged electrical plant except for the explicit switching readback.
+
+```sh
+python3 -B -m revc.force.harmony
+python3 -B -m revc.force.agitation
+python3 -B -m revc.force.agitation --challenge
+python3 -B -m revc.force.periodcheck --switched
+python3 -B -m revc.force.periodcheck
+python3 -B -m unittest revc.force.tests.test_repeat revc.force.tests.test_agitation
+```
+
+These reproduce `harmony.csv`, `harmony_cases.csv`, `agitation.csv`, `agitation_challenge.csv`, `period_switched.csv` and `period_valid.csv`. The full case lists except switching are also saved with suffix `_all.csv` under `revc/out/force`. For the unstable measurement example, call `harmony.play(6,harmony.Tone(80),harmony.BEAM)`. Inspect `ys[1].request`, `adjustment`, `corrected` and `actual`. Repeat with `harmony.LIGHT` and `change=agitation.EXTRA.apply`. Positive and negative use unrelated control states on identical setup histories.
+
+### An unannounced moving surface
+
+Run `python3 -B -m revc.force.unseen_motion` and repeat with `--step` to reproduce [object motion](../../docs/rev-c/force/WALL.md). The command checks `object_tone.csv` or `object_step.csv` and keeps the individual results under `revc/out/force` with suffix `_all.csv`. Run `python3 -B -m unittest revc.force.tests.test_unseen_motion` to compare the independent load and work integrals. A moving rigid boundary specifies its starting position in `surface` and continuous motion within the frame in `surface_inc`. The latter requires the two-stage fingertip with a moving face. With no increment the original simulation path remains stationary within the frame.

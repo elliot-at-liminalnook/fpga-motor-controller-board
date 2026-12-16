@@ -183,3 +183,4 @@ FIELD(foot_gain, 1.)
 FIELD(foot_bias, 0.)      // m/s²
 FIELD(foot_noise, 0.)     // rms at each conversion, m/s²
 FIELD(foot_rho, 0.)       // lag-one correlation of output noise
+FIELD(gauge_path, 0.)     // material challenge, 1 distributed stops or 2 curved saturation

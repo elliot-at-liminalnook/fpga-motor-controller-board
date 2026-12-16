@@ -19,3 +19,5 @@ FIELD(tangent_inc, 0.)   // N change over interval from external physical fixtur
 FIELD(offset_inc, 0.)    // mm change over interval, plant only
 FIELD(foot_extra, 0.)     // physical contribution to specific force at IMU, m/s²
 FIELD(omit, 0.)           // drop accelerometer packets acquired during frame
+FIELD(repeat, 0.)         // enable a preconfigured periodic correction on this segment
+FIELD(surface_inc, 0.)    // continuous motion of a physical surface during this frame, m

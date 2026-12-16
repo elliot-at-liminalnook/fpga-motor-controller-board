@@ -95,7 +95,7 @@ struct Joint {
     const bool flexible;
     Section section;
     double foot, heel, foot_load=0., beam_force=0., strain=0., beam_loss=0.;
-    double on_face=0., guide=0.,shear_x=0.;
+    double on_face=0., guide=0.,shear_x=0.,surface_rate=0.;
     double y, u, acceleration=0., transfer=0., friction=0., dissipated=0., stick=0.;
     Joint(const World& world, double step, double total)
       : w(world), split(w.series>0.),
@@ -167,7 +167,7 @@ struct Joint {
             double reaction;
             if(w.face_mass) {
                 elastic=face.reaction(pad,face.z-surface+.5*h*f);
-                actual=max(0.,elastic*(1.+w.dissipation*f));
+                actual=max(0.,elastic*(1.+w.dissipation*(f-surface_rate)));
                 reaction=face.transfer=flexible ? face.tension(foot-face.z,d-f)
                                                 : face.tension(y-face.z,b-f);
                 g=face.speed+.5*h/w.face_mass*(reaction-actual-on_face);
@@ -231,7 +231,10 @@ struct Joint {
             work+=on_face*h*f;
             lost+=energy;
         }
-        lost+=h*(w.viscous*sq(a)+(actual-elastic)*(w.face_mass ? f : b)+viscous+dry);
+        // Damping depends on indentation rate. Work across the external
+        // port uses total contact force and the speed of the object.
+        lost+=h*(w.viscous*sq(a)+(actual-elastic)*(w.face_mass ? f-surface_rate : b)+viscous+dry);
+        if(surface_rate) work+=h*actual*surface_rate;
         work+=external*h*b;
         acceleration=(finger.end-u)/h;
         y+=h*b;

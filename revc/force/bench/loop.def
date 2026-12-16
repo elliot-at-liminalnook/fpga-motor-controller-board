@@ -144,3 +144,11 @@ FIELD(belief, 0.)         // fraction of estimated inertia to subtract
 FIELD(bounds, 0.)         // N, clamp each correction if positive
 FIELD(max_age, 0.0003)    // s since last receipt
 FIELD(trim_hz_foot, 0.)   // optional low pass filter on the correction
+FIELD(period, 0.)         // complete 50 us intervals in the intended cycle
+FIELD(period_gain, .34)   // per-cycle correction fraction
+FIELD(period_lead, 0.)    // assumed local inverse phase in degrees
+FIELD(period_delay, .000325) // time of pressure observation relative to current midpoint
+FIELD(period_bound, .035) // maximum size of the added local target in N
+FIELD(period_guard, .18)  // inhibit correction on large departures from intent
+FIELD(period_auto, 0.)    // adapt phase from measured fundamental
+FIELD(cal_path, 0.)       // Hz, optional path-dependent reversal estimate

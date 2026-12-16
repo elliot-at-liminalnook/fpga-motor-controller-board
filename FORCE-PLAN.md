@@ -52,6 +52,8 @@ Move effort between experiments when results warrant it. Preserve the review win
 
 Keep the contact shifts, drift and independent shear estimates from the [spring](docs/rev-c/force/HUB.md) and [voltage tests](docs/rev-c/force/TAPS.md) in the sensing comparison. Carry the lateral uncertainty into grip control. Distinguish repeatability on a fixed contact from absolute load after a shift.
 
+Keep static trials and [motion under a reference weight](docs/rev-c/force/HARMONY.md) separate. Test the [25 micrometre bump](docs/rev-c/force/WALL.md) alongside predictable repeating commands. A fast repeating response does not bound an impact.
+
 ## Rapid tracking must survive an external force check
 
 Keep the 80 Hz [sensor cancellation](docs/rev-c/force/OSCILLATION.md) and the [setdown after carrying](docs/rev-c/force/SETDOWN.md) among the failure cases. Compare sensing less mass and measuring acceleration. Separate visibility, actual tracking, planned motion and unannounced disturbances. Recheck any fast actuator against protection limits.
