@@ -93,3 +93,6 @@ FIELD(place_weight, 0.)    // N estimate at the start of commanded descent
 FIELD(place_fast, 0.)   // N, estimated vertical load for velocity
 FIELD(place_slow, 0.)   // N, estimated vertical load for placement check
 FIELD(place_direct, 0.) // original raw ten millisecond criterion
+FIELD(feel_m, 0.)          // m of requested displacement inside the travel bound
+FIELD(view_tick, 0.)       // acquisition frame number on a delivered optical sample
+FIELD(view_m, 0.)          // indicated object displacement on a delivered sample

@@ -27,3 +27,6 @@ FIELD(orient_b, 1.)
 FIELD(whole_corr, 0.)      // lag-one correlation for averaged voltages
 FIELD(whole_a, 0.)         // N, persistent bias in left total shear reading
 FIELD(whole_b, 0.)         // N, persistent bias in right total shear reading
+FIELD(whole_change, 100.)  // s, optional zero shift on current and later acquisitions
+FIELD(whole_da, 0.)        // N left
+FIELD(whole_db, 0.)        // N right

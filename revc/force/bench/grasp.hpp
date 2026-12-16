@@ -122,6 +122,10 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
         steering.receive(l,h,cl,cr);
         if(mode.arm || settings.bind) {
             auto packet=meter.observe(j+1,state,l.corrected,h.corrected);
+            if(packet.tick && packet.optic) {
+                state.view_tick=packet.tick;
+                state.view_m=packet.travel;
+            }
             if(mode.arm) {
                 pilot.report(state);
                 pilot.receive(packet);

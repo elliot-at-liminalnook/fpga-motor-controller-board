@@ -408,3 +408,14 @@ python3 -B -m revc.force.tap_lift --cap
 python3 -B -m revc.force.handoff
 python3 -B -m unittest revc.force.tests.test_handoff revc.force.tests.test_setdown
 ```
+
+To repeat the [missing support and sensor drift trials](../../docs/rev-c/force/CHECK_SUPPORT.md), run these four commands. All operate on the same offline simulator.
+
+```bash
+python3 -B -m revc.force.support_test
+python3 -B -m revc.force.support_band
+python3 -B -m revc.force.support_drift
+python3 -B -m unittest revc.force.tests.test_support_test
+```
+
+Use `support_test.run(s, FILTER, ACTIVE, 1500., "step", trace=True)` after `s=FILTER.scene(4, NEW)` with names from `support_test`. The first three outputs give the summary, generated test and executed trajectory. Change `ACTIVE` to `replace(ACTIVE,period=600)` for the high-frequency failure. Inspect actual height, table reaction, both delivered sensor readings and applied wrist movement. The authorization check can only make the primary decision stricter.

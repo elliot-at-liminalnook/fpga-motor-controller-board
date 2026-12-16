@@ -1,6 +1,6 @@
 # A good squeeze can hide a bad release
 
-**Keep a quick estimate for moving the hand and a slower one for deciding whether to open.** A simulated finger could hold a precise grip yet read the weight of its load too poorly to release it on the table. Replacing an optimistic sideways reading with one derived from the proposed gauges prevented release on all six initial objects. Averaging the measurements recovered 17 of 18 placements with the lower-cost readout and 18 of 18 with seven precision channels. A change in the sensor zero can still fool both versions.
+**Keep a quick estimate for moving the hand and a slower one for deciding whether to open.** A simulated finger could hold a precise grip yet read the weight of its load too poorly to release it on the table. Replacing an optimistic sideways reading with one derived from the proposed gauges prevented release on all six initial objects. Averaging the measurements recovered 17 of 18 placements with the lower-cost readout and 18 of 18 with seven precision channels. [A change in the sensor zero](CHECK_SUPPORT.md) can still fool both versions.
 
 ## The same spring measures squeezing and weight with very different precision
 

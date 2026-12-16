@@ -21,8 +21,11 @@ class Policy:
     gain:float=.011
     extra:float=.10
 
-    def scene(self,i,seed=NEW):
-        s=carry(i,seed,self.meter.install)
+    def scene(self,i,seed=NEW,setup=None):
+        def apply(scene):
+            self.meter.install(scene)
+            if setup:setup(scene)
+        s=carry(i,seed,apply)
         s.rule.update(place_velocity_tau=self.velocity,place_check_tau=self.evidence,place_ratio=self.gain)
         return s
 
@@ -69,7 +72,14 @@ def branch(s):
     low,stop=s.plan.marks()[2:4]
     history=s.run(end=low)
     note=gate(history)
-    if note.accept():
+    return finish(s,history,note.accept()),note
+
+
+def finish(s,history,accepted):
+    low,stop=s.plan.marks()[2:4]
+    need(len(history.block)==low and (not accepted or gate(history).accept()),
+         "release requires primary clearance")
+    if accepted:
         g=s.run()
     else:
         end=low+FS//10
@@ -82,7 +92,7 @@ def branch(s):
         g=hold.run(end)
     for initial,complete in zip(history,g):
         need(np.array_equal(initial,complete[:low]),"prefix changed after gate")
-    return g,note
+    return g
 
 
 def record(s,policy,bias=0.,fault=""):

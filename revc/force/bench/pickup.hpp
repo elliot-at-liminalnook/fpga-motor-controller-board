@@ -76,8 +76,9 @@ public:
         if(tick%int(s.sample)) return {};
         const int index=tick/int(s.sample);
         if(tick*dt<s.seized) {
-            l=transducer(a,za,s.whole_a);
-            r=transducer(b,zb,s.whole_b);
+            bool shifted=tick*dt>=s.whole_change;
+            l=transducer(a,za,s.whole_a+(shifted ? s.whole_da : 0.));
+            r=transducer(b,zb,s.whole_b+(shifted ? s.whole_db : 0.));
         }
         a=b={};
         bool read=index%int(s.flow)==0;
