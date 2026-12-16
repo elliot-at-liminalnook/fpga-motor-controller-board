@@ -63,4 +63,16 @@ The [history inventory](../../../revc/force/evidence/loaded_step.json) covers 93
 
 Of 48 repeated signed changes, one overall outcome changed. On fixed article 54 in the first group, the +0.1 gf test went from 0.02596 to 0.02483 gf error across a 0.025 gf boundary. On marked article 49 in the second group the largest shift in the paired error was 0.07777 gf. Both resolutions failed. Do not rely on the last decimal place of a sub-gram result.
 
-[Scoring tests](../../../revc/force/tests/test_loaded_step.py) · [Sensor tests](../../../revc/force/tests/test_discern.py) · [Original 1 gf lift](LEVEL.md)
+## Finer time steps changed one decision twice
+
+The [follow-up](../../../revc/force/evidence/step_resolution.csv) repeated three cases with 1, 4, 8 and 16 times the original internal integration rate. Each uses its own unchanged-command partner. The 1× and 4× histories match the original signals exactly. At 0.1 gf the accepted change error is 0.025 gf.
+
+| Trial | Quantity in gf | 1× | 4× | 8× | 16× |
+|---|---|---:|---:|---:|---:|
+| Fixed 54, +0.1 | Actual change error | 0.025958 | 0.024831 | 0.025000 | 0.025757 |
+| Marked 49, +0.1 | Error after subtracting unchanged motion | 0.113615 | 0.035849 | 0.029604 | 0.031178 |
+| Fixed 34, −0.1 | Error inferred by the controller | 0.023688 | 0.027046 | 0.024464 | 0.022187 |
+
+The complete verdict on 54 changed from fail to pass, pass and fail. The unrounded 8× error was 0.02499958946 gf, barely inside the limit. Count that case as numerically unresolved. Article 49 failed even at its best resolution. On 34 the controller would accept the change at three of four rates even though the object never received the right size change. Avoid predicting the outcome from the controller's own reading. These three cases were deliberately selected for sensitivity. The original table keeps its original grid.
+
+[Repeat all 12 pairs](../../../revc/force/step_resolution.py) · [History checks](../../../revc/force/tests/test_step_resolution.py) · [Scoring tests](../../../revc/force/tests/test_loaded_step.py) · [Sensor tests](../../../revc/force/tests/test_discern.py) · [Original 1 gf lift](LEVEL.md)
