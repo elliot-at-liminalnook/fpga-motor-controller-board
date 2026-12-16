@@ -1,0 +1,3945 @@
+{
+  "inputs": {
+    "bridge": "f34b64361633a485827c54b1ada40ac6ff6ebaf1856ef17460b8793762b074d5",
+    "build": {
+      "options": [
+        "g++",
+        "-O2",
+        "-std=c++17",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-fPIC",
+        "-shared"
+      ],
+      "sources": {
+        "revc/out/force/wet_kit/force/wrist/difference.hpp": "4c32422d7fcd5bcaa16f23d9cef36b66e8f15ac558993fcc0f841d9be96c1332",
+        "revc/out/force/wet_kit/force/wrist/direction.hpp": "a37b0c58df2e5c7d33b93203f5e0fcd780963816f582a17faa5482aca674d802",
+        "revc/out/force/wet_kit/force/wrist/feather.hpp": "c4ab631664f4ef1d6f0ef47260b000b969c6fdd6423617e55294873b72441ac7",
+        "revc/out/force/wet_kit/force/wrist/interrupter.hpp": "e59d28f13074c31338b2e3ea56f5ddda6cbc345b19471bc8e40928eecccc3c40",
+        "revc/out/force/wet_kit/force/wrist/pitch.hpp": "8aa549d9553d639195d8db2b2ebd5e895429f40981762087d00e1b360b6e9213",
+        "revc/out/force/wet_kit/force/wrist/readout.def": "e5e0a6f42a111043de53490e5a7bc3382a6baee7b4247ff82a13d5de2b33ce8b",
+        "revc/out/force/wet_kit/force/wrist/return.hpp": "93de7ff2dd34bda91b8a5d1ef70ecadaed23f95072e96991e21be2f513fd081e",
+        "revc/out/force/wet_kit/force/wrist/seek.def": "e034511a9e17cdf86fa5bc10b56c916d61b51141d4a0c7f1ea8283fc96d97d38",
+        "revc/out/force/wet_kit/force/wrist/shadow.hpp": "2cd7edd843eb38d7e17e284d130020ea34f104edb45a22b8c20b9143c0018eba",
+        "revc/out/force/wet_kit/force/wrist/sight.hpp": "f4cc62907752404c13522ed19a5c5b87abd0b6eda78041f843c41c4e46623b2d",
+        "revc/out/force/wet_kit/force/wrist/stand.cpp": "db5a10dcfbc7fbc9c6ba8825628f5252a23bb55e6842ec867e6924326b16d52e",
+        "revc/out/force/wet_kit/force/wrist/stylus.def": "70a0b50677d3220da655b8e27ab4aeaf09baac8fb6bfc0e25af7feed97e657bd",
+        "revc/out/force/wet_kit/force/wrist/stylus.hpp": "17675f624fd8747485ad5eabd143e962a1a740d8bf3e36bc07a2377d536d6cdc",
+        "revc/out/force/wet_kit/force/wrist/water.hpp": "f34b64361633a485827c54b1ada40ac6ff6ebaf1856ef17460b8793762b074d5",
+        "revc/out/force/wet_kit/plant/loadcell.hpp": "f26ae29a8320e0b2de43ed50410dbbd59443ddc3a5e65b7b96c47134eb3442bf"
+      },
+      "version": "g++ (GCC) 16.2.1 20260810"
+    },
+    "family": "5a6a4d6b719ee9fc584717079adc190d826d42a5c745f5c628f7259d45e4a05b",
+    "feeder": {
+      "assembly": {
+        "frame": "7016389d7b2908dce3a0ef746b5d17100f6aefa7f3a5f18cef58c137045a8c15",
+        "panel": "4e3b5a2389eeebd2a1a036135eea6a9811b8cf27c67ccb8c8ad22a2d69b0e6a9",
+        "seed": 921378,
+        "spring": "919a0da0f5636162475473085ac90fb07a6522843405b6bb80db6b233e79fc7f"
+      },
+      "build": {
+        "options": [
+          "g++",
+          "-O2",
+          "-std=c++17",
+          "-Wall",
+          "-Wextra",
+          "-Werror",
+          "-fPIC",
+          "-shared"
+        ],
+        "sources": {
+          "revc/out/force/feather_kit/force/wrist/difference.hpp": "4c32422d7fcd5bcaa16f23d9cef36b66e8f15ac558993fcc0f841d9be96c1332",
+          "revc/out/force/feather_kit/force/wrist/direction.hpp": "a37b0c58df2e5c7d33b93203f5e0fcd780963816f582a17faa5482aca674d802",
+          "revc/out/force/feather_kit/force/wrist/feather.hpp": "c4ab631664f4ef1d6f0ef47260b000b969c6fdd6423617e55294873b72441ac7",
+          "revc/out/force/feather_kit/force/wrist/interrupter.hpp": "e59d28f13074c31338b2e3ea56f5ddda6cbc345b19471bc8e40928eecccc3c40",
+          "revc/out/force/feather_kit/force/wrist/pitch.hpp": "8aa549d9553d639195d8db2b2ebd5e895429f40981762087d00e1b360b6e9213",
+          "revc/out/force/feather_kit/force/wrist/readout.def": "f6850ac9129761357500461dc51fcc3be79bc86313fac35f068bf3e6a705be70",
+          "revc/out/force/feather_kit/force/wrist/return.hpp": "93de7ff2dd34bda91b8a5d1ef70ecadaed23f95072e96991e21be2f513fd081e",
+          "revc/out/force/feather_kit/force/wrist/seek.def": "e034511a9e17cdf86fa5bc10b56c916d61b51141d4a0c7f1ea8283fc96d97d38",
+          "revc/out/force/feather_kit/force/wrist/shadow.hpp": "2cd7edd843eb38d7e17e284d130020ea34f104edb45a22b8c20b9143c0018eba",
+          "revc/out/force/feather_kit/force/wrist/sight.hpp": "f4cc62907752404c13522ed19a5c5b87abd0b6eda78041f843c41c4e46623b2d",
+          "revc/out/force/feather_kit/force/wrist/stand.cpp": "db5a10dcfbc7fbc9c6ba8825628f5252a23bb55e6842ec867e6924326b16d52e",
+          "revc/out/force/feather_kit/force/wrist/stylus.def": "70a0b50677d3220da655b8e27ab4aeaf09baac8fb6bfc0e25af7feed97e657bd",
+          "revc/out/force/feather_kit/force/wrist/stylus.hpp": "32aeb67a9586ab7cca63014bef2ac1f6589698ade249ce7be84b06abe7e17597",
+          "revc/out/force/feather_kit/plant/loadcell.hpp": "f26ae29a8320e0b2de43ed50410dbbd59443ddc3a5e65b7b96c47134eb3442bf"
+        },
+        "version": "g++ (GCC) 16.2.1 20260810"
+      },
+      "continuation": "cc32f8a2067cc0bfe26f31e3fdc75e87dba9547230678a77b00baf3e2bba9d27",
+      "controller": "c4ab631664f4ef1d6f0ef47260b000b969c6fdd6423617e55294873b72441ac7",
+      "conversion": [
+        "2cd7edd843eb38d7e17e284d130020ea34f104edb45a22b8c20b9143c0018eba",
+        "f4cc62907752404c13522ed19a5c5b87abd0b6eda78041f843c41c4e46623b2d"
+      ],
+      "criteria": "7e450f39eb59f401892602168077a122c9284fd3b8871a7c437f21996da75d0a",
+      "guide": "d77f98c26079831356cef849e2326c56838823daa2dc8392c245e8678c1aabc9",
+      "optical": "4706ff468740ef437f9c9658c6ababacc67ddabc121732271d5268799b919ca0",
+      "renewal": "fbd612a831d13b7c8cabc80925a860487562fbe18da0bd6636785a4c3f2f0715",
+      "ruler": "8f7bb4c07ce2bfa1b72bb56ad3fda4a3377e2847cdf9a376df8bd49258a777d3",
+      "sampling": "345935bf336eba8746a1cad4d2ed956efda71955c92a0a2ae945a72a15eb3341",
+      "scoring": "70c2b99a3f5b1ceb9ba21a1de4ec4c48b719f20c8177f34db2ebb38c79f931b1",
+      "sensor": "e59d28f13074c31338b2e3ea56f5ddda6cbc345b19471bc8e40928eecccc3c40",
+      "tilt": "5808710de14a738b7d16d3f005fd31230f18435fe6e994c37979aa081c033b4b"
+    },
+    "procedure": "682242bce705570088edd1ad0fc3f089bd1d3f38c9eb831d9cd0b0934d287bf8",
+    "study": "24ccb753cee2dc39928290c6b9e8f69fa4a1470ff756ee2c383fd4953656756f"
+  },
+  "runs": [
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009471920150994073,
+          "impulse_nNs": 4.774301207198864e-09
+        },
+        "frame": {
+          "beam_mg": 2.62546957,
+          "block_mNm": 59.1407714,
+          "coating_mg": 10.549697,
+          "disk_mg": 37.5831276,
+          "effective_mg": 73.9137132,
+          "extra_mNm": 11.9967023,
+          "gage_um": 245.302187,
+          "grams": 0.00706857191,
+          "k_N_m": 48.3201269,
+          "length_mm": 9.54939991,
+          "lid_mNm": 62.6565491,
+          "local_um": 0.751268952,
+          "nominal_hz": 128.683141,
+          "old_requires_um": 324.722657,
+          "peak_MPa": 2.03907425,
+          "pitch_mNm_rad": 7660.15244,
+          "predicted_gf": 0.985456336,
+          "rate_mNm": 12.4315834,
+          "rib_mg": 14.6321663,
+          "roll_mNm_rad": 80.6431411,
+          "size": "instrument",
+          "t_um": 48.5268265,
+          "tilt_deg": 0.216949222,
+          "width_mm": 0.976545941,
+          "z_mm": 4.0462139
+        },
+        "gate": {
+          "filtered_peak_gf": 0.07453554,
+          "offset_gf": 0.0410325087,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.177107614
+        },
+        "hot": 0.9999886240963926,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "65ca0458ca51b93d5657a625ae302ed12f39be2ed921b7f19281d38007547f29",
+        "result": "9173261fa55db7003a07376e422985764d14be18012804bbc16bc42182045f8c"
+      },
+      "device": 0,
+      "signals": [
+        {
+          "case": 0,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "586db3d5d41c291a0d62d48cbc2fed10b985e2b3e70c12434af35dd6d2859b1f",
+          "setting": "0a4024958bc8d133c4c2303a547ef12bc1bac376a34c7c102b39576bdc4807ce"
+        },
+        {
+          "case": 1,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "af5f8f5eaafb53f5ac18d2d7b837aa7dde78520c2afe7dc705b49b0e8d2f8838",
+          "setting": "8517ca4109c2c7eba4cbb9036634879a7c6bd4392dff6a267e13f86fcd2f0ac8"
+        },
+        {
+          "case": 2,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "b69e693e7a24fcb05b35826fc385862f62e8870da5b1b3c78c8cf0cea4b60da4",
+          "setting": "8c55355626d11236a67c7b5bbb2c8ee47d46cb8fdbe9ed0f42a37bbf5bcb728f"
+        },
+        {
+          "case": 3,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "82baa9ea665fbedb82bf18502f7574867c40ab5e597018bd6a68b75c937359c2",
+          "setting": "b19ea4cf078c4ebe0916e8884d890b0268787d717754fead0dd395f788db96db"
+        },
+        {
+          "case": 4,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "b31ad156590a3c5bf2a2ffc789f4b1634470a03c7de1c45d905c4a01bbfc2857",
+          "setting": "ba81007ffa1a095dce805a0a41a95066cd60ec5f82f816aa3df1d92c118a7807"
+        },
+        {
+          "case": 5,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "8259677843c24453dffbc870fa06afe6256ef5be7c03b22f8fa89d835caa94e4",
+          "setting": "aff07eafaaa3ecfc97bacbaf5a4b19a40537e2a46af8016ea9464bef6428faba"
+        },
+        {
+          "case": 6,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "c729e40d58604e579bdd83c81a297a071f96f9bb23fd11a9e3b20028e2831cbf",
+          "setting": "d430e43ba62faae0120ea0fe1ceb48a4280f11369f30c0e17f640856cc03f36f"
+        },
+        {
+          "case": 7,
+          "commands": "be59b5cd9022efdbc8d4f58ad13c881f80808967a9ee96ed199f88d5c278e357",
+          "response": "a941eac5211d3ff10865a1434466260e99aa06893182a65b3604a94a8ec5ac99",
+          "setting": "a7da7b06442fd5b063e06994c03088ebeeda013b70a4f14f6e101ce371819b35"
+        },
+        {
+          "case": 8,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "a62886b30f97b25e2e2e2ebdc34a0a9149144230d1439bdff3620a8864a47f22",
+          "setting": "821f3f11de2c3f6da5c4e3285f10ff0df6aeab2bf9aca4a181aab5a85a61185c"
+        },
+        {
+          "case": 9,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "526d13d36516b5cc160524882e4d4f4bb8da0635192a86e676246cbd846afd9b",
+          "setting": "8517ca4109c2c7eba4cbb9036634879a7c6bd4392dff6a267e13f86fcd2f0ac8"
+        },
+        {
+          "case": 10,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "a47ab3e8078ecc0c31d0cfd75c73da93bdd83cca710b400e5159621f7e01f09a",
+          "setting": "d430e43ba62faae0120ea0fe1ceb48a4280f11369f30c0e17f640856cc03f36f"
+        },
+        {
+          "case": 11,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "5f279d19d41a353375c27b7210e10712576fe39932e98b8b295d165af91974f6",
+          "setting": "8517ca4109c2c7eba4cbb9036634879a7c6bd4392dff6a267e13f86fcd2f0ac8"
+        },
+        {
+          "case": 12,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "3e9a88c936bb665dd66031541989d2d7ce2b1b1ae98789527f41078801dcf9f2",
+          "setting": "d430e43ba62faae0120ea0fe1ceb48a4280f11369f30c0e17f640856cc03f36f"
+        },
+        {
+          "case": 13,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "9cc8c6835186818961cb1dd323faba89e8b7f104bd95b507907bc8fcd4a64398",
+          "setting": "500d60ae29ffdee11ce5b190467916fb4d2e35fa8b50b7465efe63987b6bbd22"
+        },
+        {
+          "case": 14,
+          "commands": "eed2f13e443142b2cd92927cddb8329e85c226c60189fb17cb39850b4af9b98e",
+          "response": "44e3ecfed143a3c82d80d2b69427f0e41ea83bb466feb2b122eefb40ce34b705",
+          "setting": "b2e13df6080e1824f3111a1764c0492333923cbaa99f9ca754772311d8ee4ac4"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.00798336135480332,
+          "impulse_nNs": 4.266928471793538e-09
+        },
+        "frame": {
+          "beam_mg": 2.85150563,
+          "block_mNm": 63.2092329,
+          "coating_mg": 11.1262877,
+          "disk_mg": 38.5169106,
+          "effective_mg": 83.05472,
+          "extra_mNm": 18.164928,
+          "gage_um": 251.396918,
+          "grams": 0.00767713055,
+          "k_N_m": 66.1697307,
+          "length_mm": 9.48313339,
+          "lid_mNm": 50.1082627,
+          "local_um": 0.93940435,
+          "nominal_hz": 142.058641,
+          "old_requires_um": 237.127155,
+          "peak_MPa": 2.58803601,
+          "pitch_mNm_rad": 9007.89852,
+          "predicted_gf": 1.34948694,
+          "rate_mNm": 18.7604556,
+          "rib_mg": 14.9579069,
+          "roll_mNm_rad": 101.595395,
+          "size": "instrument",
+          "t_um": 51.6460254,
+          "tilt_deg": 0.143761027,
+          "width_mm": 1.00352716,
+          "z_mm": 4.01836404
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0866719701,
+          "offset_gf": 0.0450994627,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.222357093
+        },
+        "hot": 0.9919652468631037,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "48040f128fbcdcba0c441d0d365a6e7c246749d518fa96fc56c50ad9d11798a0",
+        "result": "c26c7fefccf4ed71474d3538eb737af6f0853d02c1679e37dbc2ea82c968ee3f"
+      },
+      "device": 1,
+      "signals": [
+        {
+          "case": 15,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "1d853b9b8a339f70f87ee0941efa64e2c537e32e16d85a88ac17972346bee716",
+          "setting": "f87399daba3eeacfc92bec206ba2fa2ca4f586faef7cd03ba0dad1ffd38a853f"
+        },
+        {
+          "case": 16,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "32561729b95221d35744acc17343e6d7056a1a04878646b1e390048524cfd688",
+          "setting": "328970574d26f5c1d37cfcd097bbf743115bd131d29f829e42f0b2c567e21e72"
+        },
+        {
+          "case": 17,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "45a073fbdd3831f7c230ab1580e2a0962297f924301b5362ab8f029cd763f6be",
+          "setting": "dfe2f2c31436b73c6dcf24fe3badc6a920110b4d2d4ab931a90e709be1d9736c"
+        },
+        {
+          "case": 18,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "559185a722ab85e191feb3982f343abcafc391ab0f69e555b8b3ae600082bb52",
+          "setting": "f5b9af2672f7ded3d5cbe7bfada364f0ed6c84737ef772e94fc674aff6b30c2f"
+        },
+        {
+          "case": 19,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "125f015fe9e1f1ded1dd672e26cf44c9fb49b9caeb2cc4ff5ff84c6dfb9d0be0",
+          "setting": "77240f62e63330e7b558c3c9fd9dadbbacfa4a7fdad0667864c15ec97058832a"
+        },
+        {
+          "case": 20,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "6c955dfcda10fa036ef3ed9465dd931e9f5a097fd7a2d5df5d6f4b88abb88c15",
+          "setting": "66f2115672f92d849759161170eda5ca5198efa4f68e809ff1fc5488a34ff6df"
+        },
+        {
+          "case": 21,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "d8f241c4748c8888bfffc6a121329f5339e8219030dbc61b8c08471c53fac015",
+          "setting": "6788c18643dfcc386f23b43a8df7e3ed706d1cd5f0c3344e886b6bacaf69edf9"
+        },
+        {
+          "case": 22,
+          "commands": "5f9b0ebbe7b084fd60e6b41830e4bea85def99742f0c80ce43a30d7d3d2d8d12",
+          "response": "b577e8847963732927602c144d2839c86c5fadd47b00dd4d899589b0f8355bac",
+          "setting": "b9b59e668abd4a3c5663a45f18558a1adb2e492c5fa85f8bf6de61cba1bb12a9"
+        },
+        {
+          "case": 23,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "dafb0233dbf1b8f709028919d13fcb8f81e0e1bff345687eb1d9feb97ef3c0bd",
+          "setting": "9fa48e7abbb6bc266a5cd2590c261c8229ddc7f95f76d184a63a21340ebfbab3"
+        },
+        {
+          "case": 24,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "216ded7badb5b92d7b3f6a6a3d6e941da062493740244d7b6354d1acf1b4bfb1",
+          "setting": "328970574d26f5c1d37cfcd097bbf743115bd131d29f829e42f0b2c567e21e72"
+        },
+        {
+          "case": 25,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "3a0b4918df25ed3e223c1eeb902c41b85a2e02ae3b209040caa9a25300ea07bc",
+          "setting": "6788c18643dfcc386f23b43a8df7e3ed706d1cd5f0c3344e886b6bacaf69edf9"
+        },
+        {
+          "case": 26,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "d4007ce1a00104b49f46b5e72478898abad000a46f7d8cda9354725c1c55c12c",
+          "setting": "328970574d26f5c1d37cfcd097bbf743115bd131d29f829e42f0b2c567e21e72"
+        },
+        {
+          "case": 27,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "a8806836f74286ccedd2ad54a02084b8268c4d9ff23a8f68a35859b56293f112",
+          "setting": "6788c18643dfcc386f23b43a8df7e3ed706d1cd5f0c3344e886b6bacaf69edf9"
+        },
+        {
+          "case": 28,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "2f85bbd18b84a2b9da669d9823bf9d71db38a03961ae2a43bdb04dc29de192e0",
+          "setting": "143a2d6d5c09e44d5b0a64264b8afd30a6298466a897d068456aaf8252862e80"
+        },
+        {
+          "case": 29,
+          "commands": "4d8f93dbca7dc7ea379e5b3909c2fd301b2f431a1119d0ae26914161754103f9",
+          "response": "aaf12f00587fcc21c67521c3e0f107dca3598fbd0194aaa8a9fff5f5a043b733",
+          "setting": "9bc2259b9b26348d1273e214e25dadf6e7efb3ec6846507709d9d88759b9eadf"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.008802692057913175,
+          "impulse_nNs": 9.43382945004477e-09
+        },
+        "frame": {
+          "beam_mg": 2.92635852,
+          "block_mNm": 64.0608272,
+          "coating_mg": 14.6755393,
+          "disk_mg": 38.2381788,
+          "effective_mg": 81.0854516,
+          "extra_mNm": 17.0053475,
+          "gage_um": 249.577656,
+          "grams": 0.00787865756,
+          "k_N_m": 63.4799298,
+          "length_mm": 9.46103429,
+          "lid_mNm": 59.7490612,
+          "local_um": 0.78782694,
+          "nominal_hz": 140.820824,
+          "old_requires_um": 247.174816,
+          "peak_MPa": 2.23572158,
+          "pitch_mNm_rad": 8875.45289,
+          "predicted_gf": 1.29463027,
+          "rate_mNm": 17.5766669,
+          "rib_mg": 14.875282,
+          "roll_mNm_rad": 108.688682,
+          "size": "instrument",
+          "t_um": 51.0830557,
+          "tilt_deg": 0.153443333,
+          "width_mm": 1.043652,
+          "z_mm": 4.03737365
+        },
+        "gate": {
+          "filtered_peak_gf": 0.058987707,
+          "offset_gf": 0.0318638115,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.131426488
+        },
+        "hot": 1.034803612854754,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "de4433cdb62fe486abc5c947df9b256b3baddd9b2c50a1ccdded40e104054aca",
+        "result": "bf976de61b8c569e7c875d0cc2329338746cb787e40ab8dd5e8377e380909971"
+      },
+      "device": 2,
+      "signals": [
+        {
+          "case": 30,
+          "commands": "d9fede4bca1d570f107939dd76a7a9e36f9c96ec7269cca8d66e28cfa3ea1b21",
+          "response": "43bc0986b8c66df187b60786e4aff38c67ca7263a1b1f13a816c9823f38b3f8d",
+          "setting": "65d1456bb2b48ca72a7585fecdcb156a5cfe063db358fe1646a72a1e668cc54a"
+        },
+        {
+          "case": 31,
+          "commands": "d9fede4bca1d570f107939dd76a7a9e36f9c96ec7269cca8d66e28cfa3ea1b21",
+          "response": "0b49fd66c2c771ea61a49829cb0171fc4b476699b0a38131ac1eecefa47beca8",
+          "setting": "88ce0b4194b034f513f66c9d82e455133f6729c87b3873aeb9a03e0ada6b439a"
+        },
+        {
+          "case": 32,
+          "commands": "d9fede4bca1d570f107939dd76a7a9e36f9c96ec7269cca8d66e28cfa3ea1b21",
+          "response": "8c7750f4dfdca73d23b6d7b0471ac03063a0a57c8a31dd8fd9baafe80612788f",
+          "setting": "f3dd94a9a5307848ba1770ea3552e46686ea6cff14a6fb9591fc52b9a0372e33"
+        },
+        {
+          "case": 33,
+          "commands": "d9fede4bca1d570f107939dd76a7a9e36f9c96ec7269cca8d66e28cfa3ea1b21",
+          "response": "aa8650106a3486222a16db0eaed2f6d67c668ecff5ca726e816751a71fa1d9f8",
+          "setting": "db5823658887b9355303529d9f958f8f66dd6c188c27f2b133b83181c4706456"
+        },
+        {
+          "case": 34,
+          "commands": "d9fede4bca1d570f107939dd76a7a9e36f9c96ec7269cca8d66e28cfa3ea1b21",
+          "response": "d1078c284c6632a8855a8b35955025ba07cd564bec724d6f86c759b609c382c8",
+          "setting": "a4dbbcd733d91cf65d94d604767b831c7c4c3a44198c09da2a2d3170dd18c7a7"
+        },
+        {
+          "case": 35,
+          "commands": "d9fede4bca1d570f107939dd76a7a9e36f9c96ec7269cca8d66e28cfa3ea1b21",
+          "response": "cd445f7243851bacf55520bbaee97ae3175e35db024fde19b224a3f060a7123e",
+          "setting": "d62f026cb7a9774644f8eff28b5c937539ecd5919bd6f6e2156e5584cd8db58d"
+        },
+        {
+          "case": 36,
+          "commands": "d9fede4bca1d570f107939dd76a7a9e36f9c96ec7269cca8d66e28cfa3ea1b21",
+          "response": "d29aff06fc52142f561dee9ad8120ec4850c87f93590961f05b4c9c43f1bd498",
+          "setting": "c921f0074775a1bf7105fe0cab268d61c693fba9917fa737fc38f547879f90de"
+        },
+        {
+          "case": 37,
+          "commands": "bd7c30b97d26a407dc8d37c2759df8f4502636937763ef32d06ed2a81b0389df",
+          "response": "0ed488420c00860009acafc884dd1aa200ce95620c709b8d12a6796209fd61c1",
+          "setting": "310f07f6a2122a82e2f88d5dd59c001443d7561567a7eac0983242bb67744023"
+        },
+        {
+          "case": 38,
+          "commands": "d9fede4bca1d570f107939dd76a7a9e36f9c96ec7269cca8d66e28cfa3ea1b21",
+          "response": "238a6ebf154d107ef074a5a7f72bff8d581bde064fa59645b5795e48ad5e265b",
+          "setting": "63290f02477edc9d3f45a556882acecf8f50639a6d93fbcf059d895fb13a9321"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.007960117960614799,
+          "impulse_nNs": 4.6294585732183785e-09
+        },
+        "frame": {
+          "beam_mg": 2.94852562,
+          "block_mNm": 63.2663557,
+          "coating_mg": 13.2212354,
+          "disk_mg": 37.4722779,
+          "effective_mg": 80.918817,
+          "extra_mNm": 19.2611898,
+          "gage_um": 244.578681,
+          "grams": 0.00793833822,
+          "k_N_m": 69.4446897,
+          "length_mm": 9.5780444,
+          "lid_mNm": 66.2144409,
+          "local_um": 0.710901117,
+          "nominal_hz": 147.439853,
+          "old_requires_um": 225.944418,
+          "peak_MPa": 2.0742205,
+          "pitch_mNm_rad": 9321.85163,
+          "predicted_gf": 1.41627752,
+          "rate_mNm": 19.886192,
+          "rib_mg": 14.5741237,
+          "roll_mNm_rad": 103.594859,
+          "size": "instrument",
+          "t_um": 52.7475331,
+          "tilt_deg": 0.135622866,
+          "width_mm": 1.00593419,
+          "z_mm": 4.03494298
+        },
+        "gate": {
+          "filtered_peak_gf": 0.112692198,
+          "offset_gf": 0.0597844107,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.2304804
+        },
+        "hot": 0.9665452918400317,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "04592235c1ac05438650a77f766f5fc8a9f022864500d0081206e73afe17f350",
+        "result": "f9366e1383a0375f1e46c719dbb66a85530f2461a619bad0e9db105a99a2391f"
+      },
+      "device": 3,
+      "signals": [
+        {
+          "case": 39,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "c5c53f847c34634724cb642dcb6b29c331d564acc6f4e3857ff8fccaaf29ca82",
+          "setting": "7155d12a3f1b292695e44af8c7e1d8fb52148c900f57ef072c02cc58e937a2bb"
+        },
+        {
+          "case": 40,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "9cdb77db9c64c5d02dd49de8deba61a35c0220dcef3312f52e4b2d09a43c58ea",
+          "setting": "5d9e6d17f0ae9532abc9323452acaabebc13b9bf72bfaebeb9e762447ac8d6b9"
+        },
+        {
+          "case": 41,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "3806f1d148dd4ed724179f170ba5aae3e8ed97240137477ebb57485cce239cce",
+          "setting": "8d091ddbdfe9449523664be59abd330e476ae2665258ee847259c813f1ea2d49"
+        },
+        {
+          "case": 42,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "704b63c16226c04ef6b21d6fef4cd01e41d101762449c4e105d39129508fa88e",
+          "setting": "c7f5fafa5b56a5d5320422c54587b82639a344bfde3ad77fa969ae00f60e6286"
+        },
+        {
+          "case": 43,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "2694e0df930014f3b24b547608fd5008eb214e27e22090634a7141eca3c29bab",
+          "setting": "cbe5be3c3f44c25c8b19273ee6f4a4240d261ea4d088ef6f4d8f8a840d3905a3"
+        },
+        {
+          "case": 44,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "cc263c62e469de2f8499a0d02ba88ec277707ca5a6dcd810d0e4c304ae19a74f",
+          "setting": "abd9ae1ca15f0c375d37992abefec417a21937f52d5f839c22b56ee8f2a9599e"
+        },
+        {
+          "case": 45,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "2fb8ddc9cf38249ed2e5010d30ba757a2cc919c12d919975b5fe44596af246bf",
+          "setting": "575ca0bed340c7855bb9d8da1b14bfee1699eacbcdc9dc3c87163821b7b6577c"
+        },
+        {
+          "case": 46,
+          "commands": "2ad00290a633db529e5153431ffb917283b9f9844f6dbb00c4cd76e86ed3af9a",
+          "response": "beb8b4cb521bb2c11283f65b383297bb79938af037efba093156f2f35b6c8481",
+          "setting": "52679775dca615008c0c6a4d71f52fb3b701933a61b5bacee2a6efe208e1ab04"
+        },
+        {
+          "case": 47,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "590b44b12fffda8c33e994a2ecbb26b2b77559047b78ab6625c982ae445995fa",
+          "setting": "904077001cb3ff02c88264592c2c5ef5583bb28d529ef9b1ea820caf74aecce1"
+        },
+        {
+          "case": 48,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "fc2c9e58870a1ddf9af3a8fa9a5f4789772065e177f1a306af9cc0811c7a6a7a",
+          "setting": "5d9e6d17f0ae9532abc9323452acaabebc13b9bf72bfaebeb9e762447ac8d6b9"
+        },
+        {
+          "case": 49,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "e96c3a697c7cd625266fce16d0378efa4defcaddb206919f232c842c9c57e78e",
+          "setting": "575ca0bed340c7855bb9d8da1b14bfee1699eacbcdc9dc3c87163821b7b6577c"
+        },
+        {
+          "case": 50,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "10a96a20157c846d061264eff381321213e21efd61e293490c844e7522251ffa",
+          "setting": "5d9e6d17f0ae9532abc9323452acaabebc13b9bf72bfaebeb9e762447ac8d6b9"
+        },
+        {
+          "case": 51,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "b517354f515a143330e50e1b9a7db0fce5f714c7f74bf1a21d0cdb94b383cd42",
+          "setting": "575ca0bed340c7855bb9d8da1b14bfee1699eacbcdc9dc3c87163821b7b6577c"
+        },
+        {
+          "case": 52,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "5175fca4da1f8108966c934a75837932f96010707513a75bdd711ce0291dc72e",
+          "setting": "39e87104013a128a502fee4615b6c962d5b4aada6366f4b3878e2b8fee93cecc"
+        },
+        {
+          "case": 53,
+          "commands": "fb643e3f0b94d723b5491f1e05c3617a6e35bd1a752d239e8ccb445b1dd465dd",
+          "response": "4b288f11a624c068d669dcca4fc0eb1cc27372b5628b3c0ea3f7fe221332f3aa",
+          "setting": "c6ac00dbaf0fffe05fcce8f760d7aae2a8666937e8e0e59a2b606e0d27447850"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009655706586716994,
+          "impulse_nNs": 5.965653047512037e-09
+        },
+        "frame": {
+          "beam_mg": 2.98042275,
+          "block_mNm": 50.6738176,
+          "coating_mg": 13.659844,
+          "disk_mg": 35.8562911,
+          "effective_mg": 80.9343421,
+          "extra_mNm": 15.8006491,
+          "gage_um": 234.031259,
+          "grams": 0.00802421509,
+          "k_N_m": 67.5348472,
+          "length_mm": 9.56463389,
+          "lid_mNm": 42.876321,
+          "local_um": 1.09785352,
+          "nominal_hz": 145.384354,
+          "old_requires_um": 232.333982,
+          "peak_MPa": 2.7992886,
+          "pitch_mNm_rad": 9005.74072,
+          "predicted_gf": 1.37732757,
+          "rate_mNm": 16.4084627,
+          "rib_mg": 13.9314079,
+          "roll_mNm_rad": 102.996506,
+          "size": "instrument",
+          "t_um": 52.7008765,
+          "tilt_deg": 0.164367765,
+          "width_mm": 1.01914351,
+          "z_mm": 4.02369988
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0778810635,
+          "offset_gf": 0.00720357003,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.236032753
+        },
+        "hot": 0.9610695818562581,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "6f7979778340ed8aad3f8e485bebf4a97e6e49a0cd5131a0e9704919300d526c",
+        "result": "18dae4ea1036f3877cebe9587a1ad9a7491c752ec778912a5cbba0e259847ed6"
+      },
+      "device": 4,
+      "signals": [
+        {
+          "case": 54,
+          "commands": "41629eee9687d73b23d8c0e285e3a5df6dfbebc943e6f2c41a534b9906428745",
+          "response": "7a138269530339e22a8894cd928b75f9792ce4eccc0c39de86e5a1d123c2b303",
+          "setting": "fc36ce22968b6bb65096ebc7310b422874cf4ff63422954ce5dde798896e4fb9"
+        },
+        {
+          "case": 55,
+          "commands": "41629eee9687d73b23d8c0e285e3a5df6dfbebc943e6f2c41a534b9906428745",
+          "response": "e2f77d329bd50e828c96806b3ba84ecb9ebb0b5d200b89f8a5e860b0d45e0862",
+          "setting": "47731107d0b6b583e1d65daeb4c056decd56b15554466622065c986444573825"
+        },
+        {
+          "case": 56,
+          "commands": "41629eee9687d73b23d8c0e285e3a5df6dfbebc943e6f2c41a534b9906428745",
+          "response": "b733f44c71069a117a13e80f4bf319508410b454c9dba6596bb4699cec318ae6",
+          "setting": "adf3942b457b97871ea5a462cd4ef296ba9a93be7397207fce8386842e6d4173"
+        },
+        {
+          "case": 57,
+          "commands": "41629eee9687d73b23d8c0e285e3a5df6dfbebc943e6f2c41a534b9906428745",
+          "response": "64707b8f6eabec58866ddc209da22172783ad84669f284beb5edd8c7d6782f8e",
+          "setting": "f66efba713bdf9121e6e5fb1b173dda3de38b3ea4bf7cc6bd5747cf6297e0877"
+        },
+        {
+          "case": 58,
+          "commands": "41629eee9687d73b23d8c0e285e3a5df6dfbebc943e6f2c41a534b9906428745",
+          "response": "fe1d2fb537cc7ea1fa384b99ee4a14079ba75ed09b0bf320cf783a1dcf478fbc",
+          "setting": "06278e7ac507e958b2d1fba97bd72f2eecca638fe3bfcc9c4eeec775d1bd29a2"
+        },
+        {
+          "case": 59,
+          "commands": "41629eee9687d73b23d8c0e285e3a5df6dfbebc943e6f2c41a534b9906428745",
+          "response": "9c99ca78ebc9e3b3ce0fc5d82cbc5102809fef40392bee91eab06c8024d33feb",
+          "setting": "5292f5f90d6e245b566d004a4168a70cd0b74e7063baa15e051d337763cf6df2"
+        },
+        {
+          "case": 60,
+          "commands": "41629eee9687d73b23d8c0e285e3a5df6dfbebc943e6f2c41a534b9906428745",
+          "response": "972444b41a38708ce9b6fc254f74cfca17be8d3e98c69672096208415a05f744",
+          "setting": "c38cfbc53f01af129feba45277f38ee5253c68ffb31c2e8b78d521561e9d5797"
+        },
+        {
+          "case": 61,
+          "commands": "c70002b1c812ab731e1986c918a9f12a90d20f1daa590fd21351f581d42d85ac",
+          "response": "a0fccc21cc10ba348fe89d5d1524b756521bf128a909c912675ac8324d019821",
+          "setting": "089d9c0535db7524fd2a7cd1c6b0cccd22f758b7251fd0912a5368de7c8a1bd2"
+        },
+        {
+          "case": 62,
+          "commands": "41629eee9687d73b23d8c0e285e3a5df6dfbebc943e6f2c41a534b9906428745",
+          "response": "711a07269eb7285d2298b7600955af2fdbea7a817a2cff3d149ddcdab4e39afe",
+          "setting": "a5b8b2a96828621b80f482d2cb43d9c52357308d2a054211411c6ed2219b6e86"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.010484072264851929,
+          "impulse_nNs": 5.603122946087197e-09
+        },
+        "frame": {
+          "beam_mg": 2.77444842,
+          "block_mNm": 70.8201269,
+          "coating_mg": 11.872744,
+          "disk_mg": 39.2558001,
+          "effective_mg": 79.5880526,
+          "extra_mNm": 20.1690336,
+          "gage_um": 256.219593,
+          "grams": 0.00746966883,
+          "k_N_m": 54.0101281,
+          "length_mm": 9.56801851,
+          "lid_mNm": 55.4615512,
+          "local_um": 0.848730679,
+          "nominal_hz": 131.10939,
+          "old_requires_um": 290.51292,
+          "peak_MPa": 2.51337122,
+          "pitch_mNm_rad": 8270.15953,
+          "predicted_gf": 1.10150007,
+          "rate_mNm": 20.6551247,
+          "rib_mg": 15.1922045,
+          "roll_mNm_rad": 95.8804307,
+          "size": "instrument",
+          "t_um": 48.6668373,
+          "tilt_deg": 0.130574004,
+          "width_mm": 1.02698757,
+          "z_mm": 3.98031252
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0399724209,
+          "offset_gf": 0.0109640278,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.123556099
+        },
+        "hot": 1.0168367176700108,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "b2817a1a3665c58aceb15b7731dc7202a03f3805bffd1f918fd1e3421cd2ebdf",
+        "result": "1e4bf26316ca2a69792b091f928e629d420e980e36d0e50021e494e2e8dd3f4b"
+      },
+      "device": 5,
+      "signals": [
+        {
+          "case": 63,
+          "commands": "95d980ba3c735d37ba23151fdc0df483b4c878763becee4542f5fb816764ff26",
+          "response": "c0ab0bbadd0e6648a52cb840bd21979d64f9637935b2f50e86d48e9cea141b66",
+          "setting": "15d412f0aa8ad4a3474b4a74fa72682c8f24718bee2e98817b809e87c9ca7686"
+        },
+        {
+          "case": 64,
+          "commands": "95d980ba3c735d37ba23151fdc0df483b4c878763becee4542f5fb816764ff26",
+          "response": "828811f5b32995a35929725ee6b1521bb927eae614999e630aaa86842c0d80e5",
+          "setting": "8c9ae4fba4b8b62932187fc80a970fca7cacca47069053cc08a7a7c1a7775608"
+        },
+        {
+          "case": 65,
+          "commands": "95d980ba3c735d37ba23151fdc0df483b4c878763becee4542f5fb816764ff26",
+          "response": "e3f78868859cccce2265ebbcc75120a29677d6e8916c5e401e29f5d0d5b911a8",
+          "setting": "3469e0c777d7f73e704aa4d406a4aa9282b538ba2be30ced2d1110218f50a5ec"
+        },
+        {
+          "case": 66,
+          "commands": "95d980ba3c735d37ba23151fdc0df483b4c878763becee4542f5fb816764ff26",
+          "response": "9420459aaafc6ddc9a8efd55559031d18e0cfc89dc5a64b3dda3a2affd3297d8",
+          "setting": "7ca794a8452c4ab3e6d0ac2c8e7df906bc05c713668e8cd2363398fb45d27069"
+        },
+        {
+          "case": 67,
+          "commands": "95d980ba3c735d37ba23151fdc0df483b4c878763becee4542f5fb816764ff26",
+          "response": "f07afc37b173b52a85d1e46098149c3e08a68ab227f0563ceb18717db3b76b7c",
+          "setting": "f6e83accc088092d6e90d83c100fe72eb2b4e6decac2e21fe470b32c8a80cd56"
+        },
+        {
+          "case": 68,
+          "commands": "95d980ba3c735d37ba23151fdc0df483b4c878763becee4542f5fb816764ff26",
+          "response": "c5c97d83557389965400bd4366fe1b85b78bc732a8e7f0d5c742025aef4846d6",
+          "setting": "5b84dda6e9b880630e79bc644a5c94c4d30f127c28a88d43dc8e386add5c4b27"
+        },
+        {
+          "case": 69,
+          "commands": "95d980ba3c735d37ba23151fdc0df483b4c878763becee4542f5fb816764ff26",
+          "response": "a06dd3c3bb3f3791de31ae0acbf1800eb1360016560a861d41e552a482d0457b",
+          "setting": "7d3fe882ba04e96ea87f9ffcaed10499cdaae8110c3c87af6d996ab143851570"
+        },
+        {
+          "case": 70,
+          "commands": "d3fbd7e5ec5f4cdc8bc81658950449f9eeae876106bc20fb8828ff4e4ccc5720",
+          "response": "e03614bdeb261d9d6041fc0c14151d4a93f2d7385649aa85cc3ce510c5a5ccce",
+          "setting": "3ea7af84d66df6e10a299f119d503fee8458e82d938c9fa7d641c6e872bfecb5"
+        },
+        {
+          "case": 71,
+          "commands": "95d980ba3c735d37ba23151fdc0df483b4c878763becee4542f5fb816764ff26",
+          "response": "2e8b1c5a72f54a4bdb3c3b08f6c8b3fddf1c7af4b29da4e9571f0f2e16b43ecf",
+          "setting": "c46421fa2e454ecf37e5ab7a3b3949696a265a5af2f57f3ece2a660511df5095"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009720274090838088,
+          "impulse_nNs": 6.322253918306098e-09
+        },
+        "frame": {
+          "beam_mg": 2.70789803,
+          "block_mNm": 69.2919,
+          "coating_mg": 12.0127704,
+          "disk_mg": 38.8258258,
+          "effective_mg": 80.282206,
+          "extra_mNm": 20.7631723,
+          "gage_um": 253.413183,
+          "grams": 0.00729049469,
+          "k_N_m": 58.9056153,
+          "length_mm": 9.51610971,
+          "lid_mNm": 62.6383667,
+          "local_um": 0.751487028,
+          "nominal_hz": 136.329183,
+          "old_requires_um": 266.369173,
+          "peak_MPa": 2.22212542,
+          "pitch_mNm_rad": 8232.95515,
+          "predicted_gf": 1.20134022,
+          "rate_mNm": 21.2933228,
+          "rib_mg": 15.0005082,
+          "roll_mNm_rad": 86.6533356,
+          "size": "instrument",
+          "t_um": 50.4280889,
+          "tilt_deg": 0.126660474,
+          "width_mm": 0.972621842,
+          "z_mm": 3.96182865
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0951877222,
+          "offset_gf": 0.0114007946,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.223979513
+        },
+        "hot": 0.9640850537317457,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "6500a123d56bba4ded0a2666279756850de2fd0ade29f3d71b9cecfc65791e28",
+        "result": "f3ef5d9be90b7f2cc47b5be0fdda86b7720ab9162f9210f63423daeda6e46072"
+      },
+      "device": 6,
+      "signals": [
+        {
+          "case": 72,
+          "commands": "0213976a0d55b6c2fbad9b46c1fcd57325a293888a48c780c5f957c97d095a7f",
+          "response": "b53980129cb9fffda5425dd5af6427ed0de54a1a8b1bd035aae900d069e9d2a1",
+          "setting": "c2bff2fc0882b3e310bea9c3fe9020ae7c2f88c5c06a18edbafa979e057e1988"
+        },
+        {
+          "case": 73,
+          "commands": "0213976a0d55b6c2fbad9b46c1fcd57325a293888a48c780c5f957c97d095a7f",
+          "response": "c264c2abd285cb9cdb6f5d90bcf5e3e5f01b1c7bee5330b38e513e4de315e5b7",
+          "setting": "c110f70434cae80335ed90f5232f1648fc7b1ae3c1e775b1868d8a5cfd665e7a"
+        },
+        {
+          "case": 74,
+          "commands": "0213976a0d55b6c2fbad9b46c1fcd57325a293888a48c780c5f957c97d095a7f",
+          "response": "f5958d40c311b7d4ecf8bc860689f0b2d325d3dd565b891a91b3ae795ff569be",
+          "setting": "36c8e3f5aa25974e063069e1b7595fec2385196c3f38b8d1453f5e897f15e0ee"
+        },
+        {
+          "case": 75,
+          "commands": "0213976a0d55b6c2fbad9b46c1fcd57325a293888a48c780c5f957c97d095a7f",
+          "response": "a1e72dd1be03eb09eb6e2c031d833458dc290949a98be78e5f3ea00ded9cb330",
+          "setting": "590c59eb2fc6cfa213893f019835512baba46628463ed79fb88b1158572131da"
+        },
+        {
+          "case": 76,
+          "commands": "0213976a0d55b6c2fbad9b46c1fcd57325a293888a48c780c5f957c97d095a7f",
+          "response": "023203e3f3acac99d95322d1cbf469fc7cbd8a6392d41e5fc1fe134a5008eb0e",
+          "setting": "03e67897f9b96d82d8897f712a3472dfe7194952870de5aff7f5ea3b43ab3591"
+        },
+        {
+          "case": 77,
+          "commands": "0213976a0d55b6c2fbad9b46c1fcd57325a293888a48c780c5f957c97d095a7f",
+          "response": "3f78c9bde3e826919a0627270f69f995f8850c44969175d9cc6ae0a20f233857",
+          "setting": "753b4d1804b287c30c8c002c0cba49e8fb52747d2fc27b5a1541909dbb92cf73"
+        },
+        {
+          "case": 78,
+          "commands": "0213976a0d55b6c2fbad9b46c1fcd57325a293888a48c780c5f957c97d095a7f",
+          "response": "fab072273b4b55ae007ce8e731ef69b8d4a17efe672e6789c8522c18e2d57b62",
+          "setting": "a624a069013d1c2b9dda4cf8ecb3e89d8cbacfdf2a2026f026492b96ba246bae"
+        },
+        {
+          "case": 79,
+          "commands": "8d145074907854dc0863691604a59aa303bd2acdaaf7cd7cd92e8aa75e94278c",
+          "response": "f4c6e4d7726b4c13ed11a2302c0cccb092487782d4979f5537995a6d6d5b163f",
+          "setting": "b0002b13d84c95e8424df765272f14e6c3a391651efabf1ac1178b6138bd9764"
+        },
+        {
+          "case": 80,
+          "commands": "0213976a0d55b6c2fbad9b46c1fcd57325a293888a48c780c5f957c97d095a7f",
+          "response": "fb63af85b58f0c8884f644800d8c5f58dc7d1d2c79387cd315a5ed18fa3e2d85",
+          "setting": "8d3fb19bcc487187d1b13f25a914b460dc35a5d755da35ec95f1f18ac6c196b8"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009537489758897066,
+          "impulse_nNs": 7.883335640095773e-09
+        },
+        "frame": {
+          "beam_mg": 2.82927441,
+          "block_mNm": 73.633895,
+          "coating_mg": 10.5921327,
+          "disk_mg": 39.3115977,
+          "effective_mg": 78.6851521,
+          "extra_mNm": 23.2116003,
+          "gage_um": 256.58378,
+          "grams": 0.00761727725,
+          "k_N_m": 61.896804,
+          "length_mm": 9.47207087,
+          "lid_mNm": 75.7188646,
+          "local_um": 0.621667008,
+          "nominal_hz": 141.158765,
+          "old_requires_um": 253.496772,
+          "peak_MPa": 1.90858412,
+          "pitch_mNm_rad": 8482.99861,
+          "predicted_gf": 1.26234349,
+          "rate_mNm": 23.7686716,
+          "rib_mg": 15.2130768,
+          "roll_mNm_rad": 97.3327768,
+          "size": "instrument",
+          "t_um": 50.9192605,
+          "tilt_deg": 0.113469629,
+          "width_mm": 1.0110944,
+          "z_mm": 3.97979168
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0676678757,
+          "offset_gf": 0.0236652787,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.210267008
+        },
+        "hot": 0.9984733972117402,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "78ab927bc574afbb61644fe3bb94791006ca75a534e1eea4d5de85969e8bfcf6",
+        "result": "458095f274bd624459b1a3f8fa82378803c9ee6bc3424305071f50e785343c06"
+      },
+      "device": 7,
+      "signals": [
+        {
+          "case": 81,
+          "commands": "b08715be587a807fca7524a4cbba3ab622e6bde44451f48ee900a0818ad0d26e",
+          "response": "b1b9a515486065a47f747da438b34b9f1d7136e2235a7f9767b0fae3555ae780",
+          "setting": "cc8e7b6ef2e682ce441e96cbab0d91ed99ae9557ec90753e24e50d45d24248ce"
+        },
+        {
+          "case": 82,
+          "commands": "b08715be587a807fca7524a4cbba3ab622e6bde44451f48ee900a0818ad0d26e",
+          "response": "8b93e34831d06a66436ba9644e10045638b4c2fb126ca3fe022cd755d76b64de",
+          "setting": "4d7e6ca84700218246ccb7340b8e60bc4b9a0e70c4cd08f59a4777e8be5b6e0d"
+        },
+        {
+          "case": 83,
+          "commands": "b08715be587a807fca7524a4cbba3ab622e6bde44451f48ee900a0818ad0d26e",
+          "response": "36db86f554b993b367590c06f2dce59226548c13f8c3c9e0302b6988ffecaf54",
+          "setting": "50eca1755b96fcf2896c4a993004ad268e105e707bb7d01369cfa3529d54e5c7"
+        },
+        {
+          "case": 84,
+          "commands": "b08715be587a807fca7524a4cbba3ab622e6bde44451f48ee900a0818ad0d26e",
+          "response": "f60df7d836ec0fa5812723e587702977751366571c5533815686225a1363d16a",
+          "setting": "9e6feb622ce8241483214b7cad5b8c35894020492373f041c0dba196e241d6f2"
+        },
+        {
+          "case": 85,
+          "commands": "b08715be587a807fca7524a4cbba3ab622e6bde44451f48ee900a0818ad0d26e",
+          "response": "7bc0e101bcc35a76b9fe7cb58f3a0cc26b8e96f8d8643b7ee0fa48e2b9f7435e",
+          "setting": "7ec3188e58e76d2b65c407eedbfe806cd9691d2d4d7b0d98b77a2236ab87281b"
+        },
+        {
+          "case": 86,
+          "commands": "b08715be587a807fca7524a4cbba3ab622e6bde44451f48ee900a0818ad0d26e",
+          "response": "95e2502996792fedef1260694f1ac09ba36ad659529f88952e49a9d21e965f41",
+          "setting": "0712aa0c6839033f622325e2f2d2ffb51bc32b67db2155033aa6a6bdf77ba962"
+        },
+        {
+          "case": 87,
+          "commands": "b08715be587a807fca7524a4cbba3ab622e6bde44451f48ee900a0818ad0d26e",
+          "response": "6eb380b091ee3e26b1ba5f879bd3e7dc7ee58acc80cae37455572051b55a4fb7",
+          "setting": "ed0021ed336975ac711e083300a4a0ceb0538329a7abd956df7547146ea9ba33"
+        },
+        {
+          "case": 88,
+          "commands": "cdca79bad44b32aaf9b0082bc17beb18a4b4f98ac8b949920d76a77bb7a31adb",
+          "response": "9a7bba8ff2a60ee10843db7f1585555d679e673a716a15aa8cbf918f2794d700",
+          "setting": "6556ab7aa4c2845a50ba0f97b02836a796eeda16e7cb6ed711d243faeea7473a"
+        },
+        {
+          "case": 89,
+          "commands": "b08715be587a807fca7524a4cbba3ab622e6bde44451f48ee900a0818ad0d26e",
+          "response": "64b1fd6e038d1f33a90c253c3516a1cc2ff0379fdbb848c45f86e0854ba73757",
+          "setting": "ad2f42388fe321e78c89405ed4885a744eae0437bb05436c4611d30a1106321d"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.010192515935425472,
+          "impulse_nNs": 5.540018991516751e-09
+        },
+        "frame": {
+          "beam_mg": 2.9599028,
+          "block_mNm": 63.8333756,
+          "coating_mg": 14.4941733,
+          "disk_mg": 37.5986051,
+          "effective_mg": 79.1432461,
+          "extra_mNm": 13.5665964,
+          "gage_um": 245.403208,
+          "grams": 0.00796896908,
+          "k_N_m": 67.2585947,
+          "length_mm": 9.53012994,
+          "lid_mNm": 59.9927345,
+          "local_um": 0.784627012,
+          "nominal_hz": 146.719249,
+          "old_requires_um": 233.288252,
+          "peak_MPa": 2.28092823,
+          "pitch_mNm_rad": 8837.2453,
+          "predicted_gf": 1.37169359,
+          "rate_mNm": 14.1719237,
+          "rib_mg": 14.5376769,
+          "roll_mNm_rad": 103.077821,
+          "size": "instrument",
+          "t_um": 52.1992869,
+          "tilt_deg": 0.190307427,
+          "width_mm": 1.02555208,
+          "z_mm": 3.97036345
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0866670725,
+          "offset_gf": 0.0528306064,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.190696633
+        },
+        "hot": 1.0277831829592776,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "7e6a7857e73d510729170d7e65cbbf82987380cf08f922eadae9a15ab95d28a6",
+        "result": "6491d4c7172ffbbd5f9f9b05a763957be8aa5740f498c1b0cd33e7c4ac783f2d"
+      },
+      "device": 8,
+      "signals": [
+        {
+          "case": 90,
+          "commands": "8dc5a81f177aad9682a164880326317ed61abc291caeaa98066a69e9b59dcf5a",
+          "response": "6168fd6e3969e4db664b0ef1b12e53dce1184df0181e36f341bb2a9d1f20bdeb",
+          "setting": "8b80b06361a60ece467b81900c0c67c4ca5e1afe62bdbdfdcb7b0cc8275238d8"
+        },
+        {
+          "case": 91,
+          "commands": "8dc5a81f177aad9682a164880326317ed61abc291caeaa98066a69e9b59dcf5a",
+          "response": "b195860dcc81f43a5b45d72764bc4f784726eac5d4a12f9d45b22e150e5eb518",
+          "setting": "01ec36e8b37a3aec42e442baba56ba1181b8b2f8344d888563e6e88d68f6a07e"
+        },
+        {
+          "case": 92,
+          "commands": "8dc5a81f177aad9682a164880326317ed61abc291caeaa98066a69e9b59dcf5a",
+          "response": "8e9154d5c5e907733b5f2db87eb125b5b4e2298f21548c03fdc6c23b205898f3",
+          "setting": "047356ac44312b269d13d9c40e5aeda513d7153a06aa5692f714be56d1aa8b95"
+        },
+        {
+          "case": 93,
+          "commands": "8dc5a81f177aad9682a164880326317ed61abc291caeaa98066a69e9b59dcf5a",
+          "response": "01871300b0fc204ce1622de2a83afda6e2860999ce1a87cb04910f2fc538c8a0",
+          "setting": "ce078db0532f856a74a0f25e1723797a1c6613ef5ed0594e423c26a68ba96d42"
+        },
+        {
+          "case": 94,
+          "commands": "8dc5a81f177aad9682a164880326317ed61abc291caeaa98066a69e9b59dcf5a",
+          "response": "8f1efb42d7d28b0efd6a35857c3fd7cceb10abfbae361dd928ec8d8bd74c3c8d",
+          "setting": "b0d8d141c35a0d316ded5c4c4a5c8de9855026c0882581b5a06efa58083a4378"
+        },
+        {
+          "case": 95,
+          "commands": "8dc5a81f177aad9682a164880326317ed61abc291caeaa98066a69e9b59dcf5a",
+          "response": "af9958c6fe8a33475336f26955a6d342205ba35c2dd75310b7831e4ccc7d53ab",
+          "setting": "041b415bdc7e5cc2da9571a51c27c557ccfdea0530b1a74fb14ef8c78cc3b1f4"
+        },
+        {
+          "case": 96,
+          "commands": "8dc5a81f177aad9682a164880326317ed61abc291caeaa98066a69e9b59dcf5a",
+          "response": "95834b0d57f3b5d83b94f8b2396a424f3a84238ae14c0298a996cad99a21551c",
+          "setting": "add6accb823420867d0dab37522fe9e847cd337347c361d583108af7b104a0ad"
+        },
+        {
+          "case": 97,
+          "commands": "d3dcfab27efaf65855ed5c6fde8a91d070e8bda3f086f94dd64e0bda9793b5f0",
+          "response": "109c4e134b6dc7adb713921acc8f51fb160c2e67bb57c89535e1ac90a66c3b99",
+          "setting": "caea7f4a158ec6ca2bf0cd05c9d4f27df32154e8fb752a3e8a7308aee6783c1a"
+        },
+        {
+          "case": 98,
+          "commands": "8dc5a81f177aad9682a164880326317ed61abc291caeaa98066a69e9b59dcf5a",
+          "response": "781c866468186efb33b4715c33ff4d1abf4438884a7bbd901582a7b8e6d80a6d",
+          "setting": "ad02333039e4baf15b4386b6499a0cf152d67e019636619444a77c50db0c4b0b"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009480310462009478,
+          "impulse_nNs": 6.7504290731431466e-09
+        },
+        "frame": {
+          "beam_mg": 2.79146854,
+          "block_mNm": 70.2754214,
+          "coating_mg": 11.2816028,
+          "disk_mg": 39.0821336,
+          "effective_mg": 77.8692933,
+          "extra_mNm": 17.7867024,
+          "gage_um": 255.086085,
+          "grams": 0.00751549222,
+          "k_N_m": 59.0503761,
+          "length_mm": 9.57262045,
+          "lid_mNm": 57.3598322,
+          "local_um": 0.820642568,
+          "nominal_hz": 138.595251,
+          "old_requires_um": 265.716174,
+          "peak_MPa": 2.43330652,
+          "pitch_mNm_rad": 8506.96472,
+          "predicted_gf": 1.20429252,
+          "rate_mNm": 18.3181558,
+          "rib_mg": 15.1270198,
+          "roll_mNm_rad": 93.6624701,
+          "size": "instrument",
+          "t_um": 50.2167344,
+          "tilt_deg": 0.147232198,
+          "width_mm": 1.00091476,
+          "z_mm": 3.98178274
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0438970536,
+          "offset_gf": 0.0176920258,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.132679828
+        },
+        "hot": 0.9987472976758641,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "8237c33fa2abcb35511525defb3023ed224e26ca254d9028da3069f9606ee077",
+        "result": "af0f5c72f05b5cdcbf64aef58038abbca5aaf4d3e56073220550b8b3708bd467"
+      },
+      "device": 9,
+      "signals": [
+        {
+          "case": 99,
+          "commands": "70dd3f770cd27cfd665c6cebc11a963c5373217d3d06255c51726595a01d5afe",
+          "response": "90e89f9745c2ad81d69ce3ea72fc013aa1fb613c6fd544d01a0159e8e1b20b3d",
+          "setting": "f761f3171a0ebec1fe9c8a2acbebab391575fe85368f59cce286ee5df9a1b6e3"
+        },
+        {
+          "case": 100,
+          "commands": "70dd3f770cd27cfd665c6cebc11a963c5373217d3d06255c51726595a01d5afe",
+          "response": "8df7a7efeab8c9203df111a7987ef420b6c38bca5c9a34c56414d2ffaf4bb9f2",
+          "setting": "69ebcbada76d4ecdf32a7e85f7dce47cef2742926aba661fc93c29c4dda6c290"
+        },
+        {
+          "case": 101,
+          "commands": "70dd3f770cd27cfd665c6cebc11a963c5373217d3d06255c51726595a01d5afe",
+          "response": "f542d81ae3e9c5e5796cfe95b56d84c4337aa5099f9096bdf5a4a1dad9463ddc",
+          "setting": "140fcabc6fd94c15269bfdd5c7b2f84f258528ffa643ab20f59aec30b62d9789"
+        },
+        {
+          "case": 102,
+          "commands": "70dd3f770cd27cfd665c6cebc11a963c5373217d3d06255c51726595a01d5afe",
+          "response": "776be3c1fb4b2361decc46a29196e6f18f4e4baf14295c86099a5c802f00bee8",
+          "setting": "14c83e8a2b581956aed96b66662619f9129a4c46c520b3f38b76f2342338a62f"
+        },
+        {
+          "case": 103,
+          "commands": "70dd3f770cd27cfd665c6cebc11a963c5373217d3d06255c51726595a01d5afe",
+          "response": "c0279fd73518f74a50ad065724264ee904a87ca6b566f16caca52d6307670c66",
+          "setting": "954b345c4a171c944b17071236abdb57ec383ab76a6e3875164566de2f1d6b03"
+        },
+        {
+          "case": 104,
+          "commands": "70dd3f770cd27cfd665c6cebc11a963c5373217d3d06255c51726595a01d5afe",
+          "response": "bad7dd77e1693edc32a9276f6348342e8fadc49ea7b4dbc7c570ddee6684c3e5",
+          "setting": "edd87569d6f9eddbb94a8c419e84049c4018b31089f5945bf232f5bd3f99ce89"
+        },
+        {
+          "case": 105,
+          "commands": "70dd3f770cd27cfd665c6cebc11a963c5373217d3d06255c51726595a01d5afe",
+          "response": "99ebb8d497470137e89fafa4d01ebbd3c32207b5a0c1312d53db6c1b9105ce92",
+          "setting": "3b385e1694c88d6d0699ca45c61498edc47b3e7aeedccde83d96b67e4e737cbe"
+        },
+        {
+          "case": 106,
+          "commands": "0bdfd034aee78ca89c4654cb3afc1c5872c4aff301f6c8c1de0437bac06a4b24",
+          "response": "ca1ce80bf2c1965cac6571635c060e7e7e0016391ec03abadb8b1155ec07875a",
+          "setting": "e8450b68b76642e2207e3c1715a11fce1f1e2c6d570366252cde504c67367dc1"
+        },
+        {
+          "case": 107,
+          "commands": "70dd3f770cd27cfd665c6cebc11a963c5373217d3d06255c51726595a01d5afe",
+          "response": "02589dd546c1c65f089f97ee0160f87e9e5549110e4a9f31d78b0a12c05e0ba8",
+          "setting": "4f2834d568b03d2c57391be1a405b85f934db18c6e7741898e3c958250ed6744"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.00852402926715401,
+          "impulse_nNs": 5.170289110040249e-09
+        },
+        "frame": {
+          "beam_mg": 2.90247946,
+          "block_mNm": 74.976996,
+          "coating_mg": 9.84967063,
+          "disk_mg": 40.7399856,
+          "effective_mg": 77.384148,
+          "extra_mNm": 11.0566677,
+          "gage_um": 265.906758,
+          "grams": 0.00781436777,
+          "k_N_m": 67.4071736,
+          "length_mm": 9.47141167,
+          "lid_mNm": 81.3719211,
+          "local_um": 0.578478662,
+          "nominal_hz": 148.541289,
+          "old_requires_um": 232.774038,
+          "peak_MPa": 1.68971242,
+          "pitch_mNm_rad": 9252.4637,
+          "predicted_gf": 1.37472376,
+          "rate_mNm": 11.6633323,
+          "rib_mg": 15.8211953,
+          "roll_mNm_rad": 109.781011,
+          "size": "instrument",
+          "t_um": 51.3692278,
+          "tilt_deg": 0.231239434,
+          "width_mm": 1.02824135,
+          "z_mm": 4.01833968
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0612399213,
+          "offset_gf": 0.0249566437,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.202501389
+        },
+        "hot": 0.9819963074135081,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "3e1235a320029feb951d0c0c5bcdb35fbf517b719ad2c20a1806c2109c0ba2b2",
+        "result": "10db076869cfc3996c9153234def31f4e55cc99f78a2f844d307af6db28bab38"
+      },
+      "device": 10,
+      "signals": [
+        {
+          "case": 108,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "2aa63797b3508c96b83e4c24e5ebc015436023447233d5cb3d0f6afa714ca2cf",
+          "setting": "d91daa3e9d88b0c9922a8fb220c050bf5ef9856ac62b877e122d281e0ff73bcf"
+        },
+        {
+          "case": 109,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "779b2aa03790ba08fc069decabb36ddb0abb3a587eda31edda7ea99e91569c6a",
+          "setting": "afe20897a54e6c27c03b0a0503131aa2e0e71e4ba9b4eb13cf3ef48f09084070"
+        },
+        {
+          "case": 110,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "f8745db1a9392ddd9134171e96a85be52280f2a5f934925a9e6433f4f3ecefcc",
+          "setting": "919f2aa06be435203294035884fddb5b92fae0ade429661e6e29fb77e1f126d7"
+        },
+        {
+          "case": 111,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "60f189466fcd447439b8c758ceefdf57306bdb26ec6e6f0994e9a1d8b50226be",
+          "setting": "d0df76c928ed6e74c1bcac3ea1b00919d395ab14530b3615bdbeaddefe2966be"
+        },
+        {
+          "case": 112,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "bcb120c867fe38f9f0f595932409a64272ae36fafed693efa42d0b303bc4d714",
+          "setting": "ec176a8416504e4d691cef42a949e2d85a9123af596e1b071899ae519952fecd"
+        },
+        {
+          "case": 113,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "45cf6dfb647873889e86847b754ac87972824f815407d902759b4413d112f32e",
+          "setting": "41dd290b9fabdde6e1486edda46885d9847feb60fa676f6258b2d6f8cdf0e092"
+        },
+        {
+          "case": 114,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "58804d128741bd44ca6527ba3e226f0d0aad757fac46b55bb8aa49d5f6beea15",
+          "setting": "478445ed75febf9491ca54a6c869b8b06d1231ce988bb984e853436b5e020d52"
+        },
+        {
+          "case": 115,
+          "commands": "576d3a1c592c467be58d5910031122c15ffd874d99b2ced94b05cd40f88af9ed",
+          "response": "22bd16ced39890618142ecd8ab464e0fbbd8dc8169971bf8a6823e16c2db063b",
+          "setting": "9fe105c9cabaf0588d19ce6fb62fd3452c765390cd38348d61cc3f6feb60706b"
+        },
+        {
+          "case": 116,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "6978b8cd4fdc40bda6c7fb0ef623772b69b4bb1e5b3423b3d8f7455df3cd033d",
+          "setting": "1cb51d06e53b58947661cc329081c4dfc52157de4e07b33868ea333a3d173903"
+        },
+        {
+          "case": 117,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "eb1c18fd3de60b7c2f43e8789d9f33b6573878cd03d7214e7701a9791300eb35",
+          "setting": "afe20897a54e6c27c03b0a0503131aa2e0e71e4ba9b4eb13cf3ef48f09084070"
+        },
+        {
+          "case": 118,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "35527e1f378684d9dda8bd819428d9df834240312737f6102beceeac76ce77fd",
+          "setting": "478445ed75febf9491ca54a6c869b8b06d1231ce988bb984e853436b5e020d52"
+        },
+        {
+          "case": 119,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "7b8b1c44806603c6bc60297f788453e47da85782297b5b1a63162fc4d03b588b",
+          "setting": "afe20897a54e6c27c03b0a0503131aa2e0e71e4ba9b4eb13cf3ef48f09084070"
+        },
+        {
+          "case": 120,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "2717c6cac6dffb3789505f08f63d4ebdb93b05b4bbfa929adb3d49b9ad989cef",
+          "setting": "478445ed75febf9491ca54a6c869b8b06d1231ce988bb984e853436b5e020d52"
+        },
+        {
+          "case": 121,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "12708737583321f86266173449c8b7ca929044fa3d9ffca7bea7c04b3b775854",
+          "setting": "ca74197d4839caee65e9131e2df58baf2bc6687b24b735d786a6282198ebd7fd"
+        },
+        {
+          "case": 122,
+          "commands": "8c183a11c42e3967e4c2e82785e1587fcfacb6b737beec5faf094f6d8e332cb1",
+          "response": "e586719cea2851af3a8b03f9ba83d8efa4e130ddde06dbb3434e349f19a400cb",
+          "setting": "f49664b7eec28ebe01614c3325da225f32ae81dd7d93a3750d3be69439de08c8"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.011175708337918255,
+          "impulse_nNs": 1.1449767864510005e-08
+        },
+        "frame": {
+          "beam_mg": 2.81714848,
+          "block_mNm": 72.9432692,
+          "coating_mg": 13.0551511,
+          "disk_mg": 40.4981731,
+          "effective_mg": 86.679102,
+          "extra_mNm": 15.6255585,
+          "gage_um": 264.328466,
+          "grams": 0.00758463051,
+          "k_N_m": 64.0514162,
+          "length_mm": 9.51653045,
+          "lid_mNm": 65.497335,
+          "local_um": 0.718684509,
+          "nominal_hz": 136.812979,
+          "old_requires_um": 244.969447,
+          "peak_MPa": 2.06878371,
+          "pitch_mNm_rad": 8746.26242,
+          "predicted_gf": 1.30628535,
+          "rate_mNm": 16.2020212,
+          "rib_mg": 15.7426245,
+          "roll_mNm_rad": 94.0943639,
+          "size": "instrument",
+          "t_um": 51.8867047,
+          "tilt_deg": 0.166462092,
+          "width_mm": 0.983373879,
+          "z_mm": 4.02908395
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0807803259,
+          "offset_gf": 0.043854977,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.199166001
+        },
+        "hot": 0.9834600643461187,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "51e07dd579debfb96c0ba42c5744e3bec569d6f2973a76f9db1dd5be4e4c7f0a",
+        "result": "ad3913498fed9f08e04cf7f6a99941e7889cb9d865d48dc89d357639f0757e1a"
+      },
+      "device": 11,
+      "signals": [
+        {
+          "case": 123,
+          "commands": "fdcfaff72399a07645efa187be1731088565b31ad852820db225f954a54ef33e",
+          "response": "f27d196c237551f57526ac02fcbae5a5a42b3745fe0e9c2c845a9f6667066f21",
+          "setting": "4d0b594cc45e88cc1b45027e959f11ff023c38006f84a6795428eda7c6c8f676"
+        },
+        {
+          "case": 124,
+          "commands": "fdcfaff72399a07645efa187be1731088565b31ad852820db225f954a54ef33e",
+          "response": "5e108466081e97f0daa3d0dc16cea072c0d71a24aa8b3dcb43b29a8e0f49675b",
+          "setting": "c252c794b784a95bcb00957f341680cfa432319b92ee41af01435abe1bc2a2c2"
+        },
+        {
+          "case": 125,
+          "commands": "fdcfaff72399a07645efa187be1731088565b31ad852820db225f954a54ef33e",
+          "response": "d9ae0fabfa96fba6f2529b19b9783b2044fd220e2e773da1e9c8009a17927c83",
+          "setting": "78901259fdfbe4ddeb0b611dac6a537fb7f9b5e8fbd0f9d059591947d5b4d666"
+        },
+        {
+          "case": 126,
+          "commands": "fdcfaff72399a07645efa187be1731088565b31ad852820db225f954a54ef33e",
+          "response": "57fff930df815988ea3fe0d13a194eb163f381c48510cf435f4d86eacd4cd9b9",
+          "setting": "bfb4b25f67263125815170fb4963486c97ff05cf567988e216e434c0efdb68ee"
+        },
+        {
+          "case": 127,
+          "commands": "fdcfaff72399a07645efa187be1731088565b31ad852820db225f954a54ef33e",
+          "response": "1be42b72f126bdb939b4cafa1b8c1510e9aa26e92e517e64be31d7874883e7b6",
+          "setting": "da620a5e4df081a2a1beb8c07b2c811e8a34f432379a3fa2b454bdeb70646fdb"
+        },
+        {
+          "case": 128,
+          "commands": "fdcfaff72399a07645efa187be1731088565b31ad852820db225f954a54ef33e",
+          "response": "0b1f9ee71db7fd2217a872f40561df6365520a983eede4923a8bd0d52aeeacd3",
+          "setting": "1d76e5553afa40b72cc8e1ad989dc4d4412a45c64dea57c897001a034362b321"
+        },
+        {
+          "case": 129,
+          "commands": "fdcfaff72399a07645efa187be1731088565b31ad852820db225f954a54ef33e",
+          "response": "b032ab48a00e1fc8b2c68b3be396e38dc66661555664d5108cb5879f251234a4",
+          "setting": "bfe223a90ccd06dce148572dd340319bcd150a5d408c963466515693c6b79095"
+        },
+        {
+          "case": 130,
+          "commands": "79c8efaf5d8dc4861dbbc619e356d771889a3a2ea06aa3b38ffb0d4b60b2f678",
+          "response": "8f61c1647855bf12a71f284775eb09f75f147e19bb7a4fb364d65f00a4eca872",
+          "setting": "d01c0445e98894352af3d59f1f4a7d65b30a9d569373041d813dec99d3380939"
+        },
+        {
+          "case": 131,
+          "commands": "fdcfaff72399a07645efa187be1731088565b31ad852820db225f954a54ef33e",
+          "response": "6b6c15759ed5819933d7acd9c6465f042306c2de9d41355b9842d3a691994392",
+          "setting": "812668b7a18bc16a712b1f354995e7333bdd2a4a57d8f29fd7964cf55373da7f"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.010288178680512017,
+          "impulse_nNs": 9.657869664593532e-09
+        },
+        "frame": {
+          "beam_mg": 2.67811369,
+          "block_mNm": 69.2079942,
+          "coating_mg": 11.2088926,
+          "disk_mg": 38.9461312,
+          "effective_mg": 75.1111737,
+          "extra_mNm": 19.4174878,
+          "gage_um": 254.198407,
+          "grams": 0.00721030609,
+          "k_N_m": 59.6722707,
+          "length_mm": 9.46028545,
+          "lid_mNm": 70.9627342,
+          "local_um": 0.663332952,
+          "nominal_hz": 141.8581,
+          "old_requires_um": 262.946923,
+          "peak_MPa": 1.95089995,
+          "pitch_mNm_rad": 8318.73856,
+          "predicted_gf": 1.21697564,
+          "rate_mNm": 19.9545383,
+          "rib_mg": 15.0771546,
+          "roll_mNm_rad": 87.5113841,
+          "size": "instrument",
+          "t_um": 50.4749977,
+          "tilt_deg": 0.135158344,
+          "width_mm": 0.966700902,
+          "z_mm": 3.98380475
+        },
+        "gate": {
+          "filtered_peak_gf": 0.069083853,
+          "offset_gf": 0.0172751285,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.161992535
+        },
+        "hot": 1.0390873840583954,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "600e2ccd950331f37cef35d57ee3b5f115cff4c7e30b1ea5faa16b0bdc511af3",
+        "result": "bcb340f67195fd3a3e231e4e8e717617698cd5c2ad964da8d860878dbd33e6f8"
+      },
+      "device": 12,
+      "signals": [
+        {
+          "case": 132,
+          "commands": "d73a4b773a44608f2e2065f66bf04a3a44c3df0727b2636316531ad417ff085a",
+          "response": "31b3ad4f9fee965533b91ae22688bf2f1ff33e7af249f4d5b0b670961f75d1a0",
+          "setting": "bb3a1a653f1ccd009423fc2955635b8eb93a329bcf244d378c10c82d6f4e1aaa"
+        },
+        {
+          "case": 133,
+          "commands": "d73a4b773a44608f2e2065f66bf04a3a44c3df0727b2636316531ad417ff085a",
+          "response": "1822e225a431266cdb8c763bcfa1b02fafd8dd3b5c5b7371c8c20288fbb3d0a0",
+          "setting": "d09053deaf523245b90fc137c1bf42d0c534117477c35d76c3b07ff0acfcd897"
+        },
+        {
+          "case": 134,
+          "commands": "d73a4b773a44608f2e2065f66bf04a3a44c3df0727b2636316531ad417ff085a",
+          "response": "e23b1db9a94bd00d4d7d482b0d1181cafa4e684d0c757351ae91df5ba8b6408c",
+          "setting": "c4b2109f2ca206b5811e7733279afb2150892129ad6ac3687f46bfb84072f0c8"
+        },
+        {
+          "case": 135,
+          "commands": "d73a4b773a44608f2e2065f66bf04a3a44c3df0727b2636316531ad417ff085a",
+          "response": "3da2dfe64b48c1a1e69127e7e30543c3396def4d123440d05731886fcfbaa163",
+          "setting": "7ef1ba548bdba9331336c6f314148a1f93767201df83442599f3d094630ec89d"
+        },
+        {
+          "case": 136,
+          "commands": "d73a4b773a44608f2e2065f66bf04a3a44c3df0727b2636316531ad417ff085a",
+          "response": "fdffa6b09f4d4027c0091608c7638308c7efcf9b82d00f4d079ee013681ba081",
+          "setting": "55b61a8a3a610828cde9eb0b2c3e76a7bb73b655b657bf6ef826ed432382222d"
+        },
+        {
+          "case": 137,
+          "commands": "d73a4b773a44608f2e2065f66bf04a3a44c3df0727b2636316531ad417ff085a",
+          "response": "c82f20484e739cc6d83d51b78f7062d05a0afc18a7fe34ef77a5018a42ff9369",
+          "setting": "f01235ae5c6bd05a80be2db0eea7a3d1add22a7c3fa500a1eb953579e8e4299d"
+        },
+        {
+          "case": 138,
+          "commands": "d73a4b773a44608f2e2065f66bf04a3a44c3df0727b2636316531ad417ff085a",
+          "response": "6dec223c2803dcb4e41636333efe47bfe009a340f940bb24f94d0dd910798d71",
+          "setting": "bdbcd674057c63d9fcff00b69ddc943430de6f5c47b01dbb09b1dc73cc8274a0"
+        },
+        {
+          "case": 139,
+          "commands": "3b25937ae280549160b9e93e87ff6e96606210b81d60ad46b79802dd73ff0b0e",
+          "response": "8b015d48d076597d397054c056ac13824c0e719862e4d1715fb04169f94f4927",
+          "setting": "35f300dd755e4df5dd943f7368ae70b19c781e8cbb809bf232cd693f5e98ba7b"
+        },
+        {
+          "case": 140,
+          "commands": "d73a4b773a44608f2e2065f66bf04a3a44c3df0727b2636316531ad417ff085a",
+          "response": "4a5ca9aa73ba001dd5bc836afa1307c1a3c4b5a6816bbd29a276546af6bd7f18",
+          "setting": "2557096693e04ab4d2678cb5e4009cb03ff437ef6e153897040435dcab75c10f"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009092673403272855,
+          "impulse_nNs": 4.682398132421772e-09
+        },
+        "frame": {
+          "beam_mg": 2.86806943,
+          "block_mNm": 78.3546866,
+          "coating_mg": 13.5728742,
+          "disk_mg": 40.2284141,
+          "effective_mg": 79.026355,
+          "extra_mNm": 18.3263428,
+          "gage_um": 262.56777,
+          "grams": 0.00772172539,
+          "k_N_m": 61.7380764,
+          "length_mm": 9.54479067,
+          "lid_mNm": 74.841784,
+          "local_um": 0.628952405,
+          "nominal_hz": 140.672985,
+          "old_requires_um": 254.148508,
+          "peak_MPa": 1.96109898,
+          "pitch_mNm_rad": 8621.13371,
+          "predicted_gf": 1.25910635,
+          "rate_mNm": 18.8819854,
+          "rib_mg": 15.5594683,
+          "roll_mNm_rad": 99.2158641,
+          "size": "instrument",
+          "t_um": 50.7564226,
+          "tilt_deg": 0.142835739,
+          "width_mm": 1.02041283,
+          "z_mm": 3.97386407
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0802231591,
+          "offset_gf": 0.0468372012,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.220819613
+        },
+        "hot": 0.9873686643108889,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "e346151f43684577cd760f1b9f26a690c338e2750d514c91b40a871a32bb0ac9",
+        "result": "f51557885bafa643395a4d30fcc2712d4a951181e1e13481a5994b3cf5e3023f"
+      },
+      "device": 13,
+      "signals": [
+        {
+          "case": 141,
+          "commands": "b46b319e949f98aa77a30a16d9bc039fdd9a7159c5c038478a6feae69a8b1c69",
+          "response": "9531f392dd4fedf96142f92d5cc1616e6c8a88e0a75a6a9b008b7ee1284149ae",
+          "setting": "f06147cc1c787e16b82483e91fcaa970e1e482bc5df5294f6ea54064b9bdf038"
+        },
+        {
+          "case": 142,
+          "commands": "b46b319e949f98aa77a30a16d9bc039fdd9a7159c5c038478a6feae69a8b1c69",
+          "response": "1c9cd205b26f299d45237a33c133e2373aebe4ad8362772fc926afb7b1c19416",
+          "setting": "177ea243d2b5a34ae698a671c822e4ff88fa51076a5a57a80170758c916e5605"
+        },
+        {
+          "case": 143,
+          "commands": "b46b319e949f98aa77a30a16d9bc039fdd9a7159c5c038478a6feae69a8b1c69",
+          "response": "11606b49941dd4da42221070036885d66ee920b9acf22168ea5fa238e08c79f0",
+          "setting": "a2e20b1017033087fcabdf56fe31aa6c7a74de6767fcf0d7808fb3f7fd4f0b03"
+        },
+        {
+          "case": 144,
+          "commands": "b46b319e949f98aa77a30a16d9bc039fdd9a7159c5c038478a6feae69a8b1c69",
+          "response": "dd87324cc78a6198383d3241b7a59c3be2386a9cea1f112efcdb9990f9274286",
+          "setting": "947b416c013d15ab00a45442aab931797bfdb7a9b77011214308012a766e7bad"
+        },
+        {
+          "case": 145,
+          "commands": "b46b319e949f98aa77a30a16d9bc039fdd9a7159c5c038478a6feae69a8b1c69",
+          "response": "d765e15528921140946060989b2937087eded6c8cc951501663ee1ffe5310c32",
+          "setting": "7956853c3844876818fa9435ffea9fcad16a642faf955f9e0d8557a863f97805"
+        },
+        {
+          "case": 146,
+          "commands": "b46b319e949f98aa77a30a16d9bc039fdd9a7159c5c038478a6feae69a8b1c69",
+          "response": "39ce095a1473dc396370de1c2960cb28ef683407fc47f48a90d688fb1f5e793f",
+          "setting": "3f97c4cf6442ffe83634cadd1ddff245d48bae13a40ef6c6e81d0a5a1a339982"
+        },
+        {
+          "case": 147,
+          "commands": "b46b319e949f98aa77a30a16d9bc039fdd9a7159c5c038478a6feae69a8b1c69",
+          "response": "712de4c2d4bbed752147eebd296da06b9f6f016a26b178016d0382fb1930d4ac",
+          "setting": "c0e891efdc026282260d26892877bc4830e6e4164999b8c02e46b2c65e050688"
+        },
+        {
+          "case": 148,
+          "commands": "3210606f8587d0dfe81565459dcbd894e362a56b7e504dc066d8f7c20e24eab5",
+          "response": "d2ecd7a3dbc5e3281cb2e09a5c780ee20855b1a5f082ba39aa49640ad19196ab",
+          "setting": "89d76449563119ae039081f04047982d750498ff3d04b4b34b9ca0cb8b7a866c"
+        },
+        {
+          "case": 149,
+          "commands": "b46b319e949f98aa77a30a16d9bc039fdd9a7159c5c038478a6feae69a8b1c69",
+          "response": "e74a2ba8bf1f97cf42669811ea531425b0ec89545640a9305d6f9f470a59fc81",
+          "setting": "705ddbe3fb1407bff05388508a64f5fde21d479f56281c5e8eb58eee9b7ae85a"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.008969329759814237,
+          "impulse_nNs": 6.312513039412673e-09
+        },
+        "frame": {
+          "beam_mg": 2.74041318,
+          "block_mNm": 86.0438931,
+          "coating_mg": 13.4916475,
+          "disk_mg": 41.3262409,
+          "effective_mg": 83.617804,
+          "extra_mNm": 24.3159027,
+          "gage_um": 269.733201,
+          "grams": 0.00737803549,
+          "k_N_m": 56.5632188,
+          "length_mm": 9.41245349,
+          "lid_mNm": 78.8683325,
+          "local_um": 0.596841831,
+          "nominal_hz": 130.899447,
+          "old_requires_um": 277.400055,
+          "peak_MPa": 1.94323827,
+          "pitch_mNm_rad": 8215.08444,
+          "predicted_gf": 1.15356862,
+          "rate_mNm": 24.8249717,
+          "rib_mg": 16.0399761,
+          "roll_mNm_rad": 95.7104009,
+          "size": "instrument",
+          "t_um": 49.5523925,
+          "tilt_deg": 0.108641508,
+          "width_mm": 1.01272665,
+          "z_mm": 4.01223702
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0598951905,
+          "offset_gf": 0.0249636729,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.18292844
+        },
+        "hot": 1.0042873012574225,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "d25fd1e85b87f269523efac73187d881ef979a7386f23f8eecafff279ef6b9e5",
+        "result": "176de7ec16af19f186b840af8f701ea071e179911ab1bb09c54273747e8953e2"
+      },
+      "device": 14,
+      "signals": [
+        {
+          "case": 150,
+          "commands": "5b20028a617b225e728ad143d2eb501e4e10cf18b6ab2cdb6b49b8232ca06c6b",
+          "response": "741f016907b760683ac2afa801acc83bd67439af16743b4948d90315bd015886",
+          "setting": "1664f95f5e67cbdd82e643a83957f021074b460f9f051eb5e946a933622aef63"
+        },
+        {
+          "case": 151,
+          "commands": "5b20028a617b225e728ad143d2eb501e4e10cf18b6ab2cdb6b49b8232ca06c6b",
+          "response": "51ebb55643ce7814690aeed764647806b6a50a9f85d3cdb99f6bc4def6ea7321",
+          "setting": "e42e3f1f2e2a788cb687f04301d98027a5aa9cde4c7ec089b8b3f6eab8cbab71"
+        },
+        {
+          "case": 152,
+          "commands": "5b20028a617b225e728ad143d2eb501e4e10cf18b6ab2cdb6b49b8232ca06c6b",
+          "response": "85b0549f52e86943a2fdd312d6ec56ec53120513dc846bfefb93f182d9afd58f",
+          "setting": "19146be607f06760793073f36d0ab3b814cc5fa7d09d0239f9d760d19eca654d"
+        },
+        {
+          "case": 153,
+          "commands": "5b20028a617b225e728ad143d2eb501e4e10cf18b6ab2cdb6b49b8232ca06c6b",
+          "response": "d47bc5be9b352f8159eaedc46a7300d73efa997b595d5ff51791feabed78b367",
+          "setting": "1cff6bb7e681ee5b62cc65dd8e5279f2b30f87f7eb1a06dc49f43ca73efa2cc7"
+        },
+        {
+          "case": 154,
+          "commands": "5b20028a617b225e728ad143d2eb501e4e10cf18b6ab2cdb6b49b8232ca06c6b",
+          "response": "2c4ce3a432b18ef4de56241ea40687710452af1bc2e499cbea13a5930ffaf9b8",
+          "setting": "bb1c399af285c488fb44b57613e62f252416c68d1ea9b90ea03aab13990092e7"
+        },
+        {
+          "case": 155,
+          "commands": "5b20028a617b225e728ad143d2eb501e4e10cf18b6ab2cdb6b49b8232ca06c6b",
+          "response": "26a5e4eeb8364cb827b8f5ba1bfb6a72d413568a72ac17a1ffbb1c6597021b00",
+          "setting": "3e52f89e7c8f4f220d58025230d2daef7b8fd7683656da81307e38292a42a7a1"
+        },
+        {
+          "case": 156,
+          "commands": "5b20028a617b225e728ad143d2eb501e4e10cf18b6ab2cdb6b49b8232ca06c6b",
+          "response": "eeb93db313dd1b785f40be226ee981be2c42afc3d5aa783023a42548a1b73dc1",
+          "setting": "4bbac40392352c11e40a9332c0cc469ccfd3332b6a85edbe239608195724008c"
+        },
+        {
+          "case": 157,
+          "commands": "04710ef78d130aacbcecf61d15ff505d4d124b8665b6a3211c41fb35fe044e63",
+          "response": "692d1b122f4cebf85f55f8ecd12604ec7ec6ac352e2699db21a05fcced29ce5a",
+          "setting": "d2bce9680ceedf68e177c85871ddcaab15011f24fb5aa0b15d4dc10357e3e856"
+        },
+        {
+          "case": 158,
+          "commands": "5b20028a617b225e728ad143d2eb501e4e10cf18b6ab2cdb6b49b8232ca06c6b",
+          "response": "7bd4c55b6ab9d92b1e2e4afafdcb54e53e73d372d2ae3ba47004955f798fa92f",
+          "setting": "fb1343b06346ba48d0b2f32da8b32afe57ffe69a9ee45943a1070a07c23d4045"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.0090291533173803,
+          "impulse_nNs": 1.207021949837378e-08
+        },
+        "frame": {
+          "beam_mg": 2.64536771,
+          "block_mNm": 77.0455805,
+          "coating_mg": 14.4972761,
+          "disk_mg": 40.0726711,
+          "effective_mg": 80.6420801,
+          "extra_mNm": 15.3912008,
+          "gage_um": 261.551247,
+          "grams": 0.00712214383,
+          "k_N_m": 53.9069745,
+          "length_mm": 9.49801665,
+          "lid_mNm": 70.2957102,
+          "local_um": 0.669627205,
+          "nominal_hz": 130.125302,
+          "old_requires_um": 291.06883,
+          "peak_MPa": 2.07958919,
+          "pitch_mNm_rad": 8094.12663,
+          "predicted_gf": 1.09939632,
+          "rate_mNm": 15.8763635,
+          "rib_mg": 15.5783288,
+          "roll_mNm_rad": 85.3428859,
+          "size": "instrument",
+          "t_um": 49.3940591,
+          "tilt_deg": 0.169876581,
+          "width_mm": 0.971901085,
+          "z_mm": 4.02986792
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0492398644,
+          "offset_gf": 0.0190438127,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.155774976
+        },
+        "hot": 0.9885084528616742,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "a55f83496cf4294a09af26e698ba698b9a103091ff87df752a7d922cbbdda181",
+        "result": "d412aa1aa954105a527d9fea938016c9c5e76a3214664377c4b096f898e74330"
+      },
+      "device": 15,
+      "signals": [
+        {
+          "case": 159,
+          "commands": "267ee23a924a82cdc3dcc18b06c66d41bce0ff15dbe91a14cff63d5285d63ebe",
+          "response": "bdf628fca8c6739d0c1431119ff5dcfe5a5798e2d3c61b1031ababad5e9aeff1",
+          "setting": "338b3bc3baab417d7387f497064e8848e9eecddab33fdb9acac178c37426c01f"
+        },
+        {
+          "case": 160,
+          "commands": "267ee23a924a82cdc3dcc18b06c66d41bce0ff15dbe91a14cff63d5285d63ebe",
+          "response": "676cb4a6a9bd5241c98b25da0f64505c6c5ce9c624944073d80cb3948d118046",
+          "setting": "63293ec0d75fe1bf0e8f50c333561781a946293669971138f011e154433c990a"
+        },
+        {
+          "case": 161,
+          "commands": "267ee23a924a82cdc3dcc18b06c66d41bce0ff15dbe91a14cff63d5285d63ebe",
+          "response": "c5f9487e91f23dbc87f6ac0829c6ca49ef64810ce73d58a26caf92d9ceb8e0a1",
+          "setting": "99a40da398cb79d4aabec021d154623ca443b7fcdb9514b4637ec8f496e646ce"
+        },
+        {
+          "case": 162,
+          "commands": "267ee23a924a82cdc3dcc18b06c66d41bce0ff15dbe91a14cff63d5285d63ebe",
+          "response": "c950cb4b70a18ca4d0de70af653b1df37a5a76f96b416e81fb8820727b193cb2",
+          "setting": "acb371291fe9c36555226bb2b89a9dac25998e6f567f32446be1fd3ead68df1d"
+        },
+        {
+          "case": 163,
+          "commands": "267ee23a924a82cdc3dcc18b06c66d41bce0ff15dbe91a14cff63d5285d63ebe",
+          "response": "46242644e01f8d45aeff1e562ae84a0b4b8be9bdde721f1c355fcaaffebbc827",
+          "setting": "f8c6faa426c643703d5db99ddee0cf34d686a8481b623a0112efc1fac330f396"
+        },
+        {
+          "case": 164,
+          "commands": "267ee23a924a82cdc3dcc18b06c66d41bce0ff15dbe91a14cff63d5285d63ebe",
+          "response": "5cbe87cf034b9b9fece1a1303af2dff01c195a13765b9444ad8b365b2c4bddf4",
+          "setting": "b9c93ff443b902309d13a9795d0c0aab7a0084e7d0542f25781c91c23488a62d"
+        },
+        {
+          "case": 165,
+          "commands": "267ee23a924a82cdc3dcc18b06c66d41bce0ff15dbe91a14cff63d5285d63ebe",
+          "response": "f0720a6743384f74f80ee55d0fe938e6cd6600cc074e416819226338c35fe0ac",
+          "setting": "09ea7f30cc2a76644df99d3ea3e927d1923a856bb4974924ab287aea4733d7fe"
+        },
+        {
+          "case": 166,
+          "commands": "b2ea9ed2e23c5d576aa8729a49062cff0b89fbe093ea509cafa6e8d45fca088b",
+          "response": "5c18748379333c668d5ffc92ec700fc1033264a854e346a22582f8cb735d1c73",
+          "setting": "d3787eefe34c45d5b9a4aa571d7b87247692fa0c3f09d382817863cadca5057b"
+        },
+        {
+          "case": 167,
+          "commands": "267ee23a924a82cdc3dcc18b06c66d41bce0ff15dbe91a14cff63d5285d63ebe",
+          "response": "0c5a3f8c02710efd0216c7d182aff63f1e83cd452c6081600d29ac0efb701305",
+          "setting": "5841dc036bc156c320d149c408efbe7c21d425e35ab5934687a76bc9c42d8456"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009789397854842452,
+          "impulse_nNs": 8.94043275826914e-09
+        },
+        "frame": {
+          "beam_mg": 2.87986516,
+          "block_mNm": 74.8488836,
+          "coating_mg": 10.3585936,
+          "disk_mg": 39.9850891,
+          "effective_mg": 83.670128,
+          "extra_mNm": 20.2392199,
+          "gage_um": 260.979606,
+          "grams": 0.00775348311,
+          "k_N_m": 60.9358197,
+          "length_mm": 9.59555579,
+          "lid_mNm": 59.2427359,
+          "local_um": 0.794560198,
+          "nominal_hz": 135.822351,
+          "old_requires_um": 257.494526,
+          "peak_MPa": 2.40561444,
+          "pitch_mNm_rad": 8913.61993,
+          "predicted_gf": 1.24274487,
+          "rate_mNm": 20.7876423,
+          "rib_mg": 15.5305685,
+          "roll_mNm_rad": 102.524581,
+          "size": "instrument",
+          "t_um": 50.4354512,
+          "tilt_deg": 0.129741618,
+          "width_mm": 1.025675,
+          "z_mm": 4.02013773
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0829584874,
+          "offset_gf": 0.045825336,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.224211013
+        },
+        "hot": 1.008626046335515,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "d991f6d118e92038dacab3bab64b08412e66a75dfaba0eb3d3dc1faa34293a44",
+        "result": "8894ea224a9b237f5df5216a5f1ffee0ee3ce91da4c49f7c7aef4e846f38854f"
+      },
+      "device": 16,
+      "signals": [
+        {
+          "case": 168,
+          "commands": "3073451973ce57b1ad4a5558b3c10fac8c5ed628fd2f83e6a49bd11051bcace2",
+          "response": "eb0a56d36ea393c1bff4623bf8952401954fd4c72e27bc34f4414cbaee2a85c4",
+          "setting": "daae2de382da86e5b0b872d41c361c16474ddb73d52f7657662c288ed79363fe"
+        },
+        {
+          "case": 169,
+          "commands": "3073451973ce57b1ad4a5558b3c10fac8c5ed628fd2f83e6a49bd11051bcace2",
+          "response": "1eca9056655121294d07a2b50244f984417c25813e24b1c97e03856a6debe115",
+          "setting": "de2722fadbdefee89e5eddf3cd7d51a4560c8fdf7275854e6d3277335e24587c"
+        },
+        {
+          "case": 170,
+          "commands": "3073451973ce57b1ad4a5558b3c10fac8c5ed628fd2f83e6a49bd11051bcace2",
+          "response": "6e6171b8a1e2efcef51a0cb167bcc892b26d3df798976122d69a1c9a6aef1e5c",
+          "setting": "a42e541db01611fa6c84443c599ef061b676e26c20273611727599e13a1d6de0"
+        },
+        {
+          "case": 171,
+          "commands": "3073451973ce57b1ad4a5558b3c10fac8c5ed628fd2f83e6a49bd11051bcace2",
+          "response": "58c74e9a44e31f9639e3301e7a98fe3889f1c5f061b418ab0f898a6f185067e4",
+          "setting": "68575a7459e451edd9c31a0de66edc98762dd919688b1c98ce8af234c7bda111"
+        },
+        {
+          "case": 172,
+          "commands": "3073451973ce57b1ad4a5558b3c10fac8c5ed628fd2f83e6a49bd11051bcace2",
+          "response": "4349f3db66216a45d4b4dd64ba0f95681d18c185f98221fa84f89399cd021ec4",
+          "setting": "4e94a679389ecb82233d50984c2fc9f3047c609da024599a4d166460ea7978a8"
+        },
+        {
+          "case": 173,
+          "commands": "3073451973ce57b1ad4a5558b3c10fac8c5ed628fd2f83e6a49bd11051bcace2",
+          "response": "cfa30bfa84e6bb973b17427dbfd0f780d3c1f51695bea5fc95bb82a4dfe5380a",
+          "setting": "b1686e380f265a07b4606d0beae1e93b55a52f0559a6333d8866064ac99b16ca"
+        },
+        {
+          "case": 174,
+          "commands": "3073451973ce57b1ad4a5558b3c10fac8c5ed628fd2f83e6a49bd11051bcace2",
+          "response": "edce587c497e4517d85bc84cb3ea335a24d97985b7896920958a4be3e1a4d2e7",
+          "setting": "b59f34099329728ca18b1826d456fb054434cdc62d12c6f16cd12cdd508c0077"
+        },
+        {
+          "case": 175,
+          "commands": "e444954700ae59611612e7b2248a1988c629db14328cee36764db21c634870e4",
+          "response": "b757cb174c6e508c48e5812b735e17d01b66a73709764713601677b08d65ac8c",
+          "setting": "2ea6b0f4bde08be165d2520bf6b0d0815edea0e0aecb08d7cce933aaea791421"
+        },
+        {
+          "case": 176,
+          "commands": "3073451973ce57b1ad4a5558b3c10fac8c5ed628fd2f83e6a49bd11051bcace2",
+          "response": "1c637484f7f76f82333ef996aa9e101afdeea0c4bd221cf67ebf3ed33312acd4",
+          "setting": "287df2abea2bf736ca1f1bbd009ae4b5b9aae71cbe715b3fe5a445922684cd6f"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009925292192292101,
+          "impulse_nNs": 6.1045664508617425e-09
+        },
+        "frame": {
+          "beam_mg": 2.80589645,
+          "block_mNm": 88.0420841,
+          "coating_mg": 12.680361,
+          "disk_mg": 42.0642981,
+          "effective_mg": 85.8737764,
+          "extra_mNm": 22.1678294,
+          "gage_um": 274.550444,
+          "grams": 0.00755433659,
+          "k_N_m": 59.508236,
+          "length_mm": 9.52787863,
+          "lid_mNm": 70.9868549,
+          "local_um": 0.663107558,
+          "nominal_hz": 132.488563,
+          "old_requires_um": 263.671738,
+          "peak_MPa": 2.13863544,
+          "pitch_mNm_rad": 8402.26276,
+          "predicted_gf": 1.21363026,
+          "rate_mNm": 22.7034035,
+          "rib_mg": 16.3750513,
+          "roll_mNm_rad": 91.3109842,
+          "size": "instrument",
+          "t_um": 51.2890357,
+          "tilt_deg": 0.118793746,
+          "width_mm": 0.989679448,
+          "z_mm": 4.04502641
+        },
+        "gate": {
+          "filtered_peak_gf": 0.068859887,
+          "offset_gf": 0.0368981854,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.192453961
+        },
+        "hot": 1.0013024638462933,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "fbb3b067ac83091fcb9853cf5a108ec7eb18d63c53482b3f94db9600122a74cc",
+        "result": "00af90a0e00169a72f09ff7739594ce4e0c0b97f068bab8aea3a010611d5a317"
+      },
+      "device": 17,
+      "signals": [
+        {
+          "case": 177,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "886e7f77839ecff62a05f4a93d6513fedd340da5fcc872c8a4cf327419483d1b",
+          "setting": "3284102ee745b4f6c54c74d4594f11ee189c48389665187ca43e0f0e59ec4351"
+        },
+        {
+          "case": 178,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "a88fda06d2f054ef63502fca6c76c68e0f3c6f1e11843f8588217f6ffd84fc99",
+          "setting": "f742f509db67fa27413f014a1f1ce531d0f25b5cb033cecd30bf6dcb4447d27c"
+        },
+        {
+          "case": 179,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "093e3e7bd2cd7e88516b192cd726c2aef425ca2686b7513b279f42be2399c2ed",
+          "setting": "3a714444d23f5f6daf09d892ed288b4500a0d8e2f8a2be4edae995588059ff2c"
+        },
+        {
+          "case": 180,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "fb7cd58d4be7fe2d0034b1c9d598f2b2ca3db1f725624cd62a9667119f238633",
+          "setting": "af79d8883676e3447036233a9e5f7553e26342e67a0c7db7709cff29bbd4b839"
+        },
+        {
+          "case": 181,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "702a0f014c44d3a49ce237d9f6e62e178f07b089a4a388246766730131c19d6c",
+          "setting": "ce7f3f5a601cc2ad25728a470cc8c24cfea247c69f786c5406742f4617501d78"
+        },
+        {
+          "case": 182,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "50ff5b7e1fe85c9499f781c678c10bb29d068ce4ba82bf539f70d24a6c525e7b",
+          "setting": "f627de51e51db4b55a71a1fd0e547d64265a3afdd8ab8e56ac2856d7ec5564c1"
+        },
+        {
+          "case": 183,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "4d7f84b7aee918c4712071fa3d93a3ec63c23a0c80d4135fbe491cb82a3873a3",
+          "setting": "0d2fc3a5d499b4f9e5cdee8b5fc6c90d212469a85dfa666512c0165a5d661e7b"
+        },
+        {
+          "case": 184,
+          "commands": "70b472e8d341764924881cad98cc6768d9bbfa10c2dc3b636cbc2c21cda4347d",
+          "response": "22286a804dfadffb036b1f688281ea4fa359eff454dce4c718b08c9c25c2e2a6",
+          "setting": "7e04ba7b2c68f409022ba30c5462f31405b3b07c7fa44696bd74ded8fafa60eb"
+        },
+        {
+          "case": 185,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "029fd52933d2bb0718dbb9f723f1f5569fe20419735f15f24ea5160d69197187",
+          "setting": "e9059920a6ff02a54f7e19a5f5089ed84920ab1e89584dceb2bd479c6084dcc9"
+        },
+        {
+          "case": 186,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "9ec48885c500b5996a3c27e6948713bd396675e9c0ce707c9b42f6f2a749c817",
+          "setting": "f742f509db67fa27413f014a1f1ce531d0f25b5cb033cecd30bf6dcb4447d27c"
+        },
+        {
+          "case": 187,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "80a90d3638b3174dde3bbdbe975738dd4c64689875fa92462086c482d53a9da6",
+          "setting": "0d2fc3a5d499b4f9e5cdee8b5fc6c90d212469a85dfa666512c0165a5d661e7b"
+        },
+        {
+          "case": 188,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "4d38c74009aad895d942c61d5119a79b6ff2144c544bcd3f2eb5451feb04fdd7",
+          "setting": "f742f509db67fa27413f014a1f1ce531d0f25b5cb033cecd30bf6dcb4447d27c"
+        },
+        {
+          "case": 189,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "2f131c87d1efafdca12302db8dde7e1ca34ef9af2e782ccdee84d317f0c5bd7d",
+          "setting": "0d2fc3a5d499b4f9e5cdee8b5fc6c90d212469a85dfa666512c0165a5d661e7b"
+        },
+        {
+          "case": 190,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "a3e027e0a42a630a8a0fd77f8a1646b50d5726b489b3ae82280c49920a1a8aae",
+          "setting": "2f25715503cfd527d6a43c4666eb6701ac9f2eb804b8782a4f1eeba13a7e43de"
+        },
+        {
+          "case": 191,
+          "commands": "b4023cf614fa09af61bae70fd9c25003b62755e0c87e5cda474c70563dd19a54",
+          "response": "7c4219755b6530378c32a3c681f78558ba5ef4a24c18bcc106d74cc24a838f0a",
+          "setting": "612a85ae287196ea650e9eb78fab5abeefa7d0427d049489caafb55f14fcd756"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.010085920473801302,
+          "impulse_nNs": 8.177679589266643e-09
+        },
+        "frame": {
+          "beam_mg": 2.82359383,
+          "block_mNm": 56.000046,
+          "coating_mg": 9.48176283,
+          "disk_mg": 36.6879094,
+          "effective_mg": 77.8866967,
+          "extra_mNm": 18.5229021,
+          "gage_um": 239.459167,
+          "grams": 0.00760198338,
+          "k_N_m": 69.1989692,
+          "length_mm": 9.40794828,
+          "lid_mNm": 63.2304026,
+          "local_um": 0.74445074,
+          "nominal_hz": 150.016249,
+          "old_requires_um": 226.74673,
+          "peak_MPa": 1.99197812,
+          "pitch_mNm_rad": 8600.91583,
+          "predicted_gf": 1.41126622,
+          "rate_mNm": 19.1456929,
+          "rib_mg": 14.1712568,
+          "roll_mNm_rad": 93.9024714,
+          "size": "instrument",
+          "t_um": 52.8339707,
+          "tilt_deg": 0.14086836,
+          "width_mm": 0.979124039,
+          "z_mm": 3.95930822
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0804757539,
+          "offset_gf": 0.0287775629,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.231587975
+        },
+        "hot": 1.0089487738028082,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "a3d56c44c21dd230087afad6ec472a8c3c9b81cd402882a60956a4d39dbc85cb",
+        "result": "a996c158347037cdbe1b674cba9cfb0204ecb2f880a63448913f51b917416da2"
+      },
+      "device": 18,
+      "signals": [
+        {
+          "case": 192,
+          "commands": "c3619b3b729aef3bf3fd966270999b1e4546537deb7d847458241bd7ede74fe4",
+          "response": "213c6b49395ceb6f579656e903dbe469797a5880158c3b9e5fc49fea0313fc6f",
+          "setting": "5ea77ef1147fea57b6577f059791863b1e74dcac58318490fa3a7c71ebccb66b"
+        },
+        {
+          "case": 193,
+          "commands": "c3619b3b729aef3bf3fd966270999b1e4546537deb7d847458241bd7ede74fe4",
+          "response": "92ac9aaebd6e61dc2a42ada7a8062ce943399b55c860f30ba99fbccd534916bd",
+          "setting": "d5ae80f612a1f3c7a8baf22a551392b16d95aa472fb39a1182f728771dff4a43"
+        },
+        {
+          "case": 194,
+          "commands": "c3619b3b729aef3bf3fd966270999b1e4546537deb7d847458241bd7ede74fe4",
+          "response": "0bfc4b054ccc4ab4859954cd8268cf25ba340f16c6ec99e3ce68ca2ecbf7417b",
+          "setting": "5869b2e885cbdd45a8ffab83d8926707c665de214c6770776c663d217926fba4"
+        },
+        {
+          "case": 195,
+          "commands": "c3619b3b729aef3bf3fd966270999b1e4546537deb7d847458241bd7ede74fe4",
+          "response": "3533b2e7a84ebbbb2743c6d7eb9c37c74fa9cd732812abbe0f0b30976bf6d794",
+          "setting": "f602cf6dae85ca1268daafd2e846abd7fa503ec824faa99a35d231e3fdb25944"
+        },
+        {
+          "case": 196,
+          "commands": "c3619b3b729aef3bf3fd966270999b1e4546537deb7d847458241bd7ede74fe4",
+          "response": "a0066f8ccd1ffa2ded5ee0c3cc70d132be6ca3e2c23d3f577a5145773b953fd2",
+          "setting": "0a1e438fff6cc36659ef4122b7a108d1cb2c290be39a5483503c13453423b550"
+        },
+        {
+          "case": 197,
+          "commands": "c3619b3b729aef3bf3fd966270999b1e4546537deb7d847458241bd7ede74fe4",
+          "response": "9500f591f1de48e9fb5dc95067602a9eeb1d8c0d981e05209e76a7410e9f51da",
+          "setting": "ecf50abfce8e698fc28f23c6b0bbe06d1315e8675e30ad9ffd1fa7043a50eb64"
+        },
+        {
+          "case": 198,
+          "commands": "c3619b3b729aef3bf3fd966270999b1e4546537deb7d847458241bd7ede74fe4",
+          "response": "445cd619384433963f2ddc972d36c7f1593a6525e7749026d0ba69492c52db00",
+          "setting": "fd75f5577291d8ef2fe021bac888144cec654d71adce8bb385b6be62d8e8e2e1"
+        },
+        {
+          "case": 199,
+          "commands": "60a98c6c0cc945dea05a8e0d71226b075c9b71ace90ea974099b497fc96e2015",
+          "response": "7416e70279cc314f7b780aabc77ee1f813e51622de2fa18df3c04d3ae7f57ba1",
+          "setting": "d138cc8d274d826cf7a29490e1b1b7f6df729d23aa30930a4eb56552d6688d9c"
+        },
+        {
+          "case": 200,
+          "commands": "c3619b3b729aef3bf3fd966270999b1e4546537deb7d847458241bd7ede74fe4",
+          "response": "5072a7c37dd166c7bc62eda77a2627640a585369639d67393d093b746bae4ef5",
+          "setting": "419c1127d782d2339ba5e63aa7a8a811c5c89b40d1b16a5a1fad370fc7b218d9"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.008629941666664365,
+          "impulse_nNs": 6.7758400615607756e-09
+        },
+        "frame": {
+          "beam_mg": 2.68939168,
+          "block_mNm": 52.5327364,
+          "coating_mg": 11.2437405,
+          "disk_mg": 35.8124799,
+          "effective_mg": 74.3482434,
+          "extra_mNm": 17.0424642,
+          "gage_um": 233.745306,
+          "grams": 0.00724066991,
+          "k_N_m": 58.4773333,
+          "length_mm": 9.47741551,
+          "lid_mNm": 56.6528549,
+          "local_um": 0.830883459,
+          "nominal_hz": 141.149244,
+          "old_requires_um": 268.320033,
+          "peak_MPa": 2.19841047,
+          "pitch_mNm_rad": 8397.90309,
+          "predicted_gf": 1.1926057,
+          "rate_mNm": 17.5687602,
+          "rib_mg": 13.8938016,
+          "roll_mNm_rad": 89.6925933,
+          "size": "instrument",
+          "t_um": 50.1158829,
+          "tilt_deg": 0.153512389,
+          "width_mm": 0.975960885,
+          "z_mm": 4.00739206
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0907795957,
+          "offset_gf": 0.0534715433,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.238046167
+        },
+        "hot": 1.0201403333122625,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "ad0920c75b2ccf069299876ca78d30f53f21065aa9af7510b4008e9e780bc972",
+        "result": "c4a30bf57c7cbe14f82205749d2c82a278d1cfb0cb320d171f89b372dac01ed2"
+      },
+      "device": 19,
+      "signals": [
+        {
+          "case": 201,
+          "commands": "85de0460dc47905a8ff5e94b2e176244a6e87c70e4dc0eed56e16f96d6122e5e",
+          "response": "f185abfbe5201005b9a03cbfd870b7bc4054ab604ce9c2dca0e9d960d0eb759e",
+          "setting": "b846541c0b1b61fa8da356ca368c0491191c2844c22ef05b082966620cfa96aa"
+        },
+        {
+          "case": 202,
+          "commands": "85de0460dc47905a8ff5e94b2e176244a6e87c70e4dc0eed56e16f96d6122e5e",
+          "response": "0e06d34f7829e6e3041b26f98dbf9b19b866e0b94baa9d04acccc217fbcadaa6",
+          "setting": "76e94800d01b8e4545edaaf56b87b5b5fd300889699f3d3091aed53cbd2e228e"
+        },
+        {
+          "case": 203,
+          "commands": "85de0460dc47905a8ff5e94b2e176244a6e87c70e4dc0eed56e16f96d6122e5e",
+          "response": "6f3f621f077b05407e976a1b4d5bfdc963d024b98bd14754081bf2f1a8a87b30",
+          "setting": "b3c8df0b44e39290bd7fef2eda21e2ad8ce12a5c52d2ed00bc81601543726caa"
+        },
+        {
+          "case": 204,
+          "commands": "85de0460dc47905a8ff5e94b2e176244a6e87c70e4dc0eed56e16f96d6122e5e",
+          "response": "0d3fe7842ea40606afc8a78d4b57444527e824ea2b2036ce524974d2a027a5a2",
+          "setting": "e182182facb61fd058612cf298641c0e919373dc3bd4e80b63d03e658541cd93"
+        },
+        {
+          "case": 205,
+          "commands": "85de0460dc47905a8ff5e94b2e176244a6e87c70e4dc0eed56e16f96d6122e5e",
+          "response": "defb9c09c9e3cbe56b795fb80f55252eae343e88442334faa53f55bc5da47425",
+          "setting": "30f7d40bcc172e35b9a45e5e5016e7d8d8ce9dd41dcaad8f5c7806bcc15764f8"
+        },
+        {
+          "case": 206,
+          "commands": "85de0460dc47905a8ff5e94b2e176244a6e87c70e4dc0eed56e16f96d6122e5e",
+          "response": "8849a6fda2a9b1a79ee82db1444efb8b6435fd81dfc60845f586c5b4ca38f223",
+          "setting": "e9f0099ad0206450a509bdcdf0ea75795727b407f007abc3c288ccaf912ec262"
+        },
+        {
+          "case": 207,
+          "commands": "85de0460dc47905a8ff5e94b2e176244a6e87c70e4dc0eed56e16f96d6122e5e",
+          "response": "e8788bcfaf7158ccb0684a32e6c6d00791aa7bced1055a64285318520a866e4b",
+          "setting": "04552d1b777de5790aefbc781c4ae7bef2b0189d4929a2cb3656d0e6c95c9b26"
+        },
+        {
+          "case": 208,
+          "commands": "c6b8e5ad64701dba519364d3e40e46d4cee7a1f1ecd5886691ad70cf36170058",
+          "response": "81229c3f875e1c5b6c9e3ef8c80b45a46f748e0f2d83337c356c08b181b0b0e1",
+          "setting": "d2d4ce5fa888894ffc82ec6b179649d1c856087c5f679a1f2a93936697a57561"
+        },
+        {
+          "case": 209,
+          "commands": "85de0460dc47905a8ff5e94b2e176244a6e87c70e4dc0eed56e16f96d6122e5e",
+          "response": "68312c4669d51ba6d78319a86e5ac5c7e91e5fa5859a9b2c4d56c896a4579b96",
+          "setting": "5a259d609e1be78c292001b044fc212fc521ceae4815b9931d5d0ed84423dc93"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009805766378566394,
+          "impulse_nNs": 1.3967149783749785e-08
+        },
+        "frame": {
+          "beam_mg": 2.69009698,
+          "block_mNm": 65.3753944,
+          "coating_mg": 15.0146398,
+          "disk_mg": 38.3736439,
+          "effective_mg": 78.3870025,
+          "extra_mNm": 18.5951775,
+          "gage_um": 250.461827,
+          "grams": 0.00724256879,
+          "k_N_m": 54.9893962,
+          "length_mm": 9.51639138,
+          "lid_mNm": 68.6491429,
+          "local_um": 0.685688386,
+          "nominal_hz": 133.30228,
+          "old_requires_um": 285.339376,
+          "peak_MPa": 1.96071572,
+          "pitch_mNm_rad": 7829.4088,
+          "predicted_gf": 1.12147158,
+          "rate_mNm": 19.090082,
+          "rib_mg": 14.8440326,
+          "roll_mNm_rad": 82.2625564,
+          "size": "instrument",
+          "t_um": 50.1341645,
+          "tilt_deg": 0.14127872,
+          "width_mm": 0.971864062,
+          "z_mm": 3.97530493
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0841810319,
+          "offset_gf": 0.0424430376,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.208919898
+        },
+        "hot": 1.0293986334406229,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "61a6fcaea86d2b645ef73e678ad5e576d07e4fa02f722e2e84ee0a432e481ff0",
+        "result": "f9b4c264f0c05009cf264f07ec6c8a4ea58252bf7e850bfbbe09299b0907515d"
+      },
+      "device": 20,
+      "signals": [
+        {
+          "case": 210,
+          "commands": "b53f35b43f2fe605f35361af7380dafc64fba4654b5a84ad2122126bc778fa54",
+          "response": "3824bc42d276d1ff935c48e5dd385b7f06362669f53159319adbdea10b18cb4c",
+          "setting": "9694cac159c74d2201ca0f45161aa4f834e8c43500dadd53e461bbac028f76b9"
+        },
+        {
+          "case": 211,
+          "commands": "b53f35b43f2fe605f35361af7380dafc64fba4654b5a84ad2122126bc778fa54",
+          "response": "85861a300fec84dc4b4b812dedb690118fa93db9c14462d8da836e8f68e8cdd2",
+          "setting": "f12734831f02f93d88b6187e9434a674bbf1072cd8492cdf867f27010078b855"
+        },
+        {
+          "case": 212,
+          "commands": "b53f35b43f2fe605f35361af7380dafc64fba4654b5a84ad2122126bc778fa54",
+          "response": "39c2ad7829b25c21b1d1180c761f536d62bbdfc38ff5a12823875b1df2ba195c",
+          "setting": "588d2ed55d9237ed9d6a0b48764bcc180b389828be2c3ebf55e72a98e0dff2ee"
+        },
+        {
+          "case": 213,
+          "commands": "b53f35b43f2fe605f35361af7380dafc64fba4654b5a84ad2122126bc778fa54",
+          "response": "6be29e566ba94b2372fc936724603588a78d659a4b12c8f4ac4612ef378e3bf3",
+          "setting": "80a5d32175d7c378d980d592f9367905a026acaf038ee74f954ac9e446978a56"
+        },
+        {
+          "case": 214,
+          "commands": "b53f35b43f2fe605f35361af7380dafc64fba4654b5a84ad2122126bc778fa54",
+          "response": "79cb98c90242fa334972ea905d0a7167650d94a652ff16430ddcd6beaa812467",
+          "setting": "64fedd8a007077b0d49a89b9d6c67ef934b6252d92e07bf0c2e6eba0093e147b"
+        },
+        {
+          "case": 215,
+          "commands": "b53f35b43f2fe605f35361af7380dafc64fba4654b5a84ad2122126bc778fa54",
+          "response": "2155a46ec560c8a35a8294cf5688ff63ed362529e0b450bb5289bf09690a08e2",
+          "setting": "c827fbf9da558aa03010b079cbd3d45198225f14e105efcbf2277dc8b371043f"
+        },
+        {
+          "case": 216,
+          "commands": "b53f35b43f2fe605f35361af7380dafc64fba4654b5a84ad2122126bc778fa54",
+          "response": "3abe3b03f9e6bdcaf7a938faca6ee93fbb8685834afc2305cf01073987d22a21",
+          "setting": "dc3ffd2479ec77c3ab617afe3a8b06863cb832c5bb528c57ea701986f1f736d3"
+        },
+        {
+          "case": 217,
+          "commands": "5b2989289b7ce8ac0e9ccd042939ed921b26799af54f1f79d8606d19f017645b",
+          "response": "3170661b76301d4644638ec59f8abaabab15d39b2354fb3f7de608b4d533d563",
+          "setting": "cfbfce1c221e1e2d750c77a6943894dafe553b6d2e86e90a08c2453c00e3bd90"
+        },
+        {
+          "case": 218,
+          "commands": "b53f35b43f2fe605f35361af7380dafc64fba4654b5a84ad2122126bc778fa54",
+          "response": "e6f745770f828837204a48b926b7f4578c5fdd6135120a377b85e43c6b6c17b8",
+          "setting": "067c20e7de192c2006098d631ddb21c161a063b832175b9f26d457c2842b88b6"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.010056421808138372,
+          "impulse_nNs": 6.56344655003676e-09
+        },
+        "frame": {
+          "beam_mg": 2.82466964,
+          "block_mNm": 55.2453411,
+          "coating_mg": 14.9952079,
+          "disk_mg": 35.6314739,
+          "effective_mg": 75.7239954,
+          "extra_mNm": 19.1477306,
+          "gage_um": 232.563894,
+          "grams": 0.00760487979,
+          "k_N_m": 61.6416968,
+          "length_mm": 9.59208443,
+          "lid_mNm": 61.0854467,
+          "local_um": 0.770591402,
+          "nominal_hz": 143.595445,
+          "old_requires_um": 254.545881,
+          "peak_MPa": 2.17380245,
+          "pitch_mNm_rad": 8728.25783,
+          "predicted_gf": 1.25714075,
+          "rate_mNm": 19.7025059,
+          "rib_mg": 13.8733351,
+          "roll_mNm_rad": 92.5266068,
+          "size": "instrument",
+          "t_um": 51.586735,
+          "tilt_deg": 0.136887275,
+          "width_mm": 0.983921136,
+          "z_mm": 4.04701204
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0652132106,
+          "offset_gf": 0.0178944728,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.195791441
+        },
+        "hot": 0.9718154591455126,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "fa1ca11bda8e1d7eb303f13f8d6b81dc34b8b25b941f2453c36029f72fa6c0d3",
+        "result": "f5d68df6ef51be93f0b447a1ea0c5e30aaa30d0b5c2d1f73732852e3512f4271"
+      },
+      "device": 21,
+      "signals": [
+        {
+          "case": 219,
+          "commands": "2e83bb8abe55563f6e91370a8e9bb1b944ca25c9cf0d85445edbb52eb2084529",
+          "response": "9a48012f891e4d374f1f5fd83196478742e01da0aa8d0071e31400eb67265a4c",
+          "setting": "e5013d96c799d0bd38d41f2e6eb2de300f7fba0093de9fc70d2255f5aa450054"
+        },
+        {
+          "case": 220,
+          "commands": "2e83bb8abe55563f6e91370a8e9bb1b944ca25c9cf0d85445edbb52eb2084529",
+          "response": "76408abc333a09aeb2ac6a1a1ab045017c9a808b4d7373517419f9faf7e3ca34",
+          "setting": "3385895fde00f087bbb8bfb584578e842a2cf50c39aa49ab39e8435c0fac5ece"
+        },
+        {
+          "case": 221,
+          "commands": "2e83bb8abe55563f6e91370a8e9bb1b944ca25c9cf0d85445edbb52eb2084529",
+          "response": "32d7fa9d8793fd4920ecc8a10de061f316a02f7a18fbf9fc1a4a8ed2d88a5467",
+          "setting": "0b3dc0cda88f509ef8252c010375a6cff971837cc9ae8f102485b528f689919f"
+        },
+        {
+          "case": 222,
+          "commands": "2e83bb8abe55563f6e91370a8e9bb1b944ca25c9cf0d85445edbb52eb2084529",
+          "response": "658fc5199356ac308441e0a598fa220f2fe8f49ef3fa0edb43becaf9e1af248b",
+          "setting": "c516ee006835863d388b99e5ebf56a2d395976c31625438a35d3521f215f8ffc"
+        },
+        {
+          "case": 223,
+          "commands": "2e83bb8abe55563f6e91370a8e9bb1b944ca25c9cf0d85445edbb52eb2084529",
+          "response": "9daab92d4a03390892f472f1daf99db25b4299c88ee2ed2abe23022cf5d2f114",
+          "setting": "4e88d60552386a99e4f9efa745e090dc1581e9f95bdd007ab940bf2975e7fe17"
+        },
+        {
+          "case": 224,
+          "commands": "2e83bb8abe55563f6e91370a8e9bb1b944ca25c9cf0d85445edbb52eb2084529",
+          "response": "c70b0515b27eacb70eddeb332c24817ee879ad39e5518b20a384a0cdb7a71cbe",
+          "setting": "5674f218342205346396efed3217037abca1a9b59a5154aed6ae3d9206cf166d"
+        },
+        {
+          "case": 225,
+          "commands": "2e83bb8abe55563f6e91370a8e9bb1b944ca25c9cf0d85445edbb52eb2084529",
+          "response": "8430b55285c27e5160615d5fdf7190a80641d6e514b49b29850a6ff3c6b20550",
+          "setting": "978b3f6d4c426fa8f1f200310ce2b7d83ea7dae41d4230260aeb2334499ebf32"
+        },
+        {
+          "case": 226,
+          "commands": "af1ffe308acf4413098cbdcc2db59362a617015e031201dea62e13499cad7210",
+          "response": "c67c42b8c1c2f06a429284bdca23ac94f363a18a680db115b267cf60da4e65ef",
+          "setting": "f2ba7ef8328724f4f2fbc986a24dedc0fd5dcba983ee8e9d5c82423f61dda2aa"
+        },
+        {
+          "case": 227,
+          "commands": "2e83bb8abe55563f6e91370a8e9bb1b944ca25c9cf0d85445edbb52eb2084529",
+          "response": "23f7270747d42b116dc9268ecca1bf637ed43795a936455fe92e58ff6ecafe38",
+          "setting": "ae9bd8dbe843697a55a17c5e290176e2320c229eaaad31a7c2eaedd811ffce13"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009013886068977295,
+          "impulse_nNs": 1.3768097041145025e-08
+        },
+        "frame": {
+          "beam_mg": 2.70808683,
+          "block_mNm": 61.0738408,
+          "coating_mg": 12.7428288,
+          "disk_mg": 37.2231408,
+          "effective_mg": 82.5824359,
+          "extra_mNm": 17.6637583,
+          "gage_um": 242.952582,
+          "grams": 0.00729100301,
+          "k_N_m": 51.3147289,
+          "length_mm": 9.53536844,
+          "lid_mNm": 47.429269,
+          "local_um": 0.992465645,
+          "nominal_hz": 125.457696,
+          "old_requires_um": 305.772637,
+          "peak_MPa": 2.81298274,
+          "pitch_mNm_rad": 7597.68374,
+          "predicted_gf": 1.04652922,
+          "rate_mNm": 18.1255909,
+          "rib_mg": 14.3752253,
+          "roll_mNm_rad": 83.8401093,
+          "size": "instrument",
+          "t_um": 49.0365352,
+          "tilt_deg": 0.148796382,
+          "width_mm": 0.998272238,
+          "z_mm": 3.95719476
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0824452982,
+          "offset_gf": 0.0396141217,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.195640388
+        },
+        "hot": 0.9825424114364523,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "fa2fde2e3a310d1ef837c4804744d875b04498230b88343e7e5841172b622267",
+        "result": "27eaa91359b9ad25e142b7297c514cc00461ea08ba572eab1477f42ec4d28d41"
+      },
+      "device": 22,
+      "signals": [
+        {
+          "case": 228,
+          "commands": "e214faba83377636424b898b39354cb57576e07ad0435646202c5b0839b05f22",
+          "response": "470ce649ea5564369d7c907ea6ba5049aaf48c13639533250209b4dd4a3f3e2f",
+          "setting": "05c80271cc0945a55c333e0fb4817f2a8ff7ccd1a9d6fbec67d6a1c88ddba1f2"
+        },
+        {
+          "case": 229,
+          "commands": "e214faba83377636424b898b39354cb57576e07ad0435646202c5b0839b05f22",
+          "response": "7e70bf0e9be99dfa630dbef438a99873d0c828e4505419fedbb82a9dc033698c",
+          "setting": "85b30cecbf865df7ed4acaa82c739c8ce11b02bd905cea8b133463fdfe10120f"
+        },
+        {
+          "case": 230,
+          "commands": "e214faba83377636424b898b39354cb57576e07ad0435646202c5b0839b05f22",
+          "response": "913d5e447a8f707df5e2efa3fbcf6af07b57cf7357cc54a24f5944a604b21c3a",
+          "setting": "6ae8f67fb41072e3431859c411a7df2c0e674894e861489ad4c218273653eeac"
+        },
+        {
+          "case": 231,
+          "commands": "e214faba83377636424b898b39354cb57576e07ad0435646202c5b0839b05f22",
+          "response": "e13449f908a8cbdda36fea4b31939f4b6fd30c2c80db92816d5ab2366a6414b6",
+          "setting": "bc87f12c6911aedc8a9749228c37585150ac920d92934fde1a19f291858364b5"
+        },
+        {
+          "case": 232,
+          "commands": "e214faba83377636424b898b39354cb57576e07ad0435646202c5b0839b05f22",
+          "response": "dcf7fccc35286984efdeca1b5585299962363e1964cef5e5664c3ae11bdecf87",
+          "setting": "0bde23d20a2501d60cb0e4c9f373328052c98d9ff74e30f51e1f92981268e37e"
+        },
+        {
+          "case": 233,
+          "commands": "e214faba83377636424b898b39354cb57576e07ad0435646202c5b0839b05f22",
+          "response": "1e1d8175dae5bc932352744c2fe8ead2a89454c1607d31fe1b76de6c65a11a72",
+          "setting": "216e378c0159cb74216181e9cc2c9bcda41a1282c8969ad53f72bdb79a4eb45b"
+        },
+        {
+          "case": 234,
+          "commands": "e214faba83377636424b898b39354cb57576e07ad0435646202c5b0839b05f22",
+          "response": "088bdc929b7d4679cbc0a39a143a2cfde3edc480ba405d0f06d43b15cbea4445",
+          "setting": "b8adb23d09c258289b0681dd0ca79fbf02876f601f6a2a7d9ac8d298dd6a40e1"
+        },
+        {
+          "case": 235,
+          "commands": "f77ffe56de22da0ab2f2b301b33bff9f72d46b47807574587c7ec9cacdcb6e6d",
+          "response": "d1bcc97d9ac2d85363d802330e6e5e9bcf99b26f6d780a0832d1597e2b7721bc",
+          "setting": "8b5ce8c8b2528748dd7ff8f52959975ed37c58f6e6ce2f3d242d8cda8b1b86ad"
+        },
+        {
+          "case": 236,
+          "commands": "e214faba83377636424b898b39354cb57576e07ad0435646202c5b0839b05f22",
+          "response": "0592358d20ca781769f14fac865fc2053b1799bca55b6883a94c3d4171ae12b2",
+          "setting": "73940422b7ae369c59a0ed4d34e44cb69eff2866ebc6ddccebe2d930a5ff1cc2"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.007876854060499816,
+          "impulse_nNs": 3.6388270716248726e-09
+        },
+        "frame": {
+          "beam_mg": 2.69053057,
+          "block_mNm": 57.9749497,
+          "coating_mg": 11.5617448,
+          "disk_mg": 36.672686,
+          "effective_mg": 76.9101227,
+          "extra_mNm": 15.0946535,
+          "gage_um": 239.359805,
+          "grams": 0.00724373614,
+          "k_N_m": 51.872931,
+          "length_mm": 9.58985003,
+          "lid_mNm": 59.5782579,
+          "local_um": 0.790085538,
+          "nominal_hz": 130.706978,
+          "old_requires_um": 302.482233,
+          "peak_MPa": 2.19749197,
+          "pitch_mNm_rad": 7680.95719,
+          "predicted_gf": 1.05791337,
+          "rate_mNm": 15.5615099,
+          "rib_mg": 14.2108555,
+          "roll_mNm_rad": 79.3987356,
+          "size": "instrument",
+          "t_um": 49.7795835,
+          "tilt_deg": 0.173313667,
+          "width_mm": 0.971445674,
+          "z_mm": 3.99449385
+        },
+        "gate": {
+          "filtered_peak_gf": 0.110492149,
+          "offset_gf": 0.0672085606,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.212774639
+        },
+        "hot": 0.9636595250186191,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "f8b5e1e82de4b8273343c0ca5c5d8cbb2957fe37b8adf3f1985e55a98cc571ce",
+        "result": "9437ed3154929583775b5343d182fd0df0538fb41ade31fd11e3e7d24f518524"
+      },
+      "device": 23,
+      "signals": [
+        {
+          "case": 237,
+          "commands": "ab97e42fd5774b1bd98c08be791c8ca24e8e3bafb30b898588c73d571368dfb3",
+          "response": "b8eae1079e77c5e156eb51febaebd5513de2cccd8396bdbc0a6dc855eee508a9",
+          "setting": "3563ffaf3c4a2e5cdef74b0aac3b0e5ae090ee393c58438b60b07299741bfcdc"
+        },
+        {
+          "case": 238,
+          "commands": "ab97e42fd5774b1bd98c08be791c8ca24e8e3bafb30b898588c73d571368dfb3",
+          "response": "817970a0ef6ea830177db3be9e645740be5bf17a3ab8f426a232616b43c9b520",
+          "setting": "be5e263d7a795760edc6fa381a2f9a05484ecc0c0f846c08007b0a868bac1d98"
+        },
+        {
+          "case": 239,
+          "commands": "ab97e42fd5774b1bd98c08be791c8ca24e8e3bafb30b898588c73d571368dfb3",
+          "response": "b9c03613359560ce8cba6421659215bacd8aaad06f669ad15655fa73fe34bad6",
+          "setting": "6d0377e6b3b9853902bb5ea02d3fe31fc0dde906520a74227f376bc5d6833e1e"
+        },
+        {
+          "case": 240,
+          "commands": "ab97e42fd5774b1bd98c08be791c8ca24e8e3bafb30b898588c73d571368dfb3",
+          "response": "d312165ced9106fc89afd28cb4ceacb34121debd0ff73f8881175d917b3679e7",
+          "setting": "fcd570409c9d469ff6937e3053cee0028ff76fd647f03a1335278b80d51522d5"
+        },
+        {
+          "case": 241,
+          "commands": "ab97e42fd5774b1bd98c08be791c8ca24e8e3bafb30b898588c73d571368dfb3",
+          "response": "6774c6fbd42ef19d54254011b8bbb48a83e680c2f6173945e4c2b1a30ad3fe48",
+          "setting": "8f2342655b12c60dfeac2dc4b7fd273267ee35eaeb178f9974b63b7fd9a4f7ee"
+        },
+        {
+          "case": 242,
+          "commands": "ab97e42fd5774b1bd98c08be791c8ca24e8e3bafb30b898588c73d571368dfb3",
+          "response": "22dafb377b9bfcce848bde6c7cc716f1639e11b0eef4501897f382ec4584f669",
+          "setting": "f2a63e7285c7b6cfac55c035d17f0a3599ec300315e7dccf65dfbe03d1c25844"
+        },
+        {
+          "case": 243,
+          "commands": "ab97e42fd5774b1bd98c08be791c8ca24e8e3bafb30b898588c73d571368dfb3",
+          "response": "86644a4390bce3428f512960138cd13acb3a298e433a6e34afa0ee4a9b7ce22a",
+          "setting": "ba345b9edf3c43ca61286f60cc2feecba5d8731f49ef194d8f7d78dc7a3284c5"
+        },
+        {
+          "case": 244,
+          "commands": "3f2e0e7a52dea7dc4bd22e6306cc2e34bd24e4715b94adc0abd5d39ef8b67c5d",
+          "response": "911a8a86199f6798b20ba6c0a31840ec7a4e2c47b9ea2efb9c9831bf267e6871",
+          "setting": "7d35fa47116da30d0c5ddb049d182aa2eb425cf95bac7cb48b9ce99a9c967a84"
+        },
+        {
+          "case": 245,
+          "commands": "ab97e42fd5774b1bd98c08be791c8ca24e8e3bafb30b898588c73d571368dfb3",
+          "response": "02d873f5c7e2e7121a2d61b67ff4cdeb2a110b35be22656fb83057b9d7ff23a0",
+          "setting": "1b3cb66762b5a46d48dc269de4c3a07a757a6b2c08b7f41a93f0999c791c4804"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.011070874704824374,
+          "impulse_nNs": 5.2147583397711e-09
+        },
+        "frame": {
+          "beam_mg": 2.88706391,
+          "block_mNm": 64.6974604,
+          "coating_mg": 15.3646111,
+          "disk_mg": 38.2805588,
+          "effective_mg": 85.7642774,
+          "extra_mNm": 20.013113,
+          "gage_um": 249.854268,
+          "grams": 0.00777286436,
+          "k_N_m": 56.8793774,
+          "length_mm": 9.53951888,
+          "lid_mNm": 55.3609019,
+          "local_um": 0.85027372,
+          "nominal_hz": 129.611737,
+          "old_requires_um": 275.858153,
+          "peak_MPa": 2.41796926,
+          "pitch_mNm_rad": 8223.34944,
+          "predicted_gf": 1.16001647,
+          "rate_mNm": 20.5250274,
+          "rib_mg": 14.8087654,
+          "roll_mNm_rad": 99.4586405,
+          "size": "instrument",
+          "t_um": 49.8798932,
+          "tilt_deg": 0.131401644,
+          "width_mm": 1.04579864,
+          "z_mm": 3.97585401
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0595284506,
+          "offset_gf": 0.0150072865,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.155121931
+        },
+        "hot": 0.9952033349101913,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "157fcc65d2671d0803c638613c9559c50d098a3e39815d8e206f199bdaa026cb",
+        "result": "e8587875cdc0fb8498b9a574fbb22484c48cd304df97c1a42f102f8af231c4de"
+      },
+      "device": 24,
+      "signals": [
+        {
+          "case": 246,
+          "commands": "48c68420cfb6c2f7c568028d1d1020162ad0e0875731d0bebccddc3b9dbb6329",
+          "response": "e2982c484e92d99493ce549fe63316a31df848761abd0ad34d0d0b3cbf9bb534",
+          "setting": "a294f73cb97fba742bf26a5d54aaafc320dc6f7445ab1525a7b981dc0032db12"
+        },
+        {
+          "case": 247,
+          "commands": "48c68420cfb6c2f7c568028d1d1020162ad0e0875731d0bebccddc3b9dbb6329",
+          "response": "2cfa5d1d4106da788bf7f720fc68f37a57e9b42684f05505dfd793a26bd08afd",
+          "setting": "f9e0a9e95c9fc8c2b2d106f098f0baf80ec3c534d86e2fefeef98ba525c568e2"
+        },
+        {
+          "case": 248,
+          "commands": "48c68420cfb6c2f7c568028d1d1020162ad0e0875731d0bebccddc3b9dbb6329",
+          "response": "150d29387701ee5260c767447d80cf570cdf670257db6d7a3777cbd3d34f810b",
+          "setting": "1c45f0a81a45f2ad117bdb0f9a15d5dfd3faa8c95b6202d61cc751db339ac459"
+        },
+        {
+          "case": 249,
+          "commands": "48c68420cfb6c2f7c568028d1d1020162ad0e0875731d0bebccddc3b9dbb6329",
+          "response": "f15c2274139716d1e53f4e42d4182ab6c8d84a9d8d14574f7b0373013d32d228",
+          "setting": "62319ac6051339baed63bb916de1f5ecf91745271bef104b3499fae614f4e645"
+        },
+        {
+          "case": 250,
+          "commands": "48c68420cfb6c2f7c568028d1d1020162ad0e0875731d0bebccddc3b9dbb6329",
+          "response": "03399d1b7e5c1e85bef0a37bc3ee283a2d25905bc5a5508bf8d2f044b530cd58",
+          "setting": "d0b3767dace0423112e72e62b58f50040fb8b255a28da80a24aba95d143a0599"
+        },
+        {
+          "case": 251,
+          "commands": "48c68420cfb6c2f7c568028d1d1020162ad0e0875731d0bebccddc3b9dbb6329",
+          "response": "4d638e54ab382f9c89b92ebf7942aabce658f768491bfac68d9c42a32abb6668",
+          "setting": "889d9dc503044c9faa17ebfeba3f6cac70cdb15f2abd2659cf125aff29ca4b78"
+        },
+        {
+          "case": 252,
+          "commands": "48c68420cfb6c2f7c568028d1d1020162ad0e0875731d0bebccddc3b9dbb6329",
+          "response": "d3918227a2eaa2443916618a2fc5ea23d6fde570b623c4c9674d0eb2819c56c9",
+          "setting": "9067d17da3fd749b24e866c9fbcc0219f4829c2f7ed4cdd6cced5ee5040c22fc"
+        },
+        {
+          "case": 253,
+          "commands": "f010d62f2aea511a7402f0b08bbfb9215bb37cf96cf7daadad556d12752d11c5",
+          "response": "9e5d3862035eb0a16c9299cec7c9bf7deeaeba675b766cf7f091625417d7e194",
+          "setting": "dd64becc6b6eba731ffc9ced1c2518589a22012f27bc2c773ba15bdd0ef33da0"
+        },
+        {
+          "case": 254,
+          "commands": "48c68420cfb6c2f7c568028d1d1020162ad0e0875731d0bebccddc3b9dbb6329",
+          "response": "805fb45609a2a4bed0162893d3b586d5ec2aed7c6a749cefe3140721e1e45d60",
+          "setting": "90f07fa8e0125c773da887bef53200576d1acafd9a59ba5f9d8a66318d461c93"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009755902613539646,
+          "impulse_nNs": 5.762788656644632e-09
+        },
+        "frame": {
+          "beam_mg": 2.73161693,
+          "block_mNm": 75.7068896,
+          "coating_mg": 11.3580484,
+          "disk_mg": 39.5501726,
+          "effective_mg": 80.1186835,
+          "extra_mNm": 14.3880414,
+          "gage_um": 258.140939,
+          "grams": 0.00735435328,
+          "k_N_m": 55.0659096,
+          "length_mm": 9.55403245,
+          "lid_mNm": 72.6876777,
+          "local_um": 0.647591469,
+          "nominal_hz": 131.945517,
+          "old_requires_um": 284.942901,
+          "peak_MPa": 2.03013562,
+          "pitch_mNm_rad": 8497.00461,
+          "predicted_gf": 1.12303202,
+          "rate_mNm": 14.8836346,
+          "rib_mg": 15.3855469,
+          "roll_mNm_rad": 94.3780837,
+          "size": "instrument",
+          "t_um": 49.1018125,
+          "tilt_deg": 0.181207241,
+          "width_mm": 1.00364291,
+          "z_mm": 4.03728589
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0938901326,
+          "offset_gf": 0.0433289611,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.208092371
+        },
+        "hot": 0.9745127055959053,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "c7d15442f758a00884fcdb81f995efb4befea260e6f464b870ca5d06ff1f1707",
+        "result": "10005a92084a1a1150d8ab4bdd6c20caff34c39ffcfba3b33a8a68379e7c6e7d"
+      },
+      "device": 25,
+      "signals": [
+        {
+          "case": 255,
+          "commands": "6cd5ea026d9822e57377c6231dbcd4b4ad904b42c3c5edcf4122fa641d68d1f3",
+          "response": "4b32368145f16617e78258a290b8fa8d64a318224d2183d5f315eaab474274c9",
+          "setting": "291386bf240378c2db815578e76615d92dbd9b57517e6f73ebbc6cfee070c9f9"
+        },
+        {
+          "case": 256,
+          "commands": "6cd5ea026d9822e57377c6231dbcd4b4ad904b42c3c5edcf4122fa641d68d1f3",
+          "response": "a7b97bc2e8c67b1eabd38e7000b56921df59d901036af94fa717b318ac9cccad",
+          "setting": "1ee235240d64b10878f3670af208e893969bce0c686de0006eef5a77433dc12f"
+        },
+        {
+          "case": 257,
+          "commands": "6cd5ea026d9822e57377c6231dbcd4b4ad904b42c3c5edcf4122fa641d68d1f3",
+          "response": "080aa39f1273d28a1b1bf5ad8071d1865900c61d5364623b82d969e1195a42fa",
+          "setting": "4ad04fb05c2bceec23b787fb21ea8a869fad1c91ab966262b150d1a7dfe0ee84"
+        },
+        {
+          "case": 258,
+          "commands": "6cd5ea026d9822e57377c6231dbcd4b4ad904b42c3c5edcf4122fa641d68d1f3",
+          "response": "73e96911d5b3aa0494b5f419f8139b886e3e406f441f980ed05f4873da6210b5",
+          "setting": "b3d64995c61c67ecaad975dc9031d55476ef85c0c6b4044af3598af2c1158628"
+        },
+        {
+          "case": 259,
+          "commands": "6cd5ea026d9822e57377c6231dbcd4b4ad904b42c3c5edcf4122fa641d68d1f3",
+          "response": "a242796aa9718ee3468204b7bc39030404ceb70508532efb845f61facfba426a",
+          "setting": "089e1d1f837e4a56bfbc60992cd49bde39f52b8ea21b972daec661fcf2e32828"
+        },
+        {
+          "case": 260,
+          "commands": "6cd5ea026d9822e57377c6231dbcd4b4ad904b42c3c5edcf4122fa641d68d1f3",
+          "response": "0cc8d8329e659a669a45b75cb906095e00c8e674712af7dea41acf6a3285a3d8",
+          "setting": "be9b5bcc61099535731165021da7cc1a73a2dd63b344ab460a3173be9db8f023"
+        },
+        {
+          "case": 261,
+          "commands": "6cd5ea026d9822e57377c6231dbcd4b4ad904b42c3c5edcf4122fa641d68d1f3",
+          "response": "ce99257ffd9e922edb6c6d64ecbf4f3a717631026b6e4224231eaf522eefaf26",
+          "setting": "7cdbc2900860d335d873d405ed46a1c6cb9587cf1e406d215a52e4807f3f211d"
+        },
+        {
+          "case": 262,
+          "commands": "9f9c9d25fcc03b0453b20fb65930d111a2ad069cf8ddec8f88a59b0055b9bade",
+          "response": "645cd2358416ac5a7a0d0f8111f5397706b8427e370a502d48344993f1792c85",
+          "setting": "15d01613440c7247efefd7a1733d9e289d9261e143710074314b37b6be83d266"
+        },
+        {
+          "case": 263,
+          "commands": "6cd5ea026d9822e57377c6231dbcd4b4ad904b42c3c5edcf4122fa641d68d1f3",
+          "response": "57a4cb4c3a9322162200f3f1d82f919d1088f032db707c4bb284f9d647e947ac",
+          "setting": "29861200ca8ca5c05d882448b5100e839232557c8c502ca261947c3c0ac3e5f3"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009878676695239397,
+          "impulse_nNs": 8.91078660511524e-09
+        },
+        "frame": {
+          "beam_mg": 2.94913185,
+          "block_mNm": 68.7634902,
+          "coating_mg": 9.82544295,
+          "disk_mg": 38.4907318,
+          "effective_mg": 73.1273246,
+          "extra_mNm": 14.4041124,
+          "gage_um": 251.226051,
+          "grams": 0.00793997036,
+          "k_N_m": 65.5255037,
+          "length_mm": 9.52471209,
+          "lid_mNm": 61.08833,
+          "local_um": 0.77055503,
+          "nominal_hz": 150.655667,
+          "old_requires_um": 239.458518,
+          "peak_MPa": 2.30097983,
+          "pitch_mNm_rad": 8894.55562,
+          "predicted_gf": 1.33634837,
+          "rate_mNm": 14.9938419,
+          "rib_mg": 14.8730147,
+          "roll_mNm_rad": 107.099557,
+          "size": "instrument",
+          "t_um": 51.2351773,
+          "tilt_deg": 0.179875336,
+          "width_mm": 1.04164025,
+          "z_mm": 3.96328173
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0831204971,
+          "offset_gf": 0.0461836116,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.215068773
+        },
+        "hot": 0.9690037745660164,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "da1d6cc95b6c77579a034276fa60a2ff1aeba7d4ee5d838e65636f3dd2c20bb9",
+        "result": "5680bc91b991c27fab3d8604443a32b97ea5b78281e14c6d244a9563254e32dc"
+      },
+      "device": 26,
+      "signals": [
+        {
+          "case": 264,
+          "commands": "941e839bdff53469639aa8d063ba6b76a7136d5d0e7cf5188a01a0cb0a6faf41",
+          "response": "3dac26019b9fa93ac28343aa8255f4e76b355586d6b71fce86f6a56696a3f23f",
+          "setting": "fbe84361a801071767bf3678a2c6c3b02f2a089728ac1d4f73ed8f635c6e7ae1"
+        },
+        {
+          "case": 265,
+          "commands": "941e839bdff53469639aa8d063ba6b76a7136d5d0e7cf5188a01a0cb0a6faf41",
+          "response": "fe033491cab7a180ab3f9fffd7c5e7cbf85cee2e54ae83731a2cee96b9ab97e9",
+          "setting": "427d0ab8e04f36066103b90cdc417fb90c771d1cd2dc0139a25cb90130b0959d"
+        },
+        {
+          "case": 266,
+          "commands": "941e839bdff53469639aa8d063ba6b76a7136d5d0e7cf5188a01a0cb0a6faf41",
+          "response": "62b20e79d0c81361ae05ac48d46413832e82ce28b75beefbe9eb5703e7557154",
+          "setting": "1ac98f4114d8a32ca5f2380116a51888153dfeeb87e53c2e61131af57e57fdf2"
+        },
+        {
+          "case": 267,
+          "commands": "941e839bdff53469639aa8d063ba6b76a7136d5d0e7cf5188a01a0cb0a6faf41",
+          "response": "2c31b6c16c123fe25b5ab16cb7608ac7968182257ce5e5019cfa62dfa952f51f",
+          "setting": "4b569a89402e1b60557483145b85158fcb7c0f5ffabb71e1bb699b78ba27d916"
+        },
+        {
+          "case": 268,
+          "commands": "941e839bdff53469639aa8d063ba6b76a7136d5d0e7cf5188a01a0cb0a6faf41",
+          "response": "e62104db02e1df21016532a43a1573cf281a774be6885c63e930f7d1dd93cfc8",
+          "setting": "0a635b4eb5b79544e9e9a9aa6ac2ef25fda89c0c645341d2ef082840b76851e3"
+        },
+        {
+          "case": 269,
+          "commands": "941e839bdff53469639aa8d063ba6b76a7136d5d0e7cf5188a01a0cb0a6faf41",
+          "response": "fea1fa2f56b0cb99865b78223208d536c724c05483be30e85d944780c0e85aa6",
+          "setting": "58b8f3d49d52c11cac224295bd2054006ff959888db5cef3686390b44b12928d"
+        },
+        {
+          "case": 270,
+          "commands": "941e839bdff53469639aa8d063ba6b76a7136d5d0e7cf5188a01a0cb0a6faf41",
+          "response": "880046fa2a1d437325239d5b8947e3f991c61df8d1707cdfc4ac1bbc4aba0924",
+          "setting": "48be50b34e0bb642d87088dac0263f66887ea049292bda358d38812eccd02f90"
+        },
+        {
+          "case": 271,
+          "commands": "f69deddca92c491d57f5f3849e5c6929ccf7238eaebcf862df404909481472e8",
+          "response": "34d57da1e8217781a01f27834797ef5a4be5b164f3f6fe2e3344e77acaaeaf9f",
+          "setting": "80ebfc935e266e9d20a644892fbeab1f7890e74b74fe347830a5c9a4c27769e5"
+        },
+        {
+          "case": 272,
+          "commands": "941e839bdff53469639aa8d063ba6b76a7136d5d0e7cf5188a01a0cb0a6faf41",
+          "response": "6a79bc0445693b7e537e266c4d859f064f169c0d972417ec94cda12255482370",
+          "setting": "c8a4068956702a95fcf33f7525d6fb73fdec62dbf76e1472e838bcac17c9e4f4"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.008103006456788853,
+          "impulse_nNs": 1.3781649568301094e-08
+        },
+        "frame": {
+          "beam_mg": 2.80274702,
+          "block_mNm": 56.2901775,
+          "coating_mg": 12.3853516,
+          "disk_mg": 35.9533721,
+          "effective_mg": 76.6998455,
+          "extra_mNm": 18.2496162,
+          "gage_um": 234.664899,
+          "grams": 0.00754585736,
+          "k_N_m": 56.793429,
+          "length_mm": 9.55472053,
+          "lid_mNm": 59.1273478,
+          "local_um": 0.796110798,
+          "nominal_hz": 136.953121,
+          "old_requires_um": 276.275623,
+          "peak_MPa": 2.23026735,
+          "pitch_mNm_rad": 7943.19509,
+          "predicted_gf": 1.15826361,
+          "rate_mNm": 18.7607571,
+          "rib_mg": 13.8914936,
+          "roll_mNm_rad": 87.4217879,
+          "size": "instrument",
+          "t_um": 50.6231167,
+          "tilt_deg": 0.143758716,
+          "width_mm": 0.998758973,
+          "z_mm": 3.96243548
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0610399217,
+          "offset_gf": 0.0328304732,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.19102881
+        },
+        "hot": 0.9642713571829585,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "c87796b4b76011ca103321bd4b860ab07a4572cface6495c0c950e619d0bb7f0",
+        "result": "4dd1eeddb32b13cdf29f42c78db5021dbe2cc308ecafb6e63886def82aea6675"
+      },
+      "device": 27,
+      "signals": [
+        {
+          "case": 273,
+          "commands": "b390405f61f49576f9ee5714ab1de59beef17d74bd058adac89b15bda9c065e6",
+          "response": "d8ed62f8638ca9b86824e92a5cc26d95e9935f0ae6651826255f12ad979a52a3",
+          "setting": "108fd1ca46464ea97ed03d93f63c6329115479ae184e92e4065271d54fa17613"
+        },
+        {
+          "case": 274,
+          "commands": "b390405f61f49576f9ee5714ab1de59beef17d74bd058adac89b15bda9c065e6",
+          "response": "68200c85421659be51acb76ee8398f317648220f22a1884b3cd1121f1f86debb",
+          "setting": "b9a78ad8ec02c082d455edcfb3c220fc2e9ee458af2e47ae6173f2c81b03ec68"
+        },
+        {
+          "case": 275,
+          "commands": "b390405f61f49576f9ee5714ab1de59beef17d74bd058adac89b15bda9c065e6",
+          "response": "941ceae6bcc8466db23de44a41058076be159fc89b918caabf003185894bc4db",
+          "setting": "0f1b5f961b3e9520df9b01ab57358aed630fea4862189475686b71adf82940ba"
+        },
+        {
+          "case": 276,
+          "commands": "b390405f61f49576f9ee5714ab1de59beef17d74bd058adac89b15bda9c065e6",
+          "response": "cc8ca637a3839c7ad47a5797e3a6792dae23b72ac49b72ab24372fa209cfc8ba",
+          "setting": "4a1e2f455b770ba16f1ba8630a44e474f9e927334e64ab336769c43df262997e"
+        },
+        {
+          "case": 277,
+          "commands": "b390405f61f49576f9ee5714ab1de59beef17d74bd058adac89b15bda9c065e6",
+          "response": "2b755adc4e1a4b9a7038153c2bab20a3960ec7073a383fa6e7facb8ab3f99497",
+          "setting": "ffd7eb7475023f11f1b20a47f28e4fec22b8db547741044f63abbc93c47cdfe3"
+        },
+        {
+          "case": 278,
+          "commands": "b390405f61f49576f9ee5714ab1de59beef17d74bd058adac89b15bda9c065e6",
+          "response": "9ded515a1fc4bfee654c1a88b53b03a651154419291cd851b9cae48e3f175d57",
+          "setting": "e05666fa1b872fcd0fc6331368d9bb33c64fc50282bb1b4b14cf5ae398484bd3"
+        },
+        {
+          "case": 279,
+          "commands": "b390405f61f49576f9ee5714ab1de59beef17d74bd058adac89b15bda9c065e6",
+          "response": "547c697ff2fd444076e977ca1635562968e49eea8359efe75fb65b7489315469",
+          "setting": "22845ecc2d14bd017f37783ea90785bfa5d2622316381d8348f44a9efdb7678d"
+        },
+        {
+          "case": 280,
+          "commands": "e6d6f16547dd855bf93044db19f6ef7a88d4f32e89c57daa6e6a1a21c71fde4c",
+          "response": "e4e234e52e003b95414a6f302b6da9e1ba903b14199e410a3b31c7c69658326a",
+          "setting": "4412200fcb9ae55e4f9b9ffc832393aafa99acc09e30d4646c8818d93ce05bcd"
+        },
+        {
+          "case": 281,
+          "commands": "b390405f61f49576f9ee5714ab1de59beef17d74bd058adac89b15bda9c065e6",
+          "response": "015953985a7f6e6e2f8a29729aaab7928413945f76f7a918a046217b8cc0e7a8",
+          "setting": "4efe8a60439337c73e627424df09076a0d3edc1f173244e0de91e3a76280037b"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.01063363563175157,
+          "impulse_nNs": 9.263999344120283e-09
+        },
+        "frame": {
+          "beam_mg": 2.94587628,
+          "block_mNm": 58.8760305,
+          "coating_mg": 11.6118436,
+          "disk_mg": 36.5699378,
+          "effective_mg": 80.7388718,
+          "extra_mNm": 20.1472447,
+          "gage_um": 238.689176,
+          "grams": 0.00793120536,
+          "k_N_m": 67.8730909,
+          "length_mm": 9.50391706,
+          "lid_mNm": 63.6518581,
+          "local_um": 0.739521538,
+          "nominal_hz": 145.924296,
+          "old_requires_um": 231.176152,
+          "peak_MPa": 2.09665812,
+          "pitch_mNm_rad": 8838.93085,
+          "predicted_gf": 1.38422582,
+          "rate_mNm": 20.7581026,
+          "rib_mg": 14.1445846,
+          "roll_mNm_rad": 102.722451,
+          "size": "instrument",
+          "t_um": 52.3354818,
+          "tilt_deg": 0.129926246,
+          "width_mm": 1.02084381,
+          "z_mm": 3.97396858
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0579932119,
+          "offset_gf": 0.0284903228,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.181248379
+        },
+        "hot": 1.0264986987333935,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "9712c0a2e7772929642ccc3021dea4b60bf53d43b84306dc2192b3659d12becf",
+        "result": "458f2fa7f0b68877c824cdafea0306cf6b7dee51ab093ea74a13842feb62885e"
+      },
+      "device": 28,
+      "signals": [
+        {
+          "case": 282,
+          "commands": "94a8419ed46412680038c3c9cacbd39c27dd2db4f800df9171aa41a8d2af5c51",
+          "response": "1633407d32494cfa2f8ecb64b7d423c01a7fbde45f0d5dff09b37d84aaab792c",
+          "setting": "c696496592638fa1e4265f4ff270d30884650137884becafe297499a99fed18a"
+        },
+        {
+          "case": 283,
+          "commands": "94a8419ed46412680038c3c9cacbd39c27dd2db4f800df9171aa41a8d2af5c51",
+          "response": "fa54a3a51bb5ef5ae700b801bed536b92503aaeb562f25cc493f4c52c6d30d9e",
+          "setting": "46ad9c4f9cde18cccb625a2cdf2c28f8f671227c579567ff11b51e5f25f2dd73"
+        },
+        {
+          "case": 284,
+          "commands": "94a8419ed46412680038c3c9cacbd39c27dd2db4f800df9171aa41a8d2af5c51",
+          "response": "f69fda5b0712ac9f45789cacee8613aed6f780da2ec5c8c54b3d45b790bc3134",
+          "setting": "83abcb2c5697cf781263f7136db933d8044065a26826cbe8da74607385c0b47a"
+        },
+        {
+          "case": 285,
+          "commands": "94a8419ed46412680038c3c9cacbd39c27dd2db4f800df9171aa41a8d2af5c51",
+          "response": "589cdb7b644284e59e5815f9bfb09935aa6d83628398d69a5c761b2ab251051b",
+          "setting": "29bb6421b0d66f05229ffcbd6bc5268db7cab2d7e8c8a3cc0c65b22b133a4b15"
+        },
+        {
+          "case": 286,
+          "commands": "94a8419ed46412680038c3c9cacbd39c27dd2db4f800df9171aa41a8d2af5c51",
+          "response": "3ab1f3b29602dccc057a34e8ffeec998d55365ef70f255dee872ed9b952c24bf",
+          "setting": "1ee7220056cab61a6f0a5451b24b52ccbec74a28e2f4619c5da6f2f741f926c9"
+        },
+        {
+          "case": 287,
+          "commands": "94a8419ed46412680038c3c9cacbd39c27dd2db4f800df9171aa41a8d2af5c51",
+          "response": "d88df6ba499df33bb7bf7f853441587a756a3d1187be7c72a62a260a3c5b8915",
+          "setting": "125da731acea8122e3a895bcd52ed553cdd65a807b0db63724816bf1e91246b2"
+        },
+        {
+          "case": 288,
+          "commands": "94a8419ed46412680038c3c9cacbd39c27dd2db4f800df9171aa41a8d2af5c51",
+          "response": "7d8d0f24f62df4580a02d199dc3f7761b3d4b75095fec89dc493938038a1c65f",
+          "setting": "bbe526f8b11ce502b485b6079da1c2e963386c47557a5b61b8aba7399283b02d"
+        },
+        {
+          "case": 289,
+          "commands": "b2db3e5d1f4da6b9e61e7394ec6b3d387ea9341c59414fce20e777bedfb046fb",
+          "response": "46a02bb545bc5ba94e00f462b4ff2b2da6843c2ea139946535dce1c9f83cfadd",
+          "setting": "3eb85523e9c70959611ac47ab62a7c8b3298d0633e8990dc8f91fe62f984e2bc"
+        },
+        {
+          "case": 290,
+          "commands": "94a8419ed46412680038c3c9cacbd39c27dd2db4f800df9171aa41a8d2af5c51",
+          "response": "00cc666efdbd6b8de8b46cfa32937392beeea4e97f79b3a99334e032758f27bf",
+          "setting": "8403866432ce2dfcc3bd6bfd8962409e16521206a735e33f2850af1ba58000ea"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.010081848064724674,
+          "impulse_nNs": 5.576017891775059e-09
+        },
+        "frame": {
+          "beam_mg": 2.84282246,
+          "block_mNm": 71.0766783,
+          "coating_mg": 14.2373658,
+          "disk_mg": 39.1926618,
+          "effective_mg": 78.3435612,
+          "extra_mNm": 17.2164279,
+          "gage_um": 255.807494,
+          "grams": 0.00765375277,
+          "k_N_m": 63.6145546,
+          "length_mm": 9.57691571,
+          "lid_mNm": 68.9007376,
+          "local_um": 0.683184558,
+          "nominal_hz": 143.415708,
+          "old_requires_um": 246.651731,
+          "peak_MPa": 2.04025742,
+          "pitch_mNm_rad": 8759.4469,
+          "predicted_gf": 1.29737585,
+          "rate_mNm": 17.7889589,
+          "rib_mg": 15.1919437,
+          "roll_mNm_rad": 94.6261537,
+          "size": "instrument",
+          "t_um": 51.5948357,
+          "tilt_deg": 0.151612153,
+          "width_mm": 0.991657044,
+          "z_mm": 3.9978127
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0636150627,
+          "offset_gf": 0.0306124585,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.191317189
+        },
+        "hot": 1.0019381642036187,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "4a21e5ef0771c4371543335b6b5f70d4cc7ebab326e2aff5786916697c2854d0",
+        "result": "fa25f3adc0e38d2b30193e1cc7649de1289fedfef3bebca1994925e358e9e861"
+      },
+      "device": 29,
+      "signals": [
+        {
+          "case": 291,
+          "commands": "3a4b947e7438b3a88e029a8c2fa20dd0f0c543f70eff6c178ce93f7fbdc08232",
+          "response": "3fb178a40be29f115f89b72259b2d1027030f71f672298a0ee3736a777346913",
+          "setting": "cb8ef68f15ef4fc88d754b06989a2406c25e7386b16658aa10d7ac3ba1cc8caf"
+        },
+        {
+          "case": 292,
+          "commands": "3a4b947e7438b3a88e029a8c2fa20dd0f0c543f70eff6c178ce93f7fbdc08232",
+          "response": "a4dd196cef971b7d1b449b60af5bdc1ea0479c01030fa76995d53600ddf0f485",
+          "setting": "23db7e365a87331f895290c847f706f0364051d7cdd13d83e40b866ba71ffb03"
+        },
+        {
+          "case": 293,
+          "commands": "3a4b947e7438b3a88e029a8c2fa20dd0f0c543f70eff6c178ce93f7fbdc08232",
+          "response": "2b3761a76d1630cf322a32c360292439767ce0360ce7418d99803bfefe422f78",
+          "setting": "3454e84a58c9aa6806fb53c16b1b2b9b6c933e17eda311e0a9496043a4339a5a"
+        },
+        {
+          "case": 294,
+          "commands": "3a4b947e7438b3a88e029a8c2fa20dd0f0c543f70eff6c178ce93f7fbdc08232",
+          "response": "388c2efffe4c66e1808b598ba235014b2b7ad8132059c82f611157efec0191cf",
+          "setting": "be6b702d65919d9ab22fe33fc775c5a5a03d6f8469e3d2bfb6826675514f4bb8"
+        },
+        {
+          "case": 295,
+          "commands": "3a4b947e7438b3a88e029a8c2fa20dd0f0c543f70eff6c178ce93f7fbdc08232",
+          "response": "8398edf7f26ed6e9fa40c493b122dbb543fd74de8025c10d2a6ab5da850b5bf8",
+          "setting": "cf88403c12be4e021dd7946504c5b6a727802a21b3f80b15a183d93d22ab8fbb"
+        },
+        {
+          "case": 296,
+          "commands": "3a4b947e7438b3a88e029a8c2fa20dd0f0c543f70eff6c178ce93f7fbdc08232",
+          "response": "b7b2c689d52d62aae091cd052c9a169ead680abd55160b3732327e1923feb542",
+          "setting": "4872572ac484b36ab00209979cfa5469f592902bf35cbf4a15ba91a6b9f6b252"
+        },
+        {
+          "case": 297,
+          "commands": "3a4b947e7438b3a88e029a8c2fa20dd0f0c543f70eff6c178ce93f7fbdc08232",
+          "response": "606674a28b197486e0d2f07bb5e017542f11c2f59b7063656b1918382b8dad69",
+          "setting": "9bf9c938689c3892816b4861119a103e200eff76c3cf301243f12bb791ab7b62"
+        },
+        {
+          "case": 298,
+          "commands": "2e2ded99b8594770bfd7512fb08207b6476d60d8077adc0dd6326cd3bab38d22",
+          "response": "0588ec15ebe57e42a6a24c6d8615ee4113d04bd3a58923bf39b28757d7439ccb",
+          "setting": "d2650673ef0b35437da35fdd1f6c45ee3eed5cda63ad9234ad2ac8240bfb248d"
+        },
+        {
+          "case": 299,
+          "commands": "3a4b947e7438b3a88e029a8c2fa20dd0f0c543f70eff6c178ce93f7fbdc08232",
+          "response": "5b25cf9fe73c5fc0a790ee4ddc5502f7808e8d5751c0175787a277f6be92fd96",
+          "setting": "8dff444993f8d124ce54ad4043b674afe7126233438a44a4280ac2471ba36c4f"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.010415445504327603,
+          "impulse_nNs": 4.886956589183686e-09
+        },
+        "frame": {
+          "beam_mg": 2.70565463,
+          "block_mNm": 60.5506592,
+          "coating_mg": 12.5412157,
+          "disk_mg": 37.6028733,
+          "effective_mg": 74.8795224,
+          "extra_mNm": 11.4906241,
+          "gage_um": 245.431067,
+          "grams": 0.00728445476,
+          "k_N_m": 62.8888387,
+          "length_mm": 9.40276417,
+          "lid_mNm": 59.0177303,
+          "local_um": 0.797589467,
+          "nominal_hz": 145.856365,
+          "old_requires_um": 249.498008,
+          "peak_MPa": 2.21106134,
+          "pitch_mNm_rad": 8413.11612,
+          "predicted_gf": 1.28257537,
+          "rate_mNm": 12.0566237,
+          "rib_mg": 14.6199155,
+          "roll_mNm_rad": 87.8394506,
+          "size": "instrument",
+          "t_um": 51.8218388,
+          "tilt_deg": 0.22369632,
+          "width_mm": 0.957078716,
+          "z_mm": 4.03116972
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0638484558,
+          "offset_gf": 0.022654753,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.171049683
+        },
+        "hot": 1.0030083514577035,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "6010c88a62bc8234645727b62388a6dfff645d436367591c6d254e1042966e76",
+        "result": "986aeea3a596cdfe8c0ee34bedc080e83a0d1b55c76d615024f866eaa1f4ecac"
+      },
+      "device": 30,
+      "signals": [
+        {
+          "case": 300,
+          "commands": "8e889a1542a16e1ccdce81dce1ac6956ccfa8293ba9a58b5c7ce62ca2f13119c",
+          "response": "b72f02fea58630b59b2bccc6216a3ce584cf0fee3e2d3812c91c7ed1ffa606be",
+          "setting": "278fb333551ca21724bc33943a0e6f94106393bbc0d7c53e0e4bdfd5d203046a"
+        },
+        {
+          "case": 301,
+          "commands": "8e889a1542a16e1ccdce81dce1ac6956ccfa8293ba9a58b5c7ce62ca2f13119c",
+          "response": "82f776b8ac4b631b59bd25d16a764cc7b74e558fc14007fd250a904fb0e8f6a6",
+          "setting": "713ec3ef3ac942dbd3186ce3fa8e9ad9b1e1540071c778a4a3c5f2da25180cbe"
+        },
+        {
+          "case": 302,
+          "commands": "8e889a1542a16e1ccdce81dce1ac6956ccfa8293ba9a58b5c7ce62ca2f13119c",
+          "response": "d5453e3b15ddabad7bc85bd92417562312fbf37a41e7319337c9e7b3881a5d5a",
+          "setting": "0e4dc0cdacdd31baba028c39226556697ba093a7ecff1c1bebaf498f2c26a8a5"
+        },
+        {
+          "case": 303,
+          "commands": "8e889a1542a16e1ccdce81dce1ac6956ccfa8293ba9a58b5c7ce62ca2f13119c",
+          "response": "3dd5f53be4d851f96527f79d388dcaccc2003605dde39c69f3f1f95c133fa81e",
+          "setting": "87fe8a91688b72a56cef8dded41a533c9f44d9d7017bdd6a3ecd90abf412cdd9"
+        },
+        {
+          "case": 304,
+          "commands": "8e889a1542a16e1ccdce81dce1ac6956ccfa8293ba9a58b5c7ce62ca2f13119c",
+          "response": "a0f73c3ddde0dfe2ae9e25902c4feb5a13b62b2b6956b5f7d03c9fa05a692344",
+          "setting": "c22e0e2613c14faa8b4726a73f3411ae671b36ed6f0d66186c152155dc396d66"
+        },
+        {
+          "case": 305,
+          "commands": "8e889a1542a16e1ccdce81dce1ac6956ccfa8293ba9a58b5c7ce62ca2f13119c",
+          "response": "4c7230d556cb37faf63f34cfb17a551382c434a478096fcb5a8551ff3ca99eb6",
+          "setting": "97a2453753f2439d592977482fa14d2d100b9c21aebc8f43ac7c6f0d880fc188"
+        },
+        {
+          "case": 306,
+          "commands": "8e889a1542a16e1ccdce81dce1ac6956ccfa8293ba9a58b5c7ce62ca2f13119c",
+          "response": "8b4105865bf7ab74ca2c5942a3f1a33a2d0f6b655e0759350c36dce65f83b758",
+          "setting": "24436b3ffefe0575883d71b33375d41d394f838d4e948841ba72c2df860bc667"
+        },
+        {
+          "case": 307,
+          "commands": "033f40f817e56bd03e853fb1fb05efc5f4c92a44f4c85f4b657d1ad33c80c220",
+          "response": "6e1efd003a1c7496c0c301c81ca70a851b60fb591e88de743fef9b8ef0d29029",
+          "setting": "3296b27781c804ac9f38e2f9072454deeb599493b75f1d8f665dea169e7fea58"
+        },
+        {
+          "case": 308,
+          "commands": "8e889a1542a16e1ccdce81dce1ac6956ccfa8293ba9a58b5c7ce62ca2f13119c",
+          "response": "3d4ed63bc6827e172ebba6977117f1a5cbafc6c5987fd85394249f2d4ddb1775",
+          "setting": "13f76ae17b626ba2deb3ff78ddc3f470683cf33aa5fa18231424ef4389960c85"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.010223523035091109,
+          "impulse_nNs": 4.932272851861791e-09
+        },
+        "frame": {
+          "beam_mg": 3.0610033,
+          "block_mNm": 60.9625962,
+          "coating_mg": 13.7852086,
+          "disk_mg": 37.3416333,
+          "effective_mg": 81.8355774,
+          "extra_mNm": 16.8019633,
+          "gage_um": 243.725973,
+          "grams": 0.00824116273,
+          "k_N_m": 71.1397727,
+          "length_mm": 9.58027837,
+          "lid_mNm": 69.2741778,
+          "local_um": 0.679501678,
+          "nominal_hz": 148.390225,
+          "old_requires_um": 220.560727,
+          "peak_MPa": 1.91661142,
+          "pitch_mNm_rad": 9236.99448,
+          "predicted_gf": 1.45084759,
+          "rate_mNm": 17.4422212,
+          "rib_mg": 14.4690253,
+          "roll_mNm_rad": 109.059538,
+          "size": "instrument",
+          "t_um": 53.0964079,
+          "tilt_deg": 0.154626083,
+          "width_mm": 1.03720402,
+          "z_mm": 3.99369544
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0808429564,
+          "offset_gf": 0.0487975447,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.17928597
+        },
+        "hot": 1.0189501042196052,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "98505bd8e4f96419b7adeef8be8ec634da1341a83f53fc70fb324883c1416204",
+        "result": "8078558fa1cbe81528cd3c1f35177a140e9589b3859f0e8aafe0386c8f1e40b9"
+      },
+      "device": 31,
+      "signals": [
+        {
+          "case": 309,
+          "commands": "777e0edc4efdc2695309fc75d0b5896e27cf62be4b56f5b5d2dc6924b50223bf",
+          "response": "5a1c09317384f5bab64d9bc4b053163495b181793f683b04ff39543982633924",
+          "setting": "e991462e0127890067100344d5b6e28291647a47f7944ad460d5c2f7e4a783e9"
+        },
+        {
+          "case": 310,
+          "commands": "777e0edc4efdc2695309fc75d0b5896e27cf62be4b56f5b5d2dc6924b50223bf",
+          "response": "7070f8fd57d06d941723ceb200bfd9c0890fba98566ea07d37e0b28d24e8bb4f",
+          "setting": "0b1452c41b1778a44db51e7de8a996a5a502c2a0263744eba039c4d9a0492d9c"
+        },
+        {
+          "case": 311,
+          "commands": "777e0edc4efdc2695309fc75d0b5896e27cf62be4b56f5b5d2dc6924b50223bf",
+          "response": "415eca410acf22473c31fc689d854348e426c0c1a876c11f3010680ab4b4c156",
+          "setting": "6128377663d46dd7c1d68c777363874161faa76ef840275d31090b0a58a2d722"
+        },
+        {
+          "case": 312,
+          "commands": "777e0edc4efdc2695309fc75d0b5896e27cf62be4b56f5b5d2dc6924b50223bf",
+          "response": "36382a848e6bfc9438eca3ed9f7393c6cc9a208476fe0de5257f648207c25a76",
+          "setting": "dcb6a93b972ebaf95c43584dfaea12615cafea9b3f24e925ac3fe5d3df6e818a"
+        },
+        {
+          "case": 313,
+          "commands": "777e0edc4efdc2695309fc75d0b5896e27cf62be4b56f5b5d2dc6924b50223bf",
+          "response": "ddea4bd9718232589389bd6ac38e2b24f37c299220e665745b6906debbaa7757",
+          "setting": "c1e6d1e6b641fb7e991f220c9d10f2f120418138d085b8bb909c946b1f76a78c"
+        },
+        {
+          "case": 314,
+          "commands": "777e0edc4efdc2695309fc75d0b5896e27cf62be4b56f5b5d2dc6924b50223bf",
+          "response": "500f3faae9dfebff70113306f30f82d128f70cbe86b668a709aebadff1d513c8",
+          "setting": "bcba09d7add1fee61040e757b212455570cb777b7be1dec7dc5006104bdad90b"
+        },
+        {
+          "case": 315,
+          "commands": "777e0edc4efdc2695309fc75d0b5896e27cf62be4b56f5b5d2dc6924b50223bf",
+          "response": "57df40e4d7fc56407dc3b694cdd61125adff8d84af4934db5864556e44c0858c",
+          "setting": "db85c61f8cf152ec4189f63c14f6781702806ec8f25e424b864a14d694ee96e7"
+        },
+        {
+          "case": 316,
+          "commands": "2c017a0bb971ba924e334e92a99b0873460c9979129b7ed74a01d5127164a37f",
+          "response": "b268f0a49512ea4d65cba429600eeba0d8ef3d87611ecf3ddedda06eeb8521e5",
+          "setting": "fc8aee942ae2134fb30c02c5645349fe09c85e0589cb134cbfcc7ccb18b62bdb"
+        },
+        {
+          "case": 317,
+          "commands": "777e0edc4efdc2695309fc75d0b5896e27cf62be4b56f5b5d2dc6924b50223bf",
+          "response": "529ea400b76c5d45fb41daf7067d8190f704d010403010accdc6d25bcc868af4",
+          "setting": "ec76f83c95675ebc31fc5c52667ffb7bc36c46a74173c7c8fa2484445edb81ac"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009575633701762454,
+          "impulse_nNs": 1.1955023017547195e-08
+        },
+        "frame": {
+          "beam_mg": 2.89475038,
+          "block_mNm": 59.150618,
+          "coating_mg": 11.9818835,
+          "disk_mg": 36.630856,
+          "effective_mg": 80.2585508,
+          "extra_mNm": 17.9850378,
+          "gage_um": 239.086784,
+          "grams": 0.0077935587,
+          "k_N_m": 56.1211703,
+          "length_mm": 9.58431662,
+          "lid_mNm": 48.3156026,
+          "local_um": 0.974259194,
+          "nominal_hz": 133.087674,
+          "old_requires_um": 279.585046,
+          "peak_MPa": 2.76057418,
+          "pitch_mNm_rad": 8003.94868,
+          "predicted_gf": 1.14455335,
+          "rate_mNm": 18.4901284,
+          "rib_mg": 14.1411941,
+          "roll_mNm_rad": 94.4503493,
+          "size": "instrument",
+          "t_um": 50.1679053,
+          "tilt_deg": 0.145862825,
+          "width_mm": 1.03769007,
+          "z_mm": 3.95309248
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0980004297,
+          "offset_gf": 0.0515861756,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.203459991
+        },
+        "hot": 1.005282207176801,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "c9e572844e220babb4c4809108a6d4364c4d4c9e4229d33b7840b6bf44ca857d",
+        "result": "91fd30a1cab200ba5d5a3718fb72a43ca1a9cdff8335b15bf402ac936081c377"
+      },
+      "device": 32,
+      "signals": [
+        {
+          "case": 318,
+          "commands": "83811bfa2689f4e84eaee78fc36ca1f6de06511e4550f0f0d373991ea0566eba",
+          "response": "06b1b578115e1d790293bf728b37c44113b73e1b44d00ec52bc831741670c2fa",
+          "setting": "e8ba89184789722f5add7581f10f23153191baff8326eb1cb0986a35ac114d3c"
+        },
+        {
+          "case": 319,
+          "commands": "83811bfa2689f4e84eaee78fc36ca1f6de06511e4550f0f0d373991ea0566eba",
+          "response": "6b3b282dbee364fce5da721720906cb4f3f82d07d3ca6070ae049f3c73afff1c",
+          "setting": "5305d27489037f0146e5e53440d7755da4feb72dd0a301f4dad90ee6dfcdc19c"
+        },
+        {
+          "case": 320,
+          "commands": "83811bfa2689f4e84eaee78fc36ca1f6de06511e4550f0f0d373991ea0566eba",
+          "response": "168856799809e65191f2e2dd92cbfc10a36e82a89d68400d1f23d9cac6fb79f4",
+          "setting": "531f4268bc517a41ef2d230801b844b224ae180257ead4900c0c0f5af64d921e"
+        },
+        {
+          "case": 321,
+          "commands": "83811bfa2689f4e84eaee78fc36ca1f6de06511e4550f0f0d373991ea0566eba",
+          "response": "048ae3d269d70bb8867cf3126b1b2110bcb4f8c78b663ce0dd5de1767b0be471",
+          "setting": "16acdb7f13feeee57cf18056e60e4e4304ab6e4d434456d0736f424dea1a0c42"
+        },
+        {
+          "case": 322,
+          "commands": "83811bfa2689f4e84eaee78fc36ca1f6de06511e4550f0f0d373991ea0566eba",
+          "response": "013eff60f4ff439c93bb92c42c659b221c402aa3f4a3614647b79ca6cf9c22e8",
+          "setting": "8351ceed9619c2891845f6358e093c2fad910474a5de8065a5e04a6465aa3bed"
+        },
+        {
+          "case": 323,
+          "commands": "83811bfa2689f4e84eaee78fc36ca1f6de06511e4550f0f0d373991ea0566eba",
+          "response": "15eb8ee9644a48c1124f061a0715f01812ed3f5e3dd61c51d326e4026561150b",
+          "setting": "b49de3e891b07155350c73220fb3497f1e0407c5c634797ccd9d90e595df53eb"
+        },
+        {
+          "case": 324,
+          "commands": "83811bfa2689f4e84eaee78fc36ca1f6de06511e4550f0f0d373991ea0566eba",
+          "response": "e2adc9045176d3f9ee36f29eb2a1759ef798fba56b695b8c2a84b5fdbea0fa35",
+          "setting": "1e5a77c006aa33d7bdd5d04b16fa533df6245cf3790b8caac6e52f38ad935842"
+        },
+        {
+          "case": 325,
+          "commands": "157deabd6027be166442bffb9b045f3504256324e238c17f2f0645997fa0b2e1",
+          "response": "4f2eae956dbfb853c5a14b9360edabe89e2f3af25925289a069b491db1bffce0",
+          "setting": "805f3c0a65ec69cea6908a4fc1b8320c62761b490b157607fc6b4c44d44a1ef5"
+        },
+        {
+          "case": 326,
+          "commands": "83811bfa2689f4e84eaee78fc36ca1f6de06511e4550f0f0d373991ea0566eba",
+          "response": "ef84faa3c85bb913ba82b0237bbc423f942d6793dcccf2c3d18e3816bca2a8a3",
+          "setting": "9b40a9895b322ef995284cc828b6076ca36fcf0a31c24ab35603bfb6bf6db207"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.009055466815635627,
+          "impulse_nNs": 6.5530703964328946e-09
+        },
+        "frame": {
+          "beam_mg": 3.02752229,
+          "block_mNm": 70.1295163,
+          "coating_mg": 10.3546879,
+          "disk_mg": 38.677512,
+          "effective_mg": 76.1980876,
+          "extra_mNm": 21.0449149,
+          "gage_um": 252.445151,
+          "grams": 0.00815102154,
+          "k_N_m": 70.0362544,
+          "length_mm": 9.4964165,
+          "lid_mNm": 68.0278254,
+          "local_um": 0.691950973,
+          "nominal_hz": 152.584195,
+          "old_requires_um": 224.035967,
+          "peak_MPa": 2.09155321,
+          "pitch_mNm_rad": 9150.47116,
+          "predicted_gf": 1.42834208,
+          "rate_mNm": 21.6752412,
+          "rib_mg": 14.9777853,
+          "roll_mNm_rad": 112.423405,
+          "size": "instrument",
+          "t_um": 52.3825769,
+          "tilt_deg": 0.124428712,
+          "width_mm": 1.04902152,
+          "z_mm": 3.98719437
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0793912907,
+          "offset_gf": 0.0499456901,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.22965217
+        },
+        "hot": 0.9913260126321217,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "8f7bcf28cc53bd5cc925a7149aed76fdd1c6c934aa6d6cd3b4e8a44301096758",
+        "result": "1abd0db47c60b572b7ee6ee8fd3ba1117a3c704b40d36215b753a4af0048399c"
+      },
+      "device": 33,
+      "signals": [
+        {
+          "case": 327,
+          "commands": "4dba3a28eafdca3df63f5b61920fa24f3076919595532d5db7ed4b729b9fed9c",
+          "response": "857cf8b7c4dec54d1dfe88d22bcfe3aaef73b66ab5896ac583676608a03e80bd",
+          "setting": "39afd5bb4245967f6e13cc485ef97f6040a8e83b9af1613381312cb71fbc5150"
+        },
+        {
+          "case": 328,
+          "commands": "4dba3a28eafdca3df63f5b61920fa24f3076919595532d5db7ed4b729b9fed9c",
+          "response": "756c31924a5a714e841064ead31a13f61a66b195e83e3c15b1e6d40bd4cf8f06",
+          "setting": "e20e19550ca579f2c867de528a97c4948a4a10b8058dad5660f4bd0dfd165e7e"
+        },
+        {
+          "case": 329,
+          "commands": "4dba3a28eafdca3df63f5b61920fa24f3076919595532d5db7ed4b729b9fed9c",
+          "response": "737e92b029f9911eb53c3b786dbab21ca9f7aae234f1d95b18bb1626c335f77e",
+          "setting": "f964adb6af8c99b69d760091c784ef0b1ac320b5cabc4c3f52028dc66033f984"
+        },
+        {
+          "case": 330,
+          "commands": "4dba3a28eafdca3df63f5b61920fa24f3076919595532d5db7ed4b729b9fed9c",
+          "response": "fc7cfa68ad22f2ceb068c7bc533005d37b7ef0176b58cc0d497d9da897b7c124",
+          "setting": "b7bd2967eaf186fd5263a07dd18d88f0f6c3ffa8e2836f17cc1bbcd792e8d896"
+        },
+        {
+          "case": 331,
+          "commands": "4dba3a28eafdca3df63f5b61920fa24f3076919595532d5db7ed4b729b9fed9c",
+          "response": "1d184b57369e9b1387102290608e59e17937ef2edf0c1f632a232b5034b4fae6",
+          "setting": "96e9eb18b736d6880ad291bcec7db7ee461275d730c81b77b48c3c7d9564cf1e"
+        },
+        {
+          "case": 332,
+          "commands": "4dba3a28eafdca3df63f5b61920fa24f3076919595532d5db7ed4b729b9fed9c",
+          "response": "15788021183abf2ff716624e4fba9d18813ffd8f4171ac9c862f52524ec0f2f2",
+          "setting": "78c634b696b8fe370d8d1568c8639e879b92f313c0b73ea4c7511fbff4a7ae88"
+        },
+        {
+          "case": 333,
+          "commands": "4dba3a28eafdca3df63f5b61920fa24f3076919595532d5db7ed4b729b9fed9c",
+          "response": "55309720d36f20cec70ac917f66bba4423f70830777c7e0001b84822fdd27a3e",
+          "setting": "9d79e18eb30ad8155e02002694f6c79cd64298b6366ed7a0f1fa514525bf6f46"
+        },
+        {
+          "case": 334,
+          "commands": "c2a9ebeab6566f1355369e36dcaaef9e3901ed8f0421e333fd50c9a2a3f121ac",
+          "response": "ad3c9a81d3a86b63bba3dc98bdcb2dc28d978189e4ded5a0462a50bce45afe47",
+          "setting": "cb0c63139650586d014c08b56bdc2a272249f13eb7277271d4eab70909e5c54d"
+        },
+        {
+          "case": 335,
+          "commands": "4dba3a28eafdca3df63f5b61920fa24f3076919595532d5db7ed4b729b9fed9c",
+          "response": "ea1f38cf1783739394e343189a5b321a25adde248f0ea28130b101c397562d23",
+          "setting": "1864347224d760d2b00a5bde39d4be3202f6030527eff378c3e8907eb83fc062"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.008027551078731987,
+          "impulse_nNs": 5.359600973751585e-09
+        },
+        "frame": {
+          "beam_mg": 2.73521707,
+          "block_mNm": 68.3334602,
+          "coating_mg": 14.3778865,
+          "disk_mg": 38.2107665,
+          "effective_mg": 85.141844,
+          "extra_mNm": 20.4942522,
+          "gage_um": 249.398739,
+          "grams": 0.00736404596,
+          "k_N_m": 56.5236195,
+          "length_mm": 9.59598979,
+          "lid_mNm": 68.2076501,
+          "local_um": 0.690126693,
+          "nominal_hz": 129.677189,
+          "old_requires_um": 277.594396,
+          "peak_MPa": 2.08197559,
+          "pitch_mNm_rad": 8380.49949,
+          "predicted_gf": 1.15276102,
+          "rate_mNm": 21.0029648,
+          "rib_mg": 14.7927836,
+          "roll_mNm_rad": 89.7508692,
+          "size": "instrument",
+          "t_um": 49.6486988,
+          "tilt_deg": 0.128411507,
+          "width_mm": 0.989550157,
+          "z_mm": 3.98403459
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0955445209,
+          "offset_gf": 0.0493978254,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.220219423
+        },
+        "hot": 1.032366379103277,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "1d11c2f7ee8982d268ee22250a53982650f2da0a07480510f9f658b72f767a0f",
+        "result": "a9ae9a9712032173f8930881f770c68f44701b40e744f4c420f25e26c0d31242"
+      },
+      "device": 34,
+      "signals": [
+        {
+          "case": 336,
+          "commands": "daa76bcd333baa69541baf924c36d64cdbe1d94d0c579ecd668ccd7f4fe6071d",
+          "response": "11110892f96e29265c23fdd3a1d4a5392dcfb19149719062108fc8155ca3d1cb",
+          "setting": "b1c7ffa3671b80a6ee831d6635dad8e4ea7792fd839fa1427e8e2d4de5149a25"
+        },
+        {
+          "case": 337,
+          "commands": "daa76bcd333baa69541baf924c36d64cdbe1d94d0c579ecd668ccd7f4fe6071d",
+          "response": "4ddf65a7af9bfa921ab592f6ee8f7d84dfcec7b15ad197d318c52268bf17efd8",
+          "setting": "4a9bcdb1c63335f3f0fcce6622ad889c5d7e1a6f45fced2140b81ebd8db00b05"
+        },
+        {
+          "case": 338,
+          "commands": "daa76bcd333baa69541baf924c36d64cdbe1d94d0c579ecd668ccd7f4fe6071d",
+          "response": "e9c44bd421a33d78dfe90605500e1998223a48834c1200be36239aec447a7665",
+          "setting": "948cb4b8471a04fafa205f4fc6738235a54b5939fe1cf225334f36640a5ea55f"
+        },
+        {
+          "case": 339,
+          "commands": "daa76bcd333baa69541baf924c36d64cdbe1d94d0c579ecd668ccd7f4fe6071d",
+          "response": "90570e87ba8df213e1f3822a7b077bac80b392842b954a4563c0815026e41332",
+          "setting": "0662b0361d6be9ddc349d264e68b9eae1e8af9bc51b64f5a65fbc72a5a75ba4f"
+        },
+        {
+          "case": 340,
+          "commands": "daa76bcd333baa69541baf924c36d64cdbe1d94d0c579ecd668ccd7f4fe6071d",
+          "response": "d054a907db5edb008c0e2efbcd7bd7666087abb1689e14467f4770327b39adc1",
+          "setting": "312f50cc7b9c7ac936891d3816c2ea54b9eb8e269030cadaa2eba3ca272cf68f"
+        },
+        {
+          "case": 341,
+          "commands": "daa76bcd333baa69541baf924c36d64cdbe1d94d0c579ecd668ccd7f4fe6071d",
+          "response": "1ba52e41fbdb907d8e8f0ace19f102923c3508c07e79f582a45afc03895641a7",
+          "setting": "d8529affbb04e1b81bbcc920e2b615eae8d94dca0a54d4593580257c7c18e816"
+        },
+        {
+          "case": 342,
+          "commands": "daa76bcd333baa69541baf924c36d64cdbe1d94d0c579ecd668ccd7f4fe6071d",
+          "response": "aca237d891b94fc62abcbd4a8cceaf1a2ca22ea12b3045260bec5a9aa82ec90c",
+          "setting": "69204827434254e5d9f0ab408a7019478345ed6ad20553ad64dc997e52b56fce"
+        },
+        {
+          "case": 343,
+          "commands": "83c80e3d829244d72a1ea128c30fc96a484502568c8e87b2c6bc0bb02b8c3a49",
+          "response": "55d97ebe2754b5cb4766c180adb09d7527f8b95fc839f2c0a062057bba32c994",
+          "setting": "f8d24ff06c9c4498b6978eb620bb80cc50d9fe1e8d8a9842792724df92a81690"
+        },
+        {
+          "case": 344,
+          "commands": "daa76bcd333baa69541baf924c36d64cdbe1d94d0c579ecd668ccd7f4fe6071d",
+          "response": "db56852f9ef926c45c6ab843120afa7a5840e41f612a413a9d826ae60d38beb9",
+          "setting": "e49953b0f22243bd7e95225e30ee8ba4bbe7b6cb8b2e1023ee938499c7693bc4"
+        }
+      ]
+    },
+    {
+      "assembly": {
+        "audit": {
+          "balance_uJ": 0.00888465160903823,
+          "impulse_nNs": 3.437683216431578e-09
+        },
+        "frame": {
+          "beam_mg": 2.76299099,
+          "block_mNm": 66.4477362,
+          "coating_mg": 9.51391278,
+          "disk_mg": 39.2938737,
+          "effective_mg": 81.6883841,
+          "extra_mNm": 19.1807381,
+          "gage_um": 256.468096,
+          "grams": 0.0074388219,
+          "k_N_m": 53.7888648,
+          "length_mm": 9.53316792,
+          "lid_mNm": 63.8523754,
+          "local_um": 0.737199199,
+          "nominal_hz": 129.147549,
+          "old_requires_um": 291.70796,
+          "peak_MPa": 2.05073673,
+          "pitch_mNm_rad": 8076.95971,
+          "predicted_gf": 1.09698755,
+          "rate_mNm": 19.6648379,
+          "rib_mg": 15.254524,
+          "roll_mNm_rad": 91.5220004,
+          "size": "instrument",
+          "t_um": 49.3882134,
+          "tilt_deg": 0.137149483,
+          "width_mm": 1.01149228,
+          "z_mm": 4.0146716
+        },
+        "gate": {
+          "filtered_peak_gf": 0.0482359229,
+          "offset_gf": 0.0185329229,
+          "raw_accepted": 1,
+          "raw_peak_gf": 0.200671859
+        },
+        "hot": 1.0000924139319656,
+        "inputs": "6729ac6a3753f2e1fd213764c98cfcf9d046287a28481a43a08eea17a557d5e3",
+        "model": "abc217dc6e55a7aa7ab5985c174028ceb21b5acf96f321032b9d6f4c6de545a9",
+        "result": "5b2f758145378fd04319c02f7a9620029a72e0c0540909c8f84593fd6c635aa0"
+      },
+      "device": 35,
+      "signals": [
+        {
+          "case": 345,
+          "commands": "f44e2ee033028659bbbbd979b4a076b96535a0bfca92ddcaabff0a293f7cba97",
+          "response": "b9795cf47b9686ee5d9d9282210a22b42b9156a5c9df1b5e27e860177da952fd",
+          "setting": "3c53755ead3889bec23aeb9464461793dbca0d29b80d46ca24a21614d79f431d"
+        },
+        {
+          "case": 346,
+          "commands": "f44e2ee033028659bbbbd979b4a076b96535a0bfca92ddcaabff0a293f7cba97",
+          "response": "725e3fb2554146f176ad2eca5a9d767854162f4a4c0fd938c4826d7f684e833e",
+          "setting": "06fc405e54580e8dc430140c4a119aa6a7125cbe14e8b811d3a23da8d6f7066a"
+        },
+        {
+          "case": 347,
+          "commands": "f44e2ee033028659bbbbd979b4a076b96535a0bfca92ddcaabff0a293f7cba97",
+          "response": "e09dbe5e00bfe13b459b69091622a38a039710d80a6d51c7f31314aac798e384",
+          "setting": "19455b71b2d322cb6d387b237a302160e1f9bce474dd1671e124cd902e5dcb86"
+        },
+        {
+          "case": 348,
+          "commands": "f44e2ee033028659bbbbd979b4a076b96535a0bfca92ddcaabff0a293f7cba97",
+          "response": "6da7fa2b07f7f80b44c749ad55bd9e750f0c65739f1e0871ece53ee77ebd7662",
+          "setting": "34e36b23a80566fcb7880017324428e53932ebeee667de3427847dbc1bfbd686"
+        },
+        {
+          "case": 349,
+          "commands": "f44e2ee033028659bbbbd979b4a076b96535a0bfca92ddcaabff0a293f7cba97",
+          "response": "cb408253674199a5a0fc9321fbc52c297bf70fde0968f08264ab55b7d7c45004",
+          "setting": "678159dd3699594763c5fa31a5bc9dfc40eebde2484c3c05c2cfe9de47e7f428"
+        },
+        {
+          "case": 350,
+          "commands": "f44e2ee033028659bbbbd979b4a076b96535a0bfca92ddcaabff0a293f7cba97",
+          "response": "daf65100bb67c9eef1f3fb6305397b6672c063740c46389e06488f68c38dc6fc",
+          "setting": "a016cb08a0967c77a35bbee3b0bc863cddb0388c82f3ae41cea3717ae1dfc91b"
+        },
+        {
+          "case": 351,
+          "commands": "f44e2ee033028659bbbbd979b4a076b96535a0bfca92ddcaabff0a293f7cba97",
+          "response": "d19a46f0cc8be55b7c44c9ec4aaf363c27480451baace8c51edf92a64d6ea469",
+          "setting": "7c7636891192521b0f7c786af3612f31b3213c462ba95c455488236a570f52a2"
+        },
+        {
+          "case": 352,
+          "commands": "59b4b0a1ef83b6e6b85e2f04896a3753cef6495ab64c244dd43c9c19b21473a0",
+          "response": "f25e8aafaca45c27371fa11271fbecc4387a5f03f619e978fec86b8bb934d3c1",
+          "setting": "51d7deb24df59929b97838a0405896099b69f7c1e5f66b06b32cbebc6bea3d1b"
+        },
+        {
+          "case": 353,
+          "commands": "f44e2ee033028659bbbbd979b4a076b96535a0bfca92ddcaabff0a293f7cba97",
+          "response": "bfab7add3eb0530ec00f6ff9ef54219db96377d5fd5fc5e6cb5f95c47b90127d",
+          "setting": "126d2f10438e5a1f25dd34257d5da00b8d0c2a134ceb8eed488825378444112f"
+        }
+      ]
+    }
+  ],
+  "seed": 780043
+}

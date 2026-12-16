@@ -724,3 +724,14 @@ python3 -B -m unittest revc.force.tests.test_wrongway revc.force.tests.test_curr
 ```
 
 `trip_after_us` gives the first sampled veto. `zero_by_us` bounds the first frame end with zero voltage for all remaining frames. A source can turn off within a frame. `coil_A` preserves the peak between samples. A zero with the passive path still closed can generate current through motion.
+
+## Check compression and release in the presence of water
+
+[Signed loads and liquid bridges](../../docs/rev-c/force/WET.md) use the same force controller as the dry holds.
+
+```sh
+python3 -B -m revc.force.wet_trials
+python3 -B -m unittest revc.force.tests.test_wet
+```
+
+`full` deliberately keeps the previous test on net compression. It can pass with residual tension. For actual separation use `free`. `joint` in the summary also requires the solid force result `solid_ok`. The trial contact shape is a hypothesis. The same target stays in place in all tests.
