@@ -392,3 +392,7 @@ python3 -B -m unittest revc.force.tests.test_linkage revc.force.tests.test_insta
 ```
 
 The first two commands use the tuning cases at seed 44961401. The blind comparison uses 31201776. The separate return trial uses 87209615. To reproduce the dangerous short transient use `coil_driver.stage(2, FEATHER, PULSE)` and inspect `aux_current`, `corrected`, `request`, `peak`, `least` and `actual` from the first change at `rig[4]["start"]`. For a whole squeeze use `pressure_lap.replay(3, STRONG, "both")` and inspect the peak pressure error as well as the full travel. Retain the failures when comparing controllers.
+
+### Try to disturb a grip with the second winding
+
+Run `python3 -B -m revc.force.interference` and `python3 -B -m unittest revc.force.tests.test_interference` from the project root. The [unexpected motion comparison](../../docs/rev-c/force/INTERFERENCE.md) fixes the 4 N request. Replay `interference.play(0, SMALL[0], RISK)` and inspect the force before the first change in surface height. One fast filter let the auxiliary loop excite itself in a still grip. Compare with `SOFT`. The pressure sensor stays in the loop. The simulated object alone knows the future motion.

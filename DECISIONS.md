@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F14 · engineering experiment, December 16 UTC.** Do not enable a [second drive's fast disturbance correction](docs/rev-c/force/INTERFERENCE.md) by default. The filtered version helped at 50 Hz and aggravated 200 Hz. Require a quiet pre-test with only sensor noise, unannounced vibration at several frequencies, short impacts, and an independent limit on actual output where possible. Faster commanded steps prove none of those.
+
 **D-F13 · engineering experiment, December 16 UTC.** Compare a [second winding with two lever ratios](docs/rev-c/force/BALANCE.md) against the same fingertip with one motor. Separate first arrival, settling, transient pressure and release. Keep the simple actuator in contention for slower grips. Include amplifier bias, startup disturbance, linkage friction, full travel and installed power before judging the benefit of quick corrections. Preserve the independent shutdown and the sensor failure tests on both drives.
 
 **D-F12 · engineering experiment, December 16 UTC.** Require a [change of pressure after landing](docs/rev-c/force/GUIDERS.md) in future comparisons. A gentle initial touch masked a later 6.38 gf hit. Increasing the film radius and the depth of the backing kept all 24 varied contacts closed across that test. Only eleven met the tracking screen at a 7 mm bond radius. Use this combination to compare a single motor with a [second moving coil](docs/rev-c/force/VOICE.md). A broken guide can bring the hit back. Neither configuration has a physical rating.
