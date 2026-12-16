@@ -300,3 +300,42 @@ class CreepTermLatency(unittest.TestCase):
         late = run("lat5ms")
         self.assertEqual(late["success"], 0)
         self.assertGreater(late["relative_gf"], .4)
+
+
+class RelaxPredictorWear(unittest.TestCase):
+    """learn's relaxation predictor with a 4.05 N dither on the leader (dev
+    device 4, 'thin', One gram): passes new and at gear friction x1.5, fails
+    at x2 with a step error above 0.4 gf. Calc: band 3.06 N (motors) x2 =
+    6.1 N = 1.5x the dither; x1.5 = 4.6 N = 1.13x, which the predictor still
+    tolerates in this bench (no hand model of how much stick it absorbs)."""
+
+    def test_wear(self):
+        from ..learn import bench as LB
+        from ..wild.trim import result
+        from . import creep as C
+        d = c.devices("development", 5)[4]
+        run = lambda v: result(LB.wrap(C.frozen_candidate(d, v)).modify(law=dict(relax=1.)), 3, LB.engine)
+        self.assertEqual(run("dith1.35")["success"], 1)
+        self.assertEqual(run("dith1.35w1.5")["success"], 1)
+        worn = run("dith1.35w2")
+        self.assertEqual(worn["success"], 0)
+        self.assertGreater(worn["relative_gf"], .4)
+
+
+class PricedMechanicsFragileWear(unittest.TestCase):
+    """Priced leader mechanics (2 kN/m linear spring, 60 N/m flexure, 4.05 N
+    dither, relax=1) on dev device 5 ('hard'): Fragile passes new (peak
+    ~0.112 N) and fails at gear friction x1.5 (peak ~0.118 N). On a hard
+    object the first-contact overshoot grows with the stick band. No hand
+    model of the overshoot; tolerance on the peaks is 3 mN."""
+
+    def test_fragile(self):
+        from ..learn import bench as LB
+        from ..wild.trim import result
+        from . import priced as P
+        d = c.devices("development", 6)[5]
+        new = result(P.make("k2000_p60_d4")(d), 2, LB.engine)
+        worn = result(P.make("k2000_p60_d4_w1.5")(d), 2, LB.engine)
+        self.assertEqual((new["success"], worn["success"]), (1, 0))
+        self.assertAlmostEqual(new["peak_N"], .112, delta=.003)
+        self.assertAlmostEqual(worn["peak_N"], .118, delta=.003)

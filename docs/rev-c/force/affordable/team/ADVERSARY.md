@@ -1,6 +1,6 @@
 # Adversarial testing and observability (Investigator 7)
 
-**Status: in progress (started 16:28 EST, 2026-12-16; last update 17:55).**
+**Status: final for this study (started 16:28 EST, 2026-12-16; last update 18:30).**
 Every number is labelled: *calc* (hand calculation), *sim* (simulation in the
 frozen single-finger C++ bench), *pub* (published measurement or datasheet,
 cited), *price* (source price, cited). There is no physical measurement of any
@@ -9,37 +9,74 @@ design here. Code: `revc/force/affordable/team/adversary/`. Raw outputs:
 
 ## Headline
 
-**In the frozen bench, one cheap configuration now passes every protocol
-floor on unseen devices, but only with a maintained margin, and it fails
-abruptly when that margin is used up.** The configuration: an N20 10:1
-gearmotor with a 10:1 printed capstan and a motor-shaft encoder, a dither
-of about 4 N at the contact (1.35× the gear's static friction band), a small
-bridge load cell at the tip with a free-air tare, and `control`'s type-2
-"creep" term in the force law (an extra integrator that follows a relaxing
-object). On 96 transfer devices it keeps 97.1% of the reference's
-successes (95% interval 95.2–98.7%, resampling whole devices), One gram 86%,
-Squeeze 96.3%, the other four families 100% (sim). On 48 development devices
-98.4%. `econ` prices the hardware at about $150–160 installed (calc,
-allowances). Caveats that decide whether this is real:
+**In the frozen bench, a cheap finger now passes every protocol floor on
+unseen devices and survives most of my attacks, provided its controller
+predicts object relaxation and its dither keeps a margin over gear
+friction.** The configuration: an N20 10:1 gearmotor with a 10:1 printed
+capstan and a motor-shaft encoder, a dither of 3–4 N at the contact (about
+1–1.35× the gear's static friction band), a small bridge load cell at the
+tip with a free-air tare, and `learn`'s relaxation predictor in the force law
+(it fits an exponential to the controller's own commanded motion just after
+a steady request and feeds it forward). On 96 transfer devices it keeps
+98.6% of the reference's successes (95% interval 97.2–99.7%, resampling
+whole devices); One gram 94%, Squeeze 97.5%, the other four families 100%
+(sim). `econ` prices the hardware at about $140–159 installed (calc,
+allowances), inside the $150 tier only with a cheap dead-weight station.
 
-- **Margin cliff** (sim, 48 transfer devices). Gear friction ×1.35 alone:
-  95.9%; 4 mN hinge friction alone: 96.1%; both together: 85.1% with One
-  gram 20%. With the original 3 N dither, friction ×1.1 already drops One
-  gram on four of five non-relaxing dev devices. The creep term makes the
-  design *more* sensitive to sticking than the plain law (without it, ×1.25
-  friction was harmless).
-- **Maintenance is part of the design**: measure the band (power-up
-  breakaway test, `calib`), size the dither from it, keep a flexure or
-  lightly loaded hinge. Wear ×1.35 with re-identification and re-sizing:
-  96.8%, One gram 88%.
-- **Transfer is no longer clean for this choice.** I chose the 1.35× dither
-  from `motors`' 1.2–1.5× rule and a band calculation, but I checked it on
-  one transfer chunk first. The `choice` population should confirm it.
-- **The bench is kind**: ideal tip cell location, reference cable and face,
-  frictionless default hinge, no dither wear, no brush noise, no thermal
-  drift of the cell zero. All numbers are simulation.
+With `econ`'s priced mechanics instead of the reference cable (a linear
+2 kN/m catalogue spring and a 60 N/m metal flexure hinge, `mech`'s values)
+it does better still: 99.8% [99.5, 100] on 96 transfer devices; One gram
+73 completions against the reference's 50, Squeeze 88 against 81, Fragile
+95 of 96 (Attack 0d).
 
-**Without the creep term no cheap design passes One gram.** The same
+What it survives (sim, 48 transfer devices unless noted): hinge friction
+4 mN (97.2%), force latency 5 ms (94.0%), force noise ×3 (97.0%), cell
+hysteresis ±0.3 gf (97.5%), wear ×1.35 + hinge 4 mN with a 4 N dither
+(95.5%, One gram 80%), pushes and fake relaxation ramps during its fit
+window (16 development devices, no loss). What breaks it: gear wear ×1.35
+with the 3 N dither (93.9% overall but One gram 68%, below the 75% floor),
+wear ×2 even with a 4 N dither (82.2%), a stored zero off by 0.3–0.6 gf
+(Squeeze, Touch collapse), objects more than about 2 mm beyond the
+expected gap (Fragile 2 of 8 at 2.5 mm; tested on the creep-term version,
+the near-contact speed cap is shared), and anything the bench does not model (below).
+
+How the three One-gram fixes compare under the same attacks (sim):
+
+| Attack (48 transfer devices) | relax predictor | gated creep | ungated creep | no fix |
+|---|---|---|---|---|
+| 4 N dither, nominal (96 devices) | 98.3% [96.7, 99.5], OG 92% | — | 97.1%, OG 86% | — |
+| 4 N dither + hinge 4 mN on **both** designs | 96.1%, OG 86% (reference only 14 of 48 One-gram successes; candidate 30) | — | — | — |
+| nominal (96 devices) | 98.6%, OG 94% | 97.2%, OG 88% (48) | 96.1%, OG 80% | 93.9%, OG 66% |
+| gear wear ×1.35, 3 N dither | 93.9%, OG 68% | 91.9%, OG 56% | 85.9%, OG 20% | 91.9%, OG 56% |
+| hinge 4 mN | 97.2%, OG 92% | 96.1%, OG 88% | 87.4%, OG 36% | 93.2%, OG 68% |
+| force latency 5 ms | 94.0%, OG 92% | 92.6%, OG 88% | 81.6%, OG 24% | — |
+| 4 N dither + wear ×1.35 + hinge 4 mN | 95.5%, OG 80% | 94.4%, OG 76% | 85.1%, OG 20% | — |
+| 4 N dither + wear ×1.35 | 97.9%, OG 92% | — | 95.9%, OG 80% | — |
+| 4 N dither + wear ×1.5 | 97.5%, OG 92% | — | — | — |
+| 4 N dither + wear ×1.5 + hinge 4 mN | 91.8%, OG 60% | — | — | — |
+| 4 N dither + wear ×2 | 82.2%, OG 24% | — | — | — |
+
+(OG = One gram retention. "Gated creep" is `control`'s fix of 17:44, which
+integrates only while the commanded motion is steady and one-way.)
+
+Caveats that decide whether this is real:
+
+- **Transfer is no longer clean for these choices.** I compared three
+  controller variants and two dither sizes on transfer devices. Nothing was
+  tuned on transfer, but picking the best of several on it is selection.
+  The `choice` population must confirm the frozen pick.
+- **Maintenance is part of the design.** Measure the gear band at power-up
+  (breakaway test, `calib`), keep the dither ≥1.3× the band, use a flexure
+  or lightly loaded hinge. With wear ×1.35 and re-identification plus
+  re-sizing, One gram returns to 88% (ungated creep; not rerun for relax).
+- **The bench is kind**: ideal tip-cell location, reference cable and face,
+  no dither wear or brush noise, no thermal drift of the cell zero, rigid
+  load bar (`sensing`), three relaxing materials out of eight. All numbers
+  are simulation; we have no physical measurement of any of this.
+- Families 6–9 (two-finger handling) are not in this bench; `manip` reports
+  the leader fails Put-down (9) without a placement observable.
+
+**Without a relaxation fix no cheap design passes One gram.** The same
 hardware scores 93.9% [91.7, 96.1] with One gram 66%; the GM2804 bench
 finger 92.2% [89.8, 94.6] with One gram 58% (sim, 96 transfer devices).
 Both lose every relaxing "delayed" object; removing cogging or sensor noise
@@ -60,8 +97,10 @@ What this means for the price question:
 1. **Minimum force sensor** (sim thresholds on the bench): gain error ≤1.5%
    after a per-unit station step, hysteresis ≤±0.3 gf, creep ≤0.3% of
    load, zero removed by a free-air tare before each approach (free; removes
-   even a 10 gf offset), noise up to 3× the bench and latency up to 5 ms are
-   harmless. A Phidgets-class 780 g bridge cell meets it on paper (390 mg
+   even a 10 gf offset), noise up to 3× the bench is harmless. Latency up to
+   5 ms is harmless for the gm28 plain law, but on the leader it costs
+   Squeeze (80.5% with the predictor) and with the ungated creep term it
+   must stay near 1 ms. A Phidgets-class 780 g bridge cell meets it on paper (390 mg
    maximum hysteresis, pub) with about 1.5× margin. An FSR cannot (0.2 N
    lower sensing limit, ±6% part-to-part, pub). Magnetic skins miss by 8–30×
    as force sensors.
@@ -75,9 +114,11 @@ What this means for the price question:
    compensation: uncompensated, 10 K costs 3 points and 20 K collapses four
    families (sim). Two MLX90393 Hall sensors instead of the load cell cost
    Squeeze 70.7% on the N20 design (sim).
-4. **Geared designs need maintenance**: friction ×1.5 from wear drops One
-   gram 68% → 12%; re-identifying friction on the robot and re-sizing the
-   dither restores it fully (sim). The geared One-gram results also depend
+4. **Geared designs need maintenance**: with the plain law and 3 N dither,
+   friction ×1.5 from wear drops One gram 68% → 12%; re-identifying friction
+   and re-sizing the dither restores it (sim). With the predictor and a
+   4 N dither the leader tolerates ×1.5 alone but not ×2, nor ×1.5 plus 4 mN
+   hinge friction (sim, calc: band/dither ratio). The geared One-gram results also depend
    on unmeasured gear presliding (`simaudit`, `motors`).
 5. **Dither** (FIT0483, shaped controller): 4 of 5 on hand-picked
    development devices, 4 of 9 on unseen devices (sim).
@@ -284,6 +325,67 @@ Two simulator rebuilds by `control` (17:34, 17:36) and one later happened
 while I ran; one chunk raised 96 exceptions and was rerun. Runs before and
 after the rebuild gave identical counts on the same devices
 (`creep_builds.txt`).
+
+## Attack 0c: the relaxation predictor and the gated creep term
+
+`learn` (17:49) and `control` (17:44) each posted a replacement for the
+ungated creep term. I ran both on the same transfer devices through
+`creep.py` (prefix `r_` for `learn`'s predictor in its bench copy, build
+203eabbf; `g_` for the gate in `control`'s copy, build 590fea37). The learn
+copy with the predictor off is bit-identical to the frozen bench on the two
+jobs I compared; `honesty.py` finds no hidden reads in either maker. The
+predictor's C++ (team/learn/sim/motion.inc, `relax_ff`) uses only the force
+request, the opening flag, elapsed time and the controller's own commanded
+motion. Results are in the headline table, plus (48 transfer devices,
+predictor): force noise ×3 97.0%, hysteresis ±0.3 gf 97.5%, 4 N dither
+97.9%.
+
+**Unexpected contact in the fit window** (`disturb.py`, 16 development
+devices, One gram, identical frames for every design). An external push
+on the finger of ±0.05 or ±0.2 N for 50 ms, or a ramp of ±0.02 or ±0.05 N
+over 0.15 s that imitates relaxation, starting 0.08 s after the request
+settles. Undisturbed passes: reference 7, plain 8, predictor 9, gated 9.
+Disturbed: predictor 8–9, gated 6–9 (worst at −0.2 N), reference 6–8, plain
+8. The force loop absorbs the push (a 0.05 N push moves the contact force
+by at most 3.8 mN), so the fit is not fooled at these sizes. Not covered:
+pushes during the ±1 gf window itself, objects that relax non-exponentially
+or start relaxing late, and real external loads larger than the bench's
+force limit.
+
+**Stale or wrong zero on the recommended spec** (`_tareerr`, 16 transfer
+devices, predictor + 4 N dither). Stored zero off by 0.3 gf: Squeeze 7 of
+13 reference successes; 0.6 gf either sign: Touch 0–1 of 16 and Squeeze 0.
+Calc: with the zero temperature coefficient `calib` read from the Phidgets
+product page (39 mg/°C, unverified), 0.3 gf is 7.7 K of cell temperature
+change between tare and use, and `sensing` reports 1 gf per gram of moving
+mass on the sensing side if the pose changes. The free-air tare must be
+taken in the pose of use, immediately before each approach, with the cell
+thermally isolated from the motor. This is the same cliff as the gm28 bias
+sweep (Attack 2); the relaxation predictor does not change it.
+
+## Attack 0d: the priced mechanics with the relaxation predictor
+
+`econ` priced the leader with a linear catalogue series spring and a
+crossed-strip flexure output pivot instead of the reference cable
+(`econ.priced_sim.assembled`, read-only); `mech` recommends a 2 kN/m spring
+and a metal flexure of 60 N/m or less. `priced.py` runs these with the
+predictor on the same 48 transfer devices (learn build 203eabbf).
+
+| Priced mechanics (sim, 48 transfer devices) | Retention [95% interval] | Weakest family |
+|---|---|---|
+| econ as priced: 2.6 kN/m spring, 150 N/m pivot, 3 N dither | 97.5% [95.5, 99.0] | Fragile 89.6% |
+| 2 kN/m spring, 60 N/m pivot, 4.05 N dither | **99.7% [99.0, 100]**; 96 devices 99.8% [99.5, 100] | Fragile 97.9% (96: 99.0%); One gram 36 vs reference 25 (96: 73 vs 50) |
+| same, gear friction ×1.35 | 96.1% | Fragile 81% |
+| same, gear friction ×1.5 | 95.8% | Fragile 79% |
+| same, gear friction ×2 | 79.0% | One gram 24%, Track 73% |
+| same, force latency 5 ms | 95.4% | Fragile 81% |
+
+With the linear spring the cheap finger completes One gram and Squeeze
+more often than the reference in absolute terms. Under wear and latency the
+weak family moves from One gram to Fragile (first-contact peak force on hard
+objects): regression test `PricedMechanicsFragileWear` (dev device 5, peak
+0.112 N new, 0.118 N at ×1.5). There is no hand model of that overshoot.
+`mech` reports the linear-spring gain but cannot yet explain its mechanism.
 
 ## Attack 1: the cheap-motor bench result (gm28, mode 4)
 
@@ -613,7 +715,10 @@ devices). None is a protocol 90% match; the third column says why.
 
 | Architecture | Installed $/finger (econ) | Capability evidence (sim, 96 or 48 transfer devices) | What blocks a 90% match |
 |---|---:|---|---|
-| N20 10:1 + 10:1 printed capstan, motor-shaft MT6701, dither 1.35× measured band, Phidgets-class bridge cell at the tip, free-air tare, gain-only station step, `control` creep term | ≈$149–159 | **97.1% [95.2, 98.7] on 96; One gram 86%** | passes all floors in sim; fails abruptly at friction ×1.35 + hinge 4 mN (85.1%) and at 5 ms force latency (81.6%); `choice` confirmation pending |
+| N20 10:1 + 10:1 printed capstan, motor-shaft MT6701, 4 N dither (1.3× measured band), Phidgets-class bridge cell at the tip, free-air tare, station gain point, `learn` relaxation predictor, flexure hinge | ≈$140–159 | **98.6% [97.2, 99.7] on 96 (3 N dither); 97.9% on 48 (4 N); One gram 92–94%** | passes all floors in sim; One gram falls below 75% at wear ×2 or wear ×1.5 + 4 mN hinge; `choice` confirmation pending; families 6–9 need a placement observable (`manip`) |
+| Same with `econ`'s priced mechanics: linear 2 kN/m spring, 60 N/m metal flexure | ≈$140–159 (econ priced 2.6 kN/m + pivot) | **99.8% [99.5, 100] on 96** | Fragile is the weak family under wear ×1.35–1.5 (79–81%) and 5 ms latency (81%); wear ×2 fails |
+| Same with `control`'s gated creep term instead | same | 97.2% on 48; One gram 88% | weaker than the predictor under wear and latency |
+| Same with the ungated creep term | same | 97.1% [95.2, 98.7] on 96 (4 N dither); One gram 86% | fails abruptly: friction ×1.35 + hinge 4 mN 85.1%, 5 ms latency 81.6% |
 | Same hardware, plain mode-4 law, 3 N dither | ≈$149–159 | 93.9% [91.7, 96.1] on 96; One gram 66% | One gram on relaxing objects (controller) |
 | Same with two MLX90393 Hall sensors on a steel spring | ≈$158 | 89.4% [85.7, 92.9] on 48; One gram 68%, Squeeze 70.7% | Squeeze (spring hysteresis + noise); magnet temperature compensation unproven |
 | GM2804 direct drive, bridge cell (the original cheap bench finger) | ≈$165 (gimbal_lean) | 92.2% [89.8, 94.6] on 96; One gram 58% | One gram (controller) |
@@ -654,14 +759,15 @@ continuous dither are not modelled.
 
 ## Ranked next experiments
 
-1. **Confirm the leader with the creep term on the `choice` population**
-   (integrator only), with dither sized from a simulated breakaway
-   measurement rather than nameplate, and with a combined-impairment case
+1. **Confirm the leader with the relaxation predictor on the `choice`
+   population** (integrator only), with dither sized from a simulated
+   breakaway measurement rather than nameplate, and with a combined case
    (friction ×1.2, hinge 4 mN, gain residual 0.5%, Phidgets hysteresis,
    1 ms latency).
-2. **Make the creep law fail gracefully** (`control`): detect stick
-   (no dither-synchronous encoder motion) and freeze the second integrator;
-   re-run the margin-cliff cases above.
+2. **A run-time stick alarm**: detect loss of dither margin (no
+   dither-synchronous encoder motion while holding) and trigger the
+   breakaway re-test; check it against the wear ×2 and wear ×1.5 + hinge
+   cases above.
 3. **Re-score every finalist with symmetric output-hinge friction** (4 and
    14 mN on both sides) and report unconditioned success alongside retention.
 4. **Measure, on a real part, the three unknowns the cheap design hangs on**:
@@ -704,9 +810,21 @@ continuous dither are not modelled.
   figures came from product pages or search summaries, not datasheets;
   treat them as unverified until logged.
 - I used the transfer population for 96 devices; its indices are withheld
-  in every output (T-ordinals only). Treat transfer as partially consumed:
-  my results on it guided no tuning, but other investigators have now seen
-  aggregate transfer scores.
+  in every output (T-ordinals only). Treat transfer as consumed for the
+  final pick: I tuned nothing on it, but I compared three One-gram fixes and
+  two dither sizes on it and posted which was best. Confirm the frozen spec
+  on `choice`.
+- Freeze the frozen spec's bench copy (`learn` build 203eabbf for the
+  relaxation predictor) before the final run; `control` and `wild` rebuilt
+  their copies while others were running against them.
+- Proposed frozen spec from the attack results (priced mechanics: linear
+  2 kN/m spring, ≤60 N/m metal flexure): N20 10:1 + 10:1 capstan,
+  motor-shaft MT6701, 4 N dither set from a measured band, Phidgets-class
+  cell at the tip, free-air tare in the pose of use before each approach,
+  one station gain point, `relax=1`, metal flexure hinge ≤60–100 N/m (`mech`),
+  force-path latency ≤5 ms (≤1 ms if the creep term is used instead),
+  breakaway re-test with an alarm when the band grows past 1.3× its
+  commissioning value. This is a proposal, not an owner commitment.
 
 ## Reproduction
 
@@ -727,5 +845,24 @@ $R python3 -B -m revc.force.affordable.team.adversary.attack tare:bias+10gf 8
 $R python3 -B -m revc.force.affordable.team.adversary.twins
 $R python3 -B -m revc.force.affordable.team.adversary.dither original   # phase0 phase_pi hot spread dry1.2 dry0.8
 $R python3 -B -m revc.force.affordable.team.adversary.dither original transfer 16
+# leader with One-gram fixes (prefix r_ = learn relax predictor, g_ = control gated creep,
+# none = ungated creep); variants: base, dith1.35, wear1.35, wear1.35r, hinge0.004,
+# lat5ms, noise3, hyst0.003, gain1.01, hot10, lawdry1.1, dith1.35w1.35h0.004, *_tareerr0.006
+for st in 0 16 32 48 64 80; do $R python3 -B -m revc.force.affordable.team.adversary.creep r_dith1.35 $st; done
+$R python3 -B -m revc.force.affordable.team.adversary.combine creep_r_dith1.35
+SYMMETRIC_HINGE=0.004 $R python3 -B -m revc.force.affordable.team.adversary.creep r_dith1.35h0.004 0
+for st in 0 16 32 48 64 80; do $R python3 -B -m revc.force.affordable.team.adversary.priced k2000_p60_d4 $st; done   # _w1.5, _l5
+$R python3 -B -m revc.force.affordable.team.adversary.combine priced_k2000_p60_d4
+$R python3 -B -m revc.force.affordable.team.adversary.creep gaps
+$R python3 -B -m revc.force.affordable.team.adversary.disturb 0.05 16          # DISTURB_SHAPE=ramp DISTURB_WIDTH=0.15
+$R python3 -B -m revc.force.affordable.team.adversary.symmetric 0.004 0          # symmetric hinge, no fix
+$R python3 -B -m revc.force.affordable.team.adversary.wildtrim micro_trim 0      # wild's trim on transfer
+$R python3 -B -m revc.force.affordable.team.adversary.attack transfer:n20cap_rigid:sensor=phidgets3132:wear=1.35 16 0
+$R python3 -B -m revc.force.affordable.team.adversary.honesty revc.force.affordable.team.adversary.creep:candidate_relax
 $R python3 -B -m unittest revc.force.affordable.team.adversary.test_adversary
 ```
+
+The creep, gated-creep and relaxation runs import the `control` and `learn`
+bench copies read-only; their compiled libraries must already exist
+(`creep_builds.txt` records the build hash of every chunk). Transfer device
+indices are withheld; outputs use ordinals T00–T95.

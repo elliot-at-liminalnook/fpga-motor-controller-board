@@ -25,6 +25,7 @@ GATE = dict(creep_vfc=1.5, creep_vmin=.0002)  # control 17:44/17:50: relaxation 
 
 
 def frozen_candidate(d, variant):
+    full, variant = variant, variant.split("_tareerr")[0]
     q = A.ASSEMBLED["n20cap_rigid"](d).modify(rig=A.SENSOR["phidgets3132"])
     w = q.world  # plant-side values for impairments (the frozen maker sets dry, per_load, r, kt)
     if variant.startswith("wear"):  # 'wear1.35' plant only; 'wear1.35r' + friction re-ID + dither x1.35
@@ -56,7 +57,10 @@ def frozen_candidate(d, variant):
         q = q.modify(rig=dict(beta=float(variant[4:])))
     elif variant.startswith("hyst"):
         q = q.modify(rig=dict(memory=float(variant[4:])))
-    return q.modify(law=dict(tare=A.free_air_tare(q)))
+    q = q.modify(law=dict(tare=A.free_air_tare(q)))
+    if "_tareerr" in full:  # stale or wrong tare: 'dith1.35_tareerr0.006' adds 6 mN to the stored zero
+        q = q.modify(law=dict(tare=q.law["tare"] + float(full.split("_tareerr")[1])))
+    return q
 
 
 def card(make, devs, engine):
@@ -77,7 +81,11 @@ def card(make, devs, engine):
 
 def main(variant, start, n=16, pop="transfer"):
     devs = c.devices(pop, n, start)
-    ref, rr = c.scorecard(c.reference, devs)
+    import os
+    sym = float(os.environ.get("SYMMETRIC_HINGE", 0))  # same hinge friction on the reference too
+    refmake = (lambda d: c.reference(d).modify(world=dict(output_dry=sym))) if sym else c.reference
+    ref, rr = c.scorecard(refmake, devs)
+    tag = variant + (f"_sym{sym:g}" if sym else "")
     bench, law, plain = CB, CREEP, variant
     if variant.startswith("g_"):
         law, plain = CREEP | GATE, variant[2:]
@@ -91,8 +99,8 @@ def main(variant, start, n=16, pop="transfer"):
         r["device"] = ("T%02d" % order[r["device"]]) if pop == "transfer" else r["device"]
     suf = f"_s{start}" if start else ""
     pre = "creep_" if pop == "transfer" else f"creep{pop[:3]}_"
-    c.save_csv(A.OUT / f"{pre}{variant}{suf}.csv", ra)
-    c.save_csv(A.OUT / f"{pre}{variant}{suf}_ref.csv", rr)
+    c.save_csv(A.OUT / f"{pre}{tag}{suf}.csv", ra)
+    c.save_csv(A.OUT / f"{pre}{tag}{suf}_ref.csv", rr)
     build = bench.library_path()[0].parent.name
     with open(A.OUT / "creep_builds.txt", "a") as fh:
         fh.write(f"{variant} {start} {n} build={build} errors={err}\n")

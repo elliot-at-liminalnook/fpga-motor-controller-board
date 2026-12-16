@@ -31,15 +31,23 @@ def frames(q, change, amp, start=.08, width=.05):
     predictor's fit runs 0.05-0.20 s after that; the +-1 gf step later is
     below its 0.02 N reset threshold, so the fitted model persists)."""
     u = np.array(q.device.inputs(3, change))
-    tgt = u[:, COL.index("target")]
-    i = int(np.argmax(tgt >= .997 * tgt.max()))  # same index for all three trials (max differs by 1 gf)
+    tgt = np.array(q.device.inputs(3, 0))[:, COL.index("target")]  # change-0 request: same index in all three trials
+    i = int(np.argmax(tgt >= .999 * tgt.max()))
     a, b = i + int(start * J.HZ), i + int((start + width) * J.HZ)
-    u[a:b, COL.index("external")] += amp
+    if SHAPE == "ramp":
+        u[a:b, COL.index("external")] += amp * np.linspace(0., 1., b - a)
+        u[b:, COL.index("external")] += amp
+    else:
+        u[a:b, COL.index("external")] += amp
     return u, i / J.HZ
 
 
+WIDTH = .05
+SHAPE = "pulse"  # or "ramp": force rises linearly over WIDTH then stays (a fake relaxation)
+
+
 def onegram(q, run, amp):
-    return J.adjustments({s: run(q, frames(q, s, amp)[0]) for s in (0, 1, -1)})
+    return J.adjustments({s: run(q, frames(q, s, amp, width=WIDTH)[0]) for s in (0, 1, -1)})
 
 
 DESIGNS = {
@@ -64,10 +72,12 @@ def main(amp, n=16, pop="development"):
             rows.append(dict(amp_N=amp, device=d.index if pop != "transfer" else "", material=d.material,
                              design=name, success=s, relative_gf=r.get("relative_gf", ""),
                              ripple_gf=r.get("ripple_gf", ""), error=e))
-    c.save_csv(OUT / f"disturb_{pop}_{amp:g}.csv", rows)
-    print(amp, pop, n, tally, flush=True)
+    c.save_csv(OUT / f"disturb_{pop}_{SHAPE}{WIDTH:g}_{amp:g}.csv", rows)
+    print(amp, SHAPE, WIDTH, pop, n, tally, flush=True)
 
 
 if __name__ == "__main__":
+    import os
+    WIDTH = float(os.environ.get("DISTURB_WIDTH", WIDTH)); SHAPE = os.environ.get("DISTURB_SHAPE", SHAPE)
     main(float(sys.argv[1]), int(sys.argv[2]) if len(sys.argv) > 2 else 16,
          sys.argv[3] if len(sys.argv) > 3 else "development")
