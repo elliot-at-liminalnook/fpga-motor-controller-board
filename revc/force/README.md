@@ -735,3 +735,15 @@ python3 -B -m unittest revc.force.tests.test_wet
 ```
 
 `full` deliberately keeps the previous test on net compression. It can pass with residual tension. For actual separation use `free`. `joint` in the summary also requires the solid force result `solid_ok`. The trial contact shape is a hypothesis. The same target stays in place in all tests.
+
+## Test drift cancellation and slow contact separately
+
+[Drift](../../docs/rev-c/force/DRIFT.md) uses a target correlation of `-rho` for `mirrored`. The group `earlier` preserves the previous weighted sum. [Slow approach](../../docs/rev-c/force/CRAWL.md) holds the drift case fixed and changes motion control.
+
+```sh
+python3 -B -m revc.force.drift
+python3 -B -m revc.force.crawl
+python3 -B -m unittest revc.force.tests.test_drift
+```
+
+Use `strict` for the entire approach, hold and clearance test, `strict_hold` for the final 80 ms alone. `hypothetical_um_s` is an analytical limit for a discontinuous damping law.
