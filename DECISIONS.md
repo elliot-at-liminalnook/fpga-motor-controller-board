@@ -1,5 +1,9 @@
 # Motor controller decision record
 
+**D-F16 · engineering experiment, December 16 UTC.** Use a [gentler start to the lift](docs/rev-c/force/TAKE_WEIGHT.md) before asking for a higher grip force. Test the two choices separately. Include grip limits, vertical clearance, sag, slip and absolute pressure on each side when interpreting a precise change under load. A good estimate of contact stiffness cannot establish the available friction.
+
+**D-F15 · engineering experiment, December 16 UTC.** Use [different response times for carrying and opening](docs/rev-c/force/HANDOFF.md). Require affirmative evidence of external support before a planned release of a supported object. An abrupt zero shift fooled the weight check. A [fast test movement](docs/rev-c/force/CHECK_SUPPORT.md) confused inertia with a table. Retain both failures. A stationary powered grip cannot protect a load through power loss.
+
 **D-F14 · engineering experiment, December 16 UTC.** Do not enable a [second drive's fast disturbance correction](docs/rev-c/force/INTERFERENCE.md) by default. The filtered version helped at 50 Hz and aggravated 200 Hz. Require a quiet pre-test with only sensor noise, unannounced vibration at several frequencies, short impacts, and an independent limit on actual output where possible. Faster commanded steps prove none of those.
 
 **D-F13 · engineering experiment, December 16 UTC.** Compare a [second winding with two lever ratios](docs/rev-c/force/BALANCE.md) against the same fingertip with one motor. Separate first arrival, settling, transient pressure and release. Keep the simple actuator in contention for slower grips. Include amplifier bias, startup disturbance, linkage friction, full travel and installed power before judging the benefit of quick corrections. Preserve the independent shutdown and the sensor failure tests on both drives.

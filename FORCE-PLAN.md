@@ -59,3 +59,7 @@ Keep static trials and [motion under a reference weight](docs/rev-c/force/HARMON
 The [smooth shock test](docs/rev-c/force/CUSHION.md) exposes an acceleration overload that can vanish before the next delivered sample. The [rotating contact](docs/rev-c/force/ROCKING.md) hit its backing after first touch. Keep both true forces when comparing a second fast actuator. Include mechanical travel, mass, stroke limits, power and cost.
 
 Keep the 80 Hz [sensor cancellation](docs/rev-c/force/OSCILLATION.md) and the [setdown after carrying](docs/rev-c/force/SETDOWN.md) among the failure cases. Compare sensing less mass and measuring acceleration. Separate visibility, actual tracking, planned motion and unannounced disturbances. Recheck any fast actuator against protection limits.
+
+## Require successful movement as well as a precise force change
+
+The [pressure and carry test](docs/rev-c/force/TAKE_WEIGHT.md) changed both pressures correctly during a failed lift. The [readout](docs/rev-c/force/HANDOFF.md) could support that same adjustment and fail to confirm weight transfer. Preserve the [false release](docs/rev-c/force/CHECK_SUPPORT.md) under a bad zero and the high-frequency failure due to inertia. Apply these distinctions to the comparison of controllers, the fault monitor, the cost estimate and the physical test priorities.

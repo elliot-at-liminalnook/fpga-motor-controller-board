@@ -1,6 +1,8 @@
-# Start with the first millisecond of the lift
+# Compare delivered pressure, load support and safe release
 
 **Current work follows the [precision force plan](../FORCE-PLAN.md).** Use the [new checks](force/README.md) for this branch. The earlier recommendations and receipt below describe the checkpoint at `e33eba8`. The [extended clamp test](../docs/rev-c/force/CLAMP.md) separates settling from the response to small adjustments.
+
+Read the [loaded precision test](../docs/rev-c/force/TAKE_WEIGHT.md) before evaluating a pressure increase. All 48 trials could change pressure. Ten failed the lift or slip test. Run the [support challenge](../docs/rev-c/force/CHECK_SUPPORT.md) when changing release policy. Case 4 at 33.33 Hz opened on a suspended object. The sensors and moves remain simulated.
 
 **Keep one processor per motor near the limb base as the leading experiment. Resolve command permission before starting any board.** The arm controller asks for legitimate changes the independent check would reject. This is a demonstrated conflict between two simulated interfaces. The arm never operated with that check enforcing its decisions.
 

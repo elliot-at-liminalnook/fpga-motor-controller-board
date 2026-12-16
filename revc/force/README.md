@@ -419,3 +419,18 @@ python3 -B -m unittest revc.force.tests.test_support_test
 ```
 
 Use `support_test.run(s, FILTER, ACTIVE, 1500., "step", trace=True)` after `s=FILTER.scene(4, NEW)` with names from `support_test`. The first three outputs give the summary, generated test and executed trajectory. Change `ACTIVE` to `replace(ACTIVE,period=600)` for the high-frequency failure. Inspect actual height, table reaction, both delivered sensor readings and applied wrist movement. The authorization check can only make the primary decision stricter.
+
+### Carry an object that stretches the pads
+
+Run the [takeoff comparisons](../../docs/rev-c/force/TAKE_WEIGHT.md) individually from the project root. They end at the loaded test. The stronger alternatives only model permission for this test interval. The full release studies have separate pressure schedules.
+
+```bash
+python3 -B -m revc.force.take_weight
+python3 -B -m revc.force.take_cases
+python3 -B -m revc.force.take_trade
+python3 -B -m revc.force.take_roll
+python3 -B -m revc.force.take_precision
+python3 -B -m unittest revc.force.tests.test_take_weight
+```
+
+`take_weight.equip(4,2000.)` returns the test, estimated total stiffness in newtons per metre and the shared preliminary trajectory. Compare `OLD` with `plan(k,FILTER.meter.sigma)` through `result` on that same grip. The simulator checks that the early history is identical.
