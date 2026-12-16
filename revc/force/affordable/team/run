@@ -1,0 +1,7 @@
+#!/usr/bin/env bash
+# LIGHT job wrapper: single thread, 3 GB address space, 120 s limit, low priority.
+# Anything that would exceed these limits belongs in ./q instead.
+set -uo pipefail
+export OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1 MKL_NUM_THREADS=1
+ulimit -v $((3*1024*1024))
+exec timeout "${RTIMEOUT:-120}" nice -n 12 "$@"

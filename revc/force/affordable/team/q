@@ -1,0 +1,20 @@
+#!/usr/bin/env bash
+# Central queue for HEAVY numerical jobs: one at a time on this workstation.
+# Heavy = expected >60 s wall time, >1 core, >2 GB RAM, neural training,
+# package installs or a fresh C++ build. Usage: revc/force/affordable/team/q <cmd...>
+set -euo pipefail
+ROOT="$(cd "$(dirname "$0")/../../../.." && pwd)"
+LOCK="$ROOT/revc/out/affordable/team/heavy.lock"
+LOG="$ROOT/revc/out/affordable/team/queue.log"
+mkdir -p "$(dirname "$LOCK")"
+echo "$(date -Is) WAIT pid=$$ $*" >> "$LOG"
+exec 9>"$LOCK"
+flock 9
+echo "$(date -Is) START pid=$$ $*" >> "$LOG"
+export OPENBLAS_NUM_THREADS=${QTHREADS:-4} OMP_NUM_THREADS=${QTHREADS:-4} MKL_NUM_THREADS=${QTHREADS:-4}
+ulimit -v $((10*1024*1024))
+set +e
+timeout "${QTIMEOUT:-1800}" nice -n 15 "$@"
+rc=$?
+echo "$(date -Is) END rc=$rc pid=$$ $*" >> "$LOG"
+exit $rc
