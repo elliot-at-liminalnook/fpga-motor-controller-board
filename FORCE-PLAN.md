@@ -77,3 +77,7 @@ Check the [0.150 V/A scale](docs/rev-c/force/RECEIVER.md) independently of agree
 ## Require successful movement as well as a precise force change
 
 The [pressure and carry test](docs/rev-c/force/TAKE_WEIGHT.md) changed both pressures correctly during a failed lift. The [readout](docs/rev-c/force/HANDOFF.md) could support that same adjustment and fail to confirm weight transfer. Preserve the [false release](docs/rev-c/force/CHECK_SUPPORT.md) under a bad zero and the high-frequency failure due to inertia. Apply these distinctions to the comparison of controllers, the fault monitor, the cost estimate and the physical test priorities.
+
+## Resolve the last fraction of a millimetre
+
+The [spring return](docs/rev-c/force/RETRACTION.md), [pressure check](docs/rev-c/force/WAIT.md), [independent stop](docs/rev-c/force/INTERRUPTER.md) and [arm integration](docs/rev-c/force/ON_ARM.md) put a moving coil at the end of an emulated reach. Keep the discontinuous first impact as a challenge to the apparent precision. Compare a [calibrated optical ratio](docs/rev-c/force/SHADOW.md) with a separate strain observation. Carry [rolling](docs/rev-c/force/ROLLING.md), [shear](docs/rev-c/force/FOIL.md) and a [matched unchanged command](docs/rev-c/force/RESOLUTION.md) into the recommendation.

@@ -2,6 +2,8 @@
 
 **Active work is [precision force control](FORCE-PLAN.md).** The owner set a new research and simulation window from December 15 at 18:21:53 UTC through December 16 at 18:21:53 UTC. The prior study below is the baseline at `e33eba8`. No physical work is authorized.
 
+A [thin guided fingertip](docs/rev-c/force/FOIL.md) and [paired test](docs/rev-c/force/RESOLUTION.md) delivered 0.025 gram-force changes around a 1 gram-force hold on all 40 simulated gradual surfaces with stationary contact. Only eight succeeded with moving contact. All eight abrupt interfaces failed the complete task. The [arm comparison](docs/rev-c/force/ON_ARM.md) still has early commands, a missed voltage fault and contact above 110 gram-force with two sensor faults.
+
 [Separating the tool](docs/rev-c/force/FLOAT.md) from the arm and [shaping shoulder braking](docs/rev-c/force/BRAKING.md) cut median peak force from 25.69 to 12.98 N in 32 new matched impacts on the same floating tool. All 32 revised stops cleared the obstacle. A delayed or missing sensor still let the tool press after retreat should have finished. The motion through the first millisecond hardly changed.
 
 A [faster current correction](docs/rev-c/force/SPIN.md) improved free motion but [lost a 4 N grip](docs/rev-c/force/RINGING.md). Keep the original current feedback for contact while testing the timing of motion compensation.

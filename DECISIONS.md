@@ -1,5 +1,11 @@
 # Motor controller decision record
 
+**D-F25 · engineering experiment, December 16 UTC.** For [small adjustments](docs/rev-c/force/RESOLUTION.md), test both orders of a step and its return. Require a real pressure change and a matching change against a paired unaltered command. Keep the actual peak and the absolute holding error. One [near-centre optical sensor](docs/rev-c/force/FOIL.md) matched two for a 0.25 gram-force change in moving contact. Much smaller steps exposed residual motion and sensitivity to the support.
+
+**D-F24 · engineering experiment, December 16 UTC.** A [separate slotted detector](docs/rev-c/force/INTERRUPTER.md) can detect rapid spring compression and veto the tool drive. Keep the strain channel for a separate observation of force. The [arm test](docs/rev-c/force/ON_ARM.md) found both an escaped 80 mV drive error and more than 110 gram-force under a pair of sensor faults. Test actual voltage after the veto. Keep the shutter and pressure channels physically independent of the command.
+
+**D-F23 · engineering proposal, December 16 UTC.** Separate the last fraction of a millimetre of [light contact](docs/rev-c/force/STYLUS.md) from the [arm reach](docs/rev-c/force/FLIGHT.md). Retract the contact surface during motion, use a [spring return](docs/rev-c/force/RETRACTION.md) and [qualify the initial hold](docs/rev-c/force/WAIT.md) before changing the load. Check free movement and the [pressure zero](docs/rev-c/force/GUIDE_FIT.md) independently. Keep abrupt contact and the fault that drove the arm into the object after the veto.
+
 **D-F22 · engineering experiment, December 16 UTC.** Test a [moving contact surface](docs/rev-c/force/FLOAT.md) with a [gradual shoulder stop](docs/rev-c/force/BRAKING.md) at unchanged protection thresholds. Distinguish the first impact, collision with the travel limit, controlled reversal, power veto and residual pressure. A veto needs a separate stopping allowance. Retain position and speed uncertainty at the point of touch.
 
 **D-F21 · engineering rejection, December 16 UTC.** Do not adopt the extra 420 Hz [current correction](docs/rev-c/force/RINGING.md) for these contacts. It can add energy to the loaded transmission and cause separation. Keep the [timed angle and voltage alternative](docs/rev-c/force/SPIN.md) in the comparison.
