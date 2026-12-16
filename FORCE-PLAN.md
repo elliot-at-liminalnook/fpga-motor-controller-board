@@ -35,6 +35,7 @@ Move effort between experiments when results warrant it. Preserve the review win
 - The [grip cycle](docs/rev-c/force/GRIP.md), [higher forces](docs/rev-c/force/STRENGTH.md) and [graded support](docs/rev-c/force/GRADED.md) separate motion range, contact geometry, current, heat and pressure precision. Reuse the contact-height and tipping counterexamples.
 - The [paired tests](docs/rev-c/force/ADJUSTMENT.md) challenge small pressure changes before, during and after a strong grip. [Using angle and pressure together](docs/rev-c/force/FOLLOW.md) helped. The comparison exposed dependence on the motor sensor's behaviour under direction changes and noise that persists across samples.
 - [Pressure-derived motion](docs/rev-c/force/DAMPING.md) reduced sensitivity to small reversals. Retain the [friction, supply and unintended current counterexamples](docs/rev-c/force/PRESLIDE.md) during protection work.
+
 ## Evidence through the sideways load test
 
 - The [moving support](docs/rev-c/force/MOTION.md) and [balanced return](docs/rev-c/force/RETURN.md) trials both expose acceleration errors. Check the mass that moves behind each sensor. Include return mass, spring forces and thermal drift in the installed comparison.
@@ -45,4 +46,4 @@ Move effort between experiments when results warrant it. Preserve the review win
 
 - [First contact](docs/rev-c/force/MEETING.md) with a free part needs separate recognition at both pads. Keep false detections from moving the sensor itself. Preserve the slow comparison and successful approach cases.
 - The [full lift](docs/rev-c/force/HOIST.md) exposed an unwanted motion command, slip at takeoff and unequal corrections during light touch. Require the same physical pair to pass before, during and after lifting, including release and travel. Separate failed readiness from force-control error.
-- [Gravity](docs/rev-c/force/PROJECTION.md) can make identical normal targets physically impossible. Next, challenge the full controller with inclined surfaces. Reserve the original drive logic, arm, independent command monitor, installed cost and final review.
+- [Gravity](docs/rev-c/force/PROJECTION.md) can make identical normal targets physically impossible. The [moving inclined lift](docs/rev-c/force/INCLINE.md) confirms the difference. Challenge any pressure estimate with a [hidden change in height](docs/rev-c/force/PROBE.md) and frozen force data. Preserve the original drive logic, arm, independent command monitor, installed cost and final review in the comparison.
