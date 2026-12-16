@@ -36,3 +36,5 @@ python3 -B -m revc.force.affordable.elastic_memory test
 ```
 
 The original development run exposed two interface defects. A discarded intermediate required five channels even in the smaller fits. A secondary residual read a fresh zero in the old-baseline challenge. Removing the intermediate reproduced the original force estimates. The corrected secondary comparison uses the same zero as its input. Tests remove channels and inject a baseline step.
+
+After preserving the original K failures, run `python3 -B -m revc.force.affordable.material` to repeat the exploratory choice between two physical families. The [measured-force analysis](../../../docs/rev-c/force/affordable/SKINS.md) states the different calibration and query boundaries.
