@@ -653,3 +653,14 @@ python3 -B -m unittest revc.force.tests.test_foil
 ```
 
 `foil_cases.csv` uses centre calibration minus actual load for `centre_gf`. In `foil_stage.csv`, `axis` uses the edge reader algorithm with the sensor physically near the middle. The short reach group changes both speed and gap. Count the initial calibration rejections separately using `calibration.gate.raw_accepted` in the JSON records.
+
+## Distinguish a commanded change from contact motion
+
+[The increment test](../../docs/rev-c/force/RESOLUTION.md) stores 1,920 pressure adjustments and 192 unchanged inputs with common prehistories.
+
+```sh
+python3 -B -m revc.force.resolution
+python3 -B -m unittest revc.force.tests.test_resolution
+```
+
+Each case in `resolution.json` has 10 changes sharing one reference. Hashes cover the command, model and every saved signal. Selected full traces include the matched reference force in `revc/out/force/resolution/`. A summary row counts devices that pass both the upward-first and downward-first trials. Each trial includes the return.
