@@ -2,6 +2,10 @@
 
 **Active work is [precision force control](FORCE-PLAN.md).** The owner set a new research and simulation window from December 15 at 18:21:53 UTC through December 16 at 18:21:53 UTC. The prior study below is the baseline at `e33eba8`. No physical work is authorized.
 
+[Separating the tool](docs/rev-c/force/FLOAT.md) from the arm and [shaping shoulder braking](docs/rev-c/force/BRAKING.md) cut median peak force from 25.69 to 12.98 N in 32 new matched impacts on the same floating tool. All 32 revised stops cleared the obstacle. A delayed or missing sensor still let the tool press after retreat should have finished. The motion through the first millisecond hardly changed.
+
+A [faster current correction](docs/rev-c/force/SPIN.md) improved free motion but [lost a 4 N grip](docs/rev-c/force/RINGING.md). Keep the original current feedback for contact while testing the timing of motion compensation.
+
 An [independent elbow observation](docs/rev-c/force/PERCUSSION.md) caught 40 of 40 absent and 40 of 40 false hand contacts with fresh simulated instruments. After [cutting power](docs/rev-c/force/EFFECT.md), one fast collision still reached 102 N. In another test, 6 ms of movement separated a [250 g weight and a 1 N pull](docs/rev-c/force/LOAD_OR_PULL.md) with 95th percentile errors of 6.6 g and 0.054 N. Accuracy depends on rigid geometry, calibrated timing and changing acceleration.
 
 The [local command monitor](docs/rev-c/force/PERMISSION.md) accepted all 438,196 joint reports before the first stop in each of 41 arm simulations. It rejected a false retreat in free space but missed a shared false contact signal. [Following the stopped arm](docs/rev-c/force/AFTER_TRIP.md) through 500 ms showed a 1.85 mm maximum drop with fast brakes and 94.69 mm with slow ones in the same case. Wiring, real time, independence and physical support remain open.

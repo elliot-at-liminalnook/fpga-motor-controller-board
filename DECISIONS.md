@@ -1,5 +1,9 @@
 # Motor controller decision record
 
+**D-F22 · engineering experiment, December 16 UTC.** Test a [moving contact surface](docs/rev-c/force/FLOAT.md) with a [gradual shoulder stop](docs/rev-c/force/BRAKING.md) at unchanged protection thresholds. Distinguish the first impact, collision with the travel limit, controlled reversal, power veto and residual pressure. A veto needs a separate stopping allowance. Retain position and speed uncertainty at the point of touch.
+
+**D-F21 · engineering rejection, December 16 UTC.** Do not adopt the extra 420 Hz [current correction](docs/rev-c/force/RINGING.md) for these contacts. It can add energy to the loaded transmission and cause separation. Keep the [timed angle and voltage alternative](docs/rev-c/force/SPIN.md) in the comparison.
+
 **D-F20 · engineering experiment, December 16 UTC.** Carry a separate elbow observation into the arm comparison. Use [output torque and acceleration](docs/rev-c/force/PERCUSSION.md) together. Check the combined torque path and timing under movement. An [independent check](docs/rev-c/force/EFFECT.md) found both shared hand-sensor faults. Even then, the fastest collision exceeded 100 N. Keep a lower-energy approach and a local contact sensor. [Load identification](docs/rev-c/force/LOAD_OR_PULL.md) has no authority to erase force or grant motion.
 
 **D-F19 · engineering experiment, December 16 UTC.** Replace interpolation in the [trial arm monitor](docs/rev-c/force/PERMISSION.md) with a time-limited local calculation. Keep the original one-count limit, coherent raw observations, an independent check on the physical observations and a common veto on either joint. The new arithmetic handles all 46 recorded reversals. Shared false contact still fooled it. Separate a fast electronic veto from [mechanical support through rest](docs/rev-c/force/AFTER_TRIP.md). No permission format, checker processor or brake is approved.
