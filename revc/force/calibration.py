@@ -11,7 +11,7 @@ import numpy as np
 from ..baseline import tab,save
 from ..held import need
 from . import OUT,EVIDENCE,GF
-from .stand import measure,features,BUDGET,FIT,FS,check_range
+from .stand import measure,features,Spec,BUDGET,FIT,FS,check_range
 from .weights import SEED,fits,installed,exposure,tare,ramp,STABLE,WARM,GRADIENT
 from .reference import rounded
 
@@ -43,7 +43,7 @@ def assess(estimate,actual):
 
 
 def trials(name,seed,ambient,ext,load=4.,compare=False):
-    spec=BUDGET[name]
+    spec=name if isinstance(name,Spec) else BUDGET[name]
     f,windows,actual=trajectory(load)
     check_range(spec,f)
     w=installed(spec,seed,ext)
@@ -53,7 +53,7 @@ def trials(name,seed,ambient,ext,load=4.,compare=False):
     need(not y.overload[-1],"disconnected stand outside range")
     m=features(y)[windows].mean(axis=1)
     span=y.calibrated[windows].mean(1)
-    common=dict(cell=name,seed=seed,ambient=ambient,load_N=load,
+    common=dict(cell=spec.name if isinstance(name,Spec) else name,seed=seed,ambient=ambient,load_N=load,
         initial_K=true[0],gradient_K=probe[0]-true[0],rise_K=true[-1]-true[0])
     for key,c in laws.items():
         prediction=span+m@np.array([c.get(k,0.) for k in FIT])

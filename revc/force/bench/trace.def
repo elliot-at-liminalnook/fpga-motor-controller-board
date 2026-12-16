@@ -71,3 +71,8 @@ FIELD(creep_N, 0.)          // response remaining from previous loads, N
 FIELD(thermal_N, 0.)        // temperature contribution at sensor, N
 FIELD(shape_N, 0.)          // deviation from linear response at sensor, N
 FIELD(calibrated, 0.)       // measured force after fit, before base correction, N
+FIELD(foot, 0.)              // position between beam and compliant surface, m
+FIELD(foot_speed, 0.)        // velocity of that mass, m/s
+FIELD(beam_force, 0.)        // total force through physical measuring beam, N
+FIELD(beam_loss, 0.)         // dissipated energy of that mode, J
+FIELD(foot_load, 0.)         // inertial forcing on foot from moving base, N

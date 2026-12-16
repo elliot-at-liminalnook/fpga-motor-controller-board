@@ -27,6 +27,7 @@ ANCHOR = OBS | dict(command=3.,anchor=17500.,integrate=2500.,push=1.,lead=0.,
 
 def load(world):
     w=SimpleNamespace(**(WORLD|world))
+    need(not w.beam_k,"use time model for instrument flexibility")
     need(not (w.start_us or w.gauge_turn or w.gauge_fast or w.gauge_slow or w.gauge_curve or w.converter_curve
          or w.gauge_zT or w.gauge_zT2 or w.gauge_gT),"use time model for nonideal bridge")
     need(not w.guide_k and not w.guide_b and not w.guide_read,"unsupported grounded guide")

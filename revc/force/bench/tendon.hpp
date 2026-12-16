@@ -89,13 +89,18 @@ struct Joint {
     const double h, hm, hd, half;
     MicroSlip micro;
     Face face;
+    // A finite stiffness resolves a second mass behind the light
+    // surface. If absent, that mass moves with the carrier as before.
+    const bool flexible;
+    double foot, heel, foot_load=0., beam_force=0., strain=0., beam_loss=0.;
     double on_face=0., guide=0.;
     double y, u, acceleration=0., transfer=0., friction=0., dissipated=0., stick=0.;
     Joint(const World& world, double step, double total)
       : w(world), split(w.series>0.),
         active(split || w.dry || w.per_load || w.output_dry), h(step),
         hm(h/(split ? w.inertia*sq(w.ratio/w.radius) : total)),
-        hd(split ? h/w.load_mass : 0.), half(.5*w.gap), micro(w), face(w,h),
+        hd(split ? h/(w.load_mass-(w.beam_k ? w.tip_mass : 0.)) : 0.), half(.5*w.gap), micro(w), face(w,h), flexible(w.beam_k>0.),
+        foot(w.x0-w.extension), heel(w.v0-w.relative),
         y(w.x0-w.extension), u(w.v0-w.relative) {}
 
     // Signed distance outside the slack interval, continuous at the edges.
@@ -105,7 +110,13 @@ struct Joint {
     double energy(double motor) const {
         if(!split) return micro.stored;
         double offset=outside(motor-y,half);
-        return (w.face_mass ? face.energy(y) : 0.)+micro.stored+.5*(w.load_mass*sq(u)+w.guide_k*sq(y)+w.series*sq(offset)
+        double distal=w.face_mass ? face.energy(flexible ? foot : y) : 0.;
+        double kinetic=w.load_mass*sq(u);
+        if(flexible) {
+            kinetic=(w.load_mass-w.tip_mass)*sq(u)+w.tip_mass*sq(heel);
+            distal+=.5*w.beam_k*sq(y-foot);
+        }
+        return distal+micro.stored+.5*(kinetic+w.guide_k*sq(y)+w.series*sq(offset)
                    +w.progressive*sq(outside(offset,w.knee))
                    +w.curve/3.*abs(offset)*sq(offset));
     }
@@ -145,17 +156,27 @@ struct Joint {
     Travel advance(double x,double v,double motor,double electrical,double external,
                    double elastic,double& actual,double& lost,double& work,Pad& pad,double surface) {
         double a=v, b=u, viscous=0., restoring=0., f=face.speed;
+        double d=heel;
         Travel rotor{}, finger{};
         bool released=false, distal=false;
         for(int j=0;;++j) {
             require(j<48,"transmission needs shorter integration");
-            double g=f;
+            double g=f, next=d;
             double reaction;
             if(w.face_mass) {
                 elastic=face.reaction(pad,face.z-surface+.5*h*f);
                 actual=max(0.,elastic*(1.+w.dissipation*f));
-                reaction=face.transfer=face.tension(y-face.z,b-f);
+                reaction=face.transfer=flexible ? face.tension(foot-face.z,d-f)
+                                                : face.tension(y-face.z,b-f);
                 g=face.speed+.5*h/w.face_mass*(reaction-actual-on_face);
+                if(flexible) {
+                    double spring=w.beam_k*((y-foot)+.5*h*(b-d));
+                    double dash=w.beam_b*(b-d);
+                    beam_force=spring+dash;
+                    strain=spring+w.beam_read_b*dash;
+                    next=heel+.5*h/w.tip_mass*(beam_force-reaction-foot_load);
+                    reaction=beam_force;
+                }
             } else {
                 reaction=actual=max(0.,elastic*(1.+w.dissipation*b));
             }
@@ -173,6 +194,7 @@ struct Joint {
             if(w.face_mass) {
                 diff=max(diff,abs(g-f));
                 f=g;
+                if(flexible) {diff=max(diff,abs(next-d)); d=next;}
             }
             a=rotor.mean;
             b=finger.mean;
@@ -189,8 +211,18 @@ struct Joint {
         if(w.face_mass) {
             double check=pad.press(face.z-surface+.5*h*f,lost);
             require(abs(elastic-check)<2.e-9*(1.+abs(check)),"contact iteration");
-            double energy=h*w.face_dash*sq(b-f);
-            if(w.face_visc) energy+=h*(b-f)*face.viscous(y-face.z,b-f);
+            double relative=(flexible ? d : b)-f;
+            double energy=h*w.face_dash*sq(relative);
+            if(w.face_visc)
+                energy+=h*relative*face.viscous((flexible ? foot : y)-face.z,relative);
+            if(flexible) {
+                double damping=h*w.beam_b*sq(b-d);
+                beam_loss+=damping;
+                lost+=damping;
+                work+=foot_load*h*d;
+                heel=2.*d-heel;
+                foot+=h*d;
+            }
             face.dissipated+=energy;
             face.speed=2.*f-face.speed;
             face.z+=h*f;

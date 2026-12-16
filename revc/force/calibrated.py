@@ -12,7 +12,7 @@ from .motion import apply,plateaus
 from .carry_test import config,pairs,report
 from .mirror import DRIVE
 from .finger import run,INPUT
-from .stand import BUDGET
+from .stand import BUDGET,Spec
 from .weights import fits,installed,exposure,tare,WARM,Environment
 from .unseen import spectrum
 
@@ -22,7 +22,7 @@ SCREEN=2071841
 
 @dataclass(frozen=True)
 class Readout:
-    cell: str="lever"
+    cell: str|Spec="lever"
     law: str="history"
     zero: bool=True
     environment: Environment=WARM
@@ -34,7 +34,7 @@ def device_id(seed,i):
 
 
 def fit(u,w,id,s):
-    spec=BUDGET[s.cell]
+    spec=s.cell if isinstance(s.cell,Spec) else BUDGET[s.cell]
     if s.law=="nominal":
         w.update(spec.nominal)
         return {}

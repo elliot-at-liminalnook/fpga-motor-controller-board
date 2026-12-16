@@ -179,6 +179,11 @@ inline void check(const World& w, const Loop& c) {
          && (!(c.seek || c.retreat) || (c.command==3. && c.damper==4.
              && c.velocity_limit>=max(c.seek,c.retreat) && c.anchor>0.)),
          "approach settings");
+    require(w.beam_k>=0. && w.beam_b>=0. && w.beam_read_b>=0. && w.beam_read_b<=1.
+         && ((!w.beam_k && !w.beam_b && !w.beam_read_b) ||
+             (w.beam_k && w.face_mass && w.series>0. && w.tip_mass>0. &&
+              w.tip_mass<w.load_mass && !w.sense_link && !w.opposed_tip && !w.guide_read)),
+          "instrument beam and moving masses");
     require(w.guide_k>=0. && w.guide_b>=0. && w.guide_read>=0. && w.guide_read<=1.
          && (!(w.guide_k || w.guide_b || w.guide_read) || w.series>0.),"output guide");
     require(w.opposed>=0. && w.opposed<=1.5*w.load_mass && w.opposed_tip>=0.

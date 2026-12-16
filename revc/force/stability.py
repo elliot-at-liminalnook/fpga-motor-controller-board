@@ -125,6 +125,7 @@ def schedule(world,law,stiffness,mag_slope=0.):
     enc,pad=weights(w.rate,w.read_us,w.link_us)
     # Algebraic rows encode one basis response per column. Only current
     # and previous input signals enter a controller transition.
+    need(not w.beam_k,"use time model for instrument flexibility")
     need(not (w.start_us or w.gauge_turn or w.gauge_fast or w.gauge_slow or w.gauge_curve or w.converter_curve
          or w.gauge_zT or w.gauge_zT2 or w.gauge_gT),"use time model for nonideal bridge")
     need(not w.guide_k and not w.guide_b and not w.guide_read,"unsupported grounded guide")

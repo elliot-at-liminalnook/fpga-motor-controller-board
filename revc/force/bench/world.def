@@ -142,3 +142,6 @@ FIELD(converter_curve, 0.)  // peak converter nonlinearity in µV
 FIELD(converter_wave, 8.)   // cycles across converter full range
 FIELD(converter_phase, 0.)  // radians
 FIELD(start_us, 0.)          // time to first settled conversion. Zero replays continuous-filter baseline
+FIELD(beam_k, 0.)            // N/m stiffness between carrier and foot of surface suspension
+FIELD(beam_b, 0.)            // N s/m viscous damping in beam
+FIELD(beam_read_b, 0.)       // fraction of viscous reaction reaching raw strain

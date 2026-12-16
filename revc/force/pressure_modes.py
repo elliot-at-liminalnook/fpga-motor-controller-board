@@ -54,6 +54,7 @@ def face_load(w,z):
 
 def mechanics(w,f,k,drag=0.,restoring=0.):
     """Return state derivative and ideal force sensor, including its carried mass."""
+    need(not w.beam_k,"use time model for instrument flexibility")
     need(not (w.start_us or w.gauge_turn or w.gauge_fast or w.gauge_slow or w.gauge_curve or w.converter_curve
          or w.gauge_zT or w.gauge_zT2 or w.gauge_gT),"use time model for nonideal bridge")
     need(not w.guide_k and not w.guide_b and not w.guide_read,"grounded guide absent from local model")

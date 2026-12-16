@@ -71,22 +71,30 @@ struct Axis {
         require(abs(u.spin_rate)<1.e5,"angular acceleration");
         // A linked return mass travels -r times the carrier motion.
         // Its base offset contributes with the opposite virtual work.
+        double through=0., premass=0.;
         double bridge=0., apparent=0., dead_load=0., guide=0.;
         const double change=(sq(u.spin)*w.counter_dx+u.spin_rate*w.counter_dy)/(1.+w.counter_arm);
         const double resistance=u.external+(w.load_mass-w.opposed)*u.base_accel+w.opposed*change;
         for(int k=0;k<steps;++k) {
             double delta=sq(u.spin)*p.joint.y;
             p.joint.on_face=w.face_mass*(u.base_accel-sq(u.spin)*p.joint.face.z);
-            p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),u.surface,resistance-w.load_mass*delta,
+            double back=resistance-w.load_mass*delta;
+            if(w.beam_k) {
+                back-=w.tip_mass*(u.base_accel-delta);
+                p.joint.foot_load=w.tip_mass*(u.base_accel-sq(u.spin)*p.joint.foot);
+            }
+            p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),u.surface,back,
                       adc,k%int(w.refine),k);
             double t=j*dt+(k+1)*p.h;
             double base=w.face_mass ? p.joint.face.transfer : p.actual;
             layer+=base;
             double counter=w.opposed_tip*(u.base_accel-change);
-            double reading=w.sense_link ? p.joint.transfer
+            double reading=w.beam_k ? p.joint.strain : w.sense_link ? p.joint.transfer
                 : base+w.tip_mass*(p.joint.acceleration+(u.base_accel-delta))-counter+w.guide_read*p.joint.guide;
             guide+=p.joint.guide;
-            dead_load+=w.sense_link ? resistance-u.external-w.load_mass*delta+p.joint.on_face
+            through+=p.joint.beam_force;
+            premass+=p.joint.foot_load;
+            dead_load+=w.beam_k ? p.joint.on_face+p.joint.foot_load : w.sense_link ? resistance-u.external-w.load_mass*delta+p.joint.on_face
                 : p.joint.on_face+w.tip_mass*(u.base_accel-delta)-counter;
             apparent+=u.base_accel-delta;
             bridge+=reading;
@@ -123,6 +131,11 @@ struct Axis {
         y.actual=mean/steps; y.peak=peak;
         y.least=minimum; y.free_fraction=free_fraction/steps;
         y.carrier=p.joint.y; y.carrier_speed=p.joint.u;
+        y.foot=w.beam_k ? p.joint.foot : p.joint.y;
+        y.foot_speed=w.beam_k ? p.joint.heel : p.joint.u;
+        y.beam_force=through/steps;
+        y.foot_load=premass/steps;
+        y.beam_loss=p.joint.beam_loss;
         y.inward=layer/steps; y.layer_J=p.joint.face.dissipated;
         y.finger=w.face_mass ? p.joint.face.z : y.carrier;
         y.speed=w.face_mass ? p.joint.face.speed : y.carrier_speed;

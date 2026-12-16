@@ -233,3 +233,11 @@ For the [load-history and temperature experiment](../../docs/rev-c/force/WEIGHTS
 
 - `stand.measure` uses prescribed input loads and a separate temperature reading. `weights.fits` fits the actual delivered samples from other histories. `calibration.trials` never refits on a test force.
 - `calibrated.recheck("replay",2,4.,Readout("tiny"))` returns the trace and three independently scored adjustments. Setting `tweak=lambda w,*args:w.update(start_us=0.)` deliberately admits startup samples from an unfilled filter. Use this only to reproduce the earlier failure. At normal startup wait for the first settled conversion. `calibrated` holds the indication before acceleration correction. Compare `bridge` and `actual` to separate transducer errors from inertia.
+
+For [cross-axis loading](../../docs/rev-c/force/BENDING.md) and the [opposed-beam alternative](../../docs/rev-c/force/DIVIDER.md), run these separately with `python3 -B -m revc.force.NAME`.
+
+1. `alternates` exercises finite beam motion and wide gain tolerance in the motor test. Inspect `trim_beam_all.csv` under `revc/out/force`. The detailed trace separates beam force, tip velocity, beam dissipation and actual contact.
+2. `bending` compares energy and plane stress, exercises mesh refinement and checks combined loading on held-out cases. Detailed failures go to `bend_all.csv`. `bending.fitted` returns the test loads, taps and reconstructed forces. The correction has access only to its calibration, the simulated electrical readings and any provided shear channel.
+3. `relief` compares lever guidance, rigid pairs and flexible attachments. `opposition.equilibrate` and `compliant.solve_links` solve the entire platen with one shared force. Check the assembly and the two individual reactions.
+
+Use `python3 -B -m unittest revc.force.tests.test_bending revc.force.tests.test_instrument` for the force, displacement and energy checks. These 2D structural models test hypotheses about printed dimensions, loading, assembly and calibration. They are outside the controller code.
