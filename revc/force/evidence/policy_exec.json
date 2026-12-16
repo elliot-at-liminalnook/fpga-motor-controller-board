@@ -1,0 +1,79 @@
+{
+  "calls": 24071,
+  "design": {
+    "bytes": 2456,
+    "dump": "794ced8786a051ef61f4b56ca338d5600619e0d03e092f2aa7553b594719469f",
+    "files": {
+      "checker.cost": "699db0320be45991d927639cac5d2576723e76a83ced029b385e1fff9a1c8591",
+      "checker.text": "8dcd79131435bd24a64e5d0d73af6cb8a0ab0d67e6f6b20a01049be527e6d791",
+      "execute.hpp": "b531c850e4fe113c970f71193a3e657f57a78099329e6b79611066734537d938",
+      "policy.c": "c6338a18a2ce90e11d83a638395b6f3db57e9ad78874ba80a1a1dd630854a369",
+      "run.cpp": "687be7424e4b9207f34e2fce4c1aeebf678958688292ee90e387217c6ab26b26",
+      "trace_cost.hpp": "4fd6f0021f1b11a0ec5d522b2d587b9e8dcddcbc3d0032946d01cf1cdd3dbbc0"
+    },
+    "host": [
+      "g++",
+      "-B/usr/bin/",
+      "-std=c++17",
+      "-ffp-contract=off",
+      "-O2",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-I/arch/usr/include",
+      "-L/arch/usr/lib"
+    ],
+    "thumb": [
+      "clang-23",
+      "--target=thumbv7em-none-eabi",
+      "-mcpu=cortex-m4",
+      "-mthumb",
+      "-mfpu=fpv4-sp-d16",
+      "-mfloat-abi=hard",
+      "-std=c11",
+      "-O3",
+      "-ffp-contract=off",
+      "-ffreestanding",
+      "-fno-builtin",
+      "-fno-unwind-tables",
+      "-fno-asynchronous-unwind-tables",
+      "-nostdinc",
+      "-Werror",
+      "-Wall",
+      "-Wextra",
+      "-c",
+      "-mllvm",
+      "-arm-restrict-it"
+    ]
+  },
+  "inputs": {
+    "policy_plans.csv": "fa0c188241b32e79e049d5f341e1454d9de1b62e21ade36d8d4b4bbc2def8de1",
+    "policy_replay.csv": "d553dfa6ff57f3d0fbcba28fdf0bfa30fc682cce56716d6c44800470d1fb591c",
+    "policy_words.csv": "6741db6610785410989ed14384e72e2442f42bf1e4cf6314b492387bc0c6a403"
+  },
+  "invalid_host_or_thumb": 350400,
+  "invalid_thumb": 3885,
+  "libraries": {
+    "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+    "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+  },
+  "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+  "payload": "9c172d6fdf1ba8d912ec6b52ed1b7ccb44e8a49d0ee714a6d59c927a56d49f7a",
+  "result": "29f0b423df633cbe65afffbc08bccba52ed1aaceff6077173a7340ddd249a3d2",
+  "shared_objects": [
+    "ld-linux-x86-64.so.2",
+    "libLLVM.so.23.1",
+    "libc.so.6",
+    "libclang-cpp.so.23.1",
+    "libdebuginfod.so.1",
+    "libm.so.6",
+    "libstdc++.so.6",
+    "libzstd.so.1"
+  ],
+  "tools": {
+    "clang-23": "clang version 23.1.7",
+    "gcc": "gcc (GCC) 16.2.1 20260810",
+    "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+    "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+  }
+}

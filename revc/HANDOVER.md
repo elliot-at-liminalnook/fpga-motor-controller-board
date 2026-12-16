@@ -1,5 +1,7 @@
 # Compare delivered pressure, load support and safe release
 
+The [new arm monitor](../docs/rev-c/force/PERMISSION.md) handles the historical incompatibility on the tested short moves. Preserve paired shutdown, sample identity, command reversals in clear air and real contact, missing observations and [late mechanical motion](../docs/rev-c/force/AFTER_TRIP.md). Challenge the shared data with physically diverse checks. A one-count sensor mismatch can change the computed current by amperes. The logic proof assumes an independent stop.
+
 The [moving current measurement comparison](../docs/rev-c/force/RECEIVER.md) uses physical units. Preserve the [input logic tests](../docs/rev-c/force/OFFSET.md) and the wrong-scale case. Use the 3.3 V reference setting on both processor paths when running this model. Check raw faults before compensation. The timing sweep assumes a slower response than the proposed input circuit.
 
 **Compare both [executed current loops](../docs/rev-c/force/CLOCK.md) when changing sensors.** Preserve the [shared-offset reversal](../docs/rev-c/force/TIMING.md) and test unseen response times. Keep fault checks on raw data. The paired motor tests still model command service, analog inputs, force processing and contact.

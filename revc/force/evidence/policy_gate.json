@@ -1,0 +1,28 @@
+{
+  "firmware": false,
+  "frames": "239cb57b2322188178bda7ba4f434ba3f15ac58ecacd1a2d365224f6fd6e6ff2",
+  "inputs": {
+    "revc/build.py": "04a2ec6c55da29c1adb5fd66fe4bf73a1baa869c91e706ab24c86c6467e96e29",
+    "revc/force/watch/paired.cpp": "2b4dfdb4384f82ad9ad8b72367844331036f98e3a7dcbf5ef2b691fab66f9ce7",
+    "revc/force/watch/paired_gate.sv": "1f02c118ad0e7d9372079058a7dd42d9c0a8fa141a6b0510182a251c1bf58fbb"
+  },
+  "pins": {
+    "verilator": "d74a5f9cbe9665135fcdcfe2415894e26951d98eb5f01621c38955e6845003d9",
+    "verilator_bin": "bbfb523b6e1ad070f712201bfdc83c5ec4442a4246093ef11d72a41b4630f7c5"
+  },
+  "result": {
+    "admitted": 5700,
+    "bounds": 65536,
+    "cases": 41,
+    "damaged": 114,
+    "motor_frames": 438196,
+    "one_code": 321,
+    "retreat": 23,
+    "sign_reversals": 23
+  },
+  "tools": {
+    "g++": "g++ (GCC) 16.2.1 20260810",
+    "make": "GNU Make 4.4.1",
+    "verilator": "Verilator 5.054 2026-11-01 rev v5.054"
+  }
+}

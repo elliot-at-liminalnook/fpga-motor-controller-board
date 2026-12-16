@@ -60,6 +60,10 @@ The [smooth shock test](docs/rev-c/force/CUSHION.md) exposes an acceleration ove
 
 Keep the 80 Hz [sensor cancellation](docs/rev-c/force/OSCILLATION.md) and the [setdown after carrying](docs/rev-c/force/SETDOWN.md) among the failure cases. Compare sensing less mass and measuring acceleration. Separate visibility, actual tracking, planned motion and unannounced disturbances. Recheck any fast actuator against protection limits.
 
+## Check legitimate corrections and the consequence of a stop
+
+The [paired monitor](docs/rev-c/force/PERMISSION.md) retained the tight current comparison while allowing a real contact reversal. It also allowed a shared false reading. Preserve all 41 matched trajectories, processor checks, gate proof and the 39 closed-loop [fault experiments](docs/rev-c/force/AFTER_TRIP.md). Further tests need a separate observation of the mechanism. The end of the command record cannot establish that the arm is at rest.
+
 ## Test arithmetic and acquisition separately
 
 Keep the [clocked loops](docs/rev-c/force/CLOCK.md), [sample timing](docs/rev-c/force/TIMING.md) and deliberately wrong current polarity in coverage. A close processor comparison on a lift can miss failure near zero current.

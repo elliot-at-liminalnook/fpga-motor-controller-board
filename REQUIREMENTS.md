@@ -8,6 +8,8 @@
 
 ## Revision C tests and evidence, newest first
 
+**Proposed force study tests for CTL2 and SAF3.** Preserve the [same retreat with and without contact](docs/rev-c/force/PERMISSION.md). Compare current and its timing at each joint until either axis trips. Test a shared false observation and a one-count disagreement. Prove restart and expiry rules separately from the [duration and motion after shutdown](docs/rev-c/force/AFTER_TRIP.md). No numerical limit in these experiments is an owner requirement.
+
 **C support through settling for SAF3.** Preserve [matched 120 and 300 ms records](docs/rev-c/CUT-SCAN.md). Check travel, shock and continued support until rest under faults, including delayed engagement and broken shafts. Treat the end of an observation window as a limit on the evidence.
 
 **C fine torque for CTL1.** Check torque at the load under a steady force, small changes, reversal and compliance. Retain [both signs, stopped cases and shared sensor errors](docs/rev-c/SHORTLIST.md). Compare mean offset, amplitude, timing and total error. Electrical resolution cannot establish fingertip precision. Price new control and protection requirements on every candidate that needs them.

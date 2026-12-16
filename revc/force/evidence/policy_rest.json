@@ -1,0 +1,267 @@
+{
+  "build": {
+    "base": {
+      "adapted": {
+        "m4/carry.h": "3e7e63a870db894eae48e63fc837e6a70ec2c58134eb17161b0748846fa65fe5",
+        "m4/execute.hpp": "6beafc6fa440e501af483764a926c300efb3dc2fe02dcbeb64c2ebf6177dd28b",
+        "m4/live.cpp": "98e7e40307340e9cd3217c183942b7bad57ef7db066e5c7571408c5e8710d679",
+        "m4/step.c": "5bfa0b6ce7b04a4b2237a22ffad035b5c97c303872c6c41bd41d88610e4b2ecf"
+      },
+      "assembly": "02a3ce24c2840d5d57a05798080dbdc0c2e37031340e4a40df3eac6f63e6fedf",
+      "code_hash": "579dcc537b1a0390eccc90434f72b1aafca5bce6f2fdea2861c9c0dce78b148f",
+      "compile": [
+        "clang-23",
+        "--target=thumbv7em-none-eabi",
+        "-mcpu=cortex-m4",
+        "-mthumb",
+        "-mfpu=fpv4-sp-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "-mllvm",
+        "-arm-restrict-it"
+      ],
+      "decode": "d3e9ad4bbe11110defe09793d9116b92b9fb94dc425f77e960711f88c67f5f6a",
+      "function_bytes": 3572,
+      "libraries": {
+        "libLLVM.so.23.1": "edd0ff8c7e5144d01045164ddb2a32c472e9f27a608987859ed4885ee122db2a",
+        "libclang-cpp.so.23.1": "c19b18002c63873b64ae619839d67327cb6e760801f6ec0008cfd56e37d3300a"
+      },
+      "native": [
+        "g++",
+        "-B/usr/bin/",
+        "-std=c++17",
+        "-ffp-contract=off",
+        "-O2",
+        "-Wall",
+        "-Wextra",
+        "-Werror",
+        "-I/arch/usr/include",
+        "-L/arch/usr/lib"
+      ],
+      "packages": "e7e07052f2ae7b9ccd46c4bba2ba24cb28a8328e5441595dfa4431a9fc597b67",
+      "recipe": "4cdc9292d04aa036451e2be3f1e40f5774ee1277e50a5a09c47845f24d117007",
+      "shared_objects": [
+        "ld-linux-x86-64.so.2",
+        "libLLVM.so.23.1",
+        "libc.so.6",
+        "libclang-cpp.so.23.1",
+        "libdebuginfod.so.1",
+        "libm.so.6",
+        "libstdc++.so.6",
+        "libzstd.so.1"
+      ],
+      "sources": {
+        "m4/angle_guard.h": "b344d7912f17363767f5b480b0f25d38cd2c3490d77830189ac059e97793577e",
+        "m4/arm_trial.cpp": "97b56da5ce0f92a3620e66a6180ecdd7bbc947c54e78321134fbe7d71910adfa",
+        "m4/assemble.c": "4764fbdd57d89e2eca0cc0f85afc88757002d0083c2757d453f1e33fbcbde9dd",
+        "m4/carry.h": "fef79f8ca784a0e0d9c8ff7196b6f8434a136e9cb82618163dbc62739796434f",
+        "m4/collector.hpp": "ee2593e4109db7a6f0f1be3b7813ef9d8f56bc837264447cebf1cafbd5c0d29d",
+        "m4/edges.h": "f54268216c1b813a58f1633d7488823c53db20db6196793f4f110bf358eb15b0",
+        "m4/execute.hpp": "d0dcfc4d7f1dea56143481c69dce4f86045decc92734b88b6539911330beb58d",
+        "m4/fraction.c": "33c49244f3cad24da8eaa18f03ee5ef2881fe6f1aa5f400ed5d72e21cfcb2950",
+        "m4/frame_jump.h": "e6e2ddecbfbfcb21653547c5ca96f4c8cfaad36a6b31c2fab370bb5f4e3f58e1",
+        "m4/front.hpp": "7438179a52b5f81612c73a4ed75e83ef2a70fa4ecead7cae0ec1f96d2d15a562",
+        "m4/limb_capture.hpp": "361f7eb26a763b9c98419fd9eb2f005cac2289e75a32adde7849e7ed76268d67",
+        "m4/live.cpp": "a5615e4496c60f8c9feb1850a38b89bb164a78269d3a971977f4971aa7074e1b",
+        "m4/load_check.h": "23f6d099fde6047701826a84c5f3e11ceec6704d90308f4bab15a5bb2b10725c",
+        "m4/pairing.h": "ffaf76bffa9a5deda9fee6ef5751779df1c2beddffbeb2e497195889e20217d0",
+        "m4/phase_veto.hpp": "11d22f10fff1629ffe6203c25fdaff89f9d29eb2d8d287c0f69f3de78da99308",
+        "m4/sampled.hpp": "1b1adb5890d0d26baa5405ddc6f32a953b95cc61ce6cd825ecdf7c4b5badfd28",
+        "m4/shaft_check.h": "3ffc7944ce431f05273607263c7ed1068475b6125b9307b0fe178fa2046cd516",
+        "m4/step.c": "2784c92e32d511bd2d613cdc25a49a68c05e73b9d28078531610a6ecc551574f",
+        "m4/stream.hpp": "2e23d03a290d3dbbbb6d470729bba4585a4e5f819379743242c777562f13515c",
+        "m4/trace_cost.hpp": "4fd6f0021f1b11a0ec5d522b2d587b9e8dcddcbc3d0032946d01cf1cdd3dbbc0",
+        "m4/witness.hpp": "0702020fd9df27c114b8d2b760d60121aaa0313e3ecb6d5f40b497d751cc9767",
+        "plant/charge.hpp": "83fdd89ab0bbfc6a07f56be64f75e7e3cf731f29c3f85dc3f590aa1ad28b4988",
+        "plant/flex_arm.hpp": "fb5cb88ed428fb2a54a855fa288ccc8239ef62b448b4b57aded31d07bc37269b",
+        "plant/friction.hpp": "5805670473ffea14ac43778e3f69c0a1f1103d694757557747b6cacebd08e48a",
+        "plant/hand_stop.hpp": "ff9a2c00968f0753d9de258e788bd44a8fe94825d62fccdb3067780aed28435c",
+        "plant/inline.hpp": "b6bb2936f05862ce8728f3d962bc7769eb2dae1fdf5a04c8900fc96d02f9baf8",
+        "plant/motor.hpp": "857c8a1460ed181effcc143f0193929ecd4dfd2c04b35e849419221b3d42402d",
+        "plant/progress.hpp": "ebf0d88a772e4e76faf135cc415e6fbd83ef8fee26720580597e18ecdba1e18a",
+        "plant/search.hpp": "a4dfd4db0f2d2a3dd60553c5e207b1f1fbf78a9f82b7c143fc62e30ada2402e5",
+        "plant/serial_arm.hpp": "064a8a8f7a1f7b6bdb065d50e3b9e8ec0a9f5458232c4027d61c189bfd542ff2",
+        "plant/servo.hpp": "08352d5bc23345ae81056a49426804b7fd3cb574bfee4717eac0db75424093ea"
+      },
+      "table": "0cc6a92ad9aa155b08b48b83f22a91c1c95d631332cd4364536399d1104a188c",
+      "tools": {
+        "clang-23": "clang version 23.1.7",
+        "gcc": "gcc (GCC) 16.2.1 20260810",
+        "ld": "GNU ld (GNU Binutils) 2.47.20260726",
+        "objdump": "GNU objdump (GNU Binutils) 2.47.20260726"
+      }
+    },
+    "collector": {
+      "assembly": "38f8bd1b90eb719f80a0cf482d82ea32803c963da2f4a42eaa8e8a6ae37b88c4",
+      "code_hash": "b38d551522e764f93b6ebd8a462db5858f95b4735a0ad1eb5f4a28e979140f64",
+      "function_bytes": 1064,
+      "timing": "b1a1cf60ea4301f2d6b7cec3e4d3278b61e241a0f7de806234825913280238e6"
+    },
+    "core": {
+      "asm": "d3218aef83b3d3dd85990f709184a618a28d08960299c60679eab84bdefcdcf1",
+      "code": "159025fa601bd5e9ba62bcb97e1392c1abbe300a5f894c5312c7ec45b735dbc7",
+      "cost": "05ecf631bb72bf50229d64fe1649c1395ade35116713bbb191791ac159b238b5",
+      "flags": [
+        "clang-23",
+        "--target=thumbv7em-none-eabi",
+        "-mcpu=cortex-m4",
+        "-mthumb",
+        "-mfpu=fpv4-sp-d16",
+        "-mfloat-abi=hard",
+        "-std=c11",
+        "-O3",
+        "-ffp-contract=off",
+        "-ffreestanding",
+        "-fno-builtin",
+        "-fno-unwind-tables",
+        "-fno-asynchronous-unwind-tables",
+        "-nostdinc",
+        "-Werror",
+        "-Wall",
+        "-Wextra",
+        "-c",
+        "-mllvm",
+        "-arm-restrict-it"
+      ],
+      "kind": "change",
+      "size": 4088,
+      "step": "6826dd94b5e2cf444f446375352fba3555fe612e97a9ee80125917a58b13351e"
+    },
+    "inputs": {
+      "m4/arm_trial.cpp": "b5f3b354dce51a471b6a437e46d0636e27c26f7ba5fb143b7b1e19e53a0a815a",
+      "m4/carry.h": "3e7e63a870db894eae48e63fc837e6a70ec2c58134eb17161b0748846fa65fe5",
+      "m4/execute.hpp": "102c5e01ad8abd53794bedd01f0d0c406654a09453ba6d9ddd810e6c5667d7ce",
+      "m4/live.cpp": "6aa4fdf07ee9ffc9acb580957af76983cc95c8b5d7222c8ad798a293bd62ae32",
+      "m4/step.c": "6826dd94b5e2cf444f446375352fba3555fe612e97a9ee80125917a58b13351e",
+      "m4/witness.hpp": "37ed9915e3415eaf9188f980fc61b6f3b5862200a5e1eb74ab092349264ea558",
+      "plant/hand_stop.hpp": "12e662bdd7d661dc8e38a7f3a1d3f9b7def47d4b5a00fd3d90d53456a77f37a3"
+    }
+  },
+  "cases": [
+    {
+      "ids": [
+        "air_retreat_2790_1"
+      ],
+      "load": "52db25f81ff3c9b3cc748f19dce64a4857c6aa36e7f46bb4fe746e9ea422403f",
+      "mechanical": "4eae8b71925c9f3924c5c1a7d0151584137400b18e8e18f1b3d2650ea0496483",
+      "raw": "446ab41d17deb331307bad2f9856812c8e0a0e053b37c8b9babb8654a08ba386",
+      "sensors": "2145566fb57347437f64f37549942f7702271981335647f38d1531bf9ecbbc35",
+      "stimulus": "1ea9f6be1232649cd628d46d460b5300c3e19f27a2848055e2997222856474ad",
+      "touch": "665970e6ce73d831644e6b31bafbce61196e95c7c201735f028b2305ea975507",
+      "veto": "1b1d460a3593404badfd0ee29f965e829fed9e10836bac0ad0c7d3f909016037",
+      "watch": "d0c6e117bb2f023d734f88165fbcd03475e211ffeb4965c4892e33c907888193"
+    },
+    {
+      "ids": [
+        "refine_retreat_2790_1"
+      ],
+      "load": "96a5501241360e965493b5a25823b2bc7f6c1af93b27fce9d8489cf383a002fe",
+      "mechanical": "dcaf54c6c36fab625b3f9abb3d853b39ee468bb3636cfd9578b6302b63c292ac",
+      "raw": "1c5e0456a2eddf6a82b4aeb731b29eac04c986475163ff7a21092b5616c38d1c",
+      "sensors": "64ea0f668bff7aa6d0ddd438447ccfe95bb654873358371ab48f1157b9d2abd6",
+      "stimulus": "fe3e48f98c019523af5afd051c365145d77eb4ebc4147adde5b1aefae14e9001",
+      "touch": "e782b1f732bcc1de6aecf2671968fa5822f7f61e00588f57415e7fbe18e18bf9",
+      "veto": "51e947898c22405c4057c5d015db7256ba947b393832a7f4c8fd4ed5ce870172",
+      "watch": "da40814f0c6ed4a2427f7584a00d0b42323261ef743369434604a6c52f6c933f"
+    },
+    {
+      "ids": [
+        "slow_retreat_2790_1"
+      ],
+      "load": "2cde14ac11367292fdcf7cffe218f1c7c25e2b19148ec0b5bf62745815653d39",
+      "mechanical": "c336c598ecda55d02b9124561d1dfa98dd61f92e6fa680ab29c669eb4e9dd3d9",
+      "raw": "00de5f1fdad61ee56d109cf7aecc35936db5665069a5913cd3a34db8798b029b",
+      "sensors": "e61e16d46ccdbb3742765b79bfe60c1863dd8ce852d7175f8d15ca4de1f0b947",
+      "stimulus": "bb78e6068f71f53e3456cb67253e7a968fdb44e2c350f19e1e4a2cdff9ea45fa",
+      "touch": "b449c529ca8052f70aa3ba572d11dc42893716647f91aece5b89f1abdf6618c0",
+      "veto": "8279c278f13c7d35e635517e38e1f063025a49f030da07288ef39052ce6c4456",
+      "watch": "f233c1d2c712c783386b91d25d0bce3a60a1a3512561cb7f9e3be146dbb9e2d6"
+    },
+    {
+      "ids": [
+        "commute_retreat_2790_1"
+      ],
+      "load": "676dd827b52d196bff0303894db8cb9fef668fa6464401c9b0367a5c02a97116",
+      "mechanical": "1a5fdb0fec231dd79f4b428ae0863f9aa6d264c37ed7bf57949f5c4d5e597b95",
+      "raw": "99513849c6622b9c456bf68cfb4e5e802341478f50f65f5c88fdf06398196b7c",
+      "sensors": "db22e47d54a27eeea684bcc9bf7f79795c4ab679525cdffe39028164aeb6a242",
+      "stimulus": "49e3514a5b2a01404aff2a2c8e089ab8c21056c8efb95c501e6fd7ab227aebf2",
+      "touch": "a8510ff094545d5dbe1217b1e8923e352aa47a5f4680c0ba43cdb75bc3c425b7",
+      "veto": "2149822f1b29be3d024914d98e880325549986546408c2e5f9c8f9ad99a4fa62",
+      "watch": "0fab6a5aedd2deaaecaf6f80ca90ee8a061136c00fc6098e2aa6320ade723bcf"
+    },
+    {
+      "ids": [
+        "none_retreat_2790_1"
+      ],
+      "load": "ae42672a10cd9397535526d3ff1489e5ae485cd482ae6eaf79edbfede161be4b",
+      "mechanical": "efe8919e5803ceda93a0c3d10f35946cc4140b08803dc765920e66b2ec0ea362",
+      "raw": "2a7cbba7efe5adcf916eae66c97126d2c3695650653a1b613b42c251abe6e7c6",
+      "sensors": "c31d817f7a4ae32dcd3e72221aa90782616f27b99b731c3f6270c20f5f244010",
+      "stimulus": "06e7670d4ff6f2c7905e23f48b117e9975f77d2db001af303fe432b8d76443dc",
+      "touch": "41bdae6df43264093943db357c11d3912f637aa3315db6a3d92442c8c77b38b7",
+      "veto": "f2d13e0919cd5cc59ff5ac3ae5783080754e6418fc9dd9304117b8124a1a5355",
+      "watch": "cbc87592fcb1458ec1f7fc0040b91483fe750196dc5b14addef27cbe968f2bbf"
+    },
+    {
+      "ids": [
+        "heavy_one_stop_530_1"
+      ],
+      "load": "58f0257d77e8ee74a6ffd22034a60ac2f71b575b192cc86ce4876582ef39ac5b",
+      "mechanical": "b1a8249e8ecd06c8d2d94c3fd85cca89b05bd79940d758ee7145a10039218bf0",
+      "raw": "c7ad8e1cc0d19a2f5792eb7ac84e819b5e1698ed84f119e3b51a0c346cbd1096",
+      "sensors": "bde966492e67ee7bd0e01f818e98db9436c63c8fd6ea60f5a4321b57e02905a9",
+      "stimulus": "05a7bf20b5f5994786068439c5ae9d8aa6805555da0a3ad767e531ccef6f26a9",
+      "touch": "190c0f3b8a9007e381d34353cdfd891e8b6507af378fae9d9d8c154a46b32c26",
+      "veto": "6b4cf183c3df11457ca8e6cd90b856866d453a3e1709c0d078bb685afdcae0ad",
+      "watch": "bb19b6e773af87aed7a42e665367397bcec21969cd936ea404ca8a0eec40d2af"
+    },
+    {
+      "ids": [
+        "sweep_one_stop_3100_1"
+      ],
+      "load": "be7620b9d55a2bfcebb3fa9ed55601625de58d535803d0962bab7ebc1a4335cb",
+      "mechanical": "35dc5b643cceb2746e2ba180bed6f02c1ef40c935984cc8090697d92d9fef7ca",
+      "raw": "6183de4e9d9f084c3e8421b6d19e427b2d1f5e16fbfbd4a2ae3cd87d5b3ccdd1",
+      "sensors": "c608615d9c41467b82e765e894a79c08e957aed558f3b8796a319448716ec7f3",
+      "stimulus": "d95f4ae1583747a1f03aa3071ead2c4e3b2255f8729b84aa20c0b82e25f55ffc",
+      "touch": "2b719491e0472407b81c7bcf8c19db21932c129e099aefb9073b9dd128a28df4",
+      "veto": "d5d524b5b63a3a428024e060ad05af3770a25ed8e846cadf24897093099241e0",
+      "watch": "1a4d087fe82f1fa827ea49f5bbacceb3d29e59c55d3ee3d50f1571d330f88ee3"
+    },
+    {
+      "ids": [
+        "wall_blind_2790_1"
+      ],
+      "load": "45bd48bbca1cbf1801591baed6ad94b22b66cf0af6f79f488d09e34381522f9e",
+      "mechanical": "67e80b9e51503e78d8a54ea3bcdeb1939e00eba29acebb7c666fcf8db9656ef9",
+      "raw": "aa9ab344a651994b343eac422090aa74ad4cf6eaec79e9688b92e2010fa6984c",
+      "sensors": "56e3f31f9bcde067913b302c89ad1687f76b4e83957f75bedaa930413e8c48f9",
+      "stimulus": "5fa27617ac7d0f4488381cc4cc5c783f3726d6ed4fe187ea9cbffd263575edad",
+      "touch": "521699821d94a28fcee109407de6bfea4120eab6757047d3566bd985c6df9d0d",
+      "veto": "2ee43a6a8f8af06398e922f363e79c2114c5ce1bbf179aa6386eda2015625915",
+      "watch": "96cdc6f62b57dee2ab1143cc34b059b66d044caaf23d00ecd097cd8a429b008e"
+    }
+  ],
+  "changed": {
+    "arm_trial.cpp": "b5f3b354dce51a471b6a437e46d0636e27c26f7ba5fb143b7b1e19e53a0a815a",
+    "local.hpp": "5bff303e52d52b7dbf8b35580385145499e917da3a55e9bfb6b01416a4aa5f81",
+    "policy.c": "c6338a18a2ce90e11d83a638395b6f3db57e9ad78874ba80a1a1dd630854a369",
+    "receive_pulse.h": "85c3626949f95b9ccc5f2e79b1acd075c3431ffb64a632d1f323ffbf573b0428",
+    "report.hpp": "3b5d3f9203d6d11e5453803bc2d63e8b224da9a75ee7349686a76b9baba9704a",
+    "request_stage.c": "5d37669694a14b11bdac3db196540a4679b9fcea691c9668e8b11d8dea85f08e",
+    "share_request.h": "b6f7f026f443779bc834c6a1cf851015272848d0f5b24271141d9f73a66d83b1"
+  },
+  "force": "12e662bdd7d661dc8e38a7f3a1d3f9b7def47d4b5a00fd3d90d53456a77f37a3"
+}

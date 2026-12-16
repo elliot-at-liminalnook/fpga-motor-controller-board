@@ -470,3 +470,20 @@ python3 -B -m unittest revc.force.tests.test_receiver
 - Use `clock_proof --only proof` for the control checks and mutations. Use `--only exercise` for signed arithmetic, timing, raw input, reset and malformed groups. Keep all failures that the unmodified proof expects on altered logic.
 - `thumb_grip` now records two views. Its original receipt covers the same columns in the same order. `thumb_receiver.json` adds the new diagnostics. Neither substitutes for the clocked input tests.
 - In `receiver_motion`, compare `run(3, FIRM, SMALL)` with `run(3, FIRM, FINE)` and `run(3, FIRM, LOGIC)`. Item four of each returned tuple is the time record. Use `request`, `corrected`, `actual`, `least` and `peak` for pressure in newtons and `q_adc` and `q` for input and actual current in amperes. The setup is item three. Element five of the setup gives `start` and `end` in controller updates.
+
+## Replay local force permission and observe shutdown
+
+Run the [local observer](../../docs/rev-c/force/PERMISSION.md) with the original Revision C Arm environment, Verilator and formal tools. The individual commands below rebuild and compare with stored evidence by default. The stages run serially. The observation after a stop adds no authority.
+
+~~~sh
+python3 -B -m revc.force.policy_replay
+python3 -B -m revc.force.policy_exec
+python3 -B -m revc.force.policy_gate
+python3 -B -m revc.force.policy_fault
+python3 -B -m revc.force.policy_rest
+python3 -B -m unittest revc.force.tests.test_policy
+~~~
+
+- `policy_replay` checks all 41 archived trajectories, including the failures. Compare with the archived interpolation in `revc/evidence/command-fit-cases.csv`. The new calculations use `evidence/policy_plans.csv` and `evidence/policy_words.csv`. The latter saves the first report in each hold. The host checks each individual 50 µs report.
+- `policy_exec` checks the separate floating-point observer on emulated Arm instructions. Preserve the deliberately damaged inputs and the sensitivity to one count. `policy_gate --only exercise` tests the separate gate logic. `--only proof` includes bad fixtures whose expected proof result is failure.
+- `policy_fault` couples the host verdict to the existing brake model. See [time windows and limitations](../../docs/rev-c/force/AFTER_TRIP.md). The raw fault adapter runs in disposable copies. In `evidence/policy_fault.csv`, a delay of −1 records the uncoordinated case. Other values add that many 50 µs frames after the rejected report. `policy_rest` extends eight recordings through 500 ms after the common veto and confirms the earlier section is unchanged.
