@@ -79,3 +79,19 @@ At nominal contact, finger 8 missed during periods 8–10. Its largest positive-
 We selected this comparison after seeing the earlier failures. The same fixtures and practice noise streams support a matched comparison. Test new hardware, timing, loads and frequencies before predicting reliability. The longer table used the original integration grid and host-compiled current function only. The independent reference still checks just 23 ms.
 
 [All 37 periods for each signed test](../../../revc/force/evidence/duration.csv) · [Practice and fault trials](../../../revc/force/evidence/duration.json) · [Experiment](../../../revc/force/duration.py) · [Scoring checks](../../../revc/force/tests/test_duration.py)
+
+## What transferred to another twelve fingers
+
+The [additional test](../../../revc/force/new_fingers.py) kept the 200 ms correction, delays, limits, observer and training procedure fixed. It used a new fixture seed of 87126121 and a repeat noise offset of 618703. Each simulated finger still had to practice both signs six times. The new test checks transfer of the **procedure**. Each device learns its own correction. The earlier controller without a preparation interval supplied separate reference histories. They match the zero-preparation runs of the new build exactly.
+
+**Ten of 12 new fingers passed preparation and all 37 periods at nominal compliance.** The median first-period error fell from 0.656 to 0.124 gf. The worst individual cycle increased from 0.862 to 1.056 gf RMS. A lower median can hide a larger miss on a particular finger.
+
+| Relative compliance | Prepared | All periods | Both | Worst cycle |
+|---|---:|---:|---:|---:|
+| 0.80× | 9 | 10 | 9 | 1.284 gf |
+| 1.00× | 10 | 10 | 10 | 1.056 gf |
+| 1.25× | 10 | 10 | 10 | 0.904 gf |
+
+Each count requires both starting directions on the same 12 devices. Fingers 0 and 9 missed early cycles at all settings. In the firmer case finger 2 passed every cycle but exceeded the early limit with a peak deviation of 0.256 gf. Fourfold refinement on fingers 0 and 1 changed first-period RMS by at most 0.00428 gf and left both decisions unchanged. Do not assume the correction is suitable until an independent measurement has checked each installed finger.
+
+[Scored results](../../../revc/force/evidence/new_fingers.csv) · [Control and challenge records](../../../revc/force/evidence/new_fingers.json) · [Coverage checks](../../../revc/force/tests/test_new_fingers.py)
