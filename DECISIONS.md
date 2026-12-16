@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F36 · engineering experiment, December 16 UTC.** Budget [time for the last fraction of a millimetre](docs/rev-c/force/TIMING_HOLD.md). Removing 60 ms from the 306 ms probe request cut the score from 16/16 to 2/16. None of 32 attempts to overlap the motions made contact. Keep the existing stop checks. Test a measured starting gap before trying to shorten the motion.
+
 **D-F35 · engineering experiment, December 16 UTC.** Use [lateral travel](docs/rev-c/force/ALIGNMENT.md) to separate object drift from tilt. Presenting the object again after this measurement improved the guided 4.5 N grip from 1/24 to 10/24. A two-count bias passed only one case despite accurate average pressure across all 24. Preserve measurement faults and compare rotation in air before relying on this fixture.
 
 **D-F34 · engineering experiment, December 16 UTC.** Keep a [smoother approach and stationary angle estimate](docs/rev-c/force/GLIDE.md). One older visit averaged 0.025007 gram-force during 80 ms while spending 42.85 ms off the surface. Preserve peak, continuous touch, release and [shared sensor faults](docs/rev-c/force/WATCH.md). A shared bad gain before contact evaded the first monitor.
