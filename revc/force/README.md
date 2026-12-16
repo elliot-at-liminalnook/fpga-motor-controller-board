@@ -618,3 +618,15 @@ python3 -B -m unittest revc.force.tests.test_shadow
 ```
 
 `original_gate` in the fitted rows of `balance_guide.csv` keeps the single-conversion rejection. The alternative checks continuous filtered magnitude and both window means. Count commissioning failures even for devices whose subsequent force test passed. `false_pass` tests whether the controller's estimates pass the hold and step checks while the actual full task fails. `shadow_static.csv` under `revc/out/force` contains the unsummarized calibration calculations. The table in `evidence` summarizes the same readings.
+
+## Let the contact point move
+
+These commands add rotational inertia, opposing springs, work by a moving support and a second detector to the same stand. [Read the comparison](../../docs/rev-c/force/ROLLING.md).
+
+```sh
+python3 -B -m revc.force.roll_panel
+python3 -B -m revc.force.roll_check
+python3 -B -m unittest revc.force.tests.test_rolling
+```
+
+Use `calibrated_pass` to reject cases with apparently good force outside the upper optical calibration point. The `gate` in each calibration record under `roll_panel.json` includes the original raw conversion screen. The independent comparison reads held drive voltages and checks a short window around contact and another around the 3 ms change in contact location. A local regression also checks the torque of a stationary pad and an exact match at the centre to all signals from the original stand.

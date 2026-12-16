@@ -1,0 +1,146 @@
+{
+  "build": {
+    "options": [
+      "g++",
+      "-O2",
+      "-std=c++17",
+      "-Wall",
+      "-Wextra",
+      "-Werror",
+      "-shared",
+      "-fPIC"
+    ],
+    "sources": {
+      "revc/out/force/rolling_kit/force/wrist/difference.hpp": "20921100f9aa7776f8ab7584f345f31eb0bee86dcdabc8728d9d5d8f139a08c0",
+      "revc/out/force/rolling_kit/force/wrist/direction.hpp": "a37b0c58df2e5c7d33b93203f5e0fcd780963816f582a17faa5482aca674d802",
+      "revc/out/force/rolling_kit/force/wrist/interrupter.hpp": "e59d28f13074c31338b2e3ea56f5ddda6cbc345b19471bc8e40928eecccc3c40",
+      "revc/out/force/rolling_kit/force/wrist/pitch.hpp": "8aa549d9553d639195d8db2b2ebd5e895429f40981762087d00e1b360b6e9213",
+      "revc/out/force/rolling_kit/force/wrist/readout.def": "f6850ac9129761357500461dc51fcc3be79bc86313fac35f068bf3e6a705be70",
+      "revc/out/force/rolling_kit/force/wrist/return.hpp": "93de7ff2dd34bda91b8a5d1ef70ecadaed23f95072e96991e21be2f513fd081e",
+      "revc/out/force/rolling_kit/force/wrist/seek.def": "e034511a9e17cdf86fa5bc10b56c916d61b51141d4a0c7f1ea8283fc96d97d38",
+      "revc/out/force/rolling_kit/force/wrist/shadow.hpp": "2cd7edd843eb38d7e17e284d130020ea34f104edb45a22b8c20b9143c0018eba",
+      "revc/out/force/rolling_kit/force/wrist/sight.hpp": "f4cc62907752404c13522ed19a5c5b87abd0b6eda78041f843c41c4e46623b2d",
+      "revc/out/force/rolling_kit/force/wrist/stand.cpp": "db5a10dcfbc7fbc9c6ba8825628f5252a23bb55e6842ec867e6924326b16d52e",
+      "revc/out/force/rolling_kit/force/wrist/stylus.def": "70a0b50677d3220da655b8e27ab4aeaf09baac8fb6bfc0e25af7feed97e657bd",
+      "revc/out/force/rolling_kit/force/wrist/stylus.hpp": "f8820b72cdf98e97816c57a880b9eb48969eca851eae0e20d074e4eabc691153",
+      "revc/out/force/rolling_kit/plant/loadcell.hpp": "f26ae29a8320e0b2de43ed50410dbbd59443ddc3a5e65b7b96c47134eb3442bf"
+    },
+    "version": "g++ (GCC) 16.2.1 20260810"
+  },
+  "rig": "5808710de14a738b7d16d3f005fd31230f18435fe6e994c37979aa081c033b4b",
+  "source": "23e38b2b60e633ac780beb10988f70bf9c0aa00f28dfcfe4973da4d84ae18b96",
+  "tests": [
+    {
+      "initial": [
+        0.00039944587670928504,
+        0.003964439575876865,
+        0.00039945027564412,
+        0.0039687450560382765,
+        0.17163359416890095,
+        0.0,
+        0.0
+      ],
+      "input": "d5e144530dd3740ae68f7615f7c857b6c8d8f6877218e848e7378a4903a1eaa9",
+      "model": "9416152a29afc7050d69467c82ea841c1b557c2fb63b7259dc47c21ffb3f8ad6",
+      "voltage": "b76814ca78cd4b3192571558345c7846c088aea820c1b1bf1bf6bcee91e9827c"
+    },
+    {
+      "initial": [
+        0.0005805659685112638,
+        0.002057346486254518,
+        0.0004095909099620101,
+        0.00010275031999464817,
+        0.18200935080450292,
+        0.004588726537323371,
+        0.04922697500211781
+      ],
+      "input": "d5e144530dd3740ae68f7615f7c857b6c8d8f6877218e848e7378a4903a1eaa9",
+      "model": "9416152a29afc7050d69467c82ea841c1b557c2fb63b7259dc47c21ffb3f8ad6",
+      "voltage": "1240c1ff26e4581b1ecdf36c5014134950ab90250a1fd6c802b4c0562ef25b07"
+    },
+    {
+      "initial": [
+        0.0003994487886394646,
+        0.003966519911218768,
+        0.0003994504592281933,
+        0.003972174932096401,
+        0.17163254982149825,
+        0.0,
+        0.0
+      ],
+      "input": "d5e144530dd3740ae68f7615f7c857b6c8d8f6877218e848e7378a4903a1eaa9",
+      "model": "9416152a29afc7050d69467c82ea841c1b557c2fb63b7259dc47c21ffb3f8ad6",
+      "voltage": "9302c225be91d6add1f0d6f31d90cf423e6fa9c7403b2ee29f5dd6930c54eef6"
+    },
+    {
+      "initial": [
+        0.0005805661203858221,
+        0.0020575541448493314,
+        0.0004095909240439225,
+        0.00010275279697050452,
+        0.1820092903160239,
+        0.004588733236271074,
+        0.04922847672841831
+      ],
+      "input": "d5e144530dd3740ae68f7615f7c857b6c8d8f6877218e848e7378a4903a1eaa9",
+      "model": "9416152a29afc7050d69467c82ea841c1b557c2fb63b7259dc47c21ffb3f8ad6",
+      "voltage": "5f1f4f162452bf20b78ee19a50fcf7b462aafee72858673e827862b4cee8b657"
+    },
+    {
+      "initial": [
+        0.00039944587670928504,
+        0.003964439575876865,
+        0.00039945027564412,
+        0.0039687450560382765,
+        0.17163359416890095,
+        0.0,
+        0.0
+      ],
+      "input": "d5e144530dd3740ae68f7615f7c857b6c8d8f6877218e848e7378a4903a1eaa9",
+      "model": "40d557a1981d3091e7e62fd3b0590cedeebad972d99f0a0c508eb6fe057d11a0",
+      "voltage": "b76814ca78cd4b3192571558345c7846c088aea820c1b1bf1bf6bcee91e9827c"
+    },
+    {
+      "initial": [
+        0.0005939185638743785,
+        0.0022568976868419495,
+        0.00041030108638953546,
+        0.00011380488857066435,
+        0.18389709575958574,
+        0.004928502151389995,
+        0.054463282236514234
+      ],
+      "input": "d5e144530dd3740ae68f7615f7c857b6c8d8f6877218e848e7378a4903a1eaa9",
+      "model": "40d557a1981d3091e7e62fd3b0590cedeebad972d99f0a0c508eb6fe057d11a0",
+      "voltage": "f7c5abfafa200be41140042774370f4a0b8511afdc8432aa6072d8179a19bae9"
+    },
+    {
+      "initial": [
+        0.0003994487886394646,
+        0.003966519911218768,
+        0.0003994504592281933,
+        0.003972174932096401,
+        0.17163254982149825,
+        0.0,
+        0.0
+      ],
+      "input": "d5e144530dd3740ae68f7615f7c857b6c8d8f6877218e848e7378a4903a1eaa9",
+      "model": "40d557a1981d3091e7e62fd3b0590cedeebad972d99f0a0c508eb6fe057d11a0",
+      "voltage": "9302c225be91d6add1f0d6f31d90cf423e6fa9c7403b2ee29f5dd6930c54eef6"
+    },
+    {
+      "initial": [
+        0.0005939192148097531,
+        0.0022560473622568614,
+        0.0004103010961257714,
+        0.00011377440345295556,
+        0.18389754204362543,
+        0.0049285069057764044,
+        0.0544484187490581
+      ],
+      "input": "d5e144530dd3740ae68f7615f7c857b6c8d8f6877218e848e7378a4903a1eaa9",
+      "model": "40d557a1981d3091e7e62fd3b0590cedeebad972d99f0a0c508eb6fe057d11a0",
+      "voltage": "e9cd0e9d77b476b9c110523eb528259f97183db84b2b557a32a076b45255539f"
+    }
+  ]
+}
