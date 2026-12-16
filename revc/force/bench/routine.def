@@ -96,3 +96,11 @@ FIELD(norm_tau, .009)       // s
 FIELD(norm_bound, .18)      // N common adjustment to closing command
 FIELD(norm_age, .008)       // s permitted age of sideways reading
 FIELD(norm_first, 0.)       // frame index of first use of supplied estimates
+// Optional vertical command trim before letting go.
+FIELD(place_at, 0.)        // first frame, zero disables trim
+FIELD(place_until, 0.)     // stop changing height at this frame
+FIELD(place_ratio, .017)   // m/s per N of vertical load error
+FIELD(place_speed, .004)   // m/s speed ceiling
+FIELD(place_room, .00032)  // m travel ceiling
+FIELD(place_rest, .010)    // N target weight still on pads
+FIELD(weigh_at, 0.)        // weight averaging window in carriage

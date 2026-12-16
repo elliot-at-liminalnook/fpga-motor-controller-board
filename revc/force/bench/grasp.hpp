@@ -2,6 +2,7 @@
 #include "axis.hpp"
 #include "link.hpp"
 #include "normal.hpp"
+#include "table.hpp"
 
 namespace touch {
 inline void assembly(int nw,const double* world,int nc,const double* loop,
@@ -36,6 +37,9 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
     Pickup pilot(mode);
     Opposed steering(mode);
     Normals normals(mode);
+    TableReturn placement(mode);
+    require(!mode.place_at || (settings.bind==2. && !mode.arm),
+            "placement needs tactile measurements");
     require(!mode.normal_goal || (settings.bind==2. && mode.common_stroke && steering.active()),
             "normal projection needs two coupled sensors and common prediction");
     const auto init_l=unpack<Frame>(input,ni),init_r=unpack<Frame>(other,ni);
@@ -43,6 +47,8 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
         Frame p=unpack<Frame>(input+j*ni,ni),r=unpack<Frame>(other+j*ni,ni);
         Motion trajectory=unpack<Motion>(path+j*nm,nm);
         pilot.frame(j,p,r,trajectory);
+        placement.command(j,trajectory,sensor_l.reading,sensor_r.reading,
+                          recent ? j-recent : -1);
         double correction=normals.apply(p.target,sensor_l.reading,sensor_r.reading,
                                         recent ? j-recent : -1,j);
         steering.steer(p,r,left.control,right.control,correction);
@@ -107,6 +113,7 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
             if(settings.bind==2.)
                 state.reciprocity_J=port+state.bend_J-state.orthogonal_J;
         }
+        placement.report(state);
         state.correction_N=correction;
         state.normal_valid=normals.fresh;
         state.active_speed=transient;

@@ -26,7 +26,7 @@ Use **both motions** on every row below. Only the estimator changes. The combine
 | Combined | 16/18 | 0.169 gf | 0.045° | 6/6 |
 | Exact angles supplied | 16/18 | 0.223 gf | 0° | 6/6 |
 
-All 18 changed average pressure correctly in each nominal comparison. The two failures were 10 g parts. They rose about 19 and 20 µm before the scheduled ascent. Returning the hand to its original height left them above the table when the grip started to open. Only seven of 18 combined trials held both fingers at the same absolute target. Errors can cancel between the estimated angle and pressure gauge. The lower average error with fitted angles does not establish superiority over perfect geometry.
+All 18 changed average pressure correctly in each nominal comparison. The [weight transfer test](SETDOWN.md) addresses the two failures with 10 g parts. They rose about 19 and 20 µm before the scheduled ascent. Returning the hand to its original height left them above the table when the grip started to open. Only seven of 18 combined trials held both fingers at the same absolute target. Errors can cancel between the estimated angle and pressure gauge. The lower average error with fitted angles does not establish superiority over perfect geometry.
 
 With equal stiffness in both directions, every squeeze estimate was rejected. The combined policy fell back to width alone and met the average goal in six of six. With the human-inspired [partial slip model](TRACTION.md), the same fallback passed five of six. These successes establish average control in those cases. They provide no evidence of accurate knowledge of each angle. The 95th percentile individual angle error remained about 0.93°.
 

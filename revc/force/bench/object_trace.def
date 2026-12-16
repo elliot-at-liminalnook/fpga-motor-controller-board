@@ -86,3 +86,7 @@ FIELD(horizontal_b, 0.)
 FIELD(rotation_J, 0.)       // J exchange between normal and tangential coordinates
 FIELD(correction_N, 0.)      // common offset to request in closing direction
 FIELD(normal_valid, 0.)    // controller had a recent shear reading
+FIELD(place_m, 0.)         // m added to vertical motion command
+FIELD(place_fault, 0.)     // observed stale or impossible vertical reading
+FIELD(place_done, 0.)      // inferred low load. The floor can still disagree.
+FIELD(place_weight, 0.)    // N estimate at the start of commanded descent
