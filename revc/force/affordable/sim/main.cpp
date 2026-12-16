@@ -1,5 +1,5 @@
 // Local in-process simulation only. Never calls a hardware interface.
-#include "plant.hpp"
+#include "control.hpp"
 
 namespace study {
 struct Bench {
@@ -29,7 +29,7 @@ extern "C" int trial(int nconf,const double* values,int nt,const double* maps,
         auto p=study::parse(nconf,values,nt,maps);
         if(p.r.legacy) study::replay<study::Original>(p,n,width,frames,out,result);
         else if(p.law.mode==-1.) study::replay<study::Bench>(p,n,width,frames,out,result);
-        else throw std::invalid_argument("missing device");
+        else study::replay<study::Candidate>(p,n,width,frames,out,result);
         return 0;
     } catch(const std::exception& e) {
         std::snprintf(reason,limit,"%s",e.what());
