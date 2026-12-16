@@ -569,3 +569,15 @@ python3 -B -m unittest revc.force.tests.test_stylus revc.force.tests.test_mount_
 ```
 
 The first three programs build a local C++ fixture under `revc/out/native`. The fourth integrates selected applied-voltage records with SciPy DOP853. The fifth runs the two real emulated motor control programs with the host tool. Full signal arrays go under `revc/out/force` by suite and numeric case. A negative tool target is an opening request. Zero parks the carriage. In the saved signals, `force` is mean physical contact in newtons over 50 µs, `peak` the largest integration value in that interval, `indicated` the delivered gauge reading and `estimate` the filtered controller reading. A frame number of −1 denotes absence of that event.
+
+## Check passive retraction before trusting a pressure command
+
+Run `python3 -B -m revc.force.mount_flight` first for the baseline trajectory. The prescribed motion screen checks its saved hash. Then run these commands for the [coupled power-loss experiments](../../docs/rev-c/force/RETRACTION.md).
+
+```sh
+python3 -B -m revc.force.counterweight
+python3 -B -m revc.force.slow_stop
+python3 -B -m unittest revc.force.tests.test_counterweight
+```
+
+In these tables `max_gf` uses all mechanical steps. A positive `clearance_um` means the tip never touched the wall. `over_um` measures compression of the internal stop. `lifted` in the pressure tool files means the entire touch, increase, decrease and opening passed. It carries no payload claim. Refer to the [two-finger lift](../../docs/rev-c/force/TAKE_WEIGHT.md) for that test.
