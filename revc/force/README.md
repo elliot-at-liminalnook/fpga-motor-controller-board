@@ -630,3 +630,14 @@ python3 -B -m unittest revc.force.tests.test_rolling
 ```
 
 Use `calibrated_pass` to reject cases with apparently good force outside the upper optical calibration point. The `gate` in each calibration record under `roll_panel.json` includes the original raw conversion screen. The independent comparison reads held drive voltages and checks a short window around contact and another around the 3 ms change in contact location. A local regression also checks the torque of a stationary pad and an exact match at the centre to all signals from the original stand.
+
+## Compare readouts on the moving arm
+
+The [paired comparison](../../docs/rev-c/force/ON_ARM.md) exercises the guide calibration, timing and shutdown together.
+
+```sh
+python3 -B -m revc.force.shadow_arm
+python3 -B -m unittest revc.force.tests.test_shadow_arm
+```
+
+For individual replays pass `--only shadow_bridge`, `--only shadow_arm` or `--only shadow_fault`. Only `reader=1` uses the optical signal for pressure. `valid_before` tests the previous 18 ms before the injected sample fault or frame 9200 for the other comparisons. `trip_delay_ms` uses that reference time. Use the respective grant times for authorization failures. The outer arm latch indicates a commanded retreat. Compare it with actual drive denial and measured contact in the simulation.
