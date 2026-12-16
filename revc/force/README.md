@@ -605,3 +605,16 @@ python3 -B -m unittest revc.force.tests.test_interrupter
 ```
 
 `ahead` marks a physically credible hold at injection. `veto` means that the optical limit alone requested the first stop. `veto_ms` reports the time of any first denial relative to injection. Negative values indicate a stop before that fault. `after_gf` includes all remaining motion from denial to the end. `max_back_um` and `over_um` distinguish compression past the soft surface travel and past the carriage travel. The proof of protection is still open.
+
+## Calibrate the guide and read a moving shadow
+
+These self-contained runs build a C++ stand and separate Python calibration. They reproduce the [static light test](../../docs/rev-c/force/SHADOW.md) and [guide calibration](../../docs/rev-c/force/GUIDE_FIT.md).
+
+```sh
+python3 -B -m revc.force.shadow_table
+python3 -B -m revc.force.shadow_trials
+python3 -B -m revc.force.balance_guide
+python3 -B -m unittest revc.force.tests.test_shadow
+```
+
+`original_gate` in the fitted rows of `balance_guide.csv` keeps the single-conversion rejection. The alternative checks continuous filtered magnitude and both window means. Count commissioning failures even for devices whose subsequent force test passed. `false_pass` tests whether the controller's estimates pass the hold and step checks while the actual full task fails. `shadow_static.csv` under `revc/out/force` contains the unsummarized calibration calculations. The table in `evidence` summarizes the same readings.
