@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F50 · engineering experiment, December 16 UTC.** Include the interval after a wrist stops in the [loaded motion test](docs/rev-c/force/LOADED_MOTION.md). A prescribed 25 µm movement lasting 30 ms altered force by up to 0.537 gf with a constant grip. On 78 of 108 signed and unchanged comparisons the largest effect followed the end of motion. Keep both individual force windows and peak checks. The alternate motion history is available only in simulation.
+
 **D-F49 · engineering experiment, December 16 UTC.** Keep [time since pickup](docs/rev-c/force/SETTLING.md) in the precision claim. An extra 200 ms lifted the 0.1 gf score from two to ten of 24 marked grips. Only one of those ten also limited fluctuation to 0.05 gf. Holding the height reference alone gave three. Treat the improvement as a simulation sensitivity until it transfers to other contacts.
 
 **D-F48 · engineering experiment, December 16 UTC.** Match [mechanism cost to the absolute error the job permits](docs/rev-c/force/GRIP_PRICE.md). A 1 gf relative change worked on all 24 centred loads with fixed heights. Demanding each side within ±0.25 gf brought the count down to two. Marks and a height drive raised that to 19. At ±3 gf the two catalogue estimates gave about the same qualifying cases per dollar. Keep the baseline acceptance and protection checks unchanged.
