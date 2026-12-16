@@ -539,3 +539,18 @@ python3 -B -m unittest revc.force.tests.test_wrist_stage
 ~~~
 
 The three coupled experiments cache complete 50 µs records under `revc/out/force/<experiment>/<case>.npz`. The surface name is `wrist_skins`. Each receipt checks the input line, generated source, raw solver output and individual arrays. The contact peak is a substep maximum. Divide `direct` by 0.00005 s for the frame average. `estimate` is the separate sampled observation. Inspect the stop, remaining pressure and clearance as well as the peak.
+
+## Replay the shoulder braking changes
+
+The [paired comparison](../../docs/rev-c/force/BRAKING.md) keeps the earlier arm fixture and protection. It modifies the contact response and the independent command calculation in separate disposable sources. Run each job once in order. The final check consumes the compressed frame histories and verifies their digests before comparing them.
+
+~~~sh
+python3 -B -m revc.force.brake_path
+python3 -B -m revc.force.brake_panel
+python3 -B -m revc.force.brake_stress
+python3 -B -m revc.force.brake_clear
+python3 -B -m revc.force.brake_read
+python3 -B -m unittest revc.force.tests.test_brake_path
+~~~
+
+`brake_stress.variation` and `brake_clear.panel` reconstruct the underlying cases, including true and estimated payloads. The table `brake_read.csv` pairs the original and changed results. Rejection in the source tables counts a discrepancy in the signed current request up to the first stop. Other faults use the separate reason and trip fields.
