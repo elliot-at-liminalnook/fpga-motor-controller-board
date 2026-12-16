@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F52 · engineering experiment, December 16 UTC.** Keep the [extra waiting test](docs/rev-c/force/SETTLING.md) separate from force permission. Waiting 200 ms raised precise 0.1 gf changes from 3 to 5 of 12 additional grips. A threshold on two recent sensor windows gave five as well, with an average wait of 167 ms. Only four of nine apparently quiet grips succeeded. Do not use that reading as a guarantee of stable support.
+
 **D-F51 · engineering experiment, December 16 UTC.** Check [the actual added correction](docs/rev-c/force/OPENING.md) against a separate authorized reference. Inverting the correction while preserving the target escaped the schedule gate in all 56 injected cases. An offline check caught them with a good reference. On 12 new Arm models, learning the start reduced median first-period error to 0.355 gf but delayed sustained settling. Keep shared corruption and the initial movement in the fault tests.
 
 **D-F50 · engineering experiment, December 16 UTC.** Include the interval after a wrist stops in the [loaded motion test](docs/rev-c/force/LOADED_MOTION.md). A prescribed 25 µm movement lasting 30 ms altered force by up to 0.537 gf with a constant grip. On 78 of 108 signed and unchanged comparisons the largest effect followed the end of motion. Keep both individual force windows and peak checks. The alternate motion history is available only in simulation.

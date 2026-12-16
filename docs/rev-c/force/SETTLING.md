@@ -28,3 +28,21 @@ Only five of the ten successful 0.1 gf cases after waiting looked accurate on th
 ## A longer wait also changes the noise
 
 The script keeps the digital and mechanical histories through the common approach. It extends the temperature history, measurement noise and optical updates with the same initial offsets. The fingers still close their feedback loops throughout. The unchanged, positive and negative cases share identical histories until the scheduled command. The wait changes the samples and thermal state at the decision. These 24 objects have already informed development. The result alone cannot establish that a particular waiting time works on a new load.
+
+## The delay helped on other objects, but a quiet reading was a weak predictor
+
+Another 12 simulated objects repeated the test at 0.1 gf. These are the [wrist motion fixtures](LOADED_MOTION.md) with no added disturbance. We replayed both signs and the unchanged lift at four times. All original-rate, zero-delay histories reproduced exactly. Before each decision the two fingers have identical histories across all later choices.
+
+| Extra time | Complete grips | Median absolute error in judged windows | Median error of the change |
+|---|---:|---:|---:|
+| 0 ms | 3/12 | 0.177 gf | 0.049 gf |
+| 100 ms | 3/12 | 0.142 gf | 0.027 gf |
+| 200 ms | 5/12 | 0.125 gf | 0.035 gf |
+| 400 ms | 4/12 | 0.117 gf | 0.029 gf |
+| Wait for stable readings, up to 400 ms | 5/12 | 0.127 gf | 0.026 gf |
+
+We proposed a simple decision before testing these delays. Compare the two most recent 45 ms averages of measured force on each finger. If both have changed by at most 0.025 gf, issue the correction. Otherwise check the next time in the table. The test issues the request after 400 ms even if it never sees a quiet reading. This timeout is a research condition and grants no safety permission.
+
+The rule waited 167 ms on average. Nine objects triggered the quiet check. Only four of those nine completed the task. One more succeeded after the timeout. Compared with 200 ms fixed delay, the rule gained article 29 and lost article 59. One block slipped before the decision on every schedule. The experiment supports allowing time for motion to decay. It provides little evidence that a quiet 90 ms sensor history identifies a grip that can execute the next change.
+
+[All 144 trials](../../../revc/force/evidence/hold_timing.csv) · [Observation rule](../../../revc/force/hold_timing.py) · [Tests for identical histories and signed decisions](../../../revc/force/tests/test_hold_timing.py)
