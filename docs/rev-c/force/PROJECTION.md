@@ -20,6 +20,8 @@ The [equilibrium program](../../../revc/force/projection.py) uses planar point c
 
 For the [table of cases](../../../revc/force/evidence/projection.csv), the contacts are 40 mm apart, at the same height, with the centre of mass midway between them. Both fingers target 4 N and can apply up to 8 N horizontally. The assumed friction coefficient is 0.55. At 15° the 230 g block needs 0.583 to achieve the gravity bound. The best feasible result then misses by 73.75 gf per side, well above the 29.76 gf gravity bound.
 
+The [moving contact experiment](INCLINE.md) checks this allocation during a lift and measures what happens when the assumed angles are wrong.
+
 ## A small change can still work
 
 With equal shares of the 230 g weight, a 1° tilt puts the two perpendicular loads **1.945 gf above and 2.069 gf below** a horizontal 4 N command. Adding 1 gf of horizontal squeeze on each side increases both perpendicular loads by 0.99985 gf if the angle and weight distribution stay constant. A controller can be extremely repeatable and miss the absolute target simultaneously.

@@ -32,11 +32,13 @@ public:
     double scale(bool left) const { return contact.scale(left); }
     bool active() const { return c.common || c.center || c.viscosity || c.landing; }
 
-    void steer(Frame& a,Frame& b,Feedback& l,Feedback& r) {
+    void steer(Frame& a,Frame& b,Feedback& l,Feedback& r,double adjustment=0.) {
         if(!active()) return;
         require(a.target==b.target && a.target>=0. && a.target<=c.limit,
              "opposed axes need equal approved pressures");
         goal=a.target;
+        const double wanted=goal+adjustment;
+        a.target=b.target=wanted;
         // Project the previous low-frequency drift estimates onto the
         // closing direction only. Both normal loops then get the same
         // follow motion. Local high-frequency dynamics remain separate.
@@ -49,7 +51,7 @@ public:
             double t=clamp((goal-c.low_until)/(c.high_from-c.low_until),0.,1.);
             fraction=c.low_share+t*t*(3.-2.*t)*(fraction-c.low_share);
         }
-        double room=min({fraction*goal,c.balance_limit,c.limit-goal});
+        double room=min({fraction*wanted,c.balance_limit,max(0.,c.limit-wanted)});
         if(c.landing) room=contact.denied ? 0. : room*contact.shared;
         bias=clamp(c.center*filtered+c.viscosity*speed,-room,room);
         a.target-=bias;

@@ -87,3 +87,12 @@ FIELD(common_stroke, 0.)    // predict compression from shared squeeze only
 FIELD(low_share, 0.)        // optional lower fraction for light touch
 FIELD(low_until, .018)      // N stay at that fraction below this per finger
 FIELD(high_from, .12)       // N reach the configured fraction here
+// Optional mean-normal compensation. The inputs come from external
+// calibration or a trained estimate. They remain separate from the plant.
+FIELD(normal_goal, 0.)
+FIELD(guess_a, 0.)          // rad
+FIELD(guess_b, 0.)
+FIELD(norm_tau, .009)       // s
+FIELD(norm_bound, .18)      // N common adjustment to closing command
+FIELD(norm_age, .008)       // s permitted age of sideways reading
+FIELD(norm_first, 0.)       // frame index of first use of supplied estimates

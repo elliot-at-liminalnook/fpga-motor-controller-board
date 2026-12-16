@@ -9,3 +9,5 @@ FIELD(lateral, 0.)         // m/s toward right
 FIELD(viscous, 0.)         // N s/m of lateral drag
 FIELD(refine, 1.)          // split vertical propagation within a force frame
 FIELD(isolated, 0.)        // override normal loads for mechanics-only tests
+FIELD(tilt_a, 0.)           // rad, upward tilt of inward normal on left
+FIELD(tilt_b, 0.)           // rad, upward tilt of inward normal on right

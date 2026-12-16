@@ -79,3 +79,10 @@ FIELD(land_a, 0.)           // saw contact on left
 FIELD(land_b, 0.)
 FIELD(joined, 0.)           // fraction of the two-sided approach ramp
 FIELD(denied, 0.)           // lost permission to begin stronger grip
+FIELD(tangential_a, 0.)     // N parallel to each face
+FIELD(tangential_b, 0.)
+FIELD(horizontal_a, 0.)     // N horizontal component of the full contact force
+FIELD(horizontal_b, 0.)
+FIELD(rotation_J, 0.)       // J exchange between normal and tangential coordinates
+FIELD(correction_N, 0.)      // common offset to request in closing direction
+FIELD(normal_valid, 0.)    // controller had a recent shear reading

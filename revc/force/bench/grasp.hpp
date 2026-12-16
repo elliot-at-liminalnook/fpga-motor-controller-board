@@ -1,6 +1,7 @@
 #pragma once
 #include "axis.hpp"
 #include "link.hpp"
+#include "normal.hpp"
 
 namespace touch {
 inline void assembly(int nw,const double* world,int nc,const double* loop,
@@ -12,12 +13,14 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
     require(nq==int(sizeof(Capture)/sizeof(double)) && no==int(sizeof(Trace)/sizeof(double)),
             "grasp output schema");
     for(int j=0;j<6*nt;++j) require(std::isfinite(maps[j]),"table entry");
-    const auto wl=unpack<World>(world,nw),wr=unpack<World>(world+nw,nw);
+    auto wl=unpack<World>(world,nw),wr=unpack<World>(world+nw,nw);
     const auto cl=unpack<Loop>(loop,nc),cr=unpack<Loop>(loop+nc,nc);
     check(wl,cl);
     check(wr,cr);
     const Object o=unpack<Object>(body,nb);
     Block object(o,unpack<Shear>(skin,ns),unpack<Shear>(skin+ns,ns));
+    object.left_face.apply(wl);
+    object.right_face.apply(wr);
     Axis left(wl,cl,{maps,nt},{maps+nt,nt},{maps+2*nt,nt});
     Axis right(wr,cr,{maps+3*nt,nt},{maps+4*nt,nt},{maps+5*nt,nt});
     const double* other=input+n*ni;
@@ -27,21 +30,39 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
     Instruments meter(settings);
     require(whole(settings.bind,0.,2.) && !(settings.bind && o.isolated),"grasp feedback mode");
     Link sensor_l(settings,wl,settings.orient_a),sensor_r(settings,wr,settings.orient_b);
+    require(!object.tilted || (settings.bind==2. && !mode.arm),
+        "tilted contact requires both beams and prescribed lift");
     int recent=0;
     Pickup pilot(mode);
     Opposed steering(mode);
+    Normals normals(mode);
+    require(!mode.normal_goal || (settings.bind==2. && mode.common_stroke && steering.active()),
+            "normal projection needs two coupled sensors and common prediction");
     const auto init_l=unpack<Frame>(input,ni),init_r=unpack<Frame>(other,ni);
     for(int j=0;j<n;++j) {
         Frame p=unpack<Frame>(input+j*ni,ni),r=unpack<Frame>(other+j*ni,ni);
         Motion trajectory=unpack<Motion>(path+j*nm,nm);
         pilot.frame(j,p,r,trajectory);
-        steering.steer(p,r,left.control,right.control);
+        double correction=normals.apply(p.target,sensor_l.reading,sensor_r.reading,
+                                        recent ? j-recent : -1,j);
+        steering.steer(p,r,left.control,right.control,correction);
         if(o.translation) {
             require(!p.external && !r.external &&
                 p.surface==init_l.surface && r.surface==init_r.surface,"free block needs fixed thickness");
         }
         p.surface+=object.midpoint();
         r.surface-=object.midpoint();
+        // Keep the primary loop in the drive frame. Rotate only the
+        // physical relative motion and forces. Use the last known spring
+        // deflection and current midpoint prediction at this interface.
+        double dx_l=0.,dx_r=0.;
+        if(object.tilted) {
+            const double relative=object.relative(trajectory);
+            p.surface-=object.left_face.s/object.left_face.c*(relative-sensor_l.stroke);
+            r.surface-=object.right_face.s/object.right_face.c*(relative-sensor_r.stroke);
+            dx_l=left.p.joint.face.z+dt*object.side_speed();
+            dx_r=right.p.joint.face.z-dt*object.side_speed();
+        }
         if(settings.bind) {
             require(p.offset_mm==init_l.offset_mm && r.offset_mm==init_r.offset_mm,
                     "two-way model needs fixed contact position on each beam");
@@ -58,7 +79,20 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
             b=sensor_r.move(right,h);
         }
         double port=l.lateral_work+h.lateral_work;
-        auto state=object.move(trajectory,l.actual,h.actual,l.work+h.work-port,a,b);
+        if(object.tilted) {
+            // Store force normal to the object as the physical truth.
+            object.left_face.normal(l);
+            object.right_face.normal(h);
+            dx_l=l.finger-dx_l;
+            dx_r=h.finger-dx_r;
+        }
+        auto state=object.move(trajectory,l.actual,h.actual,l.work+h.work-port,a,b,dx_l,dx_r);
+        if(object.tilted) {
+            // The shear contribution reaches the next integration frame
+            // just like the shear applied to the sensing section.
+            left.p.joint.shear_x=-object.left_face.s*state.tangential_a;
+            right.p.joint.shear_x=-object.right_face.s*state.tangential_b;
+        }
         if(settings.bind) {
             state.applied_a=p.tangent;
             state.applied_b=r.tangent;
@@ -73,6 +107,8 @@ inline void assembly(int nw,const double* world,int nc,const double* loop,
             if(settings.bind==2.)
                 state.reciprocity_J=port+state.bend_J-state.orthogonal_J;
         }
+        state.correction_N=correction;
+        state.normal_valid=normals.fresh;
         state.active_speed=transient;
         steering.report(state);
         steering.receive(l,h,cl,cr);

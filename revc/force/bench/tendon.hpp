@@ -95,7 +95,7 @@ struct Joint {
     const bool flexible;
     Section section;
     double foot, heel, foot_load=0., beam_force=0., strain=0., beam_loss=0.;
-    double on_face=0., guide=0.;
+    double on_face=0., guide=0.,shear_x=0.;
     double y, u, acceleration=0., transfer=0., friction=0., dissipated=0., stick=0.;
     Joint(const World& world, double step, double total)
       : w(world), split(w.series>0.),

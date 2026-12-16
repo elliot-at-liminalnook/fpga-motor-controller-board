@@ -90,7 +90,7 @@ struct Axis {
                 p.work+=section.work-old;
             }
             double delta=sq(u.spin)*p.joint.y;
-            p.joint.on_face=w.face_mass*(u.base_accel-sq(u.spin)*p.joint.face.z);
+            p.joint.on_face=p.joint.shear_x+w.face_mass*(u.base_accel-sq(u.spin)*p.joint.face.z);
             double back=resistance-w.load_mass*delta;
             if(w.beam_k) {
                 back-=w.tip_mass*(u.base_accel-delta);
@@ -107,7 +107,7 @@ struct Axis {
             guide+=p.joint.guide;
             through+=p.joint.beam_force;
             premass+=p.joint.foot_load;
-            dead_load+=w.beam_k ? p.joint.on_face+p.joint.foot_load : w.sense_link ? resistance-u.external-w.load_mass*delta+p.joint.on_face
+            dead_load+=w.beam_k ? p.joint.on_face-p.joint.shear_x+p.joint.foot_load : w.sense_link ? resistance-u.external-w.load_mass*delta+p.joint.on_face
                 : p.joint.on_face+w.tip_mass*(u.base_accel-delta)-counter;
             apparent+=u.base_accel-delta;
             bridge+=reading;
