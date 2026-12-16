@@ -137,3 +137,10 @@ FIELD(cal_r3, 0.)
 FIELD(side_fit0, 0.)   // shear correction, N/N
 FIELD(side_fit1, 0.)   // N/N², shear times indicated compression
 FIELD(side_fit2, 0.)   // N/N², square of measured shear
+
+// Known weighed attachment and optional inertial feedback.
+FIELD(attached, 0.)       // kg, beyond the beam
+FIELD(belief, 0.)         // fraction of estimated inertia to subtract
+FIELD(bounds, 0.)         // N, clamp each correction if positive
+FIELD(max_age, 0.0003)    // s since last receipt
+FIELD(trim_hz_foot, 0.)   // optional low pass filter on the correction

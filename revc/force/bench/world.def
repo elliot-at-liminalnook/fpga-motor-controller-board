@@ -172,3 +172,14 @@ FIELD(along2, 0.)
 FIELD(along3, 0.)
 FIELD(along4, 0.)
 FIELD(along5, 0.)
+
+// Optional single-axis accelerometer on the distal end of the beam.
+FIELD(foot_rate, 0.)      // conversions per second, zero disables
+FIELD(foot_phase, 0.)     // first acquisition after this fraction of one period
+FIELD(foot_bw, 2096.3)    // Hz, -3 dB
+FIELD(foot_us, 149.)      // digital transport and delay beyond the modeled pole
+FIELD(foot_g, 8.)         // bipolar full-scale acceleration in g
+FIELD(foot_gain, 1.)
+FIELD(foot_bias, 0.)      // m/s²
+FIELD(foot_noise, 0.)     // rms at each conversion, m/s²
+FIELD(foot_rho, 0.)       // lag-one correlation of output noise

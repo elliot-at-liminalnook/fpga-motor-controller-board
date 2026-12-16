@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F7 · engineering experiment, December 16 UTC.** Measure contact force independently during oscillation. The [beam can cancel real changes](docs/rev-c/force/OSCILLATION.md) as the mass beyond it accelerates. Reduce that moving load, or [observe acceleration](docs/rev-c/force/DISTAL.md) and check orientation and delay. Keep separate limits for actual tracking and sensor error. The simulated unloaded mass fit cannot certify free space or override an overload.
+
 **D-F6 · engineering experiment, December 16 UTC.** Specify average squeeze, maximum individual load and load change separately. [Gravity on an incline](docs/rev-c/force/PROJECTION.md) can rule out equal pressure. Use the independent vertical reading and check contact direction. A [supported probe](docs/rev-c/force/PROBE.md) can help identify it, but 1 µm of hidden movement defeated that method on five of six heavy test cases. Keep an independent geometry check and a response to falsely fresh measurements on the open list.
 
 **D-F5 · engineering experiment, December 16 UTC.** In the [two-finger lift](docs/rev-c/force/HOIST.md) advance the predicted compression from the common squeeze. Centring still uses separate commands. The distinction corrected a false reading that blocked 12 of 30 attempts. Keep the pressure check. Distinguish closing force, perpendicular force at each contact and the load carried by friction. Equal pressure targets on a tilted object can violate [static balance](docs/rev-c/force/PROJECTION.md).

@@ -1,5 +1,6 @@
 #pragma once
 #include "physics.hpp"
+#include "distal.hpp"
 #include <cstdio>
 
 namespace touch {
@@ -22,6 +23,7 @@ struct Axis {
     CurrentSense adc;
     PadSense pad;
     ForceFit fit;
+    Distal distal;
     Feedback control;
     CurrentControl inner;
     double was_surface=0.;
@@ -30,7 +32,7 @@ struct Axis {
 
     Axis(const World& world,const Loop& law,Map magnet,Map potential,Map learned)
        : w(world), c(law), p(w,c,magnet,potential), encoder(w),
-         adc(w,c,p.i,p.h), pad(w,c), fit(c), control(c,learned), inner(c) {}
+         adc(w,c,p.i,p.h), pad(w,c), fit(c), distal(w,c,p.h), control(c,learned), inner(c) {}
     Axis(const Axis&)=delete;
     Trace step(Frame u,double transient=0.,double search_scale=0.,double forecast=1.e5,
                double compression=-1.) {
@@ -55,7 +57,8 @@ struct Axis {
         double calibrated=fit.observe(sensed,u.thermometer,pad.samples>0);
         require(abs(u.side_read)<100.,"shear observation");
         double adjust=pad.samples ? side_correction(c,calibrated,u.side_read) : 0.;
-        double corrected=calibrated+adjust-control.support.correction;
+        require(whole(u.omit,0,1) && abs(u.foot_extra)<=1000., "motion in test input");
+        double corrected=distal.observe(j*dt,calibrated+adjust,control.support.correction);
         double amps=control.apply(u.target,angle,corrected,pad.samples>0,transient,u.withdraw!=0.,search_scale,forecast,compression)+u.current;
         require(std::isfinite(amps) && abs(amps)<2000., "current request");
         Drive drive{};
@@ -96,9 +99,14 @@ struct Axis {
                 back-=w.tip_mass*(u.base_accel-delta);
                 p.joint.foot_load=w.tip_mass*(u.base_accel-sq(u.spin)*p.joint.foot);
             }
+            const double before=p.joint.heel;
             p.advance(voltage,bus,clamp(amps,-c.cap,c.cap),u.surface,back,
                       adc,k%int(w.refine),k);
             double t=j*dt+(k+1)*p.h;
+            if(w.foot_rate) {
+                const double specific=(p.joint.heel-before)/p.h+p.joint.foot_load/w.tip_mass;
+                distal.clock(t,p.h,specific+u.foot_extra,u.omit);
+            }
             double base=w.face_mass ? p.joint.face.transfer : p.actual;
             layer+=base;
             double counter=w.opposed_tip*(u.base_accel-change);
@@ -140,6 +148,10 @@ struct Axis {
         y.apparent_accel=apparent/steps; y.guide=guide/steps;
         y.dead_load=dead_load/steps; y.counter_delta=w.opposed*change;
         y.calibrated=calibrated;
+        y.acc_foot=distal.value; y.acc_number=distal.out;
+        y.acc_rail=distal.rail; y.acc_ready=distal.ready;
+        y.acc_peak=distal.peak; y.recovered=distal.recovered;
+        y.compensate=distal.correction;
         y.sensitivity_N=influence/steps;
         y.side_adjust=adjust;
         y.lateral_work=section.work;

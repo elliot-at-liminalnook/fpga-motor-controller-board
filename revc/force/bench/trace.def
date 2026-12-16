@@ -81,3 +81,10 @@ FIELD(side_adjust, 0.)   // compensation from electrical readings, N
 FIELD(lateral_work, 0.)  // energy transferred to loading fixture, J
 FIELD(free_stroke, 0.)   // normal motion from shear alone, m
 FIELD(reaction_k, 0.)    // current stiffness of sensing beam, N/m
+FIELD(acc_foot, 0.)       // m/s², final received value at control time
+FIELD(acc_number, 0.)     // number of readings received
+FIELD(acc_rail, 0.)       // conversion near full scale
+FIELD(acc_ready, 0.)      // valid and fresh delivery
+FIELD(acc_peak, 0.)       // largest absolute physical input to IMU this frame
+FIELD(recovered, 0.)      // force reconstructed for observation
+FIELD(compensate, 0.)     // applied correction, before force servo
