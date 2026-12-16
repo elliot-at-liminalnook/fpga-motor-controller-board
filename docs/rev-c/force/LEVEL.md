@@ -40,7 +40,16 @@ target = ───────────────────────�
 
 The controller computes X from the requested force and the upward readings. It uses a 25 ms filter, clamps the target to ±0.01 radian and requires a denominator above 0.35 N. This approximation ignores sideways acceleration. Each finger moves at most 1 mm by request, with commanded speed limited to 5.5 mm/s. Actual motion can exceed these bounds. The slide unlocks 380 ms into the lift.
 
-Even the best alignment cannot remove all errors. On article 44 in the second panel, the signed error of the **average** was −0.281 gf at the worst instant. The difference between true and indicated components contributed −0.357 gf. Geometry and controller tracking offset it by 0.006 and 0.070 gf. A more accurate angle alone cannot fix this example.
+**Height correction mostly fixed imbalance.** At the worst instant of each of the 24 lifts, split each error into the error in average force and half the difference between the fingers. The latter raises one force and lowers the other. The larger absolute error is the sum of the magnitudes of these two terms. Median magnitudes from [the recorded cases](../../../revc/force/evidence/level.csv) show which part changed.
+
+| Method | Error in the mean | Half the gap between fingers |
+|---|---:|---:|
+| Fixed | 0.137 gf | 2.386 gf |
+| Marks and unequal support correction | 0.116 gf | 0.049 gf |
+| Texture with friction and delay | 0.116 gf | 0.127 gf |
+| Same texture with right scale 10% low | 0.113 gf | 0.312 gf |
+
+The two column medians can belong to different objects. Add the terms for one object at a time. [Explore the differences](index.html#balance). Even the best alignment cannot remove all errors. On article 44 in the second panel, the signed error of the **average** was −0.281 gf at the worst instant. The difference between true and indicated components contributed −0.357 gf. Geometry and controller tracking offset it by 0.006 and 0.070 gf. A more accurate angle alone cannot fix this example.
 
 ## The optical datum and the suspension both matter
 

@@ -60,3 +60,21 @@ class Drift(unittest.TestCase):
             self.assertEqual(int(t["before_limit"]),int(float(t["peak_gf"])<=.0375))
             self.assertEqual(int(t["before_limit"]),int(float(t["above_ms"])==0.))
             if t["after_ms"]:self.assertAlmostEqual(float(t["after_ms"]),.05*(veto-int(t["injection"])))
+
+    def test_moving_counterexamples(self):
+        by_id={(int(x["device"]),x["group"]):x for x in rows("trend")}
+        ordinary=by_id[0,"down_bad"]
+        late=by_id[0,"larger_down"]
+        self.assertEqual(ordinary["before_limit"],"1")
+        self.assertEqual(late["before_limit"],"0")
+        self.assertGreater(float(late["above_ms"]),0.)
+        self.assertGreater(float(late["peak_gf"]),.0375)
+        self.assertGreater(float(by_id[0,"fixed_down_bad"]["peak_gf"]),.0375)
+        self.assertLess(float(by_id[0,"larger_up"]["after_ms"]),0.)
+        for device in (0,24,33):
+            for direction in ("up","down"):
+                self.assertEqual(by_id[device,direction]["accepted"],"1")
+                movement=by_id[device,direction+"_bad"]
+                self.assertEqual(movement["accepted"],"0")
+                self.assertGreater(float(movement["after_ms"]),0.)
+                self.assertEqual(movement["before_limit"],"1")

@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F42 · engineering experiment, December 16 UTC.** Use [signed 1 gram-force changes](docs/rev-c/force/LOADED_STEP.md) on both sides of a 360 g grip as the next precision comparison. All 24 marked lifts made both changes. Nineteen also held the absolute levels. Half a gram-force reduced those counts to 17 and 16. Keep the unchanged controls, missed returns, instrument estimates and the decision that changed with integration rate. The low-range probe does not establish this capability on a strong grip.
+
 **D-F41 · engineering experiment, December 16 UTC.** Keep [slow drift and coordinated errors](docs/rev-c/force/COIL_DRIFT.md) in the probe tests. At −2 mV/s the extra observer brought the peak on arm 0 down from 0.04201 to 0.03619 gf. At −5 mV/s it still allowed 0.04346 gf. It also missed gradual losses of more than 20 µm. Retain dissimilar limits and distinguish a warning from actual force after interruption.
 
 **D-F40 · engineering experiment, December 16 UTC.** Correct both orientation and load imbalance in [a suspended grip](docs/rev-c/force/LEVEL.md). A differential carriage improved 2/24 fixed-finger successes to 19/24 on calibrated objects and 13/24 on tracked surfaces. A wound motor preserved both counts at an estimated $353 saving per pair. Keep the failed pitch controller, lost supply, stale coordinates, geometry exits and missed transport cases. A successful lift ends before unsupported placement.
