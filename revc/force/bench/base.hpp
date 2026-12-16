@@ -168,6 +168,20 @@ inline void check(const World& w, const Loop& c) {
          && (!(c.seek || c.retreat) || (c.command==3. && c.damper==4.
              && c.velocity_limit>=max(c.seek,c.retreat) && c.anchor>0.)),
          "approach settings");
+    require(c.droop>=0. && c.droop<=1. && c.resist>=1. && c.resist<=3.
+         && c.current_corner>0. && c.current_corner<=100.
+         && (!c.droop || (c.rate_share>0. && c.drive!=0. && c.voltage==0.)),
+            "current damping");
+    require((!c.hold_i && !c.hold_p && !c.hold_b) ||
+            (c.hold_i>0. && c.hold_p>=0. && c.hold_b>0. && c.rate_share>0.),
+            "firm hold gains");
+    require(c.rate_share>=0. && c.rate_share<=1. && c.rate_stroke>=0. && c.rate_stroke<=1.
+         && c.rate_limit>=0. && c.rate_creep>=0.
+         && (!c.rate_creep || c.follow_gate==1. || c.follow_gate==3.)
+         && c.rate_min>0. && c.rate_motion>0. && c.rate_scale>0. && c.rate_cutoff>0.
+         && c.rate_slew>0. && c.rate_max>0.
+         && (!c.rate_share || (c.command==3. && c.plan && c.damper==4.)),
+            "contact damping");
     require(whole(c.follow_gate,0,3) && c.follow_motion>=0. && c.follow_time>0.
          && c.follow_compliance>0. && c.follow_compliance<=2.
          && (!c.follow_gate || (c.follow_hz && c.plan && c.plan_pause>0.))

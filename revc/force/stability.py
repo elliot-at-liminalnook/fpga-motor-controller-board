@@ -109,6 +109,7 @@ def interval(w,c,k,mag_slope=0.):
 
 def schedule(world,law,stiffness,mag_slope=0.):
     w,c=SimpleNamespace(**(WORLD|world)),SimpleNamespace(**(LOOP|law))
+    need(not c.rate_share and not c.droop, "use pressure_modes for firm-grip damping")
     need(not (c.boost_below and c.boost) and not (c.follow_above and c.follow_hz)
          and 0.<=c.follow_share<=1. and (c.command==3 or not (c.follow_hz or c.boost)),
          "use a fixed local gain")

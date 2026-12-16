@@ -55,3 +55,5 @@ FIELD(scale, 0.)           // inferred compliance scale
 FIELD(follow, 0.)         // applied fraction of sustained motion
 FIELD(yielding, 0.)       // estimated drift displacement in m
 FIELD(probe, 0.)           // measured travel on light contact in m
+FIELD(derived, 0.)          // inferred motion from pressure slope in m/s
+FIELD(portion, 0.)          // fraction of damping from the pressure slope

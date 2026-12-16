@@ -21,6 +21,8 @@ struct CurrentControl {
     const Loop& c;
     original::Settings s{};
     original::History base{};
+    double recent=0.;
+    float kp=0.,ki=0.;
     carried::History with_carry{};
 
     explicit CurrentControl(const Loop& tuning) : c(tuning) {
@@ -32,6 +34,7 @@ struct CurrentControl {
             s.ki=0.;
             s.kp=c.r*(c.voltage-1.);
         }
+        kp=s.kp; ki=s.ki;
         s.inverse_bus=1./c.bus;
         s.cap_A=c.cap;
         s.n=unsigned(c.samples);
@@ -54,7 +57,21 @@ struct CurrentControl {
         return in;
     }
 
-    Drive execute(const original::Measurements& in) {
+    Drive execute(const original::Measurements& in, double blend=0.) {
+        float& stored=c.drive==2. ? with_carry.q_i : base.q_i;
+        const float before=stored;
+        const double last_success=recent;
+        if(c.droop) {
+            // Move the target voltage on a CHANGE in requested current.
+            // Keep the integral state continuous as the gains change.
+            // Restore that state below if the modulator had to clip.
+            double a=c.droop*clamp(blend,0.,1.);
+            double demand=clamp(in.request_uA*1.e-6,-c.cap,c.cap);
+            s.kp=kp+a*(c.r*(c.resist-1.)-kp);
+            s.ki=ki+a*(c.r*tau*c.current_corner*dt-ki);
+            stored=before+a*c.r*(demand-recent);
+            recent=demand;
+        }
         if(c.voltage>0.) {
             // Replace only the PI law with a voltage command. The motor's
             // opposing voltage reduces current during forward motion. The
@@ -75,6 +92,15 @@ struct CurrentControl {
             std::memcpy(&result,&r,sizeof(result));
         } else {
             original::current_step(&s,&in,&base,&result);
+        }
+        if(c.droop) {
+            double high=max(result.vu,max(result.vv,result.vw));
+            double low=min(result.vu,min(result.vv,result.vw));
+            if(result.stop || high-low>=.84-2.e-7) {
+                // Do not subtract an unapplied target after saturation.
+                stored=before;
+                recent=last_success;
+            }
         }
         Drive out;
         out.stop = result.stop;
@@ -99,11 +125,14 @@ struct Feedback {
     double correction=0., filtered=0., slope=0., slow=0., drift=0.;
     double opening=0., approach=0., extra_speed=0.;
     double follow=0., yielding=0., baseline_x=0., baseline_d=0.;
+    double gain=0., smooth_force=0., force_slope=0., inferred_speed=0.;
+    const double fast, track;
     const double a_angle, a_force, obs, lead, a_slow, a_drift, a_yield;
     unsigned next=0;
     std::array<double,129> queue{};
     Feedback(const Loop& controller, Map learned)
         : c(controller), table(learned), travel(c), est(c.initial),
+          fast(alpha(1./(tau*c.rate_cutoff))), track(alpha(c.rate_slew)),
           a_angle(alpha(c.smoothing)), a_force(alpha(1./(tau*c.force_hz))),
           obs(alpha(1./(tau*c.bandwidth))), lead(alpha(1./(tau*c.rate_hz))), a_slow(alpha(1./(tau*c.boost_hz))),
           a_drift(c.follow_hz ? alpha(1./(tau*c.follow_hz)) : 0.), a_yield(alpha(c.follow_time)) {
@@ -128,6 +157,31 @@ struct Feedback {
         baseline_d+=a_yield*dd;
         yielding+=a_yield*(dx-travel.scale*dd-yielding);
         return clamp(abs(yielding)/c.follow_motion-.5,0.,1.);
+    }
+    void assist(double force, bool good) {
+        double delta=fast*(force-smooth_force);
+        smooth_force+=delta;
+        force_slope+=fast*(delta/dt-force_slope);
+        const double high=clamp(est/c.rate_min-1.,0.,1.);
+        const double pressure=min(40.,max(c.rate_min,est));
+        // Local compliance comes from the estimated transmission and
+        // the coefficient learned during the squeeze. The first term
+        // is the derivative of the nominal spring deflection. Ignore
+        // further face compression once the stronger support engages.
+        double slope=1./std::sqrt(360000.+1600000.*pressure)+.5*c.plan_surface/std::sqrt(pressure);
+        double speed=force_slope*travel.scale*slope*c.rate_scale;
+        if(c.rate_limit && travel.scale*slope*c.rate_scale>c.rate_limit)
+            speed=force_slope*c.rate_limit;
+        inferred_speed=clamp(speed,-c.rate_max,c.rate_max);
+        double active=max(0.,1.-abs(travel.speed)/c.rate_motion);
+        if(c.rate_creep)
+            active*=clamp(1.5-abs(yielding)/c.rate_creep,0.,1.);
+        double ask=c.rate_share*active*high;
+        gain+=track*(ask-gain);
+        // Disengage rapidly upon withdrawal, loss of the force
+        // reading or planned acceleration. Do not amplify a stale
+        // slope during the next contact.
+        gain=good ? min(gain,c.rate_share*high*min(1.,4.*active)) : 0.;
     }
     void observe(double force, bool valid) {
         if(!next) {
@@ -189,20 +243,33 @@ struct Feedback {
             // Shift a virtual spring in response to the measured pressure.
             // Actual motion unwinds the spring, even during sensor delay.
             if(c.plan) travel.apply(request,valid && !withdraw,est,position,speed_limit);
+            double integral=c.integrate, direct=c.push;
+            if(c.rate_share) {
+                assist(newton,valid && !withdraw);
+                double change=gain*c.damping*(inferred_speed-velocity);
+                if(c.hold_i) {
+                    double a=gain/c.rate_share;
+                    integral+=a*(c.hold_i-integral);
+                    direct+=a*(c.hold_p-direct);
+                    change+=a*(c.hold_b-c.damping)*(velocity+gain*(inferred_speed-velocity));
+                }
+                braking+=change;
+                desired-=change;
+            }
             double error=valid ? (c.plan ? travel.match : request)-est : 0.;
-            double rate=c.integrate*error;
+            double rate=integral*error;
             if(speed_limit) {
                 double limit=c.anchor*speed_limit;
                 rate=clamp(rate,-limit,limit);
             }
-            double push=rate*c.push/c.integrate;
-            if(c.soften) desired=est+rate/c.integrate-braking;
+            double push=rate*direct/integral;
+            if(c.soften) desired=est+rate/integral-braking;
             if(c.boost) {
                 // Boost pressure errors that persist, retaining only
                 // a small bounded contribution from a large command.
                 slow+=a_slow*(clamp(error,-c.boost_error,c.boost_error)-slow);
                 double gain=c.boost_below ? clamp(2.-abs(est)/c.boost_below,0.,1.) : 1.;
-                rate+=gain*c.boost*c.integrate*slow;
+                rate+=gain*c.boost*integral*slow;
                 if(speed_limit) {
                     double limit=c.anchor*speed_limit;
                     rate=clamp(rate,-limit,limit);
@@ -216,7 +283,7 @@ struct Feedback {
                 if(c.plan_pause) share*=max(0.,1.-abs(travel.speed)/c.plan_pause);
                 if(c.follow_gate) share*=gate(valid && !withdraw);
                 follow=withdraw ? 0. : c.follow_share*share;
-                rate+=follow*drift;
+                rate+=(1.-gain*c.rate_stroke)*follow*drift;
                 if(speed_limit) {
                     double max_rate=c.anchor*speed_limit;
                     rate=clamp(rate,-max_rate,max_rate);
@@ -250,6 +317,8 @@ struct Feedback {
                 rate=clamp(rate+c.anchor*travel.speed,-max_rate,max_rate);
                 desired+=c.plan_drag*c.damping*travel.speed;
             }
+            if(c.rate_share)
+                retreat+=gain*c.rate_stroke*(dt*c.anchor*inferred_speed-retreat);
             double next_force=memory-retreat+dt*rate;
             double available=c.cap*c.factor;
             if(c.effort_limit) available=min(available,c.effort_limit);

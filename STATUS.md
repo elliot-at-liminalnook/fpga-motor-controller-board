@@ -1,6 +1,8 @@
-# Project state · December 15, 2026 UTC
+# Project state · December 16, 2026 UTC
 
 **Active work is [precision force control](FORCE-PLAN.md).** The owner set a new research and simulation window from December 15 at 18:21:53 UTC through December 16 at 18:21:53 UTC. The prior study below is the baseline at `e33eba8`. No physical work is authorized.
+
+The [pressure damper](docs/rev-c/force/DAMPING.md) recovered 26 of 32 firm holds at 10.5 N under severe angle errors. Only 18 passed the full cycle within 8 mm. [Slow current correction](docs/rev-c/force/PRESLIDE.md) suppressed a 97 Hz shake on one fixture but magnified supply disturbances. Keep fast regulation and independently limit corrective motion. Correct measurement of a harmful current command still allowed a 119 gram-force rise on a simulated grip.
 
 The [paired squeeze comparison](docs/rev-c/force/FOLLOW.md) passed all pressure checks in 32/32 new calibrated simulations at 4 N and 31/32 at 10.5 N with the local angle estimate. Requiring 8 mm travel reduced these to 27 and 20. In a separate 10.5 N screen, changing how the motor angle responds to tiny reversals reduced 24 successes to 4. Measure reversals, calibration and the [off-centre load path](docs/rev-c/force/GRADED.md) before trusting a one gram-force claim.
 

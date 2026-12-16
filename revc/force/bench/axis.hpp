@@ -47,7 +47,8 @@ struct Axis {
         double amps=control.apply(u.target,angle,sensed,pad.samples>0,transient,u.withdraw!=0.)+u.current;
         require(std::isfinite(amps) && abs(amps)<2000., "current request");
         Drive drive{};
-        if(!p.ideal) drive=inner.execute(inner.prepare(adc,j,amps,control.orientation));
+        if(!p.ideal) drive=inner.execute(inner.prepare(adc,j,amps,control.orientation),
+                                 c.droop ? control.gain/c.rate_share : 0.);
         control.previous_q = p.ideal ? control.current : drive.q;
         stopped |= drive.stop;
         double bus=w.bus*u.supply;
@@ -102,6 +103,7 @@ struct Axis {
         y.indicated=control.orientation; y.magnet=p.magnetic;
         y.trim=control.trim; y.amps=amps; y.q=charge/steps;
         y.extra_speed=control.extra_speed;
+        y.derived=control.inferred_speed; y.portion=control.gain;
         y.follow=control.follow; y.yielding=control.yielding;
         y.planned=control.travel.speed; y.scale=control.travel.scale; y.probe=control.travel.span_x;
         y.q_adc=drive.q; y.d_adc=drive.d;

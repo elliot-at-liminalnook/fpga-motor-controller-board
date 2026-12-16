@@ -205,3 +205,19 @@ Run `python3 -B -m revc.force.NAME`. The [motion study](../../docs/rev-c/force/F
 2. `angle` separates guide resistance, motor-angle noise and damping delay on 10.5 N fixtures.
 3. `adaptive` runs new cases with all three paired changes and full opening. To see the miss on the local angle path, use `delicate.replay(4,seed=adaptive.SEED,**dict(adaptive.comparisons())["local10"])`.
 4. `reversal` adds two directional memory models, correlated error and motor current influence. `reversal.trial` reports directional and field shift before sensor delay. The controller sees only delayed, quantized angle.
+
+## Check vibration before switching motion sensors
+
+For the [pressure damper](../../docs/rev-c/force/DAMPING.md) run `python3 -B -m revc.force.NAME` serially.
+
+1. `damp` screens pressure-derived velocity on the three angular error cases. `trim_damp` checks paired steps on two different groups of loads.
+2. `pressure_modes` compares nonlinear vibration and an independent small-signal calculation. A 25-frame state transition includes actual relative sampling phase. `pressure_modes.dominant` returns growth per second and frequency in Hz.
+3. `hold_search` replays 256 settings on the development fixtures. `hold_margin` checks angular slopes, timing and intermediate loads outside that selection.
+4. `steady` compares the resulting bounded strategy, angle feedback and a trial that fades pressure damping during creep. Run `delicate.replay` with `dict(steady.comparisons())` and `steady.SEED` to inspect failures.
+
+To replay the [friction and current regulation study](../../docs/rev-c/force/PRESLIDE.md), use `python3 -B -m revc.force.NAME` in this order.
+
+1. `drive_damping` screens the current and pressure options with locally elastic friction.
+2. `hold_dynamics` compares the three candidates in 768 nonlinear grips. Read the full rows in `revc/out/force/hold_dynamics.csv`.
+3. `preslide` checks six cases against linear growth and repeats four under explicit switching. Use `hold_dynamics.setup` to recover each schedule, fixture and controller.
+4. `supply_step` injects faults during case 43. Call `supply_step.change` for the complete response. Preserve the cases where the simulated current checks accept damaging force.

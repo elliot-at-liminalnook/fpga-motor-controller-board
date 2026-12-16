@@ -85,3 +85,20 @@ FIELD(plan_ramp, 0.)        // m, estimated range of secondary clearances
 FIELD(plan_light, 0.)       // gain for initial compliance measurement
 FIELD(plan_grade, 0.)       // 1 graded, 2 full uniform support model
 FIELD(plan_pause, 0.)       // m/s, fade following during planned travel
+
+FIELD(rate_share, 0.)       // force-derived share of damping when firmly loaded
+FIELD(rate_stroke, 0.)      // replace that share of velocity at the anchor as well
+FIELD(rate_min, 1.5)        // N, crossfade from here to twice this amount
+FIELD(rate_motion, .002)    // m/s, fade out on intentional motion
+FIELD(rate_scale, 1.)       // nominal compliance correction
+FIELD(rate_cutoff, 440.)    // Hz, two low-pass poles on force rate
+FIELD(rate_slew, .012)      // s, time constant on enabling extra damping
+FIELD(rate_max, .010)       // m/s, bound on force-derived velocity
+FIELD(hold_i, 0.)           // s^-1, optional pressure integral during contact damping
+FIELD(hold_p, 0.)           // direct pressure gain, changes with hold_i
+FIELD(hold_b, 0.)           // N s/m, active damping during firm hold
+FIELD(rate_limit, 0.)       // m/N optional upper bound on attributed elastic motion
+FIELD(rate_creep, 0.)       // m, fade out on unplanned accumulated travel
+FIELD(droop, 0.)            // share of low-bandwidth current control in a steady grip
+FIELD(resist, 1.)           // virtual to nominal resistance, >=1
+FIELD(current_corner, 8.)   // Hz, integral gain / nominal resistance / (2 pi)

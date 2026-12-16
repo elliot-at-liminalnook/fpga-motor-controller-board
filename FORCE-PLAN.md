@@ -34,4 +34,5 @@ Move effort between experiments when results warrant it. Preserve the review win
 
 - The [grip cycle](docs/rev-c/force/GRIP.md), [higher forces](docs/rev-c/force/STRENGTH.md) and [graded support](docs/rev-c/force/GRADED.md) separate motion range, contact geometry, current, heat and pressure precision. Reuse the contact-height and tipping counterexamples.
 - The [paired tests](docs/rev-c/force/ADJUSTMENT.md) challenge small pressure changes before, during and after a strong grip. [Using angle and pressure together](docs/rev-c/force/FOLLOW.md) helped. The comparison exposed dependence on the motor sensor's behaviour under direction changes and noise that persists across samples.
-- Next, separate actual calibration drift from dynamic error and test alternatives to relying on angle near rest. Preserve time for comparisons with the original drive logic, the arm, the independent command monitor, installed cost and final review.
+- [Pressure-derived motion](docs/rev-c/force/DAMPING.md) reduced sensitivity to small reversals. Retain the [friction, supply and unintended current counterexamples](docs/rev-c/force/PRESLIDE.md) during protection work.
+- Next, separate actual calibration drift from dynamic error. Preserve time for comparisons with the original drive logic, the arm, the independent command monitor, installed cost and final review.
