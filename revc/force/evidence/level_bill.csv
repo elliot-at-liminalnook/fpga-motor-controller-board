@@ -1,0 +1,37 @@
+kit,code,pack_amount,lot,use,grams,minutes,source,scope
+carriage,LVCM,413.99,1,1,22.8,5.0,listed,LVCM-013-025-03M. Bare moving coil and body
+carriage,drive_probe,31.0,1,1,10.0,14.0,budget,Bipolar 5 V 0.82 A stage plus conversion and current readback
+carriage,guard,27.0,1,1,6.0,14.0,budget,Separate switch cutoff current comparator terminal measurement and latches
+carriage,logic,11.34,1,1,0.5,0.0,reference,STM32G474VET6 local servo processor allowance
+carriage,witness,2.22,1,1,0.2,0.0,reference,MSPM0G3507SPTR separate monitor allowance
+carriage,harness,23.0,1,1,13.0,16.0,budget,Support electronics wiring interface and vibration mount
+carriage,links,47,1,1,45,26,budget,Differential guide spring and two moving supports
+carriage,park,19,1,1,17,12,budget,Centring latch and stops
+carriage,test,0,1,1,0,24,work,Check leverage guide loss and independent shutdown
+wound_drive,drive_probe,31.0,1,1,10.0,14.0,budget,Bipolar 5 V 0.82 A stage plus conversion and current readback
+wound_drive,guard,27.0,1,1,6.0,14.0,budget,Separate switch cutoff current comparator terminal measurement and latches
+wound_drive,logic,11.34,1,1,0.5,0.0,reference,STM32G474VET6 local servo processor allowance
+wound_drive,witness,2.22,1,1,0.2,0.0,reference,MSPM0G3507SPTR separate monitor allowance
+wound_drive,harness,23.0,1,1,13.0,16.0,budget,Support electronics wiring interface and vibration mount
+wound_drive,links,47,1,1,45,26,budget,Differential guide spring and two moving supports
+wound_drive,park,19,1,1,17,12,budget,Centring latch and stops
+wound_drive,test,0,1,1,0,24,work,Check leverage guide loss and independent shutdown
+wound_drive,D63,1.27,1,2,5.1,7,listed,Two D63-N52 magnets with opposite orientation
+wound_drive,dual_wire,12.83,185.928,10.3581841,3.15874509,25,proxy,AWG32 heavy build 610 ft reel. Length in metres
+wound_drive,retainer,12,1,1,4,10,budget,Former insulation and opposed magnet restraint
+wound_drive,inspect,0,1,1,0,20,work,Check resistance polarity and field versus stroke
+counts,EM2,45.25,1,1,3.0,8.0,listed,EM2-0-2000-N. Mass allowance
+lateral,EM2,45.25,1,1,3.0,8.0,listed,EM2-0-2000-N. Mass allowance
+readers,EM2,45.25,1,2,6.0,8.0,listed,EM2-0-2000-N. Mass allowance
+counts,short_strip,31.24,1,1,0.1,8.0,listed,LIN-2000-1-N. No index
+lateral,short_strip,31.24,1,1,0.1,8.0,listed,LIN-2000-1-N. No index
+readers,short_strip,31.24,1,2,0.2,8.0,listed,LIN-2000-1-N. No index
+counts,home,7.0,1,1,2.0,5.0,budget,Independent origin and count continuity checks
+lateral,home,7.0,1,1,2.0,5.0,budget,Independent origin and count continuity checks
+readers,home,7.0,1,2,4.0,5.0,budget,Independent origin and count continuity checks
+vernier,AEDR,41.26,1,1,0.5,9.0,listed,AEDR-9930EL-102. Verify order code and supply
+vernier,pitch,26.0,1,1,2.0,14.0,budget,Custom 64 micrometre strip plus alignment and homing
+readers,mount,21,1,1,9,24,budget,Align two scales and define the workpiece datum
+optics,module,25,1,2,12,10,proxy,PMW3360 module and lens as price proxy
+optics,tracking,29,1,1,13,32,budget,"Two windows and standoffs. Calibrate motion, delay and texture"
+lateral,fixture,32,1,1,27,24,budget,Translation target on low-drag guided scan fixture

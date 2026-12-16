@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F40 · engineering experiment, December 16 UTC.** Correct both orientation and load imbalance in [a suspended grip](docs/rev-c/force/LEVEL.md). A differential carriage improved 2/24 fixed-finger successes to 19/24 on calibrated objects and 13/24 on tracked surfaces. A wound motor preserved both counts at an estimated $353 saving per pair. Keep the failed pitch controller, lost supply, stale coordinates, geometry exits and missed transport cases. A successful lift ends before unsupported placement.
+
 **D-F39 · engineering experiment, December 16 UTC.** Use [voltage and current to challenge the travel scale](docs/rev-c/force/COIL_MOTION.md) during the probe approach. All 13 coordinated scale and force failures stopped in simulation. The closest lead over an earlier peak-limit crossing was only 0.95 ms. Two weaker force faults escaped. Keep the independent force limit, displacement checks and withdrawal tests.
 
 **D-F38 · engineering experiment, December 16 UTC.** Track [rotation after pickup](docs/rev-c/force/FREE_LIFT.md). Perfect starting alignment passed 14 of 24 guided lifts and 9 of 24 when the guide released. A 1 mm mass offset caused up to 5.01 mm of slip. Test adjustments on both contacts and retain an independent transport screen.

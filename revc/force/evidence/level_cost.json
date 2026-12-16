@@ -1,0 +1,59 @@
+{
+  "inputs": {
+    "assembled": "292bdc2cc34a714efd28fe741a78a129a6f08438f5b269e2a4171562db393453",
+    "bench": "0dd0633c861f6b071c8483d528eacdc68fd4d79d65fcf9fb9bd16a5baf5284c3",
+    "driver": "9114955bf36d983a7d1b6dc1b1f4b37af3a740eb4b3b0bd636c9de7aeaf2306c",
+    "grip": "ab58fa5c546660c3e133f6c4e0fc84de753ce10d462d8a742186161adb3dc981",
+    "hand": "2e94cfe02b3f3fa6967a27ccf0ee1b63b8817b72bc730c2d90102da4d925c69b",
+    "lines": "8059496172def9dc19e1853640fc768a34a011aed948cd60f633307c61957830",
+    "metal": "b2181569cb701840030b5fe0320c63c4563582e5a156364f23e10c98ff9c35b9",
+    "pricing": "1eb0bfff61a143d9f97254ec0fedd2879c330dca150ef561dc1d6f2d42bbb317",
+    "robot": "7d95dd0ea244af42307f80f6744d55f53e11853a47dcc8e4851230a5ea162927",
+    "scale": "1155cda8fbf0834b80f95d656d963baacd5dff4a463f084e24c0740f0b111f0f",
+    "script": "16a9c865a9a5afc146a6315104fdae30ab53307ba4a87c102bc35d76fcc8a5c1",
+    "service": "2cad89f7c2f37f377173bdc278df0bb654ca01b38d61bcc4c75cef01af49c5ee",
+    "signal": "15d77768e1fb7fd2fb1a449ba7539a1805afa9c3ad38db538ba5bfd8e701d18b"
+  },
+  "kits": {
+    "copper": [
+      "wound_drive",
+      "counts",
+      "lateral",
+      "optics"
+    ],
+    "fixed": [],
+    "marked": [
+      "carriage",
+      "vernier",
+      "readers"
+    ],
+    "marked_coarse": [
+      "carriage",
+      "counts",
+      "readers"
+    ],
+    "scan": [
+      "carriage",
+      "vernier",
+      "lateral",
+      "readers"
+    ],
+    "track": [
+      "carriage",
+      "vernier",
+      "lateral",
+      "optics"
+    ],
+    "track_coarse": [
+      "carriage",
+      "counts",
+      "lateral",
+      "optics"
+    ],
+    "wound": [
+      "wound_drive",
+      "vernier",
+      "readers"
+    ]
+  }
+}
