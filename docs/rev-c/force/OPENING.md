@@ -33,3 +33,33 @@ In 56 fault trials we inverted the sign of both stored contributions without cha
 A second calculation using its own uncorrupted copy of the two coefficients and table detected all 56 sign errors on the first frame. It raised no flag on 640 other traces including practice. This check runs after the simulation and does not shut anything down. It uses agreement within 0.00000001 N on the simulated command. It covers only the first 400 computed additions and assumes a correct independent reference. Shared corruption can defeat it. The [unit tests](../../../revc/force/tests/test_opening.py) retain that counterexample.
 
 A separate challenge changed the commanded force by 0.00005 N at frame 247, or 12.35 ms. In all 24 original-grid challenges the plan gate removed both contributions at that frame. The ordinary force loop continued. Preserve [independent physical checks](PERMISSION.md), including travel after loss of permission.
+
+## Three milliseconds of preparation changed the first period
+
+**All 12 fingers passed both starting directions when we explicitly authorized a correction 3 ms early.** Median first-period RMS error on the same 24 starts fell from 0.355 to 0.129 gf. The contact force could still miss by 0.431 gf on a single frame. Only four fingers met the 0.25 gf RMS limit on every one of the 37 cycles in both directions.
+
+[Compare the three starts](index.html#prepare) · [Control logic and test](../../../revc/force/preview.py) · [Recorded starts](../../../revc/force/evidence/preview.csv) · [Faults and hashes](../../../revc/force/evidence/preview.json)
+
+The motor can begin taking up elastic load before the requested wave. We kept the requested force at 4 N until the original frame. The new trial adds 60 earlier samples to the learned correction using the same six practice pairs. An early start counts only if the following three errors are each at most 0.25 gf.
+
+1. The largest absolute deviation from 4 N in the prior 3 ms.
+2. RMS error relative to the original request for the first 20 ms.
+3. RMS error over the combined 23 ms.
+
+| Pad compliance coefficient relative to practice | Largest prior error | Median first-period error | Worst first-period RMS | Prepared, both signs | All 37 cycles, both signs |
+|---|---:|---:|---:|---:|---:|
+| 0.80× | 0.192 gf | 0.122 gf | 0.203 gf | 12/12 | 4/12 |
+| 1.00× | 0.188 gf | 0.129 gf | 0.197 gf | 12/12 | 4/12 |
+| 1.25× | 0.174 gf | 0.106 gf | 0.185 gf | 12/12 | 5/12 |
+
+At the original setting the median RMS over all 23 ms was 0.122 gf. The largest added command before the wave was 1.138 gf. The force on the object differed much less. We independently compare each preparation against exactly the same compliance, direction, initial load and random stream. The zero-preparation controls reproduce the old steady-wave histories. Two articles repeated with four times as many internal steps. First-period RMS moved by at most 0.00089 gf and the early peak by 0.00641 gf, with no decision changes.
+
+These tests use the Arm current function on the host. They revisit the same fingers used to find the startup problem. The change assumes a known schedule, repeated practice on the same finger and permission to act early. A part that cannot tolerate any force variation before the command needs a different strategy. We would not use preparation for a surprise contact.
+
+## Check the added force before it goes to the motor
+
+The preview trial moved a second calculation into the force loop. Before the simulated movement, the supervising side renders its own copy of 460 permitted contributions. The check compares the actual extra request with that table for the 3 ms of preparation and the first 20 ms of motion. It latches off the extra request before applying a mismatch. The primary force loop remains active.
+
+In 12 sign inversions with the correct independent reference, the gate removed the entire wrong contribution on the first affected frame. When we corrupted the reference in the same way the gate missed all 12. The median first-period RMS error fell from 2.017 gf with the shared error to 0.987 gf with the veto. Maximum instantaneous error still reached 2.100 gf after the veto. Earlier motion and load stored in the springs cannot disappear on demand.
+
+The two finer reruns reproduced both outcomes. A separate invalid target 1.75 ms before the nominal start also removed all further additions. [Regression tests](../../../revc/force/tests/test_preview.py) recompute combined RMS, compare the control histories and challenge both kinds of reference. The new check runs in the same process, uses a shared time origin and ends after the first period. It supplies no independent hardware protection.
