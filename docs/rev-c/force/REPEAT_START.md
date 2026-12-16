@@ -4,6 +4,8 @@
 
 [Matched 50 Hz comparison](COMMON.md) · [720 trials](../../../revc/force/evidence/repeat_transfer.csv) · [Training values and signal hashes](../../../revc/force/evidence/repeat_transfer.json) · [Code](../../../revc/force/repeat_transfer.py) · [Rebuild](../../../revc/force/README.md)
 
+The [next experiment](OPENING.md) trained a different correction for the first 80 ms. It exposed a wrong-sign fault that the plan gate alone missed.
+
 ## A short movement needs its own test
 
 The request varies by ±2.039 gram-force (gf) around 4 newtons. It changes every 0.5 ms. Both implementations use a light contact sensor and acceleration correction. The Arm case executes the current calculation as C on the host. The field-programmable gate array (FPGA) case uses clocked Verilog. The host runs the force algorithm in both. This is a model of a scheduled finger in contact. Nothing here senses an unannounced object in advance.

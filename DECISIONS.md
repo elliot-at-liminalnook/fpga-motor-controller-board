@@ -1,5 +1,7 @@
 # Motor controller decision record
 
+**D-F51 · engineering experiment, December 16 UTC.** Check [the actual added correction](docs/rev-c/force/OPENING.md) against a separate authorized reference. Inverting the correction while preserving the target escaped the schedule gate in all 56 injected cases. An offline check caught them with a good reference. On 12 new Arm models, learning the start reduced median first-period error to 0.355 gf but delayed sustained settling. Keep shared corruption and the initial movement in the fault tests.
+
 **D-F50 · engineering experiment, December 16 UTC.** Include the interval after a wrist stops in the [loaded motion test](docs/rev-c/force/LOADED_MOTION.md). A prescribed 25 µm movement lasting 30 ms altered force by up to 0.537 gf with a constant grip. On 78 of 108 signed and unchanged comparisons the largest effect followed the end of motion. Keep both individual force windows and peak checks. The alternate motion history is available only in simulation.
 
 **D-F49 · engineering experiment, December 16 UTC.** Keep [time since pickup](docs/rev-c/force/SETTLING.md) in the precision claim. An extra 200 ms lifted the 0.1 gf score from two to ten of 24 marked grips. Only one of those ten also limited fluctuation to 0.05 gf. Holding the height reference alone gave three. Treat the improvement as a simulation sensitivity until it transfers to other contacts.

@@ -1,0 +1,35 @@
+# Practice improves the first cycle but can make settling slower
+
+**Learning a short correction for the start of the movement cut median first-period error from 0.638 to 0.355 gram-force (gf) on 12 new Arm models.** It also increased the median time to sustained accuracy from 60 to 100 milliseconds (ms). A reversed correction went undetected by the command check. Keep the authorized waveform, the extra motor request and the force at the object as three separate checks.
+
+[696 simulations including practice](../../../revc/force/evidence/opening.csv) · [Signal hashes](../../../revc/force/evidence/opening.json) · [Learning and fault injection](../../../revc/force/opening.py) · [Rebuild](../../../revc/force/README.md)
+
+## The first 5 ms can spend the entire error allowance
+
+We ran the [same 50 Hz command](COMMON.md) around 4 newtons with both starting signs. The reference changes every 0.5 ms. Start with the [average correction from 12 earlier fingers](REPEAT_START.md). Each new finger then practiced the motion in six pairs of positive and negative visits. We used the two indicated forces and the control history. The learner never reads force truth from the object. Each pair gets a new noise stream and the scored attempts get another.
+
+| Median actual RMS error on 24 signed starts | First 5 ms | First 20 ms | First 80 ms | From 80 ms to end | Final 80 ms |
+|---|---:|---:|---:|---:|---:|
+| Stored steady wave | 0.831 gf | 0.638 gf | 0.390 gf | 0.097 gf | 0.095 gf |
+| Also learn the first 80 ms | 0.579 gf | 0.355 gf | 0.218 gf | 0.113 gf | 0.095 gf |
+| Deliberately reverse both corrections | 0.803 gf | 1.760 gf | 1.744 gf | 0.144 gf | 0.091 gf |
+
+Root mean square (RMS) error is the square root of the average squared difference from the held request. For a 0.25 gf limit over 20 ms, **0.50 gf RMS in the first 5 ms spends the entire allowance**, even with perfect tracking afterward. Eighteen of 24 learned starts already exceeded that at 5 ms. The learned start improved all 24 first periods, but only three passed individually. No finger passed with both signs. Eight of the 24 reached the limit on the extra motor command.
+
+The apparent improvement at 80 ms also hides the return to ordinary control. Each 20 ms cycle has its own score. The median end of the last failing cycle moved from 60 to 100 ms. The model continues learning the main wave while the short correction fades. An especially good steady result cannot excuse a larger onset error.
+
+## Learn only from earlier visits
+
+The [stored table](../../../revc/force/opening.hpp) holds 1,600 correction samples at 20 kHz. On each practice pair, subtract the negative-start sensor history from the positive-start history and halve the difference. That removes a shared offset. Align the measured response by the assumed 325 microsecond delay. Smooth the error with a Gaussian kernel of standard deviation 0.9 ms and advance the prior error by 1.945 ms, about 35° of the 50 Hz wave. Add 48% of that prediction for the next visit. Taper the update during the last 40 ms. Clamp the total added force command at ±0.035 N.
+
+These steps require repeatable contact and known timing. In a retest with the contact compliance coefficient scaled to 80% and 125%, median Arm first-period error after learning was 0.324 and 0.362 gf. No device passed both signs. A fourfold refinement on two new articles per controller changed the learned first-period RMS by at most 0.00240 gf and did not change a first-period verdict.
+
+The first four new fingers ran on both the host-compiled Arm current function and the clocked FPGA current logic. On those matched fingers median first-period error fell from 0.627 to 0.402 gf on Arm and from 0.630 to 0.404 gf in logic. The host computed all high-level corrections. Four additional earlier fixtures per implementation reproduce the original unmodified steady-correction histories. No timing or protection implementation is implied.
+
+## A correct target can still produce a wrong correction
+
+In 56 fault trials we inverted the sign of both stored contributions without changing the target or its signed schedule. The original plan and amplitude gates accepted **all 56**. The added request differed from the authorized first cycle by as much as 7.138 gf, even though each signal stayed within its own bound. Scoring only the final four cycles would have missed the onset defect on all 12 new Arm devices.
+
+A second calculation using its own uncorrupted copy of the two coefficients and table detected all 56 sign errors on the first frame. It raised no flag on 640 other traces including practice. This check runs after the simulation and does not shut anything down. It uses agreement within 0.00000001 N on the simulated command. It covers only the first 400 computed additions and assumes a correct independent reference. Shared corruption can defeat it. The [unit tests](../../../revc/force/tests/test_opening.py) retain that counterexample.
+
+A separate challenge changed the commanded force by 0.00005 N at frame 247, or 12.35 ms. In all 24 original-grid challenges the plan gate removed both contributions at that frame. The ordinary force loop continued. Preserve [independent physical checks](PERMISSION.md), including travel after loss of permission.
