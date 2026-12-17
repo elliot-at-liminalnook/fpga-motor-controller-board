@@ -46,3 +46,17 @@ For the original wide cassette the median absolute error in the tiny-change tria
 Of 960 ordinary starts, 635 wide pairs stayed within the historical slip criteria without a qualifying alarm. Six could not start. Of the 319 moving loads, 14 qualified. In 62 trials the static friction capacity at the permitted 7.5 N was below the weight. The separate diagnostic shock produced 169 rescues, but used a different friction rule and earns no credit in the comparison.
 
 In the supplementary comparison all 55 reference rescues and all 30 matched rescues had motion over 20 µm. The system-level interval for matching a rescue spans 41.30–67.86%. In all 25 misses a valid unchanged control and a timely alarm were present. Eighteen loads dipped below 18 mm, 12 failed the speed recovery criterion, 11 moved more than 2 mm and four exceeded 7.5 N. These overlap. A high score for detecting an event would hide the main mechanical problem. See the [separate intervention](INTERVENTION.md).
+
+## The search winner loses capability after reassembly
+
+Use the [separate service sample](HOLDOUT.md) for the selected high-stiffness design. Evaluate another installation of each unit without a second guided repair. Compare the same serials to their own successes. The extra 5,760 pairs here produced 70 successful initial rescues.
+
+| State | Previously usable axes still available of 1,720 | Rescues of 70 | Retention against self | 95% interval |
+|---|---:|---:|---:|---:|
+| Refit, retune | 1,383 | 46 | 75.40% | 72.66–78.02% |
+| Refit with modeled wear, retune | 1,492 | 50 | 80.78% | 78.59–82.91% |
+| Same worn units, transfer old settings | 1,492 | 50 | 80.56% | 78.37–82.68% |
+
+[Service counts](../../revd/evidence/service.json) keep the lost successes even when a different device improves. The refit admitted 65 previously unavailable axes, yielding 1,448 available. The worn version admitted 92. For the old-settings trial those 92 had no prior fit and remained held.
+
+The screening effect is large. Of 472 unavailable axes after refit, 411 had a pad action. Wear reduces the pad stiffness by a modeled factor of exp(−0.06) and also increases gear friction, backlash and sensor memory. Pad actions drop to 245 among 336 unavailable axes but drive check failures rise from one to 22. The wear intervention therefore changes which units make it into operation. It says nothing about useful life. Reusing old constants also loses some jobs that benefited from tuning, such as 56 fewer repeats of the moving demand, even though its average is close.
