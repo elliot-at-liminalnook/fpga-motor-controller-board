@@ -51,3 +51,18 @@ The last two columns are median estimates in N·s/m. The actual shear strains ca
 The [development test](../../revd/polymer.py) uses 96 new pairs (seed 801738613), the faster 440 N/s response and the same diagnostic friction schedule. It produced [2,412 completed cases](../../revd/evidence/polymer.jsonl.gz). With the original 50 µs time step, changing the nominal contact from a simple spring with 2 N·s/m damping to 12 N·s/m increased true rescues from 32 to 55. The medium urethane layer produced 46 with an object shear stiffness equal to the old total and 53 at four times that stiffness. The 200 mm² silicone layer produced 3 and 26 respectively. Neither test measured an actual pad.
 
 At four substeps, 168 selected comparisons agreed on pass or fail but the worst sliding change was 0.753 mm. At 16 substeps three of 36 results changed, with up to 2.282 mm difference. Pair 10 changed in all three tested materials. For medium urethane the estimated minimum height crossed 18 mm from below. The artificially lost energy on pair 9 increased from 0.030 to 0.130 mJ as the step grew finer. This is an adverse result despite vertical energy residual below 2.2 × 10⁻¹⁰ J. An energy ledger can balance even with incorrect switching behavior.
+
+## Resolve the sliding transition before ranking two good coatings
+
+**A numerical transition was responsible for several apparent wins.** The [resolution experiment](../../revd/convergence.py) repeats the old switch and changes it separately from material stiffness, damping and control. Across [5,184 trials](../../revd/evidence/convergence.jsonl.gz), every vertical energy check passed. With the original discontinuous rule, six of 36 verdicts changed between one and 64 substeps. Pair 1 on silicone moved by an additional 18.73 mm at the coarse resolution. Even 16 versus 64 changed three verdicts. Using the same friction coefficient for sliding and sticking made the largest one-to-64 difference 0.00088 mm. This control omits plausible changes in friction.
+
+The alternative tracks an interface strength between zero and one. A resting surface heals toward one. Sliding depletes strength in proportion to absolute sliding speed and inverse characteristic distance. Friction moves between the kinetic and static values with this strength. [Rubino, Rosakis and Lapusta](https://rosakis.caltech.edu/downloads/pubs/2017/192_Understanding_Rubino_Nature%20Comm.pdf) discuss slip weakening and rate effects in a different contact system. That motivates testing competing laws. The lengths and healing times below are our hypotheses for discrimination. None comes from measured fingertip contact.
+
+| Slip length / recovery | Changed verdicts, 16 vs 64 of 36 | Worst slide change, mm | Rescues on silicone / medium / supported at 4× stiffness, each of 96 |
+|---|---:|---:|---:|
+| 5 µm / 30 ms | 0 | 0.00518 | 23 / 53 / 53 |
+| 35 µm / 30 ms | 0 | 0.00081 | 23 / 54 / 54 |
+| 150 µm / 100 ms | 0 | 0.00093 | 29 / 59 / 59 |
+| 35 µm / 1 ms | 0 | 0.04590 | 29 / 77 / 76 |
+
+Each material column uses four substeps on the larger sample and the diagnostic friction change. With the 35 µm / 30 ms law, changing from one to four substeps changed one of 288 verdicts at 4× stiffness and zero of 288 at the original stiffness. Preserve the loss of pair 18 on silicone despite only 0.0024 mm difference in sliding. The change to ordinary object stiffness brought silicone down to one success versus 47 and 48 for the other two. The trend is stronger than the difference between the two alternatives. The study varies vertical contact resolution only. It does not establish convergence of the 20 kHz normal contact or the split between the two models.
