@@ -65,11 +65,12 @@ def population():
     return q
 
 
-def comparison(rows,extra):
+def comparison(rows,extra,reference):
     out={}
     for name in NAMES:
         family,c=R.common(rows[name],rows['reference'])
-        sub=R.supplement(extra[name],extra['reference'])
+        # The zero-win robots must also be in the bootstrap population.
+        sub=R.supplement(extra[name],reference)
         out[name]=dict(tasks=family,ordinary=R.assess(c),extended=R.assess(c,sub),
                        stats=R.diagnostics(rows[name]))
         print(name,'mean',out[name]['extended']['mean'],'lower',out[name]['extended']['lower'])
@@ -93,7 +94,7 @@ def run(mode):
     by_reference={k:on(reference,v) for k,v in (supp|{'reference':r,'balanced':b}).items()}
     f,c=R.common(rows['refit'],rows['balanced'])
     repeat=V.repeated(c,R.supplement(on(success,supp['refit']),b))
-    data=dict(scores=comparison(rows,by_reference),service=dict(tasks=f,ordinary=V.repeated(c),
+    data=dict(scores=comparison(rows,by_reference,r),service=dict(tasks=f,ordinary=V.repeated(c),
                   extended=repeat),population=population())
     print('service',repeat['mean'],repeat['lower'])
     T.check_or_save(T.EVIDENCE/'rematch.json',T.pack(data),mode=='record')

@@ -4,6 +4,13 @@ from revd import results as r
 
 
 class Evidence(unittest.TestCase):
+    def test_sparse_denominator(self):
+        rows=[dict(page=8,pair=i,robot=i//12,jobs={'7':{'success':int(i==23)}})
+              for i in range(24)]
+        np.testing.assert_array_equal(r.supplement(rows[-1:],rows),[[0,0],[1,1]])
+        with self.assertRaisesRegex(ValueError,'incomplete system'):
+            r.supplement(rows[-1:],rows[-1:])
+
     def test_asymmetric(self):
         x=np.zeros((24,2),int)
         x[:12]=1

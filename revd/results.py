@@ -56,6 +56,9 @@ def common(rows,reference):
 
 
 def supplement(rare,reference,origin=min(H.RARE)):
+    T.require(len(reference)>0 and len(reference)%H.PAIRS==0 and
+              all(system(x,origin)==i//H.PAIRS and x['pair']%H.PAIRS==i%H.PAIRS
+                  for i,x in enumerate(reference)), 'incomplete system population')
     T.require(H.keys(rare)==H.keys([x for x in reference if x['jobs']['7']['success']]),
                'conditioned membership')
     out=np.zeros((len(reference)//H.PAIRS,2),int)
