@@ -23,12 +23,12 @@ MINUTES=np.array([0.,4.,2.,4.,8.,3.,6.,10.,0.])
 CASH=np.array([0.,.15,.10,.50,8.,1.50,28.,4.,0.])
 
 
-def repair(z,f,new,newfault,d,worked):
+def repair(z,f,new,newfault,d,worked,modules=MODULE):
     a=d.action
     alter=(a>0)&(a<D.STOP)&worked
     z2=z.copy()
     f2=f.copy()
-    for code,(names,labels) in MODULE.items():
+    for code,(names,labels) in modules.items():
         mask=alter&(a==code)
         for key in names.split():
             z2[key]=np.where(mask if z[key].ndim==1 else mask[:,None],new[key],z2[key])
@@ -43,20 +43,20 @@ def assess(b,z,m,f,s,w,tool):
     return r,D.accepted(m,f,r,w)
 
 
-def series(b,s,w,tool,*,force=None,compliance=.94):
+def series(b,s,w,tool,*,force=None,compliance=.94,assessor=assess,modules=MODULE):
     z=A.variables(b,w)
     m,f=A.construct(z,s,w,force)
-    r,x=assess(b,z,m,f,s,w,tool)
+    r,x=assessor(b,z,m,f,s,w,tool)
     # A separate replacement lot is shared across each robot. The reference
     # weight and machine identity are not magically repaired by changing cells.
     new=replace(b,seed=b.seed+74219,episode=b.episode+1)
     z1=A.variables(new,w)
     z1['skill']=z['skill']
     f1=A.issues(z1,s,w)
-    z2,f2=repair(z,f,z1,f1,r,b.u(701)<compliance)
+    z2,f2=repair(z,f,z1,f1,r,b.u(701)<compliance,modules)
     m2,_=A.realize(z2,s,w,f2)
     retry=replace(b,episode=b.episode+1)
-    r2,y=assess(retry,z2,m2,f2,s,w,tool)
+    r2,y=assessor(retry,z2,m2,f2,s,w,tool)
     attempt=(r.action!=D.READY)&(r.action!=D.STOP)
     final={k:np.where(attempt,y[k],x[k]) for k in x}
     metrics=dict(initial=x,final=final,action=r.action,retest=np.where(attempt,r2.action,r.action),

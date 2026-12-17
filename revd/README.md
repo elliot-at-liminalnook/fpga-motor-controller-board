@@ -25,3 +25,5 @@ The [diagnostic comparison](../docs/rev-d/DIAGNOSIS.md) runs with `QTHREADS=1 re
 Reproduce the [force and angle interventions](../docs/rev-d/SENSING.md) with `QTHREADS=1 QTIMEOUT=4200 revc/force/affordable/team/q python3 -Bm revd.sensing`. For the stored tables alone use `python3 -Bm revd.sensing --summary`. The [selection plan](../docs/rev-d/SEARCH.md) specifies the subsequent experiments.
 
 For the [contact material test](../docs/rev-d/RECOVERY.md), build `revd.fixture` under the heavy lock, run `python3 -Bm unittest revd.tests.test_shear` and serialize `python3 -Bm revd.polymer`. The development run preserves the unstable friction transition and time-step counterexample. Use `--summary` to inspect it quickly.
+
+For the revised [commissioning trial](../docs/rev-d/DIAGNOSIS.md), run `python3 -Bm unittest revd.tests.test_coach` then serialize `python3 -Bm revd.coach`. This reruns model fitting and checks weights and all scoring results. The cartridge, simulated weight and optical procedure have no physical authorization.

@@ -67,6 +67,7 @@ class World:
     group_scale: float=1.
     bad_jig: float=0.
     workflow: str='default'
+    span_band: float=.001 # bounded uniform raw cell full-scale gain tolerance
 
 
 # Assign keys once. Correlation fractions are variance shares, not
@@ -283,7 +284,7 @@ def backing(z,s,f,w,m):
 def sensor(z,s,f,w,m):
     tilt=(.012 if s.capture else .036)*z['angle']+m['settle']/.016
     tilt+=f['unseated']*.12
-    gain=(1.+.001*z['gain']+w.cell_sd*z['amplifier'])*np.cos(tilt)
+    gain=(1.+w.span_band*z['gain']+w.cell_sd*z['amplifier'])*np.cos(tilt)
     gain*=np.where(f['bridge'],.70,1.)
     # A physical obstruction can divert force around the sensing beam
     # only at high force. It disappears on unloading.
