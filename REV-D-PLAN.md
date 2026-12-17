@@ -30,3 +30,5 @@ Compare commercial installed cost below $150 with $100, $75 and $50 stretches, a
 - 19:18 UTC. The [assembly comparison](docs/rev-d/BUILD.md) separates the geometric benefit of a slot from assumed improvements in novice behavior. Keep the captive pivot and wider cassette. Treat the latter's favorable rate as a sensitivity case.
 - 19:27 UTC. The [first diagnostic study](docs/rev-d/DIAGNOSIS.md) identifies common scale error, hidden direction faults and the need for a real output witness. The [sensor comparison](docs/rev-d/SENSING.md) found a stiff spring giving false alarms. Use fresh paired designs for the [search](docs/rev-d/SEARCH.md).
 - 19:49 UTC. [First selection round](docs/rev-d/SEARCH.md) completed all 3,072 trials. Few successes on fixed-friction slides. The independent sensor drawing and [packaging study](docs/rev-d/PACKAGE.md) add an integration check for screws, measuring beam and neighboring drives.
+
+- 20:25 UTC. [Inventory and installed cost](docs/rev-d/COST.md) leave less than a dollar for error in an eight-unit batch. Requiring ten starts puts the target out of reach. Test the assumed sensor sharing and duty cycle before using those estimates.
