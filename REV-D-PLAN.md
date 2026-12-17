@@ -44,3 +44,8 @@ Compare commercial installed cost below $150 with $100, $75 and $50 stretches, a
 - 22:36 UTC. The [supplementary reference](docs/rev-d/PANELS.md) supports family seven with 55 wins. The original wide cassette still misses the family floor. Freeze [a smaller, faster intervention](docs/rev-d/INTERVENTION.md) on independent builds.
 - 22:44 UTC. [Phone camera model](docs/rev-d/OPTICS.md) favors registration in a common plane. Check the optical assumptions before charging a low fixture cost.
 - 22:48 UTC. [Service](docs/rev-d/SERVICE.md) exposed large losses from repeated screening of an untouched stiff pad. Keep the replacement tip accessible without undoing the whole mechanism.
+
+- 22:54 UTC. [Allowing object rotation](docs/rev-d/ROTATION.md) erased the apparent benefit of opposing guide curves. A simulated [false zero](docs/rev-d/DUTY.md) could appear valid after a load was trapped.
+- 23:08 UTC. The [new detector](docs/rev-d/REACTION.md) distinguished most small bumps but failed a faster jolt. Test a response learned from unperturbed lifts in a separate closed-loop trial.
+- 23:12 UTC. [Electrical refinement](docs/rev-d/CURRENT.md) resolved ten integration failures. Keep the low-inductance peak-current counterexample.
+- 23:19 UTC. [Endpoint motion sensors](docs/rev-d/ORIENTATION.md) matched four local instruments for the gentle touch on a rigid row. [Wiring diagnostics](docs/rev-d/REGISTRATION.md) require a separate physical location.

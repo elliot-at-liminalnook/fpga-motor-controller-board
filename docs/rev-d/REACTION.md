@@ -22,3 +22,20 @@ Use seed 193000717 and 128 new pairs from the earlier C manufacturing distributi
 All counts are per 128 trials. Rescues require motion, a valid detection, a clean matched control, acceptable force, current, height, travel, sliding, settling and sensor range. Failing the carry score can mean excess squeeze after an alarm even while the object stays in the air. The vertical sensor screen uses the maximum simulated gross channel reading, including gravity, in the two trials. The local sum approximates two tip sensors with one channel and an 8 g carrier. The shared proposals start with 180 g and a nominal 780 g single-channel range. At 430 g plus a 360 g object the static total alone can exceed that range. A tare does nothing to increase capacity. The paired sensor test does not evaluate torque on an offset beam or independently rotating objects.
 
 Case 0 shows a pre-event reading near 85% of the nominal steady load. With alarm action suppressed the sharpest 1 ms decrease during the bump is near 2.1%, compared with 18.2% during the subsequent friction change. A short difference test could separate them, but requires a gradual-loss challenge and a challenge where the arm acceleration overlaps the slip. The control object can also physically slip during an aggressive movement. Record this separately while keeping the paired rejection.
+
+## Detecting fast changes works only inside a movement envelope
+
+Use 128 fresh pairs, seed 263621873, on the two-stage spring. The [8,960 trials](../../revd/evidence/events.jsonl.gz) pair seven methods across ten settings. The level detector tests a single sample below 94% after subtracting wrist acceleration. The edge version also requires a one-sample decrease exceeding both 6% of the load and 55 mN. The combined version adds a six-sample path below 80%. Run a 440 N/s catch command and a 6 N·s/m linear damping assumption except for the separate material challenge. See [configuration and controls](../../revd/events.py). Keep each unchanged lift as the false-alarm test.
+
+| Perturbation | Level | Edge | Combined |
+|---|---:|---:|---:|
+| Quiet, diagnostic step | 0 / 75 | 0 / 74 | 0 / 74 |
+| Ordinary bump | 128 / 0 | 1 / 74 | 7 / 74 |
+| Bump crossing the change | 128 / 0 | 0 / 67 | 7 / 67 |
+| Harder jolt | 128 / 0 | 46 / 29 | 117 / 7 |
+| Friction fading over 45 ms | 128 / 0 | 0 / 32 | 7 / 42 |
+| Quiet, fixed 55% friction | 0 / 10 | 0 / 8 | 0 / 8 |
+
+Each entry gives **alarms on unchanged surfaces / actual successful rescues**. Some unchanged trials have genuine slides. All seven combined alarms with the ordinary bump happened on controls with motion above 20 µm in the pre-change window. For the harder jolt (0.18–0.36 mm over 55–89 ms), **107 of 117** combined alarms happened without that motion in the window. There were three channel overloads. The edge version had 44 similarly unexplained alarms. This pre-change classification only checks between 1.9 and 2.2 seconds. It does not establish the order of alarm and motion. The difficult result warrants an independent time-of-alarm comparison.
+
+Control on the same 430 g suspended assembly also exceeded the sensor range in 31 paired tests with combined detection. The local comparison avoided that overload but had 123 hard-jolt alarms and three rescues. Even the ordinary combined bump row incurred nine trips and ten over-force events. Use the [lower authority and forecast study](RESPONSE.md) before treating the recovery count as a useful improvement.
