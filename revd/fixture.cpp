@@ -1,6 +1,8 @@
 // Offline D experiment. Keep C's complete motor, instrumentation and contact
 // equations. Only the fixture, supervisor and recorded observations change.
+#include <memory>
 #include "pair.hpp"
+#include "visco.hpp"
 namespace revd {
 using namespace study;
 struct Setup {
@@ -9,11 +11,12 @@ struct Setup {
     double drag, ks, shift, fall_time, tau, noise, trigger, samples;
     double max_request, pulse, duration, delay_ms, drift, leak, gain, base;
     double ms, unload, pattern, bias, kick_limit;
+    Layer polymer;
 };
 struct Extra {
     SamplePair record;
     double shearL,shearR,slipForce,additionalA,sourceJ,heatJ,maxA,marginJ,estimatedR,
-           motorL,motorR,encoderL,encoderR,allowed;
+           motorL,motorR,encoderL,encoderR,allowed,padL,padR,integrator,loss;
 };
 struct Supervisor {
     double level=0.,value=0.,request=0.;
@@ -59,7 +62,12 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
         return touch::Shear{v.pattern,v.ks*k,v.drag,v.kinetic,.12,.55,.12,1.};
     };
     auto ls=skin(v.kL),rs=skin(v.kR);
-    touch::Block block(object,ls,rs);
+    bool alternate=v.polymer.equilibrium>0.;
+    touch::Block original(object,ls,rs);
+    // Construct the alternate only when requested. Both use the exact
+    // same axis implementation and event supervisor.
+    std::unique_ptr<Slide> slide;
+    if(alternate) slide=std::make_unique<Slide>(object,ls,rs,v.polymer);
     touch::Capture s{};
     touch::Motion move{};
     Noise noise(v.seed,17281);
@@ -105,7 +113,8 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
         u.surface_inc=-u.surface_inc;
         auto y=right.step(u);
         estimate=max(x.estimated,y.estimated);
-        s=block.move(move,x.actual,y.actual,0.);
+        s=alternate ? slide->move(move,x.actual,y.actual,0.) :
+                      original.move(move,x.actual,y.actual,0.);
         const double travel=max({abs(x.x),abs(y.x),abs(x.finger),abs(y.finger),
                                   abs(x.carrier),abs(y.carrier)});
         SamplePair row{move.lift,s.height,s.speed,s.center,s.slip_a,s.slip_b,s.floor,
@@ -115,7 +124,8 @@ template<class Axis> void trial(const Program& a,const Program& b,const Setup& v
             x.estimated,x.q};
         emit(Extra{row,s.shear_a,s.shear_b,s.strip_a+s.strip_b,u.current,x.source+y.source,
               x.heat+y.heat,max(x.max_amp,y.max_amp),min(x.margin,y.margin),y.estimated,
-              x.x,y.x,x.encoder,y.encoder,double(allowed)},width,out+i*width);
+              x.x,y.x,x.encoder,y.encoder,double(allowed),s.bulk_a,s.bulk_b,
+              alternate?slide->numerical:0.,s.heat_J},width,out+i*width);
     }
 }
 }

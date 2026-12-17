@@ -16,7 +16,7 @@ import hashlib
 
 CPP=HERE/"fixture.cpp"
 FIELDS=P.FIELDS+("shearL shearR slipForce additionalA sourceJ heatJ maxA marginJ estimatedR "
-                 "motorL motorR encoderL encoderR allowed").split()
+                 "motorL motorR encoderL encoderR allowed padL padR integrator loss").split()
 
 
 @dataclass(frozen=True)
@@ -45,7 +45,8 @@ class Policy:
 
 
 def manifest():
-    return pack(dict(code=digest(CPP),driver=digest(Path(__file__)),C=B.manifest("sim")))
+    return pack(dict(code=digest(CPP),driver=digest(Path(__file__)),
+                     material=digest(HERE/'visco.hpp'),C=B.manifest("sim")))
 
 
 @lru_cache
@@ -89,11 +90,18 @@ def native():
 
 
 def grip(ps,i,seed,settings=Policy(),*,delay=-1.,drop=1.,refine=1,rate=240.,shear=True,
-         objects=None):
+         objects=None,layer=None,object_ratio=1.,slopes=(1.,1.)):
     o=P.bank(seed) if objects is None else objects
     k=o['kobj'][i]
+    material=np.zeros(18)
+    if layer is not None:
+        from .shear import RELAX
+        mod=layer.stiffness()
+        require(settings.drag==0. and not settings.pattern and settings.ks==1. and
+                object_ratio>0. and mod[0]>0. and len(slopes)==2 and min(slopes)>0.,'ambiguous law')
+        material[:]=[mod[0],*(1./RELAX),*mod[1:],object_ratio,*slopes]
     config=np.array([o['m'][i],*o['mu'][i],o['kin'][i],*.8*k,*o['gap'][i],
-                    delay,refine,o['seed'][i],drop,rate,shear,*astuple(settings)],float)
+                    delay,refine,o['seed'][i],drop,rate,shear,*astuple(settings),*material],float)
     require(np.all(np.isfinite(config)) and len(ps)==2,'invalid config')
     a,b=[P.fixture(p,1./ki) for p,ki in zip(ps,k)]
     n=56000 if delay<0 else 84000

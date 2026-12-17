@@ -23,3 +23,5 @@ Replay the [mechanical screen](../docs/rev-d/BUILD.md) with `python3 -Bm revd.fi
 The [diagnostic comparison](../docs/rev-d/DIAGNOSIS.md) runs with `QTHREADS=1 revc/force/affordable/team/q python3 -Bm revd.repair`. The test suite `python3 -Bm unittest revd.tests.test_diagnosis` includes hidden swapped channels, wrong mass, high-load bypass, the thin-guide blind spot and an unrelated second fault. No physical tests occur.
 
 Reproduce the [force and angle interventions](../docs/rev-d/SENSING.md) with `QTHREADS=1 QTIMEOUT=4200 revc/force/affordable/team/q python3 -Bm revd.sensing`. For the stored tables alone use `python3 -Bm revd.sensing --summary`. The [selection plan](../docs/rev-d/SEARCH.md) specifies the subsequent experiments.
+
+For the [contact material test](../docs/rev-d/RECOVERY.md), build `revd.fixture` under the heavy lock, run `python3 -Bm unittest revd.tests.test_shear` and serialize `python3 -Bm revd.polymer`. The development run preserves the unstable friction transition and time-step counterexample. Use `--summary` to inspect it quickly.

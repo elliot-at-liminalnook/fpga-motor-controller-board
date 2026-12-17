@@ -43,3 +43,11 @@ An incompressible bonded layer in simple shear has roughly a third of the tensil
 | Firm urethane | 100 mm² × 3 mm | 7% | 0.96 | 6.83 |
 
 The last two columns are median estimates in N·s/m. The actual shear strains can be far outside small-amplitude measurements. The 59% case is a warning. A soft object can absorb most of the displacement, leaving the damping layer little to do. Keep the original model as one comparison. The proposed layer must sit on a floating shoe with a separate normal load path for the normal contact law to stay unchanged.
+
+## A different contact law finds a numerical trap
+
+**Hold the ranking until the switch from sticking to sliding converges.** The [alternate contact](../../revd/visco.hpp) puts an elastic object surface, a set of seven springs with viscous relaxation and a friction-limited interface in series. The time integrator records loss from discrete integration separately from interface work and viscous heat. It solves the two contact forces and object impulse together while the original motor, normal electronics and control still run at 20 kHz.
+
+The [development test](../../revd/polymer.py) uses 96 new pairs (seed 801738613), the faster 440 N/s response and the same diagnostic friction schedule. It produced [2,412 completed cases](../../revd/evidence/polymer.jsonl.gz). With the original 50 µs time step, changing the nominal contact from a simple spring with 2 N·s/m damping to 12 N·s/m increased true rescues from 32 to 55. The medium urethane layer produced 46 with an object shear stiffness equal to the old total and 53 at four times that stiffness. The 200 mm² silicone layer produced 3 and 26 respectively. Neither test measured an actual pad.
+
+At four substeps, 168 selected comparisons agreed on pass or fail but the worst sliding change was 0.753 mm. At 16 substeps three of 36 results changed, with up to 2.282 mm difference. Pair 10 changed in all three tested materials. For medium urethane the estimated minimum height crossed 18 mm from below. The artificially lost energy on pair 9 increased from 0.030 to 0.130 mJ as the step grew finer. This is an adverse result despite vertical energy residual below 2.2 × 10⁻¹⁰ J. An energy ledger can balance even with incorrect switching behavior.
