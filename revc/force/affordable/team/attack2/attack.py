@@ -284,6 +284,10 @@ def sets():
     S["g"] = {
         "g_lean": dict(rig=lean),
         "g_lean_mild_all": mild,
+        # mild set WITHOUT the 1 kSPS/2 ms converter (frozen 4 kSPS, no latency)
+        "g_mild_all_4ksps": mild | dict(rig=TEMP | dict(resolution=2 * res14)),
+        # mild set with the cheapest procedural fix: tare at the temperature and pose of use
+        "g_lean_mild_fixed": mild | dict(tare_in=dict(mild["use_in"])),
         "g_1ksps": dict(rig=dict(force_period=20)),
         "g_lat2ms": dict(rig=dict(latency=40)),
         # a converter run 4x slower integrates 4x longer: per-sample noise x0.5 (calc, white)

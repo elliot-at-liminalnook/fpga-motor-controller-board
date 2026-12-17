@@ -306,7 +306,7 @@ FIELD(rx_dec,1.)       // decimation of the fit/predict update (MCU form only): 
 FIELD(rx_fault,0.)     // fault injection: 1 A*=rx_fault_k; 2 A=NaN; 3 fit input += rx_fault_v (slip); 4 tau forced 5 s and A*=rx_fault_k; 5 constant output rx_fault_v
 FIELD(rx_fault_k,1.)
 FIELD(rx_fault_v,0.)
-FIELD(rx_guard,0.)     // 1: plausibility guard (finite check, force-error check) -> predictor off for this contact
+FIELD(rx_guard,0.)     // 1: plausibility guard (finite check, force-error check) -> predictor off for this contact; 2: also reject a fit whose first prediction exceeds relax_max
 FIELD(rx_gerr,.03)     // N: force error magnitude that counts as implausible while predicting
 FIELD(rx_gtime,.005)   // s: how long it must persist
 FIELD(dg_on,0.)        // 1: dither only while a request change is recent

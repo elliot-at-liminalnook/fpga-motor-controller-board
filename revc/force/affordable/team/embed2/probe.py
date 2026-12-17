@@ -1,17 +1,26 @@
-"""Scratch probe: steady force offset that a saturated wrong feed-forward holds (simulation)."""
+"""Constant wrong feed-forward vs the hand bound (simulation, Hold job, dev 0-4).
+Writes revc/out/affordable/team/embed2/const_ff.json."""
+import json
 import numpy as np
 from ... import jobs as J
 from .... import finger as f
-from . import bench as B
+from . import bench as B, hand as H
 from .evalx import candidate
-for i in range(3):
+
+GF = .00980665
+want = H.held_error(.002, set_N=1.)["error_gf"]
+rows = []
+w = int(.4 * f.FS)
+for i in range(5):
     case = J.sample(J.POP["development"], i)
-    q = candidate(case, "off")
-    L = q.law
-    print({k: L.get(k) for k in ("omega", "near_rate", "near_newton", "far_newton", "spring", "spring_curve", "model_d")})
-    ys = {a: B.engine(candidate(case, a), 4) for a in ("off", "frozen", "x20", "xm20", "x20_noclamp", "xm20_noclamp")}
-    n = len(ys["off"]); w = slice(n - int(.5 * f.FS), n - int(.05 * f.FS))
-    base = np.mean(ys["off"].actual[w])
-    print(i, {a: round((np.mean(y.actual[w]) - base) / .00980665, 3) for a, y in ys.items()},
-          {a: round(float(np.max(y.actual)), 4) for a, y in ys.items()},
-          {a: round(1e3 * float(np.max(np.abs(y.rx_ff))), 3) for a, y in ys.items()})
+    off = B.engine(candidate(case, "off"), 4)
+    r = dict(device=i, hand_gf=want)
+    for a in ("const_p2", "const_m2", "const_p2+g", "const_m2+g"):
+        y = B.engine(candidate(case, a), 4)
+        r[a + "_shift_gf"] = float(np.mean(y.actual[-w:]) - np.mean(off.actual[-w:])) / GF
+        r[a + "_peak_N"] = float(np.max(y.actual))
+        r[a + "_trip"] = float(np.max(y.rx_off))
+    r["off_peak_N"] = float(np.max(off.actual))
+    rows.append(r)
+    print({k: round(v, 4) if isinstance(v, float) else v for k, v in r.items()})
+(B.OUT / "const_ff.json").write_text(json.dumps(rows, indent=1))

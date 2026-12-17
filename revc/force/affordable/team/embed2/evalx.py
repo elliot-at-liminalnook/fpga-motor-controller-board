@@ -17,7 +17,7 @@ Usage (light <= 120 s, or heavy through team/q):
 Writes revc/out/affordable/team/embed2/runs/<TAG>_<POP>_<START>_<N>.csv
 """
 from __future__ import annotations
-import csv, sys, time
+import csv, os, sys, time
 import numpy as np
 from ... import jobs as J
 from ..final import candidates as K
@@ -66,6 +66,14 @@ GUARD = dict(rx_guard=1., rx_gerr=.02, rx_gtime=.005)
 for _k in [k for k in ARMS if k.startswith(("flip", "x20", "xm20", "nan", "slip", "tau5", "const"))]:
     ARMS[_k + "+g"] = ARMS[_k] | GUARD
 ARMS["frozen+g"] = GUARD
+# rx_guard 2 (added 19:24): also reject a fit whose first prediction exceeds the clamp
+GUARD2 = GUARD | dict(rx_guard=2.)
+for _k in ("flip", "x20", "xm20", "nan", "slip_p5", "slip_m5", "tau5_x5", "const_p2", "const_m2"):
+    ARMS[_k + "+g2"] = ARMS[_k] | GUARD2
+ARMS["frozen+g2"] = GUARD2
+ARMS["f32_12_1k+g2"] = ARMS["f32_12_1k"] | GUARD2
+# the full proposal (19:35): MCU form + guard 2 + dither held 0.1 s then ramped over 1.0 s
+ARMS["proposal"] = ARMS["f32_12_1k"] | GUARD2 | dict(dg_on=1., dg_hold=.1, dg_ramp=1.)
 ARMS["frozen+g3"] = dict(rx_guard=1., rx_gerr=.03, rx_gtime=.005)
 ARMS["f32_12_1k+g"] = ARMS["f32_12_1k"] | GUARD
 ARMS["f32_6_1k+g"] = ARMS["f32_6_1k"] | GUARD
@@ -78,8 +86,11 @@ def pop_seed(pop):
     return J.POP[pop]
 
 
-def candidate(case, arm, condition="bench"):
-    q, _ = K.P_priced(case, condition)
+COND = os.environ.get("EMBED2_COND", "bench")   # a team/final plant condition
+
+
+def candidate(case, arm, condition=None):
+    q, _ = K.P_priced(case, condition or COND)
     return B.from_final(q).modify(law=ARMS[arm])
 
 
@@ -121,7 +132,7 @@ def run(pop, start, n, arms, tag="x", with_ref=True):
             t0 = time.time()
             try:
                 if a == "reference":
-                    q, eng = K.reference(case)
+                    q, eng = K.reference(case, COND)
                 else:
                     q, eng = candidate(case, a), B.engine
                 err = ""

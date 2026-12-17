@@ -15,7 +15,7 @@ static constexpr int MK=24;
 float m_svb[MK]={},m_sbb[MK]={},m_b[MK]={},m_d[MK]={},m_tk[MK]={},m_svv=0.f,m_p=0.f,m_pd=1.f;
 int m_cnt=0,m_K=12;
 double rx_bad=0.,rx_last=0.;
-bool rx_off=false;
+bool rx_off=false,rx_checked=false;
 void rx_faults() {   // embed2 fault injection on the finished fit (deployed code has none)
     if(c.rx_fault==1.) rx_A*=c.rx_fault_k;
     if(c.rx_fault==2.) rx_A=std::nan("");
@@ -94,7 +94,7 @@ double relax_ff(double set,bool opening,double elapsed,double error_f) {
     if(set<c.relax_min || opening || abs(set-rx_ref)>c.relax_jump) {
         rx_ref=set;rx_t=0.;rx_state=0;rx_svv=0.;
         for(int k=0;k<RK;++k) rx_svb[k]=rx_sbb[k]=0.;
-        m_cnt=0;rx_off=false;rx_bad=0.;rx_last=0.;
+        m_cnt=0;rx_off=false;rx_checked=false;rx_bad=0.;rx_last=0.;
         return 0.;
     }
     rx_t+=elapsed;
@@ -105,6 +105,14 @@ double relax_ff(double set,bool opening,double elapsed,double error_f) {
         // is not holding open. Either failure turns the predictor off for the
         // rest of this contact (plain mode 4); it re-arms on the next request.
         if(!std::isfinite(ff) || !std::isfinite(rx_A)) rx_off=true;
+        if(c.rx_guard>=2. && !rx_checked) {
+            // Fit check (rx_guard 2): a fit whose starting prediction already
+            // exceeds the clamp is extrapolating beyond its authority; reject it
+            // before it acts. Catches NaN too (comparison is false).
+            rx_checked=true;
+            const double p0=rx_A*std::exp(-(rx_t-c.relax_t0)/rx_tau);
+            if(!(abs(p0)<=c.relax_max)) rx_off=true;
+        }
         rx_bad=abs(error_f)>c.rx_gerr ? rx_bad+elapsed : 0.;
         if(rx_bad>=c.rx_gtime) rx_off=true;
         if(rx_off) ff=0.;

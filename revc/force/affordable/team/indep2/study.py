@@ -378,6 +378,23 @@ def guard_n20(n=6): return _guardtest("n20", n, GUARD)
 def guard_gm28(n=6): return _guardtest("gm28", n, GUARD)
 
 
+def _guardmild(drive, n):
+    objs = objects(SEED_HELD + 2, n, laws=("exp_mild", "prony_mild", "power_mild"))
+    arms = {"none": {}, "relax": dict(relax=1.), "relax_guard": dict(relax=1., relax_guard=GUARD)}
+    return run(drive, objs, arms=arms, families=("gram",))
+
+
+@job
+def guardmild_n20(n=12): return _guardmild("n20", n)
+@job
+def guardmild_gm28(n=12): return _guardmild("gm28", n)
+@job
+def guardstiff_n20(n=12):
+    objs = objects(SEED_HELD + 1, n, laws=("stiff", "mixed"))
+    arms = {"none": {}, "relax": dict(relax=1.), "relax_guard": dict(relax=1., relax_guard=GUARD)}
+    return run("n20", objs, arms=arms, families=("gram",))
+
+
 def _json(o):
     if isinstance(o, (np.bool_,)):
         return bool(o)

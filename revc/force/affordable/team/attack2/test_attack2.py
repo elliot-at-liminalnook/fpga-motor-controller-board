@@ -151,5 +151,49 @@ class Failures(unittest.TestCase):
         self.assertEqual(run_family(165, "g_lean", 2)["success"], 0)
 
 
+class MoreFailures(unittest.TestCase):
+    def test_ntc_listing_overcorrects_163(self):
+        # thermistor + LISTING tempco on a unit whose true tempco is half: at +20 K the
+        # correction overshoots by -0.39 gf -> Squeeze fails; exact-unit NTC passes.
+        self.assertEqual(run_family(163, "baseline", 5)["success"], 1)
+        self.assertEqual(run_family(163, "fix_a_stale+20_ntc", 5)["success"], 1)
+        self.assertEqual(run_family(163, "fix_a_stale+20_ntc_unit0.5", 5)["success"], 0)
+
+    def test_range_4p6_trips_one_gram_172(self):
+        # One gram peaks ~4.62 N: a 4.6 N reading range trips (graded failure), 5.0 N does not
+        d = run_family(172, "d_range4.6", 3)
+        self.assertEqual(d["success"], 0)
+        self.assertGreaterEqual(d["trip"], 1)
+        self.assertEqual(run_family(172, "d_range5.0", 3)["success"], 1)
+
+    def test_lean_mild_all_touch_stall_162(self):
+        # 1 kSPS + 2 ms + +5 K stale + 5 deg pose + drift + encoder: Touch never touches
+        self.assertEqual(run_family(162, "baseline", 1)["success"], 1)
+        d = run_family(162, "g_lean_mild_all", 1)
+        self.assertEqual(d["success"], 0)
+        self.assertLess(d["peak_N"] / GF, .1)
+
+
+# One known-answer case per impairment whose 96-device run did not MEET the protocol
+# (label, transfer index, family): baseline success 1, impaired success 0 (sim, recorded
+# 19:33 EST from revc/out/affordable/team/attack2/*_160_96.csv by first flip).
+KNOWN = [('a_stale+20', 160, 1), ('a_stale-10', 162, 5), ('a_stale-5', 169, 5),
+         ('b_creepneg3000x', 162, 5), ('z_+0.50gf', 160, 1), ('z_+0.60gf', 160, 1),
+         ('c_m2g_22deg+', 160, 1), ('c_m2g_22deg-', 160, 1), ('c_m2g_90deg+', 160, 1),
+         ('c_m5g_22deg+', 160, 1), ('c_m2g_5deg-', 169, 5), ('c_m2g_10deg-', 162, 5),
+         ('d_range4.6', 165, 3), ('e_hyst_after_grip-', 169, 5), ('e_drift1gfps_d2', 160, 1),
+         ('g_lean', 162, 1), ('g_lean_mild_all', 160, 1), ('g_lean_mild_fixed', 162, 1),
+         ('g_lean_mild_all_rmshalf', 160, 1), ('g_lean_mild_all_neg', 162, 1),
+         ('fix_a_stale+20_ntc_unit0.5', 162, 5)]
+
+
+class KnownFailures(unittest.TestCase):
+    def test_all(self):
+        for lbl, i, k in KNOWN:
+            with self.subTest(label=lbl, device=i, family=k):
+                self.assertEqual(run_family(i, "baseline", k)["success"], 1)
+                self.assertEqual(run_family(i, lbl, k)["success"], 0)
+
+
 if __name__ == "__main__":
     unittest.main()

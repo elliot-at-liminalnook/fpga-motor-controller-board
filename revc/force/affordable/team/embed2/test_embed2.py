@@ -113,7 +113,8 @@ class Authority(unittest.TestCase):
         """Hand (hand.held_error at 1 N): a feed-forward held at +-2 mm/s holds a
         steady force offset of -+v/(omega*comp(1 N)) = 2.36 gf. Sim: Hold job,
         mean force over the last 0.4 s minus plain mode 4, dev 0-2. Tolerance
-        +-0.6 gf (friction, dither and finite settling are not in the hand model)."""
+        +-0.2 gf (8 %; friction, dither and finite settling are not in the hand
+        model). Observed 19:26: 2.29-2.36 gf against 2.36 (const_ff.json)."""
         want = H.held_error(.002, set_N=1.)["error_gf"]
         w = int(.4 * f.FS)
         for i in range(3):
@@ -122,7 +123,7 @@ class Authority(unittest.TestCase):
             for arm, sign in (("const_p2", 1.), ("const_m2", -1.)):
                 y = B.run(candidate(case, arm), case.inputs(4, 0))
                 shift = (np.mean(y.actual[-w:]) - off) / GF
-                self.assertAlmostEqual(shift, sign * want, delta=.6, msg=(i, arm, shift))
+                self.assertAlmostEqual(shift, sign * want, delta=.2, msg=(i, arm, shift))
 
     def test_guard_catches_constant_wrong_output(self):
         """The guard (0.02 N for 5 ms) is below the 0.0232 N the clamped wrong
@@ -134,6 +135,21 @@ class Authority(unittest.TestCase):
             y = B.run(candidate(case, "const_m2+g"), case.inputs(4, 0))
             self.assertEqual(float(np.max(y.rx_off)), 1.)
             self.assertLess(abs(np.mean(y.actual[-w:]) - off) / GF, .5)
+
+    def test_fit_check_rejects_before_acting(self):
+        """rx_guard 2: a slip-contaminated fit (-5 mm/s in the fit input) starts at
+        |p0| ~ 4.9 mm/s > 2 mm/s clamp (calc: constant bias -> longest tau, A ~ bias),
+        so it is rejected at the fit-end tick and the trace is bit-identical to plain
+        mode 4. A clean fit is never rejected on dev 0-2 (trace identical to frozen)."""
+        for i in range(3):
+            case = dev(i)
+            for job, ch in ((3, 1), (3, 0), (4, 0)):
+                off = B.run(candidate(case, "off"), case.inputs(job, ch)).actual
+                g2 = B.run(candidate(case, "slip_m5+g2"), case.inputs(job, ch)).actual
+                self.assertTrue(np.array_equal(off, g2), (i, job, ch))
+                fr = B.run(candidate(case, "frozen"), case.inputs(job, ch)).actual
+                fg = B.run(candidate(case, "frozen+g2"), case.inputs(job, ch)).actual
+                self.assertTrue(np.array_equal(fr, fg), (i, job, ch))
 
 class Dither(unittest.TestCase):
     def test_copper_increment_bounded_by_hand(self):

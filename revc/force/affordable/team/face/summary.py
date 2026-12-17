@@ -18,7 +18,8 @@ PEAK_LIMIT = {1: 2 * GF, 2: .15, 5: 4.4}   # same limits as team/final/evaluate.
 def load(tag, pop=None):
     rows = []
     for p in sorted(OUT.glob(f"rows_*_{tag}.csv")):
-        rows += [r for r in csv.DictReader(open(p)) if pop is None or r["pop"] == pop]
+        with open(p) as fh:
+            rows += [r for r in csv.DictReader(fh) if pop is None or r["pop"] == pop]
     return rows
 
 

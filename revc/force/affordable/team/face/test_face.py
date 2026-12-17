@@ -60,6 +60,24 @@ class Material(unittest.TestCase):
         self.assertAlmostEqual(F.M_DOME_SIL * 1e6, 71.25, delta=.2)
 
 
+class Fidelity(unittest.TestCase):
+    def test_ref_face_is_frozen_p_priced(self):
+        """P_face('REF') must reproduce the frozen P_priced bit for bit (DEV 1, Touch and Squeeze),
+        and a cheap face must differ only in face_* world fields."""
+        from ..final import candidates as K
+        case = c.devices("development", 2)[1]
+        a, ea = F.P_face("REF", case)
+        b, eb = K.P_priced(case)
+        for k in (1, 5):
+            self.assertTrue(np.array_equal(ea(a, k).actual, eb(b, k).actual))
+        d, _ = F.P_face("DRUM_DS30_CUSHION", case)
+        changed = {k for k in set(d.world) | set(b.world) if d.world.get(k) != b.world.get(k)}
+        self.assertTrue(changed and all(k.startswith("face_") for k in changed), changed)
+        self.assertEqual({k: v for k, v in d.law.items() if k != "tare"},
+                         {k: v for k, v in b.law.items() if k != "tare"})
+        self.assertEqual(d.rig, b.rig)
+
+
 class StaticCompression(unittest.TestCase):
     """Simulation vs hand: a linear face under a steady hold compresses F/k."""
 
@@ -116,7 +134,7 @@ class Results(unittest.TestCase):
 
     def test_summary_matches_rows(self):
         from . import summary as S
-        for tag in ("dev", "xfer"):
+        for tag in ("dev", "dev2", "dev3", "xfer", "tol", "xwear", "xhinge"):
             p = OUT / f"summary_{tag}.json"
             if not p.is_file():
                 continue
@@ -124,6 +142,17 @@ class Results(unittest.TestCase):
             fresh = S.summarise(S.load(tag))
             for name, v in stored.items():
                 self.assertAlmostEqual(v["mean"], fresh[name]["mean"], delta=1e-3)
+
+    def test_headline_cushion_transfer(self):
+        """The headline claim: the cushion drum meets the floors on transfer 160-223 and
+        no new peak hazards (fails if the stored result changes)."""
+        p = OUT / "summary_xfer.json"
+        if not p.is_file():
+            self.skipTest("transfer not run")
+        v = json.loads(p.read_text())["DRUM_DS30_CUSHION"]
+        self.assertTrue(v["meets_if_supported"])
+        self.assertEqual(v["new_peak_hazards"], 0)
+        self.assertEqual(v["devices"], 64)
 
 
 if __name__ == "__main__":

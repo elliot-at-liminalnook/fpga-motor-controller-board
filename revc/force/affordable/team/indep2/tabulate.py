@@ -62,7 +62,8 @@ def fmt(d):
 JOBS = ["dev_n20", "dev_gm28", "main_n20", "main_gm28", "wear_n20", "hinge_n20", "wear_gm28",
         "wrongsign_n20", "wrongsign_gm28", "stiff_n20", "stiff_gm28", "slip_n20", "slip_gm28",
         "timingdev_n20", "timing_n20", "timing_gm28", "mild_n20", "mild_gm28",
-        "guarddev_n20", "guard_n20", "guard_gm28", "guardmain_n20", "guardmain_gm28"]
+        "guarddev_n20", "guard_n20", "guard_gm28", "guardmain_n20", "guardmain_gm28",
+        "guardmild_n20", "guardmild_gm28", "guardstiff_n20"]
 
 
 def main():
