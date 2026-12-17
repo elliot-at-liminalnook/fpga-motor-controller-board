@@ -1,0 +1,9 @@
+# Test a shorter, smaller emergency correction on new builds
+
+**Change the response once and measure the cost of getting it wrong.** The [early recovery comparison](RECOVERY.md) favored a faster alarm but showed dangerous overshoot at 7.2 N. The [first population](HOLDOUT.md) exposed loss of height and continued motion even when the detector worked. Leave both populations and the [second study](REWORK.md) untouched.
+
+## Freeze the change before the next comparison
+
+Use the original wide cassette. Keep all physical and commissioning settings. Compare the precision reference, historical response and a response combining the [single-sample trial](../../revd/recovery.py) and a lower cap. The latter uses one 1 kHz sample below 94% of the moving baseline, 1 ms effective observation delay and 440 N/s up to 6.55 N. The cap bisects the prior 6.2 N and 6.9 N trials. Compare with two samples below 88%, 2 ms delay and 240 N/s up to 6.9 N. No current override, added damping or knowledge of the shock. Include unchanged surfaces, delayed placement, the same reference and release constraints. The change applies to all paired jobs. Preserve the original 50% descending threshold. Verify both arms saw identical assemblies, station decisions and single-finger jobs.
+
+Use [this script](../../revd/rapid.py) with seed 376124873 + 49139 × page. The fresh ordinary sample contains 40 systems or 480 pairs on pages 0–3. Pages 8–55 are 480 separate systems. Use all 5,760 reference attempts there and the original success-conditioned rule for family seven only. Retain the [original thresholds](CONTRACT.md). No extension, selection or pooling. Use this test to measure a proposed response, including worse outcomes. It cannot establish physical sensor timing, safe authority or robustness to arm movement.

@@ -41,9 +41,11 @@ def serialize(x):
     return x
 
 
-def paired(ps,i,draw,only=False):
+def paired(ps,i,draw,only=False,*,runner=None):
     o=P.bank(draw)
-    def run(drop=1.,delay=-1.):return P.grip(ps,i,draw,delay=delay,drop=drop,rate=240.)
+    def run(drop=1.,delay=-1.):
+        if runner is not None:return runner(ps,i,draw,delay=delay,drop=drop)
+        return P.grip(ps,i,draw,delay=delay,drop=drop,rate=240.)
     control=run()
     def traction(drop):
         y=run(drop)
@@ -71,7 +73,7 @@ def denied(keys):
     return {str(k):dict(success=0,trip=0,refused=1) for k in keys}
 
 
-def case(label,r,i,draw,page=-1,only=False):
+def case(label,r,i,draw,page=-1,only=False,*,runner=None):
     row=dict(design=label,page=page,pair=i,robot=i//PAIRS,seed=draw,
              mass_g=P.bank(draw)['m'][i]*1000.)
     devices=[]
@@ -85,7 +87,7 @@ def case(label,r,i,draw,page=-1,only=False):
     if any(p is None for p in devices):
         coupled=denied([7] if only else JOINT)
     else:
-        coupled=paired(devices,i,draw,only)
+        coupled=paired(devices,i,draw,only,runner=runner)
     return serialize(dict(row,axes=axes,jobs=coupled))
 
 
