@@ -13,7 +13,6 @@ API = "https://data.mendeley.com/public-api/datasets/4h6ttzh9bf/files/"
 HOST = "prod-dcd-datasets-public-files-eu-west-1.s3.eu-west-1.amazonaws.com"
 FILES = (
     ("a173433a-9aae-4a7c-a69c-67ec9e478673", 25344668, "985108f284a12e3b7fb07c91491afbe597e5385c1551e2199f950619ce8f3ded"),
-    ("6491fc27-d5b3-441d-a12b-028536135691", 6465661, "1476f3e585285b09b876881d47518b9580ee928d42158b2eff19cbbf76343812"),
 )
 
 
@@ -63,3 +62,50 @@ def sheet(archive,number):
             continue
         cells[c.attrib["r"]]=string_table[int(v.text)] if c.get("t")=="s" else v.text
     return cells
+
+# Nominal features from the 15 counterbores. The two sides alternate in
+# the site table, with the same ordering used by each paired X/Y sheet.
+NOMINAL = [10,6, 8,6, 10,8, 10,6, 10,8, 8,6, 10,6, 10,6, 10,8, 8,6, 8,6, 10,8, 8,6, 10,8, 10,6]
+DATA = ROOT/"inputs"
+
+
+def extract(archive):
+    import numpy as np
+    samples = ["part,position,nominal_mm,x_mm,y_mm"]
+    for part in range(1,13):
+        d = sheet(archive,part)
+        ary = np.array([[float(d[f"{c}{r}"]) for c in "BCDE"] for r in range(5,20)]).reshape(30,2)
+        for k,b in enumerate((10,8,6)):
+            average = ary[np.array(NOMINAL)==b].mean(0)
+            for j,a in enumerate(average):
+                if abs(a-float(d[f'C{25+2*k+j}']))>1e-9:
+                    raise ValueError((part,b,j,a))
+        for j,(x,y) in enumerate(ary):
+            samples.append(f'{part},{j+1},{NOMINAL[j]},{x:.3f},{y:.3f}')
+    other = ["site,position,nominal_mm,mean_mm"]
+    d = sheet(archive,14)
+    for i,c in enumerate("EFGHI",1):
+        for j,b in enumerate(NOMINAL):
+            y=float(d[f"{c}{j+7}"])
+            if abs(y-b)>=.6:
+                raise ValueError((i,j,b,y))
+            other.append(f'{i},{j+1},{b},{y:.4f}')
+    return {"bores.csv":samples,"sites.csv":other}
+
+
+def measurements():
+    import numpy as np
+    xy=np.loadtxt(DATA/"bores.csv",delimiter=",",skiprows=1)
+    sites=np.loadtxt(DATA/"sites.csv",delimiter=",",skiprows=1)
+    return (xy[:,3:]-xy[:,[2]]).reshape(12,30,2),(sites[:,3]-sites[:,2]).reshape(5,30)
+
+
+if __name__=="__main__":
+    from .study import check_or_save
+    cli=argparse.ArgumentParser(description=__doc__)
+    cli.add_argument("--fetch",action="store_true")
+    cli.add_argument("--record",action="store_true")
+    opt=cli.parse_args()
+    with source(0,opt.fetch) as archive:
+        for name,lines in extract(archive).items():
+            check_or_save(DATA/name,"\n".join(lines)+"\n",opt.record)
