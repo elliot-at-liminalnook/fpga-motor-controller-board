@@ -21,3 +21,9 @@ Each simulated device uses its actual coupled mechanics, measurements and motor.
 Average the two single-device outcomes for each single-axis task. Score the two-finger tasks once per pair. Evaluate all ten equally, then add 0.20 times the worst quarter's average and 0.08 times each of small adjustments, strength changes and placement. Subtract 0.60 times the share with any trip or exception, 0.20 times the share with travel above 8 mm and 0.30 times the share with a recovery peak above 7.5 N. Subtract 0.002 per dollar of a rough differential allowance. The small penalty breaks close decisions. This is separate from installed cost, which must include labor, replacements, both sensors and infrastructure.
 
 The [sampler](../../revd/shop.py) and [physical effects](BUILD.md) set the search envelope. The [history of failed catches](RECOVERY.md) makes a successful average insufficient. Preserve exceptions, numerical errors, false acceptance of bad builds, overrange, heat trips and any failure of the reference. Final selection uses new populations.
+
+## No candidate in the first round earned a release
+
+[First population](../../revd/evidence/round0.json) · [Per-pair data](../../revd/evidence/round0.jsonl.gz)
+
+All 3,072 matched trials ran. The leading cassette on that screen made 34 of 48 small adjustments and 42 of 48 changes in strength. It passed 22 of 24 lifts and 21 of 24 placements, but failed to rescue any fixed-friction slides. Five pairs exceeded the motion limit somewhere and one exceeded the recovery force limit. Across 768 repeated evaluations per architecture there were only 4, 3, 2 and 1 detected successes for pivot, wide cassette, rack and remote drive. Each involved a moving case. These are related evaluations on the **same 24 objects**. Keep the top designs for further comparison only. The scalar score prioritizes which hypotheses to re-evaluate. It never overrides a violation.
