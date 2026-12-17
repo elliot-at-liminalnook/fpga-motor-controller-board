@@ -37,3 +37,5 @@ Check the [stack](../docs/rev-d/PACKAGE.md) with `python3 -Bm revd.carriage` and
 Run `python3 -Bm revd.installed` to recalculate the [commercial and DIY comparisons](../docs/rev-d/COST.md). Check counts, shared channels, yield and attendance with `python3 -Bm unittest revd.tests.test_installed`. This uses the D coaching and C price ledgers, without requesting new prices.
 
 After the first search, check `python3 -Bm revd.search 1 --summary` for the recorded [search results](../docs/rev-d/SEARCH.md). Run `python3 -Bm revd.room 1` for the [seven motion replays](evidence/room1.json) and `python3 -Bm unittest revd.tests.test_room` for the independent distance bound.
+
+Run the [thermal and repeated-touch study](../docs/rev-d/DUTY.md) with `QTHREADS=1 QTIMEOUT=3200 revc/force/affordable/team/q python3 -Bm revd.duty`. Add `--build` to build only. Then run `python3 -Bm unittest revd.tests.test_duty revd.tests.test_zero`. Read the full population with `python3 -Bm revd.duty --summary`.
