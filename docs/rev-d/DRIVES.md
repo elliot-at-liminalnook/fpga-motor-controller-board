@@ -47,3 +47,21 @@ At 6.9 N the simple 2 N/mm spring uses 3.45 mm. A spring of 1.25 N/mm with a par
 ### A calibration mismatch matters
 
 The C static station compared control settings with a current cap after 200 ms. Its later experiment changed this to 800 ms **after** calibration. Repeating the station selection at 800 ms changed unit 0 of population 702591383 from full load-dependent friction assistance to none. Replaying the original schedule in the D adapter reproduces the original parameter vector exactly. Keep the old and new schedules separate and run the actual deployed settings in future diagnostics.
+
+## Calibrate in the same operating mode as the intended task
+
+[The second screen](../../revd/survey.py) used 64 fresh pairs (seed 230428931), with a separate test station run on every finger. Revision C evaluated friction assistance using a 200 ms delay before limiting hold current, then deployed with 800 ms. Matching the station to 800 ms changed the selected assistance on 10 of 128 fingers. This modest difference belongs in the comparison.
+
+| Experiment | Touch /128 | ±1 gf /128 | Change strength /128 | Lift /64 | Detected rescues / actual slides | Place /64 | Recovery or placement trip /64 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Original station |128|67|92|58|0/22|52|1|
+| Matched station |128|73|96|58|0/22|52|1|
+| Two springs |128|72|118|60|1/22|54|1|
+| Single 3,800 N/m spring |127|94|104|60|0/22|45|1|
+| Smooth rising rate |128|77|115|60|1/22|49|1|
+| Two springs, 6.2 mm 100:1 drum |128|67|114|60|1/22|45|0|
+| Two springs, 7.82 mm 100:1 drum |128|67|113|58|1/22|46|6|
+| Two springs, remote cable |128|63|114|58|1/22|43|10|
+| Two springs, brushless |128|59|118|59|0/23|48|7|
+
+Keep the shorter drum in consideration because it avoided modeled trips here. The trade includes slower take-up and fewer clean placements. The [full set](../../revd/evidence/survey.jsonl.gz) has 17 alternatives, including all negative results. All use the older dispersion model. These subsets omit surprise contact and reference scoring. They cannot establish retained capability. Pair tests impose 55% of initial friction, keeping an unperturbed control. The [extended test rig](../../revd/fixture.cpp) reproduces each field of the original output on pinned reference and candidate examples before changing the recovery policy. Both leave the optional sideways beam input disconnected. A dedicated sensor geometry model is needed to establish cross-axis response.
