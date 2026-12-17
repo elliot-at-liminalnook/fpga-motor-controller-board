@@ -48,3 +48,25 @@ Seed 720822771 generates 288 additional devices. Apply the projected acceleratio
 | Pad 25% lighter / heavier | 95 / 104 | 54 / 53 |
 
 The turn sweeps 0.84 radians in 0.29 seconds. A 1.6 kHz observation is delayed 2.5 ms plus sampling time. The adverse 60 mm offset supplies an unmeasured tangential component of up to 2.96 m/s². This is roughly 1.51 gf on 5 g of mass. The example aligns that acceleration with the sensing axis and isolates this one component. The controller receives exactly the same signal in the colocated and offset runs. All 5,760 jobs executed without trips.
+
+## Two end sensors can serve four axes on a rigid rail
+
+**Interpolate the predicted weight at the finger, after learning each sensor's own orientation.** Placing a sensor at the wrist detects the common motion. During a turn the fingertips can accelerate differently. Two sensors at the ends of a straight rigid rail determine acceleration everywhere on that line at one instant. For a point at a fixed offset r, add angular acceleration crossed with r and angular velocity crossed twice with r to the common acceleration. Both terms are linear in r. The conclusion holds for arbitrary instantaneous angular velocity and acceleration. It fails for independent bending and timing skew. [Madgwick and colleagues](https://doi.org/10.1016/j.mechatronics.2013.04.003) discuss accelerometer arrays for rigid-body motion. This calculation only needs force projections along one fixed row.
+
+[Simulation](../../revd/rail.py) · [Independent finite differences](../../revd/tests/test_rail.py) · [8,640 outcomes](../../revd/evidence/rail.jsonl.gz)
+
+Use seed 511603972. Place four finger bases 22 mm apart on a line 60 mm from the wrist. Fit each unloaded bridge's weight independently against the three outputs of each sensor on six faces. Interpolate the resulting two scalar predictions. Use 1,600 samples/s, 2.5 ms latency, ±2 g clipping, nominal 1.8 milli-g noise and 0.65 mm sensor placement scatter. Rotate 0.84 radians over 290 ms, starting at 115 ms in each motion. Share the rotation across each four-axis group. Vary the sensor orientation, gain, offset, pad sensitivity and initial gravity. Score all 288 starts per job after clipping checks.
+
+| Input used | Gentle touch | Delicate to strong and back |
+|---|---:|---:|
+| Wrist | 126 | 111 |
+| Center of rail | 177 | 143 |
+| Closer end only | 202 | 179 |
+| Endpoints, use same fit on both | 228 | 171 |
+| Endpoints, separate fits | 281 | 235 |
+| One at each finger base | 281 | 234 |
+| End labels exchanged | 96 | 72 |
+| Both delayed to 8 ms | 254 | 213 |
+| Unobserved 0.1 mm vibration at 26 Hz | 25 | 8 |
+
+Exactly the same 281 approaches worked with the paired and individual sensors. On the strength change two trials gained and one lost when sharing. A faster 170 ms turn clipped six paired approach readings and nine paired strength-change traces. This assumes motion on the same rail and a specific force model after calibration. The 26 Hz displacement has peak acceleration 2.67 m/s². Locate the sensors close to the contact row and check for relative modes before claiming the [shared price](COST.md).
