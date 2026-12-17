@@ -32,3 +32,5 @@ Compare commercial installed cost below $150 with $100, $75 and $50 stretches, a
 - 19:49 UTC. [First selection round](docs/rev-d/SEARCH.md) completed all 3,072 trials. Few successes on fixed-friction slides. The independent sensor drawing and [packaging study](docs/rev-d/PACKAGE.md) add an integration check for screws, measuring beam and neighboring drives.
 
 - 20:25 UTC. [Inventory and installed cost](docs/rev-d/COST.md) leave less than a dollar for error in an eight-unit batch. Requiring ten starts puts the target out of reach. Test the assumed sensor sharing and duty cycle before using those estimates.
+
+- 20:43 UTC. [Search complete](docs/rev-d/SEARCH.md) across 8,960 coupled trials. Freeze [candidate definitions](revd/nominees.json), including commissioning and wear interventions, for [the separate lifecycle comparison](docs/rev-d/HOLDOUT.md).

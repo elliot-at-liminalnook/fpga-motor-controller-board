@@ -44,3 +44,18 @@ All 3,840 second-round trials ran. The leading [cassette](../../revd/evidence/ro
 The last two also failed the speed test. [Per-trial evidence](../../revd/evidence/room1.json) preserves the cases. A resting object on the floor can pass a speed test, which is why height matters. For the ideal budget imagine a rigid object beginning to slide on both sides. For t seconds the pinch stays at 4.5 N, giving downward acceleration a. Then it jumps immediately to 7.5 N, giving an upward braking acceleration b. Distance is (a + a²/b)t²/2. Solve for 2 mm. A [separate work calculation](../../revd/tests/test_room.py) checks the result. Real motion includes skin deformation and a changing force. This is an illustrative timing budget for the stated case. It cannot establish a safe delay.
 
 On pair 6 a fully sliding load can still return 4.5/5.049 = 89.1% of weight. A level alarm below 88% can be blind even after slip. On pair 19 the drop is much easier to see, while overshoot becomes the problem. Test threshold changes and force shaping separately. A control that silences the detector to hide a violation loses this family.
+
+## Freeze the leading four mechanisms for unseen tests
+
+The [third comparison](../../revd/evidence/round2.json) reran 16 finalists on 128 fresh pairs each. All 2,048 [individual cases](../../revd/evidence/round2.jsonl.gz) ran. The leading designs changed. For example cassette 016 went from two to 16 pairs with trips as the challenge changed. The number identifies a candidate within its generation. The analytic [headroom table](../../revd/evidence/room2.json) for the new leader has 23 objects between the starting and sliding limits. Its two strict successes both involved real motion, on pairs 5 and 29. It encountered 35 moving objects.
+
+| Mechanism and finalist | Valid pair builds | Small steps /256 | Strength /256 | Lift /128 | Place /128 | Detected rescue /128 | Pairs tripped | Pairs over travel |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| Cassette 014 | 128 | 161 | 218 | 124 | 119 | 2 | 2 | 22 |
+| Pivot 018 | 128 | 148 | 214 | 124 | 118 | 1 | 3 | 22 |
+| Remote 019 | 128 | 193 | 214 | 124 | 113 | 0 | 14 | 22 |
+| Rack 013 | 116 | 150 | 210 | 112 | 100 | 0 | 11 | 21 |
+
+At **20:43 UTC** freeze these [ten D configurations](../../revd/nominees.json) before testing the [separate comparison populations](HOLDOUT.md). The best training score selected cassette 014. It combines a 6.2 mm effective drum, 100.37:1 gearing, a 25.07 mm nominal elastic length and a spring adding about 5,198 N/m after 0.622 mm. The fitted backing scale is 2.263, encoder resolution 4,096, guide gauge 0.1261 mm, grip approach 70.75 mm/s and hold 0.318 A. These are simulated setpoints. Carry the cost of a full 14-bit reader even in reduced-resolution tests. A 0.125 mm nominal alternative rounds the geometry and restores 14-bit readout. This bundled intervention cannot isolate a resolution effect. The original wide guide with the default control is an additional control.
+
+Include the leading cassette before correction, after a refit, with wear and with stale tuning after wear. D uses a 0.49 Ω electrical path and the physical screening method. All searches used the earlier series resistance. Keep the original C controls on their archived assumptions. Use the frozen [nomination code](../../revd/nominate.py) and the exact settings in its output rather than rounded text.
