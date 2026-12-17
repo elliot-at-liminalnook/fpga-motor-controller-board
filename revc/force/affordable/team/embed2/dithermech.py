@@ -53,8 +53,34 @@ def run(n=4):
     return rows
 
 
+
+def gate_shift(n=8, arms=("dg_0.05", "dg_0.1", "dg_0.3", "nodither", "dg_0.1r0.3", "dg_0.1r1.0")):
+    """Force shift caused by switching the dither off in a hold (simulation):
+    mean force over the last 0.4 s of the One-gram change-0 run (no pulse; job 3,
+    after BASE+2*PULSE the request is still 4.5 N) and of Hold, arm minus frozen, gf."""
+    out = []
+    for i in range(n):
+        case = J.sample(J.POP["development"], i)
+        ref3 = B.engine(candidate(case, "frozen"), 3, 0)
+        ref4 = B.engine(candidate(case, "frozen"), 4)
+        row = dict(device=i)
+        for a in arms:
+            q = candidate(case, a)
+            y3 = B.engine(q, 3, 0)
+            y4 = B.engine(q, 4)
+            w = int(.4 * f.FS)
+            row[a + "_onegram_gf"] = float(np.mean(y3.actual[-w:]) - np.mean(ref3.actual[-w:])) / .00980665
+            row[a + "_hold_gf"] = float(np.mean(y4.actual[-w:]) - np.mean(ref4.actual[-w:])) / .00980665
+        out.append(row)
+    return out
+
+
 if __name__ == "__main__":
-    rows = run(int(sys.argv[1]) if len(sys.argv) > 1 else 4)
-    (B.OUT / "dithermech.json").write_text(json.dumps(rows, indent=1))
+    if len(sys.argv) > 1 and sys.argv[1] == "shift":
+        rows = gate_shift(int(sys.argv[2]) if len(sys.argv) > 2 else 8)
+        (B.OUT / "gate_shift.json").write_text(json.dumps(rows, indent=1))
+    else:
+        rows = run(int(sys.argv[1]) if len(sys.argv) > 1 else 4)
+        (B.OUT / "dithermech.json").write_text(json.dumps(rows, indent=1))
     for r in rows:
         print({k: (round(v, 4) if isinstance(v, float) else v) for k, v in r.items()})

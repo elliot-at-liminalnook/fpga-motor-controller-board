@@ -109,6 +109,32 @@ class Authority(unittest.TestCase):
             self.assertGreater(nc, cl)
 
 
+    def test_constant_feedforward_matches_hand_bound(self):
+        """Hand (hand.held_error at 1 N): a feed-forward held at +-2 mm/s holds a
+        steady force offset of -+v/(omega*comp(1 N)) = 2.36 gf. Sim: Hold job,
+        mean force over the last 0.4 s minus plain mode 4, dev 0-2. Tolerance
+        +-0.6 gf (friction, dither and finite settling are not in the hand model)."""
+        want = H.held_error(.002, set_N=1.)["error_gf"]
+        w = int(.4 * f.FS)
+        for i in range(3):
+            case = dev(i)
+            off = np.mean(B.run(candidate(case, "off"), case.inputs(4, 0)).actual[-w:])
+            for arm, sign in (("const_p2", 1.), ("const_m2", -1.)):
+                y = B.run(candidate(case, arm), case.inputs(4, 0))
+                shift = (np.mean(y.actual[-w:]) - off) / GF
+                self.assertAlmostEqual(shift, sign * want, delta=.6, msg=(i, arm, shift))
+
+    def test_guard_catches_constant_wrong_output(self):
+        """The guard (0.02 N for 5 ms) is below the 0.0232 N the clamped wrong
+        output holds at 1 N, so it must trip and end near plain mode 4 (< 0.5 gf)."""
+        w = int(.4 * f.FS)
+        for i in range(3):
+            case = dev(i)
+            off = np.mean(B.run(candidate(case, "off"), case.inputs(4, 0)).actual[-w:])
+            y = B.run(candidate(case, "const_m2+g"), case.inputs(4, 0))
+            self.assertEqual(float(np.max(y.rx_off)), 1.)
+            self.assertLess(abs(np.mean(y.actual[-w:]) - off) / GF, .5)
+
 class Dither(unittest.TestCase):
     def test_copper_increment_bounded_by_hand(self):
         """Hand: the 3 N dither adds 0.5*I^2*R = 45 mW if uncorrelated with the DC

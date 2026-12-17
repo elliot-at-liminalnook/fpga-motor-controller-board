@@ -55,7 +55,16 @@ ARCHS = {
                  "H150_stock_priced", "econ row; motor model is the Pololu 150:1 proxy"),
     "n20_lean_enc": (dict(n20_hall=1, **ENC, load_3132=1, **LINK), BOARD_DC, 60, 10,
                      "H150_enc_priced", "n20_lean + motor-shaft MT6701 (magnet fit unverified)"),
+    "n20_lean_enc_cc": (dict(n20_hall=1, **ENC, load_commodity_1kg=1, **LINK), BOARD_DC, 60, 10,
+                        "H150_enc_priced_commodity_cell", "n20_lean_enc with the Adafruit 4540 1 kg cell"),
+    "n20_lean_enc_cc_pin": (dict(n20_hall=1, **ENC, load_commodity_1kg=1,
+                                 **{k: v for k, v in LINK.items() if k != "flexure_pivot"}),
+                            BOARD_DC, 60, 10, "not simulated (F6 tests the pin on the FIT0483)",
+                            "n20_lean_enc_cc without the steel flexure pivot"),
 }
+ARCHS["micro_lean_enc_cc_pin"] = (
+    {k: v for k, v in ARCHS["micro_lean_enc_cc"][0].items() if k != "flexure_pivot"}, BOARD_DC, 60, 10,
+    "F6_fit0483_priced_plain_pivot (Phidgets cell)", "micro_lean_enc_cc without the steel flexure pivot")
 
 DW = dict(station="dead_weight", calib_min=6.2)      # econ's calib dead-weight station
 

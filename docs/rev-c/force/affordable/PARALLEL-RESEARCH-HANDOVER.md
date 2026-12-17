@@ -19,7 +19,7 @@ All hardware release gates stay open. No PCB, purchase, programming, fabrication
    130 successes. In absolute terms the cheap design completed One gram on 161 devices against the
    reference's 130. The [protocol](PROTOCOL.md) labels this a model match, not evidence that either
    device is reliable enough to use. The run gave every unit exact calibration constants; item 5 shows the
-   deployable recipe brings One gram to the edge of its floor.
+   deployable recipe brings One gram near its floor.
 2. **The design costs $140–$159 per accepted hinge** in a batch of eight on the protocol's full
    boundary (econ calculation; labor, station and printed parts are allowances). The reference costs
    $923.23 on the same boundary. The design uses an N20 10:1 gearmotor ($27.45, Pololu 3071), a printed
@@ -47,12 +47,17 @@ All hardware release gates stay open. No PCB, purchase, programming, fabrication
    breakaway test for geared drives. Without the gain point, retention fell to about 30% under
    realistic sensor spread. Storing the constants in the actuator matters: a swapped calibration file
    performed as badly as no calibration. The frozen comparison gave every candidate ideal per-unit
-   constants (gain error +0.5%). **With realistic unit spread and only the priced recipe, the result
-   is borderline.** On 96 transfer devices the [spread attack](team/SPREAD.md) gave 94.0% [91.2, 96.5],
-   against 96.7% for the same devices with ideal constants. One gram kept 37 of 50 reference successes
-   (74%), one case under the 75% floor. Perfect identification of the same spread units scored 94.8%,
-   so the recipe loses only 0.8 points; the spread itself costs about 2 points. The spreads are calib's
-   assumed allowances, not measured N20, capstan or cell variation.
+   constants (gain error +0.5%). **With realistic unit spread and only the priced recipe, One gram sits near its
+   floor.** The frozen recipe is one station gain point, a power-up breakaway test and the fixed
+   3 N dither. Over 192 transfer devices with calib's assumed spread it keeps 94.2% [92.3, 96.0],
+   but One gram keeps 77.8% [69.2, 85.9] of the reference's successes. The chance that One gram is
+   truly under 75% is about 0.24 ([SPREAD.md](team/SPREAD.md), [CALIB2.md](team/CALIB2.md)). Scaling
+   dither to each unit's band does not help (74% on the first 96). A 1.4 s station self-test lifts
+   One gram to 81.8% [73.6, 89.0], with about a 0.05 chance of being under the floor. The self-test
+   runs the unit's own law at 4.5 N against the station stop and drops the load-friction
+   feed-forward if ripple exceeds 5 gf. It costs about $0.02 per hinge. Most remaining losses are a
+   marginal 2.3–3.6 gf ripple that true constants do not fix either. The spreads are calib's assumed
+   allowances, not measured N20, capstan or cell variation.
 6. **Real mechanics, both hazards and opportunities, were missing from the reference model.** The
    frozen bench gives both fingers a frictionless output hinge. Realistic ball-bearing friction
    (about 4 mN at the pad, a calculation from published bearing data) cut the reference's own One-gram

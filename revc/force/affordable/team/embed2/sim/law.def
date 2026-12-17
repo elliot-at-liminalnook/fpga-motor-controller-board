@@ -303,7 +303,7 @@ FIELD(relax_max,.002)
 FIELD(rx_impl,0.)      // 0 frozen double fit; 1 MCU form: float32, recursive decay table, rx_grid taus, fit sample every rx_dec calls
 FIELD(rx_grid,12.)     // number of tau grid points (MCU form only), log-spaced .02..5 s
 FIELD(rx_dec,1.)       // decimation of the fit/predict update (MCU form only): 4 = 1 kHz
-FIELD(rx_fault,0.)     // fault injection: 1 A*=rx_fault_k; 2 A=NaN; 3 fit input += rx_fault_v (slip); 4 tau forced 5 s and A*=rx_fault_k
+FIELD(rx_fault,0.)     // fault injection: 1 A*=rx_fault_k; 2 A=NaN; 3 fit input += rx_fault_v (slip); 4 tau forced 5 s and A*=rx_fault_k; 5 constant output rx_fault_v
 FIELD(rx_fault_k,1.)
 FIELD(rx_fault_v,0.)
 FIELD(rx_guard,0.)     // 1: plausibility guard (finite check, force-error check) -> predictor off for this contact
@@ -312,3 +312,4 @@ FIELD(rx_gtime,.005)   // s: how long it must persist
 FIELD(dg_on,0.)        // 1: dither only while a request change is recent
 FIELD(dg_hold,.3)      // s: dither stays on this long after the last request change
 FIELD(dg_eps,.0005)    // N: request change that counts as a change
+FIELD(dg_ramp,0.)      // s: linear ramp-down of the dither after dg_hold (0 = switch off)

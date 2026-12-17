@@ -48,6 +48,7 @@ def main():
     a.add_argument("--faces", default="REF,RIGID")
     a.add_argument("--tag", default="")
     a.add_argument("--noref", action="store_true")
+    a.add_argument("--condition", default="bench", choices=K.CONDITIONS)
     g = a.parse_args()
     assert g.pop in ("train", "tune", "development", "transfer"), "no choice/final population"
     if g.pop == "transfer":
@@ -56,12 +57,13 @@ def main():
     rows = []
     t0 = time.time()
     for case in c.devices(g.pop, g.n, g.start):
-        designs = ([] if g.noref else [("reference", K.reference)]) + \
-                  [(n, (lambda cs, n=n: F.P_face(n, cs))) for n in names]
+        cnd = g.condition
+        designs = ([] if g.noref else [("reference", lambda cs: K.reference(cs, cnd))]) + \
+                  [(n, (lambda cs, n=n: F.P_face(n, cs, cnd))) for n in names]
         for name, make in designs:
             for r in score(make, case):
                 rows.append(dict(pop=g.pop, device=case.index, material=case.material,
-                                 design=name) | r)
+                                 design=name, condition=cnd) | r)
         print(case.index, round(time.time() - t0, 1), flush=True)
     tag = g.tag or "x"
     c.save_csv(OUT / f"rows_{g.pop}_{g.start}_{g.n}_{tag}.csv", rows)

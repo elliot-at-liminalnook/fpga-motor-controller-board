@@ -149,6 +149,9 @@ def _slip_detector(f):
                 ctl.mode = np.where(back[:, None], 0, ctl.mode)
                 ctl.integ = np.where(back[:, None], 0., ctl.integ)
                 st["pos_on"] &= ~back; st["pos_done"] |= back
+        if getattr(f, "reflex_ki", 0.) and st["alarm"].any():
+            # after an alarm, switch every alarmed case to the stiffer integral gain
+            ctl.ki = np.where(st["alarm"][:, None], f.reflex_ki, f.ki)
         if st["alarm"].any():
             reflex = np.minimum(getattr(f, "reflex_to", 7.3), np.maximum(ctl.Ft * 1.6, ctl.Ft + 2.))
             a = st["alarm"][:, None]
@@ -414,13 +417,22 @@ def event_ratio(o):
     return rg.uniform(R_LO, R_HI, len(o["m"]))
 
 
-def score7b(f, o, t_end_after=.6):
+N_REF, RC_LO, RC_HI = 5.0, 1.15, 1.30   # family 7c: design-independent severity
+
+
+def score7b(f, o, t_end_after=.6, absolute=False):
+    """absolute=False (7b): severity relative to each design's own squeeze at the event.
+    absolute=True (7c): post-event static capacity = m g / r at a FIXED 5 N per side,
+    r ~ U(1.15, 1.30), the same for every design (paired); any design squeezing
+    <= 5.75 N must slip."""
     r_ev = event_ratio(o)
+    if absolute:
+        r_ev = RC_LO + (r_ev - R_LO) / (R_HI - R_LO) * (RC_HI - RC_LO)
     info = {}
 
     def event(sim, t):
         if abs(t - T_EV) < DT / 2:
-            cap = (sim.mu_s * sim.N).sum(1)                  # true static capacity now
+            cap = (sim.mu_s * (N_REF if absolute else sim.N)).sum(1)   # static capacity
             drop = np.minimum(o["m"] * G / (r_ev * np.maximum(cap, 1e-9)), 1.)
             sim.mu_s *= drop[:, None]; sim.mu_k *= drop[:, None]
             info["drop"] = drop; info["N_ev"] = sim.N.mean(1).copy()
@@ -460,8 +472,9 @@ def score7b(f, o, t_end_after=.6):
     succ = s["success"] & ctrl_ok
     need_k = info["need_k"]
     feasible = need_k <= 7.3          # manip's reflex ceiling (protocol cap 7.5 N)
-    lat = np.where(np.isfinite(s["t_alarm"]) & np.isfinite(s["onset"]),
-                   (s["t_alarm"] - s["onset"]) * 1e3, np.inf)
+    ok = np.isfinite(s["t_alarm"]) & np.isfinite(s["onset"])
+    lat = np.full(len(ok), np.inf)
+    lat[ok] = (s["t_alarm"][ok] - s["onset"][ok]) * 1e3
     return dict(success=succ, slip_pass=s["success"], false_alarm=c["alarm"], control_ok=ctrl_ok,
                 detected=s["alarm"], latency_ms=lat, onset_s=s["onset"], slide_mm=s["slide_mm"],
                 recovered=s["recovered"], clear=s["clear"], peak_N=s["peak_N"],
@@ -471,3 +484,4 @@ def score7b(f, o, t_end_after=.6):
 
 
 SCORERS["7b"] = score7b
+SCORERS["7c"] = lambda f, o: score7b(f, o, absolute=True)

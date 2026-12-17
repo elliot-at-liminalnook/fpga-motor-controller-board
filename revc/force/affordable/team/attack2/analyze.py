@@ -18,7 +18,12 @@ def main():
         for lbl in S:
             p = A.OUT / f"{lbl}_{A.START}_{A.N}.csv"
             if p.is_file():
-                res[lbl] = A.summary(ref, A.read(p), lbl)
+                cache = A.OUT / f"sum_{lbl}.json"
+                if cache.is_file() and cache.stat().st_mtime > p.stat().st_mtime:
+                    res[lbl] = json.loads(cache.read_text())
+                else:
+                    res[lbl] = A.summary(ref, A.read(p), lbl)
+                    cache.write_text(json.dumps(res[lbl], default=str))
     base = res.get("baseline")
     lines = ["| Impairment | Mean retention [95% CI] | Verdict | " +
              " | ".join(SHORT[k] for k in FAM) + " | Family that drops most | Trips/exc/new hazards |",

@@ -176,6 +176,8 @@ class Law:
     relax_T: float = .15
     relax_max: float = .002
     relax_sign: float = 1.     # failure-mode hook: -1 feeds the fit forward with the wrong sign
+    relax_guard: float = 0.    # indep2 PROPOSAL (not in learn's design): if > 0, discard the fit
+                               # when residual/sum(v^2) exceeds this (a poor exponential fit)
     # indep2: gated creep (control, BULLETIN 17:44/17:57)
     creep_ki: float = 0.
     creep_max: float = .001
@@ -395,11 +397,15 @@ class Batch:
                         kb = np.argmin(r, axis=1); ii = np.arange(N)
                         rx_tau = np.where(done, rx_grid[kb], rx_tau)
                         rx_A = np.where(done, rx_svb[ii, kb] / np.maximum(rx_sbb[ii, kb], 1e-300), rx_A)
+                        frac = r[ii, kb] / np.maximum(rx_svv, 1e-300)
+                        rx_A = np.where(done & (c['relax_guard'] > 0) & (frac > c['relax_guard']), 0., rx_A)
                         rx_state = np.where(done, 2, rx_state)
                         if self.trace_A is None:
                             self.trace_A = np.full(N, np.nan); self.trace_tau = np.full(N, np.nan)
+                            self.trace_r = np.full(N, np.nan)
                         self.trace_A = np.where(done, rx_A, self.trace_A)
                         self.trace_tau = np.where(done, rx_tau, self.trace_tau)
+                        self.trace_r = np.where(done, frac, self.trace_r)
                     pred = (rx_state == 2) & ~fit
                     ff = np.clip(c['relax_sign'] * rx_A * np.exp(-(rx_t - c['relax_t0']) / rx_tau),
                                  -c['relax_max'], c['relax_max'])

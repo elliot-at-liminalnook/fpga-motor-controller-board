@@ -67,9 +67,22 @@ STEPS = [
      DW, None, "F4_fit0483_priced_commodity_cell", "cell hysteresis 2.5x (TAL220F sheet), no per-part datasheet"),
     ("+ robot of 48 hinges shares boards, supply, cutoff, host", "micro_lean_enc_cc", None,
      replace(DW, robot=48), None, "F4_fit0483_priced_commodity_cell", "a single fault domain twice as large; nothing in the bench"),
-    ("+ plain printed pin pivot instead of the steel flexure", "micro_lean_enc_cc",
-     {"flexure_pivot": "print_part"}, replace(DW, robot=48), None, "F6_fit0483_priced_plain_pivot",
-     "output friction (4 mN assumed, optimistic); F6 simulated with the Phidgets cell"),
+    ("+ plain printed pin pivot instead of the steel flexure", "micro_lean_enc_cc_pin",
+     None, replace(DW, robot=48), None, "F6_fit0483_priced_plain_pivot",
+     "0.44 N pin friction at the pad (mech calc, plain printed bushing); F6 simulated with the Phidgets cell"),
+    ("N1 Waveshare N20 150:1 ($6.99) + 12-bit motor enc + priced mechanics, dead-weight station",
+     "n20_lean_enc", None, DW, None, "H150_enc_priced",
+     "motor modelled as the Pololu 150:1 HPCB (eta 0.58); Waveshare lists only stall >= 1.2 kg cm (eta >= 0.23)"),
+    ("N1 with the Waveshare worst-case efficiency bound (eta 0.23, 30 N dither)", "n20_lean_enc", None,
+     DW, None, "H150_enc_waveshare_worst", "same price; tests the datasheet lower bound"),
+    ("N2 = N1 + commodity 1 kg cell", "n20_lean_enc_cc", None, DW, None,
+     "H150_enc_priced_commodity_cell", "cell hysteresis 2.5x"),
+    ("N3 = N2 + robot of 48", "n20_lean_enc_cc", None, replace(DW, robot=48), None,
+     "H150_enc_priced_commodity_cell", "twice the fault domain"),
+    ("N4 = N3 + plain pin pivot", "n20_lean_enc_cc_pin", None, replace(DW, robot=48), None,
+     "", "pin friction 0.44 N; F6 tests it on the FIT0483"),
+    ("N5 = N4 at batch 48 price breaks (protocol batch is 8)", "n20_lean_enc_cc_pin", None,
+     replace(DW, robot=48, batch=48), None, "", "outside the protocol's batch-8 boundary"),
 ]
 
 
@@ -77,19 +90,8 @@ def main():
     data = load()
     rows = []
     for label, arch, swap, rates, mins, sim, gives in STEPS:
-        hinge = None
         d = P.price(arch, rates, minutes=mins, swap=swap)
-        if swap:  # removing a part: drop the duplicated print_part line by pricing without it
-            h = dict(P.ARCHS[arch][0]); h.pop("flexure_pivot")
-            P.ARCHS["_tmp"] = (h,) + P.ARCHS[arch][1:]
-            d = P.price("_tmp", rates, minutes=mins)
-            P.ARCHS.pop("_tmp")
-        m100 = None
-        if swap:
-            P.ARCHS["_tmp"] = (h,) + P.ARCHS[arch][1:]
-            m100 = P.minutes_for("_tmp", 100., rates); P.ARCHS.pop("_tmp")
-        else:
-            m100 = P.minutes_for(arch, 100., rates)
+        m100 = P.minutes_for(arch, 100., rates)
         row = dict(step=label, arch=arch, total=round(d["total"], 2), assembly_min=d["minutes"],
                    assembly_min_for_100=round(m100, 1), sim=sim, gives_up=gives)
         for cnd in ("bench", "wear135", "hinge4mN"):

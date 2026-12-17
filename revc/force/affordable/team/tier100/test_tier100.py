@@ -57,6 +57,38 @@ class Physics(unittest.TestCase):
         # 2.5x the Phidgets-like cell the frozen candidates use (0.00195 N)
         self.assertAlmostEqual(COMMODITY_CELL["memory"] / .00195, 2.51, delta=.02)
 
+    def test_hysteresis_vs_gentle_hold(self):
+        """Squeeze returns from 4 N to a 1 gf hold within +-0.5 gf (PROTOCOL family 5 via
+        family 1 tolerance). A cell whose hysteresis half width is h leaves up to h of
+        offset after the excursion: commodity 4.9 mN = 0.50 gf -> no margin (simulated
+        Squeeze 30%); Phidgets-like 1.95 mN = 0.20 gf -> 2.5x margin (simulated 96%)."""
+        from .sim import COMMODITY_CELL
+        from ..final.candidates import CELL
+        self.assertAlmostEqual(COMMODITY_CELL["memory"] / GF, .50, delta=.01)
+        self.assertAlmostEqual(.5 * GF / CELL["memory"], 2.51, delta=.02)
+
+    def test_waveshare_efficiency_bound(self):
+        """Waveshare N20 12 V 1:150: 200 rpm, <=0.1 A no load, >=1.2 kg cm at <=1.1 A stall.
+        R = 12/1.1 = 10.91 ohm; kt_out = (12 - 0.1 R)/(200 x 2 pi/60) = 0.521 N m/A;
+        eta >= 1.2 x 0.0980665 / (0.521 x 1.0) = 0.226."""
+        R = 12 / 1.1
+        kt = (12 - .1 * R) / (200 * 2 * math.pi / 60)
+        self.assertAlmostEqual(kt, .521, delta=.002)
+        self.assertAlmostEqual(1.2 * .0980665 / (kt * 1.0), .23, delta=.01)
+
+    def test_plain_pivot_dead_band(self):
+        """Plain printed pin pivot, mech's calculation (MECH.md G: F = mu x radial x (d/2) /
+        lever): mu 0.25 x 41 N x 1.5 mm / 35 mm = 0.44 N, which reproduces mech's figure
+        only if the "1.5 mm pin" is the radius (a 1.5 mm diameter gives 0.22 N). Track asks
+        for +-0.10 N at 5 Hz and One gram for +-0.0098 N: both sit inside a 0.44 N
+        Coulomb dead band, so both are predicted to fail outright (simulated 0/64 and 0/29)."""
+        from .sim import plain_pivot
+        import inspect
+        self.assertIn("dry=.44", inspect.getsource(plain_pivot))
+        self.assertAlmostEqual(.25 * 41 * .0015 / .035, .44, delta=.01)
+        self.assertGreater(.44, .10 * 4)        # dead band > 4x the Track amplitude
+        self.assertGreater(.44, GF * 40)        # > 40x the One-gram step
+
     def test_encoder_step_and_band(self):
         """Encoder step at the contact x 2 kN/m against the One-gram tolerance 0.25 gf
         (2.45 mN): FIT0483 stock 16.2 um -> 32 mN (13x the tolerance), 12-bit motor-shaft

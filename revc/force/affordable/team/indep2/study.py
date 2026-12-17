@@ -96,8 +96,19 @@ def make_object(rng, law):
 
 
 def objects(seed, per_law, laws=("none", "exp", "prony", "power")):
+    """law '<name>_mild' draws <name> and scales every relaxing fraction by 0.35 (relaxed
+    fraction 0.1-0.25 instead of 0.3-0.7), closer to the bench's sub-gram lags."""
     rng = np.random.default_rng(seed)
-    return [make_object(rng, law) for law in laws for _ in range(per_law)]
+    out = []
+    for law in laws:
+        for _ in range(per_law):
+            if law.endswith("_mild"):
+                o = make_object(rng, law[:-5])
+                o.update(g=o["g"] * .35, gk=tuple(x * .35 for x in o["gk"]), law=law)
+            else:
+                o = make_object(rng, law)
+            out.append(o)
+    return out
 
 
 SEED_DEV = 20261216                     # design/development objects (indep2's own)
@@ -140,7 +151,7 @@ def gram(P, L, groups):
         b = M.Batch(P, L, DT, seed=0, noise_groups=groups)
         F, peak, _ = b.run(sched)
         if s == 0:
-            fit = (b.trace_A, b.trace_tau, b.state["cr"])
+            fit = (b.trace_A, b.trace_tau, b.state["cr"], getattr(b, "trace_r", None))
         B = len(base)
         res[s] = np.array([F[k - W:k] for k in (B, B + Pn, B + 2 * Pn)])
     means = {s: v.mean(axis=1) for s, v in res.items()}
@@ -176,13 +187,14 @@ def run(drive, objs, arms=ARMS, families=("gram", "hold"), **kw):
                  power=objs[i % n]["power"]) for i, t in enumerate(tags)]
     if "gram" in families:
         r = gram(P, L, g)
-        A, tau, cr = r["fit"]
+        A, tau, cr, rr = r["fit"]
         for i, row in enumerate(rows):
             row.update(gram_ok=bool(r["ok"][i]), rel_gf=float(r["rel"][i]), rip_gf=float(r["rip"][i]),
                        abs_N=float(r["absol"][i]),
                        fit_A=None if A is None or not np.isfinite(A[i]) else float(A[i]),
                        fit_tau=None if tau is None or not np.isfinite(tau[i]) else float(tau[i]),
-                       creep_end=float(cr[i]))
+                       creep_end=float(cr[i]),
+                       fit_resid=None if rr is None or not np.isfinite(rr[i]) else float(rr[i]))
     if "hold" in families:
         h = hold(P, L, g)
         for i, row in enumerate(rows):
@@ -284,6 +296,86 @@ def _wrong(drive, n):
 def wrongsign_n20(n=12): return _wrong("n20", n)
 @job
 def wrongsign_gm28(n=12): return _wrong("gm28", n)
+
+
+def _timing(drive, n, seed=SEED_HELD):
+    """Diagnostic (not a tuning run): does the feed-forward switch-on at relax_t0+relax_T = 0.20 s
+    after settling (0.79 s, 5 ms before the first scored window) cost passes? Variant ends the fit
+    at 0.15 s (ff on 0.74 s), learn's insensitive setting T = 0.10 s."""
+    objs = objects(seed, n)
+    arms = {"none": {}, "relax": dict(relax=1.), "relax_T10": dict(relax=1., relax_T=.10)}
+    return run(drive, objs, arms=arms, families=("gram",))
+
+
+@job
+def timing_n20(n=12): return _timing("n20", n)
+@job
+def timing_gm28(n=12): return _timing("gm28", n)
+@job
+def timingdev_n20(n=6): return _timing("n20", n, SEED_DEV)
+
+
+def _mild(drive, n):
+    objs = objects(SEED_HELD + 2, n, laws=("exp_mild", "prony_mild", "power_mild"))
+    return run(drive, objs, families=("gram",))
+
+
+@job
+def mild_n20(n=12): return _mild("n20", n)
+@job
+def mild_gm28(n=12): return _mild("gm28", n)
+
+
+def _guard(drive, n, seed, slips=(0., 1e-4, 5e-5)):
+    """Residual distribution of the fit with and without slip (design data for the guard)."""
+    objs = objects(seed, n, laws=("none", "exp", "prony", "power"))
+    out = {}
+    for d in slips:
+        out[f"{d * 1e6:+.0f}um"] = run(drive, objs, arms={"none": {}, "relax": dict(relax=1.)},
+                                      families=("gram",), plant_over=dict(slip_d=d, slip_t=.70, slip_T=.005))
+    return out
+
+
+@job
+def guarddev_n20(n=4): return _guard("n20", n, SEED_DEV, slips=(0., 1e-4))
+
+
+def _guardtest(drive, n, g):
+    objs = objects(SEED_HELD, n, laws=("none", "exp", "prony"))
+    arms = {"none": {}, "relax": dict(relax=1.), "relax_guard": dict(relax=1., relax_guard=g)}
+    out = {}
+    vals = (0., 5e-5, 1e-4)
+    if os.environ.get("SLIP"):
+        vals = (vals[int(os.environ["SLIP"])],)
+    for d in vals:
+        out[f"{d * 1e6:+.0f}um"] = run(drive, objs, arms=arms, families=("gram",),
+                                      plant_over=dict(slip_d=d, slip_t=.70, slip_T=.005))
+    return out
+
+
+# Guard threshold 0.10 chosen on DEVELOPMENT data (guarddev_n20.json): clean relaxing fits had
+# residual fraction <= 0.037, slip-corrupted fits 0.41-0.83 (except where relaxation dominated).
+GUARD = float(os.environ.get("GUARD", "0.10"))
+
+
+@job
+def guardmain_n20(n=12):
+    objs = objects(SEED_HELD, n)
+    arms = {"none": {}, "relax": dict(relax=1.), "relax_guard": dict(relax=1., relax_guard=GUARD)}
+    return run("n20", objs, arms=arms, families=("gram",))
+
+
+@job
+def guardmain_gm28(n=12):
+    objs = objects(SEED_HELD, n)
+    arms = {"none": {}, "relax": dict(relax=1.), "relax_guard": dict(relax=1., relax_guard=GUARD)}
+    return run("gm28", objs, arms=arms, families=("gram",))
+
+
+@job
+def guard_n20(n=6): return _guardtest("n20", n, GUARD)
+@job
+def guard_gm28(n=6): return _guardtest("gm28", n, GUARD)
 
 
 def _json(o):

@@ -44,6 +44,7 @@ class Finger2(Finger):
     slip_win: int = 30          # ms, step slip detector window
     reflex_ff: bool = False     # preload nominal friction into the loop on a slip alarm
     reflex_to: float = 7.3      # N, reflex squeeze ceiling (manip: 7.3)
+    reflex_ki: float = 0.       # 1/s, integral gain after a slip alarm (0 = unchanged)
     reflex_gain: float = 1.     # fraction of the estimated travel commanded by the position step
     reflex: str = "force"       # force (manip's target ramp) | pos (position step, own compliance estimate)
 

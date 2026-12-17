@@ -18,7 +18,11 @@ def run(pop, start, n, recipes, fams, tag, seed=None):
     assert seed != 862481500
     rows, infos = [], []
     t0 = time.time()
+    import os
+    only = {int(x) for x in os.environ["DEVS"].split(",")} if os.environ.get("DEVS") else None
     for i in range(start, start + n):
+        if only is not None and i not in only:
+            continue
         case = J.sample(seed, i)
         try:
             qr = K.reference(case, "bench")[0]; rerr = ""

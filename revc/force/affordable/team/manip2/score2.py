@@ -16,7 +16,7 @@ OUT = Path(__file__).resolve().parents[5] / "revc/out/affordable/team/manip2"
 
 
 def fam_key(k):
-    return k if k == "7b" else int(k)
+    return k if k in ("7b", "7c") else int(k)
 
 
 def run(names, n, pop, fams, seed):

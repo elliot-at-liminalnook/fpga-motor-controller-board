@@ -215,6 +215,12 @@ def sets():
         "b_creep10x": dict(creep=10 * CREEP_FS),
         "b_creep1000x": dict(creep=1000 * CREEP_FS),
     }
+    # creep sign is not given by the listing; negative = reading falls under load
+    S["b3"] = {"b_creepneg1000x": dict(creep=-1000 * CREEP_FS),
+               "b_creepneg3000x": dict(creep=-3000 * CREEP_FS),
+               "c_m5g_0deg": dict(rig=dict(sensor_mass=.005))}
+    # direct zero-error sweep (constant reading offset in gf) to locate the band edges
+    S["z"] = {f"z_{e:+.2f}gf": dict(fault0=e * GF) for e in (-.10, -.15, .50, .60)}
     S["b2"] = {"b_creep300x": dict(creep=300 * CREEP_FS),
                "b_creep3000x": dict(creep=3000 * CREEP_FS)}
     # (c) gravity / pose. base_accel = support accel minus gravity along closing.
@@ -227,6 +233,10 @@ def sets():
         "c_m5g_22deg+": dict(rig=dict(sensor_mass=.005), use_in=dict(base_accel=a22)),
         "c_m5g_22deg_fix": dict(rig=dict(sensor_mass=.005), tare_in=dict(base_accel=a22),
                                 use_in=dict(base_accel=a22)),
+    }
+    S["c3"] = {
+        "c_m2g_5deg+": dict(use_in=dict(base_accel=G * np.sin(np.radians(5.)))),
+        "c_m2g_5deg-": dict(use_in=dict(base_accel=-G * np.sin(np.radians(5.)))),
     }
     S["c2"] = {
         "c_m2g_10deg+": dict(use_in=dict(base_accel=G * np.sin(np.radians(10.)))),
@@ -274,6 +284,11 @@ def sets():
     S["g"] = {
         "g_lean": dict(rig=lean),
         "g_lean_mild_all": mild,
+        "g_1ksps": dict(rig=dict(force_period=20)),
+        "g_lat2ms": dict(rig=dict(latency=40)),
+        # a converter run 4x slower integrates 4x longer: per-sample noise x0.5 (calc, white)
+        "g_lean_rmshalf": dict(rig=lean | dict(force_rms=.00052)),
+        "g_lean_mild_all_rmshalf": mild | dict(rig=mild["rig"] | dict(force_rms=.00052)),
         "g_lean_mild_all_neg": mild | dict(use_in=dict(temperature=-5.,
                                                        base_accel=-G * np.sin(np.radians(5.)))),
     }

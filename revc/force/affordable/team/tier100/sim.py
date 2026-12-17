@@ -77,11 +77,14 @@ DESIGNS["F4_fit0483_priced_commodity_cell"] = drive("micro", 10., 4096, cell=COM
 DESIGNS["F5_fit0483_priced_d13p5_commodity_cell"] = drive("micro", 13.5, 4096, cell=COMMODITY_CELL)
 
 
-def plain_pivot(make, dry=.004):
+def plain_pivot(make, dry=.44):
     """Remove the $1.50 steel flexure pivot: a plain printed pin pivot instead.
-    Modelled as candidate-only output friction 'dry' N at the pad (4 mN = the handover's
-    ball-bearing figure, an OPTIMISTIC lower bound for a plain printed pin; no measurement)
-    and the frozen bench's default return stiffness (guide_k 50 N/m, controller told 50)."""
+    Modelled as candidate-only output friction 'dry' N at the pad: 0.44 N is mech's
+    calculation for a plain printed bushing (MECH.md section G: assumed mu 0.25, 1.5 mm
+    pin, ~41 N radial load, 35 mm lever; no measurement). The 4 mN ball-bearing figure
+    does not apply: two MR126 bearings cost $7 against the $1.50 flexure. Return
+    stiffness: the frozen bench default (guide_k 50 N/m, controller told 50). Applied
+    after the tare (free-air tare reads zero force either way)."""
     def m(case, condition="bench"):
         q, eng = make(case, condition)
         return q.modify(world=dict(output_dry=dry, guide_k=50.), law=dict(guide=50.)), eng
@@ -89,6 +92,32 @@ def plain_pivot(make, dry=.004):
 
 
 DESIGNS["F6_fit0483_priced_plain_pivot"] = plain_pivot(DESIGNS["F1_fit0483_priced"])
+
+DESIGNS["H150_enc_priced_commodity_cell"] = drive("hpcb", 10., 4096, cell=COMMODITY_CELL)
+
+
+def waveshare_bound(dither_ratio=1.5):
+    """Waveshare DCGM-N20-12V-EN-200RPM (page read 2026-12-16): 12 V, 1:150, 200 rpm,
+    no-load <= 0.1 A, stall >= 1.2 kg cm at <= 1.1 A. Calculation: R ~ 12/1.1 = 10.9 ohm,
+    output kt ~ (12 - 0.1 x 10.9)/(200 rpm) = 0.521 N m/A, ideal stall torque 0.521 x 1.0 =
+    0.521 N m, listed >= 0.118 N m -> gear efficiency >= 0.23 (a LOWER BOUND only).
+    Worst case on the hpcb model: per_load = 1/0.23 - 1 = 3.35, dry x (0.1/0.066) = 1.52,
+    controller calibrated to it (catalogue convention), dither = 1.5 x band at 4.5 N
+    (H150's 10 N is 1.52 x its 6.57 N band)."""
+    def make(case, condition="bench"):
+        q0 = D.make(case, "hpcb", motor_counts=4096)
+        w = dict(dry=q0.world["dry"] * .1 / .066, per_load=1 / .23 - 1)
+        band = w["dry"] + w["per_load"] * 4.5
+        q = D.make(case, "hpcb", motor_counts=4096, world=w,
+                   after=K.dith(case, "hpcb", dither_ratio * band))
+        q = priced_mech(q.modify(rig=K.CELL))
+        return K._finish(q, condition, "sim", K.RELAX)
+    return make
+
+
+DESIGNS["H150_enc_waveshare_worst"] = waveshare_bound()
+
+DESIGNS["N4_H150_enc_cc_pin"] = plain_pivot(DESIGNS["H150_enc_priced_commodity_cell"])
 
 
 def indices(pop, start, n):

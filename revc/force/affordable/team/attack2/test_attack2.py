@@ -90,6 +90,17 @@ class TouchShift(unittest.TestCase):
         self.assertAlmostEqual(s - b, -H.pose_offset_gf(.002, 10), delta=.06)  # -0.347 gf
 
 
+class SqueezeTailShift(unittest.TestCase):
+    """Sim vs calc: Squeeze ends at 1 gf after a 4 N grip. On device 162 the baseline
+    tail already sits +0.251 gf high (sensor hysteresis branch after unloading, sim).
+    A -5 K stale tare (-0.195 gf reading) must add +0.195 gf: tolerance 0.03 gf.
+    This is why Squeeze, not Touch, fails first for NEGATIVE zero errors."""
+    def test_shift(self):
+        b = run_family(162, "baseline", 5)["tail_bias_gf"]
+        s = run_family(162, "a_stale-5", 5)["tail_bias_gf"]
+        self.assertAlmostEqual(s - b, H.temp_offset_gf(5), delta=.03)
+
+
 class PhantomContact(unittest.TestCase):
     """FAILURE (sim, transfer 160): a reading offset of +0.78 gf (stale tare across
     +20 K, 39 mg/K) makes Touch stall before the surface: peak true force < 0.1 gf
@@ -100,6 +111,44 @@ class PhantomContact(unittest.TestCase):
         self.assertEqual(d0["success"], 1)
         self.assertEqual(d["success"], 0)
         self.assertLess(d["peak_N"] / GF, .1)
+
+
+A22 = A.G * np.sin(np.radians(22.))
+
+
+class Failures(unittest.TestCase):
+    """Known-answer failure cases found on TRANSFER devices (sim). Each asserts the
+    baseline success, the impaired failure and, where tested, the fix."""
+    def test_stale10_touch_168(self):
+        # +10 K stale tare = +0.39 gf: Touch tail error crosses 0.5 gf on device 168
+        self.assertEqual(run_family(168, "baseline", 1)["success"], 1)
+        d = run_family(168, "a_stale+10", 1)
+        self.assertEqual(d["success"], 0)
+        self.assertGreater(d["tail_worst_gf"], .5)
+
+    def test_pose_minus22_touch_160(self):
+        # tilt -22 deg after tare, 2 g sensing-side mass: reading 0.75 gf LOW, finger
+        # presses harder; tail error > 0.5 gf. Re-tare in the pose of use fixes it.
+        imp = dict(use_in=dict(base_accel=-A22))
+        self.assertEqual(run_family(160, "baseline", 1)["success"], 1)
+        self.assertEqual(run_family(160, imp, 1)["success"], 0)
+        fix = dict(tare_in=dict(base_accel=-A22), use_in=dict(base_accel=-A22))
+        self.assertEqual(run_family(160, fix, 1)["success"], 1)
+
+    def test_pose_plus22_touch_fixed_by_imu_160(self):
+        imp = dict(use_in=dict(base_accel=A22))
+        self.assertEqual(run_family(160, imp, 1)["success"], 0)
+        fix = dict(use_in=dict(base_accel=A22, reference_a=A22))   # law tip = 2 g (frozen)
+        self.assertEqual(run_family(160, fix, 1)["success"], 1)
+
+    def test_lean_squeeze_162(self):
+        # 1 kSPS + 2 ms force latency: Squeeze fails on device 162 (baseline passes)
+        self.assertEqual(run_family(162, "baseline", 5)["success"], 1)
+        self.assertEqual(run_family(162, "g_lean", 5)["success"], 0)
+
+    def test_lean_fragile_165(self):
+        self.assertEqual(run_family(165, "baseline", 2)["success"], 1)
+        self.assertEqual(run_family(165, "g_lean", 2)["success"], 0)
 
 
 if __name__ == "__main__":

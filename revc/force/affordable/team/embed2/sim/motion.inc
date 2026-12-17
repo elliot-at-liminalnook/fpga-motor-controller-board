@@ -20,6 +20,7 @@ void rx_faults() {   // embed2 fault injection on the finished fit (deployed cod
     if(c.rx_fault==1.) rx_A*=c.rx_fault_k;
     if(c.rx_fault==2.) rx_A=std::nan("");
     if(c.rx_fault==4.) {rx_tau=5.;rx_A*=c.rx_fault_k;}
+    if(c.rx_fault==5.) {rx_A=c.rx_fault_v;rx_tau=1e9;}   // constant feed-forward (authority test)
 }
 double relax_frozen() {   // learn's fit, verbatim, plus the fault hooks
     if(rx_state==1) {

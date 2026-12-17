@@ -30,6 +30,7 @@ own encoder and own bridge. No hidden value reaches the law except in e_trT/uo.
 """
 from __future__ import annotations
 import numpy as np
+from ... import lab
 from ..final import candidates as K
 from ..calib import station as S, identify as I
 from ..spread import arms as A
@@ -81,6 +82,8 @@ def build(case, which=None):
     na_l = fit["newton_A"] if ok else na
     c_l = max(0., fit["coulomb"]) if ok else cou
     w = q.device.world | q.world
+    band_nom = q0.law["coulomb"] + tr0 * LOAD_BAND_N
+    band_t = w["dry"] + w["per_load"] * LOAD_BAND_N
     maxI = .95 * q.law["max_I"]
     base = dict(load_scale=ls, coulomb=cou)
     band_tr = cou + tr_l * LOAD_BAND_N
@@ -94,12 +97,34 @@ def build(case, which=None):
                     dither=min(DM * band_all / na_l, maxI)),
         e_D4=base | dict(dither=min(4.05 / na, maxI)),
         e_trT=base | dict(traction=w["per_load"]),
+        e_c90=dict(load_scale=ls, coulomb=.9 * cou),
+        e_c80=dict(load_scale=ls, coulomb=.8 * cou),
+        e_cT=dict(load_scale=ls, coulomb=w["dry"]),
+        e_dT=base | dict(dither=min(K.LEADER_DITHER_N * band_t / band_nom / na, maxI)),
+        e_trTdT=base | dict(traction=w["per_load"],
+                            dither=min(K.LEADER_DITHER_N * band_t / band_nom / na, maxI)),
+        e_d2=base | dict(dither=min(2. / na, maxI)),
+        e_tr0=base | dict(traction=0.),
+        e_tr50=base | dict(traction=.5 * tr0),
+        e_naT=base | dict(kt=w["kt"], newton_A=w["kt"] / q.law["mpr"]),
+        e_RT=base | dict(phase_R=w["r"] + w["feed"]),
+        e_dragT=base | dict(drag=w["viscous"]),
+        e_kp80=base | dict(kp=.8 * (lab.LAW | q.law)["kp"]),
+        e_ki50=base | dict(ki=.5 * (lab.LAW | q.law)["ki"]),
     )
-    out = {k: A.finish(q, v) for k, v in R.items() if which is None or k in which}
+    want = set(which or R) | (set(SETTINGS) if which is not None and "sel" in which else set())
+    out = {k: A.finish(q, v) for k, v in R.items() if k in want}
     if which is None or "uo" in which:
         out["uo"] = _uo(q, q0, rig)
     na_t = w["kt"] / q.law["mpr"]
-    info = dict(device=case.index, ls=ls, station_gain_s=st_s, loop_s=loop_s, loop_peak_N=loop_peak,
+    sel = {}
+    if which is not None and "sel" in which:
+        k, tests, secs = pick(out, np.random.default_rng(20_000 + case.index))
+        out["sel"] = out[k]
+        sel = dict(sel_pick=k, sel_station_s=secs,
+                   **{f"self_{n}_ripple_gf": t["ripple_gf"] for n, t in tests.items()},
+                   **{f"self_{n}_err_mN": t["mean_err_N"] * 1e3 for n, t in tests.items()})
+    info = dict(**sel, device=case.index, ls=ls, station_gain_s=st_s, loop_s=loop_s, loop_peak_N=loop_peak,
                 loop_ok=int(ok), bk_fallback=int(fallback), bk_est=raw, bk_used=cou,
                 dry=w["dry"], per_load=w["per_load"], per_load_nom=tr0,
                 kt_ratio=w["kt"] / (q0.device.world | q0.world)["kt"],
@@ -120,3 +145,46 @@ def _uo(q, q0, rig):
         load_scale=1. / (rig["beta"] + rig["nonlin"] / I.RANGE_N ** 2), kt=w["kt"], newton_A=na_t,
         coulomb=w["dry"], traction=w["per_load"], drag=w["viscous"], phase_R=w["r"] + w["feed"],
         dither=min(K.LEADER_DITHER_N * band_t / band_nom / na_t, .95 * q.law["max_I"])))
+
+
+# ------------------------------------------------------------- station self-test ---
+# A short closed-loop hold on the station: the unit runs its OWN finished law with
+# the protocol's public One-gram target schedule (jobs.schedule(3): rise, hold 4.5 N),
+# pressing the station's stop (fixed position STOP_M) with the station's own
+# fixed load (pad/load_mass set to station constants, not the device's test
+# object). The station reference cell reads the true contact force; we keep its
+# peak-to-peak over the last SELF_WIN_S, decimated to 1 kHz as the station records.
+STOP_M = 5e-4
+STATION_WORLD = dict(pad=2e-4, load_mass=.015)
+SELF_WIN_S = .30
+GF = .00980665
+
+
+def selftest(p, rng=None):
+    from ..final import bench as B
+    from .... import finger
+    from ...jobs import HZ
+    rng = rng or np.random.default_rng(0)
+    u = np.array(p.device.inputs(3, 0))
+    u[:, list(finger.INPUT).index("surface")] = STOP_M
+    y = B.run(p.modify(world=STATION_WORLD), u)
+    f = S._dec(np.asarray(y.actual) + S.STATION_RMS_N * rng.standard_normal(len(y)))
+    w = f[-int(SELF_WIN_S * 1000):]
+    return dict(ripple_gf=float(np.ptp(w) / GF), mean_err_N=float(w.mean() - 4.5),
+                seconds=len(u) / HZ)
+
+
+SETTINGS = ("e", "e_tr0", "e_tr50")
+
+
+def pick(arms, rng=None, ok_gf=5.0):
+    """Self-test the settings in order; keep the first with station ripple <= ok_gf,
+    else the one with the smallest ripple. ok_gf = 5 gf was chosen on TRAIN
+    (selftest_v1_train.log): the arm-(e) station ripple has a gap between
+    4.6 and 5.4 gf; above it the unit is in a traction-driven limit cycle. Returns (name, tests, station seconds)."""
+    tests, secs = {}, 0.
+    for k in SETTINGS:
+        t = selftest(arms[k], rng); tests[k] = t; secs += t["seconds"]
+        if t["ripple_gf"] <= ok_gf:
+            return k, tests, secs
+    return min(tests, key=lambda k: tests[k]["ripple_gf"]), tests, secs

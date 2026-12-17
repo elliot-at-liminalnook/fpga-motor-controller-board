@@ -26,7 +26,7 @@ struct Servo {
                 c.near_rate>0. && c.near_speed>0. && c.near_newton<c.far_newton,
                 "invalid estimates");
         require(whole(c.rx_grid,2,24) && whole(c.rx_dec,1,100) && c.rx_gerr>0. && c.rx_gtime>=0. &&
-                c.dg_hold>=0. && c.dg_eps>0.,"invalid embed2 fields");
+                c.dg_hold>=0. && c.dg_eps>0. && c.dg_ramp>=0.,"invalid embed2 fields");
     }
     #include "motion.inc"
     // learn copy: memory-bank state (play operators and first-order lags).
@@ -125,7 +125,8 @@ struct Servo {
         // after the request last moved by more than dg_eps (own command history).
         if(abs(u.target-dg_ref)>c.dg_eps) {dg_ref=u.target;dg_since=0.;}
         else dg_since+=dt;
-        const double gate=c.dg_on ? (dg_since<c.dg_hold ? 1. : 0.) : 1.;
+        const double gate=!c.dg_on ? 1. : dg_since<c.dg_hold ? 1. :
+            c.dg_ramp>0. ? max(0.,1.-(dg_since-c.dg_hold)/c.dg_ramp) : 0.;
         if(c.dither && !u.opening && valid) {
             double amp=gate*c.dither*clamp((u.target-c.dither_start)/
                                      (c.dither_end-c.dither_start),0.,1.);

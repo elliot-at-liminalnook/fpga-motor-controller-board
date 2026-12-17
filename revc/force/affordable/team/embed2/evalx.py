@@ -55,9 +55,15 @@ ARMS = {
     "dg_0.3": dict(dg_on=1., dg_hold=.3),
     "dg_1.0": dict(dg_on=1., dg_hold=1.),
     "nodither": dict(dither=0.),
+    # added 19:06 (second build): constant wrong output and ramped dither gate
+    "const_p2": dict(rx_fault=5., rx_fault_v=.002),
+    "const_m2": dict(rx_fault=5., rx_fault_v=-.002),
+    "dg_0.1r0.3": dict(dg_on=1., dg_hold=.1, dg_ramp=.3),
+    "dg_0.1r1.0": dict(dg_on=1., dg_hold=.1, dg_ramp=1.),
+    "dg_0.3r0.5": dict(dg_on=1., dg_hold=.3, dg_ramp=.5),
 }
 GUARD = dict(rx_guard=1., rx_gerr=.02, rx_gtime=.005)
-for _k in [k for k in ARMS if k.startswith(("flip", "x20", "xm20", "nan", "slip", "tau5"))]:
+for _k in [k for k in ARMS if k.startswith(("flip", "x20", "xm20", "nan", "slip", "tau5", "const"))]:
     ARMS[_k + "+g"] = ARMS[_k] | GUARD
 ARMS["frozen+g"] = GUARD
 ARMS["frozen+g3"] = dict(rx_guard=1., rx_gerr=.03, rx_gtime=.005)

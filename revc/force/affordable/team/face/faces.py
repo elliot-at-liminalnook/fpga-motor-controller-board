@@ -174,7 +174,86 @@ for _m in (3e-4, 1e-3):
 FACES["SIL_DOME_ETA0"] = hertz_face(E_DS30, NU_SIL, DOME_R, M_DOME_SIL, eta=0., name="SIL_DOME_ETA0")
 FACES["SIL_DOME_ETA3"] = hertz_face(E_DS30, NU_SIL, DOME_R, M_DOME_SIL, eta=.3, name="SIL_DOME_ETA3")
 
-SPREAD_SD = .15   # assumption: per-unit stiffness spread of a cast/printed face (lognormal sd)
+# --------------------------------------------------------------------------
+# Two-stage faces: soft stage (k_s) up to a printed gap (face_knee), then a
+# backing (face_stiff). This is the reference face's structure without its
+# web/ramp details. Round 1 (DEV 0-31) showed single-stage faces fail.
+# --------------------------------------------------------------------------
+# Smooth-On Ecoflex 00-30 (product page, read 2026-12-16): Shore 00-30,
+# 100 % modulus 10 psi, specific gravity 1.07.
+ECO30_M100 = 10 * PSI
+E_ECO30 = neo_hookean_E(ECO30_M100)      # calculation: ~118 kPa
+
+
+def two_stage(k_s, gap, K, mass, eta=ETA_NOM, visc=0., name=""):
+    return ZERO | dict(face_mass=mass, face_spring=k_s, face_dash=_capped(name, dash(k_s, eta), mass),
+                       face_knee=gap, face_stiff=K, face_visc=visc)
+
+
+def drum(E, h, a, b, prestrain, gap, nu=NU_SIL):
+    """Pre-stretched circular membrane (thickness h, outer radius b) pushed by a
+    rigid central puck of radius a, over a printed air gap.
+    Stage 1: T = E h e0 / (1 - nu) (equibiaxial pre-tension), k_s = 2 pi T / ln(b/a)
+    (small-deflection membrane with rigid centre). Stage 2: the puck squeezes the
+    membrane against the backing: bonded disc, S = 2a/(4h), K = E(1+2S^2) pi a^2 / h."""
+    T = E * h * prestrain / (1 - nu)
+    k_s = 2 * math.pi * T / math.log(b / a)
+    S = 2 * a / (4 * h)
+    K = E * (1 + 2 * S * S) * math.pi * a * a / h
+    return k_s, gap, K
+
+
+# DRUM_DS30: 0.5 mm Dragon Skin 30 membrane, 5 mm outer radius, 1.5 mm printed
+# puck, 2 % pre-stretch, 0.25 mm printed gap (design proposal).
+DRUM = drum(E_DS30, 5e-4, 1.5e-3, 5e-3, .02, 2.5e-4)
+M_DRUM = 1240 * math.pi * 1.5e-3 ** 2 * 1e-3 + RHO_SIL * math.pi * 5e-3 ** 2 * 5e-4 / 3   # puck + 1/3 membrane
+FACES["DRUM_DS30"] = two_stage(*DRUM, M_DRUM, name="DRUM_DS30")
+FACES["DRUM_DS30_TIGHT"] = two_stage(*drum(E_DS30, 5e-4, 1.5e-3, 5e-3, .05, 2.5e-4), M_DRUM, name="DRUM_DS30_TIGHT")
+FACES["DRUM_DS30_GAP1"] = two_stage(*drum(E_DS30, 5e-4, 1.5e-3, 5e-3, .02, 1e-4), M_DRUM, name="DRUM_DS30_GAP1")
+# ECO_DOME: Ecoflex 00-30 solid dome (R 8 mm, 3 mm high) on a printed core; it
+# is taken to bottom on the core after 1.5 mm (assumption: half the cap height).
+# Stage 1 = Hertz fit up to the bottoming force; backing 2e4 N/m (printed core
+# through the compressed 1.5 mm layer: calc below in FACE.md).
+_k0, _c, _ = fit_quadratic(E_ECO30, NU_SIL, DOME_R, Fmax=float(hertz_F(1.5e-3, E_ECO30, NU_SIL, DOME_R)))
+FACES["ECO_DOME"] = ZERO | dict(face_mass=cap_mass(DOME_R, DOME_H, 1070.), face_spring=_k0, face_curve=_c,
+                               face_dash=_capped("ECO_DOME", dash(_k0, ETA_NOM), cap_mass(DOME_R, DOME_H, 1070.)),
+                               face_knee=1.5e-3, face_stiff=2e4)
+# Threshold sweep: soft stiffness x gap, backing 2e4 N/m, 50 mg
+for _ks in (20., 100., 300.):
+    for _g in (1e-4, 2.5e-4, 5e-4, 1e-3):
+        FACES["TS_%g_%g" % (_ks, _g * 1e3)] = two_stage(_ks, _g, 2e4, 5e-5, name="TS_%g_%g" % (_ks, _g * 1e3))
+for _K in (5e3, 1e5):
+    FACES["TS_100_0.25_K%g" % (_K / 1e3)] = two_stage(100., 2.5e-4, _K, 5e-5, name="TS_100_0.25_K%g" % (_K / 1e3))
+
+# Gradual bottoming (face_ramp: support clearances spread uniformly over the
+# ramp width, as the reference face has 0.35 mm). Physically: a domed printed
+# backing under the puck, so the contact area grows over the ramp.
+FACES["TS_100_0.25_R0.35"] = FACES["TS_100_0.25"] | dict(face_ramp=3.5e-4)
+FACES["DRUM_DS30_RAMP"] = FACES["DRUM_DS30"] | dict(face_ramp=3.5e-4)
+FACES["ECO_DOME_RAMP"] = FACES["ECO_DOME"] | dict(face_ramp=5e-4)
+
+# DRUM_DS30_CUSHION (chosen on DEV 0-15 after the threshold sweep showed a
+# 5 kN/m backing beat 20-100 kN/m): same drum, but the puck bottoms on a
+# 1.5 mm Dragon Skin 30 cushion of the puck's radius instead of the 0.5 mm
+# membrane, over a domed backing (ramp 0.35 mm).
+def cushion_K(E, a, t):
+    S = 2 * a / (4 * t)
+    return E * (1 + 2 * S * S) * math.pi * a * a / t
+
+
+FACES["DRUM_DS30_CUSHION"] = two_stage(DRUM[0], DRUM[1], cushion_K(E_DS30, 1.5e-3, 1.5e-3), M_DRUM,
+                                       name="DRUM_DS30_CUSHION") | dict(face_ramp=3.5e-4)
+
+# Tolerance variants of the cushion drum (manufacturing spread, DEV only)
+for _e in (.01, .04):
+    FACES["CUSHION_PRE%g" % (_e * 100)] = FACES["DRUM_DS30_CUSHION"] | dict(
+        face_spring=drum(E_DS30, 5e-4, 1.5e-3, 5e-3, _e, 2.5e-4)[0])
+for _g in (1.5e-4, 3.5e-4):
+    FACES["CUSHION_GAP%g" % (_g * 1e3)] = FACES["DRUM_DS30_CUSHION"] | dict(face_knee=_g)
+FACES["CUSHION_FLATBACK"] = FACES["DRUM_DS30_CUSHION"] | dict(face_ramp=0.)
+
+SPREAD_SD = .15   # assumption
+GAP_SD = 5e-5     # assumption: printed gap tolerance: per-unit stiffness spread of a cast/printed face (lognormal sd)
 
 
 def device_face(name, case):
@@ -184,8 +263,13 @@ def device_face(name, case):
     if f is None or not f.get("face_spring"):
         return f
     key = sum(map(ord, str(case.material))) * 1009 + int(case.index)
-    s = float(np.exp(np.random.default_rng([key, 4711]).normal(0., SPREAD_SD)))
-    return f | {k: f[k] * s for k in ("face_spring", "face_curve", "face_dash")}
+    rng = np.random.default_rng([key, 4711])
+    s = float(np.exp(rng.normal(0., SPREAD_SD)))
+    out = f | {k: f[k] * s for k in ("face_spring", "face_curve", "face_dash")}
+    if f.get("face_knee"):
+        # printed gap tolerance: sd 0.05 mm absolute (assumption), floor 0.03 mm
+        out["face_knee"] = max(3e-5, f["face_knee"] + rng.normal(0., GAP_SD))
+    return out
 
 
 def P_face(name, case, condition="bench"):

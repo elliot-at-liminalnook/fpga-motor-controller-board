@@ -55,3 +55,8 @@ V["pp_tilt_gl"] = replace(V["pp_tilt"], name="pp_tilt_gl", **GEAR_LAW)
 V["pp_tilt_gl_det"] = replace(V["pp_tilt_gl"], name="pp_tilt_gl_det", slip="step")
 V["pp_tilt_gl_pos"] = replace(V["pp_tilt_gl_det"], name="pp_tilt_gl_pos", reflex="pos", reflex_to=7.0, reflex_gain=.8)
 V["lead_tilt_gl"] = replace(V["lead_tilt"], name="lead_tilt_gl", **GEAR_LAW)
+# fairness controls for family 7b: the reference with the same position-step reflex,
+# and the candidate without tilt (no tangential coupling into its one sensor)
+V["ref_pos"] = replace(V["ref"], name="ref_pos", reflex="pos", reflex_to=7.0, reflex_gain=.8)
+V["ref_fixed_pos"] = replace(V["ref_fixed"], name="ref_fixed_pos", reflex="pos", reflex_to=7.0, reflex_gain=.8)
+V["pp_gl_notilt_pos"] = replace(V["pp_tilt_gl_pos"], name="pp_gl_notilt_pos", tilt=0.)
