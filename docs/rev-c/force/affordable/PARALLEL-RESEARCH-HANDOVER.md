@@ -1,6 +1,6 @@
 # A $140–160 finger matched the $805 reference in simulation, if its force sensor sits at the contact and each unit is calibrated
 
-**Status: 2026-12-16, 20:15 EST. Simulation and calculation only; nothing here is a physical measurement.**
+**Status: 2026-12-16, 20:12 EST. Simulation and calculation only; nothing here is a physical measurement.**
 A 12-investigator parallel study (16:25–19:15 EST) with independent reviewers produced the results
 below. A final comparison then ran once on 128 never-seen device pairs (v1, 18:31). Six round-two
 investigators and one reviewer then closed the gaps it left (18:47–20:05, §2.6). A second frozen
@@ -14,7 +14,7 @@ All hardware release gates stay open. No PCB, purchase, programming, fabrication
 
 ## 1. Executive summary
 
-**Bottom line at 20:15 (simulation only).** A finger that costs about one sixth of the
+**Bottom line at 20:12 (simulation only).** A finger that costs about one sixth of the
 reference ($139.69–$159.14 per hinge at batch eight, plus up to about $4 of face casting) kept 90% or
 more of the $805.02 reference's capability in two frozen comparisons. The second comparison
 included its own cast face, assumed unit-to-unit spread, and only calibration a real unit could
@@ -408,7 +408,7 @@ half-width (0.39 gf). Then P_priced's Squeeze keeps 36/50 on development (72%, b
 meets, by one Squeeze case. The datasheets cannot settle the question. One measured up-and-down
 loop on one cell would ([§11](#11-recommended-next-experiments), item 2).
 
-**X1 on the v2 final devices (integrator, 20:40, sim).** The integrator re-scored the frozen V2_priced
+**X1 on the v2 final devices (integrator, 20:08, sim).** The integrator re-scored the frozen V2_priced
 with only the cell's hysteresis changed to the half-width reading (390 mg × g = 3.825 mN). It used
 the same 256 v2 final devices, paired against the stored rows. Before the run, the harness
 reproduced 36 stored V2_priced rows exactly. The run took 118 s and had 0 exceptions and 0 trips.
@@ -1062,7 +1062,7 @@ since 57700e7, almost all under `revc/force/affordable/team/` and
 [CALIB2.md](team/CALIB2.md)), some of which were untracked at 18:56. Outputs under `revc/out/` are
 ignored by `revc/.gitignore` and are not in git.
 
-**Added after c60e207 (integrator, 18:45–20:20 EST).**
+**Added after c60e207 (integrator, 18:45–20:12 EST).**
 
 | Commit | What it added |
 |---|---|
@@ -1074,7 +1074,7 @@ ignored by `revc/.gitignore` and are not in git.
 | the X1 commit | `team/x1/` (x1.py, test_x1.py with 2 tests, evidence/report_256.json): V2_priced re-scored with the pessimistic cell hysteresis |
 | the final commit of this session | v2 evidence (`team/final2/evidence/`: report.json, manip.json, rows.csv.gz, logs, SHA256SUMS); ROUND2-REVIEW.md; §2.5 and §2.6 of this file; three datasheet entries in `board/datasheet-log.md` |
 
-Test count at 20:15: `python3 -B -m unittest discover -s revc/force/affordable -t . -p 'test_*.py'`
+Test count at 20:03: `python3 -B -m unittest discover -s revc/force/affordable -t . -p 'test_*.py'`
 (through `team/run`) ran **338 tests, all pass**, in 292 s. The documentation check
 (`python3 -B -c "from revc.check import documents; documents()"`) passes: 169 C documents and
 2,744 local references. It does not scan `docs/rev-c/force/`, so a separate script checked every
